@@ -60,6 +60,8 @@ COMMIT;
 
 - 同批继续（GTFS日期门）：33站别名 CI 46196834343 全部通过并部署。对照官方平石、グリーンスタジアム前、並木中央站（https://www.miyarail.co.jp/hiraishi-07?tab=tab_time 、https://www.miyarail.co.jp/green-stadium-12?tab=tab_time 、https://www.seasideline.co.jp/station_guide/time_table/namiki_chuo.html），12组发车时间多重集1201条完全一致（平石191/154、Green Stadium182/147、並木中央308/219），覆盖剩余52班中途始发时间，未声称全部中间站及到达时间已官方核验。生产共享 tokyogtfs_active_trip_ids 原函数 SECURITY DEFINER、固定 search_path、仅 service_role 执行；扩展两条既有线路与三天LRT已公告增班排除（11/03、15、23，https://www.miyarail.co.jp/info/4488 、https://www.miyarail.co.jp/info/4525），SQL事务验收旧7线平日/休日结果不变、新两线206/161及327/224、边界外0，权限不扩展。执行SQL留档 supabase/queries/urban_third_sector_gtfs_date_scope_20261129.sql；原 train-runs v388 与仓库内容一致，现补充两条 prefix 并扩展原有日期门测试。未写入模板、未修改能力开关；Edge部署及源计划后续核验。
 
+- 同批继续（source-only入库验收）：train-runs v389 ACTIVE，回读部署内容与82eea9a一致，verify_jwt维持原值。复用 Keio canonical source-only模板/停站/成员入库结构，执行 supabase/queries/urban_third_sector_gtfs_source_only_20261129.sql；固定快照、33站交叉表、918 trip、13851 stop、方向/连续站序/时钟/终点及原始编号守卫通过。生产独立回读 UtsunomiyaLRT 367模板/6414停站/367 canonical成员，KanazawaSeaside 551/7437/551，全部 source_only / undated_not_current_verified，停站原始时钟和URN差异0，虚假车型/修订号0。保留49条海岸线A/B后缀来源编号，不视为官方车号或车组。两线SQL fallback、timetable API、realtime API均false；已登记计划来源，未开通前端推定，后续需实际 Edge响应、普通/快速与跨午夜定位、全线剩余站时刻和特殊营业日验收。MIT归属见SQL及原TokyoGTFS导入文档。
+
 ### OTHER-RAILWAY-TOPOLOGY-20261128 — 其他铁路既有14线静态数据纠正（PARTIAL）
 
 - 现有 Other 展示组16线，非全国第三部门铁道名录。生产只读对账：14线已登记且站序与 canonical 一致；12线有计划模板，仅ゆりかもめ991条有来源修订日，均缺 revision_id。14线实时 API 开关关闭。函馆2/5未登记，23个不同停留场坐标为 null，留待独立核验。
