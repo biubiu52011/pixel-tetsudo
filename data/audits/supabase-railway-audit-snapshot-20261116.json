@@ -2,7 +2,7 @@
   "schema_version": 1,
   "snapshot_date": "2026-11-16",
   "project_name": "像素铁道",
-  "source": "Supabase read-only SQL through connected project; static audit fixture, NOT live CI connection; SendaiAirport registry and station order refreshed by read-only SQL on 2026-11-28; other historical rows unchanged",
+  "source": "Supabase read-only SQL through connected project; static audit fixture, NOT live CI connection; SendaiAirport registry and station order refreshed by read-only SQL on 2026-11-28; other historical rows unchanged; KanazawaSeaside registry and station order read-only SQL verified 2026-11-29; other historical rows unchanged",
   "railway_lines": [
     {
       "id": "Agatsuma",
@@ -1830,6 +1830,13 @@
       "timetable_api_enabled": false,
       "realtime_position_api_enabled": false,
       "sql_planned_fallback_enabled": true
+    },
+    {
+      "id": "KanazawaSeaside",
+      "timetable_operator": "YokohamaSeasideLine",
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
     }
   ],
   "line_stations": {
@@ -7722,6 +7729,22 @@
       "Morisekinoshita",
       "Mitazono",
       "Sendai-Airport"
+    ],
+    "KanazawaSeaside": [
+      "Shin-Sugita",
+      "YSL-Nambu-Shijo",
+      "YSL-Torihama",
+      "YSL-Namiki-Kita",
+      "YSL-Namiki-Chuo",
+      "YSL-Sachiura",
+      "YSL-Sangyo-Shinko-Center",
+      "YSL-Fukuura",
+      "YSL-Shidai-Igakubu",
+      "YSL-Hakkeijima",
+      "YSL-Uminokoen-Shibaguchi",
+      "YSL-Uminokoen-Minamiguchi",
+      "YSL-Nojimakoen",
+      "Kanazawa-Hakkei"
     ]
   },
   "vehicle_image_assets": [

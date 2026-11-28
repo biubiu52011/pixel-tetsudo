@@ -24,6 +24,8 @@
 
 - 同批CI回读：40fcabd 的 CI/CD 46188266103 构建与 metadata 守卫失败、deploy 跳过；原因均为先前新增 KanazawaSeaside 的登记遗漏（YokohamaSeasideLine 未列入 OP_ORDER、线路图为空、2026-11-16 SQL 历史快照未登记此线）。本次在 js/common.js 原顺序表的 Other 组补齐显式运营商顺序，同步实际引用该脚本的四页面缓存指纹；不降低审计门禁，不伪造线路图，不改写历史快照。横滨海岸线/宇都宫 GTFS 918班、13851停站行实测方向站序、连续序号、时钟单调及映射均无异常。来源运行日回放：11/27 206/327、11/28及29 161/224、2027/01/01 161/224、2027/11/03 0/0（宇都宫/横滨）。现有 train-runs 和 tokyogtfs_active_trip_ids 白名单缺两线；正式接入前需协调同一日期门禁与来源导入、回读，未启用 SQL fallback。
 
+- 同批CI修正：最新 main f352c101 的 CI 46188711491 中 build/gallery 已通过，metadata strict 仅剩 KanazawaSeaside 的 missing line icon 与 frontend-only SQL gap。生产只读确认该线路已登记、14站顺序与 canonical 完全一致、三项能力开关均为 false；按 SendaiAirport 既有做法，仅将这条实际回读记录及2026-11-29来源追加到现有静态审计 fixture，保留历史其他记录和 known gaps，不增加豁免。线路图标使用本站自制橙色通用铁路图形（非官方标志、非车型图片），不虚构官方线路编号；canonical、compact、file.js 与 loader/七页面缓存同步。原有拓扑和运行能力断言扩充至横滨14站。完整 blob 等值、变更范围及站序断言通过，CI待回读，无生产SQL写入或手动发布。
+
 ### OTHER-RAILWAY-TOPOLOGY-20261128 — 其他铁路既有14线静态数据纠正（PARTIAL）
 
 - 现有 Other 展示组16线，非全国第三部门铁道名录。生产只读对账：14线已登记且站序与 canonical 一致；12线有计划模板，仅ゆりかもめ991条有来源修订日，均缺 revision_id。14线实时 API 开关关闭。函馆2/5未登记，23个不同停留场坐标为 null，留待独立核验。

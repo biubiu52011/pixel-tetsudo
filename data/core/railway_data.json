@@ -54750,7 +54750,7 @@
       "operator": "YokohamaSeasideLine",
       "region": "Kanagawa Area",
       "type": "straight",
-      "image": "",
+      "image": "../images/鉄道/横浜シーサイドライン/金沢シーサイドライン.png",
       "durationTotalMin": 25,
       "branchOf": null,
       "stations": [
@@ -54814,7 +54814,7 @@
         "nameEn": "Kanazawa Seaside Line",
         "nameKo": "가나자와 시사이드라인",
         "color": "#ef7b00",
-        "icon": "",
+        "icon": "../images/鉄道/横浜シーサイドライン/金沢シーサイドライン.png",
         "code": "",
         "order": 1,
         "lineIds": [
