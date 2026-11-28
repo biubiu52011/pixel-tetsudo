@@ -368,6 +368,8 @@
    * Kohoku（NipporiToneri=江北/Kohoku, NaritaAbikoBranch=湖北/Kohoku-Narita）双义。
    */
   var STATION_ALIAS_BY_RAILWAY = {
+    // TX浅草 is physically separate from Ginza/Toei/Tobu Asakusa.
+    "TsukubaExpress": { "Asakusa": "Asakusa-TX" },
     // 小海線: Misato on Komii = 美里; Musashino Misato = 三郷.
     // Komi is a legacy spelling of the Koumi station identifier.
     "Komii": { "Misato": "Misato-Koumi", "Komi": "Koumi" },

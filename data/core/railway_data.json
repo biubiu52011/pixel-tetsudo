@@ -16997,6 +16997,10 @@
     "Narita-Yukawa": {
       "lat": 35.79956,
       "lng": 140.291481
+    },
+    "Asakusa-TX": {
+      "lat": 35.71393,
+      "lng": 139.792455
     }
   },
   "lines": {
@@ -21895,7 +21899,8 @@
           "station": "Asakusa",
           "lineId": "TsukubaExpress",
           "type": "out",
-          "note": "TX浅草，徒歩約10分"
+          "note": "TX浅草，徒歩約10分",
+          "toStation": "Asakusa-TX"
         },
         {
           "station": "Asakusa",
@@ -23594,7 +23599,8 @@
           "station": "Asakusa",
           "lineId": "TsukubaExpress",
           "type": "out",
-          "note": "TX浅草，徒歩約10分"
+          "note": "TX浅草，徒歩約10分",
+          "toStation": "Asakusa-TX"
         },
         {
           "station": "Asakusa",
@@ -37719,7 +37725,7 @@
       "stations": [
         "Akihabara",
         "Shin-Okachimachi",
-        "Asakusa",
+        "Asakusa-TX",
         "Minami-Senju",
         "Kita-Senju",
         "Aoi",
@@ -37792,22 +37798,25 @@
           "note": ""
         },
         {
-          "station": "Asakusa",
+          "station": "Asakusa-TX",
           "lineId": "Ginza",
           "type": "out",
-          "note": "TX浅草⇄浅草，徒歩約10分"
+          "note": "TX浅草⇄浅草，徒歩約10分",
+          "toStation": "Asakusa"
         },
         {
-          "station": "Asakusa",
+          "station": "Asakusa-TX",
           "lineId": "Asakusa",
           "type": "out",
-          "note": "TX浅草⇄都営浅草，徒歩約10分"
+          "note": "TX浅草⇄都営浅草，徒歩約10分",
+          "toStation": "Asakusa"
         },
         {
-          "station": "Asakusa",
+          "station": "Asakusa-TX",
           "lineId": "TobuSkytree",
           "type": "out",
-          "note": "東武浅草，徒歩約5分"
+          "note": "TX浅草⇄東武浅草，徒歩約10分",
+          "toStation": "Asakusa"
         },
         {
           "station": "Minami-Senju",
@@ -39387,7 +39396,8 @@
           "station": "Asakusa",
           "lineId": "TsukubaExpress",
           "type": "out",
-          "note": "TX浅草，徒歩約10分"
+          "note": "TX浅草，徒歩約10分",
+          "toStation": "Asakusa-TX"
         },
         {
           "station": "Oshiage",
@@ -59463,7 +59473,6 @@
     "Asakusa": [
       "Ginza",
       "Asakusa",
-      "TsukubaExpress",
       "TobuSkytree"
     ],
     "Minami-Asagaya": [
@@ -72925,6 +72934,9 @@
     ],
     "YSL-Nojimakoen": [
       "KanazawaSeaside"
+    ],
+    "Asakusa-TX": [
+      "TsukubaExpress"
     ]
   },
   "lineStationOrder": {
@@ -75471,7 +75483,6 @@
     "TsukubaExpress": {
       "Akihabara": 0,
       "Shin-Okachimachi": 1,
-      "Asakusa": 2,
       "Minami-Senju": 3,
       "Kita-Senju": 4,
       "Aoi": 5,
@@ -75488,7 +75499,8 @@
       "Midorino": 16,
       "Banpaku-Kinen-Kouen": 17,
       "Kenkyu-Gaku": 18,
-      "Tsukuba": 19
+      "Tsukuba": 19,
+      "Asakusa-TX": 2
     },
     "Uchibo": {
       "Chiba": 0,

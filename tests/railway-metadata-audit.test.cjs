@@ -56,3 +56,42 @@ test('14 audited private operators have coordinates for every canonical station 
  assert.deepEqual(d.stations['Chiba-Chuo'],{lat:35.607475,lng:140.117765});
  assert.deepEqual(d.stations['Dokkyodaigakumae'],{lat:35.8433,lng:139.800675});
 });
+
+test('TX Asakusa has a distinct identity, six reciprocal walking transfers and scoped ODPT stop alias',async()=>{
+ const vm=require('node:vm');
+ const d=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8'));
+ const i=JSON.parse(fs.readFileSync('data/core/station_i18n.json','utf8'));
+ const tx='Asakusa-TX',old='Asakusa',line='TsukubaExpress';
+ assert.deepEqual(d.stations[tx],{lat:35.71393,lng:139.792455});
+ assert.deepEqual(d.stations[old],{lat:35.710746,lng:139.797774});
+ assert.equal(d.lines[line].stations[2],tx);
+ assert.equal(d.lineStationOrder[line][tx],2);
+ assert.ok(!Object.hasOwn(d.lineStationOrder[line],old));
+ assert.deepEqual(d.stationLines[tx],[line]);
+ assert.deepEqual(i[tx],i[old]);
+ for(const other of ['Ginza','Asakusa','TobuSkytree']){
+  assert.ok(d.lines[other].stations.includes(old));
+  assert.ok(d.stationLines[old].includes(other));
+  assert.ok(d.lines[line].transferStations.some(t=>t.station===tx&&t.lineId===other&&t.toStation===old&&t.type==='out'));
+  assert.ok(d.lines[other].transferStations.some(t=>t.station===old&&t.lineId===line&&t.toStation===tx&&t.type==='out'));
+ }
+ assert.ok(!d.stationLines[old].includes(line));
+ const window={RAILWAY_I18N:i,STATION_NAME_MAP:d.name_map,
+  RailwayDB:{getAllLines:()=>d.lines,getLine:id=>d.lines[id],resolveStationName:(id,lang)=>i[id]?.[lang]||id},
+  ODPTClient:{getCachedTrainRuns:()=>Promise.resolve([{_sqlLineId:line,_serviceDate:'2026-11-27',
+   'odpt:trainNumber':'TEST','odpt:calendar':'odpt.Calendar:Weekday',
+   'odpt:trainTimetableObject':[
+    {'odpt:departureStation':'odpt.Station:MIR.TsukubaExpress.Asakusa','odpt:departureTime':'06:00'},
+    {'odpt:arrivalStation':'odpt.Station:MIR.TsukubaExpress.Minami-Senju','odpt:arrivalTime':'06:05'}]}])}};
+ for(const file of ['data/core/runtime-config.js','js/station-resolver.js','js/route-timetable.js'])
+  vm.runInNewContext(fs.readFileSync(file,'utf8'),{window,Date,console,Map,Set,Object});
+ assert.equal(window.RuntimeConfig.STATION_ALIAS_BY_RAILWAY[line].Asakusa,tx);
+ assert.notEqual(window.RuntimeConfig.STATION_ALIAS.Asakusa,tx);
+ for(const label of Object.values(i[old])){
+  const ids=new Set(window.StationResolver.resolve(label).map(x=>x.stationId));
+  assert.ok(ids.has(tx)&&ids.has(old),label);
+ }
+ const plan=await window.RouteTimetable.enrichSegments([{type:'ride',lineId:line,fromStation:tx,toStation:'Minami-Senju'}],{mode:'depart',date:'2026-11-27',time:'05:55'});
+ assert.equal(plan.complete,true);
+ assert.equal(plan.departure,'06:00');assert.equal(plan.arrival,'06:05');
+});

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "snapshot_date": "2026-11-16",
   "project_name": "像素铁道",
-  "source": "Supabase read-only SQL through connected project; static audit fixture, NOT live CI connection; SendaiAirport registry and station order refreshed by read-only SQL on 2026-11-28; other historical rows unchanged; KanazawaSeaside registry and station order read-only SQL verified 2026-11-29; other historical rows unchanged",
+  "source": "Supabase read-only SQL through connected project; static audit fixture, NOT live CI connection; SendaiAirport registry and station order refreshed by read-only SQL on 2026-11-28; other historical rows unchanged; KanazawaSeaside registry and station order read-only SQL verified 2026-11-29; other historical rows unchanged; TsukubaExpress station order read-only SQL verified 2026-11-29 after Asakusa identity split; other historical rows unchanged",
   "railway_lines": [
     {
       "id": "Agatsuma",
@@ -7152,7 +7152,7 @@
     "TsukubaExpress": [
       "Akihabara",
       "Shin-Okachimachi",
-      "Asakusa",
+      "Asakusa-TX",
       "Minami-Senju",
       "Kita-Senju",
       "Aoi",
