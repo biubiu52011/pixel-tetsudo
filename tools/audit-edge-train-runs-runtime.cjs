@@ -31,6 +31,9 @@ if(!/^\d{4}-\d{2}-\d{2}$/.test(day) ||
    lines.some(x=>!/^[A-Za-z0-9._:-]{1,80}$/.test(x)))
   throw Error('Explicit service date and 1-10 line IDs required');
 const strict=args.includes('--strict');
+// Explicit live-only mode skips the dated historical snapshot comparison;
+// the production adapter, resolver, and marker contracts remain active.
+const liveOnly=args.includes('--live-only');
 
 // Read only the REAL browser adapter, not a near-equivalent reimplementation.
 const client=fs.readFileSync(path.join(root,'data/api/odpt-unified.js'),'utf8');
@@ -56,8 +59,9 @@ const runtime=require('./audit-train-number-png-runtime.cjs');
 const garage=runtime.window.VehicleGaragePngMap;
 const originalSnapshot=JSON.parse(fs.readFileSync(path.join(root,
   'data/audits/train-number-png-runtime-sample-20261116.json'),'utf8'));
-if(originalSnapshot.serviceDate!==day)
-  throw Error('Comparison snapshot service date differs; pass 2026-11-16');
+if(originalSnapshot.serviceDate!==day && !liveOnly)
+  throw Error('Comparison snapshot service date differs; pass 2026-11-16 or explicit --live-only');
+const compareSnapshot=!liveOnly && originalSnapshot.serviceDate===day;
 assert.equal(typeof runtime.replay,'function');
 assert.equal(typeof garage.isQuarantinedPng,'function');
 assert.equal(typeof runtime.window.TrainVehicle.resolveTimetableRun,'function');
@@ -65,6 +69,15 @@ assert.equal(typeof runtime.window.TrainVehicle.resolveTimetableRun,'function');
 // expression, rather than creating another train-number mapping policy.
 const estimatorSource=fs.readFileSync(path.join(root,
   'js/train-position-estimator.js'),'utf8');
+// For the new live-only audit, use the actual estimator station-key
+// normalization and runtime aliases, never a second handwritten map.
+const stationContext=vm.createContext({window:{}});
+vm.runInContext(fs.readFileSync(path.join(root,'data/core/runtime-config.js'),'utf8'),stationContext);
+const stationFrom=estimatorSource.indexOf('  function extractStationKey(');
+const stationTo=estimatorSource.indexOf('  function extractRailwayKey(',stationFrom);
+if(stationFrom<0||stationTo<=stationFrom)throw Error('Estimator station normalization moved');
+vm.runInContext(estimatorSource.slice(stationFrom,stationTo),stationContext);
+const railway=JSON.parse(fs.readFileSync(path.join(root,'data/core/railway_data.compact.json'),'utf8'));
 const estimatorMatch=estimatorSource.match(
   /sqlPlannedNumberPngPath:\s*([\s\S]*?)\s*,\s*\/\/ 保留 SQL 来源/);
 if(!estimatorMatch)throw Error('Estimator Shinkansen path boundary moved');
@@ -88,7 +101,7 @@ const report={
   serviceDate:day,probeType:'public-live-edge-browser-adapter-minimum-position',
   deployedFunctionVersion:'not claimed; retrieve from Supabase separately',
   caveat:'Live Edge response through the real _trainRunToTimetable, then a reconstructed minimal position via existing SVG selector. Not full DataFusion/TrainPositionEstimator, not observed rolling stock.',
-  checkedLines:lines.slice(),receivedLines:0,sourceTotal:0,
+  checkedLines:lines.slice(),snapshotCompared:compareSnapshot,receivedLines:0,sourceTotal:0,
   adapterAcceptedTotal:0,referencePngTotal:0,neutralTotal:0,
   plannedPngTotal:0,uniquePngPaths:[],trustIssues:[],
   resolverAssistedPngTotal:0,resolverAssistedPlannedPngTotal:0,
@@ -184,7 +197,9 @@ async function fetchLine(line){
     return;
   }
 
-  const liveTemplateIds=new Set();
+  const liveTemplateIds=new Set(), adapterIds=new Set();
+  const stationKeys=liveOnly&&railway.lines?.[line]?.stations;
+  const canonicalKeys=stationKeys&&new Set(stationKeys.map(s=>stationContext.normalizeStationKey(s,line)));
   for(const run of body.runs){
     const number=String(run?.train_number||'');
     if(run && run.source_template_id!=null)
@@ -207,6 +222,16 @@ async function fetchLine(line){
     const tt=adapter._trainRunToTimetable(run);
     if(!tt){++result.adapterRejected;continue;}
     ++result.adapterAccepted;++report.adapterAcceptedTotal;
+    if(liveOnly){
+      if(!tt['@id']||adapterIds.has(tt['@id']))minorIssue(line,'duplicate_or_empty_adapter_identity',number);
+      adapterIds.add(tt['@id']);
+      const stops=tt['odpt:trainTimetableObject'];
+      if(!Array.isArray(stops)||stops.length!==run.stops.length)
+        minorIssue(line,'adapter_stop_count_mismatch',number);
+      else if(canonicalKeys&&stops.some(s=>!canonicalKeys.has(stationContext.normalizeStationKey(
+        stationContext.extractStationKey(s['odpt:departureStation']||s['odpt:arrivalStation']),line))))
+        minorIssue(line,'unmatched_estimator_station_key',number);
+    }
     if(tt._sqlVehicleArtworkPath)++result.clientPng;
     if(tt._sqlVehicleArtworkPath!==(run.vehicle_artwork_path||null))
       minorIssue(line,'artwork_path_dropped',number);
@@ -304,10 +329,11 @@ async function fetchLine(line){
   result.sourceTemplateIdsSeen=liveTemplateIds.size;
   // This is a provenance comparison, not a count of missing trains:
   // a separate source duplicate may be superseded by a higher-quality row.
-  result.sourceTemplatesNotEmitted=originalSnapshot.rows
+  result.sourceTemplatesNotEmitted=compareSnapshot?originalSnapshot.rows
     .filter(x=>x.line_key===line && !liveTemplateIds.has(String(x.source_id)))
     .map(x=>({sourceId:String(x.source_id),trainNumber:String(x.train_number)}))
-    .slice(0,20);
+    .slice(0,20):[];
+  if(liveOnly&&result.adapterRejected)minorIssue(line,'adapter_rejected_rows',result.adapterRejected);
   if(result.wrongLineImages>0)minorIssue(line,'cross_line_artwork',result.wrongLineImages);
   if(result.missingRailwayImages>0)minorIssue(line,'source_free_artwork',result.missingRailwayImages);
 }

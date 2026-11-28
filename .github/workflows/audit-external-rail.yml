@@ -130,6 +130,11 @@ jobs:
             --lines=SaikyoKawagoe,Gotemba,ChuoCentral,TokaidoShinkansen,JoetsuShinkansen,AkitaShinkansen \
             --strict > /tmp/train-png-live.json
           node -e "const r=require('/tmp/train-png-live.json');console.log(JSON.stringify(r));"
+      - name: Replay Keio live plans through production browser adapter and marker selector
+        run: |
+          node tools/audit-edge-train-runs-runtime.cjs --date=2026-12-05 --lines=KeioMain,KeioInokashira,KeioTakao,KeioKeibajo --live-only --strict > /tmp/keio-plan-adapter.json
+          node -e "const r=require('/tmp/keio-plan-adapter.json');for(const [line,n] of Object.entries({KeioMain:802,KeioInokashira:548,KeioTakao:220,KeioKeibajo:102})){const v=r.byLine[line];if(!v||v.runCount!==n||v.adapterAccepted!==n||v.adapterRejected!==0)throw Error(line+' adapter count mismatch');console.log(line,v.adapterAccepted,'accepted',v.neutral,'neutral',v.referencePng,'reference PNG');}console.log(JSON.stringify(r));"
+
 
   tobu-numbers:
     needs: detect
