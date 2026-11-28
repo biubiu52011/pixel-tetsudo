@@ -35,7 +35,8 @@ test('Tobu local 303E 2026-03-14 published departures match every station after 
   if(j<stations.length-1)minute+=a.durations[10+j];
  });
  assert.equal(a.durations[23],6);assert.equal(a.durations[24],2);
- assert.equal(a.durations[25],0);
+ // durations stores inter-station segments only; the terminal has no outgoing segment.
+ assert.equal(a.durations.length,a.stations.length-1);
  assert.equal(a.durations.slice(10,25).reduce((x,y)=>x+y,0),59);
  assert.equal(a.durations.slice(0,25).reduce((x,y)=>x+y,0),a.durationTotalMin);
  // The initial 36m reference comes from a DIFFERENT train. This 95m
