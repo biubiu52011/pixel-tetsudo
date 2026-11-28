@@ -377,6 +377,9 @@
       sourceUrl:'https://www.tokyu.co.jp/railway/train-history/kd/'},
 
     // Automated guideway, monorail and tram vehicles are line-specific.
+    // Operator-published 2000型 fleet; reference only, no dispatch or artwork claim.
+    {id:'yokohama-seaside-2000', operator:'YokohamaSeasideLine', lineIds:['KanazawaSeaside'], serviceTypes:['Local'],
+      models:['横浜シーサイドライン2000型'], sourceUrl:'https://www.seasideline.co.jp/company/system/'},
     {id:'yurikamome-modern', operator:'Yurikamome', lineIds:['Yurikamome'], serviceTypes:['Local'],
       models:['ゆりかもめ7300系','ゆりかもめ7500系'],
       sourceUrl:'https://www.yurikamome.co.jp/feature/vehicle/'},

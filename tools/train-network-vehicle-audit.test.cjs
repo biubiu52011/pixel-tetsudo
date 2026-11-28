@@ -180,6 +180,16 @@ assert.deepEqual(audit.notCoveredRoutes.filter(id=>
  * HakataMinami is a Shinkansen depot access line where sourced individual
  * train plans are preferable to a guessed route-wide model/livery.
  */
+// Kanazawa Seaside official fleet is a route reference, not a train assignment.
+const seaside=browser.MajorVehicleFleetPresets.lookup('KanazawaSeaside',
+  'YokohamaSeasideLine','odpt.TrainType:YokohamaSeasideLine.Local');
+assert.ok(seaside && seaside._fleetReferenceOnly && seaside.planOverride===false);
+assert.deepEqual(Array.from(seaside.vehicleCandidates),['横浜シーサイドライン2000型']);
+assert.equal(browser.MajorVehicleFleetPresets.lookup('KanazawaSeaside',
+  'Yurikamome','odpt.TrainType:Yurikamome.Local'),null);
+assert.equal(browser.__auditResolvePlan('横浜シーサイドライン2000型',{
+  lineId:'KanazawaSeaside',operator:'YokohamaSeasideLine'
+}).iconPath,'','do not borrow another operator PNG');
 const refs=[...new Set(
   [...source.matchAll(/(?:\.\.\/|\/)?images\/列车\/[^"'\r\n]+?\.png/g)]
     .map(m=>m[0].replace(/^(?:\.\.\/|\/)/,''))
