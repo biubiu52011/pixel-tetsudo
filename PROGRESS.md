@@ -62,6 +62,8 @@ COMMIT;
 
 - 同批继续（source-only入库验收）：train-runs v389 ACTIVE，回读部署内容与82eea9a一致，verify_jwt维持原值。复用 Keio canonical source-only模板/停站/成员入库结构，执行 supabase/queries/urban_third_sector_gtfs_source_only_20261129.sql；固定快照、33站交叉表、918 trip、13851 stop、方向/连续站序/时钟/终点及原始编号守卫通过。生产独立回读 UtsunomiyaLRT 367模板/6414停站/367 canonical成员，KanazawaSeaside 551/7437/551，全部 source_only / undated_not_current_verified，停站原始时钟和URN差异0，虚假车型/修订号0。保留49条海岸线A/B后缀来源编号，不视为官方车号或车组。两线SQL fallback、timetable API、realtime API均false；已登记计划来源，未开通前端推定，后续需实际 Edge响应、普通/快速与跨午夜定位、全线剩余站时刻和特殊营业日验收。MIT归属见SQL及原TokyoGTFS导入文档。
 
+- 同批继续（运行验收）：82eea9a 两个CI与2bc9597 Pages CI 46198505628 均成功。现复用原 audit-external-rail 的 gtfs-runtime job、audit-edge-train-runs-runtime 真实浏览器 adapter/站键及SVG selector，加入两线平日/休日/三临时日/期限外实际HTTP、精确班数、站键、无确认车型/PNG守卫与平日普通/快速、来源时刻单调、跨24h停站回归。既有工作流只读，不改生产能力；正式运行结果待回读，非完整浏览器位置模拟。
+
 ### OTHER-RAILWAY-TOPOLOGY-20261128 — 其他铁路既有14线静态数据纠正（PARTIAL）
 
 - 现有 Other 展示组16线，非全国第三部门铁道名录。生产只读对账：14线已登记且站序与 canonical 一致；12线有计划模板，仅ゆりかもめ991条有来源修订日，均缺 revision_id。14线实时 API 开关关闭。函馆2/5未登记，23个不同停留场坐标为 null，留待独立核验。
