@@ -26,6 +26,8 @@
 
 - 同批CI修正：最新 main f352c101 的 CI 46188711491 中 build/gallery 已通过，metadata strict 仅剩 KanazawaSeaside 的 missing line icon 与 frontend-only SQL gap。生产只读确认该线路已登记、14站顺序与 canonical 完全一致、三项能力开关均为 false；按 SendaiAirport 既有做法，仅将这条实际回读记录及2026-11-29来源追加到现有静态审计 fixture，保留历史其他记录和 known gaps，不增加豁免。线路图标使用本站自制橙色通用铁路图形（非官方标志、非车型图片），不虚构官方线路编号；canonical、compact、file.js 与 loader/七页面缓存同步。原有拓扑和运行能力断言扩充至横滨14站。完整 blob 等值、变更范围及站序断言通过，CI待回读，无生产SQL写入或手动发布。
 
+- 同批继续（CI及生产只读预检）：46189801259 的 build/gallery 与横滨 metadata 已通过，旧东武303E回归断言仍要求末站0；按 d2deb29 区间数组规范在 efd14939 修正为站数减一，16个公开时刻及95分钟静态总值未改变，46191421836 该测试通过。该轮后续 Fujikyu/JR 生成包回归发现 station-i18n.file.js 指纹不符（77deb6c3179e → 731ed6eb6694），本次同步既有 loader 与七页面引用，不更改生成包内容。生产只读预检：宇都宫19站旧坐标全部匹配且无其他线路成员，使用拟更新代表坐标重新计算19站 GTFS 距离最大254m、超300m为0；横滨14站最大125m、超阈值0。TX 浅草仍共用四线 ID，待身份迁移。13线计划版本复跑仍为6378模板、3线无计划、全部无 revision_id。未获得明确生产写入授权，不执行既有坐标同步脚本或开放能力；CI/部署待回读。
+
 ### OTHER-RAILWAY-TOPOLOGY-20261128 — 其他铁路既有14线静态数据纠正（PARTIAL）
 
 - 现有 Other 展示组16线，非全国第三部门铁道名录。生产只读对账：14线已登记且站序与 canonical 一致；12线有计划模板，仅ゆりかもめ991条有来源修订日，均缺 revision_id。14线实时 API 开关关闭。函馆2/5未登记，23个不同停留场坐标为 null，留待独立核验。
