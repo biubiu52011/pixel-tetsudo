@@ -11,6 +11,12 @@
 
 - 2026-11-29 同批追加横浜シーサイドライン：新杉田—金沢八景14站；复用两端既有换乘站ID及代表坐标，新增12站（N02 2024第三方转换数据 https://github.com/antfu/mlit-json/blob/main/data/stations.json ，按公司及线路精确匹配），站序和13个区间参考时间合计25分钟来自 https://www.seasideline.co.jp/station_guide/ ，公司资料 https://www.seasideline.co.jp/company/company_profile/ 。JR根岸线及京急本线/逗子线为出改札换乘，无直通。橙色暂用，不伪造官方字母记号、PNG、番号或有效时刻表。四语、成员、站序、生成文件及回归断言同步，SQL注册脚本保留三个能力开关关闭；生产回读及完整CI另验。
 
+- 2026-11-29 P0 来源/版本/身份复核（REVIEW）：[只读版本及号段查询](supabase/queries/urban_third_sector_readiness_20261129_readonly.sql) 已生产实测，13线6378计划模板，仅ゆりかもめ991条有来源修订日，全部缺 revision_id；3线无计划、13线未通过全天验收，155站记录与 canonical 数量一致。既有 published_train_png_number_ranges 2611 中 TX 8、临海1、埼玉高速1，合计10，实际车辆确认0；沿用第三部门第9批，不能因另一张参考表为空重复导入。综合查询含复杂验收视图触发 statement timeout，保留已实测轻量版本查询。
+- ODPT 官方目录 https://ckan.odpt.org/ja/dataset/?_organization_limit=0&license_id=odpt-ptodbl&res_format=JSON&tags=%E5%88%97%E8%BB%8A%E6%99%82%E5%88%BB%E8%A1%A8-train_timetable&tags=%E9%89%84%E9%81%93-railway 确认 TWR/MIR/TamaMonorail 列车时刻表；前端已有配置，SQL能力开关关闭，待凭据、优先级及 Edge 实测，不能直接开启。TWR 已有564条 ODPT 快照。
+- TX 浅草 canonical 共用 Asakusa 坐标35.710746,139.797774及四线成员，SQL TX index=2 仍为 Asakusa；官方 https://www.mir.co.jp/route_map/asakusa/ 明示西浅草3-1-11。须协调 canonical/四语/生成产物/身份解析/SQL站序及计划引用，出站换乘以 toStation 表达，不做页面补丁。千叶单轨千叶港站官方表 https://chiba-monorail.co.jp/wp/wp-content/uploads/9d7edf85e20cfb9612113589b58cef7c.pdf 列千城台方向；截图缓存未命中，逐班核验前不将所有1号线列车设为直通。
+- 三线计划来源：宇都宫官方2026-04-01改点 https://www.miyarail.co.jp/info/3896 ，全线四份 PDF https://www.miyarail.co.jp/rail-time （inbound-weekday、outbound-weekday、inbound-holiday、outbound-holiday，20260401版），保留折返、快速、跨午夜及例外；9月上线 Lロケ https://www.miyarail.co.jp/category/info/page/2 ，未确认授权 API/GTFS-RT，不开启实时能力。仙台官方逐班时刻 https://www.senat.co.jp/timetable/sendai/ 、https://www.senat.co.jp/timetable/sendaiair/ ，名取为物理边界；横浜シーサイドライン2026-03-14改点 https://www.seasideline.co.jp/topics/26021916122794.html ，站表 https://www.seasideline.co.jp/station_guide/ ，需逐班匹配而非按静态区间分钟推填。
+- 本轮只读来源核验及复跑查询；容器无 Git 工作区且 DNS 无法解析 github.com，未运行完整本地生成器或浏览器回归，未修改 canonical/运行时、未写生产 SQL、未部署。继续处理时优先正式计划导入准备和 TX 车站身份协调。
+
 ### OTHER-RAILWAY-TOPOLOGY-20261128 — 其他铁路既有14线静态数据纠正（PARTIAL）
 
 - 现有 Other 展示组16线，非全国第三部门铁道名录。生产只读对账：14线已登记且站序与 canonical 一致；12线有计划模板，仅ゆりかもめ991条有来源修订日，均缺 revision_id。14线实时 API 开关关闭。函馆2/5未登记，23个不同停留场坐标为 null，留待独立核验。
