@@ -32943,5 +32943,77 @@
     "zh": "仙台机场",
     "ko": "센다이공항",
     "en": "Sendai Airport"
+  },
+  "YSL-Nambu-Shijo": {
+    "ja": "南部市場",
+    "zh": "南部市场",
+    "ko": "남부시장",
+    "en": "Nambu-Shijo"
+  },
+  "YSL-Torihama": {
+    "ja": "鳥浜",
+    "zh": "鸟滨",
+    "ko": "토리하마",
+    "en": "Torihama"
+  },
+  "YSL-Namiki-Kita": {
+    "ja": "並木北",
+    "zh": "并木北",
+    "ko": "나미키키타",
+    "en": "Namiki-Kita"
+  },
+  "YSL-Namiki-Chuo": {
+    "ja": "並木中央",
+    "zh": "并木中央",
+    "ko": "나미키추오",
+    "en": "Namiki-Chuo"
+  },
+  "YSL-Sachiura": {
+    "ja": "幸浦",
+    "zh": "幸浦",
+    "ko": "사치우라",
+    "en": "Sachiura"
+  },
+  "YSL-Sangyo-Shinko-Center": {
+    "ja": "産業振興センター",
+    "zh": "产业振兴中心",
+    "ko": "산교신코센터",
+    "en": "Sangyo-Shinko Center"
+  },
+  "YSL-Fukuura": {
+    "ja": "福浦",
+    "zh": "福浦",
+    "ko": "후쿠우라",
+    "en": "Fukuura"
+  },
+  "YSL-Shidai-Igakubu": {
+    "ja": "市大医学部",
+    "zh": "市大医学部",
+    "ko": "시다이이가쿠부",
+    "en": "Shidai-Igakubu"
+  },
+  "YSL-Hakkeijima": {
+    "ja": "八景島",
+    "zh": "八景岛",
+    "ko": "핫케이지마",
+    "en": "Hakkeijima"
+  },
+  "YSL-Uminokoen-Shibaguchi": {
+    "ja": "海の公園柴口",
+    "zh": "海之公园柴口",
+    "ko": "우미노코엔시바구치",
+    "en": "Uminokoen-Shibaguchi"
+  },
+  "YSL-Uminokoen-Minamiguchi": {
+    "ja": "海の公園南口",
+    "zh": "海之公园南口",
+    "ko": "우미노코엔미나미구치",
+    "en": "Uminokoen-Minamiguchi"
+  },
+  "YSL-Nojimakoen": {
+    "ja": "野島公園",
+    "zh": "野岛公园",
+    "ko": "노지마코엔",
+    "en": "Nojimakoen"
   }
 }

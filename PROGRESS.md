@@ -9,6 +9,8 @@
 - 仙台空港铁道物理线路名取—仙台空港4站，复用名取、新增3站及四语，名取—仙台属于JR东北本线直通。官方站序及时间参考 https://www.senat.co.jp/timetable/natori/ 、https://www.senat.co.jp/timetable/sendaiair/ ；出资者 https://www.senat.co.jp/company/ 。新增坐标参考 https://www.rosenzu.net/ （仙台空港線）；保留名取原坐标。蓝色暂用展示色，未确认官方符号或PNG不伪造。区间分钟仅静态参考，不是现行时刻表。
 - 生成 canonical、compact、file.js；四语运营商名与拓扑回归断言。SQL注册脚本仅拓扑，不开启计划/实时能力；SAT721及JR E721-500仅候选不绑定实际车次。其余都市型线路、正式时刻表、完整CI与生产验收待核验。
 
+- 2026-11-29 同批追加横浜シーサイドライン：新杉田—金沢八景14站；复用两端既有换乘站ID及代表坐标，新增12站（N02 2024第三方转换数据 https://github.com/antfu/mlit-json/blob/main/data/stations.json ，按公司及线路精确匹配），站序和13个区间参考时间合计25分钟来自 https://www.seasideline.co.jp/station_guide/ ，公司资料 https://www.seasideline.co.jp/company/company_profile/ 。JR根岸线及京急本线/逗子线为出改札换乘，无直通。橙色暂用，不伪造官方字母记号、PNG、番号或有效时刻表。四语、成员、站序、生成文件及回归断言同步，SQL注册脚本保留三个能力开关关闭；生产回读及完整CI另验。
+
 ### OTHER-RAILWAY-TOPOLOGY-20261128 — 其他铁路既有14线静态数据纠正（PARTIAL）
 
 - 现有 Other 展示组16线，非全国第三部门铁道名录。生产只读对账：14线已登记且站序与 canonical 一致；12线有计划模板，仅ゆりかもめ991条有来源修订日，均缺 revision_id。14线实时 API 开关关闭。函馆2/5未登记，23个不同停留场坐标为 null，留待独立核验。

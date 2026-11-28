@@ -86,3 +86,26 @@ test('Sendai Airport physical boundary and reciprocal transfer', () => {
   assert.ok(d.lines.TohokuMain.throughServices.includes('SendaiAirport'));
   assert.ok(d.lines.TohokuMain.transferStations.some(x=>x.station==='Natori'&&x.lineId==='SendaiAirport'));
 });
+
+
+test('Kanazawa Seaside Line: physical station order, reciprocal outside-gate transfers and no through service', () => {
+  const d=JSON.parse(read('data/core/railway_data.json'));
+  const i=JSON.parse(read('data/core/station_i18n.json'));
+  const l=d.lines.KanazawaSeaside;
+  assert.equal(l.operator,'YokohamaSeasideLine');
+  assert.deepEqual(l.stations,['Shin-Sugita','YSL-Nambu-Shijo','YSL-Torihama','YSL-Namiki-Kita','YSL-Namiki-Chuo','YSL-Sachiura','YSL-Sangyo-Shinko-Center','YSL-Fukuura','YSL-Shidai-Igakubu','YSL-Hakkeijima','YSL-Uminokoen-Shibaguchi','YSL-Uminokoen-Minamiguchi','YSL-Nojimakoen','Kanazawa-Hakkei']);
+  assert.equal(l.timetableDataStatus,'station_topology_only');
+  assert.deepEqual(l.throughServices,[]);
+  assert.equal(l.durations.length,13);
+  assert.equal(l.durations.reduce((a,b)=>a+b,0),25);
+  for (const [index,s] of l.stations.entries()) {
+    assert.ok(Number.isFinite(d.stations[s].lat)&&Number.isFinite(d.stations[s].lng));
+    assert.ok(d.stationLines[s].includes('KanazawaSeaside'));
+    assert.equal(d.lineStationOrder.KanazawaSeaside[s],index);
+    for (const lang of ['ja','zh','ko','en']) assert.ok(i[s][lang]);
+  }
+  for(const [station,host] of [['Shin-Sugita','KeihinTohoku'],['Kanazawa-Hakkei','Keikyu'],['Kanazawa-Hakkei','KeikyuZushi']]) {
+    assert.ok(l.transferStations.some(x=>x.station===station&&x.lineId===host&&x.type==='out'));
+    assert.ok(d.lines[host].transferStations.some(x=>x.station===station&&x.lineId==='KanazawaSeaside'&&x.type==='out'));
+  }
+});

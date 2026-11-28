@@ -16825,6 +16825,54 @@
     "Sendai-Airport": {
       "lat": 38.137292,
       "lng": 140.929435
+    },
+    "YSL-Nambu-Shijo": {
+      "lat": 35.380185,
+      "lng": 139.633205
+    },
+    "YSL-Torihama": {
+      "lat": 35.37718,
+      "lng": 139.6418
+    },
+    "YSL-Namiki-Kita": {
+      "lat": 35.372015,
+      "lng": 139.64273
+    },
+    "YSL-Namiki-Chuo": {
+      "lat": 35.36545,
+      "lng": 139.642985
+    },
+    "YSL-Sachiura": {
+      "lat": 35.358395,
+      "lng": 139.64369
+    },
+    "YSL-Sangyo-Shinko-Center": {
+      "lat": 35.353425,
+      "lng": 139.646325
+    },
+    "YSL-Fukuura": {
+      "lat": 35.34961,
+      "lng": 139.648535
+    },
+    "YSL-Shidai-Igakubu": {
+      "lat": 35.343905,
+      "lng": 139.65013
+    },
+    "YSL-Hakkeijima": {
+      "lat": 35.340895,
+      "lng": 139.64083
+    },
+    "YSL-Uminokoen-Shibaguchi": {
+      "lat": 35.34212,
+      "lng": 139.63591
+    },
+    "YSL-Uminokoen-Minamiguchi": {
+      "lat": 35.3372,
+      "lng": 139.63214
+    },
+    "YSL-Nojimakoen": {
+      "lat": 35.330595,
+      "lng": 139.631555
     }
   },
   "lines": {
@@ -17562,6 +17610,12 @@
           "toStation": "Mita",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Shin-Sugita",
+          "lineId": "KanazawaSeaside",
+          "type": "out",
+          "note": "シーサイドライン・別改札乗換"
         }
       ],
       "nameZh": "京滨东北线・根岸线",
@@ -28145,6 +28199,12 @@
           "lineId": "KeihinTohoku",
           "toStation": "Tsurumi",
           "note": "Tsurumi"
+        },
+        {
+          "station": "Kanazawa-Hakkei",
+          "lineId": "KanazawaSeaside",
+          "type": "out",
+          "note": "シーサイドライン・別改札乗換"
         }
       ],
       "nameZh": "本线",
@@ -32128,6 +32188,12 @@
           "lineId": "Keikyu",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Kanazawa-Hakkei",
+          "lineId": "KanazawaSeaside",
+          "type": "out",
+          "note": "シーサイドライン・別改札乗換"
         }
       ],
       "nameZh": "逗子线",
@@ -54595,6 +54661,90 @@
         ],
         "operatorGroup": "SENDAI_AIRPORT_TRANSIT"
       }
+    },
+    "KanazawaSeaside": {
+      "name": "KanazawaSeaside",
+      "nameJa": "金沢シーサイドライン",
+      "nameZh": "金泽海岸线",
+      "nameEn": "Kanazawa Seaside Line",
+      "nameKo": "가나자와 시사이드라인",
+      "code": null,
+      "color": "#ef7b00",
+      "operator": "YokohamaSeasideLine",
+      "region": "Kanagawa Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": 25,
+      "branchOf": null,
+      "stations": [
+        "Shin-Sugita",
+        "YSL-Nambu-Shijo",
+        "YSL-Torihama",
+        "YSL-Namiki-Kita",
+        "YSL-Namiki-Chuo",
+        "YSL-Sachiura",
+        "YSL-Sangyo-Shinko-Center",
+        "YSL-Fukuura",
+        "YSL-Shidai-Igakubu",
+        "YSL-Hakkeijima",
+        "YSL-Uminokoen-Shibaguchi",
+        "YSL-Uminokoen-Minamiguchi",
+        "YSL-Nojimakoen",
+        "Kanazawa-Hakkei"
+      ],
+      "durations": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2
+      ],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Shin-Sugita",
+          "lineId": "KeihinTohoku",
+          "type": "out",
+          "note": "別改札・乗換"
+        },
+        {
+          "station": "Kanazawa-Hakkei",
+          "lineId": "Keikyu",
+          "type": "out",
+          "note": "別改札・乗換"
+        },
+        {
+          "station": "Kanazawa-Hakkei",
+          "lineId": "KeikyuZushi",
+          "type": "out",
+          "note": "別改札・乗換"
+        }
+      ],
+      "sourceQuality": "topology_verified_times_approximate",
+      "timetableDataStatus": "station_topology_only",
+      "durationReference": "https://www.seasideline.co.jp/station_guide/",
+      "presentation": {
+        "nameJa": "金沢シーサイドライン",
+        "nameZh": "金泽海岸线",
+        "nameEn": "Kanazawa Seaside Line",
+        "nameKo": "가나자와 시사이드라인",
+        "color": "#ef7b00",
+        "icon": "",
+        "code": "",
+        "order": 1,
+        "lineIds": [
+          "KanazawaSeaside"
+        ],
+        "operatorGroup": "YOKOHAMA_SEASIDE_LINE"
+      }
     }
   },
   "name_map": {
@@ -58215,7 +58365,19 @@
     "三峰口": "CR-Mitsumineguchi",
     "杜せきのした": "Morisekinoshita",
     "美田園": "Mitazono",
-    "仙台空港": "Sendai-Airport"
+    "仙台空港": "Sendai-Airport",
+    "南部市場": "YSL-Nambu-Shijo",
+    "鳥浜": "YSL-Torihama",
+    "並木北": "YSL-Namiki-Kita",
+    "並木中央": "YSL-Namiki-Chuo",
+    "幸浦": "YSL-Sachiura",
+    "産業振興センター": "YSL-Sangyo-Shinko-Center",
+    "福浦": "YSL-Fukuura",
+    "市大医学部": "YSL-Shidai-Igakubu",
+    "八景島": "YSL-Hakkeijima",
+    "海の公園柴口": "YSL-Uminokoen-Shibaguchi",
+    "海の公園南口": "YSL-Uminokoen-Minamiguchi",
+    "野島公園": "YSL-Nojimakoen"
   },
   "stationLines": {
     "Omiya": [
@@ -58473,7 +58635,8 @@
       "KeihinTohoku"
     ],
     "Shin-Sugita": [
-      "KeihinTohoku"
+      "KeihinTohoku",
+      "KanazawaSeaside"
     ],
     "Yokodai": [
       "KeihinTohoku"
@@ -60821,7 +60984,8 @@
     ],
     "Kanazawa-Hakkei": [
       "Keikyu",
-      "KeikyuZushi"
+      "KeikyuZushi",
+      "KanazawaSeaside"
     ],
     "Oppama": [
       "Keikyu"
@@ -72648,6 +72812,42 @@
     ],
     "Sendai-Airport": [
       "SendaiAirport"
+    ],
+    "YSL-Nambu-Shijo": [
+      "KanazawaSeaside"
+    ],
+    "YSL-Torihama": [
+      "KanazawaSeaside"
+    ],
+    "YSL-Namiki-Kita": [
+      "KanazawaSeaside"
+    ],
+    "YSL-Namiki-Chuo": [
+      "KanazawaSeaside"
+    ],
+    "YSL-Sachiura": [
+      "KanazawaSeaside"
+    ],
+    "YSL-Sangyo-Shinko-Center": [
+      "KanazawaSeaside"
+    ],
+    "YSL-Fukuura": [
+      "KanazawaSeaside"
+    ],
+    "YSL-Shidai-Igakubu": [
+      "KanazawaSeaside"
+    ],
+    "YSL-Hakkeijima": [
+      "KanazawaSeaside"
+    ],
+    "YSL-Uminokoen-Shibaguchi": [
+      "KanazawaSeaside"
+    ],
+    "YSL-Uminokoen-Minamiguchi": [
+      "KanazawaSeaside"
+    ],
+    "YSL-Nojimakoen": [
+      "KanazawaSeaside"
     ]
   },
   "lineStationOrder": {
@@ -78596,6 +78796,22 @@
       "Morisekinoshita": 1,
       "Mitazono": 2,
       "Sendai-Airport": 3
+    },
+    "KanazawaSeaside": {
+      "Shin-Sugita": 0,
+      "YSL-Nambu-Shijo": 1,
+      "YSL-Torihama": 2,
+      "YSL-Namiki-Kita": 3,
+      "YSL-Namiki-Chuo": 4,
+      "YSL-Sachiura": 5,
+      "YSL-Sangyo-Shinko-Center": 6,
+      "YSL-Fukuura": 7,
+      "YSL-Shidai-Igakubu": 8,
+      "YSL-Hakkeijima": 9,
+      "YSL-Uminokoen-Shibaguchi": 10,
+      "YSL-Uminokoen-Minamiguchi": 11,
+      "YSL-Nojimakoen": 12,
+      "Kanazawa-Hakkei": 13
     }
   },
   "line_types": {
