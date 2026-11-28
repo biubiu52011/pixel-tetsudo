@@ -43,3 +43,16 @@ test('known repaired Marunouchi branch and Ogose station orders survive SQL-expo
     ['Sakado','Ippommatsu','Nishi-Oya','Kawa_kaku',
      'Bushu-Nagase','Higashi_Moro','Bushu-Karasawa','Ogose']);
 });
+
+// P1 structural repair: retained values are legacy estimates, not train clocks.
+test('14 audited private operators have coordinates for every canonical station occurrence',()=>{
+ const d=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));
+ const ops=new Set(['Keio','Tobu','Seibu','Odakyu','Keikyu','Keisei','Tokyu','Sotetsu','ToyoRapid','SaitamaRapidRailway','TsukubaExpress','EnoshimaElectric','Rinkai','MinatoMirai']);
+ for(const [id,l] of Object.entries(d.lines))if(ops.has(l.operator)){
+  for(const key of l.stations)assert.ok(Number.isFinite(d.stations[key]?.lat)&&Number.isFinite(d.stations[key]?.lng),id+'/'+key);
+  if(Array.isArray(l.durations))assert.ok(l.durations.length<=l.stations.length-1,id+' surplus segment values');
+ }
+ assert.deepEqual(d.stations['Gakuen-mae'],{lat:35.560468,lng:140.1584});
+ assert.deepEqual(d.stations['Chiba-Chuo'],{lat:35.607475,lng:140.117765});
+ assert.deepEqual(d.stations['Dokkyodaigakumae'],{lat:35.8433,lng:139.800675});
+});

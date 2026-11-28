@@ -16873,6 +16873,130 @@
     "YSL-Nojimakoen": {
       "lat": 35.330595,
       "lng": 139.631555
+    },
+    "Sugano": {
+      "lat": 35.728275,
+      "lng": 139.919395
+    },
+    "Onigoe": {
+      "lat": 35.719765,
+      "lng": 139.937865
+    },
+    "Keisei-Nakayama": {
+      "lat": 35.71695,
+      "lng": 139.94438
+    },
+    "Keisei-Ohwada": {
+      "lat": 35.71236,
+      "lng": 140.10863
+    },
+    "Ohsakura": {
+      "lat": 35.72993,
+      "lng": 140.25072
+    },
+    "Keisei-Shisui": {
+      "lat": 35.736915,
+      "lng": 140.270175
+    },
+    "Takano_dai": {
+      "lat": 35.72301,
+      "lng": 139.46106
+    },
+    "Kuraki-Hira": {
+      "lat": 35.60575,
+      "lng": 139.481295
+    },
+    "Momiyama": {
+      "lat": 36.53333,
+      "lng": 139.741736
+    },
+    "Dokkyodaigakumae": {
+      "lat": 35.8433,
+      "lng": 139.800675
+    },
+    "Keisei-Hikifune": {
+      "lat": 35.71864,
+      "lng": 139.82028
+    },
+    "Yahiro": {
+      "lat": 35.727197,
+      "lng": 139.828317
+    },
+    "Yotsugi": {
+      "lat": 35.731715,
+      "lng": 139.834655
+    },
+    "Keisei-Tateishi": {
+      "lat": 35.73819,
+      "lng": 139.84816
+    },
+    "Shibamata": {
+      "lat": 35.75643,
+      "lng": 139.875283
+    },
+    "Keisei-Kanamachi": {
+      "lat": 35.76845,
+      "lng": 139.87035
+    },
+    "Keisei-Makuharihongo": {
+      "lat": 35.67292,
+      "lng": 140.041675
+    },
+    "Keisei-Makuhari": {
+      "lat": 35.660563,
+      "lng": 140.056005
+    },
+    "Kemigawa": {
+      "lat": 35.65251,
+      "lng": 140.06676
+    },
+    "Keisei-Inage": {
+      "lat": 35.63725,
+      "lng": 140.08571
+    },
+    "Nishi-Nobuto": {
+      "lat": 35.617625,
+      "lng": 140.10287
+    },
+    "Shin-Chiba": {
+      "lat": 35.612465,
+      "lng": 140.108625
+    },
+    "Chiba-Chuo": {
+      "lat": 35.607475,
+      "lng": 140.117765
+    },
+    "Chiba-dera": {
+      "lat": 35.59036,
+      "lng": 140.13217
+    },
+    "Omoridai": {
+      "lat": 35.58399,
+      "lng": 140.14957
+    },
+    "Gakuen-mae": {
+      "lat": 35.560468,
+      "lng": 140.1584
+    },
+    "Oyumino": {
+      "lat": 35.550018,
+      "lng": 140.16634
+    },
+    "Chiharadai": {
+      "lat": 35.53369,
+      "lng": 140.170123
+    },
+    "Chiba-Newtown-Chuo": {
+      "lat": 35.80022,
+      "lng": 140.116263
+    },
+    "Inba-Nihon-Idai": {
+      "lat": 35.787815,
+      "lng": 140.202759
+    },
+    "Narita-Yukawa": {
+      "lat": 35.79956,
+      "lng": 140.291481
     }
   },
   "lines": {
@@ -26039,8 +26163,7 @@
         5,
         4,
         6,
-        2,
-        0
+        2
       ],
       "throughServices": [
         "TobuSkytree",
@@ -28584,19 +28707,6 @@
       ],
       "durations": [
         2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
         2
       ],
       "throughServices": [],
@@ -28650,15 +28760,6 @@
         "Seibu-en"
       ],
       "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
         2
       ],
       "throughServices": [],
@@ -30327,7 +30428,6 @@
         2,
         2,
         2,
-        2,
         2
       ],
       "throughServices": [],
@@ -30375,7 +30475,6 @@
         "Daishi_Mae"
       ],
       "durations": [
-        2,
         2
       ],
       "throughServices": [],
@@ -30865,7 +30964,6 @@
         "Haijima"
       ],
       "durations": [
-        2,
         2,
         2,
         2,
@@ -32006,7 +32104,6 @@
         2,
         2,
         2,
-        2,
         2
       ],
       "throughServices": [
@@ -32112,7 +32209,6 @@
         2,
         2,
         2,
-        2,
         2
       ],
       "throughServices": [
@@ -32174,7 +32270,6 @@
         "Zushi-Hayama"
       ],
       "durations": [
-        2,
         2,
         2,
         2
@@ -32257,7 +32352,6 @@
         "Kichijoji"
       ],
       "durations": [
-        2,
         2,
         2,
         2,
@@ -32379,7 +32473,6 @@
         "Fuchu-Keibajo"
       ],
       "durations": [
-        2,
         2
       ],
       "throughServices": [],
@@ -32456,14 +32549,6 @@
         "Keio-Hachioji"
       ],
       "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
         2,
         2,
         2,
@@ -32750,7 +32835,6 @@
       "durations": [
         2,
         2,
-        2,
         2
       ],
       "throughServices": [
@@ -32949,7 +33033,6 @@
         "Tama-Dobutsukoen"
       ],
       "durations": [
-        2,
         2
       ],
       "throughServices": [],
@@ -33309,7 +33392,6 @@
         "Higashi-Murayama"
       ],
       "durations": [
-        2,
         2,
         2,
         2,
@@ -34298,7 +34380,6 @@
         "Karakita"
       ],
       "durations": [
-        2,
         2,
         2,
         2,
@@ -35772,7 +35853,6 @@
         "Toshimaen"
       ],
       "durations": [
-        2,
         2
       ],
       "throughServices": [
@@ -37500,7 +37580,6 @@
         2,
         2,
         2,
-        2,
         2
       ],
       "throughServices": [],
@@ -37660,7 +37739,6 @@
         "Tsukuba"
       ],
       "durations": [
-        2,
         2,
         2,
         2,
@@ -39256,7 +39334,6 @@
         "Tobu-Dobutsu-Koen"
       ],
       "durations": [
-        2,
         2,
         2,
         2,
