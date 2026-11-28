@@ -27,3 +27,19 @@ test('Keio source spelling aliases are in the shared runtime config',()=>{
   assert.ok(cfg.includes(s)); assert.ok(bundle.includes(s));
  }
 });
+
+test('TS-08 extends the shared date gate without enabling runtime flags or new RPC',()=>{
+ const gate=fs.readFileSync('supabase/queries/urban_third_sector_gtfs_date_scope_20261129.sql','utf8');
+ for(const [key,route] of [['UtsunomiyaLRT','UtsunomiyaLightRail.UtsunomiyaLightRail'],['KanazawaSeaside','YokohamaSeaside.KanazawaSeaside']]){
+  assert.ok(edge.includes(key+': "'+route+'."'));
+  assert.ok(gate.includes("WHEN '"+key+"' THEN '"+route+"'"));
+ }
+ for(const date of ['2026-11-03','2026-11-15','2026-11-23'])
+  assert.ok(gate.includes("DATE '"+date+"'"));
+ assert.ok(gate.includes("p_line_key<>'UtsunomiyaLRT' OR p_service_date NOT IN"));
+ assert.ok(gate.includes('FROM PUBLIC,anon,authenticated'));
+ assert.ok(gate.includes('TO service_role'));
+ assert.ok(gate.includes('Keio.Takao.Meidaimae'));
+ assert.ok(gate.includes('p_service_date BETWEEN f.service_start AND f.service_end'));
+ assert.ok(!/UPDATE\s+public\.railway_lines/i.test(gate));
+});

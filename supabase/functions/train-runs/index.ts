@@ -288,6 +288,8 @@ async function readManualTemplateRuns(
     KeioMain: "Keio.Keio.",
     KeioInokashira: "Keio.Inokashira.",
     KeioTakao: "Keio.Takao.",
+    UtsunomiyaLRT: "UtsunomiyaLightRail.UtsunomiyaLightRail.",
+    KanazawaSeaside: "YokohamaSeaside.KanazawaSeaside.",
   };
   const tokyoGtfsTripPrefix = tokyoGtfsTripPrefixes[lineId] || null;
   const tokyoGtfsSource = "gtfs-stage:TokyoGTFS:" +
