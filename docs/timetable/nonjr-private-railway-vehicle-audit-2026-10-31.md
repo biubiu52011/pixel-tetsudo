@@ -193,3 +193,10 @@ NewShuttle、TsukubaExpress 和千叶单轨的线路级候选规则可在新视�
 - 当前 https://tabinomemo.jp/train/timetable/keio/5 普通平日两方向各54条与原有108条 SQL 记录的番号、发车、到达三元组完全一致。旧来源不覆盖或删除；通过11月30日专用运用资料确认公告窗口外44条原记录，补至当日146条唯一番号、146条 canonical resolution。新增日期范围 [迁移 20261128162405](../../supabase/migrations/20261128162405_keio_keibajo_ordinary_weekday_and_special_day_edges_p0.sql)：依据现行普通平日时刻表及 JRA 东京赛马场本季结束11月30日 https://www.jra.go.jp/facilities/race/tokyo/ ，普通平日仅2026-12-01至12-25的19个工作日；这是有限的计划日历适用范围，不是逐日实车观测，不延至年末或未核实的周末。遇后续公告必须更新范围。
 - 生产复核：11/29=0、11/30=146、12/1=108、12/5=0、12/25=108、12/28=0；所有准入记录的 canonical resolution 存在，vehicle_type 非空0。原208条模板完整保留，其中108条普通平日已补充有限 operating_dates，100条普通休日仍未准入。SQL fallback 线路全局标志仍为 false，原 realtime true，既有 v388 按明确日期准入计划。未改实际车型、PNG或实时位置逻辑。
 - 仍缺普通休日及赛马日B/C完整日期关联、6832冲突的可靠更正；公网 train-runs HTTP 访问失败，日志查询未返回相关调用，不能宣称端到端验收通过。未改 Edge Function 或前端脚本，未进 P1。
+
+### P0-02 第六轮：普通休日 A 日期准入（2026-11-29 JST）
+- JRA 年度日程 https://www.jra.go.jp/news/202509/092201.html 及12月5日赛事节目 https://www.jra.go.jp/keiba/calendar2026/2026/12/1205.html 支持12月非东京本场赛马日；11月29日日本杯仍属赛马日，不能套用 A。A/B/C 区分来自 https://w.atwiki.jp/keio_unyo/pages/78.html 、/83.html、/86.html。B/C 页面全文缓存存在早期版本，搜索摘录与全文的修订日期/适用范围不完全一致，不据此导入当前赛马日班次。
+- 生产现有100条 A 来源均来自 /78.html，Inbound49、Outbound51，100条 canonical resolution，车型非空0，原均 undated_not_current_verified。沿用既有2026-08普通休日102条公布发车中100条已配对来源的审计结论；本次源表抽查与 SQL 一致，未重新取得12月逐日运营商完整时刻表（NAVITIME/Jorudan/Yahoo全文访问失败）。14:25 与19:26两条Inbound缺口保留，禁止猜测番号或跨线行程。
+- [迁移 20261128180638](../../supabase/migrations/20261128180638_keio_keibajo_non_racing_weekend_a_date_scope_p0.sql) 实际为100条既有计划补充6个日期 12/5、6、12、13、19、20；复用上一轮12/25保守截止日期，未扩展年末。属于来源计划的有限日历适用范围而非逐日运营商证明；全部保留原始来源、车型状态与 revision_review。
+- 生产查询：11/29=0、11/30=146、12/1=108、上述6个休日各100、12/25=108、12/26=0；准入班次唯一番号数及 canonical resolution 数一致，车型非空0。未新增模板或停站记录，竞马场线共310条。未改 Edge Function、实时 API 或全局 fallback 标志。
+- 剩余：赛马休日 B/C 的当前版本完整来源与日期关联，A 两处缺口、11/30 番号6832冲突、公网接口浏览器端到端验收。此次仅解除普通休日 A 的有限日期阻塞，不将 P0 标记全部完成。
