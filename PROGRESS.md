@@ -22,6 +22,8 @@
 
 - 同批继续（宇都宫坐标 canonical 修正）：独立来源国土数值信息N02 2024 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html ，第三方转换 https://github.com/antfu/mlit-json/blob/main/data/stations.json （实际读取固定 blob d1ae554ae4b907867981323a955042c4741a8e69），按运营公司、线路、日文名（全半角NFKC）19/19唯一匹配。改正19站代表坐标，其中6站旧坐标偏差>300m，最大约1266m；保持车站ID、站序、成员、线路、翻译及其余数据不变。完整 canonical blob 解析、旧生成产物等值、逆向回放及19站断言均通过；依原生成算法同步 compact/file.js 与 loader、七页面 cache 指纹。完整 Node/浏览器/CI尚未验证。[生产 SQL 同步待授权脚本](supabase/queries/reconcile_utsunomiya_lrt_coordinates_20261129.sql) 仅19站旧坐标及成员守卫更新，不改计划或实时能力，未执行生产写入或部署。
 
+- 同批CI回读：40fcabd 的 CI/CD 46188266103 构建与 metadata 守卫失败、deploy 跳过；原因均为先前新增 KanazawaSeaside 的登记遗漏（YokohamaSeasideLine 未列入 OP_ORDER、线路图为空、2026-11-16 SQL 历史快照未登记此线）。本次在 js/common.js 原顺序表的 Other 组补齐显式运营商顺序，同步实际引用该脚本的四页面缓存指纹；不降低审计门禁，不伪造线路图，不改写历史快照。横滨海岸线/宇都宫 GTFS 918班、13851停站行实测方向站序、连续序号、时钟单调及映射均无异常。来源运行日回放：11/27 206/327、11/28及29 161/224、2027/01/01 161/224、2027/11/03 0/0（宇都宫/横滨）。现有 train-runs 和 tokyogtfs_active_trip_ids 白名单缺两线；正式接入前需协调同一日期门禁与来源导入、回读，未启用 SQL fallback。
+
 ### OTHER-RAILWAY-TOPOLOGY-20261128 — 其他铁路既有14线静态数据纠正（PARTIAL）
 
 - 现有 Other 展示组16线，非全国第三部门铁道名录。生产只读对账：14线已登记且站序与 canonical 一致；12线有计划模板，仅ゆりかもめ991条有来源修订日，均缺 revision_id。14线实时 API 开关关闭。函馆2/5未登记，23个不同停留场坐标为 null，留待独立核验。
