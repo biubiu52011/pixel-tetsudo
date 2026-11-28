@@ -17,6 +17,9 @@
 - 三线计划来源：宇都宫官方2026-04-01改点 https://www.miyarail.co.jp/info/3896 ，全线四份 PDF https://www.miyarail.co.jp/rail-time （inbound-weekday、outbound-weekday、inbound-holiday、outbound-holiday，20260401版），保留折返、快速、跨午夜及例外；9月上线 Lロケ https://www.miyarail.co.jp/category/info/page/2 ，未确认授权 API/GTFS-RT，不开启实时能力。仙台官方逐班时刻 https://www.senat.co.jp/timetable/sendai/ 、https://www.senat.co.jp/timetable/sendaiair/ ，名取为物理边界；横浜シーサイドライン2026-03-14改点 https://www.seasideline.co.jp/topics/26021916122794.html ，站表 https://www.seasideline.co.jp/station_guide/ ，需逐班匹配而非按静态区间分钟推填。
 - 本轮只读来源核验及复跑查询；容器无 Git 工作区且 DNS 无法解析 github.com，未运行完整本地生成器或浏览器回归，未修改 canonical/运行时、未写生产 SQL、未部署。继续处理时优先正式计划导入准备和 TX 车站身份协调。
 
+- 同批继续（GTFS候选门禁）：生产暂存库已有 TokyoGTFS feed bb1bf605817e7a3a65caffbcd019843aa0ffd5cb3b2c9fbb0444c8b3072ff87f（2026-11-02～2027-11-02 来源日历范围，不是运营商有效期证明）。宇都宫367班/6414停站记录，横滨海岸551班/7437停站记录；均为 new_registry_candidate、canonical_line_key 空；仙台机场未发现暂存路线。复用现有 gtfs_stage 而非重复下载或建库。[33站精确候选对账](supabase/queries/urban_third_sector_gtfs_crosswalk_20261129_readonly.sql) 使用明确 source stop_id、canonical station_id、既有站序，300m 为本次审查阈值，不自动更新坐标。宇都宫19站匹配、6处超过300m（清陵高校前561m、清原地区市民センター前623m、芳賀台483m、芳賀町工業団地管理センター前432m、かしの森公園前960m、芳賀・高根沢工業団地1261m）；横滨14站匹配、最大125m、无超阈值。需独立地理来源核对宇都宫所有19站后修正 canonical 并协调SQL，未开放计划回退。
+- GTFS 宇都宫平日103+103、休日81+80；横滨平日166+161、休日112+112（方向0/1），各组来源番号唯一但非官方番号证明；两线均无 vehicle_kind。宇都宫、横滨各1个平日跨午夜记录（最晚24:21/24:00），禁止将其误归次日。四份宇都宫官方20260401 PDF 已实际截图核验：上午/下午双区块、区间始终点空白、快速通过符号、平石及グリーンスタジアム前独立到发列；PDF公开的是列车种类而不是列车番号。尚未完成全班时刻与来源版本一致性比对或批量转载授权，不导入为官方时刻。Lロケ供应商声明内部按GTFS管理时刻和路线（https://prtimes.jp/main/html/rd/p/000000042.000036996.html），不证明公开授权接口。容器实际 curl/git DNS 失败，未下载PDF原件或完整检出；本轮仅运行只读查询、提交审查工具，无生产写入、运行时修改或部署。
+
 ### OTHER-RAILWAY-TOPOLOGY-20261128 — 其他铁路既有14线静态数据纠正（PARTIAL）
 
 - 现有 Other 展示组16线，非全国第三部门铁道名录。生产只读对账：14线已登记且站序与 canonical 一致；12线有计划模板，仅ゆりかもめ991条有来源修订日，均缺 revision_id。14线实时 API 开关关闭。函馆2/5未登记，23个不同停留场坐标为 null，留待独立核验。
