@@ -66,6 +66,8 @@ COMMIT;
 
 - 同批继续（运行审计回读）：46199959305 Pages verify/gallery/build/deploy成功；46199959298 gtfs-runtime首项实际HTTP+adapter+SVG selector六日十二组全部通过，常规918班全部接受、无站键错误、无错误PNG；特殊日期与越界0按预期。第二项午夜检查失败定位为审计自身使用wall-clock HH:MM排序，而Edge sqlTime明确将24:xx转换00:xx并以arrival/departure_minute保留营业日绝对分钟，odpt-unified _dbStopClock已恢复24:xx。只修既有工作流断言：分钟单调、显示时分与分钟mod1440一致、无时刻对应空分钟，保持跨午夜计数守卫。另tobu-numbers独立上游观测exit2，不属于本次两线计划。重要：前端 usesSqlTimetable 对任何已知非空lineId均允许读取，Edge也明确不以能力flag限制计划读取，故不能用false flag推断网页尚未显示推定；未修改任何生产flag或时刻。复跑待验收，实际整套 estimator 尚需进一步验证。
 
+- 同批继续（真实估算器回放）：原 live audit 新增 opt-in --position-replay，固定 JST 营业日，直接运行生产 TrainPositionEstimator 每个真实 Edge 班次的首段/中程/终点前时刻、跨午夜额外样本与次营业日旧缓存负例，检查位置范围、方向单调、来源、estimated 及非EXACT车型；不另写插值算法、不调用实时API、不动生产flag。TS-08既有workflow要求全部来源班次通过回放；实际CI结果待验收。
+
 ### OTHER-RAILWAY-TOPOLOGY-20261128 — 其他铁路既有14线静态数据纠正（PARTIAL）
 
 - 现有 Other 展示组16线，非全国第三部门铁道名录。生产只读对账：14线已登记且站序与 canonical 一致；12线有计划模板，仅ゆりかもめ991条有来源修订日，均缺 revision_id。14线实时 API 开关关闭。函馆2/5未登记，23个不同停留场坐标为 null，留待独立核验。

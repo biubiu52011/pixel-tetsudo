@@ -97,6 +97,58 @@ const centralNumberFromEstimator=new Function('lineId','tt',
   'publicTrainNumber','run',
   'return '+estimatorSource.slice(centralStart,centralEnd).trim()+';');
 
+// Opt-in replay of the actual position estimator with a controlled JST
+// clock. The caller supplies a live source trip; this is not a second
+// interpolation implementation and does not contact realtime APIs.
+const positionReplay=args.includes('--position-replay');
+let replayClock=0;
+class ReplayDate extends Date {
+  constructor(...a){super(...(a.length?a:[replayClock]));}
+  static now(){return replayClock;}
+}
+let estimatorWindow=null;
+if(positionReplay){
+  estimatorWindow={...runtime.window,RuntimeConfig:stationContext.window.RuntimeConfig};
+  vm.runInNewContext(estimatorSource,{window:estimatorWindow,Date:ReplayDate,
+    console:{log(){},debug(){},warn(){},error(){}}},{filename:'production-position-estimator',timeout:15000});
+  if(typeof estimatorWindow.TrainPositionEstimator?.estimateLinePositions!=='function')
+    throw Error('Position estimator not loaded');
+}
+function replaySourceRun(line,run,tt){
+  const l=railway.lines[line],ss=run.stops;
+  const first=ss[0].departure_minute??ss[0].arrival_minute;
+  const last=ss[ss.length-1].arrival_minute??ss[ss.length-1].departure_minute;
+  if(!l||!Number.isFinite(first)||!Number.isFinite(last)||last<=first)
+    throw Error('invalid source interval');
+  const minutes=[first+0.25,(first+last)/2,last-0.25];
+  if(first<1440&&last>1440)minutes.push((1440+last)/2);
+  const dateBase=Date.parse(day+'T00:00:00+09:00');
+  const firstKey=stationContext.normalizeStationKey(stationContext.extractStationKey(ss[0].station_urn),line);
+  const lastKey=stationContext.normalizeStationKey(stationContext.extractStationKey(ss[ss.length-1].station_urn),line);
+  const lo=l.stations.findIndex(x=>stationContext.normalizeStationKey(x,line)===firstKey);
+  const hi=l.stations.findIndex(x=>stationContext.normalizeStationKey(x,line)===lastKey);
+  if(lo<0||hi<0||lo===hi)throw Error('source terminal mapping');
+  const est=estimatorWindow.TrainPositionEstimator;
+  let prev=null;
+  for(const minute of minutes.sort((a,b)=>a-b)){
+    replayClock=dateBase+minute*60000;
+    if(est.getCurrentServiceDate()!==day)throw Error('service day mismatch');
+    const ps=est.estimateLinePositions(line,l,[tt],{},l.operator,railway.lines);
+    if(ps.length!==1)throw Error('expected one position at '+minute+', got '+ps.length);
+    const z=ps[0],idx=z.stationIndex;
+    if(!Number.isFinite(idx)||idx<Math.min(lo,hi)||idx>Math.max(lo,hi)||
+       z.estimated!==true||z.positionSource!=='supabase-train-run'||
+       z.positionLineId!==line||z.timetableDateVerified!==false||
+       z.vehicleIdentityStatus==='EXACT')throw Error('invalid estimated position at '+minute);
+    if(prev!==null&&(hi>lo?idx<prev:idx>prev))throw Error('position reverses at '+minute);
+    prev=idx;
+  }
+  // Confirm the same dated trip cannot draw on the following service day.
+  replayClock=dateBase+86400000+(first+0.25)*60000;
+  if(est.estimateLinePositions(line,l,[tt],{},l.operator,railway.lines).length)
+    throw Error('stale service date rendered');
+  return minutes.length;
+}
 const report={
   serviceDate:day,probeType:'public-live-edge-browser-adapter-minimum-position',
   deployedFunctionVersion:'not claimed; retrieve from Supabase separately',
@@ -167,7 +219,7 @@ async function fetchLine(line){
     resolverAssistedPng:0,resolverAssistedNeutral:0,resolverAssistedPlanned:0,
     resolverAssistedImages:[],
     sourceTemplateIdsSeen:0,sourceTemplatesNotEmitted:[],
-    numberVerificationStatuses:{},timetableValidities:{}};
+    numberVerificationStatuses:{},timetableValidities:{},positionReplayRuns:0,positionReplaySamples:0};
   report.byLine[line]=result;
   let body;
   try {
@@ -222,6 +274,12 @@ async function fetchLine(line){
     const tt=adapter._trainRunToTimetable(run);
     if(!tt){++result.adapterRejected;continue;}
     ++result.adapterAccepted;++report.adapterAcceptedTotal;
+    if(positionReplay){
+      try{
+        result.positionReplaySamples+=replaySourceRun(line,run,tt);
+        ++result.positionReplayRuns;
+      }catch(e){minorIssue(line,'estimator_replay:'+String(e.message||e).slice(0,150),number);}
+    }
     if(liveOnly){
       if(!tt['@id']||adapterIds.has(tt['@id']))minorIssue(line,'duplicate_or_empty_adapter_identity',number);
       adapterIds.add(tt['@id']);

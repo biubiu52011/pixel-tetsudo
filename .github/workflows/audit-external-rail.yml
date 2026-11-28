@@ -195,13 +195,14 @@ jobs:
         run: |
           set -euo pipefail
           for day in 2026-11-27 2026-11-29 2026-11-03 2026-11-15 2026-11-23 2027-11-03; do
-            node tools/audit-edge-train-runs-runtime.cjs --date="$day" --lines=UtsunomiyaLRT,KanazawaSeaside --live-only --strict > "/tmp/ts08-$day.json" || { cat "/tmp/ts08-$day.json"; exit 1; }
+            node tools/audit-edge-train-runs-runtime.cjs --date="$day" --lines=UtsunomiyaLRT,KanazawaSeaside --live-only --position-replay --strict > "/tmp/ts08-$day.json" || { cat "/tmp/ts08-$day.json"; exit 1; }
             node - "$day" <<'JS'
           const day=process.argv[2],r=require('/tmp/ts08-'+day+'.json');
           const expected={'2026-11-27':[206,327],'2026-11-29':[161,224],'2026-11-03':[0,224],'2026-11-15':[0,224],'2026-11-23':[0,224],'2027-11-03':[0,0]}[day];
           for(const [i,line] of ['UtsunomiyaLRT','KanazawaSeaside'].entries()){
             const v=r.byLine[line],n=expected[i];
             if(!v||v.runCount!==n||v.adapterAccepted!==n||v.adapterRejected!==0||
+               v.positionReplayRuns!==n||v.positionReplaySamples<3*n||
                v.sourceDateVerified!==0||v.sourceConfirmedPlan!==0||v.sourcePng!==0||
                v.clientPng!==0||v.referencePng!==0||v.resolverAssistedPng!==0)
               throw Error(line+' '+day+' contract mismatch '+JSON.stringify(v));
