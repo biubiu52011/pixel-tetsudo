@@ -221,7 +221,7 @@ jobs:
 
           # Racecourse data is date-scoped, not GTFS; keep legacy A and
           # special-day provenance separate and never allow stock claims.
-          for day, expected in [('2026-11-30',146),('2026-12-01',108),('2026-12-05',100),('2026-12-26',0)]:
+          for day, expected in [('2026-11-30',146),('2026-12-01',108),('2026-12-05',102),('2026-12-26',0)]:
               qs=urllib.parse.urlencode({'line_id':'KeioKeibajo','service_date':day})
               with urllib.request.urlopen(base+'?'+qs,timeout=90) as resp:
                   obj=json.load(resp)
