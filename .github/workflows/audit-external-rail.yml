@@ -195,6 +195,9 @@ jobs:
           cases = [
               ('TobuSkytree', 'Tobu.TobuSkytree.', [('2026-11-13',909),('2026-11-14',829),('2027-11-03',0)]),
               ('Noda', 'Tobu.TobuUrbanPark.', [('2026-11-13',652),('2026-11-14',595),('2027-11-03',0)]),
+              ('KeioMain', 'Keio.Keio.', [('2026-11-27',873),('2026-11-28',802),('2027-11-03',0)]),
+              ('KeioInokashira', 'Keio.Inokashira.', [('2026-11-27',630),('2026-11-28',548),('2027-11-03',0)]),
+              ('KeioTakao', 'Keio.Takao.', [('2026-11-27',219),('2026-11-28',220),('2027-11-03',0)]),
           ]
           for line, trip_prefix, dates in cases:
               prefix='gtfs-stage:TokyoGTFS:bb1bf605817e7a3a65caffbcd019843aa0ffd5cb3b2c9fbb0444c8b3072ff87f:'+line
@@ -214,7 +217,24 @@ jobs:
                       assert run.get('service_date')==day, (line,day)
                       assert len(run.get('stops') or [])>=2, (line,day)
                       assert not run.get('vehicle_plan_confirmed'), 'GTFS train number is not physical vehicle evidence'
-                  print(line,day,'verified',len(runs),'scheduled GTFS source-only trips')
+                  print(line,day,'verified',len(runs),'scheduled GTFS source-only trips',flush=True)
+
+          # Racecourse data is date-scoped, not GTFS; keep legacy A and
+          # special-day provenance separate and never allow stock claims.
+          for day, expected in [('2026-11-30',146),('2026-12-01',108),('2026-12-05',100),('2026-12-26',0)]:
+              qs=urllib.parse.urlencode({'line_id':'KeioKeibajo','service_date':day})
+              with urllib.request.urlopen(base+'?'+qs,timeout=90) as resp:
+                  obj=json.load(resp)
+              runs=obj.get('runs')
+              assert obj.get('ok') is True and isinstance(runs,list), (day,obj.get('error'))
+              assert len(runs)==expected, ('KeioKeibajo',day,expected,len(runs))
+              assert len({r.get('train_number') for r in runs})==expected, (day,'number collision')
+              for run in runs:
+                  assert run.get('line_id')=='KeioKeibajo' and run.get('service_date')==day
+                  assert len(run.get('stops') or [])==2
+                  assert not run.get('vehicle_plan_confirmed')
+              assert obj.get('no_service_confirmed') is not True
+              print('KeioKeibajo',day,'verified',len(runs),'date-scoped source-only trips',flush=True)
           PY
 
   metro-revision:
