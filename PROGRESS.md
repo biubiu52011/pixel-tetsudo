@@ -56,6 +56,8 @@ COMMIT;
 
 - CI及浏览器待验收；未开放计划/实时能力。
 
+- 同批继续（TokyoGTFS正式入库预检）：浅草拆分 CI 46196010946 verify/build/gallery/deploy 全部成功。TokyoGTFS railway 静态数据 MIT（https://github.com/MKuranowski/TokyoGTFS/blob/main/readme.md；Copyright (c) 2019-2025 Akihiko Kusanagi，GTFS conversion Mikołaj Kuranowski）。运营商2026-04-01 LRT/2026-03-14(土休)・03-16(平日) YSL 官网四个端站发车时间+终点多重集独立比对，八组均完全一致：宇都宮駅東口99/78、芳賀・高根沢89/73、新杉田152/108、金沢八景156/111，共866/918；52班中途始发及全部中间站时刻未逐项官方核实。官方来源 https://www.miyarail.co.jp/utsunomiya-station-east-01?tab=tab_time 、 https://www.miyarail.co.jp/haga-takanezawa-industrial-park-19 、 https://www.seasideline.co.jp/station_guide/time_table/shin_sugita.html 、 https://www.seasideline.co.jp/station_guide/time_table/kanazawa_hakkei.html 。已复用33站SQL crosswalk写入既有铁路限定别名及bundle，保留原始GTFS/ODPT token，不改变站ID或全局别名；测试对照SQL与canonical站序。日历阻断：官方 https://www.miyarail.co.jp/info/4488 明示2026-11-03/23临时增发，源日历两日仍各161普通假日班；不得将源常规时刻表冒充完整特别日。源checksum边界外2026-11-01/2027-11-03两线路均0；11-27为206/327、11-29为161/224。生产两线API/实时/SQL fallback均false；尚未写入正式模板，需先完成共享日期门、临时日隔离、Edge和中途站验收；不宣称正式计划/实车/PNG已启用。
+
 ### OTHER-RAILWAY-TOPOLOGY-20261128 — 其他铁路既有14线静态数据纠正（PARTIAL）
 
 - 现有 Other 展示组16线，非全国第三部门铁道名录。生产只读对账：14线已登记且站序与 canonical 一致；12线有计划模板，仅ゆりかもめ991条有来源修订日，均缺 revision_id。14线实时 API 开关关闭。函馆2/5未登记，23个不同停留场坐标为 null，留待独立核验。

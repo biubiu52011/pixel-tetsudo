@@ -1141,6 +1141,44 @@ window.getTransferHint = function(stationId, lang) {
    * Kohoku（NipporiToneri=江北/Kohoku, NaritaAbikoBranch=湖北/Kohoku-Narita）双义。
    */
   var STATION_ALIAS_BY_RAILWAY = {
+    // Exact TokyoGTFS source stop crosswalk (TS-08); never a global alias.
+    "UtsunomiyaLRT": {
+      "UtsunomiyaStationEast": "Utsunomiya-LRT-East",
+      "HigashiShukugo": "Higashi-Shukugo",
+      "EkihigashiPark": "Ekihigashi-Koen-Mae",
+      "Mine": "Mine-LRT",
+      "Yoto3Chome": "Yoto-3chome",
+      "UtsunomiyaUniversityYotoCampus": "Utsunomiya-Daigaku-Yoto",
+      "Hiraishi": "Hiraishi-LRT",
+      "HiraishiChuoElementarySchool": "Hiraishi-Chuo-Shogakkomae",
+      "TobiyamaCastleSite": "Tobiyama-Joshi",
+      "SeiryoHighSchool": "Seiryo-Koko-Mae",
+      "KiyoharaDistrictCivicCenter": "Kiyohara-Chiku-Shimin-Center-Mae",
+      "GreenStadium": "Green-Stadium-Mae",
+      "YuinomoriWest": "Yuinomori-Nishi",
+      "YuinomoriCentral": "Yuinomori-Chuo",
+      "YuinomoriEast": "Yuinomori-Higashi",
+      "Hagadai": "Hagadai",
+      "HagaIndustrialParkManagementCenter": "Haga-Kogyo-Danchi-Kanri-Center-Mae",
+      "KashinomoriPark": "Kashinomori-Koen-Mae",
+      "HagaTakanezawaIndustrialPark": "Haga-Takanezawa-Kogyo-Danchi"
+    },
+    "KanazawaSeaside": {
+      "ShinSugita": "Shin-Sugita",
+      "NambuShijo": "YSL-Nambu-Shijo",
+      "Torihama": "YSL-Torihama",
+      "NamikiKita": "YSL-Namiki-Kita",
+      "NamikiChuo": "YSL-Namiki-Chuo",
+      "Sachiura": "YSL-Sachiura",
+      "SangyoShinkoCenter": "YSL-Sangyo-Shinko-Center",
+      "Fukuura": "YSL-Fukuura",
+      "ShidaiIgakubu": "YSL-Shidai-Igakubu",
+      "Hakkeijima": "YSL-Hakkeijima",
+      "UminokoenShibaguchi": "YSL-Uminokoen-Shibaguchi",
+      "UminokoenMinamiguchi": "YSL-Uminokoen-Minamiguchi",
+      "Nojimakoen": "YSL-Nojimakoen",
+      "KanazawaHakkei": "Kanazawa-Hakkei"
+    },
     // TX浅草 is physically separate from Ginza/Toei/Tobu Asakusa.
     "TsukubaExpress": { "Asakusa": "Asakusa-TX" },
     // 小海線: Misato on Komii = 美里; Musashino Misato = 三郷.
@@ -1171,6 +1209,9 @@ window.getTransferHint = function(stationId, lang) {
       "Jichiidai": "Jichi-Ikaidaigaku"
     }
   };
+
+  // UtsunomiyaLightRail is the source railway token, not a second line.
+  STATION_ALIAS_BY_RAILWAY.UtsunomiyaLightRail = STATION_ALIAS_BY_RAILWAY.UtsunomiyaLRT;
 
   // ========== 日本法定节假日 / 铁路营业日 ==========
 

@@ -95,3 +95,24 @@ test('TX Asakusa has a distinct identity, six reciprocal walking transfers and s
  assert.equal(plan.complete,true);
  assert.equal(plan.departure,'06:00');assert.equal(plan.arrival,'06:05');
 });
+
+test('TS-08 source stop tokens map to all 33 existing station identities without global aliases',()=>{
+ const vm=require('node:vm');
+ const d=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8'));
+ const sql=fs.readFileSync('supabase/queries/urban_third_sector_gtfs_crosswalk_20261129_readonly.sql','utf8');
+ const rows=[...sql.matchAll(/\('([^']+)','([^']+)',(\d+),'([^']+)','([^']+)'\)/g)];
+ assert.equal(rows.length,33);
+ const window={};
+ vm.runInNewContext(fs.readFileSync('data/core/runtime-config.js','utf8'),{window,Date,console,Map,Set,Object});
+ const scopes=window.RuntimeConfig.STATION_ALIAS_BY_RAILWAY;
+ for(const [,line,route,idx,stop,id] of rows){
+  const token=stop.split('.').pop();
+  assert.equal(d.lines[line].stations[Number(idx)],id);
+  assert.equal(scopes[line][token],id);
+  assert.equal(scopes[route.split('.').pop()][token],id);
+ }
+ assert.notEqual(window.RuntimeConfig.STATION_ALIAS.Mine,'Mine-LRT');
+ assert.notEqual(window.RuntimeConfig.STATION_ALIAS.Hiraishi,'Hiraishi-LRT');
+ assert.equal(Object.keys(scopes.UtsunomiyaLRT).length,19);
+ assert.equal(Object.keys(scopes.KanazawaSeaside).length,14);
+});
