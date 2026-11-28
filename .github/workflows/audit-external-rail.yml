@@ -232,9 +232,20 @@ jobs:
                   assert not x.get('vehicle_artwork_path') and not x.get('vehicle_type_label')
                   stops=x['stops']
                   assert all(z['station_urn'].startswith('odpt.Station:'+route+'.') for z in stops)
-                  clocks=[z[k] for z in stops for k in ('arrival_time','departure_time') if z.get(k)]
-                  mins=[int(c[:2])*60+int(c[3:5]) for c in clocks]
-                  assert mins==sorted(mins)
+                  # Edge deliberately returns wall-clock HH:MM and separate
+                  # service-day minutes; compare the latter, not wrapped text.
+                  mins=[]
+                  for z in stops:
+                      for kind in ('arrival','departure'):
+                          c=z.get(kind+'_time')
+                          minute=z.get(kind+'_minute')
+                          if c is None:
+                              assert minute is None,(line,x['source_trip_id'],kind)
+                              continue
+                          assert isinstance(minute,int),(line,x['source_trip_id'],c,minute)
+                          assert minute%1440==int(c[:2])*60+int(c[3:5]),(line,x['source_trip_id'],c,minute)
+                          mins.append(minute)
+                  assert mins==sorted(mins),(line,x['source_trip_id'],mins)
                   if max(mins)>=1440: late+=1
               assert late==1,(line,late)
               print('TS08 clocks',line,n,dict(types),'cross-midnight',late,flush=True)
