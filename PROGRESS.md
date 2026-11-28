@@ -30,6 +30,8 @@
 
 - 同批继续（车队覆盖）：CI 46191572780 已通过东武303E、生成产物与指纹检查，后续全网车队审计发现 KanazawaSeaside 缺少来源车队参考。运营商官方 https://www.seasideline.co.jp/company/system/ 明确2000型、5辆固定编成；在既有 major-vehicle-fleet-presets 中仅登记本线路、本运营商普通车队参考，未指定实际车次、编组或PNG，不新增豁免；同步页面引用并增加跨运营商隔离及无图断言。CI待回读。
 
+- 同批继续（生产坐标与发布验收）：用户继续处理既有问题后，按既有 reconcile_utsunomiya_lrt_coordinates_20261129.sql 的19站、旧值及独占线路守卫完成生产坐标同步；写后独立回读19/19与 canonical 精确一致。既有 GTFS crosswalk 再运行：宇都宫19站、横滨14站，均 unresolved=0、geo_conflicts=0、unmapped_used_stops=0，最大距离254m/125m。仅坐标更新，未导入计划或开放实时能力。b100cd9 的 CI 46195119092 verify/build/gallery/deploy 全部成功。TX 浅草身份预检：MLIT N02 2024 固定 blob d1ae554a 唯一首都圏新都市鉄道・常磐新線・浅草坐标35.71393,139.792455，原 Asakusa 35.710746,139.797774 不应挪动；四线路间六条出站换乘记录须显式保留目标站ID。生产 TX 模板停站828条使用独立 odpt.Station:MIR.TsukubaExpress.Asakusa URN，train_run_stops 查询未发现对应 TX 浅草记录；未修改原始URN，待核对所有解析/生成产物及SQL注册后再统一拆分，避免页面补丁。
+
 ### OTHER-RAILWAY-TOPOLOGY-20261128 — 其他铁路既有14线静态数据纠正（PARTIAL）
 
 - 现有 Other 展示组16线，非全国第三部门铁道名录。生产只读对账：14线已登记且站序与 canonical 一致；12线有计划模板，仅ゆりかもめ991条有来源修订日，均缺 revision_id。14线实时 API 开关关闭。函馆2/5未登记，23个不同停留场坐标为 null，留待独立核验。
