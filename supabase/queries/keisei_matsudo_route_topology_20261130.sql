@@ -98,3 +98,15 @@ insert into public.evidence_sources(source_key,source_url,source_type,evidence_g
 on conflict(source_key) do nothing;
 update public.line_data_inventory set notes=notes||E'\n2026-11-30 current-edition review: operator revised holiday timetable 2026-11-21 and weekday 2026-11-24 (VOL.35). 2025 board archived; 58 Chiba templates with Matsudo destination (26 weekdays,32 holiday) have NULL source_revision_date and no vehicle labels; do not cross-project these as present-day Matsudo train plans. Current last service source known, but 24:xx baseline constraint cannot retain service-day clock, and complete numbered stop sequence not acquired. No fallback enabled.',updated_at=now() where line_key='KeiseiMatsudo' and source_path='https://keisei.ekitan.com/search/timetable/station/242-13/d2' and notes not like '%current-edition review:%';
 commit;
+
+-- Source policy and legacy through-service provenance; no changes to published runs.
+begin;
+insert into public.evidence_sources(source_key,source_url,source_type,evidence_grade,notes)
+values
+('20261130-keisei-timetable-reuse-terms','https://keisei.ekitan.com/search/readme','official','A','Operator timetable service terms section 5 prohibit unauthorized reproduction, copying and electronic processing. Current station timetable available but bulk acquisition and republication require permission; commercial printed VOL.35 is not itself a license.'),
+('20261130-keisei-matsudo-historical-f-number','https://ksweb.org/article/2025/e003031.php','reference','B','2025-04-01 historical network report: former Shin-Keisei vehicles on Chiba Line retained F suffix. Does not establish November 2026 actual train numbers or formation. KCH archive IDs must not be treated as native F numbers.')
+on conflict(source_key) do nothing;
+update public.line_data_inventory
+set notes=notes||E'\n2026-11-30 reuse review: official station timetable terms prohibit unauthorized reproduction/copying/electronic processing. Current search result identifies 2026-11-21 revision; cached body may be older. Do not import all-day schedules without permission or a separately licensed source. 58 existing Chiba Matsudo-bound KCH templates (26 weekday /32 holiday) have no revision date, native F number, physical_service_key or source_trip_id; Matsudo destination carries legacy Main namespace. Retain archive, do not cross-project into Matsudo or publish new PNG rules.',updated_at=now()
+where line_key='KeiseiMatsudo' and source_path='https://keisei.ekitan.com/search/timetable/station/242-13/d2' and notes not like '%reuse review:%';
+commit;
