@@ -6109,6 +6109,58 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       illustrationModel:model};
   }
 
+  // Compact exact source-number inventory from SQL manual_timetable_templates,
+  // Yurikamome, source revision 2025-10-18, audited 2026-11-30.
+  // Regenerate with supabase/queries/yurikamome_train_number_png_evidence_20261130.sql
+  // (calendar_urn, string_agg(train_number,' ' order by train_number)).
+  // No need to load the large global number index for this line.
+  var yurikamomeReferenceNumbers = {
+    weekday: " 1000 1001 1002 1003 1004 1005 1006 1007 1008 1010 1012 1014 1016 1017 1018 1019 1020 1021 1022 1023 1024 1025 1027 1029 1031 1034 1039 1041 1100 1102 1104 1106 1108 1109 1110 1111 1112 1113 1114 1115 1117 1119 1121 1123 1125 1126 1127 1128 1129 1130 1131 1200 1201 1202 1203 1204 1205 1206 1207 1209 1211 1213 1215 1216 1217 1218 1219 1220 1221 1222 1223 1224 1225 1226 1228 1230 1301 1303 1305 1307 1308 1309 1310 1311 1312 1313 1314 1315 1316 1318 1320 1322 1324 1326 1327 1328 1329 1330 1331 1400 1401 1402 1403 1404 1405 1406 1407 1408 1410 1412 1414 1416 1417 1418 1419 1420 1421 1422 1423 1425 1427 1429 1431 1500 1502 1504 1506 1508 1509 1510 1511 1512 1513 1514 1515 1516 1517 1519 1521 1523 1524 1525 1526 1527 1528 1529 1530 1531 1600 1601 1602 1603 1604 1605 1606 1607 1608 1609 1611 1613 1615 1617 1618 1619 1620 1621 1622 1623 1624 1625 1626 1628 1630 1632 1633 1634 1635 1636 1638 1700 1701 1702 1703 1705 1707 1709 1710 1711 1712 1713 1714 1715 1716 1717 1718 1719 1720 1722 1724 1726 1727 1728 1729 1730 1731 1732 1733 1734 1736 1737 1738 1739 1740 1741 1801 1803 1804 1805 1806 1807 1808 1809 1810 1811 1812 1813 1814 1816 1818 1820 1821 1822 1823 1825 1826 1827 1828 1829 1831 1832 1834 1835 1837 1839 1840 1841 1902 1903 1904 1905 1906 1908 1910 1912 1914 1915 1916 1917 1918 1919 1920 1921 1923 1927 1929 1930 1931 1932 1933 1935 1936 1937 1938 1939 1940 2002 2004 2006 2007 2010 2011 2012 2013 2014 2015 2019 2021 2022 2023 2026 2027 2028 2029 2030 2031 2033 2034 2036 2038 2040 2041 2104 2105 2106 2107 2110 2111 2113 2115 2118 2119 2120 2121 2122 2123 2126 2128 2130 2132 2133 2136 2137 2138 2139 2141 2205 2207 2211 2212 2213 2214 2218 2220 2222 2227 2228 2229 2230 2231 2238 2239 2240 2241 2304 2305 2306 2307 2310 2312 2314 2315 2318 2319 2323 2329 2339 2340 2404 2406 2411 2413 2415 2428 510 511 516 517 520 521 525 530 531 536 538 539 541 604 605 608 610 612 616 617 621 624 625 628 629 629A 630 631 634 636 637 639 640 641 700 702 703 704 705 706 708 709 710 711 712 713 715 717 718 719 720 721 722 723 724 725 726 727 728 730 732 733 734 735 737 738 739 740 741 800 801 802 803 804 805 807 809 811 813 814 815 816 817 818 819 820 821 822 824 826 827 828 829 830 831 832 834 835 836 837 838 839 840 901 903 905 906 907 908 909 910 911 912 913 914 915 916 918 920 922 923 924 925 926 927 928 929 930 931 932 933 935 936 937 938 940 941 ",
+    holiday: " 1000 1002 1004 1006 1008 1009 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019 1021 1023 1025 1027 1028 1029 1030 1031 1032 1033 1034 1035 1036 1037 1100 1101 1102 1103 1104 1105 1106 1107 1108 1109 1110 1111 1113 1115 1117 1119 1120 1121 1122 1123 1124 1125 1126 1127 1128 1129 1130 1132 1134 1136 1200 1201 1202 1203 1205 1207 1209 1211 1212 1213 1214 1215 1216 1217 1218 1219 1220 1221 1222 1224 1226 1228 1230 1231 1232 1233 1234 1235 1236 1237 1301 1303 1304 1305 1306 1307 1308 1309 1310 1311 1312 1313 1314 1316 1318 1320 1322 1323 1324 1325 1326 1327 1328 1329 1330 1331 1332 1333 1334 1335 1337 1400 1401 1402 1403 1404 1405 1406 1407 1408 1410 1412 1414 1415 1416 1417 1418 1419 1420 1421 1422 1423 1424 1425 1427 1429 1431 1433 1435 1436 1437 1500 1502 1504 1506 1508 1509 1510 1511 1512 1513 1514 1515 1516 1517 1519 1521 1523 1525 1526 1527 1528 1529 1530 1531 1532 1533 1534 1535 1536 1600 1601 1602 1603 1604 1605 1606 1607 1608 1609 1611 1613 1615 1617 1618 1619 1620 1621 1622 1623 1624 1625 1626 1627 1628 1630 1632 1634 1636 1637 1700 1701 1703 1705 1707 1709 1710 1711 1712 1713 1714 1715 1716 1717 1718 1719 1720 1722 1724 1726 1728 1729 1730 1731 1732 1733 1734 1735 1736 1737 1801 1802 1803 1804 1805 1806 1807 1808 1809 1810 1811 1812 1814 1816 1818 1820 1821 1822 1823 1824 1825 1826 1827 1828 1829 1830 1831 1833 1835 1837 1900 1902 1903 1904 1906 1908 1910 1912 1913 1914 1915 1916 1917 1920 1921 1922 1923 1925 1927 1931 1932 1933 1934 1935 1936 1937 2002 2004 2005 2006 2007 2008 2009 2010 2011 2012 2013 2015 2017 2021 2024 2025 2026 2027 2030 2031 2032 2033 2034 2036 2102 2103 2104 2105 2106 2107 2109 2111 2113 2114 2115 2116 2117 2120 2121 2124 2125 2126 2130 2132 2134 2135 2136 2137 2203 2205 2207 2208 2209 2210 2211 2212 2216 2220 2224 2227 2230 2231 2232 2233 2236 2237 2302 2303 2304 2305 2306 2308 2310 2312 2313 2316 2317 2325 2331 2337 2402 2404 2407 2411 2413 2430 504 505 508 512 513 518 519 520 521 525 529 536 537 600 601 604 606 608 609 612 613 619 621 624 625 628 629 630 631 631A 636 637 700 701 702 704 705 707 709 713 714 715 718 719 720 721 724 725 726 728 730 734 736 801 803 805 806 807 808 809 812 813 814 815 816 817 818 820 824 826 827 828 829 830 831 834 835 837 900 901 902 903 904 905 906 907 908 910 911 912 914 916 917 918 919 920 921 922 923 924 925 926 927 929 931 933 935 936 937 "
+  };
+  function lookupYurikamomeFleetIllustration(p) {
+    if (!p || String(p.positionLineId || p.lineId || "") !== "Yurikamome" ||
+        String(p.displayLineId || p.positionLineId || p.lineId || "") !== "Yurikamome" ||
+        p.sourceRailway !== "odpt.Railway:Yurikamome.Yurikamome" ||
+        !["supabase-train-run","train-timetable","realtime-api"].includes(p.positionSource) ||
+        (p.positionSource === "realtime-api" ? p.estimated === true : p.estimated !== true) ||
+        p.vehicleIdentityStatus === "EXACT" ||
+        p.vehicleResolvedUpstream === true || p.vehicleResolvedFromRealtime === true ||
+        p.actualVehicleConfirmed === true || p.vehicleFormationId || p.vehicleFormationConflict ||
+        p.vehicleArtworkConflict || p.physicalCarEvidenceConflict ||
+        (p.vehicleResolution && (p.vehicleResolution.identityStatus === "EXACT" ||
+          p.vehicleResolution.physicalCarEvidenceConflict === true)) ||
+        (Array.isArray(p.vehicleFormationCandidates) && p.vehicleFormationCandidates.length) ||
+        (p.vehiclePlan && p.vehiclePlan.confirmed === true)) return null;
+    var operator = String(p.trainOperator || p.operator || "").replace(/^odpt\.Operator:/,"");
+    if (operator && operator !== "Yurikamome") return null;
+    var date = String(p.serviceDate || "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < "2025-10-18") return null;
+    var cal = String(p.calendarType || p.calendar_urn || p.calendarUrn || "").toLowerCase();
+    cal = /(?:^|[:.])weekday$/.test(cal) ? "weekday" :
+      /(?:^|[:.])(?:saturdayholiday|saturday|sunday|holiday)$/.test(cal) ? "holiday" : "";
+    var number = String(p.trainNumber || "");
+    if (!/^[0-9]{3,4}A?$/.test(number) || !cal ||
+        yurikamomeReferenceNumbers[cal].indexOf(" "+number+" ") < 0) return null;
+    // Choose the larger fleet (18 of 26 sets) as a stable illustration,
+    // NOT a model assignment derived from the service number. The dated
+    // third-party 1306 report is reference-only, restricted to its own date.
+    var datedReport = date === "2026-05-09" && cal === "holiday" && number === "1306";
+    var model = datedReport ? "ゆりかもめ7500系" : "ゆりかもめ7300系";
+    var record = CANONICAL_VEHICLES[datedReport ? "planned-stock-library-32" : "planned-stock-library-31"];
+    var png = normalizeGalleryPngPath(record && record.asset);
+    var garage = window.VehicleGaragePngMap;
+    if (!png || !garage || typeof garage.matchModelPath !== "function" ||
+        !garage.matchModelPath(model,png,"Yurikamome")) return null;
+    return {kind:"vehicle",iconSrc:png,planned:true,illustrative:true,
+      representativeOnly:true,referenceOnly:true,actualVehicleConfirmed:false,
+      illustrationRole:datedReport ? "yurikamome-dated-c-report-not-actual" :
+        "yurikamome-mixed-fleet-reference-not-actual",
+      candidateModels:["ゆりかもめ7300系","ゆりかもめ7500系"],illustrationModel:model,
+      sourceUrl:datedReport ? "https://raillab.jp/record/906331" :
+        "https://www.yurikamome.co.jp/feature/vehicle/"};
+  }
+
   // Tojo/Ogose use ONE concrete, scoped PNG per published train/working
   // class. The lookup never guesses a physical carset. Independently verified
   // actual vehicle identities always win before this projection is attempted.
@@ -6224,6 +6276,14 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       (p.vehicleResolvedUpstream === true ||
        (p.vehicleResolvedUpstream == null && p.vehicleResolution &&
         p.vehicleResolution.identityStatus === "EXACT")));
+    // Reference images are renderer-only. A proven physical identity still
+    // uses the normal exact-artwork path; an unresolved service must never
+    // fall through to an unrelated PNG or turn a conflict into a picture.
+    if (p && contextLineId === "Yurikamome" && !identityConfirmed) {
+      var yuriRef = !artworkFailed ? lookupYurikamomeFleetIllustration(p) : null;
+      return yuriRef || {kind:"unresolved",iconSrc:"",referenceOnly:true,
+        actualVehicleConfirmed:false,reason:"yurikamome-reference-unavailable"};
+    }
     // GTFS numbers prove a service, not its particular paint or formation.
     // Show the ordinary 8000 PNG only as a labelled series illustration.
     // 81111F grape-brown remains reserved for independently proven 81111F.

@@ -1480,6 +1480,20 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       ? Object.assign({}, p, {_markerSpec:spec}) : p, lineId);
     if (!spec || spec.illustrative !== true) return title;
     var lang = window.currentLang || "ja";
+    if (spec.illustrationRole === "yurikamome-mixed-fleet-reference-not-actual" ||
+        spec.illustrationRole === "yurikamome-dated-c-report-not-actual") {
+      var datedYuri = spec.illustrationRole === "yurikamome-dated-c-report-not-actual";
+      var yuriModel = String(spec.illustrationModel || "");
+      var yuriNote = /^zh/.test(lang) ? "车辆参考图："+yuriModel+
+        (datedYuri?"（当日第三方C级记录；实车未确认）":"（7300／7500系混合运用；实际车型及编组未确认）") :
+        lang==="en" ? "Fleet illustration: "+yuriModel+
+        (datedYuri?" (dated grade C report; actual stock unconfirmed)":" (mixed 7300/7500 fleet; actual model and formation unconfirmed)") :
+        lang==="ko" ? "차량 참고 그림: "+yuriModel+
+        (datedYuri?" (해당일 C등급 기록, 실차 미확인)":" (7300/7500계 혼합 운용, 실제 차종 및 편성 미확인)") :
+        "車両参考図："+yuriModel+
+        (datedYuri?"（当日の第三者C級記録・実車未確認）":"（7300・7500系共通運用・実車種及び編成未確認）");
+      return title ? title+" · "+yuriNote : yuriNote;
+    }
     if(spec.illustrationRole==="tobu-branch-working-fleet-example-not-observed") {
       // The numbered A/B/C/nD timetable service uses a rotating shared
       // 10000/10030 fleet. Its representative PNG is NOT today's vehicle.
