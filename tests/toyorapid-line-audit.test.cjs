@@ -24,12 +24,15 @@ test('Keisei main transfer and verified Tozai through boundary remain separate',
   assert.deepEqual(l.throughServices,['Tozai']);
   assert.deepEqual(l.serviceBoundaries.find(x=>x.lineId==='Tozai').handoverStations,['Nishi-Funabashi']);
 });
-test('Keiyo and Keisei Matsudo are passenger-only presentation hints',()=>{
+test('Keiyo stays passenger-only; Matsudo is a registered passenger transfer',()=>{
   const hints=l.presentation.mapPassengerConnections;
   assert.deepEqual(hints.map(x=>[x.station,x.lineId]),[['Nishi-Funabashi','Keiyo'],['Kita-Narashino','KeiseiMatsudo']]);
   assert.ok(d.lines.Keiyo);
-  assert.equal(d.lines.KeiseiMatsudo,undefined);
-  assert.equal(l.transferStations.some(x=>x.lineId==='Keiyo'||x.lineId==='KeiseiMatsudo'),false);
+  assert.equal(d.lines.KeiseiMatsudo.stations.length,24);
+  assert.equal(d.lines.KeiseiMatsudo.timetableDataStatus,'station_topology_only');
+  assert.ok(l.transferStations.some(x=>x.station==='Kita-Narashino'&&x.lineId==='KeiseiMatsudo'&&x.type==='out'));
+  assert.ok(!l.throughServices.includes('KeiseiMatsudo'));
+  assert.equal(l.transferStations.some(x=>x.lineId==='Keiyo'),false);
   for(const h of hints)assert.ok(h.evidence.startsWith('https://'));
   const source=fs.readFileSync('js/trains-data.js','utf8');
   assert.match(source,/mapPassengerConnections/);

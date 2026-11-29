@@ -1837,6 +1837,13 @@
       "timetable_api_enabled": false,
       "realtime_position_api_enabled": false,
       "sql_planned_fallback_enabled": false
+    },
+    {
+      "id": "KeiseiMatsudo",
+      "timetable_operator": "Keisei",
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
     }
   ],
   "line_stations": {
@@ -3916,7 +3923,6 @@
       "Funabashi-Keibajo",
       "Yatsu",
       "Keisei-Tsudanuma",
-      "Keisei-Narashino",
       "Keisei-Ohkubo",
       "Mimomi",
       "Yachiyodai",
@@ -7745,6 +7751,32 @@
       "YSL-Uminokoen-Minamiguchi",
       "YSL-Nojimakoen",
       "Kanazawa-Hakkei"
+    ],
+    "KeiseiMatsudo": [
+      "Keisei-Tsudanuma",
+      "Shin-Tsudanuma",
+      "Maebara",
+      "Yakuendai",
+      "Keisei-Narashino",
+      "Kita-Narashino",
+      "Takane-Kido",
+      "Takane-Kodan",
+      "Takifudo",
+      "Misaki-Chiba",
+      "Futawa-Mukodai",
+      "Kamagaya-Daibutsu",
+      "Hatsutomi",
+      "Shin-Kamagaya",
+      "Kita-Hatsutomi",
+      "Kunugiyama",
+      "Motoyama-Chiba",
+      "Goko",
+      "Tokiwadaira",
+      "Yabashira",
+      "Minoridai",
+      "Matsudo-Shinden",
+      "Kami-Hongo",
+      "Matsudo"
     ]
   },
   "vehicle_image_assets": [
@@ -15065,6 +15097,17 @@
       "requires_exact_roster": true,
       "actual_vehicle_confirmed": false,
       "source_url": "https://timetables.jreast.co.jp/2611/timetable-v/249d1.html"
+    }
+  ],
+  "partial_refreshes": [
+    {
+      "date": "2026-11-30",
+      "scope": [
+        "railway_lines.KeiseiMatsudo",
+        "line_stations.KeiseiMatsudo",
+        "line_stations.Keisei"
+      ],
+      "source": "Production SQL readback after a3b3cf6 and 95468d5; other snapshot rows retain their original evidence date."
     }
   ]
 }
