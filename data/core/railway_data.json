@@ -19777,6 +19777,12 @@
           "toStation": "Yabashira",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Minami-Nagareyama",
+          "lineId": "TsukubaExpress",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "武藏野线",
@@ -37975,6 +37981,12 @@
           "lineId": "TobuSkytree",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Minami-Nagareyama",
+          "lineId": "Musashino",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "筑波快线",
@@ -37991,7 +38003,23 @@
         "lineIds": [
           "TsukubaExpress"
         ],
-        "operatorGroup": "TSUKUBA_EXPRESS"
+        "operatorGroup": "TSUKUBA_EXPRESS",
+        "mapPassengerConnections": [
+          {
+            "station": "Moriya",
+            "lineId": "KantoJoso",
+            "nameJa": "関東鉄道常総線",
+            "nameZh": "关东铁道常总线",
+            "nameEn": "Kantō Railway Jōsō Line",
+            "nameKo": "간토 철도 조소선",
+            "note": {
+              "ja": "路線図未収録",
+              "zh": "线路暂未收录",
+              "en": "Line not yet covered",
+              "ko": "노선 미수록"
+            }
+          }
+        ]
       },
       "serviceBoundaries": []
     },
