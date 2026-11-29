@@ -67,3 +67,26 @@ Official 2026-11-25 announcement: https://www.mir.co.jp/assets_rti/pdf/ed266d107
 - Main 972a99641e7bda4e9b9e7079f6df0844df87c247 extends existing date-scope regression tests; ten tests pass in an isolated JS harness. Full estimator executed with simulated 2026-12-05 00:20:30 JST gives one 5451 estimated position at station index 6 (Rokucho), service date Dec 4. Stale previous-day row rejected; synthetic year-end calendar fixture admits the holiday row, rejects weekday row and rejects holiday override when status is stale.
 - Main 3ef8b766f448cb9185dfd007fb9dcad4db9cffbf synchronizes the lazy script cache version with the new Git blob SHA. No SQL or Edge changes this round.
 - Direct external HTTP endpoint requests for Dec 4 and Dec 30 could not be fetched; native browser/Pages deployment and live response verification are not claimed. Regular full-stop clocks and Nov 22 event service remain outstanding.
+
+### November 22 event service and regular departure-clock audit
+
+Official operator announcement dated Nov 18: https://www.mir.co.jp/topics/2026/1122_1.html .
+Operator's Sep 25 releases (published by the operator on PR Times):
+- https://prtimes.jp/main/html/rd/p/000000062.000179531.html — Kashiwa event: 15 Akihabara–Moriya and 2 Yashio–Moriya outbound extra SemiRapid trains, 15 Moriya–Akihabara inbound extras; 17 outbound and 15 inbound Rapid extra stops at KashiwanohaCampus.
+- https://prtimes.jp/main/html/rd/p/000000061.000179531.html — marathon: two outbound ordinary trains extended from Moriya to Tsukuba, one inbound ordinary extended to start at Tsukuba, and one additional Tsukuba–Moriya ordinary. Four outbound morning and seven inbound Rapid extra stops at KenkyuGakuen (two morning, five midday).
+- Combined: 33 additional trains, three extensions of existing trains, and 43 station-stop changes (not 43 distinct trains; announcements explicitly overlap).
+- SQL readback: 843 TX templates (463 recurring Weekday, 378 recurring SaturdayHoliday, two December/January dated extras), zero templates whose operating_dates include 2026-11-22. Existing November 22 response cannot be treated as a complete reconstruction of that day's service.
+- Operator release appendices were inaccessible; the marathon appendix had a Sep 30 correction reported at https://ibatoco.jp/events/tsukuba-marathon-2026/ . Do not create historical train numbers, stop times, actual formations or duplicate extended itineraries based only on announcement counts. Do not add recurring service rows. Date-specific additions, extensions and extra stops require distinct reconciliation against the canonical source IDs before import.
+
+Regular station departure multiset reconciliation (read-only, excludes dated extras; service-day midnight normalization; no claim of train-number-to-clock parity):
+| Calendar | Station/direction | Published indexed station departures | SQL departures | Source-only | SQL-only |
+|---|---|---:|---:|---:|---:|
+| Weekday | Akihabara outbound | 229 | 229 | 0 | 0 |
+| Weekday | ShinOkachimachi inbound | 227 | 227 | 0 | 0 |
+| SaturdayHoliday | ShinOkachimachi inbound | 201 | 186 | 15 | 0 |
+
+Sources: https://transfer-train.navitime.biz/tx/trains-timetable?direction=1&lang=ja&target=weekday ; https://transfer-train.navitime.biz/tx/timetable?direction=0&line=1&station=9216&target=weekday ; https://transfer-train.navitime.biz/tx/timetable?direction=0&line=1&station=9216&target=holiday .
+Holiday source-only clocks: 09:50, and :21/:51 each hour 10–16. These are not yet established missing regular trains. Indexed station timetable has 201 departures while the operator train-by-train holiday inbound list previously reconciled only 190 total line templates (https://transfer-train.navitime.biz/tx/trains-timetable?direction=0&target=holiday). The 15-clock discrepancy equals the 15 Kashiwa event inbound extras, and the dated Navitime itinerary for Nov 22 includes 09:50 SemiRapid while the Nov 23 holiday itinerary's indexed 09-hour sequence lacks it:
+- https://www.navitime.co.jp/diagram/depArrTimeList?arrival=00003494&date=2026-11-22&departure=00009216&hour=09&line=00001066&updown=0
+- https://www.navitime.co.jp/diagram/depArrTimeList?arrival=00003494&date=2026-11-23&departure=00009216&hour=9&line=00001066&updown=0
+This suggests event-day source contamination, not conclusive proof of all 15 identities. Keep the regular SQL roster unchanged and coverage unverified. Resolve against explicit-date source or corrected official appendix; no runtime, fleet, or SQL writes in this round. Public source direct open and PDF screenshot failed; indexed source comparison is provisional.
