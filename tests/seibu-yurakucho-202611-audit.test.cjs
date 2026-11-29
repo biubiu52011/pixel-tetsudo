@@ -73,3 +73,20 @@ test('verified through ownership may show catalog artwork but cannot map interna
   for(const f of ['東京メトロ/東京メトロ_10000系.png','東京メトロ/東京メトロ_17000系.png','東急電鉄/東急電鉄_5050系.png','横浜高速鉄道/横浜高速鉄道_Y500系.png'])
     assert.ok(fs.existsSync('images/列车/'+f),f);
 });
+
+
+test('Yurakucho legacy overlap selects only exact outbound prefix candidate, quarantines divergent alternatives',()=>{
+ const edge=fs.readFileSync('supabase/functions/train-runs/index.ts','utf8');
+ const block=edge.split('// BEGIN SEIBU_CHICHIBU_LEGACY_CONFLICT_QUARANTINE')[1].split('// END SEIBU_CHICHIBU_LEGACY_CONFLICT_QUARANTINE')[0];
+ const base={line_key:'Yurakucho_Seibu',source_path:'data/timetables/Yurakucho_Seibu-manual.js',operating_dates:null,source_revision_date:null,calendar_urn:'holiday',direction_urn:'odpt.RailDirection:Outbound',train_type_urn:'local'};
+ const templates=[{...base,id:1,train_number:'SYO001'},{...base,id:2,train_number:'SYR-T123D'},{...base,id:3,train_number:'SYO002'},{...base,id:4,train_number:'SYR-T124D'},{...base,id:5,train_number:'SYO003',operating_dates:['2026-11-30']}];
+ const resolution=new Map(templates.map(t=>[t.id,{group_evidence:'source_only',timetable_validity:'undated_not_current_verified'}]));
+ const dep=(station,clock)=>({departure_station_urn:'odpt.Station.'+station,departure_clock:clock});
+ const arr=(station,clock)=>({arrival_station_urn:'odpt.Station.'+station,arrival_clock:clock});
+ const a=dep('Kotake-Mukaihara','06:00'),b=dep('Shin-Sakuradai','06:03'),c=arr('Nerima','06:06');
+ const d=dep('Kotake-Mukaihara','07:00'),e=dep('Shin-Sakuradai','07:03');
+ const stops=new Map([[1,[a,b]],[2,[a,b,c]],[3,[d,e]],[4,[d,dep('Shin-Sakuradai','07:04'),arr('Nerima','07:07')]],[5,[a,b]]]);
+ const out=JSON.parse(vm.runInNewContext(block+';JSON.stringify({ids:templates.map(t=>t.id),fragments:suppressedSeibuYurakuchoFragments,conflicts:suppressedSeibuYurakuchoConflicts})',{lineId:'Yurakucho_Seibu',selectedRevision:null,templates:templates.slice(),sourceResolution:resolution,byTemplate:stops}));
+ assert.deepEqual(out,{ids:[2,5],fragments:1,conflicts:2});
+ assert.match(edge,/suppressed_seibu_yurakucho_legacy_fragments: suppressedSeibuYurakuchoFragments/);
+});

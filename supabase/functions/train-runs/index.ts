@@ -741,12 +741,14 @@ async function readManualTemplateRuns(
   // until independently dated stop evidence resolves the conflict. Scope this
   // to the known undated import, not later official or dated sources.
   let suppressedSeibuChichibuConflicts = 0;
-  if (lineId === "SeibuChichibu" && !selectedRevision) {
+  let suppressedSeibuYurakuchoFragments = 0;
+  let suppressedSeibuYurakuchoConflicts = 0;
+  if (["SeibuChichibu","Yurakucho_Seibu"].includes(lineId) && !selectedRevision) {
     const groups = new Map();
     for (const t of templates) {
       const evidence = sourceResolution.get(t.id);
-      if (t.line_key !== "SeibuChichibu" ||
-          t.source_path !== "data/timetables/SeibuChichibu-manual.js" ||
+      if (t.line_key !== lineId ||
+          t.source_path !== "data/timetables/"+lineId+"-manual.js" ||
           t.operating_dates != null || t.source_revision_date != null ||
           evidence?.group_evidence !== "source_only" ||
           evidence?.timetable_validity !== "undated_not_current_verified") continue;
@@ -760,10 +762,34 @@ async function readManualTemplateRuns(
       groups.set(key,group);
     }
     const excluded = new Set();
+    const byId = new Map(templates.map(t => [t.id,t]));
+    const signature = s => JSON.stringify([s.arrival_station_urn ?? null,
+      s.departure_station_urn ?? null,s.arrival_clock ?? null,s.departure_clock ?? null]);
     for (const group of groups.values()) {
-      if (group.length > 1) for (const id of group) excluded.add(id);
+      if (group.length < 2) continue;
+      if (lineId === "Yurakucho_Seibu" && group.length === 2) {
+        const short = group.find(id => (byTemplate.get(id)||[]).length === 2);
+        const long = group.find(id => (byTemplate.get(id)||[]).length === 3);
+        if (short != null && long != null) {
+          const s=byTemplate.get(short)||[], l=byTemplate.get(long)||[];
+          const route=l.map(stop => stop.arrival_station_urn || stop.departure_station_urn);
+          // Exact outbound historical prefix only, never a verified merge.
+          if (/^SYO\d+$/.test(byId.get(short)?.train_number||"") &&
+              /^SYR-T\d+[A-Z]?$/.test(byId.get(long)?.train_number||"") &&
+              byId.get(long)?.direction_urn === "odpt.RailDirection:Outbound" &&
+              JSON.stringify(route) === JSON.stringify(["odpt.Station.Kotake-Mukaihara",
+                "odpt.Station.Shin-Sakuradai","odpt.Station.Nerima"]) &&
+              s.every((stop,i) => signature(stop) === signature(l[i]))) {
+            excluded.add(short);
+            suppressedSeibuYurakuchoFragments++;
+            continue;
+          }
+        }
+      }
+      for (const id of group) excluded.add(id);
+      if (lineId === "Yurakucho_Seibu") suppressedSeibuYurakuchoConflicts += group.length;
     }
-    suppressedSeibuChichibuConflicts = excluded.size;
+    if (lineId === "SeibuChichibu") suppressedSeibuChichibuConflicts = excluded.size;
     templates = templates.filter(t => !excluded.has(t.id));
   }
   // END SEIBU_CHICHIBU_LEGACY_CONFLICT_QUARANTINE
@@ -5454,7 +5480,7 @@ function resolveJrEastShinkansenNumber(t: any, serviceDate: string, firstStop: a
       };
     }
   }
-  let omittedIncompleteRuns = suppressedOsakaStationFragments + suppressedSeibuChichibuConflicts + suppressedClockReversalRuns + suppressedUnverifiedOsakaHigashiSpecialSources + result.length - validRuns.length;
+  let omittedIncompleteRuns = suppressedOsakaStationFragments + suppressedSeibuChichibuConflicts + suppressedSeibuYurakuchoFragments + suppressedSeibuYurakuchoConflicts + suppressedClockReversalRuns + suppressedUnverifiedOsakaHigashiSpecialSources + result.length - validRuns.length;
   // A source may contain unusable upstream rows intentionally omitted from SQL.
   // Preserve that partial status rather than claiming full line coverage.
   if (selectedCalendar) {
@@ -5552,6 +5578,8 @@ function resolveJrEastShinkansenNumber(t: any, serviceDate: string, firstStop: a
     omitted_incomplete_runs: omittedIncompleteRuns,
     suppressed_station_only_source_fragments: suppressedOsakaStationFragments,
     suppressed_seibu_chichibu_legacy_conflicts: suppressedSeibuChichibuConflicts,
+    suppressed_seibu_yurakucho_legacy_fragments: suppressedSeibuYurakuchoFragments,
+    suppressed_seibu_yurakucho_legacy_conflicts: suppressedSeibuYurakuchoConflicts,
     suppressed_unverified_osaka_higashi_special_sources: suppressedUnverifiedOsakaHigashiSpecialSources,
     suppressed_non_midnight_clock_reversal_runs: suppressedClockReversalRuns,
     runs: validRuns });

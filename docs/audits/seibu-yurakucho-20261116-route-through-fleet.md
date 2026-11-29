@@ -44,3 +44,7 @@ node tools/train-major-fleet-presets.test.cjs
 node data/core/generate-all.js --check
 node scripts/sync-page-scripts.cjs --check
 ```
+
+## 2026-11-30 legacy fragment reconciliation
+
+Production SQL: 550 weekday / 499 holiday templates; all 1,049 independent canonical IDs are undated source-only. 141 weekday and 130 holiday pairs share calendar, direction, type, first departure station and clock. No pair has an identical full stop signature. 121 weekday and 115 holiday pairs have an exact two-stop prefix of a three-stop outbound Kotake-Mukaihara–Shin-Sakuradai–Nerima source (SYO / SYR-T); 20 weekday and 15 holiday pairs differ. The existing Chichibu conflict projection is reused: suppress only the matching short fragment in the 236 exact-prefix pairs, and both alternatives in the 35 divergent pairs. No source identity is merged or upgraded, and all SQL rows remain. Expected omissions before other checks: 161 weekday / 145 holiday; remaining candidates 389 / 354. Unmatched fragments and retained three-stop candidates are still historical, not current date-verified. All 85 former F-Liner labels remain free of Tobu candidates. No PNG or real-time claims authorized.
