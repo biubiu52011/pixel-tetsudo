@@ -29,3 +29,15 @@
 - All 841 templates have one distinct canonical train member; 12,708 source stop records, zero insufficient timed station templates or suspect clock-order events according to published quality view. Number-set parity does not verify all station clocks, dated service, actual vehicle assignments or full-day acceptance.
 - Production ODPT datasets: https://ckan.odpt.org/dataset/r_train_timetable-mir (JSON), https://ckan.odpt.org/dataset/train-mir (GTFS), https://ckan.odpt.org/dataset/r_train_gtfs_rt-odpt_train-mir (Alert only, not VehiclePosition). Existing odpt-proxy already allowlists MIR production TrainTimetable. No credential or live authorized feed was obtained in this audit; do not enable untested API or position flags. TokyoGTFS staging route MIR.TsukubaExpress is already_covered with zero staged trips; it cannot serve as independent timetable evidence.
 - Source-version and all-stop timing acceptance remain pending; keep SQL planned fallback and actual-vehicle confirmation flags unchanged.
+
+## Year-end dated-service follow-up (2026-11-30 JST)
+
+Official 2026-11-25 announcement: https://www.mir.co.jp/assets_rti/pdf/ed266d107e9172f18a908ad6e176b6d6.pdf
+
+- Eight Friday railway service dates: 2026-12-04, 12-11, 12-18, 12-25; 2027-01-08, 01-15, 01-22, 01-29.
+- 5450: Moriya 23:12 → Akihabara 23:52 (Local); 5451: Akihabara 00:04 → Moriya 00:44 (Local, following civil day; retain the preceding Friday railway service date).
+- The operator publishes departure clocks for every intermediate station and terminal arrival; actual formation is not published.
+- 2026-12-30 through 2027-01-03 uses the Saturday/holiday timetable, including otherwise ordinary weekdays. No additional New Year's Eve overnight service.
+- SQL read-only check found neither number in TX manual templates/train_runs and no TX published dated exceptions. The current edge `filterDateScopedTemplates` does not gate explicit operating_dates for TX; inserting into the weekday template pool now would risk false recurring services. Do not import until the existing date filter and line-specific holiday calendar override are tested for TX, including the midnight rollover and exclusion on other dates. No actual-vehicle claims.
+- The normal 841-template number-set reconciliation is unchanged. This announcement does not establish all-stop clock parity for regular service.
+- Main commit 9804cae1522a1cc349c3d93e7a1e74c4688c97d9: Pages deploy, build, fleet/PNG verification, TX transfer and Kita-Senju C/JL regression checks passed (workflow logs reviewed).
