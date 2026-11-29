@@ -98,3 +98,28 @@ This suggests event-day source contamination, not conclusive proof of all 15 ide
 - Community event report https://4gousya.net/forums/post/137762 identifies Yashio–Moriya SemiRapid extras 4671/4673 on Nov 22. It links to operator PDF https://www.mir.co.jp/assets_rti/pdf/268075c520e37254a538535d3815f07e.pdf . Direct retrieval failed; no PDF pages available to inspect. Neither number exists in the current holiday SQL templates. Preserve as historical number leads only, not official clock or actual-fleet evidence.
 - Secondary marathon report https://shittetoku-lab.hatenablog.com/entry/2026/11/19/210448 identifies outbound Rapid 3001/3003/3005/3007 and event-only KenkyuGakuen arrival clocks 06:33/07:13/07:43/08:15. SQL regular template IDs 46335/46332/46331/46337 match the reported Akihabara departures 05:51/06:30/07:00/07:32, and none has a scheduled KenkyuGakuen stop. These are four existing trains requiring date-specific stop changes, not new train identities. Corrected operator attachment still unavailable; no changes to regular templates or historical date overrides.
 - Operator announcement index also confirmed at https://admin.mir.co.jp/company/release/2026/ and https://admin.mir.co.jp/topics/2026/1122_1.html . The station-page vs train-page discrepancy is resolved for the regular departure multiset only. Neither all-stop arrival clocks nor complete event reconstruction nor current fleet assignments are verified. No production SQL/Edge/JS changes in this follow-up.
+
+### Extended station departure reconciliation (sixth follow-up)
+
+Read-only SQL comparison of recurring templates (operating_dates IS NULL), normalized railway-day minutes, preserving multiplicity. New source comparisons:
+
+| Station | Calendar / direction | Published departure clocks | SQL clocks | Source-only | SQL-only |
+|---|---|---:|---:|---:|---:|
+| Akihabara | SaturdayHoliday outbound | 186 | 186 | 0 | 0 |
+| Moriya | Weekday inbound | 217 | 217 | 0 | 0 |
+| MinamiSenju | Weekday inbound | 227 | 227 | 0 | 0 |
+| Tsukuba | SaturdayHoliday inbound | 110 | 110 | 0 | 0 |
+| Miraidaira | SaturdayHoliday inbound | 80 | 78 | 2 | 0 |
+
+Sources (indexed published timetable tables, direct HTML JS shell not sufficient):
+- https://transfer-train.navitime.biz/tx/trains-timetable?direction=1&lang=ja&target=holiday
+- https://transfer-train.navitime.biz/tx/timetable?direction=0&line=1&station=3450&target=weekday
+- https://transfer-train.navitime.biz/tx/timetable?direction=0&line=1&station=9445&target=weekday
+- https://transfer-train.navitime.biz/tx/timetable?direction=0&lang=ja&line=1&station=9438&target=holiday
+- https://transfer-train.navitime.biz/tx/timetable?direction=0&line=1&station=9440&target=holiday
+
+Miraidaira source-only 07:26 Local Akihabara and 08:26 Local Moriya are explicitly present in the 2026-11-22 dated NAVITIME timetable (https://www.navitime.co.jp/diagram/timetable?lineId=00001066&node=00009440&time=2026-11-22), absent in the 2026-11-28 dated morning timetable (https://www.navitime.co.jp/diagram/timetable?lineId=00001066&node=00009440&time=2026-11-28). Regular holiday morning also corroborated by https://transit.yahoo.co.jp/timetable/29406/6920 . Operator announcement https://prtimes.jp/main/html/rd/p/000000061.000179531.html describes one inbound extension and one additional inbound train. Secondary report https://www.tsukubamon.jp/news/2026/11/09/81719 gives Tsukuba starts 07:13 Akihabara and 08:13 Moriya respectively. This supports event-day contamination of the indexed operator station page; do not add these clocks to recurring SQL. Exact historical train numbers and full stop clocks still not certified; 2025 marathon PDF is a different year and must not be used as 2026 identity evidence.
+
+Cumulative unique station/calendar/direction departure-clock matches: 1460 across eight scopes (229+186+227+186+217+227+110+78). The earlier 40 morning type/destination tuples overlap the 186 Akihabara holiday departures; do not add those again. Miraidaira's 78 shared clocks are consistent with recurring data but this is not full independently dated all-day parity. No whole-train clock pairing, arrival-clock completeness, actual vehicle proof or full-line acceptance implied.
+
+Reopened the official Nov 25 year-end PDF text, confirming both previously recorded extra itineraries. Screenshot retrieval failed (cache miss). Nov 22 corrected original appendix still unavailable. No production data, flags, or code modifications in this follow-up.
