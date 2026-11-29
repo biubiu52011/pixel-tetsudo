@@ -647,8 +647,8 @@ function applyData(data, i18n) {
 
   // file:// 协议：通过 <script> 标签加载生成的数据包。
   var FILE_BUNDLES = [
-    "../data/core/railway-data.file.js?v=40ca7c22359e",
-    "../data/core/station-i18n.file.js?v=746fd98828ed",
+    "../data/core/railway-data.file.js?v=b961e4a32e16",
+    "../data/core/station-i18n.file.js?v=53bded937f6b",
     "../data/core/tourism-data.file.js"
   ];
   function loadScript(url) {
