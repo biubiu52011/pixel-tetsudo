@@ -25773,7 +25773,7 @@
       "region": "Tokyo Area",
       "type": "straight",
       "image": "../images/鉄道/ゆりかもめ/ゆりかもめ.png",
-      "durationTotalMin": 30,
+      "durationTotalMin": 32,
       "branchOf": null,
       "stations": [
         "Shimbashi",
@@ -25794,6 +25794,11 @@
         "Toyosu"
       ],
       "durations": [
+        1,
+        3,
+        2,
+        1,
+        6,
         2,
         2,
         2,
@@ -25802,13 +25807,7 @@
         2,
         2,
         2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
+        1,
         2
       ],
       "throughServices": [],

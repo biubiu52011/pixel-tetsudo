@@ -100,3 +100,16 @@ test('Ogose Kawakado translation retains its official reading across languages',
   const bundled = fs.readFileSync('data/core/station-i18n.file.js', 'utf8');
   assert.ok(bundled.includes('"Kawa_kaku":{"ja":"川角","zh":"川角","ko":"카와카도","en":"Kawakado"}'));
 });
+
+// Official travel-time chart effective 2025-10-18.
+// https://www.yurikamome.co.jp/en/assets/pdf/station-timetable/required_timetable.pdf
+test('Yurikamome station intervals and official English names', () => {
+  const line=d.lines.Yurikamome;
+  assert.equal(line.stations.length,16);
+  assert.deepEqual(line.durations,[1,3,2,1,6,2,2,2,2,2,2,2,2,1,2]);
+  assert.equal(line.durations.length,line.stations.length-1);
+  assert.equal(line.durations.reduce((a,b)=>a+b,0),line.durationTotalMin);
+  assert.equal(line.durationTotalMin,32);
+  const expected={"Shimbashi":"Shimbashi","Shibaura-futo":"Shibaura-futo","Odaiba-kaihinkoen":"Odaiba-kaihinkoen","Tokyo-Big-Sight":"Tokyo Big Sight","Shijo-mae":"Shijo-mae","Shin-toyosu":"Shin-toyosu","Toyosu":"Toyosu"};
+  for (const [id,name] of Object.entries(expected)) assert.equal(names[id].en,name);
+});
