@@ -44,7 +44,10 @@ function getEnvelopes(csvText){
    out.push({...watch,min:a,max:b,suffix:x[6],format:x[7]});
   }
  }
- if(out.length!==WATCH.length)throw Error('Expected exactly 3 existing Tobu wide PNG references; got '+out.length);
+ for(const watch of WATCH){
+  if(!out.some(x=>x.model===watch.model))throw Error('Missing monitored PNG reference: '+watch.model);
+ }
+ // A PNG may have multiple disjoint exact bands. Never collapse gaps into a wide range.
  return out;
 }
 function inspect(records,sourceInfo={},envelopes=getEnvelopes(fs.readFileSync(CSV,'utf8'))){
@@ -70,12 +73,26 @@ function inspect(records,sourceInfo={},envelopes=getEnvelopes(fs.readFileSync(CS
   return {scope,count:codes.size,prefixCounts,suffixCounts,
    firstExamples:[...codes].sort((a,b)=>parseNumber(a).number-parseNumber(b).number||a.localeCompare(b)).slice(0,5)};
  });
- const matches=envelopes.map(e=>{
-  const matched=[...all.keys()].filter(x=>{const n=parseNumber(x);return !n.prefix&&n.suffix===e.suffix&&n.number>=e.min&&n.number<=e.max;})
+ const byModel=new Map();
+ for(const e of envelopes){
+  const group=byModel.get(e.model)||[];group.push(e);byModel.set(e.model,group);
+ }
+ const matches=[...byModel.values()].map(bands=>{
+  const e=bands[0];
+  const matched=[...all.keys()].filter(x=>bands.some(b=>{
+   const n=parseNumber(x);
+   // Keep digit-only and explicitly Metro-prefixed source formats distinct.
+   // No modulo aliasing, no artificial intervening numbers.
+   const form=b.format==='full'?!n.prefix&&n.suffix===b.suffix:
+    b.format==='metro-prefixed'&&/^[AB][0-9]{3,5}[A-Z]R?$/.test(n.code)&&
+      n.suffix.replace(/R$/,'')===b.suffix;
+   return form&&n.number>=b.min&&n.number<=b.max;
+  }))
    .sort((a,b)=>parseNumber(a).number-parseNumber(b).number||a.localeCompare(b));
   const railways=[...new Set(matched.flatMap(x=>[...all.get(x)].map(s=>s.split('|')[0])))].sort();
   // No automatic inference from a service's number or railway to its artwork.
-  return {model:e.model,png:e.png,referenceLine:e.line,referenceEnvelope:`${e.min}-${e.max}${e.suffix}`,
+  return {model:e.model,png:e.png,referenceLine:e.line,referenceEnvelope:bands.length===1?`${e.min}-${e.max}${e.suffix}`:`${bands.length} discrete reference bands`,
+   referenceBandCount:bands.length,
    matchedPublishedCodes:matched.length,codeExamples:matched.slice(0,24),observedRailways:railways,
    verifiedTrainToPng:0,modelFieldCrosswalkVerified:false,sourceComplete:!!sourceInfo.complete};
  });
@@ -91,7 +108,7 @@ function summary(data){
  s+='Status: **'+data.status+'**; input rows: '+(data.ingestedRecords||0)+
   '; unique numbers: '+(data.uniqueNumbers||0)+'; coverage: **'+(data.complete?'complete':'partial/unconfirmed')+'**.\n\n';
  s+='The following counts are **observed number-only candidates**, not PNG mappings.\n\n';
- s+='| Existing PNG | Wide reference envelope | Observed distinct matching codes | ODPT railway values | Confirmed vehicle IDs |\n|---|---|---:|---|---:|\n';
+ s+='| Existing PNG | Existing reference band(s) | Observed distinct matching codes | ODPT railway values | Confirmed vehicle IDs |\n|---|---|---:|---|---:|\n';
  for(const x of data.watched||[])s+='| '+x.model+' | '+x.referenceEnvelope+' | '+x.matchedPublishedCodes+
   ' | '+(x.observedRailways.join(', ')||'none')+' | 0 |\n';
  s+='\nGroups (railway / calendar / direction / trainType):\n\n';

@@ -105,3 +105,32 @@ test('a 1000-row scoped response remains incomplete instead of becoming a false 
  assert.equal(observation.failures.length,audit.SCOPES.length*audit.CALENDARS.length);
  assert.match(observation.failures[0].reason,/1000-row response cap/);
 });
+
+test('current inventory accepts disjoint rows per watched PNG without widening or duplicating models',()=>{
+ const fs=require('node:fs');
+ const inventory=fs.readFileSync(require('node:path').join(__dirname,'../data/audits/png-first-number-band-inventory-20261117.csv'),'utf8');
+ const bands=audit.getEnvelopes(inventory);
+ for(const watch of audit.WATCH)assert.ok(bands.some(b=>b.model===watch.model));
+ const observed=audit.inspect([],{complete:false},bands);
+ assert.equal(observed.watched.length,audit.WATCH.length);
+ assert.equal(observed.watched.reduce((n,x)=>n+x.referenceBandCount,0),bands.length);
+ assert.equal(observed.trainToPngAuthorized,0);
+});
+test('multiple exact metro bands preserve gaps and number format boundaries',()=>{
+ const bands=[
+  {...refs[0],min:452,max:452,format:'metro-prefixed'},
+  {...refs[0],min:456,max:456,format:'metro-prefixed'},
+  {...refs[0],min:452,max:452,format:'metro-prefixed'},
+  refs[1],refs[2]
+ ];
+ const r=audit.inspect([
+  train('A0452T','Isesaki'),train('B0456TR','Isesaki'),
+  train('A0454T','Isesaki'),train('0452T','Isesaki'),
+  train('C0452T','Isesaki'),train('A0401N','Utsunomiya'),train('0401N','Utsunomiya')
+ ],{},bands);
+ assert.equal(r.watched.length,3);
+ assert.equal(r.watched[0].referenceBandCount,3);
+ assert.deepEqual(r.watched[0].codeExamples,['A0452T','B0456TR']);
+ assert.deepEqual(r.watched[1].codeExamples,['0401N']);
+ assert.equal(r.trainToPngAuthorized,0);
+});
