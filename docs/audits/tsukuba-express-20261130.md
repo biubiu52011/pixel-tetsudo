@@ -41,3 +41,11 @@ Official 2026-11-25 announcement: https://www.mir.co.jp/assets_rti/pdf/ed266d107
 - SQL read-only check found neither number in TX manual templates/train_runs and no TX published dated exceptions. The current edge `filterDateScopedTemplates` does not gate explicit operating_dates for TX; inserting into the weekday template pool now would risk false recurring services. Do not import until the existing date filter and line-specific holiday calendar override are tested for TX, including the midnight rollover and exclusion on other dates. No actual-vehicle claims.
 - The normal 841-template number-set reconciliation is unchanged. This announcement does not establish all-stop clock parity for regular service.
 - Main commit 9804cae1522a1cc349c3d93e7a1e74c4688c97d9: Pages deploy, build, fleet/PNG verification, TX transfer and Kita-Senju C/JL regression checks passed (workflow logs reviewed).
+
+### Date-scope implementation follow-up
+
+- Read-only SQL recheck: 463 Weekday and 378 SaturdayHoliday templates; both have NULL revision_id, zero non-NULL operating_dates and neither extra train number.
+- Main b505d2daf22db59f5a66ecab8ee1c3da3e202f3b: existing serviceCalendars selects SaturdayHoliday only for TX and only 2026-12-30 through 2027-01-03 inclusive; filterDateScopedTemplates admits TX non-NULL operating_dates only on listed dates. Existing NULL recurrent rows and unrelated lines are unchanged.
+- Main ced8f4e61421584ad9f369d469487830dd4470f8 adds regression checks for all eight Friday service dates, non-operating dates, calendar boundaries, another line and 24-hour service-day clocks.
+- Isolated JS extraction: 33 initial assertions passed; all nine existing/new test cases also passed under an isolated JS harness (not a native Node CI or deployed Edge integration test).
+- The original official PDF could not be retrieved independently in this session. The date logic follows the previously documented official announcement. No 5450/5451 data import, canonical timetable identity creation, fleet change or live Edge deployment was performed. Confirm the full official stop clocks, source provenance, deployment and dated endpoint results before importing/activating extras.
