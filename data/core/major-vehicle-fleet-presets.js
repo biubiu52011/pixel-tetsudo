@@ -170,6 +170,14 @@
       lineIds:['KeiseiChiba','KeiseiChihara'],
       models:['京成3000形','京成3200形（2025年導入）','京成3500形'],
       sourceUrl:'https://www.keisei.co.jp/keisei/keisei_museum/pictbook/'},
+    // Official fleet guide and Matsudo/Chiba formation reference; no individual
+    // assignment. 3200 first entered Matsudo service on 2026-09-20:
+    // https://www.tetsudo.com/column/1678/
+    // 80000/N800/eligible 8800 through-service evidence: https://4gousya.net/line/8237.php
+    {id:'keisei-matsudo', operator:'Keisei', lineIds:['KeiseiMatsudo'],
+      models:['京成8800形','京成8900形','京成N800形','京成80000形','京成3200形（2025年導入）'],
+      serviceTypes:['Local'],
+      sourceUrl:'https://www.keisei.co.jp/keisei/keisei_museum/pictbook/'},
     {id:'keisei-kanamachi', operator:'Keisei', lineIds:['KeiseiKanamachi'],
       models:['京成3500形','京成3200形（2025年導入）'],
       sourceUrl:'https://www.keisei.co.jp/keisei/keisei_museum/pictbook/'},
@@ -846,6 +854,9 @@
           scopedPresetId = 'seibu-ikebukuro-western-local';
           scopedSourceUrl = 'https://www.seiburailway.jp/railway/encyclopedia/7000/';
         }
+      }
+      if (row.id === 'keisei-matsudo' && (!day || day < '2026-09-20')) {
+        models = models.filter(function(m){return m !== '京成3200形（2025年導入）';});
       }
       if (!models || !models.length) return null;
       return {

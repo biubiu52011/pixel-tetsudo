@@ -190,6 +190,15 @@ assert.equal(browser.MajorVehicleFleetPresets.lookup('KanazawaSeaside',
 assert.equal(browser.__auditResolvePlan('横浜シーサイドライン2000型',{
   lineId:'KanazawaSeaside',operator:'YokohamaSeasideLine'
 }).iconPath,'','do not borrow another operator PNG');
+// Matsudo is a five-model route candidate pool, not an actual car assignment.
+const matsudoType='odpt.TrainType:Keisei.Local';
+const matsudo=browser.MajorVehicleFleetPresets.lookup('KeiseiMatsudo','Keisei',matsudoType,{serviceDate:'2026-11-30'});
+assert.ok(matsudo && matsudo._fleetReferenceOnly && matsudo.planOverride===false);
+assert.deepEqual(Array.from(matsudo.vehicleCandidates),['京成8800形','京成8900形','京成N800形','京成80000形','京成3200形（2025年導入）']);
+const earlier=browser.MajorVehicleFleetPresets.lookup('KeiseiMatsudo','Keisei',matsudoType,{serviceDate:'2026-09-19'});
+assert.ok(!earlier.vehicleCandidates.includes('京成3200形（2025年導入）'));
+assert.equal(browser.MajorVehicleFleetPresets.lookup('KeiseiMatsudo','Keisei','odpt.TrainType:Keisei.Skyliner'),null);
+assert.equal(browser.MajorVehicleFleetPresets.lookup('KeiseiMatsudo','Tobu','odpt.TrainType:Tobu.Local'),null);
 const refs=[...new Set(
   [...source.matchAll(/(?:\.\.\/|\/)?images\/列车\/[^"'\r\n]+?\.png/g)]
     .map(m=>m[0].replace(/^(?:\.\.\/|\/)/,''))
