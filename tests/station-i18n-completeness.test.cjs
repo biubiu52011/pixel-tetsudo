@@ -109,3 +109,27 @@ test('Kanazawa Seaside Line: physical station order, reciprocal outside-gate tra
     assert.ok(d.lines[host].transferStations.some(x=>x.station===station&&x.lineId==='KanazawaSeaside'&&x.type==='out'));
   }
 });
+
+test('Keisei Matsudo: verified station topology, translations and transfer boundaries', () => {
+  const d=JSON.parse(read('data/core/railway_data.json'));
+  const names=JSON.parse(read('data/core/station_i18n.json'));
+  const id='KeiseiMatsudo', l=d.lines[id], main=d.lines.Keisei;
+  assert.deepEqual(l.stations, ['Keisei-Tsudanuma','Shin-Tsudanuma','Maebara','Yakuendai','Keisei-Narashino','Kita-Narashino','Takane-Kido','Takane-Kodan','Takifudo','Misaki-Chiba','Futawa-Mukodai','Kamagaya-Daibutsu','Hatsutomi','Shin-Kamagaya','Kita-Hatsutomi','Kunugiyama','Motoyama-Chiba','Goko','Tokiwadaira','Yabashira','Minoridai','Matsudo-Shinden','Kami-Hongo','Matsudo']);
+  assert.equal(main.stations.length,42);
+  assert.equal(main.stations[main.stations.indexOf('Keisei-Tsudanuma')+1],'Keisei-Ohkubo');
+  assert.equal(main.durations.length,41);
+  assert.equal(names['Keisei-Narashino'].ja,'習志野');
+  assert.ok(!d.stationLines['Keisei-Narashino'].includes('Keisei'));
+  assert.equal(l.timetableDataStatus,'station_topology_only');
+  assert.deepEqual(l.durations,[]);
+  assert.deepEqual(l.throughServices,[]);
+  for (const [index,station] of l.stations.entries()) {
+    assert.equal(d.lineStationOrder[id][station],index);
+    assert.ok(d.stationLines[station].includes(id));
+    assert.ok(Number.isFinite(d.stations[station].lat)&&Number.isFinite(d.stations[station].lng));
+    for(const lang of ['ja','zh','ko','en']) assert.ok(names[station][lang]);
+  }
+  assert.equal(l.transferStations.length,10);
+  for(const t of l.transferStations) assert.ok(d.lines[t.lineId].transferStations.some(x=>x.station===t.toStation && x.lineId===id && x.toStation===t.station));
+  assert.ok(l.transferStations.some(t=>t.station==='Yabashira' && t.toStation==='Shin-Yahashira' && t.type==='out'));
+});

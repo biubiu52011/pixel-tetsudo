@@ -17001,6 +17001,82 @@
     "Asakusa-TX": {
       "lat": 35.71393,
       "lng": 139.792455
+    },
+    "Shin-Tsudanuma": {
+      "lat": 35.690185,
+      "lng": 140.023727
+    },
+    "Maebara": {
+      "lat": 35.700655,
+      "lng": 140.02752
+    },
+    "Yakuendai": {
+      "lat": 35.7091,
+      "lng": 140.036705
+    },
+    "Takane-Kido": {
+      "lat": 35.726605,
+      "lng": 140.034985
+    },
+    "Takane-Kodan": {
+      "lat": 35.73042,
+      "lng": 140.029435
+    },
+    "Takifudo": {
+      "lat": 35.73801,
+      "lng": 140.026285
+    },
+    "Misaki-Chiba": {
+      "lat": 35.74918,
+      "lng": 140.02854
+    },
+    "Futawa-Mukodai": {
+      "lat": 35.753885,
+      "lng": 140.02373
+    },
+    "Kamagaya-Daibutsu": {
+      "lat": 35.757855,
+      "lng": 140.01394
+    },
+    "Hatsutomi": {
+      "lat": 35.771975,
+      "lng": 140.00046
+    },
+    "Kita-Hatsutomi": {
+      "lat": 35.776555,
+      "lng": 139.989805
+    },
+    "Kunugiyama": {
+      "lat": 35.78233,
+      "lng": 139.975675
+    },
+    "Motoyama-Chiba": {
+      "lat": 35.790325,
+      "lng": 139.975675
+    },
+    "Goko": {
+      "lat": 35.797285,
+      "lng": 139.96577
+    },
+    "Tokiwadaira": {
+      "lat": 35.80315,
+      "lng": 139.949435
+    },
+    "Yabashira": {
+      "lat": 35.791417,
+      "lng": 139.937497
+    },
+    "Minoridai": {
+      "lat": 35.789345,
+      "lng": 139.928785
+    },
+    "Matsudo-Shinden": {
+      "lat": 35.790655,
+      "lng": 139.92233
+    },
+    "Kami-Hongo": {
+      "lat": 35.78938,
+      "lng": 139.915835
     }
   },
   "lines": {
@@ -19279,6 +19355,13 @@
           "lineId": "JobanMain",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Matsudo",
+          "lineId": "KeiseiMatsudo",
+          "toStation": "Matsudo",
+          "type": "out",
+          "note": ""
         }
       ],
       "nameZh": "常磐快速线",
@@ -19687,6 +19770,13 @@
           "walkMinutesApprox": 8,
           "gateDistanceMetersApprox": 400,
           "evidenceUrl": "https://www.jreast.co.jp/press/2026/20260519_ho01.pdf"
+        },
+        {
+          "station": "Shin-Yahashira",
+          "lineId": "KeiseiMatsudo",
+          "toStation": "Yabashira",
+          "type": "out",
+          "note": ""
         }
       ],
       "nameZh": "武藏野线",
@@ -21575,6 +21665,13 @@
           "station": "Toride",
           "lineId": "JobanMain",
           "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Matsudo",
+          "lineId": "KeiseiMatsudo",
+          "toStation": "Matsudo",
+          "type": "out",
           "note": ""
         }
       ],
@@ -26829,7 +26926,6 @@
         "Funabashi-Keibajo",
         "Yatsu",
         "Keisei-Tsudanuma",
-        "Keisei-Narashino",
         "Keisei-Ohkubo",
         "Mimomi",
         "Yachiyodai",
@@ -26873,8 +26969,7 @@
         2,
         2,
         2,
-        2,
-        2,
+        4,
         2,
         3,
         2,
@@ -27029,6 +27124,13 @@
           "lineId": "Arakawa",
           "toStation": "Machiya_Eki_Mae",
           "note": "Machiya_Eki_Mae"
+        },
+        {
+          "station": "Keisei-Tsudanuma",
+          "lineId": "KeiseiMatsudo",
+          "toStation": "Keisei-Tsudanuma",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "本线",
@@ -27833,6 +27935,13 @@
           "lineId": "Hanzomon",
           "toStation": "Mitsukoshimae",
           "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tsudanuma",
+          "lineId": "KeiseiMatsudo",
+          "toStation": "Shin-Tsudanuma",
+          "type": "out",
           "note": ""
         }
       ],
@@ -30367,6 +30476,13 @@
           "station": "Chiba",
           "lineId": "SobuMain",
           "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tsudanuma",
+          "lineId": "KeiseiMatsudo",
+          "toStation": "Shin-Tsudanuma",
+          "type": "out",
           "note": ""
         }
       ],
@@ -34340,6 +34456,13 @@
           "station": "Funabashi",
           "lineId": "Keisei",
           "toStation": "Keisei-Funabashi",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Shin-Kamagaya",
+          "lineId": "KeiseiMatsudo",
+          "toStation": "Shin-Kamagaya",
           "type": "out",
           "note": ""
         }
@@ -40393,6 +40516,13 @@
           "lineId": "KeiseiChihara",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Keisei-Tsudanuma",
+          "lineId": "KeiseiMatsudo",
+          "toStation": "Keisei-Tsudanuma",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "千叶线",
@@ -40498,6 +40628,13 @@
           "station": "Shin-Kamagaya",
           "lineId": "Noda",
           "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Shin-Kamagaya",
+          "lineId": "KeiseiMatsudo",
+          "toStation": "Shin-Kamagaya",
+          "type": "out",
           "note": ""
         }
       ],
@@ -50556,6 +50693,13 @@
           "toStation": "Katsutadai",
           "type": "in",
           "note": "勝田台駅（京成本線）"
+        },
+        {
+          "station": "Kita-Narashino",
+          "lineId": "KeiseiMatsudo",
+          "toStation": "Kita-Narashino",
+          "type": "out",
+          "note": ""
         }
       ],
       "presentation": {
@@ -54831,6 +54975,137 @@
         ],
         "operatorGroup": "YOKOHAMA_SEASIDE_LINE"
       }
+    },
+    "KeiseiMatsudo": {
+      "name": "KeiseiMatsudo",
+      "nameJa": "京成松戸線",
+      "nameZh": "京成松户线",
+      "nameEn": "Keisei Matsudo Line",
+      "nameKo": "게이세이 마쓰도선",
+      "operator": "Keisei",
+      "region": "Chiba Area",
+      "color": "#0054a6",
+      "code": "KS",
+      "type": "straight",
+      "image": "",
+      "branchOf": null,
+      "stations": [
+        "Keisei-Tsudanuma",
+        "Shin-Tsudanuma",
+        "Maebara",
+        "Yakuendai",
+        "Keisei-Narashino",
+        "Kita-Narashino",
+        "Takane-Kido",
+        "Takane-Kodan",
+        "Takifudo",
+        "Misaki-Chiba",
+        "Futawa-Mukodai",
+        "Kamagaya-Daibutsu",
+        "Hatsutomi",
+        "Shin-Kamagaya",
+        "Kita-Hatsutomi",
+        "Kunugiyama",
+        "Motoyama-Chiba",
+        "Goko",
+        "Tokiwadaira",
+        "Yabashira",
+        "Minoridai",
+        "Matsudo-Shinden",
+        "Kami-Hongo",
+        "Matsudo"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "serviceBoundaries": [],
+      "transferStations": [
+        {
+          "station": "Keisei-Tsudanuma",
+          "lineId": "Keisei",
+          "toStation": "Keisei-Tsudanuma",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Keisei-Tsudanuma",
+          "lineId": "KeiseiChiba",
+          "toStation": "Keisei-Tsudanuma",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Kita-Narashino",
+          "lineId": "ToyoRapid",
+          "toStation": "Kita-Narashino",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Shin-Kamagaya",
+          "lineId": "Noda",
+          "toStation": "Shin-Kamagaya",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Shin-Kamagaya",
+          "lineId": "NaritaSkyAccess",
+          "toStation": "Shin-Kamagaya",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Yabashira",
+          "lineId": "Musashino",
+          "toStation": "Shin-Yahashira",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Matsudo",
+          "lineId": "Joban",
+          "toStation": "Matsudo",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Matsudo",
+          "lineId": "JobanLocal",
+          "toStation": "Matsudo",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Shin-Tsudanuma",
+          "lineId": "ChuoSobuLocal",
+          "toStation": "Tsudanuma",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Shin-Tsudanuma",
+          "lineId": "SobuRapid",
+          "toStation": "Tsudanuma",
+          "type": "out",
+          "note": ""
+        }
+      ],
+      "sourceQuality": "topology_verified_times_unavailable",
+      "timetableDataStatus": "station_topology_only",
+      "presentation": {
+        "code": "KS",
+        "nameJa": "松戸線",
+        "nameZh": "松户线",
+        "nameEn": "Matsudo Line",
+        "nameKo": "마쓰도선",
+        "color": "#0054a6",
+        "icon": "",
+        "order": 7,
+        "lineIds": [
+          "KeiseiMatsudo"
+        ],
+        "operatorGroup": "KEISEI"
+      }
     }
   },
   "name_map": {
@@ -58463,7 +58738,29 @@
     "八景島": "YSL-Hakkeijima",
     "海の公園柴口": "YSL-Uminokoen-Shibaguchi",
     "海の公園南口": "YSL-Uminokoen-Minamiguchi",
-    "野島公園": "YSL-Nojimakoen"
+    "野島公園": "YSL-Nojimakoen",
+    "京成津田沼": "Keisei-Tsudanuma",
+    "新津田沼": "Shin-Tsudanuma",
+    "前原": "Maebara",
+    "薬園台": "Yakuendai",
+    "習志野": "Keisei-Narashino",
+    "北習志野": "Kita-Narashino",
+    "高根木戸": "Takane-Kido",
+    "高根公団": "Takane-Kodan",
+    "滝不動": "Takifudo",
+    "三咲": "Misaki-Chiba",
+    "二和向台": "Futawa-Mukodai",
+    "鎌ケ谷大仏": "Kamagaya-Daibutsu",
+    "初富": "Hatsutomi",
+    "北初富": "Kita-Hatsutomi",
+    "くぬぎ山": "Kunugiyama",
+    "元山": "Motoyama-Chiba",
+    "五香": "Goko",
+    "常盤平": "Tokiwadaira",
+    "八柱": "Yabashira",
+    "みのり台": "Minoridai",
+    "松戸新田": "Matsudo-Shinden",
+    "上本郷": "Kami-Hongo"
   },
   "stationLines": {
     "Omiya": [
@@ -59012,7 +59309,8 @@
     ],
     "Matsudo": [
       "Joban",
-      "JobanLocal"
+      "JobanLocal",
+      "KeiseiMatsudo"
     ],
     "Kashiwa": [
       "Joban",
@@ -60515,7 +60813,8 @@
     ],
     "Keisei-Tsudanuma": [
       "Keisei",
-      "KeiseiChiba"
+      "KeiseiChiba",
+      "KeiseiMatsudo"
     ],
     "Keisei-Ohkubo": [
       "Keisei"
@@ -60691,13 +60990,14 @@
     ],
     "Shin-Kamagaya": [
       "NaritaSkyAccess",
-      "Noda"
+      "Noda",
+      "KeiseiMatsudo"
     ],
     "Kamagaya": [
       "Noda"
     ],
     "Keisei-Narashino": [
-      "Keisei"
+      "KeiseiMatsudo"
     ],
     "Higashi-Funabashi": [
       "ChuoSobuLocal"
@@ -72839,7 +73139,8 @@
       "ToyoRapid"
     ],
     "Kita-Narashino": [
-      "ToyoRapid"
+      "ToyoRapid",
+      "KeiseiMatsudo"
     ],
     "Funabashi-Nichidaimae": [
       "ToyoRapid"
@@ -72936,6 +73237,63 @@
     ],
     "Asakusa-TX": [
       "TsukubaExpress"
+    ],
+    "Shin-Tsudanuma": [
+      "KeiseiMatsudo"
+    ],
+    "Maebara": [
+      "KeiseiMatsudo"
+    ],
+    "Yakuendai": [
+      "KeiseiMatsudo"
+    ],
+    "Takane-Kido": [
+      "KeiseiMatsudo"
+    ],
+    "Takane-Kodan": [
+      "KeiseiMatsudo"
+    ],
+    "Takifudo": [
+      "KeiseiMatsudo"
+    ],
+    "Misaki-Chiba": [
+      "KeiseiMatsudo"
+    ],
+    "Futawa-Mukodai": [
+      "KeiseiMatsudo"
+    ],
+    "Kamagaya-Daibutsu": [
+      "KeiseiMatsudo"
+    ],
+    "Hatsutomi": [
+      "KeiseiMatsudo"
+    ],
+    "Kita-Hatsutomi": [
+      "KeiseiMatsudo"
+    ],
+    "Kunugiyama": [
+      "KeiseiMatsudo"
+    ],
+    "Motoyama-Chiba": [
+      "KeiseiMatsudo"
+    ],
+    "Goko": [
+      "KeiseiMatsudo"
+    ],
+    "Tokiwadaira": [
+      "KeiseiMatsudo"
+    ],
+    "Yabashira": [
+      "KeiseiMatsudo"
+    ],
+    "Minoridai": [
+      "KeiseiMatsudo"
+    ],
+    "Matsudo-Shinden": [
+      "KeiseiMatsudo"
+    ],
+    "Kami-Hongo": [
+      "KeiseiMatsudo"
     ]
   },
   "lineStationOrder": {
@@ -73712,23 +74070,22 @@
       "Funabashi-Keibajo": 23,
       "Yatsu": 24,
       "Keisei-Tsudanuma": 25,
-      "Keisei-Ohkubo": 27,
-      "Mimomi": 28,
-      "Yachiyodai": 29,
-      "Keisei-Ohwada": 30,
-      "Katsutadai": 31,
-      "Shizu": 32,
-      "Yuri-ga-oka": 33,
-      "Keisei-Usui": 34,
-      "Keisei-Sakura": 35,
-      "Ohsakura": 36,
-      "Keisei-Shisui": 37,
-      "Sogo-Sando": 38,
-      "Kozu-no-Mori": 39,
-      "Keisei-Narita": 40,
-      "Airport-Terminal-2": 41,
-      "Narita-Airport": 42,
-      "Keisei-Narashino": 26
+      "Keisei-Ohkubo": 26,
+      "Mimomi": 27,
+      "Yachiyodai": 28,
+      "Keisei-Ohwada": 29,
+      "Katsutadai": 30,
+      "Shizu": 31,
+      "Yuri-ga-oka": 32,
+      "Keisei-Usui": 33,
+      "Keisei-Sakura": 34,
+      "Ohsakura": 35,
+      "Keisei-Shisui": 36,
+      "Sogo-Sando": 37,
+      "Kozu-no-Mori": 38,
+      "Keisei-Narita": 39,
+      "Airport-Terminal-2": 40,
+      "Narita-Airport": 41
     },
     "SeibuChichibu": {
       "Agano": 0,
@@ -78900,6 +79257,32 @@
       "YSL-Uminokoen-Minamiguchi": 11,
       "YSL-Nojimakoen": 12,
       "Kanazawa-Hakkei": 13
+    },
+    "KeiseiMatsudo": {
+      "Keisei-Tsudanuma": 0,
+      "Shin-Tsudanuma": 1,
+      "Maebara": 2,
+      "Yakuendai": 3,
+      "Keisei-Narashino": 4,
+      "Kita-Narashino": 5,
+      "Takane-Kido": 6,
+      "Takane-Kodan": 7,
+      "Takifudo": 8,
+      "Misaki-Chiba": 9,
+      "Futawa-Mukodai": 10,
+      "Kamagaya-Daibutsu": 11,
+      "Hatsutomi": 12,
+      "Shin-Kamagaya": 13,
+      "Kita-Hatsutomi": 14,
+      "Kunugiyama": 15,
+      "Motoyama-Chiba": 16,
+      "Goko": 17,
+      "Tokiwadaira": 18,
+      "Yabashira": 19,
+      "Minoridai": 20,
+      "Matsudo-Shinden": 21,
+      "Kami-Hongo": 22,
+      "Matsudo": 23
     }
   },
   "line_types": {

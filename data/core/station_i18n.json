@@ -5169,10 +5169,10 @@
     "en": "Kawama"
   },
   "Keisei-Narashino": {
-    "ja": "京成習志野",
-    "zh": "京成习志野",
-    "ko": "케이세이나라시노",
-    "en": "Keisei-Narashino"
+    "ja": "習志野",
+    "zh": "习志野",
+    "ko": "나라시노",
+    "en": "Narashino"
   },
   "Kita-Kanuma": {
     "ja": "北鹿沼",
@@ -33021,5 +33021,113 @@
     "zh": "浅草",
     "ko": "아사쿠사",
     "en": "Asakusa"
+  },
+  "Shin-Tsudanuma": {
+    "ja": "新津田沼",
+    "zh": "新津田沼",
+    "ko": "신쓰다누마",
+    "en": "Shin-Tsudanuma"
+  },
+  "Maebara": {
+    "ja": "前原",
+    "zh": "前原",
+    "ko": "마에바라",
+    "en": "Maebara"
+  },
+  "Yakuendai": {
+    "ja": "薬園台",
+    "zh": "药园台",
+    "ko": "야쿠엔다이",
+    "en": "Yakuendai"
+  },
+  "Takane-Kido": {
+    "ja": "高根木戸",
+    "zh": "高根木户",
+    "ko": "다카네키도",
+    "en": "Takane-kido"
+  },
+  "Takane-Kodan": {
+    "ja": "高根公団",
+    "zh": "高根公团",
+    "ko": "다카네코단",
+    "en": "Takane-kodan"
+  },
+  "Takifudo": {
+    "ja": "滝不動",
+    "zh": "泷不动",
+    "ko": "다키후도",
+    "en": "Takifudo"
+  },
+  "Misaki-Chiba": {
+    "ja": "三咲",
+    "zh": "三咲",
+    "ko": "미사키",
+    "en": "Misaki"
+  },
+  "Futawa-Mukodai": {
+    "ja": "二和向台",
+    "zh": "二和向台",
+    "ko": "후타와무코다이",
+    "en": "Futawa-mukodai"
+  },
+  "Kamagaya-Daibutsu": {
+    "ja": "鎌ケ谷大仏",
+    "zh": "镰谷大佛",
+    "ko": "가마가야다이부쓰",
+    "en": "Kamagaya-daibutsu"
+  },
+  "Hatsutomi": {
+    "ja": "初富",
+    "zh": "初富",
+    "ko": "하쓰토미",
+    "en": "Hatsutomi"
+  },
+  "Kita-Hatsutomi": {
+    "ja": "北初富",
+    "zh": "北初富",
+    "ko": "기타하쓰토미",
+    "en": "Kita-Hatsutomi"
+  },
+  "Kunugiyama": {
+    "ja": "くぬぎ山",
+    "zh": "橡山",
+    "ko": "구누기야마",
+    "en": "Kunugiyama"
+  },
+  "Motoyama-Chiba": {
+    "ja": "元山",
+    "zh": "元山",
+    "ko": "모토야마",
+    "en": "Motoyama"
+  },
+  "Tokiwadaira": {
+    "ja": "常盤平",
+    "zh": "常盘平",
+    "ko": "도키와다이라",
+    "en": "Tokiwadaira"
+  },
+  "Yabashira": {
+    "ja": "八柱",
+    "zh": "八柱",
+    "ko": "야바시라",
+    "en": "Yabashira"
+  },
+  "Minoridai": {
+    "ja": "みのり台",
+    "zh": "稔台",
+    "ko": "미노리다이",
+    "en": "Minoridai"
+  },
+  "Matsudo-Shinden": {
+    "ja": "松戸新田",
+    "zh": "松户新田",
+    "ko": "마쓰도신덴",
+    "en": "Matsudo-shinden"
+  },
+  "Kami-Hongo": {
+    "ja": "上本郷",
+    "zh": "上本乡",
+    "ko": "가미혼고",
+    "en": "Kami-hongo"
   }
 }
