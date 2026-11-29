@@ -1,0 +1,20 @@
+-- Private railway missing-plan source discovery, 2026-11-30 JST.
+-- Source-only registration: no manufactured train numbers, stop clocks,
+-- live positions, carsets or PNG mapping. KeioKeibajo fallback remains off
+-- pending current numbering and racing/non-racing calendar acceptance.
+begin;
+insert into public.evidence_sources(source_key,source_url,source_type,evidence_grade,notes) values
+('20261130-private-gap-koizumibranch','https://www.tobu.co.jp/railway/guide/station/info/2705/','official','A','Official Higashi-Koizumi station links NAVITIME timetable search; route scope Higashi-Koizumi–Ryumai–Ota independently confirmed by Tobu line guide. Need both directions/day classes and full stop clocks, not the Tatebayashi–Nishi-Koizumi roster.'),
+('20261130-private-gap-chichibumain','https://www.chichibu-railway.co.jp/train/download.html','official','A','Official full-line weekday/holiday PDF index lists March 2025 revision. Page explicitly prohibits unauthorized reproduction, copying or electronic processing; obtain licensed data or permission before importing. Existing C58 historical reference does not establish regular timetable.'),
+('20261130-private-gap-enoshima','https://www.enoden.co.jp/train/time-table/','official','A','Official index links all 15 stations. Station departure boards are discovery evidence only; reconcile all-day trips and day classes; no official train numbers or rolling-stock assignments established.'),
+('20261130-private-gap-shintetsuao','https://www.shintetsu.co.jp/railway/timetbl/table/index_2.html','official','A','Official train-by-train timetable index (redirects to railway/schedule) separates weekday/holiday and both directions; Shinkaichi–Suzurandai overlaps Arima/Sanda line. Need edition and through-line reconciliation before import.'),
+('20261130-private-gap-hojorailway','https://www.hojorailway.jp/timetable','official','C','Official timetable URL indexed with station timetable images; direct retrieval returned 502 on audit. Obtain accessible edition and license/permission, both directions and operating calendar. No clocks verified.')
+on conflict(source_key) do nothing;
+insert into public.line_data_inventory(line_key,source_path,data_kind,migration_status,notes) values
+('KoizumiBranch','https://www.tobu.co.jp/railway/guide/station/info/2705/','official_station_timetable_missing_full_plan','discovered','Official Higashi-Koizumi station links NAVITIME timetable search; route scope Higashi-Koizumi–Ryumai–Ota independently confirmed by Tobu line guide. Need both directions/day classes and full stop clocks, not the Tatebayashi–Nishi-Koizumi roster.'),
+('ChichibuMain','https://www.chichibu-railway.co.jp/train/download.html','official_full_timetable_reuse_permission_required','discovered','Official full-line weekday/holiday PDF index lists March 2025 revision. Page explicitly prohibits unauthorized reproduction, copying or electronic processing; obtain licensed data or permission before importing. Existing C58 historical reference does not establish regular timetable.'),
+('Enoshima','https://www.enoden.co.jp/train/time-table/','official_station_timetable_missing_full_plan','discovered','Official index links all 15 stations. Station departure boards are discovery evidence only; reconcile all-day trips and day classes; no official train numbers or rolling-stock assignments established.'),
+('ShintetsuAo','https://www.shintetsu.co.jp/railway/timetbl/table/index_2.html','official_train_timetable_missing_full_plan','discovered','Official train-by-train timetable index (redirects to railway/schedule) separates weekday/holiday and both directions; Shinkaichi–Suzurandai overlaps Arima/Sanda line. Need edition and through-line reconciliation before import.'),
+('HojoRailway','https://www.hojorailway.jp/timetable','official_station_timetable_candidate_access_pending','discovered','Official timetable URL indexed with station timetable images; direct retrieval returned 502 on audit. Obtain accessible edition and license/permission, both directions and operating calendar. No clocks verified.')
+on conflict(source_path) do nothing;
+commit;
