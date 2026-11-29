@@ -43,3 +43,29 @@ test('TS-08 extends the shared date gate without enabling runtime flags or new R
  assert.ok(gate.includes('p_service_date BETWEEN f.service_start AND f.service_end'));
  assert.ok(!/UPDATE\s+public\.railway_lines/i.test(gate));
 });
+
+test('three private GTFS lines share the existing checksum/date gate and exact scoped station crosswalk',()=>{
+ const vm=require('node:vm');
+ const gate=fs.readFileSync('supabase/queries/private_three_line_gtfs_date_scope_20261130.sql','utf8');
+ const registry=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8')).lines;
+ const window={};
+ vm.runInNewContext(fs.readFileSync('data/core/runtime-config.js','utf8'),{window});
+ vm.runInNewContext(fs.readFileSync('js/train-position-estimator.js','utf8'),{window,console:{debug(){}}});
+ const normalize=window.TrainPositionEstimator.normalizeStationKey;
+ const routes=[["KoizumiBranch","Tobu.KoizumiBranch",[["Higashi_Koizumi","HigashiKoizumi"],["Ryumai","Ryumai"],["Ota","Ota"]]],["ChichibuMain","Chichibu.Chichibu",[["Hanyu","Hanyu"],["CR-Nishi-Hanyu","NishiHanyu"],["CR-Shingo","Shingo"],["CR-Bushu-Araki","BushuAraki"],["CR-Higashi-Gyoda","HigashiGyoda"],["CR-Gyoda-shi","Gyodashi"],["CR-Mochida","Mochida"],["CR-Socio-Ryutsu-Center","SocioDistributionCenter"],["Kumagaya","Kumagaya"],["CR-Kami-Kumagaya","KamiKumagaya"],["CR-Ishiwara","Ishiwara"],["CR-Hirose-Yacho-no-Mori","HiroseYachonoMori"],["CR-Oaso","Oaso"],["CR-Aketo","Aketo"],["CR-Takekawa","Takekawa"],["CR-Nagata","Nagata"],["CR-Fukaya-Hanazono","FukayaHanazono"],["CR-Omaeda","Omaeda"],["CR-Sakurazawa","Sakurazawa"],["Yorii","Yorii"],["CR-Hagure","Hagure"],["CR-Higuchi","Higuchi"],["CR-Nogami","Nogami"],["CR-Nagatoro","Nagatoro"],["CR-Kami-Nagatoro","KamiNagatoro"],["CR-Oyahana","Oyahana"],["CR-Minano","Minano"],["CR-Wado-Kuroya","WadoKuroya"],["CR-Onohara","Onohara"],["CR-Chichibu","Chichibu"],["CR-Ohanabatake","Ohanabatake"],["CR-Kagemori","Kagemori"],["CR-Urayamaguchi","Urayamaguchi"],["CR-Bushu-Nakagawa","BushuNakagawa"],["CR-Bushu-Hino","BushuHino"],["CR-Shiroku","Shiroku"],["CR-Mitsumineguchi","Mitsumineguchi"]]],["Enoshima","Enoden.Enoden",[["Fujisawa","Fujisawa"],["Ishigami","Ishigami"],["Yanagikoji","Yanagikoji"],["Kugenuma","Kugenuma"],["Shonan-Kaigan-Koen","Shonankaigankoen"],["Enoshima","Enoshima"],["Koshigoe","Koshigoe"],["Kamakura-Koko-Mae","KamakuraKokoMae"],["Shichirigahama","Shichirigahama"],["Inamuragasaki","Inamuragasaki"],["Gokurakuji","Gokurakuji"],["EnodenHase","Hase"],["Yuigahama","Yuigahama"],["Wadazuka","Wadazuka"],["Kamakura","Kamakura"]]]];
+ for(const [line,route,stations] of routes){
+  assert.ok(edge.includes(line+': "'+route+'."'));
+  assert.ok(gate.includes("WHEN '"+line+"' THEN '"+route+"'"));
+  assert.deepEqual(stations.map(([s])=>s),registry[line].stations);
+  for(const [canonical,source] of stations){
+   assert.equal(window.RuntimeConfig.STATION_ALIAS_BY_RAILWAY[line][source],canonical);
+   const matches=registry[line].stations.filter(s=>normalize(s)===normalize(source,line));
+   assert.deepEqual(matches,[canonical],line+':'+source);
+  }
+ }
+ assert.ok(!/UPDATE\s+public\.railway_lines/i.test(gate));
+ assert.ok(gate.includes('FROM PUBLIC,anon,authenticated'));
+ assert.ok(gate.includes('TO service_role'));
+ assert.ok(gate.includes('Keio.Takao.Meidaimae'));
+ assert.ok(gate.includes("p_line_key<>'UtsunomiyaLRT'"));
+});
