@@ -239,6 +239,25 @@
     return cals[0];
   }
 
+  // The TX Edge plan owns exceptional service calendars. Consume its
+  // current-date selection rather than re-declaring holiday dates in JS.
+  // Never use another line, stale date, or unscoped timetable as authority.
+  function trainCalendarMatches(calendar, currentCalendars, tt, lineId, serviceDate) {
+    if (!calendar) return true;
+    if (lineId === "TsukubaExpress" && tt._positionSource === "supabase-train-run" &&
+        tt._sqlLineId === lineId && tt._serviceDate === serviceDate) {
+      var client = window.ODPTClient;
+      var status = client && client.getTrainRunStatus && client.getTrainRunStatus(lineId);
+      if (status && status.serviceDate === serviceDate &&
+          status.source === "DATABASE_MANUAL_TEMPLATES" &&
+          status.calendarStatus === "selected" && status.planAvailability === "available" &&
+          ["odpt.Calendar:Weekday", "odpt.Calendar:SaturdayHoliday"].indexOf(status.selectedCalendar) >= 0) {
+        return calendar === status.selectedCalendar && tt._serviceId === calendar;
+      }
+    }
+    return currentCalendars.indexOf(calendar) >= 0;
+  }
+
   // ========== 时间解析 ==========
   function parseTimeToMinutes(timeStr) {
     try {
@@ -1507,7 +1526,7 @@
 
         // 按日历筛选（匹配当前任一日历类型）。
         var calendar = run.calendar;
-        if (calendar && currentCalendars.indexOf(calendar) < 0 &&
+        if (!trainCalendarMatches(calendar, currentCalendars, tt, lineId, serviceDate) &&
             !(officialRikutoEastPlan &&
               officialRikutoEastPlan.holidayTemplateOnWeekday===true &&
               serviceDate==="2026-11-02" &&
