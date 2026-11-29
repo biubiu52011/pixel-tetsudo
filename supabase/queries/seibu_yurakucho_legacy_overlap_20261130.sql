@@ -23,7 +23,7 @@ BEGIN
  ), classified AS (
  SELECT CASE WHEN jsonb_array_length(a_sig)=2 AND jsonb_array_length(b_sig)=3 AND a_sig->0=b_sig->0 AND a_sig->1=b_sig->1 AND a_code LIKE 'SYO%' AND b_code LIKE 'SYR-T%' AND direction_urn='odpt.RailDirection:Outbound' THEN 'prefix' ELSE 'divergent' END kind FROM pairs
  )
- SELECT (SELECT count(*) FROM g),(SELECT sum(n) FROM g),count(*) FILTER(WHERE kind='prefix'),count(*) FILTER(WHERE kind='divergent')
+ SELECT (SELECT count(*) FROM g),(SELECT sum(g.n) FROM g),count(*) FILTER(WHERE kind='prefix'),count(*) FILTER(WHERE kind='divergent')
  INTO groups_n,affected,exact_prefix,divergent FROM classified;
  IF groups_n<>271 OR affected<>542 OR exact_prefix<>236 OR divergent<>35 THEN RAISE EXCEPTION 'Overlap classification changed'; END IF;
  UPDATE public.published_timetable_coverage_audit a
