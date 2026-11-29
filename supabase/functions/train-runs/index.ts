@@ -22,11 +22,15 @@ const JP_HOLIDAYS: Record<string, string[]> = {
   "2026": ["01-01","01-12","02-11","02-23","03-20","04-29","05-03","05-04","05-05","05-06","07-20","08-11","09-21","09-22","09-23","10-12","11-03","11-23"],
   "2027": ["01-01","01-11","02-11","02-23","03-21","03-22","04-29","05-03","05-04","05-05","07-19","08-11","09-20","09-23","10-11","11-03","11-23"]
 };
-function serviceCalendars(serviceDate: string) {
+function serviceCalendars(serviceDate: string, lineId?: string) {
   const year = serviceDate.slice(0, 4);
   if (!JP_HOLIDAYS[year]) throw new Error("UNVERIFIED_SERVICE_CALENDAR");
   const day = new Date(serviceDate + "T12:00:00+09:00").getUTCDay();
   if (!Number.isFinite(day)) throw new Error("INVALID_SERVICE_DATE");
+  // MIR official 2026-11-25 announcement: TX uses the combined holiday
+  // diagram from Dec 30 through Jan 3, not a nationwide holiday override.
+  if (lineId === "TsukubaExpress" && serviceDate >= "2026-12-30" &&
+      serviceDate <= "2027-01-03") return ["odpt.Calendar:SaturdayHoliday"];
   if (JP_HOLIDAYS[year].includes(serviceDate.slice(5)) || day === 0) {
     return ["odpt.Calendar:Holiday", "odpt.Calendar:SaturdayHoliday", "odpt.Calendar:Sunday"];
   }
@@ -86,6 +90,10 @@ function filterDateScopedTemplates(templates: any[], lineId: string, serviceDate
     // establish the applicable timetable. Retain them in SQL for audit,
     // admit only explicitly date-scoped plans (never a guessed calendar).
     if (lineId === "KeioKeibajo") return operatesOnDate(row);
+    // TX regular plans have NULL operating_dates. A finite dated source,
+    // including a retired empty whitelist, must never recur by weekday.
+    if (lineId === "TsukubaExpress" && row.operating_dates != null)
+      return operatesOnDate(row);
     // A finite 2026-11 sampled diagram must not recur in another month.
     // Fukuchiyama explicit [] also retires obsolete historical sources.
     if (lineId === "Fukuchiyama" &&
@@ -275,7 +283,7 @@ async function readManualTemplateRuns(
   let templates: any[] = [];
   let selectedCalendar: string | null = null;
   let selectedRevision: any = null;
-  const calendars = serviceCalendars(serviceDate);
+  const calendars = serviceCalendars(serviceDate, lineId);
   const revisionRows = await loadRevisionRows(db,lineId);
   // The TokyoGTFS 2026-11 source is not a day-invariant timetable:
   // require exact route, service day and feed checksum before projecting plans.
