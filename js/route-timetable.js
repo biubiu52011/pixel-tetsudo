@@ -8,7 +8,8 @@
     var scopes = window.RuntimeConfig && window.RuntimeConfig.STATION_ALIAS_BY_RAILWAY || {};
     if (lineId && scopes[lineId] && Object.prototype.hasOwnProperty.call(scopes[lineId], id))
       id = scopes[lineId][id];
-    return id.replace(/-/g, '');
+    // Source CamelCase and canonical hyphenated keys must compare identically.
+    return id.replace(/-/g, '').toLowerCase();
   }
   function parseTime(s) {
     if (!/^\d{1,2}:\d{2}$/.test(String(s || ''))) return null;
