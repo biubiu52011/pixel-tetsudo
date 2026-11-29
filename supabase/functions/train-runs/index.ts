@@ -727,6 +727,39 @@ async function readManualTemplateRuns(
     suppressedOsakaStationFragments = initialSources - templates.length;
   }
 
+  // BEGIN SEIBU_CHICHIBU_LEGACY_CONFLICT_QUARANTINE
+  // Same first departure does not establish a physical train identity.
+  // Preserve both historical alternatives, but neither may create a position
+  // until independently dated stop evidence resolves the conflict. Scope this
+  // to the known undated import, not later official or dated sources.
+  let suppressedSeibuChichibuConflicts = 0;
+  if (lineId === "SeibuChichibu" && !selectedRevision) {
+    const groups = new Map();
+    for (const t of templates) {
+      const evidence = sourceResolution.get(t.id);
+      if (t.line_key !== "SeibuChichibu" ||
+          t.source_path !== "data/timetables/SeibuChichibu-manual.js" ||
+          t.operating_dates != null || t.source_revision_date != null ||
+          evidence?.group_evidence !== "source_only" ||
+          evidence?.timetable_validity !== "undated_not_current_verified") continue;
+      const first = (byTemplate.get(t.id) || []).find(s => s.departure_clock);
+      if (!first?.departure_station_urn || !first.departure_clock ||
+          !t.calendar_urn || !t.direction_urn || !t.train_type_urn) continue;
+      const key = JSON.stringify([t.calendar_urn,t.direction_urn,t.train_type_urn,
+        first.departure_station_urn,first.departure_clock]);
+      const group = groups.get(key) || [];
+      group.push(t.id);
+      groups.set(key,group);
+    }
+    const excluded = new Set();
+    for (const group of groups.values()) {
+      if (group.length > 1) for (const id of group) excluded.add(id);
+    }
+    suppressedSeibuChichibuConflicts = excluded.size;
+    templates = templates.filter(t => !excluded.has(t.id));
+  }
+  // END SEIBU_CHICHIBU_LEGACY_CONFLICT_QUARANTINE
+
   // Never attempt location interpolation on a published run whose next
   // station occurs earlier on the same service day without a midnight wrap.
   // The source remains stored for provenance; this is a reversible,
@@ -5413,7 +5446,7 @@ function resolveJrEastShinkansenNumber(t: any, serviceDate: string, firstStop: a
       };
     }
   }
-  let omittedIncompleteRuns = suppressedOsakaStationFragments + suppressedClockReversalRuns + suppressedUnverifiedOsakaHigashiSpecialSources + result.length - validRuns.length;
+  let omittedIncompleteRuns = suppressedOsakaStationFragments + suppressedSeibuChichibuConflicts + suppressedClockReversalRuns + suppressedUnverifiedOsakaHigashiSpecialSources + result.length - validRuns.length;
   // A source may contain unusable upstream rows intentionally omitted from SQL.
   // Preserve that partial status rather than claiming full line coverage.
   if (selectedCalendar) {
@@ -5510,6 +5543,7 @@ function resolveJrEastShinkansenNumber(t: any, serviceDate: string, firstStop: a
     calendar_status: "selected", selected_calendar: selectedCalendar,
     omitted_incomplete_runs: omittedIncompleteRuns,
     suppressed_station_only_source_fragments: suppressedOsakaStationFragments,
+    suppressed_seibu_chichibu_legacy_conflicts: suppressedSeibuChichibuConflicts,
     suppressed_unverified_osaka_higashi_special_sources: suppressedUnverifiedOsakaHigashiSpecialSources,
     suppressed_non_midnight_clock_reversal_runs: suppressedClockReversalRuns,
     runs: validRuns });

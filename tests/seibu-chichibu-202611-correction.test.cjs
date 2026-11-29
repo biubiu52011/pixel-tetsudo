@@ -34,3 +34,18 @@ test('7000 local candidate remains date-scoped and no fake number ranges',()=>{
  assert.equal(p._fleetReferenceOnly,true);assert.equal(p.planOverride,false);assert.equal(p.vehicleType,undefined);
  assert.doesNotMatch(fs.readFileSync('data/timetables/train-number-png-ranges.js','utf8'),/SeibuChichibu/);
 });
+test('Seibu Chichibu unresolved legacy collisions suppress both alternatives, not other scopes',()=>{
+ const edge=fs.readFileSync('supabase/functions/train-runs/index.ts','utf8');
+ const block=edge.split('// BEGIN SEIBU_CHICHIBU_LEGACY_CONFLICT_QUARANTINE')[1].split('// END SEIBU_CHICHIBU_LEGACY_CONFLICT_QUARANTINE')[0];
+ const base={line_key:'SeibuChichibu',source_path:'data/timetables/SeibuChichibu-manual.js',operating_dates:null,source_revision_date:null,calendar_urn:'holiday',direction_urn:'inbound',train_type_urn:'local'};
+ const templates=[{...base,id:1},{...base,id:2},{...base,id:3},{...base,id:4,direction_urn:'outbound'},{...base,id:5,operating_dates:['2026-11-30']},{...base,id:6,source_path:'official'},{...base,id:7,train_type_urn:'express'},{...base,id:8}];
+ const resolution=new Map(templates.map(t=>[t.id,{group_evidence:'source_only',timetable_validity:'undated_not_current_verified'}]));
+ resolution.set(8,{group_evidence:'source_only',timetable_validity:'date_verified'});
+ const stops=new Map(templates.map(t=>[t.id,[{departure_station_urn:'origin',departure_clock:t.id===3?'17:08':'17:07'}]]));
+ const run=(lineId,selectedRevision=null)=>vm.runInNewContext(block+'; JSON.stringify({ids:templates.map(t=>t.id),suppressed:suppressedSeibuChichibuConflicts})',{lineId,selectedRevision,templates:templates.slice(),sourceResolution:resolution,byTemplate:stops});
+ assert.deepEqual(JSON.parse(run('SeibuChichibu')),{ids:[3,4,5,6,7,8],suppressed:2});
+ assert.deepEqual(JSON.parse(run('Ikebukuro')),{ids:[1,2,3,4,5,6,7,8],suppressed:0});
+ assert.deepEqual(JSON.parse(run('SeibuChichibu',{id:9})),{ids:[1,2,3,4,5,6,7,8],suppressed:0});
+ assert.match(edge,/omittedIncompleteRuns = suppressedOsakaStationFragments \+ suppressedSeibuChichibuConflicts/);
+ assert.match(edge,/suppressed_seibu_chichibu_legacy_conflicts: suppressedSeibuChichibuConflicts/);
+});

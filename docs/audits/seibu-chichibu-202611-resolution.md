@@ -17,3 +17,7 @@ Sources:
 - https://www.seiburailway.jp/file.jsp?file%2Fyouran2021_gaiyo.pdf=
 - https://www.tetsudo.com/news/4202/
 - https://www.seiburailway.jp/railways/2026digitaltimetable/pageindices/index.html
+
+## 2026-11-30 runtime conflict quarantine
+
+Production SQL inspection confirmed 246 independent canonical source-only undated templates (118 weekday, 128 SaturdayHoliday). All 38 same-first-departure groups (16 weekday, 22 SaturdayHoliday) contain two records with distinct ordered stop/clock signatures; no group is an exact duplicate. The existing train-runs function now excludes both alternatives from the specific legacy source, grouped by calendar, direction, service type, first departure station and clock, before interpolation. It does not select a winning record, delete source data, suppress independently dated or other-source records, or merge canonical identities. Expected quarantined records: 32 weekday and 44 SaturdayHoliday, leaving 86 and 84 candidates before other runtime checks. Response diagnostics expose suppressed_seibu_chichibu_legacy_conflicts and include omissions in partial coverage. Independent current timetable verification is still required before admitting these records. No official train numbers or fleet mappings were added.
