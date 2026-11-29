@@ -29,3 +29,10 @@ test('TX official local reference minutes are distinct from exact train schedule
  assert.equal(line.durationTotalMin,57);
  assert.equal(line.durations.reduce((a,b)=>a+b,0),57);
 });
+
+test('TX Akihabara connects to Toei Shinjuku via the distinct Iwamotocho station',()=>{
+ const a=map('TsukubaExpress').Akihabara.filter(x=>x.lineId==='Shinjuku');
+ assert.equal(a.length,1); assert.equal(a[0].type,'out'); assert.equal(a[0].toStation,'Iwamotocho');
+ const b=map('Shinjuku').Iwamotocho.filter(x=>x.lineId==='TsukubaExpress');
+ assert.equal(b.length,1); assert.equal(b[0].type,'out'); assert.equal(b[0].toStation,'Akihabara');
+});

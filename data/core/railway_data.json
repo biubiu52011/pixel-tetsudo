@@ -24293,6 +24293,14 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/support/guide/operation/pdf/information_20240801.pdf"
+        },
+        {
+          "station": "Iwamotocho",
+          "lineId": "TsukubaExpress",
+          "toStation": "Akihabara",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.mir.co.jp/route_map/akihabara/"
         }
       ],
       "nameZh": "新宿线",
@@ -37987,6 +37995,14 @@
           "lineId": "Musashino",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Akihabara",
+          "lineId": "Shinjuku",
+          "toStation": "Iwamotocho",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.mir.co.jp/route_map/akihabara/"
         }
       ],
       "nameZh": "筑波快线",
