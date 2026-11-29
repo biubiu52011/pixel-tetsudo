@@ -31,3 +31,18 @@ test('strict client proxy mode bypasses key decoder and cannot fall back to plai
   assert.match(client,/ODPT_USE_EDGE_PROXY === true/);
   assert.match(client,/ODPT_PROXY_ENDPOINT/);
 });
+
+test('Challenge authorization cutoff is fail-closed before credential and cache access',()=>{
+ const cutoff=proxy.match(/const CHALLENGE_CUTOFF_JST="([^"]+)"/)?.[1];
+ assert.equal(cutoff,'2027-03-12T00:00:00+09:00');
+ assert.equal(Date.parse(cutoff),Date.parse('2027-03-11T15:00:00Z'));
+ assert.match(proxy,/challengeAllowed=\(now:number\)=>now<Date\.parse\(CHALLENGE_CUTOFF_JST\)/);
+ const guard=proxy.indexOf('if(config.host==="challenge"&&!challengeAllowed(Date.now()))');
+ assert.ok(guard>0&&guard<proxy.indexOf('const key=Deno.env.get(config.host'));
+ assert.ok(guard<proxy.indexOf('const hit=cache.get(requestKey)'));
+ assert.match(proxy,/challengeConfigured:challengeAllowed\(Date.now\(\)\)&&/);
+ assert.match(proxy,/if\(k.startsWith\("challenge\|"\)\)cache.delete\(k\)/);
+ assert.match(proxy,/config.host==="challenge"\?"private, no-store":"public, max-age=5"/);
+ assert.match(proxy,/Math.min\(now\+ttl,Date.parse\(CHALLENGE_CUTOFF_JST\)\)/);
+ assert.equal((proxy.match(/if\(config.host==="challenge"&&!challengeAllowed\(Date.now\(\)\)\)/g)||[]).length,2);
+});
