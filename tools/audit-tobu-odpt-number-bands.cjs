@@ -154,11 +154,15 @@ async function fetchScoped(fetcher=globalThis.fetch){
    const label=scope+'/'+calendarName;
    try{
     const data=await fetchTimetableScope(fetcher,{operator:'Tobu',type:'trainTimetable',railway,calendar});
-    records.push(...data);
+    // HTTP 200 alone does not prove that the upstream honored both filters.
+    const scoped=data.filter(r=>r&&r['odpt:railway']===railway&&r['odpt:calendar']===calendar);
+    if(scoped.length!==data.length)failures.push({scope:label,reason:'response contains out-of-scope or missing railway/calendar rows'});
+    records.push(...scoped);
     if(data.length>=1000)failures.push({scope:label,reason:'possible 1000-row response cap'});
    }catch(e){failures.push({scope:label,reason:String(e?.message||'unknown').slice(0,55)});}
   }
  }
+ if(!records.length&&failures.length===0)failures.push({scope:'all',reason:'all requested scopes returned no timetable records'});
  complete=failures.length===0;
  return {records,complete,failures};
 }
@@ -167,7 +171,7 @@ async function main(argv=process.argv.slice(2)){
  let data;
  try{
   const input=flag('--file')?{records:JSON.parse(fs.readFileSync(flag('--file'),'utf8')),
-     complete:true,failures:[]}:await fetchScoped();
+     complete:false,failures:[{scope:'file',reason:'offline array has no verified per-scope retrieval provenance'}]}:await fetchScoped();
   data=inspect(input.records,input);
  }catch(e){
   data={status:'source-unavailable',complete:false,ingestedRecords:0,uniqueNumbers:0,

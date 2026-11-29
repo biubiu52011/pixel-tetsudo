@@ -86,7 +86,8 @@ test('configured health permits only existing proxy calls, not a consumer key qu
   assert.ok(url.includes('operator=Tobu'));
   assert.ok(url.includes('railway=odpt.Railway%3ATobu.'));
   assert.ok(url.includes('calendar=odpt.Calendar%3A'));
-  return {ok:true,json:async()=>[train('0452T','Isesaki')]};
+  const p=new URL(url).searchParams;
+  return {ok:true,json:async()=>[train('0452T',p.get('railway').split('.').pop(),p.get('calendar'))]};
  };
  const observation=await audit.fetchScoped(fake);
  assert.equal(calls,1+audit.SCOPES.length*audit.CALENDARS.length);
@@ -98,7 +99,8 @@ test('configured health permits only existing proxy calls, not a consumer key qu
 test('a 1000-row scoped response remains incomplete instead of becoming a false green',async()=>{
  const fake=async(url)=>{
   if(url.includes('?health=1'))return {ok:true,json:async()=>({challengeConfigured:true})};
-  return {ok:true,json:async()=>Array.from({length:1000},()=>train('0452T','Isesaki'))};
+  const p=new URL(url).searchParams;
+  return {ok:true,json:async()=>Array.from({length:1000},()=>train('0452T',p.get('railway').split('.').pop(),p.get('calendar')))};
  };
  const observation=await audit.fetchScoped(fake);
  assert.equal(observation.complete,false);
@@ -133,4 +135,30 @@ test('multiple exact metro bands preserve gaps and number format boundaries',()=
  assert.deepEqual(r.watched[0].codeExamples,['A0452T','B0456TR']);
  assert.deepEqual(r.watched[1].codeExamples,['0401N']);
  assert.equal(r.trainToPngAuthorized,0);
+});
+
+
+test('scope mismatch is quarantined rather than counted as a successful scoped observation',async()=>{
+ const fake=async(url)=>{
+  if(url.includes('?health=1'))return {ok:true,json:async()=>({challengeConfigured:true})};
+  const p=new URL(url).searchParams;
+  return {ok:true,json:async()=>[
+   train('0452T',p.get('railway').split('.').pop(),p.get('calendar')),
+   train('9999X','WrongRailway'),
+   {'odpt:trainNumber':'8888X'}
+  ]};
+ };
+ const result=await audit.fetchScoped(fake);
+ assert.equal(result.records.length,audit.SCOPES.length*audit.CALENDARS.length);
+ assert.equal(result.complete,false);
+ assert.equal(result.failures.length,result.records.length);
+ assert.ok(result.records.every(r=>r['odpt:trainNumber']==='0452T'));
+ assert.match(result.failures[0].reason,/out-of-scope/);
+});
+test('all empty scopes cannot be reported as complete',async()=>{
+ const fake=async(url)=>({ok:true,json:async()=>url.includes('?health=1')?{challengeConfigured:true}:[]});
+ const result=await audit.fetchScoped(fake);
+ assert.equal(result.complete,false);
+ assert.equal(result.records.length,0);
+ assert.match(result.failures[0].reason,/no timetable records/);
 });
