@@ -41,7 +41,8 @@ entries.forEach(row=>{
     // not claim its 2026 introduction on earlier timetable editions.
     const undatedExpected=(row.id==='seibu-sayama' ||
       row.id==='seibu-chichibu-local')
-      ? expected.filter(model=>model!=='西武7000系') : expected;
+      ? expected.filter(model=>model!=='西武7000系') : row.id==='keisei-matsudo'
+        ? expected.filter(model=>model!=='京成3200形（2025年導入）') : expected;
     assert.deepEqual(Array.from(evidence.vehicleCandidates),Array.from(undatedExpected));
     assert.ok(!evidence.iconPath && !evidence.vehicleType,
       'fleet reference cannot assign actual vehicle or PNG');
@@ -94,6 +95,17 @@ const tx=presets.lookup('TsukubaExpress','TsukubaExpress',
   'odpt.TrainType:TsukubaExpress.Local');
 assert.ok(tx.vehicleCandidates.some(model=>/守谷/.test(model)),
   'TX-1000 geographic constraint must remain visible');
+for(const station of ['Miraidaira','Midorino','Banpaku-Kinen-Kouen','KenkyuGakuen','Tsukuba']){
+ const ac=presets.lookup('TsukubaExpress','MIR','odpt.TrainType:MIR.SemiRapid',{stationKeys:['Akihabara',station],trainOwner:'MIR'});
+ assert.deepEqual(Array.from(ac.vehicleCandidates),['TX-2000系','TX-3000系']);
+ assert.equal(ac.planOverride,false);
+}
+const txSouth=presets.lookup('TsukubaExpress','TsukubaExpress','odpt.TrainType:MIR.Local',{stationKeys:['Akihabara','Moriya']});
+assert.ok(txSouth.vehicleCandidates.some(m=>m.includes('TX-1000')));
+const kmBefore=presets.lookup('KeiseiMatsudo','Keisei','odpt.TrainType:Keisei.Local',{serviceDate:'2026-09-19'});
+const kmAfter=presets.lookup('KeiseiMatsudo','Keisei','odpt.TrainType:Keisei.Local',{serviceDate:'2026-09-20'});
+assert.ok(!kmBefore.vehicleCandidates.some(m=>m.includes('3200')));
+assert.ok(kmAfter.vehicleCandidates.some(m=>m.includes('3200')));
 for(const [line,op,type] of [
   ['KeioMain','Keio','KeioLiner'],
   ['Odawara','Odakyu','LimitedExpress'],

@@ -22,3 +22,10 @@ test('TX passenger connections preserve C/JL distinction at Kita-Senju',()=>{
 test('TX Korean station names contain no isolated jamo',()=>{
  for(const id of ['Shin-Okachimachi','Minami-Senju','Kita-Senju'])assert.doesNotMatch(names[id].ko,/[\u3130-\u318f]/);
 });
+
+test('TX official local reference minutes are distinct from exact train schedules',()=>{
+ const line=lines.TsukubaExpress;
+ assert.deepEqual(line.durations,[2,2,3,3,3,2,4,3,3,3,2,3,3,4,5,3,3,3,3]);
+ assert.equal(line.durationTotalMin,57);
+ assert.equal(line.durations.reduce((a,b)=>a+b,0),57);
+});

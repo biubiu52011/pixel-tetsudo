@@ -249,7 +249,7 @@
       sourceUrl:'https://www.city.yokohama.lg.jp/kotsu/tanoshimou/otanoshimi/sharyosyoukai.html'},
 
     // TX-1000系の交流区間進入は禁止（守谷以南のみ）。
-    // 以下は路線単位の参照であり、列車/終点別の適用判定ではない。
+    // 列車の停車駅データがある場合だけ交流区間の候補を絞る。
     {id:'tx-fleet', operator:'TsukubaExpress', lineIds:['TsukubaExpress'],
       models:['TX-1000系（秋葉原〜守谷）','TX-2000系','TX-3000系'],
       sourceUrl:'https://www.mir.co.jp/feature/about_tx/index.html'},
@@ -775,27 +775,34 @@
     if (!id || !op || !type) return null;
     var day = String(options && options.serviceDate || '').slice(0,10);
     if (day && !validServiceDate(day)) return null;
+    // The SQL timetable publisher uses MIR as its type namespace for TX.
+    if (id === 'TsukubaExpress' && (op === 'MIR' || op === 'TsukubaExpress')) {
+      op = 'TsukubaExpress';
+      type = type.replace(/^odpt\.TrainType:MIR\./,'odpt.TrainType:TsukubaExpress.');
+    }
     var prefix = 'odpt.TrainType:' + op + '.';
     if (type.indexOf(prefix) !== 0) return null;
     var suffix = type.slice(prefix.length);
+    var txSemiRapid = id === 'TsukubaExpress' && op === 'TsukubaExpress' && suffix === 'SemiRapid';
     // Only Kiryu's documented Ryomo expresses may use limited-express
     // candidate fleets. Not an observed formation or artwork license.
     var kiryuLimited = id==="Kiryu" && op==="Tobu" && suffix==="LimitedExpress";
     // Conventional services and explicitly scoped Shinkansen named services.
-    if (!ORDINARY.test(suffix) && !kiryuLimited && !/^Shinkansen$/.test(suffix) &&
+    if (!ORDINARY.test(suffix) && !kiryuLimited && !txSemiRapid && !/^Shinkansen$/.test(suffix) &&
         !/^(?:Hayabusa|Hayate|Yamabiko|Nasuno|Komachi|Tsubasa|Toki|Tanigawa|Kagayaki|Hakutaka|Asama|Nozomi|Hikari|Kodama|Mizuho|Sakura|Tsubame|Kamome)$/.test(suffix)) return null;
     // An observed ODPT trainOwner is not always the operating line's company.
     // No trainOwner -> line fleet only. Known other owner -> explicit through
     // mapping only. Never borrow the line operator's models in that case.
     var owner = String(options && options.trainOwner || '').trim()
       .replace(/^odpt\.(?:Operator|TrainOwner):/, '');
+    if (id === 'TsukubaExpress' && owner === 'MIR') owner = 'TsukubaExpress';
     for (var i = 0; i < rows.length; i++) {
       var row = rows[i];
       if (row.operator !== op || row.lineIds.indexOf(id) < 0 ||
           !withinPublishedPeriod(row,day)) continue;
       if (row.shinkansenTypes) {
         if (row.shinkansenTypes.indexOf(suffix) < 0) return null;
-      } else if (!ORDINARY.test(suffix) && !kiryuLimited) return null;
+      } else if (!ORDINARY.test(suffix) && !kiryuLimited && !txSemiRapid) return null;
       if (row.serviceTypes && row.serviceTypes.indexOf(suffix) < 0) return null;
       if (owner && owner !== (row.vehicleOwner || row.operator)) break;
       var models = row.modelsByService ? row.modelsByService[suffix] : row.models;
@@ -815,6 +822,14 @@
           scopedPresetId = 'jrwest-fukuchiyama-north-local';
           scopedSourceUrl = 'https://express22.xsrv.jp/maintarminal/jr223-5500/';
         }
+      }
+      // Exclude DC-only TX-1000 only when the source itinerary contains an AC-section stop.
+      if (row.id === 'tx-fleet' && options && Array.isArray(options.stationKeys) &&
+          options.stationKeys.some(function(k) {
+            return /^(?:miraidaira|midorino|banpakukinenkouen|banpakukinenkoen|kenkyugaku|kenkyugakuen|tsukuba)$/.test(String(k).replace(/[-_]/g,'').toLowerCase());
+          })) {
+        models = models.filter(function(m) { return m.indexOf('TX-1000') < 0; });
+        scopedPresetId = 'tx-ac-section-fleet-reference';
       }
       // The 7000 series began Sayama service 2026-06-27 and
       // Hanno–Seibu-Chichibu service 2026-09-12. These are candidate fleet

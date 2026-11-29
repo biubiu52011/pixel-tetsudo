@@ -624,6 +624,18 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         el.insertAdjacentElement('afterend', note);
       }
       var message = t(hasEstimate ? "trains.estimated_note" : "trains.unavailable_note");
+      // A loaded current-date plan with no currently estimable runs is not missing data.
+      if (!hasEstimate) {
+        var client = window.ODPTClient;
+        var status = client && client.getTrainRunStatus && client.getTrainRunStatus(lineId);
+        var estimator = window.TrainPositionEstimator;
+        var serviceDate = estimator && estimator.getCurrentServiceDate && estimator.getCurrentServiceDate();
+        if (status && serviceDate && status.serviceDate === serviceDate &&
+            status.planAvailability === "available" && Number(status.runs) > 0 &&
+            status.source !== "SOURCE_ERROR") {
+          message = t("trains.no_current_estimate_note");
+        }
+      }
       if (note.textContent !== message) note.textContent = message;
     } catch(e) { /* note is best-effort */ }
   }

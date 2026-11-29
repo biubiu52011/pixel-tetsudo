@@ -121,6 +121,8 @@ jobs:
           node --check data/timetables/jreast-yamada-number-index.js
           node --check data/timetables/jreast-regional-number-index.js
           node --check data/timetables/jreast-sotetsu-jr-direct-number-index.js
+      - name: Verify TX transfer identity and official reference minutes
+        run: node --test tests/tsukuba-transfer-contract.test.cjs tests/kita-senju-transfer-contract.test.cjs
       - name: Verify Gakkentoshi–Osaka Higashi transfer ownership and fleet scope
         run: node --test tests/gakkentoshi-transfer-source-ownership.test.cjs
       - name: Verify JR Takarazuka full 31-station rail topology and generated bundles
