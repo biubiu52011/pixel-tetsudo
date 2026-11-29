@@ -69,11 +69,11 @@ test('Ogose orange map line, TJ identity, Sakado coordinates and reciprocal tran
     'Bushu-Nagase','Higashi_Moro','Bushu-Karasawa','Ogose'
   ]);
 });
-test('Tojo skips irrelevant dated JR and number mapping assets without altering other lines', () => {
+test('Tojo, Ogose and Yurikamome skip irrelevant dated JR and number mapping assets without altering other lines', () => {
   const excluded=manifest.lazyExcludeScopes.trains;
   for (const path of Object.keys(excluded)) {
     assert.ok(manifest.lazy.trains.includes(path));
-    assert.deepEqual(excluded[path],['Tojo','Ogose']);
+    assert.deepEqual(excluded[path],['Tojo','Ogose','Yurikamome']);
     assert.ok(!manifest.lazyScopes.trains[path]);
   }
   const src=fs.readFileSync('js/trains-detail-loader.js','utf8');
@@ -82,7 +82,7 @@ test('Tojo skips irrelevant dated JR and number mapping assets without altering 
   for (const path of Object.keys(excluded)) {
     const row=html.split('\n').find(s=>s.includes('../'+path+'?v='));
     assert.ok(row,path);
-    assert.match(row,/data-line-exclude-scope="Tojo,Ogose"/);
+    assert.match(row,/data-line-exclude-scope="Tojo,Ogose,Yurikamome"/);
   }
 });
 
