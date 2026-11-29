@@ -65,3 +65,39 @@ test('Keio racecourse legacy rows cannot masquerade as date-specific plans', () 
   assert.deepEqual(Array.from(filter(rows,'KeioKeibajo','2026-11-30'),r=>r.id),['race-only']);
   assert.deepEqual(Array.from(filter(rows,'KeioKeibajo','2026-12-01'),r=>r.id),[]);
 });
+
+test('TX finite dates do not change the recurring timetable or other lines', () => {
+  const dates=['2026-12-04','2026-12-11','2026-12-18','2026-12-25',
+    '2027-01-08','2027-01-15','2027-01-22','2027-01-29'];
+  const rows=[{id:'regular',operating_dates:null},{id:'5450',operating_dates:dates},
+    {id:'5451',operating_dates:dates},{id:'retired',operating_dates:[]}];
+  for(const date of dates)
+    assert.deepEqual(Array.from(filter(rows,'TsukubaExpress',date),r=>r.id),['regular','5450','5451']);
+  for(const date of ['2026-12-03','2026-12-05','2027-01-01','2027-01-30','2027-02-05'])
+    assert.deepEqual(Array.from(filter(rows,'TsukubaExpress',date),r=>r.id),['regular']);
+  assert.equal(filter(rows,'JobanMain','2026-12-05').length,4);
+});
+
+test('TX year-end holiday scope is line-specific and inclusive', () => {
+  const calendarJs=source.slice(source.indexOf('const JP_HOLIDAYS:'),
+    source.indexOf('\nfunction calendarType('))
+    .replace('const JP_HOLIDAYS: Record<string, string[]>','const JP_HOLIDAYS')
+    .replace('serviceDate: string, lineId?: string','serviceDate, lineId');
+  const calendars=vm.runInNewContext(calendarJs+'\nserviceCalendars');
+  for(const date of ['2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03'])
+    assert.deepEqual(Array.from(calendars(date,'TsukubaExpress')),['odpt.Calendar:SaturdayHoliday']);
+  for(const date of ['2026-12-29','2027-01-04','2026-12-04','2027-01-29'])
+    assert.deepEqual(Array.from(calendars(date,'TsukubaExpress')),['odpt.Calendar:Weekday']);
+  assert.deepEqual(Array.from(calendars('2026-12-30','JobanMain')),['odpt.Calendar:Weekday']);
+  assert.ok(source.includes('const calendars = serviceCalendars(serviceDate, lineId);'));
+});
+
+test('TX after-midnight source clocks retain the railway service-day minutes', () => {
+  const clockJs=source.slice(source.indexOf('function minuteOf('),source.indexOf('\nfunction sqlTime('))
+    .replace('time?: string | null','time');
+  const minutes=vm.runInNewContext(clockJs+'\nminuteOf');
+  assert.equal(minutes('23:12'),1392);
+  assert.equal(minutes('00:04'),1444);
+  assert.equal(minutes('24:04'),1444);
+  assert.equal(minutes('00:44'),1484);
+});
