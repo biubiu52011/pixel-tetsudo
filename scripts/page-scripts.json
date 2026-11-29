@@ -346,15 +346,15 @@
     "trains": {
       "data/timetables/train-coupling-index.js": [
         "Tojo",
-        "Ogose"
+        "Ogose", "Yurikamome"
       ],
       "data/timetables/train-number-png-ranges.js": [
         "Tojo",
-        "Ogose"
+        "Ogose", "Yurikamome"
       ],
       "data/timetables/vehicle-operation-evidence-data.js": [
         "Tojo",
-        "Ogose"
+        "Ogose", "Yurikamome"
       ]
     }
   }
