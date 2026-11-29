@@ -101,3 +101,48 @@ test('TX after-midnight source clocks retain the railway service-day minutes', (
   assert.equal(minutes('24:04'),1444);
   assert.equal(minutes('00:44'),1484);
 });
+
+test('TX position estimator respects server calendar and crosses midnight once', () => {
+  const estimatorSource=fs.readFileSync('js/train-position-estimator.js','utf8');
+  const weekday='odpt.Calendar:Weekday', holiday='odpt.Calendar:SaturdayHoliday';
+  const names=['Akihabara','ShinOkachimachi','Asakusa','MinamiSenju','KitaSenju','Aoi','Rokucho','Yashio','MisatoChuo','MinamiNagareyama','NagareyamaCentralPark','NagareyamaOtakanomori','KashiwanohaCampus','KashiwaTanaka','Moriya'];
+  const clocks=['24:04','24:06','24:09','24:12','24:15','24:18','24:20','24:23','24:27','24:29','24:32','24:35','24:38','24:40','24:44'];
+  const urn=k=>'odpt.Station:MIR.TsukubaExpress.'+k;
+  let now=Date.parse('2026-12-04T15:20:30Z');
+  let status={serviceDate:'2026-12-04',source:'DATABASE_MANUAL_TEMPLATES',calendarStatus:'selected',planAvailability:'available',selectedCalendar:weekday};
+  class FakeDate extends Date {
+    constructor(...args){ super(...(args.length?args:[now])); }
+    static now(){ return now; }
+  }
+  const window={RuntimeConfig:{},ODPTClient:{getTrainRunStatus:()=>status}};
+  vm.runInNewContext(estimatorSource,{window,Date:FakeDate,console:{debug(){},warn(){},log(){},error(){}}});
+  const estimator=window.TrainPositionEstimator, line={stations:names};
+  function plan(number, date, calendar, times){
+    return {'@id':'test:'+number,'odpt:trainNumber':number,'odpt:railway':'odpt.Railway:MIR.TsukubaExpress',
+      'odpt:railDirection':'odpt.RailDirection:Outbound','odpt:trainType':'odpt.TrainType:MIR.Local',
+      'odpt:calendar':calendar,'odpt:destinationStation':[urn('Moriya')],
+      _positionSource:'supabase-train-run',_sqlLineId:'TsukubaExpress',_serviceDate:date,
+      _serviceId:calendar,_timetableDateVerified:true,
+      'odpt:trainTimetableObject':names.map((k,i)=>i===14?
+        {'odpt:arrivalStation':urn(k),'odpt:arrivalTime':times[i]}:
+        {'odpt:departureStation':urn(k),'odpt:departureTime':times[i]})};
+  }
+  const extra=plan('5451','2026-12-04',weekday,clocks);
+  const positions=rows=>estimator.estimateLinePositions('TsukubaExpress',line,rows,{},'MIR',{TsukubaExpress:line});
+  assert.equal(estimator.getCurrentServiceDate(),'2026-12-04');
+  assert.equal(positions([extra]).length,1);
+  assert.equal(positions([extra])[0].stationIndex,6);
+  assert.equal(positions([extra])[0].estimated,true);
+  now=Date.parse('2026-12-05T15:20:30Z');
+  assert.equal(positions([extra]).length,0);
+  now=Date.parse('2026-12-30T14:20:30Z');
+  status={...status,serviceDate:'2026-12-30',selectedCalendar:holiday};
+  // Synthetic regular-train clocks exercise the calendar gate, not actual service.
+  const times=clocks.map(t=>'23:'+t.slice(3));
+  const regular=plan('test-holiday','2026-12-30',holiday,times);
+  const wrong=plan('test-weekday','2026-12-30',weekday,times);
+  assert.equal(positions([regular,wrong]).length,1);
+  assert.equal(positions([regular,wrong])[0].trainNumber,'test-holiday');
+  status={...status,serviceDate:'2026-12-29'};
+  assert.equal(positions([regular]).length,0);
+});
