@@ -1624,6 +1624,41 @@ function lookupTobuBranchVehicleNumberPng(ctx) {
   };
 }
 
+// Physical fleet numbering (2026-11-29 roster snapshot in
+// supabase/queries/yurikamome_physical_fleet_roster_20261129.sql).
+// https://www.yurikamome.co.jp/feature/vehicle/seventh.html
+// https://www.yurikamome.co.jp/feature/vehicle/eighth.html
+// https://raillab.jp/yard/ariake/carsets/list?act=1
+// Never interpret a timetable number or trip ID as a physical car number.
+function lookupYurikamomePhysicalVehicle(ctx) {
+  ctx = ctx || {};
+  if (ctx.lineId !== "Yurikamome" ||
+      ctx.railway !== "odpt.Railway:Yurikamome.Yurikamome" ||
+      normOp(ctx.trainOwner || ctx.operator) !== "Yurikamome" ||
+      ctx.vehicleEvidenceKind === "trip-id-only" ||
+      !(ctx._realtimeVehicleResolution === true ||
+        ctx.vehicleEvidenceKind === "verified-physical-formation")) return null;
+  var day = String(ctx.serviceDate || "");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day < "2026-11-29") return null;
+  var cars = [ctx.realtimeCarNumber, ctx.vehicleCarNumber].map(function(x) {
+    return String(x || "").trim();
+  }).filter(Boolean);
+  if (cars.length > 1 && cars[0] !== cars[1]) return null;
+  var car = cars[0] || "";
+  var formation = String(ctx.formationId || "").trim();
+  var m = /^7(\d{2})[1-6]$/.exec(car);
+  var f = /^(\d{2})(?:F|編成)?$/i.exec(formation);
+  if ((!car && !formation) || (car && !m) || (formation && !f) ||
+      (m && f && m[1] !== f[1])) return null;
+  var set = Number(m ? m[1] : f[1]);
+  var id = set >= 31 && set <= 48 ? "planned-stock-library-31" :
+    set >= 51 && set <= 58 ? "planned-stock-library-32" : "";
+  var model = CANONICAL_VEHICLES[id];
+  if (!model || !model.asset || !_canonicalVehicleMatchesLine(model, ctx.lineId)) return null;
+  return {number:car, name:model.displayName, formationId:formation || String(set),
+    sourceUrl:"https://raillab.jp/yard/ariake/carsets/list?act=1"};
+}
+
 // Reconcile every independently eligible physical-car resolver before
 // admitting a vehicle identity. No resolver order may hide a conflicting
 // car/formation record from another source.
@@ -1633,7 +1668,8 @@ function resolvePhysicalCarEvidence(ctx) {
     resolveHakodateLiveCar(ctx),
     resolveWataraseWa99Car(ctx),
     resolveRosterCar(ctx),
-    lookupTobuBranchVehicleNumberPng(ctx)
+    lookupTobuBranchVehicleNumberPng(ctx),
+    lookupYurikamomePhysicalVehicle(ctx)
   ].filter(Boolean);
   if (!rows.length) return { record: null, conflict: false, candidates: [] };
 
@@ -6175,6 +6211,9 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
     var contextLineId = String(p && (p.displayLineId || p.lineId || p.positionLineId) || "").trim();
     var resolutionLineId = String(p && (p.vehicleResolutionLineId ||
       (p.vehicleResolution && p.vehicleResolution.lineId)) || "").trim();
+    // Yurikamome has no through-running onto other railways.
+    if (resolutionLineId === "Yurikamome" && contextLineId !== "Yurikamome")
+      return {kind:"unresolved",iconSrc:"",reason:"yurikamome-line-mismatch"};
     var resolutionSources = p && p.vehicleResolution && Array.isArray(p.vehicleResolution.sources)
       ? p.vehicleResolution.sources : [];
     var identityStatus = String(p && (p.vehicleIdentityStatus ||
@@ -7069,6 +7108,7 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
     resolve: resolve,
     resolveCanonicalVehicle: resolveCanonicalVehicle,
     lookupTobuBranchVehicleNumberPng: lookupTobuBranchVehicleNumberPng,
+    lookupYurikamomePhysicalVehicle: lookupYurikamomePhysicalVehicle,
     getOperationPngLibrary: getOperationPngLibrary,
     resolveOperationPng: resolveOperationPng,
     selectMarkerArtwork: selectMarkerArtwork,
