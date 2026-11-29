@@ -184,3 +184,19 @@ console.log('garage map: PASS — '+garage.totalPng+' assets, '+garage.canonical
   const rec=root.TrainVehicle.resolveCanonicalVehicle('東武250型');
   assert.ok(rec && rec.artworkReviewRequired===true);
 }
+
+// Correct model identity scope without introducing a numbered train rule.
+for (const [model, allowed] of [['80000',['KeiseiMatsudo','KeiseiChiba']],['8800',['KeiseiMatsudo','KeiseiChiba']],['8900',['KeiseiMatsudo']]]) {
+  const p='../images/列车/京成電鉄/京成電鉄_'+model+'形.png';
+  const rows=garage.findPath(p);
+  assert.ok(rows.length,model);
+  assert.deepEqual(Array.from(rows[0].lineIds),allowed);
+  assert.equal(rows[0].canonicalImage,false);
+  assert.equal(garage.matchModelPath('京成'+model+'形',p,'Keisei'),false);
+  for (const line of allowed) assert.ok(garage.findModel('京成'+model+'形',line).some(r=>r.path===p));
+  const index=JSON.parse(fs.readFileSync('data/audits/png-to-train-number-index-2611.json','utf8'));
+  const record=index.pngIndex.find(x=>'../'+x.path===p);
+  assert.equal(record.status,'no_verified_number_mapping');
+  assert.deepEqual(record.directNumberRules,[]);
+  assert.deepEqual(record.lineScopes,allowed);
+}
