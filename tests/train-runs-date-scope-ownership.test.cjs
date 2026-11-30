@@ -114,9 +114,11 @@ test('TX position estimator respects server calendar and crosses midnight once',
     constructor(...args){ super(...(args.length?args:[now])); }
     static now(){ return now; }
   }
-  const window={RuntimeConfig:{},ODPTClient:{getTrainRunStatus:()=>status}};
-  vm.runInNewContext(estimatorSource,{window,Date:FakeDate,console:{debug(){},warn(){},log(){},error(){}}});
-  const estimator=window.TrainPositionEstimator, line={stations:names};
+  const window={ODPTClient:{getTrainRunStatus:()=>status}};
+  const context={window,Date:FakeDate,console:{debug(){},warn(){},log(){},error(){}}};
+  vm.runInNewContext(fs.readFileSync('data/core/runtime-config.js','utf8'),context);
+  vm.runInNewContext(estimatorSource,context);
+  const estimator=window.TrainPositionEstimator, line={stations:['Akihabara','Shin-Okachimachi','Asakusa-TX','Minami-Senju','Kita-Senju','Aoi','Rokuchou','Yashio','Misato-Chuo','Minami-Nagareyama','Nagareyama-Central-Park','Nagareyama-Otakanomori','Kashiwanoha-Campus','Kashiwa-Tanaka','Moriya','Miraidaira','Midorino','Banpaku-Kinen-Kouen','Kenkyu-Gaku','Tsukuba']};
   function plan(number, date, calendar, times){
     return {'@id':'test:'+number,'odpt:trainNumber':number,'odpt:railway':'odpt.Railway:MIR.TsukubaExpress',
       'odpt:railDirection':'odpt.RailDirection:Outbound','odpt:trainType':'odpt.TrainType:MIR.Local',
