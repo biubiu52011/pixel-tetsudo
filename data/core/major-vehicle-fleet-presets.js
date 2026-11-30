@@ -406,8 +406,8 @@
       sourceUrl:'https://www.shonan-monorail.co.jp/fun/vehicle.html'},
     {id:'enoden-local', operator:'EnoshimaElectric', lineIds:['Enoshima'], serviceTypes:['Local'],
       models:['江ノ電1000形','江ノ電2000形','江ノ電20形','江ノ電500形',
-        '江ノ電700形（2026年導入）'],
-      sourceUrl:'https://www.enoden.co.jp/fan/museum/vehicle/700/'},
+        '江ノ電300形','江ノ電10形','江ノ電700形（2026年導入）'],
+      sourceUrl:'https://www.enoden.co.jp/fan/museum/vehicle/'},
     {id:'toyo-rapid-owned', operator:'ToyoRapid', lineIds:['ToyoRapid'],
       models:['東葉高速鉄道2000系'],
       sourceUrl:'https://www.toyokosoku.co.jp/company/profile'},
@@ -869,6 +869,10 @@
           scopedPresetId = 'seibu-ikebukuro-western-local';
           scopedSourceUrl = 'https://www.seiburailway.jp/railway/encyclopedia/7000/';
         }
+      }
+      // Official commercial service began on 2026-04-19, not at the start of 2026.
+      if (row.id === 'enoden-local' && (!day || day < '2026-04-19')) {
+        models = models.filter(function(m){return m !== '江ノ電700形（2026年導入）';});
       }
       if (row.id === 'keisei-matsudo' && (!day || day < '2026-09-20')) {
         models = models.filter(function(m){return m !== '京成3200形（2025年導入）';});

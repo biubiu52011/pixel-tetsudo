@@ -42,7 +42,8 @@ entries.forEach(row=>{
     const undatedExpected=(row.id==='seibu-sayama' ||
       row.id==='seibu-chichibu-local')
       ? expected.filter(model=>model!=='西武7000系') : row.id==='keisei-matsudo'
-        ? expected.filter(model=>model!=='京成3200形（2025年導入）') : expected;
+        ? expected.filter(model=>model!=='京成3200形（2025年導入）') : row.id==='enoden-local'
+          ? expected.filter(model=>model!=='江ノ電700形（2026年導入）') : expected;
     assert.deepEqual(Array.from(evidence.vehicleCandidates),Array.from(undatedExpected));
     assert.ok(!evidence.iconPath && !evidence.vehicleType,
       'fleet reference cannot assign actual vehicle or PNG');
@@ -148,7 +149,8 @@ for (const [line,operator,requiredModel] of [
   ['UtsunomiyaLRT','UtsunomiyaLightRail','宇都宮ライトレールHU300形']
 ]) {
   const item=presets.lookup(line,operator,'odpt.TrainType:'+operator+'.Local',
-    line==='Seibu_Sayama'?{serviceDate:'2026-11-16'}:undefined);
+    line==='Seibu_Sayama'?{serviceDate:'2026-11-16'}:
+      line==='Enoshima'?{serviceDate:'2026-04-19'}:undefined);
   assert.ok(item && item.vehicleCandidates.includes(requiredModel),
     line+': missing scoped reference model '+requiredModel);
   assert.equal(item._fleetReferenceOnly,true,line+': must remain fleet-only');
@@ -163,6 +165,17 @@ for (const [line,op,type] of [
 ]) {
   assert.equal(presets.lookup(line,op,'odpt.TrainType:'+op+'.'+type),null,
     line+': special service cannot inherit commuter fleet');
+}
+// Enoden: official current fleet list, with commercial-service introduction gate.
+for (const serviceDate of [undefined,'2026-04-18','2026-04-19','2026-12-01']) {
+  const item=presets.lookup('Enoshima','EnoshimaElectric','odpt.TrainType:EnoshimaElectric.Local',{serviceDate});
+  assert.equal(item.vehicleCandidates.length,serviceDate && serviceDate>='2026-04-19'?7:6);
+  assert.ok(item.vehicleCandidates.includes('江ノ電300形'));
+  assert.ok(item.vehicleCandidates.includes('江ノ電10形'));
+  assert.equal(item.vehicleCandidates.includes('江ノ電700形（2026年導入）'),!!serviceDate && serviceDate>='2026-04-19');
+  assert.equal(item._fleetReferenceOnly,true);
+  assert.equal(item.planOverride,false);
+  assert.ok(!item.iconPath && !item.vehicleType);
 }
 // A branch reference must not leak into another operator or similarly-named line.
 assert.equal(presets.lookup('SeibuYamaguchi','JR-East','odpt.TrainType:JR-East.Local'),null);
