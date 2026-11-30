@@ -55059,7 +55059,32 @@
         "Kami-Hongo",
         "Matsudo"
       ],
-      "durations": [],
+      "durationTotalMin": 43,
+      "durations": [
+        3,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        3
+      ],
       "throughServices": [],
       "serviceBoundaries": [],
       "transferStations": [
@@ -55134,7 +55159,7 @@
           "note": ""
         }
       ],
-      "sourceQuality": "topology_verified_times_unavailable",
+      "sourceQuality": "topology_verified_times_approximate",
       "timetableDataStatus": "station_topology_only",
       "presentation": {
         "code": "KS",

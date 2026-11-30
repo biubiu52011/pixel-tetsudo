@@ -121,7 +121,12 @@ test('Keisei Matsudo: verified station topology, translations and transfer bound
   assert.equal(names['Keisei-Narashino'].ja,'習志野');
   assert.ok(!d.stationLines['Keisei-Narashino'].includes('Keisei'));
   assert.equal(l.timetableDataStatus,'station_topology_only');
-  assert.deepEqual(l.durations,[]);
+  assert.equal(l.sourceQuality,'topology_verified_times_approximate');
+  assert.deepEqual(l.durations,[3,2,2,2,1,2,1,2,2,1,2,3,2,1,2,2,2,2,2,2,1,1,3]);
+  assert.equal(l.durationTotalMin,43);
+  assert.equal(l.durations.length,l.stations.length-1);
+  assert.equal(l.image,'../images/鉄道/京成電鉄/京成松戸線.png');
+  assert.equal(l.presentation.icon,l.image);
   assert.deepEqual(l.throughServices,[]);
   for (const [index,station] of l.stations.entries()) {
     assert.equal(d.lineStationOrder[id][station],index);
