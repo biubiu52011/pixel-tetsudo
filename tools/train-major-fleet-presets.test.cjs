@@ -95,7 +95,7 @@ const tx=presets.lookup('TsukubaExpress','TsukubaExpress',
   'odpt.TrainType:TsukubaExpress.Local');
 assert.ok(tx.vehicleCandidates.some(model=>/守谷/.test(model)),
   'TX-1000 geographic constraint must remain visible');
-for(const station of ['Miraidaira','Midorino','Banpaku-Kinen-Kouen','KenkyuGakuen','Tsukuba']){
+for(const station of ['Miraidaira','Midorino','BampakuKinenKoen','Banpaku-Kinen-Kouen','KenkyuGakuen','Kenkyu-Gaku','Tsukuba']){
  const ac=presets.lookup('TsukubaExpress','MIR','odpt.TrainType:MIR.SemiRapid',{stationKeys:['Akihabara',station],trainOwner:'MIR'});
  assert.deepEqual(Array.from(ac.vehicleCandidates),['TX-2000系','TX-3000系']);
  assert.equal(ac.planOverride,false);
