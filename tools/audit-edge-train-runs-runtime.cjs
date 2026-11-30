@@ -300,6 +300,10 @@ async function fetchLine(line){
     ++result.adapterAccepted;++report.adapterAcceptedTotal;
     if(txReports&&run.published_number_fleet_reference?.source==='sql-tx-dated-community-model'){
       const ref=run.published_number_fleet_reference;
+      const sourceSpan=/^tx-observation-(202606(?:0[1-9]|[12]\d|30))-(202606(?:0[1-9]|[12]\d|30))-loo-ool$/.exec(String(ref.reportedEvidenceSourceKey||''));
+      const reportDay=day.replace(/-/g,'');
+      if(!sourceSpan||sourceSpan[1]>reportDay||sourceSpan[2]<reportDay)
+        minorIssue(line,'tx_report_source_span_mismatch',number);
       ++result.txReported;
       result.txReportedModels[ref.reportedModel]=(result.txReportedModels[ref.reportedModel]||0)+1;
       if(ref.serviceDate!==day||ref.trainNumber!==number||
@@ -425,7 +429,13 @@ async function fetchLine(line){
       '2026-06-01':[13,17,5],'2026-06-02':[16,17,5],
       '2026-06-03':[7,13,2],'2026-06-04':[13,18,4],
       '2026-06-05':[15,27,3],'2026-06-06':[35,59,8],
-      '2026-06-07':[16,16,4],'2026-06-08':[13,16,4]
+      '2026-06-07':[16,16,4],'2026-06-08':[13,16,4],
+      '2026-06-09':[17,31,6],'2026-06-10':[7,17,6],
+      '2026-06-11':[12,23,6],'2026-06-12':[18,27,8],
+      '2026-06-13':[18,32,6],'2026-06-14':[15,20,3],
+      '2026-06-15':[12,18,6],'2026-06-16':[17,28,8],
+      '2026-06-17':[12,19,4],'2026-06-18':[10,17,4],
+      '2026-06-19':[10,22,5]
     }[day]||[0,0,0];
     const models=['TX-1000系','TX-2000系','TX-3000系'];
     const n=expected.reduce((a,b)=>a+b,0);
