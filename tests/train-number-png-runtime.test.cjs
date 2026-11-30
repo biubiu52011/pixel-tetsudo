@@ -20,6 +20,7 @@ const root={},ctx=vm.createContext({
   _isTrainArtworkFailureActive(){return false}
 });
 for(const file of [
+  'data/core/runtime-config.js',
   'data/timetables/vehicle-garage-png-map.js',
   'data/timetables/nambu-branch-official.js',
   'data/timetables/joban-e231-h-index.js',
@@ -4286,6 +4287,18 @@ test('TX June 6–8 reviewed archive dates accept their own calendar only',()=>{
  assert.equal(match({...p,calendarType:'weekday',serviceId:'odpt.Calendar:Weekday',
   sqlPublishedNumberFleetReference:{...ref,calendar:'odpt.Calendar:Weekday'}}),null);
  assert.equal(match({...p,sqlPublishedNumberFleetReference:{...ref,reportedEvidenceGrade:'D'}}),null);
+ const mayRef={...ref,serviceDate:'2026-05-04',reportedEvidenceUrl:'https://loo-ool.com/rail/TX/34/20260501/',
+  reportedEvidenceSourceKey:'tx-observation-20260501-20260505-loo-ool'};
+ const may={...p,serviceDate:'2026-05-04',sqlPublishedNumberFleetReference:mayRef};
+ assert.equal(match(may).model,mayRef.reportedModel);
+ assert.equal(root.TrainVehicle.selectMarkerArtwork(may,false).actualVehicleConfirmed,false);
+ for(const patch of [{reportedEvidenceSourceKey:'tx-observation-20260601-20260605-loo-ool'},
+  {reportedEvidenceSourceKey:'tx-observation-20260501-20260605-loo-ool'},
+  {reportedEvidenceSourceKey:undefined},{reportedEvidenceUrl:'https://loo-ool.com/rail/TX/34/'},
+  {reportedEvidenceGrade:'D'}])
+  assert.equal(match({...may,sqlPublishedNumberFleetReference:{...mayRef,...patch}}),null);
+ assert.equal(match({...may,calendarType:'weekday',serviceId:'odpt.Calendar:Weekday',
+  sqlPublishedNumberFleetReference:{...mayRef,calendar:'odpt.Calendar:Weekday'}}),null);
 });
 
 test('TX reviewed June source ranges accept later imported batches without new date rules',()=>{

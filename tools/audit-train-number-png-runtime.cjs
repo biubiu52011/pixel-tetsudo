@@ -30,6 +30,7 @@ const context=vm.createContext({
   _isTrainArtworkFailureActive(){return false;}
 });
 const modules=[
+  'data/core/runtime-config.js',
   'data/timetables/vehicle-garage-png-map.js',
   'data/timetables/nambu-branch-official.js',
   'data/timetables/joban-e231-h-index.js',
