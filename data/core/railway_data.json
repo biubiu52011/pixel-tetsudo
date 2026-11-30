@@ -55031,7 +55031,7 @@
       "color": "#0054a6",
       "code": "KS",
       "type": "straight",
-      "image": "",
+      "image": "../images/鉄道/京成電鉄/京成松戸線.png",
       "branchOf": null,
       "stations": [
         "Keisei-Tsudanuma",
@@ -55143,7 +55143,7 @@
         "nameEn": "Matsudo Line",
         "nameKo": "마쓰도선",
         "color": "#0054a6",
-        "icon": "",
+        "icon": "../images/鉄道/京成電鉄/京成松戸線.png",
         "order": 7,
         "lineIds": [
           "KeiseiMatsudo"
