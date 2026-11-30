@@ -2647,7 +2647,10 @@
             publishedGonoLivery:_gonoResortFleet
               ?officialGonoPlan.livery:"",
             publishedFleetReference:_ouTsugaruFleet||_komiiFleet||_kesennumaFleet||_kashimaFleet||_kitakamiFleet||_kamaishiFleet||_joetsuFleet||_hanawaFleet||_kururiFleet||_mitoFleet||_miyoFleet||_ofunatoFleet||_ofunatoPokemon||_ogaFleet||_oitoEastFleet||_oitoEastUnknown||_oitoWestNoPng||_hakushinSpecialFleet||_gonoResortFleet,
-            sqlPublishedNumberFleetReference:(osakaMahorobaScoped||osakaHigashiScoped||saganoScoped||officialKoseiPlan||officialJrWestKyotoKobePlan||
+            sqlPublishedNumberFleetReference:((lineId==="TsukubaExpress"&&tt._positionSource==="supabase-train-run"&&
+              tt._serviceDate===serviceDate&&tt._sqlPublishedNumberFleetReference&&
+              tt._sqlPublishedNumberFleetReference.source==="sql-tx-dated-community-model")||
+              osakaMahorobaScoped||osakaHigashiScoped||saganoScoped||officialKoseiPlan||officialJrWestKyotoKobePlan||
               (lineId==="Fukuchiyama"&&tt._positionSource==="supabase-train-run"&&
                tt._sqlPublishedNumberFleetReference&&
                ["sql-jrwest-fukuchiyama-2611-historical-fleet-reference",
