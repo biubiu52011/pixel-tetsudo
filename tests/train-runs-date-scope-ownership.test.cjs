@@ -180,7 +180,7 @@ test('canonical GTFS partner eligibility requires every declared member, exact p
     .replace('sourcePrefix: string','sourcePrefix')
     .replace('activeByLine: Map<string, Set<string>>','activeByLine')
     .replace('): boolean',')');
-  const allowed=vm.runInNewContext(helper+'\\ncanonicalGtfsDateAllowed');
+  const allowed=vm.runInNewContext(helper+'\ncanonicalGtfsDateAllowed');
   const prefix='gtfs-stage:TokyoGTFS:test:';
   const branch={line_key:'KoizumiBranch',source_path:prefix+'KoizumiBranch',source_trip_id:'Tobu.KoizumiBranch.803E.Weekday'};
   const legacy={line_key:'Kiryu',source_path:'data/timetables/Kiryu-manual.js'};
