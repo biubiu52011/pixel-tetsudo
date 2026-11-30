@@ -207,7 +207,9 @@ for (const [model, allowed] of [['80000',['KeiseiMatsudo','KeiseiChiba']],['8800
   const row=garage.findModel('京成3200形','KeiseiMatsudo').find(r=>r.path===p);
   assert.ok(row);
   assert.equal(row.canonicalImage,false);
-  assert.equal(garage.matchModelPath('京成3200形',p,'KeiseiMatsudo'),false);
+  // Model/path compatibility is distinct from canonical or numbered authorization.
+  assert.equal(garage.matchModelPath('京成3200形',p,'KeiseiMatsudo'),true);
+  assert.equal(garage.matchModelPath('京成3200形',p,'KeiseiKanamachi'),false);
   const index=JSON.parse(fs.readFileSync('data/audits/png-to-train-number-index-2611.json','utf8'));
   const rec=index.pngIndex.find(x=>'../'+x.path===p);
   assert.ok(rec.lineScopes.includes('KeiseiMatsudo'));
