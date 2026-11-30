@@ -4488,6 +4488,103 @@
       sourceObservationDate:e.observedOn,sourceTimetableRevision:null,
       planned:true,representative:true,referenceOnly:true,illustrative:true,actualVehicleConfirmed:false};
   }
+  // TX published number roster, verified 2026-11-30 against the four official
+  // train-by-train calendars. Intervals step by TWO, not all integers.
+  // https://transfer-train.navitime.biz/tx/trains-timetable?direction=1&target=weekday
+  // https://transfer-train.navitime.biz/tx/trains-timetable?direction=0&target=weekday
+  // https://transfer-train.navitime.biz/tx/trains-timetable?direction=1&target=holiday
+  // https://transfer-train.navitime.biz/tx/trains-timetable?direction=0&target=holiday
+  // AC/DC eligibility: https://www.mir.co.jp/feature/about_tx/index.html
+  // A stable representative illustration is an explicit display policy, not
+  // a working-diagram assignment. TX-2000/3000 share AC duties, and any of
+  // the three may operate DC duties. Never emit a physical vehicle identity.
+  var txPublishedNumberBands=Object.freeze([
+    ["holiday","Inbound","Local",true,5002,5076],
+    ["holiday","Inbound","Local",false,5202,5352],
+    ["holiday","Inbound","Local",false,5502,5506],
+    ["holiday","Inbound","Local",true,5702,5706],
+    ["holiday","Inbound","Local",true,5902,5902],
+    ["holiday","Inbound","Rapid",true,3002,3064],
+    ["holiday","Inbound","SemiRapid",true,4002,4072],
+    ["holiday","Inbound","SemiRapid",false,4202,4202],
+    ["holiday","Outbound","Local",true,5001,5071],
+    ["holiday","Outbound","Local",false,5201,5357],
+    ["holiday","Outbound","Local",true,5701,5703],
+    ["holiday","Outbound","Rapid",true,3001,3063],
+    ["holiday","Outbound","SemiRapid",true,4001,4077],
+    ["weekday","Inbound","Local",true,5002,5066],
+    ["weekday","Inbound","Local",false,5202,5400],
+    ["weekday","Inbound","Local",false,5502,5522],
+    ["weekday","Inbound","Local",true,5702,5706],
+    ["weekday","Inbound","Local",true,5902,5902],
+    ["weekday","Inbound","Rapid",true,3002,3044],
+    ["weekday","Inbound","SemiRapid",true,4002,4098],
+    ["weekday","Inbound","SemiRapid",true,4150,4170],
+    ["weekday","Inbound","SemiRapid",false,4202,4202],
+    ["weekday","Outbound","CommuterRapid",true,2001,2015],
+    ["weekday","Outbound","Local",true,5001,5065],
+    ["weekday","Outbound","Local",false,5201,5407],
+    ["weekday","Outbound","Local",false,5501,5513],
+    ["weekday","Outbound","Local",true,5701,5705],
+    ["weekday","Outbound","Rapid",true,3001,3041],
+    ["weekday","Outbound","SemiRapid",true,4001,4111]
+  ].map(Object.freeze));
+  var txExtraServiceDates=Object.freeze(["2026-12-04","2026-12-11","2026-12-18","2026-12-25","2027-01-08","2027-01-15","2027-01-22","2027-01-29"]);
+  var txStationOrder=Object.freeze(["Akihabara","ShinOkachimachi","Asakusa","MinamiSenju","KitaSenju","Aoi","Rokucho","Yashio","MisatoChuo","MinamiNagareyama","NagareyamaCentralPark","NagareyamaOtakanomori","KashiwanohaCampus","KashiwaTanaka","Moriya","Miraidaira","Midorino","BampakuKinenKoen","KenkyuGakuen","Tsukuba"]);
+  function matchTxNumberIllustration(number,p){
+    if(!p || !/^\d{4}$/.test(number) ||
+       number!==String(p.trainNumber||"").trim() ||
+       p.positionSource!=="supabase-train-run" || p.estimated!==true ||
+       String(p.positionLineId||p.lineId||"")!=="TsukubaExpress" ||
+       String(p.displayLineId||p.positionLineId||p.lineId||"")!=="TsukubaExpress" ||
+       p.sourceRailway!=="odpt.Railway:MIR.TsukubaExpress" ||
+       p.vehicleResolvedFromRealtime===true || p.vehicleIdentityStatus==="EXACT" ||
+       (p.vehicleResolution&&p.vehicleResolution.identityStatus==="EXACT") ||
+       (p.vehiclePlan&&(p.vehiclePlan.confirmed===true||p.vehiclePlan.status==="PLANNED_MODEL")))
+      return null;
+    var date=String(p.serviceDate||"");
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<"2026-11-30")return null;
+    var parsed=new Date(date+"T12:00:00Z");
+    if(!Number.isFinite(parsed.getTime())||parsed.toISOString().slice(0,10)!==date)return null;
+    var calendar=sourceCalendar(p);
+    var direction=String(p.railDirection||"").replace(/^odpt\.RailDirection:/,"");
+    var type=/^odpt\.TrainType:MIR\.(Local|SemiRapid|Rapid|CommuterRapid)$/.exec(String(p.trainType||""));
+    if(!type || !calendar || ["Inbound","Outbound"].indexOf(direction)<0)return null;
+    var op=String(p.trainOperator||p.operator||p.trainOwner||"").replace(/^odpt\.(?:Operator|TrainOwner):/,"");
+    if(op && ["MIR","TsukubaExpress"].indexOf(op)<0)return null;
+    var n=Number(number);
+    var extra=n===5450||n===5451;
+    var band=extra ? (calendar==="weekday"&&type[1]==="Local"&&
+      direction===(n===5450?"Inbound":"Outbound")&&
+      p.timetableDateVerified===true&&txExtraServiceDates.indexOf(date)>=0?
+      ["weekday",direction,"Local",false,n,n]:null) :
+      txPublishedNumberBands.find(function(b){return b[0]===calendar&&b[1]===direction&&
+        b[2]===type[1]&&n>=b[4]&&n<=b[5]&&(n-b[4])%2===0;});
+    if(!band)return null;
+    // Require the real scheduled station sequence, not merely a destination or number.
+    var stops=p.scheduledStopKeys;
+    if(!Array.isArray(stops)||stops.length<2)return null;
+    var indexes=stops.map(function(k){return txStationOrder.indexOf(String(k).replace(/^odpt\.Station:MIR\.TsukubaExpress\./,""));});
+    if(indexes.some(function(i,j){return i<0||(j>0&&(direction==="Outbound"?
+      i<=indexes[j-1]:i>=indexes[j-1]));}))return null;
+    var ac=indexes.some(function(i){return i>14;});
+    if(ac!==band[3])return null;
+    // No illustration may override a narrower or incompatible source plan.
+    var models=ac?["TX-2000系","TX-3000系"]:["TX-1000系","TX-2000系","TX-3000系"];
+    var planModels=p.vehiclePlan&&Array.isArray(p.vehiclePlan.models)?p.vehiclePlan.models:[];
+    var sourceModels=Array.isArray(p.plannedVehicleCandidates)?p.plannedVehicleCandidates:[];
+    function normalized(m){return String(m||"").replace(/（秋葉原〜守谷）$/,"");}
+    if([planModels,sourceModels].some(function(xs){return xs.length&&
+      (new Set(xs.map(normalized)).size!==models.length||
+       xs.some(function(m){return models.indexOf(normalized(m))<0;}));}))return null;
+    var model=ac?"TX-2000系":"TX-1000系";
+    return {lineId:"TsukubaExpress",trainNumber:number,model:model,
+      pngPath:"../images/列车/首都圏新都市鉄道/首都圏新都市鉄道_"+model+".png",
+      candidateModels:models,source:"tx-verified-number-voltage-illustration",
+      planned:true,representative:true,referenceOnly:true,illustrative:true,
+      actualVehicleConfirmed:false,sourceUrl:"https://www.mir.co.jp/feature/about_tx/index.html"};
+  }
+
   function match(trainNumber,lineId,context){
     if(String(lineId||'')==='TobuUtsunomiya')
       return root.TobuUtsunomiyaPng ?
@@ -4511,6 +4608,7 @@
       return matchTobuMetroThrough2611(String(trainNumber||"").trim().toUpperCase(),String(lineId),context);
     var number=String(trainNumber||"").trim().toUpperCase();
     var line=String(lineId||"").trim();
+    if(line==="TsukubaExpress")return matchTxNumberIllustration(number,context);
     if((line==="Namboku"||line==="Mita"||line==="SaitamaRapid")&&
        (/^(?:[AB])?[0-9]{3,5}(?:[KMG]2?|S2)$/.test(number)||
         (line==="SaitamaRapid"&&/^[AB][0-9]{3,5}S$/.test(number))||
@@ -6474,6 +6572,7 @@
     matchChuoSobuLocalBCLiveNumber:matchChuoSobuLocalBCLiveNumber,
     matchItoFleetCandidates:matchItoFleetCandidates,
     matchHachikoSouthCandidates:matchHachikoSouthCandidates,
+    txPublishedNumberBands:txPublishedNumberBands,
     matchChuoMainLocalReference:matchChuoMainLocalReference,
     matchChuoMainUnmappedReference:matchChuoMainUnmappedReference,
     verifyNodaFiveCar20261104:verifyNodaFiveCar20261104
