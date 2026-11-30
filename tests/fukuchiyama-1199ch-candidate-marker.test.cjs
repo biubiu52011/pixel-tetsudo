@@ -137,7 +137,37 @@ test('front-end source adapter forwards the original guarded proof, not a new ca
  const edge=fs.readFileSync('supabase/functions/train-runs/index.ts','utf8');
  assert.match(adapter,/_sqlPublishedNumberFleetReference":run\.published_number_fleet_reference\|\|null/);
  assert.match(est,/lineId==="Fukuchiyama"&&tt\._positionSource==="supabase-train-run"/);
- assert.match(est,/sqlPublishedNumberFleetReference:\(osakaMahorobaScoped/);
+ // Evaluate the actual adapter expression rather than assume the first
+ // permitted line is OsakaHigashi. New independent line gates may precede it.
+ const field=est.match(/^\s*sqlPublishedNumberFleetReference:(\(\(lineId==="TsukubaExpress"[\s\S]*?\?tt\._sqlPublishedNumberFleetReference\|\|null:null),/m);
+ assert.ok(field,'source adapter must expose the guarded reference expression');
+ const disabled={osakaMahorobaScoped:false,osakaHigashiScoped:false,saganoScoped:false,
+  officialKoseiPlan:null,officialJrWestKyotoKobePlan:null,officialSotetsuJRPlan:null,
+  officialKawagoePlan:null,officialOuMainTsugaruPlan:null,officialJoetsuPlan:null,
+  officialKamaishiPlan:null,officialKitakamiPlan:null,officialHanawaPlan:null,
+  officialKururiPlan:null,officialMitoPlan:null,officialMiyoPlan:null,
+  officialOfunatoPlan:null,officialOgaPlan:null,officialOitoEastPlan:null,
+  officialOitoWestPlan:null,officialKashimaPlan:null,officialKesennumaRailPlan:null,
+  officialKomiiPlan:null};
+ const serviceDate='2026-11-08';
+ const run=(lineId,reference,extra={})=>vm.runInNewContext(field[1],{
+  ...disabled,lineId,serviceDate,tt:{_positionSource:'supabase-train-run',
+   _serviceDate:serviceDate,_sqlPublishedNumberFleetReference:reference,...extra}
+ });
+ for(const source of ['sql-jrwest-fukuchiyama-2611-historical-fleet-reference',
+   'sql-jrwest-fukuchiyama-2611-official-7025-friday']){
+  const ref={source,actualVehicleConfirmed:false};
+  assert.equal(run('Fukuchiyama',ref),ref);
+  assert.equal(run('Fukuchiyama',ref,{_positionSource:'train-timetable'}),null);
+  assert.equal(run('TsukubaExpress',ref),null);
+ }
+ assert.equal(run('Fukuchiyama',{source:'untrusted-source'}),null);
+ assert.equal(run('Fukuchiyama',null),null);
+ const tx={source:'sql-tx-dated-community-model',actualVehicleConfirmed:false};
+ assert.equal(run('TsukubaExpress',tx),tx);
+ assert.equal(run('TsukubaExpress',tx,{_serviceDate:'2026-11-09'}),null);
+ assert.equal(run('TsukubaExpress',tx,{_positionSource:'train-timetable'}),null);
+ assert.equal(run('Fukuchiyama',tx),null);
  assert.match(edge,/sql-jrwest-fukuchiyama-2611-historical-fleet-reference/);
  assert.match(edge,/run\.vehicle_artwork_path=null/);
 });
