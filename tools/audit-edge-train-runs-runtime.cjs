@@ -100,7 +100,10 @@ const centralNumberFromEstimator=new Function('lineId','tt',
 // Opt-in replay of the actual position estimator with a controlled JST
 // clock. The caller supplies a live source trip; this is not a second
 // interpolation implementation and does not contact realtime APIs.
-const positionReplay=args.includes('--position-replay');
+const txReports=args.includes('--tx-reports');
+if(txReports&&(!liveOnly||lines.length!==1||lines[0]!=='TsukubaExpress'))
+  throw Error('--tx-reports requires --live-only --lines=TsukubaExpress');
+const positionReplay=args.includes('--position-replay')||txReports;
 let replayClock=0;
 class ReplayDate extends Date {
   constructor(...a){super(...(a.length?a:[replayClock]));}
@@ -141,6 +144,18 @@ function replaySourceRun(line,run,tt){
        z.positionLineId!==line||z.timetableDateVerified!==false||
        z.vehicleIdentityStatus==='EXACT')throw Error('invalid estimated position at '+minute);
     if(prev!==null&&(hi>lo?idx<prev:idx>prev))throw Error('position reverses at '+minute);
+    if(txReports){
+      const ref=run.published_number_fleet_reference;
+      if(!ref||JSON.stringify(z.sqlPublishedNumberFleetReference)!==JSON.stringify(ref))
+        throw Error('TX dated report dropped by estimator');
+      const artwork=runtime.window.TrainVehicle.selectMarkerArtwork(z,false);
+      const expected='../images/列车/首都圏新都市鉄道/首都圏新都市鉄道_'+ref.reportedModel+'.png';
+      const spec=runtime.replay(z,line);
+      if(artwork.iconSrc!==expected||artwork.actualVehicleConfirmed!==false||
+         spec.kind!=='vehicle'||spec.iconSrc!==expected||spec.planned!==true||
+         !fs.existsSync(path.resolve(root,'pages',expected)))
+        throw Error('TX dated report did not render as reference PNG');
+    }
     prev=idx;
   }
   // Confirm the same dated trip cannot draw on the following service day.
@@ -220,6 +235,7 @@ async function fetchLine(line){
     resolverAssistedImages:[],
     sourceTemplateIdsSeen:0,sourceTemplatesNotEmitted:[],
     numberVerificationStatuses:{},timetableValidities:{},positionReplayRuns:0,positionReplaySamples:0};
+  if(txReports){result.txReported=0;result.txReportedModels={};}
   report.byLine[line]=result;
   let body;
   try {
@@ -274,7 +290,19 @@ async function fetchLine(line){
     const tt=adapter._trainRunToTimetable(run);
     if(!tt){++result.adapterRejected;continue;}
     ++result.adapterAccepted;++report.adapterAcceptedTotal;
-    if(positionReplay){
+    if(txReports&&run.published_number_fleet_reference?.source==='sql-tx-dated-community-model'){
+      const ref=run.published_number_fleet_reference;
+      ++result.txReported;
+      result.txReportedModels[ref.reportedModel]=(result.txReportedModels[ref.reportedModel]||0)+1;
+      if(ref.serviceDate!==day||ref.trainNumber!==number||
+         ref.referenceOnly!==true||ref.actualVehicleConfirmed!==false||
+         ref.reportedIsActual!==false||ref.reportedEvidenceGrade!=='C'||
+         ref.calendar!==body.selected_calendar||ref.direction!==run.rail_direction||
+         ref.trainType!==run.train_type||
+         JSON.stringify(ref)!==JSON.stringify(tt._sqlPublishedNumberFleetReference))
+        minorIssue(line,'tx_dated_report_identity_or_adapter',number);
+    }
+    if(positionReplay&&(!txReports||run.published_number_fleet_reference?.source==='sql-tx-dated-community-model')){
       try{
         result.positionReplaySamples+=replaySourceRun(line,run,tt);
         ++result.positionReplayRuns;
@@ -383,6 +411,20 @@ async function fetchLine(line){
         report.resolverAssistedErrors.push({line,number,
           error:String(err&&err.message||err).slice(0,160)});
     }
+  }
+  if(txReports){
+    const expected={
+      '2026-06-01':[13,17,5],'2026-06-02':[16,17,5],
+      '2026-06-03':[7,13,2],'2026-06-04':[13,18,4],
+      '2026-06-05':[15,27,3],'2026-06-06':[35,59,8],
+      '2026-06-07':[16,16,4],'2026-06-08':[13,16,4]
+    }[day]||[0,0,0];
+    const models=['TX-1000系','TX-2000系','TX-3000系'];
+    const n=expected.reduce((a,b)=>a+b,0);
+    if(result.txReported!==n||result.positionReplayRuns!==n||
+       result.positionReplaySamples<3*n||
+       models.some((m,i)=>(result.txReportedModels[m]||0)!==expected[i]))
+      minorIssue(line,'tx_report_count_or_replay_mismatch',result.txReported+'/'+n);
   }
   result.sourceTemplateIdsSeen=liveTemplateIds.size;
   // This is a provenance comparison, not a count of missing trains:

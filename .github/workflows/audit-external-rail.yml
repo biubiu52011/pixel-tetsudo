@@ -111,7 +111,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.live == '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - name: Validate offline regression harness and live probe syntax
@@ -132,6 +132,13 @@ jobs:
             --lines=SaikyoKawagoe,Gotemba,ChuoCentral,TokaidoShinkansen,JoetsuShinkansen,AkitaShinkansen \
             --strict > /tmp/train-png-live.json
           node -e "const r=require('/tmp/train-png-live.json');console.log(JSON.stringify(r));"
+      - name: Verify TX historical dated model references through live Edge and actual estimator
+        run: |
+          set -euo pipefail
+          for day in 2026-06-01 2026-06-02 2026-06-03 2026-06-04 2026-06-05 2026-06-06 2026-06-07 2026-06-08 2026-06-09 2026-06-13 2026-09-01 2026-11-22 2026-11-30; do
+            node tools/audit-edge-train-runs-runtime.cjs --date="$day" --lines=TsukubaExpress --live-only --tx-reports --strict > "/tmp/tx-$day.json" || { cat "/tmp/tx-$day.json"; exit 1; }
+            node -e "const r=require('/tmp/tx-$day.json').byLine.TsukubaExpress; console.log('$day',JSON.stringify({reports:r.txReported,models:r.txReportedModels,replayed:r.positionReplayRuns,samples:r.positionReplaySamples}));"
+          done
       - name: Replay Keio live plans through production browser adapter and marker selector
         run: |
           node tools/audit-edge-train-runs-runtime.cjs --date=2026-12-05 --lines=KeioMain,KeioInokashira,KeioTakao,KeioKeibajo --live-only --strict > /tmp/keio-plan-adapter.json
