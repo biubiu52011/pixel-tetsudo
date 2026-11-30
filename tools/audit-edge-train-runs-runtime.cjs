@@ -300,12 +300,20 @@ async function fetchLine(line){
     ++result.adapterAccepted;++report.adapterAcceptedTotal;
     if(txReports&&run.published_number_fleet_reference?.source==='sql-tx-dated-community-model'){
       const ref=run.published_number_fleet_reference;
-      const sourceSpan=/^tx-observation-(202606(?:0[1-9]|[12]\d|30))-(202606(?:0[1-9]|[12]\d|30))-loo-ool$/.exec(String(ref.reportedEvidenceSourceKey||''));
+      const sourceSpan=/^tx-observation-(2026(?:05(?:0[1-9]|[12]\d|3[01])|06(?:0[1-9]|[12]\d|30)))-(2026(?:05(?:0[1-9]|[12]\d|3[01])|06(?:0[1-9]|[12]\d|30)))-loo-ool$/.exec(String(ref.reportedEvidenceSourceKey||''));
       const reportDay=day.replace(/-/g,'');
-      if(!sourceSpan||sourceSpan[1]>reportDay||sourceSpan[2]<reportDay)
+      const month=reportDay.slice(0,6);
+      const expectedUrl=month==='202605'?'https://loo-ool.com/rail/TX/34/20260501/':'https://loo-ool.com/rail/TX/34/';
+      if(!sourceSpan||sourceSpan[1].slice(0,6)!==month||sourceSpan[2].slice(0,6)!==month||
+         sourceSpan[1]>reportDay||sourceSpan[2]<reportDay||ref.reportedEvidenceUrl!==expectedUrl)
         minorIssue(line,'tx_report_source_span_mismatch',number);
       ++result.txReported;
       result.txReportedModels[ref.reportedModel]=(result.txReportedModels[ref.reportedModel]||0)+1;
+      // Check the actual Golden Week response calendar separately from the
+      // reported reference's identity fields. May 1 is a normal weekday.
+      if(day>='2026-05-01'&&day<='2026-05-05'&&body.selected_calendar!==
+         (day==='2026-05-01'?'odpt.Calendar:Weekday':'odpt.Calendar:SaturdayHoliday'))
+        minorIssue(line,'tx_may_calendar_mismatch',number);
       if(ref.serviceDate!==day||ref.trainNumber!==number||
          ref.referenceOnly!==true||ref.actualVehicleConfirmed!==false||
          ref.reportedIsActual!==false||ref.reportedEvidenceGrade!=='C'||
@@ -426,6 +434,9 @@ async function fetchLine(line){
   }
   if(txReports){
     const expected={
+      '2026-05-01':[15,24,7],'2026-05-02':[19,22,8],
+      '2026-05-03':[8,10,4],'2026-05-04':[6,12,3],
+      '2026-05-05':[19,19,5],
       '2026-06-01':[13,17,5],'2026-06-02':[16,17,5],
       '2026-06-03':[7,13,2],'2026-06-04':[13,18,4],
       '2026-06-05':[15,27,3],'2026-06-06':[35,59,8],
