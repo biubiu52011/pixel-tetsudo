@@ -4258,3 +4258,28 @@ test('TX reported series PNG is limited to exact dated number, source and itiner
  assert.equal(match(current).model,'TX-2000系','old report cannot override current representative');
  assert.equal(match({...p,trainNumber:'4671'}),null,'unimported event number has no band');
 });
+
+test('TX June 6–8 reviewed archive dates accept their own calendar only',()=>{
+ const date='2026-06-06',type='odpt.TrainType:MIR.Rapid',dir='odpt.RailDirection:Inbound',cal='odpt.Calendar:SaturdayHoliday';
+ const stops=['Tsukuba','Moriya','NagareyamaOtakanomori','MinamiNagareyama','Yashio','KitaSenju','MinamiSenju','Asakusa','ShinOkachimachi','Akihabara'];
+ const ref={source:'sql-tx-dated-community-model',lineId:'TsukubaExpress',trainNumber:'3002',serviceDate:date,
+  calendar:cal,direction:dir,trainType:type,sourceStopKeys:stops,reportedModel:'TX-3000系',
+  reportedFormation:'3182F',reportedEvidenceUrl:'https://loo-ool.com/rail/TX/34/',
+  reportedEvidenceGrade:'C',reportedMappingLevel:'dated_train_number_observation',
+  referenceOnly:true,actualVehicleConfirmed:false,reportedIsActual:false};
+ const p={trainNumber:'3002',positionSource:'supabase-train-run',estimated:true,positionLineId:'TsukubaExpress',
+  displayLineId:'TsukubaExpress',sourceRailway:'odpt.Railway:MIR.TsukubaExpress',trainOperator:'MIR',
+  serviceDate:date,calendarType:'holiday',serviceId:cal,railDirection:dir,trainType:type,
+  scheduledStopKeys:stops,vehicleIdentityStatus:'UNKNOWN',sqlPublishedNumberFleetReference:ref};
+ const match=x=>root.TrainNumberPngRanges.match(x.trainNumber,'TsukubaExpress',x);
+ const a=match(p);assert.equal(a.model,'TX-3000系');assert.equal(a.actualVehicleConfirmed,false);
+ assert.equal(root.TrainVehicle.selectMarkerArtwork(p,false).iconSrc,a.pngPath);
+ assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');
+ for(const d of ['2026-06-07','2026-06-08','2026-06-09','2026-09-01'])
+  assert.equal(match({...p,serviceDate:d}),null,'stale reference '+d);
+ for(const d of ['2026-06-08','2026-06-09','2026-09-01'])
+  assert.equal(match({...p,serviceDate:d,sqlPublishedNumberFleetReference:{...ref,serviceDate:d}}),null,'wrong or unreviewed calendar '+d);
+ assert.equal(match({...p,calendarType:'weekday',serviceId:'odpt.Calendar:Weekday',
+  sqlPublishedNumberFleetReference:{...ref,calendar:'odpt.Calendar:Weekday'}}),null);
+ assert.equal(match({...p,sqlPublishedNumberFleetReference:{...ref,reportedEvidenceGrade:'D'}}),null);
+});

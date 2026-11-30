@@ -4584,10 +4584,13 @@
     var ref=p.sqlPublishedNumberFleetReference;
     var reportModel=ref&&String(ref.reportedModel||"");
     var reportFormation=ref&&String(ref.reportedFormation||"");
+    // Admit only the reviewed June archive days with their actual service calendar.
+    var reportCalendar=date==="2026-06-06"||date==="2026-06-07"?"holiday":
+      (date>="2026-06-01"&&date<="2026-06-05"||date==="2026-06-08")?"weekday":null;
     var reported=!!(ref&&ref.source==="sql-tx-dated-community-model"&&
       ref.lineId==="TsukubaExpress"&&ref.trainNumber===number&&
-      ref.serviceDate===date&&date>="2026-06-01"&&date<="2026-06-05"&&
-      calendar==="weekday"&&ref.calendar==="odpt.Calendar:Weekday"&&
+      ref.serviceDate===date&&reportCalendar!==null&&calendar===reportCalendar&&
+      ref.calendar==="odpt.Calendar:"+(reportCalendar==="holiday"?"SaturdayHoliday":"Weekday")&&
       ref.direction===p.railDirection&&ref.trainType===p.trainType&&
       ref.referenceOnly===true&&ref.actualVehicleConfirmed===false&&
       ref.reportedIsActual===false&&ref.reportedEvidenceGrade==="C"&&

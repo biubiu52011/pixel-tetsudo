@@ -1495,8 +1495,13 @@ function resolveJrEastShinkansenNumber(t: any, serviceDate: string, firstStop: a
   // TX: dated community observations are an illustration channel, not a
   // scheduled assignment, actual identity, or verification of old stop clocks.
   // Reuse the existing number-fleet-reference response and observation table.
-  if(lineId==="TsukubaExpress" && serviceDate>="2026-06-01" &&
-     serviceDate<="2026-06-05" && selectedCalendar==="odpt.Calendar:Weekday"){
+  const txReportSourceKey=serviceDate>="2026-06-01"&&serviceDate<="2026-06-05"
+    ?"tx-observation-20260601-20260605-loo-ool"
+    :serviceDate>="2026-06-06"&&serviceDate<="2026-06-08"
+      ?"tx-observation-20260606-20260608-loo-ool":null;
+  const txReportCalendar=serviceDate==="2026-06-06"||serviceDate==="2026-06-07"
+    ?"odpt.Calendar:SaturdayHoliday":"odpt.Calendar:Weekday";
+  if(lineId==="TsukubaExpress" && txReportSourceKey && selectedCalendar===txReportCalendar){
     const {data:txReports,error:txReportError}=await db
       .from("train_vehicle_observations")
       .select("train_number,vehicle_type,formation_ids,service_date,observed_date,evidence_sources(source_key,source_url,source_type,evidence_grade)")
@@ -1529,7 +1534,7 @@ function resolveJrEastShinkansenNumber(t: any, serviceDate: string, firstStop: a
            run.canonical_group_evidence!=="source_only"||
            run.vehicle_plan_confirmed===true||run.vehicle_type_label||
            row.service_date!==serviceDate||row.observed_date!==serviceDate||
-           evidence?.source_key!=="tx-observation-20260601-20260605-loo-ool"||
+           evidence?.source_key!==txReportSourceKey||
            evidence?.source_url!=="https://loo-ool.com/rail/TX/34/"||
            evidence?.source_type!=="observation"||evidence?.evidence_grade!=="C"||
            !["TX-1000系","TX-2000系","TX-3000系"].includes(model)||
