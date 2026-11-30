@@ -311,8 +311,8 @@ async function fetchLine(line){
       result.txReportedModels[ref.reportedModel]=(result.txReportedModels[ref.reportedModel]||0)+1;
       // Check the actual Golden Week response calendar separately from the
       // reported reference's identity fields. May 1 is a normal weekday.
-      if(day>='2026-05-01'&&day<='2026-05-05'&&body.selected_calendar!==
-         (day==='2026-05-01'?'odpt.Calendar:Weekday':'odpt.Calendar:SaturdayHoliday'))
+      if(day>='2026-05-01'&&day<='2026-05-08'&&body.selected_calendar!==
+         (day==='2026-05-01'||day>='2026-05-07'?'odpt.Calendar:Weekday':'odpt.Calendar:SaturdayHoliday'))
         minorIssue(line,'tx_may_calendar_mismatch',number);
       if(ref.serviceDate!==day||ref.trainNumber!==number||
          ref.referenceOnly!==true||ref.actualVehicleConfirmed!==false||
@@ -436,7 +436,8 @@ async function fetchLine(line){
     const expected={
       '2026-05-01':[15,24,7],'2026-05-02':[19,22,8],
       '2026-05-03':[8,10,4],'2026-05-04':[6,12,3],
-      '2026-05-05':[19,19,5],
+      '2026-05-05':[19,19,5],'2026-05-06':[17,19,6],
+      '2026-05-07':[21,28,8],'2026-05-08':[17,22,5],
       '2026-06-01':[13,17,5],'2026-06-02':[16,17,5],
       '2026-06-03':[7,13,2],'2026-06-04':[13,18,4],
       '2026-06-05':[15,27,3],'2026-06-06':[35,59,8],
