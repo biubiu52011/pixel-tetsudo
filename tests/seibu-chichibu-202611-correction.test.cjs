@@ -46,6 +46,10 @@ test('Seibu Chichibu unresolved legacy collisions suppress both alternatives, no
  assert.deepEqual(JSON.parse(run('SeibuChichibu')),{ids:[3,4,5,6,7,8],suppressed:2});
  assert.deepEqual(JSON.parse(run('Ikebukuro')),{ids:[1,2,3,4,5,6,7,8],suppressed:0});
  assert.deepEqual(JSON.parse(run('SeibuChichibu',{id:9})),{ids:[1,2,3,4,5,6,7,8],suppressed:0});
- assert.match(edge,/omittedIncompleteRuns = suppressedOsakaStationFragments \+ suppressedSeibuChichibuConflicts/);
+ const countExpression=edge.match(/let omittedIncompleteRuns\s*=\s*([^;]+);/);
+ assert.ok(countExpression,'incomplete run count expression must exist');
+ for(const term of ['suppressedOsakaStationFragments','suppressedSeibuChichibuConflicts','suppressedCanonicalGtfsDateRuns']){
+  assert.ok(countExpression[1].split('+').map(s=>s.trim()).includes(term),term+' must contribute to the incomplete run count');
+ }
  assert.match(edge,/suppressed_seibu_chichibu_legacy_conflicts: suppressedSeibuChichibuConflicts/);
 });
