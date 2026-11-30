@@ -4287,3 +4287,32 @@ test('TX June 6–8 reviewed archive dates accept their own calendar only',()=>{
   sqlPublishedNumberFleetReference:{...ref,calendar:'odpt.Calendar:Weekday'}}),null);
  assert.equal(match({...p,sqlPublishedNumberFleetReference:{...ref,reportedEvidenceGrade:'D'}}),null);
 });
+
+test('TX reviewed June source ranges accept later imported batches without new date rules',()=>{
+ const stops=['Akihabara','Moriya','Tsukuba'],cal='odpt.Calendar:Weekday';
+ const base={trainNumber:'4003',positionSource:'supabase-train-run',estimated:true,
+  positionLineId:'TsukubaExpress',displayLineId:'TsukubaExpress',
+  sourceRailway:'odpt.Railway:MIR.TsukubaExpress',trainOperator:'MIR',
+  calendarType:'weekday',serviceId:cal,railDirection:'odpt.RailDirection:Outbound',
+  trainType:'odpt.TrainType:MIR.SemiRapid',scheduledStopKeys:stops,vehicleIdentityStatus:'UNKNOWN'};
+ function item(date,model,formation,key){return {...base,serviceDate:date,sqlPublishedNumberFleetReference:{
+  source:'sql-tx-dated-community-model',lineId:'TsukubaExpress',trainNumber:'4003',
+  serviceDate:date,calendar:cal,direction:base.railDirection,trainType:base.trainType,sourceStopKeys:stops,
+  reportedModel:model,reportedFormation:formation,reportedEvidenceUrl:'https://loo-ool.com/rail/TX/34/',
+  reportedEvidenceGrade:'C',reportedEvidenceSourceKey:key,reportedMappingLevel:'dated_train_number_observation',
+  referenceOnly:true,actualVehicleConfirmed:false,reportedIsActual:false}};}
+ const key='tx-observation-20260609-20260612-loo-ool';
+ const p=item('2026-06-09','TX-3000系','3184F',key),q=item('2026-06-11','TX-2000系','2166F',key);
+ const match=x=>root.TrainNumberPngRanges.match(x.trainNumber,'TsukubaExpress',x);
+ assert.equal(match(p).model,'TX-3000系');assert.equal(match(q).model,'TX-2000系');
+ assert.equal(root.TrainVehicle.selectMarkerArtwork(p,false).iconSrc,match(p).pngPath);
+ assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');
+ // Synthetic source range tests generic behavior, not existence of observations.
+ assert.equal(match(item('2026-06-30','TX-2000系','2166F','tx-observation-20260628-20260630-loo-ool')).model,'TX-2000系');
+ for(const bad of ['tx-observation-20260601-20260605-loo-ool','tx-observation-20260612-20260609-loo-ool',
+  'tx-observation-20260600-20260632-loo-ool','tx-observation-20260901-loo-ool','',null,undefined])
+  assert.equal(match(item('2026-06-09','TX-3000系','3184F',bad)),null);
+ assert.equal(match(item('2026-09-01','TX-2000系','2166F','tx-observation-20260901-20260901-loo-ool')),null);
+ assert.equal(match(item('2026-06-13','TX-2000系','2166F','tx-observation-20260613-20260614-loo-ool')),null,'Saturday cannot borrow weekday calendar');
+ assert.equal(match({...p,sqlPublishedNumberFleetReference:{...p.sqlPublishedNumberFleetReference,reportedEvidenceGrade:'D'}}),null);
+});

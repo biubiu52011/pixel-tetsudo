@@ -4584,12 +4584,17 @@
     var ref=p.sqlPublishedNumberFleetReference;
     var reportModel=ref&&String(ref.reportedModel||"");
     var reportFormation=ref&&String(ref.reportedFormation||"");
-    // Admit only the reviewed June archive days with their actual service calendar.
-    var reportCalendar=date==="2026-06-06"||date==="2026-06-07"?"holiday":
-      (date>="2026-06-01"&&date<="2026-06-05"||date==="2026-06-08")?"weekday":null;
+    // Reviewed June 2026 source spans are batch-independent. Keep the
+    // already deployed v394's exact June 1–8 references compatible only
+    // when the old response lacks the new source key.
+    var reportDay=/^2026-06-(0[1-9]|[12]\d|30)$/.exec(date);
+    var reportCalendar=reportDay?([0,6].indexOf(parsed.getUTCDay())>=0?"holiday":"weekday"):null;
+    var sourceSpan=ref&&/^tx-observation-202606(0[1-9]|[12]\d|30)-202606(0[1-9]|[12]\d|30)-loo-ool$/.exec(String(ref.reportedEvidenceSourceKey||""));
+    var legacyReport=ref&&ref.reportedEvidenceSourceKey===undefined&&date>="2026-06-01"&&date<="2026-06-08";
+    var reportSpanValid=reportDay&&(legacyReport||(sourceSpan&&sourceSpan[1]<=reportDay[1]&&sourceSpan[2]>=reportDay[1]));
     var reported=!!(ref&&ref.source==="sql-tx-dated-community-model"&&
       ref.lineId==="TsukubaExpress"&&ref.trainNumber===number&&
-      ref.serviceDate===date&&reportCalendar!==null&&calendar===reportCalendar&&
+      ref.serviceDate===date&&reportSpanValid&&reportCalendar!==null&&calendar===reportCalendar&&
       ref.calendar==="odpt.Calendar:"+(reportCalendar==="holiday"?"SaturdayHoliday":"Weekday")&&
       ref.direction==="odpt.RailDirection:"+direction&&ref.trainType===p.trainType&&
       ref.referenceOnly===true&&ref.actualVehicleConfirmed===false&&
