@@ -4220,3 +4220,41 @@ test('TX exact public train-number bands resolve only voltage-compatible represe
  }
  assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');
 });
+
+test('TX reported series PNG is limited to exact dated number, source and itinerary',()=>{
+ const date='2026-06-02',type='odpt.TrainType:MIR.Local',dir='odpt.RailDirection:Inbound',cal='odpt.Calendar:Weekday';
+ const stops=['Tsukuba','KenkyuGakuen','BampakuKinenKoen','Midorino','Miraidaira','Moriya','Akihabara'];
+ const ref={source:'sql-tx-dated-community-model',lineId:'TsukubaExpress',trainNumber:'5002',serviceDate:date,
+  calendar:cal,direction:dir,trainType:type,sourceStopKeys:stops,reportedModel:'TX-3000系',
+  reportedFormation:'3184F',reportedEvidenceUrl:'https://loo-ool.com/rail/TX/34/',
+  reportedEvidenceGrade:'C',reportedMappingLevel:'dated_train_number_observation',
+  referenceOnly:true,actualVehicleConfirmed:false,reportedIsActual:false,sourceClockDateVerified:false};
+ const p={trainNumber:'5002',positionSource:'supabase-train-run',estimated:true,positionLineId:'TsukubaExpress',
+  displayLineId:'TsukubaExpress',sourceRailway:'odpt.Railway:MIR.TsukubaExpress',trainOperator:'MIR',
+  serviceDate:date,calendarType:'weekday',serviceId:cal,railDirection:dir,trainType:type,
+  scheduledStopKeys:stops,vehicleIdentityStatus:'UNKNOWN',sqlPublishedNumberFleetReference:ref};
+ const ranges=root.TrainNumberPngRanges;
+ const match=x=>ranges.match(x.trainNumber,'TsukubaExpress',x);
+ const a=match(p);
+ assert.equal(a.model,'TX-3000系');assert.equal(a.actualVehicleConfirmed,false);
+ assert.equal(a.source,'tx-dated-reported-model-illustration');
+ assert.equal(root.TrainVehicle.selectMarkerArtwork(p,false).iconSrc,a.pngPath);
+ assert.equal(root.TrainVehicle.selectMarkerArtwork(p,false).actualVehicleConfirmed,false);
+ assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');
+ const prev={...p,serviceDate:'2026-06-01',sqlPublishedNumberFleetReference:{...ref,
+   serviceDate:'2026-06-01',reportedModel:'TX-2000系',reportedFormation:'2154F'}};
+ assert.equal(match(prev).model,'TX-2000系');
+ for(const patch of [{serviceDate:'2026-06-01'},{trainNumber:'5004'},{railDirection:'odpt.RailDirection:Outbound'},
+  {scheduledStopKeys:['Tsukuba','Moriya','Akihabara']},{actualVehicleConfirmed:true},
+  {vehicleIdentityStatus:'EXACT'},{positionSource:'realtime-api'},{sqlPublishedNumberFleetReference:null}]){
+  assert.equal(match({...p,...patch}),null,JSON.stringify(patch));
+ }
+ for(const patch of [{reportedEvidenceGrade:'D'},{reportedIsActual:true},{actualVehicleConfirmed:true},
+  {reportedEvidenceUrl:'https://example.com/'},{reportedModel:'TX-1000系',reportedFormation:'1101F'},
+  {reportedFormation:'2154F'},{trainNumber:'5004'},{serviceDate:'2026-06-01'},
+  {referenceOnly:false},{sourceStopKeys:['Tsukuba','Akihabara']}])
+  assert.equal(match({...p,sqlPublishedNumberFleetReference:{...ref,...patch}}),null,JSON.stringify(patch));
+ const current={...p,serviceDate:'2026-11-30'};
+ assert.equal(match(current).model,'TX-2000系','old report cannot override current representative');
+ assert.equal(match({...p,trainNumber:'4671'}),null,'unimported event number has no band');
+});
