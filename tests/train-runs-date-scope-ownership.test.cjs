@@ -146,3 +146,24 @@ test('TX position estimator respects server calendar and crosses midnight once',
   status={...status,serviceDate:'2026-12-29'};
   assert.equal(positions([regular]).length,0);
 });
+
+test('TX real display station IDs resolve every official SQL stop without cross-line aliases', () => {
+  const cfg=fs.readFileSync('data/core/runtime-config.js','utf8');
+  const bundle=fs.readFileSync('data/core/data-config-bundle.js','utf8');
+  const estimator=fs.readFileSync('js/train-position-estimator.js','utf8');
+  const official=['Akihabara','ShinOkachimachi','Asakusa','MinamiSenju','KitaSenju','Aoi','Rokucho','Yashio','MisatoChuo','MinamiNagareyama','NagareyamaCentralPark','NagareyamaOtakanomori','KashiwanohaCampus','KashiwaTanaka','Moriya','Miraidaira','Midorino','BampakuKinenKoen','KenkyuGakuen','Tsukuba'];
+  const ids=['Akihabara','Shin-Okachimachi','Asakusa-TX','Minami-Senju','Kita-Senju','Aoi','Rokuchou','Yashio','Misato-Chuo','Minami-Nagareyama','Nagareyama-Central-Park','Nagareyama-Otakanomori','Kashiwanoha-Campus','Kashiwa-Tanaka','Moriya','Miraidaira','Midorino','Banpaku-Kinen-Kouen','Kenkyu-Gaku','Tsukuba'];
+  const window={};
+  const context={window,console:{debug(){},warn(){},log(){},error(){}}};
+  vm.runInNewContext(cfg,context);
+  vm.runInNewContext(estimator,context);
+  const norm=window.TrainPositionEstimator.normalizeStationKey;
+  const index=ids.map(k=>norm(k));
+  official.forEach((k,i)=>assert.equal(index.indexOf(norm(k,'TsukubaExpress')),i,k));
+  for(const i of [2,6,17,18]){
+    assert.notEqual(norm(official[i],'JobanMain'),norm(ids[i]));
+  }
+  for(const key of ['"Rokucho": "Rokuchou"','"BampakuKinenKoen": "Banpaku-Kinen-Kouen"','"KenkyuGakuen": "Kenkyu-Gaku"']){
+    assert.ok(cfg.includes(key));assert.ok(bundle.includes(key));
+  }
+});
