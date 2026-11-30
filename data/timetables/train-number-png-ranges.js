@@ -4544,7 +4544,7 @@
        (p.vehiclePlan&&(p.vehiclePlan.confirmed===true||p.vehiclePlan.status==="PLANNED_MODEL")))
       return null;
     var date=String(p.serviceDate||"");
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<"2026-11-30")return null;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return null;
     var parsed=new Date(date+"T12:00:00Z");
     if(!Number.isFinite(parsed.getTime())||parsed.toISOString().slice(0,10)!==date)return null;
     var calendar=sourceCalendar(p);
@@ -4579,12 +4579,33 @@
     if([planModels,sourceModels].some(function(xs){return xs.length&&
       (new Set(xs.map(normalized)).size!==models.length||
        xs.some(function(m){return models.indexOf(normalized(m))<0;}));}))return null;
-    var model=ac?"TX-2000系":"TX-1000系";
+    // The original date-and-number report selects a generic series image
+    // only. The historical SQL timetable itself is NOT certified by it.
+    var ref=p.sqlPublishedNumberFleetReference;
+    var reportModel=ref&&String(ref.reportedModel||"");
+    var reportFormation=ref&&String(ref.reportedFormation||"");
+    var reported=!!(ref&&ref.source==="sql-tx-dated-community-model"&&
+      ref.lineId==="TsukubaExpress"&&ref.trainNumber===number&&
+      ref.serviceDate===date&&date>="2026-06-01"&&date<="2026-06-05"&&
+      calendar==="weekday"&&ref.calendar==="odpt.Calendar:Weekday"&&
+      ref.direction===p.railDirection&&ref.trainType===p.trainType&&
+      ref.referenceOnly===true&&ref.actualVehicleConfirmed===false&&
+      ref.reportedIsActual===false&&ref.reportedEvidenceGrade==="C"&&
+      ref.reportedMappingLevel==="dated_train_number_observation"&&
+      ref.reportedEvidenceUrl==="https://loo-ool.com/rail/TX/34/"&&
+      Array.isArray(ref.sourceStopKeys)&&
+      ref.sourceStopKeys.join("|")===indexes.map(function(i){return txStationOrder[i];}).join("|")&&
+      models.indexOf(reportModel)>=0&&/^[123]\d{3}F$/.test(reportFormation)&&
+      reportFormation[0]===reportModel[3]);
+    if(!reported&&date<"2026-11-30")return null;
+    var model=reported?reportModel:ac?"TX-2000系":"TX-1000系";
     return {lineId:"TsukubaExpress",trainNumber:number,model:model,
       pngPath:"../images/列车/首都圏新都市鉄道/首都圏新都市鉄道_"+model+".png",
-      candidateModels:models,source:"tx-verified-number-voltage-illustration",
+      candidateModels:models,source:reported?"tx-dated-reported-model-illustration":"tx-verified-number-voltage-illustration",
+      reportedModel:reported?reportModel:null,reportedFormation:reported?reportFormation:null,
+      reportedEvidenceGrade:reported?"C":null,
       planned:true,representative:true,referenceOnly:true,illustrative:true,
-      actualVehicleConfirmed:false,sourceUrl:"https://www.mir.co.jp/feature/about_tx/index.html"};
+      actualVehicleConfirmed:false,sourceUrl:reported?ref.reportedEvidenceUrl:"https://www.mir.co.jp/feature/about_tx/index.html"};
   }
 
   function match(trainNumber,lineId,context){
