@@ -1507,7 +1507,37 @@ function resolveWataraseWa99Car(ctx) {
 let rosterSource = null;
 let rosterCars = Object.create(null);
 let rosterFormations = Object.create(null);
+// Enoden physical roster: exact current official carsets, mirrored from
+// supabase/queries/enoden_physical_fleet_roster_20261201.sql.
+// A timetable train number or opaque GTFS vehicle ID is not a car number.
+// Review the snapshot before 2027-01 (1002 retirement announced for January).
+var ENODEN_PHYSICAL_ROSTER = [["10","10","50"],["20","21","61"],["20","22","62"],["300","305","355"],["500","501","551"],["500","502","552"],["700","701","751"],["700","702","752"],["1000","1002","1052"],["1000","1201","1251"],["1000","1501","1551"],["1000","1502","1552"],["2000","2001","2051"],["2000","2002","2052"],["2000","2003","2053"]];
+function resolveEnodenRosterCar(ctx) {
+  var owners = ["EnoshimaElectric","EnoshimaElectricRailway","Enoden","江ノ島電鉄"];
+  if (ctx.lineId !== "Enoshima" ||
+      ctx.railway !== "odpt.Railway:Enoden.Enoden" ||
+      owners.indexOf(normOp(ctx.operator)) < 0 ||
+      [ctx.trainOwner,ctx.assignmentOperator].some(function(o){return o && owners.indexOf(normOp(o)) < 0;}) ||
+      ctx.vehicleEvidenceKind === "trip-id-only" ||
+      !(ctx._realtimeVehicleResolution === true || ctx.vehicleEvidenceKind === "verified-physical-formation")) return null;
+  var day = String(ctx.serviceDate || "");
+  if (!/^2026-12-(?:0[1-9]|[12][0-9]|3[01])$/.test(day)) return null;
+  var cars = [ctx.realtimeCarNumber,ctx.vehicleCarNumber].map(function(x){return String(x || "").trim();}).filter(Boolean);
+  if (cars.length > 1 && cars[0] !== cars[1]) return null;
+  var car = cars[0] || "", formation = String(ctx.formationId || "").trim();
+  if (!car && !formation) return null;
+  var hits = ENODEN_PHYSICAL_ROSTER.filter(function(r){
+    return (!car || r[1] === car || r[2] === car) &&
+      (!formation || [r[1],r[1]+"F",r[1]+"編成",r[1]+"-"+r[2]].indexOf(formation) >= 0);
+  });
+  if (hits.length !== 1) return null;
+  var hit = hits[0];
+  return {number:car,name:"江ノ島電鉄"+hit[0]+"形",formationId:formation || hit[1],
+    sourceUrl:"https://www.enoden.co.jp/fan/museum/vehicle/"+hit[0]+"/"};
+}
+
 function resolveRosterCar(ctx) {
+  if (ctx && (ctx.lineId === 'Enoshima' || ['EnoshimaElectric','EnoshimaElectricRailway','Enoden','江ノ島電鉄'].indexOf(normOp(ctx.trainOwner || ctx.operator)) >= 0)) return resolveEnodenRosterCar(ctx);
   const number = String(ctx.realtimeCarNumber || ctx.vehicleCarNumber || '').trim();
   const formation = String(ctx.formationId || '').trim();
   const owner = normOp(ctx.trainOwner || ctx.assignmentOperator || ctx.operator);
