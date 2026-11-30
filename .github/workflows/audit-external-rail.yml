@@ -139,6 +139,49 @@ jobs:
             node tools/audit-edge-train-runs-runtime.cjs --date="$day" --lines=TsukubaExpress --live-only --tx-reports --strict > "/tmp/tx-$day.json" || { cat "/tmp/tx-$day.json"; exit 1; }
             node -e "const r=require('/tmp/tx-$day.json').byLine.TsukubaExpress; console.log('$day',JSON.stringify({reports:r.txReported,models:r.txReportedModels,replayed:r.positionReplayRuns,samples:r.positionReplaySamples}));"
           done
+      - name: Verify TX year-end dated extras, original stop clocks and holiday calendar from live Edge
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse, datetime
+          base='https://pnupwfmgbtxqhpzsrhfn.supabase.co/functions/v1/train-runs'
+          extra_days={'2026-12-04','2026-12-11','2026-12-18','2026-12-25','2027-01-08','2027-01-15','2027-01-22','2027-01-29'}
+          holiday_days={'2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03'}
+          controls={'2026-12-03','2026-12-05','2026-12-29','2027-01-04','2027-01-30','2027-02-05'}
+          order=['Akihabara','ShinOkachimachi','Asakusa','MinamiSenju','KitaSenju','Aoi','Rokucho','Yashio','MisatoChuo','MinamiNagareyama','NagareyamaCentralPark','NagareyamaOtakanomori','KashiwanohaCampus','KashiwaTanaka','Moriya']
+          clocks={'5450':[1392,1396,1398,1402,1404,1407,1410,1413,1416,1418,1422,1424,1427,1430,1432],
+                  '5451':[1444,1446,1449,1452,1455,1458,1460,1463,1467,1469,1472,1475,1478,1480,1484]}
+          total=0
+          for day in sorted(extra_days|holiday_days|controls):
+              q=urllib.parse.urlencode({'line_id':'TsukubaExpress','service_date':day})
+              with urllib.request.urlopen(base+'?'+q,timeout=60) as response:
+                  obj=json.load(response)
+              assert obj.get('ok') is True and obj.get('line_id')=='TsukubaExpress' and obj.get('service_date')==day, day
+              assert obj.get('source')=='DATABASE_MANUAL_TEMPLATES' and obj.get('calendar_status')=='selected', day
+              holiday=day in holiday_days or datetime.date.fromisoformat(day).weekday()>=5
+              calendar='odpt.Calendar:'+('SaturdayHoliday' if holiday else 'Weekday')
+              assert obj.get('selected_calendar')==calendar,(day,obj.get('selected_calendar'),calendar)
+              runs=obj['runs']
+              extras=[r for r in runs if str(r.get('train_number')) in clocks]
+              expected=2 if day in extra_days else 0
+              assert len(runs)==(378 if holiday else 463)+expected,(day,len(runs))
+              assert len(extras)==expected and len({r['train_number'] for r in extras})==expected,(day,'extras',len(extras))
+              assert all(r.get('service_date')==day for r in runs),(day,'wrong operating day')
+              for r in extras:
+                  number=str(r['train_number'])
+                  assert r.get('timetable_date_verified') is True and not r.get('vehicle_plan_confirmed'),(day,number,'evidence')
+                  assert r.get('rail_direction')=='odpt.RailDirection:'+('Inbound' if number=='5450' else 'Outbound'),(day,number,'direction')
+                  assert r.get('train_type')=='odpt.TrainType:MIR.Local',(day,number,'type')
+                  stops=r['stops']
+                  assert [s['station_urn'].split('.')[-1] for s in stops]==(order[::-1] if number=='5450' else order),(day,number,'stop order')
+                  for i,(s,minute) in enumerate(zip(stops,clocks[number])):
+                      terminal=i==len(stops)-1
+                      assert s.get('arrival_minute' if terminal else 'departure_minute')==minute,(day,number,i,minute,s)
+                      assert s.get('departure_minute' if terminal else 'arrival_minute') is None,(day,number,i,'unpublished clock')
+                  total+=1
+              print('TX year-end',day,calendar,len(runs),'extras',len(extras),flush=True)
+          assert total==16,total
+          print('TX year-end: 19 date controls, 16 dated extras, 240 published stop clocks verified',flush=True)
+          PY
       - name: Replay Keio live plans through production browser adapter and marker selector
         run: |
           node tools/audit-edge-train-runs-runtime.cjs --date=2026-12-05 --lines=KeioMain,KeioInokashira,KeioTakao,KeioKeibajo --live-only --strict > /tmp/keio-plan-adapter.json
