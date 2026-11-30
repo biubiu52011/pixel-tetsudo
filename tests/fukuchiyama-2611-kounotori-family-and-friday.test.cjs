@@ -119,8 +119,10 @@ test('marker accessible text distinguishes representative 287 Kounotori from 321
 });
 
 test('station-position adapter forwards both historic Kounotori and official Friday 7025 source proof',()=>{
- const prefix=estimator.indexOf('sqlPublishedNumberFleetReference:(osakaMahorobaScoped');
- const suffix=estimator.indexOf('publishedHakushinServiceFamily:',prefix);
+ // Locate the output field by its stable neighbouring field, not by
+ // the first line-specific predicate in the growing authorization list.
+ const suffix=estimator.indexOf('publishedHakushinServiceFamily:');
+ const prefix=estimator.lastIndexOf('sqlPublishedNumberFleetReference:',suffix);
  assert.ok(prefix>=0&&suffix>prefix);
  const bridge=estimator.slice(prefix,suffix);
  assert.match(bridge,/lineId==="Fukuchiyama"/);

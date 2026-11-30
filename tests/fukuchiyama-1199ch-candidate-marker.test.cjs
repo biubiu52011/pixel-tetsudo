@@ -139,7 +139,7 @@ test('front-end source adapter forwards the original guarded proof, not a new ca
  assert.match(est,/lineId==="Fukuchiyama"&&tt\._positionSource==="supabase-train-run"/);
  // Evaluate the actual adapter expression rather than assume the first
  // permitted line is OsakaHigashi. New independent line gates may precede it.
- const field=est.match(/^\s*sqlPublishedNumberFleetReference:(\(\(lineId==="TsukubaExpress"[\s\S]*?\?tt\._sqlPublishedNumberFleetReference\|\|null:null),/m);
+ const field=est.match(/^\s*sqlPublishedNumberFleetReference:\s*(\([\s\S]*?\?tt\._sqlPublishedNumberFleetReference\|\|null:null),\s*\n\s*publishedHakushinServiceFamily:/m);
  assert.ok(field,'source adapter must expose the guarded reference expression');
  const disabled={osakaMahorobaScoped:false,osakaHigashiScoped:false,saganoScoped:false,
   officialKoseiPlan:null,officialJrWestKyotoKobePlan:null,officialSotetsuJRPlan:null,
