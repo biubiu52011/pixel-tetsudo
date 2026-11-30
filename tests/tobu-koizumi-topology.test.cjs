@@ -50,3 +50,80 @@ test('generated offline and compact topology agree with canonical',()=>{
  assert.ok(offline.startsWith('window.RAILWAY_DATA = '));
  assert.ok(offline.includes('"KoizumiBranch"'));
 });
+
+test('Kiryu and KoizumiBranch SQL station URNs resolve uniquely on their own maps',()=>{
+ const config=fs.readFileSync('data/core/runtime-config.js','utf8');
+ const bundle=fs.readFileSync('data/core/data-config-bundle.js','utf8');
+ assert.ok(bundle.includes(config),'generated bundle must contain exact runtime config');
+ const ctx={window:{},console:{debug(){},warn(){},error(){},log(){}}};
+ vm.runInNewContext(config,ctx);
+ vm.runInNewContext(fs.readFileSync('js/train-position-estimator.js','utf8'),ctx);
+ const normalize=ctx.window.TrainPositionEstimator.normalizeStationKey;
+ const pairs={Kiryu:[['Ota','Ota'],['Sammaibashi','Sanmaibashi'],['Jiroembashi','Jiromaru-bashi'],['Yabuzuka','Yabuzuka'],['Azami','Azami'],['ShinKiryu','Shin-Kiryu'],['Aioi','Aioi'],['Akagi','Akagi']],KoizumiBranch:[['HigashiKoizumi','Higashi_Koizumi'],['Ryumai','Ryumai'],['Ota','Ota']]};
+ for(const [line,stations] of Object.entries(pairs)){
+  assert.deepEqual(stations.map(x=>x[1]),lines[line].stations);
+  for(const [source,display] of stations){
+   assert.deepEqual(lines[line].stations.filter(s=>normalize(s,line)===normalize(source,line)),[display],line+':'+source);
+  }
+ }
+ assert.notEqual(normalize('Sammaibashi','TobuIsesaki'),normalize('Sanmaibashi','TobuIsesaki'));
+ assert.notEqual(normalize('Jiroembashi','TobuIsesaki'),normalize('Jiromaru-bashi','TobuIsesaki'));
+});
+
+test('synthetic certified through-chain preserves Ota dwell and clips both route maps at departure',()=>{
+ // Synthetic fixture of an admitted canonical chain, not proof of current
+ // real-world operation or authorization to promote the unverified SQL pairs.
+ let now=0;
+ class FakeDate extends Date {
+  constructor(...args){super(...(args.length?args:[now]));}
+  static now(){return now;}
+ }
+ const calendar='odpt.Calendar:Weekday',date='2026-11-30';
+ const w={ODPTClient:{LINE_RAILWAY_CODE:{Kiryu:'Kiryu',KoizumiBranch:'KoizumiBranch'},
+  LINE_TO_OPERATOR:{Kiryu:'Tobu',KoizumiBranch:'Tobu'},
+  getTrainRunStatus:()=>({serviceDate:date,selectedCalendar:calendar,source:'DATABASE_MANUAL_TEMPLATES',calendarStatus:'selected',planAvailability:'available'})}};
+ const ctx={window:w,Date:FakeDate,console:{debug(){},warn(){},error(){},log(){}}};
+ vm.runInNewContext(fs.readFileSync('data/core/runtime-config.js','utf8'),ctx);
+ vm.runInNewContext(fs.readFileSync('js/train-position-estimator.js','utf8'),ctx);
+ // Station arrays are real registry keys; these times are test fixtures.
+ const routes={Kiryu:{stations:lines.Kiryu.stations},KoizumiBranch:{stations:lines.KoizumiBranch.stations}};
+ function stop(line,key,arr,dep){
+  const urn='odpt.Station:Tobu.'+line+'.'+key;
+  const s={_sqlSourceLineKey:line,_sqlTrainNumber:'fixture'};
+  if(arr){s['odpt:arrivalStation']=urn;s['odpt:arrivalTime']=arr;}
+  if(dep){s['odpt:departureStation']=urn;s['odpt:departureTime']=dep;}
+  return s;
+ }
+ const k='Kiryu',b='KoizumiBranch';
+ const outward=[stop(b,'HigashiKoizumi',null,'08:00'),stop(b,'Ryumai','08:04','08:05'),stop(b,'Ota','08:09','08:38'),
+  stop(k,'Sammaibashi','08:42','08:43'),stop(k,'Jiroembashi','08:46','08:46'),stop(k,'Yabuzuka','08:50','08:50'),stop(k,'Azami','08:54','08:55'),stop(k,'ShinKiryu','08:57','08:57'),stop(k,'Aioi','09:01','09:02'),stop(k,'Akagi','09:06',null)];
+ const inward=[stop(k,'Akagi',null,'07:39'),stop(k,'Aioi','07:43','07:43'),stop(k,'ShinKiryu','07:47','07:48'),stop(k,'Azami','07:50','07:50'),stop(k,'Yabuzuka','07:54','07:55'),stop(k,'Jiroembashi','07:59','07:59'),stop(k,'Sammaibashi','08:02','08:03'),stop(k,'Ota','08:06','08:25'),
+  stop(b,'Ryumai','08:29','08:29'),stop(b,'HigashiKoizumi','08:33',null)];
+ function at(stops,line,time,dir,destination){
+  now=Date.parse(date+'T'+time+':00+09:00');
+  const tt={'@id':'canonical-sql-trip:fixture','odpt:trainNumber':'fixture','odpt:railway':'odpt.Railway:Tobu.'+line,'odpt:railDirection':'odpt.RailDirection:'+dir,'odpt:trainType':'odpt.TrainType:Tobu.Local','odpt:calendar':calendar,'odpt:destinationStation':[destination],'odpt:trainTimetableObject':stops,_positionSource:'supabase-train-run',_sqlLineId:line,_serviceDate:date,_serviceId:calendar,_timetableDateVerified:true,_canonicalGroupEvidence:'verified_continuation',_canonicalLineIds:[k,b],_canonicalTimetableId:123};
+  return w.TrainPositionEstimator.estimateLinePositions(line,routes[line],[tt],{},'Tobu',routes);
+ }
+ function dwell(stops,time,dir,dest){
+  for(const [line,index] of [[k,0],[b,2]]){
+   const pos=at(stops,line,time,dir,dest);
+   assert.equal(pos.length,1,line+' '+time);
+   assert.equal(pos[0].stationIndex,index);
+   assert.equal(pos[0].segmentToIndex,null);
+   assert.equal(pos[0].segmentProgress,0);
+  }
+ }
+ const akagi='odpt.Station:Tobu.Kiryu.Akagi',east='odpt.Station:Tobu.KoizumiBranch.HigashiKoizumi';
+ assert.equal(at(outward,k,'08:07','Outbound',akagi).length,0);
+ for(const time of ['08:09','08:20','08:37'])dwell(outward,time,'Outbound',akagi);
+ assert.equal(at(outward,b,'08:40','Outbound',akagi).length,0);
+ let pos=at(outward,k,'08:40','Outbound',akagi)[0];
+ assert.equal(pos.stationIndex,0);assert.equal(pos.segmentToIndex,1);assert.equal(pos.segmentProgress,0.5);
+ pos=at(outward,k,'08:44','Outbound',akagi)[0];
+ assert.equal(pos.stationIndex,1);assert.equal(pos.segmentToIndex,2);
+ assert.equal(at(inward,b,'08:04','Inbound',east).length,0);
+ for(const time of ['08:06','08:15','08:24'])dwell(inward,time,'Inbound',east);
+ assert.equal(at(inward,k,'08:27','Inbound',east).length,0);
+ pos=at(inward,b,'08:27','Inbound',east)[0];
+ assert.equal(pos.stationIndex,2);assert.equal(pos.segmentToIndex,1);assert.equal(pos.segmentProgress,0.5);
+});

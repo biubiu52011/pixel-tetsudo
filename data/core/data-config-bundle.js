@@ -1180,6 +1180,10 @@ window.getTransferHint = function(stationId, lang) {
       "KanazawaHakkei": "Kanazawa-Hakkei"
     },
     // Pinned TokyoGTFS private railway stop crosswalk; line-local only.
+    "Kiryu": {
+      "Sammaibashi": "Sanmaibashi",
+      "Jiroembashi": "Jiromaru-bashi"
+    },
     "KoizumiBranch": {
       "HigashiKoizumi": "Higashi_Koizumi",
       "Ryumai": "Ryumai",
