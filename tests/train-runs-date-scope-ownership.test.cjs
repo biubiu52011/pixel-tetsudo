@@ -169,3 +169,32 @@ test('TX real display station IDs resolve every official SQL stop without cross-
     assert.ok(cfg.includes(key));assert.ok(bundle.includes(key));
   }
 });
+
+test('canonical GTFS partner eligibility requires every declared member, exact pinned source and active trip', () => {
+  const a=source.indexOf('function canonicalGtfsDateAllowed(');
+  const b=source.indexOf('function filterDateScopedTemplates(',a);
+  assert.ok(a>=0 && b>a);
+  const helper=source.slice(a,b)
+    .replace('members: any[]','members')
+    .replace('requiredLines: string[]','requiredLines')
+    .replace('sourcePrefix: string','sourcePrefix')
+    .replace('activeByLine: Map<string, Set<string>>','activeByLine')
+    .replace('): boolean',')');
+  const allowed=vm.runInNewContext(helper+'\\ncanonicalGtfsDateAllowed');
+  const prefix='gtfs-stage:TokyoGTFS:test:';
+  const branch={line_key:'KoizumiBranch',source_path:prefix+'KoizumiBranch',source_trip_id:'Tobu.KoizumiBranch.803E.Weekday'};
+  const legacy={line_key:'Kiryu',source_path:'data/timetables/Kiryu-manual.js'};
+  const active=new Map([['KoizumiBranch',new Set([branch.source_trip_id])]]);
+  assert.equal(allowed([legacy,branch],['KoizumiBranch'],prefix,active),true);
+  assert.equal(allowed([legacy],['KoizumiBranch'],prefix,active),false);
+  assert.equal(allowed([legacy,branch],['KoizumiBranch'],prefix,new Map()),false);
+  assert.equal(allowed([legacy,branch],['KoizumiBranch'],prefix,new Map([['KoizumiBranch',new Set()]])),false);
+  assert.equal(allowed([legacy,{...branch,source_path:'old-feed'}],['KoizumiBranch'],prefix,active),false);
+  assert.equal(allowed([legacy,branch,{...branch,source_trip_id:'inactive'}],['KoizumiBranch'],prefix,active),false);
+  assert.equal(allowed([legacy,branch],['KoizumiBranch','ChichibuMain'],prefix,active),false);
+  assert.equal(allowed([legacy],[],prefix,active),true);
+  assert.ok(source.indexOf('const gtfsScopedCanonicalIds')>source.indexOf('const canonicalLinesById'));
+  assert.ok(source.includes('templates = templates.filter(t => !excluded.has('));
+  assert.ok(source.includes('let omittedIncompleteRuns = suppressedCanonicalGtfsDateRuns +'));
+  assert.ok(source.includes('suppressed_canonical_gtfs_date_runs: suppressedCanonicalGtfsDateRuns'));
+});

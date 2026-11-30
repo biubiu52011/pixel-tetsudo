@@ -79,6 +79,20 @@ function stationKey(urn: string) {
 // Unified ownership for source-date eligibility. This is a guard on the
 // provenance of existing SQL rows, not a new timetable or trainset source.
 // Every line retains its original NULL/[] behavior and source prefix scope.
+function canonicalGtfsDateAllowed(
+  members: any[], requiredLines: string[], sourcePrefix: string,
+  activeByLine: Map<string, Set<string>>,
+): boolean {
+  return requiredLines.every(line => {
+    const scoped = members.filter(m => m.line_key === line);
+    const active = activeByLine.get(line);
+    return scoped.length > 0 && !!active && scoped.every(m =>
+      m.source_path === sourcePrefix + line &&
+      typeof m.source_trip_id === "string" &&
+      active.has(m.source_trip_id));
+  });
+}
+
 function filterDateScopedTemplates(templates: any[], lineId: string, serviceDate: string): any[] {
   const operatesOnDate = (row: any) =>
     Array.isArray(row.operating_dates) &&
@@ -303,19 +317,27 @@ async function readManualTemplateRuns(
     Enoshima: "Enoden.Enoden.",
   };
   const tokyoGtfsTripPrefix = tokyoGtfsTripPrefixes[lineId] || null;
-  const tokyoGtfsSource = "gtfs-stage:TokyoGTFS:" +
-    "bb1bf605817e7a3a65caffbcd019843aa0ffd5cb3b2c9fbb0444c8b3072ff87f:" +
-    lineId;
-  let tokyoGtfsActiveTripIds: Set<string> | null = null;
-  if (tokyoGtfsTripPrefix) {
+  const tokyoGtfsSourcePrefix = "gtfs-stage:TokyoGTFS:" +
+    "bb1bf605817e7a3a65caffbcd019843aa0ffd5cb3b2c9fbb0444c8b3072ff87f:";
+  const tokyoGtfsSource = tokyoGtfsSourcePrefix + lineId;
+  const tokyoGtfsActiveByLine = new Map<string, Set<string>>();
+  async function loadTokyoGtfsActiveTripIds(memberLine: string): Promise<Set<string>> {
+    const cached = tokyoGtfsActiveByLine.get(memberLine);
+    if (cached) return cached;
+    const prefix = tokyoGtfsTripPrefixes[memberLine];
+    if (!prefix) throw new Error("TOKYO_GTFS_DATE_SCOPE_UNAVAILABLE");
     const { data, error } = await db.rpc("tokyogtfs_active_trip_ids", {
-      p_line_key: lineId, p_service_date: serviceDate
+      p_line_key: memberLine, p_service_date: serviceDate
     });
     if (error || !Array.isArray(data) || data.length > 2000 ||
-        data.some((row:any) => typeof row.trip_id !== "string" || !row.trip_id.startsWith(tokyoGtfsTripPrefix)))
+        data.some((row:any) => typeof row.trip_id !== "string" || !row.trip_id.startsWith(prefix)))
       throw new Error("TOKYO_GTFS_DATE_SCOPE_UNAVAILABLE");
-    tokyoGtfsActiveTripIds = new Set(data.map((row:any) => row.trip_id));
+    const active = new Set<string>(data.map((row:any) => row.trip_id));
+    tokyoGtfsActiveByLine.set(memberLine, active);
+    return active;
   }
+  const tokyoGtfsActiveTripIds = tokyoGtfsTripPrefix
+    ? await loadTokyoGtfsActiveTripIds(lineId) : null;
   for (const calendar of calendars) {
     const revision = selectRevision(
       revisionRows, serviceDate, calendar,
@@ -684,6 +706,56 @@ async function readManualTemplateRuns(
   // train number. Both source line identities must be certified by SQL.
   if (connectedIds.some(id => !(canonicalLinesById.get(id) || []).length)) {
     throw new Error("CANONICAL_CONTINUATION_LINES_UNAVAILABLE");
+  }
+  // The requested line's whitelist does not authorize a canonical partner.
+  // Resolve ALL source members (including a merged first-stop-only member)
+  // using the existing source-resolution view, never an inferred train number.
+  // Unrelated canonical chains incur no additional reads.
+  const gtfsScopedCanonicalIds = connectedIds.filter(id =>
+    (canonicalLinesById.get(id) || []).some(key => !!tokyoGtfsTripPrefixes[key]));
+  let suppressedCanonicalGtfsDateRuns = 0;
+  if (gtfsScopedCanonicalIds.length) {
+    const memberRefs = await batchedRows(gtfsScopedCanonicalIds, 40, (ids) =>
+      pages((first,last) => db.from("train_timetable_source_resolution")
+        .select("timetable_id,source_template_id")
+        .in("timetable_id",ids).order("source_template_id").range(first,last)));
+    const affectedIds = new Set(gtfsScopedCanonicalIds);
+    if (memberRefs.some(row => !affectedIds.has(Number(row.timetable_id)) ||
+        !Number.isSafeInteger(Number(row.source_template_id)) ||
+        Number(row.source_template_id) <= 0))
+      throw new Error("CANONICAL_GTFS_MEMBER_SCOPE_UNAVAILABLE");
+    const memberIds = [...new Set(memberRefs.map(row => Number(row.source_template_id)))];
+    const memberSources = await batchedRows(memberIds, 100, (ids) =>
+      pages((first,last) => db.from("manual_timetable_templates")
+        .select("id,line_key,source_path,source_trip_id")
+        .in("id",ids).order("id").range(first,last)));
+    const sourceById = new Map(memberSources.map(row => [Number(row.id),row]));
+    if (sourceById.size !== memberIds.length || memberIds.some(id => !sourceById.has(id)))
+      throw new Error("CANONICAL_GTFS_MEMBER_SCOPE_UNAVAILABLE");
+    const membersByGroup = new Map<number, any[]>();
+    for (const ref of memberRefs) {
+      const id = Number(ref.timetable_id);
+      const list = membersByGroup.get(id) || [];
+      list.push(sourceById.get(Number(ref.source_template_id)));
+      membersByGroup.set(id,list);
+    }
+    const requiredLines = [...new Set(gtfsScopedCanonicalIds.flatMap(id =>
+      (canonicalLinesById.get(id) || []).filter(key => !!tokyoGtfsTripPrefixes[key])))];
+    for (const key of requiredLines) await loadTokyoGtfsActiveTripIds(key);
+    const excluded = new Set<number>();
+    for (const id of gtfsScopedCanonicalIds) {
+      const lines = canonicalLinesById.get(id) || [];
+      const members = membersByGroup.get(id) || [];
+      if (lines.some(key => !members.some(m => m.line_key === key)) ||
+          members.some(m => !lines.includes(m.line_key)))
+        throw new Error("CANONICAL_GTFS_MEMBER_SCOPE_UNAVAILABLE");
+      if (!canonicalGtfsDateAllowed(members,
+          lines.filter(key => !!tokyoGtfsTripPrefixes[key]),
+          tokyoGtfsSourcePrefix,tokyoGtfsActiveByLine)) excluded.add(id);
+    }
+    const before = templates.length;
+    templates = templates.filter(t => !excluded.has(Number(sourceResolution.get(t.id).timetable_id)));
+    suppressedCanonicalGtfsDateRuns = before - templates.length;
   }
   // Public train numbers can change across Takao/Tachikawa and Ofuna/Omiya.
   // Preserve each SQL source member as an alias only for verified continuations.
@@ -5483,7 +5555,7 @@ function resolveJrEastShinkansenNumber(t: any, serviceDate: string, firstStop: a
       };
     }
   }
-  let omittedIncompleteRuns = suppressedOsakaStationFragments + suppressedSeibuChichibuConflicts + suppressedSeibuYurakuchoFragments + suppressedSeibuYurakuchoConflicts + suppressedClockReversalRuns + suppressedUnverifiedOsakaHigashiSpecialSources + result.length - validRuns.length;
+  let omittedIncompleteRuns = suppressedCanonicalGtfsDateRuns + suppressedOsakaStationFragments + suppressedSeibuChichibuConflicts + suppressedSeibuYurakuchoFragments + suppressedSeibuYurakuchoConflicts + suppressedClockReversalRuns + suppressedUnverifiedOsakaHigashiSpecialSources + result.length - validRuns.length;
   // A source may contain unusable upstream rows intentionally omitted from SQL.
   // Preserve that partial status rather than claiming full line coverage.
   if (selectedCalendar) {
@@ -5570,7 +5642,8 @@ function resolveJrEastShinkansenNumber(t: any, serviceDate: string, firstStop: a
     date_unverified_runs: validRuns.length - dateVerifiedRuns,
     cache: complete ? "HIT" : partial ? "PARTIAL" : "MISS",
     source: "DATABASE_MANUAL_TEMPLATES", line_id: lineId, service_date: serviceDate,
-    source_coverage: sourceSampleOnly ? "verified-partial-sample"
+    source_coverage: suppressedCanonicalGtfsDateRuns ? "calendar-source-coverage-unverified"
+      : sourceSampleOnly ? "verified-partial-sample"
       : independentlyVerifiedCoverage ? "verified-published-calendar"
       : "calendar-source-coverage-unverified",
     audit_coverage_status: auditStatus, audit_issues: auditIssues,
@@ -5579,6 +5652,7 @@ function resolveJrEastShinkansenNumber(t: any, serviceDate: string, firstStop: a
       isOfficialRevision(selectedRevision) ? 'published_revision' : 'unverified',
     calendar_status: "selected", selected_calendar: selectedCalendar,
     omitted_incomplete_runs: omittedIncompleteRuns,
+    suppressed_canonical_gtfs_date_runs: suppressedCanonicalGtfsDateRuns,
     suppressed_station_only_source_fragments: suppressedOsakaStationFragments,
     suppressed_seibu_chichibu_legacy_conflicts: suppressedSeibuChichibuConflicts,
     suppressed_seibu_yurakucho_legacy_fragments: suppressedSeibuYurakuchoFragments,
