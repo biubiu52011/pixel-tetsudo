@@ -9,3 +9,9 @@
 
 - All 23 adjacent station pairs have historical GTFS arrival-minus-previous-departure evidence (458–492 samples per pair), with positive 1–3 minute intervals. The pooled discrete median vector from Keisei-Tsudanuma to Matsudo is `[3,2,2,2,1,2,1,2,2,1,2,3,2,1,2,2,2,2,2,2,1,1,3]` (43 minutes total). Use only as approximate route-search geometry/cost, replacing the implicit uniform 2-minute fallback. Source quality is topology_verified_times_approximate; timetableDataStatus remains station_topology_only. No GTFS source trip is activated and no current timetable or departure time is asserted.
 - The Matsudo KS line PNG is byte-identical to Keisei Main, with both display fields populated. Prior Pages CI 46407385495 passed after correcting the gallery model/path compatibility assertion; this does not authorize actual car assignment. Repository-wide filename review found no N800 artwork.
+
+## Official intermediate departure evidence
+
+- Pages CI 46409770944 completed successfully for the prior 43-minute route-search change.
+- Operator revision notice p.3 (https://new-www.keisei.co.jp/cms/files/keisei/MASTER/0110/jVxq6Fmk.pdf) parsed text confirms Matsudo 24:24, Yabashira 24:30, Kunugiyama 24:38, Kita-Hatsutomi 24:41, Shin-Kamagaya arrival 24:42, for both calendars. PDF screenshot retrieval failed; official text is consistent with the revision announcement. Existing station-baseline table extended by six rows, now 12 departure records, eight paired arrival records, zero numbered records. These are repeated station-level references to three late services per calendar, not 12 independent trains.
+- The official Ekitan search index showed a 2026-11-21 revision at Motoyama but the fetched page still displayed 2025-12-13. Do not ingest it as current. No complete stop sequence or verified current number obtained; runtime and templates unchanged.
