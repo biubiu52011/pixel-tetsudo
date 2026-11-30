@@ -1242,7 +1242,7 @@ window.getTransferHint = function(stationId, lang) {
       "Kamakura": "Kamakura"
     },
     // TX浅草 is physically separate from Ginza/Toei/Tobu Asakusa.
-    "TsukubaExpress": { "Asakusa": "Asakusa-TX" },
+    "TsukubaExpress": { "Asakusa": "Asakusa-TX", "Rokucho": "Rokuchou", "BampakuKinenKoen": "Banpaku-Kinen-Kouen", "KenkyuGakuen": "Kenkyu-Gaku" },
     // 小海線: Misato on Komii = 美里; Musashino Misato = 三郷.
     // Komi is a legacy spelling of the Koumi station identifier.
     "Komii": { "Misato": "Misato-Koumi", "Komi": "Koumi" },
