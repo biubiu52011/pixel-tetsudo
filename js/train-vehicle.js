@@ -5749,7 +5749,13 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
         p.sourceRailway === "odpt.Railway:TWR.Rinkai") ||
        (lineId === "SaikyoKawagoe" && displayLineId === "Rinkai" &&
         p.sourceRailway === "odpt.Railway:JR-East.SaikyoKawagoe"));
-    if (displayLineId !== lineId && !scopedYokosukaSobuExtension &&
+    // The Koizumi passenger diagram may embed the source branch. The
+    // canonical Ota number matcher still requires its own dated SQL proof.
+    var scopedKoizumiBranchMap = lineId === "KoizumiBranch" &&
+      displayLineId === "Koizumi" && p.fusionRole === "branch" &&
+      p.fusionLineId === "KoizumiBranch" &&
+      p.sourceRailway === "odpt.Railway:Tobu.KoizumiBranch";
+    if (displayLineId !== lineId && !scopedKoizumiBranchMap && !scopedYokosukaSobuExtension &&
         !scopedNambuBranchMap && !scopedSuigunBranchMap &&
         !scopedChuoTatsunoBranchMap && !scopedSaikyoRinkaiBoundary)
       return null;

@@ -335,7 +335,9 @@
         "Ogose"
       ],
       "data/timetables/tobu-kiryu-number-png.js": [
-        "Kiryu"
+        "Kiryu",
+        "KoizumiBranch",
+        "Koizumi"
       ],
       "data/timetables/tobu-utsunomiya-number-png.js": [
         "TobuUtsunomiya"

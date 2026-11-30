@@ -4591,6 +4591,9 @@
     if(String(lineId||'')==='TobuUtsunomiya')
       return root.TobuUtsunomiyaPng ?
         root.TobuUtsunomiyaPng.match(String(trainNumber||'').trim().toUpperCase(),context) : null;
+    if(String(lineId||'')==='KoizumiBranch')
+      return root.TobuKiryuPng && typeof root.TobuKiryuPng.matchOtaContinuation==="function" ?
+        root.TobuKiryuPng.matchOtaContinuation(String(trainNumber||'').trim().toUpperCase(),context) : null;
     if(String(lineId||'')==='Kiryu')
       return root.TobuKiryuPng ?
         root.TobuKiryuPng.match(String(trainNumber||'').trim().toUpperCase(),context) : null;

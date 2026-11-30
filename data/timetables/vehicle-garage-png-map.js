@@ -94,7 +94,7 @@
   table.push(
     ["tobu-kiryu-2611-10000-family-illustration",
       "東武10030型50番台（桐生線代表）",
-      "東武鉄道/東武鉄道_10030型_50番台_更新車.png","Kiryu",0]
+      "東武鉄道/東武鉄道_10030型_50番台_更新車.png","Kiryu|KoizumiBranch",0]
   );
   // Kiryu Ryomo 2026-03-14 official train number -> planned 200/500 series.
   // These gallery rows authorize representative art, not special liveries or sets.

@@ -104,8 +104,62 @@
       referenceOnly:true,illustrative:true
     });
   }
+  // This is not a branch-wide number band. An admitted, dated SQL
+  // continuation must carry the same canonical service identity on both
+  // segments. Never turn a same-number audit candidate into a carset.
+  function matchOtaContinuation(number,p) {
+    p=p||{};
+    var n=Number(number.slice(0,3)),date=String(p.serviceDate||"");
+    var line=String(p.positionLineId||p.lineId||"");
+    var display=String(p.displayLineId||line);
+    var combined=display==="Koizumi"&&p.fusionRole==="branch"&&
+      p.fusionLineId==="KoizumiBranch";
+    var members=p.canonicalLineIds;
+    // 43 candidate numbers, minus disputed 841E. 814E and all
+    // 845E–848E/850E and branch-exclusive 9xxE are absent from the pairs.
+    if(!/^[0-9]{3}E$/.test(number)||
+       !((n>=802&&n<=813)||(n>=815&&n<=840)||(n>=842&&n<=844)||n===849)||
+       line!=="KoizumiBranch"||(display!==line&&!combined)||
+       p.sourceRailway!=="odpt.Railway:Tobu.KoizumiBranch"||
+       String(p.trainOperator||p.operator||"").replace(/^odpt\.Operator:/,"")!=="Tobu"||
+       p.positionSource!=="supabase-train-run"||p.estimated!==true||
+       p.timetableDateVerified!==true||
+       !/^2026-11-(?:0[2-9]|[12][0-9]|30)$/.test(date)||!calendar(p)||
+       String(p.trainType||"").split(/[.:]/).pop()!=="Local"||
+       String(p.railDirection||p.direction||"").split(/[.:]/).pop()!==(n%2?"Outbound":"Inbound")||
+       String(p.trainNumber||"").trim().toUpperCase()!==number||
+       p.canonicalGroupEvidence!=="verified_continuation"||
+       p.runningChainEvidence!=="VERIFIED_SQL_CANONICAL"||
+       !Array.isArray(members)||members.length!==2||
+       members.indexOf("Kiryu")<0||members.indexOf("KoizumiBranch")<0||
+       !Number.isSafeInteger(Number(p.canonicalTimetableId))||Number(p.canonicalTimetableId)<=0||
+       p.runningChainId!=="canonical-sql-trip:"+date+":"+p.canonicalTimetableId||
+       p.timetableIdentity!==p.runningChainId||
+       p.vehicleIdentityStatus==="EXACT"||p.vehicleResolvedUpstream===true||
+       p.vehicleResolvedFromRealtime===true||p.actualVehicleConfirmed===true||
+       p.vehicleFormationId||p.vehicleFormationConflict||p.vehicleEvidenceConflict||
+       (Array.isArray(p.vehicleFormationCandidates)&&p.vehicleFormationCandidates.length)||
+       p.realtimeVehicleType||p.realtimeDerivedVehicleType)
+      return null;
+    var plan=p.vehiclePlan;
+    var acceptable=["10000型 / 10030型50番台","10000系列","東武10000系列",
+      "東武10000型","東武10030型","東武10030型50番台","東武800・850型（3両・代走候補）"];
+    if(plan&&(plan.confirmed===true||
+       (Array.isArray(plan.models)&&plan.models.some(function(m){return acceptable.indexOf(String(m))<0;}))))
+      return null;
+    var garage=root.VehicleGaragePngMap;
+    if(!garage||typeof garage.matchModelPath!=="function"||
+       !garage.matchModelPath(MODEL,PNG,line))return null;
+    return Object.freeze({lineId:line,trainNumber:number,model:MODEL,pngPath:PNG,
+      candidateModels:CANDIDATES.slice(),source:"tobu-ota-certified-chain-reference-only",
+      sourceUrl:"https://4gousya.net/line/8224.php",sourceCalendar:calendar(p),
+      sourceEdition:"2026-11-fleet-reference",edition:"2611",
+      authorizesDatedService:false,authorizesPhysicalVehicle:false,
+      actualVehicleConfirmed:false,planned:true,representative:true,
+      referenceOnly:true,illustrative:true});
+  }
   root.TobuKiryuPng=Object.freeze({
-    version:"20261115-v2",match:match,hasPublishedNumber:listed,
+    version:"20261130-v3",match:match,matchOtaContinuation:matchOtaContinuation,hasPublishedNumber:listed,
     localNumbersPerCalendar:50,limitedExpressNumbersPerCalendar:32,
     numbersPerCalendar:82,sourceTemplates:164
   });

@@ -125,11 +125,51 @@ test('Kiryu index is lazily loaded before central number matcher with git blob h
  const ix=manifest.lazy.trains.indexOf(a);
  assert.ok(ix>manifest.lazy.trains.indexOf('data/timetables/tobu-sano-number-png.js'));
  assert.ok(ix<manifest.lazy.trains.indexOf('data/timetables/train-number-png-ranges.js'));
- assert.deepEqual(manifest.lazyScopes.trains[a],['Kiryu']);
+ assert.deepEqual(manifest.lazyScopes.trains[a],['Kiryu','KoizumiBranch','Koizumi']);
  const html=fs.readFileSync('pages/trains.html','utf8');
  for(const file of [a,'data/timetables/vehicle-garage-png-map.js','data/timetables/train-number-png-ranges.js']){
   const buf=Buffer.from(fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n'),'utf8');
   const sha=crypto.createHash('sha1').update('blob '+buf.length+'\0').update(buf).digest('hex').slice(0,12);
   assert.ok(html.includes('../'+file+'?v='+sha),file);
+ }
+});
+
+test('Ota PNG inheritance only admits a dated certified pair, with exact roster and no physical claim',()=>{
+ const id='canonical-sql-trip:2026-11-30:123';
+ function branch(n,extra={}){
+  return p(n,{positionLineId:'KoizumiBranch',displayLineId:'KoizumiBranch',
+   sourceRailway:'odpt.Railway:Tobu.KoizumiBranch',serviceDate:'2026-11-30',
+   timetableDateVerified:true,canonicalGroupEvidence:'verified_continuation',
+   canonicalLineIds:['Kiryu','KoizumiBranch'],canonicalTimetableId:123,
+   runningChainEvidence:'VERIFIED_SQL_CANONICAL',runningChainId:id,timetableIdentity:id,...extra});
+ }
+ const expected=[802,803,804,805,806,807,808,809,810,811,812,813,815,816,817,818,819,820,821,822,823,824,825,826,827,828,829,830,831,832,833,834,835,836,837,838,839,840,842,843,844,849];
+ for(const calendarType of ['weekday','holiday']){
+  for(let n=800;n<=907;n++){
+   const number=n+'E',pos=branch(number,{calendarType});
+   const hit=w.TrainNumberPngRanges.match(number,'KoizumiBranch',pos);
+   assert.equal(!!hit,expected.includes(n),number);
+   if(!hit)continue;
+   const original=w.TrainNumberPngRanges.match(number,'Kiryu',p(number,{calendarType}));
+   assert.equal(hit.pngPath,original.pngPath);
+   assert.equal(hit.actualVehicleConfirmed,false);
+   assert.equal(hit.authorizesPhysicalVehicle,false);
+   assert.equal(hit.authorizesDatedService,false);
+   for(const context of [pos,{...pos,displayLineId:'Koizumi',fusionRole:'branch',fusionLineId:'KoizumiBranch'}]){
+    const marker=w.TrainVehicle.selectMarkerArtwork(context,false);
+    assert.equal(marker.kind,'vehicle',number);assert.equal(marker.iconSrc,hit.pngPath);
+    assert.equal(marker.actualVehicleConfirmed,false);
+   }
+  }
+ }
+ for(const extra of [{canonicalGroupEvidence:'source_only'},{timetableDateVerified:false},
+  {runningChainEvidence:'TIMETABLE_SEGMENT'},{runningChainId:'rc:811E'},
+  {timetableIdentity:'wrong'},{canonicalLineIds:['Kiryu']},{canonicalTimetableId:0},
+  {serviceDate:'2026-12-01'},{serviceDate:'2026-11-01'},{vehicleIdentityStatus:'EXACT'},
+  {vehicleEvidenceConflict:true},{vehicleFormationId:'11251F'},{vehiclePlan:{confirmed:true}},
+  {vehiclePlan:{models:['東武500系']}},{sourceRailway:'odpt.Railway:Tobu.Kiryu'},
+  {railDirection:'odpt.RailDirection:Inbound'},{displayLineId:'Koizumi'},
+  {displayLineId:'TobuIsesaki',fusionRole:'branch',fusionLineId:'KoizumiBranch'}]){
+  assert.equal(w.TrainNumberPngRanges.match('811E','KoizumiBranch',branch('811E',extra)),null,JSON.stringify(extra));
  }
 });
