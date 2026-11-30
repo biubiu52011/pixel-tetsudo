@@ -4238,6 +4238,10 @@ test('TX reported series PNG is limited to exact dated number, source and itiner
  const a=match(p);
  assert.equal(a.model,'TX-3000系');assert.equal(a.actualVehicleConfirmed,false);
  assert.equal(a.source,'tx-dated-reported-model-illustration');
+ // The actual estimator exposes the short ODPT direction, while SQL retains the URN.
+ assert.equal(match({...p,railDirection:'Inbound'}).model,'TX-3000系');
+ assert.equal(match({...p,railDirection:'Outbound'}),null);
+ assert.equal(match({...p,railDirection:'Inbound',sqlPublishedNumberFleetReference:{...ref,direction:'Inbound'}}),null);
  assert.equal(root.TrainVehicle.selectMarkerArtwork(p,false).iconSrc,a.pngPath);
  assert.equal(root.TrainVehicle.selectMarkerArtwork(p,false).actualVehicleConfirmed,false);
  assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');

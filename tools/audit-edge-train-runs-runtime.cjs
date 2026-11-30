@@ -154,7 +154,15 @@ function replaySourceRun(line,run,tt){
       if(artwork.iconSrc!==expected||artwork.actualVehicleConfirmed!==false||
          spec.kind!=='vehicle'||spec.iconSrc!==expected||spec.planned!==true||
          !fs.existsSync(path.resolve(root,'pages',expected)))
-        throw Error('TX dated report did not render as reference PNG');
+        throw Error('TX dated report PNG mismatch '+JSON.stringify({
+          direction:z.railDirection,sourceDirection:ref.direction,number:z.trainNumber,
+          calendar:z.calendarType,serviceId:z.serviceId,type:z.trainType,
+          plan:z.vehiclePlan&&{status:z.vehiclePlan.status,models:z.vehiclePlan.models},
+          candidates:z.plannedVehicleCandidates,identity:z.vehicleIdentityStatus,
+          match:runtime.window.TrainNumberPngRanges.match(z.trainNumber,line,z)?.model||null,
+          reason:artwork.reason||spec.unresolvedReason||'',artwork:artwork.iconSrc||null,
+          svg:spec.iconSrc||null
+        }));
     }
     prev=idx;
   }

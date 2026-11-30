@@ -4591,7 +4591,7 @@
       ref.lineId==="TsukubaExpress"&&ref.trainNumber===number&&
       ref.serviceDate===date&&reportCalendar!==null&&calendar===reportCalendar&&
       ref.calendar==="odpt.Calendar:"+(reportCalendar==="holiday"?"SaturdayHoliday":"Weekday")&&
-      ref.direction===p.railDirection&&ref.trainType===p.trainType&&
+      ref.direction==="odpt.RailDirection:"+direction&&ref.trainType===p.trainType&&
       ref.referenceOnly===true&&ref.actualVehicleConfirmed===false&&
       ref.reportedIsActual===false&&ref.reportedEvidenceGrade==="C"&&
       ref.reportedMappingLevel==="dated_train_number_observation"&&
