@@ -4157,3 +4157,66 @@ test('physical shared-track marker preserves original source-approved PNG and re
  assert.equal(marker({...p,displayLineId:'Namboku'},'Namboku').kind,'unresolved','mere display id cannot borrow source PNG');
  delete root.SharedTrackPairs;delete root.UNIFIED_LINES;
 });
+
+test('TX exact public train-number bands resolve only voltage-compatible representative PNGs',()=>{
+ const ranges=root.TrainNumberPngRanges;
+ const pathFor=model=>'../images/列车/首都圏新都市鉄道/首都圏新都市鉄道_'+model+'.png';
+ function tx(n,calendar,direction,kind,ac,extra={}){
+   return {trainNumber:String(n),positionSource:'supabase-train-run',estimated:true,
+    positionLineId:'TsukubaExpress',displayLineId:'TsukubaExpress',
+    sourceRailway:'odpt.Railway:MIR.TsukubaExpress',trainOperator:'MIR',
+    serviceDate:calendar==='weekday'?'2026-11-30':'2026-12-06',
+    calendarType:calendar,serviceId:'odpt.Calendar:'+(calendar==='weekday'?'Weekday':'SaturdayHoliday'),
+    trainType:'odpt.TrainType:MIR.'+kind,railDirection:'odpt.RailDirection:'+direction,
+    scheduledStopKeys:direction==='Inbound'?(ac?['Tsukuba','Moriya','Akihabara']:['Moriya','Akihabara']):
+       (ac?['Akihabara','Moriya','Tsukuba']:['Akihabara','Moriya']),
+    vehicleIdentityStatus:'UNKNOWN',
+    ...extra};
+ }
+ let count=0;const groups={};const seen=new Set();
+ assert.equal(ranges.txPublishedNumberBands.length,29);
+ for(const [cal,dir,kind,ac,lo,hi] of ranges.txPublishedNumberBands){
+   for(let n=lo;n<=hi;n+=2){
+     const key=cal+'|'+dir+'|'+n;
+     assert.ok(!seen.has(key));seen.add(key);
+     const p=tx(n,cal,dir,kind,ac);
+     const m=ranges.match(p.trainNumber,'TsukubaExpress',p);
+     const model=ac?'TX-2000系':'TX-1000系';
+     assert.ok(m,key);assert.equal(m.model,model);
+     assert.equal(m.referenceOnly,true);assert.equal(m.illustrative,true);
+     assert.equal(m.actualVehicleConfirmed,false);
+     assert.equal(m.candidateModels.length,ac?2:3);
+     assert.ok(root.VehicleGaragePngMap.matchModelPath(model,pathFor(model),'TsukubaExpress'));
+     const artwork=root.TrainVehicle.selectMarkerArtwork(p,false);
+     assert.equal(artwork.iconSrc,pathFor(model),key);
+     assert.equal(artwork.planned,true);assert.equal(artwork.illustrative,true);
+     assert.equal(artwork.actualVehicleConfirmed,false);
+     const group=cal+'|'+dir;groups[group]=(groups[group]||0)+1;count++;
+   }
+ }
+ assert.equal(count,841);
+ assert.deepEqual(groups,{'holiday|Inbound':190,'holiday|Outbound':188,'weekday|Inbound':231,'weekday|Outbound':232});
+ const days=['2026-12-04','2026-12-11','2026-12-18','2026-12-25','2027-01-08','2027-01-15','2027-01-22','2027-01-29'];
+ for(const n of [5450,5451]){
+   const p=tx(n,'weekday',n===5450?'Inbound':'Outbound','Local',false,{timetableDateVerified:true});
+   for(const day of days)assert.equal(ranges.match(p.trainNumber,'TsukubaExpress',{...p,serviceDate:day}).model,'TX-1000系');
+   for(const day of ['2026-12-03','2026-12-05','2026-12-31','2027-01-01','2027-02-05'])
+     assert.equal(ranges.match(p.trainNumber,'TsukubaExpress',{...p,serviceDate:day}),null);
+   assert.equal(ranges.match(p.trainNumber,'TsukubaExpress',{...p,serviceDate:days[0],timetableDateVerified:false}),null);
+ }
+ const p=tx(5201,'weekday','Outbound','Local',false);
+ for(const change of [{trainNumber:'5200'},{trainNumber:'5452'},{trainNumber:'4671'},
+   {sourceRailway:'odpt.Railway:TWR.Rinkai'},{displayLineId:'JobanMain'},
+   {railDirection:'odpt.RailDirection:Inbound'},{trainType:'odpt.TrainType:MIR.Rapid'},
+   {serviceId:'odpt.Calendar:SaturdayHoliday'},{scheduledStopKeys:['Akihabara','Tsukuba']},
+   {scheduledStopKeys:['Moriya','Akihabara']},{scheduledStopKeys:['Akihabara','Unknown']},
+   {scheduledStopKeys:[]},{serviceDate:'2026-11-22'},{serviceDate:'2026-12-32'},
+   {trainOperator:'Tobu'},{estimated:false},{positionSource:'realtime-api'},
+   {actualVehicleConfirmed:true},{vehicleIdentityStatus:'EXACT'},
+   {vehiclePlan:{status:'PLANNED_MODEL',models:['TX-3000系']}},
+   {plannedVehicleCandidates:['TX-2000系']}]){
+   const bad={...p,...change};
+   assert.equal(ranges.match(bad.trainNumber,'TsukubaExpress',bad),null,JSON.stringify(change));
+ }
+ assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');
+});
