@@ -1492,6 +1492,14 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       ? Object.assign({}, p, {_markerSpec:spec}) : p, lineId);
     if (!spec || spec.illustrative !== true) return title;
     var lang = window.currentLang || "ja";
+    if (spec.illustrationRole === "enoden-mixed-fleet-reference-not-actual") {
+      var enodenModel = String(spec.illustrationModel || "");
+      var enodenNote = /^zh/.test(lang) ? "车辆参考图："+enodenModel+"（实际车型及编组未确认）" :
+        lang==="en" ? "Fleet illustration: "+enodenModel+" (actual model and formation unconfirmed)" :
+        lang==="ko" ? "차량 참고 그림: "+enodenModel+" (실제 차종 및 편성 미확인)" :
+        "車両参考図："+enodenModel+"（実車種・編成未確認）";
+      return title ? title+" · "+enodenNote : enodenNote;
+    }
     if (spec.illustrationRole === "yurikamome-mixed-fleet-reference-not-actual" ||
         spec.illustrationRole === "yurikamome-dated-c-report-not-actual") {
       var datedYuri = spec.illustrationRole === "yurikamome-dated-c-report-not-actual";

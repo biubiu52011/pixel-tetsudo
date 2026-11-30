@@ -6110,6 +6110,60 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
   // front as an explicitly illustrative line-fleet PNG, as on Hachiko and
   // Chuo-Sobu. It never asserts the running train is a 60000.
   // https://www.tobu.co.jp/corporation/rail/vehicles/
+  // Enoden: both calendar rosters contain the exact same 78+78 local
+  // source numbers (2025-12-20 diagram, SQL audit 2026-12-01).
+  // A valid plan's location can use a line-fleet illustration, not a
+  // number-to-carset inference. 1000 type is the largest fleet family
+  // in the audited roster; use its existing generic artwork consistently.
+  function lookupEnodenFleetIllustration(p) {
+    if (!p || String(p.positionLineId || p.lineId || "") !== "Enoshima" ||
+        String(p.displayLineId || p.positionLineId || p.lineId || "") !== "Enoshima" ||
+        p.sourceRailway !== "odpt.Railway:Enoden.Enoden" ||
+        !["supabase-train-run","train-timetable"].includes(p.positionSource) ||
+        p.estimated !== true ||
+        p.vehicleIdentityStatus === "EXACT" || p.vehicleResolvedUpstream === true ||
+        p.vehicleResolvedFromRealtime === true || p.actualVehicleConfirmed === true ||
+        p.vehicleFormationId || p.vehicleFormationConflict || p.vehicleArtworkConflict ||
+        p.physicalCarEvidenceConflict ||
+        (p.vehicleResolution && (p.vehicleResolution.identityStatus === "EXACT" ||
+          p.vehicleResolution.physicalCarEvidenceConflict === true)) ||
+        (Array.isArray(p.vehicleFormationCandidates) && p.vehicleFormationCandidates.length) ||
+        (p.vehiclePlan && (p.vehiclePlan.confirmed === true || p.vehiclePlan.status === "PLANNED_MODEL")))
+      return null;
+    var owners = ["EnoshimaElectric","EnoshimaElectricRailway","Enoden","江ノ島電鉄"];
+    if ([p.trainOperator,p.operator,p.trainOwner,p.assignmentOperator].some(function(op) {
+      return op && owners.indexOf(normOp(op)) < 0;
+    })) return null;
+    if (!/^odpt\.TrainType:(?:Enoden|EnoshimaElectric)\.Local$/.test(String(p.trainType || "")))
+      return null;
+    var day = String(p.serviceDate || "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) ||
+        !Number.isFinite(Date.parse(day+"T12:00:00Z")) ||
+        new Date(day+"T12:00:00Z").toISOString().slice(0,10)!==day ||
+        day < "2025-12-20" || day > "2027-11-02" ||
+        (p.positionSource === "supabase-train-run" && day < "2026-11-02")) return null;
+    var cal = String(p.calendarType || p.calendar_urn || p.calendarUrn || "").toLowerCase();
+    if (!/(?:^|[:.])(?:weekday|saturdayholiday|saturday|sunday|holiday)$/.test(cal)) return null;
+    var number = String(p.trainNumber || "");
+    var direction = String(p.railDirection || "").split(":").pop();
+    if (!/^(?:[1-9][0-9]{0,2})$/.test(number)) return null;
+    var n = Number(number);
+    var inRoster = direction === "Inbound"
+      ? ([10,12,80,82].includes(n) || (n>=200 && n<=346 && n%2===0))
+      : direction === "Outbound"
+      ? ([11,71,81,83].includes(n) || (n>=201 && n<=347 && n%2===1)) : false;
+    if (!inRoster) return null;
+    var model = "江ノ島電鉄1000形";
+    var png = normalizeGalleryPngPath(CANONICAL_VEHICLES["enoden-1000"].asset);
+    var garage = window.VehicleGaragePngMap;
+    if (!png || !garage || typeof garage.matchModelPath !== "function" ||
+        !garage.matchModelPath(model,png,"Enoshima")) return null;
+    return {kind:"vehicle",iconSrc:png,planned:true,illustrative:true,
+      representativeOnly:true,referenceOnly:true,actualVehicleConfirmed:false,
+      illustrationRole:"enoden-mixed-fleet-reference-not-actual",
+      illustrationModel:model,sourceUrl:"https://www.enoden.co.jp/fan/museum/vehicle/"};
+  }
+
   function lookupNodaFleetIllustration(p) {
     if (!p || String(p.positionLineId || p.lineId || "") !== "Noda" ||
         String(p.displayLineId || p.positionLineId || p.lineId || "") !== "Noda" ||
@@ -6994,6 +7048,9 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
     // A valid Noda position must remain visible even when its mixed fleet
     // cannot be narrowed to one model. Do not pass this fallback through
     // number-to-actual-model matching; it is a tagged reference image.
+    var enodenIllustration=!identityConfirmed && !iconSrc && !artworkFailed
+      ? lookupEnodenFleetIllustration(p) : null;
+    if(enodenIllustration)return enodenIllustration;
     var nodaIllustration=!identityConfirmed && !iconSrc && !artworkFailed
       ? lookupNodaFleetIllustration(p) : null;
     if(nodaIllustration)return nodaIllustration;
