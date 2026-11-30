@@ -2705,7 +2705,7 @@ var VEHICLE_LINE_SCOPE_OVERRIDES = {
   "toei-fleet-13": ["Nippori_Toneri"],
   "keisei-3000": ["Keisei", "KeiseiOshiage", "KeiseiKanamachi", "KeiseiChiba", "KeiseiChihara", "Asakusa"],
   "keisei-3100": ["Keisei", "KeiseiOshiage", "KeiseiChiba", "KeiseiChihara", "NaritaSkyAccess", "Asakusa"],
-  "keisei-3200": ["Keisei", "KeiseiOshiage", "KeiseiChiba", "KeiseiChihara"],
+  "keisei-3200": ["Keisei", "KeiseiOshiage", "KeiseiChiba", "KeiseiChihara", "KeiseiMatsudo"],
   "keisei-3500-updated": ["Keisei", "KeiseiOshiage", "KeiseiKanamachi", "KeiseiChiba", "KeiseiChihara"],
   "keisei-3600": ["Keisei", "KeiseiOshiage", "KeiseiKanamachi", "KeiseiChiba", "KeiseiChihara"],
   "keisei-80000": ["KeiseiMatsudo", "KeiseiChiba"],
