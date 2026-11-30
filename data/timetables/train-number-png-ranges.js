@@ -4538,7 +4538,8 @@
        String(p.positionLineId||p.lineId||"")!=="TsukubaExpress" ||
        String(p.displayLineId||p.positionLineId||p.lineId||"")!=="TsukubaExpress" ||
        p.sourceRailway!=="odpt.Railway:MIR.TsukubaExpress" ||
-       p.vehicleResolvedFromRealtime===true || p.vehicleIdentityStatus==="EXACT" ||
+       p.vehicleResolvedFromRealtime===true || p.actualVehicleConfirmed===true ||
+       p.vehicleIdentityStatus==="EXACT" ||
        (p.vehicleResolution&&p.vehicleResolution.identityStatus==="EXACT") ||
        (p.vehiclePlan&&(p.vehiclePlan.confirmed===true||p.vehiclePlan.status==="PLANNED_MODEL")))
       return null;
@@ -4547,6 +4548,7 @@
     var parsed=new Date(date+"T12:00:00Z");
     if(!Number.isFinite(parsed.getTime())||parsed.toISOString().slice(0,10)!==date)return null;
     var calendar=sourceCalendar(p);
+    if(p.serviceId && sourceCalendar({serviceId:p.serviceId})!==calendar)return null;
     var direction=String(p.railDirection||"").replace(/^odpt\.RailDirection:/,"");
     var type=/^odpt\.TrainType:MIR\.(Local|SemiRapid|Rapid|CommuterRapid)$/.exec(String(p.trainType||""));
     if(!type || !calendar || ["Inbound","Outbound"].indexOf(direction)<0)return null;
