@@ -826,7 +826,7 @@
       // Exclude DC-only TX-1000 only when the source itinerary contains an AC-section stop.
       if (row.id === 'tx-fleet' && options && Array.isArray(options.stationKeys) &&
           options.stationKeys.some(function(k) {
-            return /^(?:miraidaira|midorino|banpakukinenkouen|banpakukinenkoen|kenkyugaku|kenkyugakuen|tsukuba)$/.test(String(k).replace(/[-_]/g,'').toLowerCase());
+            return /^(?:miraidaira|midorino|bampakukinenkoen|banpakukinenkouen|banpakukinenkoen|kenkyugaku|kenkyugakuen|tsukuba)$/.test(String(k).replace(/[-_]/g,'').toLowerCase());
           })) {
         models = models.filter(function(m) { return m.indexOf('TX-1000') < 0; });
         scopedPresetId = 'tx-ac-section-fleet-reference';
