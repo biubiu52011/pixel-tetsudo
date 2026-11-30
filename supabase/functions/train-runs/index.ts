@@ -1492,6 +1492,61 @@ function resolveJrEastShinkansenNumber(t: any, serviceDate: string, firstStop: a
       }),
     };
   });
+  // TX: dated community observations are an illustration channel, not a
+  // scheduled assignment, actual identity, or verification of old stop clocks.
+  // Reuse the existing number-fleet-reference response and observation table.
+  if(lineId==="TsukubaExpress" && serviceDate>="2026-06-01" &&
+     serviceDate<="2026-06-05" && selectedCalendar==="odpt.Calendar:Weekday"){
+    const {data:txReports,error:txReportError}=await db
+      .from("train_vehicle_observations")
+      .select("train_number,vehicle_type,formation_ids,service_date,observed_date,evidence_sources(source_key,source_url,source_type,evidence_grade)")
+      .eq("operator","TsukubaExpress").eq("network_key","tsukuba-express")
+      .eq("service_date",serviceDate);
+    // Optional report unavailable: do not suppress the underlying timetable.
+    if(!txReportError){
+      const reports=new Map<string,any>();
+      const duplicates=new Set<string>();
+      for(const row of txReports||[]){
+        const number=String(row.train_number||"");
+        if(reports.has(number))duplicates.add(number);
+        reports.set(number,row);
+      }
+      const counts=new Map<string,number>();
+      for(const run of result)
+        counts.set(run.train_number,(counts.get(run.train_number)||0)+1);
+      for(const run of result as any[]){
+        const number=String(run.train_number||"");
+        const row=reports.get(number);
+        const evidence=row?.evidence_sources;
+        const model=String(row?.vehicle_type||"");
+        const formation=Array.isArray(row?.formation_ids)&&row.formation_ids.length===1
+          ?String(row.formation_ids[0]):"";
+        const keys=(run.stops||[]).map((s:any)=>String(s.station_urn||"").split(".").pop());
+        const ac=keys.some((k:string)=>["Miraidaira","Midorino","BampakuKinenKoen","KenkyuGakuen","Tsukuba"].includes(k));
+        if(!row||duplicates.has(number)||counts.get(number)!==1||
+           !/^\d{4}$/.test(number)||run.network_key!=="odpt.Railway:MIR.TsukubaExpress"||
+           run.service_date!==serviceDate||run.service_id!==selectedCalendar||
+           run.canonical_group_evidence!=="source_only"||
+           run.vehicle_plan_confirmed===true||run.vehicle_type_label||
+           row.service_date!==serviceDate||row.observed_date!==serviceDate||
+           evidence?.source_key!=="tx-observation-20260601-20260605-loo-ool"||
+           evidence?.source_url!=="https://loo-ool.com/rail/TX/34/"||
+           evidence?.source_type!=="observation"||evidence?.evidence_grade!=="C"||
+           !["TX-1000系","TX-2000系","TX-3000系"].includes(model)||
+           !/^[123]\d{3}F$/.test(formation)||formation[0]!==model[3]||
+           keys.length<2||(ac&&model==="TX-1000系"))continue;
+        run.published_number_fleet_reference={
+          source:"sql-tx-dated-community-model",lineId,trainNumber:number,serviceDate,
+          calendar:selectedCalendar,direction:run.rail_direction,trainType:run.train_type,
+          sourceStopKeys:keys,reportedModel:model,reportedFormation:formation,
+          reportedEvidenceUrl:evidence.source_url,reportedEvidenceGrade:"C",
+          reportedMappingLevel:"dated_train_number_observation",
+          referenceOnly:true,actualVehicleConfirmed:false,reportedIsActual:false,
+          sourceClockDateVerified:run.timetable_date_verified===true
+        };
+      }
+    }
+  }
   // 米坂線 (internal Yonezawa) JR East 2611: only the eight-station
   // Yonezawa--Imaizumi rail shuttle survives. All 1/2/3/.../22 rows in
   // the historic SQL are REPLACEMENT BUSES (some falsely labelled Local).
