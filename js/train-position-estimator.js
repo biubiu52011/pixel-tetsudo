@@ -2866,6 +2866,27 @@
     return evidence;
   }
 
+  // A SQL-certified Ota chain is one scheduled service, not a carset.
+  // Preserve the date-scoped database identity instead of letting the
+  // neighbour-dependent timetable heuristic replace it.
+  function preserveTobuOtaCanonicalIdentity(pos, lineId) {
+    if (!pos || (lineId !== "Kiryu" && lineId !== "KoizumiBranch") ||
+        pos.positionSource !== "supabase-train-run" ||
+        pos.canonicalGroupEvidence !== "verified_continuation" ||
+        !Array.isArray(pos.canonicalLineIds) ||
+        pos.canonicalLineIds.length !== 2 ||
+        pos.canonicalLineIds.indexOf("Kiryu") < 0 ||
+        pos.canonicalLineIds.indexOf("KoizumiBranch") < 0 ||
+        !pos.canonicalTimetableId ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(String(pos.serviceDate || "")) ||
+        String(pos.timetableIdentity || "") !==
+          "canonical-sql-trip:" + pos.serviceDate + ":" + pos.canonicalTimetableId)
+      return false;
+    pos.runningChainId = pos.timetableIdentity;
+    pos.runningChainEvidence = "VERIFIED_SQL_CANONICAL";
+    return true;
+  }
+
   function estimateAllPositions(allLines, odptTrains, delayInfo, existingPositions, options) {
     try {
       options = options || {};
@@ -3022,6 +3043,7 @@
               byIdentity[String(tid)] = tt;
             });
             positions.forEach(function(pos) {
+              if (preserveTobuOtaCanonicalIdentity(pos, lineId)) return;
               var sourceTT = byIdentity[String(pos.timetableIdentity || "")];
               if (!sourceTT) return;
               var resolved = window.RunningChainResolver.resolveTimetableChain(sourceTT, lineId, chainCandidates);
@@ -3072,6 +3094,7 @@
             });
           }
         }
+        positions.forEach(function(pos) { preserveTobuOtaCanonicalIdentity(pos, lineId); });
         // A database-confirmed continuation has an authoritative train ID.
         // Do not let availability of neighbouring line pages change that ID.
         // Scope fixed canonical identity to verified member-line combinations.

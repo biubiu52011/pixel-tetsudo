@@ -127,3 +127,28 @@ test('synthetic certified through-chain preserves Ota dwell and clips both route
  pos=at(inward,b,'08:27','Inbound',east)[0];
  assert.equal(pos.stationIndex,2);assert.equal(pos.segmentToIndex,1);assert.equal(pos.segmentProgress,0.5);
 });
+
+test('Ota certified canonical identity is stable across both route views and refuses unsupported candidates',()=>{
+ const source=fs.readFileSync('js/train-position-estimator.js','utf8');
+ const a=source.indexOf('  function preserveTobuOtaCanonicalIdentity(');
+ const b=source.indexOf('  function estimateAllPositions(',a);
+ assert.ok(a>=0&&b>a);
+ const preserve=vm.runInNewContext(source.slice(a,b)+'\npreserveTobuOtaCanonicalIdentity');
+ const id='canonical-sql-trip:2026-11-30:123';
+ const base={positionSource:'supabase-train-run',serviceDate:'2026-11-30',canonicalTimetableId:123,canonicalGroupEvidence:'verified_continuation',canonicalLineIds:['Kiryu','KoizumiBranch'],timetableIdentity:id,runningChainId:'rc:heuristic'};
+ const left={...base,stationIndex:0},right={...base,stationIndex:2};
+ assert.equal(preserve(left,'Kiryu'),true);
+ assert.equal(preserve(right,'KoizumiBranch'),true);
+ assert.equal(left.runningChainId,id);assert.equal(right.runningChainId,id);
+ assert.equal(left.runningChainEvidence,'VERIFIED_SQL_CANONICAL');
+ for(const [patch,line] of [[{canonicalGroupEvidence:'source_only'},'Kiryu'],[{positionSource:'train-timetable'},'Kiryu'],[{canonicalLineIds:['Kiryu']},'Kiryu'],[{canonicalLineIds:['Kiryu','KoizumiBranch','TobuIsesaki']},'Kiryu'],[{serviceDate:'2026-12-01'},'Kiryu'],[{timetableIdentity:'rc:811E'},'Kiryu'],[{},'TobuIsesaki']]){
+  const p={...base,...patch};assert.equal(preserve(p,line),false);assert.equal(p.runningChainId,'rc:heuristic');
+ }
+ // Existing renderer de-duplicates stable identities rather than number.
+ const render=fs.readFileSync('js/trains-render.js','utf8');
+ const r=render.indexOf('  function _trainPositionRank('),end=render.indexOf('  // 服务走廊记录',r);
+ assert.ok(r>=0&&end>r);
+ const prepare=vm.runInNewContext(render.slice(r,end)+'\n_prepareTrainPositions',{window:{}});
+ assert.equal(prepare([left,right],[{},{},{}]).length,1);
+ assert.equal(prepare([{...left,trainNumber:'811E'},{...right,trainNumber:'811E',runningChainId:'different-id'}],[{},{},{}]).length,2);
+});
