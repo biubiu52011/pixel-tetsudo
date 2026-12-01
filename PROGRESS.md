@@ -37,6 +37,9 @@
 - 第八批 OPT-02：第七批 CI 46702312010 success。将仅 realtime 使用的弹窗、状态详情及其移动端规则原样迁入既有 realtime.css，将仅 trains 使用的折叠未知车型占位原样迁入 trains.css，删除被 content:none 长期覆盖的旧圆点伪元素定义；不改变共享线路卡片、双层筛选、历史、主页及观光样式。公共 ux-refinements.css 仍为三页共享规则所有者，页面独立样式与共享规则职责进一步分离。同步三页 ux 指纹、trains CSS 指纹，为 realtime.css 补实际 blob 指纹。共享 CSS 文本减少 4936 字符，非压缩网络或性能实测；迁移块内容、作用域及内部顺序保持一致。
 - 本轮通过6项源码迁移静态核对；更新现有跨页契约和新增独立所有权/移动端/未知车型样式断言，未执行完整本地 Node 或浏览器回归，CI待回读。未修改公共DOM、SQL、canonical、PNG及手动部署。后续继续评估共享卡片与历史样式及 SiteShell 生命周期。
 
+- 第八批 CI 46705815542 failure：UI build 的 tests/ux-accessibility.test.cjs:75 仍从旧共享 CSS 读取折叠未知车型占位；verify 同时因 tests/train-number-png-catalog.test.cjs:269 生成清单不一致失败。后者源于并行提交 0b9ff0f6（E531-3000 TohokuMain 4120–4147M）及后续 603c2a0f（SeibuTamagawa 101系 0201–0379）仅编辑生成 CSV，未同步生成器所消费的证据输入；不是本批 CSS 导致。保持两笔数据变更，禁止直接调整生成器断言或回退他人工程，待 PNG 工程按来源证据及现有生成器同步。
+- 第九批先修复本工程 UI 门禁：未知车型断言读取 trains.css，增加占位可读性与共享文件不再持有该样式的断言；减少动画断言仍从共享 CSS 读取且明确检查状态图标禁用动画。4项实际源码正则核对通过；完整 Git 检出仍 DNS 失败，未运行完整 Node/浏览器回归。未修改运行时或数据，保留现有测试门禁；待 CI 回读，PNG 生成清单独立阻塞未解除，暂不扩大 CSS/外壳迁移。
+
 ### GLOBAL-TRAIN-DUTY-20261201 — 全局待发车与折返运用（PARTIAL / P1）
 
 - 2026-12-01 生产只读：104574模板/238线路键；12685模板含前后引用（26线路键），8143有前序、8083有后续；1632含 physical_service_key，1433含 revision_id。train_operation_mappings 8300全部 unverified，185具完整到发端点和分钟字段。

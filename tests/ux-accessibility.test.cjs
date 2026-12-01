@@ -69,11 +69,14 @@ test('history actions are reversible and delete is distinct from close', () => {
 
 test('train fold uses text for unverified vehicle rather than a tiny dot', () => {
   const src = read('js/trains-render.js');
-  const css = read('css/ux-refinements.css');
+  const css = read('css/trains.css');
+  const shared = read('css/ux-refinements.css');
   assert.match(src, /function showUnknownVehicle\(\)/);
   assert.match(src, /train-fold-vehicle-placeholder/);
   assert.match(css, /train-fold-vehicle-icon\.unresolved::after\s*\{\s*content:none/);
-  assert.match(css, /prefers-reduced-motion/);
+  assert.match(css, /\.train-fold-vehicle-placeholder\s*\{[^}]*min-height:\s*32px;[^}]*overflow-wrap:\s*anywhere/);
+  assert.doesNotMatch(shared, /\.train-fold-vehicle-(?:icon|placeholder)\b/);
+  assert.match(shared, /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[^}]*\.rs-status-icon[^}]*animation:\s*none/);
 });
 
 test('scoped refinements are included on relevant pages, not home', () => {
