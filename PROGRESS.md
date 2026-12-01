@@ -42,6 +42,9 @@
 
 - 第九批 CI 46706981591：无障碍回归已通过；UI build 继续发现 tests/ux-3d-pixel-style.test.cjs:19/61 两项使用迁移前样式路径。PNG 生成清单一致性依旧失败（另有并行京王井之头1000系28条参考号段仅修改生成 CSV）。第十批修正这两组断言的所有权：运行情报弹窗、状态详情颜色读取 realtime.css，卡片状态图标读取 ux-refinements.css，两处均保留禁止旧配色/伪列车图形；新增 realtime.css 缓存指纹检查。实际源码正则断言 29/29 通过；同时复核相关 UI、无障碍、页面脚本、页面产物及线路概览测试的 CSS 消费者。未修改任何运行时、样式或铁路数据；容器 Node v22 可用但 GitHub DNS 无解析，未运行全库 Node/浏览器回归。继续保留 PNG 数据独立阻塞，不直接编辑生成 CSV 或弱化一致性门禁；CI 待回读。
 
+- 第十一批 OPT-01/08：第十批 CI 46730085620 的 build（含 UI）、gallery 已通过；verify 仍因并行 PNG 生成清单不一致失败，deploy skipped。七页初始 HTML 均无外壳之外的静态 a[href]，现有页眉/导航/main/页尾挂载完整，不为减少层级删除结构。SiteShell 自动导航版本处理限制在自身，URL build 优先、meta 其次，单次生成导航只读取一次版本，不再扫描全页业务链接；显式 applyBuildToken 保留路径、查询和片段且避免重复写入。重复 mount 在页面、版本、挂载及组件身份相同时复用节点并不重发 ready；render 保留显式重建语义，版本变化、页面变化、挂载替换或节点丢失仍可重建。未修改语言选择器、主页样式、铁路数据或 SQL。
+- 本地 Node v22：完整 SiteShell 源码经 git hash-object 与原 blob 核对一致；新 lifecycle 专项测试旧0/4、新4/4，node --check 通过。覆盖七页导航及四个语言入口、版本优先、显式链接工具与重复/失效挂载。焦点及展开使用 DOM mock 的节点身份验证，不等于真实浏览器、BFCache或四语完整验收。同步七页脚本指纹，保留现有加载顺序。完整 Git 检出 DNS 失败，未运行全库 Node 或浏览器回归；PNG 独立阻塞未改，CI 待回读。
+
 ### GLOBAL-TRAIN-DUTY-20261201 — 全局待发车与折返运用（PARTIAL / P1）
 
 - 2026-12-01 生产只读：104574模板/238线路键；12685模板含前后引用（26线路键），8143有前序、8083有后续；1632含 physical_service_key，1433含 revision_id。train_operation_mappings 8300全部 unverified，185具完整到发端点和分钟字段。

@@ -58,6 +58,8 @@
 
 组件拥有自己的内部 DOM。页面代码只提供挂载点、数据和事件；不得查询私有 class 修补共享组件。
 
+`SiteShell.mount()` 在页面、版本及挂载/组件节点未变时复用已有外壳，不重复发送 ready；`SiteShell.render()` 为显式重建入口。自动构建版本仅写入外壳导航，业务链接由各业务所有者管理；显式 `applyBuildToken(root)` 保留原相对路径和查询/片段。
+
 `css/style.css` 拥有全站视觉层级变量和公共挂载点布局：页眉及语言入口、吸顶导航、可伸展的 `#page-main`、自然贴底页尾。语言选择器由 `lang-bar.css` 管理局部层叠，不得覆盖 Modal；运行情报和观光弹窗使用 `--z-modal`，撤销通知使用 `--z-toast`，图库使用 `--z-gallery`。SVG 内部层级不参与全站 z-index。`DataState.clearPageState(container)` 在内容成功渲染或隐藏内容释放后清除占位状态，不改变数据来源语义。
 
 ## 4. 列车页所有权与加载顺序

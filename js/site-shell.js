@@ -15,6 +15,8 @@
     { page: "history", href: "history.html", tab: "history", key: "tab.history", fallback: "検索履歴" }
   ];
 
+  var mountedShells = new WeakMap();
+
   function escapeHtml(value) {
     if (window.escapeHtml) return window.escapeHtml(String(value == null ? "" : value));
     return String(value == null ? "" : value)
@@ -54,11 +56,17 @@
       '</div></div></div>';
   }
 
-  function navHtml(page) {
+  function navigationBuild() {
+    var queryBuild = new URLSearchParams(location.search || "").get("build");
+    if (queryBuild) return queryBuild;
+    var meta = document.querySelector('meta[name="pt-build"]');
+    return meta ? meta.content : null;
+  }
+
+  function navHtml(page, build) {
     return '<nav class="pixel-tabs" data-site-shell="navigation">' + NAV_ITEMS.map(function (item) {
       var active = item.page === page ? " active" : "";
-      var build = document.querySelector('meta[name="pt-build"]');
-      var href = item.href + (build ? '?build=' + encodeURIComponent(build.content) : '');
+      var href = item.href + (build !== null ? '?build=' + encodeURIComponent(build) : '');
       return '<a href="' + href + '" class="tab-btn' + active + '"' +
         (item.page === page ? ' aria-current="page"' : '') +
         ' data-tab="' + escapeHtml(item.tab) + '" data-i18n="' +
@@ -80,30 +88,41 @@
       try {
         var url = new URL(href, location.href);
         url.searchParams.set("build", build);
-        link.setAttribute("href", url.pathname.split("/").pop() + url.search + url.hash);
+        // 保留相对目录、根路径或仅查询字符串，不将业务链接压平为文件名。
+        var path = href.split(/[?#]/, 1)[0];
+        var next = path + url.search + url.hash;
+        if (next !== href) link.setAttribute("href", next);
       } catch (_) {}
     });
+  }
+
+  function getMounts(root) {
+    var mounts = {
+      header: root.querySelector('[data-site-shell-mount="header"]'),
+      navigation: root.querySelector('[data-site-shell-mount="navigation"]'),
+      footer: root.querySelector('[data-site-shell-mount="footer"]')
+    };
+    if (!mounts.header || !mounts.navigation || !mounts.footer) {
+      throw new Error("SiteShell mounts are incomplete");
+    }
+    return mounts;
   }
 
   function render(root, options) {
     if (!root) throw new Error("SiteShell root is required");
     options = options || {};
     var page = normalizePage(options.page || detectPage(root));
+    var build = navigationBuild();
+    var mounts = getMounts(root);
     root.setAttribute("data-site-shell-root", "");
     root.setAttribute("data-page", page);
-
-    var headerMount = root.querySelector('[data-site-shell-mount="header"]');
-    var navMount = root.querySelector('[data-site-shell-mount="navigation"]');
-    var footerMount = root.querySelector('[data-site-shell-mount="footer"]');
-    if (!headerMount || !navMount || !footerMount) {
-      throw new Error("SiteShell mounts are incomplete");
-    }
-
-    headerMount.innerHTML = headerHtml();
-    navMount.innerHTML = navHtml(page);
-    footerMount.innerHTML = footerHtml();
-    applyBuildToken(root);
-
+    mounts.header.innerHTML = headerHtml();
+    mounts.navigation.innerHTML = navHtml(page, build);
+    mounts.footer.innerHTML = footerHtml();
+    // 外壳仅负责自己的导航；不扫描或改写业务内容中的链接。
+    mountedShells.set(root, {page: page, build: build, mounts: mounts,
+      header: mounts.header.firstElementChild, language: mounts.header.lastElementChild,
+      navigation: mounts.navigation.firstElementChild, footer: mounts.footer.firstElementChild});
     root.setAttribute("data-site-shell-ready", "true");
     document.dispatchEvent(new CustomEvent("pt:site-shell-ready", { detail: { page: page } }));
     return { page: page, root: root };
@@ -112,6 +131,20 @@
   function mount(options) {
     options = options || {};
     var root = options.root || document.querySelector("[data-site-shell-root]");
+    var previous = root && mountedShells.get(root);
+    if (previous && root.getAttribute("data-site-shell-ready") === "true" &&
+        previous.page === normalizePage(options.page || detectPage(root)) &&
+        previous.build === navigationBuild()) {
+      var mounts = getMounts(root);
+      if (mounts.header === previous.mounts.header && mounts.navigation === previous.mounts.navigation &&
+          mounts.footer === previous.mounts.footer && previous.header && previous.language &&
+          previous.navigation && previous.footer && mounts.header.firstElementChild === previous.header &&
+          mounts.header.lastElementChild === previous.language &&
+          mounts.navigation.firstElementChild === previous.navigation && mounts.footer.firstElementChild === previous.footer) {
+        return { page: previous.page, root: root };
+      }
+    }
+    // mount 重复调用保持焦点与语言状态；render 仍是显式重建入口。
     return render(root, options);
   }
 
