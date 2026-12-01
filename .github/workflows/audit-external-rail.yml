@@ -241,6 +241,28 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
+      - name: Replay Sky Access source-family candidate plans and verify historical conflict quarantine
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse
+          base='https://pnupwfmgbtxqhpzsrhfn.supabase.co/functions/v1/train-runs'
+          for day,expected,conflicts in [('2026-12-01',50,0),('2026-12-05',45,24)]:
+              q=urllib.parse.urlencode({'line_id':'NaritaSkyAccess','service_date':day})
+              with urllib.request.urlopen(base+'?'+q,timeout=60) as resp: obj=json.load(resp)
+              assert obj.get('ok') is True, day
+              assert obj.get('keisei_source_family_reference_runs')==expected,(day,obj.get('keisei_source_family_reference_runs'))
+              assert obj.get('suppressed_keisei_legacy_local_conflicts')==conflicts,(day,obj.get('suppressed_keisei_legacy_local_conflicts'))
+              runs=obj['runs']
+              candidates=[r for r in runs if r.get('vehicle_mapping_level')=='source_family_candidate']
+              assert len(candidates)==expected,(day,len(candidates))
+              assert all(r.get('timetable_date_verified') is False and r.get('vehicle_plan_confirmed') is False and not r.get('vehicle_type_label') and not r.get('vehicle_artwork_path') and r.get('vehicle_candidate_source_id') in (4660,4661,4663) and r.get('vehicle_candidate_source_url') and ' / ' in r.get('vehicle_type_candidates','') for r in candidates),day
+              assert not any(r.get('timetable_provenance')=='data/timetables/NaritaSkyAccess-manual.js' and r.get('train_type')=='odpt.TrainType:Keisei.Local' and any('NaritaYukawa' in s.get('station_urn','') or 'NaritaAirport' in s.get('station_urn','') for s in r['stops']) for r in runs),day
+              print('Sky Access',day,'runs',len(runs),'candidate references',len(candidates),'quarantined source trips',conflicts,flush=True)
+          PY
+          for day in 2026-12-01 2026-12-05; do
+            node tools/audit-edge-train-runs-runtime.cjs --date="$day" --lines=NaritaSkyAccess --live-only --strict > "/tmp/skyaccess-$day.json" || { cat "/tmp/skyaccess-$day.json"; exit 1; }
+            node -e "const r=require('/tmp/skyaccess-$day.json').byLine.NaritaSkyAccess;console.log('$day',JSON.stringify(r));"
+          done
       - name: Verify TS-08 live source plans and station adapter
         run: |
           set -euo pipefail
