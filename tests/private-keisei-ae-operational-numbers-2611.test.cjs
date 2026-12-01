@@ -59,3 +59,51 @@ test('601 physical gallery PNGs and pending triage have identical path sets',()=
  assert.deepEqual([...triagePaths].sort(),[...missing].sort(),
    'pending source investigations must equal unnumbered gallery PNG set');
 });
+
+
+test('Keisei December ordinary service families select scoped reference art only',()=>{
+ const vm=require('node:vm');
+ const win={},ctx=vm.createContext({window:win,Date,console:{log(){},warn(){},debug(){},error(){}}});
+ for(const path of ['data/core/major-vehicle-fleet-presets.js','data/timetables/vehicle-garage-png-map.js','data/timetables/train-number-png-ranges.js','js/train-vehicle.js'])
+  vm.runInContext(read(path),ctx,{filename:path});
+ const position=(n,type='Local',line='Keisei',rail='Main',extra={})=>({
+  trainNumber:n,positionLineId:line,displayLineId:line,sourceRailway:'odpt.Railway:Keisei.'+rail,
+  trainOperator:'Keisei',trainType:'odpt.TrainType:Keisei.'+type,
+  railDirection:Number(n.replace(/K$/,'').slice(-2))%2?'Outbound':'Inbound',
+  serviceDate:'2026-12-01',calendarType:'weekday',positionSource:'train-timetable',
+  estimated:true,vehicleIdentityStatus:'UNKNOWN',...extra});
+ const marker=p=>win.TrainVehicle.selectMarkerArtwork(p,false);
+ const refs=[
+  ...['1343','1214','1345','1308','1326','1329','1246','1331','1312','1325','1237','1318','1302'].map(n=>[n,'Local','3000形']),
+  ['12A02','RapidLimitedExpress','3700形'],['13A31','Rapid','3000形'],
+  ['13A15','RapidLimitedExpress','3700形'],['13A08','Rapid','3700形'],['13A10','RapidLimitedExpress','3700形'],
+  ...['1259K','1270K','1255K','1274K','1181K'].map(n=>[n,'Rapid','3000形'])
+ ];
+ assert.equal(refs.length,23);
+ for(const [n,t,model] of refs){
+  const art=marker(position(n,t));
+  assert.equal(art.iconSrc,'../images/列车/京成電鉄/京成電鉄_'+model+'.png',n);
+  assert.equal(art.illustrative,true,n);
+  assert.equal(art.actualVehicleConfirmed,false,n);
+  assert.equal(art.referenceOnly,true,n);
+ }
+ assert.equal(marker(position('1259K','Rapid','KeiseiOshiage','Oshiage')).iconSrc,'../images/列车/京成電鉄/京成電鉄_3000形.png');
+ assert.equal(marker(position('1301K','AccessExpress','NaritaSkyAccess','NaritaSkyAccess')).iconSrc,'../images/列车/京成電鉄/京成電鉄_3100形.png');
+ assert.equal(marker(position('13B01','Local','KeiseiChiba','Chiba')).iconSrc,'../images/列车/京成電鉄/京成電鉄_3000形.png');
+ const p=position('1343');
+ for(const patch of [{sourceRailway:'odpt.Railway:Keikyu.Main'},{trainOwner:'Toei'},
+   {railDirection:'Inbound'},{trainNumber:'13AE04'},{trainType:'odpt.TrainType:Keisei.Skyliner'},
+   {vehicleFormationConflict:true},{vehicleIdentityStatus:'EXACT'},{realtimeVehicleType:'京成3500形'},
+   {vehiclePlan:{status:'FLEET_REFERENCE',models:['京成3500形']}},
+   {serviceDate:'2026-04-12'},{displayLineId:'KeiseiMatsudo'}]){
+   assert.equal(marker({...p,...patch}).iconSrc,'',JSON.stringify(patch));
+ }
+ assert.equal(win.TrainVehicle.selectMarkerArtwork(p,true).iconSrc,'');
+ const lookup=win.MajorVehicleFleetPresets.lookup('Keisei','Keisei','odpt.TrainType:Keisei.RapidLimitedExpress',{serviceDate:'2026-12-01'});
+ assert.ok(lookup&&lookup.vehicleCandidates.includes('京成3700形'));
+ assert.equal(win.MajorVehicleFleetPresets.lookup('Keisei','Keisei','odpt.TrainType:Keisei.Skyliner',{serviceDate:'2026-12-01'}),null);
+ const evidence=win.TRAIN_OPERATION_EVIDENCE_PROVIDERS.find(x=>x.id==='loo-ool-asakusa-dated-formations');
+ assert.equal(evidence.resolveEvidence('1259K',{lineId:'Keisei',serviceDate:'2026-04-12'}).vehicleType,'京成3000形');
+ assert.equal(evidence.resolveEvidence('1270K',{lineId:'Keisei',serviceDate:'2026-04-12'}).vehicleType,'京成3400形');
+ assert.equal(evidence.resolveEvidence('1259K',{lineId:'Keisei',serviceDate:'2026-12-01'}),null);
+});

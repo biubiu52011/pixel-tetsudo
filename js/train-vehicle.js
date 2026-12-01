@@ -6164,6 +6164,95 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       illustrationModel:model,sourceUrl:"https://www.enoden.co.jp/fan/museum/vehicle/"};
   }
 
+  // Keisei train numbers identify a service/working family, NOT a carset.
+  // Historical numbering structure: https://w.atwiki.jp/ks_unyo/pages/486.html
+  // Fleet scope: https://4gousya.net/page/line/index.php
+  // Official fleet: https://www.keisei.co.jp/keisei/keisei_museum/pictbook/
+  // After the 2026-11-21 timetable revision these remain reference art only.
+  // Never replay the April dated observation as a December actual vehicle.
+  function lookupKeiseiFleetIllustration(p) {
+    if(!p||p.vehicleIdentityStatus==="EXACT"||p.vehicleResolvedUpstream===true||
+       p.vehicleResolvedFromRealtime===true||p.actualVehicleConfirmed===true||
+       p.vehicleFormationId||p.vehicleFormationConflict||p.vehicleArtworkConflict||
+       p.physicalCarEvidenceConflict||
+       (p.vehicleResolution&&(p.vehicleResolution.identityStatus==="EXACT"||
+         p.vehicleResolution.physicalCarEvidenceConflict===true))||
+       (Array.isArray(p.vehicleFormationCandidates)&&p.vehicleFormationCandidates.length)||
+       p.realtimeVehicleType||p.realtimeDerivedVehicleType||
+       !["realtime-api","supabase-train-run","train-timetable"].includes(p.positionSource)||
+       (p.positionSource==="realtime-api"?p.estimated!==false:p.estimated!==true))return null;
+    var line=String(p.positionLineId||p.lineId||"");
+    if((p.displayLineId||line)!==line)return null;
+    var rails={Keisei:"Main",KeiseiOshiage:"Oshiage",KeiseiKanamachi:"Kanamachi",
+      KeiseiChiba:"Chiba",KeiseiChihara:"Chihara",KeiseiMatsudo:"Matsudo",
+      NaritaSkyAccess:"NaritaSkyAccess"};
+    var operator=line==="Asakusa"?"Toei":"Keisei";
+    var rail=line==="Asakusa"?"odpt.Railway:Toei.Asakusa":
+      rails[line]?"odpt.Railway:Keisei."+rails[line]:"";
+    if(!rail||p.sourceRailway!==rail||
+       [p.trainOperator,p.operator].some(function(op){return op&&normOp(op)!==operator;})||
+       [p.trainOwner,p.assignmentOperator].some(function(op){return op&&normOp(op)!=="Keisei";}))return null;
+    var day=String(p.serviceDate||"");
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||
+       !Number.isFinite(Date.parse(day+"T12:00:00Z"))||
+       new Date(day+"T12:00:00Z").toISOString().slice(0,10)!==day||
+       day<"2026-11-21")return null;
+    var type=String(p.trainType||"");
+    var prefix="odpt.TrainType:"+operator+".";
+    if(type.indexOf(prefix)!==0)return null;
+    type=type.slice(prefix.length);
+    var ordinary=["Local","Rapid","RapidLimitedExpress","LimitedExpress","Express","CommuterLimitedExpress","AccessExpress"];
+    if(ordinary.indexOf(type)<0)return null;
+    var plan=p.vehiclePlan||(p.vehicleResolution&&p.vehicleResolution.vehiclePlan);
+    if(plan&&(plan.confirmed===true||plan.status==="PLANNED_MODEL"))return null;
+    var n=String(p.trainNumber||"").trim().toUpperCase(),family="",tail=-1;
+    var m=n.match(/^\d{1,2}([AB])(\d{2})$/);
+    if(m){family=m[1];tail=Number(m[2]);}
+    else if((m=n.match(/^\d{1,2}(\d{2})(K)$/))){family=m[2];tail=Number(m[1]);}
+    else if((m=n.match(/^\d{1,2}(\d{2})$/))){family="numeric";tail=Number(m[1]);}
+    else return null;
+    var dir=String(p.railDirection||"").split(/[.:]/).pop();
+    if((dir!=="Inbound"&&dir!=="Outbound")||
+       tail%2!==(dir==="Outbound"?1:0))return null;
+    // Pair the even inbound number with the preceding odd outbound working.
+    var working=tail%2===0?tail-1:tail, model="", candidates=[],scope="";
+    if(family==="K"&&["Keisei","KeiseiOshiage","NaritaSkyAccess","Asakusa"].includes(line)){
+      if(working>=1&&working<=11&&line==="NaritaSkyAccess"&&type==="AccessExpress"){
+        model="京成3100形";candidates=[model];scope="skyaccess-K-family";
+      }else if(working>=51&&working<=89&&line!=="NaritaSkyAccess"){
+        model="京成3000形";candidates=["京成3000形","京成3100形","京成3400形","京成3700形"];
+        scope="eight-car-K-family";
+      }
+    }else if(line==="Keisei"&&family==="A"&&type!=="Local"&&type!=="AccessExpress"){
+      if(working>=1&&working<=29){
+        model="京成3700形";candidates=["京成3000形","京成3400形","京成3700形"];scope="eight-car-A-family";
+      }else if(working>=31&&working<=39){
+        model="京成3000形";candidates=["京成3000形","京成3200形（2025年導入）","京成3500形","京成3600形","京成3700形"];scope="six-car-A-family";
+      }
+    }else if(type==="Local"&&
+       ((line==="Keisei"&&family==="numeric")||
+        (["KeiseiChiba","KeiseiChihara"].includes(line)&&family==="B"))){
+      if(working>=1&&working<=49){
+        model="京成3000形";candidates=["京成3000形","京成3200形（2025年導入）","京成3500形","京成3600形","京成3700形"];scope="six-car-local-family";
+      }
+    }
+    if(!model)return null;
+    // Do not claim that every vehicle in the candidate pool is valid on
+    // every service. Respect stronger supplied candidates and gallery scope.
+    if([p.plannedVehicleCandidates,plan&&plan.models].some(function(models){
+      return Array.isArray(models)&&models.length&&models.indexOf(model)<0;
+    }))return null;
+    var png=normalizeGalleryPngPath("../images/列车/京成電鉄/京成電鉄_"+model.slice(2)+".png");
+    var garage=window.VehicleGaragePngMap;
+    if(!png||!garage||typeof garage.matchModelPath!=="function"||
+       !garage.matchModelPath(model,png,line))return null;
+    return {kind:"vehicle",iconSrc:png,planned:true,illustrative:true,
+      representativeOnly:true,referenceOnly:true,actualVehicleConfirmed:false,
+      illustrationRole:"keisei-"+scope+"-reference-not-actual",
+      illustrationModel:model,sourceUrl:"https://4gousya.net/page/line/index.php",
+      candidateModels:candidates};
+  }
+
   function lookupNodaFleetIllustration(p) {
     if (!p || String(p.positionLineId || p.lineId || "") !== "Noda" ||
         String(p.displayLineId || p.positionLineId || p.lineId || "") !== "Noda" ||
@@ -7196,6 +7285,12 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       iconSrc = normalizeGalleryPngPath(vehiclePlan.iconPath);
       plannedMarker = !!iconSrc;
     }
+    // Existing exact, number-range and issued single-model plans win.
+    // The reference picture is a last-mile presentation fallback only.
+    if(!identityConfirmed&&!iconSrc&&artworkFailed!==true){
+      var keiseiRef=lookupKeiseiFleetIllustration(p);
+      if(keiseiRef)return keiseiRef;
+    }
     if (artworkFailed === true || !isGalleryPng(iconSrc)) {
       // Live Tobu branch coordinates do not reveal which two-car model is
       // operating. Preserve the valid position but expose the missing-car
@@ -7675,7 +7770,7 @@ var rows={
  }
 };
 function network(c){return /Asakusa|Keikyu|Keisei|Hokuso|浅草|京急|京成|北総/i.test([c.lineId,c.operator,c.railway,c.destinationStation].join("|"));}
-function code(n){var m=String(n||"").toUpperCase().match(/(?:^|[^0-9])(\d{1,2})([KHN])(?:\([^)]*\))?$/);return m?String(parseInt(m[1],10)).padStart(2,"0")+m[2]:"";}
+function code(n){var m=String(n||"").trim().toUpperCase().match(/^(?:\d{1,2})?(\d{2})([KHN])(?:\([^)]*\))?$/);if(!m)return "";var tail=Number(m[1]);if(tail%2===0)tail--;return tail>=1?String(tail).padStart(2,"0")+m[2]:"";}
 function resolveEvidence(n,c){
  c=c||{};var d=String(c.serviceDate||"").slice(0,10);if(!network(c)||!rows[d])return null;
  var o=code(n),r=rows[d][o];if(!r)return null;

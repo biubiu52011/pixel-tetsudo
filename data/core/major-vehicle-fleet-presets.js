@@ -787,8 +787,12 @@
     // Only Kiryu's documented Ryomo expresses may use limited-express
     // candidate fleets. Not an observed formation or artwork license.
     var kiryuLimited = id==="Kiryu" && op==="Tobu" && suffix==="LimitedExpress";
+    // Keisei rapid/limited commuter expresses are not AE paid liners.
+    var keiseiCommuter = op==="Keisei" &&
+      ["Keisei","KeiseiOshiage","NaritaSkyAccess"].includes(id) &&
+      ["RapidLimitedExpress","LimitedExpress","CommuterLimitedExpress","AccessExpress"].includes(suffix);
     // Conventional services and explicitly scoped Shinkansen named services.
-    if (!ORDINARY.test(suffix) && !kiryuLimited && !txSemiRapid && !/^Shinkansen$/.test(suffix) &&
+    if (!ORDINARY.test(suffix) && !kiryuLimited && !txSemiRapid && !keiseiCommuter && !/^Shinkansen$/.test(suffix) &&
         !/^(?:Hayabusa|Hayate|Yamabiko|Nasuno|Komachi|Tsubasa|Toki|Tanigawa|Kagayaki|Hakutaka|Asama|Nozomi|Hikari|Kodama|Mizuho|Sakura|Tsubame|Kamome)$/.test(suffix)) return null;
     // An observed ODPT trainOwner is not always the operating line's company.
     // No trainOwner -> line fleet only. Known other owner -> explicit through
@@ -802,7 +806,7 @@
           !withinPublishedPeriod(row,day)) continue;
       if (row.shinkansenTypes) {
         if (row.shinkansenTypes.indexOf(suffix) < 0) return null;
-      } else if (!ORDINARY.test(suffix) && !kiryuLimited && !txSemiRapid) return null;
+      } else if (!ORDINARY.test(suffix) && !kiryuLimited && !txSemiRapid && !keiseiCommuter) return null;
       if (row.serviceTypes && row.serviceTypes.indexOf(suffix) < 0) return null;
       if (owner && owner !== (row.vehicleOwner || row.operator)) break;
       var models = row.modelsByService ? row.modelsByService[suffix] : row.models;
