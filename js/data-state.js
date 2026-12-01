@@ -58,15 +58,65 @@
     container.removeAttribute("data-page-state-key");
   }
 
-  function renderPageState(container, state, messageKey) {
-    if (!container) return;
-    var key = messageKey || (state === "loading" ? "status.loading"
+  // Emergency copy only for page states: the error UI must remain readable
+  // even when the main translation script is unavailable or stale.
+  // Order: Japanese, Simplified Chinese, English, Korean.
+  var PAGE_STATE_LANGS = ["ja", "zh", "en", "ko"];
+  var PAGE_STATE_FALLBACK = {
+    "status.loading": ["読み込み中...", "加载中...", "Loading...", "로딩 중..."],
+    "status.display_unavailable": ["情報を表示できませんでした", "暂时无法显示信息", "Unable to display information", "정보를 표시할 수 없습니다"],
+    "status.display_unavailable_hint": ["しばらくしてから、もう一度お試しください。", "请稍后再试。", "Please try again in a moment.", "잠시 후 다시 시도해 주세요."],
+    "status.fetch_unavailable": ["情報を取得できませんでした", "暂时无法获取信息", "Unable to retrieve information", "정보를 불러올 수 없습니다"],
+    "status.fetch_unavailable_hint": ["通信状況を確認して、もう一度お試しください。", "请检查网络连接后重试。", "Please check your connection and try again.", "네트워크 연결을 확인한 후 다시 시도해 주세요."],
+    "status.timeout": ["情報の取得に時間がかかっています", "获取信息所需时间较长", "The request is taking longer than expected", "정보를 불러오는 데 시간이 걸리고 있습니다"],
+    "status.timeout_hint": ["しばらくしてから、もう一度お試しください。", "请稍后重试。", "Please try again in a moment.", "잠시 후 다시 시도해 주세요."],
+    "status.offline": ["インターネットに接続されていないようです", "当前似乎未连接网络", "You appear to be offline", "인터넷에 연결되어 있지 않은 것 같습니다"],
+    "status.offline_hint": ["通信状況を確認して、もう一度お試しください。", "请检查网络连接后重试。", "Check your connection and try again.", "네트워크 연결을 확인한 후 다시 시도해 주세요."],
+    "status.retry": ["再読み込み", "重新加载", "Reload", "다시 불러오기"]
+  };
+
+  function pageStateMessageKey(state) {
+    return state === "loading" ? "status.loading"
       : state === "render_error" ? "status.display_unavailable"
-      : state === "fetch_error" ? "status.load_error"
       : state === "timeout" ? "status.timeout"
       : state === "offline" ? "status.offline"
-      : "status.fetch_unavailable");
-    var message = t(key);
+      : "status.fetch_unavailable";
+  }
+
+  function pageStateText(key, fallbackKey) {
+    // Preserve compatibility with already-rendered legacy state keys.
+    if (key === "status.load_error") key = "status.fetch_unavailable";
+    if (key === "status.load_error_hint") key = "status.fetch_unavailable_hint";
+    var lang = window.currentLang || document.documentElement.lang || "ja";
+    var index = Math.max(0, PAGE_STATE_LANGS.indexOf(lang));
+    var values = PAGE_STATE_FALLBACK[key] || PAGE_STATE_FALLBACK[fallbackKey] || PAGE_STATE_FALLBACK["status.fetch_unavailable"];
+    var fallback = values[index];
+    try {
+      var dict = window.translations && window.translations[lang];
+      var translated = dict && dict[key];
+      if (typeof translated === "string" && translated.trim() && translated !== key) return translated;
+      if (typeof window.t === "function") {
+        translated = window.t(key, fallback);
+        if (typeof translated === "string" && translated.trim() && translated !== key && !/^status\.[\w.]+$/.test(translated)) return translated;
+      }
+    } catch (err) { /* An error state must not depend on a working translator. */ }
+    return fallback;
+  }
+
+  function refreshPageStateTranslations() {
+    document.querySelectorAll("[data-page-state]").forEach(function(container) {
+      var fallbackKey = pageStateMessageKey(container.dataset.pageState);
+      container.querySelectorAll("[data-i18n]").forEach(function(el) {
+        el.textContent = pageStateText(el.getAttribute("data-i18n"), fallbackKey);
+      });
+    });
+  }
+
+  function renderPageState(container, state, messageKey) {
+    if (!container) return;
+    var defaultKey = pageStateMessageKey(state);
+    var key = messageKey || defaultKey;
+    var message = pageStateText(key, defaultKey);
     container.dataset.pageState = state;
     container.dataset.pageStateKey = key;
     if (state === "loading") {
@@ -75,14 +125,14 @@
     }
     var cls = state === "render_error" || state === "fetch_error" || state === "error" ? "rs-error" : "rs-empty";
     var detailKey = state === "render_error" ? "status.display_unavailable_hint"
-      : state === "fetch_error" ? "status.load_error_hint"
+      : state === "fetch_error" ? "status.fetch_unavailable_hint"
       : state === "timeout" ? "status.timeout_hint"
       : state === "offline" ? "status.offline_hint"
       : "status.fetch_unavailable_hint";
     container.innerHTML = '<div class="' + cls + '" role="status" aria-live="polite">'
       + '<div data-i18n="' + escapeHtml(key) + '">' + escapeHtml(message) + '</div>'
-      + '<div class="rs-state-hint" data-i18n="' + detailKey + '">' + escapeHtml(t(detailKey)) + '</div>'
-      + '<button type="button" class="rs-state-retry" data-i18n="status.retry">' + escapeHtml(t("status.retry")) + '</button>'
+      + '<div class="rs-state-hint" data-i18n="' + detailKey + '">' + escapeHtml(pageStateText(detailKey)) + '</div>'
+      + '<button type="button" class="rs-state-retry" data-i18n="status.retry">' + escapeHtml(pageStateText("status.retry")) + '</button>'
       + '</div>';
     var retry = container.querySelector(".rs-state-retry");
     if (retry) retry.addEventListener("click", function() {
@@ -562,6 +612,7 @@
         // 融合数据与语言无关。翻译在 DataState/视图渲染器中进行，
         // 因此切换语言不得触发全网重新融合。
         notify();
+        refreshPageStateTranslations();
       });
     }
   }
