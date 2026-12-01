@@ -222,3 +222,37 @@ test('Access shared corridor operation suffixes, even-to-odd pairing and artwork
   assert.equal(art('1131Nb','Local','Outbound',{destinationStation:'NaritaAirportTerminal1'}).iconSrc,'');
   assert.equal(art('1083Kb','Local','Outbound',{trainOwner:'Toei'}).iconSrc,'');
 });
+
+
+test('Access legacy source-family candidate output keeps SQL provenance and blocks conflicting Local source trips',()=>{
+ const edge=read('supabase/functions/train-runs/index.ts');
+ const a=edge.indexOf('function keiseiLegacyLocalConflict('),b=edge.indexOf('/**\n * Read recurring SQL timetable templates',a);
+ assert.ok(a>=0&&b>a);
+ const {keiseiLegacyLocalConflict,attachKeiseiSourceFamilyReference}=new Function(edge.slice(a,b).replace(/: any\[\]/g,'').replace(/: any\b/g,'')+'\nreturn {keiseiLegacyLocalConflict,attachKeiseiSourceFamilyReference};')();
+ const run={line_id:'NaritaSkyAccess',operator:'Keisei',network_key:'odpt.Railway:Keisei.NaritaSkyAccess',timetable_provenance:'data/timetables/NaritaSkyAccess-manual.js',timetable_validity:'undated_not_current_verified',timetable_date_verified:false,vehicle_mapping_level:'unresolved',vehicle_type_label:null,vehicle_plan_confirmed:false,train_number:'1131Nb',train_type:'odpt.TrainType:Keisei.Local',service_date:'2026-12-01',calendar_type:'weekday',rail_direction:'odpt.RailDirection:Outbound',destination_station:'odpt.Station:Keisei.NaritaSkyAccess.InbaNihonIdai',stops:[{station_urn:'odpt.Station:Keisei.Main.KeiseiTakasago',departure_time:'11:00'},{station_urn:'odpt.Station:Keisei.NaritaSkyAccess.InbaNihonIdai',arrival_time:'11:25'}]};
+ const rule={network_key:'NaritaSkyAccess',operator:'Hokuso',code_pattern:'PLAN:KEISEI-N',effective_from:'2026-10-18',vehicle_candidates:['北総7300形','北総7500形'],source_id:4660,plan_scope:{lineIds:['NaritaSkyAccess'],planOnly:true,overridePlan:true,trainTypes:['Local'],trainNumbers:['1131Nb']},evidence_sources:{source_url:'https://www.keisei.co.jp/keisei/keisei_museum/pictbook/',source_type:'official',evidence_grade:'C'}};
+ const positive={...run};
+ assert.equal(attachKeiseiSourceFamilyReference(positive,[rule]),true);
+ assert.equal(positive.vehicle_type_candidates,'北総7300形 / 北総7500形');
+ assert.equal(positive.vehicle_mapping_level,'source_family_candidate');
+ assert.equal(positive.vehicle_type_label,null);
+ assert.equal(positive.timetable_date_verified,false);
+ assert.equal(positive.vehicle_plan_confirmed,false);
+ const vm=require('node:vm'),api=read('data/api/odpt-unified.js');
+ const begin=api.indexOf('    function _dbStopClock('),end=api.indexOf('    function getTimetableIdentity(',begin);
+ const context=vm.createContext({LINE_TO_OPERATOR:{},LINE_RAILWAY_CODE:{}});
+ vm.runInContext(api.slice(begin,end),context);
+ const adapted=context._trainRunToTimetable({...positive,id:'candidate-reference',trip_id:'candidate-reference',service_id:'odpt.Calendar:Weekday'});
+ assert.equal(adapted._sqlVehicleCandidateLabel,positive.vehicle_type_candidates);
+ assert.equal(adapted._sqlVehicleCandidateSourceId,4660);
+ assert.equal(adapted.vehicleType,null);
+ assert.equal(adapted._timetableDateVerified,false);
+ assert.equal(adapted._sqlVehiclePlanConfirmed,false);
+ assert.equal(attachKeiseiSourceFamilyReference({...run},[rule,rule]),false);
+ for(const change of [{timetable_date_verified:true},{vehicle_type_label:'北総7300形'},{service_date:'2026-10-01'},{line_id:'Keisei'},{rail_direction:'odpt.RailDirection:Inbound'}])
+  assert.equal(attachKeiseiSourceFamilyReference({...run,...change},[rule]),false);
+ const bad={...run,stops:[...run.stops,{station_urn:'odpt.Station:Keisei.Main.NaritaAirportTerminal1'}]};
+ assert.equal(keiseiLegacyLocalConflict(bad),true);
+ assert.equal(attachKeiseiSourceFamilyReference(bad,[rule]),false);
+ assert.match(edge,/result\.filter\(r => !keiseiLegacyLocalConflict\(r\)/);
+});
