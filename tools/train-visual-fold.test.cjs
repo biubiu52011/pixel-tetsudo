@@ -136,36 +136,36 @@ assert.equal(vis.rows[0].obstacle,'station-circle');
 assert.equal(vis.duplicateIds.length,0);
 console.log('train identity priority, folded source destination, visibility audit: PASS');
 
-// Destination collisions must relocate the whole arrow/text group before hiding.
-vm.runInNewContext(functions+'\nthis.protect=_protectStaticStationInfoFromTrainCaptions;',ctx);
-function captionFixture(blockAll=false,folded=false,six=false){
-  const f=fixture(), label=f.labels[0], unit=f.units[0];
-  const fixed=node('text'), circle=node('circle');
-  fixed.getBoundingClientRect=()=>blockAll?{x:0,y:0,width:400,height:400}:{x:95,y:120,width:65,height:16};
-  circle.getBoundingClientRect=()=>({x:99,y:110,width:8,height:8});
-  const staticInfo={querySelectorAll:()=>[fixed]},stationNodes={querySelectorAll:()=>[circle]};
-  f.layer.ownerSVGElement.querySelector=s=>s==='.station-info-layer'?staticInfo:stationNodes;
-  f.layer.ownerSVGElement.getBoundingClientRect=()=>({x:0,y:0,width:400,height:400});
-  f.layer.getScreenCTM=()=>({a:1.2,b:0,c:0,d:1.2});
-  label.setAttribute('data-label-raw-transform','translate(-13,0)');
-  if(six)label.setAttribute('data-six-direction-visible','true');
-  if(folded)unit.setAttribute('data-train-fold-hidden','true');
-  return {f,label,fixed,circle};
+// 静态站名、换乘图标、站点圆环不得让完整列车组件消失或发生位移。
+for(const obstacleTag of ['text','image','circle','rect']){
+  const f=fixture();
+  // Avoid train-to-train collision, while the static obstacle covers the
+  // entire first train (including its image and complete destination label).
+  f.icons[1]._rect={x:250,y:100,width:14,height:18};
+  f.labels[1].getBoundingClientRect=()=>({x:240,y:120,width:40,height:16});
+  const obstacle=node(obstacleTag);
+  obstacle.getBoundingClientRect=()=>({x:0,y:0,width:420,height:800});
+  let staticQueries=0;
+  f.layer.ownerSVGElement.querySelector=()=>{staticQueries++;return {querySelectorAll:()=>[obstacle]};};
+  f.layer.ownerSVGElement.getBoundingClientRect=()=>({x:0,y:0,width:420,height:800});
+  const label=f.labels[0], unit=f.units[0];
+  const raw='translate(-13.2456,0)';
+  label.setAttribute('data-label-raw-transform',raw);
+  // Recover an incremental DOM left over from the previous implementation.
+  label.setAttribute('display','none');
+  label.setAttribute('data-caption-obstacle','station-circle');
+  label.setAttribute('data-caption-relocated','true');
+  label.setAttribute('transform','translate(50,50)');
+  for(let frame=0;frame<3;frame++){
+    ctx.layout(f.layer);
+    assert.equal(label.getAttribute('display'),null,obstacleTag);
+    assert.equal(label.getAttribute('transform'),raw,obstacleTag);
+    assert.equal(label.getAttribute('data-caption-obstacle'),null);
+    assert.equal(label.getAttribute('data-caption-relocated'),null);
+    assert.equal(unit.getAttribute('visibility'),null);
+    assert.equal(unit.getAttribute('data-train-fold-hidden'),null);
+    assert.equal(f.layer.querySelectorAll('[data-train-fold-badge]').length,0);
+  }
+  assert.equal(staticQueries,0,'static layers must not participate in train collision resolution');
 }
-const relocated=captionFixture();
-assert.equal(ctx.protect(relocated.f.layer,[relocated.label]),0);
-assert.equal(relocated.label.getAttribute('data-caption-relocated'),'true');
-assert.equal(relocated.label.getAttribute('display'),null);
-assert.match(relocated.label.getAttribute('transform'),/^translate\([^,]+,[^)]+\) translate\(-13,0\)$/);
-assert.equal(relocated.label.getAttribute('data-label-raw-transform'),'translate(-13,0)');
-const packed=captionFixture(true);
-assert.equal(ctx.protect(packed.f.layer,[packed.label]),1);
-assert.equal(packed.label.getAttribute('display'),'none');
-assert.equal(packed.label.getAttribute('data-caption-obstacle'),'station-info:text');
-const foldedCaption=captionFixture(false,true);
-assert.equal(ctx.protect(foldedCaption.f.layer,[foldedCaption.label]),0);
-assert.equal(foldedCaption.label.getAttribute('data-caption-relocated'),null);
-const sixCaption=captionFixture(false,false,true);
-assert.equal(ctx.protect(sixCaption.f.layer,[sixCaption.label]),0);
-assert.match(sixCaption.label.getAttribute('transform'),/^translate\(0,/);
-console.log('destination caption safe relocation and six-shaped lane preservation: PASS');
+console.log('静态车站碰撞不得隐藏或位移列车组件: PASS');

@@ -531,39 +531,23 @@ test('Keisei-Ueno 4x4 interchange and Machiya have safe uniform station pitch',(
   }
 });
 
-test('moving train captions yield to permanent names and interchange badges',()=>{
-  const start=rendererSource.indexOf('  function _protectStaticStationInfoFromTrainCaptions(');
+test('静态站点碰撞不得隐藏或独立移动列车目的地',()=>{
+  const start=rendererSource.indexOf('  function _resolveTrainLabelCollisions(');
   const end=rendererSource.indexOf('  // The SVG badges are rebuilt',start);
   assert.ok(start>=0&&end>start);
-  const ctx=vm.createContext({});
-  vm.runInContext(rendererSource.slice(start,end),ctx);
-  const protectedText={getBoundingClientRect:()=>({
-    x:100,y:100,width:80,height:24})};
-  const stationLayer={querySelectorAll:()=>[protectedText]};
-  const svg={getAttribute:()=> 'loaded',
-    getBoundingClientRect:()=>({x:0,y:0,width:420,height:800}),
-    querySelector:s=>s==='.station-info-layer'?stationLayer:null};
-  const train={ownerSVGElement:svg};
-  const near={attrs:{},getBoundingClientRect:()=>({
-    x:140,y:110,width:60,height:16}),
-    setAttribute(k,v){this.attrs[k]=v;}};
-  const far={attrs:{},getBoundingClientRect:()=>({
-    x:250,y:200,width:40,height:16}),
-    setAttribute(k,v){this.attrs[k]=v;}};
-  assert.equal(ctx._protectStaticStationInfoFromTrainCaptions(train,[near,far]),1);
-  assert.equal(near.attrs.display,'none');
-  assert.equal(far.attrs.display,undefined);
-  assert.equal(ctx._protectStaticStationInfoFromTrainCaptions(train,[near,far]),1,
-    'reuse static glyph bounds in the unchanged viewport');
-  const resolverStart=rendererSource.indexOf('  function _resolveTrainLabelCollisions(');
-  const resolverEnd=rendererSource.indexOf(
-    '  function _protectStaticStationInfoFromTrainCaptions(',resolverStart);
-  assert.ok(resolverStart>=0&&resolverEnd>resolverStart);
-  const resolverSource=rendererSource.slice(resolverStart,resolverEnd);
-  assert.match(resolverSource,
-    /_syncTrainFoldBadges\([\s\S]*?_protectStaticStationInfoFromTrainCaptions\(trainLayer, labels\)/,
-    'production collision pass must invoke the tested station protection');
-  assert.doesNotMatch(resolverSource,/disable station\/caption collision hiding/);
+  const resolver=rendererSource.slice(start,end);
+  assert.doesNotMatch(rendererSource,/_protectStaticStationInfoFromTrainCaptions\b/);
+  // The collision pass is only allowed to operate on train components.
+  assert.doesNotMatch(resolver,/station-info-layer|station-node-layer|_stationInfoScreenBounds/);
+  assert.doesNotMatch(resolver,/setAttribute\s*\(\s*['"]display['"]\s*,\s*['"]none['"]/);
+  assert.doesNotMatch(resolver,/setAttribute\s*\(\s*['"]data-caption-(?:obstacle|relocated)['"]/);
+  assert.equal((resolver.match(/label\.setAttribute\(['"]transform['"]/g)||[]).length,1);
+  assert.match(resolver,/if \(raw != null\) label\.setAttribute\('transform', raw\)/);
+  // Real train-to-train overlap still groups complete components and exposes
+  // an accessible +N control; no stand-alone disappearing destinations.
+  assert.match(resolver,/_groupNearbyTrainMarkers\(components\)/);
+  assert.match(resolver,/unit\.setAttribute\('visibility', 'hidden'\)/);
+  assert.match(resolver,/_syncTrainFoldBadges\(trainLayer, folded, captionById, markerById, matrix\)/);
 });
 
 test('Keisei Machiya canonical SA and C fit one row and keep other aliases distinct',()=>{
@@ -695,32 +679,6 @@ test('two named destinations reuse ordinary icon slots before starting another c
   assert.equal(captions[0].slots[0].row,0);
   assert.equal(captions[1].slots[0].row,1);
 });
-
-test('train captions also avoid permanent station circles',()=>{
-  const start=rendererSource.indexOf('  function _protectStaticStationInfoFromTrainCaptions(');
-  const end=rendererSource.indexOf('  // The SVG badges are rebuilt',start);
-  assert.ok(start>=0&&end>start);
-  const env=vm.createContext({});
-  vm.runInContext(rendererSource.slice(start,end),env);
-  const info={querySelectorAll:()=>[]};
-  const circle={getBoundingClientRect:()=>({x:100,y:100,width:30,height:30})};
-  const stationNodes={querySelectorAll:()=>[circle]};
-  const svg={
-    getAttribute:()=> 'loaded',
-    getBoundingClientRect:()=>({x:0,y:0,width:440,height:800}),
-    querySelector:s=>s==='.station-info-layer'?info:
-      s==='.station-node-layer'?stationNodes:null
-  };
-  const layer={ownerSVGElement:svg};
-  const near={attrs:{},getBoundingClientRect:()=>({x:109,y:108,width:36,height:14}),
-    setAttribute(k,v){this.attrs[k]=v;}};
-  const far={attrs:{},getBoundingClientRect:()=>({x:200,y:180,width:40,height:14}),
-    setAttribute(k,v){this.attrs[k]=v;}};
-  assert.equal(env._protectStaticStationInfoFromTrainCaptions(layer,[near,far]),1);
-  assert.equal(near.attrs.display,'none');
-  assert.equal(far.attrs.display,undefined);
-});
-
 
 test('wide UenoTokyo text badge affects only its own row, keeping both edges compact',()=>{
   const ls=geometrySource.indexOf('window.StationInfoLayout = (function() {');
