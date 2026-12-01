@@ -431,6 +431,7 @@
     var corridor=main.stations.slice(0,junction).concat(access.stations);
     var index={}, visible=corridor.map(function(key,i){
       index[normalizeStationKey(key)]=i;
+      index[String(key).toLowerCase().replace(/[-_\s]/g,"")]=i;
       var local=workLine.stations.indexOf(key);
       return local>=0?local:null;
     });
@@ -438,7 +439,6 @@
     index.naritaairportterminal2=index.airportterminal2;
     index.naritaairportterminal2and3=index.airportterminal2;
     index.imbanihonidai=index.inbanihonidai;
-    index.chibanewtownchuo=index.chibanewtownchuo;
     return {index:index,visible:visible};
   }
   function isHistoricalSkylinerReference(tt,lineId) {

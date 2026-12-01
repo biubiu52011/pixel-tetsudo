@@ -1490,8 +1490,15 @@ function _isTrainArtworkFailureActive(trainUid, p) {
   function _trainMarkerAccessibleDescription(p, lineId, spec) {
     var title = _trainMarkerTitle(spec
       ? Object.assign({}, p, {_markerSpec:spec}) : p, lineId);
-    if (!spec || spec.illustrative !== true) return title;
     var lang = window.currentLang || "ja";
+    if(p&&p.planSource==="sql-keisei-skyliner-historical-reference"&&p.estimated===true){
+      var referenceNote=/^zh/.test(lang)?"旧时刻表（2025-12-18）参考位置，未核验现行时刻":
+        lang==="en"?"Historical timetable (2025-12-18), current schedule not verified":
+        lang==="ko"?"과거 시간표(2025-12-18) 참고 위치, 현재 시간표 미확인":
+        "旧時刻表（2025-12-18）による参考位置・現行ダイヤ未確認";
+      title=title?title+" · "+referenceNote:referenceNote;
+    }
+    if (!spec || spec.illustrative !== true) return title;
     if (spec.illustrationRole === "enoden-mixed-fleet-reference-not-actual") {
       var enodenModel = String(spec.illustrationModel || "");
       var enodenNote = /^zh/.test(lang) ? "车辆参考图："+enodenModel+"（实际车型及编组未确认）" :
@@ -2334,15 +2341,6 @@ function _isTrainArtworkFailureActive(trainUid, p) {
   function _setTrainMarkerAccessibilityLabel(marker, label) {
     if (!marker) return;
     marker.removeAttribute("title");
-    if(p&&p.planSource==="sql-keisei-skyliner-historical-reference"&&p.estimated===true){
-      var lang=String(window.currentLang||"ja");
-      var referenceNote=lang==="zh"||lang==="zh-CN"?"旧时刻表（2025-12-18）参考位置，未核验现行时刻":
-        lang==="en"?"Historical timetable (2025-12-18), current schedule not verified":
-        lang==="ko"?"과거 시간표(2025-12-18) 참고 위치, 현재 시간표 미확인":
-        "旧時刻表（2025-12-18）による参考位置・現行ダイヤ未確認";
-      label+=" · "+referenceNote;
-      marker.setAttribute("data-timetable-reference","historical-20251218");
-    }else marker.removeAttribute("data-timetable-reference");
     marker.setAttribute("aria-label", label);
     var tip = marker.querySelector("title");
     if (tip && tip.parentNode) tip.parentNode.removeChild(tip);
