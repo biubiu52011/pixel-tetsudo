@@ -5420,7 +5420,12 @@
       ? number.match(/^[AB]([0-9]{3,5})([A-Z])R?$/) : null;
     var metroBare=["Ginza","Marunouchi","MarunouchiBranch"].indexOf(line)>=0
       ? number.match(/^[AB]([0-9]{3,5})$/) : null;
-    if((!regular&&!numbered&&!bare&&!metroNumber&&!metroBare&&!toeiAsakusaNumber)||!line)return null;
+    // Opt-in full prefix format. Do not reinterpret existing Metro/tail rules
+    // or admit prefixed numbers to bare ranges. Prefix is part of identity.
+    var prefixedFull=/^[A-Z]/.test(number)&&rows.some(function(r){
+      return r.numberFormat==="prefixed-full"&&r.lineIds.indexOf(line)>=0;
+    }) ? number.match(/^([A-Z]+)([0-9]{1,6})([A-Z]*)$/) : null;
+    if((!regular&&!numbered&&!bare&&!metroNumber&&!metroBare&&!toeiAsakusaNumber&&!prefixedFull)||!line)return null;
     // Real positions must not inherit reference PNGs from incomplete
     // K/F/S-tail metadata; offline catalogue inspection stays unchanged.
     var isRuntimePosition=!!(context&&
@@ -5542,6 +5547,14 @@
       }else if(format==="metro-bare"&&metroBare){
         numberValue=Number(metroBare[1]);
         suffix="";
+      }else if(format==="prefixed-full"&&prefixedFull){
+        // This format requires an exact prefix and explicit suffix list,
+        // including [""] for numbers that have no suffix.
+        if(row.numberPrefix!==prefixedFull[1]||
+           !Array.isArray(row.suffixes)||
+           row.suffixes.indexOf(prefixedFull[3])<0)continue;
+        numberValue=Number(prefixedFull[2]);
+        suffix=prefixedFull[3];
       }else if(format==="toei-asakusa"&&toeiAsakusaNumber){
         numberValue=Number(toeiAsakusaNumber[1]);
         suffix=toeiAsakusaNumber[2];
