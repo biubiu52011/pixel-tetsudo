@@ -108,6 +108,7 @@
     // mounted: its DOM is owned by OperatorFilterBar, which caches its options
     // signature and keeps horizontal scroll / keyboard focus state.
     listEl.replaceChildren();
+    if (window.DataState && window.DataState.clearPageState) window.DataState.clearPageState(listEl);
   }
   function showLineView(lineId, systemLineIds, expectedIdentity, expectedMemberIdentities) {
     // Map, train-number indexes and vehicle PNG logic are not part of the

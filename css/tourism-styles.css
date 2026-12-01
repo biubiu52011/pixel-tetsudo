@@ -944,7 +944,7 @@
    ============================================ */
 .tgl-lock { overflow: hidden; }
 .tgl-overlay {
-  position: fixed; inset: 0; z-index: 12000;
+  position: fixed; inset: 0; z-index: var(--z-gallery);
   background: rgba(0, 0, 0, 0.94);
   display: none; flex-direction: column;
   color: #fff;

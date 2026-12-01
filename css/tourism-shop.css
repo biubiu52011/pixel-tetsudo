@@ -244,7 +244,7 @@
 
 /* 6. Large recommendation modal. The separate shop controller owns Escape/focus/scroll. */
 .dp-menu-modal {
-  position: fixed; inset: 0; z-index: 10000; display: none;
+  position: fixed; inset: 0; z-index: var(--z-modal); display: none;
   justify-content: center; align-items: flex-end; padding: 12px 12px 0;
   background: rgba(0, 0, 0, .64);
 }

@@ -88,3 +88,20 @@ test('normal realtime reports retain both legacy detail sections', () => {
   assert.match(view, /causeSection\.classList\.toggle\("hidden", status !== "normal"/);
   assert.match(view, /status === "normal" \? "status.normal" : "status.none"/);
 });
+
+
+test('完成渲染后清除占位状态但保留重试回调', () => {
+  const { DataState } = loadCardRenderer();
+  const attrs = new Map([['data-page-state','loading'],['data-page-state-key','status.loading'],['data-state-host','railway-lines']]);
+  const retry = () => {};
+  const el = { removeAttribute: name => attrs.delete(name), _pageStateRetry: retry };
+  DataState.clearPageState(el);
+  assert.equal(attrs.has('data-page-state'), false);
+  assert.equal(attrs.has('data-page-state-key'), false);
+  assert.equal(attrs.get('data-state-host'), 'railway-lines');
+  assert.equal(el._pageStateRetry, retry);
+  assert.doesNotThrow(() => DataState.clearPageState(null));
+  const render = read('js/trains-render.js');
+  assert.equal((render.match(/window\.DataState\.clearPageState\(el\)/g) || []).length, 2);
+  assert.match(render, /window\.DataState\.renderPageState\(el, "render_error"\)/);
+});

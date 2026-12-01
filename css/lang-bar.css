@@ -19,10 +19,11 @@
 }
 
 .lang-switcher-wrapper {
-    position: fixed;
+    /* 语言入口跟随页眉；不悬浮在吸顶导航或弹窗上。 */
+    position: absolute;
     top: 12px;
     right: 12px;
-    z-index: 2500;
+    z-index: 1;
     display: flex;
 }
 
@@ -87,7 +88,7 @@
     border-radius: 4px;
     box-shadow: 0 5px 16px rgba(22,34,47,.16);
     min-width: var(--lang-dropdown-width);
-    z-index: 3000;
+    z-index: 2;
 
     /* Hidden state */
     opacity: 0;

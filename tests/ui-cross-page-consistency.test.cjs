@@ -275,3 +275,29 @@ test('tourism hero uses its parent card corner clipping without white corner wed
   assert.match(core, /class="article-hero /);
   assert.doesNotMatch(css, /\.article-hero\s*\{[^}]*border-radius:\s*12px 12px 0 0/);
 });
+
+
+test('共享外壳挂载点负责吸顶、页尾和全站视觉层级', () => {
+  const css = read('css/style.css');
+  const lang = read('css/lang-bar.css');
+  assert.match(css, /#app\{[^}]*overflow-x: clip/);
+  assert.match(css, /\[data-site-shell-mount="navigation"\]\{[^}]*position:sticky;top:0;z-index:var\(--z-navigation\)/);
+  assert.doesNotMatch(css, /\.pixel-tabs\{[^}]*position:\s*sticky/);
+  assert.match(css, /#page-main\{flex:1 0 auto;min-width:0;/);
+  assert.match(css, /\[data-site-shell-mount="header"\]\{[^}]*position:relative;z-index:var\(--z-language\)/);
+  assert.match(lang, /\.lang-switcher-wrapper\s*\{[^}]*position: absolute/);
+  const layer = name => Number(css.match(new RegExp('--z-' + name + ':\\s*(\\d+)'))[1]);
+  assert.ok(layer('suggestion') < layer('navigation'));
+  assert.ok(layer('navigation') < layer('language'));
+  assert.ok(layer('language') < layer('modal'));
+  assert.ok(layer('modal') < layer('toast') && layer('toast') < layer('gallery'));
+  assert.match(css, /\.rs-modal\{[^}]*z-index: var\(--z-modal\)/);
+  assert.match(read('css/tourism-shop.css'), /\.dp-menu-modal\s*\{[^}]*z-index: var\(--z-modal\)/);
+  assert.match(read('css/tourism-styles.css'), /\.tgl-overlay\s*\{[^}]*z-index: var\(--z-gallery\)/);
+  for (const page of pages) {
+    const html = read('pages/' + page + '.html');
+    for (const asset of ['style.css','lang-bar.css','ux-refinements.css','tourism-styles.css','tourism-shop.css']) {
+      if (html.includes('../css/' + asset + '?v=')) assert.ok(html.includes('../css/' + asset + '?v=' + blobVersion(read('css/' + asset))), page + ' ' + asset);
+    }
+  }
+});

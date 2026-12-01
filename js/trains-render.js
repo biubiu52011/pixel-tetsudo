@@ -985,6 +985,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         updateTrainLayer(existingSvg, positions, stationCoords, lineId, displayLine);
         updateRunningInfo(el, positions);
         updateEstimatedNote(el, lineId, positions);
+        if (window.DataState && window.DataState.clearPageState) window.DataState.clearPageState(el);
         // 与实时页面同步加载占位：列车
         // 位置可用后隐藏（完整重建路径在空数据时会重新插入）。
         if (positions.length > 0) {
@@ -1365,9 +1366,15 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       updateTrainLayer(svg, positions, stationCoords, lineId, displayLine, geometry);
       updateRunningInfo(el, positions);
       updateEstimatedNote(el, lineId, positions);
+      if (window.DataState && window.DataState.clearPageState) window.DataState.clearPageState(el);
       
     } catch(e) {
-      el.innerHTML = '<div class="tp-no-data">Error: ' + escapeHtml(e.message) + '</div>';
+      if (window.DataState && window.DataState.renderPageState) {
+        disposeTrainMap(el);
+        window.DataState.renderPageState(el, "render_error");
+      } else {
+        el.innerHTML = '<div class="tp-no-data">Error: ' + escapeHtml(e.message) + '</div>';
+      }
     } finally {
       _trainRenderSamples.push({ lineId: lineId, kind: renderKind, ms: Math.round((performance.now() - startedAt) * 10) / 10,
         trains: typeof positions !== 'undefined' ? positions.length : 0, at: Date.now() });

@@ -51,6 +51,13 @@
    * realtime/trains 列表容器共用的页面级状态渲染器。
    * 保持不同页面的加载、空态、错误语义和 DOM 结构一致。
    */
+  // 内容渲染完成后清理占位状态；保留重试回调。
+  function clearPageState(container) {
+    if (!container) return;
+    container.removeAttribute("data-page-state");
+    container.removeAttribute("data-page-state-key");
+  }
+
   function renderPageState(container, state, messageKey) {
     if (!container) return;
     var key = messageKey || (state === "loading" ? "status.loading"
@@ -497,11 +504,11 @@
     if (!container) return;
     var model = buildLineListModel(linesObj, options);
     if (model.empty) {
+      clearPageState(container);
       container.innerHTML = '<div class="rs-empty">' + (typeof window.t === "function" ? window.t("status.no_trains") : "No data") + '</div>';
       return;
     }
-    container.removeAttribute("data-page-state");
-    container.removeAttribute("data-page-state-key");
+    clearPageState(container);
     var html = "";
     model.operatorOrder.forEach(function(op) {
       html += '<div class="rs-operator-group" data-operator="' + escapeHtml(op) + '"><div class="rs-operator-title">' + escapeHtml(tOp(op)) + '</div>'
@@ -807,6 +814,7 @@
     getLineRegions: getLineRegions,
     getRegions: function(){return REGION_IDS.slice();},
     renderPageState: renderPageState,
+    clearPageState: clearPageState,
     setPageStateRetry: setPageStateRetry,
     setRailwayPageRetry: setRailwayPageRetry,
     localizeInterval: function(str) { return window.LineCard.localizeInterval(str); },

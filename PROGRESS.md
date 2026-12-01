@@ -4,6 +4,12 @@
 
 # Pixel Tetsudo 工程进度
 
+### SITE-SHELL-LAYERS-20261201 — 公共外壳视觉分层（PARTIAL）
+
+- 复用七页既有 SiteShell 挂载点；统一视觉层级变量，导航吸顶归属导航挂载点，主内容伸展及页尾自然贴底，语言入口跟随页眉并低于弹窗。保留现有像素风、四语、铁路几何及数据逻辑。
+- DataState 统一清理完成渲染的占位状态，列车完整/增量渲染及隐藏列表释放接入该入口；渲染异常沿用共享错误状态。同步实际引用的七页资源缓存键，扩充既有 UI/状态测试。
+- 本轮基于固定 Git blob 进行静态契约校验；完整 Node 测试、浏览器交互/移动端、CI及生产验收尚未执行或回读。无生产 SQL、Edge 或手动 Pages 发布。
+
 ### TS-08 — 都市型第三部门铁路（PARTIAL）
 
 - 仙台空港铁道物理线路名取—仙台空港4站，复用名取、新增3站及四语，名取—仙台属于JR东北本线直通。官方站序及时间参考 https://www.senat.co.jp/timetable/natori/ 、https://www.senat.co.jp/timetable/sendaiair/ ；出资者 https://www.senat.co.jp/company/ 。新增坐标参考 https://www.rosenzu.net/ （仙台空港線）；保留名取原坐标。蓝色暂用展示色，未确认官方符号或PNG不伪造。区间分钟仅静态参考，不是现行时刻表。
