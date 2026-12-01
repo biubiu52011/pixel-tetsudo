@@ -49,6 +49,7 @@ test('all modified assets use the current blob version and no style leaks to hom
     'css/ux-refinements.css': ['realtime','trains','history'],
     'css/tourism-styles.css': ['home','history','tourism-spot','tourism-shop','tourism-event'],
     'css/trains.css': ['trains'],
+    'css/realtime.css': ['realtime'],
     'js/tourism-core.js': ['tourism-spot','tourism-shop','tourism-event'],
     'js/tourism-shop.js': ['tourism-shop']
   };
@@ -188,7 +189,7 @@ test('shared ODPT and disruption evaluator URLs match source blobs across pages'
 });
 
 test('6931788 legacy realtime modal has raised inner status and information cards', () => {
-  const css = read('css/ux-refinements.css');
+  const css = read('css/realtime.css');
   const html = read('pages/realtime.html');
   const framed = css.match(/body\[data-page="realtime"\] \.rs-status-section,[\s\S]*?body\[data-page="realtime"\] \.rs-cause-section \{([^}]+)\}/);
   assert.ok(framed, 'original pixel cards must have their own borders and shadows');
@@ -299,5 +300,23 @@ test('共享外壳挂载点负责吸顶、页尾和全站视觉层级', () => {
     for (const asset of ['style.css','lang-bar.css','ux-refinements.css','tourism-styles.css','tourism-shop.css']) {
       if (html.includes('../css/' + asset + '?v=')) assert.ok(html.includes('../css/' + asset + '?v=' + blobVersion(read('css/' + asset))), page + ' ' + asset);
     }
+  }
+});
+
+test('page detail styles have dedicated owners; shared railway card rules remain scoped', () => {
+  const shared = read('css/ux-refinements.css'), realtime = read('css/realtime.css'), trains = read('css/trains.css');
+  assert.doesNotMatch(shared,/\.rs-modal(?:-content|-header|-body|-title|-close)\b|\.rs-close-glyph\b|\.rs-updated-section\b|\.rs-status-section\b|\.train-fold-vehicle-(?:icon|placeholder)\b/);
+  assert.match(realtime,/body\[data-page="realtime"\] \.rs-modal-content\s*\{[^}]*max-height: min\(84dvh, 720px\)/);
+  assert.match(realtime,/@media \(max-width: 640px\)\s*\{\s*body\[data-page="realtime"\] \.rs-modal-content \{ max-height: 88dvh; \}/);
+  assert.match(realtime,/\.rs-status-section\.rs-status-delayed\s*\{[^}]*background: #FFF9F2/);
+  assert.match(trains,/\.train-fold-vehicle-icon\.unresolved::after \{ content:none; \}/);
+  assert.match(trains,/\.train-fold-vehicle-placeholder\s*\{[^}]*min-height: 32px;[^}]*overflow-wrap: anywhere/);
+  assert.doesNotMatch(trains,/\.train-fold-vehicle-icon\.unresolved::after\s*\{[^}]*content:\s*""/);
+  assert.match(shared,/body\[data-page="realtime"\] \.rs-line-card/);
+  assert.match(shared,/body\[data-page="history"\] \.history-entry/);
+  for (const page of pages) {
+    const html = read('pages/'+page+'.html');
+    if (page !== 'realtime') assert.doesNotMatch(html,/\/css\/realtime\.css/);
+    if (page !== 'trains') assert.doesNotMatch(html,/\/css\/trains\.css/);
   }
 });

@@ -34,6 +34,9 @@
 - 第七批 OPT-02/04：第六批 CI 46698580287 success。现有 trains.css 的 SVG 像素字体规则继续作为家族所有者；station-info-layer/train-layer 统一400字重，删除 renderer 中9处重复字体属性设置，保留外部换乘目的地700及 font-synthesis 特例、ThroughChip 自身及其测量字体、轨道文字和描边/颜色/位置。同步原视觉契约测试（验证默认字重继承、字体家族、粗体特例及无重复属性），更新 trains.html JS/CSS 资源指纹。
 - 本地 Chromium 对八个用户原始 SVG 快照离线回放，按对应普通文字规则删除属性（排除 through-chip），Keisei124、Joban71、Tokaido64、Kanamachi9、Chuo107、Keikyu157、Tobu65、Yamanote96，合计693个属性；4种语言字体变量×420/1024px视口×8线路共64组，所有 text/tspan 的计算字体、字重、字号、合成、填充、描边、对齐及 getBBox 一致。测试为后备字体、局部样式与原始快照，并非现役完整页面/真实四语翻译或正式像素字体验收；GitHub DNS仍失败，未运行完整库 Node 回归。本批 CI 待回读。无 SQL、canonical、PNG、生产手动部署修改。
 
+- 第八批 OPT-02：第七批 CI 46702312010 success。将仅 realtime 使用的弹窗、状态详情及其移动端规则原样迁入既有 realtime.css，将仅 trains 使用的折叠未知车型占位原样迁入 trains.css，删除被 content:none 长期覆盖的旧圆点伪元素定义；不改变共享线路卡片、双层筛选、历史、主页及观光样式。公共 ux-refinements.css 仍为三页共享规则所有者，页面独立样式与共享规则职责进一步分离。同步三页 ux 指纹、trains CSS 指纹，为 realtime.css 补实际 blob 指纹。共享 CSS 文本减少 4936 字符，非压缩网络或性能实测；迁移块内容、作用域及内部顺序保持一致。
+- 本轮通过6项源码迁移静态核对；更新现有跨页契约和新增独立所有权/移动端/未知车型样式断言，未执行完整本地 Node 或浏览器回归，CI待回读。未修改公共DOM、SQL、canonical、PNG及手动部署。后续继续评估共享卡片与历史样式及 SiteShell 生命周期。
+
 ### GLOBAL-TRAIN-DUTY-20261201 — 全局待发车与折返运用（PARTIAL / P1）
 
 - 2026-12-01 生产只读：104574模板/238线路键；12685模板含前后引用（26线路键），8143有前序、8083有后续；1632含 physical_service_key，1433含 revision_id。train_operation_mappings 8300全部 unverified，185具完整到发端点和分钟字段。

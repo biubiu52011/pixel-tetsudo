@@ -83,7 +83,25 @@
 .train-fold-entry:last-child { border-bottom:0; }
 .train-fold-vehicle-icon { display:flex; flex:0 0 56px; width:56px; height:40px; align-items:center; justify-content:center; }
 .train-fold-vehicle-image { display:block; width:100%; height:100%; object-fit:contain; }
-.train-fold-vehicle-icon.unresolved::after { content:""; width:9px; height:9px; border-radius:50%; background:#666; }
+body[data-page="trains"] .train-fold-vehicle-icon.unresolved::after { content:none; }
+body[data-page="trains"] .train-fold-vehicle-placeholder {
+  display: inline-flex;
+  width: 100%;
+  min-height: 32px;
+  justify-content: center;
+  align-items: center;
+  padding: 3px;
+  border: 2px dashed #777;
+  border-radius: 2px;
+  background: var(--bg);
+  box-shadow: 2px 2px 0 rgba(32,33,38,.22), inset 1px 1px 0 #ffffff;
+  color: #555;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
 .train-fold-train-info { flex:1 1 auto; min-width:0; overflow-wrap:anywhere; }
 
 
