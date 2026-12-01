@@ -267,21 +267,27 @@ function keiseiLegacyLocalConflict(run: any) {
       /\.(?:NaritaYukawa|NaritaAirportTerminal[12](?:and3)?)$/.test(String(s.station_urn||"")));
 }
 function attachKeiseiSourceFamilyReference(run: any, rules: any[]) {
-  if(run.line_id!=="NaritaSkyAccess"||run.operator!=="Keisei"||
-     run.network_key!=="odpt.Railway:Keisei.NaritaSkyAccess"||
-     run.timetable_provenance!=="data/timetables/NaritaSkyAccess-manual.js"||
+  const oshiage=run.line_id==="KeiseiOshiage"&&run.network_key==="odpt.Railway:Keisei.Oshiage"&&
+    run.timetable_provenance==="mini-tokyo-3d:keisei-oshiage.json@1c26f4d963766a"&&
+    run.plan_source==="sql-keisei-oshiage-historical-reference"&&run.source_revision_date==="2025-12-18";
+  const access=run.line_id==="NaritaSkyAccess"&&run.network_key==="odpt.Railway:Keisei.NaritaSkyAccess"&&
+    run.timetable_provenance==="data/timetables/NaritaSkyAccess-manual.js";
+  if((!access&&!oshiage)||run.operator!=="Keisei"||
      run.timetable_validity!=="undated_not_current_verified"||run.timetable_date_verified!==false||
      run.vehicle_mapping_level!=="unresolved"||run.vehicle_type_label||run.vehicle_artwork_path||
      run.vehicle_plan_confirmed||run.operation_owner||run.operation_match?.status==="verified"||
      !Array.isArray(run.stops)||run.stops.length<2||keiseiLegacyLocalConflict(run))return false;
-  const number=String(run.train_number||""),m=/^\d{1,2}(\d{2})([KHN])(?:[ab])?$/.exec(number);
+  const number=String(run.train_number||""),m=/^\d{1,2}(\d{2})([KHNT])(?:[ab])?$/.exec(number);
   if(!m|| (Number(m[1])%2?"odpt.RailDirection:Outbound":"odpt.RailDirection:Inbound")!==run.rail_direction)return false;
   const type=String(run.train_type||""),shortType=type.split(".").pop(),family=m[2];
-  if(!["odpt.TrainType:Keisei.Local","odpt.TrainType:Keisei.AccessExpress"].includes(type)||
-    ((family==="K"||family==="N")&&shortType!=="Local"))return false;
-  if(shortType==="Local"&&/\.(?:NaritaYukawa|NaritaAirportTerminal[12](?:and3)?)$/.test(String(run.destination_station||"")))return false;
-  const owner=family==="N"?"Hokuso":family==="H"?"Keikyu":"Keisei";
-  const pattern=family==="K"?"PLAN:KEISEI-K-LOCAL":"PLAN:KEISEI-"+family;
+  if(access&&(!["odpt.TrainType:Keisei.Local","odpt.TrainType:Keisei.AccessExpress"].includes(type)||
+    family==="T"||((family==="K"||family==="N")&&shortType!=="Local")))return false;
+  if(access&&shortType==="Local"&&/\.(?:NaritaYukawa|NaritaAirportTerminal[12](?:and3)?)$/.test(String(run.destination_station||"")))return false;
+  if(oshiage&&(!["Local","Rapid","RapidLimitedExpress","LimitedExpress","CommuterLimitedExpress","AccessExpress"].some(t=>type==="odpt.TrainType:Keisei."+t)||
+    (family==="N"&&shortType==="AccessExpress")))return false;
+  const owner=family==="N"?"Hokuso":family==="H"?"Keikyu":family==="T"?"Toei":"Keisei";
+  const pattern=oshiage?"PLAN:THROUGH-Asakusa-"+(family==="N"?91:family==="H"?88:family==="T"?87:shortType==="AccessExpress"?90:89):
+    family==="K"?"PLAN:KEISEI-K-LOCAL":"PLAN:KEISEI-"+family;
   const day=String(run.service_date||"");
   const hits=rules.filter((r: any)=>{
     const scope=r.plan_scope,source=r.evidence_sources;
@@ -290,12 +296,14 @@ function attachKeiseiSourceFamilyReference(run: any, rules: any[]) {
       (!r.calendar_type||r.calendar_type===run.calendar_type)&&
       scope?.planOnly===true&&scope?.overridePlan===true&&
       Array.isArray(scope.lineIds)&&scope.lineIds.includes(run.line_id)&&
-      Array.isArray(scope.trainTypes)&&scope.trainTypes.includes(shortType)&&
-      Array.isArray(scope.trainNumbers)&&scope.trainNumbers.includes(number)&&
-      Array.isArray(r.vehicle_candidates)&&r.vehicle_candidates.length>1&&
+      (oshiage?(!scope.trainTypes||(Array.isArray(scope.trainTypes)&&scope.trainTypes.includes(shortType)))&&
+        Array.isArray(scope.operationPatterns)&&scope.operationPatterns.includes("*"+family):
+        Array.isArray(scope.trainTypes)&&scope.trainTypes.includes(shortType)&&
+        Array.isArray(scope.trainNumbers)&&scope.trainNumbers.includes(number))&&
+      Array.isArray(r.vehicle_candidates)&&r.vehicle_candidates.length>=(oshiage?1:2)&&
       r.vehicle_candidates.every((v: any)=>typeof v==="string"&&v.trim()&&!v.includes("/"))&&
       new Set(r.vehicle_candidates).size===r.vehicle_candidates.length&&Number(r.source_id)>0&&
-      source?.source_type==="official"&&["A","B","C"].includes(source.evidence_grade)&&
+      (oshiage?source?.source_type==="reference":source?.source_type==="official")&&["A","B","C"].includes(source.evidence_grade)&&
       /^https:\/\//.test(String(source.source_url||""));
   });
   if(hits.length!==1)return false;
@@ -635,6 +643,36 @@ async function readManualTemplateRuns(
         templates=templates.filter((r:any)=>r.train_type_urn!=="odpt.TrainType:Keisei.Skyliner");
         templates.push(...rows);
       }
+    }
+  }
+  // Replace synthetic KSO entries with the complete pinned historical source.
+  // This is NOT a selected/effective revision or current operating-day proof.
+  const oshiageArchivePath="mini-tokyo-3d:keisei-oshiage.json@1c26f4d963766a";
+  const oshiageArchivePlan="sql-keisei-oshiage-historical-reference";
+  const oshiageArchiveUrl="https://github.com/nagix/mini-tokyo-3d/blob/1c26f4d963766a8e6204052dc8e3f411e4106920/data/train-timetables/keisei-oshiage.json";
+  if(lineId==="KeiseiOshiage"&&selectedCalendar&&!selectedRevision){
+    const archives=revisionRows.filter((r:any)=>r.version_key==="archive-mini-tokyo-3d-20251218"&&
+      !r.effective_from&&!r.effective_to&&!r.calendar_urn&&r.evidence_sources?.source_type==="reference"&&
+      r.evidence_sources?.source_url===oshiageArchiveUrl);
+    if(archives.length===1){
+      const rows=await pages((first,last)=>db.from("manual_timetable_templates")
+        .select("id,line_key,calendar_urn,train_number,railway_urn,direction_urn,train_type_urn,destination_urns,vehicle_type_label,physical_service_key,source_trip_id,previous_timetable_ids,next_timetable_ids,source_path,source_revision_date,operating_dates")
+        .eq("line_key",lineId).eq("calendar_urn",selectedCalendar)
+        .eq("revision_id",archives[0].id).eq("source_path",oshiageArchivePath)
+        .order("id").range(first,last));
+      const expected=selectedCalendar==="odpt.Calendar:Weekday"?509:
+        selectedCalendar==="odpt.Calendar:SaturdayHoliday"?422:0;
+      if(!expected||rows.length!==expected||
+        new Set(rows.map((r:any)=>r.source_trip_id)).size!==expected||
+        new Set(rows.map((r:any)=>r.train_number)).size!==expected||
+        rows.some((r:any)=>r.railway_urn!=="odpt.Railway:Keisei.Oshiage"||
+          r.source_revision_date!=="2025-12-18"||r.operating_dates!=null||
+          r.source_trip_id!=="Keisei.Oshiage."+r.train_number+"."+String(selectedCalendar).split(":").pop()||
+          !/^\d{3,4}[KHNT][ab]?$/.test(r.train_number)||
+          !["Local","Rapid","RapidLimitedExpress","LimitedExpress","CommuterLimitedExpress","AccessExpress"].some(type=>r.train_type_urn==="odpt.TrainType:Keisei."+type)||
+          (Number(r.train_number.match(/(\d)[KHNT][ab]?$/)[1])%2?"odpt.RailDirection:Outbound":"odpt.RailDirection:Inbound")!==r.direction_urn))
+        throw new Error("OSHIAGE_ARCHIVE_SOURCE_SCOPE_CONFLICT");
+      templates=rows;
     }
   }
   // Apply all approved source-date gates once, after dated overrides.
@@ -1492,17 +1530,18 @@ function resolveJrEastShinkansenNumber(t: any, serviceDate: string, firstStop: a
       service_id: Array.isArray(t.operating_dates) && selectedCalendar
         ? selectedCalendar : t.calendar_urn,
       trip_id: "canonical-train-timetable:" + mapped.timetable_id,
-      plan_source: t.source_path===skylinerArchivePath &&
+      plan_source: t.source_path===oshiageArchivePath && lineId==="KeiseiOshiage" && !selectedRevision
+        ? oshiageArchivePlan : t.source_path===skylinerArchivePath &&
         t.train_type_urn==="odpt.TrainType:Keisei.Skyliner"
           ? skylinerReferencePlan : "sql-recurring-timetable",
       operator, network_key: t.railway_urn,
       train_number: officialNumber ? officialNumber.number : t.train_number,
       service_name: officialNumber?.serviceName || null,
       source_train_label: officialNumber?.serviceName || null,
-      train_number_verification: t.source_path===skylinerArchivePath &&
+      train_number_verification: (t.source_path===oshiageArchivePath && lineId==="KeiseiOshiage" && !selectedRevision) || t.source_path===skylinerArchivePath &&
         t.train_type_urn==="odpt.TrainType:Keisei.Skyliner"
           ? "historical-source-number-not-current-verified" : officialNumber?.status || "source-record",
-      train_number_source_url: officialNumber?.officialUrl || null,
+      train_number_source_url: t.source_path===oshiageArchivePath && lineId==="KeiseiOshiage" && !selectedRevision ? oshiageArchiveUrl : officialNumber?.officialUrl || null,
       operation_code: mapped.operation_code || "",
       operation_owner: mapped.operation_owner || null,
       operation_owner_source_url: mapped.operation_owner_source_url || null,
@@ -1581,10 +1620,10 @@ function resolveJrEastShinkansenNumber(t: any, serviceDate: string, firstStop: a
   });
   // Reuse the existing SQL candidate authority; never certify the source clocks.
   let keiseiFamilyReferenceRuns=0;
-  if(lineId==="NaritaSkyAccess"&&!selectedRevision&&result.some(r=>r.vehicle_mapping_level==="unresolved")){
+  if(["NaritaSkyAccess","KeiseiOshiage"].includes(lineId)&&!selectedRevision&&result.some(r=>r.vehicle_mapping_level==="unresolved")){
     const {data:rules,error:ruleError}=await db.from("operation_family_rules")
       .select("network_key,operator,code_pattern,effective_from,effective_to,exact_vehicle_type,vehicle_candidates,calendar_type,source_id,plan_scope,evidence_sources(source_url,source_type,evidence_grade)")
-      .eq("network_key",lineId).in("code_pattern",["PLAN:KEISEI-N","PLAN:KEISEI-H","PLAN:KEISEI-K-LOCAL"]);
+      .eq("network_key",lineId).in("code_pattern",lineId==="KeiseiOshiage"?[87,88,89,90,91].map(n=>"PLAN:THROUGH-Asakusa-"+n):["PLAN:KEISEI-N","PLAN:KEISEI-H","PLAN:KEISEI-K-LOCAL"]);
     if(ruleError)throw ruleError;
     for(const run of result)if(attachKeiseiSourceFamilyReference(run,rules||[]))keiseiFamilyReferenceRuns++;
   }
