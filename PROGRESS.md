@@ -40,6 +40,8 @@
 - 第八批 CI 46705815542 failure：UI build 的 tests/ux-accessibility.test.cjs:75 仍从旧共享 CSS 读取折叠未知车型占位；verify 同时因 tests/train-number-png-catalog.test.cjs:269 生成清单不一致失败。后者源于并行提交 0b9ff0f6（E531-3000 TohokuMain 4120–4147M）及后续 603c2a0f（SeibuTamagawa 101系 0201–0379）仅编辑生成 CSV，未同步生成器所消费的证据输入；不是本批 CSS 导致。保持两笔数据变更，禁止直接调整生成器断言或回退他人工程，待 PNG 工程按来源证据及现有生成器同步。
 - 第九批先修复本工程 UI 门禁：未知车型断言读取 trains.css，增加占位可读性与共享文件不再持有该样式的断言；减少动画断言仍从共享 CSS 读取且明确检查状态图标禁用动画。4项实际源码正则核对通过；完整 Git 检出仍 DNS 失败，未运行完整 Node/浏览器回归。未修改运行时或数据，保留现有测试门禁；待 CI 回读，PNG 生成清单独立阻塞未解除，暂不扩大 CSS/外壳迁移。
 
+- 第九批 CI 46706981591：无障碍回归已通过；UI build 继续发现 tests/ux-3d-pixel-style.test.cjs:19/61 两项使用迁移前样式路径。PNG 生成清单一致性依旧失败（另有并行京王井之头1000系28条参考号段仅修改生成 CSV）。第十批修正这两组断言的所有权：运行情报弹窗、状态详情颜色读取 realtime.css，卡片状态图标读取 ux-refinements.css，两处均保留禁止旧配色/伪列车图形；新增 realtime.css 缓存指纹检查。实际源码正则断言 29/29 通过；同时复核相关 UI、无障碍、页面脚本、页面产物及线路概览测试的 CSS 消费者。未修改任何运行时、样式或铁路数据；容器 Node v22 可用但 GitHub DNS 无解析，未运行全库 Node/浏览器回归。继续保留 PNG 数据独立阻塞，不直接编辑生成 CSV 或弱化一致性门禁；CI 待回读。
+
 ### GLOBAL-TRAIN-DUTY-20261201 — 全局待发车与折返运用（PARTIAL / P1）
 
 - 2026-12-01 生产只读：104574模板/238线路键；12685模板含前后引用（26线路键），8143有前序、8083有后续；1632含 physical_service_key，1433含 revision_id。train_operation_mappings 8300全部 unverified，185具完整到发端点和分钟字段。

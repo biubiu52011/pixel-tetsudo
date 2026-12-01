@@ -15,7 +15,7 @@ const blobVersion = text => {
 };
 
 test('realtime status and modal blocks retain a raised 3D pixel structure', () => {
-  const css = read('css/ux-refinements.css');
+  const css = read('css/realtime.css');
   assert.match(css, /\.rs-modal-content \{[\s\S]*?box-shadow: 8px 8px 0 #26262b/);
   assert.match(css, /\.rs-status-section,\s*body\[data-page="realtime"\] \.rs-interval-section,[\s\S]*?border-width: 3px;/);
   assert.match(css, /\.rs-updated-section \{[\s\S]*?border: 3px solid var\(--text\)/);
@@ -43,6 +43,8 @@ test('language selector stays circular with a subtle shadow and accessible touch
 test('CSS links use the current Git blob versions and home avoids scoped refinements', () => {
   const uxVersion = blobVersion(read('css/ux-refinements.css'));
   const langVersion = blobVersion(read('css/lang-bar.css'));
+  const realtimeVersion = blobVersion(read('css/realtime.css'));
+  assert.ok(read('pages/realtime.html').includes('realtime.css?v=' + realtimeVersion), 'realtime detail CSS cache key');
   for (const page of ['realtime','trains','history']) {
     const html = read('pages/' + page + '.html');
     assert.ok(html.includes('ux-refinements.css?v=' + uxVersion), page + ' UX cache key');
@@ -55,7 +57,8 @@ test('CSS links use the current Git blob versions and home avoids scoped refinem
 });
 
 test('bright warning and notice colors retain readable text without train-shaped glyphs', () => {
-  const css = read('css/ux-refinements.css');
+  const css = read('css/realtime.css');
+  const shared = read('css/ux-refinements.css');
   const dataState = read('js/data-state.js');
   const realtime = read('js/realtime-view.js');
   assert.match(css, /--pt-alert-accent: #FFB45E/);
@@ -64,12 +67,13 @@ test('bright warning and notice colors retain readable text without train-shaped
   assert.match(css, /background: #FFF9F2/);
   assert.match(css, /color: #1F2A35/);
   assert.doesNotMatch(css, /#915300|#785900|\.pt-train-status-art/);
+  assert.doesNotMatch(shared, /#915300|#785900|\.pt-train-status-art/);
   assert.doesNotMatch(dataState, /statusPictogramHtml|pt-train-status-art/);
   assert.doesNotMatch(realtime, /statusPictogramHtml|rs-status-symbol-art/);
   assert.match(dataState, /oldStatus\.textContent=newStatus\.textContent/);
-  assert.match(css, /\.rs-status-icon-notice \{ color: #008CC7; \}/);
-  assert.match(css, /\.rs-status-icon-delayed \{ color: #ED890E; \}/);
-  assert.match(css, /\.rs-status-icon-notice \{[\s\S]*?background: transparent;/);
-  assert.match(css, /\.rs-status-icon-notice \{[\s\S]*?border: 0;/);
-  assert.match(css, /\.rs-status-icon-notice \{[\s\S]*?box-shadow: none;/);
+  assert.match(shared, /\.rs-status-icon-notice \{ color: #008CC7; \}/);
+  assert.match(shared, /\.rs-status-icon-delayed \{ color: #ED890E; \}/);
+  assert.match(shared, /\.rs-status-icon-notice \{[\s\S]*?background: transparent;/);
+  assert.match(shared, /\.rs-status-icon-notice \{[\s\S]*?border: 0;/);
+  assert.match(shared, /\.rs-status-icon-notice \{[\s\S]*?box-shadow: none;/);
 });
