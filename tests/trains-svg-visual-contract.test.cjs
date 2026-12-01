@@ -84,9 +84,9 @@ test('ordinary routes use one safe spacing value, even after transfer-heavy stat
     });
     vm.runInContext(geometrySource.slice(start,end)+
       '\nthis.spacing=sp;this.yAt=_yAt;',context);
-    assert.equal(context.spacing,93);
+    assert.equal(context.spacing,101);
     for(let i=1;i<stations.length;i++){
-      assert.equal(context.yAt(i)-context.yAt(i-1),93,id+' interval '+i);
+      assert.equal(context.yAt(i)-context.yAt(i-1),101,id+' interval '+i);
     }
   }
 });
@@ -524,9 +524,9 @@ test('Keisei-Ueno 4x4 interchange and Machiya have safe uniform station pitch',(
       '\nthis.spacing=sp;this.yAt=_yAt;',context);
     const iconBottom=rows ? 14+(rows-1)*18+16 : 9;
     const nextNameTop=context.spacing-9;
-    assert.ok(context.spacing>=64,'全线最小等均站距');
-    assert.ok(nextNameTop-iconBottom>=18,
-      '4x4 badge row '+rows+' must clear next station name by at least 18 units');
+    assert.ok(context.spacing>=80,'全线最小等均站距');
+    assert.ok(nextNameTop-iconBottom>=26,
+      '4x4 badge row '+rows+' must clear next station name by at least 26 units');
     for(let i=1;i<stations.length;i++)
       assert.equal(context.yAt(i)-context.yAt(i-1),context.spacing);
   }
@@ -538,13 +538,16 @@ test('普通线路扩大注记通道且保持基础画布倍率和图标对齐',
   const config=vm.createContext({window:{}});
   vm.runInContext(geometrySource.slice(configStart,configEnd),config);
   const g=config.window.TrainsConfig.GEOM;
-  assert.equal(g.STATION_INFO_CLEARANCE,44);
-  assert.equal(g.STRAIGHT_TRAIN_LANE_GAP,18);
+  assert.equal(g.STATION_INFO_CLEARANCE,74);
+  assert.equal(g.STRAIGHT_TRAIN_LANE_GAP,32);
   assert.equal(Math.min(g.CANVAS_MAX_CONTENT_SCALE,(g.CANVAS_WIDTH-2*g.STRAIGHT_CANVAS_GUTTER_X)/g.MOBILE_CONTENT_W),1.2);
   assert.equal(g.LOOP_TRAIN_LANE_GAP,9);
   // 江之电实测目的地半宽13.2456，检验两侧完整标签间距。
   assert.ok(2*g.STRAIGHT_TRAIN_LANE_GAP-2*13.2456035614>=9);
   assert.ok(g.STATION_INFO_CLEARANCE-g.STRAIGHT_TRAIN_LANE_GAP-13.2456035614>=12);
+  // A synthetic 56-unit complete caption (longer than the Enoden sample).
+  assert.ok(2*g.STRAIGHT_TRAIN_LANE_GAP-56>=8);
+  assert.ok(g.STATION_INFO_CLEARANCE-g.STRAIGHT_TRAIN_LANE_GAP-28>=14);
   assert.match(geometrySource,/stationInfoClearance: !isLoop && !isSixShapedLoop \? GEOM\.STATION_INFO_CLEARANCE : null/);
   const start=rendererSource.indexOf('  function _outwardWalkTransferArrow(');
   const end=rendererSource.indexOf('  function _isRealtimePositionFresh(',start);
@@ -566,7 +569,7 @@ test('普通线路扩大注记通道且保持基础画布倍率和图标对齐',
     });
     const all=flat(root),name=all.find(n=>n.attrs['data-station-label']==='Fujisawa'),icon=all.find(n=>n.tag==='image');
     assert.ok(name&&icon);
-    const edge=side==='right'?199:111;
+    const edge=side==='right'?155+g.STATION_INFO_CLEARANCE:155-g.STATION_INFO_CLEARANCE;
     assert.equal(Number(name.attrs.x),edge);
     assert.equal(side==='right'?Number(icon.attrs.x):Number(icon.attrs.x)+Number(icon.attrs.width),edge);
   }

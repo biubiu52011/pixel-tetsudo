@@ -38,8 +38,8 @@ function place(p, geometry = {isLoop: false}, override = opts) {
   return layout.resolveAll([p], coords, geometry, 'Example', override)[0];
 }
 
-test('ordinary map uses the shared 18-unit direction lanes', () => {
-  assert.equal(GEOM.STRAIGHT_TRAIN_LANE_GAP,18);
+test('ordinary map uses the shared 32-unit direction lanes', () => {
+  assert.equal(GEOM.STRAIGHT_TRAIN_LANE_GAP,32);
   assert.equal(GEOM.LOOP_TRAIN_LANE_GAP,9);
   assert.match(geometrySource,/trainLaneGap: isLoop \|\| isSixShapedLoop \? GEOM\.LOOP_TRAIN_LANE_GAP : GEOM\.STRAIGHT_TRAIN_LANE_GAP/);
   assert.match(source, /laneGap:\s*geometry\.trainLaneGap == null \? \(isLoop \? 9 : 11\) : geometry\.trainLaneGap/);
@@ -56,9 +56,9 @@ test('mobile and desktop station labels stay outside complete train caption lane
 test('up and down run in visually distinct lanes on each side', () => {
   const down = place(position(0, 1, 0.5, 'down'));
   const up = place(position(1, 0, 0.5, 'up'));
-  assert.equal(down.x, 132);
-  assert.equal(up.x, 168);
-  assert.equal(up.x-down.x,36);
+  assert.equal(down.x, 118);
+  assert.equal(up.x, 182);
+  assert.equal(up.x-down.x,64);
   assert.equal(down.y, 70);
   assert.equal(up.y, 70);
   assert.notEqual(down.lane, up.lane, 'source directions are not rewritten');
@@ -66,7 +66,7 @@ test('up and down run in visually distinct lanes on each side', () => {
 
 test('station clearance stays longitudinal within the correct direction lane', () => {
   const train = place(position(0, 1, 0, 'stopped'));
-  assert.equal(train.x, 132);
+  assert.equal(train.x, 118);
   assert.equal(train.y, 58);
 });
 

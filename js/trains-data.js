@@ -1056,9 +1056,9 @@ window.TrainsConfig = {
     MAIN_BASE_W_MOBILE: 410,
     MOBILE_CONTENT_W: 330,
     STRAIGHT_CANVAS_GUTTER_X: 12,
-    STRAIGHT_TRAIN_LANE_GAP: 18,
+    STRAIGHT_TRAIN_LANE_GAP: 32,
     LOOP_TRAIN_LANE_GAP: 9,
-    STATION_INFO_CLEARANCE: 44,
+    STATION_INFO_CLEARANCE: 74,
     MAIN_BASE_W_MIN: 440,
     MAIN_BASE_W_MAX: 820
   },
@@ -1376,14 +1376,14 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       if (thrBotPad) thrBotPad += 10;
     }
     // 站间距标准：站名、换乘区及下一站之间预留共享空隙。
-    // 最低 64 SVG 单位，不依靠隐藏或缩小列车目的地来容纳内容。
+    // 最低 80 SVG 单位，不依靠隐藏或缩小列车目的地来容纳内容。
     // 普通线换乘块从站点中心下方 14 SVG 单位开始；每行按 ICON16+GAP2 计 18 单位。
     // 与绘制层共用精确 4×4 布局，按目的站分组和实际占用行数计算。
     // 最多四行；超过 16 格时预留最后一个 +N 溢出格。
     // 全线按所需的最大换乘/直通徽章高度统一站距，不再逐段加空白。
     // 支线的额外留白需求在下方合并到统一的 sp。
     var ROW_H = window.StationInfoLayout.pitch, TX_TOP = 14,
-      SP_GAP = 18, MIN_SP = 64, NAME_HALF_H = 9, ICON_H = 16;
+      SP_GAP = 26, MIN_SP = 80, NAME_HALF_H = 9, ICON_H = 16;
     var _chipPitch = function(ids) {
       // All stations on one painted line use one pitch. Measure each
       // station's full vertical occupation, not only the 4x4 grid height:
