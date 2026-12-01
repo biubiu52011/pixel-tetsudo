@@ -217,6 +217,28 @@ jobs:
             node tools/audit-edge-train-runs-runtime.cjs --date="$day" --lines=NaritaSkyAccess --live-only --strict > "/tmp/skyaccess-$day.json" || { cat "/tmp/skyaccess-$day.json"; exit 1; }
             node -e "const r=require('/tmp/skyaccess-$day.json').byLine.NaritaSkyAccess;console.log('$day',JSON.stringify(r));"
           done
+      - name: Verify Oshiage native-number archive replaces KSO and replays actual estimator
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse, collections, re
+          base='https://pnupwfmgbtxqhpzsrhfn.supabase.co/functions/v1/train-runs'
+          for day,n,stops,families in [('2026-12-01',509,2374,{'T':132,'K':165,'H':136,'N':76}),('2026-12-05',422,1904,{'T':82,'K':162,'H':116,'N':62})]:
+              q=urllib.parse.urlencode({'line_id':'KeiseiOshiage','service_date':day})
+              with urllib.request.urlopen(base+'?'+q,timeout=60) as r: obj=json.load(r)
+              assert obj['ok'] is True and obj['line_id']=='KeiseiOshiage',day
+              runs=obj['runs']
+              print('Oshiage',day,'runs',len(runs),'family references',obj.get('keisei_source_family_reference_runs'),'stop count',sum(len(x['stops']) for x in runs),flush=True)
+              assert len(runs)==n and len({x['train_number'] for x in runs})==n,day
+              assert sum(len(x['stops']) for x in runs)==stops,day
+              assert all(re.fullmatch(r'[0-9]{3,4}[KHNT][ab]?',x['train_number']) for x in runs),day
+              assert dict(collections.Counter(re.search(r'([KHNT])[ab]?$',x['train_number'])[1] for x in runs))==families,day
+              assert all(x['plan_source']=='sql-keisei-oshiage-historical-reference' and x['source_revision_date']=='2025-12-18' and x['timetable_date_verified'] is False and x['vehicle_plan_confirmed'] is False and x['train_number_verification']=='historical-source-number-not-current-verified' and x['network_key']=='odpt.Railway:Keisei.Oshiage' and x['vehicle_mapping_level']=='source_family_candidate' and x['vehicle_type_candidates'] and not x.get('vehicle_type_label') and not x.get('vehicle_artwork_path') for x in runs),day
+              assert obj.get('keisei_source_family_reference_runs')==n,day
+          PY
+          for day in 2026-12-01 2026-12-05; do
+            node tools/audit-edge-train-runs-runtime.cjs --date="$day" --lines=KeiseiOshiage --live-only --strict > "/tmp/oshiage-$day.json" || { cat "/tmp/oshiage-$day.json"; exit 1; }
+            node -e "const r=require('/tmp/oshiage-$day.json').byLine.KeiseiOshiage;console.log('$day',JSON.stringify(r));if(r.positionReplayRuns!==r.runCount||r.sourceDateVerified!==0||r.adapterRejected!==0||r.wrongLineImages!==0||!r.oshiagePositionFamilies)process.exit(1);"
+          done
       - name: Recover official Keikyu connection timetable source metadata
         if: always()
         continue-on-error: true

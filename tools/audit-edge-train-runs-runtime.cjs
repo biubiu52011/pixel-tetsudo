@@ -104,7 +104,7 @@ const txReports=args.includes('--tx-reports');
 if(txReports&&(!liveOnly||lines.length!==1||lines[0]!=='TsukubaExpress'))
   throw Error('--tx-reports requires --live-only --lines=TsukubaExpress');
 const positionReplay=args.includes('--position-replay')||txReports;
-const accessReplay=liveOnly&&lines.includes('NaritaSkyAccess');
+const accessReplay=liveOnly&&lines.some(line=>['NaritaSkyAccess','KeiseiOshiage'].includes(line));
 let replayClock=0;
 class ReplayDate extends Date {
   constructor(...a){super(...(a.length?a:[replayClock]));}
@@ -148,7 +148,8 @@ function replayAccessRun(line,run,tt,result){
   const dateBase=Date.parse(day+'T00:00:00+09:00'),est=estimatorWindow.TrainPositionEstimator;
   const numbers=String(run.train_number||'');
   const family=/AE/.test(numbers)?'AE':(/[KHNT](?:[ab])?$/.exec(numbers)||['other'])[0].slice(0,1);
-  const stats=result.accessPositionFamilies[family]||={runs:0,visibleRuns:0,pngRuns:0,neutralOnlyRuns:0,offMapRuns:0,visibleSamples:0,pngSamples:0,images:{}};
+  const families=line==='KeiseiOshiage'?result.oshiagePositionFamilies:result.accessPositionFamilies;
+  const stats=families[family]||={runs:0,visibleRuns:0,pngRuns:0,neutralOnlyRuns:0,offMapRuns:0,visibleSamples:0,pngSamples:0,images:{}};
   stats.runs++;
   let visible=0,png=0;
   const minutes=[0.1,0.3,0.5,0.7,0.9].map(x=>first+(last-first)*x);
@@ -169,7 +170,7 @@ function replayAccessRun(line,run,tt,result){
     if(spec.kind==='vehicle'&&spec.iconSrc){
       if(spec.planned!==true||garage.isQuarantinedPng(spec.iconSrc)||
          !fs.existsSync(path.resolve(root,'pages',spec.iconSrc)))throw Error('invalid reference PNG');
-      if(family==='N'&&(z.stationIndex>4||(z.segmentToIndex!=null&&z.segmentToIndex>4)))throw Error('N fleet east of shared segment');
+      if(line==='NaritaSkyAccess'&&family==='N'&&(z.stationIndex>4||(z.segmentToIndex!=null&&z.segmentToIndex>4)))throw Error('N fleet east of shared segment');
       if(route&&!spec.iconSrc.endsWith('/京成電鉄_AE形.png'))throw Error('archived AE projected wrong model');
       ++png;stats.images[spec.iconSrc]=(stats.images[spec.iconSrc]||0)+1;
     }
@@ -288,6 +289,7 @@ function position(run,tt){
     _sqlVerifiedPublishedVehicleSourceUrl:tt._sqlVerifiedPublishedVehicleSourceUrl,
     _sqlPublishedNumberFleetReference:tt._sqlPublishedNumberFleetReference,
     planSource:tt._planSource,
+    sourceRevisionDate:tt._sourceRevisionDate,
     vehicleIdentityStatus:'UNKNOWN',vehicleResolvedUpstream:false,
     vehicleResolvedFromRealtime:false,actualVehicleConfirmed:false,
     vehicleType:tt.vehicleType
@@ -308,6 +310,7 @@ async function fetchLine(line){
     numberVerificationStatuses:{},timetableValidities:{},positionReplayRuns:0,positionReplaySamples:0};
   if(txReports){result.txReported=0;result.txReportedModels={};}
   if(line==='NaritaSkyAccess'&&accessReplay)result.accessPositionFamilies={};
+  if(line==='KeiseiOshiage'&&accessReplay)result.oshiagePositionFamilies={};
   report.byLine[line]=result;
   let body;
   try {
@@ -386,7 +389,7 @@ async function fetchLine(line){
          JSON.stringify(ref)!==JSON.stringify(tt._sqlPublishedNumberFleetReference))
         minorIssue(line,'tx_dated_report_identity_or_adapter',number);
     }
-    if(line==='NaritaSkyAccess'&&accessReplay){
+    if(['NaritaSkyAccess','KeiseiOshiage'].includes(line)&&accessReplay){
       try{replayAccessRun(line,run,tt,result);}catch(e){minorIssue(line,'access_estimator:'+String(e.message||e).slice(0,150),number);}
     }else if(positionReplay&&(!txReports||run.published_number_fleet_reference?.source==='sql-tx-dated-community-model')){
       try{
