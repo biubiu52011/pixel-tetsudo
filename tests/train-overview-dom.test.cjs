@@ -2,6 +2,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const crypto = require('node:crypto');
 const vm = require('node:vm');
 
 function makeView() {
@@ -386,9 +387,14 @@ test('deprecated segment progress bars stay hidden even with stale browser marku
     'shared overview renderer must never emit the progress-like segment bar');
   assert.match(css,/\.rs-line-segment-band\s*\{\s*display:\s*none\s*!important\s*;/,
     'CSS must suppress stale bar markup during a cached browser session');
+  const cssBytes = fs.readFileSync('css/ux-refinements.css');
+  const cssVersion = crypto.createHash('sha1')
+    .update(`blob ${cssBytes.length}\0`).update(cssBytes).digest('hex').slice(0,12);
   for(const page of ['trains','realtime']) {
     const html = fs.readFileSync('pages/'+page+'.html','utf8');
-    assert.match(html,/ux-refinements\.css\?v=6478d285421d/);
+    const version = html.match(/ux-refinements\.css\?v=([a-f0-9]{12})(?=["'])/);
+    assert.ok(version, page+' must reference a versioned ux-refinements stylesheet');
+    assert.equal(version[1],cssVersion,page+' must use the current CSS blob version');
   }
   assert.match(detail,/resolveSegmentPresentation\(lineId, fromStation, toStation\)/,
     'detailed track colors are preserved independently of removed card swatches');
