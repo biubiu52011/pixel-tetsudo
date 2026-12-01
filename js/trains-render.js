@@ -737,10 +737,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     if (layer && typeof layer._closeTrainFoldPopover === 'function') layer._closeTrainFoldPopover(false);
   }
 
-  // Stable station density: the same route must not change vertical scale
-  // when a long (possibly translated) alias is attached to a transfer icon.
-  // Prefer compressing only extreme alias text (without abbreviation) over
-  // zooming the railway, its 4x4 badge grid, and all train markers.
+  // Fit the complete static footprint without distorting any text.
   function _fitStaticRouteContent(svg, staticLayer, trainLayer, geometry) {
     if (!staticLayer || typeof staticLayer.getBBox !== "function") return false;
     var canvasWidth = Number(geometry.svgW);
@@ -748,7 +745,6 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     if (!(canvasWidth > 0) || !(originalScale > 0)) return false;
     var gutter = Math.max(10, Math.min(24, Number(geometry.canvasOffsetY) || 24));
     var gutterX = Number.isFinite(geometry.canvasGutterX) ? geometry.canvasGutterX : gutter;
-    var available = (canvasWidth - 2 * gutterX) / originalScale;
     var measure = function() {
       try {
         var b = staticLayer.getBBox();
@@ -764,46 +760,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       return {min:lo,max:hi,span:hi-lo};
     };
     var outer = bounds(box);
-    var destinations = staticLayer.querySelectorAll
-      ? Array.prototype.slice.call(staticLayer.querySelectorAll(
-        "text.station-transfer-destination")) : [];
-    // Fit just the outermost alias strings; keep icon dimensions and the
-    // route's physical station intervals intact. No name is abbreviated.
-    for (var pass=0; pass<12 && outer.span>available+0.1; pass++) {
-      var excess = outer.span - available;
-      var choices = [];
-      destinations.forEach(function(label) {
-        if (!label || typeof label.getBBox !== "function") return;
-        var bb;
-        try { bb=label.getBBox(); } catch (_e) { return; }
-        if (!(bb && bb.width > 32)) return;
-        var onLeft = bb.x <= outer.min + 3;
-        var onRight = bb.x + bb.width >= outer.max - 3;
-        if (onLeft || onRight) choices.push({label:label,bbox:bb});
-      });
-      if (!choices.length) break;
-      var needed = excess / choices.length;
-      var changedText = false;
-      choices.forEach(function(entry) {
-        var current = entry.bbox.width;
-        var original = Number(entry.label.getAttribute &&
-          entry.label.getAttribute("textLength")) || current;
-        var desired = Math.max(32, current-needed-1);
-        if (desired >= current-0.1 || desired >= original) return;
-        entry.label.setAttribute("textLength", String(desired));
-        entry.label.setAttribute("lengthAdjust", "spacingAndGlyphs");
-        changedText = true;
-      });
-      if (!changedText) break;
-      var refreshed = measure();
-      if (!refreshed) break;
-      if (Math.abs(bounds(refreshed).span-outer.span)<0.1) break;
-      box = refreshed;
-      outer = bounds(box);
-    }
-    // If a dense four-column icon block itself is too wide, a last-resort
-    // uniform scale is necessary for edge safety. Do not let a name alone
-    // force that scale when local text compression can solve the problem.
+    // Keep natural glyph widths. If the complete static footprint exceeds
+    // the viewport, fit both layers with the same uniform scale.
     var scale = Math.min(originalScale, (canvasWidth-2*gutterX)/outer.span);
     var offsetX = (canvasWidth - outer.span*scale)/2 - outer.min*scale;
     var minY = Math.min(0,box.y), maxY = Math.max(Number(geometry.layoutHeight)||0,
@@ -815,7 +773,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       Math.abs(Number(geometry.canvasOffsetY)-offsetY)>0.01 ||
       Number(geometry.svgH)!==height;
     geometry.canvasFitReason = scale < originalScale-0.00001
-      ? "unavoidable-grid-overflow" : "stable-pitch";
+      ? "unavoidable-static-overflow" : "stable-pitch";
     geometry.canvasScale = scale;
     geometry.canvasOffsetX = offsetX;
     geometry.canvasOffsetY = offsetY;
@@ -1339,19 +1297,11 @@ function _isTrainArtworkFailureActive(trainUid, p) {
             var _fontsReady = !document.fonts || document.fonts.status === "loaded";
             var _useW = _fontsReady && _bb.width > 0 ? _bb.width : _estW;
             if (_useW <= _av) continue;
-            // Preserve readable glyph height. When a tight terminal label
-            // still exceeds its lane, compress only the horizontal text extent
-            // rather than clipping text or moving it into the train track.
-            var _nf = Math.min(_f, Math.max(12, _f * _av / _useW));
-            _ct.setAttribute("font-size", String(Math.round(_nf * 10) / 10));
-            Array.prototype.forEach.call(_spans, function(span) {
-              var rowWidth = span.getComputedTextLength ? span.getComputedTextLength() : 0;
-              if (rowWidth > _av + 0.5) {
-                span.setAttribute("textLength", String(Math.floor(_av)));
-                span.setAttribute("lengthAdjust", "spacingAndGlyphs");
-                _ct.setAttribute("data-text-fit", "horizontal");
-              }
-            });
+            // Fit the lane by changing the font size uniformly, never the
+            // horizontal glyph advance. Round down so the full name fits.
+            var _nf = Math.min(_f, _f * _av / _useW);
+            _ct.setAttribute("font-size", String(Math.floor(_nf * 10) / 10));
+            _ct.setAttribute("data-text-fit", "uniform-font-size");
           } catch (_labelFitError) { /* other station labels can still fit */ }
         }
       } catch (e2) { /* clamp is a best-effort readability guard */ }
