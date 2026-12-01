@@ -2718,7 +2718,7 @@ var VEHICLE_LINE_SCOPE_OVERRIDES = {
   "tx-TX-1000": ["TsukubaExpress"],
   "tx-TX-2000": ["TsukubaExpress"],
   "tx-TX-3000": ["TsukubaExpress"],
-  "toei-fleet-0": ["Asakusa", "Keisei"],
+  "toei-fleet-0": ["Asakusa", "Keisei", "NaritaSkyAccess"],
   "toei-fleet-1": ["Mita"],
   "toei-fleet-2": ["Mita"],
   "toei-fleet-3": ["Shinjuku"],
@@ -2733,7 +2733,7 @@ var VEHICLE_LINE_SCOPE_OVERRIDES = {
   "toei-fleet-11": ["Nippori_Toneri"],
   "toei-fleet-12": ["Nippori_Toneri"],
   "toei-fleet-13": ["Nippori_Toneri"],
-  "keisei-3000": ["Keisei", "KeiseiOshiage", "KeiseiKanamachi", "KeiseiChiba", "KeiseiChihara", "Asakusa"],
+  "keisei-3000": ["Keisei", "KeiseiOshiage", "KeiseiKanamachi", "KeiseiChiba", "KeiseiChihara", "Asakusa", "NaritaSkyAccess"],
   "keisei-3100": ["Keisei", "KeiseiOshiage", "KeiseiChiba", "KeiseiChihara", "NaritaSkyAccess", "Asakusa"],
   "keisei-3200": ["Keisei", "KeiseiOshiage", "KeiseiChiba", "KeiseiChihara", "KeiseiMatsudo"],
   "keisei-3500-updated": ["Keisei", "KeiseiOshiage", "KeiseiKanamachi", "KeiseiChiba", "KeiseiChihara"],
@@ -6244,27 +6244,37 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
     var m=n.match(/^\d{1,2}AE(\d{2})$/);
     if(m){family="AE";tail=Number(m[1]);}
     else if((m=n.match(/^\d{1,2}([AB])(\d{2})$/))){family=m[1];tail=Number(m[2]);}
-    else if((m=n.match(/^\d{1,2}(\d{2})([KHN])$/))){family=m[2];tail=Number(m[1]);}
+    else if((m=n.match(/^\d{1,2}(\d{2})([KHNT])(?:[AB])?$/))){family=m[2];tail=Number(m[1]);}
     else if((m=n.match(/^\d{1,2}(\d{2})$/))){family="numeric";tail=Number(m[1]);}
     else return null;
-    var owner=family==="H"?"Keikyu":family==="N"?"Hokuso":"Keisei";
+    var owner=family==="H"?"Keikyu":family==="N"?"Hokuso":family==="T"?"Toei":"Keisei";
     if([p.trainOwner,p.assignmentOperator].some(function(op){return op&&normOp(op)!==owner;}))return null;
     if(liner!==(family==="AE"))return null;
      var dir=String(p.railDirection||"").split(/[.:]/).pop();
     if((dir!=="Inbound"&&dir!=="Outbound")||
        tail%2!==(dir==="Outbound"?1:0))return null;
-    // Pair the even inbound number with the preceding odd outbound working.
-    var working=tail%2===0?tail-1:tail, model="", candidates=[],scope="";
+    // Inbound number = odd operation number minus one (00K -> 01K).
+    // https://nkth.info/blog/trainnumber/
+    var working=tail%2===0?tail+1:tail, model="", candidates=[],scope="";
+    // The compact Access map indexes Takasago through Inba-Nihon-Idai at 0..4.
+    // Require a known shared-segment position; never put N-family artwork east of Inba.
+    var common=line==="NaritaSkyAccess"&&Number.isInteger(p.stationIndex)&&p.stationIndex>=0&&p.stationIndex<=4&&
+      (p.segmentToIndex==null||(Number.isInteger(p.segmentToIndex)&&p.segmentToIndex>=0&&p.segmentToIndex<=4))&&
+      !/Narita.?Yukawa|Narita.?Airport|Airport.?Terminal/i.test(String(p.destinationStation||""));
     if(liner){
       model="京成AE形";candidates=[model];scope="AE-liner-service-family";
     }else if(family==="H"&&["Keisei","KeiseiOshiage","NaritaSkyAccess","Asakusa"].includes(line)&&working>=1&&working<=99){
       // The H working identifies Keikyu, not a particular formation.
       // Official through fleet: https://www.keikyu.co.jp/ride/train/
       model="京急600形";candidates=["京急1000形","京急600形","京急1500形"];scope="eight-car-H-family";
+    }else if(family==="T"&&line==="NaritaSkyAccess"){
+      model="都営5500形";candidates=[model];scope="skyaccess-T-family";
+    }else if(family==="N"&&common&&type==="Local"){
+      model="北総7500形";candidates=["北総7300形","北総7500形","北総7800形","千葉ニュータウン9100形","千葉ニュータウン9200形","千葉ニュータウン9800形"];scope="hokuso-shared-N-family";
     }else if(family==="K"&&["Keisei","KeiseiOshiage","NaritaSkyAccess","Asakusa"].includes(line)){
-      if(working>=1&&working<=11&&line==="NaritaSkyAccess"&&type==="AccessExpress"){
+      if(working>=1&&working<=11&&line==="NaritaSkyAccess"&&(type==="AccessExpress"||(common&&type==="Local"))){
         model="京成3100形";candidates=[model];scope="skyaccess-K-family";
-      }else if(working>=51&&working<=89&&line!=="NaritaSkyAccess"){
+      }else if(working>=51&&working<=89&&(line!=="NaritaSkyAccess"||(common&&type==="Local"))){
         model="京成3000形";candidates=["京成3000形","京成3100形","京成3400形","京成3700形"];
         scope="eight-car-K-family";
       }
@@ -6289,7 +6299,9 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
         !(liner&&models.includes("AE形"));
     }))return null;
     var png=normalizeGalleryPngPath(owner==="Keikyu"?
-      "../images/列车/京浜急行電鉄/京浜急行電鉄_600形.png":
+      "../images/列车/京浜急行電鉄/京浜急行電鉄_600形.png":owner==="Toei"?
+      "../images/列车/都営地下鉄/都営地下鉄_5500形.png":owner==="Hokuso"?
+      "../images/列车/北総鉄道/北総鉄道_7500形.png":
       "../images/列车/京成電鉄/京成電鉄_"+model.slice(2)+".png");
     var garage=window.VehicleGaragePngMap;
     if(!png||!garage||typeof garage.matchModelPath!=="function"||
@@ -6301,7 +6313,7 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       illustrationRole:"keisei-"+scope+"-reference-not-actual",
       illustrationModel:model,sourceUrl:liner?
         "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/skyliner/liner.php":
-        owner==="Keikyu"?"https://www.keikyu.co.jp/ride/train/":"https://4gousya.net/page/line/index.php",
+        owner==="Keikyu"?"https://www.keikyu.co.jp/ride/train/":owner==="Toei"?"https://railf.jp/news/2022/02/28/162500.html":owner==="Hokuso"?"https://www.hokuso-railway.co.jp/trackside/train/":"https://4gousya.net/page/line/index.php",
       candidateModels:candidates};
   }
 
@@ -7782,7 +7794,7 @@ registerEvidenceProvider({id:"denentoshi-dated-formations",grade:"C",resolveEvid
     // ODPT 使用完整服务号，例如 1849T；来源运行
     // 表使用末两位数字（49T）。不要从
     // 前导服务/小时数字推断车型。
-    var m=raw.match(/^(?:A|B)?\d{0,2}(\d{2})([TKNH])(?:\([^)]*\))?$/);
+    var m=raw.match(/^(?:A|B)?\d{0,2}(\d{2})([TKNH])(?:[AB])?(?:\([^)]*\))?$/);
     return m?{number:parseInt(m[1],10),letter:m[2]}:null;
   }
   function resolveEvidence(trainNumber,ctx){

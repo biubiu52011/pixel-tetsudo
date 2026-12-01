@@ -206,3 +206,19 @@ test('Skyliner SQL map ownership survives shared ODPT pool and both directions r
   assert.ok(kept.every(t=>t._sqlLineId!==line));
  }
 });
+
+
+test('Access shared corridor operation suffixes, even-to-odd pairing and artwork boundaries',()=>{
+  const vm=require('node:vm');
+  const win={},ctx=vm.createContext({window:win,Date,console:{log(){},warn(){},debug(){},error(){}}});
+  for(const path of ['data/core/major-vehicle-fleet-presets.js','data/timetables/vehicle-garage-png-map.js','data/timetables/train-number-png-ranges.js','js/train-vehicle.js']) vm.runInContext(read(path),ctx,{filename:path});
+  const p={positionLineId:'NaritaSkyAccess',displayLineId:'NaritaSkyAccess',sourceRailway:'odpt.Railway:Keisei.NaritaSkyAccess',trainOperator:'Keisei',serviceDate:'2026-12-01',calendarType:'weekday',positionSource:'train-timetable',estimated:true,vehicleIdentityStatus:'UNKNOWN',stationIndex:2,segmentToIndex:3,destinationStation:'odpt.Station:Keisei.NaritaSkyAccess.InbaNihonIdai'};
+  const art=(n,type='Local',dir='Outbound',extra={})=>win.TrainVehicle.selectMarkerArtwork({...p,trainNumber:n,trainType:'odpt.TrainType:Keisei.'+type,railDirection:dir,...extra},false);
+  for(const [n,type,dir,file] of [['1200K','AccessExpress','Inbound','京成電鉄_3100形.png'],['2010K','AccessExpress','Inbound','京成電鉄_3100形.png'],['1083Kb','Local','Outbound','京成電鉄_3000形.png'],['1131Nb','Local','Outbound','北総鉄道_7500形.png'],['1407Tb','Local','Outbound','都営地下鉄_5500形.png'],['1002T','AccessExpress','Inbound','都営地下鉄_5500形.png']]){
+    const a=art(n,type,dir); assert.ok(a.iconSrc.endsWith(file),n+': '+a.iconSrc); assert.notEqual(a.actualVehicleConfirmed,true,n);
+  }
+  assert.equal(art('1131Nb','Local','Outbound',{stationIndex:4,segmentToIndex:5}).iconSrc,'');
+  assert.equal(art('1131Nb','AccessExpress').iconSrc,'');
+  assert.equal(art('1131Nb','Local','Outbound',{destinationStation:'NaritaAirportTerminal1'}).iconSrc,'');
+  assert.equal(art('1083Kb','Local','Outbound',{trainOwner:'Toei'}).iconSrc,'');
+});
