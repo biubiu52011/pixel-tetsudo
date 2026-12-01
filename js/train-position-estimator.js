@@ -417,11 +417,59 @@
     }) ? number : fallback;
   }
 
+  // One physical Skyliner route: Main up to Takasago, then Sky Access.
+  // Map the timed brackets onto that route first, then clip by actual
+  // shared edges. Never interpolate a Skyliner through Sakura/Narita Main.
+  function skylinerRouteProjection(lineId, workLine, allLines) {
+    if(!["Keisei","NaritaSkyAccess"].includes(lineId)||!allLines)return null;
+    var main=allLines.Keisei, access=allLines.NaritaSkyAccess;
+    if(!main||!access||!Array.isArray(main.stations)||!Array.isArray(access.stations))return null;
+    var junction=main.stations.indexOf("Keisei-Takasago");
+    if(junction<1||access.stations[0]!=="Keisei-Takasago"||
+       access.stations.slice(-2).join("|")!=="Airport-Terminal-2|Narita-Airport"||
+       main.stations.slice(-2).join("|")!=="Airport-Terminal-2|Narita-Airport")return null;
+    var corridor=main.stations.slice(0,junction).concat(access.stations);
+    var index={}, visible=corridor.map(function(key,i){
+      index[normalizeStationKey(key)]=i;
+      var local=workLine.stations.indexOf(key);
+      return local>=0?local:null;
+    });
+    index.naritaairportterminal1=index.naritaairport;
+    index.naritaairportterminal2=index.airportterminal2;
+    index.naritaairportterminal2and3=index.airportterminal2;
+    index.imbanihonidai=index.inbanihonidai;
+    index.chibanewtownchuo=index.chibanewtownchuo;
+    return {index:index,visible:visible};
+  }
+  function isHistoricalSkylinerReference(tt,lineId) {
+    return !!(tt&&["Keisei","NaritaSkyAccess"].includes(lineId)&&
+      tt._positionSource==="supabase-train-run"&&tt._sqlLineId===lineId&&
+      tt._planSource==="sql-keisei-skyliner-historical-reference"&&
+      tt._timetableProvenance==="mini-tokyo-3d:keisei-naritaskyaccess.json@1c26f4d963766a"&&
+      tt._timetableDateVerified===false&&
+      tt["odpt:railway"]==="odpt.Railway:Keisei.NaritaSkyAccess"&&
+      tt["odpt:trainType"]==="odpt.TrainType:Keisei.Skyliner"&&
+      /^\d{1,2}AE\d{2}$/.test(String(tt["odpt:trainNumber"]||"")));
+  }
+  function clipSkylinerCoordinate(route,from,to,progress) {
+    var coordinate=to===null?from:from+(to-from)*progress;
+    if(!Number.isFinite(coordinate)||coordinate<0||coordinate>route.visible.length-1)return null;
+    var lo=Math.floor(coordinate),hi=Math.ceil(coordinate);
+    var a=route.visible[lo],b=route.visible[hi];
+    if(a==null||b==null||Math.abs(b-a)>1)return null;
+    var local=a+(b-a)*(coordinate-lo),forward=to===null||to>=from;
+    var start=forward?Math.floor(local):Math.ceil(local);
+    return {stationIndex:start,segmentToIndex:to===null?null:(forward?Math.ceil(local):Math.floor(local)),segmentProgress:Math.abs(local-start)};
+  }
+
   function compileTrainRun(tt, lineId, workLine, stationIndexMap, projection) {
     if (!tt) return null;
     var verifiedContinuation = tt._positionSource === 'supabase-train-run' &&
       tt._canonicalGroupEvidence === 'verified_continuation';
-    var layoutKey = getCompiledLayoutKey(lineId, workLine, verifiedContinuation, projection);
+    var historicalSkyliner=isHistoricalSkylinerReference(tt,lineId);
+    var skylinerProjection=historicalSkyliner&&projection&&projection.skyliner;
+    if(historicalSkyliner&&!skylinerProjection)return null;
+    var layoutKey = getCompiledLayoutKey(lineId, workLine, verifiedContinuation||historicalSkyliner, projection);
     var cached = tt._compiledTrainRun;
     if (cached && cached.layoutKey === layoutKey) return cached;
 
@@ -444,6 +492,11 @@
       if (idx === undefined && verifiedContinuation && projection) {
         var stationParts = String(stationUrn).replace(/^odpt\.Station:/, '').split('.');
         if (stationParts.length === 3) idx = projection[stationParts[0] + '.' + stationParts[1] + '.' + normStationKey];
+      }
+      if(historicalSkyliner){
+        if(String(stationUrn).indexOf("odpt.Station:Keisei.NaritaSkyAccess.")!==0)return null;
+        idx=skylinerProjection.index[String(stationKey).toLowerCase().replace(/[-_\s]/g,"")];
+        if(idx===undefined)return null;
       }
       stops.push({
         raw: raw,
@@ -727,6 +780,7 @@
       var workLine = layout.workLine;
       var stationIndexMap = layout.stationIndexMap;
       var projection = sourceRouteProjection(lineId, workLine, stationIndexMap, allLines);
+      projection.skyliner=skylinerRouteProjection(lineId,workLine,allLines);
 
       var positions = [];
       var processedTrainIds = {};
@@ -1807,6 +1861,15 @@
           }
         }
 
+        // Historical Skyliner uses the physical route, not the Main Line's
+        // detour via Sakura. Clip only the shared edges of each display map.
+        if(isHistoricalSkylinerReference(tt,lineId)&&foundInService){
+          var clip=clipSkylinerCoordinate(projection.skyliner,currentStationIndex,segmentToIndex,segmentProgress);
+          if(!clip)continue;
+          currentStationIndex=clip.stationIndex;
+          segmentToIndex=clip.segmentToIndex;
+          segmentProgress=clip.segmentProgress;
+        }
         // Timed brackets can extend outside this map. Interpolate along the
         // published source station order, then clip the visible position.
         // No junction passage times or synthetic stopping times are created.

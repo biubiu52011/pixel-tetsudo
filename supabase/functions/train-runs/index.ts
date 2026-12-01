@@ -554,6 +554,37 @@ async function readManualTemplateRuns(
       throw new Error("RIKUTO_EAST_2611_NOV2_SOURCES_NOT_FOUND");
     templates.push(...rapidSources);
   }
+  // The incomplete unversioned Skyliner import has only airport-end
+  // fragments. Reuse the single complete archived SQL itinerary for both
+  // map views when no verified current revision is available. This is a
+  // historical reference clock, not an official operating-day assertion.
+  const skylinerArchivePath="mini-tokyo-3d:keisei-naritaskyaccess.json@1c26f4d963766a";
+  const skylinerReferencePlan="sql-keisei-skyliner-historical-reference";
+  if (["Keisei","NaritaSkyAccess"].includes(lineId) && selectedCalendar && !selectedRevision) {
+    const {data:archiveRevision,error:archiveErr}=await db.from("timetable_revisions")
+      .select("id").eq("line_id","NaritaSkyAccess")
+      .eq("version_key","archive-mini-tokyo-3d-20251218").maybeSingle();
+    if(archiveErr)throw archiveErr;
+    if(archiveRevision){
+      const rows=await pages((first,last)=>db.from("manual_timetable_templates")
+        .select("id,line_key,calendar_urn,train_number,railway_urn,direction_urn,train_type_urn,destination_urns,vehicle_type_label,physical_service_key,source_trip_id,previous_timetable_ids,next_timetable_ids,source_path,source_revision_date,operating_dates")
+        .eq("line_key","NaritaSkyAccess").eq("calendar_urn",selectedCalendar)
+        .eq("revision_id",archiveRevision.id).eq("source_path",skylinerArchivePath)
+        .eq("train_type_urn","odpt.TrainType:Keisei.Skyliner")
+        .order("id").range(first,last));
+      const expected=selectedCalendar==="odpt.Calendar:Weekday"?86:
+        selectedCalendar==="odpt.Calendar:SaturdayHoliday"?85:0;
+      if(expected && rows.length===expected &&
+         new Set(rows.map((r:any)=>r.source_trip_id)).size===expected &&
+         rows.every((r:any)=>r.railway_urn==="odpt.Railway:Keisei.NaritaSkyAccess" &&
+          /^\d{1,2}AE\d{2}$/.test(r.train_number) &&
+          ["odpt.RailDirection:Inbound","odpt.RailDirection:Outbound"].includes(r.direction_urn) &&
+          r.source_revision_date==="2025-12-18")){
+        templates=templates.filter((r:any)=>r.train_type_urn!=="odpt.TrainType:Keisei.Skyliner");
+        templates.push(...rows);
+      }
+    }
+  }
   // Apply all approved source-date gates once, after dated overrides.
   templates = filterDateScopedTemplates(templates, lineId, serviceDate);
   // Retain both original SQL imports, but serve one verified itinerary.
@@ -1409,12 +1440,16 @@ function resolveJrEastShinkansenNumber(t: any, serviceDate: string, firstStop: a
       service_id: Array.isArray(t.operating_dates) && selectedCalendar
         ? selectedCalendar : t.calendar_urn,
       trip_id: "canonical-train-timetable:" + mapped.timetable_id,
-      plan_source: "sql-recurring-timetable",
+      plan_source: t.source_path===skylinerArchivePath &&
+        t.train_type_urn==="odpt.TrainType:Keisei.Skyliner"
+          ? skylinerReferencePlan : "sql-recurring-timetable",
       operator, network_key: t.railway_urn,
       train_number: officialNumber ? officialNumber.number : t.train_number,
       service_name: officialNumber?.serviceName || null,
       source_train_label: officialNumber?.serviceName || null,
-      train_number_verification: officialNumber?.status || "source-record",
+      train_number_verification: t.source_path===skylinerArchivePath &&
+        t.train_type_urn==="odpt.TrainType:Keisei.Skyliner"
+          ? "historical-source-number-not-current-verified" : officialNumber?.status || "source-record",
       train_number_source_url: officialNumber?.officialUrl || null,
       operation_code: mapped.operation_code || "",
       operation_owner: mapped.operation_owner || null,

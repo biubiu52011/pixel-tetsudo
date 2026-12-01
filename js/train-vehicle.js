@@ -6218,7 +6218,12 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
     var operator=line==="Asakusa"?"Toei":"Keisei";
     var rail=line==="Asakusa"?"odpt.Railway:Toei.Asakusa":
       rails[line]?"odpt.Railway:Keisei."+rails[line]:"";
-    if(!rail||p.sourceRailway!==rail||
+    var historicalSkyliner=p.planSource==="sql-keisei-skyliner-historical-reference"&&
+      p.timetableDateVerified===false&&p.positionSource==="supabase-train-run"&&
+      p.estimated===true&&p.sourceRailway==="odpt.Railway:Keisei.NaritaSkyAccess"&&
+      p.trainType==="odpt.TrainType:Keisei.Skyliner"&&
+      ["Keisei","NaritaSkyAccess"].includes(line);
+    if(!rail||(!historicalSkyliner&&p.sourceRailway!==rail)||
        [p.trainOperator,p.operator].some(function(op){return op&&normOp(op)!==operator;}))return null;
     var day=String(p.serviceDate||"");
     if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||
@@ -6230,7 +6235,7 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
     if(type.indexOf(prefix)!==0)return null;
     type=type.slice(prefix.length);
     var ordinary=["Local","Rapid","RapidLimitedExpress","LimitedExpress","Express","CommuterLimitedExpress","AccessExpress"];
-    var liner=operator==="Keisei"&&((line==="NaritaSkyAccess"&&type==="Skyliner")||
+    var liner=operator==="Keisei"&&(historicalSkyliner||(line==="NaritaSkyAccess"&&type==="Skyliner")||
       (line==="Keisei"&&["Morningliner","Eveningliner"].includes(type)));
     if(!liner&&ordinary.indexOf(type)<0)return null;
     var plan=p.vehiclePlan||(p.vehicleResolution&&p.vehicleResolution.vehiclePlan);

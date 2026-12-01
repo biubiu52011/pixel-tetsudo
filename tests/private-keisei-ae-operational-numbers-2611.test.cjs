@@ -132,3 +132,25 @@ test('H working and AE liner references retain host railway and exclude actual v
  assert.equal(marker(sky).iconSrc,'../images/列车/京成電鉄/京成電鉄_AE形.png');
  assert.equal(marker({...sky,positionLineId:'Keisei',displayLineId:'Keisei',sourceRailway:'odpt.Railway:Keisei.Main'}).iconSrc,'');
 });
+
+test('Skyliner archived source projects only physical shared edges, not the Sakura detour',()=>{
+ const vm=require('node:vm'),source=read('js/train-position-estimator.js');
+ const start=source.indexOf('  function skylinerRouteProjection('),end=source.indexOf('  function compileTrainRun(',start);
+ assert.ok(start>=0&&end>start);
+ const ctx=vm.createContext({normalizeStationKey:k=>String(k).toLowerCase().replace(/[-_\\s]/g,'')});
+ vm.runInContext(source.slice(start,end),ctx);
+ const data=JSON.parse(read('data/core/railway_data.compact.json')).lines;
+ const main=ctx.skylinerRouteProjection('Keisei',data.Keisei,data);
+ const access=ctx.skylinerRouteProjection('NaritaSkyAccess',data.NaritaSkyAccess,data);
+ const i=main.index;
+ assert.equal(ctx.clipSkylinerCoordinate(main,i.nippori,i.shinkamagaya,0.1).stationIndex,2);
+ assert.equal(ctx.clipSkylinerCoordinate(access,i.nippori,i.shinkamagaya,0.1),null);
+ assert.equal(ctx.clipSkylinerCoordinate(main,i.keiseitakasago,i.higashimatsudo,0.5),null);
+ assert.equal(ctx.clipSkylinerCoordinate(access,i.keiseitakasago,i.higashimatsudo,0.5).stationIndex,0);
+ assert.equal(ctx.clipSkylinerCoordinate(main,i.naritaairportterminal2and3,i.naritaairportterminal1,0.5).stationIndex,data.Keisei.stations.length-2);
+ assert.equal(ctx.clipSkylinerCoordinate(main,i.naritaairportterminal1,i.naritaairportterminal2and3,0.5).stationIndex,data.Keisei.stations.length-1);
+ assert.equal(i.keisesakura,undefined);
+ assert.equal(i.keiseisakura,undefined);
+ assert.match(read('supabase/functions/train-runs/index.ts'),/archive-mini-tokyo-3d-20251218/);
+ assert.match(read('supabase/functions/train-runs/index.ts'),/historical-source-number-not-current-verified/);
+});
