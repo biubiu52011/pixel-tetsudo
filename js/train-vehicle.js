@@ -6260,7 +6260,8 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
     // Require a known shared-segment position; never put N-family artwork east of Inba.
     var common=line==="NaritaSkyAccess"&&Number.isInteger(p.stationIndex)&&p.stationIndex>=0&&p.stationIndex<=4&&
       (p.segmentToIndex==null||(Number.isInteger(p.segmentToIndex)&&p.segmentToIndex>=0&&p.segmentToIndex<=4))&&
-      !/Narita.?Yukawa|Narita.?Airport|Airport.?Terminal/i.test(String(p.destinationStation||""));
+      // Bare terminal aliases on this line mean Narita; HanedaAirportTerminal must not match.
+      !/(?:^|[.:])(?:Narita[-_ ]?Yukawa|Narita[-_ ]?Airport(?:[-_ ]?Terminal[-_ ]?[12](?:and3)?)?|Airport[-_ ]?Terminal[-_ ]?[12](?:and3)?)$/i.test(String(p.destinationStation||""));
     if(liner){
       model="京成AE形";candidates=[model];scope="AE-liner-service-family";
     }else if(family==="H"&&["Keisei","KeiseiOshiage","NaritaSkyAccess","Asakusa"].includes(line)&&working>=1&&working<=99){
