@@ -178,9 +178,12 @@
       models:['京成8800形','京成8900形','京成N800形','京成80000形','京成3200形（2025年導入）'],
       serviceTypes:['Local'],
       sourceUrl:'https://www.keisei.co.jp/keisei/keisei_museum/pictbook/'},
+    // 3600 is a model-family candidate (3668 leased to Shibayama), not owner proof.
+    // 3200 entered this branch 2026-08-23; no per-train assignment.
     {id:'keisei-kanamachi', operator:'Keisei', lineIds:['KeiseiKanamachi'],
-      models:['京成3500形','京成3200形（2025年導入）'],
-      sourceUrl:'https://www.keisei.co.jp/keisei/keisei_museum/pictbook/'},
+      models:['京成3500形','京成3600形','京成3200形（2025年導入）'],
+      serviceTypes:['Local'],
+      sourceUrl:'https://train-fan.com/kanamachi-3200-shibayama3600/'},
     {id:'keisei-skyaccess', operator:'Keisei', lineIds:['NaritaSkyAccess'],
       models:['京成3100形'], sourceUrl:'https://www.keisei.co.jp/keisei/keisei_museum/pictbook/'},
 
@@ -879,6 +882,9 @@
         models = models.filter(function(m){return m !== '江ノ電700形（2026年導入）';});
       }
       if (row.id === 'keisei-matsudo' && (!day || day < '2026-09-20')) {
+        models = models.filter(function(m){return m !== '京成3200形（2025年導入）';});
+      }
+      if (row.id === 'keisei-kanamachi' && (!day || day < '2026-08-23')) {
         models = models.filter(function(m){return m !== '京成3200形（2025年導入）';});
       }
       if (!models || !models.length) return null;

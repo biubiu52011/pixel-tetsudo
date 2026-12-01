@@ -201,7 +201,7 @@ for (const [model, allowed] of [['80000',['KeiseiMatsudo','KeiseiChiba']],['8800
   assert.deepEqual(record.lineScopes,allowed);
 }
 
-// Reuse the existing 3200 artwork for Matsudo reference only; no numbered authorization.
+// Reuse the existing 3200 artwork for Matsudo and Kanamachi reference only; no numbered authorization.
 {
   const p='../images/列车/京成電鉄/京成電鉄_3200形.png';
   const row=garage.findModel('京成3200形','KeiseiMatsudo').find(r=>r.path===p);
@@ -209,10 +209,11 @@ for (const [model, allowed] of [['80000',['KeiseiMatsudo','KeiseiChiba']],['8800
   assert.equal(row.canonicalImage,false);
   // Model/path compatibility is distinct from canonical or numbered authorization.
   assert.equal(garage.matchModelPath('京成3200形',p,'KeiseiMatsudo'),true);
-  assert.equal(garage.matchModelPath('京成3200形',p,'KeiseiKanamachi'),false);
+  assert.equal(garage.matchModelPath('京成3200形',p,'KeiseiKanamachi'),true);
   const index=JSON.parse(fs.readFileSync('data/audits/png-to-train-number-index-2611.json','utf8'));
   const rec=index.pngIndex.find(x=>'../'+x.path===p);
   assert.ok(rec.lineScopes.includes('KeiseiMatsudo'));
+  assert.ok(rec.lineScopes.includes('KeiseiKanamachi'));
   assert.equal(rec.status,'no_verified_number_mapping');
   assert.deepEqual(rec.directNumberRules,[]);
 }

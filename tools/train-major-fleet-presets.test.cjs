@@ -41,7 +41,7 @@ entries.forEach(row=>{
     // not claim its 2026 introduction on earlier timetable editions.
     const undatedExpected=(row.id==='seibu-sayama' ||
       row.id==='seibu-chichibu-local')
-      ? expected.filter(model=>model!=='西武7000系') : row.id==='keisei-matsudo'
+      ? expected.filter(model=>model!=='西武7000系') : (row.id==='keisei-matsudo' || row.id==='keisei-kanamachi')
         ? expected.filter(model=>model!=='京成3200形（2025年導入）') : row.id==='enoden-local'
           ? expected.filter(model=>model!=='江ノ電700形（2026年導入）') : expected;
     assert.deepEqual(Array.from(evidence.vehicleCandidates),Array.from(undatedExpected));
@@ -531,3 +531,12 @@ const satJr=presets.lookup('SendaiAirport','SendaiAirportTransit','odpt.TrainTyp
 assert.deepEqual(Array.from(satJr.vehicleCandidates),['E721系500番台']);
 assert.equal(satJr.planOverride,false);
 assert.ok(!satJr.iconPath && !satJr.vehicleType);
+
+// Kanamachi: date-bounded reference fleet only, never physical train identity.
+for (const [day,has3200] of [['2026-08-22',false],['2026-08-23',true]]) {
+  const v=presets.lookup('KeiseiKanamachi','Keisei','odpt.TrainType:Keisei.Local',{serviceDate:day});
+  assert.ok(v.vehicleCandidates.includes('京成3600形'));
+  assert.equal(v.vehicleCandidates.includes('京成3200形（2025年導入）'),has3200);
+  assert.equal(v._fleetReferenceOnly,true);
+  assert.ok(!v.iconPath && !v.vehicleType);
+}
