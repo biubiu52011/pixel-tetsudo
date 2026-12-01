@@ -1054,7 +1054,8 @@ window.TrainsConfig = {
     BRANCH_COL_W: 96,
     BRANCH_STUB: 20,
     MAIN_BASE_W_MOBILE: 410,
-    MOBILE_CONTENT_W: 297,
+    MOBILE_CONTENT_W: 310,
+    STATION_INFO_CLEARANCE: 32,
     MAIN_BASE_W_MIN: 440,
     MAIN_BASE_W_MAX: 820
   },
@@ -1371,15 +1372,15 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       if (thrTopPad) thrTopPad += 10;
       if (thrBotPad) thrBotPad += 10;
     }
-    // 站间距标准 = 实际换乘图标底部 + 6px 空隙（共同规则 5.4.1.5），
-    // 但全线保留 45px 最低站间距，避免无换乘/单排换乘线路变得过密。
+    // 站间距标准：站名、换乘区及下一站之间预留共享空隙。
+    // 最低 64 SVG 单位，不依靠隐藏或缩小列车目的地来容纳内容。
     // 普通线换乘块从站点中心下方 14 SVG 单位开始；每行按 ICON16+GAP2 计 18 单位。
     // 与绘制层共用精确 4×4 布局，按目的站分组和实际占用行数计算。
     // 最多四行；超过 16 格时预留最后一个 +N 溢出格。
     // 全线按所需的最大换乘/直通徽章高度统一站距，不再逐段加空白。
     // 支线的额外留白需求在下方合并到统一的 sp。
     var ROW_H = window.StationInfoLayout.pitch, TX_TOP = 14,
-      SP_GAP = 10, MIN_SP = 45, NAME_HALF_H = 9, ICON_H = 16;
+      SP_GAP = 18, MIN_SP = 64, NAME_HALF_H = 9, ICON_H = 16;
     var _chipPitch = function(ids) {
       // All stations on one painted line use one pitch. Measure each
       // station's full vertical occupation, not only the 4x4 grid height:
@@ -1482,7 +1483,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
           : stations[_mw];
         _mainMaxW = Math.max(_mainMaxW, _measureRouteText(_mn || '',16));
       }
-      _branchStubL = _mainMaxW + 22; // 主干站名朝左偏移 12（side=dual）+ gap 10
+      _branchStubL = _mainMaxW + GEOM.STATION_INFO_CLEARANCE + 10; // 与主干站名边缘共用留白
       // 成田有一条较长的并行我孫子支线：在两列之间
       // 预留列车/字幕车道，不要挤压两侧站名带。
       if (_hasVCol && branchLines.length > 1) _branchStubL += 40;
@@ -1492,7 +1493,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     // 双线并行；改为 ≥ sp 后支线与主干间距 = 一个站间距，与横排/竖列"算站间距"规则统一。
     var _branchStubR = Math.max(GEOM.BRANCH_STUB, sp);
     // 左侧列距动态化——列 1 竖线不穿列 0 名带（列 0 名带右缘=bx0-10，列 1 竖线=bx0-列距，需 gap ≥ 4）
-    var _branchColW = _leftCols > 0 ? Math.max(GEOM.BRANCH_COL_W, _branchMaxNameW("left") + 14) : GEOM.BRANCH_COL_W;
+    var _branchColW = _leftCols > 0 ? Math.max(GEOM.BRANCH_COL_W, _branchMaxNameW("left") + GEOM.STATION_INFO_CLEARANCE + 4) : GEOM.BRANCH_COL_W;
     // 水平支线间距由标签宽度和换乘内容推导。
     // 长站名增加留白，但不成倍放大基础间距。
     var branchLayouts = {};
@@ -1534,7 +1535,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     _branchStubR = Math.max(GEOM.BRANCH_STUB, sp);
     if (_leftCols > 0) _branchStubL = Math.max(_branchStubL, sp);
     var _branchHSp = 0; // Deprecated scalar: geometry consumers use each branch's pitch.
-    var _leftNeed = _leftCols > 0 ? (_branchStubL + (_leftCols - 1) * _branchColW + 10 + _branchMaxNameW("left") + 2) : 0;
+    var _leftNeed = _leftCols > 0 ? (_branchStubL + (_leftCols - 1) * _branchColW + GEOM.STATION_INFO_CLEARANCE + _branchMaxNameW("left") + 2) : 0;
     var _rightNeed = 0;
     if (_rightCols > 0) {
       if (branchLines.length >= 2) {
@@ -1545,10 +1546,10 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
           var _rJ = _rSt.length ? _branchJunctionStation(_rSt, stations) : null;
           var _rN = _rJ ? (_rSt.length - 1) : _rSt.length;
           var rightLayout = branchLayouts[branchLines[_rn].id];
-          _rightNeed = Math.max(_rightNeed, rightLayout ? _rN * rightLayout.pitch + rightLayout.endWidth / 2 + 28 : _branchStubR + _branchMaxNameW('right') + 28);
+          _rightNeed = Math.max(_rightNeed, rightLayout ? _rN * rightLayout.pitch + rightLayout.endWidth / 2 + 28 : _branchStubR + _branchMaxNameW('right') + GEOM.STATION_INFO_CLEARANCE + 2);
         }
       } else {
-        _rightNeed = _branchStubR + 10 + _branchMaxNameW("right") + 2; // 单支线（现状）
+        _rightNeed = _branchStubR + GEOM.STATION_INFO_CLEARANCE + _branchMaxNameW("right") + 2; // 单支线（现状）
       }
     }
     // 支线名称标签位于接续站上方 26px（符合行业
@@ -1801,7 +1802,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     } else {
       // 标准直线：扩展画布，使左侧（站名）和右侧（图标）都能使用。
       var isMobileView = _isMobileView();
-      // 桌面画布基准统一为内容基准（297，同移动端/山手线环线）——
+      // 桌面和移动端共享 310 单位普通线内容基准，固定 viewBox 不变。
       // 此前桌面固定 820：svg width=100% 拉到桌面容器（~1000px+）时放大 3-4x+（字 50-68px 巨大）。
       // 统一内容基准后渲染倍率由 CSS max-width 封顶（，桌面 ≤520px），
       // 手机（1.51x）与桌面（~1.75x）字号接近，两种尺寸均可读。
@@ -2110,6 +2111,8 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       canvasOffsetY: contentOffsetY,
       canvasTransform: canvasTransform,
       isLoop: isLoop,
+      // 普通竖线两侧使用同一静态注记通道；环线沿用既有窄环形状。
+      stationInfoClearance: !isLoop && !isSixShapedLoop ? GEOM.STATION_INFO_CLEARANCE : null,
       throughChipMaxWidth: throughChipMaxWidth,
       isSixShapedLoop: isSixShapedLoop,
       trackLayout: line.trackLayout || null,

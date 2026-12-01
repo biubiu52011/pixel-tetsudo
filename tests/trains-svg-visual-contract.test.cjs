@@ -510,7 +510,7 @@ test('Keisei-Ueno 4x4 interchange and Machiya have safe uniform station pitch',(
   assert.ok(start>=0&&end>start);
   const stations=['Keisei-Ueno','Nippori','Shin-Mikawashima','Machiya',
     'Senju-Ohashi','Keisei-Sekiya'];
-  for(const rows of [1,2,3,4]){
+  for(const rows of [0,1,2,3,4]){
     const map={'Keisei-Ueno':Array.from({length:rows*4},
       (_,i)=>({lineId:'T'+i}))};
     const context=vm.createContext({
@@ -522,12 +522,51 @@ test('Keisei-Ueno 4x4 interchange and Machiya have safe uniform station pitch',(
     });
     vm.runInContext(geometrySource.slice(start,end)+
       '\nthis.spacing=sp;this.yAt=_yAt;',context);
-    const iconBottom=14+(rows-1)*18+16;
+    const iconBottom=rows ? 14+(rows-1)*18+16 : 9;
     const nextNameTop=context.spacing-9;
-    assert.ok(nextNameTop-iconBottom>=9.9,
-      '4x4 badge row '+rows+' must clear next station name by at least 10 units');
+    assert.ok(context.spacing>=64,'全线最小等均站距');
+    assert.ok(nextNameTop-iconBottom>=18,
+      '4x4 badge row '+rows+' must clear next station name by at least 18 units');
     for(let i=1;i<stations.length;i++)
       assert.equal(context.yAt(i)-context.yAt(i-1),context.spacing);
+  }
+});
+
+test('普通线路扩大注记通道且保持基础画布倍率和图标对齐',()=>{
+  const configStart=geometrySource.indexOf('window.TrainsConfig = {');
+  const configEnd=geometrySource.indexOf('window.GEOM =',configStart);
+  const config=vm.createContext({window:{}});
+  vm.runInContext(geometrySource.slice(configStart,configEnd),config);
+  const g=config.window.TrainsConfig.GEOM;
+  assert.equal(g.STATION_INFO_CLEARANCE,32);
+  assert.equal(Math.min(g.CANVAS_MAX_CONTENT_SCALE,(g.CANVAS_WIDTH-2*g.CANVAS_GUTTER)/g.MOBILE_CONTENT_W),1.2);
+  // User-provided Enoden DOM: 11-unit train lane and caption half-width
+  // 13.2456; the same station edge must stay outside both.
+  assert.ok(g.STATION_INFO_CLEARANCE-11-13.2456035614>=7);
+  assert.match(geometrySource,/stationInfoClearance: !isLoop && !isSixShapedLoop \? GEOM\.STATION_INFO_CLEARANCE : null/);
+  const start=rendererSource.indexOf('  function _outwardWalkTransferArrow(');
+  const end=rendererSource.indexOf('  function _isRealtimePositionFresh(',start);
+  const ls=geometrySource.indexOf('window.StationInfoLayout = (function() {');
+  const le=geometrySource.indexOf('})();',ls);
+  function node(tag){return {tag,attrs:{},children:[],textContent:'',
+    setAttribute(k,v){this.attrs[k]=String(v);},
+    appendChild(child){this.children.push(child);return child;}};}
+  const flat=n=>[n,...n.children.flatMap(flat)];
+  const w={currentLang:'ja',ThroughChip:{badgeText:p=>p.name,measureWidth:(s,f)=>String(s).length*f,normalize:()=>[],layoutGroup:()=>[],layoutRow:()=>[]}};
+  const ctx=vm.createContext({window:w,document:{createElementNS:(_n,tag)=>node(tag)},_losGroupKey:()=>''});
+  vm.runInContext(geometrySource.slice(ls,le+5)+'\n'+rendererSource.slice(start,end),ctx);
+  for(const isMobileView of [true,false])for(const side of ['left','dual','right']){
+    const root=node('g');
+    ctx._renderStationNode({info:root,nodes:node('g')},'svg',{
+      stationId:'Fujisawa',x:155,y:120,side,si:0,color:'#378',
+      geometry:{stationInfoClearance:g.STATION_INFO_CLEARANCE},svgW:310,svgH:600,isMobileView,
+      transferMap:{Fujisawa:[{lineId:'A',name:'A',image:'A.png',type:'in'}]},rS:()=> '藤沢'
+    });
+    const all=flat(root),name=all.find(n=>n.attrs['data-station-label']==='Fujisawa'),icon=all.find(n=>n.tag==='image');
+    assert.ok(name&&icon);
+    const edge=side==='right'?187:123;
+    assert.equal(Number(name.attrs.x),edge);
+    assert.equal(side==='right'?Number(icon.attrs.x):Number(icon.attrs.x)+Number(icon.attrs.width),edge);
   }
 });
 

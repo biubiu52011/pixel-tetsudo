@@ -94,7 +94,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
   function _junctionInfoPlacement(geometry, point, stationName, mobile) {
     var exits = _junctionExitDirections(geometry, point.stationId, point);
     if (!exits.length) return null;
-    var offset = mobile ? 20 : 12, x = point.x, y = point.y;
+    var offset = geometry.stationInfoClearance || (mobile ? 20 : 12), x = point.x, y = point.y;
     var textSize = Array.from(String(stationName || "")).reduce(function(w, ch) {
       return w + (/[^\u0000-\u007f]/.test(ch) ? 16 : 10);
     }, 0);
@@ -237,27 +237,25 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     }
     else if (side === "left" && geometry.isSixShapedLoop && !geometry.isDualLoop6) { tx = o.x + 10; ty = o.y; anchor = "start"; }
     else if (side === "left") {
-      // Ordinary mobile maps use 11-unit directional train lanes and
-      // 14-unit-wide vehicle artwork. Keep the station-name edge outside
-      // that corridor instead of letting left-lane vehicles cover the final
-      // glyph (notably Komiya and Kaneko on the Hachiko line).
-      tx = o.x - (isMobileView ? 20 : 10);
+      // 普通竖线由共享几何预留站名通道，同时容纳列车和完整目的地。
+      tx = o.x - (geometry.stationInfoClearance || (isMobileView ? 20 : 10));
       ty = o.y;
       anchor = "end";
     }
     else if (side === "dual") {
       // Dual-track station labels share the same left-side marker corridor.
       // Hachiko uses this side mode, so retain the mobile clearance here too.
-      tx = o.x - (isMobileView ? 20 : 12);
+      tx = o.x - (geometry.stationInfoClearance || (isMobileView ? 20 : 12));
       ty = o.y;
       anchor = "end";
     }
     else if (side === "right" && geometry.isSixShapedLoop && !geometry.isDualLoop6) { tx = o.x - 10; ty = o.y; anchor = "end"; }
-    else { tx = o.x + (geometry.isSixShapedLoop ? 16 : 10); ty = o.y; anchor = "start"; }
+    else { tx = o.x + (geometry.stationInfoClearance || (geometry.isSixShapedLoop ? 16 : 10)); ty = o.y; anchor = "start"; }
 
     if (o.junctionPlacement) {
       var branchSide = o.junctionPlacement.side;
-      tx = o.x + (branchSide === "left" ? -(isMobileView ? 20 : 12) : (isMobileView ? 20 : 12));
+      var junctionClearance = geometry.stationInfoClearance || (isMobileView ? 20 : 12);
+      tx = o.x + (branchSide === "left" ? -junctionClearance : junctionClearance);
       ty = o.y - (o.junctionPlacement.elevated ? 20 : 0);
       anchor = branchSide === "left" ? "end" : "start";
     }
@@ -1229,7 +1227,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           
           // Branch stations（主線と同じ _renderStationNode で統一描画——スタイルは完全に同一）
           if (branch.stations) {
-            var _bTx = (_bSideNow === "left") ? (bx - 10) : (bx + 10);
+            var _bClearance = geometry.stationInfoClearance || 10;
+            var _bTx = (_bSideNow === "left") ? (bx - _bClearance) : (bx + _bClearance);
             var _bAnchor = (_bSideNow === "left") ? "end" : "start";
             // junction 在支线站表末位（我孫子支线）→ 反转站序从 junction 向下延伸
             // 竖列跳过 junction 站（主干已绘）——支线只画独有站，junction 不重复
