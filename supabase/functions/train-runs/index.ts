@@ -256,6 +256,58 @@ async function linkPlannedOperations(db: any, runs: any[], revision: any) {
   });
 }
 
+// Reuse the SQL source-only fleet rules for legacy Access plans, never a dated assignment.
+function keiseiLegacyLocalConflict(run: any) {
+  return run.line_id==="NaritaSkyAccess" &&
+    run.network_key==="odpt.Railway:Keisei.NaritaSkyAccess" &&
+    run.timetable_provenance==="data/timetables/NaritaSkyAccess-manual.js" &&
+    run.timetable_date_verified===false &&
+    run.train_type==="odpt.TrainType:Keisei.Local" &&
+    Array.isArray(run.stops) && run.stops.some((s: any)=>
+      /\.(?:NaritaYukawa|NaritaAirportTerminal[12](?:and3)?)$/.test(String(s.station_urn||"")));
+}
+function attachKeiseiSourceFamilyReference(run: any, rules: any[]) {
+  if(run.line_id!=="NaritaSkyAccess"||run.operator!=="Keisei"||
+     run.network_key!=="odpt.Railway:Keisei.NaritaSkyAccess"||
+     run.timetable_provenance!=="data/timetables/NaritaSkyAccess-manual.js"||
+     run.timetable_validity!=="undated_not_current_verified"||run.timetable_date_verified!==false||
+     run.vehicle_mapping_level!=="unresolved"||run.vehicle_type_label||run.vehicle_artwork_path||
+     run.vehicle_plan_confirmed||run.operation_owner||run.operation_match?.status==="verified"||
+     !Array.isArray(run.stops)||run.stops.length<2||keiseiLegacyLocalConflict(run))return false;
+  const number=String(run.train_number||""),m=/^\d{1,2}(\d{2})([KHN])(?:[ab])?$/.exec(number);
+  if(!m|| (Number(m[1])%2?"odpt.RailDirection:Outbound":"odpt.RailDirection:Inbound")!==run.rail_direction)return false;
+  const type=String(run.train_type||""),shortType=type.split(".").pop(),family=m[2];
+  if(!["odpt.TrainType:Keisei.Local","odpt.TrainType:Keisei.AccessExpress"].includes(type)||
+    ((family==="K"||family==="N")&&shortType!=="Local"))return false;
+  if(shortType==="Local"&&/\.(?:NaritaYukawa|NaritaAirportTerminal[12](?:and3)?)$/.test(String(run.destination_station||"")))return false;
+  const owner=family==="N"?"Hokuso":family==="H"?"Keikyu":"Keisei";
+  const pattern=family==="K"?"PLAN:KEISEI-K-LOCAL":"PLAN:KEISEI-"+family;
+  const day=String(run.service_date||"");
+  const hits=rules.filter((r: any)=>{
+    const scope=r.plan_scope,source=r.evidence_sources;
+    return r.network_key===run.line_id&&r.operator===owner&&r.code_pattern===pattern&&!r.exact_vehicle_type&&
+      (!r.effective_from||r.effective_from<=day)&&(!r.effective_to||day<=r.effective_to)&&
+      (!r.calendar_type||r.calendar_type===run.calendar_type)&&
+      scope?.planOnly===true&&scope?.overridePlan===true&&
+      Array.isArray(scope.lineIds)&&scope.lineIds.includes(run.line_id)&&
+      Array.isArray(scope.trainTypes)&&scope.trainTypes.includes(shortType)&&
+      Array.isArray(scope.trainNumbers)&&scope.trainNumbers.includes(number)&&
+      Array.isArray(r.vehicle_candidates)&&r.vehicle_candidates.length>1&&
+      r.vehicle_candidates.every((v: any)=>typeof v==="string"&&v.trim()&&!v.includes("/"))&&
+      new Set(r.vehicle_candidates).size===r.vehicle_candidates.length&&Number(r.source_id)>0&&
+      source?.source_type==="official"&&["A","B","C"].includes(source.evidence_grade)&&
+      /^https:\/\//.test(String(source.source_url||""));
+  });
+  if(hits.length!==1)return false;
+  const hit=hits[0];
+  // Preserve the unverified original annotation in vehicle_historical_source_label.
+  run.vehicle_type_candidates=hit.vehicle_candidates.join(" / ");
+  run.vehicle_mapping_level="source_family_candidate";
+  run.vehicle_candidate_source_id=hit.source_id;
+  run.vehicle_candidate_source_url=hit.evidence_sources.source_url;
+  return true;
+}
+
 /**
  * Read recurring SQL timetable templates when a line has no upstream API and
  * there is no date-specific run. Calendar variants are alternatives.
@@ -1527,6 +1579,15 @@ function resolveJrEastShinkansenNumber(t: any, serviceDate: string, firstStop: a
       }),
     };
   });
+  // Reuse the existing SQL candidate authority; never certify the source clocks.
+  let keiseiFamilyReferenceRuns=0;
+  if(lineId==="NaritaSkyAccess"&&!selectedRevision&&result.some(r=>r.vehicle_mapping_level==="unresolved")){
+    const {data:rules,error:ruleError}=await db.from("operation_family_rules")
+      .select("network_key,operator,code_pattern,effective_from,effective_to,exact_vehicle_type,vehicle_candidates,calendar_type,source_id,plan_scope,evidence_sources(source_url,source_type,evidence_grade)")
+      .eq("network_key",lineId).in("code_pattern",["PLAN:KEISEI-N","PLAN:KEISEI-H","PLAN:KEISEI-K-LOCAL"]);
+    if(ruleError)throw ruleError;
+    for(const run of result)if(attachKeiseiSourceFamilyReference(run,rules||[]))keiseiFamilyReferenceRuns++;
+  }
   // TX: dated community observations are an illustration channel, not a
   // scheduled assignment, actual identity, or verification of old stop clocks.
   // Reuse the existing number-fleet-reference response and observation table.
@@ -5618,7 +5679,8 @@ function resolveJrEastShinkansenNumber(t: any, serviceDate: string, firstStop: a
       run.vehicle_evidence_url=String(throughRange.source_url||"") || null;
     }
   }
-  const validRuns = result.filter(r => r.stops.length >= 2 &&
+  const suppressedKeiseiLegacyLocalConflicts=result.filter(keiseiLegacyLocalConflict).length;
+  const validRuns = result.filter(r => !keiseiLegacyLocalConflict(r) && r.stops.length >= 2 &&
     r.stops.every(s => !!s.station_urn) &&
     r.stops.filter(s => s.arrival_time || s.departure_time).length >= 2);
 
@@ -5762,6 +5824,8 @@ function resolveJrEastShinkansenNumber(t: any, serviceDate: string, firstStop: a
     suppressed_seibu_yurakucho_legacy_conflicts: suppressedSeibuYurakuchoConflicts,
     suppressed_unverified_osaka_higashi_special_sources: suppressedUnverifiedOsakaHigashiSpecialSources,
     suppressed_non_midnight_clock_reversal_runs: suppressedClockReversalRuns,
+    keisei_source_family_reference_runs: keiseiFamilyReferenceRuns,
+    suppressed_keisei_legacy_local_conflicts: suppressedKeiseiLegacyLocalConflicts,
     runs: validRuns });
 }
 
