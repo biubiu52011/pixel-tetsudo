@@ -294,7 +294,8 @@
         "Ryomo"
       ],
       "data/timetables/jreast-sotetsu-jr-direct-number-index.js": [
-        "SotetsuJRDirect"
+        "SotetsuJRDirect",
+        "SaikyoKawagoe"
       ],
       "data/timetables/jreast-chuo-main-number-index.js": [
         "ChuoMain"

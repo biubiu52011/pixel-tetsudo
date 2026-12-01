@@ -200,3 +200,45 @@ test('source 184, 4-stop, two-model and server/estimator gates are explicit',()=
     'verifySotetsuJRService','unresolved-mixed-fleet'])
   assert.ok(est.includes(token),token);
 });
+
+test('all 184 historical working references agree with canonical SQL and stay illustrative for live M trains',()=>{
+ const sql=fs.readFileSync('supabase/migrations/20261110170000_sotetsu_jr_2611_published_working_plan_vehicle_mapping.sql','utf8');
+ const rows=Array.from(sql.matchAll(/\('(weekday|holiday)','(\d{3}M)','(E233|Sotetsu12000)','(\d{2})'\)/g));
+ assert.equal(rows.length,184);
+ for(const [,cal,num,fleet,op] of rows){
+  for(const line of ['SaikyoKawagoe','SotetsuJRDirect']){
+   const p={trainNumber:num,positionLineId:line,displayLineId:line,
+    sourceRailway:line==='SaikyoKawagoe'?'odpt.Railway:JR-East.SaikyoKawagoe':'odpt.Railway:JR-East.SotetsuDirect',
+    trainOperator:'JR-East',trainType:'odpt.TrainType:JR-East.Local',
+    railDirection:Number(num.slice(0,-1))%2?'Southbound':'Northbound',
+    serviceDate:cal==='weekday'?'2026-12-01':'2026-12-05',calendarType:cal,
+    positionSource:'realtime-api',estimated:false,vehicleIdentityStatus:'UNKNOWN'};
+   const expected=fleet==='E233'?0:1;
+   const ref=root.JREastSotetsuJRDirectNumbers.liveWorkingReference(p);
+   assert.equal(ref?.model,models[expected],num+'/'+cal+'/'+line);
+   assert.equal(ref?.operationCode,op);
+   const art=root.TrainVehicle.selectMarkerArtwork(p,false);
+   assert.equal(art.iconSrc,pngs[expected],num+'/'+cal+'/'+line);
+   assert.equal(art.illustrative,true);
+   assert.equal(art.actualVehicleConfirmed,false);
+  }
+ }
+});
+test('255M December live example uses calendar, not suffix or destination; conflicting evidence fails closed',()=>{
+ const p={trainNumber:'255M',positionLineId:'SaikyoKawagoe',displayLineId:'SaikyoKawagoe',
+  sourceRailway:'odpt.Railway:JR-East.SaikyoKawagoe',trainOperator:'JR-East',
+  trainType:'odpt.TrainType:JR-East.Local',railDirection:'Southbound',
+  serviceDate:'2026-12-01',calendarType:'weekday',positionSource:'realtime-api',
+  estimated:false,vehicleIdentityStatus:'UNKNOWN',destinationStation:'Ebina'};
+ const select=x=>root.TrainVehicle.selectMarkerArtwork(x,false);
+ assert.equal(select(p).iconSrc,pngs[0]);
+ assert.equal(select({...p,calendarType:'holiday',serviceDate:'2026-12-05'}).iconSrc,pngs[1]);
+ for(const patch of [{calendarType:''},{railDirection:'Northbound'},{trainNumber:'299M'},
+  {sourceRailway:'odpt.Railway:JR-East.Joban'},{trainType:'Rapid'},
+  {positionSource:'supabase-train-run',estimated:true},{trainOwner:'Sotetsu'},
+  {realtimeVehicleType:'unknown'},{vehicleFormationConflict:true},
+  {plannedVehicleCandidates:[models[1]]},{displayLineId:'Rinkai'}]){
+  assert.equal(select({...p,...patch}).iconSrc,'',JSON.stringify(patch));
+ }
+ assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).iconSrc,'');
+});

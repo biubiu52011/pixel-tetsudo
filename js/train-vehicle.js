@@ -6932,6 +6932,38 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       // must be independently proven; never guess from legacy T/C/M.
       return {kind:"unresolved",iconSrc:""};
     }
+    // Reuse the existing C-grade working roster for independently observed
+    // live M services on either JR source railway. Month-gated SQL timetable
+    // admission is unchanged; this is a historical reference PNG only.
+    if(p&&!identityConfirmed&&artworkFailed!==true&&
+       (contextLineId==="SaikyoKawagoe"||contextLineId==="SotetsuJRDirect")&&
+       String(p.positionLineId||p.lineId||"")===contextLineId&&
+       p.positionSource==="realtime-api"&&p.estimated===false&&
+       p.vehicleIdentityStatus!=="EXACT"&&p.vehicleResolvedUpstream!==true&&
+       p.vehicleResolvedFromRealtime!==true&&p.actualVehicleConfirmed!==true&&
+       !p.vehicleFormationId&&!p.vehicleFormationConflict&&
+       !(Array.isArray(p.vehicleFormationCandidates)&&p.vehicleFormationCandidates.length)&&
+       !p.realtimeVehicleType&&!p.realtimeDerivedVehicleType&&
+       !(vehiclePlan&&vehiclePlan.confirmed===true)){
+      var liveSjIndex=window.JREastSotetsuJRDirectNumbers,
+        liveSjRef=liveSjIndex&&liveSjIndex.liveWorkingReference&&
+          liveSjIndex.liveWorkingReference(p),
+        liveSjGarage=window.VehicleGaragePngMap;
+      var liveSjOwner=String(p.trainOwner||"").replace(/^odpt\.(?:Operator|TrainOwner):/,"");
+      if(liveSjRef&&(!liveSjOwner||liveSjOwner===(liveSjRef.model==="相鉄12000系"?"Sotetsu":"JR-East"))&&
+         (!vehiclePlan||!Array.isArray(vehiclePlan.models)||!vehiclePlan.models.length||
+           vehiclePlan.models.indexOf(liveSjRef.model)>=0)&&
+         (!Array.isArray(p.plannedVehicleCandidates)||!p.plannedVehicleCandidates.length||
+           p.plannedVehicleCandidates.indexOf(liveSjRef.model)>=0)&&
+         liveSjGarage&&typeof liveSjGarage.matchModelPath==="function"&&
+         isGalleryPng(normalizeGalleryPngPath(liveSjRef.pngPath))&&
+         liveSjGarage.matchModelPath(liveSjRef.model,liveSjRef.pngPath,contextLineId))
+        return {kind:"vehicle",iconSrc:normalizeGalleryPngPath(liveSjRef.pngPath),
+          planned:true,illustrative:true,representativeOnly:true,referenceOnly:true,
+          actualVehicleConfirmed:false,plannedModel:liveSjRef.model,
+          plannedOperationCode:liveSjRef.operationCode,sourceUrl:liveSjRef.sourceUrl,
+          illustrationRole:"sotetsu-jr-20260314-historical-working-not-actual-formation"};
+    }
     // Sotetsu-JR through: a public 1xxM/2xxM is the Sotetsu-side
     // service-number family, never an E233-7000 / Sotetsu-12000
     // carset or formation assignment. Draw ONE neutral marker with
