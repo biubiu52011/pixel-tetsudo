@@ -188,6 +188,259 @@ jobs:
           node -e "const r=require('/tmp/keio-plan-adapter.json');for(const [line,n] of Object.entries({KeioMain:802,KeioInokashira:548,KeioTakao:220,KeioKeibajo:102})){const v=r.byLine[line];if(!v||v.runCount!==n||v.adapterAccepted!==n||v.adapterRejected!==0)throw Error(line+' adapter count mismatch');console.log(line,v.adapterAccepted,'accepted',v.neutral,'neutral',v.referencePng,'reference PNG');}console.log(JSON.stringify(r));"
 
 
+  sky-access:
+    needs: detect
+    if: needs.detect.outputs.live == '1' || needs.detect.outputs.gtfs == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay Sky Access source-family candidate plans and verify historical conflict quarantine
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse
+          base='https://pnupwfmgbtxqhpzsrhfn.supabase.co/functions/v1/train-runs'
+          for day,expected,conflicts in [('2026-12-01',50,0),('2026-12-05',45,24)]:
+              q=urllib.parse.urlencode({'line_id':'NaritaSkyAccess','service_date':day})
+              with urllib.request.urlopen(base+'?'+q,timeout=60) as resp: obj=json.load(resp)
+              assert obj.get('ok') is True, day
+              assert obj.get('keisei_source_family_reference_runs')==expected,(day,obj.get('keisei_source_family_reference_runs'))
+              assert obj.get('suppressed_keisei_legacy_local_conflicts')==conflicts,(day,obj.get('suppressed_keisei_legacy_local_conflicts'))
+              runs=obj['runs']
+              candidates=[r for r in runs if r.get('vehicle_mapping_level')=='source_family_candidate']
+              assert len(candidates)==expected,(day,len(candidates))
+              assert all(r.get('timetable_date_verified') is False and r.get('vehicle_plan_confirmed') is False and not r.get('vehicle_type_label') and not r.get('vehicle_artwork_path') and r.get('vehicle_candidate_source_id') in (4660,4661,4663) and r.get('vehicle_candidate_source_url') and ' / ' in r.get('vehicle_type_candidates','') for r in candidates),day
+              assert not any(r.get('timetable_provenance')=='data/timetables/NaritaSkyAccess-manual.js' and r.get('train_type')=='odpt.TrainType:Keisei.Local' and any('NaritaYukawa' in s.get('station_urn','') or 'NaritaAirport' in s.get('station_urn','') for s in r['stops']) for r in runs),day
+              print('Sky Access',day,'runs',len(runs),'candidate references',len(candidates),'quarantined source trips',conflicts,flush=True)
+          PY
+          for day in 2026-12-01 2026-12-05; do
+            node tools/audit-edge-train-runs-runtime.cjs --date="$day" --lines=NaritaSkyAccess --live-only --strict > "/tmp/skyaccess-$day.json" || { cat "/tmp/skyaccess-$day.json"; exit 1; }
+            node -e "const r=require('/tmp/skyaccess-$day.json').byLine.NaritaSkyAccess;console.log('$day',JSON.stringify(r));"
+          done
+      - name: Recover current official Keikyu connection timetable source metadata
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, re, subprocess, urllib.parse, urllib.request
+          from html.parser import HTMLParser
+          page='https://www.keikyu.co.jp/ride/kakueki/schedule2026.html'
+          class Links(HTMLParser):
+              def __init__(self): super().__init__(); self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=='a':
+                      u=dict(attrs).get('href','')
+                      if u: self.links.append(urllib.parse.urljoin(page,u))
+          def fetch(u,limit):
+              req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0','Accept':'*/*'})
+              with urllib.request.urlopen(req,timeout=35) as r:
+                  final=urllib.parse.urlparse(r.geturl())
+                  if final.scheme!='https' or final.hostname not in ('www.keikyu.co.jp','keikyu.co.jp'): raise ValueError('unapproved redirect')
+                  data=r.read(limit+1)
+                  if len(data)>limit: raise ValueError('source too large')
+                  return data
+          html=fetch(page,2*1024*1024)
+          parser=Links();parser.feed(html.decode('utf-8',errors='replace'))
+          urls=sorted(set(u for u in parser.links if urllib.parse.urlparse(u).hostname in ('www.keikyu.co.jp','keikyu.co.jp') and re.search(r'/(?:other|schedule)_(?:weekday|holiday)[^/]*\.pdf
+    needs: detect
+    if: needs.detect.outputs.tobu == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate read-only number parser and identity barriers
+        run: |
+          node --check tools/audit-tobu-odpt-number-bands.cjs
+          node --test tests/tobu-odpt-number-band-audit.test.cjs
+      - name: Observe operator-published Tobu numbers through existing protected proxy
+        run: |
+          node tools/audit-tobu-odpt-number-bands.cjs \
+            --output=/tmp/tobu-odpt-number-audit.json \
+            --summary="$GITHUB_STEP_SUMMARY" \
+            --require-observation
+      - name: Retain number-only comparison snapshot for seven days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tobu-number-reference-observation
+          path: /tmp/tobu-odpt-number-audit.json
+          retention-days: 7
+          if-no-files-found: warn
+
+  toei-numbers:
+    needs: detect
+    if: needs.detect.outputs.toei == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject unsupported source-number conversions
+        run: node --test tests/toei-odpt-number-format-audit.test.cjs
+      - name: Observe one public ODPT snapshot
+        run: node tools/audit-toei-odpt-live.cjs --output /tmp/toei-odpt-observation.json --summary "$GITHUB_STEP_SUMMARY"
+      - name: Retain aggregated snapshot for seven days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: toei-odpt-number-observation
+          path: /tmp/toei-odpt-observation.json
+          if-no-files-found: warn
+          retention-days: 7
+
+  gtfs-runtime:
+    needs: detect
+    if: needs.detect.outputs.gtfs == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify TS-08 live source plans and station adapter
+        run: |
+          set -euo pipefail
+          for day in 2026-11-27 2026-11-29 2026-11-03 2026-11-15 2026-11-23 2027-11-03; do
+            node tools/audit-edge-train-runs-runtime.cjs --date="$day" --lines=UtsunomiyaLRT,KanazawaSeaside --live-only --position-replay --strict > "/tmp/ts08-$day.json" || { cat "/tmp/ts08-$day.json"; exit 1; }
+            node - "$day" <<'JS'
+          const day=process.argv[2],r=require('/tmp/ts08-'+day+'.json');
+          const expected={'2026-11-27':[206,327],'2026-11-29':[161,224],'2026-11-03':[0,224],'2026-11-15':[0,224],'2026-11-23':[0,224],'2027-11-03':[0,0]}[day];
+          for(const [i,line] of ['UtsunomiyaLRT','KanazawaSeaside'].entries()){
+            const v=r.byLine[line],n=expected[i];
+            if(!v||v.runCount!==n||v.adapterAccepted!==n||v.adapterRejected!==0||
+               v.positionReplayRuns!==n||v.positionReplaySamples<3*n||
+               v.sourceDateVerified!==0||v.sourceConfirmedPlan!==0||v.sourcePng!==0||
+               v.clientPng!==0||v.referencePng!==0||v.resolverAssistedPng!==0)
+              throw Error(line+' '+day+' contract mismatch '+JSON.stringify(v));
+            console.log('TS08',day,line,JSON.stringify(v));
+          }
+          JS
+          done
+      - name: Verify TS-08 original clocks, direction and midnight boundary
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse, collections
+          base='https://pnupwfmgbtxqhpzsrhfn.supabase.co/functions/v1/train-runs'
+          expected={'UtsunomiyaLRT':('UtsunomiyaLightRail.UtsunomiyaLightRail',206,3),'KanazawaSeaside':('YokohamaSeaside.KanazawaSeaside',327,0)}
+          for line,(route,n,rapid) in expected.items():
+              q=urllib.parse.urlencode({'line_id':line,'service_date':'2026-11-27'})
+              with urllib.request.urlopen(base+'?'+q,timeout=60) as resp: obj=json.load(resp)
+              runs=obj['runs']
+              assert obj['ok'] and len(runs)==n
+              assert len({x['source_trip_id'] for x in runs})==n
+              types=collections.Counter(x['train_type'].split('.')[-1] for x in runs)
+              assert types['Rapid']==rapid and types['Local']==n-rapid
+              late=0
+              for x in runs:
+                  assert x['source_trip_id'].startswith(route+'.')
+                  assert x['timetable_provenance'].endswith(':'+line)
+                  assert x['timetable_validity']=='undated_not_current_verified'
+                  assert x['timetable_date_verified'] is False and x['vehicle_plan_confirmed'] is False
+                  assert not x.get('vehicle_artwork_path') and not x.get('vehicle_type_label')
+                  stops=x['stops']
+                  assert all(z['station_urn'].startswith('odpt.Station:'+route+'.') for z in stops)
+                  # Edge deliberately returns wall-clock HH:MM and separate
+                  # service-day minutes; compare the latter, not wrapped text.
+                  mins=[]
+                  for z in stops:
+                      for kind in ('arrival','departure'):
+                          c=z.get(kind+'_time')
+                          minute=z.get(kind+'_minute')
+                          if c is None:
+                              assert minute is None,(line,x['source_trip_id'],kind)
+                              continue
+                          assert isinstance(minute,int),(line,x['source_trip_id'],c,minute)
+                          assert minute%1440==int(c[:2])*60+int(c[3:5]),(line,x['source_trip_id'],c,minute)
+                          mins.append(minute)
+                  assert mins==sorted(mins),(line,x['source_trip_id'],mins)
+                  if max(mins)>=1440: late+=1
+              assert late==1,(line,late)
+              print('TS08 clocks',line,n,dict(types),'cross-midnight',late,flush=True)
+          PY
+      - name: Check live GTFS-sourced plan, weekends, and expiry
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import urllib.parse
+          import urllib.request
+
+          base='https://pnupwfmgbtxqhpzsrhfn.supabase.co/functions/v1/train-runs'
+          cases = [
+              ('TobuSkytree', 'Tobu.TobuSkytree.', [('2026-11-13',909),('2026-11-14',829),('2027-11-03',0)]),
+              ('Noda', 'Tobu.TobuUrbanPark.', [('2026-11-13',652),('2026-11-14',595),('2027-11-03',0)]),
+              ('KeioMain', 'Keio.Keio.', [('2026-11-27',873),('2026-11-28',802),('2027-11-03',0)]),
+              ('KeioInokashira', 'Keio.Inokashira.', [('2026-11-27',630),('2026-11-28',548),('2027-11-03',0)]),
+              ('KeioTakao', 'Keio.Takao.', [('2026-11-27',219),('2026-11-28',220),('2027-11-03',0)]),
+          ]
+          for line, trip_prefix, dates in cases:
+              prefix='gtfs-stage:TokyoGTFS:bb1bf605817e7a3a65caffbcd019843aa0ffd5cb3b2c9fbb0444c8b3072ff87f:'+line
+              for day, expected in dates:
+                  qs=urllib.parse.urlencode({'line_id':line,'service_date':day})
+                  with urllib.request.urlopen(base+'?'+qs,timeout=90) as resp:
+                      if resp.status!=200: raise RuntimeError('Edge status='+str(resp.status))
+                      obj=json.load(resp)
+                  if obj.get('ok') is not True:
+                      raise AssertionError(f'{line} {day}: '+str(obj.get('error')))
+                  runs=obj.get('runs')
+                  if not isinstance(runs,list) or len(runs)!=expected:
+                      raise AssertionError(f'{line} {day}: expected {expected} runs, received {len(runs) if isinstance(runs,list) else type(runs)}')
+                  for run in runs:
+                      assert run.get('timetable_provenance')==prefix, (line,day,run.get('timetable_provenance'))
+                      assert run.get('source_trip_id','').startswith(trip_prefix), (line,day)
+                      assert run.get('service_date')==day, (line,day)
+                      assert len(run.get('stops') or [])>=2, (line,day)
+                      assert not run.get('vehicle_plan_confirmed'), 'GTFS train number is not physical vehicle evidence'
+                  print(line,day,'verified',len(runs),'scheduled GTFS source-only trips',flush=True)
+
+          # Racecourse data is date-scoped, not GTFS; keep legacy A and
+          # special-day provenance separate and never allow stock claims.
+          for day, expected in [('2026-11-30',146),('2026-12-01',108),('2026-12-05',102),('2026-12-26',0)]:
+              qs=urllib.parse.urlencode({'line_id':'KeioKeibajo','service_date':day})
+              with urllib.request.urlopen(base+'?'+qs,timeout=90) as resp:
+                  obj=json.load(resp)
+              runs=obj.get('runs')
+              assert obj.get('ok') is True and isinstance(runs,list), (day,obj.get('error'))
+              assert len(runs)==expected, ('KeioKeibajo',day,expected,len(runs))
+              assert len({r.get('train_number') for r in runs})==expected, (day,'number collision')
+              for run in runs:
+                  assert run.get('line_id')=='KeioKeibajo' and run.get('service_date')==day
+                  assert len(run.get('stops') or [])==2
+                  assert not run.get('vehicle_plan_confirmed')
+              assert obj.get('no_service_confirmed') is not True
+              print('KeioKeibajo',day,'verified',len(runs),'date-scoped source-only trips',flush=True)
+          PY
+
+  metro-revision:
+    needs: detect
+    if: needs.detect.outputs.metro == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate exact provenance fingerprint contract
+        run: node tools/audit-metro-timetable-revision.cjs --self-test
+      - name: Compare official ODPT source content without SQL mutation
+        run: node tools/audit-metro-timetable-revision.cjs
+,urllib.parse.urlparse(u).path)))
+          print('Published connection PDF links:',urls,flush=True)
+          for cal in ('weekday','holiday'):
+              candidates=[u for u in urls if 'other_'+cal in u] or [u for u in urls if 'schedule_'+cal in u]
+              if not candidates: raise ValueError('missing '+cal+' official PDF link')
+              url=candidates[0]
+              data=fetch(url,80*1024*1024)
+              if not data.startswith(b'%PDF-'): raise ValueError('not PDF')
+              p=pathlib.Path('/tmp/keikyu-'+cal+'.pdf');p.write_bytes(data)
+              info=subprocess.check_output(['pdfinfo',str(p)],text=True)
+              pages=int(re.search(r'^Pages:\s+(\d+)',info,re.M).group(1))
+              layout=subprocess.check_output(['pdftotext','-layout',str(p),'-'],text=True)
+              relevant=[]
+              for i,content in enumerate(layout.split('\f'),1):
+                  compact=re.sub(r'\s+','',content)
+                  if '成田スカイアクセス' in compact and ('連絡時刻' in compact or '列車番号' in compact):
+                      nums=re.findall(r'(?<![0-9A-Z])[0-9]{3,4}[KHNT](?:[ab])?(?![0-9A-Z])',content)
+                      relevant.append({'page':i,'number_tokens':len(nums),'clock_tokens':len(re.findall(r'(?<!\d)[0-2]?\d[0-5]\d(?!\d)',content))})
+              print(cal, {'url':url,'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),'pages':pages,'layout_candidate_pages':relevant},flush=True)
+              if not relevant: print('No extractable connection layout; visual cell inspection required',flush=True)
+          PY
+
+
   tobu-numbers:
     needs: detect
     if: needs.detect.outputs.tobu == '1'
@@ -241,28 +494,6 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
-      - name: Replay Sky Access source-family candidate plans and verify historical conflict quarantine
-        run: |
-          python3 - <<'PY'
-          import json, urllib.request, urllib.parse
-          base='https://pnupwfmgbtxqhpzsrhfn.supabase.co/functions/v1/train-runs'
-          for day,expected,conflicts in [('2026-12-01',50,0),('2026-12-05',45,24)]:
-              q=urllib.parse.urlencode({'line_id':'NaritaSkyAccess','service_date':day})
-              with urllib.request.urlopen(base+'?'+q,timeout=60) as resp: obj=json.load(resp)
-              assert obj.get('ok') is True, day
-              assert obj.get('keisei_source_family_reference_runs')==expected,(day,obj.get('keisei_source_family_reference_runs'))
-              assert obj.get('suppressed_keisei_legacy_local_conflicts')==conflicts,(day,obj.get('suppressed_keisei_legacy_local_conflicts'))
-              runs=obj['runs']
-              candidates=[r for r in runs if r.get('vehicle_mapping_level')=='source_family_candidate']
-              assert len(candidates)==expected,(day,len(candidates))
-              assert all(r.get('timetable_date_verified') is False and r.get('vehicle_plan_confirmed') is False and not r.get('vehicle_type_label') and not r.get('vehicle_artwork_path') and r.get('vehicle_candidate_source_id') in (4660,4661,4663) and r.get('vehicle_candidate_source_url') and ' / ' in r.get('vehicle_type_candidates','') for r in candidates),day
-              assert not any(r.get('timetable_provenance')=='data/timetables/NaritaSkyAccess-manual.js' and r.get('train_type')=='odpt.TrainType:Keisei.Local' and any('NaritaYukawa' in s.get('station_urn','') or 'NaritaAirport' in s.get('station_urn','') for s in r['stops']) for r in runs),day
-              print('Sky Access',day,'runs',len(runs),'candidate references',len(candidates),'quarantined source trips',conflicts,flush=True)
-          PY
-          for day in 2026-12-01 2026-12-05; do
-            node tools/audit-edge-train-runs-runtime.cjs --date="$day" --lines=NaritaSkyAccess --live-only --strict > "/tmp/skyaccess-$day.json" || { cat "/tmp/skyaccess-$day.json"; exit 1; }
-            node -e "const r=require('/tmp/skyaccess-$day.json').byLine.NaritaSkyAccess;console.log('$day',JSON.stringify(r));"
-          done
       - name: Verify TS-08 live source plans and station adapter
         run: |
           set -euo pipefail
