@@ -962,13 +962,13 @@ vm.runInContext(extract(renderSource,
   '  function _createTrainMarker(trainLayer, svgNS, trainUid, spec, px, py, p, lineId, isLoop, color, loc) {',
   '  function updateTrainLayer('), markerContext);
 vm.runInContext(extract(renderSource,
-  '  function appendTrainLabels(trainLayer, svgNS, trainUid, px, py, p, lineId) {',
+  '  function appendTrainLabels(trainLayer, svgNS, trainUid, px, py, p, lineId, marker) {',
   '  // 将已创建的列车标签移动到'), markerContext);
 vm.runInContext(extract(renderSource,
-  '  function _moveTrainLabels(trainLayer, trainUid, px, py, p, lineId) {',
+  '  function _moveTrainLabels(trainLayer, trainUid, px, py, p, lineId, marker) {',
   '  // 让标签内容与当前服务区段保持同步'), markerContext);
 vm.runInContext(extract(renderSource,
-  '  function _syncTrainLabels(trainLayer, svgNS, trainUid, px, py, p, lineId) {',
+  '  function _syncTrainLabels(trainLayer, svgNS, trainUid, px, py, p, lineId, marker) {',
   '  function updateRunningInfo('), markerContext);
 vm.runInContext(extract(renderSource,
   '  function _pruneDetachedTrainParts(trainLayer) {',
@@ -1011,8 +1011,10 @@ assert.equal(trainUnit.getAttribute('transform'), 'translate(40,50)',
 assert.ok(markerLayer.children.includes(trainUnit));
 assert.equal(trainUnit.getAttribute('data-train-component-id'), null,
   'one component owns one train stable key on the SVG root; no duplicate alias');
-const unitLabel = trainUnit.querySelector('[data-train-label-for="t2"]');
+const unitLabel = trainUnit.querySelector('[data-train-label-for]');
 assert.ok(unitLabel, 'the route caption and marker must belong to one train group');
+assert.equal(unitLabel.getAttribute('data-train-label-for'),'','caption role must not duplicate the full identity');
+assert.equal(markerContext._trainLabelIdentity(unitLabel),'t2');
 assert.equal(unitLabel.getAttribute('data-label-signature'),
   'Uchibo|ja|Inbound|Kurihama|Rapid');
 assert.equal(unitLabel.querySelector('.train-label-dir').getAttribute('y'), '21',
@@ -1055,7 +1057,7 @@ assert.equal(neutralUnit.getAttribute('data-train-unit-id'), 't1',
 assert.equal(neutralMarker.getAttribute('cx'), '0');
 assert.equal(neutralMarker.getAttribute('cy'), '0');
 assert.equal(neutralUnit.getAttribute('data-train-component-id'),null);
-const neutralLabel = neutralUnit.querySelector('[data-train-label-for="t1"]');
+const neutralLabel = neutralUnit.querySelector('[data-train-label-for]');
 assert.ok(neutralLabel, 'candidate/neutral circle and destination have one parent');
 markerContext._moveTrainComponent(neutralMarker,markerLayer,'t1',
   120,175,circlePosition,'Uchibo',false);
@@ -1122,7 +1124,7 @@ const fallbackMarker = fallbackUnit.querySelector('[data-train-id="t2"]');
 assert.equal(fallbackMarker.tagName, 'circle',
   'failed PNG must retain the train position as a neutral circle');
 assert.equal(fallbackUnit.getAttribute('transform'), 'translate(159.5,459)');
-assert.ok(fallbackUnit.querySelector('[data-train-label-for="t2"]'),
+assert.ok(fallbackUnit.querySelector('[data-train-label-for]'),
   'image failure must preserve the matching destination caption');
 assert.equal(markerLayer.children.filter(node =>
   node.getAttribute('data-train-unit-id') === 't2').length, 1,
@@ -1144,7 +1146,7 @@ assert.equal(sixUnit.getAttribute('transform'),'translate(40,50)');
 assert.equal(sixMarker.getAttribute('x'),'-7');
 assert.equal(sixMarker.getAttribute('y'),'-9');
 assert.equal(sixUnit.getAttribute('data-train-component-id'),null);
-const sixLabel = sixUnit.querySelector('[data-train-label-for="oedo"]');
+const sixLabel = sixUnit.querySelector('[data-train-label-for]');
 assert.ok(sixLabel, 'six-shaped Oedo keeps its absolute corridor label in the same DOM unit');
 assert.match(sixLabel.getAttribute('transform'),/^translate\(-40,-50\)/,
   'fixed corridor coordinates must compensate for the parent train transform');
@@ -1155,14 +1157,15 @@ assert.match(sixLabel.getAttribute('transform'),/^translate\(-60,-80\)/,
   'Oedo fixed corridor stays in place even when the one-unit train moves');
 assert.equal(sixLabel.parentNode,sixMarker.parentNode);
 // Test healing a legacy detached caption during an incremental refresh.
+sixLabel.setAttribute('data-train-label-for','oedo'); // simulate a pre-migration detached label
 sixLayer.appendChild(sixLabel);
 assert.equal(sixLabel.parentNode,sixLayer);
 markerContext._syncTrainLabels(sixLayer,svgNS,'oedo',60,80,oedoPosition,'Oedo');
-assert.ok(sixUnit.querySelector('[data-train-label-for="oedo"]'),
+assert.ok(sixUnit.querySelector('[data-train-label-for]'),
   'legacy detached captions must be recreated inside their own train unit');
-assert.equal(sixLayer.children.filter(node=>node.getAttribute('data-train-label-for')==='oedo').length,0,
+assert.equal(sixLayer.children.filter(node=>node.hasAttribute('data-train-label-for')).length,0,
   'legacy standalone label must no longer exist next to the train unit');
-assert.ok(sixUnit.querySelector('[data-train-label-for="oedo"]').parentNode===sixUnit);
+assert.ok(sixUnit.querySelector('[data-train-label-for]').parentNode===sixUnit);
 
 // Global contract: all operators and all line geometries use exactly the
 // same TrainComponent lifecycle. This covers generic timetable circles,
@@ -1190,8 +1193,10 @@ for (let i = 0; i < globalSampleLines.length; i++) {
   assert.equal(root.getAttribute('data-train-unit-id'),uid);
   assert.equal(root.getAttribute('data-train-component-id'),null);
   assert.equal(root.querySelector('[data-train-id="'+uid+'"]'),icon);
-  assert.ok(root.querySelector('[data-train-label-for="'+uid+'"]'),
-    lineId + ': destination and icon must mount atomically');
+  const caption=root.querySelector('[data-train-label-for]');
+  assert.ok(caption,lineId + ': destination and icon must mount atomically');
+  assert.equal(caption.getAttribute('data-train-label-for'),'');
+  assert.equal(markerContext._trainLabelIdentity(caption),uid);
   markerContext._moveTrainComponent(icon,layer,uid,125,190,
     position,lineId,lineId==='Oedo');
   assert.equal(root.getAttribute('transform'),'translate(125,190)',
@@ -1234,7 +1239,7 @@ duplicateComponent.parentNode=globalOrphans;
 markerContext._pruneDetachedTrainParts(globalOrphans);
 assert.deepEqual(globalOrphans.children,[healthyRoot],
   'all lines: remove orphan circles, captions, empty and duplicate units');
-assert.ok(healthyRoot.querySelector('[data-train-label-for="healthy"]'),
+assert.ok(healthyRoot.querySelector('[data-train-label-for]'),
   'global sanitization must preserve the complete live unit');
 
 console.log('train PNG display contract: PASS (selection, scope, SVG DOM, fallback, tooltip)');

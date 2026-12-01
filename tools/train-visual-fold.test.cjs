@@ -10,6 +10,7 @@ function extract(start,end) {
   assert.ok(a>=0&&b>a,'missing folding source '+start);
   return render.slice(a,b);
 }
+const identity=extract('  function _trainLabelIdentity(label) {','  function _findTrainUnit(');
 const functions=extract('  function _groupNearbyTrainMarkers(entries, distance) {',
   '  // The SVG badges are rebuilt as collision layout moves.');
 const badgeSource=extract('  function _syncTrainFoldBadges(layer, folded, groups, markers, matrix) {',
@@ -26,7 +27,7 @@ function node(tag) {
 }
 const ctx={window:{},console,document:{createElementNS:(ns,tag)=>node(tag)},
   _bindTrainFoldBadgeActivation(){},_trainUnitContainer(marker){return marker&&marker.parentNode}};
-vm.runInNewContext(functions+badgeSource+
+vm.runInNewContext(identity+functions+badgeSource+
   '\nthis.group=_groupNearbyTrainMarkers;this.layout=_resolveTrainLabelCollisions;',ctx);
 const group=ctx.group;
 function box(id,x,y,width,height,artwork=true) {
@@ -56,7 +57,7 @@ function fixture(noLabels=false) {
     unit.appendChild(icon);units.push(unit);icons.push(icon);
     if (noLabels) return;
     const label=node('g');
-    label.setAttribute('data-train-label-for',id);
+    label.setAttribute('data-train-label-for','');
     label.setAttribute('data-label-raw-transform','translate(0,0)');
     label.getBoundingClientRect=()=>caption;
     unit.appendChild(label);labels.push(label);
@@ -123,7 +124,7 @@ assert.equal(prepared[1].runningChainId,'other');
 assert.equal(auditCtx.fallback({destinationStation:'Tokyo'},'HokurikuShinkansen'),'东京');
 assert.equal(auditCtx.fallback({destinationStation:'Tokyo',railDirection:'InnerLoop'},'Yamanote'),'内环');
 const auditFixture=fixture();
-auditFixture.units.forEach(u=>{u.querySelector=sel=>u.children.find(c=>sel==='[data-train-id]'?c.getAttribute('data-train-id'):c.getAttribute('data-train-label-for'))||null;});
+auditFixture.units.forEach(u=>{u.querySelector=sel=>u.children.find(c=>sel==='[data-train-id]'?c.getAttribute('data-train-id'):c.getAttribute('data-train-label-for')!==null)||null;});
 auditFixture.labels.forEach(l=>{l.querySelector=()=>({textContent:'东京'});});
 auditFixture.labels[0].setAttribute('display','none');
 auditFixture.labels[0].setAttribute('data-caption-obstacle','station-circle');

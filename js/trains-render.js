@@ -632,6 +632,35 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       parent.getAttribute('data-train-unit-id') ? parent : null;
   }
 
+  // 标签只标记自己的角色，完整身份由所属组件提供。
+  // 仍可识别旧版独立标签，供增量刷新清理。
+  function _trainLabelIdentity(label) {
+    if (!label) return "";
+    var legacy = label.getAttribute("data-train-label-for");
+    if (legacy) return legacy;
+    var unit = _trainUnitContainer(label);
+    return unit ? unit.getAttribute("data-train-unit-id") : "";
+  }
+
+  function _findTrainUnit(trainLayer, trainUid, marker) {
+    var uid = String(trainUid);
+    var unit = _trainUnitContainer(marker);
+    if (unit && unit.parentNode === trainLayer &&
+        unit.getAttribute("data-train-unit-id") === uid) return unit;
+    // 完整身份直接比较，不拼接 CSS selector，避免引号或转义冲突。
+    var children = trainLayer.children || [];
+    for (var i = 0; i < children.length; i++) {
+      if (children[i].getAttribute("data-train-unit-id") === uid) return children[i];
+    }
+    return null;
+  }
+
+  function _findTrainLabel(trainLayer, trainUid, marker) {
+    var unit = _findTrainUnit(trainLayer, trainUid, marker);
+    var label = unit && unit.querySelector("[data-train-label-for]");
+    return label && _trainLabelIdentity(label) === String(trainUid) ? label : null;
+  }
+
   function _discardTrainMarker(markerById, trainUid, icon) {
     if (icon._moveRaf) cancelAnimationFrame(icon._moveRaf);
     var unit = _trainUnitContainer(icon);
@@ -1441,8 +1470,11 @@ function _isTrainArtworkFailureActive(trainUid, p) {
   }
 
   function _removeTrainLabels(trainLayer, trainUid) {
-    var labels = trainLayer.querySelectorAll('[data-train-label-for="' + String(trainUid).replace(/"/g, '') + '"]');
-    for (var i = 0; i < labels.length; i++) labels[i].parentNode.removeChild(labels[i]);
+    var labels = trainLayer.querySelectorAll("[data-train-label-for]");
+    for (var i = 0; i < labels.length; i++) {
+      if (_trainLabelIdentity(labels[i]) === String(trainUid) && labels[i].parentNode)
+        labels[i].parentNode.removeChild(labels[i]);
+    }
   }
 
   function _trainMarkerDomKind(spec) {
@@ -2498,20 +2530,20 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     if (!marker) return null;
     var component = _trainUnitContainer(marker);
     trainLayer.appendChild(component);
-    _syncTrainLabels(trainLayer, svgNS, trainUid, px, py, p, lineId);
+    _syncTrainLabels(trainLayer, svgNS, trainUid, px, py, p, lineId, marker);
     return marker;
   }
 
   function _positionTrainComponent(marker, trainLayer, svgNS, trainUid,
       px, py, p, lineId, isLoop) {
     _setTrainIconPosition(marker, px, py, p, lineId, isLoop);
-    _syncTrainLabels(trainLayer, svgNS, trainUid, px, py, p, lineId);
+    _syncTrainLabels(trainLayer, svgNS, trainUid, px, py, p, lineId, marker);
   }
 
   function _moveTrainComponent(marker, trainLayer, trainUid,
       px, py, p, lineId, isLoop) {
     _setTrainIconPosition(marker, px, py, p, lineId, isLoop);
-    _moveTrainLabels(trainLayer, trainUid, px, py, p, lineId);
+    _moveTrainLabels(trainLayer, trainUid, px, py, p, lineId, marker);
   }
 
   function updateTrainLayer(svg, positions, stationCoords, lineId, line, geometry) {
@@ -2556,7 +2588,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var _snapDistance = Math.max(140, _medianStationGap * 4);
 
     var updatedIds = {};
-    var markerById = {};
+    var markerById = Object.create(null);
     var _existingMarkers = trainLayer.querySelectorAll('[data-train-id]');
     for (var _emi = 0; _emi < _existingMarkers.length; _emi++) {
       var _existingMarker = _existingMarkers[_emi];
@@ -2790,11 +2822,11 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     }
     
     // 移除已不存在列车的图标
-    // 兼容终点/方向标签（data-train-label-for 与图标同 uid 清理）
+    // 标签从父组件解析身份；旧独立标签也按原身份清理。
     // 移除前取消该 marker 仍在运行的动画帧，避免孤悬 RAF 空转
     var allIcons = trainLayer.querySelectorAll('[data-train-id], [data-train-label-for]');
     for (var ii = 0; ii < allIcons.length; ii++) {
-      var tid = allIcons[ii].getAttribute('data-train-id') || allIcons[ii].getAttribute('data-train-label-for');
+      var tid = allIcons[ii].getAttribute('data-train-id') || _trainLabelIdentity(allIcons[ii]);
       if (!updatedIds[tid]) {
         if (allIcons[ii]._moveRaf) cancelAnimationFrame(allIcons[ii]._moveRaf);
         var unit = _trainUnitContainer(allIcons[ii]);
@@ -2914,7 +2946,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       label.removeAttribute('display');
       label.removeAttribute('data-caption-obstacle');
       label.removeAttribute('data-caption-relocated');
-      captionById[label.getAttribute('data-train-label-for')] = label;
+      var labelId = _trainLabelIdentity(label);
+      if (labelId) captionById[labelId] = label;
     }
     var markerById = Object.create(null), components = [];
     var icons = trainLayer.querySelectorAll('[data-train-id]');
@@ -3125,12 +3158,15 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     }
     var observer=typeof MutationObserver==='function'?new MutationObserver(function(){if(!layer.isConnected)dismiss(false);}):null;
     function refresh(){
-      var current={}, labels={}, nodes=layer.querySelectorAll('[data-train-id]');
+      var current=Object.create(null), labels=Object.create(null), nodes=layer.querySelectorAll('[data-train-id]');
       for(var i=0;i<nodes.length;i++)current[nodes[i].getAttribute('data-train-id')]=nodes[i];
       // 每次刷新后重新读取标签：语言、车型和方向
       // 折叠列表打开期间可能已经发生变化。
       var captionNodes=layer.querySelectorAll('[data-train-label-for]');
-      for(var j=0;j<captionNodes.length;j++)labels[captionNodes[j].getAttribute('data-train-label-for')]=captionNodes[j];
+      for(var j=0;j<captionNodes.length;j++){
+        var labelId=_trainLabelIdentity(captionNodes[j]);
+        if(labelId)labels[labelId]=captionNodes[j];
+      }
       list.textContent='';var count=0;
       ids.forEach(function(id){
         var marker=current[id], p=marker&&marker._trainPosition;
@@ -3602,9 +3638,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     ].join("|");
   }
 
-  function appendTrainLabels(trainLayer, svgNS, trainUid, px, py, p, lineId) {
-    var marker = trainLayer.querySelector('[data-train-id="' + String(trainUid).replace(/"/g, '') + '"]');
-    var unit = _trainUnitContainer(marker);
+  function appendTrainLabels(trainLayer, svgNS, trainUid, px, py, p, lineId, marker) {
+    var unit = _findTrainUnit(trainLayer, trainUid, marker);
+    if (!unit) return;
     // Ordinary maps use marker-relative coordinates. Oedo's six-shaped
     // label lanes use absolute corridor coordinates cancelled by an inverse
     // group transform; both still belong to the same SVG train unit.
@@ -3663,7 +3699,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var _sixLane = _sixTrainDirectionLane(trainLayer, p, lineId, px, py, 0, moveDir);
     var _labelY = _sixLane ? _sixLane.y : _trainLabelY('dir', py, moveDir);
     var labelGroup = document.createElementNS(svgNS, "g");
-    labelGroup.setAttribute("data-train-label-for", String(trainUid));
+    labelGroup.setAttribute("data-train-label-for", "");
     labelGroup.setAttribute("data-label-pos", "dir");
     labelGroup.setAttribute("data-dir-sym", dirSym || "");
     labelGroup.setAttribute("data-label-type", _typeText || "");
@@ -3704,8 +3740,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     labelGroup.appendChild(ldir);
     // Measure in the SAME local coordinate space as the image/circle.
     // Special six-shaped maps retain their separate, stationary label lanes.
-    if (unit) unit.appendChild(labelGroup);
-    else trainLayer.appendChild(labelGroup);
+    unit.appendChild(labelGroup);
     try {
       var _bbox = labelGroup.getBBox();
       var _offsetX = px - (_bbox.x + _bbox.width / 2);
@@ -3738,8 +3773,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
 
   // 将已创建的列车标签移动到 (px,py)，不重建 DOM。
   // 供逐帧动画循环使用，使标签跟随列车。
-  function _moveTrainLabels(trainLayer, trainUid, px, py, p, lineId) {
-    var label = trainLayer.querySelector('[data-train-label-for="' + String(trainUid).replace(/"/g, '') + '"]');
+  function _moveTrainLabels(trainLayer, trainUid, px, py, p, lineId, marker) {
+    var label = _findTrainLabel(trainLayer, trainUid, marker);
     if (!label) return;
     var unit = _trainUnitContainer(label);
     var sixMap = !!(unit && trainLayer.ownerSVGElement &&
@@ -3786,15 +3821,22 @@ function _isTrainArtworkFailureActive(trainUid, p) {
 
   // 让标签内容与当前服务区段保持同步，同时
   // 在动画帧中保留低成本的仅移动更新。
-  function _syncTrainLabels(trainLayer, svgNS, trainUid, px, py, p, lineId) {
-    var existing = trainLayer.querySelector('[data-train-label-for="' + String(trainUid).replace(/"/g, '') + '"]');
-    var marker = trainLayer.querySelector('[data-train-id="' + String(trainUid).replace(/"/g, '') + '"]');
-    var unit = _trainUnitContainer(marker);
-    // Ensure even captions from an older DOM cannot remain detached
-    // from their matching artwork after an incremental update.
-    if (existing && unit && existing.parentNode !== unit) {
-      existing.parentNode.removeChild(existing);
+  function _syncTrainLabels(trainLayer, svgNS, trainUid, px, py, p, lineId, marker) {
+    var unit = _findTrainUnit(trainLayer, trainUid, marker);
+    if (!unit) return;
+    var existing = unit.querySelector("[data-train-label-for]");
+    if (existing && _trainLabelIdentity(existing) !== String(trainUid)) {
+      unit.removeChild(existing);
       existing = null;
+    }
+    if (!existing) {
+      // 仅在重建标签时清理遗留的独立根标签，正常动画不扫描整层。
+      var roots = Array.prototype.slice.call(trainLayer.children || []);
+      roots.forEach(function(root) {
+        if (root.hasAttribute("data-train-label-for") &&
+            (!_trainLabelIdentity(root) || _trainLabelIdentity(root) === String(trainUid)))
+          trainLayer.removeChild(root);
+      });
     }
     // 为所有有证据支持的大江户线列车恢复面向乘客的方向标签。
     // 相同的追加/移动生命周期会将它们放入预留的内部通道；
@@ -3804,8 +3846,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       existing.parentNode.removeChild(existing);
       existing = null;
     }
-    if (existing) _moveTrainLabels(trainLayer, trainUid, px, py, p, lineId);
-    else appendTrainLabels(trainLayer, svgNS, trainUid, px, py, p, lineId);
+    if (existing) _moveTrainLabels(trainLayer, trainUid, px, py, p, lineId, marker);
+    else appendTrainLabels(trainLayer, svgNS, trainUid, px, py, p, lineId, marker);
   }
   
   function updateRunningInfo(el, positions) {
