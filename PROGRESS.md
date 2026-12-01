@@ -4,12 +4,14 @@
 
 # Pixel Tetsudo 工程进度
 
-### GLOBAL-TRAIN-DUTY-20261201 — 全局待发车与折返运用（PARTIAL / P0）
+### GLOBAL-TRAIN-DUTY-20261201 — 全局待发车与折返运用（PARTIAL / P1）
 
 - 2026-12-01 生产只读：104574模板/238线路键；12685模板含前后引用（26线路键），8143有前序、8083有后续；1632含 physical_service_key，1433含 revision_id。train_operation_mappings 8300全部 unverified，185具完整到发端点和分钟字段。
 - [全局运用只读审计](supabase/queries/global_train_duty_readiness_20261201_readonly.sql) 按原始 source_trip_id + calendar_urn 对账：前/后引用1203/1203属同 canonical，3713/3709属不同 canonical 候选，3264/3205未匹配。GTFS 暂存19358 trip，6209有 block_id，同快照同 service_id 共4818组，1378多 trip 组含2769 trip，未核验实际运行日与折返端点。
 - 复用 RunningChainResolver / TrainPositionEstimator / DataFusion；现有 estimator 首站发车前拒绝位置输出，保留安全门。后续须区分直通与独立折返任务，验证日期、端点、出库/回送证据，阻止前车未到时后车实体位置输出，实时过期不直接解锁，换车与跨日单独验证。不凭番号相似或时间邻近强行匹配。
 - 本轮仅生产只读统计及审计脚本；未改运行时、未应用 schema 迁移、未写生产数据、未部署 Edge 或手动 Pages。容器无 Git 工作区且 GitHub DNS 失败，未运行完整 Node/浏览器回归。CI、生产验收待回读。
+
+- P1 继续：[独立任务接续候选投影](supabase/queries/global_train_duty_transition_candidates_20261201.sql) 已实现并生产只读验证。按双方唯一源ID、同日历、互相引用、不同 canonical 单源任务筛选，保留两个计划任务ID、来源ID、修订/运行日、方向、端点、时钟及间隔，不赋予实际车辆或待发车权限。2853条边，两端各2853唯一任务；山手线949条同方向端点/时钟候选（不等于折返），其余1904条跨线站URN待核验；两端均 date_verified 为0，允许待发车及实际车辆确认均0。全库首版查询超时，改用 materialized 分层及索引端点读取通过。尚未处理分段/分支/单向引用、GTFS block 实际营业日、出入库与实时状态锁；不新建影子表，不写生产SQL，不部署。P1尚未完成，完整CI与浏览器验收未执行。
 
 ### SITE-SHELL-LAYERS-20261201 — 公共外壳视觉分层（PARTIAL）
 
