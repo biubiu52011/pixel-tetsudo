@@ -253,6 +253,11 @@
   // labelled fleet illustration. Keep that permission separate so the same
   // PNG cannot become canonical or claim a physical vehicle identity.
   var scopedReferencePaths=Object.freeze({
+    "keikyu-H-through-reference":Object.freeze({
+      model:"京急600形",
+      path:prefix+"京浜急行電鉄/京浜急行電鉄_600形.png",
+      lineIds:Object.freeze(["Keisei","KeiseiOshiage","NaritaSkyAccess","Asakusa"])
+    }),
     "tobu-tojo-fixed-8000-reference":Object.freeze({
       model:"東武8000系",
       path:prefix+"東武鉄道/東武鉄道_8000型_標準塗装.png",

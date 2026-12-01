@@ -107,3 +107,28 @@ test('Keisei December ordinary service families select scoped reference art only
  assert.equal(evidence.resolveEvidence('1270K',{lineId:'Keisei',serviceDate:'2026-04-12'}).vehicleType,'京成3400形');
  assert.equal(evidence.resolveEvidence('1259K',{lineId:'Keisei',serviceDate:'2026-12-01'}),null);
 });
+
+test('H working and AE liner references retain host railway and exclude actual vehicle identity',()=>{
+ const vm=require('node:vm'),win={},ctx=vm.createContext({window:win,Date,console:{log(){},warn(){},debug(){},error(){}}});
+ for(const path of ['data/core/major-vehicle-fleet-presets.js','data/timetables/vehicle-garage-png-map.js','data/timetables/train-number-png-ranges.js','js/train-vehicle.js'])
+  vm.runInContext(read(path),ctx,{filename:path});
+ const p={trainNumber:'1378H',positionLineId:'Keisei',displayLineId:'Keisei',
+ sourceRailway:'odpt.Railway:Keisei.Main',trainOperator:'Keisei',
+ trainType:'odpt.TrainType:Keisei.Rapid',railDirection:'Inbound',serviceDate:'2026-12-01',
+ calendarType:'weekday',positionSource:'train-timetable',estimated:true,vehicleIdentityStatus:'UNKNOWN'};
+ const marker=x=>win.TrainVehicle.selectMarkerArtwork(x,false);
+ const h=marker(p);
+ assert.equal(h.iconSrc,'../images/列车/京浜急行電鉄/京浜急行電鉄_600形.png');
+ assert.equal(h.referenceOnly,true); assert.equal(h.actualVehicleConfirmed,false);
+ assert.equal(marker({...p,trainOwner:'Keisei'}).iconSrc,'');
+ assert.equal(marker({...p,vehiclePlan:{status:'FLEET_REFERENCE',models:['京成3000形']}}).iconSrc,'');
+ const ae={...p,trainNumber:'5AE72',trainType:'odpt.TrainType:Keisei.Morningliner'};
+ assert.equal(marker(ae).iconSrc,'../images/列车/京成電鉄/京成電鉄_AE形.png');
+ assert.equal(marker(ae).actualVehicleConfirmed,false);
+ assert.equal(marker({...ae,trainNumber:'202'}).iconSrc,'');
+ assert.equal(marker({...ae,trainType:'odpt.TrainType:Keisei.Rapid'}).iconSrc,'');
+ const sky={...p,trainNumber:'9AE06',positionLineId:'NaritaSkyAccess',displayLineId:'NaritaSkyAccess',
+ sourceRailway:'odpt.Railway:Keisei.NaritaSkyAccess',trainType:'odpt.TrainType:Keisei.Skyliner'};
+ assert.equal(marker(sky).iconSrc,'../images/列车/京成電鉄/京成電鉄_AE形.png');
+ assert.equal(marker({...sky,positionLineId:'Keisei',displayLineId:'Keisei',sourceRailway:'odpt.Railway:Keisei.Main'}).iconSrc,'');
+});
