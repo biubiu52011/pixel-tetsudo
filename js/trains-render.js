@@ -2474,7 +2474,6 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var unit = document.createElementNS(svgNS, "g");
     unit.setAttribute("data-train-unit-id", String(trainUid));
     unit.setAttribute("class", "train-unit train-component");
-    unit.setAttribute("data-train-component-id", String(trainUid));
     unit.appendChild(marker);
     // This is an unmounted component part. The public component constructor
     // attaches the completed unit and creates the caption in one operation.
@@ -2821,7 +2820,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     for (var i = roots.length - 1; i >= 0; i--) {
       var node = roots[i];
       if (!node || !node.getAttribute) continue;
-      var componentId = node.getAttribute('data-train-component-id');
+      // 根组件只使用 unit-id；旧组件属性仅用于清理历史孤立节点。
+      var componentId = node.getAttribute('data-train-unit-id') ||
+        node.getAttribute('data-train-component-id');
       if (componentId) {
         var marker = node.querySelector('[data-train-id]');
         if (!marker || marker.getAttribute('data-train-id') !== componentId ||

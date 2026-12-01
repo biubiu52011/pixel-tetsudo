@@ -21,6 +21,8 @@
 - 第三批 OPT-04：上一批 CI 46678900752 success。在现有 TrainsRender 静态绘制入口合并相邻同色同方向竖直线段，仅允许既有5单位/60%圆帽描边、真实不透明白底站点圆环完整覆盖接缝、无额外属性的元素。环线、分岔属性、间断、颜色边界、不同列及共轨偏移圆环保留；不修改 geometry.routeElements、站序、位置推定或原有静态图层绘制顺序。八线原始 DOM 轨道节点投影 191→12（Keisei41→1、Joban18→3、Tokaido16→1、Kanamachi2→1、Chuo39→3、Keikyu49→1、Tobu25→1、Yamanote1→1）；连同上一批理论 SVG 3249→2832，尚未线上实测。
 - 本地 Node v22 对新增实际 helper 运行专项测试 3/3 通过，并对八份 DOM 快照中的轨道及站点属性回放（旧快照圆环以索引提取，新增运行时以 data-station-id 提取）；测试与 helper blob SHA 核对一致。完整 Git 检出 DNS 失败，未执行完整本地仓库、浏览器视觉回归；同步 trains.html 指纹，无 SQL、canonical、PNG、生产部署变更。样式继承与列车身份去重仍待处理。
 
+- 第四批 OPT-05：上一批 CI 46680360475 success。八线原始样本179个组件的 data-train-unit-id 与 data-train-component-id 完全相同，四类身份属性值合计151564字节，其中根重复值37891字节（25%，未计属性名）。删除新组件重复根属性，清理逻辑使用原 unit-id、仅兼容读取旧 component-id；保留子节点身份、完整运行链和所有折叠/动画/车辆证据，不改业务键，不新增 registry。同步既有 PNG/完整组件契约断言，保留历史孤立根负例，并以现役根身份测试重复清理。新增本地 Node v22 源码块专项旧0/2、新2/2，块与测试哈希一致；全库及浏览器未执行（GitHub DNS失败）。其余两个子节点身份重复值、样式继承仍待处理；非线上性能实测，无 SQL、canonical、PNG、手动部署修改。
+
 ### GLOBAL-TRAIN-DUTY-20261201 — 全局待发车与折返运用（PARTIAL / P1）
 
 - 2026-12-01 生产只读：104574模板/238线路键；12685模板含前后引用（26线路键），8143有前序、8083有后续；1632含 physical_service_key，1433含 revision_id。train_operation_mappings 8300全部 unverified，185具完整到发端点和分钟字段。

@@ -1009,8 +1009,8 @@ assert.equal(trainUnit.getAttribute('data-train-unit-id'), 't2');
 assert.equal(trainUnit.getAttribute('transform'), 'translate(40,50)',
   'the SVG unit, not the image, owns the world-space train position');
 assert.ok(markerLayer.children.includes(trainUnit));
-assert.equal(trainUnit.getAttribute('data-train-component-id'), 't2',
-  'one component owns one train stable key on the SVG root');
+assert.equal(trainUnit.getAttribute('data-train-component-id'), null,
+  'one component owns one train stable key on the SVG root; no duplicate alias');
 const unitLabel = trainUnit.querySelector('[data-train-label-for="t2"]');
 assert.ok(unitLabel, 'the route caption and marker must belong to one train group');
 assert.equal(unitLabel.getAttribute('data-label-signature'),
@@ -1054,7 +1054,7 @@ assert.equal(neutralUnit.getAttribute('data-train-unit-id'), 't1',
   'unverified vehicle candidates must also render within one SVG unit');
 assert.equal(neutralMarker.getAttribute('cx'), '0');
 assert.equal(neutralMarker.getAttribute('cy'), '0');
-assert.equal(neutralUnit.getAttribute('data-train-component-id'),'t1');
+assert.equal(neutralUnit.getAttribute('data-train-component-id'),null);
 const neutralLabel = neutralUnit.querySelector('[data-train-label-for="t1"]');
 assert.ok(neutralLabel, 'candidate/neutral circle and destination have one parent');
 markerContext._moveTrainComponent(neutralMarker,markerLayer,'t1',
@@ -1143,7 +1143,7 @@ assert.equal(sixUnit.parentNode,sixLayer);
 assert.equal(sixUnit.getAttribute('transform'),'translate(40,50)');
 assert.equal(sixMarker.getAttribute('x'),'-7');
 assert.equal(sixMarker.getAttribute('y'),'-9');
-assert.equal(sixUnit.getAttribute('data-train-component-id'),'oedo');
+assert.equal(sixUnit.getAttribute('data-train-component-id'),null);
 const sixLabel = sixUnit.querySelector('[data-train-label-for="oedo"]');
 assert.ok(sixLabel, 'six-shaped Oedo keeps its absolute corridor label in the same DOM unit');
 assert.match(sixLabel.getAttribute('transform'),/^translate\(-40,-50\)/,
@@ -1187,7 +1187,8 @@ for (let i = 0; i < globalSampleLines.length; i++) {
   const root = icon.parentNode;
   assert.equal(layer.children.length,1,
     lineId + ': create must mount one complete root component');
-  assert.equal(root.getAttribute('data-train-component-id'),uid);
+  assert.equal(root.getAttribute('data-train-unit-id'),uid);
+  assert.equal(root.getAttribute('data-train-component-id'),null);
   assert.equal(root.querySelector('[data-train-id="'+uid+'"]'),icon);
   assert.ok(root.querySelector('[data-train-label-for="'+uid+'"]'),
     lineId + ': destination and icon must mount atomically');
@@ -1219,7 +1220,7 @@ const emptyComponent = svgNode('g');
 emptyComponent.setAttribute('data-train-component-id','empty');
 globalOrphans.appendChild(emptyComponent);
 const duplicateComponent = svgNode('g');
-duplicateComponent.setAttribute('data-train-component-id','healthy');
+duplicateComponent.setAttribute('data-train-unit-id','healthy');
 const duplicateIcon = svgNode('circle');
 duplicateIcon.setAttribute('data-train-id','healthy');
 duplicateComponent.appendChild(duplicateIcon);
