@@ -315,8 +315,6 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     label.setAttribute("y", ty);
     label.setAttribute("font-size", "16");
     label.setAttribute("fill", "#4A4A4A");
-    label.setAttribute("font-family", "inherit"); // 站名用像素字体（与全局一致）
-    label.setAttribute("font-weight", "400");
     label.setAttribute("text-anchor", anchor);
     // 左右侧站名垂直居中于圆点（top/bottom 保持基线在圆点上下方）
     if (o.junctionPlacement || (side !== "top" && side !== "bottom"))
@@ -490,7 +488,6 @@ function _isTrainArtworkFailureActive(trainUid, p) {
               nameText.setAttribute("font-size", isMobileView
                 ? window.StationInfoLayout.fontSizes.badge.mobile
                 : window.StationInfoLayout.fontSizes.badge.desktop);
-              nameText.setAttribute("font-weight", "400");
               nameText.setAttribute("fill", window.StationInfoLayout.textColor(badgeFill));
               nameText.textContent = part.label;
               glyph.appendChild(nameText);
@@ -524,7 +521,6 @@ function _isTrainArtworkFailureActive(trainUid, p) {
             extraLabel.setAttribute("font-size", isMobileView
               ? window.StationInfoLayout.fontSizes.extra.mobile
               : window.StationInfoLayout.fontSizes.extra.desktop);
-            extraLabel.setAttribute("font-family", "inherit");
             extraLabel.setAttribute("font-weight", "700");
             extraLabel.setAttribute("fill", "#4A4A4A");
             // Unlike-name transfers (including walking transfers) use an
@@ -545,7 +541,6 @@ function _isTrainArtworkFailureActive(trainUid, p) {
             badgePlan.overflowRow * window.StationInfoLayout.pitch + window.StationInfoLayout.pitch / 2);
           overflowText.setAttribute("dominant-baseline", "central");
           overflowText.setAttribute("font-size", window.StationInfoLayout.fontSizes.overflow);
-          overflowText.setAttribute("font-weight", "400");
           overflowText.setAttribute("fill", "var(--text-muted)");
           overflowText.textContent = badgePlan.moreText;
           badgeGroup.appendChild(overflowText);
@@ -1323,8 +1318,6 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           _bNameEl.setAttribute("text-anchor", "middle");
           _bNameEl.setAttribute("font-size", "10");
           _bNameEl.setAttribute("fill", bColor);
-          _bNameEl.setAttribute("font-weight", "400");
-          _bNameEl.setAttribute("font-family", "inherit");
           _bNameEl.textContent = _shortName;
           stationInfoLayer.appendChild(_bNameEl);
           } // else（竖列现状）闭合
@@ -3132,7 +3125,6 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       var labelText=document.createElementNS(ns,'text');
       labelText.setAttribute('x',0);labelText.setAttribute('y',4);
       labelText.setAttribute('text-anchor','middle');labelText.setAttribute('font-size','12');
-      labelText.setAttribute('font-weight','400');
       labelText.setAttribute('fill','#334155');
       labelText.textContent='+'+(ids.length-1);
       badge.appendChild(labelText);
@@ -3745,7 +3737,6 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     ldir.setAttribute("y", String(_labelY));
     ldir.setAttribute("text-anchor", "start");
     ldir.setAttribute("font-size", _sixLane ? "10" : "11");
-    ldir.setAttribute("font-weight", "400");
     ldir.setAttribute("dominant-baseline", "central");
     ldir.setAttribute("fill", "#555");
     ldir.setAttribute("class", "train-label-dir");

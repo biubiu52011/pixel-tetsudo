@@ -89,6 +89,8 @@
 
 /* SVG route labels inherit the same language-specific pixel family as the page. */
 .tp-line-map svg { font-family: var(--pixel-font, 'Fusion Pixel'), 'Courier New', monospace; }
+/* 普通站名、车次目的地与折叠徽标共享常规字重，例外由各文字节点覆盖。 */
+.tp-line-map svg .station-info-layer, .tp-line-map svg .train-layer { font-weight: 400; }
 /* The bundled pixel font has a regular face only: don't synthesize bold glyphs
    inside the moving, scaled SVG coordinate system. */
 .tp-line-map svg text { font-synthesis: none; }

@@ -447,11 +447,13 @@ test('horizontal left and right branches keep name first and icons below with ou
     const title=painted.find(x=>x.tag==='title');
     assert.ok(main&&img&&text&&title);
     assert.equal(text.attrs['font-size'],'12');
-    assert.equal(text.attrs['font-family'],main.attrs['font-family']);
+    assert.equal(text.attrs['font-family'],undefined,'external transfer inherits the SVG pixel family');
+    assert.equal(main.attrs['font-family'],undefined,'station name inherits the same family');
     assert.equal(main.attrs.fill,'#4A4A4A');
     assert.equal(text.attrs.fill,main.attrs.fill);
     assert.equal(text.attrs['font-weight'],'700');
-    assert.equal(main.attrs['font-weight'],'400');
+    assert.equal(main.attrs['font-weight'],undefined,'normal station weight is inherited from the info layer');
+    assert.match(cssSource,/\.tp-line-map svg \.station-info-layer,\s*\.tp-line-map svg \.train-layer\s*\{\s*font-weight:\s*400\s*;/);
     assert.equal(text.attrs.textLength,undefined);
     assert.equal(text.attrs.lengthAdjust,undefined);
     assert.match(cssSource,/text\.station-transfer-destination\s*\{\s*font-synthesis:\s*weight\s*;/);
@@ -794,3 +796,13 @@ test('wide UenoTokyo text badge affects only its own row, keeping both edges com
   }
 });
 
+
+test('normal SVG labels inherit typography while named-transfer emphasis stays local',()=>{
+  assert.match(cssSource,/\.tp-line-map svg\s*\{\s*font-family:\s*var\(--pixel-font/);
+  assert.match(cssSource,/\.tp-line-map svg \.station-info-layer,\s*\.tp-line-map svg \.train-layer\s*\{\s*font-weight:\s*400\s*;/);
+  assert.match(cssSource,/\.tp-line-map svg text\s*\{\s*font-synthesis:\s*none\s*;/);
+  assert.match(cssSource,/text\.station-transfer-destination\s*\{\s*font-synthesis:\s*weight\s*;/);
+  assert.match(rendererSource,/extraLabel\.setAttribute\("font-weight", "700"\)/);
+  assert.doesNotMatch(rendererSource,/(?:label|nameText|extraLabel|overflowText|_bNameEl|labelText|ldir)\.setAttribute\(["']font-family["'],\s*["']inherit["']\)/);
+  assert.doesNotMatch(rendererSource,/(?:label|nameText|overflowText|_bNameEl|labelText|ldir)\.setAttribute\(["']font-weight["'],\s*["']400["']\)/);
+});

@@ -31,6 +31,9 @@
 - 第六批 OPT-05/06：第五批修正 CI 46685971974 success。新图标 data-train-id 仅为角色标记（空值），完整身份由父组件 data-train-unit-id 提供；旧非空值兼容及失配检查保留。增量索引、失效清理、PNG失败恢复、折叠碰撞及弹窗读取统一图标身份入口；身份缓存/更新集合使用无原型对象。同步现有 PNG 完整组件及折叠测试，原有折叠徽标 data-train-fold-badge 及成员数组不改。四类常规身份属性值按八线原始样本由151564降至37891字节，累计理论减少113673字节（75%，不含属性名、折叠徽标及其他属性）；不等于内存或网络收益。
 - 本地 Node v22 对照实际 helper、prune、创建语句片段和测试 blob SHA，扩展组件身份测试3/3通过，覆盖长键、特殊字符串、重复、失配、孤立节点、旧身份及取消动画。完整 Git 检出仍因 DNS 失败，未本地运行完整 PNG/折叠/浏览器回归；本批 CI 待回读。同步 trains.html 指纹，未改 SQL、canonical、PNG 映射或手动生产部署；SVG样式继承及全站验收待处理。
 
+- 第七批 OPT-02/04：第六批 CI 46698580287 success。现有 trains.css 的 SVG 像素字体规则继续作为家族所有者；station-info-layer/train-layer 统一400字重，删除 renderer 中9处重复字体属性设置，保留外部换乘目的地700及 font-synthesis 特例、ThroughChip 自身及其测量字体、轨道文字和描边/颜色/位置。同步原视觉契约测试（验证默认字重继承、字体家族、粗体特例及无重复属性），更新 trains.html JS/CSS 资源指纹。
+- 本地 Chromium 对八个用户原始 SVG 快照离线回放，按对应普通文字规则删除属性（排除 through-chip），Keisei124、Joban71、Tokaido64、Kanamachi9、Chuo107、Keikyu157、Tobu65、Yamanote96，合计693个属性；4种语言字体变量×420/1024px视口×8线路共64组，所有 text/tspan 的计算字体、字重、字号、合成、填充、描边、对齐及 getBBox 一致。测试为后备字体、局部样式与原始快照，并非现役完整页面/真实四语翻译或正式像素字体验收；GitHub DNS仍失败，未运行完整库 Node 回归。本批 CI 待回读。无 SQL、canonical、PNG、生产手动部署修改。
+
 ### GLOBAL-TRAIN-DUTY-20261201 — 全局待发车与折返运用（PARTIAL / P1）
 
 - 2026-12-01 生产只读：104574模板/238线路键；12685模板含前后引用（26线路键），8143有前序、8083有后续；1632含 physical_service_key，1433含 revision_id。train_operation_mappings 8300全部 unverified，185具完整到发端点和分钟字段。
