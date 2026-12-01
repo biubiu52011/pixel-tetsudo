@@ -239,7 +239,7 @@ test('Access shared corridor operation suffixes, even-to-odd pairing and artwork
 
 test('Access legacy source-family candidate output keeps SQL provenance and blocks conflicting Local source trips',()=>{
  const edge=read('supabase/functions/train-runs/index.ts');
- const a=edge.indexOf('function keiseiLegacyLocalConflict('),b=edge.indexOf('/**\n * Read recurring SQL timetable templates',a);
+ const a=edge.indexOf('function keiseiLegacyLocalConflict('),b=edge.indexOf('// KMM identifiers are imported template keys',a);
  assert.ok(a>=0&&b>a);
  const {keiseiLegacyLocalConflict,attachKeiseiSourceFamilyReference}=new Function(edge.slice(a,b).replace(/: any\[\]/g,'').replace(/: any\b/g,'')+'\nreturn {keiseiLegacyLocalConflict,attachKeiseiSourceFamilyReference};')();
  const run={line_id:'NaritaSkyAccess',operator:'Keisei',network_key:'odpt.Railway:Keisei.NaritaSkyAccess',timetable_provenance:'data/timetables/NaritaSkyAccess-manual.js',timetable_validity:'undated_not_current_verified',timetable_date_verified:false,vehicle_mapping_level:'unresolved',vehicle_type_label:null,vehicle_plan_confirmed:false,train_number:'1131Nb',train_type:'odpt.TrainType:Keisei.Local',service_date:'2026-12-01',calendar_type:'weekday',rail_direction:'odpt.RailDirection:Outbound',destination_station:'odpt.Station:Keisei.NaritaSkyAccess.InbaNihonIdai',stops:[{station_urn:'odpt.Station:Keisei.Main.KeiseiTakasago',departure_time:'11:00'},{station_urn:'odpt.Station:Keisei.NaritaSkyAccess.InbaNihonIdai',arrival_time:'11:25'}]};
@@ -287,7 +287,7 @@ test('Oshiage pinned historical native-number artwork is representative only',()
  assert.equal(art('1223N','RapidLimitedExpress',{timetableDateVerified:true}).iconSrc,'');
  const edge=read('supabase/functions/train-runs/index.ts');
  assert.match(edge,/OSHIAGE_ARCHIVE_SOURCE_SCOPE_CONFLICT/);
- const a=edge.indexOf('function keiseiLegacyLocalConflict('),b=edge.indexOf('/**\n * Read recurring SQL timetable templates',a);
+ const a=edge.indexOf('function keiseiLegacyLocalConflict('),b=edge.indexOf('// KMM identifiers are imported template keys',a);
  const attach=new Function(edge.slice(a,b).replace(/: any\[\]/g,'').replace(/: any\b/g,'')+'\nreturn attachKeiseiSourceFamilyReference;')();
  const run={line_id:'KeiseiOshiage',operator:'Keisei',network_key:'odpt.Railway:Keisei.Oshiage',timetable_provenance:'mini-tokyo-3d:keisei-oshiage.json@1c26f4d963766a',plan_source:'sql-keisei-oshiage-historical-reference',source_revision_date:'2025-12-18',timetable_validity:'undated_not_current_verified',timetable_date_verified:false,vehicle_mapping_level:'unresolved',vehicle_plan_confirmed:false,train_number:'505T',rail_direction:'odpt.RailDirection:Outbound',train_type:'odpt.TrainType:Keisei.Local',calendar_type:'weekday',service_date:'2026-12-01',stops:[{},{}]};
  const rule={network_key:'KeiseiOshiage',operator:'Toei',code_pattern:'PLAN:THROUGH-Asakusa-87',effective_from:'2026-10-16',source_id:591,vehicle_candidates:['都営5500形'],plan_scope:{planOnly:true,overridePlan:true,lineIds:['KeiseiOshiage'],operationPatterns:['*T']},evidence_sources:{source_type:'reference',evidence_grade:'C',source_url:'https://loo-ool.com/rail/MA/'}};

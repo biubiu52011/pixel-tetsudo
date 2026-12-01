@@ -239,6 +239,34 @@ jobs:
             node tools/audit-edge-train-runs-runtime.cjs --date="$day" --lines=KeiseiOshiage --live-only --strict > "/tmp/oshiage-$day.json" || { cat "/tmp/oshiage-$day.json"; exit 1; }
             node -e "const r=require('/tmp/oshiage-$day.json').byLine.KeiseiOshiage;console.log('$day',JSON.stringify(r));if(r.positionReplayRuns!==r.runCount||r.sourceDateVerified!==0||r.adapterRejected!==0||r.wrongLineImages!==0||!r.oshiagePositionFamilies)process.exit(1);"
           done
+      - name: Verify Kanamachi branch source-only fleet candidates and browser adapter
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse, re
+          base='https://pnupwfmgbtxqhpzsrhfn.supabase.co/functions/v1/train-runs'
+          for day,n in [('2026-12-01',178),('2026-12-05',150)]:
+              q=urllib.parse.urlencode({'line_id':'KeiseiKanamachi','service_date':day})
+              with urllib.request.urlopen(base+'?'+q,timeout=60) as r: obj=json.load(r)
+              assert obj['ok'] is True and obj['line_id']=='KeiseiKanamachi',day
+              runs=obj['runs']
+              print('Kanamachi',day,'runs',len(runs),'family references',obj.get('keisei_source_family_reference_runs'),flush=True)
+              assert len(runs)==n and len({x['train_number'] for x in runs})==n,day
+              assert obj.get('keisei_source_family_reference_runs')==n,day
+              for x in runs:
+                  assert re.fullmatch(r'KMM[0-9]{3}',x['train_number']),x['train_number']
+                  assert x['timetable_date_verified'] is False and x['vehicle_plan_confirmed'] is False and x['vehicle_mapping_level']=='source_family_candidate',x['train_number']
+                  assert x['vehicle_candidate_source_id']==4656 and x['vehicle_type_candidates']=='京成3500形（更新車） / 京成3600形 / 京成3200形',x['train_number']
+                  assert not x.get('vehicle_type_label') and not x.get('vehicle_artwork_path') and not x.get('operation_code'),x['train_number']
+                  order=['Keisei-Takasago','Shibamata','Keisei-Kanamachi']
+                  if x['rail_direction']=='odpt.RailDirection:Inbound': order.reverse()
+                  else: assert x['rail_direction']=='odpt.RailDirection:Outbound'
+                  assert [s['station_urn'].split('.')[-1] for s in x['stops']]==order,x['train_number']
+          PY
+          node --test tests/keisei-kanamachi-transfer-map.test.cjs
+          for day in 2026-12-01 2026-12-05; do
+            node tools/audit-edge-train-runs-runtime.cjs --date="$day" --lines=KeiseiKanamachi --live-only --strict > "/tmp/kanamachi-$day.json" || { cat "/tmp/kanamachi-$day.json"; exit 1; }
+            node -e "const r=require('/tmp/kanamachi-$day.json').byLine.KeiseiKanamachi;console.log('$day',JSON.stringify(r));if(r.sourceDateVerified!==0||r.adapterRejected!==0||r.wrongLineImages!==0)process.exit(1);"
+          done
       - name: Recover official Keikyu connection timetable source metadata
         if: always()
         continue-on-error: true
