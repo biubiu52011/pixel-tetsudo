@@ -2990,7 +2990,12 @@
           for (var ti = 0; ti < data.length; ti++) {
             var _tt = data[ti];
             if (!_tt) continue;
-            var rk = extractRailwayKey(_tt["odpt:railway"]) || "_";
+            // SQL response ownership is the requested map line, not the
+            // provider railway URN. A cross-line projection retains its source
+            // railway for provenance but must enter the requested line's index.
+            var rk = _tt._positionSource === "supabase-train-run" &&
+              _tt._sqlLineId && allLines[_tt._sqlLineId]
+              ? _tt._sqlLineId : extractRailwayKey(_tt["odpt:railway"]) || "_";
             (idx[rk] = idx[rk] || []).push(_tt);
           }
           timetableIndex[op] = idx;

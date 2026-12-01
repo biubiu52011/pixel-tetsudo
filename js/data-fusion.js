@@ -1157,6 +1157,10 @@
       if (!Array.isArray(rows)) return;
       var opIdx = idx[op] = {};
       rows.forEach(function(t) {
+        if(t && t._positionSource === "supabase-train-run" && t._sqlLineId){
+          opIdx[t._sqlLineId]=true;
+          return;
+        }
         var rw = t && t["odpt:railway"];
         if (!rw) return;
         var raw = String(rw);
@@ -2681,7 +2685,7 @@
       var currentSql = identity && shared.some(function(tt) {
         var actual = client.parseRailwayIdentity(tt);
         return tt._positionSource === "supabase-train-run" && tt._serviceDate === date &&
-          actual && actual.key === identity.key;
+          (tt._sqlLineId ? tt._sqlLineId === lineId : actual && actual.key === identity.key);
       });
       if (currentSql && !_positionLoadedAt[lineId]) {
         var sharedStatus = client.getTrainRunStatus && client.getTrainRunStatus(lineId);

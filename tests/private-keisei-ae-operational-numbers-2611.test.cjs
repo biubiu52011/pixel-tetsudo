@@ -154,3 +154,55 @@ test('Skyliner archived source projects only physical shared edges, not the Saku
  assert.match(read('supabase/functions/train-runs/index.ts'),/archive-mini-tokyo-3d-20251218/);
  assert.match(read('supabase/functions/train-runs/index.ts'),/historical-source-number-not-current-verified/);
 });
+
+test('Skyliner SQL map ownership survives shared ODPT pool and both directions render AE PNG',()=>{
+ const vm=require('node:vm');
+ const win={ODPTClient:{LINE_RAILWAY_CODE:{Keisei:'Main',NaritaSkyAccess:'NaritaSkyAccess'},LINE_TO_OPERATOR:{Keisei:'Keisei',NaritaSkyAccess:'Keisei'}}};
+ const timestamp=Date.parse('2026-12-01T06:40:00Z');
+ class FrozenDate extends Date {constructor(...args){super(...(args.length?args:[timestamp]));}static now(){return timestamp;}}
+ const ctx=vm.createContext({window:win,Date:FrozenDate,console:{log(){},warn(){},debug(){},error(){}}});
+ for(const path of ['data/core/runtime-config.js','data/core/major-vehicle-fleet-presets.js','data/timetables/vehicle-garage-png-map.js','data/timetables/train-number-png-ranges.js','js/train-vehicle.js','js/train-position-estimator.js'])
+  vm.runInContext(read(path),ctx,{filename:path});
+ const data=JSON.parse(read('data/core/railway_data.compact.json')).lines;
+ const api=read('data/api/odpt-unified.js');
+ const begin=api.indexOf('    function _dbStopClock('),end=api.indexOf('    function getTimetableIdentity(',begin);
+ assert.ok(begin>=0&&end>begin);
+ const adapter=vm.createContext({LINE_TO_OPERATOR:{},LINE_RAILWAY_CODE:{}});
+ vm.runInContext(api.slice(begin,end),adapter);
+ const rows=[
+  // Historical source clocks recovered from SQL revision 15.
+  ['14AE00','Inbound', [['NaritaAirportTerminal1',null,'14:59'],['NaritaAirportTerminal2and3','15:02','15:02'],['Nippori','15:38','15:39'],['KeiseiUeno','15:43',null]]],
+  ['15AE05','Outbound',[['KeiseiUeno',null,'15:00'],['Nippori','15:03','15:05'],['NaritaAirportTerminal2and3','15:42','15:43'],['NaritaAirportTerminal1','15:45',null]]]
+ ];
+ const make=(line,row)=>adapter._trainRunToTimetable({
+  line_id:line,service_date:'2026-12-01',calendar_type:'weekday',service_id:'odpt.Calendar:Weekday',
+  operator:'Keisei',network_key:'odpt.Railway:Keisei.NaritaSkyAccess',train_number:row[0],
+  rail_direction:'odpt.RailDirection:'+row[1],train_type:'odpt.TrainType:Keisei.Skyliner',
+  source_revision_date:'2025-12-18',timetable_date_verified:false,timetable_validity:'undated_not_current_verified',
+  timetable_provenance:'mini-tokyo-3d:keisei-naritaskyaccess.json@1c26f4d963766a',
+  plan_source:'sql-keisei-skyliner-historical-reference',vehicle_type_candidates:'AE形',
+  vehicle_mapping_level:'source_single_type_candidate',
+  destination_station:'odpt.Station:Keisei.NaritaSkyAccess.'+row[2].at(-1)[0],
+  stops:row[2].map(s=>({station_urn:'odpt.Station:Keisei.NaritaSkyAccess.'+s[0],arrival_time:s[1],departure_time:s[2]}))
+ });
+ const pooled={Keisei:['Keisei','NaritaSkyAccess'].flatMap(line=>rows.map(r=>make(line,r)))};
+ const out=win.TrainPositionEstimator.estimateAllPositions(data,pooled,{},null,{lineIds:['Keisei','NaritaSkyAccess']});
+ assert.ok(out.Keisei?.some(p=>p.trainNumber==='14AE00'),'Main inbound is not discarded by railway index');
+ assert.ok(out.NaritaSkyAccess?.some(p=>p.trainNumber==='15AE05'),'Access outbound survives Main activation');
+ for(const line of ['Keisei','NaritaSkyAccess'])for(const p of out[line]){
+  assert.equal(p.positionLineId,line);
+  assert.equal(p.sourceRailway,'odpt.Railway:Keisei.NaritaSkyAccess');
+  assert.equal(p.timetableDateVerified,false);
+  assert.equal(win.TrainVehicle.selectMarkerArtwork(p,false).iconSrc,'../images/列车/京成電鉄/京成電鉄_AE形.png');
+ }
+ // Exercise the production replacement predicate, not a second implementation.
+ const a=api.indexOf('                    var keep = existing.filter(function(tt) {');
+ const b=api.indexOf('                    window.ODPT_TIMETABLES[op] = keep.concat(rows);',a);
+ assert.ok(a>=0&&b>a);
+ const replace=new Function('existing','lineId','identity','parseRailwayIdentity',api.slice(a,b)+'return keep;');
+ for(const line of ['Keisei','NaritaSkyAccess']){
+  const kept=replace(pooled.Keisei,line,{key:'Keisei.NaritaSkyAccess'},()=>({key:'Keisei.NaritaSkyAccess'}));
+  assert.equal(kept.length,2);
+  assert.ok(kept.every(t=>t._sqlLineId!==line));
+ }
+});

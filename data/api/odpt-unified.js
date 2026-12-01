@@ -2756,6 +2756,11 @@
                     if (!window.ODPT_TIMETABLES) window.ODPT_TIMETABLES = {};
                     var existing = window.ODPT_TIMETABLES[op] || [];
                     var keep = existing.filter(function(tt) {
+                        // Replace only the requested SQL view. Another map
+                        // may legitimately have the same original railway URN
+                        // (e.g. Skyliner on Main and Sky Access).
+                        if(tt && tt._positionSource === "supabase-train-run" && tt._sqlLineId)
+                            return tt._sqlLineId !== lineId;
                         var actual = parseRailwayIdentity(tt);
                         return !(actual && actual.key === identity.key);
                     });
