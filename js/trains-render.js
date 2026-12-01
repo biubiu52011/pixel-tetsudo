@@ -192,6 +192,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       _bg.setAttribute("fill", "#fff");
       _bg.setAttribute("stroke", "none");
       _bg.setAttribute("data-station-index", o.si);
+      _bg.setAttribute("data-station-id", String(o.stationId || ""));
       nodeLayer.appendChild(_bg);
       // 左半弧（金色=有乐町线色，和左边线一致）
       var _arcLeft = document.createElementNS(svgNS, "path");
@@ -219,6 +220,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       circle.setAttribute("stroke", color);
       circle.setAttribute("stroke-width", "2");
       circle.setAttribute("data-station-index", o.si);
+      circle.setAttribute("data-station-id", String(o.stationId || ""));
       nodeLayer.appendChild(circle);
     }
 
@@ -414,8 +416,6 @@ function _isTrainArtworkFailureActive(trainUid, p) {
             var part = slot.part, line = part.item;
             var partX = badgeX(slot);
             var by = iy0 + slot.row * window.StationInfoLayout.pitch;
-            var glyph = document.createElementNS(svgNS, "g");
-            itemGroup.appendChild(glyph);
             if (line.image) {
               var img = document.createElementNS(svgNS, "image");
               img.setAttribute("href", line.image);
@@ -424,8 +424,11 @@ function _isTrainArtworkFailureActive(trainUid, p) {
               img.setAttribute("y", by);
               img.setAttribute("width", ICON);
               img.setAttribute("height", ICON);
-              glyph.appendChild(img);
+              itemGroup.appendChild(img);
             } else {
+              // 文本徽章仍将背景和文字作为一组；单图无需额外容器。
+              var glyph = document.createElementNS(svgNS, "g");
+              itemGroup.appendChild(glyph);
               var rect = document.createElementNS(svgNS, "rect");
               rect.setAttribute("x", partX);
               rect.setAttribute("y", by);

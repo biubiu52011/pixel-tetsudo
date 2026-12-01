@@ -82,6 +82,8 @@
 因此 `through-chip.js` 和 `train-track-layout.js` 是现役所有者，并非废弃转发壳。不得将
 它们的算法吸收进页面，也不得声称列车页只加载 `trains-data.js` 和 `trains-render.js`。
 
+站点圆环的 `data-station-index` 仅为局部几何索引，不能作为全 SVG 的唯一身份；`data-station-id` 标记 canonical 车站，实际同站不同坐标由现有站点+坐标去重处理。换乘语义组保留 title/ARIA，真实图片直接挂载，文本徽章保留背景+文字组。
+
 ## 5. 页面脚本链
 
 - `home.html`：加载器/配置 -> 身份与翻译 -> ODPT/运行情报 -> 融合 -> 路线/时刻表/搜索 -> 观光/历史。

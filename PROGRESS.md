@@ -15,6 +15,9 @@
 - OPT-07/08：现有 TrainsDetailLoader 已按线路及直接共轨伙伴选择资源并缓存，无需第二加载器。修复同批脚本失败时提前拒绝、并发重试可能重复注入仍在途脚本的竞态：等待全部 load/error 结束后拒绝，清除失败标签，保留成功缓存，失败不启动下一批。保留原有批大小、顺序及作用域。依赖脚本在前序失败后的实际执行副作用仍需独立浏览器验证。
 - 本地 Node v22：以 Git blob 9b9d59624ed7 原文件复现两个新用例失败；修改后 `node --check js/trains-detail-loader.js` 和 `node --test tests/train-detail-loader-retry.test.cjs`（2/2）通过，提交 blob 与本地验证 SHA 一致。完整 Git 检出因 DNS 不可用，未执行全库 Node、页面及浏览器回归。同步 trains.html 缓存键；其余 OPT 项未完成，不降低测试门禁，不修改铁路数据、SQL、PNG 规则或手动生产部署。
  
+- 第二批 OPT-03/04：八线原始快照实测238个仅含一张 image 且无属性的 g（Keisei21、Joban49、Tokaido33、Kanamachi3、Chuo3、Keikyu22、Tobu4、Yamanote103）。直接挂到原语义换乘组；保留文本徽章组、坐标、ARIA、href/xlink 兼容及绘制顺序。相同快照理论 SVG 3249→3011，非实测运行性能。普通及共轨站点圆环追加 canonical data-station-id，局部 data-station-index 不变；中央本线局部索引1–4各出现两次，不当作全局唯一身份，未发现现有定位错误证据。现有 renderer 站点+坐标去重及业务逻辑保留。轨道合并待验证半透明叠加和分支边界，身份去重尚未实施。
+- 上一批 CI 46673115580 success。本批本地 Node v22 对实际变更前后两个源码块进行新专项测试，旧块0/2、新块2/2；源块及测试 Git blob SHA 与本地一致。完整仓库检出仍因 DNS 失败，未执行全库及浏览器回归；同步 trains.html 资源指纹，不改铁路数据/SQL/PNG/生产部署。
+
 ### GLOBAL-TRAIN-DUTY-20261201 — 全局待发车与折返运用（PARTIAL / P1）
 
 - 2026-12-01 生产只读：104574模板/238线路键；12685模板含前后引用（26线路键），8143有前序、8083有后续；1632含 physical_service_key，1433含 revision_id。train_operation_mappings 8300全部 unverified，185具完整到发端点和分钟字段。
