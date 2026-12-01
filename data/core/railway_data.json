@@ -21679,6 +21679,13 @@
           "toStation": "Matsudo",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Kanamachi",
+          "lineId": "KeiseiKanamachi",
+          "toStation": "Keisei-Kanamachi",
+          "type": "out",
+          "note": ""
         }
       ],
       "nameZh": "常磐缓行线",
@@ -27044,7 +27051,7 @@
         {
           "station": "Keisei-Takasago",
           "lineId": "KeiseiKanamachi",
-          "type": "in",
+          "type": "out",
           "note": ""
         },
         {
@@ -40498,13 +40505,20 @@
         {
           "station": "Keisei-Takasago",
           "lineId": "Keisei",
-          "type": "in",
+          "type": "out",
           "note": ""
         },
         {
           "station": "Keisei-Takasago",
           "lineId": "NaritaSkyAccess",
-          "type": "in",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Keisei-Kanamachi",
+          "lineId": "JobanLocal",
+          "toStation": "Kanamachi",
+          "type": "out",
           "note": ""
         }
       ],
@@ -40659,7 +40673,7 @@
         {
           "station": "Keisei-Takasago",
           "lineId": "KeiseiKanamachi",
-          "type": "in",
+          "type": "out",
           "note": ""
         },
         {
