@@ -82,9 +82,10 @@ test('canonical Tobu map generates actual SVG Y coordinates from the existing ge
    createElement:()=>({getContext:()=>null}),
    fonts:{status:'loaded'},body:{}
  };
+ // In the browser window.GEOM is also the global GEOM binding.
+ // Mirror that relationship in the VM instead of duplicating stale tokens.
  const ctx={window,document,console,
-   GEOM:{BRANCH_STUB:24,BRANCH_COL_W:96,MAIN_BASE_W_MAX:297,MOBILE_CONTENT_W:297,
-     CANVAS_WIDTH:420,CANVAS_GUTTER:24,CANVAS_MAX_CONTENT_SCALE:1.2},
+   get GEOM(){return window.GEOM;},
    _isMobileView:()=>true};
  vm.runInNewContext(data,ctx,{filename:'trains-data.js',timeout:15000});
  vm.runInNewContext(throughSource,ctx,{filename:'through-chip.js',timeout:15000});
@@ -167,6 +168,8 @@ test('canonical Tobu map generates actual SVG Y coordinates from the existing ge
  assert.equal(g.mapFork.elbows['2-3'].y,g.stationCoords[3].y);
  assert.equal(edge(1,2),false,'no Tokyo-Skytree to Oshiage fake line');
  assert.ok(g.stationCoords.every(p=>p.x>=0&&p.x<=g.layoutWidth&&p.y>=0&&p.y<=g.layoutHeight));
+ assert.ok([g.canvasScale,g.canvasOffsetX,g.canvasOffsetY,g.svgW,g.svgH].every(Number.isFinite),
+   'shared production geometry must generate finite SVG transforms');
  assert.ok(g.stationCoords.every(p=>
    g.canvasOffsetX+p.x*g.canvasScale>=0 &&
    g.canvasOffsetX+p.x*g.canvasScale<=g.svgW &&
