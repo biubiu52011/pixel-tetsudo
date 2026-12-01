@@ -104,18 +104,80 @@ const txReports=args.includes('--tx-reports');
 if(txReports&&(!liveOnly||lines.length!==1||lines[0]!=='TsukubaExpress'))
   throw Error('--tx-reports requires --live-only --lines=TsukubaExpress');
 const positionReplay=args.includes('--position-replay')||txReports;
+const accessReplay=liveOnly&&lines.includes('NaritaSkyAccess');
 let replayClock=0;
 class ReplayDate extends Date {
   constructor(...a){super(...(a.length?a:[replayClock]));}
   static now(){return replayClock;}
 }
 let estimatorWindow=null;
-if(positionReplay){
+if(positionReplay||accessReplay){
   estimatorWindow={...runtime.window,RuntimeConfig:stationContext.window.RuntimeConfig};
   vm.runInNewContext(estimatorSource,{window:estimatorWindow,Date:ReplayDate,
     console:{log(){},debug(){},warn(){},error(){}}},{filename:'production-position-estimator',timeout:15000});
   if(typeof estimatorWindow.TrainPositionEstimator?.estimateLinePositions!=='function')
     throw Error('Position estimator not loaded');
+}
+// Reuse the production physical route helper; the source includes Main-line
+// stops that are legitimately outside the Sky Access display.
+const skylinerFrom=estimatorSource.indexOf('  function skylinerRouteProjection(');
+const skylinerTo=estimatorSource.indexOf('  function compileTrainRun(',skylinerFrom);
+if(skylinerFrom<0||skylinerTo<=skylinerFrom)throw Error('Skyliner route helper moved');
+vm.runInContext(estimatorSource.slice(skylinerFrom,skylinerTo),stationContext);
+function accessArchiveRoute(line,tt){
+  if(line!=='NaritaSkyAccess'||!stationContext.isHistoricalSkylinerReference(tt,line))return null;
+  return stationContext.skylinerRouteProjection(line,railway.lines[line],railway.lines);
+}
+function sourceStationMatches(line,tt,s,canonicalKeys){
+  const urn=s['odpt:departureStation']||s['odpt:arrivalStation'];
+  const key=stationContext.extractStationKey(urn);
+  const route=accessArchiveRoute(line,tt);
+  if(route)return String(urn).startsWith('odpt.Station:Keisei.NaritaSkyAccess.')&&
+    Object.prototype.hasOwnProperty.call(route.index,String(key).toLowerCase().replace(/[-_\s]/g,''));
+  return canonicalKeys.has(stationContext.normalizeStationKey(key,line));
+}
+// Actual estimator samples inside original stop-clock intervals, including
+// source itineraries clipped at a shared-track boundary. Record off-map and
+// neutral separately instead of treating all as absent artwork.
+function replayAccessRun(line,run,tt,result){
+  const l=railway.lines[line],ss=run.stops;
+  const route=accessArchiveRoute(line,tt);
+  const first=ss[0].departure_minute??ss[0].arrival_minute;
+  const last=ss[ss.length-1].arrival_minute??ss[ss.length-1].departure_minute;
+  if(!Number.isFinite(first)||!Number.isFinite(last)||last<=first)throw Error('invalid source interval');
+  const dateBase=Date.parse(day+'T00:00:00+09:00'),est=estimatorWindow.TrainPositionEstimator;
+  const numbers=String(run.train_number||'');
+  const family=/AE/.test(numbers)?'AE':(/[KHNT](?:[ab])?$/.exec(numbers)||['other'])[0].slice(0,1);
+  const stats=result.accessPositionFamilies[family]||={runs:0,visibleRuns:0,pngRuns:0,neutralOnlyRuns:0,offMapRuns:0,visibleSamples:0,pngSamples:0,images:{}};
+  stats.runs++;
+  let visible=0,png=0;
+  const minutes=[0.1,0.3,0.5,0.7,0.9].map(x=>first+(last-first)*x);
+  for(const minute of minutes){
+    replayClock=dateBase+minute*60000;
+    if(est.getCurrentServiceDate()!==day)continue;
+    const ps=est.estimateLinePositions(line,l,[tt],{},l.operator,railway.lines);
+    if(ps.length>1)throw Error('duplicate projected positions');
+    if(!ps.length)continue;
+    const z=ps[0];
+    if(!Number.isInteger(z.stationIndex)||z.stationIndex<0||z.stationIndex>=l.stations.length||
+       (z.segmentToIndex!=null&&(!Number.isInteger(z.segmentToIndex)||z.segmentToIndex<0||z.segmentToIndex>=l.stations.length))||
+       z.positionLineId!==line||z.estimated!==true||z.positionSource!=='supabase-train-run'||
+       z.timetableDateVerified!==false||z.vehicleIdentityStatus==='EXACT')
+      throw Error('invalid actual position projection');
+    ++visible;
+    const spec=runtime.replay(z,line);
+    if(spec.kind==='vehicle'&&spec.iconSrc){
+      if(spec.planned!==true||garage.isQuarantinedPng(spec.iconSrc)||
+         !fs.existsSync(path.resolve(root,'pages',spec.iconSrc)))throw Error('invalid reference PNG');
+      if(family==='N'&&(z.stationIndex>4||(z.segmentToIndex!=null&&z.segmentToIndex>4)))throw Error('N fleet east of shared segment');
+      if(route&&!spec.iconSrc.endsWith('/京成電鉄_AE形.png'))throw Error('archived AE projected wrong model');
+      ++png;stats.images[spec.iconSrc]=(stats.images[spec.iconSrc]||0)+1;
+    }
+  }
+  stats.visibleSamples+=visible;stats.pngSamples+=png;
+  if(visible)stats.visibleRuns++;else stats.offMapRuns++;
+  if(png)stats.pngRuns++;else if(visible)stats.neutralOnlyRuns++;
+  ++result.positionReplayRuns;result.positionReplaySamples+=visible;
 }
 function replaySourceRun(line,run,tt){
   const l=railway.lines[line],ss=run.stops;
@@ -225,6 +287,7 @@ function position(run,tt){
     _sqlVerifiedPublishedVehicleType:tt._sqlVerifiedPublishedVehicleType,
     _sqlVerifiedPublishedVehicleSourceUrl:tt._sqlVerifiedPublishedVehicleSourceUrl,
     _sqlPublishedNumberFleetReference:tt._sqlPublishedNumberFleetReference,
+    planSource:tt._planSource,
     vehicleIdentityStatus:'UNKNOWN',vehicleResolvedUpstream:false,
     vehicleResolvedFromRealtime:false,actualVehicleConfirmed:false,
     vehicleType:tt.vehicleType
@@ -244,6 +307,7 @@ async function fetchLine(line){
     sourceTemplateIdsSeen:0,sourceTemplatesNotEmitted:[],
     numberVerificationStatuses:{},timetableValidities:{},positionReplayRuns:0,positionReplaySamples:0};
   if(txReports){result.txReported=0;result.txReportedModels={};}
+  if(line==='NaritaSkyAccess'&&accessReplay)result.accessPositionFamilies={};
   report.byLine[line]=result;
   let body;
   try {
@@ -290,7 +354,7 @@ async function fetchLine(line){
       minorIssue(line,'edge_row_identity_mismatch',number);continue;
     }
     if(run.vehicle_plan_confirmed===true)++result.sourceConfirmedPlan;
-    if(run.vehicle_mapping_level==='source_single_type_candidate')++result.sourceCandidate;
+    if(['source_single_type_candidate','source_family_candidate'].includes(run.vehicle_mapping_level))++result.sourceCandidate;
     if(run.vehicle_artwork_path)++result.sourcePng;
     if(!Array.isArray(run.stops)||run.stops.length<2){
       ++result.adapterRejected;continue;
@@ -322,7 +386,9 @@ async function fetchLine(line){
          JSON.stringify(ref)!==JSON.stringify(tt._sqlPublishedNumberFleetReference))
         minorIssue(line,'tx_dated_report_identity_or_adapter',number);
     }
-    if(positionReplay&&(!txReports||run.published_number_fleet_reference?.source==='sql-tx-dated-community-model')){
+    if(line==='NaritaSkyAccess'&&accessReplay){
+      try{replayAccessRun(line,run,tt,result);}catch(e){minorIssue(line,'access_estimator:'+String(e.message||e).slice(0,150),number);}
+    }else if(positionReplay&&(!txReports||run.published_number_fleet_reference?.source==='sql-tx-dated-community-model')){
       try{
         result.positionReplaySamples+=replaySourceRun(line,run,tt);
         ++result.positionReplayRuns;
@@ -334,8 +400,7 @@ async function fetchLine(line){
       const stops=tt['odpt:trainTimetableObject'];
       if(!Array.isArray(stops)||stops.length!==run.stops.length)
         minorIssue(line,'adapter_stop_count_mismatch',number);
-      else if(canonicalKeys&&stops.some(s=>!canonicalKeys.has(stationContext.normalizeStationKey(
-        stationContext.extractStationKey(s['odpt:departureStation']||s['odpt:arrivalStation']),line))))
+      else if(canonicalKeys&&stops.some(s=>!sourceStationMatches(line,tt,s,canonicalKeys)))
         minorIssue(line,'unmatched_estimator_station_key',number);
     }
     if(tt._sqlVehicleArtworkPath)++result.clientPng;
@@ -347,7 +412,7 @@ async function fetchLine(line){
       minorIssue(line,'date_verified_lost',number);
     if(tt._sqlVehicleMappingLevel!==(run.vehicle_mapping_level||'unresolved'))
       minorIssue(line,'mapping_level_lost',number);
-    if(run.vehicle_mapping_level==='source_single_type_candidate' && tt.vehicleType)
+    if(['source_single_type_candidate','source_family_candidate'].includes(run.vehicle_mapping_level) && tt.vehicleType)
       minorIssue(line,'candidate_promoted_to_exact',number);
     if(tt['odpt:trainNumber']!==number)
       minorIssue(line,'train_number_changed_in_adapter',number);
