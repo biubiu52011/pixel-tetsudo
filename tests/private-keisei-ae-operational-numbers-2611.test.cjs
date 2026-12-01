@@ -269,3 +269,27 @@ test('Access legacy source-family candidate output keeps SQL provenance and bloc
  assert.equal(attachKeiseiSourceFamilyReference(bad,[rule]),false);
  assert.match(edge,/result\.filter\(r => !keiseiLegacyLocalConflict\(r\)/);
 });
+
+
+test('Oshiage pinned historical native-number artwork is representative only',()=>{
+ const vm=require('node:vm'),win={},ctx=vm.createContext({window:win,Date,console:{log(){},warn(){},debug(){},error(){}}});
+ for(const path of ['data/core/major-vehicle-fleet-presets.js','data/timetables/vehicle-garage-png-map.js','data/timetables/train-number-png-ranges.js','js/train-vehicle.js'])vm.runInContext(read(path),ctx,{filename:path});
+ const p={positionLineId:'KeiseiOshiage',displayLineId:'KeiseiOshiage',sourceRailway:'odpt.Railway:Keisei.Oshiage',trainOperator:'Keisei',serviceDate:'2026-12-01',calendarType:'weekday',positionSource:'supabase-train-run',estimated:true,vehicleIdentityStatus:'UNKNOWN',timetableDateVerified:false,sourceRevisionDate:'2025-12-18',planSource:'sql-keisei-oshiage-historical-reference',stationIndex:2,segmentToIndex:3};
+ const art=(n,type='Local',extra={})=>win.TrainVehicle.selectMarkerArtwork({...p,trainNumber:n,trainType:'odpt.TrainType:Keisei.'+type,railDirection:/[02468][KHNT][ab]?$/.test(n)?'Inbound':'Outbound',...extra},false);
+ for(const [n,type,file] of [['505T','Local','都営地下鉄_5500形.png'],['1223N','RapidLimitedExpress','北総鉄道_7500形.png'],['621Ha','Local','京浜急行電鉄_600形.png'],['505K','AccessExpress','京成電鉄_3100形.png'],['709K','Local','京成電鉄_3000形.png'],['1291K','RapidLimitedExpress','京成電鉄_3000形.png']]){
+  const x=art(n,type);assert.ok(x.iconSrc.endsWith(file),n+': '+x.iconSrc);assert.notEqual(x.actualVehicleConfirmed,true);
+ }
+ assert.equal(art('KSO001').iconSrc,'');
+ assert.equal(art('1223N','AccessExpress').iconSrc,'');
+ assert.equal(art('505T','Local',{trainOwner:'Keisei'}).iconSrc,'');
+ assert.equal(art('1223N','RapidLimitedExpress',{planSource:'sql-recurring-timetable'}).iconSrc,'');
+ assert.equal(art('1223N','RapidLimitedExpress',{sourceRailway:'odpt.Railway:Keisei.Main'}).iconSrc,'');
+ assert.equal(art('1223N','RapidLimitedExpress',{timetableDateVerified:true}).iconSrc,'');
+ const edge=read('supabase/functions/train-runs/index.ts');
+ assert.match(edge,/OSHIAGE_ARCHIVE_SOURCE_SCOPE_CONFLICT/);
+ const a=edge.indexOf('function keiseiLegacyLocalConflict('),b=edge.indexOf('/**\n * Read recurring SQL timetable templates',a);
+ const attach=new Function(edge.slice(a,b).replace(/: any\[\]/g,'').replace(/: any\b/g,'')+'\nreturn attachKeiseiSourceFamilyReference;')();
+ const run={line_id:'KeiseiOshiage',operator:'Keisei',network_key:'odpt.Railway:Keisei.Oshiage',timetable_provenance:'mini-tokyo-3d:keisei-oshiage.json@1c26f4d963766a',plan_source:'sql-keisei-oshiage-historical-reference',source_revision_date:'2025-12-18',timetable_validity:'undated_not_current_verified',timetable_date_verified:false,vehicle_mapping_level:'unresolved',vehicle_plan_confirmed:false,train_number:'505T',rail_direction:'odpt.RailDirection:Outbound',train_type:'odpt.TrainType:Keisei.Local',calendar_type:'weekday',service_date:'2026-12-01',stops:[{},{}]};
+ const rule={network_key:'KeiseiOshiage',operator:'Toei',code_pattern:'PLAN:THROUGH-Asakusa-87',effective_from:'2026-10-16',source_id:591,vehicle_candidates:['都営5500形'],plan_scope:{planOnly:true,overridePlan:true,lineIds:['KeiseiOshiage'],operationPatterns:['*T']},evidence_sources:{source_type:'reference',evidence_grade:'C',source_url:'https://loo-ool.com/rail/MA/'}};
+ const good={...run};assert.equal(attach(good,[rule]),true);assert.equal(good.vehicle_type_candidates,'都営5500形');assert.equal(good.vehicle_mapping_level,'source_family_candidate');assert.notEqual(good.vehicle_plan_confirmed,true);assert.equal(attach({...run,train_number:'KSO001'},[rule]),false);assert.equal(attach({...run},[rule,rule]),false);
+});

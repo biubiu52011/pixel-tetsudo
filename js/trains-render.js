@@ -1491,7 +1491,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var title = _trainMarkerTitle(spec
       ? Object.assign({}, p, {_markerSpec:spec}) : p, lineId);
     var lang = window.currentLang || "ja";
-    if(p&&p.planSource==="sql-keisei-skyliner-historical-reference"&&p.estimated===true){
+    if(p&&["sql-keisei-skyliner-historical-reference","sql-keisei-oshiage-historical-reference"].includes(p.planSource)&&p.estimated===true){
       var referenceNote=/^zh/.test(lang)?"旧时刻表（2025-12-18）参考位置，未核验现行时刻":
         lang==="en"?"Historical timetable (2025-12-18), current schedule not verified":
         lang==="ko"?"과거 시간표(2025-12-18) 참고 위치, 현재 시간표 미확인":

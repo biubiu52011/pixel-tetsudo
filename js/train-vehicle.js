@@ -2718,7 +2718,7 @@ var VEHICLE_LINE_SCOPE_OVERRIDES = {
   "tx-TX-1000": ["TsukubaExpress"],
   "tx-TX-2000": ["TsukubaExpress"],
   "tx-TX-3000": ["TsukubaExpress"],
-  "toei-fleet-0": ["Asakusa", "Keisei", "NaritaSkyAccess"],
+  "toei-fleet-0": ["Asakusa", "Keisei", "NaritaSkyAccess", "KeiseiOshiage"],
   "toei-fleet-1": ["Mita"],
   "toei-fleet-2": ["Mita"],
   "toei-fleet-3": ["Shinjuku"],
@@ -6218,6 +6218,9 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
     var operator=line==="Asakusa"?"Toei":"Keisei";
     var rail=line==="Asakusa"?"odpt.Railway:Toei.Asakusa":
       rails[line]?"odpt.Railway:Keisei."+rails[line]:"";
+    var historicalOshiage=line==="KeiseiOshiage"&&p.planSource==="sql-keisei-oshiage-historical-reference"&&
+      p.positionSource==="supabase-train-run"&&p.estimated===true&&p.timetableDateVerified===false&&
+      p.sourceRevisionDate==="2025-12-18"&&p.sourceRailway==="odpt.Railway:Keisei.Oshiage";
     var historicalSkyliner=p.planSource==="sql-keisei-skyliner-historical-reference"&&
       p.timetableDateVerified===false&&p.positionSource==="supabase-train-run"&&
       p.estimated===true&&p.sourceRailway==="odpt.Railway:Keisei.NaritaSkyAccess"&&
@@ -6268,14 +6271,14 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       // The H working identifies Keikyu, not a particular formation.
       // Official through fleet: https://www.keikyu.co.jp/ride/train/
       model="京急600形";candidates=["京急1000形","京急600形","京急1500形"];scope="eight-car-H-family";
-    }else if(family==="T"&&line==="NaritaSkyAccess"){
+    }else if(family==="T"&&(line==="NaritaSkyAccess"||historicalOshiage)){
       model="都営5500形";candidates=[model];scope="skyaccess-T-family";
-    }else if(family==="N"&&common&&type==="Local"){
+    }else if(family==="N"&&((common&&type==="Local")||(historicalOshiage&&type!=="AccessExpress"))){
       model="北総7500形";candidates=["北総7300形","北総7500形","北総7800形","千葉ニュータウン9100形","千葉ニュータウン9200形","千葉ニュータウン9800形"];scope="hokuso-shared-N-family";
     }else if(family==="K"&&["Keisei","KeiseiOshiage","NaritaSkyAccess","Asakusa"].includes(line)){
-      if(working>=1&&working<=11&&line==="NaritaSkyAccess"&&(type==="AccessExpress"||(common&&type==="Local"))){
+      if((working>=1&&working<=11&&line==="NaritaSkyAccess"&&(type==="AccessExpress"||(common&&type==="Local")))||(historicalOshiage&&type==="AccessExpress")){
         model="京成3100形";candidates=[model];scope="skyaccess-K-family";
-      }else if(working>=51&&working<=89&&(line!=="NaritaSkyAccess"||(common&&type==="Local"))){
+      }else if((working>=51&&working<=89&&(line!=="NaritaSkyAccess"||(common&&type==="Local")))||(historicalOshiage&&type!=="AccessExpress")){
         model="京成3000形";candidates=["京成3000形","京成3100形","京成3400形","京成3700形"];
         scope="eight-car-K-family";
       }
