@@ -18,3 +18,9 @@
 - 复用 evidence_sources 4800 和 4662；54条 T/Tb 补 official_single_fleet_plan 都営5500形，52条 AccessExpress 低号段 K 补 official_model_family_plan 京成3100形，均 actual_vehicle_confirmed=false，未修改时刻、日期或实际编组。SQL readback: 365/481关联；116未关联（K/Kb 34、H 24、N/Nb 58），全部仍未验证现行时刻。
 - 当前官方站时刻表 https://keisei.ekitan.com/naritaacs/timetable/station/682-7/d1 （2026-11-21改正）；京急公开连络时刻表 https://www.keikyu.co.jp/ride/kakueki/pdf/schedule_weekday2026.pdf 、https://www.keikyu.co.jp/ride/kakueki/pdf/schedule_holiday2026.pdf 尚未完整导入或核实所有号码/站时。
 - 按 scripts/sync-page-scripts.cjs 规则重新生成 HTML script 区域；调用现有 build-png-to-train-number-index.cjs 生成 JSON/CSV，不创建新数据 owner。
+
+## 生产候选链路与旧区间冲突
+- 已有 operation_family_rules 277/278/280 精确覆盖116条未关联旧记录，但原 train-runs 未读取该表；9e99807 将原规则接入 vehicle_type_candidates / source_family_candidate，仅供参考，不赋予实际车型、图像或日期确认权。Edge v398 已部署并回读与仓库一致。
+- 旧 Local 停站越过印旛日本医大共24条（全为 SaturdayHoliday：K 16、H 5、T 3）。从运行估算 API 隔离，保留 SQL 原始记录，不改为 AccessExpress；API 计入 omitted_incomplete_runs 并返回 suppressed_keisei_legacy_local_conflicts。SQL 验证无此冲突、符合候选规则的95条（平日50、休息日45）；公开 API 的输出由既有外部审计 workflow 验证，不把预期数量冒充生产实测。
+- 回归测试 d2b19a8 的 Pages CI/CD 成功；38c578c 在原外部审计中添加两种日历的公开 API 和现有 SVG selector 回放，运行 46606324873 已触发，尚未取得结论。
+- 现行官方站时刻表入口：https://keisei.ekitan.com/naritaacs/timetable/station/682-7/d1 ；2026年11月连络时刻表：https://www.keikyu.co.jp/ride/kakueki/pdf/schedule_all2026.pdf 。网页缓存日期不一致，完整现行列车番号及停站未导入，不得把历史候选覆盖等同于实际现行班次。
