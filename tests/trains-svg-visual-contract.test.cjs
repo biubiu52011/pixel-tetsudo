@@ -448,7 +448,7 @@ test('horizontal left and right branches keep name first and icons below with ou
     assert.ok(main&&img&&text&&title);
     assert.equal(text.attrs['font-size'],'12');
     assert.equal(text.attrs['font-family'],main.attrs['font-family']);
-    assert.equal(main.attrs.fill,'var(--text-muted)');
+    assert.equal(main.attrs.fill,'#4A4A4A');
     assert.equal(text.attrs.fill,main.attrs.fill);
     assert.equal(text.attrs['font-weight'],main.attrs['font-weight']);
     assert.equal(text.attrs.textLength,undefined);

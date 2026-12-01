@@ -269,7 +269,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     label.setAttribute("x", tx);
     label.setAttribute("y", ty);
     label.setAttribute("font-size", "16");
-    label.setAttribute("fill", "var(--text-muted)");
+    label.setAttribute("fill", "#4A4A4A");
     label.setAttribute("font-family", "inherit"); // 站名用像素字体（与全局一致）
     label.setAttribute("font-weight", "400");
     label.setAttribute("text-anchor", anchor);
@@ -480,7 +480,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
               : window.StationInfoLayout.fontSizes.extra.desktop);
             extraLabel.setAttribute("font-family", "inherit");
             extraLabel.setAttribute("font-weight", "400");
-            extraLabel.setAttribute("fill", "var(--text-muted)");
+            extraLabel.setAttribute("fill", "#4A4A4A");
             // Unlike-name transfers (including walking transfers) use an
             // outward arrow. A left label reverses visual order as
             // 'destination · walk ← [badges]' without changing content or
