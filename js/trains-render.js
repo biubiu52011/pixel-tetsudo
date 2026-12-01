@@ -747,7 +747,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var originalScale = Number(geometry.baseCanvasScale || geometry.canvasScale);
     if (!(canvasWidth > 0) || !(originalScale > 0)) return false;
     var gutter = Math.max(10, Math.min(24, Number(geometry.canvasOffsetY) || 24));
-    var available = (canvasWidth - 2 * gutter) / originalScale;
+    var gutterX = Number.isFinite(geometry.canvasGutterX) ? geometry.canvasGutterX : gutter;
+    var available = (canvasWidth - 2 * gutterX) / originalScale;
     var measure = function() {
       try {
         var b = staticLayer.getBBox();
@@ -803,7 +804,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     // If a dense four-column icon block itself is too wide, a last-resort
     // uniform scale is necessary for edge safety. Do not let a name alone
     // force that scale when local text compression can solve the problem.
-    var scale = Math.min(originalScale, (canvasWidth-2*gutter)/outer.span);
+    var scale = Math.min(originalScale, (canvasWidth-2*gutterX)/outer.span);
     var offsetX = (canvasWidth - outer.span*scale)/2 - outer.min*scale;
     var minY = Math.min(0,box.y), maxY = Math.max(Number(geometry.layoutHeight)||0,
       box.y+box.height);
@@ -2523,7 +2524,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           fusionBaseIdx: _fusionBaseIdx,
           // Up/down use symmetric side lanes; image, arrow and destination
           // stay one component when detecting collisions.
-          laneGap: isLoop ? 9 : 11,
+          laneGap: geometry.trainLaneGap == null ? (isLoop ? 9 : 11) : geometry.trainLaneGap,
           stackGap: isLoop ? 7 : 8
         })
       : null;

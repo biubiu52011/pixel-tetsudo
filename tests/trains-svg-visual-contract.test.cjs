@@ -84,9 +84,9 @@ test('ordinary routes use one safe spacing value, even after transfer-heavy stat
     });
     vm.runInContext(geometrySource.slice(start,end)+
       '\nthis.spacing=sp;this.yAt=_yAt;',context);
-    assert.equal(context.spacing,85);
+    assert.equal(context.spacing,93);
     for(let i=1;i<stations.length;i++){
-      assert.equal(context.yAt(i)-context.yAt(i-1),85,id+' interval '+i);
+      assert.equal(context.yAt(i)-context.yAt(i-1),93,id+' interval '+i);
     }
   }
 });
@@ -538,11 +538,13 @@ test('普通线路扩大注记通道且保持基础画布倍率和图标对齐',
   const config=vm.createContext({window:{}});
   vm.runInContext(geometrySource.slice(configStart,configEnd),config);
   const g=config.window.TrainsConfig.GEOM;
-  assert.equal(g.STATION_INFO_CLEARANCE,32);
-  assert.equal(Math.min(g.CANVAS_MAX_CONTENT_SCALE,(g.CANVAS_WIDTH-2*g.CANVAS_GUTTER)/g.MOBILE_CONTENT_W),1.2);
-  // User-provided Enoden DOM: 11-unit train lane and caption half-width
-  // 13.2456; the same station edge must stay outside both.
-  assert.ok(g.STATION_INFO_CLEARANCE-11-13.2456035614>=7);
+  assert.equal(g.STATION_INFO_CLEARANCE,44);
+  assert.equal(g.STRAIGHT_TRAIN_LANE_GAP,18);
+  assert.equal(Math.min(g.CANVAS_MAX_CONTENT_SCALE,(g.CANVAS_WIDTH-2*g.STRAIGHT_CANVAS_GUTTER_X)/g.MOBILE_CONTENT_W),1.2);
+  assert.equal(g.LOOP_TRAIN_LANE_GAP,9);
+  // 江之电实测目的地半宽13.2456，检验两侧完整标签间距。
+  assert.ok(2*g.STRAIGHT_TRAIN_LANE_GAP-2*13.2456035614>=9);
+  assert.ok(g.STATION_INFO_CLEARANCE-g.STRAIGHT_TRAIN_LANE_GAP-13.2456035614>=12);
   assert.match(geometrySource,/stationInfoClearance: !isLoop && !isSixShapedLoop \? GEOM\.STATION_INFO_CLEARANCE : null/);
   const start=rendererSource.indexOf('  function _outwardWalkTransferArrow(');
   const end=rendererSource.indexOf('  function _isRealtimePositionFresh(',start);
@@ -559,15 +561,33 @@ test('普通线路扩大注记通道且保持基础画布倍率和图标对齐',
     const root=node('g');
     ctx._renderStationNode({info:root,nodes:node('g')},'svg',{
       stationId:'Fujisawa',x:155,y:120,side,si:0,color:'#378',
-      geometry:{stationInfoClearance:g.STATION_INFO_CLEARANCE},svgW:310,svgH:600,isMobileView,
+      geometry:{stationInfoClearance:g.STATION_INFO_CLEARANCE},svgW:g.MOBILE_CONTENT_W,svgH:600,isMobileView,
       transferMap:{Fujisawa:[{lineId:'A',name:'A',image:'A.png',type:'in'}]},rS:()=> '藤沢'
     });
     const all=flat(root),name=all.find(n=>n.attrs['data-station-label']==='Fujisawa'),icon=all.find(n=>n.tag==='image');
     assert.ok(name&&icon);
-    const edge=side==='right'?187:123;
+    const edge=side==='right'?199:111;
     assert.equal(Number(name.attrs.x),edge);
     assert.equal(side==='right'?Number(icon.attrs.x):Number(icon.attrs.x)+Number(icon.attrs.width),edge);
   }
+});
+
+test('普通线横向扩大后，静态内容适配保留1.2倍率和纵向边距',()=>{
+  const start=rendererSource.indexOf('  function _fitStaticRouteContent(');
+  const end=rendererSource.indexOf('  // The SVG is a static frame',start);
+  const env=vm.createContext({});
+  vm.runInContext(rendererSource.slice(start,end),env);
+  function node(){return {attrs:{},setAttribute(k,v){this.attrs[k]=String(v);}};}
+  const svg=node(),rail=node(),trains=node();
+  rail.getBBox=()=>({x:0,y:0,width:330,height:1000});
+  const geometry={svgW:420,svgH:1248,layoutWidth:330,layoutHeight:1000,
+    canvasScale:1.2,baseCanvasScale:1.2,canvasGutterX:12,canvasOffsetX:12,canvasOffsetY:24};
+  env._fitStaticRouteContent(svg,rail,trains,geometry);
+  assert.equal(geometry.canvasScale,1.2);
+  assert.equal(geometry.canvasOffsetX,12);
+  assert.equal(geometry.canvasOffsetY,24);
+  assert.equal(rail.attrs.transform,trains.attrs.transform);
+  assert.equal(svg.attrs.viewBox,'0 0 420 1248');
 });
 
 test('静态站点碰撞不得隐藏或独立移动列车目的地',()=>{

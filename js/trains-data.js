@@ -1054,8 +1054,11 @@ window.TrainsConfig = {
     BRANCH_COL_W: 96,
     BRANCH_STUB: 20,
     MAIN_BASE_W_MOBILE: 410,
-    MOBILE_CONTENT_W: 310,
-    STATION_INFO_CLEARANCE: 32,
+    MOBILE_CONTENT_W: 330,
+    STRAIGHT_CANVAS_GUTTER_X: 12,
+    STRAIGHT_TRAIN_LANE_GAP: 18,
+    LOOP_TRAIN_LANE_GAP: 9,
+    STATION_INFO_CLEARANCE: 44,
     MAIN_BASE_W_MIN: 440,
     MAIN_BASE_W_MAX: 820
   },
@@ -1802,7 +1805,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     } else {
       // 标准直线：扩展画布，使左侧（站名）和右侧（图标）都能使用。
       var isMobileView = _isMobileView();
-      // 桌面和移动端共享 310 单位普通线内容基准，固定 viewBox 不变。
+      // 桌面和移动端共享 330 单位普通线内容基准，固定 viewBox 不变。
       // 此前桌面固定 820：svg width=100% 拉到桌面容器（~1000px+）时放大 3-4x+（字 50-68px 巨大）。
       // 统一内容基准后渲染倍率由 CSS max-width 封顶（，桌面 ≤520px），
       // 手机（1.51x）与桌面（~1.75x）字号接近，两种尺寸均可读。
@@ -2082,7 +2085,9 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     // One static transform fits BOTH SVG layers into a single fixed frame.
     var layoutWidth = Math.max(1, Number(svgW) || 1);
     var layoutHeight = Math.max(1, Number(svgH) || 1);
-    var canvasInnerWidth = GEOM.CANVAS_WIDTH - GEOM.CANVAS_GUTTER * 2;
+    // 普通线利用既有横向留白，不以缩小全图换取车道宽度。
+    var canvasGutterX = !isLoop && !isSixShapedLoop ? GEOM.STRAIGHT_CANVAS_GUTTER_X : GEOM.CANVAS_GUTTER;
+    var canvasInnerWidth = GEOM.CANVAS_WIDTH - canvasGutterX * 2;
     var contentScale = Math.min(GEOM.CANVAS_MAX_CONTENT_SCALE,
       canvasInnerWidth / layoutWidth);
     var contentOffsetX = (GEOM.CANVAS_WIDTH - layoutWidth * contentScale) / 2;
@@ -2107,6 +2112,8 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       // Immutable route-derived scale. Text must not repeatedly re-zoom the
       // same cached geometry on full redraws or live-position refreshes.
       baseCanvasScale: contentScale,
+      canvasGutterX: canvasGutterX,
+      trainLaneGap: isLoop || isSixShapedLoop ? GEOM.LOOP_TRAIN_LANE_GAP : GEOM.STRAIGHT_TRAIN_LANE_GAP,
       canvasOffsetX: contentOffsetX,
       canvasOffsetY: contentOffsetY,
       canvasTransform: canvasTransform,

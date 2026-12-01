@@ -29,30 +29,36 @@ function position(from, to, progress, id) {
     railDirection: from < to ? 'odpt.RailDirection:Outbound' : 'odpt.RailDirection:Inbound'
   };
 }
-const opts = {laneGap: 11, stackGap: 8, getDisplayMoveDir: () => null};
+const geometrySource=fs.readFileSync(path.join(__dirname,'../js/trains-data.js'),'utf8');
+const configWindow={};
+vm.runInNewContext(geometrySource.slice(geometrySource.indexOf('window.TrainsConfig = {'),geometrySource.indexOf('window.GEOM =')),{window:configWindow});
+const GEOM=configWindow.TrainsConfig.GEOM;
+const opts = {laneGap: GEOM.STRAIGHT_TRAIN_LANE_GAP, stackGap: 8, getDisplayMoveDir: () => null};
 function place(p, geometry = {isLoop: false}, override = opts) {
   return layout.resolveAll([p], coords, geometry, 'Example', override)[0];
 }
 
-test('ordinary map preserves 11-unit up/down side lanes', () => {
-  assert.match(source, /laneGap:\s*isLoop\s*\?\s*9\s*:\s*11/);
+test('ordinary map uses the shared 18-unit direction lanes', () => {
+  assert.equal(GEOM.STRAIGHT_TRAIN_LANE_GAP,18);
+  assert.equal(GEOM.LOOP_TRAIN_LANE_GAP,9);
+  assert.match(geometrySource,/trainLaneGap: isLoop \|\| isSixShapedLoop \? GEOM\.LOOP_TRAIN_LANE_GAP : GEOM\.STRAIGHT_TRAIN_LANE_GAP/);
+  assert.match(source, /laneGap:\s*geometry\.trainLaneGap == null \? \(isLoop \? 9 : 11\) : geometry\.trainLaneGap/);
   assert.match(layoutSource, /opts\.laneGap\s*==\s*null\s*\?\s*DEFAULTS\.laneGap\s*:\s*opts\.laneGap/);
 });
 
-test('mobile left and dual station labels stay outside the train artwork lane', () => {
-  // L3 uses a shared non-junction clearance rule. The mobile label edge
-  // remains beyond the x-11 train lane and half of the 14-unit PNG.
-  assert.match(source, /else if \(side === "left"\) \{[\s\S]*?tx = o\.x - \(isMobileView \? 20 : 10\)/);
-  assert.match(source, /else if \(side === "dual"\) \{[\s\S]*?tx = o\.x - \(isMobileView \? 20 : 12\)/);
-  assert.match(source, /if \(o\.junctionPlacement\) \{[\s\S]*?tx = o\.x \+ \(branchSide === "left" \? -\(isMobileView \? 20 : 12\) : \(isMobileView \? 20 : 12\)\)/);
-  assert.ok(20 > 11 + 14 / 2);
+test('mobile and desktop station labels stay outside complete train caption lanes', () => {
+  assert.match(source,/tx = o\.x - \(geometry\.stationInfoClearance \|\| \(isMobileView \? 20 : 10\)\)/);
+  assert.match(source,/tx = o\.x - \(geometry\.stationInfoClearance \|\| \(isMobileView \? 20 : 12\)\)/);
+  assert.match(source,/var junctionClearance = geometry\.stationInfoClearance/);
+  assert.ok(GEOM.STATION_INFO_CLEARANCE >= GEOM.STRAIGHT_TRAIN_LANE_GAP+14/2+12);
 });
 
 test('up and down run in visually distinct lanes on each side', () => {
   const down = place(position(0, 1, 0.5, 'down'));
   const up = place(position(1, 0, 0.5, 'up'));
-  assert.equal(down.x, 139);
-  assert.equal(up.x, 161);
+  assert.equal(down.x, 132);
+  assert.equal(up.x, 168);
+  assert.equal(up.x-down.x,36);
   assert.equal(down.y, 70);
   assert.equal(up.y, 70);
   assert.notEqual(down.lane, up.lane, 'source directions are not rewritten');
@@ -60,7 +66,7 @@ test('up and down run in visually distinct lanes on each side', () => {
 
 test('station clearance stays longitudinal within the correct direction lane', () => {
   const train = place(position(0, 1, 0, 'stopped'));
-  assert.equal(train.x, 139);
+  assert.equal(train.x, 132);
   assert.equal(train.y, 58);
 });
 
