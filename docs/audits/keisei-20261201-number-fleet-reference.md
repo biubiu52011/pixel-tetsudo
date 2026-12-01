@@ -24,3 +24,8 @@
 - 旧 Local 停站越过印旛日本医大共24条（全为 SaturdayHoliday：K 16、H 5、T 3）。从运行估算 API 隔离，保留 SQL 原始记录，不改为 AccessExpress；API 计入 omitted_incomplete_runs 并返回 suppressed_keisei_legacy_local_conflicts。SQL 验证无此冲突、符合候选规则的95条（平日50、休息日45）；公开 API 的输出由既有外部审计 workflow 验证，不把预期数量冒充生产实测。
 - 回归测试 d2b19a8 的 Pages CI/CD 成功；38c578c 在原外部审计中添加两种日历的公开 API 和现有 SVG selector 回放，运行 46606324873 已触发，尚未取得结论。
 - 现行官方站时刻表入口：https://keisei.ekitan.com/naritaacs/timetable/station/682-7/d1 ；2026年11月连络时刻表：https://www.keikyu.co.jp/ride/kakueki/pdf/schedule_all2026.pdf 。网页缓存日期不一致，完整现行列车番号及停站未导入，不得把历史候选覆盖等同于实际现行班次。
+
+## 真实估算器回放及机场名称误判
+- 46609229562 的 sky-access 专项任务成功：平日197条、756个可见样本全部有参考PNG；土休日172条、633个可见样本，其中161条有参考PNG，11条无图（N 10、K 1）。95条候选规则和24条隔离均经生产接口验证。
+- SQL核对：土休日10条 N（2025N、2037N、2127N、2229N、2235N、2333N、727N、821N、823N、929N）和1条 K（881K）终点字段含 HanedaAirportTerminal1and2，停站止于印旛日本医大。旧通用 AirportTerminal 子串误将羽田认作成田。00416ea 修正原有守卫，仅按完整成田/本线航站楼别名拦截；共用区间位置、车型冲突和非实际编组约束不变。未修改 SQL 终点/种别/方向。修复后预计369条均可显示参考PNG，待新 CI 回放确认。
+- 官方索引检索显示2026-11-21改正，但实际HTTP获取 schedule2026.html 返回404；web缓存的全册PDF page 74有列车号及表格描述，截图获取失败，不能把描述中的散列时刻当成列对应数据。未导入现行修订版。停止反复探测同一失效链接，待完整PDF或可信机器可读源。

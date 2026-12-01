@@ -221,6 +221,19 @@ test('Access shared corridor operation suffixes, even-to-odd pairing and artwork
   assert.equal(art('1131Nb','AccessExpress').iconSrc,'');
   assert.equal(art('1131Nb','Local','Outbound',{destinationStation:'NaritaAirportTerminal1'}).iconSrc,'');
   assert.equal(art('1083Kb','Local','Outbound',{trainOwner:'Toei'}).iconSrc,'');
+  // Legacy SaturdayHoliday records carry a west-side Haneda destination;
+  // a substring match for AirportTerminal must not mistake it for Narita.
+  for(const destinationStation of ['HanedaAirportTerminal1and2','odpt.Station:Keikyu.Airport.HanedaAirportTerminal1and2']){
+    for(const [n,file] of [['2025N','北総鉄道_7500形.png'],['881K','京成電鉄_3000形.png']]){
+      const a=art(n,'Local','Outbound',{destinationStation,calendarType:'holiday'});
+      assert.ok(a.iconSrc.endsWith(file),n+': '+a.iconSrc);
+      assert.notEqual(a.actualVehicleConfirmed,true);
+    }
+  }
+  for(const destinationStation of ['NaritaAirportTerminal1','NaritaAirportTerminal2and3','Airport-Terminal-2','odpt.Station:Keisei.Main.NaritaAirportTerminal2','Narita-Yukawa'])
+    assert.equal(art('2025N','Local','Outbound',{destinationStation}).iconSrc,'');
+  assert.equal(art('2025N','Local','Outbound',{stationIndex:4,segmentToIndex:5,destinationStation:'HanedaAirportTerminal1and2'}).iconSrc,'');
+
 });
 
 
