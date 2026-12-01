@@ -31,6 +31,34 @@ function buildIndex(input) {
     'root.TrainNumberPngRanges=Object.freeze({',
     'root.__pngIndexTobuNumbers=tobuSkytreeNumbers; root.__pngIndexMetroThrough=tobuMetroThroughNumberRoster; root.__hanzomonLiveModelEvidence=hanzomonLiveModelEvidence; root.__chiyodaLiveEvidence=chiyodaLiveEvidence; root.__yurakuchoFukutoshinLiveEvidence=yurakuchoFukutoshinLiveEvidence; root.__nambokuMitaLiveEvidence=nambokuMitaLiveEvidence; root.__pngIndexJrcKansai202603=jrcKansai202603NumberRoster; root.__pngIndexJrcChuo202603=jrcChuo202603NumberRoster;');
   new Function('window','console',rangeCode)(win,silence);
+  // Prefix fixture uses synthetic test rows only, in an isolated window.
+  // No actual vehicle evidence or live Ogose/Tojo rule is introduced.
+  const prefixWin={};
+  const prefixFixtures=[
+    {lineIds:["Ogose"],numberFormat:"prefixed-full",numberPrefix:"A",from:1080,to:1081,suffixes:[""],model:"TEST",pngPath:"../images/test-a.png"},
+    {lineIds:["Tojo"],numberFormat:"prefixed-full",numberPrefix:"Y",from:770,to:771,suffixes:[""],model:"TEST",pngPath:"../images/test-y.png"},
+    {lineIds:["Tojo"],numberFormat:"bare",from:770,to:771,suffixes:"",model:"TEST BARE",pngPath:"../images/test-bare.png"},
+    {lineIds:["PrefixTest"],numberFormat:"prefixed-full",numberPrefix:"B",from:1000,to:1001,suffixes:["S"],model:"TEST",pngPath:"../images/test-b.png"}
+  ];
+  if(!rangesSource.includes("  var rows=["))throw Error("Prefix test injection anchor missing");
+  const prefixCode=rangesSource.replace("  var rows=[",
+    "  var rows=["+prefixFixtures.map(r=>JSON.stringify(r)).join(",")+",");
+  new Function("window","console",prefixCode)(prefixWin,silence);
+  const prefixTests=[
+    ["A1080","Ogose","test-a.png"],["A1081","Ogose","test-a.png"],
+    ["A1082","Ogose",null],["1080","Ogose",null],["Y1080","Ogose",null],
+    ["A1080S","Ogose",null],["A1080","Tojo",null],
+    ["Y770","Tojo","test-y.png"],["770","Tojo","test-bare.png"],
+    ["Y772","Tojo",null],["A770","Tojo",null],["Y770","Ogose",null],
+    ["B1000S","PrefixTest","test-b.png"],["A1000S","PrefixTest",null],
+    ["B1000","PrefixTest",null],["B1000T","PrefixTest",null]
+  ];
+  for(const [number,line,expected] of prefixTests){
+    const got=prefixWin.TrainNumberPngRanges.match(number,line);
+    const name=got?got.pngPath.split("/").pop():null;
+    if(name!==expected||(got&&got.trainNumber!==number))
+      throw Error("Prefix identity regression: "+line+" "+number);
+  }
   // 2611 M-03 guard fixtures: not claims that a train used these cars.
   // A shared S train number is insufficient if vehicle sources disagree.
   const metroContext={
