@@ -4,6 +4,17 @@
 
 # Pixel Tetsudo 工程进度
 
+### PT-ARCH-PERFORMANCE-V3 — 全局结构与渲染性能优化（PARTIAL）
+
+- OPT-00：用户上传的10份 HTML 快照中有8条独立线路；东海道新干线两份相同，京成本线两份不同时间。以下选用较新京成样本；列为 HTML 字节 / SVG 节点（含根）/ 站点圆环 / 列车组件 / 四个身份属性值字节 / 折叠组件数。快照版本和字体状态不同，不能作为严格的耗时对比。
+  - Keisei 109365 / 446 / 42 / 23 / 23580 / 0；Joban 88410 / 462 / 19 / 26 / 10816 / 5。
+  - TokaidoShinkansen 100745 / 373 / 17 / 24 / 30784 / 4；KeiseiKanamachi 22526 / 45 / 3 / 2 / 2144 / 0。
+  - ChuoMain 86226 / 353 / 42 / 20 / 18428 / 1；Keikyu 153621 / 636 / 50 / 47 / 32696 / 7。
+  - TobuIsesaki 61735 / 241 / 26 / 11 / 10676 / 0；Yamanote 118167 / 693 / 30 / 26 / 22440 / 1（轨道已经是一个 rect）。
+  - 上述为实测 DOM 统计，不是网络传输量或内存；完整可重放 fixture、固定时钟、四语/浏览器基线待建。
+- OPT-07/08：现有 TrainsDetailLoader 已按线路及直接共轨伙伴选择资源并缓存，无需第二加载器。修复同批脚本失败时提前拒绝、并发重试可能重复注入仍在途脚本的竞态：等待全部 load/error 结束后拒绝，清除失败标签，保留成功缓存，失败不启动下一批。保留原有批大小、顺序及作用域。依赖脚本在前序失败后的实际执行副作用仍需独立浏览器验证。
+- 本地 Node v22：以 Git blob 9b9d59624ed7 原文件复现两个新用例失败；修改后 `node --check js/trains-detail-loader.js` 和 `node --test tests/train-detail-loader-retry.test.cjs`（2/2）通过，提交 blob 与本地验证 SHA 一致。完整 Git 检出因 DNS 不可用，未执行全库 Node、页面及浏览器回归。同步 trains.html 缓存键；其余 OPT 项未完成，不降低测试门禁，不修改铁路数据、SQL、PNG 规则或手动生产部署。
+ 
 ### GLOBAL-TRAIN-DUTY-20261201 — 全局待发车与折返运用（PARTIAL / P1）
 
 - 2026-12-01 生产只读：104574模板/238线路键；12685模板含前后引用（26线路键），8143有前序、8083有后续；1632含 physical_service_key，1433含 revision_id。train_operation_mappings 8300全部 unverified，185具完整到发端点和分钟字段。

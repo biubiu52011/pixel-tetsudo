@@ -45,7 +45,14 @@
           return;
         }
         var end = Math.min(from + 4, urls.length);
-        var remaining = end - from, failed = false;
+        var remaining = end - from, failure = null;
+        // 失败也必须等待本批所有脚本结束，避免重试与仍在执行的脚本重叠。
+        function settled(error) {
+          if (error && !failure) failure = error;
+          if (--remaining !== 0) return;
+          if (failure) reject(failure);
+          else setTimeout(function() { batch(end); }, 0);
+        }
         for (var i = from; i < end; i++) {
           (function(url) {
             var script = document.createElement("script");
@@ -54,12 +61,11 @@
             script.src = url;
             script.onload = function() {
               loaded[url] = true;
-              if (!failed && --remaining === 0) setTimeout(function() { batch(end); }, 0);
+              settled(null);
             };
             script.onerror = function() {
-              if (failed) return;
-              failed = true;
-              reject(new Error("Train asset failed: " + this.src));
+              script.remove();
+              settled(new Error("Train asset failed: " + url));
             };
             document.head.appendChild(script);
           })(urls[i]);
