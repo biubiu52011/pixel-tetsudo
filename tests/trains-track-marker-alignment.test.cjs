@@ -80,5 +80,18 @@ test('loop maps retain their existing 9-unit directional lanes', () => {
 test('artwork and caption remain in a single moving SVG train unit', () => {
   assert.match(source, /unit\.setAttribute\('transform', 'translate\('/);
   assert.match(source, /unit\.appendChild\(marker\)/);
-  assert.match(source, /if \(unit\) unit\.appendChild\(labelGroup\)/);
+  const begin = source.indexOf('  function appendTrainLabels(');
+  const end = source.indexOf('  // 将已创建的列车标签移动到', begin);
+  assert.ok(begin >= 0 && end > begin);
+  const append = source.slice(begin, end);
+  assert.match(append, /var unit = _findTrainUnit\(trainLayer, trainUid, marker\);\s*if \(!unit\) return;/);
+  assert.match(append, /unit\.appendChild\(labelGroup\)/);
+  assert.doesNotMatch(append, /trainLayer\.appendChild\(labelGroup\)/);
+  // 执行实际入口：缺失组件时不得创建任何标签或访问列车位置。
+  const context = {
+    _findTrainUnit: () => null,
+    document: {createElementNS() {throw Error('orphan label created');}}
+  };
+  vm.runInNewContext(append, context);
+  assert.doesNotThrow(() => context.appendTrainLabels({}, 'svg', 'missing', 0, 0, null, 'Example'));
 });

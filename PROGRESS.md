@@ -26,6 +26,8 @@
 - 第五批 OPT-05/06：上一批 CI 46682271674 success。列车方向/目的地标签不再写完整身份，保留空 data-train-label-for 作为角色标记，按父组件 unit-id 读取，兼容旧独立标签；标签重建、失效清理、折叠/弹窗使用同一身份入口。普通位置更新直接传入现有 marker 查找所属组件，不进行整层选择器查询；缺少 marker 时直接比较完整根键，避免引号转义碰撞。更新既有折叠/PNG组件测试，保留原有完整标签、六形线固定通道、折叠和图片恢复契约。八线原始快照四类身份值151564字节；累计移除两份重复值75782字节（50%，不含属性名），车辆图标的 data-train-id 仍保留。理论结构收益非内存或耗时实测。
 - 本地 Node v22 实际运行新增专项3/3，通过精确身份匹配、普通位置同步无整层扫描、遗留标签清理及签名变化重建；测试及被测函数块 SHA 与提交内容一致。完整 Git 检出仍因 DNS 无法解析 github.com 失败，未运行原有全量 PNG/折叠、页面及浏览器测试；等待本批 CI。未修改 SQL、canonical、PNG 或手动生产部署，样式继承、图标身份去重仍待处理。
 
+- 第五批 CI 46684580907：build/gallery 通过，verify 第72步在 tests/trains-track-marker-alignment.test.cjs:83 失败，旧断言要求 if(unit) unit.appendChild(labelGroup)，现役代码已在入口 if(!unit)return。修正该测试：保留同一组件挂载契约，明确禁止 trainLayer 独立标签，增加实际函数缺失组件时不创建标签的负例；不修改运行时、不跳过或弱化检查。完整 Git 检出仍 DNS 失败，CI复验待回读。暂停剩余图标身份迁移至门禁恢复。
+
 ### GLOBAL-TRAIN-DUTY-20261201 — 全局待发车与折返运用（PARTIAL / P1）
 
 - 2026-12-01 生产只读：104574模板/238线路键；12685模板含前后引用（26线路键），8143有前序、8083有后续；1632含 physical_service_key，1433含 revision_id。train_operation_mappings 8300全部 unverified，185具完整到发端点和分钟字段。
