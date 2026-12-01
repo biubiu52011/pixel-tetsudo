@@ -885,9 +885,9 @@ window.StationInfoLayout = (function() {
         (b.operator === "JR-East" ? 0 : 1);
     });
   }
-  function measure(text, fontSize) {
+  function measure(text, fontSize, fontWeight) {
     var fn = window.ThroughChip && window.ThroughChip.measureWidth;
-    var width = typeof fn === "function" ? Number(fn(text, fontSize, 400)) : NaN;
+    var width = typeof fn === "function" ? Number(fn(text, fontSize, fontWeight || 400)) : NaN;
     if (!isFinite(width) || width < 0) {
       width = Array.from(String(text || "")).reduce(function(sum, ch) {
         return sum + (/[^\u0000-\u007f]/.test(ch) ? fontSize : fontSize * 0.65);
@@ -932,7 +932,7 @@ window.StationInfoLayout = (function() {
       var extra = group.dest ? "→ " + group.dest : "";
       if (extra && group.items.some(function(it) { return it.type === "out"; }))
         extra += " · " + walk;
-      var extraWidth = extra ? 3 + measure(extra,mobile ? FONT.extra.mobile : FONT.extra.desktop) : 0;
+      var extraWidth = extra ? 3 + measure(extra,mobile ? FONT.extra.mobile : FONT.extra.desktop,700) : 0;
       return {item:group.items[0],badges:badges,label:badges[0].label,
         badgeWidth:badgeWidth,extra:extra,width:badgeWidth+extraWidth};
     });

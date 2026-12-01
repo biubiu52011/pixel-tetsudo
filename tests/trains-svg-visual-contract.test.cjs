@@ -450,9 +450,11 @@ test('horizontal left and right branches keep name first and icons below with ou
     assert.equal(text.attrs['font-family'],main.attrs['font-family']);
     assert.equal(main.attrs.fill,'#4A4A4A');
     assert.equal(text.attrs.fill,main.attrs.fill);
-    assert.equal(text.attrs['font-weight'],main.attrs['font-weight']);
+    assert.equal(text.attrs['font-weight'],'700');
+    assert.equal(main.attrs['font-weight'],'400');
     assert.equal(text.attrs.textLength,undefined);
     assert.equal(text.attrs.lengthAdjust,undefined);
+    assert.match(cssSource,/text\.station-transfer-destination\s*\{\s*font-synthesis:\s*weight\s*;/);
     assert.equal(Number(img.attrs.y)-Number(main.attrs.y),14);
     assert.equal(Number(img.attrs.y)+16<100,true,
       'horizontal branch title and icons remain above the track');

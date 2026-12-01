@@ -479,7 +479,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
               ? window.StationInfoLayout.fontSizes.extra.mobile
               : window.StationInfoLayout.fontSizes.extra.desktop);
             extraLabel.setAttribute("font-family", "inherit");
-            extraLabel.setAttribute("font-weight", "400");
+            extraLabel.setAttribute("font-weight", "700");
             extraLabel.setAttribute("fill", "#4A4A4A");
             // Unlike-name transfers (including walking transfers) use an
             // outward arrow. A left label reverses visual order as

@@ -92,6 +92,8 @@
 /* The bundled pixel font has a regular face only: don't synthesize bold glyphs
    inside the moving, scaled SVG coordinate system. */
 .tp-line-map svg text { font-synthesis: none; }
+/* Only external transfer captions may synthesize bold from the regular pixel face. */
+.tp-line-map svg text.station-transfer-destination { font-synthesis: weight; }
 
 /* Ito planned fleet alternatives remain readable when the train has no exact PNG. */
 .train-fold-fleet-reference { display:block; margin-top:4px; font-size:.78em; line-height:1.45; opacity:.78; }
