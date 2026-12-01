@@ -15,3 +15,9 @@
 - Weekday 509 templates / 2374 stops；SaturdayHoliday 422 / 1904；合计931 templates、4278 stops、1535 arrivals、3347 departures。回读全部931条对照原始 JSON，所有号码、种别、方向、日历、终点、前后直通ID与停站到发时刻完全一致。931条 undated_not_current_verified；无已确认现行日期、无实际车组证据。旧931条保留、未覆盖、未删除。
 - 首次原子导入遇到 evidence_sources identity seq 重复5353而回滚；锁定 evidence_sources/timetable_revisions 两个 registry，只向前同步 sequence 至现有最大 ID 后成功导入。未修改其他数据或运行标志。
 - selectRevision 要求有效日期与 official/timetable 类型；本归档 reference/C、effective_from NULL 不会自动进入现行 fallback。未部署 runtime 改动。下一阶段：对归档真实番号利用已有车队证据，验证 Oshiage/OshiageLine railway aliases 与源站键；若进入历史参考展示，须替代而非叠加旧 KSO 行程，确保不宣称2026现行班次，不推断实际编组。
+
+## 历史番号参考展示与原有车队映射接入
+- bf1c920 将完整固定归档在无有效修订时作为参考源替换旧 KSO，而不是叠加；严格检查原生 Oshiage URN、源日期、日历、方向、唯一番号及平日509/休日422条；历史源标识 sql-keisei-oshiage-historical-reference，现行日期和实际编组仍未确认。
+- 复用原 SQL 215–219 车队规则，SQL 对照命中931/931：215(N)138、216(H)252、217(K普通族群)274、218(K AccessExpress)53、219(T)214。候选通过原 source_family_candidate 通道输出，不直接赋值车型，不写入独立映射表。
+- 4801942 扩展现有图像解析与都营5500线路scope，图库复用原生PNG；历史时刻表说明沿用四语言标注。e3c2fe7 通过已有生成器同步正反向审计产物；4ad561a 同步页面缓存。Pages 46630490518 verify/gallery/build/deploy 全通过。train-runs v399 ACTIVE，与 main 回读一致。
+- 48d9b64 扩展既有外部审计工具，以真实位置估算器校验两种日历、候选与参考PNG。生产端专项回读：46630937745，sky-access 当前状态 completed / success；不得把 SQL 命中数量或单元测试当作生产实际渲染覆盖率。原始档案不等于2026年11月改正后时刻表；旧KSO和历史版本均保留SQL原数据。
