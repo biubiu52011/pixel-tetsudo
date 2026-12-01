@@ -135,3 +135,37 @@ assert.equal(vis.visible,1);
 assert.equal(vis.rows[0].obstacle,'station-circle');
 assert.equal(vis.duplicateIds.length,0);
 console.log('train identity priority, folded source destination, visibility audit: PASS');
+
+// Destination collisions must relocate the whole arrow/text group before hiding.
+vm.runInNewContext(functions+'\nthis.protect=_protectStaticStationInfoFromTrainCaptions;',ctx);
+function captionFixture(blockAll=false,folded=false,six=false){
+  const f=fixture(), label=f.labels[0], unit=f.units[0];
+  const fixed=node('text'), circle=node('circle');
+  fixed.getBoundingClientRect=()=>blockAll?{x:0,y:0,width:400,height:400}:{x:95,y:120,width:65,height:16};
+  circle.getBoundingClientRect=()=>({x:99,y:110,width:8,height:8});
+  const staticInfo={querySelectorAll:()=>[fixed]},stationNodes={querySelectorAll:()=>[circle]};
+  f.layer.ownerSVGElement.querySelector=s=>s==='.station-info-layer'?staticInfo:stationNodes;
+  f.layer.ownerSVGElement.getBoundingClientRect=()=>({x:0,y:0,width:400,height:400});
+  f.layer.getScreenCTM=()=>({a:1.2,b:0,c:0,d:1.2});
+  label.setAttribute('data-label-raw-transform','translate(-13,0)');
+  if(six)label.setAttribute('data-six-direction-visible','true');
+  if(folded)unit.setAttribute('data-train-fold-hidden','true');
+  return {f,label,fixed,circle};
+}
+const relocated=captionFixture();
+assert.equal(ctx.protect(relocated.f.layer,[relocated.label]),0);
+assert.equal(relocated.label.getAttribute('data-caption-relocated'),'true');
+assert.equal(relocated.label.getAttribute('display'),null);
+assert.match(relocated.label.getAttribute('transform'),/^translate\([^,]+,[^)]+\) translate\(-13,0\)$/);
+assert.equal(relocated.label.getAttribute('data-label-raw-transform'),'translate(-13,0)');
+const packed=captionFixture(true);
+assert.equal(ctx.protect(packed.f.layer,[packed.label]),1);
+assert.equal(packed.label.getAttribute('display'),'none');
+assert.equal(packed.label.getAttribute('data-caption-obstacle'),'station-info:text');
+const foldedCaption=captionFixture(false,true);
+assert.equal(ctx.protect(foldedCaption.f.layer,[foldedCaption.label]),0);
+assert.equal(foldedCaption.label.getAttribute('data-caption-relocated'),null);
+const sixCaption=captionFixture(false,false,true);
+assert.equal(ctx.protect(sixCaption.f.layer,[sixCaption.label]),0);
+assert.match(sixCaption.label.getAttribute('transform'),/^translate\(0,/);
+console.log('destination caption safe relocation and six-shaped lane preservation: PASS');

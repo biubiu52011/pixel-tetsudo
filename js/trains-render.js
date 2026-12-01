@@ -2900,6 +2900,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       if (raw != null) label.setAttribute('transform', raw);
       label.removeAttribute('display');
       label.removeAttribute('data-caption-obstacle');
+      label.removeAttribute('data-caption-relocated');
       captionById[label.getAttribute('data-train-label-for')] = label;
     }
     var markerById = Object.create(null), components = [];
@@ -2941,8 +2942,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       });
     });
     _syncTrainFoldBadges(trainLayer, folded, captionById, markerById, matrix);
-    // 列车终点文字的视觉优先级低于固定站名、换乘标志和站点圆环。
-    // 灰点及无障碍说明仍保留，只隐藏确实无法安全放置的可见文字。
+    // Preserve complete destination labels: try a nearby clear position before
+    // hiding. Fixed station names, transfer artwork and station circles keep priority.
     _protectStaticStationInfoFromTrainCaptions(trainLayer, labels);
   }
 
@@ -2986,20 +2987,98 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         bounds:bounds};
       trainLayer._stationInfoScreenBounds = cache;
     }
-    var hidden=0;
-    for (var c=0;c<labels.length;c++) {
+    // Read all rectangles once, before changing transforms. A folded member
+    // is not visible and must not reserve space for the surviving captions.
+    var fixed = cache.bounds.slice(), reserved = [], pending = [];
+    function readBox(node,kind) {
+      if (!node || !node.getBoundingClientRect) return null;
+      var b=node.getBoundingClientRect();
+      return b && isFinite(b.x) && isFinite(b.y) && isFinite(b.width) &&
+        isFinite(b.height) && b.width>0 && b.height>0
+        ? {x:b.x,y:b.y,width:b.width,height:b.height,right:b.x+b.width,
+          bottom:b.y+b.height,kind:kind} : null;
+    }
+    function folded(node) {
+      var unit=_trainUnitContainer(node);
+      return unit && unit.getAttribute("data-train-fold-hidden")==="true";
+    }
+    function intersects(a,b) {
+      return a.x < b.right+2 && a.right > b.x-2 &&
+        a.y < b.bottom+2 && a.bottom > b.y-2;
+    }
+    function shifted(box,dx,dy) {
+      return {x:box.x+dx,y:box.y+dy,right:box.right+dx,bottom:box.bottom+dy,
+        width:box.width,height:box.height,kind:box.kind};
+    }
+    if (trainLayer.querySelectorAll) {
+      var parts=trainLayer.querySelectorAll("[data-train-id], [data-train-fold-badge]");
+      for(var i=0;i<parts.length;i++){
+        if(folded(parts[i]))continue;
+        var part=readBox(parts[i],"train-marker");
+        if(part)fixed.push(part);
+      }
+    }
+    // Reserve captions that already fit before moving any obstructed one.
+    // This prevents a displaced label from stealing a neighbour's good slot.
+    for(var c=0;c<labels.length;c++){
       var label=labels[c];
-      if (!label || !label.getBoundingClientRect) continue;
-      var box=label.getBoundingClientRect();
-      if (!box || !(box.width > 0 && box.height > 0)) continue;
-      var obstacle=cache.bounds.find(function(b) {
-        // Two screen pixels of visual separation between train and station.
-        return box.x < b.right+2 && box.x+box.width > b.x-2 &&
-          box.y < b.bottom+2 && box.y+box.height > b.y-2;
+      if(!label || folded(label))continue;
+      var box=readBox(label,"train-caption");
+      if(!box)continue;
+      var obstacle=fixed.find(function(b){return intersects(box,b);}) ||
+        reserved.find(function(b){return intersects(box,b);});
+      if(!obstacle){reserved.push(box);continue;}
+      pending.push({label:label,box:box,obstacle:obstacle});
+    }
+    var hidden=0;
+    for(var j=0;j<pending.length;j++){
+      var item=pending[j], caption=item.label, original=item.box;
+      var parent=caption.parentNode;
+      var matrix=parent && typeof parent.getScreenCTM==="function"
+        ? parent.getScreenCTM() : typeof trainLayer.getScreenCTM==="function"
+        ? trainLayer.getScreenCTM() : typeof svg.getScreenCTM==="function" ? svg.getScreenCTM() : null;
+      var a=matrix&&Number(matrix.a), d=matrix&&Number(matrix.d),
+        b=matrix&&Number(matrix.b||0), c2=matrix&&Number(matrix.c||0);
+      var determinant=a*d-b*c2;
+      var raw=caption.getAttribute("data-label-raw-transform") ||
+        caption.getAttribute("transform") || "";
+      // Search in screen-space, not unscaled SVG units. Prefer a small
+      // vertical displacement to preserve association with the train lane.
+      // No repeated DOM layout reads while trying candidate locations.
+      var offsets=[], horizontal=[0,-12,12,-24,24,-36,36,-48,48],
+        vertical=[0,-8,8,-16,16,-24,24,-32,32,-40,40,-48,48,-56,56];
+      var sixLane=caption.getAttribute("data-six-direction-visible")==="true";
+      horizontal.forEach(function(dx){
+        if(sixLane && dx!==0)return;
+        vertical.forEach(function(dy){
+          if(dx||dy)offsets.push({dx:dx,dy:dy,score:Math.abs(dy)+Math.abs(dx)*1.35});
+        });
       });
-      if (obstacle) {
-        label.setAttribute("display","none");
-        label.setAttribute("data-caption-obstacle",obstacle.kind);
+      offsets.sort(function(u,v){return u.score-v.score;});
+      var nearby=fixed.concat(reserved).filter(function(r){
+        return r.x<original.right+50 && r.right>original.x-50 &&
+          r.y<original.bottom+58 && r.bottom>original.y-58;
+      });
+      var accepted=null;
+      if(isFinite(determinant)&&Math.abs(determinant)>1e-9){
+        for(var k=0;k<offsets.length;k++){
+          var step=offsets[k], trial=shifted(original,step.dx,step.dy);
+          if(trial.x<screen.x+1||trial.right>screen.x+screen.width-1||
+             trial.y<screen.y+1||trial.bottom>screen.y+screen.height-1||
+             nearby.some(function(r){return intersects(trial,r);}))continue;
+          accepted={trial:trial,x:(d*step.dx-c2*step.dy)/determinant,
+            y:(a*step.dy-b*step.dx)/determinant};
+          break;
+        }
+      }
+      if(accepted){
+        caption.setAttribute("transform","translate("+accepted.x+","+accepted.y+")"+(raw?" "+raw:""));
+        caption.setAttribute("data-caption-relocated","true");
+        reserved.push(accepted.trial);
+      }else{
+        // Keep station information readable when no safe bounded slot exists.
+        caption.setAttribute("display","none");
+        caption.setAttribute("data-caption-obstacle",item.obstacle.kind);
         hidden++;
       }
     }
