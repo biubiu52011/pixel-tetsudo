@@ -843,8 +843,8 @@ window.StationInfoLayout = (function() {
   // layout units; the containing SVG can scale again on narrow screens.
   var FONT = Object.freeze({
     badge: Object.freeze({desktop: 9, mobile: 10}),
-    extra: Object.freeze({desktop: 8, mobile: 9}),
-    overflow: 9
+    extra: Object.freeze({desktop: 12, mobile: 12}),
+    overflow: 12
   });
   // Select the higher-contrast text for solid operator/line badge colors.
   function textColor(fill) {

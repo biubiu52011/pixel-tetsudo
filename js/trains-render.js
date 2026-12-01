@@ -269,7 +269,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     label.setAttribute("x", tx);
     label.setAttribute("y", ty);
     label.setAttribute("font-size", "16");
-    label.setAttribute("fill", "var(--text-muted)");
+    label.setAttribute("fill", "var(--text)");
     label.setAttribute("font-family", "inherit"); // 站名用像素字体（与全局一致）
     label.setAttribute("font-weight", "400");
     label.setAttribute("text-anchor", anchor);
@@ -444,6 +444,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
               nameText.setAttribute("font-size", isMobileView
                 ? window.StationInfoLayout.fontSizes.badge.mobile
                 : window.StationInfoLayout.fontSizes.badge.desktop);
+              nameText.setAttribute("font-family", "inherit");
               nameText.setAttribute("font-weight", "400");
               nameText.setAttribute("fill", window.StationInfoLayout.textColor(badgeFill));
               nameText.textContent = part.label;
@@ -478,6 +479,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
             extraLabel.setAttribute("font-size", isMobileView
               ? window.StationInfoLayout.fontSizes.extra.mobile
               : window.StationInfoLayout.fontSizes.extra.desktop);
+            extraLabel.setAttribute("font-family", "inherit");
             extraLabel.setAttribute("font-weight", "400");
             extraLabel.setAttribute("fill", "var(--text)");
             // Unlike-name transfers (including walking transfers) use an
@@ -498,8 +500,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
             badgePlan.overflowRow * window.StationInfoLayout.pitch + window.StationInfoLayout.pitch / 2);
           overflowText.setAttribute("dominant-baseline", "central");
           overflowText.setAttribute("font-size", window.StationInfoLayout.fontSizes.overflow);
+          overflowText.setAttribute("font-family", "inherit");
           overflowText.setAttribute("font-weight", "400");
-          overflowText.setAttribute("fill", "var(--text-muted)");
+          overflowText.setAttribute("fill", "var(--text)");
           overflowText.textContent = badgePlan.moreText;
           badgeGroup.appendChild(overflowText);
         }
@@ -3604,8 +3607,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     // 保留完整的 InnerLoop/OuterLoop 及真实大江户线开口尾部方向。
     // 将标签放入预留轨道通道，而不是截断文字。
     // 地图上的所有标签只显示目的地或环行方向。
-    // 环线只显示内环/外环文字，不加箭头；普通线路用 SVG path 画三角 + 终点站名
-    // （▲▼ 字符在 SVG text 里不显示——字体不支持，改用 path 画）
+    // 环线只显示内环/外环文字；普通线路使用与换乘相同的 Unicode 方向箭头。
     var dirSym = '';
     if (!isLoopDir || _isOedoTailTrain(lineId, p)) {
       dirSym = moveDir === 'down' ? 'down' : (moveDir === 'up' ? 'up' : '');
@@ -3624,32 +3626,31 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       // Keep direction labels transparent to pointer events.
       labelGroup.setAttribute("pointer-events", "none");
     }
-    // 三角在 g 坐标系 (0, labelY)
+    // Use a text glyph, not an independently stroked triangle path.
     if (dirSym) {
-      var tri = document.createElementNS(svgNS, "path");
-      var triY = _labelY - 3;
-      var triX = 0;
-      var _tay = triY + 1.5;
-      tri.setAttribute("fill", "#666");
-      tri.setAttribute("stroke", "#666");
-      tri.setAttribute("stroke-width", _isMobileView() ? "3.5" : "3");
-      tri.setAttribute("stroke-linejoin", "round");
-      var triD = dirSym === 'down'
-        ? 'M ' + (triX - 3.5) + ' ' + (_tay - 2.5) + ' L ' + triX + ' ' + (_tay + 2.5) + ' L ' + (triX + 3.5) + ' ' + (_tay - 2.5) + ' Z'
-        : 'M ' + (triX - 3.5) + ' ' + (_tay + 2.5) + ' L ' + triX + ' ' + (_tay - 2.5) + ' L ' + (triX + 3.5) + ' ' + (_tay + 2.5) + ' Z';
-      tri.setAttribute("d", triD);
+      var tri = document.createElementNS(svgNS, "text");
+      tri.setAttribute("x", "0");
+      tri.setAttribute("y", String(_labelY));
+      tri.setAttribute("text-anchor", "middle");
+      tri.setAttribute("dominant-baseline", "central");
+      tri.setAttribute("font-family", "inherit");
+      tri.setAttribute("font-size", "12");
+      tri.setAttribute("font-weight", "400");
+      tri.setAttribute("fill", "var(--text)");
       tri.setAttribute("class", "train-label-tri");
+      tri.setAttribute("aria-hidden", "true");
+      tri.textContent = dirSym === 'down' ? '↓' : '↑';
       labelGroup.appendChild(tri);
     }
-    // 文字在 g 坐标系 (8, labelY)
     var ldir = document.createElementNS(svgNS, "text");
-    ldir.setAttribute("x", "8");
+    ldir.setAttribute("x", dirSym ? "9" : "0");
     ldir.setAttribute("y", String(_labelY));
     ldir.setAttribute("text-anchor", "start");
-    ldir.setAttribute("font-size", _sixLane ? "10" : "11");
+    ldir.setAttribute("font-family", "inherit");
+    ldir.setAttribute("font-size", "12");
     ldir.setAttribute("font-weight", "400");
     ldir.setAttribute("dominant-baseline", "central");
-    ldir.setAttribute("fill", "#555");
+    ldir.setAttribute("fill", "var(--text)");
     ldir.setAttribute("class", "train-label-dir");
     ldir.textContent = labelText;
     labelGroup.appendChild(ldir);
@@ -3704,13 +3705,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           parseFloat(label.getAttribute("data-six-caption-width")), moveDir) : null;
     var _labelY = _sixLane ? _sixLane.y : _trainLabelY('dir', py, moveDir);
     var tri = label.querySelector('.train-label-tri');
-    if (tri) {
-      var dirSym = label.getAttribute('data-dir-sym') || '';
-      var _tay = _labelY - 3 + 1.5;
-      tri.setAttribute('d', dirSym === 'down'
-        ? 'M ' + (-3.5) + ' ' + (_tay - 2.5) + ' L 0 ' + (_tay + 2.5) + ' L 3.5 ' + (_tay - 2.5) + ' Z'
-        : 'M ' + (-3.5) + ' ' + (_tay + 2.5) + ' L 0 ' + (_tay - 2.5) + ' L 3.5 ' + (_tay + 2.5) + ' Z');
-    }
+    if (tri) tri.setAttribute('y', String(_labelY));
     var txt = label.querySelector('.train-label-dir');
     if (txt) txt.setAttribute('y', String(_labelY));
     if (_sixLane) {

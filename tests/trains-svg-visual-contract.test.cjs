@@ -205,7 +205,7 @@ test('unlike-name transfers render outer destination, arrow, then inside badges'
       slots:[{part:parts[0],row:0,col:0}]};
     const window={currentLang:'zh',
       StationInfoLayout:{icon:16,gap:2,pitch:18,
-        fontSizes:{badge:{mobile:10,desktop:9},extra:{mobile:9,desktop:8}},
+        fontSizes:{badge:{mobile:10,desktop:9},extra:{mobile:12,desktop:12}},
         textColor:()=> '#fff',
         plan:()=>({shown:[entry],rows:1,gridWidth:70,perRow:4,
           rowUsed:[1,0,0,0],rowWidths:[16,0,0,0],rowOffsets:[[0],[],[],[]]})},
@@ -270,7 +270,7 @@ test('station name and near-track icon edge share the same outer annotation base
     const entry={item:icons[0].item,badges:icons,slots,extra:'→ 上野 · 步行'};
     const window={currentLang:'zh',
       StationInfoLayout:{icon:16,gap:2,pitch:18,fontSizes:{
-        badge:{mobile:10,desktop:9},extra:{mobile:9,desktop:8}
+        badge:{mobile:10,desktop:9},extra:{mobile:12,desktop:12}
       },textColor:()=> '#fff',
       plan:()=>({shown:[entry],rows:Math.ceil(count/4),gridWidth:70,
         rowOffsets:rowUsed.map(n=>Array.from({length:n},(_,i)=>i*18)),
@@ -446,6 +446,12 @@ test('horizontal left and right branches keep name first and icons below with ou
     const text=painted.find(x=>x.tag==='text'&&x.textContent.includes('换乘站'));
     const title=painted.find(x=>x.tag==='title');
     assert.ok(main&&img&&text&&title);
+    assert.equal(text.attrs['font-size'],'12');
+    assert.equal(text.attrs['font-family'],main.attrs['font-family']);
+    assert.equal(text.attrs.fill,main.attrs.fill);
+    assert.equal(text.attrs['font-weight'],main.attrs['font-weight']);
+    assert.equal(text.attrs.textLength,undefined);
+    assert.equal(text.attrs.lengthAdjust,undefined);
     assert.equal(Number(img.attrs.y)-Number(main.attrs.y),14);
     assert.equal(Number(img.attrs.y)+16<100,true,
       'horizontal branch title and icons remain above the track');
@@ -783,4 +789,11 @@ test('wide UenoTokyo text badge affects only its own row, keeping both edges com
       assert.equal(side==='left'?Number(row.at(-1).attrs.x)+Number(row.at(-1).attrs.width):Number(row[0].attrs.x),edge);
     }
   }
+});
+
+ test('ordinary train direction arrows share Unicode typography with transfer captions',()=>{
+  assert.match(rendererSource,/tri\.textContent = dirSym === 'down' \? '↓' : '↑'/);
+  assert.match(rendererSource,/tri\.setAttribute\("font-size", "12"\)/);
+  assert.match(rendererSource,/ldir\.setAttribute\("fill", "var\(--text\)"\)/);
+  assert.match(rendererSource,/if \(tri\) tri\.setAttribute\('y', String\(_labelY\)\)/);
 });
