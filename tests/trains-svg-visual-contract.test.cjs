@@ -460,7 +460,7 @@ test('horizontal left and right branches keep name first and icons below with ou
   }
 });
 
-test('long outward aliases compress horizontally without changing station-center pitch',()=>{
+test('long outward aliases keep natural glyph widths with uniform viewport fallback',()=>{
   const start=rendererSource.indexOf('  function _fitStaticRouteContent(');
   const end=rendererSource.indexOf('  // The SVG is a static frame',start);
   assert.ok(start>=0&&end>start);
@@ -485,11 +485,17 @@ test('long outward aliases compress horizontally without changing station-center
   const geom={svgW:420,svgH:900,layoutWidth:297,layoutHeight:700,
     canvasScale:1.2,baseCanvasScale:1.2,canvasOffsetX:31.8,canvasOffsetY:24};
   env._fitStaticRouteContent(svg,layer,trains,geom);
-  assert.equal(geom.canvasScale,1.2,'long aliases cannot zoom the whole route');
-  assert.equal(geom.canvasFitReason,'stable-pitch');
+  assert.ok(geom.canvasScale<1.2,'oversized static bounds use a common proportional fit');
+  assert.equal(geom.canvasFitReason,'unavoidable-static-overflow');
   assert.equal(layer.attrs.transform,trains.attrs.transform);
-  assert.ok(Number(left.attrs.textLength)<75||Number(right.attrs.textLength)<70,
-    'shrink only outer alias glyph width; keep full station name and arrow');
+  for(const label of [left,right]) {
+    assert.equal(label.getAttribute('textLength'),null,'never force glyph width');
+    assert.equal(label.getAttribute('lengthAdjust'),null,'never distort glyph shapes');
+  }
+  assert.equal(left.getBBox().width,75);
+  assert.equal(right.getBBox().width,70);
+  assert.ok(geom.canvasOffsetX+left.getBBox().x*geom.canvasScale>=23.9);
+  assert.ok(geom.canvasOffsetX+(right.getBBox().x+70)*geom.canvasScale<=396.1);
   const original=geom.canvasScale;
   env._fitStaticRouteContent(svg,layer,trains,geom);
   assert.equal(geom.canvasScale,original,'repeated redraws do not accumulate shrink');
@@ -499,8 +505,9 @@ test('long outward aliases compress horizontally without changing station-center
 test('uniform route scale is an immutable geometry input and viewport fit reports fallback',()=>{
   assert.match(geometrySource,/baseCanvasScale: contentScale/);
   assert.match(rendererSource,/geometry\.baseCanvasScale \|\| geometry\.canvasScale/);
-  assert.match(rendererSource,/text\.station-transfer-destination/);
-  assert.match(rendererSource,/lengthAdjust", "spacingAndGlyphs"/);
+  assert.match(rendererSource,/station-transfer-destination/);
+  assert.doesNotMatch(rendererSource,/spacingAndGlyphs|setAttribute\(["']textLength["']/);
+  assert.match(rendererSource,/uniform-font-size/);
   assert.match(rendererSource,/canvasFitReason: geometry\.canvasFitReason/);
 });
 
