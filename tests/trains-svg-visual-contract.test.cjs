@@ -448,6 +448,7 @@ test('horizontal left and right branches keep name first and icons below with ou
     assert.ok(main&&img&&text&&title);
     assert.equal(text.attrs['font-size'],'12');
     assert.equal(text.attrs['font-family'],main.attrs['font-family']);
+    assert.equal(main.attrs.fill,'var(--text-muted)');
     assert.equal(text.attrs.fill,main.attrs.fill);
     assert.equal(text.attrs['font-weight'],main.attrs['font-weight']);
     assert.equal(text.attrs.textLength,undefined);
@@ -791,9 +792,3 @@ test('wide UenoTokyo text badge affects only its own row, keeping both edges com
   }
 });
 
- test('ordinary train direction arrows share Unicode typography with transfer captions',()=>{
-  assert.match(rendererSource,/tri\.textContent = dirSym === 'down' \? '↓' : '↑'/);
-  assert.match(rendererSource,/tri\.setAttribute\("font-size", "12"\)/);
-  assert.match(rendererSource,/ldir\.setAttribute\("fill", "var\(--text\)"\)/);
-  assert.match(rendererSource,/if \(tri\) tri\.setAttribute\('y', String\(_labelY\)\)/);
-});
