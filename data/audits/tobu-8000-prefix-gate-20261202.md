@@ -33,3 +33,9 @@ The existing public.published_train_png_number_ranges schema has integer bounds 
 ```sql
 with n as (select distinct line_key,train_number,left(train_number,1) prefix,substring(train_number from '[0-9]+')::int num from public.manual_timetable_templates where (line_key='Ogose' and train_number ~ '^A[0-9]+$') or (line_key='Tojo' and train_number ~ '^Y[0-9]+$')), g as (select *,num-row_number() over(partition by line_key,prefix order by num) grp from n), b as (select line_key,prefix,min(num) lo,max(num) hi from g group by line_key,prefix,grp) select line_key,prefix,count(*) ranges,sum(hi-lo+1) numbers,json_agg(json_build_array(lo,hi) order by lo) intervals from b group by 1,2 order by 1;
 ```
+
+## 2026-12-02 — compatibility implementation
+- Front-end opt-in `prefixed-full` parser: 00cae95450c0ce8f3e830b13246133ee7baf36fd. Sixteen fixture assertions added: b1c2e2b2a02d9dc956e83c4294248f3419f17c07. Existing 2611 generated JSON and CSV were unchanged.
+- SQL migration applied: `20261201202315_png_number_ranges_preserve_explicit_prefix`, GitHub 08a5dc122cb34af49738897b1298dd798e22be8f. Explicit `prefix text NOT NULL DEFAULT ''`; existing PK retained. For nonempty prefix the canonical segment key includes both full prefixed bounds; suffix must be explicit. RLS unchanged.
+- All 6,325 original rows remain; legacy-column hash before and after matches (2e431352f16d77bc2ea83c9d29145095). Existing prefix values all empty. SQL matching fixture: 15/15 passed, including Y770 versus 770 and B1000S versus B1000T.
+- Publication remains blocked: independent `published_train_number_catalog` returned no matching prefixed records for Ogose, Tojo, or Fukutoshin. Repository-wide code search returned no matching file for the table name; downstream consumers have not all been identified. No prefixed band was inserted or enabled. The SQL fixture verifies proposed comparison semantics, not a deployed end-to-end lookup. Candidate intervals above remain reference-only.
