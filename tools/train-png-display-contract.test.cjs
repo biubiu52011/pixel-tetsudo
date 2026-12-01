@@ -998,6 +998,8 @@ const renderedImage = markerContext._createTrainComponent(
   pngPosition, 'Keiyo', false, '#008803', null,
 );
 assert.equal(renderedImage.tagName, 'image', 'verified plan PNG must be a real SVG image');
+assert.equal(renderedImage.getAttribute('data-train-id'),'');
+assert.equal(markerContext._trainMarkerIdentity(renderedImage),'t2');
 assert.equal(renderedImage.getAttribute('href'), genericPng);
 assert.equal(renderedImage.getAttribute('data-train-artwork'), genericPng);
 assert.equal(renderedImage.getAttribute('data-marker-kind'), 'planned');
@@ -1120,7 +1122,7 @@ assert.ok(markerLayer.children.includes(trainUnit),
 const fallbackUnit = markerLayer.children.find(node =>
   node.getAttribute('data-train-unit-id') === 't2');
 assert.ok(fallbackUnit);
-const fallbackMarker = fallbackUnit.querySelector('[data-train-id="t2"]');
+const fallbackMarker = fallbackUnit.querySelector('[data-train-id]');
 assert.equal(fallbackMarker.tagName, 'circle',
   'failed PNG must retain the train position as a neutral circle');
 assert.equal(fallbackUnit.getAttribute('transform'), 'translate(159.5,459)');
@@ -1192,7 +1194,9 @@ for (let i = 0; i < globalSampleLines.length; i++) {
     lineId + ': create must mount one complete root component');
   assert.equal(root.getAttribute('data-train-unit-id'),uid);
   assert.equal(root.getAttribute('data-train-component-id'),null);
-  assert.equal(root.querySelector('[data-train-id="'+uid+'"]'),icon);
+  assert.equal(root.querySelector('[data-train-id]'),icon);
+  assert.equal(icon.getAttribute('data-train-id'),'');
+  assert.equal(markerContext._trainMarkerIdentity(icon),uid);
   const caption=root.querySelector('[data-train-label-for]');
   assert.ok(caption,lineId + ': destination and icon must mount atomically');
   assert.equal(caption.getAttribute('data-train-label-for'),'');
@@ -1227,7 +1231,7 @@ globalOrphans.appendChild(emptyComponent);
 const duplicateComponent = svgNode('g');
 duplicateComponent.setAttribute('data-train-unit-id','healthy');
 const duplicateIcon = svgNode('circle');
-duplicateIcon.setAttribute('data-train-id','healthy');
+duplicateIcon.setAttribute('data-train-id','');
 duplicateComponent.appendChild(duplicateIcon);
 globalOrphans.appendChild(duplicateComponent);
 // The rightmost duplicate is kept, so a duplicate of the real healthy train

@@ -20,6 +20,7 @@ function node(tag) {
   return {tagName:tag,attrs,style:{},children:[],parentNode:null,
     setAttribute(k,v){attrs[k]=String(v)},
     getAttribute(k){return attrs[k]===undefined?null:attrs[k]},
+    hasAttribute(k){return Object.prototype.hasOwnProperty.call(attrs,k)},
     removeAttribute(k){delete attrs[k]},
     closest(){return null},
     appendChild(child){child.parentNode=this;this.children.push(child);return child},
@@ -50,7 +51,7 @@ function fixture(noLabels=false) {
   function add(id,x,y,dir,type,caption) {
     const unit=node('g'),icon=node(type||'image');
     unit.setAttribute('data-train-unit-id',id);
-    icon.setAttribute('data-train-id',id);
+    icon.setAttribute('data-train-id','');
     icon._trainPosition={trainId:id,trainNumber:id,railDirection:dir};
     icon._rect={x,y,width:type==='circle'?9:14,height:type==='circle'?9:18};
     icon.getBoundingClientRect=()=>icon._rect;
@@ -124,7 +125,7 @@ assert.equal(prepared[1].runningChainId,'other');
 assert.equal(auditCtx.fallback({destinationStation:'Tokyo'},'HokurikuShinkansen'),'东京');
 assert.equal(auditCtx.fallback({destinationStation:'Tokyo',railDirection:'InnerLoop'},'Yamanote'),'内环');
 const auditFixture=fixture();
-auditFixture.units.forEach(u=>{u.querySelector=sel=>u.children.find(c=>sel==='[data-train-id]'?c.getAttribute('data-train-id'):c.getAttribute('data-train-label-for')!==null)||null;});
+auditFixture.units.forEach(u=>{u.querySelector=sel=>u.children.find(c=>sel==='[data-train-id]'?c.hasAttribute('data-train-id'):c.hasAttribute('data-train-label-for'))||null;});
 auditFixture.labels.forEach(l=>{l.querySelector=()=>({textContent:'东京'});});
 auditFixture.labels[0].setAttribute('display','none');
 auditFixture.labels[0].setAttribute('data-caption-obstacle','station-circle');

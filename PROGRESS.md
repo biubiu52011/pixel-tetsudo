@@ -28,6 +28,9 @@
 
 - 第五批 CI 46684580907：build/gallery 通过，verify 第72步在 tests/trains-track-marker-alignment.test.cjs:83 失败，旧断言要求 if(unit) unit.appendChild(labelGroup)，现役代码已在入口 if(!unit)return。修正该测试：保留同一组件挂载契约，明确禁止 trainLayer 独立标签，增加实际函数缺失组件时不创建标签的负例；不修改运行时、不跳过或弱化检查。完整 Git 检出仍 DNS 失败，CI复验待回读。暂停剩余图标身份迁移至门禁恢复。
 
+- 第六批 OPT-05/06：第五批修正 CI 46685971974 success。新图标 data-train-id 仅为角色标记（空值），完整身份由父组件 data-train-unit-id 提供；旧非空值兼容及失配检查保留。增量索引、失效清理、PNG失败恢复、折叠碰撞及弹窗读取统一图标身份入口；身份缓存/更新集合使用无原型对象。同步现有 PNG 完整组件及折叠测试，原有折叠徽标 data-train-fold-badge 及成员数组不改。四类常规身份属性值按八线原始样本由151564降至37891字节，累计理论减少113673字节（75%，不含属性名、折叠徽标及其他属性）；不等于内存或网络收益。
+- 本地 Node v22 对照实际 helper、prune、创建语句片段和测试 blob SHA，扩展组件身份测试3/3通过，覆盖长键、特殊字符串、重复、失配、孤立节点、旧身份及取消动画。完整 Git 检出仍因 DNS 失败，未本地运行完整 PNG/折叠/浏览器回归；本批 CI 待回读。同步 trains.html 指纹，未改 SQL、canonical、PNG 映射或手动生产部署；SVG样式继承及全站验收待处理。
+
 ### GLOBAL-TRAIN-DUTY-20261201 — 全局待发车与折返运用（PARTIAL / P1）
 
 - 2026-12-01 生产只读：104574模板/238线路键；12685模板含前后引用（26线路键），8143有前序、8083有后续；1632含 physical_service_key，1433含 revision_id。train_operation_mappings 8300全部 unverified，185具完整到发端点和分钟字段。

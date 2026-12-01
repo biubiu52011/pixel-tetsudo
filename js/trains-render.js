@@ -5,7 +5,7 @@
 // TrainMarker 展示状态（仅图片，不负责车型身份或
 // 几何）。车型 PNG 加载失败时显示中性的“位置圆点”，绝不显示伪造的
 // 车辆图片。已知损坏资源会在短 TTL 后重试。
-var _trainArtworkFailure = {};
+var _trainArtworkFailure = Object.create(null);
 var _trainArtworkFailureCount = 0;
 var _TRAIN_ARTWORK_FAILURE_MAX = 500;
 var _TRAIN_ARTWORK_FAILURE_RETRY_MS = 45 * 1000;
@@ -26,7 +26,7 @@ function _rememberTrainArtworkFailure(trainUid, imagePath) {
   // 后续时刻表或实时刷新中仍有效的图片。
   _trainArtworkFailure[String(trainUid)] = { path: String(imagePath), at: Date.now() };
   if (_trainArtworkFailureCount > _TRAIN_ARTWORK_FAILURE_MAX) {
-    _trainArtworkFailure = {};
+    _trainArtworkFailure = Object.create(null);
     _trainArtworkFailureCount = 0;
   }
 }
@@ -639,6 +639,15 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var legacy = label.getAttribute("data-train-label-for");
     if (legacy) return legacy;
     var unit = _trainUnitContainer(label);
+    return unit ? unit.getAttribute("data-train-unit-id") : "";
+  }
+
+  // 图标角色不重复存储长身份；非空旧属性仅用于兼容和失配检查。
+  function _trainMarkerIdentity(marker) {
+    if (!marker || !marker.hasAttribute("data-train-id")) return "";
+    var legacy = marker.getAttribute("data-train-id");
+    if (legacy) return legacy;
+    var unit = _trainUnitContainer(marker);
     return unit ? unit.getAttribute("data-train-unit-id") : "";
   }
 
@@ -2446,16 +2455,16 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       });
       marker.addEventListener("error", function () {
         if (!trainLayer || !trainLayer.isConnected || !marker.isConnected) return;
-        var uid = marker.getAttribute("data-train-id") || "";
+        var uid = _trainMarkerIdentity(marker);
         if (uid) _rememberTrainArtworkFailure(uid, spec.iconSrc);
         marker.setAttribute("visibility", "hidden");
         // 立即保留这列已知列车的已验证位置，
         // 不必等待图片/网络错误后的下一次 ODPT 轮询。
         var unit = _trainUnitContainer(marker);
-        if (!unit) return;
+        if (!unit || !uid || unit.getAttribute("data-train-unit-id") !== uid) return;
         // Swap the artwork INSIDE the same component. Do not instantiate
         // a second complete train or detach/reparent its destination caption.
-        var neutral = _createTrainMarker(trainLayer, svgNS, trainUid,
+        var neutral = _createTrainMarker(trainLayer, svgNS, uid,
           {kind:"unresolved", iconSrc:"", className:spec.className,
             compact:true},
           marker._displayX, marker._displayY, marker._trainPosition || p,
@@ -2490,7 +2499,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     if (titleText) _setTrainMarkerAccessibilityLabel(marker, titleText);
     _syncTrainMarkerIllustrationStatus(marker, spec);
     _setTrainFormationAttribute(marker, p);
-    marker.setAttribute("data-train-id", String(trainUid));
+    marker.setAttribute("data-train-id", "");
     marker.setAttribute("data-marker-kind", _trainMarkerDomKind(spec));
     if (spec.unresolvedReason)
       marker.setAttribute("data-vehicle-png-reason",spec.unresolvedReason);
@@ -2587,12 +2596,12 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     // 瞬移。更大的位移（切线/来源重置）仍然直接跳转。
     var _snapDistance = Math.max(140, _medianStationGap * 4);
 
-    var updatedIds = {};
+    var updatedIds = Object.create(null);
     var markerById = Object.create(null);
     var _existingMarkers = trainLayer.querySelectorAll('[data-train-id]');
     for (var _emi = 0; _emi < _existingMarkers.length; _emi++) {
       var _existingMarker = _existingMarkers[_emi];
-      var _existingUid = _existingMarker.getAttribute('data-train-id') || "";
+      var _existingUid = _trainMarkerIdentity(_existingMarker);
       if (!_existingUid) continue;
       if (!markerById[_existingUid]) markerById[_existingUid] = _existingMarker;
       else {
@@ -2826,7 +2835,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     // 移除前取消该 marker 仍在运行的动画帧，避免孤悬 RAF 空转
     var allIcons = trainLayer.querySelectorAll('[data-train-id], [data-train-label-for]');
     for (var ii = 0; ii < allIcons.length; ii++) {
-      var tid = allIcons[ii].getAttribute('data-train-id') || _trainLabelIdentity(allIcons[ii]);
+      var tid = allIcons[ii].hasAttribute('data-train-id')
+        ? _trainMarkerIdentity(allIcons[ii]) : _trainLabelIdentity(allIcons[ii]);
       if (!updatedIds[tid]) {
         if (allIcons[ii]._moveRaf) cancelAnimationFrame(allIcons[ii]._moveRaf);
         var unit = _trainUnitContainer(allIcons[ii]);
@@ -2857,7 +2867,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         node.getAttribute('data-train-component-id');
       if (componentId) {
         var marker = node.querySelector('[data-train-id]');
-        if (!marker || marker.getAttribute('data-train-id') !== componentId ||
+        if (!marker || _trainMarkerIdentity(marker) !== componentId ||
             seen[componentId]) {
           if (marker && marker._moveRaf) cancelAnimationFrame(marker._moveRaf);
           trainLayer.removeChild(node);
@@ -2952,7 +2962,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var markerById = Object.create(null), components = [];
     var icons = trainLayer.querySelectorAll('[data-train-id]');
     for (var m = 0; m < icons.length; m++) {
-      var icon = icons[m], id = icon.getAttribute('data-train-id');
+      var icon = icons[m], id = _trainMarkerIdentity(icon);
       if (!id) continue;
       var unit = _trainUnitContainer(icon);
       if (unit && unit.getAttribute('data-train-fold-hidden') === 'true') {
@@ -3159,7 +3169,10 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var observer=typeof MutationObserver==='function'?new MutationObserver(function(){if(!layer.isConnected)dismiss(false);}):null;
     function refresh(){
       var current=Object.create(null), labels=Object.create(null), nodes=layer.querySelectorAll('[data-train-id]');
-      for(var i=0;i<nodes.length;i++)current[nodes[i].getAttribute('data-train-id')]=nodes[i];
+      for(var i=0;i<nodes.length;i++){
+        var markerId=_trainMarkerIdentity(nodes[i]);
+        if(markerId)current[markerId]=nodes[i];
+      }
       // 每次刷新后重新读取标签：语言、车型和方向
       // 折叠列表打开期间可能已经发生变化。
       var captionNodes=layer.querySelectorAll('[data-train-label-for]');
