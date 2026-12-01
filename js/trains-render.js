@@ -149,6 +149,49 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     return Number(labelX) < Number(stationX) ? "←" : "→";
   }
 
+  // 只合并普通轨道中被不透明站点圆环完全遮住的圆帽接缝。
+  // 不修改 geometry：位置推定、站序及分支仍消费原始区间。
+  function _compactRouteElements(elements, nodeLayer) {
+    var covered = new Set();
+    function point(x, y) { return Number(x) + "," + Number(y); }
+    nodeLayer.querySelectorAll("circle[data-station-id]").forEach(function(circle) {
+      if (circle.getAttribute("fill") === "#fff" &&
+          Number(circle.getAttribute("r")) === 7 &&
+          circle.getAttribute("stroke") !== "none" &&
+          !circle.hasAttribute("opacity") && !circle.hasAttribute("fill-opacity")) {
+        covered.add(point(circle.getAttribute("cx"), circle.getAttribute("cy")));
+      }
+    });
+    var keys = ["x1", "y1", "x2", "y2", "stroke", "stroke-width", "stroke-linecap", "stroke-opacity"];
+    function vertical(el) {
+      if (!el || el.type !== "line" || el.text || !el.attrs) return false;
+      var a = el.attrs;
+      return Object.keys(a).length === keys.length && keys.every(function(k) {
+        return Object.prototype.hasOwnProperty.call(a, k);
+      }) && [a.x1, a.y1, a.x2, a.y2].every(function(v) {
+        return v != null && v !== "" && Number.isFinite(Number(v));
+      }) && Number(a.x1) === Number(a.x2) && Number(a.y1) !== Number(a.y2) &&
+        typeof a.stroke === "string" && a.stroke !== "none" &&
+        Number(a["stroke-width"]) === 5 && a["stroke-linecap"] === "round" &&
+        Number(a["stroke-opacity"]) === 0.6;
+    }
+    var result = [];
+    elements.forEach(function(el) {
+      var prev = result[result.length - 1];
+      if (vertical(prev) && vertical(el)) {
+        var a = prev.attrs, b = el.attrs;
+        if (Number(a.x2) === Number(b.x1) && Number(a.y2) === Number(b.y1) &&
+            Math.sign(Number(a.y2) - Number(a.y1)) === Math.sign(Number(b.y2) - Number(b.y1)) &&
+            a.stroke === b.stroke && covered.has(point(a.x2, a.y2))) {
+          result[result.length - 1] = {type: "line", attrs: Object.assign({}, a, {y2: b.y2})};
+          return;
+        }
+      }
+      result.push(el);
+    });
+    return result;
+  }
+
   function _renderStationNode(layers, svgNS, o) {
     var nodeLayer = layers.nodes;
     var infoLayer = layers.info;
@@ -1004,19 +1047,6 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         labels: Object.create(null)
       };
       
-      // 添加线路元素（line/rect/polyline）。
-      for (var re = 0; re < geometry.routeElements.length; re++) {
-        var routeEl = geometry.routeElements[re];
-        var svgEl = document.createElementNS(svgNS, routeEl.type);
-        for (var attr in routeEl.attrs) {
-          if (routeEl.attrs.hasOwnProperty(attr)) {
-            svgEl.setAttribute(attr, routeEl.attrs[attr]);
-          }
-        }
-        if (routeEl.text) svgEl.textContent = routeEl.text;
-        trackLayer.appendChild(svgEl);
-      }
-      
       // Junctions share ordinary station styles. Only side clearance
       // depends on actual branch exit geometry.
       for (var si = 0; si < stationCoords.length; si++) {
@@ -1049,6 +1079,20 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           transferBelowNode: !!(_junctionPlacement && _junctionPlacement.elevated),
           skipTx: false
         });
+      }
+      
+      // 站点圆环已构建，安全精简轨道 DOM；trackLayer 仍绘制在站点下方。
+      var renderRouteElements = _compactRouteElements(geometry.routeElements, stationNodeLayer);
+      for (var re = 0; re < renderRouteElements.length; re++) {
+        var routeEl = renderRouteElements[re];
+        var svgEl = document.createElementNS(svgNS, routeEl.type);
+        for (var attr in routeEl.attrs) {
+          if (routeEl.attrs.hasOwnProperty(attr)) {
+            svgEl.setAttribute(attr, routeEl.attrs[attr]);
+          }
+        }
+        if (routeEl.text) svgEl.textContent = routeEl.text;
+        trackLayer.appendChild(svgEl);
       }
       
       // 竖列支线名标签移至 HTML 层图注（不撑宽 viewBox，保持全线路密度统一）

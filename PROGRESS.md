@@ -18,6 +18,9 @@
 - 第二批 OPT-03/04：八线原始快照实测238个仅含一张 image 且无属性的 g（Keisei21、Joban49、Tokaido33、Kanamachi3、Chuo3、Keikyu22、Tobu4、Yamanote103）。直接挂到原语义换乘组；保留文本徽章组、坐标、ARIA、href/xlink 兼容及绘制顺序。相同快照理论 SVG 3249→3011，非实测运行性能。普通及共轨站点圆环追加 canonical data-station-id，局部 data-station-index 不变；中央本线局部索引1–4各出现两次，不当作全局唯一身份，未发现现有定位错误证据。现有 renderer 站点+坐标去重及业务逻辑保留。轨道合并待验证半透明叠加和分支边界，身份去重尚未实施。
 - 上一批 CI 46673115580 success。本批本地 Node v22 对实际变更前后两个源码块进行新专项测试，旧块0/2、新块2/2；源块及测试 Git blob SHA 与本地一致。完整仓库检出仍因 DNS 失败，未执行全库及浏览器回归；同步 trains.html 资源指纹，不改铁路数据/SQL/PNG/生产部署。
 
+- 第三批 OPT-04：上一批 CI 46678900752 success。在现有 TrainsRender 静态绘制入口合并相邻同色同方向竖直线段，仅允许既有5单位/60%圆帽描边、真实不透明白底站点圆环完整覆盖接缝、无额外属性的元素。环线、分岔属性、间断、颜色边界、不同列及共轨偏移圆环保留；不修改 geometry.routeElements、站序、位置推定或原有静态图层绘制顺序。八线原始 DOM 轨道节点投影 191→12（Keisei41→1、Joban18→3、Tokaido16→1、Kanamachi2→1、Chuo39→3、Keikyu49→1、Tobu25→1、Yamanote1→1）；连同上一批理论 SVG 3249→2832，尚未线上实测。
+- 本地 Node v22 对新增实际 helper 运行专项测试 3/3 通过，并对八份 DOM 快照中的轨道及站点属性回放（旧快照圆环以索引提取，新增运行时以 data-station-id 提取）；测试与 helper blob SHA 核对一致。完整 Git 检出 DNS 失败，未执行完整本地仓库、浏览器视觉回归；同步 trains.html 指纹，无 SQL、canonical、PNG、生产部署变更。样式继承与列车身份去重仍待处理。
+
 ### GLOBAL-TRAIN-DUTY-20261201 — 全局待发车与折返运用（PARTIAL / P1）
 
 - 2026-12-01 生产只读：104574模板/238线路键；12685模板含前后引用（26线路键），8143有前序、8083有后续；1632含 physical_service_key，1433含 revision_id。train_operation_mappings 8300全部 unverified，185具完整到发端点和分钟字段。
