@@ -1395,6 +1395,30 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       ? existingGeometry : null;
   }
 
+  // The existing station badge grid and through group may stack in the same
+  // lane. Reserve their combined vertical footprint, not the larger alone.
+  function _stationAnnotationVerticalFootprint(items, rows, mobile, chipWidth, mode) {
+    var layout = window.StationInfoLayout;
+    var rowPitch = layout.pitch, icon = layout.icon;
+    var nameHalf = 9, badgeTop = 14;
+    var below = rows > 0 ? badgeTop + (rows - 1) * rowPitch + icon : nameHalf;
+    var above = nameHalf;
+    var chip = window.ThroughChip;
+    if (!chip || typeof chip.height !== "function") return {above:above,below:below};
+    var through = chip.height(items || [], mobile, chipWidth, mode === "loop" ? undefined : "middle");
+    if (through > 0) {
+      if (mode === "loop" || mode === "six") {
+        // Same start as renderer's belowY, including its post-grid gap.
+        var start = Math.max(12, badgeTop + rows * (icon + layout.gap) + 4);
+        below = Math.max(below, start + through);
+      } else {
+        below = Math.max(below, through / 2);
+        above = Math.max(above, through / 2);
+      }
+    }
+    return {above:above,below:below};
+  }
+
   function computeRouteGeometry(line, lineId, previousGeometry) {
     var reusable = previousGeometry && _reuseGeometryForPositionSnapshot(line, lineId, previousGeometry);
     if (reusable) return reusable;
@@ -1440,8 +1464,10 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       var _mapBottomTerminal = isSkytreeYFork ? stations[0] : stations[stations.length - 1];
       thrTopPad = _throughChipHeight(transferMap[_mapTopTerminal], _isMobileView(), throughChipMaxWidth, "up");
       thrBotPad = _throughChipHeight(transferMap[_mapBottomTerminal], _isMobileView(), throughChipMaxWidth, "down");
-      if (thrTopPad) thrTopPad += 10;
-      if (thrBotPad) thrBotPad += 10;
+      // Terminal rows now leave 40 units between station and painted chip.
+      // Reserve this in geometry before mounting; content fit is only a fallback.
+      if (thrTopPad) thrTopPad += 40;
+      if (thrBotPad) thrBotPad += 40;
     }
     // 站间距标准：站名、换乘区及下一站之间预留共享空隙。
     // 最低 80 SVG 单位，不依靠隐藏或缩小列车目的地来容纳内容。
@@ -1450,8 +1476,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     // 最多四行；超过 16 格时预留最后一个 +N 溢出格。
     // 全线按所需的最大换乘/直通徽章高度统一站距，不再逐段加空白。
     // 支线的额外留白需求在下方合并到统一的 sp。
-    var ROW_H = window.StationInfoLayout.pitch, TX_TOP = 14,
-      SP_GAP = 26, MIN_SP = 80, NAME_HALF_H = 9, ICON_H = 16;
+    var SP_GAP = 26, MIN_SP = 80, NAME_HALF_H = 9;
     var _chipPitch = function(ids) {
       // All stations on one painted line use one pitch. Measure each
       // station's full vertical occupation, not only the 4x4 grid height:
@@ -1464,16 +1489,10 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
         var _txLines = transferMap[ids[_cp]] || [];
         var _rows = window.StationInfoLayout.reservedRows(
           _txLines, ids[_cp], null, _isMobileView());
-        var _ordinaryBottom = _rows > 0
-          ? TX_TOP + (_rows - 1) * ROW_H + ICON_H : NAME_HALF_H;
-        // Middle through-service chips straddle the station centre on the
-        // opposite side of the railway. Their top/bottom footprint is shared
-        // with the icon/label pitch reservation.
-        var _throughH = _throughChipHeight(_txLines, _isMobileView(),
-          throughChipMaxWidth, "middle");
-        var _throughHalf = _throughH > 0 ? _throughH / 2 : 0;
-        below = Math.max(below, _ordinaryBottom, _throughHalf);
-        above = Math.max(above, NAME_HALF_H, _throughHalf);
+        var footprint = _stationAnnotationVerticalFootprint(_txLines, _rows,
+          _isMobileView(), throughChipMaxWidth, isLoop ? "loop" : isSixShapedLoop ? "six" : "straight");
+        below = Math.max(below, footprint.below);
+        above = Math.max(above, footprint.above);
       }
       return Math.max(MIN_SP, below + above + SP_GAP);
     };

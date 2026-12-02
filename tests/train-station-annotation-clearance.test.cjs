@@ -5,7 +5,10 @@ const a=render.indexOf('  function _outwardWalkTransferArrow('),b=render.indexOf
 const c=geometry.indexOf('window.StationInfoLayout = (function() {'),d=geometry.indexOf('})();',c);
 const e=render.indexOf('  function _renderThroughChip('),f=render.indexOf('\n  }',e)+4;
 assert.ok(a>=0&&b>a&&c>=0&&d>c&&e>=0&&f>e);
-const code=through+'\n'+geometry.slice(c,d+5)+'\n'+render.slice(e,f)+'\n'+render.slice(a,b)+'\nthis.draw=_renderStationNode;';
+const startFoot=geometry.indexOf('  function _stationAnnotationVerticalFootprint(');
+const endFoot=geometry.indexOf('\n  }',startFoot)+4;
+assert.ok(startFoot>=0&&endFoot>startFoot);
+const code=through+'\n'+geometry.slice(c,d+5)+'\n'+render.slice(e,f)+'\n'+render.slice(a,b)+'\n'+geometry.slice(startFoot,endFoot)+'\nthis.draw=_renderStationNode;this.footprint=_stationAnnotationVerticalFootprint;';
 function node(tag){
  return {tag,attrs:{},children:[],textContent:'',setAttribute(k,v){this.attrs[k]=String(v);},getAttribute(k){return this.attrs[k]??null;},appendChild(n){this.children.push(n);return n;}};
 }
@@ -23,7 +26,7 @@ function paint(options={}){
   const [x,y]=g.attrs.transform.match(/translate\(([^,]+),([^\)]+)\)/).slice(1).map(Number);
   const rect=g.children.find(x=>x.tag==='rect');return {x,y,w:Number(rect.attrs.width),h:Number(rect.attrs.height)};
  });
- return {o,label,images,chips};
+ return {o,label,images,chips,footprint:ctx.footprint,layout:window.StationInfoLayout};
 }
 test('普通竖线换乘和直通标签使用同一74单位净空，长标签不被钳回车道',()=>{
  const x=paint();assert.equal(Number(x.label.attrs.x),91);
@@ -63,5 +66,29 @@ test('端点直通行离开车站上下40单位，不覆盖停站列车',()=>{
   assert.equal(x.chips.length,1);
   if(dir==='up')assert.ok(x.chips[0].y+x.chips[0].h<=120);
   else assert.ok(x.chips[0].y>=200);
+ }
+});
+
+test('环线多行换乘与直通堆叠的几何预留包含整个实际 SVG 边界',()=>{
+ const items=Array.from({length:15},(_,i)=>({...normal,lineId:'T'+i,image:'t'+i+'.png'}))
+  .concat([{...chip,dir:'up'},{...chip,lineId:'Through2',dir:'middle'},{...chip,lineId:'Through3',dir:'down'}]);
+ const x=paint({side:'left',geometry:{isLoop:true,trainLaneGap:9,layoutWidth:225,throughChipMaxWidth:69},svgW:225,transferMap:{Station:items}});
+ const rows=x.layout.reservedRows(items,'Station','Station',true);
+ const foot=x.footprint(items,rows,true,69,'loop');
+ assert.equal(x.chips.length,3);assert.equal(rows,4);
+ assert.ok(x.chips.every(c=>c.y+c.h-x.o.y<=foot.below));
+ const nextStationY=x.o.y+Math.max(80,foot.below+foot.above+26);
+ assert.ok(x.chips.every(c=>c.y+c.h<nextStationY-9));
+});
+test('六形环中间标签堆叠与普通直线并排分别计算，不增加无标签站距',()=>{
+ const items=[normal,chip,{...chip,lineId:'Through2'}];
+ for(const [mode,opts] of [['six',{isSixShapedLoop:true,isDualLoop6:true}],['straight',{}]]){
+  const x=paint({geometry:{...opts,stationInfoClearance:74,trainLaneGap:32,layoutWidth:330,throughChipMaxWidth:124},transferMap:{Station:items}});
+  const rows=x.layout.reservedRows(items,'Station','Station',true);
+  const foot=x.footprint(items,rows,true,124,mode);
+  assert.ok(x.chips.every(c=>c.y+c.h-x.o.y<=foot.below));
+  assert.ok(x.chips.every(c=>x.o.y-c.y<=foot.above));
+  const empty=x.footprint([],0,true,124,mode);
+  assert.equal(Math.max(80,empty.below+empty.above+26),80);
  }
 });
