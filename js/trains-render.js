@@ -686,9 +686,20 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           (p.estimated === true || p.positionSource === "supabase-train-run" ||
            p.positionSource === "train-timetable" || p.positionSource === "station-timetable");
       });
+      var healthClient = window.ODPTClient;
+      var health = healthClient && healthClient.getRealtimePositionSourceHealth
+        ? healthClient.getRealtimePositionSourceHealth(lineId) : "unsupported";
+      var states = typeof getMapRealtimeSourceHealth === "function"
+        ? getMapRealtimeSourceHealth(lineId) : [health];
+      // 只选最严重的来源问题，避免重复注记；有效列车并不证明其他来源正常。
+      var issue = states.indexOf("failed") >= 0 ? "failed"
+        : (expiredRealtime || states.indexOf("stale") >= 0) ? "stale"
+        : states.indexOf("cached") >= 0 ? "cached"
+        : states.indexOf("loading") >= 0 ? "loading"
+        : states.indexOf("empty") >= 0 ? "empty" : "";
       var note = oldNotes[0];
-      // 纯实时保持原有简洁界面；混合来源必须标注其中有计划推定。
-      if (hasRealtime && !hasEstimate) {
+      // 只有纯实时且没有已知来源问题才隐藏总体注记。
+      if (hasRealtime && !hasEstimate && !issue) {
         if (note) note.remove();
         return;
       }
@@ -699,10 +710,12 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         note.setAttribute("aria-live", "polite");
         el.insertAdjacentElement('afterend', note);
       }
-      var message = t(hasRealtime && hasEstimate ? "trains.mixed_position_note" :
-        hasEstimate ? "trains.estimated_note" : "trains.unavailable_note");
+      var message = t(hasEstimate ? "trains.estimated_note" : "trains.unavailable_note");
+      if (hasRealtime) {
+        message = t(hasEstimate ? "trains.mixed_position_note" : "trains.live_note");
+      }
       // A loaded current-date plan with no currently estimable runs is not missing data.
-      if (!hasEstimate) {
+      if (!hasEstimate && !hasRealtime) {
         var client = window.ODPTClient;
         var status = client && client.getTrainRunStatus && client.getTrainRunStatus(lineId);
         var estimator = window.TrainPositionEstimator;
@@ -718,15 +731,16 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           }
         }
       }
-      var healthClient = window.ODPTClient;
-      var health = healthClient && healthClient.getRealtimePositionSourceHealth
-        ? healthClient.getRealtimePositionSourceHealth(lineId) : "unsupported";
-      var prefix = health === "failed" ? "trains.realtime_fetch_error_note"
-        : (expiredRealtime || health === "stale") ? "trains.realtime_expired_note"
-        : health === "empty" ? "trains.realtime_empty_note"
-        : health === "cached" ? "trains.realtime_cached_note"
-        : health === "loading" ? "trains.realtime_loading_note" : "";
-      if (prefix) message = t(prefix) + " " + message;
+      var prefix = issue === "failed" ? "realtime_fetch_error_note"
+        : issue === "stale" ? "realtime_expired_note"
+        : issue === "empty" ? "realtime_empty_note"
+        : issue === "cached" ? "realtime_cached_note"
+        : issue === "loading" ? "realtime_loading_note" : "";
+      if (prefix) {
+        // 有实时列车时不能声称整个地图只有缓存或没有实时响应。
+        if (hasRealtime) prefix = "partial_" + prefix;
+        message = t("trains." + prefix) + " " + message;
+      }
       if (note.textContent !== message) note.textContent = message;
     } catch(e) { /* note is best-effort */ }
   }

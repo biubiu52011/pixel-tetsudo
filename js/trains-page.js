@@ -522,7 +522,9 @@
               var _mapRealtimeExpired = typeof getMapRealtimeExpiry === "function"
                 ? getMapRealtimeExpiry(currentLine, _cl) : _cl.realtimeExpired === true;
               var _healthClient = window.ODPTClient;
-              var _health = _healthClient && _healthClient.getRealtimePositionSourceHealth ? _healthClient.getRealtimePositionSourceHealth(currentLine) : "";
+              var _health = typeof getMapRealtimeSourceHealth === "function"
+                ? getMapRealtimeSourceHealth(currentLine, _cl).join(",")
+                : _healthClient && _healthClient.getRealtimePositionSourceHealth ? _healthClient.getRealtimePositionSourceHealth(currentLine) : "";
               posHash = currentLine + ":" + _pos.length + ":" + (_mapRealtimeExpired ? "expired:" : "") + _health + ":";
               for (var _pi = 0; _pi < _pos.length; _pi++) {
                 var _tp = _pos[_pi];

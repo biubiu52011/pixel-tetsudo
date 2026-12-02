@@ -161,6 +161,38 @@ function getMapRealtimeExpiry(lineId, line) {
   });
 }
 
+// 仅实际展示的来源参与健康提示；普通直通伙伴/SQL 计划依赖不是地图覆盖。
+function getMapRealtimeSourceHealth(lineId, line) {
+  var client = window.ODPTClient;
+  if (!client || typeof client.getRealtimePositionSourceHealth !== "function") return [];
+  var src = (window.RailwayDB && window.RailwayDB.getAllLines) ? window.RailwayDB.getAllLines() : getLinesData();
+  src = src || {};
+  var own = src[lineId] || line || {};
+  var presentation = (line || own).presentation || {};
+  var visible = Array.isArray(presentation.mapStations) && presentation.mapStations.length >= 2
+    ? presentation.mapStations : own.stations || [];
+  var ids = [lineId];
+  var shared = window.SharedTrackPairs;
+  if (shared && shared.getSharedLines && shared.isSharedStation) {
+    shared.getSharedLines(lineId).forEach(function(peer) {
+      if (visible.some(function(station) { return shared.isSharedStation(lineId, station, peer); })) ids.push(peer);
+    });
+  }
+  (_fusionExtensionLines(lineId) || []).forEach(function(ext) {
+    var stations = (src[ext.lid] || {}).stations || [];
+    var junction = ext.joinAtEnd ? stations[0] : stations[stations.length - 1];
+    if (stations.length >= 2 && visible.indexOf(junction) >= 0) ids.push(ext.lid);
+  });
+  var branches = window.LinePresentationService ? window.LinePresentationService.getMapBranchIds(lineId, src) : [];
+  branches.forEach(function(id) {
+    var stations = (src[id] || {}).stations || [];
+    if (stations.length >= 2 && _branchJunctionStation(stations, visible)) ids.push(id);
+  });
+  return Array.from(new Set(ids)).sort().map(function(id) {
+    return client.getRealtimePositionSourceHealth(id);
+  }).filter(function(state) { return state && state !== "unsupported"; });
+}
+
 function getRealtimePositions(lineId) {
   var positions = _getBasePositions(lineId);
   // 与 DataFusion 共用物理区段合并器；保留来源身份和实时优先级。

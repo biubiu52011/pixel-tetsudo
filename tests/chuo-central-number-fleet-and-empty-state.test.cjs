@@ -157,7 +157,9 @@ test('missing timetable is announced from an audited SQL status, not inferred fr
   assert.match(page,/planStatus\.runs === 0/);
   assert.match(page,/planStatus\.source !== "SOURCE_ERROR"/);
   assert.match(render,/t\(hasEstimate \? "trains\.estimated_note" : "trains\.unavailable_note"\)/);
-  assert.match(render,/if \(hasRealtime\) \{/);
+  assert.match(render,/if \(hasRealtime && !hasEstimate && !issue\) \{/);
+  assert.match(render,/if \(!hasEstimate && !hasRealtime\) \{/);
+  assert.match(render,/trains\.mixed_position_note/);
   assert.match(page,/auditedMissingPlan/);
   assert.equal(t.split('"trains.plan_not_imported_note"').length-1,4);
   // An empty train map must be explained onsite, not replaced with an
