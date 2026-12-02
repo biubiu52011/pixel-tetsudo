@@ -28,10 +28,23 @@
   var odptData = { trains: {}, delayInfo: {}, realtimePositions: {} };
   // 只保存当前快照的失效来源证据，不保存或恢复失效列车位置。
   var _expiredRealtimeLines = Object.create(null);
+  // 失效区段只供来源注记使用，不保存车次、车型或可渲染列车位置。
+  function _recordRealtimeExpiryScope(map, target, rawTo) {
+    var from = target.line && target.line.stations && target.line.stations[target.idx];
+    if (!from) return;
+    var to = String(rawTo || "");
+    var scopes = map[target.lid] || (map[target.lid] = Object.create(null));
+    scopes[JSON.stringify([target.idx, to])] = { stationIndex: target.idx, sourceFromStation: from, sourceToStation: to };
+  }
+  function _readRealtimeExpiryScopes(lineId) {
+    return Object.values(_expiredRealtimeLines[lineId] || {}).map(function(scope) { return Object.assign({}, scope); });
+  }
   function _collectRealtimeExpiryChanges(previous, next, dirty, changes) {
     var keys = Object.assign(Object.create(null), previous, next);
     Object.keys(keys).forEach(function(id) {
-      if (!!previous[id] === !!next[id]) return;
+      // 同线失效区段发生变化也需要通知，不能只比较布尔值。
+      if (JSON.stringify(Object.keys(previous[id] || {}).sort()) ===
+          JSON.stringify(Object.keys(next[id] || {}).sort())) return;
       dirty[id] = true;
       if (!changes[id]) changes[id] = { position: false, display: false, metadata: false };
       changes[id].display = true;
@@ -1776,7 +1789,7 @@
           if (!_freshRealtime) {
             if (targetLine && (targetLine.lid !== "NambuBranch" ||
                 String(t["odpt:railway"] || "") === "odpt.Railway:JR-East.NambuBranch")) {
-              _nextExpiredLines[targetLine.lid] = true;
+              _recordRealtimeExpiryScope(_nextExpiredLines, targetLine, t["odpt:toStation"]);
             }
             return;
           }
@@ -2763,6 +2776,7 @@
     getLine: function(lineId) { var data = window.DATA_FUSION || _lastFusedData; return data && data.lines ? data.lines[lineId] : null; },
     getOdptData: function() { return odptData; },
     getRealtimePositions: function(lineId) { return odptData.realtimePositions[lineId] || []; },
+    getRealtimeExpiryScopes: _readRealtimeExpiryScopes,
     loadTrainPositions: loadTrainPositions,
     getCachedData: function() { return _lastFusedData; },
     classifyPositionChanges: classifyPositionChanges,

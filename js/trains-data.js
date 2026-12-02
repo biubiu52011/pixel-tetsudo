@@ -123,6 +123,44 @@ function getLinesData() {
   return lines;
 }
 
+// 来源注记复用现役地图范围；不向位置列表添加失效标记。
+function getMapRealtimeExpiry(lineId, line) {
+  var fusion = window.DataFusion;
+  if (!fusion || typeof fusion.getRealtimeExpiryScopes !== "function") return !!(line && line.realtimeExpired);
+  var src = (window.RailwayDB && window.RailwayDB.getAllLines) ? window.RailwayDB.getAllLines() : getLinesData();
+  src = src || {};
+  var own = src[lineId] || line || {};
+  var ownStations = own.stations || [];
+  var presentation = (line || own).presentation || {};
+  var visible = Array.isArray(presentation.mapStations) && presentation.mapStations.length >= 2
+    ? presentation.mapStations : ownStations;
+  function read(id) { return fusion.getRealtimeExpiryScopes(id) || []; }
+  function visibleIndex(index) { return visible.indexOf(ownStations[index]) >= 0; }
+  if (read(lineId).some(function(scope) { return visibleIndex(scope.stationIndex); })) return true;
+  var shared = window.SharedTrackPairs;
+  if (shared && shared.getSharedLines && shared.projectPosition &&
+      shared.getSharedLines(lineId).some(function(peer) {
+        return read(peer).some(function(scope) {
+          // 临时对象仅供现有共轨校验；绝不进入位置列表或车型解析。
+          var projected = shared.projectPosition(lineId, peer, Object.assign({}, scope, {
+            positionLineId: peer, positionSource: "realtime-api", estimated: false
+          }), src);
+          return !!projected && visibleIndex(projected.stationIndex);
+        });
+      })) return true;
+  var extensions = _fusionExtensionLines(lineId) || [];
+  if (extensions.some(function(ext) {
+    var stations = (src[ext.lid] || {}).stations || [];
+    var junction = ext.joinAtEnd ? stations[0] : stations[stations.length - 1];
+    return stations.length >= 2 && visible.indexOf(junction) >= 0 && read(ext.lid).length > 0;
+  })) return true;
+  var branches = window.LinePresentationService ? window.LinePresentationService.getMapBranchIds(lineId, src) : [];
+  return branches.some(function(id) {
+    var stations = (src[id] || {}).stations || [];
+    return stations.length >= 2 && !!_branchJunctionStation(stations, visible) && read(id).length > 0;
+  });
+}
+
 function getRealtimePositions(lineId) {
   var positions = _getBasePositions(lineId);
   // 与 DataFusion 共用物理区段合并器；保留来源身份和实时优先级。

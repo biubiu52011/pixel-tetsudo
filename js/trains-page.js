@@ -514,7 +514,9 @@
             try {
               var _cl = lines[currentLine];
               var _pos = getRealtimePositions(currentLine);
-              posHash = currentLine + ":" + _pos.length + ":" + (_cl.realtimeExpired === true ? "expired:" : "");
+              var _mapRealtimeExpired = typeof getMapRealtimeExpiry === "function"
+                ? getMapRealtimeExpiry(currentLine, _cl) : _cl.realtimeExpired === true;
+              posHash = currentLine + ":" + _pos.length + ":" + (_mapRealtimeExpired ? "expired:" : "");
               for (var _pi = 0; _pi < _pos.length; _pi++) {
                 var _tp = _pos[_pi];
                 posHash += (_tp.runningChainId || _tp.trainId || ("t" + _pi)) + "@"

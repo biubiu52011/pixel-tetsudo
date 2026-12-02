@@ -1004,7 +1004,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       var displayLine = _displayLineForMap(line, lineId);
       var inputPositions = getRealtimePositions(lineId) || [];
       var positions = _filterExpiredRealtimePositions(inputPositions);
-      var expiredRealtime = !!sourceLine.realtimeExpired || positions.length !== inputPositions.length;
+      var mapRealtimeExpired = typeof getMapRealtimeExpiry === "function"
+        ? getMapRealtimeExpiry(lineId, sourceLine) : !!sourceLine.realtimeExpired;
+      var expiredRealtime = mapRealtimeExpired || positions.length !== inputPositions.length;
       positions = _projectPositionsForMap(positions, sourceLine, displayLine);
       var _lang = window.currentLang || "ja";
       var _rS = (window.RailwayDB && window.RailwayDB.resolveStationName) ? function(id){ return window.RailwayDB.resolveStationName(id, _lang) || id; } : function(id){ return id; };
