@@ -1,0 +1,67 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const render=fs.readFileSync('js/trains-render.js','utf8'),geometry=fs.readFileSync('js/trains-data.js','utf8'),through=fs.readFileSync('js/through-chip.js','utf8');
+const a=render.indexOf('  function _outwardWalkTransferArrow('),b=render.indexOf('  function _isRealtimePositionFresh(',a);
+const c=geometry.indexOf('window.StationInfoLayout = (function() {'),d=geometry.indexOf('})();',c);
+const e=render.indexOf('  function _renderThroughChip('),f=render.indexOf('\n  }',e)+4;
+assert.ok(a>=0&&b>a&&c>=0&&d>c&&e>=0&&f>e);
+const code=through+'\n'+geometry.slice(c,d+5)+'\n'+render.slice(e,f)+'\n'+render.slice(a,b)+'\nthis.draw=_renderStationNode;';
+function node(tag){
+ return {tag,attrs:{},children:[],textContent:'',setAttribute(k,v){this.attrs[k]=String(v);},getAttribute(k){return this.attrs[k]??null;},appendChild(n){this.children.push(n);return n;}};
+}
+function descend(n){return [n].concat(n.children.flatMap(descend));}
+const normal={lineId:'X',name:'X',image:'x.png',through:false},chip={lineId:'Through',name:'Long connecting railway line',color:'#123456',through:true,dir:'middle'};
+function paint(options={}){
+ const window={RuntimeConfig:{TRANSFER_MAX_ROWS:4},currentLang:'en'};
+ const ctx={window,document:{createElementNS(ns,tag){return node(tag);}},_losGroupKey:()=>''};
+ vm.runInNewContext(code,ctx);
+ const layer=node('g');
+ const o={x:165,y:160,stationId:'Station',si:0,color:'#555',side:'dual',isMobileView:true,svgW:330,svgH:400,geometry:{stationInfoClearance:74,trainLaneGap:32,layoutWidth:330},rS:s=>s,transferMap:{Station:[normal,chip]},...options};
+ ctx.draw({nodes:layer,info:layer},'svg',o);
+ const all=descend(layer),label=all.find(x=>x.attrs['data-station-label']==='Station'),images=all.filter(x=>x.tag==='image');
+ const chips=all.filter(x=>x.attrs.class==='through-chip').map(g=>{
+  const [x,y]=g.attrs.transform.match(/translate\(([^,]+),([^\)]+)\)/).slice(1).map(Number);
+  const rect=g.children.find(x=>x.tag==='rect');return {x,y,w:Number(rect.attrs.width),h:Number(rect.attrs.height)};
+ });
+ return {o,label,images,chips};
+}
+test('普通竖线换乘和直通标签使用同一74单位净空，长标签不被钳回车道',()=>{
+ const x=paint();assert.equal(Number(x.label.attrs.x),91);
+ assert.ok(x.images.length&&x.images.every(i=>Number(i.attrs.x)+Number(i.attrs.width)<=91));
+ assert.equal(x.chips.length,1);assert.equal(x.chips[0].x,239);
+ const y=paint({side:'right'});assert.equal(Number(y.label.attrs.x),239);
+ assert.ok(y.images.every(i=>Number(i.attrs.x)>=239));
+ assert.equal(y.chips[0].x+y.chips[0].w,91);
+});
+test('双列/六形环的静态徽章与直通同侧避让现有列车车道',()=>{
+ for(const [side,isSix] of [['left',false],['right',false],['left',true],['right',true]]){
+  const x=paint({side,geometry:{isLoop:!isSix,isSixShapedLoop:isSix,isDualLoop6:isSix,trainLaneGap:9,layoutWidth:225},svgW:225});
+  const edge=Number(x.label.attrs.x);
+  assert.ok(Math.abs(edge-165)>=20);
+  if(side==='left'){
+   assert.ok(x.images.every(i=>Number(i.attrs.x)+Number(i.attrs.width)<=edge));assert.equal(x.chips[0].x+x.chips[0].w,edge);
+  }else{
+   assert.ok(x.images.every(i=>Number(i.attrs.x)>=edge));assert.equal(x.chips[0].x,edge);
+  }
+ }
+});
+test('水平支线换乘与直通标签整体位于轨道上下安全边界外',()=>{
+ for(const above of [true,false]){
+  const x=paint({horizontalBranch:true,labelAbove:above,labelLines:['Station'],tx:165,ty:above?120:200,anchor:'middle',side:'right'});
+  assert.ok(x.images.length&&x.chips.length);
+  if(above){
+   assert.ok(x.images.every(i=>Number(i.attrs.y)+Number(i.attrs.height)<=120));
+   assert.ok(x.chips.every(c=>c.y+c.h<=120));
+  }else{
+   assert.ok(x.images.every(i=>Number(i.attrs.y)>=200));assert.ok(x.chips.every(c=>c.y>=200));
+  }
+ }
+});
+test('端点直通行离开车站上下40单位，不覆盖停站列车',()=>{
+ for(const dir of ['up','down']){
+  const x=paint({transferMap:{Station:[{...chip,dir}]}});
+  assert.equal(x.chips.length,1);
+  if(dir==='up')assert.ok(x.chips[0].y+x.chips[0].h<=120);
+  else assert.ok(x.chips[0].y>=200);
+ }
+});

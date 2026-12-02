@@ -149,6 +149,30 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     return Number(labelX) < Number(stationX) ? "←" : "→";
   }
 
+  // 静态换乘/直通共享站名车道边界；仅调整标注，不改变站点或列车坐标。
+  function _stationBadgeLane(o, tx, anchor, side) {
+    var geometry = o.geometry || {};
+    var offset = Math.abs(tx - o.x);
+    var clearance = geometry.stationInfoClearance || offset || (o.isMobileView ? 20 : 10);
+    if (Number.isFinite(geometry.trainLaneGap))
+      clearance = Math.max(clearance, geometry.trainLaneGap + 7 + 4);
+    var align = anchor === "middle"
+      ? (side === "left" || side === "dual" || (side !== "right" &&
+          o.x > Number(geometry.layoutWidth || o.svgW) / 2) ? "end" : "start")
+      : anchor;
+    return {align:align, clearance:clearance,
+      edge:o.x + (align === "end" ? -clearance : clearance)};
+  }
+
+  // 水平支线站名已有 40 单位的轨道法向距离。徽章最靠近轨道的
+  // 边缘也须保持该距离，而不是让最后一行回落到列车车道。
+  function _horizontalBadgeY(o, y, rows, pitch, icon) {
+    var clearance = 40;
+    if (o.labelAbove) return Math.min(y, o.y - clearance -
+      Math.max(0, rows - 1) * pitch - icon);
+    return Math.max(y, o.y + clearance);
+  }
+
   // 只合并普通轨道中被不透明站点圆环完全遮住的圆帽接缝。
   // 不修改 geometry：位置推定、站序及分支仍消费原始区间。
   function _compactRouteElements(elements, nodeLayer) {
@@ -305,6 +329,10 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       anchor = branchSide === "left" ? "end" : "start";
     }
 
+    // 竖列站名和换乘徽章共享同一安全边界，窄环线至少避让
+    // 既有列车侧向车道及 14 单位 PNG 的半宽。
+    var badgeLane = _stationBadgeLane(o, tx, anchor, side);
+    if (!o.horizontalBranch && anchor !== "middle") tx = badgeLane.edge;
     if (_labelAlreadyRendered) return;
     var infoGroup = document.createElementNS(svgNS, "g");
     infoGroup.setAttribute("class", "station-info");
@@ -366,7 +394,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       // centered on a horizontal track point: calculate the *visible* label
       // edge and choose the proper left/right mirrored icon alignment.
       var _align = o.horizontalBranch
-        ? (side === "left" ? "end" : "start") : anchor;
+        ? (side === "left" ? "end" : "start") : badgeLane.align;
       var _horizontalNameWidth = o.horizontalBranch && o.labelLines
         ? o.labelLines.reduce(function(w, str) {
             return Math.max(w, Array.from(String(str)).reduce(function(n, c) {
@@ -375,10 +403,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           }, 0) : 0;
       var _edge = o.horizontalBranch
         ? tx + (side === "left" ? 1 : -1) * _horizontalNameWidth / 2
-        : tx;
-      var _available = anchor === "end" ? tx - 2
-        : anchor === "start" ? svgW - 2 - tx
-        : Math.max(1, 2 * Math.min(tx - 2, svgW - 2 - tx));
+        : badgeLane.edge;
+      var _available = _align === "end" ? _edge - 2
+        : svgW - 2 - _edge;
       var badgePlan = window.StationInfoLayout.plan(
         txLines, o.stationId, _sName, isMobileView, _available);
       var rows = badgePlan.rows;
@@ -402,8 +429,15 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           label.setAttribute("y", ty);
         }
         iy0 = ty + (o.labelLines.length - 1) * 18 + 14;
+        var safeY = rows > 0 ? _horizontalBadgeY(o, iy0, rows, window.StationInfoLayout.pitch, ICON) : iy0;
+        if (safeY !== iy0) {
+          ty += safeY - iy0;
+          label.setAttribute("y", ty);
+          iy0 = safeY;
+        }
       }
-      iy0 = Math.max(2, iy0);
+      // 上侧水平支线允许负局部坐标，统一画布适配负责完整显示。
+      if (!o.horizontalBranch || !o.labelAbove) iy0 = Math.max(2, iy0);
       // The transfer group itself is transparent. White rectangles behind
       // every station made iOS Smart Invert look like another mini-canvas.
       if (rows > 0) {
@@ -560,7 +594,10 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       });
       var bounds = {minX:2, maxX:svgW-2};
       var drawGroup = function(items, x, y, align, width) {
-        window.ThroughChip.layoutGroup(items, isMobileView, width, x, y, align, bounds).forEach(function(p) {
+        // 横向边界钳制会把标签推回列车净空。使用同一静态画布
+        // 适配，不改变标签尺寸、列车 PNG 或运行坐标。
+        var safeBounds = {minX:-Infinity, maxX:Infinity};
+        window.ThroughChip.layoutGroup(items, isMobileView, width, x, y, align, safeBounds).forEach(function(p) {
           p.item._throughSide = align === "end" ? "left" : "right";
           _renderThroughChip(infoGroup, svgNS, p.x, p.y, p.item, ICON, isMobileView, width);
         });
@@ -574,25 +611,39 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           _renderThroughChip(infoGroup, svgNS, p.x, p.y, p.item, ICON, isMobileView, width);
         });
       };
+      // 横向支线的直通标签与站名/徽章置于同一轨道外侧，
+      // 不沿横轨的 x 方向摆放（那会让列车穿过标签）。
+      if (o.horizontalBranch) {
+        var allThrough = upward.concat(middle, down);
+        if (allThrough.length) {
+          var hThrough = window.ThroughChip.height(allThrough, isMobileView, chipWidth);
+          var horizontalY = o.labelAbove ? ty - hThrough - 14
+            : Math.max(belowY, o.y + 40);
+          drawGroup(allThrough, _edge, horizontalY, _align, chipWidth);
+        }
+        return;
+      }
       if (upward.length) {
         var uSizes = upward.map(function(it){ return window.ThroughChip.size(it, isMobileView, chipWidth); });
         var uMaxH = Math.max.apply(null, uSizes.map(function(s){ return s.h; }));
-        drawRow(upward, o.x, o.y - 18 - uMaxH, "middle", chipWidth);
+        drawRow(upward, o.x, o.y - 40 - uMaxH, "middle", chipWidth);
       }
       if (middle.length) {
         var mH = window.ThroughChip.height(middle, isMobileView, chipWidth);
-        var _dotR = 7;
         var mX, mAlign, mY;
-        if (geometry.isLoop) { mX = tx; mAlign = anchor === "middle" ? "middle" : anchor; mY = belowY; }
-        else if (anchor === "end") { mX = o.x + _dotR + 14; mAlign = "start"; mY = o.y - mH / 2; }
-        else if (anchor === "start") { mX = o.x - _dotR - 14; mAlign = "end"; mY = o.y - mH / 2; }
-        else { mX = o.x + _dotR + 14; mAlign = "start"; mY = o.y - mH / 2; }
+        if (geometry.isLoop || geometry.isSixShapedLoop) {
+          mX = badgeLane.edge; mAlign = badgeLane.align; mY = belowY;
+        } else {
+          mAlign = badgeLane.align === "end" ? "start" : "end";
+          mX = o.x + (mAlign === "end" ? -badgeLane.clearance : badgeLane.clearance);
+          mY = o.y - mH / 2;
+        }
         drawGroup(middle, mX, mY, mAlign, chipWidth);
       }
       if (down.length) {
         var dSizes = down.map(function(it){ return window.ThroughChip.size(it, isMobileView, chipWidth); });
         var dMaxH = Math.max.apply(null, dSizes.map(function(s){ return s.h; }));
-        drawRow(down, o.x, belowY, "middle", chipWidth);
+        drawRow(down, o.x, Math.max(belowY, o.y + 40), "middle", chipWidth);
       }
 
     }
