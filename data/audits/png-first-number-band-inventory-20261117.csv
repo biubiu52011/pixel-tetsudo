@@ -936,6 +936,16 @@ JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_6000番台.png,Yoko
 JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_6000番台.png,Yokohama,3840,4747,K,full,纯号段（JR专用原始条件保留）
 JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,Rinkai,0000,0071,KFS,tail,原有条件约束
 JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,Rinkai,0000,0071,KFS,tail,纯号段（JR原有号码条件保留；不代表编组）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuMain,3133,3133,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第17表／土休日第13表；83/83 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuShin-Yokohama,3133,3133,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第17表／土休日第13表；83/83 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuMain,6269,6269,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第15表／土休日第16表；81/81 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuShin-Yokohama,6269,6269,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第15表／土休日第16表；81/81 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuMain,6267,6267,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第14表／土休日第15表；85/84 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuShin-Yokohama,6267,6267,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第14表／土休日第15表；85/84 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuMain,6265,6265,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第14表／土休日第15表；83/82 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuShin-Yokohama,6265,6265,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第14表／土休日第15表；83/82 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuMain,6257,6257,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第12表／土休日第12表；85/82 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuShin-Yokohama,6257,6257,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第12表／土休日第12表；85/82 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
 JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuMain,3125,3125,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第8表／土休日第3表；81/81 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
 JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuShin-Yokohama,3125,3125,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第8表／土休日第3表；81/81 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
 JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuMain,6247,6247,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第9表／土休日第9表土休日PDF文本核查；86/82 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
@@ -6862,6 +6872,10 @@ JR,JR西日本,images/列车/JR西日本/JR西日本_キハ87系.png,,,,,,无号
 私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_11000系_相鉄グループカラー_別表示.png,,,,,,无号段
 私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SaikyoKawagoe,0072,0079,KFS,tail,原有条件约束
 私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SaikyoKawagoe,0072,0079,KFS,tail,纯号段（私铁原有JS条件保留）
+私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SotetsuMain,6261,6261,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第13表／土休日第13表；70/72 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SotetsuShin-Yokohama,6261,6261,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第13表／土休日第13表；70/72 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SotetsuMain,6251,6251,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第10表PDF文本／土休日第10表；70/72 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SotetsuShin-Yokohama,6251,6251,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第10表PDF文本／土休日第10表；70/72 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
 私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SotetsuMain,3123,3123,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第7表／土休日第3表；71/73 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
 私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SotetsuShin-Yokohama,3123,3123,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第7表／土休日第3表；71/73 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
 私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SotetsuMain,3122,3122,,full,纯号段（2612登记；相铁官方2026-03-14上行平休日各第1表；71/71 JR直通；2026运用表70–73为12000系；参考非实车；不授权运行显示）
