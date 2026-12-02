@@ -936,6 +936,14 @@ JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_6000番台.png,Yoko
 JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_6000番台.png,Yokohama,3840,4747,K,full,纯号段（JR专用原始条件保留）
 JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,Rinkai,0000,0071,KFS,tail,原有条件约束
 JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,Rinkai,0000,0071,KFS,tail,纯号段（JR原有号码条件保留；不代表编组）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuMain,3143,3143,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第20表／土休日第19表；83/83 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuShin-Yokohama,3143,3143,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第20表／土休日第19表；83/83 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuMain,3141,3141,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第19表／土休日第18表；87/81 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuShin-Yokohama,3141,3141,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第19表／土休日第18表；87/81 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuMain,6281,6281,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第22表／土休日第18表；81/84 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuShin-Yokohama,6281,6281,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第22表／土休日第18表；81/84 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuMain,6273,6273,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第19表／土休日第16表；81/86 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuShin-Yokohama,6273,6273,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第19表／土休日第16表；81/86 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
 JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuMain,3133,3133,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第17表／土休日第13表；83/83 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
 JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuShin-Yokohama,3133,3133,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第17表／土休日第13表；83/83 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
 JR,JR東日本,images/列车/JR東日本/JR東日本_E233系_7000番台.png,SotetsuMain,6269,6269,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第15表／土休日第16表；81/81 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
@@ -6872,6 +6880,12 @@ JR,JR西日本,images/列车/JR西日本/JR西日本_キハ87系.png,,,,,,无号
 私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_11000系_相鉄グループカラー_別表示.png,,,,,,无号段
 私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SaikyoKawagoe,0072,0079,KFS,tail,原有条件约束
 私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SaikyoKawagoe,0072,0079,KFS,tail,纯号段（私铁原有JS条件保留）
+私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SotetsuMain,6283,6283,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第22表／土休日第19表；73/73 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SotetsuShin-Yokohama,6283,6283,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第22表／土休日第19表；73/73 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SotetsuMain,6277,6277,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第20表／土休日第17表；71/70 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SotetsuShin-Yokohama,6277,6277,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第20表／土休日第17表；71/70 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SotetsuMain,6275,6275,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第20表／土休日第17表；72/71 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
+私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SotetsuShin-Yokohama,6275,6275,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第20表／土休日第17表；72/71 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
 私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SotetsuMain,6261,6261,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第13表／土休日第13表；70/72 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
 私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SotetsuShin-Yokohama,6261,6261,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第13表／土休日第13表；70/72 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
 私铁,相模鉄道,images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png,SotetsuMain,6251,6251,,full,纯号段（2612登记；相铁官方2026-03-14下行平日第10表PDF文本／土休日第10表；70/72 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）
