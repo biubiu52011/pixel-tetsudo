@@ -102,6 +102,9 @@
     if (window.TrainsRender && typeof window.TrainsRender.disposeTrainMap === "function") {
       window.TrainsRender.disposeTrainMap(el);
     }
+    if (window.TrainsRender && typeof window.TrainsRender.clearEstimatedNote === "function") {
+      window.TrainsRender.clearEstimatedNote(el);
+    }
   }
 
   function _clearRealtimeExpiryTimer() {
@@ -263,7 +266,9 @@
             planStatus.planAvailability === "unconfirmed" &&
             planStatus.auditCoverageStatus === "missing_all_plans" &&
             planStatus.runs === 0 && planStatus.source !== "SOURCE_ERROR";
-          if ((!changed && !auditedMissingPlan) || currentLine !== lineId || _detailViewEpoch !== detailEpoch) return;
+          var planFetchFailed = planStatus &&
+            (planStatus.planAvailability === "error" || planStatus.source === "SOURCE_ERROR");
+          if ((!changed && !auditedMissingPlan && !planFetchFailed) || currentLine !== lineId || _detailViewEpoch !== detailEpoch) return;
           var fused2 = getLinesData()[lineId];
           if (fused2 && mapEl) {
             _renderTrainMap(mapEl, fused2, lineId);

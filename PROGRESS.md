@@ -48,6 +48,9 @@
 - 第十二批 OPT-06/08：第十一批 CI 46732601203 的 build/gallery 通过、PNG verify 失败。当前 HEAD a4db85c5 又有21笔并行数据工程提交，CI 46820503028 的页面脚本检查报告 STALE pages/trains.html；同时保留 PNG 生成清单独立失败。现役 trains-page 控制器错误地直接调用 IIFE 内部 disposeTrainMap，渲染器实际通过 window.TrainsRender 暴露；返回总览可能在清理第一步被 ReferenceError 中断。统一委托现有门面，缺少冷加载渲染器时安全跳过。冷加载切线先释放旧详情活动身份、计时器、动画/折叠手势、重试回调和实时订阅；同名 A→B→A 请求按对象身份隔离，成功/失败同时验证 hash；就绪后废止旧 pending，SQL 异步更新检查详情代次（含邻线完成后），后台停止地图渲染及过期计时器，恢复沿用现有 refreshVisibleMap。不改共享数据请求或车辆业务逻辑。
 - 本地 Node v22 对照实际旧/新冷加载源码块 blob 3c3fb5336bba/1f17cbf620e7，新增专项旧0/3、新3/3，测试 blob bb8582f0d2d6 一致。测试替换就绪分支为记录器，未运行真实渲染、完整 SQL 异步回归、后台/BFCache 及全库；GitHub DNS仍失败。同步 trains-page 与并行修改的 train-number-png-ranges 实际资源指纹，保留所有其他数据/SQL变更，不修改其来源或生成清单。无手动生产部署；本批 CI 待回读。
 
+- 第十三批 OPT-09：第十二批 CI 46821298494 的 build/gallery 通过，PNG verify 仍因独立生成清单阻塞；新 HEAD 97bf10f3 相对上一批只新增并行 CSV 修改。现役列车来源注记原先将当前运行日 SQL SOURCE_ERROR、经审计未收录、未知覆盖混为缺少时刻表。复用已有 getTrainRunStatus 和 plan_not_imported_note，按当前运行日区分获取失败、经审计缺失、已加载但无当前可推定位置；未知/旧日状态不冒充经审计缺失。对渲染入口实际过滤掉的过期或失效实时位置附加来源注记，保留计划推定提示；若仍有有效实时位置则维持原有总体注记隐藏契约。补两条各四语言翻译；旧地图加载/释放/渲染异常时通过原 renderer 所有者清理外侧注记；当前 SQL 获取失败即使没有计划变化也刷新提示。未改变状态判定、实际运行事实、业务来源或几何。
+- 本地 Node v22 实际运行注记函数原/新源码块（Git blob a45f5393090e/fbc2c39702a7 一致），专项旧1/4、新4/4；测试 blob 054652239e23 一致。四语新增词条各2条，更新七页翻译指纹及列车页控制器、渲染器指纹。测试使用翻译键 mock 而非完整四语浏览器；仅能标记渲染器输入中仍可观察到的已过滤失效记录，融合层此前已清除的记录需要另行验证，未宣称全链实时失效处理完成。完整 Git 检出仍因 DNS 失败，未运行全库测试、真实浏览器及 BFCache 验收；保留 PNG 独立阻塞，不改 SQL、canonical、PNG 或手动部署，CI 待回读。
+
 ### GLOBAL-TRAIN-DUTY-20261201 — 全局待发车与折返运用（PARTIAL / P1）
 
 - 2026-12-01 生产只读：104574模板/238线路键；12685模板含前后引用（26线路键），8143有前序、8083有后续；1632含 physical_service_key，1433含 revision_id。train_operation_mappings 8300全部 unverified，185具完整到发端点和分钟字段。

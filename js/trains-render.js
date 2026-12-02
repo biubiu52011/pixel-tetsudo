@@ -674,8 +674,16 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     return null;
   }
 
+  // 来源注记位于地图外侧，必须随所属地图的加载/错误状态清理。
+  function clearEstimatedNote(el) {
+    if (!el || !el.parentNode) return;
+    Array.prototype.forEach.call(el.parentNode.querySelectorAll(".tp-est-note"), function(note) {
+      note.remove();
+    });
+  }
+
   // 描述当前显示的行；覆盖配置不能为快照提供认证。
-  function updateEstimatedNote(el, lineId, positions) {
+  function updateEstimatedNote(el, lineId, positions, expiredRealtime) {
     try {
       var oldNotes = el.parentNode ? el.parentNode.querySelectorAll('.tp-est-note') : [];
       for (var i = 1; i < oldNotes.length; i++) oldNotes[i].remove();
@@ -708,12 +716,18 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         var status = client && client.getTrainRunStatus && client.getTrainRunStatus(lineId);
         var estimator = window.TrainPositionEstimator;
         var serviceDate = estimator && estimator.getCurrentServiceDate && estimator.getCurrentServiceDate();
-        if (status && serviceDate && status.serviceDate === serviceDate &&
-            status.planAvailability === "available" && Number(status.runs) > 0 &&
-            status.source !== "SOURCE_ERROR") {
-          message = t("trains.no_current_estimate_note");
+        if (status && serviceDate && status.serviceDate === serviceDate) {
+          if (status.planAvailability === "error" || status.source === "SOURCE_ERROR") {
+            message = t("trains.plan_fetch_error_note");
+          } else if (status.planAvailability === "unconfirmed" &&
+              status.auditCoverageStatus === "missing_all_plans" && Number(status.runs) === 0) {
+            message = t("trains.plan_not_imported_note");
+          } else if (status.planAvailability === "available" && Number(status.runs) > 0) {
+            message = t("trains.no_current_estimate_note");
+          }
         }
       }
+      if (expiredRealtime) message = t("trains.realtime_expired_note") + " " + message;
       if (note.textContent !== message) note.textContent = message;
     } catch(e) { /* note is best-effort */ }
   }
@@ -988,7 +1002,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       // dct:valid 之外的 ODPT 动态数据不得继续作为实时数据可见。
       var sourceLine = line;
       var displayLine = _displayLineForMap(line, lineId);
-      var positions = _filterExpiredRealtimePositions(getRealtimePositions(lineId));
+      var inputPositions = getRealtimePositions(lineId) || [];
+      var positions = _filterExpiredRealtimePositions(inputPositions);
+      var expiredRealtime = positions.length !== inputPositions.length;
       positions = _projectPositionsForMap(positions, sourceLine, displayLine);
       var _lang = window.currentLang || "ja";
       var _rS = (window.RailwayDB && window.RailwayDB.resolveStationName) ? function(id){ return window.RailwayDB.resolveStationName(id, _lang) || id; } : function(id){ return id; };
@@ -1022,7 +1038,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         // === 增量更新：仅使用缓存几何更新列车层 ===
         updateTrainLayer(existingSvg, positions, stationCoords, lineId, displayLine);
         updateRunningInfo(el, positions);
-        updateEstimatedNote(el, lineId, positions);
+        updateEstimatedNote(el, lineId, positions, expiredRealtime);
         if (window.DataState && window.DataState.clearPageState) window.DataState.clearPageState(el);
         // 与实时页面同步加载占位：列车
         // 位置可用后隐藏（完整重建路径在空数据时会重新插入）。
@@ -1394,10 +1410,11 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       _commitStaticRouteViewport(svg, staticLayer, geometry);
       updateTrainLayer(svg, positions, stationCoords, lineId, displayLine, geometry);
       updateRunningInfo(el, positions);
-      updateEstimatedNote(el, lineId, positions);
+      updateEstimatedNote(el, lineId, positions, expiredRealtime);
       if (window.DataState && window.DataState.clearPageState) window.DataState.clearPageState(el);
       
     } catch(e) {
+      clearEstimatedNote(el);
       if (window.DataState && window.DataState.renderPageState) {
         disposeTrainMap(el);
         window.DataState.renderPageState(el, "render_error");
@@ -3868,6 +3885,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
   window.TrainsRender = {
     renderTrainMap: typeof renderTrainMap === "function" ? renderTrainMap : null,
     disposeTrainMap: typeof disposeTrainMap === "function" ? disposeTrainMap : null,
+    clearEstimatedNote: clearEstimatedNote,
     updateTrainLayer: typeof updateTrainLayer === "function" ? updateTrainLayer : null,
     updateRunningInfo: typeof updateRunningInfo === "function" ? updateRunningInfo : null,
     auditRouteCanvas: auditRouteCanvas
