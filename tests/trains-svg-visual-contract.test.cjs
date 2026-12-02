@@ -70,7 +70,10 @@ test('six-shaped loop uses the same static canvas even when font metrics are una
 });
 test('ordinary routes use one safe spacing value, even after transfer-heavy stations',()=>{
   const lines=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8')).lines;
-  const start=geometrySource.indexOf('    var ROW_H = window.StationInfoLayout.pitch');
+  const start=geometrySource.indexOf('    var SP_GAP = 26, MIN_SP = 80, NAME_HALF_H = 9;');
+  const helperStart=geometrySource.indexOf('  function _stationAnnotationVerticalFootprint(');
+  const helperEnd=geometrySource.indexOf('\n  }',helperStart)+4;
+  assert.ok(helperStart>=0&&helperEnd>helperStart);
   const end=geometrySource.indexOf('    // 获取支线。',start);
   assert.ok(start>=0&&end>start);
   for(const id of ['Ito','ChuoSobuLocal']){
@@ -78,11 +81,11 @@ test('ordinary routes use one safe spacing value, even after transfer-heavy stat
     const transferMap={[stations[0]]:[{id:'busy'}]};
     const context=vm.createContext({
       stations,transferMap,throughChipMaxWidth:148,thrTopPad:0,thrBotPad:0,
-      isSkytreeYFork:false,
-      _isMobileView:()=>true,_throughChipHeight:()=>0,
-      window:{StationInfoLayout:{pitch:18,reservedRows:items=>items.length?3:0}}
+      isSkytreeYFork:false,isLoop:false,isSixShapedLoop:false,
+      _isMobileView:()=>true,
+      window:{StationInfoLayout:{pitch:18,icon:16,gap:2,reservedRows:items=>items.length?3:0}}
     });
-    vm.runInContext(geometrySource.slice(start,end)+
+    vm.runInContext(geometrySource.slice(helperStart,helperEnd)+'\n'+geometrySource.slice(start,end)+
       '\nthis.spacing=sp;this.yAt=_yAt;',context);
     assert.equal(context.spacing,101);
     for(let i=1;i<stations.length;i++){
@@ -523,7 +526,10 @@ test('uniform route scale is an immutable geometry input and viewport fit report
 });
 
 test('Keisei-Ueno 4x4 interchange and Machiya have safe uniform station pitch',()=>{
-  const start=geometrySource.indexOf('    var ROW_H = window.StationInfoLayout.pitch');
+  const start=geometrySource.indexOf('    var SP_GAP = 26, MIN_SP = 80, NAME_HALF_H = 9;');
+  const helperStart=geometrySource.indexOf('  function _stationAnnotationVerticalFootprint(');
+  const helperEnd=geometrySource.indexOf('\n  }',helperStart)+4;
+  assert.ok(helperStart>=0&&helperEnd>helperStart);
   const end=geometrySource.indexOf('    // 获取支线。',start);
   assert.ok(start>=0&&end>start);
   const stations=['Keisei-Ueno','Nippori','Shin-Mikawashima','Machiya',
@@ -533,12 +539,12 @@ test('Keisei-Ueno 4x4 interchange and Machiya have safe uniform station pitch',(
       (_,i)=>({lineId:'T'+i}))};
     const context=vm.createContext({
       stations,transferMap:map,throughChipMaxWidth:148,thrTopPad:0,thrBotPad:0,
-      isSkytreeYFork:false,
-      _isMobileView:()=>true,_throughChipHeight:()=>0,
-      window:{StationInfoLayout:{pitch:18,reservedRows:items=>
+      isSkytreeYFork:false,isLoop:false,isSixShapedLoop:false,
+      _isMobileView:()=>true,
+      window:{StationInfoLayout:{pitch:18,icon:16,gap:2,reservedRows:items=>
         items.length?Math.ceil(items.length/4):0}}
     });
-    vm.runInContext(geometrySource.slice(start,end)+
+    vm.runInContext(geometrySource.slice(helperStart,helperEnd)+'\n'+geometrySource.slice(start,end)+
       '\nthis.spacing=sp;this.yAt=_yAt;',context);
     const iconBottom=rows ? 14+(rows-1)*18+16 : 9;
     const nextNameTop=context.spacing-9;

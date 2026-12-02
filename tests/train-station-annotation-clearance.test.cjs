@@ -8,7 +8,10 @@ assert.ok(a>=0&&b>a&&c>=0&&d>c&&e>=0&&f>e);
 const startFoot=geometry.indexOf('  function _stationAnnotationVerticalFootprint(');
 const endFoot=geometry.indexOf('\n  }',startFoot)+4;
 assert.ok(startFoot>=0&&endFoot>startFoot);
-const code=through+'\n'+geometry.slice(c,d+5)+'\n'+render.slice(e,f)+'\n'+render.slice(a,b)+'\n'+geometry.slice(startFoot,endFoot)+'\nthis.draw=_renderStationNode;this.footprint=_stationAnnotationVerticalFootprint;';
+const widthStart=geometry.indexOf('  function _routeThroughChipWidth(');
+const widthEnd=geometry.indexOf('\n  }',widthStart)+4;
+assert.ok(widthStart>=0&&widthEnd>widthStart);
+const code=through+'\n'+geometry.slice(c,d+5)+'\n'+render.slice(e,f)+'\n'+render.slice(a,b)+'\n'+geometry.slice(startFoot,endFoot)+'\n'+geometry.slice(widthStart,widthEnd)+'\nthis.draw=_renderStationNode;this.footprint=_stationAnnotationVerticalFootprint;this.width=_routeThroughChipWidth;';
 function node(tag){
  return {tag,attrs:{},children:[],textContent:'',setAttribute(k,v){this.attrs[k]=String(v);},getAttribute(k){return this.attrs[k]??null;},appendChild(n){this.children.push(n);return n;}};
 }
@@ -16,7 +19,7 @@ function descend(n){return [n].concat(n.children.flatMap(descend));}
 const normal={lineId:'X',name:'X',image:'x.png',through:false},chip={lineId:'Through',name:'Long connecting railway line',color:'#123456',through:true,dir:'middle'};
 function paint(options={}){
  const window={RuntimeConfig:{TRANSFER_MAX_ROWS:4},currentLang:'en'};
- const ctx={window,document:{createElementNS(ns,tag){return node(tag);}},_losGroupKey:()=>''};
+ const ctx={window,GEOM:{MOBILE_CONTENT_W:330,STATION_INFO_CLEARANCE:74},document:{createElementNS(ns,tag){return node(tag);}},_losGroupKey:()=>''};
  vm.runInNewContext(code,ctx);
  const layer=node('g');
  const o={x:165,y:160,stationId:'Station',si:0,color:'#555',side:'dual',isMobileView:true,svgW:330,svgH:400,geometry:{stationInfoClearance:74,trainLaneGap:32,layoutWidth:330},rS:s=>s,transferMap:{Station:[normal,chip]},...options};
@@ -26,7 +29,7 @@ function paint(options={}){
   const [x,y]=g.attrs.transform.match(/translate\(([^,]+),([^\)]+)\)/).slice(1).map(Number);
   const rect=g.children.find(x=>x.tag==='rect');return {x,y,w:Number(rect.attrs.width),h:Number(rect.attrs.height)};
  });
- return {o,label,images,chips,footprint:ctx.footprint,layout:window.StationInfoLayout};
+ return {o,label,images,chips,footprint:ctx.footprint,width:ctx.width,layout:window.StationInfoLayout,through:window.ThroughChip,all};
 }
 test('普通竖线换乘和直通标签使用同一74单位净空，长标签不被钳回车道',()=>{
  const x=paint();assert.equal(Number(x.label.attrs.x),91);
@@ -90,5 +93,37 @@ test('六形环中间标签堆叠与普通直线并排分别计算，不增加�
   assert.ok(x.chips.every(c=>x.o.y-c.y<=foot.above));
   const empty=x.footprint([],0,true,124,mode);
   assert.equal(Math.max(80,empty.below+empty.above+26),80);
+ }
+});
+
+test('普通线长直通标签使用净空外89单位而不撑宽330单位基线',()=>{
+ const fixture=paint();
+ assert.equal(fixture.width(false,false,true),89);
+ assert.equal(fixture.width(false,false,false),89);
+ for(const mobile of [true,false])for(const side of ['left','right']){
+  const cap=fixture.width(false,false,mobile);
+  const name='Tokyo Metropolitan Long Connecting Railway Line';
+  const x=paint({side,isMobileView:mobile,geometry:{stationInfoClearance:74,trainLaneGap:32,layoutWidth:330,throughChipMaxWidth:cap},transferMap:{Station:[{...chip,name}]}});
+  const box=x.chips[0];
+  assert.ok(box.x>=2&&box.x+box.w<=328);
+  if(side==='left')assert.equal(box.x,239);else assert.equal(box.x+box.w,91);
+  const size=x.through.size({...chip,name},mobile,cap);
+  assert.ok(size.lines.length>1);
+  assert.equal(size.lines.join('').replace(/\s/g,''),name.replace(/\s/g,''));
+  assert.ok(box.h===size.h);
+  const foot=x.footprint([{...chip,name}],0,mobile,cap,'straight');
+  assert.ok(box.y+box.h-x.o.y<=foot.below);
+ }
+});
+test('环线保持窄列宽上限，四语长名按既有短名规则完整换行',()=>{
+ const x=paint();
+ assert.equal(x.width(true,false,true),69);assert.equal(x.width(true,false,false),74);
+ assert.equal(x.width(false,true,true),69);assert.equal(x.width(false,true,false),72);
+ for(const name of ['东京地下铁与东急电铁直通运行线路','東京地下鉄東急電鉄相互直通運転路線','Long connecting railway service','도쿄 지하철 도큐 전철 직통 운행 노선']){
+  const item={...chip,name};
+  const size=x.through.size(item,true,89);
+  assert.ok(size.w<=89);assert.equal(size.fontSize,11);
+  assert.equal(size.lines.join('').replace(/\s/g,''),size.label.replace(/\s/g,''));
+  assert.ok(size.lines.length>1);
  }
 });

@@ -1419,6 +1419,14 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     return {above:above,below:below};
   }
 
+  // Budget only the space OUTSIDE the existing straight train corridor.
+  // Wrap text inside that lane instead of shrinking the whole map.
+  function _routeThroughChipWidth(isLoop, isSixShapedLoop, mobile) {
+    if (isLoop) return mobile ? 69 : 74;
+    if (isSixShapedLoop) return mobile ? 69 : 72;
+    return Math.max(48, Math.floor(GEOM.MOBILE_CONTENT_W / 2 - GEOM.STATION_INFO_CLEARANCE - 2));
+  }
+
   function computeRouteGeometry(line, lineId, previousGeometry) {
     var reusable = previousGeometry && _reuseGeometryForPositionSnapshot(line, lineId, previousGeometry);
     if (reusable) return reusable;
@@ -1441,7 +1449,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       stations[0] === "Asakusa" && stations[1] === "Tokyo-Skytree" &&
       stations[2] === "Oshiage" && stations[3] === "Hikifune" &&
       !isSixShapedLoop && !isLoop;
-    var throughChipMaxWidth = isLoop ? (_isMobileView() ? 69 : 74) : (_isMobileView() ? 148 : 124);
+    var throughChipMaxWidth = _routeThroughChipWidth(isLoop, isSixShapedLoop, _isMobileView());
     // 几何和 SVG 渲染共用 ThroughChip 高度计算。
     // 对未挂载
     // 可选视觉组件的离线/单元环境保留零高度回退。
