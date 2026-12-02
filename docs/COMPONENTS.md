@@ -74,7 +74,7 @@
 | `js/train-position-estimator.js` | 详情加载后基于计划推定列车位置 |
 | `js/train-track-layout.js` / `TrainTrackLayout` | 具有方向通道与冲突车道的列车标记坐标 |
 | `js/trains-render.js` / `TrainsRender` | SVG/DOM 图层、标记、详情和增量更新 |
-| `js/trains-page.js` | 页面生命周期、选择、事件和组装 |
+| `js/trains-page.js` | 页面生命周期、选择、事件和组装；请求身份及代次、活动详情释放 |
 
 `pages/trains.html` 首屏加载 `trains-data.js`、`through-chip.js`、`trains-detail-loader.js` 和
 `trains-page.js`。其 `#pt-trains-detail-assets` 模板随后按依赖顺序加载共享车辆/

@@ -17,6 +17,7 @@
   var _selectedRegion = null;
 
   function _renderTrainMap(el, line, lineId, renderOptions) {
+    if (document.hidden) return;
     if (!window.TrainsRender || typeof window.TrainsRender.renderTrainMap !== "function") {
       throw new Error("trains-render.js did not register window.TrainsRender");
     }
@@ -55,11 +56,8 @@
   }
 
   function _scheduleRealtimeExpiryRefresh(lineId, fusedLine) {
-    if (_realtimeExpiryTimer) {
-      clearTimeout(_realtimeExpiryTimer);
-      _realtimeExpiryTimer = null;
-    }
-    if (!lineId || !fusedLine || !Array.isArray(fusedLine.realtimePositions)) return;
+    _clearRealtimeExpiryTimer();
+    if (document.hidden || !lineId || !fusedLine || !Array.isArray(fusedLine.realtimePositions)) return;
     var now = Date.now();
     var nextExpiry = 0;
     getRealtimePositions(lineId).forEach(function(p) {
@@ -73,7 +71,7 @@
     // 快照，渲染器也会过滤过期的实时记录。
     _realtimeExpiryTimer = setTimeout(function() {
       _realtimeExpiryTimer = null;
-      if (currentLine !== lineId || !detailEl || detailEl.classList.contains("hidden")) return;
+      if (document.hidden || currentLine !== lineId || !detailEl || detailEl.classList.contains("hidden")) return;
       if (window.DataFusion && window.DataFusion.loadTrainPositions) window.DataFusion.loadTrainPositions();
       var latest = getLinesData()[lineId];
       if (latest && mapEl) {
@@ -98,6 +96,34 @@
   }
 
   var _detailLoadRequestedFor = null;
+  var _detailViewEpoch = 0;
+
+  function _disposeTrainMap(el) {
+    if (window.TrainsRender && typeof window.TrainsRender.disposeTrainMap === "function") {
+      window.TrainsRender.disposeTrainMap(el);
+    }
+  }
+
+  function _clearRealtimeExpiryTimer() {
+    if (_realtimeExpiryTimer !== null) {
+      clearTimeout(_realtimeExpiryTimer);
+      _realtimeExpiryTimer = null;
+    }
+  }
+
+  function _releaseActiveDetail() {
+    ++_detailViewEpoch;
+    currentLine = null;
+    currentLineIdentity = "";
+    currentSystemLineIds = null;
+    window.TrainsActiveSystemLineIds = null;
+    window.TrainsActivePositionLineIds = null;
+    _clearRealtimeExpiryTimer();
+    _disposeTrainMap(mapEl);
+    if (mapEl && window.DataState && window.DataState.setPageStateRetry)
+      window.DataState.setPageStateRetry(mapEl, null);
+    if (window.ODPTClient && window.ODPTClient.clearRealtimeLines) window.ODPTClient.clearRealtimeLines();
+  }
   var _overviewScrollY = 0;
   function releaseOverviewDom() {
     if (!listEl) return;
@@ -114,20 +140,24 @@
     // Map, train-number indexes and vehicle PNG logic are not part of the
     // initial line browser. Load exactly once when a detail route is entered.
     if (window.TrainsDetailLoader && !window.TrainsDetailLoader.isReady(lineId)) {
-      if (_detailLoadRequestedFor === lineId) return;
-      _detailLoadRequestedFor = lineId;
+      if (_detailLoadRequestedFor && _detailLoadRequestedFor.lineId === lineId) return;
+      // 每次请求使用独立对象；A→B→A 时旧 A 的 Promise 不再拥有新 A。
+      var request = {lineId: lineId};
+      _detailLoadRequestedFor = request;
+      _releaseActiveDetail();
       var browser = listEl && listEl.closest("[data-railway-browser]");
       if (browser) browser.classList.add("hidden");
       if (detailEl) detailEl.classList.remove("hidden");
       releaseOverviewDom();
       if (mapEl && window.DataState) window.DataState.renderPageState(mapEl, "loading");
       window.TrainsDetailLoader.load(lineId).then(function () {
-        if (_detailLoadRequestedFor !== lineId ||
+        if (_detailLoadRequestedFor !== request ||
             (window.location.hash || "").replace(/^#/, "") !== lineId) return;
         _detailLoadRequestedFor = null;
         showLineView(lineId, systemLineIds, expectedIdentity, expectedMemberIdentities);
       }).catch(function(err) {
-        if (_detailLoadRequestedFor !== lineId) return;
+        if (_detailLoadRequestedFor !== request ||
+            (window.location.hash || "").replace(/^#/, "") !== lineId) return;
         _detailLoadRequestedFor = null;
         console.error("[trains] detail asset load failed:", err);
         if (mapEl && window.DataState) {
@@ -146,9 +176,6 @@
     // 每次切换线路都重新确定展示系统。单线路没有 presentation 成员时
     // 也必须清空上一个多成员系统，否则例如从 Tojo 切到 TobuIsesaki
     // 会把旧的 Tojo 位置依赖带进当前地图。
-    currentSystemLineIds = Array.isArray(systemLineIds) && systemLineIds.length > 1
-      ? systemLineIds.slice() : null;
-    window.TrainsActiveSystemLineIds = currentSystemLineIds ? currentSystemLineIds.slice() : null;
     try {
       var lines = getLinesData();
       var fusedLine = lines[lineId];
@@ -169,6 +196,13 @@
       // 不得重新进入详情初始化路径。
       if (currentLine === lineId && currentLineIdentity === actualIdentity &&
           detailEl && !detailEl.classList.contains("hidden")) return;
+      _detailLoadRequestedFor = null;
+      var detailEpoch = ++_detailViewEpoch;
+      _clearRealtimeExpiryTimer();
+      _disposeTrainMap(mapEl);
+      currentSystemLineIds = Array.isArray(systemLineIds) && systemLineIds.length > 1
+        ? systemLineIds.slice() : null;
+      window.TrainsActiveSystemLineIds = currentSystemLineIds ? currentSystemLineIds.slice() : null;
       currentLine = lineId;
       currentLineIdentity = actualIdentity;
       // Dependency selection belongs to trains-data; this controller only
@@ -206,12 +240,13 @@
       // 用户切走线路时旧结果不覆盖新状态；加载失败保持首次渲染（与无数据现状一致）。
       if (window.DataFusion && window.DataFusion.ensureTimetable) {
         _activationPromise.then(function() {
-          if (currentLine !== lineId) return false;
+          if (currentLine !== lineId || _detailViewEpoch !== detailEpoch) return false;
           // 复用 DataFusion 的唯一估算器处理仅有时刻表的邻线；
           // 不要创建并行的车次/图片渲染器。
           return Promise.all(_timetablePartners.map(function(id) {
             return window.DataFusion.ensureTimetable(id).catch(function(){ return false; });
           })).then(function(updated) {
+            if (currentLine !== lineId || _detailViewEpoch !== detailEpoch) return false;
             return window.DataFusion.ensureTimetable(lineId).then(function(mainUpdated) {
               return mainUpdated || updated.some(Boolean);
             });
@@ -228,7 +263,7 @@
             planStatus.planAvailability === "unconfirmed" &&
             planStatus.auditCoverageStatus === "missing_all_plans" &&
             planStatus.runs === 0 && planStatus.source !== "SOURCE_ERROR";
-          if ((!changed && !auditedMissingPlan) || currentLine !== lineId) return;
+          if ((!changed && !auditedMissingPlan) || currentLine !== lineId || _detailViewEpoch !== detailEpoch) return;
           var fused2 = getLinesData()[lineId];
           if (fused2 && mapEl) {
             _renderTrainMap(mapEl, fused2, lineId);
@@ -247,17 +282,7 @@
   function hideLineView() {
     _detailLoadRequestedFor = null;
     try {
-      disposeTrainMap(mapEl);
-      currentLine = null;
-      currentLineIdentity = "";
-      if (_realtimeExpiryTimer) {
-        clearTimeout(_realtimeExpiryTimer);
-        _realtimeExpiryTimer = null;
-      }
-      currentSystemLineIds = null;
-      window.TrainsActiveSystemLineIds = null;
-      window.TrainsActivePositionLineIds = null;
-      if (window.ODPTClient && window.ODPTClient.clearRealtimeLines) window.ODPTClient.clearRealtimeLines();
+      _releaseActiveDetail();
       // Restore the overview only when navigating back. Rebuild using the
       // current language and selected operator, then restore its scroll.
       if (detailEl) detailEl.classList.add("hidden");
@@ -377,9 +402,10 @@
         mapObserver.observe(mapEl);
       }
       document.addEventListener('visibilitychange',function() {
-        if (document.hidden) disposeTrainMap(mapEl); else refreshVisibleMap();
+        if (document.hidden) { _clearRealtimeExpiryTimer(); _disposeTrainMap(mapEl); }
+        else refreshVisibleMap();
       });
-      window.addEventListener('pagehide',function() { disposeTrainMap(mapEl); });
+      window.addEventListener('pagehide',function() { _clearRealtimeExpiryTimer(); _disposeTrainMap(mapEl); });
       window.addEventListener('pageshow',refreshVisibleMap);
       window.addEventListener('pt:railway-ready',refreshVisibleMap);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshVisibleMap);
