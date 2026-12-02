@@ -410,6 +410,7 @@
   // 运营商数组重复解析。
   var _lastPositionSourceRefs = Object.create(null);
   var _lastPositionLoadAt = 0;
+  var _lastPositionHealth = Object.create(null);
   var _initialized = false;
   var _cacheTimer = null;
   // (E1): 融合/缓存轮询间隔（init 时从 RuntimeConfig 读取，回前台恢复时复用）
@@ -635,7 +636,8 @@
         'vehicleSource','vehicleIdentityReason','vehicleResolutionError'].forEach(function(k) {
         if (a[k] !== b[k]) result.display = true;
       });
-      if (a.sourceUpdatedAt !== b.sourceUpdatedAt || a.sourceValidUntil !== b.sourceValidUntil) result.metadata = true;
+      if (a.sourceUpdatedAt !== b.sourceUpdatedAt || a.sourceValidUntil !== b.sourceValidUntil ||
+          a.sourceReceivedAt !== b.sourceReceivedAt) result.metadata = true;
     });
     return result;
   }
@@ -1278,7 +1280,7 @@
     return keys.length === 1 ? keys[0] : "";
   }
 
-  function _isFreshRealtimeRecord(record) {
+  function _isFreshRealtimeRecord(record, receivedAt) {
     if (!record) return false;
     var now = Date.now();
     var validRaw = record["dct:valid"];
@@ -1289,7 +1291,7 @@
       return !isNaN(validMs) && validMs >= now;
     }
     var updatedRaw = record["dc:date"];
-    if (!updatedRaw) return true;
+    if (!updatedRaw) return !Number.isFinite(receivedAt) || (receivedAt <= now + 60000 && now - receivedAt <= 120000);
     var updatedMs = Date.parse(updatedRaw);
     // A provider timestamp in the future is not evidence that a dynamic
     // position is current; it is an impossible or doctored source update.
@@ -1652,9 +1654,10 @@
         var trains = positionSource[op] || [];
         odptData.trains[op] = trains;
         var top = _normalizeOperator(op);
+        var receivedAt = window.ODPTClient && window.ODPTClient.getRealtimePositionSnapshotAt && window.ODPTClient.getRealtimePositionSnapshotAt(op);
         trains.forEach(function(t) {
           if (!t) return;
-          var _freshRealtime = _isFreshRealtimeRecord(t);
+          var _freshRealtime = _isFreshRealtimeRecord(t, receivedAt);
           var fromId = t["odpt:fromStation"] || "";
           var stationKey = String(fromId).split(".").pop();
           var _rawTrainNo = t["odpt:trainNumber"] || t["odpt:train"] || "";
@@ -1851,6 +1854,7 @@
               // Preserve ODPT dynamic-data freshness metadata for the train UI.
               // Do not synthesize timestamps here: dc:date/dct:valid/frequency belong
               // to the source response and are needed to distinguish fresh vs stale.
+              sourceReceivedAt: Number.isFinite(receivedAt) ? receivedAt : null,
               sourceUpdatedAt: t["dc:date"] || null,
               sourceValidUntil: t["dct:valid"] || null,
               sourceFrequency: t["odpt:frequency"] != null ? t["odpt:frequency"] : null
@@ -1989,7 +1993,7 @@
                 return p && p.positionSource === "realtime-api" && _isFreshRealtimeRecord({
                   "dct:valid": p.sourceValidUntil, "dc:date": p.sourceUpdatedAt,
                   "odpt:frequency": p.sourceFrequency
-                });
+                }, p.sourceReceivedAt);
               });
             });
             var timetableSource = window.ODPT_TIMETABLES || {};
@@ -2593,6 +2597,19 @@
           }
         });
         _collectRealtimeExpiryChanges(_previousExpiredLines, _nextExpiredLines, _positionDirty, _positionChanges);
+        // 空响应/失败/恢复可能没有列车坐标差异，仍要通知当前详情。
+        var client = window.ODPTClient;
+        var healthIds = window.TrainsActivePositionLineIds || window.TrainsActiveSystemLineIds || [];
+        var nextHealth = Object.create(null);
+        if (client && client.getRealtimePositionSourceHealth) healthIds.forEach(function(id) {
+          var phase = client.getRealtimePositionSourceHealth(id);
+          nextHealth[id] = phase;
+          if (_lastPositionHealth[id] === phase) return;
+          _positionDirty[id] = true;
+          if (!_positionChanges[id]) _positionChanges[id] = { position: false, display: false, metadata: false };
+          _positionChanges[id].display = true;
+        });
+        _lastPositionHealth = nextHealth;
         fuseDirty(Object.keys(_positionDirty), { kind: 'positions', lines: _positionChanges });
         // Report aggregate resolver costs without logging individual train identities.
         _perfSamples.push({ name: "vehicleEvidence", ms: Math.round(_vehicleEvidenceMs * 10) / 10, at: Date.now(), meta: { calls: _vehicleEvidenceCalls } });

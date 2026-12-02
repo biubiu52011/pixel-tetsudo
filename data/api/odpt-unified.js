@@ -2675,10 +2675,51 @@
         };
     }
 
+    // 位置来源健康与运行情报独立；成功空快照不代表停运。
+    var _positionSnapshotAt = Object.create(null);
+    function _positionSourceMaxAge() {
+        var interval = Number((window.RuntimeConfig || {}).ODPT_REALTIME_INTERVAL) || 30000;
+        return Math.max(60000, Math.min(180000, interval * 3));
+    }
+    function getRealtimePositionSourceHealth(lineId, nowMillis) {
+        var op = LINE_TO_OPERATOR[lineId];
+        if (!op || !(hasRealtimePositionApi(lineId) || isNambuBranchOnDemandProbe(lineId))) return "unsupported";
+        var status = (window.ODPT_REALTIME_STATUS || {})[op];
+        var now = nowMillis == null ? Date.now() : Number(nowMillis);
+        var at = _positionSnapshotAt[op];
+        if (status && status.ok === false) return "failed";
+        if (!Number.isFinite(at)) return "loading";
+        if (at > now + 60000 || now - at > _positionSourceMaxAge()) return "stale";
+        if (!status || status.ok !== true) return "cached";
+        var rows = (window.ODPT_TRAIN_POSITIONS || {})[op];
+        if (!Array.isArray(rows)) return "loading";
+        return rows.some(function(row) {
+            return row && _matchesActiveRealtimeRailway(op, row["odpt:railway"], [lineId]);
+        }) ? "ready" : "empty";
+    }
+    // 只恢复仍新鲜的逐运营商快照；旧格式统一落盘时间不能证明位置的新鲜度。
+    function _restorePositionSnapshots(rec, now) {
+        var restored = false;
+        Object.keys(rec && rec.data || {}).forEach(function(op) {
+            var at = rec.snapshotAt && rec.snapshotAt[op];
+            var rows = rec.data[op];
+            if (!Array.isArray(rows) || !Number.isFinite(at) || at > now ||
+                now - at > RAW_REALTIME_FRESH_MS ||
+                Number.isFinite(_positionSnapshotAt[op]) ||
+                ((window.ODPT_REALTIME_STATUS || {})[op] || {}).ok !== undefined) return;
+            window.ODPT_TRAIN_POSITIONS[op] = rows;
+            _positionSnapshotAt[op] = at;
+            restored = true;
+        });
+        return restored;
+    }
+
     // ========== 公共 API ==========
     window.ODPTClient = {
         getRequestMetrics: function() { return Object.assign({}, _requestMetrics); },
         getRunInfoSourceHealth: getRunInfoSourceHealth,
+        getRealtimePositionSourceHealth: getRealtimePositionSourceHealth,
+        getRealtimePositionSnapshotAt: function(op) { return _positionSnapshotAt[op]; },
         ENDPOINTS: ODPT_ENDPOINTS,
         LINE_TO_OPERATOR: LINE_TO_OPERATOR,
         LINE_RAILWAY_CODE: LINE_RAILWAY_CODE,
@@ -3539,7 +3580,7 @@
             window.RTCache.put('rawDelay', { ts: Date.now(), data: window.ODPT_DELAY_DATA });
             // 位置仅在非惰性模式写——lazy（home）不拉 positions，写空会覆盖 trains 页刚落的真实位置
             if (!delayOnly) {
-                window.RTCache.put('rawPositions', { ts: Date.now(), data: window.ODPT_TRAIN_POSITIONS });
+                window.RTCache.put('rawPositions', { ts: Date.now(), data: window.ODPT_TRAIN_POSITIONS, snapshotAt: Object.assign({}, _positionSnapshotAt) });
             }
         } catch(e) { console.debug("[ODPT] persistRawRealtime error:", e.message); }
     }
@@ -3555,10 +3596,9 @@
                 var now = Date.now();
                 var delayRec = results[0], posRec = results[1];
                 var delayFresh = !!(delayRec && delayRec.ts && (now - delayRec.ts) <= RAW_REALTIME_FRESH_MS && delayRec.data && typeof delayRec.data === 'object');
-                var posFresh = !!(posRec && posRec.ts && (now - posRec.ts) <= RAW_REALTIME_FRESH_MS && posRec.data && typeof posRec.data === 'object');
+                var posFresh = _restorePositionSnapshots(posRec, now);
                 if (delayFresh) window.ODPT_DELAY_DATA = delayRec.data;
                 if (posFresh) {
-                    window.ODPT_TRAIN_POSITIONS = posRec.data;
                     _rebuildRealtimePositionViews();
                 }
                 if (delayFresh || posFresh) pushCachedRealtime(delayFresh, posFresh);
@@ -3656,7 +3696,7 @@
         if (!window.ODPT_DELAY_DATA) window.ODPT_DELAY_DATA = {};
         // Position snapshots are retained per operator. On-demand refresh must
         // not erase another already-active operator before its own poll runs.
-        if (!window.ODPT_TRAIN_POSITIONS || (!delayOnly && !positionOperators)) window.ODPT_TRAIN_POSITIONS = {};
+        if (!window.ODPT_TRAIN_POSITIONS) window.ODPT_TRAIN_POSITIONS = {};
         // 注意：不清空 ODPT_TIMETABLES，时刻表使用缓存
 
         var ops = Object.keys(ODPT_ENDPOINTS);
@@ -3773,6 +3813,7 @@
                     positionFetch.then(function(data) {
                         // 成功返回空数组也写入；单个运营商失败不拖垮全局推送。
                         window.ODPT_TRAIN_POSITIONS[op] = (data && data.length > 0) ? data : [];
+                        _positionSnapshotAt[op] = Date.now();
                         _rebuildRealtimePositionViews();
                         window.ODPT_REALTIME_STATUS = window.ODPT_REALTIME_STATUS || {};
                         window.ODPT_REALTIME_STATUS[op] = { ok: true, count: window.ODPT_TRAIN_POSITIONS[op].length, at: Date.now() };
@@ -4190,6 +4231,9 @@
         } catch(e) { console.debug("[ODPT] visibilitychange handler error:", e.message); }
     }
     document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('online', function() {
+        if (!document.hidden) _realtimeRefresh();
+    });
     window.addEventListener('pageshow', function(event) {
         // Mobile Chrome may restore a page from BFCache without a fresh script
         // initialization. Treat that restore as a foreground transition: fetch a

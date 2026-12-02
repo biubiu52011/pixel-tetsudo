@@ -61,8 +61,9 @@
     var now = Date.now();
     var nextExpiry = 0;
     getRealtimePositions(lineId).forEach(function(p) {
-      if (!p || p.positionSource !== "realtime-api" || !p.sourceValidUntil) return;
-      var ts = Date.parse(p.sourceValidUntil);
+      if (!p || p.positionSource !== "realtime-api") return;
+      var ts = p.sourceValidUntil ? Date.parse(p.sourceValidUntil)
+        : !p.sourceUpdatedAt && Number.isFinite(p.sourceReceivedAt) ? p.sourceReceivedAt + 120000 : NaN;
       if (!isNaN(ts) && ts >= now && (!nextExpiry || ts < nextExpiry)) nextExpiry = ts;
     });
     if (!nextExpiry) return;
@@ -516,7 +517,9 @@
               var _pos = getRealtimePositions(currentLine);
               var _mapRealtimeExpired = typeof getMapRealtimeExpiry === "function"
                 ? getMapRealtimeExpiry(currentLine, _cl) : _cl.realtimeExpired === true;
-              posHash = currentLine + ":" + _pos.length + ":" + (_mapRealtimeExpired ? "expired:" : "");
+              var _healthClient = window.ODPTClient;
+              var _health = _healthClient && _healthClient.getRealtimePositionSourceHealth ? _healthClient.getRealtimePositionSourceHealth(currentLine) : "";
+              posHash = currentLine + ":" + _pos.length + ":" + (_mapRealtimeExpired ? "expired:" : "") + _health + ":";
               for (var _pi = 0; _pi < _pos.length; _pi++) {
                 var _tp = _pos[_pi];
                 posHash += (_tp.runningChainId || _tp.trainId || ("t" + _pi)) + "@"

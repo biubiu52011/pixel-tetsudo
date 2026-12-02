@@ -94,7 +94,7 @@
 
 `realtime.css` 拥有运行情报详情弹窗、告警状态及移动端特例；`trains.css` 拥有折叠列表未知车型占位。`ux-refinements.css` 暂保留共享线路卡片、运营商筛选及历史页规则，不再持有上述两个详情组件的样式。
 
-列车来源注记由 `TrainsRender` 管理：当前运行日计划获取失败、经审计未收录和已加载无可推定位置分别提示，渲染时过滤掉的失效实时位置单独标记；DataFusion 另按当前快照、已解析的原始线路提供 realtimeExpired，不携带失效列车位置，证据变化独立触发显示更新；`getRealtimeExpiryScopes` 只提供去重的当前快照区段证据，`trains-data.js` 的 `getMapRealtimeExpiry` 复用共轨投影、现有延伸/支线及地图站点范围，控制器与渲染器共同消费；旧地图释放/错误时清除外侧注记。既有有效实时位置隐藏总体注记契约不变，四语文案归 `translations.js`。
+列车来源注记由 `TrainsRender` 管理：当前运行日计划获取失败、经审计未收录和已加载无可推定位置分别提示，渲染时过滤掉的失效实时位置单独标记；DataFusion 另按当前快照、已解析的原始线路提供 realtimeExpired，不携带失效列车位置，证据变化独立触发显示更新；ODPTClient 管理逐运营商快照接收时间与位置来源健康，失败保留上次快照但不更新时间，缓存按运营商时间恢复，成功空响应不代表停运；`getRealtimeExpiryScopes` 只提供去重的当前快照区段证据，`trains-data.js` 的 `getMapRealtimeExpiry` 复用共轨投影、现有延伸/支线及地图站点范围，控制器与渲染器共同消费；旧地图释放/错误时清除外侧注记。既有有效实时位置隐藏总体注记契约不变，四语文案归 `translations.js`。
 
 ## 5. 页面脚本链
 

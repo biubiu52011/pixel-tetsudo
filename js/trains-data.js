@@ -207,7 +207,10 @@ function _isFreshRealtimePosition(p) {
   // 缺失有效性元数据不是过期证据；保留现有
   // 实时优先级。但一旦提供 dct:valid，过期/无效
   // 时间戳不得抑制当前时刻表估算。
-  if (!p.sourceValidUntil) return true;
+  if (!p.sourceValidUntil) {
+    if (!p.sourceUpdatedAt && Number.isFinite(p.sourceReceivedAt)) return Date.now() - p.sourceReceivedAt <= 120000;
+    return true;
+  }
   var validUntil = Date.parse(p.sourceValidUntil);
   return !isNaN(validUntil) && validUntil >= Date.now();
 }

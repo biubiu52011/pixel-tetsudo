@@ -605,7 +605,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       var validUntil = Date.parse(p.sourceValidUntil);
       return !isNaN(validUntil) && validUntil >= now;
     }
-    if (!p.sourceUpdatedAt) return true;
+    if (!p.sourceUpdatedAt) return !Number.isFinite(p.sourceReceivedAt) || now - p.sourceReceivedAt <= 120000;
     var updatedAt = Date.parse(p.sourceUpdatedAt);
     if (isNaN(updatedAt)) return false;
     var frequency = Number(p.sourceFrequency);
@@ -727,7 +727,15 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           }
         }
       }
-      if (expiredRealtime) message = t("trains.realtime_expired_note") + " " + message;
+      var healthClient = window.ODPTClient;
+      var health = healthClient && healthClient.getRealtimePositionSourceHealth
+        ? healthClient.getRealtimePositionSourceHealth(lineId) : "unsupported";
+      var prefix = health === "failed" ? "trains.realtime_fetch_error_note"
+        : (expiredRealtime || health === "stale") ? "trains.realtime_expired_note"
+        : health === "empty" ? "trains.realtime_empty_note"
+        : health === "cached" ? "trains.realtime_cached_note"
+        : health === "loading" ? "trains.realtime_loading_note" : "";
+      if (prefix) message = t(prefix) + " " + message;
       if (note.textContent !== message) note.textContent = message;
     } catch(e) { /* note is best-effort */ }
   }
