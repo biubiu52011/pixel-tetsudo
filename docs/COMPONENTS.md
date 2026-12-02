@@ -60,7 +60,7 @@
 
 `SiteShell.mount()` 在页面、版本及挂载/组件节点未变时复用已有外壳，不重复发送 ready；`SiteShell.render()` 为显式重建入口。自动构建版本仅写入外壳导航，业务链接由各业务所有者管理；显式 `applyBuildToken(root)` 保留原相对路径和查询/片段。
 
-`css/style.css` 拥有全站视觉层级变量和公共挂载点布局：页眉及语言入口、吸顶导航、可伸展的 `#page-main`、自然贴底页尾。语言选择器由 `lang-bar.css` 管理局部层叠，不得覆盖 Modal；运行情报和观光弹窗使用 `--z-modal`，撤销通知使用 `--z-toast`，图库使用 `--z-gallery`。SVG 内部层级不参与全站 z-index。`DataState.clearPageState(container)` 在内容成功渲染或隐藏内容释放后清除占位状态，不改变数据来源语义。
+`css/style.css` 拥有全站视觉层级变量和公共挂载点布局：页眉及语言入口、吸顶导航、可伸展的 `#page-main`、自然贴底页尾。语言选择器由 `lang-bar.css` 管理局部层叠，不得覆盖 Modal；运行情报和观光弹窗使用 `--z-modal`，撤销通知使用 `--z-toast`，图库使用 `--z-gallery`。SVG 内部层级不参与全站 z-index。`DataState.clearPageState(container)` 在内容成功渲染或隐藏内容释放后清除占位状态，不改变数据来源语义。列车与运行情报列表共用 setRailwayPageRetry，恢复回调仅重新渲染，不再次请求 canonical 加载器；迟到的加载错误保留已挂载线路卡片。
 
 ## 4. 列车页所有权与加载顺序
 
@@ -94,7 +94,7 @@
 
 `realtime.css` 拥有运行情报详情弹窗、告警状态及移动端特例；`trains.css` 拥有折叠列表未知车型占位。`ux-refinements.css` 暂保留共享线路卡片、运营商筛选及历史页规则，不再持有上述两个详情组件的样式。
 
-列车来源注记由 `TrainsRender` 管理：当前运行日计划获取失败、经审计未收录和已加载无可推定位置分别提示，渲染时过滤掉的失效实时位置单独标记；旧地图释放/错误时清除外侧注记。既有有效实时位置隐藏总体注记契约不变，四语文案归 `translations.js`。
+列车来源注记由 `TrainsRender` 管理：当前运行日计划获取失败、经审计未收录和已加载无可推定位置分别提示，渲染时过滤掉的失效实时位置单独标记；DataFusion 另按当前快照、已解析的原始线路提供 realtimeExpired，不携带失效列车位置，证据变化独立触发显示更新；旧地图释放/错误时清除外侧注记。既有有效实时位置隐藏总体注记契约不变，四语文案归 `translations.js`。
 
 ## 5. 页面脚本链
 

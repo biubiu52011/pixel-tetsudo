@@ -598,15 +598,13 @@
       }
     }
 
-    if (window.DataState && window.DataState.setPageStateRetry) {
-      window.DataState.setPageStateRetry(container, function() {
-        window.DataState.renderPageState(container, "loading");
-        if (!window.DataLoader || typeof window.DataLoader.retry !== "function") {
-          return Promise.reject(new Error("DataLoader retry unavailable"));
+    if (window.DataState && window.DataState.setRailwayPageRetry) {
+      window.DataState.setRailwayPageRetry(container, function() {
+        if (!getLines() && window.DataFusion && typeof window.DataFusion.fuseAll === "function") {
+          window.DataFusion.fuseAll();
         }
-        return window.DataLoader.retry().then(function() {
-          render();
-        });
+        if (!getLines()) throw new Error("Fused railway lines unavailable after retry");
+        render();
       });
     }
 

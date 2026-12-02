@@ -26,6 +26,17 @@
   // 位置轮询间隔 — 见 runtime-config.js POSITION_INTERVAL
 
   var odptData = { trains: {}, delayInfo: {}, realtimePositions: {} };
+  // 只保存当前快照的失效来源证据，不保存或恢复失效列车位置。
+  var _expiredRealtimeLines = Object.create(null);
+  function _collectRealtimeExpiryChanges(previous, next, dirty, changes) {
+    var keys = Object.assign(Object.create(null), previous, next);
+    Object.keys(keys).forEach(function(id) {
+      if (!!previous[id] === !!next[id]) return;
+      dirty[id] = true;
+      if (!changes[id]) changes[id] = { position: false, display: false, metadata: false };
+      changes[id].display = true;
+    });
+  }
   function _positionIdentity(p) { return p && (p.runningChainId || p.trainId) || ""; }
   // 有来源的 from/to 区间在有文档依据的服务边界内拥有位置。
   // 仅有终点不得将列车转移到合作线路。
@@ -1035,7 +1046,7 @@
         }
       } catch(_ce) {}
       var _lineIdentity = buildLineIdentity(line, lineId);
-      return { id: lineId, name: line.name, nameEn: line.nameEn || line.name, code: line.code, color: (window.LineOperationSystemsResolveColor && window.LineOperationSystemsResolveColor(lineId)) || line.color, operator: line.operator, region: line.region, type: line.type, image: line.image, stations: line.stations || [], durations: line.durations || [], intervalTotal: line.durationTotalMin || 0, realtimePositions: _rtPositions, delayInfo: delayInfo, lineIdentity: _lineIdentity, _chainMeta: _chainMeta, branchOf: line.branchOf || null, isSixShapedLoop: line.isSixShapedLoop === true, isDoubleColumnLoop: line.isDoubleColumnLoop === true, loopJunction: line.loopJunction || null, presentation: line.presentation || null, operationRules: line.operationRules || null, trackLayout: line.trackLayout || null };
+      return { id: lineId, name: line.name, nameEn: line.nameEn || line.name, code: line.code, color: (window.LineOperationSystemsResolveColor && window.LineOperationSystemsResolveColor(lineId)) || line.color, operator: line.operator, region: line.region, type: line.type, image: line.image, stations: line.stations || [], durations: line.durations || [], intervalTotal: line.durationTotalMin || 0, realtimePositions: _rtPositions, realtimeExpired: !!_expiredRealtimeLines[lineId], delayInfo: delayInfo, lineIdentity: _lineIdentity, _chainMeta: _chainMeta, branchOf: line.branchOf || null, isSixShapedLoop: line.isSixShapedLoop === true, isDoubleColumnLoop: line.isDoubleColumnLoop === true, loopJunction: line.loopJunction || null, presentation: line.presentation || null, operationRules: line.operationRules || null, trackLayout: line.trackLayout || null };
     } catch(e) { console.debug("[DataFusion] fuseLine error for " + lineId + ":", e.message); return null; }
   }
 
@@ -1561,6 +1572,8 @@
       }
       loadTrainPositions._retry = 0;
       var _previousPosMap = odptData.realtimePositions || {};
+      var _previousExpiredLines = _expiredRealtimeLines;
+      var _nextExpiredLines = Object.create(null);
       posMap = {};
       // Snapshot-local lookup avoids scanning all previously placed trains
       // for every incoming record; preserve the original first-match behavior.
@@ -1627,11 +1640,13 @@
         odptData.trains[op] = trains;
         var top = _normalizeOperator(op);
         trains.forEach(function(t) {
-          if (!t || !_isFreshRealtimeRecord(t)) return;
+          if (!t) return;
+          var _freshRealtime = _isFreshRealtimeRecord(t);
           var fromId = t["odpt:fromStation"] || "";
           var stationKey = String(fromId).split(".").pop();
           var _rawTrainNo = t["odpt:trainNumber"] || t["odpt:train"] || "";
           if (!stationKey) {
+            if (!_freshRealtime) return;
             if (_rawTrainNo) {
               var _evKey = String(op) + "::" + String(_rawTrainNo);
               _realtimeEvidenceWithoutPosition[_evKey] = {
@@ -1657,6 +1672,7 @@
           // unique timetable match inside the same operator. Train number alone
           // is never treated as proof when it maps to multiple railways.
           if (!railwayName) {
+            if (!_freshRealtime) return;
             var _identityTrainNo = t["odpt:trainNumber"] || t["odpt:train"] || "";
             railwayName = _uniqueTimetableRailwayForTrain(op, _identityTrainNo);
           }
@@ -1754,6 +1770,15 @@
                 candidates: matchingLines.map(function(ml) { return ml.lid; })
               });
             }
+          }
+          // 失效记录仅在原有线路身份解析成功后留下来源提示；
+          // 不参与直通交接、车辆证据或任何位置/时刻表覆盖。
+          if (!_freshRealtime) {
+            if (targetLine && (targetLine.lid !== "NambuBranch" ||
+                String(t["odpt:railway"] || "") === "odpt.Railway:JR-East.NambuBranch")) {
+              _nextExpiredLines[targetLine.lid] = true;
+            }
+            return;
           }
           var _handover = _resolveRealtimeHandover(t, targetLine, allLines);
           if (_handover) targetLine = _handover.target;
@@ -1936,6 +1961,7 @@
       // _previousPosMap remains the immutable reference to the prior snapshot
       // because posMap is a newly allocated object for this poll.
       odptData.realtimePositions = posMap;
+      _expiredRealtimeLines = _nextExpiredLines;
 
       // ===== Merge plans only into gaps left by valid per-train observations =====
       doEstimation = function(requestedLineIds) {
@@ -2553,6 +2579,7 @@
             _positionChanges[id] = changes;
           }
         });
+        _collectRealtimeExpiryChanges(_previousExpiredLines, _nextExpiredLines, _positionDirty, _positionChanges);
         fuseDirty(Object.keys(_positionDirty), { kind: 'positions', lines: _positionChanges });
         // Report aggregate resolver costs without logging individual train identities.
         _perfSamples.push({ name: "vehicleEvidence", ms: Math.round(_vehicleEvidenceMs * 10) / 10, at: Date.now(), meta: { calls: _vehicleEvidenceCalls } });

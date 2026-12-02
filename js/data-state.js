@@ -164,7 +164,11 @@
   }
 
   function setRailwayHostState(state) {
-    railwayStateHosts().forEach(function(container) { renderPageState(container, state); });
+    railwayStateHosts().forEach(function(container) {
+      // 已渲染的铁路内容不会因迟到的加载失败事件被替换。
+      if (!container.dataset.pageState && container.querySelector(".rs-line-card")) return;
+      renderPageState(container, state);
+    });
   }
 
   function initRailwayStateHosts() {

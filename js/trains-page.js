@@ -424,7 +424,7 @@
       // 线路列表表面。共享加载器已经进入终态错误后，不要保留
       // 初始加载指示器。
       window.addEventListener("pt:railway-error", function() {
-        if (listEl && window.DataState) {
+        if (listEl && window.DataState && !listEl.querySelector(".rs-line-card")) {
           window.DataState.renderPageState(listEl, navigator.onLine === false ? "offline" : "fetch_error");
         }
       });
@@ -432,17 +432,12 @@
       window.DataState.renderPageState(listEl, "loading");
       if (window.DataState && window.DataState.setRailwayPageRetry) {
         window.DataState.setRailwayPageRetry(listEl, function() {
-          window.DataState.renderPageState(listEl, "loading");
-          if (!window.DataLoader || typeof window.DataLoader.retry !== "function") {
-            return Promise.reject(new Error("DataLoader retry unavailable"));
-          }
-          return window.DataLoader.retry().then(function() {
-            var lines = getLinesData();
-            if (_selectedOperator === null) renderList(listEl);
-            else renderFiltered(listEl, lines);
-            renderFilterBar(filterBarEl);
-            _applyRoute();
-          });
+          var lines = getLinesData();
+          if (!lines || !Object.keys(lines).length) throw new Error("Railway lines unavailable after retry");
+          if (_selectedOperator === null) renderList(listEl, lines);
+          else renderFiltered(listEl, lines);
+          renderFilterBar(filterBarEl);
+          _applyRoute();
         });
       }
       listEl.addEventListener("keydown", function(e) {
@@ -519,7 +514,7 @@
             try {
               var _cl = lines[currentLine];
               var _pos = getRealtimePositions(currentLine);
-              posHash = currentLine + ":" + _pos.length + ":";
+              posHash = currentLine + ":" + _pos.length + ":" + (_cl.realtimeExpired === true ? "expired:" : "");
               for (var _pi = 0; _pi < _pos.length; _pi++) {
                 var _tp = _pos[_pi];
                 posHash += (_tp.runningChainId || _tp.trainId || ("t" + _pi)) + "@"
