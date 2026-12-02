@@ -637,7 +637,7 @@
         if (a[k] !== b[k]) result.display = true;
       });
       if (a.sourceUpdatedAt !== b.sourceUpdatedAt || a.sourceValidUntil !== b.sourceValidUntil ||
-          a.sourceReceivedAt !== b.sourceReceivedAt) result.metadata = true;
+          a.sourceReceivedAt !== b.sourceReceivedAt || a.sourceFrequency !== b.sourceFrequency) result.metadata = true;
     });
     return result;
   }
@@ -1280,31 +1280,40 @@
     return keys.length === 1 ? keys[0] : "";
   }
 
+  // 所有消费者共用同一有效期边界。Infinity 表示无任何时间证据的旧兼容记录；
+  // NaN 表示时间证据无效，不得参与实时优先级或车辆证据。
+  function _realtimeExpiryDeadline(validRaw, updatedRaw, frequency, receivedAt, now) {
+    if (validRaw) return Date.parse(validRaw);
+    if (!updatedRaw) {
+      if (!Number.isFinite(receivedAt)) return Infinity;
+      return receivedAt > now + 60000 ? NaN : receivedAt + 120000;
+    }
+    var updatedMs = Date.parse(updatedRaw);
+    if (!Number.isFinite(updatedMs) || updatedMs > now + 60000) return NaN;
+    frequency = Number(frequency);
+    var maxAgeMs = isFinite(frequency) && frequency > 0
+      ? Math.max(60000, Math.min(frequency * 1000 * 4, 5 * 60 * 1000))
+      : 120000;
+    return updatedMs + maxAgeMs;
+  }
+
   function _isFreshRealtimeRecord(record, receivedAt) {
     if (!record) return false;
     var now = Date.now();
-    var validRaw = record["dct:valid"];
-    if (validRaw) {
-      var validMs = Date.parse(validRaw);
-      // Explicit provider validity is authoritative. Invalid timestamps fail
-      // closed because they cannot prove that a dynamic position is current.
-      return !isNaN(validMs) && validMs >= now;
-    }
-    var updatedRaw = record["dc:date"];
-    if (!updatedRaw) return !Number.isFinite(receivedAt) || (receivedAt <= now + 60000 && now - receivedAt <= 120000);
-    var updatedMs = Date.parse(updatedRaw);
-    // A provider timestamp in the future is not evidence that a dynamic
-    // position is current; it is an impossible or doctored source update.
-    // Allow 60s clock skew between the provider and this client.
-    if (isNaN(updatedMs) || updatedMs > now + 60000) return false;
-    var frequency = Number(record["odpt:frequency"]);
-    // Without dct:valid, bound freshness by the provider cadence when supplied.
-    // Otherwise use 2 minutes: four normal 30s polling cycles, long enough for
-    // transient network jitter but short enough not to present an old train as LIVE.
-    var maxAgeMs = isFinite(frequency) && frequency > 0
-      ? Math.max(60000, Math.min(frequency * 1000 * 4, 5 * 60 * 1000))
-      : 2 * 60 * 1000;
-    return (now - updatedMs) <= maxAgeMs;
+    return _realtimeExpiryDeadline(record["dct:valid"], record["dc:date"],
+      record["odpt:frequency"], receivedAt, now) >= now;
+  }
+
+  function _getRealtimePositionExpiry(p, now) {
+    if (!p || p.positionSource !== "realtime-api") return NaN;
+    if (now == null) now = Date.now();
+    return _realtimeExpiryDeadline(p.sourceValidUntil, p.sourceUpdatedAt,
+      p.sourceFrequency, p.sourceReceivedAt, now);
+  }
+
+  function _isFreshRealtimePosition(p, now) {
+    if (now == null) now = Date.now();
+    return _getRealtimePositionExpiry(p, now) >= now;
   }
 
   // Realtime records without fromStation cannot establish position truth, but
@@ -1460,9 +1469,7 @@
           direction(p.railDirection) !== direction(estimate.railDirection) ||
           !/^odpt\.Railway:JR-East\.(?:Chuo|ChuoMain)$/.test(String(p.sourceRailway||"")) ||
           !/^odpt\.Railway:JR-East\.(?:ChuoMain|Chuo)$/.test(String(estimate.sourceRailway||""))) return false;
-      var expiry=String(p.sourceValidUntil || "");
-      if (expiry && (!isFinite(Date.parse(expiry)) || Date.parse(expiry) < Date.now()))
-        return false;
+      if (!_isFreshRealtimePosition(p)) return false;
       var scheduledType=String(estimate.trainType||"").split(/[.:]/).pop();
       var actualType=String(p.trainType||"").split(/[.:]/).pop();
       if (scheduledType && actualType && scheduledType !== actualType) return false;
@@ -1488,8 +1495,7 @@
             !p.runningChainId || !p.canonicalTimetableId ||
             p.runningChainEvidence !== "VERIFIED_SQL_CANONICAL_REALTIME_STATION" ||
             !p.sourceFromStation ||
-            (p.sourceValidUntil && (!Number.isFinite(Date.parse(p.sourceValidUntil)) ||
-              Date.parse(p.sourceValidUntil) < Date.now()))) return;
+            !_isFreshRealtimePosition(p)) return;
         var k = String(p.runningChainId) + "|" + String(p.serviceDate || "");
         if (!live[k]) live[k] = [];
         live[k].push(p);
@@ -1990,10 +1996,13 @@
             Object.keys(posMap).forEach(function(lid) {
               if (requestedLineIds && requestedLineIds.length && requestedLineIds.indexOf(lid) < 0) return;
               posMap[lid] = (posMap[lid] || []).filter(function(p) {
-                return p && p.positionSource === "realtime-api" && _isFreshRealtimeRecord({
-                  "dct:valid": p.sourceValidUntil, "dc:date": p.sourceUpdatedAt,
-                  "odpt:frequency": p.sourceFrequency
-                }, p.sourceReceivedAt);
+                if (!p || p.positionSource !== "realtime-api") return false;
+                if (_isFreshRealtimePosition(p)) return true;
+                // 分钟推定也可能先于下一次轮询清除过期位置，保留区段提示。
+                _recordRealtimeExpiryScope(_expiredRealtimeLines, {
+                  lid: lid, idx: p.stationIndex, line: allLines[lid]
+                }, p.sourceToStation);
+                return false;
               });
             });
             var timetableSource = window.ODPT_TIMETABLES || {};
@@ -2794,6 +2803,8 @@
     getOdptData: function() { return odptData; },
     getRealtimePositions: function(lineId) { return odptData.realtimePositions[lineId] || []; },
     getRealtimeExpiryScopes: _readRealtimeExpiryScopes,
+    getRealtimePositionExpiry: _getRealtimePositionExpiry,
+    isFreshRealtimePosition: _isFreshRealtimePosition,
     loadTrainPositions: loadTrainPositions,
     getCachedData: function() { return _lastFusedData; },
     classifyPositionChanges: classifyPositionChanges,

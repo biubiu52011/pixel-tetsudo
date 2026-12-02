@@ -31,7 +31,9 @@ test('部分运营商缓存使用独立接收时间，拒绝旧格式和未来�
 });
 test('没有来源时间戳时以已知快照接收时间限时使用',()=>{
  const now=200000;
- const fresh=vm.runInNewContext('('+block(fusion,'_isFreshRealtimeRecord','  ')+')',{Date:{now:()=>now,parse:Date.parse}});
+ const ctx={Date:{now:()=>now,parse:Date.parse}};
+ vm.runInNewContext(block(fusion,'_realtimeExpiryDeadline','  ')+'\n'+block(fusion,'_isFreshRealtimeRecord','  ')+'\nthis.fresh=_isFreshRealtimeRecord;',ctx);
+ const fresh=ctx.fresh;
  assert.equal(fresh({},now-120000),true);assert.equal(fresh({},now-120001),false);
  assert.equal(fresh({'dct:valid':new Date(now-1).toISOString()},now),false);
 });

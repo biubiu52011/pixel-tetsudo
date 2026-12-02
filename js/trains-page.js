@@ -62,9 +62,10 @@
     var nextExpiry = 0;
     getRealtimePositions(lineId).forEach(function(p) {
       if (!p || p.positionSource !== "realtime-api") return;
-      var ts = p.sourceValidUntil ? Date.parse(p.sourceValidUntil)
-        : !p.sourceUpdatedAt && Number.isFinite(p.sourceReceivedAt) ? p.sourceReceivedAt + 120000 : NaN;
-      if (!isNaN(ts) && ts >= now && (!nextExpiry || ts < nextExpiry)) nextExpiry = ts;
+      var fusion = window.DataFusion;
+      var ts = fusion && typeof fusion.getRealtimePositionExpiry === "function"
+        ? fusion.getRealtimePositionExpiry(p, now) : NaN;
+      if (Number.isFinite(ts) && ts >= now && (!nextExpiry || ts < nextExpiry)) nextExpiry = ts;
     });
     if (!nextExpiry) return;
     // 在最近的 ODPT dct:valid 边界之后立即重新渲染一次。
@@ -73,13 +74,16 @@
     _realtimeExpiryTimer = setTimeout(function() {
       _realtimeExpiryTimer = null;
       if (document.hidden || currentLine !== lineId || !detailEl || detailEl.classList.contains("hidden")) return;
-      if (window.DataFusion && window.DataFusion.loadTrainPositions) window.DataFusion.loadTrainPositions();
+      if (window.DataFusion && window.DataFusion.loadTrainPositions) {
+        window.DataFusion.loadTrainPositions._calibrated = false;
+        window.DataFusion.loadTrainPositions();
+      }
       var latest = getLinesData()[lineId];
       if (latest && mapEl) {
         _renderTrainMap(mapEl, latest, lineId);
         _scheduleRealtimeExpiryRefresh(lineId, latest);
       }
-    }, Math.max(50, nextExpiry - now + 50));
+    }, Math.min(2147483647, Math.max(50, nextExpiry - now + 50)));
   }
 
   function updateLineTitle(lineId, fusedLine) {
@@ -577,8 +581,11 @@
           var currentLineChanges = currentLine && changes && changes.lines
             ? changes.lines[currentLine] : null;
           var displayChanged = !!(currentLineChanges && currentLineChanges.display);
-          if (currentLine && lines[currentLine] && currentLineChanges &&
-              currentLineChanges.metadata) {
+          var expiryDependencies = [currentLine].concat(window.TrainsActivePositionLineIds || []);
+          var expiryMetadataChanged = changes && changes.lines && expiryDependencies.some(function(id) {
+            return id && changes.lines[id] && changes.lines[id].metadata;
+          });
+          if (currentLine && lines[currentLine] && expiryMetadataChanged) {
             _scheduleRealtimeExpiryRefresh(currentLine, lines[currentLine]);
           }
           // A "positions" notification updates trains/vehicle display only.

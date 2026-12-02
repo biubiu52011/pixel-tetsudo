@@ -600,19 +600,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
 
   function _isRealtimePositionFresh(p) {
     if (!p || p.positionSource !== "realtime-api") return true;
-    var now = Date.now();
-    if (p.sourceValidUntil) {
-      var validUntil = Date.parse(p.sourceValidUntil);
-      return !isNaN(validUntil) && validUntil >= now;
-    }
-    if (!p.sourceUpdatedAt) return !Number.isFinite(p.sourceReceivedAt) || now - p.sourceReceivedAt <= 120000;
-    var updatedAt = Date.parse(p.sourceUpdatedAt);
-    if (isNaN(updatedAt)) return false;
-    var frequency = Number(p.sourceFrequency);
-    var maxAgeMs = isFinite(frequency) && frequency > 0
-      ? Math.max(60000, Math.min(frequency * 1000 * 4, 5 * 60 * 1000))
-      : 2 * 60 * 1000;
-    return (now - updatedAt) <= maxAgeMs;
+    var fusion = typeof window !== "undefined" && window.DataFusion;
+    if (fusion && typeof fusion.isFreshRealtimePosition === "function") return fusion.isFreshRealtimePosition(p);
+    return !p.sourceValidUntil && !p.sourceUpdatedAt && !Number.isFinite(p.sourceReceivedAt);
   }
 
   function _filterExpiredRealtimePositions(positions) {
@@ -697,8 +687,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
            p.positionSource === "train-timetable" || p.positionSource === "station-timetable");
       });
       var note = oldNotes[0];
-      // Real-time positions suppress the note entirely, including mixed-source lines.
-      if (hasRealtime) {
+      // 纯实时保持原有简洁界面；混合来源必须标注其中有计划推定。
+      if (hasRealtime && !hasEstimate) {
         if (note) note.remove();
         return;
       }
@@ -709,7 +699,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         note.setAttribute("aria-live", "polite");
         el.insertAdjacentElement('afterend', note);
       }
-      var message = t(hasEstimate ? "trains.estimated_note" : "trains.unavailable_note");
+      var message = t(hasRealtime && hasEstimate ? "trains.mixed_position_note" :
+        hasEstimate ? "trains.estimated_note" : "trains.unavailable_note");
       // A loaded current-date plan with no currently estimable runs is not missing data.
       if (!hasEstimate) {
         var client = window.ODPTClient;

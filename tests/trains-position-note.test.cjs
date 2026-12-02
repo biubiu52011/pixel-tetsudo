@@ -40,7 +40,9 @@ test('未知或旧运行日状态不冒充经审计未收录',()=>{
 test('被过滤的过期观测单独标记，计划推定保留，实时恢复清除注记',()=>{
   const f=fixture();assert.equal(f.update([estimate],true),'trains.realtime_expired_note trains.estimated_note');
   assert.equal(f.update([],true),'trains.realtime_expired_note trains.unavailable_note');
-  assert.equal(f.update([live,estimate],true),undefined);
+  assert.equal(f.update([live,estimate],true),'trains.realtime_expired_note trains.mixed_position_note');
+  assert.equal(f.update([live,estimate]),'trains.mixed_position_note');
+  assert.equal(f.update([live]),undefined);
   assert.equal(f.notes.length,0);
   assert.equal(f.update([estimate]),'trains.estimated_note');
 });

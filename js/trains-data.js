@@ -204,15 +204,10 @@ function getRealtimePositions(lineId) {
 
 function _isFreshRealtimePosition(p) {
   if (!p || p.positionSource !== "realtime-api") return false;
-  // 缺失有效性元数据不是过期证据；保留现有
-  // 实时优先级。但一旦提供 dct:valid，过期/无效
-  // 时间戳不得抑制当前时刻表估算。
-  if (!p.sourceValidUntil) {
-    if (!p.sourceUpdatedAt && Number.isFinite(p.sourceReceivedAt)) return Date.now() - p.sourceReceivedAt <= 120000;
-    return true;
-  }
-  var validUntil = Date.parse(p.sourceValidUntil);
-  return !isNaN(validUntil) && validUntil >= Date.now();
+  var fusion = typeof window !== "undefined" && window.DataFusion;
+  if (fusion && typeof fusion.isFreshRealtimePosition === "function") return fusion.isFreshRealtimePosition(p);
+  // 非标准独立加载环境没有权威时间计算器；有时间证据时安全降级。
+  return !p.sourceValidUntil && !p.sourceUpdatedAt && !Number.isFinite(p.sourceReceivedAt);
 }
 
 function _positionSourceRank(p) {
