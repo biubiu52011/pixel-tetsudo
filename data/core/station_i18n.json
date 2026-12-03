@@ -33537,5 +33537,179 @@
     "zh": "荒野台",
     "ko": "고요다이",
     "en": "Koyodai"
+  },
+  "JSH-Minami-Takasaki": {
+    "ja": "南高崎",
+    "zh": "南高崎",
+    "ko": "미나미타카사키",
+    "en": "Minami Takasaki"
+  },
+  "JSH-Sano-no-Watashi": {
+    "ja": "佐野のわたし",
+    "zh": "佐野渡口",
+    "ko": "사노노와타시",
+    "en": "Sano no Watashi"
+  },
+  "JSH-Negoya": {
+    "ja": "根小屋",
+    "zh": "根小屋",
+    "ko": "네고야",
+    "en": "Negoya"
+  },
+  "JSH-Takasaki-Shoka-Daigaku-mae": {
+    "ja": "高崎商科大学前",
+    "zh": "高崎商科大学前",
+    "ko": "타카사키쇼카다이가쿠마에",
+    "en": "Takasaki Shoka Daigaku-mae"
+  },
+  "JSH-Yamana": {
+    "ja": "山名",
+    "zh": "山名",
+    "ko": "야마나",
+    "en": "Yamana"
+  },
+  "JSH-Nishi-Yamana": {
+    "ja": "西山名",
+    "zh": "西山名",
+    "ko": "니시야마나",
+    "en": "Nishi Yamana"
+  },
+  "JSH-Maniwa": {
+    "ja": "馬庭",
+    "zh": "马庭",
+    "ko": "마니와",
+    "en": "Maniwa"
+  },
+  "JSH-Yoshii": {
+    "ja": "吉井",
+    "zh": "吉井",
+    "ko": "요시이",
+    "en": "Yoshii"
+  },
+  "JSH-Nishi-Yoshii": {
+    "ja": "西吉井",
+    "zh": "西吉井",
+    "ko": "니시요시이",
+    "en": "Nishi Yoshii"
+  },
+  "JSH-Joshu-Niiya": {
+    "ja": "上州新屋",
+    "zh": "上州新屋",
+    "ko": "조슈니이야",
+    "en": "Joshu Niiya"
+  },
+  "JSH-Joshu-Fukushima": {
+    "ja": "上州福島",
+    "zh": "上州福岛",
+    "ko": "조슈후쿠시마",
+    "en": "Joshu Fukushima"
+  },
+  "JSH-Higashi-Tomioka": {
+    "ja": "東富岡",
+    "zh": "东富冈",
+    "ko": "히가시토미오카",
+    "en": "Higashi Tomioka"
+  },
+  "JSH-Joshu-Tomioka": {
+    "ja": "上州富岡",
+    "zh": "上州富冈",
+    "ko": "조슈토미오카",
+    "en": "Joshu Tomioka"
+  },
+  "JSH-Nishi-Tomioka": {
+    "ja": "西富岡",
+    "zh": "西富冈",
+    "ko": "니시토미오카",
+    "en": "Nishi Tomioka"
+  },
+  "JSH-Joshu-Nanokaichi": {
+    "ja": "上州七日市",
+    "zh": "上州七日市",
+    "ko": "조슈나노카이치",
+    "en": "Joshu Nanokaichi"
+  },
+  "JSH-Joshu-Ichinomiya": {
+    "ja": "上州一ノ宮",
+    "zh": "上州一之宫",
+    "ko": "조슈이치노미야",
+    "en": "Joshu Ichinomiya"
+  },
+  "JSH-Kanohara": {
+    "ja": "神農原",
+    "zh": "神农原",
+    "ko": "카노하라",
+    "en": "Kanohara"
+  },
+  "JSH-Nanjai": {
+    "ja": "南蛇井",
+    "zh": "南蛇井",
+    "ko": "난자이",
+    "en": "Nanjai"
+  },
+  "JSH-Sendaira": {
+    "ja": "千平",
+    "zh": "千平",
+    "ko": "센다이라",
+    "en": "Sendaira"
+  },
+  "JSH-Shimonita": {
+    "ja": "下仁田",
+    "zh": "下仁田",
+    "ko": "시모니타",
+    "en": "Shimonita"
+  },
+  "CDE-Nakanocho": {
+    "ja": "仲ノ町",
+    "zh": "仲之町",
+    "ko": "나카노초",
+    "en": "Nakanocho"
+  },
+  "CDE-Kannon": {
+    "ja": "観音",
+    "zh": "观音",
+    "ko": "칸논",
+    "en": "Kannon"
+  },
+  "CDE-Moto-Choshi": {
+    "ja": "本銚子",
+    "zh": "本铫子",
+    "ko": "모토초시",
+    "en": "Moto Choshi"
+  },
+  "CDE-Kasagami-Kurohae": {
+    "ja": "笠上黒生",
+    "zh": "笠上黑生",
+    "ko": "카사가미쿠로하에",
+    "en": "Kasagami Kurohae"
+  },
+  "CDE-Nishi-Ashikajima": {
+    "ja": "西海鹿島",
+    "zh": "西海鹿岛",
+    "ko": "니시아시카지마",
+    "en": "Nishi Ashikajima"
+  },
+  "CDE-Ashikajima": {
+    "ja": "海鹿島",
+    "zh": "海鹿岛",
+    "ko": "아시카지마",
+    "en": "Ashikajima"
+  },
+  "CDE-Kimigahama": {
+    "ja": "君ヶ浜",
+    "zh": "君之滨",
+    "ko": "키미가하마",
+    "en": "Kimigahama"
+  },
+  "CDE-Inubo": {
+    "ja": "犬吠",
+    "zh": "犬吠",
+    "ko": "이누보",
+    "en": "Inubo"
+  },
+  "CDE-Tokawa": {
+    "ja": "外川",
+    "zh": "外川",
+    "ko": "토카와",
+    "en": "Tokawa"
   }
 }

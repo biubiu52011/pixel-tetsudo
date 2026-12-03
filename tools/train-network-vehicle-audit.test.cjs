@@ -166,7 +166,9 @@ audit.stationTopologyOnlyRoutes=audit.notCoveredRoutes.filter(id=>{
     HitachinakaMinato: ['HitachinakaSeaside',11,'Katsuta','HMR-Ajigaura'],
     WataraseKeikoku: ['WataraseKeikokuRailway',17,'WK-Kiryu','WK-Mato'],
     Moka: ['MokaRailway',17,'Shimodate','MR-Motegi'],
-    OaraiKashima: ['KashimaRinkai',15,'Mito','Kashima-Soccer-Stadium']
+    OaraiKashima: ['KashimaRinkai',15,'Mito','Kashima-Soccer-Stadium'],
+    Joshin: ['JoshinElectricRailway',21,'Takasaki','JSH-Shimonita'],
+    ChoshiElectric: ['ChoshiElectricRailway',10,'Choshi','CDE-Tokawa']
   }[id];
   const verifiedRegional = !!regionalTopology &&
     route.operator===regionalTopology[0] &&
@@ -191,7 +193,8 @@ assert.deepEqual(audit.stationTopologyOnlyRoutes.slice().sort(),
    'Tokushima','Naruto','Mugi','Yodo','Uchiko','ChuoCentral','Gotemba',
    'Iida','KansaiCentral','KiseiCentral','Meisho','MinoAkasaka','Minobu',
    'Sangu','Taita','Takayama','Taketoyo','TokaidoCentral','ChichibuMain',
-   'Isumi','HitachinakaMinato','WataraseKeikoku','Moka','OaraiKashima'].sort(),
+   'Isumi','HitachinakaMinato','WataraseKeikoku','Moka','OaraiKashima',
+   'Joshin','ChoshiElectric'].sort(),
   'only independently audited station-topology-only routes may lack fleet evidence');
 assert.deepEqual(audit.notCoveredRoutes.filter(id=>
     !audit.stationTopologyOnlyRoutes.includes(id)),

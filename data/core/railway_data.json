@@ -1085,8 +1085,8 @@
       "lng": 140.012047
     },
     "Takasaki": {
-      "lat": 36.3228,
-      "lng": 139.0028
+      "lat": 36.32234,
+      "lng": 139.012338
     },
     "Maebashi": {
       "lat": 36.3911,
@@ -17353,6 +17353,122 @@
     "KRT-Koyodai": {
       "lat": 36.016925,
       "lng": 140.625215
+    },
+    "JSH-Minami-Takasaki": {
+      "lat": 36.31242,
+      "lng": 139.012355
+    },
+    "JSH-Sano-no-Watashi": {
+      "lat": 36.302518,
+      "lng": 139.018292
+    },
+    "JSH-Negoya": {
+      "lat": 36.29115,
+      "lng": 139.019055
+    },
+    "JSH-Takasaki-Shoka-Daigaku-mae": {
+      "lat": 36.28446,
+      "lng": 139.029385
+    },
+    "JSH-Yamana": {
+      "lat": 36.277705,
+      "lng": 139.0381
+    },
+    "JSH-Nishi-Yamana": {
+      "lat": 36.27082,
+      "lng": 139.03207
+    },
+    "JSH-Maniwa": {
+      "lat": 36.26147,
+      "lng": 139.00964
+    },
+    "JSH-Yoshii": {
+      "lat": 36.25609,
+      "lng": 138.98437
+    },
+    "JSH-Nishi-Yoshii": {
+      "lat": 36.25578,
+      "lng": 138.965865
+    },
+    "JSH-Joshu-Niiya": {
+      "lat": 36.256035,
+      "lng": 138.951825
+    },
+    "JSH-Joshu-Fukushima": {
+      "lat": 36.25641,
+      "lng": 138.929485
+    },
+    "JSH-Higashi-Tomioka": {
+      "lat": 36.26082,
+      "lng": 138.901685
+    },
+    "JSH-Joshu-Tomioka": {
+      "lat": 36.26051,
+      "lng": 138.891935
+    },
+    "JSH-Nishi-Tomioka": {
+      "lat": 36.26016,
+      "lng": 138.88278
+    },
+    "JSH-Joshu-Nanokaichi": {
+      "lat": 36.25863,
+      "lng": 138.87456
+    },
+    "JSH-Joshu-Ichinomiya": {
+      "lat": 36.25311,
+      "lng": 138.864063
+    },
+    "JSH-Kanohara": {
+      "lat": 36.24259,
+      "lng": 138.843845
+    },
+    "JSH-Nanjai": {
+      "lat": 36.238175,
+      "lng": 138.81388
+    },
+    "JSH-Sendaira": {
+      "lat": 36.230029,
+      "lng": 138.798544
+    },
+    "JSH-Shimonita": {
+      "lat": 36.210505,
+      "lng": 138.78668
+    },
+    "CDE-Nakanocho": {
+      "lat": 35.728795,
+      "lng": 140.833765
+    },
+    "CDE-Kannon": {
+      "lat": 35.728905,
+      "lng": 140.839845
+    },
+    "CDE-Moto-Choshi": {
+      "lat": 35.730945,
+      "lng": 140.8473
+    },
+    "CDE-Kasagami-Kurohae": {
+      "lat": 35.72837,
+      "lng": 140.85694
+    },
+    "CDE-Nishi-Ashikajima": {
+      "lat": 35.72508,
+      "lng": 140.860215
+    },
+    "CDE-Ashikajima": {
+      "lat": 35.72208,
+      "lng": 140.863125
+    },
+    "CDE-Kimigahama": {
+      "lat": 35.71407,
+      "lng": 140.860545
+    },
+    "CDE-Inubo": {
+      "lat": 35.70625,
+      "lng": 140.86093
+    },
+    "CDE-Tokawa": {
+      "lat": 35.699315,
+      "lng": 140.857345
     }
   },
   "lines": {
@@ -21060,6 +21176,12 @@
           "type": "out",
           "note": "京成上野，徒歩約3分",
           "toStation": "Keisei-Ueno"
+        },
+        {
+          "station": "Takasaki",
+          "lineId": "Joshin",
+          "type": "out",
+          "note": ""
         }
       ],
       "nameZh": "高崎线",
@@ -32068,6 +32190,12 @@
           "lineId": "Shinetsu",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Takasaki",
+          "lineId": "Joshin",
+          "type": "out",
+          "note": ""
         }
       ],
       "nameZh": "上越线",
@@ -35874,6 +36002,12 @@
           "lineId": "TobuIsesaki",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Takasaki",
+          "lineId": "Joshin",
+          "type": "out",
+          "note": ""
         }
       ],
       "nameZh": "两毛线",
@@ -36905,6 +37039,12 @@
           "station": "Niigata",
           "lineId": "Hakushin",
           "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Takasaki",
+          "lineId": "Joshin",
+          "type": "out",
           "note": ""
         }
       ],
@@ -40669,6 +40809,12 @@
           "lineId": "Ikebukuro",
           "type": "out",
           "note": "Seibu Ikebukuro Line: separate gates"
+        },
+        {
+          "station": "Takasaki",
+          "lineId": "Joshin",
+          "type": "out",
+          "note": ""
         }
       ],
       "nameZh": "八高线",
@@ -41439,6 +41585,12 @@
           "station": "Naruto",
           "lineId": "Togane",
           "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Choshi",
+          "lineId": "ChoshiElectric",
+          "type": "out",
           "note": ""
         }
       ],
@@ -44470,6 +44622,12 @@
           "lineId": "Shinetsu",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Takasaki",
+          "lineId": "Joshin",
+          "type": "out",
+          "note": ""
         }
       ],
       "nameZh": "上越新干线",
@@ -44587,6 +44745,12 @@
           "station": "Iiyama",
           "lineId": "Iiyama",
           "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Takasaki",
+          "lineId": "Joshin",
+          "type": "out",
           "note": ""
         }
       ],
@@ -55812,6 +55976,165 @@
       "operatingPrefectures": [
         "Ibaraki"
       ]
+    },
+    "Joshin": {
+      "name": "Joshin",
+      "nameJa": "上信線",
+      "nameZh": "上信线",
+      "nameEn": "Joshin Line",
+      "nameKo": "조신선",
+      "code": "",
+      "color": "#777777",
+      "operator": "JoshinElectricRailway",
+      "region": "Kanto Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": null,
+      "branchOf": null,
+      "stations": [
+        "Takasaki",
+        "JSH-Minami-Takasaki",
+        "JSH-Sano-no-Watashi",
+        "JSH-Negoya",
+        "JSH-Takasaki-Shoka-Daigaku-mae",
+        "JSH-Yamana",
+        "JSH-Nishi-Yamana",
+        "JSH-Maniwa",
+        "JSH-Yoshii",
+        "JSH-Nishi-Yoshii",
+        "JSH-Joshu-Niiya",
+        "JSH-Joshu-Fukushima",
+        "JSH-Higashi-Tomioka",
+        "JSH-Joshu-Tomioka",
+        "JSH-Nishi-Tomioka",
+        "JSH-Joshu-Nanokaichi",
+        "JSH-Joshu-Ichinomiya",
+        "JSH-Kanohara",
+        "JSH-Nanjai",
+        "JSH-Sendaira",
+        "JSH-Shimonita"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Takasaki",
+          "lineId": "Takasaki",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Takasaki",
+          "lineId": "Joetsu",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Takasaki",
+          "lineId": "Shinetsu",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Takasaki",
+          "lineId": "Hachiko",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Takasaki",
+          "lineId": "Ryomo",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Takasaki",
+          "lineId": "JoetsuShinkansen",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Takasaki",
+          "lineId": "HokurikuShinkansen",
+          "type": "out",
+          "note": ""
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "上信線",
+        "nameZh": "上信线",
+        "nameEn": "Joshin Line",
+        "nameKo": "조신선",
+        "color": "#777777",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "Joshin"
+        ],
+        "operatorGroup": "JOSHIN_ELECTRIC_RAILWAY"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "sourceQuality": "official_station_order_mlit2024_coords",
+      "operatingPrefectures": [
+        "Gunma"
+      ]
+    },
+    "ChoshiElectric": {
+      "name": "ChoshiElectric",
+      "nameJa": "銚子電気鉄道線",
+      "nameZh": "铫子电气铁道线",
+      "nameEn": "Choshi Electric Railway Line",
+      "nameKo": "초시 전기철도선",
+      "code": "",
+      "color": "#777777",
+      "operator": "ChoshiElectricRailway",
+      "region": "Kanto Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": null,
+      "branchOf": null,
+      "stations": [
+        "Choshi",
+        "CDE-Nakanocho",
+        "CDE-Kannon",
+        "CDE-Moto-Choshi",
+        "CDE-Kasagami-Kurohae",
+        "CDE-Nishi-Ashikajima",
+        "CDE-Ashikajima",
+        "CDE-Kimigahama",
+        "CDE-Inubo",
+        "CDE-Tokawa"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Choshi",
+          "lineId": "SobuMain",
+          "type": "out",
+          "note": ""
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "銚子電気鉄道線",
+        "nameZh": "铫子电气铁道线",
+        "nameEn": "Choshi Electric Railway Line",
+        "nameKo": "초시 전기철도선",
+        "color": "#777777",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "ChoshiElectric"
+        ],
+        "operatorGroup": "CHOSHI_ELECTRIC_RAILWAY"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "sourceQuality": "official_station_order_mlit2024_coords",
+      "operatingPrefectures": [
+        "Chiba"
+      ]
     }
   },
   "name_map": {
@@ -59532,7 +59855,36 @@
     "鹿島灘": "KRT-Kashima-Nada",
     "鹿島大野": "KRT-Kashima-Ono",
     "長者ヶ浜潮騒はまなす公園前": "KRT-Chojagahama-Shiosai-Hamanasu-Koenmae",
-    "荒野台": "KRT-Koyodai"
+    "荒野台": "KRT-Koyodai",
+    "南高崎": "JSH-Minami-Takasaki",
+    "佐野のわたし": "JSH-Sano-no-Watashi",
+    "根小屋": "JSH-Negoya",
+    "高崎商科大学前": "JSH-Takasaki-Shoka-Daigaku-mae",
+    "山名": "JSH-Yamana",
+    "西山名": "JSH-Nishi-Yamana",
+    "馬庭": "JSH-Maniwa",
+    "吉井": "JSH-Yoshii",
+    "西吉井": "JSH-Nishi-Yoshii",
+    "上州新屋": "JSH-Joshu-Niiya",
+    "上州福島": "JSH-Joshu-Fukushima",
+    "東富岡": "JSH-Higashi-Tomioka",
+    "上州富岡": "JSH-Joshu-Tomioka",
+    "西富岡": "JSH-Nishi-Tomioka",
+    "上州七日市": "JSH-Joshu-Nanokaichi",
+    "上州一ノ宮": "JSH-Joshu-Ichinomiya",
+    "神農原": "JSH-Kanohara",
+    "南蛇井": "JSH-Nanjai",
+    "千平": "JSH-Sendaira",
+    "下仁田": "JSH-Shimonita",
+    "仲ノ町": "CDE-Nakanocho",
+    "観音": "CDE-Kannon",
+    "本銚子": "CDE-Moto-Choshi",
+    "笠上黒生": "CDE-Kasagami-Kurohae",
+    "西海鹿島": "CDE-Nishi-Ashikajima",
+    "海鹿島": "CDE-Ashikajima",
+    "君ヶ浜": "CDE-Kimigahama",
+    "犬吠": "CDE-Inubo",
+    "外川": "CDE-Tokawa"
   },
   "stationLines": {
     "Omiya": [
@@ -60351,7 +60703,8 @@
       "Hachiko",
       "Ryomo",
       "JoetsuShinkansen",
-      "HokurikuShinkansen"
+      "HokurikuShinkansen",
+      "Joshin"
     ],
     "Kokudo": [
       "Tsurumi"
@@ -64007,7 +64360,8 @@
       "SobuMain"
     ],
     "Choshi": [
-      "SobuMain"
+      "SobuMain",
+      "ChoshiElectric"
     ],
     "Tobu-World-Square": [
       "Nikkoku"
@@ -74278,6 +74632,93 @@
     ],
     "KRT-Koyodai": [
       "OaraiKashima"
+    ],
+    "JSH-Minami-Takasaki": [
+      "Joshin"
+    ],
+    "JSH-Sano-no-Watashi": [
+      "Joshin"
+    ],
+    "JSH-Negoya": [
+      "Joshin"
+    ],
+    "JSH-Takasaki-Shoka-Daigaku-mae": [
+      "Joshin"
+    ],
+    "JSH-Yamana": [
+      "Joshin"
+    ],
+    "JSH-Nishi-Yamana": [
+      "Joshin"
+    ],
+    "JSH-Maniwa": [
+      "Joshin"
+    ],
+    "JSH-Yoshii": [
+      "Joshin"
+    ],
+    "JSH-Nishi-Yoshii": [
+      "Joshin"
+    ],
+    "JSH-Joshu-Niiya": [
+      "Joshin"
+    ],
+    "JSH-Joshu-Fukushima": [
+      "Joshin"
+    ],
+    "JSH-Higashi-Tomioka": [
+      "Joshin"
+    ],
+    "JSH-Joshu-Tomioka": [
+      "Joshin"
+    ],
+    "JSH-Nishi-Tomioka": [
+      "Joshin"
+    ],
+    "JSH-Joshu-Nanokaichi": [
+      "Joshin"
+    ],
+    "JSH-Joshu-Ichinomiya": [
+      "Joshin"
+    ],
+    "JSH-Kanohara": [
+      "Joshin"
+    ],
+    "JSH-Nanjai": [
+      "Joshin"
+    ],
+    "JSH-Sendaira": [
+      "Joshin"
+    ],
+    "JSH-Shimonita": [
+      "Joshin"
+    ],
+    "CDE-Nakanocho": [
+      "ChoshiElectric"
+    ],
+    "CDE-Kannon": [
+      "ChoshiElectric"
+    ],
+    "CDE-Moto-Choshi": [
+      "ChoshiElectric"
+    ],
+    "CDE-Kasagami-Kurohae": [
+      "ChoshiElectric"
+    ],
+    "CDE-Nishi-Ashikajima": [
+      "ChoshiElectric"
+    ],
+    "CDE-Ashikajima": [
+      "ChoshiElectric"
+    ],
+    "CDE-Kimigahama": [
+      "ChoshiElectric"
+    ],
+    "CDE-Inubo": [
+      "ChoshiElectric"
+    ],
+    "CDE-Tokawa": [
+      "ChoshiElectric"
     ]
   },
   "lineStationOrder": {
@@ -80351,6 +80792,41 @@
       "KRT-Chojagahama-Shiosai-Hamanasu-Koenmae": 12,
       "KRT-Koyodai": 13,
       "Kashima-Soccer-Stadium": 14
+    },
+    "Joshin": {
+      "Takasaki": 0,
+      "JSH-Minami-Takasaki": 1,
+      "JSH-Sano-no-Watashi": 2,
+      "JSH-Negoya": 3,
+      "JSH-Takasaki-Shoka-Daigaku-mae": 4,
+      "JSH-Yamana": 5,
+      "JSH-Nishi-Yamana": 6,
+      "JSH-Maniwa": 7,
+      "JSH-Yoshii": 8,
+      "JSH-Nishi-Yoshii": 9,
+      "JSH-Joshu-Niiya": 10,
+      "JSH-Joshu-Fukushima": 11,
+      "JSH-Higashi-Tomioka": 12,
+      "JSH-Joshu-Tomioka": 13,
+      "JSH-Nishi-Tomioka": 14,
+      "JSH-Joshu-Nanokaichi": 15,
+      "JSH-Joshu-Ichinomiya": 16,
+      "JSH-Kanohara": 17,
+      "JSH-Nanjai": 18,
+      "JSH-Sendaira": 19,
+      "JSH-Shimonita": 20
+    },
+    "ChoshiElectric": {
+      "Choshi": 0,
+      "CDE-Nakanocho": 1,
+      "CDE-Kannon": 2,
+      "CDE-Moto-Choshi": 3,
+      "CDE-Kasagami-Kurohae": 4,
+      "CDE-Nishi-Ashikajima": 5,
+      "CDE-Ashikajima": 6,
+      "CDE-Kimigahama": 7,
+      "CDE-Inubo": 8,
+      "CDE-Tokawa": 9
     }
   },
   "line_types": {
