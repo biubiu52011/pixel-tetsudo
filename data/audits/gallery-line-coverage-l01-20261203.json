@@ -1,0 +1,153 @@
+{
+  "batch": "L-01",
+  "date": "2026-12-03",
+  "status": "PRODUCTION_SQL_VERIFIED",
+  "sourceAuditCommit": "c264a19e2174f50ffa44653f1298816f165ba1de",
+  "frontendBlob": "a4ed2f4d2ec2bbe2e7197e736a844f2350a5e14f",
+  "inserted": [
+    {
+      "key": "Yahiko",
+      "operator": "JR-East",
+      "nameJa": "弥彦線"
+    },
+    {
+      "key": "Hakodate2",
+      "operator": "HakodateCity",
+      "nameJa": "函館市電 2系統"
+    },
+    {
+      "key": "Hakodate5",
+      "operator": "HakodateCity",
+      "nameJa": "函館市電 5系統"
+    },
+    {
+      "key": "Hisatsu",
+      "operator": "JR-Kyushu",
+      "nameJa": "肥薩線"
+    },
+    {
+      "key": "HakodateMain",
+      "operator": "JR-Hokkaido",
+      "nameJa": "函館本線"
+    },
+    {
+      "key": "NemuroMain",
+      "operator": "JR-Hokkaido",
+      "nameJa": "根室本線"
+    },
+    {
+      "key": "Chitose",
+      "operator": "JR-Hokkaido",
+      "nameJa": "千歳線"
+    },
+    {
+      "key": "MuroranMain",
+      "operator": "JR-Hokkaido",
+      "nameJa": "室蘭本線"
+    },
+    {
+      "key": "Sekisho",
+      "operator": "JR-Hokkaido",
+      "nameJa": "石勝線"
+    },
+    {
+      "key": "Furano",
+      "operator": "JR-Hokkaido",
+      "nameJa": "富良野線"
+    },
+    {
+      "key": "SoyaMain",
+      "operator": "JR-Hokkaido",
+      "nameJa": "宗谷本線"
+    },
+    {
+      "key": "SenmoMain",
+      "operator": "JR-Hokkaido",
+      "nameJa": "釧網本線"
+    },
+    {
+      "key": "SekihokuMain",
+      "operator": "JR-Hokkaido",
+      "nameJa": "石北本線"
+    },
+    {
+      "key": "Sassho",
+      "operator": "JR-Hokkaido",
+      "nameJa": "札沼線"
+    },
+    {
+      "key": "HidakaMain",
+      "operator": "JR-Hokkaido",
+      "nameJa": "日高本線"
+    },
+    {
+      "key": "Yosan",
+      "operator": "JR-Shikoku",
+      "nameJa": "予讃線"
+    },
+    {
+      "key": "Dosan",
+      "operator": "JR-Shikoku",
+      "nameJa": "土讃線"
+    },
+    {
+      "key": "Kotoku",
+      "operator": "JR-Shikoku",
+      "nameJa": "高徳線"
+    },
+    {
+      "key": "Tokushima",
+      "operator": "JR-Shikoku",
+      "nameJa": "徳島線"
+    },
+    {
+      "key": "Naruto",
+      "operator": "JR-Shikoku",
+      "nameJa": "鳴門線"
+    },
+    {
+      "key": "Mugi",
+      "operator": "JR-Shikoku",
+      "nameJa": "牟岐線"
+    },
+    {
+      "key": "Yodo",
+      "operator": "JR-Shikoku",
+      "nameJa": "予土線"
+    },
+    {
+      "key": "Uchiko",
+      "operator": "JR-Shikoku",
+      "nameJa": "内子線"
+    }
+  ],
+  "before": {
+    "frontend": 286,
+    "sql": 263,
+    "frontOnly": 23,
+    "sqlOnly": 0
+  },
+  "after": {
+    "frontend": 286,
+    "sql": 286,
+    "frontOnly": 0,
+    "sqlOnly": 0
+  },
+  "verification": {
+    "unchangedExistingLineHash": "d2c5802115a58d89e4a1489eccc4dc8a",
+    "unchangedReferenceCount": 6764,
+    "unchangedReferenceHash": "7e50bb95f9ec8049d4466933a2597767",
+    "timetableApiEnabled": 34,
+    "realtimePositionApiEnabled": 32,
+    "sqlPlannedFallbackEnabled": 233,
+    "newLinesEnabled": 0,
+    "newProviderMetadataSet": 0
+  },
+  "replaySql": "insert into public.railway_lines (id,timetable_api_enabled,realtime_position_api_enabled,sql_planned_fallback_enabled) values ('Yahiko',false,false,false), ('Hakodate2',false,false,false), ('Hakodate5',false,false,false), ('Hisatsu',false,false,false), ('HakodateMain',false,false,false), ('NemuroMain',false,false,false), ('Chitose',false,false,false), ('MuroranMain',false,false,false), ('Sekisho',false,false,false), ('Furano',false,false,false), ('SoyaMain',false,false,false), ('SenmoMain',false,false,false), ('SekihokuMain',false,false,false), ('Sassho',false,false,false), ('HidakaMain',false,false,false), ('Yosan',false,false,false), ('Dosan',false,false,false), ('Kotoku',false,false,false), ('Tokushima',false,false,false), ('Naruto',false,false,false), ('Mugi',false,false,false), ('Yodo',false,false,false), ('Uchiko',false,false,false) on conflict (id) do nothing;",
+  "limitations": [
+    "Production DML executed directly, not recorded as a new Supabase migration.",
+    "No station SQL, API configuration, runtime code, frontend assets, or reference permissions changed.",
+    "No browser or runtime API acceptance performed."
+  ],
+  "next": "L-02"
+}
