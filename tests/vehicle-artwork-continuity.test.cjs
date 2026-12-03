@@ -516,7 +516,7 @@ test('Ryutetsu and Choshi staged trip numbers never select a formation or livery
 
 test('Hakodate tram car numbers never become persistent service-number bands',()=>{
   const names=[
-    'toq9002or.png',
+    '函館市電_車種未判定_参考_toq9002or.png',
     '函館市電_3000形_3001号車.png',
     '函館市電_3000形_3002号車.png',
     '函館市電_3000形.png',
@@ -542,14 +542,14 @@ test('Hakodate tram car numbers never become persistent service-number bands',()
     assert.equal(ranges.includes(name),false,name+' has no persistent number band');
     const entry=byPath.get('images/列车/函館市電/'+name);
     assert.ok(entry,name+' must remain in the audit index');
-    assert.equal(entry.status,name==='toq9002or.png'
+    assert.equal(entry.status,name==='函館市電_車種未判定_参考_toq9002or.png'
       ? 'quarantined_visual_identity' : 'no_verified_number_mapping',name);
     assert.deepEqual(entry.directNumberRules,[],name);
     assert.deepEqual(entry.runtimeNumberRosters,[],name);
     assert.deepEqual(entry.historicalNumberedSources,[],name);
   }
 
-  const quarantined='../images/列车/函館市電/toq9002or.png';
+  const quarantined='../images/列车/函館市電/函館市電_車種未判定_参考_toq9002or.png';
   assert.equal(win.VehicleGaragePngMap.isQuarantinedPng(quarantined),true);
   const unknownRefs=win.VehicleGaragePngMap.findPath(quarantined);
   assert.equal(unknownRefs.length,1);
