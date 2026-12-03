@@ -1423,6 +1423,15 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       var down = includeDown ? chip.rowHeight(items || [], mobile, chipWidth, terminalRowWidth, "down") : 0;
       if (up) above = Math.max(above, 40 + up);
       if (down) below = Math.max(below, Math.max(40, badgeTop + rows * (icon + layout.gap) + 4) + down);
+      // A row crossing the painted corridor is relocated to the side
+      // stack. Reserve its combined height as well as the normal row case.
+      var sideH = through + (includeUp ? chip.height(items || [],mobile,chipWidth,"up") : 0) +
+        (includeDown ? chip.height(items || [],mobile,chipWidth,"down") : 0);
+      if (mode === "six") below = Math.max(below, Math.max(12,badgeTop+rows*(icon+layout.gap)+4)+sideH);
+      else {
+        above = Math.max(above,sideH/2);
+        below = Math.max(below,sideH/2);
+      }
     }
     return {above:above,below:below};
   }
@@ -1479,6 +1488,8 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     // 为线路端点的盒式直通标签留空间：∧ 标签位于
     // 起点站上方，∨ 标签位于终点站下方。
     var thrTopPad = 0, thrBotPad = 0;
+    var allLines = getLinesData();
+    var _extLines = _fusionExtensionLines(lineId) || [];
     if (stations.length > 1 && !isLoop) {
       // The Skytree map is drawn from the northern terminal DOWN toward
       // Asakusa, opposite its canonical timetable station-array order.
@@ -1492,6 +1503,14 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       // Reserve this in geometry before mounting; content fit is only a fallback.
       if (thrTopPad) thrTopPad += 40;
       if (thrBotPad) thrBotPad += 40;
+      // Once the physical line continues beyond a source terminal, its
+      // direction label is an interior annotation and needs normal pitch.
+      _extLines.forEach(function(ext) {
+        var extLine=allLines[ext.lid];
+        if (!extLine || !extLine.stations || extLine.stations.length<2) return;
+        if (ext.joinAtEnd) _mapBottomTerminal=null;
+        else _mapTopTerminal=null;
+      });
     }
     // 站间距标准：站名、换乘区及下一站之间预留共享空隙。
     // 最低 80 SVG 单位，不依靠隐藏或缩小列车目的地来容纳内容。
@@ -1534,7 +1553,6 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     var _yAt = function(i) { return topP + i * sp; };
     
     // 获取支线。
-    var allLines = getLinesData();
     var branchLines = [];
     var mapBranchIds = window.LinePresentationService ? window.LinePresentationService.getMapBranchIds(lineId, allLines) : [];
     for (var bid in allLines) {
@@ -1646,6 +1664,10 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     });
     // Vertical branches also carry transfer and through-service badges.
     branchLines.forEach(function(branch) { sp = Math.max(sp, _chipPitch(branch.stations || [])); });
+    _extLines.forEach(function(ext) {
+      var extLine=allLines[ext.lid];
+      if (extLine && extLine.stations) sp=Math.max(sp,_chipPitch(extLine.stations));
+    });
     // The junction-to-branch distance and horizontal branch stops use the
     // same route-wide pitch as the ordinary main line.
     Object.keys(branchLayouts).forEach(function(id) { branchLayouts[id].pitch = sp; });
@@ -2042,7 +2064,6 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       // 延伸线接主线端点（東京站）后沿同一垂直方向、同一列继续排布（一条连续线）；
       // 列车索引 = baseIdx + 延伸线站表索引
       var fusionMap = {};
-      var _extLines = _fusionExtensionLines(lineId);
       if (_extLines && _extLines.length > 0) {
         var extOffsetX = 0; // 同列延伸，保持同一线路的连续视觉。
         var yBase = stationCoords.length ? stationCoords[stationCoords.length - 1].y : topP;

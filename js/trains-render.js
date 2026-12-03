@@ -149,6 +149,76 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     return Number(labelX) < Number(stationX) ? "←" : "→";
   }
 
+  // Derive annotation obstacles from the same painted route and branch
+  // geometry as the moving trains, never from canonical station order.
+  // Cached per immutable route geometry; no live train data is involved.
+  var _annotationTrackCache = new WeakMap();
+  function _annotationTrackBoxes(geometry) {
+    if (_annotationTrackCache.has(geometry)) return _annotationTrackCache.get(geometry);
+    var boxes = [], lane = Number(geometry.trainLaneGap) || 0;
+    var lateral = Math.max(Number(geometry.stationInfoClearance) || 0, lane + 11, 20);
+    function segment(x1,y1,x2,y2) {
+      var v = [x1,y1,x2,y2].map(Number);
+      if (!v.every(Number.isFinite) || (v[0] === v[2] && v[1] === v[3])) return;
+      var vertical = v[0] === v[2], horizontal = v[1] === v[3];
+      if (!vertical && !horizontal) return;
+      var dx = vertical ? lateral : 40;
+      boxes.push({left:Math.min(v[0],v[2])-dx,right:Math.max(v[0],v[2])+dx,
+        top:Math.min(v[1],v[3])-40,bottom:Math.max(v[1],v[3])+40});
+    }
+    (geometry.routeElements || []).forEach(function(el) {
+      var a = el.attrs || {};
+      if (el.type === "line") segment(a.x1,a.y1,a.x2,a.y2);
+      if (el.type === "rect" && a.fill === "none") {
+        var x=Number(a.x), y=Number(a.y), w=Number(a.width), h=Number(a.height);
+        segment(x,y,x+w,y); segment(x+w,y,x+w,y+h);
+        segment(x+w,y+h,x,y+h); segment(x,y+h,x,y);
+      }
+      // Current fork and six-shaped tail use absolute orthogonal M/L/H/V.
+      if (el.type === "path" && /^[\s\d.,+\-MLHV]+$/.test(String(a.d || ""))) {
+        var px=0, py=0, have=false;
+        String(a.d).replace(/([MLHV])\s*([-+\d.]+)(?:[ ,]+([-+\d.]+))?/g,function(_,cmd,u,v) {
+          var nx=cmd==="V"?px:Number(u), ny=cmd==="H"?py:Number(cmd==="V"?u:v);
+          if (have && cmd!=="M") segment(px,py,nx,ny);
+          px=nx;py=ny;have=true;return _;
+        });
+      }
+    });
+    Object.keys(geometry.branchGeom || {}).forEach(function(id) {
+      var pts=geometry.branchGeom[id] || [];
+      for (var i=1;i<pts.length;i++) {
+        var a=pts[i-1], b=pts[i];
+        if (!a || !b) continue;
+        // The embedded spur's first stop shares the junction's y.
+        segment(a.x,a.y,b.x,a.y); segment(b.x,a.y,b.x,b.y);
+      }
+    });
+    _annotationTrackCache.set(geometry,boxes);
+    return boxes;
+  }
+
+  function _annotationIntersects(box, track) {
+    return box.left < track.right - 1e-7 && box.right > track.left + 1e-7 &&
+      box.top < track.bottom - 1e-7 && box.bottom > track.top + 1e-7;
+  }
+
+  // Keep the station-facing edge, pushing outward only when another painted
+  // rail occupies the proposed rectangle. No label is pushed INTO a rail.
+  function _annotationSafeEdge(tracks, edge, align, width, top, bottom) {
+    var end=align==="end";
+    for (var i=0;i<=tracks.length;i++) {
+      var box={left:end?edge-width:edge,right:end?edge:edge+width,top:top,bottom:bottom};
+      var next=edge;
+      tracks.forEach(function(track) {
+        if (_annotationIntersects(box,track))
+          next=end?Math.min(next,track.left):Math.max(next,track.right);
+      });
+      if (next===edge) break;
+      edge=next;
+    }
+    return edge;
+  }
+
   // 静态换乘/直通共享站名车道边界；仅调整标注，不改变站点或列车坐标。
   function _stationBadgeLane(o, tx, anchor, side) {
     var geometry = o.geometry || {};
@@ -332,7 +402,21 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     // 竖列站名和换乘徽章共享同一安全边界，窄环线至少避让
     // 既有列车侧向车道及 14 单位 PNG 的半宽。
     var badgeLane = _stationBadgeLane(o, tx, anchor, side);
-    if (!o.horizontalBranch && anchor !== "middle") tx = badgeLane.edge;
+    var trackBoxes = _annotationTrackBoxes(geometry);
+    if (!o.horizontalBranch && anchor !== "middle") {
+      if (trackBoxes.length && window.StationInfoLayout) {
+        var items = (o.transferMap || {})[o.stationId] || [];
+        var plan = window.StationInfoLayout.plan(items, o.stationId, _sName, isMobileView, svgW);
+        var nameWidth = Array.from(_sName).reduce(function(w,ch) {
+          return w + (/[^\u0000-\u007f]/.test(ch) ? 16 : 10);
+        },0);
+        var width = Math.max(nameWidth, plan.totalWidth || 0, 1);
+        var badgeTop = o.transferBelowNode ? Math.max(ty+14,o.y+14) : ty+14;
+        var bottom = Math.max(ty+9, badgeTop+plan.rows*window.StationInfoLayout.pitch);
+        badgeLane.edge = _annotationSafeEdge(trackBoxes,badgeLane.edge,badgeLane.align,width,ty-9,bottom);
+      }
+      tx = badgeLane.edge;
+    }
     if (_labelAlreadyRendered) return;
     var infoGroup = document.createElementNS(svgNS, "g");
     infoGroup.setAttribute("class", "station-info");
@@ -598,6 +682,13 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         // 横向边界钳制会把标签推回列车净空。使用同一静态画布
         // 适配，不改变标签尺寸、列车 PNG 或运行坐标。
         var safeBounds = {minX:-Infinity, maxX:Infinity};
+        var groupW = Math.max.apply(null, items.map(function(it) {
+          return window.ThroughChip.size(it,isMobileView,width).w;
+        }));
+        var groupH = window.ThroughChip.height(items,isMobileView,width);
+        if (items.length && trackBoxes.length && align !== "middle") {
+          x = _annotationSafeEdge(trackBoxes,x,align,groupW,y,y+groupH);
+        }
         window.ThroughChip.layoutGroup(items, isMobileView, width, x, y, align, safeBounds).forEach(function(p) {
           p.item._throughSide = align === "end" ? "left" : "right";
           _renderThroughChip(infoGroup, svgNS, p.x, p.y, p.item, ICON, isMobileView, width);
@@ -624,10 +715,23 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         }
         return;
       }
-      if (upward.length) {
-        var uHeight = window.ThroughChip.rowHeight(upward, isMobileView, chipWidth, terminalRowWidth);
-        drawRow(upward, o.x, o.y - 40 - uHeight, "middle", chipWidth);
+      // A source 'up/down' direction does not prove that this is a
+      // physical map endpoint. If the proposed row crosses ANY painted
+      // corridor (including fused extensions or another branch), put the
+      // whole direction group in the side stack, retaining its arrow.
+      function rowBlocked(items,y) {
+        if (!items.length || !trackBoxes.length) return false;
+        return window.ThroughChip.layoutRow(items,isMobileView,chipWidth,o.x,y,"middle",bounds,terminalRowWidth)
+          .some(function(p) {
+            var box={left:p.x,right:p.x+p.size.w,top:p.y,bottom:p.y+p.size.h};
+            return trackBoxes.some(function(track){return _annotationIntersects(box,track);});
+          });
       }
+      var uHeight = upward.length ? window.ThroughChip.rowHeight(upward, isMobileView, chipWidth, terminalRowWidth) : 0;
+      var uY = o.y - 40 - uHeight, dY = Math.max(belowY,o.y+40);
+      if (rowBlocked(upward,uY)) { middle = upward.concat(middle); upward = []; }
+      if (rowBlocked(down,dY)) { middle = middle.concat(down); down = []; }
+      if (upward.length) drawRow(upward, o.x, uY, "middle", chipWidth);
       if (middle.length) {
         var mH = window.ThroughChip.height(middle, isMobileView, chipWidth);
         var mX, mAlign, mY;
@@ -641,7 +745,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         drawGroup(middle, mX, mY, mAlign, chipWidth);
       }
       if (down.length) {
-        drawRow(down, o.x, Math.max(belowY, o.y + 40), "middle", chipWidth);
+        drawRow(down, o.x, dY, "middle", chipWidth);
       }
 
     }

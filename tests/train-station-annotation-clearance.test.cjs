@@ -155,3 +155,29 @@ test('中途直通锚点几何预留使用同一分行高度，端点不额外�
  assert.ok(terminal.below<foot.below);
  assert.equal(x.through.rowHeight([],true,89,326,'down'),0);
 });
+
+test('中途上下方向直通标签保留箭头语义并退出实际主轨车道',()=>{
+ const routeElements=[{type:'line',attrs:{x1:165,y1:0,x2:165,y2:500}}];
+ const items=[{...chip,lineId:'Up',dir:'up'}, {...chip,lineId:'Down',dir:'down'}, {...chip,lineId:'Mid'}];
+ const x=paint({geometry:{stationInfoClearance:74,trainLaneGap:32,layoutWidth:330,throughChipMaxWidth:89,throughTerminalRowWidth:326,routeElements},transferMap:{Station:items}});
+ assert.equal(x.chips.length,3);
+ assert.ok(x.chips.every(c=>c.x>=239-1e-8));
+ const foot=x.footprint(items,0,true,89,'straight',326,true,true);
+ assert.ok(x.chips.every(c=>c.y>=x.o.y-foot.above&&c.y+c.h<=x.o.y+foot.below));
+});
+test('共轨左侧换乘整组不侵入平行轨道，真实外端仍按原样分行',()=>{
+ const routeElements=[{type:'line',attrs:{x1:165,y1:160,x2:165,y2:500}},
+  {type:'line',attrs:{x1:158,y1:160,x2:158,y2:500}}];
+ const x=paint({geometry:{stationInfoClearance:74,trainLaneGap:32,layoutWidth:330,throughChipMaxWidth:89,throughTerminalRowWidth:326,routeElements},transferMap:{Station:[normal,{...chip,dir:'up'}]}});
+ assert.equal(Number(x.label.attrs.x),84);
+ assert.ok(x.images.every(i=>Number(i.attrs.x)+Number(i.attrs.width)<=84));
+ assert.equal(x.chips[0].y+x.chips[0].h,120);
+});
+test('支线、Y形接续与延伸真实轨道参与直通标签跨轨避让',()=>{
+ const geometry={stationInfoClearance:74,trainLaneGap:32,layoutWidth:500,throughChipMaxWidth:89,throughTerminalRowWidth:326,
+  routeElements:[{type:'line',attrs:{x1:165,y1:0,x2:165,y2:500}},{type:'path',attrs:{d:'M 165 160 H 300 V 500'}}],
+  branchGeom:{B:[{x:165,y:160},{x:390,y:160},{x:390,y:500}]}};
+ const x=paint({svgW:500,geometry,transferMap:{Station:[{...chip,dir:'down'}]}});
+ assert.equal(x.chips.length,1);
+ assert.ok(x.chips[0].x>=464);
+});
