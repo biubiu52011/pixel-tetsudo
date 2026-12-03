@@ -29,25 +29,25 @@ test('operator source contains literal numbered train + MSE model concordance',(
  assert.match(sql,/formation_id IS NULL AND car_id IS NULL/);
  assert.match(sql,/requires_exact_roster=FALSE AND actual_vehicle_confirmed=FALSE/);
 });
-test('one source-scoped Odawara PNG has 5 bands for exactly 7 published services',()=>{
+test('MSE original seven services and audited December supplement remain exact reference bands',()=>{
  const rows=csv.trimEnd().split('\n').slice(1);
  assert.equal(new Set(rows.map(s=>s.split(',')[2])).size,601);
- const matches=rows.filter(s=>s.startsWith('私铁,小田急電鉄,'+png+','));
- assert.equal(matches.length,5);
- const f=matches.map(s=>s.split(','));
- // The canonical inventory groups by line and suffix before numeric order.
- // Compare the precise source tuple set, not incidental display ordering.
- const byStart=(a,b)=>Number(a[0])-Number(b[0])||a[2].localeCompare(b[2]);
- assert.deepEqual(f.map(r=>[r[4],r[5],r[6]]).sort(byStart),expected.slice().sort(byStart));
- assert.ok(f.every(r=>r.length===9 && r[3]==='Odawara' && r[7]==='full'));
- assert.ok(f.every(r=>r[8].includes('review') && r[8].includes('官方')));
- const actual=new Set(f.flatMap(r=>Array.from(
-   {length:Number(r[5])-Number(r[4])+1},
-   (_,i)=>String(Number(r[4])+i).padStart(4,'0')+r[6])));
- assert.deepEqual([...actual].sort(),
-  ['0009','0012','0403M','0404M','0420','0421','0732'].sort());
- for(const unsupported of ['0008','0010','0402M','0405M','0419','0422','0731','0733'])
-   assert.ok(!actual.has(unsupported),'unexpected invented adjacent service '+unsupported);
+ const f=rows.filter(s=>s.startsWith('私铁,小田急電鉄,'+png+',')).map(s=>s.split(','));
+ assert.equal(f.length,12);
+ const original=f.filter(r=>!r[8].includes('2612登记'));
+ const supplement=f.filter(r=>r[8].includes('2612登记'));
+ const key=r=>r.join('|');
+ assert.deepEqual(original.map(r=>key(r.slice(4,7))).sort(),expected.map(key).sort());
+ assert.ok(original.every(r=>r[3]==='Odawara'));
+ const expectedSupplement=[["Odawara","0401","0402","M"],["Odawara","0405","0406","M"],["Odawara","0641","0641",""],["Odawara","0643","0643",""],["Odawara","0960","0960",""],["Odawara","0990","0990",""],["OdakyuEnoshima","0960","0960",""]];
+ assert.deepEqual(supplement.map(r=>key(r.slice(3,7))).sort(),expectedSupplement.map(key).sort());
+ assert.ok(f.every(r=>r.length===9&&r[7]==='full'&&r[8].includes('review')&&r[8].includes('官方')));
+ assert.ok(supplement.every(r=>r[8].includes('不授权运行显示')));
+ const expanded=f.flatMap(r=>Array.from({length:Number(r[5])-Number(r[4])+1},(_,i)=>r[3]+'/'+String(Number(r[4])+i).padStart(4,'0')+r[6]));
+ assert.equal(expanded.length,16);
+ assert.equal(new Set(expanded).size,16);
+ assert.equal(new Set(expanded.map(x=>x.split('/')[1])).size,15);
+ assert.ok(!expanded.includes('Odawara/0685'));
  assert.ok(!triage.includes('"'+png+'"'),'verified number PNG remains in unmapped list');
 });
 test('derived triage contains exactly all remaining unnumbered gallery PNGs',()=>{
