@@ -71,6 +71,11 @@ function bootstrap(clock,rows){
     setTimeout(){},clearTimeout(){}});
   vm.runInContext(resolverSource,ctxt);
   vm.runInContext(estimatorSource,ctxt);
+  // Load the actual production expiry helpers, not a stub that admits stale positions.
+  const expiryStart=fusionSource.indexOf('  function _realtimeExpiryDeadline(');
+  const expiryEnd=fusionSource.indexOf('  // Realtime records without fromStation',expiryStart);
+  assert.ok(expiryStart>=0&&expiryEnd>expiryStart,'production realtime expiry helpers missing');
+  vm.runInContext(fusionSource.slice(expiryStart,expiryEnd),ctxt);
   vm.runInContext(fusionSource.slice(a,b),ctxt);
   w.TrainPositionEstimator.registerManualTimetable('ChuoMain',rows);
   const scheduled=w.TrainPositionEstimator.estimateAllPositions(
