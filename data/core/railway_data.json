@@ -55573,7 +55573,7 @@
       "operator": "HitachinakaSeaside",
       "region": "Kanto Area",
       "type": "straight",
-      "image": "",
+      "image": "../images/鉄道/ひたちなか海浜鉄道/湊線.png",
       "durationTotalMin": null,
       "branchOf": null,
       "stations": [
@@ -55606,7 +55606,7 @@
         "nameEn": "Minato Line",
         "nameKo": "미나토선",
         "color": "#ef9a21",
-        "icon": "",
+        "icon": "../images/鉄道/ひたちなか海浜鉄道/湊線.png",
         "order": 1,
         "lineIds": [
           "HitachinakaMinato"
