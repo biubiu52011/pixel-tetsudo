@@ -1,0 +1,1748 @@
+{
+  "auditDate": "2026-12-03",
+  "scope": "read-only inventory; not runtime authority or a new mapping source",
+  "sourceBlobs": {
+    "data/core/railway_data.compact.json": "a4ed2f4d2ec2bbe2e7197e736a844f2350a5e14f",
+    "data/audits/png-to-train-number-index-2611.json": "c1a2fdb99c8d2c41427389e427f0b621e2e5d9f5",
+    "data/audits/png-first-number-band-inventory-20261117.csv": "806254f53c795663f65c6e0dd0b33f54019e426b"
+  },
+  "sourceTables": [
+    "public.railway_lines",
+    "public.published_train_png_number_ranges"
+  ],
+  "totals": {
+    "pngs": 601,
+    "frontLines": 286,
+    "sqlLines": 263,
+    "frontOnly": 23,
+    "sqlOnly": 0,
+    "unscopedPngs": 215,
+    "inventoryRows": 7270,
+    "noNumberReferencePngs": 428,
+    "orphanReferenceRows": 20,
+    "orphanReferencePngs": 8
+  },
+  "frontOnly": [
+    {
+      "key": "Yahiko",
+      "operator": "JR-East",
+      "nameJa": "弥彦線"
+    },
+    {
+      "key": "Hakodate2",
+      "operator": "HakodateCity",
+      "nameJa": "函館市電 2系統"
+    },
+    {
+      "key": "Hakodate5",
+      "operator": "HakodateCity",
+      "nameJa": "函館市電 5系統"
+    },
+    {
+      "key": "Hisatsu",
+      "operator": "JR-Kyushu",
+      "nameJa": "肥薩線"
+    },
+    {
+      "key": "HakodateMain",
+      "operator": "JR-Hokkaido",
+      "nameJa": "函館本線"
+    },
+    {
+      "key": "NemuroMain",
+      "operator": "JR-Hokkaido",
+      "nameJa": "根室本線"
+    },
+    {
+      "key": "Chitose",
+      "operator": "JR-Hokkaido",
+      "nameJa": "千歳線"
+    },
+    {
+      "key": "MuroranMain",
+      "operator": "JR-Hokkaido",
+      "nameJa": "室蘭本線"
+    },
+    {
+      "key": "Sekisho",
+      "operator": "JR-Hokkaido",
+      "nameJa": "石勝線"
+    },
+    {
+      "key": "Furano",
+      "operator": "JR-Hokkaido",
+      "nameJa": "富良野線"
+    },
+    {
+      "key": "SoyaMain",
+      "operator": "JR-Hokkaido",
+      "nameJa": "宗谷本線"
+    },
+    {
+      "key": "SenmoMain",
+      "operator": "JR-Hokkaido",
+      "nameJa": "釧網本線"
+    },
+    {
+      "key": "SekihokuMain",
+      "operator": "JR-Hokkaido",
+      "nameJa": "石北本線"
+    },
+    {
+      "key": "Sassho",
+      "operator": "JR-Hokkaido",
+      "nameJa": "札沼線"
+    },
+    {
+      "key": "HidakaMain",
+      "operator": "JR-Hokkaido",
+      "nameJa": "日高本線"
+    },
+    {
+      "key": "Yosan",
+      "operator": "JR-Shikoku",
+      "nameJa": "予讃線"
+    },
+    {
+      "key": "Dosan",
+      "operator": "JR-Shikoku",
+      "nameJa": "土讃線"
+    },
+    {
+      "key": "Kotoku",
+      "operator": "JR-Shikoku",
+      "nameJa": "高徳線"
+    },
+    {
+      "key": "Tokushima",
+      "operator": "JR-Shikoku",
+      "nameJa": "徳島線"
+    },
+    {
+      "key": "Naruto",
+      "operator": "JR-Shikoku",
+      "nameJa": "鳴門線"
+    },
+    {
+      "key": "Mugi",
+      "operator": "JR-Shikoku",
+      "nameJa": "牟岐線"
+    },
+    {
+      "key": "Yodo",
+      "operator": "JR-Shikoku",
+      "nameJa": "予土線"
+    },
+    {
+      "key": "Uchiko",
+      "operator": "JR-Shikoku",
+      "nameJa": "内子線"
+    }
+  ],
+  "missingOperatorGroups": [
+    {
+      "operator": "上信電鉄",
+      "passengerLines": [
+        "上信線"
+      ],
+      "existingReferenceKey": null,
+      "source": "https://www.joshin-dentetsu.co.jp/railway/",
+      "pngCount": 24,
+      "noNumberReferenceCount": 24,
+      "pngs": [
+        "images/列车/上信電鉄/上信電鉄_1000形_クハ1301.png",
+        "images/列车/上信電鉄/上信電鉄_1000形_クハ1302.png",
+        "images/列车/上信電鉄/上信電鉄_1000形_クハ1303.png",
+        "images/列车/上信電鉄/上信電鉄_1000形_クモハ1001.png",
+        "images/列车/上信電鉄/上信電鉄_150形_クモハ155.png",
+        "images/列车/上信電鉄/上信電鉄_200形_クモハ201_旧塗装.png",
+        "images/列车/上信電鉄/上信電鉄_200形_クモハ201.png",
+        "images/列车/上信電鉄/上信電鉄_200形_クモハ202.png",
+        "images/列车/上信電鉄/上信電鉄_200形_クモハ204_茶色塗装.png",
+        "images/列车/上信電鉄/上信電鉄_200形_クモハ207.png",
+        "images/列车/上信電鉄/上信電鉄_250形_クモハ251.png",
+        "images/列车/上信電鉄/上信電鉄_250形_クモハ252.png",
+        "images/列车/上信電鉄/上信電鉄_7000形.png",
+        "images/列车/上信電鉄/上信電鉄_700形_クハ751.png",
+        "images/列车/上信電鉄/上信電鉄_700形_クハ752.png",
+        "images/列车/上信電鉄/上信電鉄_700形_クハ753.png",
+        "images/列车/上信電鉄/上信電鉄_700形_クハ754_JR107系リバイバルカラー.png",
+        "images/列车/上信電鉄/上信電鉄_700形_クハ755.png",
+        "images/列车/上信電鉄/上信電鉄_700形_クモハ701.png",
+        "images/列车/上信電鉄/上信電鉄_700形_クモハ702.png",
+        "images/列车/上信電鉄/上信電鉄_700形_クモハ703.png",
+        "images/列车/上信電鉄/上信電鉄_700形_クモハ704.png",
+        "images/列车/上信電鉄/上信電鉄_700形_クモハ705.png",
+        "images/列车/上信電鉄/上信電鉄_デキ1形_デキ1号.png"
+      ],
+      "decision": "LINE_METADATA_REQUIRED_BEFORE_RUNTIME_ADMISSION"
+    },
+    {
+      "operator": "銚子電鉄",
+      "passengerLines": [
+        "銚子電気鉄道線"
+      ],
+      "existingReferenceKey": null,
+      "source": "https://wwwtb.mlit.go.jp/kanto/tetudou/tiiki_tetudou/index.html",
+      "pngCount": 11,
+      "noNumberReferenceCount": 11,
+      "pngs": [
+        "images/列车/銚子電鉄/銚子電鉄_2000形_2002編成_緑色.png",
+        "images/列车/銚子電鉄/銚子電鉄_2000形_2002編成_銚電旧色復刻カラー_クハ2502側.png",
+        "images/列车/銚子電鉄/銚子電鉄_2000形_2002編成_銚電旧色復刻カラー.png",
+        "images/列车/銚子電鉄/銚子電鉄_2000形_2002編成_青色.png",
+        "images/列车/銚子電鉄/銚子電鉄_22000形_22005編成_次郎右衛門.png",
+        "images/列车/銚子電鉄/銚子電鉄_22000形_22007編成_銚電グリーン.png",
+        "images/列车/銚子電鉄/銚子電鉄_3000形_3001編成_澪つくしカラー_クハ3501側.png",
+        "images/列车/銚子電鉄/銚子電鉄_3000形_3001編成_澪つくしカラー_デハ3001側.png",
+        "images/列车/銚子電鉄/銚子電鉄_3000形_3001編成_澪つくしカラー.png",
+        "images/列车/銚子電鉄/銚子電鉄_デキ3_赤色.png",
+        "images/列车/銚子電鉄/銚子電鉄_デキ3_黒色.png"
+      ],
+      "decision": "LINE_METADATA_REQUIRED_BEFORE_RUNTIME_ADMISSION"
+    },
+    {
+      "operator": "わたらせ渓谷鉄道",
+      "passengerLines": [
+        "わたらせ渓谷線"
+      ],
+      "existingReferenceKey": "WataraseKeikoku",
+      "source": "https://watetsu.com/train/local.php",
+      "pngCount": 7,
+      "noNumberReferenceCount": 5,
+      "pngs": [
+        "images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_DE10形_1537号機_あかがね色.png",
+        "images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_DE10形_1678号機_一般色.png",
+        "images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_WKT-500形.png",
+        "images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_WKT-510形.png",
+        "images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_WKT-520形.png",
+        "images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_WKT-550形_わっしー.png",
+        "images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_わ99形.png"
+      ],
+      "decision": "LINE_METADATA_REQUIRED_BEFORE_RUNTIME_ADMISSION"
+    },
+    {
+      "operator": "ひたちなか海浜鉄道",
+      "passengerLines": [
+        "湊線"
+      ],
+      "existingReferenceKey": "HitachinakaMinato",
+      "source": "https://hitachinaka-rail.co.jp/timetable/",
+      "pngCount": 6,
+      "noNumberReferenceCount": 4,
+      "pngs": [
+        "images/列车/ひたちなか海浜鉄道/ひたちなか海浜鉄道_キハ100形_キハ100-40_ほしいも列車.png",
+        "images/列车/ひたちなか海浜鉄道/ひたちなか海浜鉄道_キハ100形.png",
+        "images/列车/ひたちなか海浜鉄道/ひたちなか海浜鉄道_キハ11形.png",
+        "images/列车/ひたちなか海浜鉄道/ひたちなか海浜鉄道_キハ37100形_03.png",
+        "images/列车/ひたちなか海浜鉄道/ひたちなか海浜鉄道_キハ3710形_01.png",
+        "images/列车/ひたちなか海浜鉄道/ひたちなか海浜鉄道_キハ3710形_02.png"
+      ],
+      "decision": "LINE_METADATA_REQUIRED_BEFORE_RUNTIME_ADMISSION"
+    },
+    {
+      "operator": "伊豆箱根鉄道",
+      "passengerLines": [
+        "駿豆線",
+        "大雄山線"
+      ],
+      "existingReferenceKey": null,
+      "source": "https://www.izuhakone.co.jp/sunzudaiyu/sunzudaiyu-other-guide/p001278.html",
+      "pngCount": 4,
+      "noNumberReferenceCount": 4,
+      "pngs": [
+        "images/列车/伊豆箱根鉄道/伊豆箱根鉄道_1300系.png",
+        "images/列车/伊豆箱根鉄道/伊豆箱根鉄道_3000系.png",
+        "images/列车/伊豆箱根鉄道/伊豆箱根鉄道_5000系.png",
+        "images/列车/伊豆箱根鉄道/伊豆箱根鉄道_7000系.png"
+      ],
+      "decision": "LINE_METADATA_REQUIRED_BEFORE_RUNTIME_ADMISSION"
+    },
+    {
+      "operator": "流鉄株式会社",
+      "passengerLines": [
+        "流山線"
+      ],
+      "existingReferenceKey": null,
+      "source": "https://ryutetsu.jp/",
+      "pngCount": 4,
+      "noNumberReferenceCount": 4,
+      "pngs": [
+        "images/列车/流鉄株式会社/流鉄株式会社_5000形_5001編成_さくら.png",
+        "images/列车/流鉄株式会社/流鉄株式会社_5000形_5002編成_流星.png",
+        "images/列车/流鉄株式会社/流鉄株式会社_5000形_5004編成_若葉.png",
+        "images/列车/流鉄株式会社/流鉄株式会社_5000形_5005編成_なの花.png"
+      ],
+      "decision": "LINE_METADATA_REQUIRED_BEFORE_RUNTIME_ADMISSION"
+    },
+    {
+      "operator": "小田急箱根",
+      "passengerLines": [
+        "鉄道線"
+      ],
+      "existingReferenceKey": null,
+      "source": "https://www.hakonenavi.jp/hakone-tozan/cablecar/",
+      "pngCount": 3,
+      "noNumberReferenceCount": 3,
+      "pngs": [
+        "images/列车/小田急箱根/小田急箱根_1000形.png",
+        "images/列车/小田急箱根/小田急箱根_2000形.png",
+        "images/列车/小田急箱根/小田急箱根_3000・3100形.png"
+      ],
+      "decision": "LINE_METADATA_REQUIRED_BEFORE_RUNTIME_ADMISSION"
+    },
+    {
+      "operator": "山万",
+      "passengerLines": [
+        "ユーカリが丘線"
+      ],
+      "existingReferenceKey": null,
+      "source": "https://connect.yamaman.co.jp/yukariline/",
+      "pngCount": 3,
+      "noNumberReferenceCount": 3,
+      "pngs": [
+        "images/列车/山万/山万_1000形_第1編成_こあら1号.png",
+        "images/列车/山万/山万_1000形_第2編成_こあら2号.png",
+        "images/列车/山万/山万_1000形_第3編成_こあら3号.png"
+      ],
+      "decision": "LINE_METADATA_REQUIRED_BEFORE_RUNTIME_ADMISSION"
+    },
+    {
+      "operator": "真岡鐵道",
+      "passengerLines": [
+        "真岡線"
+      ],
+      "existingReferenceKey": "Moka",
+      "source": "https://wwwtb.mlit.go.jp/kanto/tetudou/tiiki_tetudou/index.html",
+      "pngCount": 3,
+      "noNumberReferenceCount": 2,
+      "pngs": [
+        "images/列车/真岡鐵道/真岡鐵道_C12形_C1266_SLもおか.png",
+        "images/列车/真岡鐵道/真岡鐵道_モオカ14形_標準色_車両差分1.png",
+        "images/列车/真岡鐵道/真岡鐵道_モオカ14形_標準色_車両差分2.png"
+      ],
+      "decision": "LINE_METADATA_REQUIRED_BEFORE_RUNTIME_ADMISSION"
+    },
+    {
+      "operator": "鹿島臨海鉄道",
+      "passengerLines": [
+        "大洗鹿島線"
+      ],
+      "existingReferenceKey": "OaraiKashima",
+      "source": "https://www.ibarakiguide.jp/special/train/page001942.html",
+      "pngCount": 3,
+      "noNumberReferenceCount": 2,
+      "pngs": [
+        "images/列车/鹿島臨海鉄道/鹿島臨海鉄道_6000形_新塗装.png",
+        "images/列车/鹿島臨海鉄道/鹿島臨海鉄道_6000形_標準色.png",
+        "images/列车/鹿島臨海鉄道/鹿島臨海鉄道_8000形.png"
+      ],
+      "decision": "LINE_METADATA_REQUIRED_BEFORE_RUNTIME_ADMISSION"
+    },
+    {
+      "operator": "いすみ鉄道",
+      "passengerLines": [
+        "いすみ線"
+      ],
+      "existingReferenceKey": "Isumi",
+      "source": "https://isumirail.co.jp/unkoualert",
+      "pngCount": 2,
+      "noNumberReferenceCount": 1,
+      "pngs": [
+        "images/列车/いすみ鉄道/いすみ鉄道_いすみ300型.png",
+        "images/列车/いすみ鉄道/いすみ鉄道_いすみ350型.png"
+      ],
+      "decision": "CURRENT_SUSPENSION_NO_RUNNING_ADMISSION"
+    }
+  ],
+  "additionalMissingServiceLines": [
+    {
+      "operator": "北総鉄道",
+      "line": "北総線",
+      "pngCount": 3,
+      "relatedInfrastructureOwner": "千葉ニュータウン鉄道",
+      "relatedPngCount": 3,
+      "source": "https://www.hokuso-railway.co.jp/faq/",
+      "ownershipSource": "https://www.hokuso-railway.co.jp/hokuso/outline.html",
+      "decision": "Do not substitute NaritaSkyAccess; do not create duplicate passenger line for third-category infrastructure owner."
+    },
+    {
+      "operator": "伊豆急行",
+      "line": "伊豆急行線",
+      "pngCount": 3,
+      "existingScope": "Ito",
+      "source": "https://www.izukyu.co.jp/train/route.php",
+      "decision": "Ito is JR East Atami–Ito; do not relabel existing references as Izu Kyuko."
+    }
+  ],
+  "allUnscopedButOperatorPresent": [
+    {
+      "operator": "秩父鉄道",
+      "existingLine": "ChichibuMain",
+      "pngCount": 23,
+      "source": "https://www.chichibu-railway.co.jp/chichibu-railway-train.html",
+      "decision": "Model-level evidence first; separate locomotives, freight, formations and livery variants."
+    },
+    {
+      "operator": "宇都宮ライトレール",
+      "existingLine": "UtsunomiyaLRT",
+      "pngCount": 1,
+      "source": "https://www.jrc.gr.jp/award/bl/bl2024",
+      "decision": "HU300 model scope candidate; not proof of trip number or specific formation."
+    }
+  ],
+  "orphanReferenceRows": [
+    {
+      "line_key": "HakodateMain",
+      "edition": "2611",
+      "segment_key": "png_band/HakodateMain/1321-1368M",
+      "png_reference": "../images/列车/JR北海道/JR北海道_733系_1000代_はこだてライナー.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "HakodateMain",
+      "edition": "2611",
+      "segment_key": "png_band/HakodateMain/3323-3362M",
+      "png_reference": "../images/列车/JR北海道/JR北海道_733系_1000代_はこだてライナー.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "HitachinakaMinato",
+      "edition": "2611",
+      "segment_key": "png_band/HitachinakaMinato/0136-0136D",
+      "png_reference": "../images/列车/ひたちなか海浜鉄道/ひたちなか海浜鉄道_キハ11形.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "HitachinakaMinato",
+      "edition": "2611",
+      "segment_key": "png_band/HitachinakaMinato/0238-0238D",
+      "png_reference": "../images/列车/ひたちなか海浜鉄道/ひたちなか海浜鉄道_キハ100形.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "Isumi",
+      "edition": "2611",
+      "segment_key": "png_band/Isumi/0005-0005D",
+      "png_reference": "../images/列车/いすみ鉄道/いすみ鉄道_いすみ350型.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "Moka",
+      "edition": "2611",
+      "segment_key": "png_band/Moka/6001-6002",
+      "png_reference": "../images/列车/真岡鐵道/真岡鐵道_C12形_C1266_SLもおか.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "OaraiKashima",
+      "edition": "2611",
+      "segment_key": "png_band/OaraiKashima/0116-0116D",
+      "png_reference": "../images/列车/鹿島臨海鉄道/鹿島臨海鉄道_8000形.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "OaraiKashima",
+      "edition": "2611",
+      "segment_key": "png_band/OaraiKashima/0179-0179D",
+      "png_reference": "../images/列车/鹿島臨海鉄道/鹿島臨海鉄道_8000形.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "OaraiKashima",
+      "edition": "2611",
+      "segment_key": "png_band/OaraiKashima/1131-1131D",
+      "png_reference": "../images/列车/鹿島臨海鉄道/鹿島臨海鉄道_8000形.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "OaraiKashima",
+      "edition": "2611",
+      "segment_key": "png_band/OaraiKashima/1156-1157D",
+      "png_reference": "../images/列车/鹿島臨海鉄道/鹿島臨海鉄道_8000形.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "OaraiKashima",
+      "edition": "2611",
+      "segment_key": "png_band/OaraiKashima/1172-1173D",
+      "png_reference": "../images/列车/鹿島臨海鉄道/鹿島臨海鉄道_8000形.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "OaraiKashima",
+      "edition": "2611",
+      "segment_key": "png_band/OaraiKashima/1178-1178D",
+      "png_reference": "../images/列车/鹿島臨海鉄道/鹿島臨海鉄道_8000形.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "OaraiKashima",
+      "edition": "2611",
+      "segment_key": "png_band/OaraiKashima/2117-2117D",
+      "png_reference": "../images/列车/鹿島臨海鉄道/鹿島臨海鉄道_8000形.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "OaraiKashima",
+      "edition": "2611",
+      "segment_key": "png_band/OaraiKashima/2130-2130D",
+      "png_reference": "../images/列车/鹿島臨海鉄道/鹿島臨海鉄道_8000形.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "WataraseKeikoku",
+      "edition": "2611",
+      "segment_key": "png_band/WataraseKeikoku/8715-8715D",
+      "png_reference": "../images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_WKT-550形_わっしー.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "WataraseKeikoku",
+      "edition": "2611",
+      "segment_key": "png_band/WataraseKeikoku/8717-8717レ",
+      "png_reference": "../images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_わ99形.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "WataraseKeikoku",
+      "edition": "2611",
+      "segment_key": "png_band/WataraseKeikoku/8718-8718D",
+      "png_reference": "../images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_WKT-550形_わっしー.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "WataraseKeikoku",
+      "edition": "2611",
+      "segment_key": "png_band/WataraseKeikoku/8721-8721D",
+      "png_reference": "../images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_WKT-550形_わっしー.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "WataraseKeikoku",
+      "edition": "2611",
+      "segment_key": "png_band/WataraseKeikoku/8722-8722レ",
+      "png_reference": "../images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_わ99形.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    },
+    {
+      "line_key": "WataraseKeikoku",
+      "edition": "2611",
+      "segment_key": "png_band/WataraseKeikoku/8724-8724D",
+      "png_reference": "../images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_WKT-550形_わっしー.png",
+      "requires_exact_roster": false,
+      "actual_vehicle_confirmed": false,
+      "vehicle_model": null,
+      "source_url": null
+    }
+  ],
+  "nonCanonicalScopeKeys": [
+    {
+      "key": "Aterazawa",
+      "confirmedDbAliasTargets": [],
+      "pngs": [
+        "images/列车/JR東日本/JR東日本_キハ110系（陸羽東・左沢）.png"
+      ],
+      "decision": "MISSING_DISTINCT_LINE"
+    },
+    {
+      "key": "Chuo",
+      "confirmedDbAliasTargets": [],
+      "pngs": [
+        "images/列车/JR東日本/JR東日本_E233系_0番台.png",
+        "images/列车/JR東日本/JR東日本_E353系.png"
+      ],
+      "decision": "AMBIGUOUS_CORRIDOR_REVIEW"
+    },
+    {
+      "key": "JobanRapid",
+      "confirmedDbAliasTargets": [
+        "Joban"
+      ],
+      "pngs": [
+        "images/列车/JR東日本/JR東日本_E231系_0番台_常磐快速線.png",
+        "images/列车/JR東日本/JR東日本_E657系.png"
+      ],
+      "decision": "PRESERVE_PROVIDER_ALIAS_REVIEW_CANONICALIZATION"
+    },
+    {
+      "key": "KeihinTohokuNegishi",
+      "confirmedDbAliasTargets": [
+        "KeihinTohoku"
+      ],
+      "pngs": [
+        "images/列车/JR東日本/JR東日本_E233系_1000番台.png"
+      ],
+      "decision": "PRESERVE_PROVIDER_ALIAS_REVIEW_CANONICALIZATION"
+    },
+    {
+      "key": "Meguro",
+      "confirmedDbAliasTargets": [],
+      "pngs": [
+        "images/列车/相模鉄道/相模鉄道_21000系.png"
+      ],
+      "decision": "CANDIDATE_TOKYU_MEGURO_REVIEW"
+    },
+    {
+      "key": "Toyoko",
+      "confirmedDbAliasTargets": [
+        "TokyuToyoko"
+      ],
+      "pngs": [
+        "images/列车/相模鉄道/相模鉄道_20000系_YOKOHAMA_NAVYBLUE.png"
+      ],
+      "decision": "PRESERVE_PROVIDER_ALIAS_REVIEW_CANONICALIZATION"
+    },
+    {
+      "key": "Utsunomiya",
+      "confirmedDbAliasTargets": [
+        "UtsunomiyaJR"
+      ],
+      "pngs": [
+        "images/列车/JR東日本/JR東日本_E131系_600番台.png"
+      ],
+      "decision": "PRESERVE_PROVIDER_ALIAS_REVIEW_CANONICALIZATION"
+    }
+  ],
+  "unscopedPngs": [
+    {
+      "path": "images/列车/JR北海道/JR北海道_733系_1000代_はこだてライナー.png",
+      "operator": "JR北海道",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/JR東日本/e211na1n.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_12系客車_SLばんえつ物語_オコジョ展望車.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_12系客車_SLばんえつ物語_展望車.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_205系_1100番台_鶴見線.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_701系_100番台.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_701系_盛岡地区.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E001形_TRAIN_SUITE四季島.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E233系_0番台_青梅線.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E233系_3000番台.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E501系_E501_SAKIGAKE.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E501系_さきがけ.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E531系_赤電.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E653系_1000番台_U101編成_583系カラー.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E653系_1000番台_ハマナス色.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E653系_1000番台_瑠璃色.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E653系_1000番台.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E653系（水戸地区）.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E655系_なごみ_和.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E657系_651系電車オマージュカラー.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E657系_ルナ・アズール.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E657系_橙.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E657系_紅.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E657系_緑.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E657系_青.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E657系_黄.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E721系_0番台.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_E926形_East-i.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_FV-E991系_HYBARI.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_GV-E400系_米坂線.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_HB-E300系_SATONO_2号車.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_HB-E300系_リゾートしらかみ「橅」_HB-E301-5.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_HB-E300系_リゾートしらかみ「橅」_HB-E302-5.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_キハ110系_TOHOKU_EMOTION.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_キハ110系（小海線）.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_キハ110系（甲信越）.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_キハ110系（盛岡・幌付）.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_キハ110系（盛岡）.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東日本/JR東日本_キハE200系（小海線）.png",
+      "operator": "JR東日本",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/JR東海/JR東海_313系_前面差分_仕様未確認.png",
+      "operator": "JR東海",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東海/JR東海_385系_量産先行車.png",
+      "operator": "JR東海",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東海/JR東海_HC35形_外観イメージ.png",
+      "operator": "JR東海",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東海/JR東海_キハ11形_仕様未確認.png",
+      "operator": "JR東海",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東海/JR東海_キハ25形_仕様未確認.png",
+      "operator": "JR東海",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR東海/JR東海_キハ75形_仕様未確認.png",
+      "operator": "JR東海",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/JR西日本/JR西日本_キハ35系.png",
+      "operator": "JR西日本",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/いすみ鉄道/いすみ鉄道_いすみ300型.png",
+      "operator": "いすみ鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/いすみ鉄道/いすみ鉄道_いすみ350型.png",
+      "operator": "いすみ鉄道",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/ひたちなか海浜鉄道/ひたちなか海浜鉄道_キハ100形_キハ100-40_ほしいも列車.png",
+      "operator": "ひたちなか海浜鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/ひたちなか海浜鉄道/ひたちなか海浜鉄道_キハ100形.png",
+      "operator": "ひたちなか海浜鉄道",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/ひたちなか海浜鉄道/ひたちなか海浜鉄道_キハ11形.png",
+      "operator": "ひたちなか海浜鉄道",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/ひたちなか海浜鉄道/ひたちなか海浜鉄道_キハ37100形_03.png",
+      "operator": "ひたちなか海浜鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/ひたちなか海浜鉄道/ひたちなか海浜鉄道_キハ3710形_01.png",
+      "operator": "ひたちなか海浜鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/ひたちなか海浜鉄道/ひたちなか海浜鉄道_キハ3710形_02.png",
+      "operator": "ひたちなか海浜鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_DE10形_1537号機_あかがね色.png",
+      "operator": "わたらせ渓谷鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_DE10形_1678号機_一般色.png",
+      "operator": "わたらせ渓谷鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_WKT-500形.png",
+      "operator": "わたらせ渓谷鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_WKT-510形.png",
+      "operator": "わたらせ渓谷鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_WKT-520形.png",
+      "operator": "わたらせ渓谷鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_WKT-550形_わっしー.png",
+      "operator": "わたらせ渓谷鉄道",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_わ99形.png",
+      "operator": "わたらせ渓谷鉄道",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_1000形_クハ1301.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_1000形_クハ1302.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_1000形_クハ1303.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_1000形_クモハ1001.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_150形_クモハ155.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_200形_クモハ201_旧塗装.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_200形_クモハ201.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_200形_クモハ202.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_200形_クモハ204_茶色塗装.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_200形_クモハ207.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_250形_クモハ251.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_250形_クモハ252.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_7000形.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_700形_クハ751.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_700形_クハ752.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_700形_クハ753.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_700形_クハ754_JR107系リバイバルカラー.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_700形_クハ755.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_700形_クモハ701.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_700形_クモハ702.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_700形_クモハ703.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_700形_クモハ704.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_700形_クモハ705.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/上信電鉄/上信電鉄_デキ1形_デキ1号.png",
+      "operator": "上信電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/京浜急行電鉄/京浜急行電鉄_1000形_1300番台.png",
+      "operator": "京浜急行電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/京浜急行電鉄/京浜急行電鉄_1000形_1500番台.png",
+      "operator": "京浜急行電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/京浜急行電鉄/京浜急行電鉄_1000形_1800番台.png",
+      "operator": "京浜急行電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/京王電鉄/京王電鉄_2000系.png",
+      "operator": "京王電鉄",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/伊豆箱根鉄道/伊豆箱根鉄道_1300系.png",
+      "operator": "伊豆箱根鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/伊豆箱根鉄道/伊豆箱根鉄道_3000系.png",
+      "operator": "伊豆箱根鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/伊豆箱根鉄道/伊豆箱根鉄道_5000系.png",
+      "operator": "伊豆箱根鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/伊豆箱根鉄道/伊豆箱根鉄道_7000系.png",
+      "operator": "伊豆箱根鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/函館市電/toq9002or.png",
+      "operator": "函館市電",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/函館市電/函館市電_710形_広告車.png",
+      "operator": "函館市電",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/函館市電/函館市電_8000形_広告車.png",
+      "operator": "函館市電",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/函館市電/函館市電_8100形_広告車.png",
+      "operator": "函館市電",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/函館市電/函館市電_9600形_広告車.png",
+      "operator": "函館市電",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/埼玉新都市交通/埼玉新都市交通_2020系_22編成_ブライトアンバー.png",
+      "operator": "埼玉新都市交通",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/埼玉新都市交通/埼玉新都市交通_2020系_23編成_ピュアルビー.png",
+      "operator": "埼玉新都市交通",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/埼玉新都市交通/埼玉新都市交通_2020系_24編成_ゴールデントパーズ.png",
+      "operator": "埼玉新都市交通",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/埼玉新都市交通/埼玉新都市交通_2020系_25編成_トワイライトアメジスト.png",
+      "operator": "埼玉新都市交通",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/埼玉新都市交通/埼玉新都市交通_2020系_26編成_ブルーサファイア＆クリソベリル.png",
+      "operator": "埼玉新都市交通",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/多摩都市モノレール/多摩都市モノレール_1000系_1102編成_広告ラッピング対応車.png",
+      "operator": "多摩都市モノレール",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/宇都宮ライトレール/宇都宮ライトレール_HU300形_ライトライン.png",
+      "operator": "宇都宮ライトレール",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/小田急箱根/小田急箱根_1000形.png",
+      "operator": "小田急箱根",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/小田急箱根/小田急箱根_2000形.png",
+      "operator": "小田急箱根",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/小田急箱根/小田急箱根_3000・3100形.png",
+      "operator": "小田急箱根",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/小田急電鉄/小田急電鉄_8000形_標準色_未更新車.png",
+      "operator": "小田急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/山万/山万_1000形_第1編成_こあら1号.png",
+      "operator": "山万",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/山万/山万_1000形_第2編成_こあら2号.png",
+      "operator": "山万",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/山万/山万_1000形_第3編成_こあら3号.png",
+      "operator": "山万",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東京モノレール/東京モノレール_1000形_1004編成.png",
+      "operator": "東京モノレール",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東京モノレール/東京モノレール_1000形_橙帯.png",
+      "operator": "東京モノレール",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東京モノレール/東京モノレール_1000形_赤帯.png",
+      "operator": "東京モノレール",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東京モノレール/東京モノレール_1000形_青帯.png",
+      "operator": "東京モノレール",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_1000系_1013F_緑の電車.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_1000系_1017F_きになる電車.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_1000系_1500番台_1522F_いけたまハッピートレイン.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_300系_301編成_玉電カラー.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_300系_302編成_モーニングブルー.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_300系_303編成_クラシックブルー.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_300系_305編成_チェリーレッド.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_300系_306編成_レリーフイエロー.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_300系_307編成_ブルーイッシュラベンダー.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_300系_308編成_サンシャイン.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_300系_308編成_幸福の招き猫電車.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_300系_309編成_バーントオレンジ.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_300系_310編成_ターコイズグリーン.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_5000系_リニューアル車.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_6020系_追加.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_Y000系_うしでんしゃ.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東急電鉄/東急電鉄_Y000系_ひつじでんしゃ.png",
+      "operator": "東急電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東武鉄道/東武鉄道_10030型_50番台.png",
+      "operator": "東武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東武鉄道/東武鉄道_100系_DRCカラー.png",
+      "operator": "東武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東武鉄道/東武鉄道_100系_サニーコーラルオレンジ.png",
+      "operator": "東武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東武鉄道/東武鉄道_100系_雅.png",
+      "operator": "東武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東武鉄道/東武鉄道_12系客車_SL大樹.png",
+      "operator": "東武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東武鉄道/東武鉄道_14系客車_SL大樹.png",
+      "operator": "東武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東武鉄道/東武鉄道_200型_りょうもう_青.png",
+      "operator": "東武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東武鉄道/東武鉄道_200系（別）.png",
+      "operator": "東武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東武鉄道/東武鉄道_8000型_亀戸線.png",
+      "operator": "東武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東武鉄道/東武鉄道_9000型_未更新車.png",
+      "operator": "東武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/東武鉄道/東武鉄道_C11形_SL大樹.png",
+      "operator": "東武鉄道",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/東武鉄道/東武鉄道_DE10形_ブルーサンダー.png",
+      "operator": "東武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/流鉄株式会社/流鉄株式会社_5000形_5001編成_さくら.png",
+      "operator": "流鉄株式会社",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/流鉄株式会社/流鉄株式会社_5000形_5002編成_流星.png",
+      "operator": "流鉄株式会社",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/流鉄株式会社/流鉄株式会社_5000形_5004編成_若葉.png",
+      "operator": "流鉄株式会社",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/流鉄株式会社/流鉄株式会社_5000形_5005編成_なの花.png",
+      "operator": "流鉄株式会社",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/湘南モノレール/湘南モノレール_5000系_5603編成_ブルー.png",
+      "operator": "湘南モノレール",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/湘南モノレール/湘南モノレール_5000系_5605編成_グリーン.png",
+      "operator": "湘南モノレール",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/湘南モノレール/湘南モノレール_5000系_5607編成_イエロー.png",
+      "operator": "湘南モノレール",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/湘南モノレール/湘南モノレール_5000系_5609編成_バイオレット.png",
+      "operator": "湘南モノレール",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/湘南モノレール/湘南モノレール_5000系_5611編成_ブラック.png",
+      "operator": "湘南モノレール",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/湘南モノレール/湘南モノレール_5000系_5613編成_ピンク.png",
+      "operator": "湘南モノレール",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/相模鉄道/相模鉄道_10000系_旧塗装.png",
+      "operator": "相模鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/相模鉄道/相模鉄道_10000系_相鉄グループカラー_別表示.png",
+      "operator": "相模鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/相模鉄道/相模鉄道_10000系_相鉄グループカラー.png",
+      "operator": "相模鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/相模鉄道/相模鉄道_11000系_11003編成_ほほえみ号.png",
+      "operator": "相模鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/相模鉄道/相模鉄道_11000系_相鉄グループカラー_別表示.png",
+      "operator": "相模鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/相模鉄道/相模鉄道_8000系_新塗装_緑帯.png",
+      "operator": "相模鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/相模鉄道/相模鉄道_8000系_新塗装_赤帯.png",
+      "operator": "相模鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/相模鉄道/相模鉄道_8000系_旧塗装.png",
+      "operator": "相模鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/相模鉄道/相模鉄道_8000系_赤帯塗装.png",
+      "operator": "相模鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/相模鉄道/相模鉄道_9000系_旧塗装.png",
+      "operator": "相模鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/相模鉄道/相模鉄道_相模鉄道8000系（sote8006）.png",
+      "operator": "相模鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/真岡鐵道/真岡鐵道_C12形_C1266_SLもおか.png",
+      "operator": "真岡鐵道",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/真岡鐵道/真岡鐵道_モオカ14形_標準色_車両差分1.png",
+      "operator": "真岡鐵道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/真岡鐵道/真岡鐵道_モオカ14形_標準色_車両差分2.png",
+      "operator": "真岡鐵道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_12系_SLパレオエクスプレス.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_12系_旧塗装.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_5000系_5001号.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_5000系_5002号_赤帯.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_5000系_5003号_青帯.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_6000系_標準色.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_6000系_秩鉄オリジナルカラー.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_7000系_7001編成_反対側.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_7000系_7001編成.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_7500系_7501編成_反対側.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_7500系_7501編成.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_7800系_7801編成_反対側.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_7800系_7801編成.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_C58形_363号機.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": true
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_デキ200形_青色.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_デキ200形_黒色.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_デキ500.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_デキ500形_緑色_デキ505.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_デキ500形_赤色_デキ504.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_デキ500形_青色_デキ503.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_デキ501.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_デキ502.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/秩父鉄道/秩父鉄道_デキ504.png",
+      "operator": "秩父鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/西武鉄道/西武鉄道_10000系_レッドアロークラシック.png",
+      "operator": "西武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/西武鉄道/西武鉄道_2000系_ツートンカラー.png",
+      "operator": "西武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/西武鉄道/西武鉄道_2000系_西武鉄道創立110周年記念トレイン.png",
+      "operator": "西武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/西武鉄道/西武鉄道_40000系_赤帯.png",
+      "operator": "西武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/西武鉄道/西武鉄道_40050系_緑帯.png",
+      "operator": "西武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/西武鉄道/西武鉄道_6000系_標準塗装.png",
+      "operator": "西武鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/都営地下鉄/都営地下鉄_8500形（別）.png",
+      "operator": "都営地下鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/都営地下鉄/都営地下鉄_E5000形.png",
+      "operator": "都営地下鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/都営地下鉄/都営地下鉄_都電9000形.png",
+      "operator": "都営地下鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/銚子電鉄/銚子電鉄_2000形_2002編成_緑色.png",
+      "operator": "銚子電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/銚子電鉄/銚子電鉄_2000形_2002編成_銚電旧色復刻カラー_クハ2502側.png",
+      "operator": "銚子電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/銚子電鉄/銚子電鉄_2000形_2002編成_銚電旧色復刻カラー.png",
+      "operator": "銚子電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/銚子電鉄/銚子電鉄_2000形_2002編成_青色.png",
+      "operator": "銚子電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/銚子電鉄/銚子電鉄_22000形_22005編成_次郎右衛門.png",
+      "operator": "銚子電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/銚子電鉄/銚子電鉄_22000形_22007編成_銚電グリーン.png",
+      "operator": "銚子電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/銚子電鉄/銚子電鉄_3000形_3001編成_澪つくしカラー_クハ3501側.png",
+      "operator": "銚子電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/銚子電鉄/銚子電鉄_3000形_3001編成_澪つくしカラー_デハ3001側.png",
+      "operator": "銚子電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/銚子電鉄/銚子電鉄_3000形_3001編成_澪つくしカラー.png",
+      "operator": "銚子電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/銚子電鉄/銚子電鉄_デキ3_赤色.png",
+      "operator": "銚子電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/銚子電鉄/銚子電鉄_デキ3_黒色.png",
+      "operator": "銚子電鉄",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/鹿島臨海鉄道/鹿島臨海鉄道_6000形_新塗装.png",
+      "operator": "鹿島臨海鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/鹿島臨海鉄道/鹿島臨海鉄道_6000形_標準色.png",
+      "operator": "鹿島臨海鉄道",
+      "numberReferenceInCsv": false
+    },
+    {
+      "path": "images/列车/鹿島臨海鉄道/鹿島臨海鉄道_8000形.png",
+      "operator": "鹿島臨海鉄道",
+      "numberReferenceInCsv": true
+    }
+  ],
+  "guardrails": [
+    "No database writes or runtime permissions changed.",
+    "No existing reference row should be deleted merely because line registration is missing.",
+    "Register verified line/station metadata before enabling source routing; aliases are not additional lines.",
+    "Isumi is currently suspended according to operator; historical reference does not admit active train positions.",
+    "Do not treat numbers on cars, formations, logos or liveries as train numbers."
+  ]
+}
