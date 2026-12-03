@@ -266,6 +266,18 @@ test('PNG-first all-gallery report is deterministic and keeps unmatched files bl
  const csv=m.pngFirstInventoryCsv(m.galleryPngPaths(),c);
  const expected=fs.readFileSync('data/audits/png-first-number-band-inventory-20261117.csv','utf8')
   .replace(/\r\n/g,'\n');
+ if(csv!==expected){
+  // Diagnose drift without weakening the strict byte-for-byte assertion.
+  const counts=s=>{const m=new Map();for(const row of s.trimEnd().split('\n'))m.set(row,(m.get(row)||0)+1);return m;};
+  const a=counts(csv),b=counts(expected),groups=new Map();
+  for(const row of new Set([...a.keys(),...b.keys()])){
+   const delta=(a.get(row)||0)-(b.get(row)||0);if(!delta)continue;
+   const path=row.split(',')[2]||'(header)';const g=groups.get(path)||{generatedOnly:0,inventoryOnly:0};
+   if(delta>0)g.generatedOnly+=delta;else g.inventoryOnly-=delta;groups.set(path,g);
+  }
+  const detail=[...groups].sort((a,b)=>(b[1].generatedOnly+b[1].inventoryOnly)-(a[1].generatedOnly+a[1].inventoryOnly));
+  console.error('PNG inventory drift: '+JSON.stringify({generatedRows:csv.trimEnd().split('\n').length-1,inventoryRows:expected.trimEnd().split('\n').length-1,affectedPngs:detail.length,groups:detail.slice(0,30)}));
+ }
  assert.equal(csv,expected);
  assert.ok(csv.includes('无号段')&&csv.includes('原有条件约束'));
 });
