@@ -33711,5 +33711,173 @@
     "zh": "外川",
     "ko": "토카와",
     "en": "Tokawa"
+  },
+  "ISZ-Mishima-Hirokoji": {
+    "ja": "三島広小路",
+    "zh": "三岛广小路",
+    "ko": "미시마히로코지",
+    "en": "Mishima Hirokoji"
+  },
+  "ISZ-Mishima-Tamachi": {
+    "ja": "三島田町",
+    "zh": "三岛田町",
+    "ko": "미시마타마치",
+    "en": "Mishima Tamachi"
+  },
+  "ISZ-Mishima-Futsukamachi": {
+    "ja": "三島二日町",
+    "zh": "三岛二日町",
+    "ko": "미시마후쓰카마치",
+    "en": "Mishima Futsukamachi"
+  },
+  "ISZ-Daiba": {
+    "ja": "大場",
+    "zh": "大场",
+    "ko": "다이바",
+    "en": "Daiba"
+  },
+  "ISZ-Izu-Nitta": {
+    "ja": "伊豆仁田",
+    "zh": "伊豆仁田",
+    "ko": "이즈닛타",
+    "en": "Izu Nitta"
+  },
+  "ISZ-Baraki": {
+    "ja": "原木",
+    "zh": "原木",
+    "ko": "바라키",
+    "en": "Baraki"
+  },
+  "ISZ-Nirayama": {
+    "ja": "韮山",
+    "zh": "韭山",
+    "ko": "니라야마",
+    "en": "Nirayama"
+  },
+  "ISZ-Izu-Nagaoka": {
+    "ja": "伊豆長岡",
+    "zh": "伊豆长冈",
+    "ko": "이즈나가오카",
+    "en": "Izu Nagaoka"
+  },
+  "ISZ-Takyo": {
+    "ja": "田京",
+    "zh": "田京",
+    "ko": "다쿄",
+    "en": "Takyo"
+  },
+  "ISZ-Ohito": {
+    "ja": "大仁",
+    "zh": "大仁",
+    "ko": "오히토",
+    "en": "Ohito"
+  },
+  "ISZ-Makinoko": {
+    "ja": "牧之郷",
+    "zh": "牧之乡",
+    "ko": "마키노코",
+    "en": "Makinoko"
+  },
+  "ISZ-Shuzenji": {
+    "ja": "修善寺",
+    "zh": "修善寺",
+    "ko": "슈젠지",
+    "en": "Shuzenji"
+  },
+  "IDZ-Midoricho": {
+    "ja": "緑町",
+    "zh": "绿町",
+    "ko": "미도리초",
+    "en": "Midoricho"
+  },
+  "IDZ-Isaida": {
+    "ja": "井細田",
+    "zh": "井细田",
+    "ko": "이사이다",
+    "en": "Isaida"
+  },
+  "IDZ-Gohyakurakan": {
+    "ja": "五百羅漢",
+    "zh": "五百罗汉",
+    "ko": "고햐쿠라칸",
+    "en": "Gohyakurakan"
+  },
+  "IDZ-Anabe": {
+    "ja": "穴部",
+    "zh": "穴部",
+    "ko": "아나베",
+    "en": "Anabe"
+  },
+  "IDZ-Iidaoka": {
+    "ja": "飯田岡",
+    "zh": "饭田冈",
+    "ko": "이이다오카",
+    "en": "Iidaoka"
+  },
+  "IDZ-Sagami-Numata": {
+    "ja": "相模沼田",
+    "zh": "相模沼田",
+    "ko": "사가미누마타",
+    "en": "Sagami Numata"
+  },
+  "IDZ-Iwahara": {
+    "ja": "岩原",
+    "zh": "岩原",
+    "ko": "이와하라",
+    "en": "Iwahara"
+  },
+  "IDZ-Tsukahara": {
+    "ja": "塚原",
+    "zh": "塚原",
+    "ko": "쓰카하라",
+    "en": "Tsukahara"
+  },
+  "IDZ-Wadagahara": {
+    "ja": "和田河原",
+    "zh": "和田河原",
+    "ko": "와다가하라",
+    "en": "Wadagahara"
+  },
+  "IDZ-Fujifilm-mae": {
+    "ja": "富士フイルム前",
+    "zh": "富士胶片前",
+    "ko": "후지필름마에",
+    "en": "Fujifilm-mae"
+  },
+  "IDZ-Daiyuzan": {
+    "ja": "大雄山",
+    "zh": "大雄山",
+    "ko": "다이유잔",
+    "en": "Daiyuzan"
+  },
+  "RYT-Koya": {
+    "ja": "幸谷",
+    "zh": "幸谷",
+    "ko": "고야",
+    "en": "Koya"
+  },
+  "RYT-Kogane-Joshi": {
+    "ja": "小金城趾",
+    "zh": "小金城趾",
+    "ko": "고가네조시",
+    "en": "Kogane Joshi"
+  },
+  "RYT-Hiregasaki": {
+    "ja": "鰭ヶ崎",
+    "zh": "鳍崎",
+    "ko": "히레가사키",
+    "en": "Hiregasaki"
+  },
+  "RYT-Heiwadai": {
+    "ja": "平和台",
+    "zh": "平和台",
+    "ko": "헤이와다이",
+    "en": "Heiwadai"
+  },
+  "RYT-Nagareyama": {
+    "ja": "流山",
+    "zh": "流山",
+    "ko": "나가레야마",
+    "en": "Nagareyama"
   }
 }
