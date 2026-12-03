@@ -260,3 +260,28 @@ test('测量失败、字体加载和轨道变换缺失不被报告为完整验�
  assert.equal(partial.status,'partial');assert.equal(partial.trackGeometry,'unavailable');
  assert.equal(partial.measured,1);assert.equal(partial.unmeasured,1);
 });
+
+
+// Batch 27: bounded, measured annotation displacement; no new collision.
+function measuredNudge(parts,others,tracks,bounds){
+ const start=render.indexOf('  function _chooseMeasuredAnnotationOffset('),end=render.indexOf('  function _relocateMeasuredAnnotations(',start);
+ assert.ok(start>=0&&end>start);
+ const ctx={};vm.runInNewContext(render.slice(start,end)+'\nthis.choose=_chooseMeasuredAnnotationOffset;',ctx);
+ return ctx.choose(parts,others,tracks,bounds);
+}
+const localBounds=screenBox(0,0,300,300);
+test('实测跨列站名重叠只局部偏移、不增加轨道碰撞',()=>{
+ const p=measuredNudge([screenBox(80,100,125,116)],[screenBox(100,100,160,116)],[screenBox(0,0,70,300)],localBounds);
+ assert.equal(p.cross,0);assert.equal(p.rail,0);assert.ok(p.y);
+});
+test('水平支线文字离开轨道净空而不改变轨道坐标',()=>{
+ const p=measuredNudge([screenBox(100,31,140,46)],[],[screenBox(0,0,300,40)],localBounds);
+ assert.equal(p.rail,0);assert.ok(p.y>0);
+});
+test('无冲突及无可行解时不移动、不引入新冲突',()=>{
+ for(const tracks of [[screenBox(0,0,60,300)],[screenBox(0,0,300,300)]]){
+ const p=measuredNudge([screenBox(100,60,120,80)],[],tracks,localBounds);assert.equal(p.x,0);assert.equal(p.y,0);
+ }
+ const p=measuredNudge([screenBox(80,100,125,116)],[screenBox(100,100,160,116),screenBox(0,0,300,99),screenBox(0,117,300,300)],[screenBox(0,0,79,300)],localBounds);
+ assert.equal(p.cross,1);assert.equal(p.x,0);assert.equal(p.y,0);
+});

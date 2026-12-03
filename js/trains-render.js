@@ -1217,6 +1217,79 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     return report;
   }
 
+  function _chooseMeasuredAnnotationOffset(parts,others,tracks,bounds) {
+  function move(b,x,y){return {left:b.left+x,right:b.right+x,top:b.top+y,bottom:b.bottom+y};}
+  function hit(a,b){return Math.min(a.right,b.right)-Math.max(a.left,b.left)>0.5&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>0.5;}
+  function score(x,y){
+    var rail=0,cross=0,valid=true;
+    parts.forEach(function(p){
+      var b=move(p,x,y);
+      if(b.left<bounds.left-1e-7||b.right>bounds.right+1e-7||b.top<bounds.top-1e-7||b.bottom>bounds.bottom+1e-7)valid=false;
+      var before=tracks.some(function(t){return hit(p,t);});
+      var after=tracks.some(function(t){return hit(b,t);});
+      if(after&&!before)valid=false;
+      if(after)rail++;
+      others.forEach(function(o){
+        if(hit(b,o)){cross++;if(!hit(p,o))valid=false;}
+      });
+    });
+    return {rail:rail,cross:cross,valid:valid,x:x,y:y,cost:Math.abs(y)+2*Math.abs(x)};
+  }
+  var start=score(0,0),best=start;
+  if(!start.rail&&!start.cross)return best;
+  [0,-8,8,-16,16,-24,24].forEach(function(x){
+    [0,-8,8,-16,16,-24,24,-32,32].forEach(function(y){
+      var p=score(x,y);
+      if(!p.valid||p.rail>start.rail||p.cross>start.cross)return;
+      if(p.rail+p.cross<best.rail+best.cross||
+        (p.rail+p.cross===best.rail+best.cross&&p.cost<best.cost))best=p;
+    });
+  });
+  return best;
+}
+
+  function _relocateMeasuredAnnotations(svg,geometry,lineId) {
+  // Only the measured six-shaped loop and Narita branch family are enabled.
+  // The ordinary route layout and live train geometry remain untouched.
+  if(!geometry.isSixShapedLoop&&!/narita/i.test(String(lineId)))return;
+  if(document.fonts&&document.fonts.status!=="loaded")return;
+  var info=svg.querySelector(".station-info-layer"),matrix=info&&info.getScreenCTM();
+  if(!matrix||!(matrix.a>0&&matrix.d>0)||Math.abs(matrix.b)>1e-7||Math.abs(matrix.c)>1e-7)return;
+  var blocks=[],selector="text[data-station-label], .station-transfer-badges image, .station-transfer-badges rect, .station-transfer-badges .station-transfer-destination, .station-transfer-badges > text, .through-chip";
+  function localBox(n){
+    var r=n.getBoundingClientRect();
+    if(![r.left,r.top,r.right,r.bottom].every(Number.isFinite)||r.right<=r.left||r.bottom<=r.top)throw Error("unmeasurable annotation");
+    return {left:(r.left-matrix.e)/matrix.a,right:(r.right-matrix.e)/matrix.a,top:(r.top-matrix.f)/matrix.d,bottom:(r.bottom-matrix.f)/matrix.d};
+  }
+  try {
+    Array.prototype.forEach.call(info.querySelectorAll(".station-info"),function(g){
+      var nodes=Array.from(g.children),regular=nodes.filter(function(n){return n.getAttribute("data-station-label")!==null||n.getAttribute("class")==="station-transfer-badges";});
+      var parts=Array.from(g.querySelectorAll(selector));
+      var main=parts.filter(function(n){return n.getAttribute("class")!=="through-chip";});
+      if(regular.length&&main.length)blocks.push({nodes:regular,parts:main.map(localBox)});
+      nodes.filter(function(n){return n.getAttribute("class")==="through-chip";}).forEach(function(n){blocks.push({nodes:[n],parts:[localBox(n)]});});
+    });
+  }catch(_measurementError){return;}
+  var all=blocks.flatMap(function(b){return b.parts;});
+  if(!all.length)return;
+  // Never increase the already-measured annotation envelope, which could
+  // cause more whole-map scaling. Leave unresolved cases visible to audit.
+  var bounds={left:Math.min.apply(null,all.map(function(b){return b.left;})),right:Math.max.apply(null,all.map(function(b){return b.right;})),top:Math.min.apply(null,all.map(function(b){return b.top;})),bottom:Math.max.apply(null,all.map(function(b){return b.bottom;}))};
+  var tracks=_annotationTrackBoxes(geometry);
+  if(!tracks.length)return;
+  blocks.forEach(function(block){
+    var others=blocks.filter(function(b){return b!==block;}).flatMap(function(b){return b.parts;});
+    var p=_chooseMeasuredAnnotationOffset(block.parts,others,tracks,bounds);
+    if(!p.x&&!p.y)return;
+    block.nodes.forEach(function(n){
+      var old=n.getAttribute("transform")||"";
+      n.setAttribute("transform","translate("+p.x+","+p.y+")"+(old?" "+old:""));
+      n.setAttribute("data-annotation-nudge",p.x+","+p.y);
+    });
+    block.parts=block.parts.map(function(b){return {left:b.left+p.x,right:b.right+p.x,top:b.top+p.y,bottom:b.bottom+p.y};});
+  });
+}
+
   // Read-only contract diagnostic: use it to inspect any operator/line in DevTools.
   function auditRouteCanvas(el) {
     var svg = el && el.querySelector && el.querySelector(".tp-map-wrap > svg");
@@ -1709,6 +1782,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       // empty/loaded/timetable/realtime states must share the same L1 bounds.
       // Resize by a common transform only after actual multilingual text is
       // measured; both the static track and dynamic train markers stay aligned.
+      _relocateMeasuredAnnotations(svg, geometry, lineId);
       _fitStaticRouteContent(svg, staticLayer, trainLayer, geometry);
       _commitStaticRouteViewport(svg, staticLayer, geometry);
       updateTrainLayer(svg, positions, stationCoords, lineId, displayLine, geometry);
