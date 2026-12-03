@@ -168,7 +168,9 @@ audit.stationTopologyOnlyRoutes=audit.notCoveredRoutes.filter(id=>{
     Moka: ['MokaRailway',17,'Shimodate','MR-Motegi'],
     OaraiKashima: ['KashimaRinkai',15,'Mito','Kashima-Soccer-Stadium'],
     Joshin: ['JoshinElectricRailway',21,'Takasaki','JSH-Shimonita'],
-    ChoshiElectric: ['ChoshiElectricRailway',10,'Choshi','CDE-Tokawa']
+    ChoshiElectric: ['ChoshiElectricRailway',10,'Choshi','CDE-Tokawa'],
+    KantoJoso: ['KantoRailway',25,'Toride','Shimodate'],
+    KantoRyugasaki: ['KantoRailway',3,'KTR-Sanuki','KTR-Ryugasaki']
   }[id];
   const verifiedRegional = !!regionalTopology &&
     route.operator===regionalTopology[0] &&
@@ -194,8 +196,13 @@ assert.deepEqual(audit.stationTopologyOnlyRoutes.slice().sort(),
    'Iida','KansaiCentral','KiseiCentral','Meisho','MinoAkasaka','Minobu',
    'Sangu','Taita','Takayama','Taketoyo','TokaidoCentral','ChichibuMain',
    'Isumi','HitachinakaMinato','WataraseKeikoku','Moka','OaraiKashima',
-   'Joshin','ChoshiElectric'].sort(),
+   'Joshin','ChoshiElectric','KantoJoso','KantoRyugasaki'].sort(),
   'only independently audited station-topology-only routes may lack fleet evidence');
+const joso=lines.KantoJoso, ryugasaki=lines.KantoRyugasaki;
+assert.ok(joso.transferStations.some(t=>t.station==='Moriya'&&t.lineId==='TsukubaExpress'));
+assert.ok(joso.transferStations.some(t=>t.station==='Shimodate'&&t.lineId==='Moka'));
+assert.ok(ryugasaki.transferStations.some(t=>t.station==='KTR-Sanuki'&&t.lineId==='Joban'&&t.toStation==='Ryugasaki'));
+assert.ok(lines.Joban.transferStations.some(t=>t.station==='Ryugasaki'&&t.lineId==='KantoRyugasaki'&&t.toStation==='KTR-Sanuki'));
 assert.deepEqual(audit.notCoveredRoutes.filter(id=>
     !audit.stationTopologyOnlyRoutes.includes(id)),
   ['HakataMinami','Kesennuma','Ofunato'],

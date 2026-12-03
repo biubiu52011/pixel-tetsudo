@@ -72,7 +72,7 @@
       "TokyoMonorail", "SaitamaNewUrbanTransit", "ChibaUrbanMonorail", "ShonanMonorail", "UtsunomiyaLightRail",
       "HakodateCity", "IsumiRailway", "HitachinakaSeaside",
       "WataraseKeikokuRailway", "MokaRailway", "KashimaRinkai",
-      "JoshinElectricRailway", "ChoshiElectricRailway",
+      "JoshinElectricRailway", "ChoshiElectricRailway", "KantoRailway",
       // Private Rail
       "Keio", "Odakyu", "Seibu", "Tobu", "Tokyu",
       "Keikyu", "Keisei", "Sotetsu", "EnoshimaElectric", "FujisanrokuElectricRailway",
