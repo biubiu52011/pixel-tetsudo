@@ -132,7 +132,22 @@ test('private gaps stay separated into scoped and unscoped evidence without prio
   const quarantined = missing.filter(png => byPng.get(png).quarantined);
   assert.equal(scoped.length, 94);
   assert.equal(unscoped.length, 117);
-  assert.equal(quarantined.length, 2);
+  // 2612 reference-only bands do not release the two quarantined artwork files.
+  // They are now outside the missing-number subset, but still quarantined.
+  assert.equal(quarantined.length, 0);
+  const allQuarantined = [...rowsByPng.keys()].filter(png => byPng.get(png).quarantined).sort();
+  assert.deepEqual(allQuarantined, [
+    'images/列车/相模鉄道/相模鉄道_20000系_YOKOHAMA_NAVYBLUE.png',
+    'images/列车/相模鉄道/相模鉄道_21000系.png',
+  ].sort());
+  for(const png of allQuarantined){
+    const entry=byPng.get(png);
+    assert.equal(entry.status,'quarantined_visual_identity');
+    assert.equal(entry.directNumberRules.length,0);
+    assert.equal(entry.runtimeNumberRosters.length,0);
+    assert.equal(entry.historicalNumberedSources.length,0);
+    assert.ok(rowsByPng.get(png).every(row=>row[8].includes('不授权运行显示')));
+  }
   assert.equal(scoped.length + unscoped.length, missing.length);
   const carOrFormationLabels = missing.filter(png =>
     /(?:クハ|クモハ|デキ|_[0-9]+F(?:_|\.)|編成|号車)/.test(png));
