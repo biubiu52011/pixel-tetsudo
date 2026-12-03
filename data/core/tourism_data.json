@@ -949,7 +949,8 @@
      "en": "Butler cafes also available",
      "ko": "집사 카페도 있음"
     }
-   ]
+   ],
+   "tourismType": "spot"
   },
   {
    "name": "池袋西口公園 (IWGP)",
@@ -1720,7 +1721,9 @@
    "dist": "14 min walk",
    "desc": "足立区千住の隅田川沿いに続く桜並木の遊歩道。千住大橋付近から水神大橋方面にかけての堤防沿いにあり、春には川面と桜のコントラストが楽しめる。水鳥が泳ぐ姿も見られ、季節を問わず散策に適している。",
    "tags": [
-    "nature"
+    "all",
+    "nature",
+    "seasonal"
    ],
    "image": "../images/観光地/千住桜堤.jpg",
    "bestTime": "春（3月下旬〜4月上旬）",
@@ -2596,7 +2599,7 @@
    "tags": [
     "all",
     "landmark",
-    "nature"
+    "modern"
    ],
    "bestTime": "10:00～21:00（展望台）",
    "hours": "8:00～22:00（施設により異なる）",
@@ -3369,7 +3372,8 @@
      "ko": "西新井역에서 도보 3분"
     }
    ],
-   "recommendationReviewedAt": "2026-11-03"
+   "recommendationReviewedAt": "2026-11-03",
+   "tourismType": "spot"
   },
   {
    "name": "大谷田温泉明神の湯",
@@ -8590,7 +8594,8 @@
      "en": "Spotless facilities",
      "ko": "시설이 매우 깨끗해요"
     }
-   ]
+   ],
+   "tourismType": "spot"
   },
   {
    "name": "品川神社",
@@ -9904,7 +9909,8 @@
      "en": "Many shops close on Sundays and holidays",
      "ko": "일요일·공휴일은 쉬는 점포가 많음"
     }
-   ]
+   ],
+   "tourismType": "spot"
   },
   {
    "name": "日比谷公園",
@@ -11303,7 +11309,8 @@
      "en": "10 min walk from Senso-ji",
      "ko": "센소지에서 도보 10분"
     }
-   ]
+   ],
+   "tourismType": "spot"
   },
   {
    "name": "神保町古書店街",
@@ -11393,7 +11400,8 @@
      "en": "Sanseido Bookstore main store is a must-see",
      "ko": "산세이도 서점 본점도 볼거리"
     }
-   ]
+   ],
+   "tourismType": "spot"
   },
   {
    "name": "アメヤ横丁",
@@ -11482,7 +11490,8 @@
      "en": "Right next to Ueno and Okachimachi stations",
      "ko": "우에노·오카치마치 역에서 가까움"
     }
-   ]
+   ],
+   "tourismType": "spot"
   },
   {
    "name": "巣鴨地蔵通り商店街",
@@ -11947,7 +11956,8 @@
      "en": "Kumano Shrine by the station is a hidden gem",
      "ko": "역 앞 구마노 신사도 숨은 명소"
     }
-   ]
+   ],
+   "tourismType": "spot"
   },
   {
    "name": "神楽坂",
@@ -12037,7 +12047,8 @@
      "en": "Evening strolls are recommended",
      "ko": "밤의 어른 산책 추천"
     }
-   ]
+   ],
+   "tourismType": "spot"
   },
   {
    "name": "代官山蔦屋書店",
@@ -13361,7 +13372,8 @@
    "desc": "明治18年創業、130年以上江戸甘味噌を守る老舗。たっぷりの米麹と大豆で作る、塩分わずか6%の甘口味噌。",
    "tags": [
     "all",
-    "history"
+    "history",
+    "shopping"
    ],
    "image": "../images/観光地/あぶまた味噌.jpg",
    "bestTime": "昼",
@@ -14025,7 +14037,8 @@
    "desc": "歌舞伎座前で自分の名前の千社札シールや木札が作れる店。15分ほどで完成、外国人にも人気。",
    "tags": [
     "all",
-    "nature"
+    "shopping",
+    "play"
    ],
    "image": "../images/観光地/ストックプラス.jpg",
    "bestTime": "昼～夕方",
@@ -14199,8 +14212,7 @@
    "tags": [
     "all",
     "history",
-    "nature",
-    "park"
+    "play"
    ],
    "image": "../images/観光地/日比谷公園大音楽堂（日比谷野音）.jpg",
    "bestTime": "昼",
@@ -14268,7 +14280,8 @@
      "공원 산책 겸 외관 구경만으로도."
     ]
    },
-   "address": "東京都千代田区日比谷公園1-5"
+   "address": "東京都千代田区日比谷公園1-5",
+   "tourismType": "spot"
   },
   {
    "name": "日比谷図書文化館",
@@ -14280,9 +14293,7 @@
    "desc": "日比谷公園の三角形のモダンな建物。図書館の本を持ち込める併設カフェで贅沢な読書時間を。",
    "tags": [
     "all",
-    "food",
-    "nature",
-    "park"
+    "modern"
    ],
    "image": "../images/観光地/日比谷図書文化館.jpg",
    "bestTime": "昼～夕方",
@@ -16518,8 +16529,7 @@
    "desc": "池袋の住宅街に突然現れたおしゃれな釣具屋。ハンドメイドルアーや普段使いできるウェアが並ぶ。",
    "tags": [
     "all",
-    "shopping",
-    "nature"
+    "shopping"
    ],
    "image": "../images/観光地/10minutes（テンミニッツ）.jpg",
    "bestTime": "昼～夜",
@@ -16705,8 +16715,8 @@
    "desc": "代々木公園で1冊からオリジナルノートが作れる店。サイズ・表紙・紙質まで数万通りにカスタマイズ。",
    "tags": [
     "all",
-    "nature",
-    "park"
+    "shopping",
+    "play"
    ],
    "image": "../images/観光地/HININE NOTE（ハイナインノート）.jpg",
    "bestTime": "昼～夕方",
@@ -18080,8 +18090,7 @@
    "desc": "なぎさ公園内、『魔女の宅急便』角野栄子さんをたたえた児童文学館。いちご色の世界とカフェ・キキ。",
    "tags": [
     "all",
-    "food",
-    "shopping"
+    "museum"
    ],
    "image": "../images/観光地/魔法の文学館.jpg",
    "bestTime": "昼",
@@ -18754,8 +18763,8 @@
    "desc": "麻布十番にある世界の輸入食材が揃う巨大食品スーパー。7割が外国人客で、ワニやカエルなど珍しい精肉が並ぶ。",
    "tags": [
     "all",
-    "food",
-    "nature"
+    "shopping",
+    "food"
    ],
    "image": "../images/観光地/日進ワールドデリカテッセン.jpg",
    "bestTime": "昼",
@@ -19056,9 +19065,8 @@
    "desc": "飛鳥山公園内にある博物館で、縄文・弥生時代の石器や土偶を展示。実物大の竪穴住居復元は必見。",
    "tags": [
     "all",
-    "nature",
-    "park",
-    "museum"
+    "museum",
+    "history"
    ],
    "image": "../images/観光地/北区飛鳥山博物館.jpg",
    "bestTime": "昼",
@@ -19210,7 +19218,8 @@
      "en": "Learn anti-counterfeiting tech too",
      "ko": "위조 방지 기술도 학습 가능"
     }
-   ]
+   ],
+   "tourismType": "spot"
   },
   {
    "name": "赤水門の鷹狩り訓練",
@@ -19658,7 +19667,9 @@
    "desc": "創業80年の西船橋の老舗和菓子店。地元野菜を使った人参饅頭や小松菜最中など地産地消の和菓子が人気。",
    "tags": [
     "all",
-    "shopping"
+    "shopping",
+    "food",
+    "sweets"
    ],
    "image": "../images/観光地/梅翁総本舗.jpg",
    "bestTime": "昼",
@@ -19897,7 +19908,8 @@
    "desc": "旧江戸川沿いに建つ1812年建立の常夜灯がシンボル。かつて成田山への参拝航路の中継地で、現在は川沿いのランニングコース。",
    "tags": [
     "all",
-    "park"
+    "park",
+    "history"
    ],
    "image": "../images/観光地/常夜灯公園.jpg",
    "bestTime": "昼",
@@ -20970,7 +20982,8 @@
    "desc": "浅草で創業1625年・七味唐辛子発祥の老舗。好みの辛さと薬味の配合で自分だけのオリジナル七味を作れる。",
    "tags": [
     "all",
-    "history"
+    "history",
+    "shopping"
    ],
    "image": "../images/観光地/やげん堀 新仲見世本店.jpg",
    "bestTime": "昼",
@@ -22270,7 +22283,8 @@
    "desc": "文京区役所25階・地上105mの無料展望ラウンジ。小石川植物園や都心の高層ビル群を一望し、西側には富士山も望める。",
    "tags": [
     "all",
-    "nature"
+    "landmark",
+    "modern"
    ],
    "image": "../images/観光地/文京シビックセンター 25階 展望ラウンジ.jpg",
    "bestTime": "昼",
@@ -22984,6 +22998,7 @@
    "desc": "池袋のウクレレ専門店。世界中から集めたビンテージや珍しい形のウクレレが並び、卸直営で比較的リーズナブル。試し弾きも自由。",
    "tags": [
     "all",
+    "shopping",
     "play"
    ],
    "image": "../images/観光地/ウクレレ・マニア.jpg",
@@ -24439,8 +24454,8 @@
    "desc": "江戸風流の屋形船から、レインボーブリッジや東京タワー、高層ビル群の夜景を眺める貸切船遊び。",
    "tags": [
     "all",
-    "food",
-    "modern"
+    "play",
+    "food"
    ],
    "image": "../images/観光地/深川吉野屋.jpg",
    "bestTime": "夜",
@@ -24805,7 +24820,7 @@
    "desc": "フェアトレードを理念にケニア直輸入の大輪バラを扱う花屋。通常の1.5〜2倍の大きさで花もちも長い。",
    "tags": [
     "all",
-    "nature"
+    "shopping"
    ],
    "image": "../images/観光地/AFRIKA ROSEアフリカの花屋.jpg",
    "bestTime": "昼",
@@ -25033,7 +25048,8 @@
    "tags": [
     "all",
     "shopping",
-    "nature"
+    "food",
+    "sweets"
    ],
    "image": "../images/観光地/フランス菓子CADOT.jpg",
    "bestTime": "昼",
@@ -26234,7 +26250,8 @@
    "desc": "1937年から日の丸を染め続ける旗専門店。世界各国の国旗をはじめ、オーダーメイドの特注旗も作れる。",
    "tags": [
     "all",
-    "history"
+    "history",
+    "shopping"
    ],
    "image": "../images/観光地/TOSPA（トスパ）.jpg",
    "bestTime": "昼",
@@ -26309,6 +26326,7 @@
    "desc": "毎週日曜に皇居外苑の一部車道が開放される自転車イベント。丸の内の街並みと緑の中をサイクリング。",
    "tags": [
     "all",
+    "event",
     "play"
    ],
    "image": "../images/観光地/パレスサイクリング.jpg",
@@ -26563,8 +26581,7 @@
    "tags": [
     "all",
     "food",
-    "shopping",
-    "nature"
+    "restaurant"
    ],
    "image": "../images/観光地/赤坂四川飯店.jpg",
    "bestTime": "夜",
@@ -27749,7 +27766,7 @@
    "desc": "タイ料理レストラン・スパイスロード主宰の本格タイ料理教室。各回3品以上を約2時間半で学ぶ。",
    "tags": [
     "all",
-    "food"
+    "play"
    ],
    "image": "../images/観光地/アジアンクッキングスタジオ.jpg",
    "bestTime": "昼",
@@ -28606,8 +28623,7 @@
    "desc": "タピオカの大きさが選べる専門店。Mサイズはかわいい猫耳カップで提供され、甘さや氷も調節自由。",
    "tags": [
     "all",
-    "history",
-    "shrine"
+    "drink"
    ],
    "image": "../images/観光地/不二茶.jpg",
    "bestTime": "昼",
@@ -29022,8 +29038,7 @@
    "desc": "目黒の家具屋通りにあるフランス雑貨・アンティークのセレクトショップ。実用的で美しい食器やカトラリーが揃う。",
    "tags": [
     "all",
-    "shopping",
-    "nature"
+    "shopping"
    ],
    "image": "../images/観光地/M’amour（マムール）.jpg",
    "bestTime": "昼",
@@ -30408,7 +30423,8 @@
    "desc": "麻布十番にある注染のてぬぐい専門店。職人が一枚ずつ手で染め上げる、色鮮やかな和柄の手ぬぐいが人気。",
    "tags": [
     "all",
-    "history"
+    "history",
+    "shopping"
    ],
    "image": "../images/観光地/麻布十番 麻の葉.jpg",
    "bestTime": "昼",
@@ -30483,9 +30499,7 @@
    "desc": "広尾にある日本最大級の蔵書を持つ公立図書館。130万冊を超える資料を閲覧でき、緑豊かな中庭を持つ近代建築も魅力。",
    "tags": [
     "all",
-    "history",
-    "nature",
-    "park"
+    "modern"
    ],
    "image": "../images/観光地/東京都立中央図書館.jpg",
    "bestTime": "昼",
@@ -30561,8 +30575,7 @@
    "tags": [
     "all",
     "food",
-    "shopping",
-    "nature"
+    "restaurant"
    ],
    "image": "../images/観光地/Thai Food Dining Shangri-La（タイ フード ダイニング シャングリ・ラ）.jpg",
    "bestTime": "夜",
@@ -31823,7 +31836,8 @@
    "desc": "東銀座近くの木のコンセプトショップ。電熱ペンで木に絵を描くウッドバーニングや、マトリョーシカ作りを体験できる。",
    "tags": [
     "all",
-    "food"
+    "shopping",
+    "play"
    ],
    "image": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
    "bestTime": "昼",
@@ -31936,10 +31950,8 @@
    "tags": [
     "all",
     "food",
-    "shopping",
-    "history",
-    "nature",
-    "park"
+    "restaurant",
+    "history"
    ],
    "image": "../images/観光地/日比谷松本楼.jpg",
    "bestTime": "昼",
@@ -32403,7 +32415,7 @@
    "desc": "江戸の伝統金属技法・木目金を用いたジュエリーが人気の工房兼店。結婚・婚約指輪のオーダーメイドも手がける。",
    "tags": [
     "all",
-    "food",
+    "shopping",
     "history"
    ],
    "image": "../images/観光地/銀座 尚呼（なおこ）.jpg",
@@ -32516,7 +32528,8 @@
    "desc": "町屋の老舗で、職人から木版画の摺りを直接学べる。季節の図案を自分の手で和紙に摺る体験が人気。",
    "tags": [
     "all",
-    "history"
+    "history",
+    "play"
    ],
    "image": "../images/観光地/松崎大包堂.jpg",
    "bestTime": "昼",
@@ -32958,8 +32971,9 @@
    "desc": "和光市の湧き水と古民家が残る自然スポット。移築された江戸期の民家の佇まいと、澄んだ清流が楽しめる。",
    "tags": [
     "all",
+    "park",
     "nature",
-    "park"
+    "history"
    ],
    "image": "../images/観光地/新倉ふるさと民家園.jpg",
    "bestTime": "昼",
@@ -34190,8 +34204,7 @@
    "tags": [
     "all",
     "food",
-    "history",
-    "shrine"
+    "restaurant"
    ],
    "image": "../images/観光地/味噌一 高円寺本店.jpg",
    "bestTime": "夜",

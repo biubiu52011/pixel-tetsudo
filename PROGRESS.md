@@ -2614,3 +2614,8 @@ Integration verification:3596/3596source rows resolve planned PNGs after retaini
 
 - 12-03 千住旭町商店街：振兴组合 https://gakuendoori.jp/kumiai/ 明确北千住东口起约500m H形商店街；足立区 https://www.city.adachi.tokyo.jp/documents/4191/hpyoukousou.pdf 第10页商店街位置图支持主街与支街范围。警视厅重点路段资料 https://www.keishicho.metro.tokyo.lg.jp/kotsu/torishimari/ihan/gaid/guid_intro.files/senju.pdf 指学园通为千住旭町41番至24番先，但不等同全部商店街。四语介绍修正，保留原点坐标。官方范围图、OSM、国土地理院道路 API 未能获取可核验的逐段经纬度，未写入猜测几何。待核实道路中心线及各支街端点后录入 MultiLineString。
 - 地图原有 GeoJSON 通道复用：MapLibre 与 Leaflet 的线形使用白色外描边、蓝色圆角主线、点击名称与范围自动缩放；普通点与面保留原逻辑。双引擎模拟测试覆盖多段线/面及普通点；不是浏览器或线上验收。未手动发布 Pages 或修改 Supabase。
+
+### TOURISM-TAG-AUDIT — 观光标签纠错（PARTIAL）
+
+- 12-03：515条记录中修正44条（34条标签、10条仅页面类型），22条详情类型变化。市场、商店街、公共设施等通过现有 tourismType=spot 保留原消费/体验标签；日比谷野音同时修正标签与页面类型。不新增标签键或数据层级。深川吉野屋官方 https://www.team-yoshinoya.com/company/index.html 确认为屋形船与釣り船，保留餐饮并补体验。shrine 四语显示覆盖神社与寺院。其余471条及地点名、坐标、图片、特色、其他字段保留；数据包按既有生成器算法同步，更新缓存与页面资源指纹。
+- 连接器执行现有分类函数，验证修正候选的分类、未改条目与生成数据一致性；新增自动发现的回归测试。未执行完整本地 Node 测试或浏览器验收；旧类型详情 URL 仍遵循现有类型不匹配提示，未改变路由契约。未写入 Supabase 或手动发布 Pages。
