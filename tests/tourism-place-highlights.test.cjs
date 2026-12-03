@@ -19,12 +19,21 @@ test('都厅主体与四语特色独立展示', () => {
   for (const lang of ['ja','zh','en','ko']) {
     C.state.lang = lang;
     const html = C.buildHighlightsHtml(spot);
+    assert.equal((html.match(/class="highlight-item"/g) || []).length, 4);
+    assert.equal((html.match(/class="article-section/g) || []).length, 1);
+    assert.ok(!/<a\b|info-grid|https?:\/\//.test(html));
     for (const feature of spot.highlights) {
       assert.ok(html.includes(C.escapeHtml(feature.name_i18n[lang])));
       assert.ok(html.includes(C.escapeHtml(feature.location_i18n[lang])));
     }
   }
   assert.equal(C.buildHighlightsHtml({}), '');
+  assert.equal(C.buildHighlightsHtml({highlights:[null, {}]}), '');
+  assert.ok(!C.buildHighlightsHtml({highlights:[{name:'test',image:'https://example.com/photo.jpg'}]}).includes('<img'));
+  assert.ok(!C.buildHighlightsHtml({highlights:[{name:'test',image:'../images/../bad.jpg'}]}).includes('<img'));
+  assert.ok(C.buildHighlightsHtml({highlights:[{name:'test',image:'../images/観光地/test.jpg'}]}).includes('class="highlight-photo"'));
+  assert.ok(!C.buildHighlightsHtml({highlights:[{name:'test',source:'https://example.com'}]}).includes('https://'));
+  assert.ok(!C.buildHighlightsHtml(spot).includes('highlight-photo'));
   assert.ok(!C.buildHighlightsHtml({highlights:[{name:'<script>',source:'javascript:alert(1)'}]}).includes('<script>'));
   assert.ok(!C.buildHighlightsHtml({highlights:[{name:'test',source:'javascript:alert(1)'}]}).includes('javascript:'));
   assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')), data);

@@ -368,24 +368,34 @@
     return html + '</ul></div>';
   }
 
-  // 主体地点的下属特色拥有独立位置、时间、费用与来源。
+  // 特色是主体地点的补充介绍，不是嵌套详情页。来源只留在数据层。
   function buildHighlightsHtml(spot) {
-    if (!Array.isArray(spot.highlights)) return '';
+    if (!spot || !Array.isArray(spot.highlights)) return '';
     var items = spot.highlights.map(function(feature) {
+      if (!feature || typeof feature !== 'object') return '';
       var name = getI18nField(feature, 'name');
       if (!name) return '';
       var description = getI18nField(feature, 'desc');
-      var rows = [['location','detail.location'], ['hours','detail.info_hours'], ['fee','detail.info_fee']].map(function(field) {
-        var value = getI18nField(feature, field[0]);
-        return value ? '<div class="info-row"><span class="info-label">' + escapeHtml(t(field[1])) + '</span><span class="info-value">' + escapeHtml(value) + '</span></div>' : '';
+      var locationText = getI18nField(feature, 'location');
+      var feeText = getI18nField(feature, 'fee');
+      var hours = getI18nField(feature, 'hours');
+      var meta = [locationText, feeText].filter(Boolean).map(function(value) {
+        return '<span>' + escapeHtml(value) + '</span>';
       }).join('');
-      var source = typeof feature.source === 'string' && /^https:\/\//i.test(feature.source)
-        ? '<p><a href="' + escapeHtml(feature.source) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t('detail.official_source')) + '</a></p>' : '';
-      return '<div class="article-section"><h4>' + escapeHtml(name) + '</h4>'
-        + (description ? '<p class="article-text">' + escapeHtml(description) + '</p>' : '')
-        + (rows ? '<div class="info-grid">' + rows + '</div>' : '') + source + '</div>';
+      // 只接受站内图库路径；没有实景照片时自然省略，不显示占位或外链。
+      var image = typeof feature.image === 'string'
+        && /^\.\.\/images\/(?:[^/\\?#]+\/)*[^/\\?#]+\.(?:jpe?g|png|webp|avif)$/i.test(feature.image)
+        && !/(?:^|\/)\.\.(?:\/|$)/.test(feature.image.slice(3))
+        && !/%/.test(feature.image)
+        ? '<img class="highlight-photo" src="' + escapeHtml(feature.image) + '" alt="' + escapeHtml(name) + '" loading="lazy" decoding="async">' : '';
+      return '<article class="highlight-item">' + image
+        + '<div class="highlight-copy"><h4 class="highlight-title">' + escapeHtml(name) + '</h4>'
+        + (meta ? '<div class="highlight-meta">' + meta + '</div>' : '')
+        + (description ? '<p class="highlight-description">' + escapeHtml(description) + '</p>' : '')
+        + (hours ? '<p class="highlight-hours">' + escapeHtml(hours) + '</p>' : '')
+        + '</div></article>';
     }).join('');
-    return items ? '<section class="article-section"><h3 class="section-heading">' + escapeHtml(t('detail.highlights')) + '</h3>' + items + '</section>' : '';
+    return items ? '<section class="article-section highlight-section"><h3 class="section-heading">' + escapeHtml(t('detail.highlights')) + '</h3><div class="highlight-list">' + items + '</div></section>' : '';
   }
 
   // 返回按钮回到来源一览页（home 观光模块），不依赖浏览器历史状态。
