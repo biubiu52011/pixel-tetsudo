@@ -33,6 +33,7 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8765';
   }
  }finally{await browser.close();}
  const valid=rows.filter(r=>r.audit);
- console.log(JSON.stringify({expected:48,measured:valid.length,errors:rows.length-valid.length,rows},null,2));
+ const summary=Object.fromEntries(lines.map(line=>{const a=valid.filter(r=>r.line===line).map(r=>r.audit);const sum=k=>a.reduce((n,v)=>n+v.staticAnnotations[k],0);return [line,{scenes:a.length,measured:sum('measured'),cross:sum('crossStationCount'),within:sum('withinStationCount'),clearance:sum('trackClearanceCount'),scaled:a.filter(v=>v.canvasFitReason==='unavoidable-static-overflow').length,clean:a.filter(v=>!v.staticAnnotations.crossStationCount&&!v.staticAnnotations.withinStationCount&&!v.staticAnnotations.trackClearanceCount).length}];}));
+ console.log(JSON.stringify({expected:48,measured:valid.length,errors:rows.length-valid.length,summary,rows},null,2));
  if(valid.length!==48)process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1;});

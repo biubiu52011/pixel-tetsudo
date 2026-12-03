@@ -302,3 +302,15 @@ test('局部避让不能把已有净空相交转移到另一轨道',()=>{
  const p=measuredNudge([screenBox(80,100,100,115)],[screenBox(0,100,300,115)],[screenBox(0,0,300,110),screenBox(0,116,300,300)],screenBox(0,100,300,300));
  assert.equal(p.x,0);assert.equal(p.y,0);assert.equal(p.rail,1);assert.equal(p.cross,1);
 });
+
+// Batch 29: finer corrections and constrained text-only fallback.
+test('细微站名碰撞优先使用最短可行偏移',()=>{
+ const p=measuredNudge([screenBox(80,100,125,116)],[screenBox(100,114,160,130)],[],localBounds);
+ assert.equal(p.cross,0);assert.equal(p.x,0);assert.equal(p.y,-2);
+});
+test('成田局部文字备选仅沿纵向且不引入净空或其他注记碰撞',()=>{
+ const start=render.indexOf('  function _chooseMeasuredAnnotationOffset('),end=render.indexOf('  function _relocateMeasuredAnnotations(',start);
+ const ctx={};vm.runInNewContext(render.slice(start,end)+'\nthis.choose=_chooseMeasuredAnnotationOffset;',ctx);
+ const p=ctx.choose([screenBox(80,100,125,116)],[screenBox(100,114,160,130)],[screenBox(0,0,70,300)],localBounds,true);
+ assert.equal(p.cross,0);assert.equal(p.x,0);assert.equal(p.y,-2);assert.equal(p.rail,0);
+});

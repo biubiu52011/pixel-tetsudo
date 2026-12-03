@@ -1224,7 +1224,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     return report;
   }
 
-  function _chooseMeasuredAnnotationOffset(parts,others,tracks,bounds) {
+  function _chooseMeasuredAnnotationOffset(parts,others,tracks,bounds,verticalOnly) {
   function move(b,x,y){return {left:b.left+x,right:b.right+x,top:b.top+y,bottom:b.bottom+y};}
   function hit(a,b){return Math.min(a.right,b.right)-Math.max(a.left,b.left)>0.5&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>0.5;}
   function score(x,y){
@@ -1245,8 +1245,10 @@ function _isTrainArtworkFailureActive(trainUid, p) {
   }
   var start=score(0,0),best=start;
   if(!start.rail&&!start.cross)return best;
-  [0,-8,8,-16,16,-24,24].forEach(function(x){
-    [0,-8,8,-16,16,-24,24,-32,32].forEach(function(y){
+  // Try small offsets before larger ones; sub-2 CSS-pixel overlaps need
+  // not move the entire station row by eight layout units.
+  (verticalOnly?[0]:[0,-2,2,-4,4,-8,8,-16,16,-24,24]).forEach(function(x){
+    (verticalOnly?[0,-2,2,-4,4,-6,6,-8,8,-12,12]:[0,-2,2,-4,4,-8,8,-16,16,-24,24,-32,32]).forEach(function(y){
       var p=score(x,y);
       if(!p.valid||p.rail>start.rail||p.cross>start.cross)return;
       if(p.rail+p.cross<best.rail+best.cross||
@@ -1257,8 +1259,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
 }
 
   function _relocateMeasuredAnnotations(svg,geometry,lineId) {
-  // Enable only the three audited complex layouts, never ordinary routes.
-  if(!geometry.isSixShapedLoop&&!/^(Narita|NaritaAirportBranch|NaritaAbikoBranch)$/.test(String(lineId))&&
+  // Enable the six measured line families, never unmeasured ordinary routes.
+  if(!geometry.isSixShapedLoop&&!/^(Narita|NaritaAirportBranch|NaritaAbikoBranch|Yamanote|Fukutoshin|Yurakucho)$/.test(String(lineId))&&
       !(geometry.mapFork&&geometry.mapFork.kind==="tobu-skytree-hikifune-y"))return;
   if(document.fonts&&document.fonts.status!=="loaded")return;
   var info=svg.querySelector(".station-info-layer"),matrix=info&&info.getScreenCTM();
@@ -1274,8 +1276,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       var nodes=Array.from(g.children),regular=nodes.filter(function(n){return n.getAttribute("data-station-label")!==null||n.getAttribute("class")==="station-transfer-badges";});
       var parts=Array.from(g.querySelectorAll(selector));
       var main=parts.filter(function(n){return n.getAttribute("class")!=="through-chip";});
-      if(regular.length&&main.length)blocks.push({nodes:regular,parts:main.map(localBox)});
-      nodes.filter(function(n){return n.getAttribute("class")==="through-chip";}).forEach(function(n){blocks.push({nodes:[n],parts:[localBox(n)]});});
+      if(regular.length&&main.length)blocks.push({nodes:regular,parts:main.map(localBox),partNodes:main,stationId:g.getAttribute('data-station-info')});
+      nodes.filter(function(n){return n.getAttribute("class")==="through-chip";}).forEach(function(n){blocks.push({nodes:[n],parts:[localBox(n)],partNodes:[n],stationId:g.getAttribute('data-station-info')});});
     });
   }catch(_measurementError){return;}
   var all=blocks.flatMap(function(b){return b.parts;});
@@ -1285,16 +1287,31 @@ function _isTrainArtworkFailureActive(trainUid, p) {
   var bounds={left:Math.min.apply(null,all.map(function(b){return b.left;})),right:Math.max.apply(null,all.map(function(b){return b.right;})),top:Math.min.apply(null,all.map(function(b){return b.top;})),bottom:Math.max.apply(null,all.map(function(b){return b.bottom;}))};
   var tracks=_annotationTrackBoxes(geometry);
   if(!tracks.length)return;
+  function moveNode(n,p){
+    var old=n.getAttribute("transform")||"";
+    n.setAttribute("transform","translate("+p.x+","+p.y+")"+(old?" "+old:""));
+    n.setAttribute("data-annotation-nudge",p.x+","+p.y);
+  }
+  function moveBox(b,p){return {left:b.left+p.x,right:b.right+p.x,top:b.top+p.y,bottom:b.bottom+p.y};}
   blocks.forEach(function(block){
     var others=blocks.filter(function(b){return b!==block;}).flatMap(function(b){return b.parts;});
     var p=_chooseMeasuredAnnotationOffset(block.parts,others,tracks,bounds);
     if(!p.x&&!p.y)return;
-    block.nodes.forEach(function(n){
-      var old=n.getAttribute("transform")||"";
-      n.setAttribute("transform","translate("+p.x+","+p.y+")"+(old?" "+old:""));
-      n.setAttribute("data-annotation-nudge",p.x+","+p.y);
+    block.nodes.forEach(function(n){moveNode(n,p);});
+    block.parts=block.parts.map(function(b){return moveBox(b,p);});
+  });
+  // The measured Narita pair has only a thin vertical text intersection.
+  // If moving its complete badge stack cannot help, allow the name alone
+  // a small vertical correction without changing its horizontal alignment.
+  if(/^Narita(?:AirportBranch|AbikoBranch)?$/.test(String(lineId)))blocks.forEach(function(block){
+    if(block.stationId!=="Narita"&&block.stationId!=="Shimosa-Manzaki")return;
+    block.partNodes.forEach(function(n,i){
+      if(n.getAttribute("data-station-label")===null)return;
+      var others=blocks.flatMap(function(b){return b.parts.filter(function(_,j){return b!==block||j!==i;});});
+      var p=_chooseMeasuredAnnotationOffset([block.parts[i]],others,tracks,bounds,true);
+      if(!p.y)return;
+      moveNode(n,p);block.parts[i]=moveBox(block.parts[i],p);
     });
-    block.parts=block.parts.map(function(b){return {left:b.left+p.x,right:b.right+p.x,top:b.top+p.y,bottom:b.bottom+p.y};});
   });
 }
 
