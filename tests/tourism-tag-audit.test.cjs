@@ -133,6 +133,54 @@ test('sightseeing links use canonical names and current categories without index
   assert.ok(!source.includes("'&index='"));
   for (const s of data.spots) assert.ok(!Object.hasOwn(s,'aliases'),s.name);
 });
+test('actual homepage recommendation cards generate canonical links in all four languages', () => {
+  const source=read('js/sightseeing.js');
+  const station='Test & Station';
+  const languages=['ja','zh','en','ko'];
+  // Supply bounded batches to the real homepage renderer: each batch fits
+  // within its actual 30-card limit. Distances are fixtures, not geo claims.
+  for(let offset=0;offset<data.spots.length;offset+=30) {
+    const records=data.spots.slice(offset,offset+30);
+    const active=records.filter(s=>s.businessStatus!=='reported_closed');
+    const grid={innerHTML:''};
+    const document={
+      readyState:'loading',
+      getElementById:id=>id==='smGrid'?grid:null,
+      querySelector:()=>null,
+      addEventListener(){}
+    };
+    const proximity={
+      getNearbySpotsByStation:key=>{
+        assert.equal(key,station);
+        return records.map((spot,i)=>({spot,distance:100+i,stationId:station}));
+      },
+      formatWalkMinutes:()=>'2 min'
+    };
+    const window={TOURISM_SPOTS:records,STATION_COORDS:{[station]:[0,0]},
+      TourismProximity:proximity,addEventListener(){}};
+    const ctx={window,document,TourismProximity:proximity,setTimeout:()=>0};
+    vm.runInNewContext(read('js/tourism-type.js'),ctx);
+    vm.runInNewContext(source,ctx);
+    window.SightseeingModule.init({station,lang:'ja'});
+    for(const lang of languages) {
+      window.SightseeingModule.setLang(lang);
+      const links=[...grid.innerHTML.matchAll(/<a href="([^"]+)" class="sm-card/g)].map(m=>new URL(m[1],'https://example.invalid/pages/'));
+      assert.equal(links.length,active.length,lang+' batch '+offset);
+      const expected=new Map(active.map(s=>[s.id||s.tourismId||s.name,s]));
+      for(const link of links) {
+        const key=link.searchParams.get('id')||link.searchParams.get('name');
+        const record=expected.get(key);
+        assert.ok(record,lang+' unknown or duplicate link '+key);
+        assert.equal(link.pathname,'/pages/tourism-'+getType(record)+'.html',record.name);
+        assert.equal(link.searchParams.get('station'),station,record.name);
+        assert.ok(!link.searchParams.has('index'),record.name);
+        assert.equal([...link.searchParams.keys()].length,2,record.name);
+        expected.delete(key);
+      }
+      assert.equal(expected.size,0,lang+' batch '+offset);
+    }
+  }
+});
 test('classification migration preserves visits and official items', () => {
   const shops=data.spots.filter(s=>getType(s)==='shop');
   assert.equal(shops.length,285);
