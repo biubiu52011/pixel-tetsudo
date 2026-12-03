@@ -2597,3 +2597,5 @@ Integration verification:3596/3596source rows resolve planned PNGs after retaini
 
 
 - 第二十七/二十八批（分支验收中）：基于 dfb75e58，新增真实 SVG 局部注记避让；第二十八批限制 TobuSkytree 分叉押上/东京晴空塔站的站名及中段直通列保持外侧；净空候选禁止引入新的轨道矩形相交，Narita 范围使用精确线路 ID。修正脚本缓存键为 12 位 Git blob 前缀；新增 6 线×4 语×2 视口离线 Chromium 验收脚本（390×844 / 1280×900 为本批选择的视口，第二十六批具体视口未确认）。本批未执行完整仓库或48场景，PR #5 未合入 main，未调整线路拓扑、SQL、PNG 规则。第二十六批基线为跨站30、本站2、净空44、缩放36/48；不将修复目标当作实测。
+
+- 第二十八批流程调整：用户要求直接提交 main，不再使用 PR。CI 47019596711 的专项测试 66/66、页面指纹及 Pages runtime build 均通过；Chromium 安装因 Ubuntu 26.04 与 Playwright 1.57.0 不兼容失败，48场景未测。独立浏览器验收工作流改为 main push / workflow_dispatch，固定 Ubuntu 24.04，不执行生产部署；Pages 仍沿用既有独立门禁及自动部署。
