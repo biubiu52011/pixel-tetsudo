@@ -1587,7 +1587,7 @@
     139.80003
    ],
    "dist": "2 min walk",
-   "desc": "南千住で一番大きな複合商業施設。スーパー、ドラッグストア、ユニクロにリーズナブルなレストランと、日常の買い物はここでだいたい済む。",
+   "desc": "南千住駅近くの日常型ショッピングセンター。食品、衣料品、生活雑貨、飲食店やクリニックが揃う。",
    "tags": [
     "all",
     "mall"
@@ -1596,11 +1596,6 @@
    "bestTime": "10:00～21:00",
    "hours": "10:00～21:00（店舗により異なる）",
    "fee": "無料",
-   "tips": [
-    "駅から徒歩2分",
-    "大型スーパーあり",
-    "雨の日でも安心"
-   ],
    "name_i18n": {
     "ja": "LaLa Terrace 南千住",
     "zh": "LaLa Terrace 南千住",
@@ -1608,10 +1603,10 @@
     "ko": "라라 테라스 미나미센쥬"
    },
    "desc_i18n": {
-    "ja": "南千住で一番大きな複合商業施設。スーパー、ドラッグストア、ユニクロにリーズナブルなレストランと、日常の買い物はここでだいたい済む。",
-    "zh": "南千住最大的复合型商业设施。超市、药妆店、优衣库和平价餐厅，日常购物在这里基本都能搞定。",
-    "en": "The largest commercial complex in Minami-Senju. Supermarket, drugstore, Uniqlo, and affordable restaurants — you can handle most daily shopping here.",
-    "ko": "미나미센쥬에서 가장 큰 복합 상업 시설. 슈퍼, 드럭스토어, 유니클로에 저렴한 레스토랑까지, 일상 쇼핑은 여기서 대부분 해결돼요."
+    "ja": "南千住駅近くの日常型ショッピングセンター。食品、衣料品、生活雑貨、飲食店やクリニックが揃う。",
+    "zh": "南千住站附近的日常购物中心，汇集食品、服饰、生活杂货、餐饮及诊所。",
+    "en": "A neighbourhood shopping centre near Minami-Senju Station, with groceries, apparel, household goods, dining and clinics.",
+    "ko": "미나미센쥬역 근처의 생활형 쇼핑센터로 식품·의류·생활잡화·식당·의원이 모여 있다."
    },
    "hours_i18n": {
     "ja": "10:00～21:00（店舗により異なる）",
@@ -1631,29 +1626,68 @@
     "en": "10:00～21:00",
     "ko": "10:00～21:00"
    },
-   "tips_i18n": {
-    "ja": [
-     "駅から徒歩2分",
-     "大型スーパーあり",
-     "雨の日でも安心"
-    ],
-    "zh": [
-     "从车站步行2分钟",
-     "有大型超市",
-     "雨天也安心"
-    ],
-    "en": [
-     "2 min walk from station",
-     "Large supermarket available",
-     "Safe even on rainy days"
-    ],
-    "ko": [
-     "역에서 도보 2분",
-     "대형 슈퍼 있음",
-     "비오는 날도 안심"
-    ]
-   },
-   "address": "東京都荒川区南千住4-7-2"
+   "address": "東京都荒川区南千住4-7-2",
+   "floorGuide": [
+    {
+     "floor": "2F",
+     "name": "衣料品・雑貨・飲食・サービス",
+     "name_i18n": {
+      "ja": "衣料品・雑貨・飲食・サービス",
+      "zh": "服饰、杂货、餐饮及服务",
+      "en": "Fashion, goods, dining & services",
+      "ko": "의류·잡화·식당·서비스"
+     },
+     "desc": "ユニクロ・しまむら・ダイソー・飲食店・クリニック",
+     "desc_i18n": {
+      "ja": "ユニクロ・しまむら・ダイソー・飲食店・クリニック",
+      "zh": "优衣库、しまむら、DAISO、餐厅、诊所",
+      "en": "UNIQLO, Shimamura, DAISO, restaurants, clinics",
+      "ko": "유니클로·시마무라·다이소·식당·의원"
+     }
+    },
+    {
+     "floor": "1F",
+     "name": "食品・生活雑貨",
+     "name_i18n": {
+      "ja": "食品・生活雑貨",
+      "zh": "食品及生活杂货",
+      "en": "Groceries & everyday goods",
+      "ko": "식품·생활잡화"
+     },
+     "desc": "リブレ京成・角上魚類・無印良品500・書店・薬局",
+     "desc_i18n": {
+      "ja": "リブレ京成・角上魚類・無印良品500・書店・薬局",
+      "zh": "Libre京成、角上鱼类、无印良品500、书店、药妆店",
+      "en": "Libre Keisei, Kakujo fish market, MUJI 500, books, drugstore",
+      "ko": "리브레 게이세이·가쿠조 수산·무인양품500·서점·드럭스토어"
+     }
+    }
+   ],
+   "facilities": [
+    {
+     "type": "toilet",
+     "floors": [
+      "1F",
+      "2F"
+     ]
+    },
+    {
+     "type": "atm",
+     "floors": [
+      "1F"
+     ],
+     "note_i18n": {
+      "ja": "みずほ銀行・セブン銀行",
+      "zh": "瑞穗银行、Seven银行",
+      "en": "Mizuho Bank and Seven Bank",
+      "ko": "미즈호은행·세븐은행"
+     }
+    }
+   ],
+   "floorGuideSources": [
+    "https://mitsui-shopping-park.com/lalat-minamisenjyu/floor/",
+    "https://mitsui-shopping-park.com/lalat-minamisenjyu/shopguide/"
+   ]
   },
   {
    "name": "Bivi 南千住",
@@ -2993,7 +3027,7 @@
     139.7091823
    ],
    "dist": "0 min walk",
-   "desc": "池袋駅西口直結のショッピングセンター。ファッションから雑貨、カフェまで揃い、雨の日でも濡れずに買い物ができる。",
+   "desc": "池袋駅西口側に直結する商業施設。ファッション、コスメ、生活雑貨、飲食、各種サービスが揃う。",
    "tags": [
     "all",
     "mall"
@@ -3002,11 +3036,6 @@
    "bestTime": "11:00～21:00",
    "hours": "11:00～21:00（店舗により異なる）",
    "fee": "無料",
-   "tips": [
-    "西口直結で雨天も安心",
-    "カフェ・レストランも充実",
-    "駅ビルなので移動に便利"
-   ],
    "name_i18n": {
     "ja": "LUMINE 池袋",
     "zh": "LUMINE 池袋",
@@ -3014,10 +3043,10 @@
     "ko": "루미네 이케부쿠로"
    },
    "desc_i18n": {
-    "ja": "池袋駅西口直結のショッピングセンター。ファッションから雑貨、カフェまで揃い、雨の日でも濡れずに買い物ができる。",
-    "zh": "与池袋站西口直通的购物中心。从时装到杂货、咖啡店应有尽有，下雨天也能不淋雨购物。",
-    "en": "A shopping center directly connected to Ikebukuro Station west exit. From fashion to sundries and cafés, you can shop without getting rained on.",
-    "ko": "이케부쿠로역 서쪽 출구와 직결된 쇼핑센터예요. 패션부터 잡화, 카페까지 갖춰져 있어 비 오는 날에도 젖지 않고 쇼핑할 수 있어요."
+    "ja": "池袋駅西口側に直結する商業施設。ファッション、コスメ、生活雑貨、飲食、各種サービスが揃う。",
+    "zh": "池袋站西口侧直连的购物中心，汇集服饰、美妆、生活杂货、餐饮及各类服务。",
+    "en": "A shopping centre connected to the west side of Ikebukuro Station, with fashion, cosmetics, lifestyle goods, dining and services.",
+    "ko": "이케부쿠로역 서쪽과 연결된 쇼핑센터로 패션·화장품·생활잡화·식당·서비스가 모여 있다."
    },
    "hours_i18n": {
     "ja": "11:00～21:00（店舗により異なる）",
@@ -3037,29 +3066,275 @@
     "en": "11:00～21:00",
     "ko": "11:00～21:00"
    },
-   "tips_i18n": {
-    "ja": [
-     "西口直結で雨天も安心",
-     "カフェ・レストランも充実",
-     "駅ビルなので移動に便利"
-    ],
-    "zh": [
-     "西口直结，雨天也安心",
-     "咖啡、餐厅选择丰富",
-     "车站大楼，出行方便"
-    ],
-    "en": [
-     "Directly connected to the west exit — safe in rain",
-     "Plenty of cafés and restaurants",
-     "Part of the station building for easy access"
-    ],
-    "ko": [
-     "서쪽 출구 직결이라 비 오는 날도 안심",
-     "카페·레스토랑도 풍부",
-     "역 빌딩이라 이동이 편리"
-    ]
-   },
-   "address": "東京都豊島区西池袋1-11-1"
+   "address": "東京都豊島区西池袋1-11-1",
+   "floorGuide": [
+    {
+     "floor": "10F",
+     "name": "医療・美容・サービス",
+     "name_i18n": {
+      "ja": "医療・美容・サービス",
+      "zh": "医疗、美容及服务",
+      "en": "Medical, beauty & services",
+      "ko": "의료·뷰티·서비스"
+     },
+     "desc": "クリニック・HIS・ABCクッキングスタジオ",
+     "desc_i18n": {
+      "ja": "クリニック・HIS・ABCクッキングスタジオ",
+      "zh": "诊所、HIS、ABC烹饪教室",
+      "en": "Clinics, HIS, ABC Cooking Studio",
+      "ko": "의원·HIS·ABC 쿠킹스튜디오"
+     }
+    },
+    {
+     "floor": "9F",
+     "name": "レストラン・屋上庭園",
+     "name_i18n": {
+      "ja": "レストラン・屋上庭園",
+      "zh": "餐厅及屋顶庭园",
+      "en": "Dining & rooftop garden",
+      "ko": "식당·옥상 정원"
+     },
+     "desc": "しゃぶしゃぶ・ビュッフェ・カフェ",
+     "desc_i18n": {
+      "ja": "しゃぶしゃぶ・ビュッフェ・カフェ",
+      "zh": "涮涮锅、自助餐、咖啡馆",
+      "en": "Shabu-shabu, buffet, cafés",
+      "ko": "샤부샤부·뷔페·카페"
+     }
+    },
+    {
+     "floor": "8F",
+     "name": "レストラン・サービス",
+     "name_i18n": {
+      "ja": "レストラン・サービス",
+      "zh": "餐厅及服务",
+      "en": "Dining & services",
+      "ko": "식당·서비스"
+     },
+     "desc": "洋食・アジア料理・商品受取カウンター",
+     "desc_i18n": {
+      "ja": "洋食・アジア料理・商品受取カウンター",
+      "zh": "西餐、亚洲料理、商品领取柜台",
+      "en": "Western and Asian dining, order pickup",
+      "ko": "양식·아시아 요리·상품 수령 카운터"
+     }
+    },
+    {
+     "floor": "7F",
+     "name": "生活雑貨・コスメ",
+     "name_i18n": {
+      "ja": "生活雑貨・コスメ",
+      "zh": "生活杂货及美妆",
+      "en": "Lifestyle goods & cosmetics",
+      "ko": "생활잡화·화장품"
+     },
+     "desc": "無印良品・カルディ・アットコスメ",
+     "desc_i18n": {
+      "ja": "無印良品・カルディ・アットコスメ",
+      "zh": "无印良品、KALDI、@cosme",
+      "en": "MUJI, KALDI, @cosme",
+      "ko": "무인양품·칼디·앳코스메"
+     }
+    },
+    {
+     "floor": "6F",
+     "name": "ファッション・書籍・カフェ",
+     "name_i18n": {
+      "ja": "ファッション・書籍・カフェ",
+      "zh": "服饰、书籍及咖啡馆",
+      "en": "Fashion, books & cafés",
+      "ko": "패션·서적·카페"
+     },
+     "desc": "衣料品・くまざわ書店・キッズスペース",
+     "desc_i18n": {
+      "ja": "衣料品・くまざわ書店・キッズスペース",
+      "zh": "服饰、熊泽书店、儿童空间",
+      "en": "Apparel, Kumazawa Books, kids' space",
+      "ko": "의류·구마자와 서점·키즈 공간"
+     }
+    },
+    {
+     "floor": "5F",
+     "name": "ファッション・雑貨",
+     "name_i18n": {
+      "ja": "ファッション・雑貨",
+      "zh": "服饰及杂货",
+      "en": "Fashion & goods",
+      "ko": "패션·잡화"
+     },
+     "desc": "婦人服・PLAZA・カフェ",
+     "desc_i18n": {
+      "ja": "婦人服・PLAZA・カフェ",
+      "zh": "女装、PLAZA、咖啡馆",
+      "en": "Womenswear, PLAZA, cafés",
+      "ko": "여성복·PLAZA·카페"
+     }
+    },
+    {
+     "floor": "4F",
+     "name": "ファッション・コスメ",
+     "name_i18n": {
+      "ja": "ファッション・コスメ",
+      "zh": "服饰及美妆",
+      "en": "Fashion & cosmetics",
+      "ko": "패션·화장품"
+     },
+     "desc": "衣料品・靴・アクセサリー",
+     "desc_i18n": {
+      "ja": "衣料品・靴・アクセサリー",
+      "zh": "服饰、鞋履、配饰",
+      "en": "Apparel, shoes, accessories",
+      "ko": "의류·신발·액세서리"
+     }
+    },
+    {
+     "floor": "3F",
+     "name": "ファッション",
+     "name_i18n": {
+      "ja": "ファッション",
+      "zh": "服饰",
+      "en": "Fashion",
+      "ko": "패션"
+     },
+     "desc": "婦人服・バッグ・免税カウンター",
+     "desc_i18n": {
+      "ja": "婦人服・バッグ・免税カウンター",
+      "zh": "女装、包袋、免税柜台",
+      "en": "Womenswear, bags, tax-free counter",
+      "ko": "여성복·가방·면세 카운터"
+     }
+    },
+    {
+     "floor": "2F",
+     "name": "ファッション・カフェ",
+     "name_i18n": {
+      "ja": "ファッション・カフェ",
+      "zh": "服饰及咖啡馆",
+      "en": "Fashion & cafés",
+      "ko": "패션·카페"
+     },
+     "desc": "衣料品・靴・スターバックス",
+     "desc_i18n": {
+      "ja": "衣料品・靴・スターバックス",
+      "zh": "服饰、鞋履、星巴克",
+      "en": "Apparel, footwear, Starbucks",
+      "ko": "의류·신발·스타벅스"
+     }
+    },
+    {
+     "floor": "1F",
+     "name": "ファッション・カフェ",
+     "name_i18n": {
+      "ja": "ファッション・カフェ",
+      "zh": "服饰及咖啡馆",
+      "en": "Fashion & cafés",
+      "ko": "패션·카페"
+     },
+     "desc": "BEAMS・HARBS・タリーズ",
+     "desc_i18n": {
+      "ja": "BEAMS・HARBS・タリーズ",
+      "zh": "BEAMS、HARBS、Tully's",
+      "en": "BEAMS, HARBS, Tully's",
+      "ko": "빔스·하브스·털리스"
+     }
+    },
+    {
+     "floor": "B1F",
+     "name": "ファッション・コスメ",
+     "name_i18n": {
+      "ja": "ファッション・コスメ",
+      "zh": "服饰及美妆",
+      "en": "Fashion & cosmetics",
+      "ko": "패션·화장품"
+     },
+     "desc": "衣料品・化粧品・フラワーショップ",
+     "desc_i18n": {
+      "ja": "衣料品・化粧品・フラワーショップ",
+      "zh": "服饰、美妆、花店",
+      "en": "Apparel, cosmetics, florist",
+      "ko": "의류·화장품·꽃집"
+     }
+    }
+   ],
+   "facilities": [
+    {
+     "type": "info",
+     "floors": [
+      "B1F"
+     ]
+    },
+    {
+     "type": "stroller",
+     "floors": [
+      "B1F"
+     ]
+    },
+    {
+     "type": "toilet",
+     "floors": [
+      "B1F",
+      "2F",
+      "3F",
+      "4F",
+      "5F",
+      "6F",
+      "7F",
+      "8F",
+      "9F",
+      "10F"
+     ]
+    },
+    {
+     "type": "accessible_toilet",
+     "floors": [
+      "8F",
+      "10F"
+     ],
+     "note_i18n": {
+      "ja": "オストメイト対応",
+      "zh": "支持造口护理",
+      "en": "Ostomy facilities",
+      "ko": "오스트메이트 지원"
+     }
+    },
+    {
+     "type": "nursing",
+     "floors": [
+      "6F"
+     ],
+     "note_i18n": {
+      "ja": "TULLY’S COFFEE with U内",
+      "zh": "TULLY’S COFFEE with U店内",
+      "en": "Inside TULLY’S COFFEE with U",
+      "ko": "TULLY’S COFFEE with U 내부"
+     }
+    },
+    {
+     "type": "nursing",
+     "floors": [
+      "8F"
+     ]
+    },
+    {
+     "type": "atm",
+     "floors": [
+      "1F",
+      "8F"
+     ]
+    },
+    {
+     "type": "station",
+     "floors": [
+      "B1F",
+      "2F"
+     ]
+    }
+   ],
+   "floorGuideSources": [
+    "https://www.lumine.ne.jp/ikebukuro/floorguide/",
+    "https://www.lumine.ne.jp/ikebukuro/information/",
+    "https://www.lumine.ne.jp/uploads/pdfs/lumine/000064/000064/261101.pdf"
+   ]
   },
   {
    "name": "東京スカイツリー",
