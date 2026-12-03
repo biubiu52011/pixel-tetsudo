@@ -68,6 +68,33 @@ test('reclassified legacy detail URLs redirect once by unique name or ID', () =>
     assert.deepEqual(result.redirects,['tourism-'+type+'.html'+query+'#details']);
     assert.deepEqual(result.renders,[]);
   }
+  // Regression against all 22 real migrated catalog records, not just synthetic fixtures.
+  const migrated = {
+    'shop:spot': ['乙女ロード (Otome Road)','ギャラクシティ','豊洲市場','築地場外市場','かっぱ橋道具街','神保町古書店街','アメヤ横丁','自由が丘','神楽坂','日比谷図書文化館','魔法の文学館','国立印刷局 東京工場'],
+    'spot:shop': ['あぶまた味噌','ストックプラス','HININE NOTE（ハイナインノート）','やげん堀 新仲見世本店','AFRIKA ROSE/アフリカの花屋','TOSPA（トスパ）','不二茶','麻布十番 麻の葉','松崎大包堂'],
+    'shop:event': ['パレスサイクリング']
+  };
+  assert.equal(Object.values(migrated).flat().length,22);
+  for (const [transition, names] of Object.entries(migrated)) {
+    const [from,to] = transition.split(':');
+    for (const name of names) {
+      const record=find(name);
+      assert.equal(getType(record),to,name);
+      const variants=new Set([name,...['ja','zh','en','ko'].map(lang=>{
+        assert.ok(record.name_i18n?.[lang],name+' '+lang);
+        return record.name_i18n[lang];
+      })]);
+      for (const variant of variants) {
+        const query='?station=Test&index=999&name='+encodeURIComponent(variant)+'&legacy=1';
+        const result=boot(from,query,data.spots);
+        assert.deepEqual(result.redirects,['tourism-'+to+'.html'+query+'#details'],name+' '+variant);
+        assert.deepEqual(result.renders,[],name);
+        const destination=boot(to,query,data.spots);
+        assert.deepEqual(destination.redirects,[],name);
+        assert.deepEqual(destination.renders,[name],name+' '+variant);
+      }
+    }
+  }
   assert.deepEqual(boot('spot','?id=s&name=Place',records).redirects,['tourism-shop.html?id=s&name=Place#details']);
   assert.deepEqual(boot('spot','?name=Place',records).renders,['Place']);
   for (const result of [boot('spot','?name=Missing&index=0',records),boot('spot','?id=missing&name=Shop',records),
