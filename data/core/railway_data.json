@@ -17469,106 +17469,6 @@
     "CDE-Tokawa": {
       "lat": 35.699315,
       "lng": 140.857345
-    },
-    "KTR-Nishi-Toride": {
-      "lat": 35.90859,
-      "lng": 140.059435
-    },
-    "KTR-Terahara": {
-      "lat": 35.91172,
-      "lng": 140.054805
-    },
-    "KTR-Shin-Toride": {
-      "lat": 35.91766,
-      "lng": 140.04216
-    },
-    "KTR-Yumemino": {
-      "lat": 35.920914,
-      "lng": 140.035132
-    },
-    "KTR-Inatoi": {
-      "lat": 35.92612,
-      "lng": 140.02269
-    },
-    "KTR-Togashira": {
-      "lat": 35.929365,
-      "lng": 140.0143
-    },
-    "KTR-Minami-Moriya": {
-      "lat": 35.93409,
-      "lng": 140.00276
-    },
-    "KTR-Shin-Moriya": {
-      "lat": 35.966375,
-      "lng": 139.985783
-    },
-    "KTR-Kokinu": {
-      "lat": 35.98114,
-      "lng": 139.98335
-    },
-    "KTR-Mitsukaido": {
-      "lat": 36.01782,
-      "lng": 139.991395
-    },
-    "KTR-Kita-Mitsukaido": {
-      "lat": 36.03209,
-      "lng": 139.992835
-    },
-    "KTR-Nakatsuma": {
-      "lat": 36.047275,
-      "lng": 139.990705
-    },
-    "KTR-Mitsuma": {
-      "lat": 36.07346,
-      "lng": 139.983105
-    },
-    "KTR-Minami-Ishige": {
-      "lat": 36.102315,
-      "lng": 139.973945
-    },
-    "KTR-Ishige": {
-      "lat": 36.117055,
-      "lng": 139.974385
-    },
-    "KTR-Tamamura": {
-      "lat": 36.135515,
-      "lng": 139.969965
-    },
-    "KTR-Sodo": {
-      "lat": 36.15362,
-      "lng": 139.97059
-    },
-    "KTR-Shimotsuma": {
-      "lat": 36.182285,
-      "lng": 139.96448
-    },
-    "KTR-Daiho": {
-      "lat": 36.20316,
-      "lng": 139.97019
-    },
-    "KTR-Tobanoe": {
-      "lat": 36.22323,
-      "lng": 139.976285
-    },
-    "KTR-Kurogo": {
-      "lat": 36.2472,
-      "lng": 139.975
-    },
-    "KTR-Otago": {
-      "lat": 36.27827,
-      "lng": 139.959715
-    },
-    "KTR-Sanuki": {
-      "lat": 35.929405,
-      "lng": 140.13826
-    },
-    "KTR-Ireji": {
-      "lat": 35.919015,
-      "lng": 140.15724
-    },
-    "KTR-Ryugasaki": {
-      "lat": 35.908555,
-      "lng": 140.17889
     }
   },
   "lines": {
@@ -19854,19 +19754,6 @@
           "toStation": "Matsudo",
           "type": "out",
           "note": ""
-        },
-        {
-          "station": "Toride",
-          "lineId": "KantoJoso",
-          "type": "out",
-          "note": ""
-        },
-        {
-          "station": "Ryugasaki",
-          "lineId": "KantoRyugasaki",
-          "type": "out",
-          "note": "関東鉄道佐貫駅",
-          "toStation": "KTR-Sanuki"
         }
       ],
       "nameZh": "常磐快速线",
@@ -22195,12 +22082,6 @@
           "station": "Kanamachi",
           "lineId": "KeiseiKanamachi",
           "toStation": "Keisei-Kanamachi",
-          "type": "out",
-          "note": ""
-        },
-        {
-          "station": "Toride",
-          "lineId": "KantoJoso",
           "type": "out",
           "note": ""
         }
@@ -34449,12 +34330,6 @@
           "lineId": "JobanMain",
           "type": "in",
           "note": ""
-        },
-        {
-          "station": "Shimodate",
-          "lineId": "KantoJoso",
-          "type": "out",
-          "note": ""
         }
       ],
       "nameZh": "水户线",
@@ -38575,13 +38450,6 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.mir.co.jp/route_map/akihabara/"
-        },
-        {
-          "station": "Moriya",
-          "lineId": "KantoJoso",
-          "type": "out",
-          "note": "",
-          "passengerOnly": true
         }
       ],
       "nameZh": "筑波快线",
@@ -43231,19 +43099,6 @@
           "lineId": "OaraiKashima",
           "type": "out",
           "note": ""
-        },
-        {
-          "station": "Toride",
-          "lineId": "KantoJoso",
-          "type": "out",
-          "note": ""
-        },
-        {
-          "station": "Ryugasaki",
-          "lineId": "KantoRyugasaki",
-          "type": "out",
-          "note": "関東鉄道佐貫駅",
-          "toStation": "KTR-Sanuki"
         }
       ],
       "nameZh": "常磐线",
@@ -56027,14 +55882,7 @@
       ],
       "durations": [],
       "throughServices": [],
-      "transferStations": [
-        {
-          "station": "Shimodate",
-          "lineId": "KantoJoso",
-          "type": "out",
-          "note": ""
-        }
-      ],
+      "transferStations": [],
       "presentation": {
         "code": "",
         "nameJa": "真岡線",
@@ -56286,165 +56134,6 @@
       "sourceQuality": "official_station_order_mlit2024_coords",
       "operatingPrefectures": [
         "Chiba"
-      ]
-    },
-    "KantoJoso": {
-      "name": "KantoJoso",
-      "nameJa": "常総線",
-      "nameZh": "常总线",
-      "nameEn": "Joso Line",
-      "nameKo": "조소선",
-      "code": "",
-      "color": "#777777",
-      "operator": "KantoRailway",
-      "region": "Kanto Area",
-      "type": "straight",
-      "image": "",
-      "durationTotalMin": null,
-      "branchOf": null,
-      "stations": [
-        "Toride",
-        "KTR-Nishi-Toride",
-        "KTR-Terahara",
-        "KTR-Shin-Toride",
-        "KTR-Yumemino",
-        "KTR-Inatoi",
-        "KTR-Togashira",
-        "KTR-Minami-Moriya",
-        "Moriya",
-        "KTR-Shin-Moriya",
-        "KTR-Kokinu",
-        "KTR-Mitsukaido",
-        "KTR-Kita-Mitsukaido",
-        "KTR-Nakatsuma",
-        "KTR-Mitsuma",
-        "KTR-Minami-Ishige",
-        "KTR-Ishige",
-        "KTR-Tamamura",
-        "KTR-Sodo",
-        "KTR-Shimotsuma",
-        "KTR-Daiho",
-        "KTR-Tobanoe",
-        "KTR-Kurogo",
-        "KTR-Otago",
-        "Shimodate"
-      ],
-      "durations": [],
-      "throughServices": [],
-      "transferStations": [
-        {
-          "station": "Toride",
-          "lineId": "Joban",
-          "type": "out",
-          "note": ""
-        },
-        {
-          "station": "Toride",
-          "lineId": "JobanLocal",
-          "type": "out",
-          "note": ""
-        },
-        {
-          "station": "Toride",
-          "lineId": "JobanMain",
-          "type": "out",
-          "note": ""
-        },
-        {
-          "station": "Moriya",
-          "lineId": "TsukubaExpress",
-          "type": "out",
-          "note": "",
-          "passengerOnly": true
-        },
-        {
-          "station": "Shimodate",
-          "lineId": "Mito",
-          "type": "out",
-          "note": ""
-        },
-        {
-          "station": "Shimodate",
-          "lineId": "Moka",
-          "type": "out",
-          "note": ""
-        }
-      ],
-      "presentation": {
-        "code": "",
-        "nameJa": "常総線",
-        "nameZh": "常总线",
-        "nameEn": "Joso Line",
-        "nameKo": "조소선",
-        "color": "#777777",
-        "icon": "",
-        "order": 1,
-        "lineIds": [
-          "KantoJoso"
-        ],
-        "operatorGroup": "KANTO_RAILWAY"
-      },
-      "timetableDataStatus": "station_topology_only",
-      "sourceQuality": "official_station_order_mlit2024_coords",
-      "operatingPrefectures": [
-        "Ibaraki"
-      ]
-    },
-    "KantoRyugasaki": {
-      "name": "KantoRyugasaki",
-      "nameJa": "竜ヶ崎線",
-      "nameZh": "龙崎线",
-      "nameEn": "Ryugasaki Line",
-      "nameKo": "류가사키선",
-      "code": "",
-      "color": "#777777",
-      "operator": "KantoRailway",
-      "region": "Kanto Area",
-      "type": "straight",
-      "image": "",
-      "durationTotalMin": null,
-      "branchOf": null,
-      "stations": [
-        "KTR-Sanuki",
-        "KTR-Ireji",
-        "KTR-Ryugasaki"
-      ],
-      "durations": [],
-      "throughServices": [],
-      "transferStations": [
-        {
-          "station": "KTR-Sanuki",
-          "lineId": "Joban",
-          "type": "out",
-          "note": "JR龍ケ崎市駅",
-          "toStation": "Ryugasaki"
-        },
-        {
-          "station": "KTR-Sanuki",
-          "lineId": "JobanMain",
-          "type": "out",
-          "note": "JR龍ケ崎市駅",
-          "toStation": "Ryugasaki"
-        }
-      ],
-      "presentation": {
-        "code": "",
-        "nameJa": "竜ヶ崎線",
-        "nameZh": "龙崎线",
-        "nameEn": "Ryugasaki Line",
-        "nameKo": "류가사키선",
-        "color": "#777777",
-        "icon": "",
-        "order": 2,
-        "lineIds": [
-          "KantoRyugasaki"
-        ],
-        "operatorGroup": "KANTO_RAILWAY"
-      },
-      "timetableDataStatus": "station_topology_only",
-      "sourceQuality": "official_station_order_mlit2024_coords",
-      "operatingPrefectures": [
-        "Ibaraki"
       ]
     }
   },
@@ -60764,8 +60453,7 @@
     "Toride": [
       "Joban",
       "JobanLocal",
-      "JobanMain",
-      "KantoJoso"
+      "JobanMain"
     ],
     "Hatchobori": [
       "Keiyo",
@@ -66362,8 +66050,7 @@
       "TsukubaExpress"
     ],
     "Moriya": [
-      "TsukubaExpress",
-      "KantoJoso"
+      "TsukubaExpress"
     ],
     "Banpaku-Kinen-Kouen": [
       "TsukubaExpress"
@@ -74857,8 +74544,7 @@
       "WataraseKeikoku"
     ],
     "Shimodate": [
-      "Moka",
-      "KantoJoso"
+      "Moka"
     ],
     "MR-Shimodate-Niko-mae": [
       "Moka"
@@ -75033,81 +74719,6 @@
     ],
     "CDE-Tokawa": [
       "ChoshiElectric"
-    ],
-    "KTR-Nishi-Toride": [
-      "KantoJoso"
-    ],
-    "KTR-Terahara": [
-      "KantoJoso"
-    ],
-    "KTR-Shin-Toride": [
-      "KantoJoso"
-    ],
-    "KTR-Yumemino": [
-      "KantoJoso"
-    ],
-    "KTR-Inatoi": [
-      "KantoJoso"
-    ],
-    "KTR-Togashira": [
-      "KantoJoso"
-    ],
-    "KTR-Minami-Moriya": [
-      "KantoJoso"
-    ],
-    "KTR-Shin-Moriya": [
-      "KantoJoso"
-    ],
-    "KTR-Kokinu": [
-      "KantoJoso"
-    ],
-    "KTR-Mitsukaido": [
-      "KantoJoso"
-    ],
-    "KTR-Kita-Mitsukaido": [
-      "KantoJoso"
-    ],
-    "KTR-Nakatsuma": [
-      "KantoJoso"
-    ],
-    "KTR-Mitsuma": [
-      "KantoJoso"
-    ],
-    "KTR-Minami-Ishige": [
-      "KantoJoso"
-    ],
-    "KTR-Ishige": [
-      "KantoJoso"
-    ],
-    "KTR-Tamamura": [
-      "KantoJoso"
-    ],
-    "KTR-Sodo": [
-      "KantoJoso"
-    ],
-    "KTR-Shimotsuma": [
-      "KantoJoso"
-    ],
-    "KTR-Daiho": [
-      "KantoJoso"
-    ],
-    "KTR-Tobanoe": [
-      "KantoJoso"
-    ],
-    "KTR-Kurogo": [
-      "KantoJoso"
-    ],
-    "KTR-Otago": [
-      "KantoJoso"
-    ],
-    "KTR-Sanuki": [
-      "KantoRyugasaki"
-    ],
-    "KTR-Ireji": [
-      "KantoRyugasaki"
-    ],
-    "KTR-Ryugasaki": [
-      "KantoRyugasaki"
     ]
   },
   "lineStationOrder": {
@@ -81216,38 +80827,6 @@
       "CDE-Kimigahama": 7,
       "CDE-Inubo": 8,
       "CDE-Tokawa": 9
-    },
-    "KantoJoso": {
-      "Toride": 0,
-      "KTR-Nishi-Toride": 1,
-      "KTR-Terahara": 2,
-      "KTR-Shin-Toride": 3,
-      "KTR-Yumemino": 4,
-      "KTR-Inatoi": 5,
-      "KTR-Togashira": 6,
-      "KTR-Minami-Moriya": 7,
-      "Moriya": 8,
-      "KTR-Shin-Moriya": 9,
-      "KTR-Kokinu": 10,
-      "KTR-Mitsukaido": 11,
-      "KTR-Kita-Mitsukaido": 12,
-      "KTR-Nakatsuma": 13,
-      "KTR-Mitsuma": 14,
-      "KTR-Minami-Ishige": 15,
-      "KTR-Ishige": 16,
-      "KTR-Tamamura": 17,
-      "KTR-Sodo": 18,
-      "KTR-Shimotsuma": 19,
-      "KTR-Daiho": 20,
-      "KTR-Tobanoe": 21,
-      "KTR-Kurogo": 22,
-      "KTR-Otago": 23,
-      "Shimodate": 24
-    },
-    "KantoRyugasaki": {
-      "KTR-Sanuki": 0,
-      "KTR-Ireji": 1,
-      "KTR-Ryugasaki": 2
     }
   },
   "line_types": {

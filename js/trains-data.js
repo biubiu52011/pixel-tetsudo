@@ -607,7 +607,7 @@ function _getTransferMap(lineId, staticRevision) {
     map[t.station].push({
       lineId: t.lineId, image: img, name: nm, operator: tl.operator || "",
       code: tl.code || "",
-      color: (window.LineOperationSystemsResolveColor && window.LineOperationSystemsResolveColor(t.lineId)) || tl.color || "", type: t.type === "out" ? "out" : "in", note: t.note || "", toStation: t.toStation || "", passengerOnly: t.passengerOnly === true
+      color: (window.LineOperationSystemsResolveColor && window.LineOperationSystemsResolveColor(t.lineId)) || tl.color || "", type: t.type === "out" ? "out" : "in", note: t.note || "", toStation: t.toStation || ""
     });
   }
   // 声明可能只存在于来源线路。将其镜像到目标
@@ -644,7 +644,7 @@ function _getTransferMap(lineId, staticRevision) {
         lineId: sourceId, image: sourceImg, name: sourceName, operator: sourceLine.operator || "",
         code: sourceLine.code || "",
         color: (window.LineOperationSystemsResolveColor && window.LineOperationSystemsResolveColor(sourceId)) || sourceLine.color || "",
-        type: t.type === "out" ? "out" : "in", note: t.note || "", toStation: t.station || "", passengerOnly: t.passengerOnly === true
+        type: t.type === "out" ? "out" : "in", note: t.note || "", toStation: t.station || ""
       });
     });
   });
