@@ -389,6 +389,17 @@
   // 楼层导览由共享组件渲染，设施仅按明确楼层关联。
   var FLOOR_ICONS = {"info":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6m0-10h.01\"/>","accessible_toilet":"<circle cx=\"12\" cy=\"4\" r=\"2\"/><path d=\"M10 8v6h6l3 5m-9-9a6 6 0 1 0 5 9M10 10h7\"/>","toilet":"<path d=\"M5 3h5v8H5zM10 11h10c0 5-3 7-6 7v3h-5v-4c-3-1-4-3-4-6\"/>","nursing":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M7 13c-3 1-3 6 0 7h10c3-1 3-6 0-7M10 8h.01m4 0h.01\"/>","stroller":"<path d=\"M3 4h3l4 12h9l3-9H8M12 7V3a8 8 0 0 1 8 8\"/><circle cx=\"11\" cy=\"20\" r=\"2\"/><circle cx=\"19\" cy=\"20\" r=\"2\"/>","station":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"15\" rx=\"3\"/><path d=\"M5 10h14M9 21l2-3m4 3-2-3M9 14h.01m6 0h.01\"/>","locker":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M12 3v18M9 12h.01m6 0h.01\"/>","atm":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 8h10M7 12h10M9 16h6\"/>"};
   function buildFloorGuideHtml(spot) {
+    if (!spot) return '';
+    if (Array.isArray(spot.floorGuideBuildings) && spot.floorGuideBuildings.length) {
+      return spot.floorGuideBuildings.map(function(building) {
+        if (!building || !getI18nField(building,'name')) return '';
+        return buildSingleFloorGuideHtml(building, getI18nField(building,'name'));
+      }).join('');
+    }
+    return buildSingleFloorGuideHtml(spot, '');
+  }
+
+  function buildSingleFloorGuideHtml(spot, buildingName) {
     if (!spot || !Array.isArray(spot.floorGuide)) return '';
     var facilities = Array.isArray(spot.facilities) ? spot.facilities : [];
     var used = Object.create(null), seen = Object.create(null);
@@ -397,9 +408,9 @@
     }
     function label(type) { return t('detail.facility_' + type); }
     var rows = spot.floorGuide.filter(function(row) {
-      return row && typeof row.floor === 'string' && /^(?:B[1-9][0-9]*F|[1-9][0-9]*F|RF)$/.test(row.floor) && getI18nField(row,'name');
+      return row && typeof row.floor === 'string' && /^(?:B[1-9][0-9]*F|M[1-9][0-9]*F|[1-9][0-9]*F|RF)$/.test(row.floor) && getI18nField(row,'name');
     }).slice().sort(function(a,b) {
-      function rank(f) { return f === 'RF' ? 10000 : f.charAt(0) === 'B' ? -parseInt(f.slice(1),10) : parseInt(f,10); }
+      function rank(f) { return f === 'RF' ? 10000 : f.charAt(0) === 'B' ? -parseInt(f.slice(1),10) : f.charAt(0) === 'M' ? parseInt(f.slice(1),10) - 0.5 : parseInt(f,10); }
       return rank(b.floor) - rank(a.floor);
     }).map(function(row) {
       if (seen[row.floor]) return '';
@@ -421,7 +432,7 @@
     }).join('');
     if (!rows) return '';
     var legend = Object.keys(used).map(function(type){return '<span>' + icon(type) + escapeHtml(label(type)) + '</span>';}).join('');
-    return '<section class="article-section floor-guide"><h3 class="section-heading">' + escapeHtml(t('detail.floor_guide')) + '</h3><ol class="floor-list">' + rows + '</ol>' + (legend ? '<div class="floor-legend">' + legend + '</div>' : '') + '</section>';
+    return '<section class="article-section floor-guide"><h3 class="section-heading">' + escapeHtml(t('detail.floor_guide') + (buildingName ? ' — ' + buildingName : '')) + '</h3><ol class="floor-list">' + rows + '</ol>' + (legend ? '<div class="floor-legend">' + legend + '</div>' : '') + '</section>';
   }
 
   // 返回按钮回到来源一览页（home 观光模块），不依赖浏览器历史状态。
