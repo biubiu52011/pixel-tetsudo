@@ -1032,20 +1032,15 @@
     139.711139
    ],
    "dist": "1 min walk",
-   "desc": "東口直結。日本でも有数の売り場面積を誇る百貨店。地下食品街（デパチカ）は東京でもトップクラスの品揃えで、屋上の庭園も穴場。",
+   "desc": "池袋駅東口側の百貨店。本館の売場を案内。別館は無印良品などが入る別施設区画。改装中の売場は営業状況に注意。",
    "tags": [
     "all",
     "mall"
    ],
    "image": "../images/観光地/西武百貨店 池袋本店.jpg",
-   "bestTime": "10:00～21:00",
-   "hours": "10:00～21:00（一部店舗異なる）",
+   "bestTime": "10:00–20:00",
+   "hours": "本館10:00～20:00／地下食品 月～土10:00～21:00・日祝10:00～20:00（例外あり）",
    "fee": "無料",
-   "tips": [
-    "東口直結",
-    "地下食品街が充実",
-    "屋上庭園は穴場"
-   ],
    "name_i18n": {
     "ja": "西武百貨店 池袋本店",
     "zh": "西武百货 池袋本店",
@@ -1053,16 +1048,16 @@
     "ko": "세이백화점 이케부쿠로 본점"
    },
    "desc_i18n": {
-    "ja": "東口直結。日本でも有数の売り場面積を誇る百貨店。地下食品街（デパチカ）は東京でもトップクラスの品揃えで、屋上の庭園も穴場。",
-    "zh": "东口直结。日本营业面积数一数二的百货店。地下食品街（Depachika）是东京顶级水平的商品阵容，屋顶花园也是小众好去处。",
-    "en": "Directly connected to the east exit. One of Japans largest department stores by floor area. The basement food hall (Depachika) is among Tokyos best, and the rooftop garden is a hidden gem.",
-    "ko": "동쪽 출구 직결. 일본에서도 손꼽히는 매장 면적을 자랑하는 백화점. 지하 식품가(데파치카)는 도쿄에서도 최고 수준의 품목을 갖췄고, 옥상 정원도 숨은 명소예요."
+    "ja": "池袋駅東口側の百貨店。本館の売場を案内。別館は無印良品などが入る別施設区画。改装中の売場は営業状況に注意。",
+    "zh": "池袋站东口侧百货店。以下为本馆导览，别馆有无印良品等独立区域；改装区域请留意营业情况。",
+    "en": "A department store on the east side of Ikebukuro Station. This guide covers the main building; the annex includes MUJI and other services. Check renovation-related changes.",
+    "ko": "이케부쿠로역 동쪽의 백화점. 본관 안내이며 별관에는 무인양품 등이 있다. 개장 공사에 따른 영업 변경에 유의."
    },
    "hours_i18n": {
-    "ja": "10:00～21:00（一部店舗異なる）",
-    "zh": "10:00～21:00（部分店铺不同）",
-    "en": "10:00～21:00（Some stores differ）",
-    "ko": "10:00～21:00（일부 점포 상이）"
+    "ja": "本館10:00～20:00／地下食品 月～土10:00～21:00・日祝10:00～20:00（例外あり）",
+    "zh": "本馆10:00～20:00；地下食品区周一至周六10:00～21:00、周日及节假日10:00～20:00（部分例外）",
+    "en": "Main building 10:00–20:00; basement food Mon–Sat 10:00–21:00, Sun/holidays 10:00–20:00 (exceptions apply)",
+    "ko": "본관 10:00~20:00 / 지하 식품 월~토 10:00~21:00, 일·공휴일 10:00~20:00(예외 있음)"
    },
    "fee_i18n": {
     "ja": "無料",
@@ -1071,34 +1066,216 @@
     "ko": "무료"
    },
    "bestTime_i18n": {
-    "ja": "10:00～21:00",
-    "zh": "10:00～21:00",
-    "en": "10:00～21:00",
-    "ko": "10:00～21:00"
+    "ja": "10:00–20:00",
+    "zh": "10:00–20:00",
+    "en": "10:00–20:00",
+    "ko": "10:00–20:00"
    },
-   "tips_i18n": {
-    "ja": [
-     "東口直結",
-     "地下食品街が充実",
-     "屋上庭園は穴場"
-    ],
-    "zh": [
-     "东口直结",
-     "地下食品街丰富",
-     "屋顶庭院是小众好去处"
-    ],
-    "en": [
-     "Direct east exit access",
-     "Well-stocked basement food hall",
-     "Rooftop garden is a hidden gem"
-    ],
-    "ko": [
-     "동쪽 출구 직결",
-     "지하 식품가 풍부",
-     "옥상 정원은 숨은 명소"
-    ]
-   },
-   "address": "東京都豊島区南池袋1-28-1"
+   "address": "東京都豊島区南池袋1-28-1",
+   "floorGuide": [
+    {
+     "floor": "8F",
+     "name": "改装・開業予定",
+     "name_i18n": {
+      "ja": "改装・開業予定",
+      "zh": "改装及计划开放",
+      "en": "Renovation / planned opening",
+      "ko": "리뉴얼·개장 예정"
+     },
+     "desc": "2026年12月9日予定：ファッション・生活用品・アート",
+     "desc_i18n": {
+      "ja": "2026年12月9日予定：ファッション・生活用品・アート",
+      "zh": "计划2026年12月9日开放：服饰、生活用品、艺术",
+      "en": "Planned 9 Dec 2026: fashion, lifestyle, art",
+      "ko": "2026년 12월 9일 예정: 패션·생활용품·아트"
+     }
+    },
+    {
+     "floor": "7F",
+     "name": "ファッション・雑貨",
+     "name_i18n": {
+      "ja": "ファッション・雑貨",
+      "zh": "服饰及杂货",
+      "en": "Fashion & goods",
+      "ko": "패션·잡화"
+     },
+     "desc": "トミー ヒルフィガー・靴・衣料品",
+     "desc_i18n": {
+      "ja": "トミー ヒルフィガー・靴・衣料品",
+      "zh": "Tommy Hilfiger、鞋履、服饰",
+      "en": "Tommy Hilfiger, shoes, apparel",
+      "ko": "타미 힐피거·신발·의류"
+     }
+    },
+    {
+     "floor": "6F",
+     "name": "ブランド・美容",
+     "name_i18n": {
+      "ja": "ブランド・美容",
+      "zh": "品牌服饰及美容",
+      "en": "Designer fashion & beauty",
+      "ko": "브랜드·뷰티"
+     },
+     "desc": "衣料品・美容室・カフェ",
+     "desc_i18n": {
+      "ja": "衣料品・美容室・カフェ",
+      "zh": "服饰、美容室、咖啡馆",
+      "en": "Apparel, hair salon, cafés",
+      "ko": "의류·미용실·카페"
+     }
+    },
+    {
+     "floor": "5F",
+     "name": "宝飾・時計",
+     "name_i18n": {
+      "ja": "宝飾・時計",
+      "zh": "珠宝及钟表",
+      "en": "Jewellery & watches",
+      "ko": "주얼리·시계"
+     },
+     "desc": "ジュエリー・クリスタル・眼鏡",
+     "desc_i18n": {
+      "ja": "ジュエリー・クリスタル・眼鏡",
+      "zh": "珠宝、水晶、眼镜",
+      "en": "Jewellery, crystal, eyewear",
+      "ko": "주얼리·크리스털·안경"
+     }
+    },
+    {
+     "floor": "4F",
+     "name": "ブランド服飾",
+     "name_i18n": {
+      "ja": "ブランド服飾",
+      "zh": "品牌服饰",
+      "en": "Designer fashion",
+      "ko": "브랜드 패션"
+     },
+     "desc": "衣料品・靴・バッグ",
+     "desc_i18n": {
+      "ja": "衣料品・靴・バッグ",
+      "zh": "服饰、鞋履、包袋",
+      "en": "Apparel, shoes, bags",
+      "ko": "의류·신발·가방"
+     }
+    },
+    {
+     "floor": "3F",
+     "name": "コスメ",
+     "name_i18n": {
+      "ja": "コスメ",
+      "zh": "美妆",
+      "en": "Cosmetics",
+      "ko": "화장품"
+     },
+     "desc": "国内外の化粧品ブランド",
+     "desc_i18n": {
+      "ja": "国内外の化粧品ブランド",
+      "zh": "国内外美妆品牌",
+      "en": "Japanese and international cosmetics",
+      "ko": "국내외 화장품 브랜드"
+     }
+    },
+    {
+     "floor": "2F",
+     "name": "ブランド服飾",
+     "name_i18n": {
+      "ja": "ブランド服飾",
+      "zh": "品牌服饰",
+      "en": "Designer fashion",
+      "ko": "브랜드 패션"
+     },
+     "desc": "衣料品・バッグ・旅行用品",
+     "desc_i18n": {
+      "ja": "衣料品・バッグ・旅行用品",
+      "zh": "服饰、包袋、旅行用品",
+      "en": "Apparel, bags, travel goods",
+      "ko": "의류·가방·여행용품"
+     }
+    },
+    {
+     "floor": "1F",
+     "name": "ブランド・香水",
+     "name_i18n": {
+      "ja": "ブランド・香水",
+      "zh": "品牌服饰及香水",
+      "en": "Designer fashion & fragrance",
+      "ko": "브랜드·향수"
+     },
+     "desc": "ファッション・フレグランス",
+     "desc_i18n": {
+      "ja": "ファッション・フレグランス",
+      "zh": "服饰、香水",
+      "en": "Fashion, fragrances",
+      "ko": "패션·향수"
+     }
+    },
+    {
+     "floor": "B1F",
+     "name": "菓子・ギフト",
+     "name_i18n": {
+      "ja": "菓子・ギフト",
+      "zh": "糕点及礼品",
+      "en": "Sweets & gifts",
+      "ko": "과자·선물"
+     },
+     "desc": "和洋菓子・手土産",
+     "desc_i18n": {
+      "ja": "和洋菓子・手土産",
+      "zh": "日西式糕点、伴手礼",
+      "en": "Japanese and Western sweets, gifts",
+      "ko": "화과자·양과자·선물"
+     }
+    },
+    {
+     "floor": "B2F",
+     "name": "惣菜・弁当",
+     "name_i18n": {
+      "ja": "惣菜・弁当",
+      "zh": "熟食及便当",
+      "en": "Deli & bento",
+      "ko": "반찬·도시락"
+     },
+     "desc": "総菜・弁当・食品",
+     "desc_i18n": {
+      "ja": "総菜・弁当・食品",
+      "zh": "熟食、便当、食品",
+      "en": "Prepared foods, bento, groceries",
+      "ko": "반찬·도시락·식품"
+     }
+    }
+   ],
+   "facilities": [
+    {
+     "type": "info",
+     "floors": [
+      "B1F"
+     ],
+     "note_i18n": {
+      "ja": "南口（クラブ・オンゲート）",
+      "zh": "南口（Club On Gate）",
+      "en": "South entrance (Club On Gate)",
+      "ko": "남쪽 입구(클럽 온 게이트)"
+     }
+    },
+    {
+     "type": "locker",
+     "floors": [
+      "B2F"
+     ],
+     "note_i18n": {
+      "ja": "冷蔵・200円・当日限り",
+      "zh": "冷藏、200日元、仅限当天",
+      "en": "Refrigerated, ¥200, same day only",
+      "ko": "냉장·200엔·당일 한정"
+     }
+    }
+   ],
+   "floorGuideSources": [
+    "https://www.sogo-seibu.jp/ikebukuro/renewal1015",
+    "https://www.sogo-seibu.jp/ikebukuro/service-guide",
+    "https://www.sogo-seibu.jp/ikebukuro/topics/8f-fashion-lifestyle-renewal",
+    "https://www.sogo-seibu.jp/ikebukuro/opening-hours"
+   ]
   },
   {
    "name": "東武百貨店 池袋店",
@@ -1107,7 +1284,7 @@
     139.710028
    ],
    "dist": "2 min walk",
-   "desc": "西口直結で西武と向かい合う。レストラン街「SPICE」が複数フロアを占めていて、全国の人気店がここに集まっている。食いしん坊にはたまらない。",
+   "desc": "池袋駅西口側の大型百貨店。食品、ファッション、生活用品とレストランが揃う。",
    "tags": [
     "all",
     "mall"
@@ -1116,11 +1293,6 @@
    "bestTime": "10:00～21:00",
    "hours": "10:00～21:00（レストラン街は～23:00）",
    "fee": "無料",
-   "tips": [
-    "西口直結",
-    "レストラン街SPICEが充実",
-    "全国のご当地グルメが集結"
-   ],
    "name_i18n": {
     "ja": "東武百貨店 池袋店",
     "zh": "东武百货 池袋店",
@@ -1128,10 +1300,10 @@
     "ko": "도부백화점 이케부쿠로 점"
    },
    "desc_i18n": {
-    "ja": "西口直結で西武と向かい合う。レストラン街「SPICE」が複数フロアを占めていて、全国の人気店がここに集まっている。食いしん坊にはたまらない。",
-    "zh": "西口直结，与西武遥遥相对。餐厅街「SPICE」占据数层楼，汇集了全日本的人气店。吃货的天堂。",
-    "en": "Directly connected to the west exit, facing Seibu. The restaurant street \"SPICE\" spans multiple floors, gathering popular eateries from all over Japan. A foodies paradise.",
-    "ko": "서쪽 출구 직결로 세이와 마주 보고 있음. 레스토랑 거리「SPICE」가 여러 층을 차지하고 있어 전국의 인기 맛집이 이곳에 모여있어요. 미식가라면 반가운 곳."
+    "ja": "池袋駅西口側の大型百貨店。食品、ファッション、生活用品とレストランが揃う。",
+    "zh": "池袋站西口侧的大型百货店，汇集食品、服饰、生活用品及餐厅。",
+    "en": "A large department store on the west side of Ikebukuro Station, with groceries, fashion, household goods and dining.",
+    "ko": "이케부쿠로역 서쪽의 대형 백화점으로 식품·패션·생활용품·식당이 모여 있다."
    },
    "hours_i18n": {
     "ja": "10:00～21:00（レストラン街は～23:00）",
@@ -1151,29 +1323,359 @@
     "en": "10:00～21:00",
     "ko": "10:00～21:00"
    },
-   "tips_i18n": {
-    "ja": [
-     "西口直結",
-     "レストラン街SPICEが充実",
-     "全国のご当地グルメが集結"
-    ],
-    "zh": [
-     "西口直连",
-     "餐厅街SPICE丰富",
-     "汇集全国各地美食"
-    ],
-    "en": [
-     "Directly connected to the west exit",
-     "Well-stocked restaurant street SPICE",
-     "Local gourmet from all over Japan gathered"
-    ],
-    "ko": [
-     "서쪽 출구와 직결",
-     "레스토랑 거리 SPICE 풍부",
-     "전국 각지 미식 집결"
-    ]
-   },
-   "address": "東京都豊島区西池袋1-1-25"
+   "address": "東京都豊島区西池袋1-1-25",
+   "floorGuide": [
+    {
+     "floor": "15F",
+     "name": "レストラン",
+     "name_i18n": {
+      "ja": "レストラン",
+      "zh": "餐厅",
+      "en": "Dining",
+      "ko": "식당"
+     },
+     "desc": "すき焼き・京料理・イタリア料理",
+     "desc_i18n": {
+      "ja": "すき焼き・京料理・イタリア料理",
+      "zh": "寿喜烧、京都料理、意大利料理",
+      "en": "Sukiyaki, Kyoto cuisine, Italian dining",
+      "ko": "스키야키·교토 요리·이탈리아 요리"
+     }
+    },
+    {
+     "floor": "14F",
+     "name": "レストラン",
+     "name_i18n": {
+      "ja": "レストラン",
+      "zh": "餐厅",
+      "en": "Dining",
+      "ko": "식당"
+     },
+     "desc": "バー・ダイニング",
+     "desc_i18n": {
+      "ja": "バー・ダイニング",
+      "zh": "酒吧及餐厅",
+      "en": "Bar and dining",
+      "ko": "바·다이닝"
+     }
+    },
+    {
+     "floor": "13F",
+     "name": "レストラン",
+     "name_i18n": {
+      "ja": "レストラン",
+      "zh": "餐厅",
+      "en": "Dining",
+      "ko": "식당"
+     },
+     "desc": "多彩な料理",
+     "desc_i18n": {
+      "ja": "多彩な料理",
+      "zh": "各式料理",
+      "en": "Varied cuisines",
+      "ko": "다양한 요리"
+     }
+    },
+    {
+     "floor": "12F",
+     "name": "レストラン",
+     "name_i18n": {
+      "ja": "レストラン",
+      "zh": "餐厅",
+      "en": "Dining",
+      "ko": "식당"
+     },
+     "desc": "多彩な料理",
+     "desc_i18n": {
+      "ja": "多彩な料理",
+      "zh": "各式料理",
+      "en": "Varied cuisines",
+      "ko": "다양한 요리"
+     }
+    },
+    {
+     "floor": "11F",
+     "name": "カフェ・レストラン",
+     "name_i18n": {
+      "ja": "カフェ・レストラン",
+      "zh": "咖啡馆及餐厅",
+      "en": "Cafés & dining",
+      "ko": "카페·식당"
+     },
+     "desc": "カフェ・うどんなど",
+     "desc_i18n": {
+      "ja": "カフェ・うどんなど",
+      "zh": "咖啡馆、乌冬面等",
+      "en": "Cafés, udon and more",
+      "ko": "카페·우동 등"
+     }
+    },
+    {
+     "floor": "10F",
+     "name": "ファッション",
+     "name_i18n": {
+      "ja": "ファッション",
+      "zh": "服饰",
+      "en": "Fashion",
+      "ko": "패션"
+     },
+     "desc": "ユニクロ メンズ・キッズ",
+     "desc_i18n": {
+      "ja": "ユニクロ メンズ・キッズ",
+      "zh": "优衣库男装及童装",
+      "en": "UNIQLO menswear and kids",
+      "ko": "유니클로 남성·아동복"
+     }
+    },
+    {
+     "floor": "9F",
+     "name": "ファッション・運動",
+     "name_i18n": {
+      "ja": "ファッション・運動",
+      "zh": "服饰及运动",
+      "en": "Fashion & fitness",
+      "ko": "패션·운동"
+     },
+     "desc": "ユニクロ・フィットネス",
+     "desc_i18n": {
+      "ja": "ユニクロ・フィットネス",
+      "zh": "优衣库、健身",
+      "en": "UNIQLO, fitness studio",
+      "ko": "유니클로·피트니스"
+     }
+    },
+    {
+     "floor": "8F",
+     "name": "催事・屋上",
+     "name_i18n": {
+      "ja": "催事・屋上",
+      "zh": "展销活动及屋顶",
+      "en": "Events & rooftop",
+      "ko": "행사·옥상"
+     },
+     "desc": "婦人服・介護用品・催事場",
+     "desc_i18n": {
+      "ja": "婦人服・介護用品・催事場",
+      "zh": "女装、护理用品、活动场地",
+      "en": "Womenswear, care goods, event hall",
+      "ko": "여성복·돌봄용품·행사장"
+     }
+    },
+    {
+     "floor": "7F",
+     "name": "キッズ・書籍・スポーツ",
+     "name_i18n": {
+      "ja": "キッズ・書籍・スポーツ",
+      "zh": "儿童用品、书籍及运动",
+      "en": "Kids, books & sports",
+      "ko": "아동·서적·스포츠"
+     },
+     "desc": "玩具・紀伊國屋書店・文具",
+     "desc_i18n": {
+      "ja": "玩具・紀伊國屋書店・文具",
+      "zh": "玩具、纪伊国屋书店、文具",
+      "en": "Toys, Kinokuniya, stationery",
+      "ko": "완구·기노쿠니야 서점·문구"
+     }
+    },
+    {
+     "floor": "6F",
+     "name": "生活用品・宝飾",
+     "name_i18n": {
+      "ja": "生活用品・宝飾",
+      "zh": "生活用品及珠宝",
+      "en": "Home goods & jewellery",
+      "ko": "생활용품·주얼리"
+     },
+     "desc": "ダイソー・美術工芸・時計",
+     "desc_i18n": {
+      "ja": "ダイソー・美術工芸・時計",
+      "zh": "DAISO、美术工艺、钟表",
+      "en": "DAISO, crafts, watches",
+      "ko": "다이소·미술공예·시계"
+     }
+    },
+    {
+     "floor": "5F",
+     "name": "紳士服・家具",
+     "name_i18n": {
+      "ja": "紳士服・家具",
+      "zh": "男装及家具",
+      "en": "Menswear & furniture",
+      "ko": "남성복·가구"
+     },
+     "desc": "匠大塚・モンベル",
+     "desc_i18n": {
+      "ja": "匠大塚・モンベル",
+      "zh": "匠大塚、mont-bell",
+      "en": "Takumi Otsuka, mont-bell",
+      "ko": "다쿠미 오쓰카·몽벨"
+     }
+    },
+    {
+     "floor": "4F",
+     "name": "婦人服・家電",
+     "name_i18n": {
+      "ja": "婦人服・家電",
+      "zh": "女装及家电",
+      "en": "Womenswear & appliances",
+      "ko": "여성복·가전"
+     },
+     "desc": "和装・手芸・ノジマ",
+     "desc_i18n": {
+      "ja": "和装・手芸・ノジマ",
+      "zh": "和服、手工艺、Nojima",
+      "en": "Kimono, crafts, Nojima",
+      "ko": "기모노·수예·노지마"
+     }
+    },
+    {
+     "floor": "3F",
+     "name": "婦人服",
+     "name_i18n": {
+      "ja": "婦人服",
+      "zh": "女装",
+      "en": "Womenswear",
+      "ko": "여성복"
+     },
+     "desc": "衣料品・インナー",
+     "desc_i18n": {
+      "ja": "衣料品・インナー",
+      "zh": "服饰、内衣",
+      "en": "Apparel, underwear",
+      "ko": "의류·속옷"
+     }
+    },
+    {
+     "floor": "2F",
+     "name": "コスメ・服飾雑貨",
+     "name_i18n": {
+      "ja": "コスメ・服飾雑貨",
+      "zh": "美妆及服饰配件",
+      "en": "Beauty & accessories",
+      "ko": "화장품·패션잡화"
+     },
+     "desc": "バッグ・靴・免税カウンター",
+     "desc_i18n": {
+      "ja": "バッグ・靴・免税カウンター",
+      "zh": "包袋、鞋履、免税柜台",
+      "en": "Bags, shoes, tax-free counter",
+      "ko": "가방·신발·면세 카운터"
+     }
+    },
+    {
+     "floor": "1F",
+     "name": "服飾雑貨・ブランド",
+     "name_i18n": {
+      "ja": "服飾雑貨・ブランド",
+      "zh": "服饰配件及品牌",
+      "en": "Accessories & boutiques",
+      "ko": "패션잡화·부티크"
+     },
+     "desc": "アクセサリー・小物",
+     "desc_i18n": {
+      "ja": "アクセサリー・小物",
+      "zh": "饰品、小件商品",
+      "en": "Jewellery accessories, small goods",
+      "ko": "액세서리·소품"
+     }
+    },
+    {
+     "floor": "B1F",
+     "name": "菓子・惣菜",
+     "name_i18n": {
+      "ja": "菓子・惣菜",
+      "zh": "糕点及熟食",
+      "en": "Sweets & deli",
+      "ko": "과자·반찬"
+     },
+     "desc": "和洋菓子・パン・酒類",
+     "desc_i18n": {
+      "ja": "和洋菓子・パン・酒類",
+      "zh": "日西式糕点、面包、酒类",
+      "en": "Sweets, bakery, drinks",
+      "ko": "화과자·양과자·빵·주류"
+     }
+    },
+    {
+     "floor": "B2F",
+     "name": "食品売場",
+     "name_i18n": {
+      "ja": "食品売場",
+      "zh": "食品卖场",
+      "en": "Food hall",
+      "ko": "식품관"
+     },
+     "desc": "生鮮・惣菜・食料品",
+     "desc_i18n": {
+      "ja": "生鮮・惣菜・食料品",
+      "zh": "生鲜、熟食、杂货食品",
+      "en": "Fresh food, deli, groceries",
+      "ko": "신선식품·반찬·식료품"
+     }
+    }
+   ],
+   "facilities": [
+    {
+     "type": "stroller",
+     "floors": [
+      "1F"
+     ],
+     "note_i18n": {
+      "ja": "3番地入口",
+      "zh": "3号区入口",
+      "en": "Zone 3 entrance",
+      "ko": "3번 구역 입구"
+     }
+    },
+    {
+     "type": "nursing",
+     "floors": [
+      "7F"
+     ],
+     "note_i18n": {
+      "ja": "2番地",
+      "zh": "2号区",
+      "en": "Zone 2",
+      "ko": "2번 구역"
+     }
+    },
+    {
+     "type": "nursing",
+     "floors": [
+      "11F"
+     ],
+     "note_i18n": {
+      "ja": "1番地",
+      "zh": "1号区",
+      "en": "Zone 1",
+      "ko": "1번 구역"
+     }
+    },
+    {
+     "type": "accessible_toilet",
+     "floors": [
+      "B2F",
+      "B1F",
+      "3F",
+      "4F",
+      "5F",
+      "6F",
+      "7F",
+      "11F",
+      "12F",
+      "13F",
+      "14F",
+      "15F"
+     ]
+    }
+   ],
+   "floorGuideSources": [
+    "https://www.tobu-dept.jp/ikebukuro/floormap/",
+    "https://www.tobu-dept.jp/sp/ikebukuro/information/detail/7",
+    "https://www.tobu-dept.jp/ikebukuro/information/detail/8",
+    "https://www.tobu-dept.jp/ikebukuro/information/detail/6"
+   ]
   },
   {
    "name": "アニメイト 池袋本店",
