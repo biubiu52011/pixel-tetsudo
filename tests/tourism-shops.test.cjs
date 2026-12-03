@@ -408,6 +408,21 @@ test('Nagami recommendations are text-only until authorized real photos are stor
   assert.equal(html.includes('https://tabelog.com/tokyo/A1324'), false);
 });
 
+test('KiKi food recommendations use four independent disclosed reference images', () => {
+  const spot = JSON.parse(source('data/core/tourism_data.json')).spots.find(s => s.name === 'KiKi北千住');
+  assert.ok(spot);
+  const offers = spot.menu.filter(item => item.kind !== 'note');
+  assert.equal(offers.length, 4);
+  assert.equal(new Set(offers.map(item => item.cover)).size, 4);
+  assert.ok(offers.every(item => item.coverRole === 'illustration'));
+  assert.ok(offers.every(item => item.imageDisclosure === 'ai_generated_reference'));
+  assert.ok(offers.every(item => item.imageGeneratedAt === '2026-12-03'));
+  assert.ok(offers.every(item => /\/images\/料理\/KiKi北千住_\\d+_.*\\.png$/.test(item.cover)));
+  const html = renderShop(spot);
+  assert.equal((html.match(/class="dp-dish-img"/g) || []).length, 4);
+  assert.doesNotMatch(html, /観光地\/KiKi北千住\.jpg/);
+});
+
 test('missing coordinates do not place a venue at an invented map location', () => {
   const sandbox = { window: { currentLang:'ja', t:key=>key }, document:{}, console };
   execute('js/tourism-core.js', sandbox);

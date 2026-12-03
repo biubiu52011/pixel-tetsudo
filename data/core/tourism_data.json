@@ -43658,26 +43658,34 @@
     {
      "item": "くつろぎセット",
      "price": "1,500円",
-     "cover": "../images/観光地/KiKi北千住.jpg",
-     "coverRole": "shop"
+     "cover": "../images/料理/KiKi北千住_0_くつろぎセット.png",
+     "coverRole": "illustration",
+     "imageDisclosure": "ai_generated_reference",
+     "imageGeneratedAt": "2026-12-03"
     },
     {
      "item": "KIKIパフェ",
      "price": "950円",
-     "cover": "../images/観光地/KiKi北千住.jpg",
-     "coverRole": "shop"
+     "cover": "../images/料理/KiKi北千住_1_KIKIパフェ.png",
+     "coverRole": "illustration",
+     "imageDisclosure": "ai_generated_reference",
+     "imageGeneratedAt": "2026-12-03"
     },
     {
      "item": "春のKiKiパフェ",
      "price": "1,150円",
-     "cover": "../images/観光地/KiKi北千住.jpg",
-     "coverRole": "shop"
+     "cover": "../images/料理/KiKi北千住_2_春のKiKiパフェ.png",
+     "coverRole": "illustration",
+     "imageDisclosure": "ai_generated_reference",
+     "imageGeneratedAt": "2026-12-03"
     },
     {
      "item": "白玉いちご最中",
      "price": "650円",
-     "cover": "../images/観光地/KiKi北千住.jpg",
-     "coverRole": "shop"
+     "cover": "../images/料理/KiKi北千住_3_白玉いちご最中.png",
+     "coverRole": "illustration",
+     "imageDisclosure": "ai_generated_reference",
+     "imageGeneratedAt": "2026-12-03"
     },
     {
      "item": "古民家の空間で素に戻る時間",
