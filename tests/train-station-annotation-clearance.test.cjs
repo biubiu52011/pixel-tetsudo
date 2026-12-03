@@ -285,3 +285,20 @@ test('无冲突及无可行解时不移动、不引入新冲突',()=>{
  const p=measuredNudge([screenBox(80,100,125,116)],[screenBox(100,100,160,116),screenBox(0,0,300,99),screenBox(0,117,300,300)],[screenBox(0,0,79,300)],localBounds);
  assert.equal(p.cross,1);assert.equal(p.x,0);assert.equal(p.y,0);
 });
+
+// Batch 28: the fork's two parallel southern station groups stay exterior.
+test('押上和东京晴空塔站保留外侧站名和直通列，普通线路不受限制',()=>{
+ const routeElements=[{type:'line',attrs:{x1:165,y1:0,x2:165,y2:500}},{type:'line',attrs:{x1:330,y1:0,x2:330,y2:500}}];
+ const common={stationInfoClearance:74,trainLaneGap:32,layoutWidth:430,throughChipMaxWidth:89,routeElements};
+ for(const [stationId,x,side,align] of [['Oshiage',330,'right','start'],['Tokyo-Skytree',165,'dual','end']]){
+  const opts={stationId,x,side,svgW:430,rS:()=> 'Very long multilingual station name',transferMap:{[stationId]:[normal,chip]},geometry:{...common,mapFork:{kind:'tobu-skytree-hikifune-y'}}};
+  const p=paint(opts), label=p.all.find(n=>n.attrs['data-station-label']===stationId);
+  assert.equal(label.attrs['text-anchor'],align);
+  assert.equal(p.chips.length,1);
+  if(align==='start')assert.ok(p.chips[0].x>=x+74);else assert.ok(p.chips[0].x+p.chips[0].w<=x-74);
+ }
+});
+test('局部避让不能把已有净空相交转移到另一轨道',()=>{
+ const p=measuredNudge([screenBox(80,100,100,115)],[screenBox(0,100,300,115)],[screenBox(0,0,300,110),screenBox(0,116,300,300)],localBounds);
+ assert.equal(p.x,0);assert.equal(p.y,0);assert.equal(p.rail,1);assert.equal(p.cross,1);
+});

@@ -237,6 +237,11 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     return candidate.cost < best.cost-1e-7;
   }
 
+  function _isForkExteriorStation(geometry, stationId) {
+    return !!(geometry.mapFork && geometry.mapFork.kind === "tobu-skytree-hikifune-y" &&
+      (stationId === "Oshiage" || stationId === "Tokyo-Skytree"));
+  }
+
   // 静态换乘/直通共享站名车道边界；仅调整标注，不改变站点或列车坐标。
   function _stationBadgeLane(o, tx, anchor, side) {
     var geometry = o.geometry || {};
@@ -422,6 +427,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var badgeLane = _stationBadgeLane(o, tx, anchor, side);
     var trackBoxes = _annotationTrackBoxes(geometry);
     var stationAnnotationBox = null;
+    // Keep the two southern fork stations on their own exterior sides.
+    var forkOutside = _isForkExteriorStation(geometry, o.stationId);
     if (!o.horizontalBranch && anchor !== "middle") {
       if (trackBoxes.length && window.StationInfoLayout) {
         var items = (o.transferMap || {})[o.stationId] || [];
@@ -436,7 +443,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         // Keep the outside columns of loops and ordinary nearby offsets.
         // A complex straight junction may change the entire station group
         // together, never just its badges or the text anchor.
-        if (!geometry.isLoop && !geometry.isSixShapedLoop &&
+        if (!geometry.isLoop && !geometry.isSixShapedLoop && !forkOutside &&
             (preferred.cost>12 || preferred.overflow>0)) {
           var altAlign=badgeLane.align==="end"?"start":"end";
           var alternate=_annotationCandidate(trackBoxes,o.x+(altAlign==="end"?-badgeLane.clearance:badgeLane.clearance),
@@ -780,7 +787,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       if (middle.length) {
         var mH = window.ThroughChip.height(middle, isMobileView, chipWidth);
         var mX, mAlign, mY;
-        if (geometry.isLoop || geometry.isSixShapedLoop) {
+        if (geometry.isLoop || geometry.isSixShapedLoop || forkOutside) {
           mX = badgeLane.edge; mAlign = badgeLane.align; mY = belowY;
         } else {
           mAlign = badgeLane.align === "end" ? "start" : "end";
@@ -788,7 +795,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           mY = o.y - mH / 2;
         }
         drawGroup(middle, mX, mY, mAlign, chipWidth,
-          !geometry.isLoop && !geometry.isSixShapedLoop);
+          !geometry.isLoop && !geometry.isSixShapedLoop && !forkOutside);
       }
       if (down.length) {
         drawRow(down, o.x, dY, "middle", chipWidth);
@@ -1225,9 +1232,10 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     parts.forEach(function(p){
       var b=move(p,x,y);
       if(b.left<bounds.left-1e-7||b.right>bounds.right+1e-7||b.top<bounds.top-1e-7||b.bottom>bounds.bottom+1e-7)valid=false;
-      var before=tracks.some(function(t){return hit(p,t);});
-      var after=tracks.some(function(t){return hit(b,t);});
-      if(after&&!before)valid=false;
+      var after=false;
+      tracks.forEach(function(t){
+        if(hit(b,t)){after=true;if(!hit(p,t))valid=false;}
+      });
       if(after)rail++;
       others.forEach(function(o){
         if(hit(b,o)){cross++;if(!hit(p,o))valid=false;}
@@ -1249,9 +1257,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
 }
 
   function _relocateMeasuredAnnotations(svg,geometry,lineId) {
-  // Only the measured six-shaped loop and Narita branch family are enabled.
-  // The ordinary route layout and live train geometry remain untouched.
-  if(!geometry.isSixShapedLoop&&!/narita/i.test(String(lineId)))return;
+  // Enable only the three audited complex layouts, never ordinary routes.
+  if(!geometry.isSixShapedLoop&&!/^(Narita|NaritaAirportBranch|NaritaAbikoBranch)$/.test(String(lineId))&&
+      !(geometry.mapFork&&geometry.mapFork.kind==="tobu-skytree-hikifune-y"))return;
   if(document.fonts&&document.fonts.status!=="loaded")return;
   var info=svg.querySelector(".station-info-layer"),matrix=info&&info.getScreenCTM();
   if(!matrix||!(matrix.a>0&&matrix.d>0)||Math.abs(matrix.b)>1e-7||Math.abs(matrix.c)>1e-7)return;
