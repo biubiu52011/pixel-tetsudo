@@ -174,6 +174,11 @@
     if (g.type === 'MultiPolygon' && g.coordinates.some(function(v) { return !v.length || v[0].length < 4; })) return null;
     return { type: g.type, coordinates: g.coordinates, points: points };
   }
+  // 范围必须来自明确录入的 GeoJSON，不从名称或单点猜测道路。
+  function isDetailLine(g) {
+    return !!g && (g.type === 'LineString' || g.type === 'MultiLineString');
+  }
+
   function detailBounds(g) {
     if (!g) return null;
     var xs = g.points.map(function(p) { return p[0]; }), ys = g.points.map(function(p) { return p[1]; });
@@ -687,16 +692,25 @@
         map.addLayer({ id: 'detail-outline', type: 'line', source: 'detail-object',
           filter: ['==', ['geometry-type'], 'Polygon'],
           paint: { 'line-color': '#0877bc', 'line-width': 3 } });
+        var lineFilter = ['==', ['geometry-type'], 'LineString'];
+        var lineLayout = { 'line-cap': 'round', 'line-join': 'round' };
+        map.addLayer({ id: 'detail-line-casing', type: 'line', source: 'detail-object',
+          filter: lineFilter, layout: lineLayout,
+          paint: { 'line-color': '#ffffff', 'line-width': 9, 'line-opacity': 0.95 } });
         map.addLayer({ id: 'detail-line', type: 'line', source: 'detail-object',
-          filter: ['==', ['geometry-type'], 'LineString'],
-          paint: { 'line-color': '#0877bc', 'line-width': 5 } });
+          filter: lineFilter, layout: lineLayout,
+          paint: { 'line-color': '#0877bc', 'line-width': 6, 'line-opacity': 0.9 } });
+        map.on('click', 'detail-line', function(e) {
+          if (e && e.lngLat) new maplibregl.Popup({ closeButton: false })
+            .setLngLat(e.lngLat).setHTML('<b>' + escapeHtml(name || '') + '</b>').addTo(map);
+        });
         map.addLayer({ id: 'detail-point', type: 'circle', source: 'detail-object',
           filter: ['==', ['geometry-type'], 'Point'],
           paint: { 'circle-radius': 7, 'circle-color': '#0877bc', 'circle-stroke-width': 2, 'circle-stroke-color': '#fff' } });
         var b = detailBounds(geometry);
         if (b) {
           if (b[0][0] === b[1][0] && b[0][1] === b[1][1]) map.setCenter(b[0]);
-          else map.fitBounds(b, { padding: 40, maxZoom: 16, duration: 0 });
+          else map.fitBounds(b, { padding: 36, maxZoom: isDetailLine(geometry) ? 18 : 16, duration: 0 });
         }
       });
     } else {
@@ -748,16 +762,24 @@
     });
     var geometry = mapEl._tdGeometry;
     if (geometry) {
-      var overlay = L.geoJSON({ type: 'Feature', properties: {},
-        geometry: { type: geometry.type, coordinates: geometry.coordinates } }, {
-        style: { color: '#0877bc', weight: 5, fillColor: '#0877bc', fillOpacity: 0.2 },
+      var feature = { type: 'Feature', properties: {},
+        geometry: { type: geometry.type, coordinates: geometry.coordinates } };
+      var line = isDetailLine(geometry);
+      if (line) L.geoJSON(feature, {
+        interactive: false,
+        style: { color: '#ffffff', weight: 9, opacity: 0.95, lineCap: 'round', lineJoin: 'round' }
+      }).addTo(map);
+      var overlay = L.geoJSON(feature, {
+        style: line
+          ? { color: '#0877bc', weight: 6, opacity: 0.9, lineCap: 'round', lineJoin: 'round' }
+          : { color: '#0877bc', weight: 5, fillColor: '#0877bc', fillOpacity: 0.2 },
         pointToLayer: function(f, p) { return L.circleMarker(p, { radius: 7, color: '#fff', weight: 2, fillColor: '#0877bc', fillOpacity: 1 }); }
       }).addTo(map);
       overlay.bindPopup('<b>' + escapeHtml(name || '') + '</b>', { closeButton: false });
       var b = overlay.getBounds();
       if (b.isValid()) {
         if (b.getNorth() === b.getSouth() && b.getEast() === b.getWest()) map.setView(b.getCenter(), 15);
-        else map.fitBounds(b, { padding: [40, 40], maxZoom: 16, animate: false });
+        else map.fitBounds(b, { padding: [36, 36], maxZoom: line ? 18 : 16, animate: false });
       }
     } else {
       var icon = L.divIcon({ className: 'td-map-marker', html: '<div class="td-map-marker-dot"></div>', iconSize: [18, 18], iconAnchor: [9, 9] });

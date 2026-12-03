@@ -2445,7 +2445,7 @@
     139.8075
    ],
    "dist": "4 min walk",
-   "desc": "駅から歩いて10分ほど。近くの大学キャンパスに近いせいか、通りの両側にリーズナブルな焼肉店、ドラッグストア、弁当屋、学生向けの居酒屋がびっしり並んでいる。",
+   "desc": "北千住駅東口前から広がる、総延長約500mのH型商店街。学園通りを中心に、飲食店や日用品店などが並ぶ。",
    "tags": [
     "all",
     "history"
@@ -2465,10 +2465,10 @@
     "ko": "센주 아사히마치 상점가 (가쿠엔도리)"
    },
    "desc_i18n": {
-    "ja": "駅から歩いて10分ほど。近くの大学キャンパスに近いせいか、通りの両側にリーズナブルな焼肉店、ドラッグストア、弁当屋、学生向けの居酒屋がびっしり並んでいる。",
-    "zh": "从车站步行约10分钟。可能因为靠近附近的大学校区，街道两旁密密麻麻排列着平价烤肉店、药妆店、便当屋和学生向居酒屋。",
-    "en": "About a 10-minute walk from the station. Perhaps because its near a nearby university campus, both sides of the street are densely lined with affordable yakiniku restaurants, drugstores, bento shops, and student-oriented izakayas.",
-    "ko": "역에서 걸어서 10분 정도. 근처 대학 캠퍼스에 가까워서인지, 거리 양쪽에 저렴한 야끼니꼬 집, 드럭스토어, 도시락 가게, 학생 대상 이자카야가 빽빽하게 늘어서 있어요."
+    "ja": "北千住駅東口前から広がる、総延長約500mのH型商店街。学園通りを中心に、飲食店や日用品店などが並ぶ。",
+    "zh": "从北千住站东口前延伸的H形商店街，总长约500米。以学园通为中心，分布着餐饮店和日用品店等。",
+    "en": "An H-shaped shopping district extending from Kita-senju Station's east exit, with about 500 metres of shopping streets centred on Gakuen-dori. Restaurants and everyday shops line the streets.",
+    "ko": "기타센주역 동쪽 출구 앞에서 이어지는 총연장 약 500m의 H자형 상점가. 가쿠엔도리를 중심으로 음식점과 생활용품점 등이 모여 있다."
    },
    "hours_i18n": {
     "ja": "各店異なる（概ね11:00～23:00）",

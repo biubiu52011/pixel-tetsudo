@@ -2609,3 +2609,8 @@ Integration verification:3596/3596source rows resolve planned PNGs after retaini
 - 连接器内执行真实修改源码：四语×四项、旧名、空数据、HTML/URL 防护和515条记录完整性通过。完整检出 DNS 失败，未执行全库 Node、浏览器或生产验收。新增回归测试；未手动发布 Pages。
 - 12-03 视觉重构：按 Apple 地图式信息层级重做景点内容，系统字体、整幅主图、独立标题、单层特色列表、细分隔线及自适应间距；来源仅保留数据层，去除特色外链及网格。图库目前仅有都厅原主图，缺少独立特色图，不使用占位/热链。既有景点资料保持不变。四语×四项渲染、无外链/网格、空数据及图片路径防护通过；完整检出 DNS 失败，未执行全库或线上验收。
 - 12-03 第二版视觉重构：景点标题先于主图，独立分组式页面（概览/特色/实用信息/地图）；特色浅灰卡片，窄屏单列、宽屏双列，保留实际楼层、费用、时间，不生成外链或虚假图片。只替换原景点视觉块，活动/商家 hero 顺序保持原样；未变更 canonical 数据。连接器运行四语16项及三类型 hero 顺序测试通过；完整本地检出 DNS 失败，尚未完成真实页面浏览器及生产验收。
+
+### TOURISM-GEOMETRY — 商店街与范围地图（PARTIAL）
+
+- 12-03 千住旭町商店街：振兴组合 https://gakuendoori.jp/kumiai/ 明确北千住东口起约500m H形商店街；足立区 https://www.city.adachi.tokyo.jp/documents/4191/hpyoukousou.pdf 第10页商店街位置图支持主街与支街范围。警视厅重点路段资料 https://www.keishicho.metro.tokyo.lg.jp/kotsu/torishimari/ihan/gaid/guid_intro.files/senju.pdf 指学园通为千住旭町41番至24番先，但不等同全部商店街。四语介绍修正，保留原点坐标。官方范围图、OSM、国土地理院道路 API 未能获取可核验的逐段经纬度，未写入猜测几何。待核实道路中心线及各支街端点后录入 MultiLineString。
+- 地图原有 GeoJSON 通道复用：MapLibre 与 Leaflet 的线形使用白色外描边、蓝色圆角主线、点击名称与范围自动缩放；普通点与面保留原逻辑。双引擎模拟测试覆盖多段线/面及普通点；不是浏览器或线上验收。未手动发布 Pages 或修改 Supabase。
