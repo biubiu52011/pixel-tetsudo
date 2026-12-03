@@ -219,6 +219,24 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     return edge;
   }
 
+  // Compare safe candidates in layout coordinates. Prefer the fixed
+  // content span, then the shortest displacement; ties retain the original
+  // side. Small shared-track offsets must not flip an entire station row.
+  function _annotationCandidate(tracks, origin, align, width, top, bottom, canvasWidth, penalty) {
+    var edge = _annotationSafeEdge(tracks, origin, align, width, top, bottom);
+    var left = align === "end" ? edge-width : edge;
+    var right = left+width;
+    var overflow = Math.max(0,2-left)+Math.max(0,right-(canvasWidth-2));
+    return {edge:edge,align:align,top:top,bottom:bottom,left:left,right:right,
+      overflow:overflow,cost:Math.abs(edge-origin)+(penalty||0)};
+  }
+
+  function _annotationBetter(candidate, best) {
+    if (candidate.overflow < best.overflow-1e-7) return true;
+    if (candidate.overflow > best.overflow+1e-7) return false;
+    return candidate.cost < best.cost-1e-7;
+  }
+
   // 静态换乘/直通共享站名车道边界；仅调整标注，不改变站点或列车坐标。
   function _stationBadgeLane(o, tx, anchor, side) {
     var geometry = o.geometry || {};
@@ -403,6 +421,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     // 既有列车侧向车道及 14 单位 PNG 的半宽。
     var badgeLane = _stationBadgeLane(o, tx, anchor, side);
     var trackBoxes = _annotationTrackBoxes(geometry);
+    var stationAnnotationBox = null;
     if (!o.horizontalBranch && anchor !== "middle") {
       if (trackBoxes.length && window.StationInfoLayout) {
         var items = (o.transferMap || {})[o.stationId] || [];
@@ -413,7 +432,21 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         var width = Math.max(nameWidth, plan.totalWidth || 0, 1);
         var badgeTop = o.transferBelowNode ? Math.max(ty+14,o.y+14) : ty+14;
         var bottom = Math.max(ty+9, badgeTop+plan.rows*window.StationInfoLayout.pitch);
-        badgeLane.edge = _annotationSafeEdge(trackBoxes,badgeLane.edge,badgeLane.align,width,ty-9,bottom);
+        var preferred = _annotationCandidate(trackBoxes,badgeLane.edge,badgeLane.align,width,ty-9,bottom,svgW,0);
+        // Keep the outside columns of loops and ordinary nearby offsets.
+        // A complex straight junction may change the entire station group
+        // together, never just its badges or the text anchor.
+        if (!geometry.isLoop && !geometry.isSixShapedLoop &&
+            (preferred.cost>12 || preferred.overflow>0)) {
+          var altAlign=badgeLane.align==="end"?"start":"end";
+          var alternate=_annotationCandidate(trackBoxes,o.x+(altAlign==="end"?-badgeLane.clearance:badgeLane.clearance),
+            altAlign,width,ty-9,bottom,svgW,12);
+          if (_annotationBetter(alternate,preferred)) preferred=alternate;
+        }
+        badgeLane.edge=preferred.edge;
+        badgeLane.align=preferred.align;
+        anchor=preferred.align;
+        stationAnnotationBox=preferred;
       }
       tx = badgeLane.edge;
     }
@@ -678,7 +711,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       });
       var bounds = {minX:2, maxX:svgW-2};
       var terminalRowWidth = Math.min(svgW - 4, geometry.throughTerminalRowWidth || svgW - 4);
-      var drawGroup = function(items, x, y, align, width) {
+      var drawGroup = function(items, x, y, align, width, chooseSide) {
         // 横向边界钳制会把标签推回列车净空。使用同一静态画布
         // 适配，不改变标签尺寸、列车 PNG 或运行坐标。
         var safeBounds = {minX:-Infinity, maxX:Infinity};
@@ -687,7 +720,19 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         }));
         var groupH = window.ThroughChip.height(items,isMobileView,width);
         if (items.length && trackBoxes.length && align !== "middle") {
-          x = _annotationSafeEdge(trackBoxes,x,align,groupW,y,y+groupH);
+          var obstacles=stationAnnotationBox?trackBoxes.concat([stationAnnotationBox]):trackBoxes;
+          // For ordinary straight middle stacks, consider the other side
+          // only when the preferred one actually overflows or needs a
+          // substantial detour. The station's own annotation is an obstacle,
+          // so a relocated chip cannot cover its station name or badges.
+          var selected=_annotationCandidate(obstacles,x,align,groupW,y,y+groupH,svgW,0);
+          if (chooseSide && (selected.cost>12 || selected.overflow>0)) {
+            var alternateAlign=align==="end"?"start":"end";
+            var alternateEdge=o.x+(alternateAlign==="end"?-badgeLane.clearance:badgeLane.clearance);
+            var opposite=_annotationCandidate(obstacles,alternateEdge,alternateAlign,groupW,y,y+groupH,svgW,12);
+            if (_annotationBetter(opposite,selected)) selected=opposite;
+          }
+          x=selected.edge; align=selected.align;
         }
         window.ThroughChip.layoutGroup(items, isMobileView, width, x, y, align, safeBounds).forEach(function(p) {
           p.item._throughSide = align === "end" ? "left" : "right";
@@ -742,7 +787,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           mX = o.x + (mAlign === "end" ? -badgeLane.clearance : badgeLane.clearance);
           mY = o.y - mH / 2;
         }
-        drawGroup(middle, mX, mY, mAlign, chipWidth);
+        drawGroup(middle, mX, mY, mAlign, chipWidth,
+          !geometry.isLoop && !geometry.isSixShapedLoop);
       }
       if (down.length) {
         drawRow(down, o.x, dY, "middle", chipWidth);

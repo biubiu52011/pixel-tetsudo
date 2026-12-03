@@ -181,3 +181,30 @@ test('支线、Y形接续与延伸真实轨道参与直通标签跨轨避让',()
  assert.equal(x.chips.length,1);
  assert.ok(x.chips[0].x>=464);
 });
+
+test('优先近处安全侧，站名与换乘整组一起转向且不撑宽画布',()=>{
+ const routeElements=[{type:'line',attrs:{x1:165,y1:0,x2:165,y2:500}},
+ {type:'line',attrs:{x1:70,y1:0,x2:70,y2:500}}];
+ const x=paint({geometry:{stationInfoClearance:74,trainLaneGap:32,layoutWidth:330,throughChipMaxWidth:89,routeElements},transferMap:{Station:[normal]}});
+ assert.equal(Number(x.label.attrs.x),239);
+ assert.equal(x.label.attrs['text-anchor'],'start');
+ assert.ok(x.images.length&&x.images.every(i=>Number(i.attrs.x)>=239&&Number(i.attrs.x)+Number(i.attrs.width)<=328));
+ assert.equal(x.all.find(i=>i.attrs['data-reference-x']).attrs['data-reference-x'],'239');
+});
+test('对侧轨道阻挡直通时选择不覆盖本站信息的最近安全区域',()=>{
+ const routeElements=[{type:'line',attrs:{x1:165,y1:0,x2:165,y2:500}},
+ {type:'line',attrs:{x1:315,y1:0,x2:315,y2:500}},
+ {type:'line',attrs:{x1:465,y1:0,x2:465,y2:500}}];
+ const x=paint({svgW:540,rS:()=> 'A',geometry:{stationInfoClearance:74,trainLaneGap:32,layoutWidth:540,throughChipMaxWidth:89,routeElements},transferMap:{Station:[{...chip,name:'X'}]}});
+ assert.equal(Number(x.label.attrs.x),91);
+ const c=x.chips[0];
+ assert.ok(c.x>=2&&c.x+c.w<=81);
+});
+test('普通单轨与共轨的微小偏移不改变原站名和直通朝向',()=>{
+ const routeElements=[{type:'line',attrs:{x1:165,y1:0,x2:165,y2:500}},
+ {type:'line',attrs:{x1:158,y1:0,x2:158,y2:500}}];
+ const x=paint({geometry:{stationInfoClearance:74,trainLaneGap:32,layoutWidth:330,throughChipMaxWidth:89,routeElements},transferMap:{Station:[normal,chip]}});
+ assert.equal(Number(x.label.attrs.x),84);
+ assert.equal(x.label.attrs['text-anchor'],'end');
+ assert.equal(x.chips[0].x,239);
+});
