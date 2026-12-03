@@ -33129,5 +33129,413 @@
     "zh": "上本乡",
     "ko": "가미혼고",
     "en": "Kami-hongo"
+  },
+  "ISU-Nishi-Ohara": {
+    "ja": "西大原",
+    "zh": "西大原",
+    "ko": "니시오하라",
+    "en": "Nishi Ohara"
+  },
+  "ISU-Kazusa-Azuma": {
+    "ja": "上総東",
+    "zh": "上总东",
+    "ko": "가즈사아즈마",
+    "en": "Kazusa Azuma"
+  },
+  "ISU-Nittano": {
+    "ja": "新田野",
+    "zh": "新田野",
+    "ko": "닛타노",
+    "en": "Nittano"
+  },
+  "ISU-Kuniyoshi": {
+    "ja": "国吉",
+    "zh": "国吉",
+    "ko": "구니요시",
+    "en": "Kuniyoshi"
+  },
+  "ISU-Kazusa-Nakagawa": {
+    "ja": "上総中川",
+    "zh": "上总中川",
+    "ko": "가즈사나카가와",
+    "en": "Kazusa Nakagawa"
+  },
+  "ISU-Shiromigaoka": {
+    "ja": "城見ヶ丘",
+    "zh": "城见丘",
+    "ko": "시로미가오카",
+    "en": "Shiromigaoka"
+  },
+  "ISU-Otaki": {
+    "ja": "大多喜",
+    "zh": "大多喜",
+    "ko": "오타키",
+    "en": "Otaki"
+  },
+  "ISU-Koyamatsu": {
+    "ja": "小谷松",
+    "zh": "小谷松",
+    "ko": "고야마쓰",
+    "en": "Koyamatsu"
+  },
+  "ISU-Higashi-Fusamoto": {
+    "ja": "東総元",
+    "zh": "东总元",
+    "ko": "히가시후사모토",
+    "en": "Higashi Fusamoto"
+  },
+  "ISU-Kugahara": {
+    "ja": "久我原",
+    "zh": "久我原",
+    "ko": "구가하라",
+    "en": "Kugahara"
+  },
+  "ISU-Fusamoto": {
+    "ja": "総元",
+    "zh": "总元",
+    "ko": "후사모토",
+    "en": "Fusamoto"
+  },
+  "ISU-Nishihata": {
+    "ja": "西畑",
+    "zh": "西畑",
+    "ko": "니시하타",
+    "en": "Nishihata"
+  },
+  "ISU-Kazusa-Nakano": {
+    "ja": "上総中野",
+    "zh": "上总中野",
+    "ko": "가즈사나카노",
+    "en": "Kazusa Nakano"
+  },
+  "HMR-Kokimae": {
+    "ja": "工機前",
+    "zh": "工机前",
+    "ko": "고키마에",
+    "en": "Kokimae"
+  },
+  "HMR-Kaneage": {
+    "ja": "金上",
+    "zh": "金上",
+    "ko": "가네아게",
+    "en": "Kaneage"
+  },
+  "HMR-Nakane": {
+    "ja": "中根",
+    "zh": "中根",
+    "ko": "나카네",
+    "en": "Nakane"
+  },
+  "HMR-Takadano-tekkyou": {
+    "ja": "高田の鉄橋",
+    "zh": "高田铁桥",
+    "ko": "다카다노텟쿄",
+    "en": "Takadano tekkyou"
+  },
+  "HMR-Nakaminato": {
+    "ja": "那珂湊",
+    "zh": "那珂凑",
+    "ko": "나카미나토",
+    "en": "Nakaminato"
+  },
+  "HMR-Tonoyama": {
+    "ja": "殿山",
+    "zh": "殿山",
+    "ko": "도노야마",
+    "en": "Tonoyama"
+  },
+  "HMR-Hiraiso": {
+    "ja": "平磯",
+    "zh": "平矶",
+    "ko": "히라이소",
+    "en": "Hiraiso"
+  },
+  "HMR-Minohama-Gakuen": {
+    "ja": "美乃浜学園",
+    "zh": "美乃滨学园",
+    "ko": "미노하마가쿠엔",
+    "en": "Minohama Gakuen"
+  },
+  "HMR-Isozaki": {
+    "ja": "磯崎",
+    "zh": "矶崎",
+    "ko": "이소자키",
+    "en": "Isozaki"
+  },
+  "HMR-Ajigaura": {
+    "ja": "阿字ヶ浦",
+    "zh": "阿字浦",
+    "ko": "아지가우라",
+    "en": "Ajigaura"
+  },
+  "WK-Kiryu": {
+    "ja": "桐生",
+    "zh": "桐生",
+    "ko": "기류",
+    "en": "Kiryu"
+  },
+  "WK-Shimo-Shinden": {
+    "ja": "下新田",
+    "zh": "下新田",
+    "ko": "시모신덴",
+    "en": "Shimo Shinden"
+  },
+  "WK-Undokoen": {
+    "ja": "運動公園",
+    "zh": "运动公园",
+    "ko": "운도코엔",
+    "en": "Undokoen"
+  },
+  "WK-Omama": {
+    "ja": "大間々",
+    "zh": "大间间",
+    "ko": "오마마",
+    "en": "Omama"
+  },
+  "WK-Kami-Kambai": {
+    "ja": "上神梅",
+    "zh": "上神梅",
+    "ko": "가미칸바이",
+    "en": "Kami Kambai"
+  },
+  "WK-Motojuku": {
+    "ja": "本宿",
+    "zh": "本宿",
+    "ko": "모토주쿠",
+    "en": "Motojuku"
+  },
+  "WK-Mizunuma": {
+    "ja": "水沼",
+    "zh": "水沼",
+    "ko": "미즈누마",
+    "en": "Mizunuma"
+  },
+  "WK-Hanawa": {
+    "ja": "花輪",
+    "zh": "花轮",
+    "ko": "하나와",
+    "en": "Hanawa"
+  },
+  "WK-Nakano": {
+    "ja": "中野",
+    "zh": "中野",
+    "ko": "나카노",
+    "en": "Nakano"
+  },
+  "WK-Konaka": {
+    "ja": "小中",
+    "zh": "小中",
+    "ko": "고나카",
+    "en": "Konaka"
+  },
+  "WK-Godo": {
+    "ja": "神戸",
+    "zh": "神户",
+    "ko": "고도",
+    "en": "Godo"
+  },
+  "WK-Sori": {
+    "ja": "沢入",
+    "zh": "泽入",
+    "ko": "소리",
+    "en": "Sori"
+  },
+  "WK-Haramuko": {
+    "ja": "原向",
+    "zh": "原向",
+    "ko": "하라무코",
+    "en": "Haramuko"
+  },
+  "WK-Tsudo": {
+    "ja": "通洞",
+    "zh": "通洞",
+    "ko": "쓰도",
+    "en": "Tsudo"
+  },
+  "WK-Ashio": {
+    "ja": "足尾",
+    "zh": "足尾",
+    "ko": "아시오",
+    "en": "Ashio"
+  },
+  "WK-Mato": {
+    "ja": "間藤",
+    "zh": "间藤",
+    "ko": "마토",
+    "en": "Mato"
+  },
+  "MR-Shimodate-Niko-mae": {
+    "ja": "下館二高前",
+    "zh": "下馆二高前",
+    "ko": "시모다테니코마에",
+    "en": "Shimodate Niko mae"
+  },
+  "MR-Orimoto": {
+    "ja": "折本",
+    "zh": "折本",
+    "ko": "오리모토",
+    "en": "Orimoto"
+  },
+  "MR-Higuchi": {
+    "ja": "ひぐち",
+    "zh": "樋口",
+    "ko": "히구치",
+    "en": "Higuchi"
+  },
+  "MR-Kugeta": {
+    "ja": "久下田",
+    "zh": "久下田",
+    "ko": "구게타",
+    "en": "Kugeta"
+  },
+  "MR-Terauchi": {
+    "ja": "寺内",
+    "zh": "寺内",
+    "ko": "데라우치",
+    "en": "Terauchi"
+  },
+  "MR-Moka": {
+    "ja": "真岡",
+    "zh": "真冈",
+    "ko": "모카",
+    "en": "Moka"
+  },
+  "MR-Kita-Moka": {
+    "ja": "北真岡",
+    "zh": "北真冈",
+    "ko": "기타모카",
+    "en": "Kita Moka"
+  },
+  "MR-Nishidai": {
+    "ja": "西田井",
+    "zh": "西田井",
+    "ko": "니시다이",
+    "en": "Nishidai"
+  },
+  "MR-Kitayama": {
+    "ja": "北山",
+    "zh": "北山",
+    "ko": "기타야마",
+    "en": "Kitayama"
+  },
+  "MR-Mashiko": {
+    "ja": "益子",
+    "zh": "益子",
+    "ko": "마시코",
+    "en": "Mashiko"
+  },
+  "MR-Nanai": {
+    "ja": "七井",
+    "zh": "七井",
+    "ko": "나나이",
+    "en": "Nanai"
+  },
+  "MR-Tatara": {
+    "ja": "多田羅",
+    "zh": "多田罗",
+    "ko": "다타라",
+    "en": "Tatara"
+  },
+  "MR-Ichihana": {
+    "ja": "市塙",
+    "zh": "市塙",
+    "ko": "이치하나",
+    "en": "Ichihana"
+  },
+  "MR-Sasaharada": {
+    "ja": "笹原田",
+    "zh": "笹原田",
+    "ko": "사사하라다",
+    "en": "Sasaharada"
+  },
+  "MR-Ten'yaba": {
+    "ja": "天矢場",
+    "zh": "天矢场",
+    "ko": "덴야바",
+    "en": "Ten'yaba"
+  },
+  "MR-Motegi": {
+    "ja": "茂木",
+    "zh": "茂木",
+    "ko": "모테기",
+    "en": "Motegi"
+  },
+  "KRT-Higashi-Mito": {
+    "ja": "東水戸",
+    "zh": "东水户",
+    "ko": "히가시미토",
+    "en": "Higashi Mito"
+  },
+  "KRT-Tsunezumi": {
+    "ja": "常澄",
+    "zh": "常澄",
+    "ko": "쓰네즈미",
+    "en": "Tsunezumi"
+  },
+  "KRT-Oarai": {
+    "ja": "大洗",
+    "zh": "大洗",
+    "ko": "오아라이",
+    "en": "Oarai"
+  },
+  "KRT-Hinuma": {
+    "ja": "涸沼",
+    "zh": "涸沼",
+    "ko": "히누마",
+    "en": "Hinuma"
+  },
+  "KRT-Kashima-Asahi": {
+    "ja": "鹿島旭",
+    "zh": "鹿岛旭",
+    "ko": "가시마아사히",
+    "en": "Kashima Asahi"
+  },
+  "KRT-Tokushuku": {
+    "ja": "徳宿",
+    "zh": "德宿",
+    "ko": "도쿠슈쿠",
+    "en": "Tokushuku"
+  },
+  "KRT-Shin-Hokota": {
+    "ja": "新鉾田",
+    "zh": "新鉾田",
+    "ko": "신호코타",
+    "en": "Shin Hokota"
+  },
+  "KRT-Kitaura-Kohan": {
+    "ja": "北浦湖畔",
+    "zh": "北浦湖畔",
+    "ko": "기타우라코한",
+    "en": "Kitaura Kohan"
+  },
+  "KRT-Taiyo": {
+    "ja": "大洋",
+    "zh": "大洋",
+    "ko": "다이요",
+    "en": "Taiyo"
+  },
+  "KRT-Kashima-Nada": {
+    "ja": "鹿島灘",
+    "zh": "鹿岛滩",
+    "ko": "가시마나다",
+    "en": "Kashima Nada"
+  },
+  "KRT-Kashima-Ono": {
+    "ja": "鹿島大野",
+    "zh": "鹿岛大野",
+    "ko": "가시마오노",
+    "en": "Kashima Ono"
+  },
+  "KRT-Chojagahama-Shiosai-Hamanasu-Koenmae": {
+    "ja": "長者ヶ浜潮騒はまなす公園前",
+    "zh": "长者滨潮骚滨梨公园前",
+    "ko": "초자가하마시오사이하마나스코엔마에",
+    "en": "Chojagahama Shiosai Hamanasu Koenmae"
+  },
+  "KRT-Koyodai": {
+    "ja": "荒野台",
+    "zh": "荒野台",
+    "ko": "고요다이",
+    "en": "Koyodai"
   }
 }

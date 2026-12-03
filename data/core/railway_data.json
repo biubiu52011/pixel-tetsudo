@@ -17077,6 +17077,282 @@
     "Kami-Hongo": {
       "lat": 35.78938,
       "lng": 139.915835
+    },
+    "ISU-Nishi-Ohara": {
+      "lat": 35.260515,
+      "lng": 140.377975
+    },
+    "ISU-Kazusa-Azuma": {
+      "lat": 35.26329,
+      "lng": 140.344905
+    },
+    "ISU-Nittano": {
+      "lat": 35.27599,
+      "lng": 140.328525
+    },
+    "ISU-Kuniyoshi": {
+      "lat": 35.280425,
+      "lng": 140.31399
+    },
+    "ISU-Kazusa-Nakagawa": {
+      "lat": 35.282705,
+      "lng": 140.28056
+    },
+    "ISU-Shiromigaoka": {
+      "lat": 35.29172,
+      "lng": 140.252465
+    },
+    "ISU-Otaki": {
+      "lat": 35.286535,
+      "lng": 140.24384
+    },
+    "ISU-Koyamatsu": {
+      "lat": 35.268975,
+      "lng": 140.25104
+    },
+    "ISU-Higashi-Fusamoto": {
+      "lat": 35.259445,
+      "lng": 140.24763
+    },
+    "ISU-Kugahara": {
+      "lat": 35.25022,
+      "lng": 140.247665
+    },
+    "ISU-Fusamoto": {
+      "lat": 35.24057,
+      "lng": 140.24036
+    },
+    "ISU-Nishihata": {
+      "lat": 35.250527,
+      "lng": 140.215177
+    },
+    "ISU-Kazusa-Nakano": {
+      "lat": 35.25004,
+      "lng": 140.199595
+    },
+    "HMR-Kokimae": {
+      "lat": 36.388127,
+      "lng": 140.52465
+    },
+    "HMR-Kaneage": {
+      "lat": 36.382426,
+      "lng": 140.533925
+    },
+    "HMR-Nakane": {
+      "lat": 36.367452,
+      "lng": 140.562095
+    },
+    "HMR-Takadano-tekkyou": {
+      "lat": 36.352491,
+      "lng": 140.580203
+    },
+    "HMR-Nakaminato": {
+      "lat": 36.345535,
+      "lng": 140.587663
+    },
+    "HMR-Tonoyama": {
+      "lat": 36.349435,
+      "lng": 140.601012
+    },
+    "HMR-Hiraiso": {
+      "lat": 36.357515,
+      "lng": 140.607584
+    },
+    "HMR-Minohama-Gakuen": {
+      "lat": 36.372109,
+      "lng": 140.616912
+    },
+    "HMR-Isozaki": {
+      "lat": 36.37775,
+      "lng": 140.617934
+    },
+    "HMR-Ajigaura": {
+      "lat": 36.383434,
+      "lng": 140.612345
+    },
+    "WK-Kiryu": {
+      "lat": 36.411097,
+      "lng": 139.333253
+    },
+    "WK-Shimo-Shinden": {
+      "lat": 36.407777,
+      "lng": 139.315087
+    },
+    "WK-Undokoen": {
+      "lat": 36.42041,
+      "lng": 139.30086
+    },
+    "WK-Omama": {
+      "lat": 36.434615,
+      "lng": 139.27755
+    },
+    "WK-Kami-Kambai": {
+      "lat": 36.47007,
+      "lng": 139.257725
+    },
+    "WK-Motojuku": {
+      "lat": 36.481425,
+      "lng": 139.259345
+    },
+    "WK-Mizunuma": {
+      "lat": 36.49985,
+      "lng": 139.277595
+    },
+    "WK-Hanawa": {
+      "lat": 36.52083,
+      "lng": 139.3077
+    },
+    "WK-Nakano": {
+      "lat": 36.524275,
+      "lng": 139.317165
+    },
+    "WK-Konaka": {
+      "lat": 36.535655,
+      "lng": 139.337795
+    },
+    "WK-Godo": {
+      "lat": 36.537505,
+      "lng": 139.356565
+    },
+    "WK-Sori": {
+      "lat": 36.58063,
+      "lng": 139.396285
+    },
+    "WK-Haramuko": {
+      "lat": 36.61731,
+      "lng": 139.42053
+    },
+    "WK-Tsudo": {
+      "lat": 36.636865,
+      "lng": 139.43965
+    },
+    "WK-Ashio": {
+      "lat": 36.641915,
+      "lng": 139.447775
+    },
+    "WK-Mato": {
+      "lat": 36.65354,
+      "lng": 139.45009
+    },
+    "Shimodate": {
+      "lat": 36.304125,
+      "lng": 139.978185
+    },
+    "MR-Shimodate-Niko-mae": {
+      "lat": 36.319325,
+      "lng": 139.97208
+    },
+    "MR-Orimoto": {
+      "lat": 36.340635,
+      "lng": 139.971185
+    },
+    "MR-Higuchi": {
+      "lat": 36.358475,
+      "lng": 139.970375
+    },
+    "MR-Kugeta": {
+      "lat": 36.376,
+      "lng": 139.97163
+    },
+    "MR-Terauchi": {
+      "lat": 36.4109,
+      "lng": 139.980115
+    },
+    "MR-Moka": {
+      "lat": 36.439135,
+      "lng": 140.002625
+    },
+    "MR-Kita-Moka": {
+      "lat": 36.44907,
+      "lng": 140.014015
+    },
+    "MR-Nishidai": {
+      "lat": 36.45333,
+      "lng": 140.048645
+    },
+    "MR-Kitayama": {
+      "lat": 36.45565,
+      "lng": 140.067495
+    },
+    "MR-Mashiko": {
+      "lat": 36.462855,
+      "lng": 140.088535
+    },
+    "MR-Nanai": {
+      "lat": 36.491795,
+      "lng": 140.094335
+    },
+    "MR-Tatara": {
+      "lat": 36.51598,
+      "lng": 140.089845
+    },
+    "MR-Ichihana": {
+      "lat": 36.53812,
+      "lng": 140.110195
+    },
+    "MR-Sasaharada": {
+      "lat": 36.53396,
+      "lng": 140.14474
+    },
+    "MR-Ten'yaba": {
+      "lat": 36.52932,
+      "lng": 140.15601
+    },
+    "MR-Motegi": {
+      "lat": 36.530815,
+      "lng": 140.181425
+    },
+    "KRT-Higashi-Mito": {
+      "lat": 36.361907,
+      "lng": 140.515783
+    },
+    "KRT-Tsunezumi": {
+      "lat": 36.34071,
+      "lng": 140.558915
+    },
+    "KRT-Oarai": {
+      "lat": 36.315365,
+      "lng": 140.562665
+    },
+    "KRT-Hinuma": {
+      "lat": 36.266123,
+      "lng": 140.527413
+    },
+    "KRT-Kashima-Asahi": {
+      "lat": 36.224495,
+      "lng": 140.51264
+    },
+    "KRT-Tokushuku": {
+      "lat": 36.19034,
+      "lng": 140.514475
+    },
+    "KRT-Shin-Hokota": {
+      "lat": 36.152665,
+      "lng": 140.520395
+    },
+    "KRT-Kitaura-Kohan": {
+      "lat": 36.120465,
+      "lng": 140.536815
+    },
+    "KRT-Taiyo": {
+      "lat": 36.108295,
+      "lng": 140.576465
+    },
+    "KRT-Kashima-Nada": {
+      "lat": 36.075575,
+      "lng": 140.596815
+    },
+    "KRT-Kashima-Ono": {
+      "lat": 36.050715,
+      "lng": 140.60986
+    },
+    "KRT-Chojagahama-Shiosai-Hamanasu-Koenmae": {
+      "lat": 36.03129,
+      "lng": 140.618855
+    },
+    "KRT-Koyodai": {
+      "lat": 36.016925,
+      "lng": 140.625215
     }
   },
   "lines": {
@@ -32104,6 +32380,12 @@
           "lineId": "Narita",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Kashima-Soccer-Stadium",
+          "lineId": "OaraiKashima",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "鹿岛线",
@@ -33308,6 +33590,12 @@
           "station": "Ota",
           "lineId": "KoizumiBranch",
           "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Aioi",
+          "lineId": "WataraseKeikoku",
+          "type": "out",
           "note": ""
         }
       ],
@@ -36850,6 +37138,12 @@
           "lineId": "Togane",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Ohara",
+          "lineId": "Isumi",
+          "type": "out",
+          "note": ""
         }
       ],
       "nameZh": "外房线",
@@ -36990,6 +37284,12 @@
           "station": "Mito",
           "lineId": "JobanMain",
           "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Mito",
+          "lineId": "OaraiKashima",
+          "type": "out",
           "note": ""
         }
       ],
@@ -42635,6 +42935,18 @@
           "lineId": "SendaiAirport",
           "type": "in",
           "note": "名取駅で乗換"
+        },
+        {
+          "station": "Katsuta",
+          "lineId": "HitachinakaMinato",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Mito",
+          "lineId": "OaraiKashima",
+          "type": "out",
+          "note": ""
         }
       ],
       "nameZh": "常磐线",
@@ -55189,6 +55501,317 @@
         ],
         "operatorGroup": "KEISEI"
       }
+    },
+    "Isumi": {
+      "name": "Isumi",
+      "nameJa": "いすみ線",
+      "nameZh": "夷隅线",
+      "nameEn": "Isumi Line",
+      "nameKo": "이스미선",
+      "code": "",
+      "color": "#e5b900",
+      "operator": "IsumiRailway",
+      "region": "Kanto Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": null,
+      "branchOf": null,
+      "stations": [
+        "Ohara",
+        "ISU-Nishi-Ohara",
+        "ISU-Kazusa-Azuma",
+        "ISU-Nittano",
+        "ISU-Kuniyoshi",
+        "ISU-Kazusa-Nakagawa",
+        "ISU-Shiromigaoka",
+        "ISU-Otaki",
+        "ISU-Koyamatsu",
+        "ISU-Higashi-Fusamoto",
+        "ISU-Kugahara",
+        "ISU-Fusamoto",
+        "ISU-Nishihata",
+        "ISU-Kazusa-Nakano"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Ohara",
+          "lineId": "Sotobo",
+          "type": "out",
+          "note": ""
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "いすみ線",
+        "nameZh": "夷隅线",
+        "nameEn": "Isumi Line",
+        "nameKo": "이스미선",
+        "color": "#e5b900",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "Isumi"
+        ],
+        "operatorGroup": "ISUMI_RAILWAY"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "sourceQuality": "official_station_order_mlit2024_coords",
+      "operatingPrefectures": [
+        "Chiba"
+      ]
+    },
+    "HitachinakaMinato": {
+      "name": "HitachinakaMinato",
+      "nameJa": "湊線",
+      "nameZh": "凑线",
+      "nameEn": "Minato Line",
+      "nameKo": "미나토선",
+      "code": "",
+      "color": "#ef9a21",
+      "operator": "HitachinakaSeaside",
+      "region": "Kanto Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": null,
+      "branchOf": null,
+      "stations": [
+        "Katsuta",
+        "HMR-Kokimae",
+        "HMR-Kaneage",
+        "HMR-Nakane",
+        "HMR-Takadano-tekkyou",
+        "HMR-Nakaminato",
+        "HMR-Tonoyama",
+        "HMR-Hiraiso",
+        "HMR-Minohama-Gakuen",
+        "HMR-Isozaki",
+        "HMR-Ajigaura"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Katsuta",
+          "lineId": "JobanMain",
+          "type": "out",
+          "note": ""
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "湊線",
+        "nameZh": "凑线",
+        "nameEn": "Minato Line",
+        "nameKo": "미나토선",
+        "color": "#ef9a21",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "HitachinakaMinato"
+        ],
+        "operatorGroup": "HITACHINAKA_SEASIDE"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "sourceQuality": "official_station_order_mlit2024_coords",
+      "operatingPrefectures": [
+        "Ibaraki"
+      ]
+    },
+    "WataraseKeikoku": {
+      "name": "WataraseKeikoku",
+      "nameJa": "わたらせ渓谷線",
+      "nameZh": "渡良濑溪谷线",
+      "nameEn": "Watarase Keikoku Line",
+      "nameKo": "와타라세 계곡선",
+      "code": "",
+      "color": "#8a6042",
+      "operator": "WataraseKeikokuRailway",
+      "region": "Kanto Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": null,
+      "branchOf": null,
+      "stations": [
+        "WK-Kiryu",
+        "WK-Shimo-Shinden",
+        "Aioi",
+        "WK-Undokoen",
+        "WK-Omama",
+        "WK-Kami-Kambai",
+        "WK-Motojuku",
+        "WK-Mizunuma",
+        "WK-Hanawa",
+        "WK-Nakano",
+        "WK-Konaka",
+        "WK-Godo",
+        "WK-Sori",
+        "WK-Haramuko",
+        "WK-Tsudo",
+        "WK-Ashio",
+        "WK-Mato"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Aioi",
+          "lineId": "Kiryu",
+          "type": "out",
+          "note": ""
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "わたらせ渓谷線",
+        "nameZh": "渡良濑溪谷线",
+        "nameEn": "Watarase Keikoku Line",
+        "nameKo": "와타라세 계곡선",
+        "color": "#8a6042",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "WataraseKeikoku"
+        ],
+        "operatorGroup": "WATARASE_KEIKOKU"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "sourceQuality": "official_station_order_mlit2024_coords",
+      "operatingPrefectures": [
+        "Gunma",
+        "Tochigi"
+      ]
+    },
+    "Moka": {
+      "name": "Moka",
+      "nameJa": "真岡線",
+      "nameZh": "真冈线",
+      "nameEn": "Moka Line",
+      "nameKo": "모카선",
+      "code": "",
+      "color": "#308750",
+      "operator": "MokaRailway",
+      "region": "Kanto Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": null,
+      "branchOf": null,
+      "stations": [
+        "Shimodate",
+        "MR-Shimodate-Niko-mae",
+        "MR-Orimoto",
+        "MR-Higuchi",
+        "MR-Kugeta",
+        "MR-Terauchi",
+        "MR-Moka",
+        "MR-Kita-Moka",
+        "MR-Nishidai",
+        "MR-Kitayama",
+        "MR-Mashiko",
+        "MR-Nanai",
+        "MR-Tatara",
+        "MR-Ichihana",
+        "MR-Sasaharada",
+        "MR-Ten'yaba",
+        "MR-Motegi"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [],
+      "presentation": {
+        "code": "",
+        "nameJa": "真岡線",
+        "nameZh": "真冈线",
+        "nameEn": "Moka Line",
+        "nameKo": "모카선",
+        "color": "#308750",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "Moka"
+        ],
+        "operatorGroup": "MOKA_RAILWAY"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "sourceQuality": "official_station_order_mlit2024_coords",
+      "operatingPrefectures": [
+        "Ibaraki",
+        "Tochigi"
+      ]
+    },
+    "OaraiKashima": {
+      "name": "OaraiKashima",
+      "nameJa": "大洗鹿島線",
+      "nameZh": "大洗鹿岛线",
+      "nameEn": "Oarai Kashima Line",
+      "nameKo": "오아라이 가시마선",
+      "code": "",
+      "color": "#d83736",
+      "operator": "KashimaRinkai",
+      "region": "Kanto Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": null,
+      "branchOf": null,
+      "stations": [
+        "Mito",
+        "KRT-Higashi-Mito",
+        "KRT-Tsunezumi",
+        "KRT-Oarai",
+        "KRT-Hinuma",
+        "KRT-Kashima-Asahi",
+        "KRT-Tokushuku",
+        "KRT-Shin-Hokota",
+        "KRT-Kitaura-Kohan",
+        "KRT-Taiyo",
+        "KRT-Kashima-Nada",
+        "KRT-Kashima-Ono",
+        "KRT-Chojagahama-Shiosai-Hamanasu-Koenmae",
+        "KRT-Koyodai",
+        "Kashima-Soccer-Stadium"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Mito",
+          "lineId": "Suigun",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Mito",
+          "lineId": "JobanMain",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Kashima-Soccer-Stadium",
+          "lineId": "Kashima",
+          "type": "in",
+          "note": ""
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "大洗鹿島線",
+        "nameZh": "大洗鹿岛线",
+        "nameEn": "Oarai Kashima Line",
+        "nameKo": "오아라이 가시마선",
+        "color": "#d83736",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "OaraiKashima"
+        ],
+        "operatorGroup": "KASHIMA_RINKAI"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "sourceQuality": "official_station_order_mlit2024_coords",
+      "operatingPrefectures": [
+        "Ibaraki"
+      ]
     }
   },
   "name_map": {
@@ -58843,7 +59466,73 @@
     "八柱": "Yabashira",
     "みのり台": "Minoridai",
     "松戸新田": "Matsudo-Shinden",
-    "上本郷": "Kami-Hongo"
+    "上本郷": "Kami-Hongo",
+    "西大原": "ISU-Nishi-Ohara",
+    "上総東": "ISU-Kazusa-Azuma",
+    "新田野": "ISU-Nittano",
+    "国吉": "ISU-Kuniyoshi",
+    "上総中川": "ISU-Kazusa-Nakagawa",
+    "城見ヶ丘": "ISU-Shiromigaoka",
+    "大多喜": "ISU-Otaki",
+    "小谷松": "ISU-Koyamatsu",
+    "東総元": "ISU-Higashi-Fusamoto",
+    "久我原": "ISU-Kugahara",
+    "総元": "ISU-Fusamoto",
+    "西畑": "ISU-Nishihata",
+    "上総中野": "ISU-Kazusa-Nakano",
+    "工機前": "HMR-Kokimae",
+    "金上": "HMR-Kaneage",
+    "中根": "HMR-Nakane",
+    "高田の鉄橋": "HMR-Takadano-tekkyou",
+    "那珂湊": "HMR-Nakaminato",
+    "殿山": "HMR-Tonoyama",
+    "平磯": "HMR-Hiraiso",
+    "美乃浜学園": "HMR-Minohama-Gakuen",
+    "磯崎": "HMR-Isozaki",
+    "阿字ヶ浦": "HMR-Ajigaura",
+    "桐生": "WK-Kiryu",
+    "下新田": "WK-Shimo-Shinden",
+    "大間々": "WK-Omama",
+    "上神梅": "WK-Kami-Kambai",
+    "本宿": "WK-Motojuku",
+    "水沼": "WK-Mizunuma",
+    "花輪": "WK-Hanawa",
+    "小中": "WK-Konaka",
+    "沢入": "WK-Sori",
+    "原向": "WK-Haramuko",
+    "通洞": "WK-Tsudo",
+    "足尾": "WK-Ashio",
+    "間藤": "WK-Mato",
+    "下館": "Shimodate",
+    "下館二高前": "MR-Shimodate-Niko-mae",
+    "折本": "MR-Orimoto",
+    "ひぐち": "MR-Higuchi",
+    "久下田": "MR-Kugeta",
+    "寺内": "MR-Terauchi",
+    "真岡": "MR-Moka",
+    "北真岡": "MR-Kita-Moka",
+    "西田井": "MR-Nishidai",
+    "北山": "MR-Kitayama",
+    "益子": "MR-Mashiko",
+    "七井": "MR-Nanai",
+    "多田羅": "MR-Tatara",
+    "市塙": "MR-Ichihana",
+    "笹原田": "MR-Sasaharada",
+    "天矢場": "MR-Ten'yaba",
+    "茂木": "MR-Motegi",
+    "東水戸": "KRT-Higashi-Mito",
+    "常澄": "KRT-Tsunezumi",
+    "大洗": "KRT-Oarai",
+    "涸沼": "KRT-Hinuma",
+    "鹿島旭": "KRT-Kashima-Asahi",
+    "徳宿": "KRT-Tokushuku",
+    "新鉾田": "KRT-Shin-Hokota",
+    "北浦湖畔": "KRT-Kitaura-Kohan",
+    "大洋": "KRT-Taiyo",
+    "鹿島灘": "KRT-Kashima-Nada",
+    "鹿島大野": "KRT-Kashima-Ono",
+    "長者ヶ浜潮騒はまなす公園前": "KRT-Chojagahama-Shiosai-Hamanasu-Koenmae",
+    "荒野台": "KRT-Koyodai"
   },
   "stationLines": {
     "Omiya": [
@@ -61152,7 +61841,8 @@
       "TamaMonorail"
     ],
     "Katsuta": [
-      "JobanMain"
+      "JobanMain",
+      "HitachinakaMinato"
     ],
     "Nishi-Tachikawa": [
       "Ome"
@@ -63021,7 +63711,8 @@
       "Kiryu"
     ],
     "Aioi": [
-      "Kiryu"
+      "Kiryu",
+      "WataraseKeikoku"
     ],
     "Akagi": [
       "Kiryu"
@@ -64558,7 +65249,8 @@
     ],
     "Mito": [
       "Suigun",
-      "JobanMain"
+      "JobanMain",
+      "OaraiKashima"
     ],
     "Hitachi-Tsuda": [
       "Suigun"
@@ -66467,7 +67159,8 @@
       "Nippo"
     ],
     "Ohara": [
-      "Sotobo"
+      "Sotobo",
+      "Isumi"
     ],
     "Namihana": [
       "Sotobo"
@@ -66625,7 +67318,8 @@
       "Itsukaichi"
     ],
     "Kashima-Soccer-Stadium": [
-      "Kashima"
+      "Kashima",
+      "OaraiKashima"
     ],
     "Satte": [
       "TobuNikko"
@@ -73377,6 +74071,213 @@
     ],
     "Kami-Hongo": [
       "KeiseiMatsudo"
+    ],
+    "ISU-Nishi-Ohara": [
+      "Isumi"
+    ],
+    "ISU-Kazusa-Azuma": [
+      "Isumi"
+    ],
+    "ISU-Nittano": [
+      "Isumi"
+    ],
+    "ISU-Kuniyoshi": [
+      "Isumi"
+    ],
+    "ISU-Kazusa-Nakagawa": [
+      "Isumi"
+    ],
+    "ISU-Shiromigaoka": [
+      "Isumi"
+    ],
+    "ISU-Otaki": [
+      "Isumi"
+    ],
+    "ISU-Koyamatsu": [
+      "Isumi"
+    ],
+    "ISU-Higashi-Fusamoto": [
+      "Isumi"
+    ],
+    "ISU-Kugahara": [
+      "Isumi"
+    ],
+    "ISU-Fusamoto": [
+      "Isumi"
+    ],
+    "ISU-Nishihata": [
+      "Isumi"
+    ],
+    "ISU-Kazusa-Nakano": [
+      "Isumi"
+    ],
+    "HMR-Kokimae": [
+      "HitachinakaMinato"
+    ],
+    "HMR-Kaneage": [
+      "HitachinakaMinato"
+    ],
+    "HMR-Nakane": [
+      "HitachinakaMinato"
+    ],
+    "HMR-Takadano-tekkyou": [
+      "HitachinakaMinato"
+    ],
+    "HMR-Nakaminato": [
+      "HitachinakaMinato"
+    ],
+    "HMR-Tonoyama": [
+      "HitachinakaMinato"
+    ],
+    "HMR-Hiraiso": [
+      "HitachinakaMinato"
+    ],
+    "HMR-Minohama-Gakuen": [
+      "HitachinakaMinato"
+    ],
+    "HMR-Isozaki": [
+      "HitachinakaMinato"
+    ],
+    "HMR-Ajigaura": [
+      "HitachinakaMinato"
+    ],
+    "WK-Kiryu": [
+      "WataraseKeikoku"
+    ],
+    "WK-Shimo-Shinden": [
+      "WataraseKeikoku"
+    ],
+    "WK-Undokoen": [
+      "WataraseKeikoku"
+    ],
+    "WK-Omama": [
+      "WataraseKeikoku"
+    ],
+    "WK-Kami-Kambai": [
+      "WataraseKeikoku"
+    ],
+    "WK-Motojuku": [
+      "WataraseKeikoku"
+    ],
+    "WK-Mizunuma": [
+      "WataraseKeikoku"
+    ],
+    "WK-Hanawa": [
+      "WataraseKeikoku"
+    ],
+    "WK-Nakano": [
+      "WataraseKeikoku"
+    ],
+    "WK-Konaka": [
+      "WataraseKeikoku"
+    ],
+    "WK-Godo": [
+      "WataraseKeikoku"
+    ],
+    "WK-Sori": [
+      "WataraseKeikoku"
+    ],
+    "WK-Haramuko": [
+      "WataraseKeikoku"
+    ],
+    "WK-Tsudo": [
+      "WataraseKeikoku"
+    ],
+    "WK-Ashio": [
+      "WataraseKeikoku"
+    ],
+    "WK-Mato": [
+      "WataraseKeikoku"
+    ],
+    "Shimodate": [
+      "Moka"
+    ],
+    "MR-Shimodate-Niko-mae": [
+      "Moka"
+    ],
+    "MR-Orimoto": [
+      "Moka"
+    ],
+    "MR-Higuchi": [
+      "Moka"
+    ],
+    "MR-Kugeta": [
+      "Moka"
+    ],
+    "MR-Terauchi": [
+      "Moka"
+    ],
+    "MR-Moka": [
+      "Moka"
+    ],
+    "MR-Kita-Moka": [
+      "Moka"
+    ],
+    "MR-Nishidai": [
+      "Moka"
+    ],
+    "MR-Kitayama": [
+      "Moka"
+    ],
+    "MR-Mashiko": [
+      "Moka"
+    ],
+    "MR-Nanai": [
+      "Moka"
+    ],
+    "MR-Tatara": [
+      "Moka"
+    ],
+    "MR-Ichihana": [
+      "Moka"
+    ],
+    "MR-Sasaharada": [
+      "Moka"
+    ],
+    "MR-Ten'yaba": [
+      "Moka"
+    ],
+    "MR-Motegi": [
+      "Moka"
+    ],
+    "KRT-Higashi-Mito": [
+      "OaraiKashima"
+    ],
+    "KRT-Tsunezumi": [
+      "OaraiKashima"
+    ],
+    "KRT-Oarai": [
+      "OaraiKashima"
+    ],
+    "KRT-Hinuma": [
+      "OaraiKashima"
+    ],
+    "KRT-Kashima-Asahi": [
+      "OaraiKashima"
+    ],
+    "KRT-Tokushuku": [
+      "OaraiKashima"
+    ],
+    "KRT-Shin-Hokota": [
+      "OaraiKashima"
+    ],
+    "KRT-Kitaura-Kohan": [
+      "OaraiKashima"
+    ],
+    "KRT-Taiyo": [
+      "OaraiKashima"
+    ],
+    "KRT-Kashima-Nada": [
+      "OaraiKashima"
+    ],
+    "KRT-Kashima-Ono": [
+      "OaraiKashima"
+    ],
+    "KRT-Chojagahama-Shiosai-Hamanasu-Koenmae": [
+      "OaraiKashima"
+    ],
+    "KRT-Koyodai": [
+      "OaraiKashima"
     ]
   },
   "lineStationOrder": {
@@ -79366,6 +80267,90 @@
       "Matsudo-Shinden": 21,
       "Kami-Hongo": 22,
       "Matsudo": 23
+    },
+    "Isumi": {
+      "Ohara": 0,
+      "ISU-Nishi-Ohara": 1,
+      "ISU-Kazusa-Azuma": 2,
+      "ISU-Nittano": 3,
+      "ISU-Kuniyoshi": 4,
+      "ISU-Kazusa-Nakagawa": 5,
+      "ISU-Shiromigaoka": 6,
+      "ISU-Otaki": 7,
+      "ISU-Koyamatsu": 8,
+      "ISU-Higashi-Fusamoto": 9,
+      "ISU-Kugahara": 10,
+      "ISU-Fusamoto": 11,
+      "ISU-Nishihata": 12,
+      "ISU-Kazusa-Nakano": 13
+    },
+    "HitachinakaMinato": {
+      "Katsuta": 0,
+      "HMR-Kokimae": 1,
+      "HMR-Kaneage": 2,
+      "HMR-Nakane": 3,
+      "HMR-Takadano-tekkyou": 4,
+      "HMR-Nakaminato": 5,
+      "HMR-Tonoyama": 6,
+      "HMR-Hiraiso": 7,
+      "HMR-Minohama-Gakuen": 8,
+      "HMR-Isozaki": 9,
+      "HMR-Ajigaura": 10
+    },
+    "WataraseKeikoku": {
+      "WK-Kiryu": 0,
+      "WK-Shimo-Shinden": 1,
+      "Aioi": 2,
+      "WK-Undokoen": 3,
+      "WK-Omama": 4,
+      "WK-Kami-Kambai": 5,
+      "WK-Motojuku": 6,
+      "WK-Mizunuma": 7,
+      "WK-Hanawa": 8,
+      "WK-Nakano": 9,
+      "WK-Konaka": 10,
+      "WK-Godo": 11,
+      "WK-Sori": 12,
+      "WK-Haramuko": 13,
+      "WK-Tsudo": 14,
+      "WK-Ashio": 15,
+      "WK-Mato": 16
+    },
+    "Moka": {
+      "Shimodate": 0,
+      "MR-Shimodate-Niko-mae": 1,
+      "MR-Orimoto": 2,
+      "MR-Higuchi": 3,
+      "MR-Kugeta": 4,
+      "MR-Terauchi": 5,
+      "MR-Moka": 6,
+      "MR-Kita-Moka": 7,
+      "MR-Nishidai": 8,
+      "MR-Kitayama": 9,
+      "MR-Mashiko": 10,
+      "MR-Nanai": 11,
+      "MR-Tatara": 12,
+      "MR-Ichihana": 13,
+      "MR-Sasaharada": 14,
+      "MR-Ten'yaba": 15,
+      "MR-Motegi": 16
+    },
+    "OaraiKashima": {
+      "Mito": 0,
+      "KRT-Higashi-Mito": 1,
+      "KRT-Tsunezumi": 2,
+      "KRT-Oarai": 3,
+      "KRT-Hinuma": 4,
+      "KRT-Kashima-Asahi": 5,
+      "KRT-Tokushuku": 6,
+      "KRT-Shin-Hokota": 7,
+      "KRT-Kitaura-Kohan": 8,
+      "KRT-Taiyo": 9,
+      "KRT-Kashima-Nada": 10,
+      "KRT-Kashima-Ono": 11,
+      "KRT-Chojagahama-Shiosai-Hamanasu-Koenmae": 12,
+      "KRT-Koyodai": 13,
+      "Kashima-Soccer-Stadium": 14
     }
   },
   "line_types": {
