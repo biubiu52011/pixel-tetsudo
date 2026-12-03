@@ -593,6 +593,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         else down.push(display);
       });
       var bounds = {minX:2, maxX:svgW-2};
+      var terminalRowWidth = Math.min(svgW - 4, geometry.throughTerminalRowWidth || svgW - 4);
       var drawGroup = function(items, x, y, align, width) {
         // 横向边界钳制会把标签推回列车净空。使用同一静态画布
         // 适配，不改变标签尺寸、列车 PNG 或运行坐标。
@@ -606,9 +607,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       // 上端头（线首 dir=up）在站上方横向一字排开、下端头（线末 dir=down）
       // 在站下方横向一字排开；中间站（dir=middle）贴圆点侧边纵向堆叠（）。
       var drawRow = function(items, x, y, align, width) {
-        window.ThroughChip.layoutRow(items, isMobileView, width, x, y, align, bounds).forEach(function(p) {
+        window.ThroughChip.layoutRow(items, isMobileView, width, x, y, align, bounds, terminalRowWidth).forEach(function(p) {
           p.item._throughSide = "right";
-          _renderThroughChip(infoGroup, svgNS, p.x, p.y, p.item, ICON, isMobileView, width);
+          _renderThroughChip(infoGroup, svgNS, p.x, p.y, p.item, ICON, isMobileView, p.maxWidth || width);
         });
       };
       // 横向支线的直通标签与站名/徽章置于同一轨道外侧，
@@ -624,9 +625,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         return;
       }
       if (upward.length) {
-        var uSizes = upward.map(function(it){ return window.ThroughChip.size(it, isMobileView, chipWidth); });
-        var uMaxH = Math.max.apply(null, uSizes.map(function(s){ return s.h; }));
-        drawRow(upward, o.x, o.y - 40 - uMaxH, "middle", chipWidth);
+        var uHeight = window.ThroughChip.rowHeight(upward, isMobileView, chipWidth, terminalRowWidth);
+        drawRow(upward, o.x, o.y - 40 - uHeight, "middle", chipWidth);
       }
       if (middle.length) {
         var mH = window.ThroughChip.height(middle, isMobileView, chipWidth);
@@ -641,8 +641,6 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         drawGroup(middle, mX, mY, mAlign, chipWidth);
       }
       if (down.length) {
-        var dSizes = down.map(function(it){ return window.ThroughChip.size(it, isMobileView, chipWidth); });
-        var dMaxH = Math.max.apply(null, dSizes.map(function(s){ return s.h; }));
         drawRow(down, o.x, Math.max(belowY, o.y + 40), "middle", chipWidth);
       }
 

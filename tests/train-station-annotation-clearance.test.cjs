@@ -127,3 +127,31 @@ test('环线保持窄列宽上限，四语长名按既有短名规则完整换�
   assert.ok(size.lines.length>1);
  }
 });
+
+test('多端点直通自动分行且保留全标签、40单位净空与基线宽度',()=>{
+ for(const mobile of [true,false])for(const dir of ['up','down']){
+  const items=Array.from({length:7},(_,i)=>({...chip,lineId:'T'+i,name:'Long connecting railway '+i,dir}));
+  const x=paint({isMobileView:mobile,geometry:{stationInfoClearance:74,trainLaneGap:32,layoutWidth:330,throughChipMaxWidth:89,throughTerminalRowWidth:326},transferMap:{Station:items}});
+  assert.equal(x.chips.length,items.length);
+  assert.ok(new Set(x.chips.map(c=>c.y)).size>=2);
+  assert.ok(x.chips.every(c=>c.x>=2-1e-8&&c.x+c.w<=328+1e-8));
+  const top=Math.min(...x.chips.map(c=>c.y)),bottom=Math.max(...x.chips.map(c=>c.y+c.h));
+  assert.equal(bottom-top,x.through.rowHeight(items,mobile,89,326,dir));
+  if(dir==='up')assert.equal(bottom,x.o.y-40);else assert.equal(top,x.o.y+40);
+  for(let i=0;i<x.chips.length;i++)for(let j=i+1;j<x.chips.length;j++){
+   const a=x.chips[i],b=x.chips[j];
+   assert.ok(a.x+a.w<=b.x||b.x+b.w<=a.x||a.y+a.h<=b.y||b.y+b.h<=a.y);
+  }
+ }
+});
+test('中途直通锚点几何预留使用同一分行高度，端点不额外扩大站距',()=>{
+ const items=Array.from({length:5},(_,i)=>({...chip,lineId:'T'+i,dir:'down'}))
+  .concat(Array.from({length:8},(_,i)=>({...normal,lineId:'B'+i,image:'b'+i+'.png'})));
+ const x=paint({geometry:{stationInfoClearance:74,trainLaneGap:32,layoutWidth:330,throughChipMaxWidth:89,throughTerminalRowWidth:326},transferMap:{Station:items}});
+ const rows=x.layout.reservedRows(items,'Station','Station',true);
+ const foot=x.footprint(items,rows,true,89,'straight',326,true,true);
+ assert.ok(x.chips.every(c=>c.y+c.h-x.o.y<=foot.below+1e-8));
+ const terminal=x.footprint(items,rows,true,89,'straight',326,true,false);
+ assert.ok(terminal.below<foot.below);
+ assert.equal(x.through.rowHeight([],true,89,326,'down'),0);
+});

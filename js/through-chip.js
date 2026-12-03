@@ -184,21 +184,48 @@
     });
   }
 
-  // 横向一字排开（上/下端头标签用），锚点对齐 + 边界钳制；各 chip 顶部对齐同一 y。
-  function _layoutRow(items, mobile, maxWidth, x, y, align, bounds) {
-    var sizes = items.map(function(it) { return _chipSize(it, mobile, maxWidth); });
-    if (!items.length) return [];
-    var rowGap = 6;
-    var totalW = sizes.reduce(function(s, sz) { return s + sz.w + rowGap; }, -rowGap);
-    var left = align === "end" ? x - totalW : align === "middle" ? x - totalW / 2 : x;
-    left = Math.max(bounds.minX, Math.min(left, bounds.maxX - totalW));
-    var cx = left;
-    return items.map(function(it, i) {
-      var sz = sizes[i];
-      var placed = {item:it, x:cx, y:y, size:sz};
-      cx += sz.w + rowGap;
-      return placed;
+  // End chips share a bounded row plan with geometry. Preserve order,
+  // measured glyph sizes and the full list; wrap before exceeding budget.
+  function _planRows(items, mobile, maxWidth, rowWidth) {
+    var budget = Number.isFinite(rowWidth) ? Math.max(48, rowWidth) : Infinity;
+    var chipWidth = Math.min(maxWidth || (mobile ? 148 : 124), budget);
+    var rows = [], row = null, height = 0;
+    (items || []).forEach(function(item) {
+      var size = _chipSize(item, mobile, chipWidth);
+      if (!row || (row.items.length && row.width + 6 + size.w > budget)) {
+        row = {items:[], width:0, height:0};
+        rows.push(row);
+      }
+      row.width += (row.items.length ? 6 : 0) + size.w;
+      row.height = Math.max(row.height, size.h);
+      row.items.push({item:item, size:size, maxWidth:chipWidth});
     });
+    rows.forEach(function(r, i) { height += r.height + (i ? 4 : 0); });
+    return {rows:rows,height:height};
+  }
+
+  function _rowHeight(items, mobile, maxWidth, rowWidth, dir) {
+    return _planRows(_normalize(items).filter(function(it) {
+      return !dir || it.dir === dir;
+    }), mobile, maxWidth, rowWidth).height;
+  }
+
+  // Center or align each row independently, without changing the anchor.
+  function _layoutRow(items, mobile, maxWidth, x, y, align, bounds, rowWidth) {
+    var budget = Math.min(bounds.maxX - bounds.minX,
+      Number.isFinite(rowWidth) ? rowWidth : Infinity);
+    var plan = _planRows(items, mobile, maxWidth, budget);
+    var placed = [];
+    plan.rows.forEach(function(row) {
+      var left = align === "end" ? x - row.width : align === "middle" ? x - row.width / 2 : x;
+      left = Math.max(bounds.minX, Math.min(left, bounds.maxX - row.width));
+      row.items.forEach(function(entry) {
+        placed.push({item:entry.item,x:left,y:y,size:entry.size,maxWidth:entry.maxWidth});
+        left += entry.size.w + 6;
+      });
+      y += row.height + 4;
+    });
+    return placed;
   }
 
   // 归一化 + 去重 + 排序（up < middle < down 按名称）。
@@ -366,6 +393,7 @@
     height: _chipHeight,
     layoutGroup: _layoutGroup,
     layoutRow: _layoutRow,
+    rowHeight: _rowHeight,
     normalize: _normalize,
     dirForStation: _dirForStation,
     render: _render,

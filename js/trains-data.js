@@ -1397,7 +1397,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
 
   // The existing station badge grid and through group may stack in the same
   // lane. Reserve their combined vertical footprint, not the larger alone.
-  function _stationAnnotationVerticalFootprint(items, rows, mobile, chipWidth, mode) {
+  function _stationAnnotationVerticalFootprint(items, rows, mobile, chipWidth, mode, terminalRowWidth, includeUp, includeDown) {
     var layout = window.StationInfoLayout;
     var rowPitch = layout.pitch, icon = layout.icon;
     var nameHalf = 9, badgeTop = 14;
@@ -1415,6 +1415,14 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
         below = Math.max(below, through / 2);
         above = Math.max(above, through / 2);
       }
+    }
+    // Up/down chips can also occur on interior continuation anchors.
+    // Reserve their actual wrapped rows when they are not map endpoints.
+    if (mode !== "loop" && typeof chip.rowHeight === "function" && Number.isFinite(terminalRowWidth)) {
+      var up = includeUp ? chip.rowHeight(items || [], mobile, chipWidth, terminalRowWidth, "up") : 0;
+      var down = includeDown ? chip.rowHeight(items || [], mobile, chipWidth, terminalRowWidth, "down") : 0;
+      if (up) above = Math.max(above, 40 + up);
+      if (down) below = Math.max(below, Math.max(40, badgeTop + rows * (icon + layout.gap) + 4) + down);
     }
     return {above:above,below:below};
   }
@@ -1450,6 +1458,14 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       stations[2] === "Oshiage" && stations[3] === "Hikifune" &&
       !isSixShapedLoop && !isLoop;
     var throughChipMaxWidth = _routeThroughChipWidth(isLoop, isSixShapedLoop, _isMobileView());
+    // Bounded by the common 330-unit content baseline, not a wide branch
+    // canvas. Geometry and renderer consume exactly the same row budget.
+    var throughTerminalRowWidth = GEOM.MOBILE_CONTENT_W - 4;
+    var _throughRowHeight = function(items, dir) {
+      return window.ThroughChip && typeof window.ThroughChip.rowHeight === "function"
+        ? window.ThroughChip.rowHeight(items || [], _isMobileView(), throughChipMaxWidth, throughTerminalRowWidth, dir)
+        : _throughChipHeight(items, _isMobileView(), throughChipMaxWidth, dir);
+    };
     // 几何和 SVG 渲染共用 ThroughChip 高度计算。
     // 对未挂载
     // 可选视觉组件的离线/单元环境保留零高度回退。
@@ -1470,8 +1486,8 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       // through chip and must reserve upward headroom on the SVG canvas.
       var _mapTopTerminal = isSkytreeYFork ? stations[stations.length - 1] : stations[0];
       var _mapBottomTerminal = isSkytreeYFork ? stations[0] : stations[stations.length - 1];
-      thrTopPad = _throughChipHeight(transferMap[_mapTopTerminal], _isMobileView(), throughChipMaxWidth, "up");
-      thrBotPad = _throughChipHeight(transferMap[_mapBottomTerminal], _isMobileView(), throughChipMaxWidth, "down");
+      thrTopPad = _throughRowHeight(transferMap[_mapTopTerminal], "up");
+      thrBotPad = _throughRowHeight(transferMap[_mapBottomTerminal], "down");
       // Terminal rows now leave 40 units between station and painted chip.
       // Reserve this in geometry before mounting; content fit is only a fallback.
       if (thrTopPad) thrTopPad += 40;
@@ -1498,7 +1514,10 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
         var _rows = window.StationInfoLayout.reservedRows(
           _txLines, ids[_cp], null, _isMobileView());
         var footprint = _stationAnnotationVerticalFootprint(_txLines, _rows,
-          _isMobileView(), throughChipMaxWidth, isLoop ? "loop" : isSixShapedLoop ? "six" : "straight");
+          _isMobileView(), throughChipMaxWidth, isLoop ? "loop" : isSixShapedLoop ? "six" : "straight",
+          typeof throughTerminalRowWidth === "number" ? throughTerminalRowWidth : undefined,
+          ids[_cp] !== (typeof _mapTopTerminal !== "undefined" ? _mapTopTerminal : stations[0]),
+          ids[_cp] !== (typeof _mapBottomTerminal !== "undefined" ? _mapBottomTerminal : stations[stations.length - 1]));
         below = Math.max(below, footprint.below);
         above = Math.max(above, footprint.above);
       }
@@ -2170,8 +2189,13 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
 
     // 终点标签也是内容：确保最后一个车站拥有的标签堆栈位于视图内。
     stationCoords.forEach(function(p) {
-      var h = _throughChipHeight(transferMap[p.stationId], _isMobileView(), throughChipMaxWidth);
-      if (h) svgH = Math.max(svgH, p.y + h + 64);
+      var items = transferMap[p.stationId] || [];
+      var rows = window.StationInfoLayout.reservedRows(items, p.stationId, null, _isMobileView());
+      var foot = _stationAnnotationVerticalFootprint(items, rows, _isMobileView(),
+        throughChipMaxWidth, isLoop ? "loop" : isSixShapedLoop ? "six" : "straight",
+        throughTerminalRowWidth, true, true);
+      if (_throughChipHeight(items, _isMobileView(), throughChipMaxWidth))
+        svgH = Math.max(svgH, p.y + foot.below + 16);
     });
 
     // Fixed SVG viewport contract: only its height depends on the railway
@@ -2216,6 +2240,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       // 普通竖线两侧使用同一静态注记通道；环线沿用既有窄环形状。
       stationInfoClearance: !isLoop && !isSixShapedLoop ? GEOM.STATION_INFO_CLEARANCE : null,
       throughChipMaxWidth: throughChipMaxWidth,
+      throughTerminalRowWidth: throughTerminalRowWidth,
       isSixShapedLoop: isSixShapedLoop,
       trackLayout: line.trackLayout || null,
       sixLoopStartIndex: isSixShapedLoop ? hikarigaokaIdx + 1 : null,
