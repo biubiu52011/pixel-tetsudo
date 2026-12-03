@@ -417,10 +417,14 @@ test('KiKi food recommendations use four independent disclosed reference images'
   assert.ok(offers.every(item => item.coverRole === 'illustration'));
   assert.ok(offers.every(item => item.imageDisclosure === 'ai_generated_reference'));
   assert.ok(offers.every(item => item.imageGeneratedAt === '2026-12-03'));
-  assert.ok(offers.every(item => /\/images\/料理\/KiKi北千住_\\d+_.*\\.png$/.test(item.cover)));
+  assert.ok(offers.every(item => /^\.\.\/images\/料理\/KiKi北千住_\d+_.+\.png$/.test(item.cover)));
   const html = renderShop(spot);
-  assert.equal((html.match(/class="dp-dish-img"/g) || []).length, 4);
-  assert.doesNotMatch(html, /観光地\/KiKi北千住\.jpg/);
+  const rendered = [...html.matchAll(/<img class="dp-dish-img" src="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(rendered, offers.map(item => item.cover));
+  assert.equal((html.match(/class="dp-dish-photo-source">イメージ画像</g) || []).length, 4);
+  assert.ok(rendered.every(src => !src.includes('/観光地/')));
+  // The venue photograph remains valid as the page hero, never as a dish image.
+  assert.ok(html.includes('class="dp-hero-img" src="' + spot.image + '"'));
 });
 
 test('missing coordinates do not place a venue at an invented map location', () => {
