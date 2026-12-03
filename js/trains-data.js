@@ -1444,6 +1444,16 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     return Math.max(48, Math.floor(GEOM.MOBILE_CONTENT_W / 2 - GEOM.STATION_INFO_CLEARANCE - 2));
   }
 
+  // Reserve glyph-width rather than charging every Latin letter a full CJK cell.
+  // Keep extra room for wide Latin glyphs; mounted SVG fitting is still the
+  // final authority and never clips natural text to this estimate.
+  function _sixLoopNameWidth(name) {
+    return Array.from(String(name || "")).reduce(function(sum,ch) {
+      return sum + (/[^\u0000-\u007f]/.test(ch) ? 17.6 :
+        /[MW@%]/.test(ch) ? 16 : /[ilI .,'-]/.test(ch) ? 7 : 12);
+    },0);
+  }
+
   function computeRouteGeometry(line, lineId, previousGeometry) {
     var reusable = previousGeometry && _reuseGeometryForPositionSnapshot(line, lineId, previousGeometry);
     if (reusable) return reusable;
@@ -1756,7 +1766,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       var _sixNameW = function(_id6) {
         var _n6 = (window.RailwayDB && window.RailwayDB.resolveStationName)
           ? (window.RailwayDB.resolveStationName(_id6, window.currentLang) || _id6) : _id6;
-        return (_n6 || "").length * 16 * 1.1;
+        return _sixLoopNameWidth(_n6);
       };
       var _tailWidest = 0;
       for (var _tw6 = 1; _tw6 < hikarigaokaStations.length; _tw6++)

@@ -1073,6 +1073,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       return {min:lo,max:hi,span:hi-lo};
     };
     var outer = bounds(box);
+    geometry.staticFootprintWidth = outer.span;
+    geometry.staticWidthBudget = (canvasWidth-2*gutterX)/originalScale;
     // Keep natural glyph widths. If the complete static footprint exceeds
     // the viewport, fit both layers with the same uniform scale.
     var scale = Math.min(originalScale, (canvasWidth-2*gutterX)/outer.span);
@@ -1258,6 +1260,31 @@ function _isTrainArtworkFailureActive(trainUid, p) {
   return best;
 }
 
+  // Move an overflowing annotation block horizontally toward the original
+  // layout only if the entire swept rectangle stays outside train corridors
+  // and the final position does not intersect any other annotation.
+  function _chooseAnnotationInset(parts, others, tracks, layoutWidth) {
+    if (!(layoutWidth>0) || !parts.length) return 0;
+    var left=Math.min.apply(null,parts.map(function(p){return p.left;}));
+    var right=Math.max.apply(null,parts.map(function(p){return p.right;}));
+    if ((left>=0&&right<=layoutWidth)||(left<0&&right>layoutWidth))return 0;
+    var dir=left<0?1:-1, overflow=left<0?-left:right-layoutWidth;
+    function moved(p,x){return {left:p.left+x,right:p.right+x,top:p.top,bottom:p.bottom};}
+    function intersects(a,b){return a.left<b.right-1e-7&&a.right>b.left+1e-7&&a.top<b.bottom-1e-7&&a.bottom>b.top+1e-7;}
+    var limit=Math.min(24,overflow),best=0;
+    for(var n=2;n<=limit+1e-7;n+=2){
+      var x=dir*n;
+      var safe=parts.every(function(p){
+        var q=moved(p,x),sweep={left:Math.min(p.left,q.left),right:Math.max(p.right,q.right),top:p.top,bottom:p.bottom};
+        if((dir>0&&q.right>layoutWidth)||(dir<0&&q.left<0))return false;
+        return !tracks.some(function(t){return intersects(sweep,t);}) &&
+          !others.some(function(o){return intersects(q,o);});
+      });
+      if(safe)best=x;
+    }
+    return best;
+  }
+
   function _relocateMeasuredAnnotations(svg,geometry,lineId) {
   // Enable the six measured line families, never unmeasured ordinary routes.
   if(!geometry.isSixShapedLoop&&!/^(Narita|NaritaAirportBranch|NaritaAbikoBranch|Yamanote|Fukutoshin|Yurakucho)$/.test(String(lineId))&&
@@ -1313,6 +1340,30 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       moveNode(n,p);block.parts[i]=moveBox(block.parts[i],p);
     });
   });
+  // The fixed-width frame should not be reduced just to accommodate
+  // avoidable outward whitespace. Preserve whole station rows and do not
+  // move through-chip groups separately during compaction.
+  if(/^(Yamanote|Fukutoshin|Yurakucho)$/.test(String(lineId))){
+    var groups=new Map();
+    blocks.forEach(function(b){
+      var g=b.nodes[0].parentNode;
+      if(!groups.has(g))groups.set(g,[]);
+      groups.get(g).push(b);
+    });
+    groups.forEach(function(group){
+      var parts=group.flatMap(function(b){return b.parts;});
+      var others=blocks.filter(function(b){return group.indexOf(b)<0;}).flatMap(function(b){return b.parts;});
+      var dx=_chooseAnnotationInset(parts,others,tracks,Number(geometry.layoutWidth));
+      if(!dx)return;
+      group.forEach(function(b){
+        b.nodes.forEach(function(n){
+          moveNode(n,{x:dx,y:0});
+          n.setAttribute("data-annotation-inset",dx);
+        });
+        b.parts=b.parts.map(function(p){return moveBox(p,{x:dx,y:0});});
+      });
+    });
+  }
 }
 
   // Read-only contract diagnostic: use it to inspect any operator/line in DevTools.
@@ -1345,6 +1396,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       renderedWidthPx: rect ? rect.width : null,
       canvasFitReason: geometry.canvasFitReason || null,
       routeScale: Number(geometry.baseCanvasScale || geometry.canvasScale) || null,
+      fittedScale: Number(geometry.canvasScale) || null,
+      staticFootprintWidth: Number(geometry.staticFootprintWidth) || null,
+      staticWidthBudget: Number(geometry.staticWidthBudget) || null,
       actualCssPxPerUnit: realScale == null ? null :
         Math.round(realScale * (Number(geometry.canvasScale) || 1) * 1000) / 1000,
       fixedCanvasWidth: Number(geometry.svgW) || null,

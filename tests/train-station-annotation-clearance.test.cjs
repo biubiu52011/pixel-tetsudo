@@ -314,3 +314,23 @@ test('成田局部文字备选仅沿纵向且不引入净空或其他注记碰�
  const p=ctx.choose([screenBox(80,100,125,116)],[screenBox(100,114,160,130)],[screenBox(0,0,70,300)],localBounds,true);
  assert.equal(p.cross,0);assert.equal(p.x,0);assert.equal(p.y,-2);assert.equal(p.rail,0);
 });
+
+// Batch 30: width estimates and safe horizontal compaction.
+test('六字形环线按字形宽度估算，保留全角及宽拉丁字符',()=>{
+ const start=geometry.indexOf('  function _sixLoopNameWidth('),end=geometry.indexOf('  function computeRouteGeometry(',start);
+ const ctx={};vm.runInNewContext(geometry.slice(start,end)+'\nthis.width=_sixLoopNameWidth;',ctx);
+ assert.ok(ctx.width('Shinjuku-Nishiguchi')< 'Shinjuku-Nishiguchi'.length*17.6);
+ assert.equal(ctx.width('新宿'),35.2);assert.equal(ctx.width('MW'),32);assert.equal(ctx.width(''),0);
+});
+function measuredInset(parts,others,tracks,width){
+ const start=render.indexOf('  function _chooseAnnotationInset('),end=render.indexOf('  function _relocateMeasuredAnnotations(',start);
+ const ctx={};vm.runInNewContext(render.slice(start,end)+'\nthis.inset=_chooseAnnotationInset;',ctx);
+ return ctx.inset(parts,others,tracks,width);
+}
+test('外溢整组向内收窄，不进入列车车道或其他注记',()=>{
+ assert.equal(measuredInset([screenBox(-20,100,30,116)],[],[screenBox(60,0,100,300)],330),20);
+ assert.equal(measuredInset([screenBox(-20,100,30,116)],[],[screenBox(40,0,100,300)],330),10);
+ assert.equal(measuredInset([screenBox(310,100,350,116)],[],[screenBox(0,0,300,300)],330),-10);
+ assert.equal(measuredInset([screenBox(-20,100,30,116)],[screenBox(30,100,60,116)],[],330),0);
+ assert.equal(measuredInset([screenBox(-20,100,350,116)],[],[],330),0);
+});
