@@ -22,6 +22,8 @@ test('都厅主体与四语特色独立展示', () => {
     assert.equal((html.match(/class="highlight-item"/g) || []).length, 4);
     assert.equal((html.match(/class="article-section/g) || []).length, 1);
     assert.ok(!/<a\b|info-grid|https?:\/\//.test(html));
+    assert.equal((html.match(/class="highlight-hours-label"/g) || []).length, 4);
+    assert.equal((html.match(/class="highlight-fee"/g) || []).length, 4);
     for (const feature of spot.highlights) {
       assert.ok(html.includes(C.escapeHtml(feature.name_i18n[lang])));
       assert.ok(html.includes(C.escapeHtml(feature.location_i18n[lang])));
@@ -37,4 +39,16 @@ test('都厅主体与四语特色独立展示', () => {
   assert.ok(!C.buildHighlightsHtml({highlights:[{name:'<script>',source:'javascript:alert(1)'}]}).includes('<script>'));
   assert.ok(!C.buildHighlightsHtml({highlights:[{name:'test',source:'javascript:alert(1)'}]}).includes('javascript:'));
   assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')), data);
+});
+
+test('地点标题在照片前，活动与店铺保留既有顺序', () => {
+  const container = { innerHTML: '' };
+  const sandbox = { window: { t: key => key }, document: { getElementById: id => id === 'articleContainer' ? container : null, title: '' } };
+  vm.runInNewContext(read('js/tourism-core.js'), sandbox);
+  const C = sandbox.window.TourismDetailCore;
+  for (const type of ['spot','event','shop']) {
+    sandbox.window.TourismType = { getSpotType: () => type };
+    C.renderInto({spot: {}, spotName:'place', heroClass:'', imageHtml:'<img class="test-hero">', stationBadge:'', typeBadge:'', tagsHtml:'', mapLat:null, mapLng:null, dist:{}}, '', '');
+    assert.equal(container.innerHTML.indexOf('<h1') < container.innerHTML.indexOf('test-hero'), type === 'spot');
+  }
 });

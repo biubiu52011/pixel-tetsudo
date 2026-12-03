@@ -330,18 +330,16 @@
   function renderInto(ctx, quickInfo, bodySections) {
     var container = document.getElementById("articleContainer");
     if (!container) return;
+    var type = getSpotType(ctx.spot);
+    var isPlace = type === 'spot';
+    var heading = '<h1 class="article-title">' + escapeHtml(ctx.spotName) + '</h1>';
+    var meta = '<div class="hero-meta"><span class="hero-primary">' + ctx.stationBadge + ctx.typeBadge + '</span><span class="hero-tags">' + ctx.tagsHtml + '</span></div>';
+    var titleBlock = '<div class="article-hero-content">' + (isPlace ? heading + meta : meta + heading) + '</div>';
+    // 景点采用标题在前的地点指南；活动、商家继续使用原有 hero 顺序。
     var html = '<div class="article-hero ' + ctx.heroClass + (ctx.imageHtml ? ' article-hero--with-image' : '') + '">'
-      + ctx.imageHtml
-      + '<div class="article-hero-overlay"></div>'
-      + '<div class="article-hero-content">'
-      // Desktop keeps the original inline badge row; mobile orders the groups
-      // around the title without duplicating badges or gallery elements.
-      + '<div class="hero-meta"><span class="hero-primary">' + ctx.stationBadge + ctx.typeBadge + '</span><span class="hero-tags">' + ctx.tagsHtml + '</span></div>'
-      + '<h1 class="article-title">' + escapeHtml(ctx.spotName) + '</h1>'
-      + '</div></div>'
-      + quickInfo
-      + '<div class="article-body">' + bodySections + '</div>';
-    container.innerHTML = '<div class="article-content article-content--' + getSpotType(ctx.spot) + '">' + html + '</div>';
+      + (isPlace ? titleBlock + ctx.imageHtml : ctx.imageHtml + '<div class="article-hero-overlay"></div>' + titleBlock)
+      + '</div>' + quickInfo + '<div class="article-body">' + bodySections + '</div>';
+    container.innerHTML = '<div class="article-content article-content--' + type + '">' + html + '</div>';
     if (window.SiteAutoTranslate) window.SiteAutoTranslate.scan(container);
     var mapEl = document.getElementById('tourismMap');
     if (mapEl) mapEl._tdGeometry = ctx.mapGeometry;
@@ -379,9 +377,8 @@
       var locationText = getI18nField(feature, 'location');
       var feeText = getI18nField(feature, 'fee');
       var hours = getI18nField(feature, 'hours');
-      var meta = [locationText, feeText].filter(Boolean).map(function(value) {
-        return '<span>' + escapeHtml(value) + '</span>';
-      }).join('');
+      var meta = (locationText ? '<span class="highlight-location">' + escapeHtml(locationText) + '</span>' : '')
+        + (feeText ? '<span class="highlight-fee">' + escapeHtml(feeText) + '</span>' : '');
       // 只接受站内图库路径；没有实景照片时自然省略，不显示占位或外链。
       var image = typeof feature.image === 'string'
         && /^\.\.\/images\/(?:[^/\\?#]+\/)*[^/\\?#]+\.(?:jpe?g|png|webp|avif)$/i.test(feature.image)
@@ -392,7 +389,7 @@
         + '<div class="highlight-copy"><h4 class="highlight-title">' + escapeHtml(name) + '</h4>'
         + (meta ? '<div class="highlight-meta">' + meta + '</div>' : '')
         + (description ? '<p class="highlight-description">' + escapeHtml(description) + '</p>' : '')
-        + (hours ? '<p class="highlight-hours">' + escapeHtml(hours) + '</p>' : '')
+        + (hours ? '<p class="highlight-hours"><span class="highlight-hours-label">' + escapeHtml(t('detail.info_hours')) + '</span><span>' + escapeHtml(hours) + '</span></p>' : '')
         + '</div></article>';
     }).join('');
     return items ? '<section class="article-section highlight-section"><h3 class="section-heading">' + escapeHtml(t('detail.highlights')) + '</h3><div class="highlight-list">' + items + '</div></section>' : '';
