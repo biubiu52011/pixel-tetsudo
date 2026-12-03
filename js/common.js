@@ -70,7 +70,8 @@
       "MinatoMirai", "Rinkai", "TsukubaExpress", "ToyoRapid", "SaitamaRapidRailway",
       "HojoRailway", "SendaiAirportTransit", "YokohamaSeasideLine", "TWR", "MIR", "Yurikamome", "TamaMonorail",
       "TokyoMonorail", "SaitamaNewUrbanTransit", "ChibaUrbanMonorail", "ShonanMonorail", "UtsunomiyaLightRail",
-      "HakodateCity",
+      "HakodateCity", "IsumiRailway", "HitachinakaSeaside",
+      "WataraseKeikokuRailway", "MokaRailway", "KashimaRinkai",
       // Private Rail
       "Keio", "Odakyu", "Seibu", "Tobu", "Tokyu",
       "Keikyu", "Keisei", "Sotetsu", "EnoshimaElectric", "FujisanrokuElectricRailway",

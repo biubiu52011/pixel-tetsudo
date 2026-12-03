@@ -160,7 +160,27 @@ audit.stationTopologyOnlyRoutes=audit.notCoveredRoutes.filter(id=>{
       t.station==='Hanyu'&&t.lineId==='TobuIsesaki')&&
     route.stations.every(st=>Number.isFinite(railway.stations[st]?.lat)&&
       Number.isFinite(railway.stations[st]?.lng));
-  return legacyAou||newJrBranch||verifiedNewCorridor||verifiedChichibu||legacyJrCentral;
+  // L-02: registered station topology, not a fleet assignment or service admission.
+  const regionalTopology = {
+    Isumi: ['IsumiRailway',14,'Ohara','ISU-Kazusa-Nakano'],
+    HitachinakaMinato: ['HitachinakaSeaside',11,'Katsuta','HMR-Ajigaura'],
+    WataraseKeikoku: ['WataraseKeikokuRailway',17,'WK-Kiryu','WK-Mato'],
+    Moka: ['MokaRailway',17,'Shimodate','MR-Motegi'],
+    OaraiKashima: ['KashimaRinkai',15,'Mito','Kashima-Soccer-Stadium']
+  }[id];
+  const verifiedRegional = !!regionalTopology &&
+    route.operator===regionalTopology[0] &&
+    route.stations.length===regionalTopology[1] &&
+    route.stations[0]===regionalTopology[2] &&
+    route.stations.at(-1)===regionalTopology[3] &&
+    route.timetableDataStatus==='station_topology_only' &&
+    route.sourceQuality==='official_station_order_mlit2024_coords' &&
+    Array.isArray(route.durations)&&route.durations.length===0 &&
+    route.stations.every((st,index)=>Number.isFinite(railway.stations[st]?.lat) &&
+      Number.isFinite(railway.stations[st]?.lng) &&
+      railway.lineStationOrder[id]?.[st]===index &&
+      railway.stationLines[st]?.includes(id));
+  return legacyAou||newJrBranch||verifiedNewCorridor||verifiedChichibu||legacyJrCentral||verifiedRegional;
 });
 assert.deepEqual(audit.stationTopologyOnlyRoutes.slice().sort(),
   ['HojoRailway','ShintetsuAo','SanyoWadamisaki',
@@ -170,7 +190,8 @@ assert.deepEqual(audit.stationTopologyOnlyRoutes.slice().sort(),
    'SekihokuMain','Sassho','HidakaMain','Yosan','Dosan','Kotoku',
    'Tokushima','Naruto','Mugi','Yodo','Uchiko','ChuoCentral','Gotemba',
    'Iida','KansaiCentral','KiseiCentral','Meisho','MinoAkasaka','Minobu',
-   'Sangu','Taita','Takayama','Taketoyo','TokaidoCentral','ChichibuMain'].sort(),
+   'Sangu','Taita','Takayama','Taketoyo','TokaidoCentral','ChichibuMain',
+   'Isumi','HitachinakaMinato','WataraseKeikoku','Moka','OaraiKashima'].sort(),
   'only independently audited station-topology-only routes may lack fleet evidence');
 assert.deepEqual(audit.notCoveredRoutes.filter(id=>
     !audit.stationTopologyOnlyRoutes.includes(id)),
