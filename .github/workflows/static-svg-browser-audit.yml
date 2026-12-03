@@ -1,0 +1,46 @@
+name: CI - Static SVG browser audit
+on:
+  pull_request:
+    paths:
+      - 'js/trains-render.js'
+      - 'js/trains-data.js'
+      - 'tests/train-station-annotation-clearance.test.cjs'
+      - 'scripts/audit-static-annotations-browser.cjs'
+      - '.github/workflows/static-svg-browser-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify static renderer and page manifest
+        run: |
+          node --check js/trains-render.js
+          node --check scripts/audit-static-annotations-browser.cjs
+          node scripts/sync-page-scripts.cjs --check
+          node --test tests/train-station-annotation-clearance.test.cjs tests/trains-svg-visual-contract.test.cjs tests/trains-geometry-position-snapshot.test.cjs tests/trains-track-marker-alignment.test.cjs
+      - name: Build offline Pages artifact
+        run: node scripts/build-pages-site.cjs
+      - name: Install Chromium driver
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Measure 48 mounted SVG scenarios
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory .pages-dist > /tmp/svg-audit-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/pages/trains.html >/dev/null && break; sleep 1; done
+          node scripts/audit-static-annotations-browser.cjs > static-svg-audit.json
+      - name: Upload measured report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-svg-audit
+          path: static-svg-audit.json
+          if-no-files-found: ignore
