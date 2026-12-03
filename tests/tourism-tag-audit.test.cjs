@@ -61,6 +61,30 @@ test('tourism details require the current name or ID and the correct page type',
     if (redirects.length) events['pt:railway-ready']();
     return {redirects,renders,html:article.innerHTML};
   }
+  // Every current catalog entry must resolve directly on its canonical page.
+  // Neither of the other page types may render it or redirect.
+  const types = ['spot','shop','event'];
+  const counts = {spot:0,shop:0,event:0};
+  const names = new Map();
+  for (const record of data.spots) {
+    const type = getType(record);
+    counts[type]++;
+    assert.ok(record.name);
+    for (const lang of ['ja','zh','en','ko']) assert.ok(record.name_i18n?.[lang],record.name+' '+lang);
+    for (const name of new Set([record.name,...Object.values(record.name_i18n || {}),...['ja','zh','en','ko'].map(lang=>record['name_'+lang])].filter(Boolean))) {
+      assert.ok(!names.has(name),name+' conflicts with '+names.get(name));
+      names.set(name,record.name);
+    }
+    const query='?station=Test&name='+encodeURIComponent(record.name);
+    for (const page of types) {
+      const result=boot(page,query,data.spots);
+      assert.deepEqual(result.redirects,[],record.name+' '+page);
+      assert.deepEqual(result.renders,page===type?[record.name]:[],record.name+' '+page);
+      if(page!==type) assert.match(result.html,/td-error-msg/,record.name+' '+page);
+    }
+  }
+  assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),data.spots.length);
+  assert.ok(types.every(type=>counts[type]>0));
   const records = [{name:'Place',id:'p',tourismType:'spot',aliases:['Old place']},{name:'Shop',id:'s',tourismType:'shop'},{name:'Event',id:'e',tourismType:'event'}];
   // Regression against all 22 real migrated catalog records, not just synthetic fixtures.
   const migrated = {
