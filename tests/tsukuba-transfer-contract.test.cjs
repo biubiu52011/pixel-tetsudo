@@ -17,7 +17,8 @@ test('TX passenger connections preserve C/JL distinction at Kita-Senju',()=>{
  assert.equal(map('TsukubaExpress')['Nagareyama-Otakanomori'].filter(x=>x.lineId==='Noda').length,1);
  const joso=map('TsukubaExpress').Moriya.filter(x=>x.lineId==='KantoJoso');
  assert.equal(joso.length,1); assert.equal(joso[0].passengerOnly,true); assert.ok(!joso[0].through);
- assert.equal(lines.KantoJoso,undefined);
+ assert.equal(lines.KantoJoso.timetableDataStatus,'station_topology_only');
+ assert.equal(lines.KantoJoso.durations.length,0);
 });
 test('TX Korean station names contain no isolated jamo',()=>{
  for(const id of ['Shin-Okachimachi','Minami-Senju','Kita-Senju'])assert.doesNotMatch(names[id].ko,/[\u3130-\u318f]/);

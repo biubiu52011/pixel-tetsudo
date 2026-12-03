@@ -38580,7 +38580,8 @@
           "station": "Moriya",
           "lineId": "KantoJoso",
           "type": "out",
-          "note": ""
+          "note": "",
+          "passengerOnly": true
         }
       ],
       "nameZh": "筑波快线",
@@ -56353,7 +56354,8 @@
           "station": "Moriya",
           "lineId": "TsukubaExpress",
           "type": "out",
-          "note": ""
+          "note": "",
+          "passengerOnly": true
         },
         {
           "station": "Shimodate",

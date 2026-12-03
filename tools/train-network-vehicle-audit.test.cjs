@@ -199,7 +199,7 @@ assert.deepEqual(audit.stationTopologyOnlyRoutes.slice().sort(),
    'Joshin','ChoshiElectric','KantoJoso','KantoRyugasaki'].sort(),
   'only independently audited station-topology-only routes may lack fleet evidence');
 const joso=lines.KantoJoso, ryugasaki=lines.KantoRyugasaki;
-assert.ok(joso.transferStations.some(t=>t.station==='Moriya'&&t.lineId==='TsukubaExpress'));
+assert.ok(joso.transferStations.some(t=>t.station==='Moriya'&&t.lineId==='TsukubaExpress'&&t.passengerOnly===true));
 assert.ok(joso.transferStations.some(t=>t.station==='Shimodate'&&t.lineId==='Moka'));
 assert.ok(ryugasaki.transferStations.some(t=>t.station==='KTR-Sanuki'&&t.lineId==='Joban'&&t.toStation==='Ryugasaki'));
 assert.ok(lines.Joban.transferStations.some(t=>t.station==='Ryugasaki'&&t.lineId==='KantoRyugasaki'&&t.toStation==='KTR-Sanuki'));
