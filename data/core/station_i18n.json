@@ -33933,5 +33933,41 @@
     "zh": "强罗",
     "ko": "고라",
     "en": "Gora"
+  },
+  "YAM-Yukarigaoka": {
+    "ja": "ユーカリが丘",
+    "zh": "尤加利丘",
+    "ko": "유카리가오카",
+    "en": "Yukarigaoka"
+  },
+  "YAM-Chiku-Center": {
+    "ja": "地区センター",
+    "zh": "地区中心",
+    "ko": "지쿠센터",
+    "en": "Chiku Center"
+  },
+  "YAM-Koen": {
+    "ja": "公園",
+    "zh": "公园",
+    "ko": "고엔",
+    "en": "Koen"
+  },
+  "YAM-Joshidai": {
+    "ja": "女子大",
+    "zh": "女子大学",
+    "ko": "조시다이",
+    "en": "Joshidai"
+  },
+  "YAM-Chugakko": {
+    "ja": "中学校",
+    "zh": "中学校",
+    "ko": "주가코",
+    "en": "Chugakko"
+  },
+  "YAM-Ino": {
+    "ja": "井野",
+    "zh": "井野",
+    "ko": "이노",
+    "en": "Ino"
   }
 }

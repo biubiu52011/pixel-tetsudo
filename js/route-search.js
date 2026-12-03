@@ -30,6 +30,27 @@
       }));
   }
 
+  // A service sequence is an ordered list of visits, not a second station registry.
+  // Repeated visits have distinct routing states; never infer reverse rides.
+  function serviceSequence(line) {
+    if (!line || !Object.prototype.hasOwnProperty.call(line, 'serviceStationSequence')) return null;
+    const seq = line.serviceStationSequence;
+    const known = new Set(line.stations || []);
+    return Array.isArray(seq) && seq.length > 1 &&
+      seq.every(st => known.has(st)) && new Set(seq).size === known.size &&
+      seq.every((st,i) => i === 0 || st !== seq[i-1]) ? seq : [];
+  }
+  const STATE_SEP = String.fromCharCode(1);
+  function stateKeys(meta, station, lineId) {
+    if (!meta || !meta.positions.has(station)) return [];
+    const base = station + STATE_SEP + lineId;
+    if (meta.serviceSequence === null) return [base];
+    return meta.serviceSequence.flatMap((st,i) => st === station ? [base + STATE_SEP + i] : []);
+  }
+  function decodeState(key) {
+    const [station, lineId, visit] = key.split(STATE_SEP);
+    return { station, lineId, visit: visit === undefined ? null : Number(visit) };
+  }
   function buildStationGraph() {
     if (_graphCache) return _graphCache;
     const graph = new Map();
@@ -38,6 +59,14 @@
       if (!line || !line.stations) continue;
       if (_isTrunk(lineId)) continue;
       
+      const service = serviceSequence(line);
+      if (service !== null) {
+        for (const st of line.stations) if (!graph.has(st)) graph.set(st, new Set());
+        for (let i=1;i<service.length;i++) {
+          if (!_isTopologyBreak(line,service[i-1],service[i])) graph.get(service[i-1]).add(service[i]);
+        }
+        continue;
+      }
       // 将本线路的所有车站加入图（建立相邻连接）。
       for (let i = 0; i < line.stations.length; i++) {
         const station = line.stations[i];
@@ -218,7 +247,8 @@
         positions: positions,
         durations: Array.isArray(l.durations) ? l.durations : [],
         durationTotalMin: Number(l.durationTotalMin),
-        topologyBreaks: Array.isArray(l.topologyBreaks) ? l.topologyBreaks : []
+        topologyBreaks: Array.isArray(l.topologyBreaks) ? l.topologyBreaks : [],
+        serviceSequence: serviceSequence(l)
       };
     }
     _layerCache = { stationLines: stationLines, lineMeta: lineMeta, transferPenalty: buildTransferPenalty(lines), aliasTransfers: buildAliasTransfers(lines), stationGeoContexts: stationGeoContexts, stationCoords: sourceCoords };
@@ -369,10 +399,11 @@
     const prev = new Map(); // key -> { key, station, line }
     const rideDur = new Map(); // accumulated ride-only minutes (excludes penalty)
     for (const lid of startLines) {
-      const k = fromKey + '\u0001' + lid;
-      dist.set(k, [0, 0]);
-      rideDur.set(k, 0);
-      heap.push([0, 0, k]);
+      for (const k of stateKeys(layer.lineMeta[lid], fromKey, lid)) {
+        dist.set(k, [0, 0]);
+        rideDur.set(k, 0);
+        heap.push([0, 0, k]);
+      }
     }
 
     let endKey = null;
@@ -381,8 +412,8 @@
       const cost = top[0], transfers = top[1], key = top[2];
       const dcur = dist.get(key);
       if (!dcur || dcur[0] < cost || (dcur[0] === cost && dcur[1] < transfers)) continue;
-      const sep = key.indexOf('\u0001');
-      const st = key.slice(0, sep), lid = key.slice(sep + 1);
+      const state = decodeState(key);
+      const st = state.station, lid = state.lineId;
       if (st === toKey) { endKey = key; break; }
 
       const meta = layer.lineMeta[lid];
@@ -391,12 +422,18 @@
 
       // 沿同一线路前往相邻车站。
       const adj = [];
-      if (pos > 0) adj.push(pos - 1);
-      if (pos < meta.stations.length - 1) adj.push(pos + 1);
+      const explicit = meta.serviceSequence !== null;
+      if (explicit) {
+        if (state.visit < meta.serviceSequence.length - 1) adj.push(state.visit + 1);
+      } else {
+        if (pos > 0) adj.push(pos - 1);
+        if (pos < meta.stations.length - 1) adj.push(pos + 1);
+      }
       for (const ai of adj) {
-        const nst = meta.stations[ai];
-        const nk = nst + '\u0001' + lid;
-        let d = segmentDuration(meta, Math.min(pos, ai));
+        const nst = explicit ? meta.serviceSequence[ai] : meta.stations[ai];
+        const nk = nst + STATE_SEP + lid + (explicit ? STATE_SEP + ai : '');
+        // No source-verified timetable: the normal two-minute topology estimate.
+        let d = explicit ? (_isTopologyBreak(meta,st,nst) ? Infinity : 2) : segmentDuration(meta, Math.min(pos, ai));
         if (!Number.isFinite(d)) continue; // a third-sector or abandoned gap is not a ride
         const nc = cost + d;
         const rc = dist.get(nk);
@@ -408,6 +445,21 @@
         }
       }
 
+      // A new departure from another occurrence is a reboarding, never a
+      // zero-cost continuation across the end of an ordered service.
+      if (explicit) {
+        for (const nk of stateKeys(meta,st,lid)) {
+          if (nk === key) continue;
+          const nc = cost + pen.transfer, nt = transfers + 1;
+          const tc = dist.get(nk);
+          if (!tc || nc < tc[0] || (nc === tc[0] && nt < tc[1])) {
+            dist.set(nk,[nc,nt]);
+            rideDur.set(nk,rideDur.get(key)||0);
+            prev.set(nk,{key,station:st,line:lid,reboard:true});
+            heap.push([nc,nt,nk]);
+          }
+        }
+      }
       // 在同一车站换乘其他线路。
       const otherLines = stationLines.get(st) || new Set();
       // 异名换乘：transferStations[].toStation 将本站连接到目标线路上 ID 不同的车站，
@@ -424,7 +476,6 @@
         for (const txSt of destinations) {
           if (!layer.lineMeta[ol] || !layer.lineMeta[ol].positions.has(txSt)) continue;
           if (!_plausibleTransfer(layer, st, lid, txSt, ol)) continue;
-          const nk = txSt + String.fromCharCode(1) + ol;
           const isAlias = txSt !== st;
           const through = !isAlias && isThroughAtStation(lid, ol, st);
           let txCost = through ? pen.through : pen.transfer;
@@ -440,12 +491,14 @@
             }
           }
           const nc = cost + txCost, nt = transfers + 1;
-          const tc = dist.get(nk);
-          if (!tc || nc < tc[0] || (nc === tc[0] && nt < tc[1])) {
-            dist.set(nk, [nc, nt]);
-            rideDur.set(nk, rideDur.get(key) || 0);
-            prev.set(nk, { key: key, station: st, line: lid });
-            heap.push([nc, nt, nk]);
+          for (const nk of stateKeys(layer.lineMeta[ol],txSt,ol)) {
+            const tc = dist.get(nk);
+            if (!tc || nc < tc[0] || (nc === tc[0] && nt < tc[1])) {
+              dist.set(nk, [nc, nt]);
+              rideDur.set(nk, rideDur.get(key) || 0);
+              prev.set(nk, { key: key, station: st, line: lid });
+              heap.push([nc, nt, nk]);
+            }
           }
         }
       }
@@ -464,33 +517,40 @@
     // 构建路径（去重车站）和 lineInfo（每个相邻站对及其所选线路 ID）。
     const path = [];
     const lineInfo = [];
-    let lastSt = null, lastLine = null, segFrom = null;
+    let lastSt = null, lastLine = null, segFrom = null, segPath = [];
+    function pushRide(from,to,lineId,reboard) {
+      const info = {from,to,lines:[lineId]};
+      if (layer.lineMeta[lineId]?.serviceSequence !== null && segPath.length) info.stationPath = segPath.slice();
+      if (reboard) info.reboardAfter = true;
+      lineInfo.push(info);
+    }
     for (const k of states) {
-      const sep = k.indexOf('\u0001');
-      const st = k.slice(0, sep), lid = k.slice(sep + 1);
+      const state = decodeState(k);
+      const st = state.station, lid = state.lineId;
+      const reboard = !!prev.get(k)?.reboard;
       if (lastSt === null) {
-        lastSt = st; lastLine = lid; segFrom = st; path.push(st);
+        lastSt = st; lastLine = lid; segFrom = st; path.push(st); segPath = [st];
         continue;
       }
-      if (lid === lastLine && st !== lastSt) {
+      if (lid === lastLine && st !== lastSt && !reboard) {
         // 沿同一线路前进。
-        path.push(st);
+        path.push(st); segPath.push(st);
         lastSt = st;
-      } else if (lid !== lastLine) {
+      } else if (lid !== lastLine || reboard) {
         // 在本站换乘（车站不变），结束上一段乘车区间。
         if (segFrom !== null && lastSt !== null && segFrom !== lastSt) {
           // lines 存 lineId（真实 ID）而非 line.name——name 字段不一致
           // （UtsunomiyaJR.name="Utsunomiya Line" 等英文名），消费方（search-ui._lineBadge /
           // history）都按 ID 解析，name 会导致 resolveLineName 查不到而原样显示英文。
-          lineInfo.push({ from: segFrom, to: lastSt, lines: [lastLine] });
+          pushRide(segFrom,lastSt,lastLine,reboard);
         } else if (lastSt !== null) {
           // 别名换乘可能发生在第一次乘车之前，或紧邻终点之前
           // （原宿 ↔ 明治神宫前）。保留零长度标记，
           // 使 buildRouteSegments 仍能渲染换乘徽章和两条线路身份。
-          lineInfo.push({ from: lastSt, to: lastSt, lines: [lastLine] });
+          pushRide(lastSt,lastSt,lastLine,reboard);
         }
         lastLine = lid;
-        segFrom = st;
+        segFrom = st; segPath = [st];
         // 异名换乘会改变换乘前后的车站 ID（原宿 → 明治神宫前），
         // 因此新 ID 必须出现在路径中。
         if (st !== lastSt) path.push(st);
@@ -500,9 +560,9 @@
       }
     }
     if (segFrom !== null && lastSt !== null && segFrom !== lastSt) {
-      lineInfo.push({ from: segFrom, to: lastSt, lines: [lastLine] });
+      pushRide(segFrom,lastSt,lastLine,false);
     } else if (lineInfo.length > 0 && segFrom !== null && lastSt !== null && lineInfo[lineInfo.length - 1].lines[0] !== lastLine) {
-      lineInfo.push({ from: lastSt, to: lastSt, lines: [lastLine] });
+      pushRide(lastSt,lastSt,lastLine,false);
     }
 
     return {
@@ -555,12 +615,18 @@
         }
       }
       const lo = (lineId && lineOrder[lineId]) ? lineOrder[lineId] : null;
-      const hopCount = (lo && lo[seg.from] != null && lo[seg.to] != null) ? Math.abs(lo[seg.to] - lo[seg.from]) : 1;
-      const fare = (lineId && window.FareEstimator) ? window.FareEstimator.estimateSegment(lineId, hopCount) : null;
-      if (seg.from !== seg.to) {
+      const explicitPath = Array.isArray(seg.stationPath) && seg.stationPath.length > 1;
+      if (explicitPath) { direction = 0; duration = (seg.stationPath.length - 1) * 2; }
+      const hopCount = explicitPath ? seg.stationPath.length - 1 : (lo && lo[seg.from] != null && lo[seg.to] != null) ? Math.abs(lo[seg.to] - lo[seg.from]) : 1;
+      const fare = (!explicitPath && lineId && window.FareEstimator) ? window.FareEstimator.estimateSegment(lineId, hopCount) : null;
+      if (seg.from !== seg.to || explicitPath) {
         segments.push({ type: 'ride', lineId, lineName, fromStation: seg.from, toStation: seg.to, duration, direction, trainType: TRAIN_TYPE_BY_LINE[lineId] || null, fare, walking: null });
       }
       if (i < route.lineInfo.length - 1) {
+        if (seg.reboardAfter) {
+          segments.push({type:'transfer',station:seg.to,toStation:seg.to,fromLine:lineId,toLines:[lineId],walking:null,walkingDuration:null,samePlatform:false,through:false,reboard:true});
+          continue;
+        }
         const nextLid = route.lineInfo[i+1].lines[0] || null;
         if (nextLid && nextLid !== lineId) {
           // 直通徽章同样按接续站判定（避免在非接续共站显示"乗換不要"）
@@ -587,6 +653,11 @@
     const lines = [];
     for (const [lineId, line] of Object.entries(window.RailwayDB ? window.RailwayDB.getAllLines() : (window.DataLayer ? window.DataLayer.getAllLines() : window.UNIFIED_LINES || {}))) {
       if (line && line.stations) {
+        const seq = serviceSequence(line);
+        if (seq !== null) {
+          if (seq.some((st,i)=>st===station1 && seq[i+1]===station2 && !_isTopologyBreak(line,station1,station2))) lines.push(line.name);
+          continue;
+        }
         const idx1 = line.stations.indexOf(station1);
         const idx2 = line.stations.indexOf(station2);
         if ((idx1 >= 0 && idx2 >= 0 && Math.abs(idx1 - idx2) === 1)) {
@@ -688,7 +759,7 @@
     var a=first.path[0],b=first.path[first.path.length-1];
     Object.keys(layer.lineMeta).forEach(function(id){
       var l=layer.lineMeta[id],x=l.positions.get(a),y=l.positions.get(b);
-      if(x==null||y==null||x===y)return;
+      if(l.serviceSequence!==null||x==null||y==null||x===y)return;
       var cost=durationBetween(l,x,y),info=[{from:a,to:b,lines:[id]}];
       if(Number.isFinite(cost)&&cost>0)direct.push({path:[a,b],durationMin:cost,segments:Math.abs(y-x),
         lineInfo:info,mode:mode||'combo',routeSegments:buildRouteSegments({lineInfo:info})});

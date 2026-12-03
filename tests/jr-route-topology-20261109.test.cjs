@@ -102,3 +102,36 @@ test('all edited line-station indexes and data bundles stay synchronized',()=>{
    assert.match(page,new RegExp('db-loader\\.js\\?v='+blobSHA(loader)),name);
  }
 });
+
+test('Yamaman service visits are directed and require reboarding between incompatible occurrences',()=>{
+ const id='YamamanYukarigaoka',l=lines[id];
+ const a='YAM-Yukarigaoka',b='YAM-Chiku-Center',c='YAM-Koen',d='YAM-Joshidai',e='YAM-Chugakko',f='YAM-Ino';
+ assert.deepEqual(l.stations,[a,b,c,d,e,f]);
+ assert.deepEqual(l.serviceStationSequence,[a,b,c,d,e,f,c,b,a]);
+ assert.equal(new Set(l.stations).size,6);
+ assert.notEqual(a,'Yuri-ga-oka');
+ assert.ok(l.transferStations.some(t=>t.station===a&&t.toStation==='Yuri-ga-oka'&&t.lineId==='Keisei'));
+ assert.ok(lines.Keisei.transferStations.some(t=>t.station==='Yuri-ga-oka'&&t.toStation===a&&t.lineId===id));
+ const window={LINE_STATION_ORDER:data.lineStationOrder,
+  RailwayDB:{getAllLines:()=>({[id]:l}),getData:()=>({stations:data.stations,line_types:data.line_types}),getLine:k=>lines[k],getLineDurations:()=>[]},
+  RuntimeConfig:{TRUNK_MAIN_LINE_IDS:[]}};
+ vm.runInNewContext(fs.readFileSync('js/route-search.js','utf8'),{window,console,Map,Set,Date,Math});
+ const api=window.RouteSearch,graph=api.buildStationGraph();
+ assert.ok(graph.get(c).has(d));assert.ok(graph.get(f).has(c));
+ assert.equal(graph.get(d).has(c),false);assert.equal(graph.get(c).has(f),false);
+ const ride=api.findRoute(d,c,'combo');
+ assert.deepEqual(Array.from(ride.path),[d,e,f,c]);
+ assert.equal(ride.durationMin,6);
+ assert.equal(ride.routeSegments[0].duration,6);
+ assert.equal(ride.routeSegments[0].direction,0);
+ const reboard=api.findRoute(f,d,'combo');
+ assert.deepEqual(Array.from(reboard.path),[f,c,d]);
+ assert.equal(reboard.routeSegments.filter(s=>s.type==='transfer'&&s.reboard).length,1);
+ assert.equal(reboard.routeSegments.filter(s=>s.type==='ride').length,2);
+ const back=api.findRoute(f,a,'combo');
+ assert.deepEqual(Array.from(back.path),[f,c,b,a]);
+ assert.equal(back.routeSegments.filter(s=>s.type==='transfer').length,0);
+ for(const candidate of api.findRouteCandidates(d,c,'combo',8)){
+   assert.ok(candidate.durationMin>=6,'no reversed one-hop candidate');
+ }
+});

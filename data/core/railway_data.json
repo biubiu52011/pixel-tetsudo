@@ -17621,6 +17621,30 @@
     "HKT-Gora": {
       "lat": 35.250893,
       "lng": 139.048257
+    },
+    "YAM-Yukarigaoka": {
+      "lat": 35.72231,
+      "lng": 140.156983
+    },
+    "YAM-Chiku-Center": {
+      "lat": 35.72618,
+      "lng": 140.15515
+    },
+    "YAM-Koen": {
+      "lat": 35.73075,
+      "lng": 140.153747
+    },
+    "YAM-Joshidai": {
+      "lat": 35.73814,
+      "lng": 140.155155
+    },
+    "YAM-Chugakko": {
+      "lat": 35.740125,
+      "lng": 140.14846
+    },
+    "YAM-Ino": {
+      "lat": 35.7329,
+      "lng": 140.148545
     }
   },
   "lines": {
@@ -27746,6 +27770,13 @@
           "toStation": "Keisei-Tsudanuma",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Yuri-ga-oka",
+          "lineId": "YamamanYukarigaoka",
+          "type": "out",
+          "note": "",
+          "toStation": "YAM-Yukarigaoka"
         }
       ],
       "nameZh": "本线",
@@ -56685,6 +56716,70 @@
       "operatingPrefectures": [
         "Kanagawa"
       ]
+    },
+    "YamamanYukarigaoka": {
+      "name": "YamamanYukarigaoka",
+      "nameJa": "ユーカリが丘線",
+      "nameZh": "尤加利丘线",
+      "nameEn": "Yukarigaoka Line",
+      "nameKo": "유카리가오카선",
+      "code": "",
+      "color": "#777777",
+      "operator": "Yamaman",
+      "region": "Kanto Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": null,
+      "branchOf": null,
+      "stations": [
+        "YAM-Yukarigaoka",
+        "YAM-Chiku-Center",
+        "YAM-Koen",
+        "YAM-Joshidai",
+        "YAM-Chugakko",
+        "YAM-Ino"
+      ],
+      "serviceStationSequence": [
+        "YAM-Yukarigaoka",
+        "YAM-Chiku-Center",
+        "YAM-Koen",
+        "YAM-Joshidai",
+        "YAM-Chugakko",
+        "YAM-Ino",
+        "YAM-Koen",
+        "YAM-Chiku-Center",
+        "YAM-Yukarigaoka"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "YAM-Yukarigaoka",
+          "lineId": "Keisei",
+          "type": "out",
+          "note": "",
+          "toStation": "Yuri-ga-oka"
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "ユーカリが丘線",
+        "nameZh": "尤加利丘线",
+        "nameEn": "Yukarigaoka Line",
+        "nameKo": "유카리가오카선",
+        "color": "#777777",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "YamamanYukarigaoka"
+        ],
+        "operatorGroup": "YAMAMAN"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "sourceQuality": "official_station_order_mlit2024_coords",
+      "operatingPrefectures": [
+        "Chiba"
+      ]
     }
   },
   "name_map": {
@@ -60471,7 +60566,17 @@
     "宮ノ下": "HKT-Miyanoshita",
     "小涌谷": "HKT-Kowakidani",
     "彫刻の森": "HKT-Chokoku-no-Mori",
-    "強羅": "HKT-Gora"
+    "強羅": "HKT-Gora",
+    "ユーカリが丘（山万）": "YAM-Yukarigaoka",
+    "地区センター": "YAM-Chiku-Center",
+    "地区センター（山万）": "YAM-Chiku-Center",
+    "公園": "YAM-Koen",
+    "公園（山万）": "YAM-Koen",
+    "女子大": "YAM-Joshidai",
+    "女子大（山万）": "YAM-Joshidai",
+    "中学校": "YAM-Chugakko",
+    "中学校（山万）": "YAM-Chugakko",
+    "井野（山万）": "YAM-Ino"
   },
   "stationLines": {
     "Omiya": [
@@ -75424,6 +75529,24 @@
     ],
     "HKT-Gora": [
       "HakoneTozan"
+    ],
+    "YAM-Yukarigaoka": [
+      "YamamanYukarigaoka"
+    ],
+    "YAM-Chiku-Center": [
+      "YamamanYukarigaoka"
+    ],
+    "YAM-Koen": [
+      "YamamanYukarigaoka"
+    ],
+    "YAM-Joshidai": [
+      "YamamanYukarigaoka"
+    ],
+    "YAM-Chugakko": [
+      "YamamanYukarigaoka"
+    ],
+    "YAM-Ino": [
+      "YamamanYukarigaoka"
     ]
   },
   "lineStationOrder": {
@@ -81582,6 +81705,14 @@
       "HKT-Kowakidani": 8,
       "HKT-Chokoku-no-Mori": 9,
       "HKT-Gora": 10
+    },
+    "YamamanYukarigaoka": {
+      "YAM-Yukarigaoka": 0,
+      "YAM-Chiku-Center": 1,
+      "YAM-Koen": 2,
+      "YAM-Joshidai": 3,
+      "YAM-Chugakko": 4,
+      "YAM-Ino": 5
     }
   },
   "line_types": {
