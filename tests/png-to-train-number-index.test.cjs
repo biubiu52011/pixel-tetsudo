@@ -14,7 +14,8 @@ test('PNG-first number index reproduces original sources, no new mapping authori
    garageSource:read('data/timetables/vehicle-garage-png-map.js'),
    rangesSource:read('data/timetables/train-number-png-ranges.js'),
    catalog:JSON.parse(read('data/audits/train-number-png-catalog-2611.json')),
-   datedSource:JSON.parse(read('data/audits/train-png-dated-source-links-2611.json'))
+   datedSource:JSON.parse(read('data/audits/train-png-dated-source-links-2611.json')),
+   inventoryCsv:read('data/audits/png-first-number-band-inventory-20261117.csv')
  });
  assert.equal(JSON.stringify(index),JSON.stringify(actual));
  assert.equal(index.summary.galleryPng,601);
@@ -134,5 +135,23 @@ test('Toei 8500 alternative and 8501 Yamabuki share no numbered artwork authoriz
    assert.equal(a.status,'quarantined_visual_identity');
    assert.equal(a.directNumberRules.length,0);
    assert.equal(a.runtimeNumberRosters.length,0);
+ }
+});
+
+test('pure inventory references retain scope without runtime authorization',()=>{
+ const ids=new Set(['Isumi','HitachinakaMinato','WataraseKeikoku','Moka','OaraiKashima']);
+ const regional=rows.filter(a=>(a.inventoryPureNumberBands||[]).some(g=>ids.has(g.lineId)));
+ assert.equal(regional.length,7);
+ assert.equal(regional.reduce((sum,a)=>sum+(a.inventoryPureNumberBands||[])
+   .filter(g=>ids.has(g.lineId)).reduce((s,g)=>s+g.bounds.length,0),0),18);
+ for(const a of regional){
+   assert.equal(a.status,'pure_number_reference_only_not_runtime_authorized');
+   assert.equal(a.directNumberRules.length,0);
+   assert.equal(a.runtimeNumberRosters.length,0);
+ }
+ for(const a of rows)for(const g of a.inventoryPureNumberBands||[]){
+   assert.equal(g.referenceOnly,true);
+   assert.equal(g.actualVehicleConfirmed,false);
+   if(a.quarantined)assert.equal(a.status,'quarantined_visual_identity');
  }
 });

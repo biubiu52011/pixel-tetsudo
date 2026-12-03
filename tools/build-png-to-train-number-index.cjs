@@ -714,7 +714,7 @@ function buildIndex(input) {
     throw Error('Source evidence counts changed; refresh and reassess');
   // Quarantined paths may still have suspicious legacy rules; keep them
   // visible for remediation but never declare them authorized for display.
-  return {
+  return attachInventoryReferences({
     schemaVersion:1,edition:'2611',snapshotDate:'2026-11-16',
     sourceOfTruth:'derived read-only PNG-first index: never consumed as train identity authority',
     sources:[
@@ -748,7 +748,55 @@ function buildIndex(input) {
     },
     missingPhysicalPngReferences:unknownPaths,
     pngIndex:assets
-  };
+  },input.inventoryCsv);
+}
+// The newer PNG-first inventory is already derived from the existing SQL
+// migrations and roster owners. Keep these pure-number bounds separate from
+// dated/runtime evidence: inventory can include multiple editions.
+function attachInventoryReferences(index,inventoryCsv){
+  const source='data/audits/png-first-number-band-inventory-20261117.csv';
+  if(typeof inventoryCsv!=='string')throw Error('Missing canonical PNG-first inventory');
+  const lines=inventoryCsv.replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/);
+  if(lines.shift()!=='分类,运营方目录,PNG路径,线路,起始番号,结束番号,后缀,号码格式,状态')
+    throw Error('Unexpected PNG-first inventory header');
+  const paths=new Map(index.pngIndex.map(a=>[a.path,a]));
+  const groups=new Map();
+  let rows=0;
+  for(const line of lines){
+    const cells=line.split(',');
+    if(cells.length!==9)throw Error('Unexpected inventory row shape');
+    const [,,path,lineId,from,to,suffix,numberFormat,sourceNote]=cells;
+    if(!sourceNote.startsWith('纯号段'))continue;
+    if(!paths.has(path)||!lineId||!numberFormat||!/^[A-Z]?\d+$/.test(from)||!/^[A-Z]?\d+$/.test(to))
+      throw Error('Invalid pure-number inventory row: '+path);
+    const asset=paths.get(path);
+    const key=JSON.stringify([path,lineId,suffix,numberFormat,sourceNote]);
+    if(!groups.has(key)){
+      const group={authority:'inventory_pure_number_band',lineId,suffix,numberFormat,sourceNote,
+        referenceOnly:true,actualVehicleConfirmed:false,bounds:[]};
+      groups.set(key,group);
+      (asset.inventoryPureNumberBands||=[]).push(group);
+    }
+    groups.get(key).bounds.push({from,to});
+    ++rows;
+  }
+  let images=0,only=0,quarantined=0;
+  for(const asset of index.pngIndex){
+    if(!asset.inventoryPureNumberBands?.length)continue;
+    ++images;
+    if(asset.quarantined){++quarantined;continue;}
+    if(asset.status==='no_verified_number_mapping'){
+      asset.status='pure_number_reference_only_not_runtime_authorized';
+      ++only;
+    }
+  }
+  index.sources.push(source);
+  index.semantics.inventoryPureNumberBands='Read-only bounds from the generated PNG-first inventory, including mixed editions where noted. Preserve prefixes, suffixes and gaps. Not runtime or dated service authorization; quarantine overrides all references.';
+  index.summary.imagesWithAnyNumberReferenceIncludingHistory+=only;
+  index.summary.imagesWithNoNumberEvidence-=only;
+  Object.assign(index.summary,{inventoryPureNumberBandRows:rows,imagesWithInventoryPureNumberBands:images,
+    imagesWithInventoryPureNumberBandsOnly:only,inventoryQuarantinedImages:quarantined});
+  return index;
 }
 function csvIndex(index){
   const header=[
@@ -801,6 +849,13 @@ function csvIndex(index){
         'yes - historic source; current service not verified',
         group.sourceUrl]);
     }
+    for(const group of asset.inventoryPureNumberBands||[]){
+      const bounds=group.bounds.map(b=>b.from===b.to?b.from+group.suffix:
+        b.from+group.suffix+' ~ '+b.to+group.suffix);
+      emitted.push([...base,group.lineId,group.authority,group.numberFormat,
+        bounds.join(' | '),'','','','',
+        'reference only - '+group.sourceNote,'']);
+    }
     if(!emitted.length)emitted.push([...base,'','none','','',0,
       '','','','no number evidence','']);
     all.push(...emitted);
@@ -816,7 +871,8 @@ if(typeof require==='function' && require.main===module){
     garageSource:get('data/timetables/vehicle-garage-png-map.js'),
     rangesSource:get('data/timetables/train-number-png-ranges.js'),
     catalog:JSON.parse(get('data/audits/train-number-png-catalog-2611.json')),
-    datedSource:JSON.parse(get('data/audits/train-png-dated-source-links-2611.json'))
+    datedSource:JSON.parse(get('data/audits/train-png-dated-source-links-2611.json')),
+    inventoryCsv:get('data/audits/png-first-number-band-inventory-20261117.csv')
   });
   const args=process.argv.slice(2);
   const target='data/audits/png-to-train-number-index-2611.json';
