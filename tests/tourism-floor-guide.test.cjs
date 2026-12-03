@@ -1,0 +1,7 @@
+const assert=require('node:assert/strict');const {test}=require('node:test');const fs=require('node:fs');const path=require('node:path');const vm=require('node:vm');
+const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+test('楼层降序、四语与设施归属',()=>{
+ const d=JSON.parse(read('data/core/tourism_data.json')),sandbox={window:{t:k=>k}};vm.runInNewContext(read('js/tourism-core.js'),sandbox);const C=sandbox.window.TourismDetailCore;
+ for(const name of ['北千住丸井 (Marui)','LUMINE 北千住']){const s=d.spots.find(x=>x.name===name);assert.ok(s);assert.equal(s.tips,undefined);for(const lang of ['ja','zh','en','ko']){C.state.lang=lang;const html=C.buildFloorGuideHtml(s);assert.equal((html.match(/data-floor=/g)||[]).length,s.floorGuide.length);assert.ok(html.indexOf('data-floor="B1F"')>html.indexOf('data-floor="9F"'));assert.ok(!html.includes('<a ')&&!html.includes('https://'));for(const row of s.floorGuide){const match=html.split('data-floor="'+row.floor+'"')[1].split('</li>')[0];assert.ok(match.includes(C.escapeHtml(row.name_i18n[lang])));for(const fac of s.facilities.filter(x=>x.floors.includes(row.floor)))assert.ok(match.includes('detail.facility_'+fac.type));}}}
+ assert.equal(C.buildFloorGuideHtml({}),'');assert.equal(C.buildFloorGuideHtml({floorGuide:[{floor:'<script>',name:'bad'}]}),'');assert.ok(!C.buildFloorGuideHtml({floorGuide:[{floor:'1F',name:'<script>'}],facilities:[{type:'constructor',floors:['1F']}]}).includes('<script>'));assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),d);
+});

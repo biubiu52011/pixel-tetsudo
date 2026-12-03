@@ -30,7 +30,7 @@
     var quickInfo = buildQuickInfo(ctx);
     var infoHtml = buildInfoGrid(ctx);
     var tipsHtml = C.buildTipsHtml(spot, 'detail.tips');
-    var body = ctx.aboutSection + C.buildHighlightsHtml(spot) + tipsHtml + infoHtml + ctx.mapSection
+    var body = ctx.aboutSection + C.buildFloorGuideHtml(spot) + C.buildHighlightsHtml(spot) + tipsHtml + infoHtml + ctx.mapSection
       + '<div class="ai-note">' + C.escapeHtml(C.t('detail.ai_note')) + '</div>';
     C.renderInto(ctx, quickInfo, body);
   }

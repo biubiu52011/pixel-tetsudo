@@ -1227,3 +1227,24 @@ body[data-page="tourism-spot"] .tourism-detail-page {
   .article-content--spot { --place-gutter: 14px; }
   .highlight-item { padding: 12px; }
 }
+/* 楼层导览：左楼层、中内容、右设施。 */
+.floor-list { list-style:none; margin:0; padding:0; }
+.floor-row { display:grid; grid-template-columns:48px minmax(0,1fr) minmax(0,auto); gap:10px; align-items:center; padding:14px 0; border-bottom:1px solid var(--border); min-width:0; }
+.floor-row:last-child { border-bottom:0; }
+.floor-number { font-size:23px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-.04em; color:var(--text); }
+.floor-copy { min-width:0; overflow-wrap:anywhere; }
+.floor-copy h4 { font-size:15px; line-height:1.4; font-weight:650; margin:0; }
+.floor-copy p { color:var(--text-muted); font-size:12px; line-height:1.5; margin:4px 0 0; }
+.floor-facilities { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px; max-width:136px; align-items:center; }
+.floor-facility { position:relative; }
+.floor-facility summary { width:36px; height:36px; border-radius:8px; display:grid; place-items:center; background:var(--bg); color:var(--text); cursor:pointer; list-style:none; }
+.floor-facility summary::-webkit-details-marker { display:none; }
+.floor-facility summary:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+.floor-facility[open] summary { background:var(--green-pale); color:var(--green-dim); }
+.floor-facility svg { width:21px; height:21px; }
+.floor-facility-detail { position:absolute; right:0; top:calc(100% + 5px); z-index:3; width:max-content; max-width:min(200px,60vw); border:1px solid var(--border); background:var(--card); border-radius:10px; padding:9px 12px; box-shadow:0 4px 18px rgba(0,0,0,.12); color:var(--text); font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+.floor-facility-detail strong { display:block; font-size:13px; }
+.floor-legend { border-top:1px solid var(--border); padding-top:14px; margin-top:8px; display:flex; flex-wrap:wrap; gap:9px 14px; color:var(--text-muted); font-size:12px; }
+.floor-legend span { display:inline-flex; align-items:center; gap:5px; }
+.floor-legend svg { width:17px; height:17px; flex-shrink:0; }
+@media(max-width:480px) { .floor-row { grid-template-columns:42px minmax(0,1fr) minmax(0,auto); gap:8px; } .floor-number { font-size:20px; } .floor-facilities { max-width:76px; } }
