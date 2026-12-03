@@ -17581,6 +17581,46 @@
     "RYT-Nagareyama": {
       "lat": 35.8558,
       "lng": 139.90183
+    },
+    "HKT-Hakone-Itabashi": {
+      "lat": 35.245155,
+      "lng": 139.145185
+    },
+    "HKT-Kazamatsuri": {
+      "lat": 35.24624,
+      "lng": 139.12916
+    },
+    "HKT-Iriuda": {
+      "lat": 35.24078,
+      "lng": 139.12106
+    },
+    "HakoneYumoto": {
+      "lat": 35.23354,
+      "lng": 139.10395
+    },
+    "HKT-Tonosawa": {
+      "lat": 35.23446,
+      "lng": 139.094025
+    },
+    "HKT-Ohiradai": {
+      "lat": 35.239065,
+      "lng": 139.07386
+    },
+    "HKT-Miyanoshita": {
+      "lat": 35.24199,
+      "lng": 139.063025
+    },
+    "HKT-Kowakidani": {
+      "lat": 35.240345,
+      "lng": 139.053185
+    },
+    "HKT-Chokoku-no-Mori": {
+      "lat": 35.24665,
+      "lng": 139.05076
+    },
+    "HKT-Gora": {
+      "lat": 35.250893,
+      "lng": 139.048257
     }
   },
   "lines": {
@@ -20930,6 +20970,12 @@
           "lineId": "Daiyuzan",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Odawara",
+          "lineId": "HakoneTozan",
+          "type": "out",
+          "note": ""
         }
       ],
       "nameZh": "湘南新宿线",
@@ -22036,6 +22082,12 @@
         {
           "station": "Odawara",
           "lineId": "Daiyuzan",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Odawara",
+          "lineId": "HakoneTozan",
           "type": "out",
           "note": ""
         }
@@ -39806,6 +39858,12 @@
           "lineId": "Daiyuzan",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Odawara",
+          "lineId": "HakoneTozan",
+          "type": "out",
+          "note": ""
         }
       ],
       "nameZh": "小田原线",
@@ -42451,6 +42509,12 @@
         {
           "station": "Odawara",
           "lineId": "Daiyuzan",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Odawara",
+          "lineId": "HakoneTozan",
           "type": "out",
           "note": ""
         }
@@ -45444,6 +45508,12 @@
         {
           "station": "Odawara",
           "lineId": "Daiyuzan",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Odawara",
+          "lineId": "HakoneTozan",
           "type": "out",
           "note": ""
         }
@@ -56435,6 +56505,12 @@
           "lineId": "TokaidoShinkansen",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Odawara",
+          "lineId": "HakoneTozan",
+          "type": "out",
+          "note": ""
         }
       ],
       "presentation": {
@@ -56521,6 +56597,93 @@
       "sourceQuality": "official_station_order_mlit2024_coords",
       "operatingPrefectures": [
         "Chiba"
+      ]
+    },
+    "HakoneTozan": {
+      "name": "HakoneTozan",
+      "nameJa": "箱根登山鉄道線",
+      "nameZh": "箱根登山铁路线",
+      "nameEn": "Hakone Tozan Railway Line",
+      "nameKo": "하코네 등산 철도선",
+      "code": "OH",
+      "color": "#777777",
+      "operator": "OdakyuHakone",
+      "region": "Kanto Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": null,
+      "branchOf": null,
+      "stations": [
+        "Odawara",
+        "HKT-Hakone-Itabashi",
+        "HKT-Kazamatsuri",
+        "HKT-Iriuda",
+        "HakoneYumoto",
+        "HKT-Tonosawa",
+        "HKT-Ohiradai",
+        "HKT-Miyanoshita",
+        "HKT-Kowakidani",
+        "HKT-Chokoku-no-Mori",
+        "HKT-Gora"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Odawara",
+          "lineId": "ShonanShinjuku",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Odawara",
+          "lineId": "Tokaido",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Odawara",
+          "lineId": "Odawara",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Odawara",
+          "lineId": "TokaidoMain",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Odawara",
+          "lineId": "TokaidoShinkansen",
+          "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Odawara",
+          "lineId": "Daiyuzan",
+          "type": "out",
+          "note": ""
+        }
+      ],
+      "presentation": {
+        "code": "OH",
+        "nameJa": "箱根登山鉄道線",
+        "nameZh": "箱根登山铁路线",
+        "nameEn": "Hakone Tozan Railway Line",
+        "nameKo": "하코네 등산 철도선",
+        "color": "#777777",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "HakoneTozan"
+        ],
+        "operatorGroup": "ODAKYU_HAKONE"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "sourceQuality": "official_station_order_mlit2024_coords",
+      "operatingPrefectures": [
+        "Kanagawa"
       ]
     }
   },
@@ -60298,7 +60461,17 @@
     "幸谷": "RYT-Koya",
     "小金城趾": "RYT-Kogane-Joshi",
     "鰭ヶ崎": "RYT-Hiregasaki",
-    "流山": "RYT-Nagareyama"
+    "流山": "RYT-Nagareyama",
+    "箱根板橋": "HKT-Hakone-Itabashi",
+    "風祭": "HKT-Kazamatsuri",
+    "入生田": "HKT-Iriuda",
+    "箱根湯本": "HakoneYumoto",
+    "塔ノ沢": "HKT-Tonosawa",
+    "大平台": "HKT-Ohiradai",
+    "宮ノ下": "HKT-Miyanoshita",
+    "小涌谷": "HKT-Kowakidani",
+    "彫刻の森": "HKT-Chokoku-no-Mori",
+    "強羅": "HKT-Gora"
   },
   "stationLines": {
     "Omiya": [
@@ -61048,7 +61221,8 @@
       "Odawara",
       "TokaidoMain",
       "TokaidoShinkansen",
-      "Daiyuzan"
+      "Daiyuzan",
+      "HakoneTozan"
     ],
     "Oku": [
       "Takasaki",
@@ -75220,6 +75394,36 @@
     ],
     "RYT-Nagareyama": [
       "RyutetsuNagareyama"
+    ],
+    "HKT-Hakone-Itabashi": [
+      "HakoneTozan"
+    ],
+    "HKT-Kazamatsuri": [
+      "HakoneTozan"
+    ],
+    "HKT-Iriuda": [
+      "HakoneTozan"
+    ],
+    "HakoneYumoto": [
+      "HakoneTozan"
+    ],
+    "HKT-Tonosawa": [
+      "HakoneTozan"
+    ],
+    "HKT-Ohiradai": [
+      "HakoneTozan"
+    ],
+    "HKT-Miyanoshita": [
+      "HakoneTozan"
+    ],
+    "HKT-Kowakidani": [
+      "HakoneTozan"
+    ],
+    "HKT-Chokoku-no-Mori": [
+      "HakoneTozan"
+    ],
+    "HKT-Gora": [
+      "HakoneTozan"
     ]
   },
   "lineStationOrder": {
@@ -81365,6 +81569,19 @@
       "RYT-Hiregasaki": 3,
       "RYT-Heiwadai": 4,
       "RYT-Nagareyama": 5
+    },
+    "HakoneTozan": {
+      "Odawara": 0,
+      "HKT-Hakone-Itabashi": 1,
+      "HKT-Kazamatsuri": 2,
+      "HKT-Iriuda": 3,
+      "HakoneYumoto": 4,
+      "HKT-Tonosawa": 5,
+      "HKT-Ohiradai": 6,
+      "HKT-Miyanoshita": 7,
+      "HKT-Kowakidani": 8,
+      "HKT-Chokoku-no-Mori": 9,
+      "HKT-Gora": 10
     }
   },
   "line_types": {

@@ -33879,5 +33879,59 @@
     "zh": "流山",
     "ko": "나가레야마",
     "en": "Nagareyama"
+  },
+  "HKT-Hakone-Itabashi": {
+    "ja": "箱根板橋",
+    "zh": "箱根板桥",
+    "ko": "하코네이타바시",
+    "en": "Hakone-Itabashi"
+  },
+  "HKT-Kazamatsuri": {
+    "ja": "風祭",
+    "zh": "风祭",
+    "ko": "가자마쓰리",
+    "en": "Kazamatsuri"
+  },
+  "HKT-Iriuda": {
+    "ja": "入生田",
+    "zh": "入生田",
+    "ko": "이리우다",
+    "en": "Iriuda"
+  },
+  "HKT-Tonosawa": {
+    "ja": "塔ノ沢",
+    "zh": "塔之泽",
+    "ko": "도노사와",
+    "en": "Tonosawa"
+  },
+  "HKT-Ohiradai": {
+    "ja": "大平台",
+    "zh": "大平台",
+    "ko": "오히라다이",
+    "en": "Ohiradai"
+  },
+  "HKT-Miyanoshita": {
+    "ja": "宮ノ下",
+    "zh": "宫之下",
+    "ko": "미야노시타",
+    "en": "Miyanoshita"
+  },
+  "HKT-Kowakidani": {
+    "ja": "小涌谷",
+    "zh": "小涌谷",
+    "ko": "고와키다니",
+    "en": "Kowakidani"
+  },
+  "HKT-Chokoku-no-Mori": {
+    "ja": "彫刻の森",
+    "zh": "雕刻之森",
+    "ko": "조코쿠노모리",
+    "en": "Chokoku-no-Mori"
+  },
+  "HKT-Gora": {
+    "ja": "強羅",
+    "zh": "强罗",
+    "ko": "고라",
+    "en": "Gora"
   }
 }
