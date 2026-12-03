@@ -332,8 +332,8 @@
       "allowSelectByBandAlone": false
     },
     {
-      "png": "images/列车/JR東日本/JR東日本_209系_500番台_武藏野線.png",
-      "name": "JR東日本_209系_500番台_武藏野線.png",
+      "png": "images/列车/JR東日本/JR東日本_209系_500番台_武蔵野線.png",
+      "name": "JR東日本_209系_500番台_武蔵野線.png",
       "models": [
         "209系500番台（武蔵野線）"
       ],
@@ -13589,8 +13589,8 @@
       "allowSelectByBandAlone": false
     },
     {
-      "png": "images/列车/JR東日本/JR東日本_E231系_900番台_武藏野線.png",
-      "name": "JR東日本_E231系_900番台_武藏野線.png",
+      "png": "images/列车/JR東日本/JR東日本_E231系_900番台_武蔵野線.png",
+      "name": "JR東日本_E231系_900番台_武蔵野線.png",
       "models": [
         "E231系900番台"
       ],

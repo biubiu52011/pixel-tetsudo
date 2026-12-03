@@ -46,10 +46,7 @@ const knownNameExceptions={
   '都営地下鉄/都営地下鉄_8500形（別）.png',
   '東急電鉄/東急電鉄_6020系_追加.png'
  ]),
- nonstandardSpelling:new Set([
-  'JR東日本/JR東日本_209系_500番台_武藏野線.png',
-  'JR東日本/JR東日本_E231系_900番台_武藏野線.png'
- ]),
+ nonstandardSpelling:new Set([]),
  nonPng:new Set(['函館市電/函館市電_9600形_9601号車_参考.jpeg'])
 };
 const filenameAudit={

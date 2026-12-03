@@ -67,7 +67,7 @@ JR,JR東日本,images/列车/JR東日本/JR東日本_209系_3000番台.png,,,,,,
 JR,JR東日本,images/列车/JR東日本/JR東日本_209系_3100番台.png,,,,,,无号段
 JR,JR東日本,images/列车/JR東日本/JR東日本_209系_3500番台.png,,,,,,无号段
 JR,JR東日本,images/列车/JR東日本/JR東日本_209系_500番台_京葉線.png,,,,,,无号段
-JR,JR東日本,images/列车/JR東日本/JR東日本_209系_500番台_武藏野線.png,Musashino,0400,2499,E,full,原有条件约束
+JR,JR東日本,images/列车/JR東日本/JR東日本_209系_500番台_武蔵野線.png,Musashino,0400,2499,E,full,原有条件约束
 JR,JR東日本,images/列车/JR東日本/JR東日本_211系_湘南色.png,Agatsuma,0520,0547,M,full,原有条件约束
 JR,JR東日本,images/列车/JR東日本/JR東日本_211系_湘南色.png,Agatsuma,0520,0547,M,full,纯号段（JR原始车型及候选条件保留）
 JR,JR東日本,images/列车/JR東日本/JR東日本_211系_湘南色.png,Joetsu,0520,0758,M,full,原有条件约束
@@ -725,7 +725,7 @@ JR,JR東日本,images/列车/JR東日本/JR東日本_E231系_800番台.png,Tozai
 JR,JR東日本,images/列车/JR東日本/JR東日本_E231系_800番台.png,Tozai,1611,1611,K,full,纯号段（JR-01東西線2026年11月JR公式K后缀11个精确列车番号；E231系800番台仅参考，车型与运行日须原JS守卫核实）
 JR,JR東日本,images/列车/JR東日本/JR東日本_E231系_800番台.png,Tozai,1703,1703,K,full,纯号段（JR-01東西線2026年11月JR公式K后缀11个精确列车番号；E231系800番台仅参考，车型与运行日须原JS守卫核实）
 JR,JR東日本,images/列车/JR東日本/JR東日本_E231系_800番台.png,Tozai,0400,2599,K,metro-prefixed,原有条件约束
-JR,JR東日本,images/列车/JR東日本/JR東日本_E231系_900番台_武藏野線.png,,,,,,无号段
+JR,JR東日本,images/列车/JR東日本/JR東日本_E231系_900番台_武蔵野線.png,,,,,,无号段
 JR,JR東日本,images/列车/JR東日本/JR東日本_E233系3000番台.png,Ryomo,1837,1837,E,full,既有JR专用示意守卫(SaturdayHoliday)
 JR,JR東日本,images/列车/JR東日本/JR東日本_E233系3000番台.png,Ryomo,1841,1841,E,full,既有JR专用示意守卫(SaturdayHoliday)
 JR,JR東日本,images/列车/JR東日本/JR東日本_E233系3000番台.png,Ryomo,1843,1843,E,full,既有JR专用示意守卫(SaturdayHoliday)

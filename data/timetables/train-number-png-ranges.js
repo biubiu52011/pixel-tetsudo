@@ -1734,7 +1734,7 @@
       requireExplicitModelEvidence:true,
       allowedModelLabels:["209系500番台（武蔵野線）","209系500番台"],
       model:"209系500番台（武蔵野線）",
-      pngPath:"../images/列车/JR東日本/JR東日本_209系_500番台_武藏野線.png"},
+      pngPath:"../images/列车/JR東日本/JR東日本_209系_500番台_武蔵野線.png"},
     // Yokohama trains use FULL public K numbers, including 415K, 2107K,
     // 2221K, 3937K, 4013K and 4747K (2026 weekday/weekend JR timetable).
     // The E233-6000 gallery default is scoped to Yokohama only. A train

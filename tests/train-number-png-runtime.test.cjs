@@ -2649,7 +2649,7 @@ test('JR 2611 ChuoRapid T/H PNGs use indexed calendar and directional train-numb
 test('JR 2611 Musashino E-number reference uses exact calendar, direction and sourced stock label',()=>{
   const pngs={
     'E231系0番台（武蔵野線）':'../images/列车/JR東日本/JR東日本_E231系_0番台.png',
-    '209系500番台（武蔵野線）':'../images/列车/JR東日本/JR東日本_209系_500番台_武藏野線.png'
+    '209系500番台（武蔵野線）':'../images/列车/JR東日本/JR東日本_209系_500番台_武蔵野線.png'
   };
   const common={
     positionLineId:'Musashino',displayLineId:'Musashino',

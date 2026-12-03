@@ -14496,7 +14496,7 @@
       "max": 2499,
       "suffix": "E",
       "model": "209系500番台（武蔵野線）",
-      "png": "images/列车/JR東日本/JR東日本_209系_500番台_武藏野線.png",
+      "png": "images/列车/JR東日本/JR東日本_209系_500番台_武蔵野線.png",
       "train_type": "Local",
       "train_types": null,
       "number_index": null,
@@ -32730,7 +32730,7 @@
         "suffix": "E",
         "number_format": "full",
         "png_a": "images/列车/JR東日本/JR東日本_E231系_0番台.png",
-        "png_b": "images/列车/JR東日本/JR東日本_209系_500番台_武藏野線.png",
+        "png_b": "images/列车/JR東日本/JR東日本_209系_500番台_武蔵野線.png",
         "origin_a": "frontend_js",
         "origin_b": "frontend_js",
         "status": "potential_overlap_only; context guards may disambiguate"

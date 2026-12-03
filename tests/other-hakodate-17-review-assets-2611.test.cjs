@@ -15,7 +15,10 @@ test('all 17 Hakodate tram gallery PNGs are registered review-only, without numb
   const expected = csv.trimEnd().split('\n').filter(line => line.startsWith('其他铁路,函館市電,'));
   assert.equal(expected.length, 17);
   const indexed = new Map(index.pngIndex.map(x => [x.path, x]));
-  for (const [_, path, vehicle] of registered) {
+  for (const [_, originalPath, vehicle] of registered) {
+    // Original seed migration is immutable; compare its historical path to the current normalized asset.
+    const path = originalPath.endsWith('/toq9002or.png')
+      ? originalPath.replace('/toq9002or.png', '/函館市電_車種未判定_参考_toq9002or.png') : originalPath;
     assert.match(path, /^images\/列车\/函館市電\/.+\.png$/);
     assert.ok(fs.existsSync(path), 'missing gallery image: ' + path);
     assert.ok(expected.some(line => line.startsWith('其他铁路,函館市電,' + path + ',')));

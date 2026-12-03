@@ -53,7 +53,7 @@ images/列车/JR東日本/JR東日本_209系_3000番台.png,JR東日本,209系30
 images/列车/JR東日本/JR東日本_209系_3100番台.png,JR東日本,209系3100番台,no_verified_number_mapping,,none,,,0,,,,no number evidence,
 images/列车/JR東日本/JR東日本_209系_3500番台.png,JR東日本,209系3500番台,no_verified_number_mapping,,none,,,0,,,,no number evidence,
 images/列车/JR東日本/JR東日本_209系_500番台_京葉線.png,JR東日本,209系500番台（京葉線）,no_verified_number_mapping,,none,,,0,,,,no number evidence,
-images/列车/JR東日本/JR東日本_209系_500番台_武藏野線.png,JR東日本,209系500番台（武蔵野線）,number_scoped_reference_requires_runtime_evidence,Musashino,frontend_js,js-0082,400E ~ 2499E,430,see canonical roster,2026-11-01,2026-11-30,yes - dated source/identity,
+images/列车/JR東日本/JR東日本_209系_500番台_武蔵野線.png,JR東日本,209系500番台（武蔵野線）,number_scoped_reference_requires_runtime_evidence,Musashino,frontend_js,js-0082,400E ~ 2499E,430,see canonical roster,2026-11-01,2026-11-30,yes - dated source/identity,
 images/列车/JR東日本/JR東日本_211系_湘南色.png,JR東日本,211系（高崎地区）,number_scoped_reference_requires_runtime_evidence,Joetsu,sql_snapshot,sql-0058,520M ~ 758M,0,see canonical roster,,,yes - bounds only,https://timetables.jreast.co.jp/2611/timetable-v/238d1.html
 images/列车/JR東日本/JR東日本_211系_湘南色.png,JR東日本,211系（高崎地区）,number_scoped_reference_requires_runtime_evidence,Takasaki,frontend_js,js-0043,420M ~ 758M,163,see canonical roster,2026-11-01,2026-11-30,yes - dated source/identity,
 images/列车/JR東日本/JR東日本_211系_湘南色.png,JR東日本,211系（高崎地区）,number_scoped_reference_requires_runtime_evidence,Agatsuma,frontend_js,js-0044,520M ~ 547M,28,see canonical roster,2026-11-01,2026-11-30,yes - dated source/identity,
@@ -106,7 +106,7 @@ images/列车/JR東日本/JR東日本_E231系_3000番台.png,JR東日本,E231系
 images/列车/JR東日本/JR東日本_E231系_500番台_中央・総武線各駅停車.png,JR東日本,E231系500番台,no_verified_number_mapping,,none,,,0,,,,no number evidence,
 images/列车/JR東日本/JR東日本_E231系_800番台.png,JR東日本,E231系800番台（東西線直通）,number_scoped_reference_requires_runtime_evidence,ChuoSobuLocal,frontend_js,js-0090,400YA ~ 2599YA,0,see canonical roster,2026-11-01,2026-11-30,yes - bounds only,
 images/列车/JR東日本/JR東日本_E231系_800番台.png,JR東日本,E231系800番台（東西線直通）,number_scoped_reference_requires_runtime_evidence,Tozai,frontend_js,js-0092,400K ~ 2599K,0,see canonical roster,2026-11-01,2026-11-30,yes - bounds only,
-images/列车/JR東日本/JR東日本_E231系_900番台_武藏野線.png,JR東日本,E231系900番台,no_verified_number_mapping,,none,,,0,,,,no number evidence,
+images/列车/JR東日本/JR東日本_E231系_900番台_武蔵野線.png,JR東日本,E231系900番台,no_verified_number_mapping,,none,,,0,,,,no number evidence,
 images/列车/JR東日本/JR東日本_E233系_0番台_青梅線.png,JR東日本,图库待审・JR東日本・JR東日本_E233系_0番台_青梅線,no_verified_number_mapping,,none,,,0,,,,no number evidence,
 images/列车/JR東日本/JR東日本_E233系_0番台.png,JR東日本,E233系0番台,number_scoped_reference_requires_runtime_evidence,Fujikyu,sql_snapshot,sql-0057,1455M ~ 1456M,0,see canonical roster,,,yes - bounds only,sql:manual_timetable_templates:Fujikyu-ChuoMain:1455M-1456M
 images/列车/JR東日本/JR東日本_E233系_0番台.png,JR東日本,E233系0番台,number_scoped_reference_requires_runtime_evidence,Fujikyu,frontend_js,js-0004,1455M ~ 1456M,2,see canonical roster,2026-11-01,2026-11-30,yes - dated source/identity,
