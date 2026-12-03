@@ -2297,6 +2297,7 @@ function decemberAuditedReferenceBands(){
   ["images/列车/小田急電鉄/小田急電鉄_60000形_MSE.png","full","纯号段（2612登记；小田急2026-03-14平休日上下行官方原图车型M直证；メトロホームウェイ41号；仅连续实证号码；参考非实车；素材review；不授权运行显示）",[["Odawara","0641","0641",""]]],
   ["images/列车/小田急電鉄/小田急電鉄_60000形_MSE.png","full","纯号段（2612登记；小田急2026-03-14平休日上下行官方原图车型M直证；メトロホームウェイ43号；仅连续实证号码；参考非实车；素材review；不授权运行显示）",[["Odawara","0643","0643",""]]],
   ["images/列车/小田急電鉄/小田急電鉄_60000形_MSE.png","full","纯号段（2612登记；小田急2026-03-14平休日上下行官方原图车型M直证；モーニングウェイ90号；仅连续实证号码；参考非实车；素材review；不授权运行显示）",[["Odawara","0990","0990",""]]],
+  ["images/列车/小田急電鉄/小田急電鉄_60000形_MSE.png","full","纯号段（2612登记；小田急2026-03-14平休日下行官方原图车型M直证；ホームウェイ85号；参考非实车；素材review；不授权运行显示）",[["Odawara","0685","0685",""],["OdakyuEnoshima","0685","0685",""]]],
   ["images/列车/東急電鉄/東急電鉄_5050系.png","full","纯号段（2612登记；相铁官方2026-03-14下行平日第2表／土休日第3表原始图像；53K/51K 东横线直通特急10辆至湘南台；5050系列4000番台通用参考非实车；不授权运行显示）",[["SotetsuMain","3751","3751",""],["SotetsuIzumino","3751","3751",""],["SotetsuShin-Yokohama","3751","3751",""]]],
   ["images/列车/東急電鉄/東急電鉄_5050系.png","full","纯号段（2612登记；相铁官方2026-03-14下行平日第1表／土休日第14表原始图像；51K/64K 东横线直通特急10辆至海老名；5050系列4000番台通用参考非实车；不授权运行显示）",[["SotetsuMain","3701","3701",""],["SotetsuShin-Yokohama","3701","3701",""]]],
   ["images/列车/相模鉄道/相模鉄道_20000系_YOKOHAMA_NAVYBLUE.png","full","纯号段（2612登记；相铁官方2026-03-14上行平日第2表／土休日第4表原始图像；92G/94G 东横线直通10辆海老名始发；参考非实车；不授权运行显示）",[["SotetsuMain","6402","6402",""],["SotetsuShin-Yokohama","6402","6402",""]]],
@@ -2377,7 +2378,7 @@ function decemberAuditedReferenceBands(){
  ];
  const refs=groups.flatMap(([png,format,status,rows])=>rows.map(([line,from,to,suffix])=>({png,line,from,to,suffix,format,status})));
  const keys=new Set(refs.map(r=>[r.png,r.line,r.from,r.to,r.suffix].join('|')));
- if(refs.length!==578||keys.size!==578)throw Error('December exact reference registry drift');
+ if(refs.length!==580||keys.size!==580)throw Error('December exact reference registry drift');
  return refs;
 }
 

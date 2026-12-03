@@ -81,8 +81,8 @@ const expectedReferencedPngs = [
 test('私铁246张PNG及211张未解析素材，已核参考增量无重复', () => {
   // 已执行的地铁精确化迁移：东急2020 Hanzomon 1→157，东武50050 1→188，
   // 东武70090 Hibiya 0→9；其余私铁清单保持原状。
-  // 2612 verified additions: 285 rows replace six previously unresolved placeholders.
-  assert.equal(rows.length, 638 + (157 - 1) + (188 - 1) + 9 + 285 - 6);
+  // 2612 verified additions: 287 rows replace six previously unresolved placeholders.
+  assert.equal(rows.length, 638 + (157 - 1) + (188 - 1) + 9 + 287 - 6);
   const verifiedDecemberCounts = {"images/列车/京王電鉄/京王電鉄_1000系.png":28,"images/列车/東急電鉄/東急電鉄_5050系.png":70,"images/列车/東武鉄道/東武鉄道_8000型.png":75,"images/列车/相模鉄道/相模鉄道_20000系_YOKOHAMA_NAVYBLUE.png":38,"images/列车/相模鉄道/相模鉄道_21000系.png":42,"images/列车/西武鉄道/西武鉄道_101系.png":1};
   for(const [png,count] of Object.entries(verifiedDecemberCounts)){
     const group=rowsByPng.get(png);
