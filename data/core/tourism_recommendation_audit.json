@@ -2,13 +2,13 @@
   "asOf": "2026-11-09",
   "methodology": "A menu item is official-source reviewed only when its title and any displayed price are backed by a specific primary-source URL. Old kind=note items are historical visit notes, not confirmed products. Existing items without provenance remain unverified. Cover images alone do not establish product identity or availability.",
   "totals": {
-    "shops": 289,
-    "notes": 813,
-    "verified": 20,
+    "shops": 285,
+    "notes": 803,
+    "verified": 17,
     "unverified": 377,
-    "reviewedShops": 7,
+    "reviewedShops": 6,
     "reportedClosed": 1,
-    "noteOnly": 158
+    "noteOnly": 155
   },
   "shops": [
     {
@@ -20,14 +20,6 @@
       "officialUrls": [
         "https://www.animate.co.jp/shop/ikebukuro/floor/"
       ]
-    },
-    {
-      "name": "乙女ロード (Otome Road)",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 0,
-      "visitorNotes": 3,
-      "officialUrls": []
     },
     {
       "name": "Bivi 南千住",
@@ -64,18 +56,6 @@
       "officialUrls": []
     },
     {
-      "name": "ギャラクシティ",
-      "status": "source_reviewed",
-      "officialItems": 3,
-      "legacyItems": 0,
-      "visitorNotes": 1,
-      "officialUrls": [
-        "https://www.galaxcity.jp/facilities/",
-        "https://www.galaxcity.jp/facilities/ganbaru-wall.html",
-        "https://www.galaxcity.jp/about/"
-      ]
-    },
-    {
       "name": "大谷田温泉明神の湯",
       "status": "source_reviewed",
       "officialItems": 3,
@@ -87,63 +67,7 @@
       ]
     },
     {
-      "name": "豊洲市場",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 0,
-      "visitorNotes": 3,
-      "officialUrls": []
-    },
-    {
-      "name": "築地場外市場",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 0,
-      "visitorNotes": 3,
-      "officialUrls": []
-    },
-    {
       "name": "新宿ゴールデン街",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 0,
-      "visitorNotes": 3,
-      "officialUrls": []
-    },
-    {
-      "name": "かっぱ橋道具街",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 0,
-      "visitorNotes": 3,
-      "officialUrls": []
-    },
-    {
-      "name": "神保町古書店街",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 0,
-      "visitorNotes": 3,
-      "officialUrls": []
-    },
-    {
-      "name": "アメヤ横丁",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 0,
-      "visitorNotes": 3,
-      "officialUrls": []
-    },
-    {
-      "name": "自由が丘",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 0,
-      "visitorNotes": 3,
-      "officialUrls": []
-    },
-    {
-      "name": "神楽坂",
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
@@ -231,6 +155,14 @@
       "officialUrls": []
     },
     {
+      "name": "あぶまた味噌",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": []
+    },
+    {
       "name": "ベーゼンドルファー東京",
       "status": "pending_review",
       "officialItems": 0,
@@ -265,7 +197,7 @@
       ]
     },
     {
-      "name": "HARIOランプワークファクトリー",
+      "name": "ストックプラス",
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
@@ -273,7 +205,7 @@
       "officialUrls": []
     },
     {
-      "name": "日比谷図書文化館",
+      "name": "HARIOランプワークファクトリー",
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
@@ -435,6 +367,14 @@
       "officialUrls": []
     },
     {
+      "name": "HININE NOTE（ハイナインノート）",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": []
+    },
+    {
       "name": "Balmy Cafe （バルミーカフェ）",
       "status": "pending_review",
       "officialItems": 0,
@@ -523,14 +463,6 @@
       "officialUrls": []
     },
     {
-      "name": "魔法の文学館",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 0,
-      "visitorNotes": 3,
-      "officialUrls": []
-    },
-    {
       "name": "にっぽんの洋食 赤坂 津つ井",
       "status": "pending_review",
       "officialItems": 0,
@@ -583,14 +515,6 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 3,
-      "visitorNotes": 3,
-      "officialUrls": []
-    },
-    {
-      "name": "国立印刷局 東京工場",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 0,
       "visitorNotes": 3,
       "officialUrls": []
     },
@@ -679,6 +603,14 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 3,
+      "visitorNotes": 3,
+      "officialUrls": []
+    },
+    {
+      "name": "やげん堀 新仲見世本店",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
       "visitorNotes": 3,
       "officialUrls": []
     },
@@ -955,6 +887,14 @@
       "officialUrls": []
     },
     {
+      "name": "AFRIKA ROSE/アフリカの花屋",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": []
+    },
+    {
       "name": "フランス菓子CADOT",
       "status": "pending_review",
       "officialItems": 0,
@@ -1019,7 +959,7 @@
       "officialUrls": []
     },
     {
-      "name": "パレスサイクリング",
+      "name": "TOSPA（トスパ）",
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
@@ -1204,6 +1144,14 @@
       "officialUrls": []
     },
     {
+      "name": "不二茶",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": []
+    },
+    {
       "name": "chura＊chura",
       "status": "pending_review",
       "officialItems": 0,
@@ -1320,6 +1268,14 @@
     },
     {
       "name": "グラス・ラボ",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": []
+    },
+    {
+      "name": "麻布十番 麻の葉",
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
@@ -1459,6 +1415,14 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 2,
+      "visitorNotes": 3,
+      "officialUrls": []
+    },
+    {
+      "name": "松崎大包堂",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
       "visitorNotes": 3,
       "officialUrls": []
     },
@@ -2343,5 +2307,129 @@
       "visitorNotes": 3,
       "officialUrls": []
     }
-  ]
+  ],
+  "reclassified": [
+    {
+      "name": "乙女ロード (Otome Road)",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": [],
+      "currentType": "spot"
+    },
+    {
+      "name": "ギャラクシティ",
+      "status": "source_reviewed",
+      "officialItems": 3,
+      "legacyItems": 0,
+      "visitorNotes": 1,
+      "officialUrls": [
+        "https://www.galaxcity.jp/facilities/",
+        "https://www.galaxcity.jp/facilities/ganbaru-wall.html",
+        "https://www.galaxcity.jp/about/"
+      ],
+      "currentType": "spot"
+    },
+    {
+      "name": "豊洲市場",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": [],
+      "currentType": "spot"
+    },
+    {
+      "name": "築地場外市場",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": [],
+      "currentType": "spot"
+    },
+    {
+      "name": "かっぱ橋道具街",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": [],
+      "currentType": "spot"
+    },
+    {
+      "name": "神保町古書店街",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": [],
+      "currentType": "spot"
+    },
+    {
+      "name": "アメヤ横丁",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": [],
+      "currentType": "spot"
+    },
+    {
+      "name": "自由が丘",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": [],
+      "currentType": "spot"
+    },
+    {
+      "name": "神楽坂",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": [],
+      "currentType": "spot"
+    },
+    {
+      "name": "日比谷図書文化館",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": [],
+      "currentType": "spot"
+    },
+    {
+      "name": "魔法の文学館",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": [],
+      "currentType": "spot"
+    },
+    {
+      "name": "国立印刷局 東京工場",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": [],
+      "currentType": "spot"
+    },
+    {
+      "name": "パレスサイクリング",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": [],
+      "currentType": "event"
+    }
+  ],
+  "classificationSyncedAt": "2026-12-03"
 }

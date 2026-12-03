@@ -154,7 +154,8 @@
     var quickInfo = buildQuickInfo(ctx);
     var infoHtml = buildInfoGrid(ctx);
     var tipsHtml = buildEditionsSection(spot);
-    if ((spot.pastEditions && spot.pastEditions.length) || (spot.videos && spot.videos.length)) {
+    if ((spot.pastEditions && spot.pastEditions.length) || (spot.videos && spot.videos.length) ||
+        (Array.isArray(spot.menu) && spot.menu.some(function(item) { return item.kind === 'note'; }))) {
       tipsHtml += C.buildTipsHtml(spot, 'detail.tips');
     }
     var body = ctx.aboutSection + infoHtml + tipsHtml + ctx.mapSection

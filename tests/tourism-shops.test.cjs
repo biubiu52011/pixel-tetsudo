@@ -190,6 +190,10 @@ test('all merchant data is normalized to spot.menu and generated snapshots remai
     assert.ok(Array.isArray(spot.menu) && spot.menu.length > 0, spot.name + ' lacks menu');
     assert.ok(!Object.prototype.hasOwnProperty.call(spot, 'tips'), spot.name + ' keeps legacy tips');
     assert.ok(!Object.prototype.hasOwnProperty.call(spot, 'tips_i18n'), spot.name + ' keeps legacy translations');
+  }
+  // Preserve image/source contracts for former merchants now classified as places or events.
+  for (const spot of data.spots.filter(spot => isShop(spot) === 'shop' || Array.isArray(spot.menu))) {
+    assert.ok(Array.isArray(spot.menu) && spot.menu.length > 0, spot.name + ' lacks menu');
     assert.ok(Array.isArray(spot.menu_i18n), spot.name + ' lacks menu translations');
     assert.equal(spot.menu.length, spot.menu_i18n.length, spot.name + ' translation length mismatch');
     for (let i = 0; i < spot.menu.length; i++) {
@@ -291,7 +295,11 @@ test('official-source audit matches the complete business catalog', () => {
   const yoshiya = shops.find(item => item.name === '木挽町よしや');
   assert.ok(yoshiya.menu.some(item => item.item.includes('5個入') && item.price.includes('850円')));
   assert.ok(!yoshiya.menu.some(item => item.item.includes('2個入') && item.kind !== 'note'));
-  const galaxcity = shops.find(item => item.name === 'ギャラクシティ');
+  const galaxcity = data.spots.find(item => item.name === 'ギャラクシティ');
+  assert.equal(sandbox.window.TourismType.getSpotType(galaxcity), 'spot');
+  assert.ok(!indexed.has(galaxcity.name));
+  assert.ok(audit.reclassified.some(item => item.name === galaxcity.name && item.officialItems === 3));
+  assert.equal(galaxcity.highlights.length, 3);
   assert.ok(galaxcity.menu.some(item => item.item.includes('がんばるウォール') && item.sourceUrl));
 });
 

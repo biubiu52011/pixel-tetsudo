@@ -950,7 +950,34 @@
      "ko": "집사 카페도 있음"
     }
    ],
-   "tourismType": "spot"
+   "tourismType": "spot",
+   "tips": [
+    "サンシャインシティ脇",
+    "女性向けアニメショップが集結",
+    "執事喫茶もあり"
+   ],
+   "tips_i18n": {
+    "ja": [
+     "サンシャインシティ脇",
+     "女性向けアニメショップが集結",
+     "執事喫茶もあり"
+    ],
+    "zh": [
+     "阳光城旁边",
+     "聚集面向女性的动漫商店",
+     "也有执事咖啡厅"
+    ],
+    "en": [
+     "Next to Sunshine City",
+     "Female-oriented anime shops gathered",
+     "Butler cafes also available"
+    ],
+    "ko": [
+     "선샤인 시티 옆",
+     "여성 대상 애니메이션 숍 집결",
+     "집사 카페도 있음"
+    ]
+   }
   },
   {
    "name": "池袋西口公園 (IWGP)",
@@ -3373,7 +3400,65 @@
     }
    ],
    "recommendationReviewedAt": "2026-11-03",
-   "tourismType": "spot"
+   "tourismType": "spot",
+   "tips": [
+    "東武伊勢崎線「西新井駅」から 徒歩3分"
+   ],
+   "tips_i18n": {
+    "ja": [
+     "東武伊勢崎線「西新井駅」から 徒歩3分"
+    ],
+    "zh": [
+     "西新井站步行3分钟"
+    ],
+    "en": [
+     "3 min walk from 西新井 Station"
+    ],
+    "ko": [
+     "西新井역에서 도보 3분"
+    ]
+   },
+   "highlights": [
+    {
+     "name": "スペースあすれちっく",
+     "name_i18n": {
+      "ja": "スペースあすれちっく",
+      "zh": "大型立体攀爬网",
+      "en": "Three-level net playground",
+      "ko": "3층 대형 네트 놀이터"
+     },
+     "fee": "無料（整理券・利用条件あり）",
+     "sourceUrl": "https://www.galaxcity.jp/facilities/",
+     "sourceType": "official",
+     "verifiedAt": "2026-11-03"
+    },
+    {
+     "name": "がんばるウォール体験",
+     "name_i18n": {
+      "ja": "がんばるウォール体験",
+      "zh": "攀岩墙体验",
+      "en": "Climbing wall experience",
+      "ko": "클라이밍 월 체험"
+     },
+     "fee": "無料（実施日・整理券制）",
+     "sourceUrl": "https://www.galaxcity.jp/facilities/ganbaru-wall.html",
+     "sourceType": "official",
+     "verifiedAt": "2026-11-03"
+    },
+    {
+     "name": "まるちたいけんドーム（大人）",
+     "name_i18n": {
+      "ja": "まるちたいけんドーム（大人）",
+      "zh": "天象馆（成人）",
+      "en": "Planetarium (adult ticket)",
+      "ko": "플라네타륨(성인)"
+     },
+     "fee": "500円（大人）",
+     "sourceUrl": "https://www.galaxcity.jp/about/",
+     "sourceType": "official",
+     "verifiedAt": "2026-11-03"
+    }
+   ]
   },
   {
    "name": "大谷田温泉明神の湯",
@@ -8595,7 +8680,34 @@
      "ko": "시설이 매우 깨끗해요"
     }
    ],
-   "tourismType": "spot"
+   "tourismType": "spot",
+   "tips": [
+    "マグロ競り見学は要予約",
+    "海鮮丼が絶品",
+    "場内の清掃が行き届く"
+   ],
+   "tips_i18n": {
+    "ja": [
+     "マグロ競り見学は要予約",
+     "海鮮丼が絶品",
+     "場内の清掃が行き届く"
+    ],
+    "zh": [
+     "金枪鱼拍卖需预约",
+     "海鲜盖饭绝品",
+     "场内非常整洁"
+    ],
+    "en": [
+     "Reserve for the tuna auction",
+     "Excellent seafood bowls",
+     "Spotless facilities"
+    ],
+    "ko": [
+     "참치 경매는 예약 필수",
+     "해산물 덮밥이 일품",
+     "시설이 매우 깨끗해요"
+    ]
+   }
   },
   {
    "name": "品川神社",
@@ -9910,7 +10022,34 @@
      "ko": "일요일·공휴일은 쉬는 점포가 많음"
     }
    ],
-   "tourismType": "spot"
+   "tourismType": "spot",
+   "tips": [
+    "朝早い時間帯が新鮮な食材でおすすめ",
+    "玉子焼きの食べ歩きが定番",
+    "日曜・祝日は休みの店が多い"
+   ],
+   "tips_i18n": {
+    "ja": [
+     "朝早い時間帯が新鮮な食材でおすすめ",
+     "玉子焼きの食べ歩きが定番",
+     "日曜・祝日は休みの店が多い"
+    ],
+    "zh": [
+     "清晨时段食材最新鲜",
+     "边走边吃玉子烧是经典",
+     "周日节假日许多店休业"
+    ],
+    "en": [
+     "Early morning offers the freshest food",
+     "Eating tamagoyaki while walking is a classic",
+     "Many shops close on Sundays and holidays"
+    ],
+    "ko": [
+     "이른 아침 시간대가 신선한 식재료로 추천",
+     "계란말이 먹으면서 걷는 것이 정석",
+     "일요일·공휴일은 쉬는 점포가 많음"
+    ]
+   }
   },
   {
    "name": "日比谷公園",
@@ -11310,7 +11449,34 @@
      "ko": "센소지에서 도보 10분"
     }
    ],
-   "tourismType": "spot"
+   "tourismType": "spot",
+   "tips": [
+    "食品サンプルを買える専門店あり",
+    "合羽橋本通りは日曜日が歩行者天国",
+    "浅草寺から徒歩10分"
+   ],
+   "tips_i18n": {
+    "ja": [
+     "食品サンプルを買える専門店あり",
+     "合羽橋本通りは日曜日が歩行者天国",
+     "浅草寺から徒歩10分"
+    ],
+    "zh": [
+     "有可购买食品样品的专门店",
+     "合羽桥本通周日为步行者天堂",
+     "距浅草寺步行10分钟"
+    ],
+    "en": [
+     "Specialty shops sell food samples",
+     "Kappabashi-dori is pedestrian-only on Sundays",
+     "10 min walk from Senso-ji"
+    ],
+    "ko": [
+     "식품 샘플을 살 수 있는 전문점 있음",
+     "갓파바시 본도리는 일요일 보행자 천국",
+     "센소지에서 도보 10분"
+    ]
+   }
   },
   {
    "name": "神保町古書店街",
@@ -11401,7 +11567,34 @@
      "ko": "산세이도 서점 본점도 볼거리"
     }
    ],
-   "tourismType": "spot"
+   "tourismType": "spot",
+   "tips": [
+    "夏の神田古本まつりが有名",
+    "名物カレー店（ボンディ・キッチン南海など）",
+    "三省堂書店本店も見どころ"
+   ],
+   "tips_i18n": {
+    "ja": [
+     "夏の神田古本まつりが有名",
+     "名物カレー店（ボンディ・キッチン南海など）",
+     "三省堂書店本店も見どころ"
+    ],
+    "zh": [
+     "夏季神田旧书节很有名",
+     "名物咖喱店（Bondy、Kitchen Nankai等）",
+     "三省堂书店总店也是看点"
+    ],
+    "en": [
+     "Famous Kanda used-book fair in summer",
+     "Famous curry shops (Bondy, Kitchen Nankai...)",
+     "Sanseido Bookstore main store is a must-see"
+    ],
+    "ko": [
+     "여름 간다 헌책 축제가 유명",
+     "명물 카레집（본디·키친 난카이 등）",
+     "산세이도 서점 본점도 볼거리"
+    ]
+   }
   },
   {
    "name": "アメヤ横丁",
@@ -11491,7 +11684,34 @@
      "ko": "우에노·오카치마치 역에서 가까움"
     }
    ],
-   "tourismType": "spot"
+   "tourismType": "spot",
+   "tips": [
+    "大晦日の買い出し風景が有名",
+    "ドライフルーツとナッツの量り売り",
+    "上野駅・御徒町駅からすぐ"
+   ],
+   "tips_i18n": {
+    "ja": [
+     "大晦日の買い出し風景が有名",
+     "ドライフルーツとナッツの量り売り",
+     "上野駅・御徒町駅からすぐ"
+    ],
+    "zh": [
+     "大晦日采购场景很有名",
+     "干果与坚果按量称重售卖",
+     "距上野站・御徒町站很近"
+    ],
+    "en": [
+     "Famous New Year Eve shopping crowds",
+     "Dried fruits and nuts sold by weight",
+     "Right next to Ueno and Okachimachi stations"
+    ],
+    "ko": [
+     "섣달그믐 장보기 풍경이 유명",
+     "건과일과 견과류 계량 판매",
+     "우에노·오카치마치 역에서 가까움"
+    ]
+   }
   },
   {
    "name": "巣鴨地蔵通り商店街",
@@ -11957,7 +12177,34 @@
      "ko": "역 앞 구마노 신사도 숨은 명소"
     }
    ],
-   "tourismType": "spot"
+   "tourismType": "spot",
+   "tips": [
+    "スイーツフォレストで食べ歩き",
+    "路地裏に個性派ショップが点在",
+    "駅前の「熊野神社」も穴場"
+   ],
+   "tips_i18n": {
+    "ja": [
+     "スイーツフォレストで食べ歩き",
+     "路地裏に個性派ショップが点在",
+     "駅前の「熊野神社」も穴場"
+    ],
+    "zh": [
+     "在甜点森林边走边吃",
+     "小巷中散布个性店铺",
+     "站前的「熊野神社」也是小众景点"
+    ],
+    "en": [
+     "Food crawl at Sweets Forest",
+     "Unique shops hidden in the backstreets",
+     "Kumano Shrine by the station is a hidden gem"
+    ],
+    "ko": [
+     "스위츠 포레스트에서 먹거리 산책",
+     "골목마다 개성파 숍이 산재",
+     "역 앞 구마노 신사도 숨은 명소"
+    ]
+   }
   },
   {
    "name": "神楽坂",
@@ -12048,7 +12295,34 @@
      "ko": "밤의 어른 산책 추천"
     }
    ],
-   "tourismType": "spot"
+   "tourismType": "spot",
+   "tips": [
+    "石畳の路地（兵庫横丁・かくれんぼ横丁）",
+    "毘沙門天（善国寺）へ参拝",
+    "夜の大人の散策がおすすめ"
+   ],
+   "tips_i18n": {
+    "ja": [
+     "石畳の路地（兵庫横丁・かくれんぼ横丁）",
+     "毘沙門天（善国寺）へ参拝",
+     "夜の大人の散策がおすすめ"
+    ],
+    "zh": [
+     "石板小巷（兵库横丁、捉迷藏横丁）",
+     "参拜毗沙门天（善国寺）",
+     "推荐夜晚的成熟漫步"
+    ],
+    "en": [
+     "Stone-paved alleys (Hyogo Yokocho, Kakurenbo Yokocho)",
+     "Visit Bishamonten (Zenkokuji)",
+     "Evening strolls are recommended"
+    ],
+    "ko": [
+     "돌길 골목（효고 요코초·카쿠렌보 요코초）",
+     "비샤몬텐（젠코쿠지） 참배",
+     "밤의 어른 산책 추천"
+    ]
+   }
   },
   {
    "name": "代官山蔦屋書店",
@@ -13384,11 +13658,6 @@
     "ko": "9:00~17:00 (토·일·공휴일 휴무)"
    },
    "fee": "味噌 388円〜（300g）",
-   "tips": [
-    "目印は店先の大きなお釜。",
-    "塩分わずか6%、とろり甘口。",
-    "一口なめたらクセになる伝統の味。"
-   ],
    "name_i18n": {
     "ja": "あぶまた味噌",
     "zh": "油又味噌",
@@ -13419,29 +13688,47 @@
     "en": "Daytime",
     "ko": "주간"
    },
-   "tips_i18n": {
-    "ja": [
-     "目印は店先の大きなお釜。",
-     "塩分わずか6%、とろり甘口。",
-     "一口なめたらクセになる伝統の味。"
-    ],
-    "zh": [
-     "门口的大酱缸是标志。",
-     "盐分仅6%、醇厚甘甜。",
-     "尝一口就上瘾的传统味道。"
-    ],
-    "en": [
-     "The big vat out front is the landmark.",
-     "Only 6% salt, mellow and sweet.",
-     "One taste and you're hooked on the tradition."
-    ],
-    "ko": [
-     "가게 앞 큰 가마가 표시.",
-     "염도 겨우 6%, 녹아드는 단맛.",
-     "한 입 맛보면 빠지는 전통의 맛."
-    ]
-   },
-   "address": "東京都中野区本町3-32-19"
+   "address": "東京都中野区本町3-32-19",
+   "menu": [
+    {
+     "item": "目印は店先の大きなお釜。",
+     "kind": "note",
+     "cover": "../images/観光地/あぶまた味噌.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "塩分わずか6%、とろり甘口。",
+     "kind": "note",
+     "cover": "../images/観光地/あぶまた味噌.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "一口なめたらクセになる伝統の味。",
+     "kind": "note",
+     "cover": "../images/観光地/あぶまた味噌.jpg",
+     "coverRole": "shop"
+    }
+   ],
+   "menu_i18n": [
+    {
+     "ja": "目印は店先の大きなお釜。",
+     "zh": "门口的大酱缸是标志。",
+     "en": "The big vat out front is the landmark.",
+     "ko": "가게 앞 큰 가마가 표시."
+    },
+    {
+     "ja": "塩分わずか6%、とろり甘口。",
+     "zh": "盐分仅6%、醇厚甘甜。",
+     "en": "Only 6% salt, mellow and sweet.",
+     "ko": "염도 겨우 6%, 녹아드는 단맛."
+    },
+    {
+     "ja": "一口なめたらクセになる伝統の味。",
+     "zh": "尝一口就上瘾的传统味道。",
+     "en": "One taste and you're hooked on the tradition.",
+     "ko": "한 입 맛보면 빠지는 전통의 맛."
+    }
+   ]
   },
   {
    "name": "ベーゼンドルファー東京",
@@ -14049,11 +14336,6 @@
     "ko": "평일 10:00~20:00/첫째·셋째 토 12:00~18:00 (둘째·넷째·다섯째 토·일·공휴 휴무)"
    },
    "fee": "私書箱利用 月額1,890円〜",
-   "tips": [
-    "名前の文字や家紋・桜などのイラスト入れ可。",
-    "空いていれば15分ほどで完成。",
-    "歌舞伎座観劇の記念にぴったり。"
-   ],
    "name_i18n": {
     "ja": "ストックプラス",
     "zh": "Stock Plus",
@@ -14084,29 +14366,47 @@
     "en": "Daytime to evening",
     "ko": "낮~저녁"
    },
-   "tips_i18n": {
-    "ja": [
-     "名前の文字や家紋・桜などのイラスト入れ可。",
-     "空いていれば15分ほどで完成。",
-     "歌舞伎座観劇の記念にぴったり。"
-    ],
-    "zh": [
-     "可加姓名文字与家纹、樱花等图案。",
-     "人少约15分钟完成。",
-     "适合作为歌舞伎座观剧纪念。"
-    ],
-    "en": [
-     "Add your name, family crests, cherry blossoms and more.",
-     "Done in ~15 minutes if not busy.",
-     "A perfect Kabukiza souvenir."
-    ],
-    "ko": [
-     "이름 문자나 가문 문양·벚꽃 등 일러스트 가능.",
-     "한가하면 약 15분이면 완성.",
-     "가부키초 관람 기념에 제격."
-    ]
-   },
-   "address": "東京都中央区銀座5-15-1"
+   "address": "東京都中央区銀座5-15-1",
+   "menu": [
+    {
+     "item": "名前の文字や家紋・桜などのイラスト入れ可。",
+     "kind": "note",
+     "cover": "../images/観光地/ストックプラス.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "空いていれば15分ほどで完成。",
+     "kind": "note",
+     "cover": "../images/観光地/ストックプラス.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "歌舞伎座観劇の記念にぴったり。",
+     "kind": "note",
+     "cover": "../images/観光地/ストックプラス.jpg",
+     "coverRole": "shop"
+    }
+   ],
+   "menu_i18n": [
+    {
+     "ja": "名前の文字や家紋・桜などのイラスト入れ可。",
+     "zh": "可加姓名文字与家纹、樱花等图案。",
+     "en": "Add your name, family crests, cherry blossoms and more.",
+     "ko": "이름 문자나 가문 문양·벚꽃 등 일러스트 가능."
+    },
+    {
+     "ja": "空いていれば15分ほどで完成。",
+     "zh": "人少约15分钟完成。",
+     "en": "Done in ~15 minutes if not busy.",
+     "ko": "한가하면 약 15분이면 완성."
+    },
+    {
+     "ja": "歌舞伎座観劇の記念にぴったり。",
+     "zh": "适合作为歌舞伎座观剧纪念。",
+     "en": "A perfect Kabukiza souvenir.",
+     "ko": "가부키초 관람 기념에 제격."
+    }
+   ]
   },
   {
    "name": "HARIOランプワークファクトリー",
@@ -14374,7 +14674,34 @@
      "en": "Coffee and books away from the bustle.",
      "ko": "도시 소음에서 떨어진 커피 독서."
     }
-   ]
+   ],
+   "tips": [
+    "図書館の本をカフェに持ち込みOK。",
+    "三角の近代建築外観は必見。",
+    "都会の喧騒を離れたコーヒー読書。"
+   ],
+   "tips_i18n": {
+    "ja": [
+     "図書館の本をカフェに持ち込みOK。",
+     "三角の近代建築外観は必見。",
+     "都会の喧騒を離れたコーヒー読書。"
+    ],
+    "zh": [
+     "可将图书馆书籍带入咖啡馆。",
+     "三角现代建筑外观必看。",
+     "远离喧嚣的咖啡阅读。"
+    ],
+    "en": [
+     "Bring library books into the café.",
+     "The triangular modernist facade is a must.",
+     "Coffee and books away from the bustle."
+    ],
+    "ko": [
+     "도서관 책을 카페에 반입 OK.",
+     "삼각형 근대 건축 외관 필견.",
+     "도시 소음에서 떨어진 커피 독서."
+    ]
+   }
   },
   {
    "name": "如水会館 カフェ&パブ マーキュリー",
@@ -16727,11 +17054,6 @@
     "ko": "월~금 13:00~20:00/주말·공휴 13:00~19:00 (화요일 휴무)"
    },
    "fee": "オリジナルノート 1,100円〜",
-   "tips": [
-    "表紙だけで50種類以上。",
-    "製本は約15分、選ぶ時間も楽しい。",
-    "印刷のプロが紙の質感まで選べる。"
-   ],
    "name_i18n": {
     "ja": "HININE NOTE（ハイナインノート）",
     "zh": "HININE NOTE",
@@ -16762,29 +17084,47 @@
     "en": "Daytime to evening",
     "ko": "낮~저녁"
    },
-   "tips_i18n": {
-    "ja": [
-     "表紙だけで50種類以上。",
-     "製本は約15分、選ぶ時間も楽しい。",
-     "印刷のプロが紙の質感まで選べる。"
-    ],
-    "zh": [
-     "仅封面就有50多种。",
-     "制作约15分钟，挑选也享受。",
-     "印刷专家任你挑纸质。"
-    ],
-    "en": [
-     "50+ covers alone.",
-     "Binding ~15 min; choosing is half the fun.",
-     "Print pros let you pick the paper feel."
-    ],
-    "ko": [
-     "표지만 50종류 이상.",
-     "제본 약 15분, 고르는 시간도 즐거움.",
-     "인쇄 전문가가 종이 질감까지 선택 가능."
-    ]
-   },
-   "address": "東京都渋谷区上原1-3-5"
+   "address": "東京都渋谷区上原1-3-5",
+   "menu": [
+    {
+     "item": "表紙だけで50種類以上。",
+     "kind": "note",
+     "cover": "../images/観光地/HININE NOTE（ハイナインノート）.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "製本は約15分、選ぶ時間も楽しい。",
+     "kind": "note",
+     "cover": "../images/観光地/HININE NOTE（ハイナインノート）.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "印刷のプロが紙の質感まで選べる。",
+     "kind": "note",
+     "cover": "../images/観光地/HININE NOTE（ハイナインノート）.jpg",
+     "coverRole": "shop"
+    }
+   ],
+   "menu_i18n": [
+    {
+     "ja": "表紙だけで50種類以上。",
+     "zh": "仅封面就有50多种。",
+     "en": "50+ covers alone.",
+     "ko": "표지만 50종류 이상."
+    },
+    {
+     "ja": "製本は約15分、選ぶ時間も楽しい。",
+     "zh": "制作约15分钟，挑选也享受。",
+     "en": "Binding ~15 min; choosing is half the fun.",
+     "ko": "제본 약 15분, 고르는 시간도 즐거움."
+    },
+    {
+     "ja": "印刷のプロが紙の質感まで選べる。",
+     "zh": "印刷专家任你挑纸质。",
+     "en": "Print pros let you pick the paper feel.",
+     "ko": "인쇄 전문가가 종이 질감까지 선택 가능."
+    }
+   ]
   },
   {
    "name": "Balmy Cafe （バルミーカフェ）",
@@ -18171,7 +18511,34 @@
      "en": "The strawberry cream soda at top-floor Café Kiki.",
      "ko": "최상층 카페 키키의 딸기색 크림소다."
     }
-   ]
+   ],
+   "tips": [
+    "いちご色の「コリコの町」が広がる。",
+    "約16,000冊の児童書が自由に読める。",
+    "最上階カフェ・キキのいちご色クリームソーダ。"
+   ],
+   "tips_i18n": {
+    "ja": [
+     "いちご色の「コリコの町」が広がる。",
+     "約16,000冊の児童書が自由に読める。",
+     "最上階カフェ・キキのいちご色クリームソーダ。"
+    ],
+    "zh": [
+     "草莓色\"科里科小镇\"展开。",
+     "约16000册童书自由阅读。",
+     "顶楼琪琪咖啡馆的草莓色奶油苏打。"
+    ],
+    "en": [
+     "The strawberry-pink \"Koriko Town\" unfolds.",
+     "Read freely among ~16,000 children's books.",
+     "The strawberry cream soda at top-floor Café Kiki."
+    ],
+    "ko": [
+     "딸기색 \"코리코 마을\"이 펼쳐짐.",
+     "약 16,000권 아동서를 자유롭게.",
+     "최상층 카페 키키의 딸기색 크림소다."
+    ]
+   }
   },
   {
    "name": "にっぽんの洋食 赤坂 津つ井",
@@ -19219,7 +19586,34 @@
      "ko": "위조 방지 기술도 학습 가능"
     }
    ],
-   "tourismType": "spot"
+   "tourismType": "spot",
+   "tips": [
+    "事前電話予約と書類提出が必要",
+    "大きな印刷機でお札が刷られる様子は迫力",
+    "偽造防止技術も学べる"
+   ],
+   "tips_i18n": {
+    "ja": [
+     "事前電話予約と書類提出が必要",
+     "大きな印刷機でお札が刷られる様子は迫力",
+     "偽造防止技術も学べる"
+    ],
+    "zh": [
+     "需事前电话预约并提交材料",
+     "大型印刷机印钞场面震撼",
+     "还可了解防伪技术"
+    ],
+    "en": [
+     "Phone booking and paperwork required",
+     "Huge presses printing bills are impressive",
+     "Learn anti-counterfeiting tech too"
+    ],
+    "ko": [
+     "사전 전화 예약·서류 제출 필요",
+     "대형 인쇄기가 지폐 찍는 모습이 장관",
+     "위조 방지 기술도 학습 가능"
+    ]
+   }
   },
   {
    "name": "赤水門の鷹狩り訓練",
@@ -20989,11 +21383,6 @@
    "bestTime": "昼",
    "hours": "平日10:00～18:00、土日祝10:00～19:00／無休",
    "fee": "七味唐辛子 540円〜",
-   "tips": [
-    "創業1625年の七味発祥の店",
-    "大辛・中辛・小辛から選び薬味を増減",
-    "自分好みのオリジナル七味を土産に"
-   ],
    "name_i18n": {
     "ja": "やげん堀 新仲見世本店",
     "zh": "Yagenbori 新仲见世本店",
@@ -21024,29 +21413,47 @@
     "en": "Daytime",
     "ko": "낮"
    },
-   "tips_i18n": {
-    "ja": [
-     "創業1625年の七味発祥の店",
-     "大辛・中辛・小辛から選び薬味を増減",
-     "自分好みのオリジナル七味を土産に"
-    ],
-    "zh": [
-     "创业1625年七味发祥老店",
-     "从大中小辛中选辣度增减配料",
-     "自制专属七味作伴手礼"
-    ],
-    "en": [
-     "Founded 1625, birthplace of shichimi",
-     "Pick heat level and adjust botanicals",
-     "Your own blend makes a great gift"
-    ],
-    "ko": [
-     "창업 1625년 시치미 발상점",
-     "대중소 매운맛 고르고 향료 가감",
-     "나만의 오리지널 시치미를 선물로"
-    ]
-   },
-   "address": "東京都台東区浅草1-28-3"
+   "address": "東京都台東区浅草1-28-3",
+   "menu": [
+    {
+     "item": "創業1625年の七味発祥の店",
+     "kind": "note",
+     "cover": "../images/観光地/やげん堀 新仲見世本店.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "大辛・中辛・小辛から選び薬味を増減",
+     "kind": "note",
+     "cover": "../images/観光地/やげん堀 新仲見世本店.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "自分好みのオリジナル七味を土産に",
+     "kind": "note",
+     "cover": "../images/観光地/やげん堀 新仲見世本店.jpg",
+     "coverRole": "shop"
+    }
+   ],
+   "menu_i18n": [
+    {
+     "ja": "創業1625年の七味発祥の店",
+     "zh": "创业1625年七味发祥老店",
+     "en": "Founded 1625, birthplace of shichimi",
+     "ko": "창업 1625년 시치미 발상점"
+    },
+    {
+     "ja": "大辛・中辛・小辛から選び薬味を増減",
+     "zh": "从大中小辛中选辣度增减配料",
+     "en": "Pick heat level and adjust botanicals",
+     "ko": "대중소 매운맛 고르고 향료 가감"
+    },
+    {
+     "ja": "自分好みのオリジナル七味を土産に",
+     "zh": "自制专属七味作伴手礼",
+     "en": "Your own blend makes a great gift",
+     "ko": "나만의 오리지널 시치미를 선물로"
+    }
+   ]
   },
   {
    "name": "山本そろばん店",
@@ -24826,11 +25233,6 @@
    "bestTime": "昼",
    "hours": "11:00～20:00／木曜定休",
    "fee": "花束・ギフト 2,000円〜",
-   "tips": [
-    "大輪バラは通常の1.5〜2倍のボリューム",
-    "花もちは1〜2週間と長い",
-    "自宅用にも贈り物にも"
-   ],
    "name_i18n": {
     "ja": "AFRIKA ROSE/アフリカの花屋",
     "zh": "AFRIKA ROSE 非洲花店",
@@ -24861,29 +25263,47 @@
     "en": "Daytime",
     "ko": "낮"
    },
-   "tips_i18n": {
-    "ja": [
-     "大輪バラは通常の1.5〜2倍のボリューム",
-     "花もちは1〜2週間と長い",
-     "自宅用にも贈り物にも"
-    ],
-    "zh": [
-     "大轮玫瑰有普通1.5~2倍的量感",
-     "花可保1~2周耐久",
-     "自用或送礼皆宜"
-    ],
-    "en": [
-     "The oversized roses are 1.5-2x the volume",
-     "They last 1-2 weeks",
-     "Great for home or gifting"
-    ],
-    "ko": [
-     "대형 장미는 보통의 1.5~2배 볼륨",
-     "꽃은 1~2주간 오래 감",
-     "자택용·선물용 모두"
-    ]
-   },
-   "address": "東京都渋谷区広尾5-18-8"
+   "address": "東京都渋谷区広尾5-18-8",
+   "menu": [
+    {
+     "item": "大輪バラは通常の1.5〜2倍のボリューム",
+     "kind": "note",
+     "cover": "../images/観光地/AFRIKA ROSEアフリカの花屋.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "花もちは1〜2週間と長い",
+     "kind": "note",
+     "cover": "../images/観光地/AFRIKA ROSEアフリカの花屋.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "自宅用にも贈り物にも",
+     "kind": "note",
+     "cover": "../images/観光地/AFRIKA ROSEアフリカの花屋.jpg",
+     "coverRole": "shop"
+    }
+   ],
+   "menu_i18n": [
+    {
+     "ja": "大輪バラは通常の1.5〜2倍のボリューム",
+     "zh": "大轮玫瑰有普通1.5~2倍的量感",
+     "en": "The oversized roses are 1.5-2x the volume",
+     "ko": "대형 장미는 보통의 1.5~2배 볼륨"
+    },
+    {
+     "ja": "花もちは1〜2週間と長い",
+     "zh": "花可保1~2周耐久",
+     "en": "They last 1-2 weeks",
+     "ko": "꽃은 1~2주간 오래 감"
+    },
+    {
+     "ja": "自宅用にも贈り物にも",
+     "zh": "自用或送礼皆宜",
+     "en": "Great for home or gifting",
+     "ko": "자택용·선물용 모두"
+    }
+   ]
   },
   {
    "name": "国立新美術館",
@@ -26257,11 +26677,6 @@
    "bestTime": "昼",
    "hours": "9:00〜17:30／土日祝休み",
    "fee": "商品 1,000円〜",
-   "tips": [
-    "カラフルな国旗が店先にずらり",
-    "オーダーフラッグは記念や贈り物に",
-    "職人の手仕事の1枚"
-   ],
    "name_i18n": {
     "ja": "TOSPA（トスパ）",
     "zh": "TOSPA",
@@ -26292,29 +26707,47 @@
     "en": "Daytime",
     "ko": "낮"
    },
-   "tips_i18n": {
-    "ja": [
-     "カラフルな国旗が店先にずらり",
-     "オーダーフラッグは記念や贈り物に",
-     "職人の手仕事の1枚"
-    ],
-    "zh": [
-     "店头彩色国旗排开",
-     "定制旗适合纪念或送礼",
-     "匠人手工制旗"
-    ],
-    "en": [
-     "Colorful flags line the storefront",
-     "Order a flag for keepsakes or gifts",
-     "A handcrafted piece by artisans"
-    ],
-    "ko": [
-     "화려한 국기가 점포 앞에 즐비",
-     "오더 플래그는 기념·선물에",
-     "장인 수작업 한 장"
-    ]
-   },
-   "address": "東京都墨田区業平1-7-18"
+   "address": "東京都墨田区業平1-7-18",
+   "menu": [
+    {
+     "item": "カラフルな国旗が店先にずらり",
+     "kind": "note",
+     "cover": "../images/観光地/TOSPA（トスパ）.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "オーダーフラッグは記念や贈り物に",
+     "kind": "note",
+     "cover": "../images/観光地/TOSPA（トスパ）.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "職人の手仕事の1枚",
+     "kind": "note",
+     "cover": "../images/観光地/TOSPA（トスパ）.jpg",
+     "coverRole": "shop"
+    }
+   ],
+   "menu_i18n": [
+    {
+     "ja": "カラフルな国旗が店先にずらり",
+     "zh": "店头彩色国旗排开",
+     "en": "Colorful flags line the storefront",
+     "ko": "화려한 국기가 점포 앞에 즐비"
+    },
+    {
+     "ja": "オーダーフラッグは記念や贈り物に",
+     "zh": "定制旗适合纪念或送礼",
+     "en": "Order a flag for keepsakes or gifts",
+     "ko": "오더 플래그는 기념·선물에"
+    },
+    {
+     "ja": "職人の手仕事の1枚",
+     "zh": "匠人手工制旗",
+     "en": "A handcrafted piece by artisans",
+     "ko": "장인 수작업 한 장"
+    }
+   ]
   },
   {
    "name": "パレスサイクリング",
@@ -26403,7 +26836,34 @@
      "en": "Views of the Palace and Marunouchi towers",
      "ko": "황거와 마루노우니 빌 거리 조망"
     }
-   ]
+   ],
+   "tips": [
+    "自転車持参で解放区間を走る",
+    "日曜午前がねらい目",
+    "皇居と丸の内ビル街を一望"
+   ],
+   "tips_i18n": {
+    "ja": [
+     "自転車持参で解放区間を走る",
+     "日曜午前がねらい目",
+     "皇居と丸の内ビル街を一望"
+    ],
+    "zh": [
+     "自带自行车骑开放路段",
+     "周日上午最佳",
+     "一览皇居与丸之内楼群"
+    ],
+    "en": [
+     "Bring your own bike to ride the closed course",
+     "Sunday morning is ideal",
+     "Views of the Palace and Marunouchi towers"
+    ],
+    "ko": [
+     "자전거 지참 후 개방 구간 주행",
+     "일요일 오전이 노림",
+     "황거와 마루노우니 빌 거리 조망"
+    ]
+   }
   },
   {
    "name": "東京国立近代美術館工芸館",
@@ -28629,11 +29089,6 @@
    "bestTime": "昼",
    "hours": "11:00〜21:00／無休（正月除く）",
    "fee": "飲食は実費",
-   "tips": [
-    "猫耳カップで写真映え",
-    "甘さや氷の量を調節可",
-    "大粒・小粒タピオカを選ぶ"
-   ],
    "name_i18n": {
     "ja": "不二茶",
     "zh": "不二茶",
@@ -28664,29 +29119,47 @@
     "en": "Daytime",
     "ko": "낮"
    },
-   "tips_i18n": {
-    "ja": [
-     "猫耳カップで写真映え",
-     "甘さや氷の量を調節可",
-     "大粒・小粒タピオカを選ぶ"
-    ],
-    "zh": [
-     "猫耳杯很上镜",
-     "甜度、冰量可调",
-     "选大粒/小粒珍珠"
-    ],
-    "en": [
-     "The cat-ear cup is photogenic",
-     "Adjust sweetness and ice level",
-     "Choose large or small boba"
-    ],
-    "ko": [
-     "고양이 귀 컵으로 사진빨",
-     "당도·얼음량 조절",
-     "대·소 타피오카 선택"
-    ]
-   },
-   "address": "東京都杉並区高円寺南一丁目"
+   "address": "東京都杉並区高円寺南一丁目",
+   "menu": [
+    {
+     "item": "猫耳カップで写真映え",
+     "kind": "note",
+     "cover": "../images/観光地/不二茶.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "甘さや氷の量を調節可",
+     "kind": "note",
+     "cover": "../images/観光地/不二茶.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "大粒・小粒タピオカを選ぶ",
+     "kind": "note",
+     "cover": "../images/観光地/不二茶.jpg",
+     "coverRole": "shop"
+    }
+   ],
+   "menu_i18n": [
+    {
+     "ja": "猫耳カップで写真映え",
+     "zh": "猫耳杯很上镜",
+     "en": "The cat-ear cup is photogenic",
+     "ko": "고양이 귀 컵으로 사진빨"
+    },
+    {
+     "ja": "甘さや氷の量を調節可",
+     "zh": "甜度、冰量可调",
+     "en": "Adjust sweetness and ice level",
+     "ko": "당도·얼음량 조절"
+    },
+    {
+     "ja": "大粒・小粒タピオカを選ぶ",
+     "zh": "选大粒/小粒珍珠",
+     "en": "Choose large or small boba",
+     "ko": "대·소 타피오카 선택"
+    }
+   ]
   },
   {
    "name": "chura＊chura",
@@ -30430,11 +30903,6 @@
    "bestTime": "昼",
    "hours": "10:30～19:00(金土は20:00まで)／年中無休",
    "fee": "見学無料／手ぬぐい 935円〜",
-   "tips": [
-    "歌舞伎柄や四季の柄が人気。",
-    "絵画のように飾れる手拭い。",
-    "注染の職人技を間近に。"
-   ],
    "name_i18n": {
     "ja": "麻布十番 麻の葉",
     "zh": "麻布十番 麻之叶",
@@ -30465,29 +30933,47 @@
     "en": "Daytime",
     "ko": "낮"
    },
-   "tips_i18n": {
-    "ja": [
-     "歌舞伎柄が人気。",
-     "絵のように飾れる。",
-     "職人技を見学。"
-    ],
-    "zh": [
-     "歌舞伎纹样最受欢迎。",
-     "可如画作般装饰。",
-     "近观匠人技艺。"
-    ],
-    "en": [
-     "Kabuki patterns are popular.",
-     "Hang it like art.",
-     "Watch the craftsmen."
-    ],
-    "ko": [
-     "가부키 무늬가 인기.",
-     "그림처럼 장식 가능.",
-     "장인 기술을 가까이."
-    ]
-   },
-   "address": "東京都港区麻布十番1-5-24"
+   "address": "東京都港区麻布十番1-5-24",
+   "menu": [
+    {
+     "item": "歌舞伎柄や四季の柄が人気。",
+     "kind": "note",
+     "cover": "../images/観光地/麻布十番 麻の葉.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "絵画のように飾れる手拭い。",
+     "kind": "note",
+     "cover": "../images/観光地/麻布十番 麻の葉.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "注染の職人技を間近に。",
+     "kind": "note",
+     "cover": "../images/観光地/麻布十番 麻の葉.jpg",
+     "coverRole": "shop"
+    }
+   ],
+   "menu_i18n": [
+    {
+     "ja": "歌舞伎柄が人気。",
+     "zh": "歌舞伎纹样最受欢迎。",
+     "en": "Kabuki patterns are popular.",
+     "ko": "가부키 무늬가 인기."
+    },
+    {
+     "ja": "絵のように飾れる。",
+     "zh": "可如画作般装饰。",
+     "en": "Hang it like art.",
+     "ko": "그림처럼 장식 가능."
+    },
+    {
+     "ja": "職人技を見学。",
+     "zh": "近观匠人技艺。",
+     "en": "Watch the craftsmen.",
+     "ko": "장인 기술을 가까이."
+    }
+   ]
   },
   {
    "name": "東京都立中央図書館",
@@ -32535,11 +33021,6 @@
    "bestTime": "昼",
    "hours": "8:30～11:00、12:00～15:00／土日祝休",
    "fee": "入場・体験は実費",
-   "tips": [
-    "4色の顔料だけで表現。",
-    "指定無形文化財保持者の技。",
-    "絵師・彫師・摺師の三位一体。"
-   ],
    "name_i18n": {
     "ja": "松崎大包堂",
     "zh": "松崎大包堂",
@@ -32570,29 +33051,47 @@
     "en": "Daytime",
     "ko": "낮"
    },
-   "tips_i18n": {
-    "ja": [
-     "4色の奥深さ。",
-     "無形文化財の技。",
-     "三位一体の絵。"
-    ],
-    "zh": [
-     "四色之深奥。",
-     "无形文化财技艺。",
-     "绘师雕师摺师合作。"
-    ],
-    "en": [
-     "The depth of 4 colors.",
-     "An intangible folk-craft skill.",
-     "Three craftsmen, one print."
-    ],
-    "ko": [
-     "4가지 물감의 깊이.",
-     "무형문화재의 기술.",
-     "세 장인의 협업."
-    ]
-   },
-   "address": "東京都荒川区町屋3-31-16"
+   "address": "東京都荒川区町屋3-31-16",
+   "menu": [
+    {
+     "item": "4色の顔料だけで表現。",
+     "kind": "note",
+     "cover": "../images/観光地/松崎大包堂.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "指定無形文化財保持者の技。",
+     "kind": "note",
+     "cover": "../images/観光地/松崎大包堂.jpg",
+     "coverRole": "shop"
+    },
+    {
+     "item": "絵師・彫師・摺師の三位一体。",
+     "kind": "note",
+     "cover": "../images/観光地/松崎大包堂.jpg",
+     "coverRole": "shop"
+    }
+   ],
+   "menu_i18n": [
+    {
+     "ja": "4色の奥深さ。",
+     "zh": "四色之深奥。",
+     "en": "The depth of 4 colors.",
+     "ko": "4가지 물감의 깊이."
+    },
+    {
+     "ja": "無形文化財の技。",
+     "zh": "无形文化财技艺。",
+     "en": "An intangible folk-craft skill.",
+     "ko": "무형문화재의 기술."
+    },
+    {
+     "ja": "三位一体の絵。",
+     "zh": "绘师雕师摺师合作。",
+     "en": "Three craftsmen, one print.",
+     "ko": "세 장인의 협업."
+    }
+   ]
   },
   {
    "name": "アミューズ カフェシアター",
@@ -46884,72 +47383,528 @@
  ],
  "station_exits": {
   "Kita-Senju": [
-   {"stationId":"Kita-Senju","name":"東京メトロ 1番出口","lat":35.747593,"lng":139.803794,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/kita-senju/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Kita-Senju","name":"東京メトロ 2番出口","lat":35.749418,"lng":139.804344,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/kita-senju/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Kita-Senju","name":"東京メトロ 3番出口","lat":35.750794,"lng":139.805125,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/kita-senju/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Kita-Senju","name":"東京メトロ 4番出口","lat":35.750701,"lng":139.804696,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/kita-senju/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Kita-Senju","name":"仲町出口","lat":35.749009,"lng":139.804495,"operator":"首都圏新都市鉄道","source":"official_station_page","officialSource":"https://www.mir.co.jp/route_map/kita-senju/","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Kita-Senju","name":"西口","lat":35.74971,"lng":139.80465,"operator":"駅共同","source":"official_station_page","officialSource":"https://www.mir.co.jp/route_map/kita-senju/","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Kita-Senju","name":"東口（電大口）","lat":35.749913,"lng":139.805748,"operator":"駅共同","source":"official_station_page","officialSource":"https://www.mir.co.jp/route_map/kita-senju/","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"}
+   {
+    "stationId": "Kita-Senju",
+    "name": "東京メトロ 1番出口",
+    "lat": 35.747593,
+    "lng": 139.803794,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/kita-senju/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Kita-Senju",
+    "name": "東京メトロ 2番出口",
+    "lat": 35.749418,
+    "lng": 139.804344,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/kita-senju/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Kita-Senju",
+    "name": "東京メトロ 3番出口",
+    "lat": 35.750794,
+    "lng": 139.805125,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/kita-senju/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Kita-Senju",
+    "name": "東京メトロ 4番出口",
+    "lat": 35.750701,
+    "lng": 139.804696,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/kita-senju/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Kita-Senju",
+    "name": "仲町出口",
+    "lat": 35.749009,
+    "lng": 139.804495,
+    "operator": "首都圏新都市鉄道",
+    "source": "official_station_page",
+    "officialSource": "https://www.mir.co.jp/route_map/kita-senju/",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Kita-Senju",
+    "name": "西口",
+    "lat": 35.74971,
+    "lng": 139.80465,
+    "operator": "駅共同",
+    "source": "official_station_page",
+    "officialSource": "https://www.mir.co.jp/route_map/kita-senju/",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Kita-Senju",
+    "name": "東口（電大口）",
+    "lat": 35.749913,
+    "lng": 139.805748,
+    "operator": "駅共同",
+    "source": "official_station_page",
+    "officialSource": "https://www.mir.co.jp/route_map/kita-senju/",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   }
   ],
   "Minami-Senju": [
-   {"stationId":"Minami-Senju","name":"東京メトロ 南口","lat":35.731861,"lng":139.798402,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/minami-senju/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Minami-Senju","name":"東京メトロ 北口","lat":35.732939,"lng":139.799168,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/minami-senju/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Minami-Senju","name":"TX 西出口","lat":35.732981,"lng":139.798835,"operator":"首都圏新都市鉄道","source":"official_station_page","officialSource":"https://www.mir.co.jp/route_map/minami-senju/","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Minami-Senju","name":"TX 東出口","lat":35.733098,"lng":139.799086,"operator":"首都圏新都市鉄道","source":"official_station_page","officialSource":"https://www.mir.co.jp/route_map/minami-senju/","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"}
+   {
+    "stationId": "Minami-Senju",
+    "name": "東京メトロ 南口",
+    "lat": 35.731861,
+    "lng": 139.798402,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/minami-senju/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Minami-Senju",
+    "name": "東京メトロ 北口",
+    "lat": 35.732939,
+    "lng": 139.799168,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/minami-senju/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Minami-Senju",
+    "name": "TX 西出口",
+    "lat": 35.732981,
+    "lng": 139.798835,
+    "operator": "首都圏新都市鉄道",
+    "source": "official_station_page",
+    "officialSource": "https://www.mir.co.jp/route_map/minami-senju/",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Minami-Senju",
+    "name": "TX 東出口",
+    "lat": 35.733098,
+    "lng": 139.799086,
+    "operator": "首都圏新都市鉄道",
+    "source": "official_station_page",
+    "officialSource": "https://www.mir.co.jp/route_map/minami-senju/",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   }
   ],
   "Machiya": [
-   {"stationId":"Machiya","name":"東京メトロ 0番出口","lat":35.742693,"lng":139.780704,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/machiya/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Machiya","name":"東京メトロ 1番出口","lat":35.742936,"lng":139.780829,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/machiya/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Machiya","name":"東京メトロ 2番出口","lat":35.742521,"lng":139.781547,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/machiya/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Machiya","name":"東京メトロ 3番出口","lat":35.741069,"lng":139.779534,"operator":"東京メトロ","source":"official_station_map","officialSource":"https://www.tokyometro.jp/station/machiya/yardmap/index_print.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"}
+   {
+    "stationId": "Machiya",
+    "name": "東京メトロ 0番出口",
+    "lat": 35.742693,
+    "lng": 139.780704,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/machiya/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Machiya",
+    "name": "東京メトロ 1番出口",
+    "lat": 35.742936,
+    "lng": 139.780829,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/machiya/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Machiya",
+    "name": "東京メトロ 2番出口",
+    "lat": 35.742521,
+    "lng": 139.781547,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/machiya/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Machiya",
+    "name": "東京メトロ 3番出口",
+    "lat": 35.741069,
+    "lng": 139.779534,
+    "operator": "東京メトロ",
+    "source": "official_station_map",
+    "officialSource": "https://www.tokyometro.jp/station/machiya/yardmap/index_print.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   }
   ],
   "Ayase": [
-   {"stationId":"Ayase","name":"西口","lat":35.762098,"lng":139.823394,"operator":"JR東日本・東京メトロ","source":"official_station_page","officialSource":"https://www.jreast.co.jp/estation/station/info.aspx?StationCd=78","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Ayase","name":"東口","lat":35.762372,"lng":139.826235,"operator":"JR東日本・東京メトロ","source":"official_station_page","officialSource":"https://www.jreast.co.jp/estation/station/info.aspx?StationCd=78","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"}
+   {
+    "stationId": "Ayase",
+    "name": "西口",
+    "lat": 35.762098,
+    "lng": 139.823394,
+    "operator": "JR東日本・東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=78",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Ayase",
+    "name": "東口",
+    "lat": 35.762372,
+    "lng": 139.826235,
+    "operator": "JR東日本・東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=78",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   }
   ],
   "Tokyo-Skytree": [
-   {"stationId":"Tokyo-Skytree","name":"西口","lat":35.710267,"lng":139.808636,"operator":"東武鉄道","source":"official_station_map","officialSource":"https://www.tobu.co.jp/railway/guide/station/info/1103.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Tokyo-Skytree","name":"東口","lat":35.710449,"lng":139.809625,"operator":"東武鉄道","source":"official_station_map","officialSource":"https://www.tobu.co.jp/railway/guide/station/info/1103.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"}
+   {
+    "stationId": "Tokyo-Skytree",
+    "name": "西口",
+    "lat": 35.710267,
+    "lng": 139.808636,
+    "operator": "東武鉄道",
+    "source": "official_station_map",
+    "officialSource": "https://www.tobu.co.jp/railway/guide/station/info/1103.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Tokyo-Skytree",
+    "name": "東口",
+    "lat": 35.710449,
+    "lng": 139.809625,
+    "operator": "東武鉄道",
+    "source": "official_station_map",
+    "officialSource": "https://www.tobu.co.jp/railway/guide/station/info/1103.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   }
   ],
   "Ueno": [
-   {"stationId":"Ueno","name":"東京メトロ 1番出口","lat":35.711313,"lng":139.777223,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/ueno/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Ueno","name":"東京メトロ 2番出口","lat":35.711622,"lng":139.777702,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/ueno/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Ueno","name":"東京メトロ 3番出口","lat":35.710755,"lng":139.776815,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/ueno/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Ueno","name":"東京メトロ 6番出口","lat":35.712076,"lng":139.775998,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/ueno/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Ueno","name":"東京メトロ 7番出口","lat":35.711956,"lng":139.775702,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/ueno/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Ueno","name":"東京メトロ 8番出口","lat":35.711923,"lng":139.776096,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/ueno/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Ueno","name":"JR 不忍口","lat":35.711829,"lng":139.775034,"operator":"JR東日本","source":"official_station_page","officialSource":"https://www.jreast.co.jp/estation/station/info.aspx?StationCd=204","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"}
+   {
+    "stationId": "Ueno",
+    "name": "東京メトロ 1番出口",
+    "lat": 35.711313,
+    "lng": 139.777223,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/ueno/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Ueno",
+    "name": "東京メトロ 2番出口",
+    "lat": 35.711622,
+    "lng": 139.777702,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/ueno/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Ueno",
+    "name": "東京メトロ 3番出口",
+    "lat": 35.710755,
+    "lng": 139.776815,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/ueno/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Ueno",
+    "name": "東京メトロ 6番出口",
+    "lat": 35.712076,
+    "lng": 139.775998,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/ueno/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Ueno",
+    "name": "東京メトロ 7番出口",
+    "lat": 35.711956,
+    "lng": 139.775702,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/ueno/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Ueno",
+    "name": "東京メトロ 8番出口",
+    "lat": 35.711923,
+    "lng": 139.776096,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/ueno/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Ueno",
+    "name": "JR 不忍口",
+    "lat": 35.711829,
+    "lng": 139.775034,
+    "operator": "JR東日本",
+    "source": "official_station_page",
+    "officialSource": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=204",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   }
   ],
   "Akihabara": [
-   {"stationId":"Akihabara","name":"東京メトロ 1番出口","lat":35.698333,"lng":139.775712,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/akihabara/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Akihabara","name":"東京メトロ 2番出口","lat":35.698457,"lng":139.775322,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/akihabara/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Akihabara","name":"東京メトロ 3番出口","lat":35.698173,"lng":139.774909,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/akihabara/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Akihabara","name":"東京メトロ 4番出口","lat":35.697215,"lng":139.775753,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/akihabara/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Akihabara","name":"東京メトロ 5番出口","lat":35.69716,"lng":139.775159,"operator":"東京メトロ","source":"official_station_page","officialSource":"https://www.tokyometro.jp/station/akihabara/index.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Akihabara","name":"TX A1出口","lat":35.697917,"lng":139.773857,"operator":"首都圏新都市鉄道","source":"official_station_page","officialSource":"https://www.mir.co.jp/route_map/akihabara/","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Akihabara","name":"TX A2出口","lat":35.698496,"lng":139.773882,"operator":"首都圏新都市鉄道","source":"official_station_page","officialSource":"https://www.mir.co.jp/route_map/akihabara/","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Akihabara","name":"JR 電気街南口","lat":35.698264,"lng":139.772506,"operator":"JR東日本","source":"official_station_map","officialSource":"https://www.jreast.co.jp/estation/stations/41.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Akihabara","name":"JR 電気街北口","lat":35.698577,"lng":139.772525,"operator":"JR東日本","source":"official_station_map","officialSource":"https://www.jreast.co.jp/estation/stations/41.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"}
+   {
+    "stationId": "Akihabara",
+    "name": "東京メトロ 1番出口",
+    "lat": 35.698333,
+    "lng": 139.775712,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/akihabara/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Akihabara",
+    "name": "東京メトロ 2番出口",
+    "lat": 35.698457,
+    "lng": 139.775322,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/akihabara/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Akihabara",
+    "name": "東京メトロ 3番出口",
+    "lat": 35.698173,
+    "lng": 139.774909,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/akihabara/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Akihabara",
+    "name": "東京メトロ 4番出口",
+    "lat": 35.697215,
+    "lng": 139.775753,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/akihabara/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Akihabara",
+    "name": "東京メトロ 5番出口",
+    "lat": 35.69716,
+    "lng": 139.775159,
+    "operator": "東京メトロ",
+    "source": "official_station_page",
+    "officialSource": "https://www.tokyometro.jp/station/akihabara/index.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Akihabara",
+    "name": "TX A1出口",
+    "lat": 35.697917,
+    "lng": 139.773857,
+    "operator": "首都圏新都市鉄道",
+    "source": "official_station_page",
+    "officialSource": "https://www.mir.co.jp/route_map/akihabara/",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Akihabara",
+    "name": "TX A2出口",
+    "lat": 35.698496,
+    "lng": 139.773882,
+    "operator": "首都圏新都市鉄道",
+    "source": "official_station_page",
+    "officialSource": "https://www.mir.co.jp/route_map/akihabara/",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Akihabara",
+    "name": "JR 電気街南口",
+    "lat": 35.698264,
+    "lng": 139.772506,
+    "operator": "JR東日本",
+    "source": "official_station_map",
+    "officialSource": "https://www.jreast.co.jp/estation/stations/41.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Akihabara",
+    "name": "JR 電気街北口",
+    "lat": 35.698577,
+    "lng": 139.772525,
+    "operator": "JR東日本",
+    "source": "official_station_map",
+    "officialSource": "https://www.jreast.co.jp/estation/stations/41.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   }
   ],
   "Nippori": [
-   {"stationId":"Nippori","name":"東口","lat":35.728777,"lng":139.771034,"operator":"JR東日本・京成電鉄","source":"official_station_map","officialSource":"https://www.jreast.co.jp/estation/stations/1184.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Nippori","name":"西口","lat":35.728082,"lng":139.77002,"operator":"JR東日本・京成電鉄","source":"official_station_map","officialSource":"https://www.jreast.co.jp/estation/stations/1184.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"}
+   {
+    "stationId": "Nippori",
+    "name": "東口",
+    "lat": 35.728777,
+    "lng": 139.771034,
+    "operator": "JR東日本・京成電鉄",
+    "source": "official_station_map",
+    "officialSource": "https://www.jreast.co.jp/estation/stations/1184.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Nippori",
+    "name": "西口",
+    "lat": 35.728082,
+    "lng": 139.77002,
+    "operator": "JR東日本・京成電鉄",
+    "source": "official_station_map",
+    "officialSource": "https://www.jreast.co.jp/estation/stations/1184.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   }
   ],
   "Kanegafuchi": [
-   {"stationId":"Kanegafuchi","name":"西口","lat":35.733378,"lng":139.819924,"operator":"東武鉄道","source":"official_station_map","officialSource":"https://www.tobu.co.jp/railway/guide/station/info/1107.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Kanegafuchi","name":"東口","lat":35.733309,"lng":139.820017,"operator":"東武鉄道","source":"official_station_map","officialSource":"https://www.tobu.co.jp/railway/guide/station/info/1107.html","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"}
+   {
+    "stationId": "Kanegafuchi",
+    "name": "西口",
+    "lat": 35.733378,
+    "lng": 139.819924,
+    "operator": "東武鉄道",
+    "source": "official_station_map",
+    "officialSource": "https://www.tobu.co.jp/railway/guide/station/info/1107.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Kanegafuchi",
+    "name": "東口",
+    "lat": 35.733309,
+    "lng": 139.820017,
+    "operator": "東武鉄道",
+    "source": "official_station_map",
+    "officialSource": "https://www.tobu.co.jp/railway/guide/station/info/1107.html",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   }
   ],
   "Keisei-Ueno": [
-   {"stationId":"Keisei-Ueno","name":"正面口","lat":35.711768,"lng":139.775179,"operator":"京成電鉄","source":"official_station_map","officialSource":"https://www.keisei.co.jp/keisei/tetudou/stationmap/pdf/jp/101.pdf","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"},
-   {"stationId":"Keisei-Ueno","name":"池の端口","lat":35.711136,"lng":139.773914,"operator":"京成電鉄","source":"official_station_map","officialSource":"https://www.keisei.co.jp/keisei/tetudou/stationmap/pdf/jp/101.pdf","coordinateSource":"openstreetmap","reviewStatus":"verified","kind":"station_exit"}
+   {
+    "stationId": "Keisei-Ueno",
+    "name": "正面口",
+    "lat": 35.711768,
+    "lng": 139.775179,
+    "operator": "京成電鉄",
+    "source": "official_station_map",
+    "officialSource": "https://www.keisei.co.jp/keisei/tetudou/stationmap/pdf/jp/101.pdf",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   },
+   {
+    "stationId": "Keisei-Ueno",
+    "name": "池の端口",
+    "lat": 35.711136,
+    "lng": 139.773914,
+    "operator": "京成電鉄",
+    "source": "official_station_map",
+    "officialSource": "https://www.keisei.co.jp/keisei/tetudou/stationmap/pdf/jp/101.pdf",
+    "coordinateSource": "openstreetmap",
+    "reviewStatus": "verified",
+    "kind": "station_exit"
+   }
   ]
  },
  "station_exits_meta": {
   "schemaVersion": 2,
   "policy": "official-name-and-station-ownership",
-  "sources": ["official_station_page", "official_station_map"],
-  "coordinateSources": ["openstreetmap"],
+  "sources": [
+   "official_station_page",
+   "official_station_map"
+  ],
+  "coordinateSources": [
+   "openstreetmap"
+  ],
   "reviewedAt": "2026-10-30",
   "note": "A displayed exit must have an operator-confirmed name and station ownership, an independently mapped coordinate, and reviewStatus=verified. OSM labels alone, gates, estimates, station-centre fallbacks and cross-station aliases are rejected."
  }

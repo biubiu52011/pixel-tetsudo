@@ -43,3 +43,50 @@ test('神社寺院四语共用现有标签键，数据包同步', () => {
   vm.runInNewContext(read('data/core/tourism-data.file.js'),w);
   assert.equal(JSON.stringify(w.window.RAILWAY_TOURISM),JSON.stringify(data));
 });
+
+test('reclassified legacy detail URLs redirect once by unique name or ID', () => {
+  function boot(page, query, records, nearby) {
+    const redirects = [], renders = [], events = {};
+    const article = {innerHTML:''};
+    const document = {querySelector:()=>null, getElementById:id=>id==='articleContainer'?article:null, addEventListener(){}};
+    const window = {currentLang:'ja', TOURISM_SPOTS:records, STATION_COORDS:{Test:[35,139]},
+      TourismProximity:{getNearbySpotsByStation:()=> (nearby || records).map(spot=>({spot}))},
+      location:{pathname:'/pixel-tetsudo/pages/tourism-'+page+'.html',search:query,hash:'#details',replace:url=>redirects.push(url)},
+      DataLoader:{getTourismStatus:()=> 'ready',isLoaded:()=>true,load:()=>new Promise(()=>{})},
+      addEventListener:(name, fn)=>{events[name]=fn;}};
+    const ctx = {window,document,URLSearchParams,TourismProximity:window.TourismProximity};
+    vm.runInNewContext(read('js/tourism-type.js'),ctx);
+    vm.runInNewContext(read('js/tourism-core.js'),ctx);
+    window.TourismDetailCore.start(spot=>renders.push(spot.name));
+    if (redirects.length) events['pt:railway-ready']();
+    return {redirects,renders,html:article.innerHTML};
+  }
+  const records = [{name:'Place',id:'p',tourismType:'spot',aliases:['Old place']},{name:'Shop',id:'s',tourismType:'shop'},{name:'Event',id:'e',tourismType:'event'}];
+  for (const [page, name, type] of [['shop','Place','spot'],['spot','Shop','shop'],['shop','Event','event'],['event','Old place','spot']]) {
+    const query='?station=Test&index=9&name='+encodeURIComponent(name);
+    const result=boot(page,query,records);
+    assert.deepEqual(result.redirects,['tourism-'+type+'.html'+query+'#details']);
+    assert.deepEqual(result.renders,[]);
+  }
+  assert.deepEqual(boot('spot','?id=s&name=Place',records).redirects,['tourism-shop.html?id=s&name=Place#details']);
+  assert.deepEqual(boot('spot','?name=Place',records).renders,['Place']);
+  for (const result of [boot('spot','?name=Missing&index=0',records),boot('spot','?id=missing&name=Shop',records),
+    boot('spot','?station=Test&index=1',records),boot('spot','?name=Shop',[...records,{name:'Shop',tourismType:'event'}])]) {
+    assert.deepEqual(result.redirects,[]);
+    assert.deepEqual(result.renders,[]);
+    assert.match(result.html,/td-error-msg/);
+  }
+});
+test('classification migration preserves visits and official items', () => {
+  const shops=data.spots.filter(s=>getType(s)==='shop');
+  assert.equal(shops.length,285);
+  for (const s of shops) assert.ok(s.menu?.length,s.name);
+  const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
+  assert.equal(audit.reclassified.length,13);
+  for (const entry of audit.reclassified) {
+    const s=find(entry.name);
+    assert.equal(getType(s),entry.currentType);
+    assert.equal(s.tips.length,s.menu.filter(m=>m.kind==='note').length);
+    for (const lang of ['ja','zh','en','ko']) assert.equal(s.tips_i18n[lang].length,s.tips.length);
+  }
+});

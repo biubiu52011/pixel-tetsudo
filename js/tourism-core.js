@@ -124,22 +124,26 @@
   // 稳定 ID 优先。旧旅游数据尚无 ID 的条目仍兼容 name/index 链接。
   function findSpotById(id) {
     if (!id || !state.allSpots.length) return null;
-    return state.allSpots.find(function(s) {
+    var matches = state.allSpots.filter(function(s) {
       var key = s && (s.id || s.tourismId);
       return key != null && String(key) === String(id);
-    }) || null;
+    });
+    return matches.length === 1 ? matches[0] : null;
   }
 
   // 按名称或索引查找景点。
   function findSpotByName(name) {
     if (!name || state.allSpots.length === 0) return null;
-    return state.allSpots.find(function(s) {
+    var matches = state.allSpots.filter(function(s) {
       return s.name === name
         || (s.name_i18n && Object.keys(s.name_i18n).some(function(lang) { return s.name_i18n[lang] === name; }))
         || ['ja', 'zh', 'en', 'ko'].some(function(lang) { return s['name_' + lang] === name; });
-    }) || state.allSpots.find(function(s) {
+    });
+    if (matches.length) return matches.length === 1 ? matches[0] : null;
+    matches = state.allSpots.filter(function(s) {
       return Array.isArray(s.aliases) && s.aliases.indexOf(name) !== -1;
-    }) || null;
+    });
+    return matches.length === 1 ? matches[0] : null;
   }
 
   // 旅游详情不应把缺失坐标默认为东京市区中的固定位置。
@@ -461,6 +465,7 @@
 
     var renderedIdentity = null;
     var resolvedIndexRequest = null;
+    var redirecting = false;
     function unavailable() {
       disposeMap();
       renderedIdentity = null;
@@ -468,6 +473,7 @@
       if (ct) ct.innerHTML = '<p class="td-error-msg">' + escapeHtml(t('detail.unavailable')) + '</p>';
     }
     function boot() {
+      if (redirecting) return;
       var params = new URLSearchParams(window.location.search);
       var spotName = params.get('name');
       var spotId = params.get('id');
@@ -498,7 +504,18 @@
         : sameIndexRequest ? findSpotByName(state.currentSpot.name) : state.scopedSpots[spotIndex];
       if (!target) { unavailable(); return; }
       var pageType = ((window.location && window.location.pathname) || '').match(/\/tourism-(shop|spot|event)\.html$/i);
-      if (pageType && getSpotType(target) !== pageType[1].toLowerCase()) { unavailable(); return; }
+      var canonicalType = getSpotType(target);
+      if (pageType && canonicalType !== pageType[1].toLowerCase()) {
+        // Only an unambiguous named or ID link may cross a type boundary.
+        // A bare legacy index can point to a different place after list changes.
+        if ((!spotId && !spotName) || !/^(spot|shop|event)$/.test(canonicalType)) {
+          unavailable(); return;
+        }
+        redirecting = true;
+        window.location.replace('tourism-' + canonicalType + '.html' +
+          window.location.search + (window.location.hash || ''));
+        return;
+      }
       resolvedIndexRequest = (spotId || params.has('name')) ? null : params.toString();
       state.currentSpot = target;
       state.currentSpotIndex = state.scopedSpots.indexOf(target);
