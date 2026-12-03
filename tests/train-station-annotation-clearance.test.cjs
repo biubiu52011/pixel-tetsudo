@@ -299,6 +299,6 @@ test('押上和东京晴空塔站保留外侧站名和直通列，普通线路�
  }
 });
 test('局部避让不能把已有净空相交转移到另一轨道',()=>{
- const p=measuredNudge([screenBox(80,100,100,115)],[screenBox(0,100,300,115)],[screenBox(0,0,300,110),screenBox(0,116,300,300)],localBounds);
+ const p=measuredNudge([screenBox(80,100,100,115)],[screenBox(0,100,300,115)],[screenBox(0,0,300,110),screenBox(0,116,300,300)],screenBox(0,100,300,300));
  assert.equal(p.x,0);assert.equal(p.y,0);assert.equal(p.rail,1);assert.equal(p.cross,1);
 });
