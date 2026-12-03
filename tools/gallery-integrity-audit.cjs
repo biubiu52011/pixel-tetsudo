@@ -32,7 +32,7 @@ const knownNameExceptions={
   'JR東日本/e211na1n.png',
   'JR東海/c11nsk.png','JR東海/c25-1.png','JR東海/c313ce.png',
   'JR東海/c35.png','JR東海/c385.png','JR東海/c75.png',
-  'JR東海/c85h.png','函館市電/toq9002or.png'
+  'JR東海/c85h.png'
  ]),
  missingSeriesSeparator:new Set([
   'JR東日本/JR東日本_E233系3000番台.png',
