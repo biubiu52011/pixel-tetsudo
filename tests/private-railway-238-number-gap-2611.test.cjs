@@ -70,12 +70,25 @@ const expectedReferencedPngs = [
   'images/列车/西武鉄道/西武鉄道_001系_Laview.png',
   'images/列车/相模鉄道/相模鉄道_12000系_YOKOHAMA_NAVYBLUE.png',
   'images/列车/秩父鉄道/秩父鉄道_C58形_363号機.png',
+  'images/列车/京王電鉄/京王電鉄_1000系.png',
+  'images/列车/東急電鉄/東急電鉄_5050系.png',
+  'images/列车/東武鉄道/東武鉄道_8000型.png',
+  'images/列车/相模鉄道/相模鉄道_20000系_YOKOHAMA_NAVYBLUE.png',
+  'images/列车/相模鉄道/相模鉄道_21000系.png',
+  'images/列车/西武鉄道/西武鉄道_101系.png',
 ].sort();
 
-test('私铁246张PNG及217张未解析素材保持不变，精确化号段无重复', () => {
+test('私铁246张PNG及211张未解析素材，已核参考增量无重复', () => {
   // 已执行的地铁精确化迁移：东急2020 Hanzomon 1→157，东武50050 1→188，
   // 东武70090 Hibiya 0→9；其余私铁清单保持原状。
-  assert.equal(rows.length, 638 + (157 - 1) + (188 - 1) + 9);
+  // 2612 verified additions: 285 rows replace six previously unresolved placeholders.
+  assert.equal(rows.length, 638 + (157 - 1) + (188 - 1) + 9 + 285 - 6);
+  const verifiedDecemberCounts = {"images/列车/京王電鉄/京王電鉄_1000系.png":28,"images/列车/東急電鉄/東急電鉄_5050系.png":70,"images/列车/東武鉄道/東武鉄道_8000型.png":75,"images/列车/相模鉄道/相模鉄道_20000系_YOKOHAMA_NAVYBLUE.png":38,"images/列车/相模鉄道/相模鉄道_21000系.png":42,"images/列车/西武鉄道/西武鉄道_101系.png":1};
+  for(const [png,count] of Object.entries(verifiedDecemberCounts)){
+    const group=rowsByPng.get(png);
+    assert.equal(group.length,count);
+    assert.ok(group.every(row=>row[8].startsWith('纯号段（2612')));
+  }
   assert.equal(new Set(rows.map(row => row.join(','))).size, rows.length,
     '私铁号段不得出现重复行');
   assert.equal(rowsByPng.get('images/列车/東急電鉄/東急電鉄_2020系.png').filter(row => row[3] === 'Hanzomon').length, 157);
@@ -106,7 +119,7 @@ test('私铁246张PNG及217张未解析素材保持不变，精确化号段无�
     }
   }
   assert.deepEqual(counts, expectedOperators);
-  assert.equal(missing.length, 217);
+  assert.equal(missing.length, 211);
   assert.deepEqual(referenced.sort(), expectedReferencedPngs);
 });
 
@@ -117,7 +130,7 @@ test('private gaps stay separated into scoped and unscoped evidence without prio
   const scoped = missing.filter(png => (byPng.get(png).lineScopes || []).length);
   const unscoped = missing.filter(png => !(byPng.get(png).lineScopes || []).length);
   const quarantined = missing.filter(png => byPng.get(png).quarantined);
-  assert.equal(scoped.length, 100);
+  assert.equal(scoped.length, 94);
   assert.equal(unscoped.length, 117);
   assert.equal(quarantined.length, 2);
   assert.equal(scoped.length + unscoped.length, missing.length);
