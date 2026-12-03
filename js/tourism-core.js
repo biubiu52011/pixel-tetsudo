@@ -34,10 +34,8 @@
   var MAPTILER_KEY = 'tYRNv4akrEAKTL5ORzUm';
 
   var state = {
-    currentSpotIndex: 0,
     allSpots: [],
     currentStationKey: null,
-    scopedSpots: [],
     lang: window.currentLang || 'ja',
     currentSpot: null
   };
@@ -109,19 +107,7 @@
     return window.TOURISM_SPOTS || [];
   }
 
-  // 获取范围内景点：使用全局池；设置 stationKey 时按距车站距离排序。
-  function getScopedSpots() {
-    if (state.currentStationKey && window.TourismProximity) {
-      var nearby = TourismProximity.getNearbySpotsByStation(state.currentStationKey, { radius: 50000, limit: 100 });
-      if (nearby && nearby.length > 0) {
-        return nearby.map(function(item) { return item.spot; });
-      }
-      return [];
-    }
-    return state.allSpots;
-  }
-
-  // 稳定 ID 优先。旧旅游数据尚无 ID 的条目仍兼容 name/index 链接。
+  // 优先使用明确 ID，否则按当前名称定位。
   function findSpotById(id) {
     if (!id || !state.allSpots.length) return null;
     var matches = state.allSpots.filter(function(s) {
@@ -131,17 +117,13 @@
     return matches.length === 1 ? matches[0] : null;
   }
 
-  // 按名称或索引查找景点。
+  // 按当前名称查找景点，拒绝歧义。
   function findSpotByName(name) {
     if (!name || state.allSpots.length === 0) return null;
     var matches = state.allSpots.filter(function(s) {
       return s.name === name
         || (s.name_i18n && Object.keys(s.name_i18n).some(function(lang) { return s.name_i18n[lang] === name; }))
         || ['ja', 'zh', 'en', 'ko'].some(function(lang) { return s['name_' + lang] === name; });
-    });
-    if (matches.length) return matches.length === 1 ? matches[0] : null;
-    matches = state.allSpots.filter(function(s) {
-      return Array.isArray(s.aliases) && s.aliases.indexOf(name) !== -1;
     });
     return matches.length === 1 ? matches[0] : null;
   }
@@ -502,8 +484,6 @@
     if (backBtn) backBtn.addEventListener('click', handleBack);
 
     var renderedIdentity = null;
-    var resolvedIndexRequest = null;
-    var redirecting = false;
     function unavailable() {
       disposeMap();
       renderedIdentity = null;
@@ -511,52 +491,26 @@
       if (ct) ct.innerHTML = '<p class="td-error-msg">' + escapeHtml(t('detail.unavailable')) + '</p>';
     }
     function boot() {
-      if (redirecting) return;
       var params = new URLSearchParams(window.location.search);
       var spotName = params.get('name');
       var spotId = params.get('id');
       var stationKey = params.get('station');
-      var indexParam = params.get('index');
-      var spotIndex = indexParam === null ? 0 : Number(indexParam);
       state.currentStationKey = stationKey;
       state.lang = window.currentLang || 'ja';
       var loader = window.DataLoader;
       if (!loader || !loader.getTourismStatus) { unavailable(); return; }
       if (loader.getTourismStatus() === 'error') { unavailable(); return; }
       if (loader.getTourismStatus() !== 'ready') return;
-      // 索引属于车站距离排序。铁路数据等待期间，
-      // 不要在全局池中解析该索引。
-      if (!spotId && !params.has('name') && (!stationKey || !Number.isSafeInteger(spotIndex) || spotIndex < 0 || (indexParam !== null && !/^\d+$/.test(indexParam)))) { unavailable(); return; }
-      if (!spotId && !spotName && stationKey && !loader.isLoaded()) {
-        if (loader.getError()) unavailable();
-        return;
-      }
-      if (!spotId && !spotName && stationKey && (!(window.STATION_COORDS || {})[stationKey] || !window.TourismProximity)) { unavailable(); return; }
-      // 命名目标不依赖邻近查询成功。
+      // 详情地址必须提供当前名称或明确 ID，不依赖列表排序。
+      if (!spotId && !spotName) { unavailable(); return; }
       state.allSpots = getAllSpots();
-      var sameIndexRequest = !spotId && !params.has('name') && resolvedIndexRequest === params.toString() && state.currentSpot;
-      if (!sameIndexRequest) state.scopedSpots = (spotId || params.has('name')) ? state.allSpots : getScopedSpots();
-      // 以明确 ID 为优先，旧链接按名称解析；索引仅用于旧版车站列表。
-      var target = spotId ? findSpotById(spotId) : params.has('name')
-        ? findSpotByName(spotName)
-        : sameIndexRequest ? findSpotByName(state.currentSpot.name) : state.scopedSpots[spotIndex];
+      var target = spotId ? findSpotById(spotId) : findSpotByName(spotName);
       if (!target) { unavailable(); return; }
       var pageType = ((window.location && window.location.pathname) || '').match(/\/tourism-(shop|spot|event)\.html$/i);
-      var canonicalType = getSpotType(target);
-      if (pageType && canonicalType !== pageType[1].toLowerCase()) {
-        // Only an unambiguous named or ID link may cross a type boundary.
-        // A bare legacy index can point to a different place after list changes.
-        if ((!spotId && !spotName) || !/^(spot|shop|event)$/.test(canonicalType)) {
-          unavailable(); return;
-        }
-        redirecting = true;
-        window.location.replace('tourism-' + canonicalType + '.html' +
-          window.location.search + (window.location.hash || ''));
-        return;
+      if (pageType && getSpotType(target) !== pageType[1].toLowerCase()) {
+        unavailable(); return;
       }
-      resolvedIndexRequest = (spotId || params.has('name')) ? null : params.toString();
       state.currentSpot = target;
-      state.currentSpotIndex = state.scopedSpots.indexOf(target);
       var identity = JSON.stringify([target, state.lang, stationKey]);
       if (identity === renderedIdentity) { updateRailwayDetails(target, stationKey); return; }
       renderedIdentity = identity;

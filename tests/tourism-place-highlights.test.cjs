@@ -9,7 +9,7 @@ test('都厅主体与四语特色独立展示', () => {
   const spot = data.spots.find(s => s.name === '東京都庁');
   assert.ok(spot);
   assert.equal(data.spots.filter(s => s.name === '東京都庁展望室').length, 0);
-  assert.ok(spot.aliases.includes('東京都庁展望室'));
+  assert.equal(spot.aliases, undefined);
   assert.equal(spot.hours, undefined);
   assert.equal(spot.fee, undefined);
   assert.equal(spot.highlights.length, 4);

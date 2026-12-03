@@ -337,8 +337,8 @@ function renderGrid() {
       const itemId = s.id || s.tourismId;
       const selector = itemId != null && String(itemId).trim()
         ? '&id=' + encodeURIComponent(String(itemId))
-        : '&name=' + encodeURIComponent(name);
-      const detailUrl = 'tourism-' + detailType + '.html?station=' + encodeURIComponent(stationKey) + '&index=' + idx + selector;
+        : '&name=' + encodeURIComponent(s.name);
+      const detailUrl = 'tourism-' + detailType + '.html?station=' + encodeURIComponent(stationKey) + selector;
 
       return '<a href="' + detailUrl + '" class="sm-card' + (isEvent ? ' sm-card--event' : '') + '" data-index="' + idx + '">' +
         '<div class="sm-thumb' + (image ? '' : ' sm-thumb-noimg') + '">' + eventBadgeHtml + thumbHtml + '</div>' +

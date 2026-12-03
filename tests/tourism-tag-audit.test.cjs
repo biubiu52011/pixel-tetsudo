@@ -44,7 +44,7 @@ test('神社寺院四语共用现有标签键，数据包同步', () => {
   assert.equal(JSON.stringify(w.window.RAILWAY_TOURISM),JSON.stringify(data));
 });
 
-test('reclassified legacy detail URLs redirect once by unique name or ID', () => {
+test('tourism details require the current name or ID and the correct page type', () => {
   function boot(page, query, records, nearby) {
     const redirects = [], renders = [], events = {};
     const article = {innerHTML:''};
@@ -62,12 +62,6 @@ test('reclassified legacy detail URLs redirect once by unique name or ID', () =>
     return {redirects,renders,html:article.innerHTML};
   }
   const records = [{name:'Place',id:'p',tourismType:'spot',aliases:['Old place']},{name:'Shop',id:'s',tourismType:'shop'},{name:'Event',id:'e',tourismType:'event'}];
-  for (const [page, name, type] of [['shop','Place','spot'],['spot','Shop','shop'],['shop','Event','event'],['event','Old place','spot']]) {
-    const query='?station=Test&index=9&name='+encodeURIComponent(name);
-    const result=boot(page,query,records);
-    assert.deepEqual(result.redirects,['tourism-'+type+'.html'+query+'#details']);
-    assert.deepEqual(result.renders,[]);
-  }
   // Regression against all 22 real migrated catalog records, not just synthetic fixtures.
   const migrated = {
     'shop:spot': ['乙女ロード (Otome Road)','ギャラクシティ','豊洲市場','築地場外市場','かっぱ橋道具街','神保町古書店街','アメヤ横丁','自由が丘','神楽坂','日比谷図書文化館','魔法の文学館','国立印刷局 東京工場'],
@@ -85,9 +79,10 @@ test('reclassified legacy detail URLs redirect once by unique name or ID', () =>
         return record.name_i18n[lang];
       })]);
       for (const variant of variants) {
-        const query='?station=Test&index=999&name='+encodeURIComponent(variant)+'&legacy=1';
+        const query='?station=Test&name='+encodeURIComponent(variant);
         const result=boot(from,query,data.spots);
-        assert.deepEqual(result.redirects,['tourism-'+to+'.html'+query+'#details'],name+' '+variant);
+        assert.deepEqual(result.redirects,[],name+' '+variant);
+        assert.match(result.html,/td-error-msg/,name+' '+variant);
         assert.deepEqual(result.renders,[],name);
         const destination=boot(to,query,data.spots);
         assert.deepEqual(destination.redirects,[],name);
@@ -95,14 +90,24 @@ test('reclassified legacy detail URLs redirect once by unique name or ID', () =>
       }
     }
   }
-  assert.deepEqual(boot('spot','?id=s&name=Place',records).redirects,['tourism-shop.html?id=s&name=Place#details']);
+  assert.deepEqual(boot('shop','?id=s&name=Place',records).renders,['Shop']);
+  assert.match(boot('spot','?id=s&name=Place',records).html,/td-error-msg/);
   assert.deepEqual(boot('spot','?name=Place',records).renders,['Place']);
   for (const result of [boot('spot','?name=Missing&index=0',records),boot('spot','?id=missing&name=Shop',records),
-    boot('spot','?station=Test&index=1',records),boot('spot','?name=Shop',[...records,{name:'Shop',tourismType:'event'}])]) {
+    boot('spot','?station=Test&index=0',records),boot('spot','?name=Old%20place',records),
+    boot('spot','?name='+encodeURIComponent('東京都庁展望室'),data.spots),boot('spot','?name=Shop',[...records,{name:'Shop',tourismType:'event'}])]) {
     assert.deepEqual(result.redirects,[]);
     assert.deepEqual(result.renders,[]);
     assert.match(result.html,/td-error-msg/);
   }
+});
+test('sightseeing links use canonical names and current categories without index selectors', () => {
+  const source=read('js/sightseeing.js');
+  assert.ok(source.includes("const detailType = getSpotType(s);"));
+  assert.ok(source.includes("encodeURIComponent(s.name)"));
+  assert.ok(source.includes("'tourism-' + detailType + '.html?station='"));
+  assert.ok(!source.includes("'&index='"));
+  for (const s of data.spots) assert.ok(!Object.hasOwn(s,'aliases'),s.name);
 });
 test('classification migration preserves visits and official items', () => {
   const shops=data.spots.filter(s=>getType(s)==='shop');
