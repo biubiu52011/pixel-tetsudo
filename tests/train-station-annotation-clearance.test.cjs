@@ -208,3 +208,55 @@ test('普通单轨与共轨的微小偏移不改变原站名和直通朝向',()=
  assert.equal(x.label.attrs['text-anchor'],'end');
  assert.equal(x.chips[0].x,239);
 });
+
+function annotationAuditFixture(groups,geometry,matrix,fonts='loaded'){
+ const start=render.indexOf('  function _auditStaticAnnotations('),end=render.indexOf('  // Read-only contract diagnostic:',start);
+ assert.ok(start>=0&&end>start);
+ const ctx={window:{},document:{fonts:{status:fonts}}};
+ vm.runInNewContext(render.slice(a,b)+'\n'+render.slice(start,end)+'\nthis.audit=_auditStaticAnnotations;',ctx);
+ function item(kind,box){
+  return {getAttribute(k){return k==='data-station-label'&&kind==='station-name'?'station':
+   k==='class'&&kind==='through'?'through-chip':null;},
+   getBoundingClientRect(){if(!box)throw Error('hidden');return box;}};
+ }
+ const groupNodes=groups.map((g,i)=>({getAttribute:()=>g.id||'S'+i,querySelectorAll:()=>g.items.map(it=>item(it[0],it[1]))}));
+ const svg={__geometry:geometry,querySelector(s){
+  if(s==='.static-layer')return {getScreenCTM:()=>matrix};
+  if(s==='.station-info-layer')return {querySelectorAll:()=>groupNodes};
+  return null;
+ }};
+ return ctx.audit(svg);
+}
+const screenBox=(left,top,right,bottom)=>({left,top,right,bottom});
+const identity={a:1,b:0,c:0,d:1,e:0,f:0};
+test('实测诊断区分跨站与本站重叠，接触边缘不算遮挡',()=>{
+ const result=annotationAuditFixture([
+  {id:'A',items:[['station-name',screenBox(0,0,20,10)],['through',screenBox(10,5,30,15)]]},
+  {id:'B',items:[['station-name',screenBox(25,10,40,20)],['transfer',screenBox(40,10,50,20)]]}
+ ],{routeElements:[]},identity);
+ assert.equal(result.status,'measured');
+ assert.equal(result.measured,4);
+ assert.equal(result.crossStationCount,1);
+ assert.equal(result.withinStationCount,1);
+ assert.equal(result.trackClearanceCount,0);
+ assert.equal(result.examples.length,2);
+});
+test('轨道净空使用同一屏幕变换，重复线段相交仅计一次',()=>{
+ const geometry={trainLaneGap:9,routeElements:[
+  {type:'line',attrs:{x1:100,y1:0,x2:100,y2:100}},
+  {type:'line',attrs:{x1:100,y1:100,x2:100,y2:200}}]};
+ const result=annotationAuditFixture([{items:[
+  ['station-name',screenBox(205,200,215,220)],
+  ['through',screenBox(260,200,275,220)]
+ ]}],geometry,{a:2,b:0,c:0,d:2,e:10,f:5});
+ assert.equal(result.trackGeometry,'conservative-orthogonal');
+ assert.equal(result.trackClearanceCount,1);
+ assert.equal(result.examples[0].kind,'station-name');
+});
+test('测量失败、字体加载和轨道变换缺失不被报告为完整验收',()=>{
+ const hidden=annotationAuditFixture([{items:[['station-name',null]]}],{},identity);
+ assert.equal(hidden.status,'unavailable');assert.equal(hidden.unmeasured,1);
+ const partial=annotationAuditFixture([{items:[['station-name',screenBox(1,1,20,20)],['through',null]]}],{},null,'loading');
+ assert.equal(partial.status,'partial');assert.equal(partial.trackGeometry,'unavailable');
+ assert.equal(partial.measured,1);assert.equal(partial.unmeasured,1);
+});

@@ -1129,6 +1129,94 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     return bounds;
   }
 
+  // Read mounted SVG rectangles in CSS pixels; report missing measurements
+  // separately from zero collisions. No writes, no train refresh dependency.
+  function _auditStaticAnnotations(svg) {
+    var report={status:"unavailable",fontStatus:typeof document!=="undefined"&&document.fonts?document.fonts.status:"unknown",
+      measured:0,unmeasured:0,groupCount:0,crossStationCount:0,withinStationCount:0,
+      trackClearanceCount:0,trackGeometry:"unavailable",examples:[]};
+    var layer=svg.querySelector(".static-layer");
+    var info=svg.querySelector(".station-info-layer");
+    if (!layer || !info) return report;
+    var nodes=[], groups=info.querySelectorAll(".station-info");
+    report.groupCount=groups.length;
+    function add(node,owner,stationId,kind) {
+      try {
+        var b=node.getBoundingClientRect();
+        if (!b || ![b.left,b.top,b.right,b.bottom].every(Number.isFinite) ||
+            !(b.right>b.left&&b.bottom>b.top)) throw Error("unmeasurable");
+        nodes.push({owner:owner,stationId:stationId,kind:kind,
+          left:b.left,right:b.right,top:b.top,bottom:b.bottom});
+        report.measured++;
+      } catch (_e) { report.unmeasured++; }
+    }
+    Array.prototype.forEach.call(groups,function(group,i) {
+      var stationId=group.getAttribute("data-station-info")||"";
+      // A text badge's rectangle owns its glyph; a through chip's group
+      // owns its arrow and text. Do not count nested parts as collisions.
+      var selector="text[data-station-label], .station-transfer-badges image, "+
+        ".station-transfer-badges rect, .station-transfer-badges .station-transfer-destination, "+
+        ".station-transfer-badges > text, .through-chip";
+      Array.prototype.forEach.call(group.querySelectorAll(selector),function(node) {
+        var kind=node.getAttribute("data-station-label")!==null?"station-name":
+          node.getAttribute("class")==="through-chip"?"through":
+          node.getAttribute("class")==="station-transfer-destination"?"transfer-caption":"transfer-badge";
+        add(node,i,stationId,kind);
+      });
+    });
+    // Ignore sub-pixel edge contact; count overlapping painted bounding
+    // rectangles, not pixel-level glyph occlusion.
+    function hit(a,b) {
+      return Math.min(a.right,b.right)-Math.max(a.left,b.left)>0.5 &&
+        Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>0.5;
+    }
+    function example(type,a,b) {
+      if (report.examples.length>=80) return;
+      report.examples.push({type:type,stationId:a.stationId,kind:a.kind,
+        otherStationId:b.stationId||null,otherKind:b.kind||"track-clearance",
+        overlapWidthPx:Math.round((Math.min(a.right,b.right)-Math.max(a.left,b.left))*10)/10,
+        overlapHeightPx:Math.round((Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top))*10)/10});
+    }
+    nodes.sort(function(a,b){return a.top-b.top||a.left-b.left;});
+    for (var i=0;i<nodes.length;i++) {
+      for (var j=i+1;j<nodes.length&&nodes[j].top<nodes[i].bottom-0.5;j++) {
+        if (!hit(nodes[i],nodes[j])) continue;
+        var cross=nodes[i].owner!==nodes[j].owner;
+        if (cross) report.crossStationCount++; else report.withinStationCount++;
+        example(cross?"cross-station":"within-station",nodes[i],nodes[j]);
+      }
+    }
+    // Compare the actual mounted annotations to the existing conservative
+    // track corridor, transformed into the SAME CSS pixel coordinates.
+    try {
+      var matrix=layer.getScreenCTM(), geometry=svg.__geometry;
+      if (!geometry || !matrix || ![matrix.a,matrix.b,matrix.c,matrix.d,matrix.e,matrix.f].every(Number.isFinite) ||
+          Math.abs(matrix.a*matrix.d-matrix.b*matrix.c)<1e-12) throw Error("unmeasurable track transform");
+      var tracks=_annotationTrackBoxes(geometry).map(function(track) {
+        var xs=[],ys=[];
+        [track.left,track.right].forEach(function(x) {
+          [track.top,track.bottom].forEach(function(y) {
+            xs.push(matrix.a*x+matrix.c*y+matrix.e);
+            ys.push(matrix.b*x+matrix.d*y+matrix.f);
+          });
+        });
+        return {left:Math.min.apply(null,xs),right:Math.max.apply(null,xs),
+          top:Math.min.apply(null,ys),bottom:Math.max.apply(null,ys)};
+      });
+      report.trackGeometry=tracks.length?"conservative-orthogonal":"no-orthogonal-tracks";
+      nodes.forEach(function(node) {
+        // One annotation may intersect several overlapping segment
+        // corridors. Count it once rather than inflate at station joins.
+        var track=tracks.find(function(box){return hit(node,box);});
+        if (track) {report.trackClearanceCount++;example("track-clearance",node,track);}
+      });
+    } catch (_ignored) { /* No reliable track measurement. */ }
+    report.status=report.measured===0?"unavailable":
+      report.unmeasured||report.fontStatus==="loading"||report.trackGeometry==="unavailable"?"partial":"measured";
+    report.examplesTruncated=report.crossStationCount+report.withinStationCount+report.trackClearanceCount>report.examples.length;
+    return report;
+  }
+
   // Read-only contract diagnostic: use it to inspect any operator/line in DevTools.
   function auditRouteCanvas(el) {
     var svg = el && el.querySelector && el.querySelector(".tp-map-wrap > svg");
@@ -1177,6 +1265,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       stationInfoLayers: svg.querySelectorAll(".station-info-layer").length,
       stationInfoGroups: svg.querySelectorAll(".station-info").length,
       trainLayers: svg.querySelectorAll(".train-layer").length,
+      staticAnnotations: _auditStaticAnnotations(svg),
       trainVisibility: _auditTrainVisibility(svg)
     };
   }
