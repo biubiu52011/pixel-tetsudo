@@ -59,3 +59,8 @@ L-01 起，L-01–L-07 的批次完成条件同时包含：规范线路ID、原�
 | 函館市電_9600形_9601号車_参考.jpeg | 保持JPEG参考身份，不改扩展名伪装PNG |
 
 前五个目标在 Git tree 不冲突，SQL中存在对应资产；前两条仍是review，后三条是available/generic/native_png。必须保留原状态，仅同步路径。当前无法完整枚举全仓引用（GitHub code search 返回 incomplete_results，工作环境无法克隆仓库），故尚未执行物理改名或SQL路径修改。L-01线路登记已完成、命名验收待处理。历史快照和已执行迁移保留原名用于追溯，现行来源、生成产物、SQL和测试需同步，不得只改一个文件。
+
+
+### L-01 文件名补充执行
+
+已将 `函館市電/toq9002or.png` 实际迁移为 `函館市電/函館市電_車種未判定_参考_toq9002or.png`，原 Git blob `a97ab849ccc062ef06797afba228cbadf689b8fa` 不变，SQL asset id 699 路径同步，仍为未判定、review/review/requires_review；反向索引 quarantined=true，无番号或线路范围。全库仍601 PNG，既有6764条番号参考哈希未变；严格命名异常余11个PNG及1个JPEG参考。提交 [4bb1713](https://github.com/biubiu52011/pixel-tetsudo/commit/4bb1713d2eaaa6a0993e02a3c2aac4df771d1f8d)。CI尚在执行，未完整本地回归。
