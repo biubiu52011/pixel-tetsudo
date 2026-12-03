@@ -344,7 +344,7 @@
       "stations": 11,
       "missing_coordinates": 0,
       "placeholder_station_keys": 0,
-      "review_type": "production_registration_and_historical_snapshot_pending"
+      "review_type": "production_line_and_station_topology_registered_historical_snapshot_pending"
     }
   ],
   "lines_with_incomplete_static_coordinates": [

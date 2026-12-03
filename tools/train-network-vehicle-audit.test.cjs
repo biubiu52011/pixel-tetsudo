@@ -171,7 +171,8 @@ audit.stationTopologyOnlyRoutes=audit.notCoveredRoutes.filter(id=>{
     ChoshiElectric: ['ChoshiElectricRailway',10,'Choshi','CDE-Tokawa'],
     Sunzu: ['IzuHakone',13,'Mishima','ISZ-Shuzenji'],
     Daiyuzan: ['IzuHakone',12,'Odawara','IDZ-Daiyuzan'],
-    RyutetsuNagareyama: ['Ryutetsu',6,'Mabashi','RYT-Nagareyama']
+    RyutetsuNagareyama: ['Ryutetsu',6,'Mabashi','RYT-Nagareyama'],
+    HakoneTozan: ['OdakyuHakone',11,'Odawara','HKT-Gora']
   }[id];
   const verifiedRegional = !!regionalTopology &&
     route.operator===regionalTopology[0] &&
@@ -197,7 +198,7 @@ assert.deepEqual(audit.stationTopologyOnlyRoutes.slice().sort(),
    'Iida','KansaiCentral','KiseiCentral','Meisho','MinoAkasaka','Minobu',
    'Sangu','Taita','Takayama','Taketoyo','TokaidoCentral','ChichibuMain',
    'Isumi','HitachinakaMinato','WataraseKeikoku','Moka','OaraiKashima',
-   'Joshin','ChoshiElectric','Sunzu','Daiyuzan','RyutetsuNagareyama'].sort(),
+   'Joshin','ChoshiElectric','Sunzu','Daiyuzan','RyutetsuNagareyama','HakoneTozan'].sort(),
   'only independently audited station-topology-only routes may lack fleet evidence');
 assert.deepEqual(audit.notCoveredRoutes.filter(id=>
     !audit.stationTopologyOnlyRoutes.includes(id)),

@@ -73,7 +73,7 @@
       "HakodateCity", "IsumiRailway", "HitachinakaSeaside",
       "WataraseKeikokuRailway", "MokaRailway", "KashimaRinkai",
       "JoshinElectricRailway", "ChoshiElectricRailway",
-      "IzuHakone", "Ryutetsu",
+      "IzuHakone", "Ryutetsu", "OdakyuHakone",
       // Private Rail
       "Keio", "Odakyu", "Seibu", "Tobu", "Tokyu",
       "Keikyu", "Keisei", "Sotetsu", "EnoshimaElectric", "FujisanrokuElectricRailway",
