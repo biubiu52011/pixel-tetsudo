@@ -1,2 +1,10 @@
 /* Tourism Detail - Spot (4.3.802) 景点独立详情页样式 */
 .type-badge--spot { background: #008803; }
+
+/* Restore the site-wide language-dependent Fusion Pixel typography. */
+body[data-page="tourism-spot"] .article-content--spot {
+  font-family: inherit;
+}
+body[data-page="tourism-spot"] :is(.article-content--spot, .tgl-overlay) :is(button, input, select, textarea) {
+  font-family: inherit;
+}
