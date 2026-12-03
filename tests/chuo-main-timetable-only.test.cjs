@@ -25,6 +25,11 @@ function setup(iso) {
   };
   const ctx=vm.createContext({window,Date:FakeDate,console:{debug(){},warn(){},log(){},error(){}}});
   vm.runInContext(estimator,ctx);
+  // Load the actual production expiry helpers, not a stub that admits stale positions.
+  const expiryStart=fusion.indexOf('  function _realtimeExpiryDeadline(');
+  const expiryEnd=fusion.indexOf('  // Realtime records without fromStation',expiryStart);
+  assert.ok(expiryStart>=0&&expiryEnd>expiryStart,'production realtime expiry helpers missing');
+  vm.runInContext(fusion.slice(expiryStart,expiryEnd),ctx);
   vm.runInContext(fusion.slice(start,end)+'\nthis.matchChuoSourceOnly=_chuoMainSourceOnlyLiveMatch;',ctx);
   return {window,ctx};
 }
