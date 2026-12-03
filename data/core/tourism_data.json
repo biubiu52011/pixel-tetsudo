@@ -7760,80 +7760,214 @@
    "address": "東京都港区六本木6-10-1"
   },
   {
-   "name": "東京都庁展望室",
+   "name": "東京都庁",
    "coord": [
     35.6896,
     139.6917
    ],
    "dist": "0 min walk",
-   "desc": "高さ202mから東京の街並みを一望できる無料の展望室。晴れた日は富士山も望め、南・北ふたつの展望室やお土産コーナーも楽しめる。",
+   "desc": "西新宿にある東京都の行政庁舎。展望室、一般利用できる職員食堂、観光案内などがある。施設ごとに利用時間や入館手続きが異なる。",
    "tags": [
     "all",
     "landmark",
     "modern"
    ],
-   "bestTime": "晴天の日中",
-   "hours": "9:30～23:00（北展望室）",
-   "fee": "無料",
    "tips": [
-    "無料で展望が楽しめる",
-    "南・北展望室の両方へ",
-    "お土産コーナーもある"
+    "施設ごとの公式案内を確認",
+    "職員食堂へは入館手続きが必要な場合があります"
    ],
    "name_i18n": {
-    "ja": "東京都庁展望室",
-    "zh": "东京都厅展望室",
-    "en": "Tokyo Metropolitan Government Building Observatory",
-    "ko": "도쿄도청 전망실"
+    "ja": "東京都庁",
+    "zh": "东京都厅",
+    "en": "Tokyo Metropolitan Government Building",
+    "ko": "도쿄도청"
    },
    "desc_i18n": {
-    "ja": "高さ202mから東京の街並みを一望できる無料の展望室。晴れた日は富士山も望め、南・北ふたつの展望室やお土産コーナーも楽しめる。",
-    "zh": "高202米、可免费俯瞰东京街景的展望室。晴天可远眺富士山，南北两座展望室与纪念品区都值得一看。",
-    "en": "A free 202m observatory overlooking Tokyo. On clear days you can see Mt. Fuji; enjoy both the south and north decks plus a souvenir corner.",
-    "ko": "높이 202m에서 도쿄 시내를 한눈에 내려다보는 무료 전망실. 맑은 날에는 후지산도 보이고, 남·북 두 전망실과 기념품 코너도 즐길 수 있어요."
-   },
-   "hours_i18n": {
-    "ja": "9:30～23:00（北展望室）",
-    "zh": "9:30～23:00（北展望台）",
-    "en": "9:30–23:00 (North Observatory)",
-    "ko": "9:30~23:00（북쪽 전망실）"
-   },
-   "fee_i18n": {
-    "ja": "無料",
-    "zh": "免费",
-    "en": "Free",
-    "ko": "무료"
-   },
-   "bestTime_i18n": {
-    "ja": "晴天の日中",
-    "zh": "晴天的白天",
-    "en": "Daytime on clear days",
-    "ko": "맑은 날 낮"
+    "ja": "西新宿にある東京都の行政庁舎。展望室、一般利用できる職員食堂、観光案内などがある。施設ごとに利用時間や入館手続きが異なる。",
+    "zh": "位于西新宿的东京都政府办公大楼，设有展望室、公众可使用的职员食堂及旅游信息中心。各设施开放时间和入馆手续不同。",
+    "en": "The Tokyo government complex in Nishi-Shinjuku offers observation decks, public-access staff cafeterias and tourist information. Opening hours and access procedures vary by facility.",
+    "ko": "니시신주쿠의 도쿄도 행정청사. 전망실, 일반인도 이용할 수 있는 직원식당과 관광안내 시설이 있다. 시설별 운영시간과 출입 절차가 다르다."
    },
    "tips_i18n": {
     "ja": [
-     "無料で展望が楽しめる",
-     "南・北展望室の両方へ",
-     "お土産コーナーもある"
+     "施設ごとの公式案内を確認",
+     "職員食堂へは入館手続きが必要な場合があります"
     ],
     "zh": [
-     "免费享受展望",
-     "南北两个展望室都去",
-     "也有特产区"
+     "出发前确认各设施官方公告",
+     "前往职员食堂时可能需要办理入馆手续"
     ],
     "en": [
-     "Free observation decks",
-     "Visit both South and North decks",
-     "Souvenir corner available"
+     "Check official information for each facility",
+     "Staff cafeterias may require visitor registration"
     ],
     "ko": [
-     "무료로 전망을 즐길 수 있어요",
-     "남쪽・북쪽 전망실 모두 방문",
-     "기념품 코너도 있어요"
+     "시설별 공식 안내를 확인하세요",
+     "직원식당은 출입 절차가 필요할 수 있습니다"
     ]
    },
    "image": "../images/観光地/東京都庁展望室.jpg",
-   "address": "東京都新宿区西新宿2-8-1"
+   "address": "東京都新宿区西新宿2-8-1",
+   "aliases": [
+    "東京都庁展望室",
+    "东京都厅展望室",
+    "Tokyo Metropolitan Government Building Observatory",
+    "도쿄도청 전망실"
+   ],
+   "highlights": [
+    {
+     "name": "展望室",
+     "name_i18n": {
+      "ja": "展望室",
+      "zh": "展望室",
+      "en": "Observation decks",
+      "ko": "전망실"
+     },
+     "desc": "高さ202mから東京を一望。晴天時は富士山が見えることも。南・北展望室の開室状況は公式案内を確認。",
+     "desc_i18n": {
+      "ja": "高さ202mから東京を一望。晴天時は富士山が見えることも。南・北展望室の開室状況は公式案内を確認。",
+      "zh": "从202米高处俯瞰东京，晴天有机会看到富士山。南北展望室开放情况以官方公告为准。",
+      "en": "Panoramic views from 202 metres; Mt. Fuji may be visible on clear days. Check the official notice for each deck.",
+      "ko": "높이 202m에서 도쿄를 조망하며 맑은 날에는 후지산도 볼 수 있다. 남·북 전망실 개방 여부는 공식 안내를 확인하세요."
+     },
+     "location": "第一本庁舎45階",
+     "location_i18n": {
+      "ja": "第一本庁舎45階",
+      "zh": "第一本厅舍45层",
+      "en": "Main Building No. 1, 45F",
+      "ko": "제1본청사 45층"
+     },
+     "hours": "南・北で異なる（公式案内参照）",
+     "hours_i18n": {
+      "ja": "南・北で異なる（公式案内参照）",
+      "zh": "南北展望室不同（见官方公告）",
+      "en": "Varies by deck (see official notice)",
+      "ko": "남·북 전망실별 상이 (공식 안내 참조)"
+     },
+     "fee": "無料",
+     "fee_i18n": {
+      "ja": "無料",
+      "zh": "免费",
+      "en": "Free",
+      "ko": "무료"
+     },
+     "source": "https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou"
+    },
+    {
+     "name": "職員食堂",
+     "name_i18n": {
+      "ja": "職員食堂",
+      "zh": "职员食堂",
+      "en": "Staff cafeterias",
+      "ko": "직원식당"
+     },
+     "desc": "一般の方も利用できるセルフサービス食堂。入館手続きや営業状況は公式案内を確認。",
+     "desc_i18n": {
+      "ja": "一般の方も利用できるセルフサービス食堂。入館手続きや営業状況は公式案内を確認。",
+      "zh": "普通访客也可使用的自助式食堂，入馆手续及营业情况请查看官方公告。",
+      "en": "Self-service cafeterias open to the public. Check visitor access and opening details.",
+      "ko": "일반인도 이용할 수 있는 셀프서비스 식당. 출입 절차와 운영 상황은 공식 안내를 확인하세요."
+     },
+     "location": "第一本庁舎32階・第二本庁舎4階",
+     "location_i18n": {
+      "ja": "第一本庁舎32階・第二本庁舎4階",
+      "zh": "第一本厅舍32层、第二本厅舍4层",
+      "en": "Main Building No. 1, 32F; No. 2, 4F",
+      "ko": "제1본청사 32층·제2본청사 4층"
+     },
+     "hours": "都庁開庁日（施設別の時間は公式案内参照）",
+     "hours_i18n": {
+      "ja": "都庁開庁日（施設別の時間は公式案内参照）",
+      "zh": "都厅办公日（各食堂时间见官方公告）",
+      "en": "Government office days (see official hours)",
+      "ko": "도청 업무일 (시설별 공식 안내 참조)"
+     },
+     "fee": "飲食代実費",
+     "fee_i18n": {
+      "ja": "飲食代実費",
+      "zh": "餐费自付",
+      "en": "Pay for food and drinks",
+      "ko": "음식값 별도"
+     },
+     "source": "https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/kengakubasho/restaurants"
+    },
+    {
+     "name": "プロジェクションマッピング",
+     "name_i18n": {
+      "ja": "プロジェクションマッピング",
+      "zh": "建筑灯光投影秀",
+      "en": "Projection mapping",
+      "ko": "프로젝션 매핑"
+     },
+     "desc": "都庁舎の外壁を使った光の演出。開催日程は公式案内で確認。",
+     "desc_i18n": {
+      "ja": "都庁舎の外壁を使った光の演出。開催日程は公式案内で確認。",
+      "zh": "利用都厅外墙进行灯光投影演出，具体场次请查看官方公告。",
+      "en": "Light shows projected onto the building facade; check the official schedule.",
+      "ko": "도청 외벽을 활용한 빛의 공연. 일정은 공식 안내를 확인하세요."
+     },
+     "location": "都民広場周辺",
+     "location_i18n": {
+      "ja": "都民広場周辺",
+      "zh": "都民广场周边",
+      "en": "Citizens' Plaza area",
+      "ko": "도민광장 주변"
+     },
+     "hours": "日没後・開催日により異なる",
+     "hours_i18n": {
+      "ja": "日没後・開催日により異なる",
+      "zh": "日落后，依演出日期而异",
+      "en": "After sunset; varies by date",
+      "ko": "일몰 후, 개최일별 상이"
+     },
+     "fee": "無料観覧",
+     "fee_i18n": {
+      "ja": "無料観覧",
+      "zh": "免费观赏",
+      "en": "Free viewing",
+      "ko": "무료 관람"
+     },
+     "source": "https://www.gotokyo.org/jp/spot/74/"
+    },
+    {
+     "name": "観光案内・全国観光PR",
+     "name_i18n": {
+      "ja": "観光案内・全国観光PR",
+      "zh": "旅游信息与地方文化展示",
+      "en": "Tourist information and regional displays",
+      "ko": "관광안내·지역 홍보"
+     },
+     "desc": "東京の観光情報や日本各地の観光PRを紹介。",
+     "desc_i18n": {
+      "ja": "東京の観光情報や日本各地の観光PRを紹介。",
+      "zh": "提供东京旅游信息，介绍日本各地旅游特色。",
+      "en": "Find Tokyo visitor information and discover destinations around Japan.",
+      "ko": "도쿄 관광정보와 일본 각 지역의 관광 홍보를 만날 수 있다."
+     },
+     "location": "第一本庁舎1・2階",
+     "location_i18n": {
+      "ja": "第一本庁舎1・2階",
+      "zh": "第一本厅舍1、2层",
+      "en": "Main Building No. 1, 1F–2F",
+      "ko": "제1본청사 1·2층"
+     },
+     "hours": "施設別に異なる",
+     "hours_i18n": {
+      "ja": "施設別に異なる",
+      "zh": "依设施而异",
+      "en": "Varies by facility",
+      "ko": "시설별 상이"
+     },
+     "fee": "案内無料",
+     "fee_i18n": {
+      "ja": "案内無料",
+      "zh": "咨询免费",
+      "en": "Free information",
+      "ko": "안내 무료"
+     },
+     "source": "https://www.gotokyo.org/jp/spot/74/"
+    }
+   ]
   },
   {
    "name": "新宿御苑",

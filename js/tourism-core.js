@@ -137,6 +137,8 @@
       return s.name === name
         || (s.name_i18n && Object.keys(s.name_i18n).some(function(lang) { return s.name_i18n[lang] === name; }))
         || ['ja', 'zh', 'en', 'ko'].some(function(lang) { return s['name_' + lang] === name; });
+    }) || state.allSpots.find(function(s) {
+      return Array.isArray(s.aliases) && s.aliases.indexOf(name) !== -1;
     }) || null;
   }
 
@@ -364,6 +366,26 @@
       }
     }
     return html + '</ul></div>';
+  }
+
+  // 主体地点的下属特色拥有独立位置、时间、费用与来源。
+  function buildHighlightsHtml(spot) {
+    if (!Array.isArray(spot.highlights)) return '';
+    var items = spot.highlights.map(function(feature) {
+      var name = getI18nField(feature, 'name');
+      if (!name) return '';
+      var description = getI18nField(feature, 'desc');
+      var rows = [['location','detail.location'], ['hours','detail.info_hours'], ['fee','detail.info_fee']].map(function(field) {
+        var value = getI18nField(feature, field[0]);
+        return value ? '<div class="info-row"><span class="info-label">' + escapeHtml(t(field[1])) + '</span><span class="info-value">' + escapeHtml(value) + '</span></div>' : '';
+      }).join('');
+      var source = typeof feature.source === 'string' && /^https:\/\//i.test(feature.source)
+        ? '<p><a href="' + escapeHtml(feature.source) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t('detail.official_source')) + '</a></p>' : '';
+      return '<div class="article-section"><h4>' + escapeHtml(name) + '</h4>'
+        + (description ? '<p class="article-text">' + escapeHtml(description) + '</p>' : '')
+        + (rows ? '<div class="info-grid">' + rows + '</div>' : '') + source + '</div>';
+    }).join('');
+    return items ? '<section class="article-section"><h3 class="section-heading">' + escapeHtml(t('detail.highlights')) + '</h3>' + items + '</section>' : '';
   }
 
   // 返回按钮回到来源一览页（home 观光模块），不依赖浏览器历史状态。
@@ -934,6 +956,7 @@
     buildContext: buildContext,
     renderInto: renderInto,
     buildTipsHtml: buildTipsHtml,
+    buildHighlightsHtml: buildHighlightsHtml,
     start: start,
     initMap: initMap,
     observeMap: observeMap,
