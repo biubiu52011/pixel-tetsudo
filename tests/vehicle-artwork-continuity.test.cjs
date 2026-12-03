@@ -452,7 +452,12 @@ test('Keio line scope and live car-type display never become persistent number b
     assert.equal(ranges.includes(name),false,name+' has no persistent number band');
     const entry=byPath.get('images/列车/京王電鉄/'+name);
     assert.ok(entry,name+' must remain in the audit index');
-    assert.equal(entry.status,'no_verified_number_mapping',name);
+    assert.equal(entry.status,name==='京王電鉄_1000系.png'?
+      'pure_number_reference_only_not_runtime_authorized':'no_verified_number_mapping',name);
+    if(name==='京王電鉄_1000系.png'){
+      assert.ok(entry.inventoryPureNumberBands?.length,name);
+      assert.ok(entry.inventoryPureNumberBands.every(g=>g.referenceOnly===true&&g.actualVehicleConfirmed===false),name);
+    }
     assert.deepEqual(entry.directNumberRules,[],name);
     assert.deepEqual(entry.runtimeNumberRosters,[],name);
     assert.deepEqual(entry.historicalNumberedSources,[],name);
@@ -790,7 +795,12 @@ test('remaining monorail service numbers never elevate fleet references or a for
     assert.equal(fs.existsSync('images/列车/'+path),true,path+' must exist');
     const entry=byPath.get('images/列车/'+path);
     assert.ok(entry,path+' must remain in the audit index');
-    assert.equal(entry.status,'no_verified_number_mapping',path);
+    assert.equal(entry.status,file==='多摩都市モノレール_1000系_標準塗装.png'?
+      'pure_number_reference_only_not_runtime_authorized':'no_verified_number_mapping',path);
+    if(file==='多摩都市モノレール_1000系_標準塗装.png'){
+      assert.ok(entry.inventoryPureNumberBands?.length,path);
+      assert.ok(entry.inventoryPureNumberBands.every(g=>g.referenceOnly===true&&g.actualVehicleConfirmed===false),path);
+    }
     assert.deepEqual(entry.directNumberRules,[],path);
     assert.deepEqual(entry.runtimeNumberRosters,[],path);
     assert.deepEqual(entry.historicalNumberedSources,[],path);
