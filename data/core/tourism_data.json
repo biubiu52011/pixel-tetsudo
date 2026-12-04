@@ -20314,7 +20314,7 @@
     139.65768
    ],
    "dist": "方南町駅付近",
-   "desc": "住宅街のど真ん中にあるミッションクリア型お化け屋敷。有名遊園地のお化け屋敷を手がけるオバケンがプロデュース。集合場所の住所は秘密。",
+   "desc": "住宅街の古民家を舞台としたオバケンのミッションクリア型お化け屋敷。方南町駅1番出口でスタッフと集合し、非公開の会場へ移動する。",
    "tags": [
     "all",
     "play"
@@ -20329,10 +20329,10 @@
     "ko": "오바켄 시즌5 '이비 요로비야'"
    },
    "desc_i18n": {
-    "ja": "住宅街のど真ん中にあるミッションクリア型お化け屋敷。有名遊園地のお化け屋敷を手がけるオバケンがプロデュース。集合場所の住所は秘密。",
-    "zh": "位于住宅区正中央的通关任务型鬼屋。由打造知名游乐园鬼屋的Obakken制作，集合地点保密。",
-    "en": "A mission-clear haunted house plunked in a residential neighborhood; produced by Obakken, makers of famous theme-park haunts. The meeting address is a secret.",
-    "ko": "주택가 한가운데의 미션 클리어형 귀신집. 유명 놀이공원 귀신집을 만드는 오바켄이 프로듀스, 집합 주소는 비밀."
+    "ja": "住宅街の古民家を舞台としたオバケンのミッションクリア型お化け屋敷。方南町駅1番出口でスタッフと集合し、非公開の会場へ移動する。",
+    "zh": "以住宅区内的老民宅为舞台的OBAKEN任务通关型鬼屋。在方南町站1号出口与工作人员集合后前往不公开地址的场地。",
+    "en": "OBAKEN's mission-based haunted house set in an old residential house. Meet staff at Honancho Station Exit 1 before proceeding to the undisclosed venue.",
+    "ko": "주택가의 오래된 민가를 무대로 한 오바켄의 미션 클리어형 귀신의 집. 호난초역 1번 출구에서 직원과 만나 비공개 장소로 이동한다."
    },
    "hours_i18n": {
     "ja": "平日14:00～21:00、土日祝11:00～21:00／火・水曜定休（短縮営業あり）",
@@ -20346,7 +20346,7 @@
     "en": "Advance ¥3,600 (fees extra); same-day ¥4,000; same-day retry ¥3,000 (November 2026 announced revision)",
     "ko": "예매 3,600엔(수수료 별도), 당일 4,000엔, 당일 재도전 3,000엔 (2026년 11월 요금 개정 공지)"
    },
-   "address": "東京メトロ丸ノ内線 方南町駅1番出口地上（集合場所・会場住所非公開）",
+   "address": "東京メトロ丸ノ内線 方南町駅1番出口地上（集合場所。会場住所は非公開）",
    "visitNotes": [
     {
      "text": "予約時刻の5分前に方南町駅1番出口地上に集合。第3・4章は15歳以上、第4章は第1～3章クリアが必要。",
