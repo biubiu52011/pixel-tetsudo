@@ -2,13 +2,13 @@
   "asOf": "2026-11-09",
   "methodology": "A menu item is official-source reviewed only when its title and any displayed price are backed by a specific primary-source URL. visitNotes contains historical practical visit conditions and individually reviewed corrections; see batch05 and batch06 review archives. Other legacy notes are archived in tourism_content_cleanup_batch04.json for later classification. Existing offers without provenance remain unverified. Cover images alone do not establish product identity or availability. noteOnly is the historical metric for shops with no recommendation items, regardless of whether they have visitNotes. Confirmed permanently closed locations are removed from the active catalog; historical records are retained only in tourism_permanent_closure_archive.json.",
   "totals": {
-    "shops": 279,
+    "shops": 276,
     "notes": 80,
     "verified": 17,
-    "unverified": 376,
+    "unverified": 373,
     "reviewedShops": 6,
     "reportedClosed": 0,
-    "noteOnly": 150
+    "noteOnly": 148
   },
   "shops": [
     {
@@ -527,14 +527,6 @@
       "officialUrls": []
     },
     {
-      "name": "ゴールドカレー 中野坂上店",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 3,
-      "visitorNotes": 0,
-      "officialUrls": []
-    },
-    {
       "name": "梅翁総本舗",
       "status": "pending_review",
       "officialItems": 0,
@@ -855,14 +847,6 @@
       "officialUrls": []
     },
     {
-      "name": "Brew Parlor 3615",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 0,
-      "visitorNotes": 0,
-      "officialUrls": []
-    },
-    {
       "name": "麻布 香雅堂",
       "status": "pending_review",
       "officialItems": 0,
@@ -872,14 +856,6 @@
     },
     {
       "name": "AFRIKA ROSE/アフリカの花屋",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 0,
-      "visitorNotes": 0,
-      "officialUrls": []
-    },
-    {
-      "name": "フランス菓子CADOT",
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
