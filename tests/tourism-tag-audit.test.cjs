@@ -183,7 +183,7 @@ test('actual homepage recommendation cards generate canonical links in all four 
 });
 test('classification migration preserves visits and official items', () => {
   const shops=data.spots.filter(s=>getType(s)==='shop');
-  assert.equal(shops.length,276);
+  assert.equal(shops.length,275);
   for (const s of shops) assert.ok(!s.menu || s.menu.every(m=>m.kind!=='note'),s.name);
   const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
   assert.equal(audit.reclassified.length,14);
@@ -677,4 +677,12 @@ test('失效景点保留原址身份并移除过时访问信息', () => {
   assert.match(find('日比谷公園大音楽堂（日比谷野音）').hours_i18n.ja,/使用休止/);
   assert.match(find('文京シビックセンター 25階 展望ラウンジ').desc_i18n.ja,/2026年11月30日/);
   assert.match(find('文京シビックセンター 25階 展望ラウンジ').hours_i18n.ja,/2026年12月20日/);
+});
+
+
+test('identity review retains only current visitor destinations',()=>{
+ const audit=JSON.parse(read('data/core/tourism_identity_review_batch04.json'));
+ for(const r of audit.records){assert.ok(r.sources.length);if(r.currentName)assert.ok(data.spots.some(s=>s.name===r.currentName));if(r.name!==r.currentName)assert.ok(!data.spots.some(s=>s.name===r.name));}
+ assert.equal(find('山古志本舗 和光本店').address,'埼玉県和光市本町3-13');
+ assert.equal(find('Tir na nÓg（ティルナノーグ）').menu[0].price,'1,800円');
 });

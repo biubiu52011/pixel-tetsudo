@@ -1,0 +1,307 @@
+{
+  "base": "0c082a494443296cba0c50b36b543ff0654201f2",
+  "reviewedAt": "2026-12-05",
+  "records": [
+    {
+      "name": "駅前商店ひまわり",
+      "previous": {
+        "name": "駅前商店ひまわり",
+        "coord": [
+          35.787967,
+          139.612902
+        ],
+        "dist": "有楽町線・副都心線 和光市駅 徒歩1分",
+        "desc": "和光市駅前の地元密着店。和光市産野菜や独自開発の「ぴくる酢」・カステラなどお土産が人気。",
+        "tags": [
+          "all",
+          "shopping"
+        ],
+        "image": "../images/観光地/駅前商店ひまわり.jpg",
+        "hours": {
+          "ja": "10:30～19:30（土・日・祝祭日休）",
+          "zh": "10:30–19:30（周六、日、节假日休）",
+          "en": "10:30–19:30 (closed Sat, Sun, holidays)",
+          "ko": "10:30~19:30 (토·일·공휴일 휴무)"
+        },
+        "fee": "商品は実費",
+        "name_i18n": {
+          "ja": "駅前商店ひまわり",
+          "zh": "站前商店向日葵",
+          "en": "Ekimae Shōten Himawari",
+          "ko": "에키마에 상점 히마와리"
+        },
+        "desc_i18n": {
+          "ja": "和光市駅前の地元密着店。和光市産野菜や独自開発の「ぴくる酢」・カステラなどお土産が人気。",
+          "zh": "和光市站前的本地店，和光产蔬菜与自研\"醋腌菜\"、蜂蜜蛋糕等伴手礼受欢迎。",
+          "en": "A local shop by Wakōda Station; local vegetables and original souvenirs like \"pickle-vinegar\" and castella are popular.",
+          "ko": "와코시 역 앞 지역 밀착 가게. 와코시 산 채소와 자체 개발 「피쿠르스」·카스테라 등 기념품 인기."
+        },
+        "hours_i18n": {
+          "ja": "10:30～19:30（土・日・祝祭日休）",
+          "zh": "10:30–19:30（周六、日、节假日休）",
+          "en": "10:30–19:30 (closed Sat, Sun, holidays)",
+          "ko": "10:30~19:30 (토·일·공휴일 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "商品は実費",
+          "zh": "商品实付",
+          "en": "Goods at own cost",
+          "ko": "상품 실비"
+        },
+        "address": "埼玉県和光市丸山台一丁目"
+      },
+      "sources": [
+        "https://www.city.wako.lg.jp/pr/pr-info/1009842.html",
+        "https://www.yamakoshihonpo.com/wako.html",
+        "https://findmy.tokyo/challenge/246"
+      ],
+      "reason": "Same address rebranded; old facade cannot be used as current photo; retain existing coordinate because historical and current address match, coordinate not independently re-geocoded.",
+      "currentName": "山古志本舗 和光本店"
+    },
+    {
+      "name": "Iron Fairies",
+      "previous": {
+        "name": "Iron Fairies",
+        "coord": [
+          35.670291,
+          139.765624
+        ],
+        "dist": "銀座駅・東銀座駅から徒歩3〜4分",
+        "desc": "銀座の地下に広がる異世界バー。無数の鉄の妖精や鍵が非日常を演出し、フォトジェニックなカクテルが人気。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/Iron Fairies.jpg",
+        "hours": "月〜土 19:00〜翌4:00、日 18:00〜23:30／年中無休",
+        "fee": "1,700円〜",
+        "name_i18n": {
+          "ja": "Iron Fairies",
+          "zh": "Iron Fairies",
+          "en": "Iron Fairies",
+          "ko": "아이언 페어리스"
+        },
+        "desc_i18n": {
+          "ja": "銀座の地下に広がる異世界バー。無数の鉄の妖精や鍵が非日常を演出し、フォトジェニックなカクテルが人気。",
+          "zh": "银座地下异世界酒吧，无数铁妖精与钥匙营造非日常感，出片鸡尾酒受欢迎。",
+          "en": "An otherworldly basement bar in Ginza where countless iron fairies and keys set a surreal scene, famous for photogenic cocktails.",
+          "ko": "긴자 지하에 펼쳐지는 이세계 바, 수많은 철 요정과 열쇠가 비일상을 연출, 포토제닉한 칵테일 인기."
+        },
+        "hours_i18n": {
+          "ja": "月〜土 19:00〜翌4:00、日 18:00〜23:30／年中無休",
+          "zh": "周一~周六19:00~次日4:00，周日18:00~23:30／全年无休",
+          "en": "Mon-Sat 19:00-4:00, Sun 18:00-23:30 / open daily",
+          "ko": "월~토 19:00~익일 4:00, 일 18:00~23:30 / 연중무휴"
+        },
+        "fee_i18n": {
+          "ja": "1,700円〜",
+          "zh": "1,700日元〜",
+          "en": "from ¥1,700",
+          "ko": "1,700엔〜"
+        },
+        "address": "東京都中央区銀座5-9-5 チアーズ銀座B1F",
+        "menu": [
+          {
+            "item": "ピンクオクトパス（カクテル）",
+            "price": "1,700円",
+            "cover": "../images/観光地/Iron Fairies.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "サラミ盛り合わせ",
+            "price": "1,600円",
+            "cover": "../images/観光地/Iron Fairies.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ピンクオクトパス（カクテル）",
+            "zh": "粉色章鱼（鸡尾酒）",
+            "en": "Pink Octopus (cocktail)",
+            "ko": "핑크 옥토퍼스(칵테일)"
+          },
+          {
+            "ja": "サラミ盛り合わせ",
+            "zh": "萨拉米拼盘",
+            "en": "Assorted salami plate",
+            "ko": "살라미 모둠"
+          }
+        ]
+      },
+      "sources": [
+        "https://www.tirnanog-ginza.com/access.html",
+        "https://ironfairiesjapan.owst.jp/",
+        "https://tabelog.com/tokyo/A1301/A130101/13192334/",
+        "https://www.locationbox.metro.tokyo.lg.jp/catalog/5486/"
+      ],
+      "reason": "Same physical venue, former name replaced. Existing venue cover retained as same-location imagery, not represented as product photography.",
+      "currentName": "Tir na nÓg（ティルナノーグ）"
+    },
+    {
+      "name": "麺昇 神の手",
+      "previous": {
+        "name": "麺昇 神の手",
+        "coord": [
+          35.7096875,
+          139.6665243
+        ],
+        "dist": "中野駅 北口 ふれあいロード内",
+        "desc": "中野駅北口のふれあいロードに2025年4月に移転した、ラーメンと鉄板焼きを融合させた店。名物「四川風辛味噌ラーメン 赤」はフランベの炎が迫力満点。深夜まで営業。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/麺昇 神の手.jpg",
+        "hours": {
+          "ja": "月〜木・日 17:00〜翌3:00 / 金・土 17:00〜翌5:00（ラスト30分前）",
+          "zh": "周一至四·日 17:00-次日3:00 / 周五·六 17:00-次日5:00（最后点单提前30分钟）",
+          "en": "Mon–Thu & Sun 17:00–3:00 / Fri–Sat 17:00–5:00 (last order 30 min before)",
+          "ko": "월~목·일 17:00~익일 3:00 / 금·토 17:00~익일 5:00 (라스트 30분 전)"
+        },
+        "fee": "ラーメン 900円〜",
+        "name_i18n": {
+          "ja": "麺昇 神の手",
+          "zh": "面升 神之手",
+          "en": "Mensho Kaminote",
+          "ko": "멘쇼 가미노테"
+        },
+        "desc_i18n": {
+          "ja": "中野駅北口のふれあいロードに2025年4月に移転した、ラーメンと鉄板焼きを融合させた店。名物「四川風辛味噌ラーメン 赤」はフランベの炎が迫力満点。深夜まで営業。",
+          "zh": "2025年4月迁至中野站北口交流路（ふれあいロード）的拉面×铁板烧融合店。招牌\"四川风辣味噌拉面 赤\"的点火表演极具魄力，营业至深夜。",
+          "en": "Fusing ramen and teppanyaki, this shop relocated in April 2025 to Fureai Road at Nakano Station's north exit. Its Sichuan-style spicy-miso ramen \"Aka\" dazzles with a flambé flame, and it stays open late.",
+          "ko": "나카노역 북쪽 출구 후레아이로드로 2025년 4월 이전한 라멘×테판야키 융합점이에요. 명물 \"사천식 매운 된장라멘 아카\"는 플람베 불길이 압권이고 심야까지 영업해요."
+        },
+        "hours_i18n": {
+          "ja": "月〜木・日 17:00〜翌3:00 / 金・土 17:00〜翌5:00（ラスト30分前）",
+          "zh": "周一至四·日 17:00-次日3:00 / 周五·六 17:00-次日5:00（最后点单提前30分钟）",
+          "en": "Mon–Thu & Sun 17:00–3:00 / Fri–Sat 17:00–5:00 (last order 30 min before)",
+          "ko": "월~목·일 17:00~익일 3:00 / 금·토 17:00~익일 5:00 (라스트 30분 전)"
+        },
+        "fee_i18n": {
+          "ja": "ラーメン 900円〜",
+          "zh": "拉面 900日元起",
+          "en": "Ramen from ¥900",
+          "ko": "라멘 900엔~"
+        },
+        "address": "東京都中野区中野5-50-4 リカムビル10 1F",
+        "menu": [
+          {
+            "item": "神の手「赤」（四川風辛味噌）",
+            "price": "900円",
+            "cover": "../images/観光地/麺昇 神の手.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "餃子",
+            "price": "480円",
+            "cover": "../images/観光地/麺昇 神の手.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "天国増し（辛さ増し）",
+            "price": "200円",
+            "cover": "../images/観光地/麺昇 神の手.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "神の手「赤」（四川風辛味噌）",
+            "zh": "神之手「赤」（四川风辣味噌）",
+            "en": "Kaminote \"Aka\" (Sichuan spicy miso)",
+            "ko": "가미노테 「아카」(사천식 매운 된장)"
+          },
+          {
+            "ja": "餃子",
+            "zh": "饺子",
+            "en": "Gyoza",
+            "ko": "교자"
+          },
+          {
+            "ja": "天国増し（辛さ増し）",
+            "zh": "天国增量（加辣）",
+            "en": "Spice boost (extra heat)",
+            "ko": "천국 추가(맵기 추가)"
+          }
+        ]
+      },
+      "sources": [
+        "https://mensyou-kaminote.com/page/2",
+        "https://page.line.me/632geynq",
+        "https://tabelog.com/tokyo/A1319/A131902/13306726/"
+      ],
+      "reason": "Already migrated in source. Current hours conflict by source; use qualified merchant-managed listing and avoid inventing coordinate updates.",
+      "currentName": "麺昇 神の手"
+    },
+    {
+      "name": "10minutes（テンミニッツ）",
+      "previous": {
+        "name": "10minutes（テンミニッツ）",
+        "coord": [
+          35.727709,
+          139.706084
+        ],
+        "dist": "丸ノ内・有楽町・副都心線 池袋駅 徒歩7分",
+        "desc": "池袋の住宅街に突然現れたおしゃれな釣具屋。ハンドメイドルアーや普段使いできるウェアが並ぶ。",
+        "tags": [
+          "all",
+          "shopping"
+        ],
+        "image": "../images/観光地/10minutes（テンミニッツ）.jpg",
+        "hours": {
+          "ja": "月～金 12:00～21:00／土日祝 11:00～19:00（無休）",
+          "zh": "周一～五 12:00–21:00／周末祝 11:00–19:00（无休）",
+          "en": "Mon–Fri 12:00–21:00 / Sat–Sun & hol 11:00–19:00 (open daily)",
+          "ko": "월~금 12:00~21:00/주말·공휴 11:00~19:00 (연중무휴)"
+        },
+        "fee": "商品は実費",
+        "name_i18n": {
+          "ja": "10minutes（テンミニッツ）",
+          "zh": "10minutes",
+          "en": "10minutes",
+          "ko": "텐미닛츠"
+        },
+        "desc_i18n": {
+          "ja": "池袋の住宅街に突然現れたおしゃれな釣具屋。ハンドメイドルアーや普段使いできるウェアが並ぶ。",
+          "zh": "池袋住宅区突然出现的时尚渔具店，陈列手工拟饵与日常可穿的服饰。",
+          "en": "A stylish fishing-tackle shop that pops up in an Ikebukuro residential area, with handmade lures and wearable gear.",
+          "ko": "이케부쿠론 주택가에 불쑥 나타난 세련된 낚시점. 핸드메이드 루어와 평소 입을 웨어가 진열."
+        },
+        "hours_i18n": {
+          "ja": "月～金 12:00～21:00／土日祝 11:00～19:00（無休）",
+          "zh": "周一～五 12:00–21:00／周末祝 11:00–19:00（无休）",
+          "en": "Mon–Fri 12:00–21:00 / Sat–Sun & hol 11:00–19:00 (open daily)",
+          "ko": "월~금 12:00~21:00/주말·공휴 11:00~19:00 (연중무휴)"
+        },
+        "fee_i18n": {
+          "ja": "商品は実費",
+          "zh": "商品实付",
+          "en": "Goods at own cost",
+          "ko": "상품 실비"
+        },
+        "address": "東京都豊島区西池袋2-35-9"
+      },
+      "sources": [
+        "https://10minutes-home.com/shop-information/",
+        "https://10minutes-home.com/2023/11/01/%E7%A7%BB%E8%BB%A2%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+        "https://www.10minutes-tokyo.com/view/company"
+      ],
+      "reason": "Ikebukuro physical store closed 2023-11-30; Iruma address exists but walk-in accessibility and precise coordinates unverified. Retire old visitor destination, not a claim that business permanently closed.",
+      "currentName": null,
+      "newAddress": "埼玉県入間市野田324-18",
+      "disposition": "retired_pending_public_access_verification"
+    }
+  ],
+  "totals": {
+    "spots": 505,
+    "shops": 275,
+    "notes": 80,
+    "verified": 19,
+    "unverified": 371,
+    "reviewedShops": 7,
+    "reportedClosed": 0,
+    "noteOnly": 147
+  }
+}

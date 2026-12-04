@@ -232,7 +232,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   }
   assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 393,
     'all active source-backed and historical product records have image references');
-  assert.equal(sourceBackedCount, 20, 'first seven reviewed shops supply 20 official-source entries');
+  assert.equal(sourceBackedCount, 22, 'eight reviewed shops supply 22 official-source entries');
   assert.equal(productPhotoCount, 75, 'all valid product-specific photos are preserved');
   const migration = JSON.parse(source('data/core/tourism_content_cleanup_batch04.json'));
   assert.equal(migration.changes.length, 715, 'all remaining historical notes archived');
@@ -240,13 +240,14 @@ test('recommendations and practical visit notes are separate and generated snaps
   assert.equal(migration.changes.filter(c => c.disposition === 'archive_pending_review').length, 636);
   assert.equal(migration.changes.filter(c => c.previous.coverRole === 'illustration').length, 9);
   const byName = new Map(data.spots.map(s => [s.name,s]));
+  const relocated = new Map(JSON.parse(source('data/core/tourism_identity_review_batch04.json')).records.map(r=>[r.name,r.currentName]));
   const deleted = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
   for(const name of deleted) assert.ok(!byName.has(name),name+' must not be active');
   assert.ok(data.spots.every(s=>s.businessStatus!=='reported_closed'));
   for (const c of migration.changes) {
     for (const lang of ['ja','zh','en','ko']) assert.ok(c.previous_i18n[lang]);
     if (c.previous.cover) assert.ok(fs.existsSync(path.resolve(__dirname,'..',c.previous.cover.replace(/^\.\.\//,''))));
-    assert.ok(byName.has(c.name) || deleted.has(c.name), c.name);
+    assert.ok(byName.has(relocated.has(c.name) ? relocated.get(c.name) : c.name) || deleted.has(c.name) || (relocated.has(c.name) && relocated.get(c.name)===null), c.name);
   }
   // Reconstruct active notes by applying source-reviewed changes to the immutable archive.
   const expectedNotes = new Map();
@@ -698,7 +699,7 @@ test('batch 02 removes generic time and duplicate prices from source while retai
  const audit=JSON.parse(source('data/core/tourism_content_cleanup_batch02.json'));
  assert.equal(audit.changes.length,225);
  const removed = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
- for(const c of audit.changes){assert.ok(c.previous);assert.ok(c.previous_i18n);const x=data.spots.find(s=>s.name===c.name);if(removed.has(c.name)){assert.equal(x,undefined,c.name);continue;}assert.ok(x,c.name);assert.equal(x[c.field],undefined,c.name);assert.equal(x[c.field+'_i18n'],undefined,c.name);assert.ok(x.hours,c.name);}
+ for(const c of audit.changes){assert.ok(c.previous);assert.ok(c.previous_i18n);const moved=JSON.parse(source('data/core/tourism_identity_review_batch04.json')).records.find(r=>r.name===c.name);const x=data.spots.find(s=>s.name===(moved?moved.currentName:c.name));if(moved && !moved.currentName){assert.equal(x,undefined,c.name);continue;}if(removed.has(c.name)){assert.equal(x,undefined,c.name);continue;}assert.ok(x,c.name);assert.equal(x[c.field],undefined,c.name);assert.equal(x[c.field+'_i18n'],undefined,c.name);assert.ok(x.hours,c.name);}
  const x=data.spots.find(s=>s.name==='LUSH-COFFEE Roaster Laboratory');assert.ok(x.menu.some(m=>m.item==='カフェラテ'&&m.price==='560円〜'));assert.ok(x.menu.some(m=>m.item==='プリン'&&m.price==='630円'));
 });
 
