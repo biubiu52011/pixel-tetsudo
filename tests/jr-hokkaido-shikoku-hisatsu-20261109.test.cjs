@@ -19,14 +19,16 @@ test('JR Hokkaido, Shikoku and Hisatsu topology is registered without fabricated
     assert.ok(line.stations.length >= 2, id);
     // The reconstructed Furano topology has no verified running times.
     // Do not invent per-segment durations simply to satisfy a legacy assertion.
-    if (id === 'Furano') {
+    if (['Furano', 'Sekisho', 'Sassho'].includes(id)) {
       assert.deepEqual(line.durations, [], id);
       assert.equal(line.durationTotalMin, null, id);
       assert.equal(line.sourceQuality, 'official_station_order_third_party_coords', id);
-      assert.equal(line.stations.length, 17, id);
+      if (id === 'Furano') {
+        assert.equal(line.stations.length, 17, id);
       assert.equal(line.topologyAudit.seasonalStation.status, 'seasonal_only', id);
       assert.equal(line.topologyAudit.seasonalStation.runtimeAuthorized, false, id);
-      assert.ok(!line.stations.includes('Lavender-Farm'), id);
+        assert.ok(!line.stations.includes('Lavender-Farm'), id);
+      }
     } else {
       assert.equal(line.durations.length, line.stations.length - 1, id);
     }
@@ -60,4 +62,34 @@ test('regional railway IDs stay topology-only in the ODPT resolver', () => {
     assert.match(source, new RegExp(`"${id}": "JR-(?:Hokkaido|Shikoku|Kyushu)"`), id);
     assert.match(source, new RegExp(`"${id}": "[A-Za-z]+"`), `${id} railway alias`);
   }
+});
+
+test('L-04B: current Sekisho and Sassho physical topology, station coordinates and distinct Oiwake identity', () => {
+  assert.deepEqual(data.lines.Sekisho.stations, ["Minami-Chitose","Oiwake-Hokkaido","Kawabata","Shin-Yubari","Shimukappu","Tomamu","Shintoku"]);
+  assert.deepEqual(data.lines.Sassho.stations, ["Soen","Hachiken","Shinkawa-Hokkaido","Shin-Kotoni","Taihei","Yurigahara","Shinoro","Takuhoku","Ainosato-Kyoikudai","Ainosato-Koen","Royce-Town","Futomi-Hokkaido","Tobetsu","Hokkaido-Iryodaigaku"]);
+  assert.deepEqual(data.stations["Minami-Chitose"], {lat:42.808272,lng:141.675186});
+  assert.deepEqual(data.stations["Oiwake-Hokkaido"], {lat:42.873261,lng:141.810714});
+  assert.deepEqual(data.stations["Kawabata"], {lat:42.914722,lng:141.894792});
+  assert.deepEqual(data.stations["Shin-Yubari"], {lat:42.936597,lng:142.036586});
+  assert.deepEqual(data.stations["Shimukappu"], {lat:42.993039,lng:142.400081});
+  assert.deepEqual(data.stations["Tomamu"], {lat:43.055925,lng:142.6109});
+  assert.deepEqual(data.stations["Shintoku"], {lat:43.082419,lng:142.832489});
+  assert.deepEqual(data.stations["Soen"], {lat:43.070981,lng:141.331358});
+  assert.deepEqual(data.stations["Hachiken"], {lat:43.085956,lng:141.319083});
+  assert.deepEqual(data.stations["Shinkawa-Hokkaido"], {lat:43.098167,lng:141.323444});
+  assert.deepEqual(data.stations["Shin-Kotoni"], {lat:43.113083,lng:141.33525});
+  assert.deepEqual(data.stations["Taihei"], {lat:43.123864,lng:141.349097});
+  assert.deepEqual(data.stations["Yurigahara"], {lat:43.131403,lng:141.360722});
+  assert.deepEqual(data.stations["Shinoro"], {lat:43.145144,lng:141.364383});
+  assert.deepEqual(data.stations["Takuhoku"], {lat:43.155597,lng:141.381117});
+  assert.deepEqual(data.stations["Ainosato-Kyoikudai"], {lat:43.155283,lng:141.398319});
+  assert.deepEqual(data.stations["Ainosato-Koen"], {lat:43.161219,lng:141.413272});
+  assert.deepEqual(data.stations["Royce-Town"], {lat:43.179589,lng:141.436236});
+  assert.deepEqual(data.stations["Futomi-Hokkaido"], {lat:43.189711,lng:141.44865});
+  assert.deepEqual(data.stations["Tobetsu"], {lat:43.222331,lng:141.514597});
+  assert.deepEqual(data.stations["Hokkaido-Iryodaigaku"], {lat:43.230922,lng:141.549883});
+  assert.ok(data.stationLines.Oiwake.includes('OuMain'));
+  assert.ok(!data.stationLines.Oiwake.includes('Sekisho'));
+  assert.ok(data.stationLines['Oiwake-Hokkaido'].includes('MuroranMain'));
+  assert.ok(!data.lines.Sassho.stations.includes('JR-HakodateMain-008'));
 });

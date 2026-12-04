@@ -32044,12 +32044,6 @@
     "ko": "후라노",
     "en": "Furano"
   },
-  "JR-NemuroMain-003": {
-    "ja": "新得",
-    "zh": "新得",
-    "ko": "신토쿠",
-    "en": "Shintoku"
-  },
   "JR-NemuroMain-004": {
     "ja": "帯広",
     "zh": "帯広",
@@ -32091,12 +32085,6 @@
     "zh": "恵庭",
     "ko": "에니와",
     "en": "Eniwa"
-  },
-  "JR-Chitose-007": {
-    "ja": "南千歳",
-    "zh": "南千歳",
-    "ko": "미나미치토세",
-    "en": "Minami-Chitose"
   },
   "JR-Chitose-008": {
     "ja": "新千歳空港",
@@ -32145,24 +32133,6 @@
     "zh": "室蘭",
     "ko": "무로란",
     "en": "Muroran"
-  },
-  "JR-Sekisho-003": {
-    "ja": "新夕張",
-    "zh": "新夕張",
-    "ko": "신유바리",
-    "en": "Shin-Yubari"
-  },
-  "JR-Sekisho-004": {
-    "ja": "占冠",
-    "zh": "占冠",
-    "ko": "시무캇푸",
-    "en": "Shimukappu"
-  },
-  "JR-Sekisho-005": {
-    "ja": "トマム",
-    "zh": "托马姆",
-    "ko": "토마무",
-    "en": "Tomamu"
   },
   "Kaguraoka": {
     "ja": "神楽岡",
@@ -32319,36 +32289,6 @@
     "zh": "美幌",
     "ko": "비호로",
     "en": "Bihoro"
-  },
-  "JR-Sassho-002": {
-    "ja": "桑園",
-    "zh": "桑園",
-    "ko": "소엔",
-    "en": "Soen"
-  },
-  "JR-Sassho-003": {
-    "ja": "新琴似",
-    "zh": "新琴似",
-    "ko": "신코토니",
-    "en": "Shin-Kotoni"
-  },
-  "JR-Sassho-004": {
-    "ja": "あいの里公園",
-    "zh": "爱之里公园",
-    "ko": "아이노사토코엔",
-    "en": "Ainosato-Koen"
-  },
-  "JR-Sassho-005": {
-    "ja": "石狩当別",
-    "zh": "石狩当別",
-    "ko": "이시카리토베츠",
-    "en": "Ishikari-Tobetsu"
-  },
-  "JR-Sassho-006": {
-    "ja": "北海道医療大学",
-    "zh": "北海道医療大学",
-    "ko": "홋카이도이료다이가쿠",
-    "en": "Hokkaido-Iryodaigaku"
   },
   "Yufutsu": {
     "ja": "勇払",
@@ -34221,5 +34161,131 @@
     "zh": "学田",
     "ko": "가쿠덴",
     "en": "Gakuden"
+  },
+  "Minami-Chitose": {
+    "ja": "南千歳",
+    "zh": "南千岁",
+    "ko": "미나미치토세",
+    "en": "Minami-Chitose"
+  },
+  "Oiwake-Hokkaido": {
+    "ja": "追分",
+    "zh": "追分",
+    "ko": "오이와케",
+    "en": "Oiwake"
+  },
+  "Kawabata": {
+    "ja": "川端",
+    "zh": "川端",
+    "ko": "가와바타",
+    "en": "Kawabata"
+  },
+  "Shin-Yubari": {
+    "ja": "新夕張",
+    "zh": "新夕张",
+    "ko": "신유바리",
+    "en": "Shin-Yubari"
+  },
+  "Shimukappu": {
+    "ja": "占冠",
+    "zh": "占冠",
+    "ko": "시무캇푸",
+    "en": "Shimukappu"
+  },
+  "Tomamu": {
+    "ja": "トマム",
+    "zh": "托马姆",
+    "ko": "토마무",
+    "en": "Tomamu"
+  },
+  "Shintoku": {
+    "ja": "新得",
+    "zh": "新得",
+    "ko": "신토쿠",
+    "en": "Shintoku"
+  },
+  "Soen": {
+    "ja": "桑園",
+    "zh": "桑园",
+    "ko": "소엔",
+    "en": "Soen"
+  },
+  "Hachiken": {
+    "ja": "八軒",
+    "zh": "八轩",
+    "ko": "하치켄",
+    "en": "Hachiken"
+  },
+  "Shinkawa-Hokkaido": {
+    "ja": "新川",
+    "zh": "新川",
+    "ko": "신카와",
+    "en": "Shinkawa"
+  },
+  "Shin-Kotoni": {
+    "ja": "新琴似",
+    "zh": "新琴似",
+    "ko": "신코토니",
+    "en": "Shin-Kotoni"
+  },
+  "Taihei": {
+    "ja": "太平",
+    "zh": "太平",
+    "ko": "다이헤이",
+    "en": "Taihei"
+  },
+  "Yurigahara": {
+    "ja": "百合が原",
+    "zh": "百合原",
+    "ko": "유리가하라",
+    "en": "Yurigahara"
+  },
+  "Shinoro": {
+    "ja": "篠路",
+    "zh": "篠路",
+    "ko": "시노로",
+    "en": "Shinoro"
+  },
+  "Takuhoku": {
+    "ja": "拓北",
+    "zh": "拓北",
+    "ko": "다쿠호쿠",
+    "en": "Takuhoku"
+  },
+  "Ainosato-Kyoikudai": {
+    "ja": "あいの里教育大",
+    "zh": "爱之里教育大",
+    "ko": "아이노사토쿄이쿠다이",
+    "en": "Ainosato-Kyoikudai"
+  },
+  "Ainosato-Koen": {
+    "ja": "あいの里公園",
+    "zh": "爱之里公园",
+    "ko": "아이노사토코엔",
+    "en": "Ainosato-Koen"
+  },
+  "Royce-Town": {
+    "ja": "ロイズタウン",
+    "zh": "罗伊斯城",
+    "ko": "로이즈타운",
+    "en": "Royce' Town"
+  },
+  "Futomi-Hokkaido": {
+    "ja": "太美",
+    "zh": "太美",
+    "ko": "후토미",
+    "en": "Futomi"
+  },
+  "Tobetsu": {
+    "ja": "当別",
+    "zh": "当别",
+    "ko": "도베쓰",
+    "en": "Tobetsu"
+  },
+  "Hokkaido-Iryodaigaku": {
+    "ja": "北海道医療大学",
+    "zh": "北海道医疗大学",
+    "ko": "홋카이도이료다이가쿠",
+    "en": "Hokkaido-Iryodaigaku"
   }
 }

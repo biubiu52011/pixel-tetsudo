@@ -16402,7 +16402,6 @@
       "lat": 43.346872,
       "lng": 142.391281
     },
-    "JR-NemuroMain-003": {},
     "JR-NemuroMain-004": {},
     "JR-NemuroMain-006": {},
     "JR-NemuroMain-007": {},
@@ -16410,7 +16409,6 @@
     "JR-Chitose-003": {},
     "JR-Chitose-004": {},
     "JR-Chitose-005": {},
-    "JR-Chitose-007": {},
     "JR-Chitose-008": {},
     "JR-Chitose-009": {},
     "Tomakomai": {
@@ -16422,9 +16420,6 @@
     "JR-MuroranMain-004": {},
     "JR-MuroranMain-005": {},
     "JR-MuroranMain-006": {},
-    "JR-Sekisho-003": {},
-    "JR-Sekisho-004": {},
-    "JR-Sekisho-005": {},
     "Kaguraoka": {
       "lat": 43.744861,
       "lng": 142.358361
@@ -16463,11 +16458,6 @@
     "JR-SekihokuMain-004": {},
     "JR-SekihokuMain-005": {},
     "JR-SekihokuMain-006": {},
-    "JR-Sassho-002": {},
-    "JR-Sassho-003": {},
-    "JR-Sassho-004": {},
-    "JR-Sassho-005": {},
-    "JR-Sassho-006": {},
     "Yufutsu": {
       "lat": 42.63275069,
       "lng": 141.72762817
@@ -17855,6 +17845,90 @@
     "Gakuden": {
       "lat": 43.366239,
       "lng": 142.3861
+    },
+    "Minami-Chitose": {
+      "lat": 42.808272,
+      "lng": 141.675186
+    },
+    "Oiwake-Hokkaido": {
+      "lat": 42.873261,
+      "lng": 141.810714
+    },
+    "Kawabata": {
+      "lat": 42.914722,
+      "lng": 141.894792
+    },
+    "Shin-Yubari": {
+      "lat": 42.936597,
+      "lng": 142.036586
+    },
+    "Shimukappu": {
+      "lat": 42.993039,
+      "lng": 142.400081
+    },
+    "Tomamu": {
+      "lat": 43.055925,
+      "lng": 142.6109
+    },
+    "Shintoku": {
+      "lat": 43.082419,
+      "lng": 142.832489
+    },
+    "Soen": {
+      "lat": 43.070981,
+      "lng": 141.331358
+    },
+    "Hachiken": {
+      "lat": 43.085956,
+      "lng": 141.319083
+    },
+    "Shinkawa-Hokkaido": {
+      "lat": 43.098167,
+      "lng": 141.323444
+    },
+    "Shin-Kotoni": {
+      "lat": 43.113083,
+      "lng": 141.33525
+    },
+    "Taihei": {
+      "lat": 43.123864,
+      "lng": 141.349097
+    },
+    "Yurigahara": {
+      "lat": 43.131403,
+      "lng": 141.360722
+    },
+    "Shinoro": {
+      "lat": 43.145144,
+      "lng": 141.364383
+    },
+    "Takuhoku": {
+      "lat": 43.155597,
+      "lng": 141.381117
+    },
+    "Ainosato-Kyoikudai": {
+      "lat": 43.155283,
+      "lng": 141.398319
+    },
+    "Ainosato-Koen": {
+      "lat": 43.161219,
+      "lng": 141.413272
+    },
+    "Royce-Town": {
+      "lat": 43.179589,
+      "lng": 141.436236
+    },
+    "Futomi-Hokkaido": {
+      "lat": 43.189711,
+      "lng": 141.44865
+    },
+    "Tobetsu": {
+      "lat": 43.222331,
+      "lng": 141.514597
+    },
+    "Hokkaido-Iryodaigaku": {
+      "lat": 43.230922,
+      "lng": 141.549883
     }
   },
   "lines": {
@@ -54913,7 +54987,7 @@
       "stations": [
         "JR-HakodateMain-010",
         "Furano",
-        "JR-NemuroMain-003",
+        "Shintoku",
         "JR-NemuroMain-004",
         "JR-NemuroMain-005",
         "JR-NemuroMain-006",
@@ -54983,7 +55057,7 @@
         "JR-Chitose-004",
         "JR-Chitose-005",
         "Chitose",
-        "JR-Chitose-007",
+        "Minami-Chitose",
         "JR-Chitose-008",
         "JR-Chitose-009",
         "Tomakomai"
@@ -55041,7 +55115,7 @@
         "JR-MuroranMain-005",
         "JR-MuroranMain-006",
         "Tomakomai",
-        "Oiwake",
+        "Oiwake-Hokkaido",
         "JR-HakodateMain-009"
       ],
       "durations": [
@@ -55078,7 +55152,7 @@
       "nameJa": "石勝線",
       "nameEn": "Sekisho Line",
       "nameZh": "石胜线",
-      "nameKo": "Sekisho Line",
+      "nameKo": "세키쇼선",
       "name": "石勝線",
       "code": "K",
       "color": "#0072bc",
@@ -55086,33 +55160,50 @@
       "region": "Hokkaido Area",
       "type": "straight",
       "image": "",
-      "durationTotalMin": 132,
+      "durationTotalMin": null,
       "branchOf": null,
       "stations": [
-        "JR-Chitose-007",
-        "Oiwake",
-        "JR-Sekisho-003",
-        "JR-Sekisho-004",
-        "JR-Sekisho-005",
-        "JR-NemuroMain-003"
+        "Minami-Chitose",
+        "Oiwake-Hokkaido",
+        "Kawabata",
+        "Shin-Yubari",
+        "Shimukappu",
+        "Tomamu",
+        "Shintoku"
       ],
-      "durations": [
-        27,
-        27,
-        26,
-        26,
-        26
-      ],
+      "durations": [],
       "throughServices": [],
-      "transferStations": [],
+      "transferStations": [
+        {
+          "station": "Minami-Chitose",
+          "lineId": "Chitose",
+          "type": "in",
+          "note": "",
+          "toStation": "Minami-Chitose"
+        },
+        {
+          "station": "Oiwake-Hokkaido",
+          "lineId": "MuroranMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Oiwake-Hokkaido"
+        },
+        {
+          "station": "Shintoku",
+          "lineId": "NemuroMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Shintoku"
+        }
+      ],
       "serviceBoundaries": [],
-      "sourceQuality": "topology_verified_times_approximate",
+      "sourceQuality": "official_station_order_third_party_coords",
       "timetableDataStatus": "station_topology_only",
       "presentation": {
         "nameJa": "石勝線",
         "nameZh": "石胜线",
         "nameEn": "Sekisho Line",
-        "nameKo": "Sekisho Line",
+        "nameKo": "세키쇼선",
         "color": "#0072bc",
         "code": "K",
         "order": 4,
@@ -55121,6 +55212,14 @@
         ],
         "operatorGroup": "JR_HOKKAIDO",
         "colorStatus": "approximate_route_map"
+      },
+      "topologyAudit": {
+        "verifiedDate": "2026-12-04",
+        "operatingScopeSource": "https://www.jrhokkaido.co.jp/corporate/company/com_02.html",
+        "stationOrderSource": "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2910",
+        "coordinateSource": "https://www.desktoptetsu.com/jr-stations.htm",
+        "operatingDistanceKm": 132.4,
+        "note": "7 active passenger stations; former Yubari branch and closed stations excluded. Hokkaido Oiwake is distinct from Akita Oiwake. No timetable/vehicle admission."
       }
     },
     "Furano": {
@@ -55394,7 +55493,7 @@
       "nameJa": "札沼線",
       "nameEn": "Sassho Line",
       "nameZh": "札沼线",
-      "nameKo": "Sassho Line",
+      "nameKo": "삿쇼선",
       "name": "札沼線",
       "code": "G",
       "color": "#00a1e9",
@@ -55402,33 +55501,35 @@
       "region": "Hokkaido Area",
       "type": "straight",
       "image": "",
-      "durationTotalMin": 29,
+      "durationTotalMin": null,
       "branchOf": null,
       "stations": [
-        "JR-HakodateMain-008",
-        "JR-Sassho-002",
-        "JR-Sassho-003",
-        "JR-Sassho-004",
-        "JR-Sassho-005",
-        "JR-Sassho-006"
+        "Soen",
+        "Hachiken",
+        "Shinkawa-Hokkaido",
+        "Shin-Kotoni",
+        "Taihei",
+        "Yurigahara",
+        "Shinoro",
+        "Takuhoku",
+        "Ainosato-Kyoikudai",
+        "Ainosato-Koen",
+        "Royce-Town",
+        "Futomi-Hokkaido",
+        "Tobetsu",
+        "Hokkaido-Iryodaigaku"
       ],
-      "durations": [
-        6,
-        6,
-        6,
-        6,
-        5
-      ],
+      "durations": [],
       "throughServices": [],
       "transferStations": [],
       "serviceBoundaries": [],
-      "sourceQuality": "topology_verified_times_approximate",
+      "sourceQuality": "official_station_order_third_party_coords",
       "timetableDataStatus": "station_topology_only",
       "presentation": {
         "nameJa": "札沼線",
         "nameZh": "札沼线",
         "nameEn": "Sassho Line",
-        "nameKo": "Sassho Line",
+        "nameKo": "삿쇼선",
         "color": "#00a1e9",
         "code": "G",
         "order": 10,
@@ -55437,6 +55538,14 @@
         ],
         "operatorGroup": "JR_HOKKAIDO",
         "colorStatus": "approximate_route_map"
+      },
+      "topologyAudit": {
+        "verifiedDate": "2026-12-04",
+        "operatingScopeSource": "https://www.jrhokkaido.co.jp/corporate/company/com_02.html",
+        "stationOrderSource": "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2860",
+        "coordinateSource": "https://www.desktoptetsu.com/jr-stations.htm",
+        "operatingDistanceKm": 28.9,
+        "note": "14 active stations; physical start Soen, not Sapporo. Sapporo is a through-service destination over HakodateMain, whose physical topology is still incomplete. Current names Futomi/Tobetsu and Royce' Town included. Former section beyond Hokkaido-Iryodaigaku excluded. No timetable/vehicle admission."
       }
     },
     "HidakaMain": {
@@ -60933,7 +61042,7 @@
     "滝川": "JR-HakodateMain-010",
     "旭川": "Asahikawa",
     "富良野": "Furano",
-    "新得": "JR-NemuroMain-003",
+    "新得": "Shintoku",
     "帯広": "JR-NemuroMain-004",
     "釧路": "JR-NemuroMain-006",
     "厚岸": "JR-NemuroMain-007",
@@ -60941,7 +61050,7 @@
     "新札幌": "JR-Chitose-003",
     "北広島": "JR-Chitose-004",
     "恵庭": "JR-Chitose-005",
-    "南千歳": "JR-Chitose-007",
+    "南千歳": "Minami-Chitose",
     "新千歳空港": "JR-Chitose-008",
     "沼ノ端": "JR-Chitose-009",
     "苫小牧": "Tomakomai",
@@ -60950,9 +61059,9 @@
     "登別": "JR-MuroranMain-004",
     "東室蘭": "JR-MuroranMain-005",
     "室蘭": "JR-MuroranMain-006",
-    "新夕張": "JR-Sekisho-003",
-    "占冠": "JR-Sekisho-004",
-    "トマム": "JR-Sekisho-005",
+    "新夕張": "Shin-Yubari",
+    "占冠": "Shimukappu",
+    "トマム": "Tomamu",
     "神楽岡": "Kaguraoka",
     "美瑛": "Biei",
     "上富良野": "Kami-Furano",
@@ -60979,11 +61088,11 @@
     "遠軽": "JR-SekihokuMain-004",
     "北見": "JR-SekihokuMain-005",
     "美幌": "JR-SekihokuMain-006",
-    "桑園": "JR-Sassho-002",
-    "新琴似": "JR-Sassho-003",
-    "あいの里公園": "JR-Sassho-004",
-    "石狩当別": "JR-Sassho-005",
-    "北海道医療大学": "JR-Sassho-006",
+    "桑園": "Soen",
+    "新琴似": "Shin-Kotoni",
+    "あいの里公園": "Ainosato-Koen",
+    "石狩当別": "Tobetsu",
+    "北海道医療大学": "Hokkaido-Iryodaigaku",
     "勇払": "Yufutsu",
     "浜厚真": "Hama-Atsuma",
     "鵡川": "Mukawa",
@@ -61293,7 +61402,22 @@
     "西中": "Nishinaka",
     "鹿討": "Shikauchi",
     "学田": "Gakuden",
-    "千代ヶ岡": "Chiyogaoka"
+    "千代ヶ岡": "Chiyogaoka",
+    "追分（北海道）": "Oiwake-Hokkaido",
+    "川端": "Kawabata",
+    "八軒": "Hachiken",
+    "新川（北海道）": "Shinkawa-Hokkaido",
+    "新川": "Shinkawa-Hokkaido",
+    "太平": "Taihei",
+    "百合が原": "Yurigahara",
+    "篠路": "Shinoro",
+    "拓北": "Takuhoku",
+    "あいの里教育大": "Ainosato-Kyoikudai",
+    "ロイズタウン": "Royce-Town",
+    "太美（北海道）": "Futomi-Hokkaido",
+    "太美": "Futomi-Hokkaido",
+    "当別": "Tobetsu",
+    "石狩太美": "Futomi-Hokkaido"
   },
   "stationLines": {
     "Omiya": [
@@ -64220,12 +64344,9 @@
     "Kikuta": [
       "BanetsuWest"
     ],
-    "Abukumagawa": [],
     "Bandai-Atami": [
       "BanetsuWest"
     ],
-    "Nakayama-juku": [],
-    "Uwado": [],
     "Sekito": [
       "BanetsuWest"
     ],
@@ -64244,7 +64365,6 @@
     "Bandaimachi": [
       "BanetsuWest"
     ],
-    "Higashiyama-Koen": [],
     "Aizu-Wakamatsu": [
       "Tadami",
       "BanetsuWest"
@@ -64255,7 +64375,6 @@
     "Aizu-Hongo": [
       "Tadami"
     ],
-    "Aizu-Nagano": [],
     "Aotsu": [
       "Echigo"
     ],
@@ -64265,32 +64384,21 @@
     "Aizu-Kawaguchi": [
       "Tadami"
     ],
-    "Goka": [],
     "Shiokawa": [
       "BanetsuWest"
     ],
     "Aizu-Toyokawa": [
       "BanetsuWest"
     ],
-    "Ubaido": [],
-    "Aizu-Yanagizu": [],
-    "Godo": [],
     "Hayato": [
       "Nippo"
     ],
-    "Aizu-Mitsuiwa": [],
-    "Aizu-Ashizawa": [],
     "Aizu-Hinohara": [
       "Tadami"
     ],
-    "Aizu-Yahata": [],
-    "Echigo-Ichinotsubo": [],
-    "Magoshita": [],
     "Saruwada": [
       "BanetsuWest"
     ],
-    "Gozu": [],
-    "Kita-Gozu": [],
     "Niitsu": [
       "Shinetsu",
       "Uetsu",
@@ -66240,9 +66348,7 @@
     ],
     "Oiwake": [
       "OuMain",
-      "Oga",
-      "MuroranMain",
-      "Sekisho"
+      "Oga"
     ],
     "Ougo": [
       "OuMain"
@@ -67453,7 +67559,6 @@
     "Tsugaru-Futamata": [
       "Tsugaru"
     ],
-    "Mutsu-Morita": [],
     "Aoi": [
       "TsukubaExpress"
     ],
@@ -67710,7 +67815,6 @@
     "Sasanogawa": [
       "Yamagata"
     ],
-    "Akaiwa": [],
     "Mogami-Kinenkan-mae": [
       "Yamagata"
     ],
@@ -75209,8 +75313,7 @@
     ],
     "JR-HakodateMain-008": [
       "HakodateMain",
-      "Chitose",
-      "Sassho"
+      "Chitose"
     ],
     "JR-HakodateMain-009": [
       "HakodateMain",
@@ -75226,73 +75329,13 @@
       "SoyaMain"
     ],
     "Furano": [
-      "NemuroMain",
-      "Furano"
-    ],
-    "JR-NemuroMain-003": [
-      "NemuroMain",
-      "Sekisho"
-    ],
-    "JR-NemuroMain-004": [
+      "Furano",
       "NemuroMain"
-    ],
-    "Ikeda": [],
-    "JR-NemuroMain-006": [
-      "NemuroMain"
-    ],
-    "JR-NemuroMain-007": [
-      "NemuroMain"
-    ],
-    "JR-NemuroMain-008": [
-      "NemuroMain"
-    ],
-    "JR-Chitose-003": [
-      "Chitose"
-    ],
-    "JR-Chitose-004": [
-      "Chitose"
-    ],
-    "JR-Chitose-005": [
-      "Chitose"
-    ],
-    "JR-Chitose-007": [
-      "Chitose",
-      "Sekisho"
-    ],
-    "JR-Chitose-008": [
-      "Chitose"
-    ],
-    "JR-Chitose-009": [
-      "Chitose"
     ],
     "Tomakomai": [
+      "HidakaMain",
       "Chitose",
-      "MuroranMain",
-      "HidakaMain"
-    ],
-    "JR-MuroranMain-002": [
       "MuroranMain"
-    ],
-    "JR-MuroranMain-003": [
-      "MuroranMain"
-    ],
-    "JR-MuroranMain-004": [
-      "MuroranMain"
-    ],
-    "JR-MuroranMain-005": [
-      "MuroranMain"
-    ],
-    "JR-MuroranMain-006": [
-      "MuroranMain"
-    ],
-    "JR-Sekisho-003": [
-      "Sekisho"
-    ],
-    "JR-Sekisho-004": [
-      "Sekisho"
-    ],
-    "JR-Sekisho-005": [
-      "Sekisho"
     ],
     "Kaguraoka": [
       "Furano"
@@ -75375,21 +75418,6 @@
     ],
     "JR-SekihokuMain-006": [
       "SekihokuMain"
-    ],
-    "JR-Sassho-002": [
-      "Sassho"
-    ],
-    "JR-Sassho-003": [
-      "Sassho"
-    ],
-    "JR-Sassho-004": [
-      "Sassho"
-    ],
-    "JR-Sassho-005": [
-      "Sassho"
-    ],
-    "JR-Sassho-006": [
-      "Sassho"
     ],
     "Yufutsu": [
       "HidakaMain"
@@ -75544,9 +75572,6 @@
     ],
     "JR-Uchiko-003": [
       "Uchiko"
-    ],
-    "JR-NemuroMain-005": [
-      "NemuroMain"
     ],
     "JRC-TokaidoCentral-025": [
       "TokaidoCentral"
@@ -76409,6 +76434,117 @@
     ],
     "Gakuden": [
       "Furano"
+    ],
+    "Minami-Chitose": [
+      "Sekisho",
+      "Chitose"
+    ],
+    "Oiwake-Hokkaido": [
+      "Sekisho",
+      "MuroranMain"
+    ],
+    "Kawabata": [
+      "Sekisho"
+    ],
+    "Shin-Yubari": [
+      "Sekisho"
+    ],
+    "Shimukappu": [
+      "Sekisho"
+    ],
+    "Tomamu": [
+      "Sekisho"
+    ],
+    "Shintoku": [
+      "Sekisho",
+      "NemuroMain"
+    ],
+    "Soen": [
+      "Sassho"
+    ],
+    "Hachiken": [
+      "Sassho"
+    ],
+    "Shinkawa-Hokkaido": [
+      "Sassho"
+    ],
+    "Shin-Kotoni": [
+      "Sassho"
+    ],
+    "Taihei": [
+      "Sassho"
+    ],
+    "Yurigahara": [
+      "Sassho"
+    ],
+    "Shinoro": [
+      "Sassho"
+    ],
+    "Takuhoku": [
+      "Sassho"
+    ],
+    "Ainosato-Kyoikudai": [
+      "Sassho"
+    ],
+    "Ainosato-Koen": [
+      "Sassho"
+    ],
+    "Royce-Town": [
+      "Sassho"
+    ],
+    "Futomi-Hokkaido": [
+      "Sassho"
+    ],
+    "Tobetsu": [
+      "Sassho"
+    ],
+    "Hokkaido-Iryodaigaku": [
+      "Sassho"
+    ],
+    "JR-NemuroMain-004": [
+      "NemuroMain"
+    ],
+    "JR-NemuroMain-005": [
+      "NemuroMain"
+    ],
+    "JR-NemuroMain-006": [
+      "NemuroMain"
+    ],
+    "JR-NemuroMain-007": [
+      "NemuroMain"
+    ],
+    "JR-NemuroMain-008": [
+      "NemuroMain"
+    ],
+    "JR-Chitose-003": [
+      "Chitose"
+    ],
+    "JR-Chitose-004": [
+      "Chitose"
+    ],
+    "JR-Chitose-005": [
+      "Chitose"
+    ],
+    "JR-Chitose-008": [
+      "Chitose"
+    ],
+    "JR-Chitose-009": [
+      "Chitose"
+    ],
+    "JR-MuroranMain-002": [
+      "MuroranMain"
+    ],
+    "JR-MuroranMain-003": [
+      "MuroranMain"
+    ],
+    "JR-MuroranMain-004": [
+      "MuroranMain"
+    ],
+    "JR-MuroranMain-005": [
+      "MuroranMain"
+    ],
+    "JR-MuroranMain-006": [
+      "MuroranMain"
     ]
   },
   "lineStationOrder": {
@@ -82131,7 +82267,7 @@
     "NemuroMain": {
       "JR-HakodateMain-010": 0,
       "Furano": 1,
-      "JR-NemuroMain-003": 2,
+      "Shintoku": 2,
       "JR-NemuroMain-004": 3,
       "JR-NemuroMain-005": 4,
       "JR-NemuroMain-006": 5,
@@ -82145,7 +82281,7 @@
       "JR-Chitose-004": 3,
       "JR-Chitose-005": 4,
       "Chitose": 5,
-      "JR-Chitose-007": 6,
+      "Minami-Chitose": 6,
       "JR-Chitose-008": 7,
       "JR-Chitose-009": 8,
       "Tomakomai": 9
@@ -82158,16 +82294,17 @@
       "JR-MuroranMain-005": 4,
       "JR-MuroranMain-006": 5,
       "Tomakomai": 6,
-      "Oiwake": 7,
+      "Oiwake-Hokkaido": 7,
       "JR-HakodateMain-009": 8
     },
     "Sekisho": {
-      "JR-Chitose-007": 0,
-      "Oiwake": 1,
-      "JR-Sekisho-003": 2,
-      "JR-Sekisho-004": 3,
-      "JR-Sekisho-005": 4,
-      "JR-NemuroMain-003": 5
+      "Minami-Chitose": 0,
+      "Oiwake-Hokkaido": 1,
+      "Kawabata": 2,
+      "Shin-Yubari": 3,
+      "Shimukappu": 4,
+      "Tomamu": 5,
+      "Shintoku": 6
     },
     "Furano": {
       "Asahikawa": 0,
@@ -82220,12 +82357,20 @@
       "JR-SenmoMain-001": 6
     },
     "Sassho": {
-      "JR-HakodateMain-008": 0,
-      "JR-Sassho-002": 1,
-      "JR-Sassho-003": 2,
-      "JR-Sassho-004": 3,
-      "JR-Sassho-005": 4,
-      "JR-Sassho-006": 5
+      "Soen": 0,
+      "Hachiken": 1,
+      "Shinkawa-Hokkaido": 2,
+      "Shin-Kotoni": 3,
+      "Taihei": 4,
+      "Yurigahara": 5,
+      "Shinoro": 6,
+      "Takuhoku": 7,
+      "Ainosato-Kyoikudai": 8,
+      "Ainosato-Koen": 9,
+      "Royce-Town": 10,
+      "Futomi-Hokkaido": 11,
+      "Tobetsu": 12,
+      "Hokkaido-Iryodaigaku": 13
     },
     "HidakaMain": {
       "Tomakomai": 0,

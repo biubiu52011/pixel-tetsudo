@@ -1328,6 +1328,13 @@
       "sql_planned_fallback_enabled": true
     },
     {
+      "id": "Sassho",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "SeibuChichibu",
       "timetable_operator": "Seibu",
       "timetable_api_enabled": false,
@@ -1382,6 +1389,13 @@
       "timetable_api_enabled": false,
       "realtime_position_api_enabled": false,
       "sql_planned_fallback_enabled": true
+    },
+    {
+      "id": "Sekisho",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
     },
     {
       "id": "SendaiAirport",
@@ -6231,6 +6245,22 @@
       "Hiui",
       "Sasebo"
     ],
+    "Sassho": [
+      "Soen",
+      "Hachiken",
+      "Shinkawa-Hokkaido",
+      "Shin-Kotoni",
+      "Taihei",
+      "Yurigahara",
+      "Shinoro",
+      "Takuhoku",
+      "Ainosato-Kyoikudai",
+      "Ainosato-Koen",
+      "Royce-Town",
+      "Futomi-Hokkaido",
+      "Tobetsu",
+      "Hokkaido-Iryodaigaku"
+    ],
     "SeibuChichibu": [
       "Agano",
       "Nishi-Agano",
@@ -6302,6 +6332,15 @@
       "Nishi-Tokorozawa",
       "Shimoyamakuchi",
       "Seibu-Kyujou-Mae"
+    ],
+    "Sekisho": [
+      "Minami-Chitose",
+      "Oiwake-Hokkaido",
+      "Kawabata",
+      "Shin-Yubari",
+      "Shimukappu",
+      "Tomamu",
+      "Shintoku"
     ],
     "SendaiAirport": [
       "Natori",
@@ -15535,6 +15574,16 @@
         "line_stations.Furano"
       ],
       "source": "Production SQL readback after 81a1679: 17 regular stations, canonical order and coordinates match, runtime flags false; seasonal station is separately documented; historical rows unchanged."
+    },
+    {
+      "date": "2026-12-04",
+      "scope": [
+        "railway_lines.Sekisho",
+        "line_stations.Sekisho",
+        "railway_lines.Sassho",
+        "line_stations.Sassho"
+      ],
+      "source": "Production SQL readback verified all 21 station occurrences and exact canonical coordinates; runtime authorization flags false; other historical rows unchanged."
     }
   ]
 }
