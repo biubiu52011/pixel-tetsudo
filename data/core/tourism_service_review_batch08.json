@@ -1,0 +1,472 @@
+{
+  "base": "c7781080752361d517462233065b9c1b7ef17553",
+  "reviewedAt": "2026-12-05",
+  "records": [
+    {
+      "name": "江戸東京博物館",
+      "currentName": "江戸東京博物館",
+      "previous": {
+        "name": "江戸東京博物館",
+        "coord": [
+          35.6961,
+          139.7957
+        ],
+        "dist": "JR両国駅 徒歩3分",
+        "desc": "江戸から東京までの歴史・文化を体感できる博物館。実物大の日本橋模型やジオラマなど迫力の展示が魅力。",
+        "tags": [
+          "all",
+          "museum",
+          "history",
+          "modern"
+        ],
+        "bestTime": "通年",
+        "hours": "9:30-17:30（土曜は19:30まで）",
+        "fee": "常設展 600円",
+        "tips": [
+          "日本橋の実物大模型は圧巻",
+          "建物は解体・改修工事中のため要確認（2027年再開予定）",
+          "両国国技館と合わせて観光できる"
+        ],
+        "name_i18n": {
+          "ja": "江戸東京博物館",
+          "zh": "江户东京博物馆",
+          "en": "Edo-Tokyo Museum",
+          "ko": "에도 도쿄 박물관"
+        },
+        "desc_i18n": {
+          "ja": "江戸から東京までの歴史・文化を体感できる博物館。実物大の日本橋模型やジオラマなど迫力の展示が魅力。",
+          "zh": "可体验江户到东京历史文化的博物馆，实物大日本桥模型极具震撼。",
+          "en": "A museum of Edo-Tokyo history and culture with a full-scale Nihonbashi bridge model.",
+          "ko": "에도에서 도쿄까지의 역사·문화를 체험할 수 있는 박물관. 실물 크기 니혼바시 모형이 압권."
+        },
+        "hours_i18n": {
+          "ja": "9:30-17:30（土曜は19:30まで）",
+          "zh": "9:30-17:30（周六至19:30）",
+          "en": "9:30-17:30 (Sat until 19:30)",
+          "ko": "9:30-17:30（토요일 19:30까지）"
+        },
+        "fee_i18n": {
+          "ja": "常設展 600円",
+          "zh": "常设展600日元",
+          "en": "Permanent exhibition 600 yen",
+          "ko": "상설전 600엔"
+        },
+        "bestTime_i18n": {
+          "ja": "通年",
+          "zh": "全年",
+          "en": "Year-round",
+          "ko": "연중"
+        },
+        "tips_i18n": {
+          "ja": [
+            "日本橋の実物大模型は圧巻",
+            "建物は解体・改修工事中のため要確認（2027年再開予定）",
+            "両国国技館と合わせて観光できる"
+          ],
+          "zh": [
+            "实物大日本桥模型非常震撼",
+            "建筑正处拆除改建中请确认（预计2027年重开）",
+            "可与两国国技馆一并观光"
+          ],
+          "en": [
+            "The full-scale Nihonbashi model is stunning",
+            "Building under renovation (reopening planned 2027) - check before visiting",
+            "Combine with a visit to Ryogoku Kokugikan"
+          ],
+          "ko": [
+            "실물 크기 니혼바시 모형은 압권",
+            "건물은 해체·개수 공사 중이므로 확인 필요（2027년 재개관 예정）",
+            "료고쿠 국기관과 함께 관광 가능"
+          ]
+        },
+        "image": "../images/観光地/江戸東京博物館.jpg",
+        "address": "東京都墨田区横網1-4-1"
+      },
+      "current": {
+        "name": "江戸東京博物館",
+        "coord": [
+          35.6961,
+          139.7957
+        ],
+        "dist": "JR両国駅 徒歩3分",
+        "desc": "2026年3月31日にリニューアルオープンした江戸・東京の歴史文化博物館。実物大の復元模型や体験型資料を展示。",
+        "tags": [
+          "all",
+          "museum",
+          "history",
+          "modern"
+        ],
+        "bestTime": "通年",
+        "hours": "9:30～17:30（土曜19:30まで、入館は閉館30分前まで）。月曜休（祝休日は翌日）、年末年始休。",
+        "fee": "常設展：一般800円、65歳以上400円、大学・専門学校生480円、高校生300円、中学生以下無料。",
+        "tips": [
+          "実物大復元模型を楽しめる。",
+          "2026年12月25日～2027年1月1日休館、1月2・3日は常設展無料（特別展別料金）。"
+        ],
+        "name_i18n": {
+          "ja": "江戸東京博物館",
+          "zh": "江户东京博物馆",
+          "en": "Edo-Tokyo Museum",
+          "ko": "에도 도쿄 박물관"
+        },
+        "desc_i18n": {
+          "ja": "2026年3月31日にリニューアルオープンした江戸・東京の歴史文化博物館。実物大の復元模型や体験型資料を展示。",
+          "zh": "2026年3月31日重新开放的江户东京历史文化博物馆，展示实物大小复原模型及互动资料。",
+          "en": "Reopened on March 31, 2026, this museum explores Edo and Tokyo history through full-scale reconstructions and interactive exhibits.",
+          "ko": "2026년 3월 31일 재개관한 에도·도쿄 역사문화 박물관. 실물 크기 복원 모형과 체험형 자료를 전시한다."
+        },
+        "hours_i18n": {
+          "ja": "9:30～17:30（土曜19:30まで、入館は閉館30分前まで）。月曜休（祝休日は翌日）、年末年始休。",
+          "zh": "9:30–17:30（周六至19:30，闭馆前30分钟停止入馆）；周一休（遇节假日顺延），年末年初休。",
+          "en": "9:30–17:30 (Sat until 19:30; last entry 30 minutes before closing). Closed Mondays (next day if holiday) and New Year holidays.",
+          "ko": "9:30~17:30(토요일 19:30까지, 입장 마감 30분 전). 월요일 휴관(공휴일은 다음 날), 연말연시 휴관."
+        },
+        "fee_i18n": {
+          "ja": "常設展：一般800円、65歳以上400円、大学・専門学校生480円、高校生300円、中学生以下無料。",
+          "zh": "常设展：成人800日元，65岁以上400日元，大学及专门学校学生480日元，高中生300日元，初中生及以下免费。",
+          "en": "Permanent exhibition: adults ¥800, ages 65+ ¥400, university/vocational students ¥480, high school students ¥300, junior high and younger free.",
+          "ko": "상설전: 일반 800엔, 65세 이상 400엔, 대학·전문학교생 480엔, 고등학생 300엔, 중학생 이하 무료."
+        },
+        "bestTime_i18n": {
+          "ja": "通年",
+          "zh": "全年",
+          "en": "Year-round",
+          "ko": "연중"
+        },
+        "tips_i18n": {
+          "ja": [
+            "実物大復元模型を楽しめる。",
+            "2026年12月25日～2027年1月1日休館、1月2・3日は常設展無料（特別展別料金）。"
+          ],
+          "zh": [
+            "可欣赏实物大小复原模型。",
+            "2026年12月25日至2027年1月1日闭馆，1月2、3日常设展免费（特展另收费）。"
+          ],
+          "en": [
+            "Explore full-scale reconstructions.",
+            "Closed Dec 25, 2026–Jan 1, 2027; permanent exhibition free Jan 2–3 (special exhibition charged separately)."
+          ],
+          "ko": [
+            "실물 크기 복원 모형을 관람할 수 있다.",
+            "2026년 12월 25일~2027년 1월 1일 휴관, 1월 2·3일 상설전 무료(특별전 별도 요금)."
+          ]
+        },
+        "image": "../images/観光地/江戸東京博物館.jpg",
+        "address": "東京都墨田区横網1-4-1"
+      },
+      "sources": [
+        "https://www.koho.metro.tokyo.lg.jp/2026/04/01-3.html",
+        "https://edo-tokyo-museum.or.jp/information/guide/",
+        "https://www.edo-tokyo-museum.or.jp/news/news-new-year-2026-2027.html"
+      ]
+    },
+    {
+      "name": "目黒雅叙園",
+      "currentName": "目黒雅叙園",
+      "previous": {
+        "name": "目黒雅叙園",
+        "coord": [
+          35.6296,
+          139.716
+        ],
+        "dist": "JR目黒駅 徒歩5分",
+        "desc": "大正時代から続く「昭和の竜宮城」。豪華な装飾が施された建築と、江戸時代の美術品を展示する百段階段が見どころ。",
+        "tags": [
+          "all",
+          "modern",
+          "history",
+          "landmark"
+        ],
+        "bestTime": "通年",
+        "hours": "施設により異なる（百段階段は企画展時のみ公開）",
+        "fee": "百段階段は入館料あり（企画により変動）",
+        "tips": [
+          "「百段階段」は昭和初期の芸術の粋",
+          "結婚式場としても有名",
+          "ランチやスイーツも楽しめる"
+        ],
+        "name_i18n": {
+          "ja": "目黒雅叙園",
+          "zh": "目黑雅叙园",
+          "en": "Meguro Gajoen",
+          "ko": "메구로 가죠엔"
+        },
+        "desc_i18n": {
+          "ja": "大正時代から続く「昭和の竜宮城」。豪華な装飾が施された建築と、江戸時代の美術品を展示する百段階段が見どころ。",
+          "zh": "大正时代延续至今的「昭和龙宫城」，以豪华装饰建筑与百段阶梯为看点。",
+          "en": "A \"Showa-era Dragon Palace\" since the Taisho period, famed for its ornate interiors and Hyakudan Kaidan staircase.",
+          "ko": "다이쇼 시대부터 이어져 온 「쇼와의 용궁성」. 호화로운 장식 건축과 백단 계단이 볼거리."
+        },
+        "hours_i18n": {
+          "ja": "施設により異なる（百段階段は企画展時のみ公開）",
+          "zh": "因设施而异（百段阶梯仅企划展时开放）",
+          "en": "Varies by facility (Hyakudan Kaidan open during exhibitions)",
+          "ko": "시설마다 상이（백단 계단은 기획전 시에만 공개）"
+        },
+        "fee_i18n": {
+          "ja": "百段階段は入館料あり（企画により変動）",
+          "zh": "百段阶梯需门票（依企划变动）",
+          "en": "Hyakudan Kaidan has an entry fee (varies by exhibition)",
+          "ko": "백단 계단은 입장료 있음（기획에 따라 변동）"
+        },
+        "bestTime_i18n": {
+          "ja": "通年",
+          "zh": "全年",
+          "en": "Year-round",
+          "ko": "연중"
+        },
+        "tips_i18n": {
+          "ja": [
+            "「百段階段」は昭和初期の芸術の粋",
+            "結婚式場としても有名",
+            "ランチやスイーツも楽しめる"
+          ],
+          "zh": [
+            "「百段阶梯」凝聚昭和初期艺术精华",
+            "作为婚礼会场也很有名",
+            "可享用餐点与甜点"
+          ],
+          "en": [
+            "The \"Hyakudan Kaidan\" is a masterpiece of early Showa art",
+            "Also famous as a wedding venue",
+            "Lunch and sweets are also available"
+          ],
+          "ko": [
+            "「백단 계단」은 쇼와 초기 예술의 정수",
+            "결혼식장으로도 유명",
+            "런치와 디저트도 즐길 수 있음"
+          ]
+        },
+        "image": "../images/観光地/目黒雅叙園.jpg",
+        "address": "東京都目黒区下目黒1-8-1"
+      },
+      "current": {
+        "name": "目黒雅叙園",
+        "coord": [
+          35.6296,
+          139.716
+        ],
+        "dist": "JR目黒駅 徒歩5分",
+        "desc": "1935年建築の旧目黒雅叙園3号館「百段階段」は東京都指定有形文化財。2026年10月1日から特別公開。併設ホテルは2026年12月3日に雅叙園東京 LXRホテルズ&リゾーツとして開業。",
+        "tags": [
+          "all",
+          "modern",
+          "history",
+          "landmark"
+        ],
+        "hours": "百段階段：2026/10/1～2027/3/30、11:00～17:00（最終16:30）。水曜・2026/12/28～2027/1/1休館。",
+        "fee": "特別公開：一般1,800円、大学・高校生1,200円、小・中学生1,000円、未就学児無料。",
+        "tips": [
+          "チケットは公式オンライン販売のみ。受付販売なし。",
+          "公開期間終了後の予定は公式サイトで確認。"
+        ],
+        "name_i18n": {
+          "ja": "目黒雅叙園",
+          "zh": "目黑雅叙园",
+          "en": "Meguro Gajoen",
+          "ko": "메구로 가죠엔"
+        },
+        "desc_i18n": {
+          "ja": "1935年建築の旧目黒雅叙園3号館「百段階段」は東京都指定有形文化財。2026年10月1日から特別公開。併設ホテルは2026年12月3日に雅叙園東京 LXRホテルズ&リゾーツとして開業。",
+          "zh": "1935年建造的原目黑雅叙园3号馆「百段阶梯」为东京都指定有形文化财，2026年10月1日起特别开放。酒店于2026年12月3日以雅叙园东京 LXR酒店及度假村品牌正式开业。",
+          "en": "The 1935 former Gajoen Building No. 3, Hyakudan Kaidan, is a Tokyo-designated cultural property with special public viewing from October 1, 2026. The adjoining hotel opened as Gajoen Tokyo, LXR Hotels & Resorts on December 3, 2026.",
+          "ko": "1935년 건축된 구 메구로 가죠엔 3호관 백단계단은 도쿄도 지정 유형문화재로 2026년 10월 1일부터 특별 공개된다. 호텔은 2026년 12월 3일 가죠엔 도쿄 LXR 호텔 앤 리조트로 개장했다."
+        },
+        "hours_i18n": {
+          "ja": "百段階段：2026/10/1～2027/3/30、11:00～17:00（最終16:30）。水曜・2026/12/28～2027/1/1休館。",
+          "zh": "百段阶梯：2026/10/1–2027/3/30，11:00–17:00（最晚16:30入场）；周三及2026/12/28–2027/1/1休馆。",
+          "en": "Hyakudan Kaidan: Oct 1, 2026–Mar 30, 2027, 11:00–17:00 (last entry 16:30); closed Wednesdays and Dec 28–Jan 1.",
+          "ko": "백단계단: 2026/10/1~2027/3/30, 11:00~17:00(최종 16:30). 수요일 및 2026/12/28~2027/1/1 휴관."
+        },
+        "fee_i18n": {
+          "ja": "特別公開：一般1,800円、大学・高校生1,200円、小・中学生1,000円、未就学児無料。",
+          "zh": "特别公开：成人1800日元，大学及高中生1200日元，中小学生1000日元，学龄前儿童免费。",
+          "en": "Special viewing: adults ¥1,800, university/high school ¥1,200, elementary/junior high ¥1,000, preschool free.",
+          "ko": "특별 공개: 일반 1,800엔, 대학·고등학생 1,200엔, 초·중학생 1,000엔, 미취학 무료."
+        },
+        "tips_i18n": {
+          "ja": [
+            "チケットは公式オンライン販売のみ。受付販売なし。",
+            "公開期間終了後の予定は公式サイトで確認。"
+          ],
+          "zh": [
+            "仅官方线上售票，现场入口不售票。",
+            "本期公开结束后的安排请查官网。"
+          ],
+          "en": [
+            "Official online tickets only; no entrance ticket sales.",
+            "Check the official website for dates after this viewing period."
+          ],
+          "ko": [
+            "공식 온라인 티켓만 판매하며 현장 판매 없음.",
+            "공개 기간 종료 이후 일정은 공식 사이트 확인."
+          ]
+        },
+        "image": "../images/観光地/目黒雅叙園.jpg",
+        "address": "東京都目黒区下目黒1-8-1"
+      },
+      "sources": [
+        "https://megurogajoen.co.jp/exhibition2026",
+        "https://megurogajoen.co.jp/hyakudan-kaidan/info_en",
+        "https://megurogajoen.co.jp/archives/1",
+        "https://prtimes.jp/main/html/rd/p/000000003.000185182.html",
+        "https://www.travelvoice.jp/20261203-160961"
+      ]
+    },
+    {
+      "name": "小川広場（東京メトロ特設ブース）",
+      "currentName": "小川広場",
+      "previous": {
+        "name": "小川広場（東京メトロ特設ブース）",
+        "coord": [
+          35.695439,
+          139.762439
+        ],
+        "dist": "半蔵門線 神保町駅 徒歩5分（小川広場）",
+        "desc": "神田カレーグランプリ会場の小川広場。駅員考案のひとくちカレーを無料配布する東京メトロブース。",
+        "tags": [
+          "all",
+          "modern"
+        ],
+        "image": "../images/観光地/小川広場（東京メトロ特設ブース）.jpg",
+        "bestTime": "昼（開催日のみ）",
+        "hours": {
+          "ja": "開催2日間のみ",
+          "zh": "仅举办2天",
+          "en": "Only two event days",
+          "ko": "개최 이틀간만"
+        },
+        "fee": "無料（配布はなくなり次第終了）",
+        "tips": [
+          "神田は400店以上のカレー激戦区。",
+          "駅員考案の自慢カレーをひとくち。",
+          "予選勝ち抜いた20店が頂点を競う。"
+        ],
+        "name_i18n": {
+          "ja": "小川広場（東京メトロ特設ブース）",
+          "zh": "小川广场（东京地铁特设展位）",
+          "en": "Ogawa Plaza (Tokyo Metro Booth)",
+          "ko": "오가와 광장 (도쿄메트로 특설 부스)"
+        },
+        "desc_i18n": {
+          "ja": "神田カレーグランプリ会場の小川広場。駅員考案のひとくちカレーを無料配布する東京メトロブース。",
+          "zh": "神田咖喱大赛会场小川广场，东京地铁展位免费发放站务员设计的一口咖喱。",
+          "en": "At Ogawa Plaza for the Kanda Curry Grand Prix, a Metro booth hands out bite-sized curries devised by station staff.",
+          "ko": "칸다 카레 그랑프리 회장 오가와 광장. 역원이 고안한 한 입 카레를 무료 배포하는 도쿄메트로 부스."
+        },
+        "hours_i18n": {
+          "ja": "開催2日間のみ",
+          "zh": "仅举办2天",
+          "en": "Only two event days",
+          "ko": "개최 이틀간만"
+        },
+        "fee_i18n": {
+          "ja": "無料（配布はなくなり次第終了）",
+          "zh": "免费（发完即止）",
+          "en": "Free (while supplies last)",
+          "ko": "무료 (소진 시 종료)"
+        },
+        "bestTime_i18n": {
+          "ja": "昼（開催日のみ）",
+          "zh": "白天（限举办日）",
+          "en": "Daytime (event days only)",
+          "ko": "주간 (개최일 한정)"
+        },
+        "tips_i18n": {
+          "ja": [
+            "神田は400店以上のカレー激戦区。",
+            "駅員考案の自慢カレーをひとくち。",
+            "予選勝ち抜いた20店が頂点を競う。"
+          ],
+          "zh": [
+            "神田是400余家咖喱激战区。",
+            "一口品尝站务员设计的得意咖喱。",
+            "预选赛胜出的20店争夺顶点。"
+          ],
+          "en": [
+            "Kanda is a curry battleground of 400+ shops.",
+            "Sample station staff's proud curries.",
+            "20 finalists battle for the top."
+          ],
+          "ko": [
+            "칸다는 400여 개 카레 격전지.",
+            "역원 고안의 자랑 카레를 한 입.",
+            "예선 뚫은 20점이 정점을 다툼."
+          ]
+        },
+        "address": "東京都千代田区神田小川町3-6"
+      },
+      "current": {
+        "name": "小川広場",
+        "coord": [
+          35.695439,
+          139.762439
+        ],
+        "dist": "半蔵門線 神保町駅 徒歩5分",
+        "desc": "旧小川小学校跡地の暫定広場。防災やイベントに活用され、有料フットサルコートもある。東京メトロのカレー配布ブースはイベント時の企画で常設ではない。",
+        "tags": [
+          "all",
+          "park"
+        ],
+        "hours": "5～10月7:00～19:00、11～4月7:00～17:00。",
+        "fee": "広場無料、フットサルコート有料。",
+        "tips": [
+          "区の将来計画により廃止される可能性あり。コートの利用条件は区公式案内を確認。"
+        ],
+        "name_i18n": {
+          "ja": "小川広場",
+          "zh": "小川广场",
+          "en": "Ogawa Plaza",
+          "ko": "오가와 광장"
+        },
+        "desc_i18n": {
+          "ja": "旧小川小学校跡地の暫定広場。防災やイベントに活用され、有料フットサルコートもある。東京メトロのカレー配布ブースはイベント時の企画で常設ではない。",
+          "zh": "原小川小学旧址的临时公共广场，用于防灾及活动，并设收费五人足球场。东京地铁咖喱派发展位仅为活动企划，并非常设。",
+          "en": "An interim public square on the former Ogawa Elementary School site, used for disaster preparedness and events, with a paid futsal court. The Metro curry booth was an event feature, not permanent.",
+          "ko": "옛 오가와 초등학교 부지의 임시 광장으로 방재·행사에 이용되며 유료 풋살 코트가 있다. 도쿄메트로 카레 부스는 행사 한정이며 상설이 아니다."
+        },
+        "hours_i18n": {
+          "ja": "5～10月7:00～19:00、11～4月7:00～17:00。",
+          "zh": "5–10月7:00–19:00，11–4月7:00–17:00。",
+          "en": "May–Oct 7:00–19:00; Nov–Apr 7:00–17:00.",
+          "ko": "5~10월 7:00~19:00, 11~4월 7:00~17:00."
+        },
+        "fee_i18n": {
+          "ja": "広場無料、フットサルコート有料。",
+          "zh": "广场免费，五人足球场收费。",
+          "en": "Square free; futsal court charged.",
+          "ko": "광장 무료, 풋살 코트 유료."
+        },
+        "tips_i18n": {
+          "ja": [
+            "区の将来計画により廃止される可能性あり。コートの利用条件は区公式案内を確認。"
+          ],
+          "zh": [
+            "广场未来可能因区内开发计划而撤销，球场使用条件请查区政府官网。"
+          ],
+          "en": [
+            "The square may close under future development plans; check municipal guidance for court access."
+          ],
+          "ko": [
+            "향후 개발 계획에 따라 폐지될 수 있으며 코트 이용 조건은 구 공식 안내 확인."
+          ]
+        },
+        "address": "東京都千代田区神田小川町3-6"
+      },
+      "sources": [
+        "https://www.city.chiyoda.lg.jp/koho/machizukuri/koen/ogawahiroba.html",
+        "https://map.yahoo.co.jp/v3/place/l-QK9gekT5E"
+      ]
+    }
+  ],
+  "retained": [
+    {
+      "name": "White atelier BY CONVERSE 原宿店",
+      "source": "https://converse.co.jp/pages/shop-white-atelier-by-converse-harajuku"
+    },
+    {
+      "name": "パンダ茶房by銀座清月堂",
+      "source": "https://www.matsuzakaya.co.jp/ueno/restaurant/_saryo_ginzaseigetsudo.html"
+    }
+  ]
+}

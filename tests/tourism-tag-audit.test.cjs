@@ -705,3 +705,14 @@ test('batch07 gallery no longer routes as café; uncertain closure retained',()=
  assert.ok(!data.spots.some(s=>s.name==='NOE CAFE'));
  assert.match(find('黒猫舎（くろねこしゃ）').hours_i18n.ja,/未確認/);
 });
+
+
+test('batch08 renewed museums and permanent square identity',()=>{
+ assert.match(find('江戸東京博物館').fee_i18n.ja,/800円/);
+ assert.match(find('江戸東京博物館').desc_i18n.ja,/2026年3月31日/);
+ assert.doesNotMatch(JSON.stringify(find('江戸東京博物館')),/2027年再開予定/);
+ assert.match(find('目黒雅叙園').hours_i18n.ja,/2027\/3\/30/);
+ assert.match(find('目黒雅叙園').desc_i18n.ja,/LXR/);
+ assert.deepEqual(find('小川広場').tags,['all','park']);
+ assert.ok(!data.spots.some(s=>s.name==='小川広場（東京メトロ特設ブース）'));
+});
