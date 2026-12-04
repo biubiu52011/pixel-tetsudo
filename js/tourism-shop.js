@@ -248,10 +248,10 @@
           : '') + '</section>';
     }
     var notes = [];
-    (Array.isArray(spot.menu) ? spot.menu : []).forEach(function(item, index) {
-      if (!item || item.kind !== 'note') return;
-      var translated = spot.menu_i18n && spot.menu_i18n[index] && spot.menu_i18n[index][C.state.lang];
-      var value = translated || item.item;
+    (Array.isArray(spot.visitNotes) ? spot.visitNotes : []).forEach(function(item) {
+      if (!item) return;
+      var translated = item.i18n && item.i18n[C.state.lang];
+      var value = translated || (item.i18n && item.i18n.ja) || item.text;
       if (typeof value === 'string' && value.trim()) notes.push(value.trim());
     });
     if (!notes.length) return '';

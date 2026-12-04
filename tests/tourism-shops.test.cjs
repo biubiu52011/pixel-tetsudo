@@ -113,14 +113,11 @@ test('play recommendations render with optional prices and without empty tips', 
 test('historical visit notes never masquerade as product recommendation cards', () => {
   const html = renderShop({
     name: 'Craft Store', tags: ['store'],
-    menu: [
-      { item: 'Handmade goods', kind: 'note', cover: '../images/観光地/test.jpg', coverRole: 'shop' },
-      { item: 'Open early', kind: 'note' },
-    ],
-    menu_i18n: [{ ja: '手作り雑貨' }, { ja: '朝から営業' }],
+    menu: [{ item: 'Handmade goods', kind: 'note', cover: '../images/観光地/test.jpg', coverRole: 'shop' }],
+    visitNotes: [{ text: 'Open early', i18n: { ja: '朝から営業' } }],
   });
   assert.match(html, /訪問メモ/);
-  assert.match(html, /手作り雑貨/);
+  assert.doesNotMatch(html, /Handmade goods|手作り雑貨/);
   assert.match(html, /朝から営業/);
   assert.doesNotMatch(html, /dp-menu-carousel|dp-dish-thumb|dp-dish-img|すべて見る/);
 });
@@ -129,11 +126,11 @@ test('source-backed products and experiences show a checkable original link', ()
   const html = renderShop({
     name: 'ギャラクシティ', tags: ['play'],
     menu: [
-      { item: '歩いて3分', kind: 'note' },
       { item: 'まるちたいけんドーム', kind: 'experience', price: '500円',
         sourceUrl: 'https://www.galaxcity.jp/about/', sourceType: 'official' },
     ],
-    menu_i18n: [{ ja: '徒歩3分' }, { ja: 'まるちたいけんドーム' }],
+    menu_i18n: [{ ja: 'まるちたいけんドーム' }],
+    visitNotes: [{ text: '予約制', i18n: { ja: '予約制' } }],
   });
   assert.match(html, /おすすめ/);
   assert.match(html, /500円/);
@@ -157,7 +154,8 @@ test('reported-closed venue has a warning and is not shown as an active menu', (
     name: 'Sabö Asaichi', tags: ['food'],
     businessStatus: 'reported_closed',
     businessStatusSource: 'https://tabelog.com/tokyo/A1311/A131101/13201512/',
-    menu: [{ item: 'Historical breakfast', price: '500円' }, { item: 'Open early', kind: 'note' }],
+    menu: [{ item: 'Historical breakfast', price: '500円' }],
+    visitNotes: [{ text: 'Open early', i18n: { ja: 'Open early' } }],
   });
   assert.match(html, /閉店情報あり/);
   assert.match(html, /閉店情報の出典/);
@@ -172,7 +170,7 @@ test('active transit routes do not appear as standalone sightseeing spots', () =
     'independently visitable historic station architecture remains a sightseeing spot');
 });
 
-test('all merchant data is normalized to spot.menu and generated snapshots remain in sync', () => {
+test('recommendations and practical visit notes are separate and generated snapshots remain in sync', () => {
   const data = JSON.parse(source('data/core/tourism_data.json'));
   const sandbox = { window: {} };
   execute('js/tourism-type.js', sandbox);
@@ -180,44 +178,35 @@ test('all merchant data is normalized to spot.menu and generated snapshots remai
   const merchants = data.spots.filter(spot => isShop(spot) === 'shop');
   assert.ok(merchants.length >= 200, 'the complete catalog was checked');
   let noteCount = 0;
-  let verifiedCovers = 0;
-  let illustratedCovers = 0;
   let productPhotoCount = 0;
   let shopPhotoProductCount = 0;
   let illustratedProductCount = 0;
   let sourceBackedCount = 0;
   for (const spot of merchants) {
-    assert.ok(Array.isArray(spot.menu) && spot.menu.length > 0, spot.name + ' lacks menu');
     assert.ok(!Object.prototype.hasOwnProperty.call(spot, 'tips'), spot.name + ' keeps legacy tips');
+    if (spot.visitNotes) {
+      assert.ok(Array.isArray(spot.visitNotes) && spot.visitNotes.length);
+      for (const note of spot.visitNotes) {
+        assert.equal(typeof note.text, 'string');
+        assert.ok(note.text.trim());
+        for (const lang of ['ja','zh','en','ko']) assert.ok(typeof note.i18n[lang] === 'string' && note.i18n[lang].trim());
+        // Japanese display translation may be an edited version of the archived original.
+        noteCount++;
+      }
+    }
+    if (!spot.menu) assert.equal(spot.menu_i18n, undefined, spot.name);
     assert.ok(!Object.prototype.hasOwnProperty.call(spot, 'tips_i18n'), spot.name + ' keeps legacy translations');
   }
   // Preserve image/source contracts for former merchants now classified as places or events.
-  for (const spot of data.spots.filter(spot => isShop(spot) === 'shop' || Array.isArray(spot.menu))) {
+  for (const spot of data.spots.filter(spot => Array.isArray(spot.menu))) {
     assert.ok(Array.isArray(spot.menu) && spot.menu.length > 0, spot.name + ' lacks menu');
     assert.ok(Array.isArray(spot.menu_i18n), spot.name + ' lacks menu translations');
     assert.equal(spot.menu.length, spot.menu_i18n.length, spot.name + ' translation length mismatch');
     for (let i = 0; i < spot.menu.length; i++) {
       const item = spot.menu[i];
       assert.equal(typeof item.item, 'string', spot.name + ' item name missing');
-      if (item.kind === 'note') {
-        noteCount++;
-        assert.ok(!Object.prototype.hasOwnProperty.call(item, 'img'), 'note should not invent image');
-        assert.ok(!Object.prototype.hasOwnProperty.call(item, 'price'), 'note should not invent price');
-        if (item.cover) {
-          assert.ok(['shop', 'illustration'].includes(item.coverRole), 'covers must disclose photo vs illustration');
-          assert.ok(item.cover.startsWith('../images/'), 'covers should use repository assets');
-          if (item.coverRole === 'illustration') {
-            illustratedCovers++;
-            assert.match(item.cover, /\.svg$/, 'original illustrations should be SVG');
-          }
-          const relative = item.cover.replace(/^\.\.\//, '');
-          assert.ok(fs.existsSync(path.resolve(__dirname, '..', relative)), item.cover + ' is missing');
-          verifiedCovers++;
-        }
-        for (const lang of ['ja', 'zh', 'en', 'ko']) {
-          assert.equal(typeof spot.menu_i18n[i][lang], 'string', spot.name + ' note missing ' + lang);
-        }
-      } else {
+      assert.notEqual(item.kind, 'note', spot.name + ' contains a legacy note in recommendations');
+      {
         assert.ok(item.img || item.cover, spot.name + ' product or experience is missing an image');
         const mediaPath = item.img || item.cover;
         assert.ok(mediaPath.startsWith('../images/'), spot.name + ' media must be local');
@@ -245,9 +234,17 @@ test('all merchant data is normalized to spot.menu and generated snapshots remai
     'all active source-backed and historical product records have image references');
   assert.equal(sourceBackedCount, 20, 'first seven reviewed shops supply 20 official-source entries');
   assert.equal(productPhotoCount, 75, 'all valid product-specific photos are preserved');
-  assert.ok(noteCount > 500, 'tips were migrated as text-only menu entries');
-  assert.equal(verifiedCovers, noteCount, 'every migrated shop note has an available cover');
-  assert.equal(illustratedCovers, 9, 'only the nine newly illustrated notes are marked as illustrations');
+  const migration = JSON.parse(source('data/core/tourism_content_cleanup_batch04.json'));
+  assert.equal(migration.changes.length, 715, 'all remaining historical notes archived');
+  assert.equal(migration.changes.filter(c => c.disposition === 'visitNotes').length, noteCount);
+  assert.equal(migration.changes.filter(c => c.disposition === 'archive_pending_review').length + noteCount, migration.changes.length);
+  assert.equal(migration.changes.filter(c => c.previous.coverRole === 'illustration').length, 9);
+  const byName = new Map(data.spots.map(s => [s.name,s]));
+  for (const c of migration.changes) {
+    for (const lang of ['ja','zh','en','ko']) assert.ok(c.previous_i18n[lang]);
+    if (c.previous.cover) assert.ok(fs.existsSync(path.resolve(__dirname,'..',c.previous.cover.replace(/^\.\.\//,''))));
+    if (c.disposition === 'visitNotes') assert.ok(byName.get(c.name).visitNotes.some(n => n.text === c.previous.item && JSON.stringify(n.i18n) === JSON.stringify(c.previous_i18n)));
+  }
   const compact = JSON.stringify(data);
   assert.equal(source('data/core/tourism_data.compact.json'), compact + '\n');
   assert.equal(
@@ -271,7 +268,7 @@ test('official-source audit matches the complete business catalog', () => {
     assert.ok(entry, 'missing merchant review record: ' + spot.name);
     const offers = (spot.menu || []).filter(item => item.kind !== 'note');
     const sourced = offers.filter(item => item.sourceType === 'official' && item.sourceUrl);
-    const noteCount = (spot.menu || []).length - offers.length;
+    const noteCount = (spot.visitNotes || []).length;
     assert.equal(entry.officialItems, sourced.length, spot.name);
     assert.equal(entry.legacyItems, offers.length - sourced.length, spot.name);
     assert.equal(entry.visitorNotes, noteCount, spot.name);
@@ -619,8 +616,7 @@ test('long mixed hours stay in one responsive fact rather than an unbroken detai
 test('visitor notes are grouped with the overview rather than standalone repeated cards', () => {
   const html = renderShop({
     name:'Shop with note',tags:['food'],desc:'Original description',
-    menu:[{item:'Only a reminder',kind:'note'}],
-    menu_i18n:[{ja:'冬期限定の料理'}]
+    visitNotes:[{text:'Only a reminder',i18n:{ja:'冬期限定の料理'}}]
   });
   assert.match(html, /class="dp-visit-notes"/);
   assert.match(html, /dp-visit-notes-list/);
@@ -682,4 +678,15 @@ test('batch 02 removes generic time and duplicate prices from source while retai
  assert.equal(audit.changes.length,225);
  for(const c of audit.changes){const x=data.spots.find(s=>s.name===c.name);assert.ok(x,c.name);assert.equal(x[c.field],undefined,c.name);assert.equal(x[c.field+'_i18n'],undefined,c.name);assert.ok(c.previous);assert.ok(c.previous_i18n);assert.ok(x.hours);}
  const x=data.spots.find(s=>s.name==='LUSH-COFFEE Roaster Laboratory');assert.ok(x.menu.some(m=>m.item==='カフェラテ'&&m.price==='560円〜'));assert.ok(x.menu.some(m=>m.item==='プリン'&&m.price==='630円'));
+});
+
+ test('empty recommendation and visit-note fields never create placeholder sections', () => {
+  const html = renderShop({name:'No recommendations',tags:['shopping']});
+  assert.doesNotMatch(html, /dp-menu-head|dp-visit-notes|内容なし/);
+});
+ test('structured visit notes localize independently from recommendations', () => {
+  const fixture = {name:'Test shop',tags:['food'],visitNotes:[{text:'要予約',i18n:{ja:'要予約',zh:'需要预约',en:'Reservation required',ko:'예약 필요'}}]};
+  for(const [lang,value] of Object.entries(fixture.visitNotes[0].i18n)) {
+    const html=renderShop(fixture,lang);assert.ok(html.includes(value));assert.doesNotMatch(html,/dp-menu-head/);
+  }
 });

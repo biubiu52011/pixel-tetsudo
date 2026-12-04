@@ -184,14 +184,18 @@ test('actual homepage recommendation cards generate canonical links in all four 
 test('classification migration preserves visits and official items', () => {
   const shops=data.spots.filter(s=>getType(s)==='shop');
   assert.equal(shops.length,284);
-  for (const s of shops) assert.ok(s.menu?.length,s.name);
+  for (const s of shops) assert.ok(!s.menu || s.menu.every(m=>m.kind!=='note'),s.name);
   const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
   assert.equal(audit.reclassified.length,14);
   for (const entry of audit.reclassified) {
     const s=find(entry.name);
     assert.equal(getType(s),entry.currentType);
-    assert.equal(s.tips.length,s.menu.filter(m=>m.kind==='note').length);
-    for (const lang of ['ja','zh','en','ko']) assert.equal(s.tips_i18n[lang].length,s.tips.length);
+    assert.ok(!(s.menu || []).some(m=>m.kind==='note'),s.name);
+    assert.equal((s.menu || []).filter(m=>m.sourceType==='official' && m.sourceUrl).length,entry.officialItems,s.name);
+    assert.equal((s.menu || []).length,entry.officialItems+entry.legacyItems,s.name);
+    assert.equal(entry.visitorNotes,0,s.name);
+    if (s.tips) for (const lang of ['ja','zh','en','ko']) assert.equal(s.tips_i18n[lang].length,s.tips.length);
+    else assert.equal(s.tips_i18n,undefined,s.name);
   }
 });
 
