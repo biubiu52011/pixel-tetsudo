@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "batch": "L-04I",
   "asOf": "2026-12-04",
-  "status": "coordinate_complete_candidate_not_runtime",
+  "status": "staged_frontend_main_topology_not_production",
   "lineId": "HakodateMain",
   "sources": {
     "officialTimetable": [
@@ -160,10 +160,9 @@
     "allRuntimeFlags": false
   },
   "pending": [
-    "Complete four-language names and station aliases, verify other operator shared identities",
-    "Update canonical main and separate branch topology, regenerate derived data/cache keys",
-    "Synchronize production SQL and snapshot",
-    "Run regression and CI"
+    "Register independent Sunahara branch route and verified operator cross-links",
+    "Synchronize SQL and snapshot",
+    "Run full CI and browser checks"
   ],
   "stationCandidates": [
     {
@@ -1075,5 +1074,24 @@
       "Asari-Hokkaido"
     ],
     "status": "candidate_checked_against_current_canonical; no runtime mutation"
+  },
+  "stagedMainValidation": {
+    "stationCount": 76,
+    "uniqueIds": 76,
+    "coordinates": 76,
+    "fourLanguages": 76,
+    "aliasConflicts": [
+      {
+        "name": "山崎",
+        "existingId": "Yamazaki",
+        "hakodateId": "Yamasaki"
+      },
+      {
+        "name": "森林公園",
+        "existingId": "Shinrin-Koen",
+        "hakodateId": "Shinrinkoen"
+      }
+    ],
+    "branchOnlyStations": 6
   }
 }

@@ -19,7 +19,7 @@ test('JR Hokkaido, Shikoku and Hisatsu topology is registered without fabricated
     assert.ok(line.stations.length >= 2, id);
     // The reconstructed Furano topology has no verified running times.
     // Do not invent per-segment durations simply to satisfy a legacy assertion.
-    if (['Furano', 'Sekisho', 'Sassho', 'Chitose', 'MuroranMain', 'NemuroMain', 'SoyaMain', 'SekihokuMain', 'SenmoMain'].includes(id)) {
+    if (['HakodateMain', 'Furano', 'Sekisho', 'Sassho', 'Chitose', 'MuroranMain', 'NemuroMain', 'SoyaMain', 'SekihokuMain', 'SenmoMain'].includes(id)) {
       assert.deepEqual(line.durations, [], id);
       assert.equal(line.durationTotalMin, null, id);
       assert.equal(line.sourceQuality, 'official_station_order_third_party_coords', id);
@@ -167,4 +167,16 @@ test('L-04H: Senmo year-round stations, seasonal exceptions and physical boundar
  assert.ok(line.stations.every(st=>Number.isFinite(data.stations[st]?.lat)&&Number.isFinite(data.stations[st]?.lng)));
  assert.ok(!line.stations.includes('Toro')); assert.ok(data.stationLines.Toro.includes('UtsunomiyaJR'));
  assert.ok(data.stationLines.Abashiri.includes('SekihokuMain'));assert.ok(data.stationLines['Higashi-Kushiro'].includes('NemuroMain'));
+});
+
+
+test('L-04I: Hakodate physical main and separate branches',()=>{
+ const line=data.lines.HakodateMain;
+ assert.deepEqual(line.stations,["Hakodate","Goryokaku","Kikyo","Onakayama","Nanae","Shin-Hakodate-Hokuto","Onuma","Onuma-Koen","Akaigawa","Komagatake","Mori-Hokkaido","Ishikura","Otoshibe","Nodaoi","Yamakoshi","Yakumo","Yamasaki","Kuroiwa","Kunnui","Oshamambe","Kuromatsunai","Neppu","Mena","Rankoshi","Kombu","Niseko","Hirafu","Kutchan","Kozawa","Ginzan","Shikaribetsu","Niki","Yoichi","Ranshima","Shioya-Hokkaido","Otaru","Minami-Otaru","Otaruchikko","Asari-Hokkaido","Zenibako","Hoshimi","Hoshioki","Inaho","Teine","Inazumikoen","Hassamu","Hassamuchuo","Kotoni","Soen","Sapporo","Naebo","Shiroishi-Hokkaido","Atsubetsu","Shinrinkoen","Oasa","Nopporo","Takasago","Ebetsu","Toyohoro","Horomui","Kami-Horomui","Iwamizawa","Minenobu","Koshunai","Bibai","Chashinai","Naie","Toyonuma","Sunagawa","Takikawa","Ebeotsu","Moseushi","Fukagawa","Osamunai","Chikabumi","Asahikawa"]);
+ assert.equal(line.topologyAudit.runtimeAuthorized,false);
+ assert.deepEqual(line.topologyAudit.branchTopology[0].stations,["Onuma","Shikabe","Oshima-Numajiri","Oshima-Sawara","Kakarima","Oshironai","Higashi-Mori","Mori-Hokkaido"]);
+ assert.ok(line.topologyAudit.branchTopology[0].branchOnlyStations.every(s=>!line.stations.includes(s.id)&&Number.isFinite(s.lat)&&Number.isFinite(s.lng)));
+ assert.deepEqual(line.topologyAudit.branchTopology[1].stations,['Nanae','Onuma']);
+ assert.ok(line.stations.every(s=>Number.isFinite(data.stations[s]?.lat)&&Number.isFinite(data.stations[s]?.lng)));
+ for(const s of ['Soen','Shiroishi-Hokkaido','Iwamizawa','Takikawa','Asahikawa','Oshamambe'])assert.ok(data.stationLines[s].length>=2);
 });
