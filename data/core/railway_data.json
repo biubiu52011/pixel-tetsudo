@@ -16419,13 +16419,6 @@
       "lat": 43.405669,
       "lng": 142.4208
     },
-    "JR-SoyaMain-003": {},
-    "JR-SoyaMain-004": {},
-    "JR-SoyaMain-005": {},
-    "JR-SoyaMain-006": {},
-    "JR-SoyaMain-007": {},
-    "JR-SoyaMain-008": {},
-    "JR-SoyaMain-009": {},
     "JR-SenmoMain-001": {},
     "JR-SenmoMain-002": {},
     "JR-SenmoMain-003": {},
@@ -16434,7 +16427,6 @@
     "JR-SenmoMain-006": {},
     "JR-SenmoMain-007": {},
     "JR-SenmoMain-008": {},
-    "JR-SekihokuMain-001": {},
     "JR-SekihokuMain-002": {},
     "JR-SekihokuMain-003": {},
     "JR-SekihokuMain-004": {},
@@ -18330,6 +18322,142 @@
     "Nemuro": {
       "lat": 43.326922,
       "lng": 145.582708
+    },
+    "Asahikawa-Yojo": {
+      "lat": 43.764167,
+      "lng": 142.375833
+    },
+    "Shin-Asahikawa": {
+      "lat": 43.779861,
+      "lng": 142.384444
+    },
+    "Nagayama": {
+      "lat": 43.814028,
+      "lng": 142.434361
+    },
+    "Kita-Nagayama": {
+      "lat": 43.826806,
+      "lng": 142.454667
+    },
+    "Pippu": {
+      "lat": 43.874889,
+      "lng": 142.471667
+    },
+    "Ranru": {
+      "lat": 43.925,
+      "lng": 142.473611
+    },
+    "Shiokari-Hokkaido": {
+      "lat": 43.967639,
+      "lng": 142.454722
+    },
+    "Wassamu": {
+      "lat": 44.026806,
+      "lng": 142.415278
+    },
+    "Kembuchi": {
+      "lat": 44.096389,
+      "lng": 142.364444
+    },
+    "Shibetsu": {
+      "lat": 44.1725,
+      "lng": 142.388278
+    },
+    "Tayoro": {
+      "lat": 44.240556,
+      "lng": 142.396111
+    },
+    "Mizuho": {
+      "lat": 44.266111,
+      "lng": 142.396111
+    },
+    "Furen": {
+      "lat": 44.292222,
+      "lng": 142.421389
+    },
+    "Nayoro-Koko": {
+      "lat": 44.330861,
+      "lng": 142.465417
+    },
+    "Nayoro": {
+      "lat": 44.349444,
+      "lng": 142.465278
+    },
+    "Nisshin-Hokkaido": {
+      "lat": 44.381667,
+      "lng": 142.467444
+    },
+    "Chiebun": {
+      "lat": 44.455278,
+      "lng": 142.414722
+    },
+    "Chihoku": {
+      "lat": 44.461333,
+      "lng": 142.395361
+    },
+    "Bifuka": {
+      "lat": 44.483283,
+      "lng": 142.350286
+    },
+    "Teshiogawa-Onsen": {
+      "lat": 44.664861,
+      "lng": 142.258556
+    },
+    "Sakkuru": {
+      "lat": 44.692778,
+      "lng": 142.2675
+    },
+    "Otoineppu": {
+      "lat": 44.729167,
+      "lng": 142.26
+    },
+    "Osashima": {
+      "lat": 44.738722,
+      "lng": 142.197639
+    },
+    "Saku": {
+      "lat": 44.744,
+      "lng": 142.048472
+    },
+    "Teshio-Nakagawa": {
+      "lat": 44.811889,
+      "lng": 142.075222
+    },
+    "Toikambetsu": {
+      "lat": 44.912472,
+      "lng": 142.025528
+    },
+    "Nukanan": {
+      "lat": 44.920639,
+      "lng": 142.000778
+    },
+    "Horonobe": {
+      "lat": 45.014611,
+      "lng": 141.845917
+    },
+    "Shimonuma": {
+      "lat": 45.037083,
+      "lng": 141.758056
+    },
+    "Toyotomi": {
+      "lat": 45.104528,
+      "lng": 141.772389
+    },
+    "Kabutonuma": {
+      "lat": 45.22025,
+      "lng": 141.697222
+    },
+    "Yuchi": {
+      "lat": 45.259139,
+      "lng": 141.684944
+    },
+    "Minami-Wakkanai": {
+      "lat": 45.398194,
+      "lng": 141.683
+    },
+    "Wakkanai": {
+      "lat": 45.417028,
+      "lng": 141.677
     }
   },
   "lines": {
@@ -55358,6 +55486,13 @@
           "type": "in",
           "note": "",
           "toStation": "Takikawa"
+        },
+        {
+          "station": "Asahikawa",
+          "lineId": "SoyaMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Asahikawa"
         }
       ],
       "serviceBoundaries": [],
@@ -55957,7 +56092,7 @@
       "nameJa": "宗谷本線",
       "nameEn": "Soya Main Line",
       "nameZh": "宗谷本线",
-      "nameKo": "Soya Main Line",
+      "nameKo": "소야 본선",
       "name": "宗谷本線",
       "code": "W",
       "color": "#00a1e9",
@@ -55965,29 +56100,46 @@
       "region": "Hokkaido Area",
       "type": "straight",
       "image": "",
-      "durationTotalMin": 259,
+      "durationTotalMin": null,
       "branchOf": null,
       "stations": [
         "Asahikawa",
+        "Asahikawa-Yojo",
+        "Shin-Asahikawa",
         "Nagayama",
-        "JR-SoyaMain-003",
-        "JR-SoyaMain-004",
-        "JR-SoyaMain-005",
-        "JR-SoyaMain-006",
-        "JR-SoyaMain-007",
-        "JR-SoyaMain-008",
-        "JR-SoyaMain-009"
+        "Kita-Nagayama",
+        "Pippu",
+        "Ranru",
+        "Shiokari-Hokkaido",
+        "Wassamu",
+        "Kembuchi",
+        "Shibetsu",
+        "Tayoro",
+        "Mizuho",
+        "Furen",
+        "Nayoro-Koko",
+        "Nayoro",
+        "Nisshin-Hokkaido",
+        "Chiebun",
+        "Chihoku",
+        "Bifuka",
+        "Teshiogawa-Onsen",
+        "Sakkuru",
+        "Otoineppu",
+        "Osashima",
+        "Saku",
+        "Teshio-Nakagawa",
+        "Toikambetsu",
+        "Nukanan",
+        "Horonobe",
+        "Shimonuma",
+        "Toyotomi",
+        "Kabutonuma",
+        "Yuchi",
+        "Minami-Wakkanai",
+        "Wakkanai"
       ],
-      "durations": [
-        33,
-        33,
-        33,
-        32,
-        32,
-        32,
-        32,
-        32
-      ],
+      "durations": [],
       "throughServices": [],
       "transferStations": [
         {
@@ -55996,16 +56148,30 @@
           "type": "in",
           "note": "",
           "toStation": "Asahikawa"
+        },
+        {
+          "station": "Asahikawa",
+          "lineId": "HakodateMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Asahikawa"
+        },
+        {
+          "station": "Shin-Asahikawa",
+          "lineId": "SekihokuMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Shin-Asahikawa"
         }
       ],
       "serviceBoundaries": [],
-      "sourceQuality": "topology_verified_times_approximate",
+      "sourceQuality": "official_station_order_third_party_coords",
       "timetableDataStatus": "station_topology_only",
       "presentation": {
         "nameJa": "宗谷本線",
         "nameZh": "宗谷本线",
         "nameEn": "Soya Main Line",
-        "nameKo": "Soya Main Line",
+        "nameKo": "소야 본선",
         "color": "#00a1e9",
         "code": "W",
         "order": 7,
@@ -56014,6 +56180,24 @@
         ],
         "operatorGroup": "JR_HOKKAIDO",
         "colorStatus": "approximate_route_map"
+      },
+      "topologyAudit": {
+        "verifiedDate": "2026-12-04",
+        "operatingScopeSource": "https://www.jrhokkaido.co.jp/corporate/company/com_02.html",
+        "stationOrderSources": [
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2890"
+        ],
+        "coordinateSource": "https://www.desktoptetsu.com/jr-stations.htm",
+        "coordinateOverrides": {
+          "Nayoro-Koko": {
+            "source": "https://en.wikipedia.org/wiki/Nayorok%C5%8Dk%C5%8D_Station",
+            "crossCheck": "https://mapfan.com/spots/SCH%2CJ%2C3KW",
+            "reason": "Source coordinate outside station vicinity; independently verified relocated station."
+          }
+        },
+        "operatingDistanceKm": 259.4,
+        "runtimeAuthorized": false,
+        "reason": "Current 35 passenger stations; no approximate timings or runtime admission."
       }
     },
     "SenmoMain": {
@@ -56094,7 +56278,7 @@
       "durationTotalMin": 234,
       "branchOf": null,
       "stations": [
-        "JR-SekihokuMain-001",
+        "Shin-Asahikawa",
         "JR-SekihokuMain-002",
         "JR-SekihokuMain-003",
         "JR-SekihokuMain-004",
@@ -56111,7 +56295,15 @@
         39
       ],
       "throughServices": [],
-      "transferStations": [],
+      "transferStations": [
+        {
+          "station": "Shin-Asahikawa",
+          "lineId": "SoyaMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Shin-Asahikawa"
+        }
+      ],
       "serviceBoundaries": [],
       "sourceQuality": "topology_verified_times_approximate",
       "timetableDataStatus": "station_topology_only",
@@ -61829,13 +62021,13 @@
     "美瑛": "Biei",
     "上富良野": "Kami-Furano",
     "中富良野": "Naka-Furano",
-    "士別": "JR-SoyaMain-003",
-    "名寄": "JR-SoyaMain-004",
-    "美深": "JR-SoyaMain-005",
-    "音威子府": "JR-SoyaMain-006",
-    "幌延": "JR-SoyaMain-007",
-    "豊富": "JR-SoyaMain-008",
-    "稚内": "JR-SoyaMain-009",
+    "士別": "Shibetsu",
+    "名寄": "Nayoro",
+    "美深": "Bifuka",
+    "音威子府": "Otoineppu",
+    "幌延": "Horonobe",
+    "豊富": "Toyotomi",
+    "稚内": "Wakkanai",
     "網走": "JR-SenmoMain-001",
     "知床斜里": "JR-SenmoMain-002",
     "緑": "JR-SenmoMain-003",
@@ -61845,7 +62037,7 @@
     "茅沼": "JR-SenmoMain-007",
     "釧路湿原": "JR-SenmoMain-008",
     "東釧路": "Higashi-Kushiro",
-    "新旭川": "JR-SekihokuMain-001",
+    "新旭川": "Shin-Asahikawa",
     "上川": "JR-SekihokuMain-002",
     "白滝": "JR-SekihokuMain-003",
     "遠軽": "JR-SekihokuMain-004",
@@ -62265,7 +62457,32 @@
     "別当賀": "Bettoga",
     "落石": "Ochiishi",
     "昆布盛": "Kombumori",
-    "西和田": "Nishi-Wada"
+    "西和田": "Nishi-Wada",
+    "旭川四条": "Asahikawa-Yojo",
+    "永山": "Nagayama",
+    "北永山": "Kita-Nagayama",
+    "比布": "Pippu",
+    "蘭留": "Ranru",
+    "塩狩": "Shiokari-Hokkaido",
+    "和寒": "Wassamu",
+    "剣淵": "Kembuchi",
+    "多寄": "Tayoro",
+    "瑞穂": "Mizuho",
+    "風連": "Furen",
+    "名寄高校": "Nayoro-Koko",
+    "智恵文": "Chiebun",
+    "智北": "Chihoku",
+    "天塩川温泉": "Teshiogawa-Onsen",
+    "咲来": "Sakkuru",
+    "筬島": "Osashima",
+    "佐久": "Saku",
+    "天塩中川": "Teshio-Nakagawa",
+    "問寒別": "Toikambetsu",
+    "糠南": "Nukanan",
+    "下沼": "Shimonuma",
+    "兜沼": "Kabutonuma",
+    "勇知": "Yuchi",
+    "南稚内": "Minami-Wakkanai"
   },
   "stationLines": {
     "Omiya": [
@@ -76140,8 +76357,8 @@
     ],
     "Asahikawa": [
       "Furano",
-      "SoyaMain",
-      "HakodateMain"
+      "HakodateMain",
+      "SoyaMain"
     ],
     "Furano": [
       "Furano",
@@ -76162,30 +76379,6 @@
     ],
     "Naka-Furano": [
       "Furano"
-    ],
-    "Nagayama": [
-      "SoyaMain"
-    ],
-    "JR-SoyaMain-003": [
-      "SoyaMain"
-    ],
-    "JR-SoyaMain-004": [
-      "SoyaMain"
-    ],
-    "JR-SoyaMain-005": [
-      "SoyaMain"
-    ],
-    "JR-SoyaMain-006": [
-      "SoyaMain"
-    ],
-    "JR-SoyaMain-007": [
-      "SoyaMain"
-    ],
-    "JR-SoyaMain-008": [
-      "SoyaMain"
-    ],
-    "JR-SoyaMain-009": [
-      "SoyaMain"
     ],
     "JR-SenmoMain-001": [
       "SenmoMain",
@@ -76211,24 +76404,6 @@
     ],
     "JR-SenmoMain-008": [
       "SenmoMain"
-    ],
-    "JR-SekihokuMain-001": [
-      "SekihokuMain"
-    ],
-    "JR-SekihokuMain-002": [
-      "SekihokuMain"
-    ],
-    "JR-SekihokuMain-003": [
-      "SekihokuMain"
-    ],
-    "JR-SekihokuMain-004": [
-      "SekihokuMain"
-    ],
-    "JR-SekihokuMain-005": [
-      "SekihokuMain"
-    ],
-    "JR-SekihokuMain-006": [
-      "SekihokuMain"
     ],
     "Yufutsu": [
       "HidakaMain"
@@ -77651,6 +77826,124 @@
     ],
     "Nemuro": [
       "NemuroMain"
+    ],
+    "Asahikawa-Yojo": [
+      "SoyaMain"
+    ],
+    "Shin-Asahikawa": [
+      "SoyaMain",
+      "SekihokuMain"
+    ],
+    "Nagayama": [
+      "SoyaMain"
+    ],
+    "Kita-Nagayama": [
+      "SoyaMain"
+    ],
+    "Pippu": [
+      "SoyaMain"
+    ],
+    "Ranru": [
+      "SoyaMain"
+    ],
+    "Shiokari-Hokkaido": [
+      "SoyaMain"
+    ],
+    "Wassamu": [
+      "SoyaMain"
+    ],
+    "Kembuchi": [
+      "SoyaMain"
+    ],
+    "Shibetsu": [
+      "SoyaMain"
+    ],
+    "Tayoro": [
+      "SoyaMain"
+    ],
+    "Mizuho": [
+      "SoyaMain"
+    ],
+    "Furen": [
+      "SoyaMain"
+    ],
+    "Nayoro-Koko": [
+      "SoyaMain"
+    ],
+    "Nayoro": [
+      "SoyaMain"
+    ],
+    "Nisshin-Hokkaido": [
+      "SoyaMain"
+    ],
+    "Chiebun": [
+      "SoyaMain"
+    ],
+    "Chihoku": [
+      "SoyaMain"
+    ],
+    "Bifuka": [
+      "SoyaMain"
+    ],
+    "Teshiogawa-Onsen": [
+      "SoyaMain"
+    ],
+    "Sakkuru": [
+      "SoyaMain"
+    ],
+    "Otoineppu": [
+      "SoyaMain"
+    ],
+    "Osashima": [
+      "SoyaMain"
+    ],
+    "Saku": [
+      "SoyaMain"
+    ],
+    "Teshio-Nakagawa": [
+      "SoyaMain"
+    ],
+    "Toikambetsu": [
+      "SoyaMain"
+    ],
+    "Nukanan": [
+      "SoyaMain"
+    ],
+    "Horonobe": [
+      "SoyaMain"
+    ],
+    "Shimonuma": [
+      "SoyaMain"
+    ],
+    "Toyotomi": [
+      "SoyaMain"
+    ],
+    "Kabutonuma": [
+      "SoyaMain"
+    ],
+    "Yuchi": [
+      "SoyaMain"
+    ],
+    "Minami-Wakkanai": [
+      "SoyaMain"
+    ],
+    "Wakkanai": [
+      "SoyaMain"
+    ],
+    "JR-SekihokuMain-002": [
+      "SekihokuMain"
+    ],
+    "JR-SekihokuMain-003": [
+      "SekihokuMain"
+    ],
+    "JR-SekihokuMain-004": [
+      "SekihokuMain"
+    ],
+    "JR-SekihokuMain-005": [
+      "SekihokuMain"
+    ],
+    "JR-SekihokuMain-006": [
+      "SekihokuMain"
     ]
   },
   "lineStationOrder": {
@@ -83512,14 +83805,40 @@
     },
     "SoyaMain": {
       "Asahikawa": 0,
-      "Nagayama": 1,
-      "JR-SoyaMain-003": 2,
-      "JR-SoyaMain-004": 3,
-      "JR-SoyaMain-005": 4,
-      "JR-SoyaMain-006": 5,
-      "JR-SoyaMain-007": 6,
-      "JR-SoyaMain-008": 7,
-      "JR-SoyaMain-009": 8
+      "Asahikawa-Yojo": 1,
+      "Shin-Asahikawa": 2,
+      "Nagayama": 3,
+      "Kita-Nagayama": 4,
+      "Pippu": 5,
+      "Ranru": 6,
+      "Shiokari-Hokkaido": 7,
+      "Wassamu": 8,
+      "Kembuchi": 9,
+      "Shibetsu": 10,
+      "Tayoro": 11,
+      "Mizuho": 12,
+      "Furen": 13,
+      "Nayoro-Koko": 14,
+      "Nayoro": 15,
+      "Nisshin-Hokkaido": 16,
+      "Chiebun": 17,
+      "Chihoku": 18,
+      "Bifuka": 19,
+      "Teshiogawa-Onsen": 20,
+      "Sakkuru": 21,
+      "Otoineppu": 22,
+      "Osashima": 23,
+      "Saku": 24,
+      "Teshio-Nakagawa": 25,
+      "Toikambetsu": 26,
+      "Nukanan": 27,
+      "Horonobe": 28,
+      "Shimonuma": 29,
+      "Toyotomi": 30,
+      "Kabutonuma": 31,
+      "Yuchi": 32,
+      "Minami-Wakkanai": 33,
+      "Wakkanai": 34
     },
     "SenmoMain": {
       "JR-SenmoMain-001": 0,
@@ -83533,7 +83852,7 @@
       "Higashi-Kushiro": 8
     },
     "SekihokuMain": {
-      "JR-SekihokuMain-001": 0,
+      "Shin-Asahikawa": 0,
       "JR-SekihokuMain-002": 1,
       "JR-SekihokuMain-003": 2,
       "JR-SekihokuMain-004": 3,

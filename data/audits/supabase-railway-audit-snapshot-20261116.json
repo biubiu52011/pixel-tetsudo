@@ -1552,6 +1552,13 @@
       "sql_planned_fallback_enabled": true
     },
     {
+      "id": "SoyaMain",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "Suigun",
       "timetable_operator": "JR-East",
       "timetable_api_enabled": false,
@@ -2343,6 +2350,10 @@
       "Minami-Chitose",
       "Uenai",
       "Numanohata"
+    ],
+    "ChitoseAirportBranch": [
+      "Minami-Chitose",
+      "New-Chitose-Airport"
     ],
     "Chiyoda": [
       "Yoyogi-Uehara",
@@ -4965,6 +4976,13 @@
       "MR-Ten'yaba",
       "MR-Motegi"
     ],
+    "MuroranBranch": [
+      "Higashi-Muroran",
+      "Wanishi",
+      "Misaki-Hokkaido",
+      "Bokoi",
+      "Muroran"
+    ],
     "MuroranMain": [
       "Oshamambe",
       "Shizukari",
@@ -5197,6 +5215,57 @@
       "Narita-Yukawa",
       "Airport-Terminal-2",
       "Narita-Airport"
+    ],
+    "NemuroMain": [
+      "Takikawa",
+      "Akabira",
+      "Moshiri",
+      "Hiragishi-Hokkaido",
+      "Ashibetsu",
+      "Kami-Ashibetsu",
+      "Nokanan",
+      "Furano",
+      "Shintoku",
+      "Tokachi-Shimizu",
+      "Mikage-Hokkaido",
+      "Memuro",
+      "Taisei",
+      "Nishi-Obihiro",
+      "Hakurindai",
+      "Obihiro",
+      "Satsunai",
+      "Makubetsu",
+      "Toshibetsu",
+      "Ikeda-Hokkaido",
+      "Tofutsu",
+      "Toyokoro",
+      "Shin-Yoshino",
+      "Urahoro",
+      "Atsunai",
+      "Ombetsu",
+      "Shiranuka",
+      "Nishi-Shoro",
+      "Shoro",
+      "Otanoshike",
+      "Shin-Otanoshike",
+      "Shin-Fuji-Hokkaido",
+      "Kushiro",
+      "Higashi-Kushiro",
+      "Musa-Hokkaido",
+      "Beppo",
+      "Kami-Oboro",
+      "Oboro",
+      "Monshizu",
+      "Akkeshi",
+      "Chanai",
+      "Hamanaka",
+      "Anebetsu",
+      "Attoko",
+      "Bettoga",
+      "Ochiishi",
+      "Kombumori",
+      "Nishi-Wada",
+      "Nemuro"
     ],
     "NewShuttle": [
       "Omiya",
@@ -6782,6 +6851,43 @@
       "Awa-Amatsu",
       "Awa-Kamogawa"
     ],
+    "SoyaMain": [
+      "Asahikawa",
+      "Asahikawa-Yojo",
+      "Shin-Asahikawa",
+      "Nagayama",
+      "Kita-Nagayama",
+      "Pippu",
+      "Ranru",
+      "Shiokari-Hokkaido",
+      "Wassamu",
+      "Kembuchi",
+      "Shibetsu",
+      "Tayoro",
+      "Mizuho",
+      "Furen",
+      "Nayoro-Koko",
+      "Nayoro",
+      "Nisshin-Hokkaido",
+      "Chiebun",
+      "Chihoku",
+      "Bifuka",
+      "Teshiogawa-Onsen",
+      "Sakkuru",
+      "Otoineppu",
+      "Osashima",
+      "Saku",
+      "Teshio-Nakagawa",
+      "Toikambetsu",
+      "Nukanan",
+      "Horonobe",
+      "Shimonuma",
+      "Toyotomi",
+      "Kabutonuma",
+      "Yuchi",
+      "Minami-Wakkanai",
+      "Wakkanai"
+    ],
     "Suigun": [
       "Mito",
       "Hitachi-Aoyagi",
@@ -8281,68 +8387,6 @@
       "Shijo-mae",
       "Shin-toyosu",
       "Toyosu"
-    ],
-    "ChitoseAirportBranch": [
-      "Minami-Chitose",
-      "New-Chitose-Airport"
-    ],
-    "MuroranBranch": [
-      "Higashi-Muroran",
-      "Wanishi",
-      "Misaki-Hokkaido",
-      "Bokoi",
-      "Muroran"
-    ],
-    "NemuroMain": [
-      "Takikawa",
-      "Akabira",
-      "Moshiri",
-      "Hiragishi-Hokkaido",
-      "Ashibetsu",
-      "Kami-Ashibetsu",
-      "Nokanan",
-      "Furano",
-      "Shintoku",
-      "Tokachi-Shimizu",
-      "Mikage-Hokkaido",
-      "Memuro",
-      "Taisei",
-      "Nishi-Obihiro",
-      "Hakurindai",
-      "Obihiro",
-      "Satsunai",
-      "Makubetsu",
-      "Toshibetsu",
-      "Ikeda-Hokkaido",
-      "Tofutsu",
-      "Toyokoro",
-      "Shin-Yoshino",
-      "Urahoro",
-      "Atsunai",
-      "Ombetsu",
-      "Shiranuka",
-      "Nishi-Shoro",
-      "Shoro",
-      "Otanoshike",
-      "Shin-Otanoshike",
-      "Shin-Fuji-Hokkaido",
-      "Kushiro",
-      "Higashi-Kushiro",
-      "Musa-Hokkaido",
-      "Beppo",
-      "Kami-Oboro",
-      "Oboro",
-      "Monshizu",
-      "Akkeshi",
-      "Chanai",
-      "Hamanaka",
-      "Anebetsu",
-      "Attoko",
-      "Bettoga",
-      "Ochiishi",
-      "Kombumori",
-      "Nishi-Wada",
-      "Nemuro"
     ]
   },
   "vehicle_image_assets": [
@@ -15770,6 +15814,14 @@
         "line_stations.NemuroMain"
       ],
       "source": "Production SQL readback: 49 ordered stations and coordinates, all three runtime authorization flags false; other rows unchanged."
+    },
+    {
+      "date": "2026-12-04",
+      "scope": [
+        "railway_lines.SoyaMain",
+        "line_stations.SoyaMain"
+      ],
+      "source": "Production SQL readback verified 35 stations, exact coordinates and three false authorization flags; other snapshot rows unchanged."
     }
   ]
 }

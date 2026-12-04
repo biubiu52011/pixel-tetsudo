@@ -19,7 +19,7 @@ test('JR Hokkaido, Shikoku and Hisatsu topology is registered without fabricated
     assert.ok(line.stations.length >= 2, id);
     // The reconstructed Furano topology has no verified running times.
     // Do not invent per-segment durations simply to satisfy a legacy assertion.
-    if (['Furano', 'Sekisho', 'Sassho', 'Chitose', 'MuroranMain', 'NemuroMain'].includes(id)) {
+    if (['Furano', 'Sekisho', 'Sassho', 'Chitose', 'MuroranMain', 'NemuroMain', 'SoyaMain'].includes(id)) {
       assert.deepEqual(line.durations, [], id);
       assert.equal(line.durationTotalMin, null, id);
       assert.equal(line.sourceQuality, 'official_station_order_third_party_coords', id);
@@ -129,4 +129,16 @@ test('L-04E: NemuroMain current 49 stations, distinct namesakes and permanent ga
  assert.ok(line.stations.every(st=>Number.isFinite(data.stations[st]?.lat)&&Number.isFinite(data.stations[st]?.lng)));
  assert.ok(data.stationLines.Takikawa.includes('HakodateMain')); assert.ok(data.stationLines['Higashi-Kushiro'].includes('SenmoMain'));
  assert.ok(!line.stations.includes('Ikeda')&&!line.stations.includes('Shin-Fuji'));
+});
+
+
+test('L-04F: Soya Main current station order, namesake and shared physical junction', () => {
+ const line=data.lines.SoyaMain;
+ assert.deepEqual(line.stations,["Asahikawa","Asahikawa-Yojo","Shin-Asahikawa","Nagayama","Kita-Nagayama","Pippu","Ranru","Shiokari-Hokkaido","Wassamu","Kembuchi","Shibetsu","Tayoro","Mizuho","Furen","Nayoro-Koko","Nayoro","Nisshin-Hokkaido","Chiebun","Chihoku","Bifuka","Teshiogawa-Onsen","Sakkuru","Otoineppu","Osashima","Saku","Teshio-Nakagawa","Toikambetsu","Nukanan","Horonobe","Shimonuma","Toyotomi","Kabutonuma","Yuchi","Minami-Wakkanai","Wakkanai"]);
+ assert.deepEqual(line.durations,[]); assert.equal(line.durationTotalMin,null);
+ assert.equal(line.topologyAudit.runtimeAuthorized,false);
+ assert.ok(line.stations.every(st=>Number.isFinite(data.stations[st]?.lat)&&Number.isFinite(data.stations[st]?.lng)));
+ assert.ok(!line.stations.includes('Nisshin')); assert.ok(data.stationLines.Nisshin.includes('SaikyoKawagoe'));
+ assert.ok(data.stationLines['Shin-Asahikawa'].includes('SekihokuMain')); assert.equal(data.lines.SekihokuMain.stations[0],'Shin-Asahikawa');
+ assert.deepEqual(data.stations['Nayoro-Koko'],{lat:44.330861,lng:142.465417});
 });

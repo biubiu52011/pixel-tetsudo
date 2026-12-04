@@ -32056,48 +32056,6 @@
     "ko": "나카후라노",
     "en": "Naka-Furano"
   },
-  "JR-SoyaMain-003": {
-    "ja": "士別",
-    "zh": "士別",
-    "ko": "시베츠",
-    "en": "Shibetsu"
-  },
-  "JR-SoyaMain-004": {
-    "ja": "名寄",
-    "zh": "名寄",
-    "ko": "나요로",
-    "en": "Nayoro"
-  },
-  "JR-SoyaMain-005": {
-    "ja": "美深",
-    "zh": "美深",
-    "ko": "비후카",
-    "en": "Bifuka"
-  },
-  "JR-SoyaMain-006": {
-    "ja": "音威子府",
-    "zh": "音威子府",
-    "ko": "오토이넷푸",
-    "en": "Otoineppu"
-  },
-  "JR-SoyaMain-007": {
-    "ja": "幌延",
-    "zh": "幌延",
-    "ko": "호로노베",
-    "en": "Horonobe"
-  },
-  "JR-SoyaMain-008": {
-    "ja": "豊富",
-    "zh": "豊富",
-    "ko": "토요토미",
-    "en": "Toyotomi"
-  },
-  "JR-SoyaMain-009": {
-    "ja": "稚内",
-    "zh": "稚内",
-    "ko": "왓카나이",
-    "en": "Wakkanai"
-  },
   "JR-SenmoMain-001": {
     "ja": "網走",
     "zh": "網走",
@@ -32145,12 +32103,6 @@
     "zh": "釧路湿原",
     "ko": "쿠시로시츠겐",
     "en": "Kushiroshitsugen"
-  },
-  "JR-SekihokuMain-001": {
-    "ja": "新旭川",
-    "zh": "新旭川",
-    "ko": "신아사히카와",
-    "en": "Shin-Asahikawa"
   },
   "JR-SekihokuMain-002": {
     "ja": "上川",
@@ -34803,5 +34755,203 @@
     "zh": "根室",
     "ko": "네무로",
     "en": "Nemuro"
+  },
+  "Asahikawa-Yojo": {
+    "ja": "旭川四条",
+    "zh": "旭川四条",
+    "ko": "아사히카와요조",
+    "en": "Asahikawa-Yojo"
+  },
+  "Shin-Asahikawa": {
+    "ja": "新旭川",
+    "zh": "新旭川",
+    "ko": "신아사히카와",
+    "en": "Shin-Asahikawa"
+  },
+  "Kita-Nagayama": {
+    "ja": "北永山",
+    "zh": "北永山",
+    "ko": "기타나가야마",
+    "en": "Kita-Nagayama"
+  },
+  "Pippu": {
+    "ja": "比布",
+    "zh": "比布",
+    "ko": "핏푸",
+    "en": "Pippu"
+  },
+  "Ranru": {
+    "ja": "蘭留",
+    "zh": "兰留",
+    "ko": "란루",
+    "en": "Ranru"
+  },
+  "Shiokari-Hokkaido": {
+    "ja": "塩狩",
+    "zh": "盐狩",
+    "ko": "시오카리",
+    "en": "Shiokari"
+  },
+  "Wassamu": {
+    "ja": "和寒",
+    "zh": "和寒",
+    "ko": "왓사무",
+    "en": "Wassamu"
+  },
+  "Kembuchi": {
+    "ja": "剣淵",
+    "zh": "剑渊",
+    "ko": "겐부치",
+    "en": "Kembuchi"
+  },
+  "Shibetsu": {
+    "ja": "士別",
+    "zh": "士别",
+    "ko": "시베츠",
+    "en": "Shibetsu"
+  },
+  "Tayoro": {
+    "ja": "多寄",
+    "zh": "多寄",
+    "ko": "다요로",
+    "en": "Tayoro"
+  },
+  "Mizuho": {
+    "ja": "瑞穂",
+    "zh": "瑞穗",
+    "ko": "미즈호",
+    "en": "Mizuho"
+  },
+  "Furen": {
+    "ja": "風連",
+    "zh": "风连",
+    "ko": "후렌",
+    "en": "Furen"
+  },
+  "Nayoro-Koko": {
+    "ja": "名寄高校",
+    "zh": "名寄高校",
+    "ko": "나요로코코",
+    "en": "Nayoro-Koko"
+  },
+  "Nayoro": {
+    "ja": "名寄",
+    "zh": "名寄",
+    "ko": "나요로",
+    "en": "Nayoro"
+  },
+  "Nisshin-Hokkaido": {
+    "ja": "日進",
+    "zh": "日进",
+    "ko": "닛신",
+    "en": "Nisshin"
+  },
+  "Chiebun": {
+    "ja": "智恵文",
+    "zh": "智惠文",
+    "ko": "지에분",
+    "en": "Chiebun"
+  },
+  "Chihoku": {
+    "ja": "智北",
+    "zh": "智北",
+    "ko": "지호쿠",
+    "en": "Chihoku"
+  },
+  "Bifuka": {
+    "ja": "美深",
+    "zh": "美深",
+    "ko": "비후카",
+    "en": "Bifuka"
+  },
+  "Teshiogawa-Onsen": {
+    "ja": "天塩川温泉",
+    "zh": "天盐川温泉",
+    "ko": "데시오가와온센",
+    "en": "Teshiogawa-Onsen"
+  },
+  "Sakkuru": {
+    "ja": "咲来",
+    "zh": "咲来",
+    "ko": "삿쿠루",
+    "en": "Sakkuru"
+  },
+  "Otoineppu": {
+    "ja": "音威子府",
+    "zh": "音威子府",
+    "ko": "오토이넷푸",
+    "en": "Otoineppu"
+  },
+  "Osashima": {
+    "ja": "筬島",
+    "zh": "筬岛",
+    "ko": "오사시마",
+    "en": "Osashima"
+  },
+  "Saku": {
+    "ja": "佐久",
+    "zh": "佐久",
+    "ko": "사쿠",
+    "en": "Saku"
+  },
+  "Teshio-Nakagawa": {
+    "ja": "天塩中川",
+    "zh": "天盐中川",
+    "ko": "데시오나카가와",
+    "en": "Teshio-Nakagawa"
+  },
+  "Toikambetsu": {
+    "ja": "問寒別",
+    "zh": "问寒别",
+    "ko": "도이칸베츠",
+    "en": "Toikambetsu"
+  },
+  "Nukanan": {
+    "ja": "糠南",
+    "zh": "糠南",
+    "ko": "누카난",
+    "en": "Nukanan"
+  },
+  "Horonobe": {
+    "ja": "幌延",
+    "zh": "幌延",
+    "ko": "호로노베",
+    "en": "Horonobe"
+  },
+  "Shimonuma": {
+    "ja": "下沼",
+    "zh": "下沼",
+    "ko": "시모누마",
+    "en": "Shimonuma"
+  },
+  "Toyotomi": {
+    "ja": "豊富",
+    "zh": "丰富",
+    "ko": "도요토미",
+    "en": "Toyotomi"
+  },
+  "Kabutonuma": {
+    "ja": "兜沼",
+    "zh": "兜沼",
+    "ko": "가부토누마",
+    "en": "Kabutonuma"
+  },
+  "Yuchi": {
+    "ja": "勇知",
+    "zh": "勇知",
+    "ko": "유치",
+    "en": "Yuchi"
+  },
+  "Minami-Wakkanai": {
+    "ja": "南稚内",
+    "zh": "南稚内",
+    "ko": "미나미왓카나이",
+    "en": "Minami-Wakkanai"
+  },
+  "Wakkanai": {
+    "ja": "稚内",
+    "zh": "稚内",
+    "ko": "왓카나이",
+    "en": "Wakkanai"
   }
 }
