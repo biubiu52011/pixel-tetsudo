@@ -16385,12 +16385,6 @@
     "JR-Hisatsu-004": {},
     "JR-Hisatsu-005": {},
     "JR-Hisatsu-006": {},
-    "JR-HakodateMain-001": {},
-    "JR-HakodateMain-002": {},
-    "JR-HakodateMain-004": {},
-    "JR-HakodateMain-005": {},
-    "JR-HakodateMain-007": {},
-    "JR-HakodateMain-008": {},
     "Asahikawa": {
       "lat": 43.763611,
       "lng": 142.358056
@@ -18645,6 +18639,282 @@
     "Toya-Kushiro": {
       "lat": 43.047886,
       "lng": 144.458386
+    },
+    "Hakodate": {
+      "lat": 41.773753,
+      "lng": 140.726317
+    },
+    "Goryokaku": {
+      "lat": 41.803417,
+      "lng": 140.733833
+    },
+    "Kikyo": {
+      "lat": 41.846736,
+      "lng": 140.723044
+    },
+    "Onakayama": {
+      "lat": 41.864739,
+      "lng": 140.713483
+    },
+    "Nanae": {
+      "lat": 41.887678,
+      "lng": 140.688214
+    },
+    "Onuma": {
+      "lat": 41.971953,
+      "lng": 140.669347
+    },
+    "Onuma-Koen": {
+      "lat": 41.981031,
+      "lng": 140.669889
+    },
+    "Akaigawa": {
+      "lat": 42.003278,
+      "lng": 140.642667
+    },
+    "Komagatake": {
+      "lat": 42.038696,
+      "lng": 140.61058
+    },
+    "Mori-Hokkaido": {
+      "lat": 42.108889,
+      "lng": 140.573972
+    },
+    "Ishikura": {
+      "lat": 42.172833,
+      "lng": 140.458472
+    },
+    "Otoshibe": {
+      "lat": 42.187694,
+      "lng": 140.421389
+    },
+    "Nodaoi": {
+      "lat": 42.216972,
+      "lng": 140.376139
+    },
+    "Yamakoshi": {
+      "lat": 42.231167,
+      "lng": 140.326583
+    },
+    "Yakumo": {
+      "lat": 42.253767,
+      "lng": 140.272939
+    },
+    "Yamasaki": {
+      "lat": 42.314278,
+      "lng": 140.274306
+    },
+    "Kuroiwa": {
+      "lat": 42.368306,
+      "lng": 140.288167
+    },
+    "Kunnui": {
+      "lat": 42.439333,
+      "lng": 140.320889
+    },
+    "Kuromatsunai": {
+      "lat": 42.669608,
+      "lng": 140.305703
+    },
+    "Neppu": {
+      "lat": 42.675661,
+      "lng": 140.375122
+    },
+    "Mena": {
+      "lat": 42.761389,
+      "lng": 140.465681
+    },
+    "Rankoshi": {
+      "lat": 42.804542,
+      "lng": 140.528939
+    },
+    "Kombu": {
+      "lat": 42.797953,
+      "lng": 140.596247
+    },
+    "Niseko": {
+      "lat": 42.808722,
+      "lng": 140.684583
+    },
+    "Hirafu": {
+      "lat": 42.848561,
+      "lng": 140.722614
+    },
+    "Kutchan": {
+      "lat": 42.901642,
+      "lng": 140.745469
+    },
+    "Kozawa": {
+      "lat": 42.971878,
+      "lng": 140.677578
+    },
+    "Ginzan": {
+      "lat": 43.040933,
+      "lng": 140.715297
+    },
+    "Shikaribetsu": {
+      "lat": 43.125508,
+      "lng": 140.737211
+    },
+    "Niki": {
+      "lat": 43.154122,
+      "lng": 140.770833
+    },
+    "Yoichi": {
+      "lat": 43.18645,
+      "lng": 140.794675
+    },
+    "Ranshima": {
+      "lat": 43.196783,
+      "lng": 140.855369
+    },
+    "Shioya-Hokkaido": {
+      "lat": 43.202628,
+      "lng": 140.924772
+    },
+    "Otaru": {
+      "lat": 43.197556,
+      "lng": 140.993861
+    },
+    "Minami-Otaru": {
+      "lat": 43.187083,
+      "lng": 141.007722
+    },
+    "Otaruchikko": {
+      "lat": 43.180861,
+      "lng": 141.027806
+    },
+    "Asari-Hokkaido": {
+      "lat": 43.176861,
+      "lng": 141.064389
+    },
+    "Zenibako": {
+      "lat": 43.143656,
+      "lng": 141.159675
+    },
+    "Hoshimi": {
+      "lat": 43.13375,
+      "lng": 141.191389
+    },
+    "Hoshioki": {
+      "lat": 43.132317,
+      "lng": 141.210881
+    },
+    "Inaho": {
+      "lat": 43.128069,
+      "lng": 141.222853
+    },
+    "Teine": {
+      "lat": 43.120158,
+      "lng": 141.243789
+    },
+    "Inazumikoen": {
+      "lat": 43.111972,
+      "lng": 141.257089
+    },
+    "Hassamu": {
+      "lat": 43.099794,
+      "lng": 141.277267
+    },
+    "Hassamuchuo": {
+      "lat": 43.089564,
+      "lng": 141.294128
+    },
+    "Kotoni": {
+      "lat": 43.081522,
+      "lng": 141.307569
+    },
+    "Sapporo": {
+      "lat": 43.068611,
+      "lng": 141.350778
+    },
+    "Naebo": {
+      "lat": 43.068533,
+      "lng": 141.377386
+    },
+    "Atsubetsu": {
+      "lat": 43.045094,
+      "lng": 141.463683
+    },
+    "Shinrinkoen": {
+      "lat": 43.056489,
+      "lng": 141.481281
+    },
+    "Oasa": {
+      "lat": 43.072492,
+      "lng": 141.497258
+    },
+    "Nopporo": {
+      "lat": 43.092664,
+      "lng": 141.529578
+    },
+    "Takasago": {
+      "lat": 43.099978,
+      "lng": 141.540667
+    },
+    "Ebetsu": {
+      "lat": 43.110642,
+      "lng": 141.557169
+    },
+    "Toyohoro": {
+      "lat": 43.135747,
+      "lng": 141.623708
+    },
+    "Horomui": {
+      "lat": 43.151464,
+      "lng": 141.655553
+    },
+    "Kami-Horomui": {
+      "lat": 43.181222,
+      "lng": 141.714086
+    },
+    "Minenobu": {
+      "lat": 43.26475,
+      "lng": 141.814917
+    },
+    "Koshunai": {
+      "lat": 43.292583,
+      "lng": 141.844778
+    },
+    "Bibai": {
+      "lat": 43.331111,
+      "lng": 141.862139
+    },
+    "Chashinai": {
+      "lat": 43.369722,
+      "lng": 141.873
+    },
+    "Naie": {
+      "lat": 43.423611,
+      "lng": 141.888944
+    },
+    "Toyonuma": {
+      "lat": 43.464722,
+      "lng": 141.901389
+    },
+    "Sunagawa": {
+      "lat": 43.493056,
+      "lng": 141.909167
+    },
+    "Ebeotsu": {
+      "lat": 43.627361,
+      "lng": 141.935889
+    },
+    "Moseushi": {
+      "lat": 43.690639,
+      "lng": 141.966306
+    },
+    "Fukagawa": {
+      "lat": 43.721111,
+      "lng": 142.041667
+    },
+    "Osamunai": {
+      "lat": 43.732361,
+      "lng": 142.130972
+    },
+    "Chikabumi": {
+      "lat": 43.7895,
+      "lng": 142.325611
     }
   },
   "lines": {
@@ -46383,6 +46653,13 @@
           "lineId": "OuMain",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Shin-Hakodate-Hokuto",
+          "lineId": "HakodateMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Shin-Hakodate-Hokuto"
         }
       ],
       "nameZh": "北海道新干线",
@@ -55631,33 +55908,87 @@
       "region": "Hokkaido Area",
       "type": "straight",
       "image": "",
-      "durationTotalMin": 458,
+      "durationTotalMin": null,
       "branchOf": null,
       "stations": [
-        "JR-HakodateMain-001",
-        "JR-HakodateMain-002",
+        "Hakodate",
+        "Goryokaku",
+        "Kikyo",
+        "Onakayama",
+        "Nanae",
         "Shin-Hakodate-Hokuto",
-        "JR-HakodateMain-004",
-        "JR-HakodateMain-005",
+        "Onuma",
+        "Onuma-Koen",
+        "Akaigawa",
+        "Komagatake",
+        "Mori-Hokkaido",
+        "Ishikura",
+        "Otoshibe",
+        "Nodaoi",
+        "Yamakoshi",
+        "Yakumo",
+        "Yamasaki",
+        "Kuroiwa",
+        "Kunnui",
         "Oshamambe",
-        "JR-HakodateMain-007",
-        "JR-HakodateMain-008",
+        "Kuromatsunai",
+        "Neppu",
+        "Mena",
+        "Rankoshi",
+        "Kombu",
+        "Niseko",
+        "Hirafu",
+        "Kutchan",
+        "Kozawa",
+        "Ginzan",
+        "Shikaribetsu",
+        "Niki",
+        "Yoichi",
+        "Ranshima",
+        "Shioya-Hokkaido",
+        "Otaru",
+        "Minami-Otaru",
+        "Otaruchikko",
+        "Asari-Hokkaido",
+        "Zenibako",
+        "Hoshimi",
+        "Hoshioki",
+        "Inaho",
+        "Teine",
+        "Inazumikoen",
+        "Hassamu",
+        "Hassamuchuo",
+        "Kotoni",
+        "Soen",
+        "Sapporo",
+        "Naebo",
+        "Shiroishi-Hokkaido",
+        "Atsubetsu",
+        "Shinrinkoen",
+        "Oasa",
+        "Nopporo",
+        "Takasago",
+        "Ebetsu",
+        "Toyohoro",
+        "Horomui",
+        "Kami-Horomui",
         "Iwamizawa",
+        "Minenobu",
+        "Koshunai",
+        "Bibai",
+        "Chashinai",
+        "Naie",
+        "Toyonuma",
+        "Sunagawa",
         "Takikawa",
+        "Ebeotsu",
+        "Moseushi",
+        "Fukagawa",
+        "Osamunai",
+        "Chikabumi",
         "Asahikawa"
       ],
-      "durations": [
-        46,
-        46,
-        46,
-        46,
-        46,
-        46,
-        46,
-        46,
-        45,
-        45
-      ],
+      "durations": [],
       "throughServices": [],
       "transferStations": [
         {
@@ -55680,10 +56011,45 @@
           "type": "in",
           "note": "",
           "toStation": "Asahikawa"
+        },
+        {
+          "station": "Shin-Hakodate-Hokuto",
+          "lineId": "HokkaidoShinkansen",
+          "type": "in",
+          "note": "",
+          "toStation": "Shin-Hakodate-Hokuto"
+        },
+        {
+          "station": "Oshamambe",
+          "lineId": "MuroranMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Oshamambe"
+        },
+        {
+          "station": "Soen",
+          "lineId": "Sassho",
+          "type": "in",
+          "note": "",
+          "toStation": "Soen"
+        },
+        {
+          "station": "Shiroishi-Hokkaido",
+          "lineId": "Chitose",
+          "type": "in",
+          "note": "",
+          "toStation": "Shiroishi-Hokkaido"
+        },
+        {
+          "station": "Iwamizawa",
+          "lineId": "MuroranMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Iwamizawa"
         }
       ],
       "serviceBoundaries": [],
-      "sourceQuality": "topology_verified_times_approximate",
+      "sourceQuality": "official_station_order_third_party_coords",
       "timetableDataStatus": "station_topology_only",
       "presentation": {
         "nameJa": "函館本線",
@@ -55698,6 +56064,132 @@
         ],
         "operatorGroup": "JR_HOKKAIDO",
         "colorStatus": "approximate_route_map"
+      },
+      "topologyAudit": {
+        "verifiedDate": "2026-12-05",
+        "operatingScopeSource": "https://www.jrhokkaido.co.jp/corporate/company/com_02.html",
+        "stationOrderSources": [
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2810",
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2850",
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2820"
+        ],
+        "coordinateSource": "https://www.desktoptetsu.com/jr-stations.htm",
+        "operatingDistanceKm": 423.1,
+        "runtimeAuthorized": false,
+        "retiredPlaceholderIds": {
+          "JR-HakodateMain-001": "Hakodate",
+          "JR-HakodateMain-002": "Goryokaku",
+          "JR-HakodateMain-004": "Onuma-Koen",
+          "JR-HakodateMain-005": "Mori-Hokkaido",
+          "JR-HakodateMain-007": "Otaru",
+          "JR-HakodateMain-008": "Sapporo"
+        },
+        "aliasConflicts": [
+          {
+            "name": "山崎",
+            "existingId": "Yamazaki",
+            "hakodateId": "Yamasaki"
+          },
+          {
+            "name": "森林公園",
+            "existingId": "Shinrin-Koen",
+            "hakodateId": "Shinrinkoen"
+          }
+        ],
+        "closedStations": [
+          {
+            "name": "仁山",
+            "closed": "2026-03-14"
+          },
+          {
+            "name": "二股",
+            "closed": "2026-03-14"
+          }
+        ],
+        "branchTopology": [
+          {
+            "name": "砂原支線",
+            "stations": [
+              "Onuma",
+              "Shikabe",
+              "Oshima-Numajiri",
+              "Oshima-Sawara",
+              "Kakarima",
+              "Oshironai",
+              "Higashi-Mori",
+              "Mori-Hokkaido"
+            ],
+            "branchOnlyStations": [
+              {
+                "ja": "鹿部",
+                "zh": "鹿部",
+                "ko": "시카베",
+                "en": "Shikabe",
+                "id": "Shikabe",
+                "lat": 42.064389,
+                "lng": 140.771394
+              },
+              {
+                "ja": "渡島沼尻",
+                "zh": "渡岛沼尻",
+                "ko": "오시마누마지리",
+                "en": "Oshima-Numajiri",
+                "id": "Oshima-Numajiri",
+                "lat": 42.107042,
+                "lng": 140.747608
+              },
+              {
+                "ja": "渡島砂原",
+                "zh": "渡岛砂原",
+                "ko": "오시마사와라",
+                "en": "Oshima-Sawara",
+                "id": "Oshima-Sawara",
+                "lat": 42.121644,
+                "lng": 140.689539
+              },
+              {
+                "ja": "掛澗",
+                "zh": "挂澗",
+                "ko": "가카리마",
+                "en": "Kakarima",
+                "id": "Kakarima",
+                "lat": 42.119211,
+                "lng": 140.646094
+              },
+              {
+                "ja": "尾白内",
+                "zh": "尾白内",
+                "ko": "오시로나이",
+                "en": "Oshironai",
+                "id": "Oshironai",
+                "lat": 42.111222,
+                "lng": 140.613464
+              },
+              {
+                "ja": "東森",
+                "zh": "東森",
+                "ko": "히가시모리",
+                "en": "Higashi-Mori",
+                "id": "Higashi-Mori",
+                "lat": 42.106844,
+                "lng": 140.593564
+              }
+            ],
+            "status": "pending_independent_route_registration",
+            "runtimeAuthorized": false
+          },
+          {
+            "name": "藤城支線",
+            "stations": [
+              "Nanae",
+              "Onuma"
+            ],
+            "intermediatePassengerStations": [],
+            "infrastructureOnly": true,
+            "runtimeAuthorized": false
+          }
+        ],
+        "note": "76 active main passenger stations; branch metadata separate. No runtime authorization. SQL pending."
       }
     },
     "NemuroMain": {
@@ -55900,6 +56392,13 @@
           "type": "in",
           "note": "",
           "toStation": "Minami-Chitose"
+        },
+        {
+          "station": "Shiroishi-Hokkaido",
+          "lineId": "HakodateMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Shiroishi-Hokkaido"
         }
       ],
       "serviceBoundaries": [],
@@ -56656,7 +57155,15 @@
       ],
       "durations": [],
       "throughServices": [],
-      "transferStations": [],
+      "transferStations": [
+        {
+          "station": "Soen",
+          "lineId": "HakodateMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Soen"
+        }
+      ],
       "serviceBoundaries": [],
       "sourceQuality": "official_station_order_third_party_coords",
       "timetableDataStatus": "station_topology_only",
@@ -60499,7 +61006,7 @@
     "大阪": "Osaka",
     "京都": "Kyoto",
     "名古屋": "Nagoya",
-    "札幌": "JR-HakodateMain-008",
+    "札幌": "Sapporo",
     "福岡": "Fukuoka",
     "広島": "Hiroshima",
     "神戸": "Kobe",
@@ -62289,12 +62796,12 @@
     "人吉": "JR-Hisatsu-002",
     "栗野": "JR-Hisatsu-004",
     "嘉例川": "JR-Hisatsu-005",
-    "函館": "JR-HakodateMain-001",
-    "五稜郭": "JR-HakodateMain-002",
-    "大沼公園": "JR-HakodateMain-004",
-    "森": "JR-HakodateMain-005",
+    "函館": "Hakodate",
+    "五稜郭": "Goryokaku",
+    "大沼公園": "Onuma-Koen",
+    "森": "Mori-Hokkaido",
     "長万部": "Oshamambe",
-    "小樽": "JR-HakodateMain-007",
+    "小樽": "Otaru",
     "岩見沢": "Iwamizawa",
     "滝川": "Takikawa",
     "旭川": "Asahikawa",
@@ -62821,7 +63328,69 @@
     "美留和": "Biruwa",
     "磯分内": "Isobunnai",
     "塘路": "Toro-Hokkaido",
-    "遠矢": "Toya-Kushiro"
+    "遠矢": "Toya-Kushiro",
+    "桔梗": "Kikyo",
+    "大中山": "Onakayama",
+    "七飯": "Nanae",
+    "大沼": "Onuma",
+    "赤井川": "Akaigawa",
+    "駒ヶ岳": "Komagatake",
+    "石倉": "Ishikura",
+    "落部": "Otoshibe",
+    "野田生": "Nodaoi",
+    "山越": "Yamakoshi",
+    "八雲": "Yakumo",
+    "黒岩": "Kuroiwa",
+    "国縫": "Kunnui",
+    "黒松内": "Kuromatsunai",
+    "熱郛": "Neppu",
+    "目名": "Mena",
+    "蘭越": "Rankoshi",
+    "昆布": "Kombu",
+    "ニセコ": "Niseko",
+    "比羅夫": "Hirafu",
+    "倶知安": "Kutchan",
+    "小沢": "Kozawa",
+    "銀山": "Ginzan",
+    "然別": "Shikaribetsu",
+    "仁木": "Niki",
+    "余市": "Yoichi",
+    "蘭島": "Ranshima",
+    "塩谷": "Shioya-Hokkaido",
+    "南小樽": "Minami-Otaru",
+    "小樽築港": "Otaruchikko",
+    "朝里": "Asari-Hokkaido",
+    "銭函": "Zenibako",
+    "ほしみ": "Hoshimi",
+    "星置": "Hoshioki",
+    "稲穂": "Inaho",
+    "手稲": "Teine",
+    "稲積公園": "Inazumikoen",
+    "発寒": "Hassamu",
+    "発寒中央": "Hassamuchuo",
+    "琴似": "Kotoni",
+    "苗穂": "Naebo",
+    "白石": "Shiroishi-Hokkaido",
+    "厚別": "Atsubetsu",
+    "大麻": "Oasa",
+    "野幌": "Nopporo",
+    "高砂": "Takasago",
+    "江別": "Ebetsu",
+    "豊幌": "Toyohoro",
+    "幌向": "Horomui",
+    "上幌向": "Kami-Horomui",
+    "峰延": "Minenobu",
+    "光珠内": "Koshunai",
+    "美唄": "Bibai",
+    "茶志内": "Chashinai",
+    "奈井江": "Naie",
+    "豊沼": "Toyonuma",
+    "砂川": "Sunagawa",
+    "江部乙": "Ebeotsu",
+    "妹背牛": "Moseushi",
+    "深川": "Fukagawa",
+    "納内": "Osamunai",
+    "近文": "Chikabumi"
   },
   "stationLines": {
     "Omiya": [
@@ -77761,7 +78330,8 @@
       "NemuroMain"
     ],
     "Soen": [
-      "Sassho"
+      "Sassho",
+      "HakodateMain"
     ],
     "Hachiken": [
       "Sassho"
@@ -77803,7 +78373,8 @@
       "Sassho"
     ],
     "Shiroishi-Hokkaido": [
-      "Chitose"
+      "Chitose",
+      "HakodateMain"
     ],
     "Heiwa": [
       "Chitose"
@@ -77963,24 +78534,6 @@
     ],
     "Iwamizawa": [
       "MuroranMain",
-      "HakodateMain"
-    ],
-    "JR-HakodateMain-001": [
-      "HakodateMain"
-    ],
-    "JR-HakodateMain-002": [
-      "HakodateMain"
-    ],
-    "JR-HakodateMain-004": [
-      "HakodateMain"
-    ],
-    "JR-HakodateMain-005": [
-      "HakodateMain"
-    ],
-    "JR-HakodateMain-007": [
-      "HakodateMain"
-    ],
-    "JR-HakodateMain-008": [
       "HakodateMain"
     ],
     "New-Chitose-Airport": [
@@ -78394,6 +78947,213 @@
     ],
     "Toya-Kushiro": [
       "SenmoMain"
+    ],
+    "Hakodate": [
+      "HakodateMain"
+    ],
+    "Goryokaku": [
+      "HakodateMain"
+    ],
+    "Kikyo": [
+      "HakodateMain"
+    ],
+    "Onakayama": [
+      "HakodateMain"
+    ],
+    "Nanae": [
+      "HakodateMain"
+    ],
+    "Onuma": [
+      "HakodateMain"
+    ],
+    "Onuma-Koen": [
+      "HakodateMain"
+    ],
+    "Akaigawa": [
+      "HakodateMain"
+    ],
+    "Komagatake": [
+      "HakodateMain"
+    ],
+    "Mori-Hokkaido": [
+      "HakodateMain"
+    ],
+    "Ishikura": [
+      "HakodateMain"
+    ],
+    "Otoshibe": [
+      "HakodateMain"
+    ],
+    "Nodaoi": [
+      "HakodateMain"
+    ],
+    "Yamakoshi": [
+      "HakodateMain"
+    ],
+    "Yakumo": [
+      "HakodateMain"
+    ],
+    "Yamasaki": [
+      "HakodateMain"
+    ],
+    "Kuroiwa": [
+      "HakodateMain"
+    ],
+    "Kunnui": [
+      "HakodateMain"
+    ],
+    "Kuromatsunai": [
+      "HakodateMain"
+    ],
+    "Neppu": [
+      "HakodateMain"
+    ],
+    "Mena": [
+      "HakodateMain"
+    ],
+    "Rankoshi": [
+      "HakodateMain"
+    ],
+    "Kombu": [
+      "HakodateMain"
+    ],
+    "Niseko": [
+      "HakodateMain"
+    ],
+    "Hirafu": [
+      "HakodateMain"
+    ],
+    "Kutchan": [
+      "HakodateMain"
+    ],
+    "Kozawa": [
+      "HakodateMain"
+    ],
+    "Ginzan": [
+      "HakodateMain"
+    ],
+    "Shikaribetsu": [
+      "HakodateMain"
+    ],
+    "Niki": [
+      "HakodateMain"
+    ],
+    "Yoichi": [
+      "HakodateMain"
+    ],
+    "Ranshima": [
+      "HakodateMain"
+    ],
+    "Shioya-Hokkaido": [
+      "HakodateMain"
+    ],
+    "Otaru": [
+      "HakodateMain"
+    ],
+    "Minami-Otaru": [
+      "HakodateMain"
+    ],
+    "Otaruchikko": [
+      "HakodateMain"
+    ],
+    "Asari-Hokkaido": [
+      "HakodateMain"
+    ],
+    "Zenibako": [
+      "HakodateMain"
+    ],
+    "Hoshimi": [
+      "HakodateMain"
+    ],
+    "Hoshioki": [
+      "HakodateMain"
+    ],
+    "Inaho": [
+      "HakodateMain"
+    ],
+    "Teine": [
+      "HakodateMain"
+    ],
+    "Inazumikoen": [
+      "HakodateMain"
+    ],
+    "Hassamu": [
+      "HakodateMain"
+    ],
+    "Hassamuchuo": [
+      "HakodateMain"
+    ],
+    "Kotoni": [
+      "HakodateMain"
+    ],
+    "Sapporo": [
+      "HakodateMain"
+    ],
+    "Naebo": [
+      "HakodateMain"
+    ],
+    "Atsubetsu": [
+      "HakodateMain"
+    ],
+    "Shinrinkoen": [
+      "HakodateMain"
+    ],
+    "Oasa": [
+      "HakodateMain"
+    ],
+    "Nopporo": [
+      "HakodateMain"
+    ],
+    "Takasago": [
+      "HakodateMain"
+    ],
+    "Ebetsu": [
+      "HakodateMain"
+    ],
+    "Toyohoro": [
+      "HakodateMain"
+    ],
+    "Horomui": [
+      "HakodateMain"
+    ],
+    "Kami-Horomui": [
+      "HakodateMain"
+    ],
+    "Minenobu": [
+      "HakodateMain"
+    ],
+    "Koshunai": [
+      "HakodateMain"
+    ],
+    "Bibai": [
+      "HakodateMain"
+    ],
+    "Chashinai": [
+      "HakodateMain"
+    ],
+    "Naie": [
+      "HakodateMain"
+    ],
+    "Toyonuma": [
+      "HakodateMain"
+    ],
+    "Sunagawa": [
+      "HakodateMain"
+    ],
+    "Ebeotsu": [
+      "HakodateMain"
+    ],
+    "Moseushi": [
+      "HakodateMain"
+    ],
+    "Fukagawa": [
+      "HakodateMain"
+    ],
+    "Osamunai": [
+      "HakodateMain"
+    ],
+    "Chikabumi": [
+      "HakodateMain"
     ]
   },
   "lineStationOrder": {
@@ -84101,17 +84861,82 @@
       "JR-Hisatsu-006": 5
     },
     "HakodateMain": {
-      "JR-HakodateMain-001": 0,
-      "JR-HakodateMain-002": 1,
-      "Shin-Hakodate-Hokuto": 2,
-      "JR-HakodateMain-004": 3,
-      "JR-HakodateMain-005": 4,
-      "Oshamambe": 5,
-      "JR-HakodateMain-007": 6,
-      "JR-HakodateMain-008": 7,
-      "Iwamizawa": 8,
-      "Takikawa": 9,
-      "Asahikawa": 10
+      "Hakodate": 0,
+      "Goryokaku": 1,
+      "Kikyo": 2,
+      "Onakayama": 3,
+      "Nanae": 4,
+      "Shin-Hakodate-Hokuto": 5,
+      "Onuma": 6,
+      "Onuma-Koen": 7,
+      "Akaigawa": 8,
+      "Komagatake": 9,
+      "Mori-Hokkaido": 10,
+      "Ishikura": 11,
+      "Otoshibe": 12,
+      "Nodaoi": 13,
+      "Yamakoshi": 14,
+      "Yakumo": 15,
+      "Yamasaki": 16,
+      "Kuroiwa": 17,
+      "Kunnui": 18,
+      "Oshamambe": 19,
+      "Kuromatsunai": 20,
+      "Neppu": 21,
+      "Mena": 22,
+      "Rankoshi": 23,
+      "Kombu": 24,
+      "Niseko": 25,
+      "Hirafu": 26,
+      "Kutchan": 27,
+      "Kozawa": 28,
+      "Ginzan": 29,
+      "Shikaribetsu": 30,
+      "Niki": 31,
+      "Yoichi": 32,
+      "Ranshima": 33,
+      "Shioya-Hokkaido": 34,
+      "Otaru": 35,
+      "Minami-Otaru": 36,
+      "Otaruchikko": 37,
+      "Asari-Hokkaido": 38,
+      "Zenibako": 39,
+      "Hoshimi": 40,
+      "Hoshioki": 41,
+      "Inaho": 42,
+      "Teine": 43,
+      "Inazumikoen": 44,
+      "Hassamu": 45,
+      "Hassamuchuo": 46,
+      "Kotoni": 47,
+      "Soen": 48,
+      "Sapporo": 49,
+      "Naebo": 50,
+      "Shiroishi-Hokkaido": 51,
+      "Atsubetsu": 52,
+      "Shinrinkoen": 53,
+      "Oasa": 54,
+      "Nopporo": 55,
+      "Takasago": 56,
+      "Ebetsu": 57,
+      "Toyohoro": 58,
+      "Horomui": 59,
+      "Kami-Horomui": 60,
+      "Iwamizawa": 61,
+      "Minenobu": 62,
+      "Koshunai": 63,
+      "Bibai": 64,
+      "Chashinai": 65,
+      "Naie": 66,
+      "Toyonuma": 67,
+      "Sunagawa": 68,
+      "Takikawa": 69,
+      "Ebeotsu": 70,
+      "Moseushi": 71,
+      "Fukagawa": 72,
+      "Osamunai": 73,
+      "Chikabumi": 74,
+      "Asahikawa": 75
     },
     "NemuroMain": {
       "Takikawa": 0,

@@ -31978,42 +31978,6 @@
     "ko": "하야토",
     "en": "Hayato"
   },
-  "JR-HakodateMain-001": {
-    "ja": "函館",
-    "zh": "函館",
-    "ko": "하코다테",
-    "en": "Hakodate"
-  },
-  "JR-HakodateMain-002": {
-    "ja": "五稜郭",
-    "zh": "五稜郭",
-    "ko": "고료카쿠",
-    "en": "Goryokaku"
-  },
-  "JR-HakodateMain-004": {
-    "ja": "大沼公園",
-    "zh": "大沼公園",
-    "ko": "오누마코엔",
-    "en": "Onuma-Koen"
-  },
-  "JR-HakodateMain-005": {
-    "ja": "森",
-    "zh": "森",
-    "ko": "모리홋카이도",
-    "en": "Mori-Hokkaido"
-  },
-  "JR-HakodateMain-007": {
-    "ja": "小樽",
-    "zh": "小樽",
-    "ko": "오타루",
-    "en": "Otaru"
-  },
-  "JR-HakodateMain-008": {
-    "ja": "札幌",
-    "zh": "札幌",
-    "ko": "삿포로",
-    "en": "Sapporo"
-  },
   "Asahikawa": {
     "ja": "旭川",
     "zh": "旭川",
@@ -35175,5 +35139,401 @@
     "zh": "远矢",
     "ko": "도야",
     "en": "Toya"
+  },
+  "Hakodate": {
+    "ja": "函館",
+    "zh": "函馆",
+    "ko": "하코다테",
+    "en": "Hakodate"
+  },
+  "Goryokaku": {
+    "ja": "五稜郭",
+    "zh": "五稜郭",
+    "ko": "고료카쿠",
+    "en": "Goryokaku"
+  },
+  "Kikyo": {
+    "ja": "桔梗",
+    "zh": "桔梗",
+    "ko": "기쿄",
+    "en": "Kikyo"
+  },
+  "Onakayama": {
+    "ja": "大中山",
+    "zh": "大中山",
+    "ko": "오나카야마",
+    "en": "Onakayama"
+  },
+  "Nanae": {
+    "ja": "七飯",
+    "zh": "七飯",
+    "ko": "나나에",
+    "en": "Nanae"
+  },
+  "Onuma": {
+    "ja": "大沼",
+    "zh": "大沼",
+    "ko": "오누마",
+    "en": "Onuma"
+  },
+  "Onuma-Koen": {
+    "ja": "大沼公園",
+    "zh": "大沼公园",
+    "ko": "오누마코엔",
+    "en": "Onuma-Koen"
+  },
+  "Akaigawa": {
+    "ja": "赤井川",
+    "zh": "赤井川",
+    "ko": "아카이가와",
+    "en": "Akaigawa"
+  },
+  "Mori-Hokkaido": {
+    "ja": "森",
+    "zh": "森",
+    "ko": "모리",
+    "en": "Mori"
+  },
+  "Ishikura": {
+    "ja": "石倉",
+    "zh": "石仓",
+    "ko": "이시쿠라",
+    "en": "Ishikura"
+  },
+  "Otoshibe": {
+    "ja": "落部",
+    "zh": "落部",
+    "ko": "오토시베",
+    "en": "Otoshibe"
+  },
+  "Nodaoi": {
+    "ja": "野田生",
+    "zh": "野田生",
+    "ko": "노다오이",
+    "en": "Nodaoi"
+  },
+  "Yamasaki": {
+    "ja": "山崎",
+    "zh": "山崎",
+    "ko": "야마사키",
+    "en": "Yamasaki"
+  },
+  "Kuroiwa": {
+    "ja": "黒岩",
+    "zh": "黑岩",
+    "ko": "구로이와",
+    "en": "Kuroiwa"
+  },
+  "Kunnui": {
+    "ja": "国縫",
+    "zh": "国縫",
+    "ko": "군누이",
+    "en": "Kunnui"
+  },
+  "Kuromatsunai": {
+    "ja": "黒松内",
+    "zh": "黑松内",
+    "ko": "구로마쓰나이",
+    "en": "Kuromatsunai"
+  },
+  "Neppu": {
+    "ja": "熱郛",
+    "zh": "热郛",
+    "ko": "넷푸",
+    "en": "Neppu"
+  },
+  "Mena": {
+    "ja": "目名",
+    "zh": "目名",
+    "ko": "메나",
+    "en": "Mena"
+  },
+  "Rankoshi": {
+    "ja": "蘭越",
+    "zh": "兰越",
+    "ko": "란코시",
+    "en": "Rankoshi"
+  },
+  "Kombu": {
+    "ja": "昆布",
+    "zh": "昆布",
+    "ko": "곤부",
+    "en": "Kombu"
+  },
+  "Niseko": {
+    "ja": "ニセコ",
+    "zh": "新雪谷",
+    "ko": "니세코",
+    "en": "Niseko"
+  },
+  "Hirafu": {
+    "ja": "比羅夫",
+    "zh": "比羅夫",
+    "ko": "히라후",
+    "en": "Hirafu"
+  },
+  "Kutchan": {
+    "ja": "倶知安",
+    "zh": "俱知安",
+    "ko": "굿찬",
+    "en": "Kutchan"
+  },
+  "Kozawa": {
+    "ja": "小沢",
+    "zh": "小泽",
+    "ko": "고자와",
+    "en": "Kozawa"
+  },
+  "Ginzan": {
+    "ja": "銀山",
+    "zh": "銀山",
+    "ko": "긴잔",
+    "en": "Ginzan"
+  },
+  "Shikaribetsu": {
+    "ja": "然別",
+    "zh": "然别",
+    "ko": "시카리베쓰",
+    "en": "Shikaribetsu"
+  },
+  "Niki": {
+    "ja": "仁木",
+    "zh": "仁木",
+    "ko": "니키",
+    "en": "Niki"
+  },
+  "Yoichi": {
+    "ja": "余市",
+    "zh": "余市",
+    "ko": "요이치",
+    "en": "Yoichi"
+  },
+  "Ranshima": {
+    "ja": "蘭島",
+    "zh": "兰岛",
+    "ko": "란시마",
+    "en": "Ranshima"
+  },
+  "Shioya-Hokkaido": {
+    "ja": "塩谷",
+    "zh": "盐谷",
+    "ko": "시오야",
+    "en": "Shioya"
+  },
+  "Otaru": {
+    "ja": "小樽",
+    "zh": "小樽",
+    "ko": "오타루",
+    "en": "Otaru"
+  },
+  "Minami-Otaru": {
+    "ja": "南小樽",
+    "zh": "南小樽",
+    "ko": "미나미오타루",
+    "en": "Minami-Otaru"
+  },
+  "Otaruchikko": {
+    "ja": "小樽築港",
+    "zh": "小樽築港",
+    "ko": "오타루칫코",
+    "en": "Otaruchikko"
+  },
+  "Asari-Hokkaido": {
+    "ja": "朝里",
+    "zh": "朝里",
+    "ko": "아사리",
+    "en": "Asari"
+  },
+  "Zenibako": {
+    "ja": "銭函",
+    "zh": "钱函",
+    "ko": "제니바코",
+    "en": "Zenibako"
+  },
+  "Hoshimi": {
+    "ja": "ほしみ",
+    "zh": "星见",
+    "ko": "호시미",
+    "en": "Hoshimi"
+  },
+  "Hoshioki": {
+    "ja": "星置",
+    "zh": "星置",
+    "ko": "호시오키",
+    "en": "Hoshioki"
+  },
+  "Inaho": {
+    "ja": "稲穂",
+    "zh": "稻穂",
+    "ko": "이나호",
+    "en": "Inaho"
+  },
+  "Teine": {
+    "ja": "手稲",
+    "zh": "手稻",
+    "ko": "데이네",
+    "en": "Teine"
+  },
+  "Inazumikoen": {
+    "ja": "稲積公園",
+    "zh": "稻積公园",
+    "ko": "이나즈미코엔",
+    "en": "Inazumikoen"
+  },
+  "Hassamu": {
+    "ja": "発寒",
+    "zh": "发寒",
+    "ko": "핫사무",
+    "en": "Hassamu"
+  },
+  "Hassamuchuo": {
+    "ja": "発寒中央",
+    "zh": "发寒中央",
+    "ko": "핫사무추오",
+    "en": "Hassamuchuo"
+  },
+  "Kotoni": {
+    "ja": "琴似",
+    "zh": "琴似",
+    "ko": "고토니",
+    "en": "Kotoni"
+  },
+  "Sapporo": {
+    "ja": "札幌",
+    "zh": "札幌",
+    "ko": "삿포로",
+    "en": "Sapporo"
+  },
+  "Naebo": {
+    "ja": "苗穂",
+    "zh": "苗穂",
+    "ko": "나에보",
+    "en": "Naebo"
+  },
+  "Atsubetsu": {
+    "ja": "厚別",
+    "zh": "厚别",
+    "ko": "아쓰베쓰",
+    "en": "Atsubetsu"
+  },
+  "Shinrinkoen": {
+    "ja": "森林公園",
+    "zh": "森林公园",
+    "ko": "신린코엔",
+    "en": "Shinrinkoen"
+  },
+  "Oasa": {
+    "ja": "大麻",
+    "zh": "大麻",
+    "ko": "오아사",
+    "en": "Oasa"
+  },
+  "Nopporo": {
+    "ja": "野幌",
+    "zh": "野幌",
+    "ko": "놋포로",
+    "en": "Nopporo"
+  },
+  "Takasago": {
+    "ja": "高砂",
+    "zh": "高砂",
+    "ko": "다카사고",
+    "en": "Takasago"
+  },
+  "Ebetsu": {
+    "ja": "江別",
+    "zh": "江别",
+    "ko": "에베쓰",
+    "en": "Ebetsu"
+  },
+  "Toyohoro": {
+    "ja": "豊幌",
+    "zh": "丰幌",
+    "ko": "도요호로",
+    "en": "Toyohoro"
+  },
+  "Horomui": {
+    "ja": "幌向",
+    "zh": "幌向",
+    "ko": "호로무이",
+    "en": "Horomui"
+  },
+  "Kami-Horomui": {
+    "ja": "上幌向",
+    "zh": "上幌向",
+    "ko": "가미호로무이",
+    "en": "Kami-Horomui"
+  },
+  "Minenobu": {
+    "ja": "峰延",
+    "zh": "峰延",
+    "ko": "미네노부",
+    "en": "Minenobu"
+  },
+  "Koshunai": {
+    "ja": "光珠内",
+    "zh": "光珠内",
+    "ko": "고슈나이",
+    "en": "Koshunai"
+  },
+  "Bibai": {
+    "ja": "美唄",
+    "zh": "美唄",
+    "ko": "비바이",
+    "en": "Bibai"
+  },
+  "Chashinai": {
+    "ja": "茶志内",
+    "zh": "茶志内",
+    "ko": "차시나이",
+    "en": "Chashinai"
+  },
+  "Naie": {
+    "ja": "奈井江",
+    "zh": "奈井江",
+    "ko": "나이에",
+    "en": "Naie"
+  },
+  "Toyonuma": {
+    "ja": "豊沼",
+    "zh": "丰沼",
+    "ko": "도요누마",
+    "en": "Toyonuma"
+  },
+  "Sunagawa": {
+    "ja": "砂川",
+    "zh": "砂川",
+    "ko": "스나가와",
+    "en": "Sunagawa"
+  },
+  "Ebeotsu": {
+    "ja": "江部乙",
+    "zh": "江部乙",
+    "ko": "에베오쓰",
+    "en": "Ebeotsu"
+  },
+  "Moseushi": {
+    "ja": "妹背牛",
+    "zh": "妹背牛",
+    "ko": "모세우시",
+    "en": "Moseushi"
+  },
+  "Fukagawa": {
+    "ja": "深川",
+    "zh": "深川",
+    "ko": "후카가와",
+    "en": "Fukagawa"
+  },
+  "Osamunai": {
+    "ja": "納内",
+    "zh": "纳内",
+    "ko": "오사무나이",
+    "en": "Osamunai"
+  },
+  "Chikabumi": {
+    "ja": "近文",
+    "zh": "近文",
+    "ko": "지카부미",
+    "en": "Chikabumi"
   }
 }
