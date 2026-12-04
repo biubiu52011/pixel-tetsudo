@@ -2256,6 +2256,9 @@ function applyMetroNumberPrecision(byPng){
 // Keep each persisted interval intact, rather than silently merging SQL rows.
 function decemberAuditedReferenceBands(){
  const groups=[
+   ["images/列车/JR東海/JR東海_HC85系.png","full","纯号段（2612登记；JR西日本2026-08-11高山本线官方番号与JR东海全列车HC85公告；历史及计划参考；素材review；不授权运行显示）",[["Takayama","0025","0025","D"],["Takayama","1023","1023","D"],["Takayama","1027","1027","D"],["Takayama","1031","1031","D"],["Takayama","1033","1033","D"]]],
+   ["images/列车/JR東海/JR東海_HC85系.png","full","纯号段（2612登记；JR西日本2026-08-11高山本线上行官方番号与JR东海全列车HC85公告；历史及计划参考；素材review；不授权运行显示）",[["Takayama","0032","0032","D"],["Takayama","1026","1026","D"],["Takayama","1028","1028","D"],["Takayama","1034","1034","D"],["Takayama","1040","1040","D"]]],
+   ["images/列车/JR東海/JR東海_HC85系.png","full","纯号段（2612登记；JR西日本2026-12-03及04纪势本线上下行官方番号与JR东海全列车HC85公告；计划参考；素材review；不授权运行显示）",[["KiseiCentral","3001","3008","D"]]],
   ["images/列车/JR東日本/JR東日本_E233系_7000番台.png","full","纯号段（2612登记；相铁官方2026-03-14下行平日第20表／土休日第19表；83/83 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）",[["SotetsuMain","3143","3143",""],["SotetsuShin-Yokohama","3143","3143",""]]],
   ["images/列车/JR東日本/JR東日本_E233系_7000番台.png","full","纯号段（2612登记；相铁官方2026-03-14下行平日第19表／土休日第18表；87/81 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）",[["SotetsuMain","3141","3141",""],["SotetsuShin-Yokohama","3141","3141",""]]],
   ["images/列车/JR東日本/JR東日本_E233系_7000番台.png","full","纯号段（2612登记；相铁官方2026-03-14下行平日第22表／土休日第18表；81/84 JR直通10辆；Sotetsu Lab运用分类；参考非实车；不授权运行显示）",[["SotetsuMain","6281","6281",""],["SotetsuShin-Yokohama","6281","6281",""]]],
@@ -2378,7 +2381,7 @@ function decemberAuditedReferenceBands(){
  ];
  const refs=groups.flatMap(([png,format,status,rows])=>rows.map(([line,from,to,suffix])=>({png,line,from,to,suffix,format,status})));
  const keys=new Set(refs.map(r=>[r.png,r.line,r.from,r.to,r.suffix].join('|')));
- if(refs.length!==580||keys.size!==580)throw Error('December exact reference registry drift');
+ if(refs.length!==591||keys.size!==591)throw Error('December exact reference registry drift');
  return refs;
 }
 
