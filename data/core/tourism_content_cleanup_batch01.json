@@ -1,0 +1,227 @@
+{
+  "base": "ff583d44b846f9399d034efdb21dfe0d6b51ccf2",
+  "records": 17,
+  "changes": [
+    {
+      "name": "LUMINE 北千住",
+      "field": "bestTime",
+      "previous": "11:00～20:30",
+      "previous_i18n": {
+        "ja": "11:00～20:30",
+        "zh": "11:00～20:30",
+        "en": "11:00～20:30",
+        "ko": "11:00～20:30"
+      },
+      "reason": "same opening-hour interval in all four languages"
+    },
+    {
+      "name": "北千住丸井 (Marui)",
+      "field": "bestTime",
+      "previous": "10:00～20:00",
+      "previous_i18n": {
+        "ja": "10:00～20:00",
+        "zh": "10:00～20:00",
+        "en": "10:00～20:00",
+        "ko": "10:00～20:00"
+      },
+      "reason": "same opening-hour interval in all four languages"
+    },
+    {
+      "name": "千住街の駅",
+      "field": "bestTime",
+      "previous": "9:00～17:00",
+      "previous_i18n": {
+        "ja": "9:00～17:00",
+        "zh": "9:00～17:00",
+        "en": "9:00～17:00",
+        "ko": "9:00～17:00"
+      },
+      "reason": "same opening-hour interval in all four languages"
+    },
+    {
+      "name": "サンシャインシティ (Sunshine City)",
+      "field": "bestTime",
+      "previous": "10:00～22:00",
+      "previous_i18n": {
+        "ja": "10:00～22:00",
+        "zh": "10:00～22:00",
+        "en": "10:00～22:00",
+        "ko": "10:00～22:00"
+      },
+      "reason": "same opening-hour interval in all four languages"
+    },
+    {
+      "name": "西武百貨店 池袋本店",
+      "field": "bestTime",
+      "previous": "10:00–20:00",
+      "previous_i18n": {
+        "ja": "10:00–20:00",
+        "zh": "10:00–20:00",
+        "en": "10:00–20:00",
+        "ko": "10:00–20:00"
+      },
+      "reason": "same opening-hour interval in all four languages"
+    },
+    {
+      "name": "東武百貨店 池袋店",
+      "field": "bestTime",
+      "previous": "10:00～21:00",
+      "previous_i18n": {
+        "ja": "10:00～21:00",
+        "zh": "10:00～21:00",
+        "en": "10:00～21:00",
+        "ko": "10:00～21:00"
+      },
+      "reason": "same opening-hour interval in all four languages"
+    },
+    {
+      "name": "アニメイト 池袋本店",
+      "field": "bestTime",
+      "previous": "10:00～21:00",
+      "previous_i18n": {
+        "ja": "10:00～21:00",
+        "zh": "10:00～21:00",
+        "en": "10:00～21:00",
+        "ko": "10:00～21:00"
+      },
+      "reason": "same opening-hour interval in all four languages"
+    },
+    {
+      "name": "LaLa Terrace 南千住",
+      "field": "bestTime",
+      "previous": "10:00～21:00",
+      "previous_i18n": {
+        "ja": "10:00～21:00",
+        "zh": "10:00～21:00",
+        "en": "10:00～21:00",
+        "ko": "10:00～21:00"
+      },
+      "reason": "same opening-hour interval in all four languages"
+    },
+    {
+      "name": "Bivi 南千住",
+      "field": "bestTime",
+      "previous": "10:00～21:00",
+      "previous_i18n": {
+        "ja": "10:00～21:00",
+        "zh": "10:00～21:00",
+        "en": "10:00～21:00",
+        "ko": "10:00～21:00"
+      },
+      "reason": "same opening-hour interval in all four languages"
+    },
+    {
+      "name": "LUMINE 池袋",
+      "field": "bestTime",
+      "previous": "11:00～21:00",
+      "previous_i18n": {
+        "ja": "11:00～21:00",
+        "zh": "11:00～21:00",
+        "en": "11:00～21:00",
+        "ko": "11:00～21:00"
+      },
+      "reason": "same opening-hour interval in all four languages"
+    },
+    {
+      "name": "ポケモンセンターMEGA TOKYO",
+      "field": "bestTime",
+      "previous": "10:00～20:00",
+      "previous_i18n": {
+        "ja": "10:00～20:00",
+        "zh": "10:00～20:00",
+        "en": "10:00～20:00",
+        "ko": "10:00～20:00"
+      },
+      "reason": "same opening-hour interval in all four languages"
+    },
+    {
+      "name": "池袋PARCO",
+      "field": "bestTime",
+      "previous": "11:00～21:00",
+      "previous_i18n": {
+        "ja": "11:00～21:00",
+        "zh": "11:00～21:00",
+        "en": "11:00～21:00",
+        "ko": "11:00～21:00"
+      },
+      "reason": "same opening-hour interval in all four languages"
+    },
+    {
+      "name": "甘味処 なごみ庵",
+      "field": "fee",
+      "previous": "あんみつ 890円",
+      "previous_i18n": {
+        "ja": "あんみつ 890円",
+        "zh": "红豆蜜豆 890日元",
+        "en": "Anmitsu ¥890",
+        "ko": "안미츠 890엔"
+      },
+      "reason": "same item and price in menu"
+    },
+    {
+      "name": "喜田家 梅島店",
+      "field": "fee",
+      "previous": "六どら（黒糖どら焼き） 216円",
+      "previous_i18n": {
+        "ja": "六どら（黒糖どら焼き） 216円",
+        "zh": "六铜锣（黑糖铜锣烧）216日元",
+        "en": "Rokudora (brown-sugar dorayaki) ¥216",
+        "ko": "로쿠도라(흑당 도라야키) 216엔"
+      },
+      "reason": "same item and price in menu"
+    },
+    {
+      "name": "煮干し中華そば 山形屋",
+      "field": "fee",
+      "previous": "煮干し中華そば 1,000円",
+      "previous_i18n": {
+        "ja": "煮干し中華そば 1,000円",
+        "zh": "煮干中华荞麦面 1,000日元",
+        "en": "Niboshi chuka soba ¥1,000",
+        "ko": "니보시 중화소바 1,000엔"
+      },
+      "reason": "same item and price in menu"
+    },
+    {
+      "name": "びあマ北千住",
+      "field": "fee",
+      "previous": "クラフトビール 300円〜",
+      "previous_i18n": {
+        "ja": "クラフトビール 300円〜",
+        "zh": "精酿啤酒 300日元起",
+        "en": "Craft beer from ¥300",
+        "ko": "크래프트 맥주 300엔~"
+      },
+      "reason": "same item and price in menu"
+    },
+    {
+      "name": "ジャギ飯店",
+      "field": "fee",
+      "previous": "ジャギ炒飯 858円〜 / 中華爛漫コース 6,000円",
+      "previous_i18n": {
+        "ja": "ジャギ炒飯 858円〜 / 中華爛漫コース 6,000円",
+        "zh": "炒饭 858日元起 / 中华烂漫套餐 6,000日元",
+        "en": "Fried rice from ¥858 / Chinese course ¥6,000",
+        "ko": "볶음밥 858엔~ / 중국 코스 6,000엔"
+      },
+      "reason": "two items already in menu; former 858 yen from-price qualifier remains pending external review"
+    },
+    {
+      "name": "ジャギ飯店",
+      "field": "bestTime",
+      "previous": "夜ごはん",
+      "previous_i18n": {
+        "ja": "夜ごはん",
+        "zh": "晚餐",
+        "en": "Dinner",
+        "ko": "저녁"
+      },
+      "reason": "generic dinner repeats evening-only hours"
+    }
+  ],
+  "limitations": [
+    "No official-source re-verification; Jagi fried-rice price qualifier needs review.",
+    "Other candidates pending semantic review."
+  ],
+  "skipped": []
+}

@@ -15,10 +15,10 @@
   function shopText(key) {
     var lang = (C.state && C.state.lang) || 'ja';
     var copy = {
-      ja: { hours: '営業時間', hint: '訪問のヒント', more: '続きを読む', less: '閉じる', close: '閉じる', seeMore: 'もっと見る', seeLess: '折りたたむ' },
-      zh: { hours: '营业时间', hint: '到访建议', more: '展开介绍', less: '收起介绍', close: '关闭', seeMore: '查看更多', seeLess: '收起' },
-      en: { hours: 'Opening hours', hint: 'Visit tip', more: 'Read more', less: 'Show less', close: 'Close', seeMore: 'Show more', seeLess: 'Show less' },
-      ko: { hours: '영업시간', hint: '방문 팁', more: '더 읽기', less: '접기', close: '닫기', seeMore: '더 보기', seeLess: '접기' }
+      ja: { hours: '営業時間', hint: '訪問のヒント', access: 'アクセス', more: '続きを読む', less: '閉じる', close: '閉じる', seeMore: 'もっと見る', seeLess: '折りたたむ' },
+      zh: { hours: '营业时间', hint: '到访建议', access: '交通', more: '展开介绍', less: '收起介绍', close: '关闭', seeMore: '查看更多', seeLess: '收起' },
+      en: { hours: 'Opening hours', hint: 'Visit tip', access: 'Access', more: 'Read more', less: 'Show less', close: 'Close', seeMore: 'Show more', seeLess: 'Show less' },
+      ko: { hours: '영업시간', hint: '방문 팁', access: '교통', more: '더 읽기', less: '접기', close: '닫기', seeMore: '더 보기', seeLess: '접기' }
     };
     return (copy[lang] || copy.ja)[key] || '';
   }
@@ -56,6 +56,7 @@
     var tags = Array.isArray(ctx.tags) ? ctx.tags.filter(function(tag) { return tag && tag !== 'all'; }) : [];
     // 通用 shop 仅作为筛选用途，存在其他标签时无需重复展示。
     if (tags.length > 1) tags = tags.filter(function(tag) { return tag !== 'shop'; });
+    if (tags.some(function(tag) { return ['restaurant','cafe','sweets','bakery','bar'].indexOf(tag) >= 0; })) tags = tags.filter(function(tag) { return tag !== 'food'; });
     if (!tags.length) return ctx.typeBadge || '';
     var chips = tags.map(function(tag, i) {
       var label = C.t('tourism.tag_' + String(tag).replace(/-/g, '_'));
@@ -86,7 +87,7 @@
     info += '<div class="dp-access-row" data-tourism-distance-row'
       + ((ctx.dist.distMain || ctx.dist.distText) ? '' : ' hidden')
       + '><span class="dp-access-icon">' + iconForInfo('station') + '</span>'
-      + '<span class="dp-access-label">' + C.escapeHtml(C.t('detail.distance')) + '</span>'
+      + '<span class="dp-access-label">' + C.escapeHtml(shopText('access')) + '</span>'
       + '<span class="dp-access-value" data-tourism-distance>' + C.distValueHtml(ctx.dist) + '</span></div>';
     if (ctx.spotAddress) info += '<div class="dp-access-row"><span class="dp-access-icon">'
       + iconForInfo('pin') + '</span><span class="dp-access-label">'
@@ -94,7 +95,7 @@
       + C.escapeHtml(ctx.spotAddress) + '</span></div>';
     if (ctx.spotBestTime) info += '<div class="dp-access-row"><span class="dp-access-icon">'
       + iconForInfo('hint') + '</span><span class="dp-access-label">'
-      + C.escapeHtml(shopText('hint')) + '</span><span class="dp-access-value">'
+      + C.escapeHtml(C.t('detail.best_time')) + '</span><span class="dp-access-value">'
       + C.escapeHtml(ctx.spotBestTime) + '</span></div>';
 
     return '<header class="dp-head"><div class="dp-head-row"><h1 class="dp-name">'

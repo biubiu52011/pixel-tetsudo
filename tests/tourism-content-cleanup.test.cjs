@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const {test}=require('node:test');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+const data=JSON.parse(read('data/core/tourism_data.json'));
+const find=name=>{const x=data.spots.find(s=>s.name===name);assert.ok(x,name);return x;};
+test('redundant visit times removed without losing opening hours',()=>{for(const name of ["LUMINE 北千住","北千住丸井 (Marui)","千住街の駅","サンシャインシティ (Sunshine City)","西武百貨店 池袋本店","東武百貨店 池袋店","アニメイト 池袋本店","LaLa Terrace 南千住","Bivi 南千住","LUMINE 池袋","ポケモンセンターMEGA TOKYO","池袋PARCO","ジャギ飯店"]){const x=find(name);assert.ok(x.hours,name);assert.ok(x.hours_i18n,name);assert.equal(x.bestTime,undefined,name);assert.equal(x.bestTime_i18n,undefined,name);}});
+test('duplicate fees removed without losing menus',()=>{for(const name of ["甘味処 なごみ庵","喜田家 梅島店","煮干し中華そば 山形屋","びあマ北千住","ジャギ飯店"]){const x=find(name);assert.equal(x.fee,undefined,name);assert.equal(x.fee_i18n,undefined,name);assert.ok(x.menu.some(m=>m.price),name);assert.equal(x.menu.length,x.menu_i18n.length,name);}assert.ok(find('大谷田温泉明神の湯').fee);assert.ok(find('足立の花火').bestTime);});
+test('bundles synchronized',()=>{assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);const w={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),w);assert.equal(JSON.stringify(w.window.RAILWAY_TOURISM),JSON.stringify(data));});
