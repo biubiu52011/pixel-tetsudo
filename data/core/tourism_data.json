@@ -14844,26 +14844,19 @@
     139.753921
    ],
    "dist": "日比谷線・千代田線 日比谷駅 徒歩3分",
-   "desc": "音楽好きのメッカ「野音」。抽選に当たれば誰でも憧れの舞台に立てるレンタル施設。",
+   "desc": "1923年開設の歴史ある野外音楽堂。再整備に伴い2025年10月から使用休止。再開日程は東京都の発表を確認すること。",
    "tags": [
     "all",
     "history",
     "play"
    ],
    "image": "../images/観光地/日比谷公園大音楽堂（日比谷野音）.jpg",
-   "bestTime": "昼",
    "hours": {
-    "ja": "月曜・年末年始休業（公演日のみ開場）",
-    "zh": "周一、年末年始休（仅公演日开放）",
-    "en": "Closed Mon, year-end (opens on show days only)",
-    "ko": "월요일·연말연시 휴업 (공연일만 개장)"
+    "ja": "再整備のため使用休止中",
+    "zh": "再整备期间暂停使用",
+    "en": "Closed for redevelopment",
+    "ko": "재정비로 사용 중지"
    },
-   "fee": "公演により異なる（参考 6,800円〜）",
-   "tips": [
-    "抽選に当たれば一般人でも舞台に立てる。",
-    "ロックファンなら一度は立ちたい名舞台。",
-    "公園散策がてら外観を眺めるだけでも。"
-   ],
    "name_i18n": {
     "ja": "日比谷公園大音楽堂（日比谷野音）",
     "zh": "日比谷公园大音乐厅（日比谷野音）",
@@ -14871,50 +14864,16 @@
     "ko": "히비야 공원 대음악당 (히비야노온)"
    },
    "desc_i18n": {
-    "ja": "音楽好きのメッカ「野音」。抽選に当たれば誰でも憧れの舞台に立てるレンタル施設。",
-    "zh": "乐迷圣地\"野音\"，抽中即可站上梦寐以求舞台的租借场地。",
-    "en": "\"Yaon\", a mecca for music lovers: win the lottery and anyone can stand on its famed stage.",
-    "ko": "음악 애호가의 성지 \"야온\". 추첨에 당첨되면 누구나 동경의 무대에 설 수 있는 대관 시설."
+    "ja": "1923年開設の歴史ある野外音楽堂。再整備に伴い2025年10月から使用休止。再開日程は東京都の発表を確認すること。",
+    "zh": "1923年启用的历史悠久的露天音乐厅，因再整备自2025年10月起暂停使用。恢复日期以东京都公告为准。",
+    "en": "Historic open-air concert hall opened in 1923. Use has been suspended since October 2025 for redevelopment; consult Tokyo Metropolitan Government announcements for reopening.",
+    "ko": "1923년 개설된 역사적인 야외 음악당. 재정비로 2025년 10월부터 사용 중지 상태이며 재개 일정은 도쿄도 발표를 확인해야 한다."
    },
    "hours_i18n": {
-    "ja": "月曜・年末年始休業（公演日のみ開場）",
-    "zh": "周一、年末年始休（仅公演日开放）",
-    "en": "Closed Mon, year-end (opens on show days only)",
-    "ko": "월요일·연말연시 휴업 (공연일만 개장)"
-   },
-   "fee_i18n": {
-    "ja": "公演により異なる（参考 6,800円〜）",
-    "zh": "因演出而异（参考 6800日元起）",
-    "en": "Varies by show (from 6,800 JPY ref.)",
-    "ko": "공연에 따라 다름(참고 6,800엔~)"
-   },
-   "bestTime_i18n": {
-    "ja": "昼",
-    "zh": "白天",
-    "en": "Daytime",
-    "ko": "주간"
-   },
-   "tips_i18n": {
-    "ja": [
-     "抽選に当たれば一般人でも舞台に立てる。",
-     "ロックファンなら一度は立ちたい名舞台。",
-     "公園散策がてら外観を眺めるだけでも。"
-    ],
-    "zh": [
-     "抽中者普通民众也能登台。",
-     "摇滚迷都想站上一次的名舞台。",
-     "散步公园时看看外观也不错。"
-    ],
-    "en": [
-     "Anyone can take the stage if they win the lottery.",
-     "A stage rock fans dream of playing.",
-     "Even seeing the facade on a park stroll."
-    ],
-    "ko": [
-     "추첨에 당첨되면 일반인도 무대에.",
-     "록 팬이라면 한 번은 서고 싶은 명무대.",
-     "공원 산책 겸 외관 구경만으로도."
-    ]
+    "ja": "再整備のため使用休止中",
+    "zh": "再整备期间暂停使用",
+    "en": "Closed for redevelopment",
+    "ko": "재정비로 사용 중지"
    },
    "address": "東京都千代田区日比谷公園1-5",
    "tourismType": "spot"
@@ -15350,25 +15309,12 @@
     139.797915
    ],
    "dist": "銀座線 浅草駅 徒歩5分",
-   "desc": "ボストン美術館秘蔵「スポルディング・コレクション」の浮世絵を高精細デジタルで展示する浅草の博物館。",
+   "desc": "浅草にあった布文化と浮世絵の美術館。建物の老朽化により2019年3月31日に浅草館の営業を終了した。旧所在地では見学できない。",
    "tags": [
     "all",
     "museum"
    ],
    "image": "../images/観光地/アミューズミュージアム.jpg",
-   "bestTime": "昼",
-   "hours": {
-    "ja": "10:00～18:00（最終入館閉館30分前）（月曜休）",
-    "zh": "10:00–18:00（最后入馆闭馆前30分）（周一休）",
-    "en": "10:00–18:00 (last entry 30 min before close; closed Mon)",
-    "ko": "10:00~18:00 (최종 입관 폐관 30분 전) (월요일 휴관)"
-   },
-   "fee": "入館料 一般1,000円",
-   "tips": [
-    "90年間公開禁止だった幻の浮世絵コレクション。",
-    "浮世絵シアターで高精細映像を上映。",
-    "世界でここだけで見られる作品群。"
-   ],
    "name_i18n": {
     "ja": "アミューズミュージアム",
     "zh": "Amuse Museum",
@@ -15376,52 +15322,14 @@
     "ko": "뮤즈 박물관"
    },
    "desc_i18n": {
-    "ja": "ボストン美術館秘蔵「スポルディング・コレクション」の浮世絵を高精細デジタルで展示する浅草の博物館。",
-    "zh": "以高清数字版展示波士顿美术馆秘藏\"斯伯丁收藏\"浮世绘的浅草博物馆。",
-    "en": "An Asakusa museum showing high-definition digital prints of Boston MFA's closed \"Spalding Collection\" of ukiyo-e.",
-    "ko": "보스턴 미술관 비장 「스폴딩 컬렉션」 우키요에를 고화질 디지털로 전시하는 아사쿠사 박물관."
+    "ja": "浅草にあった布文化と浮世絵の美術館。建物の老朽化により2019年3月31日に浅草館の営業を終了した。旧所在地では見学できない。",
+    "zh": "曾位于浅草的布艺文化及浮世绘美术馆，因建筑老化于2019年3月31日结束浅草馆营业。原址不再提供参观。",
+    "en": "Former textile and ukiyo-e museum in Asakusa. The Asakusa venue closed on March 31, 2019 due to building deterioration; visits at the former address are no longer available.",
+    "ko": "아사쿠사에 있던 직물 문화와 우키요에 미술관. 건물 노후화로 2019년 3월 31일 아사쿠사관 운영을 종료했으며 옛 주소에서는 관람할 수 없다."
    },
-   "hours_i18n": {
-    "ja": "10:00～18:00（最終入館閉館30分前）（月曜休）",
-    "zh": "10:00–18:00（最后入馆闭馆前30分）（周一休）",
-    "en": "10:00–18:00 (last entry 30 min before close; closed Mon)",
-    "ko": "10:00~18:00 (최종 입관 폐관 30분 전) (월요일 휴관)"
-   },
-   "fee_i18n": {
-    "ja": "入館料 一般1,000円",
-    "zh": "门票 普通1000日元",
-    "en": "Admission 1,000 JPY (adult)",
-    "ko": "입장료 일반 1,000엔"
-   },
-   "bestTime_i18n": {
-    "ja": "昼",
-    "zh": "白天",
-    "en": "Daytime",
-    "ko": "주간"
-   },
-   "tips_i18n": {
-    "ja": [
-     "90年間公開禁止だった幻の浮世絵コレクション。",
-     "浮世絵シアターで高精細映像を上映。",
-     "世界でここだけで見られる作品群。"
-    ],
-    "zh": [
-     "90年间禁止公开的梦幻浮世绘收藏。",
-     "浮世绘剧场放映高清影像。",
-     "全世界仅此处可看的作品群。"
-    ],
-    "en": [
-     "A phantom ukiyo-e collection hidden for 90 years.",
-     "Ukiyo-e Theater screens high-definition films.",
-     "Works you can see only here."
-    ],
-    "ko": [
-     "90년간 공개 금지였던 환상의 우키요에 컬렉션.",
-     "우키요에 시어터에서 고화질 영상 상영.",
-     "세계에서 여기서만 볼 수 있는 작품."
-    ]
-   },
-   "address": "東京都台東区浅草二丁目"
+   "address": "東京都台東区浅草二丁目",
+   "businessStatus": "reported_closed",
+   "businessStatusSource": "https://prtimes.jp/main/html/rd/p/000000246.000002883.html"
   },
   {
    "name": "日の出湯",
@@ -20350,72 +20258,38 @@
     139.752189
    ],
    "dist": "後楽園駅より徒歩1分",
-   "desc": "文京区役所25階・地上105mの無料展望ラウンジ。小石川植物園や都心の高層ビル群を一望し、西側には富士山も望める。",
+   "desc": "地上約105mの文京シビックセンター25階にある無料展望ラウンジ。2026年11月30日に改修工事後の公開を再開。昼は富士山など、夜は東京の夜景を楽しめる。",
    "tags": [
     "all",
     "landmark",
     "modern"
    ],
    "image": "../images/観光地/文京シビックセンター 25階 展望ラウンジ.jpg",
-   "bestTime": "昼",
-   "hours": "9:00～20:30／5月第3日曜・年末年始休館",
+   "hours": "9:00～20:30／5月第3日曜・12/29～1/3休館。2026年12月20日は臨時閉鎖。",
    "fee": "入場無料",
-   "tips": [
-    "地上105mの無料展望ラウンジ",
-    "晴れた日の西側には富士山が見える",
-    "南側にはレストランも併設"
-   ],
    "name_i18n": {
     "ja": "文京シビックセンター 25階 展望ラウンジ",
     "zh": "文京Civic Center 25层展望休息室",
     "en": "Bunkyo Civic Center 25F Observation Lounge",
-    "ko": "분kyo 시빅 센터 25층 전망 라운지"
+    "ko": "분쿄 시빅 센터 25층 전망 라운지"
    },
    "desc_i18n": {
-    "ja": "文京区役所25階・地上105mの無料展望ラウンジ。小石川植物園や都心の高層ビル群を一望し、西側には富士山も望める。",
-    "zh": "文京区政府25层、地上105米的免费展望休息室。可一览小石川植物园与都心高楼群，西侧还能望见富士山。",
-    "en": "A free observation lounge on the 25th floor (105m up) of Bunkyo's city hall; panoramic views of Koishikawa gardens and Mt Fuji to the west.",
-    "ko": "분쿄구청 25층, 지상 105m 무료 전망 라운지. 고이시카와 식물원과 도심 빌딩군을 조망, 서쪽으로는 후지산도."
+    "ja": "地上約105mの文京シビックセンター25階にある無料展望ラウンジ。2026年11月30日に改修工事後の公開を再開。昼は富士山など、夜は東京の夜景を楽しめる。",
+    "zh": "文京Civic Center 25层、离地约105米的免费展望室，于2026年11月30日改造后恢复开放。白天可眺望富士山等景观，夜间可观赏东京夜景。",
+    "en": "Free observation lounge about 105m above ground on the 25th floor of Bunkyo Civic Center. Reopened after renovation on November 30, 2026. Enjoy daytime views including Mt Fuji and Tokyo's night skyline.",
+    "ko": "지상 약 105m의 분쿄 시빅 센터 25층 무료 전망 라운지. 2026년 11월 30일 개수 공사 후 재개했다. 낮에는 후지산 등을, 밤에는 도쿄 야경을 감상할 수 있다."
    },
    "hours_i18n": {
-    "ja": "9:00～20:30／5月第3日曜・年末年始休館",
-    "zh": "9:00~20:30／5月第3周日·年末年始休",
-    "en": "9:00-20:30 / closed 3rd Sun of May, NY",
-    "ko": "9:00-20:30 / 5월 제3일요일·연말연시 휴관"
+    "ja": "9:00～20:30／5月第3日曜・12/29～1/3休館。2026年12月20日は臨時閉鎖。",
+    "zh": "9:00–20:30；5月第3个周日、12月29日至1月3日闭馆。2026年12月20日临时关闭。",
+    "en": "9:00–20:30; closed third Sunday in May and Dec 29–Jan 3. Temporary closure Dec 20, 2026.",
+    "ko": "9:00~20:30, 5월 셋째 일요일 및 12/29~1/3 휴관. 2026년 12월 20일 임시 폐쇄."
    },
    "fee_i18n": {
     "ja": "入場無料",
     "zh": "入场免费",
     "en": "Free admission",
     "ko": "입장 무료"
-   },
-   "bestTime_i18n": {
-    "ja": "昼",
-    "zh": "白天",
-    "en": "Daytime",
-    "ko": "낮"
-   },
-   "tips_i18n": {
-    "ja": [
-     "地上105mの無料展望ラウンジ",
-     "晴れた日の西側には富士山が見える",
-     "南側にはレストランも併設"
-    ],
-    "zh": [
-     "地上105米免费展望休息室",
-     "晴天西侧可看富士山",
-     "南侧有餐厅"
-    ],
-    "en": [
-     "Free 105m observation lounge",
-     "See Mt Fuji to the west on clear days",
-     "A restaurant sits on the south side"
-    ],
-    "ko": [
-     "지상 105m 무료 전망 라운지",
-     "맑은 날 서쪽으로 후지산",
-     "남측에는 레스토랑도"
-    ]
    },
    "address": "東京都文京区春日1-16-21"
   },
@@ -23088,22 +22962,13 @@
     139.750402
    ],
    "dist": "竹橋駅から徒歩8分",
-   "desc": "旧近衛師団司令部庁舎を保存活用した工芸館。人間国宝の陶磁・漆など戦後工芸コレクションが充実。",
+   "desc": "1910年竣工の旧近衛師団司令部庁舎（重要文化財）。かつて工芸館として利用されたが、工芸館は2020年に金沢へ移転した。東京の旧址は歴史的建築であり、工芸作品の常設展示施設ではない。",
    "tags": [
     "all",
     "history",
-    "modern",
-    "museum"
+    "modern"
    ],
    "image": "../images/観光地/東京国立近代美術館工芸館.jpg",
-   "bestTime": "昼",
-   "hours": "10:00〜17:00／月曜・展示替期間・年末年始休館",
-   "fee": "観覧料 一般 420円（展示による）",
-   "tips": [
-    "重要文化財の建築自体が見どころ",
-    "人間国宝の作品を間近で",
-    "北の丸公園散策とセットで"
-   ],
    "name_i18n": {
     "ja": "東京国立近代美術館工芸館",
     "zh": "东京国立近代美术馆工艺馆",
@@ -23111,52 +22976,29 @@
     "ko": "도쿄국립근대미술관 공예관"
    },
    "desc_i18n": {
-    "ja": "旧近衛師団司令部庁舎を保存活用した工芸館。人間国宝の陶磁・漆など戦後工芸コレクションが充実。",
-    "zh": "保存利用旧近卫师团司令部的工艺馆，藏有人间国宝陶瓷、漆器等战后工艺藏品。",
-    "en": "A crafts museum preserving the former Imperial Guard HQ, rich in post-war ceramics and lacquer by Living National Treasures.",
-    "ko": "구 근위사단 사령부 청사를 보존 활용한 공예관, 인간국보의 도자기·칠기 등 전후 공예 컬렉션 충실."
+    "ja": "1910年竣工の旧近衛師団司令部庁舎（重要文化財）。かつて工芸館として利用されたが、工芸館は2020年に金沢へ移転した。東京の旧址は歴史的建築であり、工芸作品の常設展示施設ではない。",
+    "zh": "1910年竣工的旧近卫师团司令部厅舍，为日本重要文化财。曾作为工艺馆使用，工艺馆于2020年迁往金泽。东京原址为历史建筑，并非现役工艺藏品展馆。",
+    "en": "Former Imperial Guard headquarters, completed in 1910 and designated an Important Cultural Property. The Crafts Gallery moved to Kanazawa in 2020; the Tokyo site is a historic building, not an operating crafts museum.",
+    "ko": "1910년 준공된 구 근위사단 사령부 청사(중요문화재). 공예관으로 쓰였으나 2020년 가나자와로 이전했다. 도쿄의 옛 부지는 역사적 건축물이며 현재 공예품 상설 전시관이 아니다."
    },
-   "hours_i18n": {
-    "ja": "10:00〜17:00／月曜・展示替期間・年末年始休館",
-    "zh": "10:00~17:00／周一、换展期、年末年初闭馆",
-    "en": "10:00-17:00 / closed Mondays, exhibition changes, New Year",
-    "ko": "10:00~17:00 / 월요일·전시 교체기·연말연시 휴관"
-   },
-   "fee_i18n": {
-    "ja": "観覧料 一般 420円（展示による）",
-    "zh": "观览费 成人 420日元（因展览而异）",
-    "en": "Admission 420 JPY for adults (varies by exhibition)",
-    "ko": "관람료 일반 420엔 (전시에 따라 다름)"
-   },
-   "bestTime_i18n": {
-    "ja": "昼",
-    "zh": "白天",
-    "en": "Daytime",
-    "ko": "낮"
-   },
+   "address": "東京都千代田区北の丸公園1-1",
+   "tips": [
+    "北の丸公園から歴史的な建物の外観を観察できる。通常の館内見学は前提としない。"
+   ],
    "tips_i18n": {
     "ja": [
-     "重要文化財の建築自体が見どころ",
-     "人間国宝の作品を間近で",
-     "北の丸公園散策とセットで"
+     "北の丸公園から歴史的な建物の外観を観察できる。通常の館内見学は前提としない。"
     ],
     "zh": [
-     "重要文化财建筑本身即看点",
-     "近距离看人间国宝作品",
-     "可与北之丸公园散步串联"
+     "可从北之丸公园观赏历史建筑外观，不应预期常规入内参观。"
     ],
     "en": [
-     "The Important Cultural Property building is the draw",
-     "See Living National Treasure works up close",
-     "Pair with a Kitanomaru Park stroll"
+     "View the historic exterior from Kitanomaru Park; do not assume regular interior access."
     ],
     "ko": [
-     "중요문화재 건축 자체가 볼거리",
-     "인간국보 작품을 가까이",
-     "기타노마루 공원 산책과 세트"
+     "기타노마루 공원에서 역사적 건물의 외관을 볼 수 있다. 일반적인 내부 관람은 전제로 하지 않는다."
     ]
-   },
-   "address": "東京都千代田区北の丸公園1-1"
+   }
   },
   {
    "name": "竹尾 見本帖本店",
