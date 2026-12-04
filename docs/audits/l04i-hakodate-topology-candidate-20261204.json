@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "batch": "L-04I",
   "asOf": "2026-12-04",
-  "status": "staged_frontend_main_topology_not_production",
+  "status": "staged_frontend_main_and_sunahara_not_production",
   "lineId": "HakodateMain",
   "sources": {
     "officialTimetable": [
@@ -160,8 +160,8 @@
     "allRuntimeFlags": false
   },
   "pending": [
-    "Register independent Sunahara branch route and verified operator cross-links",
     "Synchronize SQL and snapshot",
+    "Check cross-operator station links",
     "Run full CI and browser checks"
   ],
   "stationCandidates": [
@@ -1093,5 +1093,15 @@
       }
     ],
     "branchOnlyStations": 6
+  },
+  "stagedBranchValidation": {
+    "id": "HakodateSunaharaBranch",
+    "stationCount": 8,
+    "branchOnlyStations": 6,
+    "sharedTermini": [
+      "Onuma",
+      "Mori-Hokkaido"
+    ],
+    "runtimeAuthorized": false
   }
 }

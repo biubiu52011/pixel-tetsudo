@@ -180,3 +180,14 @@ test('L-04I: Hakodate physical main and separate branches',()=>{
  assert.ok(line.stations.every(s=>Number.isFinite(data.stations[s]?.lat)&&Number.isFinite(data.stations[s]?.lng)));
  for(const s of ['Soen','Shiroishi-Hokkaido','Iwamizawa','Takikawa','Asahikawa','Oshamambe'])assert.ok(data.stationLines[s].length>=2);
 });
+
+
+test('L-04J: Sunahara branch is independent and shares only the two termini',()=>{
+ const id='HakodateSunaharaBranch', branch=data.lines[id], main=data.lines.HakodateMain;
+ assert.deepEqual(branch.stations,["Onuma","Shikabe","Oshima-Numajiri","Oshima-Sawara","Kakarima","Oshironai","Higashi-Mori","Mori-Hokkaido"]);
+ assert.equal(branch.branchOf,'HakodateMain');
+ assert.deepEqual(branch.stations.filter(s=>main.stations.includes(s)),['Onuma','Mori-Hokkaido']);
+ assert.equal(branch.durationTotalMin,null); assert.deepEqual(branch.durations,[]); assert.equal(branch.topologyAudit.runtimeAuthorized,false);
+ for(const [i,s] of branch.stations.entries()){assert.equal(data.lineStationOrder[id][s],i);assert.ok(data.stationLines[s].includes(id));assert.ok(Number.isFinite(data.stations[s].lat)&&Number.isFinite(data.stations[s].lng));assert.ok(['ja','zh','ko','en'].every(k=>i18n[s][k]));}
+ for(const s of ['Onuma','Mori-Hokkaido']){assert.ok(main.transferStations.some(t=>t.station===s&&t.lineId===id));assert.ok(branch.transferStations.some(t=>t.station===s&&t.lineId==='HakodateMain'));}
+});
