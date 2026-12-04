@@ -2636,3 +2636,5 @@ Integration verification:3596/3596source rows resolve planned PNGs after retaini
 - 12-03：续迁西武池袋本店本馆（B2F–8F，8F为12月9日计划开放）与东武百货池袋店（B2F–15F）共27层。各店设施按官网明确位置登记；西武别馆未混入本馆，更新西武营业时间，删除重复 Tips。累计6家61层×四语244行通过共享渲染函数检查；仅修改两条景点记录，同步在线离线数据包及缓存，真实设备验收未执行。
 
 - 12-03：新增池袋PARCO本馆（B2F–8F含M2F，11层）、P'PARCO（B2F–8F，10层）；新增 floorGuideBuildings 分馆数据及独立设施图例，支持M2F夹层排序。官方楼层、设施指南为依据，仅登记明确楼层设施。累计7家82层×四语328行通过共享渲染检查，原六家24组四语输出逐字一致，分馆设施无串馆；其余514条景点保持不变。在线离线数据包与缓存同步，真实设备视觉验收未执行。
+
+- 12-04 观光标签审计第四批：六处图书馆开放时间、休馆规则及四语同步；日比谷增加 museum 标签并修正复合文化设施介绍；每日书道馆费用、都立中央藏书修正。来源：https://www.koto-lib.tokyo.jp/viewer/genre.html?id=5 ; https://www.library.chiyoda.tokyo.jp/hibiya/ ; https://www.library.chiyoda.tokyo.jp/hibiya/about/ ; https://www.mainichishodo.org/mainichilibrary/ ; https://www.tosho-bunko.jp/user-guide/user-guide01.html ; https://www.tosho-bunko.jp/user-guide/user-guide02.html ; https://www.lib.city.bunkyo.tokyo.jp/viewer/info.html?id=18 ; https://www.library.metro.tokyo.lg.jp/calendar/ ; https://www.gotokyo.org/jp/spot/352/index.html 。515条页面类型不变；缓存21。赤水门鹰匠训练无可核实公开日程，保留。未执行完整本地 Node 或浏览器验收。
