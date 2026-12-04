@@ -15,10 +15,10 @@
   function shopText(key) {
     var lang = (C.state && C.state.lang) || 'ja';
     var copy = {
-      ja: { hours: '営業時間', hint: '訪問のヒント', access: 'アクセス', more: '続きを読む', less: '閉じる', close: '閉じる', seeMore: 'もっと見る', seeLess: '折りたたむ' },
-      zh: { hours: '营业时间', hint: '到访建议', access: '交通', more: '展开介绍', less: '收起介绍', close: '关闭', seeMore: '查看更多', seeLess: '收起' },
-      en: { hours: 'Opening hours', hint: 'Visit tip', access: 'Access', more: 'Read more', less: 'Show less', close: 'Close', seeMore: 'Show more', seeLess: 'Show less' },
-      ko: { hours: '영업시간', hint: '방문 팁', access: '교통', more: '더 읽기', less: '접기', close: '닫기', seeMore: '더 보기', seeLess: '접기' }
+      ja: { hours: '営業時間', visitTime: 'おすすめの時間帯', access: 'アクセス', more: '続きを読む', less: '閉じる', close: '閉じる', seeMore: 'もっと見る', seeLess: '折りたたむ' },
+      zh: { hours: '营业时间', visitTime: '推荐到访时段', access: '交通', more: '展开介绍', less: '收起介绍', close: '关闭', seeMore: '查看更多', seeLess: '收起' },
+      en: { hours: 'Opening hours', visitTime: 'Suggested visiting time', access: 'Access', more: 'Read more', less: 'Show less', close: 'Close', seeMore: 'Show more', seeLess: 'Show less' },
+      ko: { hours: '영업시간', visitTime: '추천 방문 시간대', access: '교통', more: '더 읽기', less: '접기', close: '닫기', seeMore: '더 보기', seeLess: '접기' }
     };
     return (copy[lang] || copy.ja)[key] || '';
   }
@@ -93,9 +93,14 @@
       + iconForInfo('pin') + '</span><span class="dp-access-label">'
       + C.escapeHtml(C.t('detail.address')) + '</span><span class="dp-access-value">'
       + C.escapeHtml(ctx.spotAddress) + '</span></div>';
-    if (ctx.spotBestTime) info += '<div class="dp-access-row"><span class="dp-access-icon">'
+    // Do not relabel duplicated operating hours as a recommended time.
+    var normalizeTime = function(value) { return String(value || '').normalize('NFKC').replace(/\s/g, '').replace(/[～〜~–—]/g, '-'); };
+    var legacyTime = normalizeTime(spot.bestTime);
+    var legacyHours = normalizeTime(spot.hours);
+    var showVisitTime = ctx.spotBestTime && legacyTime && legacyTime !== legacyHours && normalizeTime(ctx.spotBestTime) !== normalizeTime(ctx.spotHours);
+    if (showVisitTime) info += '<div class="dp-access-row"><span class="dp-access-icon">'
       + iconForInfo('hint') + '</span><span class="dp-access-label">'
-      + C.escapeHtml(C.t('detail.best_time')) + '</span><span class="dp-access-value">'
+      + C.escapeHtml(shopText('visitTime')) + '</span><span class="dp-access-value">'
       + C.escapeHtml(ctx.spotBestTime) + '</span></div>';
 
     return '<header class="dp-head"><div class="dp-head-row"><h1 class="dp-name">'

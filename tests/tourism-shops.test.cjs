@@ -70,7 +70,7 @@ function renderShop(spot, lang = 'ja') {
     buildContext(s) {
       return {
         spot: s, spotName: s.name, spotFee: '無料', spotHours: s.hours || '10:00',
-        spotBestTime: '年中', spotAddress: '', desc: s.desc || 'About',
+        spotBestTime: s.bestTime_i18n?.[lang] || s.bestTime || '', spotAddress: '', desc: s.desc || 'About',
         tags: s.tags || [], tagsHtml: '', typeBadge: '', heroClass: '',
         mapLat: 35.6, mapLng: 139.6,
         dist: { distMain: '', distText: '', stationName: '' },
@@ -589,7 +589,7 @@ test('interleaved nine-item recommendations preserve order and gallery mapping a
 test('overview elevates hours and price, keeps transit update hooks, and avoids duplicate shop labels', () => {
   const html = renderShop({
     name:'千住の永見', image:'../images/観光地/千住の永見.jpg',
-    tags:['food','restaurant','local_specialty','shop','drink'],
+    tags:['food','restaurant','local_specialty','shop','drink','history'],
     hours:'15:00〜22:00', fee:'一品470円〜',
     menu:[{item:'千住あげ',price:'470円',img:'../images/foods/age.jpg'}]
   });
@@ -602,6 +602,7 @@ test('overview elevates hours and price, keeps transit update hooks, and avoids 
   assert.doesNotMatch(html, /dp-photo-tag|dp-hero-shade|dp-photo-count|data-gallery-idx="0"/);
   assert.match(html, /class="dp-tags-toggle" aria-expanded="false"/);
   assert.match(html, /dp-tag-extra/);
+  assert.doesNotMatch(html, /class="tag-badge food|class="tag-badge shop/);
   assert.equal((html.match(/class="dp-fact-label"/g) || []).length, 2);
 });
 
@@ -659,4 +660,26 @@ test('merchant hero is only the native image, without a clickable gallery or ove
   assert.doesNotMatch(photo, /dp-photo-tag|dp-hero-shade|dp-photo-count|class="dp-hero /);
   const missing = renderShop({name:'No photo',menu:[]});
   assert.doesNotMatch(missing, /dp-hero-img|dp-hero-shade|dp-photo-tag/);
+});
+
+
+test('three specific tags do not create a redundant expansion control', () => {
+  const html=renderShop({name:'Tag audit',tags:['all','food','restaurant','local_specialty','shop','drink']});
+  assert.doesNotMatch(html,/dp-tags-toggle|class="tag-badge food|class="tag-badge shop/);
+  for(const tag of ['restaurant','local_specialty','drink']) assert.ok(html.includes('class="tag-badge '+tag+'"'));
+});
+test('merchant visit time is distinct from opening hours and from a season label',()=>{
+  const fixture={name:'Bakery',tags:['bakery'],hours:'08:00～18:00',bestTime:'午前中（焼きたて）',bestTime_i18n:{ja:'午前中（焼きたて）',zh:'上午（刚出炉）',en:'Morning (freshly baked)',ko:'오전 (갓 구운 빵)'}};
+  for(const [lang,label] of [['ja','おすすめの時間帯'],['zh','推荐到访时段'],['en','Suggested visiting time'],['ko','추천 방문 시간대']]) {
+    const html=renderShop(fixture,lang);assert.ok(html.includes(label));assert.ok(html.includes(fixture.bestTime_i18n[lang]));assert.doesNotMatch(html,/ベストシーズン/);
+    const no=renderShop({...fixture,bestTime:'08:00〜18:00',bestTime_i18n:undefined},lang);assert.ok(!no.includes(label));
+    const absent=renderShop({...fixture,bestTime:undefined,bestTime_i18n:undefined},lang);assert.ok(!absent.includes(label));
+  }
+});
+test('batch 02 removes generic time and duplicate prices from source while retaining evidence',()=>{
+ const data=JSON.parse(source('data/core/tourism_data.json'));
+ const audit=JSON.parse(source('data/core/tourism_content_cleanup_batch02.json'));
+ assert.equal(audit.changes.length,225);
+ for(const c of audit.changes){const x=data.spots.find(s=>s.name===c.name);assert.ok(x,c.name);assert.equal(x[c.field],undefined,c.name);assert.equal(x[c.field+'_i18n'],undefined,c.name);assert.ok(c.previous);assert.ok(c.previous_i18n);assert.ok(x.hours);}
+ const x=data.spots.find(s=>s.name==='LUSH-COFFEE Roaster Laboratory');assert.ok(x.menu.some(m=>m.item==='カフェラテ'&&m.price==='560円〜'));assert.ok(x.menu.some(m=>m.item==='プリン'&&m.price==='630円'));
 });

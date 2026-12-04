@@ -1,0 +1,2710 @@
+{
+  "base": "427c761bbc379ebcf63319e11258e219f6d99a80",
+  "records": 224,
+  "changes": [
+    {
+      "name": "大谷田温泉明神の湯",
+      "field": "bestTime",
+      "previous": "日中",
+      "previous_i18n": {
+        "ja": "日中",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "新宿ゴールデン街",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜间",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "銀座木村家本店",
+      "field": "bestTime",
+      "previous": "朝〜夕方",
+      "previous_i18n": {
+        "ja": "朝〜夕方",
+        "zh": "早晨至傍晚",
+        "en": "Morning to evening",
+        "ko": "아침~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "神田まつや",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "浅草たい焼き工房 求楽",
+      "field": "bestTime",
+      "previous": "午後",
+      "previous_i18n": {
+        "ja": "午後",
+        "zh": "下午",
+        "en": "Afternoon",
+        "ko": "오후"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "めぐろ三ツ星食堂",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "REJOUIR（レジュイール）",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Daytime to evening",
+        "ko": "낮~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Les Grands Arbres(レ・グラン・ザルブル)",
+      "field": "bestTime",
+      "previous": "昼～夜",
+      "previous_i18n": {
+        "ja": "昼～夜",
+        "zh": "白天～晚上",
+        "en": "Daytime to night",
+        "ko": "낮~밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "榎本ハンバーグ研究所",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "午餐",
+        "en": "Lunch",
+        "ko": "런치"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "フランス料理 でぐち弐番",
+      "field": "bestTime",
+      "previous": "昼・夜",
+      "previous_i18n": {
+        "ja": "昼・夜",
+        "zh": "午晚",
+        "en": "Lunch & dinner",
+        "ko": "점심·저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "パパブブレ 中野店",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Daytime to evening",
+        "ko": "낮~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "あぶまた味噌",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "주간"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "ベーゼンドルファー東京",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Daytime to evening",
+        "ko": "낮~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "フナバシ屋",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "中台製作所",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "주간"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "木挽町よしや",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Daytime to evening",
+        "ko": "낮~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "ストックプラス",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Daytime to evening",
+        "ko": "낮~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "HARIOランプワークファクトリー",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Daytime to evening",
+        "ko": "낮~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "如水会館 カフェ&パブ マーキュリー",
+      "field": "bestTime",
+      "previous": "昼・夕方",
+      "previous_i18n": {
+        "ja": "昼・夕方",
+        "zh": "午后",
+        "en": "Afternoon",
+        "ko": "오후"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "ZAKUROらんぷ家",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Daytime to evening",
+        "ko": "낮~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "ポポー",
+      "field": "bestTime",
+      "previous": "朝～午前",
+      "previous_i18n": {
+        "ja": "朝～午前",
+        "zh": "上午",
+        "en": "Morning",
+        "ko": "아침~오전"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Butterfly dogcandy（バタフライ ドッグキャンディ）",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Daytime to evening",
+        "ko": "낮~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "日の出湯",
+      "field": "bestTime",
+      "previous": "昼～夜",
+      "previous_i18n": {
+        "ja": "昼～夜",
+        "zh": "白天～晚上",
+        "en": "Afternoon to night",
+        "ko": "오후~밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "柴田慶信商店",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Daytime to evening",
+        "ko": "낮~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "駅前商店ひまわり",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Daytime to evening",
+        "ko": "낮~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "NOE CAFE",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Daytime to evening",
+        "ko": "낮~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "YOGA ME！",
+      "field": "bestTime",
+      "previous": "昼～夜",
+      "previous_i18n": {
+        "ja": "昼～夜",
+        "zh": "白天～晚上",
+        "en": "Daytime to night",
+        "ko": "낮~밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "獣肉酒家　米とサーカス",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "高田馬場ミャンマー語教室",
+      "field": "bestTime",
+      "previous": "昼・夜",
+      "previous_i18n": {
+        "ja": "昼・夜",
+        "zh": "午晚",
+        "en": "Day & night",
+        "ko": "낮·밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "東京ドームシティアトラクションズ 「ビッグ・オー」",
+      "field": "bestTime",
+      "previous": "昼・夜",
+      "previous_i18n": {
+        "ja": "昼・夜",
+        "zh": "午晚",
+        "en": "Day & night",
+        "ko": "낮·밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "L’ESSENTIELLE（レセンシエル）",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Afternoon",
+        "ko": "오후"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "マツダ映画社",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "주간"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "東京スパイスハウス",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Daytime to evening",
+        "ko": "낮~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "米農家の店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "주간"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "JUNGLE BOOKS",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Afternoon",
+        "ko": "오후"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "10minutes（テンミニッツ）",
+      "field": "bestTime",
+      "previous": "昼～夜",
+      "previous_i18n": {
+        "ja": "昼～夜",
+        "zh": "白天～晚上",
+        "en": "Daytime to evening",
+        "ko": "낮~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "SOUTH LAB 南方（サウスラボ みなかた）",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "HININE NOTE（ハイナインノート）",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Daytime to evening",
+        "ko": "낮~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Balmy Cafe （バルミーカフェ）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "주간"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "PostCoffee（ポストコーヒー）",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Daytime to evening",
+        "ko": "낮~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "スパイスマジック カルカッタ南口店",
+      "field": "bestTime",
+      "previous": "昼・夜",
+      "previous_i18n": {
+        "ja": "昼・夜",
+        "zh": "午晚",
+        "en": "Lunch & dinner",
+        "ko": "점심·저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "浅草聚楽",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "午餐",
+        "en": "Lunch",
+        "ko": "런치"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "White atelier BY CONVERSE 原宿店",
+      "field": "bestTime",
+      "previous": "昼～夕方",
+      "previous_i18n": {
+        "ja": "昼～夕方",
+        "zh": "白天～傍晚",
+        "en": "Daytime to evening",
+        "ko": "낮~저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "麺昇 神の手",
+      "field": "bestTime",
+      "previous": "昼・夜",
+      "previous_i18n": {
+        "ja": "昼・夜",
+        "zh": "午晚",
+        "en": "Lunch & dinner",
+        "ko": "점심·저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "神楽坂飯店",
+      "field": "bestTime",
+      "previous": "昼・夜",
+      "previous_i18n": {
+        "ja": "昼・夜",
+        "zh": "午晚",
+        "en": "Lunch & dinner",
+        "ko": "점심·저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "藝大アートプラザ",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "주간"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "古城",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "주간"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "gonno bakery market",
+      "field": "bestTime",
+      "previous": "朝～昼",
+      "previous_i18n": {
+        "ja": "朝～昼",
+        "zh": "上午～中午",
+        "en": "Morning to midday",
+        "ko": "아침~낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "SOBA CAFE IKEMORI 赤坂",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "午餐",
+        "en": "Lunch",
+        "ko": "런치"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "清澄白河フジマル醸造所",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜间",
+        "en": "Nighttime",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "日進ワールドデリカテッセン",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "AND THE FRIET",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "亜細亜割烹 蓮月",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜间",
+        "en": "Nighttime",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "デイリーチコ",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "中野ビール工房",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜间",
+        "en": "Nighttime",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "ゴールドカレー 中野坂上店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "梅翁総本舗",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "銀之塔",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜间",
+        "en": "Nighttime",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "香源（こうげん）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "小津和紙",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "和牛すき焼き 伊勢重",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜间",
+        "en": "Nighttime",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "江戸うさぎ",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "美火土陶椀（みかど とうわん）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "黒猫舎（くろねこしゃ）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "やげん堀 新仲見世本店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "山本そろばん店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "mic",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "ペリカンカフェ",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "鳥のいるカフェ 浅草店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "365 Anniversary",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "音楽喫茶アカシア",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "べんてん",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "ゲーセンミカド",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜间",
+        "en": "Nighttime",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "レッドロック",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "寒天工房 讃岐屋",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "InSPYre（インスパイヤ）",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜间",
+        "en": "Nighttime",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "札幌軒",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "喫茶 蔵",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "patisserie emplir（パティスリー アンプリル）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "欧風カレー&シチュー専門店 トマト",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "オバケン シーズン５ 「畏怖 咽び家」",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜间",
+        "en": "Nighttime",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Café Kaya",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "ウクレレ・マニア",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "久米繊維工業ファクトリーショップ",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "somenova（ソメノバ）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "LABOUR AND WAIT TOKYO",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Dear Bear",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "トウキョウミタイワラ",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "黄金湯",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜间",
+        "en": "Nighttime",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "pignic Cafe 代々木公園店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "北海道めんこい くまちゃん温泉 渋谷本館",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜间",
+        "en": "Nighttime",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "ほぼ上野オスシマチ",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜间",
+        "en": "Nighttime",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "JICA地球ひろば 食のゾーン J's Cafe",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "NECOT COFFEE HOUSE",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "The Mixology",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜间",
+        "en": "Nighttime",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "生姜サウナ 金の亀",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜间",
+        "en": "Nighttime",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "深川吉野屋",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜晚",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Brew Parlor 3615",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "麻布 香雅堂",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "AFRIKA ROSE/アフリカの花屋",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "フランス菓子CADOT",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "マグロマート",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜晚",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Kakuya Coffee Stand",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜晚",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "福弘釣具店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Iron Fairies",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜晚",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "ナイルレストラン",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "江戸切子の店 華硝 日本橋店（はなしょう）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "TOSPA（トスパ）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "竹尾 見本帖本店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "赤坂四川飯店",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜晚",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Cha Tea",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "creer ijima（クレエ・イジマ）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "バッグ工房　ヴィドゥルス",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "浅草リトルシアター",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "きものレンタルwargo東京浅草店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Sabö Asaichi(サボウアサイチ)",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Readin’ Writin’",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "東京SOBOKU二胡スクール",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "小島米店 成増店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "ゆ～ポッポ",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜晚",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "CRIOLLO（クリオロ）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "早稲田松竹",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜晚",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "アジアンクッキングスタジオ",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Pia Cuore（ピアクオーレ）",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜晚",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "おかめ工房",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "パン家のどん助",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "レストランツムラ",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "さかづきBrewing",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜晚",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "アヤセベーカリー",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "ラべイユ",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "不二茶",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "chura＊chura",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "押上温泉 大黒湯",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜晚",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "MOKUBAZA（モクバザ）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "M’amour（マムール）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "シャンティ紅茶",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "tufting studio KEKE",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "篠原まるよし風鈴",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "B-PUMP TOKYO 秋葉原",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "TAIKO-LAB 青山",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "パンダ茶房by銀座清月堂",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "LASOLA Bhutan Restaurant",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜晚",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Akasaka Zen Space",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜晚",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Bar和ごころ赤坂",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "夜晚",
+        "en": "Night",
+        "ko": "밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "アタゴール",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Evening",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "グラス・ラボ",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "麻布十番 麻の葉",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Thai Food Dining Shangri-La（タイ フード ダイニング シャングリ・ラ）",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Evening",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "王子扇屋",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "思月園",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "タイ屋台999(カオ・カオ・カオ)",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Evening",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "むし社",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "コートロッジ 中野店",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Evening",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "麺屋あらき竃の番人外伝",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Le Chou （ル シュー）",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Evening",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "BOULANGERIE Dudestin (ブーランジェリーデュデスタン)",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "喫茶YOU",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "BANANA JUICE",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "GINZA HAKKO 木の香（きのか）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "日比谷松本楼",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "みやびカタックダンスアカデミー",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Evening",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "山田松香木店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "JAMBO",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Evening",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "銀座 尚呼（なおこ）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "松崎大包堂",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "アミューズ カフェシアター",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Evening",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "辻屋本店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "元祖食品サンプル屋　合羽橋店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "ほていや 中塚商店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "和光市バッティングセンター",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Lito rukka（リトルッカ）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "つばさ基地",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "シチズンプラザスケートリンク",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Viet Shop（ベトショップ）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "プネウマカレー",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "味覚庵",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "なぜ蕎麦にラー油を入れるのか",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "アキッチョ デシカ",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Evening",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "味噌一 高円寺本店",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Evening",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "上川口屋（かみかわぐちや）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "ペンギンのいるBAR　池袋",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Evening",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "タイランド",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Evening",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "PAPIER LABO. （パピエラボ.）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "茶割",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Evening",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "卍力",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Evening",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "BEER VISTA BREWRY",
+      "field": "bestTime",
+      "previous": "夜",
+      "previous_i18n": {
+        "ja": "夜",
+        "zh": "晚上",
+        "en": "Evening",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "築地玉寿司　晴海通り店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "スケボーパーク＆スケボースクール「RAMP ZERO」",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "クロサワ楽器 お茶の水駅前店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "上野の森アートスクール（上野の森美術館）",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "ジンジャーエール専門店「孝芳堂」",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "杉本とうふ店",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Studio Aurora",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "TEMARU OMUSUBI STAND",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "赤坂青野",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "豆虎 赤坂焙煎所",
+      "field": "bestTime",
+      "previous": "昼",
+      "previous_i18n": {
+        "ja": "昼",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "パウえる 江北店",
+      "field": "bestTime",
+      "previous": "店舗による",
+      "previous_i18n": {
+        "ja": "営業時間内",
+        "zh": "营业时间内",
+        "en": "During opening hours",
+        "ko": "영업시간 내"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "駄菓子屋 かしづき",
+      "field": "bestTime",
+      "previous": "店舗による",
+      "previous_i18n": {
+        "ja": "営業時間内",
+        "zh": "营业时间内",
+        "en": "During opening hours",
+        "ko": "영업시간 내"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "東横INN草加駅西口",
+      "field": "bestTime",
+      "previous": "店舗による",
+      "previous_i18n": {
+        "ja": "営業時間内",
+        "zh": "营业时间内",
+        "en": "During opening hours",
+        "ko": "영업시간 내"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "甘味処 なごみ庵",
+      "field": "bestTime",
+      "previous": "昼下がり",
+      "previous_i18n": {
+        "ja": "昼下がり",
+        "zh": "午后",
+        "en": "Early afternoon",
+        "ko": "이른 오후"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "下町グルメ食堂 勝めし屋",
+      "field": "bestTime",
+      "previous": "ランチ",
+      "previous_i18n": {
+        "ja": "ランチ",
+        "zh": "午餐",
+        "en": "Lunch",
+        "ko": "런치"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "わかば堂製作所",
+      "field": "bestTime",
+      "previous": "午前中",
+      "previous_i18n": {
+        "ja": "午前中",
+        "zh": "上午",
+        "en": "Morning",
+        "ko": "오전"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "喜田家 梅島店",
+      "field": "bestTime",
+      "previous": "午前中",
+      "previous_i18n": {
+        "ja": "午前中",
+        "zh": "上午",
+        "en": "Morning",
+        "ko": "오전"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "和歌藤",
+      "field": "bestTime",
+      "previous": "午前中",
+      "previous_i18n": {
+        "ja": "午前中",
+        "zh": "上午",
+        "en": "Morning",
+        "ko": "오전"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "osteria YOSHI",
+      "field": "bestTime",
+      "previous": "ディナー",
+      "previous_i18n": {
+        "ja": "ディナー",
+        "zh": "晚餐",
+        "en": "Dinner",
+        "ko": "디너"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Cielo Azzurro",
+      "field": "bestTime",
+      "previous": "ディナー",
+      "previous_i18n": {
+        "ja": "ディナー",
+        "zh": "晚餐",
+        "en": "Dinner",
+        "ko": "디너"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "洋食堂",
+      "field": "bestTime",
+      "previous": "ランチ",
+      "previous_i18n": {
+        "ja": "ランチ",
+        "zh": "午餐",
+        "en": "Lunch",
+        "ko": "런치"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "お茶の家 小堀商店",
+      "field": "bestTime",
+      "previous": "午前〜午後",
+      "previous_i18n": {
+        "ja": "午前〜午後",
+        "zh": "上午到下午",
+        "en": "Morning to afternoon",
+        "ko": "오전~오후"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "Blau ESPRESSO",
+      "field": "bestTime",
+      "previous": "朝〜午前",
+      "previous_i18n": {
+        "ja": "朝〜午前",
+        "zh": "早上到上午",
+        "en": "Morning to late morning",
+        "ko": "아침~오전"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "焼小籠包 ぎょうざ 樹苞 六町本店",
+      "field": "bestTime",
+      "previous": "午前〜午後",
+      "previous_i18n": {
+        "ja": "午前〜午後",
+        "zh": "上午到下午",
+        "en": "Morning to afternoon",
+        "ko": "오전~오후"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "LUSH-COFFEE Roaster Laboratory",
+      "field": "bestTime",
+      "previous": "昼下がり",
+      "previous_i18n": {
+        "ja": "昼下がり",
+        "zh": "午后",
+        "en": "Afternoon",
+        "ko": "이른 오후"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "寿司と炭火 大地",
+      "field": "bestTime",
+      "previous": "夜ごはん",
+      "previous_i18n": {
+        "ja": "夜ごはん",
+        "zh": "晚餐",
+        "en": "Dinner",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "きく鮨",
+      "field": "bestTime",
+      "previous": "ランチ",
+      "previous_i18n": {
+        "ja": "ランチ",
+        "zh": "午餐",
+        "en": "Lunch",
+        "ko": "런치"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "北千住fuji",
+      "field": "bestTime",
+      "previous": "夜ごはん",
+      "previous_i18n": {
+        "ja": "夜ごはん",
+        "zh": "晚餐",
+        "en": "Dinner",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "千寿宿 玄",
+      "field": "bestTime",
+      "previous": "夜ごはん",
+      "previous_i18n": {
+        "ja": "夜ごはん",
+        "zh": "晚餐",
+        "en": "Dinner",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "路地裏 久九",
+      "field": "bestTime",
+      "previous": "夜ごはん",
+      "previous_i18n": {
+        "ja": "夜ごはん",
+        "zh": "晚餐",
+        "en": "Dinner",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "チャンコ大心",
+      "field": "bestTime",
+      "previous": "夜ごはん",
+      "previous_i18n": {
+        "ja": "夜ごはん",
+        "zh": "晚餐",
+        "en": "Dinner",
+        "ko": "저녁"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "わんぱく食堂",
+      "field": "bestTime",
+      "previous": "ランチ",
+      "previous_i18n": {
+        "ja": "ランチ",
+        "zh": "午餐",
+        "en": "Lunch",
+        "ko": "런치"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "遊食家 楽",
+      "field": "bestTime",
+      "previous": "ランチ",
+      "previous_i18n": {
+        "ja": "ランチ",
+        "zh": "午餐",
+        "en": "Lunch",
+        "ko": "런치"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "BAKERY やすべぇ。",
+      "field": "bestTime",
+      "previous": "午前中",
+      "previous_i18n": {
+        "ja": "午前中",
+        "zh": "上午",
+        "en": "Morning",
+        "ko": "오전"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "AREUM BAGEL 北千住店",
+      "field": "bestTime",
+      "previous": "午前中",
+      "previous_i18n": {
+        "ja": "午前中",
+        "zh": "上午",
+        "en": "Morning",
+        "ko": "오전"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "天ぷら立ち飲み 蓮",
+      "field": "bestTime",
+      "previous": "夕方〜夜",
+      "previous_i18n": {
+        "ja": "夕方〜夜",
+        "zh": "傍晚到夜",
+        "en": "Evening to night",
+        "ko": "저녁~밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "ざわさん 北千住サンロード店",
+      "field": "bestTime",
+      "previous": "夕方〜夜",
+      "previous_i18n": {
+        "ja": "夕方〜夜",
+        "zh": "傍晚到夜",
+        "en": "Evening to night",
+        "ko": "저녁~밤"
+      },
+      "reason": "generic time-of-day without concrete visit advice; archived for possible source-backed review"
+    },
+    {
+      "name": "LUSH-COFFEE Roaster Laboratory",
+      "field": "fee",
+      "previous": "カフェラテ 560円〜 / プリン 630円",
+      "previous_i18n": {
+        "ja": "カフェラテ 560円〜 / プリン 630円",
+        "zh": "拿铁 560日元起 / 布丁 630日元",
+        "en": "Cafe latte from ¥560 / Pudding ¥630",
+        "ko": "카페라테 560엔~ / 푸딩 630엔"
+      },
+      "reason": "every quoted item and price already appears in the menu"
+    }
+  ],
+  "limitations": [
+    "Generic time-of-day values are archived rather than treated as verified advice.",
+    "No source re-verification; retained non-generic suggestions and all menus, source URLs, notes and prices."
+  ]
+}
