@@ -236,15 +236,32 @@ test('recommendations and practical visit notes are separate and generated snaps
   assert.equal(productPhotoCount, 75, 'all valid product-specific photos are preserved');
   const migration = JSON.parse(source('data/core/tourism_content_cleanup_batch04.json'));
   assert.equal(migration.changes.length, 715, 'all remaining historical notes archived');
-  assert.equal(migration.changes.filter(c => c.disposition === 'visitNotes').length, noteCount);
-  assert.equal(migration.changes.filter(c => c.disposition === 'archive_pending_review').length + noteCount, migration.changes.length);
+  assert.equal(migration.changes.filter(c => c.disposition === 'visitNotes').length, 79);
+  assert.equal(migration.changes.filter(c => c.disposition === 'archive_pending_review').length, 636);
   assert.equal(migration.changes.filter(c => c.previous.coverRole === 'illustration').length, 9);
   const byName = new Map(data.spots.map(s => [s.name,s]));
   for (const c of migration.changes) {
     for (const lang of ['ja','zh','en','ko']) assert.ok(c.previous_i18n[lang]);
     if (c.previous.cover) assert.ok(fs.existsSync(path.resolve(__dirname,'..',c.previous.cover.replace(/^\.\.\//,''))));
-    if (c.disposition === 'visitNotes') assert.ok(byName.get(c.name).visitNotes.some(n => n.text === c.previous.item && JSON.stringify(n.i18n) === JSON.stringify(c.previous_i18n)));
+    assert.ok(byName.has(c.name), c.name);
   }
+  // Reconstruct active notes by applying source-reviewed changes to the immutable archive.
+  const expectedNotes = new Map();
+  for (const c of migration.changes.filter(c => c.disposition === 'visitNotes')) {
+    const entries = expectedNotes.get(c.name) || [];
+    entries.push({text:c.previous.item,i18n:c.previous_i18n}); expectedNotes.set(c.name,entries);
+  }
+  for (const file of ['tourism_content_cleanup_batch05_verified.json','tourism_content_cleanup_batch06_verified.json']) {
+    const review=JSON.parse(source('data/core/'+file));
+    for (const r of review.records) {
+      assert.ok(r.sources.length && r.sources.every(u=>u.startsWith('https://')),r.name);
+      const v=r.changes.visitNotes; if(!v) continue;
+      assert.deepEqual(expectedNotes.get(r.name) ?? null,v.previous,r.name+' history mismatch');
+      expectedNotes.set(r.name,v.current ?? []);
+    }
+  }
+  for(const spot of data.spots) assert.deepEqual(spot.visitNotes ?? [],expectedNotes.get(spot.name) ?? [],spot.name);
+  assert.equal(noteCount,[...expectedNotes.values()].reduce((n,a)=>n+a.length,0));
   const compact = JSON.stringify(data);
   assert.equal(source('data/core/tourism_data.compact.json'), compact + '\n');
   assert.equal(

@@ -1,13 +1,13 @@
 {
   "asOf": "2026-11-09",
-  "methodology": "A menu item is official-source reviewed only when its title and any displayed price are backed by a specific primary-source URL. visitNotes contains selected historical practical visit conditions, not newly verified. Other legacy notes are archived in tourism_content_cleanup_batch04.json for later classification. Existing offers without provenance remain unverified. Cover images alone do not establish product identity or availability. noteOnly is the historical metric for shops with no recommendation items, regardless of whether they have visitNotes.",
+  "methodology": "A menu item is official-source reviewed only when its title and any displayed price are backed by a specific primary-source URL. visitNotes contains historical practical visit conditions and individually reviewed corrections; see batch05 and batch06 review archives. Other legacy notes are archived in tourism_content_cleanup_batch04.json for later classification. Existing offers without provenance remain unverified. Cover images alone do not establish product identity or availability. noteOnly is the historical metric for shops with no recommendation items, regardless of whether they have visitNotes.",
   "totals": {
     "shops": 284,
-    "notes": 79,
+    "notes": 80,
     "verified": 17,
     "unverified": 377,
     "reviewedShops": 6,
-    "reportedClosed": 2,
+    "reportedClosed": 3,
     "noteOnly": 154
   },
   "shops": [
@@ -948,7 +948,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 2,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -1264,7 +1264,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 1,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -1440,7 +1440,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 1,
+      "visitorNotes": 3,
       "officialUrls": []
     },
     {
@@ -1477,10 +1477,10 @@
     },
     {
       "name": "シチズンプラザスケートリンク",
-      "status": "pending_review",
+      "status": "reported_closed",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 1,
+      "visitorNotes": 0,
       "officialUrls": []
     },
     {
@@ -2434,5 +2434,6 @@
     }
   ],
   "classificationSyncedAt": "2026-12-04",
-  "notesSeparatedAt": "2026-12-04"
+  "notesSeparatedAt": "2026-12-04",
+  "visitNotesReviewedAt": "2026-12-05"
 }
