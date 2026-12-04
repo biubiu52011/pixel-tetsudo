@@ -17645,6 +17645,142 @@
     "YAM-Ino": {
       "lat": 35.7329,
       "lng": 140.148545
+    },
+    "HS-Shin-Shibamata": {
+      "lat": 35.75135,
+      "lng": 139.87982
+    },
+    "HS-Yagiri": {
+      "lat": 35.757505,
+      "lng": 139.900555
+    },
+    "HS-Kita-Kokubun": {
+      "lat": 35.76286,
+      "lng": 139.91422
+    },
+    "HS-Akiyama": {
+      "lat": 35.76544,
+      "lng": 139.931443
+    },
+    "HS-Matsuhidai": {
+      "lat": 35.775333,
+      "lng": 139.95757
+    },
+    "HS-Omachi": {
+      "lat": 35.77515,
+      "lng": 139.97334
+    },
+    "HS-Nishi-Shiroi": {
+      "lat": 35.78444,
+      "lng": 140.031745
+    },
+    "HS-Shiroi": {
+      "lat": 35.78475,
+      "lng": 140.054075
+    },
+    "HS-Komuro": {
+      "lat": 35.787038,
+      "lng": 140.076063
+    },
+    "Inzai-Makinohara": {
+      "lat": 35.803628,
+      "lng": 140.167134
+    },
+    "IZ-Minami-Ito": {
+      "lat": 34.957755,
+      "lng": 139.088035
+    },
+    "IZ-Kawana": {
+      "lat": 34.950885,
+      "lng": 139.124835
+    },
+    "IZ-Futo": {
+      "lat": 34.91004,
+      "lng": 139.131685
+    },
+    "IZ-Jogasaki-Kaigan": {
+      "lat": 34.890185,
+      "lng": 139.121928
+    },
+    "Izukogen": {
+      "lat": 34.87746,
+      "lng": 139.108175
+    },
+    "IZ-Izu-Okawa": {
+      "lat": 34.84335,
+      "lng": 139.07407
+    },
+    "IZ-Izu-Hokkawa": {
+      "lat": 34.827275,
+      "lng": 139.075725
+    },
+    "IZ-Izu-Atagawa": {
+      "lat": 34.817213,
+      "lng": 139.069453
+    },
+    "IZ-Katase-Shirata": {
+      "lat": 34.80185,
+      "lng": 139.06122
+    },
+    "IZ-Izu-Inatori": {
+      "lat": 34.774555,
+      "lng": 139.03737
+    },
+    "IZ-Imaihama-Kaigan": {
+      "lat": 34.753715,
+      "lng": 139.00467
+    },
+    "IZ-Kawazu": {
+      "lat": 34.747437,
+      "lng": 138.995913
+    },
+    "IZ-Inazusa": {
+      "lat": 34.72206,
+      "lng": 138.9494
+    },
+    "IZ-Rendaiji": {
+      "lat": 34.699467,
+      "lng": 138.94129
+    },
+    "IzukyuShimoda": {
+      "lat": 34.67969,
+      "lng": 138.944285
+    },
+    "Higashi-Kanai": {
+      "lat": 38.27693,
+      "lng": 140.30277
+    },
+    "Uzen-Yamabe": {
+      "lat": 38.294605,
+      "lng": 140.271575
+    },
+    "Uzen-Kanazawa": {
+      "lat": 38.32087,
+      "lng": 140.270455
+    },
+    "Uzen-Nagasaki": {
+      "lat": 38.33291,
+      "lng": 140.27307
+    },
+    "Minami-Sagae": {
+      "lat": 38.355993,
+      "lng": 140.277403
+    },
+    "Nishi-Sagae": {
+      "lat": 38.379583,
+      "lng": 140.266587
+    },
+    "Uzen-Takamatsu": {
+      "lat": 38.397528,
+      "lng": 140.2486
+    },
+    "Shibahashi": {
+      "lat": 38.380877,
+      "lng": 140.22583
+    },
+    "Aterazawa": {
+      "lat": 38.382197,
+      "lng": 140.20809
     }
   },
   "lines": {
@@ -20358,6 +20494,12 @@
           "type": "out",
           "note": "",
           "toStation": "RYT-Koya"
+        },
+        {
+          "station": "Higashi-Matsudo",
+          "lineId": "Hokuso",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "武藏野线",
@@ -27777,6 +27919,12 @@
           "type": "out",
           "note": "",
           "toStation": "YAM-Yukarigaoka"
+        },
+        {
+          "station": "Keisei-Takasago",
+          "lineId": "Hokuso",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "本线",
@@ -32247,6 +32395,12 @@
           "lineId": "TokaidoMain",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Ito",
+          "lineId": "Izukyu",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "伊东线",
@@ -35129,6 +35283,12 @@
           "toStation": "Shin-Kamagaya",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Shin-Kamagaya",
+          "lineId": "Hokuso",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "东武都市公园线",
@@ -37048,6 +37208,12 @@
         {
           "station": "Yamagata",
           "lineId": "Yamagata",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Kita-Yamagata",
+          "lineId": "Aterazawa",
           "type": "in",
           "note": ""
         }
@@ -39325,6 +39491,12 @@
           "lineId": "RikutsuWest",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Kita-Yamagata",
+          "lineId": "Aterazawa",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "山形线",
@@ -41205,6 +41377,12 @@
           "toStation": "Kanamachi",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Keisei-Takasago",
+          "lineId": "Hokuso",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "金町线",
@@ -41378,6 +41556,36 @@
           "lineId": "KeiseiMatsudo",
           "toStation": "Shin-Kamagaya",
           "type": "out",
+          "note": ""
+        },
+        {
+          "station": "Keisei-Takasago",
+          "lineId": "Hokuso",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Higashi-Matsudo",
+          "lineId": "Hokuso",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Shin-Kamagaya",
+          "lineId": "Hokuso",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Chiba-Newtown-Chuo",
+          "lineId": "Hokuso",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Inba-Nihon-Idai",
+          "lineId": "Hokuso",
+          "type": "in",
           "note": ""
         }
       ],
@@ -55922,6 +56130,12 @@
           "toStation": "Tsudanuma",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Shin-Kamagaya",
+          "lineId": "Hokuso",
+          "type": "in",
+          "note": ""
         }
       ],
       "sourceQuality": "topology_verified_times_approximate",
@@ -56780,6 +56994,282 @@
       "operatingPrefectures": [
         "Chiba"
       ]
+    },
+    "Hokuso": {
+      "name": "Hokuso",
+      "nameJa": "北総線",
+      "nameZh": "北总线",
+      "nameEn": "Hokuso Line",
+      "nameKo": "호쿠소선",
+      "code": "HS",
+      "color": "#777777",
+      "operator": "Hokuso",
+      "region": "Kanto Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": null,
+      "branchOf": null,
+      "stations": [
+        "Keisei-Takasago",
+        "HS-Shin-Shibamata",
+        "HS-Yagiri",
+        "HS-Kita-Kokubun",
+        "HS-Akiyama",
+        "Higashi-Matsudo",
+        "HS-Matsuhidai",
+        "HS-Omachi",
+        "Shin-Kamagaya",
+        "HS-Nishi-Shiroi",
+        "HS-Shiroi",
+        "HS-Komuro",
+        "Chiba-Newtown-Chuo",
+        "Inzai-Makinohara",
+        "Inba-Nihon-Idai"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Keisei-Takasago",
+          "lineId": "Keisei",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Keisei-Takasago",
+          "lineId": "KeiseiKanamachi",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Keisei-Takasago",
+          "lineId": "NaritaSkyAccess",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Higashi-Matsudo",
+          "lineId": "Musashino",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Higashi-Matsudo",
+          "lineId": "NaritaSkyAccess",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Shin-Kamagaya",
+          "lineId": "NaritaSkyAccess",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Shin-Kamagaya",
+          "lineId": "Noda",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Shin-Kamagaya",
+          "lineId": "KeiseiMatsudo",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Chiba-Newtown-Chuo",
+          "lineId": "NaritaSkyAccess",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Inba-Nihon-Idai",
+          "lineId": "NaritaSkyAccess",
+          "type": "in",
+          "note": ""
+        }
+      ],
+      "presentation": {
+        "code": "HS",
+        "nameJa": "北総線",
+        "nameZh": "北总线",
+        "nameEn": "Hokuso Line",
+        "nameKo": "호쿠소선",
+        "color": "#777777",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "Hokuso"
+        ],
+        "operatorGroup": "HOKUSO"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "sourceQuality": "official_station_order_mlit2024_coords",
+      "operatingPrefectures": [
+        "Tokyo",
+        "Chiba"
+      ],
+      "sharedInfrastructureScope": {
+        "lineId": "NaritaSkyAccess",
+        "from": "Keisei-Takasago",
+        "to": "Inba-Nihon-Idai",
+        "runtimeAuthorized": false
+      }
+    },
+    "Izukyu": {
+      "name": "Izukyu",
+      "nameJa": "伊豆急行線",
+      "nameZh": "伊豆急行线",
+      "nameEn": "Izu Kyuko Line",
+      "nameKo": "이즈 급행선",
+      "code": "IZ",
+      "color": "#777777",
+      "operator": "Izukyu",
+      "region": "Chubu Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": null,
+      "branchOf": null,
+      "stations": [
+        "Ito",
+        "IZ-Minami-Ito",
+        "IZ-Kawana",
+        "IZ-Futo",
+        "IZ-Jogasaki-Kaigan",
+        "Izukogen",
+        "IZ-Izu-Okawa",
+        "IZ-Izu-Hokkawa",
+        "IZ-Izu-Atagawa",
+        "IZ-Katase-Shirata",
+        "IZ-Izu-Inatori",
+        "IZ-Imaihama-Kaigan",
+        "IZ-Kawazu",
+        "IZ-Inazusa",
+        "IZ-Rendaiji",
+        "IzukyuShimoda"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Ito",
+          "lineId": "Ito",
+          "type": "in",
+          "note": ""
+        }
+      ],
+      "presentation": {
+        "code": "IZ",
+        "nameJa": "伊豆急行線",
+        "nameZh": "伊豆急行线",
+        "nameEn": "Izu Kyuko Line",
+        "nameKo": "이즈 급행선",
+        "color": "#777777",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "Izukyu"
+        ],
+        "operatorGroup": "IZUKYU"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "sourceQuality": "official_station_order_mlit2024_coords",
+      "operatingPrefectures": [
+        "Shizuoka"
+      ],
+      "physicalServiceBoundary": {
+        "lineId": "Ito",
+        "handoverStation": "Ito",
+        "runtimeAuthorized": false
+      }
+    },
+    "Aterazawa": {
+      "name": "Aterazawa",
+      "nameJa": "左沢線",
+      "nameZh": "左泽线",
+      "nameEn": "Aterazawa Line",
+      "nameKo": "아테라자와선",
+      "code": null,
+      "color": "#777777",
+      "operator": "JR-East",
+      "region": "Tohoku Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": null,
+      "branchOf": null,
+      "stations": [
+        "Kita-Yamagata",
+        "Higashi-Kanai",
+        "Uzen-Yamabe",
+        "Uzen-Kanazawa",
+        "Uzen-Nagasaki",
+        "Minami-Sagae",
+        "Sagae",
+        "Nishi-Sagae",
+        "Uzen-Takamatsu",
+        "Shibahashi",
+        "Aterazawa"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Kita-Yamagata",
+          "lineId": "Senzan",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Kita-Yamagata",
+          "lineId": "Yamagata",
+          "type": "in",
+          "note": ""
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "左沢線",
+        "nameZh": "左泽线",
+        "nameEn": "Aterazawa Line",
+        "nameKo": "아테라자와선",
+        "color": "#777777",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "Aterazawa"
+        ],
+        "operatorGroup": "JR_EAST"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "sourceQuality": "official_station_order_mlit2024_coords",
+      "operatingPrefectures": [
+        "Yamagata"
+      ],
+      "serviceStationSequence": [
+        "Yamagata",
+        "Kita-Yamagata",
+        "Higashi-Kanai",
+        "Uzen-Yamabe",
+        "Uzen-Kanazawa",
+        "Uzen-Nagasaki",
+        "Minami-Sagae",
+        "Sagae",
+        "Nishi-Sagae",
+        "Uzen-Takamatsu",
+        "Shibahashi",
+        "Aterazawa"
+      ],
+      "serviceBoundaries": [],
+      "physicalServiceBoundary": {
+        "lineId": "Yamagata",
+        "handoverStation": "Kita-Yamagata",
+        "sharedServiceSegment": [
+          "Yamagata",
+          "Kita-Yamagata"
+        ],
+        "runtimeAuthorized": false
+      }
     }
   },
   "name_map": {
@@ -60576,7 +61066,44 @@
     "女子大（山万）": "YAM-Joshidai",
     "中学校": "YAM-Chugakko",
     "中学校（山万）": "YAM-Chugakko",
-    "井野（山万）": "YAM-Ino"
+    "井野（山万）": "YAM-Ino",
+    "京成高砂": "Keisei-Takasago",
+    "新柴又": "HS-Shin-Shibamata",
+    "矢切": "HS-Yagiri",
+    "北国分": "HS-Kita-Kokubun",
+    "秋山": "HS-Akiyama",
+    "松飛台": "HS-Matsuhidai",
+    "西白井": "HS-Nishi-Shiroi",
+    "白井": "HS-Shiroi",
+    "小室": "HS-Komuro",
+    "千葉ニュータウン中央": "Chiba-Newtown-Chuo",
+    "印西牧の原": "Inzai-Makinohara",
+    "印旛日本医大": "Inba-Nihon-Idai",
+    "南伊東": "IZ-Minami-Ito",
+    "川奈": "IZ-Kawana",
+    "富戸": "IZ-Futo",
+    "城ヶ崎海岸": "IZ-Jogasaki-Kaigan",
+    "伊豆高原": "Izukogen",
+    "伊豆大川": "IZ-Izu-Okawa",
+    "伊豆北川": "IZ-Izu-Hokkawa",
+    "伊豆熱川": "IZ-Izu-Atagawa",
+    "片瀬白田": "IZ-Katase-Shirata",
+    "伊豆稲取": "IZ-Izu-Inatori",
+    "今井浜海岸": "IZ-Imaihama-Kaigan",
+    "河津": "IZ-Kawazu",
+    "稲梓": "IZ-Inazusa",
+    "蓮台寺": "IZ-Rendaiji",
+    "伊豆急下田": "IzukyuShimoda",
+    "北山形": "Kita-Yamagata",
+    "東金井": "Higashi-Kanai",
+    "羽前山辺": "Uzen-Yamabe",
+    "羽前金沢": "Uzen-Kanazawa",
+    "羽前長崎": "Uzen-Nagasaki",
+    "南寒河江": "Minami-Sagae",
+    "西寒河江": "Nishi-Sagae",
+    "羽前高松": "Uzen-Takamatsu",
+    "柴橋": "Shibahashi",
+    "左沢": "Aterazawa"
   },
   "stationLines": {
     "Omiya": [
@@ -61267,7 +61794,8 @@
     ],
     "Higashi-Matsudo": [
       "Musashino",
-      "NaritaSkyAccess"
+      "NaritaSkyAccess",
+      "Hokuso"
     ],
     "Ichikawa-Ono": [
       "Musashino"
@@ -62584,7 +63112,8 @@
     "Keisei-Takasago": [
       "Keisei",
       "KeiseiKanamachi",
-      "NaritaSkyAccess"
+      "NaritaSkyAccess",
+      "Hokuso"
     ],
     "Keisei-Koiwa": [
       "Keisei"
@@ -62811,7 +63340,8 @@
     "Shin-Kamagaya": [
       "NaritaSkyAccess",
       "Noda",
-      "KeiseiMatsudo"
+      "KeiseiMatsudo",
+      "Hokuso"
     ],
     "Kamagaya": [
       "Noda"
@@ -64192,7 +64722,8 @@
       "Ito"
     ],
     "Ito": [
-      "Ito"
+      "Ito",
+      "Izukyu"
     ],
     "Takasaki-Tonyamachi": [
       "Joetsu",
@@ -65368,7 +65899,8 @@
     ],
     "Kita-Yamagata": [
       "Senzan",
-      "Yamagata"
+      "Yamagata",
+      "Aterazawa"
     ],
     "Uzen-Chitose": [
       "Senzan",
@@ -67608,10 +68140,12 @@
       "KeiseiChihara"
     ],
     "Chiba-Newtown-Chuo": [
-      "NaritaSkyAccess"
+      "NaritaSkyAccess",
+      "Hokuso"
     ],
     "Inba-Nihon-Idai": [
-      "NaritaSkyAccess"
+      "NaritaSkyAccess",
+      "Hokuso"
     ],
     "Narita-Yukawa": [
       "NaritaSkyAccess"
@@ -75547,6 +76081,111 @@
     ],
     "YAM-Ino": [
       "YamamanYukarigaoka"
+    ],
+    "HS-Shin-Shibamata": [
+      "Hokuso"
+    ],
+    "HS-Yagiri": [
+      "Hokuso"
+    ],
+    "HS-Kita-Kokubun": [
+      "Hokuso"
+    ],
+    "HS-Akiyama": [
+      "Hokuso"
+    ],
+    "HS-Matsuhidai": [
+      "Hokuso"
+    ],
+    "HS-Omachi": [
+      "Hokuso"
+    ],
+    "HS-Nishi-Shiroi": [
+      "Hokuso"
+    ],
+    "HS-Shiroi": [
+      "Hokuso"
+    ],
+    "HS-Komuro": [
+      "Hokuso"
+    ],
+    "Inzai-Makinohara": [
+      "Hokuso"
+    ],
+    "IZ-Minami-Ito": [
+      "Izukyu"
+    ],
+    "IZ-Kawana": [
+      "Izukyu"
+    ],
+    "IZ-Futo": [
+      "Izukyu"
+    ],
+    "IZ-Jogasaki-Kaigan": [
+      "Izukyu"
+    ],
+    "Izukogen": [
+      "Izukyu"
+    ],
+    "IZ-Izu-Okawa": [
+      "Izukyu"
+    ],
+    "IZ-Izu-Hokkawa": [
+      "Izukyu"
+    ],
+    "IZ-Izu-Atagawa": [
+      "Izukyu"
+    ],
+    "IZ-Katase-Shirata": [
+      "Izukyu"
+    ],
+    "IZ-Izu-Inatori": [
+      "Izukyu"
+    ],
+    "IZ-Imaihama-Kaigan": [
+      "Izukyu"
+    ],
+    "IZ-Kawazu": [
+      "Izukyu"
+    ],
+    "IZ-Inazusa": [
+      "Izukyu"
+    ],
+    "IZ-Rendaiji": [
+      "Izukyu"
+    ],
+    "IzukyuShimoda": [
+      "Izukyu"
+    ],
+    "Higashi-Kanai": [
+      "Aterazawa"
+    ],
+    "Uzen-Yamabe": [
+      "Aterazawa"
+    ],
+    "Uzen-Kanazawa": [
+      "Aterazawa"
+    ],
+    "Uzen-Nagasaki": [
+      "Aterazawa"
+    ],
+    "Minami-Sagae": [
+      "Aterazawa"
+    ],
+    "Sagae": [
+      "Aterazawa"
+    ],
+    "Nishi-Sagae": [
+      "Aterazawa"
+    ],
+    "Uzen-Takamatsu": [
+      "Aterazawa"
+    ],
+    "Shibahashi": [
+      "Aterazawa"
+    ],
+    "Aterazawa": [
+      "Aterazawa"
     ]
   },
   "lineStationOrder": {
@@ -81713,6 +82352,54 @@
       "YAM-Joshidai": 3,
       "YAM-Chugakko": 4,
       "YAM-Ino": 5
+    },
+    "Hokuso": {
+      "Keisei-Takasago": 0,
+      "HS-Shin-Shibamata": 1,
+      "HS-Yagiri": 2,
+      "HS-Kita-Kokubun": 3,
+      "HS-Akiyama": 4,
+      "Higashi-Matsudo": 5,
+      "HS-Matsuhidai": 6,
+      "HS-Omachi": 7,
+      "Shin-Kamagaya": 8,
+      "HS-Nishi-Shiroi": 9,
+      "HS-Shiroi": 10,
+      "HS-Komuro": 11,
+      "Chiba-Newtown-Chuo": 12,
+      "Inzai-Makinohara": 13,
+      "Inba-Nihon-Idai": 14
+    },
+    "Izukyu": {
+      "Ito": 0,
+      "IZ-Minami-Ito": 1,
+      "IZ-Kawana": 2,
+      "IZ-Futo": 3,
+      "IZ-Jogasaki-Kaigan": 4,
+      "Izukogen": 5,
+      "IZ-Izu-Okawa": 6,
+      "IZ-Izu-Hokkawa": 7,
+      "IZ-Izu-Atagawa": 8,
+      "IZ-Katase-Shirata": 9,
+      "IZ-Izu-Inatori": 10,
+      "IZ-Imaihama-Kaigan": 11,
+      "IZ-Kawazu": 12,
+      "IZ-Inazusa": 13,
+      "IZ-Rendaiji": 14,
+      "IzukyuShimoda": 15
+    },
+    "Aterazawa": {
+      "Kita-Yamagata": 0,
+      "Higashi-Kanai": 1,
+      "Uzen-Yamabe": 2,
+      "Uzen-Kanazawa": 3,
+      "Uzen-Nagasaki": 4,
+      "Minami-Sagae": 5,
+      "Sagae": 6,
+      "Nishi-Sagae": 7,
+      "Uzen-Takamatsu": 8,
+      "Shibahashi": 9,
+      "Aterazawa": 10
     }
   },
   "line_types": {

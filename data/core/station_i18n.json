@@ -20089,7 +20089,7 @@
   "Inzai-Makinohara": {
     "ja": "印西牧の原",
     "zh": "印西牧之原",
-    "ko": "인자imakino-hara",
+    "ko": "인자이마키노하라",
     "en": "Inzai-Makinohara"
   },
   "NaritaAirportTerminal2": {
@@ -20323,14 +20323,14 @@
   "IzukyuShimoda": {
     "ja": "伊豆急下田",
     "zh": "伊豆急下田",
-    "ko": "이주큐시모다",
-    "en": "Izukyu-shimoda"
+    "ko": "이즈큐시모다",
+    "en": "Izukyu-Shimoda"
   },
   "Izukogen": {
     "ja": "伊豆高原",
     "zh": "伊豆高原",
-    "ko": "이도코텐",
-    "en": "Izukogen"
+    "ko": "이즈코겐",
+    "en": "Izu-Kogen"
   },
   "FuchukeibaSeimommae": {
     "ja": "府中競馬正門前",
@@ -33969,5 +33969,191 @@
     "zh": "井野",
     "ko": "이노",
     "en": "Ino"
+  },
+  "HS-Shin-Shibamata": {
+    "ja": "新柴又",
+    "zh": "新柴又",
+    "ko": "신시바마타",
+    "en": "Shin-Shibamata"
+  },
+  "HS-Yagiri": {
+    "ja": "矢切",
+    "zh": "矢切",
+    "ko": "야기리",
+    "en": "Yagiri"
+  },
+  "HS-Kita-Kokubun": {
+    "ja": "北国分",
+    "zh": "北国分",
+    "ko": "기타코쿠분",
+    "en": "Kita-Kokubun"
+  },
+  "HS-Akiyama": {
+    "ja": "秋山",
+    "zh": "秋山",
+    "ko": "아키야마",
+    "en": "Akiyama"
+  },
+  "HS-Matsuhidai": {
+    "ja": "松飛台",
+    "zh": "松飞台",
+    "ko": "마쓰히다이",
+    "en": "Matsuhidai"
+  },
+  "HS-Omachi": {
+    "ja": "大町",
+    "zh": "大町",
+    "ko": "오마치",
+    "en": "Omachi"
+  },
+  "HS-Nishi-Shiroi": {
+    "ja": "西白井",
+    "zh": "西白井",
+    "ko": "니시시로이",
+    "en": "Nishi-Shiroi"
+  },
+  "HS-Shiroi": {
+    "ja": "白井",
+    "zh": "白井",
+    "ko": "시로이",
+    "en": "Shiroi"
+  },
+  "HS-Komuro": {
+    "ja": "小室",
+    "zh": "小室",
+    "ko": "고무로",
+    "en": "Komuro"
+  },
+  "IZ-Minami-Ito": {
+    "ja": "南伊東",
+    "zh": "南伊东",
+    "ko": "미나미이토",
+    "en": "Minami-Ito"
+  },
+  "IZ-Kawana": {
+    "ja": "川奈",
+    "zh": "川奈",
+    "ko": "가와나",
+    "en": "Kawana"
+  },
+  "IZ-Futo": {
+    "ja": "富戸",
+    "zh": "富户",
+    "ko": "후토",
+    "en": "Futo"
+  },
+  "IZ-Jogasaki-Kaigan": {
+    "ja": "城ヶ崎海岸",
+    "zh": "城崎海岸",
+    "ko": "조가사키카이간",
+    "en": "Jogasaki-Kaigan"
+  },
+  "IZ-Izu-Okawa": {
+    "ja": "伊豆大川",
+    "zh": "伊豆大川",
+    "ko": "이즈오카와",
+    "en": "Izu-Okawa"
+  },
+  "IZ-Izu-Hokkawa": {
+    "ja": "伊豆北川",
+    "zh": "伊豆北川",
+    "ko": "이즈홋카와",
+    "en": "Izu-Hokkawa"
+  },
+  "IZ-Izu-Atagawa": {
+    "ja": "伊豆熱川",
+    "zh": "伊豆热川",
+    "ko": "이즈아타가와",
+    "en": "Izu-Atagawa"
+  },
+  "IZ-Katase-Shirata": {
+    "ja": "片瀬白田",
+    "zh": "片濑白田",
+    "ko": "가타세시라타",
+    "en": "Katase-Shirata"
+  },
+  "IZ-Izu-Inatori": {
+    "ja": "伊豆稲取",
+    "zh": "伊豆稻取",
+    "ko": "이즈이나토리",
+    "en": "Izu-Inatori"
+  },
+  "IZ-Imaihama-Kaigan": {
+    "ja": "今井浜海岸",
+    "zh": "今井滨海岸",
+    "ko": "이마이하마카이간",
+    "en": "Imaihama-Kaigan"
+  },
+  "IZ-Kawazu": {
+    "ja": "河津",
+    "zh": "河津",
+    "ko": "가와즈",
+    "en": "Kawazu"
+  },
+  "IZ-Inazusa": {
+    "ja": "稲梓",
+    "zh": "稻梓",
+    "ko": "이나즈사",
+    "en": "Inazusa"
+  },
+  "IZ-Rendaiji": {
+    "ja": "蓮台寺",
+    "zh": "莲台寺",
+    "ko": "렌다이지",
+    "en": "Rendaiji"
+  },
+  "Higashi-Kanai": {
+    "ja": "東金井",
+    "zh": "东金井",
+    "ko": "히가시카나이",
+    "en": "Higashi-Kanai"
+  },
+  "Uzen-Yamabe": {
+    "ja": "羽前山辺",
+    "zh": "羽前山边",
+    "ko": "우젠야마베",
+    "en": "Uzen-Yamabe"
+  },
+  "Uzen-Kanazawa": {
+    "ja": "羽前金沢",
+    "zh": "羽前金泽",
+    "ko": "우젠카나자와",
+    "en": "Uzen-Kanazawa"
+  },
+  "Uzen-Nagasaki": {
+    "ja": "羽前長崎",
+    "zh": "羽前长崎",
+    "ko": "우젠나가사키",
+    "en": "Uzen-Nagasaki"
+  },
+  "Minami-Sagae": {
+    "ja": "南寒河江",
+    "zh": "南寒河江",
+    "ko": "미나미사가에",
+    "en": "Minami-Sagae"
+  },
+  "Nishi-Sagae": {
+    "ja": "西寒河江",
+    "zh": "西寒河江",
+    "ko": "니시사가에",
+    "en": "Nishi-Sagae"
+  },
+  "Uzen-Takamatsu": {
+    "ja": "羽前高松",
+    "zh": "羽前高松",
+    "ko": "우젠타카마쓰",
+    "en": "Uzen-Takamatsu"
+  },
+  "Shibahashi": {
+    "ja": "柴橋",
+    "zh": "柴桥",
+    "ko": "시바하시",
+    "en": "Shibahashi"
+  },
+  "Aterazawa": {
+    "ja": "左沢",
+    "zh": "左泽",
+    "ko": "아테라자와",
+    "en": "Aterazawa"
   }
 }
