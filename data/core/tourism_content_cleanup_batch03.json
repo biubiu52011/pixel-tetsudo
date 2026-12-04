@@ -1,0 +1,2419 @@
+{
+  "base": "af329b0e7549a222855142427c82b85f628a7a06",
+  "records": 73,
+  "changes": [
+    {
+      "name": "アニメイト 池袋本店",
+      "field": "menu",
+      "index": 3,
+      "previous": {
+        "item": "世界最大級のアニメストア",
+        "kind": "note",
+        "cover": "../images/観光地/アニメイト 池袋本店.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "世界最大級のアニメストア",
+        "zh": "世界最大级的动漫商店",
+        "en": "One of the worlds largest anime stores",
+        "ko": "세계 최대 규모의 애니메이션 스토어"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "アニメイト 池袋本店",
+      "field": "menu",
+      "index": 4,
+      "previous": {
+        "item": "全9階建て",
+        "kind": "note",
+        "cover": "../images/観光地/アニメイト 池袋本店.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "全9階建て",
+        "zh": "全9层楼",
+        "en": "9 floors total",
+        "ko": "총 9층 건물"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "乙女ロード (Otome Road)",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "サンシャインシティ脇",
+        "kind": "note",
+        "cover": "../images/観光地/乙女ロード (Otome Road).jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "サンシャインシティ脇",
+        "zh": "阳光城旁边",
+        "en": "Next to Sunshine City",
+        "ko": "선샤인 시티 옆"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "乙女ロード (Otome Road)",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "女性向けアニメショップが集結",
+        "kind": "note",
+        "cover": "../images/観光地/乙女ロード (Otome Road).jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "女性向けアニメショップが集結",
+        "zh": "聚集面向女性的动漫商店",
+        "en": "Female-oriented anime shops gathered",
+        "ko": "여성 대상 애니메이션 숍 집결"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "乙女ロード (Otome Road)",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "執事喫茶もあり",
+        "kind": "note",
+        "cover": "../images/観光地/乙女ロード (Otome Road).jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "執事喫茶もあり",
+        "zh": "也有执事咖啡厅",
+        "en": "Butler cafes also available",
+        "ko": "집사 카페도 있음"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "乙女ロード (Otome Road)",
+      "field": "tips",
+      "index": 0,
+      "previous": "サンシャインシティ脇",
+      "previous_i18n": {
+        "ja": "サンシャインシティ脇",
+        "zh": "阳光城旁边",
+        "en": "Next to Sunshine City",
+        "ko": "선샤인 시티 옆"
+      },
+      "reason": "duplicates description or dynamic access, or purely promotional copy"
+    },
+    {
+      "name": "乙女ロード (Otome Road)",
+      "field": "tips",
+      "index": 1,
+      "previous": "女性向けアニメショップが集結",
+      "previous_i18n": {
+        "ja": "女性向けアニメショップが集結",
+        "zh": "聚集面向女性的动漫商店",
+        "en": "Female-oriented anime shops gathered",
+        "ko": "여성 대상 애니메이션 숍 집결"
+      },
+      "reason": "duplicates description or dynamic access, or purely promotional copy"
+    },
+    {
+      "name": "乙女ロード (Otome Road)",
+      "field": "tips",
+      "index": 2,
+      "previous": "執事喫茶もあり",
+      "previous_i18n": {
+        "ja": "執事喫茶もあり",
+        "zh": "也有执事咖啡厅",
+        "en": "Butler cafes also available",
+        "ko": "집사 카페도 있음"
+      },
+      "reason": "duplicates description or dynamic access, or purely promotional copy"
+    },
+    {
+      "name": "Bivi 南千住",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "駅直結",
+        "kind": "note",
+        "cover": "../images/観光地/Bivi 南千住.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "駅直結",
+        "zh": "车站直结",
+        "en": "Direct station access",
+        "ko": "역 직결"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "Bivi 南千住",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "飲食店が充実",
+        "kind": "note",
+        "cover": "../images/観光地/Bivi 南千住.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "飲食店が充実",
+        "zh": "餐饮店丰富",
+        "en": "Well-stocked with eateries",
+        "ko": "음식점 풍부"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "Bivi 南千住",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "生活雑貨も買える",
+        "kind": "note",
+        "cover": "../images/観光地/Bivi 南千住.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "生活雑貨も買える",
+        "zh": "也能买生活杂货",
+        "en": "Lifestyle goods also available",
+        "ko": "생활 잡화도 구매 가능"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "Bivi 南千住",
+      "field": "tips",
+      "index": 0,
+      "previous": "駅直結",
+      "previous_i18n": {
+        "ja": "駅直結",
+        "zh": "车站直结",
+        "en": "Direct station access",
+        "ko": "역 직결"
+      },
+      "reason": "duplicates description or dynamic access, or purely promotional copy"
+    },
+    {
+      "name": "Bivi 南千住",
+      "field": "tips",
+      "index": 1,
+      "previous": "飲食店が充実",
+      "previous_i18n": {
+        "ja": "飲食店が充実",
+        "zh": "餐饮店丰富",
+        "en": "Well-stocked with eateries",
+        "ko": "음식점 풍부"
+      },
+      "reason": "duplicates description or dynamic access, or purely promotional copy"
+    },
+    {
+      "name": "Bivi 南千住",
+      "field": "tips",
+      "index": 2,
+      "previous": "生活雑貨も買える",
+      "previous_i18n": {
+        "ja": "生活雑貨も買える",
+        "zh": "也能买生活杂货",
+        "en": "Lifestyle goods also available",
+        "ko": "생활 잡화도 구매 가능"
+      },
+      "reason": "duplicates description or dynamic access, or purely promotional copy"
+    },
+    {
+      "name": "尾花（Obana）うなぎ料理",
+      "field": "menu",
+      "index": 5,
+      "previous": {
+        "item": "百年老舗のうなぎ",
+        "kind": "note",
+        "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "百年老舗のうなぎ",
+        "zh": "百年老店的鳗鱼",
+        "en": "Century-old eel restaurant",
+        "ko": "백년 노포의 장어"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "尾花（Obana）うなぎ料理",
+      "field": "menu",
+      "index": 6,
+      "previous": {
+        "item": "日本庭園が美しい",
+        "kind": "note",
+        "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "日本庭園が美しい",
+        "zh": "日本庭园很美",
+        "en": "Beautiful Japanese garden",
+        "ko": "일본 정원이 아름다움"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "ドン・キホーテ 池袋東口駅前店",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "24時間営業",
+        "kind": "note",
+        "cover": "../images/観光地/ドン・キホーテ 池袋東口駅前店.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "24時間営業",
+        "zh": "24小时营业",
+        "en": "Open 24 hours",
+        "ko": "24시간 영업"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "ドン・キホーテ 池袋東口駅前店",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "お土産調達に便利",
+        "kind": "note",
+        "cover": "../images/観光地/ドン・キホーテ 池袋東口駅前店.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "お土産調達に便利",
+        "zh": "方便采购伴手礼",
+        "en": "Great for souvenir shopping",
+        "ko": "기념품 구입에 편리"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "ギャラクシティ",
+      "field": "menu",
+      "index": 3,
+      "previous": {
+        "item": "東武伊勢崎線「西新井駅」から 徒歩3分",
+        "kind": "note",
+        "cover": "../images/観光地/ギャラクシティ.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "東武伊勢崎線「西新井駅」から 徒歩3分",
+        "zh": "西新井站步行3分钟",
+        "en": "3 min walk from 西新井 Station",
+        "ko": "西新井역에서 도보 3분"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "ギャラクシティ",
+      "field": "tips",
+      "index": 0,
+      "previous": "東武伊勢崎線「西新井駅」から 徒歩3分",
+      "previous_i18n": {
+        "ja": "東武伊勢崎線「西新井駅」から 徒歩3分",
+        "zh": "西新井站步行3分钟",
+        "en": "3 min walk from 西新井 Station",
+        "ko": "西新井역에서 도보 3분"
+      },
+      "reason": "duplicates description or dynamic access, or purely promotional copy"
+    },
+    {
+      "name": "大谷田温泉明神の湯",
+      "field": "menu",
+      "index": 3,
+      "previous": {
+        "item": "東武伊勢崎線「五反野駅」から",
+        "kind": "note",
+        "cover": "../images/観光地/大谷田温泉明神の湯.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "東武伊勢崎線「五反野駅」から",
+        "zh": "从站出发",
+        "en": "From  Station",
+        "ko": "역에서 출발"
+      },
+      "reason": "incomplete historical station access fragment; use dynamic access"
+    },
+    {
+      "name": "豊洲市場",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "マグロ競り見学は要予約",
+        "kind": "note",
+        "cover": "../images/観光地/豊洲市場.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "マグロ競り見学は要予約",
+        "zh": "金枪鱼拍卖需预约",
+        "en": "Reserve for the tuna auction",
+        "ko": "참치 경매는 예약 필수"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "豊洲市場",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "海鮮丼が絶品",
+        "kind": "note",
+        "cover": "../images/観光地/豊洲市場.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "海鮮丼が絶品",
+        "zh": "海鲜盖饭绝品",
+        "en": "Excellent seafood bowls",
+        "ko": "해산물 덮밥이 일품"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "豊洲市場",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "場内の清掃が行き届く",
+        "kind": "note",
+        "cover": "../images/観光地/豊洲市場.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "場内の清掃が行き届く",
+        "zh": "场内非常整洁",
+        "en": "Spotless facilities",
+        "ko": "시설이 매우 깨끗해요"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "豊洲市場",
+      "field": "tips",
+      "index": 1,
+      "previous": "海鮮丼が絶品",
+      "previous_i18n": {
+        "ja": "海鮮丼が絶品",
+        "zh": "海鲜盖饭绝品",
+        "en": "Excellent seafood bowls",
+        "ko": "해산물 덮밥이 일품"
+      },
+      "reason": "duplicates description or dynamic access, or purely promotional copy"
+    },
+    {
+      "name": "豊洲市場",
+      "field": "tips",
+      "index": 2,
+      "previous": "場内の清掃が行き届く",
+      "previous_i18n": {
+        "ja": "場内の清掃が行き届く",
+        "zh": "场内非常整洁",
+        "en": "Spotless facilities",
+        "ko": "시설이 매우 깨끗해요"
+      },
+      "reason": "duplicates description or dynamic access, or purely promotional copy"
+    },
+    {
+      "name": "築地場外市場",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "朝早い時間帯が新鮮な食材でおすすめ",
+        "kind": "note",
+        "cover": "../images/観光地/築地場外市場.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "朝早い時間帯が新鮮な食材でおすすめ",
+        "zh": "清晨时段食材最新鲜",
+        "en": "Early morning offers the freshest food",
+        "ko": "이른 아침 시간대가 신선한 식재료로 추천"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "築地場外市場",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "玉子焼きの食べ歩きが定番",
+        "kind": "note",
+        "cover": "../images/観光地/築地場外市場.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "玉子焼きの食べ歩きが定番",
+        "zh": "边走边吃玉子烧是经典",
+        "en": "Eating tamagoyaki while walking is a classic",
+        "ko": "계란말이 먹으면서 걷는 것이 정석"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "築地場外市場",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "日曜・祝日は休みの店が多い",
+        "kind": "note",
+        "cover": "../images/観光地/築地場外市場.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "日曜・祝日は休みの店が多い",
+        "zh": "周日节假日许多店休业",
+        "en": "Many shops close on Sundays and holidays",
+        "ko": "일요일·공휴일은 쉬는 점포가 많음"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "築地場外市場",
+      "field": "tips",
+      "index": 1,
+      "previous": "玉子焼きの食べ歩きが定番",
+      "previous_i18n": {
+        "ja": "玉子焼きの食べ歩きが定番",
+        "zh": "边走边吃玉子烧是经典",
+        "en": "Eating tamagoyaki while walking is a classic",
+        "ko": "계란말이 먹으면서 걷는 것이 정석"
+      },
+      "reason": "duplicates description or dynamic access, or purely promotional copy"
+    },
+    {
+      "name": "かっぱ橋道具街",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "食品サンプルを買える専門店あり",
+        "kind": "note",
+        "cover": "../images/観光地/かっぱ橋道具街.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "食品サンプルを買える専門店あり",
+        "zh": "有可购买食品样品的专门店",
+        "en": "Specialty shops sell food samples",
+        "ko": "식품 샘플을 살 수 있는 전문점 있음"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "かっぱ橋道具街",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "合羽橋本通りは日曜日が歩行者天国",
+        "kind": "note",
+        "cover": "../images/観光地/かっぱ橋道具街.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "合羽橋本通りは日曜日が歩行者天国",
+        "zh": "合羽桥本通周日为步行者天堂",
+        "en": "Kappabashi-dori is pedestrian-only on Sundays",
+        "ko": "갓파바시 본도리는 일요일 보행자 천국"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "かっぱ橋道具街",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "浅草寺から徒歩10分",
+        "kind": "note",
+        "cover": "../images/観光地/かっぱ橋道具街.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "浅草寺から徒歩10分",
+        "zh": "距浅草寺步行10分钟",
+        "en": "10 min walk from Senso-ji",
+        "ko": "센소지에서 도보 10분"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "かっぱ橋道具街",
+      "field": "tips",
+      "index": 0,
+      "previous": "食品サンプルを買える専門店あり",
+      "previous_i18n": {
+        "ja": "食品サンプルを買える専門店あり",
+        "zh": "有可购买食品样品的专门店",
+        "en": "Specialty shops sell food samples",
+        "ko": "식품 샘플을 살 수 있는 전문점 있음"
+      },
+      "reason": "duplicates description or dynamic access, or purely promotional copy"
+    },
+    {
+      "name": "かっぱ橋道具街",
+      "field": "tips",
+      "index": 2,
+      "previous": "浅草寺から徒歩10分",
+      "previous_i18n": {
+        "ja": "浅草寺から徒歩10分",
+        "zh": "距浅草寺步行10分钟",
+        "en": "10 min walk from Senso-ji",
+        "ko": "센소지에서 도보 10분"
+      },
+      "reason": "duplicates description or dynamic access, or purely promotional copy"
+    },
+    {
+      "name": "神保町古書店街",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "夏の神田古本まつりが有名",
+        "kind": "note",
+        "cover": "../images/観光地/神保町古書店街.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "夏の神田古本まつりが有名",
+        "zh": "夏季神田旧书节很有名",
+        "en": "Famous Kanda used-book fair in summer",
+        "ko": "여름 간다 헌책 축제가 유명"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "神保町古書店街",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "名物カレー店（ボンディ・キッチン南海など）",
+        "kind": "note",
+        "cover": "../images/観光地/神保町古書店街.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "名物カレー店（ボンディ・キッチン南海など）",
+        "zh": "名物咖喱店（Bondy、Kitchen Nankai等）",
+        "en": "Famous curry shops (Bondy, Kitchen Nankai...)",
+        "ko": "명물 카레집（본디·키친 난카이 등）"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "神保町古書店街",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "三省堂書店本店も見どころ",
+        "kind": "note",
+        "cover": "../images/観光地/神保町古書店街.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "三省堂書店本店も見どころ",
+        "zh": "三省堂书店总店也是看点",
+        "en": "Sanseido Bookstore main store is a must-see",
+        "ko": "산세이도 서점 본점도 볼거리"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "アメヤ横丁",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "大晦日の買い出し風景が有名",
+        "kind": "note",
+        "cover": "../images/観光地/アメヤ横丁.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "大晦日の買い出し風景が有名",
+        "zh": "大晦日采购场景很有名",
+        "en": "Famous New Year Eve shopping crowds",
+        "ko": "섣달그믐 장보기 풍경이 유명"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "アメヤ横丁",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "ドライフルーツとナッツの量り売り",
+        "kind": "note",
+        "cover": "../images/観光地/アメヤ横丁.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "ドライフルーツとナッツの量り売り",
+        "zh": "干果与坚果按量称重售卖",
+        "en": "Dried fruits and nuts sold by weight",
+        "ko": "건과일과 견과류 계량 판매"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "アメヤ横丁",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "上野駅・御徒町駅からすぐ",
+        "kind": "note",
+        "cover": "../images/観光地/アメヤ横丁.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "上野駅・御徒町駅からすぐ",
+        "zh": "距上野站・御徒町站很近",
+        "en": "Right next to Ueno and Okachimachi stations",
+        "ko": "우에노·오카치마치 역에서 가까움"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "アメヤ横丁",
+      "field": "tips",
+      "index": 2,
+      "previous": "上野駅・御徒町駅からすぐ",
+      "previous_i18n": {
+        "ja": "上野駅・御徒町駅からすぐ",
+        "zh": "距上野站・御徒町站很近",
+        "en": "Right next to Ueno and Okachimachi stations",
+        "ko": "우에노·오카치마치 역에서 가까움"
+      },
+      "reason": "duplicates description or dynamic access, or purely promotional copy"
+    },
+    {
+      "name": "自由が丘",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "スイーツフォレストで食べ歩き",
+        "kind": "note",
+        "cover": "../images/観光地/自由が丘.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "スイーツフォレストで食べ歩き",
+        "zh": "在甜点森林边走边吃",
+        "en": "Food crawl at Sweets Forest",
+        "ko": "스위츠 포레스트에서 먹거리 산책"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "自由が丘",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "路地裏に個性派ショップが点在",
+        "kind": "note",
+        "cover": "../images/観光地/自由が丘.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "路地裏に個性派ショップが点在",
+        "zh": "小巷中散布个性店铺",
+        "en": "Unique shops hidden in the backstreets",
+        "ko": "골목마다 개성파 숍이 산재"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "自由が丘",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "駅前の「熊野神社」も穴場",
+        "kind": "note",
+        "cover": "../images/観光地/自由が丘.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "駅前の「熊野神社」も穴場",
+        "zh": "站前的「熊野神社」也是小众景点",
+        "en": "Kumano Shrine by the station is a hidden gem",
+        "ko": "역 앞 구마노 신사도 숨은 명소"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "神楽坂",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "石畳の路地（兵庫横丁・かくれんぼ横丁）",
+        "kind": "note",
+        "cover": "../images/観光地/神楽坂.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "石畳の路地（兵庫横丁・かくれんぼ横丁）",
+        "zh": "石板小巷（兵库横丁、捉迷藏横丁）",
+        "en": "Stone-paved alleys (Hyogo Yokocho, Kakurenbo Yokocho)",
+        "ko": "돌길 골목（효고 요코초·카쿠렌보 요코초）"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "神楽坂",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "毘沙門天（善国寺）へ参拝",
+        "kind": "note",
+        "cover": "../images/観光地/神楽坂.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "毘沙門天（善国寺）へ参拝",
+        "zh": "参拜毗沙门天（善国寺）",
+        "en": "Visit Bishamonten (Zenkokuji)",
+        "ko": "비샤몬텐（젠코쿠지） 참배"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "神楽坂",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "夜の大人の散策がおすすめ",
+        "kind": "note",
+        "cover": "../images/観光地/神楽坂.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "夜の大人の散策がおすすめ",
+        "zh": "推荐夜晚的成熟漫步",
+        "en": "Evening strolls are recommended",
+        "ko": "밤의 어른 산책 추천"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "銀座木村家本店",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "あんぱん発祥の店（1869年創業）",
+        "kind": "note",
+        "cover": "../images/観光地/銀座木村家本店.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "あんぱん発祥の店（1869年創業）",
+        "zh": "红豆面包发源店（1869年创业）",
+        "en": "Birthplace of anpan (est. 1869)",
+        "ko": "앙팡 발상지（1869년 창업）"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "銀座木村家本店",
+      "field": "menu",
+      "index": 3,
+      "previous": {
+        "item": "名物の酒種あんぱん",
+        "kind": "note",
+        "cover": "../images/観光地/銀座木村家本店.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "名物の酒種あんぱん",
+        "zh": "名物酒种红豆面包",
+        "en": "Famous sakadane anpan",
+        "ko": "명물 사카다네 앙팡"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "神田まつや",
+      "field": "menu",
+      "index": 3,
+      "previous": {
+        "item": "創業1884年の老舗",
+        "kind": "note",
+        "cover": "../images/観光地/神田まつや.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "創業1884年の老舗",
+        "zh": "1884年创业的老店",
+        "en": "Founded in 1884",
+        "ko": "1884년 창업 노포"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "神田まつや",
+      "field": "menu",
+      "index": 4,
+      "previous": {
+        "item": "せいろと天ぷらの名店",
+        "kind": "note",
+        "cover": "../images/観光地/神田まつや.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "せいろと天ぷらの名店",
+        "zh": "蒸笼荞麦与天妇罗名店",
+        "en": "Famous for seiro soba and tempura",
+        "ko": "세이로 소바와 덴푸라 명점"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "浅草たい焼き工房 求楽",
+      "field": "menu",
+      "index": 3,
+      "previous": {
+        "item": "あんこたっぷりの一丁焼き",
+        "kind": "note",
+        "cover": "../images/観光地/浅草たい焼き工房 求楽.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "あんこたっぷりの一丁焼き",
+        "zh": "红豆馅饱满的一丁烧",
+        "en": "Generously filled one-piece taiyaki",
+        "ko": "앙금 가득한 일정 구이"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "めぐろ三ツ星食堂",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "ふわとろオムライスが名物",
+        "kind": "note",
+        "cover": "../images/観光地/めぐろ三ツ星食堂.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "ふわとろオムライスが名物",
+        "zh": "松软嫩滑的蛋包饭是招牌",
+        "en": "Famous for fluffy omelette rice",
+        "ko": "부드러운 오므라이스가 명물"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "REJOUIR（レジュイール）",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "ヨーロッパ修行の「服のお医者さん」。",
+        "kind": "note",
+        "cover": "../images/観光地/REJOUIR（レジュイール）.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "ヨーロッパ修行の「服のお医者さん」。",
+        "zh": "留洋欧洲的\"衣物医生\"。",
+        "en": "A \"doctor of clothes\" trained in Europe.",
+        "ko": "유럽에서 수련한 \"옷의 의사\"."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "Les Grands Arbres(レ・グラン・ザルブル)",
+      "field": "menu",
+      "index": 4,
+      "previous": {
+        "item": "夜カフェや花の買い物にも使える癒し空間。",
+        "kind": "note",
+        "cover": "../images/観光地/Les Grands Arbres(レ・グラン・ザルブル).jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "夜カフェや花の買い物にも使える癒し空間。",
+        "zh": "可用于夜咖啡或买花的治愈空间。",
+        "en": "A healing space for evening coffee or flowers.",
+        "ko": "밤 카페나 꽃 쇼핑에도 좋은 힐링 공간."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "榎本ハンバーグ研究所",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "注文ごとに焼き上げるふわジューシーな一品。",
+        "kind": "note",
+        "cover": "../images/観光地/榎本ハンバーグ研究所.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "注文ごとに焼き上げるふわジューシーな一品。",
+        "zh": "现点现煎、蓬松多汁的一道。",
+        "en": "A fluffy, juicy patty grilled to order.",
+        "ko": "주문할 때마다 구워내는 폭신 육즙 한 그릇."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "榎本ハンバーグ研究所",
+      "field": "menu",
+      "index": 4,
+      "previous": {
+        "item": "西ケ原駅すぐ、ランチが狙い目。",
+        "kind": "note",
+        "cover": "../images/観光地/榎本ハンバーグ研究所.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "西ケ原駅すぐ、ランチが狙い目。",
+        "zh": "西原站旁，午餐为佳。",
+        "en": "Right at Nishi-Gahara Station; lunch is the pick.",
+        "ko": "니시가하라역 바로, 런치가 제격."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "フランス料理 でぐち弐番",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "ミシュランビブグルマン掲載の実力店。",
+        "kind": "note",
+        "cover": "../images/観光地/フランス料理 でぐち弐番.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "ミシュランビブグルマン掲載の実力店。",
+        "zh": "米其林必比登推介的实力店。",
+        "en": "A Michelin Bib Gourmand–listed gem.",
+        "ko": "미슐랭 비브르망 기재된 실력집."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "フランス料理 でぐち弐番",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "駅0分で本格フレンチがリーズナブル。",
+        "kind": "note",
+        "cover": "../images/観光地/フランス料理 でぐち弐番.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "駅0分で本格フレンチがリーズナブル。",
+        "zh": "出站即享实惠正宗法式。",
+        "en": "Authentic French a minute from the station at a fair price.",
+        "ko": "역 0분 정통 프렌치를 합리적으로."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "パパブブレ 中野店",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "目の前で職人が飴を切る実演。",
+        "kind": "note",
+        "cover": "../images/観光地/パパブブレ 中野店.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "目の前で職人が飴を切る実演。",
+        "zh": "店员现场切糖演示。",
+        "en": "Watch artisans cut the candy by hand.",
+        "ko": "눈앞에서 장인이 사탕을 자르는 시연."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "パパブブレ 中野店",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "贈り物やお土産にも最適。",
+        "kind": "note",
+        "cover": "../images/観光地/パパブブレ 中野店.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "贈り物やお土産にも最適。",
+        "zh": "适合送礼与伴手礼。",
+        "en": "Great for gifts and souvenirs.",
+        "ko": "선물이나 기념품에도 최적."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "あぶまた味噌",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "塩分わずか6%、とろり甘口。",
+        "kind": "note",
+        "cover": "../images/観光地/あぶまた味噌.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "塩分わずか6%、とろり甘口。",
+        "zh": "盐分仅6%、醇厚甘甜。",
+        "en": "Only 6% salt, mellow and sweet.",
+        "ko": "염도 겨우 6%, 녹아드는 단맛."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "あぶまた味噌",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "一口なめたらクセになる伝統の味。",
+        "kind": "note",
+        "cover": "../images/観光地/あぶまた味噌.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "一口なめたらクセになる伝統の味。",
+        "zh": "尝一口就上瘾的传统味道。",
+        "en": "One taste and you're hooked on the tradition.",
+        "ko": "한 입 맛보면 빠지는 전통의 맛."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "ベーゼンドルファー東京",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "熟練職人の手作業、年250台の希少品。",
+        "kind": "note",
+        "cover": "../images/観光地/ベーゼンドルファー東京.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "熟練職人の手作業、年250台の希少品。",
+        "zh": "熟练匠人手作，年产250台的珍品。",
+        "en": "Handmade by master craftsmen; only 250 a year.",
+        "ko": "숙련 장인 수작업, 연 250대 희귀품."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "フナバシ屋",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "西船橋駅すぐ、夜の飲み会に。",
+        "kind": "note",
+        "cover": "../images/観光地/フナバシ屋.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "西船橋駅すぐ、夜の飲み会に。",
+        "zh": "西船桥站旁，适合夜晚小聚。",
+        "en": "Right by Nishi-Funabashi Station for an evening out.",
+        "ko": "니시후나바시역 바로, 밤 술자리에."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "中台製作所",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "職人の技を間近で見学できる。",
+        "kind": "note",
+        "cover": "../images/観光地/中台製作所.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "職人の技を間近で見学できる。",
+        "zh": "可近距离观看匠人技艺。",
+        "en": "Watch craftsmen at work up close.",
+        "ko": "장인의 기술을 가까이에서 견학 가능."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "ストックプラス",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "歌舞伎座観劇の記念にぴったり。",
+        "kind": "note",
+        "cover": "../images/観光地/ストックプラス.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "歌舞伎座観劇の記念にぴったり。",
+        "zh": "适合作为歌舞伎座观剧纪念。",
+        "en": "A perfect Kabukiza souvenir.",
+        "ko": "가부키초 관람 기념에 제격."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "HARIOランプワークファクトリー",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "小伝馬町駅すぐ、江戸切子の街散策に。",
+        "kind": "note",
+        "cover": "../images/観光地/HARIOランプワークファクトリー.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "小伝馬町駅すぐ、江戸切子の街散策に。",
+        "zh": "小传马町站旁，适合漫步江户切子街。",
+        "en": "Right at Kodemmachō; good for exploring Edo-kiriko town.",
+        "ko": "코덴마초 역 바로, 에도키리코 거리 산책에."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "日比谷図書文化館",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "図書館の本をカフェに持ち込みOK。",
+        "kind": "note",
+        "cover": "../images/観光地/日比谷図書文化館.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "図書館の本をカフェに持ち込みOK。",
+        "zh": "可将图书馆书籍带入咖啡馆。",
+        "en": "Bring library books into the café.",
+        "ko": "도서관 책을 카페에 반입 OK."
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "日比谷図書文化館",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "三角の近代建築外観は必見。",
+        "kind": "note",
+        "cover": "../images/観光地/日比谷図書文化館.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "三角の近代建築外観は必見。",
+        "zh": "三角现代建筑外观必看。",
+        "en": "The triangular modernist facade is a must.",
+        "ko": "삼각형 근대 건축 외관 필견."
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "日比谷図書文化館",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "都会の喧騒を離れたコーヒー読書。",
+        "kind": "note",
+        "cover": "../images/観光地/日比谷図書文化館.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "都会の喧騒を離れたコーヒー読書。",
+        "zh": "远离喧嚣的咖啡阅读。",
+        "en": "Coffee and books away from the bustle.",
+        "ko": "도시 소음에서 떨어진 커피 독서."
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "日比谷図書文化館",
+      "field": "tips",
+      "index": 2,
+      "previous": "都会の喧騒を離れたコーヒー読書。",
+      "previous_i18n": {
+        "ja": "都会の喧騒を離れたコーヒー読書。",
+        "zh": "远离喧嚣的咖啡阅读。",
+        "en": "Coffee and books away from the bustle.",
+        "ko": "도시 소음에서 떨어진 커피 독서."
+      },
+      "reason": "duplicates description or dynamic access, or purely promotional copy"
+    },
+    {
+      "name": "如水会館 カフェ&パブ マーキュリー",
+      "field": "menu",
+      "index": 5,
+      "previous": {
+        "item": "歴史ある会館でいただく贅沢なひととき。",
+        "kind": "note",
+        "cover": "../images/観光地/如水会館 カフェ&パブ マーキュリー.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "歴史ある会館でいただく贅沢なひととき。",
+        "zh": "在历史会馆享受奢华一刻。",
+        "en": "A luxurious moment in a historic hall.",
+        "ko": "역사 있는 회관에서 누리는 럭셔리 순간."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "ZAKUROらんぷ家",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "灯りをつけた瞬間の感動は格別。",
+        "kind": "note",
+        "cover": "../images/観光地/ZAKUROらんぷ家.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "灯りをつけた瞬間の感動は格別。",
+        "zh": "点亮瞬间的感动特别。",
+        "en": "The moment you light it is special.",
+        "ko": "불을 켠 순간의 감동은 각별."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "ポポー",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "ぎゅうぎゅう具のサンドイッチは圧巻。",
+        "kind": "note",
+        "cover": "../images/観光地/ポポー.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "ぎゅうぎゅう具のサンドイッチは圧巻。",
+        "zh": "塞满馅料的三明治震撼。",
+        "en": "The overstuffed sandwiches are stunning.",
+        "ko": "가득 찬 속 샌드위치는 압권."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "Butterfly dogcandy（バタフライ ドッグキャンディ）",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "超小型犬から大型犬までパターン完備。",
+        "kind": "note",
+        "cover": "../images/観光地/Butterfly dogcandy（バタフライ ドッグキャンディ）.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "超小型犬から大型犬までパターン完備。",
+        "zh": "超小型到大型犬纸样齐全。",
+        "en": "Patterns from teacup to large breeds.",
+        "ko": "초소형견부터 대형견까지 패턴 완비."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "日の出湯",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "樹齢1000年の古代檜風呂で柔らかなお湯。",
+        "kind": "note",
+        "cover": "../images/観光地/日の出湯.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "樹齢1000年の古代檜風呂で柔らかなお湯。",
+        "zh": "千年古桧浴缸中的柔滑泉水。",
+        "en": "Soft water in a 1,000-year-old hinoki tub.",
+        "ko": "수령 1,000년 고대 편백탕의 부드러운 물."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "日の出湯",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "業界初・炭酸シャワー完備。",
+        "kind": "note",
+        "cover": "../images/観光地/日の出湯.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "業界初・炭酸シャワー完備。",
+        "zh": "业界首个碳酸淋浴齐全。",
+        "en": "The industry's first carbonated shower.",
+        "ko": "업계 최초 탄산 샤워 완비."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "柴田慶信商店",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "冷めても美味しい曲げわっぱ弁当。",
+        "kind": "note",
+        "cover": "../images/観光地/柴田慶信商店.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "冷めても美味しい曲げわっぱ弁当。",
+        "zh": "冷掉也好吃的曲木便当。",
+        "en": "Mage-wappa bento stays good even cold.",
+        "ko": "식어도 맛있는 마게왓파 도시락."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "駅前商店ひまわり",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "和光土産はここで揃う。",
+        "kind": "note",
+        "cover": "../images/観光地/駅前商店ひまわり.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "和光土産はここで揃う。",
+        "zh": "和光伴手礼在此齐全。",
+        "en": "All your Wakō souvenirs in one spot.",
+        "ko": "와코 기념품은 여기서."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "NOE CAFE",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "まるでドールハウスのような店内。",
+        "kind": "note",
+        "cover": "../images/観光地/NOE CAFE.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "まるでドールハウスのような店内。",
+        "zh": "宛如玩偶屋的店内。",
+        "en": "A café that feels like a dollhouse itself.",
+        "ko": "마치 돌하우스 같은 실내."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "YOGA ME！",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "自分の体に合ったヨガが見つかる。",
+        "kind": "note",
+        "cover": "../images/観光地/YOGA ME！.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "自分の体に合ったヨガが見つかる。",
+        "zh": "找到适合自己身体的瑜伽。",
+        "en": "Find the yoga that fits your own body.",
+        "ko": "자기 몸에 맞는 요가를 찾는다."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "YOGA ME！",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "今の自分と向き合う時間に。",
+        "kind": "note",
+        "cover": "../images/観光地/YOGA ME！.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "今の自分と向き合う時間に。",
+        "zh": "与当下自己对话的时光。",
+        "en": "A time to face yourself as you are.",
+        "ko": "지금의 자신과 마주하는 시간에."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "獣肉酒家　米とサーカス",
+      "field": "menu",
+      "index": 3,
+      "previous": {
+        "item": "鹿・熊・ワニまで世界の獣肉がずらり。",
+        "kind": "note",
+        "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "鹿・熊・ワニまで世界の獣肉がずらり。",
+        "zh": "鹿、熊、鳄鱼等世界野味齐全。",
+        "en": "From venison and bear to crocodile.",
+        "ko": "사슴·곰·악어까지 세계 야생고기 가득."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "獣肉酒家　米とサーカス",
+      "field": "menu",
+      "index": 4,
+      "previous": {
+        "item": "味は食べてからのお楽しみ。",
+        "kind": "note",
+        "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "味は食べてからのお楽しみ。",
+        "zh": "味道吃了再说。",
+        "en": "The taste is a surprise until you try.",
+        "ko": "맛은 먹어본 다음의 즐거움."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "高田馬場ミャンマー語教室",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "先生とのつながりが国際交流の第一歩。",
+        "kind": "note",
+        "cover": "../images/観光地/高田馬場ミャンマー語教室.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "先生とのつながりが国際交流の第一歩。",
+        "zh": "与老师的缘分是国际交流第一步。",
+        "en": "Bonding with teachers is the first step to exchange.",
+        "ko": "선생님과의 인연이 국제교류의 첫걸음."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "高田馬場ミャンマー語教室",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "アジア文化にグッと近づける。",
+        "kind": "note",
+        "cover": "../images/観光地/高田馬場ミャンマー語教室.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "アジア文化にグッと近づける。",
+        "zh": "拉近与亚洲文化的距离。",
+        "en": "Get closer to Asian culture.",
+        "ko": "아시아 문화에 바짝 다가갈 수."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "東京ドームシティアトラクションズ 「ビッグ・オー」",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "世界初・中でカラオケができる観覧車。",
+        "kind": "note",
+        "cover": "../images/観光地/東京ドームシティアトラクションズ 「ビッグ・オー」.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "世界初・中でカラオケができる観覧車。",
+        "zh": "世界首个舱内可唱K的摩天轮。",
+        "en": "The world's first karaoke Ferris wheel.",
+        "ko": "세계 최초·안에서 노래방이 가능한 대관람차."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "東京ドームシティアトラクションズ 「ビッグ・オー」",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "1周15分、絶景を見下ろして開放感。",
+        "kind": "note",
+        "cover": "../images/観光地/東京ドームシティアトラクションズ 「ビッグ・オー」.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "1周15分、絶景を見下ろして開放感。",
+        "zh": "转一圈15分钟、俯瞰绝景超畅快。",
+        "en": "15 minutes of sweeping views and freedom.",
+        "ko": "1바퀴 15분, 절경을 내려다보며 개방감."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "東京スパイスハウス",
+      "field": "menu",
+      "index": 4,
+      "previous": {
+        "item": "世界各国のスパイスが博物館陳列。",
+        "kind": "note",
+        "cover": "../images/観光地/東京スパイスハウス.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "世界各国のスパイスが博物館陳列。",
+        "zh": "各国香料如博物馆陈列。",
+        "en": "World spices displayed like a museum.",
+        "ko": "세계 각국 스파이스가 박물관 진열."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "東京スパイスハウス",
+      "field": "menu",
+      "index": 5,
+      "previous": {
+        "item": "カレー作りの幅がぐっと広がる。",
+        "kind": "note",
+        "cover": "../images/観光地/東京スパイスハウス.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "カレー作りの幅がぐっと広がる。",
+        "zh": "让做咖喱的选择大大拓宽。",
+        "en": "Greatly widens your curry repertoire.",
+        "ko": "커리 만들기 폭이 확 넓어짐."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "JUNGLE BOOKS",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "古本を見に行くついでに占ってもらえる。",
+        "kind": "note",
+        "cover": "../images/観光地/JUNGLE BOOKS.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "古本を見に行くついでに占ってもらえる。",
+        "zh": "淘书间隙顺便占卜。",
+        "en": "Get a reading while you look at books.",
+        "ko": "헌책 구경 겸 점을 볼 수."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "JUNGLE BOOKS",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "入りやすい古書店スタイル。",
+        "kind": "note",
+        "cover": "../images/観光地/JUNGLE BOOKS.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "入りやすい古書店スタイル。",
+        "zh": "易进门的旧书店风格。",
+        "en": "An easy-to-enter used-book vibe.",
+        "ko": "들르기 쉬운 헌책방 스타일."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "10minutes（テンミニッツ）",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "一見雑貨屋、実はおしゃれな釣具店。",
+        "kind": "note",
+        "cover": "../images/観光地/10minutes（テンミニッツ）.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "一見雑貨屋、実はおしゃれな釣具店。",
+        "zh": "乍看杂货铺、实为时尚渔具店。",
+        "en": "Looks like a lifestyle shop, actually a tackle store.",
+        "ko": "겉보기엔 잡화점, 알고 보면 세련된 낚시점."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "10minutes（テンミニッツ）",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "カラフルなルアーは眺めているだけで楽しい。",
+        "kind": "note",
+        "cover": "../images/観光地/10minutes（テンミニッツ）.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "カラフルなルアーは眺めているだけで楽しい。",
+        "zh": "缤纷拟饵光看也享受。",
+        "en": "Colorful lures are fun just to gaze at.",
+        "ko": "알록달록 루어는 보고만 있어도 즐거움."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "Balmy Cafe （バルミーカフェ）",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "約1000種類のオリジナルハンガーが並ぶ。",
+        "kind": "note",
+        "cover": "../images/観光地/Balmy Cafe （バルミーカフェ）.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "約1000種類のオリジナルハンガーが並ぶ。",
+        "zh": "约1000种原创衣架林立。",
+        "en": "~1,000 original hangers on show.",
+        "ko": "약 1,000종 오리지널 행거가 즐비."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "PostCoffee（ポストコーヒー）",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "プロが好みを診断して豆を提案。",
+        "kind": "note",
+        "cover": "../images/観光地/PostCoffee（ポストコーヒー）.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "プロが好みを診断して豆を提案。",
+        "zh": "专家诊断喜好推荐豆子。",
+        "en": "A pro diagnoses your taste and suggests beans.",
+        "ko": "전문가가 취향을 진단해 원두를 제안."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "PostCoffee（ポストコーヒー）",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "冷めても変化する風味を楽しむ。",
+        "kind": "note",
+        "cover": "../images/観光地/PostCoffee（ポストコーヒー）.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "冷めても変化する風味を楽しむ。",
+        "zh": "享受放凉后风味变化。",
+        "en": "Enjoy how the flavor changes as it cools.",
+        "ko": "식어도 변하는 풍미를 즐기기."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "スパイスマジック カルカッタ南口店",
+      "field": "menu",
+      "index": 3,
+      "previous": {
+        "item": "北インドとは別物の南インド料理。",
+        "kind": "note",
+        "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "北インドとは別物の南インド料理。",
+        "zh": "与北印度截然不同的南印度菜。",
+        "en": "South Indian cuisine, worlds apart from the north.",
+        "ko": "북인도와는 별개의 남인도 요리."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "スパイスマジック カルカッタ南口店",
+      "field": "menu",
+      "index": 4,
+      "previous": {
+        "item": "パリパリ巨大ドーサプレートが一番人気。",
+        "kind": "note",
+        "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "パリパリ巨大ドーサプレートが一番人気。",
+        "zh": "酥脆巨大多莎套餐最受欢迎。",
+        "en": "The crispy giant dosa plate is top.",
+        "ko": "바삭한 거대 도사 플레이트가 최고 인기."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "White atelier BY CONVERSE 原宿店",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "世界に一足だけのスニーカー作り。",
+        "kind": "note",
+        "cover": "../images/観光地/White atelier BY CONVERSE 原宿店.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "世界に一足だけのスニーカー作り。",
+        "zh": "打造世界上唯一一双鞋。",
+        "en": "Make the world's only pair of sneakers.",
+        "ko": "세상에 단 한 컬레뿐인 스니커즈 만들기."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "White atelier BY CONVERSE 原宿店",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "夢中になってあっという間の時間。",
+        "kind": "note",
+        "cover": "../images/観光地/White atelier BY CONVERSE 原宿店.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "夢中になってあっという間の時間。",
+        "zh": "沉迷之中时间飞逝。",
+        "en": "Time flies once you start.",
+        "ko": "빠져들면 눈 깜짝할 새."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "麺昇 神の手",
+      "field": "menu",
+      "index": 4,
+      "previous": {
+        "item": "目の前で大きな炎が燃えるフランベ。",
+        "kind": "note",
+        "cover": "../images/観光地/麺昇 神の手.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "目の前で大きな炎が燃えるフランベ。",
+        "zh": "眼前燃起大火的点火表演。",
+        "en": "A big flambé flame right before your eyes.",
+        "ko": "눈앞에서 큰 불길이 타오르는 플람베."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "麺昇 神の手",
+      "field": "menu",
+      "index": 5,
+      "previous": {
+        "item": "痺れる辛味噌スープがクセになる。",
+        "kind": "note",
+        "cover": "../images/観光地/麺昇 神の手.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "痺れる辛味噌スープがクセになる。",
+        "zh": "发麻辣味噌汤令人上瘾。",
+        "en": "The numbing spicy-miso soup is addictive.",
+        "ko": "얼얼한 매운 된장 국물이 중독성."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "藝大アートプラザ",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "藝大関係作家の作品を購入できる。",
+        "kind": "note",
+        "cover": "../images/観光地/藝大アートプラザ.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "藝大関係作家の作品を購入できる。",
+        "zh": "可购买艺大相关作家作品。",
+        "en": "Buy works by artists tied to Geidai.",
+        "ko": "게이다이 관련 작가 작품을 구매 가능."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "藝大アートプラザ",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "上野公園散策の合間にアートを。",
+        "kind": "note",
+        "cover": "../images/観光地/藝大アートプラザ.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "上野公園散策の合間にアートを。",
+        "zh": "上野公园散步间隙赏艺术。",
+        "en": "Art between walks in Ueno Park.",
+        "ko": "우에노 공원 산책 사이에 아트를."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "古城",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "地下に広がる中世ヨーロッパの世界。",
+        "kind": "note",
+        "cover": "../images/観光地/古城.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "地下に広がる中世ヨーロッパの世界。",
+        "zh": "地下展开的中世欧洲世界。",
+        "en": "A medieval European world underground.",
+        "ko": "지하에 펼쳐진 중세 유럽 세계."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "古城",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "名物ミックスサンドをゆったり味わう。",
+        "kind": "note",
+        "cover": "../images/観光地/古城.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "名物ミックスサンドをゆったり味わう。",
+        "zh": "悠闲品尝招牌混合三明治。",
+        "en": "Savor the signature mixed sandwich slowly.",
+        "ko": "명물 믹스샌드를 여유롭게."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "Saci Pereré",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "東京にいながらブラジル旅行気分。",
+        "kind": "note",
+        "cover": "../images/観光地/Saci Pereré.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "東京にいながらブラジル旅行気分。",
+        "zh": "身在东京却如巴西旅行。",
+        "en": "A Brazil trip while staying in Tokyo.",
+        "ko": "도쿄에 있으면서 브라질 여행 기분."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "魔法の文学館",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "いちご色の「コリコの町」が広がる。",
+        "kind": "note",
+        "cover": "../images/観光地/魔法の文学館.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "いちご色の「コリコの町」が広がる。",
+        "zh": "草莓色\"科里科小镇\"展开。",
+        "en": "The strawberry-pink \"Koriko Town\" unfolds.",
+        "ko": "딸기색 \"코리코 마을\"이 펼쳐짐."
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "魔法の文学館",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "約16,000冊の児童書が自由に読める。",
+        "kind": "note",
+        "cover": "../images/観光地/魔法の文学館.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "約16,000冊の児童書が自由に読める。",
+        "zh": "约16000册童书自由阅读。",
+        "en": "Read freely among ~16,000 children's books.",
+        "ko": "약 16,000권 아동서를 자유롭게."
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "魔法の文学館",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "最上階カフェ・キキのいちご色クリームソーダ。",
+        "kind": "note",
+        "cover": "../images/観光地/魔法の文学館.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "最上階カフェ・キキのいちご色クリームソーダ。",
+        "zh": "顶楼琪琪咖啡馆的草莓色奶油苏打。",
+        "en": "The strawberry cream soda at top-floor Café Kiki.",
+        "ko": "최상층 카페 키키의 딸기색 크림소다."
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "魔法の文学館",
+      "field": "tips",
+      "index": 0,
+      "previous": "いちご色の「コリコの町」が広がる。",
+      "previous_i18n": {
+        "ja": "いちご色の「コリコの町」が広がる。",
+        "zh": "草莓色\"科里科小镇\"展开。",
+        "en": "The strawberry-pink \"Koriko Town\" unfolds.",
+        "ko": "딸기색 \"코리코 마을\"이 펼쳐짐."
+      },
+      "reason": "duplicates description or dynamic access, or purely promotional copy"
+    },
+    {
+      "name": "BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "バリスタに豆や淹れ方を質問できる",
+        "kind": "note",
+        "cover": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "バリスタに豆や淹れ方を質問できる",
+        "zh": "可向咖啡师请教豆种与冲法",
+        "en": "Ask baristas about beans and brewing",
+        "ko": "바리스타에게 원두·내리는 법을 질문"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "国立印刷局 東京工場",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "事前電話予約と書類提出が必要",
+        "kind": "note",
+        "cover": "../images/観光地/国立印刷局 東京工場.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "事前電話予約と書類提出が必要",
+        "zh": "需事前电话预约并提交材料",
+        "en": "Phone booking and paperwork required",
+        "ko": "사전 전화 예약·서류 제출 필요"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "国立印刷局 東京工場",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "大きな印刷機でお札が刷られる様子は迫力",
+        "kind": "note",
+        "cover": "../images/観光地/国立印刷局 東京工場.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "大きな印刷機でお札が刷られる様子は迫力",
+        "zh": "大型印刷机印钞场面震撼",
+        "en": "Huge presses printing bills are impressive",
+        "ko": "대형 인쇄기가 지폐 찍는 모습이 장관"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "国立印刷局 東京工場",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "偽造防止技術も学べる",
+        "kind": "note",
+        "cover": "../images/観光地/国立印刷局 東京工場.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "偽造防止技術も学べる",
+        "zh": "还可了解防伪技术",
+        "en": "Learn anti-counterfeiting tech too",
+        "ko": "위조 방지 기술도 학습 가능"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "ウクレレ・マニア",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "卸直営で比較的リーズナブル",
+        "kind": "note",
+        "cover": "../images/観光地/ウクレレ・マニア.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "卸直営で比較的リーズナブル",
+        "zh": "批发直营价格亲民",
+        "en": "Wholesale-direct, relatively affordable",
+        "ko": "도매 직영으로 비교적 저렴"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "黄金湯",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "番台バーでオリジナルペールエール",
+        "kind": "note",
+        "cover": "../images/観光地/黄金湯.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "番台バーでオリジナルペールエール",
+        "zh": "柜台吧台喝原创淡色艾尔",
+        "en": "Original pale ale at the bandai bar",
+        "ko": "반다이 바에서 오리지널 페일에일"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "パレスサイクリング",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "自転車持参で解放区間を走る",
+        "kind": "note",
+        "cover": "../images/観光地/パレスサイクリング.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "自転車持参で解放区間を走る",
+        "zh": "自带自行车骑开放路段",
+        "en": "Bring your own bike to ride the closed course",
+        "ko": "자전거 지참 후 개방 구간 주행"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "パレスサイクリング",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "日曜午前がねらい目",
+        "kind": "note",
+        "cover": "../images/観光地/パレスサイクリング.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "日曜午前がねらい目",
+        "zh": "周日上午最佳",
+        "en": "Sunday morning is ideal",
+        "ko": "일요일 오전이 노림"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "パレスサイクリング",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "皇居と丸の内ビル街を一望",
+        "kind": "note",
+        "cover": "../images/観光地/パレスサイクリング.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "皇居と丸の内ビル街を一望",
+        "zh": "一览皇居与丸之内楼群",
+        "en": "Views of the Palace and Marunouchi towers",
+        "ko": "황거와 마루노우니 빌 거리 조망"
+      },
+      "reason": "duplicate of four-language tips in reclassified place"
+    },
+    {
+      "name": "chura＊chura",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "揚げたてサーターアンダギー",
+        "kind": "note",
+        "cover": "../images/観光地/chura＊chura.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "揚げたてサーターアンダギー",
+        "zh": "现炸冲绳甜甜圈",
+        "en": "Fresh fried sata-andagi",
+        "ko": "갓 튀긴 사타안다기"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "パンダ茶房by銀座清月堂",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "パンダシルエットのパフェ",
+        "kind": "note",
+        "cover": "../images/観光地/パンダ茶房by銀座清月堂.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "パンダシルエットのパフェ",
+        "zh": "熊猫剪影芭菲",
+        "en": "The panda-silhouette parfait",
+        "ko": "판다 실루엣 파르페"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "銀座 尚呼（なおこ）",
+      "field": "menu",
+      "index": 3,
+      "previous": {
+        "item": "結婚・婚約指輪のオーダー。",
+        "kind": "note",
+        "cover": "../images/観光地/銀座 尚呼（なおこ）.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "指輪のオーダー。",
+        "zh": "定制戒指。",
+        "en": "Custom rings.",
+        "ko": "반지 오더."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "Lito rukka（リトルッカ）",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "オーガニック野菜。",
+        "kind": "note",
+        "cover": "../images/観光地/Lito rukka（リトルッカ）.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "オーガニック野菜。",
+        "zh": "有机蔬菜。",
+        "en": "Organic vegetables.",
+        "ko": "유기농 채소."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "プネウマカレー",
+      "field": "menu",
+      "index": 3,
+      "previous": {
+        "item": "いりこのアンチョビチキン。",
+        "kind": "note",
+        "cover": "../images/観光地/プネウマカレー.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "いりこアンチョビ。",
+        "zh": "沙丁鱼凤尾鱼。",
+        "en": "Iriko anchovy chicken.",
+        "ko": "이리코 앤초비."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "アキッチョ デシカ",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "軒先でリアルオークション。",
+        "kind": "note",
+        "cover": "../images/観光地/アキッチョ デシカ.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "リアルオークション。",
+        "zh": "现场拍卖。",
+        "en": "A live auction.",
+        "ko": "라이브 경매."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "味噌一 高円寺本店",
+      "field": "menu",
+      "index": 3,
+      "previous": {
+        "item": "52種の味噌ダレ。",
+        "kind": "note",
+        "cover": "../images/観光地/味噌一 高円寺本店.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "52種のタレ。",
+        "zh": "52种调味汁。",
+        "en": "52-ingredient tare.",
+        "ko": "52가지 소스."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "ペンギンのいるBAR　池袋",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "えさやりタイムが人気。",
+        "kind": "note",
+        "cover": "../images/観光地/ペンギンのいるBAR 池袋.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "餌やり体験。",
+        "zh": "喂食体验。",
+        "en": "Feed the penguins.",
+        "ko": "먹이 주기 체험."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "ペンギンのいるBAR　池袋",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "フードも充実。",
+        "kind": "note",
+        "cover": "../images/観光地/ペンギンのいるBAR 池袋.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "フード充実。",
+        "zh": "餐饮丰富。",
+        "en": "A full food menu.",
+        "ko": "푸드도 알참."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "上野の森アートスクール（上野の森美術館）",
+      "field": "menu",
+      "index": 2,
+      "previous": {
+        "item": "初心者から経験者まで。",
+        "kind": "note",
+        "cover": "../images/観光地/上野の森アートスクール（上野の森美術館）.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "初心者OK。",
+        "zh": "新手可参加。",
+        "en": "Beginners welcome.",
+        "ko": "초보자 OK."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "杉本とうふ店",
+      "field": "menu",
+      "index": 5,
+      "previous": {
+        "item": "やさしい寄せ豆腐。",
+        "kind": "note",
+        "cover": "../images/観光地/杉本とうふ店.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "寄せ豆腐が絶品。",
+        "zh": "嫩豆腐绝佳。",
+        "en": "Delicious fresh tofu.",
+        "ko": "만든 두부 일품."
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "喫茶アジェンデ＆カレーシャ",
+      "field": "menu",
+      "index": 1,
+      "previous": {
+        "item": "スパイスカレー",
+        "kind": "note",
+        "cover": "../images/観光地/喫茶アジェンデ＆カレーシャ.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "スパイスカレー",
+        "zh": "香料咖喱",
+        "en": "Spice curry",
+        "ko": "스파이스 커리"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "TOS CURRY",
+      "field": "menu",
+      "index": 0,
+      "previous": {
+        "item": "カツカレー",
+        "kind": "note",
+        "cover": "../images/観光地/TOS CURRY.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "カツカレー",
+        "zh": "炸猪排咖喱",
+        "en": "Katsu curry",
+        "ko": "카츠 카레"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "茶匠 おくむら園",
+      "field": "menu",
+      "index": 4,
+      "previous": {
+        "item": "日本茶講座も開催",
+        "kind": "note",
+        "cover": "../images/観光地/茶匠 おくむら園.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "日本茶講座も開催",
+        "zh": "也办日本茶讲座",
+        "en": "Japanese tea classes held",
+        "ko": "일본차 강좌도 개최"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    },
+    {
+      "name": "食堂ソラノシタ",
+      "field": "menu",
+      "index": 6,
+      "previous": {
+        "item": "白いプリンが珍しい",
+        "kind": "note",
+        "cover": "../images/観光地/食堂ソラノシタ.jpg",
+        "coverRole": "shop"
+      },
+      "previous_i18n": {
+        "ja": "白いプリンが珍しい",
+        "zh": "白色布丁少见",
+        "en": "The white pudding is rare",
+        "ko": "하얀 푸딩이 진귀"
+      },
+      "reason": "redundant description, recommendation, basic information or promotional copy"
+    }
+  ],
+  "limitations": [
+    "Only selected redundant or promotional entries and exact reclassified menu/tips copies removed. Retained remaining potentially useful notes pending source review. No opening-hours or source re-verification.",
+    "Original note metadata and all four translations archived; non-note products, photos and prices unchanged."
+  ]
+}

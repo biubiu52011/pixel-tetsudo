@@ -3,7 +3,7 @@
   "methodology": "A menu item is official-source reviewed only when its title and any displayed price are backed by a specific primary-source URL. Old kind=note items are historical visit notes, not confirmed products. Existing items without provenance remain unverified. Cover images alone do not establish product identity or availability.",
   "totals": {
     "shops": 284,
-    "notes": 798,
+    "notes": 715,
     "verified": 17,
     "unverified": 377,
     "reviewedShops": 6,
@@ -16,7 +16,7 @@
       "status": "source_reviewed",
       "officialItems": 3,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": [
         "https://www.animate.co.jp/shop/ikebukuro/floor/"
       ]
@@ -26,7 +26,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 5,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -44,7 +44,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -52,7 +52,7 @@
       "status": "source_reviewed",
       "officialItems": 3,
       "legacyItems": 0,
-      "visitorNotes": 1,
+      "visitorNotes": 0,
       "officialUrls": [
         "https://dormy-hotels.com/spa/myoujin/price.php",
         "https://dormy-hotels.com/spa/myoujin/spa.php"
@@ -79,7 +79,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 2,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -87,7 +87,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 3,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -95,7 +95,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 2,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -103,7 +103,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 2,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -111,7 +111,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -119,7 +119,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 2,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -127,7 +127,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 2,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -135,7 +135,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -143,7 +143,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -151,7 +151,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -159,7 +159,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -167,7 +167,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -175,7 +175,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -193,7 +193,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -201,7 +201,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -209,7 +209,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 3,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -217,7 +217,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -225,7 +225,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -233,7 +233,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -241,7 +241,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -249,7 +249,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -257,7 +257,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -265,7 +265,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -273,7 +273,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -281,7 +281,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 3,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -289,7 +289,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -297,7 +297,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -323,7 +323,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 3,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -339,7 +339,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -347,7 +347,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -371,7 +371,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -379,7 +379,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -387,7 +387,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 3,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -403,7 +403,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -411,7 +411,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 3,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -427,7 +427,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -435,7 +435,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -443,7 +443,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -475,7 +475,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 2,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -747,7 +747,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -795,7 +795,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -1149,7 +1149,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -1224,7 +1224,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 2,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -1408,7 +1408,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 2,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -1464,7 +1464,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -1496,7 +1496,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 3,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -1520,7 +1520,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -1528,7 +1528,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 3,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -1544,7 +1544,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 1,
-      "visitorNotes": 3,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -1616,7 +1616,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -1632,7 +1632,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 5,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -1760,7 +1760,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 1,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -1768,7 +1768,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {
@@ -2008,7 +2008,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 3,
-      "visitorNotes": 2,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -2096,7 +2096,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 5,
-      "visitorNotes": 2,
+      "visitorNotes": 1,
       "officialUrls": []
     },
     {
@@ -2307,7 +2307,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 0,
       "officialUrls": [],
       "currentType": "spot"
     },
@@ -2316,7 +2316,7 @@
       "status": "source_reviewed",
       "officialItems": 3,
       "legacyItems": 0,
-      "visitorNotes": 1,
+      "visitorNotes": 0,
       "officialUrls": [
         "https://www.galaxcity.jp/facilities/",
         "https://www.galaxcity.jp/facilities/ganbaru-wall.html",
@@ -2329,7 +2329,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 0,
       "officialUrls": [],
       "currentType": "spot"
     },
@@ -2338,7 +2338,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 0,
       "officialUrls": [],
       "currentType": "spot"
     },
@@ -2347,7 +2347,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 0,
       "officialUrls": [],
       "currentType": "spot"
     },
@@ -2356,7 +2356,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 0,
       "officialUrls": [],
       "currentType": "spot"
     },
@@ -2365,7 +2365,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 0,
       "officialUrls": [],
       "currentType": "spot"
     },
@@ -2374,7 +2374,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 0,
       "officialUrls": [],
       "currentType": "spot"
     },
@@ -2383,7 +2383,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 0,
       "officialUrls": [],
       "currentType": "spot"
     },
@@ -2392,7 +2392,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 0,
       "officialUrls": [],
       "currentType": "spot"
     },
@@ -2401,7 +2401,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 0,
       "officialUrls": [],
       "currentType": "spot"
     },
@@ -2410,7 +2410,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 0,
       "officialUrls": [],
       "currentType": "spot"
     },
@@ -2419,7 +2419,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 0,
       "officialUrls": [],
       "currentType": "event"
     },
@@ -2428,7 +2428,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
+      "visitorNotes": 0,
       "officialUrls": [],
       "currentType": "spot"
     }
