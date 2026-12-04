@@ -334,6 +334,13 @@
       "sql_planned_fallback_enabled": true
     },
     {
+      "id": "HidakaMain",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "HimejiLine",
       "timetable_operator": "JR-West",
       "timetable_api_enabled": false,
@@ -2906,6 +2913,12 @@
       "Minowa",
       "Minami-Senju",
       "Kita-Senju"
+    ],
+    "HidakaMain": [
+      "Tomakomai",
+      "Yufutsu",
+      "Hama-Atsuma",
+      "Mukawa"
     ],
     "HimejiLine": [
       "Himeji",
@@ -15480,6 +15493,14 @@
         "line_stations.WataraseKeikoku"
       ],
       "source": "Production SQL readback on 08e69f0; five L-02 lines, 74 ordered station occurrences match canonical metadata; all three runtime authorization flags false. Other historical rows unchanged."
+    },
+    {
+      "date": "2026-12-04",
+      "scope": [
+        "railway_lines.HidakaMain",
+        "line_stations.HidakaMain"
+      ],
+      "source": "Production SQL readback after f588ce4: four active stations, canonical order matches, runtime flags false; historical rows unchanged."
     }
   ]
 }
