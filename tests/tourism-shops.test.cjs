@@ -230,7 +230,7 @@ test('recommendations and practical visit notes are separate and generated snaps
       }
     }
   }
-  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 397,
+  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 396,
     'all active source-backed and historical product records have image references');
   assert.equal(sourceBackedCount, 20, 'first seven reviewed shops supply 20 official-source entries');
   assert.equal(productPhotoCount, 75, 'all valid product-specific photos are preserved');

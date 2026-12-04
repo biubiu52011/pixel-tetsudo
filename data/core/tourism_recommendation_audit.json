@@ -2,13 +2,13 @@
   "asOf": "2026-11-09",
   "methodology": "A menu item is official-source reviewed only when its title and any displayed price are backed by a specific primary-source URL. visitNotes contains historical practical visit conditions and individually reviewed corrections; see batch05 and batch06 review archives. Other legacy notes are archived in tourism_content_cleanup_batch04.json for later classification. Existing offers without provenance remain unverified. Cover images alone do not establish product identity or availability. noteOnly is the historical metric for shops with no recommendation items, regardless of whether they have visitNotes. Confirmed permanently closed locations are removed from the active catalog; historical records are retained only in tourism_permanent_closure_archive.json.",
   "totals": {
-    "shops": 281,
+    "shops": 279,
     "notes": 80,
     "verified": 17,
-    "unverified": 377,
+    "unverified": 376,
     "reviewedShops": 6,
     "reportedClosed": 0,
-    "noteOnly": 151
+    "noteOnly": 150
   },
   "shops": [
     {
@@ -683,14 +683,6 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 3,
-      "visitorNotes": 0,
-      "officialUrls": []
-    },
-    {
-      "name": "InSPYre（インスパイヤ）",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 0,
       "visitorNotes": 0,
       "officialUrls": []
     },
@@ -1398,14 +1390,6 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 0,
-      "officialUrls": []
-    },
-    {
-      "name": "アミューズ カフェシアター",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 1,
       "visitorNotes": 0,
       "officialUrls": []
     },

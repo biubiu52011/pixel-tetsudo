@@ -198,6 +198,159 @@
         468,
         469
       ]
+    },
+    {
+      "name": "InSPYre（インスパイヤ）",
+      "source": "https://www.timesclub.jp/sp/tanomachi_ex/tokyo/shinjuku/002.html",
+      "sources": [
+        "https://iko-yo.net/facilities/66170",
+        "https://yokoso-shinjuku.com/area-tourism/east-sightseeing/inspyre-shinjuku/"
+      ],
+      "closed": "2021-03",
+      "sourceType": "corroborated_public_directory",
+      "reviewedAt": "2026-12-05",
+      "base": "7d5c0fdebf156270d54c568b687e0b12b256a507",
+      "record": {
+        "name": "InSPYre（インスパイヤ）",
+        "coord": [
+          35.695839,
+          139.7016
+        ],
+        "dist": "西武新宿駅より徒歩3分",
+        "desc": "新宿歌舞伎町の本格スパイ体験アトラクション。エージェントとしてレーザーを避け、暗号を解き10分以内にミッションを遂行する。",
+        "tags": [
+          "all",
+          "play"
+        ],
+        "image": "../images/観光地/InSPYre（インスパイヤ）.jpg",
+        "hours": "11:00～翌5:00／無休",
+        "fee": "1プレイ 1,000円（初回カード別途100円）",
+        "name_i18n": {
+          "ja": "InSPYre（インスパイヤ）",
+          "zh": "InSPYre",
+          "en": "InSPYre",
+          "ko": "인스파이어"
+        },
+        "desc_i18n": {
+          "ja": "新宿歌舞伎町の本格スパイ体験アトラクション。エージェントとしてレーザーを避け、暗号を解き10分以内にミッションを遂行する。",
+          "zh": "新宿歌舞伎町的正宗间谍体验游乐。作为特工避开激光、破解暗号，10分钟内完成任务。",
+          "en": "A real spy-experience attraction in Shinjuku Kabukicho; dodge lasers and crack codes to complete a mission within 10 minutes.",
+          "ko": "신주쿠 가부키초의 본격 스파이 체험 어트랙션. 요원이 되어 레이저를 피하고 암호를 풀어 10분 내 임무 수행."
+        },
+        "hours_i18n": {
+          "ja": "11:00～翌5:00／無休",
+          "zh": "11:00~次日5:00／无休",
+          "en": "11:00-05:00 next day / open",
+          "ko": "11:00~익일 5:00 / 무휴"
+        },
+        "fee_i18n": {
+          "ja": "1プレイ 1,000円（初回カード別途100円）",
+          "zh": "每局1000日元（首次办卡另付100日元）",
+          "en": "1,000 JPY per play (100 JPY card fee first visit)",
+          "ko": "1플레이 1,000엔(첫 카드 별도 100엔)"
+        },
+        "address": "東京都新宿区歌舞伎町1-20-1",
+        "businessStatus": "reported_closed",
+        "businessStatusSource": "https://www.timesclub.jp/sp/tanomachi_ex/tokyo/shinjuku/002.html"
+      },
+      "previousAudit": {
+        "name": "InSPYre（インスパイヤ）",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 0,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": [
+        181,
+        182,
+        183
+      ]
+    },
+    {
+      "name": "アミューズ カフェシアター",
+      "source": "https://www.livewalker.com/web/detail/22582",
+      "sources": [
+        "https://tabelog.com/tokyo/A1311/A131102/13170807/dtlmenu/",
+        "https://www.eventernote.com/places/11606"
+      ],
+      "closed": "2021-03-28",
+      "sourceType": "corroborated_public_directory",
+      "reviewedAt": "2026-12-05",
+      "base": "7d5c0fdebf156270d54c568b687e0b12b256a507",
+      "record": {
+        "name": "アミューズ カフェシアター",
+        "coord": [
+          35.713879,
+          139.793076
+        ],
+        "dist": "浅草駅 徒歩8分",
+        "desc": "浅草ドン・キホーテビル7階のカフェシアター。ショータイムにはスタッフがステージに上がり、昭和歌謡ショーを繰り広げる。",
+        "tags": [
+          "all",
+          "food",
+          "play"
+        ],
+        "image": "../images/観光地/アミューズ カフェシアター.jpg",
+        "hours": "公演により異なる(昼13:00～/夜19:00～)／不定休",
+        "fee": "ショーチャージ 5,400円〜（1ドリンク付）",
+        "name_i18n": {
+          "ja": "アミューズ カフェシアター",
+          "zh": "Amuse 咖啡剧场",
+          "en": "Amuse Cafe Theater",
+          "ko": "어뮤즈 카페씨어터"
+        },
+        "desc_i18n": {
+          "ja": "浅草ドン・キホーテビル7階のカフェシアター。ショータイムにはスタッフがステージに上がり、昭和歌謡ショーを繰り広げる。",
+          "zh": "浅草唐吉诃德大楼7层的咖啡剧场，演出时段员工登台献上昭和歌谣秀。",
+          "en": "A cafe-theater on the 7th floor of Asakusa's Don Quijote building, where staff take the stage for Showa pop shows.",
+          "ko": "아사쿠사 돈키호테 빌딩 7층 카페 극장. 쇼 타임에는 스태프가 무대에 올라 쇼와 가요쇼를 펼친다."
+        },
+        "hours_i18n": {
+          "ja": "公演により異なる(昼13:00～/夜19:00～)／不定休",
+          "zh": "因演出而异（日场13:00～／夜场19:00～）／不定期休息",
+          "en": "Varies by performance (matinee from 13:00 / evening from 19:00) / Irregular holidays",
+          "ko": "공연에 따라 다름(낮 13:00~/밤 19:00~) / 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "ショーチャージ 5,400円〜（1ドリンク付）",
+          "zh": "演出座位费 5,400日元起（含1杯饮品）",
+          "en": "Show charge from ¥5,400 (incl. 1 drink)",
+          "ko": "쇼 차지 5,400엔~(음료 1잔 포함)"
+        },
+        "address": "東京都台東区浅草2-10 ドン・キホーテビル7F",
+        "menu": [
+          {
+            "item": "ショーチャージ（1ドリンク付）",
+            "price": "5,400円",
+            "cover": "../images/観光地/アミューズ カフェシアター.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ショーチャージ（1ドリンク付）",
+            "zh": "演出座位费（含1杯饮品）",
+            "en": "Show charge (incl. 1 drink)",
+            "ko": "쇼 차지(음료 1잔 포함)"
+          }
+        ],
+        "businessStatus": "reported_closed",
+        "businessStatusSource": "https://www.livewalker.com/web/detail/22582"
+      },
+      "previousAudit": {
+        "name": "アミューズ カフェシアター",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 1,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": [
+        447,
+        448,
+        449
+      ]
     }
   ],
   "previousTotals": {
@@ -210,12 +363,13 @@
     "noteOnly": 154
   },
   "currentTotals": {
-    "shops": 281,
+    "shops": 279,
     "notes": 80,
     "verified": 17,
-    "unverified": 377,
+    "unverified": 376,
     "reviewedShops": 6,
     "reportedClosed": 0,
-    "noteOnly": 151
+    "noteOnly": 150,
+    "spots": 509
   }
 }
