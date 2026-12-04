@@ -32014,12 +32014,6 @@
     "ko": "삿포로",
     "en": "Sapporo"
   },
-  "JR-HakodateMain-010": {
-    "ja": "滝川",
-    "zh": "滝川",
-    "ko": "타키카와",
-    "en": "Takikawa"
-  },
   "Asahikawa": {
     "ja": "旭川",
     "zh": "旭川",
@@ -32031,30 +32025,6 @@
     "zh": "富良野",
     "ko": "후라노",
     "en": "Furano"
-  },
-  "JR-NemuroMain-004": {
-    "ja": "帯広",
-    "zh": "帯広",
-    "ko": "오비히로",
-    "en": "Obihiro"
-  },
-  "JR-NemuroMain-006": {
-    "ja": "釧路",
-    "zh": "釧路",
-    "ko": "쿠시로",
-    "en": "Kushiro"
-  },
-  "JR-NemuroMain-007": {
-    "ja": "厚岸",
-    "zh": "厚岸",
-    "ko": "앗케시",
-    "en": "Akkeshi"
-  },
-  "JR-NemuroMain-008": {
-    "ja": "根室",
-    "zh": "根室",
-    "ko": "네무로",
-    "en": "Nemuro"
   },
   "Tomakomai": {
     "ja": "苫小牧",
@@ -32175,12 +32145,6 @@
     "zh": "釧路湿原",
     "ko": "쿠시로시츠겐",
     "en": "Kushiroshitsugen"
-  },
-  "JR-SenmoMain-009": {
-    "ja": "東釧路",
-    "zh": "東釧路",
-    "ko": "히가시쿠시로",
-    "en": "Higashi-Kushiro"
   },
   "JR-SekihokuMain-001": {
     "ja": "新旭川",
@@ -32517,12 +32481,6 @@
     "zh": "新谷",
     "ko": "신타니",
     "en": "Shintani"
-  },
-  "JR-NemuroMain-005": {
-    "ja": "池田",
-    "zh": "池田",
-    "ko": "이케다(홋카이도)",
-    "en": "Ikeda (Hokkaido)"
   },
   "JRC-TokaidoCentral-025": {
     "ja": "島田",
@@ -34563,5 +34521,287 @@
     "zh": "室兰",
     "ko": "무로란",
     "en": "Muroran"
+  },
+  "Takikawa": {
+    "ja": "滝川",
+    "zh": "泷川",
+    "ko": "타키카와",
+    "en": "Takikawa"
+  },
+  "Akabira": {
+    "ja": "赤平",
+    "zh": "赤平",
+    "ko": "아카비라",
+    "en": "Akabira"
+  },
+  "Moshiri": {
+    "ja": "茂尻",
+    "zh": "茂尻",
+    "ko": "모시리",
+    "en": "Moshiri"
+  },
+  "Hiragishi-Hokkaido": {
+    "ja": "平岸",
+    "zh": "平岸",
+    "ko": "히라기시",
+    "en": "Hiragishi"
+  },
+  "Ashibetsu": {
+    "ja": "芦別",
+    "zh": "芦别",
+    "ko": "아시베쓰",
+    "en": "Ashibetsu"
+  },
+  "Kami-Ashibetsu": {
+    "ja": "上芦別",
+    "zh": "上芦别",
+    "ko": "가미아시베쓰",
+    "en": "Kami-Ashibetsu"
+  },
+  "Nokanan": {
+    "ja": "野花南",
+    "zh": "野花南",
+    "ko": "노카난",
+    "en": "Nokanan"
+  },
+  "Tokachi-Shimizu": {
+    "ja": "十勝清水",
+    "zh": "十胜清水",
+    "ko": "도카치시미즈",
+    "en": "Tokachi-Shimizu"
+  },
+  "Mikage-Hokkaido": {
+    "ja": "御影",
+    "zh": "御影",
+    "ko": "미카게",
+    "en": "Mikage"
+  },
+  "Memuro": {
+    "ja": "芽室",
+    "zh": "芽室",
+    "ko": "메무로",
+    "en": "Memuro"
+  },
+  "Taisei": {
+    "ja": "大成",
+    "zh": "大成",
+    "ko": "다이세이",
+    "en": "Taisei"
+  },
+  "Nishi-Obihiro": {
+    "ja": "西帯広",
+    "zh": "西带广",
+    "ko": "니시오비히로",
+    "en": "Nishi-Obihiro"
+  },
+  "Hakurindai": {
+    "ja": "柏林台",
+    "zh": "柏林台",
+    "ko": "하쿠린다이",
+    "en": "Hakurindai"
+  },
+  "Obihiro": {
+    "ja": "帯広",
+    "zh": "带广",
+    "ko": "오비히로",
+    "en": "Obihiro"
+  },
+  "Satsunai": {
+    "ja": "札内",
+    "zh": "札内",
+    "ko": "사쓰나이",
+    "en": "Satsunai"
+  },
+  "Makubetsu": {
+    "ja": "幕別",
+    "zh": "幕别",
+    "ko": "마쿠베쓰",
+    "en": "Makubetsu"
+  },
+  "Toshibetsu": {
+    "ja": "利別",
+    "zh": "利别",
+    "ko": "도시베쓰",
+    "en": "Toshibetsu"
+  },
+  "Ikeda-Hokkaido": {
+    "ja": "池田",
+    "zh": "池田",
+    "ko": "이케다",
+    "en": "Ikeda"
+  },
+  "Tofutsu": {
+    "ja": "十弗",
+    "zh": "十弗",
+    "ko": "도후쓰",
+    "en": "Tofutsu"
+  },
+  "Toyokoro": {
+    "ja": "豊頃",
+    "zh": "丰顷",
+    "ko": "도요코로",
+    "en": "Toyokoro"
+  },
+  "Shin-Yoshino": {
+    "ja": "新吉野",
+    "zh": "新吉野",
+    "ko": "신요시노",
+    "en": "Shin-Yoshino"
+  },
+  "Urahoro": {
+    "ja": "浦幌",
+    "zh": "浦幌",
+    "ko": "우라호로",
+    "en": "Urahoro"
+  },
+  "Atsunai": {
+    "ja": "厚内",
+    "zh": "厚内",
+    "ko": "아쓰나이",
+    "en": "Atsunai"
+  },
+  "Ombetsu": {
+    "ja": "音別",
+    "zh": "音别",
+    "ko": "온베쓰",
+    "en": "Ombetsu"
+  },
+  "Shiranuka": {
+    "ja": "白糠",
+    "zh": "白糠",
+    "ko": "시라누카",
+    "en": "Shiranuka"
+  },
+  "Nishi-Shoro": {
+    "ja": "西庶路",
+    "zh": "西庶路",
+    "ko": "니시쇼로",
+    "en": "Nishi-Shoro"
+  },
+  "Shoro": {
+    "ja": "庶路",
+    "zh": "庶路",
+    "ko": "쇼로",
+    "en": "Shoro"
+  },
+  "Otanoshike": {
+    "ja": "大楽毛",
+    "zh": "大乐毛",
+    "ko": "오타노시케",
+    "en": "Otanoshike"
+  },
+  "Shin-Otanoshike": {
+    "ja": "新大楽毛",
+    "zh": "新大乐毛",
+    "ko": "신오타노시케",
+    "en": "Shin-Otanoshike"
+  },
+  "Shin-Fuji-Hokkaido": {
+    "ja": "新富士",
+    "zh": "新富士",
+    "ko": "신후지",
+    "en": "Shin-Fuji"
+  },
+  "Kushiro": {
+    "ja": "釧路",
+    "zh": "钏路",
+    "ko": "쿠시로",
+    "en": "Kushiro"
+  },
+  "Higashi-Kushiro": {
+    "ja": "東釧路",
+    "zh": "東钏路",
+    "ko": "히가시쿠시로",
+    "en": "Higashi-Kushiro"
+  },
+  "Musa-Hokkaido": {
+    "ja": "武佐",
+    "zh": "武佐",
+    "ko": "무사",
+    "en": "Musa"
+  },
+  "Beppo": {
+    "ja": "別保",
+    "zh": "别保",
+    "ko": "벳포",
+    "en": "Beppo"
+  },
+  "Kami-Oboro": {
+    "ja": "上尾幌",
+    "zh": "上尾幌",
+    "ko": "가미오보로",
+    "en": "Kami-Oboro"
+  },
+  "Oboro": {
+    "ja": "尾幌",
+    "zh": "尾幌",
+    "ko": "오보로",
+    "en": "Oboro"
+  },
+  "Monshizu": {
+    "ja": "門静",
+    "zh": "门静",
+    "ko": "몬시즈",
+    "en": "Monshizu"
+  },
+  "Akkeshi": {
+    "ja": "厚岸",
+    "zh": "厚岸",
+    "ko": "앗케시",
+    "en": "Akkeshi"
+  },
+  "Chanai": {
+    "ja": "茶内",
+    "zh": "茶内",
+    "ko": "차나이",
+    "en": "Chanai"
+  },
+  "Hamanaka": {
+    "ja": "浜中",
+    "zh": "滨中",
+    "ko": "하마나카",
+    "en": "Hamanaka"
+  },
+  "Anebetsu": {
+    "ja": "姉別",
+    "zh": "姉别",
+    "ko": "아네베쓰",
+    "en": "Anebetsu"
+  },
+  "Attoko": {
+    "ja": "厚床",
+    "zh": "厚床",
+    "ko": "앗토코",
+    "en": "Attoko"
+  },
+  "Bettoga": {
+    "ja": "別当賀",
+    "zh": "别当贺",
+    "ko": "벳토가",
+    "en": "Bettoga"
+  },
+  "Ochiishi": {
+    "ja": "落石",
+    "zh": "落石",
+    "ko": "오치이시",
+    "en": "Ochiishi"
+  },
+  "Kombumori": {
+    "ja": "昆布盛",
+    "zh": "昆布盛",
+    "ko": "곤부모리",
+    "en": "Kombumori"
+  },
+  "Nishi-Wada": {
+    "ja": "西和田",
+    "zh": "西和田",
+    "ko": "니시와다",
+    "en": "Nishi-Wada"
+  },
+  "Nemuro": {
+    "ja": "根室",
+    "zh": "根室",
+    "ko": "네무로",
+    "en": "Nemuro"
   }
 }

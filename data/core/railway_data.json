@@ -16391,7 +16391,6 @@
     "JR-HakodateMain-005": {},
     "JR-HakodateMain-007": {},
     "JR-HakodateMain-008": {},
-    "JR-HakodateMain-010": {},
     "Asahikawa": {
       "lat": 43.763611,
       "lng": 142.358056
@@ -16400,10 +16399,6 @@
       "lat": 43.346872,
       "lng": 142.391281
     },
-    "JR-NemuroMain-004": {},
-    "JR-NemuroMain-006": {},
-    "JR-NemuroMain-007": {},
-    "JR-NemuroMain-008": {},
     "Tomakomai": {
       "lat": 42.63981507,
       "lng": 141.59674254
@@ -16439,7 +16434,6 @@
     "JR-SenmoMain-006": {},
     "JR-SenmoMain-007": {},
     "JR-SenmoMain-008": {},
-    "JR-SenmoMain-009": {},
     "JR-SekihokuMain-001": {},
     "JR-SekihokuMain-002": {},
     "JR-SekihokuMain-003": {},
@@ -16505,7 +16499,6 @@
     "JR-Uchiko-001": {},
     "JR-Uchiko-002": {},
     "JR-Uchiko-003": {},
-    "JR-NemuroMain-005": {},
     "JRC-TokaidoCentral-025": {
       "lat": 34.83015,
       "lng": 138.173425
@@ -18149,6 +18142,194 @@
     "Muroran": {
       "lat": 42.317992,
       "lng": 140.974447
+    },
+    "Takikawa": {
+      "lat": 43.555139,
+      "lng": 141.901194
+    },
+    "Akabira": {
+      "lat": 43.555158,
+      "lng": 142.048667
+    },
+    "Moshiri": {
+      "lat": 43.537306,
+      "lng": 142.082214
+    },
+    "Hiragishi-Hokkaido": {
+      "lat": 43.5414,
+      "lng": 142.123883
+    },
+    "Ashibetsu": {
+      "lat": 43.516647,
+      "lng": 142.184519
+    },
+    "Kami-Ashibetsu": {
+      "lat": 43.48885,
+      "lng": 142.211061
+    },
+    "Nokanan": {
+      "lat": 43.474303,
+      "lng": 142.261789
+    },
+    "Tokachi-Shimizu": {
+      "lat": 43.013797,
+      "lng": 142.879789
+    },
+    "Mikage-Hokkaido": {
+      "lat": 42.942419,
+      "lng": 142.935739
+    },
+    "Memuro": {
+      "lat": 42.910022,
+      "lng": 143.048336
+    },
+    "Taisei": {
+      "lat": 42.918822,
+      "lng": 143.07145
+    },
+    "Nishi-Obihiro": {
+      "lat": 42.924117,
+      "lng": 143.125425
+    },
+    "Hakurindai": {
+      "lat": 42.928853,
+      "lng": 143.1645
+    },
+    "Obihiro": {
+      "lat": 42.918,
+      "lng": 143.202056
+    },
+    "Satsunai": {
+      "lat": 42.912697,
+      "lng": 143.256247
+    },
+    "Makubetsu": {
+      "lat": 42.907844,
+      "lng": 143.359197
+    },
+    "Toshibetsu": {
+      "lat": 42.934678,
+      "lng": 143.424369
+    },
+    "Ikeda-Hokkaido": {
+      "lat": 42.921456,
+      "lng": 143.453136
+    },
+    "Tofutsu": {
+      "lat": 42.855739,
+      "lng": 143.500808
+    },
+    "Toyokoro": {
+      "lat": 42.817533,
+      "lng": 143.538639
+    },
+    "Shin-Yoshino": {
+      "lat": 42.778239,
+      "lng": 143.608261
+    },
+    "Urahoro": {
+      "lat": 42.810492,
+      "lng": 143.651503
+    },
+    "Atsunai": {
+      "lat": 42.809539,
+      "lng": 143.814389
+    },
+    "Ombetsu": {
+      "lat": 42.889053,
+      "lng": 143.931767
+    },
+    "Shiranuka": {
+      "lat": 42.956161,
+      "lng": 144.076878
+    },
+    "Nishi-Shoro": {
+      "lat": 42.976139,
+      "lng": 144.129825
+    },
+    "Shoro": {
+      "lat": 42.983639,
+      "lng": 144.149986
+    },
+    "Otanoshike": {
+      "lat": 43.009325,
+      "lng": 144.27265
+    },
+    "Shin-Otanoshike": {
+      "lat": 43.009422,
+      "lng": 144.294678
+    },
+    "Shin-Fuji-Hokkaido": {
+      "lat": 43.001786,
+      "lng": 144.349836
+    },
+    "Kushiro": {
+      "lat": 42.99025,
+      "lng": 144.38225
+    },
+    "Higashi-Kushiro": {
+      "lat": 42.995436,
+      "lng": 144.411536
+    },
+    "Musa-Hokkaido": {
+      "lat": 42.991761,
+      "lng": 144.425675
+    },
+    "Beppo": {
+      "lat": 42.994392,
+      "lng": 144.469611
+    },
+    "Kami-Oboro": {
+      "lat": 43.032908,
+      "lng": 144.612419
+    },
+    "Oboro": {
+      "lat": 43.018472,
+      "lng": 144.703864
+    },
+    "Monshizu": {
+      "lat": 43.057556,
+      "lng": 144.782728
+    },
+    "Akkeshi": {
+      "lat": 43.056247,
+      "lng": 144.841217
+    },
+    "Chanai": {
+      "lat": 43.129281,
+      "lng": 145.027997
+    },
+    "Hamanaka": {
+      "lat": 43.157539,
+      "lng": 145.099658
+    },
+    "Anebetsu": {
+      "lat": 43.196181,
+      "lng": 145.195056
+    },
+    "Attoko": {
+      "lat": 43.228211,
+      "lng": 145.252369
+    },
+    "Bettoga": {
+      "lat": 43.218428,
+      "lng": 145.423592
+    },
+    "Ochiishi": {
+      "lat": 43.198361,
+      "lng": 145.5195
+    },
+    "Kombumori": {
+      "lat": 43.228592,
+      "lng": 145.542444
+    },
+    "Nishi-Wada": {
+      "lat": 43.268028,
+      "lng": 145.541867
+    },
+    "Nemuro": {
+      "lat": 43.326922,
+      "lng": 145.582708
     }
   },
   "lines": {
@@ -55147,7 +55328,7 @@
         "JR-HakodateMain-007",
         "JR-HakodateMain-008",
         "Iwamizawa",
-        "JR-HakodateMain-010",
+        "Takikawa",
         "Asahikawa"
       ],
       "durations": [
@@ -55170,6 +55351,13 @@
           "type": "in",
           "note": "",
           "toStation": "Asahikawa"
+        },
+        {
+          "station": "Takikawa",
+          "lineId": "NemuroMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Takikawa"
         }
       ],
       "serviceBoundaries": [],
@@ -55194,7 +55382,7 @@
       "nameJa": "根室本線",
       "nameEn": "Nemuro Main Line",
       "nameZh": "根室本线",
-      "nameKo": "Nemuro Main Line",
+      "nameKo": "네무로 본선",
       "name": "根室本線",
       "code": "K",
       "color": "#a7213a",
@@ -55202,45 +55390,99 @@
       "region": "Hokkaido Area",
       "type": "straight",
       "image": "",
-      "durationTotalMin": 362,
+      "durationTotalMin": null,
       "branchOf": null,
       "stations": [
-        "JR-HakodateMain-010",
+        "Takikawa",
+        "Akabira",
+        "Moshiri",
+        "Hiragishi-Hokkaido",
+        "Ashibetsu",
+        "Kami-Ashibetsu",
+        "Nokanan",
         "Furano",
         "Shintoku",
-        "JR-NemuroMain-004",
-        "JR-NemuroMain-005",
-        "JR-NemuroMain-006",
-        "JR-NemuroMain-007",
-        "JR-NemuroMain-008"
+        "Tokachi-Shimizu",
+        "Mikage-Hokkaido",
+        "Memuro",
+        "Taisei",
+        "Nishi-Obihiro",
+        "Hakurindai",
+        "Obihiro",
+        "Satsunai",
+        "Makubetsu",
+        "Toshibetsu",
+        "Ikeda-Hokkaido",
+        "Tofutsu",
+        "Toyokoro",
+        "Shin-Yoshino",
+        "Urahoro",
+        "Atsunai",
+        "Ombetsu",
+        "Shiranuka",
+        "Nishi-Shoro",
+        "Shoro",
+        "Otanoshike",
+        "Shin-Otanoshike",
+        "Shin-Fuji-Hokkaido",
+        "Kushiro",
+        "Higashi-Kushiro",
+        "Musa-Hokkaido",
+        "Beppo",
+        "Kami-Oboro",
+        "Oboro",
+        "Monshizu",
+        "Akkeshi",
+        "Chanai",
+        "Hamanaka",
+        "Anebetsu",
+        "Attoko",
+        "Bettoga",
+        "Ochiishi",
+        "Kombumori",
+        "Nishi-Wada",
+        "Nemuro"
       ],
-      "durations": [
-        52,
-        52,
-        52,
-        52,
-        52,
-        51,
-        51
-      ],
+      "durations": [],
       "throughServices": [],
       "transferStations": [
+        {
+          "station": "Takikawa",
+          "lineId": "HakodateMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Takikawa"
+        },
         {
           "station": "Furano",
           "lineId": "Furano",
           "type": "in",
           "note": "",
           "toStation": "Furano"
+        },
+        {
+          "station": "Shintoku",
+          "lineId": "Sekisho",
+          "type": "in",
+          "note": "",
+          "toStation": "Shintoku"
+        },
+        {
+          "station": "Higashi-Kushiro",
+          "lineId": "SenmoMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Higashi-Kushiro"
         }
       ],
       "serviceBoundaries": [],
-      "sourceQuality": "topology_verified_times_approximate",
+      "sourceQuality": "official_station_order_third_party_coords",
       "timetableDataStatus": "station_topology_only",
       "presentation": {
         "nameJa": "根室本線",
         "nameZh": "根室本线",
         "nameEn": "Nemuro Main Line",
-        "nameKo": "Nemuro Main Line",
+        "nameKo": "네무로 본선",
         "color": "#a7213a",
         "code": "K",
         "order": 3,
@@ -55252,9 +55494,28 @@
       },
       "serviceStatus": "partial",
       "topologyAudit": {
-        "reason": "富良野〜新得は2024年4月1日廃止。鉄道経路を生成しない。残存区間の駅トポロジーは未再構築。",
-        "sourceQuality": "official_route_scope_with_current_service_note",
-        "officialOperatingScopeSource": "https://www.jrhokkaido.co.jp/corporate/company/com_02.html"
+        "verifiedDate": "2026-12-04",
+        "operatingScopeSource": "https://www.jrhokkaido.co.jp/corporate/company/com_02.html",
+        "stationOrderSources": [
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2901",
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2911",
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2931"
+        ],
+        "coordinateSource": "https://www.desktoptetsu.com/jr-stations.htm",
+        "operatingDistanceKm": 362.1,
+        "reason": "Furano–Shintoku permanently abolished 2024-04-01; no rail edge, no fabricated timings or train/vehicle admission.",
+        "segments": [
+          {
+            "from": "Takikawa",
+            "to": "Furano",
+            "stations": 8
+          },
+          {
+            "from": "Shintoku",
+            "to": "Nemuro",
+            "stations": 41
+          }
+        ]
       },
       "topologyBreaks": [
         {
@@ -55778,7 +56039,7 @@
         "JR-SenmoMain-006",
         "JR-SenmoMain-007",
         "JR-SenmoMain-008",
-        "JR-SenmoMain-009"
+        "Higashi-Kushiro"
       ],
       "durations": [
         21,
@@ -55791,7 +56052,15 @@
         20
       ],
       "throughServices": [],
-      "transferStations": [],
+      "transferStations": [
+        {
+          "station": "Higashi-Kushiro",
+          "lineId": "NemuroMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Higashi-Kushiro"
+        }
+      ],
       "serviceBoundaries": [],
       "sourceQuality": "topology_verified_times_approximate",
       "timetableDataStatus": "station_topology_only",
@@ -61533,14 +61802,14 @@
     "長万部": "Oshamambe",
     "小樽": "JR-HakodateMain-007",
     "岩見沢": "Iwamizawa",
-    "滝川": "JR-HakodateMain-010",
+    "滝川": "Takikawa",
     "旭川": "Asahikawa",
     "富良野": "Furano",
     "新得": "Shintoku",
-    "帯広": "JR-NemuroMain-004",
-    "釧路": "JR-NemuroMain-006",
-    "厚岸": "JR-NemuroMain-007",
-    "根室": "JR-NemuroMain-008",
+    "帯広": "Obihiro",
+    "釧路": "Kushiro",
+    "厚岸": "Akkeshi",
+    "根室": "Nemuro",
     "新札幌": "Shin-Sapporo",
     "北広島": "Kita-Hiroshima",
     "恵庭": "Eniwa",
@@ -61575,7 +61844,7 @@
     "標茶": "JR-SenmoMain-006",
     "茅沼": "JR-SenmoMain-007",
     "釧路湿原": "JR-SenmoMain-008",
-    "東釧路": "JR-SenmoMain-009",
+    "東釧路": "Higashi-Kushiro",
     "新旭川": "JR-SekihokuMain-001",
     "上川": "JR-SekihokuMain-002",
     "白滝": "JR-SekihokuMain-003",
@@ -61957,7 +62226,46 @@
     "志文": "Shibun",
     "輪西": "Wanishi",
     "御崎（北海道）": "Misaki-Hokkaido",
-    "母恋": "Bokoi"
+    "母恋": "Bokoi",
+    "赤平": "Akabira",
+    "茂尻": "Moshiri",
+    "平岸": "Hiragishi-Hokkaido",
+    "芦別": "Ashibetsu",
+    "上芦別": "Kami-Ashibetsu",
+    "野花南": "Nokanan",
+    "十勝清水": "Tokachi-Shimizu",
+    "御影": "Mikage-Hokkaido",
+    "芽室": "Memuro",
+    "大成": "Taisei",
+    "西帯広": "Nishi-Obihiro",
+    "柏林台": "Hakurindai",
+    "札内": "Satsunai",
+    "幕別": "Makubetsu",
+    "利別": "Toshibetsu",
+    "十弗": "Tofutsu",
+    "豊頃": "Toyokoro",
+    "新吉野": "Shin-Yoshino",
+    "浦幌": "Urahoro",
+    "厚内": "Atsunai",
+    "音別": "Ombetsu",
+    "白糠": "Shiranuka",
+    "西庶路": "Nishi-Shoro",
+    "庶路": "Shoro",
+    "大楽毛": "Otanoshike",
+    "新大楽毛": "Shin-Otanoshike",
+    "武佐": "Musa-Hokkaido",
+    "別保": "Beppo",
+    "上尾幌": "Kami-Oboro",
+    "尾幌": "Oboro",
+    "門静": "Monshizu",
+    "茶内": "Chanai",
+    "浜中": "Hamanaka",
+    "姉別": "Anebetsu",
+    "厚床": "Attoko",
+    "別当賀": "Bettoga",
+    "落石": "Ochiishi",
+    "昆布盛": "Kombumori",
+    "西和田": "Nishi-Wada"
   },
   "stationLines": {
     "Omiya": [
@@ -75830,10 +76138,6 @@
     "JR-Hisatsu-006": [
       "Hisatsu"
     ],
-    "JR-HakodateMain-010": [
-      "NemuroMain",
-      "HakodateMain"
-    ],
     "Asahikawa": [
       "Furano",
       "SoyaMain",
@@ -75906,9 +76210,6 @@
       "SenmoMain"
     ],
     "JR-SenmoMain-008": [
-      "SenmoMain"
-    ],
-    "JR-SenmoMain-009": [
       "SenmoMain"
     ],
     "JR-SekihokuMain-001": [
@@ -77012,21 +77313,6 @@
     "Hokkaido-Iryodaigaku": [
       "Sassho"
     ],
-    "JR-NemuroMain-004": [
-      "NemuroMain"
-    ],
-    "JR-NemuroMain-005": [
-      "NemuroMain"
-    ],
-    "JR-NemuroMain-006": [
-      "NemuroMain"
-    ],
-    "JR-NemuroMain-007": [
-      "NemuroMain"
-    ],
-    "JR-NemuroMain-008": [
-      "NemuroMain"
-    ],
     "Shiroishi-Hokkaido": [
       "Chitose"
     ],
@@ -77222,6 +77508,149 @@
     ],
     "Muroran": [
       "MuroranBranch"
+    ],
+    "Takikawa": [
+      "HakodateMain",
+      "NemuroMain"
+    ],
+    "Higashi-Kushiro": [
+      "SenmoMain",
+      "NemuroMain"
+    ],
+    "Akabira": [
+      "NemuroMain"
+    ],
+    "Moshiri": [
+      "NemuroMain"
+    ],
+    "Hiragishi-Hokkaido": [
+      "NemuroMain"
+    ],
+    "Ashibetsu": [
+      "NemuroMain"
+    ],
+    "Kami-Ashibetsu": [
+      "NemuroMain"
+    ],
+    "Nokanan": [
+      "NemuroMain"
+    ],
+    "Tokachi-Shimizu": [
+      "NemuroMain"
+    ],
+    "Mikage-Hokkaido": [
+      "NemuroMain"
+    ],
+    "Memuro": [
+      "NemuroMain"
+    ],
+    "Taisei": [
+      "NemuroMain"
+    ],
+    "Nishi-Obihiro": [
+      "NemuroMain"
+    ],
+    "Hakurindai": [
+      "NemuroMain"
+    ],
+    "Obihiro": [
+      "NemuroMain"
+    ],
+    "Satsunai": [
+      "NemuroMain"
+    ],
+    "Makubetsu": [
+      "NemuroMain"
+    ],
+    "Toshibetsu": [
+      "NemuroMain"
+    ],
+    "Ikeda-Hokkaido": [
+      "NemuroMain"
+    ],
+    "Tofutsu": [
+      "NemuroMain"
+    ],
+    "Toyokoro": [
+      "NemuroMain"
+    ],
+    "Shin-Yoshino": [
+      "NemuroMain"
+    ],
+    "Urahoro": [
+      "NemuroMain"
+    ],
+    "Atsunai": [
+      "NemuroMain"
+    ],
+    "Ombetsu": [
+      "NemuroMain"
+    ],
+    "Shiranuka": [
+      "NemuroMain"
+    ],
+    "Nishi-Shoro": [
+      "NemuroMain"
+    ],
+    "Shoro": [
+      "NemuroMain"
+    ],
+    "Otanoshike": [
+      "NemuroMain"
+    ],
+    "Shin-Otanoshike": [
+      "NemuroMain"
+    ],
+    "Shin-Fuji-Hokkaido": [
+      "NemuroMain"
+    ],
+    "Kushiro": [
+      "NemuroMain"
+    ],
+    "Musa-Hokkaido": [
+      "NemuroMain"
+    ],
+    "Beppo": [
+      "NemuroMain"
+    ],
+    "Kami-Oboro": [
+      "NemuroMain"
+    ],
+    "Oboro": [
+      "NemuroMain"
+    ],
+    "Monshizu": [
+      "NemuroMain"
+    ],
+    "Akkeshi": [
+      "NemuroMain"
+    ],
+    "Chanai": [
+      "NemuroMain"
+    ],
+    "Hamanaka": [
+      "NemuroMain"
+    ],
+    "Anebetsu": [
+      "NemuroMain"
+    ],
+    "Attoko": [
+      "NemuroMain"
+    ],
+    "Bettoga": [
+      "NemuroMain"
+    ],
+    "Ochiishi": [
+      "NemuroMain"
+    ],
+    "Kombumori": [
+      "NemuroMain"
+    ],
+    "Nishi-Wada": [
+      "NemuroMain"
+    ],
+    "Nemuro": [
+      "NemuroMain"
     ]
   },
   "lineStationOrder": {
@@ -82938,18 +83367,59 @@
       "JR-HakodateMain-007": 6,
       "JR-HakodateMain-008": 7,
       "Iwamizawa": 8,
-      "JR-HakodateMain-010": 9,
+      "Takikawa": 9,
       "Asahikawa": 10
     },
     "NemuroMain": {
-      "JR-HakodateMain-010": 0,
-      "Furano": 1,
-      "Shintoku": 2,
-      "JR-NemuroMain-004": 3,
-      "JR-NemuroMain-005": 4,
-      "JR-NemuroMain-006": 5,
-      "JR-NemuroMain-007": 6,
-      "JR-NemuroMain-008": 7
+      "Takikawa": 0,
+      "Akabira": 1,
+      "Moshiri": 2,
+      "Hiragishi-Hokkaido": 3,
+      "Ashibetsu": 4,
+      "Kami-Ashibetsu": 5,
+      "Nokanan": 6,
+      "Furano": 7,
+      "Shintoku": 8,
+      "Tokachi-Shimizu": 9,
+      "Mikage-Hokkaido": 10,
+      "Memuro": 11,
+      "Taisei": 12,
+      "Nishi-Obihiro": 13,
+      "Hakurindai": 14,
+      "Obihiro": 15,
+      "Satsunai": 16,
+      "Makubetsu": 17,
+      "Toshibetsu": 18,
+      "Ikeda-Hokkaido": 19,
+      "Tofutsu": 20,
+      "Toyokoro": 21,
+      "Shin-Yoshino": 22,
+      "Urahoro": 23,
+      "Atsunai": 24,
+      "Ombetsu": 25,
+      "Shiranuka": 26,
+      "Nishi-Shoro": 27,
+      "Shoro": 28,
+      "Otanoshike": 29,
+      "Shin-Otanoshike": 30,
+      "Shin-Fuji-Hokkaido": 31,
+      "Kushiro": 32,
+      "Higashi-Kushiro": 33,
+      "Musa-Hokkaido": 34,
+      "Beppo": 35,
+      "Kami-Oboro": 36,
+      "Oboro": 37,
+      "Monshizu": 38,
+      "Akkeshi": 39,
+      "Chanai": 40,
+      "Hamanaka": 41,
+      "Anebetsu": 42,
+      "Attoko": 43,
+      "Bettoga": 44,
+      "Ochiishi": 45,
+      "Kombumori": 46,
+      "Nishi-Wada": 47,
+      "Nemuro": 48
     },
     "Chitose": {
       "Shiroishi-Hokkaido": 0,
@@ -83060,7 +83530,7 @@
       "JR-SenmoMain-006": 5,
       "JR-SenmoMain-007": 6,
       "JR-SenmoMain-008": 7,
-      "JR-SenmoMain-009": 8
+      "Higashi-Kushiro": 8
     },
     "SekihokuMain": {
       "JR-SekihokuMain-001": 0,

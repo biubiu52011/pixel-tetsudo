@@ -19,7 +19,7 @@ test('JR Hokkaido, Shikoku and Hisatsu topology is registered without fabricated
     assert.ok(line.stations.length >= 2, id);
     // The reconstructed Furano topology has no verified running times.
     // Do not invent per-segment durations simply to satisfy a legacy assertion.
-    if (['Furano', 'Sekisho', 'Sassho', 'Chitose', 'MuroranMain'].includes(id)) {
+    if (['Furano', 'Sekisho', 'Sassho', 'Chitose', 'MuroranMain', 'NemuroMain'].includes(id)) {
       assert.deepEqual(line.durations, [], id);
       assert.equal(line.durationTotalMin, null, id);
       assert.equal(line.sourceQuality, 'official_station_order_third_party_coords', id);
@@ -120,4 +120,13 @@ test('L-04D: branch canonical station membership and runtime gates', () => {
   order.forEach((s,i)=>{assert.equal(data.lineStationOrder[id][s],i);assert.ok(data.stationLines[s].includes(id));assert.ok(i18n[s]);assert.ok(Number.isFinite(data.stations[s].lat)&&Number.isFinite(data.stations[s].lng));});
   assert.ok(order.slice(1).every(s=>!trunk.stations.includes(s)));
  }
+});
+
+test('L-04E: NemuroMain current 49 stations, distinct namesakes and permanent gap', () => {
+ const line=data.lines.NemuroMain;
+ assert.deepEqual(line.stations,["Takikawa","Akabira","Moshiri","Hiragishi-Hokkaido","Ashibetsu","Kami-Ashibetsu","Nokanan","Furano","Shintoku","Tokachi-Shimizu","Mikage-Hokkaido","Memuro","Taisei","Nishi-Obihiro","Hakurindai","Obihiro","Satsunai","Makubetsu","Toshibetsu","Ikeda-Hokkaido","Tofutsu","Toyokoro","Shin-Yoshino","Urahoro","Atsunai","Ombetsu","Shiranuka","Nishi-Shoro","Shoro","Otanoshike","Shin-Otanoshike","Shin-Fuji-Hokkaido","Kushiro","Higashi-Kushiro","Musa-Hokkaido","Beppo","Kami-Oboro","Oboro","Monshizu","Akkeshi","Chanai","Hamanaka","Anebetsu","Attoko","Bettoga","Ochiishi","Kombumori","Nishi-Wada","Nemuro"]);
+ assert.deepEqual(line.topologyBreaks,[{from:'Furano',to:'Shintoku',reason:'permanently-abolished-2024-04-01'}]);
+ assert.ok(line.stations.every(st=>Number.isFinite(data.stations[st]?.lat)&&Number.isFinite(data.stations[st]?.lng)));
+ assert.ok(data.stationLines.Takikawa.includes('HakodateMain')); assert.ok(data.stationLines['Higashi-Kushiro'].includes('SenmoMain'));
+ assert.ok(!line.stations.includes('Ikeda')&&!line.stations.includes('Shin-Fuji'));
 });

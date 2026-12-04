@@ -1062,6 +1062,13 @@
       "sql_planned_fallback_enabled": true
     },
     {
+      "id": "NemuroMain",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "NewShuttle",
       "timetable_operator": "SaitamaNewUrbanTransit",
       "timetable_api_enabled": false,
@@ -8285,6 +8292,57 @@
       "Misaki-Hokkaido",
       "Bokoi",
       "Muroran"
+    ],
+    "NemuroMain": [
+      "Takikawa",
+      "Akabira",
+      "Moshiri",
+      "Hiragishi-Hokkaido",
+      "Ashibetsu",
+      "Kami-Ashibetsu",
+      "Nokanan",
+      "Furano",
+      "Shintoku",
+      "Tokachi-Shimizu",
+      "Mikage-Hokkaido",
+      "Memuro",
+      "Taisei",
+      "Nishi-Obihiro",
+      "Hakurindai",
+      "Obihiro",
+      "Satsunai",
+      "Makubetsu",
+      "Toshibetsu",
+      "Ikeda-Hokkaido",
+      "Tofutsu",
+      "Toyokoro",
+      "Shin-Yoshino",
+      "Urahoro",
+      "Atsunai",
+      "Ombetsu",
+      "Shiranuka",
+      "Nishi-Shoro",
+      "Shoro",
+      "Otanoshike",
+      "Shin-Otanoshike",
+      "Shin-Fuji-Hokkaido",
+      "Kushiro",
+      "Higashi-Kushiro",
+      "Musa-Hokkaido",
+      "Beppo",
+      "Kami-Oboro",
+      "Oboro",
+      "Monshizu",
+      "Akkeshi",
+      "Chanai",
+      "Hamanaka",
+      "Anebetsu",
+      "Attoko",
+      "Bettoga",
+      "Ochiishi",
+      "Kombumori",
+      "Nishi-Wada",
+      "Nemuro"
     ]
   },
   "vehicle_image_assets": [
@@ -15704,6 +15762,14 @@
         "line_stations.MuroranBranch"
       ],
       "source": "Production SQL readback: seven station occurrences, all three runtime authorization flags false. Existing historical rows unchanged."
+    },
+    {
+      "date": "2026-12-04",
+      "scope": [
+        "railway_lines.NemuroMain",
+        "line_stations.NemuroMain"
+      ],
+      "source": "Production SQL readback: 49 ordered stations and coordinates, all three runtime authorization flags false; other rows unchanged."
     }
   ]
 }
