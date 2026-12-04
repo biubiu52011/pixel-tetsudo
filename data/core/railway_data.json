@@ -20498,8 +20498,9 @@
         {
           "station": "Higashi-Matsudo",
           "lineId": "Hokuso",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "toStation": "Higashi-Matsudo"
         }
       ],
       "nameZh": "武藏野线",
@@ -27924,7 +27925,8 @@
           "station": "Keisei-Takasago",
           "lineId": "Hokuso",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Keisei-Takasago"
         }
       ],
       "nameZh": "本线",
@@ -32400,7 +32402,8 @@
           "station": "Ito",
           "lineId": "Izukyu",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Ito"
         }
       ],
       "nameZh": "伊东线",
@@ -35287,8 +35290,9 @@
         {
           "station": "Shin-Kamagaya",
           "lineId": "Hokuso",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "toStation": "Shin-Kamagaya"
         }
       ],
       "nameZh": "东武都市公园线",
@@ -37215,7 +37219,8 @@
           "station": "Kita-Yamagata",
           "lineId": "Aterazawa",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Kita-Yamagata"
         }
       ],
       "nameZh": "仙山线",
@@ -39496,7 +39501,8 @@
           "station": "Kita-Yamagata",
           "lineId": "Aterazawa",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Kita-Yamagata"
         }
       ],
       "nameZh": "山形线",
@@ -41381,8 +41387,9 @@
         {
           "station": "Keisei-Takasago",
           "lineId": "Hokuso",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "toStation": "Keisei-Takasago"
         }
       ],
       "nameZh": "金町线",
@@ -41562,31 +41569,36 @@
           "station": "Keisei-Takasago",
           "lineId": "Hokuso",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Keisei-Takasago"
         },
         {
           "station": "Higashi-Matsudo",
           "lineId": "Hokuso",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Higashi-Matsudo"
         },
         {
           "station": "Shin-Kamagaya",
           "lineId": "Hokuso",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Shin-Kamagaya"
         },
         {
           "station": "Chiba-Newtown-Chuo",
           "lineId": "Hokuso",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Chiba-Newtown-Chuo"
         },
         {
           "station": "Inba-Nihon-Idai",
           "lineId": "Hokuso",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Inba-Nihon-Idai"
         }
       ],
       "nameZh": "成田机场Access线",
@@ -56134,8 +56146,9 @@
         {
           "station": "Shin-Kamagaya",
           "lineId": "Hokuso",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "toStation": "Shin-Kamagaya"
         }
       ],
       "sourceQuality": "topology_verified_times_approximate",
@@ -57033,61 +57046,71 @@
           "station": "Keisei-Takasago",
           "lineId": "Keisei",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Keisei-Takasago"
         },
         {
           "station": "Keisei-Takasago",
           "lineId": "KeiseiKanamachi",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "toStation": "Keisei-Takasago"
         },
         {
           "station": "Keisei-Takasago",
           "lineId": "NaritaSkyAccess",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Keisei-Takasago"
         },
         {
           "station": "Higashi-Matsudo",
           "lineId": "Musashino",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "toStation": "Higashi-Matsudo"
         },
         {
           "station": "Higashi-Matsudo",
           "lineId": "NaritaSkyAccess",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Higashi-Matsudo"
         },
         {
           "station": "Shin-Kamagaya",
           "lineId": "NaritaSkyAccess",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Shin-Kamagaya"
         },
         {
           "station": "Shin-Kamagaya",
           "lineId": "Noda",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "toStation": "Shin-Kamagaya"
         },
         {
           "station": "Shin-Kamagaya",
           "lineId": "KeiseiMatsudo",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "toStation": "Shin-Kamagaya"
         },
         {
           "station": "Chiba-Newtown-Chuo",
           "lineId": "NaritaSkyAccess",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Chiba-Newtown-Chuo"
         },
         {
           "station": "Inba-Nihon-Idai",
           "lineId": "NaritaSkyAccess",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Inba-Nihon-Idai"
         }
       ],
       "presentation": {
@@ -57156,7 +57179,8 @@
           "station": "Ito",
           "lineId": "Ito",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Ito"
         }
       ],
       "presentation": {
@@ -57218,13 +57242,15 @@
           "station": "Kita-Yamagata",
           "lineId": "Senzan",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Kita-Yamagata"
         },
         {
           "station": "Kita-Yamagata",
           "lineId": "Yamagata",
           "type": "in",
-          "note": ""
+          "note": "",
+          "toStation": "Kita-Yamagata"
         }
       ],
       "presentation": {

@@ -134,7 +134,8 @@ test('Keisei Matsudo: verified station topology, translations and transfer bound
     assert.ok(Number.isFinite(d.stations[station].lat)&&Number.isFinite(d.stations[station].lng));
     for(const lang of ['ja','zh','ko','en']) assert.ok(names[station][lang]);
   }
-  assert.equal(l.transferStations.length,10);
+  assert.equal(l.transferStations.length,11);
+  assert.ok(l.transferStations.some(t=>t.station==='Shin-Kamagaya' && t.lineId==='Hokuso' && t.toStation==='Shin-Kamagaya' && t.type==='out'));
   for(const t of l.transferStations) assert.ok(d.lines[t.lineId].transferStations.some(x=>x.station===t.toStation && x.lineId===id && x.toStation===t.station));
   assert.ok(l.transferStations.some(t=>t.station==='Yabashira' && t.toStation==='Shin-Yahashira' && t.type==='out'));
 });
