@@ -32032,13 +32032,13 @@
     "ko": "타키카와",
     "en": "Takikawa"
   },
-  "JR-HakodateMain-011": {
+  "Asahikawa": {
     "ja": "旭川",
     "zh": "旭川",
     "ko": "아사히카와",
     "en": "Asahikawa"
   },
-  "JR-NemuroMain-002": {
+  "Furano": {
     "ja": "富良野",
     "zh": "富良野",
     "ko": "후라노",
@@ -32164,25 +32164,25 @@
     "ko": "토마무",
     "en": "Tomamu"
   },
-  "JR-Furano-002": {
+  "Kaguraoka": {
     "ja": "神楽岡",
-    "zh": "神楽岡",
+    "zh": "神乐冈",
     "ko": "카구라오카",
     "en": "Kaguraoka"
   },
-  "JR-Furano-003": {
+  "Biei": {
     "ja": "美瑛",
     "zh": "美瑛",
     "ko": "비에이",
     "en": "Biei"
   },
-  "JR-Furano-004": {
+  "Kami-Furano": {
     "ja": "上富良野",
     "zh": "上富良野",
     "ko": "카미후라노",
     "en": "Kami-Furano"
   },
-  "JR-Furano-005": {
+  "Naka-Furano": {
     "ja": "中富良野",
     "zh": "中富良野",
     "ko": "나카후라노",
@@ -34155,5 +34155,71 @@
     "zh": "左泽",
     "ko": "아테라자와",
     "en": "Aterazawa"
+  },
+  "Midorigaoka-Asahikawa": {
+    "ja": "緑が丘",
+    "zh": "绿丘",
+    "ko": "미도리가오카",
+    "en": "Midorigaoka"
+  },
+  "Nishi-Goryo": {
+    "ja": "西御料",
+    "zh": "西御料",
+    "ko": "니시고료",
+    "en": "Nishi-Goryo"
+  },
+  "Nishi-Mizuho": {
+    "ja": "西瑞穂",
+    "zh": "西瑞穗",
+    "ko": "니시미즈호",
+    "en": "Nishi-Mizuho"
+  },
+  "Nishi-Kagura": {
+    "ja": "西神楽",
+    "zh": "西神乐",
+    "ko": "니시카구라",
+    "en": "Nishi-Kagura"
+  },
+  "Nishi-Seiwa": {
+    "ja": "西聖和",
+    "zh": "西圣和",
+    "ko": "니시세이와",
+    "en": "Nishi-Seiwa"
+  },
+  "Chiyogaoka": {
+    "ja": "千代ケ岡",
+    "zh": "千代冈",
+    "ko": "치요가오카",
+    "en": "Chiyogaoka"
+  },
+  "Kita-Biei": {
+    "ja": "北美瑛",
+    "zh": "北美瑛",
+    "ko": "키타비에이",
+    "en": "Kita-Biei"
+  },
+  "Bibaushi": {
+    "ja": "美馬牛",
+    "zh": "美马牛",
+    "ko": "비바우시",
+    "en": "Bibaushi"
+  },
+  "Nishinaka": {
+    "ja": "西中",
+    "zh": "西中",
+    "ko": "니시나카",
+    "en": "Nishinaka"
+  },
+  "Shikauchi": {
+    "ja": "鹿討",
+    "zh": "鹿讨",
+    "ko": "시카우치",
+    "en": "Shikauchi"
+  },
+  "Gakuden": {
+    "ja": "学田",
+    "zh": "学田",
+    "ko": "가쿠덴",
+    "en": "Gakuden"
   }
 }

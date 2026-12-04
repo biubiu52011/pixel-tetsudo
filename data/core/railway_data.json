@@ -16394,8 +16394,14 @@
     "JR-HakodateMain-008": {},
     "JR-HakodateMain-009": {},
     "JR-HakodateMain-010": {},
-    "JR-HakodateMain-011": {},
-    "JR-NemuroMain-002": {},
+    "Asahikawa": {
+      "lat": 43.763611,
+      "lng": 142.358056
+    },
+    "Furano": {
+      "lat": 43.346872,
+      "lng": 142.391281
+    },
     "JR-NemuroMain-003": {},
     "JR-NemuroMain-004": {},
     "JR-NemuroMain-006": {},
@@ -16419,10 +16425,22 @@
     "JR-Sekisho-003": {},
     "JR-Sekisho-004": {},
     "JR-Sekisho-005": {},
-    "JR-Furano-002": {},
-    "JR-Furano-003": {},
-    "JR-Furano-004": {},
-    "JR-Furano-005": {},
+    "Kaguraoka": {
+      "lat": 43.744861,
+      "lng": 142.358361
+    },
+    "Biei": {
+      "lat": 43.59105,
+      "lng": 142.461781
+    },
+    "Kami-Furano": {
+      "lat": 43.464114,
+      "lng": 142.468767
+    },
+    "Naka-Furano": {
+      "lat": 43.405669,
+      "lng": 142.4208
+    },
     "JR-SoyaMain-003": {},
     "JR-SoyaMain-004": {},
     "JR-SoyaMain-005": {},
@@ -17793,6 +17811,50 @@
     "Aterazawa": {
       "lat": 38.382197,
       "lng": 140.20809
+    },
+    "Midorigaoka-Asahikawa": {
+      "lat": 43.731075,
+      "lng": 142.3657
+    },
+    "Nishi-Goryo": {
+      "lat": 43.721225,
+      "lng": 142.371364
+    },
+    "Nishi-Mizuho": {
+      "lat": 43.702614,
+      "lng": 142.38185
+    },
+    "Nishi-Kagura": {
+      "lat": 43.682122,
+      "lng": 142.393483
+    },
+    "Nishi-Seiwa": {
+      "lat": 43.66915,
+      "lng": 142.414503
+    },
+    "Chiyogaoka": {
+      "lat": 43.643775,
+      "lng": 142.451058
+    },
+    "Kita-Biei": {
+      "lat": 43.617878,
+      "lng": 142.479617
+    },
+    "Bibaushi": {
+      "lat": 43.537419,
+      "lng": 142.447164
+    },
+    "Nishinaka": {
+      "lat": 43.4295,
+      "lng": 142.441825
+    },
+    "Shikauchi": {
+      "lat": 43.387514,
+      "lng": 142.404853
+    },
+    "Gakuden": {
+      "lat": 43.366239,
+      "lng": 142.3861
     }
   },
   "lines": {
@@ -54792,7 +54854,7 @@
         "JR-HakodateMain-008",
         "JR-HakodateMain-009",
         "JR-HakodateMain-010",
-        "JR-HakodateMain-011"
+        "Asahikawa"
       ],
       "durations": [
         46,
@@ -54807,7 +54869,15 @@
         45
       ],
       "throughServices": [],
-      "transferStations": [],
+      "transferStations": [
+        {
+          "station": "Asahikawa",
+          "lineId": "Furano",
+          "type": "in",
+          "note": "",
+          "toStation": "Asahikawa"
+        }
+      ],
       "serviceBoundaries": [],
       "sourceQuality": "topology_verified_times_approximate",
       "timetableDataStatus": "station_topology_only",
@@ -54842,7 +54912,7 @@
       "branchOf": null,
       "stations": [
         "JR-HakodateMain-010",
-        "JR-NemuroMain-002",
+        "Furano",
         "JR-NemuroMain-003",
         "JR-NemuroMain-004",
         "JR-NemuroMain-005",
@@ -54860,7 +54930,15 @@
         51
       ],
       "throughServices": [],
-      "transferStations": [],
+      "transferStations": [
+        {
+          "station": "Furano",
+          "lineId": "Furano",
+          "type": "in",
+          "note": "",
+          "toStation": "Furano"
+        }
+      ],
       "serviceBoundaries": [],
       "sourceQuality": "topology_verified_times_approximate",
       "timetableDataStatus": "station_topology_only",
@@ -55049,7 +55127,7 @@
       "nameJa": "富良野線",
       "nameEn": "Furano Line",
       "nameZh": "富良野线",
-      "nameKo": "Furano Line",
+      "nameKo": "후라노선",
       "name": "富良野線",
       "code": "F",
       "color": "#6fba2c",
@@ -55057,33 +55135,60 @@
       "region": "Hokkaido Area",
       "type": "straight",
       "image": "",
-      "durationTotalMin": 55,
+      "durationTotalMin": null,
       "branchOf": null,
       "stations": [
-        "JR-HakodateMain-011",
-        "JR-Furano-002",
-        "JR-Furano-003",
-        "JR-Furano-004",
-        "JR-Furano-005",
-        "JR-NemuroMain-002"
+        "Asahikawa",
+        "Kaguraoka",
+        "Midorigaoka-Asahikawa",
+        "Nishi-Goryo",
+        "Nishi-Mizuho",
+        "Nishi-Kagura",
+        "Nishi-Seiwa",
+        "Chiyogaoka",
+        "Kita-Biei",
+        "Biei",
+        "Bibaushi",
+        "Kami-Furano",
+        "Nishinaka",
+        "Naka-Furano",
+        "Shikauchi",
+        "Gakuden",
+        "Furano"
       ],
-      "durations": [
-        11,
-        11,
-        11,
-        11,
-        11
-      ],
+      "durations": [],
       "throughServices": [],
-      "transferStations": [],
+      "transferStations": [
+        {
+          "station": "Asahikawa",
+          "lineId": "HakodateMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Asahikawa"
+        },
+        {
+          "station": "Asahikawa",
+          "lineId": "SoyaMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Asahikawa"
+        },
+        {
+          "station": "Furano",
+          "lineId": "NemuroMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Furano"
+        }
+      ],
       "serviceBoundaries": [],
-      "sourceQuality": "topology_verified_times_approximate",
+      "sourceQuality": "official_station_order_third_party_coords",
       "timetableDataStatus": "station_topology_only",
       "presentation": {
         "nameJa": "富良野線",
         "nameZh": "富良野线",
         "nameEn": "Furano Line",
-        "nameKo": "Furano Line",
+        "nameKo": "후라노선",
         "color": "#6fba2c",
         "code": "F",
         "order": 6,
@@ -55092,6 +55197,28 @@
         ],
         "operatorGroup": "JR_HOKKAIDO",
         "colorStatus": "approximate_route_map"
+      },
+      "topologyAudit": {
+        "verifiedDate": "2026-12-04",
+        "stationOrderSource": "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2880",
+        "coordinateSource": "https://www.desktoptetsu.com/jr-stations.htm",
+        "seasonalStation": {
+          "id": "Lavender-Farm",
+          "nameJa": "ラベンダー畑",
+          "nameZh": "薰衣草花田",
+          "nameEn": "Lavender Farm",
+          "nameKo": "라벤더밭",
+          "lat": 43.416919,
+          "lng": 142.430681,
+          "between": [
+            "Nishinaka",
+            "Naka-Furano"
+          ],
+          "status": "seasonal_only",
+          "source": "https://www.hokkaido-rail-k.jp/dekakerail/furano/",
+          "runtimeAuthorized": false
+        },
+        "note": "17 regular stations; seasonal stop retained as topology evidence, excluded from year-round routing until date-scoped support. No timetable/vehicle admission."
       }
     },
     "SoyaMain": {
@@ -55109,7 +55236,7 @@
       "durationTotalMin": 259,
       "branchOf": null,
       "stations": [
-        "JR-HakodateMain-011",
+        "Asahikawa",
         "Nagayama",
         "JR-SoyaMain-003",
         "JR-SoyaMain-004",
@@ -55130,7 +55257,15 @@
         32
       ],
       "throughServices": [],
-      "transferStations": [],
+      "transferStations": [
+        {
+          "station": "Asahikawa",
+          "lineId": "Furano",
+          "type": "in",
+          "note": "",
+          "toStation": "Asahikawa"
+        }
+      ],
       "serviceBoundaries": [],
       "sourceQuality": "topology_verified_times_approximate",
       "timetableDataStatus": "station_topology_only",
@@ -60796,8 +60931,8 @@
     "小樽": "JR-HakodateMain-007",
     "岩見沢": "JR-HakodateMain-009",
     "滝川": "JR-HakodateMain-010",
-    "旭川": "JR-HakodateMain-011",
-    "富良野": "JR-NemuroMain-002",
+    "旭川": "Asahikawa",
+    "富良野": "Furano",
     "新得": "JR-NemuroMain-003",
     "帯広": "JR-NemuroMain-004",
     "釧路": "JR-NemuroMain-006",
@@ -60818,10 +60953,10 @@
     "新夕張": "JR-Sekisho-003",
     "占冠": "JR-Sekisho-004",
     "トマム": "JR-Sekisho-005",
-    "神楽岡": "JR-Furano-002",
-    "美瑛": "JR-Furano-003",
-    "上富良野": "JR-Furano-004",
-    "中富良野": "JR-Furano-005",
+    "神楽岡": "Kaguraoka",
+    "美瑛": "Biei",
+    "上富良野": "Kami-Furano",
+    "中富良野": "Naka-Furano",
     "士別": "JR-SoyaMain-003",
     "名寄": "JR-SoyaMain-004",
     "美深": "JR-SoyaMain-005",
@@ -61146,7 +61281,19 @@
     "西寒河江": "Nishi-Sagae",
     "羽前高松": "Uzen-Takamatsu",
     "柴橋": "Shibahashi",
-    "左沢": "Aterazawa"
+    "左沢": "Aterazawa",
+    "緑が丘（北海道）": "Midorigaoka-Asahikawa",
+    "西御料": "Nishi-Goryo",
+    "西瑞穂": "Nishi-Mizuho",
+    "西神楽": "Nishi-Kagura",
+    "西聖和": "Nishi-Seiwa",
+    "千代ケ岡": "Chiyogaoka",
+    "北美瑛": "Kita-Biei",
+    "美馬牛": "Bibaushi",
+    "西中": "Nishinaka",
+    "鹿討": "Shikauchi",
+    "学田": "Gakuden",
+    "千代ヶ岡": "Chiyogaoka"
   },
   "stationLines": {
     "Omiya": [
@@ -75073,12 +75220,12 @@
       "HakodateMain",
       "NemuroMain"
     ],
-    "JR-HakodateMain-011": [
+    "Asahikawa": [
       "HakodateMain",
       "Furano",
       "SoyaMain"
     ],
-    "JR-NemuroMain-002": [
+    "Furano": [
       "NemuroMain",
       "Furano"
     ],
@@ -75147,16 +75294,16 @@
     "JR-Sekisho-005": [
       "Sekisho"
     ],
-    "JR-Furano-002": [
+    "Kaguraoka": [
       "Furano"
     ],
-    "JR-Furano-003": [
+    "Biei": [
       "Furano"
     ],
-    "JR-Furano-004": [
+    "Kami-Furano": [
       "Furano"
     ],
-    "JR-Furano-005": [
+    "Naka-Furano": [
       "Furano"
     ],
     "Nagayama": [
@@ -76229,6 +76376,39 @@
     ],
     "Aterazawa": [
       "Aterazawa"
+    ],
+    "Midorigaoka-Asahikawa": [
+      "Furano"
+    ],
+    "Nishi-Goryo": [
+      "Furano"
+    ],
+    "Nishi-Mizuho": [
+      "Furano"
+    ],
+    "Nishi-Kagura": [
+      "Furano"
+    ],
+    "Nishi-Seiwa": [
+      "Furano"
+    ],
+    "Chiyogaoka": [
+      "Furano"
+    ],
+    "Kita-Biei": [
+      "Furano"
+    ],
+    "Bibaushi": [
+      "Furano"
+    ],
+    "Nishinaka": [
+      "Furano"
+    ],
+    "Shikauchi": [
+      "Furano"
+    ],
+    "Gakuden": [
+      "Furano"
     ]
   },
   "lineStationOrder": {
@@ -81946,11 +82126,11 @@
       "JR-HakodateMain-008": 7,
       "JR-HakodateMain-009": 8,
       "JR-HakodateMain-010": 9,
-      "JR-HakodateMain-011": 10
+      "Asahikawa": 10
     },
     "NemuroMain": {
       "JR-HakodateMain-010": 0,
-      "JR-NemuroMain-002": 1,
+      "Furano": 1,
       "JR-NemuroMain-003": 2,
       "JR-NemuroMain-004": 3,
       "JR-NemuroMain-005": 4,
@@ -81990,15 +82170,26 @@
       "JR-NemuroMain-003": 5
     },
     "Furano": {
-      "JR-HakodateMain-011": 0,
-      "JR-Furano-002": 1,
-      "JR-Furano-003": 2,
-      "JR-Furano-004": 3,
-      "JR-Furano-005": 4,
-      "JR-NemuroMain-002": 5
+      "Asahikawa": 0,
+      "Kaguraoka": 1,
+      "Midorigaoka-Asahikawa": 2,
+      "Nishi-Goryo": 3,
+      "Nishi-Mizuho": 4,
+      "Nishi-Kagura": 5,
+      "Nishi-Seiwa": 6,
+      "Chiyogaoka": 7,
+      "Kita-Biei": 8,
+      "Biei": 9,
+      "Bibaushi": 10,
+      "Kami-Furano": 11,
+      "Nishinaka": 12,
+      "Naka-Furano": 13,
+      "Shikauchi": 14,
+      "Gakuden": 15,
+      "Furano": 16
     },
     "SoyaMain": {
-      "JR-HakodateMain-011": 0,
+      "Asahikawa": 0,
       "Nagayama": 1,
       "JR-SoyaMain-003": 2,
       "JR-SoyaMain-004": 3,

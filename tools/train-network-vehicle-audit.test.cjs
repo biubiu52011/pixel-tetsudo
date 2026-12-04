@@ -118,13 +118,12 @@ audit.stationTopologyOnlyRoutes=audit.notCoveredRoutes.filter(id=>{
     TohokuRifu:{operator:'JR-East',first:'Iwakiri',last:'Rifu',count:3},
     ChikuhiWest:{operator:'JR-Kyushu',first:'Nishi-Karatsu',last:'Imari',count:14},
     Hisatsu:{operator:'JR-Kyushu',first:'Yatsushiro',last:'JR-Hisatsu-006',count:6},
-    HakodateMain:{operator:'JR-Hokkaido',first:'JR-HakodateMain-001',last:'JR-HakodateMain-011',count:11},
+    HakodateMain:{operator:'JR-Hokkaido',first:'JR-HakodateMain-001',last:'Asahikawa',count:11},
     NemuroMain:{operator:'JR-Hokkaido',first:'JR-HakodateMain-010',last:'JR-NemuroMain-008',count:8},
     Chitose:{operator:'JR-Hokkaido',first:'JR-HakodateMain-008',last:'Tomakomai',count:10},
     MuroranMain:{operator:'JR-Hokkaido',first:'JR-HakodateMain-006',last:'JR-HakodateMain-009',count:9},
     Sekisho:{operator:'JR-Hokkaido',first:'JR-Chitose-007',last:'JR-NemuroMain-003',count:6},
-    Furano:{operator:'JR-Hokkaido',first:'JR-HakodateMain-011',last:'JR-NemuroMain-002',count:6},
-    SoyaMain:{operator:'JR-Hokkaido',first:'JR-HakodateMain-011',last:'JR-SoyaMain-009',count:9},
+    SoyaMain:{operator:'JR-Hokkaido',first:'Asahikawa',last:'JR-SoyaMain-009',count:9},
     SenmoMain:{operator:'JR-Hokkaido',first:'JR-SenmoMain-001',last:'JR-SenmoMain-009',count:9},
     SekihokuMain:{operator:'JR-Hokkaido',first:'JR-SekihokuMain-001',last:'JR-SenmoMain-001',count:7},
     Sassho:{operator:'JR-Hokkaido',first:'JR-HakodateMain-008',last:'JR-Sassho-006',count:6},
@@ -190,7 +189,16 @@ audit.stationTopologyOnlyRoutes=audit.notCoveredRoutes.filter(id=>{
       Number.isFinite(railway.stations[st]?.lng) &&
       railway.lineStationOrder[id]?.[st]===index &&
       railway.stationLines[st]?.includes(id));
-  return legacyAou||newJrBranch||verifiedNewCorridor||verifiedChichibu||legacyJrCentral||verifiedRegional;
+  const furanoOrder=['Asahikawa','Kaguraoka','Midorigaoka-Asahikawa','Nishi-Goryo','Nishi-Mizuho','Nishi-Kagura','Nishi-Seiwa','Chiyogaoka','Kita-Biei','Biei','Bibaushi','Kami-Furano','Nishinaka','Naka-Furano','Shikauchi','Gakuden','Furano'];
+  const seasonal=route.topologyAudit?.seasonalStation;
+  const verifiedFurano=id==='Furano'&&route.operator==='JR-Hokkaido'&&
+    route.sourceQuality==='official_station_order_third_party_coords'&&route.timetableDataStatus==='station_topology_only'&&
+    JSON.stringify(route.stations)===JSON.stringify(furanoOrder)&&route.durations.length===0&&
+    route.stations.every((st,i)=>Number.isFinite(railway.stations[st]?.lat)&&Number.isFinite(railway.stations[st]?.lng)&&railway.lineStationOrder[id]?.[st]===i&&railway.stationLines[st]?.includes(id))&&
+    seasonal?.id==='Lavender-Farm'&&seasonal.status==='seasonal_only'&&seasonal.runtimeAuthorized===false&&
+    JSON.stringify(seasonal.between)===JSON.stringify(['Nishinaka','Naka-Furano'])&&
+    !route.stations.includes(seasonal.id);
+  return legacyAou||newJrBranch||verifiedNewCorridor||verifiedChichibu||legacyJrCentral||verifiedRegional||verifiedFurano;
 });
 // L-04A: independently verified four current stations; no timetable or fleet grant.
 // Chitose retains its legacy service inventory pending physical-boundary reconstruction.
