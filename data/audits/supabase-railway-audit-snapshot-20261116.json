@@ -40,6 +40,13 @@
       "sql_planned_fallback_enabled": false
     },
     {
+      "id": "Aterazawa",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "BanetsuEast",
       "timetable_operator": "JR-East",
       "timetable_api_enabled": false,
@@ -117,6 +124,13 @@
       "sql_planned_fallback_enabled": true
     },
     {
+      "id": "ChoshiElectric",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "ChuoCentral",
       "timetable_operator": "JR-Central",
       "timetable_api_enabled": false,
@@ -164,6 +178,13 @@
       "timetable_api_enabled": false,
       "realtime_position_api_enabled": false,
       "sql_planned_fallback_enabled": true
+    },
+    {
+      "id": "Daiyuzan",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
     },
     {
       "id": "Echigo",
@@ -264,6 +285,13 @@
       "sql_planned_fallback_enabled": true
     },
     {
+      "id": "HakoneTozan",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "Hakushin",
       "timetable_operator": "JR-East",
       "timetable_api_enabled": false,
@@ -348,6 +376,13 @@
       "sql_planned_fallback_enabled": true
     },
     {
+      "id": "Hokuso",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "IbusukiMakurazaki",
       "timetable_operator": "JR-Kyushu",
       "timetable_api_enabled": false,
@@ -404,6 +439,13 @@
       "sql_planned_fallback_enabled": true
     },
     {
+      "id": "Izukyu",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "JRTozai",
       "timetable_operator": "JR-West",
       "timetable_api_enabled": false,
@@ -446,6 +488,13 @@
       "sql_planned_fallback_enabled": true
     },
     {
+      "id": "Joshin",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "Kabe",
       "timetable_operator": "JR-West",
       "timetable_api_enabled": false,
@@ -486,6 +535,13 @@
       "timetable_api_enabled": false,
       "realtime_position_api_enabled": false,
       "sql_planned_fallback_enabled": true
+    },
+    {
+      "id": "KanazawaSeaside",
+      "timetable_operator": "YokohamaSeasideLine",
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
     },
     {
       "id": "KansaiAirport",
@@ -654,6 +710,13 @@
       "timetable_api_enabled": false,
       "realtime_position_api_enabled": false,
       "sql_planned_fallback_enabled": true
+    },
+    {
+      "id": "KeiseiMatsudo",
+      "timetable_operator": "Keisei",
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
     },
     {
       "id": "KeiseiOshiage",
@@ -1125,6 +1188,13 @@
       "sql_planned_fallback_enabled": true
     },
     {
+      "id": "RyutetsuNagareyama",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "Sagami",
       "timetable_operator": "JR-East",
       "timetable_api_enabled": false,
@@ -1403,6 +1473,13 @@
       "timetable_api_enabled": false,
       "realtime_position_api_enabled": false,
       "sql_planned_fallback_enabled": true
+    },
+    {
+      "id": "Sunzu",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
     },
     {
       "id": "Tadami",
@@ -1762,6 +1839,13 @@
       "sql_planned_fallback_enabled": true
     },
     {
+      "id": "YamamanYukarigaoka",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "Yamanote",
       "timetable_operator": "JR-East",
       "timetable_api_enabled": true,
@@ -1830,20 +1914,6 @@
       "timetable_api_enabled": false,
       "realtime_position_api_enabled": false,
       "sql_planned_fallback_enabled": true
-    },
-    {
-      "id": "KanazawaSeaside",
-      "timetable_operator": "YokohamaSeasideLine",
-      "timetable_api_enabled": false,
-      "realtime_position_api_enabled": false,
-      "sql_planned_fallback_enabled": false
-    },
-    {
-      "id": "KeiseiMatsudo",
-      "timetable_operator": "Keisei",
-      "timetable_api_enabled": false,
-      "realtime_position_api_enabled": false,
-      "sql_planned_fallback_enabled": false
     }
   ],
   "line_stations": {
@@ -1953,6 +2023,19 @@
       "Asakusa",
       "Honjo-Azumabashi",
       "Oshiage"
+    ],
+    "Aterazawa": [
+      "Kita-Yamagata",
+      "Higashi-Kanai",
+      "Uzen-Yamabe",
+      "Uzen-Kanazawa",
+      "Uzen-Nagasaki",
+      "Minami-Sagae",
+      "Sagae",
+      "Nishi-Sagae",
+      "Uzen-Takamatsu",
+      "Shibahashi",
+      "Aterazawa"
     ],
     "BanetsuEast": [
       "Iwaki",
@@ -2172,6 +2255,18 @@
       "Ayase",
       "Kita-Ayase"
     ],
+    "ChoshiElectric": [
+      "Choshi",
+      "CDE-Nakanocho",
+      "CDE-Kannon",
+      "CDE-Moto-Choshi",
+      "CDE-Kasagami-Kurohae",
+      "CDE-Nishi-Ashikajima",
+      "CDE-Ashikajima",
+      "CDE-Kimigahama",
+      "CDE-Inubo",
+      "CDE-Tokawa"
+    ],
     "ChuoCentral": [
       "Nagoya",
       "JRC-TokaidoCentral-067",
@@ -2340,6 +2435,20 @@
     "Daishi_Tobu": [
       "Nishi-Arai",
       "Daishi_Mae"
+    ],
+    "Daiyuzan": [
+      "Odawara",
+      "IDZ-Midoricho",
+      "IDZ-Isaida",
+      "IDZ-Gohyakurakan",
+      "IDZ-Anabe",
+      "IDZ-Iidaoka",
+      "IDZ-Sagami-Numata",
+      "IDZ-Iwahara",
+      "IDZ-Tsukahara",
+      "IDZ-Wadagahara",
+      "IDZ-Fujifilm-mae",
+      "IDZ-Daiyuzan"
     ],
     "Echigo": [
       "Kashiwazaki",
@@ -2649,6 +2758,19 @@
       "Hakata",
       "Hakata-Minami"
     ],
+    "HakoneTozan": [
+      "Odawara",
+      "HKT-Hakone-Itabashi",
+      "HKT-Kazamatsuri",
+      "HKT-Iriuda",
+      "HakoneYumoto",
+      "HKT-Tonosawa",
+      "HKT-Ohiradai",
+      "HKT-Miyanoshita",
+      "HKT-Kowakidani",
+      "HKT-Chokoku-no-Mori",
+      "HKT-Gora"
+    ],
     "Hakushin": [
       "Niigata",
       "Higashi-Niigata",
@@ -2886,6 +3008,23 @@
       "Fukui-Echizen",
       "Echizen-Takefu",
       "Tsuruga"
+    ],
+    "Hokuso": [
+      "Keisei-Takasago",
+      "HS-Shin-Shibamata",
+      "HS-Yagiri",
+      "HS-Kita-Kokubun",
+      "HS-Akiyama",
+      "Higashi-Matsudo",
+      "HS-Matsuhidai",
+      "HS-Omachi",
+      "Shin-Kamagaya",
+      "HS-Nishi-Shiroi",
+      "HS-Shiroi",
+      "HS-Komuro",
+      "Chiba-Newtown-Chuo",
+      "Inzai-Makinohara",
+      "Inba-Nihon-Idai"
     ],
     "IbusukiMakurazaki": [
       "Kagoshima-Chuo",
@@ -3138,6 +3277,35 @@
       "Kushi-Ke-Hama",
       "Tokuyama"
     ],
+    "Izukyu": [
+      "Ito",
+      "IZ-Minami-Ito",
+      "IZ-Kawana",
+      "IZ-Futo",
+      "IZ-Jogasaki-Kaigan",
+      "Izukogen",
+      "IZ-Izu-Okawa",
+      "IZ-Izu-Hokkawa",
+      "IZ-Izu-Atagawa",
+      "IZ-Katase-Shirata",
+      "IZ-Izu-Inatori",
+      "IZ-Imaihama-Kaigan",
+      "IZ-Kawazu",
+      "IZ-Inazusa",
+      "IZ-Rendaiji",
+      "IzukyuShimoda"
+    ],
+    "JRTozai": [
+      "Kyobashi-Osaka",
+      "Osakajo-Kitazume",
+      "Osaka-Tenmangu",
+      "Kitashinchi",
+      "Shin-Fukushima",
+      "Ebie",
+      "Mitejima",
+      "Kashima-Osaka",
+      "Amagasaki"
+    ],
     "Joban": [
       "Shinagawa",
       "Shimbashi",
@@ -3299,16 +3467,28 @@
       "Tsubame-Sanjo",
       "Niigata"
     ],
-    "JRTozai": [
-      "Kyobashi-Osaka",
-      "Osakajo-Kitazume",
-      "Osaka-Tenmangu",
-      "Kitashinchi",
-      "Shin-Fukushima",
-      "Ebie",
-      "Mitejima",
-      "Kashima-Osaka",
-      "Amagasaki"
+    "Joshin": [
+      "Takasaki",
+      "JSH-Minami-Takasaki",
+      "JSH-Sano-no-Watashi",
+      "JSH-Negoya",
+      "JSH-Takasaki-Shoka-Daigaku-mae",
+      "JSH-Yamana",
+      "JSH-Nishi-Yamana",
+      "JSH-Maniwa",
+      "JSH-Yoshii",
+      "JSH-Nishi-Yoshii",
+      "JSH-Joshu-Niiya",
+      "JSH-Joshu-Fukushima",
+      "JSH-Higashi-Tomioka",
+      "JSH-Joshu-Tomioka",
+      "JSH-Nishi-Tomioka",
+      "JSH-Joshu-Nanokaichi",
+      "JSH-Joshu-Ichinomiya",
+      "JSH-Kanohara",
+      "JSH-Nanjai",
+      "JSH-Sendaira",
+      "JSH-Shimonita"
     ],
     "Kabe": [
       "Yokokawa",
@@ -3535,6 +3715,22 @@
       "Matsukura",
       "Kosano",
       "Kamaishi"
+    ],
+    "KanazawaSeaside": [
+      "Shin-Sugita",
+      "YSL-Nambu-Shijo",
+      "YSL-Torihama",
+      "YSL-Namiki-Kita",
+      "YSL-Namiki-Chuo",
+      "YSL-Sachiura",
+      "YSL-Sangyo-Shinko-Center",
+      "YSL-Fukuura",
+      "YSL-Shidai-Igakubu",
+      "YSL-Hakkeijima",
+      "YSL-Uminokoen-Shibaguchi",
+      "YSL-Uminokoen-Minamiguchi",
+      "YSL-Nojimakoen",
+      "Kanazawa-Hakkei"
     ],
     "KansaiAirport": [
       "Hineano",
@@ -3964,6 +4160,32 @@
       "Keisei-Takasago",
       "Shibamata",
       "Keisei-Kanamachi"
+    ],
+    "KeiseiMatsudo": [
+      "Keisei-Tsudanuma",
+      "Shin-Tsudanuma",
+      "Maebara",
+      "Yakuendai",
+      "Keisei-Narashino",
+      "Kita-Narashino",
+      "Takane-Kido",
+      "Takane-Kodan",
+      "Takifudo",
+      "Misaki-Chiba",
+      "Futawa-Mukodai",
+      "Kamagaya-Daibutsu",
+      "Hatsutomi",
+      "Shin-Kamagaya",
+      "Kita-Hatsutomi",
+      "Kunugiyama",
+      "Motoyama-Chiba",
+      "Goko",
+      "Tokiwadaira",
+      "Yabashira",
+      "Minoridai",
+      "Matsudo-Shinden",
+      "Kami-Hongo",
+      "Matsudo"
     ],
     "KeiseiOshiage": [
       "Oshiage",
@@ -5413,6 +5635,14 @@
       "Takasaki-Tonyamachi",
       "Takasaki"
     ],
+    "RyutetsuNagareyama": [
+      "Mabashi",
+      "RYT-Koya",
+      "RYT-Kogane-Joshi",
+      "RYT-Hiregasaki",
+      "RYT-Heiwadai",
+      "RYT-Nagareyama"
+    ],
     "Sagami": [
       "Chigasaki",
       "Kita-Chigasaki",
@@ -5862,11 +6092,6 @@
       "Hiui",
       "Sasebo"
     ],
-    "Seibu_Sayama": [
-      "Nishi-Tokorozawa",
-      "Shimoyamakuchi",
-      "Seibu-Kyujou-Mae"
-    ],
     "SeibuChichibu": [
       "Agano",
       "Nishi-Agano",
@@ -5933,6 +6158,17 @@
       "Tamako",
       "Seibu-Yuenchi",
       "Seibu-Kyujou-Mae"
+    ],
+    "Seibu_Sayama": [
+      "Nishi-Tokorozawa",
+      "Shimoyamakuchi",
+      "Seibu-Kyujou-Mae"
+    ],
+    "SendaiAirport": [
+      "Natori",
+      "Morisekinoshita",
+      "Mitazono",
+      "Sendai-Airport"
     ],
     "Senseki": [
       "Aoba-dori",
@@ -6322,6 +6558,21 @@
       "Tani-Kawara",
       "Hitachi-Ota"
     ],
+    "Sunzu": [
+      "Mishima",
+      "ISZ-Mishima-Hirokoji",
+      "ISZ-Mishima-Tamachi",
+      "ISZ-Mishima-Futsukamachi",
+      "ISZ-Daiba",
+      "ISZ-Izu-Nitta",
+      "ISZ-Baraki",
+      "ISZ-Nirayama",
+      "ISZ-Izu-Nagaoka",
+      "ISZ-Takyo",
+      "ISZ-Ohito",
+      "ISZ-Makinoko",
+      "ISZ-Shuzenji"
+    ],
     "Tadami": [
       "Aizu-Wakamatsu",
       "Nanukamachi",
@@ -6497,13 +6748,6 @@
       "Kita-Omagari",
       "Omagari"
     ],
-    "Tobu_Kameido": [
-      "Hikifune",
-      "Komurai",
-      "Higashi-Azuma",
-      "Kameido-Suijin",
-      "Kameido"
-    ],
     "TobuIsesaki": [
       "Tobu-Dobutsu-Koen",
       "Wado",
@@ -6604,6 +6848,13 @@
       "Esojima",
       "Minami-Utsunomiya",
       "Tobu-Utsunomiya"
+    ],
+    "Tobu_Kameido": [
+      "Hikifune",
+      "Komurai",
+      "Higashi-Azuma",
+      "Kameido-Suijin",
+      "Kameido"
     ],
     "Togane": [
       "Oami",
@@ -7532,6 +7783,14 @@
       "Matsumoto",
       "Masuda"
     ],
+    "YamamanYukarigaoka": [
+      "YAM-Yukarigaoka",
+      "YAM-Chiku-Center",
+      "YAM-Koen",
+      "YAM-Joshidai",
+      "YAM-Chugakko",
+      "YAM-Ino"
+    ],
     "Yamanote": [
       "Tokyo",
       "Kanda",
@@ -7729,54 +7988,6 @@
       "Shijo-mae",
       "Shin-toyosu",
       "Toyosu"
-    ],
-    "SendaiAirport": [
-      "Natori",
-      "Morisekinoshita",
-      "Mitazono",
-      "Sendai-Airport"
-    ],
-    "KanazawaSeaside": [
-      "Shin-Sugita",
-      "YSL-Nambu-Shijo",
-      "YSL-Torihama",
-      "YSL-Namiki-Kita",
-      "YSL-Namiki-Chuo",
-      "YSL-Sachiura",
-      "YSL-Sangyo-Shinko-Center",
-      "YSL-Fukuura",
-      "YSL-Shidai-Igakubu",
-      "YSL-Hakkeijima",
-      "YSL-Uminokoen-Shibaguchi",
-      "YSL-Uminokoen-Minamiguchi",
-      "YSL-Nojimakoen",
-      "Kanazawa-Hakkei"
-    ],
-    "KeiseiMatsudo": [
-      "Keisei-Tsudanuma",
-      "Shin-Tsudanuma",
-      "Maebara",
-      "Yakuendai",
-      "Keisei-Narashino",
-      "Kita-Narashino",
-      "Takane-Kido",
-      "Takane-Kodan",
-      "Takifudo",
-      "Misaki-Chiba",
-      "Futawa-Mukodai",
-      "Kamagaya-Daibutsu",
-      "Hatsutomi",
-      "Shin-Kamagaya",
-      "Kita-Hatsutomi",
-      "Kunugiyama",
-      "Motoyama-Chiba",
-      "Goko",
-      "Tokiwadaira",
-      "Yabashira",
-      "Minoridai",
-      "Matsudo-Shinden",
-      "Kami-Hongo",
-      "Matsudo"
     ]
   },
   "vehicle_image_assets": [
@@ -15108,6 +15319,32 @@
         "line_stations.Keisei"
       ],
       "source": "Production SQL readback after a3b3cf6 and 95468d5; other snapshot rows retain their original evidence date."
+    },
+    {
+      "date": "2026-12-04",
+      "scope": [
+        "railway_lines.Aterazawa",
+        "line_stations.Aterazawa",
+        "railway_lines.ChoshiElectric",
+        "line_stations.ChoshiElectric",
+        "railway_lines.Daiyuzan",
+        "line_stations.Daiyuzan",
+        "railway_lines.HakoneTozan",
+        "line_stations.HakoneTozan",
+        "railway_lines.Hokuso",
+        "line_stations.Hokuso",
+        "railway_lines.Izukyu",
+        "line_stations.Izukyu",
+        "railway_lines.Joshin",
+        "line_stations.Joshin",
+        "railway_lines.RyutetsuNagareyama",
+        "line_stations.RyutetsuNagareyama",
+        "railway_lines.Sunzu",
+        "line_stations.Sunzu",
+        "railway_lines.YamamanYukarigaoka",
+        "line_stations.YamamanYukarigaoka"
+      ],
+      "source": "Production SQL readback on c2952bf; 10 L-03 lines, 121 ordered station occurrences match canonical metadata; all three runtime authorization flags false. Other historical rows unchanged."
     }
   ]
 }
