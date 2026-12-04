@@ -13590,7 +13590,7 @@
     139.7899784
    ],
    "dist": "TX浅草駅 徒歩4分 / 田原町駅 徒歩3分",
-   "desc": "浅草でたい焼きの手焼き体験（要予約）ができる人気店。あんこたっぷりの昔ながらの一丁焼きが自慢。",
+   "desc": "浅草でたい焼きの手焼き体験ができる店。あんこたっぷりの一丁焼きが自慢。",
    "tags": [
     "all",
     "food"
@@ -13604,10 +13604,10 @@
     "ko": "아사쿠사 타이야키 구라쿠"
    },
    "desc_i18n": {
-    "ja": "浅草でたい焼きの手焼き体験（要予約）ができる人気店。あんこたっぷりの昔ながらの一丁焼きが自慢。",
-    "zh": "浅草人气鲷鱼烧店，可体验亲手烤制鲷鱼烧（需预约）。红豆馅饱满的一丁烧是招牌。",
-    "en": "Popular Asakusa taiyaki shop offering hands-on baking experience (reservation required). Famous for its generously filled one-piece taiyaki.",
-    "ko": "아사쿠사의 인기 타이야키 가게. 직접 구워보는 체험(예약 필요)이 가능하며 앙금 가득한 타이야키가 자랑."
+    "ja": "浅草でたい焼きの手焼き体験ができる店。あんこたっぷりの一丁焼きが自慢。",
+    "zh": "浅草的鲷鱼烧店，可体验亲手制作，招牌为红豆馅饱满的一丁烧。",
+    "en": "Asakusa taiyaki shop offering hands-on baking and generously filled individually baked taiyaki.",
+    "ko": "아사쿠사에서 타이야키를 직접 구울 수 있는 가게. 팥소가 듬뿍 든 타이야키가 특징이다."
    },
    "hours_i18n": {
     "ja": "11:00-18:00（不定休）",
@@ -13653,12 +13653,12 @@
    ],
    "visitNotes": [
     {
-     "text": "手焼きたい焼き体験が人気（要予約）",
+     "text": "公式サイトでの体験予約は2～6名。予約なしでは対応できない場合がある。",
      "i18n": {
-      "ja": "手焼きたい焼き体験が人気（要予約）",
-      "zh": "手烤鲷鱼烧体验人气（需预约）",
-      "en": "Hand-baked taiyaki experience is popular (reservation required)",
-      "ko": "직접 굽는 타이야키 체험 인기（예약 필요）"
+      "ja": "公式サイトでの体験予約は2～6名。予約なしでは対応できない場合がある。",
+      "zh": "官网体验预约限2至6人，未预约可能无法参加。",
+      "en": "Official website bookings are for 2–6 people; walk-ins may not be accommodated.",
+      "ko": "공식 홈페이지 체험 예약은 2~6명이며 예약 없이 방문하면 체험이 어려울 수 있다."
      }
     }
    ]
@@ -22782,15 +22782,14 @@
     139.776554
    ],
    "dist": "小伝馬町駅から徒歩3分",
-   "desc": "江戸切子発祥の地・日本橋の専門店。職人と同じ道具で自分だけのカットグラスづくり体験ができる。",
+   "desc": "日本橋の江戸切子専門店。亀戸の工房で制作されたグラスなどを販売する。",
    "tags": [
     "all",
     "history",
     "play"
    ],
    "image": "../images/観光地/江戸切子の店 華硝 日本橋店（はなしょう）.jpg",
-   "hours": "平日10:30〜18:00、土日祝11:30〜17:00／月曜定休",
-   "fee": "江戸切子体験 5,500円",
+   "hours": "月・火・木・金 10:30～17:00／土・祝 11:00～17:00／日・水定休",
    "name_i18n": {
     "ja": "江戸切子の店 華硝 日本橋店（はなしょう）",
     "zh": "江户切子之店 华硝 日本桥店",
@@ -22798,41 +22797,26 @@
     "ko": "하나쇼 니혼바시점"
    },
    "desc_i18n": {
-    "ja": "江戸切子発祥の地・日本橋の専門店。職人と同じ道具で自分だけのカットグラスづくり体験ができる。",
-    "zh": "江户切子发祥地日本桥的专门店，可用与匠人相同工具体验制作专属刻花玻璃。",
-    "en": "A Edo-kiriko specialist in Nihonbashi where you cut your own glass using the same tools as the craftsmen.",
-    "ko": "에도키리코 발상지 니혼바시 전문점, 장인과 같은 도구로 나만의 커트 유리 만들기 체험."
+    "ja": "日本橋の江戸切子専門店。亀戸の工房で制作されたグラスなどを販売する。",
+    "zh": "日本桥的江户切子专门店，销售龟户工房制作的玻璃器皿。",
+    "en": "An Edo-kiriko specialist in Nihonbashi selling glassware made at its Kameido workshop.",
+    "ko": "니혼바시의 에도키리코 전문점으로 가메이도 공방에서 제작한 유리 제품 등을 판매한다."
    },
    "hours_i18n": {
-    "ja": "平日10:30〜18:00、土日祝11:30〜17:00／月曜定休",
-    "zh": "平日10:30~18:00、周末祝11:30~17:00／周一休",
-    "en": "Weekdays 10:30-18:00, weekends/hol 11:30-17:00 / closed Mon",
-    "ko": "평일 10:30~18:00, 주말·공휴 11:30~17:00 / 월요일 정기휴무"
-   },
-   "fee_i18n": {
-    "ja": "江戸切子体験 5,500円",
-    "zh": "江户切子体验 5500日元",
-    "en": "Edo-kiriko workshop 5,500 JPY",
-    "ko": "에도키리코 체험 5,500엔"
+    "ja": "月・火・木・金 10:30～17:00／土・祝 11:00～17:00／日・水定休",
+    "zh": "周一、二、四、五 10:30–17:00；周六及节假日 11:00–17:00；周日、周三休息",
+    "en": "Mon, Tue, Thu, Fri 10:30–17:00; Sat and holidays 11:00–17:00; closed Sun and Wed",
+    "ko": "월·화·목·금 10:30~17:00 / 토·공휴일 11:00~17:00 / 일·수 휴무"
    },
    "address": "東京都中央区日本橋大伝馬町6-2",
    "visitNotes": [
     {
-     "text": "体験は約60分・要予約",
+     "text": "江戸切子の制作体験は日本橋店ではなく、亀戸のスクールHANASHYO’Sで実施。",
      "i18n": {
-      "ja": "体験は約60分・要予約",
-      "zh": "体验约60分钟需预约",
-      "en": "Workshop takes ~60 min, reservation needed",
-      "ko": "체험 약 60분·예약 필요"
-     }
-    },
-    {
-     "text": "1名から予約可",
-     "i18n": {
-      "ja": "1名から予約可",
-      "zh": "1人起可预约",
-      "en": "Bookable from a single person",
-      "ko": "1인부터 예약 가능"
+      "ja": "江戸切子の制作体験は日本橋店ではなく、亀戸のスクールHANASHYO’Sで実施。",
+      "zh": "江户切子制作体验不在日本桥店举行，已改在龟户的HANASHYO’S教室开展。",
+      "en": "Edo-kiriko workshops take place at HANASHYO’S school in Kameido, not at the Nihonbashi shop.",
+      "ko": "에도키리코 제작 체험은 니혼바시점이 아닌 가메이도의 HANASHYO’S 스쿨에서 진행된다."
      }
     }
    ]
@@ -26858,7 +26842,7 @@
    ],
    "image": "../images/観光地/元祖食品サンプル屋 合羽橋店.jpg",
    "hours": "10:00～17:30／年末年始休",
-   "fee": "製作体験 3,000円",
+   "fee": "天ぷら・レタス製作体験 3,300円（税込）",
    "name_i18n": {
     "ja": "元祖食品サンプル屋 合羽橋店",
     "zh": "元祖食品样品店 合羽桥店",
@@ -26878,20 +26862,38 @@
     "ko": "10:00~17:30／연말연시 휴무"
    },
    "fee_i18n": {
-    "ja": "製作体験 3,000円",
-    "zh": "制作体验 3,000日元",
-    "en": "Sample-making experience 3,000 JPY",
-    "ko": "제작 체험 3,000엔"
+    "ja": "天ぷら・レタス製作体験 3,300円（税込）",
+    "zh": "天妇罗及生菜模型制作体验 3,300日元（含税）",
+    "en": "Tempura and lettuce replica workshop ¥3,300 (tax included)",
+    "ko": "튀김·상추 모형 제작 체험 3,300엔(세금 포함)"
    },
    "address": "東京都台東区西浅草3-7-6",
    "visitNotes": [
     {
-     "text": "小学生から参加OK。",
+     "text": "体験は小学1年生以上。未就学児は体験スペースに入場不可。",
      "i18n": {
-      "ja": "小学生からOK。",
-      "zh": "小学生起可参加。",
-      "en": "Elementary kids welcome.",
-      "ko": "초등학생부터 OK."
+      "ja": "体験は小学1年生以上。未就学児は体験スペースに入場不可。",
+      "zh": "体验限小学一年级及以上；学龄前儿童不得进入体验区。",
+      "en": "Participants must be in first grade or above; preschool children cannot enter the workshop area.",
+      "ko": "초등학교 1학년 이상 참가 가능. 미취학 아동은 체험 공간 입장 불가."
+     }
+    },
+    {
+     "text": "見学のみは1グループ2名まで、1人500円（税込）。",
+     "i18n": {
+      "ja": "見学のみは1グループ2名まで、1人500円（税込）。",
+      "zh": "仅参观者每组最多2人，每人500日元（含税）。",
+      "en": "Observers: up to two per group, ¥500 each (tax included).",
+      "ko": "견학만 하는 경우 그룹당 최대 2명, 1인 500엔(세금 포함)."
+     }
+    },
+    {
+     "text": "オンライン予約は1～4名。5名以上は電話予約。開始10分前までに受付。",
+     "i18n": {
+      "ja": "オンライン予約は1～4名。5名以上は電話予約。開始10分前までに受付。",
+      "zh": "网上预约限1至4人，5人以上电话预约；开始前10分钟完成报到。",
+      "en": "Online booking for 1–4 people; groups of 5 or more book by phone. Check in 10 minutes before the session.",
+      "ko": "온라인 예약은 1~4명, 5명 이상은 전화 예약. 시작 10분 전까지 접수."
      }
     }
    ]
