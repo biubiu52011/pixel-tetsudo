@@ -1,14 +1,14 @@
 {
   "asOf": "2026-11-09",
-  "methodology": "A menu item is official-source reviewed only when its title and any displayed price are backed by a specific primary-source URL. visitNotes contains historical practical visit conditions and individually reviewed corrections; see batch05 and batch06 review archives. Other legacy notes are archived in tourism_content_cleanup_batch04.json for later classification. Existing offers without provenance remain unverified. Cover images alone do not establish product identity or availability. noteOnly is the historical metric for shops with no recommendation items, regardless of whether they have visitNotes.",
+  "methodology": "A menu item is official-source reviewed only when its title and any displayed price are backed by a specific primary-source URL. visitNotes contains historical practical visit conditions and individually reviewed corrections; see batch05 and batch06 review archives. Other legacy notes are archived in tourism_content_cleanup_batch04.json for later classification. Existing offers without provenance remain unverified. Cover images alone do not establish product identity or availability. noteOnly is the historical metric for shops with no recommendation items, regardless of whether they have visitNotes. Confirmed permanently closed locations are removed from the active catalog; historical records are retained only in tourism_permanent_closure_archive.json.",
   "totals": {
-    "shops": 284,
+    "shops": 281,
     "notes": 80,
     "verified": 17,
     "unverified": 377,
     "reviewedShops": 6,
-    "reportedClosed": 3,
-    "noteOnly": 154
+    "reportedClosed": 0,
+    "noteOnly": 151
   },
   "shops": [
     {
@@ -895,15 +895,6 @@
       "officialUrls": []
     },
     {
-      "name": "小山酒造",
-      "status": "reported_closed",
-      "officialItems": 0,
-      "legacyItems": 0,
-      "visitorNotes": 0,
-      "officialUrls": [],
-      "statusSource": "https://www.tsr-net.co.jp/data/detail/1188987_1527.html"
-    },
-    {
       "name": "マグロマート",
       "status": "pending_review",
       "officialItems": 0,
@@ -1014,15 +1005,6 @@
       "legacyItems": 0,
       "visitorNotes": 1,
       "officialUrls": []
-    },
-    {
-      "name": "Sabö Asaichi(サボウアサイチ)",
-      "status": "reported_closed",
-      "officialItems": 0,
-      "legacyItems": 0,
-      "visitorNotes": 0,
-      "officialUrls": [],
-      "statusSource": "https://tabelog.com/tokyo/A1311/A131101/13201512/"
     },
     {
       "name": "Readin’ Writin’",
@@ -1470,14 +1452,6 @@
     {
       "name": "つばさ基地",
       "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 0,
-      "visitorNotes": 0,
-      "officialUrls": []
-    },
-    {
-      "name": "シチズンプラザスケートリンク",
-      "status": "reported_closed",
       "officialItems": 0,
       "legacyItems": 0,
       "visitorNotes": 0,

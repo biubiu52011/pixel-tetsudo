@@ -183,7 +183,7 @@ test('actual homepage recommendation cards generate canonical links in all four 
 });
 test('classification migration preserves visits and official items', () => {
   const shops=data.spots.filter(s=>getType(s)==='shop');
-  assert.equal(shops.length,284);
+  assert.equal(shops.length,281);
   for (const s of shops) assert.ok(!s.menu || s.menu.every(m=>m.kind!=='note'),s.name);
   const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
   assert.equal(audit.reclassified.length,14);
@@ -637,18 +637,16 @@ test('商业街、寺院和观光设施的语义标签修复且页面类型不�
 });
 
 
-test('商场、公园、座禅及旧酒蔵的标签与停业状态', () => {
-  for (const [name,tags,kind] of [["虹の広場（荒川河川敷）",["all","park","nature"],"spot"],["Bivi 南千住",["all","mall","shopping","food"],"spot"],["小山酒造",["all","history","food"],"shop"],["Akasaka Zen Space",["all","play"],"shop"]]) {
+test('商场、公园、座禅标签与永久停业删除规则', () => {
+  for (const [name,tags,kind] of [["虹の広場（荒川河川敷）",["all","park","nature"],"spot"],["Bivi 南千住",["all","mall","shopping","food"],"spot"],["Akasaka Zen Space",["all","play"],"shop"]]) {
     assert.deepEqual(find(name).tags,tags,name);
     assert.equal(getType(find(name)),kind,name);
   }
-  const closed=find('小山酒造');
-  assert.equal(closed.businessStatus,'reported_closed');
-  assert.ok(closed.businessStatusSource.startsWith('https://'));
-  for (const field of ['hours','fee','bestTime']) {
-    assert.equal(closed[field],undefined);
-    assert.equal(closed[field+'_i18n'],undefined);
-  }
+  const archive=JSON.parse(read('data/core/tourism_permanent_closure_archive.json'));
+  assert.equal(archive.records.length,4);
+  for(const r of archive.records){assert.ok(r.source.startsWith('https://'));assert.equal(r.record.businessStatus,'reported_closed');assert.ok(!data.spots.some(s=>s.name===r.name),r.name);}
+  assert.ok(data.spots.every(s=>s.businessStatus!=='reported_closed'));
+
 });
 
 
@@ -665,7 +663,7 @@ test('六处图书馆开放时间和复合文化设施标签', () => {
 
 
 test('失效景点保留原址身份并移除过时访问信息', () => {
-  for (const name of ['アミューズミュージアム','東京国立近代美術館工芸館','日比谷公園大音楽堂（日比谷野音）']) {
+  for (const name of ['東京国立近代美術館工芸館','日比谷公園大音楽堂（日比谷野音）']) {
     const s=find(name);
     assert.equal(getType(s),'spot');
     assert.equal(s.fee,undefined);
@@ -674,7 +672,7 @@ test('失效景点保留原址身份并移除过时访问信息', () => {
     assert.equal(s.bestTime_i18n,undefined);
     for (const lang of ['ja','zh','en','ko']) assert.ok(s.desc_i18n[lang]);
   }
-  assert.equal(find('アミューズミュージアム').businessStatus,'reported_closed');
+  assert.ok(!data.spots.some(s=>s.name==='アミューズミュージアム'));
   assert.ok(!find('東京国立近代美術館工芸館').tags.includes('museum'));
   assert.match(find('日比谷公園大音楽堂（日比谷野音）').hours_i18n.ja,/使用休止/);
   assert.match(find('文京シビックセンター 25階 展望ラウンジ').desc_i18n.ja,/2026年11月30日/);
