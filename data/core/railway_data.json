@@ -16407,7 +16407,10 @@
     "JR-Chitose-007": {},
     "JR-Chitose-008": {},
     "JR-Chitose-009": {},
-    "JR-Chitose-010": {},
+    "Tomakomai": {
+      "lat": 42.63981507,
+      "lng": 141.59674254
+    },
     "JR-MuroranMain-002": {},
     "JR-MuroranMain-003": {},
     "JR-MuroranMain-004": {},
@@ -16447,9 +16450,18 @@
     "JR-Sassho-004": {},
     "JR-Sassho-005": {},
     "JR-Sassho-006": {},
-    "JR-HidakaMain-002": {},
-    "JR-HidakaMain-003": {},
-    "JR-HidakaMain-004": {},
+    "Yufutsu": {
+      "lat": 42.63275069,
+      "lng": 141.72762817
+    },
+    "Hama-Atsuma": {
+      "lat": 42.60691578,
+      "lng": 141.83703091
+    },
+    "Mukawa": {
+      "lat": 42.5789136,
+      "lng": 141.92376077
+    },
     "JR-Yosan-002": {},
     "JR-Yosan-003": {},
     "JR-Yosan-004": {},
@@ -54896,7 +54908,7 @@
         "JR-Chitose-007",
         "JR-Chitose-008",
         "JR-Chitose-009",
-        "JR-Chitose-010"
+        "Tomakomai"
       ],
       "durations": [
         7,
@@ -54950,7 +54962,7 @@
         "JR-MuroranMain-004",
         "JR-MuroranMain-005",
         "JR-MuroranMain-006",
-        "JR-Chitose-010",
+        "Tomakomai",
         "Oiwake",
         "JR-HakodateMain-009"
       ],
@@ -55307,10 +55319,10 @@
       "durationTotalMin": 30,
       "branchOf": null,
       "stations": [
-        "JR-Chitose-010",
-        "JR-HidakaMain-002",
-        "JR-HidakaMain-003",
-        "JR-HidakaMain-004"
+        "Tomakomai",
+        "Yufutsu",
+        "Hama-Atsuma",
+        "Mukawa"
       ],
       "durations": [
         10,
@@ -55339,7 +55351,12 @@
       "serviceStatus": "partial",
       "topologyAudit": {
         "reason": "2021年4月1日以降は苫小牧〜鵡川のみ。鵡川以東は廃止区間のため含めない。",
-        "sourceQuality": "official_route_scope_with_current_service_note"
+        "sourceQuality": "official_current_station_order_mapion_station_coordinates",
+        "stationOrderSource": "https://jrhokkaidonorikae.com/vtime/vtime.php?s=2830",
+        "operatingScopeSource": "https://www.jrhokkaido.co.jp/corporate/company/com_02.html",
+        "coordinateSource": "https://www.mapion.co.jp/station/ROJ001012/",
+        "verifiedDate": "2026-12-04",
+        "note": "Current four stations only; Hama-Taura and Mukawa–Samani excluded. Existing approximate durations are not official timetable or runtime authorization. Tomakomai shared with existing incomplete Chitose/MuroranMain metadata; physical boundaries of those two routes still require review."
       }
     },
     "Yosan": {
@@ -60792,7 +60809,7 @@
     "南千歳": "JR-Chitose-007",
     "新千歳空港": "JR-Chitose-008",
     "沼ノ端": "JR-Chitose-009",
-    "苫小牧": "JR-Chitose-010",
+    "苫小牧": "Tomakomai",
     "洞爺": "JR-MuroranMain-002",
     "伊達紋別": "JR-MuroranMain-003",
     "登別": "JR-MuroranMain-004",
@@ -60832,9 +60849,9 @@
     "あいの里公園": "JR-Sassho-004",
     "石狩当別": "JR-Sassho-005",
     "北海道医療大学": "JR-Sassho-006",
-    "勇払": "JR-HidakaMain-002",
-    "浜厚真": "JR-HidakaMain-003",
-    "鵡川": "JR-HidakaMain-004",
+    "勇払": "Yufutsu",
+    "浜厚真": "Hama-Atsuma",
+    "鵡川": "Mukawa",
     "坂出": "JR-Yosan-002",
     "宇多津": "JR-Yosan-003",
     "丸亀": "JR-Yosan-004",
@@ -75101,7 +75118,7 @@
     "JR-Chitose-009": [
       "Chitose"
     ],
-    "JR-Chitose-010": [
+    "Tomakomai": [
       "Chitose",
       "MuroranMain",
       "HidakaMain"
@@ -75227,13 +75244,13 @@
     "JR-Sassho-006": [
       "Sassho"
     ],
-    "JR-HidakaMain-002": [
+    "Yufutsu": [
       "HidakaMain"
     ],
-    "JR-HidakaMain-003": [
+    "Hama-Atsuma": [
       "HidakaMain"
     ],
-    "JR-HidakaMain-004": [
+    "Mukawa": [
       "HidakaMain"
     ],
     "JR-Yosan-002": [
@@ -81951,7 +81968,7 @@
       "JR-Chitose-007": 6,
       "JR-Chitose-008": 7,
       "JR-Chitose-009": 8,
-      "JR-Chitose-010": 9
+      "Tomakomai": 9
     },
     "MuroranMain": {
       "JR-HakodateMain-006": 0,
@@ -81960,7 +81977,7 @@
       "JR-MuroranMain-004": 3,
       "JR-MuroranMain-005": 4,
       "JR-MuroranMain-006": 5,
-      "JR-Chitose-010": 6,
+      "Tomakomai": 6,
       "Oiwake": 7,
       "JR-HakodateMain-009": 8
     },
@@ -82020,10 +82037,10 @@
       "JR-Sassho-006": 5
     },
     "HidakaMain": {
-      "JR-Chitose-010": 0,
-      "JR-HidakaMain-002": 1,
-      "JR-HidakaMain-003": 2,
-      "JR-HidakaMain-004": 3
+      "Tomakomai": 0,
+      "Yufutsu": 1,
+      "Hama-Atsuma": 2,
+      "Mukawa": 3
     },
     "Yosan": {
       "Takamatsu": 0,
