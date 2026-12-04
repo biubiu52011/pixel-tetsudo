@@ -1447,6 +1447,13 @@
       "sql_planned_fallback_enabled": false
     },
     {
+      "id": "SenmoMain",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "Senseki",
       "timetable_operator": "JR-East",
       "timetable_api_enabled": false,
@@ -6552,6 +6559,30 @@
       "Morisekinoshita",
       "Mitazono",
       "Sendai-Airport"
+    ],
+    "SenmoMain": [
+      "Abashiri",
+      "Katsuradai",
+      "Masuura",
+      "Mokoto",
+      "Kitahama-Hokkaido",
+      "Hama-Koshimizu",
+      "Yamubetsu",
+      "Shiretoko-Shari",
+      "Naka-Shari",
+      "Kiyosatocho",
+      "Sattsuru",
+      "Midori-Hokkaido",
+      "Kawayu-Onsen",
+      "Biruwa",
+      "Mashu",
+      "Isobunnai",
+      "Shibecha",
+      "Kayanuma",
+      "Toro-Hokkaido",
+      "Kushiroshitsugen",
+      "Toya-Kushiro",
+      "Higashi-Kushiro"
     ],
     "Senseki": [
       "Aoba-dori",
@@ -15870,6 +15901,14 @@
         "line_stations.SekihokuMain"
       ],
       "source": "Production SQL readback verified 31 stations, exact coordinates and three false authorization flags; other snapshot rows unchanged."
+    },
+    {
+      "date": "2026-12-04",
+      "scope": [
+        "railway_lines.SenmoMain",
+        "line_stations.SenmoMain"
+      ],
+      "source": "Production SQL readback verified 22 year-round stations, exact coordinates and three false authorization flags; two seasonal-only stations excluded from SQL routing; other snapshot rows unchanged."
     }
   ]
 }

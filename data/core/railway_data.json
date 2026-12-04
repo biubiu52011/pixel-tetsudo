@@ -16419,13 +16419,6 @@
       "lat": 43.405669,
       "lng": 142.4208
     },
-    "JR-SenmoMain-002": {},
-    "JR-SenmoMain-003": {},
-    "JR-SenmoMain-004": {},
-    "JR-SenmoMain-005": {},
-    "JR-SenmoMain-006": {},
-    "JR-SenmoMain-007": {},
-    "JR-SenmoMain-008": {},
     "Yufutsu": {
       "lat": 42.63275069,
       "lng": 141.72762817
@@ -18572,6 +18565,86 @@
     "Abashiri": {
       "lat": 44.020106,
       "lng": 144.254092
+    },
+    "Katsuradai": {
+      "lat": 44.017036,
+      "lng": 144.273272
+    },
+    "Masuura": {
+      "lat": 43.982758,
+      "lng": 144.296633
+    },
+    "Mokoto": {
+      "lat": 43.968322,
+      "lng": 144.320239
+    },
+    "Kitahama-Hokkaido": {
+      "lat": 43.958406,
+      "lng": 144.352636
+    },
+    "Hama-Koshimizu": {
+      "lat": 43.933989,
+      "lng": 144.453189
+    },
+    "Yamubetsu": {
+      "lat": 43.921503,
+      "lng": 144.520033
+    },
+    "Shiretoko-Shari": {
+      "lat": 43.910972,
+      "lng": 144.661608
+    },
+    "Naka-Shari": {
+      "lat": 43.874608,
+      "lng": 144.659033
+    },
+    "Kiyosatocho": {
+      "lat": 43.838636,
+      "lng": 144.593911
+    },
+    "Sattsuru": {
+      "lat": 43.786497,
+      "lng": 144.531719
+    },
+    "Midori-Hokkaido": {
+      "lat": 43.718275,
+      "lng": 144.505531
+    },
+    "Kawayu-Onsen": {
+      "lat": 43.61645,
+      "lng": 144.458108
+    },
+    "Biruwa": {
+      "lat": 43.555278,
+      "lng": 144.437631
+    },
+    "Mashu": {
+      "lat": 43.48735,
+      "lng": 144.464047
+    },
+    "Isobunnai": {
+      "lat": 43.379486,
+      "lng": 144.554186
+    },
+    "Shibecha": {
+      "lat": 43.298419,
+      "lng": 144.608414
+    },
+    "Kayanuma": {
+      "lat": 43.202097,
+      "lng": 144.503789
+    },
+    "Toro-Hokkaido": {
+      "lat": 43.151719,
+      "lng": 144.496811
+    },
+    "Kushiroshitsugen": {
+      "lat": 43.100639,
+      "lng": 144.447889
+    },
+    "Toya-Kushiro": {
+      "lat": 43.047886,
+      "lng": 144.458386
     }
   },
   "lines": {
@@ -56318,7 +56391,7 @@
       "nameJa": "釧網本線",
       "nameEn": "Senmo Main Line",
       "nameZh": "钏网本线",
-      "nameKo": "Senmo Main Line",
+      "nameKo": "센모 본선",
       "name": "釧網本線",
       "code": "B",
       "color": "#00a884",
@@ -56326,29 +56399,33 @@
       "region": "Hokkaido Area",
       "type": "straight",
       "image": "",
-      "durationTotalMin": 166,
+      "durationTotalMin": null,
       "branchOf": null,
       "stations": [
         "Abashiri",
-        "JR-SenmoMain-002",
-        "JR-SenmoMain-003",
-        "JR-SenmoMain-004",
-        "JR-SenmoMain-005",
-        "JR-SenmoMain-006",
-        "JR-SenmoMain-007",
-        "JR-SenmoMain-008",
+        "Katsuradai",
+        "Masuura",
+        "Mokoto",
+        "Kitahama-Hokkaido",
+        "Hama-Koshimizu",
+        "Yamubetsu",
+        "Shiretoko-Shari",
+        "Naka-Shari",
+        "Kiyosatocho",
+        "Sattsuru",
+        "Midori-Hokkaido",
+        "Kawayu-Onsen",
+        "Biruwa",
+        "Mashu",
+        "Isobunnai",
+        "Shibecha",
+        "Kayanuma",
+        "Toro-Hokkaido",
+        "Kushiroshitsugen",
+        "Toya-Kushiro",
         "Higashi-Kushiro"
       ],
-      "durations": [
-        21,
-        21,
-        21,
-        21,
-        21,
-        21,
-        20,
-        20
-      ],
+      "durations": [],
       "throughServices": [],
       "transferStations": [
         {
@@ -56367,13 +56444,13 @@
         }
       ],
       "serviceBoundaries": [],
-      "sourceQuality": "topology_verified_times_approximate",
+      "sourceQuality": "official_station_order_third_party_coords",
       "timetableDataStatus": "station_topology_only",
       "presentation": {
         "nameJa": "釧網本線",
         "nameZh": "钏网本线",
         "nameEn": "Senmo Main Line",
-        "nameKo": "Senmo Main Line",
+        "nameKo": "센모 본선",
         "color": "#00a884",
         "code": "B",
         "order": 8,
@@ -56382,6 +56459,62 @@
         ],
         "operatorGroup": "JR_HOKKAIDO",
         "colorStatus": "approximate_route_map"
+      },
+      "topologyAudit": {
+        "verifiedDate": "2026-12-04",
+        "operatingScopeSource": "https://www.jrhokkaido.co.jp/corporate/company/com_02.html",
+        "stationOrderSources": [
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=9870",
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=9871",
+          "https://www3.jrhokkaido.co.jp/webunkou/stationlist.html"
+        ],
+        "coordinateSource": "https://www.desktoptetsu.com/jr-stations.htm",
+        "operatingDistanceKm": 166.2,
+        "physicalStationCount": 24,
+        "seasonalStations": [
+          {
+            "id": "Genseikaen",
+            "nameJa": "原生花園",
+            "nameZh": "原生花园",
+            "nameKo": "겐세이카엔",
+            "nameEn": "Genseikaen",
+            "lat": 43.940994,
+            "lng": 144.414417,
+            "between": [
+              "Kitahama-Hokkaido",
+              "Hama-Koshimizu"
+            ],
+            "status": "seasonal_only",
+            "runtimeAuthorized": false,
+            "source": "https://www3.jrhokkaido.co.jp/webunkou/stationlist.html"
+          },
+          {
+            "id": "Hosooka",
+            "nameJa": "細岡",
+            "nameZh": "细冈",
+            "nameKo": "호소오카",
+            "nameEn": "Hosooka",
+            "lat": 43.104981,
+            "lng": 144.469625,
+            "between": [
+              "Toro-Hokkaido",
+              "Kushiroshitsugen"
+            ],
+            "status": "seasonal_only",
+            "runtimeAuthorized": false,
+            "source": "https://www3.jrhokkaido.co.jp/webunkou/stationlist.html"
+          }
+        ],
+        "passengerServiceApproach": {
+          "lineId": "NemuroMain",
+          "stations": [
+            "Higashi-Kushiro",
+            "Kushiro"
+          ],
+          "runtimeAuthorized": false
+        },
+        "runtimeAuthorized": false,
+        "reason": "22 year-round passenger stations and two seasonal-only stations recorded separately; no seasonal routing or fabricated timings. Preserve existing Abashiri to Higashi-Kushiro canonical direction; physical scope excludes Kushiro."
       }
     },
     "SekihokuMain": {
@@ -62198,13 +62331,13 @@
     "豊富": "Toyotomi",
     "稚内": "Wakkanai",
     "網走": "Abashiri",
-    "知床斜里": "JR-SenmoMain-002",
-    "緑": "JR-SenmoMain-003",
-    "川湯温泉": "JR-SenmoMain-004",
-    "摩周": "JR-SenmoMain-005",
-    "標茶": "JR-SenmoMain-006",
-    "茅沼": "JR-SenmoMain-007",
-    "釧路湿原": "JR-SenmoMain-008",
+    "知床斜里": "Shiretoko-Shari",
+    "緑": "Midori-Hokkaido",
+    "川湯温泉": "Kawayu-Onsen",
+    "摩周": "Mashu",
+    "標茶": "Shibecha",
+    "茅沼": "Kayanuma",
+    "釧路湿原": "Kushiroshitsugen",
     "東釧路": "Higashi-Kushiro",
     "新旭川": "Shin-Asahikawa",
     "上川": "Kamikawa",
@@ -62675,7 +62808,20 @@
     "緋牛内": "Hiushinai",
     "西女満別": "Nishi-Memambetsu",
     "女満別": "Memambetsu",
-    "呼人": "Yobito"
+    "呼人": "Yobito",
+    "桂台": "Katsuradai",
+    "鱒浦": "Masuura",
+    "藻琴": "Mokoto",
+    "北浜": "Kitahama-Hokkaido",
+    "浜小清水": "Hama-Koshimizu",
+    "止別": "Yamubetsu",
+    "中斜里": "Naka-Shari",
+    "清里町": "Kiyosatocho",
+    "札弦": "Sattsuru",
+    "美留和": "Biruwa",
+    "磯分内": "Isobunnai",
+    "塘路": "Toro-Hokkaido",
+    "遠矢": "Toya-Kushiro"
   },
   "stationLines": {
     "Omiya": [
@@ -78189,25 +78335,64 @@
       "SekihokuMain",
       "SenmoMain"
     ],
-    "JR-SenmoMain-002": [
+    "Katsuradai": [
       "SenmoMain"
     ],
-    "JR-SenmoMain-003": [
+    "Masuura": [
       "SenmoMain"
     ],
-    "JR-SenmoMain-004": [
+    "Mokoto": [
       "SenmoMain"
     ],
-    "JR-SenmoMain-005": [
+    "Kitahama-Hokkaido": [
       "SenmoMain"
     ],
-    "JR-SenmoMain-006": [
+    "Hama-Koshimizu": [
       "SenmoMain"
     ],
-    "JR-SenmoMain-007": [
+    "Yamubetsu": [
       "SenmoMain"
     ],
-    "JR-SenmoMain-008": [
+    "Shiretoko-Shari": [
+      "SenmoMain"
+    ],
+    "Naka-Shari": [
+      "SenmoMain"
+    ],
+    "Kiyosatocho": [
+      "SenmoMain"
+    ],
+    "Sattsuru": [
+      "SenmoMain"
+    ],
+    "Midori-Hokkaido": [
+      "SenmoMain"
+    ],
+    "Kawayu-Onsen": [
+      "SenmoMain"
+    ],
+    "Biruwa": [
+      "SenmoMain"
+    ],
+    "Mashu": [
+      "SenmoMain"
+    ],
+    "Isobunnai": [
+      "SenmoMain"
+    ],
+    "Shibecha": [
+      "SenmoMain"
+    ],
+    "Kayanuma": [
+      "SenmoMain"
+    ],
+    "Toro-Hokkaido": [
+      "SenmoMain"
+    ],
+    "Kushiroshitsugen": [
+      "SenmoMain"
+    ],
+    "Toya-Kushiro": [
       "SenmoMain"
     ]
   },
@@ -84107,14 +84292,27 @@
     },
     "SenmoMain": {
       "Abashiri": 0,
-      "JR-SenmoMain-002": 1,
-      "JR-SenmoMain-003": 2,
-      "JR-SenmoMain-004": 3,
-      "JR-SenmoMain-005": 4,
-      "JR-SenmoMain-006": 5,
-      "JR-SenmoMain-007": 6,
-      "JR-SenmoMain-008": 7,
-      "Higashi-Kushiro": 8
+      "Katsuradai": 1,
+      "Masuura": 2,
+      "Mokoto": 3,
+      "Kitahama-Hokkaido": 4,
+      "Hama-Koshimizu": 5,
+      "Yamubetsu": 6,
+      "Shiretoko-Shari": 7,
+      "Naka-Shari": 8,
+      "Kiyosatocho": 9,
+      "Sattsuru": 10,
+      "Midori-Hokkaido": 11,
+      "Kawayu-Onsen": 12,
+      "Biruwa": 13,
+      "Mashu": 14,
+      "Isobunnai": 15,
+      "Shibecha": 16,
+      "Kayanuma": 17,
+      "Toro-Hokkaido": 18,
+      "Kushiroshitsugen": 19,
+      "Toya-Kushiro": 20,
+      "Higashi-Kushiro": 21
     },
     "SekihokuMain": {
       "Shin-Asahikawa": 0,

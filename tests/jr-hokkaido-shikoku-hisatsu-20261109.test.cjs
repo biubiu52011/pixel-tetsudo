@@ -19,7 +19,7 @@ test('JR Hokkaido, Shikoku and Hisatsu topology is registered without fabricated
     assert.ok(line.stations.length >= 2, id);
     // The reconstructed Furano topology has no verified running times.
     // Do not invent per-segment durations simply to satisfy a legacy assertion.
-    if (['Furano', 'Sekisho', 'Sassho', 'Chitose', 'MuroranMain', 'NemuroMain', 'SoyaMain', 'SekihokuMain'].includes(id)) {
+    if (['Furano', 'Sekisho', 'Sassho', 'Chitose', 'MuroranMain', 'NemuroMain', 'SoyaMain', 'SekihokuMain', 'SenmoMain'].includes(id)) {
       assert.deepEqual(line.durations, [], id);
       assert.equal(line.durationTotalMin, null, id);
       assert.equal(line.sourceQuality, 'official_station_order_third_party_coords', id);
@@ -153,4 +153,18 @@ test('L-04G: Sekihoku physical station order, reversal and shared terminal', () 
  assert.ok(line.stations.every(st=>Number.isFinite(data.stations[st]?.lat)&&Number.isFinite(data.stations[st]?.lng)));
  assert.ok(!line.stations.includes('Kitami')); assert.ok(data.stationLines.Kitami.includes('Odawara'));
  assert.equal(data.lines.SenmoMain.stations[0],'Abashiri'); assert.ok(data.stationLines.Abashiri.includes('SenmoMain'));
+});
+
+
+test('L-04H: Senmo year-round stations, seasonal exceptions and physical boundaries', () => {
+ const line=data.lines.SenmoMain;
+ assert.deepEqual(line.stations,["Abashiri","Katsuradai","Masuura","Mokoto","Kitahama-Hokkaido","Hama-Koshimizu","Yamubetsu","Shiretoko-Shari","Naka-Shari","Kiyosatocho","Sattsuru","Midori-Hokkaido","Kawayu-Onsen","Biruwa","Mashu","Isobunnai","Shibecha","Kayanuma","Toro-Hokkaido","Kushiroshitsugen","Toya-Kushiro","Higashi-Kushiro"]);
+ assert.equal(line.topologyAudit.physicalStationCount,24);
+ assert.deepEqual(line.topologyAudit.seasonalStations.map(s=>s.id),['Genseikaen','Hosooka']);
+ for(const s of line.topologyAudit.seasonalStations){assert.equal(s.runtimeAuthorized,false);assert.ok(!line.stations.includes(s.id));assert.equal(line.stations.indexOf(s.between[1]),line.stations.indexOf(s.between[0])+1);assert.ok(Number.isFinite(s.lat)&&Number.isFinite(s.lng));}
+ assert.deepEqual(line.topologyAudit.passengerServiceApproach.stations,['Higashi-Kushiro','Kushiro']);
+ assert.equal(line.topologyAudit.runtimeAuthorized,false);
+ assert.ok(line.stations.every(st=>Number.isFinite(data.stations[st]?.lat)&&Number.isFinite(data.stations[st]?.lng)));
+ assert.ok(!line.stations.includes('Toro')); assert.ok(data.stationLines.Toro.includes('UtsunomiyaJR'));
+ assert.ok(data.stationLines.Abashiri.includes('SekihokuMain'));assert.ok(data.stationLines['Higashi-Kushiro'].includes('NemuroMain'));
 });

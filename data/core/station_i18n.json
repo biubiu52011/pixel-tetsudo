@@ -32056,48 +32056,6 @@
     "ko": "나카후라노",
     "en": "Naka-Furano"
   },
-  "JR-SenmoMain-002": {
-    "ja": "知床斜里",
-    "zh": "知床斜里",
-    "ko": "시레토코샤리",
-    "en": "Shiretoko-Shari"
-  },
-  "JR-SenmoMain-003": {
-    "ja": "緑",
-    "zh": "緑",
-    "ko": "미도리홋카이도",
-    "en": "Midori-Hokkaido"
-  },
-  "JR-SenmoMain-004": {
-    "ja": "川湯温泉",
-    "zh": "川湯温泉",
-    "ko": "카와유온센",
-    "en": "Kawayu-Onsen"
-  },
-  "JR-SenmoMain-005": {
-    "ja": "摩周",
-    "zh": "摩周",
-    "ko": "마슈",
-    "en": "Mashu"
-  },
-  "JR-SenmoMain-006": {
-    "ja": "標茶",
-    "zh": "標茶",
-    "ko": "시베차",
-    "en": "Shibecha"
-  },
-  "JR-SenmoMain-007": {
-    "ja": "茅沼",
-    "zh": "茅沼",
-    "ko": "카야누마",
-    "en": "Kayanuma"
-  },
-  "JR-SenmoMain-008": {
-    "ja": "釧路湿原",
-    "zh": "釧路湿原",
-    "ko": "쿠시로시츠겐",
-    "en": "Kushiroshitsugen"
-  },
   "Yufutsu": {
     "ja": "勇払",
     "zh": "勇払",
@@ -35097,5 +35055,125 @@
     "zh": "网走",
     "ko": "아바시리",
     "en": "Abashiri"
+  },
+  "Katsuradai": {
+    "ja": "桂台",
+    "zh": "桂台",
+    "ko": "가쓰라다이",
+    "en": "Katsuradai"
+  },
+  "Masuura": {
+    "ja": "鱒浦",
+    "zh": "鳟浦",
+    "ko": "마스우라",
+    "en": "Masuura"
+  },
+  "Mokoto": {
+    "ja": "藻琴",
+    "zh": "藻琴",
+    "ko": "모코토",
+    "en": "Mokoto"
+  },
+  "Kitahama-Hokkaido": {
+    "ja": "北浜",
+    "zh": "北滨",
+    "ko": "기타하마",
+    "en": "Kitahama"
+  },
+  "Hama-Koshimizu": {
+    "ja": "浜小清水",
+    "zh": "滨小清水",
+    "ko": "하마코시미즈",
+    "en": "Hama-Koshimizu"
+  },
+  "Yamubetsu": {
+    "ja": "止別",
+    "zh": "止别",
+    "ko": "야무베츠",
+    "en": "Yamubetsu"
+  },
+  "Shiretoko-Shari": {
+    "ja": "知床斜里",
+    "zh": "知床斜里",
+    "ko": "시레토코샤리",
+    "en": "Shiretoko-Shari"
+  },
+  "Naka-Shari": {
+    "ja": "中斜里",
+    "zh": "中斜里",
+    "ko": "나카샤리",
+    "en": "Naka-Shari"
+  },
+  "Kiyosatocho": {
+    "ja": "清里町",
+    "zh": "清里町",
+    "ko": "기요사토초",
+    "en": "Kiyosatocho"
+  },
+  "Sattsuru": {
+    "ja": "札弦",
+    "zh": "札弦",
+    "ko": "삿쓰루",
+    "en": "Sattsuru"
+  },
+  "Midori-Hokkaido": {
+    "ja": "緑",
+    "zh": "绿",
+    "ko": "미도리",
+    "en": "Midori"
+  },
+  "Kawayu-Onsen": {
+    "ja": "川湯温泉",
+    "zh": "川汤温泉",
+    "ko": "가와유온센",
+    "en": "Kawayu-Onsen"
+  },
+  "Biruwa": {
+    "ja": "美留和",
+    "zh": "美留和",
+    "ko": "비루와",
+    "en": "Biruwa"
+  },
+  "Mashu": {
+    "ja": "摩周",
+    "zh": "摩周",
+    "ko": "마슈",
+    "en": "Mashu"
+  },
+  "Isobunnai": {
+    "ja": "磯分内",
+    "zh": "矶分内",
+    "ko": "이소분나이",
+    "en": "Isobunnai"
+  },
+  "Shibecha": {
+    "ja": "標茶",
+    "zh": "标茶",
+    "ko": "시베차",
+    "en": "Shibecha"
+  },
+  "Kayanuma": {
+    "ja": "茅沼",
+    "zh": "茅沼",
+    "ko": "가야누마",
+    "en": "Kayanuma"
+  },
+  "Toro-Hokkaido": {
+    "ja": "塘路",
+    "zh": "塘路",
+    "ko": "도로",
+    "en": "Toro"
+  },
+  "Kushiroshitsugen": {
+    "ja": "釧路湿原",
+    "zh": "钏路湿原",
+    "ko": "쿠시로시쓰겐",
+    "en": "Kushiroshitsugen"
+  },
+  "Toya-Kushiro": {
+    "ja": "遠矢",
+    "zh": "远矢",
+    "ko": "도야",
+    "en": "Toya"
   }
 }
