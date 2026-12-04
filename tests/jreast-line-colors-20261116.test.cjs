@@ -4,8 +4,8 @@ const fs=require('node:fs');
 const data=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8'));
 const all=Object.entries(data.lines).filter(([,l])=>l.operator==='JR-East');
 const expected={"Kawagoe":"#808080","Uchibo":"#00b2e5","Sotobo":"#dc4532","Togane":"#f15f2b","Hakushin":"#f380b7","SensekiTohoku":"#80c900","Yahiko":"#922790","SotetsuJRDirect":"#00ac9a","TohokuShinkansen":"#008000","JoetsuShinkansen":"#ff978e","HokurikuShinkansen":"#6a3d98","YamagataShinkansen":"#f68b1e","AkitaShinkansen":"#e3007f","Joban":"#00b261","JobanLocal":"#808080","SaikyoKawagoe":"#00ac9a","Itsukaichi":"#f15a22","Hachiko":"#808080","SobuMain":"#fcc60d","Nikko":"#880033","Kururi":"#00b5ad"};
-test('all 91 JR-East records have valid base colors and no conflicting presentation color',()=>{
- assert.equal(all.length,91);
+test('all 92 JR-East records have valid base colors and no conflicting presentation color',()=>{
+ assert.equal(all.length,92);
  for(const [id,l] of all){
   assert.match(l.color,/^#[0-9a-f]{6}$/i,id);
   if(l.presentation?.color)assert.equal(l.color.toLowerCase(),l.presentation.color.toLowerCase(),id);
