@@ -94,19 +94,30 @@ test('L-04B: current Sekisho and Sassho physical topology, station coordinates a
   assert.ok(!data.lines.Sassho.stations.includes('JR-HakodateMain-008'));
 });
 
-test('L-04C: physical mains and evidence-only branches stay distinct', () => {
+test('L-04C: physical mains and independently registered branches stay distinct', () => {
   assert.deepEqual(data.lines.Chitose.stations, ["Shiroishi-Hokkaido","Heiwa","Shin-Sapporo","Kami-Nopporo","Kita-Hiroshima","Shimamatsu","Megumino","Eniwa","Sapporo-Beer-Teien","Osatsu","Chitose-Hokkaido","Minami-Chitose","Uenai","Numanohata"]);
   assert.deepEqual(data.lines.Chitose.topologyAudit.branchTopology.stations, ["Minami-Chitose","New-Chitose-Airport"]);
   assert.equal(data.lines.Chitose.topologyAudit.branchTopology.runtimeAuthorized, false);
-  assert.equal(data.lines.Chitose.topologyAudit.branchTopology.canonicalRouteMembershipPending, true);
+  assert.equal(data.lines.Chitose.topologyAudit.branchTopology.canonicalRouteMembershipPending, false);
   assert.deepEqual(data.lines.MuroranMain.stations, ["Oshamambe","Shizukari","Koboro","Rebun","Okishi","Toyoura","Toya-Hokkaido","Usu","Nagawa","Date-Mombetsu","Kita-Funaoka","Mareppu","Kogane","Sakimori","Moto-Wanishi","Higashi-Muroran","Washibetsu","Horobetsu","Tomiura-Hokkaido","Noboribetsu","Kojohama","Takeura","Kita-Yoshihara","Hagino","Shiraoi","Shadai","Nishikioka","Itoi","Aoba","Tomakomai","Numanohata","Toasa","Hayakita","Abira","Oiwake-Hokkaido","Mikawa-Hokkaido","Furusan","Yuni","Kuriyama","Kurioka","Kurisawa","Shibun","Iwamizawa"]);
   assert.deepEqual(data.lines.MuroranMain.topologyAudit.branchTopology.stations, ["Higashi-Muroran","Wanishi","Misaki-Hokkaido","Bokoi","Muroran"]);
   assert.equal(data.lines.MuroranMain.topologyAudit.branchTopology.runtimeAuthorized, false);
-  assert.equal(data.lines.MuroranMain.topologyAudit.branchTopology.canonicalRouteMembershipPending, true);
+  assert.equal(data.lines.MuroranMain.topologyAudit.branchTopology.canonicalRouteMembershipPending, false);
   assert.ok(!data.stationLines.Chitose.includes('Chitose'));
   assert.ok(!data.stationLines.Shiroishi.includes('Chitose'));
   assert.ok(data.stationLines.Numanohata.includes('MuroranMain'));
   assert.ok(data.stationLines.Numanohata.includes('Chitose'));
   assert.ok(!data.lines.Chitose.stations.includes('New-Chitose-Airport'));
   assert.ok(!data.lines.MuroranMain.stations.includes('Muroran'));
+});
+
+test('L-04D: branch canonical station membership and runtime gates', () => {
+ for (const [parent,id,order] of [['Chitose','ChitoseAirportBranch',['Minami-Chitose','New-Chitose-Airport']],['MuroranMain','MuroranBranch',['Higashi-Muroran','Wanishi','Misaki-Hokkaido','Bokoi','Muroran']]]) {
+  const trunk=data.lines[parent], side=data.lines[id];
+  assert.equal(side.branchOf,parent); assert.deepEqual(side.stations,order); assert.deepEqual(side.durations,[]); assert.equal(side.durationTotalMin,null); assert.equal(side.topologyAudit.runtimeAuthorized,false);
+  assert.ok(trunk.branches.includes(id)); assert.ok(trunk.transferStations.some(t=>t.station===order[0]&&t.lineId===id));
+  assert.ok(side.transferStations.some(t=>t.station===order[0]&&t.lineId===parent));
+  order.forEach((s,i)=>{assert.equal(data.lineStationOrder[id][s],i);assert.ok(data.stationLines[s].includes(id));assert.ok(i18n[s]);assert.ok(Number.isFinite(data.stations[s].lat)&&Number.isFinite(data.stations[s].lng));});
+  assert.ok(order.slice(1).every(s=>!trunk.stations.includes(s)));
+ }
 });

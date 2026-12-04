@@ -100,7 +100,7 @@
   // http(s) 分支加载由
   // data/core/gen-file-data.js 生成的紧凑单行 JSON 副本，而不是可读源文件，
   // 以减少 GitHub Pages 的下载和解析量。可读源文件仍是唯一事实来源。
-  var DATA_FILE = "../data/core/railway_data.compact.json?v=7b8bde5d279e";
+  var DATA_FILE = "../data/core/railway_data.compact.json?v=47def6fa4e40";
   var STATION_I18N_FILE = "../data/core/station_i18n.compact.json?v=d78a1737c768";
   var TOURISM_DATA_FILE = "../data/core/tourism_data.compact.json";
   var _stationI18n = {};
@@ -647,7 +647,7 @@ function applyData(data, i18n) {
 
   // file:// 协议：通过 <script> 标签加载生成的数据包。
   var FILE_BUNDLES = [
-    "../data/core/railway-data.file.js?v=3c2c7ad6aef4",
+    "../data/core/railway-data.file.js?v=cc2580b2252e",
     "../data/core/station-i18n.file.js?v=a9619c8ce6d4",
     "../data/core/tourism-data.file.js"
   ];

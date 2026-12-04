@@ -49,7 +49,8 @@ test('non-JR gaps are explicit and routing never builds edges across them',()=>{
  const checks=[
   ['Shinetsu','Yokokawa','Shinonoi'],
   ['Shinetsu','Nagano','Naoetsu'],
-  ['KagoshimaMain','Yatsushiro','Satsuma-Sendai']
+  ['KagoshimaMain','Yatsushiro','Satsuma-Sendai'],
+  ['NemuroMain','Furano','Shintoku']
  ];
  const window={
   RailwayDB:{getAllLines:()=>lines,getData:()=>({stations:data.stations,line_types:data.line_types})},

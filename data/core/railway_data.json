@@ -55252,9 +55252,17 @@
       },
       "serviceStatus": "partial",
       "topologyAudit": {
-        "reason": "富良野〜新得は災害による不通区間を含むため、列車運行は未接続。",
-        "sourceQuality": "official_route_scope_with_current_service_note"
-      }
+        "reason": "富良野〜新得は2024年4月1日廃止。鉄道経路を生成しない。残存区間の駅トポロジーは未再構築。",
+        "sourceQuality": "official_route_scope_with_current_service_note",
+        "officialOperatingScopeSource": "https://www.jrhokkaido.co.jp/corporate/company/com_02.html"
+      },
+      "topologyBreaks": [
+        {
+          "from": "Furano",
+          "to": "Shintoku",
+          "reason": "permanently-abolished-2024-04-01"
+        }
+      ]
     },
     "Chitose": {
       "nameJa": "千歳線",
@@ -55302,6 +55310,13 @@
           "type": "in",
           "note": "",
           "toStation": "Minami-Chitose"
+        },
+        {
+          "station": "Minami-Chitose",
+          "lineId": "ChitoseAirportBranch",
+          "type": "in",
+          "note": "",
+          "toStation": "Minami-Chitose"
         }
       ],
       "serviceBoundaries": [],
@@ -55336,15 +55351,19 @@
             "New-Chitose-Airport"
           ],
           "lengthKm": 2.6,
-          "status": "active_passenger_evidence_only",
+          "status": "active_passenger_topology_registered",
           "runtimeAuthorized": false,
-          "canonicalRouteMembershipPending": true
+          "canonicalRouteMembershipPending": false,
+          "lineId": "ChitoseAirportBranch"
         },
-        "note": "Physical main Shiroishi–Numanohata; Sapporo and Tomakomai belong to neighboring physical lines. Active airport branch retained separately as evidence pending canonical branch registration; no timetable or fleet admission.",
+        "note": "Physical main Shiroishi–Numanohata; Sapporo and Tomakomai belong to neighboring physical lines. Active airport branch retained separately as evidence now canonically registered; no timetable or fleet admission.",
         "sharedStationsPending": [
           "Shiroishi-Hokkaido on HakodateMain"
         ]
-      }
+      },
+      "branches": [
+        "ChitoseAirportBranch"
+      ]
     },
     "MuroranMain": {
       "nameJa": "室蘭本線",
@@ -55442,6 +55461,13 @@
           "type": "in",
           "note": "",
           "toStation": "Oiwake-Hokkaido"
+        },
+        {
+          "station": "Higashi-Muroran",
+          "lineId": "MuroranBranch",
+          "type": "in",
+          "note": "",
+          "toStation": "Higashi-Muroran"
         }
       ],
       "serviceBoundaries": [],
@@ -55480,15 +55506,19 @@
             "Muroran"
           ],
           "lengthKm": 7,
-          "status": "active_passenger_evidence_only",
+          "status": "active_passenger_topology_registered",
           "runtimeAuthorized": false,
-          "canonicalRouteMembershipPending": true
+          "canonicalRouteMembershipPending": false,
+          "lineId": "MuroranBranch"
         },
-        "note": "Physical main Oshamambe–Iwamizawa. Active Muroran branch separately retained as evidence pending canonical branch registration; Kurioka remains active in the December 4 timetable. No timetable or fleet admission.",
+        "note": "Physical main Oshamambe–Iwamizawa. Active Muroran branch separately retained as evidence now canonically registered; Kurioka remains active in the December 4 timetable. No timetable or fleet admission.",
         "sharedStationsPending": [
           "HakodateMain full physical order"
         ]
-      }
+      },
+      "branches": [
+        "MuroranBranch"
+      ]
     },
     "Sekisho": {
       "nameJa": "石勝線",
@@ -57898,6 +57928,128 @@
           "Kita-Yamagata"
         ],
         "runtimeAuthorized": false
+      }
+    },
+    "ChitoseAirportBranch": {
+      "name": "千歳線（空港支線）",
+      "nameJa": "千歳線（空港支線）",
+      "nameZh": "千岁线（机场支线）",
+      "nameEn": "Chitose Line (Airport Branch)",
+      "nameKo": "치토세선 공항 지선",
+      "code": "H",
+      "color": "#0072bc",
+      "operator": "JR-Hokkaido",
+      "region": "Hokkaido Area",
+      "type": "branch",
+      "image": "",
+      "durationTotalMin": null,
+      "branchOf": "Chitose",
+      "stations": [
+        "Minami-Chitose",
+        "New-Chitose-Airport"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Minami-Chitose",
+          "lineId": "Chitose",
+          "type": "in",
+          "note": "",
+          "toStation": "Minami-Chitose"
+        }
+      ],
+      "serviceBoundaries": [],
+      "sourceQuality": "official_station_order_third_party_coords",
+      "timetableDataStatus": "station_topology_only",
+      "presentation": {
+        "nameJa": "千歳線（空港支線）",
+        "nameZh": "千岁线（机场支线）",
+        "nameEn": "Chitose Line (Airport Branch)",
+        "nameKo": "치토세선 공항 지선",
+        "color": "#0072bc",
+        "code": "",
+        "order": 12,
+        "lineIds": [
+          "ChitoseAirportBranch"
+        ],
+        "operatorGroup": "JR_HOKKAIDO",
+        "colorStatus": "approximate_route_map"
+      },
+      "topologyAudit": {
+        "verifiedDate": "2026-12-04",
+        "operatingScopeSource": "https://www.jrhokkaido.co.jp/corporate/company/com_02.html",
+        "coordinateSource": "https://www.desktoptetsu.com/jr-stations.htm",
+        "stationOrderSources": [
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=9851",
+          "https://train.skygrass.net/railway/jrh/chitose.html"
+        ],
+        "operatingDistanceKm": 2.6,
+        "runtimeAuthorized": false,
+        "note": "Independent active passenger branch; no timetable, vehicle or PNG admission."
+      }
+    },
+    "MuroranBranch": {
+      "name": "室蘭本線（室蘭支線）",
+      "nameJa": "室蘭本線（室蘭支線）",
+      "nameZh": "室兰本线（室兰支线）",
+      "nameEn": "Muroran Main Line (Muroran Branch)",
+      "nameKo": "무로란 본선 무로란 지선",
+      "code": "M",
+      "color": "#0072bc",
+      "operator": "JR-Hokkaido",
+      "region": "Hokkaido Area",
+      "type": "branch",
+      "image": "",
+      "durationTotalMin": null,
+      "branchOf": "MuroranMain",
+      "stations": [
+        "Higashi-Muroran",
+        "Wanishi",
+        "Misaki-Hokkaido",
+        "Bokoi",
+        "Muroran"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Higashi-Muroran",
+          "lineId": "MuroranMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Higashi-Muroran"
+        }
+      ],
+      "serviceBoundaries": [],
+      "sourceQuality": "official_station_order_third_party_coords",
+      "timetableDataStatus": "station_topology_only",
+      "presentation": {
+        "nameJa": "室蘭本線（室蘭支線）",
+        "nameZh": "室兰本线（室兰支线）",
+        "nameEn": "Muroran Main Line (Muroran Branch)",
+        "nameKo": "무로란 본선 무로란 지선",
+        "color": "#0072bc",
+        "code": "",
+        "order": 13,
+        "lineIds": [
+          "MuroranBranch"
+        ],
+        "operatorGroup": "JR_HOKKAIDO",
+        "colorStatus": "approximate_route_map"
+      },
+      "topologyAudit": {
+        "verifiedDate": "2026-12-04",
+        "operatingScopeSource": "https://www.jrhokkaido.co.jp/corporate/company/com_02.html",
+        "coordinateSource": "https://www.desktoptetsu.com/jr-stations.htm",
+        "stationOrderSources": [
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2810",
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=9851",
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2840"
+        ],
+        "operatingDistanceKm": 7,
+        "runtimeAuthorized": false,
+        "note": "Independent active passenger branch; no timetable, vehicle or PNG admission."
       }
     }
   },
@@ -76795,7 +76947,8 @@
     ],
     "Minami-Chitose": [
       "Sekisho",
-      "Chitose"
+      "Chitose",
+      "ChitoseAirportBranch"
     ],
     "Oiwake-Hokkaido": [
       "Sekisho",
@@ -76961,7 +77114,8 @@
       "MuroranMain"
     ],
     "Higashi-Muroran": [
-      "MuroranMain"
+      "MuroranMain",
+      "MuroranBranch"
     ],
     "Washibetsu": [
       "MuroranMain"
@@ -77053,6 +77207,21 @@
     ],
     "JR-HakodateMain-008": [
       "HakodateMain"
+    ],
+    "New-Chitose-Airport": [
+      "ChitoseAirportBranch"
+    ],
+    "Wanishi": [
+      "MuroranBranch"
+    ],
+    "Misaki-Hokkaido": [
+      "MuroranBranch"
+    ],
+    "Bokoi": [
+      "MuroranBranch"
+    ],
+    "Muroran": [
+      "MuroranBranch"
     ]
   },
   "lineStationOrder": {
@@ -83325,6 +83494,17 @@
       "Uzen-Takamatsu": 8,
       "Shibahashi": 9,
       "Aterazawa": 10
+    },
+    "ChitoseAirportBranch": {
+      "Minami-Chitose": 0,
+      "New-Chitose-Airport": 1
+    },
+    "MuroranBranch": {
+      "Higashi-Muroran": 0,
+      "Wanishi": 1,
+      "Misaki-Hokkaido": 2,
+      "Bokoi": 3,
+      "Muroran": 4
     }
   },
   "line_types": {
@@ -83386,7 +83566,9 @@
     "Naruto": "local",
     "Mugi": "local",
     "Yodo": "local",
-    "Uchiko": "local"
+    "Uchiko": "local",
+    "ChitoseAirportBranch": "local",
+    "MuroranBranch": "local"
   },
   "through_fallback": {
     "SotetsuDirect": {

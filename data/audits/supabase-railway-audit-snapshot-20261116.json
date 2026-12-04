@@ -117,6 +117,13 @@
       "sql_planned_fallback_enabled": false
     },
     {
+      "id": "ChitoseAirportBranch",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "Chiyoda",
       "timetable_operator": "TokyoMetro",
       "timetable_api_enabled": false,
@@ -965,6 +972,13 @@
     },
     {
       "id": "Moka",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
+      "id": "MuroranBranch",
       "timetable_operator": null,
       "timetable_api_enabled": false,
       "realtime_position_api_enabled": false,
@@ -8260,6 +8274,17 @@
       "Shijo-mae",
       "Shin-toyosu",
       "Toyosu"
+    ],
+    "ChitoseAirportBranch": [
+      "Minami-Chitose",
+      "New-Chitose-Airport"
+    ],
+    "MuroranBranch": [
+      "Higashi-Muroran",
+      "Wanishi",
+      "Misaki-Hokkaido",
+      "Bokoi",
+      "Muroran"
     ]
   },
   "vehicle_image_assets": [
@@ -15669,6 +15694,16 @@
         "line_stations.MuroranMain"
       ],
       "source": "Production SQL readback verified all 57 main-line station occurrences and exact canonical coordinates; two active branches retained as evidence only, branch station coordinates verified independently; runtime authorization flags false; other historical rows unchanged."
+    },
+    {
+      "date": "2026-12-04",
+      "scope": [
+        "railway_lines.ChitoseAirportBranch",
+        "line_stations.ChitoseAirportBranch",
+        "railway_lines.MuroranBranch",
+        "line_stations.MuroranBranch"
+      ],
+      "source": "Production SQL readback: seven station occurrences, all three runtime authorization flags false. Existing historical rows unchanged."
     }
   ]
 }

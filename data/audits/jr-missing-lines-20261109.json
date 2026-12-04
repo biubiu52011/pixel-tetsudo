@@ -41,7 +41,9 @@
   "verifiedTopologyBranches": [
     "SanyoWadamisaki",
     "HanwaHagoromo",
-    "SaninSenzaki"
+    "SaninSenzaki",
+    "ChitoseAirportBranch",
+    "MuroranBranch"
   ],
   "safetyNotes": [
     "Do not create train runs, vehicle PNG, or simulated positions from topology-only routes.",
