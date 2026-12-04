@@ -662,3 +662,21 @@ test('六处图书馆开放时间和复合文化设施标签', () => {
   }
   assert.ok(find('日比谷図書文化館').tags.includes('museum'));
 });
+
+
+test('失效景点保留原址身份并移除过时访问信息', () => {
+  for (const name of ['アミューズミュージアム','東京国立近代美術館工芸館','日比谷公園大音楽堂（日比谷野音）']) {
+    const s=find(name);
+    assert.equal(getType(s),'spot');
+    assert.equal(s.fee,undefined);
+    assert.equal(s.fee_i18n,undefined);
+    assert.equal(s.bestTime,undefined);
+    assert.equal(s.bestTime_i18n,undefined);
+    for (const lang of ['ja','zh','en','ko']) assert.ok(s.desc_i18n[lang]);
+  }
+  assert.equal(find('アミューズミュージアム').businessStatus,'reported_closed');
+  assert.ok(!find('東京国立近代美術館工芸館').tags.includes('museum'));
+  assert.match(find('日比谷公園大音楽堂（日比谷野音）').hours_i18n.ja,/使用休止/);
+  assert.match(find('文京シビックセンター 25階 展望ラウンジ').desc_i18n.ja,/2026年11月30日/);
+  assert.match(find('文京シビックセンター 25階 展望ラウンジ').hours_i18n.ja,/2026年12月20日/);
+});
