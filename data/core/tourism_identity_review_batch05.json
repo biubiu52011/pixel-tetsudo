@@ -1,0 +1,365 @@
+{
+  "base": "eb2db04a4ac2960d908fb5f7968720f59603a2e3",
+  "reviewedAt": "2026-12-05",
+  "records": [
+    {
+      "name": "鳥のいるカフェ 浅草店",
+      "previous": {
+        "name": "鳥のいるカフェ 浅草店",
+        "coord": [
+          35.712162,
+          139.793067
+        ],
+        "dist": "田原町駅より徒歩3分",
+        "desc": "100羽以上のインコやフクロウと触れ合える浅草の鳥カフェ。放鳥ルームで餌やりやなでなでが楽しめ、無料でポンチョも貸出。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/鳥のいるカフェ 浅草店.jpg",
+        "hours": "11:00～19:00／年中無休",
+        "fee": "入場料 1,500円〜（60分）",
+        "name_i18n": {
+          "ja": "鳥のいるカフェ 浅草店",
+          "zh": "有鸟咖啡 浅草店",
+          "en": "Tori no Iru Cafe Asakusa",
+          "ko": "새가 있는 카페 아사쿠사"
+        },
+        "desc_i18n": {
+          "ja": "100羽以上のインコやフクロウと触れ合える浅草の鳥カフェ。放鳥ルームで餌やりやなでなでが楽しめ、無料でポンチョも貸出。",
+          "zh": "浅草可与100多只鹦鹉、猫头鹰互动的鸟咖。在放飞房间可喂食抚摸，还免费出借斗篷防污。",
+          "en": "A bird cafe in Asakusa with 100+ parrots and owls; feed and pet them in the free-flying room, with free ponchos to keep clothes clean.",
+          "ko": "아사쿠사에서 앵무새·부엉이 100마리 이상과 교감하는 새 카페. 방사 실에서 먹이주기·쓰다듬기, 무료 판초 대여."
+        },
+        "hours_i18n": {
+          "ja": "11:00～19:00／年中無休",
+          "zh": "11:00~19:00／全年无休",
+          "en": "11:00-19:00 / open daily",
+          "ko": "11:00-19:00 / 연중무휴"
+        },
+        "fee_i18n": {
+          "ja": "入場料 1,500円〜（60分）",
+          "zh": "入场费 1,500日元起（60分钟）",
+          "en": "From ¥1,500 (entry, 60 min)",
+          "ko": "입장료 1,500엔~(60분)"
+        },
+        "address": "東京都台東区浅草1-12-8 大山ビルB1F",
+        "menu": [
+          {
+            "item": "入場料（60分）",
+            "price": "1,500円",
+            "cover": "../images/観光地/鳥のいるカフェ 浅草店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "入場料（60分）",
+            "zh": "入场费（60分钟）",
+            "en": "Entry fee (60 min)",
+            "ko": "입장료(60분)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "服を汚さないポンチョ無料貸出",
+            "i18n": {
+              "ja": "服を汚さないポンチョ無料貸出",
+              "zh": "免费出借斗篷防衣服弄脏",
+              "en": "Free ponchos keep you clean",
+              "ko": "옷 오염 방지 판초 무료 대여"
+            }
+          }
+        ]
+      },
+      "currentName": "鳥のいるカフェ 千駄木店",
+      "reason": "2020-11-30旧店停止、同年12-19移転再開。現住所・料金・訪問条件は公式、座標はじゃらんの地図リンクに記載された値。旧店写真・旧価格は現行表示から除外。",
+      "sources": [
+        "https://ameblo.jp/toricafeasakusa/entry-12634645791.html",
+        "https://bunkyo.goguynet.jp/2021/01/14/torinoirucafe/",
+        "https://toricafe.co.jp/sendagi/access",
+        "https://toricafe.co.jp/sendagi/system",
+        "https://www.jalan.net/kankou/spt_guide000000189732/map/",
+        "https://map.yahoo.co.jp/v3/place/Vy3XQXkKlds"
+      ],
+      "current": {
+        "name": "鳥のいるカフェ 千駄木店",
+        "coord": [
+          35.7276331,
+          139.764596
+        ],
+        "dist": "千駄木駅2番出口 徒歩3分",
+        "desc": "インコやオウムとのふれあい体験と鳥類販売の専門店。一般的な飲食カフェではない。",
+        "tags": [
+          "all",
+          "play",
+          "shopping"
+        ],
+        "hours": "11:00～19:00／年中無休",
+        "fee": "入場料2,200円（税込）／3歳まで無料",
+        "name_i18n": {
+          "ja": "鳥のいるカフェ 千駄木店",
+          "zh": "有鸟咖啡 千驮木店",
+          "en": "Tori no Iru Cafe Sendagi",
+          "ko": "새가 있는 카페 센다기"
+        },
+        "desc_i18n": {
+          "ja": "インコやオウムとのふれあい体験と鳥類販売の専門店。一般的な飲食カフェではない。",
+          "zh": "提供鹦鹉互动体验及鸟类销售的专门店，不设普通咖啡馆式餐饮空间。",
+          "en": "A bird interaction and retail venue focused on parrots and cockatoos, not a conventional dining cafe.",
+          "ko": "앵무새 교감 체험과 조류 판매 전문점으로 일반적인 음식 카페가 아니다."
+        },
+        "hours_i18n": {
+          "ja": "11:00～19:00／年中無休",
+          "zh": "11:00～19:00／全年无休",
+          "en": "11:00–19:00 / open daily",
+          "ko": "11:00~19:00／연중무휴"
+        },
+        "fee_i18n": {
+          "ja": "入場料2,200円（税込）／3歳まで無料",
+          "zh": "门票2,200日元（含税）／3岁及以下免费",
+          "en": "Admission ¥2,200 incl. tax / free through age 3",
+          "ko": "입장료 2,200엔(세금 포함)／3세 이하 무료"
+        },
+        "address": "東京都文京区千駄木3-42-16 1F",
+        "visitNotes": [
+          {
+            "text": "基本1時間制、混雑していない場合は延長無料。小学生以下のみの入店不可。",
+            "i18n": {
+              "ja": "基本1時間制、混雑していない場合は延長無料。小学生以下のみの入店不可。",
+              "zh": "原则上限时1小时，不拥挤时可免费延长；小学生及以下不可独自入店。",
+              "en": "Normally one hour; free extended time if uncrowded. Elementary-school children and younger cannot enter without an accompanying adult.",
+              "ko": "기본 1시간제이며 혼잡하지 않으면 무료 연장 가능. 초등학생 이하 어린이만 입장할 수 없음."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "麺屋あらき竃の番人外伝",
+      "previous": {
+        "name": "麺屋あらき竃の番人外伝",
+        "coord": [
+          35.71067,
+          139.956399
+        ],
+        "dist": "西船橋駅 徒歩6分",
+        "desc": "西船橋のラーメン店。かつて船橋で愛されたソースラーメンの味を、現代によみがえらせている。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/麺屋あらき竃の番人外伝.jpg",
+        "hours": "月～土11:00～翌2:00、日祝11:00～22:00／年中無休",
+        "fee": "850円〜",
+        "name_i18n": {
+          "ja": "麺屋あらき竃の番人外伝",
+          "zh": "面屋荒木 灶之番人外传",
+          "en": "Menya Araki Kamado no Bannin Gaiden",
+          "ko": "멘야 아라키 가마도의 수호자 외전"
+        },
+        "desc_i18n": {
+          "ja": "西船橋のラーメン店。かつて船橋で愛されたソースラーメンの味を、現代によみがえらせている。",
+          "zh": "西船桥的拉面店，将昔日在船桥深受喜爱的酱汁拉面风味重现。",
+          "en": "A ramen shop in Nishi-Funabashi reviving the sauce ramen once loved in Funabashi.",
+          "ko": "니시후나바시의 라멘집. 한때 후나바시에서 사랑받던 소스 라멘 맛을 현대에 되살렸다."
+        },
+        "hours_i18n": {
+          "ja": "月～土11:00～翌2:00、日祝11:00～22:00／年中無休",
+          "zh": "周一至周六11:00～次日2:00、周日节假日11:00～22:00／全年无休",
+          "en": "Mon–Sat 11:00–2:00 a.m., Sun/holidays 11:00–22:00 / Open all year round",
+          "ko": "월~토 11:00~다음 날 2:00, 일·공휴일 11:00~22:00／연중무휴"
+        },
+        "fee_i18n": {
+          "ja": "850円〜",
+          "zh": "850日元〜",
+          "en": "from ¥850",
+          "ko": "850엔〜"
+        },
+        "address": "千葉県船橋市西船五丁目",
+        "menu": [
+          {
+            "item": "船橋ソースラーメン",
+            "price": "850円",
+            "cover": "../images/観光地/麺屋あらき竃の番人外伝.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "スペシャルらーめん（えび香味油）",
+            "price": "1,100円",
+            "cover": "../images/観光地/麺屋あらき竃の番人外伝.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "船橋ソースラーメン",
+            "zh": "船桥酱汁拉面",
+            "en": "Funabashi sauce ramen",
+            "ko": "후나바시 소스라멘"
+          },
+          {
+            "ja": "スペシャルらーめん（えび香味油）",
+            "zh": "特制拉面（虾香油）",
+            "en": "Special ramen (shrimp aroma oil)",
+            "ko": "스페셜 라멘(새우 향미유)"
+          }
+        ]
+      },
+      "currentName": "戯拉戯拉 西船橋本店",
+      "reason": "旧ブランド2024年10月終了、同址に2024-10-31戯拉戯拉移転。屋号・業態変更のため旧メニュー・写真・価格を除外。現地座標は旧同址の値を維持し独立測量なし。営業時間は食べログ・Rettyの一致範囲。",
+      "sources": [
+        "https://funabashi-tsushin.com/28275.html",
+        "https://funabashi-tsushin.com/29465.html",
+        "https://www.chibaraumen.com/posts/56594020/",
+        "https://tabelog.com/chiba/A1202/A120201/12061496/",
+        "https://retty.me/area/PRE12/ARE456/SUB4304/100001760699/",
+        "https://map.yahoo.co.jp/v3/place/4wVBd8H6G22"
+      ],
+      "current": {
+        "name": "戯拉戯拉 西船橋本店",
+        "coord": [
+          35.71067,
+          139.956399
+        ],
+        "dist": "京成西船駅 徒歩4分／西船橋駅 徒歩6分",
+        "desc": "西船橋の豚骨ラーメン店。2024年10月に船橋駅南口から移転した。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "hours": "月・水～金11:00～15:00／17:00～21:00、土日11:00～21:00、火曜定休（祝日は要確認）",
+        "name_i18n": {
+          "ja": "戯拉戯拉 西船橋本店",
+          "zh": "戯拉戯拉 西船桥本店",
+          "en": "Giragira Nishi-Funabashi",
+          "ko": "기라기라 니시후나바시 본점"
+        },
+        "desc_i18n": {
+          "ja": "西船橋の豚骨ラーメン店。2024年10月に船橋駅南口から移転した。",
+          "zh": "西船桥的猪骨汤拉面店，2024年10月自船桥站南口迁入。",
+          "en": "A tonkotsu ramen shop in Nishi-Funabashi, relocated from the south side of Funabashi Station in October 2024.",
+          "ko": "니시후나바시의 돈코츠 라멘집. 2024년 10월 후나바시역 남쪽에서 이전했다."
+        },
+        "hours_i18n": {
+          "ja": "月・水～金11:00～15:00／17:00～21:00、土日11:00～21:00、火曜定休（祝日は要確認）",
+          "zh": "周一及周三至周五11:00～15:00、17:00～21:00；周六日11:00～21:00，周二休（节假日需确认）",
+          "en": "Mon, Wed–Fri 11:00–15:00 / 17:00–21:00; Sat–Sun 11:00–21:00; closed Tue (check holidays)",
+          "ko": "월·수~금 11:00~15:00／17:00~21:00, 토·일 11:00~21:00, 화요일 휴무(공휴일 확인)"
+        },
+        "address": "千葉県船橋市西船5-3-10"
+      }
+    },
+    {
+      "name": "東京国立近代美術館工芸館",
+      "previous": {
+        "name": "東京国立近代美術館工芸館",
+        "coord": [
+          35.689642,
+          139.750402
+        ],
+        "dist": "竹橋駅から徒歩8分",
+        "desc": "1910年竣工の旧近衛師団司令部庁舎（重要文化財）。かつて工芸館として利用されたが、工芸館は2020年に金沢へ移転した。東京の旧址は歴史的建築であり、工芸作品の常設展示施設ではない。",
+        "tags": [
+          "all",
+          "history",
+          "modern"
+        ],
+        "image": "../images/観光地/東京国立近代美術館工芸館.jpg",
+        "name_i18n": {
+          "ja": "東京国立近代美術館工芸館",
+          "zh": "东京国立近代美术馆工艺馆",
+          "en": "MOMAT Craft Gallery",
+          "ko": "도쿄국립근대미술관 공예관"
+        },
+        "desc_i18n": {
+          "ja": "1910年竣工の旧近衛師団司令部庁舎（重要文化財）。かつて工芸館として利用されたが、工芸館は2020年に金沢へ移転した。東京の旧址は歴史的建築であり、工芸作品の常設展示施設ではない。",
+          "zh": "1910年竣工的旧近卫师团司令部厅舍，为日本重要文化财。曾作为工艺馆使用，工艺馆于2020年迁往金泽。东京原址为历史建筑，并非现役工艺藏品展馆。",
+          "en": "Former Imperial Guard headquarters, completed in 1910 and designated an Important Cultural Property. The Crafts Gallery moved to Kanazawa in 2020; the Tokyo site is a historic building, not an operating crafts museum.",
+          "ko": "1910년 준공된 구 근위사단 사령부 청사(중요문화재). 공예관으로 쓰였으나 2020년 가나자와로 이전했다. 도쿄의 옛 부지는 역사적 건축물이며 현재 공예품 상설 전시관이 아니다."
+        },
+        "address": "東京都千代田区北の丸公園1-1",
+        "tips": [
+          "北の丸公園から歴史的な建物の外観を観察できる。通常の館内見学は前提としない。"
+        ],
+        "tips_i18n": {
+          "ja": [
+            "北の丸公園から歴史的な建物の外観を観察できる。通常の館内見学は前提としない。"
+          ],
+          "zh": [
+            "可从北之丸公园观赏历史建筑外观，不应预期常规入内参观。"
+          ],
+          "en": [
+            "View the historic exterior from Kitanomaru Park; do not assume regular interior access."
+          ],
+          "ko": [
+            "기타노마루 공원에서 역사적 건물의 외관을 볼 수 있다. 일반적인 내부 관람은 전제로 하지 않는다."
+          ]
+        }
+      },
+      "currentName": "旧近衛師団司令部庁舎",
+      "reason": "文化庁正式名称に変更。千代田区観光協会により通常の入館不可、柵外から外観観賞可能。歴史建築として存続するため永久閉館削除に含めない。",
+      "sources": [
+        "https://kunishitei.bunka.go.jp/heritage/detail/102/504",
+        "https://visit-chiyoda.tokyo/app/spot/detail/15",
+        "https://2026.kenchikusai.tokyo/program/12-04/"
+      ],
+      "current": {
+        "name": "旧近衛師団司令部庁舎",
+        "coord": [
+          35.689642,
+          139.750402
+        ],
+        "dist": "竹橋駅から徒歩8分",
+        "desc": "1910年竣工の国指定重要文化財。旧東京国立近代美術館工芸館として使われたが、工芸館は2020年に金沢へ移転。通常は入館できず、柵の外から建築の外観を観賞できる。",
+        "tags": [
+          "all",
+          "history",
+          "modern"
+        ],
+        "image": "../images/観光地/東京国立近代美術館工芸館.jpg",
+        "name_i18n": {
+          "ja": "旧近衛師団司令部庁舎",
+          "zh": "旧近卫师团司令部厅舍",
+          "en": "Former Imperial Guard Division Headquarters",
+          "ko": "구 근위사단 사령부 청사"
+        },
+        "desc_i18n": {
+          "ja": "1910年竣工の国指定重要文化財。旧東京国立近代美術館工芸館として使われたが、工芸館は2020年に金沢へ移転。通常は入館できず、柵の外から建築の外観を観賞できる。",
+          "zh": "1910年竣工的日本重要文化财，曾用作东京国立近代美术馆工艺馆，工艺馆于2020年迁往金泽。平时不开放内部，可从围栏外观赏建筑。",
+          "en": "A nationally designated Important Cultural Property completed in 1910, formerly the MOMAT Crafts Gallery, which moved to Kanazawa in 2020. The interior is not normally open; view the exterior from outside the fence.",
+          "ko": "1910년 준공된 국가 지정 중요문화재. 옛 국립근대미술관 공예관은 2020년 가나자와로 이전했다. 일반적으로 내부는 개방하지 않으며 울타리 밖에서 외관을 볼 수 있다."
+        },
+        "address": "東京都千代田区北の丸公園1-1",
+        "tips": [
+          "柵の外から外観のみ観賞可能。通常の館内見学はできない。"
+        ],
+        "tips_i18n": {
+          "ja": [
+            "柵の外から外観のみ観賞可能。通常の館内見学はできない。"
+          ],
+          "zh": [
+            "可从围栏外观赏外观，通常不能进入内部。"
+          ],
+          "en": [
+            "Exterior viewing from outside the fence only; no regular interior access."
+          ],
+          "ko": [
+            "울타리 밖에서 외관만 관람 가능하며 일반적인 내부 관람은 불가."
+          ]
+        }
+      }
+    }
+  ],
+  "totals": {
+    "spots": 505,
+    "offers": 390,
+    "shops": 275,
+    "notes": 80,
+    "verified": 19,
+    "unverified": 368,
+    "reviewedShops": 7,
+    "reportedClosed": 0,
+    "noteOnly": 149
+  }
+}

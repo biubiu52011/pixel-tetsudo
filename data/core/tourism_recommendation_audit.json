@@ -5,10 +5,10 @@
     "shops": 275,
     "notes": 80,
     "verified": 19,
-    "unverified": 371,
+    "unverified": 368,
     "reviewedShops": 7,
     "reportedClosed": 0,
-    "noteOnly": 147
+    "noteOnly": 149
   },
   "shops": [
     {
@@ -615,10 +615,10 @@
       "officialUrls": []
     },
     {
-      "name": "鳥のいるカフェ 浅草店",
+      "name": "鳥のいるカフェ 千駄木店",
       "status": "pending_review",
       "officialItems": 0,
-      "legacyItems": 1,
+      "legacyItems": 0,
       "visitorNotes": 1,
       "officialUrls": []
     },
@@ -1268,10 +1268,10 @@
       "officialUrls": []
     },
     {
-      "name": "麺屋あらき竃の番人外伝",
+      "name": "戯拉戯拉 西船橋本店",
       "status": "pending_review",
       "officialItems": 0,
-      "legacyItems": 2,
+      "legacyItems": 0,
       "visitorNotes": 0,
       "officialUrls": []
     },

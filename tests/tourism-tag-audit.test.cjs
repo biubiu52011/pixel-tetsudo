@@ -663,7 +663,7 @@ test('六处图书馆开放时间和复合文化设施标签', () => {
 
 
 test('失效景点保留原址身份并移除过时访问信息', () => {
-  for (const name of ['東京国立近代美術館工芸館','日比谷公園大音楽堂（日比谷野音）']) {
+  for (const name of ['旧近衛師団司令部庁舎','日比谷公園大音楽堂（日比谷野音）']) {
     const s=find(name);
     assert.equal(getType(s),'spot');
     assert.equal(s.fee,undefined);
@@ -673,7 +673,7 @@ test('失效景点保留原址身份并移除过时访问信息', () => {
     for (const lang of ['ja','zh','en','ko']) assert.ok(s.desc_i18n[lang]);
   }
   assert.ok(!data.spots.some(s=>s.name==='アミューズミュージアム'));
-  assert.ok(!find('東京国立近代美術館工芸館').tags.includes('museum'));
+  assert.ok(!find('旧近衛師団司令部庁舎').tags.includes('museum'));
   assert.match(find('日比谷公園大音楽堂（日比谷野音）').hours_i18n.ja,/使用休止/);
   assert.match(find('文京シビックセンター 25階 展望ラウンジ').desc_i18n.ja,/2026年11月30日/);
   assert.match(find('文京シビックセンター 25階 展望ラウンジ').hours_i18n.ja,/2026年12月20日/);
@@ -685,4 +685,12 @@ test('identity review retains only current visitor destinations',()=>{
  for(const r of audit.records){assert.ok(r.sources.length);if(r.currentName)assert.ok(data.spots.some(s=>s.name===r.currentName));if(r.name!==r.currentName)assert.ok(!data.spots.some(s=>s.name===r.name));}
  assert.equal(find('山古志本舗 和光本店').address,'埼玉県和光市本町3-13');
  assert.equal(find('Tir na nÓg（ティルナノーグ）').menu[0].price,'1,800円');
+});
+
+
+test('batch05 current venue identities and access',()=>{
+ const audit=JSON.parse(read('data/core/tourism_identity_review_batch05.json'));
+ for(const r of audit.records){assert.ok(r.sources.length);assert.ok(!data.spots.some(s=>s.name===r.name));assert.ok(data.spots.some(s=>s.name===r.currentName));}
+ const bird=find('鳥のいるカフェ 千駄木店');assert.equal(bird.address,'東京都文京区千駄木3-42-16 1F');assert.ok(!bird.tags.includes('food'));assert.match(bird.fee,/2,200/);assert.equal(bird.image,undefined);
+ const ramen=find('戯拉戯拉 西船橋本店');assert.equal(ramen.address,'千葉県船橋市西船5-3-10');assert.equal(ramen.menu,undefined);assert.equal(ramen.image,undefined);
 });

@@ -230,7 +230,7 @@ test('recommendations and practical visit notes are separate and generated snaps
       }
     }
   }
-  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 393,
+  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 390,
     'all active source-backed and historical product records have image references');
   assert.equal(sourceBackedCount, 22, 'eight reviewed shops supply 22 official-source entries');
   assert.equal(productPhotoCount, 75, 'all valid product-specific photos are preserved');
@@ -240,7 +240,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   assert.equal(migration.changes.filter(c => c.disposition === 'archive_pending_review').length, 636);
   assert.equal(migration.changes.filter(c => c.previous.coverRole === 'illustration').length, 9);
   const byName = new Map(data.spots.map(s => [s.name,s]));
-  const relocated = new Map(JSON.parse(source('data/core/tourism_identity_review_batch04.json')).records.map(r=>[r.name,r.currentName]));
+  const relocated = new Map(['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).map(r=>[r.name,r.currentName]));
   const deleted = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
   for(const name of deleted) assert.ok(!byName.has(name),name+' must not be active');
   assert.ok(data.spots.every(s=>s.businessStatus!=='reported_closed'));
@@ -265,6 +265,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     }
   }
   for(const name of deleted) expectedNotes.delete(name);
+  for(const r of JSON.parse(source('data/core/tourism_identity_review_batch05.json')).records){ expectedNotes.delete(r.name); if(r.current.visitNotes) expectedNotes.set(r.currentName,r.current.visitNotes); }
   for(const spot of data.spots) assert.deepEqual(spot.visitNotes ?? [],expectedNotes.get(spot.name) ?? [],spot.name);
   assert.equal(noteCount,[...expectedNotes.values()].reduce((n,a)=>n+a.length,0));
   const compact = JSON.stringify(data);
@@ -699,7 +700,7 @@ test('batch 02 removes generic time and duplicate prices from source while retai
  const audit=JSON.parse(source('data/core/tourism_content_cleanup_batch02.json'));
  assert.equal(audit.changes.length,225);
  const removed = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
- for(const c of audit.changes){assert.ok(c.previous);assert.ok(c.previous_i18n);const moved=JSON.parse(source('data/core/tourism_identity_review_batch04.json')).records.find(r=>r.name===c.name);const x=data.spots.find(s=>s.name===(moved?moved.currentName:c.name));if(moved && !moved.currentName){assert.equal(x,undefined,c.name);continue;}if(removed.has(c.name)){assert.equal(x,undefined,c.name);continue;}assert.ok(x,c.name);assert.equal(x[c.field],undefined,c.name);assert.equal(x[c.field+'_i18n'],undefined,c.name);assert.ok(x.hours,c.name);}
+ for(const c of audit.changes){assert.ok(c.previous);assert.ok(c.previous_i18n);const moved=['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).find(r=>r.name===c.name);const x=data.spots.find(s=>s.name===(moved?moved.currentName:c.name));if(moved && !moved.currentName){assert.equal(x,undefined,c.name);continue;}if(removed.has(c.name)){assert.equal(x,undefined,c.name);continue;}assert.ok(x,c.name);assert.equal(x[c.field],undefined,c.name);assert.equal(x[c.field+'_i18n'],undefined,c.name);assert.ok(x.hours,c.name);}
  const x=data.spots.find(s=>s.name==='LUSH-COFFEE Roaster Laboratory');assert.ok(x.menu.some(m=>m.item==='カフェラテ'&&m.price==='560円〜'));assert.ok(x.menu.some(m=>m.item==='プリン'&&m.price==='630円'));
 });
 
