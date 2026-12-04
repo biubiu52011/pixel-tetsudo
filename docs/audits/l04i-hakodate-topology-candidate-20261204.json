@@ -2,17 +2,20 @@
   "schemaVersion": 1,
   "batch": "L-04I",
   "asOf": "2026-12-04",
-  "status": "candidate_order_only_not_runtime",
+  "status": "coordinate_complete_candidate_not_runtime",
   "lineId": "HakodateMain",
   "sources": {
     "officialTimetable": [
       "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2810",
       "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2850",
-      "https://jrhokkaidonorikae.com/vtime/vtime.php?s=2820"
+      "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2820"
     ],
     "officialClosures": "https://www.jrhokkaido.co.jp/CM/Info/news_sc/pdf/timetable_change_202603_sc.pdf",
     "stationInventory": "https://train.skygrass.net/railway/jrh/hakodate.html",
-    "coordinateSourceCandidate": "https://www.desktoptetsu.com/jr-stations.htm"
+    "coordinateSourceCandidate": "https://www.desktoptetsu.com/jr-stations.htm",
+    "stationInventoryVerified": "https://www.hokkaido-rail-k.jp/dekakerail/hakodate/",
+    "closureCrosscheck": "https://news.railway-pressnet.com/archives/84514",
+    "coordinateSource": "https://www.desktoptetsu.com/jr-stations.htm"
   },
   "mainStationNames": [
     "函館",
@@ -103,6 +106,16 @@
         "尾白内",
         "東森",
         "森"
+      ],
+      "stationIds": [
+        "Onuma",
+        "Shikabe",
+        "Oshima-Numajiri",
+        "Oshima-Sawara",
+        "Kakarima",
+        "Oshironai",
+        "Higashi-Mori",
+        "Mori-Hokkaido"
       ]
     },
     "Fujishiro": {
@@ -111,7 +124,11 @@
         "大沼"
       ],
       "intermediatePassengerStations": [],
-      "infrastructureOnly": true
+      "infrastructureOnly": true,
+      "endpointIds": [
+        "Nanae",
+        "Onuma"
+      ]
     }
   },
   "counts": {
@@ -143,12 +160,920 @@
     "allRuntimeFlags": false
   },
   "pending": [
-    "Verify full order against official timetable rows",
-    "Resolve remaining station identities against canonical frontend and production",
-    "Verify all coordinates",
-    "Register canonical main and separate branch topology",
-    "Regenerate derived files and cache keys",
-    "Synchronize SQL and historical snapshot",
+    "Complete four-language names and station aliases, verify other operator shared identities",
+    "Update canonical main and separate branch topology, regenerate derived data/cache keys",
+    "Synchronize production SQL and snapshot",
     "Run regression and CI"
-  ]
+  ],
+  "stationCandidates": [
+    {
+      "id": "Hakodate",
+      "nameJa": "函館",
+      "lat": 41.773753,
+      "lng": 140.726317,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 41.773753,
+      "sourceLng": 140.726317,
+      "existingCanonical": false
+    },
+    {
+      "id": "Goryokaku",
+      "nameJa": "五稜郭",
+      "lat": 41.803417,
+      "lng": 140.733833,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 41.803417,
+      "sourceLng": 140.733833,
+      "existingCanonical": false
+    },
+    {
+      "id": "Kikyo",
+      "nameJa": "桔梗",
+      "lat": 41.846736,
+      "lng": 140.723044,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 41.846736,
+      "sourceLng": 140.723044,
+      "existingCanonical": false
+    },
+    {
+      "id": "Onakayama",
+      "nameJa": "大中山",
+      "lat": 41.864739,
+      "lng": 140.713483,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 41.864739,
+      "sourceLng": 140.713483,
+      "existingCanonical": false
+    },
+    {
+      "id": "Nanae",
+      "nameJa": "七飯",
+      "lat": 41.887678,
+      "lng": 140.688214,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 41.887678,
+      "sourceLng": 140.688214,
+      "existingCanonical": false
+    },
+    {
+      "id": "Shin-Hakodate-Hokuto",
+      "nameJa": "新函館北斗",
+      "lat": 41.9046072,
+      "lng": 140.6486986,
+      "coordinateSource": "existing_canonical",
+      "sourceLat": 41.904694,
+      "sourceLng": 140.648361,
+      "existingCanonical": true
+    },
+    {
+      "id": "Onuma",
+      "nameJa": "大沼",
+      "lat": 41.971953,
+      "lng": 140.669347,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 41.971953,
+      "sourceLng": 140.669347,
+      "existingCanonical": false
+    },
+    {
+      "id": "Onuma-Koen",
+      "nameJa": "大沼公園",
+      "lat": 41.981031,
+      "lng": 140.669889,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 41.981031,
+      "sourceLng": 140.669889,
+      "existingCanonical": false
+    },
+    {
+      "id": "Akaigawa",
+      "nameJa": "赤井川",
+      "lat": 42.003278,
+      "lng": 140.642667,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.003278,
+      "sourceLng": 140.642667,
+      "existingCanonical": false
+    },
+    {
+      "id": "Komagatake",
+      "nameJa": "駒ヶ岳",
+      "lat": 42.038696,
+      "lng": 140.61058,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.038696,
+      "sourceLng": 140.61058,
+      "existingCanonical": false
+    },
+    {
+      "id": "Mori-Hokkaido",
+      "nameJa": "森",
+      "lat": 42.108889,
+      "lng": 140.573972,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.108889,
+      "sourceLng": 140.573972,
+      "existingCanonical": false
+    },
+    {
+      "id": "Ishikura",
+      "nameJa": "石倉",
+      "lat": 42.172833,
+      "lng": 140.458472,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.172833,
+      "sourceLng": 140.458472,
+      "existingCanonical": false
+    },
+    {
+      "id": "Otoshibe",
+      "nameJa": "落部",
+      "lat": 42.187694,
+      "lng": 140.421389,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.187694,
+      "sourceLng": 140.421389,
+      "existingCanonical": false
+    },
+    {
+      "id": "Nodaoi",
+      "nameJa": "野田生",
+      "lat": 42.216972,
+      "lng": 140.376139,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.216972,
+      "sourceLng": 140.376139,
+      "existingCanonical": false
+    },
+    {
+      "id": "Yamakoshi",
+      "nameJa": "山越",
+      "lat": 42.231167,
+      "lng": 140.326583,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.231167,
+      "sourceLng": 140.326583,
+      "existingCanonical": false
+    },
+    {
+      "id": "Yakumo",
+      "nameJa": "八雲",
+      "lat": 42.253767,
+      "lng": 140.272939,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.253767,
+      "sourceLng": 140.272939,
+      "existingCanonical": false
+    },
+    {
+      "id": "Yamasaki",
+      "nameJa": "山崎",
+      "lat": 42.314278,
+      "lng": 140.274306,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.314278,
+      "sourceLng": 140.274306,
+      "existingCanonical": false
+    },
+    {
+      "id": "Kuroiwa",
+      "nameJa": "黒岩",
+      "lat": 42.368306,
+      "lng": 140.288167,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.368306,
+      "sourceLng": 140.288167,
+      "existingCanonical": false
+    },
+    {
+      "id": "Kunnui",
+      "nameJa": "国縫",
+      "lat": 42.439333,
+      "lng": 140.320889,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.439333,
+      "sourceLng": 140.320889,
+      "existingCanonical": false
+    },
+    {
+      "id": "Oshamambe",
+      "nameJa": "長万部",
+      "lat": 42.512472,
+      "lng": 140.375083,
+      "coordinateSource": "existing_canonical",
+      "sourceLat": 42.512472,
+      "sourceLng": 140.375083,
+      "existingCanonical": true
+    },
+    {
+      "id": "Kuromatsunai",
+      "nameJa": "黒松内",
+      "lat": 42.669608,
+      "lng": 140.305703,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.669608,
+      "sourceLng": 140.305703,
+      "existingCanonical": false
+    },
+    {
+      "id": "Neppu",
+      "nameJa": "熱郛",
+      "lat": 42.675661,
+      "lng": 140.375122,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.675661,
+      "sourceLng": 140.375122,
+      "existingCanonical": false
+    },
+    {
+      "id": "Mena",
+      "nameJa": "目名",
+      "lat": 42.761389,
+      "lng": 140.465681,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.761389,
+      "sourceLng": 140.465681,
+      "existingCanonical": false
+    },
+    {
+      "id": "Rankoshi",
+      "nameJa": "蘭越",
+      "lat": 42.804542,
+      "lng": 140.528939,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.804542,
+      "sourceLng": 140.528939,
+      "existingCanonical": false
+    },
+    {
+      "id": "Kombu",
+      "nameJa": "昆布",
+      "lat": 42.797953,
+      "lng": 140.596247,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.797953,
+      "sourceLng": 140.596247,
+      "existingCanonical": false
+    },
+    {
+      "id": "Niseko",
+      "nameJa": "ニセコ",
+      "lat": 42.808722,
+      "lng": 140.684583,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.808722,
+      "sourceLng": 140.684583,
+      "existingCanonical": false
+    },
+    {
+      "id": "Hirafu",
+      "nameJa": "比羅夫",
+      "lat": 42.848561,
+      "lng": 140.722614,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.848561,
+      "sourceLng": 140.722614,
+      "existingCanonical": false
+    },
+    {
+      "id": "Kutchan",
+      "nameJa": "倶知安",
+      "lat": 42.901642,
+      "lng": 140.745469,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.901642,
+      "sourceLng": 140.745469,
+      "existingCanonical": false
+    },
+    {
+      "id": "Kozawa",
+      "nameJa": "小沢",
+      "lat": 42.971878,
+      "lng": 140.677578,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.971878,
+      "sourceLng": 140.677578,
+      "existingCanonical": false
+    },
+    {
+      "id": "Ginzan",
+      "nameJa": "銀山",
+      "lat": 43.040933,
+      "lng": 140.715297,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.040933,
+      "sourceLng": 140.715297,
+      "existingCanonical": false
+    },
+    {
+      "id": "Shikaribetsu",
+      "nameJa": "然別",
+      "lat": 43.125508,
+      "lng": 140.737211,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.125508,
+      "sourceLng": 140.737211,
+      "existingCanonical": false
+    },
+    {
+      "id": "Niki",
+      "nameJa": "仁木",
+      "lat": 43.154122,
+      "lng": 140.770833,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.154122,
+      "sourceLng": 140.770833,
+      "existingCanonical": false
+    },
+    {
+      "id": "Yoichi",
+      "nameJa": "余市",
+      "lat": 43.18645,
+      "lng": 140.794675,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.18645,
+      "sourceLng": 140.794675,
+      "existingCanonical": false
+    },
+    {
+      "id": "Ranshima",
+      "nameJa": "蘭島",
+      "lat": 43.196783,
+      "lng": 140.855369,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.196783,
+      "sourceLng": 140.855369,
+      "existingCanonical": false
+    },
+    {
+      "id": "Shioya-Hokkaido",
+      "nameJa": "塩谷",
+      "lat": 43.202628,
+      "lng": 140.924772,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.202628,
+      "sourceLng": 140.924772,
+      "existingCanonical": false
+    },
+    {
+      "id": "Otaru",
+      "nameJa": "小樽",
+      "lat": 43.197556,
+      "lng": 140.993861,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.197556,
+      "sourceLng": 140.993861,
+      "existingCanonical": false
+    },
+    {
+      "id": "Minami-Otaru",
+      "nameJa": "南小樽",
+      "lat": 43.187083,
+      "lng": 141.007722,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.187083,
+      "sourceLng": 141.007722,
+      "existingCanonical": false
+    },
+    {
+      "id": "Otaruchikko",
+      "nameJa": "小樽築港",
+      "lat": 43.180861,
+      "lng": 141.027806,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.180861,
+      "sourceLng": 141.027806,
+      "existingCanonical": false
+    },
+    {
+      "id": "Asari-Hokkaido",
+      "nameJa": "朝里",
+      "lat": 43.176861,
+      "lng": 141.064389,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.176861,
+      "sourceLng": 141.064389,
+      "existingCanonical": false
+    },
+    {
+      "id": "Zenibako",
+      "nameJa": "銭函",
+      "lat": 43.143656,
+      "lng": 141.159675,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.143656,
+      "sourceLng": 141.159675,
+      "existingCanonical": false
+    },
+    {
+      "id": "Hoshimi",
+      "nameJa": "ほしみ",
+      "lat": 43.13375,
+      "lng": 141.191389,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.13375,
+      "sourceLng": 141.191389,
+      "existingCanonical": false
+    },
+    {
+      "id": "Hoshioki",
+      "nameJa": "星置",
+      "lat": 43.132317,
+      "lng": 141.210881,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.132317,
+      "sourceLng": 141.210881,
+      "existingCanonical": false
+    },
+    {
+      "id": "Inaho",
+      "nameJa": "稲穂",
+      "lat": 43.128069,
+      "lng": 141.222853,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.128069,
+      "sourceLng": 141.222853,
+      "existingCanonical": false
+    },
+    {
+      "id": "Teine",
+      "nameJa": "手稲",
+      "lat": 43.120158,
+      "lng": 141.243789,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.120158,
+      "sourceLng": 141.243789,
+      "existingCanonical": false
+    },
+    {
+      "id": "Inazumikoen",
+      "nameJa": "稲積公園",
+      "lat": 43.111972,
+      "lng": 141.257089,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.111972,
+      "sourceLng": 141.257089,
+      "existingCanonical": false
+    },
+    {
+      "id": "Hassamu",
+      "nameJa": "発寒",
+      "lat": 43.099794,
+      "lng": 141.277267,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.099794,
+      "sourceLng": 141.277267,
+      "existingCanonical": false
+    },
+    {
+      "id": "Hassamuchuo",
+      "nameJa": "発寒中央",
+      "lat": 43.089564,
+      "lng": 141.294128,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.089564,
+      "sourceLng": 141.294128,
+      "existingCanonical": false
+    },
+    {
+      "id": "Kotoni",
+      "nameJa": "琴似",
+      "lat": 43.081522,
+      "lng": 141.307569,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.081522,
+      "sourceLng": 141.307569,
+      "existingCanonical": false
+    },
+    {
+      "id": "Soen",
+      "nameJa": "桑園",
+      "lat": 43.070981,
+      "lng": 141.331358,
+      "coordinateSource": "existing_canonical",
+      "sourceLat": 43.070981,
+      "sourceLng": 141.331358,
+      "existingCanonical": true
+    },
+    {
+      "id": "Sapporo",
+      "nameJa": "札幌",
+      "lat": 43.068611,
+      "lng": 141.350778,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.068611,
+      "sourceLng": 141.350778,
+      "existingCanonical": false
+    },
+    {
+      "id": "Naebo",
+      "nameJa": "苗穂",
+      "lat": 43.068533,
+      "lng": 141.377386,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.068533,
+      "sourceLng": 141.377386,
+      "existingCanonical": false
+    },
+    {
+      "id": "Shiroishi-Hokkaido",
+      "nameJa": "白石",
+      "lat": 43.054917,
+      "lng": 141.41375,
+      "coordinateSource": "existing_canonical",
+      "sourceLat": 43.054917,
+      "sourceLng": 141.41375,
+      "existingCanonical": true
+    },
+    {
+      "id": "Atsubetsu",
+      "nameJa": "厚別",
+      "lat": 43.045094,
+      "lng": 141.463683,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.045094,
+      "sourceLng": 141.463683,
+      "existingCanonical": false
+    },
+    {
+      "id": "Shinrinkoen",
+      "nameJa": "森林公園",
+      "lat": 43.056489,
+      "lng": 141.481281,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.056489,
+      "sourceLng": 141.481281,
+      "existingCanonical": false
+    },
+    {
+      "id": "Oasa",
+      "nameJa": "大麻",
+      "lat": 43.072492,
+      "lng": 141.497258,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.072492,
+      "sourceLng": 141.497258,
+      "existingCanonical": false
+    },
+    {
+      "id": "Nopporo",
+      "nameJa": "野幌",
+      "lat": 43.092664,
+      "lng": 141.529578,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.092664,
+      "sourceLng": 141.529578,
+      "existingCanonical": false
+    },
+    {
+      "id": "Takasago",
+      "nameJa": "高砂",
+      "lat": 43.099978,
+      "lng": 141.540667,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.099978,
+      "sourceLng": 141.540667,
+      "existingCanonical": false
+    },
+    {
+      "id": "Ebetsu",
+      "nameJa": "江別",
+      "lat": 43.110642,
+      "lng": 141.557169,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.110642,
+      "sourceLng": 141.557169,
+      "existingCanonical": false
+    },
+    {
+      "id": "Toyohoro",
+      "nameJa": "豊幌",
+      "lat": 43.135747,
+      "lng": 141.623708,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.135747,
+      "sourceLng": 141.623708,
+      "existingCanonical": false
+    },
+    {
+      "id": "Horomui",
+      "nameJa": "幌向",
+      "lat": 43.151464,
+      "lng": 141.655553,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.151464,
+      "sourceLng": 141.655553,
+      "existingCanonical": false
+    },
+    {
+      "id": "Kami-Horomui",
+      "nameJa": "上幌向",
+      "lat": 43.181222,
+      "lng": 141.714086,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.181222,
+      "sourceLng": 141.714086,
+      "existingCanonical": false
+    },
+    {
+      "id": "Iwamizawa",
+      "nameJa": "岩見沢",
+      "lat": 43.203972,
+      "lng": 141.759639,
+      "coordinateSource": "existing_canonical",
+      "sourceLat": 43.203972,
+      "sourceLng": 141.759639,
+      "existingCanonical": true
+    },
+    {
+      "id": "Minenobu",
+      "nameJa": "峰延",
+      "lat": 43.26475,
+      "lng": 141.814917,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.26475,
+      "sourceLng": 141.814917,
+      "existingCanonical": false
+    },
+    {
+      "id": "Koshunai",
+      "nameJa": "光珠内",
+      "lat": 43.292583,
+      "lng": 141.844778,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.292583,
+      "sourceLng": 141.844778,
+      "existingCanonical": false
+    },
+    {
+      "id": "Bibai",
+      "nameJa": "美唄",
+      "lat": 43.331111,
+      "lng": 141.862139,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.331111,
+      "sourceLng": 141.862139,
+      "existingCanonical": false
+    },
+    {
+      "id": "Chashinai",
+      "nameJa": "茶志内",
+      "lat": 43.369722,
+      "lng": 141.873,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.369722,
+      "sourceLng": 141.873,
+      "existingCanonical": false
+    },
+    {
+      "id": "Naie",
+      "nameJa": "奈井江",
+      "lat": 43.423611,
+      "lng": 141.888944,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.423611,
+      "sourceLng": 141.888944,
+      "existingCanonical": false
+    },
+    {
+      "id": "Toyonuma",
+      "nameJa": "豊沼",
+      "lat": 43.464722,
+      "lng": 141.901389,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.464722,
+      "sourceLng": 141.901389,
+      "existingCanonical": false
+    },
+    {
+      "id": "Sunagawa",
+      "nameJa": "砂川",
+      "lat": 43.493056,
+      "lng": 141.909167,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.493056,
+      "sourceLng": 141.909167,
+      "existingCanonical": false
+    },
+    {
+      "id": "Takikawa",
+      "nameJa": "滝川",
+      "lat": 43.555139,
+      "lng": 141.901194,
+      "coordinateSource": "existing_canonical",
+      "sourceLat": 43.555139,
+      "sourceLng": 141.901194,
+      "existingCanonical": true
+    },
+    {
+      "id": "Ebeotsu",
+      "nameJa": "江部乙",
+      "lat": 43.627361,
+      "lng": 141.935889,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.627361,
+      "sourceLng": 141.935889,
+      "existingCanonical": false
+    },
+    {
+      "id": "Moseushi",
+      "nameJa": "妹背牛",
+      "lat": 43.690639,
+      "lng": 141.966306,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.690639,
+      "sourceLng": 141.966306,
+      "existingCanonical": false
+    },
+    {
+      "id": "Fukagawa",
+      "nameJa": "深川",
+      "lat": 43.721111,
+      "lng": 142.041667,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.721111,
+      "sourceLng": 142.041667,
+      "existingCanonical": false
+    },
+    {
+      "id": "Osamunai",
+      "nameJa": "納内",
+      "lat": 43.732361,
+      "lng": 142.130972,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.732361,
+      "sourceLng": 142.130972,
+      "existingCanonical": false
+    },
+    {
+      "id": "Chikabumi",
+      "nameJa": "近文",
+      "lat": 43.7895,
+      "lng": 142.325611,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 43.7895,
+      "sourceLng": 142.325611,
+      "existingCanonical": false
+    },
+    {
+      "id": "Asahikawa",
+      "nameJa": "旭川",
+      "lat": 43.763611,
+      "lng": 142.358056,
+      "coordinateSource": "existing_canonical",
+      "sourceLat": 43.763611,
+      "sourceLng": 142.358056,
+      "existingCanonical": true
+    },
+    {
+      "id": "Shikabe",
+      "nameJa": "鹿部",
+      "lat": 42.064389,
+      "lng": 140.771394,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.064389,
+      "sourceLng": 140.771394,
+      "existingCanonical": false
+    },
+    {
+      "id": "Oshima-Numajiri",
+      "nameJa": "渡島沼尻",
+      "lat": 42.107042,
+      "lng": 140.747608,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.107042,
+      "sourceLng": 140.747608,
+      "existingCanonical": false
+    },
+    {
+      "id": "Oshima-Sawara",
+      "nameJa": "渡島砂原",
+      "lat": 42.121644,
+      "lng": 140.689539,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.121644,
+      "sourceLng": 140.689539,
+      "existingCanonical": false
+    },
+    {
+      "id": "Kakarima",
+      "nameJa": "掛澗",
+      "lat": 42.119211,
+      "lng": 140.646094,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.119211,
+      "sourceLng": 140.646094,
+      "existingCanonical": false
+    },
+    {
+      "id": "Oshironai",
+      "nameJa": "尾白内",
+      "lat": 42.111222,
+      "lng": 140.613464,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.111222,
+      "sourceLng": 140.613464,
+      "existingCanonical": false
+    },
+    {
+      "id": "Higashi-Mori",
+      "nameJa": "東森",
+      "lat": 42.106844,
+      "lng": 140.593564,
+      "coordinateSource": "desktop_tetsu_2024",
+      "sourceLat": 42.106844,
+      "sourceLng": 140.593564,
+      "existingCanonical": false
+    }
+  ],
+  "mainStationIds": [
+    "Hakodate",
+    "Goryokaku",
+    "Kikyo",
+    "Onakayama",
+    "Nanae",
+    "Shin-Hakodate-Hokuto",
+    "Onuma",
+    "Onuma-Koen",
+    "Akaigawa",
+    "Komagatake",
+    "Mori-Hokkaido",
+    "Ishikura",
+    "Otoshibe",
+    "Nodaoi",
+    "Yamakoshi",
+    "Yakumo",
+    "Yamasaki",
+    "Kuroiwa",
+    "Kunnui",
+    "Oshamambe",
+    "Kuromatsunai",
+    "Neppu",
+    "Mena",
+    "Rankoshi",
+    "Kombu",
+    "Niseko",
+    "Hirafu",
+    "Kutchan",
+    "Kozawa",
+    "Ginzan",
+    "Shikaribetsu",
+    "Niki",
+    "Yoichi",
+    "Ranshima",
+    "Shioya-Hokkaido",
+    "Otaru",
+    "Minami-Otaru",
+    "Otaruchikko",
+    "Asari-Hokkaido",
+    "Zenibako",
+    "Hoshimi",
+    "Hoshioki",
+    "Inaho",
+    "Teine",
+    "Inazumikoen",
+    "Hassamu",
+    "Hassamuchuo",
+    "Kotoni",
+    "Soen",
+    "Sapporo",
+    "Naebo",
+    "Shiroishi-Hokkaido",
+    "Atsubetsu",
+    "Shinrinkoen",
+    "Oasa",
+    "Nopporo",
+    "Takasago",
+    "Ebetsu",
+    "Toyohoro",
+    "Horomui",
+    "Kami-Horomui",
+    "Iwamizawa",
+    "Minenobu",
+    "Koshunai",
+    "Bibai",
+    "Chashinai",
+    "Naie",
+    "Toyonuma",
+    "Sunagawa",
+    "Takikawa",
+    "Ebeotsu",
+    "Moseushi",
+    "Fukagawa",
+    "Osamunai",
+    "Chikabumi",
+    "Asahikawa"
+  ],
+  "canonicalBaseBlob": "e6734181e392f93085d38ba7ae98798378b69b6d",
+  "validation": {
+    "coordinateRows": 82,
+    "uniqueIds": 82,
+    "existingCanonicalRows": 7,
+    "existingIdConflictsResolved": [
+      "Shioya-Hokkaido",
+      "Asari-Hokkaido"
+    ],
+    "status": "candidate_checked_against_current_canonical; no runtime mutation"
+  }
 }
