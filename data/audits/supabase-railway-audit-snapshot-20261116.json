@@ -222,6 +222,13 @@
       "sql_planned_fallback_enabled": true
     },
     {
+      "id": "Furano",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "Gakkentoshi",
       "timetable_operator": "JR-West",
       "timetable_api_enabled": false,
@@ -2614,6 +2621,25 @@
       "Kitasando",
       "Meiji-Jingumae",
       "Shibuya"
+    ],
+    "Furano": [
+      "Asahikawa",
+      "Kaguraoka",
+      "Midorigaoka-Asahikawa",
+      "Nishi-Goryo",
+      "Nishi-Mizuho",
+      "Nishi-Kagura",
+      "Nishi-Seiwa",
+      "Chiyogaoka",
+      "Kita-Biei",
+      "Biei",
+      "Bibaushi",
+      "Kami-Furano",
+      "Nishinaka",
+      "Naka-Furano",
+      "Shikauchi",
+      "Gakuden",
+      "Furano"
     ],
     "Gakkentoshi": [
       "Kizu",
@@ -15501,6 +15527,14 @@
         "line_stations.HidakaMain"
       ],
       "source": "Production SQL readback after f588ce4: four active stations, canonical order matches, runtime flags false; historical rows unchanged."
+    },
+    {
+      "date": "2026-12-04",
+      "scope": [
+        "railway_lines.Furano",
+        "line_stations.Furano"
+      ],
+      "source": "Production SQL readback after 81a1679: 17 regular stations, canonical order and coordinates match, runtime flags false; seasonal station is separately documented; historical rows unchanged."
     }
   ]
 }
