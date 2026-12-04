@@ -16419,7 +16419,6 @@
       "lat": 43.405669,
       "lng": 142.4208
     },
-    "JR-SenmoMain-001": {},
     "JR-SenmoMain-002": {},
     "JR-SenmoMain-003": {},
     "JR-SenmoMain-004": {},
@@ -16427,11 +16426,6 @@
     "JR-SenmoMain-006": {},
     "JR-SenmoMain-007": {},
     "JR-SenmoMain-008": {},
-    "JR-SekihokuMain-002": {},
-    "JR-SekihokuMain-003": {},
-    "JR-SekihokuMain-004": {},
-    "JR-SekihokuMain-005": {},
-    "JR-SekihokuMain-006": {},
     "Yufutsu": {
       "lat": 42.63275069,
       "lng": 141.72762817
@@ -18458,6 +18452,126 @@
     "Wakkanai": {
       "lat": 45.417028,
       "lng": 141.677
+    },
+    "Minami-Nagayama": {
+      "lat": 43.780453,
+      "lng": 142.409011
+    },
+    "Higashi-Asahikawa": {
+      "lat": 43.776472,
+      "lng": 142.441583
+    },
+    "Sakuraoka": {
+      "lat": 43.801944,
+      "lng": 142.486944
+    },
+    "Toma": {
+      "lat": 43.825556,
+      "lng": 142.517
+    },
+    "Ikaushi": {
+      "lat": 43.876144,
+      "lng": 142.525303
+    },
+    "Aibetsu": {
+      "lat": 43.898669,
+      "lng": 142.582086
+    },
+    "Naka-Aibetsu": {
+      "lat": 43.896183,
+      "lng": 142.655486
+    },
+    "Antaroma": {
+      "lat": 43.852072,
+      "lng": 142.693825
+    },
+    "Kamikawa": {
+      "lat": 43.848733,
+      "lng": 142.766689
+    },
+    "Shirataki": {
+      "lat": 43.884744,
+      "lng": 143.181294
+    },
+    "Maruseppu": {
+      "lat": 44.006478,
+      "lng": 143.335989
+    },
+    "Setose": {
+      "lat": 44.008725,
+      "lng": 143.421042
+    },
+    "Engaru": {
+      "lat": 44.059944,
+      "lng": 143.520778
+    },
+    "Yasukuni": {
+      "lat": 43.993261,
+      "lng": 143.535797
+    },
+    "Ikutahara": {
+      "lat": 43.923539,
+      "lng": 143.534692
+    },
+    "Nishi-Rubeshibe": {
+      "lat": 43.785383,
+      "lng": 143.603383
+    },
+    "Rubeshibe": {
+      "lat": 43.785517,
+      "lng": 143.621661
+    },
+    "Ainonai": {
+      "lat": 43.795986,
+      "lng": 143.755461
+    },
+    "Higashi-Ainonai": {
+      "lat": 43.805458,
+      "lng": 143.810161
+    },
+    "Nishi-Kitami": {
+      "lat": 43.803331,
+      "lng": 143.842244
+    },
+    "Kitami-Hokkaido": {
+      "lat": 43.805017,
+      "lng": 143.897306
+    },
+    "Hakuyo": {
+      "lat": 43.825008,
+      "lng": 143.916997
+    },
+    "Itoshino": {
+      "lat": 43.841497,
+      "lng": 143.932678
+    },
+    "Tanno": {
+      "lat": 43.851222,
+      "lng": 143.942411
+    },
+    "Hiushinai": {
+      "lat": 43.880542,
+      "lng": 143.99955
+    },
+    "Bihoro": {
+      "lat": 43.836811,
+      "lng": 144.105783
+    },
+    "Nishi-Memambetsu": {
+      "lat": 43.88,
+      "lng": 144.148194
+    },
+    "Memambetsu": {
+      "lat": 43.915983,
+      "lng": 144.171003
+    },
+    "Yobito": {
+      "lat": 43.96375,
+      "lng": 144.218778
+    },
+    "Abashiri": {
+      "lat": 44.020106,
+      "lng": 144.254092
     }
   },
   "lines": {
@@ -56215,7 +56329,7 @@
       "durationTotalMin": 166,
       "branchOf": null,
       "stations": [
-        "JR-SenmoMain-001",
+        "Abashiri",
         "JR-SenmoMain-002",
         "JR-SenmoMain-003",
         "JR-SenmoMain-004",
@@ -56243,6 +56357,13 @@
           "type": "in",
           "note": "",
           "toStation": "Higashi-Kushiro"
+        },
+        {
+          "station": "Abashiri",
+          "lineId": "SekihokuMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Abashiri"
         }
       ],
       "serviceBoundaries": [],
@@ -56267,7 +56388,7 @@
       "nameJa": "石北本線",
       "nameEn": "Sekihoku Main Line",
       "nameZh": "石北本线",
-      "nameKo": "Sekihoku Main Line",
+      "nameKo": "세키호쿠 본선",
       "name": "石北本線",
       "code": "A",
       "color": "#e60012",
@@ -56275,25 +56396,42 @@
       "region": "Hokkaido Area",
       "type": "straight",
       "image": "",
-      "durationTotalMin": 234,
+      "durationTotalMin": null,
       "branchOf": null,
       "stations": [
         "Shin-Asahikawa",
-        "JR-SekihokuMain-002",
-        "JR-SekihokuMain-003",
-        "JR-SekihokuMain-004",
-        "JR-SekihokuMain-005",
-        "JR-SekihokuMain-006",
-        "JR-SenmoMain-001"
+        "Minami-Nagayama",
+        "Higashi-Asahikawa",
+        "Sakuraoka",
+        "Toma",
+        "Ikaushi",
+        "Aibetsu",
+        "Naka-Aibetsu",
+        "Antaroma",
+        "Kamikawa",
+        "Shirataki",
+        "Maruseppu",
+        "Setose",
+        "Engaru",
+        "Yasukuni",
+        "Ikutahara",
+        "Nishi-Rubeshibe",
+        "Rubeshibe",
+        "Ainonai",
+        "Higashi-Ainonai",
+        "Nishi-Kitami",
+        "Kitami-Hokkaido",
+        "Hakuyo",
+        "Itoshino",
+        "Tanno",
+        "Hiushinai",
+        "Bihoro",
+        "Nishi-Memambetsu",
+        "Memambetsu",
+        "Yobito",
+        "Abashiri"
       ],
-      "durations": [
-        39,
-        39,
-        39,
-        39,
-        39,
-        39
-      ],
+      "durations": [],
       "throughServices": [],
       "transferStations": [
         {
@@ -56302,16 +56440,23 @@
           "type": "in",
           "note": "",
           "toStation": "Shin-Asahikawa"
+        },
+        {
+          "station": "Abashiri",
+          "lineId": "SenmoMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Abashiri"
         }
       ],
       "serviceBoundaries": [],
-      "sourceQuality": "topology_verified_times_approximate",
+      "sourceQuality": "official_station_order_third_party_coords",
       "timetableDataStatus": "station_topology_only",
       "presentation": {
         "nameJa": "石北本線",
         "nameZh": "石北本线",
         "nameEn": "Sekihoku Main Line",
-        "nameKo": "Sekihoku Main Line",
+        "nameKo": "세키호쿠 본선",
         "color": "#e60012",
         "code": "A",
         "order": 9,
@@ -56320,6 +56465,30 @@
         ],
         "operatorGroup": "JR_HOKKAIDO",
         "colorStatus": "approximate_route_map"
+      },
+      "topologyAudit": {
+        "verifiedDate": "2026-12-04",
+        "operatingScopeSource": "https://www.jrhokkaido.co.jp/corporate/company/com_02.html",
+        "stationOrderSources": [
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2920",
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2921"
+        ],
+        "coordinateSource": "https://www.desktoptetsu.com/jr-stations.htm",
+        "operatingDistanceKm": 234,
+        "passengerServiceApproach": {
+          "lineId": "SoyaMain",
+          "stations": [
+            "Asahikawa",
+            "Asahikawa-Yojo",
+            "Shin-Asahikawa"
+          ],
+          "runtimeAuthorized": false
+        },
+        "reversalStations": [
+          "Engaru"
+        ],
+        "runtimeAuthorized": false,
+        "reason": "31 current physical passenger stations; Asahikawa approach belongs to SoyaMain; Engaru direction reversal is operational metadata only."
       }
     },
     "Sassho": {
@@ -62028,7 +62197,7 @@
     "幌延": "Horonobe",
     "豊富": "Toyotomi",
     "稚内": "Wakkanai",
-    "網走": "JR-SenmoMain-001",
+    "網走": "Abashiri",
     "知床斜里": "JR-SenmoMain-002",
     "緑": "JR-SenmoMain-003",
     "川湯温泉": "JR-SenmoMain-004",
@@ -62038,11 +62207,11 @@
     "釧路湿原": "JR-SenmoMain-008",
     "東釧路": "Higashi-Kushiro",
     "新旭川": "Shin-Asahikawa",
-    "上川": "JR-SekihokuMain-002",
-    "白滝": "JR-SekihokuMain-003",
-    "遠軽": "JR-SekihokuMain-004",
-    "北見": "JR-SekihokuMain-005",
-    "美幌": "JR-SekihokuMain-006",
+    "上川": "Kamikawa",
+    "白滝": "Shirataki",
+    "遠軽": "Engaru",
+    "北見": "Kitami-Hokkaido",
+    "美幌": "Bihoro",
     "桑園": "Soen",
     "新琴似": "Shin-Kotoni",
     "あいの里公園": "Ainosato-Koen",
@@ -62482,7 +62651,31 @@
     "下沼": "Shimonuma",
     "兜沼": "Kabutonuma",
     "勇知": "Yuchi",
-    "南稚内": "Minami-Wakkanai"
+    "南稚内": "Minami-Wakkanai",
+    "南永山": "Minami-Nagayama",
+    "東旭川": "Higashi-Asahikawa",
+    "桜岡": "Sakuraoka",
+    "当麻": "Toma",
+    "伊香牛": "Ikaushi",
+    "愛別": "Aibetsu",
+    "中愛別": "Naka-Aibetsu",
+    "安足間": "Antaroma",
+    "丸瀬布": "Maruseppu",
+    "瀬戸瀬": "Setose",
+    "安国": "Yasukuni",
+    "生田原": "Ikutahara",
+    "西留辺蘂": "Nishi-Rubeshibe",
+    "留辺蘂": "Rubeshibe",
+    "相内": "Ainonai",
+    "東相内": "Higashi-Ainonai",
+    "西北見": "Nishi-Kitami",
+    "柏陽": "Hakuyo",
+    "愛し野": "Itoshino",
+    "端野": "Tanno",
+    "緋牛内": "Hiushinai",
+    "西女満別": "Nishi-Memambetsu",
+    "女満別": "Memambetsu",
+    "呼人": "Yobito"
   },
   "stationLines": {
     "Omiya": [
@@ -76380,31 +76573,6 @@
     "Naka-Furano": [
       "Furano"
     ],
-    "JR-SenmoMain-001": [
-      "SenmoMain",
-      "SekihokuMain"
-    ],
-    "JR-SenmoMain-002": [
-      "SenmoMain"
-    ],
-    "JR-SenmoMain-003": [
-      "SenmoMain"
-    ],
-    "JR-SenmoMain-004": [
-      "SenmoMain"
-    ],
-    "JR-SenmoMain-005": [
-      "SenmoMain"
-    ],
-    "JR-SenmoMain-006": [
-      "SenmoMain"
-    ],
-    "JR-SenmoMain-007": [
-      "SenmoMain"
-    ],
-    "JR-SenmoMain-008": [
-      "SenmoMain"
-    ],
     "Yufutsu": [
       "HidakaMain"
     ],
@@ -77689,8 +77857,8 @@
       "NemuroMain"
     ],
     "Higashi-Kushiro": [
-      "SenmoMain",
-      "NemuroMain"
+      "NemuroMain",
+      "SenmoMain"
     ],
     "Akabira": [
       "NemuroMain"
@@ -77930,20 +78098,117 @@
     "Wakkanai": [
       "SoyaMain"
     ],
-    "JR-SekihokuMain-002": [
+    "Minami-Nagayama": [
       "SekihokuMain"
     ],
-    "JR-SekihokuMain-003": [
+    "Higashi-Asahikawa": [
       "SekihokuMain"
     ],
-    "JR-SekihokuMain-004": [
+    "Sakuraoka": [
       "SekihokuMain"
     ],
-    "JR-SekihokuMain-005": [
+    "Toma": [
       "SekihokuMain"
     ],
-    "JR-SekihokuMain-006": [
+    "Ikaushi": [
       "SekihokuMain"
+    ],
+    "Aibetsu": [
+      "SekihokuMain"
+    ],
+    "Naka-Aibetsu": [
+      "SekihokuMain"
+    ],
+    "Antaroma": [
+      "SekihokuMain"
+    ],
+    "Kamikawa": [
+      "SekihokuMain"
+    ],
+    "Shirataki": [
+      "SekihokuMain"
+    ],
+    "Maruseppu": [
+      "SekihokuMain"
+    ],
+    "Setose": [
+      "SekihokuMain"
+    ],
+    "Engaru": [
+      "SekihokuMain"
+    ],
+    "Yasukuni": [
+      "SekihokuMain"
+    ],
+    "Ikutahara": [
+      "SekihokuMain"
+    ],
+    "Nishi-Rubeshibe": [
+      "SekihokuMain"
+    ],
+    "Rubeshibe": [
+      "SekihokuMain"
+    ],
+    "Ainonai": [
+      "SekihokuMain"
+    ],
+    "Higashi-Ainonai": [
+      "SekihokuMain"
+    ],
+    "Nishi-Kitami": [
+      "SekihokuMain"
+    ],
+    "Kitami-Hokkaido": [
+      "SekihokuMain"
+    ],
+    "Hakuyo": [
+      "SekihokuMain"
+    ],
+    "Itoshino": [
+      "SekihokuMain"
+    ],
+    "Tanno": [
+      "SekihokuMain"
+    ],
+    "Hiushinai": [
+      "SekihokuMain"
+    ],
+    "Bihoro": [
+      "SekihokuMain"
+    ],
+    "Nishi-Memambetsu": [
+      "SekihokuMain"
+    ],
+    "Memambetsu": [
+      "SekihokuMain"
+    ],
+    "Yobito": [
+      "SekihokuMain"
+    ],
+    "Abashiri": [
+      "SekihokuMain",
+      "SenmoMain"
+    ],
+    "JR-SenmoMain-002": [
+      "SenmoMain"
+    ],
+    "JR-SenmoMain-003": [
+      "SenmoMain"
+    ],
+    "JR-SenmoMain-004": [
+      "SenmoMain"
+    ],
+    "JR-SenmoMain-005": [
+      "SenmoMain"
+    ],
+    "JR-SenmoMain-006": [
+      "SenmoMain"
+    ],
+    "JR-SenmoMain-007": [
+      "SenmoMain"
+    ],
+    "JR-SenmoMain-008": [
+      "SenmoMain"
     ]
   },
   "lineStationOrder": {
@@ -83841,7 +84106,7 @@
       "Wakkanai": 34
     },
     "SenmoMain": {
-      "JR-SenmoMain-001": 0,
+      "Abashiri": 0,
       "JR-SenmoMain-002": 1,
       "JR-SenmoMain-003": 2,
       "JR-SenmoMain-004": 3,
@@ -83853,12 +84118,36 @@
     },
     "SekihokuMain": {
       "Shin-Asahikawa": 0,
-      "JR-SekihokuMain-002": 1,
-      "JR-SekihokuMain-003": 2,
-      "JR-SekihokuMain-004": 3,
-      "JR-SekihokuMain-005": 4,
-      "JR-SekihokuMain-006": 5,
-      "JR-SenmoMain-001": 6
+      "Minami-Nagayama": 1,
+      "Higashi-Asahikawa": 2,
+      "Sakuraoka": 3,
+      "Toma": 4,
+      "Ikaushi": 5,
+      "Aibetsu": 6,
+      "Naka-Aibetsu": 7,
+      "Antaroma": 8,
+      "Kamikawa": 9,
+      "Shirataki": 10,
+      "Maruseppu": 11,
+      "Setose": 12,
+      "Engaru": 13,
+      "Yasukuni": 14,
+      "Ikutahara": 15,
+      "Nishi-Rubeshibe": 16,
+      "Rubeshibe": 17,
+      "Ainonai": 18,
+      "Higashi-Ainonai": 19,
+      "Nishi-Kitami": 20,
+      "Kitami-Hokkaido": 21,
+      "Hakuyo": 22,
+      "Itoshino": 23,
+      "Tanno": 24,
+      "Hiushinai": 25,
+      "Bihoro": 26,
+      "Nishi-Memambetsu": 27,
+      "Memambetsu": 28,
+      "Yobito": 29,
+      "Abashiri": 30
     },
     "Sassho": {
       "Soen": 0,

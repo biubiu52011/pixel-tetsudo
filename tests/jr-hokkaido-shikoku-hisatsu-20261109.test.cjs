@@ -19,7 +19,7 @@ test('JR Hokkaido, Shikoku and Hisatsu topology is registered without fabricated
     assert.ok(line.stations.length >= 2, id);
     // The reconstructed Furano topology has no verified running times.
     // Do not invent per-segment durations simply to satisfy a legacy assertion.
-    if (['Furano', 'Sekisho', 'Sassho', 'Chitose', 'MuroranMain', 'NemuroMain', 'SoyaMain'].includes(id)) {
+    if (['Furano', 'Sekisho', 'Sassho', 'Chitose', 'MuroranMain', 'NemuroMain', 'SoyaMain', 'SekihokuMain'].includes(id)) {
       assert.deepEqual(line.durations, [], id);
       assert.equal(line.durationTotalMin, null, id);
       assert.equal(line.sourceQuality, 'official_station_order_third_party_coords', id);
@@ -141,4 +141,16 @@ test('L-04F: Soya Main current station order, namesake and shared physical junct
  assert.ok(!line.stations.includes('Nisshin')); assert.ok(data.stationLines.Nisshin.includes('SaikyoKawagoe'));
  assert.ok(data.stationLines['Shin-Asahikawa'].includes('SekihokuMain')); assert.equal(data.lines.SekihokuMain.stations[0],'Shin-Asahikawa');
  assert.deepEqual(data.stations['Nayoro-Koko'],{lat:44.330861,lng:142.465417});
+});
+
+
+test('L-04G: Sekihoku physical station order, reversal and shared terminal', () => {
+ const line=data.lines.SekihokuMain;
+ assert.deepEqual(line.stations,["Shin-Asahikawa","Minami-Nagayama","Higashi-Asahikawa","Sakuraoka","Toma","Ikaushi","Aibetsu","Naka-Aibetsu","Antaroma","Kamikawa","Shirataki","Maruseppu","Setose","Engaru","Yasukuni","Ikutahara","Nishi-Rubeshibe","Rubeshibe","Ainonai","Higashi-Ainonai","Nishi-Kitami","Kitami-Hokkaido","Hakuyo","Itoshino","Tanno","Hiushinai","Bihoro","Nishi-Memambetsu","Memambetsu","Yobito","Abashiri"]);
+ assert.deepEqual(line.topologyAudit.reversalStations,['Engaru']);
+ assert.deepEqual(line.topologyAudit.passengerServiceApproach.stations,['Asahikawa','Asahikawa-Yojo','Shin-Asahikawa']);
+ assert.equal(line.topologyAudit.runtimeAuthorized,false);
+ assert.ok(line.stations.every(st=>Number.isFinite(data.stations[st]?.lat)&&Number.isFinite(data.stations[st]?.lng)));
+ assert.ok(!line.stations.includes('Kitami')); assert.ok(data.stationLines.Kitami.includes('Odawara'));
+ assert.equal(data.lines.SenmoMain.stations[0],'Abashiri'); assert.ok(data.stationLines.Abashiri.includes('SenmoMain'));
 });

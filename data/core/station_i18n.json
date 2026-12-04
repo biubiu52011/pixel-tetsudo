@@ -32056,12 +32056,6 @@
     "ko": "나카후라노",
     "en": "Naka-Furano"
   },
-  "JR-SenmoMain-001": {
-    "ja": "網走",
-    "zh": "網走",
-    "ko": "아바시리",
-    "en": "Abashiri"
-  },
   "JR-SenmoMain-002": {
     "ja": "知床斜里",
     "zh": "知床斜里",
@@ -32103,36 +32097,6 @@
     "zh": "釧路湿原",
     "ko": "쿠시로시츠겐",
     "en": "Kushiroshitsugen"
-  },
-  "JR-SekihokuMain-002": {
-    "ja": "上川",
-    "zh": "上川",
-    "ko": "카미카와",
-    "en": "Kamikawa"
-  },
-  "JR-SekihokuMain-003": {
-    "ja": "白滝",
-    "zh": "白滝",
-    "ko": "시라타키",
-    "en": "Shirataki"
-  },
-  "JR-SekihokuMain-004": {
-    "ja": "遠軽",
-    "zh": "遠軽",
-    "ko": "엔가루",
-    "en": "Engaru"
-  },
-  "JR-SekihokuMain-005": {
-    "ja": "北見",
-    "zh": "北見",
-    "ko": "키타미",
-    "en": "Kitami"
-  },
-  "JR-SekihokuMain-006": {
-    "ja": "美幌",
-    "zh": "美幌",
-    "ko": "비호로",
-    "en": "Bihoro"
   },
   "Yufutsu": {
     "ja": "勇払",
@@ -34953,5 +34917,185 @@
     "zh": "稚内",
     "ko": "왓카나이",
     "en": "Wakkanai"
+  },
+  "Minami-Nagayama": {
+    "ja": "南永山",
+    "zh": "南永山",
+    "ko": "미나미나가야마",
+    "en": "Minami-Nagayama"
+  },
+  "Higashi-Asahikawa": {
+    "ja": "東旭川",
+    "zh": "东旭川",
+    "ko": "히가시아사히카와",
+    "en": "Higashi-Asahikawa"
+  },
+  "Sakuraoka": {
+    "ja": "桜岡",
+    "zh": "樱冈",
+    "ko": "사쿠라오카",
+    "en": "Sakuraoka"
+  },
+  "Toma": {
+    "ja": "当麻",
+    "zh": "当麻",
+    "ko": "도마",
+    "en": "Toma"
+  },
+  "Ikaushi": {
+    "ja": "伊香牛",
+    "zh": "伊香牛",
+    "ko": "이카우시",
+    "en": "Ikaushi"
+  },
+  "Aibetsu": {
+    "ja": "愛別",
+    "zh": "爱别",
+    "ko": "아이베츠",
+    "en": "Aibetsu"
+  },
+  "Naka-Aibetsu": {
+    "ja": "中愛別",
+    "zh": "中爱别",
+    "ko": "나카아이베츠",
+    "en": "Naka-Aibetsu"
+  },
+  "Antaroma": {
+    "ja": "安足間",
+    "zh": "安足间",
+    "ko": "안타로마",
+    "en": "Antaroma"
+  },
+  "Kamikawa": {
+    "ja": "上川",
+    "zh": "上川",
+    "ko": "가미카와",
+    "en": "Kamikawa"
+  },
+  "Shirataki": {
+    "ja": "白滝",
+    "zh": "白泷",
+    "ko": "시라타키",
+    "en": "Shirataki"
+  },
+  "Maruseppu": {
+    "ja": "丸瀬布",
+    "zh": "丸濑布",
+    "ko": "마루셋푸",
+    "en": "Maruseppu"
+  },
+  "Setose": {
+    "ja": "瀬戸瀬",
+    "zh": "濑户濑",
+    "ko": "세토세",
+    "en": "Setose"
+  },
+  "Engaru": {
+    "ja": "遠軽",
+    "zh": "远轻",
+    "ko": "엔가루",
+    "en": "Engaru"
+  },
+  "Yasukuni": {
+    "ja": "安国",
+    "zh": "安国",
+    "ko": "야스쿠니",
+    "en": "Yasukuni"
+  },
+  "Ikutahara": {
+    "ja": "生田原",
+    "zh": "生田原",
+    "ko": "이쿠타하라",
+    "en": "Ikutahara"
+  },
+  "Nishi-Rubeshibe": {
+    "ja": "西留辺蘂",
+    "zh": "西留边蘂",
+    "ko": "니시루베시베",
+    "en": "Nishi-Rubeshibe"
+  },
+  "Rubeshibe": {
+    "ja": "留辺蘂",
+    "zh": "留边蘂",
+    "ko": "루베시베",
+    "en": "Rubeshibe"
+  },
+  "Ainonai": {
+    "ja": "相内",
+    "zh": "相内",
+    "ko": "아이노나이",
+    "en": "Ainonai"
+  },
+  "Higashi-Ainonai": {
+    "ja": "東相内",
+    "zh": "东相内",
+    "ko": "히가시아이노나이",
+    "en": "Higashi-Ainonai"
+  },
+  "Nishi-Kitami": {
+    "ja": "西北見",
+    "zh": "西北见",
+    "ko": "니시키타미",
+    "en": "Nishi-Kitami"
+  },
+  "Kitami-Hokkaido": {
+    "ja": "北見",
+    "zh": "北见",
+    "ko": "키타미",
+    "en": "Kitami"
+  },
+  "Hakuyo": {
+    "ja": "柏陽",
+    "zh": "柏阳",
+    "ko": "하쿠요",
+    "en": "Hakuyo"
+  },
+  "Itoshino": {
+    "ja": "愛し野",
+    "zh": "爱之野",
+    "ko": "이토시노",
+    "en": "Itoshino"
+  },
+  "Tanno": {
+    "ja": "端野",
+    "zh": "端野",
+    "ko": "단노",
+    "en": "Tanno"
+  },
+  "Hiushinai": {
+    "ja": "緋牛内",
+    "zh": "绯牛内",
+    "ko": "히우시나이",
+    "en": "Hiushinai"
+  },
+  "Bihoro": {
+    "ja": "美幌",
+    "zh": "美幌",
+    "ko": "비호로",
+    "en": "Bihoro"
+  },
+  "Nishi-Memambetsu": {
+    "ja": "西女満別",
+    "zh": "西女满别",
+    "ko": "니시메만베츠",
+    "en": "Nishi-Memambetsu"
+  },
+  "Memambetsu": {
+    "ja": "女満別",
+    "zh": "女满别",
+    "ko": "메만베츠",
+    "en": "Memambetsu"
+  },
+  "Yobito": {
+    "ja": "呼人",
+    "zh": "呼人",
+    "ko": "요비토",
+    "en": "Yobito"
+  },
+  "Abashiri": {
+    "ja": "網走",
+    "zh": "网走",
+    "ko": "아바시리",
+    "en": "Abashiri"
   }
 }

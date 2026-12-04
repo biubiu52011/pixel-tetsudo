@@ -1426,6 +1426,13 @@
       "sql_planned_fallback_enabled": true
     },
     {
+      "id": "SekihokuMain",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "Sekisho",
       "timetable_operator": null,
       "timetable_api_enabled": false,
@@ -6497,6 +6504,39 @@
       "Nishi-Tokorozawa",
       "Shimoyamakuchi",
       "Seibu-Kyujou-Mae"
+    ],
+    "SekihokuMain": [
+      "Shin-Asahikawa",
+      "Minami-Nagayama",
+      "Higashi-Asahikawa",
+      "Sakuraoka",
+      "Toma",
+      "Ikaushi",
+      "Aibetsu",
+      "Naka-Aibetsu",
+      "Antaroma",
+      "Kamikawa",
+      "Shirataki",
+      "Maruseppu",
+      "Setose",
+      "Engaru",
+      "Yasukuni",
+      "Ikutahara",
+      "Nishi-Rubeshibe",
+      "Rubeshibe",
+      "Ainonai",
+      "Higashi-Ainonai",
+      "Nishi-Kitami",
+      "Kitami-Hokkaido",
+      "Hakuyo",
+      "Itoshino",
+      "Tanno",
+      "Hiushinai",
+      "Bihoro",
+      "Nishi-Memambetsu",
+      "Memambetsu",
+      "Yobito",
+      "Abashiri"
     ],
     "Sekisho": [
       "Minami-Chitose",
@@ -15822,6 +15862,14 @@
         "line_stations.SoyaMain"
       ],
       "source": "Production SQL readback verified 35 stations, exact coordinates and three false authorization flags; other snapshot rows unchanged."
+    },
+    {
+      "date": "2026-12-04",
+      "scope": [
+        "railway_lines.SekihokuMain",
+        "line_stations.SekihokuMain"
+      ],
+      "source": "Production SQL readback verified 31 stations, exact coordinates and three false authorization flags; other snapshot rows unchanged."
     }
   ]
 }
