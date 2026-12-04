@@ -18915,6 +18915,30 @@
     "Chikabumi": {
       "lat": 43.7895,
       "lng": 142.325611
+    },
+    "Shikabe": {
+      "lat": 42.064389,
+      "lng": 140.771394
+    },
+    "Oshima-Numajiri": {
+      "lat": 42.107042,
+      "lng": 140.747608
+    },
+    "Oshima-Sawara": {
+      "lat": 42.121644,
+      "lng": 140.689539
+    },
+    "Kakarima": {
+      "lat": 42.119211,
+      "lng": 140.646094
+    },
+    "Oshironai": {
+      "lat": 42.111222,
+      "lng": 140.613464
+    },
+    "Higashi-Mori": {
+      "lat": 42.106844,
+      "lng": 140.593564
     }
   },
   "lines": {
@@ -56046,6 +56070,20 @@
           "type": "in",
           "note": "",
           "toStation": "Iwamizawa"
+        },
+        {
+          "station": "Onuma",
+          "lineId": "HakodateSunaharaBranch",
+          "type": "in",
+          "note": "",
+          "toStation": "Onuma"
+        },
+        {
+          "station": "Mori-Hokkaido",
+          "lineId": "HakodateSunaharaBranch",
+          "type": "in",
+          "note": "",
+          "toStation": "Mori-Hokkaido"
         }
       ],
       "serviceBoundaries": [],
@@ -56175,8 +56213,9 @@
                 "lng": 140.593564
               }
             ],
-            "status": "pending_independent_route_registration",
-            "runtimeAuthorized": false
+            "status": "independent_route_registered_frontend",
+            "runtimeAuthorized": false,
+            "lineId": "HakodateSunaharaBranch"
           },
           {
             "name": "藤城支線",
@@ -56189,7 +56228,7 @@
             "runtimeAuthorized": false
           }
         ],
-        "note": "76 active main passenger stations; branch metadata separate. No runtime authorization. SQL pending."
+        "note": "76 active main passenger stations; Sunahara independently registered, Fujishiro infrastructure only. No runtime authorization. SQL pending."
       }
     },
     "NemuroMain": {
@@ -59320,6 +59359,78 @@
         "operatingDistanceKm": 7,
         "runtimeAuthorized": false,
         "note": "Independent active passenger branch; no timetable, vehicle or PNG admission."
+      }
+    },
+    "HakodateSunaharaBranch": {
+      "name": "函館本線（砂原支線）",
+      "nameJa": "函館本線（砂原支線）",
+      "nameZh": "函馆本线（砂原支线）",
+      "nameEn": "Hakodate Main Line (Sunahara Branch)",
+      "nameKo": "하코다테 본선 스나하라 지선",
+      "code": "",
+      "color": "#0072bc",
+      "operator": "JR-Hokkaido",
+      "region": "Hokkaido Area",
+      "type": "branch",
+      "image": "",
+      "durationTotalMin": null,
+      "branchOf": "HakodateMain",
+      "stations": [
+        "Onuma",
+        "Shikabe",
+        "Oshima-Numajiri",
+        "Oshima-Sawara",
+        "Kakarima",
+        "Oshironai",
+        "Higashi-Mori",
+        "Mori-Hokkaido"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Onuma",
+          "lineId": "HakodateMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Onuma"
+        },
+        {
+          "station": "Mori-Hokkaido",
+          "lineId": "HakodateMain",
+          "type": "in",
+          "note": "",
+          "toStation": "Mori-Hokkaido"
+        }
+      ],
+      "serviceBoundaries": [],
+      "sourceQuality": "official_station_order_third_party_coords",
+      "timetableDataStatus": "station_topology_only",
+      "presentation": {
+        "nameJa": "函館本線（砂原支線）",
+        "nameZh": "函馆本线（砂原支线）",
+        "nameEn": "Hakodate Main Line (Sunahara Branch)",
+        "nameKo": "하코다테 본선 스나하라 지선",
+        "color": "#0072bc",
+        "code": "",
+        "order": 14,
+        "lineIds": [
+          "HakodateSunaharaBranch"
+        ],
+        "operatorGroup": "JR_HOKKAIDO",
+        "colorStatus": "approximate_route_map"
+      },
+      "topologyAudit": {
+        "verifiedDate": "2026-12-05",
+        "operatingScopeSource": "https://www.jrhokkaido.co.jp/corporate/company/com_02.html",
+        "stationOrderSources": [
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2810",
+          "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2811"
+        ],
+        "coordinateSource": "https://www.desktoptetsu.com/jr-stations.htm",
+        "operatingDistanceKm": 35.3,
+        "runtimeAuthorized": false,
+        "note": "Eight current passenger stations including two shared termini. No intermediate closed stations, timetable or fleet admission."
       }
     }
   },
@@ -63390,7 +63501,13 @@
     "妹背牛": "Moseushi",
     "深川": "Fukagawa",
     "納内": "Osamunai",
-    "近文": "Chikabumi"
+    "近文": "Chikabumi",
+    "鹿部": "Shikabe",
+    "渡島沼尻": "Oshima-Numajiri",
+    "渡島砂原": "Oshima-Sawara",
+    "掛澗": "Kakarima",
+    "尾白内": "Oshironai",
+    "東森": "Higashi-Mori"
   },
   "stationLines": {
     "Omiya": [
@@ -78964,7 +79081,8 @@
       "HakodateMain"
     ],
     "Onuma": [
-      "HakodateMain"
+      "HakodateMain",
+      "HakodateSunaharaBranch"
     ],
     "Onuma-Koen": [
       "HakodateMain"
@@ -78976,7 +79094,8 @@
       "HakodateMain"
     ],
     "Mori-Hokkaido": [
-      "HakodateMain"
+      "HakodateMain",
+      "HakodateSunaharaBranch"
     ],
     "Ishikura": [
       "HakodateMain"
@@ -79154,6 +79273,24 @@
     ],
     "Chikabumi": [
       "HakodateMain"
+    ],
+    "Shikabe": [
+      "HakodateSunaharaBranch"
+    ],
+    "Oshima-Numajiri": [
+      "HakodateSunaharaBranch"
+    ],
+    "Oshima-Sawara": [
+      "HakodateSunaharaBranch"
+    ],
+    "Kakarima": [
+      "HakodateSunaharaBranch"
+    ],
+    "Oshironai": [
+      "HakodateSunaharaBranch"
+    ],
+    "Higashi-Mori": [
+      "HakodateSunaharaBranch"
     ]
   },
   "lineStationOrder": {
@@ -85606,6 +85743,16 @@
       "Misaki-Hokkaido": 2,
       "Bokoi": 3,
       "Muroran": 4
+    },
+    "HakodateSunaharaBranch": {
+      "Onuma": 0,
+      "Shikabe": 1,
+      "Oshima-Numajiri": 2,
+      "Oshima-Sawara": 3,
+      "Kakarima": 4,
+      "Oshironai": 5,
+      "Higashi-Mori": 6,
+      "Mori-Hokkaido": 7
     }
   },
   "line_types": {
@@ -85669,7 +85816,8 @@
     "Yodo": "local",
     "Uchiko": "local",
     "ChitoseAirportBranch": "local",
-    "MuroranBranch": "local"
+    "MuroranBranch": "local",
+    "HakodateSunaharaBranch": "local"
   },
   "through_fallback": {
     "SotetsuDirect": {

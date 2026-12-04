@@ -35535,5 +35535,41 @@
     "zh": "近文",
     "ko": "지카부미",
     "en": "Chikabumi"
+  },
+  "Shikabe": {
+    "ja": "鹿部",
+    "zh": "鹿部",
+    "ko": "시카베",
+    "en": "Shikabe"
+  },
+  "Oshima-Numajiri": {
+    "ja": "渡島沼尻",
+    "zh": "渡岛沼尻",
+    "ko": "오시마누마지리",
+    "en": "Oshima-Numajiri"
+  },
+  "Oshima-Sawara": {
+    "ja": "渡島砂原",
+    "zh": "渡岛砂原",
+    "ko": "오시마사와라",
+    "en": "Oshima-Sawara"
+  },
+  "Kakarima": {
+    "ja": "掛澗",
+    "zh": "挂涧",
+    "ko": "가카리마",
+    "en": "Kakarima"
+  },
+  "Oshironai": {
+    "ja": "尾白内",
+    "zh": "尾白内",
+    "ko": "오시로나이",
+    "en": "Oshironai"
+  },
+  "Higashi-Mori": {
+    "ja": "東森",
+    "zh": "東森",
+    "ko": "히가시모리",
+    "en": "Higashi-Mori"
   }
 }
