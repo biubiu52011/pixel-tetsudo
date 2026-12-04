@@ -17,7 +17,19 @@ test('JR Hokkaido, Shikoku and Hisatsu topology is registered without fabricated
     const line = data.lines[id];
     assert.ok(line, id);
     assert.ok(line.stations.length >= 2, id);
-    assert.equal(line.durations.length, line.stations.length - 1, id);
+    // The reconstructed Furano topology has no verified running times.
+    // Do not invent per-segment durations simply to satisfy a legacy assertion.
+    if (id === 'Furano') {
+      assert.deepEqual(line.durations, [], id);
+      assert.equal(line.durationTotalMin, null, id);
+      assert.equal(line.sourceQuality, 'official_station_order_third_party_coords', id);
+      assert.equal(line.stations.length, 17, id);
+      assert.equal(line.topologyAudit.seasonalStation.status, 'seasonal_only', id);
+      assert.equal(line.topologyAudit.seasonalStation.runtimeAuthorized, false, id);
+      assert.ok(!line.stations.includes('Lavender-Farm'), id);
+    } else {
+      assert.equal(line.durations.length, line.stations.length - 1, id);
+    }
     assert.equal(line.timetableDataStatus, 'station_topology_only', id);
     assert.equal(line.presentation.color, line.color, id);
     assert.equal(line.presentation.lineIds[0], id, id);
