@@ -198,7 +198,17 @@ audit.stationTopologyOnlyRoutes=audit.notCoveredRoutes.filter(id=>{
     seasonal?.id==='Lavender-Farm'&&seasonal.status==='seasonal_only'&&seasonal.runtimeAuthorized===false&&
     JSON.stringify(seasonal.between)===JSON.stringify(['Nishinaka','Naka-Furano'])&&
     !route.stations.includes(seasonal.id);
-  return legacyAou||newJrBranch||verifiedNewCorridor||verifiedChichibu||legacyJrCentral||verifiedRegional||verifiedFurano;
+  // L-04B: complete physical station orders, without fabricated duration/fleet data.
+  const l04bOrder={"Sekisho":["Minami-Chitose","Oiwake-Hokkaido","Kawabata","Shin-Yubari","Shimukappu","Tomamu","Shintoku"],"Sassho":["Soen","Hachiken","Shinkawa-Hokkaido","Shin-Kotoni","Taihei","Yurigahara","Shinoro","Takuhoku","Ainosato-Kyoikudai","Ainosato-Koen","Royce-Town","Futomi-Hokkaido","Tobetsu","Hokkaido-Iryodaigaku"]}[id];
+  const verifiedL04b=!!l04bOrder&&route.operator==='JR-Hokkaido'&&
+    route.sourceQuality==='official_station_order_third_party_coords'&&
+    route.timetableDataStatus==='station_topology_only'&&
+    route.durationTotalMin===null&&Array.isArray(route.durations)&&route.durations.length===0&&
+    JSON.stringify(route.stations)===JSON.stringify(l04bOrder)&&
+    route.stations.every((st,i)=>Number.isFinite(railway.stations[st]?.lat)&&
+      Number.isFinite(railway.stations[st]?.lng)&&railway.lineStationOrder[id]?.[st]===i&&
+      railway.stationLines[st]?.includes(id));
+  return legacyAou||newJrBranch||verifiedNewCorridor||verifiedChichibu||legacyJrCentral||verifiedRegional||verifiedFurano||verifiedL04b;
 });
 // L-04A: independently verified four current stations; no timetable or fleet grant.
 // Chitose retains its legacy service inventory pending physical-boundary reconstruction.
