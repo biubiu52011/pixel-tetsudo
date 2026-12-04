@@ -198,8 +198,8 @@ audit.stationTopologyOnlyRoutes=audit.notCoveredRoutes.filter(id=>{
     seasonal?.id==='Lavender-Farm'&&seasonal.status==='seasonal_only'&&seasonal.runtimeAuthorized===false&&
     JSON.stringify(seasonal.between)===JSON.stringify(['Nishinaka','Naka-Furano'])&&
     !route.stations.includes(seasonal.id);
-  // L-04B: complete physical station orders, without fabricated duration/fleet data.
-  const l04bOrder={"Sekisho":["Minami-Chitose","Oiwake-Hokkaido","Kawabata","Shin-Yubari","Shimukappu","Tomamu","Shintoku"],"Sassho":["Soen","Hachiken","Shinkawa-Hokkaido","Shin-Kotoni","Taihei","Yurigahara","Shinoro","Takuhoku","Ainosato-Kyoikudai","Ainosato-Koen","Royce-Town","Futomi-Hokkaido","Tobetsu","Hokkaido-Iryodaigaku"]}[id];
+  // L-04B/C: complete physical main station orders, without fabricated duration/fleet data.
+  const l04bOrder={"Sekisho":["Minami-Chitose","Oiwake-Hokkaido","Kawabata","Shin-Yubari","Shimukappu","Tomamu","Shintoku"],"Sassho":["Soen","Hachiken","Shinkawa-Hokkaido","Shin-Kotoni","Taihei","Yurigahara","Shinoro","Takuhoku","Ainosato-Kyoikudai","Ainosato-Koen","Royce-Town","Futomi-Hokkaido","Tobetsu","Hokkaido-Iryodaigaku"],"Chitose":["Shiroishi-Hokkaido","Heiwa","Shin-Sapporo","Kami-Nopporo","Kita-Hiroshima","Shimamatsu","Megumino","Eniwa","Sapporo-Beer-Teien","Osatsu","Chitose-Hokkaido","Minami-Chitose","Uenai","Numanohata"],"MuroranMain":["Oshamambe","Shizukari","Koboro","Rebun","Okishi","Toyoura","Toya-Hokkaido","Usu","Nagawa","Date-Mombetsu","Kita-Funaoka","Mareppu","Kogane","Sakimori","Moto-Wanishi","Higashi-Muroran","Washibetsu","Horobetsu","Tomiura-Hokkaido","Noboribetsu","Kojohama","Takeura","Kita-Yoshihara","Hagino","Shiraoi","Shadai","Nishikioka","Itoi","Aoba","Tomakomai","Numanohata","Toasa","Hayakita","Abira","Oiwake-Hokkaido","Mikawa-Hokkaido","Furusan","Yuni","Kuriyama","Kurioka","Kurisawa","Shibun","Iwamizawa"]}[id];
   const verifiedL04b=!!l04bOrder&&route.operator==='JR-Hokkaido'&&
     route.sourceQuality==='official_station_order_third_party_coords'&&
     route.timetableDataStatus==='station_topology_only'&&

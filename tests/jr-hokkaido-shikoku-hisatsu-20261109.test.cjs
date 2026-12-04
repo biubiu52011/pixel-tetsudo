@@ -19,7 +19,7 @@ test('JR Hokkaido, Shikoku and Hisatsu topology is registered without fabricated
     assert.ok(line.stations.length >= 2, id);
     // The reconstructed Furano topology has no verified running times.
     // Do not invent per-segment durations simply to satisfy a legacy assertion.
-    if (['Furano', 'Sekisho', 'Sassho'].includes(id)) {
+    if (['Furano', 'Sekisho', 'Sassho', 'Chitose', 'MuroranMain'].includes(id)) {
       assert.deepEqual(line.durations, [], id);
       assert.equal(line.durationTotalMin, null, id);
       assert.equal(line.sourceQuality, 'official_station_order_third_party_coords', id);
@@ -92,4 +92,21 @@ test('L-04B: current Sekisho and Sassho physical topology, station coordinates a
   assert.ok(!data.stationLines.Oiwake.includes('Sekisho'));
   assert.ok(data.stationLines['Oiwake-Hokkaido'].includes('MuroranMain'));
   assert.ok(!data.lines.Sassho.stations.includes('JR-HakodateMain-008'));
+});
+
+test('L-04C: physical mains and evidence-only branches stay distinct', () => {
+  assert.deepEqual(data.lines.Chitose.stations, ["Shiroishi-Hokkaido","Heiwa","Shin-Sapporo","Kami-Nopporo","Kita-Hiroshima","Shimamatsu","Megumino","Eniwa","Sapporo-Beer-Teien","Osatsu","Chitose-Hokkaido","Minami-Chitose","Uenai","Numanohata"]);
+  assert.deepEqual(data.lines.Chitose.topologyAudit.branchTopology.stations, ["Minami-Chitose","New-Chitose-Airport"]);
+  assert.equal(data.lines.Chitose.topologyAudit.branchTopology.runtimeAuthorized, false);
+  assert.equal(data.lines.Chitose.topologyAudit.branchTopology.canonicalRouteMembershipPending, true);
+  assert.deepEqual(data.lines.MuroranMain.stations, ["Oshamambe","Shizukari","Koboro","Rebun","Okishi","Toyoura","Toya-Hokkaido","Usu","Nagawa","Date-Mombetsu","Kita-Funaoka","Mareppu","Kogane","Sakimori","Moto-Wanishi","Higashi-Muroran","Washibetsu","Horobetsu","Tomiura-Hokkaido","Noboribetsu","Kojohama","Takeura","Kita-Yoshihara","Hagino","Shiraoi","Shadai","Nishikioka","Itoi","Aoba","Tomakomai","Numanohata","Toasa","Hayakita","Abira","Oiwake-Hokkaido","Mikawa-Hokkaido","Furusan","Yuni","Kuriyama","Kurioka","Kurisawa","Shibun","Iwamizawa"]);
+  assert.deepEqual(data.lines.MuroranMain.topologyAudit.branchTopology.stations, ["Higashi-Muroran","Wanishi","Misaki-Hokkaido","Bokoi","Muroran"]);
+  assert.equal(data.lines.MuroranMain.topologyAudit.branchTopology.runtimeAuthorized, false);
+  assert.equal(data.lines.MuroranMain.topologyAudit.branchTopology.canonicalRouteMembershipPending, true);
+  assert.ok(!data.stationLines.Chitose.includes('Chitose'));
+  assert.ok(!data.stationLines.Shiroishi.includes('Chitose'));
+  assert.ok(data.stationLines.Numanohata.includes('MuroranMain'));
+  assert.ok(data.stationLines.Numanohata.includes('Chitose'));
+  assert.ok(!data.lines.Chitose.stations.includes('New-Chitose-Airport'));
+  assert.ok(!data.lines.MuroranMain.stations.includes('Muroran'));
 });

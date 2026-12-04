@@ -110,6 +110,13 @@
       "sql_planned_fallback_enabled": true
     },
     {
+      "id": "Chitose",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
       "id": "Chiyoda",
       "timetable_operator": "TokyoMetro",
       "timetable_api_enabled": false,
@@ -958,6 +965,13 @@
     },
     {
       "id": "Moka",
+      "timetable_operator": null,
+      "timetable_api_enabled": false,
+      "realtime_position_api_enabled": false,
+      "sql_planned_fallback_enabled": false
+    },
+    {
+      "id": "MuroranMain",
       "timetable_operator": null,
       "timetable_api_enabled": false,
       "realtime_position_api_enabled": false,
@@ -2292,6 +2306,22 @@
       "Chikuzen-Uchino",
       "Chikuzen-Yamashiro",
       "Harada-Fukuoka"
+    ],
+    "Chitose": [
+      "Shiroishi-Hokkaido",
+      "Heiwa",
+      "Shin-Sapporo",
+      "Kami-Nopporo",
+      "Kita-Hiroshima",
+      "Shimamatsu",
+      "Megumino",
+      "Eniwa",
+      "Sapporo-Beer-Teien",
+      "Osatsu",
+      "Chitose-Hokkaido",
+      "Minami-Chitose",
+      "Uenai",
+      "Numanohata"
     ],
     "Chiyoda": [
       "Yoyogi-Uehara",
@@ -4913,6 +4943,51 @@
       "MR-Sasaharada",
       "MR-Ten'yaba",
       "MR-Motegi"
+    ],
+    "MuroranMain": [
+      "Oshamambe",
+      "Shizukari",
+      "Koboro",
+      "Rebun",
+      "Okishi",
+      "Toyoura",
+      "Toya-Hokkaido",
+      "Usu",
+      "Nagawa",
+      "Date-Mombetsu",
+      "Kita-Funaoka",
+      "Mareppu",
+      "Kogane",
+      "Sakimori",
+      "Moto-Wanishi",
+      "Higashi-Muroran",
+      "Washibetsu",
+      "Horobetsu",
+      "Tomiura-Hokkaido",
+      "Noboribetsu",
+      "Kojohama",
+      "Takeura",
+      "Kita-Yoshihara",
+      "Hagino",
+      "Shiraoi",
+      "Shadai",
+      "Nishikioka",
+      "Itoi",
+      "Aoba",
+      "Tomakomai",
+      "Numanohata",
+      "Toasa",
+      "Hayakita",
+      "Abira",
+      "Oiwake-Hokkaido",
+      "Mikawa-Hokkaido",
+      "Furusan",
+      "Yuni",
+      "Kuriyama",
+      "Kurioka",
+      "Kurisawa",
+      "Shibun",
+      "Iwamizawa"
     ],
     "Musashino": [
       "Fuchu-Hommachi",
@@ -15584,6 +15659,16 @@
         "line_stations.Sassho"
       ],
       "source": "Production SQL readback verified all 21 station occurrences and exact canonical coordinates; runtime authorization flags false; other historical rows unchanged."
+    },
+    {
+      "date": "2026-12-04",
+      "scope": [
+        "railway_lines.Chitose",
+        "line_stations.Chitose",
+        "railway_lines.MuroranMain",
+        "line_stations.MuroranMain"
+      ],
+      "source": "Production SQL readback verified all 57 main-line station occurrences and exact canonical coordinates; two active branches retained as evidence only, branch station coordinates verified independently; runtime authorization flags false; other historical rows unchanged."
     }
   ]
 }
