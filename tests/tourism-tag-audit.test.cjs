@@ -716,3 +716,13 @@ test('batch08 renewed museums and permanent square identity',()=>{
  assert.deepEqual(find('小川広場').tags,['all','park']);
  assert.ok(!data.spots.some(s=>s.name==='小川広場（東京メトロ特設ブース）'));
 });
+
+
+test('Obaken current access and November 2026 announced price', () => {
+ const spot=data.spots.find(s=>s.name==='オバケン シーズン５ 「畏怖 咽び家」');
+ assert.ok(spot);
+ assert.match(spot.fee,/3,600円/);
+ assert.match(spot.hours,/火・水曜定休/);
+ assert.match(spot.address,/方南町駅1番出口/);
+ for(const lang of ['ja','zh','en','ko']) { assert.ok(spot.fee_i18n[lang]); assert.ok(spot.hours_i18n[lang]); assert.ok(spot.visitNotes[0].i18n[lang]); }
+});

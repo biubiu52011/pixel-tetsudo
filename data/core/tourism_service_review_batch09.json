@@ -1,0 +1,120 @@
+{
+  "base": "970771c3d1fdd0d611c3b80d3b415bc05d0efb4e",
+  "reviewedAt": "2026-12-05",
+  "records": [
+    {
+      "name": "オバケン シーズン５ 「畏怖 咽び家」",
+      "currentName": "オバケン シーズン５ 「畏怖 咽び家」",
+      "previous": {
+        "name": "オバケン シーズン５ 「畏怖 咽び家」",
+        "coord": [
+          35.6812,
+          139.65768
+        ],
+        "dist": "方南町駅付近",
+        "desc": "住宅街のど真ん中にあるミッションクリア型お化け屋敷。有名遊園地のお化け屋敷を手がけるオバケンがプロデュース。集合場所の住所は秘密。",
+        "tags": [
+          "all",
+          "play"
+        ],
+        "image": "../images/観光地/オバケン シーズン５ 「畏怖 咽び家」.jpg",
+        "hours": "月～金14:00～21:00、土日祝11:00～21:00／第2・4火曜休み",
+        "fee": "前売 3,500円〜（当日 4,000円）",
+        "name_i18n": {
+          "ja": "オバケン シーズン５ 「畏怖 咽び家」",
+          "zh": "Obakken 第5季「畏惧 咽家」",
+          "en": "Obakken Season 5 'Ibi Yorobie-ya'",
+          "ko": "오바켄 시즌5 '이비 요로비야'"
+        },
+        "desc_i18n": {
+          "ja": "住宅街のど真ん中にあるミッションクリア型お化け屋敷。有名遊園地のお化け屋敷を手がけるオバケンがプロデュース。集合場所の住所は秘密。",
+          "zh": "位于住宅区正中央的通关任务型鬼屋。由打造知名游乐园鬼屋的Obakken制作，集合地点保密。",
+          "en": "A mission-clear haunted house plunked in a residential neighborhood; produced by Obakken, makers of famous theme-park haunts. The meeting address is a secret.",
+          "ko": "주택가 한가운데의 미션 클리어형 귀신집. 유명 놀이공원 귀신집을 만드는 오바켄이 프로듀스, 집합 주소는 비밀."
+        },
+        "hours_i18n": {
+          "ja": "月～金14:00～21:00、土日祝11:00～21:00／第2・4火曜休み",
+          "zh": "周一至五14:00-21:00、周末祝11:00-21:00／第2·4周二休",
+          "en": "Mon-Fri 14-21, weekends/hol 11-21 / closed 2nd & 4th Tue",
+          "ko": "월~금 14-21, 주말·공휴일 11-21 / 제2·4화 휴무"
+        },
+        "fee_i18n": {
+          "ja": "前売 3,500円〜（当日 4,000円）",
+          "zh": "预售 3500日元起（当天4000日元）",
+          "en": "Advance 3,500 JPY (same-day 4,000 JPY)",
+          "ko": "예매 3,500엔~(당일 4,000엔)"
+        },
+        "address": "東京都杉並区方南2-4-29（集合は方南町駅1番出口・現地住所非公開）",
+        "visitNotes": [
+          {
+            "text": "集合場所の住所は当日のお楽しみ",
+            "i18n": {
+              "ja": "集合場所の住所は当日のお楽しみ",
+              "zh": "集合地址当天揭晓",
+              "en": "Meeting address revealed on the day",
+              "ko": "집합 주소는 당일 공개"
+            }
+          }
+        ]
+      },
+      "current": {
+        "name": "オバケン シーズン５ 「畏怖 咽び家」",
+        "coord": [
+          35.6812,
+          139.65768
+        ],
+        "dist": "方南町駅付近",
+        "desc": "住宅街のど真ん中にあるミッションクリア型お化け屋敷。有名遊園地のお化け屋敷を手がけるオバケンがプロデュース。集合場所の住所は秘密。",
+        "tags": [
+          "all",
+          "play"
+        ],
+        "image": "../images/観光地/オバケン シーズン５ 「畏怖 咽び家」.jpg",
+        "hours": "平日14:00～21:00、土日祝11:00～21:00／火・水曜定休（短縮営業あり）",
+        "fee": "前売3,600円（手数料別）、当日4,000円、当日リベンジ3,000円（2026年11月改定告知）",
+        "name_i18n": {
+          "ja": "オバケン シーズン５ 「畏怖 咽び家」",
+          "zh": "Obakken 第5季「畏惧 咽家」",
+          "en": "Obakken Season 5 'Ibi Yorobie-ya'",
+          "ko": "오바켄 시즌5 '이비 요로비야'"
+        },
+        "desc_i18n": {
+          "ja": "住宅街のど真ん中にあるミッションクリア型お化け屋敷。有名遊園地のお化け屋敷を手がけるオバケンがプロデュース。集合場所の住所は秘密。",
+          "zh": "位于住宅区正中央的通关任务型鬼屋。由打造知名游乐园鬼屋的Obakken制作，集合地点保密。",
+          "en": "A mission-clear haunted house plunked in a residential neighborhood; produced by Obakken, makers of famous theme-park haunts. The meeting address is a secret.",
+          "ko": "주택가 한가운데의 미션 클리어형 귀신집. 유명 놀이공원 귀신집을 만드는 오바켄이 프로듀스, 집합 주소는 비밀."
+        },
+        "hours_i18n": {
+          "ja": "平日14:00～21:00、土日祝11:00～21:00／火・水曜定休（短縮営業あり）",
+          "zh": "工作日14:00–21:00，周末及节假日11:00–21:00；周二、周三休息（可能缩短营业时间）",
+          "en": "Weekdays 14:00–21:00; weekends and holidays 11:00–21:00; closed Tue and Wed (shortened hours possible)",
+          "ko": "평일 14:00~21:00, 주말·공휴일 11:00~21:00 / 화·수요일 휴무 (단축 영업 가능)"
+        },
+        "fee_i18n": {
+          "ja": "前売3,600円（手数料別）、当日4,000円、当日リベンジ3,000円（2026年11月改定告知）",
+          "zh": "预售3600日元（手续费另计），当天4000日元，当天重挑战3000日元（2026年11月调价公告）",
+          "en": "Advance ¥3,600 (fees extra); same-day ¥4,000; same-day retry ¥3,000 (November 2026 announced revision)",
+          "ko": "예매 3,600엔(수수료 별도), 당일 4,000엔, 당일 재도전 3,000엔 (2026년 11월 요금 개정 공지)"
+        },
+        "address": "東京メトロ丸ノ内線 方南町駅1番出口地上（集合場所・会場住所非公開）",
+        "visitNotes": [
+          {
+            "text": "予約時刻の5分前に方南町駅1番出口地上に集合。第3・4章は15歳以上、第4章は第1～3章クリアが必要。",
+            "i18n": {
+              "ja": "予約時刻の5分前に方南町駅1番出口地上に集合。第3・4章は15歳以上、第4章は第1～3章クリアが必要。",
+              "zh": "预约时间前5分钟在方南町站1号出口地面集合。第3、4章限15岁以上，第4章须先通关第1至3章。",
+              "en": "Meet above ground at Honancho Station Exit 1 five minutes before the reservation. Chapters 3–4 are ages 15+; chapter 4 requires clearing chapters 1–3.",
+              "ko": "예약 5분 전 호난초역 1번 출구 지상에 집합. 3·4장은 만 15세 이상, 4장은 1~3장 클리어 필요."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://obakensan.com/if/",
+        "https://www.ticketpay.jp/booking/?auto_key=xc42aPjhTiWNunUD6ONKySKu59RR4o",
+        "https://nitter.cf/obakensan?cursor=DAAHCgABHXHY2TI__-sLAAIAAAATMjEwODEwNTExNzI5MTQwNTQxNwgAAwAAAAIAAA"
+      ],
+      "reason": "Official website and ticket page confirm meeting point, age rules, and regular opening schedule. November 2026 prices appear in mirrored operator announcement; directly accessible website still lists November 2025 prices and ticket listing did not independently confirm new amounts. Label as announced revision; verify live ticket prices before visiting. Coordinates and image unchanged; not independently verified."
+    }
+  ]
+}
