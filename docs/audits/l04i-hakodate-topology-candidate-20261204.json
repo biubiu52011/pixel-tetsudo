@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "batch": "L-04I",
+  "asOf": "2026-12-04",
+  "status": "candidate_order_only_not_runtime",
+  "lineId": "HakodateMain",
+  "sources": {
+    "officialTimetable": [
+      "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2810",
+      "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=2850",
+      "https://jrhokkaidonorikae.com/vtime/vtime.php?s=2820"
+    ],
+    "officialClosures": "https://www.jrhokkaido.co.jp/CM/Info/news_sc/pdf/timetable_change_202603_sc.pdf",
+    "stationInventory": "https://train.skygrass.net/railway/jrh/hakodate.html",
+    "coordinateSourceCandidate": "https://www.desktoptetsu.com/jr-stations.htm"
+  },
+  "mainStationNames": [
+    "函館",
+    "五稜郭",
+    "桔梗",
+    "大中山",
+    "七飯",
+    "新函館北斗",
+    "大沼",
+    "大沼公園",
+    "赤井川",
+    "駒ヶ岳",
+    "森",
+    "石倉",
+    "落部",
+    "野田生",
+    "山越",
+    "八雲",
+    "山崎",
+    "黒岩",
+    "国縫",
+    "長万部",
+    "黒松内",
+    "熱郛",
+    "目名",
+    "蘭越",
+    "昆布",
+    "ニセコ",
+    "比羅夫",
+    "倶知安",
+    "小沢",
+    "銀山",
+    "然別",
+    "仁木",
+    "余市",
+    "蘭島",
+    "塩谷",
+    "小樽",
+    "南小樽",
+    "小樽築港",
+    "朝里",
+    "銭函",
+    "ほしみ",
+    "星置",
+    "稲穂",
+    "手稲",
+    "稲積公園",
+    "発寒",
+    "発寒中央",
+    "琴似",
+    "桑園",
+    "札幌",
+    "苗穂",
+    "白石",
+    "厚別",
+    "森林公園",
+    "大麻",
+    "野幌",
+    "高砂",
+    "江別",
+    "豊幌",
+    "幌向",
+    "上幌向",
+    "岩見沢",
+    "峰延",
+    "光珠内",
+    "美唄",
+    "茶志内",
+    "奈井江",
+    "豊沼",
+    "砂川",
+    "滝川",
+    "江部乙",
+    "妹背牛",
+    "深川",
+    "納内",
+    "近文",
+    "旭川"
+  ],
+  "branchTopology": {
+    "Sunahara": {
+      "stationNames": [
+        "大沼",
+        "鹿部",
+        "渡島沼尻",
+        "渡島砂原",
+        "掛澗",
+        "尾白内",
+        "東森",
+        "森"
+      ]
+    },
+    "Fujishiro": {
+      "endpoints": [
+        "七飯",
+        "大沼"
+      ],
+      "intermediatePassengerStations": [],
+      "infrastructureOnly": true
+    }
+  },
+  "counts": {
+    "main": 76,
+    "sunaharaOccurrences": 8,
+    "uniquePassengerStations": 82
+  },
+  "excludedClosedStations": [
+    {
+      "name": "仁山",
+      "closed": "2026-03-14"
+    },
+    {
+      "name": "二股",
+      "closed": "2026-03-14"
+    }
+  ],
+  "productionReadback": {
+    "lineStationCount": 0,
+    "existingStationIds": {
+      "新函館北斗": "Shin-Hakodate-Hokuto",
+      "長万部": "Oshamambe",
+      "桑園": "Soen",
+      "白石": "Shiroishi-Hokkaido",
+      "岩見沢": "Iwamizawa",
+      "滝川": "Takikawa",
+      "旭川": "Asahikawa"
+    },
+    "allRuntimeFlags": false
+  },
+  "pending": [
+    "Verify full order against official timetable rows",
+    "Resolve remaining station identities against canonical frontend and production",
+    "Verify all coordinates",
+    "Register canonical main and separate branch topology",
+    "Regenerate derived files and cache keys",
+    "Synchronize SQL and historical snapshot",
+    "Run regression and CI"
+  ]
+}
