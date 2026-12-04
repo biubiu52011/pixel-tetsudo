@@ -2622,6 +2622,8 @@ Integration verification:3596/3596source rows resolve planned PNGs after retaini
 
 - 12-03 第二批：按515条现役观光记录中的描述修正46条明确语义标签（商业街9、神社寺院23、美术馆/博物馆2、自然误标及设施等12）。商业街、浅草、动物园及骑马设施显式保留 spot；全部515条详情类型保持不变，其他字段保留。未新增标签键；图书馆专类、Bivi 页面类型、酒造/不定期活动营业证据另审。连接器隔离 JS 执行现有分类函数与既有生成器（仅观光产物），校验三包、四语标签键、515条类型、46条精确变更及新增回归断言；完整本地 Node/浏览器未执行（GitHub DNS失败），CI及生产待回读。旅游缓存递增，不改 SQL 或手动部署。
 
+- 12-04 第三批：修正4条，BiVi南千住按大和リース https://www.daiwalease.co.jp/service/commercial/map/m3036.html 归商场景点并迁移原3条备注；虹の広場按足立区 https://www.city.adachi.tokyo.jp/k-iji/shisetsu/nijinohiroba.html 补公园；Akasaka Zen Space 按原始座禅体验描述移除自然标签；小山酒造按东京商工リサーチ https://www.tsr-net.co.jp/data/detail/1188987_1527.html 标记停止清酒制造（2018-02-28），清除过时营业/费用/参观信息、四语同步，保留关闭记录与来源。商家285→284，景点223→224，活动7，总数515；审计计数重新计算。连接器执行现役分类、生成器与审计核对；未执行全库 Node/浏览器或手动发布，CI待回读。缓存20。
+
 ### TOURISM-FLOOR-GUIDE — 楼层及馆内设施（PARTIAL）
 
 - 12-03：北千住丸井 B1F–9F、LUMINE 北千住 B1F–10F 共21层迁移到 floorGuide；设施按楼层关联，官方来源保留数据层。删重复 Tips、简化简介。丸井无障碍厕所覆盖营业楼层；LUMINE 5F/8F、授乳室5F/8F/9F，ATM、储物柜、车站连通口按来源登记。屋顶开放条件不确定，不声明固定时段。剧场不算丸井营业楼层。其他景点不改。

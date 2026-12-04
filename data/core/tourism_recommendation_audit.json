@@ -2,13 +2,13 @@
   "asOf": "2026-11-09",
   "methodology": "A menu item is official-source reviewed only when its title and any displayed price are backed by a specific primary-source URL. Old kind=note items are historical visit notes, not confirmed products. Existing items without provenance remain unverified. Cover images alone do not establish product identity or availability.",
   "totals": {
-    "shops": 285,
-    "notes": 803,
+    "shops": 284,
+    "notes": 798,
     "verified": 17,
     "unverified": 377,
     "reviewedShops": 6,
-    "reportedClosed": 1,
-    "noteOnly": 155
+    "reportedClosed": 2,
+    "noteOnly": 154
   },
   "shops": [
     {
@@ -20,14 +20,6 @@
       "officialUrls": [
         "https://www.animate.co.jp/shop/ikebukuro/floor/"
       ]
-    },
-    {
-      "name": "Bivi 南千住",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 0,
-      "visitorNotes": 3,
-      "officialUrls": []
     },
     {
       "name": "尾花（Obana）うなぎ料理",
@@ -904,11 +896,12 @@
     },
     {
       "name": "小山酒造",
-      "status": "pending_review",
+      "status": "reported_closed",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 3,
-      "officialUrls": []
+      "visitorNotes": 1,
+      "officialUrls": [],
+      "statusSource": "https://www.tsr-net.co.jp/data/detail/1188987_1527.html"
     },
     {
       "name": "マグロマート",
@@ -2429,7 +2422,16 @@
       "visitorNotes": 3,
       "officialUrls": [],
       "currentType": "event"
+    },
+    {
+      "name": "Bivi 南千住",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 3,
+      "officialUrls": [],
+      "currentType": "spot"
     }
   ],
-  "classificationSyncedAt": "2026-12-03"
+  "classificationSyncedAt": "2026-12-04"
 }

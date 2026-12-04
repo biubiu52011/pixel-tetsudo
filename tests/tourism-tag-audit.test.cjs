@@ -183,10 +183,10 @@ test('actual homepage recommendation cards generate canonical links in all four 
 });
 test('classification migration preserves visits and official items', () => {
   const shops=data.spots.filter(s=>getType(s)==='shop');
-  assert.equal(shops.length,285);
+  assert.equal(shops.length,284);
   for (const s of shops) assert.ok(s.menu?.length,s.name);
   const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
-  assert.equal(audit.reclassified.length,13);
+  assert.equal(audit.reclassified.length,14);
   for (const entry of audit.reclassified) {
     const s=find(entry.name);
     assert.equal(getType(s),entry.currentType);
@@ -629,5 +629,20 @@ test('商业街、寺院和观光设施的语义标签修复且页面类型不�
     const s=find(name);
     assert.deepEqual(s.tags,tags,name);
     assert.equal(getType(s),type,name);
+  }
+});
+
+
+test('商场、公园、座禅及旧酒蔵的标签与停业状态', () => {
+  for (const [name,tags,kind] of [["虹の広場（荒川河川敷）",["all","park","nature"],"spot"],["Bivi 南千住",["all","mall","shopping","food"],"spot"],["小山酒造",["all","history","food"],"shop"],["Akasaka Zen Space",["all","play"],"shop"]]) {
+    assert.deepEqual(find(name).tags,tags,name);
+    assert.equal(getType(find(name)),kind,name);
+  }
+  const closed=find('小山酒造');
+  assert.equal(closed.businessStatus,'reported_closed');
+  assert.ok(closed.businessStatusSource.startsWith('https://'));
+  for (const field of ['hours','fee','bestTime']) {
+    assert.equal(closed[field],undefined);
+    assert.equal(closed[field+'_i18n'],undefined);
   }
 });

@@ -880,8 +880,9 @@
    "dist": "10 min walk",
    "desc": "荒川の河川敷にある広場。視界が開けていて、電車とスカイツリーと夕日を一緒に撮れる隠れた名所。夕暮れ時が特に綺麗。",
    "tags": [
-    "nature",
-    "all"
+    "all",
+    "park",
+    "nature"
    ],
    "image": "../images/観光地/虹の広場（荒川河川敷）.jpg",
    "bestTime": "日中～夕日",
@@ -2204,6 +2205,7 @@
    "desc": "駅に直結していて便利。イタリアンや定食、生活雑貨店など、気軽に入れる飲食店が中心。ちょっとした食事や買い物にちょうどいい。",
    "tags": [
     "all",
+    "mall",
     "shopping",
     "food"
    ],
@@ -2281,7 +2283,35 @@
      "en": "Lifestyle goods also available",
      "ko": "생활 잡화도 구매 가능"
     }
-   ]
+   ],
+   "tourismType": "spot",
+   "tips": [
+    "駅直結",
+    "飲食店が充実",
+    "生活雑貨も買える"
+   ],
+   "tips_i18n": {
+    "ja": [
+     "駅直結",
+     "飲食店が充実",
+     "生活雑貨も買える"
+    ],
+    "zh": [
+     "车站直结",
+     "餐饮店丰富",
+     "也能买生活杂货"
+    ],
+    "en": [
+     "Direct station access",
+     "Well-stocked with eateries",
+     "Lifestyle goods also available"
+    ],
+    "ko": [
+     "역 직결",
+     "음식점 풍부",
+     "생활 잡화도 구매 가능"
+    ]
+   }
   },
   {
    "name": "汐入公園",
@@ -27266,18 +27296,13 @@
     139.722746
    ],
    "dist": "赤羽岩淵駅から徒歩4分",
-   "desc": "東京23区内で唯一100年以上続く清酒蔵「小山酒造」。代表銘柄・丸眞正宗の蔵見学ができる。",
+   "desc": "1878年創業の旧酒蔵。2018年2月28日に清酒製造事業から撤退した。現在は酒蔵見学の案内対象外。",
    "tags": [
     "all",
-    "food",
-    "shopping",
     "history",
-    "nature"
+    "food"
    ],
    "image": "../images/観光地/小山酒造.jpg",
-   "bestTime": "昼",
-   "hours": "8:30～17:30／土日祝休み（蔵見学は平日11:00・14:00～）",
-   "fee": "酒蔵見学 無料（要事前予約）／お酒 実費",
    "name_i18n": {
     "ja": "小山酒造",
     "zh": "小山酒造",
@@ -27285,45 +27310,15 @@
     "ko": "오야마 주조"
    },
    "desc_i18n": {
-    "ja": "東京23区内で唯一100年以上続く清酒蔵「小山酒造」。代表銘柄・丸眞正宗の蔵見学ができる。",
-    "zh": "东京23区内唯一延续百年以上的清酒酿酒厂“小山酒造”，可参观招牌“丸真正宗”酒窖。",
-    "en": "Oyama Shuzo is the only sake brewery within Tokyo's 23 wards operating for over a century; tours cover its Maruman Masamune brand.",
-    "ko": "도쿄 23구 내 유일 100년 넘는 청주 양조장 '오야마 주조', 대표 명주 마루신마사무네 견학."
-   },
-   "hours_i18n": {
-    "ja": "8:30～17:30／土日祝休み（蔵見学は平日11:00・14:00～）",
-    "zh": "8:30~17:30／周末祝日休（酒窖参观平日11:00·14:00起）",
-    "en": "8:30-17:30 / closed weekends & holidays (tours weekdays 11:00 & 14:00)",
-    "ko": "8:30~17:30 / 토일·공휴일 휴무 (양조장 견학 평일 11:00·14:00~)"
-   },
-   "fee_i18n": {
-    "ja": "酒蔵見学 無料（要事前予約）／お酒 実費",
-    "zh": "酒窖参观免费（需预约）／酒类另计",
-    "en": "Brewery tour free (reservation req.) / sake at your own expense",
-    "ko": "양조장 견학 무료(사전 예약) / 주류 별도"
-   },
-   "bestTime_i18n": {
-    "ja": "昼",
-    "zh": "白天",
-    "en": "Daytime",
-    "ko": "낮"
+    "ja": "1878年創業の旧酒蔵。2018年2月28日に清酒製造事業から撤退した。現在は酒蔵見学の案内対象外。",
+    "zh": "创立于1878年的旧酿酒厂，2018年2月28日退出清酒制造业务。不再作为酒厂参观地点推荐。",
+    "en": "Former sake brewery founded in 1878. Sake production ended on February 28, 2018. No brewery tours are recommended.",
+    "ko": "1878년 창업한 옛 양조장으로 2018년 2월 28일 청주 제조 사업에서 철수했다. 양조장 견학 추천 대상이 아니다."
    },
    "address": "東京都北区岩淵町26-10",
    "menu": [
     {
-     "item": "蔵見学は平日11:00・14:00発・約40分",
-     "kind": "note",
-     "cover": "../images/観光地/小山酒造.jpg",
-     "coverRole": "shop"
-    },
-    {
-     "item": "名物は丸健水産の出汁で割る「出汁割」",
-     "kind": "note",
-     "cover": "../images/観光地/小山酒造.jpg",
-     "coverRole": "shop"
-    },
-    {
-     "item": "100年の町蔵を見学できる",
+     "item": "2018年2月28日 清酒製造事業終了",
      "kind": "note",
      "cover": "../images/観光地/小山酒造.jpg",
      "coverRole": "shop"
@@ -27331,24 +27326,16 @@
    ],
    "menu_i18n": [
     {
-     "ja": "蔵見学は平日11:00・14:00発・約40分",
-     "zh": "酒窖参观平日11:00·14:00出发约40分钟",
-     "en": "Tours start 11:00 & 14:00 on weekdays, ~40 min",
-     "ko": "양조장 견학 평일 11:00·14:00~ 약 40분"
-    },
-    {
-     "ja": "名物は丸健水産の出汁で割る「出汁割」",
-     "zh": "名物是用丸健水产高汤勾兑的“高汤兑酒”",
-     "en": "The local way: mix sake with oden broth",
-     "ko": "명물은 마루케 스산의 다시로 타는 '다시 와리'"
-    },
-    {
-     "ja": "100年の町蔵を見学できる",
-     "zh": "可参观百年町酿酒厂",
-     "en": "See a century-old local brewery",
-     "ko": "100년 동네 양조장 견학"
+     "ja": "2018年2月28日 清酒製造事業終了",
+     "zh": "2018年2月28日停止清酒制造",
+     "en": "Sake production ended February 28, 2018",
+     "ko": "2018년 2월 28일 청주 제조 사업 종료"
     }
-   ]
+   ],
+   "tourismType": "shop",
+   "businessStatus": "reported_closed",
+   "businessStatusSource": "https://www.tsr-net.co.jp/data/detail/1188987_1527.html",
+   "businessStatusReviewedAt": "2026-12-04"
   },
   {
    "name": "マグロマート",
@@ -32181,7 +32168,6 @@
    "desc": "コンクリート打ちっ放しのモダン空間と日本庭園を備えた座禅スポット。月1回19時開始の座禅会に参加できる。",
    "tags": [
     "all",
-    "nature",
     "play"
    ],
    "image": "../images/観光地/Akasaka Zen Space.jpg",
