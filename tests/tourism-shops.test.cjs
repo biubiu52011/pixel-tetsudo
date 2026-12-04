@@ -240,7 +240,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   assert.equal(migration.changes.filter(c => c.disposition === 'archive_pending_review').length, 636);
   assert.equal(migration.changes.filter(c => c.previous.coverRole === 'illustration').length, 9);
   const byName = new Map(data.spots.map(s => [s.name,s]));
-  const relocated = new Map(['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).map(r=>[r.name,r.currentName]));
+  const relocated = new Map(['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).map(r=>[r.name,r.currentName]));
   const deleted = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
   for(const name of deleted) assert.ok(!byName.has(name),name+' must not be active');
   assert.ok(data.spots.every(s=>s.businessStatus!=='reported_closed'));
@@ -265,7 +265,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     }
   }
   for(const name of deleted) expectedNotes.delete(name);
-  for(const r of JSON.parse(source('data/core/tourism_identity_review_batch05.json')).records){ expectedNotes.delete(r.name); if(r.current.visitNotes) expectedNotes.set(r.currentName,r.current.visitNotes); }
+  for(const r of ['tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(file=>JSON.parse(source('data/core/'+file)).records)){ expectedNotes.delete(r.name); if(r.current.visitNotes) expectedNotes.set(r.currentName,r.current.visitNotes); }
   for(const spot of data.spots) assert.deepEqual(spot.visitNotes ?? [],expectedNotes.get(spot.name) ?? [],spot.name);
   assert.equal(noteCount,[...expectedNotes.values()].reduce((n,a)=>n+a.length,0));
   const compact = JSON.stringify(data);

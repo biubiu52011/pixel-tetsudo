@@ -1,0 +1,283 @@
+{
+  "base": "1b10598752be019317d83c55650991a7c5fc07a2",
+  "reviewedAt": "2026-12-05",
+  "records": [
+    {
+      "name": "NOE CAFE",
+      "currentName": "Noe Cafe gallery",
+      "previous": {
+        "name": "NOE CAFE",
+        "coord": [
+          35.755554,
+          139.663131
+        ],
+        "dist": "有楽町線・副都心線 平和台駅 徒歩12分",
+        "desc": "平和台の白いおとぎ話風カフェ。オーナーが20年かけて集めたドールハウス展示が楽しめる。",
+        "tags": [
+          "all",
+          "food",
+          "cafe"
+        ],
+        "image": "../images/観光地/NOE CAFE.jpg",
+        "hours": {
+          "ja": "11:00～17:00（不定休）",
+          "zh": "11:00–17:00（不定休）",
+          "en": "11:00–17:00 (irregular)",
+          "ko": "11:00~17:00 (부정휴무)"
+        },
+        "fee": "ランチ 1,000円前後",
+        "name_i18n": {
+          "ja": "NOE CAFE",
+          "zh": "NOE CAFE",
+          "en": "NOE CAFE",
+          "ko": "노에 카페"
+        },
+        "desc_i18n": {
+          "ja": "平和台の白いおとぎ話風カフェ。オーナーが20年かけて集めたドールハウス展示が楽しめる。",
+          "zh": "平和台的白色童话风咖啡馆，可欣赏店主耗时20年收集的玩偶屋展览。",
+          "en": "A white fairytale-style café in Heiwadai displaying dollhouses the owner collected over 20 years.",
+          "ko": "헤이와다이의 하얀 동화풍 카페. 주인이 20년 걸려 모은 돌하우스 전시를 즐긴다."
+        },
+        "hours_i18n": {
+          "ja": "11:00～17:00（不定休）",
+          "zh": "11:00–17:00（不定休）",
+          "en": "11:00–17:00 (irregular)",
+          "ko": "11:00~17:00 (부정휴무)"
+        },
+        "fee_i18n": {
+          "ja": "ランチ 1,000円前後",
+          "zh": "午餐 约1000日元",
+          "en": "Lunch approx. 1,000 JPY",
+          "ko": "런치 약 1,000엔"
+        },
+        "address": "東京都練馬区平和台3-14-1",
+        "visitNotes": [
+          {
+            "text": "撮影OK、フォトジェニックな時間。",
+            "i18n": {
+              "ja": "撮影OK、フォトジェニックな時間。",
+              "zh": "可拍照、出片时光。",
+              "en": "Photos welcome; very photogenic.",
+              "ko": "촬영 OK, 포토제닉한 시간."
+            }
+          }
+        ]
+      },
+      "current": {
+        "name": "Noe Cafe gallery",
+        "coord": [
+          35.755554,
+          139.663131
+        ],
+        "dist": "有楽町線・副都心線 平和台駅 徒歩12分",
+        "desc": "ドールハウスやミニチュア、アンティークを扱うギャラリー。展示や手芸のワークショップが開催される。通常のカフェ営業は終了している。",
+        "tags": [
+          "all",
+          "museum"
+        ],
+        "image": "../images/観光地/NOE CAFE.jpg",
+        "hours": "一般公開の定期営業時間は未確認。展示・教室の日程、参加予約は主催者に事前確認。",
+        "name_i18n": {
+          "ja": "Noe Cafe gallery",
+          "zh": "Noe Cafe 微缩模型画廊",
+          "en": "Noe Cafe gallery",
+          "ko": "노에 카페 갤러리"
+        },
+        "desc_i18n": {
+          "ja": "ドールハウスやミニチュア、アンティークを扱うギャラリー。展示や手芸のワークショップが開催される。通常のカフェ営業は終了している。",
+          "zh": "以玩偶屋、微缩模型及古董为主题的画廊，举办展览及手工艺工作坊。普通咖啡馆业务已停止。",
+          "en": "A gallery devoted to dollhouses, miniatures and antiques, hosting exhibitions and craft workshops. Regular café service has ended.",
+          "ko": "돌하우스, 미니어처, 앤티크 갤러리로 전시와 공예 워크숍을 개최한다. 일반 카페 영업은 종료되었다."
+        },
+        "hours_i18n": {
+          "ja": "一般公開の定期営業時間は未確認。展示・教室の日程、参加予約は主催者に事前確認。",
+          "zh": "常规对外开放时间未确认；展览、课程及预约请提前向主办方确认。",
+          "en": "Regular public opening hours are unconfirmed; check exhibition and class schedules and booking with the organizer before visiting.",
+          "ko": "일반 공개 운영시간 미확인. 전시·수업 일정 및 예약은 주최자에게 사전 확인."
+        },
+        "address": "東京都練馬区平和台3-14-1",
+        "tourismType": "spot"
+      },
+      "reason": "Official miniature gallery; 2026 workshops at same address. Ordinary café service ended; regular public access, prices and photo permission unconfirmed.",
+      "sources": [
+        "https://noecafe.wixsite.com/official",
+        "https://noecafe.wixsite.com/official/news",
+        "https://tabelog.com/tokyo/A1322/A132202/13093116/",
+        "https://bouquet-24.com/column/post-43285/",
+        "https://bouquet-24.com/column/post-44048/",
+        "https://www.dollshouse.co.jp/blog/its-finally-happening-tomorrow/"
+      ]
+    },
+    {
+      "name": "黒猫舎（くろねこしゃ）",
+      "currentName": "黒猫舎（くろねこしゃ）",
+      "previous": {
+        "name": "黒猫舎（くろねこしゃ）",
+        "coord": [
+          35.740871,
+          139.777339
+        ],
+        "dist": "町屋駅より徒歩6分",
+        "desc": "荒川の閑静な住宅街に佇むレトロな純喫茶。名物は猫の形をした鮭おにぎり「猫むすび」で、食べるのがもったいない可愛さ。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+        "hours": "9:00～19:00／水曜・祝日休み",
+        "fee": "猫むすび御膳 750円〜",
+        "name_i18n": {
+          "ja": "黒猫舎（くろねこしゃ）",
+          "zh": "黑猫舍",
+          "en": "Kuroneko-sha",
+          "ko": "쿠로네코샤"
+        },
+        "desc_i18n": {
+          "ja": "荒川の閑静な住宅街に佇むレトロな純喫茶。名物は猫の形をした鮭おにぎり「猫むすび」で、食べるのがもったいない可愛さ。",
+          "zh": "坐落在荒川幽静住宅街的复古纯喫茶。招牌是猫形鲑鱼饭团「猫饭团」，可爱得舍不得吃。",
+          "en": "A retro kissaten in a quiet Arakawa residential street; the cat-shaped salmon 'neko-musubi' is too cute to eat.",
+          "ko": "아라카와 고요한 주택가의 레트로 순다방. 명물은 고양이 모양 연어 주먹밥 '네코무스비'."
+        },
+        "hours_i18n": {
+          "ja": "9:00～19:00／水曜・祝日休み",
+          "zh": "9:00~19:00／周三·祝日休",
+          "en": "9:00-19:00 / closed Wed, holidays",
+          "ko": "9:00-19:00 / 수요일·공휴일 휴무"
+        },
+        "fee_i18n": {
+          "ja": "猫むすび御膳 750円〜",
+          "zh": "猫咪饭团御膳 750日元起",
+          "en": "From ¥750 (Neko-musubi Gozen)",
+          "ko": "네코 무스비 정식 750엔~"
+        },
+        "address": "東京都荒川区荒川6-30-1",
+        "menu": [
+          {
+            "item": "猫むすび御膳",
+            "price": "750円",
+            "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "猫FACE",
+            "price": "1,400円",
+            "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "全部羊羹",
+            "price": "1,800円",
+            "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "猫むすび御膳",
+            "zh": "猫咪饭团御膳",
+            "en": "Neko-musubi Gozen",
+            "ko": "네코 무스비 정식"
+          },
+          {
+            "ja": "猫FACE（猫形最中）",
+            "zh": "猫脸最中",
+            "en": "Cat FACE (cat-shaped monaka)",
+            "ko": "캣 FACE(고양이 모나카)"
+          },
+          {
+            "ja": "全部羊羹",
+            "zh": "全部羊羹（猫咪造型羊羹）",
+            "en": "\"All\" Yokan (cat-shaped)",
+            "ko": "\"전부\" 요칸(고양이 모양)"
+          }
+        ]
+      },
+      "current": {
+        "name": "黒猫舎（くろねこしゃ）",
+        "coord": [
+          35.740871,
+          139.777339
+        ],
+        "dist": "町屋駅より徒歩6分",
+        "desc": "荒川の閑静な住宅街に佇むレトロな純喫茶。名物は猫の形をした鮭おにぎり「猫むすび」で、食べるのがもったいない可愛さ。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+        "hours": "営業状況未確認。来店前に要確認。",
+        "fee": "猫むすび御膳 750円〜",
+        "name_i18n": {
+          "ja": "黒猫舎（くろねこしゃ）",
+          "zh": "黑猫舍",
+          "en": "Kuroneko-sha",
+          "ko": "쿠로네코샤"
+        },
+        "desc_i18n": {
+          "ja": "荒川の閑静な住宅街に佇むレトロな純喫茶。名物は猫の形をした鮭おにぎり「猫むすび」で、食べるのがもったいない可愛さ。",
+          "zh": "坐落在荒川幽静住宅街的复古纯喫茶。招牌是猫形鲑鱼饭团「猫饭团」，可爱得舍不得吃。",
+          "en": "A retro kissaten in a quiet Arakawa residential street; the cat-shaped salmon 'neko-musubi' is too cute to eat.",
+          "ko": "아라카와 고요한 주택가의 레트로 순다방. 명물은 고양이 모양 연어 주먹밥 '네코무스비'."
+        },
+        "hours_i18n": {
+          "ja": "営業状況未確認。来店前に要確認。",
+          "zh": "营业状态尚未确认，前往前请核实。",
+          "en": "Operating status unconfirmed; verify before visiting.",
+          "ko": "영업 상태 미확인. 방문 전 확인 필요."
+        },
+        "fee_i18n": {
+          "ja": "猫むすび御膳 750円〜",
+          "zh": "猫咪饭团御膳 750日元起",
+          "en": "From ¥750 (Neko-musubi Gozen)",
+          "ko": "네코 무스비 정식 750엔~"
+        },
+        "address": "東京都荒川区荒川6-30-1",
+        "menu": [
+          {
+            "item": "猫むすび御膳",
+            "price": "750円",
+            "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "猫FACE",
+            "price": "1,400円",
+            "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "全部羊羹",
+            "price": "1,800円",
+            "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "猫むすび御膳",
+            "zh": "猫咪饭团御膳",
+            "en": "Neko-musubi Gozen",
+            "ko": "네코 무스비 정식"
+          },
+          {
+            "ja": "猫FACE（猫形最中）",
+            "zh": "猫脸最中",
+            "en": "Cat FACE (cat-shaped monaka)",
+            "ko": "캣 FACE(고양이 모나카)"
+          },
+          {
+            "ja": "全部羊羹",
+            "zh": "全部羊羹（猫咪造型羊羹）",
+            "en": "\"All\" Yokan (cat-shaped)",
+            "ko": "\"전부\" 요칸(고양이 모양)"
+          }
+        ]
+      },
+      "reason": "Listing withheld and video title claims closure; insufficient corroboration of permanent closure. Replace obsolete hours with explicit uncertainty.",
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132401/13172678/",
+        "https://www.youtube.com/watch?v=7ZD8KxPE1kA"
+      ]
+    }
+  ]
+}

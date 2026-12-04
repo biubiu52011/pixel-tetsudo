@@ -183,10 +183,10 @@ test('actual homepage recommendation cards generate canonical links in all four 
 });
 test('classification migration preserves visits and official items', () => {
   const shops=data.spots.filter(s=>getType(s)==='shop');
-  assert.equal(shops.length,275);
+  assert.equal(shops.length,274);
   for (const s of shops) assert.ok(!s.menu || s.menu.every(m=>m.kind!=='note'),s.name);
   const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
-  assert.equal(audit.reclassified.length,14);
+  assert.equal(audit.reclassified.length,15);
   for (const entry of audit.reclassified) {
     const s=find(entry.name);
     assert.equal(getType(s),entry.currentType);
@@ -693,4 +693,15 @@ test('batch05 current venue identities and access',()=>{
  for(const r of audit.records){assert.ok(r.sources.length);assert.ok(!data.spots.some(s=>s.name===r.name));assert.ok(data.spots.some(s=>s.name===r.currentName));}
  const bird=find('鳥のいるカフェ 千駄木店');assert.equal(bird.address,'東京都文京区千駄木3-42-16 1F');assert.ok(!bird.tags.includes('food'));assert.match(bird.fee,/2,200/);assert.equal(bird.image,undefined);
  const ramen=find('戯拉戯拉 西船橋本店');assert.equal(ramen.address,'千葉県船橋市西船5-3-10');assert.equal(ramen.menu,undefined);assert.equal(ramen.image,undefined);
+});
+
+
+test('batch07 gallery no longer routes as café; uncertain closure retained',()=>{
+ const gallery=find('Noe Cafe gallery');
+ assert.equal(getType(gallery),'spot');
+ assert.deepEqual(gallery.tags,['all','museum']);
+ assert.equal(gallery.fee,undefined);
+ assert.equal(gallery.visitNotes,undefined);
+ assert.ok(!data.spots.some(s=>s.name==='NOE CAFE'));
+ assert.match(find('黒猫舎（くろねこしゃ）').hours_i18n.ja,/未確認/);
 });
