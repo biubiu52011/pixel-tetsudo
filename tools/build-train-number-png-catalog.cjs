@@ -2256,6 +2256,8 @@ function applyMetroNumberPrecision(byPng){
 // Keep each persisted interval intact, rather than silently merging SQL rows.
 function decemberAuditedReferenceBands(){
  const groups=[
+   ["images/列车/JR東海/JR東海_HC85系.png","full","纯号段（2612登记；JR西日本2026-11-20ひだ16号官方番号；计划参考；素材review；不授权运行显示）",[["Takayama","0036","0036","D"]]],
+   ["images/列车/JR東海/JR東海_HC85系.png","full","纯号段（2612登记；JR西日本2026-11-28及11-20ひだ25・36号官方併結分割番号；仅东海道JR西日本区间；计划参考；素材review；不授权运行显示）",[["TokaidoKansai","2025","2025","D"],["TokaidoKansai","2036","2036","D"]]],
    ["images/列车/JR東海/JR東海_HC85系.png","full","纯号段（2612登记；JR西日本2026-08-11高山本线官方番号与JR东海全列车HC85公告；历史及计划参考；素材review；不授权运行显示）",[["Takayama","0025","0025","D"],["Takayama","1023","1023","D"],["Takayama","1027","1027","D"],["Takayama","1031","1031","D"],["Takayama","1033","1033","D"]]],
    ["images/列车/JR東海/JR東海_HC85系.png","full","纯号段（2612登记；JR西日本2026-08-11高山本线上行官方番号与JR东海全列车HC85公告；历史及计划参考；素材review；不授权运行显示）",[["Takayama","0032","0032","D"],["Takayama","1026","1026","D"],["Takayama","1028","1028","D"],["Takayama","1034","1034","D"],["Takayama","1040","1040","D"]]],
    ["images/列车/JR東海/JR東海_HC85系.png","full","纯号段（2612登记；JR西日本2026-12-03及04纪势本线上下行官方番号与JR东海全列车HC85公告；计划参考；素材review；不授权运行显示）",[["KiseiCentral","3001","3008","D"]]],
@@ -2381,7 +2383,7 @@ function decemberAuditedReferenceBands(){
  ];
  const refs=groups.flatMap(([png,format,status,rows])=>rows.map(([line,from,to,suffix])=>({png,line,from,to,suffix,format,status})));
  const keys=new Set(refs.map(r=>[r.png,r.line,r.from,r.to,r.suffix].join('|')));
- if(refs.length!==591||keys.size!==591)throw Error('December exact reference registry drift');
+ if(refs.length!==594||keys.size!==594)throw Error('December exact reference registry drift');
  return refs;
 }
 
