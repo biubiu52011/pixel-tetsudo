@@ -802,3 +802,13 @@ test('第二十批：寿司与洋食含税价格、浅草咖啡菜单不虚构�
  for(const s of [su,ma,pe]){assert.equal(getType(s),'shop');assert.equal(s.menu.length,s.menu_i18n.length);assert.ok(s.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));for(const l of ['ja','zh','en','ko']){assert.ok(s.hours_i18n[l]);assert.ok(s.fee_i18n[l]);assert.ok(s.visitNotes[0].i18n[l]);assert.ok(s.menu_i18n.every(m=>m[l]));}}
  const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));const shops=data.spots.filter(s=>getType(s)==='shop');assert.equal(audit.totals.verified,shops.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length);assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
 });
+
+
+test('第二十一批：银之塔价格、鲷鱼烧体验及神田营业时间',()=>{
+ const gin=find('銀之塔'),gur=find('浅草たい焼き工房 求楽'),kan=find('神田まつや');
+ assert.deepEqual(gin.menu.map(m=>m.price),['2,100円（税込）','2,950円（税込）','4,200円（税込）']);assert.ok(gin.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));assert.match(gin.hours,/LO19:30/);
+ assert.equal(gur.menu[0].price,undefined);assert.equal(gur.menu[0].sourceType,'official');assert.equal(gur.menu[1].price,'3,850円（税込）');assert.match(gur.visitNotes[0].text,/2～6名/);assert.match(gur.hours,/予約制/);
+ assert.match(kan.hours,/日曜休/);assert.ok(kan.menu.every(m=>!m.sourceType));
+ for(const s of [gin,gur,kan]){assert.equal(getType(s),'shop');assert.equal(s.menu.length,s.menu_i18n.length);for(const l of ['ja','zh','en','ko']){assert.ok(s.hours_i18n[l]);assert.ok(s.fee_i18n[l]);assert.ok(s.visitNotes[0].i18n[l]);}}
+ const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));const shops=data.spots.filter(s=>getType(s)==='shop');assert.equal(audit.totals.verified,shops.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length);assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
+});
