@@ -1,0 +1,1764 @@
+{
+  "base": "0da23d3ff5c41e5d677e81a7e25fb48aee03f9e6",
+  "mainObserved": "2c168c6cdf54cf5f1fe373fb8eec4f46b44cf3da",
+  "asOf": "2026-12-05",
+  "status": "staging_review",
+  "records": [
+    {
+      "name": "田口屋菓子舗",
+      "before": {
+        "name": "田口屋菓子舗",
+        "coord": [
+          35.77865,
+          139.77973
+        ],
+        "dist": "東武大師線大師前駅から徒歩約3分",
+        "desc": "店内のショーケースにずらりと並ぶ、羊羹、どら焼き、上生菓子。おみやげ用の草団子やくず餅のほか数々の和菓子を扱うのが、昭和14年（1939）創業の『田口屋菓子舗』です。「創業当時はおせんべいを作っていたり、洋菓子を扱っていたこともあったんですよ」と、店主の田口さん。ひとつずつ商品を見直して作り方を変えたり、包装紙の柄も変更するなど、時代に合わせブラッシュアップを続けてきました。「店内でゆっくり食べていける場所がほしい」というリクエストに応え、20年ほど前の改装時には喫茶室も整備。人気商品のひとつであるくず餅は、つるんと滑らかな舌触りに香ばしいきな粉がよく合い、大釜で炊く自家製の黒蜜も濃厚です。「参道は随分と様子が変わってしまったけれど、昔からお参りの帰りに寄ってくださるお客さんも多いんです」と田口さん。アップデートを重ねながら長く愛されてきた味で、ほっとするひとときを過ごせそうです。",
+        "tags": [
+          "all",
+          "food",
+          "sweets",
+          "local_specialty",
+          "shop"
+        ],
+        "image": "../images/観光地/田口屋菓子舗.jpg",
+        "bestTime": "午後のティータイム",
+        "hours": "9:00〜18:00",
+        "fee": "草だんご 500円〜（12粒）",
+        "name_i18n": {
+          "ja": "田口屋菓子舗",
+          "zh": "田口屋点心铺",
+          "en": "Taguchiya",
+          "ko": "타구치야"
+        },
+        "desc_i18n": {
+          "ja": "店内のショーケースにずらりと並ぶ、羊羹、どら焼き、上生菓子。おみやげ用の草団子やくず餅のほか数々の和菓子を扱うのが、昭和14年（1939）創業の『田口屋菓子舗』です。「創業当時はおせんべいを作っていたり、洋菓子を扱っていたこともあったんですよ」と、店主の田口さん。ひとつずつ商品を見直して作り方を変えたり、包装紙の柄も変更するなど、時代に合わせブラッシュアップを続けてきました。「店内でゆっくり食べていける場所がほしい」というリクエストに応え、20年ほど前の改装時には喫茶室も整備。人気商品のひとつであるくず餅は、つるんと滑らかな舌触りに香ばしいきな粉がよく合い、大釜で炊く自家製の黒蜜も濃厚です。「参道は随分と様子が変わってしまったけれど、昔からお参りの帰りに寄ってくださるお客さんも多いんです」と田口さん。アップデートを重ねながら長く愛されてきた味で、ほっとするひとときを過ごせそうです。",
+          "zh": "店内陈列柜里整整齐齐摆着羊羹、铜锣烧、上生菓子。除了送礼用的草团子、葛切，还经营多种和果子的是昭和14年（1939）创业的\"田口屋菓子舗\"。\"创业时还做过仙贝，也曾卖过西式点心\"，店主田口说。逐个审视商品、改变做法，连包装纸的花样也更换，一直在与时俱进地打磨。为回应\"希望店里有个能慢慢坐着吃的地方\"的要求，约20年前改装时设置了茶室。人气商品之一的葛切，滑嫩口感配香气四溢的黄豆粉相得益彰，大锅熬制的自制黑蜜也浓郁醇厚。\"参道的样子已经大变样了，但一直有很多人从以前就来参拜归途中顺道光顾\"，田口说。在不断更新的同时长久被人喜爱的味道，让人得以度过放松的一刻。",
+          "en": "The showcase inside lines up yokan, dorayaki and fresh namagashi in neat rows; the shop, founded in 1939, also carries kusa-dango and kuzumochi for gifts, among many other wagashi. \"At the start we made senbei, and once even sold Western sweets,\" says owner Taguchi. Re-examining each product, changing recipes, even refreshing the wrapper designs — the shop keeps polishing itself with the times. To answer requests for \"a place to sit and eat slowly,\" a tea corner was added in a renovation some 20 years ago. Among the popular items, the kuzumochi pairs its silky-smooth texture with fragrant kinako, and the house-made kuromitsu simmered in a big pot is richly thick. \"The approach has changed a great deal, yet many customers have dropped by on their way back from worship since long ago,\" Taguchi says. A taste renewed yet long loved — a moment of quiet comfort.",
+          "ko": "매장 진열장에 빼곡히 늘어선 양갱, 도라야키, 나마가시. 선물용 쿠사당고와 구즈모치 외에도 여러 일본 과자를 다루는 곳은 1939년 창업한 '타구치야 과자점'이에요. \"창업 당시에는 센베이를 만들거나 양과자를 다룬 적도 있었어요\"라고 주인장 타구치 씨. 상품을 하나하나 다시 보고 만드는 법을 바꾸고 포장지 무늬도 바꾸는 등 시대에 맞춰 브러시업을 계속해 왔어요. \"가게 안에서 천천히 먹을 수 있는 곳이 있었으면\"이라는 요청에 응해 20년쯤 전 개조 때 다실도 정비했어요. 인기 상품 중 하나인 구즈모치는 미끈한 식감에 고소한 콩가루가 잘 어울리고 큰 솥에서 끓이는 수제 검은 꿀도 진해요. \"참배길 풍경은 꽤 많이 변했지만 예전부터 참배 돌아오는 길에 들러 주시는 손님이 많아요\"라고 타구치 씨. 업데이트를 거듭하며 오래도록 사랑받아 온 맛으로 편안한 한때를 보낼 수 있을 거예요."
+        },
+        "hours_i18n": {
+          "ja": "9:00〜18:00",
+          "zh": "9:00〜18:00",
+          "en": "9:00〜18:00",
+          "ko": "9:00〜18:00"
+        },
+        "fee_i18n": {
+          "ja": "草だんご 500円〜（12粒）",
+          "zh": "艾草团子 500日元起（12粒）",
+          "en": "Kusadango from ¥500 (12 pcs)",
+          "ko": "쑥 경단 500엔~(12알)"
+        },
+        "bestTime_i18n": {
+          "ja": "午後のティータイム",
+          "zh": "午后下午茶时间",
+          "en": "Afternoon tea time",
+          "ko": "오후 티타임"
+        },
+        "address": "東京都足立区西新井1-9-13",
+        "menu": [
+          {
+            "item": "草だんご 12粒",
+            "price": "500円",
+            "img": "../images/料理/田口屋菓子舗_0_草だんご 12粒.jpg"
+          },
+          {
+            "item": "草だんご 20粒",
+            "price": "900円",
+            "cover": "../images/観光地/田口屋菓子舗.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "草だんご 30粒",
+            "price": "1,300円",
+            "cover": "../images/観光地/田口屋菓子舗.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "酒饅頭（1個）",
+            "price": "100円",
+            "img": "../images/料理/田口屋菓子舗_3_酒饅頭（1個）.jpg"
+          },
+          {
+            "item": "3色氷",
+            "price": "500円",
+            "img": "../images/料理/田口屋菓子舗_4_3色氷.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "草だんご 12粒",
+            "zh": "艾草团子 12粒",
+            "en": "Kusadango (12 pcs)",
+            "ko": "쑥 경단 12알"
+          },
+          {
+            "ja": "草だんご 20粒",
+            "zh": "艾草团子 20粒",
+            "en": "Kusadango (20 pcs)",
+            "ko": "쑥 경단 20알"
+          },
+          {
+            "ja": "草だんご 30粒",
+            "zh": "艾草团子 30粒",
+            "en": "Kusadango (30 pcs)",
+            "ko": "쑥 경단 30알"
+          },
+          {
+            "ja": "酒饅頭（1個）",
+            "zh": "酒馒头（1个）",
+            "en": "Sake manju (1 pc)",
+            "ko": "사케 만주(1개)"
+          },
+          {
+            "ja": "3色氷",
+            "zh": "三色刨冰",
+            "en": "Tricolor shaved ice",
+            "ko": "삼색 빙수"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "わらび餅は数量限定",
+            "i18n": {
+              "ja": "わらび餅は数量限定",
+              "zh": "蕨饼数量有限",
+              "en": "Warabimochi is limited quantity",
+              "ko": "와라비모찌는 수량 한정"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "田口屋菓子舗",
+        "coord": [
+          35.77865,
+          139.77973
+        ],
+        "dist": "東武大師線大師前駅から徒歩約3分",
+        "desc": "店内のショーケースにずらりと並ぶ、羊羹、どら焼き、上生菓子。おみやげ用の草団子やくず餅のほか数々の和菓子を扱うのが、昭和14年（1939）創業の『田口屋菓子舗』です。「創業当時はおせんべいを作っていたり、洋菓子を扱っていたこともあったんですよ」と、店主の田口さん。ひとつずつ商品を見直して作り方を変えたり、包装紙の柄も変更するなど、時代に合わせブラッシュアップを続けてきました。「店内でゆっくり食べていける場所がほしい」というリクエストに応え、20年ほど前の改装時には喫茶室も整備。人気商品のひとつであるくず餅は、つるんと滑らかな舌触りに香ばしいきな粉がよく合い、大釜で炊く自家製の黒蜜も濃厚です。「参道は随分と様子が変わってしまったけれど、昔からお参りの帰りに寄ってくださるお客さんも多いんです」と田口さん。アップデートを重ねながら長く愛されてきた味で、ほっとするひとときを過ごせそうです。",
+        "tags": [
+          "all",
+          "food",
+          "sweets",
+          "local_specialty",
+          "shop"
+        ],
+        "image": "../images/観光地/田口屋菓子舗.jpg",
+        "bestTime": "午後のティータイム",
+        "hours": "不定休・営業時間は電話で確認",
+        "name_i18n": {
+          "ja": "田口屋菓子舗",
+          "zh": "田口屋点心铺",
+          "en": "Taguchiya",
+          "ko": "타구치야"
+        },
+        "desc_i18n": {
+          "ja": "店内のショーケースにずらりと並ぶ、羊羹、どら焼き、上生菓子。おみやげ用の草団子やくず餅のほか数々の和菓子を扱うのが、昭和14年（1939）創業の『田口屋菓子舗』です。「創業当時はおせんべいを作っていたり、洋菓子を扱っていたこともあったんですよ」と、店主の田口さん。ひとつずつ商品を見直して作り方を変えたり、包装紙の柄も変更するなど、時代に合わせブラッシュアップを続けてきました。「店内でゆっくり食べていける場所がほしい」というリクエストに応え、20年ほど前の改装時には喫茶室も整備。人気商品のひとつであるくず餅は、つるんと滑らかな舌触りに香ばしいきな粉がよく合い、大釜で炊く自家製の黒蜜も濃厚です。「参道は随分と様子が変わってしまったけれど、昔からお参りの帰りに寄ってくださるお客さんも多いんです」と田口さん。アップデートを重ねながら長く愛されてきた味で、ほっとするひとときを過ごせそうです。",
+          "zh": "店内陈列柜里整整齐齐摆着羊羹、铜锣烧、上生菓子。除了送礼用的草团子、葛切，还经营多种和果子的是昭和14年（1939）创业的\"田口屋菓子舗\"。\"创业时还做过仙贝，也曾卖过西式点心\"，店主田口说。逐个审视商品、改变做法，连包装纸的花样也更换，一直在与时俱进地打磨。为回应\"希望店里有个能慢慢坐着吃的地方\"的要求，约20年前改装时设置了茶室。人气商品之一的葛切，滑嫩口感配香气四溢的黄豆粉相得益彰，大锅熬制的自制黑蜜也浓郁醇厚。\"参道的样子已经大变样了，但一直有很多人从以前就来参拜归途中顺道光顾\"，田口说。在不断更新的同时长久被人喜爱的味道，让人得以度过放松的一刻。",
+          "en": "The showcase inside lines up yokan, dorayaki and fresh namagashi in neat rows; the shop, founded in 1939, also carries kusa-dango and kuzumochi for gifts, among many other wagashi. \"At the start we made senbei, and once even sold Western sweets,\" says owner Taguchi. Re-examining each product, changing recipes, even refreshing the wrapper designs — the shop keeps polishing itself with the times. To answer requests for \"a place to sit and eat slowly,\" a tea corner was added in a renovation some 20 years ago. Among the popular items, the kuzumochi pairs its silky-smooth texture with fragrant kinako, and the house-made kuromitsu simmered in a big pot is richly thick. \"The approach has changed a great deal, yet many customers have dropped by on their way back from worship since long ago,\" Taguchi says. A taste renewed yet long loved — a moment of quiet comfort.",
+          "ko": "매장 진열장에 빼곡히 늘어선 양갱, 도라야키, 나마가시. 선물용 쿠사당고와 구즈모치 외에도 여러 일본 과자를 다루는 곳은 1939년 창업한 '타구치야 과자점'이에요. \"창업 당시에는 센베이를 만들거나 양과자를 다룬 적도 있었어요\"라고 주인장 타구치 씨. 상품을 하나하나 다시 보고 만드는 법을 바꾸고 포장지 무늬도 바꾸는 등 시대에 맞춰 브러시업을 계속해 왔어요. \"가게 안에서 천천히 먹을 수 있는 곳이 있었으면\"이라는 요청에 응해 20년쯤 전 개조 때 다실도 정비했어요. 인기 상품 중 하나인 구즈모치는 미끈한 식감에 고소한 콩가루가 잘 어울리고 큰 솥에서 끓이는 수제 검은 꿀도 진해요. \"참배길 풍경은 꽤 많이 변했지만 예전부터 참배 돌아오는 길에 들러 주시는 손님이 많아요\"라고 타구치 씨. 업데이트를 거듭하며 오래도록 사랑받아 온 맛으로 편안한 한때를 보낼 수 있을 거예요."
+        },
+        "hours_i18n": {
+          "ja": "不定休・営業時間は電話で確認",
+          "zh": "不定休，营业时间请电话确认",
+          "en": "Irregular closing days; confirm hours by phone",
+          "ko": "부정기 휴무·영업시간 전화 확인"
+        },
+        "bestTime_i18n": {
+          "ja": "午後のティータイム",
+          "zh": "午后下午茶时间",
+          "en": "Afternoon tea time",
+          "ko": "오후 티타임"
+        },
+        "address": "東京都足立区西新井1-9-13",
+        "menu": [
+          {
+            "item": "草だんご 12粒",
+            "price": "500円",
+            "img": "../images/料理/田口屋菓子舗_0_草だんご 12粒.jpg",
+            "sourceUrl": "https://taguchiya-kashiho.co.jp/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "草だんご 20粒",
+            "price": "900円",
+            "cover": "../images/観光地/田口屋菓子舗.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://taguchiya-kashiho.co.jp/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "草だんご 30粒",
+            "price": "1,300円",
+            "cover": "../images/観光地/田口屋菓子舗.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://taguchiya-kashiho.co.jp/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "酒饅頭（1個）",
+            "img": "../images/料理/田口屋菓子舗_3_酒饅頭（1個）.jpg"
+          },
+          {
+            "item": "3色氷",
+            "img": "../images/料理/田口屋菓子舗_4_3色氷.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "草だんご 12粒",
+            "zh": "艾草团子 12粒",
+            "en": "Kusadango (12 pcs)",
+            "ko": "쑥 경단 12알"
+          },
+          {
+            "ja": "草だんご 20粒",
+            "zh": "艾草团子 20粒",
+            "en": "Kusadango (20 pcs)",
+            "ko": "쑥 경단 20알"
+          },
+          {
+            "ja": "草だんご 30粒",
+            "zh": "艾草团子 30粒",
+            "en": "Kusadango (30 pcs)",
+            "ko": "쑥 경단 30알"
+          },
+          {
+            "ja": "酒饅頭（1個）",
+            "zh": "酒馒头（1个）",
+            "en": "Sake manju (1 pc)",
+            "ko": "사케 만주(1개)"
+          },
+          {
+            "ja": "3色氷",
+            "zh": "三色刨冰",
+            "en": "Tricolor shaved ice",
+            "ko": "삼색 빙수"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "わらび餅は数量限定",
+            "i18n": {
+              "ja": "わらび餅は数量限定",
+              "zh": "蕨饼数量有限",
+              "en": "Warabimochi is limited quantity",
+              "ko": "와라비모찌는 수량 한정"
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://taguchiya-kashiho.co.jp/"
+      ]
+    },
+    {
+      "name": "甘味処 なごみ庵",
+      "before": {
+        "name": "甘味処 なごみ庵",
+        "coord": [
+          35.77877,
+          139.77977
+        ],
+        "dist": "東武大師線大師前駅から徒歩約3分",
+        "desc": "2022年に参道の一角に仲間入りした『なごみ庵』は、奥山さん夫妻で営む甘味処。すべて手作りのメニューは、天然氷のかき氷やリクエストに応えて始まったランチ、アルコール、おつまみもそろい、どんな気分にも応えてくれる幅広いラインナップです。自家製のあんみつは、伊豆諸島産の天草を使った寒天、北海道十勝産の小豆でつくるこしあん、地域ブランドの「沖縄黒糖」のみを使用する黒蜜など、具材ひとつひとつを厳選したもの。たい焼きの生地も数種類の小麦粉を調合し、表面はサクッと、内側はモチっとした食感に仕上がっています。「たい焼きは熱々もいいですが、冷めると味が落ち着いておいしいんです」と奥山さん。「おみやげにもらったものがおいしかったから店に買いに来ました、というお客さんもいて、そういった言葉がとっても励みになっています。いつか他の地域にも店舗を展開していきたいです」。",
+        "tags": [
+          "all",
+          "food",
+          "sweets",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/甘味処 なごみ庵.jpg",
+        "hours": "11:00〜17:00",
+        "name_i18n": {
+          "ja": "甘味処 なごみ庵",
+          "zh": "甘味处 枇杷庵",
+          "en": "Nagomian",
+          "ko": "나고미안"
+        },
+        "desc_i18n": {
+          "ja": "2022年に参道の一角に仲間入りした『なごみ庵』は、奥山さん夫妻で営む甘味処。すべて手作りのメニューは、天然氷のかき氷やリクエストに応えて始まったランチ、アルコール、おつまみもそろい、どんな気分にも応えてくれる幅広いラインナップです。自家製のあんみつは、伊豆諸島産の天草を使った寒天、北海道十勝産の小豆でつくるこしあん、地域ブランドの「沖縄黒糖」のみを使用する黒蜜など、具材ひとつひとつを厳選したもの。たい焼きの生地も数種類の小麦粉を調合し、表面はサクッと、内側はモチっとした食感に仕上がっています。「たい焼きは熱々もいいですが、冷めると味が落ち着いておいしいんです」と奥山さん。「おみやげにもらったものがおいしかったから店に買いに来ました、というお客さんもいて、そういった言葉がとっても励みになっています。いつか他の地域にも店舗を展開していきたいです」。",
+          "zh": "2022年在参道一角开业的\"なごみ庵\"，是奥山夫妇经营的甜点店。全部手工制作的菜单里，有用天然冰做的刨冰、应需求开始的午餐、酒类和下酒菜也一应俱全，是能满足各种心情的丰富阵容。自制馅蜜里，用伊豆诸岛产天草做的寒天、用北海道十胜产红豆做的细豆沙、只用地区品牌\"冲绳黑糖\"熬的黑蜜等，每一种材料都精挑细选。鲷鱼烧的面糊也调配了好几种小麦粉，表面酥脆、内里软糯。\"鲷鱼烧热乎乎的好吃，但放凉了味道会沉淀下来，也很好吃\"，奥山说。\"有客人说收到伴手礼很好吃所以特意来店里买，这样的话特别受鼓舞。希望将来也能在其他地区开店。\"",
+          "en": "\"Nagomi-an,\" which joined the approach in 2022, is a wagashi-sweets shop run by the Okuyama couple. Everything is handmade: shaved ice with natural ice, a lunch that began at customers' request, plus alcohol and snacks — a broad lineup for any mood. The house-made anmitsu uses agar from the Izu Islands, koshi-an from Hokkaido Tokachi adzuki, and kuromitsu made only with the regional brand Okinawan brown sugar — every ingredient carefully chosen. The taiyaki batter blends several flours for a crisp surface and mochi-soft interior. \"Taiyaki is great hot, but as it cools the flavors settle and it's delicious too,\" Okuyama says. \"We've had customers say they came to buy after a gifted one was so good — words like that really encourage us. Someday we'd like to open in other regions too.\"",
+          "ko": "2022년에 참배길 한켠에 합류한 '나고미안'은 오쿠야마 부부가 운영하는 단팥 가게예요. 전부 수제인 메뉴는 천연 얼음 빙수, 리퀘스트에 응해 시작된 런치, 술과 안주까지 갖춰 어떤 기분에도 응해 주는 폭넓은 라인업이에요. 수제 안미츠는 이즈 제도산 텐구사를 쓴 한천, 홋카이도 토카치산 팥으로 만드는 쌀팥소, 지역 브랜드 '오키나와 흑설탕'만 쓰는 검은 꿀 등 재료 하나하나를 엄선한 것이에요. 타이야키 반죽도 여러 종류의 밀가루를 배합해 겉은 바삭, 속은 쫀득한 식감으로 완성돼요. \"타이야키는 뜨거울 때도 좋지만 식으면 맛이 가라앉아 맛있어요\"라고 오쿠야마 씨. \"선물로 받은 게 맛있어서 사러 왔다는 손님도 있어요. 그런 말이 정말 힘이 돼요. 언젠가 다른 지역에도 가게를 내고 싶어요.\""
+        },
+        "hours_i18n": {
+          "ja": "11:00〜17:00",
+          "zh": "11:00〜17:00",
+          "en": "11:00〜17:00",
+          "ko": "11:00〜17:00"
+        },
+        "address": "東京都足立区西新井1-9-13",
+        "menu": [
+          {
+            "item": "あんみつ",
+            "price": "890円",
+            "cover": "../images/観光地/甘味処 なごみ庵.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "みつ豆",
+            "price": "700円",
+            "cover": "../images/観光地/甘味処 なごみ庵.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "杏あんみつ",
+            "price": "1,130円",
+            "cover": "../images/観光地/甘味処 なごみ庵.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "トッピングアイス",
+            "price": "+200円",
+            "cover": "../images/観光地/甘味処 なごみ庵.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "あんみつ",
+            "zh": "红豆蜜豆",
+            "en": "Anmitsu",
+            "ko": "안미츠"
+          },
+          {
+            "ja": "みつ豆",
+            "zh": "蜜豆",
+            "en": "Mitsumame",
+            "ko": "미츠마메"
+          },
+          {
+            "ja": "杏あんみつ",
+            "zh": "杏子红豆蜜豆",
+            "en": "Apricot anmitsu",
+            "ko": "살구 안미츠"
+          },
+          {
+            "ja": "トッピングアイス",
+            "zh": "加冰淇淋",
+            "en": "Ice cream topping",
+            "ko": "아이스크림 토핑"
+          }
+        ]
+      },
+      "after": {
+        "name": "甘味処 なごみ庵",
+        "coord": [
+          35.77877,
+          139.77977
+        ],
+        "dist": "東武大師線大師前駅から徒歩約3分",
+        "desc": "2022年に参道の一角に仲間入りした『なごみ庵』は、奥山さん夫妻で営む甘味処。すべて手作りのメニューは、天然氷のかき氷やリクエストに応えて始まったランチ、アルコール、おつまみもそろい、どんな気分にも応えてくれる幅広いラインナップです。自家製のあんみつは、伊豆諸島産の天草を使った寒天、北海道十勝産の小豆でつくるこしあん、地域ブランドの「沖縄黒糖」のみを使用する黒蜜など、具材ひとつひとつを厳選したもの。たい焼きの生地も数種類の小麦粉を調合し、表面はサクッと、内側はモチっとした食感に仕上がっています。「たい焼きは熱々もいいですが、冷めると味が落ち着いておいしいんです」と奥山さん。「おみやげにもらったものがおいしかったから店に買いに来ました、というお客さんもいて、そういった言葉がとっても励みになっています。いつか他の地域にも店舗を展開していきたいです」。",
+        "tags": [
+          "all",
+          "food",
+          "sweets",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/甘味処 なごみ庵.jpg",
+        "hours": "土・日11:00～17:00／平日休（21日を除く）",
+        "name_i18n": {
+          "ja": "甘味処 なごみ庵",
+          "zh": "甘味处 枇杷庵",
+          "en": "Nagomian",
+          "ko": "나고미안"
+        },
+        "desc_i18n": {
+          "ja": "2022年に参道の一角に仲間入りした『なごみ庵』は、奥山さん夫妻で営む甘味処。すべて手作りのメニューは、天然氷のかき氷やリクエストに応えて始まったランチ、アルコール、おつまみもそろい、どんな気分にも応えてくれる幅広いラインナップです。自家製のあんみつは、伊豆諸島産の天草を使った寒天、北海道十勝産の小豆でつくるこしあん、地域ブランドの「沖縄黒糖」のみを使用する黒蜜など、具材ひとつひとつを厳選したもの。たい焼きの生地も数種類の小麦粉を調合し、表面はサクッと、内側はモチっとした食感に仕上がっています。「たい焼きは熱々もいいですが、冷めると味が落ち着いておいしいんです」と奥山さん。「おみやげにもらったものがおいしかったから店に買いに来ました、というお客さんもいて、そういった言葉がとっても励みになっています。いつか他の地域にも店舗を展開していきたいです」。",
+          "zh": "2022年在参道一角开业的\"なごみ庵\"，是奥山夫妇经营的甜点店。全部手工制作的菜单里，有用天然冰做的刨冰、应需求开始的午餐、酒类和下酒菜也一应俱全，是能满足各种心情的丰富阵容。自制馅蜜里，用伊豆诸岛产天草做的寒天、用北海道十胜产红豆做的细豆沙、只用地区品牌\"冲绳黑糖\"熬的黑蜜等，每一种材料都精挑细选。鲷鱼烧的面糊也调配了好几种小麦粉，表面酥脆、内里软糯。\"鲷鱼烧热乎乎的好吃，但放凉了味道会沉淀下来，也很好吃\"，奥山说。\"有客人说收到伴手礼很好吃所以特意来店里买，这样的话特别受鼓舞。希望将来也能在其他地区开店。\"",
+          "en": "\"Nagomi-an,\" which joined the approach in 2022, is a wagashi-sweets shop run by the Okuyama couple. Everything is handmade: shaved ice with natural ice, a lunch that began at customers' request, plus alcohol and snacks — a broad lineup for any mood. The house-made anmitsu uses agar from the Izu Islands, koshi-an from Hokkaido Tokachi adzuki, and kuromitsu made only with the regional brand Okinawan brown sugar — every ingredient carefully chosen. The taiyaki batter blends several flours for a crisp surface and mochi-soft interior. \"Taiyaki is great hot, but as it cools the flavors settle and it's delicious too,\" Okuyama says. \"We've had customers say they came to buy after a gifted one was so good — words like that really encourage us. Someday we'd like to open in other regions too.\"",
+          "ko": "2022년에 참배길 한켠에 합류한 '나고미안'은 오쿠야마 부부가 운영하는 단팥 가게예요. 전부 수제인 메뉴는 천연 얼음 빙수, 리퀘스트에 응해 시작된 런치, 술과 안주까지 갖춰 어떤 기분에도 응해 주는 폭넓은 라인업이에요. 수제 안미츠는 이즈 제도산 텐구사를 쓴 한천, 홋카이도 토카치산 팥으로 만드는 쌀팥소, 지역 브랜드 '오키나와 흑설탕'만 쓰는 검은 꿀 등 재료 하나하나를 엄선한 것이에요. 타이야키 반죽도 여러 종류의 밀가루를 배합해 겉은 바삭, 속은 쫀득한 식감으로 완성돼요. \"타이야키는 뜨거울 때도 좋지만 식으면 맛이 가라앉아 맛있어요\"라고 오쿠야마 씨. \"선물로 받은 게 맛있어서 사러 왔다는 손님도 있어요. 그런 말이 정말 힘이 돼요. 언젠가 다른 지역에도 가게를 내고 싶어요.\""
+        },
+        "hours_i18n": {
+          "ja": "土・日11:00～17:00／平日休（21日を除く）",
+          "zh": "周六日11:00–17:00／平日休（21日除外）",
+          "en": "Sat–Sun 11:00–17:00; closed weekdays except the 21st",
+          "ko": "토·일 11:00~17:00／평일 휴무(21일 제외)"
+        },
+        "address": "東京都足立区西新井1-9-13",
+        "menu": [
+          {
+            "item": "あんみつ",
+            "price": "890円",
+            "cover": "../images/観光地/甘味処 なごみ庵.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://kanminagomian.owst.jp/foods",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "みつ豆",
+            "price": "700円",
+            "cover": "../images/観光地/甘味処 なごみ庵.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://kanminagomian.owst.jp/foods",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "杏あんみつ",
+            "price": "1,130円",
+            "cover": "../images/観光地/甘味処 なごみ庵.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://kanminagomian.owst.jp/foods",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "トッピングアイス",
+            "price": "+200円",
+            "cover": "../images/観光地/甘味処 なごみ庵.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://kanminagomian.owst.jp/foods",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "あんみつ",
+            "zh": "红豆蜜豆",
+            "en": "Anmitsu",
+            "ko": "안미츠"
+          },
+          {
+            "ja": "みつ豆",
+            "zh": "蜜豆",
+            "en": "Mitsumame",
+            "ko": "미츠마메"
+          },
+          {
+            "ja": "杏あんみつ",
+            "zh": "杏子红豆蜜豆",
+            "en": "Apricot anmitsu",
+            "ko": "살구 안미츠"
+          },
+          {
+            "ja": "トッピングアイス",
+            "zh": "加冰淇淋",
+            "en": "Ice cream topping",
+            "ko": "아이스크림 토핑"
+          }
+        ]
+      },
+      "sources": [
+        "https://kanminagomian.owst.jp/",
+        "https://kanminagomian.owst.jp/foods"
+      ]
+    },
+    {
+      "name": "都市農業公園",
+      "before": {
+        "name": "都市農業公園",
+        "coord": [
+          35.7820257,
+          139.7447772
+        ],
+        "dist": "志茂駅から徒歩約15分",
+        "desc": "菜の花畑や茅葺きの古民家がある体験型公園。四季の花と農業の歴史・自然に触れ合える。",
+        "tags": [
+          "all",
+          "park",
+          "nature"
+        ],
+        "image": "../images/観光地/都市農業公園.jpg",
+        "bestTime": "7:00～18:00（自由散策）",
+        "hours": "終日開放",
+        "fee": "無料",
+        "tips": [
+          "菜の花と古民家",
+          "田舎気分",
+          "四季の花"
+        ],
+        "name_i18n": {
+          "ja": "都市農業公園",
+          "zh": "都市农业公园",
+          "en": "Toshi Nōgyō Kōen",
+          "ko": "도시농업공원"
+        },
+        "desc_i18n": {
+          "ja": "菜の花畑や茅葺きの古民家がある体験型公園。四季の花と農業の歴史・自然に触れ合える。",
+          "zh": "拥有油菜花田与茅草屋顶古民居的体验型公园。可亲近四季花卉与农业的历史、自然。",
+          "en": "A hands-on park with rape-blossom fields and a thatch-roofed old farmhouse — four seasons of flowers plus a taste of farming history and nature.",
+          "ko": "유채꽃밭과 초가지붕 고택이 있는 체험형 공원. 사계절 꽃과 농업의 역사·자연을 만날 수 있어요."
+        },
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        },
+        "bestTime_i18n": {
+          "ja": "7:00～18:00",
+          "zh": "7:00～18:00",
+          "en": "7:00～18:00",
+          "ko": "7:00～18:00"
+        },
+        "tips_i18n": {
+          "ja": [
+            "菜の花と古民家",
+            "田舎気分",
+            "四季の花"
+          ],
+          "zh": [
+            "油菜花与古民家",
+            "乡村氛围",
+            "四季花卉"
+          ],
+          "en": [
+            "Rapeseed & farmhouse",
+            "Country mood",
+            "Seasonal flowers"
+          ],
+          "ko": [
+            "유채꽃과 초가집",
+            "시골 정취",
+            "사계절 꽃"
+          ]
+        },
+        "address": "東京都足立区鹿浜2-44-1"
+      },
+      "after": {
+        "name": "都市農業公園",
+        "coord": [
+          35.7820257,
+          139.7447772
+        ],
+        "dist": "志茂駅から徒歩約15分",
+        "desc": "菜の花畑や茅葺きの古民家がある体験型公園。四季の花と農業の歴史・自然に触れ合える。",
+        "tags": [
+          "all",
+          "park",
+          "nature"
+        ],
+        "image": "../images/観光地/都市農業公園.jpg",
+        "hours": "10～5月9:00～17:00、6～9月9:00～18:00／第1・第3水曜（祝日・区民の日は翌日）・年末年始休",
+        "fee": "無料",
+        "tips": [
+          "菜の花と古民家",
+          "田舎気分",
+          "四季の花"
+        ],
+        "name_i18n": {
+          "ja": "都市農業公園",
+          "zh": "都市农业公园",
+          "en": "Toshi Nōgyō Kōen",
+          "ko": "도시농업공원"
+        },
+        "desc_i18n": {
+          "ja": "菜の花畑や茅葺きの古民家がある体験型公園。四季の花と農業の歴史・自然に触れ合える。",
+          "zh": "拥有油菜花田与茅草屋顶古民居的体验型公园。可亲近四季花卉与农业的历史、自然。",
+          "en": "A hands-on park with rape-blossom fields and a thatch-roofed old farmhouse — four seasons of flowers plus a taste of farming history and nature.",
+          "ko": "유채꽃밭과 초가지붕 고택이 있는 체험형 공원. 사계절 꽃과 농업의 역사·자연을 만날 수 있어요."
+        },
+        "hours_i18n": {
+          "ja": "10～5月9:00～17:00、6～9月9:00～18:00／第1・第3水曜（祝日・区民の日は翌日）・年末年始休",
+          "zh": "10月至5月9:00–17:00，6月至9月9:00–18:00／每月第1、3个周三（遇节假日或区民日顺延至次日）及年末年初休园",
+          "en": "Oct–May 9:00–17:00; Jun–Sep 9:00–18:00; closed first/third Wed (following day on holidays or Citizens’ Day) and year-end/New Year",
+          "ko": "10~5월 9:00~17:00, 6~9월 9:00~18:00／첫째·셋째 수요일(공휴일·구민의 날이면 다음 날) 및 연말연시 휴원"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        },
+        "tips_i18n": {
+          "ja": [
+            "菜の花と古民家",
+            "田舎気分",
+            "四季の花"
+          ],
+          "zh": [
+            "油菜花与古民家",
+            "乡村氛围",
+            "四季花卉"
+          ],
+          "en": [
+            "Rapeseed & farmhouse",
+            "Country mood",
+            "Seasonal flowers"
+          ],
+          "ko": [
+            "유채꽃과 초가집",
+            "시골 정취",
+            "사계절 꽃"
+          ]
+        },
+        "address": "東京都足立区鹿浜2-44-1"
+      },
+      "sources": [
+        "https://toshino.ces-net.jp/cn4/information.html"
+      ]
+    },
+    {
+      "name": "江北公園",
+      "before": {
+        "name": "江北公園",
+        "coord": [
+          35.7859076,
+          139.7512911
+        ],
+        "dist": "谷在家駅から徒歩約22分",
+        "desc": "鹿浜五丁目にある街区公園。すべり台などの遊具と芝生が広がり、地元の人々の憩いの場になっている。",
+        "tags": [
+          "all",
+          "park"
+        ],
+        "image": "../images/観光地/江北公園.jpg",
+        "bestTime": "7:00～18:00（自由散策）",
+        "hours": "終日開放",
+        "fee": "無料",
+        "tips": [
+          "滑り台など遊具あり",
+          "芝生でひと休み",
+          "地元の憩いの場"
+        ],
+        "name_i18n": {
+          "ja": "江北公園",
+          "zh": "江北公园",
+          "en": "Kōhoku Park",
+          "ko": "고호쿠 공원"
+        },
+        "desc_i18n": {
+          "ja": "鹿浜五丁目にある街区公園。すべり台などの遊具と芝生が広がり、地元の人々の憩いの場になっている。",
+          "zh": "位于鹿浜五丁目的街区公园。滑梯等游乐设施与草坪开阔，是当地居民的休憩之所。",
+          "en": "A local park in Kanahama 5-chome with slides and open lawn, a place for the neighborhood to relax.",
+          "ko": "카나하마 5초메에 있는 동네 공원. 미끄럼틀 등 놀이기구와 잔디밭이 펼쳐져 지역 주민들의 휴식처예요."
+        },
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        },
+        "bestTime_i18n": {
+          "ja": "7:00～18:00",
+          "zh": "7:00～18:00",
+          "en": "7:00～18:00",
+          "ko": "7:00～18:00"
+        },
+        "tips_i18n": {
+          "ja": [
+            "滑り台など遊具あり",
+            "芝生でひと休み",
+            "地元の憩いの場"
+          ],
+          "zh": [
+            "有滑梯等玩具",
+            "草坪小憩",
+            "本地休闲处"
+          ],
+          "en": [
+            "Slides & playset",
+            "Rest on the lawn",
+            "Local hangout"
+          ],
+          "ko": [
+            "미끄럼틀 놀이터",
+            "잔디에서 휴식",
+            "동네 쉼터"
+          ]
+        },
+        "address": "東京都足立区鹿浜2-44-1"
+      },
+      "after": {
+        "name": "江北公園",
+        "coord": [
+          35.7859076,
+          139.7512911
+        ],
+        "dist": "谷在家駅から徒歩約22分",
+        "desc": "鹿浜五丁目の江北公園。スポーツや散策を楽しめる地域の公園。",
+        "tags": [
+          "all",
+          "park"
+        ],
+        "image": "../images/観光地/江北公園.jpg",
+        "bestTime": "7:00～18:00（自由散策）",
+        "hours": "終日開放",
+        "fee": "無料",
+        "tips": [
+          "滑り台など遊具あり",
+          "芝生でひと休み",
+          "地元の憩いの場"
+        ],
+        "name_i18n": {
+          "ja": "江北公園",
+          "zh": "江北公园",
+          "en": "Kōhoku Park",
+          "ko": "고호쿠 공원"
+        },
+        "desc_i18n": {
+          "ja": "鹿浜五丁目の江北公園。スポーツや散策を楽しめる地域の公園。",
+          "zh": "鹿浜五丁目区块的江北公园，可进行运动及散步。",
+          "en": "The Kohoku Park section in Shikahama 5-chome, a neighborhood park for sports and walks.",
+          "ko": "시카하마 5초메의 고호쿠 공원 구역. 운동과 산책을 즐길 수 있는 지역 공원."
+        },
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        },
+        "bestTime_i18n": {
+          "ja": "7:00～18:00",
+          "zh": "7:00～18:00",
+          "en": "7:00～18:00",
+          "ko": "7:00～18:00"
+        },
+        "tips_i18n": {
+          "ja": [
+            "滑り台など遊具あり",
+            "芝生でひと休み",
+            "地元の憩いの場"
+          ],
+          "zh": [
+            "有滑梯等玩具",
+            "草坪小憩",
+            "本地休闲处"
+          ],
+          "en": [
+            "Slides & playset",
+            "Rest on the lawn",
+            "Local hangout"
+          ],
+          "ko": [
+            "미끄럼틀 놀이터",
+            "잔디에서 휴식",
+            "동네 쉼터"
+          ]
+        },
+        "address": "東京都足立区鹿浜五丁目7番・8番1号・9番1号・10番1号"
+      },
+      "sources": [
+        "https://www.adachikanko.net/spot/id-153"
+      ]
+    },
+    {
+      "name": "雑司が谷 鬼子母神堂",
+      "before": {
+        "name": "雑司が谷 鬼子母神堂",
+        "coord": [
+          35.7209,
+          139.7163
+        ],
+        "dist": "15 min walk",
+        "desc": "池袋駅から南へ歩いて15分ほど。繁華街のすぐそばにある古社で、数百年の樹齢の大銀杏が圧巻。日常の喧騒を忘れさせてくれる静かな空間。",
+        "tags": [
+          "all",
+          "history",
+          "shrine",
+          "nature"
+        ],
+        "image": "../images/観光地/雑司が谷鬼子母神堂.jpg",
+        "bestTime": "日中",
+        "hours": "境内自由（社務所9:00～17:00）",
+        "fee": "無料",
+        "tips": [
+          "池袋駅から徒歩約15分",
+          "大銀杏が名物",
+          "静かなパワースポット"
+        ],
+        "name_i18n": {
+          "ja": "雑司が谷 鬼子母神堂",
+          "zh": "杂司谷鬼子母神堂",
+          "en": "Zoshigaya Kishimojin-do",
+          "ko": "조시가야 키시모진도"
+        },
+        "desc_i18n": {
+          "ja": "池袋駅から南へ歩いて15分ほど。繁華街のすぐそばにある古社で、数百年の樹齢の大銀杏が圧巻。日常の喧騒を忘れさせてくれる静かな空間。",
+          "zh": "从池袋站向南步行约15分钟。就在繁华街旁边的古社，数百年树龄的大银杏树令人震撼。是能让人忘却日常喧嚣的安静空间。",
+          "en": "About a 15-minute walk south from Ikebukuro Station. An old shrine right next to the busy downtown area, with a breathtaking several-hundred-year-old ginkgo tree. A quiet space that makes you forget the daily noise.",
+          "ko": "이케부쿠로 역에서 남쪽으로 15분 정도 걸어가면 나옴. 번화가 바로 옆에 있는 고찰로, 수백 년 수령의 큰 은행나무가 압권이에요. 일상의 소란을 잊게 해주는 조용한 공간."
+        },
+        "hours_i18n": {
+          "ja": "境内自由（社務所9:00～17:00）",
+          "zh": "院内自由（事务所9:00～17:00）",
+          "en": "Free access to grounds（Shrine office9:00～17:00）",
+          "ko": "경내 자유（사무소9:00～17:00）"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        },
+        "bestTime_i18n": {
+          "ja": "日中",
+          "zh": "白天",
+          "en": "Daytime",
+          "ko": "낮"
+        },
+        "tips_i18n": {
+          "ja": [
+            "池袋駅から徒歩約15分",
+            "大銀杏が名物",
+            "静かなパワースポット"
+          ],
+          "zh": [
+            "从池袋站步行约15分钟",
+            "大银杏树是名物",
+            "安静的能量景点"
+          ],
+          "en": [
+            "About 15 min walk from Ikebukuro Station",
+            "Large ginkgo tree is famous",
+            "Quiet power spot"
+          ],
+          "ko": [
+            "이케부쿠로 역에서 도보 약 15분",
+            "큰 은행나무가 명물",
+            "조용한 파워 스폿"
+          ]
+        },
+        "address": "東京都豊島区雑司が谷3-15-20"
+      },
+      "after": {
+        "name": "雑司が谷 鬼子母神堂",
+        "coord": [
+          35.7209,
+          139.7163
+        ],
+        "dist": "15 min walk",
+        "desc": "雑司が谷にある日蓮宗の仏堂。安産・子育ての守護神である鬼子母神を祀り、境内の大イチョウも見どころ。",
+        "tags": [
+          "all",
+          "history",
+          "shrine",
+          "nature"
+        ],
+        "image": "../images/観光地/雑司が谷鬼子母神堂.jpg",
+        "bestTime": "日中",
+        "hours": "9:00～17:00／大黒堂10:30～16:30／無休",
+        "fee": "無料",
+        "tips": [
+          "池袋駅から徒歩約15分",
+          "大銀杏が名物",
+          "静かなパワースポット"
+        ],
+        "name_i18n": {
+          "ja": "雑司が谷 鬼子母神堂",
+          "zh": "杂司谷鬼子母神堂",
+          "en": "Zoshigaya Kishimojin-do",
+          "ko": "조시가야 키시모진도"
+        },
+        "desc_i18n": {
+          "ja": "雑司が谷にある日蓮宗の仏堂。安産・子育ての守護神である鬼子母神を祀り、境内の大イチョウも見どころ。",
+          "zh": "杂司谷的日莲宗佛堂，供奉护佑安产及育儿的鬼子母神，境内的大银杏也是看点。",
+          "en": "A Nichiren Buddhist hall in Zoshigaya dedicated to Kishimojin, guardian of safe childbirth and children; a large ginkgo stands on the grounds.",
+          "ko": "조시가야의 니치렌종 불당. 순산과 육아의 수호신 기시모진을 모시며 경내의 큰 은행나무도 볼거리다."
+        },
+        "hours_i18n": {
+          "ja": "9:00～17:00／大黒堂10:30～16:30／無休",
+          "zh": "9:00–17:00／大黑堂10:30–16:30／无休",
+          "en": "9:00–17:00; Daikokudo 10:30–16:30; daily",
+          "ko": "9:00~17:00／다이코쿠도 10:30~16:30／연중무휴"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        },
+        "bestTime_i18n": {
+          "ja": "日中",
+          "zh": "白天",
+          "en": "Daytime",
+          "ko": "낮"
+        },
+        "tips_i18n": {
+          "ja": [
+            "池袋駅から徒歩約15分",
+            "大銀杏が名物",
+            "静かなパワースポット"
+          ],
+          "zh": [
+            "从池袋站步行约15分钟",
+            "大银杏树是名物",
+            "安静的能量景点"
+          ],
+          "en": [
+            "About 15 min walk from Ikebukuro Station",
+            "Large ginkgo tree is famous",
+            "Quiet power spot"
+          ],
+          "ko": [
+            "이케부쿠로 역에서 도보 약 15분",
+            "큰 은행나무가 명물",
+            "조용한 파워 스폿"
+          ]
+        },
+        "address": "東京都豊島区雑司が谷3-15-20"
+      },
+      "sources": [
+        "https://www.city.toshima.lg.jp/132/miryoku/shiru/jinja/kishimojin.html"
+      ]
+    },
+    {
+      "name": "上川口屋（かみかわぐちや）",
+      "before": {
+        "name": "上川口屋（かみかわぐちや）",
+        "coord": [
+          35.721956,
+          139.713779
+        ],
+        "dist": "雑司が谷駅 徒歩3分",
+        "desc": "雑司が谷の鬼子母神門前に佇む創業約200年の駄菓子屋。昔ながらの菓子が並ぶ。",
+        "tags": [
+          "all",
+          "shopping",
+          "history",
+          "sweets"
+        ],
+        "image": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+        "hours": "10:00～17:00／雨天・台風等臨時休",
+        "fee": "10円〜",
+        "name_i18n": {
+          "ja": "上川口屋（かみかわぐちや）",
+          "zh": "上川口屋",
+          "en": "Kamikawaguchiya",
+          "ko": "가미카와구치야"
+        },
+        "desc_i18n": {
+          "ja": "雑司が谷の鬼子母神門前に佇む創業約200年の駄菓子屋。昔ながらの菓子が並ぶ。",
+          "zh": "杂司谷鬼子母神门前创业约200年的老铺零食店，摆满怀旧零食。",
+          "en": "A roughly 200-year-old candy shop by Kishimojin Temple in Zōshigaya, lined with old-school sweets.",
+          "ko": "조시가야 기시보진 앞 약 200년 된 옛날 과자 가게. 추억의 과자가 가득해요."
+        },
+        "hours_i18n": {
+          "ja": "10:00～17:00／雨天・台風等臨時休",
+          "zh": "10:00～17:00／雨天・台风等临时休息",
+          "en": "10:00–17:00 / Closed temporarily on rainy/typhoon days",
+          "ko": "10:00~17:00／우천·태풍 등 임시 휴무"
+        },
+        "fee_i18n": {
+          "ja": "10円〜",
+          "zh": "10日元〜",
+          "en": "from ¥10",
+          "ko": "10엔〜"
+        },
+        "address": "東京都豊島区雑司が谷3-15-20",
+        "menu": [
+          {
+            "item": "糸引き飴",
+            "price": "10円",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "きなこ飴",
+            "price": "10円",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ばら売りキャラメル",
+            "price": "10円",
+            "img": "../images/料理/上川口屋（かみかわぐちや）_2_ばら売りキャラメル.jpg"
+          },
+          {
+            "item": "ふうせんガム",
+            "price": "10円",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "糸引き飴",
+            "zh": "拉丝糖",
+            "en": "Itobiki candy",
+            "ko": "실타래엿"
+          },
+          {
+            "ja": "きなこ飴",
+            "zh": "黄豆粉糖",
+            "en": "Kinako candy",
+            "ko": "키나코엿"
+          },
+          {
+            "ja": "ばら売りキャラメル",
+            "zh": "散装焦糖",
+            "en": "Bulk caramel",
+            "ko": "낱개 캐러멜"
+          },
+          {
+            "ja": "ふうせんガム",
+            "zh": "气球口香糖",
+            "en": "Balloon gum",
+            "ko": "풍선껌"
+          }
+        ]
+      },
+      "after": {
+        "name": "上川口屋（かみかわぐちや）",
+        "coord": [
+          35.721956,
+          139.713779
+        ],
+        "dist": "雑司が谷駅 徒歩3分",
+        "desc": "雑司が谷の鬼子母神堂境内にある歴史ある駄菓子屋。昔ながらの菓子が並ぶ。",
+        "tags": [
+          "all",
+          "shopping",
+          "history",
+          "sweets"
+        ],
+        "image": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+        "hours": "10:00～17:00／雨・雪・台風など悪天候の日は休業",
+        "name_i18n": {
+          "ja": "上川口屋（かみかわぐちや）",
+          "zh": "上川口屋",
+          "en": "Kamikawaguchiya",
+          "ko": "가미카와구치야"
+        },
+        "desc_i18n": {
+          "ja": "雑司が谷の鬼子母神堂境内にある歴史ある駄菓子屋。昔ながらの菓子が並ぶ。",
+          "zh": "位于杂司谷鬼子母神堂境内的老字号零食糖果店。",
+          "en": "Historic candy shop within the Kishimojin Hall grounds in Zoshigaya.",
+          "ko": "조시가야 기시모진도 경내에 있는 오래된 과자점."
+        },
+        "hours_i18n": {
+          "ja": "10:00～17:00／雨・雪・台風など悪天候の日は休業",
+          "zh": "10:00–17:00／雨雪、台风等恶劣天气休息",
+          "en": "10:00–17:00; closed in bad weather including rain, snow and typhoons",
+          "ko": "10:00~17:00／비·눈·태풍 등 악천후 시 휴무"
+        },
+        "address": "東京都豊島区雑司が谷3-15-20",
+        "menu": [
+          {
+            "item": "糸引き飴",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "きなこ飴",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ばら売りキャラメル",
+            "img": "../images/料理/上川口屋（かみかわぐちや）_2_ばら売りキャラメル.jpg"
+          },
+          {
+            "item": "ふうせんガム",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "糸引き飴",
+            "zh": "拉丝糖",
+            "en": "Itobiki candy",
+            "ko": "실타래엿"
+          },
+          {
+            "ja": "きなこ飴",
+            "zh": "黄豆粉糖",
+            "en": "Kinako candy",
+            "ko": "키나코엿"
+          },
+          {
+            "ja": "ばら売りキャラメル",
+            "zh": "散装焦糖",
+            "en": "Bulk caramel",
+            "ko": "낱개 캐러멜"
+          },
+          {
+            "ja": "ふうせんガム",
+            "zh": "气球口香糖",
+            "en": "Balloon gum",
+            "ko": "풍선껌"
+          }
+        ]
+      },
+      "sources": [
+        "https://toden-sakuratabi.jp/go-out/2025_autumn_kau01/"
+      ]
+    },
+    {
+      "name": "浅草（浅草寺・仲見世通り）",
+      "before": {
+        "name": "浅草（浅草寺・仲見世通り）",
+        "coord": [
+          35.7134032,
+          139.7955265
+        ],
+        "dist": "29 min walk",
+        "desc": "雷門・仲見世通り・浅草寺・浅草神社が集まる東京を代表する観光地。歴史情緒とスカイツリーの眺望が楽しめる。",
+        "tags": [
+          "all",
+          "shrine",
+          "history",
+          "landmark",
+          "shopping"
+        ],
+        "image": "../images/観光地/浅草（浅草寺・仲見世通り）.jpg",
+        "bestTime": "午前中（人出が少なめ）",
+        "hours": "浅草寺 6:00～17:00（季節により変動）／仲見世は店舗により異なる",
+        "fee": "無料（参拝）",
+        "tips": [
+          "雷門から仲見世通りを散策",
+          "人力車も体験できる",
+          "浅草文化観光センターの展望も"
+        ],
+        "name_i18n": {
+          "ja": "浅草（浅草寺・仲見世通り）",
+          "zh": "浅草（浅草寺・仲见世通）",
+          "en": "Asakusa（Senso-ji & Nakamise-dori）",
+          "ko": "아사쿠사（센소지·나카미세도리）"
+        },
+        "desc_i18n": {
+          "ja": "雷門・仲見世通り・浅草寺・浅草神社が集まる東京を代表する観光地。歴史情緒とスカイツリーの眺望が楽しめる。",
+          "zh": "汇集雷门、仲见世通、浅草寺、浅草神社的东京代表性观光地。可感受历史风情，眺望晴空塔。",
+          "en": "One of Tokyo's most iconic sightseeing areas, home to Kaminarimon, Nakamise-dori, Senso-ji and Asakusa Shrine. Historic atmosphere with views of Tokyo Skytree.",
+          "ko": "카미나리몬, 나카미세도리, 센소지, 아사쿠사 신사가 모여 있는 도쿄 대표 관광지예요. 역사적 정취와 도쿄 스카이트리의 전망을 즐길 수 있어요."
+        },
+        "hours_i18n": {
+          "ja": "浅草寺 6:00～17:00（季節により変動）／仲見世は店舗により異なる",
+          "zh": "浅草寺 6:00～17:00（随季节变动）／仲见世通各店略有不同",
+          "en": "Senso-ji 6:00～17:00（varies by season）／Nakamise varies by shop",
+          "ko": "센소지 6:00～17:00（계절별 변동）／나카미세는 매장별 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料（参拝）",
+          "zh": "免费（参拜）",
+          "en": "Free（worship）",
+          "ko": "무료（참배）"
+        },
+        "bestTime_i18n": {
+          "ja": "午前中（人出が少なめ）",
+          "zh": "上午（人流较少）",
+          "en": "Morning（fewer crowds）",
+          "ko": "오전（사람이 적은 편）"
+        },
+        "tips_i18n": {
+          "ja": [
+            "雷門から仲見世通りを散策",
+            "人力車も体験できる",
+            "浅草文化観光センターの展望も"
+          ],
+          "zh": [
+            "从雷门漫步仲见世通",
+            "可体验人力车",
+            "浅草文化观光中心可眺望全景"
+          ],
+          "en": [
+            "Stroll Nakamise-dori from Kaminarimon",
+            "Try a rickshaw ride",
+            "Views from the Asakusa Culture Tourist Information Center"
+          ],
+          "ko": [
+            "카미나리몬에서 나카미세도리 산책",
+            "인력거 체험 가능",
+            "아사쿠사 문화관광센터 전망도 추천"
+          ]
+        },
+        "address": "東京都台東区浅草2-3-1",
+        "tourismType": "spot"
+      },
+      "after": {
+        "name": "浅草（浅草寺・仲見世通り）",
+        "coord": [
+          35.7134032,
+          139.7955265
+        ],
+        "dist": "29 min walk",
+        "desc": "雷門・仲見世通り・浅草寺・浅草神社が集まる東京を代表する観光地。歴史情緒とスカイツリーの眺望が楽しめる。",
+        "tags": [
+          "all",
+          "shrine",
+          "history",
+          "landmark",
+          "shopping"
+        ],
+        "image": "../images/観光地/浅草（浅草寺・仲見世通り）.jpg",
+        "bestTime": "午前中（人出が少なめ）",
+        "hours": "浅草寺本堂6:00～17:00（10～3月は6:30開堂）／仲見世は店舗による",
+        "fee": "無料（参拝）",
+        "tips": [
+          "雷門から仲見世通りを散策",
+          "人力車も体験できる",
+          "浅草文化観光センターの展望も"
+        ],
+        "name_i18n": {
+          "ja": "浅草（浅草寺・仲見世通り）",
+          "zh": "浅草（浅草寺・仲见世通）",
+          "en": "Asakusa（Senso-ji & Nakamise-dori）",
+          "ko": "아사쿠사（센소지·나카미세도리）"
+        },
+        "desc_i18n": {
+          "ja": "雷門・仲見世通り・浅草寺・浅草神社が集まる東京を代表する観光地。歴史情緒とスカイツリーの眺望が楽しめる。",
+          "zh": "汇集雷门、仲见世通、浅草寺、浅草神社的东京代表性观光地。可感受历史风情，眺望晴空塔。",
+          "en": "One of Tokyo's most iconic sightseeing areas, home to Kaminarimon, Nakamise-dori, Senso-ji and Asakusa Shrine. Historic atmosphere with views of Tokyo Skytree.",
+          "ko": "카미나리몬, 나카미세도리, 센소지, 아사쿠사 신사가 모여 있는 도쿄 대표 관광지예요. 역사적 정취와 도쿄 스카이트리의 전망을 즐길 수 있어요."
+        },
+        "hours_i18n": {
+          "ja": "浅草寺本堂6:00～17:00（10～3月は6:30開堂）／仲見世は店舗による",
+          "zh": "浅草寺本堂6:00–17:00（10月至3月6:30开堂）／仲见世各店不同",
+          "en": "Senso-ji main hall 6:00–17:00 (opens 6:30 Oct–Mar); Nakamise shop hours vary",
+          "ko": "센소지 본당 6:00~17:00(10~3월 6:30 개방)／나카미세 점포별 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料（参拝）",
+          "zh": "免费（参拜）",
+          "en": "Free（worship）",
+          "ko": "무료（참배）"
+        },
+        "bestTime_i18n": {
+          "ja": "午前中（人出が少なめ）",
+          "zh": "上午（人流较少）",
+          "en": "Morning（fewer crowds）",
+          "ko": "오전（사람이 적은 편）"
+        },
+        "tips_i18n": {
+          "ja": [
+            "雷門から仲見世通りを散策",
+            "人力車も体験できる",
+            "浅草文化観光センターの展望も"
+          ],
+          "zh": [
+            "从雷门漫步仲见世通",
+            "可体验人力车",
+            "浅草文化观光中心可眺望全景"
+          ],
+          "en": [
+            "Stroll Nakamise-dori from Kaminarimon",
+            "Try a rickshaw ride",
+            "Views from the Asakusa Culture Tourist Information Center"
+          ],
+          "ko": [
+            "카미나리몬에서 나카미세도리 산책",
+            "인력거 체험 가능",
+            "아사쿠사 문화관광센터 전망도 추천"
+          ]
+        },
+        "address": "東京都台東区浅草2-3-1",
+        "tourismType": "spot"
+      },
+      "sources": [
+        "https://www.senso-ji.jp/visit/"
+      ]
+    },
+    {
+      "name": "浅草神社",
+      "before": {
+        "name": "浅草神社",
+        "coord": [
+          35.7148087,
+          139.7974977
+        ],
+        "dist": "27 min walk",
+        "desc": "浅草寺境内に鎮座し「三社権現」とも呼ばれる神社。国の重要文化財に指定された社殿が美しい。",
+        "tags": [
+          "all",
+          "history",
+          "shrine"
+        ],
+        "image": "../images/観光地/浅草神社.jpg",
+        "bestTime": "午前中",
+        "hours": "6:00～17:00（授与所は変動）",
+        "fee": "無料",
+        "tips": [
+          "浅草寺本堂の右隣",
+          "三社祭は5月中旬",
+          "社殿は重要文化財"
+        ],
+        "name_i18n": {
+          "ja": "浅草神社",
+          "zh": "浅草神社",
+          "en": "Asakusa Shrine",
+          "ko": "아사쿠사 신사"
+        },
+        "desc_i18n": {
+          "ja": "浅草寺境内に鎮座し「三社権現」とも呼ばれる神社。国の重要文化財に指定された社殿が美しい。",
+          "zh": "坐落于浅草寺境内的神社，又称\"三社权现\"。被指定为国家重要文化财的社殿十分精美。",
+          "en": "A shrine within the Senso-ji grounds, also known as \"Sanja Gongen\". Its main hall, designated an Important Cultural Property, is a beauty.",
+          "ko": "센소지 경내에 자리한 신사로 '산자 곤겐'이라고도 불려요. 국가 중요문화재로 지정된 신전이 아름다워요."
+        },
+        "hours_i18n": {
+          "ja": "6:00～17:00（授与所は変動）",
+          "zh": "6:00～17:00（授予所时间有变动）",
+          "en": "6:00～17:00（amulet office varies）",
+          "ko": "6:00～17:00（수여소 변동）"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        },
+        "bestTime_i18n": {
+          "ja": "午前中",
+          "zh": "上午",
+          "en": "Morning",
+          "ko": "오전"
+        },
+        "tips_i18n": {
+          "ja": [
+            "浅草寺本堂の右隣",
+            "三社祭は5月中旬",
+            "社殿は重要文化財"
+          ],
+          "zh": [
+            "位于浅草寺本堂右侧",
+            "三社祭在5月中旬",
+            "社殿为国家重要文化财"
+          ],
+          "en": [
+            "Right next to Senso-ji main hall",
+            "Sanja Matsuri in mid-May",
+            "Main hall is an Important Cultural Property"
+          ],
+          "ko": [
+            "센소지 본당 오른쪽",
+            "산자 마츠리는 5월 중순",
+            "신전은 중요문화재"
+          ]
+        },
+        "address": "東京都台東区浅草2-3-1"
+      },
+      "after": {
+        "name": "浅草神社",
+        "coord": [
+          35.7148087,
+          139.7974977
+        ],
+        "dist": "27 min walk",
+        "desc": "浅草寺境内に鎮座し「三社権現」とも呼ばれる神社。国の重要文化財に指定された社殿が美しい。",
+        "tags": [
+          "all",
+          "history",
+          "shrine"
+        ],
+        "image": "../images/観光地/浅草神社.jpg",
+        "bestTime": "午前中",
+        "hours": "社務時間 平日9:00～16:00、土日祝9:00～16:30（境内の開放時間とは異なる）",
+        "fee": "無料",
+        "tips": [
+          "浅草寺本堂の右隣",
+          "三社祭は5月中旬",
+          "社殿は重要文化財"
+        ],
+        "name_i18n": {
+          "ja": "浅草神社",
+          "zh": "浅草神社",
+          "en": "Asakusa Shrine",
+          "ko": "아사쿠사 신사"
+        },
+        "desc_i18n": {
+          "ja": "浅草寺境内に鎮座し「三社権現」とも呼ばれる神社。国の重要文化財に指定された社殿が美しい。",
+          "zh": "坐落于浅草寺境内的神社，又称\"三社权现\"。被指定为国家重要文化财的社殿十分精美。",
+          "en": "A shrine within the Senso-ji grounds, also known as \"Sanja Gongen\". Its main hall, designated an Important Cultural Property, is a beauty.",
+          "ko": "센소지 경내에 자리한 신사로 '산자 곤겐'이라고도 불려요. 국가 중요문화재로 지정된 신전이 아름다워요."
+        },
+        "hours_i18n": {
+          "ja": "社務時間 平日9:00～16:00、土日祝9:00～16:30（境内の開放時間とは異なる）",
+          "zh": "社务时间：平日9:00–16:00，周末及节假日9:00–16:30（并非境内开放时间）",
+          "en": "Shrine office: weekdays 9:00–16:00, weekends/holidays 9:00–16:30 (not grounds opening hours)",
+          "ko": "사무 시간 평일 9:00~16:00, 주말·공휴일 9:00~16:30(경내 개방시간과 다름)"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        },
+        "bestTime_i18n": {
+          "ja": "午前中",
+          "zh": "上午",
+          "en": "Morning",
+          "ko": "오전"
+        },
+        "tips_i18n": {
+          "ja": [
+            "浅草寺本堂の右隣",
+            "三社祭は5月中旬",
+            "社殿は重要文化財"
+          ],
+          "zh": [
+            "位于浅草寺本堂右侧",
+            "三社祭在5月中旬",
+            "社殿为国家重要文化财"
+          ],
+          "en": [
+            "Right next to Senso-ji main hall",
+            "Sanja Matsuri in mid-May",
+            "Main hall is an Important Cultural Property"
+          ],
+          "ko": [
+            "센소지 본당 오른쪽",
+            "산자 마츠리는 5월 중순",
+            "신전은 중요문화재"
+          ]
+        },
+        "address": "東京都台東区浅草2-3-1"
+      },
+      "sources": [
+        "https://asakusajinja.jp/asakusajinja/map/"
+      ]
+    },
+    {
+      "name": "北区飛鳥山博物館",
+      "before": {
+        "name": "北区飛鳥山博物館",
+        "coord": [
+          35.749586,
+          139.739064
+        ],
+        "dist": "飛鳥山停留場より徒歩3分",
+        "desc": "飛鳥山公園内にある博物館で、縄文・弥生時代の石器や土偶を展示。実物大の竪穴住居復元は必見。",
+        "tags": [
+          "all",
+          "museum",
+          "history"
+        ],
+        "image": "../images/観光地/北区飛鳥山博物館.jpg",
+        "bestTime": "昼",
+        "hours": "10:00～17:00／月曜・年末年始休館",
+        "fee": "観覧料 一般300円",
+        "tips": [
+          "実物大の竪穴住居復元が目玉",
+          "飛鳥山公園散策とあわせて楽しめる",
+          "駅から少し歩くが公園内の静かな施設"
+        ],
+        "name_i18n": {
+          "ja": "北区飛鳥山博物館",
+          "zh": "北区飞鸟山博物馆",
+          "en": "Kita City Asukayama Museum",
+          "ko": "기타구 아스카야마 박물관"
+        },
+        "desc_i18n": {
+          "ja": "飛鳥山公園内にある博物館で、縄文・弥生時代の石器や土偶を展示。実物大の竪穴住居復元は必見。",
+          "zh": "飞鸟山公园内的博物馆，展示绳文、弥生时代的石器与土偶。实物大竖穴住居复原必看。",
+          "en": "A museum in Asukayama Park displaying Jomon and Yayoi stoneware and dogu; a full-size pit-dwelling reconstruction is a must-see.",
+          "ko": "아스카야마 공원 내 박물관. 조몬·야요이 시대 석기·토우 전시. 실물 규모 움집 복원은 필견."
+        },
+        "hours_i18n": {
+          "ja": "10:00～17:00／月曜・年末年始休館",
+          "zh": "10:00~17:00／周一、年末年始闭馆",
+          "en": "10:00-17:00 / closed Mon, New Year",
+          "ko": "10:00-17:00 / 월요일·연말연시 휴관"
+        },
+        "fee_i18n": {
+          "ja": "観覧料 一般300円",
+          "zh": "门票 普通300日元",
+          "en": "Admission 300 JPY (adult)",
+          "ko": "관람료 일반 300엔"
+        },
+        "bestTime_i18n": {
+          "ja": "昼",
+          "zh": "白天",
+          "en": "Daytime",
+          "ko": "낮"
+        },
+        "tips_i18n": {
+          "ja": [
+            "実物大の竪穴住居復元が目玉",
+            "飛鳥山公園散策とあわせて楽しめる",
+            "駅から少し歩くが公園内の静かな施設"
+          ],
+          "zh": [
+            "实物大竖穴住居复原是看点",
+            "可与飞鸟山公园散步一并游览",
+            "园内静谧设施，距车站稍远"
+          ],
+          "en": [
+            "Full-size pit-dwelling reconstruction is the draw",
+            "Combine with a stroll in Asukayama Park",
+            "Quiet museum, a short walk from the station"
+          ],
+          "ko": [
+            "실물 움집 복원이 하이라이트",
+            "아스카야마 공원 산책과 함께",
+            "공원 내 고요한 시설"
+          ]
+        },
+        "address": "東京都北区王子1-1-3"
+      },
+      "after": {
+        "name": "北区飛鳥山博物館",
+        "coord": [
+          35.749586,
+          139.739064
+        ],
+        "dist": "都電飛鳥山停留場より徒歩4分",
+        "desc": "飛鳥山公園内にある博物館で、縄文・弥生時代の石器や土偶を展示。実物大の竪穴住居復元は必見。",
+        "tags": [
+          "all",
+          "museum",
+          "history"
+        ],
+        "image": "../images/観光地/北区飛鳥山博物館.jpg",
+        "bestTime": "昼",
+        "hours": "10:00～17:00（常設展券の販売は16:30まで）／月曜・年末年始休館（例外は公式案内）",
+        "fee": "常設展 一般300円・65歳以上150円・小中高校生100円・小学生未満無料",
+        "tips": [
+          "実物大の竪穴住居復元が目玉",
+          "飛鳥山公園散策とあわせて楽しめる",
+          "駅から少し歩くが公園内の静かな施設"
+        ],
+        "name_i18n": {
+          "ja": "北区飛鳥山博物館",
+          "zh": "北区飞鸟山博物馆",
+          "en": "Kita City Asukayama Museum",
+          "ko": "기타구 아스카야마 박물관"
+        },
+        "desc_i18n": {
+          "ja": "飛鳥山公園内にある博物館で、縄文・弥生時代の石器や土偶を展示。実物大の竪穴住居復元は必見。",
+          "zh": "飞鸟山公园内的博物馆，展示绳文、弥生时代的石器与土偶。实物大竖穴住居复原必看。",
+          "en": "A museum in Asukayama Park displaying Jomon and Yayoi stoneware and dogu; a full-size pit-dwelling reconstruction is a must-see.",
+          "ko": "아스카야마 공원 내 박물관. 조몬·야요이 시대 석기·토우 전시. 실물 규모 움집 복원은 필견."
+        },
+        "hours_i18n": {
+          "ja": "10:00～17:00（常設展券の販売は16:30まで）／月曜・年末年始休館（例外は公式案内）",
+          "zh": "10:00–17:00（常设展售票至16:30）／周一及年末年初闭馆（例外见官网）",
+          "en": "10:00–17:00 (permanent exhibition tickets until 16:30); closed Mon and year-end/New Year (see official exceptions)",
+          "ko": "10:00~17:00(상설전 발권 16:30까지)／월요일·연말연시 휴관(예외는 공식 안내)"
+        },
+        "fee_i18n": {
+          "ja": "常設展 一般300円・65歳以上150円・小中高校生100円・小学生未満無料",
+          "zh": "常设展：成人300日元、65岁以上150日元、中小学生及高中生100日元、学龄前免费",
+          "en": "Permanent exhibition: general ¥300, age 65+ ¥150, school students ¥100, preschool children free",
+          "ko": "상설전 일반 300엔·65세 이상 150엔·초중고생 100엔·미취학 무료"
+        },
+        "bestTime_i18n": {
+          "ja": "昼",
+          "zh": "白天",
+          "en": "Daytime",
+          "ko": "낮"
+        },
+        "tips_i18n": {
+          "ja": [
+            "実物大の竪穴住居復元が目玉",
+            "飛鳥山公園散策とあわせて楽しめる",
+            "駅から少し歩くが公園内の静かな施設"
+          ],
+          "zh": [
+            "实物大竖穴住居复原是看点",
+            "可与飞鸟山公园散步一并游览",
+            "园内静谧设施，距车站稍远"
+          ],
+          "en": [
+            "Full-size pit-dwelling reconstruction is the draw",
+            "Combine with a stroll in Asukayama Park",
+            "Quiet museum, a short walk from the station"
+          ],
+          "ko": [
+            "실물 움집 복원이 하이라이트",
+            "아스카야마 공원 산책과 함께",
+            "공원 내 고요한 시설"
+          ]
+        },
+        "address": "東京都北区王子1-1-3"
+      },
+      "sources": [
+        "https://www.city.kita.lg.jp/museum/visit/index.html",
+        "https://www.city.kita.lg.jp/museum/visit/1018322/index.html"
+      ]
+    },
+    {
+      "name": "デイリーチコ",
+      "before": {
+        "name": "デイリーチコ",
+        "coord": [
+          35.709171,
+          139.666102
+        ],
+        "dist": "中野駅より徒歩5分",
+        "desc": "中野ブロードウェイB1の老舗喫茶。名物は8段に重ねたビジュアル抜群のソフトクリームで490円。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/デイリーチコ.jpg",
+        "hours": "10:00～20:00／年中無休",
+        "fee": "ソフトクリーム 200円〜",
+        "name_i18n": {
+          "ja": "デイリーチコ",
+          "zh": "Daily Chico",
+          "en": "Daily Chico",
+          "ko": "데일리 치코"
+        },
+        "desc_i18n": {
+          "ja": "中野ブロードウェイB1の老舗喫茶。名物は8段に重ねたビジュアル抜群のソフトクリームで490円。",
+          "zh": "中野Broadway地下一层的老牌咖啡馆，招牌是叠了8层的高颜值软冰淇淋，仅490日元。",
+          "en": "A long-standing kissaten in Nakano Broadway B1; the signature is an 8-tier soft-serve cone for just ¥490.",
+          "ko": "나카노 브로드웨이 B1의 노포 다방. 명물은 8단으로 쌓은 비주얼 소프트크림 490엔."
+        },
+        "hours_i18n": {
+          "ja": "10:00～20:00／年中無休",
+          "zh": "10:00~20:00／全年无休",
+          "en": "10:00-20:00 / open daily",
+          "ko": "10:00-20:00 / 연중무휴"
+        },
+        "fee_i18n": {
+          "ja": "ソフトクリーム 200円〜",
+          "zh": "软冰淇淋 200日元起",
+          "en": "Soft-serve ice cream from ¥200",
+          "ko": "소프트 아이스크림 200엔~"
+        },
+        "address": "東京都中野区中野5-52-15",
+        "menu": [
+          {
+            "item": "一口ソフトクリーム",
+            "price": "200円",
+            "cover": "../images/観光地/デイリーチコ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ソフトクリーム（中・コーン）",
+            "price": "600円",
+            "cover": "../images/観光地/デイリーチコ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "特大八色ソフトクリーム",
+            "price": "800円〜",
+            "cover": "../images/観光地/デイリーチコ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "一口ソフトクリーム",
+            "zh": "一口软冰淇淋",
+            "en": "One-bite soft serve",
+            "ko": "한입 소프트"
+          },
+          {
+            "ja": "ソフトクリーム（中・コーン）",
+            "zh": "软冰淇淋（中·甜筒）",
+            "en": "Soft serve (medium, cone)",
+            "ko": "소프트(중·콘)"
+          },
+          {
+            "ja": "特大八色ソフトクリーム",
+            "zh": "特大八色软冰淇淋",
+            "en": "Jumbo 8-flavor soft serve",
+            "ko": "특대 8색 소프트"
+          }
+        ]
+      },
+      "after": {
+        "name": "デイリーチコ",
+        "coord": [
+          35.709171,
+          139.666102
+        ],
+        "dist": "中野駅より徒歩5分",
+        "desc": "中野ブロードウェイ地下1階の飲食店。大きな多色ソフトクリームと讃岐うどんが名物。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/デイリーチコ.jpg",
+        "hours": "10:00～20:30／無休（最新情報は店舗へ）",
+        "name_i18n": {
+          "ja": "デイリーチコ",
+          "zh": "Daily Chico",
+          "en": "Daily Chico",
+          "ko": "데일리 치코"
+        },
+        "desc_i18n": {
+          "ja": "中野ブロードウェイ地下1階の飲食店。大きな多色ソフトクリームと讃岐うどんが名物。",
+          "zh": "中野百老汇地下一层的餐饮店，以多色巨型软冰淇淋和赞岐乌冬闻名。",
+          "en": "Eatery on Nakano Broadway B1 known for large multicolor soft serve and Sanuki udon.",
+          "ko": "나카노 브로드웨이 지하 1층 음식점. 대형 다색 소프트아이스크림과 사누키 우동이 명물."
+        },
+        "hours_i18n": {
+          "ja": "10:00～20:30／無休（最新情報は店舗へ）",
+          "zh": "10:00–20:30／无休（最新信息请向店家确认）",
+          "en": "10:00–20:30, daily (confirm with shop)",
+          "ko": "10:00~20:30／무휴(최신 정보는 매장 확인)"
+        },
+        "address": "東京都中野区中野5-52-15",
+        "menu": [
+          {
+            "item": "一口ソフトクリーム",
+            "cover": "../images/観光地/デイリーチコ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ソフトクリーム（中・コーン）",
+            "cover": "../images/観光地/デイリーチコ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "特大八色ソフトクリーム",
+            "cover": "../images/観光地/デイリーチコ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "一口ソフトクリーム",
+            "zh": "一口软冰淇淋",
+            "en": "One-bite soft serve",
+            "ko": "한입 소프트"
+          },
+          {
+            "ja": "ソフトクリーム（中・コーン）",
+            "zh": "软冰淇淋（中·甜筒）",
+            "en": "Soft serve (medium, cone)",
+            "ko": "소프트(중·콘)"
+          },
+          {
+            "ja": "特大八色ソフトクリーム",
+            "zh": "特大八色软冰淇淋",
+            "en": "Jumbo 8-flavor soft serve",
+            "ko": "특대 8색 소프트"
+          }
+        ]
+      },
+      "sources": [
+        "https://nakano-broadway.com/2020/01/%E3%83%87%E3%82%A4%E3%83%AA%E3%83%BC%E3%83%81%E3%82%B3/"
+      ]
+    }
+  ],
+  "checks": {
+    "before": {
+      "spots": 502,
+      "menu": 385,
+      "official": 73,
+      "unverifiedPriced": 290,
+      "notes": 87
+    },
+    "after": {
+      "spots": 502,
+      "menu": 385,
+      "official": 80,
+      "unverifiedPriced": 274,
+      "notes": 87
+    },
+    "unchanged": 492,
+    "coordsUnchanged": true,
+    "allImagesUnchanged": true
+  },
+  "limitations": "Notion candidate attachments not read; reconstruction from log and public pages (cached 3–4 months); coordinates not remeasured; full CI not run."
+}
