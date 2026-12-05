@@ -1,0 +1,667 @@
+{
+  "asOf": "2026-12-05",
+  "baseCommit": "bc4388d50707bde79281908b298aeb1e3f6c5498",
+  "records": [
+    {
+      "name": "ナイルレストラン",
+      "before": {
+        "name": "ナイルレストラン",
+        "coord": [
+          35.67011,
+          139.767201
+        ],
+        "dist": "東銀座駅から徒歩2分",
+        "desc": "日本最古のインド料理店。名物ムルギーランチは骨付きチキンとイエローライスを混ぜて味わう元祖メニュー。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/ナイルレストラン.jpg",
+        "hours": "月〜土 11:30〜21:30、日・祝 11:30〜20:30／火曜定休",
+        "fee": "ムルギーランチ 1,600円〜",
+        "name_i18n": {
+          "ja": "ナイルレストラン",
+          "zh": "尼罗河餐厅",
+          "en": "The Nile Restaurant",
+          "ko": "나일 레스토랑"
+        },
+        "desc_i18n": {
+          "ja": "日本最古のインド料理店。名物ムルギーランチは骨付きチキンとイエローライスを混ぜて味わう元祖メニュー。",
+          "zh": "日本最古老的印度餐厅，名物穆尔吉午餐为带骨鸡肉配黄米饭拌食的元祖菜单。",
+          "en": "Japan's oldest Indian restaurant; its signature murghi lunch mixes bone-in chicken with yellow rice—the original.",
+          "ko": "일본 최고(最古) 인도 요리점, 명물 무르기 정식은 뼈째 치킨과 옐로 라이스를 비벼 먹는 원조 메뉴."
+        },
+        "hours_i18n": {
+          "ja": "月〜土 11:30〜21:30、日・祝 11:30〜20:30／火曜定休",
+          "zh": "周一~六11:30~21:30、日祝11:30~20:30／周二定休",
+          "en": "Mon-Sat 11:30-21:30, Sun/hol 11:30-20:30 / closed Tue",
+          "ko": "월~토 11:30~21:30, 일·공휴 11:30~20:30 / 화요일 정기휴무"
+        },
+        "fee_i18n": {
+          "ja": "ムルギーランチ 1,600円〜",
+          "zh": "招牌鸡肉咖喱午餐 1,600日元起",
+          "en": "From ¥1,600 (Murgi Lunch)",
+          "ko": "무르기 런치 1,600엔~"
+        },
+        "address": "東京都中央区銀座4-10-7",
+        "menu": [
+          {
+            "item": "ムルギーランチ",
+            "price": "1,600円",
+            "img": "../images/料理/ナイルレストラン_0_ムルギーランチ.jpg"
+          },
+          {
+            "item": "チキンマサラ",
+            "price": "1,550円",
+            "img": "../images/料理/ナイルレストラン_1_チキンマサラ.jpg"
+          },
+          {
+            "item": "チャンナマサラ",
+            "price": "1,350円",
+            "img": "../images/料理/ナイルレストラン_2_チャンナマサラ.jpg"
+          },
+          {
+            "item": "ラサム",
+            "price": "650円",
+            "img": "../images/料理/ナイルレストラン_3_ラサム.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ムルギーランチ",
+            "zh": "姆尔吉午餐（招牌鸡肉咖喱）",
+            "en": "Murgi Lunch (signature chicken curry)",
+            "ko": "무르기 런치(시그니처 치킨 카레)"
+          },
+          {
+            "ja": "チキンマサラ",
+            "zh": "鸡肉玛莎拉",
+            "en": "Chicken Masala",
+            "ko": "치킨 마살라"
+          },
+          {
+            "ja": "チャンナマサラ",
+            "zh": "鹰嘴豆玛莎拉",
+            "en": "Channa Masala",
+            "ko": "찬나 마살라"
+          },
+          {
+            "ja": "ラサム（スープ）",
+            "zh": "拉桑汤（南印酸辣汤）",
+            "en": "Rasam (soup)",
+            "ko": "라삼(수프)"
+          }
+        ]
+      },
+      "after": {
+        "name": "ナイルレストラン",
+        "coord": [
+          35.67011,
+          139.767201
+        ],
+        "dist": "東銀座駅から徒歩2分",
+        "desc": "日本最古のインド料理店。名物ムルギーランチは骨付きチキンとイエローライスを混ぜて味わう元祖メニュー。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/ナイルレストラン.jpg",
+        "hours": "11:30～21:30（日祝20:30まで）／火曜・第1水曜休",
+        "fee": "ムルギーランチ 1,600円（夜も注文可・公式掲載価格）",
+        "name_i18n": {
+          "ja": "ナイルレストラン",
+          "zh": "尼罗河餐厅",
+          "en": "The Nile Restaurant",
+          "ko": "나일 레스토랑"
+        },
+        "desc_i18n": {
+          "ja": "日本最古のインド料理店。名物ムルギーランチは骨付きチキンとイエローライスを混ぜて味わう元祖メニュー。",
+          "zh": "日本最古老的印度餐厅，名物穆尔吉午餐为带骨鸡肉配黄米饭拌食的元祖菜单。",
+          "en": "Japan's oldest Indian restaurant; its signature murghi lunch mixes bone-in chicken with yellow rice—the original.",
+          "ko": "일본 최고(最古) 인도 요리점, 명물 무르기 정식은 뼈째 치킨과 옐로 라이스를 비벼 먹는 원조 메뉴."
+        },
+        "hours_i18n": {
+          "ja": "11:30～21:30（日祝20:30まで）／火曜・第1水曜休",
+          "zh": "11:30–21:30（周日及节假日20:30结束）；周二及每月第一个周三休",
+          "en": "11:30–21:30 (Sun/holidays until 20:30); closed Tue and first Wed of month",
+          "ko": "11:30~21:30(일·공휴일 20:30까지), 화요일·첫째 수요일 휴무"
+        },
+        "fee_i18n": {
+          "ja": "ムルギーランチ 1,600円（夜も注文可・公式掲載価格）",
+          "zh": "招牌鸡肉咖喱饭1,600日元（晚餐也供应，官网标价）",
+          "en": "Murgi Lunch ¥1,600 (also served at dinner; official listed price)",
+          "ko": "무르기 런치 1,600엔(저녁에도 주문 가능, 공식 표시 가격)"
+        },
+        "address": "東京都中央区銀座4-10-7",
+        "menu": [
+          {
+            "item": "ムルギーランチ",
+            "price": "1,600円",
+            "img": "../images/料理/ナイルレストラン_0_ムルギーランチ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ginza-nair.com/menu",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "チキンマサラ",
+            "price": "1,550円",
+            "img": "../images/料理/ナイルレストラン_1_チキンマサラ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ginza-nair.com/menu",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "チャンナマサラ",
+            "price": "1,350円",
+            "img": "../images/料理/ナイルレストラン_2_チャンナマサラ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ginza-nair.com/menu",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ラサム",
+            "price": "650円",
+            "img": "../images/料理/ナイルレストラン_3_ラサム.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ginza-nair.com/menu",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ムルギーランチ",
+            "zh": "姆尔吉午餐（招牌鸡肉咖喱）",
+            "en": "Murgi Lunch (signature chicken curry)",
+            "ko": "무르기 런치(시그니처 치킨 카레)"
+          },
+          {
+            "ja": "チキンマサラ",
+            "zh": "鸡肉玛莎拉",
+            "en": "Chicken Masala",
+            "ko": "치킨 마살라"
+          },
+          {
+            "ja": "チャンナマサラ",
+            "zh": "鹰嘴豆玛莎拉",
+            "en": "Channa Masala",
+            "ko": "찬나 마살라"
+          },
+          {
+            "ja": "ラサム（スープ）",
+            "zh": "拉桑汤（南印酸辣汤）",
+            "en": "Rasam (soup)",
+            "ko": "라삼(수프)"
+          }
+        ]
+      },
+      "sources": [
+        "https://www.ginza-nair.com/menu",
+        "https://www.ginza-nair.com/",
+        "https://r.gnavi.co.jp/7f1444pj0000/"
+      ],
+      "reason": "四项现役菜单价格与官网一致；ぐるなび旧价1500与官网1600冲突，以官网为准；补首个水曜休及晚餐可点。"
+    },
+    {
+      "name": "卍力",
+      "before": {
+        "name": "卍力",
+        "coord": [
+          35.665846643045924,
+          139.8580024747331
+        ],
+        "dist": "西葛西駅 徒歩3分",
+        "desc": "西葛西のスパイス醤油ラーメン店。14種類のスパイスをブレンドした一杯が人気。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/卍力.jpg",
+        "hours": "11:00～21:00／水曜定休",
+        "fee": "スパイス・ラー麺 1,030円〜",
+        "name_i18n": {
+          "ja": "卍力",
+          "zh": "卍力",
+          "en": "Manriki",
+          "ko": "만리키"
+        },
+        "desc_i18n": {
+          "ja": "西葛西のスパイス醤油ラーメン店。14種類のスパイスをブレンドした一杯が人気。",
+          "zh": "西葛西的香料酱油拉面店，融合14种香料的一碗拉面人气颇高。",
+          "en": "A spice-soy-ramen shop in Nishi-Kasai, popular for a bowl blending 14 kinds of spices.",
+          "ko": "니시카사이 향신료 간장 라멘집. 14가지 향신료를 블렌딩한 한 그릇이 인기예요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～21:00／水曜定休",
+          "zh": "11:00～21:00／周三休息",
+          "en": "11:00–21:00 / Closed Wednesdays",
+          "ko": "11:00~21:00／수요일 휴무"
+        },
+        "fee_i18n": {
+          "ja": "スパイス・ラー麺 1,030円〜",
+          "zh": "香料拉面 1,030日元起",
+          "en": "From ¥1,030 (Spice Ramen)",
+          "ko": "스파이스 라멘 1,030엔~"
+        },
+        "address": "東京都江戸川区西葛西3-16-5",
+        "menu": [
+          {
+            "item": "スパイス・ラー麺（ネギ）",
+            "price": "1,030円",
+            "img": "../images/料理/卍力_0_スパイス・ラー麺（ネギ）.jpg"
+          },
+          {
+            "item": "スパイス・味玉ラー麺",
+            "price": "1,240円",
+            "img": "../images/料理/卍力_1_スパイス・味玉ラー麺.jpg"
+          },
+          {
+            "item": "スパイス・パクチーラー麺",
+            "price": "1,280円",
+            "img": "../images/料理/卍力_2_スパイス・パクチーラー麺.jpg"
+          },
+          {
+            "item": "スパイス・特製ラー麺",
+            "price": "1,530円",
+            "img": "../images/料理/卍力_3_スパイス・特製ラー麺.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "スパイス・ラー麺（ネギ）",
+            "zh": "香料拉面（葱）",
+            "en": "Spice Ramen (scallion)",
+            "ko": "스파이스 라멘(파)"
+          },
+          {
+            "ja": "スパイス・味玉ラー麺",
+            "zh": "香料溏心蛋拉面",
+            "en": "Spice Ajitama Ramen",
+            "ko": "스파이스 아지타마 라멘"
+          },
+          {
+            "ja": "スパイス・パクチーラー麺",
+            "zh": "香料香菜拉面",
+            "en": "Spice Coriander Ramen",
+            "ko": "스파이스 고수 라멘"
+          },
+          {
+            "ja": "スパイス・特製ラー麺",
+            "zh": "香料特制拉面",
+            "en": "Spice Special Ramen",
+            "ko": "스파이스 스페셜 라멘"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "行列のできる人気店。",
+            "i18n": {
+              "ja": "行列必至。",
+              "zh": "必排长队。",
+              "en": "Expect a line.",
+              "ko": "웨이팅 필수."
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "卍力",
+        "coord": [
+          35.665846643045924,
+          139.8580024747331
+        ],
+        "dist": "西葛西駅 徒歩3分",
+        "desc": "西葛西のスパイス醤油ラーメン店。14種類のスパイスをブレンドした一杯が人気。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/卍力.jpg",
+        "hours": "11:00～21:00／水曜休（年末年始を除く）",
+        "fee": "スパイス・ラー麺 1,030円〜",
+        "name_i18n": {
+          "ja": "卍力",
+          "zh": "卍力",
+          "en": "Manriki",
+          "ko": "만리키"
+        },
+        "desc_i18n": {
+          "ja": "西葛西のスパイス醤油ラーメン店。14種類のスパイスをブレンドした一杯が人気。",
+          "zh": "西葛西的香料酱油拉面店，融合14种香料的一碗拉面人气颇高。",
+          "en": "A spice-soy-ramen shop in Nishi-Kasai, popular for a bowl blending 14 kinds of spices.",
+          "ko": "니시카사이 향신료 간장 라멘집. 14가지 향신료를 블렌딩한 한 그릇이 인기예요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～21:00／水曜休（年末年始を除く）",
+          "zh": "11:00–21:00；周三休（年末年初例外）",
+          "en": "11:00–21:00; closed Wed (except New Year period)",
+          "ko": "11:00~21:00, 수요일 휴무(연말연시 제외)"
+        },
+        "fee_i18n": {
+          "ja": "スパイス・ラー麺 1,030円〜",
+          "zh": "香料拉面 1,030日元起",
+          "en": "From ¥1,030 (Spice Ramen)",
+          "ko": "스파이스 라멘 1,030엔~"
+        },
+        "address": "東京都江戸川区西葛西3-16-5 スワームマンション2-1F",
+        "menu": [
+          {
+            "item": "スパイス・ラー麺（ネギ）",
+            "price": "1,030円",
+            "img": "../images/料理/卍力_0_スパイス・ラー麺（ネギ）.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://ramenmanriki.com/menu/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "スパイス・味玉ラー麺",
+            "price": "1,240円",
+            "img": "../images/料理/卍力_1_スパイス・味玉ラー麺.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://ramenmanriki.com/menu/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "スパイス・パクチーラー麺",
+            "price": "1,280円",
+            "img": "../images/料理/卍力_2_スパイス・パクチーラー麺.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://ramenmanriki.com/menu/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "スパイス・特製ラー麺",
+            "price": "1,530円",
+            "img": "../images/料理/卍力_3_スパイス・特製ラー麺.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://ramenmanriki.com/menu/",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "スパイス・ラー麺（ネギ）",
+            "zh": "香料拉面（葱）",
+            "en": "Spice Ramen (scallion)",
+            "ko": "스파이스 라멘(파)"
+          },
+          {
+            "ja": "スパイス・味玉ラー麺",
+            "zh": "香料溏心蛋拉面",
+            "en": "Spice Ajitama Ramen",
+            "ko": "스파이스 아지타마 라멘"
+          },
+          {
+            "ja": "スパイス・パクチーラー麺",
+            "zh": "香料香菜拉面",
+            "en": "Spice Coriander Ramen",
+            "ko": "스파이스 고수 라멘"
+          },
+          {
+            "ja": "スパイス・特製ラー麺",
+            "zh": "香料特制拉面",
+            "en": "Spice Special Ramen",
+            "ko": "스파이스 스페셜 라멘"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "ラー麺にはパクチー入り。苦手な場合は注文時にネギへの変更を申し出る。",
+            "i18n": {
+              "ja": "ラー麺にはパクチー入り。苦手な場合は注文時にネギへの変更を申し出る。",
+              "zh": "拉面含香菜，不喜欢可在点餐时要求换成葱。",
+              "en": "Ramen contains coriander; request scallions instead when ordering if preferred.",
+              "ko": "라멘에 고수가 들어가며 주문 시 파로 변경 요청 가능."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://ramenmanriki.com/menu/",
+        "https://ramenmanriki.com/"
+      ],
+      "reason": "官网四项原价吻合；西葛西本店楼层及水曜休核实；将主观必排队提示改为官网可操作香菜换葱说明，原提示归档。"
+    },
+    {
+      "name": "マグロマート",
+      "before": {
+        "name": "マグロマート",
+        "coord": [
+          35.710526,
+          139.666389
+        ],
+        "dist": "中野駅から徒歩8分",
+        "desc": "ほぼ全てマグロメニューの中野の人気店。骨付きの中落ちをスプーンですくって豪快に味わう。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/マグロマート.jpg",
+        "hours": "17:00～23:00（L.O.）／年中無休",
+        "fee": "マグロマート盛り 880円〜 / マグロコース 2,980円",
+        "name_i18n": {
+          "ja": "マグロマート",
+          "zh": "金枪鱼市场",
+          "en": "Maguro Mart",
+          "ko": "마구로 마트"
+        },
+        "desc_i18n": {
+          "ja": "ほぼ全てマグロメニューの中野の人気店。骨付きの中落ちをスプーンですくって豪快に味わう。",
+          "zh": "中野几乎全是金枪鱼菜品的名店，用勺子舀着吃带骨中落。",
+          "en": "A Nakano spot where nearly every dish is tuna; scoop bone-in nakaochi with a spoon for a hearty bite.",
+          "ko": "거의 전 메뉴가 참다랑어인 나카노 인기점, 뼈째 중오치를 숟가락으로 퍼먹는 호쾌한 맛."
+        },
+        "hours_i18n": {
+          "ja": "17:00～23:00（L.O.）／年中無休",
+          "zh": "17:00~23:00（L.O.）／全年无休",
+          "en": "17:00-23:00 (last order) / open year-round",
+          "ko": "17:00~23:00 (L.O.) / 연중무휴"
+        },
+        "fee_i18n": {
+          "ja": "マグロマート盛り 880円〜 / マグロコース 2,980円",
+          "zh": "金枪鱼玛特拼盘 880日元起 / 金枪鱼套餐 2,980日元",
+          "en": "Maguro Mart platter from ¥880 / Tuna course ¥2,980",
+          "ko": "마구로마트 모둠 880엔~ / 참치 코스 2,980엔"
+        },
+        "address": "東京都中野区中野5-50-3",
+        "menu": [
+          {
+            "item": "マグロマート盛り（1人前）",
+            "price": "880円",
+            "img": "../images/料理/マグロマート_0_マグロマート盛り（1人前）.jpg"
+          },
+          {
+            "item": "マグロ漬け丼",
+            "price": "880円",
+            "img": "../images/料理/マグロマート_1_マグロ漬け丼.jpg"
+          },
+          {
+            "item": "生うに",
+            "price": "980円",
+            "img": "../images/料理/マグロマート_2_生うに.jpg"
+          },
+          {
+            "item": "マグロコース",
+            "price": "2,980円",
+            "cover": "../images/観光地/マグロマート.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "マグロマート盛り（1人前）",
+            "zh": "金枪鱼玛特拼盘（1人份）",
+            "en": "Maguro Mart platter (1 serving)",
+            "ko": "마구로마트 모둠(1인분)"
+          },
+          {
+            "ja": "マグロ漬け丼",
+            "zh": "腌金枪鱼盖饭",
+            "en": "Marinated tuna rice bowl",
+            "ko": "마구로 장어덮밥(절임)"
+          },
+          {
+            "ja": "生うに",
+            "zh": "生海胆",
+            "en": "Fresh sea urchin",
+            "ko": "생 우니"
+          },
+          {
+            "ja": "マグロコース",
+            "zh": "金枪鱼套餐",
+            "en": "Tuna course",
+            "ko": "참치 코스"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "数量限定「中落ち」は早めに",
+            "i18n": {
+              "ja": "数量限定「中落ち」は早めに",
+              "zh": "限量“中落”要赶早",
+              "en": "The limited 'nakaochi' sells out fast",
+              "ko": "수량 한정 '중오치'는 일찍"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "マグロマート",
+        "coord": [
+          35.710526,
+          139.666389
+        ],
+        "dist": "中野駅から徒歩8分",
+        "desc": "ほぼ全てマグロメニューの中野の人気店。骨付きの中落ちをスプーンですくって豪快に味わう。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/マグロマート.jpg",
+        "hours": "平日17:00～22:00（L.O.21:15）／土日祝16:00～23:00（L.O.22:15）不定休",
+        "fee": "盛り1人前1,180円（2人前から）／定番コース3,780円（いずれも税抜）。お通し440円（税込）",
+        "name_i18n": {
+          "ja": "マグロマート",
+          "zh": "金枪鱼市场",
+          "en": "Maguro Mart",
+          "ko": "마구로 마트"
+        },
+        "desc_i18n": {
+          "ja": "ほぼ全てマグロメニューの中野の人気店。骨付きの中落ちをスプーンですくって豪快に味わう。",
+          "zh": "中野几乎全是金枪鱼菜品的名店，用勺子舀着吃带骨中落。",
+          "en": "A Nakano spot where nearly every dish is tuna; scoop bone-in nakaochi with a spoon for a hearty bite.",
+          "ko": "거의 전 메뉴가 참다랑어인 나카노 인기점, 뼈째 중오치를 숟가락으로 퍼먹는 호쾌한 맛."
+        },
+        "hours_i18n": {
+          "ja": "平日17:00～22:00（L.O.21:15）／土日祝16:00～23:00（L.O.22:15）不定休",
+          "zh": "工作日17:00–22:00（最后点餐21:15）；周末节假日16:00–23:00（最后点餐22:15）；不定休",
+          "en": "Weekdays 17:00–22:00 (LO 21:15); weekends/holidays 16:00–23:00 (LO 22:15); irregular closures",
+          "ko": "평일 17:00~22:00(LO 21:15), 주말·공휴일 16:00~23:00(LO 22:15), 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "盛り1人前1,180円（2人前から）／定番コース3,780円（いずれも税抜）。お通し440円（税込）",
+          "zh": "拼盘每人份1,180日元（2份起点）；经典套餐3,780日元（均未税）；餐前小菜440日元（含税）",
+          "en": "Platter ¥1,180 per serving (min. two); signature course ¥3,780 (both before tax); cover appetizer ¥440 incl. tax",
+          "ko": "모둠 1인분 1,180엔(2인분부터), 기본 코스 3,780엔(모두 세전), 기본 안주 440엔(세금 포함)"
+        },
+        "address": "東京都中野区中野5-50-3 1F・2F",
+        "menu": [
+          {
+            "item": "マグロマート盛り（1人前）",
+            "price": "1,180円（税抜・2人前から）",
+            "img": "../images/料理/マグロマート_0_マグロマート盛り（1人前）.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13236734/dtlmenu/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "マグロユッケ",
+            "price": "880円（税抜）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13236734/dtlmenu/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "生うにしょ",
+            "price": "980円（税抜）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13236734/dtlmenu/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "マグロ定番コース",
+            "price": "3,780円（税抜）",
+            "sourceType": "official",
+            "sourceUrl": "https://www.tablecheck.com/ja/shops/maguro-mart/reserve",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "マグロマート盛り（1人前）",
+            "zh": "金枪鱼玛特拼盘（1人份）",
+            "en": "Maguro Mart platter (1 serving)",
+            "ko": "마구로마트 모둠(1인분)"
+          },
+          {
+            "ja": "マグロユッケ",
+            "zh": "生拌金枪鱼",
+            "en": "Tuna yukhoe",
+            "ko": "참치 육회"
+          },
+          {
+            "ja": "生うにしょ",
+            "zh": "生海胆拌金枪鱼",
+            "en": "Tuna with fresh sea urchin",
+            "ko": "참치와 생 성게"
+          },
+          {
+            "ja": "マグロ定番コース",
+            "zh": "金枪鱼经典套餐",
+            "en": "Signature tuna course",
+            "ko": "참치 기본 코스"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "本マグロの中落ちは数量限定。",
+            "i18n": {
+              "ja": "本マグロの中落ちは数量限定。",
+              "zh": "金枪鱼中落数量有限。",
+              "en": "Tuna nakaochi is limited in quantity.",
+              "ko": "참치 나카오치는 수량 한정."
+            }
+          },
+          {
+            "text": "現金のみ。予約受付は来店日の30日前の正午から。店内禁煙・2時間制。",
+            "i18n": {
+              "ja": "現金のみ。予約受付は来店日の30日前の正午から。店内禁煙・2時間制。",
+              "zh": "仅收现金；到访日前30天中午开放预约；室内禁烟、用餐限2小时。",
+              "en": "Cash only; reservations open at noon 30 days ahead. Non-smoking; two-hour seating limit.",
+              "ko": "현금만 가능. 방문 30일 전 정오부터 예약 가능. 금연·2시간 이용 제한."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://tabelog.com/tokyo/A1319/A131902/13236734/dtlmenu/",
+        "https://www.tablecheck.com/ja/shops/maguro-mart/reserve",
+        "https://tabelog.com/tokyo/A1319/A131902/13236734/"
+      ],
+      "reason": "店家管理菜单税前价格；原腌金枪鱼饭未在当前菜单核实，替换为生拌金枪鱼，不声称停售；生海胆与生うにしょ不等同，撤去旧图；旧套餐换为5月18日起的定番套餐。仅保留原拼盘图，未重新核验。"
+    }
+  ],
+  "stats": {
+    "shops": 271,
+    "notes": 81,
+    "verified": 56,
+    "unverified": 329,
+    "reviewedShops": 15,
+    "reportedClosed": 0,
+    "noteOnly": 145
+  },
+  "notes": "所有价格按实际来源标注；旧菜单及图片归档，未声明停售。未直接验证Google Maps或照片。"
+}

@@ -767,3 +767,18 @@ test('第十七批：三家商户来源、菜单及访问条件保持一致',()=
  assert.equal(audit.totals.verified,items.filter(m=>m.sourceType==='official'&&m.sourceUrl).length);
  assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
 });
+
+
+test('第十八批：菜单来源、税别、最低点餐数量及访问规则',()=>{
+ const na=find('ナイルレストラン'),ma=find('卍力'),mg=find('マグロマート');
+ assert.match(na.hours,/第1水曜/);assert.equal(na.menu[0].price,'1,600円');
+ assert.match(ma.visitNotes[0].text,/ネギへの変更/);
+ assert.deepEqual(mg.menu.map(m=>m.price),['1,180円（税抜・2人前から）','880円（税抜）','980円（税抜）','3,780円（税抜）']);
+ assert.match(mg.fee,/440円（税込）/);assert.match(mg.visitNotes[1].text,/現金のみ/);
+ assert.ok(mg.menu.slice(1).every(m=>!m.img&&!m.cover));
+ for(const s of [na,ma,mg]){assert.equal(getType(s),'shop');assert.equal(s.menu.length,s.menu_i18n.length);assert.ok(s.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));for(const lang of ['ja','zh','en','ko']){assert.ok(s.hours_i18n[lang]);assert.ok(s.fee_i18n[lang]);}}
+ const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
+ const shops=data.spots.filter(s=>getType(s)==='shop'),items=shops.flatMap(s=>s.menu||[]);
+ assert.equal(audit.totals.verified,items.filter(m=>m.sourceType==='official'&&m.sourceUrl).length);
+ assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
+});

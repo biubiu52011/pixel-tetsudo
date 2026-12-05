@@ -2631,6 +2631,8 @@ Integration verification:3596/3596source rows resolve planned PNGs after retaini
 
 - 12-05 第十七批：尾花、赤坂津つ井、伊勢重三处菜单及访问条件复核；502处不变、499处原记录不变，官方商品36→44，待核验349→341，商家10→12，访问备注78→80。原记录与来源见 data/core/tourism_menu_review_batch17.json。隔离V8实际现役观光生成器两产物检查、分类与新增专项断言通过；完整本地检出因DNS故障，未执行全库原生Node及浏览器验收。旅游缓存40→41，未改铁路或Supabase，不手动部署。前批CI 47502480626 verify和build失败，deploy skipped；本批CI待核。
 
+- 12-05 第十八批：ナイルレストラン、卍力、マグロマート三处菜单及访问条件复核；502处不变、499处原记录不变，官方商品44→56，待核验341→329，商家12→15，访问备注80→81。マグロマート明确税前价、两份起点、现金及小菜费；未证实旧菜品与错配照片归档，原记录与来源见 data/core/tourism_menu_review_batch18.json。隔离V8实际现役观光生成器两产物检查、分类及新增专项通过；未执行完整检出、全库原生Node及浏览器验收。旅游缓存41→42，未改铁路或Supabase，不手动部署。前批CI 47508674637 verify和build失败，deploy skipped；本批CI待核。
+
 ### TOURISM-FLOOR-GUIDE — 楼层及馆内设施（PARTIAL）
 
 - 12-03：北千住丸井 B1F–9F、LUMINE 北千住 B1F–10F 共21层迁移到 floorGuide；设施按楼层关联，官方来源保留数据层。删重复 Tips、简化简介。丸井无障碍厕所覆盖营业楼层；LUMINE 5F/8F、授乳室5F/8F/9F，ATM、储物柜、车站连通口按来源登记。屋顶开放条件不确定，不声明固定时段。剧场不算丸井营业楼层。其他景点不改。
