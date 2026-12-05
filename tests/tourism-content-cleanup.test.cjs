@@ -84,8 +84,8 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(data.spots.length,501);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,379);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,127);
- assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,89);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,131);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,80);
 });
 
 
@@ -190,4 +190,9 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
  test('batch34 dated Kitasenju sweet-shop prices and visit conditions',()=>{
  const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_34.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole,m.imageDisclosure]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole,m.imageDisclosure]));assert.equal(s.fee,undefined);assert.equal(s.visitNotes.length,(r.before.visitNotes||[]).length+1);}
  assert.match(find('御菓子司 たから家').hours,/月2回水曜休/);assert.ok(find('KiKi北千住').menu.every(m=>m.price===undefined));assert.match(find('KiKi北千住').hours,/火・水曜休/);const b=find('AREUM BAGEL 北千住店');assert.deepEqual(b.menu.map(m=>m.price),[undefined,'570円',undefined]);assert.match(b.visitNotes[0].text,/参考価格/);assert.match(b.address,/1F/);
+ });
+
+ test('batch35 official Fuji and Daichi prices and TAVETALINA visit conditions',()=>{
+ const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_35.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole,m.imageDisclosure]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole,m.imageDisclosure]));assert.equal(s.fee,undefined);assert.equal(s.visitNotes.length,(r.before.visitNotes||[]).length+1);}
+ const f=find('北千住fuji');assert.deepEqual(f.menu.map(m=>m.price),['1,980円（税込）','1,480円（税込）','6,000円（税込）']);assert.ok(f.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));const d=find('寿司と炭火 大地');assert.deepEqual(d.menu.map(m=>m.price),['1,620円（税込・テイクアウト）',undefined,undefined]);assert.match(d.address,/101/);const t=find('TAVETALINA');assert.ok(t.menu.every(m=>m.price===undefined));assert.match(t.hours,/火曜休/);assert.match(t.dist,/3分/);
  });
