@@ -237,10 +237,7 @@
     if (spot.businessStatus === 'reported_closed') {
       return '<section class="dp-card dp-visitor-notes dp-visitor-notes--warning">'
         + '<p class="dp-visitor-note-text">' + C.escapeHtml(C.t('detail.closed_warning')) + '</p>'
-        + (spot.businessStatusSource && /^https:\/\//i.test(spot.businessStatusSource)
-          ? '<a class="dp-dish-source" href="' + C.escapeHtml(spot.businessStatusSource)
-            + '" target="_blank" rel="noopener noreferrer">' + C.escapeHtml(C.t('detail.check_source')) + '</a>'
-          : '') + '</section>';
+         + '</section>';
     }
     var notes = [];
     (Array.isArray(spot.visitNotes) ? spot.visitNotes : []).forEach(function(item) {

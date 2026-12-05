@@ -158,7 +158,7 @@ test('reported-closed venue has a warning and is not shown as an active menu', (
     visitNotes: [{ text: 'Open early', i18n: { ja: 'Open early' } }],
   });
   assert.match(html, /閉店情報あり/);
-  assert.match(html, /閉店情報の出典/);
+  assert.doesNotMatch(html, /閉店情報の出典|tabelog\.com|<a\b/);
   assert.doesNotMatch(html, /dp-menu-carousel|Historical breakfast|Open early/);
 });
 
@@ -759,4 +759,84 @@ test('batch 02 removes generic time and duplicate prices from source while retai
   for(const [lang,value] of Object.entries(fixture.visitNotes[0].i18n)) {
     const html=renderShop(fixture,lang);assert.ok(html.includes(value));assert.doesNotMatch(html,/dp-menu-head/);
   }
+});
+
+
+// 观光禁外链：使用真实三类渲染器与完整数据，不把地图服务强制署名算作已验收。
+function noVisitorExternal(html, label) {
+  assert.doesNotMatch(html, /https?:\/\/|www\.[a-z0-9.-]+\.[a-z]{2,}|<iframe\b|(?:href|action|formaction)\s*=\s*["'](?:\/\/|[a-z][a-z0-9+.-]*:)/i, label);
+}
+function actualDetailHarness(type, lang) {
+  const attrs = new Map();
+  const article = { innerHTML: '', getAttribute:k=>attrs.get(k), setAttribute:(k,v)=>attrs.set(k,v), addEventListener(){} };
+  const document = { title:'PIXEL TETSUDO', getElementById:id=>id==='articleContainer'?article:null, querySelectorAll:()=>[], querySelector:()=>null, addEventListener(){} };
+  const window = { currentLang:lang, t:k=>k };
+  const sandbox = { window, document };
+  execute('js/tourism-type.js',sandbox);
+  execute('js/tourism-core.js',sandbox);
+  let render;
+  window.TourismDetailCore.start = fn=>{render=fn;};
+  execute('js/tourism-'+type+'.js',sandbox);
+  assert.equal(typeof render,'function');
+  return { render(spot){article.innerHTML='';render(spot,'Test');return article.innerHTML;}, core:window.TourismDetailCore, typeOf:window.TourismType.getSpotType };
+}
+test('三类观光详情的全部现役记录与四语均不输出外部内容链接（不含地图服务强制署名）',()=>{
+  const {spots}=JSON.parse(source('data/core/tourism_data.json'));
+  let count=0;
+  for(const lang of ['ja','zh','en','ko']){
+    const harness=Object.fromEntries(['spot','shop','event'].map(type=>[type,actualDetailHarness(type,lang)]));
+    for(const spot of spots){
+      const type=harness.spot.typeOf(spot);
+      const html=harness[type].render(spot);
+      assert.ok(html.includes('article-content--'+type),spot.name);
+      noVisitorExternal(html,lang+' '+spot.name);
+      count++;
+    }
+    const event=harness.event.render({name:'Festival',tags:['event'],nextDate:{ja:'次回開催'},nextDateTime:[{start:'2027-01-01',end:'2027-01-01',allDay:true}],pastEditions:[{num:1,date:'2026-01-01'}],videos:[{videoId:'test_video',title:{ja:'Video'}}],tips:['Tip']});
+    assert.match(event,/edition-next-date/);assert.match(event,/2026\/01\/01/);assert.match(event,/btn-add-calendar/);assert.match(event,/Tip/);noVisitorExternal(event,lang);
+    const videoOnly=harness.event.render({name:'Video-only',tags:['event'],videos:[{videoId:'test_video',title:{ja:'Video'}}],tips:['Retained tip']});
+    assert.match(videoOnly,/Retained tip/);assert.doesNotMatch(videoOnly,/video-list|video-frame|edition-list/);
+    const closed=harness.shop.render({name:'Closed',tags:['food'],businessStatus:'reported_closed',businessStatusSource:'https://example.invalid/notice',menu:[{item:'Old menu',price:'500円'}]});
+    assert.match(closed,/dp-visitor-notes--warning/);assert.doesNotMatch(closed,/Old menu/);noVisitorExternal(closed,lang);
+  }
+  assert.equal(count,spots.length*4);assert.equal(spots.length,502);
+});
+test('来源字段保留，交通字段分离，所有公开观光文案不含网址',()=>{
+ const {spots}=JSON.parse(source('data/core/tourism_data.json'));
+ const s=spots.find(x=>x.name==='焼小籠包 ぎょうざ 樹苞 六町本店');
+ assert.equal(s.dist,'つくばエクスプレス六町駅から徒歩約10分');assert.equal(s.distSource,'https://kibou-tutumu.com/');
+ const archive=JSON.parse(source('data/core/tourism_external_link_audit_batch15.json'));
+ assert.equal(archive.records.length,1);assert.deepEqual(archive.records[0].after,s);
+ assert.equal(archive.records[0].before.dist,s.dist+' ＨＰ： '+s.distSource);
+ const allowed=/^spot\.(?:floorGuideSources\.\[\]|menu\.\[\]\.sourceUrl|highlights\.\[\]\.source(?:Url)?|imageSource|distSource)$/;
+ function walk(value,key,name){
+   if(typeof value==='string'&&/(?:https?:\/\/|www\.)/i.test(value))assert.match(key,allowed,name+' '+key);
+   else if(value&&typeof value==='object')for(const [k,v] of Object.entries(value))walk(v,key+'.'+(Array.isArray(value)?'[]':k),name);
+ }
+ for(const spot of spots)walk(spot,'spot',spot.name);
+ assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length,93);
+ assert.equal(spots.find(s=>s.name==='足立の花火').videos.length,2);
+});
+test('图库弹窗保留图片、图注、价格及计数，但不向游客输出图片来源网址',()=>{
+ for(const lang of ['ja','zh','en','ko']){
+   function element(){const nodes=new Map();return {innerHTML:'',textContent:'',classList:{add(){},remove(){},contains(){return false;}},style:{},addEventListener(){},setAttribute(){},appendChild(){},querySelector(key){if(!nodes.has(key))nodes.set(key,element());return nodes.get(key);},nodes};}
+   let overlay;
+   const document={createElement:()=>element(),addEventListener(){},body:element()};
+   document.body.appendChild=e=>{overlay=e;};
+   const window={currentLang:lang,t:k=>k};
+   execute('js/tourism-type.js',{window,document});execute('js/tourism-core.js',{window,document});
+   const spot={name:'Gallery',image:'../images/観光地/Gallery.jpg',imageSource:'https://example.invalid/photo',fee:'500円',menu:[{item:'Dish',img:'../images/料理/dish.jpg',price:'800円'}],tags:['food']};
+   window.TourismDetailCore.galleryOpenForSpot(spot,0);
+   assert.equal(overlay.querySelector('.tgl-img').src,spot.image);
+   assert.equal(overlay.querySelector('.tgl-caption').textContent,'Gallery');
+   assert.equal(overlay.querySelector('.tgl-count').textContent,'1 / 2');
+   assert.equal(overlay.querySelector('.tgl-price').textContent,'500円');
+   assert.doesNotMatch(overlay.innerHTML,/tgl-source|https?:\/\//);
+   assert.ok(!overlay.nodes.has('.tgl-source'));
+   window.TourismDetailCore.galleryOpenForSpot(spot,1);
+   assert.equal(overlay.querySelector('.tgl-img').src,spot.menu[0].img);
+   assert.equal(overlay.querySelector('.tgl-caption').textContent,'Dish');
+   assert.equal(overlay.querySelector('.tgl-price').textContent,'800円');
+   assert.equal(spot.imageSource,'https://example.invalid/photo');
+ }
 });

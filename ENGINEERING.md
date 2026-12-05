@@ -79,6 +79,7 @@ Supabase 时刻表数据代表公布计划：修订版本、生效日期、运�
 - `LineCard`、`DataState`、`OperatorFilterBar`、`ThroughChip`、`TransferBadge` 和
   `TourismDetailCore` 拥有各自内部 DOM 与行为。
 - 页面控制器只组装能力，不复制业务算法，也不修补组件内部。
+- 观光页面禁止用户可见的外部 URL、站外跳转及提供跳转的第三方播放器；来源、官网、视频 ID、图像出处保留于 canonical 或审计资料。站内导航、地图功能及正常技术请求保留。地图服务商强制版权署名须遵守许可；在找到同时满足许可与禁外链规则的方案前，保留既有必要署名并明确标为发布阻碍，不宣称零外链验收通过。
 - `RouteSearch` 拥有拓扑搜索，`RouteTimetable` 拥有计划接续时间，`SearchUI` 拥有交互。
 - `DataFusion` 拥有来源融合，`TrainPositionEstimator` 拥有计划位置推定，
   `RunningChainResolver` 拥有有证据的运行链，`TrainVehicle` 拥有车型/图片解析。

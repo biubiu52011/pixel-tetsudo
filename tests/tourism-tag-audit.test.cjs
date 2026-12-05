@@ -164,6 +164,7 @@ test('actual homepage recommendation cards generate canonical links in all four 
     window.SightseeingModule.init({station,lang:'ja'});
     for(const lang of languages) {
       window.SightseeingModule.setLang(lang);
+      assert.doesNotMatch(grid.innerHTML, /https?:\/\/|www\.[a-z0-9.-]+\.[a-z]{2,}|<iframe\b|(?:href|action|formaction)\s*=\s*["'](?:\/\/|[a-z][a-z0-9+.-]*:)/i,lang+' batch '+offset);
       const links=[...grid.innerHTML.matchAll(/<a href="([^"]+)" class="sm-card/g)].map(m=>new URL(m[1],'https://example.invalid/pages/'));
       assert.equal(links.length,active.length,lang+' batch '+offset);
       const expected=new Map(active.map(s=>[s.id||s.tourismId||s.name,s]));

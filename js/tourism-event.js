@@ -1,7 +1,7 @@
 /*
  * Tourism Detail - Event 活动独立详情页
- * 专属样式：開催時期优先（快速条第一槽）+ 入場料信息网格 + 正文 紹介→情報→歴代開催・映像→地図
- * 活动详情包含历届举办时间、视频、下一次举办信息和日历下载；无数据时回退原 tips。
+ * 专属样式：開催時期优先（快速条第一槽）+ 入場料信息网格 + 正文 紹介→情報→歴代開催→地図
+ * 活动详情包含历届举办时间、下一次举办信息和日历下载；无数据时回退原 tips。
  */
 (function() {
   "use strict";
@@ -105,11 +105,11 @@
       + periodRow + extra + feeRow + ctx.addressRow + '</div></div>';
   }
 
-  // 歴代開催・映像板块：有 pastEditions/videos 时替代原 tips；都没有则回退原 tips
+  // 歴代開催・映像板块：有 pastEditions/nextDate 时替代原 tips；都没有则回退原 tips
   function buildEditionsSection(spot) {
     var hasEditions = Array.isArray(spot.pastEditions) && spot.pastEditions.length > 0;
-    var hasVideos = Array.isArray(spot.videos) && spot.videos.length > 0;
-    if (!hasEditions && !hasVideos) {
+    // 外部视频保留在资料层；不加载可能提供站外跳转的第三方播放器。
+    if (!hasEditions && !spot.nextDate) {
       return C.buildTipsHtml(spot, 'detail.tips');
     }
     var items = '';
@@ -134,17 +134,6 @@
           + '</div>';
       }).join('') + '</div>';
     }
-    if (hasVideos) {
-      items += '<div class="video-list">' + spot.videos.map(function(v) {
-        var title = pickI18n(v.title);
-        var embedUrl = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.videoId);
-        var watchUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.videoId);
-        return '<div class="video-item">'
-          + '<div class="video-title"><a href="' + C.escapeHtml(watchUrl) + '" target="_blank" rel="noopener noreferrer">' + C.escapeHtml(title) + '</a></div>'
-          + '<div class="video-frame"><iframe src="' + embedUrl + '" title="' + C.escapeHtml(title) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
-          + '</div>';
-      }).join('') + '</div>';
-    }
     return '<div class="article-section"><h3 class="section-heading">' + C.t('detail.past_editions') + '</h3>' + items + '</div>';
   }
 
@@ -154,7 +143,7 @@
     var quickInfo = buildQuickInfo(ctx);
     var infoHtml = buildInfoGrid(ctx);
     var tipsHtml = buildEditionsSection(spot);
-    if ((spot.pastEditions && spot.pastEditions.length) || (spot.videos && spot.videos.length)) {
+    if ((spot.pastEditions && spot.pastEditions.length) || spot.nextDate) {
       tipsHtml += C.buildTipsHtml(spot, 'detail.tips');
     }
     var body = ctx.aboutSection + infoHtml + tipsHtml + ctx.mapSection

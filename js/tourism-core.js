@@ -853,8 +853,6 @@
     ov.querySelector('.tgl-caption').textContent = it.label || '';
     ov.querySelector('.tgl-price').textContent = it.price || '';
     ov.querySelector('.tgl-count').textContent = (idx + 1) + ' / ' + items.length;
-    var srcEl = ov.querySelector('.tgl-source');
-    srcEl.textContent = it.source ? (t('detail.image_source') + ': ' + it.source) : '';
     var thumbs = ov.querySelector('.tgl-thumbs');
     thumbs.innerHTML = '';
     for (var i = 0; i < items.length; i++) {
@@ -900,7 +898,6 @@
       + '<div class="tgl-foot">'
       + '<span class="tgl-count"></span>'
       + '<div class="tgl-thumbs"></div>'
-      + '<span class="tgl-source"></span>'
       + '</div>';
     document.body.appendChild(ov);
     galleryState.overlay = ov;
@@ -935,7 +932,7 @@
     document.body.classList.add('tgl-lock');
   }
 
-  // 从 spot 组装图集：主图(index 0) + 菜单图（图注/来源/徽章随图切换）
+  // 从 spot 组装图集：主图(index 0) + 菜单图（图注/徽章随图切换；出处仅保留在数据中）
   function galleryItemsForSpot(spot) {
     var items = [];
     var name = getSpotName(spot);
@@ -944,13 +941,13 @@
     var badgeClass = 'type-badge--' + type;
     if (spot.image) {
       var feeText = (spot.fee_i18n && spot.fee_i18n[state.lang]) || spot.fee || '';
-      items.push({ src: spot.image, label: name, name: name, badge: badge, badgeClass: badgeClass, source: spot.imageSource || '', price: feeText });
+      items.push({ src: spot.image, label: name, name: name, badge: badge, badgeClass: badgeClass, price: feeText });
     }
     var menu = spot.menu || [];
     for (var i = 0; i < menu.length; i++) {
       if (menu[i] && menu[i].img) {
         var itemText = (spot.menu_i18n && spot.menu_i18n[i] && spot.menu_i18n[i][state.lang]) || menu[i].item || '';
-        items.push({ src: menu[i].img, label: itemText, name: name, badge: badge, badgeClass: badgeClass, source: spot.imageSource || '', price: menu[i].price || '' });
+        items.push({ src: menu[i].img, label: itemText, name: name, badge: badge, badgeClass: badgeClass, price: menu[i].price || '' });
       }
     }
     return items;
