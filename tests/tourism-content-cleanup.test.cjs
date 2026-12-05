@@ -84,8 +84,8 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(data.spots.length,501);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,381);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,117);
- assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,155);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,120);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,147);
 });
 
 
@@ -155,4 +155,9 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
  test('batch27 wrong-shop menu attribution, official green curry identity and corrected business data',()=>{
  const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_27.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.equal(s.fee,undefined);if(r.name!=='東京スパイスハウス'){assert.deepEqual(s.menu_i18n,r.before.menu_i18n);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.ok(s.menu.every(m=>m.price===undefined));}}
  const x=find('東京スパイスハウス');assert.equal(x.menu.length,1);assert.equal(x.menu[0].item,'オーナー特製グリーンカレー');assert.equal(x.menu[0].sourceType,'official');assert.equal(x.menu[0].price,undefined);assert.equal(x.menu[0].coverRole,'shop');assert.match(x.hours,/日曜はスパイス販売/);assert.match(find('札幌軒').desc,/「肉丼」/);assert.match(find('喫茶 蔵').hours,/月・火休/);
+ });
+
+ test('batch28 dated course, brewpub official menu identities and historical takeaway prices',()=>{
+ const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_28.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));}
+ const k=find('獣肉酒家　米とサーカス');assert.equal(k.menu[2].price,'2,980円（2名～・飲み放題別）');assert.equal(k.menu[2].sourceType,'official');assert.ok(k.menu.slice(0,2).every(m=>m.price===undefined));const n=find('中野ビール工房');assert.match(n.hours,/月曜休/);assert.ok(n.menu.every(m=>m.sourceType==='official'&&m.price===undefined));assert.doesNotMatch(n.desc,/500円/);const t=find('TAMBOURIN CURRY＆BAR');assert.ok(t.menu.every(m=>m.price===undefined));assert.equal(t.bestTime,undefined);assert.equal(t.bestTime_i18n,undefined);assert.match(t.hours,/中休み/);
  });
