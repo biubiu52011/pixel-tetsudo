@@ -13511,17 +13511,14 @@
       "menu": [
         {
           "item": "もりそば",
-          "price": "700円",
           "img": "../images/料理/神田まつや_90_もりそば.jpg"
         },
         {
           "item": "ごまそば",
-          "price": "935円",
           "img": "../images/料理/神田まつや_91_ごまそば.jpg"
         },
         {
           "item": "すだちかけ",
-          "price": "1,210円",
           "img": "../images/料理/神田まつや_92_すだちかけ.jpg"
         }
       ],
@@ -17297,20 +17294,14 @@
         35.66923511622655,
         139.7358349302738
       ],
-      "dist": "千代田線 赤坂駅 徒歩6分",
+      "dist": "千代田線 赤坂駅7番出口 徒歩5分",
       "desc": "DEEN池森秀一さんが営む創作蕎麦店。黒胡椒とネギたっぷりの「革命つけそば」が驚くほど美味。",
       "tags": [
         "all",
         "food"
       ],
       "image": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
-      "hours": {
-        "ja": "火～土 11:00～20:00（月・日・祝休）",
-        "zh": "周二～六 11:00–20:00（周一、日、祝休）",
-        "en": "Tue–Sat 11:00–20:00 (closed Mon, Sun, hol)",
-        "ko": "화~토 11:00~20:00 (월·일·공휴 휴무)"
-      },
-      "fee": "そば 1,200円〜",
+      "hours": "火～土 11:00～20:00（LO19:30）、日・月・祝休",
       "name_i18n": {
         "ja": "SOBA CAFE IKEMORI 赤坂",
         "zh": "SOBA CAFE IKEMORI 赤坂",
@@ -17324,36 +17315,39 @@
         "ko": "DEEN 이케모리 슈이치 씨가 경영하는 창작 소바집. 검은 후추와 파 가득한 \"혁명 붙어 소바\"가 놀라울 만큼 맛있음."
       },
       "hours_i18n": {
-        "ja": "火～土 11:00～20:00（月・日・祝休）",
-        "zh": "周二～六 11:00–20:00（周一、日、祝休）",
-        "en": "Tue–Sat 11:00–20:00 (closed Mon, Sun, hol)",
-        "ko": "화~토 11:00~20:00 (월·일·공휴 휴무)"
+        "ja": "火～土 11:00～20:00（LO19:30）、日・月・祝休",
+        "zh": "周二至周六11:00–20:00（最后点餐19:30），周日、周一及节假日休息",
+        "en": "Tue–Sat 11:00–20:00 (LO 19:30); closed Sun, Mon and public holidays.",
+        "ko": "화~토 11:00~20:00(LO19:30), 일·월·공휴일 휴무"
       },
-      "fee_i18n": {
-        "ja": "そば 1,200円〜",
-        "zh": "荞麦面 1,200日元起",
-        "en": "Soba from ¥1,200",
-        "ko": "소바 1,200엔~"
-      },
-      "address": "東京都港区赤坂6-10-4",
+      "address": "東京都港区赤坂6-10-4 1F",
       "menu": [
         {
           "item": "もりそば",
-          "price": "1,200円",
+          "price": "1,300円（税込）",
           "cover": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://soba-cafe.jp/pdf/sobacafe_AKASAKA.pdf",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "革命つけそば",
-          "price": "1,400円",
+          "price": "1,500円（税込）",
           "cover": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://soba-cafe.jp/pdf/sobacafe_AKASAKA.pdf",
+          "verifiedAt": "2026-12-06"
         },
         {
-          "item": "池森セレクト",
-          "price": "1,600円",
+          "item": "池森セレクトセット",
+          "price": "1,700円（税込）",
           "cover": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://soba-cafe.jp/pdf/sobacafe_AKASAKA.pdf",
+          "verifiedAt": "2026-12-06"
         }
       ],
       "menu_i18n": [
@@ -17370,10 +17364,21 @@
           "ko": "혁명 츠케소바"
         },
         {
-          "ja": "池森セレクト",
-          "zh": "池森精选",
-          "en": "Ikemori Select",
-          "ko": "이케모리 셀렉트"
+          "ja": "池森セレクトセット",
+          "zh": "池森精选套餐",
+          "en": "Ikemori Select Set",
+          "ko": "이케모리 셀렉트 세트"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "予約不可。池森セレクトセットは4種類のつゆから2種類を選択。",
+          "i18n": {
+            "ja": "予約不可。池森セレクトセットは4種類のつゆから2種類を選択。",
+            "zh": "不接受预约；池森精选套餐可从4种蘸汁中选择2种。",
+            "en": "Reservations not accepted. The Ikemori Select Set includes a choice of two of four dipping sauces.",
+            "ko": "예약 불가. 이케모리 셀렉트 세트는 4종 소스 중 2종 선택."
+          }
         }
       ]
     },
@@ -34001,8 +34006,7 @@
       ],
       "image": "../images/観光地/食堂ソラノシタ.jpg",
       "bestTime": "ランチ後のカフェタイム",
-      "hours": "11:00~21:00 （LO20:00）",
-      "fee": "定食・丼 715円〜",
+      "hours": "11:00～22:00（施設休館日・年末年始休、貸切時は一般営業休止）",
       "name_i18n": {
         "ja": "食堂ソラノシタ",
         "zh": "天空之下食堂",
@@ -34016,16 +34020,10 @@
         "ko": "'고메츠야 계란 푸딩'은 상품명 그대로 고메츠야 계란을 쓴 하얀 푸딩. 홋카이도산 쌀을 주사료로 키운 닭의 계란으로 생것은 노른자가 옅은 노란색, 열을 가하면 순백색으로 완성되는 것이 특징. 홋카이도의 쌀이 키워 낸 '기적의 계란'이라고도 해요. 부드럽고 연한 단맛, 진한 감칠맛, 영양가도 높은 고메츠야 계란의 장점을 살린 푸딩 반죽. 병 바닥에 가라앉은 캐러멜은 쓴맛을 최대한 억제한 부드러운 맛으로 후루룩 먹을 수 있는 가벼운 식감도 매력이에요. 식후 디저트는 물론 런치 타임의 북적임이 가라앉을 무렵 창가 특등석에서 카페 타임을 즐기는 것도 일미. 하얀 푸딩이 드물다 보니 선물이나 기념품으로 사 가는 사람도 많고 오픈 초기부터 뿌리 깊은 팬에게 사랑받고 있어요."
       },
       "hours_i18n": {
-        "ja": "11:00~21:00 （LO20:00）",
-        "zh": "11:00~21:00 （LO20:00）",
-        "en": "11:00~21:00 （LO20:00）",
-        "ko": "11:00~21:00 （LO20:00）"
-      },
-      "fee_i18n": {
-        "ja": "定食・丼 715円〜",
-        "zh": "定食・盖饭 715日元起",
-        "en": "Teishoku & bowl from ¥715",
-        "ko": "정식·덮밥 715엔~"
+        "ja": "11:00～22:00（施設休館日・年末年始休、貸切時は一般営業休止）",
+        "zh": "11:00–22:00（设施闭馆日及年末年初休息，包场时暂停普通营业）",
+        "en": "11:00–22:00; closed on facility closure days and year-end/New Year, and for private events.",
+        "ko": "11:00~22:00(시설 휴관일·연말연시 휴무, 대관 시 일반 영업 중단)"
       },
       "bestTime_i18n": {
         "ja": "ランチ後のカフェタイム",
@@ -34037,30 +34035,45 @@
       "menu": [
         {
           "item": "あだち菜うどん（ごぼう天ぷら付）",
-          "price": "715円",
-          "img": "../images/料理/食堂ソラノシタ_0_あだち菜うどん（ごぼう天ぷら付）.jpg"
+          "price": "770円（税込）",
+          "img": "../images/料理/食堂ソラノシタ_0_あだち菜うどん（ごぼう天ぷら付）.jpg",
+          "sourceType": "official",
+          "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "本日の給食",
-          "price": "748円",
+          "price": "935円（税込）",
           "cover": "../images/観光地/食堂ソラノシタ.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "食堂のカレーライス",
-          "price": "770円",
-          "img": "../images/料理/食堂ソラノシタ_2_食堂のカレーライス.jpg"
+          "price": "880円（税込）",
+          "img": "../images/料理/食堂ソラノシタ_2_食堂のカレーライス.jpg",
+          "sourceType": "official",
+          "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
+          "verifiedAt": "2026-12-06"
         },
         {
-          "item": "合挽きハンバーグカレー",
-          "price": "1,078円",
-          "img": "../images/料理/食堂ソラノシタ_3_合挽きハンバーグカレー.jpg"
+          "item": "ハンバーグカレー",
+          "price": "1,100円（税込）",
+          "img": "../images/料理/食堂ソラノシタ_3_合挽きハンバーグカレー.jpg",
+          "sourceType": "official",
+          "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "本日の豆皿定食",
-          "price": "1,485円",
+          "price": "1,485円（税込）",
           "cover": "../images/観光地/食堂ソラノシタ.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
+          "verifiedAt": "2026-12-06"
         }
       ],
       "menu_i18n": [
@@ -34083,8 +34096,8 @@
           "ko": "카레라이스"
         },
         {
-          "ja": "合挽きハンバーグカレー",
-          "zh": "混合肉汉堡排咖喱",
+          "ja": "ハンバーグカレー",
+          "zh": "汉堡排咖喱",
           "en": "Hamburg steak curry",
           "ko": "함버그 카레"
         },

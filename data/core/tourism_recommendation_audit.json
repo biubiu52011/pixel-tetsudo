@@ -1,12 +1,12 @@
 {
   "asOf": "2026-11-09",
-  "methodology": "A menu item is official-source reviewed only when its title and any displayed price are backed by a specific primary-source URL. visitNotes contains historical practical visit conditions and individually reviewed corrections; see batch05 and batch06 review archives. Other legacy notes are archived in tourism_content_cleanup_batch04.json for later classification. Existing offers without provenance remain unverified. Cover images alone do not establish product identity or availability. noteOnly is the historical metric for shops with no recommendation items, regardless of whether they have visitNotes. Confirmed permanently closed locations are removed from the active catalog; historical records are retained only in tourism_permanent_closure_archive.json. Batch07 reclassifies Noe Cafe gallery and archives obsolete café information; unconfirmed Kuroneko-sha status is not a confirmed closure. Batch11 reclassifies Golden Gai as a district; its visitor guidance is displayed in spot tips, not shop visitNotes. Batches 13–15 remove the remote-only language school, reclassify Big-O as an attraction of its parent amusement park, and merge the monument into its temple. These are not permanent closures. Batch16 verifies six Asakusa Juraku and seven dated Jagi menu items, archives two unconfirmed Jagi legacy recommendations and removes unverified in-store price claims for TEMARU (delivery prices not equivalent). Batch15 migrates three Galaxcity menu duplicates to verified highlights and reviews four published Bar Brass menu prices. Distinct same-address businesses retained. Batch17 reviews published Tsutsui and Iseju menu items and access conditions; Obana menu prices remain unverified. Batch18 reviews published Nair, Manriki and Maguro Mart menu items and access conditions; explicit tax-exclusive prices and minimum ordering conditions preserved. Batch19 reviews three store-managed Sakana-ya lunch menu prices (tax inclusive), preserves unverified items, clarifies Nagami access and Ogawa Square visitor tips. Batch20 verifies Tamazushi and Matsumotoro prices, and Pelican Cafe menu names without prices; replaces an unconfirmed legacy toast with the official fruit sandwich, retaining the original record in the batch archive. Batch21 verifies Gin no Tou three menu prices and Guraku taiyaki name and adult experience fee; no public taiyaki retail price, Kanda Matsuya prices remain unverified. G0/G1/G2-06–09 staging: reconcile current catalog names, menu provenance counts and visitNotes, preserving historical methodology date and unrelated photo status. Statistics are derived from staged data, not a new source verification.",
+  "methodology": "A menu item is official-source reviewed only when its title and any displayed price are backed by a specific primary-source URL. visitNotes contains historical practical visit conditions and individually reviewed corrections; see batch05 and batch06 review archives. Other legacy notes are archived in tourism_content_cleanup_batch04.json for later classification. Existing offers without provenance remain unverified. Cover images alone do not establish product identity or availability. noteOnly is the historical metric for shops with no recommendation items, regardless of whether they have visitNotes. Confirmed permanently closed locations are removed from the active catalog; historical records are retained only in tourism_permanent_closure_archive.json. Batch07 reclassifies Noe Cafe gallery and archives obsolete café information; unconfirmed Kuroneko-sha status is not a confirmed closure. Batch11 reclassifies Golden Gai as a district; its visitor guidance is displayed in spot tips, not shop visitNotes. Batches 13–15 remove the remote-only language school, reclassify Big-O as an attraction of its parent amusement park, and merge the monument into its temple. These are not permanent closures. Batch16 verifies six Asakusa Juraku and seven dated Jagi menu items, archives two unconfirmed Jagi legacy recommendations and removes unverified in-store price claims for TEMARU (delivery prices not equivalent). Batch15 migrates three Galaxcity menu duplicates to verified highlights and reviews four published Bar Brass menu prices. Distinct same-address businesses retained. Batch17 reviews published Tsutsui and Iseju menu items and access conditions; Obana menu prices remain unverified. Batch18 reviews published Nair, Manriki and Maguro Mart menu items and access conditions; explicit tax-exclusive prices and minimum ordering conditions preserved. Batch19 reviews three store-managed Sakana-ya lunch menu prices (tax inclusive), preserves unverified items, clarifies Nagami access and Ogawa Square visitor tips. Batch20 verifies Tamazushi and Matsumotoro prices, and Pelican Cafe menu names without prices; replaces an unconfirmed legacy toast with the official fruit sandwich, retaining the original record in the batch archive. Batch21 verifies Gin no Tou three menu prices and Guraku taiyaki name and adult experience fee; no public taiyaki retail price, Kanda Matsuya prices remain unverified. G0/G1/G2-06–09 staging: reconcile current catalog names, menu provenance counts and visitNotes, preserving historical methodology date and unrelated photo status. Statistics are derived from staged data, not a new source verification. G0/G1/G2-11 reviews Akasaka IKEMORI and Sora-no-Shita published menu prices; removes unsupported Kanda Matsuya numeric prices, retaining the legacy items.",
   "totals": {
     "shops": 271,
-    "notes": 88,
-    "verified": 82,
-    "unverified": 303,
-    "reviewedShops": 24,
+    "notes": 89,
+    "verified": 90,
+    "unverified": 295,
+    "reviewedShops": 26,
     "reportedClosed": 0,
     "noteOnly": 145
   },
@@ -433,11 +433,13 @@
     },
     {
       "name": "SOBA CAFE IKEMORI 赤坂",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 3,
-      "visitorNotes": 0,
-      "officialUrls": []
+      "status": "source_reviewed",
+      "officialItems": 3,
+      "legacyItems": 0,
+      "visitorNotes": 1,
+      "officialUrls": [
+        "https://soba-cafe.jp/pdf/sobacafe_AKASAKA.pdf"
+      ]
     },
     {
       "name": "BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ",
@@ -2025,11 +2027,13 @@
     },
     {
       "name": "食堂ソラノシタ",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 5,
+      "status": "source_reviewed",
+      "officialItems": 5,
+      "legacyItems": 0,
       "visitorNotes": 0,
-      "officialUrls": []
+      "officialUrls": [
+        "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/"
+      ]
     },
     {
       "name": "鮨よし",

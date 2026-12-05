@@ -17,3 +17,13 @@ test('reviewed workshop location and access information stays consistent',()=>{
  const t=find('浅草たい焼き工房 求楽');assert.match(t.visitNotes[0].text,/2～6名/);
  for(const x of [h,g,t])for(const n of x.visitNotes){assert.equal(n.text,n.i18n.ja);for(const l of ['ja','zh','en','ko'])assert.ok(n.i18n[l]);}
 });
+
+
+test('batch11 published prices and unsupported legacy prices',()=>{
+ const archive=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_11.json'));
+ for(const [name,prices] of [['SOBA CAFE IKEMORI 赤坂',['1,300円（税込）','1,500円（税込）','1,700円（税込）']],['食堂ソラノシタ',['770円（税込）','935円（税込）','880円（税込）','1,100円（税込）','1,485円（税込）']]]){
+  const s=find(name);assert.deepEqual(s.menu.map(m=>m.price),prices);assert.ok(s.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.verifiedAt));assert.equal(s.fee,undefined);assert.equal(s.fee_i18n,undefined);assert.equal(s.menu.length,s.menu_i18n.length);
+ }
+ const kan=find('神田まつや');assert.ok(kan.menu.every(m=>m.price===undefined&&!m.sourceType));assert.ok(kan.fee);for(const r of archive.records){const s=find(r.after.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.deepEqual(s.menu.map(m=>[m.img,m.cover]),r.before.menu.map(m=>[m.img,m.cover]));}
+ const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));const w={window:{}};vm.runInNewContext(read('js/tourism-type.js'),w);const shops=data.spots.filter(s=>w.window.TourismType.getSpotType(s)==='shop');assert.equal(audit.shops.length,shops.length);for(const s of shops){const e=audit.shops.find(x=>x.name===s.name);const official=(s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl);assert.ok(e,s.name);assert.equal(e.officialItems,official.length,s.name);assert.equal(e.legacyItems,(s.menu||[]).length-official.length,s.name);assert.equal(e.visitorNotes,(s.visitNotes||[]).length,s.name);}
+});
