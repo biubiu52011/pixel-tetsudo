@@ -1,0 +1,666 @@
+{
+  "batch": "G0/G1/G2-31",
+  "asOf": "2026-12-06",
+  "base": "156b1ed62916820481be208cb393a31338cb3276",
+  "status": "staging_review",
+  "summary": {
+    "locations": 501,
+    "changed": 3,
+    "menu": 379,
+    "official": 127,
+    "unverified": 252,
+    "unverifiedPriced": 120,
+    "visitNotes": 119
+  },
+  "records": [
+    {
+      "index": 470,
+      "name": "鮨よし",
+      "before": {
+        "name": "鮨よし",
+        "coord": [
+          35.7736928,
+          139.8005318
+        ],
+        "dist": "東武スカイツリーライン梅島駅から徒歩約2分",
+        "desc": "創業30余年。先代の看板を背負い、現在は二代目の松村光朗さんとお母様がにこやかに迎えてくれます。ホワイトボードにびっしり書かれたメニューに加え、壁の短冊貼りの多いこと。目移りしながら旬のおいしいものを選ぶひとときは、気取らない町寿司ならではの魅力です。「もっと気軽に近所の寿司屋さんで寿司を食べてもらいたい」と松村さん。その思いもあって、良心的な価格帯で提供する心意気。先代から受け継いだ確かな仕入れができる強みを活かし、納得いくまで江戸前の仕事に徹しています。自慢のネタは数あれど、直前まで煮汁に浸かった煮穴子の握りは格別。ツメをあえて塗らず、柚子を香らせて出すのが松村さん流。煮汁を含んだみずみずしい食べ心地に、ただただおいしいと思わせる、これぞ寿司職人の技です。「酒の肴や一品料理がやたらと多いのは、先代が大の酒好きだったから」。そう語る松村さんもまたお酒をこよなく愛し、自らの足と舌で見つけた佳酒を揃えて楽しませてくれます。たとえば熱燗４種呑み比べセットは、冷めないように２種ずつ出し、日本酒や燗酒になじみのない人にも好評です。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/鮨よし.jpg",
+        "bestTime": "夜の部",
+        "hours": "12:00〜13:00（平日のみ）、17:00〜22:00",
+        "fee": "にぎり 1,000円〜",
+        "name_i18n": {
+          "ja": "鮨よし",
+          "zh": "寿司好",
+          "en": "Sushi Yosh",
+          "ko": "스시 요시"
+        },
+        "desc_i18n": {
+          "ja": "創業30余年。先代の看板を背負い、現在は二代目の松村光朗さんとお母様がにこやかに迎えてくれます。ホワイトボードにびっしり書かれたメニューに加え、壁の短冊貼りの多いこと。目移りしながら旬のおいしいものを選ぶひとときは、気取らない町寿司ならではの魅力です。「もっと気軽に近所の寿司屋さんで寿司を食べてもらいたい」と松村さん。その思いもあって、良心的な価格帯で提供する心意気。先代から受け継いだ確かな仕入れができる強みを活かし、納得いくまで江戸前の仕事に徹しています。自慢のネタは数あれど、直前まで煮汁に浸かった煮穴子の握りは格別。ツメをあえて塗らず、柚子を香らせて出すのが松村さん流。煮汁を含んだみずみずしい食べ心地に、ただただおいしいと思わせる、これぞ寿司職人の技です。「酒の肴や一品料理がやたらと多いのは、先代が大の酒好きだったから」。そう語る松村さんもまたお酒をこよなく愛し、自らの足と舌で見つけた佳酒を揃えて楽しませてくれます。たとえば熱燗４種呑み比べセットは、冷めないように２種ずつ出し、日本酒や燗酒になじみのない人にも好評です。",
+          "zh": "创业30余年。二代目松村光朗与母亲笑盈盈地迎客。写满白板的菜单加上墙上密密的纸条，看花眼挑选当季美味，正是毫不拘束的街坊寿司店独有的魅力。\"希望大家更轻松地在附近的寿司店吃寿司\"，松村说。这份心意也体现在良心的价位上。活用从先代继承的可靠进货渠道，一心一意把江户前的手艺做到极致。拿手好货虽多，浸在煮汁里直到上桌前、入口水润的煮穴子握寿司格外出色——故意不涂酱汁，以柚香提味，正是松村流的做法。满是煮汁的湿润口感让人只想说好吃，这就是寿司职人的技艺。\"下酒菜和单品料理多得离谱，是因为先代是个大酒鬼\"。这么说的松村自己也深爱杯中物，亲自寻来的好酒让人喝得尽兴。例如热燗4种对比套装，为防变冷分2种上桌，对不熟悉日本酒和燗酒的人也很受欢迎。",
+          "en": "Over 30 years since its founding, second-generation owner Matsumura Mitsuaki and his mother greet guests warmly beneath the founder's sign. Between the whiteboard crammed with today's menu and the strips of paper covering the walls, choosing seasonal treats while your eyes wander is the charm of an unpretentious neighborhood sushi shop. \"I want people to feel easy about eating sushi at their local sushi shop,\" says Matsumura, which is also why prices stay fair. Making the most of the reliable sourcing inherited from his father, he devotes himself to the Edomae craft. Of his proud toppings, the broiled conger eel — soaked in simmering broth right up until serving — is exceptional: served without glaze and fragrant with yuzu, the Matsumura way. The moist, broth-laden bite is simply delicious — the work of a true sushi artisan. \"The absurd number of drinking snacks and side dishes is because my father loved sake.\" Matsumura is likewise a devotee, offering fine bottles he found with his own feet and palate. His four-hot-sake comparison set, for instance, arrives two at a time so they stay warm, and is popular even with newcomers to sake and warmed sake.",
+          "ko": "창업 30년이 넘은 동네 초밥집. 2대째 주인장 마츠무라 미츠아키 씨와 어머니가 싱글벙글 맞아 줘요. 화이트보드에 빼곡히 적힌 메뉴에 더해 벽에 붙은 종이 메모도 많아 눈길이 분주한 가운데 제철 맛있는 것을 고르는 시간이 바로 격식 없는 동네 초밥집만의 매력이에요. \"더 가볍게 근처 초밥집에서 초밥을 먹었으면 좋겠어요\"라는 마츠무라 씨의 마음이 담겨 합리적인 가격대로 제공해요. 선대에서 물려받은 확실한 식자재 조달력을 살려 에도마에 손맛에 온 힘을 쏟고 있어요. 자랑거리가 많은 재료 중에서도 마지막 순간까지 조림 국물에 담가 둔 삶은 장어초밥이 특히 일품. 간장을 일부러 바르지 않고 유자를 올려 향을 내는 것이 마츠무라 씨만의 방식이에요. 국물을 머금은 촉촉한 식감에 그저 맛있다는 말이 나오는, 이것이 바로 초밥 장인의 솜씨예요. \"안주와 일품 요리가 유난히 많은 건 선대가 술을 무척 좋아해서였어요.\" 그렇게 말하는 마츠무라 씨도 술을 사랑해 자신의 발과 혀로 찾아낸 좋은 술을 갖춰 손님을 즐겁게 해 줘요. 예를 들어 뜨겁게 데운 사케 4종 비교 세트는 식지 않게 2종씩 내오며, 일본주나 데운 술에 익숙하지 않은 사람에게도 호평이에요."
+        },
+        "hours_i18n": {
+          "ja": "12:00〜13:00（平日のみ）、17:00〜22:00",
+          "zh": "12:00～13:00（仅平日）、17:00～22:00",
+          "en": "12:00–13:00 (weekdays only), 17:00–22:00",
+          "ko": "12:00~13:00(평일만), 17:00~22:00"
+        },
+        "fee_i18n": {
+          "ja": "にぎり 1,000円〜",
+          "zh": "握寿司 1,000日元起",
+          "en": "Nigiri from ¥1,000",
+          "ko": "니기리 1,000엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "夜の部",
+          "zh": "晚间",
+          "en": "Evening",
+          "ko": "저녁"
+        },
+        "address": "東京都足立区梅島1-10-12",
+        "menu": [
+          {
+            "item": "並にぎり",
+            "price": "1,000円",
+            "cover": "../images/観光地/鮨よし.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "上にぎり",
+            "price": "1,500円",
+            "cover": "../images/観光地/鮨よし.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "特上にぎり",
+            "price": "1,900円",
+            "cover": "../images/観光地/鮨よし.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "特選にぎり",
+            "price": "2,300円",
+            "cover": "../images/観光地/鮨よし.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "並にぎり",
+            "zh": "普通握寿司",
+            "en": "Regular nigiri",
+            "ko": "보통 니기리"
+          },
+          {
+            "ja": "上にぎり",
+            "zh": "上等握寿司",
+            "en": "Premium nigiri",
+            "ko": "상 니기리"
+          },
+          {
+            "ja": "特上にぎり",
+            "zh": "特上握寿司",
+            "en": "Special nigiri",
+            "ko": "특상 니기리"
+          },
+          {
+            "ja": "特選にぎり",
+            "zh": "特选握寿司",
+            "en": "Select nigiri",
+            "ko": "특선 니기리"
+          }
+        ]
+      },
+      "after": {
+        "name": "鮨よし",
+        "coord": [
+          35.7736928,
+          139.8005318
+        ],
+        "dist": "東武スカイツリーライン梅島駅から徒歩約2分",
+        "desc": "梅島駅近くの江戸前寿司店。豊洲市場から仕入れた旬の鮮魚を使い、握り寿司や刺身、一品料理を提供する。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/鮨よし.jpg",
+        "hours": "月・火・木・金・祝前日12:00～13:00／17:00～22:00、土・日・祝17:00～22:00（夜LO21:30）／水曜休",
+        "name_i18n": {
+          "ja": "鮨よし",
+          "zh": "寿司好",
+          "en": "Sushi Yosh",
+          "ko": "스시 요시"
+        },
+        "desc_i18n": {
+          "ja": "梅島駅近くの江戸前寿司店。豊洲市場から仕入れた旬の鮮魚を使い、握り寿司や刺身、一品料理を提供する。",
+          "zh": "梅岛站附近的江户前寿司店，采用丰洲市场采购的时令鲜鱼，供应握寿司、刺身及单点料理。",
+          "en": "Edomae sushi restaurant near Umejima Station, serving nigiri, sashimi and à la carte dishes made with seasonal seafood sourced from Toyosu Market.",
+          "ko": "우메지마역 인근 에도마에 스시점. 도요스 시장에서 들여온 제철 생선으로 니기리·사시미·일품요리를 제공한다."
+        },
+        "hours_i18n": {
+          "ja": "月・火・木・金・祝前日12:00～13:00／17:00～22:00、土・日・祝17:00～22:00（夜LO21:30）／水曜休",
+          "zh": "周一、二、四、五及节日前一天12:00–13:00／17:00–22:00，周六、日及节假日17:00–22:00（晚餐最后点单21:30）；周三休",
+          "en": "Mon, Tue, Thu, Fri and holiday eves 12:00–13:00 / 17:00–22:00; Sat, Sun and holidays 17:00–22:00 (evening L.O. 21:30); closed Wed.",
+          "ko": "월·화·목·금·공휴일 전날 12:00~13:00 / 17:00~22:00, 토·일·공휴일 17:00~22:00(저녁 LO21:30) / 수요일 휴무"
+        },
+        "address": "東京都足立区梅島1-10-12 片倉ビル1F",
+        "menu": [
+          {
+            "item": "極上！旬の寿司",
+            "price": "4,950円（税込）",
+            "cover": "../images/観光地/鮨よし.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://sushiyoshi.owst.jp/foods",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "らん寿司",
+            "price": "3,850円（税込）",
+            "cover": "../images/観光地/鮨よし.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://sushiyoshi.owst.jp/foods",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "極上！旬の寿司",
+            "zh": "顶级时令寿司",
+            "en": "Premium seasonal sushi",
+            "ko": "최상급 제철 스시"
+          },
+          {
+            "ja": "らん寿司",
+            "zh": "兰寿司套餐",
+            "en": "Ran sushi set",
+            "ko": "란 스시 세트"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "公式掲載の寿司セットは1人前・税込。2024年4月に価格改定。お通し代300円（税抜）の適用条件と現行価格は来店前に確認。カード可、電子マネー不可、店内禁煙。",
+            "i18n": {
+              "ja": "公式掲載の寿司セットは1人前・税込。2024年4月に価格改定。お通し代300円（税抜）の適用条件と現行価格は来店前に確認。カード可、電子マネー不可、店内禁煙。",
+              "zh": "官网寿司套餐为一人份含税价，2024年4月调整过价格。餐前小菜300日元（税前）的适用条件及现价请提前确认；支持信用卡、不支持电子钱包，店内禁烟。",
+              "en": "Published sushi sets are per person and tax-inclusive. Prices were revised in April 2024. Confirm current prices and when the ¥300 pre-tax appetizer charge applies. Cards accepted, e-money not accepted; non-smoking indoors.",
+              "ko": "공식 스시 세트는 1인분·세금 포함. 2024년 4월 가격 개정. 오토시 300엔(세전) 적용 조건과 현재 가격은 방문 전 확인. 카드 가능, 전자화폐 불가, 실내 금연."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://sushiyoshi.owst.jp/foods",
+        "https://sushiyoshi.owst.jp/",
+        "https://tabelog.com/tokyo/A1324/A132404/13072374/party/"
+      ],
+      "reason": "Official site states April 2024 price revision; four old generic sushi tiers not confirmed by current published set menu. Archive them and add two specifically named official sets with tax-inclusive prices. Preserve shop cover, no dish photo inferred."
+    },
+    {
+      "index": 472,
+      "name": "きく鮨",
+      "before": {
+        "name": "きく鮨",
+        "coord": [
+          35.7450114,
+          139.8006657
+        ],
+        "dist": "JR常磐線ほか北千住駅西口から徒歩約7分",
+        "desc": "白い暖簾をくぐり、格子戸を引く高級感漂うアプローチ。敷居が高そうな店構えですが、お店に入ってみるととても和やかな雰囲気に包まれます。ランチは握り、ちらしともにサラダとお椀がついて1,210円〜。江戸前寿司がリーズナブルに楽しめるとあって、ラストオーダーぎりぎりまでお客さんがひっきりなしです。ランチをきっかけに、夜に足を運ぶ人も多いといいます。旬の天然ものにとことんこだわり、新鮮な素材に丁寧な仕事をほどこして提供するのがお店のモットー。お米は北海道産ななつぼし、赤酢と合わせ酢を使ったシャリで握るお好みは１貫300〜500円台が中心。創作に富んだ握りもお手のものです。お品書きに目をやれば、前菜、焼物、煮物、蒸し物と品数も潤沢で、いよいよ一献傾けずにはいられません。寿司の味を引き立てる名だたる銘酒も揃い、気づけば寿司をつまむ手と、ぐい呑みを口に運ぶ手が忙しくなっているかもしれません。（この情報は、令和7年12月31日時点のものです）",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/きく鮨.jpg",
+        "hours": "11:30～15:00（LO14:30）、17:00〜翌2:00（LO翌1:30）※日曜・祝日は〜22:00（LO21:00）",
+        "fee": "にぎり 1,200円〜",
+        "name_i18n": {
+          "ja": "きく鮨",
+          "zh": "菊寿司",
+          "en": "Kiku Sushi",
+          "ko": "키쿠즈시"
+        },
+        "desc_i18n": {
+          "ja": "白い暖簾をくぐり、格子戸を引く高級感漂うアプローチ。敷居が高そうな店構えですが、お店に入ってみるととても和やかな雰囲気に包まれます。ランチは握り、ちらしともにサラダとお椀がついて1,210円〜。江戸前寿司がリーズナブルに楽しめるとあって、ラストオーダーぎりぎりまでお客さんがひっきりなしです。ランチをきっかけに、夜に足を運ぶ人も多いといいます。旬の天然ものにとことんこだわり、新鮮な素材に丁寧な仕事をほどこして提供するのがお店のモットー。お米は北海道産ななつぼし、赤酢と合わせ酢を使ったシャリで握るお好みは１貫300〜500円台が中心。創作に富んだ握りもお手のものです。お品書きに目をやれば、前菜、焼物、煮物、蒸し物と品数も潤沢で、いよいよ一献傾けずにはいられません。寿司の味を引き立てる名だたる銘酒も揃い、気づけば寿司をつまむ手と、ぐい呑みを口に運ぶ手が忙しくなっているかもしれません。（この情報は、令和7年12月31日時点のものです）",
+          "zh": "穿过白色暖帘、拉开格子门的高雅门面。店面看似门槛很高，进店后却被非常和气的氛围包裹。午餐的握寿司、散寿司都配沙拉和汤碗，1210日元起。能以实惠价格享受江户前寿司，因此直到最后点单前一刻客人都络绎不绝。据说不少人以午餐为契机，晚上也来光顾。店家对当季天然食材极为讲究，以新鲜素材配以细致的功夫，是这家店的宗旨。米用北海道产七星（ななつぼし），以红醋和混合醋做的醋饭握制，单贯价格以300～500日元为主，创意十足的握寿司也不在话下。看看菜单，前菜、烤物、煮物、蒸物品类丰富，让人不由得想喝上一杯。衬托寿司美味的诸多名酒也一应俱全，回过神来，夹寿司的手和端酒杯的手可能已经忙不过来了。（信息截至令和7年12月31日）",
+          "en": "A refined approach: part a white noren curtain, slide open the latticed door. It looks exclusive, yet the moment you enter, a warm, genial mood embraces you. Lunch nigiri and chirashi both come with salad and a soup bowl from ¥1,210 — Edomae sushi at a friendly price, so guests stream in until last order. Many, it's said, come back in the evening after that first lunch. The house motto is to obsess over seasonal wild fish and give fresh ingredients careful, attentive work. The rice is Hokkaido nanatsuboshi; the shari blends red vinegar and mixed vinegar, with nigiri mostly ¥300–500 a piece, and creative pieces are a specialty too. The menu runs to appetizers, grilled, simmered and steamed dishes in abundance — before long you can't help raising a cup. Renowned sakes that set off the sushi are likewise on hand; before you know it, your chopstick hand and your cup hand are both busy. (As of December 31, 2025.)",
+          "ko": "하얀 노렌을 지나 격자문을 여는 고급스러운 접근. 문턱이 높아 보이는 가게지만 들어가 보면 아주 화기애애한 분위기에 감싸여요. 런치는 니기리, 치라시 모두 샐러드와 장국이 딸려 1,210엔부터. 에도마에 초밥을 합리적으로 즐길 수 있어 마지막 주문 직전까지 손님이 끊이지 않아요. 런치를 계기로 밤에 찾는 사람도 많다고 해요. 제철 자연산에 철저히 집착하고 신선한 재료에 정성을 담아 제공하는 것이 가게의 모토. 쌀은 홋카이도산 나나츠보시, 빨간 식초와 블렌드 식초를 쓴 초밥밥으로 쥐는 니기리는 1개 300~500엔대가 중심. 창의적인 니기리도 특기예요. 메뉴판을 보면 전채, 구이, 조림, 찜까지 품목이 넉넉해서 이내 한 잔 하지 않을 수 없어요. 초밥 맛을 돋우는 이름난 술도 갖춰져 어느새 초밥 집는 손과 술잔 올리는 손이 바빠질지도 몰라요. (정보 기준일: 2025년 12월 31일)"
+        },
+        "hours_i18n": {
+          "ja": "11:30～15:00（LO14:30）、17:00〜翌2:00（LO翌1:30）※日曜・祝日は〜22:00（LO21:00）",
+          "zh": "11:30～15:00（最后点单14:30）、17:00～次日2:00（最后点单次日1:30）※周日・节假日营业至22:00（最后点单21:00）",
+          "en": "11:30–15:00 (L.O. 14:30), 17:00–2:00 a.m. (L.O. 1:30 a.m.) ※Sun/holidays until 22:00 (L.O. 21:00)",
+          "ko": "11:30~15:00(LO 14:30), 17:00~다음 날 2:00(LO 다음 날 1:30) ※일·공휴일은 ~22:00(LO 21:00)"
+        },
+        "fee_i18n": {
+          "ja": "にぎり 1,200円〜",
+          "zh": "握寿司 1,200日元起",
+          "en": "Nigiri from ¥1,200",
+          "ko": "니기리 1,200엔~"
+        },
+        "address": "東京都足立区千住仲町18-11",
+        "menu": [
+          {
+            "item": "梅（にぎり）",
+            "price": "1,200円",
+            "cover": "../images/観光地/きく鮨.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "竹（にぎり）",
+            "price": "1,600円",
+            "cover": "../images/観光地/きく鮨.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "松（にぎり）",
+            "price": "2,200円",
+            "cover": "../images/観光地/きく鮨.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "梅（にぎり）",
+            "zh": "梅（握寿司）",
+            "en": "Ume (nigiri)",
+            "ko": "매(니기리)"
+          },
+          {
+            "ja": "竹（にぎり）",
+            "zh": "竹（握寿司）",
+            "en": "Take (nigiri)",
+            "ko": "다케(니기리)"
+          },
+          {
+            "ja": "松（にぎり）",
+            "zh": "松（握寿司）",
+            "en": "Matsu (nigiri)",
+            "ko": "마츠(니기리)"
+          }
+        ]
+      },
+      "after": {
+        "name": "きく鮨",
+        "coord": [
+          35.7450114,
+          139.8006657
+        ],
+        "dist": "北千住駅から徒歩8分",
+        "desc": "千住仲町の江戸前寿司店。旬の天然魚を使った握りや一品料理を提供し、カウンターとテーブル席で食事ができる。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/きく鮨.jpg",
+        "hours": "毎日11:30～15:00／月・日・祝後日17:00～22:00、火～土・祝前日17:00～翌2:00（祝日は翌日の休日状況で変動）／定休なし（公式掲載）",
+        "name_i18n": {
+          "ja": "きく鮨",
+          "zh": "菊寿司",
+          "en": "Kiku Sushi",
+          "ko": "키쿠즈시"
+        },
+        "desc_i18n": {
+          "ja": "千住仲町の江戸前寿司店。旬の天然魚を使った握りや一品料理を提供し、カウンターとテーブル席で食事ができる。",
+          "zh": "千住仲町的江户前寿司店，供应时令天然鱼制作的握寿司及单点料理，设吧台和餐桌席。",
+          "en": "Edomae sushi restaurant in Senju Nakacho, serving nigiri and individual dishes made with seasonal wild-caught seafood, with counter and table seating.",
+          "ko": "센주 나카초의 에도마에 스시점. 제철 자연산 생선으로 만든 니기리와 일품요리를 제공하며 카운터석과 테이블석이 있다."
+        },
+        "hours_i18n": {
+          "ja": "毎日11:30～15:00／月・日・祝後日17:00～22:00、火～土・祝前日17:00～翌2:00（祝日は翌日の休日状況で変動）／定休なし（公式掲載）",
+          "zh": "每日11:30–15:00；周一、日及节假日次日17:00–22:00，周二至六及节日前一天17:00–次日2:00（节假日晚间视次日是否休息而变化）；官网列无固定休息日。",
+          "en": "Daily 11:30–15:00; Mon, Sun and day after holidays 17:00–22:00; Tue–Sat and holiday eves 17:00–02:00; holiday evenings depend on the following day. No regular closing day per official listing.",
+          "ko": "매일 11:30~15:00 / 월·일·공휴일 다음 날 17:00~22:00, 화~토·공휴일 전날 17:00~다음 날 02:00(공휴일은 다음 날 휴일 여부에 따라 변동). 공식 정보상 정기 휴무 없음."
+        },
+        "address": "東京都足立区千住仲町18-11 田中仲町ビル1F",
+        "menu": [
+          {
+            "item": "梅（にぎり）",
+            "cover": "../images/観光地/きく鮨.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "竹（にぎり）",
+            "cover": "../images/観光地/きく鮨.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "松（にぎり）",
+            "cover": "../images/観光地/きく鮨.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "梅（にぎり）",
+            "zh": "梅（握寿司）",
+            "en": "Ume (nigiri)",
+            "ko": "매(니기리)"
+          },
+          {
+            "ja": "竹（にぎり）",
+            "zh": "竹（握寿司）",
+            "en": "Take (nigiri)",
+            "ko": "다케(니기리)"
+          },
+          {
+            "ja": "松（にぎり）",
+            "zh": "松（握寿司）",
+            "en": "Matsu (nigiri)",
+            "ko": "마츠(니기리)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "公式店舗案内では先付け460円（昼夜共通）、カード・PayPay可、全席禁煙。祝日前後の営業時刻、先付け料金、掲載メニューと現行価格は来店前に確認。",
+            "i18n": {
+              "ja": "公式店舗案内では先付け460円（昼夜共通）、カード・PayPay可、全席禁煙。祝日前後の営業時刻、先付け料金、掲載メニューと現行価格は来店前に確認。",
+              "zh": "官网列午晚餐前菜费460日元，支持信用卡及PayPay，全席禁烟。节假日前后营业时段、前菜费及菜单现价请提前确认。",
+              "en": "Official listing states a ¥460 appetizer charge at lunch and dinner, cards and PayPay accepted, and non-smoking seating. Confirm holiday hours, the charge and current menu prices before visiting.",
+              "ko": "공식 안내상 점심·저녁 선付け 460엔, 카드·PayPay 가능, 전석 금연. 공휴일 전후 영업시간과 요금·현재 메뉴 가격은 방문 전 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://kikusushi.jp/main-store/",
+        "https://kikusushi.jp/",
+        "https://tabelog.com/tokyo/A1324/A132402/13195690/"
+      ],
+      "reason": "Official main-store schedule distinguishes Monday and next-day holiday status; menu page could not be opened, remove three unverified old prices and stale prices embedded in description."
+    },
+    {
+      "index": 479,
+      "name": "千住の永見",
+      "before": {
+        "name": "千住の永見",
+        "coord": [
+          35.74925,
+          139.8041
+        ],
+        "dist": "北千住駅西口から徒歩約2分",
+        "desc": "北千住きっての老舗大衆酒場。千寿揚げを筆頭に鳥軟骨つくね焼、牛の煮込みと、はずせない看板メニューも多く、見渡せばほとんどのテーブルで注文しているのではと思うほど。充実した定番料理に加えて季節メニューも登場し、日々通い続ける常客にも好評です。永見鍋は冬期限定。「いつからとは決めていませんが、肌寒くなるとそろそろかなと頃合いを見計らって出しています」と、四代目の永見優真さん。小鍋で提供される永見鍋はカツオダシベースで、牡蠣、銀ダラ、鶏肉、豚バラ、野菜、キノコなどが盛りだくさんの寄せ鍋仕立て。それぞれの具材の旨みが相乗効果をもたらし、最後の一滴まで飲み干せるおいしさです。あちらこちらのテーブルに小鍋が運ばれ、固形燃料の火が灯る、そんな景色を眺めながら一杯やるのも一興です。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/千住の永見.jpg",
+        "bestTime": "夕暮れ時",
+        "hours": "15:00〜22:00（LO21:20）、日曜・祝日休（変更の場合あり）",
+        "fee": "料理・飲み物は注文ごと。価格は店頭で確認。",
+        "name_i18n": {
+          "ja": "千住の永見",
+          "zh": "千住的永见",
+          "en": "Senju no Nagami",
+          "ko": "센주 나가미"
+        },
+        "desc_i18n": {
+          "ja": "北千住きっての老舗大衆酒場。千寿揚げを筆頭に鳥軟骨つくね焼、牛の煮込みと、はずせない看板メニューも多く、見渡せばほとんどのテーブルで注文しているのではと思うほど。充実した定番料理に加えて季節メニューも登場し、日々通い続ける常客にも好評です。永見鍋は冬期限定。「いつからとは決めていませんが、肌寒くなるとそろそろかなと頃合いを見計らって出しています」と、四代目の永見優真さん。小鍋で提供される永見鍋はカツオダシベースで、牡蠣、銀ダラ、鶏肉、豚バラ、野菜、キノコなどが盛りだくさんの寄せ鍋仕立て。それぞれの具材の旨みが相乗効果をもたらし、最後の一滴まで飲み干せるおいしさです。あちらこちらのテーブルに小鍋が運ばれ、固形燃料の火が灯る、そんな景色を眺めながら一杯やるのも一興です。",
+          "zh": "北千住首屈一指的老字号大众酒场。以千寿炸（千寿揚げ）为首，鸡肉软骨烤串、炖牛肉等不容错过的招牌菜单众多，放眼望去几乎每桌都点了。除充实的经典料理外，还有季节菜单登场，对天天来的常客也广受好评。永见锅是冬季限定。\"虽然没定具体从什么时候开始，但天气转凉时就会看准时机端出来\"，四代目永见优真说。用小锅提供的永见锅以鲣鱼高汤为基底，牡蛎、银鳕、鸡肉、五花肉、蔬菜、蘑菇等满满登登的什锦锅。各种食材的鲜味相互叠加，好喝到能喝到最后一滴。看着小锅被端到各个桌上、固体燃料点起火苗的风景，小酌一杯也是一番情趣。",
+          "en": "Kitasenju's foremost long-established tavern. Led by the Senju-age, chicken cartilage tsukune-yaki and beef stew headline the unmissable menu — look around and nearly every table has ordered them. Beyond the rich classics, seasonal items appear, winning over daily regulars. The Nagami-nabe is a winter exclusive. \"We never fix a start date, but when it turns chilly we gauge the moment and bring it out,\" says fourth-generation Nagami Yuma. Served in individual pots on a katsuo-dashi base, it's a loaded yose-nabe of oysters, black cod, chicken, pork belly, vegetables and mushrooms. Each ingredient's umami compounds the others, delicious to the last drop. Watching the little pots arrive table by table and the solid-fuel flames light up, over a glass — a pleasure in itself.",
+          "ko": "기타센쥬 으뜸가는 노포 대중 선술집. 센주 튀김을 필두로 닭 연골 츠쿠네 구이, 소고기 조림 등 빼놓을 수 없는 대표 메뉴가 많아 둘러보면 거의 모든 테이블에서 주문할 정도예요. 충실한 스테디 요리에 더해 계절 메뉴도 등장해 매일 찾는 단골에게도 호평이에요. 나가미 전골은 겨울 한정. \"언제부터라고 정해 두진 않았지만 쌀쌀해지면 슬슬 때가 됐다 싶어 타이밍을 재서 내놓아요\"라고 4대째 나가미 유마 씨. 작은 냄비에 제공되는 나가미 전골은 가쓰오 육수 베이스로 굴, 은대구, 닭고기, 삼겹살, 채소, 버섯 등이 푸짐한 야채 전골 스타일. 각 재료의 감칠맛이 시너지를 일으켜 마지막 한 방울까지 마실 수 있는 맛이에요. 이리저리 작은 냄비가 테이블에 오르고 고체 연료 불이 켜지는 풍경을 바라보며 한잔하는 것도 일미예요."
+        },
+        "hours_i18n": {
+          "ja": "15:00〜22:00（LO21:20）、日曜・祝日休（変更の場合あり）",
+          "zh": "15:00–22:00（最后点餐21:20），周日及节假日休（可能变动）",
+          "en": "15:00–22:00 (last order 21:20); closed Sundays and public holidays, subject to change.",
+          "ko": "15:00~22:00(라스트 오더 21:20), 일요일·공휴일 휴무(변동 가능)"
+        },
+        "fee_i18n": {
+          "ja": "料理・飲み物は注文ごと。価格は店頭で確認。",
+          "zh": "餐饮按点单收费，价格以店内菜单为准。",
+          "en": "Food and drinks are priced individually; check the menu on site.",
+          "ko": "음식과 음료는 주문별 결제, 매장 메뉴에서 가격 확인."
+        },
+        "bestTime_i18n": {
+          "ja": "夕暮れ時",
+          "zh": "傍晚",
+          "en": "Dusk",
+          "ko": "해 질 녘"
+        },
+        "address": "東京都足立区千住2-62",
+        "menu": [
+          {
+            "item": "マグロぶつ",
+            "price": "500円",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "千寿揚げ",
+            "price": "470円",
+            "img": "../images/料理/千住の永見_90_千寿揚げ.jpg"
+          },
+          {
+            "item": "煮込み",
+            "price": "630円",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ハイボール（ジャンボ）",
+            "price": "490円",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "鶏軟骨つくね焼",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "自家製ポテトサラダ",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "マグロぶつ",
+            "zh": "金枪鱼刺身块",
+            "en": "Tuna chunks",
+            "ko": "참치 깍둑"
+          },
+          {
+            "ja": "千寿揚げ",
+            "zh": "千寿炸鱼饼",
+            "en": "Senju-age (fried fish cake)",
+            "ko": "센주아게(어묵튀김)"
+          },
+          {
+            "ja": "煮込み",
+            "zh": "炖煮",
+            "en": "Nikomi (stew)",
+            "ko": "니코미"
+          },
+          {
+            "ja": "ハイボール（ジャンボ）",
+            "zh": "嗨棒（特大）",
+            "en": "Highball (jumbo)",
+            "ko": "하이볼(점보)"
+          },
+          {
+            "ja": "鶏軟骨つくね焼",
+            "zh": "鸡软骨烤肉丸串",
+            "en": "Grilled chicken-cartilage tsukune",
+            "ko": "닭 연골 쓰쿠네 구이"
+          },
+          {
+            "ja": "自家製ポテトサラダ",
+            "zh": "自制土豆沙拉",
+            "en": "House-made potato salad",
+            "ko": "수제 감자샐러드"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "千寿揚げの通常品とにんにく入りは別価格。予約可否は掲載情報に差があるため電話で確認。永見鍋は冬季限定。",
+            "i18n": {
+              "ja": "千寿揚げの通常品とにんにく入りは別価格。予約可否は掲載情報に差があるため電話で確認。永見鍋は冬季限定。",
+              "zh": "普通千寿炸与蒜味版价格不同；预约信息存在差异，请电话确认。永见锅仅冬季供应。",
+              "en": "Regular and garlic Senju-age have different prices. Reservation listings disagree; call to confirm. Nagami hot pot is seasonal in winter.",
+              "ko": "일반 센주아게와 마늘 첨가 제품은 가격이 다름. 예약 안내가 서로 달라 전화 확인 필요. 나가미 전골은 겨울 한정."
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "千住の永見",
+        "coord": [
+          35.74925,
+          139.8041
+        ],
+        "dist": "北千住駅西口から徒歩約2分",
+        "desc": "北千住きっての老舗大衆酒場。千寿揚げを筆頭に鳥軟骨つくね焼、牛の煮込みと、はずせない看板メニューも多く、見渡せばほとんどのテーブルで注文しているのではと思うほど。充実した定番料理に加えて季節メニューも登場し、日々通い続ける常客にも好評です。永見鍋は冬期限定。「いつからとは決めていませんが、肌寒くなるとそろそろかなと頃合いを見計らって出しています」と、四代目の永見優真さん。小鍋で提供される永見鍋はカツオダシベースで、牡蠣、銀ダラ、鶏肉、豚バラ、野菜、キノコなどが盛りだくさんの寄せ鍋仕立て。それぞれの具材の旨みが相乗効果をもたらし、最後の一滴まで飲み干せるおいしさです。あちらこちらのテーブルに小鍋が運ばれ、固形燃料の火が灯る、そんな景色を眺めながら一杯やるのも一興です。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/千住の永見.jpg",
+        "bestTime": "夕暮れ時",
+        "hours": "月～土15:00～22:00／日曜休（2026年7月掲載情報。祝日・変更は要確認）",
+        "fee": "料理・飲み物は注文ごと。価格は店頭で確認。",
+        "name_i18n": {
+          "ja": "千住の永見",
+          "zh": "千住的永见",
+          "en": "Senju no Nagami",
+          "ko": "센주 나가미"
+        },
+        "desc_i18n": {
+          "ja": "北千住きっての老舗大衆酒場。千寿揚げを筆頭に鳥軟骨つくね焼、牛の煮込みと、はずせない看板メニューも多く、見渡せばほとんどのテーブルで注文しているのではと思うほど。充実した定番料理に加えて季節メニューも登場し、日々通い続ける常客にも好評です。永見鍋は冬期限定。「いつからとは決めていませんが、肌寒くなるとそろそろかなと頃合いを見計らって出しています」と、四代目の永見優真さん。小鍋で提供される永見鍋はカツオダシベースで、牡蠣、銀ダラ、鶏肉、豚バラ、野菜、キノコなどが盛りだくさんの寄せ鍋仕立て。それぞれの具材の旨みが相乗効果をもたらし、最後の一滴まで飲み干せるおいしさです。あちらこちらのテーブルに小鍋が運ばれ、固形燃料の火が灯る、そんな景色を眺めながら一杯やるのも一興です。",
+          "zh": "北千住首屈一指的老字号大众酒场。以千寿炸（千寿揚げ）为首，鸡肉软骨烤串、炖牛肉等不容错过的招牌菜单众多，放眼望去几乎每桌都点了。除充实的经典料理外，还有季节菜单登场，对天天来的常客也广受好评。永见锅是冬季限定。\"虽然没定具体从什么时候开始，但天气转凉时就会看准时机端出来\"，四代目永见优真说。用小锅提供的永见锅以鲣鱼高汤为基底，牡蛎、银鳕、鸡肉、五花肉、蔬菜、蘑菇等满满登登的什锦锅。各种食材的鲜味相互叠加，好喝到能喝到最后一滴。看着小锅被端到各个桌上、固体燃料点起火苗的风景，小酌一杯也是一番情趣。",
+          "en": "Kitasenju's foremost long-established tavern. Led by the Senju-age, chicken cartilage tsukune-yaki and beef stew headline the unmissable menu — look around and nearly every table has ordered them. Beyond the rich classics, seasonal items appear, winning over daily regulars. The Nagami-nabe is a winter exclusive. \"We never fix a start date, but when it turns chilly we gauge the moment and bring it out,\" says fourth-generation Nagami Yuma. Served in individual pots on a katsuo-dashi base, it's a loaded yose-nabe of oysters, black cod, chicken, pork belly, vegetables and mushrooms. Each ingredient's umami compounds the others, delicious to the last drop. Watching the little pots arrive table by table and the solid-fuel flames light up, over a glass — a pleasure in itself.",
+          "ko": "기타센쥬 으뜸가는 노포 대중 선술집. 센주 튀김을 필두로 닭 연골 츠쿠네 구이, 소고기 조림 등 빼놓을 수 없는 대표 메뉴가 많아 둘러보면 거의 모든 테이블에서 주문할 정도예요. 충실한 스테디 요리에 더해 계절 메뉴도 등장해 매일 찾는 단골에게도 호평이에요. 나가미 전골은 겨울 한정. \"언제부터라고 정해 두진 않았지만 쌀쌀해지면 슬슬 때가 됐다 싶어 타이밍을 재서 내놓아요\"라고 4대째 나가미 유마 씨. 작은 냄비에 제공되는 나가미 전골은 가쓰오 육수 베이스로 굴, 은대구, 닭고기, 삼겹살, 채소, 버섯 등이 푸짐한 야채 전골 스타일. 각 재료의 감칠맛이 시너지를 일으켜 마지막 한 방울까지 마실 수 있는 맛이에요. 이리저리 작은 냄비가 테이블에 오르고 고체 연료 불이 켜지는 풍경을 바라보며 한잔하는 것도 일미예요."
+        },
+        "hours_i18n": {
+          "ja": "月～土15:00～22:00／日曜休（2026年7月掲載情報。祝日・変更は要確認）",
+          "zh": "周一至六15:00–22:00；周日休（2026年7月公开资料，节假日及变动待确认）",
+          "en": "Mon–Sat 15:00–22:00, closed Sun per July 2026 listing; confirm holidays and changes.",
+          "ko": "월~토 15:00~22:00 / 일요일 휴무(2026년 7월 공개 정보, 공휴일 및 변동 확인 필요)"
+        },
+        "fee_i18n": {
+          "ja": "料理・飲み物は注文ごと。価格は店頭で確認。",
+          "zh": "餐饮按点单收费，价格以店内菜单为准。",
+          "en": "Food and drinks are priced individually; check the menu on site.",
+          "ko": "음식과 음료는 주문별 결제, 매장 메뉴에서 가격 확인."
+        },
+        "bestTime_i18n": {
+          "ja": "夕暮れ時",
+          "zh": "傍晚",
+          "en": "Dusk",
+          "ko": "해 질 녘"
+        },
+        "address": "東京都足立区千住2-62",
+        "menu": [
+          {
+            "item": "マグロぶつ",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "千寿揚げ",
+            "img": "../images/料理/千住の永見_90_千寿揚げ.jpg"
+          },
+          {
+            "item": "煮込み",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ハイボール（ジャンボ）",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "鶏軟骨つくね焼",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "自家製ポテトサラダ",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "マグロぶつ",
+            "zh": "金枪鱼刺身块",
+            "en": "Tuna chunks",
+            "ko": "참치 깍둑"
+          },
+          {
+            "ja": "千寿揚げ",
+            "zh": "千寿炸鱼饼",
+            "en": "Senju-age (fried fish cake)",
+            "ko": "센주아게(어묵튀김)"
+          },
+          {
+            "ja": "煮込み",
+            "zh": "炖煮",
+            "en": "Nikomi (stew)",
+            "ko": "니코미"
+          },
+          {
+            "ja": "ハイボール（ジャンボ）",
+            "zh": "嗨棒（特大）",
+            "en": "Highball (jumbo)",
+            "ko": "하이볼(점보)"
+          },
+          {
+            "ja": "鶏軟骨つくね焼",
+            "zh": "鸡软骨烤肉丸串",
+            "en": "Grilled chicken-cartilage tsukune",
+            "ko": "닭 연골 쓰쿠네 구이"
+          },
+          {
+            "ja": "自家製ポテトサラダ",
+            "zh": "自制土豆沙拉",
+            "en": "House-made potato salad",
+            "ko": "수제 감자샐러드"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "千寿揚げの通常品とにんにく入りは別価格。予約可否は掲載情報に差があるため電話で確認。永見鍋は冬季限定。",
+            "i18n": {
+              "ja": "千寿揚げの通常品とにんにく入りは別価格。予約可否は掲載情報に差があるため電話で確認。永見鍋は冬季限定。",
+              "zh": "普通千寿炸与蒜味版价格不同；预约信息存在差异，请电话确认。永见锅仅冬季供应。",
+              "en": "Regular and garlic Senju-age have different prices. Reservation listings disagree; call to confirm. Nagami hot pot is seasonal in winter.",
+              "ko": "일반 센주아게와 마늘 첨가 제품은 가격이 다름. 예약 안내가 서로 달라 전화 확인 필요. 나가미 전골은 겨울 한정."
+            }
+          },
+          {
+            "text": "観光協会の旧掲載と営業時間に差がある。掲載情報では現金のみ、お通し・サービス料なし。現行価格と祝日営業は店頭で確認。",
+            "i18n": {
+              "ja": "観光協会の旧掲載と営業時間に差がある。掲載情報では現金のみ、お通し・サービス料なし。現行価格と祝日営業は店頭で確認。",
+              "zh": "观光协会旧资料与新目录营业时间不同。据公开资料仅收现金，无餐前小菜费及服务费。现价和节假日营业请到店确认。",
+              "en": "Older tourism association hours differ. Listed as cash only, with no appetizer or service charge. Confirm current prices and holiday hours with the shop.",
+              "ko": "관광협회의 이전 안내와 영업시간이 다르다. 공개 정보상 현금만 가능하며 오토시·서비스료 없음. 현재 가격과 공휴일 영업은 매장 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132402/13008737/",
+        "https://tabelog.com/tokyo/A1324/A132402/13008737/dtlmenu/",
+        "https://www.adachikanko.net/spot/%E5%8D%83%E4%BD%8F%E3%81%AE%E6%B0%B8%E8%A6%8B"
+      ],
+      "reason": "July 2026 listing gives Mon-Sat 15–22, older tourism association lists different hours. Official website inaccessible and customer quotes not current official prices; remove four old prices while retaining distinct existing note and photo."
+    }
+  ]
+}

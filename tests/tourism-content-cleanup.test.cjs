@@ -83,9 +83,9 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(fields,69);assert.equal(items,23);
  assert.equal(data.spots.length,501);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
- assert.equal(itemsAll.length,381);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,125);
- assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,131);
+ assert.equal(itemsAll.length,379);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,127);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,120);
 });
 
 
@@ -170,4 +170,9 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
  test('batch30 store-managed lunch menu and corrected Kitasenju hours',()=>{
  const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_30.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
  const f=find('キッチンフライパン');assert.match(f.hours,/12:00～14:00/);assert.match(f.hours,/水・日曜休/);assert.ok(f.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.price.includes('税込')));const s=find('STAND BY ME');assert.match(s.hours,/21:00/);assert.ok(s.menu.every(m=>m.price===undefined));const k=find('らーめん 桔梗と空');assert.match(k.address,/サンモール千住1F/);assert.match(k.hours,/17:30～21:30/);assert.ok(k.menu.every(m=>m.price===undefined));
+ });
+
+ test('batch31 official Sushi Yoshi sets, Kikusushi and Nagami access',()=>{
+ const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_31.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);if(r.name!=='鮨よし')assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));}
+ const f=find('鮨よし');assert.deepEqual(f.menu.map(m=>m.price),['4,950円（税込）','3,850円（税込）']);assert.ok(f.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.coverRole==='shop'));assert.match(f.hours,/水曜休/);const k=find('きく鮨');assert.match(k.hours,/月・日・祝後日/);assert.ok(k.menu.every(m=>m.price===undefined));const n=find('千住の永見');assert.ok(n.menu.every(m=>m.price===undefined));assert.match(n.hours,/15:00～22:00/);assert.equal(n.menu.filter(m=>m.img).length,1);
  });
