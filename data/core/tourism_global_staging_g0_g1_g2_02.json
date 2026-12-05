@@ -1,0 +1,1011 @@
+{
+  "base": "d851ab1de1b7bf9cadc4edfe97ef513bcfb26b41",
+  "canonicalBlob": "ab070c07951cf05a192b6c49c2351cdab6efa012",
+  "status": "staging_review",
+  "asOf": "2026-12-05",
+  "reconstructedFrom": "G1/G2-02 recorded evidence; Notion attachment readback unavailable; not new external verification",
+  "records": [
+    {
+      "name": "ジャギ飯店",
+      "before": {
+        "name": "ジャギ飯店",
+        "coord": [
+          35.74804,
+          139.80399
+        ],
+        "dist": "北千住駅西口から徒歩約3分",
+        "desc": "北千住駅西口近くの中華居酒屋。焼餃子や水餃子、炒飯などを提供。店の案内では20歳未満は同伴者を含め入店不可。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/ジャギ飯店.jpg",
+        "hours": "16:30～23:30（料理LO22:15、ドリンクLO23:00）、金曜・土曜・祝前日16:30～24:00（料理ＬＯ22:45、ドリンクＬＯ23:30）",
+        "name_i18n": {
+          "ja": "ジャギ飯店",
+          "zh": "邪気饭店",
+          "en": "Jagi Hanten",
+          "ko": "자기 한텐"
+        },
+        "desc_i18n": {
+          "ja": "北千住駅西口近くの中華居酒屋。焼餃子や水餃子、炒飯などを提供。店の案内では20歳未満は同伴者を含め入店不可。",
+          "zh": "北千住站西口附近的中式居酒屋，提供煎饺、水饺及炒饭等。店家注明未满20岁者（包括同行者）不得入内。",
+          "en": "A Chinese-style izakaya near Kita-senju Station west exit serving dumplings and fried rice. The venue states that guests under 20, including accompanying guests, cannot enter.",
+          "ko": "기타센주역 서쪽 출구 인근의 중식 이자카야로 군만두, 물만두, 볶음밥 등을 제공한다. 매장 안내에 따르면 동반자를 포함해 20세 미만은 입장할 수 없다."
+        },
+        "hours_i18n": {
+          "ja": "16:30～23:30（料理LO22:15、ドリンクLO23:00）、金曜・土曜・祝前日16:30～24:00（料理ＬＯ22:45、ドリンクＬＯ23:30）",
+          "zh": "16:30～23:30（餐食最后点单22:15、饮品最后点单23:00）、周五六・节假日前日16:30～24:00（餐食最后点单22:45、饮品最后点单23:30）",
+          "en": "16:30–23:30 (food L.O. 22:15, drinks L.O. 23:00); Fri/Sat/day before holiday 16:30–24:00 (food L.O. 22:45, drinks L.O. 23:30)",
+          "ko": "16:30~23:30(푸드 LO 22:15, 드링크 LO 23:00), 금·토·공휴일 전날 16:30~24:00(푸드 LO 22:45, 드링크 LO 23:30)"
+        },
+        "address": "東京都足立区千住1-39-8 ときわビル3F",
+        "menu": [
+          {
+            "item": "無骨な町中華の焼餃子4個",
+            "price": "660円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ロールレタス水餃子2個",
+            "price": "660円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "究極のノーマル炒飯",
+            "price": "957円",
+            "img": "../images/料理/ジャギ飯店_3_元祖ジャギ炒飯.jpg",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "金玉黒炒飯",
+            "price": "1,089円",
+            "img": "../images/料理/ジャギ飯店_4_金玉黒炒飯.jpg",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ジャギ台湾",
+            "price": "1,265円",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "超ゴマ団子2個",
+            "price": "385円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "中華爛漫コース（2時間飲み放題・3名以上）",
+            "price": "6,000円",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://www.hotpepper.jp/strJ004558450/course/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "無骨な町中華の焼餃子4個",
+            "zh": "中式煎饺（4个）",
+            "en": "Pan-fried gyoza (4 pieces)",
+            "ko": "군만두 4개"
+          },
+          {
+            "ja": "ロールレタス水餃子2個",
+            "zh": "生菜包水饺（2个）",
+            "en": "Lettuce-wrapped boiled gyoza (2 pieces)",
+            "ko": "상추로 감싼 물만두 2개"
+          },
+          {
+            "ja": "究極のノーマル炒飯",
+            "zh": "经典炒饭",
+            "en": "Classic fried rice",
+            "ko": "기본 볶음밥"
+          },
+          {
+            "ja": "金玉黒炒飯",
+            "zh": "蛋黄黑炒饭",
+            "en": "Black fried rice with egg yolk",
+            "ko": "달걀노른자를 올린 검은 볶음밥"
+          },
+          {
+            "ja": "ジャギ台湾",
+            "zh": "JAGI台湾拌面",
+            "en": "Jagi Taiwan noodles",
+            "ko": "자기 대만 비빔면"
+          },
+          {
+            "ja": "超ゴマ団子2個",
+            "zh": "芝麻团子（2个）",
+            "en": "Sesame dumplings (2 pieces)",
+            "ko": "참깨 경단 2개"
+          },
+          {
+            "ja": "中華爛漫コース（2時間飲み放題・3名以上）",
+            "zh": "中华烂漫套餐（2小时畅饮，至少3人）",
+            "en": "Chinese course (2-hour drinks package, minimum 3 guests)",
+            "ko": "중화 난만 코스(2시간 음료 무제한, 3명 이상)"
+          }
+        ],
+        "fee": "予算3,000～3,999円程度（店舗掲載情報）",
+        "fee_i18n": {
+          "ja": "予算3,000～3,999円程度（店舗掲載情報）",
+          "zh": "预算约3000–3999日元（店家刊载）",
+          "en": "Approx. ¥3,000–3,999 per person (listed budget)",
+          "ko": "예산 약 3,000~3,999엔(매장 게재 정보)"
+        },
+        "recommendationReviewedAt": "2026-12-05"
+      },
+      "after": {
+        "name": "ジャギ飯店",
+        "coord": [
+          35.74804,
+          139.80399
+        ],
+        "dist": "北千住駅西口から徒歩約3分",
+        "desc": "北千住駅西口近くの中華居酒屋。焼餃子や水餃子、炒飯などを提供。店の案内では20歳未満は同伴者を含め入店不可。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/ジャギ飯店.jpg",
+        "hours": "16:30～23:30（料理LO22:15、ドリンクLO23:00）、金曜・土曜・祝前日16:30～24:00（料理ＬＯ22:45、ドリンクＬＯ23:30）",
+        "name_i18n": {
+          "ja": "ジャギ飯店",
+          "zh": "邪気饭店",
+          "en": "Jagi Hanten",
+          "ko": "자기 한텐"
+        },
+        "desc_i18n": {
+          "ja": "北千住駅西口近くの中華居酒屋。焼餃子や水餃子、炒飯などを提供。店の案内では20歳未満は同伴者を含め入店不可。",
+          "zh": "北千住站西口附近的中式居酒屋，提供煎饺、水饺及炒饭等。店家注明未满20岁者（包括同行者）不得入内。",
+          "en": "A Chinese-style izakaya near Kita-senju Station west exit serving dumplings and fried rice. The venue states that guests under 20, including accompanying guests, cannot enter.",
+          "ko": "기타센주역 서쪽 출구 인근의 중식 이자카야로 군만두, 물만두, 볶음밥 등을 제공한다. 매장 안내에 따르면 동반자를 포함해 20세 미만은 입장할 수 없다."
+        },
+        "hours_i18n": {
+          "ja": "16:30～23:30（料理LO22:15、ドリンクLO23:00）、金曜・土曜・祝前日16:30～24:00（料理ＬＯ22:45、ドリンクＬＯ23:30）",
+          "zh": "16:30～23:30（餐食最后点单22:15、饮品最后点单23:00）、周五六・节假日前日16:30～24:00（餐食最后点单22:45、饮品最后点单23:30）",
+          "en": "16:30–23:30 (food L.O. 22:15, drinks L.O. 23:00); Fri/Sat/day before holiday 16:30–24:00 (food L.O. 22:45, drinks L.O. 23:30)",
+          "ko": "16:30~23:30(푸드 LO 22:15, 드링크 LO 23:00), 금·토·공휴일 전날 16:30~24:00(푸드 LO 22:45, 드링크 LO 23:30)"
+        },
+        "address": "東京都足立区千住1-39-8 ときわビル3F",
+        "menu": [
+          {
+            "item": "無骨な町中華の焼餃子4個",
+            "price": "660円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ロールレタス水餃子2個",
+            "price": "660円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "究極のノーマル炒飯",
+            "price": "957円",
+            "img": "../images/料理/ジャギ飯店_3_元祖ジャギ炒飯.jpg",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "金玉黒炒飯",
+            "price": "1,089円",
+            "img": "../images/料理/ジャギ飯店_4_金玉黒炒飯.jpg",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ジャギ台湾",
+            "price": "1,265円",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "超ゴマ団子2個",
+            "price": "385円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "中華爛漫コース（2時間飲み放題・3名以上）",
+            "price": "6,000円",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://www.hotpepper.jp/strJ004558450/course/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "無骨な町中華の焼餃子4個",
+            "zh": "中式煎饺（4个）",
+            "en": "Pan-fried gyoza (4 pieces)",
+            "ko": "군만두 4개"
+          },
+          {
+            "ja": "ロールレタス水餃子2個",
+            "zh": "生菜包水饺（2个）",
+            "en": "Lettuce-wrapped boiled gyoza (2 pieces)",
+            "ko": "상추로 감싼 물만두 2개"
+          },
+          {
+            "ja": "究極のノーマル炒飯",
+            "zh": "经典炒饭",
+            "en": "Classic fried rice",
+            "ko": "기본 볶음밥"
+          },
+          {
+            "ja": "金玉黒炒飯",
+            "zh": "蛋黄黑炒饭",
+            "en": "Black fried rice with egg yolk",
+            "ko": "달걀노른자를 올린 검은 볶음밥"
+          },
+          {
+            "ja": "ジャギ台湾",
+            "zh": "JAGI台湾拌面",
+            "en": "Jagi Taiwan noodles",
+            "ko": "자기 대만 비빔면"
+          },
+          {
+            "ja": "超ゴマ団子2個",
+            "zh": "芝麻团子（2个）",
+            "en": "Sesame dumplings (2 pieces)",
+            "ko": "참깨 경단 2개"
+          },
+          {
+            "ja": "中華爛漫コース（2時間飲み放題・3名以上）",
+            "zh": "中华烂漫套餐（2小时畅饮，至少3人）",
+            "en": "Chinese course (2-hour drinks package, minimum 3 guests)",
+            "ko": "중화 난만 코스(2시간 음료 무제한, 3명 이상)"
+          }
+        ],
+        "recommendationReviewedAt": "2026-12-05"
+      },
+      "sources": [
+        "https://github.com/biubiu52011/pixel-tetsudo/actions/runs/47521313214",
+        "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/"
+      ],
+      "reason": "Restore duplicate-fee removal contract, preserve all seven source-reviewed menu prices and old budget in archive."
+    },
+    {
+      "name": "黒猫舎（くろねこしゃ）",
+      "before": {
+        "name": "黒猫舎（くろねこしゃ）",
+        "coord": [
+          35.740871,
+          139.777339
+        ],
+        "dist": "町屋駅より徒歩6分",
+        "desc": "荒川の閑静な住宅街に佇むレトロな純喫茶。名物は猫の形をした鮭おにぎり「猫むすび」で、食べるのがもったいない可愛さ。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+        "hours": "営業状況未確認。来店前に要確認。",
+        "fee": "猫むすび御膳 750円〜",
+        "name_i18n": {
+          "ja": "黒猫舎（くろねこしゃ）",
+          "zh": "黑猫舍",
+          "en": "Kuroneko-sha",
+          "ko": "쿠로네코샤"
+        },
+        "desc_i18n": {
+          "ja": "荒川の閑静な住宅街に佇むレトロな純喫茶。名物は猫の形をした鮭おにぎり「猫むすび」で、食べるのがもったいない可愛さ。",
+          "zh": "坐落在荒川幽静住宅街的复古纯喫茶。招牌是猫形鲑鱼饭团「猫饭团」，可爱得舍不得吃。",
+          "en": "A retro kissaten in a quiet Arakawa residential street; the cat-shaped salmon 'neko-musubi' is too cute to eat.",
+          "ko": "아라카와 고요한 주택가의 레트로 순다방. 명물은 고양이 모양 연어 주먹밥 '네코무스비'."
+        },
+        "hours_i18n": {
+          "ja": "営業状況未確認。来店前に要確認。",
+          "zh": "营业状态尚未确认，前往前请核实。",
+          "en": "Operating status unconfirmed; verify before visiting.",
+          "ko": "영업 상태 미확인. 방문 전 확인 필요."
+        },
+        "fee_i18n": {
+          "ja": "猫むすび御膳 750円〜",
+          "zh": "猫咪饭团御膳 750日元起",
+          "en": "From ¥750 (Neko-musubi Gozen)",
+          "ko": "네코 무스비 정식 750엔~"
+        },
+        "address": "東京都荒川区荒川6-30-1",
+        "menu": [
+          {
+            "item": "猫むすび御膳",
+            "price": "750円",
+            "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "猫FACE",
+            "price": "1,400円",
+            "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "全部羊羹",
+            "price": "1,800円",
+            "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "猫むすび御膳",
+            "zh": "猫咪饭团御膳",
+            "en": "Neko-musubi Gozen",
+            "ko": "네코 무스비 정식"
+          },
+          {
+            "ja": "猫FACE（猫形最中）",
+            "zh": "猫脸最中",
+            "en": "Cat FACE (cat-shaped monaka)",
+            "ko": "캣 FACE(고양이 모나카)"
+          },
+          {
+            "ja": "全部羊羹",
+            "zh": "全部羊羹（猫咪造型羊羹）",
+            "en": "\"All\" Yokan (cat-shaped)",
+            "ko": "\"전부\" 요칸(고양이 모양)"
+          }
+        ]
+      },
+      "after": {
+        "name": "黒猫舎（くろねこしゃ）",
+        "coord": [
+          35.740871,
+          139.777339
+        ],
+        "dist": "町屋駅より徒歩6分",
+        "desc": "荒川の喫茶店として紹介されていた店。猫形のおにぎりなどの旧情報があるが、現在の営業・提供状況は確認できていない。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+        "hours": "営業状況未確認。来店前に要確認。",
+        "fee": "現在の営業・販売価格は未確認。",
+        "name_i18n": {
+          "ja": "黒猫舎（くろねこしゃ）",
+          "zh": "黑猫舍",
+          "en": "Kuroneko-sha",
+          "ko": "쿠로네코샤"
+        },
+        "desc_i18n": {
+          "ja": "荒川の喫茶店として紹介されていた店。猫形のおにぎりなどの旧情報があるが、現在の営業・提供状況は確認できていない。",
+          "zh": "曾被介绍为荒川区的咖啡店，旧资料记载猫形饭团等；当前营业及供应情况未确认。",
+          "en": "Previously listed as a cafe in Arakawa with cat-shaped rice balls; current operation and offerings are unconfirmed.",
+          "ko": "아라카와의 카페로 소개되었으며 고양이 모양 주먹밥 등의 옛 정보가 있으나 현재 영업·판매 여부는 미확인."
+        },
+        "hours_i18n": {
+          "ja": "営業状況未確認。来店前に要確認。",
+          "zh": "营业状态尚未确认，前往前请核实。",
+          "en": "Operating status unconfirmed; verify before visiting.",
+          "ko": "영업 상태 미확인. 방문 전 확인 필요."
+        },
+        "fee_i18n": {
+          "ja": "現在の営業・販売価格は未確認。",
+          "zh": "当前营业及售价未确认。",
+          "en": "Current operation and prices unconfirmed.",
+          "ko": "현재 영업 및 가격 미확인."
+        },
+        "address": "東京都荒川区荒川6-30-1",
+        "menu": [
+          {
+            "item": "猫むすび御膳",
+            "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "猫FACE",
+            "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "全部羊羹",
+            "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "猫むすび御膳",
+            "zh": "猫咪饭团御膳",
+            "en": "Neko-musubi Gozen",
+            "ko": "네코 무스비 정식"
+          },
+          {
+            "ja": "猫FACE（猫形最中）",
+            "zh": "猫脸最中",
+            "en": "Cat FACE (cat-shaped monaka)",
+            "ko": "캣 FACE(고양이 모나카)"
+          },
+          {
+            "ja": "全部羊羹",
+            "zh": "全部羊羹（猫咪造型羊羹）",
+            "en": "\"All\" Yokan (cat-shaped)",
+            "ko": "\"전부\" 요칸(고양이 모양)"
+          }
+        ]
+      },
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132401/13172678/"
+      ],
+      "reason": "Reconstructed G1/G2-02; permanent closure unconfirmed."
+    },
+    {
+      "name": "杉本とうふ店",
+      "before": {
+        "name": "杉本とうふ店",
+        "coord": [
+          35.6911569,
+          139.7400455
+        ],
+        "dist": "市ケ谷駅 徒歩4分",
+        "desc": "九段商店街にある手作り豆腐店。豆腐や豆乳などを扱う。",
+        "tags": [
+          "all",
+          "food",
+          "shopping",
+          "history"
+        ],
+        "image": "../images/観光地/杉本とうふ店.jpg",
+        "hours": "8:00～19:30／日祝休（水曜休の案内もあり、来店前に確認）",
+        "fee": "95円〜",
+        "name_i18n": {
+          "ja": "杉本とうふ店",
+          "zh": "杉本豆腐店",
+          "en": "Sugimoto Tofu-ten",
+          "ko": "스기모토 두부가게"
+        },
+        "desc_i18n": {
+          "ja": "九段商店街にある手作り豆腐店。豆腐や豆乳などを扱う。",
+          "zh": "九段商店街的手工豆腐店，经营豆腐、豆浆等。",
+          "en": "Handmade tofu shop in the Kudan shopping district, offering tofu and soy milk.",
+          "ko": "구단 상점가의 수제 두부 가게로 두부와 두유 등을 판매한다."
+        },
+        "hours_i18n": {
+          "ja": "8:00～19:30／日祝休（水曜休の案内もあり、来店前に確認）",
+          "zh": "8:00–19:30／周日及节假日休（另有周三休息的资料，到访前确认）",
+          "en": "08:00–19:30; closed Sundays and holidays (Wednesday closure also reported; confirm before visiting)",
+          "ko": "8:00~19:30 / 일요일·공휴일 휴무(수요일 휴무 안내도 있으므로 방문 전 확인)"
+        },
+        "fee_i18n": {
+          "ja": "95円〜",
+          "zh": "95日元〜",
+          "en": "from ¥95",
+          "ko": "95엔〜"
+        },
+        "address": "東京都千代田区九段南4-2-3",
+        "menu": [
+          {
+            "item": "絹豆腐",
+            "price": "145円",
+            "img": "../images/料理/杉本とうふ店_0_絹豆腐.jpg"
+          },
+          {
+            "item": "木綿豆腐",
+            "price": "180円",
+            "img": "../images/料理/杉本とうふ店_1_木綿豆腐.jpg"
+          },
+          {
+            "item": "寄せ豆腐",
+            "price": "260円",
+            "cover": "../images/観光地/杉本とうふ店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "豆乳",
+            "price": "130円",
+            "img": "../images/料理/杉本とうふ店_3_豆乳.jpg"
+          },
+          {
+            "item": "油揚げ",
+            "price": "95円",
+            "img": "../images/料理/杉本とうふ店_4_油揚げ.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "絹豆腐",
+            "zh": "绢豆腐",
+            "en": "Silken tofu",
+            "ko": "견면 두부"
+          },
+          {
+            "ja": "木綿豆腐",
+            "zh": "棉豆腐",
+            "en": "Firm tofu",
+            "ko": "목면 두부"
+          },
+          {
+            "ja": "寄せ豆腐",
+            "zh": "软豆腐（寄せ豆腐）",
+            "en": "Yose tofu",
+            "ko": "요세 두부"
+          },
+          {
+            "ja": "豆乳",
+            "zh": "豆浆",
+            "en": "Soy milk",
+            "ko": "두유"
+          },
+          {
+            "ja": "油揚げ",
+            "zh": "油炸豆腐",
+            "en": "Fried tofu pouch",
+            "ko": "유부"
+          }
+        ]
+      },
+      "after": {
+        "name": "杉本とうふ店",
+        "coord": [
+          35.6911569,
+          139.7400455
+        ],
+        "dist": "市ケ谷駅 徒歩4分",
+        "desc": "九段商店街にある手作り豆腐店。豆腐や豆乳などを扱う。",
+        "tags": [
+          "all",
+          "food",
+          "shopping",
+          "history"
+        ],
+        "image": "../images/観光地/杉本とうふ店.jpg",
+        "hours": "8:00～19:30／日祝休（水曜休の案内もあり、来店前に確認）",
+        "fee": "価格は店頭で確認。",
+        "name_i18n": {
+          "ja": "杉本とうふ店",
+          "zh": "杉本豆腐店",
+          "en": "Sugimoto Tofu-ten",
+          "ko": "스기모토 두부가게"
+        },
+        "desc_i18n": {
+          "ja": "九段商店街にある手作り豆腐店。豆腐や豆乳などを扱う。",
+          "zh": "九段商店街的手工豆腐店，经营豆腐、豆浆等。",
+          "en": "Handmade tofu shop in the Kudan shopping district, offering tofu and soy milk.",
+          "ko": "구단 상점가의 수제 두부 가게로 두부와 두유 등을 판매한다."
+        },
+        "hours_i18n": {
+          "ja": "8:00～19:30／日祝休（水曜休の案内もあり、来店前に確認）",
+          "zh": "8:00–19:30／周日及节假日休（另有周三休息的资料，到访前确认）",
+          "en": "08:00–19:30; closed Sundays and holidays (Wednesday closure also reported; confirm before visiting)",
+          "ko": "8:00~19:30 / 일요일·공휴일 휴무(수요일 휴무 안내도 있으므로 방문 전 확인)"
+        },
+        "fee_i18n": {
+          "ja": "価格は店頭で確認。",
+          "zh": "价格以店内为准。",
+          "en": "Check current prices in store.",
+          "ko": "가격은 매장에서 확인."
+        },
+        "address": "東京都千代田区九段南4-2-3",
+        "menu": [
+          {
+            "item": "絹豆腐",
+            "img": "../images/料理/杉本とうふ店_0_絹豆腐.jpg"
+          },
+          {
+            "item": "木綿豆腐",
+            "img": "../images/料理/杉本とうふ店_1_木綿豆腐.jpg"
+          },
+          {
+            "item": "寄せ豆腐",
+            "cover": "../images/観光地/杉本とうふ店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "豆乳",
+            "img": "../images/料理/杉本とうふ店_3_豆乳.jpg"
+          },
+          {
+            "item": "油揚げ",
+            "img": "../images/料理/杉本とうふ店_4_油揚げ.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "絹豆腐",
+            "zh": "绢豆腐",
+            "en": "Silken tofu",
+            "ko": "견면 두부"
+          },
+          {
+            "ja": "木綿豆腐",
+            "zh": "棉豆腐",
+            "en": "Firm tofu",
+            "ko": "목면 두부"
+          },
+          {
+            "ja": "寄せ豆腐",
+            "zh": "软豆腐（寄せ豆腐）",
+            "en": "Yose tofu",
+            "ko": "요세 두부"
+          },
+          {
+            "ja": "豆乳",
+            "zh": "豆浆",
+            "en": "Soy milk",
+            "ko": "두유"
+          },
+          {
+            "ja": "油揚げ",
+            "zh": "油炸豆腐",
+            "en": "Fried tofu pouch",
+            "ko": "유부"
+          }
+        ]
+      },
+      "sources": [
+        "https://findmy.tokyo/challenge/666",
+        "https://tabelog.com/tokyo/A1309/A130904/13283876/",
+        "https://kanmachi.com/yorimichi2023/retro.html"
+      ],
+      "reason": "Reconstructed G1/G2-02; distinct shop; unverified prices withdrawn."
+    },
+    {
+      "name": "LUSH-COFFEE Roaster Laboratory",
+      "before": {
+        "name": "LUSH-COFFEE Roaster Laboratory",
+        "coord": [
+          35.7506,
+          139.80281
+        ],
+        "dist": "北千住駅西口から徒歩約4分",
+        "desc": "北千住の東ティモール産コーヒー専門店。店内で焙煎したコーヒーや豆の販売を行う。",
+        "tags": [
+          "all",
+          "cafe",
+          "food"
+        ],
+        "image": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+        "hours": "9:00～20:00（フードL.O.は公式サイト17:00、店舗掲載情報18:00。要確認）",
+        "name_i18n": {
+          "ja": "LUSH-COFFEE Roaster Laboratory",
+          "zh": "LUSH-COFFEE Roaster Laboratory",
+          "en": "LUSH-COFFEE",
+          "ko": "러시 커피"
+        },
+        "desc_i18n": {
+          "ja": "北千住の東ティモール産コーヒー専門店。店内で焙煎したコーヒーや豆の販売を行う。",
+          "zh": "北千住的东帝汶咖啡专门店，供应店内烘焙的咖啡并出售咖啡豆。",
+          "en": "East Timorese coffee specialist in Kitasenju, serving in-house roasted coffee and selling beans.",
+          "ko": "기타센주의 동티모르 커피 전문점으로 매장에서 볶은 커피를 제공하고 원두를 판매한다."
+        },
+        "hours_i18n": {
+          "ja": "9:00～20:00（フードL.O.は公式サイト17:00、店舗掲載情報18:00。要確認）",
+          "zh": "9:00–20:00（餐食最后点单：官网17:00、商家目录18:00，须确认）",
+          "en": "09:00–20:00; food last order 17:00 on official site, 18:00 on business listing; confirm",
+          "ko": "9:00~20:00(음식 주문 마감 공식 홈페이지 17:00, 매장 게시 정보 18:00, 확인 필요)"
+        },
+        "address": "東京都足立区千住3-33 園生ビル1F",
+        "menu": [
+          {
+            "item": "本日のコーヒー",
+            "price": "470円",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "カフェラテ",
+            "price": "560円〜",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "プリン",
+            "price": "630円",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "本日のコーヒー",
+            "zh": "今日咖啡",
+            "en": "Coffee of the day",
+            "ko": "오늘의 커피"
+          },
+          {
+            "ja": "カフェラテ",
+            "zh": "拿铁",
+            "en": "Cafe latte",
+            "ko": "카페라테"
+          },
+          {
+            "ja": "プリン",
+            "zh": "布丁",
+            "en": "Pudding",
+            "ko": "푸딩"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "犬と一緒に過ごせる席も",
+            "i18n": {
+              "ja": "犬と一緒に過ごせる席も",
+              "zh": "有可带狗的座位",
+              "en": "Dog-friendly seating",
+              "ko": "반려견과 함께"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "LUSH-COFFEE Roaster Laboratory",
+        "coord": [
+          35.7506,
+          139.80281
+        ],
+        "dist": "北千住駅西口から徒歩約4分",
+        "desc": "北千住の東ティモール産コーヒー専門店。店内で焙煎したコーヒーや豆の販売を行う。",
+        "tags": [
+          "all",
+          "cafe",
+          "food"
+        ],
+        "image": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+        "hours": "9:00～20:00（フードL.O.は公式サイト17:00、店舗掲載情報18:00。要確認）",
+        "name_i18n": {
+          "ja": "LUSH-COFFEE Roaster Laboratory",
+          "zh": "LUSH-COFFEE Roaster Laboratory",
+          "en": "LUSH-COFFEE",
+          "ko": "러시 커피"
+        },
+        "desc_i18n": {
+          "ja": "北千住の東ティモール産コーヒー専門店。店内で焙煎したコーヒーや豆の販売を行う。",
+          "zh": "北千住的东帝汶咖啡专门店，供应店内烘焙的咖啡并出售咖啡豆。",
+          "en": "East Timorese coffee specialist in Kitasenju, serving in-house roasted coffee and selling beans.",
+          "ko": "기타센주의 동티모르 커피 전문점으로 매장에서 볶은 커피를 제공하고 원두를 판매한다."
+        },
+        "hours_i18n": {
+          "ja": "9:00～20:00（フードL.O.は公式サイト17:00、店舗掲載情報18:00。要確認）",
+          "zh": "9:00–20:00（餐食最后点单：官网17:00、商家目录18:00，须确认）",
+          "en": "09:00–20:00; food last order 17:00 on official site, 18:00 on business listing; confirm",
+          "ko": "9:00~20:00(음식 주문 마감 공식 홈페이지 17:00, 매장 게시 정보 18:00, 확인 필요)"
+        },
+        "address": "東京都足立区千住3-33 園生ビル1F",
+        "menu": [
+          {
+            "item": "本日のコーヒー",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "カフェラテ",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "プリン",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "本日のコーヒー",
+            "zh": "今日咖啡",
+            "en": "Coffee of the day",
+            "ko": "오늘의 커피"
+          },
+          {
+            "ja": "カフェラテ",
+            "zh": "拿铁",
+            "en": "Cafe latte",
+            "ko": "카페라테"
+          },
+          {
+            "ja": "プリン",
+            "zh": "布丁",
+            "en": "Pudding",
+            "ko": "푸딩"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "予約不可。ペット同伴可の掲載あり。利用条件は店舗に確認。",
+            "i18n": {
+              "ja": "予約不可。ペット同伴可の掲載あり。利用条件は店舗に確認。",
+              "zh": "不接受预约；公开店家资料显示可携带宠物，具体条件请向店家确认。",
+              "en": "No reservations; pets allowed per the shop-managed listing. Confirm conditions with staff.",
+              "ko": "예약 불가. 매장 관리 정보상 반려동물 동반 가능, 조건은 매장에 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://lush-coffee.com/%E5%BA%97%E8%88%97%E6%83%85%E5%A0%B1/",
+        "https://tabelog.com/tokyo/A1324/A132402/13263965/",
+        "https://tabelog.com/tokyo/A1324/A132402/13263965/dtlmenu/drink/"
+      ],
+      "reason": "Reconstructed G1/G2-02; outdated menu prices."
+    },
+    {
+      "name": "BAKERY やすべぇ。",
+      "before": {
+        "name": "BAKERY やすべぇ。",
+        "coord": [
+          35.7934238,
+          139.8131812
+        ],
+        "dist": "つくばエクスプレス六町駅から徒歩約20分",
+        "desc": "最寄りの六町駅から歩いて行くには少し遠いけれど、そのハンデを感じさせないほど、とにかくお客さんがひっきりなしに訪れます。近くにバス停はいくつかあるものの、どうしてこの場所に？ と聞くと「上京した頃にこのあたりに住んでいて土地勘やなじみがあったから」と店主の安田憲明さん。ベーカリーと洋食店で20年ほど研鑽を積み、2023年に現店をオープンさせました。 カウンター棚に並ぶパンは50種ほど。人気商品も数多く、早ければ昼過ぎには品薄、あるいは完売になることも珍しくありません。パン作りへのあくなき探究心から、同業の勉強会にも積極的に足を運びます。「素材との出会いは一期一会。使ってよければ人気の定番商品でも手を加えて改良していきたい」。そう語る安田さんの情熱が込められたパンは、日々おいしく進化し続けています。",
+        "tags": [
+          "all",
+          "food",
+          "shop",
+          "bakery"
+        ],
+        "image": "../images/観光地/BAKERY やすべぇ。.jpg",
+        "hours": "8:00〜19:00（土曜・日曜〜15:00、売り切れ次第終了）",
+        "fee": "パン 200円前後～",
+        "name_i18n": {
+          "ja": "BAKERY やすべぇ。",
+          "zh": "BAKERY 安兵卫。",
+          "en": "Bakery Yasubee",
+          "ko": "베이커리 야스베에"
+        },
+        "desc_i18n": {
+          "ja": "最寄りの六町駅から歩いて行くには少し遠いけれど、そのハンデを感じさせないほど、とにかくお客さんがひっきりなしに訪れます。近くにバス停はいくつかあるものの、どうしてこの場所に？ と聞くと「上京した頃にこのあたりに住んでいて土地勘やなじみがあったから」と店主の安田憲明さん。ベーカリーと洋食店で20年ほど研鑽を積み、2023年に現店をオープンさせました。 カウンター棚に並ぶパンは50種ほど。人気商品も数多く、早ければ昼過ぎには品薄、あるいは完売になることも珍しくありません。パン作りへのあくなき探究心から、同業の勉強会にも積極的に足を運びます。「素材との出会いは一期一会。使ってよければ人気の定番商品でも手を加えて改良していきたい」。そう語る安田さんの情熱が込められたパンは、日々おいしく進化し続けています。",
+          "zh": "从最近的六町站走过去有点远，但让人感觉不到这个劣势，客人络绎不绝。附近有几个公交站，为什么选这里？——\"上京那阵子住在这附近，对地段熟悉、有亲近感\"，店主安田宪明说。他在面包店和西餐店钻研了约20年，2023年开了现在的店。柜台货架上摆着约50种面包。人气商品众多，快的话过中午就开始缺货，卖完也毫不稀奇。出于对做面包永无止境的探究心，他还积极参加同行学习会。\"与食材的相遇是一期一会。只要用了觉得好，就算是人气经典商品也会加以改良\"。安田这番话中蕴含热情的面包，每天都在美味地进化。",
+          "en": "A little far on foot from the nearest station, Roku-cho, yet customers stream in as if the handicap didn't exist. There are bus stops nearby, so why this spot? \"I lived around here when I first came to Tokyo; I knew the area and felt attached to it,\" says owner Yasuda Noriaki. After some 20 years honing his craft in bakeries and Western-style restaurants, he opened the present shop in 2023. Some 50 kinds of bread fill the counter shelves. Hits are many; by early afternoon stocks run thin, and sellouts aren't rare. His endless curiosity about breadmaking takes him to peers' study sessions, too. \"Meeting ingredients is ichigo-ichie. If something works, I'll refine even a popular classic.\" The bread infused with Yasuda's passion keeps deliciously evolving day by day.",
+          "ko": "가장 가까운 로쿠초역에서 걸어가기엔 조금 멀지만 그 핸디캡이 느껴지지 않을 만큼 손님이 끊이지 않아요. 근처에 버스 정류장이 몇 개 있는데 왜 이곳에? 하고 물으면 \"상경했을 무렵 이 근처에 살아서 지리를 잘 알고 친근함이 있었기 때문이에요\"라고 주인장 야스다 노리아키 씨. 베이커리와 양식집에서 20년쯤 연마를 쌓고 2023년에 지금의 가게를 열었어요. 카운터 선반에 늘어선 빵은 50종 정도. 인기 상품도 많아 빠르면 오후가 되면 품귀, 혹은 완판도 드물지 않아요. 빵 만들기에 대한 끊임없는 탐구심으로 동업자 스터디에도 적극적으로 다녀요. \"식자재와의 만남은 일회일회. 써 봐서 좋으면 인기 스테디 상품이라도 손을 더해 개량하고 싶어요.\" 그렇게 말하는 야스다 씨의 열정이 담긴 빵은 날마다 맛있게 진화하고 있어요."
+        },
+        "hours_i18n": {
+          "ja": "8:00〜19:00（土曜・日曜〜15:00、売り切れ次第終了）",
+          "zh": "8:00～19:00（周六日至15:00，售罄即止）",
+          "en": "8:00–19:00 (Sat–Sun until 15:00; closes when sold out)",
+          "ko": "8:00~19:00(토·일은 ~15:00, 매진 시 마감)"
+        },
+        "fee_i18n": {
+          "ja": "パン 200円前後～",
+          "zh": "面包约200日元起",
+          "en": "Bread from ~JPY 200",
+          "ko": "빵 약 200엔~"
+        },
+        "address": "東京都足立区東保木間2-33-1",
+        "visitNotes": [
+          {
+            "text": "昼過ぎには品薄",
+            "i18n": {
+              "ja": "昼過ぎには品薄",
+              "zh": "午后常缺货",
+              "en": "Thins out after noon",
+              "ko": "오후엔 품절"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "BAKERY やすべぇ。",
+        "coord": [
+          35.7934238,
+          139.8131812
+        ],
+        "dist": "つくばエクスプレス六町駅から徒歩約20分",
+        "desc": "東保木間にあるパン店。惣菜パン、菓子パン、食パンなどを扱う。",
+        "tags": [
+          "all",
+          "food",
+          "shop",
+          "bakery"
+        ],
+        "image": "../images/観光地/BAKERY やすべぇ。.jpg",
+        "hours": "水～日8:00開店、月・火休。閉店時刻は掲載情報で異なるため来店前に確認。",
+        "fee": "価格は店頭で確認。",
+        "name_i18n": {
+          "ja": "BAKERY やすべぇ。",
+          "zh": "BAKERY 安兵卫。",
+          "en": "Bakery Yasubee",
+          "ko": "베이커리 야스베에"
+        },
+        "desc_i18n": {
+          "ja": "東保木間にあるパン店。惣菜パン、菓子パン、食パンなどを扱う。",
+          "zh": "位于东保木间的面包店，提供咸味面包、甜面包及吐司等。",
+          "en": "A bakery in Higashihokima selling savory breads, sweet breads and loaves.",
+          "ko": "히가시호키마의 빵집으로 조리빵, 단과자빵, 식빵 등을 판매한다."
+        },
+        "hours_i18n": {
+          "ja": "水～日8:00開店、月・火休。閉店時刻は掲載情報で異なるため来店前に確認。",
+          "zh": "周三至周日8:00开门，周一周二休；各平台闭店时间不同，到访前确认。",
+          "en": "Opens at 8:00 Wed–Sun; closed Mon–Tue. Closing times differ between listings; check before visiting.",
+          "ko": "수~일 8:00 개점, 월·화 휴무. 폐점 시간은 안내마다 달라 방문 전 확인."
+        },
+        "fee_i18n": {
+          "ja": "価格は店頭で確認。",
+          "zh": "价格以店内为准。",
+          "en": "Check current prices in store.",
+          "ko": "가격은 매장에서 확인."
+        },
+        "address": "東京都足立区東保木間2-33-1",
+        "visitNotes": [
+          {
+            "text": "ベイクモールで対象商品の事前注文が可能。受取枠・在庫は予約画面で確認。",
+            "i18n": {
+              "ja": "ベイクモールで対象商品の事前注文が可能。受取枠・在庫は予約画面で確認。",
+              "zh": "可通过BakeMall预订适用商品；取货时段及库存以预订页面为准。",
+              "en": "Eligible products can be preordered through BakeMall; check pickup slots and stock.",
+              "ko": "BakeMall에서 대상 상품 사전 주문 가능. 수령 시간과 재고는 예약 화면 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://kenkou-uplus.metro.tokyo.lg.jp/shspot/detail/sh638.html",
+        "https://bakemall.jp/store/888763b9-5f3e-4a2b-afcd-892b1e678447"
+      ],
+      "reason": "Reconstructed G1/G2-02; remove duplicate and outdated price."
+    }
+  ],
+  "checks": {
+    "baseTests": [
+      {
+        "name": "redundant visit times removed without losing opening hours",
+        "pass": true
+      },
+      {
+        "name": "duplicate fees removed without losing menus",
+        "pass": false,
+        "error": "Error: ジャギ飯店"
+      },
+      {
+        "name": "bundles synchronized",
+        "pass": true
+      },
+      {
+        "name": "reviewed workshop location and access information stays consistent",
+        "pass": true
+      }
+    ],
+    "candidateTests": [
+      {
+        "name": "redundant visit times removed without losing opening hours",
+        "pass": true
+      },
+      {
+        "name": "duplicate fees removed without losing menus",
+        "pass": true
+      },
+      {
+        "name": "bundles synchronized",
+        "pass": true
+      },
+      {
+        "name": "reviewed workshop location and access information stays consistent",
+        "pass": true
+      }
+    ],
+    "locations": 502,
+    "unchanged": 497,
+    "official": 73,
+    "pendingPrices": 293
+  }
+}

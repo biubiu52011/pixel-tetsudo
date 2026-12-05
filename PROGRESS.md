@@ -2616,6 +2616,7 @@ Integration verification:3596/3596source rows resolve planned PNGs after retaini
 - 地图原有 GeoJSON 通道复用：MapLibre 与 Leaflet 的线形使用白色外描边、蓝色圆角主线、点击名称与范围自动缩放；普通点与面保留原逻辑。双引擎模拟测试覆盖多段线/面及普通点；不是浏览器或线上验收。未手动发布 Pages 或修改 Supabase。
 
 ### TOURISM-TAG-AUDIT — 观光标签纠错（PARTIAL）
+- 12-05 G0 暂存：根据CI完整日志修复ジャギ飯店重复预算字段，保留七项商品；重建G1/G2-02四处候选并撤下十一项未核验价格。原记录与证据见 data/core/tourism_global_staging_g0_g1_g2_02.json。隔离V8现役生成器两产物一致，原tourism-content-cleanup四项通过；缓存45→46；完整原生检出、全库CI、线上验收未完成；不改铁路、Supabase或主分支。
 
 - 12-03：515条记录中修正44条（34条标签、10条仅页面类型），22条详情类型变化。市场、商店街、公共设施等通过现有 tourismType=spot 保留原消费/体验标签；日比谷野音同时修正标签与页面类型。不新增标签键或数据层级。深川吉野屋官方 https://www.team-yoshinoya.com/company/index.html 确认为屋形船与釣り船，保留餐饮并补体验。shrine 四语显示覆盖神社与寺院。其余471条及地点名、坐标、图片、特色、其他字段保留；数据包按既有生成器算法同步，更新缓存与页面资源指纹。
 - 连接器执行现有分类函数，验证修正候选的分类、未改条目与生成数据一致性；新增自动发现的回归测试。未执行完整本地 Node 测试或浏览器验收；旧类型详情 URL 仍遵循现有类型不匹配提示，未改变路由契约。未写入 Supabase 或手动发布 Pages。
