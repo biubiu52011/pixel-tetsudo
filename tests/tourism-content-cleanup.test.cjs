@@ -84,8 +84,8 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(data.spots.length,502);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,385);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,98);
- assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,218);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,100);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,216);
 });
 
 
@@ -103,3 +103,10 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
  for(const r of archive.records){const s=find(r.after.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.menu.length,s.menu_i18n.length);}
  const a=find('赤坂青野'),u=find('ほぼ上野オスシマチ'),g=find('亜細亜割烹 蓮月');assert.deepEqual(a.menu.map(m=>m.price),['810円（税込）']);assert.deepEqual(u.menu.map(m=>m.price),['1,539円（税込）','6,200円（税込・2名～）']);assert.ok([...a.menu,...u.menu].every(m=>m.sourceType==='official'&&m.sourceUrl&&m.verifiedAt));assert.ok(g.menu.every(m=>!m.price&&!m.sourceType));assert.equal(g.fee,archive.records.find(r=>r.name===g.name).before.fee);
 });
+
+ test('batch19 source fares, hours and removed illustration references',()=>{
+ const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_19.json'));assert.equal(a.records.length,4);
+ for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);if(r.name!=='御菓子司 たから家')assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));}
+ const y=find('深川吉野屋');assert.deepEqual(y.menu.map(m=>m.price),['11,000円（税込）','男性9,000円／女性・高校生7,500円／中学生以下6,000円']);assert.ok(y.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.verifiedAt));assert.match(y.visitNotes[0].text,/季節運航/);
+ const t=find('御菓子司 たから家');const old=a.records.find(r=>r.name===t.name).before;assert.deepEqual(t.menu,old.menu.map(({cover,coverRole,...m})=>m));assert.deepEqual(t.menu_i18n,old.menu_i18n);assert.ok(t.menu.every(m=>!m.cover&&!m.coverRole));assert.match(find('喫茶YOU').hours,/16:30/);assert.match(find('木挽町よしや').hours.ja,/10:00～13:00/);
+ });

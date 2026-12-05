@@ -14534,10 +14534,10 @@
       ],
       "image": "../images/観光地/木挽町よしや.jpg",
       "hours": {
-        "ja": "10:00～15:00（土曜不定休・日祝休）",
-        "zh": "10:00–15:00（周六不定休、周日及节假日休息）",
-        "en": "10:00–15:00 (irregular Sat; closed Sun and holidays)",
-        "ko": "10:00~15:00(토요일 부정기 휴무·일요일·공휴일 휴무)"
+        "ja": "平日10:00～15:00、土曜10:00～13:00（不定休）、日祝休",
+        "zh": "平日10:00–15:00，周六10:00–13:00（不定休），周日及节假日休息",
+        "en": "Weekdays 10:00–15:00; Sat 10:00–13:00 (irregular); closed Sun/holidays",
+        "ko": "평일 10:00~15:00, 토요일 10:00~13:00(부정기 휴무), 일·공휴일 휴무"
       },
       "fee": "どら焼き 170円／個・5個入850円（いずれも税別）",
       "name_i18n": {
@@ -14553,10 +14553,10 @@
         "ko": "가부키자 인근에서 100년 넘게 이어온 화과자점. 도카치 팥을 사용한 수제 도라야키가 대표 상품."
       },
       "hours_i18n": {
-        "ja": "10:00～15:00（土曜不定休・日祝休）",
-        "zh": "10:00–15:00（周六不定休、周日及节假日休息）",
-        "en": "10:00–15:00 (irregular Sat; closed Sun and holidays)",
-        "ko": "10:00~15:00(토요일 부정기 휴무·일요일·공휴일 휴무)"
+        "ja": "平日10:00～15:00、土曜10:00～13:00（不定休）、日祝休",
+        "zh": "平日10:00–15:00，周六10:00–13:00（不定休），周日及节假日休息",
+        "en": "Weekdays 10:00–15:00; Sat 10:00–13:00 (irregular); closed Sun/holidays",
+        "ko": "평일 10:00~15:00, 토요일 10:00~13:00(부정기 휴무), 일·공휴일 휴무"
       },
       "fee_i18n": {
         "ja": "どら焼き 170円／個・5個入850円（いずれも税別）",
@@ -21229,8 +21229,7 @@
         "food"
       ],
       "image": "../images/観光地/深川吉野屋.jpg",
-      "hours": "完全予約制・貸切のみ（宴会最終出船19:30）／年中無休（年末年始除く）",
-      "fee": "屋形船コース 11,000円〜",
+      "hours": "予約制。屋形船は貸切、釣り船は乗合・貸切。出船時刻はコース・季節による。",
       "name_i18n": {
         "ja": "深川吉野屋",
         "zh": "深川吉野屋",
@@ -21244,38 +21243,38 @@
         "ko": "에도풍 요카타부네 유람선에서 레인보우브리지·도쿄타워·고층빌딩 야경을 감상하는 전세 선상 놀이."
       },
       "hours_i18n": {
-        "ja": "完全予約制・貸切のみ（宴会最終出船19:30）／年中無休（年末年始除く）",
-        "zh": "完全预约制·仅包船（宴会最晚出船19:30）／全年无休（年末年初除外）",
-        "en": "Reservation-only, charter only (last dinner cruise 19:30) / open year-round except New Year",
-        "ko": "완전예약제·전세 한정 (연회 최종 출항 19:30) / 연중무휴 (연말연시 제외)"
-      },
-      "fee_i18n": {
-        "ja": "屋形船コース 11,000円〜",
-        "zh": "屋形船套餐 11,000日元起",
-        "en": "Houseboat course from ¥11,000",
-        "ko": "야카타부네 코스 11,000엔~"
+        "ja": "予約制。屋形船は貸切、釣り船は乗合・貸切。出船時刻はコース・季節による。",
+        "zh": "预约制。屋形船为包船，钓鱼船可拼船或包船；出船时间因套餐和季节而异。",
+        "en": "Reservations required. Houseboats are chartered; fishing boats offer shared and charter trips. Departures vary by plan and season.",
+        "ko": "예약제. 야카타부네는 전세, 낚싯배는 승합·전세 가능. 출항 시간은 코스·계절에 따라 다름."
       },
       "address": "東京都江東区木場6-12-7",
       "menu": [
         {
-          "item": "屋形船 宴会コース",
-          "price": "11,000円",
+          "item": "屋形船 昼得プラン",
+          "price": "11,000円（税込）",
           "cover": "../images/観光地/深川吉野屋.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://www.team-yoshinoya.com/yakata/index.html",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "釣り（夜カサゴ）",
-          "price": "9,000円〜",
+          "price": "男性9,000円／女性・高校生7,500円／中学生以下6,000円",
           "cover": "../images/観光地/深川吉野屋.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://www.team-yoshinoya.com/tsuri/fare.html",
+          "verifiedAt": "2026-12-06"
         }
       ],
       "menu_i18n": [
         {
-          "ja": "屋形船 宴会コース",
-          "zh": "屋形船宴会套餐",
-          "en": "Houseboat banquet course",
-          "ko": "야카타부네 연회 코스"
+          "ja": "屋形船 昼得プラン",
+          "zh": "屋形船午间优惠套餐",
+          "en": "Houseboat daytime value plan",
+          "ko": "야카타부네 주간 할인 플랜"
         },
         {
           "ja": "釣り（夜カサゴ）",
@@ -21286,12 +21285,12 @@
       ],
       "visitNotes": [
         {
-          "text": "完全予約制・貸切専用なので事前に電話予約を",
+          "text": "屋形船昼得プランは11:00～12:30出船、20名以上（閑散期15名以上は要相談）。夜カサゴは季節運航、現在の出船予定を事前確認。貸竿・仕掛け別料金。",
           "i18n": {
-            "ja": "完全予約制・貸切専用なので事前に電話予約を",
-            "zh": "完全预约·仅包船，需提前电话预订",
-            "en": "Reservation and charter required in advance",
-            "ko": "완전예약·전세 전용이므로 사전 전화 예약"
+            "ja": "屋形船昼得プランは11:00～12:30出船、20名以上（閑散期15名以上は要相談）。夜カサゴは季節運航、現在の出船予定を事前確認。貸竿・仕掛け別料金。",
+            "zh": "屋形船午间优惠11:00–12:30出船，20人起（淡季15人起需咨询）。夜钓为季节性项目，提前确认班次；钓竿租赁及钓组另收费。",
+            "en": "Daytime houseboat plan departs 11:00–12:30, 20 guests minimum (15 by consultation off-season). Night kasago trips are seasonal; check departures in advance. Rod hire and tackle cost extra.",
+            "ko": "주간 야카타부네 할인은 11:00~12:30 출항, 20명 이상(비수기 15명 이상 상담). 야간 카사고 낚시는 계절 운항으로 출항 일정 확인 필요. 낚싯대 대여·채비 별도."
           }
         }
       ]
@@ -25670,8 +25669,7 @@
         "food"
       ],
       "image": "../images/観光地/喫茶YOU.jpg",
-      "hours": "11:00～20:00(L.O.)／年中無休(年末年始除く)",
-      "fee": "1,800円〜",
+      "hours": "11:00～16:30（平日L.O.16:00、土日祝L.O.15:30）／水曜・年末年始休",
       "name_i18n": {
         "ja": "喫茶YOU",
         "zh": "吃茶YOU",
@@ -25685,16 +25683,10 @@
         "ko": "히가시긴자 가부키좌 옆 노포 찻집. 폭신한 오무라이스와 두꺼운 팬케이크가 명물인 쇼와풍 공간."
       },
       "hours_i18n": {
-        "ja": "11:00～20:00(L.O.)／年中無休(年末年始除く)",
-        "zh": "11:00～20:00（最后点单）／全年无休（年末年初除外）",
-        "en": "11:00–20:00 (L.O.) / Open all year round (except year-end and New Year)",
-        "ko": "11:00~20:00(라스트 오더) / 연중무휴(연말연시 제외)"
-      },
-      "fee_i18n": {
-        "ja": "1,800円〜",
-        "zh": "1,800日元〜",
-        "en": "from ¥1,800",
-        "ko": "1,800엔〜"
+        "ja": "11:00～16:30（平日L.O.16:00、土日祝L.O.15:30）／水曜・年末年始休",
+        "zh": "11:00–16:30（平日最后点单16:00，周末及节假日15:30）／周三及年末年初休息",
+        "en": "11:00–16:30 (L.O. weekdays 16:00, weekends/holidays 15:30); closed Wed and New Year period",
+        "ko": "11:00~16:30(평일 라스트 오더 16:00, 주말·공휴일 15:30) / 수요일·연말연시 휴무"
       },
       "address": "東京都中央区銀座4-13-17",
       "menu": [
@@ -32501,27 +32493,19 @@
       "menu": [
         {
           "item": "みたらし団子",
-          "price": "110円",
-          "cover": "../images/料理/御菓子司 たから家_0_みたらし団子.svg",
-          "coverRole": "illustration"
+          "price": "110円"
         },
         {
           "item": "きんつば",
-          "price": "150円",
-          "cover": "../images/料理/御菓子司 たから家_1_きんつば.svg",
-          "coverRole": "illustration"
+          "price": "150円"
         },
         {
           "item": "どら焼き",
-          "price": "160円",
-          "cover": "../images/料理/御菓子司 たから家_2_どら焼き.svg",
-          "coverRole": "illustration"
+          "price": "160円"
         },
         {
           "item": "千住小町",
-          "price": "210円",
-          "cover": "../images/料理/御菓子司 たから家_3_千住小町.svg",
-          "coverRole": "illustration"
+          "price": "210円"
         }
       ],
       "menu_i18n": [
