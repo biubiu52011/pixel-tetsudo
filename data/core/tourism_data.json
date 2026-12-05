@@ -9946,7 +9946,7 @@
         "food"
       ],
       "bestTime": "早朝～午前",
-      "hours": "競り見学 5:00～（予約制）",
+      "hours": "マグロ競り見学の目安 5:30～6:30（市場の開場日に限る）",
       "fee": "見学無料（店舗は別）",
       "name_i18n": {
         "ja": "豊洲市場",
@@ -9961,10 +9961,10 @@
         "ko": "쓰키지에서 이전한 도쿄의 부엌이에요. 새벽 참치 경매 견학과 신선한 해산물 덮밥을 즐길 수 있어요."
       },
       "hours_i18n": {
-        "ja": "競り見学 5:00～（予約制）",
-        "zh": "拍卖参观 5:00起（预约制）",
-        "en": "Auction viewing from 5:00 (reservation required)",
-        "ko": "경매 견학 5:00~（예약제）"
+        "ja": "マグロ競り見学の目安 5:30～6:30（市場の開場日に限る）",
+        "zh": "金枪鱼拍卖参观约5:30–6:30（市场开市日）",
+        "en": "Tuna auction viewing approximately 5:30–6:30 on market operating days",
+        "ko": "참치 경매 견학 약 5:30~6:30(시장 개장일)"
       },
       "fee_i18n": {
         "ja": "見学無料（店舗は別）",
@@ -9982,20 +9982,20 @@
       "address": "東京都江東区豊洲6-6-1",
       "tourismType": "spot",
       "tips": [
-        "マグロ競り見学は要予約"
+        "一般の2階見学通路は予約不要。専用見学デッキは事前抽選制。"
       ],
       "tips_i18n": {
         "ja": [
-          "マグロ競り見学は要予約"
+          "一般の2階見学通路は予約不要。専用見学デッキは事前抽選制。"
         ],
         "zh": [
-          "金枪鱼拍卖需预约"
+          "普通二楼参观通道无需预约；专用观览台须事前抽签。"
         ],
         "en": [
-          "Reserve for the tuna auction"
+          "No reservation is required for the public second-floor viewing passage; the dedicated observation deck requires an advance lottery."
         ],
         "ko": [
-          "참치 경매는 예약 필수"
+          "일반 2층 견학 통로는 예약 불필요. 전용 관람 데크는 사전 추첨제."
         ]
       }
     },
@@ -16669,8 +16669,7 @@
         "restaurant"
       ],
       "image": "../images/観光地/麺昇 神の手.jpg",
-      "hours": "昼11:00～15:00／夜17:00～深夜（曜日により異なる・木曜定休の掲載あり、最新情報は店舗へ）",
-      "fee": "ラーメン 900円〜",
+      "hours": "昼11:00～15:00／夜17:00～翌3:00（金・土・祝前日は翌6:00まで）、木曜休（最新情報は店舗へ）",
       "name_i18n": {
         "ja": "麺昇 神の手",
         "zh": "面升 神之手",
@@ -16684,34 +16683,25 @@
         "ko": "나카노역 북쪽 출구 후레아이로드로 2025년 4월 이전한 라멘×테판야키 융합점이에요. 명물 \"사천식 매운 된장라멘 아카\"는 플람베 불길이 압권이고 심야까지 영업해요."
       },
       "hours_i18n": {
-        "ja": "昼11:00～15:00／夜17:00～深夜（曜日により異なる・木曜定休の掲載あり、最新情報は店舗へ）",
-        "zh": "午间11:00–15:00／晚间17:00至深夜（依星期而异，目录列周四休息，最新信息请向店家确认）",
-        "en": "Lunch 11:00–15:00; evening from 17:00 until late (varies by day; Thursday closure listed; confirm with shop)",
-        "ko": "점심 11:00~15:00／저녁 17:00~심야 (요일별 상이, 목요일 휴무 안내 있음, 최신 정보는 매장 확인)"
-      },
-      "fee_i18n": {
-        "ja": "ラーメン 900円〜",
-        "zh": "拉面 900日元起",
-        "en": "Ramen from ¥900",
-        "ko": "라멘 900엔~"
+        "ja": "昼11:00～15:00／夜17:00～翌3:00（金・土・祝前日は翌6:00まで）、木曜休（最新情報は店舗へ）",
+        "zh": "午间11:00–15:00／晚间17:00–次日3:00（周五六及节假日前日至次日6:00），周四休（请向店家确认最新信息）",
+        "en": "Lunch 11:00–15:00; evening 17:00–03:00 next day (until 06:00 Fri/Sat/day before holiday); closed Thu; confirm with shop.",
+        "ko": "점심 11:00~15:00／저녁 17:00~익일 03:00(금·토·공휴일 전날 익일 06:00까지), 목요일 휴무(최신 정보는 매장 확인)"
       },
       "address": "東京都中野区中野5-50-4 Rikamu10 1F",
       "menu": [
         {
           "item": "神の手「赤」（四川風辛味噌）",
-          "price": "900円",
           "cover": "../images/観光地/麺昇 神の手.jpg",
           "coverRole": "shop"
         },
         {
           "item": "餃子",
-          "price": "480円",
           "cover": "../images/観光地/麺昇 神の手.jpg",
           "coverRole": "shop"
         },
         {
           "item": "天国増し（辛さ増し）",
-          "price": "200円",
           "cover": "../images/観光地/麺昇 神の手.jpg",
           "coverRole": "shop"
         }
@@ -16734,6 +16724,17 @@
           "zh": "天国增量（加辣）",
           "en": "Spice boost (extra heat)",
           "ko": "천국 추가(맵기 추가)"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "23時以降は深夜料金7%。ラーメンのみの利用は予約不可。価格は店舗に確認。",
+          "i18n": {
+            "ja": "23時以降は深夜料金7%。ラーメンのみの利用は予約不可。価格は店舗に確認。",
+            "zh": "23时后加收7%深夜费；仅吃拉面不接受预约；价格请向店家确认。",
+            "en": "A 7% late-night charge applies after 23:00. No reservations for ramen-only visits; confirm prices with the venue.",
+            "ko": "23시 이후 심야 요금 7%. 라멘만 이용 시 예약 불가. 가격은 매장 확인."
+          }
         }
       ]
     },
@@ -19117,14 +19118,14 @@
         139.777339
       ],
       "dist": "町屋駅より徒歩6分",
-      "desc": "荒川の閑静な住宅街に佇むレトロな純喫茶。名物は猫の形をした鮭おにぎり「猫むすび」で、食べるのがもったいない可愛さ。",
+      "desc": "荒川の喫茶店として紹介されていた店。猫形のおにぎりなどの旧情報があるが、現在の営業・提供状況は確認できていない。",
       "tags": [
         "all",
         "food"
       ],
       "image": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
       "hours": "営業状況未確認。来店前に要確認。",
-      "fee": "猫むすび御膳 750円〜",
+      "fee": "現在の営業・販売価格は未確認。",
       "name_i18n": {
         "ja": "黒猫舎（くろねこしゃ）",
         "zh": "黑猫舍",
@@ -19132,10 +19133,10 @@
         "ko": "쿠로네코샤"
       },
       "desc_i18n": {
-        "ja": "荒川の閑静な住宅街に佇むレトロな純喫茶。名物は猫の形をした鮭おにぎり「猫むすび」で、食べるのがもったいない可愛さ。",
-        "zh": "坐落在荒川幽静住宅街的复古纯喫茶。招牌是猫形鲑鱼饭团「猫饭团」，可爱得舍不得吃。",
-        "en": "A retro kissaten in a quiet Arakawa residential street; the cat-shaped salmon 'neko-musubi' is too cute to eat.",
-        "ko": "아라카와 고요한 주택가의 레트로 순다방. 명물은 고양이 모양 연어 주먹밥 '네코무스비'."
+        "ja": "荒川の喫茶店として紹介されていた店。猫形のおにぎりなどの旧情報があるが、現在の営業・提供状況は確認できていない。",
+        "zh": "曾被介绍为荒川区的咖啡店，旧资料记载猫形饭团等；当前营业及供应情况未确认。",
+        "en": "Previously listed as a cafe in Arakawa with cat-shaped rice balls; current operation and offerings are unconfirmed.",
+        "ko": "아라카와의 카페로 소개되었으며 고양이 모양 주먹밥 등의 옛 정보가 있으나 현재 영업·판매 여부는 미확인."
       },
       "hours_i18n": {
         "ja": "営業状況未確認。来店前に要確認。",
@@ -19144,28 +19145,25 @@
         "ko": "영업 상태 미확인. 방문 전 확인 필요."
       },
       "fee_i18n": {
-        "ja": "猫むすび御膳 750円〜",
-        "zh": "猫咪饭团御膳 750日元起",
-        "en": "From ¥750 (Neko-musubi Gozen)",
-        "ko": "네코 무스비 정식 750엔~"
+        "ja": "現在の営業・販売価格は未確認。",
+        "zh": "当前营业及售价未确认。",
+        "en": "Current operation and prices unconfirmed.",
+        "ko": "현재 영업 및 가격 미확인."
       },
       "address": "東京都荒川区荒川6-30-1",
       "menu": [
         {
           "item": "猫むすび御膳",
-          "price": "750円",
           "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
           "coverRole": "shop"
         },
         {
           "item": "猫FACE",
-          "price": "1,400円",
           "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
           "coverRole": "shop"
         },
         {
           "item": "全部羊羹",
-          "price": "1,800円",
           "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
           "coverRole": "shop"
         }
@@ -19459,6 +19457,15 @@
             "zh": "原则上限时1小时，不拥挤时可免费延长；小学生及以下不可独自入店。",
             "en": "Normally one hour; free extended time if uncrowded. Elementary-school children and younger cannot enter without an accompanying adult.",
             "ko": "기본 1시간제이며 혼잡하지 않으면 무료 연장 가능. 초등학생 이하 어린이만 입장할 수 없음."
+          }
+        },
+        {
+          "text": "入店時は手指の消毒。飲食物の持ち込み・フラッシュ撮影等は店舗のルールに従う。予約方法は公式サイトを確認。",
+          "i18n": {
+            "ja": "入店時は手指の消毒。飲食物の持ち込み・フラッシュ撮影等は店舗のルールに従う。予約方法は公式サイトを確認。",
+            "zh": "入店时须进行手部消毒；饮食物携入及闪光灯拍摄等遵守店规，预约方式请查官网。",
+            "en": "Disinfect hands on entry; follow venue rules on outside food and drinks and flash photography. See the official site for reservations.",
+            "ko": "입장 시 손 소독. 외부 음식물 및 플래시 촬영 등은 매장 규정을 따르고 예약 방법은 공식 사이트 확인."
           }
         }
       ]
@@ -22618,6 +22625,13 @@
         "ko": [
           "울타리 밖에서 외관만 관람 가능하며 일반적인 내부 관람은 불가."
         ]
+      },
+      "hours": "館内は通常非公開（柵の外から外観のみ観賞）",
+      "hours_i18n": {
+        "ja": "館内は通常非公開（柵の外から外観のみ観賞）",
+        "zh": "通常不开放内部（仅可从围栏外观赏）",
+        "en": "Interior normally closed to visitors; exterior viewing from outside the fence only",
+        "ko": "내부는 일반적으로 비공개(울타리 밖에서 외관만 관람)"
       }
     },
     {
@@ -28150,7 +28164,7 @@
       ],
       "image": "../images/観光地/杉本とうふ店.jpg",
       "hours": "8:00～19:30／日祝休（水曜休の案内もあり、来店前に確認）",
-      "fee": "95円〜",
+      "fee": "価格は店頭で確認。",
       "name_i18n": {
         "ja": "杉本とうふ店",
         "zh": "杉本豆腐店",
@@ -28170,37 +28184,32 @@
         "ko": "8:00~19:30 / 일요일·공휴일 휴무(수요일 휴무 안내도 있으므로 방문 전 확인)"
       },
       "fee_i18n": {
-        "ja": "95円〜",
-        "zh": "95日元〜",
-        "en": "from ¥95",
-        "ko": "95엔〜"
+        "ja": "価格は店頭で確認。",
+        "zh": "价格以店内为准。",
+        "en": "Check current prices in store.",
+        "ko": "가격은 매장에서 확인."
       },
       "address": "東京都千代田区九段南4-2-3",
       "menu": [
         {
           "item": "絹豆腐",
-          "price": "145円",
           "img": "../images/料理/杉本とうふ店_0_絹豆腐.jpg"
         },
         {
           "item": "木綿豆腐",
-          "price": "180円",
           "img": "../images/料理/杉本とうふ店_1_木綿豆腐.jpg"
         },
         {
           "item": "寄せ豆腐",
-          "price": "260円",
           "cover": "../images/観光地/杉本とうふ店.jpg",
           "coverRole": "shop"
         },
         {
           "item": "豆乳",
-          "price": "130円",
           "img": "../images/料理/杉本とうふ店_3_豆乳.jpg"
         },
         {
           "item": "油揚げ",
-          "price": "95円",
           "img": "../images/料理/杉本とうふ店_4_油揚げ.jpg"
         }
       ],
@@ -33629,13 +33638,6 @@
           "ko": "중화 난만 코스(2시간 음료 무제한, 3명 이상)"
         }
       ],
-      "fee": "予算3,000～3,999円程度（店舗掲載情報）",
-      "fee_i18n": {
-        "ja": "予算3,000～3,999円程度（店舗掲載情報）",
-        "zh": "预算约3000–3999日元（店家刊载）",
-        "en": "Approx. ¥3,000–3,999 per person (listed budget)",
-        "ko": "예산 약 3,000~3,999엔(매장 게재 정보)"
-      },
       "recommendationReviewedAt": "2026-12-05"
     },
     {
@@ -33845,19 +33847,16 @@
       "menu": [
         {
           "item": "本日のコーヒー",
-          "price": "470円",
           "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
           "coverRole": "shop"
         },
         {
           "item": "カフェラテ",
-          "price": "560円〜",
           "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
           "coverRole": "shop"
         },
         {
           "item": "プリン",
-          "price": "630円",
           "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
           "coverRole": "shop"
         }
@@ -33884,12 +33883,12 @@
       ],
       "visitNotes": [
         {
-          "text": "犬と一緒に過ごせる席も",
+          "text": "予約不可。ペット同伴可の掲載あり。利用条件は店舗に確認。",
           "i18n": {
-            "ja": "犬と一緒に過ごせる席も",
-            "zh": "有可带狗的座位",
-            "en": "Dog-friendly seating",
-            "ko": "반려견과 함께"
+            "ja": "予約不可。ペット同伴可の掲載あり。利用条件は店舗に確認。",
+            "zh": "不接受预约；公开店家资料显示可携带宠物，具体条件请向店家确认。",
+            "en": "No reservations; pets allowed per the shop-managed listing. Confirm conditions with staff.",
+            "ko": "예약 불가. 매장 관리 정보상 반려동물 동반 가능, 조건은 매장에 확인."
           }
         }
       ]
@@ -35314,7 +35313,7 @@
         139.8131812
       ],
       "dist": "つくばエクスプレス六町駅から徒歩約20分",
-      "desc": "最寄りの六町駅から歩いて行くには少し遠いけれど、そのハンデを感じさせないほど、とにかくお客さんがひっきりなしに訪れます。近くにバス停はいくつかあるものの、どうしてこの場所に？ と聞くと「上京した頃にこのあたりに住んでいて土地勘やなじみがあったから」と店主の安田憲明さん。ベーカリーと洋食店で20年ほど研鑽を積み、2023年に現店をオープンさせました。 カウンター棚に並ぶパンは50種ほど。人気商品も数多く、早ければ昼過ぎには品薄、あるいは完売になることも珍しくありません。パン作りへのあくなき探究心から、同業の勉強会にも積極的に足を運びます。「素材との出会いは一期一会。使ってよければ人気の定番商品でも手を加えて改良していきたい」。そう語る安田さんの情熱が込められたパンは、日々おいしく進化し続けています。",
+      "desc": "東保木間にあるパン店。惣菜パン、菓子パン、食パンなどを扱う。",
       "tags": [
         "all",
         "food",
@@ -35322,8 +35321,8 @@
         "bakery"
       ],
       "image": "../images/観光地/BAKERY やすべぇ。.jpg",
-      "hours": "8:00〜19:00（土曜・日曜〜15:00、売り切れ次第終了）",
-      "fee": "パン 200円前後～",
+      "hours": "水～日8:00開店、月・火休。閉店時刻は掲載情報で異なるため来店前に確認。",
+      "fee": "価格は店頭で確認。",
       "name_i18n": {
         "ja": "BAKERY やすべぇ。",
         "zh": "BAKERY 安兵卫。",
@@ -35331,32 +35330,32 @@
         "ko": "베이커리 야스베에"
       },
       "desc_i18n": {
-        "ja": "最寄りの六町駅から歩いて行くには少し遠いけれど、そのハンデを感じさせないほど、とにかくお客さんがひっきりなしに訪れます。近くにバス停はいくつかあるものの、どうしてこの場所に？ と聞くと「上京した頃にこのあたりに住んでいて土地勘やなじみがあったから」と店主の安田憲明さん。ベーカリーと洋食店で20年ほど研鑽を積み、2023年に現店をオープンさせました。 カウンター棚に並ぶパンは50種ほど。人気商品も数多く、早ければ昼過ぎには品薄、あるいは完売になることも珍しくありません。パン作りへのあくなき探究心から、同業の勉強会にも積極的に足を運びます。「素材との出会いは一期一会。使ってよければ人気の定番商品でも手を加えて改良していきたい」。そう語る安田さんの情熱が込められたパンは、日々おいしく進化し続けています。",
-        "zh": "从最近的六町站走过去有点远，但让人感觉不到这个劣势，客人络绎不绝。附近有几个公交站，为什么选这里？——\"上京那阵子住在这附近，对地段熟悉、有亲近感\"，店主安田宪明说。他在面包店和西餐店钻研了约20年，2023年开了现在的店。柜台货架上摆着约50种面包。人气商品众多，快的话过中午就开始缺货，卖完也毫不稀奇。出于对做面包永无止境的探究心，他还积极参加同行学习会。\"与食材的相遇是一期一会。只要用了觉得好，就算是人气经典商品也会加以改良\"。安田这番话中蕴含热情的面包，每天都在美味地进化。",
-        "en": "A little far on foot from the nearest station, Roku-cho, yet customers stream in as if the handicap didn't exist. There are bus stops nearby, so why this spot? \"I lived around here when I first came to Tokyo; I knew the area and felt attached to it,\" says owner Yasuda Noriaki. After some 20 years honing his craft in bakeries and Western-style restaurants, he opened the present shop in 2023. Some 50 kinds of bread fill the counter shelves. Hits are many; by early afternoon stocks run thin, and sellouts aren't rare. His endless curiosity about breadmaking takes him to peers' study sessions, too. \"Meeting ingredients is ichigo-ichie. If something works, I'll refine even a popular classic.\" The bread infused with Yasuda's passion keeps deliciously evolving day by day.",
-        "ko": "가장 가까운 로쿠초역에서 걸어가기엔 조금 멀지만 그 핸디캡이 느껴지지 않을 만큼 손님이 끊이지 않아요. 근처에 버스 정류장이 몇 개 있는데 왜 이곳에? 하고 물으면 \"상경했을 무렵 이 근처에 살아서 지리를 잘 알고 친근함이 있었기 때문이에요\"라고 주인장 야스다 노리아키 씨. 베이커리와 양식집에서 20년쯤 연마를 쌓고 2023년에 지금의 가게를 열었어요. 카운터 선반에 늘어선 빵은 50종 정도. 인기 상품도 많아 빠르면 오후가 되면 품귀, 혹은 완판도 드물지 않아요. 빵 만들기에 대한 끊임없는 탐구심으로 동업자 스터디에도 적극적으로 다녀요. \"식자재와의 만남은 일회일회. 써 봐서 좋으면 인기 스테디 상품이라도 손을 더해 개량하고 싶어요.\" 그렇게 말하는 야스다 씨의 열정이 담긴 빵은 날마다 맛있게 진화하고 있어요."
+        "ja": "東保木間にあるパン店。惣菜パン、菓子パン、食パンなどを扱う。",
+        "zh": "位于东保木间的面包店，提供咸味面包、甜面包及吐司等。",
+        "en": "A bakery in Higashihokima selling savory breads, sweet breads and loaves.",
+        "ko": "히가시호키마의 빵집으로 조리빵, 단과자빵, 식빵 등을 판매한다."
       },
       "hours_i18n": {
-        "ja": "8:00〜19:00（土曜・日曜〜15:00、売り切れ次第終了）",
-        "zh": "8:00～19:00（周六日至15:00，售罄即止）",
-        "en": "8:00–19:00 (Sat–Sun until 15:00; closes when sold out)",
-        "ko": "8:00~19:00(토·일은 ~15:00, 매진 시 마감)"
+        "ja": "水～日8:00開店、月・火休。閉店時刻は掲載情報で異なるため来店前に確認。",
+        "zh": "周三至周日8:00开门，周一周二休；各平台闭店时间不同，到访前确认。",
+        "en": "Opens at 8:00 Wed–Sun; closed Mon–Tue. Closing times differ between listings; check before visiting.",
+        "ko": "수~일 8:00 개점, 월·화 휴무. 폐점 시간은 안내마다 달라 방문 전 확인."
       },
       "fee_i18n": {
-        "ja": "パン 200円前後～",
-        "zh": "面包约200日元起",
-        "en": "Bread from ~JPY 200",
-        "ko": "빵 약 200엔~"
+        "ja": "価格は店頭で確認。",
+        "zh": "价格以店内为准。",
+        "en": "Check current prices in store.",
+        "ko": "가격은 매장에서 확인."
       },
       "address": "東京都足立区東保木間2-33-1",
       "visitNotes": [
         {
-          "text": "昼過ぎには品薄",
+          "text": "ベイクモールで対象商品の事前注文が可能。受取枠・在庫は予約画面で確認。",
           "i18n": {
-            "ja": "昼過ぎには品薄",
-            "zh": "午后常缺货",
-            "en": "Thins out after noon",
-            "ko": "오후엔 품절"
+            "ja": "ベイクモールで対象商品の事前注文が可能。受取枠・在庫は予約画面で確認。",
+            "zh": "可通过BakeMall预订适用商品；取货时段及库存以预订页面为准。",
+            "en": "Eligible products can be preordered through BakeMall; check pickup slots and stock.",
+            "ko": "BakeMall에서 대상 상품 사전 주문 가능. 수령 시간과 재고는 예약 화면 확인."
           }
         }
       ]
