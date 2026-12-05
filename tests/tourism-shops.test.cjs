@@ -295,7 +295,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     for (const r of JSON.parse(source(`data/core/tourism_menu_review_batch${batch}.json`)).records)
       reconcileNotes(r.name, r.before, r.after);
   }
-  for(const batch of ['06','07','08','09','11','12','13','14','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31']){
+  for(const batch of ['06','07','08','09','11','12','13','14','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32']){
     const review=JSON.parse(source('data/core/tourism_global_staging_g0_g1_g2_'+batch+'.json'));
     for(const r of review.records) reconcileNotes(r.name,r.before,r.after,r.after?.name);
   }
