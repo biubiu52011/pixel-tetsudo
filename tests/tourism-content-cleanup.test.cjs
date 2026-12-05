@@ -84,8 +84,8 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(data.spots.length,501);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,381);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,120);
- assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,144);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,125);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,131);
 });
 
 
@@ -165,4 +165,9 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
  test('batch29 Benten reference prices and Tomato corrected opening days',()=>{
  const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_29.json'));assert.equal(a.records.length,2);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu_i18n,r.before.menu_i18n);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
  const b=find('べんてん');assert.match(b.hours,/木・日曜休/);assert.match(b.dist,/1番出口/);assert.deepEqual(b.menu.map(m=>m.price),['1,100円','100円']);assert.ok(b.menu.every(m=>m.sourceType!=='official'));assert.ok(b.visitNotes.some(n=>n.text.includes('参考価格')));const t=find('欧風カレー&シチュー専門店 トマト');assert.match(t.hours_i18n.zh,/周三、周四休/);assert.ok(t.menu.every(m=>m.price===undefined));
+ });
+
+ test('batch30 store-managed lunch menu and corrected Kitasenju hours',()=>{
+ const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_30.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
+ const f=find('キッチンフライパン');assert.match(f.hours,/12:00～14:00/);assert.match(f.hours,/水・日曜休/);assert.ok(f.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.price.includes('税込')));const s=find('STAND BY ME');assert.match(s.hours,/21:00/);assert.ok(s.menu.every(m=>m.price===undefined));const k=find('らーめん 桔梗と空');assert.match(k.address,/サンモール千住1F/);assert.match(k.hours,/17:30～21:30/);assert.ok(k.menu.every(m=>m.price===undefined));
  });

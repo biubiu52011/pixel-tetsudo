@@ -1,0 +1,685 @@
+{
+  "batch": "G0/G1/G2-30",
+  "asOf": "2026-12-06",
+  "base": "10a72d1bf5f8f1f95225a16468be5e490aef4571",
+  "status": "staging_review",
+  "summary": {
+    "locations": 501,
+    "changed": 3,
+    "menu": 381,
+    "official": 125,
+    "unverified": 256,
+    "unverifiedPriced": 131,
+    "visitNotes": 116
+  },
+  "records": [
+    {
+      "index": 398,
+      "name": "キッチンフライパン",
+      "before": {
+        "name": "キッチンフライパン",
+        "coord": [
+          35.74724,
+          139.80091
+        ],
+        "dist": "北千住駅西口から徒歩約7分",
+        "desc": "1978年創業、千住の胃袋を支えてきた洋食店。福島県会津美里町出身の店主・伊藤さんの実家は精肉店で、その目利きと仕込みの技術が活きるメニューが「会津ソースかつ丼」です。生パン粉を使った衣にデミグラスソースをベースにした特製ソースがたっぷり染み込んだかつは、驚くほどやわらかく、豚肉のうまみとソースのまろやかさがぴったり。千切りキャベツと合わせて、どんどんごはんが進みます。 会津ソースかつ丼のメニューはチキンやロースなど数種類あり、なかでも特大ロースは通常の2倍ほどの大きさ。「テレビ取材のために用意したのがきっかけで、特大ロースを出すようになったんですよ」と伊藤さん。数年前からは、2019年に閉店した伊藤さんの兄夫婦の店の味を引き継いだ「いとう食堂のソースかつ丼」も加わりました。ソースもパン粉も異なるので、食べ比べてみるのもおすすめです。 ※ 本ページの内容は、「ボリュームたっぷり！満腹グルメ」の記事を基に作成しております。 ※ この情報は、2024年11月15日時点のものです",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/キッチンフライパン.jpg",
+        "bestTime": "12:00～13:30LO・18:30～20:00LO（土曜・祝日は夜のみ）（定休日日曜）",
+        "hours": "12:00～13:30LO・18:30～20:00LO（土曜・祝日は夜のみ）（定休日日曜）",
+        "fee": "ソースカツ丼 1,100円〜",
+        "name_i18n": {
+          "ja": "キッチンフライパン",
+          "zh": "厨房平底锅",
+          "en": "Kitchen Frying Pan",
+          "ko": "키친 프라이팬"
+        },
+        "desc_i18n": {
+          "ja": "1978年創業、千住の胃袋を支えてきた洋食店。福島県会津美里町出身の店主・伊藤さんの実家は精肉店で、その目利きと仕込みの技術が活きるメニューが「会津ソースかつ丼」です。生パン粉を使った衣にデミグラスソースをベースにした特製ソースがたっぷり染み込んだかつは、驚くほどやわらかく、豚肉のうまみとソースのまろやかさがぴったり。千切りキャベツと合わせて、どんどんごはんが進みます。 会津ソースかつ丼のメニューはチキンやロースなど数種類あり、なかでも特大ロースは通常の2倍ほどの大きさ。「テレビ取材のために用意したのがきっかけで、特大ロースを出すようになったんですよ」と伊藤さん。数年前からは、2019年に閉店した伊藤さんの兄夫婦の店の味を引き継いだ「いとう食堂のソースかつ丼」も加わりました。ソースもパン粉も異なるので、食べ比べてみるのもおすすめです。 ※ 本ページの内容は、「ボリュームたっぷり！満腹グルメ」の記事を基に作成しております。 ※ この情報は、2024年11月15日時点のものです",
+          "zh": "1978年创业、一直支撑着千住人们胃口的西餐厅。店主伊藤出身福岛县会津美里町，老家是精肉店，那套挑肉眼光与备料技术孕育出的招牌正是\"会津酱汁猪排饭\"。生面包粉炸的衣，吸饱了以多蜜酱汁为基底的特制酱汁，猪排软嫩得惊人，猪肉的鲜味与酱汁的醇厚相得益彰。配上细切卷心菜，米饭根本停不下来。会津酱汁猪排饭有鸡肉、里脊等好几种，其中特大里脊是普通的两倍大。\"因为电视取材准备过一次，从此就开始卖特大里脊了\"，伊藤说。几年前起，还加入了继承2019年闭店的哥哥夫妇店铺味道的\"伊藤食堂酱汁猪排饭\"。酱汁和面包粉都不同，对比着吃也值得推荐。※本页内容基于《分量十足！饱腹美食》报道编撰。※信息截至2024年11月15日。",
+          "en": "A Western-style restaurant founded in 1978 that has long fueled Senju. Owner Ito hails from Aizumisato, Fukushima, where his family ran a butcher shop — and that eye for meat and technique of preparation gave birth to the signature \"Aizu sauce katsudon.\" Fresh breadcrumbs and a special demi-glace-based sauce soak into a cutlet so tender it's astonishing; the pork's umami and the sauce's mellow richness are a perfect match, and with shredded cabbage the rice disappears fast. The Aizu sauce katsudon comes in chicken and loin versions, the jumbo loin nearly twice the regular size. \"We made one for a TV shoot, and that's how the jumbo loin started,\" Ito laughs. A few years back he added the \"Ito Shokudo sauce katsudon,\" carrying on the taste of the shop his brother and sister-in-law closed in 2019. The sauce and crumbs differ, so comparing the two is a treat. ※Based on the article \"Packed with Volume! Full-Belly Food.\" ※As of November 15, 2024.",
+          "ko": "1978년 창업, 센주의 배를 받쳐 온 양식집이에요. 주인장 이토 씨는 후쿠시마현 아이즈미사토 출신으로 본가는 정육점. 그 고기 감별안과 손질 기술이 빛나는 메뉴가 '아이즈 소스 가츠동'이에요. 생빵가루 튀김옷에 데미그라스 소스 베이스의 특제 소스가 듬뿍 스며든 가츠는 놀라울 만큼 부드럽고 돼지고기 감칠맛과 소스의 부드러움이 딱 맞아요. 채 썬 양배추와 함께 밥이 술술 들어가요. 아이즈 소스 가츠동은 치킨, 로스 등 몇 종류가 있고 그중 특대 로스는 보통의 2배쯤 커요. \"TV 취재 때문에 준비한 게 계기가 돼서 특대 로스를 내게 됐어요\"라고 이토 씨. 몇 년 전부터는 2019년에 문을 닫은 이토 씨 형님 부부 가게의 맛을 이어받은 '이토 식당 소스 가츠동'도 추가됐어요. 소스도 빵가루도 달라서 비교해 먹는 것도 추천이에요. ※본 페이지 내용은 '볼륨 가득! 배부른 미식' 기사를 바탕으로 작성했어요. ※정보 기준일: 2024년 11월 15일."
+        },
+        "hours_i18n": {
+          "ja": "12:00～13:30LO・18:30～20:00LO（土曜・祝日は夜のみ）（定休日日曜）",
+          "zh": "12:00～13:30最后点单・18:30～20:00最后点单（周六、节假日仅晚间）（周日休息）",
+          "en": "12:00–13:30 L.O. & 18:30–20:00 L.O. (Sat/holidays evenings only) (Closed Sundays)",
+          "ko": "12:00~13:30 LO·18:30~20:00 LO(토·공휴일은 저녁만) (일요일 정기휴무)"
+        },
+        "fee_i18n": {
+          "ja": "ソースカツ丼 1,100円〜",
+          "zh": "酱汁炸猪排盖饭 1,100日元起",
+          "en": "Sauce katsudon from ¥1,100",
+          "ko": "소스 돈카츠덮밥 1,100엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "営業時間内",
+          "zh": "营业时间内",
+          "en": "During opening hours",
+          "ko": "영업시간 내"
+        },
+        "address": "東京都足立区千住1-23-18",
+        "menu": [
+          {
+            "item": "ミックスフライ定食",
+            "price": "1,000円",
+            "img": "../images/料理/キッチンフライパン_0_ミックスフライ定食.jpg"
+          },
+          {
+            "item": "チキンソースカツ丼",
+            "price": "1,100円",
+            "cover": "../images/観光地/キッチンフライパン.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ロースソースカツ丼",
+            "price": "1,100円",
+            "cover": "../images/観光地/キッチンフライパン.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ロースカツカレー",
+            "price": "1,300円",
+            "img": "../images/料理/キッチンフライパン_3_ロースカツカレー.jpg"
+          },
+          {
+            "item": "特大ロースソースカツ丼",
+            "price": "1,400円",
+            "cover": "../images/観光地/キッチンフライパン.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ミックスフライ定食",
+            "zh": "综合炸物定食",
+            "en": "Mixed fry teishoku",
+            "ko": "믹스 프라이 정식"
+          },
+          {
+            "ja": "チキンソースカツ丼",
+            "zh": "鸡肉酱汁猪排盖饭",
+            "en": "Chicken sauce katsudon",
+            "ko": "치킨 소스 돈카츠덮밥"
+          },
+          {
+            "ja": "ロースソースカツ丼",
+            "zh": "里脊酱汁猪排盖饭",
+            "en": "Loin sauce katsudon",
+            "ko": "로스 소스 돈카츠덮밥"
+          },
+          {
+            "ja": "ロースカツカレー",
+            "zh": "里脊猪排咖喱",
+            "en": "Loin katsu curry",
+            "ko": "로스 카츠 카레"
+          },
+          {
+            "ja": "特大ロースソースカツ丼",
+            "zh": "特大里脊酱汁猪排盖饭",
+            "en": "Jumbo loin sauce katsudon",
+            "ko": "특대 로스 소스 돈카츠덮밥"
+          }
+        ]
+      },
+      "after": {
+        "name": "キッチンフライパン",
+        "coord": [
+          35.74724,
+          139.80091
+        ],
+        "dist": "北千住駅西口徒歩7分／千代田線1番出口徒歩4分",
+        "desc": "1978年創業の洋食店。デミグラスベースの会津ソースかつ丼と、2019年閉店のいとう食堂から継承したソースかつ丼を提供。2026年4月に昼営業を再開した。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/キッチンフライパン.jpg",
+        "hours": "月・火・木・金・土・祝 12:00～14:00／水・日曜休（臨時変更あり）",
+        "name_i18n": {
+          "ja": "キッチンフライパン",
+          "zh": "厨房平底锅",
+          "en": "Kitchen Frying Pan",
+          "ko": "키친 프라이팬"
+        },
+        "desc_i18n": {
+          "ja": "1978年創業の洋食店。デミグラスベースの会津ソースかつ丼と、2019年閉店のいとう食堂から継承したソースかつ丼を提供。2026年4月に昼営業を再開した。",
+          "zh": "1978年开业的西餐厅，供应以多蜜酱为基底的会津酱汁炸排盖饭，以及继承2019年闭店的伊藤食堂风味的盖饭。2026年4月恢复午餐营业。",
+          "en": "Western-style restaurant founded in 1978, serving Aizu sauce cutlet bowls and the style inherited from Ito Shokudo, which closed in 2019. Lunch service resumed in April 2026.",
+          "ko": "1978년 창업한 양식집. 데미글라스 소스의 아이즈 가츠동과 2019년 폐점한 이토 식당의 맛을 계승한 가츠동을 제공하며 2026년 4월 점심 영업을 재개했다."
+        },
+        "hours_i18n": {
+          "ja": "月・火・木・金・土・祝 12:00～14:00／水・日曜休（臨時変更あり）",
+          "zh": "周一、二、四、五、六及节假日12:00–14:00；周三、日休（可能临时调整）",
+          "en": "Mon, Tue, Thu, Fri, Sat and holidays 12:00–14:00; closed Wed and Sun; irregular changes possible.",
+          "ko": "월·화·목·금·토·공휴일 12:00~14:00 / 수·일 휴무(변동 가능)"
+        },
+        "address": "東京都足立区千住1-23-18",
+        "menu": [
+          {
+            "item": "ミックスフライ定食",
+            "price": "1,000円（税込）",
+            "img": "../images/料理/キッチンフライパン_0_ミックスフライ定食.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13077594/dtlmenu/lunch/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "チキンソースカツ丼",
+            "price": "1,100円（税込）",
+            "cover": "../images/観光地/キッチンフライパン.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13077594/dtlmenu/lunch/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "ロースソースカツ丼",
+            "price": "1,100円（税込）",
+            "cover": "../images/観光地/キッチンフライパン.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13077594/dtlmenu/lunch/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "ロースカツカレー",
+            "price": "1,300円（税込）",
+            "img": "../images/料理/キッチンフライパン_3_ロースカツカレー.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13077594/dtlmenu/lunch/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "特大ロースソースカツ丼",
+            "price": "1,400円（税込）",
+            "cover": "../images/観光地/キッチンフライパン.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13077594/dtlmenu/lunch/",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ミックスフライ定食",
+            "zh": "综合炸物定食",
+            "en": "Mixed fry teishoku",
+            "ko": "믹스 프라이 정식"
+          },
+          {
+            "ja": "チキンソースカツ丼",
+            "zh": "鸡排酱汁盖饭",
+            "en": "Chicken sauce katsudon",
+            "ko": "치킨 소스 돈카츠덮밥"
+          },
+          {
+            "ja": "ロースソースカツ丼",
+            "zh": "里脊酱汁猪排盖饭",
+            "en": "Loin sauce katsudon",
+            "ko": "로스 소스 돈카츠덮밥"
+          },
+          {
+            "ja": "ロースカツカレー",
+            "zh": "里脊猪排咖喱",
+            "en": "Loin katsu curry",
+            "ko": "로스 카츠 카레"
+          },
+          {
+            "ja": "特大ロースソースカツ丼",
+            "zh": "特大里脊酱汁猪排盖饭",
+            "en": "Jumbo loin sauce katsudon",
+            "ko": "특대 로스 소스 돈카츠덮밥"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "2026年4月から昼営業のみ。予約不可、カード・電子マネー・QR決済不可。臨時休業と掲載価格は来店前に確認。",
+            "i18n": {
+              "ja": "2026年4月から昼営業のみ。予約不可、カード・電子マネー・QR決済不可。臨時休業と掲載価格は来店前に確認。",
+              "zh": "2026年4月起仅午餐营业，不可预约，不支持银行卡、电子钱包及二维码支付；临时休息和价格请提前确认。",
+              "en": "Lunch only since April 2026. No reservations or card, e-money or QR payments; confirm irregular closures and prices before visiting.",
+              "ko": "2026년 4월부터 점심만 영업. 예약 및 카드·전자화폐·QR 결제 불가. 임시 휴무와 가격은 방문 전 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132402/13077594/dtlmenu/lunch/",
+        "https://tabelog.com/tokyo/A1324/A132402/13077594/",
+        "https://www.adachikanko.net/spot/キッチンフライパン（きっちんふらいぱん）"
+      ],
+      "reason": "Store-managed menu confirms five tax-inclusive prices and April 2026 lunch-only reopening; old tourism listing predates reopening."
+    },
+    {
+      "index": 401,
+      "name": "STAND BY ME",
+      "before": {
+        "name": "STAND BY ME",
+        "coord": [
+          35.75043,
+          139.79963
+        ],
+        "dist": "北千住駅から徒歩約7分",
+        "desc": "2023年、日光街道沿いにオープンしたのは辛つけ麺の店。店主の藤井さんは、大師前の「麺屋 多伊夢」で8年ほど修業して独立しました。 石鍋で提供されるグツグツと煮えたぎる辛つけのスープは、鶏ガラ出汁の旨みと野菜の甘みが強くこってり濃厚。老舗製麺所「浅草開化楼」に特注する全粒粉の太麺によく絡み、具材の黒毛和牛の牛スジ肉はとろけるようなやわらかさ。汗を拭きつつも箸が止まらなくなります。辛さは大・中・小から選ぶことができ、食べ始めてから辛さを追加することも可能。スープ割りのサービスもあり、こちらは柚子が効いていて濃厚な味わいから一転、さっぱりと締められます。「スープで割って、ライスにチーズをトッピングして食べるお客さんも多いですよ」と藤井さん。 辛いだけでなく、甘みや旨みとのバランスが見事な一杯。寒い季節はもちろん、気温にかかわらず恋しくなりそうです。 ※ 本ページの内容は、「やみつき必至！ 辛さがおいしい一品」の記事を基に作成しております。 ※ この情報は、2025年2月4日時点のものです",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/STAND BY ME.jpg",
+        "bestTime": "11:00〜15:00・17:30〜21:30（スープがなくなり次第終了）（定休日水曜）",
+        "hours": "11:00〜15:00・17:30〜21:30（スープがなくなり次第終了）（定休日水曜）",
+        "fee": "辛つけ麺 1,030円〜",
+        "name_i18n": {
+          "ja": "STAND BY ME",
+          "zh": "STAND BY ME",
+          "en": "STAND BY ME",
+          "ko": "스탠드 바이 미"
+        },
+        "desc_i18n": {
+          "ja": "2023年、日光街道沿いにオープンしたのは辛つけ麺の店。店主の藤井さんは、大師前の「麺屋 多伊夢」で8年ほど修業して独立しました。 石鍋で提供されるグツグツと煮えたぎる辛つけのスープは、鶏ガラ出汁の旨みと野菜の甘みが強くこってり濃厚。老舗製麺所「浅草開化楼」に特注する全粒粉の太麺によく絡み、具材の黒毛和牛の牛スジ肉はとろけるようなやわらかさ。汗を拭きつつも箸が止まらなくなります。辛さは大・中・小から選ぶことができ、食べ始めてから辛さを追加することも可能。スープ割りのサービスもあり、こちらは柚子が効いていて濃厚な味わいから一転、さっぱりと締められます。「スープで割って、ライスにチーズをトッピングして食べるお客さんも多いですよ」と藤井さん。 辛いだけでなく、甘みや旨みとのバランスが見事な一杯。寒い季節はもちろん、気温にかかわらず恋しくなりそうです。 ※ 本ページの内容は、「やみつき必至！ 辛さがおいしい一品」の記事を基に作成しております。 ※ この情報は、2025年2月4日時点のものです",
+          "zh": "2023年开在日光街道沿线的辣蘸面店。店主藤井在\"大师前\"的\"麺屋 多伊夢\"修业约8年后独立。用石锅端上、咕嘟沸腾的辣蘸汤，鸡骨高汤的鲜味与蔬菜的甘甜浓郁醇厚；与老牌制面所\"浅草開化楼\"特制的全粒粉粗面完美契合，配料黑毛和牛牛筋入口即化般软嫩。边擦汗边停不下筷子。辣度可选大·中·小，开吃后也能追加。还有汤割服务，加入柚子后，从浓醇一转清爽收尾。\"用汤把面吃完、再在米饭上撒芝士吃的客人也很多哦\"，藤井说。辣之外，与甘甜鲜味的平衡堪称一绝。寒冷的季节自不必说，无论气温如何都会让人想念这一碗。※本页内容基于《必上瘾！辣得美味的一品》报道编撰。※信息截至2025年2月4日。",
+          "en": "Opened in 2023 along Nikko Kaido, this is a spicy tsukemen (dipping noodle) shop. Owner Fujii trained about eight years at \"Menya Tai\" in Daishi-mae before going independent. The bubbling-hot spicy broth arrives in a stone pot — rich and thick with chicken-bone umami and vegetable sweetness. It clings beautifully to the whole-wheat thick noodles specially ordered from the veteran mill \"Asakusa Kaikoro,\" and the black-haired wagyu beef tendon melts in your mouth. You'll be wiping sweat but can't stop your chopsticks. Heat levels range from large to small, and you can add more spice as you eat. A soup-dilution service lets you finish light and refreshing with a hint of yuzu after the rich start. \"Lots of customers use the broth to finish, then top rice with cheese,\" says Fujii. Spicy, yes — but the balance of sweetness and umami is masterful. A bowl you'll crave regardless of season. ※Based on the article \"Addictive! Spicy and Delicious.\" ※As of February 4, 2025.",
+          "ko": "2023년 닛코 가도에 문을 연 매운 츠케멘 전문점. 주인장 후지이는 \"다이시마에\"의 \"멘야 타\"에서 8년 정도 수련하고 독립했어요. 돌솥에 담겨 부글부글 끓는 매운 츠케소스는 닭뼈 육수의 감칠맛과 채소의 단맛이 강하고 진득진득. 노포 제면소 \"아사쿠사 카이코로\"에 특주한 통밀로 굵은 면과 잘 어울리고, 토핑 흑모 와규 양지살은 녹을 듯 부드러워요. 땀을 닦으면서도 젓가락이 멈추지 않게 돼요. 매운맛은 대·중·소에서 고를 수 있고 먹다가 추가도 가능. 스프 가리(육수로 마무리) 서비스도 있어 유자가 향긋한 산뜻한 마무리가 가능해요. \"육수로 마무리하고 밥 위에 치즈를 올려 먹는 손님도 많아요\"라고 후지이 씨. 맵기만 한 게 아니라 단맛과 감칠맛의 균형이 훌륭한 한 그릇. 추운 계절은 물론, 기온과 관계없이 그리워질 한 그릇이에요. ※본 페이지 내용은 \"중독 확실! 매운맛이 맛있는 한 접시\" 기사를 바탕으로 작성했어요. ※정보 기준일: 2025년 2월 4일."
+        },
+        "hours_i18n": {
+          "ja": "11:00〜15:00・17:30〜21:30（スープがなくなり次第終了）（定休日水曜）",
+          "zh": "11:00～15:00・17:30～21:30（汤底售罄即结束）（周三休息）",
+          "en": "11:00–15:00 & 17:30–21:30 (closes when the soup runs out) (Closed Wednesdays)",
+          "ko": "11:00~15:00·17:30~21:30(수프 매진 시 마감) (수요일 정기휴무)"
+        },
+        "fee_i18n": {
+          "ja": "辛つけ麺 1,030円〜",
+          "zh": "辣蘸面 1,030日元起",
+          "en": "Spicy tsukemen from ¥1,030",
+          "ko": "매운 츠케멘 1,030엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "営業時間内",
+          "zh": "营业时间内",
+          "en": "During opening hours",
+          "ko": "영업시간 내"
+        },
+        "address": "東京都足立区千住中居町17-14",
+        "menu": [
+          {
+            "item": "辛つけ麺",
+            "price": "1,030円",
+            "cover": "../images/観光地/STAND BY ME.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "辛野菜つけ麺",
+            "price": "1,100円",
+            "cover": "../images/観光地/STAND BY ME.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "鶏チーズつけ",
+            "price": "1,170円",
+            "cover": "../images/観光地/STAND BY ME.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "大盛り（300g）",
+            "price": "+100円",
+            "cover": "../images/観光地/STAND BY ME.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "辛つけ麺",
+            "zh": "辣蘸面",
+            "en": "Spicy tsukemen",
+            "ko": "매운 츠케멘"
+          },
+          {
+            "ja": "辛野菜つけ麺",
+            "zh": "辣蔬菜蘸面",
+            "en": "Spicy vegetable tsukemen",
+            "ko": "매운 야채 츠케멘"
+          },
+          {
+            "ja": "鶏チーズつけ",
+            "zh": "鸡白汤芝士蘸面",
+            "en": "Chicken cheese tsukemen",
+            "ko": "치킨 치즈 츠케멘"
+          },
+          {
+            "ja": "大盛り（300g）",
+            "zh": "大份（300g）",
+            "en": "Large (300g)",
+            "ko": "대용량(300g)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "スープ売り切れ早仕舞い",
+            "i18n": {
+              "ja": "スープ売り切れ早仕舞い",
+              "zh": "汤卖完早打烊",
+              "en": "Closes when soup sells out",
+              "ko": "국물 소진 시 조기 마감"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "STAND BY ME",
+        "coord": [
+          35.75043,
+          139.79963
+        ],
+        "dist": "北千住駅西口から徒歩約7～8分",
+        "desc": "2023年、日光街道沿いにオープンしたのは辛つけ麺の店。店主の藤井さんは、大師前の「麺屋 多伊夢」で8年ほど修業して独立しました。 石鍋で提供されるグツグツと煮えたぎる辛つけのスープは、鶏ガラ出汁の旨みと野菜の甘みが強くこってり濃厚。老舗製麺所「浅草開化楼」に特注する全粒粉の太麺によく絡み、具材の黒毛和牛の牛スジ肉はとろけるようなやわらかさ。汗を拭きつつも箸が止まらなくなります。辛さは大・中・小から選ぶことができ、食べ始めてから辛さを追加することも可能。スープ割りのサービスもあり、こちらは柚子が効いていて濃厚な味わいから一転、さっぱりと締められます。「スープで割って、ライスにチーズをトッピングして食べるお客さんも多いですよ」と藤井さん。 辛いだけでなく、甘みや旨みとのバランスが見事な一杯。寒い季節はもちろん、気温にかかわらず恋しくなりそうです。 ※ 本ページの内容は、「やみつき必至！ 辛さがおいしい一品」の記事を基に作成しております。 ※ この情報は、2025年2月4日時点のものです",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/STAND BY ME.jpg",
+        "hours": "11:00～15:00／17:30～21:00（掲載情報、区資料は21:30）／水曜休",
+        "name_i18n": {
+          "ja": "STAND BY ME",
+          "zh": "STAND BY ME",
+          "en": "STAND BY ME",
+          "ko": "스탠드 바이 미"
+        },
+        "desc_i18n": {
+          "ja": "2023年、日光街道沿いにオープンしたのは辛つけ麺の店。店主の藤井さんは、大師前の「麺屋 多伊夢」で8年ほど修業して独立しました。 石鍋で提供されるグツグツと煮えたぎる辛つけのスープは、鶏ガラ出汁の旨みと野菜の甘みが強くこってり濃厚。老舗製麺所「浅草開化楼」に特注する全粒粉の太麺によく絡み、具材の黒毛和牛の牛スジ肉はとろけるようなやわらかさ。汗を拭きつつも箸が止まらなくなります。辛さは大・中・小から選ぶことができ、食べ始めてから辛さを追加することも可能。スープ割りのサービスもあり、こちらは柚子が効いていて濃厚な味わいから一転、さっぱりと締められます。「スープで割って、ライスにチーズをトッピングして食べるお客さんも多いですよ」と藤井さん。 辛いだけでなく、甘みや旨みとのバランスが見事な一杯。寒い季節はもちろん、気温にかかわらず恋しくなりそうです。 ※ 本ページの内容は、「やみつき必至！ 辛さがおいしい一品」の記事を基に作成しております。 ※ この情報は、2025年2月4日時点のものです",
+          "zh": "2023年开在日光街道沿线的辣蘸面店。店主藤井在\"大师前\"的\"麺屋 多伊夢\"修业约8年后独立。用石锅端上、咕嘟沸腾的辣蘸汤，鸡骨高汤的鲜味与蔬菜的甘甜浓郁醇厚；与老牌制面所\"浅草開化楼\"特制的全粒粉粗面完美契合，配料黑毛和牛牛筋入口即化般软嫩。边擦汗边停不下筷子。辣度可选大·中·小，开吃后也能追加。还有汤割服务，加入柚子后，从浓醇一转清爽收尾。\"用汤把面吃完、再在米饭上撒芝士吃的客人也很多哦\"，藤井说。辣之外，与甘甜鲜味的平衡堪称一绝。寒冷的季节自不必说，无论气温如何都会让人想念这一碗。※本页内容基于《必上瘾！辣得美味的一品》报道编撰。※信息截至2025年2月4日。",
+          "en": "Opened in 2023 along Nikko Kaido, this is a spicy tsukemen (dipping noodle) shop. Owner Fujii trained about eight years at \"Menya Tai\" in Daishi-mae before going independent. The bubbling-hot spicy broth arrives in a stone pot — rich and thick with chicken-bone umami and vegetable sweetness. It clings beautifully to the whole-wheat thick noodles specially ordered from the veteran mill \"Asakusa Kaikoro,\" and the black-haired wagyu beef tendon melts in your mouth. You'll be wiping sweat but can't stop your chopsticks. Heat levels range from large to small, and you can add more spice as you eat. A soup-dilution service lets you finish light and refreshing with a hint of yuzu after the rich start. \"Lots of customers use the broth to finish, then top rice with cheese,\" says Fujii. Spicy, yes — but the balance of sweetness and umami is masterful. A bowl you'll crave regardless of season. ※Based on the article \"Addictive! Spicy and Delicious.\" ※As of February 4, 2025.",
+          "ko": "2023년 닛코 가도에 문을 연 매운 츠케멘 전문점. 주인장 후지이는 \"다이시마에\"의 \"멘야 타\"에서 8년 정도 수련하고 독립했어요. 돌솥에 담겨 부글부글 끓는 매운 츠케소스는 닭뼈 육수의 감칠맛과 채소의 단맛이 강하고 진득진득. 노포 제면소 \"아사쿠사 카이코로\"에 특주한 통밀로 굵은 면과 잘 어울리고, 토핑 흑모 와규 양지살은 녹을 듯 부드러워요. 땀을 닦으면서도 젓가락이 멈추지 않게 돼요. 매운맛은 대·중·소에서 고를 수 있고 먹다가 추가도 가능. 스프 가리(육수로 마무리) 서비스도 있어 유자가 향긋한 산뜻한 마무리가 가능해요. \"육수로 마무리하고 밥 위에 치즈를 올려 먹는 손님도 많아요\"라고 후지이 씨. 맵기만 한 게 아니라 단맛과 감칠맛의 균형이 훌륭한 한 그릇. 추운 계절은 물론, 기온과 관계없이 그리워질 한 그릇이에요. ※본 페이지 내용은 \"중독 확실! 매운맛이 맛있는 한 접시\" 기사를 바탕으로 작성했어요. ※정보 기준일: 2025년 2월 4일."
+        },
+        "hours_i18n": {
+          "ja": "11:00～15:00／17:30～21:00（掲載情報、区資料は21:30）／水曜休",
+          "zh": "11:00–15:00／17:30–21:00（公开目录，区政府资料为21:30）；周三休",
+          "en": "11:00–15:00 / 17:30–21:00 per listing (ward listing says 21:30); closed Wed.",
+          "ko": "11:00~15:00 / 17:30~21:00(공개 정보, 구 자료는 21:30) / 수요일 휴무"
+        },
+        "address": "東京都足立区千住中居町17-14 1F",
+        "menu": [
+          {
+            "item": "辛つけ麺",
+            "cover": "../images/観光地/STAND BY ME.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "辛野菜つけ麺",
+            "cover": "../images/観光地/STAND BY ME.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "鶏チーズつけ",
+            "cover": "../images/観光地/STAND BY ME.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "大盛り（300g）",
+            "cover": "../images/観光地/STAND BY ME.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "辛つけ麺",
+            "zh": "辣蘸面",
+            "en": "Spicy tsukemen",
+            "ko": "매운 츠케멘"
+          },
+          {
+            "ja": "辛野菜つけ麺",
+            "zh": "辣蔬菜蘸面",
+            "en": "Spicy vegetable tsukemen",
+            "ko": "매운 야채 츠케멘"
+          },
+          {
+            "ja": "鶏チーズつけ",
+            "zh": "鸡白汤芝士蘸面",
+            "en": "Chicken cheese tsukemen",
+            "ko": "치킨 치즈 츠케멘"
+          },
+          {
+            "ja": "大盛り（300g）",
+            "zh": "大份（300g）",
+            "en": "Large (300g)",
+            "ko": "대용량(300g)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "スープ売り切れ早仕舞い",
+            "i18n": {
+              "ja": "スープ売り切れ早仕舞い",
+              "zh": "汤卖完早打烊",
+              "en": "Closes when soup sells out",
+              "ko": "국물 소진 시 조기 마감"
+            }
+          },
+          {
+            "text": "夕方の閉店時刻は資料に差がある。掲載メニューの現行価格・量は店頭で確認。予約不可、カード・電子マネー・QR決済不可（掲載情報）。",
+            "i18n": {
+              "ja": "夕方の閉店時刻は資料に差がある。掲載メニューの現行価格・量は店頭で確認。予約不可、カード・電子マネー・QR決済不可（掲載情報）。",
+              "zh": "晚间闭店时间来源不一致，菜单现价及份量到店确认。据公开资料不可预约，不支持银行卡、电子钱包及二维码支付。",
+              "en": "Evening closing time differs across listings. Confirm current menu prices and portions at the shop. Listed as no reservations or card, e-money or QR payments.",
+              "ko": "저녁 폐점 시각은 자료마다 다르다. 현재 가격과 양은 매장에서 확인. 공개 정보상 예약 및 카드·전자화폐·QR 결제 불가."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.city.adachi.tokyo.jp/s-shinko/kagayaku-omise-karai-kekka.html",
+        "https://tabelog.com/tokyo/A1324/A132402/13281902/",
+        "https://tabelog.com/tokyo/A1324/A132402/13281902/dtlrvwlst/?type=0"
+      ],
+      "reason": "Ward and newer listing differ on evening closing time; four legacy prices lack current in-store menu confirmation; delivery prices not substituted."
+    },
+    {
+      "index": 402,
+      "name": "らーめん 桔梗と空",
+      "before": {
+        "name": "らーめん 桔梗と空",
+        "coord": [
+          35.75216,
+          139.79883
+        ],
+        "dist": "北千住駅 徒歩7分",
+        "desc": "「食べることが好きなんです」と話す店主の伊豆和也さん。前職で経営に携わった経験や転勤で日本各地のグルメを味わったことも活かし、脱サラして神田淡路町の名店『麺巧 潮（めんこう うしお）』で修業、2019年に開店しました。 メニューは「淡麗醤油」と「濃厚煮干し」の2本柱。「淡麗醤油」のスープは4種類の醤油をブレンドし、火入れと熟成で完成まで1週間かけた、醤油のうまみが効いた味です。しっかりした歯応えの麺は修業先で身につけた製麺の経験と技術を活かし、製麺所に特注しているもの。 独立当初は都心への出店も考えていたといいますが、「西新井の地元住民の方々やたくさんの常連のお客さまに支えられたこともあり、ここで恩返しをしていきたいです」と伊豆さん。「西新井駅前再開発による立ち退きのため北千住に移転しますが、そこはあくまで2号店。いつか本店を西新井につくります」。 ※2024年12月に北千住へ移転。 ※ 本ページの内容は、「心もあたたまる極上ラーメン」の記事を基に作成しております。 ※ この情報は、2024年10月23日時点のものです",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/らーめん 桔梗と空.jpg",
+        "bestTime": "（火～土）11:00〜21:00・（日）11:00〜16:00（LO.閉店15分前）（定休日月曜、第2・4火曜）",
+        "hours": "（火～土）11:00〜21:00・（日）11:00〜16:00（LO.閉店15分前）（定休日月曜、第2・4火曜）",
+        "fee": "らーめん 1,100円〜",
+        "name_i18n": {
+          "ja": "らーめん 桔梗と空",
+          "zh": "拉面 桔梗与空",
+          "en": "Ramen Kikyo to Sora",
+          "ko": "라멘 기쿄토 소라"
+        },
+        "desc_i18n": {
+          "ja": "「食べることが好きなんです」と話す店主の伊豆和也さん。前職で経営に携わった経験や転勤で日本各地のグルメを味わったことも活かし、脱サラして神田淡路町の名店『麺巧 潮（めんこう うしお）』で修業、2019年に開店しました。 メニューは「淡麗醤油」と「濃厚煮干し」の2本柱。「淡麗醤油」のスープは4種類の醤油をブレンドし、火入れと熟成で完成まで1週間かけた、醤油のうまみが効いた味です。しっかりした歯応えの麺は修業先で身につけた製麺の経験と技術を活かし、製麺所に特注しているもの。 独立当初は都心への出店も考えていたといいますが、「西新井の地元住民の方々やたくさんの常連のお客さまに支えられたこともあり、ここで恩返しをしていきたいです」と伊豆さん。「西新井駅前再開発による立ち退きのため北千住に移転しますが、そこはあくまで2号店。いつか本店を西新井につくります」。 ※2024年12月に北千住へ移転。 ※ 本ページの内容は、「心もあたたまる極上ラーメン」の記事を基に作成しております。 ※ この情報は、2024年10月23日時点のものです",
+          "zh": "\"就是喜欢美食\"，店主伊豆和也说。他活用前职经营经验与调职时尝遍日本各地美食的阅历，辞去公司职务后在神田淡路町名店\"麺巧 潮\"修业，于2019年开店。菜单以\"淡丽酱油\"与\"浓厚煮干\"两大柱为核心。\"淡丽酱油\"的汤底融合四种酱油，经过加热与熟成、历时一周完成，酱油的鲜味突出；面条嚼劲扎实，是活用修业所学制面经验与技术、向制面所特别定制的。独立时也曾考虑进驻都心，\"但一直被西新井的本地居民和众多常客支持，想在这里报答大家\"，伊豆说。\"因西新井站前再开发需要搬迁，将移至北千住，但那只是2号店。总有一天会把本店开在西新井。\"※2024年12月已迁至北千住。※本页内容基于《温暖人心的顶级拉面》报道编撰。※信息截至2024年10月23日。",
+          "en": "\"I just love food,\" says owner Izu Kazuya. Drawing on management experience from his old job and tastes gathered through transfers all over Japan, he left the corporate world, trained at the acclaimed Kanda-Awajicho shop \"Menko Ushio,\" and opened here in 2019. The menu stands on two pillars: \"tanrei shoyu\" (light soy) and \"noukou niboshi\" (rich dried-sardine). The soy broth blends four kinds of soy sauce and takes a full week — searing and aging — to finish, with the umami of the soy forward. The chewy noodles are specially ordered from a mill using the techniques he learned in training. He once considered opening in central Tokyo, but \"the local people of Nishiarai and many regulars have supported me, so I want to give back here,\" says Izu. \"I'll move to Kitasenju because of the redevelopment in front of Nishiarai Station, but that's just a second shop. Someday I'll build the main shop in Nishiarai.\" ※Moved to Kitasenju in December 2024. ※Based on the article \"Heartwarming Premium Ramen.\" ※As of October 23, 2024.",
+          "ko": "\"먹는 걸 좋아해요\"라고 말하는 주인장 이즈 카즈야. 전직에서 경영에 참여한 경험과 전근으로 일본 각지의 미식을 맛본 것도 살려 회사를 그만두고 간다아와지초의 명점 \"멘코 우시오\"에서 수련한 뒤 2019년에 개업했어요. 메뉴는 \"담려 간장\"과 \"진한 니보시\" 두 축. \"담려 간장\" 수프는 4종 간장을 블렌드해 가열과 숙성으로 완성까지 1주일 걸린, 간장의 감칠맛이 살아있는 맛이에요. 쫄깃한 면은 수련처에서 익힌 제면 경험과 기술을 살려 제면소에 특주한 것. 독립 당시 도심 출점도 생각했다고 하지만 \"니시아라이 지역 주민들과 많은 단골 손님에게 지지받아 여기서 보답하고 싶어요\"라고 이즈 씨. \"니시아라이역 앞 재개발로 키타센주로 이전하지만, 그건 어디까지나 2호점. 언젠가 본점을 니시아라이에 만들 거예요.\" ※2024년 12월 키타센주로 이전. ※본 페이지 내용은 \"마음도 따뜻해지는 최고의 라멘\" 기사를 바탕으로 작성했어요. ※정보 기준일: 2024년 10월 23일."
+        },
+        "hours_i18n": {
+          "ja": "（火～土）11:00〜21:00・（日）11:00〜16:00（LO.閉店15分前）（定休日月曜、第2・4火曜）",
+          "zh": "（周二至周六）11:00～21:00・（周日）11:00～16:00（闭店前15分钟最后点单）（周一、第2・4个周二休息）",
+          "en": "(Tue–Sat) 11:00–21:00 & (Sun) 11:00–16:00 (L.O. 15 min before closing) (Closed Mon & 2nd/4th Tue)",
+          "ko": "(화~토) 11:00~21:00·(일) 11:00~16:00(폐점 15분 전 LO)(월요일, 둘째·넷째 화요일 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "らーめん 1,100円〜",
+          "zh": "拉面 1,100日元起",
+          "en": "Ramen from ¥1,100",
+          "ko": "라멘 1,100엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "営業時間内",
+          "zh": "营业时间内",
+          "en": "During opening hours",
+          "ko": "영업시간 내"
+        },
+        "address": "東京都足立区千住寿町2-17",
+        "menu": [
+          {
+            "item": "桔梗（淡麗醤油らーめん）",
+            "price": "1,100円",
+            "cover": "../images/観光地/らーめん 桔梗と空.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "空（濃厚煮干しらーめん）",
+            "price": "1,100円",
+            "cover": "../images/観光地/らーめん 桔梗と空.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "味玉らーめん",
+            "price": "1,200円",
+            "cover": "../images/観光地/らーめん 桔梗と空.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "リゾット",
+            "price": "350円",
+            "cover": "../images/観光地/らーめん 桔梗と空.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "桔梗（淡麗醤油らーめん）",
+            "zh": "桔梗（清爽酱油拉面）",
+            "en": "Kikyo (light shoyu ramen)",
+            "ko": "키쿄(담백 간장 라멘)"
+          },
+          {
+            "ja": "空（濃厚煮干しらーめん）",
+            "zh": "空（浓郁煮干拉面）",
+            "en": "Sora (rich niboshi ramen)",
+            "ko": "소라(진한 니보시 라멘)"
+          },
+          {
+            "ja": "味玉らーめん",
+            "zh": "溏心蛋拉面",
+            "en": "Ajitama ramen",
+            "ko": "아지타마 라멘"
+          },
+          {
+            "ja": "リゾット",
+            "zh": "烩饭",
+            "en": "Risotto",
+            "ko": "리소토"
+          }
+        ]
+      },
+      "after": {
+        "name": "らーめん 桔梗と空",
+        "coord": [
+          35.75216,
+          139.79883
+        ],
+        "dist": "北千住駅西口から徒歩約7分",
+        "desc": "2019年に西新井で創業し、2024年12月に北千住へ移転したラーメン店。淡麗醤油と濃厚煮干しの自家製スープを看板に、まぜそばやつけめんも提供する。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/らーめん 桔梗と空.jpg",
+        "hours": "火～土 11:00～15:00／17:30～21:30、日11:00～16:00（LO各15分前）／月・第2・4火曜休（掲載情報）",
+        "name_i18n": {
+          "ja": "らーめん 桔梗と空",
+          "zh": "拉面 桔梗与空",
+          "en": "Ramen Kikyo to Sora",
+          "ko": "라멘 기쿄토 소라"
+        },
+        "desc_i18n": {
+          "ja": "2019年に西新井で創業し、2024年12月に北千住へ移転したラーメン店。淡麗醤油と濃厚煮干しの自家製スープを看板に、まぜそばやつけめんも提供する。",
+          "zh": "2019年在西新井开业，2024年12月迁至北千住的拉面店。以自制清爽酱油汤底和浓厚煮干汤底为招牌，也供应拌面和蘸面。",
+          "en": "Ramen shop founded in Nishiarai in 2019 and relocated to Kitasenju in December 2024. Its signature house-made broths are light shoyu and rich niboshi; it also serves mixed noodles and tsukemen.",
+          "ko": "2019년 니시아라이에서 창업해 2024년 12월 기타센주로 이전한 라멘집. 담백한 간장과 진한 니보시 육수가 대표 메뉴이며 마제소바와 츠케멘도 제공한다."
+        },
+        "hours_i18n": {
+          "ja": "火～土 11:00～15:00／17:30～21:30、日11:00～16:00（LO各15分前）／月・第2・4火曜休（掲載情報）",
+          "zh": "周二至六11:00–15:00／17:30–21:30，周日11:00–16:00（各时段结束前15分钟最后点单）；周一及第二、四个周二休（公开资料）",
+          "en": "Tue–Sat 11:00–15:00 / 17:30–21:30; Sun 11:00–16:00; last orders 15 min before each close; closed Mon and 2nd/4th Tue, per listing.",
+          "ko": "화~토 11:00~15:00 / 17:30~21:30, 일 11:00~16:00(각 마감 15분 전 LO) / 월·둘째·넷째 화요일 휴무(공개 정보)"
+        },
+        "address": "東京都足立区千住寿町2-17 サンモール千住1F",
+        "menu": [
+          {
+            "item": "桔梗（淡麗醤油らーめん）",
+            "cover": "../images/観光地/らーめん 桔梗と空.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "空（濃厚煮干しらーめん）",
+            "cover": "../images/観光地/らーめん 桔梗と空.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "味玉らーめん",
+            "cover": "../images/観光地/らーめん 桔梗と空.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "リゾット",
+            "cover": "../images/観光地/らーめん 桔梗と空.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "桔梗（淡麗醤油らーめん）",
+            "zh": "桔梗（清爽酱油拉面）",
+            "en": "Kikyo (light shoyu ramen)",
+            "ko": "키쿄(담백 간장 라멘)"
+          },
+          {
+            "ja": "空（濃厚煮干しらーめん）",
+            "zh": "空（浓郁煮干拉面）",
+            "en": "Sora (rich niboshi ramen)",
+            "ko": "소라(진한 니보시 라멘)"
+          },
+          {
+            "ja": "味玉らーめん",
+            "zh": "溏心蛋拉面",
+            "en": "Ajitama ramen",
+            "ko": "아지타마 라멘"
+          },
+          {
+            "ja": "リゾット",
+            "zh": "烩饭",
+            "en": "Risotto",
+            "ko": "리소토"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "予約不可。現金と足立ペイ対応（掲載情報、他のカード・電子マネー・QR決済不可）。現行メニュー・価格と営業時間は来店前に確認。",
+            "i18n": {
+              "ja": "予約不可。現金と足立ペイ対応（掲載情報、他のカード・電子マネー・QR決済不可）。現行メニュー・価格と営業時間は来店前に確認。",
+              "zh": "不可预约；据公开资料支持现金与足立Pay，不支持其他银行卡、电子钱包及二维码支付。现行菜单、价格与营业时间请提前确认。",
+              "en": "No reservations. Cash and Adachi Pay per listing; other card, e-money and QR payments not accepted. Confirm current menu, prices and hours before visiting.",
+              "ko": "예약 불가. 공개 정보상 현금과 아다치페이 가능, 기타 카드·전자화폐·QR 결제 불가. 현재 메뉴·가격·영업시간은 방문 전 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.city.adachi.tokyo.jp/s-shinko/4kagayaku-omise-kekka.html",
+        "https://www.adachikanko.net/recommend/2024_10_01",
+        "https://tabelog.com/tokyo/A1324/A132402/13304939/"
+      ],
+      "reason": "Ward confirms December 2024 relocation; current store listing identifies midday break, floor, last order and cash/Adachi Pay. Menu prices not verified; remove four legacy prices. Existing coordinates retained."
+    }
+  ]
+}
