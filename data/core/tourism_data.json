@@ -24353,7 +24353,6 @@
       ],
       "image": "../images/観光地/パンダ茶房by銀座清月堂.jpg",
       "hours": "10:00〜19:00（L.O.18:30）／不定休",
-      "fee": "1,320円〜",
       "name_i18n": {
         "ja": "パンダ茶房by銀座清月堂",
         "zh": "熊猫茶房by银座清月堂",
@@ -24372,25 +24371,25 @@
         "en": "10:00-19:00 (L.O. 18:30) / irregular holidays",
         "ko": "10:00~19:00 (L.O. 18:30) / 부정기 휴무"
       },
-      "fee_i18n": {
-        "ja": "1,320円〜",
-        "zh": "1,320日元〜",
-        "en": "from ¥1,320",
-        "ko": "1,320엔〜"
-      },
       "address": "東京都台東区上野3-29-5 松坂屋上野店本館M2F",
       "menu": [
         {
           "item": "有機栽培珈琲ゼリーパフェ",
-          "price": "1,320円",
+          "price": "1,320円（税込）",
           "cover": "../images/観光地/パンダ茶房by銀座清月堂.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://www.matsuzakaya.co.jp/ueno/topics/220601_pandasabo.html",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "白桃のパンダパフェ",
-          "price": "1,760円",
+          "price": "1,760円（税込）",
           "cover": "../images/観光地/パンダ茶房by銀座清月堂.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://www.matsuzakaya.co.jp/ueno/topics/220601_pandasabo.html",
+          "verifiedAt": "2026-12-06"
         }
       ],
       "menu_i18n": [
@@ -24405,6 +24404,17 @@
           "zh": "白桃熊猫芭菲",
           "en": "White peach panda parfait",
           "ko": "백도 팬더 파르페"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "掲載価格は百貨店の公開紹介情報による。メニューの提供状況・価格は来店時に確認。",
+          "i18n": {
+            "ja": "掲載価格は百貨店の公開紹介情報による。メニューの提供状況・価格は来店時に確認。",
+            "zh": "所列价格来自百货店公开介绍，实际供应及价格请到店确认。",
+            "en": "Prices are from the department store's published feature; confirm current availability and prices at the café.",
+            "ko": "백화점 공개 소개 자료의 가격이며, 현재 판매 여부와 가격은 매장에서 확인."
+          }
         }
       ]
     },
@@ -26797,8 +26807,7 @@
         "history"
       ],
       "image": "../images/観光地/なぜ蕎麦にラー油を入れるのか.jpg",
-      "hours": "11:00～16:00、17:30～22:00／無休",
-      "fee": "1,050円〜",
+      "hours": "11:00～16:00、17:30～21:30（土日祝は21:00閉店）",
       "name_i18n": {
         "ja": "なぜ蕎麦にラー油を入れるのか",
         "zh": "为什么荞麦面要加辣油",
@@ -26812,28 +26821,20 @@
         "ko": "히가시신주쿠역 앞 개성 넘치는 츠케소바집. 라유가 들어간 매콤한 츠유가 명물이고, 날계란이나 튀긴 마늘 토핑도 즐길 수 있어요."
       },
       "hours_i18n": {
-        "ja": "11:00～16:00、17:30～22:00／無休",
-        "zh": "11:00～16:00、17:30～22:00／无休",
-        "en": "11:00–16:00, 17:30–22:00 / Open daily",
-        "ko": "11:00~16:00, 17:30~22:00／무휴"
-      },
-      "fee_i18n": {
-        "ja": "1,050円〜",
-        "zh": "1,050日元〜",
-        "en": "from ¥1,050",
-        "ko": "1,050엔〜"
+        "ja": "11:00～16:00、17:30～21:30（土日祝は21:00閉店）",
+        "zh": "11:00–16:00、17:30–21:30（周末及节假日21:00闭店）",
+        "en": "11:00–16:00, 17:30–21:30 (closes 21:00 weekends and holidays)",
+        "ko": "11:00~16:00, 17:30~21:30(주말·공휴일 21:00 폐점)"
       },
       "address": "東京都新宿区大久保1-3-22",
       "menu": [
         {
           "item": "肉そば（大）",
-          "price": "1,050円",
           "cover": "../images/観光地/なぜ蕎麦にラー油を入れるのか.jpg",
           "coverRole": "shop"
         },
         {
           "item": "ポーク蕎麦とろ入り",
-          "price": "1,170円",
           "cover": "../images/観光地/なぜ蕎麦にラー油を入れるのか.jpg",
           "coverRole": "shop"
         }
@@ -27204,15 +27205,14 @@
         139.654425
       ],
       "dist": "東高円寺駅 徒歩7分",
-      "desc": "東高円寺の味噌ラーメン店。52種の味噌ダレから選べ、20円のカンパでトッピングが増える独自システムで知られる。",
+      "desc": "環七通り沿いの味噌ラーメン専門店。52種類の材料を合わせた独自の味噌ダレが特徴。",
       "tags": [
         "all",
         "food",
         "restaurant"
       ],
       "image": "../images/観光地/味噌一 高円寺本店.jpg",
-      "hours": "11:00～翌5:00／無休",
-      "fee": "味噌一らーめん 1,000円〜",
+      "hours": "11:00～翌5:00（掲載情報・変更の場合あり）",
       "name_i18n": {
         "ja": "味噌一 高円寺本店",
         "zh": "味噌一 高圆寺本店",
@@ -27220,40 +27220,31 @@
         "ko": "미소이치 코엔지 본점"
       },
       "desc_i18n": {
-        "ja": "東高円寺の味噌ラーメン店。52種の味噌ダレから選べ、20円のカンパでトッピングが増える独自システムで知られる。",
-        "zh": "东高圆寺的味噌拉面店。可选52种味噌酱，20日元\"捐献加料\"即可追加配料的独特系统闻名。",
-        "en": "A miso-ramen shop in Higashi-Koenji known for its unique kanpa system: pick from 52 miso bases, and a 20-yen donation adds toppings.",
-        "ko": "히가시코엔지 미소 라멘집. 52종 미소 소스에서 고르고 20엔 캉파로 토핑이 늘어나는 독특한 시스템으로 유명해요."
+        "ja": "環七通り沿いの味噌ラーメン専門店。52種類の材料を合わせた独自の味噌ダレが特徴。",
+        "zh": "环七通沿线的味噌拉面专门店，特色是使用52种原料调配的独家味噌酱。",
+        "en": "A miso ramen specialist on Kannana-dori, known for its signature miso sauce blended from 52 ingredients.",
+        "ko": "간나나도리의 미소 라멘 전문점. 52가지 재료를 배합한 독자적인 미소 소스가 특징."
       },
       "hours_i18n": {
-        "ja": "11:00～翌5:00／無休",
-        "zh": "11:00～次日5:00／无休",
-        "en": "11:00–5:00 a.m. / Open daily",
-        "ko": "11:00~다음 날 5:00／무휴"
-      },
-      "fee_i18n": {
-        "ja": "味噌一らーめん 1,000円〜",
-        "zh": "味噌一拉面 1,000日元起",
-        "en": "From ¥1,000 (Misoichi Ramen)",
-        "ko": "미소이치 라멘 1,000엔~"
+        "ja": "11:00～翌5:00（掲載情報・変更の場合あり）",
+        "zh": "11:00–次日5:00（公开资料，可能变更）",
+        "en": "11:00–05:00 next day (listed hours; subject to change)",
+        "ko": "11:00~다음 날 05:00(공개 정보, 변경 가능)"
       },
       "address": "東京都杉並区高円寺南2-35-15 三晃ビル1F",
       "menu": [
         {
           "item": "味噌一らーめん",
-          "price": "1,000円",
           "cover": "../images/観光地/味噌一 高円寺本店.jpg",
           "coverRole": "shop"
         },
         {
           "item": "味噌一豆芽（もやし）",
-          "price": "1,100円",
           "cover": "../images/観光地/味噌一 高円寺本店.jpg",
           "coverRole": "shop"
         },
         {
           "item": "味噌一野菜（野菜）",
-          "price": "1,150円",
           "cover": "../images/観光地/味噌一 高円寺本店.jpg",
           "coverRole": "shop"
         }

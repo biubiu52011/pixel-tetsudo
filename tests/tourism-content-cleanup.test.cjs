@@ -84,8 +84,8 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(data.spots.length,502);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,385);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,102);
- assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,209);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,104);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,202);
 });
 
 
@@ -117,4 +117,12 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
  const k=find('GINZA HAKKO 木の香（きのか）');assert.match(k.hours,/18:00/);assert.ok(k.menu.every(m=>m.price===undefined));assert.equal(k.menu[1].sourceType,'official');assert.match(k.visitNotes[0].text,/不定期/);
  const y=find('銀座 尚呼（なおこ）');assert.equal(y.name_i18n.ja,'呼 銀座');assert.match(y.hours,/火曜休/);assert.equal(y.menu[0].price,undefined);assert.equal(y.menu[1].price,'6,600円');assert.equal(y.menu[1].sourceType,'official');
  const s=find('スパイスマジック カルカッタ南口店');assert.ok(s.menu.every(m=>m.price===undefined));assert.match(s.hours.ja,/21:30/);
+ });
+
+ test('batch21 published panda cafe prices and corrected soba and miso ramen information',()=>{
+ const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_21.json'));assert.equal(a.records.length,3);
+ for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
+ const p=find('パンダ茶房by銀座清月堂');assert.deepEqual(p.menu.map(m=>m.price),['1,320円（税込）','1,760円（税込）']);assert.ok(p.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));assert.match(p.visitNotes[0].text,/来店時に確認/);
+ const s=find('なぜ蕎麦にラー油を入れるのか');assert.match(s.hours,/土日祝は21:00/);assert.ok(s.menu.every(m=>m.price===undefined));
+ const m=find('味噌一 高円寺本店');assert.match(m.desc,/52種類の材料/);assert.ok(m.menu.every(m=>m.price===undefined));
  });
