@@ -1,0 +1,385 @@
+{
+  "batch": "G0/G1/G2-29",
+  "asOf": "2026-12-06",
+  "base": "8f6d8c4429b2a19f6a49ca6d605bc496250b9da5",
+  "status": "staging_review",
+  "summary": {
+    "locations": 501,
+    "changed": 2,
+    "menu": 381,
+    "official": 120,
+    "unverified": 261,
+    "unverifiedPriced": 144,
+    "visitNotes": 113
+  },
+  "records": [
+    {
+      "index": 250,
+      "name": "べんてん",
+      "before": {
+        "name": "べんてん",
+        "coord": [
+          35.776152,
+          139.629278
+        ],
+        "dist": "地下鉄成増駅より徒歩3分",
+        "desc": "高田馬場から移転した人気ラーメン店。ラーメン・塩ラーメン・つけ麺のみのシンプルなメニューで、わずか3時間半の営業ながら行列必至。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/べんてん.jpg",
+        "hours": "11:00～14:30（売切れ次第終了）／日曜休み",
+        "fee": "つけ麺 1,000円〜",
+        "name_i18n": {
+          "ja": "べんてん",
+          "zh": "Benten",
+          "en": "Benten",
+          "ko": "벤텐"
+        },
+        "desc_i18n": {
+          "ja": "高田馬場から移転した人気ラーメン店。ラーメン・塩ラーメン・つけ麺のみのシンプルなメニューで、わずか3時間半の営業ながら行列必至。",
+          "zh": "从高田马场迁来的人气拉面店。菜单仅拉面、盐味拉面、沾面三种，营业仅3个半小时却必排队。",
+          "en": "A popular ramen shop relocated from Takadanobaba; just ramen, shio ramen and tsukemen, open only 3.5 hours with a guaranteed line.",
+          "ko": "다카다노바바에서 이전한 인기 라멘집. 메뉴는 라멘·시오·츠케멘 뿐, 영업은 3시간 반뿐인데 항시 대기."
+        },
+        "hours_i18n": {
+          "ja": "11:00～14:30（売切れ次第終了）／日曜休み",
+          "zh": "11:00~14:30（售完即止）／周日休",
+          "en": "11:00-14:30 (until sold out) / closed Sun",
+          "ko": "11:00-14:30 (소진 시 종료) / 일요일 휴무"
+        },
+        "fee_i18n": {
+          "ja": "つけ麺 1,000円〜",
+          "zh": "蘸面 1,000日元起",
+          "en": "Tsukemen from ¥1,000",
+          "ko": "츠케멘 1,000엔~"
+        },
+        "address": "東京都練馬区旭町3-25-2",
+        "menu": [
+          {
+            "item": "つけ麺（並）",
+            "price": "1,000円",
+            "cover": "../images/観光地/べんてん.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "味玉",
+            "price": "100円",
+            "cover": "../images/観光地/べんてん.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "つけ麺（並）",
+            "zh": "蘸面（普通）",
+            "en": "Tsukemen (regular)",
+            "ko": "츠케멘(보통)"
+          },
+          {
+            "ja": "味玉",
+            "zh": "溏心蛋",
+            "en": "Ajitama (seasoned egg)",
+            "ko": "아지타마"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "行列必至・スープ切れで早仕舞い",
+            "i18n": {
+              "ja": "行列必至・スープ切れで早仕舞い",
+              "zh": "必排队，汤尽早打烊",
+              "en": "A line is guaranteed; closes when soup runs out",
+              "ko": "항시 대기, 국물 소진 시 조기 마감"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "べんてん",
+        "coord": [
+          35.776152,
+          139.629278
+        ],
+        "dist": "地下鉄成増駅1番出口から徒歩3分／東武成増駅南口から徒歩6分",
+        "desc": "高田馬場から成増へ移転した人気の中華そば店。ラーメン、つけ麺、塩油そばなどを提供する。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/べんてん.jpg",
+        "hours": "月・火・水・金・土11:00～14:30（売切れ次第終了）／木・日曜休（掲載情報）",
+        "name_i18n": {
+          "ja": "べんてん",
+          "zh": "Benten",
+          "en": "Benten",
+          "ko": "벤텐"
+        },
+        "desc_i18n": {
+          "ja": "高田馬場から成増へ移転した人気の中華そば店。ラーメン、つけ麺、塩油そばなどを提供する。",
+          "zh": "从高田马场迁至成增的人气拉面店，供应拉面、蘸面及盐味油拌面等。",
+          "en": "Popular ramen shop relocated from Takadanobaba to Narimasu, serving ramen, tsukemen and shio abura soba.",
+          "ko": "다카다노바바에서 나리마스로 이전한 인기 라멘집. 라멘·츠케멘·시오 아부라소바 등을 제공한다."
+        },
+        "hours_i18n": {
+          "ja": "月・火・水・金・土11:00～14:30（売切れ次第終了）／木・日曜休（掲載情報）",
+          "zh": "周一、二、三、五、六11:00–14:30（售完即止）；周四、日休（公开资料）",
+          "en": "Mon, Tue, Wed, Fri, Sat 11:00–14:30 (until sold out); closed Thu and Sun, per listing.",
+          "ko": "월·화·수·금·토 11:00~14:30(소진 시 종료) / 목·일 휴무(공개 정보)"
+        },
+        "address": "東京都練馬区旭町3-25-2",
+        "menu": [
+          {
+            "item": "つけ麺（並）",
+            "price": "1,100円",
+            "cover": "../images/観光地/べんてん.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "味玉",
+            "price": "100円",
+            "cover": "../images/観光地/べんてん.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "つけ麺（並）",
+            "zh": "蘸面（普通）",
+            "en": "Tsukemen (regular)",
+            "ko": "츠케멘(보통)"
+          },
+          {
+            "ja": "味玉",
+            "zh": "溏心蛋",
+            "en": "Ajitama (seasoned egg)",
+            "ko": "아지타마"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "行列必至・スープ切れで早仕舞い",
+            "i18n": {
+              "ja": "行列必至・スープ切れで早仕舞い",
+              "zh": "必排队，汤尽早打烊",
+              "en": "A line is guaranteed; closes when soup runs out",
+              "ko": "항시 대기, 국물 소진 시 조기 마감"
+            }
+          },
+          {
+            "text": "掲載価格は2026年の訪問記録・券売機紹介に基づく参考価格。現行価格は店頭で確認。予約不可、カード・電子マネー・QR決済不可（掲載情報）。",
+            "i18n": {
+              "ja": "掲載価格は2026年の訪問記録・券売機紹介に基づく参考価格。現行価格は店頭で確認。予約不可、カード・電子マネー・QR決済不可（掲載情報）。",
+              "zh": "所列为2026年到访记录及售票机介绍的参考价，现价到店确认。据公开资料不可预约，不支持银行卡、电子钱包和二维码支付。",
+              "en": "Reference prices from 2026 visit reports and ticket-machine coverage; confirm at the shop. Listed as no reservations or card, e-money or QR payments.",
+              "ko": "2026년 방문 기록 및 발권기 소개 기준 참고 가격. 현재 가격은 매장에서 확인. 공개 정보상 예약 및 카드·전자화폐·QR 결제 불가."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://tabelog.com/tokyo/A1322/A132204/13200351/dtlrvwlst/?type=0",
+        "https://webdesign-gourmet.com/benten-ramen-narimasu",
+        "https://tabelog.com/tokyo/A1322/A132204/13200351/dtlrvwlst/B532274292/",
+        "https://tabelog.com/tokyo/A1322/A132204/13200351/dtlrvwlst/B537593661/"
+      ],
+      "reason": "2026 listing confirms Thu/Sun closure and exit 1; recent ticket-machine report and diner reviews support 1100 yen tsukemen and 100 yen egg as reference, not official. Correct older description excluding oil noodles. Keep price classification unverified."
+    },
+    {
+      "index": 258,
+      "name": "欧風カレー&シチュー専門店 トマト",
+      "before": {
+        "name": "欧風カレー&シチュー専門店 トマト",
+        "coord": [
+          35.702459,
+          139.619755
+        ],
+        "dist": "荻窪駅より徒歩4分",
+        "desc": "荻窪の欧風カレーの名店。36種のスパイスや香味野菜を約140時間煮込んだ、コク深い本格派カレーが評判。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/欧風カレー&シチュー専門店 トマト.jpg",
+        "hours": "ランチ11:30～、ディナー18:30～（売切れ次第終了）／水・木曜休み",
+        "fee": "チキンカレー 2,700円〜",
+        "name_i18n": {
+          "ja": "欧風カレー&シチュー専門店 トマト",
+          "zh": "欧风咖喱炖菜专门店 Tomato",
+          "en": "European Curry & Stew Specialty Shop Tomato",
+          "ko": "유럽식 카레·스튜 전문점 토마토"
+        },
+        "desc_i18n": {
+          "ja": "荻窪の欧風カレーの名店。36種のスパイスや香味野菜を約140時間煮込んだ、コク深い本格派カレーが評判。",
+          "zh": "荻窪的欧风咖喱名店。36种香料与香味蔬菜熬制约140小时，醇厚正宗咖喱口碑极佳。",
+          "en": "An Oku-style European curry gem in Ogikubo; 36 spices and aromatic vegetables simmered ~140 hours for a rich, deep curry.",
+          "ko": "오기쿠보의 유럽식 카레 명점. 36종 향신료와 향채소를 약 140시간 끓인 진한 커리가 호평."
+        },
+        "hours_i18n": {
+          "ja": "ランチ11:30～、ディナー18:30～（売切れ次第終了）／水・木曜休み",
+          "zh": "午市11:30起、晚市18:30起（售完即止）／周一周四休",
+          "en": "Lunch from 11:30, dinner from 18:30 (until sold out) / closed Wed, Thu",
+          "ko": "런치 11:30~, 디너 18:30~ (소진 시 종료) / 수·목요일 휴무"
+        },
+        "fee_i18n": {
+          "ja": "チキンカレー 2,700円〜",
+          "zh": "鸡肉咖喱 2,700日元起",
+          "en": "From ¥2,700 (Chicken Curry)",
+          "ko": "치킨 카레 2,700엔~"
+        },
+        "address": "東京都杉並区荻窪5-20-7",
+        "menu": [
+          {
+            "item": "チキンカレー",
+            "price": "2,700円",
+            "cover": "../images/観光地/欧風カレー&シチュー専門店 トマト.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ビーフタンカレー",
+            "price": "3,800円",
+            "cover": "../images/観光地/欧風カレー&シチュー専門店 トマト.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "季節の野菜（トッピング）",
+            "price": "800円",
+            "cover": "../images/観光地/欧風カレー&シチュー専門店 トマト.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "チキンカレー",
+            "zh": "鸡肉咖喱",
+            "en": "Chicken Curry",
+            "ko": "치킨 카레"
+          },
+          {
+            "ja": "ビーフタンカレー",
+            "zh": "牛舌咖喱",
+            "en": "Beef Tongue Curry",
+            "ko": "소혀 카레"
+          },
+          {
+            "ja": "季節の野菜入り",
+            "zh": "时令蔬菜（加料）",
+            "en": "Seasonal Vegetables (topping)",
+            "ko": "제철 야채 토핑"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "ランチ・ディナーとも売切れ次第終了",
+            "i18n": {
+              "ja": "ランチ・ディナーとも売切れ次第終了",
+              "zh": "午晚市售完即止",
+              "en": "Closes when sold out at either service",
+              "ko": "런치·디너 모두 소진 시 종료"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "欧風カレー&シチュー専門店 トマト",
+        "coord": [
+          35.702459,
+          139.619755
+        ],
+        "dist": "荻窪駅より徒歩4分",
+        "desc": "荻窪の欧風カレーの名店。36種のスパイスや香味野菜を約140時間煮込んだ、コク深い本格派カレーが評判。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/欧風カレー&シチュー専門店 トマト.jpg",
+        "hours": "11:30～13:30／18:30～20:30（掲載情報・売切れ次第終了）／水・木曜休、不定休あり",
+        "name_i18n": {
+          "ja": "欧風カレー&シチュー専門店 トマト",
+          "zh": "欧风咖喱炖菜专门店 Tomato",
+          "en": "European Curry & Stew Specialty Shop Tomato",
+          "ko": "유럽식 카레·스튜 전문점 토마토"
+        },
+        "desc_i18n": {
+          "ja": "荻窪の欧風カレーの名店。36種のスパイスや香味野菜を約140時間煮込んだ、コク深い本格派カレーが評判。",
+          "zh": "荻窪的欧风咖喱名店。36种香料与香味蔬菜熬制约140小时，醇厚正宗咖喱口碑极佳。",
+          "en": "An Oku-style European curry gem in Ogikubo; 36 spices and aromatic vegetables simmered ~140 hours for a rich, deep curry.",
+          "ko": "오기쿠보의 유럽식 카레 명점. 36종 향신료와 향채소를 약 140시간 끓인 진한 커리가 호평."
+        },
+        "hours_i18n": {
+          "ja": "11:30～13:30／18:30～20:30（掲載情報・売切れ次第終了）／水・木曜休、不定休あり",
+          "zh": "11:30–13:30／18:30–20:30（公开资料，售完即止）；周三、周四休，另有不定休",
+          "en": "11:30–13:30 / 18:30–20:30 (listed hours; until sold out); closed Wed and Thu, additional irregular closures.",
+          "ko": "11:30~13:30 / 18:30~20:30(공개 정보, 소진 시 종료) / 수·목 휴무, 부정기 휴무 있음"
+        },
+        "address": "東京都杉並区荻窪5-20-7 吉田ビル1F",
+        "menu": [
+          {
+            "item": "チキンカレー",
+            "cover": "../images/観光地/欧風カレー&シチュー専門店 トマト.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ビーフタンカレー",
+            "cover": "../images/観光地/欧風カレー&シチュー専門店 トマト.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "季節の野菜（トッピング）",
+            "cover": "../images/観光地/欧風カレー&シチュー専門店 トマト.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "チキンカレー",
+            "zh": "鸡肉咖喱",
+            "en": "Chicken Curry",
+            "ko": "치킨 카레"
+          },
+          {
+            "ja": "ビーフタンカレー",
+            "zh": "牛舌咖喱",
+            "en": "Beef Tongue Curry",
+            "ko": "소혀 카레"
+          },
+          {
+            "ja": "季節の野菜入り",
+            "zh": "时令蔬菜（加料）",
+            "en": "Seasonal Vegetables (topping)",
+            "ko": "제철 야채 토핑"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "ランチ・ディナーとも売切れ次第終了",
+            "i18n": {
+              "ja": "ランチ・ディナーとも売切れ次第終了",
+              "zh": "午晚市售完即止",
+              "en": "Closes when sold out at either service",
+              "ko": "런치·디너 모두 소진 시 종료"
+            }
+          },
+          {
+            "text": "予約不可、カード・電子マネー不可（掲載情報）。夕方の営業・臨時休業・価格は来店前に確認。",
+            "i18n": {
+              "ja": "予約不可、カード・電子マネー不可（掲載情報）。夕方の営業・臨時休業・価格は来店前に確認。",
+              "zh": "据公开资料不可预约、不支持银行卡及电子钱包；晚间营业、临时休息和价格请提前确认。",
+              "en": "Listed as no reservations or card/e-money payments. Confirm evening service, irregular closures and prices before visiting.",
+              "ko": "공개 정보상 예약 및 카드·전자화폐 결제 불가. 저녁 영업·임시 휴무·가격은 방문 전 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.tokyo-walkingmap.metro.tokyo.lg.jp/area_guide/kyoryoku/289",
+        "https://tabelog.com/tokyo/A1319/A131906/13001113",
+        "https://retty.me/area/PRE13/ARE663/SUB1205/100000001798/"
+      ],
+      "reason": "Tokyo government Feb 2026 listing confirms Wed/Thu closed, lunch start 11:30 and seasonal vegetable curry identity, no price. August 2026 listing includes evening schedule; public sources differ on dinner details. Correct Chinese weekday error, add floor and irregular closure caveat. No current primary price evidence; remove three old prices and duplicate fee."
+    }
+  ]
+}

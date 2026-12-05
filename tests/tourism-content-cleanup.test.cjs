@@ -85,7 +85,7 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,381);
  assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,120);
- assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,147);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,144);
 });
 
 
@@ -160,4 +160,9 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
  test('batch28 dated course, brewpub official menu identities and historical takeaway prices',()=>{
  const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_28.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));}
  const k=find('獣肉酒家　米とサーカス');assert.equal(k.menu[2].price,'2,980円（2名～・飲み放題別）');assert.equal(k.menu[2].sourceType,'official');assert.ok(k.menu.slice(0,2).every(m=>m.price===undefined));const n=find('中野ビール工房');assert.match(n.hours,/月曜休/);assert.ok(n.menu.every(m=>m.sourceType==='official'&&m.price===undefined));assert.doesNotMatch(n.desc,/500円/);const t=find('TAMBOURIN CURRY＆BAR');assert.ok(t.menu.every(m=>m.price===undefined));assert.equal(t.bestTime,undefined);assert.equal(t.bestTime_i18n,undefined);assert.match(t.hours,/中休み/);
+ });
+
+ test('batch29 Benten reference prices and Tomato corrected opening days',()=>{
+ const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_29.json'));assert.equal(a.records.length,2);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu_i18n,r.before.menu_i18n);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
+ const b=find('べんてん');assert.match(b.hours,/木・日曜休/);assert.match(b.dist,/1番出口/);assert.deepEqual(b.menu.map(m=>m.price),['1,100円','100円']);assert.ok(b.menu.every(m=>m.sourceType!=='official'));assert.ok(b.visitNotes.some(n=>n.text.includes('参考価格')));const t=find('欧風カレー&シチュー専門店 トマト');assert.match(t.hours_i18n.zh,/周三、周四休/);assert.ok(t.menu.every(m=>m.price===undefined));
  });
