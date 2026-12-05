@@ -1,0 +1,596 @@
+{
+  "batch": "G0/G1/G2-24",
+  "asOf": "2026-12-06",
+  "base": "dd865ba12ccfd9465621f5739d5e6f72b22d8a48",
+  "status": "staging_review",
+  "summary": {
+    "locations": 502,
+    "changed": 3,
+    "menu": 385,
+    "official": 112,
+    "unverified": 273,
+    "unverifiedPriced": 180,
+    "visitNotes": 100
+  },
+  "records": [
+    {
+      "index": 372,
+      "name": "プネウマカレー",
+      "before": {
+        "name": "プネウマカレー",
+        "coord": [
+          35.711888,
+          139.70671
+        ],
+        "dist": "高田馬場駅 徒歩30秒",
+        "desc": "高田馬場駅すぐのスパイスカレー店。看板メニューのスープカレーに加え、いりこのアンチョビチキンも人気。売り切れ次第閉店なので早めに。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/プネウマカレー.jpg",
+        "hours": "10:45～15:30、17:00～20:00(売切次第閉店)／日祝休",
+        "fee": "650円〜",
+        "name_i18n": {
+          "ja": "プネウマカレー",
+          "zh": "Pneuma咖喱",
+          "en": "Pneuma Curry",
+          "ko": "프네우마 카레"
+        },
+        "desc_i18n": {
+          "ja": "高田馬場駅すぐのスパイスカレー店。看板メニューのスープカレーに加え、いりこのアンチョビチキンも人気。売り切れ次第閉店なので早めに。",
+          "zh": "高田马场站旁的香料咖喱店。招牌汤咖喱之外，煮干鳀鱼鸡肉也颇受欢迎。售罄即关门，建议趁早。",
+          "en": "A spice curry shop right by Takadanobaba Station; soup curry is the signature, with niboshi anchovy chicken also a hit. It closes when sold out, so go early.",
+          "ko": "다카다노바바역 바로 앞 스파이스 카레 전문점. 시그니처 수프카레 외에 니보시 안초비 치킨도 인기. 매진되면 문을 닫으니 일찍 가세요."
+        },
+        "hours_i18n": {
+          "ja": "10:45～15:30、17:00～20:00(売切次第閉店)／日祝休",
+          "zh": "10:45～15:30、17:00～20:00（售罄即闭店）／周日・节假日休息",
+          "en": "10:45–15:30, 17:00–20:00 (closes when sold out) / Closed Sun & holidays",
+          "ko": "10:45~15:30, 17:00~20:00(매진 시 폐점)／일·공휴일 휴무"
+        },
+        "fee_i18n": {
+          "ja": "650円〜",
+          "zh": "650日元〜",
+          "en": "from ¥650",
+          "ko": "650엔〜"
+        },
+        "address": "東京都新宿区高田馬場1-17-10",
+        "menu": [
+          {
+            "item": "チキンカレー（並盛）",
+            "price": "650円",
+            "cover": "../images/観光地/プネウマカレー.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "チキンカレー（大盛）",
+            "price": "750円",
+            "cover": "../images/観光地/プネウマカレー.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "チーズトッピング",
+            "price": "100円",
+            "cover": "../images/観光地/プネウマカレー.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "チキンカレー（並盛）",
+            "zh": "鸡肉咖喱（普通份）",
+            "en": "Chicken curry (regular)",
+            "ko": "치킨커리(보통)"
+          },
+          {
+            "ja": "チキンカレー（大盛）",
+            "zh": "鸡肉咖喱（大份）",
+            "en": "Chicken curry (large)",
+            "ko": "치킨커리(대용량)"
+          },
+          {
+            "ja": "チーズトッピング",
+            "zh": "芝士加料",
+            "en": "Cheese topping",
+            "ko": "치즈 토핑"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "売り切れ次第閉店。",
+            "i18n": {
+              "ja": "売り切れ次第閉店。",
+              "zh": "售完即止。",
+              "en": "Closes when sold out.",
+              "ko": "완매 시 종료."
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "プネウマカレー",
+        "coord": [
+          35.711888,
+          139.70671
+        ],
+        "dist": "東京メトロ東西線 高田馬場駅7番出口 徒歩約30秒／JR早稲田口 徒歩約5分",
+        "desc": "伊吹島産のアンチョビと毎朝挽くスパイスを使う、高田馬場のカレー専門店。アンチョビチキンカレーが定番。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/プネウマカレー.jpg",
+        "hours": "10:45～15:30、17:00～20:00(売切次第閉店)／日祝休",
+        "name_i18n": {
+          "ja": "プネウマカレー",
+          "zh": "Pneuma咖喱",
+          "en": "Pneuma Curry",
+          "ko": "프네우마 카레"
+        },
+        "desc_i18n": {
+          "ja": "伊吹島産のアンチョビと毎朝挽くスパイスを使う、高田馬場のカレー専門店。アンチョビチキンカレーが定番。",
+          "zh": "高田马场的咖喱专门店，使用伊吹岛产鳀鱼及每日研磨的香料，招牌为鳀鱼鸡肉咖喱。",
+          "en": "A Takadanobaba curry shop using Ibukijima anchovies and freshly ground spices. Its staple is anchovy chicken curry.",
+          "ko": "이부키섬산 안초비와 매일 갈아 만든 향신료를 사용하는 다카다노바바 카레 전문점. 안초비 치킨 카레가 대표 메뉴."
+        },
+        "hours_i18n": {
+          "ja": "10:45～15:30、17:00～20:00(売切次第閉店)／日祝休",
+          "zh": "10:45～15:30、17:00～20:00（售罄即闭店）／周日・节假日休息",
+          "en": "10:45–15:30, 17:00–20:00 (closes when sold out) / Closed Sun & holidays",
+          "ko": "10:45~15:30, 17:00~20:00(매진 시 폐점)／일·공휴일 휴무"
+        },
+        "address": "東京都新宿区高田馬場1-17-10",
+        "menu": [
+          {
+            "item": "アンチョビチキンカレー（並盛）",
+            "price": "650円",
+            "cover": "../images/観光地/プネウマカレー.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://pneumacurry.jimdofree.com/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "アンチョビチキンカレー（大盛）",
+            "price": "750円",
+            "cover": "../images/観光地/プネウマカレー.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://pneumacurry.jimdofree.com/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "チーズトッピング",
+            "price": "100円",
+            "cover": "../images/観光地/プネウマカレー.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://pneumacurry.jimdofree.com/",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "アンチョビチキンカレー（並盛）",
+            "zh": "鳀鱼鸡肉咖喱（普通份）",
+            "en": "Anchovy chicken curry (regular)",
+            "ko": "안초비 치킨 카레(보통)"
+          },
+          {
+            "ja": "アンチョビチキンカレー（大盛）",
+            "zh": "鳀鱼鸡肉咖喱（大份）",
+            "en": "Anchovy chicken curry (large)",
+            "ko": "안초비 치킨 카레(대)"
+          },
+          {
+            "ja": "チーズトッピング",
+            "zh": "芝士加料",
+            "en": "Cheese topping",
+            "ko": "치즈 토핑"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "売り切れ次第閉店。",
+            "i18n": {
+              "ja": "売り切れ次第閉店。",
+              "zh": "售完即止。",
+              "en": "Closes when sold out.",
+              "ko": "완매 시 종료."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://pneumacurry.jimdofree.com/",
+        "https://tabelog.com/tokyo/A1305/A130503/13210644/"
+      ],
+      "reason": "Official menu revised 2025-09-28: anchovy chicken ¥650, large +¥100, cheese ¥100. Tax treatment not explicit. Official menu does not support the prior signature soup-curry claim. Store-managed Tabelog confirms lunch break and access by Exit 7."
+    },
+    {
+      "index": 454,
+      "name": "かどやの槍かけだんご",
+      "before": {
+        "name": "かどやの槍かけだんご",
+        "coord": [
+          35.7551672,
+          139.803772
+        ],
+        "dist": "北千住駅西口から徒歩約10分",
+        "desc": "創業1948年。昔から変わらぬ味を求めて老若男女がひっきりなし。なるほど、売り切れ御免とはこのことかと納得させられます。店名そのままに、名物は槍かけだんご。まん丸ではなく平たい顔の三兄弟で「あんだんご」と「焼きだんご」の２種類のみ。だんごの生地には、うるち米を製粉した上新粉を使用。熱湯で練ってせいろで蒸して、冷やしてついて……と、驚くほど手をかけてようやくもちもちの食感に仕上がるのだそう。あんだんごには、なめらかな舌触りのあんがたっぷり。炭火で香ばしく焦げめをつけた焼きだんごには、甘辛いみたらしをとろ〜りとくぐらせて。あんか焼きか、どちらにしようかと迷うのはご無用。ここに来たからには、両方食べるのが正解！ 迷うとしたらどっちを先に食べるか。そこが悩みの種かもしれません。",
+        "tags": [
+          "all",
+          "food",
+          "sweets",
+          "local_specialty",
+          "shop"
+        ],
+        "image": "../images/観光地/かどやの槍かけだんご.jpg",
+        "bestTime": "散歩の途中",
+        "hours": "9:00～18:00 （売切れ次第終了）",
+        "fee": "あん・焼きだんご 各120円",
+        "name_i18n": {
+          "ja": "かどやの槍かけだんご",
+          "zh": "角屋的枪挂团子",
+          "en": "Kadoya no Yari-kake Dango",
+          "ko": "카도야 야리카게 당고"
+        },
+        "desc_i18n": {
+          "ja": "創業1948年。昔から変わらぬ味を求めて老若男女がひっきりなし。なるほど、売り切れ御免とはこのことかと納得させられます。店名そのままに、名物は槍かけだんご。まん丸ではなく平たい顔の三兄弟で「あんだんご」と「焼きだんご」の２種類のみ。だんごの生地には、うるち米を製粉した上新粉を使用。熱湯で練ってせいろで蒸して、冷やしてついて……と、驚くほど手をかけてようやくもちもちの食感に仕上がるのだそう。あんだんごには、なめらかな舌触りのあんがたっぷり。炭火で香ばしく焦げめをつけた焼きだんごには、甘辛いみたらしをとろ〜りとくぐらせて。あんか焼きか、どちらにしようかと迷うのはご無用。ここに来たからには、両方食べるのが正解！ 迷うとしたらどっちを先に食べるか。そこが悩みの種かもしれません。",
+          "zh": "创业1948年。追寻多年不变味道的老少客人络绎不绝。让人不由得认同\"售完即止\"的说法。店名所代表的招牌是枪挂团子。不是圆滚滚而是扁平的\"三兄弟\"，只有\"豆沙团子\"和\"烤团子\"两种。团子的饼身使用将粳米磨粉的上新粉。用热水揉制、上蒸笼蒸、放凉捶打……如此令人惊叹的繁复工序才终于做出软糯的口感。豆沙团子裹着满满顺滑的豆沙。用炭火烤出焦香的烤团子，则裹上滑落欲滴的甜辣御手洗酱汁。豆沙还是烤的，纠结选哪个大可不必。既然来了这里，两种都吃才是正解！真要纠结的话，大概是先吃哪个吧。那才是烦恼的根源。",
+          "en": "Founded in 1948. People of all ages come endlessly for the unchanged taste of old — \"sold out\" is no idle warning. True to the name, the specialty is yari-kake dango: flat-faced \"three siblings,\" not round, in just two kinds: an-dango and yaki-dango. The dough uses joshinko from milled non-glutinous rice — kneaded with hot water, steamed in a seiro, cooled and pounded… astonishingly laborious steps that finally yield the mochi-mochi texture. An-dango carries generous smooth anko; yaki-dango, toasted fragrant over charcoal, is dipped in sweet-salty mitarashi that drips lazily. Anko or grilled — don't agonize. Here, the correct answer is both! If anything, the dilemma is which to eat first.",
+          "ko": "창업 1948년. 예부터 변함없는 맛을 찾아 노소 할 것 없이 끊임없이 찾아와요. 과연, '완판 사양'이란 이런 것이라는 데 수긍하게 돼요. 가게 이름 그대로 명물은 야리카케 당고. 동그랗지 않고 납작한 얼굴의 '삼형제'로 '팥 당고'와 '구운 당고' 두 종류뿐이에요. 당고 반죽에는 멥쌀을 갈아 만든 조신코를 사용. 끓는 물에 반죽해 시루에 쪄서 식혀 친다…… 놀라울 만큼 손이 많이 가서야 쫀득한 식감이 완성된다고 해요. 팥 당고에는 부드러운 식감의 팥소가 듬뿍. 숯불에 고소하게 구운 당고에는 달짝지근한 미타라시를 주르륵 적셔서. 팥인가 구운 건가 고민할 필요 없어요. 여기 왔으니 둘 다 먹는 게 정답! 고민된다면 뭘 먼저 먹을지. 그게 고민거리일지도 몰라요."
+        },
+        "hours_i18n": {
+          "ja": "9:00～18:00 （売切れ次第終了）",
+          "zh": "9:00～18:00（售罄即止）",
+          "en": "9:00–18:00 (closes when sold out)",
+          "ko": "9:00~18:00(매진 시 마감)"
+        },
+        "fee_i18n": {
+          "ja": "あん・焼きだんご 各120円",
+          "zh": "豆沙/烤团子 各120日元",
+          "en": "An/grilled dango ¥120 each",
+          "ko": "팥/구운 경단 각 120엔"
+        },
+        "bestTime_i18n": {
+          "ja": "散歩の途中",
+          "zh": "散步途中",
+          "en": "On a walk",
+          "ko": "산책 길에"
+        },
+        "address": "東京都足立区千住5-5-10",
+        "menu": [
+          {
+            "item": "あんだんご",
+            "price": "120円",
+            "cover": "../images/観光地/かどやの槍かけだんご.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "やきだんご（みたらし）",
+            "price": "120円",
+            "cover": "../images/観光地/かどやの槍かけだんご.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "あんだんご",
+            "zh": "豆沙团子",
+            "en": "An dango",
+            "ko": "팥 경단"
+          },
+          {
+            "ja": "やきだんご（みたらし）",
+            "zh": "烤团子（御手洗）",
+            "en": "Grilled dango (mitarashi)",
+            "ko": "구운 경단(미타라시)"
+          }
+        ]
+      },
+      "after": {
+        "name": "かどやの槍かけだんご",
+        "coord": [
+          35.7551672,
+          139.803772
+        ],
+        "dist": "北千住駅西口から徒歩約10分",
+        "desc": "旧日光街道沿いの老舗和菓子店。平たい形の槍かけだんごが名物で、こしあんと甘辛い醤油だれの焼きだんごが楽しめる。",
+        "tags": [
+          "all",
+          "food",
+          "sweets",
+          "local_specialty",
+          "shop"
+        ],
+        "image": "../images/観光地/かどやの槍かけだんご.jpg",
+        "bestTime": "散歩の途中",
+        "hours": "9:00～（売切れ次第終了、閉店時刻は17:00～18:00の掲載あり）／水曜休",
+        "name_i18n": {
+          "ja": "かどやの槍かけだんご",
+          "zh": "角屋的枪挂团子",
+          "en": "Kadoya no Yari-kake Dango",
+          "ko": "카도야 야리카게 당고"
+        },
+        "desc_i18n": {
+          "ja": "旧日光街道沿いの老舗和菓子店。平たい形の槍かけだんごが名物で、こしあんと甘辛い醤油だれの焼きだんごが楽しめる。",
+          "zh": "旧日光街道沿线的老字号和果子店，以扁平的枪挂团子闻名，提供细豆沙与甜咸酱油烤团子。",
+          "en": "A long-established confectionery along the old Nikko highway, known for flat yari-kake dango with smooth red bean paste or sweet-savory soy glaze.",
+          "ko": "옛 닛코 가도에 있는 노포 화과자점. 납작한 야리카게 당고가 명물이며 고운 팥소와 달콤짭짤한 간장 양념의 구운 당고를 맛볼 수 있다."
+        },
+        "hours_i18n": {
+          "ja": "9:00～（売切れ次第終了、閉店時刻は17:00～18:00の掲載あり）／水曜休",
+          "zh": "9:00起（售罄即止，公开资料记载闭店时间为17:00或18:00）／周三休息",
+          "en": "From 9:00 until sold out (listed closing times vary between 17:00 and 18:00); closed Wed",
+          "ko": "9:00~(품절 시 마감, 안내된 폐점 시간은 17:00~18:00로 다름) / 수요일 휴무"
+        },
+        "bestTime_i18n": {
+          "ja": "散歩の途中",
+          "zh": "散步途中",
+          "en": "On a walk",
+          "ko": "산책 길에"
+        },
+        "address": "東京都足立区千住5-5-10",
+        "menu": [
+          {
+            "item": "あんだんご",
+            "price": "120円",
+            "cover": "../images/観光地/かどやの槍かけだんご.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "やきだんご（みたらし）",
+            "price": "120円",
+            "cover": "../images/観光地/かどやの槍かけだんご.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "あんだんご",
+            "zh": "豆沙团子",
+            "en": "An dango",
+            "ko": "팥 경단"
+          },
+          {
+            "ja": "やきだんご（みたらし）",
+            "zh": "烤团子（御手洗）",
+            "en": "Grilled dango (mitarashi)",
+            "ko": "구운 경단(미타라시)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "各120円は2026年の公開取材・訪問記録による参考価格。店頭価格を確認。持ち帰り・現金のみとの取材情報あり。",
+            "i18n": {
+              "ja": "各120円は2026年の公開取材・訪問記録による参考価格。店頭価格を確認。持ち帰り・現金のみとの取材情報あり。",
+              "zh": "每串120日元为2026年公开采访及到访记录中的参考价格，请确认店头价。采访资料显示仅外带、仅现金。",
+              "en": "¥120 each is a reference price from 2026 published visits; check counter prices. A published visit reports takeaway and cash only.",
+              "ko": "개당 120엔은 2026년 공개 취재·방문 기록의 참고 가격으로 매장 가격 확인. 포장 및 현금만 가능하다는 취재 정보가 있음."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.city.adachi.tokyo.jp/s-shinko/5kagayaku-omise-kekka.html",
+        "https://www.tdupress-online.org/特集/おいしいご飯屋さん/おいしいご飯屋さん-in-北千住「かどや」/",
+        "https://tabelog.com/tokyo/A1324/A132402/13008735/dtlrvwlst/B305809516/",
+        "https://arift.jp/features/48309/"
+      ],
+      "reason": "Adachi ward listing supports Wednesday closure and 9–18 hours (dated 2024-12-16); January 2026 university article says 9–17, takeaway and cash only. October visit report and December 5 publication search snippet both support ¥120 each. Retain corroborated prices without official-menu classification; remove duplicate fee and inaccurate claim that only two goods are sold; founding year conflicting, avoid specifying."
+    },
+    {
+      "index": 465,
+      "name": "餃子たけし",
+      "before": {
+        "name": "餃子たけし",
+        "coord": [
+          35.79377,
+          139.79224
+        ],
+        "dist": "東武スカイツリーライン竹ノ塚駅東口から徒歩約2分",
+        "desc": "人気ラーメン店で働いていた西山さんが、「餃子が好きだったから」と始めたお店がここ。メニューはシンプルに、焼餃子と水餃子、それに小鉢のおつまみが少し。主役の餃子は豚肉にキャベツ、ニラ、ネギ、ニンニク、生姜を合わせ、肉の旨みをきちんと感じられるバランスに仕上げています。皮は薄めで小ぶり、西山さんが以前から気に入っていたという、静岡の製麺店の特注品です。店はもともとお好み焼き店だったという物件だけに、その鉄板を活用してパリッと焼き上げた焼き餃子はとりわけ格別。焼き餃子も水餃子も同じ餃子を使いますが、調理法の違いでここまで味が変わるのかと驚かされます。ラーメン店出身の店主らしく、おつまみのメンマや味玉も本格的でおいしく、お酒と一緒に気軽に楽しめるのも魅力です。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/餃子たけし.jpg",
+        "bestTime": "ランチ・軽く一杯",
+        "hours": "11:00〜21:00（餃子がなくなり次第終了）",
+        "fee": "焼餃子 340円〜（5個）",
+        "name_i18n": {
+          "ja": "餃子たけし",
+          "zh": "饺子武志",
+          "en": "Gyoza Takeshi",
+          "ko": "교자 타케시"
+        },
+        "desc_i18n": {
+          "ja": "人気ラーメン店で働いていた西山さんが、「餃子が好きだったから」と始めたお店がここ。メニューはシンプルに、焼餃子と水餃子、それに小鉢のおつまみが少し。主役の餃子は豚肉にキャベツ、ニラ、ネギ、ニンニク、生姜を合わせ、肉の旨みをきちんと感じられるバランスに仕上げています。皮は薄めで小ぶり、西山さんが以前から気に入っていたという、静岡の製麺店の特注品です。店はもともとお好み焼き店だったという物件だけに、その鉄板を活用してパリッと焼き上げた焼き餃子はとりわけ格別。焼き餃子も水餃子も同じ餃子を使いますが、調理法の違いでここまで味が変わるのかと驚かされます。ラーメン店出身の店主らしく、おつまみのメンマや味玉も本格的でおいしく、お酒と一緒に気軽に楽しめるのも魅力です。",
+          "zh": "曾在人气拉面店工作的西山，因为\"喜欢饺子\"开了这家店。菜单简单直接：煎饺、水饺，外加几个小碟下酒菜。主角饺子用猪肉、卷心菜、韭菜、葱、蒜、姜调配，做成能切实感受到肉香的平衡。饼皮较薄、个头小巧，是西山一直很中意的静冈制面店的定制款。这家店原本是家什锦烧店，活用那里的铁板煎得酥脆的煎饺尤其特别。煎饺和水饺用同样的饺子，但会惊讶于烹饪方式不同味道竟然差这么多。不愧出身拉面店，下酒菜的笋干和溏心蛋也很正宗好吃，配着酒轻松享用也是它的魅力。",
+          "en": "Nishiyama, who worked at a popular ramen shop, started here \"because I love gyoza.\" The menu is simple: pan-fried gyoza, boiled gyoza, and a few small plates. The star gyoza balances pork, cabbage, chives, onion, garlic and ginger so the meat's flavor truly comes through. The skins are thin, the pieces small — a custom order from a Shizuoka noodle shop Nishiyama has long favored. The premises were once an okonomiyaki shop, and the teppan put to work makes the crisp-fried gyoza especially special. The pan-fried and boiled versions share the same gyoza, yet you'll marvel how much the cooking method changes the taste. Fitting for a ramen-shop alumnus, the menma and ajitama snacks are properly good — easy to enjoy with a drink.",
+          "ko": "인기 라멘 가게에서 일했던 니시야마 씨가 \"교자를 좋아해서\" 시작한 가게가 여기예요. 메뉴는 심플하게 군만두와 물만두, 그리고 작은 반찬 몇 가지. 주인공 교자는 돼지고기에 양배추, 부추, 파, 마늘, 생강을 맞춰 고기의 감칠맛을 제대로 느낄 수 있는 밸런스로 마무리했어요. 껍질은 얇고 크기는 작으며 니시야마 씨가 예전부터 마음에 들어 했다는 시즈오카 제면점의 주문제품이에요. 가게는 원래 오코노미야키 가게였다는 점포라 그 철판을 활용해 바삭하게 구워 낸 군만두는 특히 각별해요. 군만두도 물만두도 같은 교자를 쓰지만 조리법 차이로 이렇게 맛이 달라지는지 놀라게 돼요. 라멘 가게 출신 주인장답게 안주 멘마나 맛계란도 본격적이고 맛있어 술과 함께 가볍게 즐길 수 있는 것도 매력이에요."
+        },
+        "hours_i18n": {
+          "ja": "11:00〜21:00（餃子がなくなり次第終了）",
+          "zh": "11:00～21:00（饺子售罄即结束）",
+          "en": "11:00–21:00 (closes when the gyoza sells out)",
+          "ko": "11:00~21:00(교자 매진 시 마감)"
+        },
+        "fee_i18n": {
+          "ja": "焼餃子 340円〜（5個）",
+          "zh": "煎饺 340日元起（5个）",
+          "en": "Grilled gyoza from ¥340 (5 pcs)",
+          "ko": "군만두 340엔~(5개)"
+        },
+        "bestTime_i18n": {
+          "ja": "ランチ・軽く一杯",
+          "zh": "午餐/小酌",
+          "en": "Lunch / quick bite",
+          "ko": "런치·가볍게 한잔"
+        },
+        "address": "東京都足立区竹の塚6-4-5",
+        "menu": [
+          {
+            "item": "焼餃子（5個）",
+            "price": "340円",
+            "cover": "../images/観光地/餃子たけし.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "水餃子（5個）",
+            "price": "340円",
+            "cover": "../images/観光地/餃子たけし.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ねちぐすい餃子（10個）",
+            "price": "649円",
+            "cover": "../images/観光地/餃子たけし.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "焼餃子（5個）",
+            "zh": "煎饺（5个）",
+            "en": "Grilled gyoza (5 pcs)",
+            "ko": "군만두(5개)"
+          },
+          {
+            "ja": "水餃子（5個）",
+            "zh": "水饺（5个）",
+            "en": "Boiled gyoza (5 pcs)",
+            "ko": "물교자(5개)"
+          },
+          {
+            "ja": "ねちぐすい餃子（10個）",
+            "zh": "ねちぐすい饺子（10个）",
+            "en": "Nechigusui gyoza (10 pcs)",
+            "ko": "네치구스이 교자(10개)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "売り切れ次第終了",
+            "i18n": {
+              "ja": "売り切れ次第終了",
+              "zh": "卖完即止",
+              "en": "Sold out when gone",
+              "ko": "떨어지면 종료"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "餃子たけし",
+        "coord": [
+          35.79377,
+          139.79224
+        ],
+        "dist": "東武スカイツリーライン竹ノ塚駅東口から徒歩約2分",
+        "desc": "人気ラーメン店で働いていた西山さんが、「餃子が好きだったから」と始めたお店がここ。メニューはシンプルに、焼餃子と水餃子、それに小鉢のおつまみが少し。主役の餃子は豚肉にキャベツ、ニラ、ネギ、ニンニク、生姜を合わせ、肉の旨みをきちんと感じられるバランスに仕上げています。皮は薄めで小ぶり、西山さんが以前から気に入っていたという、静岡の製麺店の特注品です。店はもともとお好み焼き店だったという物件だけに、その鉄板を活用してパリッと焼き上げた焼き餃子はとりわけ格別。焼き餃子も水餃子も同じ餃子を使いますが、調理法の違いでここまで味が変わるのかと驚かされます。ラーメン店出身の店主らしく、おつまみのメンマや味玉も本格的でおいしく、お酒と一緒に気軽に楽しめるのも魅力です。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/餃子たけし.jpg",
+        "bestTime": "ランチ・軽く一杯",
+        "hours": "11:00〜21:00（餃子がなくなり次第終了）",
+        "name_i18n": {
+          "ja": "餃子たけし",
+          "zh": "饺子武志",
+          "en": "Gyoza Takeshi",
+          "ko": "교자 타케시"
+        },
+        "desc_i18n": {
+          "ja": "人気ラーメン店で働いていた西山さんが、「餃子が好きだったから」と始めたお店がここ。メニューはシンプルに、焼餃子と水餃子、それに小鉢のおつまみが少し。主役の餃子は豚肉にキャベツ、ニラ、ネギ、ニンニク、生姜を合わせ、肉の旨みをきちんと感じられるバランスに仕上げています。皮は薄めで小ぶり、西山さんが以前から気に入っていたという、静岡の製麺店の特注品です。店はもともとお好み焼き店だったという物件だけに、その鉄板を活用してパリッと焼き上げた焼き餃子はとりわけ格別。焼き餃子も水餃子も同じ餃子を使いますが、調理法の違いでここまで味が変わるのかと驚かされます。ラーメン店出身の店主らしく、おつまみのメンマや味玉も本格的でおいしく、お酒と一緒に気軽に楽しめるのも魅力です。",
+          "zh": "曾在人气拉面店工作的西山，因为\"喜欢饺子\"开了这家店。菜单简单直接：煎饺、水饺，外加几个小碟下酒菜。主角饺子用猪肉、卷心菜、韭菜、葱、蒜、姜调配，做成能切实感受到肉香的平衡。饼皮较薄、个头小巧，是西山一直很中意的静冈制面店的定制款。这家店原本是家什锦烧店，活用那里的铁板煎得酥脆的煎饺尤其特别。煎饺和水饺用同样的饺子，但会惊讶于烹饪方式不同味道竟然差这么多。不愧出身拉面店，下酒菜的笋干和溏心蛋也很正宗好吃，配着酒轻松享用也是它的魅力。",
+          "en": "Nishiyama, who worked at a popular ramen shop, started here \"because I love gyoza.\" The menu is simple: pan-fried gyoza, boiled gyoza, and a few small plates. The star gyoza balances pork, cabbage, chives, onion, garlic and ginger so the meat's flavor truly comes through. The skins are thin, the pieces small — a custom order from a Shizuoka noodle shop Nishiyama has long favored. The premises were once an okonomiyaki shop, and the teppan put to work makes the crisp-fried gyoza especially special. The pan-fried and boiled versions share the same gyoza, yet you'll marvel how much the cooking method changes the taste. Fitting for a ramen-shop alumnus, the menma and ajitama snacks are properly good — easy to enjoy with a drink.",
+          "ko": "인기 라멘 가게에서 일했던 니시야마 씨가 \"교자를 좋아해서\" 시작한 가게가 여기예요. 메뉴는 심플하게 군만두와 물만두, 그리고 작은 반찬 몇 가지. 주인공 교자는 돼지고기에 양배추, 부추, 파, 마늘, 생강을 맞춰 고기의 감칠맛을 제대로 느낄 수 있는 밸런스로 마무리했어요. 껍질은 얇고 크기는 작으며 니시야마 씨가 예전부터 마음에 들어 했다는 시즈오카 제면점의 주문제품이에요. 가게는 원래 오코노미야키 가게였다는 점포라 그 철판을 활용해 바삭하게 구워 낸 군만두는 특히 각별해요. 군만두도 물만두도 같은 교자를 쓰지만 조리법 차이로 이렇게 맛이 달라지는지 놀라게 돼요. 라멘 가게 출신 주인장답게 안주 멘마나 맛계란도 본격적이고 맛있어 술과 함께 가볍게 즐길 수 있는 것도 매력이에요."
+        },
+        "hours_i18n": {
+          "ja": "11:00〜21:00（餃子がなくなり次第終了）",
+          "zh": "11:00～21:00（饺子售罄即结束）",
+          "en": "11:00–21:00 (closes when the gyoza sells out)",
+          "ko": "11:00~21:00(교자 매진 시 마감)"
+        },
+        "bestTime_i18n": {
+          "ja": "ランチ・軽く一杯",
+          "zh": "午餐/小酌",
+          "en": "Lunch / quick bite",
+          "ko": "런치·가볍게 한잔"
+        },
+        "address": "東京都足立区竹の塚6-4-5",
+        "menu": [
+          {
+            "item": "焼餃子（5個）",
+            "cover": "../images/観光地/餃子たけし.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "水餃子（5個）",
+            "cover": "../images/観光地/餃子たけし.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ねちぐすい餃子（10個）",
+            "cover": "../images/観光地/餃子たけし.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "焼餃子（5個）",
+            "zh": "煎饺（5个）",
+            "en": "Grilled gyoza (5 pcs)",
+            "ko": "군만두(5개)"
+          },
+          {
+            "ja": "水餃子（5個）",
+            "zh": "水饺（5个）",
+            "en": "Boiled gyoza (5 pcs)",
+            "ko": "물교자(5개)"
+          },
+          {
+            "ja": "ねちぐすい餃子（10個）",
+            "zh": "ねちぐすい饺子（10个）",
+            "en": "Nechigusui gyoza (10 pcs)",
+            "ko": "네치구스이 교자(10개)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "売り切れ次第終了",
+            "i18n": {
+              "ja": "売り切れ次第終了",
+              "zh": "卖完即止",
+              "en": "Sold out when gone",
+              "ko": "떨어지면 종료"
+            }
+          },
+          {
+            "text": "焼餃子・水餃子は持ち帰りも可能。価格・個数は店頭で確認。ねちぐすい餃子の提供状況は未確認。",
+            "i18n": {
+              "ja": "焼餃子・水餃子は持ち帰りも可能。価格・個数は店頭で確認。ねちぐすい餃子の提供状況は未確認。",
+              "zh": "煎饺和水饺可外带，价格、份量请到店确认；ねちぐすい饺子的供应状态待核实。",
+              "en": "Fried and boiled gyoza are available for takeaway. Check prices and portion sizes in store; availability of Nechigusui gyoza is unconfirmed.",
+              "ko": "군만두·물만두 포장 가능. 가격과 개수는 매장에서 확인하며 네치구스이 교자 제공 여부는 미확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://takenotsuka-topic.com/localpeople/4547-20241225",
+        "https://takenotsuka-topic.com/gourmet/7318-20250805",
+        "https://map.yahoo.co.jp/v3/place/744pBNMY3MY/review/IUKY9T1PT4qlAKk6KCDduA",
+        "https://tabelog.com/tokyo/A1324/A132404/13300599/dtlrvwlst/",
+        "https://nttdocomo-ssw.com/keitai_payment/corporation/shop/tips/ID129.html"
+      ],
+      "reason": "2024 owner interview and newer customer records show different prices. No confirmed current primary-source price; remove three numeric prices and duplicate fee. Standard fried/boiled dumplings and takeaway are corroborated; third legacy recommendation not confirmed, explicitly mark availability unconfirmed. Preserve old item and image references pending identity review."
+    }
+  ]
+}
