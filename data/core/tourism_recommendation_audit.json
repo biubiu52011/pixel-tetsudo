@@ -4,9 +4,9 @@
   "totals": {
     "shops": 271,
     "notes": 92,
-    "verified": 95,
-    "unverified": 290,
-    "reviewedShops": 28,
+    "verified": 98,
+    "unverified": 287,
+    "reviewedShops": 30,
     "reportedClosed": 0,
     "noteOnly": 145
   },
@@ -785,11 +785,14 @@
     },
     {
       "name": "ほぼ上野オスシマチ",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 2,
+      "status": "source_reviewed",
+      "officialItems": 2,
+      "legacyItems": 0,
       "visitorNotes": 0,
-      "officialUrls": []
+      "officialUrls": [
+        "https://bar108shokudou.owst.jp/",
+        "https://bar108shokudou.owst.jp/courses/170892202"
+      ]
     },
     {
       "name": "JICA地球ひろば 食のゾーン J's Cafe",
@@ -1586,11 +1589,13 @@
     },
     {
       "name": "赤坂青野",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 1,
+      "status": "source_reviewed",
+      "officialItems": 1,
+      "legacyItems": 0,
       "visitorNotes": 0,
-      "officialUrls": []
+      "officialUrls": [
+        "https://shop.akasaka-aono.com/shopdetail/002001000001/"
+      ]
     },
     {
       "name": "豆虎 赤坂焙煎所",

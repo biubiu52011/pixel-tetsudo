@@ -1,0 +1,459 @@
+{
+  "batch": "G0/G1/G2-18",
+  "asOf": "2026-12-06",
+  "base": "902d569cb2805e25417394dc93fbc22c22aa17e5",
+  "status": "staging_review",
+  "summary": {
+    "locations": 502,
+    "changed": 3,
+    "menu": 385,
+    "official": 98,
+    "unverified": 287,
+    "unverifiedPriced": 218,
+    "visitNotes": 92
+  },
+  "records": [
+    {
+      "index": 396,
+      "name": "赤坂青野",
+      "before": {
+        "name": "赤坂青野",
+        "coord": [
+          35.6690833671075,
+          139.73208376301997
+        ],
+        "dist": "赤坂駅 徒歩8分",
+        "desc": "赤坂の老舗和菓子店。ひんやりおいしい冷やしみたらしが名物で、手土産にも人気。",
+        "tags": [
+          "all",
+          "food",
+          "shopping",
+          "history"
+        ],
+        "image": "../images/観光地/赤坂青野.jpg",
+        "hours": "月～金9:00～18:00、土9:00～17:00／日祝休",
+        "fee": "赤坂餅 648円〜",
+        "name_i18n": {
+          "ja": "赤坂青野",
+          "zh": "赤坂青野",
+          "en": "Akasaka Aono",
+          "ko": "아카사카 아오노"
+        },
+        "desc_i18n": {
+          "ja": "赤坂の老舗和菓子店。ひんやりおいしい冷やしみたらしが名物で、手土産にも人気。",
+          "zh": "赤坂的老牌和果子店，冰凉可口的冷御手洗团子是招牌，也是热门伴手礼。",
+          "en": "A long-established Akasaka sweets shop; chilled mitarashi dango is the signature, popular as a gift.",
+          "ko": "아카사카 노포 화과자집. 시원한 미타라시가 명물이며 선물로도 인기예요."
+        },
+        "hours_i18n": {
+          "ja": "月～金9:00～18:00、土9:00～17:00／日祝休",
+          "zh": "周一至周五9:00～18:00、周六9:00～17:00／周日・节假日休息",
+          "en": "Mon–Fri 9:00–18:00, Sat 9:00–17:00 / Closed Sun & holidays",
+          "ko": "월~금 9:00~18:00, 토 9:00~17:00／일·공휴일 휴무"
+        },
+        "fee_i18n": {
+          "ja": "赤坂餅 648円〜",
+          "zh": "赤坂饼 648日元起",
+          "en": "Akasaka mochi from ¥648",
+          "ko": "아카사카 떡 648엔~"
+        },
+        "address": "東京都港区赤坂7-11-9",
+        "menu": [
+          {
+            "item": "赤坂餅（3個入）",
+            "price": "648円",
+            "cover": "../images/観光地/赤坂青野.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "赤坂餅（3個入）",
+            "zh": "赤坂饼（3个装）",
+            "en": "Akasaka mochi (3 pcs)",
+            "ko": "아카사카 떡(3개입)"
+          }
+        ]
+      },
+      "after": {
+        "name": "赤坂青野",
+        "coord": [
+          35.6690833671075,
+          139.73208376301997
+        ],
+        "dist": "赤坂駅 徒歩8分",
+        "desc": "赤坂の老舗和菓子店。ひんやりおいしい冷やしみたらしが名物で、手土産にも人気。",
+        "tags": [
+          "all",
+          "food",
+          "shopping",
+          "history"
+        ],
+        "image": "../images/観光地/赤坂青野.jpg",
+        "hours": "月～金9:00～18:00、土9:00～17:00／日祝休",
+        "name_i18n": {
+          "ja": "赤坂青野",
+          "zh": "赤坂青野",
+          "en": "Akasaka Aono",
+          "ko": "아카사카 아오노"
+        },
+        "desc_i18n": {
+          "ja": "赤坂の老舗和菓子店。ひんやりおいしい冷やしみたらしが名物で、手土産にも人気。",
+          "zh": "赤坂的老牌和果子店，冰凉可口的冷御手洗团子是招牌，也是热门伴手礼。",
+          "en": "A long-established Akasaka sweets shop; chilled mitarashi dango is the signature, popular as a gift.",
+          "ko": "아카사카 노포 화과자집. 시원한 미타라시가 명물이며 선물로도 인기예요."
+        },
+        "hours_i18n": {
+          "ja": "月～金9:00～18:00、土9:00～17:00／日祝休",
+          "zh": "周一至周五9:00～18:00、周六9:00～17:00／周日・节假日休息",
+          "en": "Mon–Fri 9:00–18:00, Sat 9:00–17:00 / Closed Sun & holidays",
+          "ko": "월~금 9:00~18:00, 토 9:00~17:00／일·공휴일 휴무"
+        },
+        "address": "東京都港区赤坂7-11-9",
+        "menu": [
+          {
+            "item": "赤坂もち（3個袋）",
+            "price": "810円（税込）",
+            "cover": "../images/観光地/赤坂青野.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://shop.akasaka-aono.com/shopdetail/002001000001/",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "赤坂もち（3個袋）",
+            "zh": "赤坂麻糬（3个袋装）",
+            "en": "Akasaka mochi (bag of 3)",
+            "ko": "아카사카 모치(3개 봉지)"
+          }
+        ]
+      },
+      "sources": [
+        "https://akasaka-aono.com/sp/cate/moti-m.html",
+        "https://shop.akasaka-aono.com/shopdetail/002001000001/"
+      ],
+      "reason": "Brand product catalog and official online listing agree on bag of three 810 yen; tax included per official shop. Published product price, physical-store price not independently observed. Remove duplicate obsolete fee."
+    },
+    {
+      "index": 271,
+      "name": "ほぼ上野オスシマチ",
+      "before": {
+        "name": "ほぼ上野オスシマチ",
+        "coord": [
+          35.706425918779324,
+          139.774010458465
+        ],
+        "dist": "上野駅より徒歩9分",
+        "desc": "上野の新しいスタイルの寿司店。マグロとイクラが山盛りの「マウント寿司」や、アイスコーンにのったユッケなどアートな一貫が楽しめる。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/ほぼ上野オスシマチ.jpg",
+        "hours": "月～木17:00-23:30、金17:00-翌3:00、土12:00-翌3:00、日12:00-23:00／不定休",
+        "fee": "1,539円〜",
+        "name_i18n": {
+          "ja": "ほぼ上野オスシマチ",
+          "zh": "差不多上野寿司町",
+          "en": "Hobo Ueno Osushimachi",
+          "ko": "호보 우에노 오스시마치"
+        },
+        "desc_i18n": {
+          "ja": "上野の新しいスタイルの寿司店。マグロとイクラが山盛りの「マウント寿司」や、アイスコーンにのったユッケなどアートな一貫が楽しめる。",
+          "zh": "上野新派寿司店。金枪鱼鲑鱼籽堆成山的「Mount寿司」、盛在冰淇淋甜筒里的肉脍等艺术般一贯。",
+          "en": "A new-style sushi spot near Ueno; 'Mount Sushi' heaped with tuna and ikura, and tuna yukke served in an ice-cream cone.",
+          "ko": "우에노의 새로운 스타일 스시집. 참치·이꾸라가 산더미인 '마운트 스시', 아이스콘에 담은 육회 등 아트 같은 한 캔."
+        },
+        "hours_i18n": {
+          "ja": "月～木17:00-23:30、金17:00-翌3:00、土12:00-翌3:00、日12:00-23:00／不定休",
+          "zh": "周一至四17-23:30、五17-次日3、六12-次日3、日12-23／不定期休",
+          "en": "Mon-Thu 17-23:30, Fri 17-3:00, Sat 12-3:00, Sun 12-23 / irregular",
+          "ko": "월~목 17-23:30, 금 17-익3, 토 12-익3, 일 12-23 / 부정기"
+        },
+        "fee_i18n": {
+          "ja": "1,539円〜",
+          "zh": "1,539日元〜",
+          "en": "from ¥1,539",
+          "ko": "1,539엔〜"
+        },
+        "address": "東京都台東区上野3-21-7",
+        "menu": [
+          {
+            "item": "名物 マウント寿司",
+            "price": "1,539円",
+            "cover": "../images/観光地/ほぼ上野オスシマチ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "豪華絢爛プラン（8品・2時間飲み放題）",
+            "price": "6,200円",
+            "cover": "../images/観光地/ほぼ上野オスシマチ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "名物 マウント寿司",
+            "zh": "招牌 山堆寿司",
+            "en": "Signature \"Mount\" sushi",
+            "ko": "명물 마운트 스시"
+          },
+          {
+            "ja": "豪華絢爛プラン（8品・2時間飲み放題）",
+            "zh": "豪华绚丽套餐（8道菜＋2小时畅饮）",
+            "en": "Luxury plan (8 dishes + 2hr free drinks)",
+            "ko": "호화 화려한 플랜(8품·2시간 무제한 음주)"
+          }
+        ]
+      },
+      "after": {
+        "name": "ほぼ上野オスシマチ",
+        "coord": [
+          35.706425918779324,
+          139.774010458465
+        ],
+        "dist": "上野駅より徒歩9分",
+        "desc": "上野の新しいスタイルの寿司店。マグロとイクラが山盛りの「マウント寿司」や、アイスコーンにのったユッケなどアートな一貫が楽しめる。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/ほぼ上野オスシマチ.jpg",
+        "hours": "月～木17:00-23:30、金17:00-翌3:00、土12:00-翌3:00、日12:00-23:00／不定休",
+        "name_i18n": {
+          "ja": "ほぼ上野オスシマチ",
+          "zh": "差不多上野寿司町",
+          "en": "Hobo Ueno Osushimachi",
+          "ko": "호보 우에노 오스시마치"
+        },
+        "desc_i18n": {
+          "ja": "上野の新しいスタイルの寿司店。マグロとイクラが山盛りの「マウント寿司」や、アイスコーンにのったユッケなどアートな一貫が楽しめる。",
+          "zh": "上野新派寿司店。金枪鱼鲑鱼籽堆成山的「Mount寿司」、盛在冰淇淋甜筒里的肉脍等艺术般一贯。",
+          "en": "A new-style sushi spot near Ueno; 'Mount Sushi' heaped with tuna and ikura, and tuna yukke served in an ice-cream cone.",
+          "ko": "우에노의 새로운 스타일 스시집. 참치·이꾸라가 산더미인 '마운트 스시', 아이스콘에 담은 육회 등 아트 같은 한 캔."
+        },
+        "hours_i18n": {
+          "ja": "月～木17:00-23:30、金17:00-翌3:00、土12:00-翌3:00、日12:00-23:00／不定休",
+          "zh": "周一至四17-23:30、五17-次日3、六12-次日3、日12-23／不定期休",
+          "en": "Mon-Thu 17-23:30, Fri 17-3:00, Sat 12-3:00, Sun 12-23 / irregular",
+          "ko": "월~목 17-23:30, 금 17-익3, 토 12-익3, 일 12-23 / 부정기"
+        },
+        "address": "東京都台東区上野3-21-7",
+        "menu": [
+          {
+            "item": "名物 マウント寿司",
+            "price": "1,539円（税込）",
+            "cover": "../images/観光地/ほぼ上野オスシマチ.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://bar108shokudou.owst.jp/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "豪華絢爛プラン（8品・2時間飲み放題）",
+            "price": "6,200円（税込・2名～）",
+            "cover": "../images/観光地/ほぼ上野オスシマチ.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://bar108shokudou.owst.jp/courses/170892202",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "名物 マウント寿司",
+            "zh": "招牌 山堆寿司",
+            "en": "Signature \"Mount\" sushi",
+            "ko": "명물 마운트 스시"
+          },
+          {
+            "ja": "豪華絢爛プラン（8品・2時間飲み放題）",
+            "zh": "豪华绚丽套餐（8道菜＋2小时畅饮）",
+            "en": "Luxury plan (8 dishes + 2hr free drinks)",
+            "ko": "호화 화려한 플랜(8품·2시간 무제한 음주)"
+          }
+        ]
+      },
+      "sources": [
+        "https://bar108shokudou.owst.jp/",
+        "https://bar108shokudou.owst.jp/courses/170892202",
+        "https://tabelog.com/tokyo/A1311/A131101/13278880/dtlmenu/"
+      ],
+      "reason": "Both legacy prices match store-managed menu and 2026-03-01 course page; course minimum two. Separate seat fee conflicting (329/494 yen) not amended in menu-only batch."
+    },
+    {
+      "index": 223,
+      "name": "亜細亜割烹 蓮月",
+      "before": {
+        "name": "亜細亜割烹 蓮月",
+        "coord": [
+          35.66654,
+          139.724779
+        ],
+        "dist": "乃木坂駅より徒歩2分",
+        "desc": "中華世界大会チャンピオンのシェフが腕を振るう乃木坂の餃子専門店。カリッモチッとした手作り餃子が絶品。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/亜細亜割烹 蓮月.jpg",
+        "hours": "17:00～／不定休",
+        "fee": "ディナー 4,000円〜",
+        "name_i18n": {
+          "ja": "亜細亜割烹 蓮月",
+          "zh": "亚洲割烹 莲月",
+          "en": "Asia Kappo Rengetsu",
+          "ko": "아시아 가포 렌게츠"
+        },
+        "desc_i18n": {
+          "ja": "中華世界大会チャンピオンのシェフが腕を振るう乃木坂の餃子専門店。カリッモチッとした手作り餃子が絶品。",
+          "zh": "乃木坂的饺子专门店，由中华世界大赛冠军主厨掌勺。外脆内糯的手工饺子堪称绝品。",
+          "en": "A gyoza specialist in Nogizaka run by a Chinese-world-champion chef; handmade dumplings with a crisp, chewy bite are outstanding.",
+          "ko": "노기자카의 만두 전문점. 중화 세계 대회 우승 셰프가 손수 만드는 바삭쫄깃한 수제 만두가 일품."
+        },
+        "hours_i18n": {
+          "ja": "17:00～／不定休",
+          "zh": "17:00起／不定期休",
+          "en": "From 17:00 / irregular holidays",
+          "ko": "17:00~ / 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "ディナー 4,000円〜",
+          "zh": "晚餐 4,000日元起",
+          "en": "Dinner from ¥4,000",
+          "ko": "디너 4,000엔~"
+        },
+        "address": "東京都港区南青山1-23-7",
+        "menu": [
+          {
+            "item": "特製手作り焼き餃子（6個）",
+            "price": "700円",
+            "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "羊肉の手作り水ギョーザ",
+            "price": "990円",
+            "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "おまかせコース",
+            "price": "5,000円〜",
+            "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "特製手作り焼き餃子（6個）",
+            "zh": "特制手工煎饺（6个）",
+            "en": "Special handmade gyoza (6 pcs)",
+            "ko": "특제 수제 군만두(6개)"
+          },
+          {
+            "ja": "羊肉の手作り水ギョーザ",
+            "zh": "羊肉手工水饺",
+            "en": "Handmade lamb dumplings",
+            "ko": "양고기 수제 수교자"
+          },
+          {
+            "ja": "おまかせコース",
+            "zh": "主厨精选套餐",
+            "en": "Chef's course",
+            "ko": "오마카세 코스"
+          }
+        ]
+      },
+      "after": {
+        "name": "亜細亜割烹 蓮月",
+        "coord": [
+          35.66654,
+          139.724779
+        ],
+        "dist": "乃木坂駅より徒歩2分",
+        "desc": "中華世界大会チャンピオンのシェフが腕を振るう乃木坂の餃子専門店。カリッモチッとした手作り餃子が絶品。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/亜細亜割烹 蓮月.jpg",
+        "hours": "17:00～／不定休",
+        "fee": "ディナー 4,000円〜",
+        "name_i18n": {
+          "ja": "亜細亜割烹 蓮月",
+          "zh": "亚洲割烹 莲月",
+          "en": "Asia Kappo Rengetsu",
+          "ko": "아시아 가포 렌게츠"
+        },
+        "desc_i18n": {
+          "ja": "中華世界大会チャンピオンのシェフが腕を振るう乃木坂の餃子専門店。カリッモチッとした手作り餃子が絶品。",
+          "zh": "乃木坂的饺子专门店，由中华世界大赛冠军主厨掌勺。外脆内糯的手工饺子堪称绝品。",
+          "en": "A gyoza specialist in Nogizaka run by a Chinese-world-champion chef; handmade dumplings with a crisp, chewy bite are outstanding.",
+          "ko": "노기자카의 만두 전문점. 중화 세계 대회 우승 셰프가 손수 만드는 바삭쫄깃한 수제 만두가 일품."
+        },
+        "hours_i18n": {
+          "ja": "17:00～／不定休",
+          "zh": "17:00起／不定期休",
+          "en": "From 17:00 / irregular holidays",
+          "ko": "17:00~ / 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "ディナー 4,000円〜",
+          "zh": "晚餐 4,000日元起",
+          "en": "Dinner from ¥4,000",
+          "ko": "디너 4,000엔~"
+        },
+        "address": "東京都港区南青山1-23-7",
+        "menu": [
+          {
+            "item": "特製手作り焼き餃子（6個）",
+            "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "羊肉の手作り水ギョーザ",
+            "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "おまかせコース",
+            "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "特製手作り焼き餃子（6個）",
+            "zh": "特制手工煎饺（6个）",
+            "en": "Special handmade gyoza (6 pcs)",
+            "ko": "특제 수제 군만두(6개)"
+          },
+          {
+            "ja": "羊肉の手作り水ギョーザ",
+            "zh": "羊肉手工水饺",
+            "en": "Handmade lamb dumplings",
+            "ko": "양고기 수제 수교자"
+          },
+          {
+            "ja": "おまかせコース",
+            "zh": "主厨精选套餐",
+            "en": "Chef's course",
+            "ko": "오마카세 코스"
+          }
+        ]
+      },
+      "sources": [
+        "https://rengetsu.jp/gallery/",
+        "https://tabelog.com/tokyo/A1307/A130701/13182912/dtlmenu/",
+        "https://map.yahoo.co.jp/v3/place/3oeZ1Cvs47w/menu",
+        "https://www.city.minato.tokyo.jp/gomigenryoushigenka/tabekiri_rengetsu.html"
+      ],
+      "reason": "Official gallery does not give numeric prices in accessible text; directory menu shows 600 yen for each dumpling, user-submitted amounts differ, no confirmed chef course price. Withdraw three old prices, retain items as unverified and independent dinner budget unchanged. No delivery prices substituted."
+    }
+  ]
+}

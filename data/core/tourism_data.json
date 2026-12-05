@@ -17746,19 +17746,16 @@
       "menu": [
         {
           "item": "特製手作り焼き餃子（6個）",
-          "price": "700円",
           "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
           "coverRole": "shop"
         },
         {
           "item": "羊肉の手作り水ギョーザ",
-          "price": "990円",
           "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
           "coverRole": "shop"
         },
         {
           "item": "おまかせコース",
-          "price": "5,000円〜",
           "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
           "coverRole": "shop"
         }
@@ -20799,7 +20796,6 @@
       ],
       "image": "../images/観光地/ほぼ上野オスシマチ.jpg",
       "hours": "月～木17:00-23:30、金17:00-翌3:00、土12:00-翌3:00、日12:00-23:00／不定休",
-      "fee": "1,539円〜",
       "name_i18n": {
         "ja": "ほぼ上野オスシマチ",
         "zh": "差不多上野寿司町",
@@ -20818,25 +20814,25 @@
         "en": "Mon-Thu 17-23:30, Fri 17-3:00, Sat 12-3:00, Sun 12-23 / irregular",
         "ko": "월~목 17-23:30, 금 17-익3, 토 12-익3, 일 12-23 / 부정기"
       },
-      "fee_i18n": {
-        "ja": "1,539円〜",
-        "zh": "1,539日元〜",
-        "en": "from ¥1,539",
-        "ko": "1,539엔〜"
-      },
       "address": "東京都台東区上野3-21-7",
       "menu": [
         {
           "item": "名物 マウント寿司",
-          "price": "1,539円",
+          "price": "1,539円（税込）",
           "cover": "../images/観光地/ほぼ上野オスシマチ.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://bar108shokudou.owst.jp/",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "豪華絢爛プラン（8品・2時間飲み放題）",
-          "price": "6,200円",
+          "price": "6,200円（税込・2名～）",
           "cover": "../images/観光地/ほぼ上野オスシマチ.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://bar108shokudou.owst.jp/courses/170892202",
+          "verifiedAt": "2026-12-06"
         }
       ],
       "menu_i18n": [
@@ -28340,7 +28336,6 @@
       ],
       "image": "../images/観光地/赤坂青野.jpg",
       "hours": "月～金9:00～18:00、土9:00～17:00／日祝休",
-      "fee": "赤坂餅 648円〜",
       "name_i18n": {
         "ja": "赤坂青野",
         "zh": "赤坂青野",
@@ -28359,27 +28354,24 @@
         "en": "Mon–Fri 9:00–18:00, Sat 9:00–17:00 / Closed Sun & holidays",
         "ko": "월~금 9:00~18:00, 토 9:00~17:00／일·공휴일 휴무"
       },
-      "fee_i18n": {
-        "ja": "赤坂餅 648円〜",
-        "zh": "赤坂饼 648日元起",
-        "en": "Akasaka mochi from ¥648",
-        "ko": "아카사카 떡 648엔~"
-      },
       "address": "東京都港区赤坂7-11-9",
       "menu": [
         {
-          "item": "赤坂餅（3個入）",
-          "price": "648円",
+          "item": "赤坂もち（3個袋）",
+          "price": "810円（税込）",
           "cover": "../images/観光地/赤坂青野.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://shop.akasaka-aono.com/shopdetail/002001000001/",
+          "verifiedAt": "2026-12-06"
         }
       ],
       "menu_i18n": [
         {
-          "ja": "赤坂餅（3個入）",
-          "zh": "赤坂饼（3个装）",
-          "en": "Akasaka mochi (3 pcs)",
-          "ko": "아카사카 떡(3개입)"
+          "ja": "赤坂もち（3個袋）",
+          "zh": "赤坂麻糬（3个袋装）",
+          "en": "Akasaka mochi (bag of 3)",
+          "ko": "아카사카 모치(3개 봉지)"
         }
       ]
     },
