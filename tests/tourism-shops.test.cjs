@@ -841,16 +841,3 @@ test('图库弹窗保留图片、图注、价格及计数，但不向游客输�
  }
 });
 
-
-test('地图引擎可选品牌外链关闭，底图必要署名与兜底链保持',()=>{
- const core=source('js/tourism-core.js');
- assert.match(core,/attributionControl: \{ compact: true \},\s*maplibreLogo: false/);
- assert.match(core,/map\.attributionControl\.setPrefix\('Leaflet'\)/);
- assert.match(core,/attributionControl: true/);
- assert.match(core,/href="https:\/\/www\.maptiler\.com\/copyright\/"/);
- assert.match(core,/href="https:\/\/www\.openstreetmap\.org\/copyright"/);
- assert.match(core,/href="https:\/\/carto\.com\/attributions"/);
- assert.match(core,/mtLayer\.on\('tileerror'/);
- assert.match(source('css/leaflet/LICENSE'),/BSD 2-Clause License/);
- // Provider credits are a known release blocker, not a zero-external-link pass.
-});

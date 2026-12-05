@@ -680,7 +680,6 @@
         center: [lng, lat],
         zoom: 15,
         attributionControl: { compact: true },
-        maplibreLogo: false, // Library logo is optional; provider credits remain visible.
         scrollZoom: false,
         boxZoom: false,
         dragRotate: false,
@@ -760,8 +759,6 @@
     _tdClearMapMessage(mapEl);
     var map = L.map(mapEl, { zoomControl: false, scrollWheelZoom: false, attributionControl: true });
     mapEl._tdLeaflet = map;
-    // Leaflet's BSD notice remains in css/leaflet/LICENSE; keep a plain-text credit.
-    if (map.attributionControl) map.attributionControl.setPrefix('Leaflet');
     var mtLang = { ja: 'ja', zh: 'zh', ko: 'ko', en: 'en' }[window.currentLang] || 'en';
     var mtLayer = L.tileLayer('https://api.maptiler.com/maps/streets/{z}/{x}/{y}.png?key=' + MAPTILER_KEY + '&language=' + mtLang, {
       attribution: '&copy; <a href="https://www.maptiler.com/copyright/">MapTiler</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
