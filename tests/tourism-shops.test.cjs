@@ -181,6 +181,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   let productPhotoCount = 0;
   let shopPhotoProductCount = 0;
   let illustratedProductCount = 0;
+  let textOnlyProductCount = 0;
   let sourceBackedCount = 0;
   for (const spot of merchants) {
     assert.ok(!Object.prototype.hasOwnProperty.call(spot, 'tips'), spot.name + ' keeps legacy tips');
@@ -207,12 +208,16 @@ test('recommendations and practical visit notes are separate and generated snaps
       assert.equal(typeof item.item, 'string', spot.name + ' item name missing');
       assert.notEqual(item.kind, 'note', spot.name + ' contains a legacy note in recommendations');
       {
-        assert.ok(item.img || item.cover, spot.name + ' product or experience is missing an image');
         const mediaPath = item.img || item.cover;
-        assert.ok(mediaPath.startsWith('../images/'), spot.name + ' media must be local');
-        assert.ok(fs.existsSync(path.resolve(__dirname, '..', mediaPath.replace(/^\.\.\//, ''))),
-          spot.name + ' has a broken product/experience image path: ' + mediaPath);
-        if (item.img) {
+        if (mediaPath) {
+          assert.ok(mediaPath.startsWith('../images/'), spot.name + ' media must be local');
+          assert.ok(fs.existsSync(path.resolve(__dirname, '..', mediaPath.replace(/^\.\.\//, ''))),
+            spot.name + ' has a broken product/experience image path: ' + mediaPath);
+        }
+        if (!mediaPath) {
+          assert.ok(item.sourceUrl, spot.name + ' text-only item needs source evidence');
+          textOnlyProductCount++;
+        } else if (item.img) {
           productPhotoCount++;
           assert.ok(!item.cover, 'real product photography must remain preferred');
         } else {
@@ -230,10 +235,11 @@ test('recommendations and practical visit notes are separate and generated snaps
       }
     }
   }
-  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 390,
-    'all active source-backed and historical product records have image references');
-  assert.equal(sourceBackedCount, 22, 'eight reviewed shops supply 22 official-source entries');
-  assert.equal(productPhotoCount, 75, 'all valid product-specific photos are preserved');
+  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 375,
+    '375 active product records retain their image references');
+  assert.equal(textOnlyProductCount, 10, 'reviewed items without images retain their source evidence');
+  assert.equal(sourceBackedCount, 73, 'reviewed menu entries retain their official-source records');
+  assert.equal(productPhotoCount, 96, 'all verified product-specific photos are preserved');
   const migration = JSON.parse(source('data/core/tourism_content_cleanup_batch04.json'));
   assert.equal(migration.changes.length, 715, 'all remaining historical notes archived');
   assert.equal(migration.changes.filter(c => c.disposition === 'visitNotes').length, 79);
@@ -241,13 +247,14 @@ test('recommendations and practical visit notes are separate and generated snaps
   assert.equal(migration.changes.filter(c => c.previous.coverRole === 'illustration').length, 9);
   const byName = new Map(data.spots.map(s => [s.name,s]));
   const relocated = new Map(['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).map(r=>[r.name,r.currentName]));
+  const retiredEntities = new Set(JSON.parse(source('data/core/tourism_entity_review_batches13_16.json')).records.filter(r=>!r.after || r.action==='replace').map(r=>r.name));
   const deleted = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
   for(const name of deleted) assert.ok(!byName.has(name),name+' must not be active');
   assert.ok(data.spots.every(s=>s.businessStatus!=='reported_closed'));
   for (const c of migration.changes) {
     for (const lang of ['ja','zh','en','ko']) assert.ok(c.previous_i18n[lang]);
     if (c.previous.cover) assert.ok(fs.existsSync(path.resolve(__dirname,'..',c.previous.cover.replace(/^\.\.\//,''))));
-    assert.ok(byName.has(relocated.has(c.name) ? relocated.get(c.name) : c.name) || deleted.has(c.name) || (relocated.has(c.name) && relocated.get(c.name)===null), c.name);
+    assert.ok(byName.has(relocated.has(c.name) ? relocated.get(c.name) : c.name) || deleted.has(c.name) || retiredEntities.has(c.name) || (relocated.has(c.name) && relocated.get(c.name)===null), c.name);
   }
   // Reconstruct active notes by applying source-reviewed changes to the immutable archive.
   const expectedNotes = new Map();
@@ -264,8 +271,24 @@ test('recommendations and practical visit notes are separate and generated snaps
       expectedNotes.set(r.name,v.current ?? []);
     }
   }
+  const reconcileNotes = (name, before, after, currentName = name) => {
+    assert.deepEqual(expectedNotes.get(name) ?? [], before?.visitNotes ?? [], name+' history mismatch');
+    expectedNotes.delete(name);
+    if (after) expectedNotes.set(currentName, after.visitNotes ?? []);
+  };
+  for (const r of JSON.parse(source('data/core/tourism_service_review_batch09.json')).records)
+    reconcileNotes(r.name, r.previous, r.current, r.currentName);
   for(const name of deleted) expectedNotes.delete(name);
   for(const r of ['tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(file=>JSON.parse(source('data/core/'+file)).records)){ expectedNotes.delete(r.name); if(r.current.visitNotes) expectedNotes.set(r.currentName,r.current.visitNotes); }
+  for (const r of JSON.parse(source('data/core/tourism_entity_review_batch11.json')).records) {
+    if (r.decision === 'shop_to_spot_district') reconcileNotes(r.name, r.record, r.after);
+  }
+  for (const r of JSON.parse(source('data/core/tourism_entity_review_batches13_16.json')).records)
+    reconcileNotes(r.name, r.before, r.after, r.after?.name);
+  for (const batch of [17,18,19,20,21]) {
+    for (const r of JSON.parse(source(`data/core/tourism_menu_review_batch${batch}.json`)).records)
+      reconcileNotes(r.name, r.before, r.after);
+  }
   for(const spot of data.spots) assert.deepEqual(spot.visitNotes ?? [],expectedNotes.get(spot.name) ?? [],spot.name);
   assert.equal(noteCount,[...expectedNotes.values()].reduce((n,a)=>n+a.length,0));
   const compact = JSON.stringify(data);
@@ -318,9 +341,14 @@ test('official-source audit matches the complete business catalog', () => {
   const galaxcity = data.spots.find(item => item.name === 'ギャラクシティ');
   assert.equal(sandbox.window.TourismType.getSpotType(galaxcity), 'spot');
   assert.ok(!indexed.has(galaxcity.name));
-  assert.ok(audit.reclassified.some(item => item.name === galaxcity.name && item.officialItems === 3));
+  const galaxcityReview = audit.reclassified.find(item => item.name === galaxcity.name);
+  assert.ok(galaxcityReview);
+  assert.equal(galaxcityReview.officialItems, 0);
+  assert.equal(galaxcityReview.verifiedHighlights, 3);
   assert.equal(galaxcity.highlights.length, 3);
-  assert.ok(galaxcity.menu.some(item => item.item.includes('がんばるウォール') && item.sourceUrl));
+  assert.equal(galaxcity.menu, undefined);
+  assert.deepEqual(galaxcity.highlights.map(item => item.sourceUrl), galaxcityReview.highlightOfficialUrls);
+  assert.ok(galaxcity.highlights.some(item => item.name.includes('がんばるウォール') && item.sourceUrl));
 });
 
 test('all four languages use an industry-neutral recommendations title', () => {
@@ -417,13 +445,15 @@ test('shop images cannot impersonate item photography and provenance is explicit
   assert.match(html, /<section class="dp-card dp-menu"/);
 });
 
-test('Nagami recommendations are text-only until authorized real photos are stored locally', () => {
+test('Nagami uses its verified product photo only for Senju-age', () => {
   const spot = JSON.parse(source('data/core/tourism_data.json')).spots.find(s => s.name === '千住の永見');
   assert.ok(spot);
-  assert.ok(spot.menu.slice(0, 6).every(item => item.coverRole === 'shop' && !item.photoReferenceUrl));
+  assert.equal(spot.menu.filter(item => item.img).length, 1);
+  assert.match(spot.menu.find(item => item.img).img, /千住の永見_90_千寿揚げ\.jpg$/);
+  assert.ok(spot.menu.filter(item => !item.img).every(item => item.coverRole === 'shop' && !item.photoReferenceUrl));
   const html = renderShop(spot);
-  assert.equal(html.includes('../images/料理/千住の永見_'), false);
-  assert.equal(html.includes('class="dp-dish-img"'), false);
+  assert.ok(html.includes('src="../images/料理/千住の永見_90_千寿揚げ.jpg"'));
+  assert.equal((html.match(/class="dp-dish-img"/g) || []).length, 1);
   assert.equal(html.includes('https://san-tatsu.jp'), false);
   assert.equal(html.includes('https://tabelog.com/tokyo/A1324'), false);
 });
@@ -700,7 +730,8 @@ test('batch 02 removes generic time and duplicate prices from source while retai
  const audit=JSON.parse(source('data/core/tourism_content_cleanup_batch02.json'));
  assert.equal(audit.changes.length,225);
  const removed = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
- for(const c of audit.changes){assert.ok(c.previous);assert.ok(c.previous_i18n);const moved=['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).find(r=>r.name===c.name);const x=data.spots.find(s=>s.name===(moved?moved.currentName:c.name));if(moved && !moved.currentName){assert.equal(x,undefined,c.name);continue;}if(removed.has(c.name)){assert.equal(x,undefined,c.name);continue;}assert.ok(x,c.name);assert.equal(x[c.field],undefined,c.name);assert.equal(x[c.field+'_i18n'],undefined,c.name);assert.ok(x.hours,c.name);}
+ const retired = new Set(JSON.parse(source('data/core/tourism_entity_review_batches13_16.json')).records.filter(r=>!r.after || r.action==='replace').map(r=>r.name));
+ for(const c of audit.changes){assert.ok(c.previous);assert.ok(c.previous_i18n);const moved=['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).find(r=>r.name===c.name);const x=data.spots.find(s=>s.name===(moved?moved.currentName:c.name));if(moved && !moved.currentName){assert.equal(x,undefined,c.name);continue;}if(removed.has(c.name)||retired.has(c.name)){assert.equal(x,undefined,c.name);continue;}assert.ok(x,c.name);assert.equal(x[c.field],undefined,c.name);assert.equal(x[c.field+'_i18n'],undefined,c.name);assert.ok(x.hours,c.name);}
  const x=data.spots.find(s=>s.name==='LUSH-COFFEE Roaster Laboratory');assert.ok(x.menu.some(m=>m.item==='カフェラテ'&&m.price==='560円〜'));assert.ok(x.menu.some(m=>m.item==='プリン'&&m.price==='630円'));
 });
 

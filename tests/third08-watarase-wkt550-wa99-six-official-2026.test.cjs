@@ -30,11 +30,10 @@ test('only the six official 2026 tourist train numbers are numbered',()=>{
  assert.equal(new Set(inventory.map(x=>x.split(',')[2])).size,601);
  assert.equal(inventory.filter(x=>x.endsWith('无号段')).length,currentPendingPngCount);
 });
-test('Wassi D and Keikoku レ refer to different PNGs; other rolling-stock art remains blank',()=>{
+test('Wassi D and Keikoku レ refer to different PNGs; unverified artwork remains blank',()=>{
  assert.deepEqual(specs.flatMap(s=>s.nums.map(n=>n+s.suffix)),
   ['8715D','8718D','8721D','8724D','8717レ','8722レ']);
  const other=[
-  'わたらせ渓谷鉄道_WKT-500形.png',
   'わたらせ渓谷鉄道_WKT-510形.png',
   'わたらせ渓谷鉄道_WKT-520形.png',
   'わたらせ渓谷鉄道_DE10形_1537号機_あかがね色.png',
@@ -45,4 +44,17 @@ test('Wassi D and Keikoku レ refer to different PNGs; other rolling-stock art r
   assert.ok(inventory.includes('第三部门铁道,わたらせ渓谷鉄道,'+path+',,,,,,无号段'));
   assert.ok(triage.includes('"'+path+'"'));
  }
+});
+
+test('WKT-500 的历史运用计划仅作为图片参考',()=>{
+ const png='images/列车/わたらせ渓谷鉄道/わたらせ渓谷鉄道_WKT-500形.png';
+ const prefix='第三部门铁道,わたらせ渓谷鉄道,'+png+',';
+ const rows=inventory.filter(row=>row.startsWith(prefix)).map(row=>row.slice(prefix.length));
+ assert.deepEqual(rows.map(row=>row.split(',').slice(0,5)),[
+  ['WataraseKeikoku','0710','0731','D','full'],
+  ['WataraseKeikoku','0750','0763','D','full'],
+  ['WataraseKeikoku','0773','0773','D','full']
+ ]);
+ for(const row of rows)assert.match(row,/历史计划参考；非固定车型；不授权运行显示）$/);
+ assert.ok(!triage.includes('"'+png+'"'));
 });
