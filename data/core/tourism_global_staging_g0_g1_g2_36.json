@@ -1,0 +1,522 @@
+{
+  "batch": "G0/G1/G2-36",
+  "asOf": "2026-12-06",
+  "base": "2a8d1b440b07b767d75e4e1f6a1dd31a89211f13",
+  "status": "staging_review",
+  "summary": {
+    "locations": 501,
+    "changed": 3,
+    "menu": 379,
+    "official": 136,
+    "unverified": 243,
+    "unverifiedPriced": 74,
+    "visitNotes": 134
+  },
+  "records": [
+    {
+      "index": 475,
+      "name": "路地裏 久九",
+      "before": {
+        "name": "路地裏 久九",
+        "coord": [
+          35.75106,
+          139.80223
+        ],
+        "dist": "北千住駅から徒歩約4分",
+        "desc": "路地にひっそりと佇む趣のある2階建て。その建物を改装してオープンしたのが「路地裏 久九」です。この場所は、かつてある有名な漫才師が暮らしていたそう。「落語家の立川談志師匠も、いらしたことがあると聞いています」と話してくれたのは、店主の久松さんです。お店の自慢は、鮮度のいいお刺身を中心としたメニュー。厳選された日本酒との相性も抜群です。居酒屋らしい、ほっと落ち着ける空間の中でふと目を引くのが、店頭に並ぶ本格的なフランス菓子。それもそのはず。店主の奥様・舞さんは、フランスでも修業を積んだ本格派のパティシエなのです。「居酒屋ですが、最後においしいケーキを召し上がっていただくと、満足度がぐんと上がるとよく言っていただきます」と舞さん。お酒の後に甘い幸せで締めくくる、そんなお楽しみがあるのもこのお店ならではです。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "drink"
+        ],
+        "image": "../images/観光地/路地裏 久九.jpg",
+        "hours": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）",
+        "fee": "ランチ 2,000円前後 / ディナー 3,000円前後",
+        "name_i18n": {
+          "ja": "路地裏 久九",
+          "zh": "里巷 久久",
+          "en": "Rojiura Kuku",
+          "ko": "로지우라 쿠쿠"
+        },
+        "desc_i18n": {
+          "ja": "路地にひっそりと佇む趣のある2階建て。その建物を改装してオープンしたのが「路地裏 久九」です。この場所は、かつてある有名な漫才師が暮らしていたそう。「落語家の立川談志師匠も、いらしたことがあると聞いています」と話してくれたのは、店主の久松さんです。お店の自慢は、鮮度のいいお刺身を中心としたメニュー。厳選された日本酒との相性も抜群です。居酒屋らしい、ほっと落ち着ける空間の中でふと目を引くのが、店頭に並ぶ本格的なフランス菓子。それもそのはず。店主の奥様・舞さんは、フランスでも修業を積んだ本格派のパティシエなのです。「居酒屋ですが、最後においしいケーキを召し上がっていただくと、満足度がぐんと上がるとよく言っていただきます」と舞さん。お酒の後に甘い幸せで締めくくる、そんなお楽しみがあるのもこのお店ならではです。",
+          "zh": "静静伫立在小巷里、颇有韵味的二层小楼。将这栋建筑改造后开张的，就是\"路地裏 久九\"。据说这里曾是某位著名漫才师住过的地方。\"听说落语家立川谈志大师也来过\"，店主久松说。这家店引以为傲的是以新鲜刺身为主的菜单，与精挑细选的日本酒相性绝佳。在居酒屋般让人放松安心的空间里，突然映入眼帘的是店头陈列的正宗法国点心。这也难怪——店主的夫人舞，是在法国进修过的正宗点心师。\"虽然是居酒屋，但最后请客人吃一块美味的蛋糕，满意度就会大大提升，经常听到这样的评价\"，舞说。酒足之后用甜蜜的幸福收尾，这样的乐趣正是这家店独有的。",
+          "en": "A two-story building of quiet charm hidden in a back alley, renovated into \"Rojiura Kyukyu.\" A famous manzai comedian is said to have once lived here. \"We hear rakugo master Tatekawa Danshi came too,\" says owner Hisamatsu. The shop's pride is a menu built on fresh sashimi, pairing superbly with a carefully chosen sake selection. In the snug, relaxing izakaya space, the eye is caught by proper French pastries at the front — and with good reason: the owner's wife, Mai, is a full-fledged patissiere trained in France. \"It's an izakaya, but people often say finishing with a good cake lifts their satisfaction enormously,\" Mai says. Ending an evening of drink with sweet happiness — a pleasure unique to this place.",
+          "ko": "골목에 조용히 자리한 운치 있는 2층 건물. 그 건물을 개조해 오픈한 게 '골목 안 큐큐'예요. 이곳은 예전에 어느 유명 만자이 코미디언이 살았던 곳이라고 해요. \"라쿠고가 타테카와 단시 선생님도 오신 적이 있다고 들었어요\"라고 주인장 히사마츠 씨. 가게의 자랑은 신선도 높은 회를 중심으로 한 메뉴. 엄선한 일본주와의 궁합도 최고예요. 이자카야다운 편안한 공간에서 문득 눈에 띄는 건 가게 앞에 진열된 본격적인 프랑스 과자. 그럴 만도 한 것이 주인장 부인 마이 씨는 프랑스에서도 수업을 쌓은 정통파 파티시에예요. \"이자카야인데 마지막에 맛있는 케이크를 드시면 만족도가 확 올라간다는 말을 자주 들어요\"라고 마이 씨. 술 뒤에 달콤한 행복으로 마무리하는 즐거움이 있는 것도 이 가게만의 매력이에요."
+        },
+        "hours_i18n": {
+          "ja": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）",
+          "zh": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）",
+          "en": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）",
+          "ko": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）"
+        },
+        "fee_i18n": {
+          "ja": "ランチ 2,000円前後 / ディナー 3,000円前後",
+          "zh": "午餐约2,000日元 / 晚餐约3,000日元",
+          "en": "Lunch ~¥2,000 / Dinner ~¥3,000",
+          "ko": "점심 약 2,000엔 / 저녁 약 3,000엔"
+        },
+        "address": "東京都足立区千住3-35-13",
+        "menu": [
+          {
+            "item": "総州古白鶏のから揚げ",
+            "price": "880円",
+            "cover": "../images/観光地/路地裏 久九.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "タコと里芋のやわらか煮",
+            "price": "950円",
+            "cover": "../images/観光地/路地裏 久九.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "刺身盛り合わせ",
+            "price": "1,600円〜",
+            "cover": "../images/観光地/路地裏 久九.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "総州古白鶏のから揚げ",
+            "zh": "总州古白鸡炸鸡块",
+            "en": "Soshu kohaku chicken karaage",
+            "ko": "소슈 화이트 치킨 가라아게"
+          },
+          {
+            "ja": "タコと里芋のやわらか煮",
+            "zh": "章鱼芋头软煮",
+            "en": "Octopus & taro simmered",
+            "ko": "문어 토란 조림"
+          },
+          {
+            "ja": "刺身盛り合わせ",
+            "zh": "刺身拼盘",
+            "en": "Sashimi platter",
+            "ko": "사시미 모둠"
+          }
+        ]
+      },
+      "after": {
+        "name": "路地裏 久九",
+        "coord": [
+          35.75106,
+          139.80223
+        ],
+        "dist": "北千住駅から徒歩約4分",
+        "desc": "路地にひっそりと佇む趣のある2階建て。その建物を改装してオープンしたのが「路地裏 久九」です。この場所は、かつてある有名な漫才師が暮らしていたそう。「落語家の立川談志師匠も、いらしたことがあると聞いています」と話してくれたのは、店主の久松さんです。お店の自慢は、鮮度のいいお刺身を中心としたメニュー。厳選された日本酒との相性も抜群です。居酒屋らしい、ほっと落ち着ける空間の中でふと目を引くのが、店頭に並ぶ本格的なフランス菓子。それもそのはず。店主の奥様・舞さんは、フランスでも修業を積んだ本格派のパティシエなのです。「居酒屋ですが、最後においしいケーキを召し上がっていただくと、満足度がぐんと上がるとよく言っていただきます」と舞さん。お酒の後に甘い幸せで締めくくる、そんなお楽しみがあるのもこのお店ならではです。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "drink"
+        ],
+        "image": "../images/観光地/路地裏 久九.jpg",
+        "hours": "水～日11:30～14:00（LO13:30）、火～日17:30～23:00、月曜休（不定休あり）",
+        "name_i18n": {
+          "ja": "路地裏 久九",
+          "zh": "里巷 久久",
+          "en": "Rojiura Kuku",
+          "ko": "로지우라 쿠쿠"
+        },
+        "desc_i18n": {
+          "ja": "路地にひっそりと佇む趣のある2階建て。その建物を改装してオープンしたのが「路地裏 久九」です。この場所は、かつてある有名な漫才師が暮らしていたそう。「落語家の立川談志師匠も、いらしたことがあると聞いています」と話してくれたのは、店主の久松さんです。お店の自慢は、鮮度のいいお刺身を中心としたメニュー。厳選された日本酒との相性も抜群です。居酒屋らしい、ほっと落ち着ける空間の中でふと目を引くのが、店頭に並ぶ本格的なフランス菓子。それもそのはず。店主の奥様・舞さんは、フランスでも修業を積んだ本格派のパティシエなのです。「居酒屋ですが、最後においしいケーキを召し上がっていただくと、満足度がぐんと上がるとよく言っていただきます」と舞さん。お酒の後に甘い幸せで締めくくる、そんなお楽しみがあるのもこのお店ならではです。",
+          "zh": "静静伫立在小巷里、颇有韵味的二层小楼。将这栋建筑改造后开张的，就是\"路地裏 久九\"。据说这里曾是某位著名漫才师住过的地方。\"听说落语家立川谈志大师也来过\"，店主久松说。这家店引以为傲的是以新鲜刺身为主的菜单，与精挑细选的日本酒相性绝佳。在居酒屋般让人放松安心的空间里，突然映入眼帘的是店头陈列的正宗法国点心。这也难怪——店主的夫人舞，是在法国进修过的正宗点心师。\"虽然是居酒屋，但最后请客人吃一块美味的蛋糕，满意度就会大大提升，经常听到这样的评价\"，舞说。酒足之后用甜蜜的幸福收尾，这样的乐趣正是这家店独有的。",
+          "en": "A two-story building of quiet charm hidden in a back alley, renovated into \"Rojiura Kyukyu.\" A famous manzai comedian is said to have once lived here. \"We hear rakugo master Tatekawa Danshi came too,\" says owner Hisamatsu. The shop's pride is a menu built on fresh sashimi, pairing superbly with a carefully chosen sake selection. In the snug, relaxing izakaya space, the eye is caught by proper French pastries at the front — and with good reason: the owner's wife, Mai, is a full-fledged patissiere trained in France. \"It's an izakaya, but people often say finishing with a good cake lifts their satisfaction enormously,\" Mai says. Ending an evening of drink with sweet happiness — a pleasure unique to this place.",
+          "ko": "골목에 조용히 자리한 운치 있는 2층 건물. 그 건물을 개조해 오픈한 게 '골목 안 큐큐'예요. 이곳은 예전에 어느 유명 만자이 코미디언이 살았던 곳이라고 해요. \"라쿠고가 타테카와 단시 선생님도 오신 적이 있다고 들었어요\"라고 주인장 히사마츠 씨. 가게의 자랑은 신선도 높은 회를 중심으로 한 메뉴. 엄선한 일본주와의 궁합도 최고예요. 이자카야다운 편안한 공간에서 문득 눈에 띄는 건 가게 앞에 진열된 본격적인 프랑스 과자. 그럴 만도 한 것이 주인장 부인 마이 씨는 프랑스에서도 수업을 쌓은 정통파 파티시에예요. \"이자카야인데 마지막에 맛있는 케이크를 드시면 만족도가 확 올라간다는 말을 자주 들어요\"라고 마이 씨. 술 뒤에 달콤한 행복으로 마무리하는 즐거움이 있는 것도 이 가게만의 매력이에요."
+        },
+        "hours_i18n": {
+          "ja": "水～日11:30～14:00（LO13:30）、火～日17:30～23:00、月曜休（不定休あり）",
+          "zh": "周三至日11:30～14:00（最后点单13:30），周二至日17:30～23:00，周一休（另有临休）",
+          "en": "Wed–Sun 11:30–14:00 (L.O. 13:30); Tue–Sun 17:30–23:00; Mon closed, occasional closures",
+          "ko": "수~일 11:30~14:00(LO13:30), 화~일 17:30~23:00, 월요일 휴무(임시 휴무 있음)"
+        },
+        "address": "東京都足立区千住3-35-13",
+        "menu": [
+          {
+            "item": "地鶏のから揚げ",
+            "cover": "../images/観光地/路地裏 久九.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://rojiurakuku.sakura.ne.jp/menu.html",
+            "verifiedAt": "2026-12-06",
+            "price": "940円"
+          },
+          {
+            "item": "タコと里芋のやわらか煮",
+            "cover": "../images/観光地/路地裏 久九.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://rojiurakuku.sakura.ne.jp/menu.html",
+            "verifiedAt": "2026-12-06",
+            "price": "1,100円"
+          },
+          {
+            "item": "刺身盛り合わせ",
+            "cover": "../images/観光地/路地裏 久九.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://rojiurakuku.sakura.ne.jp/",
+            "verifiedAt": "2026-12-06",
+            "price": "2,000円〜"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "地鶏のから揚げ",
+            "zh": "本地鸡炸鸡块",
+            "en": "Local chicken karaage",
+            "ko": "토종닭 가라아게"
+          },
+          {
+            "ja": "タコと里芋のやわらか煮",
+            "zh": "章鱼芋头软煮",
+            "en": "Octopus & taro simmered",
+            "ko": "문어 토란 조림"
+          },
+          {
+            "ja": "刺身盛り合わせ",
+            "zh": "刺身拼盘",
+            "en": "Sashimi platter",
+            "ko": "사시미 모둠"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "公式メニュー掲載価格は変動する場合あり（税区分の明記なし）。お通し代600円／人の案内あり。予約可、取消は前日までに連絡。カードはランチ不可との公式案内あり。来店時に確認。",
+            "i18n": {
+              "ja": "公式メニュー掲載価格は変動する場合あり（税区分の明記なし）。お通し代600円／人の案内あり。予約可、取消は前日までに連絡。カードはランチ不可との公式案内あり。来店時に確認。",
+              "zh": "官网菜单价格可能变动，未明确税费口径。另列每人600日元小菜费；可预约，取消须前一日联系。官网注明午餐不接受银行卡，具体条件到店确认。",
+              "en": "Official menu prices may change; tax treatment is not specified. A ¥600 per-person appetizer charge is listed. Reservations accepted; notify by the day before cancellation. The official listing excludes card payments at lunch; confirm at the shop.",
+              "ko": "공식 메뉴 가격은 변동 가능하며 세금 포함 여부는 명시되지 않음. 1인 600엔 오토시 요금 안내. 예약 가능, 취소는 전날까지 연락. 점심 카드 결제 불가로 안내되며 매장에서 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://rojiurakuku.sakura.ne.jp/",
+        "https://rojiurakuku.sakura.ne.jp/menu.html"
+      ],
+      "reason": "Official homepage and dinner menu confirm 940/1100/2000+ yen, tax not explicit. Generalize chicken title to official menu wording; preserve store-cover images. Official hours and conditions replace unsupported dinner LO."
+    },
+    {
+      "index": 454,
+      "name": "煮干し中華そば 山形屋",
+      "before": {
+        "name": "煮干し中華そば 山形屋",
+        "coord": [
+          35.7912656,
+          139.799974
+        ],
+        "dist": "東武スカイツリーライン竹ノ塚駅東口から徒歩約15分",
+        "desc": "2019年にオープンした『山形屋』は、山形県酒田市出身の店主・池田重美さんと妻の亜希さんの2人で切り盛りしています。看板メニューの「中華そば」は店名通り山形に昔からある醤油ラーメンを改良し、酒田市の有名店『ケンちゃんラーメン』をリスペクトしつつ、アレンジを加えたもの。煮干し出汁が効いたスープが、ちぢれた手揉み麺とよく合います。うす口、濃口、こってりなど、好みや気分によって選べるのもうれしいポイント。また、毎週末に限定メニューを提供しているのもこだわりで、蟹味噌や牡蠣など魚介を中心とした食材のスープが登場します。「開業後も色々な方法を試しながらブラッシュアップしてきました。まだまだ勉強を楽しんでいます」と池田さん。何度通っても飽きないだけでなく、新しい味に出会える期待も膨らむお店です。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/煮干し中華そば 山形屋.jpg",
+        "bestTime": "昼どき",
+        "hours": "11:00～14:30（土は11:00～14:30・17:00～19:45、日は11:00～14:30・17:00～19:30）",
+        "name_i18n": {
+          "ja": "煮干し中華そば 山形屋",
+          "zh": "银鱼干中华荞麦面 山形屋",
+          "en": "Yamagataya",
+          "ko": "야마가타야"
+        },
+        "desc_i18n": {
+          "ja": "2019年にオープンした『山形屋』は、山形県酒田市出身の店主・池田重美さんと妻の亜希さんの2人で切り盛りしています。看板メニューの「中華そば」は店名通り山形に昔からある醤油ラーメンを改良し、酒田市の有名店『ケンちゃんラーメン』をリスペクトしつつ、アレンジを加えたもの。煮干し出汁が効いたスープが、ちぢれた手揉み麺とよく合います。うす口、濃口、こってりなど、好みや気分によって選べるのもうれしいポイント。また、毎週末に限定メニューを提供しているのもこだわりで、蟹味噌や牡蠣など魚介を中心とした食材のスープが登場します。「開業後も色々な方法を試しながらブラッシュアップしてきました。まだまだ勉強を楽しんでいます」と池田さん。何度通っても飽きないだけでなく、新しい味に出会える期待も膨らむお店です。",
+          "zh": "2019年开业的\"山形屋\"，由出身山形县酒田市的店主池田重美和妻子亚希两人经营。招牌的\"中华荞麦\"正如店名所示，是对山形自古以来的酱油拉面加以改良，在致敬酒田市名店\"ケンちゃんラーメン\"的同时加入了自己演绎的款式。煮干高汤浓郁的汤底，与弯曲的手揉面条相得益彰。薄口、浓口、浓郁等，可按喜好和心情选择，这一点也很令人高兴。此外，每个周末提供限定菜单也是店里的讲究，会推出蟹味噌、牡蛎等以鱼贝为主的汤底。\"开业后也一直在尝试各种方法打磨。还在享受学习的过程\"，池田说。这是一家无论来多少次都不会腻，还会让人期待邂逅新味道的店。",
+          "en": "\"Yamagataya,\" opened in 2019, is run by owner Ikeda Shigemi from Sakata, Yamagata, with his wife Aki. The signature \"chuka soba\" — as the name suggests — refines Yamagata's long-standing soy-sauce ramen, nodding to Sakata's famous \"Ken-chan Ramen\" with a twist of its own. The broth, rich with niboshi dashi, pairs beautifully with the wavy hand-kneaded noodles. Light, rich, extra-thick — you choose by taste and mood, another pleasure. A point of pride: limited menus every weekend, featuring seafood-forward broths like crab miso and oysters. \"Since opening we've kept trying new approaches and polishing. I'm still enjoying the learning,\" Ikeda says. A shop you never tire of — and where the expectation of meeting a new flavor keeps growing.",
+          "ko": "2019년에 오픈한 '야마가타야'는 야마가타현 사카타시 출신 주인장 이케다 시게미 씨와 아내 아키 씨 두 사람이 꾸려 가고 있어요. 대표 메뉴 '중화소바'는 가게 이름대로 야마가타에 예부터 있는 간장 라멘을 개량해 사카타시의 유명 가게 '켄짱 라멘'에 오마주하면서 어레인지를 더한 것이에요. 니보시 육수가 잘 우러난 스프가 꼬불꼬불한 손반죽 면과 잘 어울려요. 연한 간장, 진한 간장, 걸쭉한 것 등 취향이나 기분에 따라 고를 수 있는 것도 기쁜 포인트. 또 매주 주말에 한정 메뉴를 제공하는 것도 자랑으로, 게 간장이나 굴 등 해산물 중심의 스프가 등장해요. \"개업 후에도 여러 방법을 시도하며 브러시업해 왔어요. 아직도 공부를 즐기고 있어요\"라고 이케다 씨. 몇 번을 가도 질리지 않을뿐더러 새로운 맛을 만날 기대도 부풀어 오르는 가게예요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～14:30（土は11:00～14:30・17:00～19:45、日は11:00～14:30・17:00～19:30）",
+          "zh": "11:00～14:30（周六11:00～14:30・17:00～19:45、周日11:00～14:30・17:00～19:30）",
+          "en": "11:00–14:30 (Sat 11:00–14:30 & 17:00–19:45, Sun 11:00–14:30 & 17:00–19:30)",
+          "ko": "11:00~14:30(토 11:00~14:30·17:00~19:45, 일 11:00~14:30·17:00~19:30)"
+        },
+        "bestTime_i18n": {
+          "ja": "昼どき",
+          "zh": "正午",
+          "en": "Noon",
+          "ko": "정오"
+        },
+        "address": "東京都足立区竹の塚3-5-1",
+        "menu": [
+          {
+            "item": "煮干し中華そば",
+            "price": "1,000円",
+            "cover": "../images/観光地/煮干し中華そば 山形屋.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "お好みトッピング3点",
+            "price": "250円",
+            "cover": "../images/観光地/煮干し中華そば 山形屋.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "煮干し中華そば",
+            "zh": "煮干中华荞麦面",
+            "en": "Niboshi chuka soba",
+            "ko": "니보시 중화소바"
+          },
+          {
+            "ja": "お好みトッピング3点",
+            "zh": "自选配料3种",
+            "en": "3 toppings of your choice",
+            "ko": "취향 토핑 3종"
+          }
+        ]
+      },
+      "after": {
+        "name": "煮干し中華そば 山形屋",
+        "coord": [
+          35.7912656,
+          139.799974
+        ],
+        "dist": "東武スカイツリーライン竹ノ塚駅東口から徒歩約15分",
+        "desc": "2019年にオープンした『山形屋』は、山形県酒田市出身の店主・池田重美さんと妻の亜希さんの2人で切り盛りしています。看板メニューの「中華そば」は店名通り山形に昔からある醤油ラーメンを改良し、酒田市の有名店『ケンちゃんラーメン』をリスペクトしつつ、アレンジを加えたもの。煮干し出汁が効いたスープが、ちぢれた手揉み麺とよく合います。うす口、濃口、こってりなど、好みや気分によって選べるのもうれしいポイント。また、毎週末に限定メニューを提供しているのもこだわりで、蟹味噌や牡蠣など魚介を中心とした食材のスープが登場します。「開業後も色々な方法を試しながらブラッシュアップしてきました。まだまだ勉強を楽しんでいます」と池田さん。何度通っても飽きないだけでなく、新しい味に出会える期待も膨らむお店です。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/煮干し中華そば 山形屋.jpg",
+        "hours": "火～金11:00～14:30、土・日・祝9:00～14:30（最近の掲載情報）。月曜休の案内あり、公式旧情報と相違するため要確認",
+        "name_i18n": {
+          "ja": "煮干し中華そば 山形屋",
+          "zh": "银鱼干中华荞麦面 山形屋",
+          "en": "Yamagataya",
+          "ko": "야마가타야"
+        },
+        "desc_i18n": {
+          "ja": "2019年にオープンした『山形屋』は、山形県酒田市出身の店主・池田重美さんと妻の亜希さんの2人で切り盛りしています。看板メニューの「中華そば」は店名通り山形に昔からある醤油ラーメンを改良し、酒田市の有名店『ケンちゃんラーメン』をリスペクトしつつ、アレンジを加えたもの。煮干し出汁が効いたスープが、ちぢれた手揉み麺とよく合います。うす口、濃口、こってりなど、好みや気分によって選べるのもうれしいポイント。また、毎週末に限定メニューを提供しているのもこだわりで、蟹味噌や牡蠣など魚介を中心とした食材のスープが登場します。「開業後も色々な方法を試しながらブラッシュアップしてきました。まだまだ勉強を楽しんでいます」と池田さん。何度通っても飽きないだけでなく、新しい味に出会える期待も膨らむお店です。",
+          "zh": "2019年开业的\"山形屋\"，由出身山形县酒田市的店主池田重美和妻子亚希两人经营。招牌的\"中华荞麦\"正如店名所示，是对山形自古以来的酱油拉面加以改良，在致敬酒田市名店\"ケンちゃんラーメン\"的同时加入了自己演绎的款式。煮干高汤浓郁的汤底，与弯曲的手揉面条相得益彰。薄口、浓口、浓郁等，可按喜好和心情选择，这一点也很令人高兴。此外，每个周末提供限定菜单也是店里的讲究，会推出蟹味噌、牡蛎等以鱼贝为主的汤底。\"开业后也一直在尝试各种方法打磨。还在享受学习的过程\"，池田说。这是一家无论来多少次都不会腻，还会让人期待邂逅新味道的店。",
+          "en": "\"Yamagataya,\" opened in 2019, is run by owner Ikeda Shigemi from Sakata, Yamagata, with his wife Aki. The signature \"chuka soba\" — as the name suggests — refines Yamagata's long-standing soy-sauce ramen, nodding to Sakata's famous \"Ken-chan Ramen\" with a twist of its own. The broth, rich with niboshi dashi, pairs beautifully with the wavy hand-kneaded noodles. Light, rich, extra-thick — you choose by taste and mood, another pleasure. A point of pride: limited menus every weekend, featuring seafood-forward broths like crab miso and oysters. \"Since opening we've kept trying new approaches and polishing. I'm still enjoying the learning,\" Ikeda says. A shop you never tire of — and where the expectation of meeting a new flavor keeps growing.",
+          "ko": "2019년에 오픈한 '야마가타야'는 야마가타현 사카타시 출신 주인장 이케다 시게미 씨와 아내 아키 씨 두 사람이 꾸려 가고 있어요. 대표 메뉴 '중화소바'는 가게 이름대로 야마가타에 예부터 있는 간장 라멘을 개량해 사카타시의 유명 가게 '켄짱 라멘'에 오마주하면서 어레인지를 더한 것이에요. 니보시 육수가 잘 우러난 스프가 꼬불꼬불한 손반죽 면과 잘 어울려요. 연한 간장, 진한 간장, 걸쭉한 것 등 취향이나 기분에 따라 고를 수 있는 것도 기쁜 포인트. 또 매주 주말에 한정 메뉴를 제공하는 것도 자랑으로, 게 간장이나 굴 등 해산물 중심의 스프가 등장해요. \"개업 후에도 여러 방법을 시도하며 브러시업해 왔어요. 아직도 공부를 즐기고 있어요\"라고 이케다 씨. 몇 번을 가도 질리지 않을뿐더러 새로운 맛을 만날 기대도 부풀어 오르는 가게예요."
+        },
+        "hours_i18n": {
+          "ja": "火～金11:00～14:30、土・日・祝9:00～14:30（最近の掲載情報）。月曜休の案内あり、公式旧情報と相違するため要確認",
+          "zh": "周二至五11:00～14:30，周六日及节假日9:00～14:30（近期资料）；目录列周一休，与旧官网有差异，须确认",
+          "en": "Tue–Fri 11:00–14:30; Sat/Sun/holidays 09:00–14:30 (recent listings). Monday closure listed; older official hours differ, confirm",
+          "ko": "화~금 11:00~14:30, 토·일·공휴일 9:00~14:30(최근 자료). 월요일 휴무 안내, 이전 공식 정보와 달라 확인 필요"
+        },
+        "address": "東京都足立区竹の塚3-5-1",
+        "menu": [
+          {
+            "item": "煮干し中華そば",
+            "cover": "../images/観光地/煮干し中華そば 山形屋.jpg",
+            "coverRole": "shop",
+            "price": "1,000円"
+          },
+          {
+            "item": "お好みトッピング3点",
+            "cover": "../images/観光地/煮干し中華そば 山形屋.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "煮干し中華そば",
+            "zh": "煮干中华拉面",
+            "en": "Niboshi chuka soba",
+            "ko": "니보시 중화소바"
+          },
+          {
+            "ja": "お好みトッピング3点",
+            "zh": "自选配料3种",
+            "en": "3 toppings of your choice",
+            "ko": "취향 토핑 3종"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "2026年8～9月の掲載・訪問記録は昼営業を示すが、公式旧サイトは週末夜営業と月・火休を記載。営業日・時間は来店前に確認。煮干し中華そば1000円は2026年9月の複数の来店記録に基づく参考価格（公式現行価格未確認）。トッピングの現行価格未確認。",
+            "i18n": {
+              "ja": "2026年8～9月の掲載・訪問記録は昼営業を示すが、公式旧サイトは週末夜営業と月・火休を記載。営業日・時間は来店前に確認。煮干し中華そば1000円は2026年9月の複数の来店記録に基づく参考価格（公式現行価格未確認）。トッピングの現行価格未確認。",
+              "zh": "2026年8～9月资料及到访记录支持仅白天营业，旧官网仍列周末晚餐与周一、二休。到店前确认。煮干中华拉面1000日元为2026年9月多条到访记录参考价，未获官方现价；配料现价未核实。",
+              "en": "Aug–Sep 2026 listings and visits indicate daytime service, but the older official site lists weekend evenings and Mon/Tue closures. Confirm before visiting. ¥1000 for niboshi ramen is a reference from multiple Sep 2026 visits, not a verified current official price. Topping price unverified.",
+              "ko": "2026년 8~9월 자료와 방문 기록은 주간 영업을 나타내나 이전 공식 사이트에는 주말 저녁 영업과 월·화 휴무가 기재됨. 방문 전 확인. 니보시 라멘 1000엔은 2026년 9월 복수 방문 기록의 참고 가격으로 공식 현행 가격 미확인. 토핑 가격 미확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://yamagataya.amebaownd.com/",
+        "https://tabelog.com/tokyo/A1324/A132404/13231262/",
+        "https://adachi-biyori.com/takenodsuka_yamagataya/",
+        "https://tabelog.com/tokyo/A1324/A132404/13231262/dtlrvwlst/B535632783/",
+        "https://tabelog.com/tokyo/A1324/A132404/13231262/dtlrvwlst/B535064119/"
+      ],
+      "reason": "Official older website directly read; Aug 2026 article search snippet and Tabelog listing support daytime hours, article full access failed. Two Sep visitor records support 1000 yen reference; remove topping price. Correct Chinese ramen translation (not buckwheat)."
+    },
+    {
+      "index": 465,
+      "name": "焼小籠包 ぎょうざ 樹苞 六町本店",
+      "before": {
+        "name": "焼小籠包 ぎょうざ 樹苞 六町本店",
+        "coord": [
+          35.7829366,
+          139.8135567
+        ],
+        "dist": "つくばエクスプレス六町駅から徒歩約10分",
+        "desc": "バックパックを背負って世界を旅したとき、上海で出会った小籠包に心を奪われたという店主の石黒貴士さん。やがて日本の中華料理店や本場上海で腕を磨き、北千住で焼小籠包の屋台をスタート。そして現在の足立区一ツ家に、テイクアウト専門の店を構えました。主要メニューは焼小籠包と、皮も餡もまったく異なる2 種類の餃子たち。契約養豚場から冷蔵の状態で直送される「北海道なかしべつミルキーポーク」を使い、特に鮮度にこだわって仕込みを行っているといいます。皮にもこだわっており、毎日店内で小麦粉と水を練って生地を作り、一枚一枚丁寧に麺棒で皮を延ばして包んでいきます。テイクアウト専門ですが、焼きたてを味わうことも可能。散歩の途中に寄り道して、できたてをほおばるのはちょっとしたご褒美かもしれません。",
+        "tags": [
+          "all",
+          "food",
+          "shop"
+        ],
+        "image": "../images/観光地/焼小籠包 ぎょうざ 樹苞 六町本店.jpg",
+        "hours": "11:00～19:30",
+        "fee": "焼小籠包 659円〜",
+        "name_i18n": {
+          "ja": "焼小籠包 ぎょうざ 樹苞 六町本店",
+          "zh": "煎小笼包 饺子 树苞 六町本店",
+          "en": "Kibo (Yaki-xiaolongbao)",
+          "ko": "기보"
+        },
+        "desc_i18n": {
+          "ja": "バックパックを背負って世界を旅したとき、上海で出会った小籠包に心を奪われたという店主の石黒貴士さん。やがて日本の中華料理店や本場上海で腕を磨き、北千住で焼小籠包の屋台をスタート。そして現在の足立区一ツ家に、テイクアウト専門の店を構えました。主要メニューは焼小籠包と、皮も餡もまったく異なる2 種類の餃子たち。契約養豚場から冷蔵の状態で直送される「北海道なかしべつミルキーポーク」を使い、特に鮮度にこだわって仕込みを行っているといいます。皮にもこだわっており、毎日店内で小麦粉と水を練って生地を作り、一枚一枚丁寧に麺棒で皮を延ばして包んでいきます。テイクアウト専門ですが、焼きたてを味わうことも可能。散歩の途中に寄り道して、できたてをほおばるのはちょっとしたご褒美かもしれません。",
+          "zh": "背着背包周游世界时，在上海遇见的小笼包让店主石黑贵士一见倾心。之后在日本的中餐馆和上海当地磨练技艺，在北千住开始了烤小笼包的小摊，如今在足立区一ツ家开设了外带专门店。主要菜单是烤小笼包，以及饼皮和馅料完全不同的两种饺子。使用从签约养猪场冷藏直送的\"北海道中標津MILKY猪肉\"，尤其讲究鲜度地进行备料。饼皮也很讲究，每天在店内揉制面粉和水做面团，一张一张用擀面杖精心擀开再包制。虽然是外带专门店，也能尝到现烤的。散步途中顺路，大口品尝刚出炉的，或许是一份小小的犒赏。",
+          "en": "Owner Ishiguro Takashi fell for xiaolongbao when he met it in Shanghai while backpacking the world. He sharpened his craft at Japanese Chinese restaurants and in Shanghai itself, started a grilled-xiaolongbao stand in Kitasenju, and now runs a takeout-only shop in Adachi's Hitotsuya. The main menu: grilled xiaolongbao and two kinds of gyoza with completely different skins and fillings. The \"Hokkaido Nakashibetsu Milky Pork,\" cold-chained direct from a contract farm, is prepped with an obsession for freshness. The skins, too, are kneaded in-house daily from flour and water, each rolled thin with a rolling pin and wrapped by hand. Though takeout-only, you can enjoy them fresh-grilled. Detouring on a walk to bite into them just-made might be a little reward.",
+          "ko": "배낭을 메고 세계를 여행할 때 상하이에서 만난 샤오룽바오에 마음을 빼앗겼다는 주인장 이시구로 타카시 씨. 이윽고 일본의 중화 요리점과 본토 상하이에서 솜씨를 갈고닦아 기타센쥬에서 구운 샤오룽바오 포장마차를 시작했어요. 그리고 지금의 아다치구 히토츠야에 테이크아웃 전문점을 열었어요. 주요 메뉴는 구운 샤오룽바오와 껍질도 속도 완전히 다른 2종의 교자. 계약 양돈장에서 냉장 상태로 직송되는 '홋카이도 나카시베츠 밀키 포크'를 쓰고 특히 신선도에 집착해 손질한다고 해요. 껍질에도 집착해서 매일 매장에서 밀가루와 물을 반죽해 밀방망이로 한 장 한 장 정성껏 밀어 빚어요. 테이크아웃 전문이지만 갓 구운 것을 맛볼 수도 있어요. 산책길에 들러 갓 나온 것을 베어 물면 조그만 보상이 될지도 몰라요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～19:30",
+          "zh": "11:00～19:30",
+          "en": "11:00～19:30",
+          "ko": "11:00～19:30"
+        },
+        "fee_i18n": {
+          "ja": "焼小籠包 659円〜",
+          "zh": "烤小笼包 659日元起",
+          "en": "Pan-fried xiaolongbao from ¥659",
+          "ko": "군만두 샤오롱바오 659엔~"
+        },
+        "address": "東京都足立区一ツ家2-22-4",
+        "menu": [
+          {
+            "item": "焼小籠包（4個）",
+            "price": "659円",
+            "cover": "../images/観光地/焼小籠包 ぎょうざ 樹苞 六町本店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "お城餃子",
+            "price": "699円",
+            "cover": "../images/観光地/焼小籠包 ぎょうざ 樹苞 六町本店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "焼小籠包（4個）",
+            "zh": "烤小笼包（4个）",
+            "en": "Pan-fried xiaolongbao (4 pcs)",
+            "ko": "군만두 샤오롱바오 (4개)"
+          },
+          {
+            "ja": "お城餃子",
+            "zh": "城饺",
+            "en": "Castle gyoza",
+            "ko": "오시로 교자"
+          }
+        ],
+        "distSource": "https://kibou-tutumu.com/"
+      },
+      "after": {
+        "name": "焼小籠包 ぎょうざ 樹苞 六町本店",
+        "coord": [
+          35.7829366,
+          139.8135567
+        ],
+        "dist": "つくばエクスプレス六町駅から徒歩約10分",
+        "desc": "バックパックを背負って世界を旅したとき、上海で出会った小籠包に心を奪われたという店主の石黒貴士さん。やがて日本の中華料理店や本場上海で腕を磨き、北千住で焼小籠包の屋台をスタート。そして現在の足立区一ツ家に、テイクアウト専門の店を構えました。主要メニューは焼小籠包と、皮も餡もまったく異なる2 種類の餃子たち。契約養豚場から冷蔵の状態で直送される「北海道なかしべつミルキーポーク」を使い、特に鮮度にこだわって仕込みを行っているといいます。皮にもこだわっており、毎日店内で小麦粉と水を練って生地を作り、一枚一枚丁寧に麺棒で皮を延ばして包んでいきます。テイクアウト専門ですが、焼きたてを味わうことも可能。散歩の途中に寄り道して、できたてをほおばるのはちょっとしたご褒美かもしれません。",
+        "tags": [
+          "all",
+          "food",
+          "shop"
+        ],
+        "image": "../images/観光地/焼小籠包 ぎょうざ 樹苞 六町本店.jpg",
+        "hours": "11:00～19:30（公式サイト）、月・火曜の営業は公式通販案内と相違あり・要確認",
+        "name_i18n": {
+          "ja": "焼小籠包 ぎょうざ 樹苞 六町本店",
+          "zh": "煎小笼包 饺子 树苞 六町本店",
+          "en": "Kibo (Yaki-xiaolongbao)",
+          "ko": "기보"
+        },
+        "desc_i18n": {
+          "ja": "バックパックを背負って世界を旅したとき、上海で出会った小籠包に心を奪われたという店主の石黒貴士さん。やがて日本の中華料理店や本場上海で腕を磨き、北千住で焼小籠包の屋台をスタート。そして現在の足立区一ツ家に、テイクアウト専門の店を構えました。主要メニューは焼小籠包と、皮も餡もまったく異なる2 種類の餃子たち。契約養豚場から冷蔵の状態で直送される「北海道なかしべつミルキーポーク」を使い、特に鮮度にこだわって仕込みを行っているといいます。皮にもこだわっており、毎日店内で小麦粉と水を練って生地を作り、一枚一枚丁寧に麺棒で皮を延ばして包んでいきます。テイクアウト専門ですが、焼きたてを味わうことも可能。散歩の途中に寄り道して、できたてをほおばるのはちょっとしたご褒美かもしれません。",
+          "zh": "背着背包周游世界时，在上海遇见的小笼包让店主石黑贵士一见倾心。之后在日本的中餐馆和上海当地磨练技艺，在北千住开始了烤小笼包的小摊，如今在足立区一ツ家开设了外带专门店。主要菜单是烤小笼包，以及饼皮和馅料完全不同的两种饺子。使用从签约养猪场冷藏直送的\"北海道中標津MILKY猪肉\"，尤其讲究鲜度地进行备料。饼皮也很讲究，每天在店内揉制面粉和水做面团，一张一张用擀面杖精心擀开再包制。虽然是外带专门店，也能尝到现烤的。散步途中顺路，大口品尝刚出炉的，或许是一份小小的犒赏。",
+          "en": "Owner Ishiguro Takashi fell for xiaolongbao when he met it in Shanghai while backpacking the world. He sharpened his craft at Japanese Chinese restaurants and in Shanghai itself, started a grilled-xiaolongbao stand in Kitasenju, and now runs a takeout-only shop in Adachi's Hitotsuya. The main menu: grilled xiaolongbao and two kinds of gyoza with completely different skins and fillings. The \"Hokkaido Nakashibetsu Milky Pork,\" cold-chained direct from a contract farm, is prepped with an obsession for freshness. The skins, too, are kneaded in-house daily from flour and water, each rolled thin with a rolling pin and wrapped by hand. Though takeout-only, you can enjoy them fresh-grilled. Detouring on a walk to bite into them just-made might be a little reward.",
+          "ko": "배낭을 메고 세계를 여행할 때 상하이에서 만난 샤오룽바오에 마음을 빼앗겼다는 주인장 이시구로 타카시 씨. 이윽고 일본의 중화 요리점과 본토 상하이에서 솜씨를 갈고닦아 기타센쥬에서 구운 샤오룽바오 포장마차를 시작했어요. 그리고 지금의 아다치구 히토츠야에 테이크아웃 전문점을 열었어요. 주요 메뉴는 구운 샤오룽바오와 껍질도 속도 완전히 다른 2종의 교자. 계약 양돈장에서 냉장 상태로 직송되는 '홋카이도 나카시베츠 밀키 포크'를 쓰고 특히 신선도에 집착해 손질한다고 해요. 껍질에도 집착해서 매일 매장에서 밀가루와 물을 반죽해 밀방망이로 한 장 한 장 정성껏 밀어 빚어요. 테이크아웃 전문이지만 갓 구운 것을 맛볼 수도 있어요. 산책길에 들러 갓 나온 것을 베어 물면 조그만 보상이 될지도 몰라요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～19:30（公式サイト）、月・火曜の営業は公式通販案内と相違あり・要確認",
+          "zh": "11:00～19:30（官网），周一、二营业资料与官方网店有冲突，须确认",
+          "en": "11:00–19:30 (official site); Mon/Tue schedule conflicts with official online shop, confirm",
+          "ko": "11:00~19:30(공식 사이트), 월·화요일 영업은 공식 온라인몰과 상이하여 확인 필요"
+        },
+        "address": "東京都足立区一ツ家2-22-4",
+        "menu": [
+          {
+            "item": "焼小籠包",
+            "cover": "../images/観光地/焼小籠包 ぎょうざ 樹苞 六町本店.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://kibou-tutumu.com/product/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "お城餃子",
+            "cover": "../images/観光地/焼小籠包 ぎょうざ 樹苞 六町本店.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://kibou-tutumu.com/product/",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "焼小籠包",
+            "zh": "生煎小笼包",
+            "en": "Pan-fried xiaolongbao",
+            "ko": "구운 샤오롱바오"
+          },
+          {
+            "ja": "お城餃子",
+            "zh": "城饺",
+            "en": "Castle gyoza",
+            "ko": "오시로 교자"
+          }
+        ],
+        "distSource": "https://kibou-tutumu.com/",
+        "visitNotes": [
+          {
+            "text": "持ち帰り専門、注文予約可、専用駐車場あり。公式サイトは月・火休（祝日営業・翌水休）、公式通販は月10:00～19:00、火～日11:00～19:30と記載。来店前に確認。焼小籠包・お城餃子の品名は公式確認済み、店頭価格と個数は未確認。通販価格は店頭価格として使用しない。",
+            "i18n": {
+              "ja": "持ち帰り専門、注文予約可、専用駐車場あり。公式サイトは月・火休（祝日営業・翌水休）、公式通販は月10:00～19:00、火～日11:00～19:30と記載。来店前に確認。焼小籠包・お城餃子の品名は公式確認済み、店頭価格と個数は未確認。通販価格は店頭価格として使用しない。",
+              "zh": "仅外带，可预约订购，有专用停车位。官网列周一、二休（节假日营业、随后周三休），官方网店则列周一10:00～19:00、周二至日11:00～19:30，到店前确认。生煎小笼包及城饺品名已核实，店头价和份量未核实；不以网店价代替。",
+              "en": "Takeaway only; advance orders and customer parking available. Official site lists Mon/Tue closed (holiday exceptions); official online shop instead lists Mon 10:00–19:00 and Tue–Sun 11:00–19:30. Confirm before visiting. Both product names are verified; in-store prices and portions are not. Online prices are not store prices.",
+              "ko": "포장 전문, 주문 예약 및 고객 주차 가능. 공식 사이트는 월·화 휴무(공휴일 예외), 공식 온라인몰은 월 10:00~19:00, 화~일 11:00~19:30으로 안내. 방문 전 확인. 두 상품명은 공식 확인, 매장 가격·수량 미확인. 온라인 가격을 매장 가격으로 사용하지 않음."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://kibou-tutumu.com/product/",
+        "https://kibou-tutumu.com/store/",
+        "https://kibou-japan.com/"
+      ],
+      "reason": "Both named items verified by official product listing without in-store prices or portion counts. Official online shop lists 6-piece prices but cannot apply to shop; remove two unsupported prices and unverified 4-piece count. Keep historical dist and distSource unchanged; official sources conflict on weekly schedule."
+    }
+  ]
+}

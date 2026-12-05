@@ -84,8 +84,8 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(data.spots.length,501);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,379);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,131);
- assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,80);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,136);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,74);
 });
 
 
@@ -195,4 +195,9 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
  test('batch35 official Fuji and Daichi prices and TAVETALINA visit conditions',()=>{
  const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_35.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole,m.imageDisclosure]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole,m.imageDisclosure]));assert.equal(s.fee,undefined);assert.equal(s.visitNotes.length,(r.before.visitNotes||[]).length+1);}
  const f=find('北千住fuji');assert.deepEqual(f.menu.map(m=>m.price),['1,980円（税込）','1,480円（税込）','6,000円（税込）']);assert.ok(f.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));const d=find('寿司と炭火 大地');assert.deepEqual(d.menu.map(m=>m.price),['1,620円（税込・テイクアウト）',undefined,undefined]);assert.match(d.address,/101/);const t=find('TAVETALINA');assert.ok(t.menu.every(m=>m.price===undefined));assert.match(t.hours,/火曜休/);assert.match(t.dist,/3分/);
+ });
+
+ test('batch36 Kuku official prices and conflicting shop schedules',()=>{
+ const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_36.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole,m.imageDisclosure]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole,m.imageDisclosure]));assert.equal(s.fee,undefined);assert.equal(s.visitNotes.length,(r.before.visitNotes||[]).length+1);}
+ const k=find('路地裏 久九');assert.deepEqual(k.menu.map(m=>m.price),['940円','1,100円','2,000円〜']);assert.ok(k.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));assert.equal(k.menu[0].item,'地鶏のから揚げ');const y=find('煮干し中華そば 山形屋');assert.deepEqual(y.menu.map(m=>m.price),['1,000円',undefined]);assert.ok(y.menu.every(m=>m.sourceType!=='official'));assert.match(y.visitNotes.at(-1).text,/参考価格/);const b=find('焼小籠包 ぎょうざ 樹苞 六町本店');assert.ok(b.menu.every(m=>m.price===undefined&&m.sourceType==='official'&&m.sourceUrl));assert.equal(b.menu[0].item,'焼小籠包');assert.match(b.hours,/相違/);
  });
