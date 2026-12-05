@@ -7,7 +7,7 @@ const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
 const data=JSON.parse(read('data/core/tourism_data.json'));
 const find=name=>{const x=data.spots.find(s=>s.name===name);assert.ok(x,name);return x;};
 test('redundant visit times removed without losing opening hours',()=>{for(const name of ["LUMINE 北千住","北千住丸井 (Marui)","千住街の駅","サンシャインシティ (Sunshine City)","西武百貨店 池袋本店","東武百貨店 池袋店","アニメイト 池袋本店","LaLa Terrace 南千住","Bivi 南千住","LUMINE 池袋","ポケモンセンターMEGA TOKYO","池袋PARCO","ジャギ飯店"]){const x=find(name);assert.ok(x.hours,name);assert.ok(x.hours_i18n,name);assert.equal(x.bestTime,undefined,name);assert.equal(x.bestTime_i18n,undefined,name);}});
-test('duplicate fees removed without losing menus',()=>{for(const name of ["甘味処 なごみ庵","喜田家 梅島店","煮干し中華そば 山形屋","びあマ北千住","ジャギ飯店"]){const x=find(name);assert.equal(x.fee,undefined,name);assert.equal(x.fee_i18n,undefined,name);assert.ok(Array.isArray(x.menu)&&x.menu.length>0,name);if(name!=="びあマ北千住")assert.ok(x.menu.some(m=>m.price),name);else {assert.ok(x.menu.every(m=>m.price===undefined),name);assert.match(x.hours,/営業状況未確認/);const archived=JSON.parse(read("data/core/tourism_global_staging_g0_g1_g2_09.json")).records.find(r=>r.name===name);assert.ok(archived);assert.equal(archived.before.menu.length,x.menu.length);assert.ok(archived.before.menu.every(m=>m.price));assert.deepEqual(x.menu,archived.before.menu.map(({price,...m})=>m));assert.deepEqual(x.menu_i18n,archived.before.menu_i18n);assert.deepEqual(x,archived.after);}assert.equal(x.menu.length,x.menu_i18n.length,name);}assert.ok(find('大谷田温泉明神の湯').fee);assert.ok(find('足立の花火').bestTime);});
+test('duplicate fees removed without losing menus',()=>{for(const name of ["甘味処 なごみ庵","喜田家 梅島店","煮干し中華そば 山形屋","びあマ北千住"]){const x=find(name);assert.equal(x.fee,undefined,name);assert.equal(x.fee_i18n,undefined,name);assert.ok(Array.isArray(x.menu)&&x.menu.length>0,name);if(name!=="びあマ北千住")assert.ok(x.menu.some(m=>m.price),name);else {assert.ok(x.menu.every(m=>m.price===undefined),name);assert.match(x.hours,/営業状況未確認/);const archived=JSON.parse(read("data/core/tourism_global_staging_g0_g1_g2_09.json")).records.find(r=>r.name===name);assert.ok(archived);assert.equal(archived.before.menu.length,x.menu.length);assert.ok(archived.before.menu.every(m=>m.price));assert.deepEqual(x.menu,archived.before.menu.map(({price,...m})=>m));assert.deepEqual(x.menu_i18n,archived.before.menu_i18n);assert.deepEqual(x,archived.after);}assert.equal(x.menu.length,x.menu_i18n.length,name);}const jagi=find('ジャギ飯店');const review=JSON.parse(read('data/core/tourism_entity_review_batches13_16.json')).records.find(r=>r.name===jagi.name);assert.equal(review.before.fee,undefined);assert.match(review.after.fee,/^予算/);assert.equal(jagi.fee,review.after.fee);assert.deepEqual(jagi.fee_i18n,review.after.fee_i18n);assert.ok(jagi.menu.some(m=>m.price));assert.equal(jagi.menu.length,jagi.menu_i18n.length);assert.ok(find('大谷田温泉明神の湯').fee);assert.ok(find('足立の花火').bestTime);});
 test('bundles synchronized',()=>{assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);const w={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),w);assert.equal(JSON.stringify(w.window.RAILWAY_TOURISM),JSON.stringify(data));});
 
 test('reviewed workshop location and access information stays consistent',()=>{
@@ -19,12 +19,23 @@ test('reviewed workshop location and access information stays consistent',()=>{
 });
 
 
+
+// 第14批并发配图合并：逐条保留历史记录，验证后继链而非放宽原断言。
+const batch14=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_14.json'));
+function assertArchivedCurrent(r,s) {
+ const successor=batch14.records.find(x=>x.name===r.after.name);
+ if(successor){assert.deepEqual(successor.before,r.after);assert.deepEqual(s,successor.after);}
+ else assert.deepEqual(s,r.after);
+ assert.deepEqual(r.after.coord,r.before.coord);
+ assert.deepEqual(r.after.menu.map(m=>[m.img,m.cover]),r.before.menu.map(m=>[m.img,m.cover]));
+}
+
 test('batch11 published prices and unsupported legacy prices',()=>{
  const archive=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_11.json'));
  for(const [name,prices] of [['SOBA CAFE IKEMORI 赤坂',['1,200円（税込）','1,400円（税込）','1,600円（税込）']],['食堂ソラノシタ',['770円（税込）','935円（税込）','880円（税込）','1,100円（税込）','1,485円（税込）']]]){
   const s=find(name);assert.deepEqual(s.menu.map(m=>m.price),prices);assert.ok(s.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.verifiedAt));assert.equal(s.fee,undefined);assert.equal(s.fee_i18n,undefined);assert.equal(s.menu.length,s.menu_i18n.length);
  }
- const kan=find('神田まつや');assert.ok(kan.menu.every(m=>m.price===undefined&&!m.sourceType));assert.ok(kan.fee);for(const r of archive.records){const s=find(r.after.name);const successor=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_12.json')).records.find(x=>x.name===r.name);if(successor){assert.deepEqual(successor.before,r.after);assert.deepEqual(s,successor.after);}else assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.deepEqual(s.menu.map(m=>[m.img,m.cover]),r.before.menu.map(m=>[m.img,m.cover]));}
+ const kan=find('神田まつや');assert.ok(kan.menu.every(m=>m.price===undefined&&!m.sourceType));assert.ok(kan.fee);for(const r of archive.records){const s=find(r.after.name);const successor=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_12.json')).records.find(x=>x.name===r.name);if(successor){assert.deepEqual(successor.before,r.after);assertArchivedCurrent(successor,s);}else assertArchivedCurrent(r,s);assert.deepEqual(r.after.coord,r.before.coord);assert.deepEqual(r.after.menu.map(m=>[m.img,m.cover]),r.before.menu.map(m=>[m.img,m.cover]));}
  const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));const w={window:{}};vm.runInNewContext(read('js/tourism-type.js'),w);const shops=data.spots.filter(s=>w.window.TourismType.getSpotType(s)==='shop');assert.equal(audit.shops.length,shops.length);for(const s of shops){const e=audit.shops.find(x=>x.name===s.name);const official=(s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl);assert.ok(e,s.name);assert.equal(e.officialItems,official.length,s.name);assert.equal(e.legacyItems,(s.menu||[]).length-official.length,s.name);assert.equal(e.visitorNotes,(s.visitNotes||[]).length,s.name);}
 });
 
@@ -33,7 +44,7 @@ test('batch12 primary-source correction and unsupported legacy prices',()=>{
  const archive=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_12.json'));
  const soba=find('SOBA CAFE IKEMORI 赤坂');assert.deepEqual(soba.menu.map(m=>m.price),['1,200円（税込）','1,400円（税込）','1,600円（税込）']);
  const k=find('下町グルメ食堂 勝めし屋');assert.ok(k.menu.every(m=>m.price===undefined&&!m.sourceType));assert.equal(k.fee,undefined);assert.equal(k.fee_i18n,undefined);assert.match(k.hours,/17:00～22:00/);assert.equal(k.menu.length,k.menu_i18n.length);
- for(const r of archive.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.deepEqual(s.menu.map(m=>[m.img,m.cover]),r.before.menu.map(m=>[m.img,m.cover]));}
+ for(const r of archive.records){const s=find(r.name);assertArchivedCurrent(r,s);}
 });
 
 
@@ -42,5 +53,37 @@ test('batch13 published Mercury menu and cautious closure review',()=>{
  const mercury=find('如水会館 カフェ&パブ マーキュリー');assert.deepEqual(mercury.menu.map(m=>m.price),['770円（税込）','1,750円（税込）','2,300円（税込）']);assert.ok(mercury.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.verifiedAt));assert.equal(mercury.fee,undefined);
  for(const name of ['東京華山椒','Cielo Azzurro']){const s=find(name);assert.ok(s.menu.every(m=>m.price===undefined&&!m.sourceType));assert.equal(s.fee,undefined);assert.equal(s.fee_i18n,undefined);assert.equal(s.menu.length,s.menu_i18n.length);}
  assert.match(find('Cielo Azzurro').hours,/営業状況未確認/);assert.ok(find('Cielo Azzurro').businessStatus!=='reported_closed');assert.equal(find('東京華山椒').bestTime,undefined);
- for(const r of archive.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.deepEqual(s.menu.map(m=>[m.img,m.cover]),r.before.menu.map(m=>[m.img,m.cover]));}
+ for(const r of archive.records){const s=find(r.name);assertArchivedCurrent(r,s);}
+});
+
+test('第14批合并只重放配图字段及独立预算，保留全部事实审计',()=>{
+ assert.equal(batch14.records.length,15);
+ let fields=0,items=0;
+ for(const r of batch14.records){
+  assert.deepEqual(find(r.name),r.after);
+  const copy=JSON.parse(JSON.stringify(r.before));
+  const changedItems=new Set();
+  for(const d of r.changes){
+   let target=copy,original=r.before,source=r.main;
+   if(d.menuIndex!==undefined){
+    assert.ok(['img','cover','coverRole'].includes(d.field));
+    target=copy.menu[d.menuIndex];original=r.before.menu[d.menuIndex];source=r.main.menu[d.menuIndex];
+    assert.equal(source.item,d.item);assert.equal(original.item,target.item);
+    changedItems.add(d.menuIndex);fields++;
+   }else{
+    assert.ok(['image','imageSource'].includes(d.field)||r.name==='ジャギ飯店'&&['fee','fee_i18n'].includes(d.field));
+   }
+   assert.deepEqual(original[d.field]??null,d.before);
+   assert.deepEqual(source[d.field]??null,d.after);
+   if(d.after===null)delete target[d.field];else target[d.field]=d.after;
+  }
+  items+=changedItems.size;
+  assert.deepEqual(copy,r.after);
+ }
+ assert.equal(fields,69);assert.equal(items,23);
+ assert.equal(data.spots.length,502);
+ const itemsAll=data.spots.flatMap(s=>s.menu||[]);
+ assert.equal(itemsAll.length,385);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,93);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,232);
 });

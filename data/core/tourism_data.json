@@ -2620,12 +2620,14 @@
         {
           "item": "うな重（小）",
           "price": "6,000円",
-          "img": "../images/料理/尾花（Obana）うなぎ料理_0_うな重（小）.jpg"
+          "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "うな重（大）",
           "price": "7,000円",
-          "img": "../images/料理/尾花（Obana）うなぎ料理_1_うな重（大）.jpg"
+          "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "白焼",
@@ -2635,7 +2637,8 @@
         {
           "item": "蒲焼（小）",
           "price": "5,600円",
-          "img": "../images/料理/尾花（Obana）うなぎ料理_3_蒲焼（小）.jpg"
+          "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "蒲焼（大）",
@@ -15832,7 +15835,8 @@
           "ko": "플로레종 라즈베리 무스"
         }
       ],
-      "recommendationReviewedAt": "2026-11-03"
+      "recommendationReviewedAt": "2026-11-03",
+      "imageSource": "https://findmy.tokyo/challenge/303"
     },
     {
       "name": "林泉寺（縛られ地蔵尊）",
@@ -16506,34 +16510,38 @@
         {
           "item": "オムライス",
           "price": "1,408円",
-          "img": "../images/料理/浅草聚楽_0_オムライス.jpg",
           "sourceType": "official",
           "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "cover": "../images/観光地/浅草聚楽.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "オムハヤシ",
           "price": "1,628円",
-          "img": "../images/料理/浅草聚楽_1_オムハヤシ.jpg",
           "sourceType": "official",
           "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "cover": "../images/観光地/浅草聚楽.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "100％ビーフダブルハンバーグ",
           "price": "1,738円",
-          "img": "../images/料理/浅草聚楽_2_100％ビーフダブルハンバーグ.jpg",
           "sourceType": "official",
           "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "cover": "../images/観光地/浅草聚楽.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "海老フライ",
           "price": "1,925円",
-          "img": "../images/料理/浅草聚楽_3_海老フライ.jpg",
           "sourceType": "official",
           "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "cover": "../images/観光地/浅草聚楽.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "大人のお子様ランチ",
@@ -16546,10 +16554,11 @@
         {
           "item": "うな重セット",
           "price": "3,850円",
-          "img": "../images/料理/浅草聚楽_5_うな重セット.jpg",
           "sourceType": "official",
           "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "cover": "../images/観光地/浅草聚楽.jpg",
+          "coverRole": "shop"
         }
       ],
       "menu_i18n": [
@@ -17239,18 +17248,20 @@
         {
           "item": "オムライス",
           "price": "2,000円",
-          "img": "../images/料理/にっぽんの洋食 赤坂 津つ井_0_オムライス.jpg",
           "sourceType": "official",
           "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "cover": "../images/観光地/にっぽんの洋食 赤坂 津つ井.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "ハンバーグ",
           "price": "2,860円",
-          "img": "../images/料理/にっぽんの洋食 赤坂 津つ井_1_ハンバーグ.jpg",
           "sourceType": "official",
           "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "cover": "../images/観光地/にっぽんの洋食 赤坂 津つ井.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "ビーフシチュー",
@@ -21670,10 +21681,11 @@
         {
           "item": "マグロマート盛り（1人前）",
           "price": "1,180円（税抜・2人前から）",
-          "img": "../images/料理/マグロマート_0_マグロマート盛り（1人前）.jpg",
           "sourceType": "official",
           "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13236734/dtlmenu/",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "cover": "../images/観光地/マグロマート.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "マグロユッケ",
@@ -22335,10 +22347,11 @@
         {
           "item": "ムルギーランチ",
           "price": "1,600円",
-          "img": "../images/料理/ナイルレストラン_0_ムルギーランチ.jpg",
           "sourceType": "official",
           "sourceUrl": "https://www.ginza-nair.com/menu",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "cover": "../images/観光地/ナイルレストラン.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "チキンマサラ",
@@ -23004,7 +23017,8 @@
             "ko": "아이부터 노인까지 참가 가능"
           }
         }
-      ]
+      ],
+      "imageSource": "https://findmy.tokyo/challenge/228"
     },
     {
       "name": "東京SOBOKU二胡スクール",
@@ -24023,7 +24037,6 @@
         "all",
         "shopping"
       ],
-      "image": "../images/観光地/M’amour（マムール）.jpg",
       "hours": "12:00～18:00（月火は要予約／金土日は通常営業・水木休）",
       "fee": "商品により異なる（掲載商品例1,760円～）",
       "name_i18n": {
@@ -27368,7 +27381,8 @@
         },
         {
           "item": "ばら売りキャラメル",
-          "img": "../images/料理/上川口屋（かみかわぐちや）_2_ばら売りキャラメル.jpg"
+          "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "ふうせんガム",
@@ -28279,7 +28293,8 @@
         },
         {
           "item": "大人のわかめおむすび",
-          "img": "../images/料理/TEMARU OMUSUBI STAND_3_大人のわかめおむすび.jpg"
+          "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "ツナマヨとかつお節の佃煮おむすび",
@@ -28591,12 +28606,14 @@
         {
           "item": "チキンソースカツ丼",
           "price": "1,100円",
-          "img": "../images/料理/キッチンフライパン_1_チキンソースカツ丼.jpg"
+          "cover": "../images/観光地/キッチンフライパン.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "ロースソースカツ丼",
           "price": "1,100円",
-          "img": "../images/料理/キッチンフライパン_2_ロースソースカツ丼.jpg"
+          "cover": "../images/観光地/キッチンフライパン.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "ロースカツカレー",
@@ -28606,7 +28623,8 @@
         {
           "item": "特大ロースソースカツ丼",
           "price": "1,400円",
-          "img": "../images/料理/キッチンフライパン_4_特大ロースソースカツ丼.jpg"
+          "cover": "../images/観光地/キッチンフライパン.jpg",
+          "coverRole": "shop"
         }
       ],
       "menu_i18n": [
@@ -32088,7 +32106,8 @@
         },
         {
           "item": "ロースカツ定食",
-          "img": "../images/料理/下町グルメ食堂 勝めし屋_4_ロースカツ定食.jpg"
+          "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+          "coverRole": "shop"
         }
       ],
       "menu_i18n": [
@@ -33462,18 +33481,20 @@
         {
           "item": "究極のノーマル炒飯",
           "price": "957円",
-          "img": "../images/料理/ジャギ飯店_3_元祖ジャギ炒飯.jpg",
           "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
           "sourceType": "official",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "cover": "../images/観光地/ジャギ飯店.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "金玉黒炒飯",
           "price": "1,089円",
-          "img": "../images/料理/ジャギ飯店_4_金玉黒炒飯.jpg",
           "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
           "sourceType": "official",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "cover": "../images/観光地/ジャギ飯店.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "ジャギ台湾",
@@ -33545,7 +33566,14 @@
           "ko": "중화 난만 코스(2시간 음료 무제한, 3명 이상)"
         }
       ],
-      "recommendationReviewedAt": "2026-12-05"
+      "recommendationReviewedAt": "2026-12-05",
+      "fee": "予算3,000～3,999円程度（店舗掲載情報）",
+      "fee_i18n": {
+        "ja": "予算3,000～3,999円程度（店舗掲載情報）",
+        "zh": "预算约3000–3999日元（店家刊载）",
+        "en": "Approx. ¥3,000–3,999 per person (listed budget)",
+        "ko": "예산 약 3,000~3,999엔(매장 게재 정보)"
+      }
     },
     {
       "name": "餃子たけし",
@@ -34025,10 +34053,11 @@
         {
           "item": "あだち菜うどん（ごぼう天ぷら付）",
           "price": "770円（税込）",
-          "img": "../images/料理/食堂ソラノシタ_0_あだち菜うどん（ごぼう天ぷら付）.jpg",
           "sourceType": "official",
           "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
-          "verifiedAt": "2026-12-06"
+          "verifiedAt": "2026-12-06",
+          "cover": "../images/観光地/食堂ソラノシタ.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "本日の給食",
@@ -35321,7 +35350,8 @@
         {
           "item": "プレーンベーグル",
           "price": "380円",
-          "img": "../images/料理/AREUM BAGEL 北千住店_92_プレーンベーグル.jpg"
+          "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+          "coverRole": "shop"
         },
         {
           "item": "抹茶あんこ餅",
@@ -35331,7 +35361,8 @@
         {
           "item": "ドバイチョコ",
           "price": "750円",
-          "img": "../images/料理/AREUM BAGEL 北千住店_91_ドバイチョコ.jpg"
+          "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+          "coverRole": "shop"
         }
       ],
       "menu_i18n": [

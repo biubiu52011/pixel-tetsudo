@@ -141,9 +141,16 @@ test('Toei 8500 alternative and 8501 Yamabuki share no numbered artwork authoriz
 test('pure inventory references retain scope without runtime authorization',()=>{
  const ids=new Set(['Isumi','HitachinakaMinato','WataraseKeikoku','Moka','OaraiKashima']);
  const regional=rows.filter(a=>(a.inventoryPureNumberBands||[]).some(g=>ids.has(g.lineId)));
- assert.equal(regional.length,7);
+ assert.equal(regional.length,8);
  assert.equal(regional.reduce((sum,a)=>sum+(a.inventoryPureNumberBands||[])
-   .filter(g=>ids.has(g.lineId)).reduce((s,g)=>s+g.bounds.length,0),0),18);
+   .filter(g=>ids.has(g.lineId)).reduce((s,g)=>s+g.bounds.length,0),0),21);
+ const wkt500=get('/わたらせ渓谷鉄道_WKT-500形.png');
+ assert.ok(regional.includes(wkt500));
+ assert.deepEqual(wkt500.inventoryPureNumberBands.map(({lineId,suffix,bounds})=>({lineId,suffix,bounds})),[
+   {lineId:'WataraseKeikoku',suffix:'D',bounds:[
+     {from:'0710',to:'0731'},{from:'0750',to:'0763'},{from:'0773',to:'0773'}
+   ]}
+ ]);
  for(const a of regional){
    assert.equal(a.status,'pure_number_reference_only_not_runtime_authorized');
    assert.equal(a.directNumberRules.length,0);
