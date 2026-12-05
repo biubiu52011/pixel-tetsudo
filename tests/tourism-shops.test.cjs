@@ -185,6 +185,8 @@ test('recommendations and practical visit notes are separate and generated snaps
   let shopPhotoProductCount = 0;
   let illustratedProductCount = 0;
   let textOnlyProductCount = 0;
+  const removedIllustrations = new Set(['みたらし団子','きんつば','どら焼き','千住小町']);
+  let removedIllustrationCount = 0;
   let sourceBackedCount = 0;
   for (const spot of merchants) {
     assert.ok(!Object.prototype.hasOwnProperty.call(spot, 'tips'), spot.name + ' keeps legacy tips');
@@ -218,8 +220,15 @@ test('recommendations and practical visit notes are separate and generated snaps
             spot.name + ' has a broken product/experience image path: ' + mediaPath);
         }
         if (!mediaPath) {
-          assert.ok(item.sourceUrl, spot.name + ' text-only item needs source evidence');
-          textOnlyProductCount++;
+          if (item.imageStatus === 'removed') {
+            assert.equal(spot.name, '御菓子司 たから家');
+            assert.ok(removedIllustrations.delete(item.item), 'only the four documented removed illustrations may use this legacy exception');
+            assert.ok(!item.cover && !item.img && !item.coverRole && !item.sourceUrl && !item.sourceType);
+            removedIllustrationCount++;
+          } else {
+            assert.ok(item.sourceUrl, spot.name + ' text-only item needs source evidence');
+            textOnlyProductCount++;
+          }
         } else if (item.img) {
           productPhotoCount++;
           const bytes = fs.readFileSync(path.resolve(__dirname, '..', mediaPath.replace(/^\.\.\//, '')));
@@ -243,8 +252,10 @@ test('recommendations and practical visit notes are separate and generated snaps
       }
     }
   }
-  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 375,
-    '375 active product records retain their image references');
+  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 371,
+    '371 active product records retain valid image references after four deleted illustrations');
+  assert.equal(removedIllustrationCount, 4);
+  assert.equal(removedIllustrations.size, 0);
   assert.equal(textOnlyProductCount, 10, 'reviewed items without images retain their source evidence');
   assert.equal(sourceBackedCount, 73, 'reviewed menu entries retain their official-source records');
   assert.equal(productPhotoCount, 73, '保留审计后仍有独立照片的 73 条菜品');
@@ -830,4 +841,14 @@ test('截图中的两家店使用同一推荐列表，真实菜品与占位数�
     assert.equal((html.match(/class="dp-dish-placeholder"/g)||[]).length,total-photos);
     assert.doesNotMatch(html,/dp-menu-carousel|dp-menu-mixed|dp-menu-row/);
   }
+});
+
+ test('たから家已删除的四张示意图使用骨架且不请求旧路径', () => {
+  const spot=JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name==='御菓子司 たから家');
+  assert.ok(spot);
+  const html=renderShop(spot);
+  assert.equal((html.match(/class="dp-dish-placeholder"/g)||[]).length,4);
+  assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,0);
+  assert.doesNotMatch(html,/たから家_\d+_.*?\.svg|data-gallery-idx="/);
+  assert.match(html,/情報未確認/);
 });
