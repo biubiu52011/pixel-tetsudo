@@ -564,7 +564,7 @@ test('tourism map loader references complete local assets and ends its loading s
   assert.match(core, /_tdEnsureMapLibs\(tryInit, _tdUseLeafletOnly\(\)\)/);
 });
 
-test('short menus use compact text rows and remove a redundant all-items dialog', () => {
+test('短菜单统一商品图片骨架且不创建多余弹窗', () => {
   const html = renderShop({
     name:'びあマ北千住', tags:['food','drink','shop'],
     hours:'月曜～土曜・祝前日14:00〜23:00（LO22:00）、日曜・祝日13:00〜22:00（LO21:00）※テイクアウトは閉店まで可',
@@ -576,8 +576,9 @@ test('short menus use compact text rows and remove a redundant all-items dialog'
     ]
   });
   assert.match(html, /dp-menu-list/);
-  assert.match(html, /dp-menu-row/);
-  assert.doesNotMatch(html, /dp-menu-carousel|dp-dish-thumb|dp-menu-modal|dp-menu-viewall/);
+  assert.equal((html.match(/class="dp-dish-thumb"/g)||[]).length,3);
+  assert.equal((html.match(/class="dp-dish-placeholder"/g)||[]).length,3);
+  assert.doesNotMatch(html, /dp-menu-carousel|dp-menu-mixed|dp-menu-row|dp-dish-img|dp-menu-modal|dp-menu-viewall/);
   assert.match(html, /dp-about--collapsible/);
   assert.match(html, /aria-expanded="false"/);
   assert.match(html, /営業時間/);
@@ -607,18 +608,22 @@ test('13 个以上推荐项保留无障碍弹窗且菜单不显示外链', () =>
   assert.match(html, /role="dialog" aria-modal="true"/);
   assert.match(html, /aria-label="閉じる"/);
   assert.match(html, /dp-menu-list/);
-  assert.doesNotMatch(html, /dp-dish-badge|dp-dish-thumb/);
+  assert.doesNotMatch(html, /dp-dish-badge|dp-dish-img/);
+  assert.equal((html.match(/class="dp-dish-thumb"/g)||[]).length,21);
+  assert.equal((html.match(/class="dp-dish-placeholder"/g)||[]).length,21);
   assert.doesNotMatch(html, /<a\b|example\.com\/menu/);
   assert.equal((html.match(/class="dp-dish-price"/g) || []).length, 21);
 });
 
-test('mixed menus keep real item photography separate from no-photo text entries', () => {
+test('混合菜单保留实拍与无图骨架的区别', () => {
   const html = renderShop({name:'Hybrid shop',tags:['drink'],menu:[
     {item:'Real picture',img:'../images/items/real.jpg',sourceUrl:'https://example.com/real',sourceType:'official'},
     {item:'Text only',cover:'../images/観光地/shop.jpg',coverRole:'shop'}
   ]});
-  assert.match(html, /class="dp-menu-mixed"/);
-  assert.doesNotMatch(html, /class="dp-menu-carousel"|class="dp-menu-list"/);
+  assert.match(html, /class="dp-menu-list"/);
+  assert.doesNotMatch(html, /dp-menu-carousel|dp-menu-mixed|dp-menu-row/);
+  assert.equal((html.match(/class="dp-dish-thumb"/g)||[]).length,2);
+  assert.equal((html.match(/class="dp-dish-placeholder"/g)||[]).length,1);
   assert.ok(html.includes('src="../images/items/real.jpg"'));
   assert.equal(html.includes('src="../images/観光地/shop.jpg"'),false);
   assert.doesNotMatch(html, /公式情報|dp-dish-source|example\.com\/real/);
@@ -635,8 +640,10 @@ test('interleaved nine-item recommendations preserve order and gallery mapping a
   const start = html.indexOf('<section class="dp-card dp-menu"');
   assert.ok(start >= 0);
   const section = html.slice(start,html.indexOf('</section>',start));
-  assert.equal((section.match(/class="dp-menu-mixed"/g)||[]).length,2);
-  assert.doesNotMatch(section,/dp-menu-carousel|class="dp-menu-list"|dp-menu-modal/);
+  assert.equal((section.match(/class="dp-menu-list"/g)||[]).length,2);
+  assert.doesNotMatch(section,/dp-menu-carousel|dp-menu-mixed|dp-menu-row|dp-menu-modal/);
+  assert.equal((section.match(/class="dp-dish-thumb"/g)||[]).length,9);
+  assert.equal((section.match(/class="dp-dish-placeholder"/g)||[]).length,3);
   assert.equal((section.match(/class="dp-dish-img"/g)||[]).length,6);
   assert.equal((section.match(/class="dp-dish-price"/g)||[]).length,9);
   assert.deepEqual([...section.matchAll(/class="dp-dish-name">([^<]+)/g)].map(m=>m[1]),
@@ -790,4 +797,37 @@ test('长短营业时间使用同一移动布局规则', () => {
   const css = source('css/tourism-shop.css');
   assert.match(css,/@media \(max-width: 640px\) \{[\s\S]*?\.dp-facts \{ grid-template-columns: minmax\(0, 1fr\); \}/);
   assert.doesNotMatch(css,/dp-facts--long-hours/);
+});
+
+test('所有图片组合共享商品布局，骨架非图片且无图库索引', () => {
+  const variants = [
+    [{item:'A',price:'100円'},{item:'B'}],
+    [{item:'A',price:'100円',img:'../images/a.jpg'},{item:'B',img:'../images/b.jpg'}],
+    [{item:'A',price:'100円',cover:'../images/a.jpg',coverRole:'illustration'},{item:'B',cover:'../images/shop.jpg',coverRole:'shop'}]
+  ];
+  for (const [i,menu] of variants.entries()) {
+    const html=renderShop({name:'Menu layout',menu});
+    assert.equal((html.match(/class="dp-dish"/g)||[]).length,2);
+    assert.equal((html.match(/class="dp-dish-thumb"/g)||[]).length,2);
+    assert.equal((html.match(/class="dp-dish-placeholder"/g)||[]).length,[2,0,1][i]);
+    assert.equal((html.match(/class="dp-dish-price"/g)||[]).length,1);
+    assert.equal((html.match(/data-gallery-idx="/g)||[]).length,[0,2,0][i]);
+    assert.doesNotMatch(html,/dp-menu-carousel|dp-menu-mixed|dp-menu-row|images\/shop\.jpg/);
+  }
+  const css=source('css/tourism-shop.css');
+  assert.match(css,/grid-template-columns: 72px minmax\(0, 1fr\) auto/);
+  assert.match(css,/width: 72px; height: 72px/);
+  assert.doesNotMatch(css,/dp-menu-carousel|dp-menu-mixed|dp-menu-row/);
+});
+test('截图中的两家店使用同一推荐列表，真实菜品与占位数量一致', () => {
+  const spots=JSON.parse(source('data/core/tourism_data.json')).spots;
+  for (const [name,total,photos] of [['千住の永見',6,1],['ジャギ飯店',7,0]]) {
+    const spot=spots.find(s=>s.name===name);
+    assert.ok(spot,name);
+    const html=renderShop(spot);
+    assert.equal((html.match(/class="dp-dish-thumb"/g)||[]).length,total);
+    assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,photos);
+    assert.equal((html.match(/class="dp-dish-placeholder"/g)||[]).length,total-photos);
+    assert.doesNotMatch(html,/dp-menu-carousel|dp-menu-mixed|dp-menu-row/);
+  }
 });

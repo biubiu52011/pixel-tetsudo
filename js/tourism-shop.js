@@ -11,7 +11,7 @@
   var C = window.TourismDetailCore;
   if (!C) { console.error('[TourismDetailShop] Core missing'); return; }
 
-  // 本模块只负责 UI：按屏幕宽度统一基础信息布局，推荐区按实际图片和数量呈现。
+  // 本模块只负责 UI：按屏幕宽度统一基础信息布局；推荐区共用固定图片位列表，按数量展开。
   function shopText(key) {
     var lang = (C.state && C.state.lang) || 'ja';
     var copy = {
@@ -143,19 +143,23 @@
       || item.item || C.t('detail.i18n_missing');
   }
 
-  function isMenuIllustrated(item) {
-    return !!(item && (item.img || (item.cover && item.coverRole === 'illustration')));
-  }
-
-  function buildPhotoItem(spot, item, index) {
+  // 所有推荐商品共用三栏结构：图片位、名称、价格。仅真实菜品图进入图库。
+  function buildMenuItem(spot, item, index) {
     var name = getMenuName(spot, item, index);
-    var photo = item.img
-      ? '<img class="dp-dish-img" src="' + C.escapeHtml(item.img) + '" alt="' + C.escapeHtml(name)
+    var photo = '';
+    if (item.img) {
+      photo = '<img class="dp-dish-img" src="' + C.escapeHtml(item.img) + '" alt="' + C.escapeHtml(name)
         + '" loading="lazy" data-gallery="' + C.escapeHtml(spot.name || '') + '" data-gallery-idx="'
-        + C.galleryIndexForMenu(spot, index) + '">'
-      : '<img class="dp-dish-img" src="' + C.escapeHtml(item.cover) + '" alt="' + C.escapeHtml(name)
+        + C.galleryIndexForMenu(spot, index) + '">';
+    } else if (item.cover && item.coverRole === 'illustration') {
+      photo = '<img class="dp-dish-img" src="' + C.escapeHtml(item.cover) + '" alt="' + C.escapeHtml(name)
         + ' - ' + C.escapeHtml(C.t('detail.illustration')) + '" loading="lazy">'
         + '<span class="dp-dish-photo-source">' + C.escapeHtml(C.t('detail.illustration')) + '</span>';
+    } else {
+      // 静态骨架不是图片来源，也不是加载状态；不使用商家照片冒充商品。
+      photo = '<span class="dp-dish-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+        + '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>';
+    }
     return '<div class="dp-dish"><div class="dp-dish-thumb">' + photo + '</div>'
       + '<div class="dp-dish-name">' + C.escapeHtml(name) + '</div>'
       + (item.price != null && item.price !== ''
@@ -163,31 +167,12 @@
       + '</div>';
   }
 
-  function buildTextItem(spot, item, index) {
-    var name = getMenuName(spot, item, index);
-    return '<div class="dp-menu-row"><div class="dp-menu-row-main"><div class="dp-dish-name">'
-      + C.escapeHtml(name) + '</div></div>'
-      + (item.price != null && item.price !== ''
-        ? '<div class="dp-dish-price">' + C.escapeHtml(String(item.price)) + '</div>' : '')
-      + '</div>';
-  }
-
-
   // 菜单来源仅用于核验，推荐区、页内展开和完整菜单均不生成外链。
-  function buildMenuItems(spot, entries, layout) {
+  function buildMenuItems(spot, entries) {
     if (!entries.length) return '';
-    // Select layout from the complete menu before splitting preview and expanded items.
-    // Mixed menus stay ordered without creating orphan photo carousels.
-    var wrapper = layout === 'photo' ? 'dp-menu-carousel'
-      : layout === 'mixed' ? 'dp-menu-mixed' : 'dp-menu-list';
-    var html = '<div class="' + wrapper + '"'
-      + (layout === 'photo' ? ' aria-label="' + C.escapeHtml(C.t('detail.menu')) + '"' : '') + '>';
-    entries.forEach(function(entry) {
-      html += isMenuIllustrated(entry.item)
-        ? buildPhotoItem(spot, entry.item, entry.index)
-        : buildTextItem(spot, entry.item, entry.index);
-    });
-    return html + '</div>';
+    return '<div class="dp-menu-list">' + entries.map(function(entry) {
+      return buildMenuItem(spot, entry.item, entry.index);
+    }).join('') + '</div>';
   }
 
   // 1–6 全量、7–12 页内展开、13+ 全览弹窗。保留专属弹窗的焦点与关闭行为。
@@ -199,9 +184,6 @@
     if (!items.length) return '';
 
     var total = items.length;
-    var illustratedCount = items.filter(function(entry) { return isMenuIllustrated(entry.item); }).length;
-    var menuLayout = illustratedCount === 0 ? 'text'
-      : illustratedCount === total ? 'photo' : 'mixed';
     var inlineExpand = total > 6 && total <= 12;
     var modalExpand = total > 12;
     var title = C.escapeHtml(C.t('detail.menu'));
@@ -213,10 +195,10 @@
     var html = '<section class="dp-card dp-menu" aria-labelledby="dp-recs-heading"><div class="dp-menu-head">'
       + '<h2 class="dp-sec-title" id="dp-recs-heading">' + title + '</h2>'
       + '<span class="dp-menu-count">' + total + '</span></div>'
-      + buildMenuItems(spot, items.slice(0, 6), menuLayout);
+      + buildMenuItems(spot, items.slice(0, 6));
     if (inlineExpand) {
       html += '<div class="dp-menu-more" id="dp-menu-more" hidden>'
-        + buildMenuItems(spot, items.slice(6), menuLayout) + '</div>'
+        + buildMenuItems(spot, items.slice(6)) + '</div>'
         + '<button type="button" class="dp-menu-inline-toggle" aria-expanded="false"'
         + ' aria-controls="dp-menu-more" data-hidden-count="' + (total - 6) + '">'
         + C.escapeHtml(shopText('seeMore')) + ' (' + (total - 6) + ')</button>';
@@ -234,7 +216,7 @@
       + '<h2 id="dp-menu-modal-title" class="dp-menu-modal-title">' + title + '</h2>'
       + '<button type="button" class="dp-menu-modal-close" aria-label="' + C.escapeHtml(shopText('close'))
       + '">&times;</button></div><div class="dp-menu-modal-grid">'
-      + buildMenuItems(spot, items, menuLayout)
+      + buildMenuItems(spot, items)
       + (unverified ? '<p class="dp-menu-disclaimer">' + C.escapeHtml(C.t('detail.unverified')) + '</p>' : '')
       + '</div></div></div>';
   }
