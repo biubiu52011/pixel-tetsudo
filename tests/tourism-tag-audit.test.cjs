@@ -753,3 +753,17 @@ test('第十三至十六批地点主体、访问点及活动日期修正', () =>
   assert.match(find('足立の花火').desc,/5月/);assert.match(find('足立の花火').nextDate.ja,/公式発表/);
   assert.ok(data.spots.every(s=>!s.desc_i18n?.zh||s.desc_i18n.zh!==s.desc_i18n.en&&s.desc_i18n.zh!==s.desc_i18n.ko));
 });
+
+
+test('第十七批：三家商户来源、菜单及访问条件保持一致',()=>{
+ const ob=find('尾花（Obana）うなぎ料理'),ts=find('にっぽんの洋食 赤坂 津つ井'),ise=find('和牛すき焼き 伊勢重');
+ assert.match(ob.hours,/16:00～19:30/);assert.equal(ob.menu.filter(m=>m.sourceType==='official').length,0);
+ assert.equal(ts.menu.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,4);
+ assert.deepEqual(ise.menu.map(m=>m.price),['4,180円','3,740円','5,280円','6,600円']);
+ assert.ok(ise.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));assert.match(ise.fee,/10%/);
+ for(const s of [ob,ts,ise]){assert.equal(getType(s),'shop');assert.equal(s.menu.length,s.menu_i18n.length);for(const lang of ['ja','zh','en','ko']){assert.ok(s.hours_i18n[lang]);assert.ok(s.fee_i18n[lang]);}}
+ const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
+ const shops=data.spots.filter(s=>getType(s)==='shop'),items=shops.flatMap(s=>s.menu||[]);
+ assert.equal(audit.totals.verified,items.filter(m=>m.sourceType==='official'&&m.sourceUrl).length);
+ assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
+});

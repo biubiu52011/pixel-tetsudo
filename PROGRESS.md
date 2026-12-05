@@ -2629,6 +2629,8 @@ Integration verification:3596/3596source rows resolve planned PNGs after retaini
 - 12-05 实体层级第十一批：东京ミッドタウン旧专用艺术导览2018-03-31结束，撤出独立项目并在主体 highlights 保留现存艺术作品，更新商场营业时间；新宿ゴールデン街按多店商业街显式设为 spot，将旧商家访问备注迁入景点 tips 并核对私有地管理及拍摄许可。来源：https://www.tokyo-midtown.com/jp/design-art/ub-tour/ 、https://golden-gai.tokyo/introduction/ 、https://golden-gai.tokyo/photonotice/ 。历史原记录与来源见 data/core/tourism_entity_review_batch11.json。505→504条，224景点、273商家、7活动，390推荐不变，商家访问备注79→78（已迁移而非遗失），三包及七页缓存同步，缓存38→39。连接器隔离 V8 实际执行现役分类及数据一致性检查，完整本地 Git/Node 检出因 DNS 失败，未完成全库测试及浏览器验收。赤水门与 BIG-O 的主体定位仍待核实；不将结束项目计入永久闭店归档，不改铁路及 Supabase，不手动部署。后续景点项目使用现有 highlights，商家项目使用 menu，景点实用规则使用 tips，以实际渲染契约为准。
 - 12-05 第十三至十六批：修正足立花火、两处四语误复制、ギャラクシティ休馆安排、赤水门主体、BIG-O归属、方南町公开集合点及寺院内纪念碑归属，撤出仅远程授课地点；核实同址商家及营业信息，ギャラクシティ三项体验迁入highlights，Bar Brass四项公开菜单核价；浅草聚楽六项及ジャギ飯店七项核价、两项旧推荐归档，TEMARU未证实店头价撤出。504→502条（224景点、271商家、7活动）；完整原记录与来源见 data/core/tourism_entity_review_batches13_16.json。真实数据转换、现役生成器全部产物检查及18项观光测试在隔离V8通过，原生Node受影响记录关键字段专项3/3通过；完整检出仍因DNS受阻，未执行全库原生测试或浏览器验收。铁路、Supabase及手动生产部署未改，CI及线上状态待回读。
 
+- 12-05 第十七批：尾花、赤坂津つ井、伊勢重三处菜单及访问条件复核；502处不变、499处原记录不变，官方商品36→44，待核验349→341，商家10→12，访问备注78→80。原记录与来源见 data/core/tourism_menu_review_batch17.json。隔离V8实际现役观光生成器两产物检查、分类与新增专项断言通过；完整本地检出因DNS故障，未执行全库原生Node及浏览器验收。旅游缓存40→41，未改铁路或Supabase，不手动部署。前批CI 47502480626 verify和build失败，deploy skipped；本批CI待核。
+
 ### TOURISM-FLOOR-GUIDE — 楼层及馆内设施（PARTIAL）
 
 - 12-03：北千住丸井 B1F–9F、LUMINE 北千住 B1F–10F 共21层迁移到 floorGuide；设施按楼层关联，官方来源保留数据层。删重复 Tips、简化简介。丸井无障碍厕所覆盖营业楼层；LUMINE 5F/8F、授乳室5F/8F/9F，ATM、储物柜、车站连通口按来源登记。屋顶开放条件不确定，不声明固定时段。剧场不算丸井营业楼层。其他景点不改。
