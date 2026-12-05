@@ -123,7 +123,7 @@ test('historical visit notes never masquerade as product recommendation cards', 
   assert.doesNotMatch(html, /dp-menu-carousel|dp-dish-thumb|dp-dish-img|すべて見る/);
 });
 
-test('source-backed products and experiences show a checkable original link', () => {
+test('带官方来源的推荐项保留内容且菜单不显示外链', () => {
   const html = renderShop({
     name: 'ギャラクシティ', tags: ['play'],
     menu: [
@@ -135,8 +135,7 @@ test('source-backed products and experiences show a checkable original link', ()
   });
   assert.match(html, /おすすめ/);
   assert.match(html, /500円/);
-  assert.match(html, /公式情報/);
-  assert.match(html, /https:\/\/www.galaxcity.jp\/about\//);
+  assert.doesNotMatch(html, /公式情報|dp-dish-source|www\.galaxcity\.jp/);
   assert.match(html, /訪問メモ/);
   assert.doesNotMatch(html, /class="dp-dish-name">徒歩3分/);
 });
@@ -446,8 +445,7 @@ test('shop images cannot impersonate item photography and provenance is explicit
   assert.doesNotMatch(html, /dp-dish-badge/, 'never invent product imagery');
   assert.equal(html.includes('src="../images/観光地/shop.jpg"'), false);
   assert.equal(html.includes('src="../images/illustration.svg"'), true);
-  assert.match(html, /https:\/\/example\.com\/verified/);
-  assert.doesNotMatch(html, /href="https:\/\/example\.com\/menu"/);
+  assert.doesNotMatch(html, /dp-dish-source|example\.com\/(?:verified|menu)/);
   assert.match(html, /<article class="article-content article-content--shop">/);
   assert.match(html, /<section class="dp-card dp-menu"/);
 });
@@ -587,24 +585,28 @@ test('short menus use compact text rows and remove a redundant all-items dialog'
 });
 
 
-test('7–12 recommendations expand inline without a duplicated modal', () => {
-  const menu = Array.from({length:8},(_,i)=>({item:'商品'+i,price:(100+i)+'円'}));
+test('7–12 个推荐项在页内展开且菜单不显示外链', () => {
+  const menu = Array.from({length:8},(_,i)=>({item:'商品'+i,price:(100+i)+'円',
+    sourceType:'official',sourceUrl:'https://example.com/menu/'+i}));
   const html = renderShop({name:'Medium shop',tags:['store'],menu});
   assert.match(html, /class="dp-menu-inline-toggle"/);
   assert.match(html, /aria-expanded="false" aria-controls="dp-menu-more"/);
   assert.match(html, /class="dp-menu-more" id="dp-menu-more" hidden/);
   assert.doesNotMatch(html, /role="dialog"|dp-menu-modal|dp-dish-badge/);
+  assert.doesNotMatch(html, /<a\b|example\.com\/menu/);
   assert.equal((html.match(/class="dp-dish-price"/g) || []).length, 8);
 });
 
-test('13+ recommendations retain an accessible dialog and focus controls', () => {
-  const menu = Array.from({length:15},(_,i)=>({item:'商品'+i,price:(100+i)+'円'}));
+test('13 个以上推荐项保留无障碍弹窗且菜单不显示外链', () => {
+  const menu = Array.from({length:15},(_,i)=>({item:'商品'+i,price:(100+i)+'円',
+    sourceType:'official',sourceUrl:'https://example.com/menu/'+i}));
   const html = renderShop({name:'Large shop',tags:['store'],menu});
   assert.match(html, /class="dp-menu-viewall"/);
   assert.match(html, /role="dialog" aria-modal="true"/);
   assert.match(html, /aria-label="閉じる"/);
   assert.match(html, /dp-menu-list/);
   assert.doesNotMatch(html, /dp-dish-badge|dp-dish-thumb/);
+  assert.doesNotMatch(html, /<a\b|example\.com\/menu/);
   assert.equal((html.match(/class="dp-dish-price"/g) || []).length, 21);
 });
 
@@ -617,7 +619,7 @@ test('mixed menus keep real item photography separate from no-photo text entries
   assert.doesNotMatch(html, /class="dp-menu-carousel"|class="dp-menu-list"/);
   assert.ok(html.includes('src="../images/items/real.jpg"'));
   assert.equal(html.includes('src="../images/観光地/shop.jpg"'),false);
-  assert.match(html, /公式情報/);
+  assert.doesNotMatch(html, /公式情報|dp-dish-source|example\.com\/real/);
 });
 
 test('interleaved nine-item recommendations preserve order and gallery mapping across expansion', () => {

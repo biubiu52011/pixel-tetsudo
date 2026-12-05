@@ -135,12 +135,6 @@
       || item.item || C.t('detail.i18n_missing');
   }
 
-  function getSourceLink(item) {
-    if (item.sourceType !== 'official' || !item.sourceUrl || !/^https:\/\//i.test(item.sourceUrl)) return '';
-    return '<a class="dp-dish-source" href="' + C.escapeHtml(item.sourceUrl)
-      + '" target="_blank" rel="noopener noreferrer">' + C.escapeHtml(C.t('detail.official_source')) + '</a>';
-  }
-
   function isMenuIllustrated(item) {
     return !!(item && (item.img || (item.cover && item.coverRole === 'illustration')));
   }
@@ -158,19 +152,20 @@
       + '<div class="dp-dish-name">' + C.escapeHtml(name) + '</div>'
       + (item.price != null && item.price !== ''
         ? '<div class="dp-dish-price">' + C.escapeHtml(String(item.price)) + '</div>' : '')
-      + getSourceLink(item) + '</div>';
+      + '</div>';
   }
 
   function buildTextItem(spot, item, index) {
     var name = getMenuName(spot, item, index);
     return '<div class="dp-menu-row"><div class="dp-menu-row-main"><div class="dp-dish-name">'
-      + C.escapeHtml(name) + '</div>' + getSourceLink(item) + '</div>'
+      + C.escapeHtml(name) + '</div></div>'
       + (item.price != null && item.price !== ''
         ? '<div class="dp-dish-price">' + C.escapeHtml(String(item.price)) + '</div>' : '')
       + '</div>';
   }
 
 
+  // 菜单来源仅用于核验，推荐区、页内展开和完整菜单均不生成外链。
   function buildMenuItems(spot, entries, layout) {
     if (!entries.length) return '';
     // Select layout from the complete menu before splitting preview and expanded items.
