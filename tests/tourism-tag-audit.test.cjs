@@ -183,10 +183,10 @@ test('actual homepage recommendation cards generate canonical links in all four 
 });
 test('classification migration preserves visits and official items', () => {
   const shops=data.spots.filter(s=>getType(s)==='shop');
-  assert.equal(shops.length,274);
+  assert.equal(shops.length,273);
   for (const s of shops) assert.ok(!s.menu || s.menu.every(m=>m.kind!=='note'),s.name);
   const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
-  assert.equal(audit.reclassified.length,15);
+  assert.equal(audit.reclassified.length,16);
   for (const entry of audit.reclassified) {
     const s=find(entry.name);
     assert.equal(getType(s),entry.currentType);
@@ -725,4 +725,17 @@ test('Obaken current access and November 2026 announced price', () => {
  assert.match(spot.hours,/火・水曜定休/);
  assert.match(spot.address,/方南町駅1番出口/);
  for(const lang of ['ja','zh','en','ko']) { assert.ok(spot.fee_i18n[lang]); assert.ok(spot.hours_i18n[lang]); assert.ok(spot.visitNotes[0].i18n[lang]); }
+});
+
+
+test('第十一批：结束导览撤出，商业街按景点展示访问规则',()=>{
+ const mid=find('東京ミッドタウン');
+ assert.equal(getType(mid),'spot');
+ assert.ok(!data.spots.some(s=>s.name==='東京ミッドタウン（ユビキタス・アートツアー®）'));
+ assert.equal(mid.highlights[0].name,'アートワーク');
+ const street=find('新宿ゴールデン街');
+ assert.equal(getType(street),'spot');
+ assert.equal(street.visitNotes,undefined);
+ assert.match(street.tips_i18n.ja[0],/許可/);
+ for(const lang of ['ja','zh','en','ko']) {assert.equal(street.tips_i18n[lang].length,3);assert.ok(mid.highlights[0].desc_i18n[lang]);}
 });

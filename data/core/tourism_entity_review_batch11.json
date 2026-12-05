@@ -1,0 +1,421 @@
+{
+  "asOf": "2026-12-05",
+  "baseCommit": "e080984c52329178d9cd00737c972101d43c6237",
+  "records": [
+    {
+      "name": "東京ミッドタウン（ユビキタス・アートツアー®）",
+      "currentName": "東京ミッドタウン",
+      "decision": "retire_discontinued_child_service",
+      "ended": "2018-03-31",
+      "sources": [
+        "https://www.tokyo-midtown.com/jp/design-art/ub-tour/",
+        "https://www.tokyo-midtown.com/jp/news/4016/"
+      ],
+      "record": {
+        "name": "東京ミッドタウン（ユビキタス・アートツアー®）",
+        "coord": [
+          35.665143,
+          139.730566
+        ],
+        "dist": "千代田線 乃木坂駅 徒歩3分（六本木駅 直結）",
+        "desc": "東京ミッドタウン内外に点在する20点の彫刻・建築アートを、専用端末を借りて巡る音声ガイドツアー。",
+        "tags": [
+          "all",
+          "mall",
+          "museum"
+        ],
+        "image": "../images/観光地/東京ミッドタウン（ユビキタス・アートツアー®）.jpg",
+        "bestTime": "昼～夕方",
+        "hours": {
+          "ja": "貸出 12:00～15:00／返却17:00（年中無休）",
+          "zh": "借出 12:00–15:00／归还17:00（全年无休）",
+          "en": "Loan 12:00–15:00 / return by 17:00 (open daily)",
+          "ko": "대여 12:00~15:00/반납 17:00 (연중무휴)"
+        },
+        "fee": "端末貸出無料（作品鑑賞自由）",
+        "tips": [
+          "プラザインフォメーションで専用端末を借りるだけ。",
+          "雨の日コースや30分ハイライトなど7コース。",
+          "テキストは5ヶ国語対応、一人旅にも。"
+        ],
+        "name_i18n": {
+          "ja": "東京ミッドタウン（ユビキタス・アートツアー®）",
+          "zh": "东京中城（普适艺术导览）",
+          "en": "Tokyo Midtown Ubiquitous Art Tour",
+          "ko": "도쿄 미드타운 (유비커터스 아트 투어)"
+        },
+        "desc_i18n": {
+          "ja": "東京ミッドタウン内外に点在する20点の彫刻・建築アートを、専用端末を借りて巡る音声ガイドツアー。",
+          "zh": "在东京中城借专用终端，边听语音边走访散布于内外的20件雕塑与建筑艺术的导览。",
+          "en": "Borrow a guide device at Tokyo Midtown and walk 20 sculptures and architectural artworks across the complex with audio commentary.",
+          "ko": "도쿄 미드타운 내외에 점재하는 20점의 조각·건축 예술을 전용 단말기를 빌려 도는 음성 가이드 투어."
+        },
+        "hours_i18n": {
+          "ja": "貸出 12:00～15:00／返却17:00（年中無休）",
+          "zh": "借出 12:00–15:00／归还17:00（全年无休）",
+          "en": "Loan 12:00–15:00 / return by 17:00 (open daily)",
+          "ko": "대여 12:00~15:00/반납 17:00 (연중무휴)"
+        },
+        "fee_i18n": {
+          "ja": "端末貸出無料（作品鑑賞自由）",
+          "zh": "终端免费借出（自由观赏作品）",
+          "en": "Device loan free (viewing free)",
+          "ko": "단말기 대여 무료 (작품 관람 자유)"
+        },
+        "bestTime_i18n": {
+          "ja": "昼～夕方",
+          "zh": "白天～傍晚",
+          "en": "Daytime to evening",
+          "ko": "낮~저녁"
+        },
+        "tips_i18n": {
+          "ja": [
+            "プラザインフォメーションで専用端末を借りるだけ。",
+            "雨の日コースや30分ハイライトなど7コース。",
+            "テキストは5ヶ国語対応、一人旅にも。"
+          ],
+          "zh": [
+            "在服务台借用专用终端即可。",
+            "有雨天路线、30分钟精华等7条路线。",
+            "文本支持5国语言，适合独自游览。"
+          ],
+          "en": [
+            "Just borrow a device at the plaza information desk.",
+            "Seven routes including a rainy-day course and a 30-minute highlight.",
+            "Text in five languages; great solo."
+          ],
+          "ko": [
+            "플라자 안내에서 전용 단말기를 빌리기만.",
+            "우천 코스·30분 하이라이트 등 7개 코스.",
+            "텍스트 5개국어 대응, 혼자 여행에도."
+          ]
+        },
+        "address": "東京都港区赤坂9-7-1"
+      },
+      "parentBefore": {
+        "name": "東京ミッドタウン",
+        "coord": [
+          35.6664,
+          139.7313
+        ],
+        "dist": "都営大江戸線 六本木駅 直結",
+        "desc": "六本木の複合商業施設。デザイン性の高い建築と緑豊かな広場が特徴で、ミッドタウンガーデンや21_21 DESIGN SIGHTなどの文化施設も充実。",
+        "tags": [
+          "all",
+          "landmark",
+          "modern",
+          "mall"
+        ],
+        "bestTime": "通年",
+        "hours": "店舗・施設により異なる（多くは 11:00-21:00）",
+        "fee": "入場無料（施設により異なる）",
+        "tips": [
+          "ガーデンエリアは無料で散策できる",
+          "春は桜の名所としても有名",
+          "21_21 DESIGN SIGHT は建築ファン必見"
+        ],
+        "name_i18n": {
+          "ja": "東京ミッドタウン",
+          "zh": "东京中城",
+          "en": "Tokyo Midtown",
+          "ko": "도쿄 미드타운"
+        },
+        "desc_i18n": {
+          "ja": "六本木の複合商業施設。デザイン性の高い建築と緑豊かな広場が特徴で、ミッドタウンガーデンや21_21 DESIGN SIGHTなどの文化施設も充実。",
+          "zh": "六本木的综合商业设施，以设计感强的建筑和绿意盎然的广场为特色。",
+          "en": "A complex commercial facility in Roppongi, known for its design-driven architecture and green plazas.",
+          "ko": "롯폰기의 복합 상업 시설. 디자인성이 높은 건축과 녹지가 풍부한 광장이 특징."
+        },
+        "hours_i18n": {
+          "ja": "店舗・施設により異なる（多くは 11:00-21:00）",
+          "zh": "因店铺设施而异（多为 11:00-21:00）",
+          "en": "Varies by store (mostly 11:00-21:00)",
+          "ko": "점포·시설마다 상이（대부분 11:00-21:00）"
+        },
+        "fee_i18n": {
+          "ja": "入場無料（施設により異なる）",
+          "zh": "入场免费（设施各异）",
+          "en": "Free entry (varies by facility)",
+          "ko": "입장 무료（시설에 따라 상이）"
+        },
+        "bestTime_i18n": {
+          "ja": "通年",
+          "zh": "全年",
+          "en": "Year-round",
+          "ko": "연중"
+        },
+        "tips_i18n": {
+          "ja": [
+            "ガーデンエリアは無料で散策できる",
+            "春は桜の名所としても有名",
+            "21_21 DESIGN SIGHT は建築ファン必見"
+          ],
+          "zh": [
+            "花园区域可免费漫步",
+            "春季也是赏樱名所",
+            "21_21 DESIGN SIGHT 建筑迷必看"
+          ],
+          "en": [
+            "The garden area is free to stroll",
+            "Famous for cherry blossoms in spring",
+            "21_21 DESIGN SIGHT is a must-see for design fans"
+          ],
+          "ko": [
+            "가든 에리어는 무료로 산책 가능",
+            "봄에는 벚꽃 명소로도 유명",
+            "21_21 DESIGN SIGHT는 디자인 팬 필견"
+          ]
+        },
+        "image": "../images/観光地/東京ミッドタウン.jpg",
+        "address": "東京都港区赤坂9-7-1"
+      },
+      "parentAfter": {
+        "name": "東京ミッドタウン",
+        "coord": [
+          35.6664,
+          139.7313
+        ],
+        "dist": "都営大江戸線 六本木駅 直結",
+        "desc": "六本木の複合商業施設。デザイン性の高い建築と緑豊かな広場が特徴で、ミッドタウンガーデンや21_21 DESIGN SIGHTなどの文化施設も充実。",
+        "tags": [
+          "all",
+          "landmark",
+          "modern",
+          "mall"
+        ],
+        "bestTime": "通年",
+        "hours": "ショップ11:00～20:00、レストラン11:00～23:00、フード＆カフェ11:00～21:00（店舗により異なる）",
+        "fee": "入場無料（施設により異なる）",
+        "tips": [
+          "ガーデンエリアは無料で散策できる",
+          "春は桜の名所としても有名",
+          "21_21 DESIGN SIGHT は建築ファン必見"
+        ],
+        "name_i18n": {
+          "ja": "東京ミッドタウン",
+          "zh": "东京中城",
+          "en": "Tokyo Midtown",
+          "ko": "도쿄 미드타운"
+        },
+        "desc_i18n": {
+          "ja": "六本木の複合商業施設。デザイン性の高い建築と緑豊かな広場が特徴で、ミッドタウンガーデンや21_21 DESIGN SIGHTなどの文化施設も充実。",
+          "zh": "六本木的综合商业设施，以设计感强的建筑和绿意盎然的广场为特色。",
+          "en": "A complex commercial facility in Roppongi, known for its design-driven architecture and green plazas.",
+          "ko": "롯폰기의 복합 상업 시설. 디자인성이 높은 건축과 녹지가 풍부한 광장이 특징."
+        },
+        "hours_i18n": {
+          "ja": "ショップ11:00～20:00、レストラン11:00～23:00、フード＆カフェ11:00～21:00（店舗により異なる）",
+          "zh": "商店11:00–20:00，餐厅11:00–23:00，食品及咖啡11:00–21:00（各店可能不同）",
+          "en": "Shops 11:00–20:00; restaurants 11:00–23:00; food and cafés 11:00–21:00 (varies by store)",
+          "ko": "상점 11:00~20:00, 레스토랑 11:00~23:00, 푸드·카페 11:00~21:00 (점포별 상이)"
+        },
+        "fee_i18n": {
+          "ja": "入場無料（施設により異なる）",
+          "zh": "入场免费（设施各异）",
+          "en": "Free entry (varies by facility)",
+          "ko": "입장 무료（시설에 따라 상이）"
+        },
+        "bestTime_i18n": {
+          "ja": "通年",
+          "zh": "全年",
+          "en": "Year-round",
+          "ko": "연중"
+        },
+        "tips_i18n": {
+          "ja": [
+            "ガーデンエリアは無料で散策できる",
+            "春は桜の名所としても有名",
+            "21_21 DESIGN SIGHT は建築ファン必見"
+          ],
+          "zh": [
+            "花园区域可免费漫步",
+            "春季也是赏樱名所",
+            "21_21 DESIGN SIGHT 建筑迷必看"
+          ],
+          "en": [
+            "The garden area is free to stroll",
+            "Famous for cherry blossoms in spring",
+            "21_21 DESIGN SIGHT is a must-see for design fans"
+          ],
+          "ko": [
+            "가든 에리어는 무료로 산책 가능",
+            "봄에는 벚꽃 명소로도 유명",
+            "21_21 DESIGN SIGHT는 디자인 팬 필견"
+          ]
+        },
+        "image": "../images/観光地/東京ミッドタウン.jpg",
+        "address": "東京都港区赤坂9-7-1",
+        "highlights": [
+          {
+            "name": "アートワーク",
+            "name_i18n": {
+              "ja": "アートワーク",
+              "zh": "公共艺术作品",
+              "en": "Artworks",
+              "ko": "아트워크"
+            },
+            "desc": "施設内外に点在するアート作品を鑑賞できる。",
+            "desc_i18n": {
+              "ja": "施設内外に点在するアート作品を鑑賞できる。",
+              "zh": "可欣赏设施内外分布的艺术作品。",
+              "en": "Artworks are displayed throughout the complex.",
+              "ko": "시설 내외에 있는 예술 작품을 감상할 수 있다."
+            },
+            "source": "https://www.tokyo-midtown.com/jp/design-art/ub-tour/"
+          }
+        ],
+        "tourismType": "spot"
+      }
+    },
+    {
+      "name": "新宿ゴールデン街",
+      "decision": "shop_to_spot_district",
+      "sources": [
+        "https://golden-gai.tokyo/introduction/",
+        "https://golden-gai.tokyo/photonotice/"
+      ],
+      "record": {
+        "name": "新宿ゴールデン街",
+        "coord": [
+          35.6959,
+          139.7031
+        ],
+        "dist": "西武新宿駅 徒歩3分 / JR新宿駅 徒歩10分",
+        "desc": "約200軒の小さなバーが密集する昭和レトロな飲み屋街。映画や文学に登場する文化人の聖地としても知られる。",
+        "tags": [
+          "all",
+          "shopping",
+          "food"
+        ],
+        "hours": "店舗により異なる（多くは 18:00-深夜）",
+        "fee": "入場無料（飲食は実費）",
+        "name_i18n": {
+          "ja": "新宿ゴールデン街",
+          "zh": "新宿黄金街",
+          "en": "Shinjuku Golden Gai",
+          "ko": "신주쿠 골든가이"
+        },
+        "desc_i18n": {
+          "ja": "約200軒の小さなバーが密集する昭和レトロな飲み屋街。映画や文学に登場する文化人の聖地としても知られる。",
+          "zh": "约200家小酒吧密集的昭和复古酒馆街，也是文人墨客的圣地。",
+          "en": "A retro Showa-era bar district with about 200 tiny bars. Known as a cultural landmark of Tokyo nightlife.",
+          "ko": "약 200개의 작은 바가 밀집한 쇼와 레트로 술집 거리. 문화인의 성지로도 알려짐."
+        },
+        "hours_i18n": {
+          "ja": "店舗により異なる（多くは 18:00-深夜）",
+          "zh": "因店铺而异（多为 18:00-深夜）",
+          "en": "Varies by bar (mostly 18:00-late night)",
+          "ko": "점포마다 상이（대부분 18:00-심야）"
+        },
+        "fee_i18n": {
+          "ja": "入場無料（飲食は実費）",
+          "zh": "入场免费（饮食自费）",
+          "en": "Free entry (drinks at own cost)",
+          "ko": "입장 무료（식사·음료는 실비）"
+        },
+        "image": "../images/観光地/新宿ゴールデン街.jpg",
+        "address": "東京都新宿区歌舞伎町1-1-6",
+        "visitNotes": [
+          {
+            "text": "一部の店は紹介制のため事前リサーチを",
+            "i18n": {
+              "ja": "一部の店は紹介制のため事前リサーチを",
+              "zh": "部分店铺为介绍制，建议提前调查",
+              "en": "Some bars are member-only, so research ahead",
+              "ko": "일부 점포는 소개제이므로 사전 조사 필요"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "新宿ゴールデン街",
+        "coord": [
+          35.6959,
+          139.7031
+        ],
+        "dist": "西武新宿駅 徒歩3分 / JR新宿駅 徒歩10分",
+        "desc": "昭和の街並みを残す小規模な飲食店が集まる街。二つの商店街振興組合が管理する私有地で、訪問時は街のルールを守る必要がある。",
+        "tags": [
+          "all",
+          "shopping",
+          "food",
+          "history"
+        ],
+        "hours": "店舗ごとに異なる。来店前に確認。",
+        "fee": "飲食代・チャージは店舗ごとに異なる。",
+        "name_i18n": {
+          "ja": "新宿ゴールデン街",
+          "zh": "新宿黄金街",
+          "en": "Shinjuku Golden Gai",
+          "ko": "신주쿠 골든가이"
+        },
+        "desc_i18n": {
+          "ja": "昭和の街並みを残す小規模な飲食店が集まる街。二つの商店街振興組合が管理する私有地で、訪問時は街のルールを守る必要がある。",
+          "zh": "保留昭和街景的小型餐饮店聚集区，由两个商店街组织管理的私有地，访问时需遵守街区规则。",
+          "en": "A district of small bars and eateries with a preserved Showa-era streetscape. The area is privately managed by two associations; visitors must follow local rules.",
+          "ko": "쇼와 시대의 거리 풍경이 남아 있는 소규모 음식점 밀집 지역. 두 상점가 조합이 관리하는 사유지이며 방문 시 지역 규칙을 지켜야 한다."
+        },
+        "hours_i18n": {
+          "ja": "店舗ごとに異なる。来店前に確認。",
+          "zh": "各店营业时间不同，到访前确认。",
+          "en": "Opening hours vary by establishment; check before visiting.",
+          "ko": "점포별 영업시간이 다르므로 방문 전에 확인."
+        },
+        "fee_i18n": {
+          "ja": "飲食代・チャージは店舗ごとに異なる。",
+          "zh": "餐饮费及座位费因店而异。",
+          "en": "Food, drink and cover charges vary by establishment.",
+          "ko": "음식·음료 및 차지 요금은 점포별로 다름."
+        },
+        "image": "../images/観光地/新宿ゴールデン街.jpg",
+        "address": "東京都新宿区歌舞伎町1-1-6",
+        "tourismType": "spot",
+        "tips": [
+          "写真・動画撮影には許可が必要。",
+          "路上喫煙・歩き飲み・大声で騒ぐ行為は禁止。",
+          "少人数で訪れ、入店前に料金・入店条件を確認。"
+        ],
+        "tips_i18n": {
+          "ja": [
+            "写真・動画撮影には許可が必要。",
+            "路上喫煙・歩き飲み・大声で騒ぐ行為は禁止。",
+            "少人数で訪れ、入店前に料金・入店条件を確認。"
+          ],
+          "zh": [
+            "拍摄照片或视频须取得许可。",
+            "禁止路上吸烟、边走边喝酒及大声喧哗。",
+            "建议少人数到访，进店前确认费用和入店条件。"
+          ],
+          "en": [
+            "Permission is required for photography and video.",
+            "No street smoking, drinking while walking or loud disturbances.",
+            "Visit in small groups and check charges and entry conditions first."
+          ],
+          "ko": [
+            "사진·영상 촬영에는 허가가 필요하다.",
+            "노상 흡연, 걸으면서 음주, 큰 소리로 소란을 피우는 행위는 금지.",
+            "소규모로 방문하고 입장 전에 요금과 입장 조건을 확인."
+          ]
+        }
+      }
+    }
+  ],
+  "pending": [
+    {
+      "name": "赤水門の鷹狩り訓練",
+      "reason": "historical landmark confirmed, location evidence inconsistent; no unverified coordinates or public training claim added",
+      "sources": [
+        "https://kanko.city.kita.lg.jp/spot/240-2/",
+        "https://kunishitei.bunka.go.jp/heritage/detail/102/00005567"
+      ]
+    },
+    {
+      "name": "東京ドームシティアトラクションズ 「ビッグ・オー」",
+      "reason": "parent amusement park confirmed; parent access point not independently verified",
+      "sources": [
+        "https://www.tokyo-dome.co.jp/at-raku/about",
+        "https://www.tokyo-dome.co.jp/at-raku/attractions/laqua/big-o"
+      ]
+    }
+  ]
+}

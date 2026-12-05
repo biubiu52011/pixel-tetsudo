@@ -1,14 +1,14 @@
 {
   "asOf": "2026-11-09",
-  "methodology": "A menu item is official-source reviewed only when its title and any displayed price are backed by a specific primary-source URL. visitNotes contains historical practical visit conditions and individually reviewed corrections; see batch05 and batch06 review archives. Other legacy notes are archived in tourism_content_cleanup_batch04.json for later classification. Existing offers without provenance remain unverified. Cover images alone do not establish product identity or availability. noteOnly is the historical metric for shops with no recommendation items, regardless of whether they have visitNotes. Confirmed permanently closed locations are removed from the active catalog; historical records are retained only in tourism_permanent_closure_archive.json. Batch07 reclassifies Noe Cafe gallery and archives obsolete café information; unconfirmed Kuroneko-sha status is not a confirmed closure.",
+  "methodology": "A menu item is official-source reviewed only when its title and any displayed price are backed by a specific primary-source URL. visitNotes contains historical practical visit conditions and individually reviewed corrections; see batch05 and batch06 review archives. Other legacy notes are archived in tourism_content_cleanup_batch04.json for later classification. Existing offers without provenance remain unverified. Cover images alone do not establish product identity or availability. noteOnly is the historical metric for shops with no recommendation items, regardless of whether they have visitNotes. Confirmed permanently closed locations are removed from the active catalog; historical records are retained only in tourism_permanent_closure_archive.json. Batch07 reclassifies Noe Cafe gallery and archives obsolete café information; unconfirmed Kuroneko-sha status is not a confirmed closure. Batch11 reclassifies Golden Gai as a district; its visitor guidance is displayed in spot tips, not shop visitNotes.",
   "totals": {
-    "shops": 274,
-    "notes": 79,
+    "shops": 273,
+    "notes": 78,
     "verified": 19,
     "unverified": 368,
     "reviewedShops": 7,
     "reportedClosed": 0,
-    "noteOnly": 148
+    "noteOnly": 147
   },
   "shops": [
     {
@@ -57,14 +57,6 @@
         "https://dormy-hotels.com/spa/myoujin/price.php",
         "https://dormy-hotels.com/spa/myoujin/spa.php"
       ]
-    },
-    {
-      "name": "新宿ゴールデン街",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 0,
-      "visitorNotes": 1,
-      "officialUrls": []
     },
     {
       "name": "代官山蔦屋書店",
@@ -2360,6 +2352,18 @@
       "visitorNotes": 0,
       "officialUrls": [
         "https://noecafe.wixsite.com/official"
+      ],
+      "currentType": "spot"
+    },
+    {
+      "name": "新宿ゴールデン街",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 0,
+      "officialUrls": [
+        "https://golden-gai.tokyo/introduction/",
+        "https://golden-gai.tokyo/photonotice/"
       ],
       "currentType": "spot"
     }
