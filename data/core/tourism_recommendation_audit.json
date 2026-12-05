@@ -4,9 +4,9 @@
   "totals": {
     "shops": 271,
     "notes": 92,
-    "verified": 93,
-    "unverified": 292,
-    "reviewedShops": 27,
+    "verified": 95,
+    "unverified": 290,
+    "reviewedShops": 28,
     "reportedClosed": 0,
     "noteOnly": 145
   },
@@ -446,7 +446,7 @@
       ]
     },
     {
-      "name": "BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ",
+      "name": "ブルーボトルコーヒー 清澄白河フラッグシップカフェ",
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 2,
@@ -655,11 +655,13 @@
     },
     {
       "name": "寒天工房 讃岐屋",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 3,
+      "status": "source_reviewed",
+      "officialItems": 2,
+      "legacyItems": 1,
       "visitorNotes": 0,
-      "officialUrls": []
+      "officialUrls": [
+        "https://www.sanukiya.co.jp/"
+      ]
     },
     {
       "name": "札幌軒",

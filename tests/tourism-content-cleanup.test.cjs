@@ -84,6 +84,14 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(data.spots.length,502);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,385);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,93);
- assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,232);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,95);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,224);
+});
+
+
+test('batch17 official shop identity, hours and conservative prices',()=>{
+ const archive=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_17.json'));
+ assert.equal(archive.records.length,3);
+ for(const r of archive.records){const s=find(r.after.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.menu.length,s.menu_i18n.length);assert.equal(s.fee,undefined);assert.equal(s.fee_i18n,undefined);}
+ const b=find('ブルーボトルコーヒー 清澄白河フラッグシップカフェ'),e=find('江戸うさぎ'),k=find('寒天工房 讃岐屋');assert.ok(b.menu.every(m=>!m.price));assert.ok(e.menu.every(m=>!m.price));assert.match(e.hours,/11:00～16:30/);assert.match(k.hours,/喫茶12:00～15:30/);assert.deepEqual(k.menu.map(m=>m.price),['850円','1,350円',undefined]);assert.ok(k.menu.slice(0,2).every(m=>m.sourceType==='official'&&m.sourceUrl&&m.verifiedAt));
 });
