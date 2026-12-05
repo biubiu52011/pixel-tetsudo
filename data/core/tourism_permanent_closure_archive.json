@@ -1,6 +1,6 @@
 {
   "base": "acc92e2417bbe8acd987f25d4729b1d343b3b4b0",
-  "reviewedAt": "2026-12-05",
+  "reviewedAt": "2026-12-06",
   "rule": "Permanent closure: delete entire active location, preserve evidence only in audit archive.",
   "records": [
     {
@@ -600,6 +600,102 @@
         122,
         123
       ]
+    },
+    {
+      "name": "Les Grands Arbres(レ・グラン・ザルブル)",
+      "source": "https://azabu-guide.jp/grandsarbres/",
+      "sourceType": "corroborated_permanent_closure",
+      "sources": [
+        "https://azabu-guide.jp/grandsarbres/",
+        "https://tabelog.com/tokyo/A1307/A130703/13155232/",
+        "https://map.yahoo.co.jp/v3/place/wUfTQkaZbX6"
+      ],
+      "closedAt": "2024-09",
+      "reviewedAt": "2026-12-06",
+      "record": {
+        "name": "Les Grands Arbres(レ・グラン・ザルブル)",
+        "coord": [
+          35.651328,
+          139.722814
+        ],
+        "dist": "日比谷線 広尾駅 徒歩1分",
+        "desc": "広尾のツリーハウスが登れる花屋併設カフェ。花と緑に囲まれた3階・屋上席まで22時まで営業。",
+        "tags": [
+          "all",
+          "cafe",
+          "food"
+        ],
+        "image": "../images/観光地/Les Grands Arbres(レ・グラン・ザルブル).jpg",
+        "hours": {
+          "ja": "月～土 ランチ11:00～15:30／ティー15:30～18:00／ディナー18:00～22:00、日 11:00～19:00（不定休）",
+          "zh": "周一～六 午餐11:00–15:30／下午茶15:30–18:00／晚餐18:00–22:00，日 11:00–19:00（不定休）",
+          "en": "Mon–Sat lunch 11:00–15:30 / tea 15:30–18:00 / dinner 18:00–22:00, Sun 11:00–19:00 (irregular)",
+          "ko": "월~토 런치 11:00~15:30/티타임 15:30~18:00/디너 18:00~22:00, 일 11:00~19:00 (부정휴무)"
+        },
+        "fee": "1,650円〜",
+        "name_i18n": {
+          "ja": "Les Grands Arbres(レ・グラン・ザルブル)",
+          "zh": "Les Grands Arbres",
+          "en": "Les Grands Arbres",
+          "ko": "레 그랑 자르브르"
+        },
+        "desc_i18n": {
+          "ja": "広尾のツリーハウスが登れる花屋併設カフェ。花と緑に囲まれた3階・屋上席まで22時まで営業。",
+          "zh": "位于广尾、可爬上树屋的花店兼咖啡馆，3楼与屋顶座位被花草环绕，营业至22点。",
+          "en": "A florist-café in Hiro-o where you can climb a treehouse; the 3rd-floor and rooftop seats are ringed by flowers and open until 10 pm.",
+          "ko": "히로오의 나무집에 오를 수 있는 꽃집 겸 카페. 꽃과 녹지에 둘러싸인 3층·옥상 좌석은 22시까지 영업."
+        },
+        "hours_i18n": {
+          "ja": "月～土 ランチ11:00～15:30／ティー15:30～18:00／ディナー18:00～22:00、日 11:00～19:00（不定休）",
+          "zh": "周一～六 午餐11:00–15:30／下午茶15:30–18:00／晚餐18:00–22:00，日 11:00–19:00（不定休）",
+          "en": "Mon–Sat lunch 11:00–15:30 / tea 15:30–18:00 / dinner 18:00–22:00, Sun 11:00–19:00 (irregular)",
+          "ko": "월~토 런치 11:00~15:30/티타임 15:30~18:00/디너 18:00~22:00, 일 11:00~19:00 (부정휴무)"
+        },
+        "fee_i18n": {
+          "ja": "1,650円〜",
+          "zh": "1,650日元〜",
+          "en": "from ¥1,650",
+          "ko": "1,650엔〜"
+        },
+        "address": "東京都港区南麻布5-15-11",
+        "menu": [
+          {
+            "item": "ひよこ豆のフムスプレート",
+            "price": "1,650円",
+            "cover": "../images/観光地/Les Grands Arbres(レ・グラン・ザルブル).jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "カプチーノ（ランチセット）",
+            "price": "350円",
+            "cover": "../images/観光地/Les Grands Arbres(レ・グラン・ザルブル).jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ひよこ豆のフムスプレート",
+            "zh": "鹰嘴豆泥拼盘",
+            "en": "Chickpea hummus plate",
+            "ko": "병아리콩 후무스 플레이트"
+          },
+          {
+            "ja": "カプチーノ（ランチセット）",
+            "zh": "卡布奇诺（午餐套餐）",
+            "en": "Cappuccino (lunch set)",
+            "ko": "카푸치노(런치 세트)"
+          }
+        ]
+      },
+      "previousAudit": {
+        "name": "Les Grands Arbres(レ・グラン・ザルブル)",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 2,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": []
     }
   ],
   "previousTotals": {

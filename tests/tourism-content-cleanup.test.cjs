@@ -81,9 +81,9 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
   assert.deepEqual(copy,r.after);
  }
  assert.equal(fields,69);assert.equal(items,23);
- assert.equal(data.spots.length,502);
+ assert.equal(data.spots.length,501);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
- assert.equal(itemsAll.length,385);
+ assert.equal(itemsAll.length,383);
  assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,104);
  assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,202);
 });
@@ -145,4 +145,9 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
  test('batch25 dated Obana prices, Fujimaru lunch course and Mametora reference prices',()=>{
  const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_25.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
  const o=find('尾花（Obana）うなぎ料理');assert.ok(o.menu.every(m=>m.price===undefined));const f=find('清澄白河フジマル醸造所');assert.deepEqual(f.menu.map(m=>m.price),[undefined,undefined,'7,150円（税込）']);assert.equal(f.menu[2].sourceType,'official');const m=find('豆虎 赤坂焙煎所');assert.match(m.hours,/相違あり/);assert.ok(m.menu.every(m=>m.sourceType!=='official'&&m.price));
+ });
+
+ test('batch26 confirmed closure, Acacia published coffee prices and renewed Donsuke bakery',()=>{
+ const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_26.json'));assert.equal(a.records.length,3);for(const r of a.records){if(r.after===null){assert.ok(!data.spots.some(s=>s.name===r.name));const c=JSON.parse(read('data/core/tourism_permanent_closure_archive.json')).records.find(s=>s.name===r.name);assert.deepEqual(c.record,r.before);assert.equal(c.closedAt,'2024-09');assert.equal(c.sources.length,3);continue;}const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu_i18n,r.before.menu_i18n);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
+ const x=find('音楽喫茶アカシア');assert.ok(x.menu.every(m=>m.price==='700円'&&m.sourceType==='official'&&m.sourceUrl));assert.match(x.dist,/2番出口/);const b=find('パン家のどん助');assert.match(b.name_i18n.ja,/DONSUKE BAKERY/);assert.match(b.hours,/月・火・日曜休/);assert.ok(b.menu.every(m=>m.price===undefined));
  });

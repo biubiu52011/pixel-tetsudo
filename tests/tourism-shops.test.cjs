@@ -799,7 +799,7 @@ test('三类观光详情的全部现役记录与四语均不输出外部内容�
     const closed=harness.shop.render({name:'Closed',tags:['food'],businessStatus:'reported_closed',businessStatusSource:'https://example.invalid/notice',menu:[{item:'Old menu',price:'500円'}]});
     assert.match(closed,/dp-visitor-notes--warning/);assert.doesNotMatch(closed,/Old menu/);noVisitorExternal(closed,lang);
   }
-  assert.equal(count,spots.length*4);assert.equal(spots.length,502);
+  assert.equal(count,spots.length*4);assert.equal(spots.length,501);
 });
 test('来源字段保留，交通字段分离，所有公开观光文案不含网址',()=>{
  const {spots}=JSON.parse(source('data/core/tourism_data.json'));
@@ -814,7 +814,7 @@ test('来源字段保留，交通字段分离，所有公开观光文案不含�
    else if(value&&typeof value==='object')for(const [k,v] of Object.entries(value))walk(v,key+'.'+(Array.isArray(value)?'[]':k),name);
  }
  for(const spot of spots)walk(spot,'spot',spot.name);
- assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length,113);
+ assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length,116);
  assert.equal(spots.find(s=>s.name==='足立の花火').videos.length,2);
 });
 test('图库弹窗保留图片、图注、价格及计数，但不向游客输出图片来源网址',()=>{

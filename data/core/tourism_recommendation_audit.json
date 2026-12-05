@@ -1,12 +1,12 @@
 {
   "asOf": "2026-11-09",
-  "methodology": "A menu item is official-source reviewed only when its title and any displayed price are backed by a specific primary-source URL. visitNotes contains historical practical visit conditions and individually reviewed corrections; see batch05 and batch06 review archives. Other legacy notes are archived in tourism_content_cleanup_batch04.json for later classification. Existing offers without provenance remain unverified. Cover images alone do not establish product identity or availability. noteOnly is the historical metric for shops with no recommendation items, regardless of whether they have visitNotes. Confirmed permanently closed locations are removed from the active catalog; historical records are retained only in tourism_permanent_closure_archive.json. Batch07 reclassifies Noe Cafe gallery and archives obsolete café information; unconfirmed Kuroneko-sha status is not a confirmed closure. Batch11 reclassifies Golden Gai as a district; its visitor guidance is displayed in spot tips, not shop visitNotes. Batches 13–15 remove the remote-only language school, reclassify Big-O as an attraction of its parent amusement park, and merge the monument into its temple. These are not permanent closures. Batch16 verifies six Asakusa Juraku and seven dated Jagi menu items, archives two unconfirmed Jagi legacy recommendations and removes unverified in-store price claims for TEMARU (delivery prices not equivalent). Batch15 migrates three Galaxcity menu duplicates to verified highlights and reviews four published Bar Brass menu prices. Distinct same-address businesses retained. Batch17 reviews published Tsutsui and Iseju menu items and access conditions; Obana menu prices remain unverified. Batch18 reviews published Nair, Manriki and Maguro Mart menu items and access conditions; explicit tax-exclusive prices and minimum ordering conditions preserved. Batch19 reviews three store-managed Sakana-ya lunch menu prices (tax inclusive), preserves unverified items, clarifies Nagami access and Ogawa Square visitor tips. Batch20 verifies Tamazushi and Matsumotoro prices, and Pelican Cafe menu names without prices; replaces an unconfirmed legacy toast with the official fruit sandwich, retaining the original record in the batch archive. Batch21 verifies Gin no Tou three menu prices and Guraku taiyaki name and adult experience fee; no public taiyaki retail price, Kanda Matsuya prices remain unverified. G0/G1/G2-06–09 staging: reconcile current catalog names, menu provenance counts and visitNotes, preserving historical methodology date and unrelated photo status. Statistics are derived from staged data, not a new source verification. G0/G1/G2-11 reviews Akasaka IKEMORI and Sora-no-Shita published menu prices; removes unsupported Kanda Matsuya numeric prices, retaining the legacy items. Batch12 corrects three IKEMORI prices against primary-source text, retains confirmed Sora-no-Shita menu, and removes five unsupported Katsumeshiya prices; no new official items. Batch13 reviews published Mercury menu, removes dated Tokyo Hanazansho prices and flags conflicting Cielo Azzurro closure evidence for further review. G0/G1/G2-19 reviews Yoshinoya two experience fares, corrects opening hours and removes four deleted Takaraya illustration references; no replacement imagery invented. G0/G1/G2-20 confirms Kinoka product identity without price and Kou Ginza silver-ring workshop fee, removes unsupported legacy prices and corrects hours. G0/G1/G2-21 confirms two publicly published Panda Sabo prices with availability caveat, corrects Higashi-Shinjuku hours and Misoichi 52-ingredient sauce description, removes five unconfirmed legacy prices. G0/G1/G2-22 reviews Kitaya published prices (five-pack online price identified), removes unsupported Shimadaya and Red Rock prices and marks conflicting Red Rock operating status unconfirmed. G0/G1/G2-23 reviews Okumuraen online tea listings (two prices, one identity only due to conflicting snapshots), removes unsupported Gonno and Meguro Mitsuboshi legacy prices and corrects access and opening information. G0/G1/G2-24 verifies Pneuma Curry published menu prices, retains corroborated Kadoya reference prices without official classification, and removes unsupported Gyoza Takeshi legacy prices. G0/G1/G2-25 removes Obana five dated user-listed prices, verifies Fujimaru lunch course fee from reservation menu and removes two unsupported prices, retains Mametora interview reference prices without official classification and flags conflicting hours.",
+  "methodology": "A menu item is official-source reviewed only when its title and any displayed price are backed by a specific primary-source URL. visitNotes contains historical practical visit conditions and individually reviewed corrections; see batch05 and batch06 review archives. Other legacy notes are archived in tourism_content_cleanup_batch04.json for later classification. Existing offers without provenance remain unverified. Cover images alone do not establish product identity or availability. noteOnly is the historical metric for shops with no recommendation items, regardless of whether they have visitNotes. Confirmed permanently closed locations are removed from the active catalog; historical records are retained only in tourism_permanent_closure_archive.json. Batch07 reclassifies Noe Cafe gallery and archives obsolete café information; unconfirmed Kuroneko-sha status is not a confirmed closure. Batch11 reclassifies Golden Gai as a district; its visitor guidance is displayed in spot tips, not shop visitNotes. Batches 13–15 remove the remote-only language school, reclassify Big-O as an attraction of its parent amusement park, and merge the monument into its temple. These are not permanent closures. Batch16 verifies six Asakusa Juraku and seven dated Jagi menu items, archives two unconfirmed Jagi legacy recommendations and removes unverified in-store price claims for TEMARU (delivery prices not equivalent). Batch15 migrates three Galaxcity menu duplicates to verified highlights and reviews four published Bar Brass menu prices. Distinct same-address businesses retained. Batch17 reviews published Tsutsui and Iseju menu items and access conditions; Obana menu prices remain unverified. Batch18 reviews published Nair, Manriki and Maguro Mart menu items and access conditions; explicit tax-exclusive prices and minimum ordering conditions preserved. Batch19 reviews three store-managed Sakana-ya lunch menu prices (tax inclusive), preserves unverified items, clarifies Nagami access and Ogawa Square visitor tips. Batch20 verifies Tamazushi and Matsumotoro prices, and Pelican Cafe menu names without prices; replaces an unconfirmed legacy toast with the official fruit sandwich, retaining the original record in the batch archive. Batch21 verifies Gin no Tou three menu prices and Guraku taiyaki name and adult experience fee; no public taiyaki retail price, Kanda Matsuya prices remain unverified. G0/G1/G2-06–09 staging: reconcile current catalog names, menu provenance counts and visitNotes, preserving historical methodology date and unrelated photo status. Statistics are derived from staged data, not a new source verification. G0/G1/G2-11 reviews Akasaka IKEMORI and Sora-no-Shita published menu prices; removes unsupported Kanda Matsuya numeric prices, retaining the legacy items. Batch12 corrects three IKEMORI prices against primary-source text, retains confirmed Sora-no-Shita menu, and removes five unsupported Katsumeshiya prices; no new official items. Batch13 reviews published Mercury menu, removes dated Tokyo Hanazansho prices and flags conflicting Cielo Azzurro closure evidence for further review. G0/G1/G2-19 reviews Yoshinoya two experience fares, corrects opening hours and removes four deleted Takaraya illustration references; no replacement imagery invented. G0/G1/G2-20 confirms Kinoka product identity without price and Kou Ginza silver-ring workshop fee, removes unsupported legacy prices and corrects hours. G0/G1/G2-21 confirms two publicly published Panda Sabo prices with availability caveat, corrects Higashi-Shinjuku hours and Misoichi 52-ingredient sauce description, removes five unconfirmed legacy prices. G0/G1/G2-22 reviews Kitaya published prices (five-pack online price identified), removes unsupported Shimadaya and Red Rock prices and marks conflicting Red Rock operating status unconfirmed. G0/G1/G2-23 reviews Okumuraen online tea listings (two prices, one identity only due to conflicting snapshots), removes unsupported Gonno and Meguro Mitsuboshi legacy prices and corrects access and opening information. G0/G1/G2-24 verifies Pneuma Curry published menu prices, retains corroborated Kadoya reference prices without official classification, and removes unsupported Gyoza Takeshi legacy prices. G0/G1/G2-25 removes Obana five dated user-listed prices, verifies Fujimaru lunch course fee from reservation menu and removes two unsupported prices, retains Mametora interview reference prices without official classification and flags conflicting hours. G0/G1/G2-26 verifies Acacia published three coffee prices, updates DONSUKE BAKERY post-renovation identity and removes three unconfirmed prices, and archives the confirmed September 2024 closure of Les Grands Arbres.",
   "totals": {
-    "shops": 271,
-    "notes": 103,
-    "verified": 113,
-    "unverified": 272,
-    "reviewedShops": 38,
+    "shops": 270,
+    "notes": 105,
+    "verified": 116,
+    "unverified": 267,
+    "reviewedShops": 39,
     "reportedClosed": 0,
     "noteOnly": 145
   },
@@ -106,14 +106,6 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 0,
-      "visitorNotes": 0,
-      "officialUrls": []
-    },
-    {
-      "name": "Les Grands Arbres(レ・グラン・ザルブル)",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 2,
       "visitorNotes": 0,
       "officialUrls": []
     },
@@ -625,11 +617,13 @@
     },
     {
       "name": "音楽喫茶アカシア",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 3,
-      "visitorNotes": 1,
-      "officialUrls": []
+      "status": "source_reviewed",
+      "officialItems": 3,
+      "legacyItems": 0,
+      "visitorNotes": 2,
+      "officialUrls": [
+        "https://acacia-coffee.com/menu/"
+      ]
     },
     {
       "name": "べんてん",
@@ -1051,7 +1045,7 @@
       "status": "pending_review",
       "officialItems": 0,
       "legacyItems": 3,
-      "visitorNotes": 1,
+      "visitorNotes": 2,
       "officialUrls": []
     },
     {

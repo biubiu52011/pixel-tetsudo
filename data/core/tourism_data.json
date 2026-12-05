@@ -13843,81 +13843,6 @@
       "address": "東京都港区南麻布1-5-18 FRビル"
     },
     {
-      "name": "Les Grands Arbres(レ・グラン・ザルブル)",
-      "coord": [
-        35.651328,
-        139.722814
-      ],
-      "dist": "日比谷線 広尾駅 徒歩1分",
-      "desc": "広尾のツリーハウスが登れる花屋併設カフェ。花と緑に囲まれた3階・屋上席まで22時まで営業。",
-      "tags": [
-        "all",
-        "cafe",
-        "food"
-      ],
-      "image": "../images/観光地/Les Grands Arbres(レ・グラン・ザルブル).jpg",
-      "hours": {
-        "ja": "月～土 ランチ11:00～15:30／ティー15:30～18:00／ディナー18:00～22:00、日 11:00～19:00（不定休）",
-        "zh": "周一～六 午餐11:00–15:30／下午茶15:30–18:00／晚餐18:00–22:00，日 11:00–19:00（不定休）",
-        "en": "Mon–Sat lunch 11:00–15:30 / tea 15:30–18:00 / dinner 18:00–22:00, Sun 11:00–19:00 (irregular)",
-        "ko": "월~토 런치 11:00~15:30/티타임 15:30~18:00/디너 18:00~22:00, 일 11:00~19:00 (부정휴무)"
-      },
-      "fee": "1,650円〜",
-      "name_i18n": {
-        "ja": "Les Grands Arbres(レ・グラン・ザルブル)",
-        "zh": "Les Grands Arbres",
-        "en": "Les Grands Arbres",
-        "ko": "레 그랑 자르브르"
-      },
-      "desc_i18n": {
-        "ja": "広尾のツリーハウスが登れる花屋併設カフェ。花と緑に囲まれた3階・屋上席まで22時まで営業。",
-        "zh": "位于广尾、可爬上树屋的花店兼咖啡馆，3楼与屋顶座位被花草环绕，营业至22点。",
-        "en": "A florist-café in Hiro-o where you can climb a treehouse; the 3rd-floor and rooftop seats are ringed by flowers and open until 10 pm.",
-        "ko": "히로오의 나무집에 오를 수 있는 꽃집 겸 카페. 꽃과 녹지에 둘러싸인 3층·옥상 좌석은 22시까지 영업."
-      },
-      "hours_i18n": {
-        "ja": "月～土 ランチ11:00～15:30／ティー15:30～18:00／ディナー18:00～22:00、日 11:00～19:00（不定休）",
-        "zh": "周一～六 午餐11:00–15:30／下午茶15:30–18:00／晚餐18:00–22:00，日 11:00–19:00（不定休）",
-        "en": "Mon–Sat lunch 11:00–15:30 / tea 15:30–18:00 / dinner 18:00–22:00, Sun 11:00–19:00 (irregular)",
-        "ko": "월~토 런치 11:00~15:30/티타임 15:30~18:00/디너 18:00~22:00, 일 11:00~19:00 (부정휴무)"
-      },
-      "fee_i18n": {
-        "ja": "1,650円〜",
-        "zh": "1,650日元〜",
-        "en": "from ¥1,650",
-        "ko": "1,650엔〜"
-      },
-      "address": "東京都港区南麻布5-15-11",
-      "menu": [
-        {
-          "item": "ひよこ豆のフムスプレート",
-          "price": "1,650円",
-          "cover": "../images/観光地/Les Grands Arbres(レ・グラン・ザルブル).jpg",
-          "coverRole": "shop"
-        },
-        {
-          "item": "カプチーノ（ランチセット）",
-          "price": "350円",
-          "cover": "../images/観光地/Les Grands Arbres(レ・グラン・ザルブル).jpg",
-          "coverRole": "shop"
-        }
-      ],
-      "menu_i18n": [
-        {
-          "ja": "ひよこ豆のフムスプレート",
-          "zh": "鹰嘴豆泥拼盘",
-          "en": "Chickpea hummus plate",
-          "ko": "병아리콩 후무스 플레이트"
-        },
-        {
-          "ja": "カプチーノ（ランチセット）",
-          "zh": "卡布奇诺（午餐套餐）",
-          "en": "Cappuccino (lunch set)",
-          "ko": "카푸치노(런치 세트)"
-        }
-      ]
-    },
-    {
       "name": "名主の滝公園",
       "coord": [
         35.757414,
@@ -19554,7 +19479,7 @@
         35.743637,
         139.67853
       ],
-      "dist": "小竹向原駅すぐ",
+      "dist": "小竹向原駅2番出口すぐ",
       "desc": "小竹向原の元音大教師夫婦が営む喫茶店。珍しいクラシックレコードを聴きながらコーヒーを飲み、曜日替わりのカルチャー教室も開く。",
       "tags": [
         "all",
@@ -19563,7 +19488,6 @@
       ],
       "image": "../images/観光地/音楽喫茶アカシア.jpg",
       "hours": "10:30～19:00／金曜休み",
-      "fee": "コーヒー 700円〜",
       "name_i18n": {
         "ja": "音楽喫茶アカシア",
         "zh": "音乐喫茶Acacia",
@@ -19582,31 +19506,34 @@
         "en": "10:30-19:00 / closed Fri",
         "ko": "10:30-19:00 / 금요일 휴무"
       },
-      "fee_i18n": {
-        "ja": "コーヒー 700円〜",
-        "zh": "咖啡 700日元起",
-        "en": "Coffee from ¥700",
-        "ko": "커피 700엔~"
-      },
       "address": "東京都練馬区小竹町2-15-1",
       "menu": [
         {
           "item": "ブレンドコーヒー",
           "price": "700円",
           "cover": "../images/観光地/音楽喫茶アカシア.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://acacia-coffee.com/menu/",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "アメリカンブレンド",
           "price": "700円",
           "cover": "../images/観光地/音楽喫茶アカシア.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://acacia-coffee.com/menu/",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "アイスブレンド",
           "price": "700円",
           "cover": "../images/観光地/音楽喫茶アカシア.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://acacia-coffee.com/menu/",
+          "verifiedAt": "2026-12-06"
         }
       ],
       "menu_i18n": [
@@ -19637,6 +19564,15 @@
             "zh": "可单次参加寻找新爱好",
             "en": "Drop in to try a new hobby",
             "ko": "일일 참가로 새 취미 발견"
+          }
+        },
+        {
+          "text": "掲載価格は公式メニューの表示額。現行価格は店頭で確認。",
+          "i18n": {
+            "ja": "掲載価格は公式メニューの表示額。現行価格は店頭で確認。",
+            "zh": "所列为官网公布价格，实际价格到店确认。",
+            "en": "Prices are published on the official menu; confirm current prices in store.",
+            "ko": "공식 메뉴에 게시된 가격이며 현재 가격은 매장에서 확인."
           }
         }
       ]
@@ -23353,55 +23289,45 @@
         139.710937
       ],
       "dist": "東新宿駅から徒歩5分",
-      "desc": "東新宿で愛される街のパン屋。明太子もちチーズ・明太子フランスの「明太子パン兄弟」が看板商品。",
+      "desc": "東新宿のベーカリー。2025年12月10日にリニューアルオープン。パンやサンドイッチをテイクアウトできる。",
       "tags": [
         "all",
         "food"
       ],
       "image": "../images/観光地/パン家のどん助.jpg",
-      "hours": "7:30〜18:30／月・日曜定休",
-      "fee": "パン 162円〜",
+      "hours": "7:30～（閉店時刻は要確認）／月・火・日曜休（掲載情報）",
       "name_i18n": {
-        "ja": "パン家のどん助",
-        "zh": "面包店DonSuke",
-        "en": "Bread-ya no Donsuke",
-        "ko": "빵집 돈스케"
+        "ja": "DONSUKE BAKERY（旧 パン家のどん助）",
+        "zh": "DONSUKE BAKERY（原面包店DonSuke）",
+        "en": "DONSUKE BAKERY (formerly Pan-ya no Donsuke)",
+        "ko": "DONSUKE BAKERY (구 빵집 돈스케)"
       },
       "desc_i18n": {
-        "ja": "東新宿で愛される街のパン屋。明太子もちチーズ・明太子フランスの「明太子パン兄弟」が看板商品。",
-        "zh": "东新宿受人喜爱的社区面包店，明太子年糕芝士、明太子法棍的“明太子面包兄弟”是招牌。",
-        "en": "A neighborhood bakery in Higashi-Shinjuku, famous for its 'mentaiko bread brothers'—mochi-cheese and baguette versions.",
-        "ko": "히가시신주쿠에서 사랑받는 동네 빵집, 명란 떡치즈·명란 바게트 '명란 빵 형제'가 간판 상품."
+        "ja": "東新宿のベーカリー。2025年12月10日にリニューアルオープン。パンやサンドイッチをテイクアウトできる。",
+        "zh": "东新宿的面包店，2025年12月10日重新开业，提供面包和三明治外带。",
+        "en": "Higashi-Shinjuku bakery reopened after renovation on December 10, 2025; bread and sandwiches are available for takeaway.",
+        "ko": "히가시신주쿠의 베이커리. 2025년 12월 10일 리뉴얼 오픈했으며 빵과 샌드위치를 포장할 수 있다."
       },
       "hours_i18n": {
-        "ja": "7:30〜18:30／月・日曜定休",
-        "zh": "7:30~18:30／月·日休",
-        "en": "7:30-18:30 / closed Mon & Sun",
-        "ko": "7:30~18:30 / 월·일 정기휴무"
-      },
-      "fee_i18n": {
-        "ja": "パン 162円〜",
-        "zh": "面包 162日元起",
-        "en": "Bread from ¥162",
-        "ko": "빵 162엔~"
+        "ja": "7:30～（閉店時刻は要確認）／月・火・日曜休（掲載情報）",
+        "zh": "7:30起（结束时间待确认）；据公开资料周一、二、日休息",
+        "en": "From 7:30 (closing time to be confirmed); listed as closed Mon, Tue and Sun.",
+        "ko": "7:30~(마감 시간 확인 필요) / 월·화·일 휴무(공개 정보)"
       },
       "address": "東京都新宿区新宿7-13-3",
       "menu": [
         {
           "item": "粒あんぱん",
-          "price": "162円",
           "cover": "../images/観光地/パン家のどん助.jpg",
           "coverRole": "shop"
         },
         {
           "item": "コロッケパン",
-          "price": "238円",
           "cover": "../images/観光地/パン家のどん助.jpg",
           "coverRole": "shop"
         },
         {
           "item": "塩バターフランス",
-          "price": "340円",
           "cover": "../images/観光地/パン家のどん助.jpg",
           "coverRole": "shop"
         }
@@ -23434,6 +23360,15 @@
             "zh": "出炉时间看看板确认",
             "en": "Check the board for bake times",
             "ko": "굽는 시간은 간판 확인"
+          }
+        },
+        {
+          "text": "テイクアウトのみ。現行商品・価格・営業日は来店前に確認。",
+          "i18n": {
+            "ja": "テイクアウトのみ。現行商品・価格・営業日は来店前に確認。",
+            "zh": "仅外带；到访前确认现售商品、价格及营业日。",
+            "en": "Takeaway only; confirm current products, prices and opening days before visiting.",
+            "ko": "포장 전용. 방문 전 현재 상품·가격·영업일 확인."
           }
         }
       ]
