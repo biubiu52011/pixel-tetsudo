@@ -792,3 +792,13 @@ test('第十九批：商户菜单税别、午晚餐预约与景点四语访问�
  for(const l of ['ja','zh','en','ko']){assert.ok(na.visitNotes[0].i18n[l]);assert.ok(sa.visitNotes[0].i18n[l]);assert.equal(og.tips_i18n[l].length,og.tips.length);assert.ok(og.tips_i18n[l][0]);}
  const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));const shops=data.spots.filter(s=>getType(s)==='shop');assert.equal(audit.totals.verified,shops.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length);assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
 });
+
+
+test('第二十批：寿司与洋食含税价格、浅草咖啡菜单不虚构价格',()=>{
+ const su=find('築地玉寿司　晴海通り店'),ma=find('日比谷松本楼'),pe=find('ペリカンカフェ');
+ assert.deepEqual(su.menu.map(m=>m.price),['2,750円（税込）','3,080円（税込）','1,650円（税込）']);assert.match(su.address,/B1～2F/);
+ assert.deepEqual(ma.menu.map(m=>m.price),['1,350円（税込）','2,000円（税込）','3,300円（税込・ディナーメニュー掲載）']);assert.match(ma.hours,/20:00（LO）/);
+ assert.deepEqual(pe.menu.map(m=>m.item),['炭焼きトースト','フルーツサンド','ハムカツサンド']);assert.ok(pe.menu.every(m=>m.price===undefined));assert.match(pe.hours,/祝日営業/);
+ for(const s of [su,ma,pe]){assert.equal(getType(s),'shop');assert.equal(s.menu.length,s.menu_i18n.length);assert.ok(s.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));for(const l of ['ja','zh','en','ko']){assert.ok(s.hours_i18n[l]);assert.ok(s.fee_i18n[l]);assert.ok(s.visitNotes[0].i18n[l]);assert.ok(s.menu_i18n.every(m=>m[l]));}}
+ const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));const shops=data.spots.filter(s=>getType(s)==='shop');assert.equal(audit.totals.verified,shops.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length);assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
+});

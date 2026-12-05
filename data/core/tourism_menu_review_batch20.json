@@ -1,0 +1,590 @@
+{
+  "asOf": "2026-12-05",
+  "baseCommit": "f6ba5d996682928484360f2ea3a59551a67824cc",
+  "canonicalBlob": "baf58850dc076fc86bf4e485dbe4aa7c950798ed",
+  "records": [
+    {
+      "name": "築地玉寿司　晴海通り店",
+      "before": {
+        "name": "築地玉寿司　晴海通り店",
+        "coord": [
+          35.667480298305605,
+          139.76997890791944
+        ],
+        "dist": "築地駅 徒歩2分",
+        "desc": "明治創業の老舗寿司店。晴海通り店では職人による本格的な寿司握り体験も人気。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/築地玉寿司 晴海通り店.jpg",
+        "hours": "11:00～15:00、17:00～22:00／年中無休(年末年始除く)",
+        "fee": "にぎり 2,530円〜",
+        "name_i18n": {
+          "ja": "築地玉寿司 晴海通り店",
+          "zh": "筑地玉寿司 晴海通店",
+          "en": "Tsukiji Tamazushi Harumi-dori",
+          "ko": "츠키지 다마즈시 하루미도리점"
+        },
+        "desc_i18n": {
+          "ja": "明治創業の老舗寿司店。晴海通り店では職人による本格的な寿司握り体験も人気。",
+          "zh": "明治创业的老牌寿司店，晴海通店由职人教授的握寿司体验人气很高。",
+          "en": "A sushi house founded in the Meiji era; hands-on sushi-making with artisans is popular here.",
+          "ko": "메이지 창업 노포 스시집. 하루미도리점에서는 장인의 본격 스시 쥐기 체험도 인기예요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～15:00、17:00～22:00／年中無休(年末年始除く)",
+          "zh": "11:00～15:00、17:00～22:00／全年无休（年末年初除外）",
+          "en": "11:00–15:00, 17:00–22:00 / Open all year round (except year-end and New Year)",
+          "ko": "11:00~15:00, 17:00~22:00 / 연중무휴(연말연시 제외)"
+        },
+        "fee_i18n": {
+          "ja": "にぎり 2,530円〜",
+          "zh": "握寿司 2,530日元起",
+          "en": "From ¥2,530 (Nigiri)",
+          "ko": "니기리 2,530엔~"
+        },
+        "address": "東京都中央区築地2-15-19",
+        "menu": [
+          {
+            "item": "晴海にぎり（お椀付）",
+            "price": "2,530円",
+            "cover": "../images/観光地/築地玉寿司 晴海通り店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "彩り美菜にぎり（お椀・デザート付）",
+            "price": "3,080円",
+            "cover": "../images/観光地/築地玉寿司 晴海通り店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "本鮪のとろたたき",
+            "price": "1,210円",
+            "cover": "../images/観光地/築地玉寿司 晴海通り店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "晴海にぎり（お椀付）",
+            "zh": "晴海握寿司（含汤）",
+            "en": "Harumi Nigiri (with soup)",
+            "ko": "하루미 니기리(국물 포함)"
+          },
+          {
+            "ja": "彩り美菜にぎり（お椀・デザート付）",
+            "zh": "彩美蔬菜握寿司（含汤与甜点）",
+            "en": "Irodori Mina Nigiri (with soup & dessert)",
+            "ko": "이로도리 미나 니기리(국물·디저트 포함)"
+          },
+          {
+            "ja": "本鮪のとろたたき",
+            "zh": "本鲔鱼腹塔塔",
+            "en": "Hon-maguro toro tartare",
+            "ko": "본참치 토로 타르타르"
+          }
+        ]
+      },
+      "after": {
+        "name": "築地玉寿司　晴海通り店",
+        "coord": [
+          35.667480298305605,
+          139.76997890791944
+        ],
+        "dist": "築地駅 徒歩2分",
+        "desc": "明治創業の老舗寿司店。晴海通り店では職人による本格的な寿司握り体験も人気。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/築地玉寿司 晴海通り店.jpg",
+        "hours": "11:00～15:00／17:00～22:00（温物LO21:00、寿司・刺身・飲物LO21:30）。年末年始を除き無休。土日祝のランチメニューは14:00まで。",
+        "fee": "平日おすすめにぎり1,650円～、晴海にぎり2,750円（いずれも税込）。",
+        "name_i18n": {
+          "ja": "築地玉寿司 晴海通り店",
+          "zh": "筑地玉寿司 晴海通店",
+          "en": "Tsukiji Tamazushi Harumi-dori",
+          "ko": "츠키지 다마즈시 하루미도리점"
+        },
+        "desc_i18n": {
+          "ja": "明治創業の老舗寿司店。晴海通り店では職人による本格的な寿司握り体験も人気。",
+          "zh": "明治创业的老牌寿司店，晴海通店由职人教授的握寿司体验人气很高。",
+          "en": "A sushi house founded in the Meiji era; hands-on sushi-making with artisans is popular here.",
+          "ko": "메이지 창업 노포 스시집. 하루미도리점에서는 장인의 본격 스시 쥐기 체험도 인기예요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～15:00／17:00～22:00（温物LO21:00、寿司・刺身・飲物LO21:30）。年末年始を除き無休。土日祝のランチメニューは14:00まで。",
+          "zh": "11:00–15:00、17:00–22:00（热菜最后点餐21:00，寿司、刺身、饮料21:30）；年末年初除外全年营业，周末节假日午餐菜单至14:00。",
+          "en": "11:00–15:00 and 17:00–22:00 (last orders: hot dishes 21:00; sushi, sashimi and drinks 21:30). Closed over New Year; weekend/holiday lunch menu until 14:00.",
+          "ko": "11:00~15:00, 17:00~22:00(온요리 LO21:00, 스시·회·음료 LO21:30). 연말연시 제외 연중무휴. 주말·공휴일 점심 메뉴는 14:00까지."
+        },
+        "fee_i18n": {
+          "ja": "平日おすすめにぎり1,650円～、晴海にぎり2,750円（いずれも税込）。",
+          "zh": "平日推荐握寿司1,650日元起，晴海握寿司2,750日元（均含税）。",
+          "en": "Weekday recommended nigiri from ¥1,650; Harumi nigiri ¥2,750 (tax included).",
+          "ko": "평일 추천 니기리 1,650엔부터, 하루미 니기리 2,750엔(세금 포함)."
+        },
+        "address": "東京都中央区築地2-15-19 ミレニアム築地B1～2F",
+        "menu": [
+          {
+            "item": "晴海にぎり（お椀付）",
+            "price": "2,750円（税込）",
+            "cover": "../images/観光地/築地玉寿司 晴海通り店.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tamasushi.co.jp/blogs/brand/harumidori",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "彩り美菜にぎり（お椀・デザート付）",
+            "price": "3,080円（税込）",
+            "cover": "../images/観光地/築地玉寿司 晴海通り店.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tamasushi.co.jp/blogs/brand/harumidori",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "本鮪のとろたたき",
+            "price": "1,650円（税込）",
+            "cover": "../images/観光地/築地玉寿司 晴海通り店.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tamasushi.co.jp/blogs/brand/harumidori",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "晴海にぎり（お椀付）",
+            "zh": "晴海握寿司（含汤）",
+            "en": "Harumi Nigiri (with soup)",
+            "ko": "하루미 니기리(국물 포함)"
+          },
+          {
+            "ja": "彩り美菜にぎり（お椀・デザート付）",
+            "zh": "彩美蔬菜握寿司（含汤与甜点）",
+            "en": "Irodori Mina Nigiri (with soup & dessert)",
+            "ko": "이로도리 미나 니기리(국물·디저트 포함)"
+          },
+          {
+            "ja": "本鮪のとろたたき",
+            "zh": "本鲔鱼腹塔塔",
+            "en": "Hon-maguro toro tartare",
+            "ko": "본참치 토로 타르타르"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "カード・交通系IC・nanaco等の電子マネー利用可。宴会コースの取消料は前日50%、当日・無断100%。",
+            "i18n": {
+              "ja": "カード・交通系IC・nanaco等の電子マネー利用可。宴会コースの取消料は前日50%、当日・無断100%。",
+              "zh": "支持信用卡、交通IC、nanaco等；宴会套餐前一天取消收50%，当天或未到店收100%。",
+              "en": "Cards, transit IC and nanaco accepted. Banquet course cancellation: 50% the day before, 100% same day or no-show.",
+              "ko": "카드·교통 IC·nanaco 등 결제 가능. 연회 코스 취소 수수료 전날 50%, 당일·노쇼 100%."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://tamasushi.co.jp/blogs/brand/harumidori"
+      ],
+      "reason": "店铺官网含税价格、楼层、午晚餐与最晚点餐；三项原菜单均匹配。"
+    },
+    {
+      "name": "日比谷松本楼",
+      "before": {
+        "name": "日比谷松本楼",
+        "coord": [
+          35.673714,
+          139.755774
+        ],
+        "dist": "日比谷駅 徒歩2分",
+        "desc": "日比谷公園内で100年以上続く洋食レストラン。木漏れ日のなかで、伝統のハヤシライスなどの洋食を味わえる。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "history"
+        ],
+        "image": "../images/観光地/日比谷松本楼.jpg",
+        "hours": "11:00～21:00(L.O.20:30)／不定休",
+        "fee": "ビーフカレー 980円〜",
+        "name_i18n": {
+          "ja": "日比谷松本楼",
+          "zh": "日比谷松本楼",
+          "en": "Hibiya Matsumotoro",
+          "ko": "히비야 마쓰모토로"
+        },
+        "desc_i18n": {
+          "ja": "日比谷公園内で100年以上続く洋食レストラン。木漏れ日のなかで、伝統のハヤシライスなどの洋食を味わえる。",
+          "zh": "日比谷公园内营业超百年的西洋餐厅，可在树荫下品尝传统牛肉饭等洋食。",
+          "en": "A Western-style restaurant running 100+ years in Hibiya Park, serving classic hashed rice under the trees.",
+          "ko": "히비야 공원에서 100년 넘게 이어온 양식 레스토랑. 나무 그늘에서 전통 하야시라이스 등을 맛본다."
+        },
+        "hours_i18n": {
+          "ja": "11:00～21:00(L.O.20:30)／不定休",
+          "zh": "11:00～21:00（最后点单20:30）／不定期休息",
+          "en": "11:00–21:00 (L.O. 20:30) / Irregular holidays",
+          "ko": "11:00~21:00(LO 20:30)／부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "ビーフカレー 980円〜",
+          "zh": "牛肉咖喱 980日元起",
+          "en": "From ¥980 (Beef Curry)",
+          "ko": "비프 카레 980엔~"
+        },
+        "address": "東京都千代田区日比谷公園1-2",
+        "menu": [
+          {
+            "item": "ビーフカレー",
+            "price": "980円",
+            "cover": "../images/観光地/日比谷松本楼.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "カツカレー",
+            "price": "1,600円",
+            "cover": "../images/観光地/日比谷松本楼.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ビーフシチュー",
+            "price": "2,850円",
+            "cover": "../images/観光地/日比谷松本楼.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ビーフカレー",
+            "zh": "牛肉咖喱",
+            "en": "Beef Curry",
+            "ko": "비프 카레"
+          },
+          {
+            "ja": "カツカレー",
+            "zh": "炸猪排咖喱",
+            "en": "Pork Cutlet Curry",
+            "ko": "가츠 카레"
+          },
+          {
+            "ja": "ビーフシチュー",
+            "zh": "牛肉炖菜",
+            "en": "Beef Stew",
+            "ko": "비프 스튜"
+          }
+        ]
+      },
+      "after": {
+        "name": "日比谷松本楼",
+        "coord": [
+          35.673714,
+          139.755774
+        ],
+        "dist": "日比谷駅 徒歩2分",
+        "desc": "日比谷公園内で100年以上続く洋食レストラン。木漏れ日のなかで、伝統のハヤシライスなどの洋食を味わえる。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "history"
+        ],
+        "image": "../images/観光地/日比谷松本楼.jpg",
+        "hours": "1階：ランチ11:00～14:00、ティータイム14:00～17:00、ディナー17:00～20:00（LO）。休館日は公式案内参照。",
+        "fee": "ハイカラビーフカレー1,350円（税込）。",
+        "name_i18n": {
+          "ja": "日比谷松本楼",
+          "zh": "日比谷松本楼",
+          "en": "Hibiya Matsumotoro",
+          "ko": "히비야 마쓰모토로"
+        },
+        "desc_i18n": {
+          "ja": "日比谷公園内で100年以上続く洋食レストラン。木漏れ日のなかで、伝統のハヤシライスなどの洋食を味わえる。",
+          "zh": "日比谷公园内营业超百年的西洋餐厅，可在树荫下品尝传统牛肉饭等洋食。",
+          "en": "A Western-style restaurant running 100+ years in Hibiya Park, serving classic hashed rice under the trees.",
+          "ko": "히비야 공원에서 100년 넘게 이어온 양식 레스토랑. 나무 그늘에서 전통 하야시라이스 등을 맛본다."
+        },
+        "hours_i18n": {
+          "ja": "1階：ランチ11:00～14:00、ティータイム14:00～17:00、ディナー17:00～20:00（LO）。休館日は公式案内参照。",
+          "zh": "1楼：午餐11:00–14:00，下午茶14:00–17:00，晚餐17:00–20:00（最后点餐）；休馆日请查官网。",
+          "en": "1F: lunch 11:00–14:00, tea 14:00–17:00, dinner 17:00–20:00 (last order). Check official closure notices.",
+          "ko": "1층: 점심 11:00~14:00, 티타임 14:00~17:00, 저녁 17:00~20:00(LO). 휴관일 공식 안내 확인."
+        },
+        "fee_i18n": {
+          "ja": "ハイカラビーフカレー1,350円（税込）。",
+          "zh": "牛肉咖喱1,350日元（含税）。",
+          "en": "Haikara beef curry ¥1,350 (tax included).",
+          "ko": "하이카라 비프 카레 1,350엔(세금 포함)."
+        },
+        "address": "東京都千代田区日比谷公園1-2",
+        "menu": [
+          {
+            "item": "ハイカラビーフカレー",
+            "price": "1,350円（税込）",
+            "cover": "../images/観光地/日比谷松本楼.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://matsumotoro.co.jp/restaurant-1fgrill/grill-lunch/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "西海ポークのカツカレー",
+            "price": "2,000円（税込）",
+            "cover": "../images/観光地/日比谷松本楼.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://matsumotoro.co.jp/restaurant-1fgrill/grill-lunch/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "国産牛ビーフシチュー",
+            "price": "3,300円（税込・ディナーメニュー掲載）",
+            "cover": "../images/観光地/日比谷松本楼.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://matsumotoro.co.jp/restaurant-1fgrill/grill-dinner/",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ハイカラビーフカレー",
+            "zh": "牛肉咖喱",
+            "en": "Haikara beef curry",
+            "ko": "하이카라 비프 카레"
+          },
+          {
+            "ja": "西海ポークのカツカレー",
+            "zh": "西海猪排咖喱",
+            "en": "Saikai pork cutlet curry",
+            "ko": "사이카이 돼지고기 가츠 카레"
+          },
+          {
+            "ja": "国産牛ビーフシチュー",
+            "zh": "国产牛肉炖菜",
+            "en": "Japanese beef stew",
+            "ko": "일본산 소고기 스튜"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "ランチ・ティータイムの予約はテラスのオープンデッキ1席（最大4名）のみ。17時以降の食事は予約可、利用1か月前から。",
+            "i18n": {
+              "ja": "ランチ・ティータイムの予約はテラスのオープンデッキ1席（最大4名）のみ。17時以降の食事は予約可、利用1か月前から。",
+              "zh": "午餐及下午茶仅开放露台一桌预约（最多4人）；17时后晚餐可预约，提前一个月开放。",
+              "en": "Lunch and tea reservations limited to one open-deck terrace table (up to four). Dinner reservations from one month before the visit.",
+              "ko": "점심·티타임 예약은 오픈데크 테라스 1테이블(최대 4명)만 가능. 17시 이후 식사는 1개월 전부터 예약 가능."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://matsumotoro.co.jp/restaurant-1fgrill/grill-lunch/",
+        "https://matsumotoro.co.jp/restaurant-1fgrill/grill-dinner/",
+        "https://matsumotoro.co.jp/restaurant/grill/"
+      ],
+      "reason": "2026-06-13官网午晚餐含税价，牛肉炖菜在晚餐菜单确认；保留餐厅主体，明确1F。"
+    },
+    {
+      "name": "ペリカンカフェ",
+      "before": {
+        "name": "ペリカンカフェ",
+        "coord": [
+          35.706983,
+          139.791163
+        ],
+        "dist": "田原町駅より徒歩5分",
+        "desc": "浅草で75年続く老舗パン屋「ペリカン」のカフェ。名物の食パンを使った炭焼きトーストやフルーツサンドが人気。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/ペリカンカフェ.jpg",
+        "hours": "9:00～17:00／日曜・祝日・不定休",
+        "fee": "トースト 550円〜",
+        "name_i18n": {
+          "ja": "ペリカンカフェ",
+          "zh": "鹈鹕咖啡",
+          "en": "Pelican Cafe",
+          "ko": "페리칸 카페"
+        },
+        "desc_i18n": {
+          "ja": "浅草で75年続く老舗パン屋「ペリカン」のカフェ。名物の食パンを使った炭焼きトーストやフルーツサンドが人気。",
+          "zh": "浅草延续75年老牌面包屋「Pelican」的咖啡。用招牌吐司做的炭烤吐司与水果三明治受欢迎。",
+          "en": "The cafe offshoot of Pelican, a 75-year Asakusa bakery; charcoal-grilled thick toast and fruit sandwiches are the draw.",
+          "ko": "아사쿠사 75년 노포 빵집 '페리칸'의 카페. 명물 식빵으로 만든 숯불 토스트·과일 샌드 인기."
+        },
+        "hours_i18n": {
+          "ja": "9:00～17:00／日曜・祝日・不定休",
+          "zh": "9:00~17:00／周日·祝日·不定期休",
+          "en": "9:00-17:00 / closed Sun, holidays, irregular",
+          "ko": "9:00-17:00 / 일요일·공휴일·부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "トースト 550円〜",
+          "zh": "吐司 550日元起",
+          "en": "From ¥550 (Toast)",
+          "ko": "토스트 550엔~"
+        },
+        "address": "東京都台東区寿3-9-11",
+        "menu": [
+          {
+            "item": "炭焼きトースト",
+            "price": "550円",
+            "cover": "../images/観光地/ペリカンカフェ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ハニーシナモントースト",
+            "price": "850円",
+            "cover": "../images/観光地/ペリカンカフェ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ハムカツサンド",
+            "price": "1,210円",
+            "cover": "../images/観光地/ペリカンカフェ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "炭焼きトースト",
+            "zh": "炭烤吐司",
+            "en": "Charcoal-grilled toast",
+            "ko": "숯불 토스트"
+          },
+          {
+            "ja": "ハニーシナモントースト",
+            "zh": "蜂蜜肉桂吐司",
+            "en": "Honey cinnamon toast",
+            "ko": "허니 시나몬 토스트"
+          },
+          {
+            "ja": "ハムカツサンド",
+            "zh": "炸火腿三明治",
+            "en": "Fried ham sandwich",
+            "ko": "햄카츠 샌드위치"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "午前中に売り切れる日もある早めの時間がおすすめ",
+            "i18n": {
+              "ja": "午前中に売り切れる日もある早めの時間がおすすめ",
+              "zh": "上午可能售罄，建议趁早",
+              "en": "Mornings can sell out—come early",
+              "ko": "오전에 매진되는 날도 있어 일찍 추천"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "ペリカンカフェ",
+        "coord": [
+          35.706983,
+          139.791163
+        ],
+        "dist": "田原町駅より徒歩5分",
+        "desc": "1942年創業のパン店ペリカンの直営カフェ。炭火焼きの食パンや果物のサンドイッチを楽しめる。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/ペリカンカフェ.jpg",
+        "hours": "月～土9:00～17:00（LO）、日曜・特別休業日休。祝日営業（特別休業を除く）。",
+        "fee": "価格は店頭メニューで確認。",
+        "name_i18n": {
+          "ja": "ペリカンカフェ",
+          "zh": "鹈鹕咖啡",
+          "en": "Pelican Cafe",
+          "ko": "페리칸 카페"
+        },
+        "desc_i18n": {
+          "ja": "1942年創業のパン店ペリカンの直営カフェ。炭火焼きの食パンや果物のサンドイッチを楽しめる。",
+          "zh": "1942年创立的面包店Pelican直营咖啡馆，提供炭烤吐司和水果三明治。",
+          "en": "Directly operated café of Pelican bakery, founded in 1942, serving charcoal-grilled toast and fruit sandwiches.",
+          "ko": "1942년 창업한 페리칸 빵집의 직영 카페로 숯불 토스트와 과일 샌드위치를 즐길 수 있다."
+        },
+        "hours_i18n": {
+          "ja": "月～土9:00～17:00（LO）、日曜・特別休業日休。祝日営業（特別休業を除く）。",
+          "zh": "周一至周六9:00–17:00（最后点餐），周日及特别休业日休息；节假日营业（特别休业除外）。",
+          "en": "Mon–Sat 9:00–17:00 (last order); closed Sundays and special holidays. Open on public holidays unless specially closed.",
+          "ko": "월~토 9:00~17:00(LO), 일요일·특별휴업일 휴무. 공휴일 영업(특별휴업 제외)."
+        },
+        "fee_i18n": {
+          "ja": "価格は店頭メニューで確認。",
+          "zh": "价格请查看店内菜单。",
+          "en": "Check prices on the menu at the café.",
+          "ko": "가격은 매장 메뉴에서 확인."
+        },
+        "address": "東京都台東区寿3-9-11",
+        "menu": [
+          {
+            "item": "炭焼きトースト",
+            "cover": "../images/観光地/ペリカンカフェ.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://asakusa.pelicancafe.jp/menu.html",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "フルーツサンド",
+            "sourceType": "official",
+            "sourceUrl": "https://asakusa.pelicancafe.jp/menu.html",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ハムカツサンド",
+            "cover": "../images/観光地/ペリカンカフェ.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://asakusa.pelicancafe.jp/menu.html",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "炭焼きトースト",
+            "zh": "炭烤吐司",
+            "en": "Charcoal-grilled toast",
+            "ko": "숯불 토스트"
+          },
+          {
+            "ja": "フルーツサンド",
+            "zh": "水果三明治",
+            "en": "Fruit sandwich",
+            "ko": "과일 샌드위치"
+          },
+          {
+            "ja": "ハムカツサンド",
+            "zh": "炸火腿三明治",
+            "en": "Fried ham sandwich",
+            "ko": "햄카츠 샌드위치"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "本日のサンドイッチ・本日のトーストは通常11時から、土曜は開店時から全種類注文可。特別休業は公式案内確認。",
+            "i18n": {
+              "ja": "本日のサンドイッチ・本日のトーストは通常11時から、土曜は開店時から全種類注文可。特別休業は公式案内確認。",
+              "zh": "今日三明治及今日吐司通常11时起供应，周六开门即可点所有种类；特别休业请查看官网。",
+              "en": "Daily sandwich and daily toast usually start at 11:00; all varieties are available from opening on Saturdays. Check special closure notices.",
+              "ko": "오늘의 샌드위치·토스트는 보통 11시부터, 토요일은 개점부터 전 종류 주문 가능. 특별휴업은 공식 안내 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://asakusa.pelicancafe.jp/menu.html",
+        "https://asakusa.pelicancafe.jp/",
+        "https://pelicancafe.jp/"
+      ],
+      "reason": "官网确认炭烤吐司、炸火腿三明治和水果三明治，未公布价格；撤去旧价格，未证实蜂蜜肉桂吐司替换为官网常规水果三明治，不宣称停售。"
+    }
+  ]
+}
