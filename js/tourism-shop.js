@@ -11,14 +11,14 @@
   var C = window.TourismDetailCore;
   if (!C) { console.error('[TourismDetailShop] Core missing'); return; }
 
-  // 本模块只负责 UI：依据现有图片、文字长度和推荐数量自适应布局。
+  // 本模块只负责 UI：按屏幕宽度统一基础信息布局，推荐区按实际图片和数量呈现。
   function shopText(key) {
     var lang = (C.state && C.state.lang) || 'ja';
     var copy = {
-      ja: { hours: '営業時間', visitTime: 'おすすめの時間帯', access: 'アクセス', more: '続きを読む', less: '閉じる', close: '閉じる', seeMore: 'もっと見る', seeLess: '折りたたむ' },
-      zh: { hours: '营业时间', visitTime: '推荐到访时段', access: '交通', more: '展开介绍', less: '收起介绍', close: '关闭', seeMore: '查看更多', seeLess: '收起' },
-      en: { hours: 'Opening hours', visitTime: 'Suggested visiting time', access: 'Access', more: 'Read more', less: 'Show less', close: 'Close', seeMore: 'Show more', seeLess: 'Show less' },
-      ko: { hours: '영업시간', visitTime: '추천 방문 시간대', access: '교통', more: '더 읽기', less: '접기', close: '닫기', seeMore: '더 보기', seeLess: '접기' }
+      ja: { budget: '平均予算', budgetUnknown: '予算情報なし', priceInfo: '料金情報', hours: '営業時間', visitTime: 'おすすめの時間帯', access: 'アクセス', more: '続きを読む', less: '閉じる', close: '閉じる', seeMore: 'もっと見る', seeLess: '折りたたむ' },
+      zh: { budget: '人均消费', budgetUnknown: '暂无人均消费信息', priceInfo: '价格说明', hours: '营业时间', visitTime: '推荐到访时段', access: '交通', more: '展开介绍', less: '收起介绍', close: '关闭', seeMore: '查看更多', seeLess: '收起' },
+      en: { budget: 'Average spend per person', budgetUnknown: 'Budget not available', priceInfo: 'Pricing information', hours: 'Opening hours', visitTime: 'Suggested visiting time', access: 'Access', more: 'Read more', less: 'Show less', close: 'Close', seeMore: 'Show more', seeLess: 'Show less' },
+      ko: { budget: '1인당 평균 비용', budgetUnknown: '평균 예산 정보 없음', priceInfo: '요금 안내', hours: '영업시간', visitTime: '추천 방문 시간대', access: '교통', more: '더 읽기', less: '접기', close: '닫기', seeMore: '더 보기', seeLess: '접기' }
     };
     return (copy[lang] || copy.ja)[key] || '';
   }
@@ -29,8 +29,11 @@
       .replace(/(※)/g, '\n$1').trim();
   }
 
-  // 店铺涵盖餐饮、饮品、购物、娱乐及体验，金额不等于「人均消费」。
-  // 统一使用「费用」标签，实际价格/免费/票价等说明保持数据原文。
+  // 仅明确标为预算或人均的源数据可展示为平均预算。单品、入场等费用保持原文，作为价格说明。
+  function hasShopBudget(spot) {
+    return /(?:予算|人均|平均消费|평균\s*예산|average\s+(?:budget|spend))/i.test(String(spot.fee || ''))
+      && /\d/.test(String(spot.fee || '').normalize('NFKC'));
+  }
 
 
   // 顶部仅展示原图，不叠加按钮、遮罩或点击图集交互。
@@ -68,12 +71,13 @@
         + '+' + (tags.length - 3) + '</button>' : '') + '</div>';
   }
 
-  function buildFact(kind, label, value, extraClass) {
+  function buildFact(kind, label, value, extraClass, note) {
     if (!value) return '';
     return '<div class="dp-fact ' + (extraClass || '') + '"><span class="dp-fact-icon">'
       + iconForInfo(kind) + '</span><div class="dp-fact-body"><span class="dp-fact-label">'
       + C.escapeHtml(label) + '</span><span class="dp-fact-value">' + C.escapeHtml(value)
-      + '</span></div></div>';
+      + '</span>' + (note ? '<span class="dp-fact-note">' + C.escapeHtml(note) + '</span>' : '')
+      + '</div></div>';
   }
 
   function buildHeadCard(ctx) {
@@ -81,7 +85,12 @@
     var hasFacts = !!(ctx.spotHours || ctx.spotFee);
     var facts = '';
     if (ctx.spotHours) facts += buildFact('hours', shopText('hours'), formatShopHours(ctx.spotHours), 'dp-fact--hours');
-    if (ctx.spotFee) facts += buildFact('fee', C.t('detail.info_fee'), ctx.spotFee, 'dp-fact--fee');
+    if (ctx.spotFee) {
+      var knownBudget = hasShopBudget(spot);
+      facts += buildFact('fee', shopText('budget'), knownBudget ? ctx.spotFee : shopText('budgetUnknown'),
+        'dp-fact--fee' + (knownBudget ? '' : ' dp-fact--budget-unknown'),
+        knownBudget ? '' : shopText('priceInfo') + ': ' + ctx.spotFee);
+    }
 
     var info = '';
     info += '<div class="dp-access-row" data-tourism-distance-row'
@@ -109,7 +118,6 @@
         ? '<span class="dp-shop-status">' + C.escapeHtml(C.t('detail.reported_closed')) + '</span>' : '')
       + '</div>' + buildShopTags(ctx)
       + (hasFacts ? '<div class="dp-facts' + (ctx.spotHours && ctx.spotFee ? '' : ' dp-facts--single')
-        + (ctx.spotHours && String(ctx.spotHours).length > 48 ? ' dp-facts--long-hours' : '')
         + '">' + facts + '</div>' : '')
       + (info ? '<div class="dp-access">' + info + '</div>' : '') + '</header>';
   }

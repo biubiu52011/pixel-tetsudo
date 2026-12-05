@@ -70,7 +70,7 @@ function renderShop(spot, lang = 'ja') {
     },
     buildContext(s) {
       return {
-        spot: s, spotName: s.name, spotFee: '無料', spotHours: s.hours || '10:00',
+        spot: s, spotName: s.name, spotFee: s.fee_i18n?.[lang] || s.fee || '無料', spotHours: s.hours || '10:00',
         spotBestTime: s.bestTime_i18n?.[lang] || s.bestTime || '', spotAddress: '', desc: s.desc || 'About',
         tags: s.tags || [], tagsHtml: '', typeBadge: '', heroClass: '',
         mapLat: 35.6, mapLng: 139.6,
@@ -105,7 +105,9 @@ test('play recommendations render with optional prices and without empty tips', 
   assert.match(html, /Free Game/);
   assert.match(html, /Zero-cost Pass/);
   assert.match(html, />0<\/div>/);
-  assert.match(html, /費用/);
+  assert.match(html, /平均予算/);
+  assert.match(html, /予算情報なし/);
+  assert.match(html, /料金情報: 無料/);
   assert.doesNotMatch(html, /訪問Tips|内容なし/);
   const priceFields = html.match(/class="dp-dish-price"/g) || [];
   assert.equal(priceFields.length, 2, 'short menus render each price once without an unnecessary modal');
@@ -669,7 +671,8 @@ test('long mixed hours stay in one responsive fact rather than an unbroken detai
   const html = renderShop({name:'びあマ北千住',tags:['food','drink'],hours:
     '月曜～土曜・祝前日14:00〜23:00（LO22:00）、日曜・祝日13:00〜22:00（LO21:00）※テイクアウトは閉店まで可'
   });
-  assert.match(html, /dp-facts--long-hours/);
+  assert.match(html, /class="dp-facts"/);
+  assert.doesNotMatch(html, /dp-facts--long-hours/);
   assert.match(html, /月曜～土曜・祝前日/);
   assert.match(html, /日曜・祝日/);
   assert.match(html, /テイクアウト/);
@@ -753,4 +756,38 @@ test('batch 02 removes generic time and duplicate prices from source while retai
   for(const [lang,value] of Object.entries(fixture.visitNotes[0].i18n)) {
     const html=renderShop(fixture,lang);assert.ok(html.includes(value));assert.doesNotMatch(html,/dp-menu-head/);
   }
+});
+
+
+test('店铺预算四语一致，单品价格与免费入场不冒充人均', () => {
+  const fixture = {name:'ジャギ飯店',tags:['restaurant'],fee:'予算3,000～3,999円程度（店舗掲載情報）',
+    fee_i18n:{ja:'予算3,000～3,999円程度（店舗掲載情報）',zh:'预算约3000–3999日元（店家刊载）',en:'Approx. ¥3,000–3,999 per person (listed budget)',ko:'예산 약 3,000~3,999엔(매장 게재 정보)'}};
+  for (const [lang,label,unknown] of [
+    ['ja','平均予算','予算情報なし'],['zh','人均消费','暂无人均消费信息'],
+    ['en','Average spend per person','Budget not available'],['ko','1인당 평균 비용','평균 예산 정보 없음']
+  ]) {
+    const budget = renderShop(fixture,lang);
+    assert.ok(budget.includes(label));
+    assert.ok(budget.includes(fixture.fee_i18n[lang]));
+    assert.ok(!budget.includes(unknown));
+    assert.doesNotMatch(budget,/dp-fact-note/);
+    const item = renderShop({name:'単品',tags:['food'],fee:'一品470円〜'},lang);
+    assert.ok(item.includes(label));
+    assert.ok(item.includes(unknown));
+    assert.match(item,/class="dp-fact-note"[^>]*>[^<]*一品470円〜/);
+  }
+  const nagami = renderShop({name:'千住の永見',tags:['restaurant'],fee:'料理・飲み物は注文ごと。価格は店頭で確認。'});
+  assert.match(nagami,/予算情報なし/);
+  assert.match(nagami,/料理・飲み物は注文ごと。価格は店頭で確認。/);
+});
+
+test('长短营业时间使用同一移动布局规则', () => {
+  for (const hours of ['15:00〜22:00','月曜～土曜・祝前日14:00〜23:00（LO22:00）、日曜・祝日13:00〜22:00（LO21:00）※テイクアウトは閉店まで可']) {
+    const html = renderShop({name:'Layout',hours,fee:'予算3,000円'});
+    assert.match(html,/class="dp-facts"/);
+    assert.doesNotMatch(html,/dp-facts--long-hours/);
+  }
+  const css = source('css/tourism-shop.css');
+  assert.match(css,/@media \(max-width: 640px\) \{[\s\S]*?\.dp-facts \{ grid-template-columns: minmax\(0, 1fr\); \}/);
+  assert.doesNotMatch(css,/dp-facts--long-hours/);
 });

@@ -78,6 +78,8 @@
 .article-content--shop .dp-fact--fee .dp-fact-value {
   color: var(--dp-accent); font-size: 15px; font-variant-numeric: tabular-nums;
 }
+.article-content--shop .dp-fact--budget-unknown .dp-fact-value { color: var(--text-muted); font-size: 13px; }
+.article-content--shop .dp-fact-note { color: var(--text-muted); font-size: 12px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
 .article-content--shop .dp-access {
   display: flex; flex-direction: column; margin-top: 12px;
   padding-top: 9px; border-top: 2px solid var(--border);
@@ -295,6 +297,7 @@
   .article-content--shop .dp-head { margin: 12px 12px 14px; padding: 14px 12px; }
   .article-content--shop .dp-card { padding: 14px 12px; }
   .article-content--shop .dp-name { font-size: 20px; }
+  .article-content--shop .dp-facts { grid-template-columns: minmax(0, 1fr); }
   .article-content--shop .dp-fact { padding: 10px 8px; gap: 6px; }
   .article-content--shop .dp-fact-value { font-size: 13px; }
   .article-content--shop .dp-access-label { flex-basis: 68px; }
@@ -303,12 +306,10 @@
   .dp-menu-modal-grid { padding-inline: 12px; }
 }
 @media (max-width: 420px) {
-  .article-content--shop .dp-facts--long-hours { grid-template-columns: minmax(0, 1fr); }
   .article-content--shop .dp-menu-row, .dp-menu-modal .dp-menu-row { gap: 8px; }
 }
 @media (max-width: 360px) {
   .article-content--shop .dp-name { font-size: 18px; }
-  .article-content--shop .dp-facts { grid-template-columns: minmax(0, 1fr); }
   .article-content--shop .dp-access-row { font-size: 12px; }
   .article-content--shop .dp-access-label { flex-basis: 59px; }
   .article-content--shop .dp-menu-row .dp-dish-name, .dp-menu-modal .dp-menu-row .dp-dish-name { font-size: 13px; }
