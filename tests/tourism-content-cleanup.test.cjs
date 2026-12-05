@@ -126,3 +126,8 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
  const s=find('なぜ蕎麦にラー油を入れるのか');assert.match(s.hours,/土日祝は21:00/);assert.ok(s.menu.every(m=>m.price===undefined));
  const m=find('味噌一 高円寺本店');assert.match(m.desc,/52種類の材料/);assert.ok(m.menu.every(m=>m.price===undefined));
  });
+
+ test('batch22 Kitaya official prices and unsupported legacy prices',()=>{
+ const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_22.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
+ const k=find('喜田家 梅島店');assert.deepEqual(k.menu.map(m=>m.price),['248円','1,350円（税込・オンライン価格）']);assert.ok(k.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));assert.match(k.hours,/元日休/);const s=find('島田屋製菓');assert.ok(s.menu.every(m=>m.price===undefined));assert.equal(s.bestTime,undefined);assert.match(s.dist,/A3/);const r=find('レッドロック');assert.match(r.hours,/営業状況未確認/);assert.ok(r.menu.every(m=>m.price===undefined));assert.notEqual(r.businessStatus,'reported_closed');
+ });

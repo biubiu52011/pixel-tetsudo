@@ -19767,14 +19767,13 @@
         139.705937
       ],
       "dist": "高田馬場駅より徒歩8分",
-      "desc": "フォトジェニックな肉丼ブームの火付け役。名物ローストビーフ丼は山盛りの肉の頂点に卵黄がのり、開店前から行列。",
+      "desc": "ローストビーフ丼などの肉丼で知られる店舗。高田馬場店の現在の営業状況は未確認。",
       "tags": [
         "all",
         "food"
       ],
       "image": "../images/観光地/レッドロック.jpg",
-      "hours": "11:30～23:00(L.O.22:00)／無休",
-      "fee": "ローストビーフ丼 1,000円〜",
+      "hours": "営業状況未確認（来店前に要確認）",
       "name_i18n": {
         "ja": "レッドロック",
         "zh": "Red Rock",
@@ -19782,40 +19781,31 @@
         "ko": "레드 록"
       },
       "desc_i18n": {
-        "ja": "フォトジェニックな肉丼ブームの火付け役。名物ローストビーフ丼は山盛りの肉の頂点に卵黄がのり、開店前から行列。",
-        "zh": "带火高颜值肉丼风潮的店。招牌烤牛肉盖饭堆满牛肉顶端卧着蛋黄，开门前就排队。",
-        "en": "The shop that started the photogenic meat-bowl boom; the roast beef bowl heaped high with an egg yolk draws a line before opening.",
-        "ko": "사진 찍기 좋은 고기덮밥 열풍의 선구자. 명물 로스트비프 덮밥은 고기 산 정상에 계란 노른자, 오픈 전부터 대기."
+        "ja": "ローストビーフ丼などの肉丼で知られる店舗。高田馬場店の現在の営業状況は未確認。",
+        "zh": "以烤牛肉盖饭等肉类盖饭闻名的店铺，高田马场店当前营业状态待确认。",
+        "en": "Known for meat rice bowls including roast beef; current operation of the Takadanobaba branch is unconfirmed.",
+        "ko": "로스트비프 덮밥 등 고기 덮밥으로 알려진 매장. 다카다노바바점의 현재 영업 상태는 미확인."
       },
       "hours_i18n": {
-        "ja": "11:30～23:00(L.O.22:00)／無休",
-        "zh": "11:30~23:00(L.O.22:00)／无休",
-        "en": "11:30-23:00 (LO 22:00) / open",
-        "ko": "11:30-23:00 (LO 22:00) / 무휴"
-      },
-      "fee_i18n": {
-        "ja": "ローストビーフ丼 1,000円〜",
-        "zh": "烤牛肉盖饭 1,000日元起",
-        "en": "From ¥1,000 (Roast Beef Bowl)",
-        "ko": "로스트비프 덮밥 1,000엔~"
+        "ja": "営業状況未確認（来店前に要確認）",
+        "zh": "营业状态待确认（到访前请核实）",
+        "en": "Operating status unconfirmed; check before visiting",
+        "ko": "영업 상태 미확인(방문 전 확인 필요)"
       },
       "address": "東京都豊島区高田3-11-14",
       "menu": [
         {
           "item": "ローストビーフ丼",
-          "price": "1,000円",
           "cover": "../images/観光地/レッドロック.jpg",
           "coverRole": "shop"
         },
         {
           "item": "ステーキ丼",
-          "price": "1,150円",
           "cover": "../images/観光地/レッドロック.jpg",
           "coverRole": "shop"
         },
         {
           "item": "レッドロックカレー",
-          "price": "825円",
           "cover": "../images/観光地/レッドロック.jpg",
           "coverRole": "shop"
         }
@@ -19842,12 +19832,12 @@
       ],
       "visitNotes": [
         {
-          "text": "開店前から行列ができる人気店",
+          "text": "掲載情報に相違があるため、来店前に営業状況を確認。",
           "i18n": {
-            "ja": "開店前から行列ができる人気店",
-            "zh": "开门前就排队的人气店",
-            "en": "A line forms before opening",
-            "ko": "오픈 전부터 대기 인기점"
+            "ja": "掲載情報に相違があるため、来店前に営業状況を確認。",
+            "zh": "公开资料存在差异，到访前请核实营业状态。",
+            "en": "Public listings conflict; check operating status before visiting.",
+            "ko": "공개 정보가 서로 달라 방문 전에 영업 상태를 확인."
           }
         }
       ]
@@ -31423,16 +31413,14 @@
         35.7888106,
         139.82196
       ],
-      "dist": "5 min walk",
-      "desc": "1973年創業以来、バウムクーヘンひと筋の専門店。 ごまかしのないバウムクーヘン本来の味にこだわり続けて、研究・開発された商品が“元祖・長崎バウムクーヘン”です。 驚くほどのしっとりとした食感、他に類を見ないやわらかさ、余計なものはひとつもない本物のバウムクーヘンの味を心ゆくまでご堪能ください。",
+      "dist": "つくばエクスプレス六町駅 A3出口から徒歩約5分",
+      "desc": "1973年創業のバウムクーヘン専門店。しっとりとした食感の「元祖 東京・長崎バウムクーヘン」を製造・販売する。",
       "tags": [
         "all",
         "food"
       ],
       "image": "../images/観光地/島田屋製菓.jpg",
-      "bestTime": "9:00～18:00（定休日日曜、祝日）",
       "hours": "9:00～18:00（定休日日曜、祝日）",
-      "fee": "長崎バウムクーヘン 1,080円〜",
       "name_i18n": {
         "ja": "島田屋製菓",
         "zh": "岛田屋制菓",
@@ -31440,10 +31428,10 @@
         "ko": "시마다야 세이카"
       },
       "desc_i18n": {
-        "ja": "1973年創業以来、バウムクーヘンひと筋の専門店。 ごまかしのないバウムクーヘン本来の味にこだわり続けて、研究・開発された商品が“元祖・長崎バウムクーヘン”です。 驚くほどのしっとりとした食感、他に類を見ないやわらかさ、余計なものはひとつもない本物のバウムクーヘンの味を心ゆくまでご堪能ください。",
-        "zh": "1973年创业以来，一心专做年轮蛋糕（バウムクーヘン）的专门店。坚持不加掩饰的年轮蛋糕本味，研究开发出的商品正是\"元祖·长崎年轮蛋糕\"。惊人地湿润绵密、别处难寻的柔软，没有任何多余之物的真正年轮蛋糕，请尽情享用。",
-        "en": "A Baumkuchen specialist devoted solely to the cake since its founding in 1973. The result of relentless pursuit of the honest, unadorned flavor of Baumkuchen is the \"Ganso Nagasaki Baumkuchen.\" Enjoy its astonishingly moist texture and unrivaled softness — a genuine Baumkuchen with nothing extra, to be savored to the last bite.",
-        "ko": "1973년 창업 이래 바움쿠헨 한길만 걸어온 전문점. 꾸밈없는 바움쿠헨 본연의 맛을 고집하며 연구·개발한 상품이 \"원조·나가사키 바움쿠헨\"이에요. 놀랍도록 촉촉한 식감, 유례없는 부드러움, 불필요한 것이 하나도 없는 진짜 바움쿠헨의 맛을 마음껏 즐겨 보세요."
+        "ja": "1973年創業のバウムクーヘン専門店。しっとりとした食感の「元祖 東京・長崎バウムクーヘン」を製造・販売する。",
+        "zh": "1973年创立的年轮蛋糕专门店，制作及销售口感湿润的元祖东京·长崎年轮蛋糕。",
+        "en": "A Baumkuchen specialist founded in 1973, making and selling its moist Ganso Tokyo Nagasaki Baumkuchen.",
+        "ko": "1973년 창업한 바움쿠헨 전문점으로 촉촉한 원조 도쿄 나가사키 바움쿠헨을 제조·판매한다."
       },
       "hours_i18n": {
         "ja": "9:00～18:00（定休日日曜、祝日）",
@@ -31451,29 +31439,15 @@
         "en": "9:00–18:00 (Closed Sun & holidays)",
         "ko": "9:00~18:00(일·공휴일 휴무)"
       },
-      "fee_i18n": {
-        "ja": "長崎バウムクーヘン 1,080円〜",
-        "zh": "长崎年轮蛋糕 1,080日元起",
-        "en": "Nagasaki Baumkuchen from ¥1,080",
-        "ko": "나가사키 바움쿠헨 1,080엔~"
-      },
-      "bestTime_i18n": {
-        "ja": "営業時間内",
-        "zh": "营业时间内",
-        "en": "During opening hours",
-        "ko": "영업시간 내"
-      },
       "address": "東京都足立区南花畑2-12-8",
       "menu": [
         {
           "item": "長崎バウムクーヘン（大・3個入）",
-          "price": "1,080円",
           "cover": "../images/観光地/島田屋製菓.jpg",
           "coverRole": "shop"
         },
         {
           "item": "長崎バウムクーヘン（夜食用）",
-          "price": "1,200円",
           "cover": "../images/観光地/島田屋製菓.jpg",
           "coverRole": "shop"
         }
@@ -31490,6 +31464,18 @@
           "zh": "长崎年轮蛋糕（夜宵用）",
           "en": "Nagasaki Baumkuchen (night snack)",
           "ko": "나가사키 바움쿠헨(야식용)"
+        }
+      ],
+      "distSource": "https://nagasaki-baumukuhen.com/company.html",
+      "visitNotes": [
+        {
+          "text": "商品の価格・詰め合わせ・在庫は店頭で確認。",
+          "i18n": {
+            "ja": "商品の価格・詰め合わせ・在庫は店頭で確認。",
+            "zh": "商品价格、组合及库存请到店确认。",
+            "en": "Confirm prices, pack sizes and stock in store.",
+            "ko": "상품 가격·구성·재고는 매장에서 확인."
+          }
         }
       ]
     },
@@ -32352,7 +32338,7 @@
         139.7964978
       ],
       "dist": "東武スカイツリーライン梅島駅から徒歩約3分",
-      "desc": "千住龍田町に本店を構える「喜田家」は、1955年の創業から足立区を中心に多くの店舗を展開する地域に根づいた和菓子本舗。駅の近くや商業施設など、それぞれに立ち寄りやすいお店があるというのも嬉しいところです。千住にちなんだ代表銘菓が数多くあり、なかでもお店の原点でもあるどら焼きははずせません。しっとりとした食感と弾力がある生地の中には、自家炊きした粒あんがたっぷり。材料にこだわり「皮と餡のバランス」を見極めて仕上げる名物の「黒糖どら焼き」以外にも、様々などら焼きを提供して楽しませてくれます。また、千住宿開宿400年を記念した商品も各店舗にて販売中です。寺子屋や大名籠を模したユニークなボックスに人気商品を詰め合わせたものや、葛飾北斎、歌川広重の浮世絵をパッケージ化したミニ羊羹なども。地元に愛される和菓子で開宿400年を祝ってみてはいかがでしょうか。",
+      "desc": "1955年創業、足立区を中心に展開する和菓子店。自家炊きの粒あんを使ったどら焼きや、黒糖生地の六人衆などが代表菓。",
       "tags": [
         "all",
         "food",
@@ -32361,52 +32347,69 @@
         "shop"
       ],
       "image": "../images/観光地/喜田家 梅島店.jpg",
-      "hours": "9:00〜18:00",
+      "hours": "9:00～18:00／元日休、1月2～4日は短縮営業",
       "name_i18n": {
         "ja": "喜田家 梅島店",
         "zh": "喜田家 梅岛店",
-        "en": "Kikuya Umejima",
-        "ko": "키키야 우메지마"
+        "en": "Kitaya Umejima",
+        "ko": "키타야 우메지마"
       },
       "desc_i18n": {
-        "ja": "千住龍田町に本店を構える「喜田家」は、1955年の創業から足立区を中心に多くの店舗を展開する地域に根づいた和菓子本舗。駅の近くや商業施設など、それぞれに立ち寄りやすいお店があるというのも嬉しいところです。千住にちなんだ代表銘菓が数多くあり、なかでもお店の原点でもあるどら焼きははずせません。しっとりとした食感と弾力がある生地の中には、自家炊きした粒あんがたっぷり。材料にこだわり「皮と餡のバランス」を見極めて仕上げる名物の「黒糖どら焼き」以外にも、様々などら焼きを提供して楽しませてくれます。また、千住宿開宿400年を記念した商品も各店舗にて販売中です。寺子屋や大名籠を模したユニークなボックスに人気商品を詰め合わせたものや、葛飾北斎、歌川広重の浮世絵をパッケージ化したミニ羊羹なども。地元に愛される和菓子で開宿400年を祝ってみてはいかがでしょうか。",
-        "zh": "总店设在千住龙田町的\"喜田家\"，自1955年创业以来以足立区为中心开设多家店铺，是与地域扎根的和果子本铺。车站附近和商业设施里都有方便顺路光顾的店，这一点也很令人高兴。与千住相关的代表名菓众多，其中作为店铺原点的铜锣烧绝不能错过。湿润有弹性的饼皮里，裹着满满自家熬煮的粒馅。除了一心讲究材料、看准\"饼皮与馅料平衡\"的名物\"黑糖铜锣烧\"，还提供各种铜锣烧让人尽兴。此外，纪念千住宿开宿400年的商品也在各店销售中。有用模仿寺子屋和大名轿的独特盒子装的人气商品组合，也有把葛饰北斋、歌川广重的浮世绘做成包装的迷你羊羹等。要不要用备受本地喜爱的和果子来庆祝开宿400年呢？",
-        "en": "\"Kida-ya,\" headquartered in Senju Tatsu-nacho, has opened many shops centered on Adachi since its founding in 1955 — a wagashi honpo rooted in the region. It's a pleasure that shops sit near stations and in commercial facilities, easy to drop by. Many signature sweets evoke Senju, but above all the dorayaki, the shop's origin, is unmissable. Moist, springy skins enfold generously house-simmered tsubu-an. Besides the famous \"kokuto dorayaki,\" made with an obsession for ingredients and a careful eye on the skin-to-filling balance, other dorayaki varieties delight too. Items commemorating 400 years since the opening of Senju-juku are also on sale at every shop: popular assortments in boxes styled as terakoya or daimyo palanquins, mini yokan packaged with ukiyo-e by Katsushika Hokusai and Utagawa Hiroshige. Why not celebrate the 400th anniversary with wagashi beloved locally?",
-        "ko": "본점을 센주 타츠나초에 둔 '키다야'는 1955년 창업 이래 아다치구를 중심으로 많은 가게를 전개하는 지역에 뿌리내린 일본 과자 본점이에요. 역 근처나 상업 시설 등 들르기 쉬운 곳마다 가게가 있는 것도 기쁜 점이에요. 센주에 얽힌 대표 명과가 많은데 그중에서도 가게의 원점인 도라야키는 빼놓을 수 없어요. 촉촉하고 탄력 있는 반죽 속에 직접 끓인 알팥소가 듬뿍 들어 있어요. 재료에 집착해 '껍질과 팥소의 균형'을 가늠해 마무리하는 명물 '흑설탕 도라야키' 외에도 다양한 도라야키를 제공해 즐거움을 줘요. 또 센주슈쿠 개숙 400주년을 기념한 상품도 각 매장에서 판매 중이에요. 테라코야나 다이묘 가마를 본뜬 독특한 박스에 인기 상품을 담은 것, 카츠시카 호쿠사이, 우타가와 히로시게의 우키요에를 패키지로 만든 미니 양갱 등도 있어요. 지역에 사랑받는 일본 과자로 개숙 400주년을 축하해 보는 건 어떨까요?"
+        "ja": "1955年創業、足立区を中心に展開する和菓子店。自家炊きの粒あんを使ったどら焼きや、黒糖生地の六人衆などが代表菓。",
+        "zh": "1955年创立、以足立区为中心经营的和果子店，代表商品有自制红豆馅铜锣烧及黑糖铜锣烧六人众。",
+        "en": "A wagashi shop founded in 1955 with stores centered in Adachi, known for dorayaki with house-made red bean filling and brown-sugar Rokuninshu.",
+        "ko": "1955년 창업해 아다치구를 중심으로 운영하는 화과자점. 직접 만든 팥소의 도라야키와 흑당 도라야키 로쿠닌슈가 대표 상품."
       },
       "hours_i18n": {
-        "ja": "9:00〜18:00",
-        "zh": "9:00〜18:00",
-        "en": "9:00〜18:00",
-        "ko": "9:00〜18:00"
+        "ja": "9:00～18:00／元日休、1月2～4日は短縮営業",
+        "zh": "9:00–18:00；元旦休息，1月2–4日缩短营业",
+        "en": "9:00–18:00; closed Jan 1, shortened hours Jan 2–4",
+        "ko": "9:00~18:00 / 1월 1일 휴무, 2~4일 단축 영업"
       },
       "address": "東京都足立区梅田6-33-6",
       "menu": [
         {
-          "item": "六どら（黒糖どら焼き）",
-          "price": "216円",
+          "item": "六どら 黒糖どら焼き 六人衆",
+          "price": "248円",
           "cover": "../images/観光地/喜田家 梅島店.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://kitaya.info/products/index.html",
+          "verifiedAt": "2026-12-06"
         },
         {
-          "item": "どら焼き 5個入",
-          "price": "1,350円",
+          "item": "黒糖どら焼き 六人衆（5個入）",
+          "price": "1,350円（税込・オンライン価格）",
           "cover": "../images/観光地/喜田家 梅島店.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://kitayanet.shop29.makeshop.jp/view/item/000000000405",
+          "verifiedAt": "2026-12-06"
         }
       ],
       "menu_i18n": [
         {
-          "ja": "六どら（黒糖どら焼き）",
-          "zh": "六铜锣（黑糖铜锣烧）",
-          "en": "Rokudora (brown-sugar dorayaki)",
-          "ko": "로쿠도라(흑당 도라야키)"
+          "ja": "六どら 黒糖どら焼き 六人衆",
+          "zh": "六人众黑糖铜锣烧",
+          "en": "Rokuninshu brown-sugar dorayaki",
+          "ko": "로쿠닌슈 흑당 도라야키"
         },
         {
-          "ja": "どら焼き 5個入",
-          "zh": "铜锣烧 5个装",
-          "en": "Dorayaki (5 pcs)",
-          "ko": "도라야키 5개입"
+          "ja": "黒糖どら焼き 六人衆（5個入）",
+          "zh": "六人众黑糖铜锣烧（5个装）",
+          "en": "Rokuninshu brown-sugar dorayaki (5 pieces)",
+          "ko": "로쿠닌슈 흑당 도라야키(5개입)"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "5個入の価格は公式通販掲載価格。店頭価格や在庫は来店時に確認。",
+          "i18n": {
+            "ja": "5個入の価格は公式通販掲載価格。店頭価格や在庫は来店時に確認。",
+            "zh": "5个装为官方网店标价，实体店价格及库存请到店确认。",
+            "en": "The five-piece price is the official online listing; confirm counter prices and stock in store.",
+            "ko": "5개입 가격은 공식 온라인 판매가이며 매장 가격과 재고는 방문 시 확인."
+          }
         }
       ]
     },
