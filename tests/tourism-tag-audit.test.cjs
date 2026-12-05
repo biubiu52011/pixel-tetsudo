@@ -782,3 +782,13 @@ test('第十八批：菜单来源、税别、最低点餐数量及访问规则',
  assert.equal(audit.totals.verified,items.filter(m=>m.sourceType==='official'&&m.sourceUrl).length);
  assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
 });
+
+
+test('第十九批：商户菜单税别、午晚餐预约与景点四语访问提示',()=>{
+ const na=find('千住の永見'),sa=find('市場食堂 さかなや'),og=find('小川広場');
+ assert.match(na.hours,/日曜・祝日休/);assert.equal(na.menu.filter(m=>m.sourceType==='official').length,0);assert.match(na.visitNotes[0].text,/別価格/);
+ assert.deepEqual(sa.menu.filter(m=>m.sourceType==='official').map(m=>m.price),['2,200円（税込）','2,200円（税込）','2,530円（税込）']);assert.match(sa.visitNotes[0].text,/昼は予約不可、夜は予約可/);assert.ok(!sa.menu[2].sourceType);
+ assert.equal(getType(og),'spot');assert.match(og.tips[0],/現地先着受付/);assert.equal(og.visitNotes,undefined);
+ for(const l of ['ja','zh','en','ko']){assert.ok(na.visitNotes[0].i18n[l]);assert.ok(sa.visitNotes[0].i18n[l]);assert.equal(og.tips_i18n[l].length,og.tips.length);assert.ok(og.tips_i18n[l][0]);}
+ const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));const shops=data.spots.filter(s=>getType(s)==='shop');assert.equal(audit.totals.verified,shops.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length);assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
+});

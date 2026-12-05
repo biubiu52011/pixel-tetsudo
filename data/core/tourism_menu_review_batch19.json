@@ -1,0 +1,644 @@
+{
+  "asOf": "2026-12-05",
+  "baseCommit": "4f7cd891d05deac8e1779b8a9593776eeb63df83",
+  "canonicalBlob": "e7493c7a7a4ba06d1fba52ddcfacca83d1c685c0",
+  "reconstructedFrom": "Notion第十九批已核验记录；附件读取失败；小川広場按现有页面tips契约。",
+  "records": [
+    {
+      "name": "千住の永見",
+      "before": {
+        "name": "千住の永見",
+        "coord": [
+          35.74925,
+          139.8041
+        ],
+        "dist": "北千住駅西口から徒歩約2分",
+        "desc": "北千住きっての老舗大衆酒場。千寿揚げを筆頭に鳥軟骨つくね焼、牛の煮込みと、はずせない看板メニューも多く、見渡せばほとんどのテーブルで注文しているのではと思うほど。充実した定番料理に加えて季節メニューも登場し、日々通い続ける常客にも好評です。永見鍋は冬期限定。「いつからとは決めていませんが、肌寒くなるとそろそろかなと頃合いを見計らって出しています」と、四代目の永見優真さん。小鍋で提供される永見鍋はカツオダシベースで、牡蠣、銀ダラ、鶏肉、豚バラ、野菜、キノコなどが盛りだくさんの寄せ鍋仕立て。それぞれの具材の旨みが相乗効果をもたらし、最後の一滴まで飲み干せるおいしさです。あちらこちらのテーブルに小鍋が運ばれ、固形燃料の火が灯る、そんな景色を眺めながら一杯やるのも一興です。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/千住の永見.jpg",
+        "bestTime": "夕暮れ時",
+        "hours": "15:00〜22:00(LO21:20)",
+        "fee": "一品 470円〜",
+        "name_i18n": {
+          "ja": "千住の永見",
+          "zh": "千住的永见",
+          "en": "Senju no Nagami",
+          "ko": "센주 나가미"
+        },
+        "desc_i18n": {
+          "ja": "北千住きっての老舗大衆酒場。千寿揚げを筆頭に鳥軟骨つくね焼、牛の煮込みと、はずせない看板メニューも多く、見渡せばほとんどのテーブルで注文しているのではと思うほど。充実した定番料理に加えて季節メニューも登場し、日々通い続ける常客にも好評です。永見鍋は冬期限定。「いつからとは決めていませんが、肌寒くなるとそろそろかなと頃合いを見計らって出しています」と、四代目の永見優真さん。小鍋で提供される永見鍋はカツオダシベースで、牡蠣、銀ダラ、鶏肉、豚バラ、野菜、キノコなどが盛りだくさんの寄せ鍋仕立て。それぞれの具材の旨みが相乗効果をもたらし、最後の一滴まで飲み干せるおいしさです。あちらこちらのテーブルに小鍋が運ばれ、固形燃料の火が灯る、そんな景色を眺めながら一杯やるのも一興です。",
+          "zh": "北千住首屈一指的老字号大众酒场。以千寿炸（千寿揚げ）为首，鸡肉软骨烤串、炖牛肉等不容错过的招牌菜单众多，放眼望去几乎每桌都点了。除充实的经典料理外，还有季节菜单登场，对天天来的常客也广受好评。永见锅是冬季限定。\"虽然没定具体从什么时候开始，但天气转凉时就会看准时机端出来\"，四代目永见优真说。用小锅提供的永见锅以鲣鱼高汤为基底，牡蛎、银鳕、鸡肉、五花肉、蔬菜、蘑菇等满满登登的什锦锅。各种食材的鲜味相互叠加，好喝到能喝到最后一滴。看着小锅被端到各个桌上、固体燃料点起火苗的风景，小酌一杯也是一番情趣。",
+          "en": "Kitasenju's foremost long-established tavern. Led by the Senju-age, chicken cartilage tsukune-yaki and beef stew headline the unmissable menu — look around and nearly every table has ordered them. Beyond the rich classics, seasonal items appear, winning over daily regulars. The Nagami-nabe is a winter exclusive. \"We never fix a start date, but when it turns chilly we gauge the moment and bring it out,\" says fourth-generation Nagami Yuma. Served in individual pots on a katsuo-dashi base, it's a loaded yose-nabe of oysters, black cod, chicken, pork belly, vegetables and mushrooms. Each ingredient's umami compounds the others, delicious to the last drop. Watching the little pots arrive table by table and the solid-fuel flames light up, over a glass — a pleasure in itself.",
+          "ko": "기타센쥬 으뜸가는 노포 대중 선술집. 센주 튀김을 필두로 닭 연골 츠쿠네 구이, 소고기 조림 등 빼놓을 수 없는 대표 메뉴가 많아 둘러보면 거의 모든 테이블에서 주문할 정도예요. 충실한 스테디 요리에 더해 계절 메뉴도 등장해 매일 찾는 단골에게도 호평이에요. 나가미 전골은 겨울 한정. \"언제부터라고 정해 두진 않았지만 쌀쌀해지면 슬슬 때가 됐다 싶어 타이밍을 재서 내놓아요\"라고 4대째 나가미 유마 씨. 작은 냄비에 제공되는 나가미 전골은 가쓰오 육수 베이스로 굴, 은대구, 닭고기, 삼겹살, 채소, 버섯 등이 푸짐한 야채 전골 스타일. 각 재료의 감칠맛이 시너지를 일으켜 마지막 한 방울까지 마실 수 있는 맛이에요. 이리저리 작은 냄비가 테이블에 오르고 고체 연료 불이 켜지는 풍경을 바라보며 한잔하는 것도 일미예요."
+        },
+        "hours_i18n": {
+          "ja": "15:00〜22:00(LO21:20)",
+          "zh": "15:00〜22:00(LO21:20)",
+          "en": "15:00〜22:00(LO21:20)",
+          "ko": "15:00〜22:00(LO21:20)"
+        },
+        "fee_i18n": {
+          "ja": "一品 470円〜",
+          "zh": "单品 470日元起",
+          "en": "Dishes from ¥470",
+          "ko": "단품 470엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "夕暮れ時",
+          "zh": "傍晚",
+          "en": "Dusk",
+          "ko": "해 질 녘"
+        },
+        "address": "東京都足立区千住2-62",
+        "menu": [
+          {
+            "item": "マグロぶつ",
+            "price": "500円",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "千寿揚げ",
+            "price": "470円",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "煮込み",
+            "price": "630円",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ハイボール（ジャンボ）",
+            "price": "490円",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "鶏軟骨つくね焼",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "自家製ポテトサラダ",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "マグロぶつ",
+            "zh": "金枪鱼刺身块",
+            "en": "Tuna chunks",
+            "ko": "참치 깍둑"
+          },
+          {
+            "ja": "千寿揚げ",
+            "zh": "千寿炸鱼饼",
+            "en": "Senju-age (fried fish cake)",
+            "ko": "센주아게(어묵튀김)"
+          },
+          {
+            "ja": "煮込み",
+            "zh": "炖煮",
+            "en": "Nikomi (stew)",
+            "ko": "니코미"
+          },
+          {
+            "ja": "ハイボール（ジャンボ）",
+            "zh": "嗨棒（特大）",
+            "en": "Highball (jumbo)",
+            "ko": "하이볼(점보)"
+          },
+          {
+            "ja": "鶏軟骨つくね焼",
+            "zh": "鸡软骨烤肉丸串",
+            "en": "Grilled chicken-cartilage tsukune",
+            "ko": "닭 연골 쓰쿠네 구이"
+          },
+          {
+            "ja": "自家製ポテトサラダ",
+            "zh": "自制土豆沙拉",
+            "en": "House-made potato salad",
+            "ko": "수제 감자샐러드"
+          }
+        ]
+      },
+      "after": {
+        "name": "千住の永見",
+        "coord": [
+          35.74925,
+          139.8041
+        ],
+        "dist": "北千住駅西口から徒歩約2分",
+        "desc": "北千住きっての老舗大衆酒場。千寿揚げを筆頭に鳥軟骨つくね焼、牛の煮込みと、はずせない看板メニューも多く、見渡せばほとんどのテーブルで注文しているのではと思うほど。充実した定番料理に加えて季節メニューも登場し、日々通い続ける常客にも好評です。永見鍋は冬期限定。「いつからとは決めていませんが、肌寒くなるとそろそろかなと頃合いを見計らって出しています」と、四代目の永見優真さん。小鍋で提供される永見鍋はカツオダシベースで、牡蠣、銀ダラ、鶏肉、豚バラ、野菜、キノコなどが盛りだくさんの寄せ鍋仕立て。それぞれの具材の旨みが相乗効果をもたらし、最後の一滴まで飲み干せるおいしさです。あちらこちらのテーブルに小鍋が運ばれ、固形燃料の火が灯る、そんな景色を眺めながら一杯やるのも一興です。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/千住の永見.jpg",
+        "bestTime": "夕暮れ時",
+        "hours": "15:00〜22:00（LO21:20）、日曜・祝日休（変更の場合あり）",
+        "fee": "料理・飲み物は注文ごと。価格は店頭で確認。",
+        "name_i18n": {
+          "ja": "千住の永見",
+          "zh": "千住的永见",
+          "en": "Senju no Nagami",
+          "ko": "센주 나가미"
+        },
+        "desc_i18n": {
+          "ja": "北千住きっての老舗大衆酒場。千寿揚げを筆頭に鳥軟骨つくね焼、牛の煮込みと、はずせない看板メニューも多く、見渡せばほとんどのテーブルで注文しているのではと思うほど。充実した定番料理に加えて季節メニューも登場し、日々通い続ける常客にも好評です。永見鍋は冬期限定。「いつからとは決めていませんが、肌寒くなるとそろそろかなと頃合いを見計らって出しています」と、四代目の永見優真さん。小鍋で提供される永見鍋はカツオダシベースで、牡蠣、銀ダラ、鶏肉、豚バラ、野菜、キノコなどが盛りだくさんの寄せ鍋仕立て。それぞれの具材の旨みが相乗効果をもたらし、最後の一滴まで飲み干せるおいしさです。あちらこちらのテーブルに小鍋が運ばれ、固形燃料の火が灯る、そんな景色を眺めながら一杯やるのも一興です。",
+          "zh": "北千住首屈一指的老字号大众酒场。以千寿炸（千寿揚げ）为首，鸡肉软骨烤串、炖牛肉等不容错过的招牌菜单众多，放眼望去几乎每桌都点了。除充实的经典料理外，还有季节菜单登场，对天天来的常客也广受好评。永见锅是冬季限定。\"虽然没定具体从什么时候开始，但天气转凉时就会看准时机端出来\"，四代目永见优真说。用小锅提供的永见锅以鲣鱼高汤为基底，牡蛎、银鳕、鸡肉、五花肉、蔬菜、蘑菇等满满登登的什锦锅。各种食材的鲜味相互叠加，好喝到能喝到最后一滴。看着小锅被端到各个桌上、固体燃料点起火苗的风景，小酌一杯也是一番情趣。",
+          "en": "Kitasenju's foremost long-established tavern. Led by the Senju-age, chicken cartilage tsukune-yaki and beef stew headline the unmissable menu — look around and nearly every table has ordered them. Beyond the rich classics, seasonal items appear, winning over daily regulars. The Nagami-nabe is a winter exclusive. \"We never fix a start date, but when it turns chilly we gauge the moment and bring it out,\" says fourth-generation Nagami Yuma. Served in individual pots on a katsuo-dashi base, it's a loaded yose-nabe of oysters, black cod, chicken, pork belly, vegetables and mushrooms. Each ingredient's umami compounds the others, delicious to the last drop. Watching the little pots arrive table by table and the solid-fuel flames light up, over a glass — a pleasure in itself.",
+          "ko": "기타센쥬 으뜸가는 노포 대중 선술집. 센주 튀김을 필두로 닭 연골 츠쿠네 구이, 소고기 조림 등 빼놓을 수 없는 대표 메뉴가 많아 둘러보면 거의 모든 테이블에서 주문할 정도예요. 충실한 스테디 요리에 더해 계절 메뉴도 등장해 매일 찾는 단골에게도 호평이에요. 나가미 전골은 겨울 한정. \"언제부터라고 정해 두진 않았지만 쌀쌀해지면 슬슬 때가 됐다 싶어 타이밍을 재서 내놓아요\"라고 4대째 나가미 유마 씨. 작은 냄비에 제공되는 나가미 전골은 가쓰오 육수 베이스로 굴, 은대구, 닭고기, 삼겹살, 채소, 버섯 등이 푸짐한 야채 전골 스타일. 각 재료의 감칠맛이 시너지를 일으켜 마지막 한 방울까지 마실 수 있는 맛이에요. 이리저리 작은 냄비가 테이블에 오르고 고체 연료 불이 켜지는 풍경을 바라보며 한잔하는 것도 일미예요."
+        },
+        "hours_i18n": {
+          "ja": "15:00〜22:00（LO21:20）、日曜・祝日休（変更の場合あり）",
+          "zh": "15:00–22:00（最后点餐21:20），周日及节假日休（可能变动）",
+          "en": "15:00–22:00 (last order 21:20); closed Sundays and public holidays, subject to change.",
+          "ko": "15:00~22:00(라스트 오더 21:20), 일요일·공휴일 휴무(변동 가능)"
+        },
+        "fee_i18n": {
+          "ja": "料理・飲み物は注文ごと。価格は店頭で確認。",
+          "zh": "餐饮按点单收费，价格以店内菜单为准。",
+          "en": "Food and drinks are priced individually; check the menu on site.",
+          "ko": "음식과 음료는 주문별 결제, 매장 메뉴에서 가격 확인."
+        },
+        "bestTime_i18n": {
+          "ja": "夕暮れ時",
+          "zh": "傍晚",
+          "en": "Dusk",
+          "ko": "해 질 녘"
+        },
+        "address": "東京都足立区千住2-62",
+        "menu": [
+          {
+            "item": "マグロぶつ",
+            "price": "500円",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "千寿揚げ",
+            "price": "470円",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "煮込み",
+            "price": "630円",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ハイボール（ジャンボ）",
+            "price": "490円",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "鶏軟骨つくね焼",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "自家製ポテトサラダ",
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "マグロぶつ",
+            "zh": "金枪鱼刺身块",
+            "en": "Tuna chunks",
+            "ko": "참치 깍둑"
+          },
+          {
+            "ja": "千寿揚げ",
+            "zh": "千寿炸鱼饼",
+            "en": "Senju-age (fried fish cake)",
+            "ko": "센주아게(어묵튀김)"
+          },
+          {
+            "ja": "煮込み",
+            "zh": "炖煮",
+            "en": "Nikomi (stew)",
+            "ko": "니코미"
+          },
+          {
+            "ja": "ハイボール（ジャンボ）",
+            "zh": "嗨棒（特大）",
+            "en": "Highball (jumbo)",
+            "ko": "하이볼(점보)"
+          },
+          {
+            "ja": "鶏軟骨つくね焼",
+            "zh": "鸡软骨烤肉丸串",
+            "en": "Grilled chicken-cartilage tsukune",
+            "ko": "닭 연골 쓰쿠네 구이"
+          },
+          {
+            "ja": "自家製ポテトサラダ",
+            "zh": "自制土豆沙拉",
+            "en": "House-made potato salad",
+            "ko": "수제 감자샐러드"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "千寿揚げの通常品とにんにく入りは別価格。予約可否は掲載情報に差があるため電話で確認。永見鍋は冬季限定。",
+            "i18n": {
+              "ja": "千寿揚げの通常品とにんにく入りは別価格。予約可否は掲載情報に差があるため電話で確認。永見鍋は冬季限定。",
+              "zh": "普通千寿炸与蒜味版价格不同；预约信息存在差异，请电话确认。永见锅仅冬季供应。",
+              "en": "Regular and garlic Senju-age have different prices. Reservation listings disagree; call to confirm. Nagami hot pot is seasonal in winter.",
+              "ko": "일반 센주아게와 마늘 첨가 제품은 가격이 다름. 예약 안내가 서로 달라 전화 확인 필요. 나가미 전골은 겨울 한정."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.adachikanko.net/recommend/2026_01_01",
+        "https://www.adachikanko.net/recommend/%E3%81%AF%E3%81%98%E3%82%81%E3%81%A6%E3%81%AE%E9%A3%B2%E3%81%BF%E6%A8%AA%E3%80%80%E7%89%B9%E9%9B%86",
+        "https://tabelog.com/tokyo/A1324/A132402/13008737/"
+      ],
+      "reason": "普通千寿揚げ与蒜味版价格不同；预约信息冲突，六项原菜单不升级为已核验。"
+    },
+    {
+      "name": "市場食堂 さかなや",
+      "before": {
+        "name": "市場食堂 さかなや",
+        "coord": [
+          35.75458,
+          139.80226
+        ],
+        "dist": "北千住駅北口から徒歩約7分",
+        "desc": "北千住駅から10分ほど歩いた住宅地にありながら、予約必須の繁盛店。訪れる人のお目当ては数知れず、昼夜ともに魚づくしで「さかなや」の名に偽りなし。「毎朝、足立市場に足を運び、プロの目利きで仕入れるスタイルは2009年の開店当時から変わりません」と話すのは、女将の中島郭子さん。お品書きに目をやれば、「活」の文字があふれ、料理への期待が高まります。秋冬の時期に、ぜひ食べたいのがアンコウ鍋。“捨てるところがない”と言われるアンコウを言葉の通り余すことなく堪能できます。「扱うのは北海道の余市で水揚げされたアンコウ。脂がのっていて、なにより脂の質がいい」と郭子さん。きめ細かでクリーミーな肝は格別で、これだけでもお酒がすすみそうです。鍋と一緒に味わいたい日本酒は生酒が中心で、お酒好きの心をくすぐるセレクト。鮮魚同様、お酒も常にフレッシュな状態で提供したいと、スタッフが都度おすすめを紹介してくれます。お店を訪れて日本酒に目覚める人も多いようです。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/市場食堂 さかなや.jpg",
+        "bestTime": "秋冬のあんこう鍋",
+        "hours": "11:30〜13:30（LO）※ネタがなくなり次第終了／17:00〜22:00（LO21:30） ※席は２時間制（土曜は17:00〜19:00 、19:20〜21:20の2部制）",
+        "fee": "海鮮丼 2,200円〜",
+        "name_i18n": {
+          "ja": "市場食堂 さかなや",
+          "zh": "市场食堂 鱼屋",
+          "en": "Ichiba Shokudo Sakanaya",
+          "ko": "이치바 식당 사카나야"
+        },
+        "desc_i18n": {
+          "ja": "北千住駅から10分ほど歩いた住宅地にありながら、予約必須の繁盛店。訪れる人のお目当ては数知れず、昼夜ともに魚づくしで「さかなや」の名に偽りなし。「毎朝、足立市場に足を運び、プロの目利きで仕入れるスタイルは2009年の開店当時から変わりません」と話すのは、女将の中島郭子さん。お品書きに目をやれば、「活」の文字があふれ、料理への期待が高まります。秋冬の時期に、ぜひ食べたいのがアンコウ鍋。“捨てるところがない”と言われるアンコウを言葉の通り余すことなく堪能できます。「扱うのは北海道の余市で水揚げされたアンコウ。脂がのっていて、なにより脂の質がいい」と郭子さん。きめ細かでクリーミーな肝は格別で、これだけでもお酒がすすみそうです。鍋と一緒に味わいたい日本酒は生酒が中心で、お酒好きの心をくすぐるセレクト。鮮魚同様、お酒も常にフレッシュな状態で提供したいと、スタッフが都度おすすめを紹介してくれます。お店を訪れて日本酒に目覚める人も多いようです。",
+          "zh": "从北千住站步行10分钟左右的住宅区里，一家必须预约的人气店。专程来的人目的各不相同，但早晚都是全鱼宴，名副其实的\"鱼店\"。女将中岛郭子说：\"每天早上都去足立市场，用专业眼光进货，这个做法从2009年开店起就没变过。\"看看菜单，\"活\"字满眼皆是，对料理的期待随之高涨。秋冬季节必吃的是安康鱼锅。被称作\"浑身没有可扔之处\"的安康鱼，在这里名副其实地被吃得一点不剩。\"我们用的是北海道余市捕捞的安康鱼，油脂丰厚，最重要的是油脂品质好\"，郭子说。肉质细腻绵密的安康鱼肝是极品，光这一样就够下酒了。和火锅一起想喝的日本酒以生酒为主，是会让爱酒之人心动的选择。和鲜鱼一样，酒也想始终以新鲜的状态提供，店员会不时推荐。据说不少人是来过这家店之后才迷上日本酒的。",
+          "en": "A reservation-only hit in a residential area about ten minutes on foot from Kitasenju Station. Whatever visitors come for, both day and night it's all seafood — the name \"fish shop\" is no lie. \"Every morning we go to Adachi Market and buy with a professional eye; that hasn't changed since we opened in 2009,\" says madam Nakajima Hiroko. Glance at the menu and the characters for \"live\" are everywhere, raising expectations. In autumn and winter, the dish to have is ankoh (monkfish) nabe. The monkfish said to have \"nothing to throw away\" is enjoyed to the letter. \"Ours is landed at Yoichi, Hokkaido — fatty, and above all the quality of the fat is superb,\" Hiroko says. The fine-grained, creamy liver is exceptional; alone it's enough to keep the sake flowing. The sake to pair with the pot is mainly nama (unpasteurized) — a selection that stirs any lover of drink. Like the fresh fish, they want the sake always fresh, so the staff recommends bottles on the spot. Many guests, it seems, discover sake here.",
+          "ko": "기타센쥬역에서 걸어서 10분쯤의 주택가에 있으면서 예약 필수인 성황 가게. 찾아오는 사람들의 목적은 셀 수 없이 많고 밤낮으로 생선 요리 천지라 '생선가게'라는 이름값을 톡톡히 해요. \"매일 아침 아다치 시장에 가서 프로의 눈으로 식자재를 사 오는 방식은 2009년 개점 당시부터 변함없어요\"라고 여주인 나카지마 히로코 씨. 메뉴판을 보면 '활(活)'이라는 글자가 넘쳐 요리에 대한 기대가 높아져요. 가을·겨울에 꼭 먹고 싶은 건 아구(아귀) 전골. '버릴 데가 없다'는 아구를 말 그대로 남김없이 즐길 수 있어요. \"취급하는 건 홋카이도 요이치에서 잡아 올린 아구. 기름이 올랐고 무엇보다 기름질이 좋아요\"라고 히로코 씨. 곱실하고 크리미한 간이 각별해서 이것만으로도 술이 술술 들어가요. 전골과 함께 즐기고 싶은 일본주는 생주 중심으로, 애주가의 마음을 자극하는 셀렉션이에요. 생선과 마찬가지로 술도 항상 신선한 상태로 제공하고 싶어 스태프가 그때그때 추천을 소개해 줘요. 가게를 다녀온 뒤 일본주에 눈뜨는 사람도 많다고 해요."
+        },
+        "hours_i18n": {
+          "ja": "11:30〜13:30（LO）※ネタがなくなり次第終了／17:00〜22:00（LO21:30） ※席は２時間制（土曜は17:00〜19:00 、19:20〜21:20の2部制）",
+          "zh": "11:30～13:30（最后点单）※食材售罄即结束／17:00～22:00（最后点单21:30）※座位限时2小时（周六分17:00～19:00、19:20～21:20两部）",
+          "en": "11:30–13:30 (L.O.) ※closes when the toppings run out / 17:00–22:00 (L.O. 21:30) ※2-hour seating (Sat in two seatings: 17:00–19:00 & 19:20–21:20)",
+          "ko": "11:30~13:30(LO) ※네타(토핑) 매진 시 마감 / 17:00~22:00(LO 21:30) ※좌석 2시간제(토요일은 17:00~19:00, 19:20~21:20 2부제)"
+        },
+        "fee_i18n": {
+          "ja": "海鮮丼 2,200円〜",
+          "zh": "海鲜丼 2,200日元起",
+          "en": "Seafood bowl from ¥2,200",
+          "ko": "해산물 덮밥 2,200엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "秋冬のあんこう鍋",
+          "zh": "秋冬的鮟鱇锅",
+          "en": "Autumn/winter angko-nabe",
+          "ko": "가을겨울 아꾸어고 나베"
+        },
+        "address": "東京都足立区千住4-11-6",
+        "menu": [
+          {
+            "item": "豪華海鮮丼",
+            "price": "2,200円",
+            "cover": "../images/観光地/市場食堂 さかなや.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "うな丼刺身付き定食",
+            "price": "2,200円",
+            "cover": "../images/観光地/市場食堂 さかなや.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "銀ムツ煮付け定食",
+            "price": "2,200円",
+            "cover": "../images/観光地/市場食堂 さかなや.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "極上海鮮丼",
+            "price": "2,530円",
+            "cover": "../images/観光地/市場食堂 さかなや.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "豪華海鮮丼",
+            "zh": "豪华海鲜丼",
+            "en": "Luxurious seafood bowl",
+            "ko": "호화 해산물 덮밥"
+          },
+          {
+            "ja": "うな丼刺身付き定食",
+            "zh": "鳗鱼盖饭配刺身定食",
+            "en": "Unagi bowl w/ sashimi set",
+            "ko": "장어덮밥+사시미 정식"
+          },
+          {
+            "ja": "銀ムツ煮付け定食",
+            "zh": "银鳕鱼煮付定食",
+            "en": "Simmered silver cod set",
+            "ko": "은대구 조림 정식"
+          },
+          {
+            "ja": "極上海鮮丼",
+            "zh": "极上海鲜丼",
+            "en": "Ultimate seafood bowl",
+            "ko": "극상 해산물 덮밥"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "予約必須の人気店",
+            "i18n": {
+              "ja": "予約必須の人気店",
+              "zh": "人气店须预约",
+              "en": "Popular, reservation required",
+              "ko": "예약 필수 인기점"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "市場食堂 さかなや",
+        "coord": [
+          35.75458,
+          139.80226
+        ],
+        "dist": "北千住駅北口から徒歩約7分",
+        "desc": "北千住駅から10分ほど歩いた住宅地にありながら、予約必須の繁盛店。訪れる人のお目当ては数知れず、昼夜ともに魚づくしで「さかなや」の名に偽りなし。「毎朝、足立市場に足を運び、プロの目利きで仕入れるスタイルは2009年の開店当時から変わりません」と話すのは、女将の中島郭子さん。お品書きに目をやれば、「活」の文字があふれ、料理への期待が高まります。秋冬の時期に、ぜひ食べたいのがアンコウ鍋。“捨てるところがない”と言われるアンコウを言葉の通り余すことなく堪能できます。「扱うのは北海道の余市で水揚げされたアンコウ。脂がのっていて、なにより脂の質がいい」と郭子さん。きめ細かでクリーミーな肝は格別で、これだけでもお酒がすすみそうです。鍋と一緒に味わいたい日本酒は生酒が中心で、お酒好きの心をくすぐるセレクト。鮮魚同様、お酒も常にフレッシュな状態で提供したいと、スタッフが都度おすすめを紹介してくれます。お店を訪れて日本酒に目覚める人も多いようです。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/市場食堂 さかなや.jpg",
+        "bestTime": "秋冬のあんこう鍋",
+        "hours": "昼11:30〜13:30（LO、売切次第終了）／夜17:00〜22:00（LO21:30）。土曜夜は17:00・19:20の2部制。木曜休、水曜不定休の場合あり。祝日等は要確認。",
+        "fee": "海鮮丼 2,200円〜",
+        "name_i18n": {
+          "ja": "市場食堂 さかなや",
+          "zh": "市场食堂 鱼屋",
+          "en": "Ichiba Shokudo Sakanaya",
+          "ko": "이치바 식당 사카나야"
+        },
+        "desc_i18n": {
+          "ja": "北千住駅から10分ほど歩いた住宅地にありながら、予約必須の繁盛店。訪れる人のお目当ては数知れず、昼夜ともに魚づくしで「さかなや」の名に偽りなし。「毎朝、足立市場に足を運び、プロの目利きで仕入れるスタイルは2009年の開店当時から変わりません」と話すのは、女将の中島郭子さん。お品書きに目をやれば、「活」の文字があふれ、料理への期待が高まります。秋冬の時期に、ぜひ食べたいのがアンコウ鍋。“捨てるところがない”と言われるアンコウを言葉の通り余すことなく堪能できます。「扱うのは北海道の余市で水揚げされたアンコウ。脂がのっていて、なにより脂の質がいい」と郭子さん。きめ細かでクリーミーな肝は格別で、これだけでもお酒がすすみそうです。鍋と一緒に味わいたい日本酒は生酒が中心で、お酒好きの心をくすぐるセレクト。鮮魚同様、お酒も常にフレッシュな状態で提供したいと、スタッフが都度おすすめを紹介してくれます。お店を訪れて日本酒に目覚める人も多いようです。",
+          "zh": "从北千住站步行10分钟左右的住宅区里，一家必须预约的人气店。专程来的人目的各不相同，但早晚都是全鱼宴，名副其实的\"鱼店\"。女将中岛郭子说：\"每天早上都去足立市场，用专业眼光进货，这个做法从2009年开店起就没变过。\"看看菜单，\"活\"字满眼皆是，对料理的期待随之高涨。秋冬季节必吃的是安康鱼锅。被称作\"浑身没有可扔之处\"的安康鱼，在这里名副其实地被吃得一点不剩。\"我们用的是北海道余市捕捞的安康鱼，油脂丰厚，最重要的是油脂品质好\"，郭子说。肉质细腻绵密的安康鱼肝是极品，光这一样就够下酒了。和火锅一起想喝的日本酒以生酒为主，是会让爱酒之人心动的选择。和鲜鱼一样，酒也想始终以新鲜的状态提供，店员会不时推荐。据说不少人是来过这家店之后才迷上日本酒的。",
+          "en": "A reservation-only hit in a residential area about ten minutes on foot from Kitasenju Station. Whatever visitors come for, both day and night it's all seafood — the name \"fish shop\" is no lie. \"Every morning we go to Adachi Market and buy with a professional eye; that hasn't changed since we opened in 2009,\" says madam Nakajima Hiroko. Glance at the menu and the characters for \"live\" are everywhere, raising expectations. In autumn and winter, the dish to have is ankoh (monkfish) nabe. The monkfish said to have \"nothing to throw away\" is enjoyed to the letter. \"Ours is landed at Yoichi, Hokkaido — fatty, and above all the quality of the fat is superb,\" Hiroko says. The fine-grained, creamy liver is exceptional; alone it's enough to keep the sake flowing. The sake to pair with the pot is mainly nama (unpasteurized) — a selection that stirs any lover of drink. Like the fresh fish, they want the sake always fresh, so the staff recommends bottles on the spot. Many guests, it seems, discover sake here.",
+          "ko": "기타센쥬역에서 걸어서 10분쯤의 주택가에 있으면서 예약 필수인 성황 가게. 찾아오는 사람들의 목적은 셀 수 없이 많고 밤낮으로 생선 요리 천지라 '생선가게'라는 이름값을 톡톡히 해요. \"매일 아침 아다치 시장에 가서 프로의 눈으로 식자재를 사 오는 방식은 2009년 개점 당시부터 변함없어요\"라고 여주인 나카지마 히로코 씨. 메뉴판을 보면 '활(活)'이라는 글자가 넘쳐 요리에 대한 기대가 높아져요. 가을·겨울에 꼭 먹고 싶은 건 아구(아귀) 전골. '버릴 데가 없다'는 아구를 말 그대로 남김없이 즐길 수 있어요. \"취급하는 건 홋카이도 요이치에서 잡아 올린 아구. 기름이 올랐고 무엇보다 기름질이 좋아요\"라고 히로코 씨. 곱실하고 크리미한 간이 각별해서 이것만으로도 술이 술술 들어가요. 전골과 함께 즐기고 싶은 일본주는 생주 중심으로, 애주가의 마음을 자극하는 셀렉션이에요. 생선과 마찬가지로 술도 항상 신선한 상태로 제공하고 싶어 스태프가 그때그때 추천을 소개해 줘요. 가게를 다녀온 뒤 일본주에 눈뜨는 사람도 많다고 해요."
+        },
+        "hours_i18n": {
+          "ja": "昼11:30〜13:30（LO、売切次第終了）／夜17:00〜22:00（LO21:30）。土曜夜は17:00・19:20の2部制。木曜休、水曜不定休の場合あり。祝日等は要確認。",
+          "zh": "午餐11:30–13:30（最后点餐，售完即止），晚餐17:00–22:00（最后点餐21:30）；周六晚餐17:00、19:20两场；周四休，周三可能不定休，节假日请确认。",
+          "en": "Lunch 11:30–13:30 (last order; until sold out); dinner 17:00–22:00 (last order 21:30). Saturday dinner starts at 17:00 or 19:20. Closed Thursdays, some Wednesdays; confirm holiday hours.",
+          "ko": "점심 11:30~13:30(라스트 오더, 소진 시 종료), 저녁 17:00~22:00(라스트 오더 21:30). 토요일 저녁 17:00·19:20 2부제. 목요일 휴무, 수요일 부정기 휴무 가능, 공휴일 확인."
+        },
+        "fee_i18n": {
+          "ja": "海鮮丼 2,200円〜",
+          "zh": "海鲜丼 2,200日元起",
+          "en": "Seafood bowl from ¥2,200",
+          "ko": "해산물 덮밥 2,200엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "秋冬のあんこう鍋",
+          "zh": "秋冬的鮟鱇锅",
+          "en": "Autumn/winter angko-nabe",
+          "ko": "가을겨울 아꾸어고 나베"
+        },
+        "address": "東京都足立区千住4-11-6",
+        "menu": [
+          {
+            "item": "豪華海鮮丼",
+            "price": "2,200円（税込）",
+            "cover": "../images/観光地/市場食堂 さかなや.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "うな丼刺身付き定食",
+            "price": "2,200円（税込）",
+            "cover": "../images/観光地/市場食堂 さかなや.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "銀ムツ煮付け定食",
+            "price": "2,200円",
+            "cover": "../images/観光地/市場食堂 さかなや.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "極上海鮮丼",
+            "price": "2,530円（税込）",
+            "cover": "../images/観光地/市場食堂 さかなや.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "豪華海鮮丼",
+            "zh": "豪华海鲜丼",
+            "en": "Luxurious seafood bowl",
+            "ko": "호화 해산물 덮밥"
+          },
+          {
+            "ja": "うな丼刺身付き定食",
+            "zh": "鳗鱼盖饭配刺身定食",
+            "en": "Unagi bowl w/ sashimi set",
+            "ko": "장어덮밥+사시미 정식"
+          },
+          {
+            "ja": "銀ムツ煮付け定食",
+            "zh": "银鳕鱼煮付定食",
+            "en": "Simmered silver cod set",
+            "ko": "은대구 조림 정식"
+          },
+          {
+            "ja": "極上海鮮丼",
+            "zh": "极上海鲜丼",
+            "en": "Ultimate seafood bowl",
+            "ko": "극상 해산물 덮밥"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "昼は予約不可、夜は予約可。昼の支払いは現金またはPayPay。掲載メニュー価格は情報源間で異なるため店頭で確認。",
+            "i18n": {
+              "ja": "昼は予約不可、夜は予約可。昼の支払いは現金またはPayPay。掲載メニュー価格は情報源間で異なるため店頭で確認。",
+              "zh": "午餐不接受预约，晚餐可预约；午餐仅现金或PayPay。不同来源菜单价格有差异，以店内为准。",
+              "en": "Lunch cannot be reserved; dinner reservations are accepted. Lunch payment is cash or PayPay. Published menu prices differ between sources; confirm on site.",
+              "ko": "점심 예약 불가, 저녁 예약 가능. 점심은 현금 또는 PayPay 결제. 출처별 메뉴 가격이 달라 매장에서 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.sakanaya-senjyu.com/lunch",
+        "https://www.sakanaya-senjyu.com/shop",
+        "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/",
+        "https://www.adachikanko.net/recommend/2026_01_01"
+      ],
+      "reason": "店铺管理菜单2025-01-25更新，三项含税价格；官方网页税别显示有差异，现场确认；銀ムツ未核验。"
+    },
+    {
+      "name": "小川広場",
+      "before": {
+        "name": "小川広場",
+        "coord": [
+          35.695439,
+          139.762439
+        ],
+        "dist": "半蔵門線 神保町駅 徒歩5分",
+        "desc": "旧小川小学校跡地の暫定広場。防災やイベントに活用され、有料フットサルコートもある。東京メトロのカレー配布ブースはイベント時の企画で常設ではない。",
+        "tags": [
+          "all",
+          "park"
+        ],
+        "hours": "5～10月7:00～19:00、11～4月7:00～17:00。",
+        "fee": "広場無料、フットサルコート有料。",
+        "tips": [
+          "区の将来計画により廃止される可能性あり。コートの利用条件は区公式案内を確認。"
+        ],
+        "name_i18n": {
+          "ja": "小川広場",
+          "zh": "小川广场",
+          "en": "Ogawa Plaza",
+          "ko": "오가와 광장"
+        },
+        "desc_i18n": {
+          "ja": "旧小川小学校跡地の暫定広場。防災やイベントに活用され、有料フットサルコートもある。東京メトロのカレー配布ブースはイベント時の企画で常設ではない。",
+          "zh": "原小川小学旧址的临时公共广场，用于防灾及活动，并设收费五人足球场。东京地铁咖喱派发展位仅为活动企划，并非常设。",
+          "en": "An interim public square on the former Ogawa Elementary School site, used for disaster preparedness and events, with a paid futsal court. The Metro curry booth was an event feature, not permanent.",
+          "ko": "옛 오가와 초등학교 부지의 임시 광장으로 방재·행사에 이용되며 유료 풋살 코트가 있다. 도쿄메트로 카레 부스는 행사 한정이며 상설이 아니다."
+        },
+        "hours_i18n": {
+          "ja": "5～10月7:00～19:00、11～4月7:00～17:00。",
+          "zh": "5–10月7:00–19:00，11–4月7:00–17:00。",
+          "en": "May–Oct 7:00–19:00; Nov–Apr 7:00–17:00.",
+          "ko": "5~10월 7:00~19:00, 11~4월 7:00~17:00."
+        },
+        "fee_i18n": {
+          "ja": "広場無料、フットサルコート有料。",
+          "zh": "广场免费，五人足球场收费。",
+          "en": "Square free; futsal court charged.",
+          "ko": "광장 무료, 풋살 코트 유료."
+        },
+        "tips_i18n": {
+          "ja": [
+            "区の将来計画により廃止される可能性あり。コートの利用条件は区公式案内を確認。"
+          ],
+          "zh": [
+            "广场未来可能因区内开发计划而撤销，球场使用条件请查区政府官网。"
+          ],
+          "en": [
+            "The square may close under future development plans; check municipal guidance for court access."
+          ],
+          "ko": [
+            "향후 개발 계획에 따라 폐지될 수 있으며 코트 이용 조건은 구 공식 안내 확인."
+          ]
+        },
+        "address": "東京都千代田区神田小川町3-6"
+      },
+      "after": {
+        "name": "小川広場",
+        "coord": [
+          35.695439,
+          139.762439
+        ],
+        "dist": "半蔵門線 神保町駅 徒歩5分",
+        "desc": "旧小川小学校跡地の暫定広場。防災やイベントに活用され、有料フットサルコートもある。東京メトロのカレー配布ブースはイベント時の企画で常設ではない。",
+        "tags": [
+          "all",
+          "park"
+        ],
+        "hours": "5～10月7:00～19:00、11～4月7:00～17:00。",
+        "fee": "広場無料、フットサルコート有料。",
+        "tips": [
+          "暫定広場。区の整備計画によって廃止される可能性がある。フットサルコートは現地先着受付（事前・電話予約不可）、1団体2時間まで。子どもの遊び場事業・天候等で利用制限があるため区の最新案内を確認。"
+        ],
+        "name_i18n": {
+          "ja": "小川広場",
+          "zh": "小川广场",
+          "en": "Ogawa Plaza",
+          "ko": "오가와 광장"
+        },
+        "desc_i18n": {
+          "ja": "旧小川小学校跡地の暫定広場。防災やイベントに活用され、有料フットサルコートもある。東京メトロのカレー配布ブースはイベント時の企画で常設ではない。",
+          "zh": "原小川小学旧址的临时公共广场，用于防灾及活动，并设收费五人足球场。东京地铁咖喱派发展位仅为活动企划，并非常设。",
+          "en": "An interim public square on the former Ogawa Elementary School site, used for disaster preparedness and events, with a paid futsal court. The Metro curry booth was an event feature, not permanent.",
+          "ko": "옛 오가와 초등학교 부지의 임시 광장으로 방재·행사에 이용되며 유료 풋살 코트가 있다. 도쿄메트로 카레 부스는 행사 한정이며 상설이 아니다."
+        },
+        "hours_i18n": {
+          "ja": "5～10月7:00～19:00、11～4月7:00～17:00。",
+          "zh": "5–10月7:00–19:00，11–4月7:00–17:00。",
+          "en": "May–Oct 7:00–19:00; Nov–Apr 7:00–17:00.",
+          "ko": "5~10월 7:00~19:00, 11~4월 7:00~17:00."
+        },
+        "fee_i18n": {
+          "ja": "広場無料、フットサルコート有料。",
+          "zh": "广场免费，五人足球场收费。",
+          "en": "Square free; futsal court charged.",
+          "ko": "광장 무료, 풋살 코트 유료."
+        },
+        "tips_i18n": {
+          "ja": [
+            "暫定広場。区の整備計画によって廃止される可能性がある。フットサルコートは現地先着受付（事前・電話予約不可）、1団体2時間まで。子どもの遊び場事業・天候等で利用制限があるため区の最新案内を確認。"
+          ],
+          "zh": [
+            "临时广场，未来可能因区内建设计划而撤销。五人足球场现场按先到先得受理（不接受提前或电话预约），每团体最多2小时。儿童活动或天气可能限制使用，请查看区政府最新公告。"
+          ],
+          "en": [
+            "Temporary public square that may close for future development. Futsal court applications are first-come, on site only (no advance or phone bookings), up to two hours per group. Children's activities or weather may restrict access; consult the ward's latest notices."
+          ],
+          "ko": [
+            "임시 광장으로 향후 구의 정비 계획에 따라 폐지될 수 있음. 풋살 코트는 현장 선착순 접수(사전·전화 예약 불가), 단체당 최대 2시간. 어린이 놀이 사업·기상 등에 따른 이용 제한은 구의 최신 안내 확인."
+          ]
+        },
+        "address": "東京都千代田区神田小川町3-6"
+      },
+      "sources": [
+        "https://www.city.chiyoda.lg.jp/koho/machizukuri/koen/ogawahiroba.html",
+        "https://site-113000297287.gslb6.sakura.ne.jp/koho/kosodate/asobibajigyo/asobibaichiran.html",
+        "https://site-113000297287.gslb6.sakura.ne.jp/koho/machizukuri/koen/ogawahiroba.html"
+      ],
+      "reason": "12月儿童活动公告不支持永久闭馆；景点页仅消费tips，修正候选字段。"
+    }
+  ]
+}
