@@ -2590,7 +2590,6 @@
       ],
       "image": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
       "hours": "水～日・祝 11:30～13:30／16:00～19:30（売切れ次第終了）月・火休",
-      "fee": "うな重 6,000円〜",
       "name_i18n": {
         "ja": "尾花（Obana）うなぎ料理",
         "zh": "尾花（Obana）鳗鱼饭",
@@ -2609,40 +2608,29 @@
         "en": "Wed–Sun and holidays 11:30–13:30 / 16:00–19:30 (closes when sold out); closed Mon–Tue",
         "ko": "수~일·공휴일 11:30~13:30 / 16:00~19:30(소진 시 종료), 월·화 휴무"
       },
-      "fee_i18n": {
-        "ja": "うな重 6,000円〜",
-        "zh": "鳗鱼重盒 6,000日元起",
-        "en": "Unaju from ¥6,000",
-        "ko": "우나주 6,000엔~"
-      },
       "address": "東京都荒川区南千住5-33-1",
       "menu": [
         {
           "item": "うな重（小）",
-          "price": "6,000円",
           "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
           "coverRole": "shop"
         },
         {
           "item": "うな重（大）",
-          "price": "7,000円",
           "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
           "coverRole": "shop"
         },
         {
           "item": "白焼",
-          "price": "6,000円",
           "img": "../images/料理/尾花（Obana）うなぎ料理_2_白焼.jpg"
         },
         {
           "item": "蒲焼（小）",
-          "price": "5,600円",
           "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
           "coverRole": "shop"
         },
         {
           "item": "蒲焼（大）",
-          "price": "6,600円",
           "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
           "coverRole": "shop"
         }
@@ -2696,6 +2684,15 @@
             "zh": "据公开店铺资料仅收现金；到访前确认价格及营业情况。",
             "en": "Listed as cash only; confirm prices and opening hours before visiting.",
             "ko": "공개 매장 정보상 현금만 가능. 방문 전 가격과 영업시간 확인."
+          }
+        },
+        {
+          "text": "掲載情報では未就学児入店不可。全員が揃ってから案内。",
+          "i18n": {
+            "ja": "掲載情報では未就学児入店不可。全員が揃ってから案内。",
+            "zh": "据公开店铺资料，未入学儿童不可入店；同行者到齐后方可入座。",
+            "en": "Published listing says preschool children are not admitted; the whole party must be present before seating.",
+            "ko": "공개 매장 정보상 미취학 아동 입장 불가. 일행 전원이 모인 후 안내."
           }
         }
       ]
@@ -17542,7 +17539,6 @@
       ],
       "image": "../images/観光地/清澄白河フジマル醸造所.jpg",
       "hours": "水～日11:30～15:00（L.O.14:00）／17:00～23:00（L.O.21:30）、月・火休（祝日は変動）",
-      "fee": "グラスワイン 880円〜 / ランチコース 7,150円",
       "name_i18n": {
         "ja": "清澄白河フジマル醸造所",
         "zh": "清澄白河藤丸酿酒所",
@@ -17561,31 +17557,26 @@
         "en": "Wed–Sun 11:30–15:00 (last order 14:00), 17:00–23:00 (last order 21:30); closed Mon–Tue, holiday exceptions",
         "ko": "수~일 11:30~15:00(주문 마감 14:00), 17:00~23:00(주문 마감 21:30), 월·화 휴무(공휴일 변동)"
       },
-      "fee_i18n": {
-        "ja": "グラスワイン 880円〜 / ランチコース 7,150円",
-        "zh": "杯装葡萄酒 880日元起 / 午市套餐 7,150日元",
-        "en": "Glass wine from ¥880 / Lunch course ¥7,150",
-        "ko": "잔 와인 880엔~ / 런치 코스 7,150엔"
-      },
       "address": "東京都江東区三好2-5-3",
       "menu": [
         {
           "item": "グラス生樽ワイン",
-          "price": "880円〜",
           "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
           "coverRole": "shop"
         },
         {
           "item": "舟形マッシュルームと自家製セミドライトマトのサラダ",
-          "price": "1,320円",
           "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
           "coverRole": "shop"
         },
         {
           "item": "シェフのおまかせコース（ランチ）",
-          "price": "7,150円",
+          "price": "7,150円（税込）",
           "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://www.tablecheck.com/ja/kiyosumi-shirakawa-fujimaru",
+          "verifiedAt": "2026-12-06"
         }
       ],
       "menu_i18n": [
@@ -17606,6 +17597,17 @@
           "zh": "主厨精选午市套餐",
           "en": "Chef's omakase course (lunch)",
           "ko": "쉐프 오마카세 코스(런치)"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "ランチのおまかせコースは前日までに予約（掲載コースは1～4名）。料理内容は季節により変動。",
+          "i18n": {
+            "ja": "ランチのおまかせコースは前日までに予約（掲載コースは1～4名）。料理内容は季節により変動。",
+            "zh": "午间主厨套餐需提前一天预约（公布套餐适用1–4人）；菜品随季节变化。",
+            "en": "Reserve the lunch course by the previous day (listed for 1–4 guests); dishes vary seasonally.",
+            "ko": "런치 오마카세는 전날까지 예약(공개 코스 1~4명). 요리는 계절에 따라 변동."
+          }
         }
       ]
     },
@@ -28343,8 +28345,7 @@
         "shopping"
       ],
       "image": "../images/観光地/豆虎 赤坂焙煎所.jpg",
-      "hours": "10:00～20:00／年中無休",
-      "fee": "450円〜",
+      "hours": "営業時間は掲載情報に相違あり（来店前に要確認）",
       "name_i18n": {
         "ja": "豆虎 赤坂焙煎所",
         "zh": "豆虎 赤坂烘焙所",
@@ -28358,16 +28359,10 @@
         "ko": "아카사카 홈로스트 커피 전문점. 엄선한 원두를 한 잔씩 정성껏 내려요."
       },
       "hours_i18n": {
-        "ja": "10:00～20:00／年中無休",
-        "zh": "10:00～20:00／全年无休",
-        "en": "10:00–20:00 / Open all year round",
-        "ko": "10:00~20:00／연중무휴"
-      },
-      "fee_i18n": {
-        "ja": "450円〜",
-        "zh": "450日元〜",
-        "en": "from ¥450",
-        "ko": "450엔〜"
+        "ja": "営業時間は掲載情報に相違あり（来店前に要確認）",
+        "zh": "各公开资料营业时间不一致（到访前请确认）",
+        "en": "Published opening hours differ; confirm before visiting.",
+        "ko": "공개 영업시간 정보가 서로 다름(방문 전 확인 필요)."
       },
       "address": "東京都港区赤坂3-6-18 赤坂ニューロイヤルビル1F",
       "menu": [
@@ -28408,6 +28403,17 @@
           "zh": "牛奶咖啡",
           "en": "Café au lait",
           "ko": "카페오레"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "掲載価格はTBSの店舗取材時の参考価格。現行価格・営業時間は来店前に確認。",
+          "i18n": {
+            "ja": "掲載価格はTBSの店舗取材時の参考価格。現行価格・営業時間は来店前に確認。",
+            "zh": "所示价格为TBS店铺采访时的参考价；现价及营业时间请到访前确认。",
+            "en": "Prices are reference figures from a TBS shop interview; confirm current prices and hours before visiting.",
+            "ko": "표시 가격은 TBS 매장 취재 당시 참고 가격. 방문 전 현재 가격과 영업시간 확인."
+          }
         }
       ]
     },
