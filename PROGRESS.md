@@ -2702,3 +2702,6 @@ Integration verification:3596/3596source rows resolve planned PNGs after retaini
 - 菜品图：线上撤下 23 条错误或误导性关联（本地旧快照涉及 21 条），并使用明确标记为店铺主图的回退；页面仍以文字显示这些菜品。三组同字节跨店图分别涉及浅草聚乐/尾花的鳗鱼饭、浅草聚乐/赤坂津つ井的蛋包饭及汉堡，其中汉堡图带图库水印。其余涉及菜款、餐品组成或其他分店商品图。菜名、价格、菜单顺序与菜单来源均沿用现有记录，原图文件保留供核对。
 - 重点核对资料：[浅草聚乐店家菜单](https://juraku-asakusa.owst.jp/foods)、[赤坂津つ井店家菜单](https://www.akasakatsutsui.com/dinner1.html)、[ナイルレストラン菜单](https://www.ginza-nair.com/menu)、[JR 东日本沿线报道的マグロマート盛り](https://chuosuki.jp/1944/)、[足立区观光交流协会的キッチンフライパン介绍](https://www.adachikanko.net/recommend/11_01)、[ジャギ飯店菜单](https://jagihanten.com/menu/)。
 
+
+
+- G0/G1/G2-16（2026-12-06，地图署名兼容专项）：Leaflet 默认引擎官网链接改为纯文字 Leaflet，MapLibre 明确禁用可选引擎 logo；保留底图 MapTiler/OSM/CARTO 必要署名与原兜底，未变更地图供应商、铁路数据或三份观光数据包（缓存54）。三详情页共享脚本指纹同步，新增专项源码断言。国土地理院在线瓦片同样要求链接（https://maps.gsi.go.jp/development/ichiran.html），不能直接替代。严格零外链仍受阻；需供应商书面授权或合法自建底图方案，以及地图真实渲染和完整原生测试。仅隔离分支，不发布。
