@@ -295,7 +295,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     for (const r of JSON.parse(source(`data/core/tourism_menu_review_batch${batch}.json`)).records)
       reconcileNotes(r.name, r.before, r.after);
   }
-  for(const batch of ['06','07','08','09','11','12','13','14']){
+  for(const batch of ['06','07','08','09','11','12','13','14','17','18','19','20','21','22','23','24','25','26','27']){
     const review=JSON.parse(source('data/core/tourism_global_staging_g0_g1_g2_'+batch+'.json'));
     for(const r of review.records) reconcileNotes(r.name,r.before,r.after,r.after?.name);
   }
@@ -814,7 +814,7 @@ test('来源字段保留，交通字段分离，所有公开观光文案不含�
    else if(value&&typeof value==='object')for(const [k,v] of Object.entries(value))walk(v,key+'.'+(Array.isArray(value)?'[]':k),name);
  }
  for(const spot of spots)walk(spot,'spot',spot.name);
- assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length,116);
+ assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length,117);
  assert.equal(spots.find(s=>s.name==='足立の花火').videos.length,2);
 });
 test('图库弹窗保留图片、图注、价格及计数，但不向游客输出图片来源网址',()=>{
