@@ -85,7 +85,7 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,379);
  assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,127);
- assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,109);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,99);
 });
 
 
@@ -180,4 +180,9 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
  test('batch32 dated sweet-shop prices and corrected product identities',()=>{
  const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_32.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.ok(s.menu.every(m=>m.price===undefined));assert.equal(s.fee,undefined);}
  assert.match(find('中田屋').hours,/木曜休/);const t=find('たいやき117');assert.equal(t.menu[0].item,'厳選小倉');assert.equal(t.menu_i18n[0].ja,'厳選小倉');assert.ok(find('わかば堂製作所').visitNotes.some(n=>n.text.includes('テイクアウト専門')));
+ });
+
+ test('batch33 dated menu prices and cafe schedule corrections',()=>{
+ const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_33.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.ok(s.menu.every(m=>m.price===undefined));assert.equal(s.fee,undefined);}
+ assert.match(find('osteria YOSHI').hours,/水～日12:00/);assert.match(find('Blau ESPRESSO').hours,/不定休/);assert.match(find('Ogiso cafe').hours,/木曜の営業は要確認/);
  });

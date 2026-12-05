@@ -32647,8 +32647,7 @@
         "restaurant"
       ],
       "image": "../images/観光地/osteria YOSHI.jpg",
-      "hours": "12:00～14:00、17:00～22:00",
-      "fee": "ランチ 1,000円〜／ディナー 4,000円〜",
+      "hours": "水～日12:00～14:00／火～日17:00～22:00、月曜休（月曜祝日は翌火曜休）／祝日の昼営業・臨時休業は要確認",
       "name_i18n": {
         "ja": "osteria YOSHI",
         "zh": "osteria YOSHI",
@@ -32662,40 +32661,30 @@
         "ko": "주인장 츠유키 요시노리 씨는 가나가와현 출신. 그래서 지역 가나가와의 식자재와 본가가 있는 미나미아시가라군에서 딴 채소와 산나물을 메인으로 사용해요. 도쿄의 옆, 가나가와현은 자연이 풍요로운 식자재의 산지. 사가미만의 생선이나 목장에서 여유롭게 키운 명품 고기 등 버라이어티 풍부한 식자재에 전문가도 눈여겨봐요. 이번에 소개하는 건 직접 재배한 코고미를 쓴 오일 베이스 스파게티. 삶으면 독특한 쫀득함이 있는 생파스타를 쓰는 게 가장 큰 포인트. 밀가루 면의 맛을 마음껏 즐길 수 있어요. 또 미나미아시가라산 브랜드 소 '소슈우'도 이 가게의 명물. 한 달에 2마리쯤만 출하되는 소량 생산이라 도내에서도 취급하는 곳이 몇 곳뿐인 희소한 소고기예요. 파스타라면 '소슈우 불로네제', 디너 전채에서는 '소슈우 카르파초'를 꼭 맛보세요."
       },
       "hours_i18n": {
-        "ja": "12:00～14:00、17:00～22:00",
-        "zh": "12:00～14:00、17:00～22:00",
-        "en": "12:00～14:00、17:00～22:00",
-        "ko": "12:00～14:00、17:00～22:00"
-      },
-      "fee_i18n": {
-        "ja": "ランチ 1,000円〜／ディナー 4,000円〜",
-        "zh": "午餐 1,000日元起／晚餐 4,000日元起",
-        "en": "Lunch from ¥1,000 / Dinner from ¥4,000",
-        "ko": "런치 1,000엔~/디너 4,000엔~"
+        "ja": "水～日12:00～14:00／火～日17:00～22:00、月曜休（月曜祝日は翌火曜休）／祝日の昼営業・臨時休業は要確認",
+        "zh": "周三至日12:00–14:00／周二至日17:00–22:00，周一休（周一遇节假日则次日休）；节假日午餐及临时休息请确认",
+        "en": "Wed–Sun 12:00–14:00 / Tue–Sun 17:00–22:00; closed Mon (Tue instead when Mon is a holiday). Confirm holiday lunch and irregular closures.",
+        "ko": "수~일 12:00~14:00 / 화~일 17:00~22:00, 월 휴무(월요일 공휴일이면 화요일 휴무). 공휴일 점심 및 임시 휴무 확인 필요."
       },
       "address": "東京都足立区千住3-35-1",
       "menu": [
         {
           "item": "前菜盛り6種",
-          "price": "900円",
           "cover": "../images/観光地/osteria YOSHI.jpg",
           "coverRole": "shop"
         },
         {
           "item": "おまかせ前菜盛り",
-          "price": "1,000円",
           "cover": "../images/観光地/osteria YOSHI.jpg",
           "coverRole": "shop"
         },
         {
           "item": "バーニャカウダ",
-          "price": "1,500円",
           "cover": "../images/観光地/osteria YOSHI.jpg",
           "coverRole": "shop"
         },
         {
           "item": "相州牛炙りカルパッチョ",
-          "price": "2,500円",
           "cover": "../images/観光地/osteria YOSHI.jpg",
           "coverRole": "shop"
         }
@@ -32724,6 +32713,17 @@
           "zh": "相州牛炙烤卡帕乔",
           "en": "Sagami beef seared carpaccio",
           "ko": "소슈규 칠드 카르파초"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "公式案内では火曜ランチ休。予約可。金・土・日・祝・祝前日は飲み放題以外で1人ドリンク3杯以上またはワインボトルの注文条件が掲載されている。喫煙可の掲載あり。現行条件・仕入れによるメニュー・価格は来店前に確認。",
+          "i18n": {
+            "ja": "公式案内では火曜ランチ休。予約可。金・土・日・祝・祝前日は飲み放題以外で1人ドリンク3杯以上またはワインボトルの注文条件が掲載されている。喫煙可の掲載あり。現行条件・仕入れによるメニュー・価格は来店前に確認。",
+            "zh": "官网说明周二无午餐。可预约；公开店家资料列周五至日、节假日及前一天，除畅饮套餐外，每人需点至少3杯饮品或点整瓶葡萄酒。另有允许吸烟的说明，具体条件、当日菜单及现价请提前确认。",
+            "en": "Official listing excludes Tuesday lunch. Reservations available. The store listing states a minimum of three drinks per person or a wine bottle on Fri–Sun, holidays and holiday eves, except all-you-can-drink plans; smoking is listed as permitted. Confirm current conditions, seasonal menu and prices.",
+            "ko": "공식 안내상 화요일 점심 휴무. 예약 가능. 매장 안내상 금~일·공휴일·전날은 무제한 음료 코스 외에 1인 음료 3잔 이상 또는 와인 한 병 주문 조건이 있다. 흡연 가능으로 안내되며 현재 조건·메뉴·가격은 방문 전 확인."
+          }
         }
       ]
     },
@@ -33132,8 +33132,7 @@
         "food"
       ],
       "image": "../images/観光地/Blau ESPRESSO.jpg",
-      "hours": "9:00〜18:00",
-      "fee": "アサイーボウル 1,210円〜",
+      "hours": "9:00～18:00／不定休（掲載情報）",
       "name_i18n": {
         "ja": "Blau ESPRESSO",
         "zh": "Blau ESPRESSO",
@@ -33147,34 +33146,25 @@
         "ko": "아야세역 서쪽 출구에서 고가 밑을 따라 기타센쥬 쪽으로 걸어 3분쯤. 저녁부터 북적이는 이자카야와 식당이 많은 거리에 이색이라 할 스타일리시한 카페가 오픈한 건 2022년이에요. 지역에서 태어나고 자란 오너가 \"그동안 이 지역에 없었고, 있으면 좋겠다고 생각했던 곳\"을 구체화한 '블라우 에스프레소'에는 많은 정성이 느껴져요. 예를 들어 커피 원두는 오너가 반한 키요스미시라카와의 'iki ESPRESSO' 것을 사용해요. 어느 것으로 할지 고르는 것도 즐거운 스위트는 구운 과자까지 합쳐 상시 13종 정도. 푸드 메뉴는 모닝에도 런치에도 유연한 구성으로 이번에 소개하는 아사이볼도 그중 하나예요. 두유 등을 넣어 부드럽게 마무리한 아사이를 베이스로 수제 그래놀라, 과일, 코코넛 파인을 토핑했어요. 아침 9시부터 열어서 아침 식사로도 안성맞춤이에요."
       },
       "hours_i18n": {
-        "ja": "9:00〜18:00",
-        "zh": "9:00〜18:00",
-        "en": "9:00〜18:00",
-        "ko": "9:00〜18:00"
-      },
-      "fee_i18n": {
-        "ja": "アサイーボウル 1,210円〜",
-        "zh": "巴西莓碗 1,210日元起",
-        "en": "Acai bowl from ¥1,210",
-        "ko": "아사이 볼 1,210엔~"
+        "ja": "9:00～18:00／不定休（掲載情報）",
+        "zh": "9:00–18:00；不定休（公开资料）",
+        "en": "9:00–18:00; irregular closures per listings.",
+        "ko": "9:00~18:00 / 부정기 휴무(공개 안내)"
       },
       "address": "東京都足立区綾瀬4-6-4",
       "menu": [
         {
           "item": "アサイーボウル",
-          "price": "1,210円",
           "cover": "../images/観光地/Blau ESPRESSO.jpg",
           "coverRole": "shop"
         },
         {
           "item": "クロッフル（メープルナッツ）",
-          "price": "980円",
           "cover": "../images/観光地/Blau ESPRESSO.jpg",
           "coverRole": "shop"
         },
         {
           "item": "クロッフル（オレオチョコ）",
-          "price": "980円",
           "cover": "../images/観光地/Blau ESPRESSO.jpg",
           "coverRole": "shop"
         }
@@ -33197,6 +33187,17 @@
           "zh": "可颂华夫（奥利奥巧克力）",
           "en": "Croffle (Oreo chocolate)",
           "ko": "크로플(오레오 초코)"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "観光協会と飲食店情報で予約可否に差があるため直接確認。テイクアウト可、ペットは屋外席のみ（掲載情報）。PayPay可・カード等不可の掲載あり、現行決済方法は要確認。2025年紹介のアサイーボウル価格は旧情報、クロッフルの提供・現在価格は未確認。",
+          "i18n": {
+            "ja": "観光協会と飲食店情報で予約可否に差があるため直接確認。テイクアウト可、ペットは屋外席のみ（掲載情報）。PayPay可・カード等不可の掲載あり、現行決済方法は要確認。2025年紹介のアサイーボウル価格は旧情報、クロッフルの提供・現在価格は未確認。",
+            "zh": "观光协会与商家目录的预约信息不一致，请直接确认。可外带，宠物限室外座席；公开资料列支持PayPay、不支持银行卡等，现行支付方式请确认。2025年巴西莓碗报价为历史资料，华夫商品供应及现价尚未核实。",
+            "en": "Reservation listings conflict; confirm directly. Takeout available; pets on outdoor seating only per listing. PayPay is listed, cards and e-money not accepted; confirm current payments. The 2025 acai bowl price is historical; croffle availability and current prices are unverified.",
+            "ko": "예약 가능 여부는 자료마다 달라 직접 확인. 포장 가능, 반려동물은 야외 좌석만 가능(공개 안내). PayPay 가능·카드 등 불가로 안내되며 현재 결제 방법은 확인 필요. 2025년 아사이 볼 가격은 과거 자료, 크로플 판매 여부 및 현재 가격은 미확인."
+          }
         }
       ]
     },
@@ -33795,7 +33796,7 @@
         139.7727013
       ],
       "dist": "日暮里舎人ライナー高野駅東口から徒歩約5分",
-      "desc": "古民家をリノベーションしたカフェの看板スイーツ、クラシックプリン。レトロなガラスの受け皿に脚付きのステンレスカップで提供されるプリンは、ノスタルジックなお店の雰囲気もあいまって写真映えする存在感です。レシピはオーナーとご縁のあるお菓子の先生が考案し食感は固め系ととろとろ系のいいとこ取りのハイブリッドタイプです。プリン液にはグラニュー糖のほか、みりんを隠し味に加えて、まろやかで優しい甘さに仕上げているそう。トッピングには生クリームとエスプレッソパウダー、ほろ苦いカラメルソースで大人の味わいが広がります。シェフのシャリさんが作る週替わりカレーやパスタ、ドリアなどのフードも充実。スイーツ目当てからしっかり食べたい派まで満足させてくれるカフェです。",
+      "desc": "扇荘1階を改装したカフェ。2020年に開業し、2026年春の改装後は朝から営業しているとの訪問報告がある。2025年の観光協会紹介ではクラシックプリンや焼き菓子、週替わりの食事が紹介された。",
       "tags": [
         "all",
         "cafe",
@@ -33803,8 +33804,7 @@
       ],
       "image": "../images/観光地/Ogiso cafe.jpg",
       "bestTime": "ランチ〜午後",
-      "hours": "11:00～18:00",
-      "fee": "クラシックプリン 550円〜",
+      "hours": "8:00～18:00（掲載情報）／月・金曜休、木曜の営業は要確認",
       "name_i18n": {
         "ja": "Ogiso cafe",
         "zh": "Ogiso cafe",
@@ -33812,22 +33812,16 @@
         "ko": "오기소 카페"
       },
       "desc_i18n": {
-        "ja": "古民家をリノベーションしたカフェの看板スイーツ、クラシックプリン。レトロなガラスの受け皿に脚付きのステンレスカップで提供されるプリンは、ノスタルジックなお店の雰囲気もあいまって写真映えする存在感です。レシピはオーナーとご縁のあるお菓子の先生が考案し食感は固め系ととろとろ系のいいとこ取りのハイブリッドタイプです。プリン液にはグラニュー糖のほか、みりんを隠し味に加えて、まろやかで優しい甘さに仕上げているそう。トッピングには生クリームとエスプレッソパウダー、ほろ苦いカラメルソースで大人の味わいが広がります。シェフのシャリさんが作る週替わりカレーやパスタ、ドリアなどのフードも充実。スイーツ目当てからしっかり食べたい派まで満足させてくれるカフェです。",
-        "zh": "翻修改建古民宅而成的咖啡店，招牌甜点是经典布丁。装在复古玻璃碟、带脚的金属杯里端上来的布丁，加上怀旧店铺的氛围，存在感十足，非常上镜。配方由与店主有缘的点心老师构思，口感是硬质与软嫩两种的精华结合体。布丁液里除了白砂糖，还加入味醂做隐藏调味，调出柔和温润的甜味。配料有鲜奶油和浓缩咖啡粉，微苦的焦糖酱铺展成大人的味道。主厨Shari做的每周更换咖喱、意面、焗饭等餐食也很充实。从冲甜品来的人到想好好吃一顿的人都满意的咖啡店。",
-        "en": "A kominka renovated into a cafe whose signature sweet is the classic pudding. Served in a retro glass dish with a footed stainless cup, the pudding — amid the nostalgic shop — is a photogenic presence. The recipe comes from a sweets teacher with ties to the owner; the texture is a hybrid taking the best of firm and silky. Beyond granulated sugar, mirin hides in the custard for a mellow, gentle sweetness. Topped with cream, espresso powder and a bittersweet caramel sauce, it opens into an adult flavor. Chef Shari's weekly-changing curries, pasta, gratin and more are substantial too. A cafe that satisfies both dessert seekers and those who want a real meal.",
-        "ko": "고민가를 리노베이션한 카페의 간판 스위트, 클래식 푸딩. 레트로한 유리 접시에 발 달린 스테인리스컵으로 제공되는 푸딩은 노스탤직한 가게 분위기와 어우러져 사진 잘 받는 존재감이에요. 레시피는 오너와 인연이 있는 과자 선생님이 구상했고 식감은 단단한 타입과 부드러운 타입의 좋은 점만 취한 하이브리드. 푸딩액에는 설탕 외에 미림을 숨은 맛으로 더해 부드럽고 은은한 단맛으로 마무리한다고 해요. 토핑은 생크림과 에스프레소 파우더, 쌉싸름한 캐러멜 소스로 어른의 맛이 펼쳐져요. 셰프 샤리 씨가 만드는 주간 변경 카레나 파스타, 그라탱 등 푸드도 충실. 디저트 목적부터 제대로 먹고 싶은 사람까지 만족시키는 카페예요."
+        "ja": "扇荘1階を改装したカフェ。2020年に開業し、2026年春の改装後は朝から営業しているとの訪問報告がある。2025年の観光協会紹介ではクラシックプリンや焼き菓子、週替わりの食事が紹介された。",
+        "zh": "由扇荘一楼改造而成的咖啡馆，2020年开业。2026年春季改装后有早间营业的到访记录。2025年观光协会介绍列有经典布丁、烘焙甜点及每周轮换餐食。",
+        "en": "A cafe in the converted ground floor of Ogiso, opened in 2020. Visitor reports describe morning service following the spring 2026 renovation. A 2025 tourism feature introduced classic pudding, baked sweets and rotating meals.",
+        "ko": "오기소 1층을 개조한 카페로 2020년 개업했다. 2026년 봄 리뉴얼 후 아침 영업을 한다는 방문 기록이 있다. 2025년 관광협회 소개에는 클래식 푸딩·구운 과자·주간 식사 메뉴가 실렸다."
       },
       "hours_i18n": {
-        "ja": "11:00～18:00",
-        "zh": "11:00～18:00",
-        "en": "11:00～18:00",
-        "ko": "11:00～18:00"
-      },
-      "fee_i18n": {
-        "ja": "クラシックプリン 550円〜",
-        "zh": "经典布丁 550日元起",
-        "en": "Classic pudding from ¥550",
-        "ko": "클래식 푸딩 550엔~"
+        "ja": "8:00～18:00（掲載情報）／月・金曜休、木曜の営業は要確認",
+        "zh": "8:00–18:00（公开资料）；周一、周五休，周四营业待确认",
+        "en": "8:00–18:00 per listings; closed Mon and Fri, confirm Thursday opening.",
+        "ko": "8:00~18:00(공개 안내) / 월·금 휴무, 목요일 영업 확인 필요."
       },
       "bestTime_i18n": {
         "ja": "ランチ〜午後",
@@ -33835,23 +33829,20 @@
         "en": "Lunch to afternoon",
         "ko": "런치~오후"
       },
-      "address": "東京都足立区扇3-8-15",
+      "address": "東京都足立区扇3-8-15 扇荘1F",
       "menu": [
         {
           "item": "クラシックプリン",
-          "price": "550円",
           "cover": "../images/観光地/Ogiso cafe.jpg",
           "coverRole": "shop"
         },
         {
           "item": "Ogisoレモネード（ホット）",
-          "price": "650円",
           "cover": "../images/観光地/Ogiso cafe.jpg",
           "coverRole": "shop"
         },
         {
           "item": "バニラアイストッピング",
-          "price": "+300円",
           "cover": "../images/観光地/Ogiso cafe.jpg",
           "coverRole": "shop"
         }
@@ -33874,6 +33865,17 @@
           "zh": "香草冰淇淋加料",
           "en": "Vanilla ice topping",
           "ko": "바닐라 아이스 토핑"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "2026年改装後の掲載情報では朝8時開店。木曜営業は資料に差がある。カード・交通系電子マネー・PayPay可の掲載あり。改装前のメニューと価格、予約・持ち帰り条件は来店前に確認。",
+          "i18n": {
+            "ja": "2026年改装後の掲載情報では朝8時開店。木曜営業は資料に差がある。カード・交通系電子マネー・PayPay可の掲載あり。改装前のメニューと価格、予約・持ち帰り条件は来店前に確認。",
+            "zh": "2026年改装后公开资料列早8点营业，周四营业信息有差异。商家目录列支持银行卡、交通电子钱包及PayPay；改装前菜单及价格、预约与外带条件请提前确认。",
+            "en": "Post-renovation listings show an 8am opening; Thursday schedules disagree. Cards, transit e-money and PayPay are listed as accepted. Confirm current menu, prices, reservation and takeout conditions after renovation.",
+            "ko": "2026년 리뉴얼 후 공개 안내상 오전 8시 개점, 목요일 영업은 자료마다 다르다. 카드·교통계 전자화폐·PayPay 가능으로 안내되며 리뉴얼 전 메뉴·가격·예약·포장 조건은 방문 전 확인."
+          }
         }
       ]
     },
