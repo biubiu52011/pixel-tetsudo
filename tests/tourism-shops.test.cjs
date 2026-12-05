@@ -5,6 +5,7 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const fs = require('node:fs');
+const { createHash } = require('node:crypto');
 const path = require('node:path');
 const vm = require('node:vm');
 
@@ -179,6 +180,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   assert.ok(merchants.length >= 200, 'the complete catalog was checked');
   let noteCount = 0;
   let productPhotoCount = 0;
+  const photoOwners = new Map();
   let shopPhotoProductCount = 0;
   let illustratedProductCount = 0;
   let textOnlyProductCount = 0;
@@ -219,6 +221,11 @@ test('recommendations and practical visit notes are separate and generated snaps
           textOnlyProductCount++;
         } else if (item.img) {
           productPhotoCount++;
+          const bytes = fs.readFileSync(path.resolve(__dirname, '..', mediaPath.replace(/^\.\.\//, '')));
+          const digest = createHash('sha256').update(bytes).digest('hex');
+          const owner = photoOwners.get(digest);
+          assert.ok(!owner || owner === spot.name, spot.name + ' 与 ' + owner + ' 共用了一张菜品实拍图');
+          photoOwners.set(digest, spot.name);
           assert.ok(!item.cover, 'real product photography must remain preferred');
         } else {
           if (item.coverRole === 'shop') shopPhotoProductCount++;
@@ -239,7 +246,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     '375 active product records retain their image references');
   assert.equal(textOnlyProductCount, 10, 'reviewed items without images retain their source evidence');
   assert.equal(sourceBackedCount, 73, 'reviewed menu entries retain their official-source records');
-  assert.equal(productPhotoCount, 96, 'all verified product-specific photos are preserved');
+  assert.equal(productPhotoCount, 73, '保留审计后仍有独立照片的 73 条菜品');
   const migration = JSON.parse(source('data/core/tourism_content_cleanup_batch04.json'));
   assert.equal(migration.changes.length, 715, 'all remaining historical notes archived');
   assert.equal(migration.changes.filter(c => c.disposition === 'visitNotes').length, 79);

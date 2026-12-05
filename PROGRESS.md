@@ -2684,3 +2684,11 @@ Integration verification:3596/3596source rows resolve planned PNGs after retaini
 - 验证：两文件 JPEG 头尾、路径与菜单绑定检查通过，大小分别为 78,949 与 250,972 字节；`node data/core/generate-all.js --check` 通过，并完成实际图片目视检查。
 - 损坏图修复：全目录像素解码发现既有 `ジャギ飯店_2_麻婆豆腐かネギ.jpg` 的 JPEG 扫描数据提前结束，下半幅实际为灰色损坏区域。已用 PR TIMES 公开麻婆豆腐图片（`https://prtimes.jp/i/56648/27/resize/d56648-27-393992-9.jpg`）原路径替换；损坏原件保存在 `.work/backups/tourism-menu-image-repair-20261204/`。替换后 78/78 张料理图片均完成整幅像素解码，未再出现损坏警告。
 - 交付边界：当前目录没有 `.git` 元数据，无法执行分支、提交、推送或 CI；未进行 Pages、Supabase、Edge 或其他生产发布。
+
+### 商家配图审计（2026-12-06）
+
+- 范围：检查 262 条带商家、餐饮、购物及相关分类的记录，对照 259 条主图路径、96 条独立菜品图路径以及仓库文件指纹。对本地可读图片做分组目视检查，再核对疑点对应的店家/公共机构资料。路径存在和文件名相符不等于已逐张确认拍摄来源。
+- 封面及列表缩略图：恢复 `L’ESSENTIELLE（レセンシエル）`、`Readin’ Writin’` 两项仓库缺档的本地图片，对应东京 Metro [茗荷谷蛋糕店专题](https://findmy.tokyo/challenge/303) 和 [田原町书店专题](https://findmy.tokyo/challenge/228)。`M’amour（マムール）` 的图片在仓库缺档且未核实本地旧图的确切来源，清空主图，保留原有商品插画。银座 Tir na nÓg 的 Iron Fairies 文件名对应同址旧店名，未误判为串店。
+- 菜品图：线上撤下 23 条错误或误导性关联（本地旧快照涉及 21 条），并使用明确标记为店铺主图的回退；页面仍以文字显示这些菜品。三组同字节跨店图分别涉及浅草聚乐/尾花的鳗鱼饭、浅草聚乐/赤坂津つ井的蛋包饭及汉堡，其中汉堡图带图库水印。其余涉及菜款、餐品组成或其他分店商品图。菜名、价格、菜单顺序与菜单来源均沿用现有记录，原图文件保留供核对。
+- 重点核对资料：[浅草聚乐店家菜单](https://juraku-asakusa.owst.jp/foods)、[赤坂津つ井店家菜单](https://www.akasakatsutsui.com/dinner1.html)、[ナイルレストラン菜单](https://www.ginza-nair.com/menu)、[JR 东日本沿线报道的マグロマート盛り](https://chuosuki.jp/1944/)、[足立区观光交流协会的キッチンフライパン介绍](https://www.adachikanko.net/recommend/11_01)、[ジャギ飯店菜单](https://jagihanten.com/menu/)。
+
