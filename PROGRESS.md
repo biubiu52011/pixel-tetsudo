@@ -2653,3 +2653,33 @@ Integration verification:3596/3596source rows resolve planned PNGs after retaini
 - 12-03：新增池袋PARCO本馆（B2F–8F含M2F，11层）、P'PARCO（B2F–8F，10层）；新增 floorGuideBuildings 分馆数据及独立设施图例，支持M2F夹层排序。官方楼层、设施指南为依据，仅登记明确楼层设施。累计7家82层×四语328行通过共享渲染检查，原六家24组四语输出逐字一致，分馆设施无串馆；其余514条景点保持不变。在线离线数据包与缓存同步，真实设备视觉验收未执行。
 
 - 12-04 观光标签审计第四批：六处图书馆开放时间、休馆规则及四语同步；日比谷增加 museum 标签并修正复合文化设施介绍；每日书道馆费用、都立中央藏书修正。来源：https://www.koto-lib.tokyo.jp/viewer/genre.html?id=5 ; https://www.library.chiyoda.tokyo.jp/hibiya/ ; https://www.library.chiyoda.tokyo.jp/hibiya/about/ ; https://www.mainichishodo.org/mainichilibrary/ ; https://www.tosho-bunko.jp/user-guide/user-guide01.html ; https://www.tosho-bunko.jp/user-guide/user-guide02.html ; https://www.lib.city.bunkyo.tokyo.jp/viewer/info.html?id=18 ; https://www.library.metro.tokyo.lg.jp/calendar/ ; https://www.gotokyo.org/jp/spot/352/index.html 。515条页面类型不变；缓存21。赤水门鹰匠训练无可核实公开日程，保留。未执行完整本地 Node 或浏览器验收。
+
+### TOURISM-MENU-IMAGE-BATCH-20261204 — 料理菜单图片补充（LOCAL-VERIFIED）
+
+- 第六续批（2026-12-05）：新增并接入 6 张图片——市場食堂 さかなや「うな丼刺身付き定食」、秋田郷土料理 えん「きりたんぽ鍋（ランチ限定）」、チャンコ大心「秘伝つみれちゃんこ」、わんぱく食堂「BIGチキンステーキ弁当」「ミックスフライ弁当」「ハンバーグとエビフライ御膳」。前三项均为对应店铺与菜品实拍；后三项为わんぱく食堂官网对应商品图。
+- 第六续批来源：わんぱく食堂官网（`https://wanpakushokudou.com/`）、足立区观光交流协会名物锅专题（`https://www.adachikanko.net/recommend/2026_01_01`）、市場食堂 さかなや实拍报道（`https://life-designer.jp/eat-and-diet/gourmet/gourmet-at-kitasenju/sakanaya-unagi-unadon-sashimi-yasui/`）。
+- 第六续批质量控制：首次下载的わんぱく食堂第三张官网图片实际为“ハンバーグと唐揚げ御膳”；目视检查发现与目标不符后，已在写入数据前替换为官网正确的 `photo_18.jpg`（ハンバーグとエビフライ御膳），错误图片未进入菜单绑定。
+- 第六续批价格边界：本批仅补图库；所用现行来源中的 BIGチキンステーキ 850円、ミックスフライ 950円、ハンバーグとエビフライ 1,080円、きりたんぽ鍋 1,500円、うな丼刺身付き定食 2,200円与库内一致，因此无需价格写回。
+- 第六续批验证：`node data/core/generate-all.js` 与 `--check` 通过；菜单图片引用增至 106 条、缺失 0；`images/料理` 内 106/106 张 JPG/PNG/WebP 均完成 WIC 全像素解码，新增 6 张全部目视确认内容匹配且无损坏。
+- 第五续批：新增并接入 6 张图片——神田まつや「すだちかけ」、木挽町よしや「よしやのどら焼き（5個入）」、AREUM BAGEL 北千住店「プレーンベーグル」、北千住fuji「千住fuji盛り（前菜6種）」「炭焼！宮崎地鶏骨付きモモ焼き」、千住の永見「千寿揚げ」。木挽町よしや采用明确显示 5 个装的实物图；神田まつや图片为该店夏季限定实拍；北千住fuji 两张为店铺官网对应菜单图；千寿揚げ为足立区观光资料图。
+- 第五续批来源：神田まつや公开实拍（`https://stat.ameba.jp/user_images/20250702/07/naritasanomotesandoukai/91/9c/j/o1080108015627009952.jpg`）、木挽町よしや 5 个装实拍（`https://tblg.k-img.com/restaurant/images/Rvw/262975/640x640_rect_3fd831e9344792ef6a859eab036c844c.jpg`）、食べログマガジン刊载的 AREUM BAGEL 店铺提供图（`https://magazine.tabelog.com/uploads/2025/12/unnamed-3-1024x828.jpg`）、北千住fuji 官网（`https://kitasenjufuji.owst.jp/`）、足立区观光交流协会「千住の永見」（`https://www.adachikanko.net/spot/%E5%8D%83%E4%BD%8F%E3%81%AE%E6%B0%B8%E8%A6%8B`）。
+- 第五续批图片口径：AREUM 的プレーンベーグル使用同品牌池袋店的店铺提供剖面图，不记作北千住店现场实拍；品牌、商品名与库内价格均一致。其余五张均能对应到目标店铺与具体菜单。
+- 第五续批价格边界：仍仅补图库；神田まつや夏季菜单及木挽町よしや现行单价等与库内历史价格可能存在差异，没有在图片任务中顺带改价。
+- 第五续批验证：`node data/core/generate-all.js` 与 `--check` 通过；菜单图片引用增至 100 条、缺失 0；`images/料理` 内 100/100 张 JPG/PNG/WebP 均完成 WIC 全像素解码，新增 6 张全部目视确认内容匹配且无损坏。
+- 第四续批：新增并接入 6 张图片——银座木村家本店「酒種チーズクリーム」、神田まつや「ごまそば」、榎本ハンバーグ研究所「きのこのシチューとハンバーグのオムライス（150g）」、浅草たい焼き工房 求楽「たい焼き」「たい焼き作り体験（大人）」、AREUM BAGEL 北千住店「ドバイチョコ」。前五项为对应店铺或对应菜单/体验图片；AREUM 使用同品牌其他门店的同款商品图，不记作北千住店现场实拍；「ごまそば」图片包含同桌串烧与酒水，但目标荞麦面及芝麻蘸汁均清晰可见。
+- 第四续批来源：银座木村家官网商品图（`https://www.kimuraya-sohonten.co.jp/cms/kimuraya/img/itemlist/ginza/%E9%85%92%E7%A8%AE%E3%83%81%E3%83%BC%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%A0.jpg`）、神田まつや公开用户图（`https://s1.spkimg.com/image/2021/12/17/01/ISHl8Ct8AmvvdKcEDJMqElD3G2ShnO4f.jpg`）、榎本ハンバーグ研究所官网（`https://www.enomoto-hamburg-lab.com/wp/wp-content/uploads/2024/10/PXL_20241005_052500887-EDIT.jpg`）、MATCHA（`https://resources.matcha-jp.com/resize/720x2000/2018/03/06-49575.jpeg`）、台东区产业振兴事业团（`https://taito-sangyo.jp/src/wp-content/uploads/2025/02/taiyaki4-4.jpg`）、TABIZINE（`https://tabizine.jp/wp-content/uploads/2026/07/690447-05.jpeg`）。
+- 第四续批价格边界：本批仍仅补图库，没有把来源页中可能已变动的现价写回菜单；价格差异继续留给价格专项审计。
+- 第四续批验证：`node data/core/generate-all.js` 与 `--check` 通过；菜单图片引用增至 94 条、缺失 0；`images/料理` 内 94/94 张 JPG/PNG/WebP 均完成 WIC 全像素解码，新增 6 张全部目视确认内容匹配且无损坏。
+- 第三续批：新增并接入 8 张菜品图——银座木村家「桜あんぱん」、神田まつや「もりそば」、めぐろ三ツ星食堂「お正油オムライス」「オムエビカレー」、榎本ハンバーグ研究所「榎研ハンバーグBLACK」、市場食堂 さかなや「豪華海鮮丼」「極上海鮮丼」、AREUM BAGEL 北千住店「抹茶あんこ餅」。AREUM 使用足立区观光资料中的三款商品合照，目标商品在图中明确可见，其余 7 张均为对应单品图。
+- 第三续批来源：松屋银座商品页（`https://store.matsuya.com/goods/index.html?ggcd=bd00258`）、千代田区观光协会（`https://visit-chiyoda.tokyo/app/spot/detail/359`）、都電さんぽ（`https://toden-arakawasen.tokyo-np.co.jp/spot/spot-339/`）、市場食堂 さかなや官网菜单（`https://www.sakanaya-senjyu.com/lunch`）、JRE Media（`https://media.jreast.co.jp/articles/1231`）、足立区观光交流协会（`https://www.adachikanko.net/recommend/2026_06_01`）。
+- 价格边界：本批仅补图库，没有顺带覆盖价格；来源页显示市場食堂两款海鲜丼及三ツ星食堂不同份量的现行价格与库内旧值存在差异，留待价格专项审计处理。
+- 第三续批验证：`node data/core/generate-all.js` 与 `--check` 通过；菜单图片引用增至 88 条、缺失 0；`images/料理` 内 88/88 张 JPG/PNG/WebP 均完成 WIC 全像素解码，新增 8 张全部目视确认无损坏。
+- 续批：接入目录中已有但尚未引用的 `gonno bakery market_2_パンの盛り合わせ.jpg`，并新增 `和牛すき焼き 伊勢重_3_すき焼きAコース.jpg`、`TEMARU OMUSUBI STAND_4_ツナマヨとかつお節の佃煮おむすび.jpg`；三项均已从店铺封面回退改为菜单 `img`。
+- 图片口径：伊势重图片来自该店寿喜烧双人餐宣传页（`https://subcdn.en-jine.com/images/images/000/045/955/14f9149dc2a40c7528e7ac47b3a0d74c09a741be.jpg`），作为 A 套餐的同店同类料理代表图；TEMARU 菜名由官网（`https://temaru.net/`）确认，配图来自 BuzzFeed 同馅料金枪鱼蛋黄酱饭团示例（`https://img.buzzfeed.com/buzzfeed-static/static/2025-02/26/11/asset/4dbe4d5661a8/sub-buzz-1631-1740570461-3.jpg?resize=990%3A990`），不是店铺实拍，避免误记为官方商品照。
+- 续批验证：`node data/core/generate-all.js` 与 `--check` 通过；菜单图片引用 80 条、缺失 0；`images/料理` 内 80/80 张 JPG/PNG 均完成 WIC 全像素解码，新增三张也已人工目视确认内容匹配且无破损。
+- 范围：向 `images/料理` 新增尾花（Obana）うなぎ料理「白焼」与浅草聚楽「大人のお子様ランチ」两张实际菜单图片；其余尚无可靠具体菜品图的菜单继续使用既有店铺封面，不以重复旧图或无关菜品冒充。
+- 来源：白焼图片来自食べログ公开用户图片（`https://tblg.k-img.com/restaurant/images/Rvw/290030/640x640_rect_976423946e43952e63fa2fb4c989b031.jpg`）；大人のお子様ランチ图片来自 SARAH 菜单图片（`https://cdn.sarah30.com/reviews/photos/001/057/256/original/05ce846f8542e1d7f38b949033e13103c14f2f32.jpg`）。
+- 数据：`data/core/tourism_data.json` 的对应两项从店铺封面回退改为独立 `img`；已运行 `node data/core/generate-all.js` 同步观光紧凑 JSON、离线脚本包及配置产物。
+- 验证：两文件 JPEG 头尾、路径与菜单绑定检查通过，大小分别为 78,949 与 250,972 字节；`node data/core/generate-all.js --check` 通过，并完成实际图片目视检查。
+- 损坏图修复：全目录像素解码发现既有 `ジャギ飯店_2_麻婆豆腐かネギ.jpg` 的 JPEG 扫描数据提前结束，下半幅实际为灰色损坏区域。已用 PR TIMES 公开麻婆豆腐图片（`https://prtimes.jp/i/56648/27/resize/d56648-27-393992-9.jpg`）原路径替换；损坏原件保存在 `.work/backups/tourism-menu-image-repair-20261204/`。替换后 78/78 张料理图片均完成整幅像素解码，未再出现损坏警告。
+- 交付边界：当前目录没有 `.git` 元数据，无法执行分支、提交、推送或 CI；未进行 Pages、Supabase、Edge 或其他生产发布。

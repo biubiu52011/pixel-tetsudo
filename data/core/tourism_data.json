@@ -2630,8 +2630,7 @@
         {
           "item": "白焼",
           "price": "6,000円",
-          "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/尾花（Obana）うなぎ料理_2_白焼.jpg"
         },
         {
           "item": "蒲焼（小）",
@@ -13461,14 +13460,12 @@
         {
           "item": "桜あんぱん",
           "price": "261円",
-          "cover": "../images/観光地/銀座木村家本店.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/銀座木村家本店_90_桜あんぱん.jpg"
         },
         {
           "item": "酒種チーズクリーム",
           "price": "320円",
-          "cover": "../images/観光地/銀座木村家本店.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/銀座木村家本店_91_酒種チーズクリーム.jpg"
         }
       ],
       "menu_i18n": [
@@ -13531,20 +13528,17 @@
         {
           "item": "もりそば",
           "price": "700円",
-          "cover": "../images/観光地/神田まつや.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/神田まつや_90_もりそば.jpg"
         },
         {
           "item": "ごまそば",
           "price": "935円",
-          "cover": "../images/観光地/神田まつや.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/神田まつや_91_ごまそば.jpg"
         },
         {
           "item": "すだちかけ",
           "price": "1,210円",
-          "cover": "../images/観光地/神田まつや.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/神田まつや_92_すだちかけ.jpg"
         }
       ],
       "menu_i18n": [
@@ -13622,20 +13616,18 @@
       "menu": [
         {
           "item": "たい焼き",
-          "cover": "../images/観光地/浅草たい焼き工房 求楽.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://guraku.jp/menu/",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "img": "../images/料理/浅草たい焼き工房 求楽_90_たい焼き.jpg"
         },
         {
           "item": "たい焼き作り体験（大人）",
           "price": "3,850円（税込）",
-          "cover": "../images/観光地/浅草たい焼き工房 求楽.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://guraku.jp/experience/",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "img": "../images/料理/浅草たい焼き工房 求楽_91_たい焼き作り体験（大人）.jpg"
         }
       ],
       "menu_i18n": [
@@ -13708,14 +13700,12 @@
         {
           "item": "お正油オムライス",
           "price": "1,500円",
-          "cover": "../images/観光地/めぐろ三ツ星食堂.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/めぐろ三ツ星食堂_90_お正油オムライス.webp"
         },
         {
           "item": "オムエビカレー",
           "price": "1,100円",
-          "cover": "../images/観光地/めぐろ三ツ星食堂.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/めぐろ三ツ星食堂_91_オムエビカレー.webp"
         }
       ],
       "menu_i18n": [
@@ -14077,14 +14067,12 @@
         {
           "item": "榎研ハンバーグBLACK（150g）",
           "price": "1,980円",
-          "cover": "../images/観光地/榎本ハンバーグ研究所.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/榎本ハンバーグ研究所_90_榎研ハンバーグBLACK.jpg"
         },
         {
           "item": "きのこのシチューとハンバーグのオムライス（150g）",
           "price": "2,380円",
-          "cover": "../images/観光地/榎本ハンバーグ研究所.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/榎本ハンバーグ研究所_91_きのこのシチューとハンバーグのオムライス.jpg"
         }
       ],
       "menu_i18n": [
@@ -14607,8 +14595,7 @@
           "sourceType": "official",
           "verifiedAt": "2026-11-03",
           "price": "850円（税別）",
-          "cover": "../images/観光地/木挽町よしや.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/木挽町よしや_90_よしやのどら焼き（5個入）.jpg"
         },
         {
           "item": "よしやのどら焼き（8個入）",
@@ -16568,11 +16555,10 @@
         {
           "item": "大人のお子様ランチ",
           "price": "2,530円",
-          "cover": "../images/観光地/浅草聚楽.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "img": "../images/料理/浅草聚楽_4_大人のお子様ランチ.jpg"
         },
         {
           "item": "うな重セット",
@@ -17107,8 +17093,7 @@
         {
           "item": "パンの盛り合わせ",
           "price": "250円",
-          "cover": "../images/観光地/gonno bakery market.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/gonno bakery market_2_パンの盛り合わせ.jpg"
         },
         {
           "item": "フレッシュトマトとバジルのピッツァ",
@@ -18713,11 +18698,10 @@
         {
           "item": "すき焼きAコース",
           "price": "6,600円",
-          "cover": "../images/観光地/和牛すき焼き 伊勢重.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://www.iseju.com/%E5%A4%95%E9%A3%9F",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "img": "../images/料理/和牛すき焼き 伊勢重_3_すき焼きAコース.jpg"
         }
       ],
       "menu_i18n": [
@@ -28354,8 +28338,7 @@
         },
         {
           "item": "ツナマヨとかつお節の佃煮おむすび",
-          "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/TEMARU OMUSUBI STAND_4_ツナマヨとかつお節の佃煮おむすび.jpg"
         },
         {
           "item": "緑茶（HOT/ICE）",
@@ -34513,14 +34496,12 @@
         {
           "item": "千住fuji盛り（前菜6種）",
           "price": "1,980円",
-          "cover": "../images/観光地/北千住fuji.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/北千住fuji_90_千住fuji盛り（前菜6種）.jpg"
         },
         {
           "item": "炭焼！宮崎地鶏骨付きモモ焼き",
           "price": "1,480円",
-          "cover": "../images/観光地/北千住fuji.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/北千住fuji_91_炭焼！宮崎地鶏骨付きモモ焼き.jpg"
         },
         {
           "item": "2時間飲み放題コース",
@@ -34729,20 +34710,18 @@
         {
           "item": "豪華海鮮丼",
           "price": "2,200円（税込）",
-          "cover": "../images/観光地/市場食堂 さかなや.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "img": "../images/料理/市場食堂 さかなや_91_豪華海鮮丼.jpg"
         },
         {
           "item": "うな丼刺身付き定食",
           "price": "2,200円（税込）",
-          "cover": "../images/観光地/市場食堂 さかなや.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "img": "../images/料理/市場食堂 さかなや_92_うな丼刺身付き定食.jpg"
         },
         {
           "item": "銀ムツ煮付け定食",
@@ -34753,11 +34732,10 @@
         {
           "item": "極上海鮮丼",
           "price": "2,530円（税込）",
-          "cover": "../images/観光地/市場食堂 さかなや.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "img": "../images/料理/市場食堂 さかなや_90_極上海鮮丼.jpg"
         }
       ],
       "menu_i18n": [
@@ -34851,8 +34829,7 @@
         {
           "item": "きりたんぽ鍋（ランチ限定）",
           "price": "1,500円",
-          "cover": "../images/観光地/秋田郷土料理 えん.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/秋田郷土料理 えん_90_きりたんぽ鍋（ランチ限定）.jpg"
         }
       ],
       "menu_i18n": [
@@ -34977,8 +34954,7 @@
         {
           "item": "千寿揚げ",
           "price": "470円",
-          "cover": "../images/観光地/千住の永見.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/千住の永見_90_千寿揚げ.jpg"
         },
         {
           "item": "煮込み",
@@ -35190,14 +35166,12 @@
         {
           "item": "BIGチキンステーキ弁当",
           "price": "850円",
-          "cover": "../images/観光地/わんぱく食堂.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/わんぱく食堂_90_BIGチキンステーキ弁当.jpg"
         },
         {
           "item": "ミックスフライ弁当",
           "price": "950円",
-          "cover": "../images/観光地/わんぱく食堂.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/わんぱく食堂_91_ミックスフライ弁当.jpg"
         },
         {
           "item": "ハンバーグ ふつう定食",
@@ -35208,8 +35182,7 @@
         {
           "item": "ハンバーグとエビフライ御膳",
           "price": "1,080円",
-          "cover": "../images/観光地/わんぱく食堂.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/わんぱく食堂_92_ハンバーグとエビフライ御膳.jpg"
         }
       ],
       "menu_i18n": [
@@ -35434,20 +35407,17 @@
         {
           "item": "プレーンベーグル",
           "price": "380円",
-          "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/AREUM BAGEL 北千住店_92_プレーンベーグル.jpg"
         },
         {
           "item": "抹茶あんこ餅",
           "price": "570円",
-          "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/AREUM BAGEL 北千住店_90_抹茶あんこ餅.jpg"
         },
         {
           "item": "ドバイチョコ",
           "price": "750円",
-          "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
-          "coverRole": "shop"
+          "img": "../images/料理/AREUM BAGEL 北千住店_91_ドバイチョコ.jpg"
         }
       ],
       "menu_i18n": [
