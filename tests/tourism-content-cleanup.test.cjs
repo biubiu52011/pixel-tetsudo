@@ -35,3 +35,12 @@ test('batch12 primary-source correction and unsupported legacy prices',()=>{
  const k=find('下町グルメ食堂 勝めし屋');assert.ok(k.menu.every(m=>m.price===undefined&&!m.sourceType));assert.equal(k.fee,undefined);assert.equal(k.fee_i18n,undefined);assert.match(k.hours,/17:00～22:00/);assert.equal(k.menu.length,k.menu_i18n.length);
  for(const r of archive.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.deepEqual(s.menu.map(m=>[m.img,m.cover]),r.before.menu.map(m=>[m.img,m.cover]));}
 });
+
+
+test('batch13 published Mercury menu and cautious closure review',()=>{
+ const archive=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_13.json'));
+ const mercury=find('如水会館 カフェ&パブ マーキュリー');assert.deepEqual(mercury.menu.map(m=>m.price),['770円（税込）','1,750円（税込）','2,300円（税込）']);assert.ok(mercury.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.verifiedAt));assert.equal(mercury.fee,undefined);
+ for(const name of ['東京華山椒','Cielo Azzurro']){const s=find(name);assert.ok(s.menu.every(m=>m.price===undefined&&!m.sourceType));assert.equal(s.fee,undefined);assert.equal(s.fee_i18n,undefined);assert.equal(s.menu.length,s.menu_i18n.length);}
+ assert.match(find('Cielo Azzurro').hours,/営業状況未確認/);assert.ok(find('Cielo Azzurro').businessStatus!=='reported_closed');assert.equal(find('東京華山椒').bestTime,undefined);
+ for(const r of archive.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.deepEqual(s.menu.map(m=>[m.img,m.cover]),r.before.menu.map(m=>[m.img,m.cover]));}
+});
