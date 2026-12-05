@@ -16388,12 +16388,11 @@
       ],
       "image": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
       "hours": {
-        "ja": "ランチ 11:00～15:00／ディナー 17:00～22:00（無休）",
-        "zh": "午餐 11:00–15:00／晚餐 17:00–22:00（无休）",
-        "en": "Lunch 11:00–15:00 / dinner 17:00–22:00 (open daily)",
-        "ko": "런치 11:00~15:00/디너 17:00~22:00 (연중무휴)"
+        "ja": "ランチ11:00～15:00／ディナー17:00～22:00（L.O.21:30）",
+        "zh": "午餐11:00–15:00／晚餐17:00–22:00（最后点单21:30）",
+        "en": "Lunch 11:00–15:00 / dinner 17:00–22:00 (L.O. 21:30)",
+        "ko": "런치 11:00~15:00 / 디너 17:00~22:00(라스트 오더 21:30)"
       },
-      "fee": "ランチ 1,080円〜",
       "name_i18n": {
         "ja": "スパイスマジック カルカッタ南口店",
         "zh": "Spice Magic Calcutta South Exit",
@@ -16407,34 +16406,25 @@
         "ko": "니시카사이에서 보기 드문 남인도 요리점. 명물 도사 플레이트와 Sambal 인기."
       },
       "hours_i18n": {
-        "ja": "ランチ 11:00～15:00／ディナー 17:00～22:00（無休）",
-        "zh": "午餐 11:00–15:00／晚餐 17:00–22:00（无休）",
-        "en": "Lunch 11:00–15:00 / dinner 17:00–22:00 (open daily)",
-        "ko": "런치 11:00~15:00/디너 17:00~22:00 (연중무휴)"
-      },
-      "fee_i18n": {
-        "ja": "ランチ 1,080円〜",
-        "zh": "午餐 1,080日元起",
-        "en": "Lunch from ¥1,080",
-        "ko": "런치 1,080엔~"
+        "ja": "ランチ11:00～15:00／ディナー17:00～22:00（L.O.21:30）",
+        "zh": "午餐11:00–15:00／晚餐17:00–22:00（最后点单21:30）",
+        "en": "Lunch 11:00–15:00 / dinner 17:00–22:00 (L.O. 21:30)",
+        "ko": "런치 11:00~15:00 / 디너 17:00~22:00(라스트 오더 21:30)"
       },
       "address": "東京都江戸川区西葛西6-24-5",
       "menu": [
         {
           "item": "マサラ・ドーサセット",
-          "price": "1,080円",
           "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
           "coverRole": "shop"
         },
         {
           "item": "キーマドーサセット",
-          "price": "1,250円",
           "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
           "coverRole": "shop"
         },
         {
           "item": "HOLIDAY SP ドーサセット",
-          "price": "1,280円",
           "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
           "coverRole": "shop"
         }
@@ -25784,8 +25774,7 @@
         "play"
       ],
       "image": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
-      "hours": "11:00～20:00／不定休",
-      "fee": "2,970円〜",
+      "hours": "11:00～18:00（不定休）／B1Fは催事により異なる",
       "name_i18n": {
         "ja": "GINZA HAKKO 木の香",
         "zh": "GINZA HAKKO 木之香",
@@ -25799,30 +25788,25 @@
         "ko": "히가시긴자 인근 나무 컨셉숍. 전열펜으로 나무에 그림을 그리는 우드버닝과 마트료시카 만들기를 체험한다."
       },
       "hours_i18n": {
-        "ja": "11:00～20:00／不定休",
-        "zh": "11:00～20:00／不定期休息",
-        "en": "11:00–20:00 / Irregular holidays",
-        "ko": "11:00~20:00／부정기 휴무"
-      },
-      "fee_i18n": {
-        "ja": "2,970円〜",
-        "zh": "2,970日元〜",
-        "en": "from ¥2,970",
-        "ko": "2,970엔〜"
+        "ja": "11:00～18:00（不定休）／B1Fは催事により異なる",
+        "zh": "11:00–18:00（不定期休息）／地下1层随活动而异",
+        "en": "11:00–18:00 (irregular closing days); B1 hours vary by event",
+        "ko": "11:00~18:00(부정기 휴무) / 지하 1층은 행사에 따라 다름"
       },
       "address": "東京都中央区銀座7-10-5",
       "menu": [
         {
           "item": "こけし絵付け体験",
-          "price": "2,970円〜",
           "cover": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
           "coverRole": "shop"
         },
         {
           "item": "マトリョーシカ",
-          "price": "7,700円〜",
           "cover": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://kinoka.woodburning.jp/",
+          "verifiedAt": "2026-12-06"
         }
       ],
       "menu_i18n": [
@@ -25841,12 +25825,12 @@
       ],
       "visitNotes": [
         {
-          "text": "少人数制で初心者も安心。",
+          "text": "絵付けなどの単発教室は不定期開催。開催日・参加費・予約条件は事前確認。",
           "i18n": {
-            "ja": "少人数制で安心。",
-            "zh": "小班教学安心。",
-            "en": "Small groups, beginner-friendly.",
-            "ko": "소수 제한으로 안심."
+            "ja": "絵付けなどの単発教室は不定期開催。開催日・参加費・予約条件は事前確認。",
+            "zh": "彩绘等单次课程不定期举办，需提前确认日期、费用及预约条件。",
+            "en": "One-off painting workshops are held periodically; confirm dates, fees and reservation requirements in advance.",
+            "ko": "그림 그리기 등 일회성 수업은 부정기 개최. 일정·참가비·예약 조건 사전 확인."
           }
         }
       ]
@@ -26160,52 +26144,47 @@
         139.7715
       ],
       "dist": "銀座一丁目駅から徒歩約2分",
-      "desc": "江戸の伝統金属技法・木目金を用いたジュエリーが人気の工房兼店。結婚・婚約指輪のオーダーメイドも手がける。",
+      "desc": "彫金・七宝・蒔絵などの伝統技術を扱う銀座の工房。彫金教室やシルバーリング制作体験、ブライダルジュエリーを提供する。",
       "tags": [
         "all",
         "shopping",
         "history"
       ],
       "image": "../images/観光地/銀座 尚呼（なおこ）.jpg",
-      "hours": "10:30～18:00／月土祝休",
-      "fee": "6,600円〜",
+      "hours": "10:00～18:00／火曜休",
       "name_i18n": {
-        "ja": "銀座 尚呼（なおこ）",
-        "zh": "银座 尚呼",
-        "en": "Ginza Naoko",
-        "ko": "긴자 나오코"
+        "ja": "呼 銀座",
+        "zh": "呼 银座",
+        "en": "Kou Ginza",
+        "ko": "코 긴자"
       },
       "desc_i18n": {
-        "ja": "江戸の伝統金属技法・木目金を用いたジュエリーが人気の工房兼店。結婚・婚約指輪のオーダーメイドも手がける。",
-        "zh": "以江户传统金属工艺木目金首饰闻名的工房兼店铺，也承接结婚、订婚戒指的定制。",
-        "en": "A workshop-shop known for jewelry made with the traditional Edo mokume-gane metal technique, taking custom orders for wedding and engagement rings.",
-        "ko": "에도 전통 금속 기법 메쿠메가네 주얼리로 인기인 공방 겸 가게. 결혼·약혼 반지 주문 제작도 맡아요."
+        "ja": "彫金・七宝・蒔絵などの伝統技術を扱う銀座の工房。彫金教室やシルバーリング制作体験、ブライダルジュエリーを提供する。",
+        "zh": "银座传统金工工房，涉及雕金、七宝及莳绘等工艺，提供金工课程、银戒指制作体验和婚礼首饰。",
+        "en": "A Ginza workshop specializing in traditional metalwork, cloisonné and maki-e, offering classes, silver ring workshops and bridal jewelry.",
+        "ko": "조금·칠보·마키에 등 전통 기술을 다루는 긴자 공방. 금속공예 수업, 실버 반지 체험, 웨딩 주얼리를 제공한다."
       },
       "hours_i18n": {
-        "ja": "10:30～18:00／月土祝休",
-        "zh": "10:30～18:00／周一・周六・节假日休息",
-        "en": "10:30–18:00 / Closed Mon, Sat & holidays",
-        "ko": "10:30~18:00／월·토·공휴일 휴무"
-      },
-      "fee_i18n": {
-        "ja": "6,600円〜",
-        "zh": "6,600日元〜",
-        "en": "from ¥6,600",
-        "ko": "6,600엔〜"
+        "ja": "10:00～18:00／火曜休",
+        "zh": "10:00–18:00／周二休息",
+        "en": "10:00–18:00 / Closed Tue",
+        "ko": "10:00~18:00 / 화요일 휴무"
       },
       "address": "東京都中央区銀座1-18-6 井門銀座一丁目ビル B1階",
       "menu": [
         {
           "item": "オーダーメイドリング",
-          "price": "100,000円〜",
           "cover": "../images/観光地/銀座 尚呼（なおこ）.jpg",
           "coverRole": "shop"
         },
         {
-          "item": "彫金体験",
-          "price": "6,600円〜",
+          "item": "シルバーリング制作体験（1個）",
+          "price": "6,600円",
           "cover": "../images/観光地/銀座 尚呼（なおこ）.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://www.metalhearts.jp/trial",
+          "verifiedAt": "2026-12-06"
         }
       ],
       "menu_i18n": [
@@ -26216,10 +26195,10 @@
           "ko": "오더메이드 링"
         },
         {
-          "ja": "彫金体験",
-          "zh": "雕金体验",
-          "en": "Metal engraving experience",
-          "ko": "조금 체험"
+          "ja": "シルバーリング制作体験（1個）",
+          "zh": "银戒指制作体验（1枚）",
+          "en": "Silver ring workshop (one ring)",
+          "ko": "실버 반지 제작 체험(1개)"
         }
       ]
     },
