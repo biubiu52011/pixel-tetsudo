@@ -183,7 +183,7 @@ test('actual homepage recommendation cards generate canonical links in all four 
 });
 test('classification migration preserves visits and official items', () => {
   const shops=data.spots.filter(s=>getType(s)==='shop');
-  assert.equal(shops.length,273);
+  assert.equal(shops.length,271);
   for (const s of shops) assert.ok(!s.menu || s.menu.every(m=>m.kind!=='note'),s.name);
   const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
   assert.equal(audit.reclassified.length,16);
@@ -738,4 +738,18 @@ test('第十一批：结束导览撤出，商业街按景点展示访问规则',
  assert.equal(street.visitNotes,undefined);
  assert.match(street.tips_i18n.ja[0],/許可/);
  for(const lang of ['ja','zh','en','ko']) {assert.equal(street.tips_i18n[lang].length,3);assert.ok(mid.highlights[0].desc_i18n[lang]);}
+});
+
+
+test('第十三至十六批地点主体、访问点及活动日期修正', () => {
+  for(const n of ['高田馬場ミャンマー語教室','赤水門の鷹狩り訓練','東京ドームシティアトラクションズ 「ビッグ・オー」','観臓記念碑（解体新書）']) assert.ok(!data.spots.some(s=>s.name===n),n);
+  const g=find('ギャラクシティ');assert.equal(g.highlights.length,3);assert.ok(!g.menu&&!g.menu_i18n);assert.ok(g.highlights.every(h=>h.sourceType==='official'&&h.fee_i18n));
+  assert.equal(find('浅草聚楽').menu.filter(m=>m.sourceType==='official').length,6);assert.equal(find('ジャギ飯店').menu.filter(m=>m.sourceType==='official').length,7);assert.ok(find('TEMARU OMUSUBI STAND').menu.every(m=>m.price===undefined));
+  const b=find('Bar Brass');assert.equal(b.menu.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,4);
+  const gate=find('旧岩淵水門（赤水門）');assert.equal(getType(gate),'spot');assert.deepEqual(gate.coord,[35.7867,139.7306]);assert.equal(gate.image,undefined);
+  const park=find('東京ドームシティ アトラクションズ');assert.equal(getType(park),'spot');assert.ok(park.highlights.some(h=>h.name==='ビッグ・オー'&&h.image&&h.fee==='1回1,000円'));assert.equal(park.image,undefined);
+  assert.ok(find('回向院（小塚原回向院）').highlights.some(h=>h.name==='観臓記念碑（解体新書）'&&h.image));
+  assert.deepEqual(find('オバケン シーズン５ 「畏怖 咽び家」').coord,[35.6835,139.65656]);
+  assert.match(find('足立の花火').desc,/5月/);assert.match(find('足立の花火').nextDate.ja,/公式発表/);
+  assert.ok(data.spots.every(s=>!s.desc_i18n?.zh||s.desc_i18n.zh!==s.desc_i18n.en&&s.desc_i18n.zh!==s.desc_i18n.ko));
 });

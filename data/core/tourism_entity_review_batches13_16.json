@@ -1,0 +1,3019 @@
+{
+  "asOf": "2026-12-05",
+  "baseCommit": "de16ab959156abcd41f7909529f376724a399643",
+  "records": [
+    {
+      "name": "足立の花火",
+      "action": "update",
+      "sources": [
+        "https://www.adachikanko.net/adachi_no_hanabi48",
+        "https://www.city.adachi.tokyo.jp/hisho/ku/kucho/20251225-mainichi.html"
+      ],
+      "before": {
+        "name": "足立の花火",
+        "coord": [
+          35.775,
+          139.80473
+        ],
+        "dist": "",
+        "desc": "毎年7月、荒川河川敷で開催される足立区を代表する夏の風物詩。多くの観客でにぎわう。",
+        "tags": [
+          "all",
+          "seasonal",
+          "event"
+        ],
+        "image": "../images/観光地/足立の花火.jpg",
+        "bestTime": "5月30日（19:20～20:20）",
+        "hours": "19:20～20:20",
+        "fee": "無料",
+        "tips": [
+          "東武伊勢崎線・東京メトロ千代田線「北千住駅」から"
+        ],
+        "name_i18n": {
+          "ja": "足立の花火",
+          "zh": "足立花火大会",
+          "en": "Adachi Fireworks Festival",
+          "ko": "아다치 불꽃놀이"
+        },
+        "desc_i18n": {
+          "ja": "毎年7月、荒川河川敷で開催される足立区を代表する夏の風物詩。多くの観客でにぎわう。",
+          "zh": "每年7月在荒川河岸举行的足立区代表性夏日烟花大会，吸引众多观众。",
+          "en": "Adachi-ku's signature summer fireworks show held every July on the Arakawa riverbank, drawing big crowds.",
+          "ko": "매년 7월 아라카와 강변에서 열리는 아다치구 대표 여름 축제로, 많은 관람객이 찾아요."
+        },
+        "hours_i18n": {
+          "ja": "19:20～20:20",
+          "zh": "19:20–20:20",
+          "en": "19:20–20:20",
+          "ko": "19:20~20:20"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        },
+        "bestTime_i18n": {
+          "ja": "5月30日（19:20～20:20）",
+          "zh": "5月30日（19:20–20:20）",
+          "en": "May 30 (19:20–20:20)",
+          "ko": "5월 30일 (19:20~20:20)"
+        },
+        "tips_i18n": {
+          "ja": [
+            "東武伊勢崎線・東京メトロ千代田線「北千住駅」から"
+          ],
+          "zh": [
+            "从站出发"
+          ],
+          "en": [
+            "From  Station"
+          ],
+          "ko": [
+            "역에서 출발"
+          ]
+        },
+        "address": "東京都足立区千住大川町先",
+        "pastEditions": [
+          {
+            "num": 46,
+            "date": "2024-07-20",
+            "note": {
+              "ja": "",
+              "zh": "",
+              "en": "",
+              "ko": ""
+            }
+          },
+          {
+            "num": 47,
+            "date": "2025-05-31",
+            "note": {
+              "ja": "強風のため中止",
+              "zh": "因强风中止",
+              "en": "Canceled (strong winds)",
+              "ko": "강풍으로 중지"
+            }
+          },
+          {
+            "num": 48,
+            "date": "2026-05-30",
+            "note": {
+              "ja": "",
+              "zh": "",
+              "en": "",
+              "ko": ""
+            }
+          }
+        ],
+        "videos": [
+          {
+            "videoId": "KLOkjRZe_4I",
+            "title": {
+              "ja": "第48回（2026）TBS NEWS 生中継",
+              "zh": "第48届（2026）TBS NEWS 直播",
+              "en": "48th (2026) TBS NEWS Live",
+              "ko": "제48회(2026) TBS NEWS 생중계"
+            }
+          },
+          {
+            "videoId": "ZwLZuObb0Eo",
+            "title": {
+              "ja": "第48回（2026）フィナーレ 8K",
+              "zh": "第48届（2026）终场 8K",
+              "en": "48th (2026) Finale 8K",
+              "ko": "제48회(2026) 피날레 8K"
+            }
+          }
+        ],
+        "nextDate": {
+          "ja": "2027年5月下旬（予定）※詳細は公式発表をご確認ください",
+          "zh": "2027年5月下旬（预定）※以官方公布为准",
+          "en": "Late May 2027 (TBA) ※check official announcement",
+          "ko": "2027년 5월 하순(예정) ※공식 발표 확인"
+        }
+      },
+      "reason": null,
+      "after": {
+        "name": "足立の花火",
+        "coord": [
+          35.775,
+          139.80473
+        ],
+        "dist": "",
+        "desc": "荒川河川敷で開催される足立区を代表する花火大会。近年は5月下旬に開催されている。",
+        "tags": [
+          "all",
+          "seasonal",
+          "event"
+        ],
+        "image": "../images/観光地/足立の花火.jpg",
+        "bestTime": "例年5月下旬（開催日は要確認）",
+        "hours": "開催日時は主催者発表による",
+        "fee": "無料",
+        "tips": [
+          "会場は荒川河川敷。北千住駅などからアクセスできる。",
+          "開催日の交通規制・観覧ルールは主催者の案内を確認。"
+        ],
+        "name_i18n": {
+          "ja": "足立の花火",
+          "zh": "足立花火大会",
+          "en": "Adachi Fireworks Festival",
+          "ko": "아다치 불꽃놀이"
+        },
+        "desc_i18n": {
+          "ja": "荒川河川敷で開催される足立区を代表する花火大会。近年は5月下旬に開催されている。",
+          "zh": "足立区在荒川河滩举办的代表性烟花大会，近年于5月下旬举办。",
+          "en": "Adachi's signature fireworks festival on the Arakawa riverbank, held in late May in recent years.",
+          "ko": "아라카와 강변에서 열리는 아다치구의 대표 불꽃축제로, 최근에는 5월 하순에 열린다."
+        },
+        "hours_i18n": {
+          "ja": "開催日時は主催者発表による",
+          "zh": "举办日期及时间以主办方公告为准",
+          "en": "Date and time subject to organizer announcement",
+          "ko": "개최 일시: 주최 측 공지 확인"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        },
+        "bestTime_i18n": {
+          "ja": "例年5月下旬（開催日は要確認）",
+          "zh": "通常为5月下旬（具体日期待确认）",
+          "en": "Typically late May; confirm event date",
+          "ko": "통상 5월 하순(개최일 확인 필요)"
+        },
+        "tips_i18n": {
+          "ja": [
+            "会場は荒川河川敷。北千住駅などからアクセスできる。",
+            "開催日の交通規制・観覧ルールは主催者の案内を確認。"
+          ],
+          "zh": [
+            "会场位于荒川河滩，可从北千住站等前往。",
+            "举办当天的交通管制及观赏规则以主办方通知为准。"
+          ],
+          "en": [
+            "The venue is on the Arakawa riverbank, accessible from stations including Kita-senju.",
+            "Check the organizer's traffic restrictions and viewing rules for the event day."
+          ],
+          "ko": [
+            "회장은 아라카와 강변이며 기타센주역 등에서 접근할 수 있다.",
+            "행사 당일 교통 통제 및 관람 규칙은 주최 측 안내를 확인한다."
+          ]
+        },
+        "address": "東京都足立区千住大川町先",
+        "pastEditions": [
+          {
+            "num": 46,
+            "date": "2024-07-20",
+            "note": {
+              "ja": "",
+              "zh": "",
+              "en": "",
+              "ko": ""
+            }
+          },
+          {
+            "num": 47,
+            "date": "2025-05-31",
+            "note": {
+              "ja": "強風のため中止",
+              "zh": "因强风中止",
+              "en": "Canceled (strong winds)",
+              "ko": "강풍으로 중지"
+            }
+          },
+          {
+            "num": 48,
+            "date": "2026-05-30",
+            "note": {
+              "ja": "",
+              "zh": "",
+              "en": "",
+              "ko": ""
+            }
+          }
+        ],
+        "videos": [
+          {
+            "videoId": "KLOkjRZe_4I",
+            "title": {
+              "ja": "第48回（2026）TBS NEWS 生中継",
+              "zh": "第48届（2026）TBS NEWS 直播",
+              "en": "48th (2026) TBS NEWS Live",
+              "ko": "제48회(2026) TBS NEWS 생중계"
+            }
+          },
+          {
+            "videoId": "ZwLZuObb0Eo",
+            "title": {
+              "ja": "第48回（2026）フィナーレ 8K",
+              "zh": "第48届（2026）终场 8K",
+              "en": "48th (2026) Finale 8K",
+              "ko": "제48회(2026) 피날레 8K"
+            }
+          }
+        ],
+        "nextDate": {
+          "ja": "2027年の開催日時は公式発表をご確認ください",
+          "zh": "2027年举办日期及时间以官方公告为准",
+          "en": "Check official announcements for the 2027 date and time",
+          "ko": "2027년 개최 일시는 공식 발표를 확인하세요"
+        }
+      }
+    },
+    {
+      "name": "西新井大師（総持寺）",
+      "action": "update",
+      "sources": [
+        "https://www.nishiaraidaishi.or.jp/about/"
+      ],
+      "before": {
+        "name": "西新井大師（総持寺）",
+        "coord": [
+          35.77973,
+          139.78018
+        ],
+        "dist": "3 min walk",
+        "desc": "関東三大師の一つに数えられる真言宗豊山派の寺院。だるま市でも知られ、年間を通じて多くの参拝者が訪れる。",
+        "tags": [
+          "all",
+          "shrine",
+          "history"
+        ],
+        "image": "../images/観光地/西新井大師（総持寺）.jpg",
+        "bestTime": "日中",
+        "hours": "参拝自由（境内）",
+        "fee": "無料",
+        "tips": [
+          "東武大師線「大師前駅」から 徒歩3分"
+        ],
+        "name_i18n": {
+          "ja": "西新井大師（総持寺）",
+          "zh": "西新井大师（总持寺）",
+          "en": "Nishiarai Daishi (Soji-ji Temple)",
+          "ko": "니시아라이 다이시(소지지)"
+        },
+        "desc_i18n": {
+          "ja": "関東三大師の一つに数えられる真言宗豊山派の寺院。だるま市でも知られ、年間を通じて多くの参拝者が訪れる。",
+          "zh": "被列为关东三大师之一的真言宗丰山派寺院。以达摩市闻名，全年都有众多参拜者到访。",
+          "en": "被列为关东三大师之一的真言宗丰山派寺院。以达摩市闻名，全年都有众多参拜者到访。",
+          "ko": "被列为关东三大师之一的真言宗丰山派寺院。以达摩市闻名，全年都有众多参拜者到访。"
+        },
+        "hours_i18n": {
+          "ja": "参拝自由（境内）",
+          "zh": "院内自由参拜",
+          "en": "Free to worship (within the grounds)",
+          "ko": "경내 자유 참배"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        },
+        "bestTime_i18n": {
+          "ja": "日中",
+          "zh": "白天",
+          "en": "Daytime",
+          "ko": "낮"
+        },
+        "tips_i18n": {
+          "ja": [
+            "東武大師線「大師前駅」から 徒歩3分"
+          ],
+          "zh": [
+            "大師前站步行3分钟"
+          ],
+          "en": [
+            "3 min walk from 大師前 Station"
+          ],
+          "ko": [
+            "大師前역에서 도보 3분"
+          ]
+        },
+        "address": "東京都足立区西新井1-15-1"
+      },
+      "reason": null,
+      "after": {
+        "name": "西新井大師（総持寺）",
+        "coord": [
+          35.77973,
+          139.78018
+        ],
+        "dist": "3 min walk",
+        "desc": "826年創建の真言宗豊山派の寺院。厄除け祈願やだるま市で知られる。",
+        "tags": [
+          "all",
+          "shrine",
+          "history"
+        ],
+        "image": "../images/観光地/西新井大師（総持寺）.jpg",
+        "bestTime": "日中",
+        "hours": "境内6:00～20:00、本堂8:00～18:00（11月下旬の大掃除日休、年末年始は特別時間）",
+        "fee": "無料",
+        "tips": [
+          "東武大師線「大師前駅」から 徒歩3分"
+        ],
+        "name_i18n": {
+          "ja": "西新井大師（総持寺）",
+          "zh": "西新井大师（总持寺）",
+          "en": "Nishiarai Daishi (Soji-ji Temple)",
+          "ko": "니시아라이 다이시(소지지)"
+        },
+        "desc_i18n": {
+          "ja": "826年創建の真言宗豊山派の寺院。厄除け祈願やだるま市で知られる。",
+          "zh": "826年创建的真言宗丰山派寺院，以消灾祈愿及达摩市闻名。",
+          "en": "A Shingon Buddhism Buzan-school temple, founded in 826 and known for prayers for protection from misfortune and its daruma market.",
+          "ko": "826년에 창건된 진언종 부잔파 사찰로, 액막이 기원과 다루마 시장으로 알려져 있다."
+        },
+        "hours_i18n": {
+          "ja": "境内6:00～20:00、本堂8:00～18:00（11月下旬の大掃除日休、年末年始は特別時間）",
+          "zh": "境内6:00–20:00，本堂8:00–18:00（11月下旬大扫除日休，年末年初特别时间）",
+          "en": "Grounds 06:00–20:00; main hall 08:00–18:00 (closed one late-November cleaning day; special New Year hours)",
+          "ko": "경내 6:00~20:00, 본당 8:00~18:00(11월 하순 대청소일 휴무, 연말연시 특별 시간)"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        },
+        "bestTime_i18n": {
+          "ja": "日中",
+          "zh": "白天",
+          "en": "Daytime",
+          "ko": "낮"
+        },
+        "tips_i18n": {
+          "ja": [
+            "東武大師線「大師前駅」から 徒歩3分"
+          ],
+          "zh": [
+            "大師前站步行3分钟"
+          ],
+          "en": [
+            "3 min walk from 大師前 Station"
+          ],
+          "ko": [
+            "大師前역에서 도보 3분"
+          ]
+        },
+        "address": "東京都足立区西新井1-15-1"
+      }
+    },
+    {
+      "name": "ギャラクシティ",
+      "action": "update",
+      "sources": [
+        "https://www.galaxcity.jp/news/20260403-008634.html",
+        "https://www.galaxcity.jp/about/",
+        "https://www.city.adachi.tokyo.jp/bunka/chiikibunka/galaxy/galaxy.html",
+        "https://www.galaxcity.jp/facilities/space-athletics.html",
+        "https://www.galaxcity.jp/facilities/ganbaru-wall.html",
+        "https://www.galaxcity.jp/facilities/multi-experience-dome.html"
+      ],
+      "before": {
+        "name": "ギャラクシティ",
+        "coord": [
+          35.7799,
+          139.79071
+        ],
+        "dist": "3 min walk",
+        "desc": "足立区の科学体験・子育て支援複合施設。大型遊具や体験型展示、プラネタリウムが楽しめる。",
+        "tags": [
+          "all",
+          "museum",
+          "play"
+        ],
+        "image": "../images/観光地/ギャラクシティ.jpg",
+        "bestTime": "日中",
+        "hours": "9:00～21:30（こども体験エリアは18:00まで）",
+        "fee": "施設入場無料／プラネタリウム有料（大人500円）",
+        "name_i18n": {
+          "ja": "ギャラクシティ",
+          "zh": "银河城（科学体验馆）",
+          "en": "Galaxcity (Science Museum)",
+          "ko": "갤럭시티 (과학 체험관)"
+        },
+        "desc_i18n": {
+          "ja": "足立区の科学体験・子育て支援複合施設。大型遊具や体験型展示、プラネタリウムが楽しめる。",
+          "zh": "足立区的科学体验・育儿支援综合设施。可体验大型游乐设施、互动展品和天象馆。",
+          "en": "足立区的科学体验・育儿支援综合设施。可体验大型游乐设施、互动展品和天象馆。",
+          "ko": "足立区的科学体验・育儿支援综合设施。可体验大型游乐设施、互动展品和天象馆。"
+        },
+        "hours_i18n": {
+          "ja": "9:00～21:30（こども体験エリアは18:00まで）",
+          "zh": "9:00–21:30（儿童体验区至18:00）",
+          "en": "9:00–21:30 (Kids Experience Area until 18:00)",
+          "ko": "9:00~21:30 (어린이 체험 구역은 18:00까지)"
+        },
+        "fee_i18n": {
+          "ja": "施設入場無料／プラネタリウム有料（大人500円）",
+          "zh": "场馆免费入场／天象馆另行收费（成人500日元）",
+          "en": "Free facility entry / planetarium adults ¥500",
+          "ko": "시설 무료 입장 / 플라네타륨 성인 500엔"
+        },
+        "bestTime_i18n": {
+          "ja": "日中",
+          "zh": "白天",
+          "en": "Daytime",
+          "ko": "낮"
+        },
+        "address": "東京都足立区栗原1-3-1",
+        "menu": [
+          {
+            "item": "スペースあすれちっく",
+            "kind": "experience",
+            "sourceUrl": "https://www.galaxcity.jp/facilities/",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "price": "無料（整理券・利用条件あり）",
+            "cover": "../images/観光地/ギャラクシティ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "がんばるウォール体験",
+            "kind": "experience",
+            "sourceUrl": "https://www.galaxcity.jp/facilities/ganbaru-wall.html",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "price": "無料（実施日・整理券制）",
+            "cover": "../images/観光地/ギャラクシティ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "まるちたいけんドーム（大人）",
+            "kind": "experience",
+            "sourceUrl": "https://www.galaxcity.jp/about/",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "price": "500円（大人）",
+            "cover": "../images/観光地/ギャラクシティ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "スペースあすれちっく",
+            "zh": "大型立体攀爬网",
+            "en": "Three-level net playground",
+            "ko": "3층 대형 네트 놀이터"
+          },
+          {
+            "ja": "がんばるウォール体験",
+            "zh": "攀岩墙体验",
+            "en": "Climbing wall experience",
+            "ko": "클라이밍 월 체험"
+          },
+          {
+            "ja": "まるちたいけんドーム（大人）",
+            "zh": "天象馆（成人）",
+            "en": "Planetarium (adult ticket)",
+            "ko": "플라네타륨(성인)"
+          }
+        ],
+        "recommendationReviewedAt": "2026-11-03",
+        "tourismType": "spot",
+        "highlights": [
+          {
+            "name": "スペースあすれちっく",
+            "name_i18n": {
+              "ja": "スペースあすれちっく",
+              "zh": "大型立体攀爬网",
+              "en": "Three-level net playground",
+              "ko": "3층 대형 네트 놀이터"
+            },
+            "fee": "無料（整理券・利用条件あり）",
+            "sourceUrl": "https://www.galaxcity.jp/facilities/",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03"
+          },
+          {
+            "name": "がんばるウォール体験",
+            "name_i18n": {
+              "ja": "がんばるウォール体験",
+              "zh": "攀岩墙体验",
+              "en": "Climbing wall experience",
+              "ko": "클라이밍 월 체험"
+            },
+            "fee": "無料（実施日・整理券制）",
+            "sourceUrl": "https://www.galaxcity.jp/facilities/ganbaru-wall.html",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03"
+          },
+          {
+            "name": "まるちたいけんドーム（大人）",
+            "name_i18n": {
+              "ja": "まるちたいけんドーム（大人）",
+              "zh": "天象馆（成人）",
+              "en": "Planetarium (adult ticket)",
+              "ko": "플라네타륨(성인)"
+            },
+            "fee": "500円（大人）",
+            "sourceUrl": "https://www.galaxcity.jp/about/",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03"
+          }
+        ]
+      },
+      "reason": "Batch 15: migrate the three official experiences from duplicate menu to the spot highlights; full original record archived; shared cover not represented as individual photo.",
+      "after": {
+        "name": "ギャラクシティ",
+        "coord": [
+          35.7799,
+          139.79071
+        ],
+        "dist": "3 min walk",
+        "desc": "足立区の科学体験・子育て支援複合施設。大型遊具や体験型展示、プラネタリウムが楽しめる。",
+        "tags": [
+          "all",
+          "museum",
+          "play"
+        ],
+        "image": "../images/観光地/ギャラクシティ.jpg",
+        "bestTime": "日中",
+        "hours": "9:00～21:30（こども体験エリアは18:00まで）。2027年2月末で改修休館、2030年5月再開予定",
+        "fee": "施設入場無料／プラネタリウム有料（大人500円）",
+        "name_i18n": {
+          "ja": "ギャラクシティ",
+          "zh": "银河城（科学体验馆）",
+          "en": "Galaxcity (Science Museum)",
+          "ko": "갤럭시티 (과학 체험관)"
+        },
+        "desc_i18n": {
+          "ja": "足立区の科学体験・子育て支援複合施設。大型遊具や体験型展示、プラネタリウムが楽しめる。",
+          "zh": "足立区的科学体验・育儿支援综合设施。可体验大型游乐设施、互动展品和天象馆。",
+          "en": "A public science and cultural facility in Adachi with interactive exhibits, large play equipment and a planetarium.",
+          "ko": "아다치구의 과학·문화 체험 복합시설로, 체험형 전시와 대형 놀이기구, 플라네타륨을 즐길 수 있다."
+        },
+        "hours_i18n": {
+          "ja": "9:00～21:30（こども体験エリアは18:00まで）。2027年2月末で改修休館、2030年5月再開予定",
+          "zh": "9:00–21:30（儿童体验区至18:00）。2027年2月底起改修休馆，预计2030年5月重开",
+          "en": "09:00–21:30 (children's experience area until 18:00). Closes at the end of February 2027 for renovation; reopening planned for May 2030.",
+          "ko": "9:00~21:30(어린이 체험 구역은 18:00까지). 2027년 2월 말부터 개수 공사로 휴관, 2030년 5월 재개 예정"
+        },
+        "fee_i18n": {
+          "ja": "施設入場無料／プラネタリウム有料（大人500円）",
+          "zh": "场馆免费入场／天象馆另行收费（成人500日元）",
+          "en": "Free facility entry / planetarium adults ¥500",
+          "ko": "시설 무료 입장 / 플라네타륨 성인 500엔"
+        },
+        "bestTime_i18n": {
+          "ja": "日中",
+          "zh": "白天",
+          "en": "Daytime",
+          "ko": "낮"
+        },
+        "address": "東京都足立区栗原1-3-1",
+        "recommendationReviewedAt": "2026-11-03",
+        "tourismType": "spot",
+        "highlights": [
+          {
+            "name": "スペースあすれちっく",
+            "name_i18n": {
+              "ja": "スペースあすれちっく",
+              "zh": "大型立体攀爬网",
+              "en": "Three-level net playground",
+              "ko": "3층 대형 네트 놀이터"
+            },
+            "desc": "1歳以上。未就学児は保護者同伴、靴下着用。利用条件・整理券は公式案内を確認。",
+            "desc_i18n": {
+              "ja": "1歳以上。未就学児は保護者同伴、靴下着用。利用条件・整理券は公式案内を確認。",
+              "zh": "1岁以上，学龄前儿童须监护人陪同，须穿袜子。请确认官方使用条件及整理券。",
+              "en": "Ages 1+. Preschool children need a guardian; socks required. Check entry rules and timed tickets.",
+              "ko": "만 1세 이상. 미취학 아동은 보호자 동반, 양말 착용 필수. 이용 조건과 정리권은 공식 안내 확인."
+            },
+            "location": "1F",
+            "location_i18n": {
+              "ja": "1F",
+              "zh": "1F",
+              "en": "1F",
+              "ko": "1F"
+            },
+            "fee": "無料（整理券・利用条件あり）",
+            "fee_i18n": {
+              "ja": "無料（整理券・利用条件あり）",
+              "zh": "免费（须整理券及符合使用条件）",
+              "en": "Free; timed ticket and eligibility rules apply",
+              "ko": "무료(정리권 및 이용 조건 적용)"
+            },
+            "sourceUrl": "https://www.galaxcity.jp/facilities/space-athletics.html",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "name": "がんばるウォール体験",
+            "name_i18n": {
+              "ja": "がんばるウォール体験",
+              "zh": "攀岩墙体验",
+              "en": "Climbing wall experience",
+              "ko": "클라이밍 월 체험"
+            },
+            "desc": "小学生以上。土日祝・長期休暇に実施、運動靴とズボンが必要。各回整理券制。",
+            "desc_i18n": {
+              "ja": "小学生以上。土日祝・長期休暇に実施、運動靴とズボンが必要。各回整理券制。",
+              "zh": "小学生以上；周末、节假日及长假开放，须穿运动鞋和裤子，分场次领取整理券。",
+              "en": "Elementary-school age and older; weekends, holidays and long school breaks. Sports shoes and trousers required; timed ticket.",
+              "ko": "초등학생 이상. 주말·공휴일·장기방학에 운영하며 운동화와 바지 착용, 회차별 정리권 필요."
+            },
+            "location": "1F",
+            "location_i18n": {
+              "ja": "1F",
+              "zh": "1F",
+              "en": "1F",
+              "ko": "1F"
+            },
+            "fee": "無料",
+            "fee_i18n": {
+              "ja": "無料",
+              "zh": "免费",
+              "en": "Free",
+              "ko": "무료"
+            },
+            "sourceUrl": "https://www.galaxcity.jp/facilities/ganbaru-wall.html",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "name": "まるちたいけんドーム",
+            "name_i18n": {
+              "ja": "まるちたいけんドーム",
+              "zh": "天象馆",
+              "en": "Planetarium",
+              "ko": "플라네타륨"
+            },
+            "desc": "上映番組・時間は日ごとの公式スケジュールを確認。未就学児は無料、座席利用時100円。",
+            "desc_i18n": {
+              "ja": "上映番組・時間は日ごとの公式スケジュールを確認。未就学児は無料、座席利用時100円。",
+              "zh": "节目与时间以每日官方排期为准；学龄前儿童免费，占座100日元。",
+              "en": "Check the daily program. Preschool children are free unless using a seat (¥100).",
+              "ko": "당일 상영 일정을 확인. 미취학 아동은 무료이나 좌석 이용 시 100엔."
+            },
+            "location": "2F",
+            "location_i18n": {
+              "ja": "2F",
+              "zh": "2F",
+              "en": "2F",
+              "ko": "2F"
+            },
+            "fee": "大人500円／小中高生100円",
+            "fee_i18n": {
+              "ja": "大人500円／小中高生100円",
+              "zh": "成人500日元／中小学生及高中生100日元",
+              "en": "Adults ¥500; school students ¥100",
+              "ko": "성인 500엔 / 초중고생 100엔"
+            },
+            "sourceUrl": "https://www.galaxcity.jp/facilities/multi-experience-dome.html",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          }
+        ]
+      }
+    },
+    {
+      "name": "高田馬場ミャンマー語教室",
+      "action": "remove_from_active_catalog_and_archive_original",
+      "sources": [
+        "https://www.myanmargo.jp/lesson/"
+      ],
+      "before": {
+        "name": "高田馬場ミャンマー語教室",
+        "coord": [
+          35.709993,
+          139.70326
+        ],
+        "dist": "東西線 高田馬場駅 徒歩5分",
+        "desc": "ミャンマー好きの日本人が運営する語学教室。国と国の架け橋を目指すアットホームな空間。",
+        "tags": [
+          "all",
+          "play"
+        ],
+        "image": "../images/観光地/高田馬場ミャンマー語教室.jpg",
+        "hours": {
+          "ja": "詳細は公式HP参照（不定休）",
+          "zh": "详见官网（不定休）",
+          "en": "See official site (irregular)",
+          "ko": "상세는 공식 HP 참조 (부정휴무)"
+        },
+        "fee": "レッスン 2,000円〜（グループ）",
+        "name_i18n": {
+          "ja": "高田馬場ミャンマー語教室",
+          "zh": "高田马场缅甸语教室",
+          "en": "Takadanobaba Burmese Language Class",
+          "ko": "다카다노바바 미얀마어 교실"
+        },
+        "desc_i18n": {
+          "ja": "ミャンマー好きの日本人が運営する語学教室。国と国の架け橋を目指すアットホームな空間。",
+          "zh": "由缅甸爱好者日本人运营的语言教室，以成为两国桥梁为目标的温馨空间。",
+          "en": "A language class run by a Japan-based Myanmar fan, a homey space aiming to bridge the two countries.",
+          "ko": "미얀마를 좋아하는 일본인이 운영하는 어학 교실. 나라와 나라의 가교를 목표로 하는 아늑한 공간."
+        },
+        "hours_i18n": {
+          "ja": "詳細は公式HP参照（不定休）",
+          "zh": "详见官网（不定休）",
+          "en": "See official site (irregular)",
+          "ko": "상세는 공식 HP 참조 (부정휴무)"
+        },
+        "fee_i18n": {
+          "ja": "レッスン 2,000円〜（グループ）",
+          "zh": "课程 2000日元起（小班）",
+          "en": "Class from 2,000 JPY (group)",
+          "ko": "레슨 2,000엔~(그룹)"
+        },
+        "address": "東京都新宿区高田馬場1-31-8"
+      },
+      "reason": "remote_only_not_permanent_closure",
+      "after": null
+    },
+    {
+      "name": "赤水門の鷹狩り訓練",
+      "action": "replace",
+      "sources": [
+        "https://kunishitei.bunka.go.jp/heritage/detail/102/00005567",
+        "https://kanko.city.kita.lg.jp/spot/240-2/",
+        "https://www.gotokyo.org/jp/spot/987/index.html",
+        "https://www.djq.jp/bridge_liblary/river_sumida/tokyo_bridge_sumida000_suimon.php"
+      ],
+      "before": {
+        "name": "赤水門の鷹狩り訓練",
+        "coord": [
+          35.786787,
+          139.730574
+        ],
+        "dist": "赤羽岩淵駅より徒歩15分",
+        "desc": "荒川沿いの旧岩淵水門（赤水門）付近で、日本鷹匠協会の鷹匠が不定期に鷹狩り訓練を行う。遭遇できたらラッキー。",
+        "tags": [
+          "all",
+          "nature"
+        ],
+        "image": "../images/観光地/赤水門の鷹狩り訓練.jpg",
+        "bestTime": "昼",
+        "hours": "不定期（主に日曜）",
+        "fee": "見学無料",
+        "tips": [
+          "不定期開催で遭遇できたらラッキー",
+          "主に日曜・荒川河川敷",
+          "上空を飛ぶ鷹を探してみよう"
+        ],
+        "name_i18n": {
+          "ja": "赤水門の鷹狩り訓練",
+          "zh": "赤水门的鹰猎训练",
+          "en": "Falconry Training at Akasuimon Gate",
+          "ko": "아카스이몬 매사냥 훈련"
+        },
+        "desc_i18n": {
+          "ja": "荒川沿いの旧岩淵水門（赤水門）付近で、日本鷹匠協会の鷹匠が不定期に鷹狩り訓練を行う。遭遇できたらラッキー。",
+          "zh": "在荒川旁旧岩渊水门（赤水门）附近，日本鹰匠协会的鹰匠不定期进行鹰猎训练。能遇到算运气。",
+          "en": "Falconers of the Japan Falconers' Association train raptors irregularly near the Old Iwabuchi Water Gate (Akasuimon) by the Arakawa; seeing it is lucky.",
+          "ko": "아라카와 강변 구 이와부치 수문(아카스이몬) 부근에서 일본 매사냥 협회 매사냥사가 부정기 훈련."
+        },
+        "hours_i18n": {
+          "ja": "不定期（主に日曜）",
+          "zh": "不定期（主要周日）",
+          "en": "Irregular (mostly Sundays)",
+          "ko": "부정기(주로 일요일)"
+        },
+        "fee_i18n": {
+          "ja": "見学無料",
+          "zh": "参观免费",
+          "en": "Free viewing",
+          "ko": "관람 무료"
+        },
+        "bestTime_i18n": {
+          "ja": "昼",
+          "zh": "白天",
+          "en": "Daytime",
+          "ko": "낮"
+        },
+        "tips_i18n": {
+          "ja": [
+            "不定期開催で遭遇できたらラッキー",
+            "主に日曜・荒川河川敷",
+            "上空を飛ぶ鷹を探してみよう"
+          ],
+          "zh": [
+            "不定期举行，遇到是运气好",
+            "主要周日在荒川河滩",
+            "抬头寻找飞翔的鹰"
+          ],
+          "en": [
+            "Irregular—sightings are lucky",
+            "Mostly Sundays on the Arakawa riverbed",
+            "Look for hawks soaring overhead"
+          ],
+          "ko": [
+            "부정기 개최, 마주치면 행운",
+            "주로 일요일 아라카와 강변",
+            "하늘을 나는 매를 찾아보자"
+          ]
+        },
+        "address": "東京都北区志茂5-41-1（旧岩淵水門）"
+      },
+      "reason": "Approximate from DMS N35°47′12″ E139°43′50″; source decimal latitude inconsistent, original point nearby; not survey. Old training photo excluded.",
+      "after": {
+        "name": "旧岩淵水門（赤水門）",
+        "coord": [
+          35.7867,
+          139.7306
+        ],
+        "dist": "赤羽岩淵駅 徒歩15分",
+        "desc": "1924年に完成した荒川と隅田川の分岐点の水門。現在は役目を終え、2024年に国の重要文化財に指定された赤い歴史的建造物。",
+        "tags": [
+          "all",
+          "history",
+          "landmark",
+          "nature"
+        ],
+        "bestTime": "日中",
+        "hours": "屋外見学（営業時間の設定なし）",
+        "fee": "外観見学無料",
+        "tips": [
+          "河川敷などから外観を見学する。",
+          "鷹狩り訓練の公開日時は確認されていない。"
+        ],
+        "name_i18n": {
+          "ja": "旧岩淵水門（赤水門）",
+          "zh": "旧岩渊水门（赤水门）",
+          "en": "Old Iwabuchi Sluice Gate (Akasuimon)",
+          "ko": "구 이와부치 수문(아카스이몬)"
+        },
+        "desc_i18n": {
+          "ja": "1924年に完成した荒川と隅田川の分岐点の水門。現在は役目を終え、2024年に国の重要文化財に指定された赤い歴史的建造物。",
+          "zh": "1924年建成于荒川与隅田川分流处的水门，现已退役。红色历史建筑于2024年被指定为日本重要文化财。",
+          "en": "Completed in 1924 at the division of the Arakawa and Sumida rivers, this retired red sluice gate was designated an Important Cultural Property in 2024.",
+          "ko": "1924년 아라카와강과 스미다강의 분기점에 완공된 수문이다. 현재는 퇴역했으며 2024년 국가 중요문화재로 지정되었다."
+        },
+        "hours_i18n": {
+          "ja": "屋外見学（営業時間の設定なし）",
+          "zh": "室外观赏（无固定开放时间）",
+          "en": "Outdoor viewing; no fixed opening hours",
+          "ko": "야외 관람(정해진 개방 시간 없음)"
+        },
+        "fee_i18n": {
+          "ja": "外観見学無料",
+          "zh": "外观观赏免费",
+          "en": "Free exterior viewing",
+          "ko": "외관 관람 무료"
+        },
+        "bestTime_i18n": {
+          "ja": "日中",
+          "zh": "白天",
+          "en": "Daytime",
+          "ko": "낮"
+        },
+        "tips_i18n": {
+          "ja": [
+            "河川敷などから外観を見学する。",
+            "鷹狩り訓練の公開日時は確認されていない。"
+          ],
+          "zh": [
+            "可从河滩等处观赏外观。",
+            "鹰猎训练的公开日期及时间未确认。"
+          ],
+          "en": [
+            "View the exterior from the riverside.",
+            "Public viewing dates for falconry training have not been confirmed."
+          ],
+          "ko": [
+            "강변에서 외관을 관람한다.",
+            "매사냥 훈련의 공개 일정은 확인되지 않았다."
+          ]
+        },
+        "address": "東京都北区志茂5丁目41番先",
+        "tourismType": "spot"
+      }
+    },
+    {
+      "name": "東京ドームシティアトラクションズ 「ビッグ・オー」",
+      "action": "replace",
+      "sources": [
+        "https://www.gotokyo.org/en/spot/9/index.html",
+        "https://www.tokyo-dome.co.jp/at-raku/access",
+        "https://www.at-raku.com/attractions/laqua/big-o/",
+        "https://mapcarta.com/W345293593"
+      ],
+      "before": {
+        "name": "東京ドームシティアトラクションズ 「ビッグ・オー」",
+        "coord": [
+          35.706048,
+          139.753803
+        ],
+        "dist": "丸ノ内線・南北線 後楽園駅 徒歩3分",
+        "desc": "世界初のカラオケができる観覧車。5台に1台の割合でカラオケ付きゴンドラ、1周15分歌い放題。",
+        "tags": [
+          "all",
+          "play"
+        ],
+        "image": "../images/観光地/東京ドームシティアトラクションズ 「ビッグ・オー」.jpg",
+        "hours": {
+          "ja": "10:00～21:00（季節・イベントで変動）",
+          "zh": "10:00–21:00（随季节、活动变动）",
+          "en": "10:00–21:00 (varies by season/event)",
+          "ko": "10:00~21:00 (계절·이벤트 변동)"
+        },
+        "fee": "1回 1,000円",
+        "name_i18n": {
+          "ja": "東京ドームシティアトラクションズ 「ビッグ・オー」",
+          "zh": "东京巨蛋城游乐圆 \"Big-O\"",
+          "en": "Tokyo Dome City Attractions \"Big-O\"",
+          "ko": "도쿄돔시티 어트랙션즈 \"빅 오\""
+        },
+        "desc_i18n": {
+          "ja": "世界初のカラオケができる観覧車。5台に1台の割合でカラオケ付きゴンドラ、1周15分歌い放題。",
+          "zh": "世界首个可唱卡拉OK的摩天轮，每5个轿厢有1个带卡拉OK，转一圈15分钟唱个够。",
+          "en": "The world's first karaoke Ferris wheel: one in five cabins has karaoke, sing freely for a 15-minute loop.",
+          "ko": "세계 최초 노래방이 가능한 대관람차. 5대 중 1대 비율로 노래방 캐빈, 1바퀴 15분 마음껏."
+        },
+        "hours_i18n": {
+          "ja": "10:00～21:00（季節・イベントで変動）",
+          "zh": "10:00–21:00（随季节、活动变动）",
+          "en": "10:00–21:00 (varies by season/event)",
+          "ko": "10:00~21:00 (계절·이벤트 변동)"
+        },
+        "fee_i18n": {
+          "ja": "1回 1,000円",
+          "zh": "每次1000日元",
+          "en": "1,000 JPY per ride",
+          "ko": "1회 1,000엔"
+        },
+        "address": "東京都文京区後楽1-3-61"
+      },
+      "reason": "OSM-derived representative location, not an entrance; old picture retained only as highlight.",
+      "after": {
+        "name": "東京ドームシティ アトラクションズ",
+        "coord": [
+          35.7043,
+          139.75421
+        ],
+        "dist": "後楽園駅・水道橋駅から徒歩",
+        "desc": "東京ドームシティ内の都市型遊園地。観覧車やジェットコースターなどの遊具があり、入園は無料、各アトラクションは別料金。",
+        "tags": [
+          "all",
+          "play",
+          "landmark"
+        ],
+        "hours": "営業時間は公式営業カレンダーを確認（施設・日によって異なる）",
+        "fee": "入園無料、アトラクション別料金",
+        "name_i18n": {
+          "ja": "東京ドームシティ アトラクションズ",
+          "zh": "东京巨蛋城游乐园",
+          "en": "Tokyo Dome City Attractions",
+          "ko": "도쿄 돔 시티 어트랙션즈"
+        },
+        "desc_i18n": {
+          "ja": "東京ドームシティ内の都市型遊園地。観覧車やジェットコースターなどの遊具があり、入園は無料、各アトラクションは別料金。",
+          "zh": "位于东京巨蛋城的都市游乐园，拥有摩天轮、过山车等游乐项目。入园免费，游乐设施另行收费。",
+          "en": "An urban amusement park in Tokyo Dome City with a Ferris wheel, roller coaster and other rides. Entry is free; attractions are individually charged.",
+          "ko": "도쿄 돔 시티의 도심형 놀이공원으로 대관람차, 롤러코스터 등 놀이기구가 있다. 입장 무료, 어트랙션 별도 요금."
+        },
+        "hours_i18n": {
+          "ja": "営業時間は公式営業カレンダーを確認（施設・日によって異なる）",
+          "zh": "营业时间以官方日历为准（因设施及日期而异）",
+          "en": "Check the official operating calendar; hours vary by attraction and date.",
+          "ko": "공식 영업 달력 확인(시설·날짜별 상이)"
+        },
+        "fee_i18n": {
+          "ja": "入園無料、アトラクション別料金",
+          "zh": "入园免费，游乐项目另收费",
+          "en": "Free entry; separate attraction fees",
+          "ko": "입장 무료, 어트랙션 별도 요금"
+        },
+        "address": "東京都文京区後楽1-3-61",
+        "bestTime": "通年（営業日を確認）",
+        "bestTime_i18n": {
+          "ja": "通年（営業日を確認）",
+          "zh": "全年（确认营业日）",
+          "en": "Year-round; check operating calendar",
+          "ko": "연중(영업일 확인)"
+        },
+        "tips": [
+          "園内には複数の入口がある。地図は遊園地の代表位置。",
+          "東京ドーム球場とは別施設。"
+        ],
+        "tips_i18n": {
+          "ja": [
+            "園内には複数の入口がある。地図は遊園地の代表位置。",
+            "東京ドーム球場とは別施設。"
+          ],
+          "zh": [
+            "园区有多个入口，地图标示游乐园代表位置。",
+            "与东京巨蛋球场为不同设施。"
+          ],
+          "en": [
+            "The park has several access points; the map shows a representative park location.",
+            "Separate from the Tokyo Dome stadium."
+          ],
+          "ko": [
+            "여러 출입구가 있으며 지도는 놀이공원의 대표 위치를 표시한다.",
+            "도쿄 돔 야구장과 별도 시설이다."
+          ]
+        },
+        "tourismType": "spot",
+        "highlights": [
+          {
+            "name": "ビッグ・オー",
+            "name_i18n": {
+              "ja": "ビッグ・オー",
+              "zh": "BIG-O 摩天轮",
+              "en": "Big-O Ferris Wheel",
+              "ko": "빅 오 대관람차"
+            },
+            "desc": "中心のない大観覧車。全40台のゴンドラにカラオケを搭載し、1周約15分。7歳まで付き添いが必要。",
+            "desc_i18n": {
+              "ja": "中心のない大観覧車。全40台のゴンドラにカラオケを搭載し、1周約15分。7歳まで付き添いが必要。",
+              "zh": "无中心轴的大型摩天轮，40个轿厢均配备卡拉OK，每圈约15分钟，7岁及以下需陪同。",
+              "en": "A centerless Ferris wheel with karaoke in all 40 gondolas. One rotation takes about 15 minutes; children aged seven or younger require an accompanying person.",
+              "ko": "중심축 없는 대관람차로 40대의 곤돌라 모두 노래방을 갖추고 있다. 1회 약 15분, 7세 이하는 보호자 동반 필요."
+            },
+            "fee": "1回1,000円",
+            "fee_i18n": {
+              "ja": "1回1,000円",
+              "zh": "每次1000日元",
+              "en": "¥1,000 per ride",
+              "ko": "1회 1,000엔"
+            },
+            "location": "ラクーアゾーン",
+            "location_i18n": {
+              "ja": "ラクーアゾーン",
+              "zh": "LaQua 区域",
+              "en": "LaQua Zone",
+              "ko": "라쿠아 존"
+            },
+            "image": "../images/観光地/東京ドームシティアトラクションズ 「ビッグ・オー」.jpg",
+            "sourceUrl": "https://www.at-raku.com/attractions/laqua/big-o/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          }
+        ]
+      }
+    },
+    {
+      "name": "オバケン シーズン５ 「畏怖 咽び家」",
+      "action": "update",
+      "sources": [
+        "https://obakensan.com/if/",
+        "https://mapcarta.com/W982236217",
+        "https://commons.wikimedia.org/wiki/File:Honancho-Station-Exit1-renewal.jpg",
+        "https://www.tokyometro.jp/station/honancho/yardmap/index_print.html"
+      ],
+      "before": {
+        "name": "オバケン シーズン５ 「畏怖 咽び家」",
+        "coord": [
+          35.6812,
+          139.65768
+        ],
+        "dist": "方南町駅付近",
+        "desc": "住宅街の古民家を舞台としたオバケンのミッションクリア型お化け屋敷。方南町駅1番出口でスタッフと集合し、非公開の会場へ移動する。",
+        "tags": [
+          "all",
+          "play"
+        ],
+        "image": "../images/観光地/オバケン シーズン５ 「畏怖 咽び家」.jpg",
+        "hours": "平日14:00～21:00、土日祝11:00～21:00／火・水曜定休（短縮営業あり）",
+        "fee": "前売3,600円（手数料別）、当日4,000円、当日リベンジ3,000円（2026年11月改定告知）",
+        "name_i18n": {
+          "ja": "オバケン シーズン５ 「畏怖 咽び家」",
+          "zh": "Obakken 第5季「畏惧 咽家」",
+          "en": "Obakken Season 5 'Ibi Yorobie-ya'",
+          "ko": "오바켄 시즌5 '이비 요로비야'"
+        },
+        "desc_i18n": {
+          "ja": "住宅街の古民家を舞台としたオバケンのミッションクリア型お化け屋敷。方南町駅1番出口でスタッフと集合し、非公開の会場へ移動する。",
+          "zh": "以住宅区内的老民宅为舞台的OBAKEN任务通关型鬼屋。在方南町站1号出口与工作人员集合后前往不公开地址的场地。",
+          "en": "OBAKEN's mission-based haunted house set in an old residential house. Meet staff at Honancho Station Exit 1 before proceeding to the undisclosed venue.",
+          "ko": "주택가의 오래된 민가를 무대로 한 오바켄의 미션 클리어형 귀신의 집. 호난초역 1번 출구에서 직원과 만나 비공개 장소로 이동한다."
+        },
+        "hours_i18n": {
+          "ja": "平日14:00～21:00、土日祝11:00～21:00／火・水曜定休（短縮営業あり）",
+          "zh": "工作日14:00–21:00，周末及节假日11:00–21:00；周二、周三休息（可能缩短营业时间）",
+          "en": "Weekdays 14:00–21:00; weekends and holidays 11:00–21:00; closed Tue and Wed (shortened hours possible)",
+          "ko": "평일 14:00~21:00, 주말·공휴일 11:00~21:00 / 화·수요일 휴무 (단축 영업 가능)"
+        },
+        "fee_i18n": {
+          "ja": "前売3,600円（手数料別）、当日4,000円、当日リベンジ3,000円（2026年11月改定告知）",
+          "zh": "预售3600日元（手续费另计），当天4000日元，当天重挑战3000日元（2026年11月调价公告）",
+          "en": "Advance ¥3,600 (fees extra); same-day ¥4,000; same-day retry ¥3,000 (November 2026 announced revision)",
+          "ko": "예매 3,600엔(수수료 별도), 당일 4,000엔, 당일 재도전 3,000엔 (2026년 11월 요금 개정 공지)"
+        },
+        "address": "東京メトロ丸ノ内線 方南町駅1番出口地上（集合場所。会場住所は非公開）",
+        "visitNotes": [
+          {
+            "text": "予約時刻の5分前に方南町駅1番出口地上に集合。第3・4章は15歳以上、第4章は第1～3章クリアが必要。",
+            "i18n": {
+              "ja": "予約時刻の5分前に方南町駅1番出口地上に集合。第3・4章は15歳以上、第4章は第1～3章クリアが必要。",
+              "zh": "预约时间前5分钟在方南町站1号出口地面集合。第3、4章限15岁以上，第4章须先通关第1至3章。",
+              "en": "Meet above ground at Honancho Station Exit 1 five minutes before the reservation. Chapters 3–4 are ages 15+; chapter 4 requires clearing chapters 1–3.",
+              "ko": "예약 5분 전 호난초역 1번 출구 지상에 집합. 3·4장은 만 15세 이상, 4장은 1~3장 클리어 필요."
+            }
+          }
+        ]
+      },
+      "reason": "Public meeting point, not the undisclosed venue.",
+      "after": {
+        "name": "オバケン シーズン５ 「畏怖 咽び家」",
+        "coord": [
+          35.6835,
+          139.65656
+        ],
+        "dist": "方南町駅1番出口地上（集合場所）",
+        "desc": "住宅街の古民家を舞台としたオバケンのミッションクリア型お化け屋敷。方南町駅1番出口でスタッフと集合し、非公開の会場へ移動する。",
+        "tags": [
+          "all",
+          "play"
+        ],
+        "image": "../images/観光地/オバケン シーズン５ 「畏怖 咽び家」.jpg",
+        "hours": "平日14:00～21:00、土日祝11:00～21:00／火・水曜定休（短縮営業あり）",
+        "fee": "前売3,600円（手数料別）、当日4,000円、当日リベンジ3,000円（2026年11月改定告知）",
+        "name_i18n": {
+          "ja": "オバケン シーズン５ 「畏怖 咽び家」",
+          "zh": "Obakken 第5季「畏惧 咽家」",
+          "en": "Obakken Season 5 'Ibi Yorobie-ya'",
+          "ko": "오바켄 시즌5 '이비 요로비야'"
+        },
+        "desc_i18n": {
+          "ja": "住宅街の古民家を舞台としたオバケンのミッションクリア型お化け屋敷。方南町駅1番出口でスタッフと集合し、非公開の会場へ移動する。",
+          "zh": "以住宅区内的老民宅为舞台的OBAKEN任务通关型鬼屋。在方南町站1号出口与工作人员集合后前往不公开地址的场地。",
+          "en": "OBAKEN's mission-based haunted house set in an old residential house. Meet staff at Honancho Station Exit 1 before proceeding to the undisclosed venue.",
+          "ko": "주택가의 오래된 민가를 무대로 한 오바켄의 미션 클리어형 귀신의 집. 호난초역 1번 출구에서 직원과 만나 비공개 장소로 이동한다."
+        },
+        "hours_i18n": {
+          "ja": "平日14:00～21:00、土日祝11:00～21:00／火・水曜定休（短縮営業あり）",
+          "zh": "工作日14:00–21:00，周末及节假日11:00–21:00；周二、周三休息（可能缩短营业时间）",
+          "en": "Weekdays 14:00–21:00; weekends and holidays 11:00–21:00; closed Tue and Wed (shortened hours possible)",
+          "ko": "평일 14:00~21:00, 주말·공휴일 11:00~21:00 / 화·수요일 휴무 (단축 영업 가능)"
+        },
+        "fee_i18n": {
+          "ja": "前売3,600円（手数料別）、当日4,000円、当日リベンジ3,000円（2026年11月改定告知）",
+          "zh": "预售3600日元（手续费另计），当天4000日元，当天重挑战3000日元（2026年11月调价公告）",
+          "en": "Advance ¥3,600 (fees extra); same-day ¥4,000; same-day retry ¥3,000 (November 2026 announced revision)",
+          "ko": "예매 3,600엔(수수료 별도), 당일 4,000엔, 당일 재도전 3,000엔 (2026년 11월 요금 개정 공지)"
+        },
+        "address": "東京メトロ丸ノ内線 方南町駅1番出口地上（集合場所。会場住所は非公開）",
+        "visitNotes": [
+          {
+            "text": "予約時刻の5分前に方南町駅1番出口地上に集合。第3・4章は15歳以上、第4章は第1～3章クリアが必要。",
+            "i18n": {
+              "ja": "予約時刻の5分前に方南町駅1番出口地上に集合。第3・4章は15歳以上、第4章は第1～3章クリアが必要。",
+              "zh": "预约时间前5分钟在方南町站1号出口地面集合。第3、4章限15岁以上，第4章须先通关第1至3章。",
+              "en": "Meet above ground at Honancho Station Exit 1 five minutes before the reservation. Chapters 3–4 are ages 15+; chapter 4 requires clearing chapters 1–3.",
+              "ko": "예약 5분 전 호난초역 1번 출구 지상에 집합. 3·4장은 만 15세 이상, 4장은 1~3장 클리어 필요."
+            }
+          }
+        ],
+        "tourismType": "shop"
+      }
+    },
+    {
+      "name": "観臓記念碑（解体新書）",
+      "action": "merge_into_parent_highlight",
+      "sources": [
+        "https://www.yuinomori.city.arakawa.tokyo.jp/info?pid=1381",
+        "https://otera.jodo.or.jp/temple/13-346/"
+      ],
+      "before": {
+        "name": "観臓記念碑（解体新書）",
+        "coord": [
+          35.73225,
+          139.79779
+        ],
+        "dist": "4 min walk",
+        "desc": "1771年（明和8年）、杉田玄白・前野良沢らが小塚原の刑場で腑分け（解剖）を見学し、蘭書『ターヘル・アナトミア』の翻訳に挑んだことを記念する碑。回向院の門を入ってすぐ右側に立つ。",
+        "tags": [
+          "history"
+        ],
+        "image": "../images/観光地/観臓記念碑（解体新書）.jpg",
+        "bestTime": "通年",
+        "hours": "境内自由参拝",
+        "fee": "無料",
+        "tips": [
+          "回向院の境内に立つ",
+          "『解体新書』刊行のきっかけとなった地"
+        ],
+        "name_i18n": {
+          "ja": "観臓記念碑（解体新書）",
+          "zh": "观脏纪念碑（解体新书）",
+          "en": "Kanzo Monument (Kaitai Shinsho)",
+          "ko": "간조 기념비 (해체신서)"
+        },
+        "desc_i18n": {
+          "ja": "1771年（明和8年）、杉田玄白・前野良沢らが小塚原の刑場で腑分け（解剖）を見学し、蘭書『ターヘル・アナトミア』の翻訳に挑んだことを記念する碑。回向院の門を入ってすぐ右側に立つ。",
+          "zh": "为纪念1771年（明和8年）杉田玄白、前野良泽等人在小塚原刑场观摩腑分（解剖）并着手翻译兰书《解体新书》而立之碑，位于回向院山门内右侧。",
+          "en": "A monument commemorating Sugita Genpaku, Maeno Ryotaku and others who witnessed a dissection at the Kozukahara execution ground in 1771 and set out to translate the Dutch anatomy text, leading to Kaitai Shinsho. It stands just inside the gate of Ekoin Temple.",
+          "ko": "1771년(메이와 8년), 스기타 겐파쿠·마에노 료타쿠 등이 고즈카하라 형장에서 해부를 참관하고 네덜란드 해부학서를 번역하기 시작한 것을 기념하는 비. 에코인 절 정문 안 오른쪽에 있다."
+        },
+        "hours_i18n": {
+          "ja": "境内自由参拝",
+          "zh": "院内自由参拜",
+          "en": "Free worship on grounds",
+          "ko": "경내 자유 참배"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        },
+        "bestTime_i18n": {
+          "ja": "通年",
+          "zh": "全年",
+          "en": "Year-round",
+          "ko": "연중"
+        },
+        "tips_i18n": {
+          "ja": [
+            "回向院の境内に立つ",
+            "『解体新書』刊行のきっかけとなった地"
+          ],
+          "zh": [
+            "位于回向院境内",
+            "《解体新书》刊行的发端之地"
+          ],
+          "en": [
+            "Inside the grounds of Ekoin Temple",
+            "The site that led to the publication of Kaitai Shinsho"
+          ],
+          "ko": [
+            "에코인 절 경내에 있음",
+            "《해체신서》 간행의 계기가 된 곳"
+          ]
+        },
+        "address": "東京都荒川区南千住5-33-13（回向院境内）"
+      },
+      "reason": "Registered historical monument within temple grounds, no independent visitor entrance established. Preserve original localized description and photo as visible parent highlight; archive complete original.",
+      "parentBefore": {
+        "name": "回向院（小塚原回向院）",
+        "coord": [
+          35.73225,
+          139.79779
+        ],
+        "dist": "4 min walk",
+        "desc": "延命寺の隣にあるお寺。安政大獄で処刑された吉田松陰や橋本左内といった、幕末の志士たちが眠っている。歴史好きには外せないスポット。",
+        "tags": [
+          "all",
+          "shrine",
+          "history"
+        ],
+        "image": "../images/観光地/回向院（小塚原回向院）.jpg",
+        "bestTime": "通年",
+        "hours": "境内自由参拝",
+        "fee": "無料",
+        "tips": [
+          "吉田松陰の墓がある",
+          "橋本左内も安葬",
+          "安政大獄ゆかりの地"
+        ],
+        "name_i18n": {
+          "ja": "回向院（小塚原回向院）",
+          "zh": "回向院（小冢原回向院）",
+          "en": "Eko-in (Kozukappara Eko-in)",
+          "ko": "에코인(고즈카파라 에코인)"
+        },
+        "desc_i18n": {
+          "ja": "延命寺の隣にあるお寺。安政大獄で処刑された吉田松陰や橋本左内といった、幕末の志士たちが眠っている。歴史好きには外せないスポット。",
+          "zh": "延命寺旁边的寺庙。安政大狱中被处刑的吉田松阴、桥本左内等幕末志士长眠于此。历史爱好者必去。",
+          "en": "A temple next to Enmei-ji. This is where late-Edo period patriots like Yoshida Shoin and Hashimoto Sanai, executed in the Ansei Purge, are buried. A must-visit for history buffs.",
+          "ko": "엔메이지 옆에 있는 절. 안세이 대옥에서 처형된 요시다 쇼인, 하시모토 사나이 등 막부 말기 지사들이 잠들어 있어요. 역사 좋아하는 사람이라면 빼놓을 수 없는 곳."
+        },
+        "hours_i18n": {
+          "ja": "境内自由参拝",
+          "zh": "院内自由参拜",
+          "en": "Free worship on grounds",
+          "ko": "경내 자유 참배"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        },
+        "bestTime_i18n": {
+          "ja": "通年",
+          "zh": "全年",
+          "en": "Year-round",
+          "ko": "연중"
+        },
+        "tips_i18n": {
+          "ja": [
+            "吉田松陰の墓がある",
+            "橋本左内も安葬",
+            "安政大獄ゆかりの地"
+          ],
+          "zh": [
+            "有吉田松阴的墓",
+            "桥本左内也安葬于此",
+            "与安政大狱有缘的地方"
+          ],
+          "en": [
+            "Grave of Yoshida Shoin here",
+            "Hashimoto Sanai also buried here",
+            "Place connected to the Ansei Purge"
+          ],
+          "ko": [
+            "요시다 쇼인의 묘가 있음",
+            "하시모토 사나이도 안장됨",
+            "안세이 대옥과 인연 있는 곳"
+          ]
+        },
+        "address": "東京都荒川区南千住5-33-13"
+      },
+      "parentAfter": {
+        "name": "回向院（小塚原回向院）",
+        "coord": [
+          35.73225,
+          139.79779
+        ],
+        "dist": "4 min walk",
+        "desc": "延命寺の隣にあるお寺。安政大獄で処刑された吉田松陰や橋本左内といった、幕末の志士たちが眠っている。歴史好きには外せないスポット。",
+        "tags": [
+          "all",
+          "shrine",
+          "history"
+        ],
+        "image": "../images/観光地/回向院（小塚原回向院）.jpg",
+        "bestTime": "通年",
+        "hours": "境内自由参拝",
+        "fee": "無料",
+        "tips": [
+          "吉田松陰の墓がある",
+          "橋本左内も安葬",
+          "安政大獄ゆかりの地"
+        ],
+        "name_i18n": {
+          "ja": "回向院（小塚原回向院）",
+          "zh": "回向院（小冢原回向院）",
+          "en": "Eko-in (Kozukappara Eko-in)",
+          "ko": "에코인(고즈카파라 에코인)"
+        },
+        "desc_i18n": {
+          "ja": "延命寺の隣にあるお寺。安政大獄で処刑された吉田松陰や橋本左内といった、幕末の志士たちが眠っている。歴史好きには外せないスポット。",
+          "zh": "延命寺旁边的寺庙。安政大狱中被处刑的吉田松阴、桥本左内等幕末志士长眠于此。历史爱好者必去。",
+          "en": "A temple next to Enmei-ji. This is where late-Edo period patriots like Yoshida Shoin and Hashimoto Sanai, executed in the Ansei Purge, are buried. A must-visit for history buffs.",
+          "ko": "엔메이지 옆에 있는 절. 안세이 대옥에서 처형된 요시다 쇼인, 하시모토 사나이 등 막부 말기 지사들이 잠들어 있어요. 역사 좋아하는 사람이라면 빼놓을 수 없는 곳."
+        },
+        "hours_i18n": {
+          "ja": "境内自由参拝",
+          "zh": "院内自由参拜",
+          "en": "Free worship on grounds",
+          "ko": "경내 자유 참배"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        },
+        "bestTime_i18n": {
+          "ja": "通年",
+          "zh": "全年",
+          "en": "Year-round",
+          "ko": "연중"
+        },
+        "tips_i18n": {
+          "ja": [
+            "吉田松陰の墓がある",
+            "橋本左内も安葬",
+            "安政大獄ゆかりの地"
+          ],
+          "zh": [
+            "有吉田松阴的墓",
+            "桥本左内也安葬于此",
+            "与安政大狱有缘的地方"
+          ],
+          "en": [
+            "Grave of Yoshida Shoin here",
+            "Hashimoto Sanai also buried here",
+            "Place connected to the Ansei Purge"
+          ],
+          "ko": [
+            "요시다 쇼인의 묘가 있음",
+            "하시모토 사나이도 안장됨",
+            "안세이 대옥과 인연 있는 곳"
+          ]
+        },
+        "address": "東京都荒川区南千住5-33-13",
+        "highlights": [
+          {
+            "name": "観臓記念碑（解体新書）",
+            "name_i18n": {
+              "ja": "観臓記念碑（解体新書）",
+              "zh": "观脏纪念碑（解体新书）",
+              "en": "Kanzo Monument (Kaitai Shinsho)",
+              "ko": "간조 기념비 (해체신서)"
+            },
+            "desc": "1771年（明和8年）、杉田玄白・前野良沢らが小塚原の刑場で腑分け（解剖）を見学し、蘭書『ターヘル・アナトミア』の翻訳に挑んだことを記念する碑。回向院の門を入ってすぐ右側に立つ。",
+            "desc_i18n": {
+              "ja": "1771年（明和8年）、杉田玄白・前野良沢らが小塚原の刑場で腑分け（解剖）を見学し、蘭書『ターヘル・アナトミア』の翻訳に挑んだことを記念する碑。回向院の門を入ってすぐ右側に立つ。",
+              "zh": "为纪念1771年（明和8年）杉田玄白、前野良泽等人在小塚原刑场观摩腑分（解剖）并着手翻译兰书《解体新书》而立之碑，位于回向院山门内右侧。",
+              "en": "A monument commemorating Sugita Genpaku, Maeno Ryotaku and others who witnessed a dissection at the Kozukahara execution ground in 1771 and set out to translate the Dutch anatomy text, leading to Kaitai Shinsho. It stands just inside the gate of Ekoin Temple.",
+              "ko": "1771년(메이와 8년), 스기타 겐파쿠·마에노 료타쿠 등이 고즈카하라 형장에서 해부를 참관하고 네덜란드 해부학서를 번역하기 시작한 것을 기념하는 비. 에코인 절 정문 안 오른쪽에 있다."
+            },
+            "location": "回向院の門を入って右側",
+            "location_i18n": {
+              "ja": "回向院の門を入って右側",
+              "zh": "回向院山门内右侧",
+              "en": "To the right just inside the temple gate",
+              "ko": "회향원 정문 안 오른쪽"
+            },
+            "sourceUrl": "https://www.yuinomori.city.arakawa.tokyo.jp/info?pid=1381",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05",
+            "image": "../images/観光地/観臓記念碑（解体新書）.jpg"
+          }
+        ]
+      },
+      "after": null
+    },
+    {
+      "name": "LASOLA Bhutan Restaurant",
+      "action": "update",
+      "sources": [
+        "https://www.lasola-bhutan.com/map",
+        "https://tabelog.com/tokyo/A1309/A130904/13266128/"
+      ],
+      "before": {
+        "name": "LASOLA Bhutan Restaurant",
+        "coord": [
+          35.6911569,
+          139.7400455
+        ],
+        "dist": "市ケ谷駅から徒歩3分",
+        "desc": "世界一辛いとも言われるブータン料理店。チーズと唐辛子のスープ「エマダツィ」が看板、辛さが苦手な人はモモも。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/LASOLA Bhutan Restaurant.jpg",
+        "hours": "11:30〜14:30／17:30〜22:00／日曜定休",
+        "fee": "ランチ 1,000円前後 / ディナー 4,000円前後",
+        "name_i18n": {
+          "ja": "LASOLA Bhutan Restaurant",
+          "zh": "LASOLA 不丹餐厅",
+          "en": "LASOLA Bhutan Restaurant",
+          "ko": "라솔라 부탄 레스토랑"
+        },
+        "desc_i18n": {
+          "ja": "世界一辛いとも言われるブータン料理店。チーズと唐辛子のスープ「エマダツィ」が看板、辛さが苦手な人はモモも。",
+          "zh": "号称世界最辣的不丹料理店，芝士辣椒汤“艾玛达西”是招牌，怕辣可点饺子。",
+          "en": "A Bhutan restaurant said to serve the world's spiciest food; the cheese-chili ema datshi is the star, momo for milder tastes.",
+          "ko": "세계에서 가장 맵다고도 불리는 부탄 요리점, 치즈와 고추 스프 '에마다츠'가 간판, 매운 게 약하면 모모."
+        },
+        "hours_i18n": {
+          "ja": "11:30〜14:30／17:30〜22:00／日曜定休",
+          "zh": "11:30~14:30／17:30~22:00／周日休",
+          "en": "11:30-14:30 / 17:30-22:00 / closed Sundays",
+          "ko": "11:30~14:30 / 17:30~22:00 / 일요일 정기휴무"
+        },
+        "fee_i18n": {
+          "ja": "ランチ 1,000円前後 / ディナー 4,000円前後",
+          "zh": "午餐 约1000日元 / 晚餐 约4000日元",
+          "en": "Lunch ~1,000 JPY / Dinner ~4,000 JPY",
+          "ko": "점심 약 1,000엔 / 저녁 약 4,000엔"
+        },
+        "address": "東京都千代田区九段南4-2-3 九段木田ビル2F"
+      },
+      "reason": "Separate business on 2F; lunch closing 14:00 corroborated; existing address and building coordinate retained.",
+      "after": {
+        "name": "LASOLA Bhutan Restaurant",
+        "coord": [
+          35.6911569,
+          139.7400455
+        ],
+        "dist": "市ケ谷駅A3出口から徒歩3分",
+        "desc": "九段木田ビル2階のブータン料理店。唐辛子とチーズを使うエマダツィなど、ブータンの家庭料理を提供。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/LASOLA Bhutan Restaurant.jpg",
+        "hours": "月～土11:30～14:00／17:30～22:00（L.O.21:00）、日曜休・臨時休あり",
+        "fee": "ランチ 1,000円前後 / ディナー 4,000円前後",
+        "name_i18n": {
+          "ja": "LASOLA Bhutan Restaurant",
+          "zh": "LASOLA 不丹餐厅",
+          "en": "LASOLA Bhutan Restaurant",
+          "ko": "라솔라 부탄 레스토랑"
+        },
+        "desc_i18n": {
+          "ja": "九段木田ビル2階のブータン料理店。唐辛子とチーズを使うエマダツィなど、ブータンの家庭料理を提供。",
+          "zh": "九段木田大楼2层的不丹餐厅，供应辣椒奶酪料理等不丹家常菜。",
+          "en": "Bhutanese restaurant on the second floor of the Kudan Kida Building, serving home-style dishes such as chili and cheese ema datshi.",
+          "ko": "구단 기타 빌딩 2층의 부탄 음식점으로 고추와 치즈를 넣은 에마닷시 등 가정식을 제공한다."
+        },
+        "hours_i18n": {
+          "ja": "月～土11:30～14:00／17:30～22:00（L.O.21:00）、日曜休・臨時休あり",
+          "zh": "周一至周六11:30–14:00／17:30–22:00（最后点单21:00），周日休，可能临时休息",
+          "en": "Mon–Sat 11:30–14:00 / 17:30–22:00 (last order 21:00); closed Sun, occasional closures",
+          "ko": "월~토 11:30~14:00 / 17:30~22:00(주문 마감 21:00), 일요일 휴무·임시 휴무 가능"
+        },
+        "fee_i18n": {
+          "ja": "ランチ 1,000円前後 / ディナー 4,000円前後",
+          "zh": "午餐 约1000日元 / 晚餐 约4000日元",
+          "en": "Lunch ~1,000 JPY / Dinner ~4,000 JPY",
+          "ko": "점심 약 1,000엔 / 저녁 약 4,000엔"
+        },
+        "address": "東京都千代田区九段南4-2-3 九段木田ビル2F"
+      }
+    },
+    {
+      "name": "杉本とうふ店",
+      "action": "update",
+      "sources": [
+        "https://findmy.tokyo/challenge/666",
+        "https://stage9.or.jp/index50",
+        "https://tabelog.com/tokyo/A1309/A130904/13283876/"
+      ],
+      "before": {
+        "name": "杉本とうふ店",
+        "coord": [
+          35.6911569,
+          139.7400455
+        ],
+        "dist": "市ケ谷駅 徒歩4分",
+        "desc": "市ケ谷・九段商店街の手作り豆腐店。やさしい寄せ豆腐や手作り豆乳が人気で、開店直後のできたてを味わえる。",
+        "tags": [
+          "all",
+          "food",
+          "shopping",
+          "history"
+        ],
+        "image": "../images/観光地/杉本とうふ店.jpg",
+        "hours": "8:00～19:30／水日祝休",
+        "fee": "95円〜",
+        "name_i18n": {
+          "ja": "杉本とうふ店",
+          "zh": "杉本豆腐店",
+          "en": "Sugimoto Tofu-ten",
+          "ko": "스기모토 두부가게"
+        },
+        "desc_i18n": {
+          "ja": "市ケ谷・九段商店街の手作り豆腐店。やさしい寄せ豆腐や手作り豆乳が人気で、開店直後のできたてを味わえる。",
+          "zh": "市谷·九段商店街的手工豆腐店。口感温和的软豆腐与手工豆浆人气十足，开店后马上能尝到现做美味。",
+          "en": "A handmade tofu shop in the Ichigaya-Kudan shopping street. The gentle yosedofu and fresh soy milk are popular; right after opening you can taste them at their freshest.",
+          "ko": "이치가야·구단 상점가의 수제 두부 가게. 부드러운 요세두부와 수제 두유가 인기이고, 개점 직후 갓 만든 맛을 즐길 수 있어요."
+        },
+        "hours_i18n": {
+          "ja": "8:00～19:30／水日祝休",
+          "zh": "8:00～19:30／周三・周日・节假日休息",
+          "en": "8:00–19:30 / Closed Wed, Sun & holidays",
+          "ko": "8:00~19:30／수·일·공휴일 휴무"
+        },
+        "fee_i18n": {
+          "ja": "95円〜",
+          "zh": "95日元〜",
+          "en": "from ¥95",
+          "ko": "95엔〜"
+        },
+        "address": "東京都千代田区九段南4-2-3",
+        "menu": [
+          {
+            "item": "絹豆腐",
+            "price": "145円",
+            "img": "../images/料理/杉本とうふ店_0_絹豆腐.jpg"
+          },
+          {
+            "item": "木綿豆腐",
+            "price": "180円",
+            "img": "../images/料理/杉本とうふ店_1_木綿豆腐.jpg"
+          },
+          {
+            "item": "寄せ豆腐",
+            "price": "260円",
+            "cover": "../images/観光地/杉本とうふ店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "豆乳",
+            "price": "130円",
+            "img": "../images/料理/杉本とうふ店_3_豆乳.jpg"
+          },
+          {
+            "item": "油揚げ",
+            "price": "95円",
+            "img": "../images/料理/杉本とうふ店_4_油揚げ.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "絹豆腐",
+            "zh": "绢豆腐",
+            "en": "Silken tofu",
+            "ko": "견면 두부"
+          },
+          {
+            "ja": "木綿豆腐",
+            "zh": "棉豆腐",
+            "en": "Firm tofu",
+            "ko": "목면 두부"
+          },
+          {
+            "ja": "寄せ豆腐",
+            "zh": "软豆腐（寄せ豆腐）",
+            "en": "Yose tofu",
+            "ko": "요세 두부"
+          },
+          {
+            "ja": "豆乳",
+            "zh": "豆浆",
+            "en": "Soy milk",
+            "ko": "두유"
+          },
+          {
+            "ja": "油揚げ",
+            "zh": "油炸豆腐",
+            "en": "Fried tofu pouch",
+            "ko": "유부"
+          }
+        ]
+      },
+      "reason": "Distinct shop, no confirmed closure. Wednesday schedule conflicts; 5 legacy prices remain unverified.",
+      "after": {
+        "name": "杉本とうふ店",
+        "coord": [
+          35.6911569,
+          139.7400455
+        ],
+        "dist": "市ケ谷駅 徒歩4分",
+        "desc": "九段商店街にある手作り豆腐店。豆腐や豆乳などを扱う。",
+        "tags": [
+          "all",
+          "food",
+          "shopping",
+          "history"
+        ],
+        "image": "../images/観光地/杉本とうふ店.jpg",
+        "hours": "8:00～19:30／日祝休（水曜休の案内もあり、来店前に確認）",
+        "fee": "95円〜",
+        "name_i18n": {
+          "ja": "杉本とうふ店",
+          "zh": "杉本豆腐店",
+          "en": "Sugimoto Tofu-ten",
+          "ko": "스기모토 두부가게"
+        },
+        "desc_i18n": {
+          "ja": "九段商店街にある手作り豆腐店。豆腐や豆乳などを扱う。",
+          "zh": "九段商店街的手工豆腐店，经营豆腐、豆浆等。",
+          "en": "Handmade tofu shop in the Kudan shopping district, offering tofu and soy milk.",
+          "ko": "구단 상점가의 수제 두부 가게로 두부와 두유 등을 판매한다."
+        },
+        "hours_i18n": {
+          "ja": "8:00～19:30／日祝休（水曜休の案内もあり、来店前に確認）",
+          "zh": "8:00–19:30／周日及节假日休（另有周三休息的资料，到访前确认）",
+          "en": "08:00–19:30; closed Sundays and holidays (Wednesday closure also reported; confirm before visiting)",
+          "ko": "8:00~19:30 / 일요일·공휴일 휴무(수요일 휴무 안내도 있으므로 방문 전 확인)"
+        },
+        "fee_i18n": {
+          "ja": "95円〜",
+          "zh": "95日元〜",
+          "en": "from ¥95",
+          "ko": "95엔〜"
+        },
+        "address": "東京都千代田区九段南4-2-3",
+        "menu": [
+          {
+            "item": "絹豆腐",
+            "price": "145円",
+            "img": "../images/料理/杉本とうふ店_0_絹豆腐.jpg"
+          },
+          {
+            "item": "木綿豆腐",
+            "price": "180円",
+            "img": "../images/料理/杉本とうふ店_1_木綿豆腐.jpg"
+          },
+          {
+            "item": "寄せ豆腐",
+            "price": "260円",
+            "cover": "../images/観光地/杉本とうふ店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "豆乳",
+            "price": "130円",
+            "img": "../images/料理/杉本とうふ店_3_豆乳.jpg"
+          },
+          {
+            "item": "油揚げ",
+            "price": "95円",
+            "img": "../images/料理/杉本とうふ店_4_油揚げ.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "絹豆腐",
+            "zh": "绢豆腐",
+            "en": "Silken tofu",
+            "ko": "견면 두부"
+          },
+          {
+            "ja": "木綿豆腐",
+            "zh": "棉豆腐",
+            "en": "Firm tofu",
+            "ko": "목면 두부"
+          },
+          {
+            "ja": "寄せ豆腐",
+            "zh": "软豆腐（寄せ豆腐）",
+            "en": "Yose tofu",
+            "ko": "요세 두부"
+          },
+          {
+            "ja": "豆乳",
+            "zh": "豆浆",
+            "en": "Soy milk",
+            "ko": "두유"
+          },
+          {
+            "ja": "油揚げ",
+            "zh": "油炸豆腐",
+            "en": "Fried tofu pouch",
+            "ko": "유부"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LUSH-COFFEE Roaster Laboratory",
+      "action": "update",
+      "sources": [
+        "https://lush-coffee.com/%E5%BA%97%E8%88%97%E6%83%85%E5%A0%B1/",
+        "https://tabelog.com/tokyo/A1324/A132402/13263965/"
+      ],
+      "before": {
+        "name": "LUSH-COFFEE Roaster Laboratory",
+        "coord": [
+          35.7506,
+          139.80281
+        ],
+        "dist": "北千住駅西口から徒歩約4分",
+        "desc": "2021年にオープンした東ティモール専門コーヒーショップ。テイクアウトだけの小さなコーヒースタンドから始まり、2024年にリニューアル。テーブル席やカウンター席、ソファ席のほかに、ワンちゃんと一緒に過ごせるスペースも完備。誰もが思い思いに過ごせる柔軟さがあり、いつ訪れても賑わっています。現地のコーヒー農家を訪ねて、直接生産者から仕入れた豆を店内の焙煎機で自家焙煎。多彩なコーヒードリンクをはじめ、東ティモールのハーブティーも隠れた人気メニューです。真っ赤な器で登場するプリンは、昔懐かしい固め系。プリン液にはクリームチーズを加えてコクのある味わいに仕上げ、カラメルの香ばしさと苦味が口の中で見事に調和します。スプーンを入れても崩れず、ひと口ごとにむっちりとした確かな味わいを残し、多幸感を呼ぶ、これぞクラシックスタイルのプリン。売り切れ必至も納得です。",
+        "tags": [
+          "all",
+          "cafe",
+          "food"
+        ],
+        "image": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+        "hours": "9:00〜20:00（フードは～17:00）",
+        "name_i18n": {
+          "ja": "LUSH-COFFEE Roaster Laboratory",
+          "zh": "LUSH-COFFEE Roaster Laboratory",
+          "en": "LUSH-COFFEE",
+          "ko": "러시 커피"
+        },
+        "desc_i18n": {
+          "ja": "2021年にオープンした東ティモール専門コーヒーショップ。テイクアウトだけの小さなコーヒースタンドから始まり、2024年にリニューアル。テーブル席やカウンター席、ソファ席のほかに、ワンちゃんと一緒に過ごせるスペースも完備。誰もが思い思いに過ごせる柔軟さがあり、いつ訪れても賑わっています。現地のコーヒー農家を訪ねて、直接生産者から仕入れた豆を店内の焙煎機で自家焙煎。多彩なコーヒードリンクをはじめ、東ティモールのハーブティーも隠れた人気メニューです。真っ赤な器で登場するプリンは、昔懐かしい固め系。プリン液にはクリームチーズを加えてコクのある味わいに仕上げ、カラメルの香ばしさと苦味が口の中で見事に調和します。スプーンを入れても崩れず、ひと口ごとにむっちりとした確かな味わいを残し、多幸感を呼ぶ、これぞクラシックスタイルのプリン。売り切れ必至も納得です。",
+          "zh": "2021年开业的东帝汶专门咖啡店。从只做外带的小小咖啡摊起步，2024年翻新。除了餐桌座、吧台座、沙发座，还配备了能和小狗一起待的空间。无论谁都能随心所欲度过时光的灵活性，让它任何时候来都热热闹闹。拜访当地的咖啡农家，将从生产者直接购入的豆子在店里的烘焙机上自家烘焙。以花样繁多的咖啡饮品为首，东帝汶的草药茶也是隐藏人气菜单。装在鲜红容器里的布丁，是令人怀念的怀旧硬质系。布丁液里加了奶油奶酪，做成浓郁的口感，焦糖的焦香与微苦在口中完美调和。用勺子压也不会塌，每一口都留下扎实浓郁的味道，唤起满满的幸福感——这才是经典风格的布丁。卖光必是理所当然。",
+          "en": "An East Timor specialty coffee shop opened in 2021. It began as a tiny takeout-only stand and was renewed in 2024: table, counter and sofa seats, plus a space where you can sit with your dog. Flexible enough for everyone to pass time as they like, it's bustling whenever you visit. Beans bought directly from producers the owner visited are roasted in-house. Beyond the varied coffee drinks, East Timorese herbal tea is a hidden favorite. The pudding arrives in a vivid red vessel — the nostalgic, firm style. Cream cheese in the custard gives it richness, and the caramel's toasty bitterness harmonizes beautifully in the mouth. It holds its shape under the spoon, each bite leaving a dense, sure taste that summons contentment — the classic pudding, and no wonder it sells out.",
+          "ko": "2021년에 오픈한 동티모르 전문 커피숍. 테이크아웃뿐인 작은 커피 스탠드로 시작해 2024년에 리뉴얼했어요. 테이블석, 카운터석, 소파석 외에 강아지와 함께 지낼 수 있는 공간도 완비. 누구나 제각각으로 시간을 보낼 수 있는 유연함 덕에 언제 찾아도 북적여요. 현지 커피 농가를 찾아가 생산자에게 직접 사들인 원두를 매장의 로스터로 직접 볶아요. 다채로운 커피 음료를 비롯해 동티모르 허브티도 숨은 인기 메뉴예요. 새빨간 용기에 등장하는 푸딩은 그리운 단단한 스타일. 푸딩액에 크림치즈를 넣어 진한 맛으로 마무리하고 캐러멜의 고소함과 쌉쌀함이 입안에서 훌륭하게 어울려요. 숟가락을 넣어도 무너지지 않고 한 입 한 입 쫀득한 확실한 맛을 남겨 다복감을 부르는, 이것이 바로 클래식 스타일의 푸딩. 품절 필수도 수긍돼요."
+        },
+        "hours_i18n": {
+          "ja": "9:00〜20:00（フードは～17:00）",
+          "zh": "9:00～20:00（餐食至17:00）",
+          "en": "9:00–20:00 (food until 17:00)",
+          "ko": "9:00~20:00(푸드는 ~17:00)"
+        },
+        "address": "東京都足立区千住3-33 園生ビル1F",
+        "menu": [
+          {
+            "item": "本日のコーヒー",
+            "price": "470円",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "カフェラテ",
+            "price": "560円〜",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "プリン",
+            "price": "630円",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "本日のコーヒー",
+            "zh": "今日咖啡",
+            "en": "Coffee of the day",
+            "ko": "오늘의 커피"
+          },
+          {
+            "ja": "カフェラテ",
+            "zh": "拿铁",
+            "en": "Cafe latte",
+            "ko": "카페라테"
+          },
+          {
+            "ja": "プリン",
+            "zh": "布丁",
+            "en": "Pudding",
+            "ko": "푸딩"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "犬と一緒に過ごせる席も",
+            "i18n": {
+              "ja": "犬と一緒に過ごせる席も",
+              "zh": "有可带狗的座位",
+              "en": "Dog-friendly seating",
+              "ko": "반려견과 함께"
+            }
+          }
+        ]
+      },
+      "reason": "Distinct coffee business, same building and floor as Bar Brass; no surveyed individual entrance. Preserve canonical name for existing links; no new price claims.",
+      "after": {
+        "name": "LUSH-COFFEE Roaster Laboratory",
+        "coord": [
+          35.7506,
+          139.80281
+        ],
+        "dist": "北千住駅西口から徒歩約4分",
+        "desc": "北千住の東ティモール産コーヒー専門店。店内で焙煎したコーヒーや豆の販売を行う。",
+        "tags": [
+          "all",
+          "cafe",
+          "food"
+        ],
+        "image": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+        "hours": "9:00～20:00（フードL.O.は公式サイト17:00、店舗掲載情報18:00。要確認）",
+        "name_i18n": {
+          "ja": "LUSH-COFFEE Roaster Laboratory",
+          "zh": "LUSH-COFFEE Roaster Laboratory",
+          "en": "LUSH-COFFEE",
+          "ko": "러시 커피"
+        },
+        "desc_i18n": {
+          "ja": "北千住の東ティモール産コーヒー専門店。店内で焙煎したコーヒーや豆の販売を行う。",
+          "zh": "北千住的东帝汶咖啡专门店，供应店内烘焙的咖啡并出售咖啡豆。",
+          "en": "East Timorese coffee specialist in Kitasenju, serving in-house roasted coffee and selling beans.",
+          "ko": "기타센주의 동티모르 커피 전문점으로 매장에서 볶은 커피를 제공하고 원두를 판매한다."
+        },
+        "hours_i18n": {
+          "ja": "9:00～20:00（フードL.O.は公式サイト17:00、店舗掲載情報18:00。要確認）",
+          "zh": "9:00–20:00（餐食最后点单：官网17:00、商家目录18:00，须确认）",
+          "en": "09:00–20:00; food last order 17:00 on official site, 18:00 on business listing; confirm",
+          "ko": "9:00~20:00(음식 주문 마감 공식 홈페이지 17:00, 매장 게시 정보 18:00, 확인 필요)"
+        },
+        "address": "東京都足立区千住3-33 園生ビル1F",
+        "menu": [
+          {
+            "item": "本日のコーヒー",
+            "price": "470円",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "カフェラテ",
+            "price": "560円〜",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "プリン",
+            "price": "630円",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "本日のコーヒー",
+            "zh": "今日咖啡",
+            "en": "Coffee of the day",
+            "ko": "오늘의 커피"
+          },
+          {
+            "ja": "カフェラテ",
+            "zh": "拿铁",
+            "en": "Cafe latte",
+            "ko": "카페라테"
+          },
+          {
+            "ja": "プリン",
+            "zh": "布丁",
+            "en": "Pudding",
+            "ko": "푸딩"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "犬と一緒に過ごせる席も",
+            "i18n": {
+              "ja": "犬と一緒に過ごせる席も",
+              "zh": "有可带狗的座位",
+              "en": "Dog-friendly seating",
+              "ko": "반려견과 함께"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bar Brass",
+      "action": "update",
+      "sources": [
+        "https://bar-brass.com/brass/",
+        "https://www.adachikanko.net/en/recommend/%E4%BB%8A%E5%A4%9C%E3%81%AF%E3%83%90%E3%83%BC%E3%81%A7%E5%A4%A2%E8%A6%8B%E5%BF%83%E5%9C%B0%E3%81%AE%E3%82%AB%E3%82%AF%E3%83%86%E3%83%AB%E3%82%92",
+        "https://bar-navi.suntory.co.jp/shop/0338823322/"
+      ],
+      "before": {
+        "name": "Bar Brass",
+        "coord": [
+          35.7506,
+          139.80281
+        ],
+        "dist": "北千住駅西口から徒歩約5分",
+        "desc": "オーナーバーテンダーの宮田淳司さんがバー不毛の地に店を構えたのは1996年。今秋の30周年を前に、これまでの歳月を振り返り、地元である北千住の変遷を語る宮田さんの表情はとても優しく穏やかです。数年前にクラシックな雰囲気はそのままに内装をリニューアル。アフリカ産ブビンガ材を使用したバーカウンターとバックバーを残し、より重厚感が漂う大人の空間でゲストを迎えてくれます。スタンダードからオリジナルカクテルまでスマートに提供する正統派の顔を持ちながら、モクテルも豊かな発想で創作し、その柔軟性は独立以前よりバーを主軸に渡り歩いてきた証そのもの。シェイカーの扱い、グラスに注いでしずくを切るしぐさ、どの動きをとってもプロの仕事ぶりがうかがえます。カウンター席で間近に見られるのは贅沢な瞬間ですが、空間の多彩さもお店の魅力。テーブル席も４卓あり、気の合う仲間と会話を楽しみたい方にもおすすめです。",
+        "tags": [
+          "all",
+          "drink",
+          "bar",
+          "food"
+        ],
+        "image": "../images/観光地/Bar Brass.jpg",
+        "bestTime": "夜ひとりで",
+        "hours": "18:00～翌2:00(LO翌1:30)",
+        "fee": "チャージ 600円＋カクテル 850円〜",
+        "name_i18n": {
+          "ja": "Bar Brass",
+          "zh": "Bar Brass",
+          "en": "Bar Brass",
+          "ko": "바 브라스"
+        },
+        "desc_i18n": {
+          "ja": "オーナーバーテンダーの宮田淳司さんがバー不毛の地に店を構えたのは1996年。今秋の30周年を前に、これまでの歳月を振り返り、地元である北千住の変遷を語る宮田さんの表情はとても優しく穏やかです。数年前にクラシックな雰囲気はそのままに内装をリニューアル。アフリカ産ブビンガ材を使用したバーカウンターとバックバーを残し、より重厚感が漂う大人の空間でゲストを迎えてくれます。スタンダードからオリジナルカクテルまでスマートに提供する正統派の顔を持ちながら、モクテルも豊かな発想で創作し、その柔軟性は独立以前よりバーを主軸に渡り歩いてきた証そのもの。シェイカーの扱い、グラスに注いでしずくを切るしぐさ、どの動きをとってもプロの仕事ぶりがうかがえます。カウンター席で間近に見られるのは贅沢な瞬間ですが、空間の多彩さもお店の魅力。テーブル席も４卓あり、気の合う仲間と会話を楽しみたい方にもおすすめです。",
+          "zh": "老板调酒师宫田淳司在酒吧文化的\"不毛之地\"开店，是1996年的事。在迎来今秋30周年前夕，回顾过往岁月、讲述家乡北千住变迁的宫田，表情温柔而平和。几年前，他在保留古典氛围的同时翻新了店内。保留非洲产布宾加木材质的吧台和背吧，以更具厚重感的成人空间迎接客人。一方面从经典款到原创鸡尾酒都利落呈现的正统派面孔，另一方面无酒精鸡尾酒（mocktail）也以丰富的创意调制——这份灵活，正是他在独立前辗转于各家酒吧的证明。摇酒壶的用法、倒酒时滴落收干的姿态，每一个动作都透着职业水准。在吧台座近距离欣赏是奢侈的瞬间，空间的多样性也是这家店的魅力。餐桌座有4桌，想和投缘的朋友愉快聊天的客人也很适合。",
+          "en": "Owner-bartender Miyata Junji opened this bar in 1996 in a place barren of bars. Ahead of its 30th anniversary this autumn, Miyata looks back over the years and speaks of his hometown Kitasenju's transformation, his expression gentle and calm. A few years ago the interior was renewed while keeping its classic mood: the counter and back bar of African bubinga wood remain, welcoming guests in an adult space with even more gravitas. Smartly pouring everything from standards to original cocktails, it wears an orthodox face, while mocktails are invented with equal imagination — that flexibility is the very proof of a career built on bars before going independent. The way he handles the shaker, the way he cuts the last drop as he pours — every move shows the professional. Watching it up close from a counter seat is a luxurious moment, yet the space's variety is a draw too: four table seats suit those who want to chat with good company.",
+          "ko": "오너 바텐더 미야타 준지 씨가 바 불모지에 가게를 낸 건 1996년. 올가을 30주년을 앞두고 지나온 세월을 돌아보며 고향인 기타센쥬의 변천을 이야기하는 미야타 씨의 표정은 아주 다정하고 평온해요. 몇 년 전 클래식한 분위기는 그대로 두고 인테리어를 리뉴얼했어요. 아프리카산 부빙가 목재의 바 카운터와 백바는 그대로 두고 더욱 중후함이 감도는 어른의 공간에서 게스트를 맞아 줘요. 스탠다드부터 오리지널 칵테일까지 스마트하게 제공하는 정통파의 얼굴을 지니면서 목테일도 풍부한 상상력으로 창작해 내는 유연함은 독립 이전부터 바를 주축으로 걸어온 증거 그 자체예요. 셰이커 다루는 법, 글라스에 따르며 마지막 한 방울을 떨어뜨리는 손놀림, 어떤 동작을 봐도 프로의 솜씨가 느껴져요. 카운터석에서 가까이 볼 수 있는 건 호화로운 순간이지만 공간의 다채로움도 이 가게의 매력. 테이블석도 4개 있어 마음 맞는 동료와 대화를 즐기고 싶은 사람에게도 추천이에요."
+        },
+        "hours_i18n": {
+          "ja": "18:00～翌2:00(LO翌1:30)",
+          "zh": "18:00～次日2:00（最后点单次日1:30）",
+          "en": "18:00–2:00 a.m. (L.O. 1:30 a.m.)",
+          "ko": "18:00~다음 날 2:00(LO 다음 날 1:30)"
+        },
+        "fee_i18n": {
+          "ja": "チャージ 600円＋カクテル 850円〜",
+          "zh": "座位费 600日元＋鸡尾酒 850日元起",
+          "en": "Cover ¥600 + cocktails from ¥850",
+          "ko": "차지 600엔+칵테일 850엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "夜ひとりで",
+          "zh": "独自夜晚",
+          "en": "Solo evening",
+          "ko": "밤 혼자"
+        },
+        "address": "東京都足立区千住3-33 園生ビル1F",
+        "menu": [
+          {
+            "item": "バーボン",
+            "price": "650円〜",
+            "cover": "../images/観光地/Bar Brass.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "スモーク盛合せ",
+            "price": "750円",
+            "cover": "../images/観光地/Bar Brass.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "カクテル",
+            "price": "850円〜",
+            "cover": "../images/観光地/Bar Brass.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "モルトスコッチ",
+            "price": "950円〜",
+            "cover": "../images/観光地/Bar Brass.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "バーボン",
+            "zh": "波本威士忌",
+            "en": "Bourbon",
+            "ko": "버번"
+          },
+          {
+            "ja": "スモーク盛合せ",
+            "zh": "烟熏拼盘",
+            "en": "Smoked platter",
+            "ko": "스모크 모둠"
+          },
+          {
+            "ja": "カクテル",
+            "zh": "鸡尾酒",
+            "en": "Cocktail",
+            "ko": "칵테일"
+          },
+          {
+            "ja": "モルトスコッチ",
+            "zh": "麦芽苏格兰威士忌",
+            "en": "Malt Scotch",
+            "ko": "몰트 스카치"
+          }
+        ]
+      },
+      "reason": "Four existing prices match official menu page. Hours conflict with dated tourism association; keep both with attribution.",
+      "after": {
+        "name": "Bar Brass",
+        "coord": [
+          35.7506,
+          139.80281
+        ],
+        "dist": "北千住駅西口から徒歩約5分",
+        "desc": "1996年開業の北千住のオーセンティックバー。カウンターとテーブル席があり、軽い食事も提供。",
+        "tags": [
+          "all",
+          "drink",
+          "bar",
+          "food"
+        ],
+        "image": "../images/観光地/Bar Brass.jpg",
+        "bestTime": "夜ひとりで",
+        "hours": "18:00～翌2:00（L.O.翌1:30、2026年3月観光協会情報）。公式サイトは翌3:00まで・日曜休と記載、要確認",
+        "fee": "チャージ 600円＋カクテル 850円〜",
+        "name_i18n": {
+          "ja": "Bar Brass",
+          "zh": "Bar Brass",
+          "en": "Bar Brass",
+          "ko": "바 브라스"
+        },
+        "desc_i18n": {
+          "ja": "1996年開業の北千住のオーセンティックバー。カウンターとテーブル席があり、軽い食事も提供。",
+          "zh": "1996年开业的北千住传统酒吧，设有吧台和餐桌座位，也提供简单餐食。",
+          "en": "Traditional bar in Kitasenju established in 1996, with counter and table seating and light food.",
+          "ko": "1996년에 문을 연 기타센주의 정통 바로 카운터석과 테이블석, 간단한 음식이 있다."
+        },
+        "hours_i18n": {
+          "ja": "18:00～翌2:00（L.O.翌1:30、2026年3月観光協会情報）。公式サイトは翌3:00まで・日曜休と記載、要確認",
+          "zh": "18:00–次日2:00（最后点单1:30，2026年3月观光协会资料）；官网另写至3:00及周日休，须确认",
+          "en": "18:00–02:00 (last order 01:30, March 2026 tourism association); official site lists 03:00 and Sunday closure; confirm",
+          "ko": "18:00~익일 2:00(주문 마감 1:30, 2026년 3월 관광협회 자료). 공식 사이트는 3:00 및 일요일 휴무로 안내, 확인 필요)"
+        },
+        "fee_i18n": {
+          "ja": "チャージ 600円＋カクテル 850円〜",
+          "zh": "座位费 600日元＋鸡尾酒 850日元起",
+          "en": "Cover ¥600 + cocktails from ¥850",
+          "ko": "차지 600엔+칵테일 850엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "夜ひとりで",
+          "zh": "独自夜晚",
+          "en": "Solo evening",
+          "ko": "밤 혼자"
+        },
+        "address": "東京都足立区千住3-33 園生ビル1F",
+        "menu": [
+          {
+            "item": "バーボン",
+            "price": "650円〜",
+            "cover": "../images/観光地/Bar Brass.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://bar-brass.com/brass/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "スモーク盛合せ",
+            "price": "750円",
+            "cover": "../images/観光地/Bar Brass.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://bar-brass.com/brass/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "カクテル",
+            "price": "850円〜",
+            "cover": "../images/観光地/Bar Brass.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://bar-brass.com/brass/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "モルトスコッチ",
+            "price": "950円〜",
+            "cover": "../images/観光地/Bar Brass.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://bar-brass.com/brass/",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "バーボン",
+            "zh": "波本威士忌",
+            "en": "Bourbon",
+            "ko": "버번"
+          },
+          {
+            "ja": "スモーク盛合せ",
+            "zh": "烟熏拼盘",
+            "en": "Smoked platter",
+            "ko": "스모크 모둠"
+          },
+          {
+            "ja": "カクテル",
+            "zh": "鸡尾酒",
+            "en": "Cocktail",
+            "ko": "칵테일"
+          },
+          {
+            "ja": "モルトスコッチ",
+            "zh": "麦芽苏格兰威士忌",
+            "en": "Malt Scotch",
+            "ko": "몰트 스카치"
+          }
+        ],
+        "recommendationReviewedAt": "2026-12-05"
+      }
+    },
+    {
+      "name": "浅草聚楽",
+      "action": "update",
+      "sources": [
+        "https://juraku-asakusa.owst.jp/foods",
+        "https://www.hotpepper.jp/strJ000126549/food/"
+      ],
+      "before": {
+        "name": "浅草聚楽",
+        "coord": [
+          35.71225724755701,
+          139.79383014378905
+        ],
+        "dist": "銀座線 浅草駅 徒歩5分",
+        "desc": "1924年創業の浅草洋食店。2024年創業100周年を記念し、100年前の人気メニューを現代版で再現。",
+        "tags": [
+          "all",
+          "food",
+          "history"
+        ],
+        "image": "../images/観光地/浅草聚楽.jpg",
+        "hours": {
+          "ja": "月～金 11:30～20:00／土日 11:00～20:00（年中無休）",
+          "zh": "周一～五 11:30–20:00／周末 11:00–20:00（全年无休）",
+          "en": "Mon–Fri 11:30–20:00 / Sat–Sun 11:00–20:00 (open daily)",
+          "ko": "월~금 11:30~20:00/주말 11:00~20:00 (연중무휴)"
+        },
+        "fee": "オムライス 1,408円〜 / うな重セット 3,850円",
+        "name_i18n": {
+          "ja": "浅草聚楽",
+          "zh": "Asakusa Juraku",
+          "en": "Asakusa Juraku",
+          "ko": "아사쿠사 주라쿠"
+        },
+        "desc_i18n": {
+          "ja": "1924年創業の浅草洋食店。2024年創業100周年を記念し、100年前の人気メニューを現代版で再現。",
+          "zh": "创业于1924年的浅草洋食店，2024年创业100周年复刻百年前人气菜单现代版。",
+          "en": "An Asakusa yōshoku diner since 1924, re-creating its 1924 bestsellers in a modern edition for its 2024 centenary.",
+          "ko": "1924년 창업 아사쿠사 양식집. 2024년 개업 100주년을 기념해 100년 전 인기 메뉴를 현대판으로 재현."
+        },
+        "hours_i18n": {
+          "ja": "月～金 11:30～20:00／土日 11:00～20:00（年中無休）",
+          "zh": "周一～五 11:30–20:00／周末 11:00–20:00（全年无休）",
+          "en": "Mon–Fri 11:30–20:00 / Sat–Sun 11:00–20:00 (open daily)",
+          "ko": "월~금 11:30~20:00/주말 11:00~20:00 (연중무휴)"
+        },
+        "fee_i18n": {
+          "ja": "オムライス 1,408円〜 / うな重セット 3,850円",
+          "zh": "蛋包饭 1,408日元起 / 鳗鱼饭套餐 3,850日元",
+          "en": "Omelette rice from ¥1,408 / Eel set ¥3,850",
+          "ko": "오므라이스 1,408엔~ / 장어 정식 3,850엔"
+        },
+        "address": "東京都台東区浅草1-23-9",
+        "menu": [
+          {
+            "item": "オムライス",
+            "price": "1,408円",
+            "img": "../images/料理/浅草聚楽_0_オムライス.jpg"
+          },
+          {
+            "item": "オムハヤシ",
+            "price": "1,628円",
+            "img": "../images/料理/浅草聚楽_1_オムハヤシ.jpg"
+          },
+          {
+            "item": "100％ビーフダブルハンバーグ",
+            "price": "1,738円",
+            "img": "../images/料理/浅草聚楽_2_100％ビーフダブルハンバーグ.jpg"
+          },
+          {
+            "item": "海老フライ",
+            "price": "1,925円",
+            "img": "../images/料理/浅草聚楽_3_海老フライ.jpg"
+          },
+          {
+            "item": "大人のお子様ランチ",
+            "price": "2,530円",
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "うな重セット",
+            "price": "3,850円",
+            "img": "../images/料理/浅草聚楽_5_うな重セット.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "オムライス",
+            "zh": "蛋包饭",
+            "en": "Omelette rice",
+            "ko": "오므라이스"
+          },
+          {
+            "ja": "オムハヤシ",
+            "zh": "蛋包林氏烩饭",
+            "en": "Omelette hayashi rice",
+            "ko": "오므하야시"
+          },
+          {
+            "ja": "100％ビーフダブルハンバーグ",
+            "zh": "100%牛肉双层汉堡排",
+            "en": "100% beef double hamburg steak",
+            "ko": "100% 비프 더블 햄버그"
+          },
+          {
+            "ja": "海老フライ",
+            "zh": "炸虾",
+            "en": "Fried shrimp",
+            "ko": "새우 튀김"
+          },
+          {
+            "ja": "大人のお子様ランチ",
+            "zh": "大人的儿童套餐",
+            "en": "Adult kids lunch",
+            "ko": "어른용 어린이 런치"
+          },
+          {
+            "ja": "うな重セット",
+            "zh": "鳗鱼饭套餐",
+            "en": "Grilled eel set",
+            "ko": "장어덮밥 세트"
+          }
+        ]
+      },
+      "reason": "六项含税价格与店家官网及2025-12-17更新菜单一致。",
+      "after": {
+        "name": "浅草聚楽",
+        "coord": [
+          35.71225724755701,
+          139.79383014378905
+        ],
+        "dist": "銀座線 浅草駅 徒歩5分",
+        "desc": "1924年創業の浅草洋食店。2024年創業100周年を記念し、100年前の人気メニューを現代版で再現。",
+        "tags": [
+          "all",
+          "food",
+          "history"
+        ],
+        "image": "../images/観光地/浅草聚楽.jpg",
+        "hours": {
+          "ja": "月～金 11:30～20:00／土日 11:00～20:00（年中無休）",
+          "zh": "周一～五 11:30–20:00／周末 11:00–20:00（全年无休）",
+          "en": "Mon–Fri 11:30–20:00 / Sat–Sun 11:00–20:00 (open daily)",
+          "ko": "월~금 11:30~20:00/주말 11:00~20:00 (연중무휴)"
+        },
+        "fee": "オムライス 1,408円〜 / うな重セット 3,850円",
+        "name_i18n": {
+          "ja": "浅草聚楽",
+          "zh": "Asakusa Juraku",
+          "en": "Asakusa Juraku",
+          "ko": "아사쿠사 주라쿠"
+        },
+        "desc_i18n": {
+          "ja": "1924年創業の浅草洋食店。2024年創業100周年を記念し、100年前の人気メニューを現代版で再現。",
+          "zh": "创业于1924年的浅草洋食店，2024年创业100周年复刻百年前人气菜单现代版。",
+          "en": "An Asakusa yōshoku diner since 1924, re-creating its 1924 bestsellers in a modern edition for its 2024 centenary.",
+          "ko": "1924년 창업 아사쿠사 양식집. 2024년 개업 100주년을 기념해 100년 전 인기 메뉴를 현대판으로 재현."
+        },
+        "hours_i18n": {
+          "ja": "月～金 11:30～20:00／土日 11:00～20:00（年中無休）",
+          "zh": "周一～五 11:30–20:00／周末 11:00–20:00（全年无休）",
+          "en": "Mon–Fri 11:30–20:00 / Sat–Sun 11:00–20:00 (open daily)",
+          "ko": "월~금 11:30~20:00/주말 11:00~20:00 (연중무휴)"
+        },
+        "fee_i18n": {
+          "ja": "オムライス 1,408円〜 / うな重セット 3,850円",
+          "zh": "蛋包饭 1,408日元起 / 鳗鱼饭套餐 3,850日元",
+          "en": "Omelette rice from ¥1,408 / Eel set ¥3,850",
+          "ko": "오므라이스 1,408엔~ / 장어 정식 3,850엔"
+        },
+        "address": "東京都台東区浅草1-23-9",
+        "menu": [
+          {
+            "item": "オムライス",
+            "price": "1,408円",
+            "img": "../images/料理/浅草聚楽_0_オムライス.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "オムハヤシ",
+            "price": "1,628円",
+            "img": "../images/料理/浅草聚楽_1_オムハヤシ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "100％ビーフダブルハンバーグ",
+            "price": "1,738円",
+            "img": "../images/料理/浅草聚楽_2_100％ビーフダブルハンバーグ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "海老フライ",
+            "price": "1,925円",
+            "img": "../images/料理/浅草聚楽_3_海老フライ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "大人のお子様ランチ",
+            "price": "2,530円",
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "うな重セット",
+            "price": "3,850円",
+            "img": "../images/料理/浅草聚楽_5_うな重セット.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "オムライス",
+            "zh": "蛋包饭",
+            "en": "Omelette rice",
+            "ko": "오므라이스"
+          },
+          {
+            "ja": "オムハヤシ",
+            "zh": "蛋包林氏烩饭",
+            "en": "Omelette hayashi rice",
+            "ko": "오므하야시"
+          },
+          {
+            "ja": "100％ビーフダブルハンバーグ",
+            "zh": "100%牛肉双层汉堡排",
+            "en": "100% beef double hamburg steak",
+            "ko": "100% 비프 더블 햄버그"
+          },
+          {
+            "ja": "海老フライ",
+            "zh": "炸虾",
+            "en": "Fried shrimp",
+            "ko": "새우 튀김"
+          },
+          {
+            "ja": "大人のお子様ランチ",
+            "zh": "大人的儿童套餐",
+            "en": "Adult kids lunch",
+            "ko": "어른용 어린이 런치"
+          },
+          {
+            "ja": "うな重セット",
+            "zh": "鳗鱼饭套餐",
+            "en": "Grilled eel set",
+            "ko": "장어덮밥 세트"
+          }
+        ],
+        "recommendationReviewedAt": "2026-12-05"
+      }
+    },
+    {
+      "name": "ジャギ飯店",
+      "action": "update",
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+        "https://www.hotpepper.jp/strJ004558450/course/",
+        "https://jagihanten.com/menu/"
+      ],
+      "before": {
+        "name": "ジャギ飯店",
+        "coord": [
+          35.74804,
+          139.80399
+        ],
+        "dist": "北千住駅西口から徒歩約3分",
+        "desc": "2024年6月に北千住東口から西口へ移転し、生まれ変わったジャギ飯店。路面店からビルの上へと場所を変え、香港や台湾の裏路地にあるようなディープな内装で異国ムードを演出しています。看板メニューの餃子はもちろん健在。そのレシピは、店主・元木さんが愛する地元中華の餃子をベースに、アレンジと研究を重ねたもの。野菜メインの餡がたっぷりと詰まっているのが特徴で、噛めばじんわり旨みが広がります。水餃子には特注の薄皮を使い、よだれ鶏のソースをかけたり、レタスで包んだりと、遊び心あるメニューが魅力的。気取らずに過ごせる町中華的な居酒屋スタイルで、ちょっと一杯からしっかり食べたいときまで使い勝手もいい一軒です。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/ジャギ飯店.jpg",
+        "hours": "16:30～23:30（料理LO22:15、ドリンクLO23:00）、金曜・土曜・祝前日16:30～24:00（料理ＬＯ22:45、ドリンクＬＯ23:30）",
+        "name_i18n": {
+          "ja": "ジャギ飯店",
+          "zh": "邪気饭店",
+          "en": "Jagi Hanten",
+          "ko": "자기 한텐"
+        },
+        "desc_i18n": {
+          "ja": "2024年6月に北千住東口から西口へ移転し、生まれ変わったジャギ飯店。路面店からビルの上へと場所を変え、香港や台湾の裏路地にあるようなディープな内装で異国ムードを演出しています。看板メニューの餃子はもちろん健在。そのレシピは、店主・元木さんが愛する地元中華の餃子をベースに、アレンジと研究を重ねたもの。野菜メインの餡がたっぷりと詰まっているのが特徴で、噛めばじんわり旨みが広がります。水餃子には特注の薄皮を使い、よだれ鶏のソースをかけたり、レタスで包んだりと、遊び心あるメニューが魅力的。気取らずに過ごせる町中華的な居酒屋スタイルで、ちょっと一杯からしっかり食べたいときまで使い勝手もいい一軒です。",
+          "zh": "2024年6月从北千住东口迁到西口、焕然一新的ジャギ飯店。从沿街店铺搬到大楼楼上，以香港、台湾小巷深处般的深邃内装演绎异国风情。招牌饺子的菜单当然健在。其配方是以店主元木钟爱的本地中华饺子为基础，反复钻研改进而成。特征是以蔬菜为主的馅料塞得满满当当，咬下去鲜味缓缓扩散。水饺用特制薄皮，浇上口水鸡酱汁或包进生菜里，充满玩心的菜单魅力十足。不端架子、能放松度过的町中华居酒屋风格，从喝一杯到想吃个饱，都非常好用。",
+          "en": "\"Jagi Hanten\" was reborn in June 2024, moving from Kitasenju's east exit to the west. From a street-level shop it climbed into a building, its interior evoking the depths of a Hong Kong or Taiwan back alley. The signature gyoza, of course, lives on: the recipe builds on the local Chinese gyoza owner Motoki loves, refined through years of tinkering. The filling is vegetable-forward and generous, umami spreading gently with each bite. Boiled gyoza use a custom thin skin, served with shui-zhu-chicken-style sauce or wrapped in lettuce — playful and appealing. An unpretentious, neighborhood-Chinese izakaya style, handy from a quick drink to a full meal.",
+          "ko": "2024년 6월 기타센쥬 동쪽 출구에서 서쪽 출구로 이전해 새로 태어난 자기 반점. 노점에서 건물 위로 자리를 옮겨 홍콩이나 대만의 뒷골목 같은 딥한 인테리어로 이국적인 무드를 연출해요. 대표 메뉴 교자는 물론 건재. 그 레시피는 주인장 모토키 씨가 사랑하는 지역 중화 교자를 베이스로 어레인지와 연구를 거듭한 것이에요. 채소 중심의 속이 듬뿍 차 있는 것이 특징으로 씹으면 은은하게 감칠맛이 퍼져요. 물만두에는 특주 얇은 껍질을 쓰고 입수계 소스를 뿌리거나 상추로 싸 먹는 등 장난기 가득한 메뉴가 매력적이에요. 격식 없이 지낼 수 있는 동네 중화 이자카야 스타일로 가볍게 한잔부터 제대로 먹고 싶을 때까지 편리한 한 집이에요."
+        },
+        "hours_i18n": {
+          "ja": "16:30～23:30（料理LO22:15、ドリンクLO23:00）、金曜・土曜・祝前日16:30～24:00（料理ＬＯ22:45、ドリンクＬＯ23:30）",
+          "zh": "16:30～23:30（餐食最后点单22:15、饮品最后点单23:00）、周五六・节假日前日16:30～24:00（餐食最后点单22:45、饮品最后点单23:30）",
+          "en": "16:30–23:30 (food L.O. 22:15, drinks L.O. 23:00); Fri/Sat/day before holiday 16:30–24:00 (food L.O. 22:45, drinks L.O. 23:30)",
+          "ko": "16:30~23:30(푸드 LO 22:15, 드링크 LO 23:00), 금·토·공휴일 전날 16:30~24:00(푸드 LO 22:45, 드링크 LO 23:30)"
+        },
+        "address": "東京都足立区千住1-39-8",
+        "menu": [
+          {
+            "item": "餃子（1ヶ）",
+            "price": "121円",
+            "img": "../images/料理/ジャギ飯店_0_餃子（1ヶ）.jpg"
+          },
+          {
+            "item": "ロールレタス水餃子",
+            "price": "297円",
+            "img": "../images/料理/ジャギ飯店_1_ロールレタス水餃子.jpg"
+          },
+          {
+            "item": "麻婆豆腐かネギ",
+            "price": "880円",
+            "img": "../images/料理/ジャギ飯店_2_麻婆豆腐かネギ.jpg"
+          },
+          {
+            "item": "元祖ジャギ炒飯",
+            "price": "858円",
+            "img": "../images/料理/ジャギ飯店_3_元祖ジャギ炒飯.jpg"
+          },
+          {
+            "item": "金玉黒炒飯",
+            "price": "935円",
+            "img": "../images/料理/ジャギ飯店_4_金玉黒炒飯.jpg"
+          },
+          {
+            "item": "ジャギ台湾",
+            "price": "913円",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "本気のもやしそば",
+            "price": "935円",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "超ごま団子",
+            "price": "583円",
+            "img": "../images/料理/ジャギ飯店_7_超ごま団子.jpg"
+          },
+          {
+            "item": "中華爛漫コース（飲放付）",
+            "price": "6,000円",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "餃子（1ヶ）",
+            "zh": "饺子（1个）",
+            "en": "Gyoza (1 pc)",
+            "ko": "교자(1개)"
+          },
+          {
+            "ja": "ロールレタス水餃子",
+            "zh": "卷心莴苣水饺",
+            "en": "Lettuce-wrap boiled gyoza",
+            "ko": "상추 롤 수교자"
+          },
+          {
+            "ja": "麻婆豆腐かネギ",
+            "zh": "麻婆豆腐配葱",
+            "en": "Mapo tofu with scallion",
+            "ko": "마파두부&파"
+          },
+          {
+            "ja": "元祖ジャギ炒飯",
+            "zh": "元祖JAGI炒饭",
+            "en": "Original Jagi fried rice",
+            "ko": "원조 자기 볶음밥"
+          },
+          {
+            "ja": "金玉黒炒飯",
+            "zh": "金玉黑炒饭",
+            "en": "Golden black fried rice",
+            "ko": "금옥 흑볶음밥"
+          },
+          {
+            "ja": "ジャギ台湾",
+            "zh": "JAGI台湾拌面",
+            "en": "Jagi Taiwan noodles",
+            "ko": "자기 대만 면"
+          },
+          {
+            "ja": "本気のもやしそば",
+            "zh": "认真豆芽面",
+            "en": "Serious bean-sprout noodles",
+            "ko": "진심 콩나물 국수"
+          },
+          {
+            "ja": "超ごま団子",
+            "zh": "超芝麻团子",
+            "en": "Super sesame dumplings",
+            "ko": "초참깨 경단"
+          },
+          {
+            "ja": "中華爛漫コース（飲放付）",
+            "zh": "中华烂漫套餐（含畅饮）",
+            "en": "Chinese course (all-you-can-drink)",
+            "ko": "중국 코스(음료 무제한)"
+          }
+        ]
+      },
+      "reason": "店家2026-03-08更新的门店菜单优先于无日期自有网站旧价；两项旧品未在新表确认，不再作为现行推荐，不断言停售。",
+      "after": {
+        "name": "ジャギ飯店",
+        "coord": [
+          35.74804,
+          139.80399
+        ],
+        "dist": "北千住駅西口から徒歩約3分",
+        "desc": "北千住駅西口近くの中華居酒屋。焼餃子や水餃子、炒飯などを提供。店の案内では20歳未満は同伴者を含め入店不可。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/ジャギ飯店.jpg",
+        "hours": "16:30～23:30（料理LO22:15、ドリンクLO23:00）、金曜・土曜・祝前日16:30～24:00（料理ＬＯ22:45、ドリンクＬＯ23:30）",
+        "name_i18n": {
+          "ja": "ジャギ飯店",
+          "zh": "邪気饭店",
+          "en": "Jagi Hanten",
+          "ko": "자기 한텐"
+        },
+        "desc_i18n": {
+          "ja": "北千住駅西口近くの中華居酒屋。焼餃子や水餃子、炒飯などを提供。店の案内では20歳未満は同伴者を含め入店不可。",
+          "zh": "北千住站西口附近的中式居酒屋，提供煎饺、水饺及炒饭等。店家注明未满20岁者（包括同行者）不得入内。",
+          "en": "A Chinese-style izakaya near Kita-senju Station west exit serving dumplings and fried rice. The venue states that guests under 20, including accompanying guests, cannot enter.",
+          "ko": "기타센주역 서쪽 출구 인근의 중식 이자카야로 군만두, 물만두, 볶음밥 등을 제공한다. 매장 안내에 따르면 동반자를 포함해 20세 미만은 입장할 수 없다."
+        },
+        "hours_i18n": {
+          "ja": "16:30～23:30（料理LO22:15、ドリンクLO23:00）、金曜・土曜・祝前日16:30～24:00（料理ＬＯ22:45、ドリンクＬＯ23:30）",
+          "zh": "16:30～23:30（餐食最后点单22:15、饮品最后点单23:00）、周五六・节假日前日16:30～24:00（餐食最后点单22:45、饮品最后点单23:30）",
+          "en": "16:30–23:30 (food L.O. 22:15, drinks L.O. 23:00); Fri/Sat/day before holiday 16:30–24:00 (food L.O. 22:45, drinks L.O. 23:30)",
+          "ko": "16:30~23:30(푸드 LO 22:15, 드링크 LO 23:00), 금·토·공휴일 전날 16:30~24:00(푸드 LO 22:45, 드링크 LO 23:30)"
+        },
+        "address": "東京都足立区千住1-39-8 ときわビル3F",
+        "menu": [
+          {
+            "item": "無骨な町中華の焼餃子4個",
+            "price": "660円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ロールレタス水餃子2個",
+            "price": "660円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "究極のノーマル炒飯",
+            "price": "957円",
+            "img": "../images/料理/ジャギ飯店_3_元祖ジャギ炒飯.jpg",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "金玉黒炒飯",
+            "price": "1,089円",
+            "img": "../images/料理/ジャギ飯店_4_金玉黒炒飯.jpg",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ジャギ台湾",
+            "price": "1,265円",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "超ゴマ団子2個",
+            "price": "385円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "中華爛漫コース（2時間飲み放題・3名以上）",
+            "price": "6,000円",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://www.hotpepper.jp/strJ004558450/course/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "無骨な町中華の焼餃子4個",
+            "zh": "中式煎饺（4个）",
+            "en": "Pan-fried gyoza (4 pieces)",
+            "ko": "군만두 4개"
+          },
+          {
+            "ja": "ロールレタス水餃子2個",
+            "zh": "生菜包水饺（2个）",
+            "en": "Lettuce-wrapped boiled gyoza (2 pieces)",
+            "ko": "상추로 감싼 물만두 2개"
+          },
+          {
+            "ja": "究極のノーマル炒飯",
+            "zh": "经典炒饭",
+            "en": "Classic fried rice",
+            "ko": "기본 볶음밥"
+          },
+          {
+            "ja": "金玉黒炒飯",
+            "zh": "蛋黄黑炒饭",
+            "en": "Black fried rice with egg yolk",
+            "ko": "달걀노른자를 올린 검은 볶음밥"
+          },
+          {
+            "ja": "ジャギ台湾",
+            "zh": "JAGI台湾拌面",
+            "en": "Jagi Taiwan noodles",
+            "ko": "자기 대만 비빔면"
+          },
+          {
+            "ja": "超ゴマ団子2個",
+            "zh": "芝麻团子（2个）",
+            "en": "Sesame dumplings (2 pieces)",
+            "ko": "참깨 경단 2개"
+          },
+          {
+            "ja": "中華爛漫コース（2時間飲み放題・3名以上）",
+            "zh": "中华烂漫套餐（2小时畅饮，至少3人）",
+            "en": "Chinese course (2-hour drinks package, minimum 3 guests)",
+            "ko": "중화 난만 코스(2시간 음료 무제한, 3명 이상)"
+          }
+        ],
+        "fee": "予算3,000～3,999円程度（店舗掲載情報）",
+        "fee_i18n": {
+          "ja": "予算3,000～3,999円程度（店舗掲載情報）",
+          "zh": "预算约3000–3999日元（店家刊载）",
+          "en": "Approx. ¥3,000–3,999 per person (listed budget)",
+          "ko": "예산 약 3,000~3,999엔(매장 게재 정보)"
+        },
+        "recommendationReviewedAt": "2026-12-05"
+      }
+    },
+    {
+      "name": "TEMARU OMUSUBI STAND",
+      "action": "update",
+      "sources": [
+        "https://temaru.net/",
+        "https://www.ubereats.com/jp/store/temaru-omusubi-stand/1MgteNbCStq7YpGCc4BOJA",
+        "https://tabelog.com/tokyo/A1313/A131305/13301166/"
+      ],
+      "before": {
+        "name": "TEMARU OMUSUBI STAND",
+        "coord": [
+          35.66371978698146,
+          139.868775726033
+        ],
+        "dist": "葛西駅 徒歩5分",
+        "desc": "葛西で話題のまぜごはんおむすびスタンド。テイクアウトを中心に人気を集める。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+        "hours": "11:00～17:00(売切次第終了)／日祝・土不定休",
+        "fee": "380円〜",
+        "name_i18n": {
+          "ja": "TEMARU OMUSUBI STAND",
+          "zh": "TEMARU 饭团站",
+          "en": "TEMARU OMUSUBI STAND",
+          "ko": "테마루 오무스비 스탠드"
+        },
+        "desc_i18n": {
+          "ja": "葛西で話題のまぜごはんおむすびスタンド。テイクアウトを中心に人気を集める。",
+          "zh": "葛西热门的拌饭饭团外带店，主打外带而人气渐涨。",
+          "en": "A talked-about mixed-rice onigiri takeaway stand in Kasai, popular for its grab-and-go wraps.",
+          "ko": "카사이에서 화제인 철밥 삼각김밥 스탠드. 테이크아웃 중심으로 인기를 끌어요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～17:00(売切次第終了)／日祝・土不定休",
+          "zh": "11:00～17:00（售罄即止）／周日・节假日及周六不定期休息",
+          "en": "11:00–17:00 (closes when sold out) / Closed Sun/holidays, Sat irregular",
+          "ko": "11:00~17:00(매진 시 마감)／일·공휴일·토요일 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "380円〜",
+          "zh": "380日元〜",
+          "en": "from ¥380",
+          "ko": "380엔〜"
+        },
+        "address": "東京都江戸川区中葛西5-18-14",
+        "menu": [
+          {
+            "item": "焼鮭とクリームチーズのマヨおむすび",
+            "price": "460円",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_0_焼鮭とクリームチーズのマヨおむすび.jpg"
+          },
+          {
+            "item": "韓国おむすびチュモッパ",
+            "price": "450円",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_1_韓国おむすびチュモッパ.jpg"
+          },
+          {
+            "item": "じゃこガーリック",
+            "price": "460円",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_2_じゃこガーリック.jpg"
+          },
+          {
+            "item": "大人のわかめおむすび",
+            "price": "390円",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_3_大人のわかめおむすび.jpg"
+          },
+          {
+            "item": "ツナマヨとかつお節の佃煮おむすび",
+            "price": "380円",
+            "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "緑茶（HOT/ICE）",
+            "price": "300円",
+            "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "焼鮭とクリームチーズのマヨおむすび",
+            "zh": "烤三文鱼奶油芝士蛋黄酱饭团",
+            "en": "Grilled salmon & cream cheese mayo onigiri",
+            "ko": "구운 연어 크림치즈 마요 주먹밥"
+          },
+          {
+            "ja": "韓国おむすびチュモッパ",
+            "zh": "韩式拌饭团",
+            "en": "Korean chumoppa",
+            "ko": "한국식 주먹밥 츄모빠"
+          },
+          {
+            "ja": "じゃこガーリック",
+            "zh": "小银鱼蒜香饭团",
+            "en": "Whitebait garlic",
+            "ko": "잔멸치 마늘"
+          },
+          {
+            "ja": "大人のわかめおむすび",
+            "zh": "海带饭团",
+            "en": "Wakame onigiri",
+            "ko": "미역 주먹밥"
+          },
+          {
+            "ja": "ツナマヨとかつお節の佃煮おむすび",
+            "zh": "金枪鱼蛋黄酱柴鱼佃煮饭团",
+            "en": "Tuna mayo & bonito tsukudani onigiri",
+            "ko": "참치마요 가쓰오부시 조림 주먹밥"
+          },
+          {
+            "ja": "緑茶（HOT/ICE）",
+            "zh": "绿茶（热/冰）",
+            "en": "Green tea (hot/iced)",
+            "ko": "녹차(핫/아이스)"
+          }
+        ]
+      },
+      "reason": "原6项价格未证实为店头价；外卖平台与店头不能混用。保留推荐名称及图，原价格归档。",
+      "after": {
+        "name": "TEMARU OMUSUBI STAND",
+        "coord": [
+          35.66371978698146,
+          139.868775726033
+        ],
+        "dist": "葛西駅 徒歩5分",
+        "desc": "葛西で話題のまぜごはんおむすびスタンド。テイクアウトを中心に人気を集める。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+        "hours": "11:00～17:00(売切次第終了)／日祝・土不定休",
+        "fee": "店頭価格は要確認",
+        "name_i18n": {
+          "ja": "TEMARU OMUSUBI STAND",
+          "zh": "TEMARU 饭团站",
+          "en": "TEMARU OMUSUBI STAND",
+          "ko": "테마루 오무스비 스탠드"
+        },
+        "desc_i18n": {
+          "ja": "葛西で話題のまぜごはんおむすびスタンド。テイクアウトを中心に人気を集める。",
+          "zh": "葛西热门的拌饭饭团外带店，主打外带而人气渐涨。",
+          "en": "A talked-about mixed-rice onigiri takeaway stand in Kasai, popular for its grab-and-go wraps.",
+          "ko": "카사이에서 화제인 철밥 삼각김밥 스탠드. 테이크아웃 중심으로 인기를 끌어요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～17:00(売切次第終了)／日祝・土不定休",
+          "zh": "11:00～17:00（售罄即止）／周日・节假日及周六不定期休息",
+          "en": "11:00–17:00 (closes when sold out) / Closed Sun/holidays, Sat irregular",
+          "ko": "11:00~17:00(매진 시 마감)／일·공휴일·토요일 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "店頭価格は要確認",
+          "zh": "门店售价待核实",
+          "en": "Confirm in-store prices",
+          "ko": "매장 가격 확인 필요"
+        },
+        "address": "東京都江戸川区中葛西5-18-14",
+        "menu": [
+          {
+            "item": "焼鮭とクリームチーズのマヨおむすび",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_0_焼鮭とクリームチーズのマヨおむすび.jpg"
+          },
+          {
+            "item": "韓国おむすびチュモッパ",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_1_韓国おむすびチュモッパ.jpg"
+          },
+          {
+            "item": "じゃこガーリック",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_2_じゃこガーリック.jpg"
+          },
+          {
+            "item": "大人のわかめおむすび",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_3_大人のわかめおむすび.jpg"
+          },
+          {
+            "item": "ツナマヨとかつお節の佃煮おむすび",
+            "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "緑茶（HOT/ICE）",
+            "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "焼鮭とクリームチーズのマヨおむすび",
+            "zh": "烤三文鱼奶油芝士蛋黄酱饭团",
+            "en": "Grilled salmon & cream cheese mayo onigiri",
+            "ko": "구운 연어 크림치즈 마요 주먹밥"
+          },
+          {
+            "ja": "韓国おむすびチュモッパ",
+            "zh": "韩式拌饭团",
+            "en": "Korean chumoppa",
+            "ko": "한국식 주먹밥 츄모빠"
+          },
+          {
+            "ja": "じゃこガーリック",
+            "zh": "小银鱼蒜香饭团",
+            "en": "Whitebait garlic",
+            "ko": "잔멸치 마늘"
+          },
+          {
+            "ja": "大人のわかめおむすび",
+            "zh": "海带饭团",
+            "en": "Wakame onigiri",
+            "ko": "미역 주먹밥"
+          },
+          {
+            "ja": "ツナマヨとかつお節の佃煮おむすび",
+            "zh": "金枪鱼蛋黄酱柴鱼佃煮饭团",
+            "en": "Tuna mayo & bonito tsukudani onigiri",
+            "ko": "참치마요 가쓰오부시 조림 주먹밥"
+          },
+          {
+            "ja": "緑茶（HOT/ICE）",
+            "zh": "绿茶（热/冰）",
+            "en": "Green tea (hot/iced)",
+            "ko": "녹차(핫/아이스)"
+          }
+        ]
+      }
+    }
+  ],
+  "auditBefore": {
+    "shops": 273,
+    "notes": 78,
+    "verified": 19,
+    "unverified": 368,
+    "reviewedShops": 7,
+    "reportedClosed": 0,
+    "noteOnly": 147
+  },
+  "auditAfter": {
+    "shops": 271,
+    "notes": 78,
+    "verified": 36,
+    "unverified": 349,
+    "reviewedShops": 10,
+    "reportedClosed": 0,
+    "noteOnly": 145
+  },
+  "removedShopAuditRows": [
+    {
+      "name": "高田馬場ミャンマー語教室",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 0,
+      "officialUrls": []
+    },
+    {
+      "name": "東京ドームシティアトラクションズ 「ビッグ・オー」",
+      "status": "pending_review",
+      "officialItems": 0,
+      "legacyItems": 0,
+      "visitorNotes": 0,
+      "officialUrls": []
+    }
+  ],
+  "counts": {
+    "spot": 224,
+    "shop": 271,
+    "event": 7
+  }
+}
