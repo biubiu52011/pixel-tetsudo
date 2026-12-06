@@ -4,6 +4,11 @@
 
 # Pixel Tetsudo 工程进度
 
+### 2026-12-07 — 学園通り内容样板
+
+- 仅更新千住旭町商店街（学園通り）四语介绍与指南：名称来历、2012年大学开设、H形街区散步路线、社区购物特色及校园建筑外观；删除未核验的统一营业时段，保留地图、图片和分类。来源：https://gakuendoori.jp/kumiai/ 、https://adachi.keizai.biz/headline/82/ 、https://www.dendai.ac.jp/about/tdu/campus/tokyo_senju.html 、https://www.dendai.ac.jp/about/tdu/activities/senju_campus/outline/ 、https://www.adachi-asahi.jp/?p=41366 、https://www.ohkuraya.co.jp/blog/article/3159 。三套数据同步，未执行浏览器及原生 CI 测试。
+
+
 ### 2026-12-07 — 公园范围首批 MAP-PARK-01（PARTIAL）
 
 - 从2026-09-18 OSM 公园快照提取11个具名公园范围；对照管理者资料核对地点名称、位置，8处比较公开面积，另外3处仅核对地点身份。保留原经纬度和正文；9个 Polygon、2个 MultiPolygon，所有环闭合。记录 OSM 原对象、快照 SHA、ODbL 1.0、官方参考和范围限制。地图仅作观光范围参考，不作为法定边界；原始接口未实时回读。上野、清澄、同名/坐标冲突、商店街等暂缓，不补造线条。

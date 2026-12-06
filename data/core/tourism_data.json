@@ -4047,7 +4047,7 @@
         139.8075
       ],
       "dist": "4 min walk",
-      "desc": "北千住駅東口前から広がる、総延長約500mのH型商店街。学園通りを中心に、飲食店や日用品店などが並ぶ。",
+      "desc": "北千住駅東口から東へ延びる、総延長約500mのH型商店街。「学園通り」の愛称は沿道の足立学園中学校・高等学校に由来する。2012年には駅前に東京電機大学の東京千住キャンパスが開設され、昔ながらの個人商店と学生街の飲食店が共存する。",
       "tags": [
         "all",
         "shopping",
@@ -4055,11 +4055,13 @@
       ],
       "image": "../images/観光地/千住旭町商店街（学園通り）.jpg",
       "bestTime": "昼～夜",
-      "hours": "各店異なる（概ね11:00～23:00）",
+      "hours": "店舗ごとに異なる",
       "fee": "無料（自由散策）",
       "tips": [
-        "学生向けのリーズナブルな店が多い",
-        "夜は居酒屋が賑やか"
+        "散策ルート：駅東口から学園通りを直進し、突き当たりの学園東通りを南北に歩くと、駅前だけでなく奥の商店も巡れる。",
+        "買い物：飲食店だけでなく、青果店や精肉店、総菜店など、地元の日常の買い物を支える店も並ぶ。",
+        "建築の見どころ：駅前の東京電機大学東京千住キャンパスは槇総合計画事務所が基本設計に携わった建物。商店街の公共道路から外観を眺められる。",
+        "昼の散策では個人商店の営業日を確認。商店街全体に共通の営業時間はなく、店によって定休日も異なる。"
       ],
       "name_i18n": {
         "ja": "千住旭町商店街（学園通り）",
@@ -4068,16 +4070,16 @@
         "ko": "센주 아사히마치 상점가 (가쿠엔도리)"
       },
       "desc_i18n": {
-        "ja": "北千住駅東口前から広がる、総延長約500mのH型商店街。学園通りを中心に、飲食店や日用品店などが並ぶ。",
-        "zh": "从北千住站东口前延伸的H形商店街，总长约500米。以学园通为中心，分布着餐饮店和日用品店等。",
-        "en": "An H-shaped shopping district extending from Kita-senju Station's east exit, with about 500 metres of shopping streets centred on Gakuen-dori. Restaurants and everyday shops line the streets.",
-        "ko": "기타센주역 동쪽 출구 앞에서 이어지는 총연장 약 500m의 H자형 상점가. 가쿠엔도리를 중심으로 음식점과 생활용품점 등이 모여 있다."
+        "ja": "北千住駅東口から東へ延びる、総延長約500mのH型商店街。「学園通り」の愛称は沿道の足立学園中学校・高等学校に由来する。2012年には駅前に東京電機大学の東京千住キャンパスが開設され、昔ながらの個人商店と学生街の飲食店が共存する。",
+        "zh": "从北千住站东口向东延伸的H形商店街，总长约500米。「学园通」得名于沿街的足立学园初高中。2012年东京电机大学东京千住校区在站前启用，如今传统个体商铺与学生街餐饮店并存。",
+        "en": "An H-shaped shopping district extending east from Kita-senju Station's east exit, with about 500 metres of streets. Its Gakuen-dori nickname comes from the adjacent Adachi Gakuen junior and senior high schools. Tokyo Denki University opened its Senju campus by the station in 2012; traditional independent shops coexist with eateries serving the student district.",
+        "ko": "기타센주역 동쪽 출구에서 동쪽으로 이어지는 총연장 약 500m의 H자형 상점가. 가쿠엔도리라는 이름은 길가의 아다치가쿠엔 중·고등학교에서 유래했다. 2012년 역 앞에 도쿄전기대학 도쿄센주 캠퍼스가 문을 열어 오래된 개인 상점과 학생가 음식점이 공존한다."
       },
       "hours_i18n": {
-        "ja": "各店異なる（概ね11:00～23:00）",
-        "zh": "各店不同（大致11:00～23:00）",
-        "en": "Varies by store（approximately11:00～23:00）",
-        "ko": "점포마다 상이（대략11:00～23:00）"
+        "ja": "店舗ごとに異なる",
+        "zh": "各店不同",
+        "en": "Varies by store",
+        "ko": "점포마다 다름"
       },
       "fee_i18n": {
         "ja": "無料（自由散策）",
@@ -4093,20 +4095,28 @@
       },
       "tips_i18n": {
         "ja": [
-          "学生向けのリーズナブルな店が多い",
-          "夜は居酒屋が賑やか"
+          "散策ルート：駅東口から学園通りを直進し、突き当たりの学園東通りを南北に歩くと、駅前だけでなく奥の商店も巡れる。",
+          "買い物：飲食店だけでなく、青果店や精肉店、総菜店など、地元の日常の買い物を支える店も並ぶ。",
+          "建築の見どころ：駅前の東京電機大学東京千住キャンパスは槇総合計画事務所が基本設計に携わった建物。商店街の公共道路から外観を眺められる。",
+          "昼の散策では個人商店の営業日を確認。商店街全体に共通の営業時間はなく、店によって定休日も異なる。"
         ],
         "zh": [
-          "面向学生的平价店很多",
-          "晚上居酒屋很热闹"
+          "散步路线：从车站东口沿学园通直走，到尽头沿学园东通向南北两侧逛，可一并探索车站前方及深处的商铺。",
+          "购物：除了餐饮店，还有蔬果店、肉店、熟食店等服务当地居民日常生活的店铺。",
+          "建筑看点：站前东京电机大学东京千住校区的基本设计由槙综合计划事务所参与，可从商店街公共道路欣赏建筑外观。",
+          "白天逛街时可先确认个体商铺的营业日。商店街没有统一营业时间，休息日也因店而异。"
         ],
         "en": [
-          "Many affordable student-oriented shops",
-          "Izakayas lively at night"
+          "Walking route: go straight along Gakuen-dori from the east exit, then explore Gakuen Higashi-dori in either direction at the far end to discover shops beyond the station frontage.",
+          "Shopping: beyond eateries, greengrocers, butchers and prepared-food shops serve everyday local needs.",
+          "Architecture: Maki and Associates contributed to the basic design of Tokyo Denki University's Senju campus; view its exterior from the public street.",
+          "For daytime visits, check independent shops' opening days. The shopping district has no common opening hours or closing days."
         ],
         "ko": [
-          "학생 대상 저렴한 가게가 많음",
-          "밤에는 이자카야가 활기참"
+          "산책 코스: 역 동쪽 출구에서 가쿠엔도리를 직진한 뒤 끝의 가쿠엔히가시도리를 남북으로 걸으면 역 앞뿐 아니라 안쪽 상점도 둘러볼 수 있다.",
+          "쇼핑: 음식점뿐 아니라 청과점, 정육점, 반찬 가게 등 지역 주민의 일상 장보기를 돕는 가게도 있다.",
+          "건축 볼거리: 역 앞 도쿄전기대학 도쿄센주 캠퍼스의 기본 설계에는 마키 종합계획사무소가 참여했다. 상점가의 공공도로에서 외관을 볼 수 있다.",
+          "낮에 둘러볼 때는 개인 상점의 영업일을 확인하자. 상점가 전체에 공통 영업시간은 없으며 정기 휴무일도 가게마다 다르다."
         ]
       },
       "address": "東京都足立区千住旭町17",
