@@ -1,6 +1,6 @@
 /*
  * Tourism Detail - Spot 景点独立详情页
- * 专属样式：距離+ベストタイム快速条 + 営業時間/入場料/住所信息网格 + 正文 紹介→ガイド→情報→地図
+ * 专属样式：距離+ベストタイム快速条 + 営業時間/入場料/住所信息网格 + 正文 基本情報→紹介→ガイド→地図（楼层导览保留在介绍后）
  */
 (function() {
   "use strict";
@@ -30,7 +30,7 @@
     var quickInfo = buildQuickInfo(ctx);
     var infoHtml = buildInfoGrid(ctx);
     var guideHtml = C.buildGuideHtml(spot);
-    var body = ctx.aboutSection + C.buildFloorGuideHtml(spot) + guideHtml + infoHtml + ctx.mapSection
+    var body = infoHtml + ctx.aboutSection + C.buildFloorGuideHtml(spot) + guideHtml + ctx.mapSection
       + '<div class="ai-note">' + C.escapeHtml(C.t('detail.ai_note')) + '</div>';
     C.renderInto(ctx, quickInfo, body);
   }

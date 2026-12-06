@@ -92,3 +92,16 @@ test('看点卡片与提示共用一个指南标题，保留单独内容与空�
     }
   }
 });
+
+test('景点基本信息在介绍和指南之前，缺失时不显示空栏目', () => {
+  for (const lang of ['ja','zh','en','ko']) {
+    const { C, render } = setup(lang);
+    const heading = key => '<h3 class="section-heading">' + C.t(key) + '</h3>';
+    const html = render({ name: 'test', desc: '説明', hours: '9:00', fee: '無料', address: '東京都', tips: ['予約'] });
+    const basic = html.indexOf(heading('detail.basic_info'));
+    const about = html.indexOf(heading('detail.about'));
+    const guide = html.indexOf(heading('detail.tips'));
+    assert.ok(basic >= 0 && basic < about && about < guide);
+    assert.ok(!render({ name: 'test', desc: '説明', tips: ['予約'] }).includes(heading('detail.basic_info')));
+  }
+});
