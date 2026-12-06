@@ -33099,12 +33099,12 @@
       ],
       "visitNotes": [
         {
-          "text": "予約可・全席禁煙の掲載あり。公式2024年改定告知と旧観光資料でLOが異なるため要確認。季節の甘味・セットの提供状況と現行価格は未確認。",
+          "text": "2026年4月から事前予約制（当日・直前予約も可）。公式LINEで予約が必要。全席禁煙の掲載あり。2024年公式改定告知と旧観光資料でL.O.が異なるため要確認。季節の甘味・セットの提供状況と現行価格は未確認。",
           "i18n": {
-            "ja": "予約可・全席禁煙の掲載あり。公式2024年改定告知と旧観光資料でLOが異なるため要確認。季節の甘味・セットの提供状況と現行価格は未確認。",
-            "zh": "可预约，目录列全席禁烟。2024年官方改版公告与旧观光资料最后点单时间不同，请确认；季节甜品、套餐供应及现价未核实。",
-            "en": "Reservations available; listed nonsmoking. The 2024 official announcement and older tourism listing give different last-order times; confirm. Seasonal sweets, sets and current prices unverified.",
-            "ko": "예약 가능, 전석 금연 안내. 2024년 공식 개편 안내와 이전 관광 자료의 마지막 주문 시간이 달라 확인 필요. 계절 디저트·세트 제공 여부 및 현행 가격 미확인."
+            "ja": "2026年4月から事前予約制（当日・直前予約も可）。公式LINEで予約が必要。全席禁煙の掲載あり。2024年公式改定告知と旧観光資料でL.O.が異なるため要確認。季節の甘味・セットの提供状況と現行価格は未確認。",
+            "zh": "2026年4月起实行事前预约制，当天及临近到店时也可预约，须通过店方官方LINE预约。公开资料列全席禁烟。2024年官方改版公告与旧观光资料最后点单时间不同，请确认；季节甜品、套餐供应及现价未核实。",
+            "en": "Advance reservations have been required since April 2026; same-day and last-minute bookings are accepted via the shop's official LINE account. Listed as nonsmoking. Confirm last-order times, which differ between the 2024 announcement and older tourism listings. Seasonal sweets, sets and current prices remain unverified.",
+            "ko": "2026년 4월부터 사전 예약제이며 당일·직전 예약도 가능하다. 매장 공식 LINE에서 예약 필요. 전석 금연 안내. 2024년 공식 개편 안내와 이전 관광 자료의 마지막 주문 시간이 달라 확인 필요. 계절 디저트·세트 제공 여부 및 현행 가격 미확인."
           }
         }
       ]
@@ -35145,7 +35145,7 @@
         139.80241
       ],
       "dist": "北千住駅西口から徒歩約3分",
-      "desc": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+      "desc": "韓国のベーカリーカフェ「Bakery Ten」がプロデュースするベーグル専門ブランドの北千住フランチャイズ店。高加水の生地を茹でて焼き上げる韓国式ベーグルが特徴。プレーン、甘い系、食事系などを扱い、当日の販売分がなくなり次第終了する。品揃えは時期により異なる。",
       "tags": [
         "all",
         "food",
@@ -35161,10 +35161,10 @@
         "ko": "아름 베이글 기타센주"
       },
       "desc_i18n": {
-        "ja": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
-        "zh": "由韩国人气烘焙咖啡店\"Bakery Ten\"监制的贝果专门店。2025年春天1号店开业后迅速成为话题，正接连开设多家分店，人气高涨。最大的特色是以独自反复改良的制法做出的弹牙松软口感。高含水量的面团水煮后烘烤，沉甸甸的重量和尺寸吃得很满足。越嚼越能感受到小麦丰富的香气和风味。每天早上在店内现烤的贝果，从原味到甜点系、奶酪咸点系共11种。当天售完即止，中午过后就有售罄的日子，排队是必然的。",
-        "en": "A bagel specialist produced by the popular Korean bakery cafe \"Bakery Ten.\" The first shop opened in spring 2025 and became a sensation overnight; locations are multiplying in quick succession. The defining feature is the dense-yet-fluffy texture of a method refined in-house: high-hydration dough, boiled and baked, weighty and generous in size, deeply satisfying. The more you chew, the more the wheat's aroma and flavor unfold. Baked in-store every morning, the bagels run eleven kinds from plain to sweet and cheese-savory. Sold until the day's batch is gone — some days sell out by early afternoon, so be ready to queue.",
-        "ko": "한국의 인기 베이커리 카페 'Bakery Ten'이 프로듀스하는 베이글 전문점. 2025년 봄 1호점을 오픈하자 순식간에 화제가 되어 잇따라 다점포 전개 중인 인기예요. 가장 큰 특징은 독자적으로 개량을 거듭한 제법으로 완성하는 쫀득하고 폭신한 식감. 고함수 반죽을 삶아 구워 내 묵직한 무게감과 사이즈로 든든함도 충분해요. 씹을수록 밀가루의 풍부한 향과 풍미가 퍼져요. 매일 아침 매장에서 구워 내는 베이글은 플레인을 비롯해 디저트류, 치즈를 쓴 식사류까지 총 11종. 당일 판매분이 소진되면 마감하는 스타일로 오후가 지나면 완판되는 날도 있어 줄 서는 건 필수예요."
+        "ja": "韓国のベーカリーカフェ「Bakery Ten」がプロデュースするベーグル専門ブランドの北千住フランチャイズ店。高加水の生地を茹でて焼き上げる韓国式ベーグルが特徴。プレーン、甘い系、食事系などを扱い、当日の販売分がなくなり次第終了する。品揃えは時期により異なる。",
+        "zh": "由韩国烘焙咖啡店Bakery Ten监制的贝果品牌的北千住加盟店。特色是将高含水量面团水煮后烘烤的韩式贝果，提供原味、甜味及咸味等类型，当日售罄即止，品种随时期变化。",
+        "en": "The Kitasenju franchise of a bagel brand produced by Korean bakery cafe Bakery Ten. Its Korean-style bagels are made from high-hydration dough, boiled and baked. Plain, sweet and savory varieties are offered until the day's stock sells out; selection varies.",
+        "ko": "한국 베이커리 카페 Bakery Ten이 프로듀스하는 베이글 브랜드의 기타센주 가맹점. 고함수 반죽을 삶아 구운 한국식 베이글이 특징이다. 플레인·달콤한 맛·식사용 등 종류가 있으며 당일 물량 소진 시 마감한다. 종류는 시기에 따라 달라진다."
       },
       "hours_i18n": {
         "ja": "11:00～19:00（売り切れ次第終了）、不定休",
@@ -35218,6 +35218,15 @@
             "zh": "观光协会列仅外带、不可预约。抹茶红豆麻薯570日元为2026年6月采访参考价，现价以门店为准。其他商品供应及价格未核实。",
             "en": "Tourism association lists takeaway only, no reservations. Matcha anko mochi ¥570 is a June 2026 interview reference price; confirm at shop. Other items' availability and prices unverified.",
             "ko": "관광협회 안내상 포장 전문, 예약 불가. 말차 앙코 모치 570엔은 2026년 6월 취재 기준 참고 가격이며 매장에서 확인. 다른 상품의 제공 여부·가격 미확인."
+          }
+        },
+        {
+          "text": "運営会社の店舗一覧で北千住店はフランチャイズ店（千住2-31）と確認。メニュー・価格・在庫は店舗ごとに異なる場合があり、他店舗の情報は北千住店の販売を保証しない。",
+          "i18n": {
+            "ja": "運営会社の店舗一覧で北千住店はフランチャイズ店（千住2-31）と確認。メニュー・価格・在庫は店舗ごとに異なる場合があり、他店舗の情報は北千住店の販売を保証しない。",
+            "zh": "运营公司门店目录确认北千住店为加盟店（千住2-31）。菜单、价格及库存可能因分店而异，其他门店的信息不代表北千住店供应。",
+            "en": "The operator lists Kitasenju (Senju 2-31) as a franchise. Selection, prices and stock may differ by branch; information from other locations does not establish availability here.",
+            "ko": "운영사 매장 목록에서 기타센주점(센주 2-31)은 가맹점으로 확인된다. 메뉴·가격·재고는 지점별로 다를 수 있으며 다른 지점 정보로 이곳의 판매 여부를 보장할 수 없다."
           }
         }
       ]
