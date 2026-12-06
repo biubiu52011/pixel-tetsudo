@@ -161,6 +161,15 @@
     return { type: g.type, coordinates: g.coordinates, points: points };
   }
   // 范围必须来自明确录入的 GeoJSON，不从名称或单点猜测道路。
+  // Leaflet 以 256px 为 zoom 0 的世界宽度，MapLibre 为 512px。
+  // 使用同一实际地理尺度；不改变地图容器或瓦片服务。
+  var DETAIL_POINT_ZOOM = 14;
+  var DETAIL_BOUNDS_MAX_ZOOM = 16;
+  var DETAIL_MAP_PADDING = 36;
+  function detailZoom(engine, bounds) {
+    return (bounds ? DETAIL_BOUNDS_MAX_ZOOM : DETAIL_POINT_ZOOM) - (engine === 'maplibre' ? 1 : 0);
+  }
+
   function isDetailLine(g) {
     return !!g && (g.type === 'LineString' || g.type === 'MultiLineString');
   }
@@ -737,7 +746,7 @@
         container: mapEl,
         style: style,
         center: [lng, lat],
-        zoom: 15,
+        zoom: detailZoom('maplibre', false),
         attributionControl: { compact: true },
         scrollZoom: false,
         boxZoom: false,
@@ -785,11 +794,11 @@
         });
         map.addLayer({ id: 'detail-point', type: 'circle', source: 'detail-object',
           filter: ['==', ['geometry-type'], 'Point'],
-          paint: { 'circle-radius': 7, 'circle-color': '#0877bc', 'circle-stroke-width': 2, 'circle-stroke-color': '#fff' } });
+          paint: { 'circle-radius': 7, 'circle-color': '#008803', 'circle-stroke-width': 2, 'circle-stroke-color': '#fff' } });
         var b = detailBounds(geometry);
         if (b) {
           if (b[0][0] === b[1][0] && b[0][1] === b[1][1]) map.setCenter(b[0]);
-          else map.fitBounds(b, { padding: 36, maxZoom: isDetailLine(geometry) ? 18 : 16, duration: 0 });
+          else map.fitBounds(b, { padding: DETAIL_MAP_PADDING, maxZoom: detailZoom('maplibre', true), duration: 0 });
         }
       });
     } else {
@@ -852,18 +861,18 @@
         style: line
           ? { color: '#0877bc', weight: 6, opacity: 0.9, lineCap: 'round', lineJoin: 'round' }
           : { color: '#0877bc', weight: 5, fillColor: '#0877bc', fillOpacity: 0.2 },
-        pointToLayer: function(f, p) { return L.circleMarker(p, { radius: 7, color: '#fff', weight: 2, fillColor: '#0877bc', fillOpacity: 1 }); }
+        pointToLayer: function(f, p) { return L.circleMarker(p, { radius: 7, color: '#fff', weight: 2, fillColor: '#008803', fillOpacity: 1 }); }
       }).addTo(map);
       overlay.bindPopup('<b>' + escapeHtml(name || '') + '</b>', { closeButton: false });
       var b = overlay.getBounds();
       if (b.isValid()) {
-        if (b.getNorth() === b.getSouth() && b.getEast() === b.getWest()) map.setView(b.getCenter(), 15);
-        else map.fitBounds(b, { padding: [36, 36], maxZoom: line ? 18 : 16, animate: false });
+        if (b.getNorth() === b.getSouth() && b.getEast() === b.getWest()) map.setView(b.getCenter(), detailZoom('leaflet', false));
+        else map.fitBounds(b, { padding: [DETAIL_MAP_PADDING, DETAIL_MAP_PADDING], maxZoom: detailZoom('leaflet', true), animate: false });
       }
     } else {
       var icon = L.divIcon({ className: 'td-map-marker', html: '<div class="td-map-marker-dot"></div>', iconSize: [18, 18], iconAnchor: [9, 9] });
       L.marker([lat, lng], { icon: icon }).addTo(map).bindPopup('<b>' + escapeHtml(name || '') + '</b>', { closeButton: false });
-      map.setView([lat, lng], 15);
+      map.setView([lat, lng], detailZoom('leaflet', false));
     }
     setTimeout(function () {
       if (document.getElementById('tourismMap') !== mapEl || mapEl._tdLeaflet !== map) return;
