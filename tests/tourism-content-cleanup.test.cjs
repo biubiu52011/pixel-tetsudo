@@ -84,8 +84,8 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(data.spots.length,497);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,371);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,143);
- assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,20);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,146);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,17);
 });
 
 
@@ -143,8 +143,8 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
  });
 
  test('batch25 dated Obana prices, Fujimaru lunch course and Mametora reference prices',()=>{
- const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_25.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
- const o=find('尾花（Obana）うなぎ料理');assert.ok(o.menu.every(m=>m.price===undefined));const f=find('清澄白河フジマル醸造所');assert.deepEqual(f.menu.map(m=>m.price),[undefined,undefined,'7,150円（税込）']);assert.equal(f.menu[2].sourceType,'official');const m=find('豆虎 赤坂焙煎所');assert.match(m.hours,/相違あり/);assert.ok(m.menu.every(m=>m.sourceType!=='official'&&m.price));
+ const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_25.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);if(r.name==='豆虎 赤坂焙煎所'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_47.json')).records[0];assert.deepEqual(r.after,next.before);assert.deepEqual(s,next.after);}else assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
+ const o=find('尾花（Obana）うなぎ料理');assert.ok(o.menu.every(m=>m.price===undefined));const f=find('清澄白河フジマル醸造所');assert.deepEqual(f.menu.map(m=>m.price),[undefined,undefined,'7,150円（税込）']);assert.equal(f.menu[2].sourceType,'official');const m=find('豆虎 赤坂焙煎所');assert.match(m.hours,/相違あり/);assert.ok(m.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.price));
  });
 
  test('batch26 confirmed closure, Acacia published coffee prices and renewed Donsuke bakery',()=>{
@@ -229,3 +229,5 @@ test('batch44 Ayase closure, dated Kissa YOU reference and daily fish menu confl
 test('batch45 former penguin bar closure and current shop identity',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_45.json'));assert.equal(a.records.length,3);for(const r of a.records){if(r.after===null){assert.ok(!data.spots.some(s=>s.name===r.name));assert.deepEqual(JSON.parse(read('data/core/tourism_permanent_closure_archive.json')).records.find(s=>s.name===r.name).record,r.before);}else assert.deepEqual(find(r.after.name),r.after);}assert.ok(!data.spots.some(s=>s.name==='BEER VISTA BREWRY'));assert.ok(find('BEER VISTA BREWERY').menu.every(m=>m.price===undefined));assert.equal(find('Pia Cuore（ピアクオーレ）').menu[0].price,undefined);});
 
 test('batch46 dated references and same-branch payment information',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_46.json'));assert.equal(a.records.length,4);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);assert.equal(s.visitNotes.length,(r.before.visitNotes||[]).length+1);}const z=find('ざわさん 北千住サンロード店');assert.deepEqual(z.menu.map(m=>m.price),['300円',undefined,undefined,undefined,undefined]);assert.match(z.visitNotes.at(-1).text,/現金不可/);for(const name of ['WAVY DUNES','Bar Sora [宇宙]','ROCK BAR 7th-chord']){const s=find(name);assert.ok(s.menu.every(m=>m.price&&m.sourceType!=='official'));assert.match(s.visitNotes.at(-1).text,/2026年2月28日/);}});
+
+test('batch47 Mametora indexed official menu and conflicting hours',()=>{const r=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_47.json')).records[0],s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu_i18n,r.before.menu_i18n);assert.deepEqual(s.menu.map(m=>m.price),['450円〜（税込）','500円〜（税込）','450円〜（税込）']);assert.ok(s.menu.every(m=>m.sourceType==='official'&&m.sourceUrl==='https://www.mametora.jp/cafe'&&m.verifiedAt==='2026-12-06'));assert.match(s.hours,/相違あり/);assert.equal(s.visitNotes.length,1);assert.equal(Object.keys(s.visitNotes[0].i18n).length,4);});

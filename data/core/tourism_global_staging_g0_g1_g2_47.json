@@ -1,0 +1,208 @@
+{
+  "batch": "G0/G1/G2-47",
+  "asOf": "2026-12-06",
+  "base": "eb08a4d13750256ff829de1bf43ac6a81dc8297d",
+  "status": "staging_review",
+  "summary": {
+    "locations": 497,
+    "changed": 1,
+    "menu": 371,
+    "official": 146,
+    "unverified": 225,
+    "unverifiedPriced": 17,
+    "visitNotes": 156
+  },
+  "records": [
+    {
+      "index": 393,
+      "name": "豆虎 赤坂焙煎所",
+      "before": {
+        "name": "豆虎 赤坂焙煎所",
+        "coord": [
+          35.6726,
+          139.7373
+        ],
+        "dist": "赤坂駅より徒歩4分／赤坂見附駅より徒歩3分",
+        "desc": "赤坂にある自家焙煎コーヒー専門店。こだわりの豆を一杯ずつ丁寧にドリップする。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+        "hours": "営業時間は掲載情報に相違あり（来店前に要確認）",
+        "name_i18n": {
+          "ja": "豆虎 赤坂焙煎所",
+          "zh": "豆虎 赤坂烘焙所",
+          "en": "Mametora Akasaka Baisho",
+          "ko": "마메토라 아카사카 배전소"
+        },
+        "desc_i18n": {
+          "ja": "赤坂にある自家焙煎コーヒー専門店。こだわりの豆を一杯ずつ丁寧にドリップする。",
+          "zh": "赤坂的自家烘焙咖啡专卖店，精选咖啡豆逐杯精心手冲。",
+          "en": "A specialty roaster in Akasaka, carefully hand-dripping its chosen beans one cup at a time.",
+          "ko": "아카사카 홈로스트 커피 전문점. 엄선한 원두를 한 잔씩 정성껏 내려요."
+        },
+        "hours_i18n": {
+          "ja": "営業時間は掲載情報に相違あり（来店前に要確認）",
+          "zh": "各公开资料营业时间不一致（到访前请确认）",
+          "en": "Published opening hours differ; confirm before visiting.",
+          "ko": "공개 영업시간 정보가 서로 다름(방문 전 확인 필요)."
+        },
+        "address": "東京都港区赤坂3-6-18 赤坂ニューロイヤルビル1F",
+        "menu": [
+          {
+            "item": "本日のスペシャルティコーヒー",
+            "price": "450円〜",
+            "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "本日の水出しアイスコーヒー",
+            "price": "500円〜",
+            "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "カフェオレ",
+            "price": "450円〜",
+            "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "本日のスペシャルティコーヒー",
+            "zh": "今日精品咖啡",
+            "en": "Today's specialty coffee",
+            "ko": "오늘의 스페셜티 커피"
+          },
+          {
+            "ja": "本日の水出しアイスコーヒー",
+            "zh": "今日冷萃冰咖啡",
+            "en": "Today's cold-brew iced coffee",
+            "ko": "오늘의 더치 아이스 커피"
+          },
+          {
+            "ja": "カフェオレ",
+            "zh": "牛奶咖啡",
+            "en": "Café au lait",
+            "ko": "카페오레"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "掲載価格はTBSの店舗取材時の参考価格。現行価格・営業時間は来店前に確認。",
+            "i18n": {
+              "ja": "掲載価格はTBSの店舗取材時の参考価格。現行価格・営業時間は来店前に確認。",
+              "zh": "所示价格为TBS店铺采访时的参考价；现价及营业时间请到访前确认。",
+              "en": "Prices are reference figures from a TBS shop interview; confirm current prices and hours before visiting.",
+              "ko": "표시 가격은 TBS 매장 취재 당시 참고 가격. 방문 전 현재 가격과 영업시간 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.mametora.jp/cafe",
+        "https://innovation.tbs.co.jp/akasaka_report/1160/",
+        "https://tabelog.com/tokyo/A1308/A130801/13189035/"
+      ],
+      "reason": "Official cafe menu search index explicitly lists tax-inclusive R/L prices 450/550, 500/600, 450/550; TBS branch interview confirms the same starting prices. Direct official URL retrieval failed; exact TBS publication/visit day unavailable, do not invent date. verifiedAt is audit date. Hours conflict remains. Original photos and translations retained.",
+      "after": {
+        "name": "豆虎 赤坂焙煎所",
+        "coord": [
+          35.6726,
+          139.7373
+        ],
+        "dist": "赤坂駅より徒歩4分／赤坂見附駅より徒歩3分",
+        "desc": "赤坂にある自家焙煎コーヒー専門店。こだわりの豆を一杯ずつ丁寧にドリップする。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+        "hours": "営業時間は掲載情報に相違あり（来店前に要確認）",
+        "name_i18n": {
+          "ja": "豆虎 赤坂焙煎所",
+          "zh": "豆虎 赤坂烘焙所",
+          "en": "Mametora Akasaka Baisho",
+          "ko": "마메토라 아카사카 배전소"
+        },
+        "desc_i18n": {
+          "ja": "赤坂にある自家焙煎コーヒー専門店。こだわりの豆を一杯ずつ丁寧にドリップする。",
+          "zh": "赤坂的自家烘焙咖啡专卖店，精选咖啡豆逐杯精心手冲。",
+          "en": "A specialty roaster in Akasaka, carefully hand-dripping its chosen beans one cup at a time.",
+          "ko": "아카사카 홈로스트 커피 전문점. 엄선한 원두를 한 잔씩 정성껏 내려요."
+        },
+        "hours_i18n": {
+          "ja": "営業時間は掲載情報に相違あり（来店前に要確認）",
+          "zh": "各公开资料营业时间不一致（到访前请确认）",
+          "en": "Published opening hours differ; confirm before visiting.",
+          "ko": "공개 영업시간 정보가 서로 다름(방문 전 확인 필요)."
+        },
+        "address": "東京都港区赤坂3-6-18 赤坂ニューロイヤルビル1F",
+        "menu": [
+          {
+            "item": "本日のスペシャルティコーヒー",
+            "price": "450円〜（税込）",
+            "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://www.mametora.jp/cafe",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "本日の水出しアイスコーヒー",
+            "price": "500円〜（税込）",
+            "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://www.mametora.jp/cafe",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "カフェオレ",
+            "price": "450円〜（税込）",
+            "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://www.mametora.jp/cafe",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "本日のスペシャルティコーヒー",
+            "zh": "今日精品咖啡",
+            "en": "Today's specialty coffee",
+            "ko": "오늘의 스페셜티 커피"
+          },
+          {
+            "ja": "本日の水出しアイスコーヒー",
+            "zh": "今日冷萃冰咖啡",
+            "en": "Today's cold-brew iced coffee",
+            "ko": "오늘의 더치 아이스 커피"
+          },
+          {
+            "ja": "カフェオレ",
+            "zh": "牛奶咖啡",
+            "en": "Café au lait",
+            "ko": "카페오레"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "公式喫茶メニュー掲載の税込価格（R/L）：スペシャルティ450/550円、水出し500/600円、カフェオレ450/550円。全品テイクアウト可。公式サイトの検索索引とTBSの店舗取材で価格が一致。営業時刻はTBSの9:00～20:00と店舗管理の食べログの平日11:00～21:00・土日11:00～19:00で相違あり。来店前に確認。",
+            "i18n": {
+              "ja": "公式喫茶メニュー掲載の税込価格（R/L）：スペシャルティ450/550円、水出し500/600円、カフェオレ450/550円。全品テイクアウト可。公式サイトの検索索引とTBSの店舗取材で価格が一致。営業時刻はTBSの9:00～20:00と店舗管理の食べログの平日11:00～21:00・土日11:00～19:00で相違あり。来店前に確認。",
+              "zh": "品牌官方咖啡菜单公布的含税价格（普通杯/大杯）：精品咖啡450/550日元、冷萃500/600日元、牛奶咖啡450/550日元，均可外带。官网检索索引与TBS采访报价一致。营业时间存在冲突：TBS为9:00–20:00，店家管理的食べログ为平日11:00–21:00、周末11:00–19:00；到访前请确认。",
+              "en": "Published tax-inclusive brand menu prices (regular/large): specialty coffee ¥450/550, cold brew ¥500/600, café au lait ¥450/550. All available for takeaway. Indexed official menu prices agree with the TBS interview. Hours differ: TBS 09:00–20:00; store-managed Tabelog weekdays 11:00–21:00, weekends 11:00–19:00. Confirm before visiting.",
+              "ko": "공식 카페 메뉴의 세금 포함 가격(R/L): 스페셜티 450/550엔, 더치커피 500/600엔, 카페오레 450/550엔. 모두 포장 가능. 공식 사이트 검색 색인과 TBS 취재 가격이 일치한다. 영업시간은 TBS 09:00~20:00, 점포 관리 타베로그 평일 11:00~21:00·주말 11:00~19:00로 상이하므로 방문 전 확인."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

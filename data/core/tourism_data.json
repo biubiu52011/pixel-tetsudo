@@ -28115,21 +28115,30 @@
       "menu": [
         {
           "item": "本日のスペシャルティコーヒー",
-          "price": "450円〜",
+          "price": "450円〜（税込）",
           "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://www.mametora.jp/cafe",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "本日の水出しアイスコーヒー",
-          "price": "500円〜",
+          "price": "500円〜（税込）",
           "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://www.mametora.jp/cafe",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "カフェオレ",
-          "price": "450円〜",
+          "price": "450円〜（税込）",
           "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://www.mametora.jp/cafe",
+          "verifiedAt": "2026-12-06"
         }
       ],
       "menu_i18n": [
@@ -28154,12 +28163,12 @@
       ],
       "visitNotes": [
         {
-          "text": "掲載価格はTBSの店舗取材時の参考価格。現行価格・営業時間は来店前に確認。",
+          "text": "公式喫茶メニュー掲載の税込価格（R/L）：スペシャルティ450/550円、水出し500/600円、カフェオレ450/550円。全品テイクアウト可。公式サイトの検索索引とTBSの店舗取材で価格が一致。営業時刻はTBSの9:00～20:00と店舗管理の食べログの平日11:00～21:00・土日11:00～19:00で相違あり。来店前に確認。",
           "i18n": {
-            "ja": "掲載価格はTBSの店舗取材時の参考価格。現行価格・営業時間は来店前に確認。",
-            "zh": "所示价格为TBS店铺采访时的参考价；现价及营业时间请到访前确认。",
-            "en": "Prices are reference figures from a TBS shop interview; confirm current prices and hours before visiting.",
-            "ko": "표시 가격은 TBS 매장 취재 당시 참고 가격. 방문 전 현재 가격과 영업시간 확인."
+            "ja": "公式喫茶メニュー掲載の税込価格（R/L）：スペシャルティ450/550円、水出し500/600円、カフェオレ450/550円。全品テイクアウト可。公式サイトの検索索引とTBSの店舗取材で価格が一致。営業時刻はTBSの9:00～20:00と店舗管理の食べログの平日11:00～21:00・土日11:00～19:00で相違あり。来店前に確認。",
+            "zh": "品牌官方咖啡菜单公布的含税价格（普通杯/大杯）：精品咖啡450/550日元、冷萃500/600日元、牛奶咖啡450/550日元，均可外带。官网检索索引与TBS采访报价一致。营业时间存在冲突：TBS为9:00–20:00，店家管理的食べログ为平日11:00–21:00、周末11:00–19:00；到访前请确认。",
+            "en": "Published tax-inclusive brand menu prices (regular/large): specialty coffee ¥450/550, cold brew ¥500/600, café au lait ¥450/550. All available for takeaway. Indexed official menu prices agree with the TBS interview. Hours differ: TBS 09:00–20:00; store-managed Tabelog weekdays 11:00–21:00, weekends 11:00–19:00. Confirm before visiting.",
+            "ko": "공식 카페 메뉴의 세금 포함 가격(R/L): 스페셜티 450/550엔, 더치커피 500/600엔, 카페오레 450/550엔. 모두 포장 가능. 공식 사이트 검색 색인과 TBS 취재 가격이 일치한다. 영업시간은 TBS 09:00~20:00, 점포 관리 타베로그 평일 11:00~21:00·주말 11:00~19:00로 상이하므로 방문 전 확인."
           }
         }
       ]
