@@ -23185,8 +23185,7 @@
         "bar"
       ],
       "image": "../images/観光地/Pia Cuore（ピアクオーレ）.jpg",
-      "hours": "火〜日・祝前日18:00〜翌5:00／月曜定休（月曜・ランチは貸切のみ）",
-      "fee": "2,300円〜",
+      "hours": "18:00～24:00／日曜休（変更は要確認）",
       "name_i18n": {
         "ja": "Pia Cuore（ピアクオーレ）",
         "zh": "Pia Cuore",
@@ -23200,22 +23199,15 @@
         "ko": "빨강·검정 톤의 이탈리안 카페&바, 병과 셰이커를 돌리는 칵테일 쇼가 볼거리인 엔터 공간."
       },
       "hours_i18n": {
-        "ja": "火〜日・祝前日18:00〜翌5:00／月曜定休（月曜・ランチは貸切のみ）",
-        "zh": "周二~日·节前日18:00~次日5:00／周一休（周一·午市仅包场）",
-        "en": "Tue-Sun & eve-of-hol 18:00-5:00 / closed Mon (Mon & lunch private only)",
-        "ko": "화~일·공휴 전날 18:00~익일 5:00 / 월요일 정기휴무 (월·런치 전세만)"
+        "ja": "18:00～24:00／日曜休（変更は要確認）",
+        "zh": "18:00–24:00／周日休（变动请确认）",
+        "en": "18:00–24:00; closed Sundays (confirm changes).",
+        "ko": "18:00~24:00 / 일요일 휴무(변경 확인)."
       },
-      "fee_i18n": {
-        "ja": "2,300円〜",
-        "zh": "2,300日元〜",
-        "en": "from ¥2,300",
-        "ko": "2,300엔〜"
-      },
-      "address": "東京都新宿区高田馬場2-14-7",
+      "address": "東京都新宿区高田馬場2-14-7 新東ビル3F",
       "menu": [
         {
           "item": "飲み放題付きコース",
-          "price": "2,300円〜",
           "cover": "../images/観光地/Pia Cuore（ピアクオーレ）.jpg",
           "coverRole": "shop"
         }
@@ -23236,6 +23228,15 @@
             "zh": "调酒表演需预约",
             "en": "The cocktail show needs a reservation",
             "ko": "칵테일 쇼는 예약"
+          }
+        },
+        {
+          "text": "コース料金は2024年の掲載情報間で相違があり、現行料金は未確認。ショー・貸切の条件は事前に確認。",
+          "i18n": {
+            "ja": "コース料金は2024年の掲載情報間で相違があり、現行料金は未確認。ショー・貸切の条件は事前に確認。",
+            "zh": "2024年刊载的套餐价格存在差异，现价未核实；表演及包场条件请提前确认。",
+            "en": "Published 2024 course prices differ; current prices are unconfirmed. Confirm show and private-party arrangements in advance.",
+            "ko": "2024년 게재 코스 가격이 서로 달라 현행 가격은 미확인. 공연 및 대관 조건은 사전 확인."
           }
         }
       ]
@@ -27153,65 +27154,6 @@
       ]
     },
     {
-      "name": "ペンギンのいるBAR　池袋",
-      "coord": [
-        35.733151,
-        139.707947
-      ],
-      "dist": "池袋駅 徒歩5分",
-      "desc": "池袋駅近くでペンギンが泳ぐユニークなバー。えさやりタイムが人気で、フードも充実、家族連れでも楽しめる。",
-      "tags": [
-        "all",
-        "bar",
-        "drink",
-        "food"
-      ],
-      "image": "../images/観光地/ペンギンのいるBAR 池袋.jpg",
-      "hours": "18:00～翌3:00(日曜は翌1:00)／無休(年始除く)",
-      "fee": "フローズンカクテル 1,320円〜",
-      "name_i18n": {
-        "ja": "ペンギンのいるBAR 池袋",
-        "zh": "有企鹅的BAR 池袋",
-        "en": "The Bar with Penguins Ikebukuro",
-        "ko": "펭귄이 있는 BAR 이케부쿠로"
-      },
-      "desc_i18n": {
-        "ja": "池袋駅近くでペンギンが泳ぐユニークなバー。えさやりタイムが人気で、フードも充実、家族連れでも楽しめる。",
-        "zh": "池袋站附近有企鹅游水的独特酒吧。投喂时间人气十足，餐食也很丰富，适合全家同乐。",
-        "en": "A unique bar near Ikebukuro where penguins swim. Feeding time is a hit, food is plentiful, and families are welcome.",
-        "ko": "이케부쿠로역 근처 펭귄이 헤엄치는 독특한 바. 먹이 주는 시간이 인기이고, 음식도 푸짐하며 가족 단위로도 즐길 수 있어요."
-      },
-      "hours_i18n": {
-        "ja": "18:00～翌3:00(日曜は翌1:00)／無休(年始除く)",
-        "zh": "18:00～次日3:00（周日为次日1:00）／无休（年初除外）",
-        "en": "18:00–3:00 a.m. (until 1:00 a.m. Sundays) / Open daily (except New Year)",
-        "ko": "18:00~다음 날 3:00(일요일은 다음 날 1:00) / 무휴(연초 제외)"
-      },
-      "fee_i18n": {
-        "ja": "フローズンカクテル 1,320円〜",
-        "zh": "冰沙鸡尾酒 1,320日元起",
-        "en": "From ¥1,320 (Frozen Cocktail)",
-        "ko": "프로즌 칵테일 1,320엔~"
-      },
-      "address": "東京都豊島区池袋二丁目",
-      "menu": [
-        {
-          "item": "フローズンカクテル各種",
-          "price": "1,320円",
-          "cover": "../images/観光地/ペンギンのいるBAR 池袋.jpg",
-          "coverRole": "shop"
-        }
-      ],
-      "menu_i18n": [
-        {
-          "ja": "フローズンカクテル各種",
-          "zh": "冰沙鸡尾酒（多种）",
-          "en": "Frozen Cocktails",
-          "ko": "프로즌 칵테일(다양)"
-        }
-      ]
-    },
-    {
       "name": "タイランド",
       "coord": [
         35.699169,
@@ -27449,7 +27391,7 @@
       ]
     },
     {
-      "name": "BEER VISTA BREWRY",
+      "name": "BEER VISTA BREWERY",
       "coord": [
         35.68462194796694,
         139.79766266851377
@@ -27461,10 +27403,9 @@
         "food"
       ],
       "image": "../images/観光地/BEER VISTA BREWRY.jpg",
-      "hours": "16:00～22:00(21:30L.O.)／不定休",
-      "fee": "750円〜",
+      "hours": "平日16:00～22:30／土日祝14:00～22:00（L.O.・休業日は要確認）",
       "name_i18n": {
-        "ja": "BEER VISTA BREWRY",
+        "ja": "BEER VISTA BREWERY",
         "zh": "BEER VISTA BREWERY",
         "en": "BEER VISTA BREWERY",
         "ko": "비어 비스트 브루어리"
@@ -27476,34 +27417,25 @@
         "ko": "키요스미시라카와에 있는 크래프트 맥주 양조장 겸 펍. 인쇄소를 개조한 공간에서 양조장 오리지널 갓 양조 맥주를 맛볼 수 있어요."
       },
       "hours_i18n": {
-        "ja": "16:00～22:00(21:30L.O.)／不定休",
-        "zh": "16:00～22:00（21:30最后点单）／不定期休息",
-        "en": "16:00–22:00 (L.O. 21:30) / Irregular holidays",
-        "ko": "16:00~22:00(21:30 LO)／부정기 휴무"
+        "ja": "平日16:00～22:30／土日祝14:00～22:00（L.O.・休業日は要確認）",
+        "zh": "工作日16:00–22:30／周末及节假日14:00–22:00（最后点单及休息日请确认）",
+        "en": "Weekdays 16:00–22:30; weekends and holidays 14:00–22:00 (confirm last orders and closures).",
+        "ko": "평일 16:00~22:30 / 주말·공휴일 14:00~22:00(라스트 오더·휴무 확인)."
       },
-      "fee_i18n": {
-        "ja": "750円〜",
-        "zh": "750日元〜",
-        "en": "from ¥750",
-        "ko": "750엔〜"
-      },
-      "address": "東京都江東区常盤2-13-17",
+      "address": "東京都江東区常盤2-13-17 トキワハイツ1F",
       "menu": [
         {
           "item": "クラフトビール（ハーフパイント）",
-          "price": "750円〜",
           "cover": "../images/観光地/BEER VISTA BREWRY.jpg",
           "coverRole": "shop"
         },
         {
           "item": "クラフトビール（パイント）",
-          "price": "1,200円〜",
           "cover": "../images/観光地/BEER VISTA BREWRY.jpg",
           "coverRole": "shop"
         },
         {
           "item": "VISTAのソーセージとザワークラウト",
-          "price": "1,500円",
           "cover": "../images/観光地/BEER VISTA BREWRY.jpg",
           "coverRole": "shop"
         }
@@ -27526,6 +27458,17 @@
           "zh": "VISTA 香肠配德式酸菜",
           "en": "VISTA sausage & sauerkraut",
           "ko": "VISTA 소시지와 자우어크라우트"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "ビールの銘柄・フードは時期により変動。旧掲載の3品の現行価格は未確認。公式サイトと予約サイトでL.O.表記が異なるため来店前に確認。",
+          "i18n": {
+            "ja": "ビールの銘柄・フードは時期により変動。旧掲載の3品の現行価格は未確認。公式サイトと予約サイトでL.O.表記が異なるため来店前に確認。",
+            "zh": "啤酒品种及餐点随时期变化，旧载三项现价未核实。官网与预约平台的最后点单时间不同，前往前请确认。",
+            "en": "Beer selections and food change over time; current prices for the three legacy items are unconfirmed. Last-order times differ between the official site and booking listing; confirm before visiting.",
+            "ko": "맥주 종류와 음식은 시기에 따라 변동. 기존 3개 메뉴의 현행 가격은 미확인. 공식 사이트와 예약 사이트의 라스트 오더가 달라 방문 전 확인."
+          }
         }
       ]
     },

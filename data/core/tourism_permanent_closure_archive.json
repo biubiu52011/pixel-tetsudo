@@ -1016,6 +1016,90 @@
         340,
         341
       ]
+    },
+    {
+      "name": "ペンギンのいるBAR　池袋",
+      "source": "https://tabelog.com/tokyo/A1305/A130501/13160857/",
+      "sourceType": "corroborated_permanent_closure",
+      "sources": [
+        "https://tabelog.com/tokyo/A1305/A130501/13160857/",
+        "https://www.atpress.ne.jp/news/329987",
+        "https://kichifan.com/2024/03/13/pengindining/",
+        "https://tabelog.com/tokyo/A1320/A132001/13276413/"
+      ],
+      "closedAt": null,
+      "reviewedAt": "2026-12-06",
+      "reason": "Operator release confirms relocation from Ikebukuro to Kichijoji on 2022-10-17. Both sites are listed as closed; local report confirms Kichijoji closure on 2024-04-07. Delete the obsolete Ikebukuro site, not the operator or unrelated Okinawa location. Exact last trading day of Ikebukuro unknown.",
+      "record": {
+        "name": "ペンギンのいるBAR　池袋",
+        "coord": [
+          35.733151,
+          139.707947
+        ],
+        "dist": "池袋駅 徒歩5分",
+        "desc": "池袋駅近くでペンギンが泳ぐユニークなバー。えさやりタイムが人気で、フードも充実、家族連れでも楽しめる。",
+        "tags": [
+          "all",
+          "bar",
+          "drink",
+          "food"
+        ],
+        "image": "../images/観光地/ペンギンのいるBAR 池袋.jpg",
+        "hours": "18:00～翌3:00(日曜は翌1:00)／無休(年始除く)",
+        "fee": "フローズンカクテル 1,320円〜",
+        "name_i18n": {
+          "ja": "ペンギンのいるBAR 池袋",
+          "zh": "有企鹅的BAR 池袋",
+          "en": "The Bar with Penguins Ikebukuro",
+          "ko": "펭귄이 있는 BAR 이케부쿠로"
+        },
+        "desc_i18n": {
+          "ja": "池袋駅近くでペンギンが泳ぐユニークなバー。えさやりタイムが人気で、フードも充実、家族連れでも楽しめる。",
+          "zh": "池袋站附近有企鹅游水的独特酒吧。投喂时间人气十足，餐食也很丰富，适合全家同乐。",
+          "en": "A unique bar near Ikebukuro where penguins swim. Feeding time is a hit, food is plentiful, and families are welcome.",
+          "ko": "이케부쿠로역 근처 펭귄이 헤엄치는 독특한 바. 먹이 주는 시간이 인기이고, 음식도 푸짐하며 가족 단위로도 즐길 수 있어요."
+        },
+        "hours_i18n": {
+          "ja": "18:00～翌3:00(日曜は翌1:00)／無休(年始除く)",
+          "zh": "18:00～次日3:00（周日为次日1:00）／无休（年初除外）",
+          "en": "18:00–3:00 a.m. (until 1:00 a.m. Sundays) / Open daily (except New Year)",
+          "ko": "18:00~다음 날 3:00(일요일은 다음 날 1:00) / 무휴(연초 제외)"
+        },
+        "fee_i18n": {
+          "ja": "フローズンカクテル 1,320円〜",
+          "zh": "冰沙鸡尾酒 1,320日元起",
+          "en": "From ¥1,320 (Frozen Cocktail)",
+          "ko": "프로즌 칵테일 1,320엔~"
+        },
+        "address": "東京都豊島区池袋二丁目",
+        "menu": [
+          {
+            "item": "フローズンカクテル各種",
+            "price": "1,320円",
+            "cover": "../images/観光地/ペンギンのいるBAR 池袋.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "フローズンカクテル各種",
+            "zh": "冰沙鸡尾酒（多种）",
+            "en": "Frozen Cocktails",
+            "ko": "프로즌 칵테일(다양)"
+          }
+        ]
+      },
+      "previousAudit": {
+        "name": "ペンギンのいるBAR　池袋",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 1,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": [
+        488
+      ]
     }
   ],
   "previousTotals": {

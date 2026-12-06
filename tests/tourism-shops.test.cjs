@@ -241,8 +241,8 @@ test('recommendations and practical visit notes are separate and generated snaps
       }
     }
   }
-  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 358,
-    '358 active product records retain their image references');
+  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 357,
+    '357 active product records retain their image references');
   assert.equal(textOnlyProductCount, 14, 'reviewed items without images retain their source evidence');
   assert.equal(sourceBackedCount, 143, 'reviewed menu entries retain their official-source records');
   assert.equal(productPhotoCount, 73, '保留审计后仍有独立照片的 73 条菜品');
@@ -253,6 +253,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   assert.equal(migration.changes.filter(c => c.previous.coverRole === 'illustration').length, 9);
   const byName = new Map(data.spots.map(s => [s.name,s]));
   const relocated = new Map(['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).map(r=>[r.name,r.currentName]));
+  relocated.set('BEER VISTA BREWRY','BEER VISTA BREWERY'); // batch45 historical spelling correction
   const retiredEntities = new Set(JSON.parse(source('data/core/tourism_entity_review_batches13_16.json')).records.filter(r=>!r.after || r.action==='replace').map(r=>r.name));
   const deleted = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
   for(const name of deleted) assert.ok(!byName.has(name),name+' must not be active');
@@ -295,7 +296,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     for (const r of JSON.parse(source(`data/core/tourism_menu_review_batch${batch}.json`)).records)
       reconcileNotes(r.name, r.before, r.after);
   }
-  for(const batch of ['06','07','08','09','11','12','13','14','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44']){
+  for(const batch of ['06','07','08','09','11','12','13','14','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45']){
     const review=JSON.parse(source('data/core/tourism_global_staging_g0_g1_g2_'+batch+'.json'));
     for(const r of review.records) reconcileNotes(r.name,r.before,r.after,r.after?.name);
   }
@@ -799,7 +800,7 @@ test('三类观光详情的全部现役记录与四语均不输出外部内容�
     const closed=harness.shop.render({name:'Closed',tags:['food'],businessStatus:'reported_closed',businessStatusSource:'https://example.invalid/notice',menu:[{item:'Old menu',price:'500円'}]});
     assert.match(closed,/dp-visitor-notes--warning/);assert.doesNotMatch(closed,/Old menu/);noVisitorExternal(closed,lang);
   }
-  assert.equal(count,spots.length*4);assert.equal(spots.length,498);
+  assert.equal(count,spots.length*4);assert.equal(spots.length,497);
 });
 test('来源字段保留，交通字段分离，所有公开观光文案不含网址',()=>{
  const {spots}=JSON.parse(source('data/core/tourism_data.json'));
