@@ -1,0 +1,56 @@
+{
+  "batch": "MAP-PARK-02",
+  "reviewedAt": "2026-12-07",
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "https://www.openstreetmap.org/copyright",
+  "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+  "fetchedAt": "2026-09-18T09:32:35.109Z",
+  "scope": "Indicative mapped visitor extent, not a legal boundary or guarantee that each part is accessible. Official pages verify identity; only Higashi-Ayase has a compared published area. Snapshot not live verified.",
+  "selection": "Exact OSM name/ward/id, original coordinate inside polygon, closed rings, official identity, <=12% area difference when comparable area is available.",
+  "records": [
+    {
+      "name": "大橋公園",
+      "id": "way/286996133",
+      "type": "Polygon",
+      "osmAreaM2": 539,
+      "officialArea": null,
+      "points": 8,
+      "parts": 1,
+      "originalCoordinateInside": true,
+      "officialReference": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/oohasi.html"
+    },
+    {
+      "name": "大谷田公園",
+      "id": "way/187894045",
+      "type": "Polygon",
+      "osmAreaM2": 15581,
+      "officialArea": null,
+      "points": 8,
+      "parts": 1,
+      "originalCoordinateInside": true,
+      "officialReference": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/002.html"
+    },
+    {
+      "name": "都立東綾瀬公園",
+      "id": "relation/18529180",
+      "type": "MultiPolygon",
+      "osmAreaM2": 152308,
+      "officialArea": 158969.79,
+      "points": 189,
+      "parts": 20,
+      "originalCoordinateInside": true,
+      "officialReference": "https://tokyo-eastpark.com/parksearch/higashiayase"
+    }
+  ],
+  "deferred": [
+    "葛西臨海公園: original coordinate outside polygon",
+    "伊興遺跡公園: 2373 vs 2716.64 m²",
+    "千住スポーツ公園: 15067 vs 17738.83 m²",
+    "上沼田東公園: 16487 vs 20997.16 m²",
+    "桑袋ビオトープ公園: distinguish total site vs visitor area",
+    "名主の滝公園: reconstruction changes visitor extent",
+    "商店街・遊歩道: require verified endpoints and actual centerlines"
+  ]
+}

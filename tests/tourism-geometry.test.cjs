@@ -109,3 +109,29 @@ test('学園通り的三段真实道路中心线连接为H型，双引擎适配�
     assert.equal(calls.filter(c=>c[0]==='center').length,0);
   }
 });
+
+
+test('第二批公园保持原坐标并使用来源明确的真实范围',()=>{
+  const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const audit=JSON.parse(read('data/core/tourism_geometry_audit_park02.json'));
+  assert.equal(audit.records.length,3);
+  assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);
+  const offline={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),offline);
+  assert.equal(JSON.stringify(offline.window.RAILWAY_TOURISM),JSON.stringify(data));
+  const box={window:{t:k=>k}};vm.runInNewContext(source,box);
+  for(const record of audit.records){
+    const spot=data.spots.find(s=>s.name===record.name);
+    assert.ok(spot&&spot.geometry);
+    assert.equal(spot.geometry.type,record.type);
+    assert.equal(spot.geometrySource.license,'ODbL-1.0');
+    assert.equal(spot.geometrySource.url,'https://www.openstreetmap.org/'+record.id);
+    assert.equal(spot.geometrySource.sourceSnapshot,audit.sourceSnapshot);
+    const polys=record.type==='Polygon'?[spot.geometry.coordinates]:spot.geometry.coordinates;
+    assert.equal(polys.length,record.parts);
+    for(const rings of polys)for(const ring of rings){assert.ok(ring.length>=4);assert.deepEqual(ring[0],ring[ring.length-1]);}
+    const geometry=box.window.TourismDetailCore.buildContext(spot,'').mapGeometry;
+    assert.equal(geometry.type,record.type);
+    for(const engine of ['leaflet','maplibre'])assert.ok(run(engine,geometry).some(c=>c[0]==='bounds'));
+  }
+});
