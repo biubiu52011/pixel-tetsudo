@@ -1,0 +1,211 @@
+{
+  "batch": "G0/G1/G2-50",
+  "asOf": "2026-12-06",
+  "base": "e362424317feb63bb7c537510fc2cf6724f3aa64",
+  "status": "staging_review",
+  "summary": {
+    "locations": 496,
+    "changed": 1,
+    "menu": 367,
+    "official": 153,
+    "unverified": 214,
+    "unverifiedPriced": 17,
+    "visitNotes": 158
+  },
+  "records": [
+    {
+      "index": 388,
+      "name": "ジンジャーエール専門店「孝芳堂」",
+      "before": {
+        "name": "ジンジャーエール専門店「孝芳堂」",
+        "coord": [
+          35.69121865997919,
+          139.74012240276772
+        ],
+        "dist": "市ケ谷駅 徒歩3分",
+        "desc": "市ケ谷駅近くのジンジャーエール専門店。手作りジンジャーシロップが人気。",
+        "tags": [
+          "all",
+          "food",
+          "drink"
+        ],
+        "image": "../images/観光地/ジンジャーエール専門店「孝芳堂」.jpg",
+        "hours": "土日13:00～17:00／月～金休",
+        "name_i18n": {
+          "ja": "孝芳堂",
+          "zh": "孝芳堂",
+          "en": "Kohodo",
+          "ko": "고호도"
+        },
+        "desc_i18n": {
+          "ja": "市ケ谷駅近くのジンジャーエール専門店。手作りジンジャーシロップが人気。",
+          "zh": "市谷站附近的姜汁啤酒专卖店，手工姜糖浆受欢迎。",
+          "en": "A ginger-ale specialty shop near Ichigaya; handmade ginger syrup is popular.",
+          "ko": "이치가야역 생강에일 전문점, 수제 생강 시럽 인기."
+        },
+        "hours_i18n": {
+          "ja": "土日13:00～17:00／月～金休",
+          "zh": "周六日13:00～17:00／周一至周五休息",
+          "en": "Sat–Sun 13:00–17:00 / Closed Mon–Fri",
+          "ko": "토·일 13:00~17:00／월~금 휴무"
+        },
+        "address": "東京都千代田区九段南4-2-3 九段木田ビル101",
+        "menu": [
+          {
+            "item": "甘口ジンジャーエール",
+            "img": "../images/料理/ジンジャーエール専門店「孝芳堂」_0_甘口ジンジャーエール.jpg"
+          },
+          {
+            "item": "辛口ジンジャーエール",
+            "img": "../images/料理/ジンジャーエール専門店「孝芳堂」_1_辛口ジンジャーエール.jpg"
+          },
+          {
+            "item": "ジンジャーエール極辛",
+            "img": "../images/料理/ジンジャーエール専門店「孝芳堂」_2_ジンジャーエール極辛.jpg"
+          },
+          {
+            "item": "ジンジャーシロップ（200ml）",
+            "img": "../images/料理/ジンジャーエール専門店「孝芳堂」_3_ジンジャーシロップ（200ml）.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "甘口ジンジャーエール",
+            "zh": "甜味姜汁汽水",
+            "en": "Sweet ginger ale",
+            "ko": "단맛 진저에일"
+          },
+          {
+            "ja": "辛口ジンジャーエール",
+            "zh": "辛味姜汁汽水",
+            "en": "Dry ginger ale",
+            "ko": "매운맛 진저에일"
+          },
+          {
+            "ja": "ジンジャーエール極辛",
+            "zh": "极辛姜汁汽水",
+            "en": "Extra dry ginger ale",
+            "ko": "극매운 진저에일"
+          },
+          {
+            "ja": "ジンジャーシロップ（200ml）",
+            "zh": "姜汁糖浆（200ml）",
+            "en": "Ginger syrup (200ml)",
+            "ko": "진저 시럽(200ml)"
+          }
+        ]
+      },
+      "sources": [
+        "https://www.drinkkohodo.com/products/gingerale",
+        "https://www.drinkkohodo.com/products/syrup",
+        "https://www.drinkkohodo.com/pages/workshop",
+        "https://prtimes.jp/main/html/rd/p/000000021.000100505.html",
+        "https://tabelog.com/tokyo/A1309/A130904/13283976/",
+        "https://www.drinkkohodo.com/policies/legal-notice"
+      ],
+      "reason": "Official product identities only: three ginger ale flavors and 200 ml syrup. Workshop confirms sweet and spicy drinks served in shop. Operator 2026 press release and Tabelog corroborate weekend hours. Online prices and inventory cannot establish in-store prices or same-day availability; image references retained without re-verification. Correct Chinese ginger ale translation to non-alcoholic soft drink.",
+      "after": {
+        "name": "ジンジャーエール専門店「孝芳堂」",
+        "coord": [
+          35.69121865997919,
+          139.74012240276772
+        ],
+        "dist": "市ケ谷駅 徒歩3分",
+        "desc": "市ケ谷駅近くのジンジャーエール専門店。手作りジンジャーシロップが人気。",
+        "tags": [
+          "all",
+          "food",
+          "drink"
+        ],
+        "image": "../images/観光地/ジンジャーエール専門店「孝芳堂」.jpg",
+        "hours": "土日13:00～17:00／月～金休",
+        "name_i18n": {
+          "ja": "孝芳堂",
+          "zh": "孝芳堂",
+          "en": "Kohodo",
+          "ko": "고호도"
+        },
+        "desc_i18n": {
+          "ja": "市ケ谷駅近くのジンジャーエール専門店。手作りジンジャーシロップが人気。",
+          "zh": "市谷站附近的无酒精姜汁汽水专卖店，手工姜糖浆是特色商品。",
+          "en": "A ginger-ale specialty shop near Ichigaya; handmade ginger syrup is popular.",
+          "ko": "이치가야역 생강에일 전문점, 수제 생강 시럽 인기."
+        },
+        "hours_i18n": {
+          "ja": "土日13:00～17:00／月～金休",
+          "zh": "周六日13:00～17:00／周一至周五休息",
+          "en": "Sat–Sun 13:00–17:00 / Closed Mon–Fri",
+          "ko": "토·일 13:00~17:00／월~금 휴무"
+        },
+        "address": "東京都千代田区九段南4-2-3 九段木田ビル101",
+        "menu": [
+          {
+            "item": "甘口ジンジャーエール",
+            "img": "../images/料理/ジンジャーエール専門店「孝芳堂」_0_甘口ジンジャーエール.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.drinkkohodo.com/products/gingerale",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "辛口ジンジャーエール",
+            "img": "../images/料理/ジンジャーエール専門店「孝芳堂」_1_辛口ジンジャーエール.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.drinkkohodo.com/products/gingerale",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "ジンジャーエール極辛",
+            "img": "../images/料理/ジンジャーエール専門店「孝芳堂」_2_ジンジャーエール極辛.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.drinkkohodo.com/products/gingerale",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "ジンジャーシロップ（200ml）",
+            "img": "../images/料理/ジンジャーエール専門店「孝芳堂」_3_ジンジャーシロップ（200ml）.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.drinkkohodo.com/products/syrup",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "甘口ジンジャーエール",
+            "zh": "甜味姜汁汽水",
+            "en": "Sweet ginger ale",
+            "ko": "단맛 진저에일"
+          },
+          {
+            "ja": "辛口ジンジャーエール",
+            "zh": "辛味姜汁汽水",
+            "en": "Dry ginger ale",
+            "ko": "매운맛 진저에일"
+          },
+          {
+            "ja": "ジンジャーエール極辛",
+            "zh": "极辛姜汁汽水",
+            "en": "Extra dry ginger ale",
+            "ko": "극매운 진저에일"
+          },
+          {
+            "ja": "ジンジャーシロップ（200ml）",
+            "zh": "姜汁糖浆（200ml）",
+            "en": "Ginger syrup (200ml)",
+            "ko": "진저 시럽(200ml)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "店舗は土・日13:00〜17:00（2026年の事業者発表・店舗情報）。公式商品ページで甘口・辛口・極辛と200mlシロップを確認。店舗での甘口・辛口の提供は体験案内にも記載。極辛・シロップの当日店頭在庫と店頭価格は未確認。オンライン価格とは区別する。",
+            "i18n": {
+              "ja": "店舗は土・日13:00〜17:00（2026年の事業者発表・店舗情報）。公式商品ページで甘口・辛口・極辛と200mlシロップを確認。店舗での甘口・辛口の提供は体験案内にも記載。極辛・シロップの当日店頭在庫と店頭価格は未確認。オンライン価格とは区別する。",
+              "zh": "经营方2026年公告及店铺资料显示周六、日13:00–17:00营业。官方商品页确认甜味、辛味、极辛姜汁汽水及200毫升姜糖浆，体验介绍也明确店内提供甜味和辛味。极辛及糖浆当天店内库存、到店价格尚未核实，不以网店价格代替。",
+              "en": "Operator announcements and shop listings in 2026 indicate Saturday and Sunday, 13:00–17:00. Official product pages identify sweet, spicy and extra-spicy ginger ale and 200 ml syrup; the workshop page also confirms sweet and spicy drinks served in the shop. Same-day stock of extra-spicy ale and syrup and in-store prices remain unconfirmed; online prices are not store prices.",
+              "ko": "2026년 운영사 발표 및 매장 정보에 따르면 토·일 13:00~17:00 영업. 공식 상품 페이지에서 단맛·매운맛·극매운맛 진저에일 및 200ml 시럽을 확인했으며 체험 안내에도 매장 단맛·매운맛 제공이 명시됨. 극매운맛과 시럽의 당일 재고 및 매장 가격은 미확인. 온라인 가격과 구분."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
