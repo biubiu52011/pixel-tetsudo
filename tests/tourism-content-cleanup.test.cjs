@@ -25,7 +25,7 @@ const batch14=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_14.json
 function assertArchivedCurrent(r,s) {
  const successor=batch14.records.find(x=>x.name===r.after.name);
  if(successor){assert.deepEqual(successor.before,r.after);if(successor.name==='TEMARU OMUSUBI STAND'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_53.json')).records[0];assert.deepEqual(next.before,successor.after);assert.deepEqual(s,next.after);}else assert.deepEqual(s,successor.after);}
- else assert.deepEqual(s,r.after);
+ else if(r.name==='下町グルメ食堂 勝めし屋'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_60.json')).records[0];assert.deepEqual(next.before,r.after);assert.deepEqual(s,next.after);}else assert.deepEqual(s,r.after);
  assert.deepEqual(r.after.coord,r.before.coord);
  assert.deepEqual(r.after.menu.map(m=>[m.img,m.cover]),r.before.menu.map(m=>[m.img,m.cover]));
 }
@@ -43,7 +43,7 @@ test('batch11 published prices and unsupported legacy prices',()=>{
 test('batch12 primary-source correction and unsupported legacy prices',()=>{
  const archive=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_12.json'));
  const soba=find('SOBA CAFE IKEMORI 赤坂');assert.deepEqual(soba.menu.map(m=>m.price),['1,200円（税込）','1,400円（税込）','1,600円（税込）']);
- const k=find('下町グルメ食堂 勝めし屋');assert.ok(k.menu.every(m=>m.price===undefined&&!m.sourceType));assert.equal(k.fee,undefined);assert.equal(k.fee_i18n,undefined);assert.match(k.hours,/17:00～22:00/);assert.equal(k.menu.length,k.menu_i18n.length);
+ const k=find('下町グルメ食堂 勝めし屋');assert.ok(archive.records.find(r=>r.name===k.name).after.menu.every(m=>m.price===undefined&&!m.sourceType));assert.equal(k.fee,undefined);assert.equal(k.fee_i18n,undefined);assert.match(k.hours,/17:00～22:00/);assert.equal(k.menu.length,k.menu_i18n.length);
  for(const r of archive.records){const s=find(r.name);assertArchivedCurrent(r,s);}
 });
 
@@ -84,7 +84,7 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(data.spots.length,496);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,367);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,176);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,181);
  assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,17);
 });
 
@@ -255,3 +255,5 @@ test('batch49 Cielo Azzurro permanent closure supersedes uncertain batch13 statu
  test('batch58 Higashi-Shinjuku soba identity and delivery boundary',()=>{const r=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_58.json')).records[0],s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu.map(m=>m.cover),r.before.menu.map(m=>m.cover));assert.equal(s.menu.length,s.menu_i18n.length);assert.equal(s.menu[0].sourceType,'official');assert.equal(s.menu[1].sourceType,undefined);assert.ok(s.menu.every(m=>m.price===undefined));assert.equal(Object.keys(s.visitNotes[0].i18n).length,4);});
 
  test('batch59 bakery and Meguro dated menu identity boundaries',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_59.json'));assert.equal(a.records.length,2);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu.map(m=>m.img),r.before.menu.map(m=>m.img));assert.equal(s.menu.length,s.menu_i18n.length);assert.ok(s.menu.every(m=>m.price===undefined));assert.ok(s.visitNotes.every(n=>Object.keys(n.i18n).length===4));}const g=find('gonno bakery market');assert.ok(g.menu.slice(0,2).every(m=>m.sourceType==='official'));assert.ok(g.menu.slice(2).every(m=>m.sourceType===undefined));assert.match(g.visitNotes[0].text,/2022年6月1日/);assert.match(g.address,/2-101/);const m=find('めぐろ三ツ星食堂');assert.ok(m.menu.every(m=>m.sourceType===undefined));assert.match(m.visitNotes[1].text,/2025年4月/);assert.match(m.address,/1F/);});
+
+ test('batch60 Katsumeshiya published tax-inclusive prices',()=>{const r=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_60.json')).records[0],s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>m.price),['1,028円（税込）','1,185円（税込）','1,185円（税込）','1,669円（税込）','1,548円（税込）']);assert.ok(s.menu.every(m=>m.sourceType==='official'&&m.sourceUrl==='https://katumesiya.owst.jp/foods'&&m.verifiedAt==='2026-12-07'));assert.equal(Object.keys(s.visitNotes[0].i18n).length,4);assert.match(s.visitNotes[0].text,/旧公式サイト/);});

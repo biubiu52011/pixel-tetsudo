@@ -31953,34 +31953,54 @@
       "address": "東京都足立区千住中居町28-1",
       "menu": [
         {
-          "item": "ライスカレー",
-          "img": "../images/料理/下町グルメ食堂 勝めし屋_0_ライスカレー.jpg"
+          "item": "カレーライス",
+          "img": "../images/料理/下町グルメ食堂 勝めし屋_0_ライスカレー.jpg",
+          "price": "1,028円（税込）",
+          "sourceType": "official",
+          "sourceUrl": "https://katumesiya.owst.jp/foods",
+          "verifiedAt": "2026-12-07"
         },
         {
           "item": "じゃんじゃん定食",
           "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "price": "1,185円（税込）",
+          "sourceType": "official",
+          "sourceUrl": "https://katumesiya.owst.jp/foods",
+          "verifiedAt": "2026-12-07"
         },
         {
           "item": "豚キムチ定食",
-          "img": "../images/料理/下町グルメ食堂 勝めし屋_2_豚キムチ定食.jpg"
+          "img": "../images/料理/下町グルメ食堂 勝めし屋_2_豚キムチ定食.jpg",
+          "price": "1,185円（税込）",
+          "sourceType": "official",
+          "sourceUrl": "https://katumesiya.owst.jp/foods",
+          "verifiedAt": "2026-12-07"
         },
         {
           "item": "肉ひつまぶし定食",
-          "img": "../images/料理/下町グルメ食堂 勝めし屋_3_肉ひつまぶし定食.jpg"
+          "img": "../images/料理/下町グルメ食堂 勝めし屋_3_肉ひつまぶし定食.jpg",
+          "price": "1,669円（税込）",
+          "sourceType": "official",
+          "sourceUrl": "https://katumesiya.owst.jp/foods",
+          "verifiedAt": "2026-12-07"
         },
         {
-          "item": "ロースカツ定食",
+          "item": "極上ロースカツ定食",
           "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "price": "1,548円（税込）",
+          "sourceType": "official",
+          "sourceUrl": "https://katumesiya.owst.jp/foods",
+          "verifiedAt": "2026-12-07"
         }
       ],
       "menu_i18n": [
         {
-          "ja": "ライスカレー",
+          "ja": "カレーライス",
           "zh": "日式咖喱饭",
-          "en": "Rice curry",
-          "ko": "라이스 카레"
+          "en": "Curry rice",
+          "ko": "카레라이스"
         },
         {
           "ja": "じゃんじゃん定食",
@@ -31996,15 +32016,26 @@
         },
         {
           "ja": "肉ひつまぶし定食",
-          "zh": "肉碎拌饭定食",
-          "en": "Niku hitsumabushi teishoku",
+          "zh": "肉片三吃盖饭定食",
+          "en": "Meat hitsumabushi set meal",
           "ko": "고기 히츠마부시 정식"
         },
         {
-          "ja": "ロースカツ定食",
-          "zh": "炸猪里脊定食",
-          "en": "Roast katsu teishoku",
-          "ko": "로스카츠 정식"
+          "ja": "極上ロースカツ定食",
+          "zh": "特选炸猪里脊定食",
+          "en": "Premium pork loin cutlet set meal",
+          "ko": "특선 등심 돈카츠 정식"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "価格は2026年12月7日に確認した店舗公式料理ページの税込掲載価格（旧公式サイトの価格とは異なる）。店頭価格・提供状況は変更の場合あり。公式店舗案内では全席禁煙、VISA・Mastercard、交通系IC、PayPay等に対応。平日は15:00～17:00中休み。",
+          "i18n": {
+            "ja": "価格は2026年12月7日に確認した店舗公式料理ページの税込掲載価格（旧公式サイトの価格とは異なる）。店頭価格・提供状況は変更の場合あり。公式店舗案内では全席禁煙、VISA・Mastercard、交通系IC、PayPay等に対応。平日は15:00～17:00中休み。",
+            "zh": "价格为2026年12月7日核实的店方菜单含税公开标价（与旧官网不同）；实际店内价格及供应可能变化。官方门店资料显示全席禁烟，支持VISA、Mastercard、交通系IC卡及PayPay等。平日15:00–17:00休息。",
+            "en": "Prices are the tax-inclusive listings checked on the restaurant's official food page on Dec 7, 2026, differing from its older website. In-store prices and availability may change. The official listing states all seats are non-smoking; Visa, Mastercard, transit IC cards and PayPay are accepted. Weekday break 15:00–17:00.",
+            "ko": "가격은 2026년 12월 7일 확인한 매장 공식 요리 페이지의 세금 포함 표시 가격이며 구 공식 사이트와 다르다. 매장 가격과 제공 여부는 변동 가능. 공식 안내상 전석 금연, Visa·Mastercard·교통계 IC·PayPay 등 결제 가능. 평일 15:00~17:00 브레이크 타임."
+          }
         }
       ]
     },

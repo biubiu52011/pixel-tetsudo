@@ -1,0 +1,243 @@
+{
+  "batch": "G0/G1/G2-60",
+  "asOf": "2026-12-07",
+  "base": "929f901924481b90832071d752180f0c60206241",
+  "status": "staging_review",
+  "summary": {
+    "locations": 496,
+    "changed": 1,
+    "menu": 367,
+    "official": 181,
+    "unverified": 186,
+    "unverifiedPriced": 17,
+    "visitNotes": 166
+  },
+  "records": [
+    {
+      "index": 443,
+      "name": "下町グルメ食堂 勝めし屋",
+      "before": {
+        "name": "下町グルメ食堂 勝めし屋",
+        "coord": [
+          35.7498422,
+          139.797978
+        ],
+        "dist": "北千住駅4番出口 徒歩約9分",
+        "desc": "北千住の定食店。豚肉と玉ねぎを炒めたじゃんじゃん焼きと唐揚げを組み合わせたじゃんから定食が名物。弁当や単品の持ち帰りにも対応する。掲載商品や価格は店舗に確認。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+        "hours": "平日10:30～15:00（LO14:45）・17:00～22:00（LO21:45）、土日祝10:30～22:00（LO21:45）、定休日なし",
+        "name_i18n": {
+          "ja": "下町グルメ食堂 勝めし屋",
+          "zh": "下町美食食堂 胜盖饭屋",
+          "en": "Katsumeshiya",
+          "ko": "가츠메시야"
+        },
+        "desc_i18n": {
+          "ja": "北千住の定食店。豚肉と玉ねぎを炒めたじゃんじゃん焼きと唐揚げを組み合わせたじゃんから定食が名物。弁当や単品の持ち帰りにも対応する。掲載商品や価格は店舗に確認。",
+          "zh": "北千住的定食店，特色是猪肉洋葱炒制的酱酱烧与炸鸡组合的定食，也提供便当及单品外带。所列商品及价格请向店家确认。",
+          "en": "A set-meal restaurant in Kitasenju known for jankara, combining stir-fried pork and onions with fried chicken. Bento and individual takeaway dishes are available. Confirm listed items and prices with the restaurant.",
+          "ko": "기타센주의 정식 식당. 돼지고기와 양파를 볶은 잔잔구이와 닭튀김을 함께 내는 잔카라 정식이 대표 메뉴다. 도시락과 단품 포장도 가능하며 상품과 가격은 매장에 확인."
+        },
+        "hours_i18n": {
+          "ja": "平日10:30～15:00（LO14:45）・17:00～22:00（LO21:45）、土日祝10:30～22:00（LO21:45）、定休日なし",
+          "zh": "平日10:30–15:00（最后点餐14:45）、17:00–22:00（21:45）；周末及节假日10:30–22:00（21:45），无固定休息日",
+          "en": "Weekdays 10:30–15:00 (LO 14:45), 17:00–22:00 (LO 21:45); weekends and holidays 10:30–22:00 (LO 21:45); no regular closing day.",
+          "ko": "평일 10:30~15:00(LO14:45), 17:00~22:00(LO21:45), 주말·공휴일 10:30~22:00(LO21:45), 정기 휴무 없음"
+        },
+        "address": "東京都足立区千住中居町28-1",
+        "menu": [
+          {
+            "item": "ライスカレー",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_0_ライスカレー.jpg"
+          },
+          {
+            "item": "じゃんじゃん定食",
+            "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "豚キムチ定食",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_2_豚キムチ定食.jpg"
+          },
+          {
+            "item": "肉ひつまぶし定食",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_3_肉ひつまぶし定食.jpg"
+          },
+          {
+            "item": "ロースカツ定食",
+            "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ライスカレー",
+            "zh": "日式咖喱饭",
+            "en": "Rice curry",
+            "ko": "라이스 카레"
+          },
+          {
+            "ja": "じゃんじゃん定食",
+            "zh": "酱酱烧定食（炒猪肉洋葱）",
+            "en": "Janjan set meal (stir-fried pork and onions)",
+            "ko": "잔잔 정식(돼지고기·양파 볶음)"
+          },
+          {
+            "ja": "豚キムチ定食",
+            "zh": "猪肉泡菜定食",
+            "en": "Pork kimchi teishoku",
+            "ko": "돼지김치 정식"
+          },
+          {
+            "ja": "肉ひつまぶし定食",
+            "zh": "肉碎拌饭定食",
+            "en": "Niku hitsumabushi teishoku",
+            "ko": "고기 히츠마부시 정식"
+          },
+          {
+            "ja": "ロースカツ定食",
+            "zh": "炸猪里脊定食",
+            "en": "Roast katsu teishoku",
+            "ko": "로스카츠 정식"
+          }
+        ]
+      },
+      "sources": [
+        "https://katumesiya.owst.jp/foods",
+        "https://katumesiya.owst.jp/",
+        "https://katsumeshiya.localinfo.jp/pages/2565167/page_201901311637",
+        "https://katumesiya.owst.jp/map"
+      ],
+      "reason": "Official store-managed menu full indexed text confirms five dishes and tax-inclusive published prices; direct menu fetch unavailable, official homepage and access corroborate identity, hours and payment. Older official site shows conflicting prices, not reused. Correct menu names to current listing. No guarantee of in-store price or stock. Images and coordinates unchanged.",
+      "after": {
+        "name": "下町グルメ食堂 勝めし屋",
+        "coord": [
+          35.7498422,
+          139.797978
+        ],
+        "dist": "北千住駅4番出口 徒歩約9分",
+        "desc": "北千住の定食店。豚肉と玉ねぎを炒めたじゃんじゃん焼きと唐揚げを組み合わせたじゃんから定食が名物。弁当や単品の持ち帰りにも対応する。掲載商品や価格は店舗に確認。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+        "hours": "平日10:30～15:00（LO14:45）・17:00～22:00（LO21:45）、土日祝10:30～22:00（LO21:45）、定休日なし",
+        "name_i18n": {
+          "ja": "下町グルメ食堂 勝めし屋",
+          "zh": "下町美食食堂 胜盖饭屋",
+          "en": "Katsumeshiya",
+          "ko": "가츠메시야"
+        },
+        "desc_i18n": {
+          "ja": "北千住の定食店。豚肉と玉ねぎを炒めたじゃんじゃん焼きと唐揚げを組み合わせたじゃんから定食が名物。弁当や単品の持ち帰りにも対応する。掲載商品や価格は店舗に確認。",
+          "zh": "北千住的定食店，特色是猪肉洋葱炒制的酱酱烧与炸鸡组合的定食，也提供便当及单品外带。所列商品及价格请向店家确认。",
+          "en": "A set-meal restaurant in Kitasenju known for jankara, combining stir-fried pork and onions with fried chicken. Bento and individual takeaway dishes are available. Confirm listed items and prices with the restaurant.",
+          "ko": "기타센주의 정식 식당. 돼지고기와 양파를 볶은 잔잔구이와 닭튀김을 함께 내는 잔카라 정식이 대표 메뉴다. 도시락과 단품 포장도 가능하며 상품과 가격은 매장에 확인."
+        },
+        "hours_i18n": {
+          "ja": "平日10:30～15:00（LO14:45）・17:00～22:00（LO21:45）、土日祝10:30～22:00（LO21:45）、定休日なし",
+          "zh": "平日10:30–15:00（最后点餐14:45）、17:00–22:00（21:45）；周末及节假日10:30–22:00（21:45），无固定休息日",
+          "en": "Weekdays 10:30–15:00 (LO 14:45), 17:00–22:00 (LO 21:45); weekends and holidays 10:30–22:00 (LO 21:45); no regular closing day.",
+          "ko": "평일 10:30~15:00(LO14:45), 17:00~22:00(LO21:45), 주말·공휴일 10:30~22:00(LO21:45), 정기 휴무 없음"
+        },
+        "address": "東京都足立区千住中居町28-1",
+        "menu": [
+          {
+            "item": "カレーライス",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_0_ライスカレー.jpg",
+            "price": "1,028円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://katumesiya.owst.jp/foods",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "じゃんじゃん定食",
+            "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+            "coverRole": "shop",
+            "price": "1,185円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://katumesiya.owst.jp/foods",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "豚キムチ定食",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_2_豚キムチ定食.jpg",
+            "price": "1,185円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://katumesiya.owst.jp/foods",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "肉ひつまぶし定食",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_3_肉ひつまぶし定食.jpg",
+            "price": "1,669円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://katumesiya.owst.jp/foods",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "極上ロースカツ定食",
+            "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+            "coverRole": "shop",
+            "price": "1,548円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://katumesiya.owst.jp/foods",
+            "verifiedAt": "2026-12-07"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "カレーライス",
+            "zh": "日式咖喱饭",
+            "en": "Curry rice",
+            "ko": "카레라이스"
+          },
+          {
+            "ja": "じゃんじゃん定食",
+            "zh": "酱酱烧定食（炒猪肉洋葱）",
+            "en": "Janjan set meal (stir-fried pork and onions)",
+            "ko": "잔잔 정식(돼지고기·양파 볶음)"
+          },
+          {
+            "ja": "豚キムチ定食",
+            "zh": "猪肉泡菜定食",
+            "en": "Pork kimchi teishoku",
+            "ko": "돼지김치 정식"
+          },
+          {
+            "ja": "肉ひつまぶし定食",
+            "zh": "肉片三吃盖饭定食",
+            "en": "Meat hitsumabushi set meal",
+            "ko": "고기 히츠마부시 정식"
+          },
+          {
+            "ja": "極上ロースカツ定食",
+            "zh": "特选炸猪里脊定食",
+            "en": "Premium pork loin cutlet set meal",
+            "ko": "특선 등심 돈카츠 정식"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "価格は2026年12月7日に確認した店舗公式料理ページの税込掲載価格（旧公式サイトの価格とは異なる）。店頭価格・提供状況は変更の場合あり。公式店舗案内では全席禁煙、VISA・Mastercard、交通系IC、PayPay等に対応。平日は15:00～17:00中休み。",
+            "i18n": {
+              "ja": "価格は2026年12月7日に確認した店舗公式料理ページの税込掲載価格（旧公式サイトの価格とは異なる）。店頭価格・提供状況は変更の場合あり。公式店舗案内では全席禁煙、VISA・Mastercard、交通系IC、PayPay等に対応。平日は15:00～17:00中休み。",
+              "zh": "价格为2026年12月7日核实的店方菜单含税公开标价（与旧官网不同）；实际店内价格及供应可能变化。官方门店资料显示全席禁烟，支持VISA、Mastercard、交通系IC卡及PayPay等。平日15:00–17:00休息。",
+              "en": "Prices are the tax-inclusive listings checked on the restaurant's official food page on Dec 7, 2026, differing from its older website. In-store prices and availability may change. The official listing states all seats are non-smoking; Visa, Mastercard, transit IC cards and PayPay are accepted. Weekday break 15:00–17:00.",
+              "ko": "가격은 2026년 12월 7일 확인한 매장 공식 요리 페이지의 세금 포함 표시 가격이며 구 공식 사이트와 다르다. 매장 가격과 제공 여부는 변동 가능. 공식 안내상 전석 금연, Visa·Mastercard·교통계 IC·PayPay 등 결제 가능. 평일 15:00~17:00 브레이크 타임."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
