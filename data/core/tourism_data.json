@@ -6194,7 +6194,7 @@
         139.77887
       ],
       "dist": "",
-      "desc": "西新井の鎮守として祀られる氷川神社。水と農の恵みを祈る氷川信仰に連なる。",
+      "desc": "旧西新井村の鎮守。1626年に武蔵一宮氷川神社から素盞嗚尊を勧請したと伝わる。",
       "tags": [
         "all",
         "shrine"
@@ -6203,7 +6203,10 @@
       "bestTime": "日中",
       "hours": "参拝自由（境内）",
       "fee": "無料",
-      "tips": [],
+      "tips": [
+        "環七通りの建設に伴い1967年に境内を整備し、社殿を東向きに変更した。",
+        "近くの西新井大師と合わせて、旧村の寺社を巡ることができる。"
+      ],
       "name_i18n": {
         "ja": "西新井氷川神社",
         "zh": "西新井冰川神社",
@@ -6211,10 +6214,10 @@
         "ko": "니시아라이 히카와 신사"
       },
       "desc_i18n": {
-        "ja": "西新井の鎮守として祀られる氷川神社。水と農の恵みを祈る氷川信仰に連なる。",
-        "zh": "作为西新井守护神社而被祭祀的氷川神社，属于祈愿水利与农作的氷川信仰。",
-        "en": "A Hikawa shrine venerated as Nishiarai's guardian, belonging to the Hikawa faith of water and harvest.",
-        "ko": "니시아라이의 수호신으로 모셔지는 히카와 신사. 물과 농사의 은혜를 비는 히카와 신앙에 닿아 있어요."
+        "ja": "旧西新井村の鎮守。1626年に武蔵一宮氷川神社から素盞嗚尊を勧請したと伝わる。",
+        "zh": "旧西新井村的镇守神社，相传1626年从武藏一宫冰川神社迎请素盏嗚尊。",
+        "en": "Guardian shrine of old Nishiarai village, traditionally founded in 1626 by enshrining Susanoo from Musashi Ichinomiya Hikawa Shrine.",
+        "ko": "옛 니시아라이 마을의 수호 신사로 1626년 무사시 이치노미야 히카와 신사에서 스사노오를 모셔 왔다고 전한다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -6235,10 +6238,22 @@
         "ko": "낮"
       },
       "tips_i18n": {
-        "ja": [],
-        "zh": [],
-        "en": [],
-        "ko": []
+        "ja": [
+          "環七通りの建設に伴い1967年に境内を整備し、社殿を東向きに変更した。",
+          "近くの西新井大師と合わせて、旧村の寺社を巡ることができる。"
+        ],
+        "zh": [
+          "因环七通道路建设，1967年整修院落并将社殿改为朝东。",
+          "可与附近的西新井大师一起游览旧村寺社。"
+        ],
+        "en": [
+          "The shrine grounds were redesigned in 1967 during road construction, and the shrine building was reoriented east.",
+          "Combine a visit with nearby Nishiarai Daishi to explore the old village's religious heritage."
+        ],
+        "ko": [
+          "간나나 도로 건설로 1967년 경내를 정비하고 사전을 동향으로 바꾸었다.",
+          "인근 니시아라이 다이시와 함께 옛 마을의 사찰과 신사를 둘러볼 수 있다."
+        ]
       },
       "address": "東京都足立区西新井本町1-17-32"
     },
@@ -6249,7 +6264,7 @@
         139.79172
       ],
       "dist": "",
-      "desc": "竹の塚六丁目にある神社。足立区史では天照大御神を祭神とする神社として記録されている。",
+      "desc": "天照大神を祀る旧竹塚村の神社。平安時代の天元年間に伊勢神宮から勧請したと伝わる。",
       "tags": [
         "all",
         "shrine"
@@ -6258,7 +6273,10 @@
       "bestTime": "日中",
       "hours": "参拝自由（境内）",
       "fee": "無料",
-      "tips": [],
+      "tips": [
+        "1056年に源頼義が陣を置いたという伝承がある。現存する陣営跡を意味するものではない。",
+        "神社名鑑に1797年の神灯、1800年の水舎、1805年銘の力石が記録される。現存・公開状況は現地で確認する。"
+      ],
       "name_i18n": {
         "ja": "竹塚神社",
         "zh": "竹塚神社",
@@ -6266,10 +6284,10 @@
         "ko": "다케즈카 신사"
       },
       "desc_i18n": {
-        "ja": "竹の塚六丁目にある神社。足立区史では天照大御神を祭神とする神社として記録されている。",
-        "zh": "位于竹之塚六丁目，足立区史记载其祭神为天照大御神。",
-        "en": "A shrine in Takenotsuka 6-chome recorded in Adachi's ward history as enshrining Amaterasu.",
-        "ko": "다케노쓰카 6초메의 신사로 아다치구 역사 기록에는 아마테라스를 제신으로 모신다고 기록되어 있다."
+        "ja": "天照大神を祀る旧竹塚村の神社。平安時代の天元年間に伊勢神宮から勧請したと伝わる。",
+        "zh": "供奉天照大神的旧竹塚村神社，相传平安时代天元年间从伊势神宫迎请分灵。",
+        "en": "A shrine of former Takezuka village dedicated to Amaterasu; tradition traces its origin to Ise Shrine in the Heian Tengen era.",
+        "ko": "아마테라스를 모시는 옛 다케즈카 마을 신사로 헤이안 시대 덴겐 연간에 이세 신궁에서 모셔 왔다고 전한다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -6290,10 +6308,22 @@
         "ko": "낮"
       },
       "tips_i18n": {
-        "ja": [],
-        "zh": [],
-        "en": [],
-        "ko": []
+        "ja": [
+          "1056年に源頼義が陣を置いたという伝承がある。現存する陣営跡を意味するものではない。",
+          "神社名鑑に1797年の神灯、1800年の水舎、1805年銘の力石が記録される。現存・公開状況は現地で確認する。"
+        ],
+        "zh": [
+          "相传1056年源赖义在此驻军，但不代表现存军营遗址。",
+          "神社名鉴记载1797年神灯、1800年水舍、1805年铭文力石；现存及公开情况以现场为准。"
+        ],
+        "en": [
+          "Tradition says Minamoto no Yoriyoshi camped here in 1056; this does not establish that any camp remains survive.",
+          "A shrine directory records a 1797 lantern, 1800 water pavilion and strength stone dated 1805; check their current condition and accessibility on site."
+        ],
+        "ko": [
+          "1056년 미나모토노 요리요시가 진을 쳤다는 전승이 있으나 현존하는 군영 유적을 뜻하지는 않는다.",
+          "신사 명감에는 1797년 신등, 1800년 수사, 1805년 명문의 힘돌이 기록되어 있다. 현존·공개 여부는 현장에서 확인한다."
+        ]
       },
       "address": "東京都足立区竹の塚6-12-1"
     },
@@ -7160,7 +7190,7 @@
         139.8027
       ],
       "dist": "4 min walk",
-      "desc": "千住にある地守稲荷神社。その名のとおり土地を守る稲荷として、地域の暮らしに根づく。",
+      "desc": "千住三丁目の旧日光街道から細い路地に入った先の小さな稲荷社。創建年代や詳しい由緒は未確認。",
       "tags": [
         "all",
         "shrine"
@@ -7170,19 +7200,20 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「北千住駅」から 徒歩4分"
+        "路地の小祠であるため周辺住民の通行を妨げないように参拝する。",
+        "宿場町通りの散策と合わせて訪ねられる。足立三丁目の新道地守稲荷神社とは別の場所。"
       ],
       "name_i18n": {
         "ja": "地守稲荷神社",
         "zh": "地守稻荷神社",
-        "en": "Chimori Inari Shrine",
-        "ko": "치모리 이나리 신사"
+        "en": "Jimori Inari Shrine",
+        "ko": "지모리 이나리 신사"
       },
       "desc_i18n": {
-        "ja": "千住にある地守稲荷神社。その名のとおり土地を守る稲荷として、地域の暮らしに根づく。",
-        "zh": "位于千住的地守稲荷神社。正如其名，作为守护土地的稻荷神社，扎根于地区的生活。",
-        "en": "Jishu Inari Shrine in Senju; true to its name as the Inari who guards the land, it is rooted in local life.",
-        "ko": "센주에 있는 지슈 이나리 신사. 이름 그대로 땅을 지키는 이나리로서 지역 생활에 뿌리내렸어요."
+        "ja": "千住三丁目の旧日光街道から細い路地に入った先の小さな稲荷社。創建年代や詳しい由緒は未確認。",
+        "zh": "千住三丁目旧日光街道窄巷内的小型稻荷神社，创建年代与详细沿革尚未核实。",
+        "en": "A small Inari shrine in an alley off the old Nikko road in Senju 3-chome; its founding date and detailed history remain unverified.",
+        "ko": "센주 3초메의 옛 닛코 가도 골목에 있는 작은 이나리 신사다. 창건 연대와 자세한 유래는 확인되지 않았다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -7204,16 +7235,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「北千住駅」から 徒歩4分"
+          "路地の小祠であるため周辺住民の通行を妨げないように参拝する。",
+          "宿場町通りの散策と合わせて訪ねられる。足立三丁目の新道地守稲荷神社とは別の場所。"
         ],
         "zh": [
-          "北千住站步行4分钟"
+          "参拜窄巷内的小祠时注意不妨碍居民通行。",
+          "可结合宿场町通散步参访，与足立三丁目的新道地守稻荷神社并非同一地点。"
         ],
         "en": [
-          "4 min walk from 北千住 Station"
+          "As this is a small alley shrine, avoid obstructing residents' passage.",
+          "Visit while exploring the old post-town street; distinct from Shindo Jimori Inari Shrine in Adachi 3-chome."
         ],
         "ko": [
-          "北千住역에서 도보 4분"
+          "골목 속 작은 사당이므로 주민 통행을 방해하지 않도록 참배한다.",
+          "숙장 거리 산책과 함께 방문할 수 있다. 아다치 3초메의 신도 지모리 이나리 신사와는 다른 곳이다."
         ]
       },
       "address": "東京都足立区千住3-35"
@@ -7442,7 +7477,7 @@
         139.79184
       ],
       "dist": "17 min walk",
-      "desc": "千住元町に鎮座する神社。千寿七福神めぐりで寿老神を祀る一社として、千住西側の住宅地を巡る信仰の道に位置する。",
+      "desc": "千住元町の鎮守。八幡社と稲荷社に由来すると伝わり、千寿七福神の寿老神を祀る。境内には区登録文化財の感旧碑がある。",
       "tags": [
         "all",
         "shrine"
@@ -7452,19 +7487,20 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "寿老神は長寿を象徴する七福神。大川町氷川神社（布袋尊）や千住神社（恵比寿天）と合わせて巡拝できる。"
+        "感旧碑は1916年建立。荒川放水路の用地買収で先祖伝来の土地を離れた経緯を刻む。区は見学可能としている。",
+        "寿老神は長寿を象徴する。大川町氷川神社や千住神社と合わせて巡拝できる。"
       ],
       "name_i18n": {
         "ja": "元宿神社",
         "zh": "元宿神社",
-        "en": "Motoyado Shrine",
-        "ko": "모토야도 신사"
+        "en": "Motoshuku Shrine",
+        "ko": "모토슈쿠 신사"
       },
       "desc_i18n": {
-        "ja": "千住元町に鎮座する神社。千寿七福神めぐりで寿老神を祀る一社として、千住西側の住宅地を巡る信仰の道に位置する。",
-        "zh": "位于千住元町的神社，是千寿七福神巡拜中供奉寿老神的一站，位于千住西侧住宅区的巡拜路线中。",
-        "en": "A shrine in Senju Motomachi and the Jurojin stop on the Senju Seven Lucky Gods pilgrimage through the western residential district.",
-        "ko": "센주 모토마치의 신사로, 센주 서쪽 주택가를 지나는 칠복신 순례에서 주로진을 모시는 곳이다."
+        "ja": "千住元町の鎮守。八幡社と稲荷社に由来すると伝わり、千寿七福神の寿老神を祀る。境内には区登録文化財の感旧碑がある。",
+        "zh": "千住元町的镇守神社，相传源自八幡社和稻荷社，供奉千寿七福神的寿老神，院内有区登记文化财感旧碑。",
+        "en": "Guardian shrine of Senju Motomachi, traditionally associated with Hachiman and Inari shrines, hosting Jurojin of the Senju Seven Lucky Gods and the ward-registered Kankyūhi monument.",
+        "ko": "센주 모토마치의 수호 신사로 하치만사와 이나리사에서 유래했다고 전한다. 센주 칠복신의 주로진과 구 등록 문화재 간큐히가 있다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -7486,16 +7522,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "寿老神は長寿を象徴する七福神。大川町氷川神社（布袋尊）や千住神社（恵比寿天）と合わせて巡拝できる。"
+          "感旧碑は1916年建立。荒川放水路の用地買収で先祖伝来の土地を離れた経緯を刻む。区は見学可能としている。",
+          "寿老神は長寿を象徴する。大川町氷川神社や千住神社と合わせて巡拝できる。"
         ],
         "zh": [
-          "寿老神象征长寿，可结合供奉布袋尊的大川町冰川神社及供奉惠比寿的千住神社一并巡拜。"
+          "感旧碑建于1916年，记述荒川放水路征地导致离开祖传土地的经过。足立区标注可参观。",
+          "寿老神象征长寿，可与大川町冰川神社及千住神社一并巡拜。"
         ],
         "en": [
-          "Jurojin represents longevity. Combine a visit with Hotei at Okawacho Hikawa Shrine and Ebisu at Senju Shrine."
+          "Erected in 1916, the monument records the loss of ancestral land to the Arakawa floodway project. The ward lists it as open for viewing.",
+          "Jurojin symbolizes longevity; combine a visit with Okawacho Hikawa Shrine and Senju Shrine."
         ],
         "ko": [
-          "주로진은 장수를 상징한다. 호테이를 모시는 오카와초 히카와 신사와 에비스를 모시는 센주 신사와 함께 순례할 수 있다."
+          "1916년 세워진 비석에는 아라카와 방수로 부지 매입으로 조상의 땅을 떠난 사연이 새겨져 있다. 구는 관람 가능하다고 안내한다.",
+          "주로진은 장수를 상징한다. 오카와초 히카와 신사와 센주 신사도 함께 순례할 수 있다."
         ]
       },
       "address": "東京都足立区千住元町33-4"
@@ -9140,7 +9180,7 @@
         139.79779
       ],
       "dist": "7 min walk",
-      "desc": "千住中居町にある浄土真宗系の寺。千邑山と号し、下町の路地裏に静かにたたずむ。都会の喧騒を離れ、心静かに参拝できる。",
+      "desc": "千住中居町の千邑山常護寺。寺院資料では浄土宗の尼寺・常護庵に始まり、1850年に浄土真宗へ転宗したとされる。",
       "tags": [
         "all",
         "shrine",
@@ -9151,7 +9191,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "京成本線「千住大橋駅」から 徒歩7分"
+        "寺伝では日光東照宮の法要に向かう大名らの休息に使われたとされる。",
+        "本堂内部や墓地の自由見学は未確認。施設利用は寺院に確認する。"
       ],
       "name_i18n": {
         "ja": "常護寺",
@@ -9160,10 +9201,10 @@
         "ko": "조고지"
       },
       "desc_i18n": {
-        "ja": "千住中居町にある浄土真宗系の寺。千邑山と号し、下町の路地裏に静かにたたずむ。都会の喧騒を離れ、心静かに参拝できる。",
-        "zh": "位于千住中居町的净土真宗系寺院。山号千邑山，静静坐落于老街小巷深处，可远离都市喧嚣静心参拜。",
-        "en": "A Jodo-Shinshu-related temple in Senju-Nakai-cho, titled Sennyuyama, tucked quietly in an old-town back alley — a calm place to pray away from the bustle.",
-        "ko": "센주나카이초에 있는 정토진종계 사찰. 산호는 센뉴산이며 옛 시가지 골목에 조용히 자리해요. 번잡함을 벗어나 마음 가라앉히고 참배할 수 있어요."
+        "ja": "千住中居町の千邑山常護寺。寺院資料では浄土宗の尼寺・常護庵に始まり、1850年に浄土真宗へ転宗したとされる。",
+        "zh": "千住中居町的千邑山常护寺，据寺院资料前身为净土宗尼寺常护庵，1850年改宗净土真宗。",
+        "en": "Jogo-ji in Senju Nakai-cho began as a Jodo-school nunnery, Jogo-an, and changed to Jodo Shinshu in 1850 according to temple records.",
+        "ko": "센주나카이초의 센뉴산 조고지다. 사찰 자료에 따르면 정토종 비구니 사찰 조고안에서 시작해 1850년 정토진종으로 전종했다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -9185,16 +9226,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "京成本線「千住大橋駅」から 徒歩7分"
+          "寺伝では日光東照宮の法要に向かう大名らの休息に使われたとされる。",
+          "本堂内部や墓地の自由見学は未確認。施設利用は寺院に確認する。"
         ],
         "zh": [
-          "千住大橋站步行7分钟"
+          "据寺传，前往日光东照宫参加法会的大名等曾在此休息。",
+          "本堂内部及墓地能否自由参观尚未核实，设施使用请向寺院确认。"
         ],
         "en": [
-          "7 min walk from 千住大橋 Station"
+          "Temple tradition records that lords travelling to ceremonies at Nikko Toshogu rested here.",
+          "Unrestricted access to the hall and cemetery is unverified; confirm access with the temple."
         ],
         "ko": [
-          "千住大橋역에서 도보 7분"
+          "사찰 전승에는 닛코 도쇼구 법요로 향하던 다이묘 등이 쉬어 갔다고 한다.",
+          "본당 내부와 묘지의 자유 관람 여부는 확인되지 않았다. 시설 이용은 사찰에 확인한다."
         ]
       },
       "address": "東京都足立区千住中居町2-3"

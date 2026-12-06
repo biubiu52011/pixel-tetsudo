@@ -4,6 +4,15 @@
 
 # Pixel Tetsudo 工程进度
 
+### 2026-12-07 — 观光内容治理第九批
+
+- 5处四语介绍、10条指南；修正地守及元宿英文/韩文读音，元宿采用区文化财页面读音。三套数据同步、字段范围和四语数量断言通过。五张现有JPEG实际打开查看，元宿有Tripadvisor水印，需授权明确的替换图；地守、常護寺未独立同角度核验。保留坐标、地图、图片路径及营业信息；未验收浏览器。第八批ff8dbd1 CI/CD成功。剩余足立寺社0–1条指南：无。
+- 西新井氷川神社 https://tesshow.jp/adachi/shrine_nishiarai_hikawa.html
+- 竹塚神社 https://tesshow.jp/adachi/shrine_take_take.html https://adeac.jp/adachi-city-kusei-lib/texthtml/d00010/ct000543/ht002230
+- 地守稲荷神社 https://sanpo-nikki.com/shrine/senju_jimoriinari/ https://hotokami.jp/area/tokyo/Hkrmy/Hkrmytm/Drkyy/164448/
+- 元宿神社 https://www.city.adachi.tokyo.jp/bunka/chiikibunka/bgunkazai_kankyuhi.html
+- 常護寺 https://www.tesshow.jp/adachi/temple_senju_jogo.html
+
 ### 2026-12-07 — 观光内容治理第八批（関原・六月・堀之内・六町ほか）
 
 - 更新7处寺社四语介绍和14条指南，其中西加平神社、六町神社原指南为空。依据区史引用、区博物馆史迹地图、江北地域学习中心、神社官网及地方报道，区分传说、历史记录与当前公开状态。西加平神社门牌（数据库1-1-36、2020年报道1-1-39）、六町神社历次迁建位置需独立坐标核验，暂保留现有地址与坐标。三套数据一致性、字段范围与四语数量断言通过；JPEG文件7/7，未核验实际图像内容或浏览器渲染。第七批b693d9a CI/CD成功。按地址和寺社标签筛选剩余0–1条指南：西新井氷川神社、竹塚神社、地守稲荷神社、元宿神社、常護寺。
