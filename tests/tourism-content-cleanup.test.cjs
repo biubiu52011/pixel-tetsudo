@@ -84,7 +84,7 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(data.spots.length,496);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,367);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,190);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,192);
  assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,17);
 });
 
@@ -168,8 +168,8 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
  });
 
  test('batch30 store-managed lunch menu and corrected Kitasenju hours',()=>{
- const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_30.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
- const f=find('キッチンフライパン');assert.match(f.hours,/12:00～14:00/);assert.match(f.hours,/水・日曜休/);assert.ok(f.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.price.includes('税込')));const s=find('STAND BY ME');assert.match(s.hours,/21:00/);assert.ok(s.menu.every(m=>m.price===undefined));const k=find('らーめん 桔梗と空');assert.match(k.address,/サンモール千住1F/);assert.match(k.hours,/17:30～21:30/);assert.ok(k.menu.every(m=>m.price===undefined));
+ const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_30.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);if(r.name==='らーめん 桔梗と空'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_67.json')).records[0];assert.deepEqual(r.after,next.before);assert.deepEqual(s,next.after);}else assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
+ const f=find('キッチンフライパン');assert.match(f.hours,/12:00～14:00/);assert.match(f.hours,/水・日曜休/);assert.ok(f.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.price.includes('税込')));const s=find('STAND BY ME');assert.match(s.hours,/21:00/);assert.ok(s.menu.every(m=>m.price===undefined));const k=find('らーめん 桔梗と空');assert.match(k.address,/サンモール千住1F/);assert.match(k.hours,/11:00～21:00/);assert.ok(k.menu.every(m=>m.price===undefined));
  });
 
  test('batch31 official Sushi Yoshi sets, Kikusushi and Nagami access',()=>{
@@ -269,3 +269,5 @@ test('batch49 Cielo Azzurro permanent closure supersedes uncertain batch13 statu
  test('batch65 Fujimaru drink identity and Kome limited menu dates',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_65.json'));assert.equal(a.records.length,2);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.deepEqual(s.menu.map(m=>m.price),r.before.menu.map(m=>m.price));assert.equal(Object.keys(s.visitNotes.at(-1).i18n).length,4);}const f=find('清澄白河フジマル醸造所');assert.equal(f.menu[0].sourceType,'official');assert.equal(f.menu[0].price,undefined);assert.equal(f.menu[1].sourceType,undefined);const k=find('獣肉酒家　米とサーカス');assert.ok(k.menu.slice(0,2).every(m=>m.sourceType===undefined));assert.match(k.visitNotes.at(-1).text,/10月12日.*8月30日/);});
 
  test('batch66 mandatory KiKi reservations and AREUM franchise boundary',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_66.json'));assert.equal(a.records.length,2);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu,r.before.menu);assert.deepEqual(s.menu_i18n,r.before.menu_i18n);assert.ok(s.visitNotes.every(n=>Object.keys(n.i18n).length===4));}const k=find('KiKi北千住');assert.match(k.visitNotes[0].text,/2026年4月から事前予約制/);assert.match(k.visitNotes[0].text,/当日・直前予約も可/);const b=find('AREUM BAGEL 北千住店');assert.match(b.desc,/フランチャイズ/);assert.match(b.visitNotes.at(-1).text,/他店舗/);assert.match(b.visitNotes[0].text,/参考価格/);assert.equal(b.menu[1].price,'570円');});
+
+ test('batch67 Senju Kotobukicho ramen identities and published hours',()=>{const r=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_67.json')).records[0],s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu_i18n,r.before.menu_i18n);assert.deepEqual(s.menu.map(m=>m.cover),r.before.menu.map(m=>m.cover));assert.ok(s.menu.slice(0,2).every(m=>m.sourceType==='official'&&m.sourceUrl.includes('13304939')));assert.ok(s.menu.slice(2).every(m=>m.sourceType===undefined));assert.ok(s.menu.every(m=>m.price===undefined));assert.match(s.hours,/11:00～21:00/);assert.equal(Object.keys(s.visitNotes.at(-1).i18n).length,4);assert.match(s.visitNotes.at(-1).text,/21:30/);});

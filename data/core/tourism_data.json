@@ -28862,7 +28862,7 @@
         "food"
       ],
       "image": "../images/観光地/らーめん 桔梗と空.jpg",
-      "hours": "火～土 11:00～15:00／17:30～21:30、日11:00～16:00（LO各15分前）／月・第2・4火曜休（掲載情報）",
+      "hours": "火～土11:00～21:00、日11:00～16:00（L.O.15分前、スープ切れ終了）／月・第2・4火曜休（旧情報と相違あり）",
       "name_i18n": {
         "ja": "らーめん 桔梗と空",
         "zh": "拉面 桔梗与空",
@@ -28876,22 +28876,28 @@
         "ko": "2019년 니시아라이에서 창업해 2024년 12월 기타센주로 이전한 라멘집. 담백한 간장과 진한 니보시 육수가 대표 메뉴이며 마제소바와 츠케멘도 제공한다."
       },
       "hours_i18n": {
-        "ja": "火～土 11:00～15:00／17:30～21:30、日11:00～16:00（LO各15分前）／月・第2・4火曜休（掲載情報）",
-        "zh": "周二至六11:00–15:00／17:30–21:30，周日11:00–16:00（各时段结束前15分钟最后点单）；周一及第二、四个周二休（公开资料）",
-        "en": "Tue–Sat 11:00–15:00 / 17:30–21:30; Sun 11:00–16:00; last orders 15 min before each close; closed Mon and 2nd/4th Tue, per listing.",
-        "ko": "화~토 11:00~15:00 / 17:30~21:30, 일 11:00~16:00(각 마감 15분 전 LO) / 월·둘째·넷째 화요일 휴무(공개 정보)"
+        "ja": "火～土11:00～21:00、日11:00～16:00（L.O.15分前、スープ切れ終了）／月・第2・4火曜休（旧情報と相違あり）",
+        "zh": "周二至六11:00–21:00，周日11:00–16:00（提前15分钟停止点单，汤底售罄即止）；周一及第二、四个周二休（与旧资料不同）",
+        "en": "Tue–Sat 11:00–21:00; Sun 11:00–16:00 (last order 15 min earlier; until soup runs out); closed Mon and 2nd/4th Tue (older listings differ).",
+        "ko": "화~토 11:00~21:00, 일 11:00~16:00(마감 15분 전 주문 종료, 육수 소진 시 종료) / 월·둘째·넷째 화요일 휴무(기존 정보와 다름)"
       },
       "address": "東京都足立区千住寿町2-17 サンモール千住1F",
       "menu": [
         {
           "item": "桔梗（淡麗醤油らーめん）",
           "cover": "../images/観光地/らーめん 桔梗と空.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13304939/",
+          "verifiedAt": "2026-12-07"
         },
         {
           "item": "空（濃厚煮干しらーめん）",
           "cover": "../images/観光地/らーめん 桔梗と空.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13304939/",
+          "verifiedAt": "2026-12-07"
         },
         {
           "item": "味玉らーめん",
@@ -28938,6 +28944,15 @@
             "zh": "不可预约；据公开资料支持现金与足立Pay，不支持其他银行卡、电子钱包及二维码支付。现行菜单、价格与营业时间请提前确认。",
             "en": "No reservations. Cash and Adachi Pay per listing; other card, e-money and QR payments not accepted. Confirm current menu, prices and hours before visiting.",
             "ko": "예약 불가. 공개 정보상 현금과 아다치페이 가능, 기타 카드·전자화폐·QR 결제 불가. 현재 메뉴·가격·영업시간은 방문 전 확인."
+          }
+        },
+        {
+          "text": "千住寿町店の店舗PRで淡麗醤油・濃厚煮干しの2種類を確認。味玉らーめん・リゾットは店舗投稿の検索索引に記載があるが、取得した写真ページ本文と差があるため未確認のまま。店舗掲載は火～土11:00～21:00、日11:00～16:00（L.O.15分前、スープ切れ終了）、従来の中休み・21:30閉店情報とは異なるため来店前に確認。足立区の禁煙店一覧にも掲載。",
+          "i18n": {
+            "ja": "千住寿町店の店舗PRで淡麗醤油・濃厚煮干しの2種類を確認。味玉らーめん・リゾットは店舗投稿の検索索引に記載があるが、取得した写真ページ本文と差があるため未確認のまま。店舗掲載は火～土11:00～21:00、日11:00～16:00（L.O.15分前、スープ切れ終了）、従来の中休み・21:30閉店情報とは異なるため来店前に確認。足立区の禁煙店一覧にも掲載。",
+            "zh": "千住寿町店的店方介绍确认清爽酱油及浓厚煮干两款拉面。味玉拉面和烩饭虽见于店方投稿的搜索索引，但与直接读取的图片页面不一致，暂不核验。门店公开营业时间为周二至六11:00–21:00、周日11:00–16:00（提前15分钟停止点单，汤底售罄即止），与旧午休及21:30闭店记录不同，出发前请确认。足立区禁烟店目录亦有收录。",
+            "en": "The Senju Kotobukicho shop's own listing confirms its light shoyu and rich niboshi ramen. Ajitama ramen and risotto remain unverified because indexed shop photo captions differ from the retrieved photo page. Listed hours are Tue–Sat 11:00–21:00 and Sun 11:00–16:00 (last order 15 minutes before closing; closes when soup runs out), differing from older split hours and a 21:30 close; confirm before visiting. Listed by Adachi City as nonsmoking.",
+            "ko": "센주 고토부키초점의 매장 소개에서 담백 간장 및 진한 니보시 라멘 두 종류를 확인했다. 아지타마 라멘과 리소토는 매장 게시물 검색 색인과 직접 확인한 사진 페이지가 달라 미확인으로 유지한다. 안내 영업시간은 화~토 11:00~21:00, 일 11:00~16:00(마감 15분 전 주문 종료, 육수 소진 시 종료)로 기존 중간 휴식 및 21:30 마감 정보와 달라 방문 전 확인 필요. 아다치구 금연 매장 목록에도 등재되어 있다."
           }
         }
       ]
