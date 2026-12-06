@@ -335,7 +335,29 @@
       "floorGuideSources": [
         "https://www.lumine.ne.jp/kitasenju/floorguide/",
         "https://www.lumine.ne.jp/kitasenju/information/"
-      ]
+      ],
+      "tips": [
+        "駅直結のため乗換え時の立ち寄りに便利。食品売場は持ち帰りの惣菜や菓子、8階は食事や書籍探しに利用できる。",
+        "売場ごとに営業時間が異なる。飲食店のラストオーダーや店舗の位置は公式フロアガイドで確認する。"
+      ],
+      "tips_i18n": {
+        "ja": [
+          "駅直結のため乗換え時の立ち寄りに便利。食品売場は持ち帰りの惣菜や菓子、8階は食事や書籍探しに利用できる。",
+          "売場ごとに営業時間が異なる。飲食店のラストオーダーや店舗の位置は公式フロアガイドで確認する。"
+        ],
+        "zh": [
+          "与车站直连，适合换乘期间顺路购物；食品区可购买熟食及甜点，8楼可用餐或逛书店。",
+          "各楼层及店铺营业时间不同，餐厅最后点单时间和店铺位置以官方楼层导览为准。"
+        ],
+        "en": [
+          "Connected to the station for easy stops between trains; browse takeaway food and sweets, or visit level 8 for dining and books.",
+          "Opening times vary by floor and shop. Check the official floor guide for locations and restaurant last orders."
+        ],
+        "ko": [
+          "역과 연결되어 환승 중 들르기 편리하다. 식품 매장에서 포장 음식과 과자를 구매하고 8층에서 식사나 책을 찾을 수 있다.",
+          "층과 매장별 영업시간이 다르다. 매장 위치와 식당 마지막 주문 시간은 공식 층별 안내를 확인한다."
+        ]
+      }
     },
     {
       "name": "北千住丸井 (Marui)",
@@ -622,7 +644,29 @@
         "https://www.0101.co.jp/084/info/",
         "https://www.0101.co.jp/084/facility/",
         "https://www.0101.co.jp/084/access/"
-      ]
+      ],
+      "tips": [
+        "9階はレストランフロア。10・11階には足立区文化芸術劇場シアター1010があり、観劇と食事を組み合わせられる。",
+        "1階のコインロッカーはマルイ閉店後に取り出せない。夜の公演を観る場合は荷物の預け先に注意する。"
+      ],
+      "tips_i18n": {
+        "ja": [
+          "9階はレストランフロア。10・11階には足立区文化芸術劇場シアター1010があり、観劇と食事を組み合わせられる。",
+          "1階のコインロッカーはマルイ閉店後に取り出せない。夜の公演を観る場合は荷物の預け先に注意する。"
+        ],
+        "zh": [
+          "9楼为餐厅区，10及11楼为足立区文化艺术剧场THEATRE1010，可结合观剧与用餐。",
+          "1楼投币式储物柜在丸井闭店后无法取物，观看夜间演出时需留意行李寄存地点。"
+        ],
+        "en": [
+          "Level 9 is the restaurant floor; levels 10 and 11 house Adachi's THEATRE1010, allowing a meal and performance on the same visit.",
+          "First-floor Marui lockers cannot be accessed after the store closes. Plan luggage storage if attending an evening performance."
+        ],
+        "ko": [
+          "9층은 식당가이며 10·11층에는 아다치구 문화예술극장 시어터1010이 있어 식사와 공연 관람을 함께 즐길 수 있다.",
+          "1층 마루이 코인 로커는 폐점 후 짐을 꺼낼 수 없다. 저녁 공연을 관람할 경우 짐 보관 장소에 유의한다."
+        ]
+      }
     },
     {
       "name": "千住街の駅",
@@ -5733,7 +5777,7 @@
         139.79071
       ],
       "dist": "3 min walk",
-      "desc": "足立区の科学体験・子育て支援複合施設。大型遊具や体験型展示、プラネタリウムが楽しめる。",
+      "desc": "こども未来創造館と西新井文化ホールからなる体験型複合施設。大型ネット遊具、クライミング、工作、プラネタリウムなどを楽しめる。",
       "tags": [
         "all",
         "museum",
@@ -5750,10 +5794,10 @@
         "ko": "갤럭시티 (과학 체험관)"
       },
       "desc_i18n": {
-        "ja": "足立区の科学体験・子育て支援複合施設。大型遊具や体験型展示、プラネタリウムが楽しめる。",
-        "zh": "足立区的科学体验・育儿支援综合设施。可体验大型游乐设施、互动展品和天象馆。",
-        "en": "A public science and cultural facility in Adachi with interactive exhibits, large play equipment and a planetarium.",
-        "ko": "아다치구의 과학·문화 체험 복합시설로, 체험형 전시와 대형 놀이기구, 플라네타륨을 즐길 수 있다."
+        "ja": "こども未来創造館と西新井文化ホールからなる体験型複合施設。大型ネット遊具、クライミング、工作、プラネタリウムなどを楽しめる。",
+        "zh": "由儿童未来创造馆与西新井文化大厅组成的体验型综合设施，可体验大型网状游具、攀岩、手工制作及天象馆。",
+        "en": "An interactive complex combining the Children's Future Creation Hall and Nishiarai Cultural Hall, with a large climbing net, climbing wall, crafts and planetarium.",
+        "ko": "어린이 미래창조관과 니시아라이 문화홀로 구성된 체험형 복합시설로 대형 그물 놀이시설, 클라이밍, 공작, 플라네타륨 등을 즐길 수 있다."
       },
       "hours_i18n": {
         "ja": "9:00～21:30（こども体験エリアは18:00まで）。2027年2月末で改修休館、2030年5月再開予定",
@@ -5876,7 +5920,34 @@
           "sourceType": "official",
           "verifiedAt": "2026-12-05"
         }
-      ]
+      ],
+      "tips": [
+        "スペースあすれちっくは直径17m、高さ10mの3層ネット遊具。当日整理券制で靴下が必要。未就学児は保護者同伴。",
+        "まるちたいけんドームは星空解説や全天周映像を上映する。番組別の対象年齢・料金・受付方法を確認する。",
+        "大規模改修に伴い2027年3月1日から2030年4月30日まで休館予定。再開は2030年5月予定。"
+      ],
+      "tips_i18n": {
+        "ja": [
+          "スペースあすれちっくは直径17m、高さ10mの3層ネット遊具。当日整理券制で靴下が必要。未就学児は保護者同伴。",
+          "まるちたいけんドームは星空解説や全天周映像を上映する。番組別の対象年齢・料金・受付方法を確認する。",
+          "大規模改修に伴い2027年3月1日から2030年4月30日まで休館予定。再開は2030年5月予定。"
+        ],
+        "zh": [
+          "Space Athletic是直径17米、高10米的三层网状游具，需当日领取整理券并穿袜子，学龄前儿童须由监护人陪同。",
+          "天象馆提供星空解说及全天域影像，需确认各场次适龄范围、收费与领票方式。",
+          "因大型改修，预计2027年3月1日至2030年4月30日休馆，2030年5月重开。"
+        ],
+        "en": [
+          "Space Athletics is a three-level net structure, 17 m across and 10 m high. Obtain a same-day timed ticket, wear socks, and accompany preschool children.",
+          "The Multi-Experience Dome offers astronomy talks and full-dome films; check age guidance, fees and ticketing for each show.",
+          "Major renovation is scheduled to close the complex from March 1, 2027 through April 30, 2030, with reopening planned for May 2030."
+        ],
+        "ko": [
+          "스페이스 애슬레틱은 지름 17m, 높이 10m의 3층 그물 놀이시설이다. 당일 정리권과 양말이 필요하며 미취학 아동은 보호자 동반이 필수다.",
+          "멀티 체험 돔은 별자리 해설과 전천 영상 등을 상영한다. 프로그램별 대상 연령, 요금과 접수 방법을 확인한다.",
+          "대규모 개수로 2027년 3월 1일부터 2030년 4월 30일까지 휴관하며 2030년 5월 재개 예정이다."
+        ]
+      }
     },
     {
       "name": "大谷田温泉明神の湯",
@@ -5885,7 +5956,7 @@
         139.84763
       ],
       "dist": "",
-      "desc": "足立区大谷田にある天然温泉の日帰り施設。露天風呂やサウナを備え、区民の憩いの場となっている。",
+      "desc": "大谷田にある日帰り温泉。地下約1300mから湧くナトリウム塩化物強塩泉を使用し、露天風呂、サウナ、食事処を備える。宿泊施設ではない。",
       "tags": [
         "all",
         "play"
@@ -5900,10 +5971,10 @@
         "ko": "오타니다 온천 묘진노유"
       },
       "desc_i18n": {
-        "ja": "足立区大谷田にある天然温泉の日帰り施設。露天風呂やサウナを備え、区民の憩いの場となっている。",
-        "zh": "位于足立区谷田的天然温泉日归设施。配有露天浴池与桑拿，是市民休闲之所。",
-        "en": "A day-trip natural hot-spot facility in Oyata, Adachi Ward, with an outdoor bath and sauna popular with locals.",
-        "ko": "아다치구 오야타에 있는 천연 온천 당일치기 시설. 노천탕과 사우나를 갖춘 지역 주민의 쉼터이다."
+        "ja": "大谷田にある日帰り温泉。地下約1300mから湧くナトリウム塩化物強塩泉を使用し、露天風呂、サウナ、食事処を備える。宿泊施設ではない。",
+        "zh": "位于大谷田的日归温泉，使用地下约1300米涌出的氯化钠强盐泉，设露天浴池、桑拿及餐厅，不提供住宿。",
+        "en": "A day-use bathhouse in Oyata drawing sodium-chloride-rich spring water from around 1,300 m underground, with outdoor baths, sauna and dining. No overnight accommodation.",
+        "ko": "오야타의 당일 온천으로 지하 약 1,300m에서 솟는 나트륨 염화물 강염천을 이용한다. 노천탕, 사우나, 식당이 있으며 숙박은 불가하다."
       },
       "hours_i18n": {
         "ja": "9:00～23:00（最終入館22:30・毎月第3火曜休）",
@@ -5969,7 +6040,29 @@
           "ko": "오토 로울류 사우나"
         }
       ],
-      "recommendationReviewedAt": "2026-11-03"
+      "recommendationReviewedAt": "2026-11-03",
+      "tips": [
+        "露天風呂やサウナの利用後は休憩や食事も楽しめる。入館料に含まれる範囲と追加料金は公式料金表を確認する。",
+        "毎月第3火曜日が休館日（祝日の場合は翌日）。設備点検などによる変更もあるため来館前に公式のお知らせを確認する。"
+      ],
+      "tips_i18n": {
+        "ja": [
+          "露天風呂やサウナの利用後は休憩や食事も楽しめる。入館料に含まれる範囲と追加料金は公式料金表を確認する。",
+          "毎月第3火曜日が休館日（祝日の場合は翌日）。設備点検などによる変更もあるため来館前に公式のお知らせを確認する。"
+        ],
+        "zh": [
+          "泡露天温泉或桑拿后可休息和用餐，入馆费涵盖项目及额外收费以官方价目表为准。",
+          "每月第三个星期二休馆，遇节假日顺延至次日；设备检修可能造成临时调整，出发前查看官方公告。"
+        ],
+        "en": [
+          "After bathing or sauna, visitors can relax or dine. Check the official price list for inclusions and extras.",
+          "Normally closed on the third Tuesday of each month (the next day if a public holiday); check official notices for maintenance-related changes."
+        ],
+        "ko": [
+          "노천탕이나 사우나 이용 후 휴식과 식사를 즐길 수 있다. 입장료 포함 항목과 추가 요금은 공식 요금표를 확인한다.",
+          "매월 셋째 화요일 휴관하며 공휴일이면 다음 날 쉰다. 설비 점검에 따른 변경 가능성이 있어 방문 전 공식 공지를 확인한다."
+        ]
+      }
     },
     {
       "name": "足立区立郷土博物館",
@@ -18382,7 +18475,7 @@
         139.836846
       ],
       "dist": "千代田線 北綾瀬駅 徒歩9分",
-      "desc": "1952年創業、日本唯一のサイレント映画専門会社。1000作品超のライブラリーを持ち、無声映画鑑賞会も開催。",
+      "desc": "1952年設立の無声映画専門会社。古典映画フィルムのほか写真、ポスター、映写機、弁士の録音などを保存し、上映や資料利用に関する事業を行う。",
       "tags": [
         "all",
         "shopping"
@@ -18402,10 +18495,10 @@
         "ko": "마쓰다 에이가사"
       },
       "desc_i18n": {
-        "ja": "1952年創業、日本唯一のサイレント映画専門会社。1000作品超のライブラリーを持ち、無声映画鑑賞会も開催。",
-        "zh": "创业于1952年、日本唯一的默片专门公司，藏书超1000部，也举办无声电影鉴赏会。",
-        "en": "Founded in 1952, Japan's only silent-film company, with a library of 1,000+ titles and live silent-film screenings.",
-        "ko": "1952년 창업, 일본 유일 무성영화 전문 회사. 1,000작품 넘는 장서를 갖추고 무성영화 감상회도 개최."
+        "ja": "1952年設立の無声映画専門会社。古典映画フィルムのほか写真、ポスター、映写機、弁士の録音などを保存し、上映や資料利用に関する事業を行う。",
+        "zh": "1952年成立的无声电影专业公司，保存经典影片、照片、海报、放映机及活动辩士录音等，开展放映与资料利用业务。",
+        "en": "A silent-film specialist founded in 1952, preserving classic films, stills, posters, projectors and benshi recordings, and supporting screenings and archive use.",
+        "ko": "1952년 설립된 무성영화 전문 회사로 고전 영화 필름, 사진, 포스터, 영사기, 변사 녹음 등을 보존하고 상영 및 자료 활용 사업을 한다."
       },
       "hours_i18n": {
         "ja": "10:00～18:00（土・日・祭日休）",
@@ -18430,7 +18523,29 @@
             "ko": "혼자서도 시사실을 대관 가능."
           }
         }
-      ]
+      ],
+      "tips": [
+        "ここは会社所在地であり、常設の一般公開博物館とは確認できていない。資料閲覧や試写室利用は事前に問い合わせる。",
+        "無声映画は弁士による語りや伴奏付きで上映されることがある。一般向け上映会は開催会場と日程を個別に確認する。"
+      ],
+      "tips_i18n": {
+        "ja": [
+          "ここは会社所在地であり、常設の一般公開博物館とは確認できていない。資料閲覧や試写室利用は事前に問い合わせる。",
+          "無声映画は弁士による語りや伴奏付きで上映されることがある。一般向け上映会は開催会場と日程を個別に確認する。"
+        ],
+        "zh": [
+          "此处为公司所在地，未确认其为常设对公众开放的博物馆；查阅资料或使用试映室需提前咨询。",
+          "无声电影有时配有活动辩士现场解说及伴奏，公众放映活动须单独确认会场和日期。"
+        ],
+        "en": [
+          "This is the company's address, not a verified walk-in museum. Contact the company before arranging archive or screening-room access.",
+          "Silent films may be screened with live benshi narration and musical accompaniment. Check venue and date for public screenings separately."
+        ],
+        "ko": [
+          "이곳은 회사 소재지이며 상설 공개 박물관으로 확인되지 않았다. 자료 열람 및 시사실 이용은 사전에 문의한다.",
+          "무성영화는 변사의 해설이나 반주와 함께 상영되기도 한다. 일반 대상 상영회는 개최 장소와 일정을 따로 확인한다."
+        ]
+      }
     },
     {
       "name": "東京スパイスハウス",

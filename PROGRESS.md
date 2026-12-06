@@ -4,6 +4,15 @@
 
 # Pixel Tetsudo 工程进度
 
+### 2026-12-07 — 观光内容治理第十批（体验设施・电影・站楼）
+
+- 更新5处景点四语指南11条，其中3处重写四语介绍，2处商场保留已有介绍与楼层导览。明确ギャラクシティ整理券、袜子及2027-03-01至2030-04-30计划休馆；明神の湯日归属性与节假日休馆顺延；マツダ映画社不能视为免预约公共博物馆；丸井夜间剧场观众寄存限制。保留既有基本信息、地图、坐标、分类、菜单、楼层及图片路径。5张JPEG实际打开，主体与名称类别相符，未独立验证每张照片拍摄地点及授权，不替换图片。三份数据一致、仅5处内容字段变更、四语数量断言通过。第九批34841e2 CI/CD成功。后续转向餐饮与购物短文本及长篇转载文案治理，另行补图与图片授权审计。
+- ギャラクシティ https://www.galaxcity.jp/facilities/space-athletics.html https://www.galaxcity.jp/future-creation-hall/multi-experience-dome/ https://www.galaxcity.jp/news/20260403-008634.html
+- 大谷田温泉明神の湯 https://dormy-hotels.com/spa/myoujin/faq.php
+- マツダ映画社 https://www.matsudafilm.com/matsuda/b_pages/bj.html
+- LUMINE 北千住 https://www.lumine.ne.jp/kitasenju/floorguide/ https://www.lumine.ne.jp/kitasenju/restaurant/
+- 北千住丸井 https://www.0101.co.jp/084/info/ https://www.t1010.jp/html/news/faq.html
+
 ### 2026-12-07 — 观光内容治理第九批
 
 - 5处四语介绍、10条指南；修正地守及元宿英文/韩文读音，元宿采用区文化财页面读音。三套数据同步、字段范围和四语数量断言通过。五张现有JPEG实际打开查看，元宿有Tripadvisor水印，需授权明确的替换图；地守、常護寺未独立同角度核验。保留坐标、地图、图片路径及营业信息；未验收浏览器。第八批ff8dbd1 CI/CD成功。剩余足立寺社0–1条指南：无。
