@@ -631,7 +631,7 @@
         139.801642
       ],
       "dist": "4 min walk",
-      "desc": "古民家を改装した観光案内所。無料で地図がもらえるし、スタッフのおじさんが色々親切に教えてくれる。散歩の起点に最適。",
+      "desc": "宿場町通りにある観光案内・休憩施設。千住宿の歴史をたどる街歩きの途中に立ち寄り、地域の散策資料や催しの情報を集められる。",
       "tags": [
         "history",
         "all"
@@ -640,9 +640,8 @@
       "hours": "9:00～17:00（火曜定休）",
       "fee": "無料",
       "tips": [
-        "無料地図あり",
-        "散歩の起点に最適",
-        "伝統的な民家改装の建物"
+        "散策用の地図や地域イベントのパンフレットが用意されている。",
+        "日光街道版と奥州街道版の千住宿御宿場印を販売。御宿場印帳も取り扱う。"
       ],
       "name_i18n": {
         "ja": "千住街の駅",
@@ -651,10 +650,10 @@
         "ko": "센주 마치노에키"
       },
       "desc_i18n": {
-        "ja": "古民家を改装した観光案内所。無料で地図がもらえるし、スタッフのおじさんが色々親切に教えてくれる。散歩の起点に最適。",
-        "zh": "传统民居改建的观光案内所。可以免费拿地图，工作人员大叔会很亲切地介绍各种信息。适合作为散步起点。",
-        "en": "A tourist info center renovated from an old folk house. You can get free maps, and the staff are genuinely helpful. A great starting point for a walk.",
-        "ko": "고택을 개조한 관광안내소. 무료로 지도를 받을 수 있고 직원분들이 친절하게 알려주세요. 산책 시작점으로 최적이에요."
+        "ja": "宿場町通りにある観光案内・休憩施設。千住宿の歴史をたどる街歩きの途中に立ち寄り、地域の散策資料や催しの情報を集められる。",
+        "zh": "宿场町通上的旅游咨询及休息设施，可在探访千住宿历史的途中获取街区散步资料和活动信息。",
+        "en": "A visitor information and rest centre on Shukubamachi-dori, offering local walking resources and event information for exploring historic Senju.",
+        "ko": "슈쿠바마치도리에 있는 관광 안내·휴식 시설로, 옛 센주 숙장을 둘러보며 산책 자료와 행사 정보를 얻을 수 있다."
       },
       "hours_i18n": {
         "ja": "9:00～17:00（火曜定休）",
@@ -670,24 +669,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "無料地図あり",
-          "散歩の起点に最適",
-          "伝統的な民家改装の建物"
+          "散策用の地図や地域イベントのパンフレットが用意されている。",
+          "日光街道版と奥州街道版の千住宿御宿場印を販売。御宿場印帳も取り扱う。"
         ],
         "zh": [
-          "有免费地图",
-          "最适合作为散步起点",
-          "传统民居改建的建筑"
+          "提供街区散步地图及当地活动宣传册。",
+          "出售日光街道版与奥州街道版千住宿御宿场印，以及专用收藏册。"
         ],
         "en": [
-          "Free maps available",
-          "Perfect as a starting point for walks",
-          "Building renovated from a traditional folk house"
+          "Walking maps and local event leaflets are available.",
+          "Collectible Senju post-town seals for the Nikko and Oshu routes and their albums are sold here."
         ],
         "ko": [
-          "무료 지도 있음",
-          "산책 시작점으로 최적",
-          "전통 민가를 개조한 건물"
+          "산책 지도와 지역 행사 안내 책자를 제공한다.",
+          "닛코 가도판과 오슈 가도판 센주 숙장 기념 인장 및 수집책을 판매한다."
         ]
       },
       "address": "東京都足立区千住3-69"
@@ -699,7 +694,7 @@
         139.80175
       ],
       "dist": "5 min walk",
-      "desc": "江戸時代は日光街道の宿場町だった通り。今でも老舗の菓子屋や昭和レトロな居酒屋が残っていて、歩いているだけでタイムスリップした気分になれる。",
+      "desc": "江戸から日光・奥州へ向かう街道の第一宿として1625年に整備された千住宿の旧街道沿いにある商店街。現在も商店と歴史的建築が混在し、宿場から商業地へ発展した千住の面影をたどれる。",
       "tags": [
         "all",
         "shopping",
@@ -708,12 +703,12 @@
       ],
       "image": "../images/観光地/宿場町通り商店街.jpg",
       "bestTime": "昼～夜",
-      "hours": "各店異なる（概ね10:00～22:00）",
+      "hours": "店舗ごとに異なる",
       "fee": "無料（自由散策）",
       "tips": [
-        "江戸時代の日光街道宿場町",
-        "老舗と昭和レトロな居酒屋",
-        "夕方以降が雰囲気あり"
+        "散策の起点には千住街の駅が便利。地図を入手して旧街道沿いの史跡を巡れる。",
+        "北側には旧地すき紙問屋の横山家住宅が残る。個人宅のため外観のみ見学する。",
+        "和菓子店などの個人商店もあり、旧街道の散策と買い物を組み合わせられる。"
       ],
       "name_i18n": {
         "ja": "宿場町通り商店街",
@@ -722,16 +717,16 @@
         "ko": "슈쿠바마치도리 상점가"
       },
       "desc_i18n": {
-        "ja": "江戸時代は日光街道の宿場町だった通り。今でも老舗の菓子屋や昭和レトロな居酒屋が残っていて、歩いているだけでタイムスリップした気分になれる。",
-        "zh": "江户时代是日光街道的驿站町。现在还保留着老字号点心店和昭和复古居酒屋，光是走一走就有种穿越时空的感觉。",
-        "en": "This street was a post town on the Nikko Kaido during the Edo period. Long-established sweet shops and Showa-era retro izakayas still line the road — walking through feels like a time slip.",
-        "ko": "에도 시대에는 닛코 가이도의 역참 마을이었던 거리. 지금도 노포 과자점과 쇼와 레트로 이자카야가 남아있어 걷기만 해도 타임슬립하는 기분이 들어요."
+        "ja": "江戸から日光・奥州へ向かう街道の第一宿として1625年に整備された千住宿の旧街道沿いにある商店街。現在も商店と歴史的建築が混在し、宿場から商業地へ発展した千住の面影をたどれる。",
+        "zh": "位于1625年设立的千住宿旧街道沿线，这里曾是从江户前往日光及奥州的第一宿。如今商铺与历史建筑并存，见证千住从驿站发展为商业区的历程。",
+        "en": "A shopping street along the former highway through Senju, established in 1625 as the first post town from Edo toward Nikko and Oshu. Shops and surviving historic buildings reflect its evolution into a commercial district.",
+        "ko": "1625년 에도에서 닛코·오슈로 향하는 첫 숙장으로 정비된 센주 옛 가도변 상점가다. 상점과 역사적 건축물이 공존해 숙장에서 상업지로 발전한 모습을 살펴볼 수 있다."
       },
       "hours_i18n": {
-        "ja": "各店異なる（概ね10:00～22:00）",
-        "zh": "各店不同（大致10:00～22:00）",
-        "en": "Varies by store（approximately10:00～22:00）",
-        "ko": "점포마다 상이（대략10:00～22:00）"
+        "ja": "店舗ごとに異なる",
+        "zh": "各店不同",
+        "en": "Varies by store",
+        "ko": "점포마다 다름"
       },
       "fee_i18n": {
         "ja": "無料（自由散策）",
@@ -747,24 +742,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "江戸時代の日光街道宿場町",
-          "老舗と昭和レトロな居酒屋",
-          "夕方以降が雰囲気あり"
+          "散策の起点には千住街の駅が便利。地図を入手して旧街道沿いの史跡を巡れる。",
+          "北側には旧地すき紙問屋の横山家住宅が残る。個人宅のため外観のみ見学する。",
+          "和菓子店などの個人商店もあり、旧街道の散策と買い物を組み合わせられる。"
         ],
         "zh": [
-          "江户时代日光街道的驿站町",
-          "老字号和昭和复古居酒屋",
-          "傍晚以后更有氛围"
+          "可从千住街之站领取地图，再沿旧街道探访史迹。",
+          "北侧保存着旧再生纸批发商横山家住宅，属于私人住宅，仅可从外部参观。",
+          "沿线有和菓子店等个体商铺，可将旧街道散步与购物结合。"
         ],
         "en": [
-          "Edo-period post town on the Nikko Kaido",
-          "Long-established shops and Showa-retro izakayas",
-          "Atmospheric from evening onward"
+          "Start at Senju Machi no Eki for a map of historic sites along the old highway.",
+          "The former recycled-paper merchant's Yokoyama residence survives to the north. View only the exterior of this private home.",
+          "Independent shops, including Japanese confectioners, make it possible to combine a historic walk with shopping."
         ],
         "ko": [
-          "에도 시대 닛코 가이도의 역참 마을",
-          "노포와 쇼와 레트로 이자카야",
-          "저녁 이후 분위기 좋음"
+          "센주 마치노에키에서 지도를 받아 옛 가도변 사적을 둘러볼 수 있다.",
+          "북쪽에는 옛 재생지 도매상 요코야마가 주택이 남아 있다. 개인 주택이므로 외관만 관람한다.",
+          "화과자점 등 개인 상점이 있어 옛 가도 산책과 쇼핑을 함께 즐길 수 있다."
         ]
       },
       "address": "東京都足立区千住3-76",
@@ -777,7 +772,7 @@
         139.802139
       ],
       "dist": "6 min walk",
-      "desc": "江戸後期に建てられた貴重な家屋。正門の柱には、江戸末期の戦争でついたという日本刀の斬り傷が今も残っている。外観だけでも見る価値あり。",
+      "desc": "江戸後期の商家建築で、屋号「松屋」として地すき紙（再生紙）の卸売を営んだ横山家の住宅。1936年に改修されたものの、千住宿の商業を支えた屋敷の構えを今に伝える。",
       "tags": [
         "history",
         "all"
@@ -787,10 +782,10 @@
       "hours": "外観のみ公開（内部非公開）",
       "fee": "無料（外観）",
       "tips": [
-        "江戸後期の貴重な建物",
-        "正門の柱に日本刀の斬り傷",
-        "宿場町通から徒歩すぐ",
-        "区有形文化財"
+        "江戸時代後期の商家らしい幅約16mの建物と瓦屋根は、通りから外観を観察できる。",
+        "上野戦争から逃れた彰義隊士の刀傷が柱に残るが、自由に見学できるとは限らない。",
+        "現在も個人宅のため内部非公開。公道からの見学に限り、敷地へ入らない。",
+        "足立区の登録有形民俗文化財。かつて再生紙を梅田・本木などから仕入れ、日本橋方面へ卸していた。"
       ],
       "name_i18n": {
         "ja": "横山家住宅",
@@ -799,10 +794,10 @@
         "ko": "요코야마 가옥"
       },
       "desc_i18n": {
-        "ja": "江戸後期に建てられた貴重な家屋。正門の柱には、江戸末期の戦争でついたという日本刀の斬り傷が今も残っている。外観だけでも見る価値あり。",
-        "zh": "江户后期建造的珍贵建筑。正门柱子上至今还留着江户末期战争中日本刀砍过的伤痕。光是看外观就值得一去。",
-        "en": "A valuable house built in the late Edo period. The front gate pillar still bears sword cuts from a battle at the end of the Edo era. Worth seeing even just from the outside.",
-        "ko": "에도 후기에 지어진 귀중한 가옥. 정문 기둥에는 에도 말기 전쟁으로 생긴 일본도 칼자국이 아직 남아있어요. 외관만 봐도 볼 가치가 있어요."
+        "ja": "江戸後期の商家建築で、屋号「松屋」として地すき紙（再生紙）の卸売を営んだ横山家の住宅。1936年に改修されたものの、千住宿の商業を支えた屋敷の構えを今に伝える。",
+        "zh": "江户后期的商家建筑，横山家曾以「松屋」为商号经营再生纸批发。虽于1936年改修，仍保留昔日支撑千住宿商业的住宅格局。",
+        "en": "A late-Edo merchant residence of the Yokoyama family, who traded recycled paper under the name Matsuya. Renovated in 1936, it preserves the form of a house that supported Senju's commerce.",
+        "ko": "에도 후기 상가 건축으로, 마쓰야라는 상호로 재생지 도매업을 하던 요코야마가의 주택이다. 1936년 개수되었지만 센주 상업을 지탱한 옛 저택의 형태가 남아 있다."
       },
       "hours_i18n": {
         "ja": "外観のみ公開（内部非公開）",
@@ -824,28 +819,28 @@
       },
       "tips_i18n": {
         "ja": [
-          "江戸後期の貴重な建物",
-          "正門の柱に日本刀の斬り傷",
-          "宿場町通から徒歩すぐ",
-          "区有形文化財"
+          "江戸時代後期の商家らしい幅約16mの建物と瓦屋根は、通りから外観を観察できる。",
+          "上野戦争から逃れた彰義隊士の刀傷が柱に残るが、自由に見学できるとは限らない。",
+          "現在も個人宅のため内部非公開。公道からの見学に限り、敷地へ入らない。",
+          "足立区の登録有形民俗文化財。かつて再生紙を梅田・本木などから仕入れ、日本橋方面へ卸していた。"
         ],
         "zh": [
-          "江户后期的珍贵建筑",
-          "正门柱子上有日本刀的砍伤痕迹",
-          "从宿场町通步行即到",
-          "区有形文化财产"
+          "约16米宽的建筑及瓦屋顶体现江户后期商家特色，可从道路观察外观。",
+          "柱上留有上野战争败走的彰义队士所留刀痕，但不保证可自由看到。",
+          "目前仍为私人住宅，内部不公开；仅从公共道路参观，不进入宅地。",
+          "属于足立区登记有形民俗文化财，过去从梅田、本木等地收购再生纸，批发至日本桥一带。"
         ],
         "en": [
-          "Valuable late-Edo period building",
-          "Sword cuts on the front gate pillar",
-          "Short walk from Shukuba-machi Street",
-          "Ward tangible cultural property"
+          "The roughly 16-metre-wide façade and tiled roof illustrate late-Edo merchant architecture and can be viewed from the street.",
+          "A pillar bears a sword mark attributed to a fleeing Shogitai member after the Battle of Ueno, but it is not necessarily visible to visitors.",
+          "It remains a private residence: the interior is closed. Stay on public streets and do not enter the property.",
+          "A registered ward folk cultural property; the merchant once sourced recycled paper from Umeda and Motoki and supplied the Nihonbashi area."
         ],
         "ko": [
-          "에도 후기의 귀중한 건물",
-          "정문 기둥에 일본도 칼자국",
-          "슈쿠바마치 거리에서 도보 바로",
-          "구 유형 문화재"
+          "폭 약 16m의 건물과 기와지붕은 에도 후기 상가의 특징으로 길에서 외관을 볼 수 있다.",
+          "우에노 전투에서 패주한 쇼기타이 대원이 남긴 칼자국이 기둥에 있으나 자유롭게 볼 수 있다고 단정할 수 없다.",
+          "현재도 개인 주택으로 내부 비공개다. 공공도로에서만 관람하고 사유지에 들어가지 않는다.",
+          "아다치구 등록 유형민속문화재로, 과거 우메다·모토키 등지의 재생지를 매입해 니혼바시 방면에 공급했다."
         ]
       },
       "address": "東京都足立区千住4-28-1"
@@ -7262,7 +7257,7 @@
         139.79631
       ],
       "dist": "7 min walk",
-      "desc": "千住宮元町に鎮座する千住神社。街なかにあって、地域の氏神として静かに佇む。",
+      "desc": "稲荷神社と氷川神社を1873年に合祀した神社で、1915年に現在の名称となった。戦災後の1958年に社殿が再建され、境内には千住の歴史を伝える石碑や富士塚が残る。",
       "tags": [
         "all",
         "shrine"
@@ -7272,7 +7267,9 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "京成本線「千住大橋駅」から 徒歩7分"
+        "富士塚は1922年に築かれ、1936年に現在の場所へ移された区登録有形民俗文化財。",
+        "1866年建立の芭蕉句碑には秋風を詠んだ句が刻まれている。",
+        "千寿七福神では恵比寿天を祀る。正月の巡拝や御朱印の実施日はその年の案内を確認。"
       ],
       "name_i18n": {
         "ja": "千住神社",
@@ -7281,10 +7278,10 @@
         "ko": "센주 신사"
       },
       "desc_i18n": {
-        "ja": "千住宮元町に鎮座する千住神社。街なかにあって、地域の氏神として静かに佇む。",
-        "zh": "坐落于千住宫元町的千住神社。身处街中，作为地区的氏神静静矗立。",
-        "en": "Senju Shrine in Senju Miyamotocho stands amid the town as the neighborhood's quiet ujigami.",
-        "ko": "센주 미야모토초에 자리한 센주 신사. 거리 한가운데서 지역의 우지가미로 조용히 서 있어요."
+        "ja": "稲荷神社と氷川神社を1873年に合祀した神社で、1915年に現在の名称となった。戦災後の1958年に社殿が再建され、境内には千住の歴史を伝える石碑や富士塚が残る。",
+        "zh": "1873年由稻荷神社与冰川神社合祀而成，1915年改为现名。战后于1958年重建社殿，境内保留反映千住历史的石碑与富士塚。",
+        "en": "Formed by merging Inari and Hikawa shrines in 1873 and renamed in 1915, the shrine was rebuilt in 1958 after wartime destruction. Its grounds preserve historic monuments and a Fujizuka mound.",
+        "ko": "1873년 이나리 신사와 히카와 신사를 합사하고 1915년 현재 이름으로 바뀌었다. 전쟁 피해 뒤 1958년 사전을 재건했으며 경내에는 비석과 후지즈카가 남아 있다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -7306,16 +7303,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "京成本線「千住大橋駅」から 徒歩7分"
+          "富士塚は1922年に築かれ、1936年に現在の場所へ移された区登録有形民俗文化財。",
+          "1866年建立の芭蕉句碑には秋風を詠んだ句が刻まれている。",
+          "千寿七福神では恵比寿天を祀る。正月の巡拝や御朱印の実施日はその年の案内を確認。"
         ],
         "zh": [
-          "千住大橋站步行7分钟"
+          "富士塚建于1922年，1936年迁至现址，为区登记有形民俗文化财。",
+          "1866年建立的芭蕉俳句碑刻有吟咏秋风的俳句。",
+          "在千寿七福神巡拜中供奉惠比寿，正月巡拜及御朱印安排请查看当年公告。"
         ],
         "en": [
-          "7 min walk from 千住大橋 Station"
+          "The Fujizuka, built in 1922 and relocated in 1936, is a registered ward folk cultural property.",
+          "A Basho monument erected in 1866 bears a verse about the autumn wind.",
+          "This shrine represents Ebisu in the Senju Seven Lucky Gods pilgrimage; check annual New Year notices for seal and pilgrimage dates."
         ],
         "ko": [
-          "千住大橋역에서 도보 7분"
+          "후지즈카는 1922년 조성되어 1936년 현재 위치로 옮겨진 구 등록 유형민속문화재다.",
+          "1866년에 세운 바쇼 구비에는 가을바람을 읊은 하이쿠가 새겨져 있다.",
+          "센주 칠복신 순례에서는 에비스를 모신다. 새해 순례와 고슈인 일정은 해당 연도 안내를 확인한다."
         ]
       },
       "address": "東京都足立区千住宮元町24-1"
@@ -7327,7 +7332,7 @@
         139.79184
       ],
       "dist": "17 min walk",
-      "desc": "千住元町にある元宿神社。地域の鎮守として、古くから氏子に守られてきた。",
+      "desc": "千住元町に鎮座する神社。千寿七福神めぐりで寿老神を祀る一社として、千住西側の住宅地を巡る信仰の道に位置する。",
       "tags": [
         "all",
         "shrine"
@@ -7337,7 +7342,7 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "つくばエクスプレス「北千住駅」から 徒歩17分"
+        "寿老神は長寿を象徴する七福神。大川町氷川神社（布袋尊）や千住神社（恵比寿天）と合わせて巡拝できる。"
       ],
       "name_i18n": {
         "ja": "元宿神社",
@@ -7346,10 +7351,10 @@
         "ko": "모토야도 신사"
       },
       "desc_i18n": {
-        "ja": "千住元町にある元宿神社。地域の鎮守として、古くから氏子に守られてきた。",
-        "zh": "位于千住元町的元宿神社。作为地区的守护神社，自古以来受氏子们守护。",
-        "en": "Motoyado Shrine in Senju Motomachi has long been cared for by its parishioners as the local guardian.",
-        "ko": "센주 모토마치에 있는 모토야도 신사. 지역의 수호신으로 오래전부터 신자들에게 지켜져 왔어요."
+        "ja": "千住元町に鎮座する神社。千寿七福神めぐりで寿老神を祀る一社として、千住西側の住宅地を巡る信仰の道に位置する。",
+        "zh": "位于千住元町的神社，是千寿七福神巡拜中供奉寿老神的一站，位于千住西侧住宅区的巡拜路线中。",
+        "en": "A shrine in Senju Motomachi and the Jurojin stop on the Senju Seven Lucky Gods pilgrimage through the western residential district.",
+        "ko": "센주 모토마치의 신사로, 센주 서쪽 주택가를 지나는 칠복신 순례에서 주로진을 모시는 곳이다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -7371,16 +7376,16 @@
       },
       "tips_i18n": {
         "ja": [
-          "つくばエクスプレス「北千住駅」から 徒歩17分"
+          "寿老神は長寿を象徴する七福神。大川町氷川神社（布袋尊）や千住神社（恵比寿天）と合わせて巡拝できる。"
         ],
         "zh": [
-          "北千住站步行17分钟"
+          "寿老神象征长寿，可结合供奉布袋尊的大川町冰川神社及供奉惠比寿的千住神社一并巡拜。"
         ],
         "en": [
-          "17 min walk from 北千住 Station"
+          "Jurojin represents longevity. Combine a visit with Hotei at Okawacho Hikawa Shrine and Ebisu at Senju Shrine."
         ],
         "ko": [
-          "北千住역에서 도보 17분"
+          "주로진은 장수를 상징한다. 호테이를 모시는 오카와초 히카와 신사와 에비스를 모시는 센주 신사와 함께 순례할 수 있다."
         ]
       },
       "address": "東京都足立区千住元町33-4"
@@ -8504,7 +8509,7 @@
         139.79628
       ],
       "dist": "2 min walk",
-      "desc": "足立区千住にある美術館。日本画や工芸品を中心に展示し、無料で気軽に鑑賞できる。",
+      "desc": "2006年開館の工芸美術館。佐藤千壽の収集品を基盤とし、中国・日本・西アジアなどの陶磁器を中心に、仏像、茶の湯釜、漆器なども収蔵する。",
       "tags": [
         "all",
         "museum"
@@ -8512,9 +8517,11 @@
       "image": "../images/観光地/石洞美術館.jpg",
       "bestTime": "日中",
       "hours": "10:00～17:00（入館は16:30まで・月曜休館）",
-      "fee": "無料",
+      "fee": "一般500円・学生300円（小学生以下・65歳以上・障害者手帳所持者は無料、条件あり）",
       "tips": [
-        "京成本線「千住大橋駅」から 徒歩2分"
+        "所蔵品の中心は世界各地の陶磁器。中国・明末の古染付も特色あるコレクションで、展示内容は展覧会ごとに変わる。",
+        "六角形の平面と銅板屋根を持つ建物も見どころ。",
+        "車椅子用トイレと貸出用車椅子1台がある。展示室のスロープやエレベーター利用については事前相談ができる。"
       ],
       "name_i18n": {
         "ja": "石洞美術館",
@@ -8523,10 +8530,10 @@
         "ko": "세키도 미술관"
       },
       "desc_i18n": {
-        "ja": "足立区千住にある美術館。日本画や工芸品を中心に展示し、無料で気軽に鑑賞できる。",
-        "zh": "位于足立区千住的美术馆。以日本画和工艺品展示为主，可免费轻松欣赏。",
-        "en": "A museum in Senju, Adachi Ward, focusing on Japanese paintings and crafts, free to visit.",
-        "ko": "아다치구 센주에 있는 미술관. 일본화와 공예품을 중심으로 전시하며 무료로 부담 없이 감상할 수 있어요."
+        "ja": "2006年開館の工芸美術館。佐藤千壽の収集品を基盤とし、中国・日本・西アジアなどの陶磁器を中心に、仏像、茶の湯釜、漆器なども収蔵する。",
+        "zh": "2006年开馆的工艺美术馆，以佐藤千寿收藏为基础，主要收藏中国、日本及西亚等地陶瓷，并收藏佛像、茶釜、漆器等。",
+        "en": "An art and craft museum opened in 2006, based on the collection of Senju Sato. It focuses on ceramics from China, Japan, West Asia and elsewhere, alongside Buddhist sculpture, tea kettles and lacquerware.",
+        "ko": "2006년 개관한 공예 미술관으로 사토 센주의 수집품을 기반으로 중국·일본·서아시아 등의 도자기와 불상, 다도 솥, 칠기 등을 소장한다."
       },
       "hours_i18n": {
         "ja": "10:00～17:00（入館は16:30まで・月曜休館）",
@@ -8535,10 +8542,10 @@
         "ko": "10:00~17:00 (최종 입장 16:30, 월요일 휴관)"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "免费",
-        "en": "Free",
-        "ko": "무료"
+        "ja": "一般500円・学生300円（小学生以下・65歳以上・障害者手帳所持者は無料、条件あり）",
+        "zh": "普通500日元、学生300日元（小学生及以下、65岁以上、持残障证者免费，适用条件以馆方为准）",
+        "en": "Adults ¥500; students ¥300 (free for elementary-age and younger, age 65+, and disability certificate holders, conditions apply)",
+        "ko": "일반 500엔·학생 300엔(초등학생 이하·65세 이상·장애인 수첩 소지자 무료, 조건 있음)"
       },
       "bestTime_i18n": {
         "ja": "日中",
@@ -8548,16 +8555,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "京成本線「千住大橋駅」から 徒歩2分"
+          "所蔵品の中心は世界各地の陶磁器。中国・明末の古染付も特色あるコレクションで、展示内容は展覧会ごとに変わる。",
+          "六角形の平面と銅板屋根を持つ建物も見どころ。",
+          "車椅子用トイレと貸出用車椅子1台がある。展示室のスロープやエレベーター利用については事前相談ができる。"
         ],
         "zh": [
-          "千住大橋站步行2分钟"
+          "藏品以世界各地陶瓷为主，中国明末古染付青花瓷也是特色收藏；展品随展览更换。",
+          "六边形平面及铜板屋顶的建筑外观亦是一处看点。",
+          "设有无障碍卫生间及1台借用轮椅，展厅坡道及电梯使用可提前咨询。"
         ],
         "en": [
-          "2 min walk from 千住大橋 Station"
+          "Ceramics from around the world form the core collection, including late-Ming blue-and-white wares; displays change with each exhibition.",
+          "The hexagonal building plan and copper roof are also architectural highlights.",
+          "An accessible restroom and one loan wheelchair are available. Contact the museum in advance about ramps or lift access."
         ],
         "ko": [
-          "千住大橋역에서 도보 2분"
+          "세계 각지의 도자기가 중심이며 명말 고소메쓰케도 특징적인 소장품이다. 전시 내용은 기획전마다 달라진다.",
+          "육각형 평면과 동판 지붕을 갖춘 건물도 볼거리다.",
+          "휠체어용 화장실과 대여 휠체어 한 대가 있다. 전시실 경사로와 엘리베이터 이용은 사전에 문의할 수 있다."
         ]
       },
       "address": "東京都足立区千住橋戸町23"
@@ -8639,7 +8654,7 @@
         139.79994
       ],
       "dist": "12 min walk",
-      "desc": "千住大川町にある大川町氷川神社。氷川信仰の神社として、地域の人々に慕われている。",
+      "desc": "1294年に川田耕地で創建されたと伝わる神社。荒川放水路の開削に伴い1913年に現在地へ移され、境内には水路整備と製紙業に関わる記念物が残る。",
       "tags": [
         "all",
         "shrine"
@@ -8649,7 +8664,9 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "ＪＲ常磐線「北千住駅」から 徒歩12分"
+        "紙すき碑は1843年の再生紙生産に関わる区登録有形文化財。",
+        "初代千住新橋の親柱と1905年の用水整備を記念する千住新渠の碑が残る。",
+        "富士塚は放水路工事に伴い移された文化財。千寿七福神では布袋尊を祀る。"
       ],
       "name_i18n": {
         "ja": "大川町氷川神社",
@@ -8658,10 +8675,10 @@
         "ko": "오카와초 히카와 신사"
       },
       "desc_i18n": {
-        "ja": "千住大川町にある大川町氷川神社。氷川信仰の神社として、地域の人々に慕われている。",
-        "zh": "位于千住大川町的大川町氷川神社。作为氷川信仰的神社，深受地区人们仰慕。",
-        "en": "Okawacho Hikawa Shrine in Senju Okawacho is an approachable Hikawa shrine admired by the area.",
-        "ko": "센주 오카와초에 있는 오카와초 히카와 신사. 히카와 신앙의 신사로서 지역 사람들이 따르는 곳이에요."
+        "ja": "1294年に川田耕地で創建されたと伝わる神社。荒川放水路の開削に伴い1913年に現在地へ移され、境内には水路整備と製紙業に関わる記念物が残る。",
+        "zh": "相传1294年建于川田耕地，因荒川放水路开挖于1913年迁至现址，境内保存水利建设与造纸业相关纪念物。",
+        "en": "Traditionally founded in 1294 at Kawada farmland, the shrine moved here in 1913 for the Arakawa floodway project. Its grounds preserve monuments to water engineering and papermaking.",
+        "ko": "1294년 가와다 경작지에 창건되었다고 전하며, 아라카와 방수로 공사로 1913년 현재 위치로 옮겨졌다. 경내에는 수로 정비와 제지업 관련 기념물이 남아 있다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -8683,16 +8700,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "ＪＲ常磐線「北千住駅」から 徒歩12分"
+          "紙すき碑は1843年の再生紙生産に関わる区登録有形文化財。",
+          "初代千住新橋の親柱と1905年の用水整備を記念する千住新渠の碑が残る。",
+          "富士塚は放水路工事に伴い移された文化財。千寿七福神では布袋尊を祀る。"
         ],
         "zh": [
-          "北千住站步行12分钟"
+          "造纸碑与1843年的再生纸生产相关，是区登记有形文化财。",
+          "保存初代千住新桥的桥头柱及纪念1905年水利建设的千住新渠碑。",
+          "富士塚是因放水路施工迁移的文化财；该神社在千寿七福神巡拜中供奉布袋尊。"
         ],
         "en": [
-          "12 min walk from 北千住 Station"
+          "The papermaking monument commemorates recycled-paper production in 1843 and is a registered ward cultural property.",
+          "Look for a post from the original Senju Shinbashi bridge and a monument commemorating irrigation improvements in 1905.",
+          "The relocated Fujizuka is a cultural property; the shrine represents Hotei on the Senju Seven Lucky Gods route."
         ],
         "ko": [
-          "北千住역에서 도보 12분"
+          "제지비는 1843년 재생지 생산과 관련된 구 등록 유형문화재다.",
+          "초대 센주신바시의 교두 기둥과 1905년 용수 정비를 기념하는 센주 신거비가 남아 있다.",
+          "방수로 공사로 이전된 후지즈카는 문화재이며 센주 칠복신 순례에서는 호테이를 모신다."
         ]
       },
       "address": "東京都足立区千住大川町12-3"
@@ -8704,7 +8729,7 @@
         139.79945
       ],
       "dist": "7 min walk",
-      "desc": "千住にある新義真言宗の寺。千龍山妙智院と号し、正和3年(1314)創建と伝わる。",
+      "desc": "千住一丁目にある寺院。境内には庚申信仰に関わる石造物や、幕末から近代の千住の消防組を記録した記念碑が残る。",
       "tags": [
         "all",
         "shrine",
@@ -8715,7 +8740,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "京成本線「千住大橋駅」から 徒歩7分"
+        "1923年建立の南北消防記念碑と木遣り歌碑は2026年3月に足立区登録有形文化財となり、公開されている。",
+        "地蔵菩薩を主尊とする庚申塔もあり、地域の民間信仰を伝えている。"
       ],
       "name_i18n": {
         "ja": "慈眼寺（千住）",
@@ -8724,10 +8750,10 @@
         "ko": "지겐지(센주)"
       },
       "desc_i18n": {
-        "ja": "千住にある新義真言宗の寺。千龍山妙智院と号し、正和3年(1314)創建と伝わる。",
-        "zh": "位于千住的新义真言宗寺院。山号千龙山妙智院，相传创于正和3年(1314)。",
-        "en": "A Shingi-Shingon temple in Senju, titled Senryuzan Myochi-in, said to be founded in 1314.",
-        "ko": "센주에 있는 신의진언종 사찰. 센류잔 묘치인이라 하며 쇼와 3년(1314년)에 창건되었다고 전해진다."
+        "ja": "千住一丁目にある寺院。境内には庚申信仰に関わる石造物や、幕末から近代の千住の消防組を記録した記念碑が残る。",
+        "zh": "位于千住一丁目的寺院，境内保留庚申信仰相关石造物及记录幕末至近代千住消防组织的纪念碑。",
+        "en": "A temple in Senju 1-chome preserving stone objects associated with Koshin belief and monuments recording local firefighting organisations from the late Edo period onward.",
+        "ko": "센주 1초메의 사찰로 고신 신앙 관련 석조물과 막말부터 근대까지 지역 소방 조직을 기록한 기념비가 남아 있다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -8749,16 +8775,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "京成本線「千住大橋駅」から 徒歩7分"
+          "1923年建立の南北消防記念碑と木遣り歌碑は2026年3月に足立区登録有形文化財となり、公開されている。",
+          "地蔵菩薩を主尊とする庚申塔もあり、地域の民間信仰を伝えている。"
         ],
         "zh": [
-          "千住大橋站步行7分钟"
+          "1923年建立的南北消防纪念碑及木遣歌碑于2026年3月列为足立区登记有形文化财，并对外公开。",
+          "另有以地藏菩萨为主尊的庚申塔，反映当地民间信仰。"
         ],
         "en": [
-          "7 min walk from 千住大橋 Station"
+          "The 1923 firefighting monument and work-song monument became registered ward cultural properties in March 2026 and are publicly accessible.",
+          "A Koshin monument centred on Jizo Bodhisattva reflects local folk belief."
         ],
         "ko": [
-          "千住大橋역에서 도보 7분"
+          "1923년 세운 남북 소방 기념비와 기야리 노래비는 2026년 3월 아다치구 등록 유형문화재가 되었으며 공개되어 있다.",
+          "지장보살을 주존으로 하는 고신탑도 있어 지역 민간 신앙을 보여 준다."
         ]
       },
       "address": "東京都足立区千住1-2-9"
@@ -32088,7 +32118,7 @@
         139.7973722
       ],
       "dist": "千住大橋駅から徒歩約4分",
-      "desc": "松尾芭蕉が『奥の細道』の旅立ちの地とした大橋にちなむ公園。句碑が立ち、歴史と自然に触れ合える。",
+      "desc": "千住大橋の北詰にある公園。松尾芭蕉が『おくのほそ道』の旅で千住に上陸し、旅の最初の句を詠んだことを記念する場所として整備されている。",
       "tags": [
         "all",
         "park",
@@ -32099,9 +32129,8 @@
       "hours": "終日開放",
       "fee": "無料",
       "tips": [
-        "芭蕉の句碑あり,",
-        "史跡めぐりに",
-        "駅近の小公園"
+        "矢立初めの句碑があり、旅立ちの別れを詠んだ芭蕉の句を読むことができる。",
+        "千住大橋北詰の公園なので、橋の外観とあわせて旧街道の隅田川渡河地点を確認できる。"
       ],
       "name_i18n": {
         "ja": "大橋公園",
@@ -32110,10 +32139,10 @@
         "ko": "오하시 공원"
       },
       "desc_i18n": {
-        "ja": "松尾芭蕉が『奥の細道』の旅立ちの地とした大橋にちなむ公園。句碑が立ち、歴史と自然に触れ合える。",
-        "zh": "与松尾芭蕉《奥之细道》启程地大桥渊源颇深的公园。立有俳句碑，可感受历史与自然。",
-        "en": "A park named after the bridge where Matsuo Basho set out on his \"Narrow Road to the Deep North,\" with a haiku monument and touches of history and nature.",
-        "ko": "마쓰오 바쇼가 《오쿠노호소미치》의 출발지로 삼은 대교에서 이름을 딴 공원. 하이쿠 비석이 서 있고 역사와 자연을 만날 수 있어요."
+        "ja": "千住大橋の北詰にある公園。松尾芭蕉が『おくのほそ道』の旅で千住に上陸し、旅の最初の句を詠んだことを記念する場所として整備されている。",
+        "zh": "位于千住大桥北端的公园，为纪念松尾芭蕉在《奥之细道》旅程中于千住登岸并吟咏旅途首句而设。",
+        "en": "A park at the north end of Senju Ohashi commemorating Matsuo Basho's landing in Senju and the opening verse of his journey in The Narrow Road to the Deep North.",
+        "ko": "센주오하시 북쪽 끝에 있는 공원으로, 마쓰오 바쇼가 오쿠노호소미치 여정에서 센주에 상륙해 첫 구절을 읊은 일을 기념한다."
       },
       "hours_i18n": {
         "ja": "終日開放",
@@ -32135,24 +32164,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "芭蕉の句碑あり,",
-          "史跡めぐりに",
-          "駅近の小公園"
+          "矢立初めの句碑があり、旅立ちの別れを詠んだ芭蕉の句を読むことができる。",
+          "千住大橋北詰の公園なので、橋の外観とあわせて旧街道の隅田川渡河地点を確認できる。"
         ],
         "zh": [
-          "有芭蕉句碑",
-          "适合史迹巡游",
-          "车站附近小公园"
+          "设有矢立初俳句碑，可阅读芭蕉吟咏启程离别的俳句。",
+          "公园位于桥北端，可结合桥梁外观了解旧街道跨越隅田川的位置。"
         ],
         "en": [
-          "Basho monument",
-          "For history walks",
-          "Small park near station"
+          "The monument to the opening verse records Basho's poem of farewell at the start of his journey.",
+          "From the park at the bridge's north end, you can see where the historic highway crossed the Sumida River."
         ],
         "ko": [
-          "바쇼 비석",
-          "사적 탐방에",
-          "역 가까운 소공원"
+          "여정의 첫 구절을 기념하는 비석에서 출발 때의 이별을 읊은 바쇼의 하이쿠를 읽을 수 있다.",
+          "다리 북쪽 끝 공원에서 다리 외관과 옛 가도가 스미다강을 건너던 위치를 함께 살펴볼 수 있다."
         ]
       },
       "address": "東京都足立区千住橋戸町（千住大橋々台敷）"

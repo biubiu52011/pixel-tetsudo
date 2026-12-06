@@ -30,7 +30,7 @@ test('景点图文指南四语、原文顺序与活动公共提示隔离', () =>
     assert.ok(list);
     assert.ok(html.includes('<h3 class="section-heading">' + titles[lang] + '</h3>'));
     assert.equal((list[1].match(/class="guide-row"/g) || []).length, spot.tips.length);
-    assert.deepEqual(Array.from(list[1].matchAll(/data-guide-kind="([^"]+)"/g), m => m[1]), ["historic", "highlight", "walk", "heritage"]);
+    assert.deepEqual(Array.from(list[1].matchAll(/data-guide-kind="([^"]+)"/g), m => m[1]), ["historic", "highlight", "caution", "heritage"]);
     assert.equal((list[1].match(/class="guide-icon"/g) || []).length, spot.tips.length);
     assert.equal((list[1].match(/class="guide-title"/g) || []).length, spot.tips.length);
     const expected = spot.tips.map((v,i) => C.escapeHtml(spot.tips_i18n?.[lang]?.[i] || v));

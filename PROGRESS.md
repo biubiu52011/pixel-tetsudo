@@ -4,6 +4,20 @@
 
 # Pixel Tetsudo 工程进度
 
+### 2026-12-07 — 千住地区内容治理第二批
+
+- 更新9处景点的四语介绍及指南；石洞美术馆修正收费，宿场町通删除未经证实的统一营业时段，横山家明确私人住宅及参观限制。保留坐标、图片、地理范围及页面布局。三套数据同步；V8 实际渲染 36/36，通过四语顺序、指南数量及横山家语义分类验证；未进行实机回归。
+- 千住街の駅 — https://www.adachikanko.net/about/tourist
+- 宿場町通り商店街 — https://www.city.adachi.tokyo.jp/citypro/senjujuku400th.html https://www.adachikanko.net/about/tourist https://www.adachikanko.net/news/archives/17202 https://www.adachikanko.net/ko/recommend/2024_09_01-2
+- 横山家住宅 — https://www.city.adachi.tokyo.jp/bunka/chiikibunka/bunkazai_yokoyamakejuutaku.html https://www.adachikanko.net/spot/id-078 https://www.adachikanko.net/news/archives/17202
+- 千住神社 — https://www.adachikanko.net/spot/id-052 https://www.adachikanko.net/spot/id-079
+- 元宿神社 — https://www.adachikanko.net/spot/id-079
+- 大川町氷川神社 — https://www.adachikanko.net/spot/id-026 https://www.adachikanko.net/spot/id-079
+- 石洞美術館 — https://www.satoh-foundation.jp/museum.html https://sekido-museum.jp/collection/ https://sekido-museum.jp/guide/ https://sekido-museum.jp/list/260901.html
+- 慈眼寺（千住） — https://www.city.adachi.tokyo.jp/bunka/chiikibunka/shobokinenhi.html https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-senju.html
+- 大橋公園 — https://www.adachikanko.net/spot/id-185
+
+
 ### 2026-12-07 — 景点详情栏目顺序
 
 - 景点正文改为基本信息→介绍→指南→地图；既有楼层导览仍在介绍后。仅修改景点渲染顺序、脚本指纹及回归测试，不改数据或商家/活动页面。V8 四语顺序与空态 8/8 通过；原生 CI、浏览器尚未验收。
