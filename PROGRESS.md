@@ -4,6 +4,18 @@
 
 # Pixel Tetsudo 工程进度
 
+### 2026-12-07 — 观光内容治理第七批（千住・綾瀬・神明・中川）
+
+- 更新8处四语介绍及16条指南。纠正绫濑药师寺本尊为不动明王，千住本冰川神社旧社殿仅外观公开；绫濑神社合祀年代资料不一致，采用1970年代；保留天祖神社现有地址，待独立坐标核查（公开资料门牌不同）。三套数据一致性、字段白名单及四语完整性断言通过；JPEG文件8/8，未验证图像主题或实机渲染。保留地图、坐标、布局及基本信息。第六批ffda815 CI/CD成功。
+- 千住本氷川神社 — https://www.city.adachi.tokyo.jp/bunka/chiikibunka/bunkazai_motohikawajinja_kyushaden.html https://motohikawa.jp/history
+- 綾瀬稲荷神社 — https://tesshow.jp/adachi/shrine_ayase_inari.html https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-ayase.html
+- 赤稲荷神社 — https://tesshow.jp/adachi/shrine_shinmei_inari.html https://adeac.jp/adachi-city-kusei-lib/texthtml/d00010/ct000543/ht002220
+- 薬師寺（綾瀬） — https://adeac.jp/adachi-city-kusei-lib/texthtml/d100060/ct000562/ht001830 https://adeac.jp/adachi-city-kusei-lib/texthtml/d00010/ct000543/ht002380
+- 綾瀬神社 — https://www.tesshow.jp/adachi/shrine_ayase_ayase.html https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-ayase.html
+- 天祖神社 — https://www.tesshow.jp/adachi/shrine_shinmei_tenso.html https://www.adachi-asahi.jp/?p=22097
+- 長門鎮守八幡神社 — https://tesshow.jp/adachi/shrine_nakagawa_nagato.html https://www.adachi-asahi.jp/?p=27842
+- 日の出神社 — https://tesshow.jp/adachi/shrine_hinode_hinode.html
+
 ### 2026-12-07 — 观光内容治理第六批（入谷・栗原・鹿浜・扇）
 
 - 更新8处低信息量寺社四语介绍及16条指南。按区史、郷土博物馆和神社官网明确鹿浜狮子舞四社轮流奉纳、历史遗物与公开范围的区别、足立姬等传说的性质。三套数据一致性、字段白名单与四语完整性断言通过；现有JPEG文件8/8，未验收图片实际主题和浏览器渲染。保留基本信息、坐标、地图及页面。第五批f60609e CI/CD成功。

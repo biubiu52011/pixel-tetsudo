@@ -6289,7 +6289,7 @@
         139.80141
       ],
       "dist": "",
-      "desc": "千住三丁目にある氷川神社。旧社殿を末社として残しており、千住の神社建築の変遷を伝える。",
+      "desc": "1307年に牛田で創建されたと伝わる氷川神社の分社に由来し、荒川放水路建設に伴い牛田の本社を合祀した。1970年に現在の社殿が建てられ、旧社殿も保存されている。",
       "tags": [
         "all",
         "shrine"
@@ -6299,7 +6299,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "旧社殿は区の文化財。現在は三峯神社・久須志神社・大黒天を祀る。"
+        "旧社殿は区登録有形文化財。二重の破風や龍・鳥の彫刻を外から観察できる。内部は非公開。",
+        "旧社殿には千寿七福神の大黒天などが祀られている。巡拝の授与品や対応時間は公式案内を確認する。"
       ],
       "name_i18n": {
         "ja": "千住本氷川神社",
@@ -6308,10 +6309,10 @@
         "ko": "센주본 히카와 신사"
       },
       "desc_i18n": {
-        "ja": "千住三丁目にある氷川神社。旧社殿を末社として残しており、千住の神社建築の変遷を伝える。",
-        "zh": "位于千住三丁目的冰川神社。旧社殿作为末社保存，见证千住神社建筑的演变。",
-        "en": "A Hikawa shrine in Senju 3-chome whose former sanctuary survives as a subsidiary shrine, illustrating local shrine architecture.",
-        "ko": "센주 3초메의 히카와 신사로, 옛 사전을 말사로 보존하여 지역 신사 건축의 변천을 보여 준다."
+        "ja": "1307年に牛田で創建されたと伝わる氷川神社の分社に由来し、荒川放水路建設に伴い牛田の本社を合祀した。1970年に現在の社殿が建てられ、旧社殿も保存されている。",
+        "zh": "源于相传1307年创建于牛田的冰川神社之分社，荒川放水路建设时合祀牛田本社。1970年建成现社殿，旧社殿亦获保存。",
+        "en": "Originating as a branch of the Hikawa shrine traditionally founded in Ushida in 1307, it absorbed the original shrine during floodway construction. The present buildings date to 1970, alongside the preserved former sanctuary.",
+        "ko": "1307년 우시다에서 창건되었다고 전해지는 히카와 신사의 분사에서 유래하며 방수로 건설 때 본사를 합사했다. 1970년 현 사전이 건립되었고 옛 사전도 보존되어 있다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -6333,16 +6334,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "旧社殿は区の文化財。現在は三峯神社・久須志神社・大黒天を祀る。"
+          "旧社殿は区登録有形文化財。二重の破風や龍・鳥の彫刻を外から観察できる。内部は非公開。",
+          "旧社殿には千寿七福神の大黒天などが祀られている。巡拝の授与品や対応時間は公式案内を確認する。"
         ],
         "zh": [
-          "旧社殿属于区文化财，现供奉三峰神社、久须志神社及大黑天。"
+          "旧社殿为区登记有形文化财，可从外部观察双重破风、龙与鸟雕刻，内部不公开。",
+          "旧社殿供奉千寿七福神的大黑天等神明；巡拜纪念品及办理时间以官方公告为准。"
         ],
         "en": [
-          "The former sanctuary is a ward cultural property and now houses Mitsumine, Kusushi and Daikokuten."
+          "The former sanctuary is a registered ward cultural property. Observe its layered gables and dragon and bird carvings from outside; the interior is closed.",
+          "The former sanctuary houses Daikokuten of the Senju Seven Lucky Gods, among other deities. Check official notices for pilgrimage items and hours."
         ],
         "ko": [
-          "옛 사전은 구 문화재로 현재 미쓰미네 신사·구스시 신사·다이코쿠텐을 모신다."
+          "옛 사전은 구 등록 유형문화재다. 이중 박공과 용·새 조각을 외부에서 볼 수 있으며 내부는 비공개다.",
+          "옛 사전에는 센주 칠복신의 다이코쿠텐 등이 모셔져 있다. 순례 수여품과 대응 시간은 공식 안내를 확인한다."
         ]
       },
       "address": "東京都足立区千住3-22"
@@ -6354,7 +6359,7 @@
         139.82201
       ],
       "dist": "",
-      "desc": "綾瀬に鎮座する稲荷神社。稲荷信仰の神社らしく、商売繁盛を願う人々の信仰を集めている。",
+      "desc": "江戸時代の五兵衛新田の鎮守で、1614年創建と伝わる。1874年に五兵衛神社、1967年に綾瀬稲荷神社と改称した。宇迦之御魂命を祀る。",
       "tags": [
         "all",
         "shrine"
@@ -6364,7 +6369,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "境内には区の文化財に登録された富士塚がある。"
+        "境内の富士塚と富士講関係資料は区登録有形民俗文化財。富士塚への登拝や資料の公開は現地の案内で確認する。",
+        "近隣の観音寺には五兵衛新田の開発者・金子五兵衛の墓がある。史跡マップで新田開発の歴史をたどれる。"
       ],
       "name_i18n": {
         "ja": "綾瀬稲荷神社",
@@ -6373,10 +6379,10 @@
         "ko": "아야세 이나리 신사"
       },
       "desc_i18n": {
-        "ja": "綾瀬に鎮座する稲荷神社。稲荷信仰の神社らしく、商売繁盛を願う人々の信仰を集めている。",
-        "zh": "坐落于綾瀬的稲荷神社。作为稻荷信仰的神社，聚集着祈求生意兴隆的人们的信仰。",
-        "en": "An Inari shrine in Ayase; true to Inari faith, it gathers the prayers of those seeking prosperous business.",
-        "ko": "아야세에 자리한 이나리 신사. 이나리 신앙답게 장사 번창을 기원하는 사람들의 신앙을 모아요."
+        "ja": "江戸時代の五兵衛新田の鎮守で、1614年創建と伝わる。1874年に五兵衛神社、1967年に綾瀬稲荷神社と改称した。宇迦之御魂命を祀る。",
+        "zh": "江户时期五兵卫新田的镇守神社，相传创建于1614年。1874年更名五兵卫神社，1967年改称现名，供奉宇迦之御魂命。",
+        "en": "The guardian shrine of Edo-period Gohei Shinden, traditionally founded in 1614. Renamed Gohei Shrine in 1874 and Ayase Inari in 1967, it enshrines Ukanomitama.",
+        "ko": "에도 시대 고헤이 신덴의 수호 신사로 1614년 창건되었다고 전해진다. 1874년 고헤이 신사, 1967년 아야세 이나리 신사로 개칭했으며 우카노미타마를 모신다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -6398,16 +6404,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "境内には区の文化財に登録された富士塚がある。"
+          "境内の富士塚と富士講関係資料は区登録有形民俗文化財。富士塚への登拝や資料の公開は現地の案内で確認する。",
+          "近隣の観音寺には五兵衛新田の開発者・金子五兵衛の墓がある。史跡マップで新田開発の歴史をたどれる。"
         ],
         "zh": [
-          "境内有列入区文化财的富士塚。"
+          "境内富士塚与富士讲相关资料均为区登记有形民俗文化财；登拜及资料开放以现场指引为准。",
+          "附近观音寺有五兵卫新田开垦者金子五兵卫的墓，可结合史迹地图了解农地开发历史。"
         ],
         "en": [
-          "The grounds contain a Fujizuka mound registered as a ward cultural property."
+          "The Fuji mound and Fuji pilgrimage association materials are registered ward folk cultural properties. Confirm climbing and viewing arrangements locally.",
+          "Nearby Kannonji contains the grave of settlement developer Kaneko Gohei; use the heritage map to trace local land development."
         ],
         "ko": [
-          "경내에는 구 문화재로 등록된 후지즈카가 있다."
+          "경내 후지즈카와 후지 신앙 모임 자료는 구 등록 유형민속문화재다. 등반 및 자료 공개 여부는 현장 안내를 확인한다.",
+          "인근 간논지에는 고헤이 신덴 개간자 가네코 고헤이의 묘가 있다. 사적 지도로 개간 역사를 살펴볼 수 있다."
         ]
       },
       "address": "東京都足立区綾瀬4-9-9"
@@ -6767,7 +6777,7 @@
         139.82895
       ],
       "dist": "13 min walk",
-      "desc": "神明にある赤稲荷神社。「赤」の名を持つ稲荷神社で、商売繁盛の神として祀られている。",
+      "desc": "内匠橋の東側にある稲荷神社。星野家の屋敷神が洪水で流れ着いたことをきっかけに村で祀られたという伝承が残り、創建年代は不明。",
       "tags": [
         "all",
         "shrine"
@@ -6777,7 +6787,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "つくばエクスプレス「六町駅」から 徒歩13分"
+        "かつて社の屋根を赤く仕上げたことが「赤稲荷」の名の由来と伝わる。",
+        "1900年から1905年まで花畑村役場が境内に置かれた。現在の神社はかつての村の行政史も伝える場所である。"
       ],
       "name_i18n": {
         "ja": "赤稲荷神社",
@@ -6786,10 +6797,10 @@
         "ko": "아카 이나리 신사"
       },
       "desc_i18n": {
-        "ja": "神明にある赤稲荷神社。「赤」の名を持つ稲荷神社で、商売繁盛の神として祀られている。",
-        "zh": "位于神明的赤稲荷神社。冠以「赤」之名的稻荷神社，作为生意兴隆之神被祭祀。",
-        "en": "Aka Inari Shrine in Shinmei; an Inari shrine named \"red,\" worshiped as a god of thriving business.",
-        "ko": "신메이에 있는 아카 이나리 신사. \"빨강\"이라는 이름을 지닌 이나리 신사로 장사 번창의 신으로 모셔져요."
+        "ja": "内匠橋の東側にある稲荷神社。星野家の屋敷神が洪水で流れ着いたことをきっかけに村で祀られたという伝承が残り、創建年代は不明。",
+        "zh": "位于内匠桥东侧的稻荷神社。相传星野家的宅神因洪水漂至此地，随后由村民供奉，创建年代不详。",
+        "en": "An Inari shrine east of Takumibashi Bridge. Local tradition associates it with a Hoshino family shrine washed here by flooding; its founding date is unknown.",
+        "ko": "다쿠미바시 동쪽의 이나리 신사다. 호시노 가문의 사당이 홍수로 이곳에 떠내려와 마을에서 모시게 되었다는 전승이 있으며 창건 시기는 미상이다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -6811,16 +6822,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "つくばエクスプレス「六町駅」から 徒歩13分"
+          "かつて社の屋根を赤く仕上げたことが「赤稲荷」の名の由来と伝わる。",
+          "1900年から1905年まで花畑村役場が境内に置かれた。現在の神社はかつての村の行政史も伝える場所である。"
         ],
         "zh": [
-          "六町站步行13分钟"
+          "相传昔日将社殿屋顶涂红，因此得名赤稻荷。",
+          "1900至1905年间境内曾设花畑村公所，因此亦是旧村行政历史的见证。"
         ],
         "en": [
-          "13 min walk from 六町 Station"
+          "Its name is traditionally attributed to the shrine roof once being painted red.",
+          "Hanahata village's administrative office occupied the grounds from 1900 to 1905, linking the site to local civic history."
         ],
         "ko": [
-          "六町역에서 도보 13분"
+          "옛 사당의 지붕을 붉게 칠한 것이 아카 이나리라는 이름의 유래라고 전해진다.",
+          "1900년부터 1905년까지 하나하타 마을 사무소가 경내에 있었다. 옛 마을 행정의 역사도 전하는 장소다."
         ]
       },
       "address": "東京都足立区神明1-1-11"
@@ -7748,7 +7763,7 @@
         139.82098
       ],
       "dist": "8 min walk",
-      "desc": "足立区綾瀬にある真言宗豊山派の寺。宝珠山普門院と号し、薬師如来を本尊とする。",
+      "desc": "宝珠山普門院と号する真言宗豊山派の寺院。本尊は不動明王で、かつて不動院と呼ばれた。江戸時代初期の開山とされるが、1604年・1632年など複数の説がある。",
       "tags": [
         "all",
         "shrine",
@@ -7759,7 +7774,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東京メトロ千代田線「綾瀬駅」から 徒歩8分"
+        "区の歴史資料には薬医門の山門や本堂の花頭窓が紹介されている。公開されている範囲から建築を観察する。",
+        "薬師如来は歴史資料に薬師堂の仏像として記録される。本尊の不動明王とは区別され、堂内の拝観は寺に確認する。"
       ],
       "name_i18n": {
         "ja": "薬師寺（綾瀬）",
@@ -7768,10 +7784,10 @@
         "ko": "야쿠시지(아야세)"
       },
       "desc_i18n": {
-        "ja": "足立区綾瀬にある真言宗豊山派の寺。宝珠山普門院と号し、薬師如来を本尊とする。",
-        "zh": "位于足立区绫濑的真言宗丰山派寺院。山号宝珠山普门院，主祀药师如来。",
-        "en": "A Shingon-shu Toyoyama-school temple in Ayase, Adachi Ward, titled Hojusan Fumon-in, enshrining Yakushi Nyorai.",
-        "ko": "아다치구 아야세에 있는 진언종 도요산파 사찰. 호주산 푼몬인이라 하며 약사여래를 본존으로 모신다."
+        "ja": "宝珠山普門院と号する真言宗豊山派の寺院。本尊は不動明王で、かつて不動院と呼ばれた。江戸時代初期の開山とされるが、1604年・1632年など複数の説がある。",
+        "zh": "山号宝珠山、院号普门院，属真言宗丰山派。主尊为不动明王，旧称不动院，开山年代有1604年、1632年等不同说法。",
+        "en": "A Shingon Buzan temple known as Hojuzan Fumonin, formerly Fudoin, with Fudo Myoo as its principal icon. Its early-Edo founding is variously dated to 1604 or 1632.",
+        "ko": "호주잔 후몬인이라는 진언종 부잔파 사찰이다. 본존은 부동명왕이며 옛 이름은 후도인이다. 에도 초기 창건으로 1604년과 1632년 등 여러 설이 있다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -7793,16 +7809,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東京メトロ千代田線「綾瀬駅」から 徒歩8分"
+          "区の歴史資料には薬医門の山門や本堂の花頭窓が紹介されている。公開されている範囲から建築を観察する。",
+          "薬師如来は歴史資料に薬師堂の仏像として記録される。本尊の不動明王とは区別され、堂内の拝観は寺に確認する。"
         ],
         "zh": [
-          "綾瀬站步行8分钟"
+          "区史介绍了药医门式山门及本堂花头窗，可在开放范围内观察建筑。",
+          "药师如来在史料中记载为药师堂佛像，与主尊不动明王不同；入堂参观须向寺院确认。"
         ],
         "en": [
-          "8 min walk from 綾瀬 Station"
+          "Ward history describes the yakuimon gate and the main hall's shaped kato windows; observe the architecture from accessible areas.",
+          "Historical records associate the Medicine Buddha with a separate Yakushi hall, distinct from the principal Fudo Myoo icon. Ask about indoor access."
         ],
         "ko": [
-          "綾瀬역에서 도보 8분"
+          "구 역사 자료에는 야쿠이몬 산문과 본당의 화두창이 소개되어 있다. 공개 범위에서 건축을 관찰한다.",
+          "약사여래는 역사 자료상 약사당의 불상으로 본존인 부동명왕과 구별된다. 당내 관람은 사찰에 문의한다."
         ]
       },
       "address": "東京都足立区綾瀬1-14-20"
@@ -8449,7 +8469,7 @@
         139.82111
       ],
       "dist": "5 min walk",
-      "desc": "綾瀬の街なかに建つ神社。にぎやかな通りから一歩入った場所で、地域を見守る。",
+      "desc": "旧伊藤谷村の鎮守だった氷川神社と第六天社（後の胡録神社）が1970年代に合祀され、綾瀬神社となった。氷川神社は1755年創建と伝わる。",
       "tags": [
         "all",
         "shrine"
@@ -8459,7 +8479,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "ＪＲ常磐線「綾瀬駅」から 徒歩5分"
+        "須佐之男命と淤母陀琉神を祀り、境内には稲荷社・三峰社もある。二つの村社が一つになった歴史を伝える。",
+        "旧伊藤谷村ゆかりの薬師寺と合わせて、綾瀬駅周辺に残る村落の歴史をたどれる。"
       ],
       "name_i18n": {
         "ja": "綾瀬神社",
@@ -8468,10 +8489,10 @@
         "ko": "아야세 신사"
       },
       "desc_i18n": {
-        "ja": "綾瀬の街なかに建つ神社。にぎやかな通りから一歩入った場所で、地域を見守る。",
-        "zh": "建于綾瀬街区的神社。从热闹的街道转入一步之遥，守护着这一带。",
-        "en": "A shrine tucked a step off Ayase's lively streets, quietly watching over the neighborhood.",
-        "ko": "아야세 거리에 세워진 신사. 번화한 길에서 한 걸음 들어선 곳에서 지역을 지켜봐요."
+        "ja": "旧伊藤谷村の鎮守だった氷川神社と第六天社（後の胡録神社）が1970年代に合祀され、綾瀬神社となった。氷川神社は1755年創建と伝わる。",
+        "zh": "原伊藤谷村的镇守冰川神社与第六天社（后称胡录神社）于1970年代合祀形成绫濑神社。冰川神社相传始建于1755年。",
+        "en": "Ayase Shrine was formed in the 1970s by combining two guardian shrines of former Itoya village: Hikawa and Dairokuten, later Koroku. Hikawa is traditionally dated to 1755.",
+        "ko": "옛 이토야 마을의 수호 신사 히카와 신사와 다이로쿠텐사(후의 고로쿠 신사)가 1970년대에 합사되어 아야세 신사가 되었다. 히카와 신사는 1755년 창건으로 전해진다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -8493,16 +8514,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "ＪＲ常磐線「綾瀬駅」から 徒歩5分"
+          "須佐之男命と淤母陀琉神を祀り、境内には稲荷社・三峰社もある。二つの村社が一つになった歴史を伝える。",
+          "旧伊藤谷村ゆかりの薬師寺と合わせて、綾瀬駅周辺に残る村落の歴史をたどれる。"
         ],
         "zh": [
-          "綾瀬站步行5分钟"
+          "供奉须佐之男命与淤母陀琉神，境内另有稻荷社、三峰社，见证两座村社合并的历史。",
+          "可结合与旧伊藤谷村有关的药师寺，探访绫濑站周边的旧村历史。"
         ],
         "en": [
-          "5 min walk from 綾瀬 Station"
+          "The shrine honours Susanoo and Omodaru, with smaller Inari and Mitsumine shrines reflecting its religious history.",
+          "Explore the history of the former village around Ayase Station together with nearby Yakushiji."
         ],
         "ko": [
-          "綾瀬역에서 도보 5분"
+          "스사노오와 오모다루를 모시며 경내에 이나리사와 미쓰미네사도 있다. 두 마을 신사가 합쳐진 역사를 전한다.",
+          "인근 야쿠시지와 함께 아야세역 주변에 남은 옛 마을의 역사를 살펴볼 수 있다."
         ]
       },
       "address": "東京都足立区綾瀬1-34-26"
@@ -8940,7 +8965,7 @@
         139.83607
       ],
       "dist": "18 min walk",
-      "desc": "神明の住宅街に建つ天祖神社。天照大神をまつる神社として、地域の信仰を集めている。",
+      "desc": "江戸時代に神明社と呼ばれた旧新田の鎮守で、天照大神を祀る。開拓の成功を祈念した星野家ゆかりの創建伝承があるが、正確な創建年は不明。",
       "tags": [
         "all",
         "shrine"
@@ -8950,7 +8975,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "つくばエクスプレス「八潮駅」から 徒歩18分"
+        "本殿は天保年間（1830～1844年）の建築と伝わり、保護された状態で保存されている。内部見学はできると断定せず、現地の案内に従う。",
+        "境内には北野社・稲荷社・三峯神社があり、隣の南蔵院は江戸時代の別当寺だった。"
       ],
       "name_i18n": {
         "ja": "天祖神社",
@@ -8959,10 +8985,10 @@
         "ko": "덴소 신사"
       },
       "desc_i18n": {
-        "ja": "神明の住宅街に建つ天祖神社。天照大神をまつる神社として、地域の信仰を集めている。",
-        "zh": "建于神明住宅区的天祖神社。作为供奉天照大神的神社，凝聚着地区的信仰。",
-        "en": "Tenso Shrine in the residential area of Shinmei venerates Amaterasu, gathering the faith of the area.",
-        "ko": "신메이 주택가에 세워진 텐소 신사. 아마테라스 오미카미를 모시는 신사로 지역의 신앙을 모아요."
+        "ja": "江戸時代に神明社と呼ばれた旧新田の鎮守で、天照大神を祀る。開拓の成功を祈念した星野家ゆかりの創建伝承があるが、正確な創建年は不明。",
+        "zh": "江户时期称为神明社，是旧新田的镇守，供奉天照大神。相传由与开垦有关的星野家为祈愿开发成功而创建，确切年份不详。",
+        "en": "Formerly called Shinmeisha, this guardian shrine of a reclaimed farming settlement honours Amaterasu. Its foundation is associated with the Hoshino family and successful land development, but the exact year is unknown.",
+        "ko": "에도 시대 신메이사로 불렸던 옛 개간 마을의 수호 신사로 아마테라스를 모신다. 호시노 가문의 개간 성공과 관련된 창건 전승이 있으나 정확한 연도는 미상이다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -8984,16 +9010,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "つくばエクスプレス「八潮駅」から 徒歩18分"
+          "本殿は天保年間（1830～1844年）の建築と伝わり、保護された状態で保存されている。内部見学はできると断定せず、現地の案内に従う。",
+          "境内には北野社・稲荷社・三峯神社があり、隣の南蔵院は江戸時代の別当寺だった。"
         ],
         "zh": [
-          "八潮站步行18分钟"
+          "本殿相传建于天保年间（1830至1844年），受到保护保存；不保证内部开放，请遵从现场指引。",
+          "境内有北野社、稻荷社、三峰神社；相邻南藏院曾是江户时代的别当寺。"
         ],
         "en": [
-          "18 min walk from 八潮 Station"
+          "The protected sanctuary is traditionally dated to 1830–1844; follow local rules rather than assuming indoor access.",
+          "Smaller shrines include Kitano, Inari and Mitsumine; adjoining Nanzoin formerly administered the shrine in the Edo period."
         ],
         "ko": [
-          "八潮역에서 도보 18분"
+          "보호된 본전은 1830~1844년의 건축으로 전해진다. 내부 관람을 전제로 하지 말고 현장 안내를 따른다.",
+          "경내에는 기타노사·이나리사·미쓰미네 신사가 있으며 인접 난조인은 에도 시대에 신사를 관리했다."
         ]
       },
       "address": "東京都足立区神明3-19-9"
@@ -9891,7 +9921,7 @@
         139.85474
       ],
       "dist": "10 min walk",
-      "desc": "中川にある長門鎮守八幡神社。その名のとおり、この地を鎮め守る八幡神をまつる。",
+      "desc": "長右衛門新田の鎮守に由来する八幡神社で、誉田別尊を祀る。創建年代は不明だが、氏子の協力によって1932年に本殿が再建された。",
       "tags": [
         "all",
         "shrine"
@@ -9901,7 +9931,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "ＪＲ常磐線「亀有駅」から 徒歩10分"
+        "境内には1862年の手水石や地域の奉納を記録する石碑があると紹介されている。参拝者を妨げない範囲で観察する。",
+        "亀有駅北側から都立中川公園へ向かう住宅地の途中にあり、新田の歴史と地域の暮らしを知る立ち寄り先になる。"
       ],
       "name_i18n": {
         "ja": "長門鎮守八幡神社",
@@ -9910,10 +9941,10 @@
         "ko": "나가토 친주 하치만 신사"
       },
       "desc_i18n": {
-        "ja": "中川にある長門鎮守八幡神社。その名のとおり、この地を鎮め守る八幡神をまつる。",
-        "zh": "位于中川的长门镇守八幡神社。正如其名，供奉着镇守此地的八幡神。",
-        "en": "Nagato Chinju Hachiman Shrine in Nakagawa, true to its name, venerates Hachiman who guards this land.",
-        "ko": "나카가와에 있는 나가토 친주 하치만 신사. 이름 그대로 이 땅을 진정시키고 지키는 하치만신을 모셔요."
+        "ja": "長右衛門新田の鎮守に由来する八幡神社で、誉田別尊を祀る。創建年代は不明だが、氏子の協力によって1932年に本殿が再建された。",
+        "zh": "源于长右卫门新田的镇守八幡神社，供奉誉田别尊。创立年代不详，1932年由当地氏子共同出资等重建本殿。",
+        "en": "A Hachiman shrine rooted in Nagauemon Shinden, dedicated to Hondawake. Its founding date is unknown; the main sanctuary was rebuilt in 1932 with community support.",
+        "ko": "나가우에몬 신덴의 수호 신사에서 유래한 하치만 신사로 혼다와케를 모신다. 창건 시기는 미상이며 1932년 주민의 협력으로 본전을 재건했다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -9935,16 +9966,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "ＪＲ常磐線「亀有駅」から 徒歩10分"
+          "境内には1862年の手水石や地域の奉納を記録する石碑があると紹介されている。参拝者を妨げない範囲で観察する。",
+          "亀有駅北側から都立中川公園へ向かう住宅地の途中にあり、新田の歴史と地域の暮らしを知る立ち寄り先になる。"
         ],
         "zh": [
-          "亀有站步行10分钟"
+          "资料介绍境内有1862年的手水石及记录地方奉纳的石碑；观察时避免妨碍参拜者。",
+          "位于龟有站北侧通往都立中川公园的住宅区途中，可作为了解新田历史及地方生活的停留点。"
         ],
         "en": [
-          "10 min walk from 亀有 Station"
+          "Local accounts describe an 1862 water basin and inscriptions recording community donations; observe without obstructing worshippers.",
+          "Located between Kameari Station's north side and Nakagawa Park, it offers a glimpse of the district's settlement history."
         ],
         "ko": [
-          "亀有역에서 도보 10분"
+          "경내에는 1862년의 세정용 석물과 지역 봉납 기록 비석이 있다고 소개된다. 참배객을 방해하지 않는 범위에서 살펴본다.",
+          "가메아리역 북쪽에서 나카가와 공원으로 향하는 주택가에 있어 지역 개간 역사와 생활을 살펴볼 수 있다."
         ]
       },
       "address": "東京都足立区中川3-21-1"
@@ -10021,7 +10056,7 @@
         139.80898
       ],
       "dist": "7 min walk",
-      "desc": "日ノ出町にある日の出神社。明るい社名のとおり、地域の鎮守として暮らしに寄り添う。",
+      "desc": "旧弥五郎新田の稲荷信仰を受け継ぐ神社。1911年に始まった荒川放水路工事に伴い、旧社は西ノ宮稲荷神社に合祀され、その分社が日ノ出町に祀られた。",
       "tags": [
         "all",
         "shrine"
@@ -10031,7 +10066,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "つくばエクスプレス「北千住駅」から 徒歩7分"
+        "1953年に住民の寄付によって社殿が改修され、神輿も新調された。その後、分社から独立して日ノ出神社と称したと伝わる。",
+        "倉稲魂神を祀る。近くの荒川堤防と合わせて、放水路による千住周辺の集落の変化を知ることができる。"
       ],
       "name_i18n": {
         "ja": "日の出神社",
@@ -10040,10 +10076,10 @@
         "ko": "히노데 신사"
       },
       "desc_i18n": {
-        "ja": "日ノ出町にある日の出神社。明るい社名のとおり、地域の鎮守として暮らしに寄り添う。",
-        "zh": "位于日之出町的日出神社。正如这个明亮的名字，作为地区的守护神社贴近人们的生活。",
-        "en": "Hinode Shrine in Hinodecho, living up to its bright name, stands close to local life as the guardian.",
-        "ko": "히노데초에 있는 히노데 신사. 밝은 이름 그대로 지역의 수호신으로 생활에 다가서요."
+        "ja": "旧弥五郎新田の稲荷信仰を受け継ぐ神社。1911年に始まった荒川放水路工事に伴い、旧社は西ノ宮稲荷神社に合祀され、その分社が日ノ出町に祀られた。",
+        "zh": "承袭旧弥五郎新田稻荷信仰的神社。1911年开始的荒川放水路工程使旧社合祀于西之宫稻荷神社，随后分社被供奉于日之出町。",
+        "en": "An Inari shrine continuing the traditions of former Yagoro Shinden. Floodway construction beginning in 1911 led to the merger of the old shrine with Nishinomiya Inari and establishment of a branch in Hinodecho.",
+        "ko": "옛 야고로 신덴의 이나리 신앙을 잇는 신사다. 1911년 시작한 방수로 공사로 옛 신사는 니시노미야 이나리에 합사되었고 분사가 히노데초에 모셔졌다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -10065,16 +10101,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "つくばエクスプレス「北千住駅」から 徒歩7分"
+          "1953年に住民の寄付によって社殿が改修され、神輿も新調された。その後、分社から独立して日ノ出神社と称したと伝わる。",
+          "倉稲魂神を祀る。近くの荒川堤防と合わせて、放水路による千住周辺の集落の変化を知ることができる。"
         ],
         "zh": [
-          "北千住站步行7分钟"
+          "1953年由居民捐资修整社殿并更新神轿，此后相传由分社独立，改称日之出神社。",
+          "供奉仓稻魂神，可结合附近荒川堤防了解放水路建设对千住周边聚落的影响。"
         ],
         "en": [
-          "7 min walk from 北千住 Station"
+          "Residents funded repairs and a new portable shrine in 1953, after which the branch became independent as Hinode Shrine according to local tradition.",
+          "Dedicated to Ukanomitama, it can be visited alongside the nearby Arakawa embankment to understand how the floodway changed local settlements."
         ],
         "ko": [
-          "北千住역에서 도보 7분"
+          "1953년 주민 기부로 사전을 보수하고 가마를 새로 마련했다. 이후 분사에서 독립해 히노데 신사가 되었다고 전해진다.",
+          "우카노미타마를 모신다. 인근 아라카와 제방과 함께 방수로가 센주 주변 마을에 가져온 변화를 살펴볼 수 있다."
         ]
       },
       "address": "東京都足立区日ノ出町37"
