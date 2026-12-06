@@ -335,29 +335,7 @@
       "floorGuideSources": [
         "https://www.lumine.ne.jp/kitasenju/floorguide/",
         "https://www.lumine.ne.jp/kitasenju/information/"
-      ],
-      "tips": [
-        "駅直結のため乗換え時の立ち寄りに便利。食品売場は持ち帰りの惣菜や菓子、8階は食事や書籍探しに利用できる。",
-        "売場ごとに営業時間が異なる。飲食店のラストオーダーや店舗の位置は公式フロアガイドで確認する。"
-      ],
-      "tips_i18n": {
-        "ja": [
-          "駅直結のため乗換え時の立ち寄りに便利。食品売場は持ち帰りの惣菜や菓子、8階は食事や書籍探しに利用できる。",
-          "売場ごとに営業時間が異なる。飲食店のラストオーダーや店舗の位置は公式フロアガイドで確認する。"
-        ],
-        "zh": [
-          "与车站直连，适合换乘期间顺路购物；食品区可购买熟食及甜点，8楼可用餐或逛书店。",
-          "各楼层及店铺营业时间不同，餐厅最后点单时间和店铺位置以官方楼层导览为准。"
-        ],
-        "en": [
-          "Connected to the station for easy stops between trains; browse takeaway food and sweets, or visit level 8 for dining and books.",
-          "Opening times vary by floor and shop. Check the official floor guide for locations and restaurant last orders."
-        ],
-        "ko": [
-          "역과 연결되어 환승 중 들르기 편리하다. 식품 매장에서 포장 음식과 과자를 구매하고 8층에서 식사나 책을 찾을 수 있다.",
-          "층과 매장별 영업시간이 다르다. 매장 위치와 식당 마지막 주문 시간은 공식 층별 안내를 확인한다."
-        ]
-      }
+      ]
     },
     {
       "name": "北千住丸井 (Marui)",
@@ -644,29 +622,7 @@
         "https://www.0101.co.jp/084/info/",
         "https://www.0101.co.jp/084/facility/",
         "https://www.0101.co.jp/084/access/"
-      ],
-      "tips": [
-        "9階はレストランフロア。10・11階には足立区文化芸術劇場シアター1010があり、観劇と食事を組み合わせられる。",
-        "1階のコインロッカーはマルイ閉店後に取り出せない。夜の公演を観る場合は荷物の預け先に注意する。"
-      ],
-      "tips_i18n": {
-        "ja": [
-          "9階はレストランフロア。10・11階には足立区文化芸術劇場シアター1010があり、観劇と食事を組み合わせられる。",
-          "1階のコインロッカーはマルイ閉店後に取り出せない。夜の公演を観る場合は荷物の預け先に注意する。"
-        ],
-        "zh": [
-          "9楼为餐厅区，10及11楼为足立区文化艺术剧场THEATRE1010，可结合观剧与用餐。",
-          "1楼投币式储物柜在丸井闭店后无法取物，观看夜间演出时需留意行李寄存地点。"
-        ],
-        "en": [
-          "Level 9 is the restaurant floor; levels 10 and 11 house Adachi's THEATRE1010, allowing a meal and performance on the same visit.",
-          "First-floor Marui lockers cannot be accessed after the store closes. Plan luggage storage if attending an evening performance."
-        ],
-        "ko": [
-          "9층은 식당가이며 10·11층에는 아다치구 문화예술극장 시어터1010이 있어 식사와 공연 관람을 함께 즐길 수 있다.",
-          "1층 마루이 코인 로커는 폐점 후 짐을 꺼낼 수 없다. 저녁 공연을 관람할 경우 짐 보관 장소에 유의한다."
-        ]
-      }
+      ]
     },
     {
       "name": "千住街の駅",
@@ -22629,7 +22585,7 @@
         139.803685
       ],
       "dist": "北千住駅より徒歩7分",
-      "desc": "大正12年建ての質屋蔵を改装した北千住の喫茶店。木目調の落ち着いた店内で、ケーキやランチ、コーヒーが楽しめる。",
+      "desc": "北千住の旧質屋の蔵を利用した喫茶店。1923年築とされる建物で、コーヒーや軽食、和洋の甘味を楽しめる。",
       "tags": [
         "all",
         "food"
@@ -22644,10 +22600,10 @@
         "ko": "키사 쿠라"
       },
       "desc_i18n": {
-        "ja": "大正12年建ての質屋蔵を改装した北千住の喫茶店。木目調の落ち着いた店内で、ケーキやランチ、コーヒーが楽しめる。",
-        "zh": "北千住将大正12年当铺仓库改造的喫茶店。木纹沉静店内，可享蛋糕、午餐与咖啡。",
-        "en": "A Kitasenju kissaten converted from a 1923 pawnbroker's storehouse; enjoy cake, lunch and coffee in a warm, woody room.",
-        "ko": "기타센주에서 다이쇼 12년 지어진 전당포 창고를 개조한 다방. 나무 질감의 차분한 실내에서 케이크·런치·커피."
+        "ja": "北千住の旧質屋の蔵を利用した喫茶店。1923年築とされる建物で、コーヒーや軽食、和洋の甘味を楽しめる。",
+        "zh": "利用北千住旧当铺仓库改建的咖啡馆，建筑据载建于1923年，供应咖啡、简餐及日西式甜点。",
+        "en": "A cafe in a converted former pawnshop storehouse in Kitasenju, reportedly built in 1923, serving coffee, light meals and Japanese and Western sweets.",
+        "ko": "기타센주의 옛 전당포 창고를 개조한 카페다. 1923년 건축된 것으로 알려진 건물에서 커피, 간단한 식사, 일본식·서양식 디저트를 즐길 수 있다."
       },
       "hours_i18n": {
         "ja": "10:00～18:00／日曜・祝日休み",
@@ -22701,7 +22657,29 @@
           "en": "Taiyaki set",
           "ko": "타이야키 세트"
         }
-      ]
+      ],
+      "tips": [
+        "蔵の建物や内装を見ながら休憩できる。撮影は店のルールに従う。",
+        "観光協会の紹介にはあべかわ餅やおしるこも掲載されている。現在の提供状況は店頭で確認する。"
+      ],
+      "tips_i18n": {
+        "ja": [
+          "蔵の建物や内装を見ながら休憩できる。撮影は店のルールに従う。",
+          "観光協会の紹介にはあべかわ餅やおしるこも掲載されている。現在の提供状況は店頭で確認する。"
+        ],
+        "zh": [
+          "可在仓库建筑及复古内装中休息，拍照请遵守店铺规定。",
+          "观光协会介绍中也有黄豆粉年糕及红豆年糕汤，当前供应情况请在店内确认。"
+        ],
+        "en": [
+          "Take a break while appreciating the historic storehouse interior; follow the cafe's photography rules.",
+          "The tourism association also mentions kinako rice cakes and sweet red-bean soup; confirm current availability at the cafe."
+        ],
+        "ko": [
+          "옛 창고 건물과 실내를 감상하며 쉬어 갈 수 있다. 촬영은 매장 규칙을 따른다.",
+          "관광협회 소개에는 콩가루 떡과 단팥죽도 실려 있다. 현재 제공 여부는 매장에서 확인한다."
+        ]
+      }
     },
     {
       "name": "patisserie emplir（パティスリー アンプリル）",
@@ -31137,7 +31115,7 @@
         139.8181808
       ],
       "dist": "東武スカイツリーライン谷塚駅 徒歩6分",
-      "desc": "足立区花畑の団地地帯にあり、1970年代の団地竣工と同時期に創業した老舗です。当初は精肉店や鮮魚店などが入るスーパーで、現在の食堂の形態になってから20年以上が経ちます。 4〜6種の新鮮な魚介を堪能できる「刺し身盛り定食」は、こんもりと盛られたごはんが見事。普通盛りで450g、大盛り（＋250円）だと800gもありますが、ぺろりと平らげる人がほとんどだとか。メニューがずらりと貼り出された壁も壮観で、「これでもだいぶ減らしたんですよ。以前は10倍くらいありました」と店主の長谷川さん。唐揚げ、ステーキ、トンカツやオムライスなど、よりどりみどりのラインナップでつい迷ってしまいます。 以前から多かったという家族連れのため、お子さま用オムハンバーグも近年登場。アルコールメニューやおつまみも豊富で、店内にはカラオケルームもあり、お昼から飲むのも楽しそうです。 ※ 本ページの内容は、「ボリュームたっぷり！満腹グルメ」の記事を基に作成しております。 ※ この情報は、2024年11月15日時点のものです",
+      "desc": "花畑の団地近くにある食堂。魚介の刺身定食から揚げ物、洋食まで幅広い料理を提供する。",
       "tags": [
         "all",
         "food"
@@ -31153,10 +31131,10 @@
         "ko": "키보시 식당"
       },
       "desc_i18n": {
-        "ja": "足立区花畑の団地地帯にあり、1970年代の団地竣工と同時期に創業した老舗です。当初は精肉店や鮮魚店などが入るスーパーで、現在の食堂の形態になってから20年以上が経ちます。 4〜6種の新鮮な魚介を堪能できる「刺し身盛り定食」は、こんもりと盛られたごはんが見事。普通盛りで450g、大盛り（＋250円）だと800gもありますが、ぺろりと平らげる人がほとんどだとか。メニューがずらりと貼り出された壁も壮観で、「これでもだいぶ減らしたんですよ。以前は10倍くらいありました」と店主の長谷川さん。唐揚げ、ステーキ、トンカツやオムライスなど、よりどりみどりのラインナップでつい迷ってしまいます。 以前から多かったという家族連れのため、お子さま用オムハンバーグも近年登場。アルコールメニューやおつまみも豊富で、店内にはカラオケルームもあり、お昼から飲むのも楽しそうです。 ※ 本ページの内容は、「ボリュームたっぷり！満腹グルメ」の記事を基に作成しております。 ※ この情報は、2024年11月15日時点のものです",
-        "zh": "位于足立区花畑的住宅区，与1970年代团地竣工同期创业的老字号。当初是卖精肉、鲜鱼等的超市，改成现在食堂的形态已有20多年。能尝到4～6种新鲜鱼贝的\"刺身拼盘定食\"，米饭堆得冒尖，颇为壮观。普通份450克，大份（+250日元）足有800克，据说大多数人都能一口气吃完。菜单贴满整面墙也相当壮观，\"这已经精简很多了，以前大概有10倍\"，店主长谷川说。炸鸡、牛排、炸猪排、蛋包饭等琳琅满目，让人挑花眼。为了一直很多的家庭客人，近年还推出了儿童版蛋包饭汉堡排。酒类和下酒菜也很丰富，店里还有卡拉OK包间，白天就开始喝也很快乐。※本页内容基于《分量十足！饱腹美食》报道编撰。※信息截至2024年11月15日。",
-        "en": "In the danchi housing district of Adachi's Hanahata stands this long-established restaurant, founded around the same time the apartment blocks went up in the 1970s. It began as a supermarket with a butcher and fishmonger, and has been a restaurant in its present form for over 20 years. The \"sashimi assortment set meal,\" with four to six kinds of fresh seafood, comes with a mound of rice — a standard 450 g, or 800 g for the large (+¥250), and most guests polish it off. The wall papered with menu after menu is itself a sight: \"We've cut way back; it used to be about ten times this,\" says owner Hasegawa. Karaage, steak, tonkatsu, omurice — the lineup is so varied you can't decide. With family guests long a mainstay, a kids' omu-hamburg set appeared in recent years. Alcohol and snacks are plentiful too, and there's a karaoke room, so starting to drink from lunchtime looks like fun. ※Based on the article \"Packed with Volume! Full-Belly Food.\" ※As of November 15, 2024.",
-        "ko": "아다치구 하나하타의 단지 지구에 있으며 1970년대 단지 준공과 동시기에 창업한 노포예요. 처음엔 정육점과 생선가게 등이 들어선 슈퍼마켓이었고 지금의 식당 형태가 된 지 20년이 넘었어요. 4~6종의 신선한 해산물을 즐길 수 있는 '회덮밥 정식'은 산처럼 담긴 밥이 장관. 보통 450g, 대량(+250엔)은 800g인데도 대부분 후루룩 비워 버린다고 해요. 메뉴가 빼곡히 붙은 벽도 웅장해서 \"그래도 많이 줄인 거예요. 예전엔 10배쯤 됐어요\"라고 주인장 하세가와 씨. 튀김, 스테이크, 돈가스, 오므라이스 등 골고루 갖춰진 라인업에 고르기가 어려울 정도. 예전부터 많았다는 가족 손님을 위해 최근에는 아이용 오므함버그도 등장. 알코올 메뉴와 안주도 풍부하고 가게 안에는 노래방룸도 있어 낮부터 마셔도 즐거워요. ※본 페이지 내용은 '볼륨 가득! 배부른 미식' 기사를 바탕으로 작성했어요. ※정보 기준일: 2024년 11월 15일."
+        "ja": "花畑の団地近くにある食堂。魚介の刺身定食から揚げ物、洋食まで幅広い料理を提供する。",
+        "zh": "花畑团地附近的食堂，供应刺身套餐、炸物及各类日式西餐。",
+        "en": "A neighborhood diner near the Hanahata housing estate, serving sashimi sets, fried dishes and Japanese-style Western meals.",
+        "ko": "하나하타 단지 인근 식당으로 회 정식, 튀김, 일본식 양식 등을 제공한다."
       },
       "hours_i18n": {
         "ja": "11:30〜22:30 LO（定休日水曜）",
@@ -31192,7 +31170,29 @@
           "en": "Pork ginger teishoku",
           "ko": "돼지고기 생강구이 정식"
         }
-      ]
+      ],
+      "tips": [
+        "刺身盛り定食は魚介の種類が仕入れによって変わる。",
+        "2024年11月の観光協会記事ではご飯の量が多いと紹介されている。注文時に量を確認する。"
+      ],
+      "tips_i18n": {
+        "ja": [
+          "刺身盛り定食は魚介の種類が仕入れによって変わる。",
+          "2024年11月の観光協会記事ではご飯の量が多いと紹介されている。注文時に量を確認する。"
+        ],
+        "zh": [
+          "刺身拼盘套餐的鱼鲜种类随采购情况变化。",
+          "观光协会2024年11月报道介绍其米饭份量较大，点餐时可确认份量。"
+        ],
+        "en": [
+          "The seafood selection in the sashimi set varies with supply.",
+          "A November 2024 tourism association feature noted generous rice portions; ask about portion sizes when ordering."
+        ],
+        "ko": [
+          "모둠 회 정식의 해산물 종류는 입고 상황에 따라 달라진다.",
+          "2024년 11월 관광협회 기사에서는 밥 양이 많다고 소개했다. 주문 시 양을 확인한다."
+        ]
+      }
     },
     {
       "name": "キッチンフライパン",
@@ -31201,7 +31201,7 @@
         139.80091
       ],
       "dist": "北千住駅西口から徒歩約7分",
-      "desc": "1978年創業、千住の胃袋を支えてきた洋食店。福島県会津美里町出身の店主・伊藤さんの実家は精肉店で、その目利きと仕込みの技術が活きるメニューが「会津ソースかつ丼」です。生パン粉を使った衣にデミグラスソースをベースにした特製ソースがたっぷり染み込んだかつは、驚くほどやわらかく、豚肉のうまみとソースのまろやかさがぴったり。千切りキャベツと合わせて、どんどんごはんが進みます。 会津ソースかつ丼のメニューはチキンやロースなど数種類あり、なかでも特大ロースは通常の2倍ほどの大きさ。「テレビ取材のために用意したのがきっかけで、特大ロースを出すようになったんですよ」と伊藤さん。数年前からは、2019年に閉店した伊藤さんの兄夫婦の店の味を引き継いだ「いとう食堂のソースかつ丼」も加わりました。ソースもパン粉も異なるので、食べ比べてみるのもおすすめです。 ※ 本ページの内容は、「ボリュームたっぷり！満腹グルメ」の記事を基に作成しております。 ※ この情報は、2024年11月15日時点のものです",
+      "desc": "千住の洋食店。会津風のソースカツ丼を中心に、キャベツを添えたカツとご飯の組み合わせを楽しめる。",
       "tags": [
         "all",
         "food"
@@ -31217,10 +31217,10 @@
         "ko": "키친 프라이팬"
       },
       "desc_i18n": {
-        "ja": "1978年創業、千住の胃袋を支えてきた洋食店。福島県会津美里町出身の店主・伊藤さんの実家は精肉店で、その目利きと仕込みの技術が活きるメニューが「会津ソースかつ丼」です。生パン粉を使った衣にデミグラスソースをベースにした特製ソースがたっぷり染み込んだかつは、驚くほどやわらかく、豚肉のうまみとソースのまろやかさがぴったり。千切りキャベツと合わせて、どんどんごはんが進みます。 会津ソースかつ丼のメニューはチキンやロースなど数種類あり、なかでも特大ロースは通常の2倍ほどの大きさ。「テレビ取材のために用意したのがきっかけで、特大ロースを出すようになったんですよ」と伊藤さん。数年前からは、2019年に閉店した伊藤さんの兄夫婦の店の味を引き継いだ「いとう食堂のソースかつ丼」も加わりました。ソースもパン粉も異なるので、食べ比べてみるのもおすすめです。 ※ 本ページの内容は、「ボリュームたっぷり！満腹グルメ」の記事を基に作成しております。 ※ この情報は、2024年11月15日時点のものです",
-        "zh": "1978年创业、一直支撑着千住人们胃口的西餐厅。店主伊藤出身福岛县会津美里町，老家是精肉店，那套挑肉眼光与备料技术孕育出的招牌正是\"会津酱汁猪排饭\"。生面包粉炸的衣，吸饱了以多蜜酱汁为基底的特制酱汁，猪排软嫩得惊人，猪肉的鲜味与酱汁的醇厚相得益彰。配上细切卷心菜，米饭根本停不下来。会津酱汁猪排饭有鸡肉、里脊等好几种，其中特大里脊是普通的两倍大。\"因为电视取材准备过一次，从此就开始卖特大里脊了\"，伊藤说。几年前起，还加入了继承2019年闭店的哥哥夫妇店铺味道的\"伊藤食堂酱汁猪排饭\"。酱汁和面包粉都不同，对比着吃也值得推荐。※本页内容基于《分量十足！饱腹美食》报道编撰。※信息截至2024年11月15日。",
-        "en": "A Western-style restaurant founded in 1978 that has long fueled Senju. Owner Ito hails from Aizumisato, Fukushima, where his family ran a butcher shop — and that eye for meat and technique of preparation gave birth to the signature \"Aizu sauce katsudon.\" Fresh breadcrumbs and a special demi-glace-based sauce soak into a cutlet so tender it's astonishing; the pork's umami and the sauce's mellow richness are a perfect match, and with shredded cabbage the rice disappears fast. The Aizu sauce katsudon comes in chicken and loin versions, the jumbo loin nearly twice the regular size. \"We made one for a TV shoot, and that's how the jumbo loin started,\" Ito laughs. A few years back he added the \"Ito Shokudo sauce katsudon,\" carrying on the taste of the shop his brother and sister-in-law closed in 2019. The sauce and crumbs differ, so comparing the two is a treat. ※Based on the article \"Packed with Volume! Full-Belly Food.\" ※As of November 15, 2024.",
-        "ko": "1978년 창업, 센주의 배를 받쳐 온 양식집이에요. 주인장 이토 씨는 후쿠시마현 아이즈미사토 출신으로 본가는 정육점. 그 고기 감별안과 손질 기술이 빛나는 메뉴가 '아이즈 소스 가츠동'이에요. 생빵가루 튀김옷에 데미그라스 소스 베이스의 특제 소스가 듬뿍 스며든 가츠는 놀라울 만큼 부드럽고 돼지고기 감칠맛과 소스의 부드러움이 딱 맞아요. 채 썬 양배추와 함께 밥이 술술 들어가요. 아이즈 소스 가츠동은 치킨, 로스 등 몇 종류가 있고 그중 특대 로스는 보통의 2배쯤 커요. \"TV 취재 때문에 준비한 게 계기가 돼서 특대 로스를 내게 됐어요\"라고 이토 씨. 몇 년 전부터는 2019년에 문을 닫은 이토 씨 형님 부부 가게의 맛을 이어받은 '이토 식당 소스 가츠동'도 추가됐어요. 소스도 빵가루도 달라서 비교해 먹는 것도 추천이에요. ※본 페이지 내용은 '볼륨 가득! 배부른 미식' 기사를 바탕으로 작성했어요. ※정보 기준일: 2024년 11월 15일."
+        "ja": "千住の洋食店。会津風のソースカツ丼を中心に、キャベツを添えたカツとご飯の組み合わせを楽しめる。",
+        "zh": "千住的日式西餐馆，以会津风味酱汁炸猪排盖饭为特色，搭配卷心菜及米饭。",
+        "en": "A Senju diner specializing in Aizu-style sauce cutlet rice bowls with shredded cabbage.",
+        "ko": "센주의 일본식 양식점으로 채 썬 양배추를 곁들인 아이즈식 소스 가츠동이 대표 메뉴다."
       },
       "hours_i18n": {
         "ja": "12:00～13:30LO・18:30～20:00LO（土曜・祝日は夜のみ）（定休日日曜）",
@@ -31302,7 +31302,29 @@
           "en": "Jumbo loin sauce katsudon",
           "ko": "특대 로스 소스 돈카츠덮밥"
         }
-      ]
+      ],
+      "tips": [
+        "ロースやチキンなどのカツの種類、サイズを注文前に確認する。",
+        "2024年11月の記事では昼営業と夜営業の間に休憩時間があり、土曜・祝日は夜のみと案内されている。最新の営業情報を確認する。"
+      ],
+      "tips_i18n": {
+        "ja": [
+          "ロースやチキンなどのカツの種類、サイズを注文前に確認する。",
+          "2024年11月の記事では昼営業と夜営業の間に休憩時間があり、土曜・祝日は夜のみと案内されている。最新の営業情報を確認する。"
+        ],
+        "zh": [
+          "点餐前可确认里脊、鸡排等炸排种类及大小。",
+          "2024年11月报道显示午晚营业之间有休息时间，周六及节假日仅晚间营业；请核实最新营业安排。"
+        ],
+        "en": [
+          "Check cutlet choices such as pork loin or chicken and available sizes before ordering.",
+          "A November 2024 feature reported a break between lunch and dinner and evening-only service on Saturdays and holidays; confirm current hours."
+        ],
+        "ko": [
+          "돼지 등심이나 치킨 등 가츠 종류와 크기를 주문 전에 확인한다.",
+          "2024년 11월 기사에는 점심과 저녁 사이 휴식 시간 및 토요일·공휴일 저녁 영업만 안내되어 있다. 최신 영업시간을 확인한다."
+        ]
+      }
     },
     {
       "name": "東京華山椒",
@@ -31311,7 +31333,7 @@
         139.7893202
       ],
       "dist": "東武スカイツリーライン梅島駅 徒歩25分",
-      "desc": "尾竹橋通り沿いにオープンした「東京華山椒®」は、中目黒での営業を経て、2024年8月に今の地に移転してきました。看板メニューとして掲げているのは担々麺と辣々麺（ラーラーメン）の2つで、担々麺は朝、辣々麺は昼と週末の夜にそれぞれ提供しています。 辣々麺はオリジナルのもので、手前のオリーブオイルから食べ進めると、奥の辣油と混ざって辛味が徐々に現れます。「裏に酸味を隠しているので、探しながら食べてみてください」と、店主の池田さん。一方の担々麺は、山椒のいい香りにゴマの風味、味噌のコク、鴨のそぼろ肉の旨味、そして微かに感じるマスタードと、言われてはじめて気づく味もある発見の多い一品。どちらもこの店のコンセプト「動きのある一杯」を体現した、印象に残る味わいです。今までに食べたことのない味に出会えるだけでなく、味覚を研ぎ澄ませて味わうことを楽しめる店です。 ※ 本ページの内容は、「やみつき必至！ 辛さがおいしい一品」の記事を基に作成しております。 ※ この情報は、2025年2月4日時点のものです",
+      "desc": "2024年に関原へ移転した麺料理店。山椒を使った担々麺と辛味のある辣々麺を特色とする。",
       "tags": [
         "all",
         "food"
@@ -31327,10 +31349,10 @@
         "ko": "도쿄 하나잔쇼"
       },
       "desc_i18n": {
-        "ja": "尾竹橋通り沿いにオープンした「東京華山椒®」は、中目黒での営業を経て、2024年8月に今の地に移転してきました。看板メニューとして掲げているのは担々麺と辣々麺（ラーラーメン）の2つで、担々麺は朝、辣々麺は昼と週末の夜にそれぞれ提供しています。 辣々麺はオリジナルのもので、手前のオリーブオイルから食べ進めると、奥の辣油と混ざって辛味が徐々に現れます。「裏に酸味を隠しているので、探しながら食べてみてください」と、店主の池田さん。一方の担々麺は、山椒のいい香りにゴマの風味、味噌のコク、鴨のそぼろ肉の旨味、そして微かに感じるマスタードと、言われてはじめて気づく味もある発見の多い一品。どちらもこの店のコンセプト「動きのある一杯」を体現した、印象に残る味わいです。今までに食べたことのない味に出会えるだけでなく、味覚を研ぎ澄ませて味わうことを楽しめる店です。 ※ 本ページの内容は、「やみつき必至！ 辛さがおいしい一品」の記事を基に作成しております。 ※ この情報は、2025年2月4日時点のものです",
-        "zh": "开在尾竹桥大道旁的\"東京華山椒®\"，曾在中目黑营业，2024年8月迁至现址。招牌菜单是担担面和辣辣面两种，担担面在早晨、辣辣面在中午和周末晚上供应。辣辣面是原创菜式，先吃表面的橄榄油部分，与里侧的辣油混合后辣味渐显。\"里面藏了酸味，请边找边吃\"，店主池田说。另一款担担面，山椒的香气、芝麻的风味、味噌的醇厚、鸭肉碎的美味，还有隐约的芥末——有些味道要听说了才察觉，是一款发现颇多的一碗。两者都体现了这家店\"动感的一碗\"的理念，令人印象深刻。不仅能遇到从未尝过的味道，还能享受磨砺味觉品味的过程。※本页内容基于《让人上瘾！辛香美味的一碗》报道编撰。※信息截至2025年2月4日。",
-        "en": "\"Tokyo Kasansho,\" which opened along Obake Bridge-dori, ran in Nakameguro before relocating to its current spot in August 2024. The two signature bowls are dandan noodles and la-la noodles (spicy noodles): dandan in the morning, la-la at lunch and weekend evenings. The la-la is an original — eat your way from the olive oil on top, and as it blends with the chili oil beneath, the heat gradually emerges. \"There's sourness hidden underneath; try hunting for it as you eat,\" says owner Ikeda. The dandan, meanwhile, layers the fragrance of sansho pepper, sesame, rich miso, minced duck and a faint mustard — flavors you notice only after being told, a bowl full of discoveries. Both embody the shop's concept of \"a bowl in motion,\" unforgettable in flavor. Here you not only meet tastes you've never had, you enjoy sharpening your palate to find them. ※Based on the article \"Addictive! A Spicy, Delicious Bowl.\" ※As of February 4, 2025.",
-        "ko": "오바케바시도리 변에 문을 연 '도쿄 화산초'는 나카메구로에서 영업한 뒤 2024년 8월 지금 자리로 이전했어요. 대표 메뉴는 단단면과 라라면(매운 국수) 두 가지로, 단단면은 아침, 라라면은 점심과 주말 저녁에 제공해요. 라라면은 오리지널 메뉴로 앞쪽 올리브오일부터 먹어 들어가면 안쪽 라유와 섞이며 매운맛이 서서히 나타나요. \"안쪽에 신맛을 숨겨 두었으니 찾아가며 먹어 보세요\"라고 주인장 이케다 씨. 한편 단단면은 산초 향기에 참깨 풍미, 미소의 깊은 맛, 오리 다짐살의 감칠맛, 은은한 머스터드까지 듣고서야 알게 되는 맛도 있는 발견이 많은 한 그릇이에요. 둘 다 이 가게의 콘셉트인 '움직임이 있는 한 그릇'을 담아낸 인상 깊은 맛이에요. 지금까지 먹어 본 적 없는 맛을 만나는 것뿐 아니라 미각을 날카롭게 하며 음미하는 즐거움을 주는 가게예요. ※본 페이지 내용은 '중독 필수! 매운맛이 맛있는 한 그릇' 기사를 바탕으로 작성했어요. ※정보 기준일: 2025년 2월 4일."
+        "ja": "2024年に関原へ移転した麺料理店。山椒を使った担々麺と辛味のある辣々麺を特色とする。",
+        "zh": "2024年迁至关原的面馆，以山椒担担面与辣味辣辣面为特色。",
+        "en": "A noodle shop relocated to Sekihara in 2024, known for sansho-flavored tantanmen and spicy lala ramen.",
+        "ko": "2024년 세키하라로 이전한 면 요리점으로 산초 탄탄멘과 매운 라라 라멘이 특징이다."
       },
       "hours_i18n": {
         "ja": "7:00〜10:00・11:00〜15:00（金曜・土曜・日曜は18:00〜22:00も営業）（定休日不定）",
@@ -31399,7 +31421,29 @@
           "en": "Extra noodles",
           "ko": "사리 추가"
         }
-      ]
+      ],
+      "tips": [
+        "2025年2月の記事では朝の担々麺と昼・週末夜の辣々麺を紹介。希望のメニューの提供時間を事前に確認する。",
+        "山椒や唐辛子を使う料理が中心。辛さや食材が気になる場合は注文時に尋ねる。"
+      ],
+      "tips_i18n": {
+        "ja": [
+          "2025年2月の記事では朝の担々麺と昼・週末夜の辣々麺を紹介。希望のメニューの提供時間を事前に確認する。",
+          "山椒や唐辛子を使う料理が中心。辛さや食材が気になる場合は注文時に尋ねる。"
+        ],
+        "zh": [
+          "2025年2月报道介绍早餐时段的担担面及午间、周末晚间的辣辣面；出发前确认想吃的面品供应时段。",
+          "菜品多使用山椒或辣椒，对辣度或食材有疑问可在点餐时询问。"
+        ],
+        "en": [
+          "A February 2025 feature described morning tantanmen and midday or weekend-evening lala ramen; confirm when your preferred dish is served.",
+          "Sansho and chili are central ingredients; ask about heat levels or ingredients when ordering."
+        ],
+        "ko": [
+          "2025년 2월 기사에는 아침 탄탄멘과 점심·주말 저녁 라라 라멘이 소개되었다. 원하는 메뉴의 제공 시간을 확인한다.",
+          "산초와 고추를 사용하는 요리가 중심이다. 매운 정도나 재료는 주문 시 문의한다."
+        ]
+      }
     },
     {
       "name": "Binti 亀有店",
@@ -31408,7 +31452,7 @@
         139.846681
       ],
       "dist": "ＪＲ常磐線亀有駅 徒歩6分",
-      "desc": "亀有駅近くの環七通り沿いで10年以上営業しているインド・アジアン料理店。看板メニューのインドカレーは、そのメニューの多さに驚かされます。 ランチのカレーは9種類から、ディナーなら30種類以上から選ぶことができます。ナンも8種類、ビリヤニも4種類と、思わず迷ってしまう豊富さ。カレーのほかにもサモサやチキンティッカなど、インド・ネパールを中心とするアジア料理全般がそろっています。カレーの辛さは甘口から激辛まで、ディナーだとレベル1〜50で選ぶことができるという段階の多さもうれしいポイント。夜はパーティーコースの用意もあり、宴会利用も多いのだとか。 「ちょっと入りづらいかもしれないけれど、入ったらいいところですよ」と胸を張るのは、ネパール出身のスタッフ・アシスさん。厨房に立つのはアシスさんのお父さんで、お店のスタッフはネパール出身の方がほとんど。お客さんとの楽しげな会話や活気ある雰囲気も魅力です。 ※ 本ページの内容は、「やみつき必至！ 辛さがおいしい一品」の記事を基に作成しております。 ※ この情報は、2025年2月4日時点のものです",
+      "desc": "亀有駅近くの環七通り沿いにあるインド・ネパール料理店。カレー、ナン、ビリヤニなどを提供する。",
       "tags": [
         "all",
         "food"
@@ -31424,10 +31468,10 @@
         "ko": "빈티 가메아리점"
       },
       "desc_i18n": {
-        "ja": "亀有駅近くの環七通り沿いで10年以上営業しているインド・アジアン料理店。看板メニューのインドカレーは、そのメニューの多さに驚かされます。 ランチのカレーは9種類から、ディナーなら30種類以上から選ぶことができます。ナンも8種類、ビリヤニも4種類と、思わず迷ってしまう豊富さ。カレーのほかにもサモサやチキンティッカなど、インド・ネパールを中心とするアジア料理全般がそろっています。カレーの辛さは甘口から激辛まで、ディナーだとレベル1〜50で選ぶことができるという段階の多さもうれしいポイント。夜はパーティーコースの用意もあり、宴会利用も多いのだとか。 「ちょっと入りづらいかもしれないけれど、入ったらいいところですよ」と胸を張るのは、ネパール出身のスタッフ・アシスさん。厨房に立つのはアシスさんのお父さんで、お店のスタッフはネパール出身の方がほとんど。お客さんとの楽しげな会話や活気ある雰囲気も魅力です。 ※ 本ページの内容は、「やみつき必至！ 辛さがおいしい一品」の記事を基に作成しております。 ※ この情報は、2025年2月4日時点のものです",
-        "zh": "位于龟有站附近环七大道沿线、已营业10年以上的印度·亚洲料理店。招牌印度咖喱种类之多令人惊叹。午餐可选9种咖喱，晚餐则有30种以上；馕也有8种、印度香饭4种，丰富到让人挑花眼。除了咖喱，还备有萨莫萨、鸡肉提卡等以印度、尼泊尔为中心的亚洲料理。咖喱辣度从微甜到极辣，晚餐更可在1~50级中选择，阶梯之细是贴心之处。夜间还提供派对套餐，宴会使用也很多。\"也许有点难走进来，但进来会发现是家好店\"，来自尼泊尔的店员阿西斯自豪地说。掌勺的是阿西斯的父亲，店里员工大多是尼泊尔出身。与客人愉快的交谈和活力十足的氛围也是魅力所在。※本页内容基于《必上瘾！辣得美味的一品》报道编撰。※信息截至2025年2月4日。",
-        "en": "An Indian-Asian restaurant on Route 7 near Kameari Station, in business for over 10 years. The sheer variety of the signature Indian curries is a surprise. Lunch offers 9 curries; dinner, 30-plus. Naan comes in 8 kinds, biryani in 4 — enough to make you hesitate. Beyond curry there is samosa, chicken tikka and the whole span of South Asian cooking centered on India and Nepal. Spice levels run from mild to searing, and at dinner you can pick from levels 1–50. Party courses are available at night, and group bookings are common. \"It may feel a little hard to step inside, but once you do, it's a good place,\" says Asis, a Nepali staffer, proudly. His father runs the kitchen, and most of the staff are from Nepal. The lively chatter with customers and the energetic atmosphere are part of the charm. ※Based on the article \"Addictive! Spicy and Delicious.\" ※As of February 4, 2025.",
-        "ko": "카메아리역 근처 환7번 도로변에서 10년 넘게 영업 중인 인도·아시아 요리집. 시그니처 인도 카레는 메뉴가 많아 놀라게 돼요. 점심 카레는 9종, 디너는 30종 이상에서 고를 수 있어요. 난도 8종, 비리야니도 4종으로 고민하게 만드는 풍부함. 카레 외에도 사모사, 치킨 티카 등 인도·네팔 중심의 아시아 요리가 두루 갖춰져 있어요. 카레 매운맛은 순한 맛부터 아주 매운 맛까지, 디너는 레벨 1~50으로 고를 수 있는 단계의 세분화가 기특한 포인트. 밤에는 파티 코스도 준비되어 회식 이용도 많다고 해요. \"좀 들어가기 어려울 수도 있는데, 들어가면 좋은 곳이에요\"라고 자랑하는 것은 네팔 출신 스태프 아시스 씨. 주방은 아시스 씨의 아버지가 서고 직원 대부분이 네팔 출신이에요. 손님과 즐거운 대화와 활기찬 분위기도 매력이에요. ※본 페이지 내용은 \"중독 확실! 매운맛이 맛있는 한 접시\" 기사를 바탕으로 작성했어요. ※정보 기준일: 2025년 2월 4일."
+        "ja": "亀有駅近くの環七通り沿いにあるインド・ネパール料理店。カレー、ナン、ビリヤニなどを提供する。",
+        "zh": "位于龟有站附近环七通沿线的印度、尼泊尔料理店，供应咖喱、馕及香料米饭等。",
+        "en": "An Indian and Nepali restaurant on Ring Road 7 near Kameari Station, serving curry, naan and biryani.",
+        "ko": "가메아리역 인근 간나나 도로변의 인도·네팔 음식점으로 카레, 난, 비리야니 등을 제공한다."
       },
       "hours_i18n": {
         "ja": "11:00～15:00・17:00～23:00（土曜・日曜・祝日は11:00～23:00）（定休日なし）",
@@ -31475,7 +31519,29 @@
           "en": "Mutton spinach curry",
           "ko": "양고기 시금치 카레"
         }
-      ]
+      ],
+      "tips": [
+        "カレーの辛さを選べると2025年2月の記事で紹介されている。苦手な場合は甘口などを相談する。",
+        "昼と夜でメニュー構成が異なる。希望する料理やセットの提供時間を確認する。"
+      ],
+      "tips_i18n": {
+        "ja": [
+          "カレーの辛さを選べると2025年2月の記事で紹介されている。苦手な場合は甘口などを相談する。",
+          "昼と夜でメニュー構成が異なる。希望する料理やセットの提供時間を確認する。"
+        ],
+        "zh": [
+          "2025年2月报道介绍咖喱可选择辣度，不耐辣可询问是否有微辣或甜口。",
+          "午晚菜单不同，请确认所需菜品或套餐的供应时段。"
+        ],
+        "en": [
+          "A February 2025 feature noted selectable spice levels; ask about mild options if preferred.",
+          "Lunch and dinner menus differ; check availability of your preferred dish or set."
+        ],
+        "ko": [
+          "2025년 2월 기사에서는 카레의 매운 정도를 선택할 수 있다고 소개했다. 매운맛이 부담되면 순한 맛을 문의한다.",
+          "점심과 저녁 메뉴 구성이 다르다. 원하는 요리나 세트의 제공 시간을 확인한다."
+        ]
+      }
     },
     {
       "name": "STAND BY ME",
@@ -31484,7 +31550,7 @@
         139.79963
       ],
       "dist": "北千住駅から徒歩約7分",
-      "desc": "2023年、日光街道沿いにオープンしたのは辛つけ麺の店。店主の藤井さんは、大師前の「麺屋 多伊夢」で8年ほど修業して独立しました。 石鍋で提供されるグツグツと煮えたぎる辛つけのスープは、鶏ガラ出汁の旨みと野菜の甘みが強くこってり濃厚。老舗製麺所「浅草開化楼」に特注する全粒粉の太麺によく絡み、具材の黒毛和牛の牛スジ肉はとろけるようなやわらかさ。汗を拭きつつも箸が止まらなくなります。辛さは大・中・小から選ぶことができ、食べ始めてから辛さを追加することも可能。スープ割りのサービスもあり、こちらは柚子が効いていて濃厚な味わいから一転、さっぱりと締められます。「スープで割って、ライスにチーズをトッピングして食べるお客さんも多いですよ」と藤井さん。 辛いだけでなく、甘みや旨みとのバランスが見事な一杯。寒い季節はもちろん、気温にかかわらず恋しくなりそうです。 ※ 本ページの内容は、「やみつき必至！ 辛さがおいしい一品」の記事を基に作成しております。 ※ この情報は、2025年2月4日時点のものです",
+      "desc": "千住中居町の日光街道沿いにある辛つけ麺専門店。太麺と石鍋で提供される濃厚なつけ汁が特徴。",
       "tags": [
         "all",
         "food"
@@ -31500,10 +31566,10 @@
         "ko": "스탠드 바이 미"
       },
       "desc_i18n": {
-        "ja": "2023年、日光街道沿いにオープンしたのは辛つけ麺の店。店主の藤井さんは、大師前の「麺屋 多伊夢」で8年ほど修業して独立しました。 石鍋で提供されるグツグツと煮えたぎる辛つけのスープは、鶏ガラ出汁の旨みと野菜の甘みが強くこってり濃厚。老舗製麺所「浅草開化楼」に特注する全粒粉の太麺によく絡み、具材の黒毛和牛の牛スジ肉はとろけるようなやわらかさ。汗を拭きつつも箸が止まらなくなります。辛さは大・中・小から選ぶことができ、食べ始めてから辛さを追加することも可能。スープ割りのサービスもあり、こちらは柚子が効いていて濃厚な味わいから一転、さっぱりと締められます。「スープで割って、ライスにチーズをトッピングして食べるお客さんも多いですよ」と藤井さん。 辛いだけでなく、甘みや旨みとのバランスが見事な一杯。寒い季節はもちろん、気温にかかわらず恋しくなりそうです。 ※ 本ページの内容は、「やみつき必至！ 辛さがおいしい一品」の記事を基に作成しております。 ※ この情報は、2025年2月4日時点のものです",
-        "zh": "2023年开在日光街道沿线的辣蘸面店。店主藤井在\"大师前\"的\"麺屋 多伊夢\"修业约8年后独立。用石锅端上、咕嘟沸腾的辣蘸汤，鸡骨高汤的鲜味与蔬菜的甘甜浓郁醇厚；与老牌制面所\"浅草開化楼\"特制的全粒粉粗面完美契合，配料黑毛和牛牛筋入口即化般软嫩。边擦汗边停不下筷子。辣度可选大·中·小，开吃后也能追加。还有汤割服务，加入柚子后，从浓醇一转清爽收尾。\"用汤把面吃完、再在米饭上撒芝士吃的客人也很多哦\"，藤井说。辣之外，与甘甜鲜味的平衡堪称一绝。寒冷的季节自不必说，无论气温如何都会让人想念这一碗。※本页内容基于《必上瘾！辣得美味的一品》报道编撰。※信息截至2025年2月4日。",
-        "en": "Opened in 2023 along Nikko Kaido, this is a spicy tsukemen (dipping noodle) shop. Owner Fujii trained about eight years at \"Menya Tai\" in Daishi-mae before going independent. The bubbling-hot spicy broth arrives in a stone pot — rich and thick with chicken-bone umami and vegetable sweetness. It clings beautifully to the whole-wheat thick noodles specially ordered from the veteran mill \"Asakusa Kaikoro,\" and the black-haired wagyu beef tendon melts in your mouth. You'll be wiping sweat but can't stop your chopsticks. Heat levels range from large to small, and you can add more spice as you eat. A soup-dilution service lets you finish light and refreshing with a hint of yuzu after the rich start. \"Lots of customers use the broth to finish, then top rice with cheese,\" says Fujii. Spicy, yes — but the balance of sweetness and umami is masterful. A bowl you'll crave regardless of season. ※Based on the article \"Addictive! Spicy and Delicious.\" ※As of February 4, 2025.",
-        "ko": "2023년 닛코 가도에 문을 연 매운 츠케멘 전문점. 주인장 후지이는 \"다이시마에\"의 \"멘야 타\"에서 8년 정도 수련하고 독립했어요. 돌솥에 담겨 부글부글 끓는 매운 츠케소스는 닭뼈 육수의 감칠맛과 채소의 단맛이 강하고 진득진득. 노포 제면소 \"아사쿠사 카이코로\"에 특주한 통밀로 굵은 면과 잘 어울리고, 토핑 흑모 와규 양지살은 녹을 듯 부드러워요. 땀을 닦으면서도 젓가락이 멈추지 않게 돼요. 매운맛은 대·중·소에서 고를 수 있고 먹다가 추가도 가능. 스프 가리(육수로 마무리) 서비스도 있어 유자가 향긋한 산뜻한 마무리가 가능해요. \"육수로 마무리하고 밥 위에 치즈를 올려 먹는 손님도 많아요\"라고 후지이 씨. 맵기만 한 게 아니라 단맛과 감칠맛의 균형이 훌륭한 한 그릇. 추운 계절은 물론, 기온과 관계없이 그리워질 한 그릇이에요. ※본 페이지 내용은 \"중독 확실! 매운맛이 맛있는 한 접시\" 기사를 바탕으로 작성했어요. ※정보 기준일: 2025년 2월 4일."
+        "ja": "千住中居町の日光街道沿いにある辛つけ麺専門店。太麺と石鍋で提供される濃厚なつけ汁が特徴。",
+        "zh": "千住中居町日光街道沿线的辣蘸面专门店，特色为粗面及石锅盛装的浓厚蘸汁。",
+        "en": "A spicy dipping-noodle shop on the Nikko road in Senju Nakai-cho, known for thick noodles and rich dipping broth served in a stone pot.",
+        "ko": "센주나카이초 닛코 가도변의 매운 쓰케멘 전문점으로 굵은 면과 돌솥에 담긴 진한 소스가 특징이다."
       },
       "hours_i18n": {
         "ja": "11:00〜15:00・17:30〜21:30（スープがなくなり次第終了）（定休日水曜）",
@@ -31586,7 +31652,29 @@
             "ko": "국물 소진 시 조기 마감"
           }
         }
-      ]
+      ],
+      "tips": [
+        "2025年2月の紹介では辛さを3段階から選べる。現在の選択肢は注文時に確認する。",
+        "石鍋は熱いため取り扱いに注意。麺を食べ終えた後のスープ割りは提供状況を確認する。"
+      ],
+      "tips_i18n": {
+        "ja": [
+          "2025年2月の紹介では辛さを3段階から選べる。現在の選択肢は注文時に確認する。",
+          "石鍋は熱いため取り扱いに注意。麺を食べ終えた後のスープ割りは提供状況を確認する。"
+        ],
+        "zh": [
+          "2025年2月报道介绍辣度有三档，当前可选辣度请在点餐时确认。",
+          "石锅较烫，请注意安全；吃完面后可询问是否提供蘸汁加汤服务。"
+        ],
+        "en": [
+          "A February 2025 feature described three heat levels; confirm current options when ordering.",
+          "The stone pot is hot; handle carefully. Ask whether broth dilution is available after finishing the noodles."
+        ],
+        "ko": [
+          "2025년 2월 기사에서는 매운 정도를 세 단계로 선택할 수 있다고 소개했다. 현재 선택지는 주문 시 확인한다.",
+          "돌솥은 뜨거우므로 주의한다. 면을 다 먹은 뒤 소스에 육수를 추가할 수 있는지 문의한다."
+        ]
+      }
     },
     {
       "name": "らーめん 桔梗と空",
