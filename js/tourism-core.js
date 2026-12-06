@@ -340,10 +340,9 @@
   }
 
   // 贴士/推荐列表（标题与附加类由类型 JS 传入）
-  function buildTipsHtml(spot, titleKey, extraClass) {
+  function buildTipsHtml(spot, titleKey, extraClass, contentOnly) {
     if (!Array.isArray(spot.tips) || !spot.tips.length) return '';
-    var html = '<div class="article-section">'
-      + '<h3 class="section-heading">' + t(titleKey) + '</h3>'
+    var html = (contentOnly ? '' : '<div class="article-section"><h3 class="section-heading">' + t(titleKey) + '</h3>')
       + '<ul class="tips-list' + (extraClass ? ' ' + extraClass : '') + '">';
     if (spot.tips && spot.tips.length > 0) {
       for (var ti = 0; ti < spot.tips.length; ti++) {
@@ -354,11 +353,11 @@
         html += '<li' + (autoTip ? ' data-auto-translate="ja"' : '') + '>' + escapeHtml(tipText) + '</li>';
       }
     }
-    return html + '</ul></div>';
+    return html + '</ul>' + (contentOnly ? '' : '</div>');
   }
 
   // 特色是主体地点的补充介绍，不是嵌套详情页。来源只留在数据层。
-  function buildHighlightsHtml(spot) {
+  function buildHighlightsHtml(spot, contentOnly) {
     if (!spot || !Array.isArray(spot.highlights)) return '';
     var items = spot.highlights.map(function(feature) {
       if (!feature || typeof feature !== 'object') return '';
@@ -383,7 +382,16 @@
         + (hours ? '<p class="highlight-hours"><span class="highlight-hours-label">' + escapeHtml(t('detail.info_hours')) + '</span><span>' + escapeHtml(hours) + '</span></p>' : '')
         + '</div></article>';
     }).join('');
-    return items ? '<section class="article-section highlight-section"><h3 class="section-heading">' + escapeHtml(t('detail.highlights')) + '</h3><div class="highlight-list">' + items + '</div></section>' : '';
+    if (!items) return '';
+    var list = '<div class="highlight-list">' + items + '</div>';
+    return contentOnly ? list : '<section class="article-section highlight-section"><h3 class="section-heading">' + escapeHtml(t('detail.highlights')) + '</h3>' + list + '</section>';
+  }
+
+  // Guide: preserve structured highlights and tips under one heading.
+  function buildGuideHtml(spot, extraClass) {
+    var highlights = buildHighlightsHtml(spot, true);
+    var tips = buildTipsHtml(spot, 'detail.tips', extraClass, true);
+    return highlights || tips ? '<section class="article-section highlight-section"><h3 class="section-heading">' + escapeHtml(t('detail.tips')) + '</h3>' + highlights + tips + '</section>' : '';
   }
 
   // 楼层导览由共享组件渲染，设施仅按明确楼层关联。
@@ -1006,6 +1014,7 @@
     renderInto: renderInto,
     buildTipsHtml: buildTipsHtml,
     buildHighlightsHtml: buildHighlightsHtml,
+    buildGuideHtml: buildGuideHtml,
     buildFloorGuideHtml: buildFloorGuideHtml,
     start: start,
     initMap: initMap,

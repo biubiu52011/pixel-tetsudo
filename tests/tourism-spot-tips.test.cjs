@@ -22,7 +22,7 @@ test('景点参观要点四语、原文顺序与活动公共提示隔离', () =>
   const data = JSON.parse(read('data/core/tourism_data.json'));
   const spot = data.spots.find(s => s.name === '横山家住宅');
   assert.ok(spot && spot.tips.length);
-  const titles = { en: 'Visit highlights', zh: '参观要点', ja: '見どころ・訪問のポイント', ko: '관람 포인트' };
+  const titles = { en: 'Guide', zh: '游览指南', ja: 'ガイド', ko: '이용 가이드' };
   for (const lang of Object.keys(titles)) {
     const { C, render } = setup(lang);
     const html = render(spot);
@@ -54,4 +54,18 @@ test('样式限制在景点专属列表并提供长文本换行', () => {
   assert.match(css, /\.tips-list--spot li:last-child\s*\{[^}]*border-bottom:\s*0/);
   assert.match(css, /\.tips-list--spot li::before/);
   assert.match(css, /\.tips-list--spot li::after/);
+});
+
+test('看点卡片与提示共用一个指南标题，保留单独内容与空态', () => {
+  const { render } = setup('ja');
+  const item = { name: 'test', highlights: [{ name: '展示物', desc: '説明', image: '../images/test.jpg' }], tips: ['予約'] };
+  const both = render(item);
+  assert.equal((both.match(/<h3 class="section-heading">ガイド<\/h3>/g) || []).length, 1);
+  assert.ok(both.includes('highlight-item'));
+  assert.ok(both.includes('../images/test.jpg'));
+  assert.ok(both.includes('tips-list--spot'));
+  assert.ok(!both.includes('<h3 class="section-heading">見どころ</h3>'));
+  assert.ok(render({ name: 'test', highlights: item.highlights }).includes('>ガイド</h3>'));
+  assert.ok(render({ name: 'test', tips: item.tips }).includes('>ガイド</h3>'));
+  assert.ok(!render({ name: 'test' }).includes('>ガイド</h3>'));
 });
