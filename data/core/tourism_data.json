@@ -5657,7 +5657,7 @@
         139.78018
       ],
       "dist": "3 min walk",
-      "desc": "826年創建の真言宗豊山派の寺院。厄除け祈願やだるま市で知られる。",
+      "desc": "寺伝では826年に弘法大師空海が開いた真言宗豊山派の寺院。厄除けの護摩祈願で知られ、江戸後期の山門や牡丹園なども見どころとなっている。",
       "tags": [
         "all",
         "shrine",
@@ -5668,7 +5668,9 @@
       "hours": "境内6:00～20:00、本堂8:00～18:00（11月下旬の大掃除日休、年末年始は特別時間）",
       "fee": "無料",
       "tips": [
-        "東武大師線「大師前駅」から 徒歩3分"
+        "山門の左右には金剛力士像が立つ。境内では塩地蔵や加持の井戸、大本堂を巡れる。",
+        "牡丹は例年4月上旬から、藤は4月中旬から見頃を迎える。開花状況は寺の公式案内を確認。",
+        "1月21日の初大師には達磨などの露店が並ぶ。年始は混雑し、参拝時間も通常と異なる。"
       ],
       "name_i18n": {
         "ja": "西新井大師（総持寺）",
@@ -5677,10 +5679,10 @@
         "ko": "니시아라이 다이시(소지지)"
       },
       "desc_i18n": {
-        "ja": "826年創建の真言宗豊山派の寺院。厄除け祈願やだるま市で知られる。",
-        "zh": "826年创建的真言宗丰山派寺院，以消灾祈愿及达摩市闻名。",
-        "en": "A Shingon Buddhism Buzan-school temple, founded in 826 and known for prayers for protection from misfortune and its daruma market.",
-        "ko": "826년에 창건된 진언종 부잔파 사찰로, 액막이 기원과 다루마 시장으로 알려져 있다."
+        "ja": "寺伝では826年に弘法大師空海が開いた真言宗豊山派の寺院。厄除けの護摩祈願で知られ、江戸後期の山門や牡丹園なども見どころとなっている。",
+        "zh": "相传由弘法大师空海于826年创建，属真言宗丰山派。以消灾护摩祈愿闻名，江户后期的山门及牡丹园也是主要看点。",
+        "en": "According to temple tradition, Kukai founded this Shingon Buzan temple in 826. Known for protective goma prayers, it also features a late-Edo gate and peony gardens.",
+        "ko": "전승에 따르면 826년 구카이가 창건한 진언종 부잔파 사찰이다. 액막이 호마 기도로 유명하며 에도 후기 산문과 모란 정원도 볼거리다."
       },
       "hours_i18n": {
         "ja": "境内6:00～20:00、本堂8:00～18:00（11月下旬の大掃除日休、年末年始は特別時間）",
@@ -5702,16 +5704,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武大師線「大師前駅」から 徒歩3分"
+          "山門の左右には金剛力士像が立つ。境内では塩地蔵や加持の井戸、大本堂を巡れる。",
+          "牡丹は例年4月上旬から、藤は4月中旬から見頃を迎える。開花状況は寺の公式案内を確認。",
+          "1月21日の初大師には達磨などの露店が並ぶ。年始は混雑し、参拝時間も通常と異なる。"
         ],
         "zh": [
-          "大師前站步行3分钟"
+          "山门两侧立有金刚力士像，境内可探访盐地藏、加持之井及大本堂。",
+          "牡丹通常从4月上旬、紫藤从4月中旬陆续进入观赏期，实际花况以寺院公告为准。",
+          "1月21日初大师缘日有达摩等摊位；新年期间人流较多，开放时间亦可能调整。"
         ],
         "en": [
-          "3 min walk from 大師前 Station"
+          "See the guardian statues at the gate, the Salt Jizo, Kaji Well and main hall.",
+          "Peonies generally begin blooming in early April and wisteria in mid-April; check the temple's flower updates.",
+          "Stalls selling daruma and other lucky objects appear on January 21; New Year visits are crowded and follow special hours."
         ],
         "ko": [
-          "大師前역에서 도보 3분"
+          "산문 양쪽의 금강역사상과 경내의 소금 지장, 가지 우물, 대본당을 둘러볼 수 있다.",
+          "모란은 보통 4월 초, 등꽃은 4월 중순부터 피며 실제 개화 정보는 사찰 안내를 확인한다.",
+          "1월 21일 첫 다이시 잿날에는 다루마 등을 파는 노점이 들어선다. 연초에는 혼잡하고 참배 시간도 달라진다."
         ]
       },
       "address": "東京都足立区西新井1-15-1"
@@ -6534,7 +6544,7 @@
         139.78886
       ],
       "dist": "5 min walk",
-      "desc": "足立区伊興本町にある曹洞宗系の単立の寺。閑静な住宅地に建ち、地域の御堂として親しまれる。",
+      "desc": "1633年に浅草で創建され、戦災後の1961年に伊興へ移った寺院。浮世絵師・歌川広重の墓と記念碑があり、東京都の指定史跡となっている。",
       "tags": [
         "all",
         "shrine",
@@ -6545,7 +6555,9 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「竹ノ塚駅」から 徒歩5分"
+        "広重の墓石は戦災で失われ、1958年の百回忌に合わせて再建された。",
+        "9月6日の命日に合わせて広重忌の法要が営まれる。展示等の開催情報は足立区の案内を確認。",
+        "墓所は公開されているが、参拝者や墓参者の妨げにならないよう静かに見学する。"
       ],
       "name_i18n": {
         "ja": "東岳寺",
@@ -6554,10 +6566,10 @@
         "ko": "도가쿠지"
       },
       "desc_i18n": {
-        "ja": "足立区伊興本町にある曹洞宗系の単立の寺。閑静な住宅地に建ち、地域の御堂として親しまれる。",
-        "zh": "位于足立区伊兴本町的曹洞宗系独立寺院。建于静谧住宅区内，是当地熟悉的佛堂。",
-        "en": "An independent Soto-school Zen temple in Ikohoncho, Adachi Ward, set in a quiet residential area.",
-        "ko": "아다치구 이코혼초에 있는 조동종 계열 독립 사찰. 조용한 주택가에 서 있다."
+        "ja": "1633年に浅草で創建され、戦災後の1961年に伊興へ移った寺院。浮世絵師・歌川広重の墓と記念碑があり、東京都の指定史跡となっている。",
+        "zh": "1633年创建于浅草，战后于1961年迁至伊兴。寺内保存浮世绘画家歌川广重的墓及纪念碑，被指定为东京都史迹。",
+        "en": "Founded in Asakusa in 1633 and relocated to Iko in 1961 after wartime destruction, this temple contains the grave and memorial of ukiyo-e artist Utagawa Hiroshige, a designated Tokyo historic site.",
+        "ko": "1633년 아사쿠사에서 창건되어 전쟁 피해 후 1961년 이코로 이전한 사찰이다. 우키요에 화가 우타가와 히로시게의 묘와 기념비가 있으며 도쿄도 지정 사적이다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -6579,16 +6591,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「竹ノ塚駅」から 徒歩5分"
+          "広重の墓石は戦災で失われ、1958年の百回忌に合わせて再建された。",
+          "9月6日の命日に合わせて広重忌の法要が営まれる。展示等の開催情報は足立区の案内を確認。",
+          "墓所は公開されているが、参拝者や墓参者の妨げにならないよう静かに見学する。"
         ],
         "zh": [
-          "竹之塚站步行5分钟"
+          "广重的墓碑在战火中损毁，于1958年逝世百周年之际重建。",
+          "9月6日忌日前后举行广重忌法会，展览等活动以足立区当年公告为准。",
+          "墓所对外开放，参观时保持安静，不妨碍祭扫或礼佛。"
         ],
         "en": [
-          "5 min walk from Takenotsuka Station"
+          "Hiroshige's gravestone was destroyed during the war and reconstructed for the centenary of his death in 1958.",
+          "A memorial service marks Hiroshige's death anniversary on September 6; check ward announcements for associated exhibitions.",
+          "The grave site is open to visitors; respect worshippers and people visiting family graves."
         ],
         "ko": [
-          "다케노즈카역에서 도보 5분"
+          "히로시게의 묘석은 전쟁으로 파괴되었고 1958년 사후 100주기에 맞춰 재건되었다.",
+          "9월 6일 기일에 맞춰 추모 법요가 열리며 전시 등은 아다치구의 해당 연도 안내를 확인한다.",
+          "묘소는 공개되어 있으나 참배객과 성묘객에게 방해되지 않도록 조용히 관람한다."
         ]
       },
       "address": "東京都足立区伊興本町1-5-16"
@@ -6928,7 +6948,7 @@
         139.79033
       ],
       "dist": "12 min walk",
-      "desc": "足立区東伊興にある浄土宗の寺。普賢山新幡随院と号し、伊興七福神の布袋尊を祀る。",
+      "desc": "992年の下尾久での開創を伝える浄土宗寺院。震災後の1935年に現在地へ移り安養寺と合併した。伊興七福神の布袋尊を祀る寺でもある。",
       "tags": [
         "all",
         "shrine",
@@ -6939,7 +6959,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「竹ノ塚駅」から 徒歩12分"
+        "五代将軍徳川綱吉の生母・桂昌院の墓がある。木造後深草法皇像も伝わるが、内部拝観は事前に確認する。",
+        "布袋尊の参拝は、実相院・福寿院・源正寺を巡る伊興七福神の散策と組み合わせられる。"
       ],
       "name_i18n": {
         "ja": "法受寺",
@@ -6948,10 +6969,10 @@
         "ko": "호주지"
       },
       "desc_i18n": {
-        "ja": "足立区東伊興にある浄土宗の寺。普賢山新幡随院と号し、伊興七福神の布袋尊を祀る。",
-        "zh": "位于足立区东伊兴的净土宗寺院。山号普贤山新幡随院，供奉伊兴七福神中的布袋尊。",
-        "en": "A Jodo-sect temple in Higashi-Iko, Adachi Ward, titled Fugensan Shinbanzui-in, enshrining Hotei of the Iko Seven Lucky Gods.",
-        "ko": "아다치구 히가시이코에 있는 정토종 사찰. 후겐산 신반즈이인이라 하며 이코 칠복신의 호테이를 모신다."
+        "ja": "992年の下尾久での開創を伝える浄土宗寺院。震災後の1935年に現在地へ移り安養寺と合併した。伊興七福神の布袋尊を祀る寺でもある。",
+        "zh": "相传始建于992年的下尾久，现为净土宗寺院。地震后于1935年迁至现址并与安养寺合并，也是伊兴七福神中供奉布袋尊的寺院。",
+        "en": "This Jodo Buddhist temple traces its origins to 992 in Shimo-Ogu. It moved here and merged with Anyoji in 1935 after the earthquake; it also enshrines Hotei of the Iko Seven Lucky Gods.",
+        "ko": "992년 시모오구에서 창건되었다고 전해지는 정토종 사찰이다. 지진 이후 1935년 현 위치로 이전해 안요지와 합병했으며 이코 칠복신의 호테이존을 모신다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -6973,16 +6994,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「竹ノ塚駅」から 徒歩12分"
+          "五代将軍徳川綱吉の生母・桂昌院の墓がある。木造後深草法皇像も伝わるが、内部拝観は事前に確認する。",
+          "布袋尊の参拝は、実相院・福寿院・源正寺を巡る伊興七福神の散策と組み合わせられる。"
         ],
         "zh": [
-          "竹之塚站步行12分钟"
+          "寺内有五代将军德川纲吉生母桂昌院的墓，并传存后深草法皇木像；内部参观须事先确认。",
+          "可将布袋尊参拜与实相院、福寿院、源正寺组成的伊兴七福神巡礼结合。"
         ],
         "en": [
-          "12 min walk from Takenotsuka Station"
+          "The temple holds the grave of Keishoin, mother of Tokugawa Tsunayoshi, and a wooden image of Emperor Go-Fukakusa in religious retirement; confirm indoor access beforehand.",
+          "Combine a visit to Hotei with the other Iko pilgrimage temples: Jissoin, Fukujuin and Genshoji."
         ],
         "ko": [
-          "다케노즈카역에서 도보 12분"
+          "5대 쇼군 도쿠가와 쓰나요시의 생모 게이쇼인의 묘와 고후카쿠사 법황 목상이 전해진다. 내부 관람 가능 여부는 미리 확인한다.",
+          "호테이존 참배와 함께 짓소인·후쿠주인·겐쇼지를 돌아보는 이코 칠복신 순례를 즐길 수 있다."
         ]
       },
       "address": "東京都足立区東伊興4-14-8"
@@ -6994,7 +7019,7 @@
         139.80373
       ],
       "dist": "2 min walk",
-      "desc": "北千住駅近くにある真言宗豊山派の寺。本尊は閻魔大王で、春の閻魔祭が知られる。",
+      "desc": "1335年の創建と伝わる千住宿の真言宗豊山派寺院。本尊は閻魔大王で、宿場で暮らした人々や天保の飢饉の犠牲者を供養する石塔が残る。",
       "tags": [
         "all",
         "shrine",
@@ -7005,7 +7030,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "つくばエクスプレス「北千住駅」から 徒歩2分"
+        "境内入口の左手に千住遊女供養塔があり、宿場の旅籠で働いた女性たちを追悼している。",
+        "1837年の飢饉の死者を弔う無縁塔は1839年に建立された。二つの石塔はいずれも区登録有形文化財。"
       ],
       "name_i18n": {
         "ja": "金蔵寺",
@@ -7014,10 +7040,10 @@
         "ko": "곤조지"
       },
       "desc_i18n": {
-        "ja": "北千住駅近くにある真言宗豊山派の寺。本尊は閻魔大王で、春の閻魔祭が知られる。",
-        "zh": "北千住站附近的真言宗丰山派寺院。主祀阎魔王，以春季的阎魔祭闻名。",
-        "en": "A Shingon-shu Toyoyama-school temple near Kita-Senju Station, enshrining Enma Dai-o and known for its spring Enma Festival.",
-        "ko": "기타센주역 부근에 있는 진언종 도요산파 사찰. 염마대왕을 본존으로 모시고 봄의 염마제로 알려져 있다."
+        "ja": "1335年の創建と伝わる千住宿の真言宗豊山派寺院。本尊は閻魔大王で、宿場で暮らした人々や天保の飢饉の犠牲者を供養する石塔が残る。",
+        "zh": "相传创建于1335年，是千住宿的真言宗丰山派寺院，主尊为阎魔大王。境内保留纪念昔日驿站居民及天保饥荒死难者的供养石塔。",
+        "en": "Traditionally founded in 1335, this Shingon Buzan temple in the former Senju post town enshrines Enma. Stone memorials preserve the memory of local residents and victims of the Tenpo famine.",
+        "ko": "1335년에 창건되었다고 전해지는 센주 숙장의 진언종 부잔파 사찰이다. 본존은 염마대왕이며 옛 숙장 주민과 덴포 기근 희생자를 추모하는 석탑이 남아 있다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -7039,16 +7065,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "つくばエクスプレス「北千住駅」から 徒歩2分"
+          "境内入口の左手に千住遊女供養塔があり、宿場の旅籠で働いた女性たちを追悼している。",
+          "1837年の飢饉の死者を弔う無縁塔は1839年に建立された。二つの石塔はいずれも区登録有形文化財。"
         ],
         "zh": [
-          "北千住站步行2分钟"
+          "入口左侧的千住游女供养塔用于追悼曾在驿站旅宿工作的女性。",
+          "无缘塔建于1839年，追悼1837年饥荒的死难者；两座石塔均为区登记有形文化财。"
         ],
         "en": [
-          "2 min walk from 北千住 Station"
+          "The memorial to women who worked in Senju's inns stands to the left of the entrance.",
+          "The Muento memorial was erected in 1839 for victims of the 1837 famine. Both monuments are registered ward cultural properties."
         ],
         "ko": [
-          "北千住역에서 도보 2분"
+          "입구 왼편에는 센주의 여관에서 일했던 여성들을 추모하는 공양탑이 있다.",
+          "1837년 기근 희생자를 추모하는 무연탑은 1839년에 세워졌다. 두 석탑 모두 구 등록 유형문화재다."
         ]
       },
       "address": "東京都足立区千住2-63"
@@ -7191,7 +7221,7 @@
         139.78241
       ],
       "dist": "11 min walk",
-      "desc": "足立区伊興にある真言宗豊山派の寺。無量山と号し、伊興七福神の恵比寿を祀る札所。",
+      "desc": "伊興七福神の一寺で、商売繁盛などを願う恵比寿天を祀る。寺院が点在する伊興地区の七福神巡りの拠点の一つとなっている。",
       "tags": [
         "all",
         "shrine",
@@ -7202,7 +7232,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「竹ノ塚駅」から 徒歩11分"
+        "恵比寿天を祀る源正寺と、実相院・福寿院・法受寺の計4寺で伊興七福神を巡れる。",
+        "七福神の御開帳や授与の実施日は、その年の案内を確認してから訪れる。"
       ],
       "name_i18n": {
         "ja": "源正寺",
@@ -7211,10 +7242,10 @@
         "ko": "겐쇼지"
       },
       "desc_i18n": {
-        "ja": "足立区伊興にある真言宗豊山派の寺。無量山と号し、伊興七福神の恵比寿を祀る札所。",
-        "zh": "位于足立区伊兴的真言宗丰山派寺院。山号无量山，是伊兴七福神中惠比寿的札所。",
-        "en": "A Shingon-shu Toyoyama-school temple in Iko, Adachi Ward, titled Muryozan, an Ebisu stop on the Iko Seven Lucky Gods pilgrimage.",
-        "ko": "아다치구 이코에 있는 진언종 도요산파 사찰. 무료산이라 하며 이코 칠복신의 에비스 기도처이다."
+        "ja": "伊興七福神の一寺で、商売繁盛などを願う恵比寿天を祀る。寺院が点在する伊興地区の七福神巡りの拠点の一つとなっている。",
+        "zh": "伊兴七福神巡礼的寺院之一，供奉祈求商业兴隆等的惠比寿天，是串联伊兴地区多座寺院的巡礼节点。",
+        "en": "One of the four temples of the Iko Seven Lucky Gods pilgrimage, enshrining Ebisu, associated with prosperity in business.",
+        "ko": "이코 칠복신 순례의 사찰 중 하나로 상업 번창 등을 기원하는 에비스천을 모신다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -7236,16 +7267,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「竹ノ塚駅」から 徒歩11分"
+          "恵比寿天を祀る源正寺と、実相院・福寿院・法受寺の計4寺で伊興七福神を巡れる。",
+          "七福神の御開帳や授与の実施日は、その年の案内を確認してから訪れる。"
         ],
         "zh": [
-          "竹之塚站步行11分钟"
+          "伊兴七福神分布于源正寺、实相院、福寿院、法受寺四座寺院，可一并探访。",
+          "七福神公开参拜及授予纪念品的日期，应在出发前确认当年公告。"
         ],
         "en": [
-          "11 min walk from Takenotsuka Station"
+          "The four pilgrimage temples are Genshoji, Jissoin, Fukujuin and Hojuji, together enshrining all seven deities.",
+          "Check the current year's announcements for special openings and availability of pilgrimage items."
         ],
         "ko": [
-          "다케노즈카역에서 도보 11분"
+          "겐쇼지·짓소인·후쿠주인·호주지 등 네 사찰을 돌면 이코 칠복신을 모두 만날 수 있다.",
+          "칠복신 특별 공개와 수여품 제공 일정은 해당 연도의 안내를 미리 확인한다."
         ]
       },
       "address": "東京都足立区伊興2-2-35"
@@ -7462,7 +7497,7 @@
         139.79178
       ],
       "dist": "10 min walk",
-      "desc": "足立区六月にある真言宗豊山派の寺。源頼義・義家ゆかりで、地名「六月」の由来とも伝わる。",
+      "desc": "源義家にちなむ寺名と六月の地名伝承が残る真言宗豊山派の寺院。小林一茶がこの地を詠んだ俳句の句碑があり、俳句文化とゆかりが深い。",
       "tags": [
         "all",
         "shrine",
@@ -7473,7 +7508,9 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「竹ノ塚駅」から 徒歩10分"
+        "一茶の蝉や蛙を題材にした句碑が境内にあり、土地の文学史をたどれる。",
+        "例年11月23日の一茶まつりでは奉納蛙相撲が知られる。開催の有無や詳細は当年の情報を確認。",
+        "隣接する八幡神社はかつて六月村の鎮守で、江戸時代には炎天寺が別当を務めていた。"
       ],
       "name_i18n": {
         "ja": "炎天寺",
@@ -7482,10 +7519,10 @@
         "ko": "엔텐지"
       },
       "desc_i18n": {
-        "ja": "足立区六月にある真言宗豊山派の寺。源頼義・義家ゆかりで、地名「六月」の由来とも伝わる。",
-        "zh": "位于足立区六月町的真言宗丰山派寺院。相传与源赖义、义家有关，也是地名“六月”的由来。",
-        "en": "A Shingon-shu Toyoyama-school temple in Rokugatsu, Adachi Ward, linked to Minamoto no Yoriyoshi and Yoshiie and said to name the area.",
-        "ko": "아다치구 로쿠가쓰에 있는 진언종 도요산파 사찰. 미나모토노 요리요시·요시ie와 인연이 있으며 지명 '로쿠가쓰'의 유래로도 전해진다."
+        "ja": "源義家にちなむ寺名と六月の地名伝承が残る真言宗豊山派の寺院。小林一茶がこの地を詠んだ俳句の句碑があり、俳句文化とゆかりが深い。",
+        "zh": "属真言宗丰山派，寺名及当地「六月」地名相传与源义家有关。境内留有小林一茶描写此地的俳句碑，与俳句文化渊源深厚。",
+        "en": "A Shingon Buzan temple whose name and the district name Rokugatsu are traditionally linked to Minamoto no Yoshiie. Monuments to Kobayashi Issa's haiku connect the temple to Japanese poetry.",
+        "ko": "미나모토노 요시이에와 관련된 사찰 이름 및 로쿠가쓰 지명 전승이 남은 진언종 부잔파 사찰이다. 고바야시 잇사의 하이쿠 시비로 일본 시 문화와 인연이 깊다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -7507,16 +7544,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「竹ノ塚駅」から 徒歩10分"
+          "一茶の蝉や蛙を題材にした句碑が境内にあり、土地の文学史をたどれる。",
+          "例年11月23日の一茶まつりでは奉納蛙相撲が知られる。開催の有無や詳細は当年の情報を確認。",
+          "隣接する八幡神社はかつて六月村の鎮守で、江戸時代には炎天寺が別当を務めていた。"
         ],
         "zh": [
-          "竹之塚站步行10分钟"
+          "境内有一茶以蝉和青蛙为题材的俳句碑，可了解当地文学史。",
+          "往年11月23日的一茶祭以奉纳青蛙相扑闻名，是否举办及具体安排以当年信息为准。",
+          "相邻八幡神社曾为六月村的镇守神社，江户时代由炎天寺担任别当管理。"
         ],
         "en": [
-          "10 min walk from Takenotsuka Station"
+          "Haiku monuments about cicadas and frogs offer a glimpse of the area's literary heritage.",
+          "The Issa festival, traditionally held on November 23, is known for ceremonial frog sumo; confirm the year's programme.",
+          "The adjacent Hachiman Shrine was the village guardian shrine; the temple administered it in the Edo period."
         ],
         "ko": [
-          "다케노즈카역에서 도보 10분"
+          "매미와 개구리를 소재로 한 잇사의 하이쿠 시비에서 지역의 문학사를 살펴볼 수 있다.",
+          "예년 11월 23일 잇사 축제는 봉납 개구리 씨름으로 알려져 있다. 해당 연도의 개최 여부와 세부 일정은 확인한다.",
+          "인접한 하치만 신사는 옛 로쿠가쓰 마을의 수호 신사로 에도 시대에는 엔텐지가 관리를 맡았다."
         ]
       },
       "address": "東京都足立区六月3-13-20"

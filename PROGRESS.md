@@ -4,6 +4,16 @@
 
 # Pixel Tetsudo 工程进度
 
+### 2026-12-07 — 观光内容治理第三批（寺社）
+
+- 更新6处原仅有交通提示的寺社：四语介绍与共15条指南；保留已有基本信息、坐标、图片路径、范围、页面及缓存策略。三套数据库同步；结构、字段范围与四语数量断言通过，未完成图片实物及浏览器验证。
+- 西新井大師（総持寺） — https://www.nishiaraidaishi.or.jp/about/ https://www.nishiaraidaishi.or.jp/keidai/ https://www.nishiaraidaishi.or.jp/event-seasons/ https://www.adachikanko.net/spot/id-015
+- 東岳寺 — https://www.city.adachi.tokyo.jp/bunka/chiikibunka/bunkazai_hirosigehaka.html https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-s-hiroshigeki.html
+- 法受寺 — https://www.adachikanko.net/spot/id-012 https://www.adachikanko.net/content/odekake/station/station_04.php
+- 金蔵寺 — https://www.adachikanko.net/spot/id-050
+- 源正寺 — https://www.adachikanko.net/content/odekake/station/station_04.php https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-iko.html
+- 炎天寺 — https://www.adachikanko.net/spot/id-076
+
 ### 2026-12-07 — 观光详情单点默认地图尺度（PARTIAL）
 
 - 公共地图所有者将普通点与 GeoJSON 单点初始缩放降低一级：Leaflet 14→13、MapLibre 13→12；线、面及多点 fitBounds 上限16/15和36px留白保持不变，地图容器、样式及手势不变。同步三详情页资源指纹和原有几何回归断言。
