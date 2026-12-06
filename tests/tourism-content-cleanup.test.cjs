@@ -84,8 +84,8 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(data.spots.length,500);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,376);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,136);
- assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,57);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,137);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,51);
 });
 
 
@@ -208,4 +208,8 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
 
  test('batch38 access, seasonal shop and dine-in price review',()=>{
  const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_38.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu_i18n,r.before.menu_i18n);assert.deepEqual(s.menu,r.before.menu.map(({price,...m})=>m));assert.equal(s.fee,undefined);assert.equal(s.visitNotes.length,(r.before.visitNotes||[]).length+1);}assert.match(find('きぼし食堂').dist,/30分/);assert.match(find('Binti 亀有店').hours,/月曜休/);assert.match(find('パウえる 江北店').hours,/夏季限定/);
+ });
+
+ test('batch39 current garlic toast price and conflicting opening hours',()=>{
+ const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_39.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu_i18n,r.before.menu_i18n);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);assert.equal(s.visitNotes.length,(r.before.visitNotes||[]).length+1);if(r.name!=='にんにく料理酒場 Garlic Carinderia')assert.ok(s.menu.every(m=>m.price===undefined));}const g=find('にんにく料理酒場 Garlic Carinderia');assert.equal(g.menu[0].price,'965円（税込）');assert.equal(g.menu[0].sourceType,'official');assert.match(g.hours,/金土日/);
  });
