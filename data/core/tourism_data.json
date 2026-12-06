@@ -34851,104 +34851,13 @@
       ]
     },
     {
-      "name": "定食屋 かあちゃん",
-      "coord": [
-        35.7618,
-        139.82753
-      ],
-      "dist": "JR常磐線・東京メトロ千代田線綾瀬駅東口から徒歩約１分",
-      "desc": "定番の定食メニューの中でも人気があるのは、から揚げと生姜焼き。ごろりと大きな塊のから揚げ5個盛りはなかなかのボリュームです。スタッフが口を揃えて「漬け込むタレは企業秘密」と笑いながらも、豆板醤を使っていると教えてくれました。色濃く揚がり、口にするとピリ辛でクセになる味わいです。豚肩ロースの生姜焼きはやや甘めの味つけ。「肉が固くならないよう、さっと焼くのがコツ。簡単なようで実は加減が難しい」と話します。根強いファンが多く、朝定食でも提供するほど。「朝からでも食べたい生姜焼き」を目当てに早起きしてやってくる人もいるそうです。 創業以来、早朝４時から営業していたそうですが、９年ほど前に経営者が変わりメニューを一新。現在のスタイルになってからは、男女問わず、仕事帰りの若いお客さんが増えたといいます。「揚げ物や焼き魚など、お家で調理するのが面倒だと感じる料理や家庭的な惣菜が人気」。かあちゃんの味を求める人で賑わう定食屋さんです。",
-      "tags": [
-        "all",
-        "food",
-        "restaurant",
-        "family",
-        "local_specialty"
-      ],
-      "image": "../images/観光地/定食屋 かあちゃん.jpg",
-      "bestTime": "朝〜夜",
-      "hours": "10:30〜22:30、土曜・日曜・祝日8:00〜22:30",
-      "fee": "定食 680円〜",
-      "name_i18n": {
-        "ja": "定食屋 かあちゃん",
-        "zh": "定食屋 妈妈",
-        "en": "Teishokuya Kaachan",
-        "ko": "정식당 가짜안"
-      },
-      "desc_i18n": {
-        "ja": "定番の定食メニューの中でも人気があるのは、から揚げと生姜焼き。ごろりと大きな塊のから揚げ5個盛りはなかなかのボリュームです。スタッフが口を揃えて「漬け込むタレは企業秘密」と笑いながらも、豆板醤を使っていると教えてくれました。色濃く揚がり、口にするとピリ辛でクセになる味わいです。豚肩ロースの生姜焼きはやや甘めの味つけ。「肉が固くならないよう、さっと焼くのがコツ。簡単なようで実は加減が難しい」と話します。根強いファンが多く、朝定食でも提供するほど。「朝からでも食べたい生姜焼き」を目当てに早起きしてやってくる人もいるそうです。 創業以来、早朝４時から営業していたそうですが、９年ほど前に経営者が変わりメニューを一新。現在のスタイルになってからは、男女問わず、仕事帰りの若いお客さんが増えたといいます。「揚げ物や焼き魚など、お家で調理するのが面倒だと感じる料理や家庭的な惣菜が人気」。かあちゃんの味を求める人で賑わう定食屋さんです。",
-        "zh": "定食菜单里人气最高的是炸鸡和生姜烧。五大块个头十足的炸鸡分量相当可观。店员们笑着说\"腌制的酱汁是商业机密\"，但还是透露用了豆瓣酱。炸得颜色浓郁，入口微辣，让人上瘾。猪肩里脊生姜烧是略甜的调味。\"肉不会变硬，快炒是诀窍。看似简单其实火候很难拿捏\"，店员说。它有众多忠实粉丝，甚至早餐时段也会供应。\"早上就想吃生姜烧\"的人为此早起专程前来。这家店创业以来一直从凌晨4点营业，约9年前经营者更换、菜单焕然一新。改成现在的形态后，不分男女，下班后年轻客人增多了。\"炸物、烤鱼这些在家做很麻烦的菜和家常小菜很有人气\"。这家定食屋满是来追寻\"妈妈的味道\"的人。",
-        "en": "In the set-meal lineup, karaage and ginger-yaki lead. The karaage arrives as five hefty chunks — serious volume. The staff laugh and call the marinade \"a trade secret,\" then admit it uses doubanjiang (chili bean paste): dark-fried, with a tingling spice that grows on you. The pork shoulder ginger-yaki leans slightly sweet. \"Flash-fry so the meat stays tender — it looks easy but the timing is tricky,\" they say. With devoted fans, it's even served as a morning set; people wake early for \"ginger-yaki you want even at breakfast.\" The shop opened at 4 a.m. from its founding until the owner changed and the menu was rebuilt about nine years ago. Since then, young customers of both sexes on their way home from work have multiplied. \"Fried things and grilled fish — dishes you'd find a hassle at home, plus homely side dishes, are the hits.\" A set-meal shop bustling with people after a taste of \"mom's cooking.\"",
-        "ko": "정식 메뉴 중에서도 인기가 높은 건 가라아게와 생강구이. 큼직한 가라아게 5개가 올라간 양은 꽤 볼륨 있어요. 스태프들은 \"재우는 양념은 기업 비밀\"이라며 웃으면서도 두반장을 쓴다고 알려 줬어요. 진하게 튀겨져 입에 넣으면 새콤달콤 매콤한 중독되는 맛이에요. 돼지 앞다리살 생강구이는 살짝 단맛의 양념. \"고기가 질겨지지 않게 재빨리 굽는 게 비결. 쉬워 보이지만 사실 가감이 어려워요\"라고 해요. 뿌리 깊은 팬이 많아 아침 정식으로도 제공할 정도. \"아침부터 먹고 싶은 생강구이\"를 위해 일찍 일어나 찾아오는 사람도 있다고 해요. 창업 이래 새벽 4시부터 영업했지만 약 9년 전 경영자가 바뀌며 메뉴를 일신했어요. 지금의 스타일이 된 후로는 남녀를 가리지 않고 퇴근길 젊은 손님이 늘었다고 해요. \"튀김이나 구운 생선처럼 집에서 조리하기 번거로운 요리나 가정식 반찬이 인기예요.\" 엄마의 맛을 찾는 사람들로 북적이는 정식집이에요."
-      },
-      "hours_i18n": {
-        "ja": "10:30〜22:30、土曜・日曜・祝日8:00〜22:30",
-        "zh": "10:30～22:30、周六日节假日8:00～22:30",
-        "en": "10:30–22:30, Sat/Sun/holidays 8:00–22:30",
-        "ko": "10:30~22:30, 토·일·공휴일 8:00~22:30"
-      },
-      "fee_i18n": {
-        "ja": "定食 680円〜",
-        "zh": "定食 680日元起",
-        "en": "Teishoku from ¥680",
-        "ko": "정식 680엔~"
-      },
-      "bestTime_i18n": {
-        "ja": "朝〜夜",
-        "zh": "早到晚",
-        "en": "Morning to night",
-        "ko": "아침~밤"
-      },
-      "address": "東京都足立区綾瀬2-26-8",
-      "menu": [
-        {
-          "item": "コロッケ定食",
-          "price": "680円",
-          "cover": "../images/観光地/定食屋 かあちゃん.jpg",
-          "coverRole": "shop"
-        },
-        {
-          "item": "生姜焼き定食",
-          "price": "780円",
-          "cover": "../images/観光地/定食屋 かあちゃん.jpg",
-          "coverRole": "shop"
-        },
-        {
-          "item": "赤魚の季節野菜ソース掛け",
-          "price": "950円",
-          "cover": "../images/観光地/定食屋 かあちゃん.jpg",
-          "coverRole": "shop"
-        }
-      ],
-      "menu_i18n": [
-        {
-          "ja": "コロッケ定食",
-          "zh": "可乐饼定食",
-          "en": "Croquette teishoku",
-          "ko": "크로켓 정식"
-        },
-        {
-          "ja": "生姜焼き定食",
-          "zh": "生姜烧肉定食",
-          "en": "Ginger pork teishoku",
-          "ko": "생강구이 정식"
-        },
-        {
-          "ja": "赤魚の季節野菜ソース掛け",
-          "zh": "赤鱼配时蔬酱汁",
-          "en": "Rockfish with seasonal veg sauce",
-          "ko": "붉은 도미 계절채소 소스"
-        }
-      ]
-    },
-    {
       "name": "わんぱく食堂",
       "coord": [
         35.7811,
         139.78515
       ],
       "dist": "東武スカイツリーライン西新井駅西口から徒歩約10分、東武大師線大師前駅から徒歩約6分",
-      "desc": "店主の大橋弘彰さんが一人で切り盛りする「わんぱく食堂」。看板をよく見ると、店名の下には“しょうがやき、カラアゲ、ハンバーグの店”とあり、実はこれがお店の全メニューというから潔さこのうえなし。メニューを厳選した理由はとてもシンプルで、「間違いなく、みんなが好きな料理の上位に挙がるものだから」と聞いて納得です。３つのメニューに共通するのは、仕込みや調理に自家製の塩麹や醤油麹を使っていること。それぞれを使い分け、肉の旨みや柔らかさを引き出しています。定食はご飯、味噌汁、自家製ピクルス付き。使うお米は“ひとめぼれ”で、その季節に一番おいしい国産一等米のみを取り寄せて提供。 ３種の定食からスタートしたお店ですが、今春からチキン南蛮が新しく仲間入りしました。新メニューは常連さんたちのリクエストを聞きながら決めたそう。お客さんとの距離の近さを感じさせる大橋さんのモットーは「心とお腹を幸せに」。その言葉通り、おいしい料理と楽しい会話でハッピーになれそうです。",
+      "desc": "西新井・大師前エリアの定食店。しょうが焼き、唐揚げ、ハンバーグなどの肉料理を中心とする。メニューや営業日は変動する場合がある。",
       "tags": [
         "all",
         "food",
@@ -34956,8 +34865,7 @@
         "family"
       ],
       "image": "../images/観光地/わんぱく食堂.jpg",
-      "hours": "11:00〜14:30(LO14:00)、17:00〜19:00(LO18:30) ※売り切れ次第終了。営業時間の変更はインスタグラムのストーリー参照",
-      "fee": "弁当・定食 850円〜",
+      "hours": "火～木11:00～14:30、17:00～19:00（掲載情報）、月・金～日休の案内あり。営業日は要確認",
       "name_i18n": {
         "ja": "わんぱく食堂",
         "zh": "顽皮食堂",
@@ -34965,44 +34873,34 @@
         "ko": "완파쿠 식당"
       },
       "desc_i18n": {
-        "ja": "店主の大橋弘彰さんが一人で切り盛りする「わんぱく食堂」。看板をよく見ると、店名の下には“しょうがやき、カラアゲ、ハンバーグの店”とあり、実はこれがお店の全メニューというから潔さこのうえなし。メニューを厳選した理由はとてもシンプルで、「間違いなく、みんなが好きな料理の上位に挙がるものだから」と聞いて納得です。３つのメニューに共通するのは、仕込みや調理に自家製の塩麹や醤油麹を使っていること。それぞれを使い分け、肉の旨みや柔らかさを引き出しています。定食はご飯、味噌汁、自家製ピクルス付き。使うお米は“ひとめぼれ”で、その季節に一番おいしい国産一等米のみを取り寄せて提供。 ３種の定食からスタートしたお店ですが、今春からチキン南蛮が新しく仲間入りしました。新メニューは常連さんたちのリクエストを聞きながら決めたそう。お客さんとの距離の近さを感じさせる大橋さんのモットーは「心とお腹を幸せに」。その言葉通り、おいしい料理と楽しい会話でハッピーになれそうです。",
-        "zh": "店主大桥弘彰一人打理\"わんぱく食堂\"。仔细看招牌，店名下面写着\"生姜烧、炸鸡、汉堡排的店\"——这其实就这家店的全部菜单，爽快得没话说。菜单精选的理由非常简单：\"这些绝对都是大家最爱吃的菜前列\"，听后深以为然。三种菜单的共同点是备料和烹调用自家制盐麹、酱油麹，分别使用以带出肉的鲜美与柔嫩。定食配米饭、味噌汤和自制腌菜。米用\"一目惚れ\"，只进当季最好吃的国产一等米。从三种定食起步的这家店，今春新加入了鸡肉南蛮。新菜单是听取常客们的请求定下来的。让人感受到与客人距离之近的大桥，座右铭是\"让心和肚子都幸福\"。正如其言，好吃的料理和愉快的聊天，让人不由得开心起来。",
-        "en": "Owner Ohashi Hiroaki runs \"Wanpaku Shokudo\" single-handedly. Look closely at the sign and below the name it reads \"the shop of ginger-yaki, karaage and hamburg steak\" — which, in fact, is the entire menu, refreshingly honest. The reason for the tight selection is simple: \"These are, without a doubt, dishes that rank at the top of what everyone loves,\" he says, and it makes sense. What unites the three is prep and cooking with house-made shio koji and shoyu koji, each used to draw out the meat's flavor and tenderness. Set meals come with rice, miso soup and house pickles; the rice is hitomebore, only the best first-grade domestic grain of the season. From the original three sets, chicken nanban joined this spring, chosen from regulars' requests. Close to his customers, Ohashi's motto is \"make hearts and bellies happy\" — and true to his words, good food and good talk are all it takes.",
-        "ko": "주인장 오하시 히로아키 씨가 혼자 꾸려 가는 '완파쿠 식당'. 간판을 자세히 보면 가게 이름 아래 '생강구이, 가라아게, 함버그의 집'이라고 적혀 있는데, 사실 이게 가게의 전 메뉴라는 데서 깔끔함이 느껴져요. 메뉴를 엄선한 이유는 아주 단순해서 \"틀림없이 모두가 좋아하는 요리 상위에 오르는 것들이라서요\"라고 들으니 수긍이 돼요. 세 메뉴의 공통점은 손질과 조리에 수제 소금麴·간장麴을 쓰는 것. 각각을 구분해 고기의 감칠맛과 부드러움을 끌어내요. 정식에는 밥, 미소시루, 수제 피클이 딸려요. 쌀은 '히토메보레'로 그 계절에 가장 맛있는 국산 일등미만 공수해 제공해요. 세 가지 정식으로 시작한 가게지만 이번 봄부터 치킨 남반이 새로 합류했어요. 새 메뉴는 단골들의 리퀘스트를 들으며 정했다고. 손님과의 거리가 가까움을 느끼게 하는 오하시 씨의 좌우명은 '마음과 배를 행복하게'. 그 말대로 맛있는 요리와 즐거운 대화로 행복해질 수 있을 것 같아요."
+        "ja": "西新井・大師前エリアの定食店。しょうが焼き、唐揚げ、ハンバーグなどの肉料理を中心とする。メニューや営業日は変動する場合がある。",
+        "zh": "西新井、大师前一带的定食店，以生姜烧、炸鸡和汉堡排等肉类料理为主，菜单和营业日可能变动。",
+        "en": "A set-meal restaurant near Nishiarai and Daishimae, featuring meat dishes such as ginger pork, fried chicken and hamburger steak. Menus and opening days may vary.",
+        "ko": "니시아라이·다이시마에 지역의 정식집. 생강구이, 가라아게, 햄버그 등 고기 요리를 중심으로 하며 메뉴와 영업일은 변동될 수 있다."
       },
       "hours_i18n": {
-        "ja": "11:00〜14:30(LO14:00)、17:00〜19:00(LO18:30) ※売り切れ次第終了。営業時間の変更はインスタグラムのストーリー参照",
-        "zh": "11:00～14:30（最后点单14:00）、17:00～19:00（最后点单18:30）※售罄即结束。营业时间变更详见Instagram动态",
-        "en": "11:00–14:30 (L.O. 14:00), 17:00–19:00 (L.O. 18:30) ※closes when sold out; changes announced on Instagram Stories",
-        "ko": "11:00~14:30(LO 14:00), 17:00~19:00(LO 18:30) ※매진 시 마감. 영업시간 변경은 인스타그램 스토리 참조"
-      },
-      "fee_i18n": {
-        "ja": "弁当・定食 850円〜",
-        "zh": "便当・定食 850日元起",
-        "en": "Bento & teishoku from ¥850",
-        "ko": "도시락·정식 850엔~"
+        "ja": "火～木11:00～14:30、17:00～19:00（掲載情報）、月・金～日休の案内あり。営業日は要確認",
+        "zh": "目录列周二至周四11:00–14:30、17:00–19:00，周一及周五至周日休，营业日需确认",
+        "en": "Tue–Thu 11:00–14:30 and 17:00–19:00 (directory listing); Mon and Fri–Sun listed closed. Confirm before visiting.",
+        "ko": "화~목 11:00~14:30, 17:00~19:00(등록 정보), 월·금~일 휴무 안내. 방문 전 영업일 확인."
       },
       "address": "東京都足立区栗原3-22-26",
       "menu": [
         {
           "item": "BIGチキンステーキ弁当",
-          "price": "850円",
           "img": "../images/料理/わんぱく食堂_90_BIGチキンステーキ弁当.jpg"
         },
         {
           "item": "ミックスフライ弁当",
-          "price": "950円",
           "img": "../images/料理/わんぱく食堂_91_ミックスフライ弁当.jpg"
         },
         {
           "item": "ハンバーグ ふつう定食",
-          "price": "1,000円",
           "cover": "../images/観光地/わんぱく食堂.jpg",
           "coverRole": "shop"
         },
         {
           "item": "ハンバーグとエビフライ御膳",
-          "price": "1,080円",
           "img": "../images/料理/わんぱく食堂_92_ハンバーグとエビフライ御膳.jpg"
         }
       ],
@@ -35031,6 +34929,17 @@
           "en": "Hamburg & shrimp fry gozen",
           "ko": "함버그·새우튀김 고젠"
         }
+      ],
+      "visitNotes": [
+        {
+          "text": "営業日・品揃え・店頭価格は来店前に要確認。予約可、カード・QR決済可、電子マネー不可との掲載情報あり。駐車場なし。",
+          "i18n": {
+            "ja": "営業日・品揃え・店頭価格は来店前に要確認。予約可、カード・QR決済可、電子マネー不可との掲載情報あり。駐車場なし。",
+            "zh": "到访前确认营业日、商品供应和店头价格。目录列可预约、银行卡及二维码支付，不支持电子钱包，无停车场。",
+            "en": "Confirm opening days, availability and prices before visiting. Directory lists reservations, cards and QR payments accepted, no e-money or parking.",
+            "ko": "방문 전 영업일·상품 제공 여부·가격 확인. 예약·카드·QR 결제 가능, 전자머니 불가, 주차장 없음으로 안내됨."
+          }
+        }
       ]
     },
     {
@@ -35040,7 +34949,7 @@
         139.8264849
       ],
       "dist": "JR常磐線・東京メトロ千代田線綾瀬駅西口から徒歩約12分、つくばエクスプレス青井駅東口から徒歩約10分",
-      "desc": "定食メニューが22時まで味わえる頼りになるお店。朝からオープンする人気の定食屋さん「味安」の系列とあって、味はお墨付きです。食材は国産にこだわり、お米はこしひかりを使用。レギュラーの定食は肉、魚、野菜を使ったメニューがまんべんなく揃ううえに、日替わり定食も登場し、悩ましいかぎりです。広い店内にはテーブル席、小上がり、掘りごたつの席があり、ファミリーから少人数のグループ、宴会にも柔軟で個室利用もOK。また、カウンター席は隣との間隔を十分取ってあり、落ち着いて一人で過ごせるのも嬉しいところです。 多彩な一品料理をつまみに、店長選りすぐりの日本酒が楽しめる居酒屋として使う人も。一方でお子様ランチやオムライスなどがあり、ファミレス感覚での利用もおすすめ。幅広いシーンに利用できる、使い勝手のよさも魅力です。",
+      "desc": "綾瀬の和食定食店。肉・魚・野菜を使った定食や日替わり料理を提供し、座敷や掘りごたつ席もある。家族連れや少人数での利用にも向く。",
       "tags": [
         "all",
         "food",
@@ -35048,8 +34957,7 @@
         "family"
       ],
       "image": "../images/観光地/遊食家 楽.jpg",
-      "hours": "11:00〜22:00(LO21:30)、火曜・木曜11:00〜15:00、17:00〜22:00(LO21:30)",
-      "fee": "定食 〜2,000円",
+      "hours": "11:00～23:00（ぐるなび掲載）、他の掲載情報と閉店時刻・中休みに相違あり。来店前に要確認",
       "name_i18n": {
         "ja": "遊食家 楽",
         "zh": "游食家 乐",
@@ -35057,46 +34965,36 @@
         "ko": "유식가 라쿠"
       },
       "desc_i18n": {
-        "ja": "定食メニューが22時まで味わえる頼りになるお店。朝からオープンする人気の定食屋さん「味安」の系列とあって、味はお墨付きです。食材は国産にこだわり、お米はこしひかりを使用。レギュラーの定食は肉、魚、野菜を使ったメニューがまんべんなく揃ううえに、日替わり定食も登場し、悩ましいかぎりです。広い店内にはテーブル席、小上がり、掘りごたつの席があり、ファミリーから少人数のグループ、宴会にも柔軟で個室利用もOK。また、カウンター席は隣との間隔を十分取ってあり、落ち着いて一人で過ごせるのも嬉しいところです。 多彩な一品料理をつまみに、店長選りすぐりの日本酒が楽しめる居酒屋として使う人も。一方でお子様ランチやオムライスなどがあり、ファミレス感覚での利用もおすすめ。幅広いシーンに利用できる、使い勝手のよさも魅力です。",
-        "zh": "定食菜单能吃到晚上10点的可靠店家。它是从早上就开始营业的人气定食屋\"味安\"的系列店，味道有保证。食材坚持国产，米用越光米。常规定食里肉、鱼、蔬菜的菜单均衡齐备，还有每日更换定食，让人难以抉择。宽敞的店内设有餐桌座、小上座和掘式被炉座，从家庭到小团体、宴会都能灵活应对，包间也可以使用。吧台座与邻座间隔充足，一个人也能安静地度过，令人高兴。也有人把它当作居酒屋，就着丰富多彩的一品料理，品尝店长精挑细选的日本酒。另一方面，还有儿童午餐和蛋包饭，像家庭餐厅一样使用也值得推荐。能适应各种场景的便利性是它的魅力。",
-        "en": "A dependable shop where set meals are served until 10 p.m. It belongs to the popular \"Ajiyasu\" breakfast-to-dinner shokudo chain, so the cooking comes with a guarantee. Ingredients are domestic; rice is koshihikari. The regular sets cover meat, fish and vegetables evenly, plus a daily special — a happy dilemma. The spacious interior has table seats, raised tatami and kotatsu seating, flexible from families to small groups and banquets, with private rooms available. Counter seats are well spaced, so solo diners can relax — another plus. Some use it as an izakaya, nibbling varied small plates with the manager's hand-picked sake. Meanwhile there are kids' lunches and omurice, so family-restaurant use is recommended too. Its usefulness across so many scenes is the charm.",
-        "ko": "정식 메뉴를 22시까지 맛볼 수 있는 믿음직한 가게. 아침부터 여는 인기 정식집 '미야스'의 계열이라 맛은 보증돼요. 식자재는 국산에 집착하고 쌀은 고시히카리를 사용해요. 레귤러 정식은 고기, 생선, 채소 메뉴가 골고루 갖춰진 데다 일일 정식도 등장해 고르기가 어려울 정도. 넓은 매장에는 테이블석, 다다미석, 좌식 난로석이 있어 가족부터 소인원 그룹, 연회까지 유연하게 대응하고 개실 이용도 가능해요. 카운터석은 옆자리와 간격이 넉넉해 조용히 혼자 보낼 수 있는 것도 기쁜 점. 다채로운 일품 요리를 안주 삼아 점장이 엄선한 일본주를 즐길 수 있는 이자카야로 쓰는 사람도 있어요. 한편 어린이 런치나 오므라이스도 있어 패밀리 레스토랑 감각으로 이용해도 추천. 폭넓은 장면에 쓸 수 있는 편리함도 매력이에요."
+        "ja": "綾瀬の和食定食店。肉・魚・野菜を使った定食や日替わり料理を提供し、座敷や掘りごたつ席もある。家族連れや少人数での利用にも向く。",
+        "zh": "绫濑的日式定食店，提供肉类、鱼类、蔬菜定食及每日更换的料理，设有榻榻米及掘式被炉座位，适合家庭及小团体用餐。",
+        "en": "A Japanese set-meal restaurant in Ayase with meat, fish and vegetable dishes and daily specials. Tatami and recessed seating are available for families and small groups.",
+        "ko": "아야세의 일식 정식집. 육류·생선·채소 정식과 일일 메뉴를 제공하며 다다미 및 호리고타쓰 좌석도 있어 가족이나 소규모 모임에 적합하다."
       },
       "hours_i18n": {
-        "ja": "11:00〜22:00(LO21:30)、火曜・木曜11:00〜15:00、17:00〜22:00(LO21:30)",
-        "zh": "11:00～22:00（最后点单21:30）、周二・周四11:00～15:00、17:00～22:00（最后点单21:30）",
-        "en": "11:00–22:00 (L.O. 21:30); Tue & Thu 11:00–15:00, 17:00–22:00 (L.O. 21:30)",
-        "ko": "11:00~22:00(LO 21:30), 화·목 11:00~15:00, 17:00~22:00(LO 21:30)"
-      },
-      "fee_i18n": {
-        "ja": "定食 〜2,000円",
-        "zh": "定食 2,000日元以内",
-        "en": "Set meals up to ¥2,000",
-        "ko": "정식 ~2,000엔"
+        "ja": "11:00～23:00（ぐるなび掲載）、他の掲載情報と閉店時刻・中休みに相違あり。来店前に要確認",
+        "zh": "ぐるなび列11:00–23:00，与其他目录的闭店时间及中休信息有差异，到访前确认",
+        "en": "11:00–23:00 (Gurunavi listing); closing times and breaks vary across listings. Confirm before visiting.",
+        "ko": "11:00~23:00(구루나비 안내), 타 등록 정보와 마감·브레이크타임 상이. 방문 전 확인."
       },
       "address": "東京都足立区綾瀬6-5-7",
       "menu": [
         {
           "item": "肉みそきゅうり",
-          "price": "528円",
           "cover": "../images/観光地/遊食家 楽.jpg",
           "coverRole": "shop"
         },
         {
           "item": "ウツボの唐揚げ",
-          "price": "858円",
           "cover": "../images/観光地/遊食家 楽.jpg",
           "coverRole": "shop"
         },
         {
           "item": "バニラアイス",
-          "price": "330円",
           "cover": "../images/観光地/遊食家 楽.jpg",
           "coverRole": "shop"
         },
         {
           "item": "定食各種（四元豚／鶏唐揚げ／さば塩焼き等）",
-          "price": "〜2,000円",
           "cover": "../images/観光地/遊食家 楽.jpg",
           "coverRole": "shop"
         }
@@ -35125,6 +35023,17 @@
           "zh": "各类定食（四元猪／炸鸡／盐烤鲭鱼等）",
           "en": "Set meals (pork, fried chicken, salted mackerel, etc.)",
           "ko": "정식(돼지고기·닭튀김·고등어구이 등)"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "掲載情報ではテイクアウト可、専用駐車場15台、VISA・JCB・Suica・PASMO対応。営業時間、メニュー・価格および決済条件は来店前に確認。",
+          "i18n": {
+            "ja": "掲載情報ではテイクアウト可、専用駐車場15台、VISA・JCB・Suica・PASMO対応。営業時間、メニュー・価格および決済条件は来店前に確認。",
+            "zh": "目录列可外带、专用停车位15个，支持VISA、JCB、Suica及PASMO。到访前确认营业时间、菜单价格及支付条件。",
+            "en": "Directory lists takeout, 15 dedicated parking spaces and VISA, JCB, Suica and PASMO. Confirm hours, menu prices and payment conditions before visiting.",
+            "ko": "포장 가능, 전용 주차 15대, VISA·JCB·Suica·PASMO 지원으로 안내됨. 방문 전 영업시간·메뉴 가격·결제 조건 확인."
+          }
         }
       ]
     },

@@ -696,6 +696,118 @@
         "officialUrls": []
       },
       "historicalNoteIndices": []
+    },
+    {
+      "name": "定食屋 かあちゃん",
+      "source": "https://tabelog.com/tokyo/A1324/A132404/13106785/",
+      "sourceType": "corroborated_permanent_closure",
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132404/13106785/",
+        "https://adachi-biyori.com/ayase-kitaayase-open-close/",
+        "https://tenant-next.online/archives/closure_info/10%E6%9C%8818%E6%97%A5%E3%80%80%E5%AE%9A%E9%A3%9F%E5%B1%8B-%E3%81%8B%E3%81%82%E3%81%A1%E3%82%83%E3%82%93%E3%80%80%E9%96%89%E5%BA%97"
+      ],
+      "closedAt": "2026-10-18",
+      "reviewedAt": "2026-12-06",
+      "record": {
+        "name": "定食屋 かあちゃん",
+        "coord": [
+          35.7618,
+          139.82753
+        ],
+        "dist": "JR常磐線・東京メトロ千代田線綾瀬駅東口から徒歩約１分",
+        "desc": "定番の定食メニューの中でも人気があるのは、から揚げと生姜焼き。ごろりと大きな塊のから揚げ5個盛りはなかなかのボリュームです。スタッフが口を揃えて「漬け込むタレは企業秘密」と笑いながらも、豆板醤を使っていると教えてくれました。色濃く揚がり、口にするとピリ辛でクセになる味わいです。豚肩ロースの生姜焼きはやや甘めの味つけ。「肉が固くならないよう、さっと焼くのがコツ。簡単なようで実は加減が難しい」と話します。根強いファンが多く、朝定食でも提供するほど。「朝からでも食べたい生姜焼き」を目当てに早起きしてやってくる人もいるそうです。 創業以来、早朝４時から営業していたそうですが、９年ほど前に経営者が変わりメニューを一新。現在のスタイルになってからは、男女問わず、仕事帰りの若いお客さんが増えたといいます。「揚げ物や焼き魚など、お家で調理するのが面倒だと感じる料理や家庭的な惣菜が人気」。かあちゃんの味を求める人で賑わう定食屋さんです。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "family",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/定食屋 かあちゃん.jpg",
+        "bestTime": "朝〜夜",
+        "hours": "10:30〜22:30、土曜・日曜・祝日8:00〜22:30",
+        "fee": "定食 680円〜",
+        "name_i18n": {
+          "ja": "定食屋 かあちゃん",
+          "zh": "定食屋 妈妈",
+          "en": "Teishokuya Kaachan",
+          "ko": "정식당 가짜안"
+        },
+        "desc_i18n": {
+          "ja": "定番の定食メニューの中でも人気があるのは、から揚げと生姜焼き。ごろりと大きな塊のから揚げ5個盛りはなかなかのボリュームです。スタッフが口を揃えて「漬け込むタレは企業秘密」と笑いながらも、豆板醤を使っていると教えてくれました。色濃く揚がり、口にするとピリ辛でクセになる味わいです。豚肩ロースの生姜焼きはやや甘めの味つけ。「肉が固くならないよう、さっと焼くのがコツ。簡単なようで実は加減が難しい」と話します。根強いファンが多く、朝定食でも提供するほど。「朝からでも食べたい生姜焼き」を目当てに早起きしてやってくる人もいるそうです。 創業以来、早朝４時から営業していたそうですが、９年ほど前に経営者が変わりメニューを一新。現在のスタイルになってからは、男女問わず、仕事帰りの若いお客さんが増えたといいます。「揚げ物や焼き魚など、お家で調理するのが面倒だと感じる料理や家庭的な惣菜が人気」。かあちゃんの味を求める人で賑わう定食屋さんです。",
+          "zh": "定食菜单里人气最高的是炸鸡和生姜烧。五大块个头十足的炸鸡分量相当可观。店员们笑着说\"腌制的酱汁是商业机密\"，但还是透露用了豆瓣酱。炸得颜色浓郁，入口微辣，让人上瘾。猪肩里脊生姜烧是略甜的调味。\"肉不会变硬，快炒是诀窍。看似简单其实火候很难拿捏\"，店员说。它有众多忠实粉丝，甚至早餐时段也会供应。\"早上就想吃生姜烧\"的人为此早起专程前来。这家店创业以来一直从凌晨4点营业，约9年前经营者更换、菜单焕然一新。改成现在的形态后，不分男女，下班后年轻客人增多了。\"炸物、烤鱼这些在家做很麻烦的菜和家常小菜很有人气\"。这家定食屋满是来追寻\"妈妈的味道\"的人。",
+          "en": "In the set-meal lineup, karaage and ginger-yaki lead. The karaage arrives as five hefty chunks — serious volume. The staff laugh and call the marinade \"a trade secret,\" then admit it uses doubanjiang (chili bean paste): dark-fried, with a tingling spice that grows on you. The pork shoulder ginger-yaki leans slightly sweet. \"Flash-fry so the meat stays tender — it looks easy but the timing is tricky,\" they say. With devoted fans, it's even served as a morning set; people wake early for \"ginger-yaki you want even at breakfast.\" The shop opened at 4 a.m. from its founding until the owner changed and the menu was rebuilt about nine years ago. Since then, young customers of both sexes on their way home from work have multiplied. \"Fried things and grilled fish — dishes you'd find a hassle at home, plus homely side dishes, are the hits.\" A set-meal shop bustling with people after a taste of \"mom's cooking.\"",
+          "ko": "정식 메뉴 중에서도 인기가 높은 건 가라아게와 생강구이. 큼직한 가라아게 5개가 올라간 양은 꽤 볼륨 있어요. 스태프들은 \"재우는 양념은 기업 비밀\"이라며 웃으면서도 두반장을 쓴다고 알려 줬어요. 진하게 튀겨져 입에 넣으면 새콤달콤 매콤한 중독되는 맛이에요. 돼지 앞다리살 생강구이는 살짝 단맛의 양념. \"고기가 질겨지지 않게 재빨리 굽는 게 비결. 쉬워 보이지만 사실 가감이 어려워요\"라고 해요. 뿌리 깊은 팬이 많아 아침 정식으로도 제공할 정도. \"아침부터 먹고 싶은 생강구이\"를 위해 일찍 일어나 찾아오는 사람도 있다고 해요. 창업 이래 새벽 4시부터 영업했지만 약 9년 전 경영자가 바뀌며 메뉴를 일신했어요. 지금의 스타일이 된 후로는 남녀를 가리지 않고 퇴근길 젊은 손님이 늘었다고 해요. \"튀김이나 구운 생선처럼 집에서 조리하기 번거로운 요리나 가정식 반찬이 인기예요.\" 엄마의 맛을 찾는 사람들로 북적이는 정식집이에요."
+        },
+        "hours_i18n": {
+          "ja": "10:30〜22:30、土曜・日曜・祝日8:00〜22:30",
+          "zh": "10:30～22:30、周六日节假日8:00～22:30",
+          "en": "10:30–22:30, Sat/Sun/holidays 8:00–22:30",
+          "ko": "10:30~22:30, 토·일·공휴일 8:00~22:30"
+        },
+        "fee_i18n": {
+          "ja": "定食 680円〜",
+          "zh": "定食 680日元起",
+          "en": "Teishoku from ¥680",
+          "ko": "정식 680엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "朝〜夜",
+          "zh": "早到晚",
+          "en": "Morning to night",
+          "ko": "아침~밤"
+        },
+        "address": "東京都足立区綾瀬2-26-8",
+        "menu": [
+          {
+            "item": "コロッケ定食",
+            "price": "680円",
+            "cover": "../images/観光地/定食屋 かあちゃん.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "生姜焼き定食",
+            "price": "780円",
+            "cover": "../images/観光地/定食屋 かあちゃん.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "赤魚の季節野菜ソース掛け",
+            "price": "950円",
+            "cover": "../images/観光地/定食屋 かあちゃん.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "コロッケ定食",
+            "zh": "可乐饼定食",
+            "en": "Croquette teishoku",
+            "ko": "크로켓 정식"
+          },
+          {
+            "ja": "生姜焼き定食",
+            "zh": "生姜烧肉定食",
+            "en": "Ginger pork teishoku",
+            "ko": "생강구이 정식"
+          },
+          {
+            "ja": "赤魚の季節野菜ソース掛け",
+            "zh": "赤鱼配时蔬酱汁",
+            "en": "Rockfish with seasonal veg sauce",
+            "ko": "붉은 도미 계절채소 소스"
+          }
+        ]
+      },
+      "previousAudit": {
+        "name": "定食屋 かあちゃん",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 3,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": []
     }
   ],
   "previousTotals": {
