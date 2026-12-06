@@ -4528,64 +4528,42 @@
       "address": "東京都台東区浅草2-3-1"
     },
     {
-      "name": "ドン・キホーテ 池袋東口駅前店",
+      "name": "MEGAドン・キホーテ渋谷本店",
       "coord": [
-        35.729333,
-        139.7124613
+        35.660361,
+        139.697774
       ],
-      "dist": "1 min walk",
-      "desc": "池袋駅東口から徒歩1分、24時間営業のディスカウントストア。食品・家電・コスメ・お土産が何でも揃う。",
+      "dist": "渋谷駅から徒歩約4分",
+      "desc": "渋谷の大型ディスカウントストア。複数フロアに食品、化粧品、衣料品、土産物などが並び、東京の観光公式サイトでも紹介されている。",
       "tags": [
         "all",
         "shopping",
         "food"
       ],
-      "image": "../images/観光地/ドン・キホーテ 池袋東口駅前店.jpg",
-      "bestTime": "深夜も営業（時間を選ばず利用可）",
-      "hours": "24時間営業",
-      "fee": "無料（入店）",
+      "hours": "24時間営業（臨時変更あり）",
       "name_i18n": {
-        "ja": "ドン・キホーテ 池袋東口駅前店",
-        "zh": "唐吉诃德 池袋东口站前店",
-        "en": "Don Quijote Ikebukuro Higashi-guchi Ekimae",
-        "ko": "돈키호테 이케부쿠로 동쪽 출구역 앞점"
+        "ja": "MEGAドン・キホーテ渋谷本店",
+        "zh": "MEGA唐吉诃德涩谷本店",
+        "en": "MEGA Don Quijote Shibuya Main Store",
+        "ko": "메가 돈키호테 시부야 본점"
       },
       "desc_i18n": {
-        "ja": "池袋駅東口から徒歩1分、24時間営業のディスカウントストア。食品・家電・コスメ・お土産が何でも揃う。",
-        "zh": "距池袋站东口步行1分钟、24小时营业的折扣店。食品、家电、化妆品、伴手礼应有尽有。",
-        "en": "A 24-hour discount store a 1-minute walk from Ikebukuro Station east exit. Food, electronics, cosmetics and souvenirs — all under one roof.",
-        "ko": "이케부쿠로역 동쪽 출구에서 도보 1분, 24시간 영업하는 디스카운트 스토어예요. 식품, 가전, 화장품, 기념품이 뭐든 있어요."
+        "ja": "渋谷の大型ディスカウントストア。複数フロアに食品、化粧品、衣料品、土産物などが並び、東京の観光公式サイトでも紹介されている。",
+        "zh": "涩谷的大型折扣店，多层卖场汇集食品、美妆、服饰及伴手礼，也是东京官方旅游网站介绍的购物目的地。",
+        "en": "A large Shibuya discount store with multiple floors of food, cosmetics, clothing and souvenirs, featured by Tokyo's official tourism site.",
+        "ko": "시부야의 대형 할인점으로 여러 층에서 식품, 화장품, 의류와 기념품을 판매하며 도쿄 공식 관광 사이트에도 소개된다."
       },
       "hours_i18n": {
-        "ja": "24時間営業",
-        "zh": "24小时营业",
-        "en": "Open 24 hours",
-        "ko": "24시간 영업"
+        "ja": "24時間営業（臨時変更あり）",
+        "zh": "24小时营业（可能临时调整）",
+        "en": "Open 24 hours (temporary changes possible)",
+        "ko": "24시간 영업(임시 변경 가능)"
       },
-      "fee_i18n": {
-        "ja": "無料（入店）",
-        "zh": "免费（进店）",
-        "en": "Free（entry）",
-        "ko": "무료（입점）"
-      },
-      "bestTime_i18n": {
-        "ja": "深夜も営業（時間を選ばず利用可）",
-        "zh": "深夜也营业（随时可用）",
-        "en": "Open late（use any time）",
-        "ko": "심야에도 영업（시간 가리지 않고 이용 가능）"
-      },
-      "address": "東京都豊島区南池袋1-22-5",
-      "visitNotes": [
-        {
-          "text": "免税対応",
-          "i18n": {
-            "ja": "免税対応",
-            "zh": "支持免税",
-            "en": "Tax-free supported",
-            "ko": "면세 지원"
-          }
-        }
-      ]
+      "address": "東京都渋谷区宇田川町28-6",
+      "brandId": "don-quijote",
+      "branchType": "flagship",
+      "officialStoreUrl": "https://www.donki.com/store/shop_detail.php?shop_id=442",
+      "brandReviewedAt": "2026-12-07"
     },
     {
       "name": "西新井大師（総持寺）",
@@ -17487,37 +17465,37 @@
       "address": "東京都江東区扇橋3-22先～東陽6-1先"
     },
     {
-      "name": "BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ",
+      "name": "BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ",
       "coord": [
         35.677739,
         139.800706
       ],
       "dist": "清澄白河駅より徒歩10分",
-      "desc": "サードウェーブコーヒーの代名詞・ブルーボトルの清澄白河ロースタリー。焙煎の様子を間近に見ながら、こだわりの一杯を味わえる。",
+      "desc": "ブルーボトルコーヒーの清澄白河フラッグシップカフェ。日本での展開の起点となった店舗で、コーヒーやカフェメニューを楽しめる。",
       "tags": [
         "all",
         "food"
       ],
       "image": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ.jpg",
-      "hours": "8:00～19:00／年中無休",
+      "hours": "8:00～19:00",
       "fee": "カフェラテ 520円〜",
       "name_i18n": {
-        "ja": "BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ",
-        "zh": "蓝瓶咖啡 清澄白河烘焙店&咖啡",
-        "en": "Blue Bottle Coffee Kiyosumi-Shirakawa Roastery & Cafe",
-        "ko": "블루 보틀 커피 Kiyosumi-Shirakawa 로스터리 & 카페"
+        "ja": "BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ",
+        "zh": "蓝瓶咖啡 清澄白河旗舰店",
+        "en": "Blue Bottle Coffee Kiyosumi Shirakawa Flagship Cafe",
+        "ko": "블루보틀 커피 기요스미시라카와 플래그십 카페"
       },
       "desc_i18n": {
-        "ja": "サードウェーブコーヒーの代名詞・ブルーボトルの清澄白河ロースタリー。焙煎の様子を間近に見ながら、こだわりの一杯を味わえる。",
-        "zh": "第三波咖啡代名词蓝瓶的清澄白河烘焙店。可近距离观看烘焙，享用讲究的咖啡。",
-        "en": "The Kiyosumi-Shirakawa roastery of third-wave icon Blue Bottle; watch the roasting up close while enjoying a crafted cup.",
-        "ko": "서드 웨이브 커피의 대명사 블루 보틀의 기요스미시라카와 로스터리. 로스팅을 가까이에서 보며 한 잔을 즐긴다."
+        "ja": "ブルーボトルコーヒーの清澄白河フラッグシップカフェ。日本での展開の起点となった店舗で、コーヒーやカフェメニューを楽しめる。",
+        "zh": "蓝瓶咖啡的清澄白河旗舰店，是品牌在日本发展的起点，可品尝咖啡及咖啡馆餐点。",
+        "en": "Blue Bottle's Kiyosumi Shirakawa flagship cafe, the starting point of its Japanese presence, serving coffee and cafe fare.",
+        "ko": "일본 진출의 출발점이 된 블루보틀 기요스미시라카와 플래그십 카페로 커피와 카페 메뉴를 즐길 수 있다."
       },
       "hours_i18n": {
-        "ja": "8:00～19:00／年中無休",
-        "zh": "8:00~19:00／全年无休",
-        "en": "8:00-19:00 / open daily",
-        "ko": "8:00-19:00 / 연중무휴"
+        "ja": "8:00～19:00",
+        "zh": "8:00～19:00",
+        "en": "8:00–19:00",
+        "ko": "8:00~19:00"
       },
       "fee_i18n": {
         "ja": "カフェラテ 520円〜",
@@ -17553,7 +17531,11 @@
           "en": "Cold Brew",
           "ko": "콜드브루"
         }
-      ]
+      ],
+      "brandId": "blue-bottle-coffee",
+      "branchType": "flagship",
+      "officialStoreUrl": "https://store.bluebottlecoffee.jp/pages/kiyosumi",
+      "brandReviewedAt": "2026-12-07"
     },
     {
       "name": "清澄白河フジマル醸造所",
@@ -17677,48 +17659,6 @@
         "ko": "샌드위치·델리 약 1,000엔"
       },
       "address": "東京都港区東麻布2-32-13"
-    },
-    {
-      "name": "AND THE FRIET",
-      "coord": [
-        35.650089,
-        139.720487
-      ],
-      "dist": "広尾駅より徒歩2分",
-      "desc": "広尾のフレンチフライ専門スタンド。季節ごとの6種の芋から品種とカットを選び、自家製ディップと組み合わせる。",
-      "tags": [
-        "all",
-        "food",
-        "shopping"
-      ],
-      "image": "../images/観光地/AND THE FRIET.jpg",
-      "hours": "平日11:00-21:00、土日祝10:00-21:00／不定休",
-      "fee": "フライドポテト 500円前後",
-      "name_i18n": {
-        "ja": "AND THE FRIET",
-        "zh": "AND THE FRIET",
-        "en": "AND THE FRIET",
-        "ko": "AND THE FRIET"
-      },
-      "desc_i18n": {
-        "ja": "広尾のフレンチフライ専門スタンド。季節ごとの6種の芋から品種とカットを選び、自家製ディップと組み合わせる。",
-        "zh": "位于广尾的薯条专门店。从当季6种土豆中选择品种与切法，搭配自制蘸酱。",
-        "en": "A french-fry specialist in Hiro-o; pick the potato variety and cut from six seasonal kinds and pair with house-made dips.",
-        "ko": "히로오의 프렌치프라이 전문 스탠드. 제철 6종 감자에서 품종·컷을 고르고 수제 딥과 조합."
-      },
-      "hours_i18n": {
-        "ja": "平日11:00-21:00、土日祝10:00-21:00／不定休",
-        "zh": "平日11:00-21:00、周末10:00-21:00／不定期休",
-        "en": "Weekdays 11-21, weekends 10-21 / irregular",
-        "ko": "평일 11-21, 주말 10-21 / 부정기 휴무"
-      },
-      "fee_i18n": {
-        "ja": "フライドポテト 500円前後",
-        "zh": "薯条 约500日元",
-        "en": "Fries ~500 JPY",
-        "ko": "감자튀김 약 500엔"
-      },
-      "address": "東京都渋谷区広尾5-16-1"
     },
     {
       "name": "亜細亜割烹 蓮月",
@@ -19420,7 +19360,11 @@
             "ko": "오늘의 샌드위치·토스트는 보통 11시부터, 토요일은 개점부터 전 종류 주문 가능. 특별휴업은 공식 안내 확인."
           }
         }
-      ]
+      ],
+      "brandId": "pelican",
+      "branchType": "cafe",
+      "officialStoreUrl": "https://asakusa.pelicancafe.jp/",
+      "brandReviewedAt": "2026-12-07"
     },
     {
       "name": "鳥のいるカフェ 千駄木店",
@@ -23761,38 +23705,38 @@
       ]
     },
     {
-      "name": "ラべイユ",
+      "name": "ラベイユ 荻窪本店",
       "coord": [
         35.706837,
         139.62015
       ],
       "dist": "荻窪駅から徒歩3分",
-      "desc": "世界10カ国・80種類以上のハチミツを扱う専門店。蜜源の違いを食べ比べ、無添加サブレも贈り物に人気。",
+      "desc": "2001年に開業したラベイユの1号店。世界各地の蜂蜜を試食でき、本店限定の蜂蜜やギフトも扱う。",
       "tags": [
         "all",
         "food",
         "sweets"
       ],
       "image": "../images/観光地/ラべイユ.jpg",
-      "hours": "10:00〜19:00／無休（年末年始除く）",
+      "hours": "平日10:00～19:30、土日祝10:00～19:00／年末年始休",
       "fee": "はちみつ 1,944円〜",
       "name_i18n": {
-        "ja": "ラべイユ",
-        "zh": "La Abeille",
-        "en": "L'abeille",
-        "ko": "라베이유"
+        "ja": "ラベイユ 荻窪本店",
+        "zh": "L’ABEILLE 荻窪本店",
+        "en": "L’ABEILLE Ogikubo Main Store",
+        "ko": "라베이유 오기쿠보 본점"
       },
       "desc_i18n": {
-        "ja": "世界10カ国・80種類以上のハチミツを扱う専門店。蜜源の違いを食べ比べ、無添加サブレも贈り物に人気。",
-        "zh": "专营世界10国80种以上蜂蜜的专门店，可对比蜜源差异，无添加酥饼送礼受欢迎。",
-        "en": "A honey shop stocking 80+ honeys from 10 countries; compare origins, and try the no-sugar sablés.",
-        "ko": "세계 10개국·80종 이상의 꿀을 다루는 전문점, 밀원 차이를 맛보고 무첨가 사블레도 선물 인기."
+        "ja": "2001年に開業したラベイユの1号店。世界各地の蜂蜜を試食でき、本店限定の蜂蜜やギフトも扱う。",
+        "zh": "2001年开业的品牌首店，可试吃来自世界各地的蜂蜜，并销售本店限定蜂蜜及礼品。",
+        "en": "The brand's first shop, opened in 2001, offers honey tastings and main-store-exclusive honey and gifts.",
+        "ko": "2001년 문을 연 브랜드 1호점으로 세계 각지의 꿀 시식과 본점 한정 상품을 제공한다."
       },
       "hours_i18n": {
-        "ja": "10:00〜19:00／無休（年末年始除く）",
-        "zh": "10:00~19:00／无休（年末年初除外）",
-        "en": "10:00-19:00 / open year-round except New Year",
-        "ko": "10:00~19:00 / 무휴 (연말연시 제외)"
+        "ja": "平日10:00～19:30、土日祝10:00～19:00／年末年始休",
+        "zh": "工作日10:00～19:30，周末及节假日10:00～19:00／年末年初休息",
+        "en": "Weekdays 10:00–19:30; weekends and holidays 10:00–19:00; closed over New Year",
+        "ko": "평일 10:00~19:30, 주말·공휴일 10:00~19:00／연말연시 휴무"
       },
       "fee_i18n": {
         "ja": "はちみつ 1,944円〜",
@@ -23800,7 +23744,11 @@
         "en": "Honey from 1,944 JPY",
         "ko": "꿀 1,944엔~"
       },
-      "address": "東京都杉並区天沼3-27-9"
+      "address": "東京都杉並区天沼3-27-9",
+      "brandId": "labeille",
+      "branchType": "main",
+      "officialStoreUrl": "https://labeille.jp/shop/",
+      "brandReviewedAt": "2026-12-07"
     },
     {
       "name": "不二茶",
@@ -26132,46 +26080,42 @@
       "address": "東京都千代田区麹町3-12-7"
     },
     {
-      "name": "山田松香木店",
+      "name": "山田松香木店 半蔵門店",
       "coord": [
-        35.68288,
-        139.741611
+        35.682877,
+        139.741612
       ],
-      "dist": "半蔵門駅 徒歩1分",
-      "desc": "半蔵門で江戸時代から続く香木の老舗。香りの原料や数珠、匂袋などを扱い、季節の香りづくり体験も人気。",
+      "dist": "半蔵門駅1番出口から徒歩1分",
+      "desc": "京都の老舗香木専門店の半蔵門店。天然香料を用いた香製品を扱い、匂袋・煉香作りなどの体験も案内している。",
       "tags": [
         "all",
         "history",
         "shopping"
       ],
-      "image": "../images/観光地/山田松香木店.jpg",
-      "hours": "10:00～17:00／土日祝休",
-      "fee": "体験 匂袋 2,200円〜（要予約）",
+      "hours": "10:30～17:30／土日祝休",
       "name_i18n": {
-        "ja": "山田松香木店",
-        "zh": "山田松香木店",
-        "en": "Yamadamatsu Kohkisho",
-        "ko": "야마다송 향료점"
+        "ja": "山田松香木店 半蔵門店",
+        "zh": "山田松香木店 半藏门店",
+        "en": "Yamadamatsu Incense-wood Hanzomon",
+        "ko": "야마다마쓰 향목점 한조몬점"
       },
       "desc_i18n": {
-        "ja": "半蔵門で江戸時代から続く香木の老舗。香りの原料や数珠、匂袋などを扱い、季節の香りづくり体験も人気。",
-        "zh": "半藏门自江户时代延续至今的香木老铺，经营香料原料、佛珠与香袋，季节香道体验受欢迎。",
-        "en": "A historic aromatic-wood shop in Hanzomon since the Edo period, selling incense materials and offering scent workshops.",
-        "ko": "한조몬에서 에도 시대부터 이어진 향목 노포. 향료·염주·향낭을 다루며 계절 향 만들기 체험도 인기."
+        "ja": "京都の老舗香木専門店の半蔵門店。天然香料を用いた香製品を扱い、匂袋・煉香作りなどの体験も案内している。",
+        "zh": "京都老字号香木品牌的半藏门专卖店，销售天然香料制品，并提供香囊、炼香制作等体验信息。",
+        "en": "Hanzomon branch of the historic Kyoto incense specialist, with natural fragrance products and information on sachet and kneaded-incense workshops.",
+        "ko": "교토의 전통 향목 전문점 한조몬 지점으로 천연 향 제품과 향주머니·연향 만들기 체험을 안내한다."
       },
       "hours_i18n": {
-        "ja": "10:00～17:00／土日祝休",
-        "zh": "10:00～17:00／周六日节假日休息",
-        "en": "10:00–17:00 / Closed Sat–Sun & holidays",
-        "ko": "10:00~17:00／토·일·공휴일 휴무"
+        "ja": "10:30～17:30／土日祝休",
+        "zh": "10:30～17:30／周六、周日及节假日休息",
+        "en": "10:30–17:30; closed weekends and public holidays",
+        "ko": "10:30~17:30／토·일·공휴일 휴무"
       },
-      "fee_i18n": {
-        "ja": "体験 匂袋 2,200円〜（要予約）",
-        "zh": "体验 香袋制作2200日元起（需预约）",
-        "en": "Experience sachet making from 2,200 JPY (reservation required)",
-        "ko": "체험 향 주머니 2,200엔~ (예약 필수)"
-      },
-      "address": "東京都中央区日本橋2-4-1（日本橋髙島屋7階・香の調べ）"
+      "address": "東京都千代田区平河町1-8-2",
+      "brandId": "yamadamatsu",
+      "branchType": "specialty",
+      "officialStoreUrl": "https://yamadamatsu.co.jp/shop/hanzomon/",
+      "brandReviewedAt": "2026-12-07"
     },
     {
       "name": "JAMBO",
@@ -31781,47 +31725,6 @@
       "address": "東京都足立区東綾瀬3-5-7"
     },
     {
-      "name": "東横INN草加駅西口",
-      "coord": [
-        35.826,
-        139.805
-      ],
-      "dist": "草加駅から徒歩約4分",
-      "desc": "草加駅西口から徒歩約4分の東横イン。駅近で格安、出張や長期滞在にも便利な定番ビジネスホテル。",
-      "tags": [
-        "all",
-        "hotel"
-      ],
-      "image": "../images/観光地/東横INN草加駅西口.jpg",
-      "hours": "チェックイン15:00～",
-      "fee": "宿泊料金",
-      "name_i18n": {
-        "ja": "東横INN草加駅西口",
-        "zh": "东横INN 草加站西口",
-        "en": "Toyoko Inn Saka-eki-Nishiguchi",
-        "ko": "토요코인 소카역 서구치"
-      },
-      "desc_i18n": {
-        "ja": "草加駅西口から徒歩約4分の東横イン。駅近で格安、出張や長期滞在にも便利な定番ビジネスホテル。",
-        "zh": "距草加站西口步行约4分钟的东横INN。靠近车站且价格实惠，出差与长期入住皆宜的常选商务酒店。",
-        "en": "A Toyoko Inn about 4 minutes from Soka Station's west exit. Close to the station and budget-friendly, a dependable choice for business trips and longer stays.",
-        "ko": "소카역 서쪽 출구에서 도보 약 4분 거리의 도요코인. 역세권에 저렴하고 출장과 장기 체류에도 편리한 단골 비즈니스 호텔이에요."
-      },
-      "hours_i18n": {
-        "ja": "店舗による",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
-      },
-      "fee_i18n": {
-        "ja": "宿泊料金",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
-      },
-      "address": "埼玉県草加市氷川町2124-15"
-    },
-    {
       "name": "中田屋",
       "coord": [
         35.77902,
@@ -32559,7 +32462,11 @@
           "en": "Dorayaki (5 pcs)",
           "ko": "도라야키 5개입"
         }
-      ]
+      ],
+      "brandId": "kitaya",
+      "branchType": "local_featured",
+      "officialStoreUrl": "https://kitaya.info/shop/",
+      "brandReviewedAt": "2026-12-07"
     },
     {
       "name": "御菓子司 たから家",
@@ -36800,6 +36707,45 @@
         "en": "Late Aug 2027 (TBA) ※check official announcement",
         "ko": "2027년 8월 하순(예정) ※공식 발표 확인"
       }
+    },
+    {
+      "name": "パンのペリカン",
+      "coord": [
+        35.708564,
+        139.791374
+      ],
+      "dist": "田原町駅から徒歩3分",
+      "desc": "1942年創業の浅草・田原町の老舗パン店。食パンやロールパンを販売する店舗で、近くの直営カフェとは異なる。売り切れで早く閉店する場合がある。",
+      "tags": [
+        "all",
+        "food",
+        "bakery",
+        "history"
+      ],
+      "hours": "月～土8:00～17:00（売切次第早仕舞いあり）／日曜・特別休業日休",
+      "name_i18n": {
+        "ja": "パンのペリカン",
+        "zh": "Pelican 面包店",
+        "en": "Pan no Pelican",
+        "ko": "빵집 펠리칸"
+      },
+      "desc_i18n": {
+        "ja": "1942年創業の浅草・田原町の老舗パン店。食パンやロールパンを販売する店舗で、近くの直営カフェとは異なる。売り切れで早く閉店する場合がある。",
+        "zh": "1942年创立于浅草田原町的老字号面包店，出售吐司及小餐包，与附近直营咖啡厅为不同实体，售罄可能提前闭店。",
+        "en": "Historic Asakusa bakery founded in 1942, selling loaves and rolls. It is distinct from the nearby cafe and may close early if sold out.",
+        "ko": "1942년 창업한 아사쿠사 다와라마치의 전통 빵집으로 식빵과 롤빵을 판매한다. 인근 직영 카페와 별개이며 품절 시 일찍 닫을 수 있다."
+      },
+      "hours_i18n": {
+        "ja": "月～土8:00～17:00（売切次第早仕舞いあり）／日曜・特別休業日休",
+        "zh": "周一至周六8:00～17:00（售罄可能提前关门）／周日及特别休息日休",
+        "en": "Mon–Sat 8:00–17:00 (may close early if sold out); closed Sundays and special holidays",
+        "ko": "월~토 8:00~17:00(품절 시 조기 종료)／일요일·특별휴업일 휴무"
+      },
+      "address": "東京都台東区寿4-7-4",
+      "brandId": "pelican",
+      "branchType": "original",
+      "officialStoreUrl": "https://bakerpelican.com/shop.html",
+      "brandReviewedAt": "2026-12-07"
     }
   ],
   "station_exits": {

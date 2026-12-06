@@ -268,6 +268,8 @@ test('recommendations and practical visit notes are separate and generated snaps
   const relocated = new Map(['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).map(r=>[r.name,r.currentName]));
   const retiredEntities = new Set(JSON.parse(source('data/core/tourism_entity_review_batches13_16.json')).records.filter(r=>!r.after || r.action==='replace').map(r=>r.name));
   const deleted = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
+  const brandReview = JSON.parse(source('data/core/tourism_brand_review_ch01.json')).records;
+  for (const r of brandReview) { if (r.action === 'replace' || r.action === 'retire') retiredEntities.add(r.name); else if (r.before && r.after && r.name !== r.after.name) relocated.set(r.name,r.after.name); }
   for(const name of deleted) assert.ok(!byName.has(name),name+' must not be active');
   assert.ok(data.spots.every(s=>s.businessStatus!=='reported_closed'));
   for (const c of migration.changes) {
@@ -308,6 +310,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     for (const r of JSON.parse(source(`data/core/tourism_menu_review_batch${batch}.json`)).records)
       reconcileNotes(r.name, r.before, r.after);
   }
+  for (const r of brandReview) { if (r.action === 'closed') continue; if(r.before) reconcileNotes(r.name,r.before,r.after,r.after?.name); else if(r.after) expectedNotes.set(r.after.name,r.after.visitNotes ?? []); }
   for(const spot of data.spots) assert.deepEqual(spot.visitNotes ?? [],expectedNotes.get(spot.name) ?? [],spot.name);
   assert.equal(noteCount,[...expectedNotes.values()].reduce((n,a)=>n+a.length,0));
   const compact = JSON.stringify(data);
@@ -761,7 +764,9 @@ test('batch 02 removes generic time and duplicate prices from source while retai
  assert.equal(audit.changes.length,225);
  const removed = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
  const retired = new Set(JSON.parse(source('data/core/tourism_entity_review_batches13_16.json')).records.filter(r=>!r.after || r.action==='replace').map(r=>r.name));
- for(const c of audit.changes){assert.ok(c.previous);assert.ok(c.previous_i18n);const moved=['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).find(r=>r.name===c.name);const x=data.spots.find(s=>s.name===(moved?moved.currentName:c.name));if(moved && !moved.currentName){assert.equal(x,undefined,c.name);continue;}if(removed.has(c.name)||retired.has(c.name)){assert.equal(x,undefined,c.name);continue;}assert.ok(x,c.name);assert.equal(x[c.field],undefined,c.name);assert.equal(x[c.field+'_i18n'],undefined,c.name);assert.ok(x.hours,c.name);}
+ const brandReview=JSON.parse(source('data/core/tourism_brand_review_ch01.json')).records;
+ for(const r of brandReview) if(r.action==='replace'||r.action==='retire') retired.add(r.name);
+ for(const c of audit.changes){assert.ok(c.previous);assert.ok(c.previous_i18n);const moved=['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).find(r=>r.name===c.name);const brandMove=brandReview.find(r=>r.name===c.name&&r.before&&r.after&&r.action!=='replace');const x=data.spots.find(s=>s.name===(brandMove?brandMove.after.name:moved?moved.currentName:c.name));if(moved && !moved.currentName){assert.equal(x,undefined,c.name);continue;}if(removed.has(c.name)||retired.has(c.name)){assert.equal(x,undefined,c.name);continue;}assert.ok(x,c.name);assert.equal(x[c.field],undefined,c.name);assert.equal(x[c.field+'_i18n'],undefined,c.name);assert.ok(x.hours,c.name);}
  const x=data.spots.find(s=>s.name==='LUSH-COFFEE Roaster Laboratory');assert.ok(x.menu.some(m=>m.item==='カフェラテ'&&m.price==='560円〜'));assert.ok(x.menu.some(m=>m.item==='プリン'&&m.price==='630円'));
 });
 

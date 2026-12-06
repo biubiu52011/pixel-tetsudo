@@ -1,6 +1,6 @@
 {
   "base": "acc92e2417bbe8acd987f25d4729b1d343b3b4b0",
-  "reviewedAt": "2026-12-05",
+  "reviewedAt": "2026-12-07",
   "rule": "Permanent closure: delete entire active location, preserve evidence only in audit archive.",
   "records": [
     {
@@ -599,6 +599,69 @@
         121,
         122,
         123
+      ]
+    },
+    {
+      "name": "AND THE FRIET",
+      "source": "https://ec.andthefriet.com/blogs/blog/infomation_hiroo_close202505",
+      "sourceType": "official_closure_notice",
+      "record": {
+        "name": "AND THE FRIET",
+        "coord": [
+          35.650089,
+          139.720487
+        ],
+        "dist": "広尾駅より徒歩2分",
+        "desc": "広尾のフレンチフライ専門スタンド。季節ごとの6種の芋から品種とカットを選び、自家製ディップと組み合わせる。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/AND THE FRIET.jpg",
+        "hours": "平日11:00-21:00、土日祝10:00-21:00／不定休",
+        "fee": "フライドポテト 500円前後",
+        "name_i18n": {
+          "ja": "AND THE FRIET",
+          "zh": "AND THE FRIET",
+          "en": "AND THE FRIET",
+          "ko": "AND THE FRIET"
+        },
+        "desc_i18n": {
+          "ja": "広尾のフレンチフライ専門スタンド。季節ごとの6種の芋から品種とカットを選び、自家製ディップと組み合わせる。",
+          "zh": "位于广尾的薯条专门店。从当季6种土豆中选择品种与切法，搭配自制蘸酱。",
+          "en": "A french-fry specialist in Hiro-o; pick the potato variety and cut from six seasonal kinds and pair with house-made dips.",
+          "ko": "히로오의 프렌치프라이 전문 스탠드. 제철 6종 감자에서 품종·컷을 고르고 수제 딥과 조합."
+        },
+        "hours_i18n": {
+          "ja": "平日11:00-21:00、土日祝10:00-21:00／不定休",
+          "zh": "平日11:00-21:00、周末10:00-21:00／不定期休",
+          "en": "Weekdays 11-21, weekends 10-21 / irregular",
+          "ko": "평일 11-21, 주말 10-21 / 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "フライドポテト 500円前後",
+          "zh": "薯条 约500日元",
+          "en": "Fries ~500 JPY",
+          "ko": "감자튀김 약 500엔"
+        },
+        "address": "東京都渋谷区広尾5-16-1",
+        "businessStatus": "reported_closed",
+        "businessStatusSource": "https://ec.andthefriet.com/blogs/blog/infomation_hiroo_close202505",
+        "businessStatusReviewedAt": "2026-12-07"
+      },
+      "previousAudit": {
+        "name": "AND THE FRIET",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 0,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": [
+        109,
+        110,
+        111
       ]
     }
   ],

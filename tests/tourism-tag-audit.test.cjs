@@ -183,7 +183,7 @@ test('actual homepage recommendation cards generate canonical links in all four 
 });
 test('classification migration preserves visits and official items', () => {
   const shops=data.spots.filter(s=>getType(s)==='shop');
-  assert.equal(shops.length,271);
+  assert.equal(shops.length,270);
   for (const s of shops) assert.ok(!s.menu || s.menu.every(m=>m.kind!=='note'),s.name);
   const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
   assert.equal(audit.reclassified.length,16);
@@ -643,7 +643,7 @@ test('商场、公园、座禅标签与永久停业删除规则', () => {
     assert.equal(getType(find(name)),kind,name);
   }
   const archive=JSON.parse(read('data/core/tourism_permanent_closure_archive.json'));
-  assert.equal(archive.records.length,9);
+  assert.equal(archive.records.length,10);
   for(const r of archive.records){assert.ok(r.source.startsWith('https://'));assert.equal(r.record.businessStatus,'reported_closed');assert.ok(!data.spots.some(s=>s.name===r.name),r.name);}
   assert.ok(data.spots.every(s=>s.businessStatus!=='reported_closed'));
 
