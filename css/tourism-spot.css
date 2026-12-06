@@ -9,46 +9,41 @@ body[data-page="tourism-spot"] :is(.article-content--spot, .tgl-overlay) :is(but
   font-family: inherit;
 }
 
-/* 参观要点：沿用公共文本列表，仅在景点详情改变视觉。 */
-body[data-page="tourism-spot"] .article-content--spot .tips-list--spot {
-  gap: 0;
-  padding: 4px 14px;
-  border-radius: 12px;
-  background: var(--bg);
+/* ガイド：独立语义图标、短标题和说明，直接使用外层白色章节卡。 */
+body[data-page="tourism-spot"] .article-content--spot .guide-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   min-width: 0;
 }
-body[data-page="tourism-spot"] .article-content--spot .tips-list--spot li {
-  position: relative;
-  padding: 12px 0 12px 30px;
+body[data-page="tourism-spot"] .guide-section .highlight-list + .guide-list {
+  margin-top: 16px;
+}
+body[data-page="tourism-spot"] .guide-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
   border-bottom: 1px solid var(--border);
-  border-radius: 0;
   min-width: 0;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
 }
-body[data-page="tourism-spot"] .article-content--spot .tips-list--spot li:last-child {
-  border-bottom: 0;
+body[data-page="tourism-spot"] .guide-row:first-child { padding-top: 0; }
+body[data-page="tourism-spot"] .guide-row:last-child { border-bottom: 0; padding-bottom: 0; }
+body[data-page="tourism-spot"] .guide-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  background: var(--green-pale);
+  color: var(--green-dim, var(--green));
 }
-body[data-page="tourism-spot"] .article-content--spot .tips-list--spot li::before {
-  content: "";
-  position: absolute;
-  top: 14px;
-  left: 0;
-  width: 18px;
-  height: 18px;
-  box-sizing: border-box;
-  border: 1.5px solid var(--green);
-  border-radius: 50%;
-}
-body[data-page="tourism-spot"] .article-content--spot .tips-list--spot li::after {
-  content: "";
-  position: absolute;
-  top: 17px;
-  left: 6px;
-  width: 5px;
-  height: 9px;
-  box-sizing: border-box;
-  border: solid var(--green);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
+body[data-page="tourism-spot"] .guide-icon svg { width: 23px; height: 23px; }
+body[data-page="tourism-spot"] .guide-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+body[data-page="tourism-spot"] .guide-title { margin: 0 0 4px; color: var(--text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+body[data-page="tourism-spot"] .guide-description { margin: 0; color: var(--text-muted); font-size: 13px; line-height: 1.6; }
+@media (min-width: 641px) {
+  body[data-page="tourism-spot"] .guide-row { gap: 16px; padding: 20px 0; }
+  body[data-page="tourism-spot"] .guide-icon { flex-basis: 48px; width: 48px; height: 48px; }
 }

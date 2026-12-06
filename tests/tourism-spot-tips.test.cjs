@@ -18,7 +18,7 @@ function setup(lang) {
   return { C, render(spot) { render(spot, ''); return html; } };
 }
 
-test('景点参观要点四语、原文顺序与活动公共提示隔离', () => {
+test('景点图文指南四语、原文顺序与活动公共提示隔离', () => {
   const data = JSON.parse(read('data/core/tourism_data.json'));
   const spot = data.spots.find(s => s.name === '横山家住宅');
   assert.ok(spot && spot.tips.length);
@@ -26,34 +26,40 @@ test('景点参观要点四语、原文顺序与活动公共提示隔离', () =>
   for (const lang of Object.keys(titles)) {
     const { C, render } = setup(lang);
     const html = render(spot);
-    const list = html.match(/<ul class="tips-list tips-list--spot">([\s\S]*?)<\/ul>/);
+    const list = html.match(/<ul class="guide-list">([\s\S]*?)<\/ul>/);
     assert.ok(list);
     assert.ok(html.includes('<h3 class="section-heading">' + titles[lang] + '</h3>'));
-    assert.equal((list[1].match(/<li(?:\s|>)/g) || []).length, spot.tips.length);
+    assert.equal((list[1].match(/class="guide-row"/g) || []).length, spot.tips.length);
+    assert.deepEqual(Array.from(list[1].matchAll(/data-guide-kind="([^"]+)"/g), m => m[1]), ["historic", "highlight", "walk", "heritage"]);
+    assert.equal((list[1].match(/class="guide-icon"/g) || []).length, spot.tips.length);
+    assert.equal((list[1].match(/class="guide-title"/g) || []).length, spot.tips.length);
     const expected = spot.tips.map((v,i) => C.escapeHtml(spot.tips_i18n?.[lang]?.[i] || v));
-    assert.deepEqual(Array.from(list[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g), m => m[1]), expected);
+    assert.deepEqual(Array.from(list[1].matchAll(/<p class="guide-description"[^>]*>([\s\S]*?)<\/p>/g), m => m[1]), expected);
     const eventHtml = C.buildTipsHtml(spot, 'detail.tips');
     assert.ok(eventHtml.includes('class="tips-list"'));
-    assert.ok(!eventHtml.includes('tips-list--spot'));
+    assert.ok(!eventHtml.includes('guide-list'));
   }
 });
 
 test('空提示不渲染，回退翻译及转义保留', () => {
   const { C, render } = setup('zh');
-  assert.ok(!render({ name: 'empty', tips: [] }).includes('tips-list--spot'));
-  assert.ok(!render({ name: 'missing' }).includes('tips-list--spot'));
+  assert.ok(!render({ name: 'empty', tips: [] }).includes('guide-list'));
+  assert.ok(!render({ name: 'missing' }).includes('guide-list'));
   const html = render({ name: 'test', tips: ['<script>'] });
-  assert.ok(html.includes('<li data-auto-translate="ja">&lt;script&gt;</li>'));
+  assert.ok(html.includes('<p class="guide-description" data-auto-translate="ja">&lt;script&gt;</p>'));
   assert.ok(!html.includes('<script>'));
+  assert.ok(html.includes('data-guide-kind="info"'));
   assert.equal(C.buildTipsHtml({tips:[]}, 'detail.tips'), '');
 });
 
-test('样式限制在景点专属列表并提供长文本换行', () => {
+test('图文指南样式限于景点，支持长文本及行间分隔', () => {
   const css = read('css/tourism-spot.css');
-  assert.match(css, /body\[data-page="tourism-spot"\] \.article-content--spot \.tips-list--spot li\s*\{[^}]*overflow-wrap:\s*anywhere/);
-  assert.match(css, /\.tips-list--spot li:last-child\s*\{[^}]*border-bottom:\s*0/);
-  assert.match(css, /\.tips-list--spot li::before/);
-  assert.match(css, /\.tips-list--spot li::after/);
+  assert.match(css, /body\[data-page="tourism-spot"\] \.guide-copy\s*\{[^}]*overflow-wrap:\s*anywhere/);
+  assert.match(css, /\.guide-row:last-child\s*\{[^}]*border-bottom:\s*0/);
+  assert.match(css, /\.guide-icon\s*\{[^}]*background:\s*var\(--green-pale\)/);
+  assert.match(css, /\.guide-title\s*\{[^}]*font-weight:\s*700/);
+  assert.match(css, /\.guide-description\s*\{[^}]*color:\s*var\(--text-muted\)/);
+  assert.ok(!css.includes('tips-list--spot'));
 });
 
 test('看点卡片与提示共用一个指南标题，保留单独内容与空态', () => {
@@ -63,9 +69,26 @@ test('看点卡片与提示共用一个指南标题，保留单独内容与空�
   assert.equal((both.match(/<h3 class="section-heading">ガイド<\/h3>/g) || []).length, 1);
   assert.ok(both.includes('highlight-item'));
   assert.ok(both.includes('../images/test.jpg'));
-  assert.ok(both.includes('tips-list--spot'));
+  assert.ok(both.includes('guide-list'));
   assert.ok(!both.includes('<h3 class="section-heading">見どころ</h3>'));
   assert.ok(render({ name: 'test', highlights: item.highlights }).includes('>ガイド</h3>'));
   assert.ok(render({ name: 'test', tips: item.tips }).includes('>ガイド</h3>'));
   assert.ok(!render({ name: 'test' }).includes('>ガイド</h3>'));
+});
+
+ test('全部景点原有提示不丢失，四语言类别一致', () => {
+  const data = JSON.parse(read('data/core/tourism_data.json'));
+  const kinds = new Map();
+  for (const lang of ['ja','zh','en','ko']) {
+    const { C, render } = setup(lang);
+    for (const spot of data.spots.filter(s => C.getSpotType(s) === 'spot')) {
+      const html = render(spot);
+      const valid = (spot.tips || []).filter(t => typeof t === 'string' && t.trim());
+      const found = Array.from(html.matchAll(/data-guide-kind="([^"]+)"/g), m => m[1]);
+      assert.equal(found.length, valid.length);
+      assert.ok(!html.includes('detail.guide_'));
+      if (lang === 'ja') kinds.set(spot.name, found);
+      else assert.deepEqual(found, kinds.get(spot.name));
+    }
+  }
 });

@@ -387,11 +387,62 @@
     return contentOnly ? list : '<section class="article-section highlight-section"><h3 class="section-heading">' + escapeHtml(t('detail.highlights')) + '</h3>' + list + '</section>';
   }
 
-  // Guide: preserve structured highlights and tips under one heading.
-  function buildGuideHtml(spot, extraClass) {
+  // ガイド：按原始日文提示判断明确语义；未知内容保留原文和通用信息图标。
+  // 不按翻译后的字符串判断，不根据景点标签猜测单条含义。
+  var GUIDE_ICONS = {
+    historic: '<path d="M3 9l9-5 9 5H3zM4 20h16M6 10v8m4-8v8m4-8v8m4-8v8"/>',
+    highlight: '<path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3M4 12s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z"/><circle cx="12" cy="12" r="2"/>',
+    walk: '<path d="M7 3c-2 0-3 4-3 7s1 4 3 4 3-2 3-5-1-6-3-6zM5 17c0 2 1 3 2 3s2-1 2-3M17 6c-2 0-3 3-3 6s1 5 3 5 3-2 3-5-1-6-3-6zM15 20c0 1 1 2 2 2s2-1 2-2"/>',
+    heritage: '<path d="M12 3l8 4v5c0 5-3 8-8 10-5-2-8-5-8-10V7l8-4zM9 12l2 2 4-4"/>',
+    photo: '<rect x="3" y="6" width="18" height="15" rx="2"/><path d="M8 6l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/>',
+    time: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    season: '<path d="M12 21v-8m0 3C4 16 3 10 3 5c6 0 9 4 9 8m0 3c8 0 9-6 9-11-6 0-9 4-9 8"/>',
+    fee: '<circle cx="12" cy="12" r="9"/><path d="M8 7l4 5 4-5m-8 5h8m-8 3h8m-4-3v6"/>',
+    caution: '<path d="M12 3L2 21h20L12 3zM12 9v5m0 3h.01"/>',
+    facility: '<path d="M4 3h16v18H4zM8 7h8m-8 5h8m-8 5h4"/>',
+    food: '<path d="M4 3v7c0 3 6 3 6 0V3M7 3v18m12-18c-3 2-4 6-4 10h4m0-10v18"/>',
+    shopping: '<path d="M4 8h16l-1 13H5L4 8zM8 9V6a4 4 0 0 1 8 0v3"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>'
+  };
+
+  function guideKind(text) {
+    text = typeof text === 'string' ? text : '';
+    if (/文化財|世界遺産|国宝|重要文化財/.test(text)) return 'heritage';
+    if (/徒歩|駅から|駅より|アクセス|散歩の起点/.test(text)) return 'walk';
+    if (/撮影|写真スポット|フォトスポット/.test(text)) return 'photo';
+    if (/要予約|予約必須|禁止|注意|防寒|混雑|持参|立入|非公開|不可|休館|休業/.test(text)) return 'caution';
+    if (/入場料|入園料|別途料金|有料|無料(?!地図)/.test(text)) return 'fee';
+    if (/営業時間|開館時間|開園時間|夕方以降|朝早|早朝|夜間|ライトアップ/.test(text)) return 'time';
+    if (/花見|桜の季節|紅葉|見頃|春は|夏は|秋は|冬は/.test(text)) return 'season';
+    if (/無料地図|案内所|トイレ|ベンチ|休憩所|駐車場|バリアフリー|芝生広場|同伴可/.test(text)) return 'facility';
+    if (/斬り傷|刀傷|見どころ|名物|が見える|展望|展示/.test(text)) return 'highlight';
+    if (/江戸(?:時代|後期|末期)|明治時代|大正時代|史跡|ゆかりの地|歴史的|歴史ある/.test(text)) return 'historic';
+    if (/飲食|居酒屋|カフェ|名物料理|食べ歩き|グルメ/.test(text)) return 'food';
+    if (/お土産|買い物|ショッピング|店舗|老舗/.test(text)) return 'shopping';
+    return 'info';
+  }
+
+  function buildGuideRows(spot) {
+    if (!Array.isArray(spot.tips)) return '';
+    var rows = spot.tips.map(function(raw, i) {
+      if (typeof raw !== 'string' || !raw.trim()) return '';
+      var localized = spot.tips_i18n && spot.tips_i18n[state.lang] && spot.tips_i18n[state.lang][i];
+      var canonical = spot.tips_i18n && spot.tips_i18n.ja && spot.tips_i18n.ja[i] || raw;
+      var kind = guideKind(canonical);
+      var auto = state.lang !== 'ja' && !localized;
+      return '<li class="guide-row" data-guide-kind="' + kind + '">'
+        + '<span class="guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + GUIDE_ICONS[kind] + '</svg></span>'
+        + '<div class="guide-copy"><h4 class="guide-title">' + escapeHtml(t('detail.guide_' + kind)) + '</h4>'
+        + '<p class="guide-description"' + (auto ? ' data-auto-translate="ja"' : '') + '>' + escapeHtml(localized || raw) + '</p></div></li>';
+    }).join('');
+    return rows ? '<ul class="guide-list">' + rows + '</ul>' : '';
+  }
+
+  // 结构化亮点和图文导览保持在同一章节，保留原有照片、费用与时间。
+  function buildGuideHtml(spot) {
     var highlights = buildHighlightsHtml(spot, true);
-    var tips = buildTipsHtml(spot, 'detail.tips', extraClass, true);
-    return highlights || tips ? '<section class="article-section highlight-section"><h3 class="section-heading">' + escapeHtml(t('detail.tips')) + '</h3>' + highlights + tips + '</section>' : '';
+    var guide = buildGuideRows(spot);
+    return highlights || guide ? '<section class="article-section highlight-section guide-section"><h3 class="section-heading">' + escapeHtml(t('detail.tips')) + '</h3>' + highlights + guide + '</section>' : '';
   }
 
   // 楼层导览由共享组件渲染，设施仅按明确楼层关联。
