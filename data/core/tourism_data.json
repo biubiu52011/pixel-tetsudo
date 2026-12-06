@@ -4891,7 +4891,7 @@
         139.84144
       ],
       "dist": "",
-      "desc": "足立区の歴史・民俗・産業に関する資料を収蔵・展示する博物館。常設展示で区の歩みをたどり、地域の文化に触れられる。",
+      "desc": "足立区の農村から都市への変化や、地域に伝わる絵画・生活資料を展示する博物館。隣接する東淵江庭園も見学できる。",
       "tags": [
         "all",
         "history",
@@ -4902,7 +4902,9 @@
       "hours": "9:00～17:00（入館は16:30まで・月曜休館）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「五反野駅」から"
+        "東淵江庭園は石組と常緑樹を生かした回遊式日本庭園。",
+        "美術常設コーナーは季節に合わせて展示替えがある。",
+        "JR亀有駅北口から東武バスで足立郷土博物館停留所へ。"
       ],
       "name_i18n": {
         "ja": "足立区立郷土博物館",
@@ -4911,10 +4913,10 @@
         "ko": "아다치구 향토박물관"
       },
       "desc_i18n": {
-        "ja": "足立区の歴史・民俗・産業に関する資料を収蔵・展示する博物館。常設展示で区の歩みをたどり、地域の文化に触れられる。",
-        "zh": "收藏并展示足立区历史、民俗、产业资料的博物馆。通过常设展览追溯区的发展历程，感受当地文化。",
-        "en": "A museum housing materials on Adachi's history, folklore and industry. Trace the ward's story through permanent exhibits and connect with local culture.",
-        "ko": "아다치구의 역사·민속·산업 자료를 수집·전시하는 박물관. 상설 전시로 구의 발자취를 돌아보며 지역 문화를 만날 수 있어요."
+        "ja": "足立区の農村から都市への変化や、地域に伝わる絵画・生活資料を展示する博物館。隣接する東淵江庭園も見学できる。",
+        "zh": "展示足立区从农乡向城市的变迁，以及当地传承的绘画和生活资料。旁边还可参观东渊江庭园。",
+        "en": "A museum tracing Adachi's transition from farmland to city through paintings and everyday objects, adjoining Higashi-Fuchie Garden.",
+        "ko": "아다치구의 농촌에서 도시로의 변화와 지역 회화·생활 자료를 전시하는 박물관으로, 옆의 히가시후치에 정원도 둘러볼 수 있다."
       },
       "hours_i18n": {
         "ja": "9:00～17:00（入館は16:30まで・月曜休館）",
@@ -4936,16 +4938,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「五反野駅」から"
+          "東淵江庭園は石組と常緑樹を生かした回遊式日本庭園。",
+          "美術常設コーナーは季節に合わせて展示替えがある。",
+          "JR亀有駅北口から東武バスで足立郷土博物館停留所へ。"
         ],
         "zh": [
-          "从站出发"
+          "东渊江庭园是以石组和常绿树为特色的回游式日式庭园。",
+          "美术常设展区会随季节更换部分展品。",
+          "从JR龟有站北口乘东武巴士至足立乡土博物馆站。"
         ],
         "en": [
-          "From  Station"
+          "Higashi-Fuchie Garden is a Japanese strolling garden featuring rock arrangements and evergreens.",
+          "The permanent art gallery rotates some works seasonally.",
+          "From JR Kameari north exit, take a Tobu bus to Adachi Kyodo Hakubutsukan stop."
         ],
         "ko": [
-          "역에서 출발"
+          "히가시후치에 정원은 돌 배치와 상록수를 살린 회유식 일본 정원이다.",
+          "미술 상설 전시실은 계절에 따라 일부 작품을 교체한다.",
+          "JR 가메아리역 북쪽 출구에서 도부 버스로 아다치 향토박물관 정류장까지 이동한다."
         ]
       },
       "address": "東京都足立区大谷田5-20-1"
@@ -4957,7 +4967,7 @@
         139.77071
       ],
       "dist": "",
-      "desc": "舎人の街を見守る氷川神社。氷川信仰を受け継ぎ、地域の鎮守として静かに佇む。",
+      "desc": "1200年に大宮の氷川神社を勧請したと伝わる旧舎人村の総鎮守。本殿の精巧な彫刻はかつての宿場・市場の繁栄を伝える。",
       "tags": [
         "all",
         "shrine"
@@ -4967,7 +4977,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "都営日暮里・舎人ライナー「舎人駅」から"
+        "本殿には八岐大蛇退治や天の岩戸など神話を題材にした彫刻がある。",
+        "最寄りの見沼代親水公園駅西口から徒歩約2分。"
       ],
       "name_i18n": {
         "ja": "舎人氷川神社",
@@ -4976,10 +4987,10 @@
         "ko": "토네리 히카와 신사"
       },
       "desc_i18n": {
-        "ja": "舎人の街を見守る氷川神社。氷川信仰を受け継ぎ、地域の鎮守として静かに佇む。",
-        "zh": "守护舎人街区的氷川神社。传承氷川信仰，静静矗立为地区的守护神社。",
-        "en": "A Hikawa shrine watching over Toneri. Rooted in Hikawa faith, it stands quietly as the area's guardian.",
-        "ko": "토네리 동네를 지키는 히카와 신사. 히카와 신앙을 이어받아 지역의 수호신으로 조용히 자리해요."
+        "ja": "1200年に大宮の氷川神社を勧請したと伝わる旧舎人村の総鎮守。本殿の精巧な彫刻はかつての宿場・市場の繁栄を伝える。",
+        "zh": "相传于1200年从大宫冰川神社迎请神灵建立，是旧舍人村的总守护神社。本殿精细雕刻反映昔日宿场和市场的繁荣。",
+        "en": "The former Toneri village's guardian shrine, traditionally founded in 1200 from Omiya Hikawa Shrine. Its carved sanctuary reflects the former post town's prosperity.",
+        "ko": "1200년 오미야 히카와 신사에서 신을 모셔 왔다고 전하는 옛 도네리 마을의 총진수로, 본전의 정교한 조각은 숙장과 시장의 번영을 보여 준다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -5001,16 +5012,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "都営日暮里・舎人ライナー「舎人駅」から"
+          "本殿には八岐大蛇退治や天の岩戸など神話を題材にした彫刻がある。",
+          "最寄りの見沼代親水公園駅西口から徒歩約2分。"
         ],
         "zh": [
-          "从站出发"
+          "本殿雕刻以八岐大蛇、天岩户等神话为题材。",
+          "从最近的见沼代亲水公园站西口步行约2分钟。"
         ],
         "en": [
-          "From  Station"
+          "Sanctuary carvings depict myths including Yamata no Orochi and Ama no Iwato.",
+          "About two minutes on foot from Minumadai-shinsuikoen Station's west exit."
         ],
         "ko": [
-          "역에서 출발"
+          "본전에는 야마타노오로치 퇴치와 아마노이와토 등 신화 조각이 있다.",
+          "가장 가까운 미누마다이신스이코엔역 서쪽 출구에서 도보 약 2분."
         ]
       },
       "address": "東京都足立区舎人5-21-34"
@@ -5022,7 +5037,7 @@
         139.82259
       ],
       "dist": "",
-      "desc": "西加平に鎮座する神社。住宅地に溶け込みながら、地域の氏神として暮らしに寄り添う。",
+      "desc": "西加平にある稲荷系の神社で、宇迦之御魂命を祭神とする。東西の加平地域の町会形成と関わる由緒が伝わる。",
       "tags": [
         "all",
         "shrine"
@@ -5031,9 +5046,7 @@
       "bestTime": "日中",
       "hours": "参拝自由（境内）",
       "fee": "無料",
-      "tips": [
-        "つくばエクスプレス「六町駅」から"
-      ],
+      "tips": [],
       "name_i18n": {
         "ja": "西加平神社",
         "zh": "西加平神社",
@@ -5041,10 +5054,10 @@
         "ko": "니시카타히라 신사"
       },
       "desc_i18n": {
-        "ja": "西加平に鎮座する神社。住宅地に溶け込みながら、地域の氏神として暮らしに寄り添う。",
-        "zh": "坐落于西加平的神社。融于住宅区之中，作为地区氏神贴近人们的日常生活。",
-        "en": "A shrine in Nishikahei, blending into the residential streets as the neighborhood's ujigami.",
-        "ko": "니시카헤이에 자리한 신사. 주택가에 어우러져 지역의 우지가미(수호신)로 일상에 다가서요."
+        "ja": "西加平にある稲荷系の神社で、宇迦之御魂命を祭神とする。東西の加平地域の町会形成と関わる由緒が伝わる。",
+        "zh": "位于西加平的稻荷系神社，祭祀宇迦之御魂命，其由来与加平东西两地社区组织形成有关。",
+        "en": "An Inari shrine in Nishikahei dedicated to Ukanomitama, with traditions linked to the formation of local neighborhood associations.",
+        "ko": "니시카헤이의 이나리계 신사로 우카노미타마를 모시며 가헤이 동서 지역의 마을 조직 형성과 관련된 유래가 전한다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -5065,18 +5078,10 @@
         "ko": "낮"
       },
       "tips_i18n": {
-        "ja": [
-          "つくばエクスプレス「六町駅」から"
-        ],
-        "zh": [
-          "从站出发"
-        ],
-        "en": [
-          "From  Station"
-        ],
-        "ko": [
-          "역에서 출발"
-        ]
+        "ja": [],
+        "zh": [],
+        "en": [],
+        "ko": []
       },
       "address": "東京都足立区西加平1-1-36"
     },
@@ -5096,9 +5101,7 @@
       "bestTime": "日中",
       "hours": "参拝自由（境内）",
       "fee": "無料",
-      "tips": [
-        "東武大師線「大師前駅」から"
-      ],
+      "tips": [],
       "name_i18n": {
         "ja": "西新井氷川神社",
         "zh": "西新井冰川神社",
@@ -5130,18 +5133,10 @@
         "ko": "낮"
       },
       "tips_i18n": {
-        "ja": [
-          "東武大師線「大師前駅」から"
-        ],
-        "zh": [
-          "从站出发"
-        ],
-        "en": [
-          "From  Station"
-        ],
-        "ko": [
-          "역에서 출발"
-        ]
+        "ja": [],
+        "zh": [],
+        "en": [],
+        "ko": []
       },
       "address": "東京都足立区西新井本町1-17-32"
     },
@@ -5152,7 +5147,7 @@
         139.79172
       ],
       "dist": "",
-      "desc": "竹の塚の街に佇む竹塚神社。地域の鎮守として、変わらずこの土地を見守ってきた。",
+      "desc": "竹の塚六丁目にある神社。足立区史では天照大御神を祭神とする神社として記録されている。",
       "tags": [
         "all",
         "shrine"
@@ -5161,9 +5156,7 @@
       "bestTime": "日中",
       "hours": "参拝自由（境内）",
       "fee": "無料",
-      "tips": [
-        "東武伊勢崎線「竹ノ塚駅」から"
-      ],
+      "tips": [],
       "name_i18n": {
         "ja": "竹塚神社",
         "zh": "竹塚神社",
@@ -5171,10 +5164,10 @@
         "ko": "다케즈카 신사"
       },
       "desc_i18n": {
-        "ja": "竹の塚の街に佇む竹塚神社。地域の鎮守として、変わらずこの土地を見守ってきた。",
-        "zh": "静立于竹之塚街区的竹塚神社。作为地区的守护神社，一如既往地守护着这片土地。",
-        "en": "Takezuka Shrine stands quietly in Takenotsuka, faithfully watching over the neighborhood as its guardian.",
-        "ko": "다케노즈카 거리에 자리한 다케즈카 신사. 지역의 수호신으로 변함없이 이 땅을 지켜왔어요."
+        "ja": "竹の塚六丁目にある神社。足立区史では天照大御神を祭神とする神社として記録されている。",
+        "zh": "位于竹之塚六丁目，足立区史记载其祭神为天照大御神。",
+        "en": "A shrine in Takenotsuka 6-chome recorded in Adachi's ward history as enshrining Amaterasu.",
+        "ko": "다케노쓰카 6초메의 신사로 아다치구 역사 기록에는 아마테라스를 제신으로 모신다고 기록되어 있다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -5195,18 +5188,10 @@
         "ko": "낮"
       },
       "tips_i18n": {
-        "ja": [
-          "東武伊勢崎線「竹ノ塚駅」から"
-        ],
-        "zh": [
-          "从站出发"
-        ],
-        "en": [
-          "From  Station"
-        ],
-        "ko": [
-          "역에서 출발"
-        ]
+        "ja": [],
+        "zh": [],
+        "en": [],
+        "ko": []
       },
       "address": "東京都足立区竹の塚6-12-1"
     },
@@ -5217,7 +5202,7 @@
         139.80141
       ],
       "dist": "",
-      "desc": "千住に鎮座する千住本氷川神社。「本」の名を冠する氷川神社として、地域の信仰を集めてきた。",
+      "desc": "千住三丁目にある氷川神社。旧社殿を末社として残しており、千住の神社建築の変遷を伝える。",
       "tags": [
         "all",
         "shrine"
@@ -5227,7 +5212,7 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線・東京メトロ千代田線「北千住駅」から"
+        "旧社殿は区の文化財。現在は三峯神社・久須志神社・大黒天を祀る。"
       ],
       "name_i18n": {
         "ja": "千住本氷川神社",
@@ -5236,10 +5221,10 @@
         "ko": "센주본 히카와 신사"
       },
       "desc_i18n": {
-        "ja": "千住に鎮座する千住本氷川神社。「本」の名を冠する氷川神社として、地域の信仰を集めてきた。",
-        "zh": "坐落于千住的千住本氷川神社。作为冠以「本」之名的氷川神社，一直凝聚着地区的信仰。",
-        "en": "Senju Hon Hikawa Shrine stands in Senju; bearing the name \"Hon,\" it has long gathered the area's devotion.",
-        "ko": "센주에 자리한 센주 혼 히카와 신사. \"혼(본)\"이라는 이름을 지닌 히카와 신사로 지역의 신앙을 모아왔어요."
+        "ja": "千住三丁目にある氷川神社。旧社殿を末社として残しており、千住の神社建築の変遷を伝える。",
+        "zh": "位于千住三丁目的冰川神社。旧社殿作为末社保存，见证千住神社建筑的演变。",
+        "en": "A Hikawa shrine in Senju 3-chome whose former sanctuary survives as a subsidiary shrine, illustrating local shrine architecture.",
+        "ko": "센주 3초메의 히카와 신사로, 옛 사전을 말사로 보존하여 지역 신사 건축의 변천을 보여 준다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -5261,16 +5246,16 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線・東京メトロ千代田線「北千住駅」から"
+          "旧社殿は区の文化財。現在は三峯神社・久須志神社・大黒天を祀る。"
         ],
         "zh": [
-          "从站出发"
+          "旧社殿属于区文化财，现供奉三峰神社、久须志神社及大黑天。"
         ],
         "en": [
-          "From  Station"
+          "The former sanctuary is a ward cultural property and now houses Mitsumine, Kusushi and Daikokuten."
         ],
         "ko": [
-          "역에서 출발"
+          "옛 사전은 구 문화재로 현재 미쓰미네 신사·구스시 신사·다이코쿠텐을 모신다."
         ]
       },
       "address": "東京都足立区千住3-22"
@@ -5292,7 +5277,7 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東京メトロ千代田線「綾瀬駅」から"
+        "境内には区の文化財に登録された富士塚がある。"
       ],
       "name_i18n": {
         "ja": "綾瀬稲荷神社",
@@ -5326,16 +5311,16 @@
       },
       "tips_i18n": {
         "ja": [
-          "東京メトロ千代田線「綾瀬駅」から"
+          "境内には区の文化財に登録された富士塚がある。"
         ],
         "zh": [
-          "从站出发"
+          "境内有列入区文化财的富士塚。"
         ],
         "en": [
-          "From  Station"
+          "The grounds contain a Fujizuka mound registered as a ward cultural property."
         ],
         "ko": [
-          "역에서 출발"
+          "경내에는 구 문화재로 등록된 후지즈카가 있다."
         ]
       },
       "address": "東京都足立区綾瀬4-9-9"
@@ -5347,7 +5332,7 @@
         139.80054
       ],
       "dist": "",
-      "desc": "千住仲町に鎮座する千住氷川神社。氷川信仰を伝え、下町の暮らしを見守ってきた。",
+      "desc": "千住四丁目の氷川神社。境内に残る寺子屋「群雀堂」ゆかりの石碑が、江戸時代の千住宿の教育史を伝える。",
       "tags": [
         "all",
         "shrine"
@@ -5357,7 +5342,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "京成本線「千住大橋駅」から"
+        "高正天満宮縁起碑と正木櫟蔭事績碑は足立区登録有形文化財。",
+        "千住仲町48-2の氷川神社とは別の神社。"
       ],
       "name_i18n": {
         "ja": "千住氷川神社",
@@ -5366,10 +5352,10 @@
         "ko": "센주 히카와 신사"
       },
       "desc_i18n": {
-        "ja": "千住仲町に鎮座する千住氷川神社。氷川信仰を伝え、下町の暮らしを見守ってきた。",
-        "zh": "坐落于千住仲町的千住氷川神社。传承氷川信仰，守护着下町的生活。",
-        "en": "Senju Hikawa Shrine in Senju Nakacho carries on Hikawa faith, watching over the old-town way of life.",
-        "ko": "센주 나카초에 자리한 센주 히카와 신사. 히카와 신앙을 전하며 옛 시가지의 삶을 지켜왔어요."
+        "ja": "千住四丁目の氷川神社。境内に残る寺子屋「群雀堂」ゆかりの石碑が、江戸時代の千住宿の教育史を伝える。",
+        "zh": "位于千住四丁目的冰川神社。境内与寺子屋群雀堂有关的石碑记录了江户时代千住宿的教育历史。",
+        "en": "Hikawa Shrine in Senju 4-chome, with monuments linked to the Gunjakudo private school and education in Edo-period Senju.",
+        "ko": "센주 4초메의 히카와 신사로, 군자쿠도 데라코야와 관련된 비석은 에도 시대 센주의 교육사를 전한다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -5391,16 +5377,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "京成本線「千住大橋駅」から"
+          "高正天満宮縁起碑と正木櫟蔭事績碑は足立区登録有形文化財。",
+          "千住仲町48-2の氷川神社とは別の神社。"
         ],
         "zh": [
-          "从站出发"
+          "高正天满宫缘起碑和正木栎荫事绩碑为足立区登记有形文化财。",
+          "与千住仲町48-2的冰川神社是不同地点。"
         ],
         "en": [
-          "From  Station"
+          "The Kosho Tenmangu origin monument and Masaki Rekiin memorial are registered ward cultural properties.",
+          "This is distinct from the Hikawa shrine at Senju Nakacho 48-2."
         ],
         "ko": [
-          "역에서 출발"
+          "고쇼텐만구 연기비와 마사키 레키인 공적비는 아다치구 등록 유형문화재다.",
+          "센주 나카초 48-2의 히카와 신사와는 다른 곳이다."
         ]
       },
       "address": "東京都足立区千住4-31-2"
@@ -5412,7 +5402,7 @@
         139.82291
       ],
       "dist": "",
-      "desc": "六町の住宅街に建つ神社。地域の暮らしに寄り添う鎮守として、親しまれてきた。",
+      "desc": "六町地区の鎮守。1933年に三峰神社と、六月八幡神社・竹塚神社から迎えた神霊を合わせて成立したと伝わる。",
       "tags": [
         "all",
         "shrine"
@@ -5421,9 +5411,7 @@
       "bestTime": "日中",
       "hours": "参拝自由（境内）",
       "fee": "無料",
-      "tips": [
-        "つくばエクスプレス「六町駅」から"
-      ],
+      "tips": [],
       "name_i18n": {
         "ja": "六町神社",
         "zh": "六町神社",
@@ -5431,10 +5419,10 @@
         "ko": "로쿠초 신사"
       },
       "desc_i18n": {
-        "ja": "六町の住宅街に建つ神社。地域の暮らしに寄り添う鎮守として、親しまれてきた。",
-        "zh": "建于六町住宅区的神社。作为贴近社区生活的守护神社，一直深受喜爱。",
-        "en": "A shrine in the residential streets of Rokucho, long beloved as a guardian close to daily life.",
-        "ko": "로쿠초 주택가에 세워진 신사. 지역 생활에 다가서는 수호신으로 오랫동안 사랑받아 왔어요."
+        "ja": "六町地区の鎮守。1933年に三峰神社と、六月八幡神社・竹塚神社から迎えた神霊を合わせて成立したと伝わる。",
+        "zh": "六町地区的守护神社，相传于1933年将三峰神社与六月八幡神社、竹塚神社迎来的神灵合祀而成立。",
+        "en": "Rokucho's guardian shrine, traditionally established in 1933 by combining Mitsumine Shrine with deities brought from Rokugatsu Hachiman and Takezuka shrines.",
+        "ko": "로쿠초 지역의 수호 신사로 1933년 미쓰미네 신사와 로쿠가쓰 하치만 신사·다케즈카 신사의 신령을 합사하여 성립했다고 전한다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -5455,18 +5443,10 @@
         "ko": "낮"
       },
       "tips_i18n": {
-        "ja": [
-          "つくばエクスプレス「六町駅」から"
-        ],
-        "zh": [
-          "从站出发"
-        ],
-        "en": [
-          "From  Station"
-        ],
-        "ko": [
-          "역에서 출발"
-        ]
+        "ja": [],
+        "zh": [],
+        "en": [],
+        "ko": []
       },
       "address": "東京都足立区六町1-6-7"
     },
@@ -7507,7 +7487,7 @@
         139.80186
       ],
       "dist": "7 min walk",
-      "desc": "千住仲町に鎮座する仲町氷川神社。氷川信仰を伝え、下町の暮らしを見守ってきた。",
+      "desc": "千住仲町にある氷川神社。関屋天満宮碑や江戸時代の神鏡が伝わり、旧千住宿の信仰と文化を今に残す。",
       "tags": [
         "all",
         "shrine"
@@ -7517,7 +7497,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "京成本線「千住大橋駅」から 徒歩7分"
+        "1807年建立の関屋天満宮碑には和歌が刻まれている。",
+        "1838年の四神文鏡は区登録文化財。通常の参拝で見られるとは限らない。"
       ],
       "name_i18n": {
         "ja": "仲町氷川神社",
@@ -7526,10 +7507,10 @@
         "ko": "나카초 히카와 신사"
       },
       "desc_i18n": {
-        "ja": "千住仲町に鎮座する仲町氷川神社。氷川信仰を伝え、下町の暮らしを見守ってきた。",
-        "zh": "坐落于千住仲町的仲町氷川神社。传承氷川信仰，守护着下町的生活。",
-        "en": "Nakacho Hikawa Shrine in Senju Nakacho carries Hikawa faith and watches over the old-town life.",
-        "ko": "센주 나카초에 자리한 나카초 히카와 신사. 히카와 신앙을 전하며 옛 시가지의 삶을 지켜왔어요."
+        "ja": "千住仲町にある氷川神社。関屋天満宮碑や江戸時代の神鏡が伝わり、旧千住宿の信仰と文化を今に残す。",
+        "zh": "千住仲町的冰川神社，保存关屋天满宫碑和江户时代神镜，传承旧千住宿的信仰与文化。",
+        "en": "A Hikawa shrine in Senju Nakacho preserving the Sekiya Tenmangu monument and an Edo-period sacred mirror.",
+        "ko": "센주 나카초의 히카와 신사로 세키야텐만구 비석과 에도 시대 신경을 전한다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -7551,16 +7532,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "京成本線「千住大橋駅」から 徒歩7分"
+          "1807年建立の関屋天満宮碑には和歌が刻まれている。",
+          "1838年の四神文鏡は区登録文化財。通常の参拝で見られるとは限らない。"
         ],
         "zh": [
-          "千住大橋站步行7分钟"
+          "1807年建立的关屋天满宫碑刻有和歌。",
+          "1838年的四神纹镜为区登记文化财，普通参拜不一定能看到。"
         ],
         "en": [
-          "7 min walk from 千住大橋 Station"
+          "The Sekiya Tenmangu monument, erected in 1807, bears a waka poem.",
+          "The 1838 sacred mirror is a registered ward cultural property; do not assume it is on public display."
         ],
         "ko": [
-          "千住大橋역에서 도보 7분"
+          "1807년에 세운 세키야텐만구 비석에는 와카가 새겨져 있다.",
+          "1838년의 사신문 거울은 구 등록 문화재이며 일반 참배 때 볼 수 있다고 단정할 수 없다."
         ]
       },
       "address": "東京都足立区千住仲町48-2"
@@ -9470,7 +9455,7 @@
         139.7005
       ],
       "dist": "0 min walk",
-      "desc": "1回の信号で3,000人以上が交差する世界有数の交差点。スクランブルスクエアからの眺めが人気。",
+      "desc": "渋谷駅ハチ公口前のスクランブル交差点。歩行者信号で複数方向の人々が一斉に渡る、渋谷を代表する街頭景観。",
       "tags": [
         "all",
         "landmark",
@@ -9480,9 +9465,8 @@
       "hours": "常時（交差点）",
       "fee": "無料",
       "tips": [
-        "スクランブルスクエア展望台から",
-        "ハチ公像も見学",
-        "夜のネオンが映える"
+        "撮影は歩行者の通行を妨げない場所で行う。交差点内で立ち止まらない。",
+        "交差点に面した駅前広場には忠犬ハチ公像がある。"
       ],
       "name_i18n": {
         "ja": "渋谷スクランブル交差点",
@@ -9491,10 +9475,10 @@
         "ko": "시부야 스크램블 교차로"
       },
       "desc_i18n": {
-        "ja": "1回の信号で3,000人以上が交差する世界有数の交差点。スクランブルスクエアからの眺めが人気。",
-        "zh": "一次信号灯有3000人以上交叉的世界著名路口。从涩谷天空大厦眺望很受欢迎。",
-        "en": "One of the world's busiest crossings, with 3,000+ people per signal cycle. Views from Shibuya Scramble Square are popular.",
-        "ko": "신호 한 번에 3,000명 이상이 교차하는 세계적인 교차로예요. 시부야 스크램블 스퀘어에서 보는 풍경이 인기예요."
+        "ja": "渋谷駅ハチ公口前のスクランブル交差点。歩行者信号で複数方向の人々が一斉に渡る、渋谷を代表する街頭景観。",
+        "zh": "涩谷站忠犬八公口前的全向交叉路口，行人绿灯亮起时人群同时从各方向通过，是涩谷代表性街景。",
+        "en": "The crossing outside Shibuya Station's Hachiko exit, where pedestrians from multiple directions cross at once.",
+        "ko": "시부야역 하치코 출구 앞에서 여러 방향의 보행자가 동시에 건너는 시부야의 대표적인 거리 풍경."
       },
       "hours_i18n": {
         "ja": "常時（交差点）",
@@ -9516,24 +9500,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "スクランブルスクエア展望台から",
-          "ハチ公像も見学",
-          "夜のネオンが映える"
+          "撮影は歩行者の通行を妨げない場所で行う。交差点内で立ち止まらない。",
+          "交差点に面した駅前広場には忠犬ハチ公像がある。"
         ],
         "zh": [
-          "从涩谷天空大厦瞭望台看",
-          "顺访八公像",
-          "夜晚霓虹很上镜"
+          "请在不影响行人通行的位置拍摄，不要在路口内停留。",
+          "路口旁的站前广场有忠犬八公像。"
         ],
         "en": [
-          "View from Shibuya Scramble Square",
-          "See the Hachiko statue",
-          "Neon lights glow at night"
+          "Photograph from a place that does not obstruct pedestrians; do not stop in the crossing.",
+          "The plaza beside the crossing contains the Hachiko statue."
         ],
         "ko": [
-          "시부야 스크램블 스퀘어 전망대에서",
-          "하치코 동상도 관람",
-          "밤에는 네온이 빛나요"
+          "보행을 방해하지 않는 곳에서 촬영하고 횡단보도 안에 멈추지 않는다.",
+          "교차로 옆 역 앞 광장에는 하치코 동상이 있다."
         ]
       },
       "image": "../images/観光地/渋谷スクランブル交差点.jpg",
@@ -9698,7 +9678,7 @@
         139.762
       ],
       "dist": "3 min walk",
-      "desc": "水戸徳川家ゆかりの回遊式大名庭園。都心にありながら四季の風景が楽しめ、梅まつりや通天閣を模した滝など見どころも多い。",
+      "desc": "水戸徳川家の江戸屋敷に造られた回遊式大名庭園。中国と日本の景勝を取り入れた構成で、国の特別史跡・特別名勝に指定されている。",
       "tags": [
         "all",
         "nature",
@@ -9709,9 +9689,9 @@
       "hours": "9:00～17:00",
       "fee": "有料（大人300円）",
       "tips": [
-        "梅まつりが有名",
-        "回遊式庭園を散策",
-        "通天閣を模した滝も"
+        "円月橋は水面に映る姿と合わせて満月のように見える石橋。",
+        "大堰川に通天橋と渡月橋が架かる。工事や通行制限は公式案内を確認。",
+        "西湖の堤は中国・杭州の景観を取り入れた庭園の特色。"
       ],
       "name_i18n": {
         "ja": "小石川後楽園",
@@ -9720,10 +9700,10 @@
         "ko": "코이시카와 코라쿠엔"
       },
       "desc_i18n": {
-        "ja": "水戸徳川家ゆかりの回遊式大名庭園。都心にありながら四季の風景が楽しめ、梅まつりや通天閣を模した滝など見どころも多い。",
-        "zh": "与水户德川家有渊源的环游式大名庭园。地处市中心却能欣赏四季风景，梅花祭、仿通天阁的瀑布等看点众多。",
-        "en": "A strolling daimyo garden of the Mito Tokugawa family. Enjoy four seasons of scenery in central Tokyo, plus the plum festival and a waterfall modeled on Tsutenkaku.",
-        "ko": "미토 도쿠가와가와 인연이 있는 회유식 다이묘 정원. 도심에 있으면서 사계절 풍경을 즐길 수 있고 매화 축제, 츠텐카쿠를 본뜬 폭포 등 볼거리가 많아요."
+        "ja": "水戸徳川家の江戸屋敷に造られた回遊式大名庭園。中国と日本の景勝を取り入れた構成で、国の特別史跡・特別名勝に指定されている。",
+        "zh": "水户德川家江户宅邸内建造的回游式大名庭园，融合中日名胜，获指定为国家特别史迹及特别名胜。",
+        "en": "A strolling garden of the Mito Tokugawa Edo residence, inspired by Chinese and Japanese scenic sites and designated a Special Historic Site and Special Place of Scenic Beauty.",
+        "ko": "미토 도쿠가와가의 에도 저택에 조성된 회유식 다이묘 정원으로 중국과 일본의 경승을 반영한 국가 특별사적·특별명승이다."
       },
       "hours_i18n": {
         "ja": "9:00～17:00",
@@ -9745,24 +9725,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "梅まつりが有名",
-          "回遊式庭園を散策",
-          "通天閣を模した滝も"
+          "円月橋は水面に映る姿と合わせて満月のように見える石橋。",
+          "大堰川に通天橋と渡月橋が架かる。工事や通行制限は公式案内を確認。",
+          "西湖の堤は中国・杭州の景観を取り入れた庭園の特色。"
         ],
         "zh": [
-          "梅花节有名",
-          "漫步回游式庭园",
-          "有模仿通天阁的瀑布"
+          "圆月桥与水中倒影共同形成满月形状。",
+          "大堰川上架有通天桥与渡月桥；施工及通行限制请查看官方公告。",
+          "西湖堤取材于中国杭州的景观。"
         ],
         "en": [
-          "Famous plum festival",
-          "Stroll the circuit garden",
-          "Waterfall modeled on Tsutenkaku"
+          "Engetsukyo is a stone bridge whose reflection can complete a full-moon shape.",
+          "Tsutenkyo and Togetsukyo span the Oigawa; check official notices for construction or access restrictions.",
+          "The Seiko embankment adapts the scenery of Hangzhou's West Lake."
         ],
         "ko": [
-          "매화 축제가 유명해요",
-          "회유식 정원 산책",
-          "쓰텐카쿠를 본뜬 폭포도"
+          "엔게쓰교는 수면에 비친 모습과 합쳐 보름달처럼 보이는 돌다리다.",
+          "오이가와에는 쓰텐교와 도게쓰교가 있으며 공사와 통행 제한은 공식 안내를 확인한다.",
+          "서호 제방은 중국 항저우의 경관을 반영한 정원 요소다."
         ]
       },
       "image": "../images/観光地/小石川後楽園.jpg",
@@ -9971,20 +9951,30 @@
       "address": "東京都江東区豊洲6-6-1",
       "tourismType": "spot",
       "tips": [
-        "マグロ競り見学は要予約"
+        "マグロのせりは通常の見学者通路から予約不要で見学できる。",
+        "近くで見学する専用デッキは事前申込み・抽選制。",
+        "休市日は見学者通路も閉館。見学者用の駐車場・駐輪場はない。"
       ],
       "tips_i18n": {
         "ja": [
-          "マグロ競り見学は要予約"
+          "マグロのせりは通常の見学者通路から予約不要で見学できる。",
+          "近くで見学する専用デッキは事前申込み・抽選制。",
+          "休市日は見学者通路も閉館。見学者用の駐車場・駐輪場はない。"
         ],
         "zh": [
-          "金枪鱼拍卖需预约"
+          "普通参观通道无需预约即可观看金枪鱼竞拍。",
+          "近距离观看的专用观览台需事先申请并抽选。",
+          "休市日参观通道关闭，市场不设游客停车场和自行车停放处。"
         ],
         "en": [
-          "Reserve for the tuna auction"
+          "The tuna auction can be viewed from the regular visitor passage without a reservation.",
+          "The dedicated close-up viewing deck requires advance application and selection by lottery.",
+          "Visitor passages close on market holidays; no visitor car or bicycle parking is provided."
         ],
         "ko": [
-          "참치 경매는 예약 필수"
+          "참치 경매는 일반 견학 통로에서 예약 없이 볼 수 있다.",
+          "가까이에서 보는 전용 견학 데크는 사전 신청과 추첨이 필요하다.",
+          "시장 휴일에는 견학 통로도 닫으며 방문객용 주차장과 자전거 주차장은 없다."
         ]
       }
     },
@@ -10606,7 +10596,7 @@
         139.6958
       ],
       "dist": "8 min walk",
-      "desc": "高さ13mの青銅製大仏を本尊とする乗蓮寺。板橋区のシンボルとして地域の人々に親しまれる。",
+      "desc": "室町時代に創建された浄土宗の乗蓮寺。阿弥陀如来を本尊とし、境内には青銅製の東京大仏がある。",
       "tags": [
         "all",
         "shrine",
@@ -10617,9 +10607,7 @@
       "hours": "9:00～17:00",
       "fee": "無料",
       "tips": [
-        "大仏の迫力",
-        "春は桜が映える",
-        "境内は静か"
+        "東京大仏は青銅製で重さ約32トン。板橋十景の一つに選ばれている。"
       ],
       "name_i18n": {
         "ja": "東京大仏（乗蓮寺）",
@@ -10628,10 +10616,10 @@
         "ko": "도쿄 대불（조렌지）"
       },
       "desc_i18n": {
-        "ja": "高さ13mの青銅製大仏を本尊とする乗蓮寺。板橋区のシンボルとして地域の人々に親しまれる。",
-        "zh": "供奉高13米青铜大佛的乘莲寺，作为板桥区的象征深受当地居民喜爱。",
-        "en": "Jōren Temple with a 13m bronze Buddha as its main image, beloved as a symbol of Itabashi Ward.",
-        "ko": "높이 13m 청동 대불을 본존으로 모신 조렌지. 이타바시구의 상징으로 사랑받아요."
+        "ja": "室町時代に創建された浄土宗の乗蓮寺。阿弥陀如来を本尊とし、境内には青銅製の東京大仏がある。",
+        "zh": "室町时代创建的净土宗乘莲寺，以阿弥陀如来为本尊，境内设有青铜东京大佛。",
+        "en": "Jorenji is a Jodo Buddhist temple founded in the Muromachi period, dedicated to Amida Buddha and home to the bronze Tokyo Daibutsu.",
+        "ko": "무로마치 시대에 창건된 정토종 조렌지는 아미타여래를 본존으로 모시며 경내에 청동 도쿄 대불이 있다."
       },
       "hours_i18n": {
         "ja": "9:00～17:00",
@@ -10653,24 +10641,16 @@
       },
       "tips_i18n": {
         "ja": [
-          "大仏の迫力",
-          "春は桜が映える",
-          "境内は静か"
+          "東京大仏は青銅製で重さ約32トン。板橋十景の一つに選ばれている。"
         ],
         "zh": [
-          "大佛的震撼",
-          "春天樱花映衬",
-          "院内安静"
+          "东京大佛为青铜铸造，重约32吨，入选板桥十景。"
         ],
         "en": [
-          "Impressive Buddha",
-          "Cherry blossoms in spring",
-          "Peaceful grounds"
+          "The bronze Tokyo Daibutsu weighs about 32 tonnes and is one of Itabashi's ten scenic sites."
         ],
         "ko": [
-          "대불의 위압감",
-          "봄에는 벚꽃과 잘 어울려요",
-          "경내는 조용해요"
+          "청동 도쿄 대불은 약 32톤이며 이타바시 10경 중 하나다."
         ]
       },
       "image": "../images/観光地/東京大仏（乗蓮寺）.jpg",
@@ -11993,7 +11973,7 @@
         139.7364006
       ],
       "dist": "都営浅草線 泉岳寺駅 徒歩1分",
-      "desc": "赤穂浪士の眠る寺として有名な曹洞宗の寺院。大石内蔵助ら47士の墓所があり、義士祭（12月14日）には多くの参拝者が訪れる。",
+      "desc": "曹洞宗の寺院で、浅野長矩と赤穂義士の墓所がある。忠臣蔵ゆかりの史跡として知られ、義士の遺品を展示する記念館も備える。",
       "tags": [
         "all",
         "shrine",
@@ -12003,9 +11983,9 @@
       "hours": "境内 7:00-17:00（季節により変動）",
       "fee": "境内無料（宝物殿 200円）",
       "tips": [
-        "義士祭は毎年12月14日",
-        "大石内蔵助の墓所は必見",
-        "山門は国の重要文化財"
+        "山門と中門は港区登録有形文化財。",
+        "赤穂義士記念館では遺品を展示し、義士木像館も併せて公開。",
+        "赤穂義士祭は春と12月に行われる。詳細は寺院の案内を確認。"
       ],
       "name_i18n": {
         "ja": "泉岳寺",
@@ -12014,10 +11994,10 @@
         "ko": "센가쿠지 절"
       },
       "desc_i18n": {
-        "ja": "赤穂浪士の眠る寺として有名な曹洞宗の寺院。大石内蔵助ら47士の墓所があり、義士祭（12月14日）には多くの参拝者が訪れる。",
-        "zh": "以安葬赤穗浪士闻名的曹洞宗寺院，有大量内藏助等47士的墓所。",
-        "en": "A Soto Zen temple known as the resting place of the 47 Ronin, including Oishi Kuranosuke.",
-        "ko": "아코 낭사의 잠든 사찰로 유명한 조동종 사원. 오이시 쿠라노스케 등 47사의 묘소가 있음."
+        "ja": "曹洞宗の寺院で、浅野長矩と赤穂義士の墓所がある。忠臣蔵ゆかりの史跡として知られ、義士の遺品を展示する記念館も備える。",
+        "zh": "曹洞宗寺院，设有浅野长矩与赤穗义士墓地，以忠臣藏相关史迹闻名，另有展示义士遗物的纪念馆。",
+        "en": "A Soto Zen temple housing the graves of Asano Naganori and the Ako retainers, known for its Chushingura history and memorial museum.",
+        "ko": "아사노 나가노리와 아코 의사의 묘소가 있는 조동종 사찰로, 주신구라 관련 사적과 유품을 전시하는 기념관이 있다."
       },
       "hours_i18n": {
         "ja": "境内 7:00-17:00（季節により変動）",
@@ -12039,24 +12019,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "義士祭は毎年12月14日",
-          "大石内蔵助の墓所は必見",
-          "山門は国の重要文化財"
+          "山門と中門は港区登録有形文化財。",
+          "赤穂義士記念館では遺品を展示し、義士木像館も併せて公開。",
+          "赤穂義士祭は春と12月に行われる。詳細は寺院の案内を確認。"
         ],
         "zh": [
-          "义士祭每年12月14日",
-          "大量内藏助墓所必看",
-          "山门为国家重要文化财产"
+          "山门和中门属于港区登记有形文化财。",
+          "赤穗义士纪念馆展示遗物，并一同开放义士木像馆。",
+          "赤穗义士祭于春季及12月举行，详情请查看寺院公告。"
         ],
         "en": [
-          "Gishi-sai festival held every Dec 14",
-          "Oishi Kuranosuke's grave is a must-see",
-          "The main gate is an Important Cultural Property"
+          "The main and middle gates are registered Minato Ward cultural properties.",
+          "The Ako Retainers Memorial Museum displays relics and includes access to the wooden-statue gallery.",
+          "Memorial festivals take place in spring and December; consult the temple for details."
         ],
         "ko": [
-          "의사제는 매년 12월 14일",
-          "오이시 쿠라노스케의 묘소는 필견",
-          "산문은 국가 중요 문화재"
+          "산문과 중문은 미나토구 등록 유형문화재다.",
+          "아코 의사 기념관은 유품을 전시하며 의사 목상관도 함께 공개한다.",
+          "아코 의사제는 봄과 12월에 열리며 자세한 일정은 사찰 안내를 확인한다."
         ]
       },
       "image": "../images/観光地/泉岳寺.jpg",
@@ -12297,7 +12277,7 @@
         139.629484
       ],
       "dist": "都営大江戸線 光が丘駅 徒歩8分",
-      "desc": "練馬区と板橋区にまたがる都内最大級の公園。旧成田山の森を生かした広大な雑木林とバラ園、野球場など多彩な施設がある。",
+      "desc": "旧成増飛行場と戦後の米軍住宅地グラントハイツの跡地に整備された都立公園。広い芝生や樹林、運動施設を備える。",
       "tags": [
         "all",
         "park",
@@ -12307,9 +12287,8 @@
       "hours": "終日開放（一部施設あり）",
       "fee": "無料",
       "tips": [
-        "バラ園は春と秋に見頃",
-        "雑木林は野鳥観察にも人気",
-        "グラウンドやテニスコートも充実"
+        "中央のイチョウ並木は旧グラントハイツの28本を移植して造られた。",
+        "秋はイチョウの黄葉が見どころ。売店と観賞池の間に並木がある。"
       ],
       "name_i18n": {
         "ja": "光が丘公園",
@@ -12318,10 +12297,10 @@
         "ko": "히카리가오카 공원"
       },
       "desc_i18n": {
-        "ja": "練馬区と板橋区にまたがる都内最大級の公園。旧成田山の森を生かした広大な雑木林とバラ園、野球場など多彩な施設がある。",
-        "zh": "横跨练马区与板桥区的东京最大级公园，拥有广阔杂木林与玫瑰园。",
-        "en": "One of Tokyo's largest parks, spanning Nerima and Itabashi, with vast woodland and a rose garden.",
-        "ko": "네리마구와 이타바시구에 걸친 도쿄 최대급 공원. 넓은 잡목림과 장미원이 있음."
+        "ja": "旧成増飛行場と戦後の米軍住宅地グラントハイツの跡地に整備された都立公園。広い芝生や樹林、運動施設を備える。",
+        "zh": "建于旧成增机场及战后美军住宅区Grant Heights旧址的都立公园，设有草坪、树林和运动设施。",
+        "en": "A metropolitan park built on the former Narimasu airfield and postwar Grant Heights housing site, with lawns, woods and sports facilities.",
+        "ko": "옛 나리마스 비행장과 전후 미군 주택지 그랜트 하이츠 터에 조성된 도립공원으로 잔디와 숲, 체육시설이 있다."
       },
       "hours_i18n": {
         "ja": "終日開放（一部施設あり）",
@@ -12343,24 +12322,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "バラ園は春と秋に見頃",
-          "雑木林は野鳥観察にも人気",
-          "グラウンドやテニスコートも充実"
+          "中央のイチョウ並木は旧グラントハイツの28本を移植して造られた。",
+          "秋はイチョウの黄葉が見どころ。売店と観賞池の間に並木がある。"
         ],
         "zh": [
-          "玫瑰园春季秋季最美",
-          "杂木林也适合观鸟",
-          "球场与网球场等设施完善"
+          "中央银杏大道由原Grant Heights的28棵银杏移植而成。",
+          "秋季可观赏银杏黄叶，银杏大道位于小卖部和观赏池之间。"
         ],
         "en": [
-          "Rose garden best in spring and autumn",
-          "Woodland popular for birdwatching",
-          "Well-equipped with sports fields and tennis courts"
+          "The central ginkgo avenue was planted with 28 trees transplanted from Grant Heights.",
+          "Autumn ginkgo foliage is best seen along the avenue between the shop and ornamental pond."
         ],
         "ko": [
-          "장미원은 봄과 가을에 절정",
-          "잡목림은 조류 관찰에도 인기",
-          "운동장, 테니스 코트 등 시설 충실"
+          "중앙 은행나무길은 옛 그랜트 하이츠의 28그루를 옮겨 조성했다.",
+          "가을에는 매점과 관상 연못 사이 은행나무길의 단풍이 볼거리다."
         ]
       },
       "image": "../images/観光地/光が丘公園.jpg",
@@ -36264,9 +36239,9 @@
       "hours": "19:00～20:30",
       "fee": "無料（有料観覧席あり）",
       "tips": [
-        "東京メトロ銀座線「浅草駅」・都営浅草線「本所吾妻橋駅」から",
-        "荒天時は中止（当日午前8時発表）",
-        "有料観覧席は事前抽選・先着販売"
+        "河川敷がないため、周辺道路では歩きながら観覧する方式が基本。",
+        "橋や道路の通行規制・一方通行は開催年の公式会場図を確認。",
+        "特設観覧席は年度ごとの協賛募集などの案内を確認。"
       ],
       "name_i18n": {
         "ja": "隅田川花火大会",
@@ -36300,24 +36275,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "東京メトロ銀座線「浅草駅」・都営浅草線「本所吾妻橋駅」から",
-          "荒天時は中止（当日午前8時発表）",
-          "有料観覧席は事前抽選・先着販売"
+          "河川敷がないため、周辺道路では歩きながら観覧する方式が基本。",
+          "橋や道路の通行規制・一方通行は開催年の公式会場図を確認。",
+          "特設観覧席は年度ごとの協賛募集などの案内を確認。"
         ],
         "zh": [
-          "从东京地铁银座线「浅草站」、都营浅草线「本所吾妻桥站」前往",
-          "遇恶劣天气中止（当天上午8点公布）",
-          "付费观览席需提前抽选或先到先得"
+          "由于没有河滩，周边道路通常采取边走边观赏的方式。",
+          "桥梁、道路的交通管制和单向通行规则请查看当年官方会场图。",
+          "特设观览席请查看当年度的赞助招募等官方说明。"
         ],
         "en": [
-          "From Asakusa Sta (Ginza Line) or Honjo-Azumabashi Sta (Toei Asakusa Line)",
-          "Canceled in bad weather (announced 8am on the day)",
-          "Paid seats are lottery / first-come"
+          "With no riverbank viewing grounds, spectators generally view the fireworks while walking along nearby roads.",
+          "Check the year's official venue map for bridge closures and one-way pedestrian restrictions.",
+          "Check the year's official sponsorship and special seating announcements."
         ],
         "ko": [
-          "도쿄메트로 긴자선 아사쿠사역·도에이 아사쿠사선 혼조아즈마바시역에서",
-          "악천후 시 중지(당일 오전 8시 발표)",
-          "유료 관람석은 사전 추첨·선착순"
+          "강변 둔치가 없어 주변 도로를 걸으며 관람하는 방식이 기본이다.",
+          "교량과 도로 통제 및 일방통행은 해당 연도의 공식 행사 지도를 확인한다.",
+          "특설 관람석은 해당 연도의 협찬 모집 등 공식 안내를 확인한다."
         ]
       },
       "address": "東京都台東区・墨田区 隅田川（桜橋下流～言問橋上流／駒形橋下流～厩橋上流）",
@@ -36539,7 +36514,7 @@
         139.717
       ],
       "dist": "銀座線「外苑前駅」徒歩5分",
-      "desc": "山手線内で唯一開催される花火大会。約1万発の花火とアーティストのライブが融合する東京の夏の風物詩。",
+      "desc": "明治神宮外苑周辺で開催される夏の花火イベント。会場によって音楽ライブや観覧席の形式が異なる。",
       "tags": [
         "all",
         "seasonal",
@@ -36549,9 +36524,8 @@
       "hours": "19:30～20:30",
       "fee": "有料（全席指定）",
       "tips": [
-        "東京メトロ銀座線「外苑前駅」・千代田線「乃木坂駅」から",
-        "チケットは事前購入制",
-        "雨天決行・荒天時は翌日順延"
+        "チケットは会場別に販売されるため、購入前に公演内容と座席を確認。",
+        "開催日・荒天時の対応・入場口はその年の公式案内を確認。"
       ],
       "name_i18n": {
         "ja": "神宮外苑花火大会",
@@ -36560,10 +36534,10 @@
         "ko": "진구 가이엔 불꽃놀이"
       },
       "desc_i18n": {
-        "ja": "山手線内で唯一開催される花火大会。約1万発の花火とアーティストのライブが融合する東京の夏の風物詩。",
-        "zh": "山手线内唯一举办的花火大会。约1万发烟花与艺人现场演出融合，是东京夏日的风物诗。",
-        "en": "The only fireworks festival held inside the Yamanote Line loop. About 10,000 fireworks fused with live artist performances.",
-        "ko": "야마노테선 안에서 유일하게 열리는 불꽃놀이. 약 1만 발과 아티스트 라이브가 어우러진 도쿄의 여름 풍경."
+        "ja": "明治神宮外苑周辺で開催される夏の花火イベント。会場によって音楽ライブや観覧席の形式が異なる。",
+        "zh": "明治神宫外苑周边举办的夏季烟花活动，各会场的音乐演出和观览席形式不同。",
+        "en": "A summer fireworks event around Meiji Jingu Gaien, with music performances and seating arrangements varying by venue.",
+        "ko": "메이지진구 가이엔 일대에서 열리는 여름 불꽃 행사로 공연과 관람석 방식은 회장마다 다르다."
       },
       "hours_i18n": {
         "ja": "19:30～20:30",
@@ -36585,24 +36559,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東京メトロ銀座線「外苑前駅」・千代田線「乃木坂駅」から",
-          "チケットは事前購入制",
-          "雨天決行・荒天時は翌日順延"
+          "チケットは会場別に販売されるため、購入前に公演内容と座席を確認。",
+          "開催日・荒天時の対応・入場口はその年の公式案内を確認。"
         ],
         "zh": [
-          "从东京地铁银座线「外苑前站」、千代田线「乃木坂站」前往",
-          "门票需提前购买",
-          "小雨照常举行，恶劣天气顺延至次日"
+          "门票按会场出售，购买前请确认演出内容和座席。",
+          "举办日期、恶劣天气应对及入口请查看当年官方公告。"
         ],
         "en": [
-          "From Gaienmae Sta (Ginza Line) or Nogizaka Sta (Chiyoda Line)",
-          "Tickets must be purchased in advance",
-          "Held in rain; postponed a day in severe weather"
+          "Tickets are sold by venue; check performances and seating before purchase.",
+          "Consult the year's official notices for dates, weather arrangements and entrances."
         ],
         "ko": [
-          "도쿄메트로 긴자선 가이엔마에역·지요다선 노기자카역에서",
-          "티켓 사전 구매제",
-          "우천 시 진행, 악천후 시 익일 순연"
+          "티켓은 회장별로 판매하므로 구매 전 공연 내용과 좌석을 확인한다.",
+          "개최일과 악천후 대응, 입구는 해당 연도의 공식 안내를 확인한다."
         ]
       },
       "address": "東京都新宿区霞ヶ丘町1-1（明治神宮外苑）",
@@ -36644,9 +36614,9 @@
       "hours": "17:00～20:00",
       "fee": "無料（協賛金任意）",
       "tips": [
-        "JR中央線「高円寺駅」・丸ノ内線「新高円寺駅」から",
-        "駅南北の商店街と高南通りが会場",
-        "最終日も20:00まで熱気が続く"
+        "高円寺駅周辺の商店街や高南通りに複数の演舞場が設けられる。",
+        "演舞場の中に入って撮影することは禁止。",
+        "店舗の営業を妨げる場所取りは避け、公式会場図で観覧場所を確認。"
       ],
       "name_i18n": {
         "ja": "東京高円寺阿波おどり",
@@ -36680,24 +36650,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "JR中央線「高円寺駅」・丸ノ内線「新高円寺駅」から",
-          "駅南北の商店街と高南通りが会場",
-          "最終日も20:00まで熱気が続く"
+          "高円寺駅周辺の商店街や高南通りに複数の演舞場が設けられる。",
+          "演舞場の中に入って撮影することは禁止。",
+          "店舗の営業を妨げる場所取りは避け、公式会場図で観覧場所を確認。"
         ],
         "zh": [
-          "从JR中央线「高圆寺站」、丸之内线「新高圆寺站」前往",
-          "会场为车站南北商店街和高南通",
-          "最后一天的热闹也持续到20:00"
+          "高圆寺站周边商店街及高南通设置多个演舞场。",
+          "禁止进入演舞场内部拍摄。",
+          "避免占据影响商家营业的位置，按官方会场图确认观览地点。"
         ],
         "en": [
-          "From Koenji Sta (JR Chuo Line) or Shinkoenji Sta (Marunouchi Line)",
-          "Venues: shopping streets north/south of the station & Taka-nan-dori",
-          "Energy lasts until 20:00 on the final day too"
+          "Multiple dance venues are set up along shopping streets and Konan-dori near Koenji Station.",
+          "Entering dance performance areas to take photographs is prohibited.",
+          "Avoid reserving spots that obstruct businesses; use the official venue map to choose a viewing area."
         ],
         "ko": [
-          "JR 주오선 고엔지역·마루노우치선 신코엔지역에서",
-          "역 남북 상점가와 다카난도리가 회장",
-          "마지막 날도 20:00까지 열기 지속"
+          "고엔지역 주변 상점가와 고난도리에 여러 연무장이 마련된다.",
+          "연무장 안으로 들어가 촬영하는 것은 금지된다.",
+          "점포 영업을 방해하는 자리 잡기를 피하고 공식 회장 지도에서 관람 장소를 확인한다."
         ]
       },
       "address": "東京都杉並区高円寺（駅前南北商店街・高南通り）",

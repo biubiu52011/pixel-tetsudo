@@ -4,6 +4,32 @@
 
 # Pixel Tetsudo 工程进度
 
+### 2026-12-07 — 观光指南内容治理第一批
+
+- 修正19条景点/活动介绍与指南中的事实问题、残缺句及空泛模板，四语同步；原有坐标、图片、分类、营业时间、活动历届数据不变。千住四丁目坐标疑似错配另行核验，未猜测改坐标。缺可靠具体指南的地点不填充。同步 canonical、compact、file:// 数据。未运行原生 Node/浏览器回归。
+- 核验来源（西加平、六町采用二手资料，待一手复核）：
+- 足立区立郷土博物館 — https://www.city.adachi.tokyo.jp/hakubutsukan/shisetsu/toshokan/019.html https://www.city.adachi.tokyo.jp/hakubutsukan/exhibition.html
+- 舎人氷川神社 — https://www.city.adachi.tokyo.jp/bunka/chiikibunka/bunkazai_tonerihikawajinjahonden.html https://www.adachikanko.net/spot/id-074
+- 千住本氷川神社 — https://motohikawa.jp/history
+- 千住氷川神社 — https://www.adachikanko.net/spot/id-020
+- 仲町氷川神社 — https://www.adachikanko.net/spot/id-065
+- 小石川後楽園 — https://www.tokyo-park.or.jp/park/koishikawakorakuen/ https://www.tokyo-park.or.jp/park/koishikawakorakuen/news/2026/7_5_1_7_8_29.html
+- 豊洲市場 — https://www.shijou.metro.tokyo.lg.jp/ja/info/0/kenngaku/kenngaku2 https://www.shijou.metro.tokyo.lg.jp/ja/info/0/kenngaku/kenngaku1
+- 光が丘公園 — https://www.tokyo-park.or.jp/park/hikarigaoka/
+- 泉岳寺 — https://www.chiikishigen.metro.tokyo.lg.jp/introduction/details/introduction_77.html https://www.sengakuji.or.jp/worship/
+- 東京大仏（乗蓮寺） — https://www.tokyo-daibutsu.com/engi.html https://www.city.itabashi.tokyo.jp/bunka/kanko/jyukei/1006827.html
+- 竹塚神社 — https://adeac.jp/adachi-city-kusei-lib/texthtml/d00010/ct000543/ht002230
+- 西加平神社 — https://tesshow.jp/adachi/shrine_nkahei_inari.html
+- 六町神社 — https://tesshow.jp/adachi/shrine_rokcho_rokcho.html https://www.adachi-asahi.jp/?p=14647
+- 西新井氷川神社 — https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-nishiarai.html
+- 綾瀬稲荷神社 — https://www.city.adachi.tokyo.jp/bunka/bunkazai-shousai.html
+- 渋谷スクランブル交差点 — https://www.gotokyo.org/en/spot/78/index.html
+- 隅田川花火大会 — https://www.sumidagawa-hanabi.com/faq/index.html https://www.sumidagawa-hanabi.com/venue/
+- 神宮外苑花火大会 — https://jinguhanabi.com/ticket.html
+- 東京高円寺阿波おどり — https://koenji-awaodori.com/other/faq.html https://koenji-awaodori.com/visit/visit04.html
+
+
+
 ### 2026-12-07 — 观光地图实际尺度与范围适配（PARTIAL）
 
 - 公共地图所有者统一初始尺度：Leaflet 普通点/GeoJSON单点 zoom 14，线/面/多点 fitBounds 上限16、留白36px；MapLibre 因512px世界宽度分别采用13/15。保留手势、容器、延迟加载、瓦片来源、版权和现有描边，GeoJSON点标记统一绿色；同步三详情页脚本指纹。
