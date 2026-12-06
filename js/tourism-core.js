@@ -163,7 +163,7 @@
   // 范围必须来自明确录入的 GeoJSON，不从名称或单点猜测道路。
   // Leaflet 以 256px 为 zoom 0 的世界宽度，MapLibre 为 512px。
   // 使用同一实际地理尺度；不改变地图容器或瓦片服务。
-  var DETAIL_POINT_ZOOM = 14;
+  var DETAIL_POINT_ZOOM = 13;
   var DETAIL_BOUNDS_MAX_ZOOM = 16;
   var DETAIL_MAP_PADDING = 36;
   function detailZoom(engine, bounds) {
