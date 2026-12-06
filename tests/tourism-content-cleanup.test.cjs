@@ -84,8 +84,8 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(data.spots.length,500);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,376);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,137);
- assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,40);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,142);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,32);
 });
 
 
@@ -219,3 +219,5 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
  });
 
 test('batch41 beer stand and baku opening information',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_41.json'));assert.equal(a.records.length,2);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu,r.before.menu.map(({price,...m})=>m));assert.equal(s.fee,undefined);assert.equal(s.visitNotes.length,(r.before.visitNotes||[]).length+1);assert.equal(Object.keys(s.visitNotes.at(-1).i18n).length,4);}assert.match(find('select gallery & bar “baku”').hours,/KISSA休業中/);assert.match(find('あだちブルワリー').hours,/相違/);});
+
+test('batch42 tea online prices, tax-exclusive bar menu and uncertain Court Lodge status',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_42.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);assert.equal(s.visitNotes.length,(r.before.visitNotes||[]).length+1);}const t=find('シャンティ紅茶');assert.ok(t.menu.every(m=>m.sourceType==='official'&&m.price.includes('オンライン価格')));const b=find('The Mixology');assert.deepEqual(b.menu.map(m=>m.price),[undefined,'1,000円（税抜）','2,200円（税抜）','2,600円（税抜）']);assert.match(find('コートロッジ 中野店').hours,/営業状況未確認/);});
