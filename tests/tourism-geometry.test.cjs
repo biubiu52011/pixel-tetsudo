@@ -38,9 +38,9 @@ test('多段商店街和面状景点自动适配，双引擎采用相同实际�
 test('无范围的单点仍为单点，不根据名称生成虚假街道',()=>{
   const calls=run('leaflet',null);
   assert.equal(calls.filter(c=>c[0]==='geo').length,0);
-  assert.equal(calls.find(c=>c[0]==='center')[1],13);
+  assert.equal(calls.find(c=>c[0]==='center')[1],17);
   const vector=run('maplibre',null);
-  assert.equal(vector.find(c=>c[0]==='initial')[1],12);
+  assert.equal(vector.find(c=>c[0]==='initial')[1],16);
   assert.ok(!vector.some(c=>c[0]==='source'));
 
 });
@@ -48,8 +48,8 @@ test('无范围的单点仍为单点，不根据名称生成虚假街道',()=>{
 test('明确 GeoJSON 单点与普通坐标采用同一初始尺度，不强制范围缩放',()=>{
   const p={type:'Point',coordinates:[139.807,35.749],points:[[139.807,35.749]]};
   const l=run('leaflet',p),m=run('maplibre',p);
-  assert.equal(l.find(c=>c[0]==='center')[1],13);
-  assert.equal(m.find(c=>c[0]==='initial')[1],12);
+  assert.equal(l.find(c=>c[0]==='center')[1],17);
+  assert.equal(m.find(c=>c[0]==='initial')[1],16);
   assert.ok(!l.some(c=>c[0]==='bounds')&&!m.some(c=>c[0]==='bounds'));
 });
 
