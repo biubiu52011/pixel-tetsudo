@@ -85,7 +85,7 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,376);
  assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,137);
- assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,46);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,40);
 });
 
 
@@ -217,3 +217,5 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
  test('batch40 October cafe hours and dated third-party reference prices',()=>{
  const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_40.json'));assert.equal(a.records.length,3);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);assert.equal(s.visitNotes.length,(r.before.visitNotes||[]).length+1);}const cafe=find('Brunch＆Coffee グランドゥカフェ');assert.ok(cafe.menu.every(m=>m.price===undefined));assert.match(cafe.hours,/月火休/);const en=find('秋田郷土料理 えん');assert.equal(en.menu[0].price,'1,500円');assert.notEqual(en.menu[0].sourceType,'official');assert.match(en.visitNotes.at(-1).text,/参考価格/);const ren=find('天ぷら立ち飲み 蓮');assert.deepEqual(ren.menu.map(m=>m.price),['100円〜',undefined,undefined,'350円〜']);assert.match(ren.visitNotes.at(-1).text,/第三者記事/);
  });
+
+test('batch41 beer stand and baku opening information',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_41.json'));assert.equal(a.records.length,2);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu,r.before.menu.map(({price,...m})=>m));assert.equal(s.fee,undefined);assert.equal(s.visitNotes.length,(r.before.visitNotes||[]).length+1);assert.equal(Object.keys(s.visitNotes.at(-1).i18n).length,4);}assert.match(find('select gallery & bar “baku”').hours,/KISSA休業中/);assert.match(find('あだちブルワリー').hours,/相違/);});

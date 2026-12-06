@@ -1,0 +1,393 @@
+{
+  "batch": "G0/G1/G2-41",
+  "asOf": "2026-12-06",
+  "base": "e0a288e457071eb47fc298485ccbf163a396de78",
+  "status": "staging_review",
+  "summary": {
+    "locations": 500,
+    "changed": 2,
+    "menu": 376,
+    "official": 137,
+    "unverified": 239,
+    "unverifiedPriced": 40,
+    "visitNotes": 147
+  },
+  "records": [
+    {
+      "index": 414,
+      "name": "あだちブルワリー",
+      "before": {
+        "name": "あだちブルワリー",
+        "coord": [
+          35.7751857,
+          139.7761774
+        ],
+        "dist": "東武大師線大師前駅、または日暮里舎人ライナー江北駅 徒歩7分",
+        "desc": "足立区内に新たなビールの醸造所が誕生！ 2024年2月から販売をスタートしました。銘柄はその名も「あだちビール」。現在は醸造所での直販のほか、区内の酒屋で購入または飲食店で飲むことができます。 小さな醸造所ですが、麦芽の糖化から発酵、貯酒、瓶詰めまで、すべての工程を所内で行い、3～4週間ほどの時間をかけてビールを仕上げます。麦芽とホップのバランスや温度管理、異なる製法によって、ピルスナー、ペールエール、IPA、ヴァイツェン、ポーターの5種類を醸造しています。醸造責任者の宮原さんの厳しい品質管理により、いずれもビール好きをうならせる出来栄えです。「あだち」の名を冠した話題のクラフトビール、いち早く飲んでみましょう！ ※ 本ページの内容は、「味も香りも個性いろいろ クラフトビールを飲もう！」の記事を基に作成しております。 ※ この情報は、2024年4月24日時点のものです",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/あだちブルワリー.jpg",
+        "bestTime": "14:00～20:00、土曜・日曜11:00～20:00（定休日月曜）",
+        "hours": "14:00～20:00、土曜・日曜11:00～20:00（定休日月曜）",
+        "fee": "クラフトビール 600円〜",
+        "name_i18n": {
+          "ja": "あだちブルワリー",
+          "zh": "足立啤酒厂",
+          "en": "Adachi Brewery",
+          "ko": "아다치 브루어리"
+        },
+        "desc_i18n": {
+          "ja": "足立区内に新たなビールの醸造所が誕生！ 2024年2月から販売をスタートしました。銘柄はその名も「あだちビール」。現在は醸造所での直販のほか、区内の酒屋で購入または飲食店で飲むことができます。 小さな醸造所ですが、麦芽の糖化から発酵、貯酒、瓶詰めまで、すべての工程を所内で行い、3～4週間ほどの時間をかけてビールを仕上げます。麦芽とホップのバランスや温度管理、異なる製法によって、ピルスナー、ペールエール、IPA、ヴァイツェン、ポーターの5種類を醸造しています。醸造責任者の宮原さんの厳しい品質管理により、いずれもビール好きをうならせる出来栄えです。「あだち」の名を冠した話題のクラフトビール、いち早く飲んでみましょう！ ※ 本ページの内容は、「味も香りも個性いろいろ クラフトビールを飲もう！」の記事を基に作成しております。 ※ この情報は、2024年4月24日時点のものです",
+          "zh": "足立区内诞生了新的啤酒酿造所！2024年2月开始发售，品牌名为\"足立啤酒\"。目前除酿造所直售外，还可在区内的酒铺购买或在餐饮店品尝。虽然规模不大，但从麦芽糖化到发酵、贮酒、装瓶，全部工序都在所内完成，历时3~4周酿成。通过麦芽与啤酒花的平衡、温度管理以及不同制法，酿造皮尔森、淡色艾尔、IPA、小麦啤酒、波特5个品种。酿造负责人宫原严格的质量管理，让每一款都足以令啤酒爱好者赞叹。冠以\"足立\"之名的热门精酿啤酒，抢先来一杯吧！※本页内容基于《味与香各具个性·来喝精酿啤酒吧！》报道编撰。※信息截至2024年4月24日。",
+          "en": "A new brewery has arrived in Adachi! Sales began in February 2024 under the brand name \"Adachi Beer.\" For now you can buy it directly at the brewery, at liquor stores in the ward, or drink it at local restaurants. Small as the brewery is, every step — from mashing malt through fermentation, lagering and bottling — happens in-house, taking three to four weeks per batch. Balancing malt and hops, managing temperature and varying technique, they brew five styles: pilsner, pale ale, IPA, weizen and porter. Head brewer Miyahara's strict quality control makes every one impress even beer connoisseurs. The buzzworthy craft beer bearing the \"Adachi\" name — be the first to try it! ※Based on the article \"Flavor and Aroma, Each Unique: Drink Craft Beer!\" ※As of April 24, 2024.",
+          "ko": "아다치구에 새로운 맥주 양조장이 탄생! 2024년 2월부터 판매를 시작했어요. 브랜드명은 그 이름 \"아다치 맥주\". 현재 양조장 직판 외에 구내 주류점에서 사거나 음식점에서 마실 수 있어요. 작은 양조장이지만 맥아 당화부터 발효, 저장, 병입까지 모든 공정을 내부에서 진행해 3~4주 정도 걸려 맥주를 완성해요. 맥아와 홉의 균형, 온도 관리, 다른 제법으로 필스너, 페일에일, IPA, 바이젠, 포터 5종을 양조해요. 양조 책임자 미야하라의 엄격한 품질 관리로 어느 것이나 맥주 애호가를 감탄시키는 완성도. \"아다치\" 이름을 건 화제의 크래프트 맥주, 가장 먼저 마셔 보아요! ※본 페이지 내용은 \"맛도 향기도 개성 다양! 크래프트 맥주를 마시자!\" 기사를 바탕으로 작성했어요. ※정보 기준일: 2024년 4월 24일."
+        },
+        "hours_i18n": {
+          "ja": "14:00～20:00、土曜・日曜11:00～20:00（定休日月曜）",
+          "zh": "14:00～20:00、周六日11:00～20:00（周一休息）",
+          "en": "14:00–20:00, Sat–Sun 11:00–20:00 (Closed Mon)",
+          "ko": "14:00~20:00, 토·일 11:00~20:00(월요일 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "クラフトビール 600円〜",
+          "zh": "精酿啤酒 600日元起",
+          "en": "Craft beer from ¥600",
+          "ko": "수제 맥주 600엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "営業時間内",
+          "zh": "营业时间内",
+          "en": "During opening hours",
+          "ko": "영업시간 내"
+        },
+        "address": "東京都足立区西新井本町3-10-24",
+        "menu": [
+          {
+            "item": "クラフトビール IPA ラージサイズ（525ml）",
+            "price": "1,050円",
+            "cover": "../images/観光地/あだちブルワリー.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "自家製プレッツェル",
+            "price": "850円",
+            "cover": "../images/観光地/あだちブルワリー.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "クラフトビール ペールエール（3本セット）",
+            "price": "2,400円",
+            "cover": "../images/観光地/あだちブルワリー.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "クラフトビール IPA ラージサイズ（525ml）",
+            "zh": "精酿啤酒 IPA 大杯（525ml）",
+            "en": "Craft beer IPA large (525ml)",
+            "ko": "크래프트 비어 IPA 라지(525ml)"
+          },
+          {
+            "ja": "自家製プレッツェル",
+            "zh": "自制碱水结",
+            "en": "Homemade pretzel",
+            "ko": "수제 프레첼"
+          },
+          {
+            "ja": "クラフトビール ペールエール（3本セット）",
+            "zh": "精酿啤酒 淡色艾尔（3瓶装）",
+            "en": "Craft beer pale ale (3 bottles)",
+            "ko": "크래프트 비어 페일에일(3병 세트)"
+          }
+        ]
+      },
+      "after": {
+        "name": "あだちブルワリー",
+        "coord": [
+          35.7751857,
+          139.7761774
+        ],
+        "dist": "東武大師線大師前駅、または日暮里舎人ライナー江北駅 徒歩7分",
+        "desc": "足立区の醸造所が運営する西新井のビアスタンド。醸造所とは住所が異なる。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/あだちブルワリー.jpg",
+        "bestTime": "営業時間内",
+        "hours": "営業日時は要確認（2026年5月報道では当面土日のみ、他の掲載情報と相違）",
+        "name_i18n": {
+          "ja": "あだちブルワリー",
+          "zh": "足立啤酒厂",
+          "en": "Adachi Brewery",
+          "ko": "아다치 브루어리"
+        },
+        "desc_i18n": {
+          "ja": "足立区の醸造所が運営する西新井のビアスタンド。醸造所とは住所が異なる。",
+          "zh": "足立区啤酒厂经营的西新井啤酒吧，与酿造所地址不同。",
+          "en": "Nishiarai beer stand operated by Adachi Brewery, at a different address from the brewery itself.",
+          "ko": "아다치 브루어리가 운영하는 니시아라이 비어 스탠드로 양조장과 주소가 다르다."
+        },
+        "hours_i18n": {
+          "ja": "営業日時は要確認（2026年5月報道では当面土日のみ、他の掲載情報と相違）",
+          "zh": "营业时间需确认（2026年5月报道为暂时仅周末营业，与其他目录资料不一致）",
+          "en": "Confirm hours: a May 2026 report describes temporary weekend-only opening, conflicting with other listings.",
+          "ko": "영업시간 확인 필요(2026년 5월 보도는 당분간 주말만 영업, 다른 안내와 상이)."
+        },
+        "bestTime_i18n": {
+          "ja": "営業時間内",
+          "zh": "营业时间内",
+          "en": "During opening hours",
+          "ko": "영업시간 내"
+        },
+        "address": "東京都足立区西新井本町3-10-24",
+        "menu": [
+          {
+            "item": "クラフトビール IPA ラージサイズ（525ml）",
+            "cover": "../images/観光地/あだちブルワリー.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "自家製プレッツェル",
+            "cover": "../images/観光地/あだちブルワリー.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "クラフトビール ペールエール（3本セット）",
+            "cover": "../images/観光地/あだちブルワリー.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "クラフトビール IPA ラージサイズ（525ml）",
+            "zh": "精酿啤酒 IPA 大杯（525ml）",
+            "en": "Craft beer IPA large (525ml)",
+            "ko": "크래프트 비어 IPA 라지(525ml)"
+          },
+          {
+            "ja": "自家製プレッツェル",
+            "zh": "自制碱水结",
+            "en": "Homemade pretzel",
+            "ko": "수제 프레첼"
+          },
+          {
+            "ja": "クラフトビール ペールエール（3本セット）",
+            "zh": "精酿啤酒 淡色艾尔（3瓶装）",
+            "en": "Craft beer pale ale (3 bottles)",
+            "ko": "크래프트 비어 페일에일(3병 세트)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "ビアスタンドは西新井本町3-10-24、醸造所は3-10-21。来店前に営業日・価格・提供商品を確認。",
+            "i18n": {
+              "ja": "ビアスタンドは西新井本町3-10-24、醸造所は3-10-21。来店前に営業日・価格・提供商品を確認。",
+              "zh": "啤酒吧为西新井本町3-10-24，酿造所为3-10-21。到店前确认营业日、价格及供应商品。",
+              "en": "Beer stand: 3-10-24; brewery: 3-10-21. Confirm opening days, prices and availability before visiting.",
+              "ko": "비어 스탠드는 3-10-24, 양조장은 3-10-21. 방문 전 영업일·가격·제공 상품 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.adachikanko.net/recommend/2024_03_02",
+        "https://tabelog.com/tokyo/A1324/A132404/13300121/",
+        "https://takenotsuka-topic.com/newshop/10519-20260501",
+        "https://retty.me/area/PRE13/ARE21/SUB2104/100001777211/photos/",
+        "https://store.adachibrewery.com/"
+      ],
+      "reason": "The address is the beer stand, not the brewery. May 2026 reporting gives temporary weekend-only opening, conflicting with other listings. No matching current in-store prices verified."
+    },
+    {
+      "index": 440,
+      "name": "select gallery & bar “baku”",
+      "before": {
+        "name": "select gallery & bar “baku”",
+        "coord": [
+          35.7491,
+          139.81
+        ],
+        "dist": "北千住駅東口から徒歩5分",
+        "desc": "日本人作家による生活道具、洋服、服飾小物、雑貨等の販売。 18:00よりバー営業をしています。 路地裏の小さなお店ですがいらした方がリラックスできる空間を心がけています。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/select gallery & bar “baku”.jpg",
+        "bestTime": "13:00~24:00（変動あり） 詳しくはInstagram（ @baku_tokyo ）をご覧ください。（定休日火曜（臨時休業あり） 詳しくはInstagram（ @baku_tokyo ）をご覧ください。）",
+        "hours": "13:00~24:00（変動あり） 詳しくはInstagram（ @baku_tokyo ）をご覧ください。（定休日火曜（臨時休業あり） 詳しくはInstagram（ @baku_tokyo ）をご覧ください。）",
+        "fee": "ドリンク 880円〜",
+        "name_i18n": {
+          "ja": "select gallery & bar “baku”",
+          "zh": "select gallery & bar \"baku\"",
+          "en": "select gallery & bar baku",
+          "ko": "셀렉트 갤러리 & 바 baku"
+        },
+        "desc_i18n": {
+          "ja": "日本人作家による生活道具、洋服、服飾小物、雑貨等の販売。 18:00よりバー営業をしています。 路地裏の小さなお店ですがいらした方がリラックスできる空間を心がけています。",
+          "zh": "销售日本作家制作的生活道具、服装、服饰小物、杂货等。18:00起转为酒吧营业。虽是巷子里的迷你小店，却致力于营造让来客放松的空间。",
+          "en": "Selling daily tools, clothing, accessories and sundries by Japanese makers; from 6 p.m. it turns into a bar. A tiny shop in a back alley, but one devoted to a space where visitors can relax.",
+          "ko": "일본 작가들의 생활 도구, 옷, 패션 소품, 잡화 등을 판매해요. 18시부터는 바 영업을 시작해요. 골목 안 작은 가게지만 찾는 분들이 편안히 쉬어갈 수 있는 공간을 마음에 두고 있어요."
+        },
+        "hours_i18n": {
+          "ja": "13:00~24:00（変動あり） 詳しくはInstagram（ @baku_tokyo ）をご覧ください。（定休日火曜（臨時休業あり） 詳しくはInstagram（ @baku_tokyo ）をご覧ください。）",
+          "zh": "13:00～24:00（可能有变动）详见Instagram（@baku_tokyo）。（周二休息（偶有临时休业）详见Instagram（@baku_tokyo）。）",
+          "en": "13:00–24:00 (subject to change) See Instagram (@baku_tokyo). (Closed Tuesdays (occasional closures) See Instagram (@baku_tokyo).)",
+          "ko": "13:00~24:00(변동 있을 수 있음) 자세한 내용은 인스타그램(@baku_tokyo) 참조. (화요일 휴무(임시 휴업 있음) 자세한 내용은 인스타그램(@baku_tokyo) 참조.)"
+        },
+        "fee_i18n": {
+          "ja": "ドリンク 880円〜",
+          "zh": "饮品 880日元起",
+          "en": "Drinks from ¥880",
+          "ko": "음료 880엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "営業時間内",
+          "zh": "营业时间内",
+          "en": "During opening hours",
+          "ko": "영업시간 내"
+        },
+        "address": "東京都足立区千住旭町21-10",
+        "menu": [
+          {
+            "item": "日本ワイン・日本酒",
+            "price": "880円〜",
+            "cover": "../images/観光地/select gallery & bar “baku”.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ジントニック・ジンソニック",
+            "price": "1,100円〜",
+            "cover": "../images/観光地/select gallery & bar “baku”.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "飲み比べハーフ＆ハーフ",
+            "price": "1,320円〜",
+            "cover": "../images/観光地/select gallery & bar “baku”.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "日本ワイン・日本酒",
+            "zh": "日本葡萄酒・日本酒",
+            "en": "Japanese wine & sake",
+            "ko": "일본 와인·사케"
+          },
+          {
+            "ja": "ジントニック・ジンソニック",
+            "zh": "金汤力・金苏打",
+            "en": "Gin tonic & gin sonic",
+            "ko": "진토닉·진소닉"
+          },
+          {
+            "ja": "飲み比べハーフ＆ハーフ",
+            "zh": "半半对比品饮",
+            "en": "Half & half tasting",
+            "ko": "하프&하프 시음"
+          }
+        ]
+      },
+      "after": {
+        "name": "select gallery & bar “baku”",
+        "coord": [
+          35.7491,
+          139.81
+        ],
+        "dist": "北千住駅東口から徒歩5分",
+        "desc": "日本の作家の生活雑貨や作品を扱うギャラリー兼バー。昼の喫茶は休業中。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/select gallery & bar “baku”.jpg",
+        "bestTime": "営業時間内",
+        "hours": "BAR 18:00–24:00／火曜・不定休（KISSA休業中、閉店時刻変動あり）",
+        "name_i18n": {
+          "ja": "select gallery & bar “baku”",
+          "zh": "select gallery & bar \"baku\"",
+          "en": "select gallery & bar baku",
+          "ko": "셀렉트 갤러리 & 바 baku"
+        },
+        "desc_i18n": {
+          "ja": "日本の作家の生活雑貨や作品を扱うギャラリー兼バー。昼の喫茶は休業中。",
+          "zh": "经营日本创作者生活杂货及艺术作品的画廊兼酒吧，白天咖啡厅暂停营业。",
+          "en": "Gallery and bar featuring Japanese makers' goods and art. Daytime café service is suspended.",
+          "ko": "일본 작가의 생활 잡화와 작품을 다루는 갤러리 겸 바. 낮 카페는 휴업 중."
+        },
+        "hours_i18n": {
+          "ja": "BAR 18:00–24:00／火曜・不定休（KISSA休業中、閉店時刻変動あり）",
+          "zh": "酒吧18:00–24:00／周二及不定休（咖啡厅暂停营业，结束时间可能变动）",
+          "en": "Bar 18:00–24:00; closed Tuesdays and irregular days (café suspended; closing time may vary).",
+          "ko": "바 18:00~24:00 / 화요일 및 부정기 휴무(카페 휴업 중, 마감 시간 변동 가능)."
+        },
+        "bestTime_i18n": {
+          "ja": "営業時間内",
+          "zh": "营业时间内",
+          "en": "During opening hours",
+          "ko": "영업시간 내"
+        },
+        "address": "東京都足立区千住旭町21-10",
+        "menu": [
+          {
+            "item": "日本ワイン・日本酒",
+            "cover": "../images/観光地/select gallery & bar “baku”.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ジントニック・ジンソニック",
+            "cover": "../images/観光地/select gallery & bar “baku”.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "飲み比べハーフ＆ハーフ",
+            "cover": "../images/観光地/select gallery & bar “baku”.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "日本ワイン・日本酒",
+            "zh": "日本葡萄酒・日本酒",
+            "en": "Japanese wine & sake",
+            "ko": "일본 와인·사케"
+          },
+          {
+            "ja": "ジントニック・ジンソニック",
+            "zh": "金汤力・金苏打",
+            "en": "Gin tonic & gin sonic",
+            "ko": "진토닉·진소닉"
+          },
+          {
+            "ja": "飲み比べハーフ＆ハーフ",
+            "zh": "半半对比品饮",
+            "en": "Half & half tasting",
+            "ko": "하프&하프 시음"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "カウンター6席、立席約10名。全席禁煙、カード利用可。営業日・価格は事前に確認。",
+            "i18n": {
+              "ja": "カウンター6席、立席約10名。全席禁煙、カード利用可。営業日・価格は事前に確認。",
+              "zh": "吧台6席，站立区约10人。全席禁烟，可使用信用卡；营业日及价格请事前确认。",
+              "en": "Six counter seats and standing space for about ten. Non-smoking; cards accepted. Confirm opening days and prices before visiting.",
+              "ko": "카운터 6석, 입석 약 10명. 전석 금연, 카드 사용 가능. 영업일·가격은 사전 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://baku-tokyo.jp/about/",
+        "https://baku-tokyo.jp/bar/",
+        "https://selectgallerybarbaku.foodre.jp/"
+      ],
+      "reason": "Official pages confirm café suspended, bar hours and seating. Current matching prices not verified."
+    }
+  ]
+}
