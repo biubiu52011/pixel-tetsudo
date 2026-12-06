@@ -13528,11 +13528,17 @@
       "menu": [
         {
           "item": "もりそば",
-          "img": "../images/料理/神田まつや_90_もりそば.jpg"
+          "img": "../images/料理/神田まつや_90_もりそば.jpg",
+          "sourceType": "official",
+          "sourceUrl": "https://r.gnavi.co.jp/g450700/menu1/",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "ごまそば",
-          "img": "../images/料理/神田まつや_91_ごまそば.jpg"
+          "img": "../images/料理/神田まつや_91_ごまそば.jpg",
+          "sourceType": "official",
+          "sourceUrl": "https://g450700.gorp.jp/",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "すだちかけ",
@@ -13561,12 +13567,12 @@
       ],
       "visitNotes": [
         {
-          "text": "混雑時は待ち時間が生じる場合あり。価格と臨時休業は来店前に確認。",
+          "text": "混雑時は待ち時間あり。平日の開店時刻は店舗公式ぐるなびページで10:30、千代田区観光協会では11:00と異なるため、来店前に確認。もりそば・ごまそばは店舗案内で確認したが、最新価格は未確認。すだちかけは夏季メニューとして紹介されており、提供期間は未確認。",
           "i18n": {
-            "ja": "混雑時は待ち時間が生じる場合あり。価格と臨時休業は来店前に確認。",
-            "zh": "客流较多时可能排队，价格及临时休业请提前确认。",
-            "en": "Queues are possible at busy times; check prices and special closures before visiting.",
-            "ko": "혼잡 시 대기 가능. 가격 및 임시 휴무는 방문 전 확인."
+            "ja": "混雑時は待ち時間あり。平日の開店時刻は店舗公式ぐるなびページで10:30、千代田区観光協会では11:00と異なるため、来店前に確認。もりそば・ごまそばは店舗案内で確認したが、最新価格は未確認。すだちかけは夏季メニューとして紹介されており、提供期間は未確認。",
+            "zh": "客流较多时可能排队。平日开门时间店方ぐるなび页面为10:30，千代田区观光协会为11:00，存在差异，请到访前确认。已确认原味和芝麻荞麦面品名，最新价格未核实。酸橘荞麦面有夏季供应记录，具体供应期间尚未核实。",
+            "en": "Queues are possible. The restaurant's Gurunavi page lists weekday opening at 10:30, while the Chiyoda tourism association lists 11:00; confirm before visiting. Mori soba and goma soba are listed by the restaurant, but current prices are unconfirmed. Sudachi soba has been reported as a summer menu item; its availability period is unconfirmed.",
+            "ko": "혼잡 시 대기 가능. 평일 개점은 매장 구루나비 페이지 10:30, 지요다구 관광협회 11:00로 차이가 있어 방문 전 확인. 모리 소바와 고마 소바는 매장 안내에서 확인했으나 최신 가격은 미확인. 스다치 소바는 여름 메뉴로 소개되며 제공 기간은 미확인."
           }
         }
       ]
@@ -17441,6 +17447,17 @@
           "zh": "冷萃咖啡",
           "en": "Cold Brew",
           "ko": "콜드브루"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "公式店舗案内では毎日8:00〜19:00、47席、Wi-Fiあり。専用駐車場なし、路上駐車は不可。公式店舗メニューは閲覧できず、ラテ・コールドブリューの店頭提供と価格は未確認。配達メニューは店頭メニューと区別する。",
+          "i18n": {
+            "ja": "公式店舗案内では毎日8:00〜19:00、47席、Wi-Fiあり。専用駐車場なし、路上駐車は不可。公式店舗メニューは閲覧できず、ラテ・コールドブリューの店頭提供と価格は未確認。配達メニューは店頭メニューと区別する。",
+            "zh": "官网列每天8:00–19:00、47个座位、提供Wi-Fi。无专用停车场，请勿路边停车。官方店内菜单无法读取，拿铁及冷萃的实际到店供应和价格未核实，外卖菜单不作为店内菜单依据。",
+            "en": "The official cafe page lists daily hours of 8:00–19:00, 47 seats and Wi-Fi. There is no dedicated parking; avoid street parking. The official in-store menu could not be accessed, so latte and cold brew availability and prices remain unconfirmed; delivery menus are separate.",
+            "ko": "공식 매장 안내는 매일 8:00~19:00, 47석, Wi-Fi 제공. 전용 주차장 없음, 노상 주차 자제. 공식 매장 메뉴를 열 수 없어 라테와 콜드브루의 매장 제공 여부 및 가격은 미확인. 배달 메뉴와 매장 메뉴는 구분."
+          }
         }
       ]
     },
