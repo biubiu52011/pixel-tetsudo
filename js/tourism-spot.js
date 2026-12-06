@@ -29,7 +29,7 @@
     var ctx = C.buildContext(spot, stationKey);
     var quickInfo = buildQuickInfo(ctx);
     var infoHtml = buildInfoGrid(ctx);
-    var tipsHtml = C.buildTipsHtml(spot, 'detail.tips');
+    var tipsHtml = C.buildTipsHtml(spot, 'detail.visit_points', 'tips-list--spot');
     var body = ctx.aboutSection + C.buildFloorGuideHtml(spot) + C.buildHighlightsHtml(spot) + tipsHtml + infoHtml + ctx.mapSection
       + '<div class="ai-note">' + C.escapeHtml(C.t('detail.ai_note')) + '</div>';
     C.renderInto(ctx, quickInfo, body);
