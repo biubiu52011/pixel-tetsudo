@@ -85,7 +85,7 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,371);
  assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,143);
- assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,24);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,20);
 });
 
 
@@ -227,3 +227,5 @@ test('batch43 user-supplied map closure evidence removes Court Lodge Nakano only
 test('batch44 Ayase closure, dated Kissa YOU reference and daily fish menu conflict',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_44.json'));assert.equal(a.records.length,3);for(const r of a.records){if(r.after===null){assert.ok(!data.spots.some(s=>s.name===r.name));assert.deepEqual(JSON.parse(read('data/core/tourism_permanent_closure_archive.json')).records.find(s=>s.name===r.name).record,r.before);}else assert.deepEqual(find(r.name),r.after);}assert.equal(find('喫茶YOU').menu[0].price,'1,800円');assert.match(find('喫茶YOU').visitNotes.at(-1).text,/2026年11月/);const m=find('市場食堂 さかなや').menu.find(m=>m.item==='本日の煮付け定食（日替わり）');assert.equal(m.price,undefined);assert.equal(m.sourceType,'official');});
 
 test('batch45 former penguin bar closure and current shop identity',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_45.json'));assert.equal(a.records.length,3);for(const r of a.records){if(r.after===null){assert.ok(!data.spots.some(s=>s.name===r.name));assert.deepEqual(JSON.parse(read('data/core/tourism_permanent_closure_archive.json')).records.find(s=>s.name===r.name).record,r.before);}else assert.deepEqual(find(r.after.name),r.after);}assert.ok(!data.spots.some(s=>s.name==='BEER VISTA BREWRY'));assert.ok(find('BEER VISTA BREWERY').menu.every(m=>m.price===undefined));assert.equal(find('Pia Cuore（ピアクオーレ）').menu[0].price,undefined);});
+
+test('batch46 dated references and same-branch payment information',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_46.json'));assert.equal(a.records.length,4);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);assert.equal(s.visitNotes.length,(r.before.visitNotes||[]).length+1);}const z=find('ざわさん 北千住サンロード店');assert.deepEqual(z.menu.map(m=>m.price),['300円',undefined,undefined,undefined,undefined]);assert.match(z.visitNotes.at(-1).text,/現金不可/);for(const name of ['WAVY DUNES','Bar Sora [宇宙]','ROCK BAR 7th-chord']){const s=find(name);assert.ok(s.menu.every(m=>m.price&&m.sourceType!=='official'));assert.match(s.visitNotes.at(-1).text,/2026年2月28日/);}});
