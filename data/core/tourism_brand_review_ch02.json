@@ -1,0 +1,780 @@
+{
+  "batch": "CH-02",
+  "reviewedAt": "2026-12-07",
+  "baseCommit": "e3d58da01ae27aebefca5c12ce2cdd4f3a216f3f",
+  "beforeCount": 501,
+  "afterCount": 504,
+  "beforeShops": 270,
+  "afterShops": 273,
+  "policy": "Curate representative venues, not all branches; no automatic transfer of store-specific media, menu, hours or coordinates. Brand links optional. Ordinary retirements are not closures.",
+  "records": [
+    {
+      "name": "アニメイト 池袋本店",
+      "action": "retain",
+      "reason": "Flagship in Ikebukuro; Akihabara represents a distinct anime retail district.",
+      "sources": [
+        "https://www.animate.co.jp/shop/ikebukuro/"
+      ],
+      "before": {
+        "name": "アニメイト 池袋本店",
+        "coord": [
+          35.731778,
+          139.715361
+        ],
+        "dist": "7 min walk",
+        "desc": "世界最大級のアニメグッズ専門店。全9階建てで、二次元好きにはたまらない聖地。期間限定のイベントやコラボグッズも頻繁に開催されている。",
+        "tags": [
+          "all",
+          "shopping",
+          "modern"
+        ],
+        "image": "../images/観光地/アニメイト 池袋本店.jpg",
+        "hours": "10:00～21:00",
+        "fee": "無料",
+        "name_i18n": {
+          "ja": "アニメイト 池袋本店",
+          "zh": "Animate 池袋本店",
+          "en": "Animate Ikebukuro Main Store",
+          "ko": "아니메이트 이케부쿠로 본점"
+        },
+        "desc_i18n": {
+          "ja": "世界最大級のアニメグッズ専門店。全9階建てで、二次元好きにはたまらない聖地。期間限定のイベントやコラボグッズも頻繁に開催されている。",
+          "zh": "世界最大级的动漫周边专卖店。全9层，是二次元爱好者的圣地。期间限定活动和联名周边也频繁举办。",
+          "en": "One of the worlds largest anime merchandise stores. 9 floors total — a sacred place for anime fans. Limited-time events and collaboration goods happen frequently.",
+          "ko": "세계 최대 규모의 애니메이션 굿즈 전문점. 총 9층으로, 2차원 팬이라면 꼭 가봐야 할 성지. 기간 한정 이벤트와 콜라보 굿즈도 자주 열려요."
+        },
+        "hours_i18n": {
+          "ja": "10:00～21:00",
+          "zh": "10:00～21:00",
+          "en": "10:00～21:00",
+          "ko": "10:00～21:00"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        },
+        "address": "東京都豊島区東池袋1-20-7",
+        "menu": [
+          {
+            "item": "キャラクターグッズ（4・5F）",
+            "kind": "category",
+            "sourceUrl": "https://www.animate.co.jp/shop/ikebukuro/floor/",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/アニメイト 池袋本店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "マンガ・画材（2・3F）",
+            "kind": "category",
+            "sourceUrl": "https://www.animate.co.jp/shop/ikebukuro/floor/",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/アニメイト 池袋本店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "animate ONLY SHOP（7F）",
+            "kind": "experience",
+            "sourceUrl": "https://www.animate.co.jp/shop/ikebukuro/floor/",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/アニメイト 池袋本店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "キャラクターグッズ（4・5F）",
+            "zh": "角色周边（4、5层）",
+            "en": "Character goods (floors 4–5)",
+            "ko": "캐릭터 굿즈(4·5층)"
+          },
+          {
+            "ja": "マンガ・画材（2・3F）",
+            "zh": "漫画与画材（2、3层）",
+            "en": "Manga and art supplies (floors 2–3)",
+            "ko": "만화·화구(2·3층)"
+          },
+          {
+            "ja": "animate ONLY SHOP（7F）",
+            "zh": "主题限定专区（7层）",
+            "en": "Themed ONLY SHOP (floor 7)",
+            "ko": "테마 한정 숍(7층)"
+          }
+        ],
+        "recommendationReviewedAt": "2026-11-03",
+        "visitNotes": [
+          {
+            "text": "限定グッズは早めに",
+            "i18n": {
+              "ja": "限定グッズは早めに",
+              "zh": "限定周边请尽早购买",
+              "en": "Get limited goods early",
+              "ko": "한정 굿즈는 일찍 구매"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "アニメイト 池袋本店",
+        "coord": [
+          35.731778,
+          139.715361
+        ],
+        "dist": "7 min walk",
+        "desc": "世界最大級のアニメグッズ専門店。全9階建てで、二次元好きにはたまらない聖地。期間限定のイベントやコラボグッズも頻繁に開催されている。",
+        "tags": [
+          "all",
+          "shopping",
+          "modern"
+        ],
+        "image": "../images/観光地/アニメイト 池袋本店.jpg",
+        "hours": "10:00～21:00",
+        "fee": "無料",
+        "name_i18n": {
+          "ja": "アニメイト 池袋本店",
+          "zh": "Animate 池袋本店",
+          "en": "Animate Ikebukuro Main Store",
+          "ko": "아니메이트 이케부쿠로 본점"
+        },
+        "desc_i18n": {
+          "ja": "世界最大級のアニメグッズ専門店。全9階建てで、二次元好きにはたまらない聖地。期間限定のイベントやコラボグッズも頻繁に開催されている。",
+          "zh": "世界最大级的动漫周边专卖店。全9层，是二次元爱好者的圣地。期间限定活动和联名周边也频繁举办。",
+          "en": "One of the worlds largest anime merchandise stores. 9 floors total — a sacred place for anime fans. Limited-time events and collaboration goods happen frequently.",
+          "ko": "세계 최대 규모의 애니메이션 굿즈 전문점. 총 9층으로, 2차원 팬이라면 꼭 가봐야 할 성지. 기간 한정 이벤트와 콜라보 굿즈도 자주 열려요."
+        },
+        "hours_i18n": {
+          "ja": "10:00～21:00",
+          "zh": "10:00～21:00",
+          "en": "10:00～21:00",
+          "ko": "10:00～21:00"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        },
+        "address": "東京都豊島区東池袋1-20-7",
+        "menu": [
+          {
+            "item": "キャラクターグッズ（4・5F）",
+            "kind": "category",
+            "sourceUrl": "https://www.animate.co.jp/shop/ikebukuro/floor/",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/アニメイト 池袋本店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "マンガ・画材（2・3F）",
+            "kind": "category",
+            "sourceUrl": "https://www.animate.co.jp/shop/ikebukuro/floor/",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/アニメイト 池袋本店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "animate ONLY SHOP（7F）",
+            "kind": "experience",
+            "sourceUrl": "https://www.animate.co.jp/shop/ikebukuro/floor/",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/アニメイト 池袋本店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "キャラクターグッズ（4・5F）",
+            "zh": "角色周边（4、5层）",
+            "en": "Character goods (floors 4–5)",
+            "ko": "캐릭터 굿즈(4·5층)"
+          },
+          {
+            "ja": "マンガ・画材（2・3F）",
+            "zh": "漫画与画材（2、3层）",
+            "en": "Manga and art supplies (floors 2–3)",
+            "ko": "만화·화구(2·3층)"
+          },
+          {
+            "ja": "animate ONLY SHOP（7F）",
+            "zh": "主题限定专区（7层）",
+            "en": "Themed ONLY SHOP (floor 7)",
+            "ko": "테마 한정 숍(7층)"
+          }
+        ],
+        "recommendationReviewedAt": "2026-11-03",
+        "visitNotes": [
+          {
+            "text": "限定グッズは早めに",
+            "i18n": {
+              "ja": "限定グッズは早めに",
+              "zh": "限定周边请尽早购买",
+              "en": "Get limited goods early",
+              "ko": "한정 굿즈는 일찍 구매"
+            }
+          }
+        ],
+        "brandId": "animate",
+        "branchType": "flagship",
+        "officialStoreUrl": "https://www.animate.co.jp/shop/ikebukuro/",
+        "brandReviewedAt": "2026-12-07"
+      }
+    },
+    {
+      "name": "ポケモンセンターMEGA TOKYO",
+      "action": "retain",
+      "reason": "Ikebukuro theme store retained alongside Nihonbashi DX.",
+      "sources": [
+        "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-megatokyo"
+      ],
+      "before": {
+        "name": "ポケモンセンターMEGA TOKYO",
+        "coord": [
+          35.7288,
+          139.71955
+        ],
+        "dist": "12 min walk",
+        "desc": "池袋サンシャインシティ内にあるポケモン公式ショップ。ぬいぐるみ・カード・ゲームなど、限定グッズも充実。",
+        "tags": [
+          "all",
+          "shopping"
+        ],
+        "image": "../images/観光地/ポケモンセンター MEGA TOKYO.jpg",
+        "hours": "10:00～20:00",
+        "fee": "無料（入場）",
+        "name_i18n": {
+          "ja": "ポケモンセンターMEGA TOKYO",
+          "zh": "宝可梦中心 MEGA TOKYO",
+          "en": "Pokémon Center MEGA TOKYO",
+          "ko": "포켓몬센터 MEGA TOKYO"
+        },
+        "desc_i18n": {
+          "ja": "池袋サンシャインシティ内にあるポケモン公式ショップ。ぬいぐるみ・カード・ゲームなど、限定グッズも充実。",
+          "zh": "位于池袋太阳城的宝可梦官方商店。玩偶、卡牌、游戏等商品齐全，还有限定周边。",
+          "en": "The official Pokémon shop inside Sunshine City Ikebukuro. Plush toys, cards, games and exclusive goods in abundance.",
+          "ko": "이케부쿠로 선샤인시티 안에 있는 포켓몬 공식 스토어예요. 인형, 카드, 게임 등 한정 굿즈도 가득해요."
+        },
+        "hours_i18n": {
+          "ja": "10:00～20:00",
+          "zh": "10:00～20:00",
+          "en": "10:00～20:00",
+          "ko": "10:00～20:00"
+        },
+        "fee_i18n": {
+          "ja": "無料（入場）",
+          "zh": "免费（入场）",
+          "en": "Free（entry）",
+          "ko": "무료（입장）"
+        },
+        "address": "東京都豊島区東池袋3-1-2 サンシャインシティ専門店街アルパ2F",
+        "menu": [
+          {
+            "item": "ポケモンカードステーション",
+            "kind": "experience",
+            "sourceUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-megatokyo",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/ポケモンセンター MEGA TOKYO.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "Pokémon GO Lab.",
+            "kind": "experience",
+            "sourceUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-megatokyo",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/ポケモンセンター MEGA TOKYO.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ポケモンカードステーション",
+            "zh": "宝可梦卡牌专区",
+            "en": "Pokémon Card Station",
+            "ko": "포켓몬 카드 스테이션"
+          },
+          {
+            "ja": "Pokémon GO Lab.",
+            "zh": "Pokémon GO体验区",
+            "en": "Pokémon GO Lab",
+            "ko": "포켓몬 GO 랩"
+          }
+        ],
+        "recommendationReviewedAt": "2026-11-03",
+        "visitNotes": [
+          {
+            "text": "限定グッズは売り切れ注意",
+            "i18n": {
+              "ja": "限定グッズは売り切れ注意",
+              "zh": "限定周边可能售罄",
+              "en": "Exclusive goods may sell out",
+              "ko": "한정 굿즈는 품절 주의"
+            }
+          },
+          {
+            "text": "土日は混雑しやすい",
+            "i18n": {
+              "ja": "土日は混雑しやすい",
+              "zh": "周末人流较多",
+              "en": "Crowded on weekends",
+              "ko": "주말에는 혼잡할 수 있어요"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "ポケモンセンターMEGA TOKYO",
+        "coord": [
+          35.7288,
+          139.71955
+        ],
+        "dist": "12 min walk",
+        "desc": "池袋サンシャインシティ内にあるポケモン公式ショップ。ぬいぐるみ・カード・ゲームなど、限定グッズも充実。",
+        "tags": [
+          "all",
+          "shopping"
+        ],
+        "image": "../images/観光地/ポケモンセンター MEGA TOKYO.jpg",
+        "hours": "10:00～20:00",
+        "fee": "無料（入場）",
+        "name_i18n": {
+          "ja": "ポケモンセンターMEGA TOKYO",
+          "zh": "宝可梦中心 MEGA TOKYO",
+          "en": "Pokémon Center MEGA TOKYO",
+          "ko": "포켓몬센터 MEGA TOKYO"
+        },
+        "desc_i18n": {
+          "ja": "池袋サンシャインシティ内にあるポケモン公式ショップ。ぬいぐるみ・カード・ゲームなど、限定グッズも充実。",
+          "zh": "位于池袋太阳城的宝可梦官方商店。玩偶、卡牌、游戏等商品齐全，还有限定周边。",
+          "en": "The official Pokémon shop inside Sunshine City Ikebukuro. Plush toys, cards, games and exclusive goods in abundance.",
+          "ko": "이케부쿠로 선샤인시티 안에 있는 포켓몬 공식 스토어예요. 인형, 카드, 게임 등 한정 굿즈도 가득해요."
+        },
+        "hours_i18n": {
+          "ja": "10:00～20:00",
+          "zh": "10:00～20:00",
+          "en": "10:00～20:00",
+          "ko": "10:00～20:00"
+        },
+        "fee_i18n": {
+          "ja": "無料（入場）",
+          "zh": "免费（入场）",
+          "en": "Free（entry）",
+          "ko": "무료（입장）"
+        },
+        "address": "東京都豊島区東池袋3-1-2 サンシャインシティ専門店街アルパ2F",
+        "menu": [
+          {
+            "item": "ポケモンカードステーション",
+            "kind": "experience",
+            "sourceUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-megatokyo",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/ポケモンセンター MEGA TOKYO.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "Pokémon GO Lab.",
+            "kind": "experience",
+            "sourceUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-megatokyo",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/ポケモンセンター MEGA TOKYO.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ポケモンカードステーション",
+            "zh": "宝可梦卡牌专区",
+            "en": "Pokémon Card Station",
+            "ko": "포켓몬 카드 스테이션"
+          },
+          {
+            "ja": "Pokémon GO Lab.",
+            "zh": "Pokémon GO体验区",
+            "en": "Pokémon GO Lab",
+            "ko": "포켓몬 GO 랩"
+          }
+        ],
+        "recommendationReviewedAt": "2026-11-03",
+        "visitNotes": [
+          {
+            "text": "限定グッズは売り切れ注意",
+            "i18n": {
+              "ja": "限定グッズは売り切れ注意",
+              "zh": "限定周边可能售罄",
+              "en": "Exclusive goods may sell out",
+              "ko": "한정 굿즈는 품절 주의"
+            }
+          },
+          {
+            "text": "土日は混雑しやすい",
+            "i18n": {
+              "ja": "土日は混雑しやすい",
+              "zh": "周末人流较多",
+              "en": "Crowded on weekends",
+              "ko": "주말에는 혼잡할 수 있어요"
+            }
+          }
+        ],
+        "brandId": "pokemon-center",
+        "branchType": "themed",
+        "officialStoreUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-megatokyo",
+        "brandReviewedAt": "2026-12-07"
+      }
+    },
+    {
+      "name": "代官山蔦屋書店",
+      "action": "retain",
+      "reason": "Distinct lifestyle and architecture concept; retain alongside Ginza art bookstore.",
+      "sources": [
+        "https://store.tsite.jp/daikanyama/"
+      ],
+      "before": {
+        "name": "代官山蔦屋書店",
+        "coord": [
+          35.6484,
+          139.7009
+        ],
+        "dist": "東急東横線代官山駅 徒歩5分",
+        "desc": "「T-SITE」の核となるコンセプト書店。3棟の白いガラス建築に本・雑貨・カフェが融合する文化発信地。",
+        "tags": [
+          "all",
+          "shopping",
+          "modern"
+        ],
+        "bestTime": "7:00-26:00",
+        "hours": "7:00-26:00",
+        "fee": "入館無料（買物・飲食は実費）",
+        "name_i18n": {
+          "ja": "代官山蔦屋書店",
+          "zh": "代官山茑屋书店",
+          "en": "Daikanyama Tsutaya Books",
+          "ko": "다이칸야마 츠타야 서점"
+        },
+        "desc_i18n": {
+          "ja": "「T-SITE」の核となるコンセプト書店。3棟の白いガラス建築に本・雑貨・カフェが融合する文化発信地。",
+          "zh": "T-SITE 核心概念书店，白色玻璃建筑融合书籍、杂货与咖啡。",
+          "en": "The concept bookstore at the heart of T-SITE, blending books, lifestyle goods and a cafe in white glass buildings.",
+          "ko": "T-SITE의 핵심 콘셉트 서점. 하얀 유리 건축에 책·잡화·카페가 융합."
+        },
+        "hours_i18n": {
+          "ja": "7:00-26:00",
+          "zh": "7:00-次日2:00",
+          "en": "7:00-26:00 (2 am)",
+          "ko": "7:00-26:00（다음날 2시）"
+        },
+        "fee_i18n": {
+          "ja": "入館無料（買物・飲食は実費）",
+          "zh": "入馆免费（购物饮食自费）",
+          "en": "Free entry (shopping/food at own cost)",
+          "ko": "입장 무료（쇼핑·식사는 실비）"
+        },
+        "bestTime_i18n": {
+          "ja": "朝〜夜",
+          "zh": "早晨至夜晚",
+          "en": "Morning to night",
+          "ko": "아침~밤"
+        },
+        "image": "../images/観光地/代官山蔦屋書店.jpg",
+        "address": "東京都渋谷区猿楽町17-5",
+        "visitNotes": [
+          {
+            "text": "犬連れOKのグリーンエリア",
+            "i18n": {
+              "ja": "犬連れOKのグリーンエリア",
+              "zh": "可带狗的绿地空间",
+              "en": "Dog-friendly green area",
+              "ko": "반려견 동반 가능한 그린 에어리어"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "代官山蔦屋書店",
+        "coord": [
+          35.6484,
+          139.7009
+        ],
+        "dist": "東急東横線代官山駅 徒歩5分",
+        "desc": "「T-SITE」の核となるコンセプト書店。3棟の白いガラス建築に本・雑貨・カフェが融合する文化発信地。",
+        "tags": [
+          "all",
+          "shopping",
+          "modern"
+        ],
+        "bestTime": "7:00-26:00",
+        "hours": "7:00-26:00",
+        "fee": "入館無料（買物・飲食は実費）",
+        "name_i18n": {
+          "ja": "代官山蔦屋書店",
+          "zh": "代官山茑屋书店",
+          "en": "Daikanyama Tsutaya Books",
+          "ko": "다이칸야마 츠타야 서점"
+        },
+        "desc_i18n": {
+          "ja": "「T-SITE」の核となるコンセプト書店。3棟の白いガラス建築に本・雑貨・カフェが融合する文化発信地。",
+          "zh": "T-SITE 核心概念书店，白色玻璃建筑融合书籍、杂货与咖啡。",
+          "en": "The concept bookstore at the heart of T-SITE, blending books, lifestyle goods and a cafe in white glass buildings.",
+          "ko": "T-SITE의 핵심 콘셉트 서점. 하얀 유리 건축에 책·잡화·카페가 융합."
+        },
+        "hours_i18n": {
+          "ja": "7:00-26:00",
+          "zh": "7:00-次日2:00",
+          "en": "7:00-26:00 (2 am)",
+          "ko": "7:00-26:00（다음날 2시）"
+        },
+        "fee_i18n": {
+          "ja": "入館無料（買物・飲食は実費）",
+          "zh": "入馆免费（购物饮食自费）",
+          "en": "Free entry (shopping/food at own cost)",
+          "ko": "입장 무료（쇼핑·식사는 실비）"
+        },
+        "bestTime_i18n": {
+          "ja": "朝〜夜",
+          "zh": "早晨至夜晚",
+          "en": "Morning to night",
+          "ko": "아침~밤"
+        },
+        "image": "../images/観光地/代官山蔦屋書店.jpg",
+        "address": "東京都渋谷区猿楽町17-5",
+        "visitNotes": [
+          {
+            "text": "犬連れOKのグリーンエリア",
+            "i18n": {
+              "ja": "犬連れOKのグリーンエリア",
+              "zh": "可带狗的绿地空间",
+              "en": "Dog-friendly green area",
+              "ko": "반려견 동반 가능한 그린 에어리어"
+            }
+          }
+        ],
+        "brandId": "tsutaya-books",
+        "branchType": "concept",
+        "officialStoreUrl": "https://store.tsite.jp/daikanyama/",
+        "brandReviewedAt": "2026-12-07"
+      }
+    },
+    {
+      "name": "アニメイト秋葉原",
+      "action": "add",
+      "reason": "Distinct three-building shopping experience in Akihabara; official 2026 renewal.",
+      "sources": [
+        "https://www.animate.co.jp/shop/akihabara/",
+        "https://mapfan.com/spots/SYQHI,J,F7X8U0",
+        "https://map.yahoo.co.jp/v3/place/P646r3d-xSc/map?from_srv=loco_web"
+      ],
+      "before": null,
+      "after": {
+        "name": "アニメイト秋葉原",
+        "coord": [
+          35.7004131,
+          139.7718508
+        ],
+        "dist": "秋葉原駅電気街口から徒歩約3分",
+        "desc": "1号館・2号館・ANNEXからなるアニメ専門店。2026年8月の改装で、キャラクターグッズ、ゲーム関連商品、カプセルトイ、催事などの売場を展開する。",
+        "tags": [
+          "all",
+          "shopping",
+          "modern"
+        ],
+        "hours": "1・2号館10:00～21:00、ANNEX平日10:00～21:00／土日祝10:00～20:00。一部売場は異なる。",
+        "name_i18n": {
+          "ja": "アニメイト秋葉原",
+          "zh": "Animate 秋叶原",
+          "en": "animate Akihabara",
+          "ko": "애니메이트 아키하바라"
+        },
+        "desc_i18n": {
+          "ja": "1号館・2号館・ANNEXからなるアニメ専門店。2026年8月の改装で、キャラクターグッズ、ゲーム関連商品、カプセルトイ、催事などの売場を展開する。",
+          "zh": "由1号馆、2号馆和ANNEX组成的动漫专卖店。2026年8月改造后设有角色周边、游戏商品、扭蛋及活动卖场。",
+          "en": "Anime specialist comprising Buildings 1 and 2 and ANNEX; its August 2026 renewal includes character merchandise, gaming goods, capsule toys and event spaces.",
+          "ko": "1호관·2호관·ANNEX로 구성된 애니메이션 전문점. 2026년 8월 리뉴얼로 캐릭터 상품, 게임 관련 상품, 캡슐토이 및 행사 매장을 운영한다."
+        },
+        "hours_i18n": {
+          "ja": "1・2号館10:00～21:00、ANNEX平日10:00～21:00／土日祝10:00～20:00。一部売場は異なる。",
+          "zh": "1、2号馆10:00～21:00；ANNEX工作日10:00～21:00，周末及节假日10:00～20:00。部分卖场不同。",
+          "en": "Buildings 1/2 10:00–21:00; ANNEX weekdays 10:00–21:00, weekends and holidays 10:00–20:00. Some areas differ.",
+          "ko": "1·2호관 10:00~21:00, ANNEX 평일 10:00~21:00／주말·공휴일 10:00~20:00. 일부 매장 상이."
+        },
+        "address": "東京都千代田区外神田4-3-1",
+        "brandId": "animate",
+        "branchType": "flagship",
+        "officialStoreUrl": "https://www.animate.co.jp/shop/akihabara/",
+        "brandReviewedAt": "2026-12-07",
+        "coordSource": "https://mapfan.com/spots/SYQHI,J,F7X8U0"
+      }
+    },
+    {
+      "name": "ポケモンセンタートウキョーDX",
+      "action": "add",
+      "reason": "Permanent themed cafe and Nihonbashi location distinct from MEGA TOKYO.",
+      "sources": [
+        "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-tokyodx/",
+        "https://www.navitime.co.jp/poi?spot=02301-1408001",
+        "https://players.pokemon-card.com/event/search/12730/202611/list"
+      ],
+      "before": null,
+      "after": {
+        "name": "ポケモンセンタートウキョーDX",
+        "coord": [
+          35.680379,
+          139.774338
+        ],
+        "dist": "日本橋駅から徒歩約3分",
+        "desc": "日本橋髙島屋S.C.東館のポケモン公式ショップ。オリジナルグッズやカードを扱い、同じフロアに常設のポケモンカフェがある。カフェの利用条件は公式サイトで確認。",
+        "tags": [
+          "all",
+          "shopping"
+        ],
+        "hours": "10:30～21:00（施設の営業状況に準ずる）",
+        "name_i18n": {
+          "ja": "ポケモンセンタートウキョーDX",
+          "zh": "宝可梦中心东京DX",
+          "en": "Pokémon Center Tokyo DX",
+          "ko": "포켓몬센터 도쿄 DX"
+        },
+        "desc_i18n": {
+          "ja": "日本橋髙島屋S.C.東館のポケモン公式ショップ。オリジナルグッズやカードを扱い、同じフロアに常設のポケモンカフェがある。カフェの利用条件は公式サイトで確認。",
+          "zh": "位于日本桥高岛屋东馆的宝可梦官方商店，销售原创周边及卡牌，同层设有常设宝可梦咖啡厅。咖啡厅利用条件请查官方信息。",
+          "en": "Official Pokémon shop in Nihonbashi Takashimaya's East Building, offering original merchandise and cards, with a permanent Pokémon Cafe on the same floor. Check the official cafe site for access conditions.",
+          "ko": "니혼바시 다카시마야 동관의 포켓몬 공식 매장으로 오리지널 상품과 카드를 판매하며 같은 층에 상설 포켓몬 카페가 있다. 카페 이용 조건은 공식 사이트에서 확인."
+        },
+        "hours_i18n": {
+          "ja": "10:30～21:00（施設の営業状況に準ずる）",
+          "zh": "10:30～21:00（以商场营业安排为准）",
+          "en": "10:30–21:00 (subject to facility schedule)",
+          "ko": "10:30~21:00(시설 운영 일정에 따름)"
+        },
+        "address": "東京都中央区日本橋2-11-2 日本橋髙島屋S.C.東館5F",
+        "brandId": "pokemon-center",
+        "branchType": "themed",
+        "officialStoreUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-tokyodx/",
+        "brandReviewedAt": "2026-12-07",
+        "coordSource": "https://www.navitime.co.jp/poi?spot=02301-1408001"
+      }
+    },
+    {
+      "name": "銀座 蔦屋書店",
+      "action": "add",
+      "reason": "Art bookstore, not ordinary TSUTAYA branch; building coordinate for sixth-floor tenant.",
+      "sources": [
+        "https://store.tsite.jp/ginza/access/",
+        "https://store.tsite.jp/ginza/floor/shop/tsutaya-books/",
+        "https://www.navitime.co.jp/poi?spot=02301-t684"
+      ],
+      "before": null,
+      "after": {
+        "name": "銀座 蔦屋書店",
+        "coord": [
+          35.669563,
+          139.764004
+        ],
+        "dist": "銀座駅A3出口から徒歩2分",
+        "desc": "アートと日本文化をテーマにしたGINZA SIX内の書店。国内外の美術書やアート作品を扱い、展覧会や関連イベントも開催する。代官山の生活文化型店舗とは異なるコンセプト。",
+        "tags": [
+          "all",
+          "shopping"
+        ],
+        "hours": "書店10:30～21:00（不定休、併設店舗は異なる）",
+        "name_i18n": {
+          "ja": "銀座 蔦屋書店",
+          "zh": "银座茑屋书店",
+          "en": "Ginza Tsutaya Books",
+          "ko": "긴자 츠타야 서점"
+        },
+        "desc_i18n": {
+          "ja": "アートと日本文化をテーマにしたGINZA SIX内の書店。国内外の美術書やアート作品を扱い、展覧会や関連イベントも開催する。代官山の生活文化型店舗とは異なるコンセプト。",
+          "zh": "GINZA SIX内以艺术和日本文化为主题的书店，汇集国内外艺术书籍及艺术作品，并举办展览和相关活动，与代官山生活文化型门店定位不同。",
+          "en": "Art and Japanese culture bookstore in GINZA SIX, offering domestic and international art books, artworks, exhibitions and related events; distinct from Daikanyama's lifestyle concept.",
+          "ko": "GINZA SIX의 예술·일본문화 전문 서점으로 국내외 미술 서적과 작품을 소개하며 전시와 관련 행사를 개최한다. 다이칸야마의 생활문화 콘셉트와 구별된다."
+        },
+        "hours_i18n": {
+          "ja": "書店10:30～21:00（不定休、併設店舗は異なる）",
+          "zh": "书店10:30～21:00（不定休，附属店铺时间不同）",
+          "en": "Bookstore 10:30–21:00 (irregular closures; adjoining shops differ)",
+          "ko": "서점 10:30~21:00(부정기 휴무, 부속 매장 상이)"
+        },
+        "address": "東京都中央区銀座6-10-1 GINZA SIX 6F",
+        "brandId": "tsutaya-books",
+        "branchType": "concept",
+        "officialStoreUrl": "https://store.tsite.jp/ginza/access/",
+        "brandReviewedAt": "2026-12-07",
+        "coordSource": "https://www.navitime.co.jp/poi?spot=02301-t684"
+      }
+    }
+  ],
+  "pending": [
+    {
+      "current": "なぜ蕎麦にラー油を入れるのか",
+      "action": "replace",
+      "target": "なぜ蕎麦にラー油を入れるのか。池袋本店（壬生）",
+      "source": "https://nomimono.co.jp/brand/nazesoba/shop/ikebukuro_honten.php",
+      "blocker": "Official location and hours verified; exact pin and store image pending"
+    },
+    {
+      "current": "AREUM BAGEL 北千住店",
+      "action": "replace",
+      "target": "AREUM BAGEL 阿佐ヶ谷本店",
+      "source": "https://www.seesoo.co.jp/areumbagel",
+      "blocker": "Official main/franchise identity and address verified; exact pin and current hours pending"
+    },
+    {
+      "current": "喜田家 梅島店",
+      "action": "add",
+      "target": "喜田家 千住龍田町本店",
+      "source": "https://kitaya.info/shop/",
+      "blocker": "Exact pin and store-specific photo pending"
+    },
+    {
+      "current": "タイ屋台999(カオ・カオ・カオ)",
+      "action": "replace",
+      "target": "タイ屋台999 中目黒店",
+      "source": "https://www.thailand999.com/restaurant/nakameguro",
+      "blocker": "Nakano absent from official list and secondary closure report; confirm pin and theme content before replacement"
+    },
+    {
+      "current": "レッドロック",
+      "action": "investigate",
+      "target": "原宿店",
+      "source": "",
+      "blocker": "Official operating status and distinct value pending"
+    },
+    {
+      "current": "代官山蔦屋書店",
+      "action": "add",
+      "target": "二子玉川 蔦屋家電",
+      "source": "https://store.tsite.jp/futakotamagawa/access/index.html",
+      "blocker": "Official address and hours verified; exact building coordinate pending"
+    },
+    {
+      "current": "江戸切子の店 華硝 日本橋店（はなしょう）",
+      "action": "add_or_correct",
+      "target": "華硝 亀戸本店／日本橋店現住所",
+      "source": "",
+      "blocker": "Verify move, workshop scope and exact pin"
+    },
+    {
+      "current": "CRIOLLO（クリオロ）",
+      "action": "add",
+      "target": "クリオロ 麻布台ヒルズ店",
+      "source": "",
+      "blocker": "Verify distinctive offers and exact pin"
+    },
+    {
+      "current": "pignic Cafe 代々木公園店",
+      "action": "add",
+      "target": "pignic farm&cafe あきる野",
+      "source": "",
+      "blocker": "Verify current operation and railway scope"
+    }
+  ],
+  "mediaStatus": "New venues intentionally have no image until store-specific local photo is verified."
+}
