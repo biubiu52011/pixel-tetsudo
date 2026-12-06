@@ -25650,7 +25650,7 @@
         35.668629,
         139.763556
       ],
-      "dist": "東銀座駅 徒歩8分",
+      "dist": "銀座駅 A3出口 徒歩5分／東銀座駅 A1出口 徒歩8分",
       "desc": "東銀座近くの木のコンセプトショップ。電熱ペンで木に絵を描くウッドバーニングや、マトリョーシカ作りを体験できる。",
       "tags": [
         "all",
@@ -25663,7 +25663,7 @@
         "ja": "GINZA HAKKO 木の香",
         "zh": "GINZA HAKKO 木之香",
         "en": "GINZA HAKKO Kinoka",
-        "ko": "긴za 하코 키노카"
+        "ko": "긴자 하코 키노카"
       },
       "desc_i18n": {
         "ja": "東銀座近くの木のコンセプトショップ。電熱ペンで木に絵を描くウッドバーニングや、マトリョーシカ作りを体験できる。",
@@ -25677,12 +25677,15 @@
         "en": "11:00–18:00 (irregular closing days); B1 hours vary by event",
         "ko": "11:00~18:00(부정기 휴무) / 지하 1층은 행사에 따라 다름"
       },
-      "address": "東京都中央区銀座7-10-5",
+      "address": "東京都中央区銀座7-10-5 ランディック第3銀座ビル1F・B1F",
       "menu": [
         {
-          "item": "こけし絵付け体験",
+          "item": "こけし絵付け体験（不定期）",
           "cover": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://kinoka.woodburning.jp/diary/246771",
+          "verifiedAt": "2026-12-07"
         },
         {
           "item": "マトリョーシカ",
@@ -25695,10 +25698,10 @@
       ],
       "menu_i18n": [
         {
-          "ja": "こけし絵付け体験",
-          "zh": "木偶彩绘体验",
-          "en": "Kokeshi painting experience",
-          "ko": "코케시 그림 그리기 체험"
+          "ja": "こけし絵付け体験（不定期）",
+          "zh": "木偶彩绘体验（不定期）",
+          "en": "Kokeshi painting workshop (occasional)",
+          "ko": "코케시 채색 체험(부정기)"
         },
         {
           "ja": "マトリョーシカ",
@@ -25709,12 +25712,12 @@
       ],
       "visitNotes": [
         {
-          "text": "絵付けなどの単発教室は不定期開催。開催日・参加費・予約条件は事前確認。",
+          "text": "こけし絵付けは不定期開催。2026年9月22～27日の展示企画で絵付け体験が案内されたが、次回開催日・参加費は未確認。常設体験ではなく、予約条件を事前確認。1Fは店舗、B1Fはギャラリーで催事により営業時間が異なる。",
           "i18n": {
-            "ja": "絵付けなどの単発教室は不定期開催。開催日・参加費・予約条件は事前確認。",
-            "zh": "彩绘等单次课程不定期举办，需提前确认日期、费用及预约条件。",
-            "en": "One-off painting workshops are held periodically; confirm dates, fees and reservation requirements in advance.",
-            "ko": "그림 그리기 등 일회성 수업은 부정기 개최. 일정·참가비·예약 조건 사전 확인."
+            "ja": "こけし絵付けは不定期開催。2026年9月22～27日の展示企画で絵付け体験が案内されたが、次回開催日・参加費は未確認。常設体験ではなく、予約条件を事前確認。1Fは店舗、B1Fはギャラリーで催事により営業時間が異なる。",
+            "zh": "木偶彩绘不定期举办。官方2026年9月22日至27日展览曾公告彩绘体验，但下一次举办日期及费用未确认。并非常设体验，请提前确认预约条件。1楼为商店，地下1层为展览空间，营业时间随活动而异。",
+            "en": "Kokeshi painting is an occasional workshop. An exhibition scheduled for September 22–27, 2026 advertised a painting workshop; the next date and fee are unconfirmed. It is not a standing activity; check booking conditions in advance. The shop is on 1F and gallery on B1F, where hours vary by event.",
+            "ko": "코케시 채색은 부정기 개최. 2026년 9월 22~27일 전시 기획에서 채색 체험을 안내했으나 다음 일정과 참가비는 미확인. 상설 체험이 아니므로 예약 조건을 사전 확인. 1층은 매장, 지하 1층은 갤러리로 행사에 따라 운영 시간이 다르다."
           }
         }
       ]
@@ -26059,7 +26062,10 @@
         {
           "item": "オーダーメイドリング",
           "cover": "../images/観光地/銀座 尚呼（なおこ）.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://www.metalhearts.jp/bridal",
+          "verifiedAt": "2026-12-07"
         },
         {
           "item": "シルバーリング制作体験（1個）",
@@ -26083,6 +26089,17 @@
           "zh": "银戒指制作体验（1枚）",
           "en": "Silver ring workshop (one ring)",
           "ko": "실버 반지 제작 체험(1개)"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "オーダーメイドの結婚指輪はデザインや予算を相談して制作する。来店前の予約を推奨。定額の販売価格は確認できない。制作体験とは別のサービスで、納期・見積もりは個別に確認。",
+          "i18n": {
+            "ja": "オーダーメイドの結婚指輪はデザインや予算を相談して制作する。来店前の予約を推奨。定額の販売価格は確認できない。制作体験とは別のサービスで、納期・見積もりは個別に確認。",
+            "zh": "定制结婚戒指根据设计和预算商议制作，建议到访前预约。未确认统一售价。这与戒指制作体验属于不同服务，交付时间和报价请单独确认。",
+            "en": "Custom wedding rings are designed after discussing preferences and budget. Advance appointments are recommended. No fixed price was verified. This is separate from the ring-making workshop; confirm quotations and lead times individually.",
+            "ko": "맞춤 결혼반지는 디자인과 예산을 상담해 제작한다. 방문 전 예약을 권장한다. 정해진 판매가는 미확인. 반지 제작 체험과 별도 서비스이며 견적과 제작 기간은 개별 확인."
+          }
         }
       ]
     },

@@ -84,7 +84,7 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(data.spots.length,496);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,367);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,164);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,166);
  assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,17);
 });
 
@@ -113,7 +113,7 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
 
  test('batch20 current craft workshop information and unsupported legacy prices',()=>{
  const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_20.json'));assert.equal(a.records.length,3);
- for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
+ for(const r of a.records){const s=find(r.name);if(['GINZA HAKKO 木の香（きのか）','銀座 尚呼（なおこ）'].includes(r.name)){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_55.json')).records.find(x=>x.name===r.name);assert.deepEqual(next.before,r.after);assert.deepEqual(s,next.after);}else assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
  const k=find('GINZA HAKKO 木の香（きのか）');assert.match(k.hours,/18:00/);assert.ok(k.menu.every(m=>m.price===undefined));assert.equal(k.menu[1].sourceType,'official');assert.match(k.visitNotes[0].text,/不定期/);
  const y=find('銀座 尚呼（なおこ）');assert.equal(y.name_i18n.ja,'呼 銀座');assert.match(y.hours,/火曜休/);assert.equal(y.menu[0].price,undefined);assert.equal(y.menu[1].price,'6,600円');assert.equal(y.menu[1].sourceType,'official');
  const s=find('スパイスマジック カルカッタ南口店');assert.ok(s.menu.every(m=>m.price===undefined));assert.match(s.hours.ja,/21:30/);
@@ -245,3 +245,5 @@ test('batch49 Cielo Azzurro permanent closure supersedes uncertain batch13 statu
  test('batch53 TEMARU product identities and store availability',()=>{const r=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_53.json')).records[0],s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu_i18n,r.before.menu_i18n);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));for(const [i,m] of s.menu.entries()){assert.equal(m.price,undefined);if([0,1,4].includes(i)){assert.equal(m.sourceType,'official');assert.equal(m.sourceUrl,'https://temaru.net/');assert.equal(m.verifiedAt,'2026-12-06');}else assert.equal(m.sourceType,undefined);}assert.equal(Object.keys(s.visitNotes[0].i18n).length,4);});
 
  test('batch54 Daily Chiko menu identities and closing time discrepancy',()=>{const r=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_54.json')).records[0],s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu.map(m=>m.cover),r.before.menu.map(m=>m.cover));assert.equal(r.before.menu[0].item,'一口ソフトクリーム');assert.equal(s.menu[0].item,'ソフトクリーム（小・コーン）');assert.equal(s.menu.length,s.menu_i18n.length);assert.ok(s.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.verifiedAt==='2026-12-07'&&m.price===undefined));assert.match(s.hours,/20:00.*20:30/);assert.match(s.address,/B1F/);assert.equal(Object.keys(s.visitNotes[0].i18n).length,4);});
+
+ test('batch55 occasional craft workshop and custom bridal ring identities',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_55.json'));assert.equal(a.records.length,2);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu.map(m=>m.cover),r.before.menu.map(m=>m.cover));assert.equal(s.menu.length,s.menu_i18n.length);assert.equal(s.menu[0].sourceType,'official');assert.equal(s.menu[0].verifiedAt,'2026-12-07');assert.equal(s.menu[0].price,undefined);assert.equal(Object.keys(s.visitNotes[0].i18n).length,4);}const k=find('GINZA HAKKO 木の香（きのか）');assert.match(k.menu[0].item,/不定期/);assert.match(k.visitNotes[0].text,/次回開催日・参加費は未確認/);assert.match(k.address,/1F・B1F/);const y=find('銀座 尚呼（なおこ）');assert.equal(y.menu[1].price,'6,600円');assert.match(y.visitNotes[0].text,/予約を推奨/);});
