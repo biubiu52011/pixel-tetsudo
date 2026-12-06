@@ -1,0 +1,435 @@
+{
+  "batch": "G0/G1/G2-61",
+  "asOf": "2026-12-07",
+  "base": "c2b28a1c2c861a540ac11172ec0d7be685e5caf6",
+  "status": "staging_review",
+  "summary": {
+    "locations": 496,
+    "changed": 2,
+    "menu": 367,
+    "official": 185,
+    "unverified": 182,
+    "unverifiedPriced": 17,
+    "visitNotes": 168
+  },
+  "records": [
+    {
+      "index": 452,
+      "name": "osteria YOSHI",
+      "before": {
+        "name": "osteria YOSHI",
+        "coord": [
+          35.7510954,
+          139.8020679
+        ],
+        "dist": "北千住駅西口から徒歩約4分",
+        "desc": "店主の露木慶典さんは神奈川県出身。そこで、地元神奈川の食材と南足柄郡にある実家で採れた野菜や山菜をメインに使っています。東京のお隣、神奈川県は自然豊かな食材の産地。相模湾の魚や牧場でゆったりと育てられた銘柄肉などバラエティに富んだ食材にプロも一目置いています。今回紹介するのは、自家栽培のこごみを使ったオイルベースのスパゲッティ。茹で上がると、独特のもちもち感がある生パスタを使っているのが一番のポイント。小麦の麺のおいしさを存分に味わえます。また、南足柄産のブランド牛・相州牛もこの店の名物。ひと月に2頭ほどしか出荷されないという少量生産のため、都内でも扱っているのは数軒しかないという希少な牛肉です。パスタなら「相州牛のボロネーゼ」、ディナーの前菜では「相州牛のカルパッチョ」をぜひ味わって。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/osteria YOSHI.jpg",
+        "hours": "水～日12:00～14:00／火～日17:00～22:00、月曜休（月曜祝日は翌火曜休）／祝日の昼営業・臨時休業は要確認",
+        "name_i18n": {
+          "ja": "osteria YOSHI",
+          "zh": "osteria YOSHI",
+          "en": "Osteria YOSHI",
+          "ko": "오스테리아 요시"
+        },
+        "desc_i18n": {
+          "ja": "店主の露木慶典さんは神奈川県出身。そこで、地元神奈川の食材と南足柄郡にある実家で採れた野菜や山菜をメインに使っています。東京のお隣、神奈川県は自然豊かな食材の産地。相模湾の魚や牧場でゆったりと育てられた銘柄肉などバラエティに富んだ食材にプロも一目置いています。今回紹介するのは、自家栽培のこごみを使ったオイルベースのスパゲッティ。茹で上がると、独特のもちもち感がある生パスタを使っているのが一番のポイント。小麦の麺のおいしさを存分に味わえます。また、南足柄産のブランド牛・相州牛もこの店の名物。ひと月に2頭ほどしか出荷されないという少量生産のため、都内でも扱っているのは数軒しかないという希少な牛肉です。パスタなら「相州牛のボロネーゼ」、ディナーの前菜では「相州牛のカルパッチョ」をぜひ味わって。",
+          "zh": "店主露木庆典出身神奈川县。因此主打使用本地神奈川的食材和老家南足柄郡采摘的蔬菜、山菜。紧邻东京的神奈川县是自然丰富的食材产地。相模湾的鱼、在牧场悠然饲养的名牌肉等种类丰富的食材，连专业人士也刮目相看。本次介绍的是用自家栽培的荚果蕨做的油基底意面。最大的亮点是使用煮熟后会带有独特软糯口感的新鲜意面，能充分品味小麦面条的美味。此外，南足柄产的名牌牛\"相州牛\"也是这家店的招牌。据说每月只出栏约2头，产量极少，在都内也只有几家店经营这种稀有牛肉。意面的话一定要尝尝\"相州牛肉酱面\"，晚餐前菜则一定要尝\"相州牛薄切生牛肉\"。",
+          "en": "Owner Tsuyuki Yoshinori is from Kanagawa, so the menu leads with local Kanagawa ingredients and vegetables and wild greens from his family's fields in Minami-Ashigara. Neighboring Tokyo, Kanagawa is a rich source of natural food: fish from Sagami Bay, brand beef raised lazily on ranches — a variety that earns pros' respect. Here he serves an oil-based spaghetti with home-grown kogomi (ostrich fern); the key is fresh pasta with a distinct chewy bite once boiled, letting the wheat shine. Also famous is \"Soshu beef,\" the brand beef of Minami-Ashigara — only about two head shipped a month, so rare that only a few Tokyo restaurants carry it. Try the \"Soshu beef bolognese\" with pasta, or the \"Soshu beef carpaccio\" as a dinner starter.",
+          "ko": "주인장 츠유키 요시노리 씨는 가나가와현 출신. 그래서 지역 가나가와의 식자재와 본가가 있는 미나미아시가라군에서 딴 채소와 산나물을 메인으로 사용해요. 도쿄의 옆, 가나가와현은 자연이 풍요로운 식자재의 산지. 사가미만의 생선이나 목장에서 여유롭게 키운 명품 고기 등 버라이어티 풍부한 식자재에 전문가도 눈여겨봐요. 이번에 소개하는 건 직접 재배한 코고미를 쓴 오일 베이스 스파게티. 삶으면 독특한 쫀득함이 있는 생파스타를 쓰는 게 가장 큰 포인트. 밀가루 면의 맛을 마음껏 즐길 수 있어요. 또 미나미아시가라산 브랜드 소 '소슈우'도 이 가게의 명물. 한 달에 2마리쯤만 출하되는 소량 생산이라 도내에서도 취급하는 곳이 몇 곳뿐인 희소한 소고기예요. 파스타라면 '소슈우 불로네제', 디너 전채에서는 '소슈우 카르파초'를 꼭 맛보세요."
+        },
+        "hours_i18n": {
+          "ja": "水～日12:00～14:00／火～日17:00～22:00、月曜休（月曜祝日は翌火曜休）／祝日の昼営業・臨時休業は要確認",
+          "zh": "周三至日12:00–14:00／周二至日17:00–22:00，周一休（周一遇节假日则次日休）；节假日午餐及临时休息请确认",
+          "en": "Wed–Sun 12:00–14:00 / Tue–Sun 17:00–22:00; closed Mon (Tue instead when Mon is a holiday). Confirm holiday lunch and irregular closures.",
+          "ko": "수~일 12:00~14:00 / 화~일 17:00~22:00, 월 휴무(월요일 공휴일이면 화요일 휴무). 공휴일 점심 및 임시 휴무 확인 필요."
+        },
+        "address": "東京都足立区千住3-35-1",
+        "menu": [
+          {
+            "item": "前菜盛り6種",
+            "cover": "../images/観光地/osteria YOSHI.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "おまかせ前菜盛り",
+            "cover": "../images/観光地/osteria YOSHI.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "バーニャカウダ",
+            "cover": "../images/観光地/osteria YOSHI.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "相州牛炙りカルパッチョ",
+            "cover": "../images/観光地/osteria YOSHI.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "前菜盛り6種",
+            "zh": "前菜六种拼盘",
+            "en": "Appetizer platter (6 kinds)",
+            "ko": "전채 6종 모둠"
+          },
+          {
+            "ja": "おまかせ前菜盛り",
+            "zh": "主厨精选前菜拼盘",
+            "en": "Chef's appetizer platter",
+            "ko": "오마카세 전채 모둠"
+          },
+          {
+            "ja": "バーニャカウダ",
+            "zh": "巴尼亚卡乌达（意式蔬菜蘸酱）",
+            "en": "Bagna càuda",
+            "ko": "바냐카우다"
+          },
+          {
+            "ja": "相州牛炙りカルパッチョ",
+            "zh": "相州牛炙烤卡帕乔",
+            "en": "Sagami beef seared carpaccio",
+            "ko": "소슈규 칠드 카르파초"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "公式案内では火曜ランチ休。予約可。金・土・日・祝・祝前日は飲み放題以外で1人ドリンク3杯以上またはワインボトルの注文条件が掲載されている。喫煙可の掲載あり。現行条件・仕入れによるメニュー・価格は来店前に確認。",
+            "i18n": {
+              "ja": "公式案内では火曜ランチ休。予約可。金・土・日・祝・祝前日は飲み放題以外で1人ドリンク3杯以上またはワインボトルの注文条件が掲載されている。喫煙可の掲載あり。現行条件・仕入れによるメニュー・価格は来店前に確認。",
+              "zh": "官网说明周二无午餐。可预约；公开店家资料列周五至日、节假日及前一天，除畅饮套餐外，每人需点至少3杯饮品或点整瓶葡萄酒。另有允许吸烟的说明，具体条件、当日菜单及现价请提前确认。",
+              "en": "Official listing excludes Tuesday lunch. Reservations available. The store listing states a minimum of three drinks per person or a wine bottle on Fri–Sun, holidays and holiday eves, except all-you-can-drink plans; smoking is listed as permitted. Confirm current conditions, seasonal menu and prices.",
+              "ko": "공식 안내상 화요일 점심 휴무. 예약 가능. 매장 안내상 금~일·공휴일·전날은 무제한 음료 코스 외에 1인 음료 3잔 이상 또는 와인 한 병 주문 조건이 있다. 흡연 가능으로 안내되며 현재 조건·메뉴·가격은 방문 전 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://osteria-yoshi.foodre.jp/",
+        "https://tabelog.com/tokyo/A1324/A132402/13100650/dtlmenu/",
+        "https://www.adachikanko.net/recommend/2025_05_01"
+      ],
+      "reason": "Official branch directly lists bagna cauda and Soshu beef seared carpaccio. Identical numeric listings have incompatible tax-inclusive vs tax-exclusive labels on official and store-managed Tabelog menus, so no price imported. Two appetizer platters remain unverified. Correct English beef name and Korean dish translation; preserve hours and other existing access conditions.",
+      "after": {
+        "name": "osteria YOSHI",
+        "coord": [
+          35.7510954,
+          139.8020679
+        ],
+        "dist": "北千住駅西口から徒歩約4分",
+        "desc": "店主の露木慶典さんは神奈川県出身。そこで、地元神奈川の食材と南足柄郡にある実家で採れた野菜や山菜をメインに使っています。東京のお隣、神奈川県は自然豊かな食材の産地。相模湾の魚や牧場でゆったりと育てられた銘柄肉などバラエティに富んだ食材にプロも一目置いています。今回紹介するのは、自家栽培のこごみを使ったオイルベースのスパゲッティ。茹で上がると、独特のもちもち感がある生パスタを使っているのが一番のポイント。小麦の麺のおいしさを存分に味わえます。また、南足柄産のブランド牛・相州牛もこの店の名物。ひと月に2頭ほどしか出荷されないという少量生産のため、都内でも扱っているのは数軒しかないという希少な牛肉です。パスタなら「相州牛のボロネーゼ」、ディナーの前菜では「相州牛のカルパッチョ」をぜひ味わって。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/osteria YOSHI.jpg",
+        "hours": "水～日12:00～14:00／火～日17:00～22:00、月曜休（月曜祝日は翌火曜休）／祝日の昼営業・臨時休業は要確認",
+        "name_i18n": {
+          "ja": "osteria YOSHI",
+          "zh": "osteria YOSHI",
+          "en": "Osteria YOSHI",
+          "ko": "오스테리아 요시"
+        },
+        "desc_i18n": {
+          "ja": "店主の露木慶典さんは神奈川県出身。そこで、地元神奈川の食材と南足柄郡にある実家で採れた野菜や山菜をメインに使っています。東京のお隣、神奈川県は自然豊かな食材の産地。相模湾の魚や牧場でゆったりと育てられた銘柄肉などバラエティに富んだ食材にプロも一目置いています。今回紹介するのは、自家栽培のこごみを使ったオイルベースのスパゲッティ。茹で上がると、独特のもちもち感がある生パスタを使っているのが一番のポイント。小麦の麺のおいしさを存分に味わえます。また、南足柄産のブランド牛・相州牛もこの店の名物。ひと月に2頭ほどしか出荷されないという少量生産のため、都内でも扱っているのは数軒しかないという希少な牛肉です。パスタなら「相州牛のボロネーゼ」、ディナーの前菜では「相州牛のカルパッチョ」をぜひ味わって。",
+          "zh": "店主露木庆典出身神奈川县。因此主打使用本地神奈川的食材和老家南足柄郡采摘的蔬菜、山菜。紧邻东京的神奈川县是自然丰富的食材产地。相模湾的鱼、在牧场悠然饲养的名牌肉等种类丰富的食材，连专业人士也刮目相看。本次介绍的是用自家栽培的荚果蕨做的油基底意面。最大的亮点是使用煮熟后会带有独特软糯口感的新鲜意面，能充分品味小麦面条的美味。此外，南足柄产的名牌牛\"相州牛\"也是这家店的招牌。据说每月只出栏约2头，产量极少，在都内也只有几家店经营这种稀有牛肉。意面的话一定要尝尝\"相州牛肉酱面\"，晚餐前菜则一定要尝\"相州牛薄切生牛肉\"。",
+          "en": "Owner Tsuyuki Yoshinori is from Kanagawa, so the menu leads with local Kanagawa ingredients and vegetables and wild greens from his family's fields in Minami-Ashigara. Neighboring Tokyo, Kanagawa is a rich source of natural food: fish from Sagami Bay, brand beef raised lazily on ranches — a variety that earns pros' respect. Here he serves an oil-based spaghetti with home-grown kogomi (ostrich fern); the key is fresh pasta with a distinct chewy bite once boiled, letting the wheat shine. Also famous is \"Soshu beef,\" the brand beef of Minami-Ashigara — only about two head shipped a month, so rare that only a few Tokyo restaurants carry it. Try the \"Soshu beef bolognese\" with pasta, or the \"Soshu beef carpaccio\" as a dinner starter.",
+          "ko": "주인장 츠유키 요시노리 씨는 가나가와현 출신. 그래서 지역 가나가와의 식자재와 본가가 있는 미나미아시가라군에서 딴 채소와 산나물을 메인으로 사용해요. 도쿄의 옆, 가나가와현은 자연이 풍요로운 식자재의 산지. 사가미만의 생선이나 목장에서 여유롭게 키운 명품 고기 등 버라이어티 풍부한 식자재에 전문가도 눈여겨봐요. 이번에 소개하는 건 직접 재배한 코고미를 쓴 오일 베이스 스파게티. 삶으면 독특한 쫀득함이 있는 생파스타를 쓰는 게 가장 큰 포인트. 밀가루 면의 맛을 마음껏 즐길 수 있어요. 또 미나미아시가라산 브랜드 소 '소슈우'도 이 가게의 명물. 한 달에 2마리쯤만 출하되는 소량 생산이라 도내에서도 취급하는 곳이 몇 곳뿐인 희소한 소고기예요. 파스타라면 '소슈우 불로네제', 디너 전채에서는 '소슈우 카르파초'를 꼭 맛보세요."
+        },
+        "hours_i18n": {
+          "ja": "水～日12:00～14:00／火～日17:00～22:00、月曜休（月曜祝日は翌火曜休）／祝日の昼営業・臨時休業は要確認",
+          "zh": "周三至日12:00–14:00／周二至日17:00–22:00，周一休（周一遇节假日则次日休）；节假日午餐及临时休息请确认",
+          "en": "Wed–Sun 12:00–14:00 / Tue–Sun 17:00–22:00; closed Mon (Tue instead when Mon is a holiday). Confirm holiday lunch and irregular closures.",
+          "ko": "수~일 12:00~14:00 / 화~일 17:00~22:00, 월 휴무(월요일 공휴일이면 화요일 휴무). 공휴일 점심 및 임시 휴무 확인 필요."
+        },
+        "address": "東京都足立区千住3-35-1",
+        "menu": [
+          {
+            "item": "前菜盛り6種",
+            "cover": "../images/観光地/osteria YOSHI.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "おまかせ前菜盛り",
+            "cover": "../images/観光地/osteria YOSHI.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "バーニャカウダ",
+            "cover": "../images/観光地/osteria YOSHI.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://osteria-yoshi.foodre.jp/",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "相州牛炙りカルパッチョ",
+            "cover": "../images/観光地/osteria YOSHI.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://osteria-yoshi.foodre.jp/",
+            "verifiedAt": "2026-12-07"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "前菜盛り6種",
+            "zh": "前菜六种拼盘",
+            "en": "Appetizer platter (6 kinds)",
+            "ko": "전채 6종 모둠"
+          },
+          {
+            "ja": "おまかせ前菜盛り",
+            "zh": "主厨精选前菜拼盘",
+            "en": "Chef's appetizer platter",
+            "ko": "오마카세 전채 모둠"
+          },
+          {
+            "ja": "バーニャカウダ",
+            "zh": "巴尼亚卡乌达（意式蔬菜蘸酱）",
+            "en": "Bagna càuda",
+            "ko": "바냐카우다"
+          },
+          {
+            "ja": "相州牛炙りカルパッチョ",
+            "zh": "相州牛炙烤卡帕乔",
+            "en": "Seared Soshu beef carpaccio",
+            "ko": "겉을 구운 소슈규 카르파초"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "公式案内では火曜ランチ休。予約可。金・土・日・祝・祝前日は飲み放題以外で1人ドリンク3杯以上またはワインボトルの注文条件が掲載されている。喫煙可の掲載あり。現行条件・仕入れによるメニュー・価格は来店前に確認。",
+            "i18n": {
+              "ja": "公式案内では火曜ランチ休。予約可。金・土・日・祝・祝前日は飲み放題以外で1人ドリンク3杯以上またはワインボトルの注文条件が掲載されている。喫煙可の掲載あり。現行条件・仕入れによるメニュー・価格は来店前に確認。",
+              "zh": "官网说明周二无午餐。可预约；公开店家资料列周五至日、节假日及前一天，除畅饮套餐外，每人需点至少3杯饮品或点整瓶葡萄酒。另有允许吸烟的说明，具体条件、当日菜单及现价请提前确认。",
+              "en": "Official listing excludes Tuesday lunch. Reservations available. The store listing states a minimum of three drinks per person or a wine bottle on Fri–Sun, holidays and holiday eves, except all-you-can-drink plans; smoking is listed as permitted. Confirm current conditions, seasonal menu and prices.",
+              "ko": "공식 안내상 화요일 점심 휴무. 예약 가능. 매장 안내상 금~일·공휴일·전날은 무제한 음료 코스 외에 1인 음료 3잔 이상 또는 와인 한 병 주문 조건이 있다. 흡연 가능으로 안내되며 현재 조건·메뉴·가격은 방문 전 확인."
+            }
+          },
+          {
+            "text": "バーニャカウダと相州牛炙りカルパッチョは公式メニュー掲載品。公式サイトと店舗掲載の食べログでは税込・税抜の表記が異なるため、価格は未確定。前菜盛りの内容や当日の提供状況も要確認。",
+            "i18n": {
+              "ja": "バーニャカウダと相州牛炙りカルパッチョは公式メニュー掲載品。公式サイトと店舗掲載の食べログでは税込・税抜の表記が異なるため、価格は未確定。前菜盛りの内容や当日の提供状況も要確認。",
+              "zh": "官方菜单列有意式蔬菜蘸酱及相州牛炙烤卡帕乔。官网与店家食べログ菜单的含税、未税标注不一致，价格暂不确定；前菜拼盘组成及当日供应也需确认。",
+              "en": "Bagna cauda and seared Soshu beef carpaccio are listed on the official menu. Tax-inclusive and tax-exclusive labels conflict between the official site and store-managed Tabelog menu, so prices are unconfirmed. Confirm appetizer assortment and daily availability.",
+              "ko": "바냐카우다와 겉을 구운 소슈규 카르파초는 공식 메뉴에 기재되어 있다. 공식 사이트와 매장 타베로그 메뉴의 세금 포함·별도 표기가 달라 가격은 미확정. 전채 모둠 구성과 당일 제공 여부도 확인 필요."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 467,
+      "name": "寿司と炭火 大地",
+      "before": {
+        "name": "寿司と炭火 大地",
+        "coord": [
+          35.76115,
+          139.8267
+        ],
+        "dist": "JR常磐線・東京メトロ千代田線綾瀬駅東口から徒歩約3分",
+        "desc": "カジュアルでモダンな雰囲気とスタッフの朗らかな接客がそうさせるのか、お品書きを見るまでは創作和食店のような趣。実際は生けすを備え、締めたての活魚を使った本格的な江戸前寿司が楽しめるお店です。ネタとのバランスを熟考して吟味したという米は、山形県産の雪若丸。しっかりとした粒感が特徴です。さらに、江戸前の寿司職人たちが絶大な信頼をおく老舗醸造の合わせ酢でシャリを仕上げています。そのまま食べられるように、ネタごとに塩や煮切り醤油をほどこすひと手間を惜しみません。たとえば塩だけでも藻塩、岩塩、雪塩など数種類を使い分けるこだわりようです。日本酒のラインナップは常時30種ほどあり、人気の３種飲み比べセットも充実。「甘口から辛口まで味わいが異なるものを組み合わせているので、どんなタイプが好みなのかを知るきっかけにもなります」と、渡邊店長。日本酒談義のさなか、寿司だけではなく炭火焼きも二枚看板で、さらに肌寒い時期から登場するおでんも人気と聞けば、ますます足を運ぶ機会が増えそうです。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "drink"
+        ],
+        "image": "../images/観光地/寿司と炭火 大地.jpg",
+        "hours": "16:00～翌0:00（料理LO23:00、ドリンクLO23:30）、定休日なし",
+        "name_i18n": {
+          "ja": "寿司と炭火 大地",
+          "zh": "寿司与炭火 大地",
+          "en": "Sushi to Sumibi Daichi",
+          "ko": "스시토 숌비 다이치"
+        },
+        "desc_i18n": {
+          "ja": "カジュアルでモダンな雰囲気とスタッフの朗らかな接客がそうさせるのか、お品書きを見るまでは創作和食店のような趣。実際は生けすを備え、締めたての活魚を使った本格的な江戸前寿司が楽しめるお店です。ネタとのバランスを熟考して吟味したという米は、山形県産の雪若丸。しっかりとした粒感が特徴です。さらに、江戸前の寿司職人たちが絶大な信頼をおく老舗醸造の合わせ酢でシャリを仕上げています。そのまま食べられるように、ネタごとに塩や煮切り醤油をほどこすひと手間を惜しみません。たとえば塩だけでも藻塩、岩塩、雪塩など数種類を使い分けるこだわりようです。日本酒のラインナップは常時30種ほどあり、人気の３種飲み比べセットも充実。「甘口から辛口まで味わいが異なるものを組み合わせているので、どんなタイプが好みなのかを知るきっかけにもなります」と、渡邊店長。日本酒談義のさなか、寿司だけではなく炭火焼きも二枚看板で、さらに肌寒い時期から登場するおでんも人気と聞けば、ますます足を運ぶ機会が増えそうです。",
+          "zh": "轻松摩登的氛围和店员明朗的接待，让这家店在看菜单之前像是一家创作和食店。实际上店里备有活鱼池，能品尝到使用刚处理好的活鱼的正宗江户前寿司。与鱼料平衡仔细斟酌过的大米选用山形县产雪若丸，颗粒感扎实是其特征。醋饭则用江户前寿司职人们极为信赖的老字号酿造混合醋。为了能直接入口，每种鱼料都毫不吝啬地施以盐或煮切酱油。光是盐就分藻盐、岩盐、雪盐等好几种，讲究至极。日本酒常备约30种，人气3种对比套装也很充实。\"把甜口到辛口风味各异的组合在一起，也是了解自己偏好的契机\"，渡边店长说。聊着日本酒的话题，寿司之外炭火烤也是另一块招牌，天冷时出场的关东煮也很有人气——这么听下来，登门的理由越来越多。",
+          "en": "With its casual-modern air and cheerful service, this place reads as a creative washoku restaurant until you see the menu. In fact it keeps a live tank, and serves proper Edomae sushi made with fish finished just before serving. The rice, chosen to balance the toppings, is Yamagata's Yukimaru, known for its firm bite. The shari is finished with a blended vinegar from a long-established brewery that Edomae sushi chefs trust implicitly. Each topping gets a practiced touch of salt or nikiri soy so it can be eaten as-is; even the salts alone — seaweed salt, rock salt, snow salt — are switched by the piece. Some 30 sakes are always on hand, with a popular three-glass comparison set. \"Pairing dry and sweet styles lets people discover their own preferences,\" says manager Watanabe. Between the sushi and the charcoal-grilled items (the other banner), plus the oden that appears as the weather cools, there's every reason to keep coming back.",
+          "ko": "캐주얼하고 모던한 분위기와 스태프의 밝은 응대 덕에 메뉴판을 보기 전까지는 창작 일식집 같은 인상. 실제로는 활어 수조를 갖추고 방금 손질한 활어로 만든 정통 에도마에 초밥을 즐길 수 있는 가게예요. 토핑과의 균형을 신중히 고른 쌀은 야마가타현산 유키마루. 단단한 식감이 특징이에요. 초밥 밥은 에도마에 초밥 장인들이 크게 신뢰하는 노포 양조의 블렌드 식초로 마무리해요. 그대로 먹을 수 있도록 토핑마다 소금이나 조림간장을 더하는 손길을 아끼지 않아요. 소금만 해도 해조소금, 암염, 설염 등 몇 종류를 구분해 쓸 정도로 깐깐해요. 일본주는 상시 30종 정도 갖추고 인기 3종 비교 세트도 충실해요. \"단맛부터 매운맛까지 맛이 다른 것을 조합해 두어 자신이 어떤 타입인지 알게 되는 계기도 돼요\"라고 와타나베 점장. 일본주 이야기를 나누는 사이, 초밥뿐 아니라 숯불구이도 양대 간판이고 쌀쌀한 계절부터 등장하는 오뎅도 인기라니 갈 일이 더 늘 것 같아요."
+        },
+        "hours_i18n": {
+          "ja": "16:00～翌0:00（料理LO23:00、ドリンクLO23:30）、定休日なし",
+          "zh": "16:00～次日0:00（餐食最后点单23:00、饮品23:30），无固定休息日",
+          "en": "16:00–midnight (food L.O. 23:00, drinks 23:30); no regular closing day",
+          "ko": "16:00~익일 0:00(음식 LO23:00, 음료 23:30), 정기 휴무 없음"
+        },
+        "address": "東京都足立区綾瀬2-24-11 ホワイトハウス101",
+        "menu": [
+          {
+            "item": "海鮮ばらちらし",
+            "cover": "../images/観光地/寿司と炭火 大地.jpg",
+            "coverRole": "shop",
+            "price": "1,620円（税込・テイクアウト）",
+            "sourceType": "official",
+            "sourceUrl": "https://sushinodaichi-ayase.owst.jp/takeouts",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "カニといくらのポテサラ",
+            "cover": "../images/観光地/寿司と炭火 大地.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "奈良漬けクリームチーズ",
+            "cover": "../images/観光地/寿司と炭火 大地.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "海鮮ばらちらし",
+            "zh": "海鲜散寿司",
+            "en": "Seafood chirashi",
+            "ko": "해산물 바라치라시"
+          },
+          {
+            "ja": "カニといくらのポテサラ",
+            "zh": "蟹肉与鲑鱼子土豆沙拉",
+            "en": "Crab & salmon roe potato salad",
+            "ko": "게와 이쿠라 포테이토 샐러드"
+          },
+          {
+            "ja": "奈良漬けクリームチーズ",
+            "zh": "奈良渍奶油芝士",
+            "en": "Nara-zuke cream cheese",
+            "ko": "나라즈케 크림치즈"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "海鮮ばらちらしは公式テイクアウト価格。高温期は持ち帰りを休止する場合あり。テラス席ペット可、席により喫煙条件が異なる。旧掲載の副菜2品は現行の価格・提供状況未確認。",
+            "i18n": {
+              "ja": "海鮮ばらちらしは公式テイクアウト価格。高温期は持ち帰りを休止する場合あり。テラス席ペット可、席により喫煙条件が異なる。旧掲載の副菜2品は現行の価格・提供状況未確認。",
+              "zh": "海鲜散寿司为官方外带报价，高温季节可能暂停外带；露台可携宠物，吸烟规则因座位而异。其余两种配菜的现价和供应尚未核实。",
+              "en": "Seafood bara-chirashi price is for official takeaway; takeaway may pause in hot weather. Pets permitted on terrace; smoking rules depend on seating. Current prices and availability of the other two sides unverified.",
+              "ko": "해산물 바라치라시는 공식 포장 가격이며 더운 시기 포장 중단 가능. 테라스 반려동물 동반 가능, 좌석별 흡연 조건 상이. 나머지 두 안주의 현행 가격·제공 여부 미확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://sushinodaichi-ayase.owst.jp/foods",
+        "https://www.hotpepper.jp/strJ001281335/food/",
+        "https://daichi100.co.jp/shop/shop_02/",
+        "https://sushinodaichi-ayase.owst.jp/map"
+      ],
+      "reason": "Direct official branch menu and company-linked Hot Pepper menu updated 2026-07-07 agree on both side dish tax-inclusive prices. Existing takeaway price preserved. Official corporate and branch access pages disagree on building name and drink LO; same street/unit and phone. Use neutral station walking time and note discrepancy; no coordinate or photo change.",
+      "after": {
+        "name": "寿司と炭火 大地",
+        "coord": [
+          35.76115,
+          139.8267
+        ],
+        "dist": "綾瀬駅から徒歩約3分",
+        "desc": "カジュアルでモダンな雰囲気とスタッフの朗らかな接客がそうさせるのか、お品書きを見るまでは創作和食店のような趣。実際は生けすを備え、締めたての活魚を使った本格的な江戸前寿司が楽しめるお店です。ネタとのバランスを熟考して吟味したという米は、山形県産の雪若丸。しっかりとした粒感が特徴です。さらに、江戸前の寿司職人たちが絶大な信頼をおく老舗醸造の合わせ酢でシャリを仕上げています。そのまま食べられるように、ネタごとに塩や煮切り醤油をほどこすひと手間を惜しみません。たとえば塩だけでも藻塩、岩塩、雪塩など数種類を使い分けるこだわりようです。日本酒のラインナップは常時30種ほどあり、人気の３種飲み比べセットも充実。「甘口から辛口まで味わいが異なるものを組み合わせているので、どんなタイプが好みなのかを知るきっかけにもなります」と、渡邊店長。日本酒談義のさなか、寿司だけではなく炭火焼きも二枚看板で、さらに肌寒い時期から登場するおでんも人気と聞けば、ますます足を運ぶ機会が増えそうです。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "drink"
+        ],
+        "image": "../images/観光地/寿司と炭火 大地.jpg",
+        "hours": "16:00～翌0:00（料理LO23:00、ドリンクLO23:30）、定休日なし",
+        "name_i18n": {
+          "ja": "寿司と炭火 大地",
+          "zh": "寿司与炭火 大地",
+          "en": "Sushi to Sumibi Daichi",
+          "ko": "스시토 숌비 다이치"
+        },
+        "desc_i18n": {
+          "ja": "カジュアルでモダンな雰囲気とスタッフの朗らかな接客がそうさせるのか、お品書きを見るまでは創作和食店のような趣。実際は生けすを備え、締めたての活魚を使った本格的な江戸前寿司が楽しめるお店です。ネタとのバランスを熟考して吟味したという米は、山形県産の雪若丸。しっかりとした粒感が特徴です。さらに、江戸前の寿司職人たちが絶大な信頼をおく老舗醸造の合わせ酢でシャリを仕上げています。そのまま食べられるように、ネタごとに塩や煮切り醤油をほどこすひと手間を惜しみません。たとえば塩だけでも藻塩、岩塩、雪塩など数種類を使い分けるこだわりようです。日本酒のラインナップは常時30種ほどあり、人気の３種飲み比べセットも充実。「甘口から辛口まで味わいが異なるものを組み合わせているので、どんなタイプが好みなのかを知るきっかけにもなります」と、渡邊店長。日本酒談義のさなか、寿司だけではなく炭火焼きも二枚看板で、さらに肌寒い時期から登場するおでんも人気と聞けば、ますます足を運ぶ機会が増えそうです。",
+          "zh": "轻松摩登的氛围和店员明朗的接待，让这家店在看菜单之前像是一家创作和食店。实际上店里备有活鱼池，能品尝到使用刚处理好的活鱼的正宗江户前寿司。与鱼料平衡仔细斟酌过的大米选用山形县产雪若丸，颗粒感扎实是其特征。醋饭则用江户前寿司职人们极为信赖的老字号酿造混合醋。为了能直接入口，每种鱼料都毫不吝啬地施以盐或煮切酱油。光是盐就分藻盐、岩盐、雪盐等好几种，讲究至极。日本酒常备约30种，人气3种对比套装也很充实。\"把甜口到辛口风味各异的组合在一起，也是了解自己偏好的契机\"，渡边店长说。聊着日本酒的话题，寿司之外炭火烤也是另一块招牌，天冷时出场的关东煮也很有人气——这么听下来，登门的理由越来越多。",
+          "en": "With its casual-modern air and cheerful service, this place reads as a creative washoku restaurant until you see the menu. In fact it keeps a live tank, and serves proper Edomae sushi made with fish finished just before serving. The rice, chosen to balance the toppings, is Yamagata's Yukimaru, known for its firm bite. The shari is finished with a blended vinegar from a long-established brewery that Edomae sushi chefs trust implicitly. Each topping gets a practiced touch of salt or nikiri soy so it can be eaten as-is; even the salts alone — seaweed salt, rock salt, snow salt — are switched by the piece. Some 30 sakes are always on hand, with a popular three-glass comparison set. \"Pairing dry and sweet styles lets people discover their own preferences,\" says manager Watanabe. Between the sushi and the charcoal-grilled items (the other banner), plus the oden that appears as the weather cools, there's every reason to keep coming back.",
+          "ko": "캐주얼하고 모던한 분위기와 스태프의 밝은 응대 덕에 메뉴판을 보기 전까지는 창작 일식집 같은 인상. 실제로는 활어 수조를 갖추고 방금 손질한 활어로 만든 정통 에도마에 초밥을 즐길 수 있는 가게예요. 토핑과의 균형을 신중히 고른 쌀은 야마가타현산 유키마루. 단단한 식감이 특징이에요. 초밥 밥은 에도마에 초밥 장인들이 크게 신뢰하는 노포 양조의 블렌드 식초로 마무리해요. 그대로 먹을 수 있도록 토핑마다 소금이나 조림간장을 더하는 손길을 아끼지 않아요. 소금만 해도 해조소금, 암염, 설염 등 몇 종류를 구분해 쓸 정도로 깐깐해요. 일본주는 상시 30종 정도 갖추고 인기 3종 비교 세트도 충실해요. \"단맛부터 매운맛까지 맛이 다른 것을 조합해 두어 자신이 어떤 타입인지 알게 되는 계기도 돼요\"라고 와타나베 점장. 일본주 이야기를 나누는 사이, 초밥뿐 아니라 숯불구이도 양대 간판이고 쌀쌀한 계절부터 등장하는 오뎅도 인기라니 갈 일이 더 늘 것 같아요."
+        },
+        "hours_i18n": {
+          "ja": "16:00～翌0:00（料理LO23:00、ドリンクLO23:30）、定休日なし",
+          "zh": "16:00～次日0:00（餐食最后点单23:00、饮品23:30），无固定休息日",
+          "en": "16:00–midnight (food L.O. 23:00, drinks 23:30); no regular closing day",
+          "ko": "16:00~익일 0:00(음식 LO23:00, 음료 23:30), 정기 휴무 없음"
+        },
+        "address": "東京都足立区綾瀬2-24-11 ホワイトハウス101",
+        "menu": [
+          {
+            "item": "海鮮ばらちらし",
+            "cover": "../images/観光地/寿司と炭火 大地.jpg",
+            "coverRole": "shop",
+            "price": "1,620円（税込・テイクアウト）",
+            "sourceType": "official",
+            "sourceUrl": "https://sushinodaichi-ayase.owst.jp/takeouts",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "カニといくらのポテサラ",
+            "cover": "../images/観光地/寿司と炭火 大地.jpg",
+            "coverRole": "shop",
+            "price": "748円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://www.hotpepper.jp/strJ001281335/food/",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "奈良漬けクリームチーズ",
+            "cover": "../images/観光地/寿司と炭火 大地.jpg",
+            "coverRole": "shop",
+            "price": "638円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://www.hotpepper.jp/strJ001281335/food/",
+            "verifiedAt": "2026-12-07"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "海鮮ばらちらし",
+            "zh": "海鲜散寿司",
+            "en": "Seafood chirashi",
+            "ko": "해산물 바라치라시"
+          },
+          {
+            "ja": "カニといくらのポテサラ",
+            "zh": "蟹肉与鲑鱼子土豆沙拉",
+            "en": "Crab & salmon roe potato salad",
+            "ko": "게와 이쿠라 포테이토 샐러드"
+          },
+          {
+            "ja": "奈良漬けクリームチーズ",
+            "zh": "奈良渍奶油芝士",
+            "en": "Nara-zuke cream cheese",
+            "ko": "나라즈케 크림치즈"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "海鮮ばらちらしは公式テイクアウト価格。高温期は持ち帰りを休止する場合あり。副菜2品は2026年7月7日更新の店舗メニューと公式料理ページで税込価格が一致（提供・価格は変更の場合あり）。テラス席ペット可。20歳未満は禁煙席のみ。",
+            "i18n": {
+              "ja": "海鮮ばらちらしは公式テイクアウト価格。高温期は持ち帰りを休止する場合あり。副菜2品は2026年7月7日更新の店舗メニューと公式料理ページで税込価格が一致（提供・価格は変更の場合あり）。テラス席ペット可。20歳未満は禁煙席のみ。",
+              "zh": "海鲜散寿司为官方外带价，高温季节可能暂停外带。两项配菜含税价在2026年7月7日更新的商家菜单与官网一致，供应及价格可能变化。露台可携宠物，未满20岁仅可使用禁烟席。",
+              "en": "Seafood bara-chirashi is priced for official takeaway, which may pause in hot weather. Both side dish tax-inclusive prices match the official food page and the store menu updated July 7, 2026; availability and prices may change. Pets allowed on terrace; under-20s admitted only to non-smoking seats.",
+              "ko": "해산물 바라치라시는 공식 포장 가격이며 더운 시기 포장 중단 가능. 두 안주의 세금 포함 가격은 2026년 7월 7일 갱신 매장 메뉴와 공식 메뉴에서 일치하며 가격·제공은 변동 가능. 테라스 반려동물 동반 가능, 20세 미만은 금연석만 이용 가능."
+            }
+          },
+          {
+            "text": "運営会社案内では桂昇綾瀬ビル101号室・ドリンクLO23:00、店舗案内ではホワイトハウス101・ドリンクLO23:30。同じ番地・部屋番号・電話番号だが、建物名とドリンクLOは来店前に確認。",
+            "i18n": {
+              "ja": "運営会社案内では桂昇綾瀬ビル101号室・ドリンクLO23:00、店舗案内ではホワイトハウス101・ドリンクLO23:30。同じ番地・部屋番号・電話番号だが、建物名とドリンクLOは来店前に確認。",
+              "zh": "运营公司资料为桂昇綾瀬大楼101室、饮品最后点单23:00；门店资料为White House 101、饮品最后点单23:30。门牌、房号及电话一致，但楼名及饮品最后点单时间请提前确认。",
+              "en": "The operator lists Keisho Ayase Building 101 and drinks LO 23:00; the branch lists White House 101 and drinks LO 23:30. Street address, unit and phone match; confirm building name and last drink order before visiting.",
+              "ko": "운영사 안내는 게이쇼 아야세 빌딩 101호·음료 LO23:00, 매장 안내는 화이트하우스 101·음료 LO23:30. 번지·호수·전화번호는 같으나 건물명과 음료 마지막 주문 시간은 방문 전 확인."
+            }
+          }
+        ],
+        "distSource": "https://sushinodaichi-ayase.owst.jp/map"
+      }
+    }
+  ]
+}

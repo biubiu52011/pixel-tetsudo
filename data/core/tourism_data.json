@@ -32725,12 +32725,18 @@
         {
           "item": "バーニャカウダ",
           "cover": "../images/観光地/osteria YOSHI.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://osteria-yoshi.foodre.jp/",
+          "verifiedAt": "2026-12-07"
         },
         {
           "item": "相州牛炙りカルパッチョ",
           "cover": "../images/観光地/osteria YOSHI.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://osteria-yoshi.foodre.jp/",
+          "verifiedAt": "2026-12-07"
         }
       ],
       "menu_i18n": [
@@ -32755,8 +32761,8 @@
         {
           "ja": "相州牛炙りカルパッチョ",
           "zh": "相州牛炙烤卡帕乔",
-          "en": "Sagami beef seared carpaccio",
-          "ko": "소슈규 칠드 카르파초"
+          "en": "Seared Soshu beef carpaccio",
+          "ko": "겉을 구운 소슈규 카르파초"
         }
       ],
       "visitNotes": [
@@ -32767,6 +32773,15 @@
             "zh": "官网说明周二无午餐。可预约；公开店家资料列周五至日、节假日及前一天，除畅饮套餐外，每人需点至少3杯饮品或点整瓶葡萄酒。另有允许吸烟的说明，具体条件、当日菜单及现价请提前确认。",
             "en": "Official listing excludes Tuesday lunch. Reservations available. The store listing states a minimum of three drinks per person or a wine bottle on Fri–Sun, holidays and holiday eves, except all-you-can-drink plans; smoking is listed as permitted. Confirm current conditions, seasonal menu and prices.",
             "ko": "공식 안내상 화요일 점심 휴무. 예약 가능. 매장 안내상 금~일·공휴일·전날은 무제한 음료 코스 외에 1인 음료 3잔 이상 또는 와인 한 병 주문 조건이 있다. 흡연 가능으로 안내되며 현재 조건·메뉴·가격은 방문 전 확인."
+          }
+        },
+        {
+          "text": "バーニャカウダと相州牛炙りカルパッチョは公式メニュー掲載品。公式サイトと店舗掲載の食べログでは税込・税抜の表記が異なるため、価格は未確定。前菜盛りの内容や当日の提供状況も要確認。",
+          "i18n": {
+            "ja": "バーニャカウダと相州牛炙りカルパッチョは公式メニュー掲載品。公式サイトと店舗掲載の食べログでは税込・税抜の表記が異なるため、価格は未確定。前菜盛りの内容や当日の提供状況も要確認。",
+            "zh": "官方菜单列有意式蔬菜蘸酱及相州牛炙烤卡帕乔。官网与店家食べログ菜单的含税、未税标注不一致，价格暂不确定；前菜拼盘组成及当日供应也需确认。",
+            "en": "Bagna cauda and seared Soshu beef carpaccio are listed on the official menu. Tax-inclusive and tax-exclusive labels conflict between the official site and store-managed Tabelog menu, so prices are unconfirmed. Confirm appetizer assortment and daily availability.",
+            "ko": "바냐카우다와 겉을 구운 소슈규 카르파초는 공식 메뉴에 기재되어 있다. 공식 사이트와 매장 타베로그 메뉴의 세금 포함·별도 표기가 달라 가격은 미확정. 전채 모둠 구성과 당일 제공 여부도 확인 필요."
           }
         }
       ]
@@ -34023,7 +34038,7 @@
         35.76115,
         139.8267
       ],
-      "dist": "JR常磐線・東京メトロ千代田線綾瀬駅東口から徒歩約3分",
+      "dist": "綾瀬駅から徒歩約3分",
       "desc": "カジュアルでモダンな雰囲気とスタッフの朗らかな接客がそうさせるのか、お品書きを見るまでは創作和食店のような趣。実際は生けすを備え、締めたての活魚を使った本格的な江戸前寿司が楽しめるお店です。ネタとのバランスを熟考して吟味したという米は、山形県産の雪若丸。しっかりとした粒感が特徴です。さらに、江戸前の寿司職人たちが絶大な信頼をおく老舗醸造の合わせ酢でシャリを仕上げています。そのまま食べられるように、ネタごとに塩や煮切り醤油をほどこすひと手間を惜しみません。たとえば塩だけでも藻塩、岩塩、雪塩など数種類を使い分けるこだわりようです。日本酒のラインナップは常時30種ほどあり、人気の３種飲み比べセットも充実。「甘口から辛口まで味わいが異なるものを組み合わせているので、どんなタイプが好みなのかを知るきっかけにもなります」と、渡邊店長。日本酒談義のさなか、寿司だけではなく炭火焼きも二枚看板で、さらに肌寒い時期から登場するおでんも人気と聞けば、ますます足を運ぶ機会が増えそうです。",
       "tags": [
         "all",
@@ -34065,12 +34080,20 @@
         {
           "item": "カニといくらのポテサラ",
           "cover": "../images/観光地/寿司と炭火 大地.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "price": "748円（税込）",
+          "sourceType": "official",
+          "sourceUrl": "https://www.hotpepper.jp/strJ001281335/food/",
+          "verifiedAt": "2026-12-07"
         },
         {
           "item": "奈良漬けクリームチーズ",
           "cover": "../images/観光地/寿司と炭火 大地.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "price": "638円（税込）",
+          "sourceType": "official",
+          "sourceUrl": "https://www.hotpepper.jp/strJ001281335/food/",
+          "verifiedAt": "2026-12-07"
         }
       ],
       "menu_i18n": [
@@ -34095,15 +34118,25 @@
       ],
       "visitNotes": [
         {
-          "text": "海鮮ばらちらしは公式テイクアウト価格。高温期は持ち帰りを休止する場合あり。テラス席ペット可、席により喫煙条件が異なる。旧掲載の副菜2品は現行の価格・提供状況未確認。",
+          "text": "海鮮ばらちらしは公式テイクアウト価格。高温期は持ち帰りを休止する場合あり。副菜2品は2026年7月7日更新の店舗メニューと公式料理ページで税込価格が一致（提供・価格は変更の場合あり）。テラス席ペット可。20歳未満は禁煙席のみ。",
           "i18n": {
-            "ja": "海鮮ばらちらしは公式テイクアウト価格。高温期は持ち帰りを休止する場合あり。テラス席ペット可、席により喫煙条件が異なる。旧掲載の副菜2品は現行の価格・提供状況未確認。",
-            "zh": "海鲜散寿司为官方外带报价，高温季节可能暂停外带；露台可携宠物，吸烟规则因座位而异。其余两种配菜的现价和供应尚未核实。",
-            "en": "Seafood bara-chirashi price is for official takeaway; takeaway may pause in hot weather. Pets permitted on terrace; smoking rules depend on seating. Current prices and availability of the other two sides unverified.",
-            "ko": "해산물 바라치라시는 공식 포장 가격이며 더운 시기 포장 중단 가능. 테라스 반려동물 동반 가능, 좌석별 흡연 조건 상이. 나머지 두 안주의 현행 가격·제공 여부 미확인."
+            "ja": "海鮮ばらちらしは公式テイクアウト価格。高温期は持ち帰りを休止する場合あり。副菜2品は2026年7月7日更新の店舗メニューと公式料理ページで税込価格が一致（提供・価格は変更の場合あり）。テラス席ペット可。20歳未満は禁煙席のみ。",
+            "zh": "海鲜散寿司为官方外带价，高温季节可能暂停外带。两项配菜含税价在2026年7月7日更新的商家菜单与官网一致，供应及价格可能变化。露台可携宠物，未满20岁仅可使用禁烟席。",
+            "en": "Seafood bara-chirashi is priced for official takeaway, which may pause in hot weather. Both side dish tax-inclusive prices match the official food page and the store menu updated July 7, 2026; availability and prices may change. Pets allowed on terrace; under-20s admitted only to non-smoking seats.",
+            "ko": "해산물 바라치라시는 공식 포장 가격이며 더운 시기 포장 중단 가능. 두 안주의 세금 포함 가격은 2026년 7월 7일 갱신 매장 메뉴와 공식 메뉴에서 일치하며 가격·제공은 변동 가능. 테라스 반려동물 동반 가능, 20세 미만은 금연석만 이용 가능."
+          }
+        },
+        {
+          "text": "運営会社案内では桂昇綾瀬ビル101号室・ドリンクLO23:00、店舗案内ではホワイトハウス101・ドリンクLO23:30。同じ番地・部屋番号・電話番号だが、建物名とドリンクLOは来店前に確認。",
+          "i18n": {
+            "ja": "運営会社案内では桂昇綾瀬ビル101号室・ドリンクLO23:00、店舗案内ではホワイトハウス101・ドリンクLO23:30。同じ番地・部屋番号・電話番号だが、建物名とドリンクLOは来店前に確認。",
+            "zh": "运营公司资料为桂昇綾瀬大楼101室、饮品最后点单23:00；门店资料为White House 101、饮品最后点单23:30。门牌、房号及电话一致，但楼名及饮品最后点单时间请提前确认。",
+            "en": "The operator lists Keisho Ayase Building 101 and drinks LO 23:00; the branch lists White House 101 and drinks LO 23:30. Street address, unit and phone match; confirm building name and last drink order before visiting.",
+            "ko": "운영사 안내는 게이쇼 아야세 빌딩 101호·음료 LO23:00, 매장 안내는 화이트하우스 101·음료 LO23:30. 번지·호수·전화번호는 같으나 건물명과 음료 마지막 주문 시간은 방문 전 확인."
           }
         }
-      ]
+      ],
+      "distSource": "https://sushinodaichi-ayase.owst.jp/map"
     },
     {
       "name": "きく鮨",
