@@ -22606,17 +22606,26 @@
         {
           "item": "担々麺",
           "cover": "../images/観光地/赤坂四川飯店.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://www.sisen.jp/news/263/",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "正宗担々麺",
           "cover": "../images/観光地/赤坂四川飯店.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://www.sisen.jp/news/263/",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "ランチコース（月替わり）",
           "cover": "../images/観光地/赤坂四川飯店.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://www.tablecheck.com/ja/shops/akasakasisen/reserve",
+          "verifiedAt": "2026-12-06"
         }
       ],
       "menu_i18n": [
@@ -22641,12 +22650,12 @@
       ],
       "visitNotes": [
         {
-          "text": "月替わりランチコースは2名からの予約案内あり。料金・サービス料は最新予約ページで確認。",
+          "text": "平日の昼の予約はコースのみ、2名から（11:30〜12:00または13:00）。土日祝の昼は席のみ予約可。月替わりコースの内容・料金は時期により変動。汁あり・汁なし（黒酢入り）の担々麺は公式ランチ案内に掲載されているが、最新の単品価格は未確認。年末年始は12/28〜1/4休業と公式店舗案内に記載。",
           "i18n": {
-            "ja": "月替わりランチコースは2名からの予約案内あり。料金・サービス料は最新予約ページで確認。",
-            "zh": "月度午餐套餐有2人起订的预约条件；价格及服务费请查最新预约页。",
-            "en": "Monthly lunch course is listed for parties of two or more. Confirm current price and service charge on the reservation page.",
-            "ko": "월별 런치 코스는 2인부터 예약 안내. 최신 요금·서비스료는 예약 페이지 확인."
+            "ja": "平日の昼の予約はコースのみ、2名から（11:30〜12:00または13:00）。土日祝の昼は席のみ予約可。月替わりコースの内容・料金は時期により変動。汁あり・汁なし（黒酢入り）の担々麺は公式ランチ案内に掲載されているが、最新の単品価格は未確認。年末年始は12/28〜1/4休業と公式店舗案内に記載。",
+            "zh": "平日午餐仅接受套餐预约，2人起（11:30–12:00或13:00）；周末及节假日午餐可仅预约座位。月度套餐内容和价格随时期变化。官方午餐资料列有汤担担面和无汤黑醋担担面，但最新单点价格未核实。官网列年末年初12月28日至1月4日休息。",
+            "en": "Weekday lunch reservations are for courses only, for two or more guests (11:30–12:00 or 13:00). Seat-only lunch reservations are available on weekends and public holidays. Monthly course contents and prices vary. The official lunch notice lists soup and brothless black-vinegar dan dan noodles; current à la carte prices are unconfirmed. The official shop page lists closure from December 28 to January 4.",
+            "ko": "평일 점심 예약은 코스만 2인부터 가능(11:30~12:00 또는 13:00). 주말·공휴일 점심은 좌석만 예약 가능. 월별 코스 구성과 가격은 변동. 공식 점심 안내에 국물 있는 탄탄면과 흑초를 넣은 국물 없는 탄탄면이 있으나 최신 단품 가격은 미확인. 공식 매장 안내에 12월 28일~1월 4일 휴무로 기재."
           }
         }
       ]
