@@ -84,7 +84,7 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(data.spots.length,497);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,371);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,146);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,149);
  assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,17);
 });
 
@@ -92,7 +92,7 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
 test('batch17 official shop identity, hours and conservative prices',()=>{
  const archive=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_17.json'));
  assert.equal(archive.records.length,3);
- for(const r of archive.records){const s=find(r.after.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.menu.length,s.menu_i18n.length);assert.equal(s.fee,undefined);assert.equal(s.fee_i18n,undefined);}
+ for(const r of archive.records){const s=find(r.after.name);if(r.name==='江戸うさぎ'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_48.json')).records.find(x=>x.name===r.name);assert.deepEqual(r.after,next.before);assert.deepEqual(s,next.after);}else assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.menu.length,s.menu_i18n.length);assert.equal(s.fee,undefined);assert.equal(s.fee_i18n,undefined);}
  const b=find('ブルーボトルコーヒー 清澄白河フラッグシップカフェ'),e=find('江戸うさぎ'),k=find('寒天工房 讃岐屋');assert.ok(b.menu.every(m=>!m.price));assert.ok(e.menu.every(m=>!m.price));assert.match(e.hours,/11:00～16:30/);assert.match(k.hours,/喫茶12:00～15:30/);assert.deepEqual(k.menu.map(m=>m.price),['850円','1,350円',undefined]);assert.ok(k.menu.slice(0,2).every(m=>m.sourceType==='official'&&m.sourceUrl&&m.verifiedAt));
 });
 
@@ -231,3 +231,5 @@ test('batch45 former penguin bar closure and current shop identity',()=>{const a
 test('batch46 dated references and same-branch payment information',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_46.json'));assert.equal(a.records.length,4);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);assert.equal(s.visitNotes.length,(r.before.visitNotes||[]).length+1);}const z=find('ざわさん 北千住サンロード店');assert.deepEqual(z.menu.map(m=>m.price),['300円',undefined,undefined,undefined,undefined]);assert.match(z.visitNotes.at(-1).text,/現金不可/);for(const name of ['WAVY DUNES','Bar Sora [宇宙]','ROCK BAR 7th-chord']){const s=find(name);assert.ok(s.menu.every(m=>m.price&&m.sourceType!=='official'));assert.match(s.visitNotes.at(-1).text,/2026年2月28日/);}});
 
 test('batch47 Mametora indexed official menu and conflicting hours',()=>{const r=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_47.json')).records[0],s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu_i18n,r.before.menu_i18n);assert.deepEqual(s.menu.map(m=>m.price),['450円〜（税込）','500円〜（税込）','450円〜（税込）']);assert.ok(s.menu.every(m=>m.sourceType==='official'&&m.sourceUrl==='https://www.mametora.jp/cafe'&&m.verifiedAt==='2026-12-06'));assert.match(s.hours,/相違あり/);assert.equal(s.visitNotes.length,1);assert.equal(Object.keys(s.visitNotes[0].i18n).length,4);});
+
+test('batch48 official Ginza bread identities and Edo Usagi advance arrangement',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_48.json'));assert.equal(a.records.length,2);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu_i18n,r.before.menu_i18n);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.visitNotes.length,(r.before.visitNotes||[]).length+1);assert.equal(Object.keys(s.visitNotes.at(-1).i18n).length,4);assert.ok(s.menu.every(m=>m.price===undefined));}const k=find('銀座木村家本店');assert.ok(k.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.verifiedAt));assert.match(k.visitNotes.at(-1).text,/2026年4月4日/);const e=find('江戸うさぎ');assert.equal(e.menu[1].sourceType,'official');assert.ok(e.menu.filter((m,i)=>i!==1).every(m=>m.sourceType!=='official'));assert.match(e.visitNotes.at(-1).text,/事前連絡が必要/);});

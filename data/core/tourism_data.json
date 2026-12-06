@@ -13445,11 +13445,17 @@
       "menu": [
         {
           "item": "桜あんぱん",
-          "img": "../images/料理/銀座木村家本店_90_桜あんぱん.jpg"
+          "img": "../images/料理/銀座木村家本店_90_桜あんぱん.jpg",
+          "sourceType": "official",
+          "sourceUrl": "https://www.kimuraya-sohonten.co.jp/collections/ginza_store_items/detail/1",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "酒種チーズクリーム",
-          "img": "../images/料理/銀座木村家本店_91_酒種チーズクリーム.jpg"
+          "img": "../images/料理/銀座木村家本店_91_酒種チーズクリーム.jpg",
+          "sourceType": "official",
+          "sourceUrl": "https://www.kimuraya-sohonten.co.jp/collections/ginza_store_items/detail/6",
+          "verifiedAt": "2026-12-06"
         }
       ],
       "menu_i18n": [
@@ -13464,6 +13470,17 @@
           "zh": "酒种芝士奶油包",
           "en": "Sakadane cheese cream",
           "ko": "사카다네 치즈크림"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "2026年4月4日のブランド統合で1階売場は「木村屋總本店 銀座本店」に改称。1階10:00～20:00、銀座駅A9出口すぐ。店舗掲載では12月31日・1月1日休、予約不可、持ち帰り可。酒種 桜・酒種チーズクリームは銀座本店公式商品情報で確認済み。店頭価格・在庫は未確認。2階以上の喫茶・レストランは別の営業時間。",
+          "i18n": {
+            "ja": "2026年4月4日のブランド統合で1階売場は「木村屋總本店 銀座本店」に改称。1階10:00～20:00、銀座駅A9出口すぐ。店舗掲載では12月31日・1月1日休、予約不可、持ち帰り可。酒種 桜・酒種チーズクリームは銀座本店公式商品情報で確認済み。店頭価格・在庫は未確認。2階以上の喫茶・レストランは別の営業時間。",
+            "zh": "2026年4月4日品牌整合后，1楼卖场改称「木村屋總本店 銀座本店」。1楼10:00–20:00，银座站A9出口即到。店铺资料列12月31日及1月1日休、不接受预约、可外带。樱花豆沙包及酒种芝士奶油包已在银座总店官方商品页核验，店头价格及库存未确认。2楼及以上餐饮营业时间另计。",
+            "en": "Following the April 4, 2026 brand integration, the ground-floor bakery is named Kimuraya Sohonten Ginza Main Store. Open 10:00–20:00, by Ginza exit A9. The store listing states closed Dec 31 and Jan 1, no reservations, takeaway available. Both bread items are confirmed by the official Ginza product pages; shop prices and stock are unconfirmed. Upper-floor restaurants have separate hours.",
+            "ko": "2026년 4월 4일 브랜드 통합으로 1층 매장은 '木村屋總本店 銀座本店'으로 변경. 1층 10:00~20:00, 긴자역 A9 출구 바로 앞. 점포 정보상 12월 31일·1월 1일 휴무, 예약 불가, 포장 가능. 두 빵은 긴자 본점 공식 상품 정보에서 확인했으며 매장 가격·재고는 미확인. 상층 카페·식당의 영업시간은 별도."
+          }
         }
       ]
     },
@@ -18893,7 +18910,10 @@
         {
           "item": "東京ごまだれ餅（16個入り）",
           "cover": "../images/観光地/江戸うさぎ.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://edousagi.com/?pid=155837685",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "妖怪いちご＆あんず大福（6個入り）",
@@ -18919,6 +18939,17 @@
           "zh": "妖怪草莓&杏子大福（6个装）",
           "en": "Yokai Strawberry & Apricot Daifuku (6 pcs)",
           "ko": "요카이 딸기&살구 다이후쿠(6개입)"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "東京ごまだれ餅（16個入）は通常店頭販売していないため、店舗購入希望時は事前連絡が必要（公式商品情報）。店頭価格は未確認。妖怪フルーツ大福は季節・在庫により変動し、6個セットとフルーツあんみつの店頭提供・価格は未確認。",
+          "i18n": {
+            "ja": "東京ごまだれ餅（16個入）は通常店頭販売していないため、店舗購入希望時は事前連絡が必要（公式商品情報）。店頭価格は未確認。妖怪フルーツ大福は季節・在庫により変動し、6個セットとフルーツあんみつの店頭提供・価格は未確認。",
+            "zh": "东京芝麻酱麻糬（16个装）通常不在店头销售，如需到店购买须提前联系备货（官方商品信息）。店头价格未核实。妖怪水果大福随季节及库存变化，6个装组合和水果馅蜜的店内供应及价格尚未确认。",
+            "en": "The 16-piece Tokyo sesame-sauce mochi is not normally sold at the shop; contact the store in advance to arrange an in-person purchase (official product information). In-store price unconfirmed. Seasonal fruit daifuku availability varies; in-store availability and prices of the six-piece set and fruit anmitsu remain unconfirmed.",
+            "ko": "도쿄 참깨소스 모찌(16개입)는 일반 매장 판매 상품이 아니므로 매장 구매 시 사전 연락 필요(공식 상품 정보). 매장 가격은 미확인. 요괴 과일 다이후쿠는 계절·재고에 따라 변동하며 6개 세트와 과일 안미츠의 매장 판매 여부·가격은 미확인."
+          }
         }
       ]
     },
