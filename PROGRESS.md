@@ -4,6 +4,18 @@
 
 # Pixel Tetsudo 工程进度
 
+### 2026-12-07 — 观光内容治理第六批（入谷・栗原・鹿浜・扇）
+
+- 更新8处低信息量寺社四语介绍及16条指南。按区史、郷土博物馆和神社官网明确鹿浜狮子舞四社轮流奉纳、历史遗物与公开范围的区别、足立姬等传说的性质。三套数据一致性、字段白名单与四语完整性断言通过；现有JPEG文件8/8，未验收图片实际主题和浏览器渲染。保留基本信息、坐标、地图及页面。第五批f60609e CI/CD成功。
+- 南光寺 — https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-toneri.html https://www.tesshow.jp/adachi/temple_iriya_nanko.html https://www.city.adachi.tokyo.jp/bunka/chiikibunka/bunkazai_iriyakohun.html
+- 栗原氷川神社 — https://tesshow.jp/adachi/shrine_kurihara_hikawa.html https://goshuin.net/hikawa-kurihara/
+- 満願寺 — https://adeac.jp/adachi-city-kusei-lib/texthtml/d00010/ct000543/ht002330 https://goshuin.net/hikawa-kurihara/
+- 宮城氷川神社 — https://www.hikawajinja.com/miyagi.html https://tme-adachi.com/kohoku/archives/chizu/13
+- 島氷川神社 — https://www.hikawajinja.com/sima.html https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-s-shishimai.html https://www.adachi-asahi.jp/?p=21380
+- 扇 三嶋神社 — https://tesshow.jp/adachi/shrine_ogi_mishima.html https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-nishiarai.html
+- 熊野神社 — https://adeac.jp/adachi-city-kusei-lib/texthtml/d00010/ct000543/ht002210 https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-nishiarai.html
+- 本木御嶽神社 — https://adeac.jp/adachi-city-kusei-lib/texthtml/d100020/ct000558/ht004830 https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-nishiarai.html
+
 ### 2026-12-07 — 观光内容治理第五批（梅島・本木・扇・江北）
 
 - 更新9处原仅有交通提示的景点四语介绍及18条指南；区史、官方观光协会、地域学习中心与地方史资料交叉核对，区分传说与史实、内部参观与外观。中曽根神社明确城郭不存，本木氷川神社保留年代异说。三套数据一致性、字段范围与四语数量断言通过；现存JPEG文件9/9，未验证图片主题及实机渲染。保留地图及基本信息。上批ad2ef78 CI/CD成功。
