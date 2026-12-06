@@ -4,6 +4,19 @@
 
 # Pixel Tetsudo 工程进度
 
+### 2026-12-07 — 观光内容治理第五批（梅島・本木・扇・江北）
+
+- 更新9处原仅有交通提示的景点四语介绍及18条指南；区史、官方观光协会、地域学习中心与地方史资料交叉核对，区分传说与史实、内部参观与外观。中曽根神社明确城郭不存，本木氷川神社保留年代异说。三套数据一致性、字段范围与四语数量断言通过；现存JPEG文件9/9，未验证图片主题及实机渲染。保留地图及基本信息。上批ad2ef78 CI/CD成功。
+- 小右衛門稲荷神社 — https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-kaihatsusha.html https://www.adachi-asahi.jp/?p=6146
+- 中曽根神社 — https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-chibashi.html https://www.adachi-asahi.jp/?p=17471
+- 善立寺 — https://tesshow.jp/adachi/temple_umeda_zenritsu.html https://www.nichiren.or.jp/temple/map/kanto/tokyo/adachi-ku/
+- 本木氷川神社 — https://tesshow.jp/adachi/shrine_motoki_hikawa.html
+- 瑞応寺 — https://adeac.jp/adachi-city-kusei-lib/texthtml/d00010/ct000543/ht002320 https://adeac.jp/adachi-city-kusei-lib/texthtml/d100020/ct000558/ht005570
+- 恵明寺 — https://www.adachikanko.net/spot/id-053 https://adeac.jp/adachi-city-kusei-lib/texthtml/d00010/ct000543/ht002340 https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-kohoku.html
+- 高砂神社 — https://tesshow.jp/adachi/shrine_adachi_takasago.html https://www.adachi-asahi.jp/?p=29422
+- 梅島天満宮 — https://tesshow.jp/adachi/shrine_umejima_tenman.html https://adeac.jp/adachi-city-kusei-lib/texthtml/d100050/ct000561/ht000040
+- 江北氷川神社 — https://tme-adachi.com/kohoku/archives/chizu/14 https://tesshow.jp/adachi/shrine_kohoku_hikawa.html
+
 ### 2026-12-07 — 公园范围第二批 MAP-PARK-02（PARTIAL）
 
 - 新增大橋公園、大谷田公園、都立東綾瀬公園真实 OSM 范围（2 Polygon、1 MultiPolygon），官方身份和原坐标落点一致；东綾瀬面积差约4.2%，其余两处未核验官方面积。原坐标、图文不变；排除范围/坐标冲突及施工中的公园。同步三份数据、缓存键及七页指纹，附审计记录。

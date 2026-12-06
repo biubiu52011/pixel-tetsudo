@@ -7598,7 +7598,7 @@
         139.79988
       ],
       "dist": "7 min walk",
-      "desc": "梅島にある小右衛門稲荷神社。名前に人の名を残す稲荷神社で、地域の鎮守として祀られている。",
+      "desc": "江戸時代に渡辺小右衛門らが開発した小右衛門新田の鎮守として伝わる稲荷神社。倉稲魂命を祀り、梅島の新田開発の歴史を伝える。",
       "tags": [
         "all",
         "shrine"
@@ -7608,7 +7608,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「梅島駅」から 徒歩7分"
+        "境内には小右衛門富士と呼ばれる富士塚がある。登拝の可否は現地の案内に従う。",
+        "隣接する墓地には新田開発者の墓が記録されている。墓参者を尊重し、公開範囲を確認する。"
       ],
       "name_i18n": {
         "ja": "小右衛門稲荷神社",
@@ -7617,10 +7618,10 @@
         "ko": "코에몬 이나리 신사"
       },
       "desc_i18n": {
-        "ja": "梅島にある小右衛門稲荷神社。名前に人の名を残す稲荷神社で、地域の鎮守として祀られている。",
-        "zh": "位于梅岛的小右卫门稲荷神社。神社名中留有人名的稻荷神社，作为地区守护神社被祭祀。",
-        "en": "Koemon Inari Shrine in Umejima keeps a personal name in its title; an Inari shrine venerated as the local guardian.",
-        "ko": "우메지마에 있는 코에몬 이나리 신사. 이름에 사람 이름이 남아 있는 이나리 신사로 지역의 수호신으로 모셔져요."
+        "ja": "江戸時代に渡辺小右衛門らが開発した小右衛門新田の鎮守として伝わる稲荷神社。倉稲魂命を祀り、梅島の新田開発の歴史を伝える。",
+        "zh": "相传是江户时代渡边小右卫门等人开垦的小右卫门新田的镇守神社，供奉仓稻魂命，见证梅岛的农地开发史。",
+        "en": "An Inari shrine traditionally associated with the agricultural settlement developed by Watanabe Koemon and others in the Edo period. It enshrines Ukanomitama and recalls Umejima's rural origins.",
+        "ko": "에도 시대 와타나베 고에몬 등이 개간한 고에몬 신덴의 수호 신사로 전해진다. 우카노미타마를 모시며 우메지마의 개간 역사를 전한다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -7642,16 +7643,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「梅島駅」から 徒歩7分"
+          "境内には小右衛門富士と呼ばれる富士塚がある。登拝の可否は現地の案内に従う。",
+          "隣接する墓地には新田開発者の墓が記録されている。墓参者を尊重し、公開範囲を確認する。"
         ],
         "zh": [
-          "梅島站步行7分钟"
+          "境内有称为小右卫门富士的富士塚，能否登拜以现场指引为准。",
+          "相邻墓地有新田开垦者墓碑的记载；请尊重祭扫者并确认公开范围。"
         ],
         "en": [
-          "7 min walk from 梅島 Station"
+          "The grounds contain a miniature Fuji mound called Koemon Fuji; follow local rules on climbing it.",
+          "Historical records identify the settlement founder's grave in the adjoining cemetery; respect mourners and confirm access."
         ],
         "ko": [
-          "梅島역에서 도보 7분"
+          "경내에 고에몬 후지라는 후지즈카가 있다. 등반 가능 여부는 현장 안내를 따른다.",
+          "인접 묘역에는 개간자의 묘가 기록되어 있다. 성묘객을 배려하고 공개 범위를 확인한다."
         ]
       },
       "address": "東京都足立区梅島2-24-23"
@@ -7663,7 +7668,7 @@
         139.78545
       ],
       "dist": "16 min walk",
-      "desc": "本木にある中曽根神社。住宅街に溶け込み、地域の守り神として暮らしに寄り添う。",
+      "desc": "戦国時代に武蔵千葉氏の拠点だった渕江城（中曽根城）の跡地にある神社。千葉氏の守護神を祀った妙見社の流れを伝える。",
       "tags": [
         "all",
         "shrine"
@@ -7673,7 +7678,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「梅島駅」から 徒歩16分"
+        "城郭は現存しない。足立区の史跡資料を参照しながら、かつての城の位置と武蔵千葉氏の歴史をたどれる。",
+        "境内には大きなイチョウがあり、地域の歴史を感じられる。社殿や樹木の見学は参拝の妨げにならない範囲で行う。"
       ],
       "name_i18n": {
         "ja": "中曽根神社",
@@ -7682,10 +7688,10 @@
         "ko": "나카소네 신사"
       },
       "desc_i18n": {
-        "ja": "本木にある中曽根神社。住宅街に溶け込み、地域の守り神として暮らしに寄り添う。",
-        "zh": "位于本木的中曽根神社。融入住宅区，作为地区的守护神贴近人们的生活。",
-        "en": "Nakasone Shrine in Motoki blends into the residential area, close to daily life as the local guardian.",
-        "ko": "모토키에 있는 나카소네 신사. 주택가에 자연스럽게 어우러져 지역의 수호신으로 일상에 다가서요."
+        "ja": "戦国時代に武蔵千葉氏の拠点だった渕江城（中曽根城）の跡地にある神社。千葉氏の守護神を祀った妙見社の流れを伝える。",
+        "zh": "位于战国时代武藏千叶氏据点渊江城（中曾根城）的遗址一带，承袭供奉千叶氏守护神的妙见社历史。",
+        "en": "A shrine on the site of Fuchie (Nakasone) Castle, a stronghold of the Musashi Chiba clan during the Warring States period. It continues the tradition of the clan's Myoken shrine.",
+        "ko": "전국 시대 무사시 지바씨의 거점인 후치에성(나카소네성) 터에 있는 신사로, 가문의 수호신을 모셨던 묘켄사의 전통을 잇는다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -7707,16 +7713,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「梅島駅」から 徒歩16分"
+          "城郭は現存しない。足立区の史跡資料を参照しながら、かつての城の位置と武蔵千葉氏の歴史をたどれる。",
+          "境内には大きなイチョウがあり、地域の歴史を感じられる。社殿や樹木の見学は参拝の妨げにならない範囲で行う。"
         ],
         "zh": [
-          "梅島站步行16分钟"
+          "城郭已不存，可结合足立区史迹资料了解昔日城址与武藏千叶氏历史。",
+          "境内有高大的银杏树，可感受地方历史；观察建筑及树木时不要妨碍参拜。"
         ],
         "en": [
-          "16 min walk from 梅島 Station"
+          "The castle no longer stands; ward heritage records help explain its location and the history of the Musashi Chiba clan.",
+          "A large ginkgo stands in the grounds; observe the buildings and tree without obstructing worshippers."
         ],
         "ko": [
-          "梅島역에서 도보 16분"
+          "성곽은 남아 있지 않다. 구의 사적 자료를 참고하여 옛 성의 위치와 무사시 지바씨의 역사를 살펴볼 수 있다.",
+          "경내에 큰 은행나무가 있다. 참배에 방해되지 않도록 건물과 나무를 관찰한다."
         ]
       },
       "address": "東京都足立区本木2-5-7"
@@ -7794,7 +7804,7 @@
         139.79906
       ],
       "dist": "12 min walk",
-      "desc": "足立区梅田にある日蓮宗の寺。大光山と号し、古くから地域に伝わる由緒ある御堂。",
+      "desc": "1468年の草創と伝わる日蓮宗寺院。三河から江戸へ移り、江戸時代には身延山久遠寺末の触頭を務め、1950年に梅田へ移転した。",
       "tags": [
         "all",
         "shrine",
@@ -7805,7 +7815,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「五反野駅」から 徒歩12分"
+        "江戸時代には瑞輪寺・宗延寺と並ぶ三大触頭の一つで、宗派の寺院組織を支えた歴史がある。",
+        "山門や本堂の外観を通して寺の現在の姿を見られる。堂内拝観や墓所への立入りは寺に確認する。"
       ],
       "name_i18n": {
         "ja": "善立寺",
@@ -7814,10 +7825,10 @@
         "ko": "젠류지"
       },
       "desc_i18n": {
-        "ja": "足立区梅田にある日蓮宗の寺。大光山と号し、古くから地域に伝わる由緒ある御堂。",
-        "zh": "位于足立区梅田的日莲宗寺院。山号大光山，是历史悠久的当地佛堂。",
-        "en": "A Nichiren-sect temple in Umeda, Adachi Ward, titled Daikozan, a historic local hall.",
-        "ko": "아다치구 우메다에 있는 니치렌종 사찰. 다이코쿠산이라 하며 오랜 역사를 지닌 지역 법당이다."
+        "ja": "1468年の草創と伝わる日蓮宗寺院。三河から江戸へ移り、江戸時代には身延山久遠寺末の触頭を務め、1950年に梅田へ移転した。",
+        "zh": "相传始创于1468年的日莲宗寺院，从三河迁至江户，江户时代担任身延山久远寺末寺的触头（管理寺院），1950年迁至梅田。",
+        "en": "A Nichiren temple traditionally founded in 1468, relocated from Mikawa to Edo. It served as an administrative head temple under Minobusan Kuonji in the Edo period and moved to Umeda in 1950.",
+        "ko": "1468년에 창건되었다고 전해지는 니치렌종 사찰이다. 미카와에서 에도로 이전해 에도 시대에는 미노부산 구온지 말사의 관리 사찰을 맡았으며 1950년 우메다로 옮겼다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -7839,16 +7850,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「五反野駅」から 徒歩12分"
+          "江戸時代には瑞輪寺・宗延寺と並ぶ三大触頭の一つで、宗派の寺院組織を支えた歴史がある。",
+          "山門や本堂の外観を通して寺の現在の姿を見られる。堂内拝観や墓所への立入りは寺に確認する。"
         ],
         "zh": [
-          "五反野站步行12分钟"
+          "江户时代与瑞轮寺、宗延寺并称三大触头，承担宗派寺院组织的管理职能。",
+          "可从山门及本堂外观了解寺院现貌；入堂或参观墓地须向寺院确认。"
         ],
         "en": [
-          "12 min walk from 五反野 Station"
+          "Together with Zuirinji and Soenji, it was one of three major administrative temples supporting the sect in Edo.",
+          "Observe the present gate and main hall from accessible areas; ask before entering halls or the cemetery."
         ],
         "ko": [
-          "五反野역에서 도보 12분"
+          "에도 시대 즈이린지·소엔지와 함께 3대 관리 사찰 중 하나로 종파의 사찰 조직을 지원했다.",
+          "산문과 본당의 외관을 통해 현재 모습을 볼 수 있다. 당내 및 묘역 출입은 사찰에 확인한다."
         ]
       },
       "address": "東京都足立区梅田1-26-10"
@@ -7860,7 +7875,7 @@
         139.78017
       ],
       "dist": "11 min walk",
-      "desc": "本木西町に鎮座する本木氷川神社。氷川信仰を受け継ぎ、地域を見守る氏神。",
+      "desc": "旧本木村全体の鎮守として祀られてきた氷川神社。1454年創建、1709年本殿再建との伝承があるが、別の年代も伝わり、詳しい創建時期は不明である。",
       "tags": [
         "all",
         "shrine"
@@ -7870,7 +7885,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "都営日暮里・舎人ライナー「扇大橋駅」から 徒歩11分"
+        "素盞嗚尊を祭神とし、1872年に村社に定められた。江戸期の地誌にも本木村の鎮守として記載される。",
+        "鳥居、拝殿、神楽殿の外観が見どころ。祭礼や神楽の実施日は現地の案内で確認する。"
       ],
       "name_i18n": {
         "ja": "本木氷川神社",
@@ -7879,10 +7895,10 @@
         "ko": "모토키 히카와 신사"
       },
       "desc_i18n": {
-        "ja": "本木西町に鎮座する本木氷川神社。氷川信仰を受け継ぎ、地域を見守る氏神。",
-        "zh": "坐落于本木西町的本木氷川神社。传承氷川信仰，守护地区的氏神。",
-        "en": "Motoki Hikawa Shrine in Motoki Nishimachi inherits Hikawa faith as the neighborhood's watching ujigami.",
-        "ko": "모토키 니시마치에 자리한 모토키 히카와 신사. 히카와 신앙을 이어받아 지역을 지키는 우지가미예요."
+        "ja": "旧本木村全体の鎮守として祀られてきた氷川神社。1454年創建、1709年本殿再建との伝承があるが、別の年代も伝わり、詳しい創建時期は不明である。",
+        "zh": "昔日整个本木村的镇守冰川神社。相传1454年创立、1709年重建本殿，但亦有其他年代的记载，确切创立时间不详。",
+        "en": "The former guardian shrine of Motoki village. Tradition dates its founding to 1454 and sanctuary reconstruction to 1709, but other dates are recorded and its precise origins remain uncertain.",
+        "ko": "옛 모토키 마을 전체의 수호 신사다. 1454년 창건과 1709년 본전 재건이 전해지지만 다른 연대도 전해져 정확한 창건 시기는 알 수 없다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -7904,16 +7920,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "都営日暮里・舎人ライナー「扇大橋駅」から 徒歩11分"
+          "素盞嗚尊を祭神とし、1872年に村社に定められた。江戸期の地誌にも本木村の鎮守として記載される。",
+          "鳥居、拝殿、神楽殿の外観が見どころ。祭礼や神楽の実施日は現地の案内で確認する。"
         ],
         "zh": [
-          "扇大橋站步行11分钟"
+          "供奉素盏呜尊，1872年列为村社；江户时期地志亦记载其为本木村镇守。",
+          "鸟居、拜殿与神乐殿外观值得观察；祭典及神乐演出日期以现场公告为准。"
         ],
         "en": [
-          "11 min walk from 扇大橋 Station"
+          "Dedicated to Susanoo, it was designated a village shrine in 1872 and appears in Edo-period gazetteers as Motoki's guardian.",
+          "See the torii, worship hall and kagura stage from the grounds; confirm festival or performance dates locally."
         ],
         "ko": [
-          "扇大橋역에서 도보 11분"
+          "스사노오를 모시며 1872년 마을 신사로 지정되었다. 에도 시대 지리지에도 모토키의 수호 신사로 기록된다.",
+          "도리이·배전·가구라전의 외관을 살펴볼 수 있다. 제례와 공연 날짜는 현장 안내를 확인한다."
         ]
       },
       "address": "東京都足立区本木西町15-6"
@@ -7925,7 +7945,7 @@
         139.77675
       ],
       "dist": "8 min walk",
-      "desc": "足立区扇にある真言宗豊山派の寺。500年以上の歴史を持ち、夕顔観音で知られる。",
+      "desc": "1498年創建と伝わる真言宗豊山派寺院。夕顔姫の伝説にちなむ観音像を本尊とし、中世の信仰を伝える板碑が残る。",
       "tags": [
         "all",
         "shrine",
@@ -7936,7 +7956,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "都営日暮里・舎人ライナー「扇大橋駅」から 徒歩8分"
+        "足立風土記には13基の板碑が記録され、珍しい下総型の双式板碑（連碑）もある。見学可能な範囲は寺に確認する。",
+        "双式板碑の一つは夕顔姫の法名と伝わる妙円尼の供養塔ともいわれる。史実と寺伝を区別して見学したい。"
       ],
       "name_i18n": {
         "ja": "瑞応寺",
@@ -7945,10 +7966,10 @@
         "ko": "즈이오지"
       },
       "desc_i18n": {
-        "ja": "足立区扇にある真言宗豊山派の寺。500年以上の歴史を持ち、夕顔観音で知られる。",
-        "zh": "位于足立区扇的真言宗丰山派寺院。拥有500多年历史，以夕颜观音闻名。",
-        "en": "A Shingon-shu Toyoyama-school temple in Ogi, Adachi Ward, over 500 years old and known for its Yugao Kannon.",
-        "ko": "아다치구 오기에 있는 진언종 도요산파 사찰. 500년 이상의 역사를 지니며 유가오관음으로 알려져 있다."
+        "ja": "1498年創建と伝わる真言宗豊山派寺院。夕顔姫の伝説にちなむ観音像を本尊とし、中世の信仰を伝える板碑が残る。",
+        "zh": "相传1498年创建的真言宗丰山派寺院，主尊为与夕颜姬传说有关的观音像，保存反映中世信仰的板碑。",
+        "en": "A Shingon Buzan temple traditionally founded in 1498, dedicated to a Kannon image associated with the legend of Princess Yugao and preserving medieval stone memorial tablets.",
+        "ko": "1498년에 창건되었다고 전해지는 진언종 부잔파 사찰이다. 유가오 공주의 전설과 관련된 관음상을 본존으로 모시며 중세 신앙을 전하는 판비가 남아 있다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -7970,16 +7991,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "都営日暮里・舎人ライナー「扇大橋駅」から 徒歩8分"
+          "足立風土記には13基の板碑が記録され、珍しい下総型の双式板碑（連碑）もある。見学可能な範囲は寺に確認する。",
+          "双式板碑の一つは夕顔姫の法名と伝わる妙円尼の供養塔ともいわれる。史実と寺伝を区別して見学したい。"
         ],
         "zh": [
-          "扇大橋站步行8分钟"
+          "足立风土记记载有13座板碑，其中包括罕见的下总型双式板碑；参观范围须向寺院确认。",
+          "其中一座双式板碑相传为夕颜姬法名妙圆尼的供养塔，参观时可区分史实与寺院传说。"
         ],
         "en": [
-          "8 min walk from 扇大橋 Station"
+          "The ward gazetteer records 13 stone tablets, including rare paired Shimosa-style examples; confirm access with the temple.",
+          "One paired tablet is traditionally associated with Myoen, said to be Princess Yugao's Buddhist name; distinguish legend from documented history."
         ],
         "ko": [
-          "扇大橋역에서 도보 8분"
+          "아다치 풍토기에는 판비 13기가 기록되며 희귀한 시모사형 쌍식 판비도 있다. 관람 범위는 사찰에 확인한다.",
+          "쌍식 판비 중 하나는 유가오 공주의 법명으로 전해지는 묘엔니의 공양탑이라고 한다. 전승과 확인된 역사를 구분해 살펴본다."
         ]
       },
       "address": "東京都足立区扇1-5-37"
@@ -7991,7 +8016,7 @@
         139.76413
       ],
       "dist": "8 min walk",
-      "desc": "足立区江北にある真言宗系の寺。宮城山円明院と号し、江戸六阿弥陀の2番札所。",
+      "desc": "江戸六阿弥陀巡りの第二番札所。明治期の荒川改修に伴い延命寺を合併し、阿弥陀如来像を本尊とするようになったと伝わる。",
       "tags": [
         "all",
         "shrine",
@@ -8002,7 +8027,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "都営日暮里・舎人ライナー「高野駅」から 徒歩8分"
+        "区の歴史資料では木造阿弥陀如来坐像を平安末期から鎌倉初期の作と推定している。仏像の拝観可否は寺に確認する。",
+        "扇の性翁寺も六阿弥陀の札所。かつて隅田川の両岸を巡った江戸の巡礼文化をたどれる。"
       ],
       "name_i18n": {
         "ja": "恵明寺",
@@ -8011,10 +8037,10 @@
         "ko": "에메이지"
       },
       "desc_i18n": {
-        "ja": "足立区江北にある真言宗系の寺。宮城山円明院と号し、江戸六阿弥陀の2番札所。",
-        "zh": "位于足立区江北的真言宗系寺院。山号宫城山圆明院，是江户六阿弥陀的第二番札所。",
-        "en": "A Shingon-school temple in Kohoku, Adachi Ward, titled Miyagiyama Enmyo-in, the 2nd stop of the Edo Six Amida pilgrimage.",
-        "ko": "아다치구 고호쿠에 있는 진언계 사찰. 미야기산 엔묘인이라 하며 에도 육아미다 2번 기도처이다."
+        "ja": "江戸六阿弥陀巡りの第二番札所。明治期の荒川改修に伴い延命寺を合併し、阿弥陀如来像を本尊とするようになったと伝わる。",
+        "zh": "江户六阿弥陀巡礼第二番札所。据传明治时期因荒川改修合并延命寺，之后以阿弥陀如来像为主尊。",
+        "en": "The second stop of the Edo Six Amida pilgrimage. It is said to have absorbed Enmeiji during Meiji-era river works and subsequently adopted its Amida image as principal icon.",
+        "ko": "에도 육아미타 순례의 두 번째 사찰이다. 메이지 시대 하천 정비로 엔메이지를 합병한 뒤 아미타여래상을 본존으로 삼았다고 전해진다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -8036,16 +8062,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "都営日暮里・舎人ライナー「高野駅」から 徒歩8分"
+          "区の歴史資料では木造阿弥陀如来坐像を平安末期から鎌倉初期の作と推定している。仏像の拝観可否は寺に確認する。",
+          "扇の性翁寺も六阿弥陀の札所。かつて隅田川の両岸を巡った江戸の巡礼文化をたどれる。"
         ],
         "zh": [
-          "高野站步行8分钟"
+          "区史资料推定木造阿弥陀如来坐像制作于平安末期至镰仓初期；能否参观佛像须向寺院确认。",
+          "扇地区的性翁寺亦为六阿弥陀札所，可了解昔日跨隅田川两岸的江户巡礼文化。"
         ],
         "en": [
-          "8 min walk from 高野 Station"
+          "Ward historical records date the wooden seated Amida image to around the late Heian or early Kamakura period; ask about viewing access.",
+          "Shooji in Ogi is another stop of the Six Amida route, which once connected pilgrimage temples on both sides of the Sumida River."
         ],
         "ko": [
-          "高野역에서 도보 8분"
+          "구 역사 자료는 목조 아미타여래좌상을 헤이안 말기에서 가마쿠라 초기의 작품으로 추정한다. 관람 여부는 사찰에 문의한다.",
+          "오기 지역의 쇼오지도 육아미타 순례 사찰이다. 옛 스미다강 양안을 잇던 에도 순례 문화를 살펴볼 수 있다."
         ]
       },
       "address": "東京都足立区江北2-4-3"
@@ -8057,7 +8087,7 @@
         139.80608
       ],
       "dist": "7 min walk",
-      "desc": "足立の住宅街に建つ高砂神社。静かな住宅地の中で、地域に寄り添う鎮守の社。",
+      "desc": "旧千住北組の石川勘七家の稲荷社に由来し、倉稲魂命を祀る。荒川放水路の開削による移転を経て、1950年に現在地に社殿が建立された。",
       "tags": [
         "all",
         "shrine"
@@ -8067,7 +8097,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「五反野駅」から 徒歩7分"
+        "天明年間（1781～1789年）に京都伏見稲荷から勧請したと伝わり、旧来は勘七稲荷と呼ばれた。",
+        "荒川放水路によって姿を変えた千住周辺の集落史を知る一例。近くの荒川堤防と合わせて地域の変遷をたどれる。"
       ],
       "name_i18n": {
         "ja": "高砂神社",
@@ -8076,10 +8107,10 @@
         "ko": "다카사고 신사"
       },
       "desc_i18n": {
-        "ja": "足立の住宅街に建つ高砂神社。静かな住宅地の中で、地域に寄り添う鎮守の社。",
-        "zh": "建于足立住宅区的高砂神社。在安静的住宅区中，是贴近社区的守护神社。",
-        "en": "Takasago Shrine stands in the quiet residential streets of Adachi as a guardian close to the community.",
-        "ko": "아다치 주택가에 세워진 다카사고 신사. 조용한 주택가에서 지역에 다가서는 수호신의 사당이에요."
+        "ja": "旧千住北組の石川勘七家の稲荷社に由来し、倉稲魂命を祀る。荒川放水路の開削による移転を経て、1950年に現在地に社殿が建立された。",
+        "zh": "源于旧千住北组石川勘七家的稻荷社，供奉仓稻魂命。因荒川放水路开挖经历迁移，1950年在现址建造社殿。",
+        "en": "Originating as the Ishikawa family's Inari shrine, it enshrines Ukanomitama. After relocation associated with the Arakawa Floodway works, a shrine building was erected at its present site in 1950.",
+        "ko": "옛 센주 북부 이시카와 가문의 이나리사에서 유래하며 우카노미타마를 모신다. 아라카와 방수로 공사로 이전을 거쳐 1950년 현 위치에 사전이 세워졌다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -8101,16 +8132,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「五反野駅」から 徒歩7分"
+          "天明年間（1781～1789年）に京都伏見稲荷から勧請したと伝わり、旧来は勘七稲荷と呼ばれた。",
+          "荒川放水路によって姿を変えた千住周辺の集落史を知る一例。近くの荒川堤防と合わせて地域の変遷をたどれる。"
         ],
         "zh": [
-          "五反野站步行7分钟"
+          "相传天明年间（1781至1789年）从京都伏见稻荷分灵而来，昔称勘七稻荷。",
+          "是荒川放水路改变千住周边聚落的历史实例，可结合附近荒川堤防了解地区变迁。"
         ],
         "en": [
-          "7 min walk from 五反野 Station"
+          "Tradition connects its origins to Fushimi Inari in Kyoto during 1781–1789; it was formerly known as Kanshichi Inari.",
+          "The shrine illustrates the changes to local settlements caused by the floodway; combine it with a walk near the Arakawa embankment."
         ],
         "ko": [
-          "五反野역에서 도보 7분"
+          "1781~1789년 교토 후시미 이나리에서 신을 모셔 왔다고 전해지며 예전에는 간시치 이나리라고 불렸다.",
+          "방수로 공사로 변화한 센주 주변 마을 역사의 사례다. 인근 아라카와 제방과 함께 지역 변천을 살펴볼 수 있다."
         ]
       },
       "address": "東京都足立区足立1-27-17"
@@ -8519,7 +8554,7 @@
         139.79694
       ],
       "dist": "2 min walk",
-      "desc": "梅島に鎮座する天満宮。菅原道真公を祀り、学問の神として知られる。境内は地域の暮らしに溶け込んでいる。",
+      "desc": "戦後の1948年に太宰府天満宮から分霊を迎え、梅島町会の鎮守として創建された神社。菅原道真を祀り、1966年に現在地へ移転した。",
       "tags": [
         "all",
         "shrine"
@@ -8529,7 +8564,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「梅島駅」から 徒歩2分"
+        "戦後の町会活動と学問の神への信仰を背景に、小学校の敷地に設けられた祠が始まりと伝わる。",
+        "学業成就を願う参拝先。授与品・御朱印の対応日時は現地の案内で確認する。"
       ],
       "name_i18n": {
         "ja": "梅島天満宮",
@@ -8538,10 +8574,10 @@
         "ko": "우메지마 덴만구"
       },
       "desc_i18n": {
-        "ja": "梅島に鎮座する天満宮。菅原道真公を祀り、学問の神として知られる。境内は地域の暮らしに溶け込んでいる。",
-        "zh": "坐落于梅岛的天满宫。祭祀菅原道真公，以学问之神闻名，院内融入地区日常生活。",
-        "en": "A Tenmangu shrine in Umejima dedicated to Sugawara no Michizane, known as the god of learning, its grounds woven into everyday local life.",
-        "ko": "우메지마에 자리한 덴만구. 스가와라노 미치자네를 모셔 학문의 신으로 알려져 있고 경내는 지역 생활에 자연스럽게 어우러져 있어요."
+        "ja": "戦後の1948年に太宰府天満宮から分霊を迎え、梅島町会の鎮守として創建された神社。菅原道真を祀り、1966年に現在地へ移転した。",
+        "zh": "战后1948年从太宰府天满宫迎来分灵，作为梅岛町会镇守而创建，供奉菅原道真，1966年迁至现址。",
+        "en": "Established in 1948 as guardian of the Umejima neighbourhood association with a spirit transferred from Dazaifu Tenmangu. Dedicated to Sugawara no Michizane, it moved to its current site in 1966.",
+        "ko": "1948년 다자이후 덴만구에서 분령을 모셔 우메지마 주민회의 수호 신사로 창건했다. 스가와라노 미치자네를 모시며 1966년 현 위치로 이전했다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -8563,16 +8599,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「梅島駅」から 徒歩2分"
+          "戦後の町会活動と学問の神への信仰を背景に、小学校の敷地に設けられた祠が始まりと伝わる。",
+          "学業成就を願う参拝先。授与品・御朱印の対応日時は現地の案内で確認する。"
         ],
         "zh": [
-          "梅島站步行2分钟"
+          "相传最初是在战后町会活动及学问之神信仰背景下，于小学校用地设立的小祠。",
+          "可祈求学业顺利；授予品、御朱印的办理时间以现场公告为准。"
         ],
         "en": [
-          "2 min walk from 梅島 Station"
+          "Its origins are traced to a small shrine on school grounds, shaped by postwar community organising and devotion to the deity of learning.",
+          "A place to pray for success in studies; check local notices for availability of shrine items or seals."
         ],
         "ko": [
-          "梅島역에서 도보 2분"
+          "전후 주민회 활동과 학문의 신에 대한 신앙을 배경으로 초등학교 부지에 설치한 작은 사당에서 시작되었다고 전해진다.",
+          "학업 성취를 기원할 수 있다. 수여품 및 고슈인 제공 시간은 현장 안내를 확인한다."
         ]
       },
       "address": "東京都足立区梅島3-2-5"
@@ -9346,7 +9386,7 @@
         139.76187
       ],
       "dist": "10 min walk",
-      "desc": "江北に鎮座する江北氷川神社。氷川信仰を受け継ぎ、地域の鎮守として祀られている。",
+      "desc": "旧沼田村の鎮守で、1889年の江北村成立後は九ヵ村の総鎮守となった氷川神社。旧荒川堤の五色桜の名所に隣接し、地域の治水と信仰の歴史を伝える。",
       "tags": [
         "all",
         "shrine"
@@ -9356,7 +9396,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "都営日暮里・舎人ライナー「高野駅」から 徒歩10分"
+        "境内には江北匂（こうほくにおい）という地域名にちなむ桜が植えられている。春の開花時期は年によって異なる。",
+        "神領堀緑道から神社へ歩き、裏手の旧荒川堤史跡も巡れる。御朱印の対応は事前に確認する。"
       ],
       "name_i18n": {
         "ja": "江北氷川神社",
@@ -9365,10 +9406,10 @@
         "ko": "고호쿠 히카와 신사"
       },
       "desc_i18n": {
-        "ja": "江北に鎮座する江北氷川神社。氷川信仰を受け継ぎ、地域の鎮守として祀られている。",
-        "zh": "坐落于江北的江北氷川神社。传承氷川信仰，作为地区的守护神社被祭祀。",
-        "en": "Kohoku Hikawa Shrine in Kohoku inherits Hikawa faith, venerated as the local guardian.",
-        "ko": "고호쿠에 자리한 고호쿠 히카와 신사. 히카와 신앙을 이어받아 지역의 수호신으로 모셔져요."
+        "ja": "旧沼田村の鎮守で、1889年の江北村成立後は九ヵ村の総鎮守となった氷川神社。旧荒川堤の五色桜の名所に隣接し、地域の治水と信仰の歴史を伝える。",
+        "zh": "原为沼田村镇守，1889年江北村成立后成为九村总镇守。毗邻昔日荒川堤五色樱名所，见证地方治水与信仰历史。",
+        "en": "Former guardian of Numata village, this Hikawa shrine became the common guardian of nine villages after Kohoku was formed in 1889. It stands beside the historic Arakawa cherry-blossom embankment.",
+        "ko": "옛 누마타 마을의 수호 신사로 1889년 고호쿠 마을 성립 후 아홉 마을의 총수호 신사가 되었다. 옛 아라카와 제방의 벚꽃 명소와 인접한다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -9390,16 +9431,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "都営日暮里・舎人ライナー「高野駅」から 徒歩10分"
+          "境内には江北匂（こうほくにおい）という地域名にちなむ桜が植えられている。春の開花時期は年によって異なる。",
+          "神領堀緑道から神社へ歩き、裏手の旧荒川堤史跡も巡れる。御朱印の対応は事前に確認する。"
         ],
         "zh": [
-          "高野站步行10分钟"
+          "境内种有以江北地名命名的江北匂樱花品种，春季花期每年不同。",
+          "可沿神领堀绿道步行至神社，并探访后方旧荒川堤史迹；御朱印办理情况须提前确认。"
         ],
         "en": [
-          "10 min walk from 高野 Station"
+          "The grounds feature a cherry variety named Kohoku Nioi after the district; spring flowering varies by year.",
+          "Walk along Shinryobori Greenway to the shrine and explore the old Arakawa embankment behind it; confirm shrine-seal availability in advance."
         ],
         "ko": [
-          "高野역에서 도보 10분"
+          "경내에는 지역 이름에서 유래한 고호쿠 니오이 벚나무가 심어져 있다. 봄 개화 시기는 해마다 다르다.",
+          "신료보리 녹도를 따라 신사로 걸어가 뒤편 옛 아라카와 제방 사적도 둘러볼 수 있다. 고슈인 제공 여부는 사전 확인한다."
         ]
       },
       "address": "東京都足立区江北2-43-8"
