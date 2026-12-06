@@ -16566,7 +16566,7 @@
         139.6665243
       ],
       "dist": "中野駅北口 徒歩4分",
-      "desc": "中野駅北口のふれあいロードに2025年4月に移転した、ラーメンと鉄板焼きを融合させた店。名物「四川風辛味噌ラーメン 赤」はフランベの炎が迫力満点。深夜まで営業。",
+      "desc": "中野駅北口のふれあいロードに2025年4月に移転した、ラーメンと鉄板焼きを融合させた店。四川風辛味噌ラーメン「赤」が名物で、火炎演出は別オプション。深夜まで営業。",
       "tags": [
         "all",
         "food",
@@ -16581,10 +16581,10 @@
         "ko": "멘쇼 가미노테"
       },
       "desc_i18n": {
-        "ja": "中野駅北口のふれあいロードに2025年4月に移転した、ラーメンと鉄板焼きを融合させた店。名物「四川風辛味噌ラーメン 赤」はフランベの炎が迫力満点。深夜まで営業。",
-        "zh": "2025年4月迁至中野站北口交流路（ふれあいロード）的拉面×铁板烧融合店。招牌\"四川风辣味噌拉面 赤\"的点火表演极具魄力，营业至深夜。",
-        "en": "Fusing ramen and teppanyaki, this shop relocated in April 2025 to Fureai Road at Nakano Station's north exit. Its Sichuan-style spicy-miso ramen \"Aka\" dazzles with a flambé flame, and it stays open late.",
-        "ko": "나카노역 북쪽 출구 후레아이로드로 2025년 4월 이전한 라멘×테판야키 융합점이에요. 명물 \"사천식 매운 된장라멘 아카\"는 플람베 불길이 압권이고 심야까지 영업해요."
+        "ja": "中野駅北口のふれあいロードに2025年4月に移転した、ラーメンと鉄板焼きを融合させた店。四川風辛味噌ラーメン「赤」が名物で、火炎演出は別オプション。深夜まで営業。",
+        "zh": "2025年4月迁至中野站北口交流路的拉面与铁板烧融合店，以四川风辣味噌拉面「赤」闻名，火焰表演为额外选项。营业至深夜。",
+        "en": "Ramen and teppanyaki restaurant relocated to Fureai Road near Nakano Station in April 2025. Known for Sichuan spicy miso ramen Aka; the flame presentation is a separate option. Open late.",
+        "ko": "2025년 4월 나카노역 북쪽 후레아이로드로 이전한 라멘·철판요리 전문점. 사천식 매운 된장 라멘 아카가 명물이며 불꽃 연출은 별도 옵션. 심야까지 영업한다."
       },
       "hours_i18n": {
         "ja": "昼11:00～15:00／夜17:00～翌3:00（金・土・祝前日は翌6:00まで）、木曜休（最新情報は店舗へ）",
@@ -16595,49 +16595,58 @@
       "address": "東京都中野区中野5-50-4 Rikamu10 1F",
       "menu": [
         {
-          "item": "神の手「赤」（四川風辛味噌）",
+          "item": "四川風辛味噌ラーメン「赤」",
           "cover": "../images/観光地/麺昇 神の手.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13306726/",
+          "verifiedAt": "2026-12-07"
         },
         {
-          "item": "餃子",
+          "item": "鉄板焼き餃子",
           "cover": "../images/観光地/麺昇 神の手.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13306726/dtlmenu/",
+          "verifiedAt": "2026-12-07"
         },
         {
-          "item": "天国増し（辛さ増し）",
+          "item": "天国増し（辛さ・痺れの追加オプション）",
           "cover": "../images/観光地/麺昇 神の手.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13306726/",
+          "verifiedAt": "2026-12-07"
         }
       ],
       "menu_i18n": [
         {
-          "ja": "神の手「赤」（四川風辛味噌）",
-          "zh": "神之手「赤」（四川风辣味噌）",
-          "en": "Kaminote \"Aka\" (Sichuan spicy miso)",
-          "ko": "가미노테 「아카」(사천식 매운 된장)"
+          "ja": "四川風辛味噌ラーメン「赤」",
+          "zh": "四川风辣味噌拉面「赤」",
+          "en": "Sichuan spicy miso ramen Aka",
+          "ko": "사천식 매운 된장 라멘 아카"
         },
         {
-          "ja": "餃子",
-          "zh": "饺子",
-          "en": "Gyoza",
-          "ko": "교자"
+          "ja": "鉄板焼き餃子",
+          "zh": "铁板煎饺",
+          "en": "Teppan-grilled gyoza",
+          "ko": "철판 군만두"
         },
         {
-          "ja": "天国増し（辛さ増し）",
-          "zh": "天国增量（加辣）",
-          "en": "Spice boost (extra heat)",
-          "ko": "천국 추가(맵기 추가)"
+          "ja": "天国増し（辛さ・痺れの追加オプション）",
+          "zh": "天国加量（加辣、加麻选项）",
+          "en": "Tengoku boost (extra heat or numbing spice)",
+          "ko": "텐고쿠 추가(매운맛·얼얼한 맛 옵션)"
         }
       ],
       "visitNotes": [
         {
-          "text": "23時以降は深夜料金7%。ラーメンのみの利用は予約不可。価格は店舗に確認。",
+          "text": "23時以降の来店は深夜料金7%。ラーメンのみの利用は予約不可。辛さ・痺れは5段階で調節でき、天国増しは追加オプション。非常に刺激が強く、火炎演出は通常の赤とは別。公開メニューの最新価格は店頭で確認。",
           "i18n": {
-            "ja": "23時以降は深夜料金7%。ラーメンのみの利用は予約不可。価格は店舗に確認。",
-            "zh": "23时后加收7%深夜费；仅吃拉面不接受预约；价格请向店家确认。",
-            "en": "A 7% late-night charge applies after 23:00. No reservations for ramen-only visits; confirm prices with the venue.",
-            "ko": "23시 이후 심야 요금 7%. 라멘만 이용 시 예약 불가. 가격은 매장 확인."
+            "ja": "23時以降の来店は深夜料金7%。ラーメンのみの利用は予約不可。辛さ・痺れは5段階で調節でき、天国増しは追加オプション。非常に刺激が強く、火炎演出は通常の赤とは別。公開メニューの最新価格は店頭で確認。",
+            "zh": "23时后到店加收7%深夜费，仅吃拉面不接受预约。辣度和麻度可分5级调整，天国加量为额外选项，刺激性极强。火焰表演与普通赤拉面不同。公开菜单的最新价格以店内为准。",
+            "en": "Arrivals after 23:00 incur a 7% late-night charge. Ramen-only visits cannot be reserved. Heat and numbing spice have five levels; Tengoku is an extra, very intense option. The flame presentation is separate from the standard Aka ramen. Confirm current prices on site.",
+            "ko": "23시 이후 입점 시 심야 요금 7%. 라멘만 이용할 경우 예약 불가. 매운맛과 얼얼한 맛은 5단계이며 텐고쿠는 매우 자극적인 추가 옵션이다. 불꽃 연출은 기본 아카와 별도. 최신 가격은 매장에서 확인."
           }
         }
       ]
@@ -17670,17 +17679,23 @@
         "en": "Dinner from ¥4,000",
         "ko": "디너 4,000엔~"
       },
-      "address": "東京都港区南青山1-23-7",
+      "address": "東京都港区南青山1-23-7 Grange南青山 101",
       "menu": [
         {
-          "item": "特製手作り焼き餃子（6個）",
+          "item": "特選手作り焼き餃子（6個）",
           "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://tabelog.com/tokyo/A1307/A130701/13182912/dtlmenu/",
+          "verifiedAt": "2026-12-07"
         },
         {
-          "item": "羊肉の手作り水ギョーザ",
+          "item": "羊肉の手作り水餃子（6個）",
           "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://tabelog.com/tokyo/A1307/A130701/13182912/dtlmenu/",
+          "verifiedAt": "2026-12-07"
         },
         {
           "item": "おまかせコース",
@@ -17690,22 +17705,33 @@
       ],
       "menu_i18n": [
         {
-          "ja": "特製手作り焼き餃子（6個）",
-          "zh": "特制手工煎饺（6个）",
-          "en": "Special handmade gyoza (6 pcs)",
-          "ko": "특제 수제 군만두(6개)"
+          "ja": "特選手作り焼き餃子（6個）",
+          "zh": "精选手工煎饺（6个）",
+          "en": "Selected handmade pan-fried gyoza (6 pcs)",
+          "ko": "특선 수제 군만두(6개)"
         },
         {
-          "ja": "羊肉の手作り水ギョーザ",
-          "zh": "羊肉手工水饺",
-          "en": "Handmade lamb dumplings",
-          "ko": "양고기 수제 수교자"
+          "ja": "羊肉の手作り水餃子（6個）",
+          "zh": "手工羊肉水饺（6个）",
+          "en": "Handmade lamb boiled dumplings (6 pcs)",
+          "ko": "양고기 수제 물만두(6개)"
         },
         {
           "ja": "おまかせコース",
           "zh": "主厨精选套餐",
           "en": "Chef's course",
           "ko": "오마카세 코스"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "公式店舗案内は17:00～23:00、予約サイトは平日17:00～23:00・土日祝17:00～21:00と案内が異なるため、来店前に確認。不定休。予約は電話で案内されている。焼き餃子・羊肉水餃子は各6個の掲載あり。最新価格、おまかせコースの現行提供は未確認。",
+          "i18n": {
+            "ja": "公式店舗案内は17:00～23:00、予約サイトは平日17:00～23:00・土日祝17:00～21:00と案内が異なるため、来店前に確認。不定休。予約は電話で案内されている。焼き餃子・羊肉水餃子は各6個の掲載あり。最新価格、おまかせコースの現行提供は未確認。",
+            "zh": "官网营业时间为17:00–23:00，预约平台显示平日17:00–23:00、周末及节假日17:00–21:00，存在差异，请到访前确认。不定期休息，官网提示电话预约。煎饺、羊肉水饺菜单均列6个装；最新售价和主厨精选套餐当前供应尚未核实。",
+            "en": "The official shop page lists 17:00–23:00; the booking platform lists weekdays 17:00–23:00 and weekends/public holidays 17:00–21:00. Confirm before visiting. Irregular closures; the official site directs reservations by phone. Both dumpling dishes are listed in six-piece portions. Current prices and chef's course availability are unconfirmed.",
+            "ko": "공식 매장 안내는 17:00~23:00, 예약 사이트는 평일 17:00~23:00·주말 및 공휴일 17:00~21:00로 차이가 있어 방문 전 확인. 부정기 휴무이며 공식 사이트는 전화 예약을 안내한다. 군만두와 양고기 물만두는 각각 6개로 기재되어 있다. 최신 가격 및 오마카세 코스 제공 여부는 미확인."
+          }
         }
       ]
     },
