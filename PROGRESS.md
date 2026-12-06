@@ -4,6 +4,14 @@
 
 # Pixel Tetsudo 工程进度
 
+### 2026-12-07 — 观光内容治理第十二批（餐饮）
+
+- 在eb3e84b（CI/CD成功，47709685011）商家字段与来源审计修复之上更新6处四语介绍，保留正式visitNotes审计链、菜单、营业时间、价格、地图、图片路径及测试。长篇转载式文本改为简短独立文案，包含迁址、代表菜品、季节供应和到访提示；旧报道不能证明当前营业与价格。6张JPEG实际查看、菜品类别吻合，未核验实际拍摄地点及授权，未新增图片。三份数据一致性、仅6条desc/desc_i18n字段差异、273个商家无legacy tips及审计计数断言通过；完整CI和线上验收待定。两批累计12处餐饮；商家进度不再使用tips数量衡量。
+- らーめん 桔梗と空 https://www.adachikanko.net/recommend/2024_10_01
+- 蘭蝶 https://www.adachikanko.net/recommend/2024_05_01
+- 千けい菜ゐと・Garlic Carinderia https://www.adachikanko.net/recommend/2024_09_01
+- パウえる 江北店・珈琲はんなり https://www.adachikanko.net/recommend/2024_08_01
+
 ### 2026-12-07 — 商家指南字段契约修复（PARTIAL）
 
 - 第十一批 8144fc9 已恢复楼层契约，但 CI 47709314623 在商家无旧 tips 契约失败。按 canonical 分类迁移八家现有四语指南16条至 visitNotes，保留两条原有提示，移除旧 tips/tips_i18n，推荐菜单、坐标、范围及图像不变。追加有来源的不可变迁移记录，更新推荐审计 notes 84→100，回归继续逐条重建历史，不降低门禁。三套数据按生成器等价逻辑同步，字段及审计总数断言通过；原生 Node、CI、浏览器与线上未验收。不手动发布 Pages。
