@@ -29359,17 +29359,28 @@
       "address": "東京都足立区舎人5-21-34",
       "menu": [
         {
-          "item": "スパイス入門カレー",
+          "item": "チキンキーマ（辛さ0・旧宅配メニュー）",
           "cover": "../images/観光地/喫茶アジェンデ＆カレーシャ.jpg",
           "coverRole": "shop"
         }
       ],
       "menu_i18n": [
         {
-          "ja": "スパイス入門カレー",
-          "zh": "香料入门咖喱",
-          "en": "Spice intro curry",
-          "ko": "스파이스 입문 카레"
+          "ja": "チキンキーマ（辛さ0・旧宅配メニュー）",
+          "zh": "鸡肉碎咖喱（辣度0・旧外卖菜单）",
+          "en": "Chicken keema (spice level 0; legacy delivery menu)",
+          "ko": "치킨 키마(맵기 0·이전 배달 메뉴)"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "旧店名の同住所の出前館メニューではチキンキーマ（辛さ0）を確認。スパイス入門カレーは商品説明で、店内の現行提供・価格は未確認。宅配の価格は店頭価格に転用しない。店内営業時間は掲載先により昼15:00／14:30終了、夜17:00／17:30開始と異なるため要確認。",
+          "i18n": {
+            "ja": "旧店名の同住所の出前館メニューではチキンキーマ（辛さ0）を確認。スパイス入門カレーは商品説明で、店内の現行提供・価格は未確認。宅配の価格は店頭価格に転用しない。店内営業時間は掲載先により昼15:00／14:30終了、夜17:00／17:30開始と異なるため要確認。",
+            "zh": "同址旧店名的出前馆菜单列鸡肉碎咖喱（辣度0）；香料入门咖喱是商品描述，当前堂食供应及价格未核验，不套用外卖报价。堂食资料的午餐结束时间15:00／14:30、晚餐开始时间17:00／17:30不同，到访前请确认。",
+            "en": "The former-name delivery listing at the same address identifies chicken keema (spice level 0); introductory spice curry is the description, not the item name. Current dine-in availability and prices remain unverified; delivery prices do not establish in-store prices. Published dining hours differ: lunch ends at 15:00 or 14:30 and dinner starts at 17:00 or 17:30. Confirm before visiting.",
+            "ko": "같은 주소의 이전 상호 배달 메뉴에서 치킨 키마(맵기 0)를 확인했다. 스파이스 입문 카레는 상품 설명이며 현재 매장 판매 여부와 가격은 미확인. 배달 가격을 매장 가격으로 사용하지 않는다. 런치 종료 15:00/14:30, 디너 시작 17:00/17:30으로 안내가 달라 방문 전 확인 필요."
+          }
         }
       ]
     },
