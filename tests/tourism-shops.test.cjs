@@ -311,6 +311,10 @@ test('recommendations and practical visit notes are separate and generated snaps
       reconcileNotes(r.name, r.before, r.after);
   }
   for (const r of brandReview) { if (r.action === 'closed') continue; if(r.before) reconcileNotes(r.name,r.before,r.after,r.after?.name); else if(r.after) expectedNotes.set(r.after.name,r.after.visitNotes ?? []); }
+  for (const r of JSON.parse(source('data/core/tourism_visit_notes_review_20261207.json')).records) {
+    assert.ok(r.sources.length && r.sources.every(u=>u.startsWith('https://')),r.name);
+    reconcileNotes(r.name,r.before,r.after);
+  }
   for(const spot of data.spots) assert.deepEqual(spot.visitNotes ?? [],expectedNotes.get(spot.name) ?? [],spot.name);
   assert.equal(noteCount,[...expectedNotes.values()].reduce((n,a)=>n+a.length,0));
   const compact = JSON.stringify(data);

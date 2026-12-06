@@ -5997,28 +5997,26 @@
         }
       ],
       "recommendationReviewedAt": "2026-11-03",
-      "tips": [
-        "露天風呂やサウナの利用後は休憩や食事も楽しめる。入館料に含まれる範囲と追加料金は公式料金表を確認する。",
-        "毎月第3火曜日が休館日（祝日の場合は翌日）。設備点検などによる変更もあるため来館前に公式のお知らせを確認する。"
-      ],
-      "tips_i18n": {
-        "ja": [
-          "露天風呂やサウナの利用後は休憩や食事も楽しめる。入館料に含まれる範囲と追加料金は公式料金表を確認する。",
-          "毎月第3火曜日が休館日（祝日の場合は翌日）。設備点検などによる変更もあるため来館前に公式のお知らせを確認する。"
-        ],
-        "zh": [
-          "泡露天温泉或桑拿后可休息和用餐，入馆费涵盖项目及额外收费以官方价目表为准。",
-          "每月第三个星期二休馆，遇节假日顺延至次日；设备检修可能造成临时调整，出发前查看官方公告。"
-        ],
-        "en": [
-          "After bathing or sauna, visitors can relax or dine. Check the official price list for inclusions and extras.",
-          "Normally closed on the third Tuesday of each month (the next day if a public holiday); check official notices for maintenance-related changes."
-        ],
-        "ko": [
-          "노천탕이나 사우나 이용 후 휴식과 식사를 즐길 수 있다. 입장료 포함 항목과 추가 요금은 공식 요금표를 확인한다.",
-          "매월 셋째 화요일 휴관하며 공휴일이면 다음 날 쉰다. 설비 점검에 따른 변경 가능성이 있어 방문 전 공식 공지를 확인한다."
-        ]
-      }
+      "visitNotes": [
+        {
+          "text": "露天風呂やサウナの利用後は休憩や食事も楽しめる。入館料に含まれる範囲と追加料金は公式料金表を確認する。",
+          "i18n": {
+            "ja": "露天風呂やサウナの利用後は休憩や食事も楽しめる。入館料に含まれる範囲と追加料金は公式料金表を確認する。",
+            "zh": "泡露天温泉或桑拿后可休息和用餐，入馆费涵盖项目及额外收费以官方价目表为准。",
+            "en": "After bathing or sauna, visitors can relax or dine. Check the official price list for inclusions and extras.",
+            "ko": "노천탕이나 사우나 이용 후 휴식과 식사를 즐길 수 있다. 입장료 포함 항목과 추가 요금은 공식 요금표를 확인한다."
+          }
+        },
+        {
+          "text": "毎月第3火曜日が休館日（祝日の場合は翌日）。設備点検などによる変更もあるため来館前に公式のお知らせを確認する。",
+          "i18n": {
+            "ja": "毎月第3火曜日が休館日（祝日の場合は翌日）。設備点検などによる変更もあるため来館前に公式のお知らせを確認する。",
+            "zh": "每月第三个星期二休馆，遇节假日顺延至次日；设备检修可能造成临时调整，出发前查看官方公告。",
+            "en": "Normally closed on the third Tuesday of each month (the next day if a public holiday); check official notices for maintenance-related changes.",
+            "ko": "매월 셋째 화요일 휴관하며 공휴일이면 다음 날 쉰다. 설비 점검에 따른 변경 가능성이 있어 방문 전 공식 공지를 확인한다."
+          }
+        }
+      ]
     },
     {
       "name": "足立区立郷土博物館",
@@ -18478,30 +18476,26 @@
             "en": "Hire the screening room even solo.",
             "ko": "혼자서도 시사실을 대관 가능."
           }
+        },
+        {
+          "text": "ここは会社所在地であり、常設の一般公開博物館とは確認できていない。資料閲覧や試写室利用は事前に問い合わせる。",
+          "i18n": {
+            "ja": "ここは会社所在地であり、常設の一般公開博物館とは確認できていない。資料閲覧や試写室利用は事前に問い合わせる。",
+            "zh": "此处为公司所在地，未确认其为常设对公众开放的博物馆；查阅资料或使用试映室需提前咨询。",
+            "en": "This is the company's address, not a verified walk-in museum. Contact the company before arranging archive or screening-room access.",
+            "ko": "이곳은 회사 소재지이며 상설 공개 박물관으로 확인되지 않았다. 자료 열람 및 시사실 이용은 사전에 문의한다."
+          }
+        },
+        {
+          "text": "無声映画は弁士による語りや伴奏付きで上映されることがある。一般向け上映会は開催会場と日程を個別に確認する。",
+          "i18n": {
+            "ja": "無声映画は弁士による語りや伴奏付きで上映されることがある。一般向け上映会は開催会場と日程を個別に確認する。",
+            "zh": "无声电影有时配有活动辩士现场解说及伴奏，公众放映活动须单独确认会场和日期。",
+            "en": "Silent films may be screened with live benshi narration and musical accompaniment. Check venue and date for public screenings separately.",
+            "ko": "무성영화는 변사의 해설이나 반주와 함께 상영되기도 한다. 일반 대상 상영회는 개최 장소와 일정을 따로 확인한다."
+          }
         }
-      ],
-      "tips": [
-        "ここは会社所在地であり、常設の一般公開博物館とは確認できていない。資料閲覧や試写室利用は事前に問い合わせる。",
-        "無声映画は弁士による語りや伴奏付きで上映されることがある。一般向け上映会は開催会場と日程を個別に確認する。"
-      ],
-      "tips_i18n": {
-        "ja": [
-          "ここは会社所在地であり、常設の一般公開博物館とは確認できていない。資料閲覧や試写室利用は事前に問い合わせる。",
-          "無声映画は弁士による語りや伴奏付きで上映されることがある。一般向け上映会は開催会場と日程を個別に確認する。"
-        ],
-        "zh": [
-          "此处为公司所在地，未确认其为常设对公众开放的博物馆；查阅资料或使用试映室需提前咨询。",
-          "无声电影有时配有活动辩士现场解说及伴奏，公众放映活动须单独确认会场和日期。"
-        ],
-        "en": [
-          "This is the company's address, not a verified walk-in museum. Contact the company before arranging archive or screening-room access.",
-          "Silent films may be screened with live benshi narration and musical accompaniment. Check venue and date for public screenings separately."
-        ],
-        "ko": [
-          "이곳은 회사 소재지이며 상설 공개 박물관으로 확인되지 않았다. 자료 열람 및 시사실 이용은 사전에 문의한다.",
-          "무성영화는 변사의 해설이나 반주와 함께 상영되기도 한다. 일반 대상 상영회는 개최 장소와 일정을 따로 확인한다."
-        ]
-      }
+      ]
     },
     {
       "name": "東京スパイスハウス",
@@ -22658,28 +22652,26 @@
           "ko": "타이야키 세트"
         }
       ],
-      "tips": [
-        "蔵の建物や内装を見ながら休憩できる。撮影は店のルールに従う。",
-        "観光協会の紹介にはあべかわ餅やおしるこも掲載されている。現在の提供状況は店頭で確認する。"
-      ],
-      "tips_i18n": {
-        "ja": [
-          "蔵の建物や内装を見ながら休憩できる。撮影は店のルールに従う。",
-          "観光協会の紹介にはあべかわ餅やおしるこも掲載されている。現在の提供状況は店頭で確認する。"
-        ],
-        "zh": [
-          "可在仓库建筑及复古内装中休息，拍照请遵守店铺规定。",
-          "观光协会介绍中也有黄豆粉年糕及红豆年糕汤，当前供应情况请在店内确认。"
-        ],
-        "en": [
-          "Take a break while appreciating the historic storehouse interior; follow the cafe's photography rules.",
-          "The tourism association also mentions kinako rice cakes and sweet red-bean soup; confirm current availability at the cafe."
-        ],
-        "ko": [
-          "옛 창고 건물과 실내를 감상하며 쉬어 갈 수 있다. 촬영은 매장 규칙을 따른다.",
-          "관광협회 소개에는 콩가루 떡과 단팥죽도 실려 있다. 현재 제공 여부는 매장에서 확인한다."
-        ]
-      }
+      "visitNotes": [
+        {
+          "text": "蔵の建物や内装を見ながら休憩できる。撮影は店のルールに従う。",
+          "i18n": {
+            "ja": "蔵の建物や内装を見ながら休憩できる。撮影は店のルールに従う。",
+            "zh": "可在仓库建筑及复古内装中休息，拍照请遵守店铺规定。",
+            "en": "Take a break while appreciating the historic storehouse interior; follow the cafe's photography rules.",
+            "ko": "옛 창고 건물과 실내를 감상하며 쉬어 갈 수 있다. 촬영은 매장 규칙을 따른다."
+          }
+        },
+        {
+          "text": "観光協会の紹介にはあべかわ餅やおしるこも掲載されている。現在の提供状況は店頭で確認する。",
+          "i18n": {
+            "ja": "観光協会の紹介にはあべかわ餅やおしるこも掲載されている。現在の提供状況は店頭で確認する。",
+            "zh": "观光协会介绍中也有黄豆粉年糕及红豆年糕汤，当前供应情况请在店内确认。",
+            "en": "The tourism association also mentions kinako rice cakes and sweet red-bean soup; confirm current availability at the cafe.",
+            "ko": "관광협회 소개에는 콩가루 떡과 단팥죽도 실려 있다. 현재 제공 여부는 매장에서 확인한다."
+          }
+        }
+      ]
     },
     {
       "name": "patisserie emplir（パティスリー アンプリル）",
@@ -31171,28 +31163,26 @@
           "ko": "돼지고기 생강구이 정식"
         }
       ],
-      "tips": [
-        "刺身盛り定食は魚介の種類が仕入れによって変わる。",
-        "2024年11月の観光協会記事ではご飯の量が多いと紹介されている。注文時に量を確認する。"
-      ],
-      "tips_i18n": {
-        "ja": [
-          "刺身盛り定食は魚介の種類が仕入れによって変わる。",
-          "2024年11月の観光協会記事ではご飯の量が多いと紹介されている。注文時に量を確認する。"
-        ],
-        "zh": [
-          "刺身拼盘套餐的鱼鲜种类随采购情况变化。",
-          "观光协会2024年11月报道介绍其米饭份量较大，点餐时可确认份量。"
-        ],
-        "en": [
-          "The seafood selection in the sashimi set varies with supply.",
-          "A November 2024 tourism association feature noted generous rice portions; ask about portion sizes when ordering."
-        ],
-        "ko": [
-          "모둠 회 정식의 해산물 종류는 입고 상황에 따라 달라진다.",
-          "2024년 11월 관광협회 기사에서는 밥 양이 많다고 소개했다. 주문 시 양을 확인한다."
-        ]
-      }
+      "visitNotes": [
+        {
+          "text": "刺身盛り定食は魚介の種類が仕入れによって変わる。",
+          "i18n": {
+            "ja": "刺身盛り定食は魚介の種類が仕入れによって変わる。",
+            "zh": "刺身拼盘套餐的鱼鲜种类随采购情况变化。",
+            "en": "The seafood selection in the sashimi set varies with supply.",
+            "ko": "모둠 회 정식의 해산물 종류는 입고 상황에 따라 달라진다."
+          }
+        },
+        {
+          "text": "2024年11月の観光協会記事ではご飯の量が多いと紹介されている。注文時に量を確認する。",
+          "i18n": {
+            "ja": "2024年11月の観光協会記事ではご飯の量が多いと紹介されている。注文時に量を確認する。",
+            "zh": "观光协会2024年11月报道介绍其米饭份量较大，点餐时可确认份量。",
+            "en": "A November 2024 tourism association feature noted generous rice portions; ask about portion sizes when ordering.",
+            "ko": "2024년 11월 관광협회 기사에서는 밥 양이 많다고 소개했다. 주문 시 양을 확인한다."
+          }
+        }
+      ]
     },
     {
       "name": "キッチンフライパン",
@@ -31303,28 +31293,26 @@
           "ko": "특대 로스 소스 돈카츠덮밥"
         }
       ],
-      "tips": [
-        "ロースやチキンなどのカツの種類、サイズを注文前に確認する。",
-        "2024年11月の記事では昼営業と夜営業の間に休憩時間があり、土曜・祝日は夜のみと案内されている。最新の営業情報を確認する。"
-      ],
-      "tips_i18n": {
-        "ja": [
-          "ロースやチキンなどのカツの種類、サイズを注文前に確認する。",
-          "2024年11月の記事では昼営業と夜営業の間に休憩時間があり、土曜・祝日は夜のみと案内されている。最新の営業情報を確認する。"
-        ],
-        "zh": [
-          "点餐前可确认里脊、鸡排等炸排种类及大小。",
-          "2024年11月报道显示午晚营业之间有休息时间，周六及节假日仅晚间营业；请核实最新营业安排。"
-        ],
-        "en": [
-          "Check cutlet choices such as pork loin or chicken and available sizes before ordering.",
-          "A November 2024 feature reported a break between lunch and dinner and evening-only service on Saturdays and holidays; confirm current hours."
-        ],
-        "ko": [
-          "돼지 등심이나 치킨 등 가츠 종류와 크기를 주문 전에 확인한다.",
-          "2024년 11월 기사에는 점심과 저녁 사이 휴식 시간 및 토요일·공휴일 저녁 영업만 안내되어 있다. 최신 영업시간을 확인한다."
-        ]
-      }
+      "visitNotes": [
+        {
+          "text": "ロースやチキンなどのカツの種類、サイズを注文前に確認する。",
+          "i18n": {
+            "ja": "ロースやチキンなどのカツの種類、サイズを注文前に確認する。",
+            "zh": "点餐前可确认里脊、鸡排等炸排种类及大小。",
+            "en": "Check cutlet choices such as pork loin or chicken and available sizes before ordering.",
+            "ko": "돼지 등심이나 치킨 등 가츠 종류와 크기를 주문 전에 확인한다."
+          }
+        },
+        {
+          "text": "2024年11月の記事では昼営業と夜営業の間に休憩時間があり、土曜・祝日は夜のみと案内されている。最新の営業情報を確認する。",
+          "i18n": {
+            "ja": "2024年11月の記事では昼営業と夜営業の間に休憩時間があり、土曜・祝日は夜のみと案内されている。最新の営業情報を確認する。",
+            "zh": "2024年11月报道显示午晚营业之间有休息时间，周六及节假日仅晚间营业；请核实最新营业安排。",
+            "en": "A November 2024 feature reported a break between lunch and dinner and evening-only service on Saturdays and holidays; confirm current hours.",
+            "ko": "2024년 11월 기사에는 점심과 저녁 사이 휴식 시간 및 토요일·공휴일 저녁 영업만 안내되어 있다. 최신 영업시간을 확인한다."
+          }
+        }
+      ]
     },
     {
       "name": "東京華山椒",
@@ -31422,28 +31410,26 @@
           "ko": "사리 추가"
         }
       ],
-      "tips": [
-        "2025年2月の記事では朝の担々麺と昼・週末夜の辣々麺を紹介。希望のメニューの提供時間を事前に確認する。",
-        "山椒や唐辛子を使う料理が中心。辛さや食材が気になる場合は注文時に尋ねる。"
-      ],
-      "tips_i18n": {
-        "ja": [
-          "2025年2月の記事では朝の担々麺と昼・週末夜の辣々麺を紹介。希望のメニューの提供時間を事前に確認する。",
-          "山椒や唐辛子を使う料理が中心。辛さや食材が気になる場合は注文時に尋ねる。"
-        ],
-        "zh": [
-          "2025年2月报道介绍早餐时段的担担面及午间、周末晚间的辣辣面；出发前确认想吃的面品供应时段。",
-          "菜品多使用山椒或辣椒，对辣度或食材有疑问可在点餐时询问。"
-        ],
-        "en": [
-          "A February 2025 feature described morning tantanmen and midday or weekend-evening lala ramen; confirm when your preferred dish is served.",
-          "Sansho and chili are central ingredients; ask about heat levels or ingredients when ordering."
-        ],
-        "ko": [
-          "2025년 2월 기사에는 아침 탄탄멘과 점심·주말 저녁 라라 라멘이 소개되었다. 원하는 메뉴의 제공 시간을 확인한다.",
-          "산초와 고추를 사용하는 요리가 중심이다. 매운 정도나 재료는 주문 시 문의한다."
-        ]
-      }
+      "visitNotes": [
+        {
+          "text": "2025年2月の記事では朝の担々麺と昼・週末夜の辣々麺を紹介。希望のメニューの提供時間を事前に確認する。",
+          "i18n": {
+            "ja": "2025年2月の記事では朝の担々麺と昼・週末夜の辣々麺を紹介。希望のメニューの提供時間を事前に確認する。",
+            "zh": "2025年2月报道介绍早餐时段的担担面及午间、周末晚间的辣辣面；出发前确认想吃的面品供应时段。",
+            "en": "A February 2025 feature described morning tantanmen and midday or weekend-evening lala ramen; confirm when your preferred dish is served.",
+            "ko": "2025년 2월 기사에는 아침 탄탄멘과 점심·주말 저녁 라라 라멘이 소개되었다. 원하는 메뉴의 제공 시간을 확인한다."
+          }
+        },
+        {
+          "text": "山椒や唐辛子を使う料理が中心。辛さや食材が気になる場合は注文時に尋ねる。",
+          "i18n": {
+            "ja": "山椒や唐辛子を使う料理が中心。辛さや食材が気になる場合は注文時に尋ねる。",
+            "zh": "菜品多使用山椒或辣椒，对辣度或食材有疑问可在点餐时询问。",
+            "en": "Sansho and chili are central ingredients; ask about heat levels or ingredients when ordering.",
+            "ko": "산초와 고추를 사용하는 요리가 중심이다. 매운 정도나 재료는 주문 시 문의한다."
+          }
+        }
+      ]
     },
     {
       "name": "Binti 亀有店",
@@ -31520,28 +31506,26 @@
           "ko": "양고기 시금치 카레"
         }
       ],
-      "tips": [
-        "カレーの辛さを選べると2025年2月の記事で紹介されている。苦手な場合は甘口などを相談する。",
-        "昼と夜でメニュー構成が異なる。希望する料理やセットの提供時間を確認する。"
-      ],
-      "tips_i18n": {
-        "ja": [
-          "カレーの辛さを選べると2025年2月の記事で紹介されている。苦手な場合は甘口などを相談する。",
-          "昼と夜でメニュー構成が異なる。希望する料理やセットの提供時間を確認する。"
-        ],
-        "zh": [
-          "2025年2月报道介绍咖喱可选择辣度，不耐辣可询问是否有微辣或甜口。",
-          "午晚菜单不同，请确认所需菜品或套餐的供应时段。"
-        ],
-        "en": [
-          "A February 2025 feature noted selectable spice levels; ask about mild options if preferred.",
-          "Lunch and dinner menus differ; check availability of your preferred dish or set."
-        ],
-        "ko": [
-          "2025년 2월 기사에서는 카레의 매운 정도를 선택할 수 있다고 소개했다. 매운맛이 부담되면 순한 맛을 문의한다.",
-          "점심과 저녁 메뉴 구성이 다르다. 원하는 요리나 세트의 제공 시간을 확인한다."
-        ]
-      }
+      "visitNotes": [
+        {
+          "text": "カレーの辛さを選べると2025年2月の記事で紹介されている。苦手な場合は甘口などを相談する。",
+          "i18n": {
+            "ja": "カレーの辛さを選べると2025年2月の記事で紹介されている。苦手な場合は甘口などを相談する。",
+            "zh": "2025年2月报道介绍咖喱可选择辣度，不耐辣可询问是否有微辣或甜口。",
+            "en": "A February 2025 feature noted selectable spice levels; ask about mild options if preferred.",
+            "ko": "2025년 2월 기사에서는 카레의 매운 정도를 선택할 수 있다고 소개했다. 매운맛이 부담되면 순한 맛을 문의한다."
+          }
+        },
+        {
+          "text": "昼と夜でメニュー構成が異なる。希望する料理やセットの提供時間を確認する。",
+          "i18n": {
+            "ja": "昼と夜でメニュー構成が異なる。希望する料理やセットの提供時間を確認する。",
+            "zh": "午晚菜单不同，请确认所需菜品或套餐的供应时段。",
+            "en": "Lunch and dinner menus differ; check availability of your preferred dish or set.",
+            "ko": "점심과 저녁 메뉴 구성이 다르다. 원하는 요리나 세트의 제공 시간을 확인한다."
+          }
+        }
+      ]
     },
     {
       "name": "STAND BY ME",
@@ -31651,30 +31635,26 @@
             "en": "Closes when soup sells out",
             "ko": "국물 소진 시 조기 마감"
           }
+        },
+        {
+          "text": "2025年2月の紹介では辛さを3段階から選べる。現在の選択肢は注文時に確認する。",
+          "i18n": {
+            "ja": "2025年2月の紹介では辛さを3段階から選べる。現在の選択肢は注文時に確認する。",
+            "zh": "2025年2月报道介绍辣度有三档，当前可选辣度请在点餐时确认。",
+            "en": "A February 2025 feature described three heat levels; confirm current options when ordering.",
+            "ko": "2025년 2월 기사에서는 매운 정도를 세 단계로 선택할 수 있다고 소개했다. 현재 선택지는 주문 시 확인한다."
+          }
+        },
+        {
+          "text": "石鍋は熱いため取り扱いに注意。麺を食べ終えた後のスープ割りは提供状況を確認する。",
+          "i18n": {
+            "ja": "石鍋は熱いため取り扱いに注意。麺を食べ終えた後のスープ割りは提供状況を確認する。",
+            "zh": "石锅较烫，请注意安全；吃完面后可询问是否提供蘸汁加汤服务。",
+            "en": "The stone pot is hot; handle carefully. Ask whether broth dilution is available after finishing the noodles.",
+            "ko": "돌솥은 뜨거우므로 주의한다. 면을 다 먹은 뒤 소스에 육수를 추가할 수 있는지 문의한다."
+          }
         }
-      ],
-      "tips": [
-        "2025年2月の紹介では辛さを3段階から選べる。現在の選択肢は注文時に確認する。",
-        "石鍋は熱いため取り扱いに注意。麺を食べ終えた後のスープ割りは提供状況を確認する。"
-      ],
-      "tips_i18n": {
-        "ja": [
-          "2025年2月の紹介では辛さを3段階から選べる。現在の選択肢は注文時に確認する。",
-          "石鍋は熱いため取り扱いに注意。麺を食べ終えた後のスープ割りは提供状況を確認する。"
-        ],
-        "zh": [
-          "2025年2月报道介绍辣度有三档，当前可选辣度请在点餐时确认。",
-          "石锅较烫，请注意安全；吃完面后可询问是否提供蘸汁加汤服务。"
-        ],
-        "en": [
-          "A February 2025 feature described three heat levels; confirm current options when ordering.",
-          "The stone pot is hot; handle carefully. Ask whether broth dilution is available after finishing the noodles."
-        ],
-        "ko": [
-          "2025년 2월 기사에서는 매운 정도를 세 단계로 선택할 수 있다고 소개했다. 현재 선택지는 주문 시 확인한다.",
-          "돌솥은 뜨거우므로 주의한다. 면을 다 먹은 뒤 소스에 육수를 추가할 수 있는지 문의한다."
-        ]
-      }
+      ]
     },
     {
       "name": "らーめん 桔梗と空",
