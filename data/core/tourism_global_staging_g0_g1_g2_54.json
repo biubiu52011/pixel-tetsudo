@@ -1,0 +1,190 @@
+{
+  "batch": "G0/G1/G2-54",
+  "asOf": "2026-12-07",
+  "base": "43f21d4271cd93c6040cc82c3ddf9cfe4cf87e97",
+  "status": "staging_review",
+  "summary": {
+    "locations": 496,
+    "changed": 1,
+    "menu": 367,
+    "official": 164,
+    "unverified": 203,
+    "unverifiedPriced": 17,
+    "visitNotes": 161
+  },
+  "records": [
+    {
+      "index": 226,
+      "name": "デイリーチコ",
+      "before": {
+        "name": "デイリーチコ",
+        "coord": [
+          35.709171,
+          139.666102
+        ],
+        "dist": "中野駅より徒歩5分",
+        "desc": "中野ブロードウェイ地下1階の飲食店。大きな多色ソフトクリームと讃岐うどんが名物。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/デイリーチコ.jpg",
+        "hours": "10:00～20:30／無休（最新情報は店舗へ）",
+        "name_i18n": {
+          "ja": "デイリーチコ",
+          "zh": "Daily Chico",
+          "en": "Daily Chico",
+          "ko": "데일리 치코"
+        },
+        "desc_i18n": {
+          "ja": "中野ブロードウェイ地下1階の飲食店。大きな多色ソフトクリームと讃岐うどんが名物。",
+          "zh": "中野百老汇地下一层的餐饮店，以多色巨型软冰淇淋和赞岐乌冬闻名。",
+          "en": "Eatery on Nakano Broadway B1 known for large multicolor soft serve and Sanuki udon.",
+          "ko": "나카노 브로드웨이 지하 1층 음식점. 대형 다색 소프트아이스크림과 사누키 우동이 명물."
+        },
+        "hours_i18n": {
+          "ja": "10:00～20:30／無休（最新情報は店舗へ）",
+          "zh": "10:00–20:30／无休（最新信息请向店家确认）",
+          "en": "10:00–20:30, daily (confirm with shop)",
+          "ko": "10:00~20:30／무휴(최신 정보는 매장 확인)"
+        },
+        "address": "東京都中野区中野5-52-15",
+        "menu": [
+          {
+            "item": "一口ソフトクリーム",
+            "cover": "../images/観光地/デイリーチコ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ソフトクリーム（中・コーン）",
+            "cover": "../images/観光地/デイリーチコ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "特大八色ソフトクリーム",
+            "cover": "../images/観光地/デイリーチコ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "一口ソフトクリーム",
+            "zh": "一口软冰淇淋",
+            "en": "One-bite soft serve",
+            "ko": "한입 소프트"
+          },
+          {
+            "ja": "ソフトクリーム（中・コーン）",
+            "zh": "软冰淇淋（中·甜筒）",
+            "en": "Soft serve (medium, cone)",
+            "ko": "소프트(중·콘)"
+          },
+          {
+            "ja": "特大八色ソフトクリーム",
+            "zh": "特大八色软冰淇淋",
+            "en": "Jumbo 8-flavor soft serve",
+            "ko": "특대 8색 소프트"
+          }
+        ]
+      },
+      "sources": [
+        "https://tabelog.com/tokyo/A1319/A131902/13001083/dtlmenu/",
+        "https://tabelog.com/tokyo/A1319/A131902/13001083/",
+        "https://www.city.tokyo-nakano.lg.jp/kanko/gourmet/dailychiko.html",
+        "https://nakano-broadway.com/2020/01/%E3%83%87%E3%82%A4%E3%83%AA%E3%83%BC%E3%83%81%E3%82%B3/"
+      ],
+      "reason": "Store-managed menu updated 2024-08-09 lists small cone, medium cone and jumbo all-eight flavors; replace unsupported one-bite identity with small cone while retaining generic shop cover. No dated prices imported. Shop lists closing 20:00, building directory 20:30; state conflict and building-wide holidays. Address floor and north exit walk supported by city and shop. Udon service separate; sold-out possibility reported by city.",
+      "after": {
+        "name": "デイリーチコ",
+        "coord": [
+          35.709171,
+          139.666102
+        ],
+        "dist": "JR中野駅北口から徒歩約6分",
+        "desc": "中野ブロードウェイ地下1階の飲食店。大きな多色ソフトクリームと讃岐うどんが名物。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/デイリーチコ.jpg",
+        "hours": "10:00～20:00（施設案内は20:30まで）／原則無休・全館休業日を除く",
+        "name_i18n": {
+          "ja": "デイリーチコ",
+          "zh": "Daily Chico",
+          "en": "Daily Chico",
+          "ko": "데일리 치코"
+        },
+        "desc_i18n": {
+          "ja": "中野ブロードウェイ地下1階の飲食店。大きな多色ソフトクリームと讃岐うどんが名物。",
+          "zh": "中野百老汇地下一层的餐饮店，以多色巨型软冰淇淋和赞岐乌冬闻名。",
+          "en": "Eatery on Nakano Broadway B1 known for large multicolor soft serve and Sanuki udon.",
+          "ko": "나카노 브로드웨이 지하 1층 음식점. 대형 다색 소프트아이스크림과 사누키 우동이 명물."
+        },
+        "hours_i18n": {
+          "ja": "10:00～20:00（施設案内は20:30まで）／原則無休・全館休業日を除く",
+          "zh": "10:00–20:00（商场资料为20:30结束）／原则无休，全馆休业日除外",
+          "en": "10:00–20:00 (mall directory lists 20:30); generally daily except building-wide closures",
+          "ko": "10:00~20:00(시설 안내는 20:30까지)／원칙상 무휴, 전관 휴업일 제외"
+        },
+        "address": "東京都中野区中野5-52-15 中野ブロードウェイ B1F",
+        "menu": [
+          {
+            "item": "ソフトクリーム（小・コーン）",
+            "cover": "../images/観光地/デイリーチコ.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13001083/dtlmenu/",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "ソフトクリーム（中・コーン）",
+            "cover": "../images/観光地/デイリーチコ.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13001083/dtlmenu/",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "特大八色ソフトクリーム",
+            "cover": "../images/観光地/デイリーチコ.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13001083/dtlmenu/",
+            "verifiedAt": "2026-12-07"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ソフトクリーム（小・コーン）",
+            "zh": "软冰淇淋（小·甜筒）",
+            "en": "Soft serve (small, cone)",
+            "ko": "소프트아이스크림(소·콘)"
+          },
+          {
+            "ja": "ソフトクリーム（中・コーン）",
+            "zh": "软冰淇淋（中·甜筒）",
+            "en": "Soft serve (medium, cone)",
+            "ko": "소프트(중·콘)"
+          },
+          {
+            "ja": "特大八色ソフトクリーム",
+            "zh": "特大八色软冰淇淋",
+            "en": "Jumbo 8-flavor soft serve",
+            "ko": "특대 8색 소프트"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "小・中サイズはコーンまたはカップ、特大は8種類の味。店舗掲載のメニューは2024年8月更新のため、最新価格と当日の味は店頭で確認。店舗案内は20:00閉店、施設案内は20:30閉店と異なる。全館休業日は休み。うどん売場は店舗案内では12時からで、売切終了の場合もある。",
+            "i18n": {
+              "ja": "小・中サイズはコーンまたはカップ、特大は8種類の味。店舗掲載のメニューは2024年8月更新のため、最新価格と当日の味は店頭で確認。店舗案内は20:00閉店、施設案内は20:30閉店と異なる。全館休業日は休み。うどん売場は店舗案内では12時からで、売切終了の場合もある。",
+              "zh": "小份及中份可选甜筒或杯装，特大份为8种口味。店方菜单更新于2024年8月，最新价格与当天口味请以店内为准。店方标注20:00关门，商场资料为20:30。全馆休业日不营业。乌冬面柜台按店方资料12点开始，也可能售罄提前结束。",
+              "en": "Small and medium sizes are available in cones or cups; the jumbo has all eight flavors. The store menu was updated in August 2024, so confirm current prices and daily flavors on site. The shop lists closing at 20:00, the mall at 20:30. Closed on building-wide closure days. The shop lists udon service from noon; it may end when sold out.",
+              "ko": "소·중 사이즈는 콘 또는 컵, 특대는 8가지 맛으로 제공된다. 매장 메뉴는 2024년 8월 갱신 자료로 최신 가격과 당일 맛은 매장에서 확인. 매장 안내는 20:00, 시설 안내는 20:30 마감으로 차이가 있다. 전관 휴업일은 휴무. 우동 코너는 매장 안내상 12시부터이며 매진 시 조기 종료될 수 있다."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
