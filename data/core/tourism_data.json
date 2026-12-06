@@ -6124,7 +6124,7 @@
         139.82259
       ],
       "dist": "",
-      "desc": "西加平にある稲荷系の神社で、宇迦之御魂命を祭神とする。東西の加平地域の町会形成と関わる由緒が伝わる。",
+      "desc": "綾瀬川西側の旧嘉兵衛新田の稲荷社を起源とする神社。1954年に宗教法人となり、1974年に天祖神社を合祀して現社名となった。",
       "tags": [
         "all",
         "shrine"
@@ -6133,7 +6133,10 @@
       "bestTime": "日中",
       "hours": "参拝自由（境内）",
       "fee": "無料",
-      "tips": [],
+      "tips": [
+        "六町地区の再開発に伴って2016年に移築された。現在の社殿は地域の区画整理の歩みを伝えている。",
+        "綾瀬川東側の加平天祖神社と合わせると、旧新田が川の東西に分かれて発展した歴史を理解できる。"
+      ],
       "name_i18n": {
         "ja": "西加平神社",
         "zh": "西加平神社",
@@ -6141,10 +6144,10 @@
         "ko": "니시카타히라 신사"
       },
       "desc_i18n": {
-        "ja": "西加平にある稲荷系の神社で、宇迦之御魂命を祭神とする。東西の加平地域の町会形成と関わる由緒が伝わる。",
-        "zh": "位于西加平的稻荷系神社，祭祀宇迦之御魂命，其由来与加平东西两地社区组织形成有关。",
-        "en": "An Inari shrine in Nishikahei dedicated to Ukanomitama, with traditions linked to the formation of local neighborhood associations.",
-        "ko": "니시카헤이의 이나리계 신사로 우카노미타마를 모시며 가헤이 동서 지역의 마을 조직 형성과 관련된 유래가 전한다."
+        "ja": "綾瀬川西側の旧嘉兵衛新田の稲荷社を起源とする神社。1954年に宗教法人となり、1974年に天祖神社を合祀して現社名となった。",
+        "zh": "源于绫濑川西侧旧嘉兵卫新田的稻荷社，1954年成为宗教法人，1974年合祀天祖神社后改为现名。",
+        "en": "Originating as an Inari shrine in former Kahei Shinden west of the Ayase River, it became a religious corporation in 1954 and took its present name after merging with a Tenso shrine in 1974.",
+        "ko": "아야세강 서쪽 옛 가헤이 신덴의 이나리사에서 유래한다. 1954년 종교법인이 되었고 1974년 덴소 신사를 합사하면서 현재 이름을 얻었다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -6165,10 +6168,22 @@
         "ko": "낮"
       },
       "tips_i18n": {
-        "ja": [],
-        "zh": [],
-        "en": [],
-        "ko": []
+        "ja": [
+          "六町地区の再開発に伴って2016年に移築された。現在の社殿は地域の区画整理の歩みを伝えている。",
+          "綾瀬川東側の加平天祖神社と合わせると、旧新田が川の東西に分かれて発展した歴史を理解できる。"
+        ],
+        "zh": [
+          "因六町地区再开发于2016年迁建，现社殿反映地区土地整理历史。",
+          "可与绫濑川东侧加平天祖神社结合，了解旧新田分为河流东西两侧发展的历史。"
+        ],
+        "en": [
+          "Relocated in 2016 during redevelopment of the Rokucho area, the present shrine reflects the district's land readjustment history.",
+          "Compare with Kahei Tenso Shrine east of the river to understand how the former settlement developed on both banks."
+        ],
+        "ko": [
+          "로쿠초 지역 재개발로 2016년 이전 건립되었다. 현재 사전은 지역 구획 정리의 역사를 전한다.",
+          "강 동쪽 가헤이 덴소 신사와 함께 살펴보면 옛 개간 마을이 강 양쪽으로 나뉘어 발전한 역사를 이해할 수 있다."
+        ]
       },
       "address": "東京都足立区西加平1-1-36"
     },
@@ -6499,7 +6514,7 @@
         139.82291
       ],
       "dist": "",
-      "desc": "六町地区の鎮守。1933年に三峰神社と、六月八幡神社・竹塚神社から迎えた神霊を合わせて成立したと伝わる。",
+      "desc": "旧六月村・竹塚村などの飛地がまとまって形成された六町の鎮守。1933年に清水家の屋敷神だった三峰神社へ六月八幡神社・竹塚神社の分霊を合わせて成立した。",
       "tags": [
         "all",
         "shrine"
@@ -6508,7 +6523,10 @@
       "bestTime": "日中",
       "hours": "参拝自由（境内）",
       "fee": "無料",
-      "tips": [],
+      "tips": [
+        "2009年の区画整理に伴い新社殿が建てられた。旧鎮守の歴史は近代のまちづくりにも受け継がれている。",
+        "地域資料では1793年銘の庚申塔と綾瀬川で発見された地蔵像の頭部が紹介されている。公開状況は現地で確認する。"
+      ],
       "name_i18n": {
         "ja": "六町神社",
         "zh": "六町神社",
@@ -6516,10 +6534,10 @@
         "ko": "로쿠초 신사"
       },
       "desc_i18n": {
-        "ja": "六町地区の鎮守。1933年に三峰神社と、六月八幡神社・竹塚神社から迎えた神霊を合わせて成立したと伝わる。",
-        "zh": "六町地区的守护神社，相传于1933年将三峰神社与六月八幡神社、竹塚神社迎来的神灵合祀而成立。",
-        "en": "Rokucho's guardian shrine, traditionally established in 1933 by combining Mitsumine Shrine with deities brought from Rokugatsu Hachiman and Takezuka shrines.",
-        "ko": "로쿠초 지역의 수호 신사로 1933년 미쓰미네 신사와 로쿠가쓰 하치만 신사·다케즈카 신사의 신령을 합사하여 성립했다고 전한다."
+        "ja": "旧六月村・竹塚村などの飛地がまとまって形成された六町の鎮守。1933年に清水家の屋敷神だった三峰神社へ六月八幡神社・竹塚神社の分霊を合わせて成立した。",
+        "zh": "由旧六月村、竹塚村等飞地合并形成的六町地区的镇守神社。1933年将六月八幡神社及竹塚神社分灵合祀于清水家原宅神三峰神社而成立。",
+        "en": "Guardian shrine of Rokucho, formed from detached parts of earlier villages. It was established in 1933 by combining spirits from Rokugatsu Hachiman and Takenotsuka shrines with the Shimizu family's Mitsumine shrine.",
+        "ko": "옛 로쿠가쓰·다케쓰카 마을 등의 월경지가 합쳐져 형성된 로쿠초의 수호 신사다. 1933년 시미즈 가문의 미쓰미네 신사에 두 마을 신사의 분령을 합사해 성립했다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -6540,10 +6558,22 @@
         "ko": "낮"
       },
       "tips_i18n": {
-        "ja": [],
-        "zh": [],
-        "en": [],
-        "ko": []
+        "ja": [
+          "2009年の区画整理に伴い新社殿が建てられた。旧鎮守の歴史は近代のまちづくりにも受け継がれている。",
+          "地域資料では1793年銘の庚申塔と綾瀬川で発見された地蔵像の頭部が紹介されている。公開状況は現地で確認する。"
+        ],
+        "zh": [
+          "2009年随土地整理建造新社殿，旧村镇守的历史延续至近现代城市发展。",
+          "地方资料介绍了刻有1793年铭文的庚申塔，以及在绫濑川发现的地藏像头部；当前公开状况以现场为准。"
+        ],
+        "en": [
+          "A new shrine building was constructed in 2009 during land readjustment, carrying the local religious tradition into the modern district.",
+          "Local records describe a Koshin monument dated 1793 and a Jizo head recovered from the Ayase River. Confirm present accessibility on site."
+        ],
+        "ko": [
+          "2009년 구획 정리에 따라 새 사전을 건립했다. 옛 마을 신앙의 역사가 현대 지역 개발에도 이어진다.",
+          "지역 자료에는 1793년 명문의 고신탑과 아야세강에서 발견된 지장상 머리가 소개되어 있다. 현재 공개 상태는 현장에서 확인한다."
+        ]
       },
       "address": "東京都足立区六町1-6-7"
     },
@@ -8539,7 +8569,7 @@
         139.7886
       ],
       "dist": "13 min walk",
-      "desc": "関原に祀られる関原八幡神社。八幡神をまつり、勝負運や武運の神として信仰されてきた。",
+      "desc": "江戸時代には大聖寺の守護神として祀られ、神仏分離に伴い1870年に現在地へ移された八幡神社。関原の商店街に面し、誉田別命を祀る。",
       "tags": [
         "all",
         "shrine"
@@ -8549,7 +8579,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「梅島駅」から 徒歩13分"
+        "1861年の銘を持つ手水鉢が区の歴史資料に紹介されている。狛犬や木造社殿とともに観察できる。",
+        "境内のケヤキは保存樹として紹介されている。商店街の散策と組み合わせ、参拝者に配慮して見学する。"
       ],
       "name_i18n": {
         "ja": "関原八幡神社",
@@ -8558,10 +8589,10 @@
         "ko": "세키하라 하치만 신사"
       },
       "desc_i18n": {
-        "ja": "関原に祀られる関原八幡神社。八幡神をまつり、勝負運や武運の神として信仰されてきた。",
-        "zh": "祭祀于关原的关原八幡神社。供奉八幡神，作为胜负运与武运之神一直受人信仰。",
-        "en": "Sekihara Hachiman Shrine venerates Hachiman, long worshiped as a god of victory and martial fortune.",
-        "ko": "세키하라에 모셔진 세키하라 하치만 신사. 하치만신을 모셔 승운과 무운의 신으로 신앙받아 왔어요."
+        "ja": "江戸時代には大聖寺の守護神として祀られ、神仏分離に伴い1870年に現在地へ移された八幡神社。関原の商店街に面し、誉田別命を祀る。",
+        "zh": "江户时代作为大圣寺的守护神受到祭祀，因神佛分离于1870年迁至现址。面向关原商店街，供奉誉田别命。",
+        "en": "Formerly the guardian shrine of Daishoji temple, this Hachiman shrine moved to its current site in 1870 following the separation of Shinto and Buddhism. It faces the Sekihara shopping street and honours Hondawake.",
+        "ko": "에도 시대 다이쇼지의 수호 신사였으며 신불 분리에 따라 1870년 현 위치로 이전했다. 세키하라 상점가에 면해 있으며 혼다와케를 모신다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -8583,16 +8614,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「梅島駅」から 徒歩13分"
+          "1861年の銘を持つ手水鉢が区の歴史資料に紹介されている。狛犬や木造社殿とともに観察できる。",
+          "境内のケヤキは保存樹として紹介されている。商店街の散策と組み合わせ、参拝者に配慮して見学する。"
         ],
         "zh": [
-          "梅島站步行13分钟"
+          "区史资料介绍了刻有1861年铭文的手水钵，可与狛犬及木造社殿一同观察。",
+          "境内榉树被列为保护树木，可结合商店街散步，在不妨碍参拜的情况下观察。"
         ],
         "en": [
-          "13 min walk from 梅島 Station"
+          "Ward heritage records describe a water basin dated 1861, alongside the guardian lion-dogs and wooden shrine building.",
+          "A zelkova tree is identified as a protected tree; combine the visit with a walk through the shopping street, respecting worshippers."
         ],
         "ko": [
-          "梅島역에서 도보 13분"
+          "구 역사 자료에는 1861년 명문이 있는 세정용 석물이 소개되어 있다. 고마이누와 목조 사전도 함께 살펴볼 수 있다.",
+          "경내 느티나무는 보존수로 소개되어 있다. 상점가 산책과 함께 참배객을 배려하며 살펴본다."
         ]
       },
       "address": "東京都足立区関原2-35"
@@ -9035,7 +9070,7 @@
         139.79799
       ],
       "dist": "5 min walk",
-      "desc": "千住宮元町にある白幡八幡神社。八幡神をまつり、地域の氏神として祀られている。",
+      "desc": "源義家が奥州へ向かう際に白旗を立てたという伝承を持つ神社。1908年に千住宮元町の鎮守として分祀され、戦災後の1959年に再建された。",
       "tags": [
         "all",
         "shrine"
@@ -9045,7 +9080,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "京成本線「千住大橋駅」から 徒歩5分"
+        "千寿七福神の毘沙門天を祀る。社殿の右側に甲冑姿の像があり、鉾と宝塔を持つ姿が特徴。",
+        "千住神社など近隣の七福神札所と巡れる。御朱印や祭礼の日程はその年の案内を確認する。"
       ],
       "name_i18n": {
         "ja": "白幡八幡神社",
@@ -9054,10 +9090,10 @@
         "ko": "시라하타 하치만 신사"
       },
       "desc_i18n": {
-        "ja": "千住宮元町にある白幡八幡神社。八幡神をまつり、地域の氏神として祀られている。",
-        "zh": "位于千住宫元町的白幡八幡神社。供奉八幡神，作为地区的氏神被祭祀。",
-        "en": "Shirahata Hachiman Shrine in Senju Miyamotocho venerates Hachiman as the neighborhood's ujigami.",
-        "ko": "센주 미야모토초에 있는 시라하타 하치만 신사. 하치만신을 모셔 지역의 우지가미로 모셔져요."
+        "ja": "源義家が奥州へ向かう際に白旗を立てたという伝承を持つ神社。1908年に千住宮元町の鎮守として分祀され、戦災後の1959年に再建された。",
+        "zh": "相传源义家前往奥州途中曾在此地一带竖起白旗。1908年作为千住宫元町镇守分祀，战后于1959年重建。",
+        "en": "A shrine associated with the legend of Minamoto no Yoshiie raising a white banner on his way to Oshu. Established here as the local guardian in 1908, it was rebuilt in 1959 after wartime damage.",
+        "ko": "미나모토노 요시이에가 오슈로 향하던 길에 흰 깃발을 세웠다는 전승이 있는 신사다. 1908년 센주 미야모토초의 수호 신사로 분사되었고 전쟁 피해 이후 1959년 재건되었다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -9079,16 +9115,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "京成本線「千住大橋駅」から 徒歩5分"
+          "千寿七福神の毘沙門天を祀る。社殿の右側に甲冑姿の像があり、鉾と宝塔を持つ姿が特徴。",
+          "千住神社など近隣の七福神札所と巡れる。御朱印や祭礼の日程はその年の案内を確認する。"
         ],
         "zh": [
-          "千住大橋站步行5分钟"
+          "供奉千寿七福神中的毗沙门天，社殿右侧的甲胄神像以手持长矛与宝塔为特色。",
+          "可与附近千住神社等七福神札所一同巡拜，御朱印及祭典日期以当年公告为准。"
         ],
         "en": [
-          "5 min walk from 千住大橋 Station"
+          "The shrine enshrines Bishamonten of the Senju Seven Lucky Gods; the armoured figure beside the shrine holds a spear and a treasure pagoda.",
+          "Visit alongside other nearby Seven Lucky Gods shrines, including Senju Shrine. Check annual notices for seals and festivals."
         ],
         "ko": [
-          "千住大橋역에서 도보 5분"
+          "센주 칠복신의 비사문천을 모신다. 사전 오른쪽에는 갑옷을 입고 창과 보탑을 든 상이 있다.",
+          "인근 센주 신사 등 칠복신 순례지와 함께 방문할 수 있다. 고슈인과 제례 일정은 해당 연도 안내를 확인한다."
         ]
       },
       "address": "東京都足立区千住宮元町3-8"
@@ -9511,7 +9551,7 @@
         139.79182
       ],
       "dist": "10 min walk",
-      "desc": "六月にある六月八幡神社。八幡神をまつり、地域の守り神として信仰されている。",
+      "desc": "旧六月村の鎮守で、誉田別命を祀る。源義家が奥州へ向かう途中、夏の暑さの中で戦勝を祈ったという創建伝承があり、六月の地名とも結びつく。",
       "tags": [
         "all",
         "shrine"
@@ -9521,7 +9561,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「竹ノ塚駅」から 徒歩10分"
+        "隣の炎天寺は神仏分離以前の別当寺とされる。小林一茶の句碑がある炎天寺と合わせ、旧六月村の歴史をたどれる。",
+        "鳥居、拝殿、神楽殿がある。祭礼や授与品の対応は現地の案内で確認する。"
       ],
       "name_i18n": {
         "ja": "六月八幡神社",
@@ -9530,10 +9571,10 @@
         "ko": "로쿠가츠 하치만 신사"
       },
       "desc_i18n": {
-        "ja": "六月にある六月八幡神社。八幡神をまつり、地域の守り神として信仰されている。",
-        "zh": "位于六月的六月八幡神社。供奉八幡神，作为地区的守护神受人信仰。",
-        "en": "Rokugatsu Hachiman Shrine venerates Hachiman, worshiped as the neighborhood's guardian.",
-        "ko": "로쿠가츠에 있는 로쿠가츠 하치만 신사. 하치만신을 모셔 지역의 수호신으로 신앙받아요."
+        "ja": "旧六月村の鎮守で、誉田別命を祀る。源義家が奥州へ向かう途中、夏の暑さの中で戦勝を祈ったという創建伝承があり、六月の地名とも結びつく。",
+        "zh": "旧六月村的镇守神社，供奉誉田别命。相传源义家前往奥州途中在炎夏祈求战胜，创立传说与六月地名有关。",
+        "en": "The guardian shrine of former Rokugatsu village, dedicated to Hondawake. Its founding legend links Minamoto no Yoshiie's prayers for victory in the summer heat with the district's name.",
+        "ko": "옛 로쿠가쓰 마을의 수호 신사로 혼다와케를 모신다. 미나모토노 요시이에가 오슈로 향하던 중 여름 더위 속에서 승리를 기원했다는 창건 전승은 지역 이름과 연결된다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -9555,16 +9596,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「竹ノ塚駅」から 徒歩10分"
+          "隣の炎天寺は神仏分離以前の別当寺とされる。小林一茶の句碑がある炎天寺と合わせ、旧六月村の歴史をたどれる。",
+          "鳥居、拝殿、神楽殿がある。祭礼や授与品の対応は現地の案内で確認する。"
         ],
         "zh": [
-          "竹之塚站步行10分钟"
+          "相邻炎天寺曾是神佛分离前的别当寺，可与保存小林一茶句碑的炎天寺一同了解旧六月村历史。",
+          "境内有鸟居、拜殿及神乐殿，祭典及授予品办理情况以现场公告为准。"
         ],
         "en": [
-          "10 min walk from Takenotsuka Station"
+          "Adjacent Entenji formerly administered the shrine. Explore the village's history together with the temple's Kobayashi Issa poetry monuments.",
+          "The grounds include a torii, worship hall and kagura stage. Check local notices for festivals and shrine items."
         ],
         "ko": [
-          "다케노즈카역에서 도보 10분"
+          "인접 엔텐지는 신불 분리 전 신사를 관리했다. 고바야시 잇사의 시비가 있는 엔텐지와 함께 옛 마을의 역사를 살펴볼 수 있다.",
+          "경내에는 도리이·배전·가구라전이 있다. 제례와 수여품은 현장 안내를 확인한다."
         ]
       },
       "address": "東京都足立区六月3-13-19"
@@ -9576,7 +9621,7 @@
         139.75656
       ],
       "dist": "16 min walk",
-      "desc": "堀之内に根づく氷川信仰の神社。住宅地の中で地域の鎮守として静かに佇み、四季折々の佇まいを見せる。",
+      "desc": "旧堀之内村の鎮守で、須佐之男命を祀る。氷川・山王の信仰を合わせ、1978年には首都高速道路の建設に伴い諏訪神社も合祀した。",
       "tags": [
         "all",
         "shrine"
@@ -9586,7 +9631,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "都営日暮里・舎人ライナー「江北駅」から 徒歩16分"
+        "社殿裏のレンガ造りの稲荷の祠は、かつて足立区で盛んだったレンガ産業をしのばせる。",
+        "境内には富士塚や力石があり、参道の桜も見どころ。富士塚への立入りは現地の案内に従う。"
       ],
       "name_i18n": {
         "ja": "堀之内氷川神社",
@@ -9595,10 +9641,10 @@
         "ko": "호리노우치 히카와 신사"
       },
       "desc_i18n": {
-        "ja": "堀之内に根づく氷川信仰の神社。住宅地の中で地域の鎮守として静かに佇み、四季折々の佇まいを見せる。",
-        "zh": "扎根于堀之内的氷川信仰神社。在住宅区中静静矗立为地区守护神社，展现四季各异的风貌。",
-        "en": "A Hikawa shrine rooted in Horinouchi, standing quietly as the area's guardian amid the houses, showing a different face each season.",
-        "ko": "호리노우치에 뿌리내린 히카와 신앙의 신사. 주택가 한가운데 지역의 수호신으로 조용히 서 있으며 사계절 각기 다른 모습을 보여줘요."
+        "ja": "旧堀之内村の鎮守で、須佐之男命を祀る。氷川・山王の信仰を合わせ、1978年には首都高速道路の建設に伴い諏訪神社も合祀した。",
+        "zh": "旧堀之内村的镇守神社，供奉须佐之男命，融合冰川及山王信仰。1978年因首都高速公路建设又合祀诹访神社。",
+        "en": "Guardian shrine of former Horinouchi village, dedicated to Susanoo and combining Hikawa and Sanno traditions. Suwa Shrine was incorporated in 1978 during expressway construction.",
+        "ko": "옛 호리노우치 마을의 수호 신사로 스사노오를 모시며 히카와와 산노 신앙을 함께 잇는다. 1978년 수도고속도로 건설에 따라 스와 신사도 합사했다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -9620,16 +9666,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "都営日暮里・舎人ライナー「江北駅」から 徒歩16分"
+          "社殿裏のレンガ造りの稲荷の祠は、かつて足立区で盛んだったレンガ産業をしのばせる。",
+          "境内には富士塚や力石があり、参道の桜も見どころ。富士塚への立入りは現地の案内に従う。"
         ],
         "zh": [
-          "江北站步行16分钟"
+          "社殿后方的砖造稻荷小祠反映足立区昔日繁荣的制砖产业。",
+          "境内有富士塚及力石，参道樱花也是看点。富士塚能否进入以现场指引为准。"
         ],
         "en": [
-          "16 min walk from 江北 Station"
+          "A small brick Inari shrine behind the main building recalls Adachi's former brickmaking industry.",
+          "The grounds feature a Fuji mound and strength-testing stones, with cherry blossoms along the approach. Follow local rules regarding access to the mound."
         ],
         "ko": [
-          "江北역에서 도보 16분"
+          "사전 뒤편의 벽돌로 만든 이나리 사당은 과거 아다치구의 벽돌 산업을 떠올리게 한다.",
+          "경내에는 후지즈카와 힘겨루기 돌이 있으며 참도의 벚꽃도 볼거리다. 후지즈카 출입은 현장 안내를 따른다."
         ]
       },
       "address": "東京都足立区堀之内1-7-4"
@@ -9991,7 +10041,7 @@
         139.81712
       ],
       "dist": "6 min walk",
-      "desc": "西綾瀬に祀られる八幡神社。八幡神をまつり、武運の神として地域の信仰を集めている。",
+      "desc": "西綾瀬の住宅地に北向きに建つ八幡神社で、誉田別命を祀る。区の綾瀬地区史跡マップに掲載され、旧村の信仰の歴史を伝える。",
       "tags": [
         "all",
         "shrine"
@@ -10001,7 +10051,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「小菅駅」から 徒歩6分"
+        "2019年の地域資料では、旧社殿の痕跡と保存樹のクロマツが紹介されている。現在の状態は現地で確認する。",
+        "江戸初期の村の名主・岡村に関する複数の伝承が残る。年代や経緯は確定した史実として扱わない。"
       ],
       "name_i18n": {
         "ja": "八幡神社（西綾瀬）",
@@ -10010,10 +10061,10 @@
         "ko": "하치만 신사(니시아야세)"
       },
       "desc_i18n": {
-        "ja": "西綾瀬に祀られる八幡神社。八幡神をまつり、武運の神として地域の信仰を集めている。",
-        "zh": "祭祀于西绫濑的八幡神社。供奉八幡神，作为武运之神聚集着地区的信仰。",
-        "en": "A Hachiman shrine in Nishi-Ayase venerating Hachiman, gathering the area's faith as a god of martial fortune.",
-        "ko": "니시아야세에 모셔진 하치만 신사. 하치만신을 모셔 무운의 신으로 지역민의 신앙을 모아요."
+        "ja": "西綾瀬の住宅地に北向きに建つ八幡神社で、誉田別命を祀る。区の綾瀬地区史跡マップに掲載され、旧村の信仰の歴史を伝える。",
+        "zh": "位于西绫濑住宅区、朝北而建的八幡神社，供奉誉田别命。列于足立区绫濑地区史迹地图，见证旧村信仰历史。",
+        "en": "A north-facing Hachiman shrine in Nishi-Ayase, dedicated to Hondawake. Listed on the ward heritage map, it reflects the former village's religious life.",
+        "ko": "니시아야세 주택가에 북향으로 자리한 하치만 신사로 혼다와케를 모신다. 구의 아야세 사적 지도에 수록되어 옛 마을의 신앙사를 전한다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -10035,16 +10086,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「小菅駅」から 徒歩6分"
+          "2019年の地域資料では、旧社殿の痕跡と保存樹のクロマツが紹介されている。現在の状態は現地で確認する。",
+          "江戸初期の村の名主・岡村に関する複数の伝承が残る。年代や経緯は確定した史実として扱わない。"
         ],
         "zh": [
-          "小菅站步行6分钟"
+          "2019年地方资料介绍了旧社殿遗迹与受保护的黑松，目前状态以现场为准。",
+          "当地流传数种有关江户初期村名主冈村的故事，其年代及经过不应当作已证实史实。"
         ],
         "en": [
-          "6 min walk from 小菅 Station"
+          "A 2019 local account documents traces of the old shrine building and a protected Japanese black pine; check their current condition on site.",
+          "Several traditions concern an early Edo village headman named Okamura; the dates and circumstances are not established historical facts."
         ],
         "ko": [
-          "小菅역에서 도보 6분"
+          "2019년 지역 자료에는 옛 사전의 흔적과 보존수인 곰솔이 소개되어 있다. 현재 상태는 현장에서 확인한다.",
+          "에도 초기 마을의 촌장 오카무라에 관한 여러 전승이 남아 있다. 연대와 경위는 확정된 역사적 사실로 보지 않는다."
         ]
       },
       "address": "東京都足立区西綾瀬3-6"

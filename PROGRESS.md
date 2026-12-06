@@ -4,6 +4,17 @@
 
 # Pixel Tetsudo 工程进度
 
+### 2026-12-07 — 观光内容治理第八批（関原・六月・堀之内・六町ほか）
+
+- 更新7处寺社四语介绍和14条指南，其中西加平神社、六町神社原指南为空。依据区史引用、区博物馆史迹地图、江北地域学习中心、神社官网及地方报道，区分传说、历史记录与当前公开状态。西加平神社门牌（数据库1-1-36、2020年报道1-1-39）、六町神社历次迁建位置需独立坐标核验，暂保留现有地址与坐标。三套数据一致性、字段范围与四语数量断言通过；JPEG文件7/7，未核验实际图像内容或浏览器渲染。第七批b693d9a CI/CD成功。按地址和寺社标签筛选剩余0–1条指南：西新井氷川神社、竹塚神社、地守稲荷神社、元宿神社、常護寺。
+- 関原八幡神社 — https://tesshow.jp/adachi/shrine_sekihara_hachiman.html
+- 白幡八幡神社 — https://www.adachi-asahi.jp/?p=6715 https://tesshow.jp/adachi/shrine_senju_hachiman.html
+- 六月八幡神社 — https://www.tesshow.jp/adachi/shrine_rokugatsu_hachiman.html https://goshuin.net/rokugatsu-hachiman/ https://adeac.jp/adachi-city-kusei-lib/texthtml/d00010/ct000543/ht002230
+- 堀之内氷川神社 — https://tme-adachi.com/kohoku/archives/chizu/07 https://hikawajinja.com/horinouti.html
+- 八幡神社（西綾瀬） — https://www.adachi-asahi.jp/?p=29599 https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-ayase.html
+- 西加平神社 — https://tesshow.jp/adachi/shrine_nkahei_inari.html https://www.adachi-asahi.jp/?p=31033
+- 六町神社 — https://tesshow.jp/adachi/shrine_rokcho_rokcho.html https://www.adachi-asahi.jp/?p=14647
+
 ### 2026-12-07 — 观光内容治理第七批（千住・綾瀬・神明・中川）
 
 - 更新8处四语介绍及16条指南。纠正绫濑药师寺本尊为不动明王，千住本冰川神社旧社殿仅外观公开；绫濑神社合祀年代资料不一致，采用1970年代；保留天祖神社现有地址，待独立坐标核查（公开资料门牌不同）。三套数据一致性、字段白名单及四语完整性断言通过；JPEG文件8/8，未验证图像主题或实机渲染。保留地图、坐标、布局及基本信息。第六批ffda815 CI/CD成功。
