@@ -1,0 +1,37 @@
+name: 观光暂存验证
+
+on:
+  push:
+    branches: [audit/tourism-g0-staging-20261206-v3]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: 观光数据、图片与页面回归
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 检查生成产物与页面缓存指纹
+        run: |
+          node data/core/generate-all.js --check
+          node scripts/sync-page-scripts.cjs --check
+      - name: 运行观光与站点产物回归
+        run: >-
+          node --test
+          tests/tourism-content-cleanup.test.cjs
+          tests/tourism-floor-guide.test.cjs
+          tests/tourism-geometry.test.cjs
+          tests/tourism-place-highlights.test.cjs
+          tests/tourism-shops.test.cjs
+          tests/tourism-tag-audit.test.cjs
+          tests/page-scripts.test.cjs
+          tests/pages-artifact-contract.test.cjs
+          tools/tourism-exit-integrity.test.cjs
