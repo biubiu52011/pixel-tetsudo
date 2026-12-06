@@ -1,0 +1,110 @@
+{
+  "batch": "MAP-PARK-01",
+  "reviewedAt": "2026-12-07",
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "https://www.openstreetmap.org/copyright",
+  "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+  "fetchedAt": "2026-09-18T09:32:35.109Z",
+  "scope": "The extracted OSM geometry and its source metadata are licensed under ODbL 1.0; independently authored tourism descriptions and photos retain their existing terms. Geometry is approximate mapped visitor extent, not legal boundaries. No claim of live OSM verification.",
+  "selection": "Matched names and coordinates with official park identity. Area comparison when available, up to 12% difference allowed for indicative tourist map; official areas not necessarily current or identical scope.",
+  "records": [
+    {
+      "name": "池袋西口公園 (IWGP)",
+      "id": "way/595622641",
+      "type": "Polygon",
+      "osmAreaM2": 3209,
+      "officialArea": 3123.19,
+      "points": 8
+    },
+    {
+      "name": "南池袋公園",
+      "id": "way/155289523",
+      "type": "Polygon",
+      "osmAreaM2": 7497,
+      "officialArea": 7811.5,
+      "points": 7
+    },
+    {
+      "name": "汐入公園",
+      "id": "way/30462674",
+      "type": "Polygon",
+      "osmAreaM2": 142534,
+      "officialArea": 129369.83,
+      "points": 189
+    },
+    {
+      "name": "代々木公園",
+      "id": "relation/19862716",
+      "type": "MultiPolygon",
+      "osmAreaM2": 533410,
+      "officialArea": 544711.27,
+      "points": 71
+    },
+    {
+      "name": "善福寺公園",
+      "id": "relation/17376006",
+      "type": "MultiPolygon",
+      "osmAreaM2": 85969,
+      "officialArea": 80264.47,
+      "points": 75
+    },
+    {
+      "name": "光が丘公園",
+      "id": "way/32305435",
+      "type": "Polygon",
+      "osmAreaM2": 579441,
+      "officialArea": 607823.73,
+      "points": 50
+    },
+    {
+      "name": "日比谷公園",
+      "id": "way/145408909",
+      "type": "Polygon",
+      "osmAreaM2": 161593,
+      "officialArea": 160000,
+      "points": 14
+    },
+    {
+      "name": "飛鳥山公園",
+      "id": "way/38017808",
+      "type": "Polygon",
+      "osmAreaM2": 67683,
+      "officialArea": 73000,
+      "points": 25
+    },
+    {
+      "name": "しょうぶ沼公園",
+      "id": "way/61134970",
+      "type": "Polygon",
+      "osmAreaM2": 27297,
+      "officialArea": null,
+      "points": 13
+    },
+    {
+      "name": "青和ばら公園",
+      "id": "way/284039710",
+      "type": "Polygon",
+      "osmAreaM2": 1605,
+      "officialArea": null,
+      "points": 22
+    },
+    {
+      "name": "新田さくら公園",
+      "id": "way/188363960",
+      "type": "Polygon",
+      "osmAreaM2": 26547,
+      "officialArea": null,
+      "points": 20
+    }
+  ],
+  "deferred": [
+    "上野恩賜公園: mapped area substantially exceeds official open area",
+    "清澄庭園: paid garden and adjacent open park need boundary verification",
+    "石神井公園、哲学堂公園、瑞光公園: existing coordinate conflicts with mapped boundary",
+    "横十間川親水公園: two sections require full scope review",
+    "虹の広場: same-name park in different ward",
+    "商店街: no verified road coordinates yet"
+  ]
+}

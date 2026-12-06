@@ -52,3 +52,33 @@ test('明确 GeoJSON 单点与普通坐标采用同一初始尺度，不强制�
   assert.equal(m.find(c=>c[0]==='initial')[1],13);
   assert.ok(!l.some(c=>c[0]==='bounds')&&!m.some(c=>c[0]==='bounds'));
 });
+
+test('首批真实公园范围有来源、闭合环及在线离线数据一致',()=>{
+  const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const audit=JSON.parse(read('data/core/tourism_geometry_audit_park01.json'));
+  assert.equal(audit.records.length,11);
+  assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);
+  const offline={window:{}};
+  vm.runInNewContext(read('data/core/tourism-data.file.js'),offline);
+  assert.equal(JSON.stringify(offline.window.RAILWAY_TOURISM),JSON.stringify(data));
+  const box={window:{t:k=>k}};
+  vm.runInNewContext(source,box);
+  for(const record of audit.records){
+    const spot=data.spots.find(s=>s.name===record.name);
+    assert.ok(spot&&spot.geometry);
+    assert.equal(spot.geometry.type,record.type);
+    assert.equal(spot.geometrySource.license,'ODbL-1.0');
+    assert.equal(spot.geometrySource.url,'https://www.openstreetmap.org/'+record.id);
+    assert.equal(spot.geometrySource.sourceSnapshot,audit.sourceSnapshot);
+    const polygons=record.type==='Polygon'?[spot.geometry.coordinates]:spot.geometry.coordinates;
+    for(const rings of polygons)for(const ring of rings){
+      assert.ok(ring.length>=4);
+      assert.deepEqual(ring[0],ring[ring.length-1]);
+      assert.ok(ring.every(p=>p.length===2&&p.every(Number.isFinite)&&p[0]>139&&p[0]<140&&p[1]>35&&p[1]<36));
+    }
+    const geometry=box.window.TourismDetailCore.buildContext(spot,'').mapGeometry;
+    assert.equal(geometry.type,record.type);
+    for(const engine of ['leaflet','maplibre'])assert.ok(run(engine,geometry).some(c=>c[0]==='bounds'));
+  }
+});
