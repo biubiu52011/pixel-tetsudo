@@ -1,0 +1,209 @@
+{
+  "batch": "G0/G1/G2-64",
+  "asOf": "2026-12-07",
+  "base": "42b036790cc57a942d60893b3d988179c3632548",
+  "status": "staging_review",
+  "summary": {
+    "locations": 496,
+    "changed": 1,
+    "menu": 367,
+    "official": 189,
+    "unverified": 178,
+    "unverifiedPriced": 17,
+    "visitNotes": 171
+  },
+  "records": [
+    {
+      "index": 239,
+      "name": "江戸うさぎ",
+      "before": {
+        "name": "江戸うさぎ",
+        "coord": [
+          35.730279,
+          139.772624
+        ],
+        "dist": "日暮里駅より徒歩5分",
+        "desc": "日暮里の和洋菓子店。季節の果物を使った妖怪フルーツ大福が名物。2022年に和洋菓子 EDO USAGIとしてリニューアル。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/江戸うさぎ.jpg",
+        "hours": "11:00～16:30（水・日曜休）",
+        "name_i18n": {
+          "ja": "江戸うさぎ",
+          "zh": "江户兔",
+          "en": "Edo Usagi",
+          "ko": "에도 우사기"
+        },
+        "desc_i18n": {
+          "ja": "日暮里の和洋菓子店。季節の果物を使った妖怪フルーツ大福が名物。2022年に和洋菓子 EDO USAGIとしてリニューアル。",
+          "zh": "日暮里的和洋菓子店，以时令水果妖怪大福闻名，2022年以和洋菓子 EDO USAGI之名重新开业。",
+          "en": "A Nippori sweets shop known for seasonal fruit yokai daifuku; renewed in 2022 as EDO USAGI.",
+          "ko": "닛포리의 화양과자점으로 제철 과일 요괴 다이후쿠가 명물이며 2022년 EDO USAGI로 리뉴얼했다."
+        },
+        "hours_i18n": {
+          "ja": "11:00～16:30（水・日曜休）",
+          "zh": "11:00–16:30（周三、周日休）",
+          "en": "11:00–16:30 (closed Wed and Sun)",
+          "ko": "11:00~16:30 (수·일요일 휴무)"
+        },
+        "address": "東京都荒川区西日暮里2-14-11",
+        "menu": [
+          {
+            "item": "フルーツあんみつ",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "東京ごまだれ餅（16個入り）",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://edousagi.com/?pid=155837685",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "妖怪いちご＆あんず大福（6個入り）",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "フルーツあんみつ",
+            "zh": "水果馅蜜",
+            "en": "Fruit Anmitsu",
+            "ko": "후르츠 안미츠"
+          },
+          {
+            "ja": "東京ごまだれ餅（16個入り）",
+            "zh": "东京黑芝麻麻糬（16个装）",
+            "en": "Tokyo Goma-dare Mochi (16 pcs)",
+            "ko": "도쿄 참깨 모찌(16개입)"
+          },
+          {
+            "ja": "妖怪いちご＆あんず大福（6個入り）",
+            "zh": "妖怪草莓&杏子大福（6个装）",
+            "en": "Yokai Strawberry & Apricot Daifuku (6 pcs)",
+            "ko": "요카이 딸기&살구 다이후쿠(6개입)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "東京ごまだれ餅（16個入）は通常店頭販売していないため、店舗購入希望時は事前連絡が必要（公式商品情報）。店頭価格は未確認。妖怪フルーツ大福は季節・在庫により変動し、6個セットとフルーツあんみつの店頭提供・価格は未確認。",
+            "i18n": {
+              "ja": "東京ごまだれ餅（16個入）は通常店頭販売していないため、店舗購入希望時は事前連絡が必要（公式商品情報）。店頭価格は未確認。妖怪フルーツ大福は季節・在庫により変動し、6個セットとフルーツあんみつの店頭提供・価格は未確認。",
+              "zh": "东京芝麻酱麻糬（16个装）通常不在店头销售，如需到店购买须提前联系备货（官方商品信息）。店头价格未核实。妖怪水果大福随季节及库存变化，6个装组合和水果馅蜜的店内供应及价格尚未确认。",
+              "en": "The 16-piece Tokyo sesame-sauce mochi is not normally sold at the shop; contact the store in advance to arrange an in-person purchase (official product information). In-store price unconfirmed. Seasonal fruit daifuku availability varies; in-store availability and prices of the six-piece set and fruit anmitsu remain unconfirmed.",
+              "ko": "도쿄 참깨소스 모찌(16개입)는 일반 매장 판매 상품이 아니므로 매장 구매 시 사전 연락 필요(공식 상품 정보). 매장 가격은 미확인. 요괴 과일 다이후쿠는 계절·재고에 따라 변동하며 6개 세트와 과일 안미츠의 매장 판매 여부·가격은 미확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://edousagi.com/?pid=166370597",
+        "https://edousagi.com/apps/note/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E4%BC%91%E6%A5%AD%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+        "https://edousagi.com/?cbid=2758235&csid=0&mode=cate"
+      ],
+      "reason": "Official online product page confirms three strawberry and three apricot pieces with smooth red bean paste. Published 2490 yen includes refrigerated handling; do not import as in-store price. Official 2026-12-02 notice confirms holiday closure; ordinary hours preserved. Fruit anmitsu remains unverified.",
+      "after": {
+        "name": "江戸うさぎ",
+        "coord": [
+          35.730279,
+          139.772624
+        ],
+        "dist": "日暮里駅より徒歩5分",
+        "desc": "日暮里の和洋菓子店。季節の果物を使った妖怪フルーツ大福が名物。2022年に和洋菓子 EDO USAGIとしてリニューアル。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/江戸うさぎ.jpg",
+        "hours": "11:00～16:30（水・日曜休）",
+        "name_i18n": {
+          "ja": "江戸うさぎ",
+          "zh": "江户兔",
+          "en": "Edo Usagi",
+          "ko": "에도 우사기"
+        },
+        "desc_i18n": {
+          "ja": "日暮里の和洋菓子店。季節の果物を使った妖怪フルーツ大福が名物。2022年に和洋菓子 EDO USAGIとしてリニューアル。",
+          "zh": "日暮里的和洋菓子店，以时令水果妖怪大福闻名，2022年以和洋菓子 EDO USAGI之名重新开业。",
+          "en": "A Nippori sweets shop known for seasonal fruit yokai daifuku; renewed in 2022 as EDO USAGI.",
+          "ko": "닛포리의 화양과자점으로 제철 과일 요괴 다이후쿠가 명물이며 2022년 EDO USAGI로 리뉴얼했다."
+        },
+        "hours_i18n": {
+          "ja": "11:00～16:30（水・日曜休）",
+          "zh": "11:00–16:30（周三、周日休）",
+          "en": "11:00–16:30 (closed Wed and Sun)",
+          "ko": "11:00~16:30 (수·일요일 휴무)"
+        },
+        "address": "東京都荒川区西日暮里2-14-11",
+        "menu": [
+          {
+            "item": "フルーツあんみつ",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "東京ごまだれ餅（16個入り）",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://edousagi.com/?pid=155837685",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "妖怪いちご＆あんず大福（6個入り）",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://edousagi.com/?pid=166370597",
+            "verifiedAt": "2026-12-07"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "フルーツあんみつ",
+            "zh": "水果馅蜜",
+            "en": "Fruit Anmitsu",
+            "ko": "후르츠 안미츠"
+          },
+          {
+            "ja": "東京ごまだれ餅（16個入り）",
+            "zh": "东京黑芝麻麻糬（16个装）",
+            "en": "Tokyo Goma-dare Mochi (16 pcs)",
+            "ko": "도쿄 참깨 모찌(16개입)"
+          },
+          {
+            "ja": "妖怪いちご＆あんず大福（6個入り）",
+            "zh": "妖怪草莓&杏子大福（6个装）",
+            "en": "Yokai Strawberry & Apricot Daifuku (6 pcs)",
+            "ko": "요카이 딸기&살구 다이후쿠(6개입)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "東京ごまだれ餅（16個入）は通常店頭販売していないため、店舗購入希望時は事前連絡が必要（公式商品情報）。店頭価格は未確認。妖怪フルーツ大福は季節・在庫により変動し、6個セットとフルーツあんみつの店頭提供・価格は未確認。",
+            "i18n": {
+              "ja": "東京ごまだれ餅（16個入）は通常店頭販売していないため、店舗購入希望時は事前連絡が必要（公式商品情報）。店頭価格は未確認。妖怪フルーツ大福は季節・在庫により変動し、6個セットとフルーツあんみつの店頭提供・価格は未確認。",
+              "zh": "东京芝麻酱麻糬（16个装）通常不在店头销售，如需到店购买须提前联系备货（官方商品信息）。店头价格未核实。妖怪水果大福随季节及库存变化，6个装组合和水果馅蜜的店内供应及价格尚未确认。",
+              "en": "The 16-piece Tokyo sesame-sauce mochi is not normally sold at the shop; contact the store in advance to arrange an in-person purchase (official product information). In-store price unconfirmed. Seasonal fruit daifuku availability varies; in-store availability and prices of the six-piece set and fruit anmitsu remain unconfirmed.",
+              "ko": "도쿄 참깨소스 모찌(16개입)는 일반 매장 판매 상품이 아니므로 매장 구매 시 사전 연락 필요(공식 상품 정보). 매장 가격은 미확인. 요괴 과일 다이후쿠는 계절·재고에 따라 변동하며 6개 세트와 과일 안미츠의 매장 판매 여부·가격은 미확인."
+            }
+          },
+          {
+            "text": "公式通販の妖怪いちご＆あんず大福6個セットは、こし餡のいちご3個・あんず3個。通販掲載価格は冷蔵代込みで、店頭価格・在庫は未確認。公式の2026年12月2日告知では、2026年12月30日～2027年1月3日は年末年始休業。",
+            "i18n": {
+              "ja": "公式通販の妖怪いちご＆あんず大福6個セットは、こし餡のいちご3個・あんず3個。通販掲載価格は冷蔵代込みで、店頭価格・在庫は未確認。公式の2026年12月2日告知では、2026年12月30日～2027年1月3日は年末年始休業。",
+              "zh": "官方网店的妖怪草莓与杏子大福6个装为红豆沙草莓3个、杏子3个。网店标价含冷藏费，实体店价格与库存未确认。2026年12月2日官网公告：2026年12月30日至2027年1月3日年末年始休业。",
+              "en": "The official online shop lists a six-piece yokai daifuku set with three strawberry and three apricot pieces, all with smooth red bean paste. Online pricing includes refrigerated handling; in-store prices and stock are unconfirmed. The official notice dated 2 December 2026 announces closure from 30 December 2026 through 3 January 2027.",
+              "ko": "공식 온라인몰의 요괴 딸기·살구 다이후쿠 6개 세트는 고운 팥소 딸기 3개와 살구 3개로 구성된다. 온라인 가격은 냉장 요금 포함이며 매장 가격과 재고는 미확인. 2026년 12월 2일 공식 공지에 따르면 2026년 12월 30일~2027년 1월 3일 연말연시 휴무."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

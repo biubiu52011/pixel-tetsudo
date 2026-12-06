@@ -18988,7 +18988,10 @@
         {
           "item": "妖怪いちご＆あんず大福（6個入り）",
           "cover": "../images/観光地/江戸うさぎ.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://edousagi.com/?pid=166370597",
+          "verifiedAt": "2026-12-07"
         }
       ],
       "menu_i18n": [
@@ -19019,6 +19022,15 @@
             "zh": "东京芝麻酱麻糬（16个装）通常不在店头销售，如需到店购买须提前联系备货（官方商品信息）。店头价格未核实。妖怪水果大福随季节及库存变化，6个装组合和水果馅蜜的店内供应及价格尚未确认。",
             "en": "The 16-piece Tokyo sesame-sauce mochi is not normally sold at the shop; contact the store in advance to arrange an in-person purchase (official product information). In-store price unconfirmed. Seasonal fruit daifuku availability varies; in-store availability and prices of the six-piece set and fruit anmitsu remain unconfirmed.",
             "ko": "도쿄 참깨소스 모찌(16개입)는 일반 매장 판매 상품이 아니므로 매장 구매 시 사전 연락 필요(공식 상품 정보). 매장 가격은 미확인. 요괴 과일 다이후쿠는 계절·재고에 따라 변동하며 6개 세트와 과일 안미츠의 매장 판매 여부·가격은 미확인."
+          }
+        },
+        {
+          "text": "公式通販の妖怪いちご＆あんず大福6個セットは、こし餡のいちご3個・あんず3個。通販掲載価格は冷蔵代込みで、店頭価格・在庫は未確認。公式の2026年12月2日告知では、2026年12月30日～2027年1月3日は年末年始休業。",
+          "i18n": {
+            "ja": "公式通販の妖怪いちご＆あんず大福6個セットは、こし餡のいちご3個・あんず3個。通販掲載価格は冷蔵代込みで、店頭価格・在庫は未確認。公式の2026年12月2日告知では、2026年12月30日～2027年1月3日は年末年始休業。",
+            "zh": "官方网店的妖怪草莓与杏子大福6个装为红豆沙草莓3个、杏子3个。网店标价含冷藏费，实体店价格与库存未确认。2026年12月2日官网公告：2026年12月30日至2027年1月3日年末年始休业。",
+            "en": "The official online shop lists a six-piece yokai daifuku set with three strawberry and three apricot pieces, all with smooth red bean paste. Online pricing includes refrigerated handling; in-store prices and stock are unconfirmed. The official notice dated 2 December 2026 announces closure from 30 December 2026 through 3 January 2027.",
+            "ko": "공식 온라인몰의 요괴 딸기·살구 다이후쿠 6개 세트는 고운 팥소 딸기 3개와 살구 3개로 구성된다. 온라인 가격은 냉장 요금 포함이며 매장 가격과 재고는 미확인. 2026년 12월 2일 공식 공지에 따르면 2026년 12월 30일~2027년 1월 3일 연말연시 휴무."
           }
         }
       ]
