@@ -6620,7 +6620,7 @@
         139.81137
       ],
       "dist": "19 min walk",
-      "desc": "足立区花畑にある浄土宗の寺。徳川秀忠・家光ゆかりで、朱塗りの山門と葵の紋が特徴。",
+      "desc": "室町時代末期に増上寺第五世の了聞上人が開いたと伝わる浄土宗寺院。徳川秀忠・家光の来訪にちなみ朱塗りの山門と葵紋の使用を許されたという。",
       "tags": [
         "all",
         "shrine",
@@ -6631,7 +6631,9 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「谷塚駅」から 徒歩19分"
+        "山門の色と葵紋に、将軍家とのゆかりを伝える寺の由緒が表れている。",
+        "墓所には和算学者や西洋式クリーニング業の先駆者の墓碑などが伝わる。墓参者に配慮し、見学可能な範囲を確認する。",
+        "六町駅・竹ノ塚駅からは花畑四丁目バス停を利用できる。バス停から徒歩約5分。"
       ],
       "name_i18n": {
         "ja": "実性寺",
@@ -6640,10 +6642,10 @@
         "ko": "잇쇼지"
       },
       "desc_i18n": {
-        "ja": "足立区花畑にある浄土宗の寺。徳川秀忠・家光ゆかりで、朱塗りの山門と葵の紋が特徴。",
-        "zh": "位于足立区花畑的净土宗寺院。与德川秀忠、家光有渊源，以朱漆山门与葵纹著称。",
-        "en": "A Jodo-sect temple in Hanahata, Adachi Ward, linked to Tokugawa Hidetada and Iemitsu, known for its vermilion gate and hollyhock crest.",
-        "ko": "아다치구 하나하타에 있는 정토종 사찰. 도쿠가와 히데타다·이에미쓰와 인연이 있으며 붉은 산문과 아오이 문장이 특징이다."
+        "ja": "室町時代末期に増上寺第五世の了聞上人が開いたと伝わる浄土宗寺院。徳川秀忠・家光の来訪にちなみ朱塗りの山門と葵紋の使用を許されたという。",
+        "zh": "相传由增上寺第五代住持了闻于室町时代末期开创，属净土宗。据传因德川秀忠、家光到访而获准使用朱漆山门及葵纹。",
+        "en": "A Jodo temple traditionally founded in the late Muromachi period by Ryomon, the fifth head priest of Zojoji. Its vermilion gate and hollyhock crest are associated with visits by the Tokugawa shoguns Hidetada and Iemitsu.",
+        "ko": "무로마치 시대 말기 조조지의 제5대 주지 료몬이 창건했다고 전해지는 정토종 사찰이다. 도쿠가와 히데타다와 이에미쓰의 방문을 계기로 붉은 산문과 아오이 문장 사용을 허락받았다고 한다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -6665,16 +6667,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「谷塚駅」から 徒歩19分"
+          "山門の色と葵紋に、将軍家とのゆかりを伝える寺の由緒が表れている。",
+          "墓所には和算学者や西洋式クリーニング業の先駆者の墓碑などが伝わる。墓参者に配慮し、見学可能な範囲を確認する。",
+          "六町駅・竹ノ塚駅からは花畑四丁目バス停を利用できる。バス停から徒歩約5分。"
         ],
         "zh": [
-          "谷塚站步行19分钟"
+          "山门的颜色及葵纹体现与将军家的历史渊源。",
+          "墓地保存和算学者及西式洗衣业先驱的墓碑等；须尊重祭扫者并确认可参观范围。",
+          "从六町站或竹之塚站可乘巴士至花畑四丁目站，下车步行约5分钟。"
         ],
         "en": [
-          "19 min walk from 谷塚 Station"
+          "The gate's colour and crest recall the temple's connection to the shogunal family.",
+          "Grave monuments commemorate Japanese mathematicians and a pioneer of Western-style laundry. Confirm accessible areas and respect mourners.",
+          "Buses from Rokucho or Takenotsuka serve Hanahata Yonchome, about a five-minute walk from the temple."
         ],
         "ko": [
-          "谷塚역에서 도보 19분"
+          "산문의 색과 문장에서 쇼군 가문과의 인연을 살펴볼 수 있다.",
+          "묘역에는 일본 전통 수학자와 서양식 세탁업 선구자의 묘비 등이 전해진다. 관람 가능 범위를 확인하고 성묘객을 배려한다.",
+          "로쿠초역 또는 다케노쓰카역에서 하나하타 욘초메 버스 정류장을 이용할 수 있으며 도보 약 5분이다."
         ]
       },
       "address": "東京都足立区花畑3-17-18"
@@ -6686,7 +6696,7 @@
         139.8213
       ],
       "dist": "16 min walk",
-      "desc": "足立区南花畑にある浄土宗の寺。隆光山正受院と号し、阿弥陀如来を本尊とする。",
+      "desc": "南花畑にある浄土宗寺院で、阿弥陀如来を本尊とする。関東大震災後に本所から移転した長建寺と当地の正受院が合併したと伝わる。",
       "tags": [
         "all",
         "shrine",
@@ -6697,7 +6707,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "つくばエクスプレス「六町駅」から 徒歩16分"
+        "区史には寛永4年（1627）の墓碑が記録されている。現在の公開状況は確認できていないため、墓所の見学は寺に確認する。",
+        "新葛西三十三所観音霊場の29番札所とされる。巡拝や堂内拝観は事前に確認する。"
       ],
       "name_i18n": {
         "ja": "長建寺",
@@ -6706,10 +6717,10 @@
         "ko": "조겐지"
       },
       "desc_i18n": {
-        "ja": "足立区南花畑にある浄土宗の寺。隆光山正受院と号し、阿弥陀如来を本尊とする。",
-        "zh": "位于足立区南花畑的净土宗寺院。山号隆光山正受院，主祀阿弥陀如来。",
-        "en": "A Jodo-sect temple in Minami-Hanahata, Adachi Ward, titled Ryukozan Shoju-in, enshrining Amida Nyorai.",
-        "ko": "아다치구 미나미하나하타에 있는 정토종 사찰. 류코쿠산 쇼주인이라 하며 아미타불을 본존으로 모신다."
+        "ja": "南花畑にある浄土宗寺院で、阿弥陀如来を本尊とする。関東大震災後に本所から移転した長建寺と当地の正受院が合併したと伝わる。",
+        "zh": "南花畑的净土宗寺院，供奉阿弥陀如来。据传关东大地震后，由本所迁来的长建寺与当地正受院合并。",
+        "en": "A Jodo temple in Minami-Hanahata dedicated to Amida Buddha, traditionally formed by the merger of Chokenji, relocated from Honjo after the Great Kanto Earthquake, and local Shojuin.",
+        "ko": "미나미하나하타의 정토종 사찰로 아미타여래를 본존으로 모신다. 간토 대지진 이후 혼조에서 이전한 초켄지와 현지 쇼주인이 합병했다고 전해진다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -6731,16 +6742,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "つくばエクスプレス「六町駅」から 徒歩16分"
+          "区史には寛永4年（1627）の墓碑が記録されている。現在の公開状況は確認できていないため、墓所の見学は寺に確認する。",
+          "新葛西三十三所観音霊場の29番札所とされる。巡拝や堂内拝観は事前に確認する。"
         ],
         "zh": [
-          "六町站步行16分钟"
+          "区史记载有1627年的墓碑，目前公开状况未确认，参观墓地前须向寺院确认。",
+          "据资料为新葛西三十三所观音灵场第29处札所；巡拜或入堂参观须提前确认。"
         ],
         "en": [
-          "16 min walk from 六町 Station"
+          "The ward history records a gravestone dated 1627. Its present accessibility is unconfirmed; ask the temple before visiting the cemetery.",
+          "Listed as stop 29 of the Shin-Kasai 33 Kannon pilgrimage; confirm pilgrimage arrangements and indoor access in advance."
         ],
         "ko": [
-          "六町역에서 도보 16분"
+          "구 역사 기록에는 1627년 묘비가 기록되어 있다. 현재 공개 여부는 확인되지 않았으므로 묘역 관람은 사찰에 문의한다.",
+          "신카사이 33관음 영장의 제29번 사찰로 알려져 있다. 순례 및 당내 관람은 사전에 확인한다."
         ]
       },
       "address": "東京都足立区南花畑4-19-18"
@@ -6817,7 +6832,7 @@
         139.7863
       ],
       "dist": "15 min walk",
-      "desc": "東伊興に鎮座する氷川神社。氷川信仰の流れをくみ、地域の守り神として静かに佇む。",
+      "desc": "「渕の宮」とも呼ばれ、かつて渕江領全体の鎮守を担った伊興氷川神社。区内最古の氷川神社とされ、足立区の登録記念物となっている。",
       "tags": [
         "all",
         "shrine"
@@ -6827,7 +6842,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「竹ノ塚駅」から 徒歩15分"
+        "祭神は須佐之男命・櫛稲田姫命・大己貴命。境内には浅間社、稲荷社、三峯社などもある。",
+        "伊興遺跡公園とは道路を挟んで隣接する。古代の遺跡と地域の信仰史を一緒に巡れる。"
       ],
       "name_i18n": {
         "ja": "氷川神社（東伊興）",
@@ -6836,10 +6852,10 @@
         "ko": "히카와 신사(히가시이코)"
       },
       "desc_i18n": {
-        "ja": "東伊興に鎮座する氷川神社。氷川信仰の流れをくみ、地域の守り神として静かに佇む。",
-        "zh": "坐落于东伊兴的氷川神社。承袭氷川信仰一脉，作为地区的守护神静静矗立。",
-        "en": "A Hikawa shrine in Higashi-Iko, following the Hikawa tradition and standing quietly as the local guardian.",
-        "ko": "히가시이코에 자리한 히카와 신사. 히카와 신앙의 흐름을 이어 지역의 수호신으로 조용히 서 있어요."
+        "ja": "「渕の宮」とも呼ばれ、かつて渕江領全体の鎮守を担った伊興氷川神社。区内最古の氷川神社とされ、足立区の登録記念物となっている。",
+        "zh": "又称「渊之宫」，曾为整个渊江领的总镇守，被认为是足立区历史最悠久的冰川神社，也是区登记纪念物。",
+        "en": "Also called Fuchi no Miya, Iko Hikawa Shrine once served as guardian of the Fuchie area. Considered Adachi's oldest Hikawa shrine, it is a registered ward monument.",
+        "ko": "후치노미야라고도 불리며 옛 후치에 지역 전체의 수호 신사였다. 아다치구에서 가장 오래된 히카와 신사로 알려져 있으며 구 등록 기념물이다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -6861,16 +6877,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「竹ノ塚駅」から 徒歩15分"
+          "祭神は須佐之男命・櫛稲田姫命・大己貴命。境内には浅間社、稲荷社、三峯社などもある。",
+          "伊興遺跡公園とは道路を挟んで隣接する。古代の遺跡と地域の信仰史を一緒に巡れる。"
         ],
         "zh": [
-          "竹之塚站步行15分钟"
+          "祭神为须佐之男命、栉稻田姬命及大己贵命，境内另有浅间社、稻荷社、三峰社等。",
+          "与伊兴遗迹公园隔路相邻，可结合古代遗迹与当地信仰历史一同探访。"
         ],
         "en": [
-          "15 min walk from Takenotsuka Station"
+          "The shrine honours Susanoo, Kushinadahime and Onamuchi; smaller shrines include Sengen, Inari and Mitsumine.",
+          "Iko Archaeological Park is across the road, allowing a combined visit to ancient remains and local religious heritage."
         ],
         "ko": [
-          "다케노즈카역에서 도보 15분"
+          "스사노오·구시나다히메·오나무치를 모시며 경내에는 센겐사·이나리사·미쓰미네사 등도 있다.",
+          "도로 건너편에 이코 유적공원이 있어 고대 유적과 지역 신앙사를 함께 살펴볼 수 있다."
         ]
       },
       "address": "東京都足立区東伊興2-12-4"
@@ -6882,7 +6902,7 @@
         139.7892
       ],
       "dist": "13 min walk",
-      "desc": "足立区東伊興にある浄土真宗本願寺派の寺。もとは築地本願寺の寺中寺と伝わる。",
+      "desc": "赤坂山と号する浄土真宗本願寺派の寺院。赤坂・浜町・築地を経て、関東大震災後に東伊興へ移ったと伝わり、伊興寺町を構成する寺院の一つである。",
       "tags": [
         "all",
         "shrine",
@@ -6893,7 +6913,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「竹ノ塚駅」から 徒歩13分"
+        "足立区の史跡マップに掲載されており、震災後に寺院が集まった伊興寺町の成り立ちを知る手がかりになる。",
+        "近くの善久寺や法受寺と合わせて寺町散策ができる。堂内や墓所の見学は寺の案内に従う。"
       ],
       "name_i18n": {
         "ja": "浄光寺",
@@ -6902,10 +6923,10 @@
         "ko": "조코지"
       },
       "desc_i18n": {
-        "ja": "足立区東伊興にある浄土真宗本願寺派の寺。もとは築地本願寺の寺中寺と伝わる。",
-        "zh": "位于足立区东伊兴的净土真宗本愿寺派寺院。相传原为筑地本愿寺的塔头寺。",
-        "en": "A Jodo-Shinshu Hongwanji-school temple in Higashi-Iko, Adachi Ward, said to have begun as a subtemple of Tsukiji Hongwanji.",
-        "ko": "아다치구 히가시이코에 있는 정토진종 혼간지파 사찰. 본래 쓰키지 혼간지의 말사였다고 전해진다."
+        "ja": "赤坂山と号する浄土真宗本願寺派の寺院。赤坂・浜町・築地を経て、関東大震災後に東伊興へ移ったと伝わり、伊興寺町を構成する寺院の一つである。",
+        "zh": "山号赤坂山，属净土真宗本愿寺派。相传先后位于赤坂、滨町和筑地，关东大地震后迁至东伊兴，是伊兴寺町的组成寺院之一。",
+        "en": "A Jodo Shinshu Hongwanji-ha temple known as Akasakayama, traditionally relocated via Akasaka, Hamacho and Tsukiji before moving to Higashi-Iko after the Great Kanto Earthquake.",
+        "ko": "아카사카산이라는 산호를 가진 정토진종 혼간지파 사찰이다. 아카사카·하마초·쓰키지를 거쳐 간토 대지진 이후 히가시이코로 이전했다고 전해지며 이코 사찰 마을을 이루는 사찰 중 하나다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -6927,16 +6948,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「竹ノ塚駅」から 徒歩13分"
+          "足立区の史跡マップに掲載されており、震災後に寺院が集まった伊興寺町の成り立ちを知る手がかりになる。",
+          "近くの善久寺や法受寺と合わせて寺町散策ができる。堂内や墓所の見学は寺の案内に従う。"
         ],
         "zh": [
-          "竹之塚站步行13分钟"
+          "列于足立区史迹地图，可了解震后寺院聚集形成伊兴寺町的历史。",
+          "可与附近善久寺、法受寺串联散步；入堂及墓地参观遵从寺院指引。"
         ],
         "en": [
-          "13 min walk from Takenotsuka Station"
+          "The ward's heritage map includes this temple as part of the post-earthquake temple district.",
+          "Combine it with nearby Zenkyuji and Hojuji on a temple-district walk; follow local guidance for halls and graves."
         ],
         "ko": [
-          "다케노즈카역에서 도보 13분"
+          "구 사적 지도에 수록되어 있으며 지진 이후 형성된 이코 사찰 마을의 역사를 이해할 수 있다.",
+          "인근 젠큐지·호주지와 함께 사찰 마을을 둘러볼 수 있다. 당내와 묘역 관람은 사찰 안내를 따른다."
         ]
       },
       "address": "東京都足立区東伊興4-12-6"
@@ -8097,7 +8122,7 @@
         139.7832
       ],
       "dist": "11 min walk",
-      "desc": "足立区伊興の里山に建つ曹洞宗の寺。静かな地域の御堂として、ゆっくり境内を巡ることができる。",
+      "desc": "医王山と号する伊興五丁目の曹洞宗寺院。江戸時代初期の創建と伝わり、薬師如来を本尊とする。足立区の伊興地区史跡マップにも掲載されている。",
       "tags": [
         "all",
         "shrine",
@@ -8108,7 +8133,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「竹ノ塚駅」から 徒歩11分"
+        "地域史資料によると、かつて伊興村の大般若の行事は薬師寺を起点・終点としていた。",
+        "薬師堂や庚申堂が伝えられるが、現在の公開範囲は要確認。近隣の真国寺などと合わせて地域史をたどれる。"
       ],
       "name_i18n": {
         "ja": "薬師寺（伊興）",
@@ -8117,10 +8143,10 @@
         "ko": "야쿠시지(이코)"
       },
       "desc_i18n": {
-        "ja": "足立区伊興の里山に建つ曹洞宗の寺。静かな地域の御堂として、ゆっくり境内を巡ることができる。",
-        "zh": "建于足立区伊兴后山的曹洞宗寺院。作为静谧的当地佛堂，可从容漫步院内。",
-        "en": "A Soto-sect temple on the wooded slopes of Iko, Adachi Ward. A quiet neighborhood hall where you can stroll the grounds at leisure.",
-        "ko": "아다치구 이코 산자락에 자리한 조동종 사찰. 조용한 지역 법당으로 경내를 천천히 둘러볼 수 있어요."
+        "ja": "医王山と号する伊興五丁目の曹洞宗寺院。江戸時代初期の創建と伝わり、薬師如来を本尊とする。足立区の伊興地区史跡マップにも掲載されている。",
+        "zh": "位于伊兴五丁目，山号医王山，属曹洞宗。相传创建于江户时代初期，主尊为药师如来，亦列入足立区伊兴地区史迹地图。",
+        "en": "A Soto Zen temple in Iko 5-chome, known as Iozan and dedicated to the Medicine Buddha. Traditionally founded in the early Edo period, it appears on the ward's Iko heritage map.",
+        "ko": "이코 5초메에 있는 소토종 사찰로 산호는 이오잔이며 약사여래를 모신다. 에도 시대 초기에 창건했다고 전해지며 구의 이코 사적 지도에 수록되어 있다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -8142,16 +8168,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「竹ノ塚駅」から 徒歩11分"
+          "地域史資料によると、かつて伊興村の大般若の行事は薬師寺を起点・終点としていた。",
+          "薬師堂や庚申堂が伝えられるが、現在の公開範囲は要確認。近隣の真国寺などと合わせて地域史をたどれる。"
         ],
         "zh": [
-          "竹之塚站步行11分钟"
+          "据地方史资料，过去伊兴村的大般若仪式以药师寺为起点及终点。",
+          "资料记载有药师堂及庚申堂，当前公开范围须确认；可与附近真国寺等结合了解地方历史。"
         ],
         "en": [
-          "11 min walk from Takenotsuka Station"
+          "Local historical records describe Yakushiji as the starting and ending point of the village's Daihannya ritual.",
+          "A Yakushi hall and Koshin hall are documented, but current access should be confirmed. Nearby Shinkokuji is another local heritage site."
         ],
         "ko": [
-          "다케노즈카역에서 도보 11분"
+          "지역사 자료에 따르면 옛 이코 마을의 대반야 행사는 야쿠시지를 출발점과 종착점으로 삼았다.",
+          "약사당과 고신당이 전해지지만 현재 공개 범위는 확인이 필요하다. 인근 신코쿠지 등과 함께 지역사를 살펴볼 수 있다."
         ]
       },
       "address": "東京都足立区伊興5-4-3"
@@ -9041,7 +9071,7 @@
         139.82002
       ],
       "dist": "22 min walk",
-      "desc": "花畑にある花畑大鷲神社。「大鷲」の名を持つ神社で、商売繁盛の神として信仰されている。",
+      "desc": "日本武尊を祀り、江戸の酉の市発祥の地と伝わる神社。江戸期の建築様式を残す拝殿と明治初期に完成した本殿は足立区の登録有形文化財である。",
       "tags": [
         "all",
         "shrine"
@@ -9051,7 +9081,9 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「谷塚駅」から 徒歩22分"
+        "本殿は1875年竣工で非公開。拝殿は公開されており、入母屋造などの建築様式を見学できる。",
+        "11月の酉の日には熊手などの縁起物が並ぶ酉の市が開かれる。開催日と時間は公式案内を確認する。",
+        "海の日の前日には区指定無形民俗文化財の祈祷獅子舞が奉納される伝統がある。実施予定は当年の案内を確認。"
       ],
       "name_i18n": {
         "ja": "花畑大鷲神社",
@@ -9060,10 +9092,10 @@
         "ko": "하나하타 오오와시 신사"
       },
       "desc_i18n": {
-        "ja": "花畑にある花畑大鷲神社。「大鷲」の名を持つ神社で、商売繁盛の神として信仰されている。",
-        "zh": "位于花畑的花畑大鷲神社。冠以「大鷲」之名的神社，作为生意兴隆之神受人信仰。",
-        "en": "Hanahata Ootori Shrine bears the name \"great eagle,\" worshiped as a god of prosperous business.",
-        "ko": "하나하타에 있는 하나하타 오오토리 신사. \"큰 독수리\"라는 이름을 지닌 신사로 장사 번창의 신으로 신앙받아요."
+        "ja": "日本武尊を祀り、江戸の酉の市発祥の地と伝わる神社。江戸期の建築様式を残す拝殿と明治初期に完成した本殿は足立区の登録有形文化財である。",
+        "zh": "供奉日本武尊，相传为江户酉之市的发源地。保留江户建筑风格的拜殿与明治初期竣工的本殿均为足立区登记有形文化财。",
+        "en": "Dedicated to Yamato Takeru and traditionally regarded as the birthplace of Edo's Tori no Ichi fair. Its Edo-style worship hall and main sanctuary completed in early Meiji are registered ward cultural properties.",
+        "ko": "야마토타케루를 모시며 에도 도리노이치 시장의 발상지로 전해지는 신사다. 에도 양식의 배전과 메이지 초기에 완공된 본전은 구 등록 유형문화재다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -9085,16 +9117,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「谷塚駅」から 徒歩22分"
+          "本殿は1875年竣工で非公開。拝殿は公開されており、入母屋造などの建築様式を見学できる。",
+          "11月の酉の日には熊手などの縁起物が並ぶ酉の市が開かれる。開催日と時間は公式案内を確認する。",
+          "海の日の前日には区指定無形民俗文化財の祈祷獅子舞が奉納される伝統がある。実施予定は当年の案内を確認。"
         ],
         "zh": [
-          "谷塚站步行22分钟"
+          "本殿于1875年竣工，不对外公开；拜殿公开，可观察入母屋造等建筑形式。",
+          "11月酉日举办酉之市，出售熊手等吉祥物；具体日期及时间以神社公告为准。",
+          "海之日前一日有奉纳祈祷狮子舞的传统，属于区指定无形民俗文化财；当年安排须确认。"
         ],
         "en": [
-          "22 min walk from 谷塚 Station"
+          "The main sanctuary, completed in 1875, is closed to visitors. The worship hall is open and features traditional hip-and-gable architecture.",
+          "On November days of the Rooster, Tori no Ichi stalls sell lucky rakes and other charms. Check the official schedule.",
+          "The traditional prayer lion dance, a designated intangible folk cultural property, is performed on the day before Marine Day; confirm the annual programme."
         ],
         "ko": [
-          "谷塚역에서 도보 22분"
+          "1875년 완공된 본전은 비공개다. 배전은 공개되어 팔작지붕 등 건축 양식을 볼 수 있다.",
+          "11월 닭의 날에 열리는 도리노이치에서는 복을 기원하는 갈퀴 등을 판매한다. 공식 일정을 확인한다.",
+          "바다의 날 전날 구 지정 무형민속문화재인 기도 사자춤을 봉납하는 전통이 있다. 해당 연도의 일정을 확인한다."
         ]
       },
       "address": "東京都足立区花畑7-16-8"
@@ -9235,7 +9275,7 @@
         139.81877
       ],
       "dist": "25 min walk",
-      "desc": "足立区花畑にある真宗木辺派の寺。天界山と号し、本尊は国内でも珍しい石仏の阿弥陀如来。",
+      "desc": "真宗木辺派の仏堂で、2013年に石造阿弥陀如来像とともに完成した。2020年には境内に毘沙門天像を安置する花畑毘沙門堂が建立された。",
       "tags": [
         "all",
         "shrine",
@@ -9246,7 +9286,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "つくばエクスプレス「六町駅」から 徒歩25分"
+        "本尊は堂内に安置された石造阿弥陀如来像。磨かれた石の質感が特徴で、堂内参拝の時間は寺に確認する。",
+        "毘沙門堂には鳥取県から譲り受けた真鍮製の像が安置されている。写経会などの行事も公式サイトで案内される。"
       ],
       "name_i18n": {
         "ja": "縁起寺 花畑阿弥陀堂",
@@ -9255,10 +9296,10 @@
         "ko": "엔기지 하나하타 아미타당"
       },
       "desc_i18n": {
-        "ja": "足立区花畑にある真宗木辺派の寺。天界山と号し、本尊は国内でも珍しい石仏の阿弥陀如来。",
-        "zh": "位于足立区花畑的真宗木边派寺院。山号天界山，主祀为国内罕见的石佛阿弥陀如来。",
-        "en": "A Shinshu Kimabae-school temple in Hanahata, Adachi Ward, titled Tenkai-zan, with a rare stone Amida Nyorai as its principal image.",
-        "ko": "아다치구 하나하타에 있는 진종 기베파 사찰. 텐카이산이라 하며 본존은 국내에서도 보기 드문 석불 아미타불이다."
+        "ja": "真宗木辺派の仏堂で、2013年に石造阿弥陀如来像とともに完成した。2020年には境内に毘沙門天像を安置する花畑毘沙門堂が建立された。",
+        "zh": "属真宗木边派，佛堂与石造阿弥陀如来像于2013年建成。2020年境内又设立供奉毗沙门天像的花畑毗沙门堂。",
+        "en": "A Shinshu Kibe-ha hall completed in 2013 together with its stone Amida image. In 2020 the Hanahata Bishamon Hall was established on the grounds to house a Bishamonten statue.",
+        "ko": "진종 기베파 불당으로 석조 아미타여래상과 함께 2013년에 완공되었다. 2020년에는 경내에 비사문천상을 모신 하나하타 비사문당이 세워졌다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -9280,16 +9321,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "つくばエクスプレス「六町駅」から 徒歩25分"
+          "本尊は堂内に安置された石造阿弥陀如来像。磨かれた石の質感が特徴で、堂内参拝の時間は寺に確認する。",
+          "毘沙門堂には鳥取県から譲り受けた真鍮製の像が安置されている。写経会などの行事も公式サイトで案内される。"
         ],
         "zh": [
-          "六町站步行25分钟"
+          "主尊为安置于堂内的石造阿弥陀如来像，具有抛光石材的质感；入堂参拜时间须向寺院确认。",
+          "毗沙门堂供奉从鸟取县受让的黄铜像，官网亦发布抄经会等活动信息。"
         ],
         "en": [
-          "25 min walk from 六町 Station"
+          "The polished stone Amida image is housed indoors; ask the temple about access times.",
+          "The Bishamon Hall houses a brass statue received from Tottori; the official site also announces sutra-copying sessions."
         ],
         "ko": [
-          "六町역에서 도보 25분"
+          "본존은 당내에 모셔진 연마된 석조 아미타여래상이다. 당내 참배 시간은 사찰에 문의한다.",
+          "비사문당에는 돗토리현에서 양도받은 황동상이 모셔져 있으며 공식 사이트에서 사경회 등 행사도 안내한다."
         ]
       },
       "address": "東京都足立区花畑2-12-11"
@@ -9561,7 +9606,7 @@
         139.78145
       ],
       "dist": "11 min walk",
-      "desc": "伊興にある若宮八幡宮。八幡信仰を受け継ぐ神社で、地域の氏神として崇敬されている。",
+      "desc": "かつて伊興村の横沼ズシを中心とする地域の氏神として祀られてきた八幡神社。創建年代は不詳で、足立区の伊興地区史跡マップにも掲載されている。",
       "tags": [
         "all",
         "shrine"
@@ -9571,7 +9616,8 @@
       "hours": "参拝自由（境内）",
       "fee": "無料",
       "tips": [
-        "東武伊勢崎線「竹ノ塚駅」から 徒歩11分"
+        "祭神は誉田別命とされる。境内には天満宮や胡録神社などの小社があり、地域の信仰の重なりを知ることができる。",
+        "地域史資料には9月の祭礼が記録されている。現在の開催日程は町会や神社の案内で確認する。"
       ],
       "name_i18n": {
         "ja": "伊興 若宮八幡宮",
@@ -9580,10 +9626,10 @@
         "ko": "이코 와카미야 하치만구"
       },
       "desc_i18n": {
-        "ja": "伊興にある若宮八幡宮。八幡信仰を受け継ぐ神社で、地域の氏神として崇敬されている。",
-        "zh": "位于伊兴的若宫八幡宫。承袭八幡信仰的神社，作为地区的氏神受人崇敬。",
-        "en": "Iko Wakamiya Hachiman-gu carries on Hachiman faith, revered as the local ujigami.",
-        "ko": "이코에 있는 와카미야 하치만구. 하치만 신앙을 이어받은 신사로 지역의 우지가미로 숭앙받아요."
+        "ja": "かつて伊興村の横沼ズシを中心とする地域の氏神として祀られてきた八幡神社。創建年代は不詳で、足立区の伊興地区史跡マップにも掲載されている。",
+        "zh": "过去作为伊兴村横沼聚落一带的氏神受到祭祀，创建年代不详，列于足立区伊兴地区史迹地图。",
+        "en": "A Hachiman shrine traditionally serving the Yokonuma neighbourhood of former Iko village. Its founding date is unknown; it appears on the ward heritage map.",
+        "ko": "옛 이코 마을의 요코누마 취락을 중심으로 지역 수호신을 모셔 온 하치만 신사다. 창건 연대는 미상이며 구의 이코 사적 지도에 수록되어 있다."
       },
       "hours_i18n": {
         "ja": "参拝自由（境内）",
@@ -9605,16 +9651,20 @@
       },
       "tips_i18n": {
         "ja": [
-          "東武伊勢崎線「竹ノ塚駅」から 徒歩11分"
+          "祭神は誉田別命とされる。境内には天満宮や胡録神社などの小社があり、地域の信仰の重なりを知ることができる。",
+          "地域史資料には9月の祭礼が記録されている。現在の開催日程は町会や神社の案内で確認する。"
         ],
         "zh": [
-          "竹之塚站步行11分钟"
+          "祭神相传为誉田别命；境内有天满宫、胡录神社等小社，可了解多样的地方信仰。",
+          "地方史资料记载有9月祭礼；当前举办日期以町会或神社公告为准。"
         ],
         "en": [
-          "11 min walk from Takenotsuka Station"
+          "The principal deity is traditionally Hondawake; smaller shrines such as Tenmangu and Koroku reflect local religious traditions.",
+          "Local historical records describe a September festival; check current notices from the neighbourhood association or shrine."
         ],
         "ko": [
-          "다케노즈카역에서 도보 11분"
+          "주제신은 혼다와케로 전해지며 경내에는 덴만구·고로쿠 신사 등의 작은 신사가 있어 지역 신앙을 살펴볼 수 있다.",
+          "지역사 자료에 9월 제례가 기록되어 있다. 현재 개최 일정은 주민회 또는 신사 안내를 확인한다."
         ]
       },
       "address": "東京都足立区伊興2-12-22"

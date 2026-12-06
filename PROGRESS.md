@@ -4,6 +4,18 @@
 
 # Pixel Tetsudo 工程进度
 
+### 2026-12-07 — 观光内容治理第四批（花畑・伊興）
+
+- 更新8处原仅有交通提示的景点四语介绍及18条指南；明确大鷲神社本殿非公开、实性寺开创年代采用时代范围、药师寺及若宫八幡宫历史资料的现况限制。保留基本信息、坐标、图片、地图范围与样式。三套数据一致性及字段白名单断言通过，现存JPEG文件8/8，未验证图片主题及实机渲染。上批89f775e CI/CD成功。
+- 実性寺 — https://www.adachikanko.net/spot/id-030 https://adeac.jp/adachi-city-kusei-lib/texthtml/d00010/ct000543/ht002370
+- 長建寺 — https://otera.jodo.or.jp/temple/13-351/ https://adeac.jp/adachi-city-kusei-lib/texthtml/d00010/ct000543/ht002370 https://www.tesshow.jp/adachi/temple_shanahata_choken.html
+- 氷川神社（東伊興） — https://www.adachikanko.net/spot/id-019 https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-iko.html
+- 浄光寺 — https://www.adachikanko.net/spot/id-001 https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-iko.html https://www.tesshow.jp/adachi/temple_eiko_joko.html
+- 薬師寺（伊興） — https://www.sotozen-navi.com/detail/index_130232.html https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-iko.html https://www.tesshow.jp/adachi/temple_iko_yakushi.html
+- 花畑大鷲神社 — https://www.city.adachi.tokyo.jp/bunka/chiikibunka/bunkazai_ootorijinja_haiden_honden.html https://ootori-jinja.or.jp/saiji.html https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-h-shishimai.html
+- 縁起寺 花畑阿弥陀堂 — https://bishamon.sakuraweb.com/ https://bishamon.sakuraweb.com/access.php
+- 伊興 若宮八幡宮 — https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-iko.html https://tesshow.jp/adachi/shrine_iko_hachiman.html
+
 ### 2026-12-07 — 单点地图改为街区级视野（PARTIAL）
 
 - 用户确认问题为地理覆盖范围过大，纠正上一批缩放方向。普通点及 GeoJSON 单点 Leaflet 13→17、MapLibre 12→16；东京纬度、350 CSS px 宽时理论覆盖约340m（非实机测量）。线、面、多点范围的 fitBounds 上限16/15、36px留白、标记大小和交互保持不变。同步三详情页脚本指纹。
