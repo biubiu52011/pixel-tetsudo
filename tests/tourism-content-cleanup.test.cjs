@@ -81,11 +81,11 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
   assert.deepEqual(copy,r.after);
  }
  assert.equal(fields,69);assert.equal(items,23);
- assert.equal(data.spots.length,499);
+ assert.equal(data.spots.length,498);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
- assert.equal(itemsAll.length,374);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,142);
- assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,32);
+ assert.equal(itemsAll.length,372);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,143);
+ assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,29);
 });
 
 
@@ -222,4 +222,6 @@ test('batch41 beer stand and baku opening information',()=>{const a=JSON.parse(r
 
 test('batch42 tea online prices, tax-exclusive bar menu and uncertain Court Lodge status',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_42.json'));assert.equal(a.records.length,3);for(const r of a.records){if(r.name==='コートロッジ 中野店'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_43.json')).records[0];assert.deepEqual(r.after,next.before);assert.equal(next.after,null);assert.match(r.after.hours,/営業状況未確認/);assert.ok(!data.spots.some(s=>s.name===r.name));continue;}const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);assert.equal(s.visitNotes.length,(r.before.visitNotes||[]).length+1);}const t=find('シャンティ紅茶');assert.ok(t.menu.every(m=>m.sourceType==='official'&&m.price.includes('オンライン価格')));const b=find('The Mixology');assert.deepEqual(b.menu.map(m=>m.price),[undefined,'1,000円（税抜）','2,200円（税抜）','2,600円（税抜）']);});
 
-test('batch43 user-supplied map closure evidence removes Court Lodge Nakano only',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_43.json'));assert.equal(a.records.length,1);const r=a.records[0];assert.equal(r.name,'コートロッジ 中野店');assert.equal(r.after,null);assert.ok(!data.spots.some(s=>s.name===r.name));const cl=JSON.parse(read('data/core/tourism_permanent_closure_archive.json'));assert.equal(cl.records.length,12);const c=cl.records.find(s=>s.name===r.name);assert.deepEqual(c.record,r.before);assert.equal(c.closedAt,null);assert.equal(c.evidence.visibleStatus,'閉業');assert.equal(c.evidence.directMapAccess,false);assert.equal(c.record.menu.length,2);});
+test('batch43 user-supplied map closure evidence removes Court Lodge Nakano only',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_43.json'));assert.equal(a.records.length,1);const r=a.records[0];assert.equal(r.name,'コートロッジ 中野店');assert.equal(r.after,null);assert.ok(!data.spots.some(s=>s.name===r.name));const cl=JSON.parse(read('data/core/tourism_permanent_closure_archive.json'));assert.equal(cl.records.length,13);const c=cl.records.find(s=>s.name===r.name);assert.deepEqual(c.record,r.before);assert.equal(c.closedAt,null);assert.equal(c.evidence.visibleStatus,'閉業');assert.equal(c.evidence.directMapAccess,false);assert.equal(c.record.menu.length,2);});
+
+test('batch44 Ayase closure, dated Kissa YOU reference and daily fish menu conflict',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_44.json'));assert.equal(a.records.length,3);for(const r of a.records){if(r.after===null){assert.ok(!data.spots.some(s=>s.name===r.name));assert.deepEqual(JSON.parse(read('data/core/tourism_permanent_closure_archive.json')).records.find(s=>s.name===r.name).record,r.before);}else assert.deepEqual(find(r.name),r.after);}assert.equal(find('喫茶YOU').menu[0].price,'1,800円');assert.match(find('喫茶YOU').visitNotes.at(-1).text,/2026年11月/);const m=find('市場食堂 さかなや').menu.find(m=>m.item==='本日の煮付け定食（日替わり）');assert.equal(m.price,undefined);assert.equal(m.sourceType,'official');});

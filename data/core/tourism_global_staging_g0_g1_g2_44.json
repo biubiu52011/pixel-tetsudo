@@ -1,0 +1,505 @@
+{
+  "batch": "G0/G1/G2-44",
+  "asOf": "2026-12-06",
+  "base": "35f6c846e5460bf438f9896f19de8b544e099f92",
+  "status": "staging_review",
+  "summary": {
+    "locations": 498,
+    "changed": 3,
+    "menu": 372,
+    "official": 143,
+    "unverified": 229,
+    "unverifiedPriced": 29,
+    "visitNotes": 150
+  },
+  "records": [
+    {
+      "index": 317,
+      "name": "アヤセベーカリー",
+      "before": {
+        "name": "アヤセベーカリー",
+        "coord": [
+          35.763806,
+          139.826382
+        ],
+        "dist": "綾瀬駅から徒歩3分",
+        "desc": "直径50cmの「一升パン」が名物。名前や年齢をデザインした縁起物パンを、結婚式や誕生日のお祝いに。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/アヤセベーカリー.jpg",
+        "hours": "9:00〜19:00（オーダー制・店頭販売なし・約1週間前後でお渡し）",
+        "fee": "パン 160円〜",
+        "name_i18n": {
+          "ja": "アヤセベーカリー",
+          "zh": "绫濑面包店",
+          "en": "Ayase Bakery",
+          "ko": "아야세 베이커리"
+        },
+        "desc_i18n": {
+          "ja": "直径50cmの「一升パン」が名物。名前や年齢をデザインした縁起物パンを、結婚式や誕生日のお祝いに。",
+          "zh": "直径50cm的“一升面包”是名物，可设计名字年龄的吉祥面包用于婚礼、生日庆祝。",
+          "en": "A bakery famous for a 50cm 'issho bread'—a custom name-and-age celebratory loaf for weddings and birthdays.",
+          "ko": "지름 50cm '일승빵'이 명물, 이름·나이를 디자인한 길상 빵을 결혼식·생일 축하에."
+        },
+        "hours_i18n": {
+          "ja": "9:00〜19:00（オーダー制・店頭販売なし・約1週間前後でお渡し）",
+          "zh": "9:00~19:00（预约制·无店售·约1周交付）",
+          "en": "9:00-19:00 (made-to-order, no walk-in sales, ~1 week lead time)",
+          "ko": "9:00~19:00 (오더제·점내 판매 없음·약 1주일 소요)"
+        },
+        "fee_i18n": {
+          "ja": "パン 160円〜",
+          "zh": "面包 160日元起",
+          "en": "Bread from ¥160",
+          "ko": "빵 160엔~"
+        },
+        "address": "東京都足立区綾瀬3-15-15",
+        "menu": [
+          {
+            "item": "栗あんぱん",
+            "price": "160円",
+            "cover": "../images/観光地/アヤセベーカリー.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "照り焼きチキンバーガー",
+            "price": "560円",
+            "cover": "../images/観光地/アヤセベーカリー.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "栗あんぱん",
+            "zh": "栗子红豆面包",
+            "en": "Chestnut anpan",
+            "ko": "밤 앙빵"
+          },
+          {
+            "ja": "照り焼きチキンバーガー",
+            "zh": "照烧鸡肉堡",
+            "en": "Teriyaki chicken burger",
+            "ko": "데리야키 치킨 버거"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "事前オーダーが必要",
+            "i18n": {
+              "ja": "事前オーダーが必要",
+              "zh": "需提前下单",
+              "en": "Advance order required",
+              "ko": "사전 오더 필요"
+            }
+          }
+        ]
+      },
+      "after": null,
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132404/13193482/dtlmap/",
+        "https://tabelog.com/tokyo/A1324/A132404/13321233/dtlrvwlst/"
+      ],
+      "reason": "Closed bakery at Ayase 3-15-15; corroborated by cafe listing at the same address explicitly identifying the former bakery site. Exact closure date unknown; no direct Google Maps verification. Remove old business only."
+    },
+    {
+      "index": 352,
+      "name": "喫茶YOU",
+      "before": {
+        "name": "喫茶YOU",
+        "coord": [
+          35.669485,
+          139.768634
+        ],
+        "dist": "東銀座駅 徒歩4分",
+        "desc": "東銀座・歌舞伎座そばの老舗喫茶。ふわとろのオムライスと分厚いパンケーキが名物の、昭和レトロな佇まい。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/喫茶YOU.jpg",
+        "hours": "11:00～16:30（平日L.O.16:00、土日祝L.O.15:30）／水曜・年末年始休",
+        "name_i18n": {
+          "ja": "喫茶YOU",
+          "zh": "吃茶YOU",
+          "en": "Kissa YOU",
+          "ko": "키사 YOU"
+        },
+        "desc_i18n": {
+          "ja": "東銀座・歌舞伎座そばの老舗喫茶。ふわとろのオムライスと分厚いパンケーキが名物の、昭和レトロな佇まい。",
+          "zh": "东银座歌舞伎座旁的老牌喫茶店，招牌是软嫩蛋包饭与厚松饼，充满昭和复古气息。",
+          "en": "A retro Showa kissaten near Higashi-Ginza's Kabukiza, famed for fluffy omurice and thick pancakes.",
+          "ko": "히가시긴자 가부키좌 옆 노포 찻집. 폭신한 오무라이스와 두꺼운 팬케이크가 명물인 쇼와풍 공간."
+        },
+        "hours_i18n": {
+          "ja": "11:00～16:30（平日L.O.16:00、土日祝L.O.15:30）／水曜・年末年始休",
+          "zh": "11:00–16:30（平日最后点单16:00，周末及节假日15:30）／周三及年末年初休息",
+          "en": "11:00–16:30 (L.O. weekdays 16:00, weekends/holidays 15:30); closed Wed and New Year period",
+          "ko": "11:00~16:30(평일 라스트 오더 16:00, 주말·공휴일 15:30) / 수요일·연말연시 휴무"
+        },
+        "address": "東京都中央区銀座4-13-17",
+        "menu": [
+          {
+            "item": "オムライス（ドリンクセット）",
+            "price": "1,800円",
+            "cover": "../images/観光地/喫茶YOU.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "オムライス（ドリンクセット）",
+            "zh": "蛋包饭（含饮品）",
+            "en": "Omelette rice (with drink)",
+            "ko": "오므라이스(음료 세트)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "行列必至の人気店。",
+            "i18n": {
+              "ja": "行列必至。",
+              "zh": "必排长队。",
+              "en": "Expect a line.",
+              "ko": "웨이팅 필수."
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "喫茶YOU",
+        "coord": [
+          35.669485,
+          139.768634
+        ],
+        "dist": "東銀座駅 徒歩4分",
+        "desc": "東銀座・歌舞伎座そばの老舗喫茶。ふわとろのオムライスと分厚いパンケーキが名物の、昭和レトロな佇まい。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/喫茶YOU.jpg",
+        "hours": "11:00～16:30（平日L.O.16:00、土日祝L.O.15:30）／水曜・年末年始休",
+        "name_i18n": {
+          "ja": "喫茶YOU",
+          "zh": "吃茶YOU",
+          "en": "Kissa YOU",
+          "ko": "키사 YOU"
+        },
+        "desc_i18n": {
+          "ja": "東銀座・歌舞伎座そばの老舗喫茶。ふわとろのオムライスと分厚いパンケーキが名物の、昭和レトロな佇まい。",
+          "zh": "东银座歌舞伎座旁的老牌喫茶店，招牌是软嫩蛋包饭与厚松饼，充满昭和复古气息。",
+          "en": "A retro Showa kissaten near Higashi-Ginza's Kabukiza, famed for fluffy omurice and thick pancakes.",
+          "ko": "히가시긴자 가부키좌 옆 노포 찻집. 폭신한 오무라이스와 두꺼운 팬케이크가 명물인 쇼와풍 공간."
+        },
+        "hours_i18n": {
+          "ja": "11:00～16:30（平日L.O.16:00、土日祝L.O.15:30）／水曜・年末年始休",
+          "zh": "11:00–16:30（平日最后点单16:00，周末及节假日15:30）／周三及年末年初休息",
+          "en": "11:00–16:30 (L.O. weekdays 16:00, weekends/holidays 15:30); closed Wed and New Year period",
+          "ko": "11:00~16:30(평일 라스트 오더 16:00, 주말·공휴일 15:30) / 수요일·연말연시 휴무"
+        },
+        "address": "東京都中央区銀座4-13-17",
+        "menu": [
+          {
+            "item": "オムライス（ドリンクセット）",
+            "price": "1,800円",
+            "cover": "../images/観光地/喫茶YOU.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "オムライス（ドリンクセット）",
+            "zh": "蛋包饭（含饮品）",
+            "en": "Omelette rice (with drink)",
+            "ko": "오므라이스(음료 세트)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "行列必至の人気店。",
+            "i18n": {
+              "ja": "行列必至。",
+              "zh": "必排长队。",
+              "en": "Expect a line.",
+              "ko": "웨이팅 필수."
+            }
+          },
+          {
+            "text": "オムライスのドリンクセット1,800円は2026年11月の来店記録・観光案内による参考価格。現行価格は店頭で確認。",
+            "i18n": {
+              "ja": "オムライスのドリンクセット1,800円は2026年11月の来店記録・観光案内による参考価格。現行価格は店頭で確認。",
+              "zh": "蛋包饭饮料套餐1,800日元为2026年11月到店记录及观光指南参考价，现价以店内为准。",
+              "en": "The ¥1,800 omurice and drink set is a reference price from November 2026 visitor reports and a travel listing; confirm the current price on site.",
+              "ko": "오므라이스 음료 세트 1,800엔은 2026년 11월 방문 기록 및 관광 안내의 참고 가격이며 현행 가격은 매장에서 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.navitime.co.jp/poi?spot=02301-1405125",
+        "https://map.yahoo.co.jp/v3/place/YKJx7pTEdrI/review"
+      ],
+      "reason": "Dated third-party reference, not official price verification."
+    },
+    {
+      "index": 475,
+      "name": "市場食堂 さかなや",
+      "before": {
+        "name": "市場食堂 さかなや",
+        "coord": [
+          35.75458,
+          139.80226
+        ],
+        "dist": "北千住駅北口から徒歩約7分",
+        "desc": "北千住駅から10分ほど歩いた住宅地にありながら、予約必須の繁盛店。訪れる人のお目当ては数知れず、昼夜ともに魚づくしで「さかなや」の名に偽りなし。「毎朝、足立市場に足を運び、プロの目利きで仕入れるスタイルは2009年の開店当時から変わりません」と話すのは、女将の中島郭子さん。お品書きに目をやれば、「活」の文字があふれ、料理への期待が高まります。秋冬の時期に、ぜひ食べたいのがアンコウ鍋。“捨てるところがない”と言われるアンコウを言葉の通り余すことなく堪能できます。「扱うのは北海道の余市で水揚げされたアンコウ。脂がのっていて、なにより脂の質がいい」と郭子さん。きめ細かでクリーミーな肝は格別で、これだけでもお酒がすすみそうです。鍋と一緒に味わいたい日本酒は生酒が中心で、お酒好きの心をくすぐるセレクト。鮮魚同様、お酒も常にフレッシュな状態で提供したいと、スタッフが都度おすすめを紹介してくれます。お店を訪れて日本酒に目覚める人も多いようです。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/市場食堂 さかなや.jpg",
+        "bestTime": "秋冬のあんこう鍋",
+        "hours": "昼11:30〜13:30（LO、売切次第終了）／夜17:00〜22:00（LO21:30）。土曜夜は17:00・19:20の2部制。木曜休、水曜不定休の場合あり。祝日等は要確認。",
+        "fee": "海鮮丼 2,200円〜",
+        "name_i18n": {
+          "ja": "市場食堂 さかなや",
+          "zh": "市场食堂 鱼屋",
+          "en": "Ichiba Shokudo Sakanaya",
+          "ko": "이치바 식당 사카나야"
+        },
+        "desc_i18n": {
+          "ja": "北千住駅から10分ほど歩いた住宅地にありながら、予約必須の繁盛店。訪れる人のお目当ては数知れず、昼夜ともに魚づくしで「さかなや」の名に偽りなし。「毎朝、足立市場に足を運び、プロの目利きで仕入れるスタイルは2009年の開店当時から変わりません」と話すのは、女将の中島郭子さん。お品書きに目をやれば、「活」の文字があふれ、料理への期待が高まります。秋冬の時期に、ぜひ食べたいのがアンコウ鍋。“捨てるところがない”と言われるアンコウを言葉の通り余すことなく堪能できます。「扱うのは北海道の余市で水揚げされたアンコウ。脂がのっていて、なにより脂の質がいい」と郭子さん。きめ細かでクリーミーな肝は格別で、これだけでもお酒がすすみそうです。鍋と一緒に味わいたい日本酒は生酒が中心で、お酒好きの心をくすぐるセレクト。鮮魚同様、お酒も常にフレッシュな状態で提供したいと、スタッフが都度おすすめを紹介してくれます。お店を訪れて日本酒に目覚める人も多いようです。",
+          "zh": "从北千住站步行10分钟左右的住宅区里，一家必须预约的人气店。专程来的人目的各不相同，但早晚都是全鱼宴，名副其实的\"鱼店\"。女将中岛郭子说：\"每天早上都去足立市场，用专业眼光进货，这个做法从2009年开店起就没变过。\"看看菜单，\"活\"字满眼皆是，对料理的期待随之高涨。秋冬季节必吃的是安康鱼锅。被称作\"浑身没有可扔之处\"的安康鱼，在这里名副其实地被吃得一点不剩。\"我们用的是北海道余市捕捞的安康鱼，油脂丰厚，最重要的是油脂品质好\"，郭子说。肉质细腻绵密的安康鱼肝是极品，光这一样就够下酒了。和火锅一起想喝的日本酒以生酒为主，是会让爱酒之人心动的选择。和鲜鱼一样，酒也想始终以新鲜的状态提供，店员会不时推荐。据说不少人是来过这家店之后才迷上日本酒的。",
+          "en": "A reservation-only hit in a residential area about ten minutes on foot from Kitasenju Station. Whatever visitors come for, both day and night it's all seafood — the name \"fish shop\" is no lie. \"Every morning we go to Adachi Market and buy with a professional eye; that hasn't changed since we opened in 2009,\" says madam Nakajima Hiroko. Glance at the menu and the characters for \"live\" are everywhere, raising expectations. In autumn and winter, the dish to have is ankoh (monkfish) nabe. The monkfish said to have \"nothing to throw away\" is enjoyed to the letter. \"Ours is landed at Yoichi, Hokkaido — fatty, and above all the quality of the fat is superb,\" Hiroko says. The fine-grained, creamy liver is exceptional; alone it's enough to keep the sake flowing. The sake to pair with the pot is mainly nama (unpasteurized) — a selection that stirs any lover of drink. Like the fresh fish, they want the sake always fresh, so the staff recommends bottles on the spot. Many guests, it seems, discover sake here.",
+          "ko": "기타센쥬역에서 걸어서 10분쯤의 주택가에 있으면서 예약 필수인 성황 가게. 찾아오는 사람들의 목적은 셀 수 없이 많고 밤낮으로 생선 요리 천지라 '생선가게'라는 이름값을 톡톡히 해요. \"매일 아침 아다치 시장에 가서 프로의 눈으로 식자재를 사 오는 방식은 2009년 개점 당시부터 변함없어요\"라고 여주인 나카지마 히로코 씨. 메뉴판을 보면 '활(活)'이라는 글자가 넘쳐 요리에 대한 기대가 높아져요. 가을·겨울에 꼭 먹고 싶은 건 아구(아귀) 전골. '버릴 데가 없다'는 아구를 말 그대로 남김없이 즐길 수 있어요. \"취급하는 건 홋카이도 요이치에서 잡아 올린 아구. 기름이 올랐고 무엇보다 기름질이 좋아요\"라고 히로코 씨. 곱실하고 크리미한 간이 각별해서 이것만으로도 술이 술술 들어가요. 전골과 함께 즐기고 싶은 일본주는 생주 중심으로, 애주가의 마음을 자극하는 셀렉션이에요. 생선과 마찬가지로 술도 항상 신선한 상태로 제공하고 싶어 스태프가 그때그때 추천을 소개해 줘요. 가게를 다녀온 뒤 일본주에 눈뜨는 사람도 많다고 해요."
+        },
+        "hours_i18n": {
+          "ja": "昼11:30〜13:30（LO、売切次第終了）／夜17:00〜22:00（LO21:30）。土曜夜は17:00・19:20の2部制。木曜休、水曜不定休の場合あり。祝日等は要確認。",
+          "zh": "午餐11:30–13:30（最后点餐，售完即止），晚餐17:00–22:00（最后点餐21:30）；周六晚餐17:00、19:20两场；周四休，周三可能不定休，节假日请确认。",
+          "en": "Lunch 11:30–13:30 (last order; until sold out); dinner 17:00–22:00 (last order 21:30). Saturday dinner starts at 17:00 or 19:20. Closed Thursdays, some Wednesdays; confirm holiday hours.",
+          "ko": "점심 11:30~13:30(라스트 오더, 소진 시 종료), 저녁 17:00~22:00(라스트 오더 21:30). 토요일 저녁 17:00·19:20 2부제. 목요일 휴무, 수요일 부정기 휴무 가능, 공휴일 확인."
+        },
+        "fee_i18n": {
+          "ja": "海鮮丼 2,200円〜",
+          "zh": "海鲜丼 2,200日元起",
+          "en": "Seafood bowl from ¥2,200",
+          "ko": "해산물 덮밥 2,200엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "秋冬のあんこう鍋",
+          "zh": "秋冬的鮟鱇锅",
+          "en": "Autumn/winter angko-nabe",
+          "ko": "가을겨울 아꾸어고 나베"
+        },
+        "address": "東京都足立区千住4-11-6",
+        "menu": [
+          {
+            "item": "豪華海鮮丼",
+            "price": "2,200円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/",
+            "verifiedAt": "2026-12-05",
+            "img": "../images/料理/市場食堂 さかなや_91_豪華海鮮丼.jpg"
+          },
+          {
+            "item": "うな丼刺身付き定食",
+            "price": "2,200円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/",
+            "verifiedAt": "2026-12-05",
+            "img": "../images/料理/市場食堂 さかなや_92_うな丼刺身付き定食.jpg"
+          },
+          {
+            "item": "銀ムツ煮付け定食",
+            "price": "2,200円",
+            "cover": "../images/観光地/市場食堂 さかなや.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "極上海鮮丼",
+            "price": "2,530円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/",
+            "verifiedAt": "2026-12-05",
+            "img": "../images/料理/市場食堂 さかなや_90_極上海鮮丼.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "豪華海鮮丼",
+            "zh": "豪华海鲜丼",
+            "en": "Luxurious seafood bowl",
+            "ko": "호화 해산물 덮밥"
+          },
+          {
+            "ja": "うな丼刺身付き定食",
+            "zh": "鳗鱼盖饭配刺身定食",
+            "en": "Unagi bowl w/ sashimi set",
+            "ko": "장어덮밥+사시미 정식"
+          },
+          {
+            "ja": "銀ムツ煮付け定食",
+            "zh": "银鳕鱼煮付定食",
+            "en": "Simmered silver cod set",
+            "ko": "은대구 조림 정식"
+          },
+          {
+            "ja": "極上海鮮丼",
+            "zh": "极上海鲜丼",
+            "en": "Ultimate seafood bowl",
+            "ko": "극상 해산물 덮밥"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "昼は予約不可、夜は予約可。昼の支払いは現金またはPayPay。掲載メニュー価格は情報源間で異なるため店頭で確認。",
+            "i18n": {
+              "ja": "昼は予約不可、夜は予約可。昼の支払いは現金またはPayPay。掲載メニュー価格は情報源間で異なるため店頭で確認。",
+              "zh": "午餐不接受预约，晚餐可预约；午餐仅现金或PayPay。不同来源菜单价格有差异，以店内为准。",
+              "en": "Lunch cannot be reserved; dinner reservations are accepted. Lunch payment is cash or PayPay. Published menu prices differ between sources; confirm on site.",
+              "ko": "점심 예약 불가, 저녁 예약 가능. 점심은 현금 또는 PayPay 결제. 출처별 메뉴 가격이 달라 매장에서 확인."
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "市場食堂 さかなや",
+        "coord": [
+          35.75458,
+          139.80226
+        ],
+        "dist": "北千住駅北口から徒歩約7分",
+        "desc": "北千住駅から10分ほど歩いた住宅地にありながら、予約必須の繁盛店。訪れる人のお目当ては数知れず、昼夜ともに魚づくしで「さかなや」の名に偽りなし。「毎朝、足立市場に足を運び、プロの目利きで仕入れるスタイルは2009年の開店当時から変わりません」と話すのは、女将の中島郭子さん。お品書きに目をやれば、「活」の文字があふれ、料理への期待が高まります。秋冬の時期に、ぜひ食べたいのがアンコウ鍋。“捨てるところがない”と言われるアンコウを言葉の通り余すことなく堪能できます。「扱うのは北海道の余市で水揚げされたアンコウ。脂がのっていて、なにより脂の質がいい」と郭子さん。きめ細かでクリーミーな肝は格別で、これだけでもお酒がすすみそうです。鍋と一緒に味わいたい日本酒は生酒が中心で、お酒好きの心をくすぐるセレクト。鮮魚同様、お酒も常にフレッシュな状態で提供したいと、スタッフが都度おすすめを紹介してくれます。お店を訪れて日本酒に目覚める人も多いようです。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/市場食堂 さかなや.jpg",
+        "bestTime": "秋冬のあんこう鍋",
+        "hours": "昼11:30〜13:30（LO、売切次第終了）／夜17:00〜22:00（LO21:30）。土曜夜は17:00・19:20の2部制。木曜休、水曜不定休の場合あり。祝日等は要確認。",
+        "fee": "海鮮丼 2,200円〜",
+        "name_i18n": {
+          "ja": "市場食堂 さかなや",
+          "zh": "市场食堂 鱼屋",
+          "en": "Ichiba Shokudo Sakanaya",
+          "ko": "이치바 식당 사카나야"
+        },
+        "desc_i18n": {
+          "ja": "北千住駅から10分ほど歩いた住宅地にありながら、予約必須の繁盛店。訪れる人のお目当ては数知れず、昼夜ともに魚づくしで「さかなや」の名に偽りなし。「毎朝、足立市場に足を運び、プロの目利きで仕入れるスタイルは2009年の開店当時から変わりません」と話すのは、女将の中島郭子さん。お品書きに目をやれば、「活」の文字があふれ、料理への期待が高まります。秋冬の時期に、ぜひ食べたいのがアンコウ鍋。“捨てるところがない”と言われるアンコウを言葉の通り余すことなく堪能できます。「扱うのは北海道の余市で水揚げされたアンコウ。脂がのっていて、なにより脂の質がいい」と郭子さん。きめ細かでクリーミーな肝は格別で、これだけでもお酒がすすみそうです。鍋と一緒に味わいたい日本酒は生酒が中心で、お酒好きの心をくすぐるセレクト。鮮魚同様、お酒も常にフレッシュな状態で提供したいと、スタッフが都度おすすめを紹介してくれます。お店を訪れて日本酒に目覚める人も多いようです。",
+          "zh": "从北千住站步行10分钟左右的住宅区里，一家必须预约的人气店。专程来的人目的各不相同，但早晚都是全鱼宴，名副其实的\"鱼店\"。女将中岛郭子说：\"每天早上都去足立市场，用专业眼光进货，这个做法从2009年开店起就没变过。\"看看菜单，\"活\"字满眼皆是，对料理的期待随之高涨。秋冬季节必吃的是安康鱼锅。被称作\"浑身没有可扔之处\"的安康鱼，在这里名副其实地被吃得一点不剩。\"我们用的是北海道余市捕捞的安康鱼，油脂丰厚，最重要的是油脂品质好\"，郭子说。肉质细腻绵密的安康鱼肝是极品，光这一样就够下酒了。和火锅一起想喝的日本酒以生酒为主，是会让爱酒之人心动的选择。和鲜鱼一样，酒也想始终以新鲜的状态提供，店员会不时推荐。据说不少人是来过这家店之后才迷上日本酒的。",
+          "en": "A reservation-only hit in a residential area about ten minutes on foot from Kitasenju Station. Whatever visitors come for, both day and night it's all seafood — the name \"fish shop\" is no lie. \"Every morning we go to Adachi Market and buy with a professional eye; that hasn't changed since we opened in 2009,\" says madam Nakajima Hiroko. Glance at the menu and the characters for \"live\" are everywhere, raising expectations. In autumn and winter, the dish to have is ankoh (monkfish) nabe. The monkfish said to have \"nothing to throw away\" is enjoyed to the letter. \"Ours is landed at Yoichi, Hokkaido — fatty, and above all the quality of the fat is superb,\" Hiroko says. The fine-grained, creamy liver is exceptional; alone it's enough to keep the sake flowing. The sake to pair with the pot is mainly nama (unpasteurized) — a selection that stirs any lover of drink. Like the fresh fish, they want the sake always fresh, so the staff recommends bottles on the spot. Many guests, it seems, discover sake here.",
+          "ko": "기타센쥬역에서 걸어서 10분쯤의 주택가에 있으면서 예약 필수인 성황 가게. 찾아오는 사람들의 목적은 셀 수 없이 많고 밤낮으로 생선 요리 천지라 '생선가게'라는 이름값을 톡톡히 해요. \"매일 아침 아다치 시장에 가서 프로의 눈으로 식자재를 사 오는 방식은 2009년 개점 당시부터 변함없어요\"라고 여주인 나카지마 히로코 씨. 메뉴판을 보면 '활(活)'이라는 글자가 넘쳐 요리에 대한 기대가 높아져요. 가을·겨울에 꼭 먹고 싶은 건 아구(아귀) 전골. '버릴 데가 없다'는 아구를 말 그대로 남김없이 즐길 수 있어요. \"취급하는 건 홋카이도 요이치에서 잡아 올린 아구. 기름이 올랐고 무엇보다 기름질이 좋아요\"라고 히로코 씨. 곱실하고 크리미한 간이 각별해서 이것만으로도 술이 술술 들어가요. 전골과 함께 즐기고 싶은 일본주는 생주 중심으로, 애주가의 마음을 자극하는 셀렉션이에요. 생선과 마찬가지로 술도 항상 신선한 상태로 제공하고 싶어 스태프가 그때그때 추천을 소개해 줘요. 가게를 다녀온 뒤 일본주에 눈뜨는 사람도 많다고 해요."
+        },
+        "hours_i18n": {
+          "ja": "昼11:30〜13:30（LO、売切次第終了）／夜17:00〜22:00（LO21:30）。土曜夜は17:00・19:20の2部制。木曜休、水曜不定休の場合あり。祝日等は要確認。",
+          "zh": "午餐11:30–13:30（最后点餐，售完即止），晚餐17:00–22:00（最后点餐21:30）；周六晚餐17:00、19:20两场；周四休，周三可能不定休，节假日请确认。",
+          "en": "Lunch 11:30–13:30 (last order; until sold out); dinner 17:00–22:00 (last order 21:30). Saturday dinner starts at 17:00 or 19:20. Closed Thursdays, some Wednesdays; confirm holiday hours.",
+          "ko": "점심 11:30~13:30(라스트 오더, 소진 시 종료), 저녁 17:00~22:00(라스트 오더 21:30). 토요일 저녁 17:00·19:20 2부제. 목요일 휴무, 수요일 부정기 휴무 가능, 공휴일 확인."
+        },
+        "fee_i18n": {
+          "ja": "海鮮丼 2,200円〜",
+          "zh": "海鲜丼 2,200日元起",
+          "en": "Seafood bowl from ¥2,200",
+          "ko": "해산물 덮밥 2,200엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "秋冬のあんこう鍋",
+          "zh": "秋冬的鮟鱇锅",
+          "en": "Autumn/winter angko-nabe",
+          "ko": "가을겨울 아꾸어고 나베"
+        },
+        "address": "東京都足立区千住4-11-6",
+        "menu": [
+          {
+            "item": "豪華海鮮丼",
+            "price": "2,200円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/",
+            "verifiedAt": "2026-12-05",
+            "img": "../images/料理/市場食堂 さかなや_91_豪華海鮮丼.jpg"
+          },
+          {
+            "item": "うな丼刺身付き定食",
+            "price": "2,200円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/",
+            "verifiedAt": "2026-12-05",
+            "img": "../images/料理/市場食堂 さかなや_92_うな丼刺身付き定食.jpg"
+          },
+          {
+            "item": "本日の煮付け定食（日替わり）",
+            "cover": "../images/観光地/市場食堂 さかなや.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://www.sakanaya-senjyu.com/lunch",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "極上海鮮丼",
+            "price": "2,530円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/",
+            "verifiedAt": "2026-12-05",
+            "img": "../images/料理/市場食堂 さかなや_90_極上海鮮丼.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "豪華海鮮丼",
+            "zh": "豪华海鲜丼",
+            "en": "Luxurious seafood bowl",
+            "ko": "호화 해산물 덮밥"
+          },
+          {
+            "ja": "うな丼刺身付き定食",
+            "zh": "鳗鱼盖饭配刺身定食",
+            "en": "Unagi bowl w/ sashimi set",
+            "ko": "장어덮밥+사시미 정식"
+          },
+          {
+            "ja": "本日の煮付け定食（日替わり）",
+            "zh": "每日煮鱼定食",
+            "en": "Daily simmered fish set",
+            "ko": "오늘의 생선 조림 정식"
+          },
+          {
+            "ja": "極上海鮮丼",
+            "zh": "极上海鲜丼",
+            "en": "Ultimate seafood bowl",
+            "ko": "극상 해산물 덮밥"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "昼は予約不可、夜は予約可。昼の支払いは現金またはPayPay。掲載メニュー価格は情報源間で異なるため店頭で確認。",
+            "i18n": {
+              "ja": "昼は予約不可、夜は予約可。昼の支払いは現金またはPayPay。掲載メニュー価格は情報源間で異なるため店頭で確認。",
+              "zh": "午餐不接受预约，晚餐可预约；午餐仅现金或PayPay。不同来源菜单价格有差异，以店内为准。",
+              "en": "Lunch cannot be reserved; dinner reservations are accepted. Lunch payment is cash or PayPay. Published menu prices differ between sources; confirm on site.",
+              "ko": "점심 예약 불가, 저녁 예약 가능. 점심은 현금 또는 PayPay 결제. 출처별 메뉴 가격이 달라 매장에서 확인."
+            }
+          },
+          {
+            "text": "本日の煮付け定食は日替わり。公式サイトと2025年1月25日更新の店舗管理メニューでは掲載価格が異なるため、当日の魚種・価格は店頭で確認。",
+            "i18n": {
+              "ja": "本日の煮付け定食は日替わり。公式サイトと2025年1月25日更新の店舗管理メニューでは掲載価格が異なるため、当日の魚種・価格は店頭で確認。",
+              "zh": "每日煮鱼定食随进货变化；官网与2025年1月25日更新的店方菜单价格不同，当天鱼种及价格以店内为准。",
+              "en": "The simmered fish set changes daily. The website and store-managed menu updated January 25, 2025 list different prices; confirm the day's fish and price on site.",
+              "ko": "생선 조림 정식은 매일 바뀐다. 공식 사이트와 2025년 1월 25일 갱신된 매장 관리 메뉴의 가격이 달라 당일 어종과 가격은 매장에서 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.sakanaya-senjyu.com/lunch",
+        "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/"
+      ],
+      "reason": "Primary menus confirm daily simmered fish, but prices differ: website ¥1800+ before tax, store-managed menu ¥1650 including tax (updated 2025-01-25). Verify name only, not current price or fixed fish species."
+    }
+  ]
+}

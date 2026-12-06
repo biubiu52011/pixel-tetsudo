@@ -911,6 +911,111 @@
         "officialUrls": []
       },
       "historicalNoteIndices": []
+    },
+    {
+      "name": "アヤセベーカリー",
+      "source": "https://tabelog.com/tokyo/A1324/A132404/13193482/dtlmap/",
+      "sourceType": "corroborated_permanent_closure",
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132404/13193482/dtlmap/",
+        "https://tabelog.com/tokyo/A1324/A132404/13321233/dtlrvwlst/"
+      ],
+      "closedAt": null,
+      "reviewedAt": "2026-12-06",
+      "reason": "Closed bakery at Ayase 3-15-15; corroborated by cafe listing at the same address explicitly identifying the former bakery site. Exact closure date unknown; no direct Google Maps verification. Remove old business only.",
+      "record": {
+        "name": "アヤセベーカリー",
+        "coord": [
+          35.763806,
+          139.826382
+        ],
+        "dist": "綾瀬駅から徒歩3分",
+        "desc": "直径50cmの「一升パン」が名物。名前や年齢をデザインした縁起物パンを、結婚式や誕生日のお祝いに。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/アヤセベーカリー.jpg",
+        "hours": "9:00〜19:00（オーダー制・店頭販売なし・約1週間前後でお渡し）",
+        "fee": "パン 160円〜",
+        "name_i18n": {
+          "ja": "アヤセベーカリー",
+          "zh": "绫濑面包店",
+          "en": "Ayase Bakery",
+          "ko": "아야세 베이커리"
+        },
+        "desc_i18n": {
+          "ja": "直径50cmの「一升パン」が名物。名前や年齢をデザインした縁起物パンを、結婚式や誕生日のお祝いに。",
+          "zh": "直径50cm的“一升面包”是名物，可设计名字年龄的吉祥面包用于婚礼、生日庆祝。",
+          "en": "A bakery famous for a 50cm 'issho bread'—a custom name-and-age celebratory loaf for weddings and birthdays.",
+          "ko": "지름 50cm '일승빵'이 명물, 이름·나이를 디자인한 길상 빵을 결혼식·생일 축하에."
+        },
+        "hours_i18n": {
+          "ja": "9:00〜19:00（オーダー制・店頭販売なし・約1週間前後でお渡し）",
+          "zh": "9:00~19:00（预约制·无店售·约1周交付）",
+          "en": "9:00-19:00 (made-to-order, no walk-in sales, ~1 week lead time)",
+          "ko": "9:00~19:00 (오더제·점내 판매 없음·약 1주일 소요)"
+        },
+        "fee_i18n": {
+          "ja": "パン 160円〜",
+          "zh": "面包 160日元起",
+          "en": "Bread from ¥160",
+          "ko": "빵 160엔~"
+        },
+        "address": "東京都足立区綾瀬3-15-15",
+        "menu": [
+          {
+            "item": "栗あんぱん",
+            "price": "160円",
+            "cover": "../images/観光地/アヤセベーカリー.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "照り焼きチキンバーガー",
+            "price": "560円",
+            "cover": "../images/観光地/アヤセベーカリー.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "栗あんぱん",
+            "zh": "栗子红豆面包",
+            "en": "Chestnut anpan",
+            "ko": "밤 앙빵"
+          },
+          {
+            "ja": "照り焼きチキンバーガー",
+            "zh": "照烧鸡肉堡",
+            "en": "Teriyaki chicken burger",
+            "ko": "데리야키 치킨 버거"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "事前オーダーが必要",
+            "i18n": {
+              "ja": "事前オーダーが必要",
+              "zh": "需提前下单",
+              "en": "Advance order required",
+              "ko": "사전 오더 필요"
+            }
+          }
+        ]
+      },
+      "previousAudit": {
+        "name": "アヤセベーカリー",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 2,
+        "visitorNotes": 1,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": [
+        339,
+        340,
+        341
+      ]
     }
   ],
   "previousTotals": {
