@@ -24,8 +24,8 @@ test('reviewed workshop location and access information stays consistent',()=>{
 const batch14=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_14.json'));
 function assertArchivedCurrent(r,s) {
  const successor=batch14.records.find(x=>x.name===r.after.name);
- if(successor){assert.deepEqual(successor.before,r.after);if(successor.name==='TEMARU OMUSUBI STAND'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_53.json')).records[0];assert.deepEqual(next.before,successor.after);assert.deepEqual(s,next.after);}else assert.deepEqual(s,successor.after);}
- else if(r.name==='下町グルメ食堂 勝めし屋'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_60.json')).records[0];assert.deepEqual(next.before,r.after);assert.deepEqual(s,next.after);}else assert.deepEqual(s,r.after);
+ if(successor){assert.deepEqual(successor.before,r.after);if(successor.name==='TEMARU OMUSUBI STAND'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_53.json')).records[0];assert.deepEqual(next.before,successor.after);assert.deepEqual(s,next.after);}else if(successor.name==='下町グルメ食堂 勝めし屋'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_60.json')).records[0];assert.deepEqual(next.before,successor.after);assert.deepEqual(s,next.after);}else assert.deepEqual(s,successor.after);}
+ else assert.deepEqual(s,r.after);
  assert.deepEqual(r.after.coord,r.before.coord);
  assert.deepEqual(r.after.menu.map(m=>[m.img,m.cover]),r.before.menu.map(m=>[m.img,m.cover]));
 }
@@ -60,7 +60,7 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(batch14.records.length,15);
  let fields=0,items=0;
  for(const r of batch14.records){
-  if(r.name==='TEMARU OMUSUBI STAND'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_53.json')).records[0];assert.deepEqual(next.before,r.after);assert.deepEqual(find(r.name),next.after);}else assert.deepEqual(find(r.name),r.after);
+  if(r.name==='TEMARU OMUSUBI STAND'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_53.json')).records[0];assert.deepEqual(next.before,r.after);assert.deepEqual(find(r.name),next.after);}else if(r.name==='下町グルメ食堂 勝めし屋'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_60.json')).records[0];assert.deepEqual(next.before,r.after);assert.deepEqual(find(r.name),next.after);}else assert.deepEqual(find(r.name),r.after);
   const copy=JSON.parse(JSON.stringify(r.before));
   const changedItems=new Set();
   for(const d of r.changes){
