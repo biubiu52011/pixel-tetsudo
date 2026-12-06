@@ -808,6 +808,109 @@
         "officialUrls": []
       },
       "historicalNoteIndices": []
+    },
+    {
+      "name": "コートロッジ 中野店",
+      "source": "https://maps.app.goo.gl/H1cWgbxMJQqYCKeN7",
+      "sourceType": "corroborated_permanent_closure",
+      "sources": [
+        "https://maps.app.goo.gl/H1cWgbxMJQqYCKeN7",
+        "https://curry-hunter.jp/articles/restaurant/court-lodge-nakano/",
+        "https://tabelog.com/tokyo/A1319/A131903/13006855/dtlrvwlst/B75978944/"
+      ],
+      "closedAt": null,
+      "reviewedAt": "2026-12-06",
+      "evidence": {
+        "type": "user_supplied_google_maps_screenshot",
+        "providedAt": "2026-12-06",
+        "visibleName": "コートロッジ 中野店",
+        "visibleStatus": "閉業",
+        "sourceUrl": "https://maps.app.goo.gl/H1cWgbxMJQqYCKeN7",
+        "directMapAccess": false,
+        "description": "Screenshot supplied in conversation; status visible, no closure date shown. Image itself not copied into public repository."
+      },
+      "reason": "User-provided Google Maps screenshot on 2026-12-06 explicitly displays 閉業 for コートロッジ 中野店. Independent Curry Hunter listing labels the same address 閉店・移転 and gives no established closing date; Tabelog listing retained with operating status unconfirmed. Google Maps short URL not independently readable; screenshot is the primary supplied evidence. No confirmed reopening or relocation. Remove this location only, not the brand or other branches; exact closure date unknown.",
+      "record": {
+        "name": "コートロッジ 中野店",
+        "coord": [
+          35.699599,
+          139.675102
+        ],
+        "dist": "中野坂上駅 徒歩10分",
+        "desc": "中野区中央でスリランカ料理を提供していた店舗。現在の営業状況は確認できていない。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/コートロッジ 中野店.jpg",
+        "hours": "営業状況未確認（休業・移転・閉店の可能性あり）",
+        "name_i18n": {
+          "ja": "コートロッジ 中野店",
+          "zh": "Court Lodge 中野店",
+          "en": "Court Lodge Nakano",
+          "ko": "코트로지 나카노점"
+        },
+        "desc_i18n": {
+          "ja": "中野区中央でスリランカ料理を提供していた店舗。現在の営業状況は確認できていない。",
+          "zh": "曾在中野区中央经营的斯里兰卡餐厅，现行营业情况尚未确认。",
+          "en": "A Sri Lankan restaurant historically located in Nakano Chuo; current operation unconfirmed.",
+          "ko": "나카노구 주오에서 스리랑카 요리를 제공했던 식당. 현재 영업 여부 미확인."
+        },
+        "hours_i18n": {
+          "ja": "営業状況未確認（休業・移転・閉店の可能性あり）",
+          "zh": "营业情况待核实（可能休业、迁址或闭店）",
+          "en": "Operating status unconfirmed (possible suspension, relocation or closure).",
+          "ko": "영업 상태 미확인(휴업·이전·폐점 가능성)."
+        },
+        "address": "東京都中野区中央3-4-1",
+        "menu": [
+          {
+            "item": "ホリデイBセット",
+            "cover": "../images/観光地/コートロッジ 中野店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "日祝限定ランチセット",
+            "cover": "../images/観光地/コートロッジ 中野店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ホリデイBセット",
+            "zh": "假日B套餐",
+            "en": "Holiday B set",
+            "ko": "홀리데이 B 세트"
+          },
+          {
+            "ja": "日祝限定ランチセット",
+            "zh": "周末节假日限定午餐套餐",
+            "en": "Weekend/holiday lunch set",
+            "ko": "주말·공휴일 한정 런치 세트"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "閉店・移転情報があるが確定できていない。来店前に営業・所在地を確認。旧メニューの提供も未確認。",
+            "i18n": {
+              "ja": "閉店・移転情報があるが確定できていない。来店前に営業・所在地を確認。旧メニューの提供も未確認。",
+              "zh": "存在闭店或迁址信息，但尚不能确认；前往前核实营业及地址，旧菜单供应亦未确认。",
+              "en": "Closure or relocation reports remain unconfirmed; check operation and address before visiting. Legacy menu availability is unconfirmed.",
+              "ko": "폐점·이전 정보가 있으나 확정되지 않음. 방문 전 영업 및 주소 확인. 기존 메뉴 제공 여부 미확인."
+            }
+          }
+        ]
+      },
+      "previousAudit": {
+        "name": "コートロッジ 中野店",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 2,
+        "visitorNotes": 1,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": []
     }
   ],
   "previousTotals": {
