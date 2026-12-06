@@ -135,3 +135,26 @@ test('第二批公园保持原坐标并使用来源明确的真实范围',()=>{
     for(const engine of ['leaflet','maplibre'])assert.ok(run(engine,geometry).some(c=>c[0]==='bounds'));
   }
 });
+
+
+test('第二批四条商店街采用有据的连续道路中心线及线上离线一致数据',()=>{
+  const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const audit=JSON.parse(read('data/core/tourism_geometry_audit_street02.json'));
+  assert.equal(audit.records.length,4);
+  assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);
+  const offline={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),offline);
+  assert.equal(JSON.stringify(offline.window.RAILWAY_TOURISM),JSON.stringify(data));
+  const box={window:{t:k=>k}};vm.runInNewContext(source,box);
+  for(const r of audit.records){
+    const s=data.spots.find(x=>x.name===r.name);assert.ok(s);
+    assert.equal(s.geometry.type,'LineString');assert.deepEqual(s.geometrySource,r.geometrySource);
+    assert.equal(s.geometrySource.license,'ODbL-1.0');assert.deepEqual(s.coord,r.currentCoord);
+    const l=s.geometry.coordinates;assert.equal(l.length,r.points);assert.equal(l.length,r.arcs.length+1);
+    assert.ok(l.some(p=>p[0]===s.coord[1]&&p[1]===s.coord[0]));
+    const m=l.slice(1).reduce((a,p,i)=>a+Math.hypot((p[0]-l[i][0])*90300,(p[1]-l[i][1])*111000),0);
+    assert.equal(Math.round(m),r.mappedLengthM);assert.ok(Math.abs(m-r.officialLengthM)/r.officialLengthM<0.08);
+    const g=box.window.TourismDetailCore.buildContext(s,'').mapGeometry;assert.equal(g.type,'LineString');
+    for(const engine of ['leaflet','maplibre']){const calls=run(engine,g);assert.ok(calls.some(c=>c[0]==='bounds'));assert.equal(calls.filter(c=>c[0]==='center').length,0);}
+  }
+});

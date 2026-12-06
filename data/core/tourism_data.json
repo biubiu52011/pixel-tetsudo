@@ -13643,8 +13643,8 @@
     {
       "name": "谷中銀座商店街",
       "coord": [
-        35.7304,
-        139.768
+        35.7276879,
+        139.765789
       ],
       "dist": "JR日暮里駅 徒歩5分 / 千代田線千駄木駅 徒歩5分",
       "desc": "昭和の風情が残る下町商店街。約60店舗が軒を連ね、食べ歩きグルメや猫スポットとして人気。夕暮れの夕焼けだんだんが有名。",
@@ -13716,7 +13716,59 @@
       },
       "image": "../images/観光地/谷中銀座商店街.jpg",
       "address": "東京都台東区谷中3-13-1",
-      "tourismType": "spot"
+      "tourismType": "spot",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7648478,
+            35.7276187
+          ],
+          [
+            139.7651925,
+            35.7276551
+          ],
+          [
+            139.7652878,
+            35.7276665
+          ],
+          [
+            139.7655409,
+            35.7276867
+          ],
+          [
+            139.7656547,
+            35.7276897
+          ],
+          [
+            139.765789,
+            35.7276879
+          ],
+          [
+            139.7660547,
+            35.7276803
+          ],
+          [
+            139.7662537,
+            35.7276745
+          ],
+          [
+            139.7666921,
+            35.7276521
+          ]
+        ]
+      },
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://github.com/hwcharlton/geo-data/blob/master/packs/taito/road/high.topo.json",
+        "sourceSnapshot": "https://api.github.com/repos/hwcharlton/geo-data/git/blobs/dc83cea779ee103f9ee836c70d3585122dd62339",
+        "sourceDataDate": "2026-06-12",
+        "officialReference": "https://t-navi.city.taito.lg.jp/spot/1039",
+        "associationReference": "https://www.yanakaginza.com/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/",
+        "scope": "Mapped named road centerline, simplified source; approximate extent, not a verified current membership boundary.",
+        "reviewStatus": "mapped-reference"
+      }
     },
     {
       "name": "国立西洋美術館",
@@ -15301,8 +15353,8 @@
     {
       "name": "巣鴨地蔵通り商店街",
       "coord": [
-        35.7332,
-        139.7393
+        35.7368869,
+        139.7331951
       ],
       "dist": "JR山手線巣鴨駅 徒歩1分 / 都営三田線巣鴨駅 徒歩3分",
       "desc": "「おばあちゃんの原宿」と呼ばれる巣鴨のメイン商店街。とげぬき地蔵尊への参道に約180店が並ぶ。",
@@ -15373,13 +15425,181 @@
       },
       "image": "../images/観光地/巣鴨地蔵通り商店街.jpg",
       "address": "東京都豊島区巣鴨3-4丁目",
-      "tourismType": "spot"
+      "tourismType": "spot",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7365277,
+            35.7348101
+          ],
+          [
+            139.7361923,
+            35.734983
+          ],
+          [
+            139.7359612,
+            35.7351022
+          ],
+          [
+            139.7356628,
+            35.73526
+          ],
+          [
+            139.7356206,
+            35.7352823
+          ],
+          [
+            139.7354894,
+            35.7353586
+          ],
+          [
+            139.7352369,
+            35.7354978
+          ],
+          [
+            139.7350522,
+            35.7356065
+          ],
+          [
+            139.7347967,
+            35.7357677
+          ],
+          [
+            139.734768,
+            35.7357858
+          ],
+          [
+            139.7345264,
+            35.73594
+          ],
+          [
+            139.7344795,
+            35.7359699
+          ],
+          [
+            139.7342571,
+            35.7361263
+          ],
+          [
+            139.7341788,
+            35.7361816
+          ],
+          [
+            139.7341199,
+            35.7362232
+          ],
+          [
+            139.7336355,
+            35.7365656
+          ],
+          [
+            139.7335852,
+            35.7366011
+          ],
+          [
+            139.7334175,
+            35.7367244
+          ],
+          [
+            139.7331951,
+            35.7368869
+          ],
+          [
+            139.7330231,
+            35.7370104
+          ],
+          [
+            139.7329035,
+            35.7370963
+          ],
+          [
+            139.7324947,
+            35.737372
+          ],
+          [
+            139.7324581,
+            35.7373985
+          ],
+          [
+            139.7324019,
+            35.7374392
+          ],
+          [
+            139.732351,
+            35.7374736
+          ],
+          [
+            139.7323151,
+            35.7374978
+          ],
+          [
+            139.7321175,
+            35.7376313
+          ],
+          [
+            139.7318293,
+            35.7378353
+          ],
+          [
+            139.7317936,
+            35.7378606
+          ],
+          [
+            139.7317428,
+            35.7378977
+          ],
+          [
+            139.7312914,
+            35.7382359
+          ],
+          [
+            139.7311082,
+            35.7383961
+          ],
+          [
+            139.7310655,
+            35.7384348
+          ],
+          [
+            139.7309939,
+            35.7384997
+          ],
+          [
+            139.7308694,
+            35.7386124
+          ],
+          [
+            139.7304227,
+            35.7390245
+          ],
+          [
+            139.7303771,
+            35.7390684
+          ],
+          [
+            139.7302969,
+            35.7391248
+          ]
+        ]
+      },
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://github.com/hwcharlton/geo-data/blob/master/packs/toshima/road/high.topo.json",
+        "sourceSnapshot": "https://api.github.com/repos/hwcharlton/geo-data/git/blobs/46dfb37730bd53045100cfc52cc15abbffcb85d5",
+        "sourceDataDate": "2026-06-12",
+        "officialReference": "https://sugamo.or.jp/easy_method/",
+        "associationReference": "https://www.chusho.meti.go.jp/shogyo/shogyo/shoutengai77sen/nigiwai/3kantou/1_kantou_13.html",
+        "scope": "Mapped named road centerline, simplified source; approximate extent, not a verified current membership boundary.",
+        "reviewStatus": "mapped-reference"
+      }
     },
     {
       "name": "戸越銀座商店街",
       "coord": [
-        35.6164,
-        139.7173
+        35.6151772,
+        139.7172531
       ],
       "dist": "都営浅草線戸越銀座駅 徒歩1分",
       "desc": "東京一の長さ約1.3kmを誇る商店街。約400店が連なり、食べ歩きグルメが人気の下町商店街。",
@@ -15450,13 +15670,193 @@
       },
       "image": "../images/観光地/戸越銀座商店街.jpg",
       "address": "東京都品川区戸越・平塚・豊町",
-      "tourismType": "spot"
+      "tourismType": "spot",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7241386,
+            35.6139273
+          ],
+          [
+            139.7232507,
+            35.6140668
+          ],
+          [
+            139.7229499,
+            35.6141141
+          ],
+          [
+            139.7220784,
+            35.6142697
+          ],
+          [
+            139.7217693,
+            35.6143223
+          ],
+          [
+            139.7215861,
+            35.6143525
+          ],
+          [
+            139.7210571,
+            35.6144426
+          ],
+          [
+            139.7210302,
+            35.6144472
+          ],
+          [
+            139.720526,
+            35.6145466
+          ],
+          [
+            139.7202207,
+            35.6146122
+          ],
+          [
+            139.7197269,
+            35.6147184
+          ],
+          [
+            139.7192539,
+            35.6148088
+          ],
+          [
+            139.7188146,
+            35.6148927
+          ],
+          [
+            139.7186176,
+            35.6149272
+          ],
+          [
+            139.7183574,
+            35.6149728
+          ],
+          [
+            139.7182523,
+            35.6149912
+          ],
+          [
+            139.7179503,
+            35.6150441
+          ],
+          [
+            139.7172531,
+            35.6151772
+          ],
+          [
+            139.7168181,
+            35.6152699
+          ],
+          [
+            139.7167589,
+            35.6152812
+          ],
+          [
+            139.7166446,
+            35.6153102
+          ],
+          [
+            139.7165695,
+            35.6153268
+          ],
+          [
+            139.7162192,
+            35.6153946
+          ],
+          [
+            139.7158933,
+            35.6154579
+          ],
+          [
+            139.7154456,
+            35.6155457
+          ],
+          [
+            139.7151663,
+            35.6156013
+          ],
+          [
+            139.7150429,
+            35.6156259
+          ],
+          [
+            139.7148873,
+            35.6156578
+          ],
+          [
+            139.7147738,
+            35.6156795
+          ],
+          [
+            139.7147035,
+            35.6156926
+          ],
+          [
+            139.7146816,
+            35.6156962
+          ],
+          [
+            139.7142214,
+            35.6157777
+          ],
+          [
+            139.7136972,
+            35.6158768
+          ],
+          [
+            139.7134023,
+            35.6159335
+          ],
+          [
+            139.7130195,
+            35.6160071
+          ],
+          [
+            139.7128758,
+            35.6160353
+          ],
+          [
+            139.712491,
+            35.6161107
+          ],
+          [
+            139.7120484,
+            35.6161972
+          ],
+          [
+            139.7109478,
+            35.6164108
+          ],
+          [
+            139.7108754,
+            35.616499
+          ],
+          [
+            139.7108251,
+            35.6165347
+          ]
+        ]
+      },
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://github.com/hwcharlton/geo-data/blob/master/packs/shinagawa/road/high.topo.json",
+        "sourceSnapshot": "https://api.github.com/repos/hwcharlton/geo-data/git/blobs/a65717188039b8ca36a11f56e2fa905bfe9facd3",
+        "sourceDataDate": "2026-06-12",
+        "officialReference": "https://www.togoshiginza.jp/about",
+        "associationReference": "https://www.togoshiginza.jp/map",
+        "scope": "Mapped named road centerline, simplified source; approximate extent, not a verified current membership boundary.",
+        "reviewStatus": "mapped-reference"
+      }
     },
     {
       "name": "砂町銀座商店街",
       "coord": [
-        35.6805,
-        139.8175
+        35.6796997,
+        139.8313354
       ],
       "dist": "都営新宿線西大島駅 徒歩8分 / 東西線南砂町駅 徒歩10分",
       "desc": "「人情の街」として知られる下町商店街。約140店が軒を連ね、安くて旨い惣菜・おでんが自慢。",
@@ -15527,7 +15927,139 @@
       },
       "image": "../images/観光地/砂町銀座商店街.jpg",
       "address": "東京都江東区北砂4-18-14",
-      "tourismType": "spot"
+      "tourismType": "spot",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.8274412,
+            35.6792593
+          ],
+          [
+            139.8275419,
+            35.6792773
+          ],
+          [
+            139.8276616,
+            35.6792988
+          ],
+          [
+            139.8277659,
+            35.6793121
+          ],
+          [
+            139.8281476,
+            35.6793307
+          ],
+          [
+            139.828392,
+            35.6793576
+          ],
+          [
+            139.8285842,
+            35.6793825
+          ],
+          [
+            139.8286585,
+            35.6793921
+          ],
+          [
+            139.8289223,
+            35.6794232
+          ],
+          [
+            139.828973,
+            35.6794292
+          ],
+          [
+            139.8292927,
+            35.679462
+          ],
+          [
+            139.8293176,
+            35.6794647
+          ],
+          [
+            139.8294918,
+            35.6794834
+          ],
+          [
+            139.8297686,
+            35.6795132
+          ],
+          [
+            139.8300751,
+            35.6795462
+          ],
+          [
+            139.8304371,
+            35.6795932
+          ],
+          [
+            139.8306471,
+            35.6796196
+          ],
+          [
+            139.8306739,
+            35.679623
+          ],
+          [
+            139.8313354,
+            35.6796997
+          ],
+          [
+            139.8318963,
+            35.6797779
+          ],
+          [
+            139.8323531,
+            35.6798307
+          ],
+          [
+            139.8328831,
+            35.6798933
+          ],
+          [
+            139.8330511,
+            35.6799144
+          ],
+          [
+            139.8332751,
+            35.6799388
+          ],
+          [
+            139.8335984,
+            35.6799741
+          ],
+          [
+            139.8337975,
+            35.6799958
+          ],
+          [
+            139.8340103,
+            35.6800172
+          ],
+          [
+            139.8341708,
+            35.6800334
+          ],
+          [
+            139.83491,
+            35.6801253
+          ]
+        ]
+      },
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://github.com/hwcharlton/geo-data/blob/master/packs/koto/road/high.topo.json",
+        "sourceSnapshot": "https://api.github.com/repos/hwcharlton/geo-data/git/blobs/58596cad1a595981f1c8bea6a134d8c1356c862a",
+        "sourceDataDate": "2026-06-12",
+        "officialReference": "https://www.city.koto.lg.jp/promotion/spot/sunamachi.html",
+        "associationReference": "https://sunamachi-ginza.com/",
+        "scope": "Mapped named road centerline, simplified source; approximate extent, not a verified current membership boundary.",
+        "reviewStatus": "mapped-reference"
+      }
     },
     {
       "name": "高円寺純情商店街",
