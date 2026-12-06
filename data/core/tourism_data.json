@@ -15520,6 +15520,15 @@
             "en": "Official course sheet is the June 2025 edition; minimum two guests, drinks plan extra. Confirm limited dishes, weekday lunch and current prices before visiting.",
             "ko": "공식 코스표는 2025년 6월판. 2명부터, 음료 무제한은 별도 요금. 한정 메뉴·평일 런치·현재 가격은 방문 전 확인."
           }
+        },
+        {
+          "text": "2026年のアニメコラボは7月18日～10月12日予定、牛アキレス煮込みは8月30日までと告知。旧限定料理2品の現在の提供は未確認。公式店舗案内では12:00～16:00は1品注文、16:00以降は原則1ドリンクとお通しが必要（コースにより例外あり）。",
+          "i18n": {
+            "ja": "2026年のアニメコラボは7月18日～10月12日予定、牛アキレス煮込みは8月30日までと告知。旧限定料理2品の現在の提供は未確認。公式店舗案内では12:00～16:00は1品注文、16:00以降は原則1ドリンクとお通しが必要（コースにより例外あり）。",
+            "zh": "2026年动漫联名公告期限为7月18日至10月12日，其中牛筋菜至8月30日。两项旧限定料理当前供应未确认。门店官网注明12:00–16:00至少点一项，16:00后原则上需点一杯饮品并收取小菜费（部分套餐例外）。",
+            "en": "The 2026 anime collaboration was scheduled for July 18–October 12, with the beef Achilles tendon dish ending August 30. Current availability of both legacy limited dishes is unconfirmed. The branch requires one order from 12:00 to 16:00, and generally one drink plus a cover appetizer thereafter (course exceptions apply).",
+            "ko": "2026년 애니메이션 협업은 7월 18일~10월 12일 예정이었으며 소 아킬레스건 요리는 8월 30일까지로 공지되었다. 기존 한정 요리 두 품목의 현재 제공 여부는 미확인. 공식 매장 안내에 따르면 12:00~16:00에는 1품 주문, 16:00 이후에는 원칙적으로 1음료 및 기본 안주 요금이 필요하다(코스별 예외 있음)."
+          }
         }
       ]
     },
@@ -17514,7 +17523,10 @@
         {
           "item": "グラス生樽ワイン",
           "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://tabelog.com/tokyo/A1313/A131303/13183713/dtlmenu/drink/",
+          "verifiedAt": "2026-12-07"
         },
         {
           "item": "舟形マッシュルームと自家製セミドライトマトのサラダ",
@@ -17541,8 +17553,8 @@
         {
           "ja": "舟形マッシュルームと自家製セミドライトマトのサラダ",
           "zh": "舟形蘑菇与自制半干番茄沙拉",
-          "en": "Boat-shaped mushroom & home-dried tomato salad",
-          "ko": "보트 버섯 & 셀프 드라이 토마토 샐러드"
+          "en": "Funagata mushrooms and house-made semi-dried tomato salad",
+          "ko": "후나가타 양송이버섯과 수제 세미드라이 토마토 샐러드"
         },
         {
           "ja": "シェフのおまかせコース（ランチ）",
@@ -17559,6 +17571,15 @@
             "zh": "午间主厨套餐需提前一天预约（公布套餐适用1–4人）；菜品随季节变化。",
             "en": "Reserve the lunch course by the previous day (listed for 1–4 guests); dishes vary seasonally.",
             "ko": "런치 오마카세는 전날까지 예약(공개 코스 1~4명). 요리는 계절에 따라 변동."
+          }
+        },
+        {
+          "text": "店舗掲載ドリンクメニューでグラス生樽ワインを確認。掲載価格・銘柄・現在の提供は要確認。舟形マッシュルームのサラダは過去の来店記録のみで、現行メニューは未確認。",
+          "i18n": {
+            "ja": "店舗掲載ドリンクメニューでグラス生樽ワインを確認。掲載価格・銘柄・現在の提供は要確認。舟形マッシュルームのサラダは過去の来店記録のみで、現行メニューは未確認。",
+            "zh": "店方饮品菜单列有杯装生桶葡萄酒，标价、酒款及当前供应需确认。舟形蘑菇沙拉仅有历史到访记录，现行菜单未确认。",
+            "en": "The store-listed drinks menu includes draft wine by the glass; confirm current price, selection and availability. The Funagata mushroom salad is documented only in past visitor reports; current availability is unconfirmed.",
+            "ko": "매장 등록 음료 메뉴에서 잔 생통 와인을 확인했다. 가격·와인 종류·현재 제공 여부는 확인 필요. 후나가타 양송이버섯 샐러드는 과거 방문 기록만 있어 현재 제공 여부는 미확인."
           }
         }
       ]
