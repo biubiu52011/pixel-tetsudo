@@ -747,8 +747,8 @@ test('第十三至十六批地点主体、访问点及活动日期修正', () =>
   const g=find('ギャラクシティ');assert.equal(g.highlights.length,3);assert.ok(!g.menu&&!g.menu_i18n);assert.ok(g.highlights.every(h=>h.sourceType==='official'&&h.fee_i18n));
   assert.equal(find('浅草聚楽').menu.filter(m=>m.sourceType==='official').length,6);assert.equal(find('ジャギ飯店').menu.filter(m=>m.sourceType==='official').length,7);assert.ok(find('TEMARU OMUSUBI STAND').menu.every(m=>m.price===undefined));
   const b=find('Bar Brass');assert.equal(b.menu.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,4);
-  const gate=find('旧岩淵水門（赤水門）');assert.equal(getType(gate),'spot');assert.deepEqual(gate.coord,[35.7867,139.7306]);assert.equal(gate.image,undefined);
-  const park=find('東京ドームシティ アトラクションズ');assert.equal(getType(park),'spot');assert.ok(park.highlights.some(h=>h.name==='ビッグ・オー'&&h.image&&h.fee==='1回1,000円'));assert.equal(park.image,undefined);
+  const gate=find('旧岩淵水門（赤水門）');assert.equal(getType(gate),'spot');assert.deepEqual(gate.coord,[35.7867,139.7306]);assert.equal(gate.image,'../images/観光地/旧岩淵水門（赤水門）.jpg');
+  const park=find('東京ドームシティ アトラクションズ');assert.equal(getType(park),'spot');assert.ok(park.highlights.some(h=>h.name==='ビッグ・オー'&&h.image&&h.fee==='1回1,000円'));assert.equal(park.image,'../images/観光地/東京ドームシティ アトラクションズ.jpg');
   assert.ok(find('回向院（小塚原回向院）').highlights.some(h=>h.name==='観臓記念碑（解体新書）'&&h.image));
   assert.deepEqual(find('オバケン シーズン５ 「畏怖 咽び家」').coord,[35.6835,139.65656]);
   assert.match(find('足立の花火').desc,/5月/);assert.match(find('足立の花火').nextDate.ja,/公式発表/);

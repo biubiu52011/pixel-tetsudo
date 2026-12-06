@@ -15694,7 +15694,8 @@
           "sourceType": "official",
           "verifiedAt": "2026-12-05"
         }
-      ]
+      ],
+      "image": "../images/観光地/東京ドームシティ アトラクションズ.jpg"
     },
     {
       "name": "L’ESSENTIELLE（レセンシエル）",
@@ -18000,7 +18001,8 @@
         ]
       },
       "address": "東京都北区志茂5丁目41番先",
-      "tourismType": "spot"
+      "tourismType": "spot",
+      "image": "../images/観光地/旧岩淵水門（赤水門）.jpg"
     },
     {
       "name": "デイリーチコ",
@@ -27258,12 +27260,12 @@
           "coverRole": "shop"
         },
         {
-          "item": "味噌一豆芽（もやし）",
+          "item": "もやし（トッピング）",
           "cover": "../images/観光地/味噌一 高円寺本店.jpg",
           "coverRole": "shop"
         },
         {
-          "item": "味噌一野菜（野菜）",
+          "item": "野菜（トッピング）",
           "cover": "../images/観光地/味噌一 高円寺本店.jpg",
           "coverRole": "shop"
         }
@@ -27276,16 +27278,16 @@
           "ko": "미소이치 라멘"
         },
         {
-          "ja": "味噌一豆芽（もやし）",
-          "zh": "味噌一豆芽拉面",
-          "en": "Misoichi Bean Sprout",
-          "ko": "미소이치 콩나물"
+          "ja": "もやし（トッピング）",
+          "zh": "豆芽（加料）",
+          "en": "Bean sprouts (topping)",
+          "ko": "숙주(토핑)"
         },
         {
-          "ja": "味噌一野菜（野菜）",
-          "zh": "味噌一蔬菜拉面",
-          "en": "Misoichi Vegetable",
-          "ko": "미소이치 야채"
+          "ja": "野菜（トッピング）",
+          "zh": "蔬菜（加料）",
+          "en": "Vegetables (topping)",
+          "ko": "채소(토핑)"
         }
       ]
     },
@@ -35453,7 +35455,7 @@
         139.80408
       ],
       "dist": "北千住駅西口から徒歩約2分",
-      "desc": "北千住のクラフトビール専門店として掲載されている。公式予約サイトと公式LINEの営業情報が一致しないため、現地営業状況は要確認。",
+      "desc": "北千住駅西口近くのクラフトビール専門店。立ち飲みカウンターがあり、ビールは店内でも持ち帰りでも楽しめる。",
       "tags": [
         "all",
         "food",
@@ -35462,7 +35464,7 @@
         "local_specialty"
       ],
       "image": "../images/観光地/びあマ北千住.jpg",
-      "hours": "営業状況未確認（公式情報に相違あり）。来店前に店舗へ確認。",
+      "hours": "月～土14:00～23:00（L.O.22:00）、日・祝13:00～22:00（L.O.21:00）／年末年始休（店舗予約ページの案内）",
       "name_i18n": {
         "ja": "びあマ北千住",
         "zh": "啤酒市场北千住",
@@ -35470,23 +35472,26 @@
         "ko": "비어마 기타센주"
       },
       "desc_i18n": {
-        "ja": "北千住のクラフトビール専門店として掲載されている。公式予約サイトと公式LINEの営業情報が一致しないため、現地営業状況は要確認。",
-        "zh": "曾以北千住精酿啤酒专门店对外营业；官方预约网站与官方LINE的营业信息不一致，当前营业状况待确认。",
-        "en": "Listed as a craft beer specialty shop in Kitasenju. Its booking site and official LINE give conflicting operating information; verify before visiting.",
-        "ko": "기타센주의 크래프트 맥주 전문점으로 등록되어 있으나 예약 사이트와 공식 LINE의 영업 정보가 달라 방문 전 확인 필요."
+        "ja": "北千住駅西口近くのクラフトビール専門店。立ち飲みカウンターがあり、ビールは店内でも持ち帰りでも楽しめる。",
+        "zh": "北千住站西口附近的精酿啤酒店，设有站饮吧台，可现场饮用或外带。",
+        "en": "Craft beer shop near Kitasenju Station’s west exit, with a standing counter and beer to take away.",
+        "ko": "기타센주역 서쪽 출구 근처의 크래프트 맥주 전문점. 스탠딩 카운터에서 마시거나 포장할 수 있다."
       },
       "hours_i18n": {
-        "ja": "営業状況未確認（公式情報に相違あり）。来店前に店舗へ確認。",
-        "zh": "营业状态未确认（官方信息存在冲突），到访前请向店家确认。",
-        "en": "Operating status unconfirmed due to conflicting official information; contact venue before visiting.",
-        "ko": "영업 상태 미확인(공식 정보 상이). 방문 전 매장 확인."
+        "ja": "月～土14:00～23:00（L.O.22:00）、日・祝13:00～22:00（L.O.21:00）／年末年始休（店舗予約ページの案内）",
+        "zh": "按店铺预约页，周一至周六14:00–23:00（22:00停止点单），周日及节假日13:00–22:00（21:00停止点单），年末年初休息。",
+        "en": "Shop booking page: Mon–Sat 14:00–23:00 (last order 22:00); Sundays and public holidays 13:00–22:00 (last order 21:00). Closed over New Year.",
+        "ko": "매장 예약 안내 기준 월~토 14:00~23:00(마지막 주문 22:00), 일요일·공휴일 13:00~22:00(마지막 주문 21:00). 연말연시 휴무."
       },
       "address": "東京都足立区千住2-62 吉岡ビル1F",
       "menu": [
         {
           "item": "クラフトビール",
           "cover": "../images/観光地/びあマ北千住.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://biamakitasennjyu.owst.jp/drinks",
+          "verifiedAt": "2026-12-07"
         },
         {
           "item": "クラフトビール3種飲み比べセット",
@@ -35517,6 +35522,17 @@
           "zh": "自制泡菜",
           "en": "Homemade pickles",
           "ko": "수제 피클"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "店内は立ち飲み・禁煙。店舗のLINE案内では樽生のラストオーダーが21:00となっているため、遅い時間の注文は要確認。飲み比べセットとピクルスの現行提供は未確認。",
+          "i18n": {
+            "ja": "店内は立ち飲み・禁煙。店舗のLINE案内では樽生のラストオーダーが21:00となっているため、遅い時間の注文は要確認。飲み比べセットとピクルスの現行提供は未確認。",
+            "zh": "店内为站饮区，全店禁烟。门店LINE列桶装生啤21:00停止点单，晚间到访请确认。三款啤酒品饮及泡菜目前是否供应仍待核实。",
+            "en": "Standing service and no smoking indoors. The shop’s LINE profile lists 21:00 as the last order for draft beer, so check before visiting late. Current availability of the tasting set and pickles is unconfirmed.",
+            "ko": "매장은 스탠딩 방식이며 실내 금연. 매장 LINE 안내는 생맥주 마지막 주문을 21:00로 표시하므로 늦은 시간에는 확인 필요. 시음 세트와 피클의 현재 제공 여부는 미확인."
+          }
         }
       ]
     },

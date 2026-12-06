@@ -7,7 +7,7 @@ const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
 const data=JSON.parse(read('data/core/tourism_data.json'));
 const find=name=>{const x=data.spots.find(s=>s.name===name);assert.ok(x,name);return x;};
 test('redundant visit times removed without losing opening hours',()=>{for(const name of ["LUMINE 北千住","北千住丸井 (Marui)","千住街の駅","サンシャインシティ (Sunshine City)","西武百貨店 池袋本店","東武百貨店 池袋店","アニメイト 池袋本店","LaLa Terrace 南千住","Bivi 南千住","LUMINE 池袋","ポケモンセンターMEGA TOKYO","池袋PARCO","ジャギ飯店"]){const x=find(name);assert.ok(x.hours,name);assert.ok(x.hours_i18n,name);assert.equal(x.bestTime,undefined,name);assert.equal(x.bestTime_i18n,undefined,name);}});
-test('duplicate fees removed without losing menus',()=>{for(const name of ["甘味処 なごみ庵","喜田家 梅島店","煮干し中華そば 山形屋","びあマ北千住"]){const x=find(name);assert.equal(x.fee,undefined,name);assert.equal(x.fee_i18n,undefined,name);assert.ok(Array.isArray(x.menu)&&x.menu.length>0,name);if(name!=="びあマ北千住")assert.ok(x.menu.some(m=>m.price),name);else {assert.ok(x.menu.every(m=>m.price===undefined),name);assert.match(x.hours,/営業状況未確認/);const archived=JSON.parse(read("data/core/tourism_global_staging_g0_g1_g2_09.json")).records.find(r=>r.name===name);assert.ok(archived);assert.equal(archived.before.menu.length,x.menu.length);assert.ok(archived.before.menu.every(m=>m.price));assert.deepEqual(x.menu,archived.before.menu.map(({price,...m})=>m));assert.deepEqual(x.menu_i18n,archived.before.menu_i18n);assert.deepEqual(x,archived.after);}assert.equal(x.menu.length,x.menu_i18n.length,name);}const jagi=find('ジャギ飯店');const review=JSON.parse(read('data/core/tourism_entity_review_batches13_16.json')).records.find(r=>r.name===jagi.name);assert.equal(review.before.fee,undefined);assert.match(review.after.fee,/^予算/);assert.equal(jagi.fee,review.after.fee);assert.deepEqual(jagi.fee_i18n,review.after.fee_i18n);assert.ok(jagi.menu.some(m=>m.price));assert.equal(jagi.menu.length,jagi.menu_i18n.length);assert.ok(find('大谷田温泉明神の湯').fee);assert.ok(find('足立の花火').bestTime);});
+test('duplicate fees removed without losing menus',()=>{for(const name of ["甘味処 なごみ庵","喜田家 梅島店","煮干し中華そば 山形屋","びあマ北千住"]){const x=find(name);assert.equal(x.fee,undefined,name);assert.equal(x.fee_i18n,undefined,name);assert.ok(Array.isArray(x.menu)&&x.menu.length>0,name);if(name!=="びあマ北千住")assert.ok(x.menu.some(m=>m.price),name);else {assert.ok(x.menu.every(m=>m.price===undefined),name);const archived=JSON.parse(read("data/core/tourism_global_staging_g0_g1_g2_09.json")).records.find(r=>r.name===name);const successor=JSON.parse(read("data/core/tourism_global_staging_g0_g1_g2_71.json")).records.find(r=>r.name===name);assert.ok(archived);assert.equal(archived.before.menu.length,x.menu.length);assert.ok(archived.before.menu.every(m=>m.price));assert.deepEqual(archived.after.menu,archived.before.menu.map(({price,...m})=>m));assert.deepEqual(x.menu_i18n,archived.before.menu_i18n);assert.match(archived.after.hours,/営業状況未確認/);assert.deepEqual(successor.before,archived.after);assert.deepEqual(x,successor.after);}assert.equal(x.menu.length,x.menu_i18n.length,name);}const jagi=find('ジャギ飯店');const review=JSON.parse(read('data/core/tourism_entity_review_batches13_16.json')).records.find(r=>r.name===jagi.name);assert.equal(review.before.fee,undefined);assert.match(review.after.fee,/^予算/);assert.equal(jagi.fee,review.after.fee);assert.deepEqual(jagi.fee_i18n,review.after.fee_i18n);assert.ok(jagi.menu.some(m=>m.price));assert.equal(jagi.menu.length,jagi.menu_i18n.length);assert.ok(find('大谷田温泉明神の湯').fee);assert.ok(find('足立の花火').bestTime);});
 test('bundles synchronized',()=>{assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);const w={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),w);assert.equal(JSON.stringify(w.window.RAILWAY_TOURISM),JSON.stringify(data));});
 
 test('reviewed workshop location and access information stays consistent',()=>{
@@ -121,7 +121,7 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
 
  test('batch21 published panda cafe prices and corrected soba and miso ramen information',()=>{
  const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_21.json'));assert.equal(a.records.length,3);
- for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
+ for(const r of a.records){const s=find(r.name);if(r.name==='味噌一 高円寺本店'){const successor=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_71.json')).records.find(x=>x.name===r.name);assert.deepEqual(successor.before,r.after);assert.deepEqual(s,successor.after);}else assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
  const p=find('パンダ茶房by銀座清月堂');assert.deepEqual(p.menu.map(m=>m.price),['1,320円（税込）','1,760円（税込）']);assert.ok(p.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));assert.match(p.visitNotes[0].text,/来店時に確認/);
  const s=find('なぜ蕎麦にラー油を入れるのか');assert.match(s.hours,/土日祝は21:00/);assert.ok(s.menu.every(m=>m.price===undefined));
  const m=find('味噌一 高円寺本店');assert.match(m.desc,/52種類の材料/);assert.ok(m.menu.every(m=>m.price===undefined));
@@ -277,3 +277,33 @@ test('batch49 Cielo Azzurro permanent closure supersedes uncertain batch13 statu
  test('batch69 Red Rock historical menu identity with unresolved operation',()=>{const r=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_69.json')).records[0],s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu_i18n,r.before.menu_i18n);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole,m.price]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole,m.price]));assert.ok(s.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.verifiedAt==='2026-12-07'&&m.price===undefined));assert.match(s.hours,/営業状況未確認/);assert.match(s.visitNotes.at(-1).text,/掲載保留/);assert.equal(Object.keys(s.visitNotes.at(-1).i18n).length,4);});
 
  test('batch70 Curry-sha legacy delivery name and dine-in uncertainty',()=>{const r=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_70.json')).records[0],p=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_09.json')).records.find(x=>x.after?.name===r.name),s=find(r.name);assert.deepEqual(p.after,r.before);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.hours,r.before.hours);assert.equal(s.menu[0].item,'チキンキーマ（辛さ0・旧宅配メニュー）');assert.equal(s.menu[0].price,undefined);assert.equal(s.menu[0].sourceType,undefined);assert.equal(s.menu[0].cover,r.before.menu[0].cover);assert.equal(s.menu_i18n[0].ja,s.menu[0].item);assert.equal(Object.keys(s.menu_i18n[0]).length,4);assert.equal(Object.keys(s.visitNotes[0].i18n).length,4);});
+
+test('第71批门店核验和景点配图有完整来源', () => {
+  const batch = JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_71.json'));
+  assert.equal(batch.records.length, 4);
+  for (const entry of batch.records) {
+    const spot = find(entry.name);
+    assert.deepEqual(spot, entry.after);
+    assert.deepEqual(spot.coord, entry.before.coord);
+    assert.ok(entry.sources.length);
+    if (entry.imageEvidence) {
+      const asset = entry.imageEvidence;
+      assert.equal(entry.before.image, undefined);
+      assert.equal(spot.image, '../' + asset.path);
+      assert.equal(asset.license, 'CC0-1.0');
+      const bytes = fs.readFileSync(path.resolve(__dirname, '..', asset.path));
+      assert.equal(bytes.subarray(0, 3).toString('hex'), 'ffd8ff');
+      assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'), asset.sha256);
+    }
+  }
+  const beer = find('びあマ北千住');
+  assert.match(beer.hours, /月～土14:00～23:00.*日・祝13:00～22:00/);
+  assert.deepEqual(beer.menu.map(item => item.sourceType), ['official', undefined, undefined]);
+  assert.ok(beer.menu.every(item => item.price === undefined));
+  assert.equal(beer.visitNotes[0].text, beer.visitNotes[0].i18n.ja);
+  for (const locale of ['ja', 'zh', 'en', 'ko']) assert.ok(beer.visitNotes[0].i18n[locale]);
+  const miso = find('味噌一 高円寺本店');
+  assert.deepEqual(miso.menu.map(item => item.item), ['味噌一らーめん', 'もやし（トッピング）', '野菜（トッピング）']);
+  assert.ok(miso.menu.every(item => !item.sourceType && item.price === undefined));
+  assert.deepEqual(miso.menu.map(item => item.item), miso.menu_i18n.map(item => item.ja));
+});
