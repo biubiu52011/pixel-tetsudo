@@ -1,0 +1,80 @@
+{
+  "batch": "MAP-STREET-01",
+  "reviewedAt": "2026-12-07",
+  "name": "千住旭町商店街（学園通り）",
+  "geometrySource": {
+    "provider": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "url": "https://github.com/hwcharlton/geo-data/blob/master/packs/adachi/road/high.topo.json",
+    "sourceSnapshot": "https://api.github.com/repos/hwcharlton/geo-data/git/blobs/ad236c05afc165876367d4185102727617d785e6",
+    "sourceDataDate": "2026-06-12",
+    "officialReference": "https://www.city.adachi.tokyo.jp/documents/4191/hpyoukousou.pdf#page=11",
+    "associationReference": "https://gakuendoori.jp/kumiai/",
+    "scope": "Mapped road centerlines selected to represent the official H-shaped shopping district; unnamed station-side and southwest continuations matched to the official extent diagram. Endpoints indicative, not a verified current membership boundary. Source geometry is simplified.",
+    "reviewStatus": "mapped-reference"
+  },
+  "sourceManifest": "https://github.com/hwcharlton/geo-data/blob/master/packs/adachi/road/high.manifest.json",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "https://www.openstreetmap.org/copyright",
+  "segments": [
+    {
+      "name": "学園通り",
+      "arcs": [
+        57668,
+        57669,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202
+      ],
+      "points": 17
+    },
+    {
+      "name": "学園西通り・南側連続区間",
+      "arcs": [
+        -363,
+        -362,
+        -361,
+        -360,
+        -359,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460
+      ],
+      "points": 15
+    },
+    {
+      "name": "学園東通り",
+      "arcs": [
+        16281,
+        16282,
+        16283,
+        16284,
+        16285,
+        16286,
+        16287,
+        16288,
+        16289,
+        16290,
+        16291
+      ],
+      "points": 13
+    }
+  ],
+  "notes": "Actual road coordinates decoded from TopoJSON delta arcs, concatenating only matching endpoints. Official schematic used to select extent, not to invent coordinates. Exact storefront membership and terminal limits require current verification; association's stated length is not asserted to equal summed mapped centerlines."
+}

@@ -4,6 +4,11 @@
 
 # Pixel Tetsudo 工程进度
 
+### 2026-12-07 — 学園通り线状地图样板 MAP-STREET-01（PARTIAL）
+
+- 仅更新千住旭町商店街（学園通り）几何字段，保留最新四语指南、原坐标和其他503条。采用2026-06-12 OSM 足立区道路高精度TopoJSON快照，解码真实道路中心线，按足立区商店街范围图和振兴组合H型介绍选择三条连续路径（45坐标）；南侧及车站侧无名连接段均取自原始道路弧，不绘制虚假连接。端点为观光范围参考，非当前商户成员边界，简化数据未实地核验；保留ODbL来源及弧索引。现有蓝色描边和自动适配规则不变。
+- 同步canonical/compact/file://、缓存键和七页指纹；地图专项V8模拟5/5通过，含三段交点、来源及双引擎适配。原生Node、真实浏览器、CI与线上验收未完成，不手动发布。
+
 ### 2026-12-07 — 学園通り内容样板
 
 - 仅更新千住旭町商店街（学園通り）四语介绍与指南：名称来历、2012年大学开设、H形街区散步路线、社区购物特色及校园建筑外观；删除未核验的统一营业时段，保留地图、图片和分类。来源：https://gakuendoori.jp/kumiai/ 、https://adachi.keizai.biz/headline/82/ 、https://www.dendai.ac.jp/about/tdu/campus/tokyo_senju.html 、https://www.dendai.ac.jp/about/tdu/activities/senju_campus/outline/ 、https://www.adachi-asahi.jp/?p=41366 、https://www.ohkuraya.co.jp/blog/article/3159 。三套数据同步，未执行浏览器及原生 CI 测试。

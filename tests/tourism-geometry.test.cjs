@@ -82,3 +82,30 @@ test('首批真实公园范围有来源、闭合环及在线离线数据一致',
     for(const engine of ['leaflet','maplibre'])assert.ok(run(engine,geometry).some(c=>c[0]==='bounds'));
   }
 });
+
+test('学園通り的三段真实道路中心线连接为H型，双引擎适配范围',()=>{
+  const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const audit=JSON.parse(read('data/core/tourism_geometry_audit_street01.json'));
+  const spot=data.spots.find(s=>s.name===audit.name);
+  assert.ok(spot&&spot.geometry);
+  assert.equal(spot.geometry.type,'MultiLineString');
+  assert.equal(spot.geometrySource.license,'ODbL-1.0');
+  assert.equal(spot.geometrySource.sourceSnapshot,audit.geometrySource.sourceSnapshot);
+  const [main,west,east]=spot.geometry.coordinates;
+  assert.equal(spot.geometry.coordinates.length,3);
+  assert.deepEqual(spot.geometry.coordinates.map(l=>l.length),audit.segments.map(s=>s.points));
+  for(const line of [main,west,east])assert.ok(line.every(p=>p.length===2&&p.every(Number.isFinite)&&p[0]>139.805&&p[0]<139.811&&p[1]>35.746&&p[1]<35.752));
+  const key=p=>JSON.stringify(p);
+  assert.ok(west.slice(1,-1).some(p=>main.some(q=>key(p)===key(q))));
+  assert.ok(east.slice(1,-1).some(p=>main.some(q=>key(p)===key(q))));
+  const box={window:{t:k=>k}};
+  vm.runInNewContext(source,box);
+  const geometry=box.window.TourismDetailCore.buildContext(spot,'').mapGeometry;
+  assert.equal(geometry.type,'MultiLineString');
+  for(const engine of ['leaflet','maplibre']){
+    const calls=run(engine,geometry);
+    assert.ok(calls.some(c=>c[0]==='bounds'));
+    assert.equal(calls.filter(c=>c[0]==='center').length,0);
+  }
+});

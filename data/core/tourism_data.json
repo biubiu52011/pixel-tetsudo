@@ -4120,7 +4120,209 @@
         ]
       },
       "address": "東京都足立区千住旭町17",
-      "tourismType": "spot"
+      "tourismType": "spot",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              139.8057966,
+              35.7495123
+            ],
+            [
+              139.8061994,
+              35.7494838
+            ],
+            [
+              139.806232,
+              35.7494814
+            ],
+            [
+              139.806265,
+              35.749479
+            ],
+            [
+              139.8069887,
+              35.7494413
+            ],
+            [
+              139.8076309,
+              35.7493276
+            ],
+            [
+              139.8077519,
+              35.7493107
+            ],
+            [
+              139.8079423,
+              35.749279
+            ],
+            [
+              139.8080955,
+              35.749254
+            ],
+            [
+              139.808178,
+              35.7492396
+            ],
+            [
+              139.8083934,
+              35.7492022
+            ],
+            [
+              139.8085938,
+              35.7491674
+            ],
+            [
+              139.8086564,
+              35.7491565
+            ],
+            [
+              139.8088762,
+              35.7491177
+            ],
+            [
+              139.8092408,
+              35.7490526
+            ],
+            [
+              139.8095592,
+              35.7490005
+            ],
+            [
+              139.8100208,
+              35.7489226
+            ]
+          ],
+          [
+            [
+              139.8056172,
+              35.7477855
+            ],
+            [
+              139.805753,
+              35.7481825
+            ],
+            [
+              139.8058803,
+              35.7485479
+            ],
+            [
+              139.8059372,
+              35.7487586
+            ],
+            [
+              139.8062178,
+              35.7494324
+            ],
+            [
+              139.806232,
+              35.7494814
+            ],
+            [
+              139.8062764,
+              35.7496625
+            ],
+            [
+              139.8064674,
+              35.7502958
+            ],
+            [
+              139.8064965,
+              35.7503739
+            ],
+            [
+              139.8065382,
+              35.7504958
+            ],
+            [
+              139.8066569,
+              35.7509421
+            ],
+            [
+              139.8067251,
+              35.7511103
+            ],
+            [
+              139.8067919,
+              35.7512859
+            ],
+            [
+              139.8068286,
+              35.7513772
+            ],
+            [
+              139.8068688,
+              35.7514775
+            ]
+          ],
+          [
+            [
+              139.8101288,
+              35.7497637
+            ],
+            [
+              139.8100846,
+              35.7497058
+            ],
+            [
+              139.810049,
+              35.7491999
+            ],
+            [
+              139.8100208,
+              35.7489226
+            ],
+            [
+              139.8099957,
+              35.7487159
+            ],
+            [
+              139.8099955,
+              35.7485274
+            ],
+            [
+              139.8099403,
+              35.7479661
+            ],
+            [
+              139.8099213,
+              35.7477958
+            ],
+            [
+              139.8098994,
+              35.7475281
+            ],
+            [
+              139.8098895,
+              35.7472625
+            ],
+            [
+              139.8098873,
+              35.7470739
+            ],
+            [
+              139.8099229,
+              35.7468544
+            ],
+            [
+              139.80993,
+              35.7468108
+            ]
+          ]
+        ]
+      },
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://github.com/hwcharlton/geo-data/blob/master/packs/adachi/road/high.topo.json",
+        "sourceSnapshot": "https://api.github.com/repos/hwcharlton/geo-data/git/blobs/ad236c05afc165876367d4185102727617d785e6",
+        "sourceDataDate": "2026-06-12",
+        "officialReference": "https://www.city.adachi.tokyo.jp/documents/4191/hpyoukousou.pdf#page=11",
+        "associationReference": "https://gakuendoori.jp/kumiai/",
+        "scope": "Mapped road centerlines selected to represent the official H-shaped shopping district; unnamed station-side and southwest continuations matched to the official extent diagram. Endpoints indicative, not a verified current membership boundary. Source geometry is simplified.",
+        "reviewStatus": "mapped-reference"
+      }
     },
     {
       "name": "LUMINE 池袋",
