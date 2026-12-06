@@ -1,0 +1,419 @@
+{
+  "batch": "G0/G1/G2-68",
+  "asOf": "2026-12-07",
+  "base": "c81e3d53f0381306a2d7ebda8256181b2e704877",
+  "status": "staging_review",
+  "summary": {
+    "locations": 496,
+    "changed": 2,
+    "menu": 367,
+    "official": 193,
+    "unverified": 174,
+    "unverifiedPriced": 17,
+    "visitNotes": 177
+  },
+  "records": [
+    {
+      "index": 204,
+      "name": "スパイスマジック カルカッタ南口店",
+      "before": {
+        "name": "スパイスマジック カルカッタ南口店",
+        "coord": [
+          35.663607643219564,
+          139.86236630685443
+        ],
+        "dist": "東西線 西葛西駅 南口 徒歩4分",
+        "desc": "西葛西で珍しい南インド料理が食べられる店。名物ドーサプレートとサンバルが人気。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+        "hours": {
+          "ja": "ランチ11:00～15:00／ディナー17:00～22:00（L.O.21:30）",
+          "zh": "午餐11:00–15:00／晚餐17:00–22:00（最后点单21:30）",
+          "en": "Lunch 11:00–15:00 / dinner 17:00–22:00 (L.O. 21:30)",
+          "ko": "런치 11:00~15:00 / 디너 17:00~22:00(라스트 오더 21:30)"
+        },
+        "name_i18n": {
+          "ja": "スパイスマジック カルカッタ南口店",
+          "zh": "Spice Magic Calcutta South Exit",
+          "en": "Spice Magic Calcutta Minamiguchi",
+          "ko": "스파이스 매직 칼커타 남구점"
+        },
+        "desc_i18n": {
+          "ja": "西葛西で珍しい南インド料理が食べられる店。名物ドーサプレートとサンバルが人気。",
+          "zh": "西葛西少见的南印度料理店，招牌多莎饼套餐与桑巴酱受欢迎。",
+          "en": "A rare South-Indian spot in Nishi-Kasai; the dosa plate and sambar are popular.",
+          "ko": "니시카사이에서 보기 드문 남인도 요리점. 명물 도사 플레이트와 Sambal 인기."
+        },
+        "hours_i18n": {
+          "ja": "ランチ11:00～15:00／ディナー17:00～22:00（L.O.21:30）",
+          "zh": "午餐11:00–15:00／晚餐17:00–22:00（最后点单21:30）",
+          "en": "Lunch 11:00–15:00 / dinner 17:00–22:00 (L.O. 21:30)",
+          "ko": "런치 11:00~15:00 / 디너 17:00~22:00(라스트 오더 21:30)"
+        },
+        "address": "東京都江戸川区西葛西6-24-5",
+        "menu": [
+          {
+            "item": "マサラ・ドーサセット",
+            "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "キーマドーサセット",
+            "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "HOLIDAY SP ドーサセット",
+            "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "マサラ・ドーサセット",
+            "zh": "玛莎拉薄饼套餐",
+            "en": "Masala dosa set",
+            "ko": "마살라 도사 세트"
+          },
+          {
+            "ja": "キーマドーサセット",
+            "zh": "基玛薄饼套餐",
+            "en": "Keema dosa set",
+            "ko": "키마 도사 세트"
+          },
+          {
+            "ja": "HOLIDAY SP ドーサセット",
+            "zh": "假日特别薄饼套餐",
+            "en": "Holiday special dosa set",
+            "ko": "홀리데이 SP 도사 세트"
+          }
+        ]
+      },
+      "sources": [
+        "https://edogawa.mypl.net/shop/00000380911/news?d=3299311",
+        "https://tabelog.com/tokyo/A1313/A131305/13039480/dtlmenu/lunch/",
+        "https://r.gnavi.co.jp/4ug2srme0000/menu1/"
+      ],
+      "reason": "Store-authored 2026 holiday lunch announcement explicitly identifies Keema dosa and tandoori chicken set at south branch. Direct article fetch failed; indexed title and text establish historical identity only. Other specific sets and in-store prices remain unverified. Branch building from listing.",
+      "after": {
+        "name": "スパイスマジック カルカッタ南口店",
+        "coord": [
+          35.663607643219564,
+          139.86236630685443
+        ],
+        "dist": "東西線 西葛西駅 南口 徒歩4分",
+        "desc": "西葛西で珍しい南インド料理が食べられる店。名物ドーサプレートとサンバルが人気。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+        "hours": {
+          "ja": "ランチ11:00～15:00／ディナー17:00～22:00（L.O.21:30）",
+          "zh": "午餐11:00–15:00／晚餐17:00–22:00（最后点单21:30）",
+          "en": "Lunch 11:00–15:00 / dinner 17:00–22:00 (L.O. 21:30)",
+          "ko": "런치 11:00~15:00 / 디너 17:00~22:00(라스트 오더 21:30)"
+        },
+        "name_i18n": {
+          "ja": "スパイスマジック カルカッタ南口店",
+          "zh": "Spice Magic Calcutta South Exit",
+          "en": "Spice Magic Calcutta Minamiguchi",
+          "ko": "스파이스 매직 칼커타 남구점"
+        },
+        "desc_i18n": {
+          "ja": "西葛西で珍しい南インド料理が食べられる店。名物ドーサプレートとサンバルが人気。",
+          "zh": "西葛西少见的南印度料理店，招牌多莎饼套餐与桑巴酱受欢迎。",
+          "en": "A rare South-Indian spot in Nishi-Kasai; the dosa plate and sambar are popular.",
+          "ko": "니시카사이에서 보기 드문 남인도 요리점. 명물 도사 플레이트와 Sambal 인기."
+        },
+        "hours_i18n": {
+          "ja": "ランチ11:00～15:00／ディナー17:00～22:00（L.O.21:30）",
+          "zh": "午餐11:00–15:00／晚餐17:00–22:00（最后点单21:30）",
+          "en": "Lunch 11:00–15:00 / dinner 17:00–22:00 (L.O. 21:30)",
+          "ko": "런치 11:00~15:00 / 디너 17:00~22:00(라스트 오더 21:30)"
+        },
+        "address": "東京都江戸川区西葛西6-24-5 第2コースタルビル2F",
+        "menu": [
+          {
+            "item": "マサラ・ドーサセット",
+            "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "キーマドーサセット",
+            "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://edogawa.mypl.net/shop/00000380911/news?d=3299311",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "HOLIDAY SP ドーサセット",
+            "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "マサラ・ドーサセット",
+            "zh": "玛莎拉薄饼套餐",
+            "en": "Masala dosa set",
+            "ko": "마살라 도사 세트"
+          },
+          {
+            "ja": "キーマドーサセット",
+            "zh": "基玛薄饼套餐",
+            "en": "Keema dosa set",
+            "ko": "키마 도사 세트"
+          },
+          {
+            "ja": "HOLIDAY SP ドーサセット",
+            "zh": "假日特别薄饼套餐",
+            "en": "Holiday special dosa set",
+            "ko": "홀리데이 SP 도사 세트"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "南口店の2026年店舗発信記事で土日祝のキーマドーサ＆タンドリーチキンセットを確認。現在の提供日・内容・価格は要確認。マサラドーサは旧ランチ情報・宅配掲載のみ、HOLIDAY SPの具体的内容は未確認。本店とはメニューが異なる場合あり。",
+            "i18n": {
+              "ja": "南口店の2026年店舗発信記事で土日祝のキーマドーサ＆タンドリーチキンセットを確認。現在の提供日・内容・価格は要確認。マサラドーサは旧ランチ情報・宅配掲載のみ、HOLIDAY SPの具体的内容は未確認。本店とはメニューが異なる場合あり。",
+              "zh": "南口店2026年店方公告曾列周末节假日基玛薄饼配坦都里烤鸡套餐；当前供应日期、内容及价格需确认。玛莎拉薄饼仅见旧午餐及外卖资料，假日特别套餐具体内容未核实。与本店菜单可能不同。",
+              "en": "A 2026 shop announcement for the south branch listed a weekend/holiday keema dosa and tandoori chicken set. Confirm current availability, contents and prices. Masala dosa is found in older lunch and delivery listings only; the specific Holiday SP set remains unverified. Menus may differ from the main branch.",
+              "ko": "2026년 남쪽 출구점의 매장 공지에 주말·공휴일 키마 도사와 탄두리 치킨 세트가 소개되었다. 현재 제공일·구성·가격은 확인 필요. 마살라 도사는 이전 런치·배달 정보만 확인되었으며 HOLIDAY SP의 구체적인 구성은 미확인. 본점과 메뉴가 다를 수 있다."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 446,
+      "name": "わかば堂製作所",
+      "before": {
+        "name": "わかば堂製作所",
+        "coord": [
+          35.75373,
+          139.80118
+        ],
+        "dist": "JR常磐線ほか北千住駅から徒歩約6分",
+        "desc": "2022年にオープンしたテイクアウト専門の洋菓子店。同じ北千住にある人気の「cafe わかば堂」などで提供しているケーキや焼き菓子を購入できるほか、この店オリジナルの商品も多数そろっています。ケーキは12種類ほど、焼き菓子は20種類ほどがショーケースに並びます。スコーンやマフィンは数種類を日替わりで焼いていて、お気に入りの味をリピートする常連も多いとか。スコーンはしっとりとしていてほどよい甘さ。「ラムレーズンとチョコ」「チーズとブラックペッパー」など複数の食材を組み合わたものが多く、いくつ食べても飽きない味です。「カフェでランチをしてから、ここで自宅用や手土産にお菓子を買って行かれる方も多いですよ」と、店長の荒木さん。メニューのバラエティが豊富で使い勝手も抜群、さまざまなシーンで重宝しそうです。",
+        "tags": [
+          "all",
+          "food",
+          "sweets",
+          "shop"
+        ],
+        "image": "../images/観光地/わかば堂製作所.jpg",
+        "hours": "11:00～18:00（掲載情報、休業日は要確認）",
+        "name_i18n": {
+          "ja": "わかば堂製作所",
+          "zh": "若叶堂制作所",
+          "en": "Wakabado Seisakusho",
+          "ko": "와카바도 제작소"
+        },
+        "desc_i18n": {
+          "ja": "2022年にオープンしたテイクアウト専門の洋菓子店。同じ北千住にある人気の「cafe わかば堂」などで提供しているケーキや焼き菓子を購入できるほか、この店オリジナルの商品も多数そろっています。ケーキは12種類ほど、焼き菓子は20種類ほどがショーケースに並びます。スコーンやマフィンは数種類を日替わりで焼いていて、お気に入りの味をリピートする常連も多いとか。スコーンはしっとりとしていてほどよい甘さ。「ラムレーズンとチョコ」「チーズとブラックペッパー」など複数の食材を組み合わたものが多く、いくつ食べても飽きない味です。「カフェでランチをしてから、ここで自宅用や手土産にお菓子を買って行かれる方も多いですよ」と、店長の荒木さん。メニューのバラエティが豊富で使い勝手も抜群、さまざまなシーンで重宝しそうです。",
+          "zh": "2022年开业的外带专门西点店。除了能买到同在千住的\"cafe わかば堂\"供应的蛋糕和烤点心，还备有许多这家店的原创商品。陈列柜里摆着约12种蛋糕、约20种烤点心。司康和马芬有数种每日轮换烘焙，据说有不少常客会重复购买喜欢的口味。司康湿润、甜度恰到好处。\"朗姆葡萄干巧克力\"\"奶酪黑胡椒\"等多食材组合的款式很多，怎么吃都不腻。\"很多客人在咖啡店吃完午餐后，来这里买自家吃或送人的点心\"，店长荒木说。菜单种类丰富、便利性出色，各种场景都派得上用场。",
+          "en": "A takeout-only Western-style confectionery opened in 2022. Alongside cakes and baked sweets served at the popular \"cafe Wakaba-do\" in Kitasenju, many items are original to this shop. The showcase lines up about 12 cakes and 20 baked goods. Scones and muffins are baked in daily rotation across several flavors, with regulars returning for favorites. The scones are moist with just-right sweetness; combos like \"rum raisin & chocolate\" and \"cheese & black pepper\" mean you never tire of them. \"Many customers have lunch at the cafe, then stop here for sweets for home or as gifts,\" says manager Araki. With rich variety and superb convenience, it'll earn its keep across many occasions.",
+          "ko": "2022년에 오픈한 테이크아웃 전문 양과자점. 같은 기타센쥬에 있는 인기 'cafe 와카바도'에서 제공하는 케이크와 구운 과자를 살 수 있을 뿐 아니라 이 가게 오리지널 상품도 많이 갖춰져 있어요. 케이크는 12종 정도, 구운 과자는 20종 정도가 쇼케이스에 늘어서요. 스콘과 머핀은 몇 종류를 매일 바꿔 굽고 있어 좋아하는 맛을 리피트하는 단골도 많다고 해요. 스콘은 촉촉하고 적당한 단맛. '럼 레이즌과 초콜릿', '치즈와 블랙페퍼' 등 여러 식자재를 조합한 것이 많아 몇 개를 먹어도 질리지 않는 맛이에요. \"카페에서 런치를 먹고 여기서 집에서 먹거나 선물할 과자를 사 가는 분들이 많아요\"라고 점장 아라키 씨. 메뉴의 버라이어티가 풍부하고 편리성도 뛰어나 다양한 장면에서 유용할 것 같아요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～18:00（掲載情報、休業日は要確認）",
+          "zh": "11:00–18:00（公开资料，休息日请确认）",
+          "en": "11:00–18:00 per listings; confirm closures.",
+          "ko": "11:00~18:00(공개 정보, 휴무일 확인 필요)"
+        },
+        "address": "東京都足立区千住4-18-9",
+        "menu": [
+          {
+            "item": "紅茶とオレンジピールのスコーン",
+            "cover": "../images/観光地/わかば堂製作所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ブランボワーズクリームチーズ",
+            "cover": "../images/観光地/わかば堂製作所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "クランベリークウィッシュ",
+            "cover": "../images/観光地/わかば堂製作所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ローズマリーのブールドネージュ",
+            "cover": "../images/観光地/わかば堂製作所.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "紅茶とオレンジピールのスコーン",
+            "zh": "红茶橙皮司康",
+            "en": "Tea & orange-peel scone",
+            "ko": "홍차 오렌지필 스콘"
+          },
+          {
+            "ja": "ブランボワーズクリームチーズ",
+            "zh": "覆盆子奶油奶酪",
+            "en": "Raspberry cream cheese",
+            "ko": "라즈베리 크림치즈"
+          },
+          {
+            "ja": "クランベリークウィッシュ",
+            "zh": "蔓越莓克维什",
+            "en": "Cranberry quiche",
+            "ko": "크랜베리 키슈"
+          },
+          {
+            "ja": "ローズマリーのブールドネージュ",
+            "zh": "迷迭香雪球曲奇",
+            "en": "Rosemary boule de neige",
+            "ko": "로즈마리 불드네쥬"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "スコーンは当日中に",
+            "i18n": {
+              "ja": "スコーンは当日中に",
+              "zh": "司康建议当天吃完",
+              "en": "Eat scones the same day",
+              "ko": "스콘은 당일 중에"
+            }
+          },
+          {
+            "text": "テイクアウト専門。観光協会ではホールケーキの注文可、飲食店情報では予約不可と掲載されているため、注文・取り置きの可否は直接確認。カード・電子マネー・QR決済可（掲載情報）。焼き菓子は日替わり、旧掲載商品の提供状況と現行価格は未確認。",
+            "i18n": {
+              "ja": "テイクアウト専門。観光協会ではホールケーキの注文可、飲食店情報では予約不可と掲載されているため、注文・取り置きの可否は直接確認。カード・電子マネー・QR決済可（掲載情報）。焼き菓子は日替わり、旧掲載商品の提供状況と現行価格は未確認。",
+              "zh": "仅外带。观光协会称可订整模蛋糕，商家目录列不可预约，订制及预留条件请直接确认。据公开资料支持银行卡、电子钱包和二维码支付。烘焙点心每日轮换，旧商品供应及现价尚未核实。",
+              "en": "Takeout only. Tourism association describes whole-cake orders, while the directory says no reservations; confirm order or hold arrangements directly. Cards, e-money and QR payments listed as accepted. Baked goods rotate daily; legacy item availability and current prices unverified.",
+              "ko": "포장 전문. 관광협회는 홀케이크 주문 가능, 음식점 정보는 예약 불가로 안내하므로 주문·예약 보관은 직접 확인. 공개 정보상 카드·전자화폐·QR 결제 가능. 구운 과자는 매일 바뀌며 기존 상품 판매 여부 및 현재 가격은 미확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.meiju-senju.com/shop.html",
+        "https://tabelog.com/tokyo/A1324/A132402/13277718/"
+      ],
+      "reason": "Operator shop listing confirms factory/takeout only, 11–18, no regular closure except New Year, Pharaoh Senju 103; no current primary evidence for four legacy items. Remove unsupported fixed assortment counts and use independent original copy.",
+      "after": {
+        "name": "わかば堂製作所",
+        "coord": [
+          35.75373,
+          139.80118
+        ],
+        "dist": "JR常磐線ほか北千住駅から徒歩約6分",
+        "desc": "北千住にある洋菓子の製造工房兼テイクアウト専門店。系列カフェで提供されるケーキや季節の焼き菓子のほか、カップやプレートなども扱う。品ぞろえは日によって異なる。",
+        "tags": [
+          "all",
+          "food",
+          "sweets",
+          "shop"
+        ],
+        "image": "../images/観光地/わかば堂製作所.jpg",
+        "hours": "11:00～18:00（テイクアウトのみ）／年末年始を除き無休（運営会社掲載、変更あり）",
+        "name_i18n": {
+          "ja": "わかば堂製作所",
+          "zh": "若叶堂制作所",
+          "en": "Wakabado Seisakusho",
+          "ko": "와카바도 제작소"
+        },
+        "desc_i18n": {
+          "ja": "北千住にある洋菓子の製造工房兼テイクアウト専門店。系列カフェで提供されるケーキや季節の焼き菓子のほか、カップやプレートなども扱う。品ぞろえは日によって異なる。",
+          "zh": "北千住的西点制作工房兼外带专门店，销售旗下咖啡店使用的蛋糕、季节烘焙点心，以及杯盘等精选器物。商品随日期变化。",
+          "en": "A pastry workshop and takeout shop in Kitasenju, offering cakes and seasonal baked goods for its sister cafés as well as selected cups and plates. The assortment varies by day.",
+          "ko": "기타센주의 양과자 제조 공방 겸 포장 전문점. 계열 카페에서 제공하는 케이크와 계절 구움과자, 컵과 접시 등을 판매한다. 상품 구성은 날마다 달라진다."
+        },
+        "hours_i18n": {
+          "ja": "11:00～18:00（テイクアウトのみ）／年末年始を除き無休（運営会社掲載、変更あり）",
+          "zh": "11:00–18:00（仅外带）；除年末年初外无固定休息日（运营公司资料，可能变更）",
+          "en": "11:00–18:00 (takeout only); open daily except New Year holidays (operator listing, subject to change).",
+          "ko": "11:00~18:00(포장만 가능) / 연말연시 제외 무휴(운영사 안내, 변경 가능)"
+        },
+        "address": "東京都足立区千住4-18-9 ファラオ千住103号",
+        "menu": [
+          {
+            "item": "紅茶とオレンジピールのスコーン",
+            "cover": "../images/観光地/わかば堂製作所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ブランボワーズクリームチーズ",
+            "cover": "../images/観光地/わかば堂製作所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "クランベリークウィッシュ",
+            "cover": "../images/観光地/わかば堂製作所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ローズマリーのブールドネージュ",
+            "cover": "../images/観光地/わかば堂製作所.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "紅茶とオレンジピールのスコーン",
+            "zh": "红茶橙皮司康",
+            "en": "Tea & orange-peel scone",
+            "ko": "홍차 오렌지필 스콘"
+          },
+          {
+            "ja": "ブランボワーズクリームチーズ",
+            "zh": "覆盆子奶油奶酪",
+            "en": "Raspberry cream cheese",
+            "ko": "라즈베리 크림치즈"
+          },
+          {
+            "ja": "クランベリークウィッシュ",
+            "zh": "蔓越莓克维什",
+            "en": "Cranberry quiche",
+            "ko": "크랜베리 키슈"
+          },
+          {
+            "ja": "ローズマリーのブールドネージュ",
+            "zh": "迷迭香雪球曲奇",
+            "en": "Rosemary boule de neige",
+            "ko": "로즈마리 불드네쥬"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "スコーンは当日中に",
+            "i18n": {
+              "ja": "スコーンは当日中に",
+              "zh": "司康建议当天吃完",
+              "en": "Eat scones the same day",
+              "ko": "스콘은 당일 중에"
+            }
+          },
+          {
+            "text": "テイクアウト専門。観光協会ではホールケーキの注文可、飲食店情報では予約不可と掲載されているため、注文・取り置きの可否は直接確認。カード・電子マネー・QR決済可（掲載情報）。焼き菓子は日替わり、旧掲載商品の提供状況と現行価格は未確認。",
+            "i18n": {
+              "ja": "テイクアウト専門。観光協会ではホールケーキの注文可、飲食店情報では予約不可と掲載されているため、注文・取り置きの可否は直接確認。カード・電子マネー・QR決済可（掲載情報）。焼き菓子は日替わり、旧掲載商品の提供状況と現行価格は未確認。",
+              "zh": "仅外带。观光协会称可订整模蛋糕，商家目录列不可预约，订制及预留条件请直接确认。据公开资料支持银行卡、电子钱包和二维码支付。烘焙点心每日轮换，旧商品供应及现价尚未核实。",
+              "en": "Takeout only. Tourism association describes whole-cake orders, while the directory says no reservations; confirm order or hold arrangements directly. Cards, e-money and QR payments listed as accepted. Baked goods rotate daily; legacy item availability and current prices unverified.",
+              "ko": "포장 전문. 관광협회는 홀케이크 주문 가능, 음식점 정보는 예약 불가로 안내하므로 주문·예약 보관은 직접 확인. 공개 정보상 카드·전자화폐·QR 결제 가능. 구운 과자는 매일 바뀌며 기존 상품 판매 여부 및 현재 가격은 미확인."
+            }
+          },
+          {
+            "text": "運営会社の店舗案内ではファラオ千住103号、11:00～18:00、年末年始を除き無休、席なし。系列カフェとは別店舗。旧掲載の個別焼き菓子4品の現在の販売・価格は未確認。",
+            "i18n": {
+              "ja": "運営会社の店舗案内ではファラオ千住103号、11:00～18:00、年末年始を除き無休、席なし。系列カフェとは別店舗。旧掲載の個別焼き菓子4品の現在の販売・価格は未確認。",
+              "zh": "运营公司门店资料注明ファラオ千住103室、11:00–18:00、除年末年初外无固定休息日、无座席。与旗下咖啡馆为不同门店；旧收录四种烘焙商品当前供应及价格尚未确认。",
+              "en": "The operator lists Pharaoh Senju unit 103, 11:00–18:00, daily except New Year holidays, and no seating. This is distinct from the sister cafés. Current availability and prices of all four legacy baked goods remain unverified.",
+              "ko": "운영사 안내는 파라오 센주 103호, 11:00~18:00, 연말연시 제외 무휴, 좌석 없음. 계열 카페와 별개 매장이다. 기존 구움과자 4종의 현재 판매 여부와 가격은 미확인."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
