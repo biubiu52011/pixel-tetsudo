@@ -1,0 +1,261 @@
+{
+  "batch": "G0/G1/G2-53",
+  "asOf": "2026-12-06",
+  "base": "a819c3a1438bf62659d4167389e00e5462b98ade",
+  "status": "staging_review",
+  "summary": {
+    "locations": 496,
+    "changed": 1,
+    "menu": 367,
+    "official": 161,
+    "unverified": 206,
+    "unverifiedPriced": 17,
+    "visitNotes": 160
+  },
+  "records": [
+    {
+      "index": 391,
+      "name": "TEMARU OMUSUBI STAND",
+      "before": {
+        "name": "TEMARU OMUSUBI STAND",
+        "coord": [
+          35.66371978698146,
+          139.868775726033
+        ],
+        "dist": "葛西駅 徒歩5分",
+        "desc": "葛西で話題のまぜごはんおむすびスタンド。テイクアウトを中心に人気を集める。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+        "hours": "11:00～17:00(売切次第終了)／日祝・土不定休",
+        "fee": "店頭価格は要確認",
+        "name_i18n": {
+          "ja": "TEMARU OMUSUBI STAND",
+          "zh": "TEMARU 饭团站",
+          "en": "TEMARU OMUSUBI STAND",
+          "ko": "테마루 오무스비 스탠드"
+        },
+        "desc_i18n": {
+          "ja": "葛西で話題のまぜごはんおむすびスタンド。テイクアウトを中心に人気を集める。",
+          "zh": "葛西热门的拌饭饭团外带店，主打外带而人气渐涨。",
+          "en": "A talked-about mixed-rice onigiri takeaway stand in Kasai, popular for its grab-and-go wraps.",
+          "ko": "카사이에서 화제인 철밥 삼각김밥 스탠드. 테이크아웃 중심으로 인기를 끌어요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～17:00(売切次第終了)／日祝・土不定休",
+          "zh": "11:00～17:00（售罄即止）／周日・节假日及周六不定期休息",
+          "en": "11:00–17:00 (closes when sold out) / Closed Sun/holidays, Sat irregular",
+          "ko": "11:00~17:00(매진 시 마감)／일·공휴일·토요일 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "店頭価格は要確認",
+          "zh": "门店售价待核实",
+          "en": "Confirm in-store prices",
+          "ko": "매장 가격 확인 필요"
+        },
+        "address": "東京都江戸川区中葛西5-18-14",
+        "menu": [
+          {
+            "item": "焼鮭とクリームチーズのマヨおむすび",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_0_焼鮭とクリームチーズのマヨおむすび.jpg"
+          },
+          {
+            "item": "韓国おむすびチュモッパ",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_1_韓国おむすびチュモッパ.jpg"
+          },
+          {
+            "item": "じゃこガーリック",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_2_じゃこガーリック.jpg"
+          },
+          {
+            "item": "大人のわかめおむすび",
+            "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ツナマヨとかつお節の佃煮おむすび",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_4_ツナマヨとかつお節の佃煮おむすび.jpg"
+          },
+          {
+            "item": "緑茶（HOT/ICE）",
+            "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "焼鮭とクリームチーズのマヨおむすび",
+            "zh": "烤三文鱼奶油芝士蛋黄酱饭团",
+            "en": "Grilled salmon & cream cheese mayo onigiri",
+            "ko": "구운 연어 크림치즈 마요 주먹밥"
+          },
+          {
+            "ja": "韓国おむすびチュモッパ",
+            "zh": "韩式拌饭团",
+            "en": "Korean chumoppa",
+            "ko": "한국식 주먹밥 츄모빠"
+          },
+          {
+            "ja": "じゃこガーリック",
+            "zh": "小银鱼蒜香饭团",
+            "en": "Whitebait garlic",
+            "ko": "잔멸치 마늘"
+          },
+          {
+            "ja": "大人のわかめおむすび",
+            "zh": "海带饭团",
+            "en": "Wakame onigiri",
+            "ko": "미역 주먹밥"
+          },
+          {
+            "ja": "ツナマヨとかつお節の佃煮おむすび",
+            "zh": "金枪鱼蛋黄酱柴鱼佃煮饭团",
+            "en": "Tuna mayo & bonito tsukudani onigiri",
+            "ko": "참치마요 가쓰오부시 조림 주먹밥"
+          },
+          {
+            "ja": "緑茶（HOT/ICE）",
+            "zh": "绿茶（热/冰）",
+            "en": "Green tea (hot/iced)",
+            "ko": "녹차(핫/아이스)"
+          }
+        ]
+      },
+      "sources": [
+        "https://temaru.net/"
+      ],
+      "reason": "Official store homepage lists three exact product identities, matching branch address and operating hours; in-store prices and remaining three products are unconfirmed. No prices imported, existing images unchanged.",
+      "after": {
+        "name": "TEMARU OMUSUBI STAND",
+        "coord": [
+          35.66371978698146,
+          139.868775726033
+        ],
+        "dist": "葛西駅 徒歩5分",
+        "desc": "葛西で話題のまぜごはんおむすびスタンド。テイクアウトを中心に人気を集める。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+        "hours": "11:00～17:00(売切次第終了)／日祝・土不定休",
+        "fee": "店頭価格は要確認",
+        "name_i18n": {
+          "ja": "TEMARU OMUSUBI STAND",
+          "zh": "TEMARU 饭团站",
+          "en": "TEMARU OMUSUBI STAND",
+          "ko": "테마루 오무스비 스탠드"
+        },
+        "desc_i18n": {
+          "ja": "葛西で話題のまぜごはんおむすびスタンド。テイクアウトを中心に人気を集める。",
+          "zh": "葛西热门的拌饭饭团外带店，主打外带而人气渐涨。",
+          "en": "A talked-about mixed-rice onigiri takeaway stand in Kasai, popular for its grab-and-go wraps.",
+          "ko": "카사이에서 화제인 철밥 삼각김밥 스탠드. 테이크아웃 중심으로 인기를 끌어요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～17:00(売切次第終了)／日祝・土不定休",
+          "zh": "11:00～17:00（售罄即止）／周日・节假日及周六不定期休息",
+          "en": "11:00–17:00 (closes when sold out) / Closed Sun/holidays, Sat irregular",
+          "ko": "11:00~17:00(매진 시 마감)／일·공휴일·토요일 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "店頭価格は要確認",
+          "zh": "门店售价待核实",
+          "en": "Confirm in-store prices",
+          "ko": "매장 가격 확인 필요"
+        },
+        "address": "東京都江戸川区中葛西5-18-14",
+        "menu": [
+          {
+            "item": "焼鮭とクリームチーズのマヨおむすび",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_0_焼鮭とクリームチーズのマヨおむすび.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://temaru.net/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "韓国おむすびチュモッパ",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_1_韓国おむすびチュモッパ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://temaru.net/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "じゃこガーリック",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_2_じゃこガーリック.jpg"
+          },
+          {
+            "item": "大人のわかめおむすび",
+            "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ツナマヨとかつお節の佃煮おむすび",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_4_ツナマヨとかつお節の佃煮おむすび.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://temaru.net/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "緑茶（HOT/ICE）",
+            "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "焼鮭とクリームチーズのマヨおむすび",
+            "zh": "烤三文鱼奶油芝士蛋黄酱饭团",
+            "en": "Grilled salmon & cream cheese mayo onigiri",
+            "ko": "구운 연어 크림치즈 마요 주먹밥"
+          },
+          {
+            "ja": "韓国おむすびチュモッパ",
+            "zh": "韩式拌饭团",
+            "en": "Korean chumoppa",
+            "ko": "한국식 주먹밥 츄모빠"
+          },
+          {
+            "ja": "じゃこガーリック",
+            "zh": "小银鱼蒜香饭团",
+            "en": "Whitebait garlic",
+            "ko": "잔멸치 마늘"
+          },
+          {
+            "ja": "大人のわかめおむすび",
+            "zh": "海带饭团",
+            "en": "Wakame onigiri",
+            "ko": "미역 주먹밥"
+          },
+          {
+            "ja": "ツナマヨとかつお節の佃煮おむすび",
+            "zh": "金枪鱼蛋黄酱柴鱼佃煮饭团",
+            "en": "Tuna mayo & bonito tsukudani onigiri",
+            "ko": "참치마요 가쓰오부시 조림 주먹밥"
+          },
+          {
+            "ja": "緑茶（HOT/ICE）",
+            "zh": "绿茶（热/冰）",
+            "en": "Green tea (hot/iced)",
+            "ko": "녹차(핫/아이스)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "11:00～17:00、売切次第終了。日曜・祝日休、土曜不定休。焼鮭とクリームチーズのマヨ、チュモッパ、ツナマヨとかつお節の佃煮は公式メニューに掲載。店頭価格と当日の在庫、その他の旧メニューの提供状況は未確認。",
+            "i18n": {
+              "ja": "11:00～17:00、売切次第終了。日曜・祝日休、土曜不定休。焼鮭とクリームチーズのマヨ、チュモッパ、ツナマヨとかつお節の佃煮は公式メニューに掲載。店頭価格と当日の在庫、その他の旧メニューの提供状況は未確認。",
+              "zh": "11:00–17:00，售罄即结束。周日及节假日休息，周六不定休。官网列有烤三文鱼奶油芝士、韩式拌饭团及金枪鱼蛋黄酱柴鱼佃煮饭团；门店价格、当天库存及其他旧菜单供应尚未核实。",
+              "en": "Open 11:00–17:00 or until sold out; closed Sundays and public holidays, Saturdays irregular. The official menu lists salmon and cream cheese mayo, Korean-style omusubi, and tuna mayo with simmered bonito flakes. In-store prices, daily stock and other legacy menu availability remain unconfirmed.",
+              "ko": "11:00~17:00, 매진 시 마감. 일요일·공휴일 휴무, 토요일 부정기 휴무. 공식 메뉴에 연어 크림치즈 마요, 츄모빠, 참치마요 가쓰오부시 조림 주먹밥이기재되어 있다. 매장 가격, 당일 재고 및 기타 기존 메뉴 제공 여부는 미확인."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

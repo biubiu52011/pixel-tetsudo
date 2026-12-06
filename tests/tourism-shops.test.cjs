@@ -244,7 +244,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 353,
     '353 active product records retain their image references');
   assert.equal(textOnlyProductCount, 14, 'reviewed items without images retain their source evidence');
-  assert.equal(sourceBackedCount, 158, 'reviewed menu entries retain their official-source records');
+  assert.equal(sourceBackedCount, 161, 'reviewed menu entries retain their official-source records');
   assert.equal(productPhotoCount, 73, '保留审计后仍有独立照片的 73 条菜品');
   const migration = JSON.parse(source('data/core/tourism_content_cleanup_batch04.json'));
   assert.equal(migration.changes.length, 715, 'all remaining historical notes archived');
@@ -296,7 +296,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     for (const r of JSON.parse(source(`data/core/tourism_menu_review_batch${batch}.json`)).records)
       reconcileNotes(r.name, r.before, r.after);
   }
-  for(const batch of ['06','07','08','09','11','12','13','14','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50','51','52']){
+  for(const batch of ['06','07','08','09','11','12','13','14','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50','51','52','53']){
     const review=JSON.parse(source('data/core/tourism_global_staging_g0_g1_g2_'+batch+'.json'));
     for(const r of review.records) reconcileNotes(r.name,r.before,r.after,r.after?.name);
   }
@@ -815,7 +815,7 @@ test('来源字段保留，交通字段分离，所有公开观光文案不含�
    else if(value&&typeof value==='object')for(const [k,v] of Object.entries(value))walk(v,key+'.'+(Array.isArray(value)?'[]':k),name);
  }
  for(const spot of spots)walk(spot,'spot',spot.name);
- assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length,158);
+ assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length,161);
  assert.equal(spots.find(s=>s.name==='足立の花火').videos.length,2);
 });
 test('图库弹窗保留图片、图注、价格及计数，但不向游客输出图片来源网址',()=>{

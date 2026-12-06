@@ -28039,11 +28039,17 @@
       "menu": [
         {
           "item": "焼鮭とクリームチーズのマヨおむすび",
-          "img": "../images/料理/TEMARU OMUSUBI STAND_0_焼鮭とクリームチーズのマヨおむすび.jpg"
+          "img": "../images/料理/TEMARU OMUSUBI STAND_0_焼鮭とクリームチーズのマヨおむすび.jpg",
+          "sourceType": "official",
+          "sourceUrl": "https://temaru.net/",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "韓国おむすびチュモッパ",
-          "img": "../images/料理/TEMARU OMUSUBI STAND_1_韓国おむすびチュモッパ.jpg"
+          "img": "../images/料理/TEMARU OMUSUBI STAND_1_韓国おむすびチュモッパ.jpg",
+          "sourceType": "official",
+          "sourceUrl": "https://temaru.net/",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "じゃこガーリック",
@@ -28056,7 +28062,10 @@
         },
         {
           "item": "ツナマヨとかつお節の佃煮おむすび",
-          "img": "../images/料理/TEMARU OMUSUBI STAND_4_ツナマヨとかつお節の佃煮おむすび.jpg"
+          "img": "../images/料理/TEMARU OMUSUBI STAND_4_ツナマヨとかつお節の佃煮おむすび.jpg",
+          "sourceType": "official",
+          "sourceUrl": "https://temaru.net/",
+          "verifiedAt": "2026-12-06"
         },
         {
           "item": "緑茶（HOT/ICE）",
@@ -28100,6 +28109,17 @@
           "zh": "绿茶（热/冰）",
           "en": "Green tea (hot/iced)",
           "ko": "녹차(핫/아이스)"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "11:00～17:00、売切次第終了。日曜・祝日休、土曜不定休。焼鮭とクリームチーズのマヨ、チュモッパ、ツナマヨとかつお節の佃煮は公式メニューに掲載。店頭価格と当日の在庫、その他の旧メニューの提供状況は未確認。",
+          "i18n": {
+            "ja": "11:00～17:00、売切次第終了。日曜・祝日休、土曜不定休。焼鮭とクリームチーズのマヨ、チュモッパ、ツナマヨとかつお節の佃煮は公式メニューに掲載。店頭価格と当日の在庫、その他の旧メニューの提供状況は未確認。",
+            "zh": "11:00–17:00，售罄即结束。周日及节假日休息，周六不定休。官网列有烤三文鱼奶油芝士、韩式拌饭团及金枪鱼蛋黄酱柴鱼佃煮饭团；门店价格、当天库存及其他旧菜单供应尚未核实。",
+            "en": "Open 11:00–17:00 or until sold out; closed Sundays and public holidays, Saturdays irregular. The official menu lists salmon and cream cheese mayo, Korean-style omusubi, and tuna mayo with simmered bonito flakes. In-store prices, daily stock and other legacy menu availability remain unconfirmed.",
+            "ko": "11:00~17:00, 매진 시 마감. 일요일·공휴일 휴무, 토요일 부정기 휴무. 공식 메뉴에 연어 크림치즈 마요, 츄모빠, 참치마요 가쓰오부시 조림 주먹밥이기재되어 있다. 매장 가격, 당일 재고 및 기타 기존 메뉴 제공 여부는 미확인."
+          }
         }
       ]
     },

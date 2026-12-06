@@ -24,7 +24,7 @@ test('reviewed workshop location and access information stays consistent',()=>{
 const batch14=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_14.json'));
 function assertArchivedCurrent(r,s) {
  const successor=batch14.records.find(x=>x.name===r.after.name);
- if(successor){assert.deepEqual(successor.before,r.after);assert.deepEqual(s,successor.after);}
+ if(successor){assert.deepEqual(successor.before,r.after);if(successor.name==='TEMARU OMUSUBI STAND'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_53.json')).records[0];assert.deepEqual(next.before,successor.after);assert.deepEqual(s,next.after);}else assert.deepEqual(s,successor.after);}
  else assert.deepEqual(s,r.after);
  assert.deepEqual(r.after.coord,r.before.coord);
  assert.deepEqual(r.after.menu.map(m=>[m.img,m.cover]),r.before.menu.map(m=>[m.img,m.cover]));
@@ -60,7 +60,7 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(batch14.records.length,15);
  let fields=0,items=0;
  for(const r of batch14.records){
-  assert.deepEqual(find(r.name),r.after);
+  if(r.name==='TEMARU OMUSUBI STAND'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_53.json')).records[0];assert.deepEqual(next.before,r.after);assert.deepEqual(find(r.name),next.after);}else assert.deepEqual(find(r.name),r.after);
   const copy=JSON.parse(JSON.stringify(r.before));
   const changedItems=new Set();
   for(const d of r.changes){
@@ -84,7 +84,7 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(data.spots.length,496);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,367);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,158);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,161);
  assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,17);
 });
 
@@ -241,3 +241,5 @@ test('batch49 Cielo Azzurro permanent closure supersedes uncertain batch13 statu
  test('batch51 Akasaka Shisen Hanten menu identities and reservation distinctions',()=>{const r=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_51.json')).records[0],s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu_i18n,r.before.menu_i18n);assert.deepEqual(s.menu.map(m=>m.cover),r.before.menu.map(m=>m.cover));assert.ok(s.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.verifiedAt==='2026-12-06'&&m.price===undefined));assert.equal(s.visitNotes.length,r.before.visitNotes.length);assert.equal(Object.keys(s.visitNotes[0].i18n).length,4);assert.match(s.visitNotes[0].text,/12\/28〜1\/4/);});
 
  test('batch52 Kanda Matsuya product identities and Blue Bottle branch information',()=>{const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_52.json'));assert.equal(a.records.length,2);for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu_i18n,r.before.menu_i18n);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.ok(s.menu.every(m=>m.price===undefined));assert.equal(Object.keys(s.visitNotes[0].i18n).length,4);}const k=find('神田まつや');assert.ok(k.menu.slice(0,2).every(m=>m.sourceType==='official'&&m.sourceUrl&&m.verifiedAt==='2026-12-06'));assert.equal(k.menu[2].sourceType,undefined);assert.match(k.visitNotes[0].text,/10:30.*11:00/);const b=find('ブルーボトルコーヒー 清澄白河フラッグシップカフェ');assert.ok(b.menu.every(m=>!m.sourceType));assert.match(b.visitNotes[0].text,/47席/);});
+
+ test('batch53 TEMARU product identities and store availability',()=>{const r=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_53.json')).records[0],s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.deepEqual(s.menu_i18n,r.before.menu_i18n);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));for(const [i,m] of s.menu.entries()){assert.equal(m.price,undefined);if([0,1,4].includes(i)){assert.equal(m.sourceType,'official');assert.equal(m.sourceUrl,'https://temaru.net/');assert.equal(m.verifiedAt,'2026-12-06');}else assert.equal(m.sourceType,undefined);}assert.equal(Object.keys(s.visitNotes[0].i18n).length,4);});
