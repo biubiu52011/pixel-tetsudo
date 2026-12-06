@@ -26762,28 +26762,42 @@
       "address": "東京都新宿区大久保1-3-22",
       "menu": [
         {
-          "item": "肉そば（大）",
+          "item": "肉そば（牛肉）",
           "cover": "../images/観光地/なぜ蕎麦にラー油を入れるのか.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://nomimono.co.jp/brand/nazesoba/",
+          "verifiedAt": "2026-12-07"
         },
         {
-          "item": "ポーク蕎麦とろ入り",
+          "item": "とろろポーク肉そば",
           "cover": "../images/観光地/なぜ蕎麦にラー油を入れるのか.jpg",
           "coverRole": "shop"
         }
       ],
       "menu_i18n": [
         {
-          "ja": "肉そば（大）",
-          "zh": "肉荞麦面（大）",
-          "en": "Meat soba (large)",
-          "ko": "고기 소바(대)"
+          "ja": "肉そば（牛肉）",
+          "zh": "牛肉荞麦面",
+          "en": "Beef soba",
+          "ko": "소고기 소바"
         },
         {
-          "ja": "ポーク蕎麦とろ入り",
+          "ja": "とろろポーク肉そば",
           "zh": "猪肉荞麦面加山药泥",
           "en": "Pork soba with grated yam",
-          "ko": "돼지고기 소바(토로 추가)"
+          "ko": "마를 간 돼지고기 소바"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "公式店舗案内では昼11:00～16:00、夜17:30～21:30（土日祝は21:00閉店）。持ち帰り可。肉そばは公式ブランド案内で確認。とろろポーク肉そばは当店の宅配メニューで確認したが、店内での提供・価格・大盛りの条件は未確認。",
+          "i18n": {
+            "ja": "公式店舗案内では昼11:00～16:00、夜17:30～21:30（土日祝は21:00閉店）。持ち帰り可。肉そばは公式ブランド案内で確認。とろろポーク肉そばは当店の宅配メニューで確認したが、店内での提供・価格・大盛りの条件は未確認。",
+            "zh": "官方门店资料显示午间11:00–16:00、晚间17:30–21:30（周末及节假日21:00闭店），可外带。牛肉荞麦面已核实品牌官方资料；山药泥猪肉荞麦面见本店外卖菜单，堂食供应、价格及大份条件未核实。",
+            "en": "The official branch lists 11:00–16:00 and 17:30–21:30 (21:00 close on weekends and holidays); takeaway is available. Beef soba is confirmed by the brand. Pork soba with grated yam appears on the branch delivery menu; dine-in availability, prices and large-size terms are unconfirmed.",
+            "ko": "공식 매장 안내는 11:00~16:00, 17:30~21:30(주말·공휴일 21:00 폐점)이며 포장 가능. 소고기 소바는 브랜드 공식 자료에서 확인했다. 마를 간 돼지고기 소바는 해당 매장 배달 메뉴에 있으나 매장 내 제공·가격·대용량 조건은 미확인."
+          }
         }
       ]
     },
