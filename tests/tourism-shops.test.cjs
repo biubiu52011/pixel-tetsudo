@@ -296,7 +296,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     for (const r of JSON.parse(source(`data/core/tourism_menu_review_batch${batch}.json`)).records)
       reconcileNotes(r.name, r.before, r.after);
   }
-  for(const batch of ['06','07','08','09','11','12','13','14','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50','51','52','53','54','55','56','57','58','59','60','61']){
+  for(const batch of ['06','07','08','09','11','12','13','14','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50','51','52','53','54','55','56','57','58','59','60','61','62']){
     const review=JSON.parse(source('data/core/tourism_global_staging_g0_g1_g2_'+batch+'.json'));
     for(const r of review.records) reconcileNotes(r.name,r.before,r.after,r.after?.name);
   }
@@ -748,7 +748,7 @@ test('batch 02 removes generic time and duplicate prices from source while retai
  for(const c of audit.changes){assert.ok(c.previous);assert.ok(c.previous_i18n);const moved=['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).find(r=>r.name===c.name);const x=data.spots.find(s=>s.name===(moved?moved.currentName:c.name));if(moved && !moved.currentName){assert.equal(x,undefined,c.name);continue;}if(removed.has(c.name)||retired.has(c.name)){assert.equal(x,undefined,c.name);continue;}assert.ok(x,c.name);assert.equal(x[c.field],undefined,c.name);assert.equal(x[c.field+'_i18n'],undefined,c.name);assert.ok(x.hours,c.name);}
  const x=data.spots.find(s=>s.name==='LUSH-COFFEE Roaster Laboratory');const review=JSON.parse(source('data/core/tourism_global_staging_g0_g1_g2_06.json')).records.find(r=>r.name===x.name);
  assert.ok(review.before.menu.some(m=>m.item==='カフェラテ'&&m.price==='560円〜'));assert.ok(review.before.menu.some(m=>m.item==='プリン'&&m.price==='630円'));
- assert.deepEqual(x,review.after);assert.deepEqual(x.menu,review.before.menu.map(({price,...m})=>m));assert.deepEqual(x.menu_i18n,review.before.menu_i18n);assert.ok(x.menu.every(m=>m.price===undefined));
+ const next=JSON.parse(source('data/core/tourism_global_staging_g0_g1_g2_62.json')).records[0];assert.deepEqual(next.before,review.after);assert.deepEqual(x,next.after);assert.deepEqual(next.before.menu,review.before.menu.map(({price,...m})=>m));assert.deepEqual(x.menu_i18n,review.before.menu_i18n);assert.ok(x.menu.every(m=>m.price===undefined));
 });
 
  test('empty recommendation and visit-note fields never create placeholder sections', () => {
@@ -815,7 +815,7 @@ test('来源字段保留，交通字段分离，所有公开观光文案不含�
    else if(value&&typeof value==='object')for(const [k,v] of Object.entries(value))walk(v,key+'.'+(Array.isArray(value)?'[]':k),name);
  }
  for(const spot of spots)walk(spot,'spot',spot.name);
- assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length,185);
+ assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length,186);
  assert.equal(spots.find(s=>s.name==='足立の花火').videos.length,2);
 });
 test('图库弹窗保留图片、图注、价格及计数，但不向游客输出图片来源网址',()=>{

@@ -33613,7 +33613,10 @@
         {
           "item": "本日のコーヒー",
           "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
-          "coverRole": "shop"
+          "coverRole": "shop",
+          "sourceType": "official",
+          "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13263965/dtlmenu/drink/",
+          "verifiedAt": "2026-12-07"
         },
         {
           "item": "カフェラテ",
@@ -33654,6 +33657,15 @@
             "zh": "不接受预约；公开店家资料显示可携带宠物，具体条件请向店家确认。",
             "en": "No reservations; pets allowed per the shop-managed listing. Confirm conditions with staff.",
             "ko": "예약 불가. 매장 관리 정보상 반려동물 동반 가능, 조건은 매장에 확인."
+          }
+        },
+        {
+          "text": "店舗掲載の2021年12月2日更新メニューで東ティモール産「本日のコーヒー」（R）の掲載を確認。現行の価格・サイズ・銘柄・提供状況は未確認。カフェラテ・プリンは近年の第三者資料に掲載があるが、現行の店舗メニュー・価格は未確認。",
+          "i18n": {
+            "ja": "店舗掲載の2021年12月2日更新メニューで東ティモール産「本日のコーヒー」（R）の掲載を確認。現行の価格・サイズ・銘柄・提供状況は未確認。カフェラテ・プリンは近年の第三者資料に掲載があるが、現行の店舗メニュー・価格は未確認。",
+            "zh": "店家2021年12月2日更新的菜单列有东帝汶产今日咖啡（R杯），现行价格、规格、豆种及供应未确认。拿铁与布丁有近期第三方资料佐证，但现行店方菜单及价格尚未核实。",
+            "en": "The store-managed menu updated 2 December 2021 lists East Timorese coffee of the day (R size). Current price, size, beans and availability are unconfirmed. Recent third-party coverage mentions latte and pudding, but the current store menu and prices remain unconfirmed.",
+            "ko": "2021년 12월 2일 갱신된 매장 메뉴에 동티모르산 오늘의 커피(R)가 기재되어 있다. 현재 가격·크기·원두·제공 여부는 미확인. 라테와 푸딩은 최근 제3자 자료에 나오지만 현행 매장 메뉴와 가격은 미확인."
           }
         }
       ]
