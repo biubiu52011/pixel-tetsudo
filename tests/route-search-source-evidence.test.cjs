@@ -101,3 +101,41 @@ test('reciprocal dated timetable links prove continuation, same number alone doe
  const missing=await route(id=>Promise.resolve(id==='A'?[a]:[{...b,_previousTimetableIds:[],'odpt:trainNumber':'T'}])).enrichSegments(journey,options);
  assert.equal(missing.complete,false);
 });
+
+test('actual destination arrival beats an earlier departure-only proxy',async()=>{
+ const proxy=row([dep('O','12:01'),dep('D','12:10')],{_timetableDateVerified:true});
+ const actual=row([dep('O','12:05'),arr('D','12:15')],{_timetableDateVerified:true});
+ const p=await route(()=>Promise.resolve([proxy,actual])).enrichSegments([seg],options);
+ assert.equal(p.arrival,'12:15');assert.equal(p.arrivalClockConfirmed,true);
+});
+test('fewest transfers selects actual certified through train even when slower',async()=>{
+ const dated={_timetableDateVerified:true,_canonicalGroupEvidence:'verified_continuation'};
+ const a=row([dep('O','12:05'),arr('J','12:15')],{...dated,_canonicalTrainTimetableId:'C'});
+ const fast=row([dep('J','12:18'),arr('D','12:25')],{...dated,_canonicalTrainTimetableId:'F'});
+ const slow=row([dep('J','12:20'),arr('D','12:35')],{...dated,_canonicalTrainTimetableId:'C'});
+ const journey=[{...seg,toStation:'J'},{type:'transfer',station:'J',through:true},{...seg,lineId:'B',fromStation:'J'}];
+ const api=route(id=>Promise.resolve(id==='A'?[a]:[fast,slow]));
+ const fastest=await api.enrichSegments(journey,{...options,routeMode:'duration'});
+ const fewest=await api.enrichSegments(journey,{...options,routeMode:'transfers'});
+ assert.equal(fastest.arrival,'12:25');assert.equal(fastest.connections[1].through,false);
+ assert.equal(fewest.arrival,'12:35');assert.equal(fewest.connections[1].through,true);
+});
+test('journey ranking compares absolute service dates, actual transfer evidence and exact clocks',()=>{
+ const window={};vm.runInNewContext(fs.readFileSync('js/search-ui.js','utf8'),{window,document:{readyState:'loading',addEventListener(){}},Date});
+ const cmp=window.SearchUI.compareJourneys;
+ function entry(day,dep,arr,extra={},through=false,connections={}){
+   return {route:{durationMin:1,routeSegments:through?[{type:'transfer',through:true}]:[]},
+     schedule:{complete:true,serviceDateVerified:true,arrivalClockConfirmed:arr!==null,serviceDate:day,departureMinute:dep,arrivalMinute:arr,connections,...extra}};
+ }
+ const late=entry('2026-12-07',1430,1500),morning=entry('2026-12-08',240,270);
+ assert.ok(cmp(late,morning,'duration',false)<0);
+ assert.ok(cmp(late,morning,'duration',true)>0);
+ const proxy=entry('2026-12-07',720,null),actual=entry('2026-12-07',725,740);
+ assert.ok(cmp(actual,proxy,'duration',false)<0);
+ const suspect=entry('2026-12-07',720,730,{},true),direct=entry('2026-12-07',720,750);
+ assert.ok(cmp(direct,suspect,'transfers',false)<0);
+ const confirmed=entry('2026-12-07',720,730,{},true,{0:{through:true}});
+ assert.ok(cmp(confirmed,direct,'transfers',false)<0);
+ const unknown=entry('2026-12-07',710,715,{serviceDateVerified:false});
+ assert.ok(cmp(actual,unknown,'duration',false)<0);
+});

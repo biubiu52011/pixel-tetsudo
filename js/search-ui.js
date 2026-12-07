@@ -4,7 +4,45 @@
 (function() {
   'use strict';
 
+  // One ranking contract for the normal list and legacy retry.
+  function actualTransfers(entry) {
+    var connections=entry.schedule&&entry.schedule.connections||{};
+    return (entry.route.routeSegments||[]).filter(function(seg,i){
+      return seg.type==='transfer'&&!seg.endpointWalk&&!(connections[i]&&connections[i].through===true);
+    }).length;
+  }
+  function datedMinute(schedule,role){
+    var n=schedule[role+'Minute'];
+    var day=Date.parse(schedule.serviceDate+'T00:00:00Z');
+    return Number.isFinite(n)&&Number.isFinite(day)?day/60000+n:null;
+  }
+  function compareJourneys(a,b,mode,arrive){
+    var aa=a.schedule||{},bb=b.schedule||{};
+    function tier(s){
+      if(!s.complete)return 0;
+      return (s.serviceDateVerified===true?3:1)+(s.arrivalClockConfirmed===true?1:0);
+    }
+    var aq=tier(aa),bq=tier(bb);
+    if(aq!==bq)return bq-aq;
+    var at=actualTransfers(a),bt=actualTransfers(b);
+    if(mode==='transfers'&&at!==bt)return at-bt;
+    if(aq){
+      var ac=datedMinute(aa,arrive?'departure':'arrival'),bc=datedMinute(bb,arrive?'departure':'arrival');
+      if(ac!==null&&bc!==null){
+        var delta=(arrive?bc-ac:ac-bc)+(mode==='combo'?(at-bt)*5:0);
+        if(delta)return delta;
+      }else if(ac!==null||bc!==null)return ac!==null?-1:1;
+      if(Number.isFinite(aa.durationMin)&&Number.isFinite(bb.durationMin)&&aa.durationMin!==bb.durationMin)
+        return aa.durationMin-bb.durationMin;
+    }else{
+      var ad=Number(a.route.durationMin),bd=Number(b.route.durationMin);
+      if(Number.isFinite(ad)&&Number.isFinite(bd)&&ad!==bd)return ad-bd;
+    }
+    return at-bt||(a._originalRank||0)-(b._originalRank||0);
+  }
+
   const SearchUI = {
+    compareJourneys: compareJourneys,
     container: null,
     fromInput: null,
     toInput: null,
@@ -367,7 +405,8 @@
       var timeOptions = {
         mode: this.timeMode ? this.timeMode.value : 'now',
         time: this.timeInput ? this.timeInput.value : '',
-        date: this.dateInput ? this.dateInput.value : ''
+        date: this.dateInput ? this.dateInput.value : '',
+        routeMode: this.currentMode
       };
       if (timeOptions.mode !== 'now') {
         var dateIsValid = /^\d{4}-\d{2}-\d{2}$/.test(timeOptions.date) &&
@@ -486,54 +525,11 @@
         }) : entries;
       }).then(function(entries){
         if(generation!==self._renderGeneration)return [];
-        function transfers(entry) {
-          var connections=entry.schedule&&entry.schedule.connections||{};
-          return entry.route.routeSegments.filter(function(seg,i){
-            return seg.type==='transfer' && !seg.endpointWalk && !(connections[i]?connections[i].through:seg.through);
-          }).length;
-        }
-        function minutes(clock) {
-          var m=String(clock||'').match(/^(\d{1,2}):(\d{2})$/);
-          if(!m)return 0;
-          var hour=Number(m[1]);
-          return (hour<4?hour+24:hour)*60+Number(m[2]);
-        }
         var mode=self.currentMode,arrive=timeOptions.mode==='arrive';
         entries.forEach(function(e,i){e._originalRank=i;});
-        entries.sort(function(a,b){
-          var av=!!a.schedule.complete,bv=!!b.schedule.complete;
-          if(av!==bv)return av?-1:1;
-          if(av&&bv&&a.schedule.serviceDateVerified!==b.schedule.serviceDateVerified)
-            return a.schedule.serviceDateVerified===true?-1:1;
-          var at=transfers(a),bt=transfers(b);
-          if(mode==='transfers'&&at!==bt)return at-bt;
-          if(av&&bv){
-            var aa=a.schedule,bb=b.schedule;
-            // Compare arrival clocks only when both are published arrival times.
-            var aExact=aa.arrivalClockConfirmed===true,bExact=bb.arrivalClockConfirmed===true;
-            if(aExact!==bExact)return aExact?-1:1;
-            // Clock comparisons use service-day minutes, not wall-clock
-            // ordering (00:05 belongs after 23:55 on the same service day).
-            var ac=arrive?-(aa.departureMinute!=null?aa.departureMinute:minutes(aa.departure)):
-              aExact?(aa.arrivalMinute!=null?aa.arrivalMinute:minutes(aa.arrival)):
-              (Number(aa.durationMin)||Number(a.route.durationMin)||0)+(Number(aa.initialWait)||0);
-            var bc=arrive?-(bb.departureMinute!=null?bb.departureMinute:minutes(bb.departure)):
-              bExact?(bb.arrivalMinute!=null?bb.arrivalMinute:minutes(bb.arrival)):
-              (Number(bb.durationMin)||Number(b.route.durationMin)||0)+(Number(bb.initialWait)||0);
-            if(mode==='combo'){ac+=at*5;bc+=bt*5;}
-            if(ac!==bc)return ac-bc;
-            if(aa.durationMin!=null&&bb.durationMin!=null&&aa.durationMin!==bb.durationMin)
-              return aa.durationMin-bb.durationMin;
-          } else {
-            // Static estimates only rank unconfirmed options; never display
-            // those minutes as if they came from an operating timetable.
-            var ad=Number(a.route.durationMin)||0,bd=Number(b.route.durationMin)||0;
-            if(ad!==bd)return ad-bd;
-          }
-          return at-bt||a._originalRank-b._originalRank;
-        });
+        entries.sort(function(a,b){return compareJourneys(a,b,mode,arrive);});
         var visible=entries.filter(function(e){return !e.route.serviceOnly||
-          (e.schedule.complete&&e.schedule.arrivalClockConfirmed===true);}).slice(0,5);
+          (e.schedule.complete&&e.schedule.serviceDateVerified===true&&e.schedule.arrivalClockConfirmed===true);}).slice(0,5);
         self.lastRouteOptions=visible;
         self.lastRouteResult=visible[0]&&visible[0].route||null;
         self.renderRouteOptionList(visible,t,generation);
@@ -945,20 +941,8 @@
               })).then(function(reports) {
                 if (renderGeneration!==_rtSelf._renderGeneration) return;
                 var matched=reports.filter(function(item){return item && item.schedule.complete;});
-                matched.sort(function(a,b) {
-                  var aa=a.schedule,bb=b.schedule;
-                  if (_rtSelf.currentMode==='transfers') {
-                    var aTx=a.route.routeSegments.filter(function(s){return s.type==='transfer'&&!s.endpointWalk&&!s.through;}).length;
-                    var bTx=b.route.routeSegments.filter(function(s){return s.type==='transfer'&&!s.endpointWalk&&!s.through;}).length;
-                    if (aTx!==bTx) return aTx-bTx;
-                  }
-                  // Arrive-by: choose the latest feasible departure, not the
-                  // earliest arrival among the candidate routes.
-                  if (result.timeOptions && result.timeOptions.mode==='arrive')
-                    return bb.departure.localeCompare(aa.departure) ||
-                      bb.arrival.localeCompare(aa.arrival);
-                  return aa.arrival.localeCompare(bb.arrival) ||
-                    aa.departure.localeCompare(bb.departure);
+                matched.sort(function(a,b){
+                  return compareJourneys(a,b,_rtSelf.currentMode,result.timeOptions&&result.timeOptions.mode==='arrive');
                 });
                 if (!matched.length) return;
                 var chosen=matched[0].route;

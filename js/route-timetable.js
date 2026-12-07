@@ -355,7 +355,20 @@
             count>0?'no-matching-stop-pair-or-calendar':source.reason};
       });
       // Dynamic programming retains alternate train choices; greedy boarding can miss a later express or feasible transfer.
-      var reverse=ctx.mode==='arrive', states=[{cursor:ctx.minute+(ctx.mode==='arrive'?-endWalk:startWalk),hits:[],train:null,unverified:0}], order=rides.map(function(_,i){return i;});
+      var reverse=ctx.mode==='arrive', mode=options&&options.routeMode,
+        states=[{cursor:ctx.minute+(reverse?-endWalk:startWalk),hits:[],unverified:0,changes:0}], order=rides.map(function(_,i){return i;});
+      function quality(a,b){
+        if(a.unverified!==b.unverified)return a.unverified-b.unverified;
+        var lastA=a.hits[rides.length-1],lastB=b.hits[rides.length-1];
+        if(lastA&&lastB&&lastA.arrivalClockConfirmed!==lastB.arrivalClockConfirmed)
+          return lastA.arrivalClockConfirmed?-1:1;
+        if(mode==='transfers'&&a.changes!==b.changes)return a.changes-b.changes;
+        return 0;
+      }
+      function tie(a,b){
+        return reverse?b.hits[rides.length-1].arrMin-a.hits[rides.length-1].arrMin:
+          b.hits[0].depMin-a.hits[0].depMin;
+      }
       if(reverse) order.reverse();
       order.forEach(function(i){
         var next=[];
@@ -366,16 +379,21 @@
             var tx=transfers[reverse ? i : i-1], same=reverse ? through(tx && tx.seg,hit,neighbor) : through(tx && tx.seg,neighbor,hit);
             var gap=neighbor && !same ? buffer(tx && tx.seg) : 0;
             var feasible=reverse ? hit.arrMin+gap<=state.cursor : hit.depMin>=state.cursor+gap;
-            if(feasible && (!best || state.unverified<best.unverified ||
-                (state.unverified===best.unverified && (reverse ?
-                state.hits[rides.length-1].arrMin>best.hits[rides.length-1].arrMin :
-                state.hits[0].depMin>best.hits[0].depMin)))) best=state;
+            if(!feasible)return;
+            var hits=state.hits.slice();hits[i]=hit;
+            var candidate={cursor:reverse?hit.depMin:hit.arrMin,hits:hits,
+              unverified:state.unverified+(hit.dateVerified?0:1),changes:state.changes+(neighbor&&!same?1:0)};
+            if(!best||(quality(candidate,best)||(mode==='combo'?candidate.changes-best.changes:0)||
+              tie(candidate,best)||candidate.changes-best.changes)<0)best=candidate;
           });
-          if(best){var hits=best.hits.slice();hits[i]=hit;next.push({cursor:reverse ? hit.depMin : hit.arrMin,hits:hits,unverified:best.unverified+(hit.dateVerified?0:1)});}
+          if(best)next.push(best);
         });
         states=next;
       });
-      states.sort(function(a,b){return a.unverified-b.unverified||(reverse ? b.cursor-a.cursor : a.cursor-b.cursor);});
+      states.sort(function(a,b){
+        return quality(a,b)||((reverse?b.cursor-a.cursor:a.cursor-b.cursor)+(mode==='combo'?(a.changes-b.changes)*5:0))||
+          tie(a,b)||a.changes-b.changes;
+      });
       if(!states.length) {
         // At 00:00–03:59 JST, there may be no more trains on the
         // previous railway service day. For "now" only, continue to the
@@ -385,7 +403,7 @@
           var nextDay=new Date(ctx.date+'T12:00:00Z');
           nextDay.setUTCDate(nextDay.getUTCDate()+1);
           var nextDate=nextDay.toISOString().slice(0,10);
-          return enrichSegments(segments,{mode:'depart',date:nextDate,time:'04:00'})
+          return enrichSegments(segments,{mode:'depart',date:nextDate,time:'04:00',routeMode:mode})
             .then(function(nextPlan) {
               if(nextPlan && nextPlan.complete) {
                 nextPlan.initialWait+=Math.max(0,28*60-ctx.minute);
