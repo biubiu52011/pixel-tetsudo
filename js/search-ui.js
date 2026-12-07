@@ -675,9 +675,17 @@
         window.escapeHtml(t('search.duration_unconfirmed')) + '</span>';
       html += '<span class="journey-transfers">' +
         (transfers > 0 ? transfers + ' ' + t('search_result.transfer_count') : t('search_result.no_transfers')) + '</span>';
-      // FareEstimator currently provides a station-hop proxy, not a verified fare.
-      html += '<span class="journey-fare journey-fare--unknown">' +
-        window.escapeHtml(t('search.fare_unconfirmed')) + '</span>';
+      // 官方现行票价与旧有站数估价严格分离；部分金额绝不作为全程总价。
+      var published=window.FareEstimator&&window.FareEstimator.publishedFare?
+        window.FareEstimator.publishedFare(segs):null;
+      var fareLabel=t('search.fare_unconfirmed'),fareClass='journey-fare--unknown';
+      if(published&&published.cash!==null){
+        var amount='¥'+published.cash.toLocaleString('ja-JP');
+        if(published.cash!==published.ic)amount+=' / IC ¥'+published.ic.toLocaleString('ja-JP');
+        fareLabel=t(published.complete?'search.fare_published':'search.fare_partial').replace('{amount}',amount);
+        if(published.complete)fareClass='';
+      }
+      html += '<span class="journey-fare '+fareClass+'">'+window.escapeHtml(fareLabel)+'</span>';
       html += '</div>';
       html += '<div class="journey-schedule" data-schedule-status="loading" role="status" aria-live="polite">' +
         window.escapeHtml(t('search.schedule_loading')) + '</div>';

@@ -4,6 +4,7 @@ on:
     paths:
       - 'js/route-*.js'
       - 'js/search-ui.js'
+      - 'js/fare-estimator.js'
       - 'js/translations.js'
       - 'data/api/odpt-unified.js'
       - 'js/transfer-badge.js'
@@ -16,6 +17,7 @@ on:
     paths:
       - 'js/route-*.js'
       - 'js/search-ui.js'
+      - 'js/fare-estimator.js'
       - 'js/translations.js'
       - 'data/api/odpt-unified.js'
       - 'js/transfer-badge.js'
@@ -39,6 +41,7 @@ jobs:
           node --check js/route-search.js
           node --check js/route-timetable.js
           node --check js/search-ui.js
+          node --check js/fare-estimator.js
           node --check data/api/odpt-unified.js
           node --check js/translations.js
-          node --test tests/route-timetable-scoped-station-id.test.cjs tests/route-search-independent-data.test.cjs tests/route-search-topology-guards.test.cjs tests/route-search-direct-services.test.cjs tests/route-search-source-evidence.test.cjs tools/route-timetable-service-calendar.test.cjs
+          node --test tests/route-timetable-scoped-station-id.test.cjs tests/route-search-independent-data.test.cjs tests/route-search-topology-guards.test.cjs tests/route-search-direct-services.test.cjs tests/route-search-source-evidence.test.cjs tests/route-search-published-fares.test.cjs tools/route-timetable-service-calendar.test.cjs

@@ -74,7 +74,39 @@
     return hasRide ? total : null;
   }
 
+  // 官方现行成人普通运费快照；不用于历史票价或未来价格承诺。
+  // 均一票价按每次实际乘车收费，不能将同运营商的其他线路套用此价格。
+  var FLAT_FARES = Object.freeze({
+    Arakawa: Object.freeze({operator:'Toei',cash:170,ic:168,
+      source:'https://www.kotsu.metro.tokyo.jp/toden/fare/regular.html',checkedOn:'2026-12-08'}),
+    TokyuSetagaya: Object.freeze({operator:'Tokyu',cash:160,ic:160,
+      source:'https://www.tokyu.co.jp/railway/sg/howto/',checkedOn:'2026-12-08'})
+  });
+  function publishedFare(segments) {
+    var items=[], unknown=0, cash=0, ic=0;
+    if(!Array.isArray(segments))return {complete:false,cash:null,ic:null,items:[],unknown:0};
+    segments.forEach(function(s,i){
+      if(!s||s.type!=='ride')return;
+      var rule=FLAT_FARES[s.lineId];
+      var line=window.RailwayDB&&window.RailwayDB.getLine&&window.RailwayDB.getLine(s.lineId);
+      // 不接受跨线合并区间、未知车站、零长度乘车或任何可能免收/另收的直通关系。
+      var before=segments[i-1],after=segments[i+1];
+      if(!rule||!line||line.operator!==rule.operator||!Array.isArray(line.stations)||
+        s.fromStation===s.toStation||!line.stations.includes(s.fromStation)||!line.stations.includes(s.toStation)||
+        s.servicePath||s.arrivalLineId||(s.sourceLineIds&&s.sourceLineIds.length!==1)||
+        (before&&before.type==='transfer'&&before.through)||(after&&after.type==='transfer'&&after.through)){
+        unknown++;return;
+      }
+      cash+=rule.cash;ic+=rule.ic;
+      items.push({segmentIndex:i,lineId:s.lineId,cash:rule.cash,ic:rule.ic,
+        source:rule.source,checkedOn:rule.checkedOn});
+    });
+    return {complete:items.length>0&&unknown===0,cash:items.length?cash:null,
+      ic:items.length?ic:null,items:items,unknown:unknown};
+  }
+
   window.FareEstimator = {
+    publishedFare: publishedFare,
     estimateSegment: estimateSegment,
     estimateTotal: estimateTotal,
     _groups: operatorGroup
