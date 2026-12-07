@@ -18,6 +18,28 @@
  *       内外回 direction 均判 1）故意不收录，避免错误引导；常磐緩行線（4-6番線）未收录（緩行=千代田線直通系）。
  */
 window.PLATFORM_DATA = {
+  "Shinjuku": {
+    // Toei official platform numbering notes and station guides; regular directions only, no expiry.
+    // https://www.kotsu.metro.tokyo.jp/subway/kanren/pdf/door_shinjuku02.pdf
+    // https://wadattsu261.com/content/ogawamachi-toeishinjukuhome-info/
+    "Shinjuku-Sanchome": { "1": "2", "-1": "1" },
+    "Akebonobashi": { "1": "2", "-1": "1" },
+    "Ichigaya": { "1": "2", "-1": "1" },
+    "Jimbocho": { "1": "2", "-1": "1" },
+    "Bakuro-Yokoyama": { "1": "2", "-1": "1" },
+    "Hamacho": { "1": "2", "-1": "1" },
+    "Morishita": { "1": "2", "-1": "1" },
+    "Kikukawa": { "1": "2", "-1": "1" },
+    "Sumiyoshi": { "1": "2", "-1": "1" },
+    "Nishi-Ojima": { "1": "2", "-1": "1" },
+    "Higashi-Ojima": { "1": "2", "-1": "1" },
+    "Funabori": { "1": "2", "-1": "1" },
+    "Ichinoe": { "1": "2", "-1": "1" },
+    "Mizue": { "1": "2", "-1": "1" },
+    "Shinozaki": { "1": "2", "-1": "1" },
+    "Kudanshita": { "1": "6", "-1": "5" },
+    "Ogawamachi": { "1": "4", "-1": "3" },
+  },
   "MarunouchiBranch": {
     // Nakano-Sakaue -> Honancho: direction 1 = Honancho, -1 = Nakano-Sakaue/Ikebukuro.
     "Nakano-Shimbashi": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/m-metromarunouchihome-all-info/6/
@@ -479,6 +501,24 @@ window.PLATFORM_DATA = {
   },
   // ===== 都営浅草線（西馬込 ↔ 押上；押上为端点，発車=西馬込・羽田方面=降序-1） =====
   "Asakusa": {
+    // Toei official platform numbering notes and station guides; regular directions only, no expiry.
+    // https://www.kotsu.metro.tokyo.jp/subway/kanren/pdf/door_asakusa01.pdf
+    // https://wadattsu261.com/content/a-toeiasakusahome-all-info/2/
+    "Magome": { "1": "2", "-1": "1" },
+    "Nakanobu": { "1": "2", "-1": "1" },
+    "Togoshi": { "1": "2", "-1": "1" },
+    "Gotanda": { "1": "2", "-1": "1" },
+    "Takanawadai": { "1": "2", "-1": "1" },
+    "Mita": { "1": "2", "-1": "1" },
+    "Daimon": { "1": "2", "-1": "1" },
+    "Higashi-Ginza": { "1": "2", "-1": "1" },
+    "Takaracho": { "1": "2", "-1": "1" },
+    "Nihombashi": { "1": "2", "-1": "1" },
+    "Higashi-Nihombashi": { "1": "2", "-1": "1" },
+    "Asakusabashi": { "1": "2", "-1": "1" },
+    "Kuramae": { "1": "2", "-1": "1" },
+    "Honjo-Azumabashi": { "1": "2", "-1": "1" },
+    "Ningyocho": { "1": "4", "-1": "3" },
     "Oshiage": { "-1": "1" },                   // 西馬込・羽田空港・京急線方面 1
     "Asakusa": { "1": "2", "-1": "1" },         // 押上・京成方面 2 / 西馬込・羽田方面 1
     "Shimbashi": { "1": "2", "-1": "1" }        // 押上・京成方面 2 / 西馬込・羽田方面 1
@@ -574,6 +614,31 @@ window.PLATFORM_DATA = {
   },
   // ===== 都営三田線（西高島平 ↔ 目黒；水道橋升序1=西高島平、降序-1=目黒） =====
   "Mita": {
+    // Toei official platform numbering notes and station guides; regular directions only, no expiry.
+    // https://www.kotsu.metro.tokyo.jp/subway/kanren/pdf/door_mita01.pdf
+    // https://wadattsu261.com/content/i-toeimitahome-all-info/4/
+    "Shibakoen": { "1": "2", "-1": "1" },
+    "Onarimon": { "1": "2", "-1": "1" },
+    "Uchisaiwaicho": { "1": "2", "-1": "1" },
+    "Hibiya": { "1": "2", "-1": "1" },
+    "Otemachi": { "1": "2", "-1": "1" },
+    "Kasuga": { "1": "2", "-1": "1" },
+    "Hakusan": { "1": "2", "-1": "1" },
+    "Sengoku": { "1": "2", "-1": "1" },
+    "Sugamo": { "1": "2", "-1": "1" },
+    "Nishi-Sugamo": { "1": "2", "-1": "1" },
+    "Shin-Itabashi": { "1": "2", "-1": "1" },
+    "Itabashi-Kuyakushomae": { "1": "2", "-1": "1" },
+    "Itabashi-Honcho": { "1": "2", "-1": "1" },
+    "Hon-Hasuneuma": { "1": "2", "-1": "1" },
+    "Shimura-Sakaue": { "1": "2", "-1": "1" },
+    "Shimura-Sanchome": { "1": "2", "-1": "1" },
+    "Hasune": { "1": "2", "-1": "1" },
+    "Nishidai": { "1": "2", "-1": "1" },
+    "Shin-Takashimadaira": { "1": "2", "-1": "1" },
+    "Mita": { "1": "4", "-1": "3" },
+    "Jimbocho": { "1": "4", "-1": "3" },
+    "Shirokanedai": { "1": "1", "-1": "2" },
     "Suidobashi": { "1": "2", "-1": "1" }       // 西高島平方面 2 / 目黒・東急線方面 1
   },
   // ===== つくばエクスプレス（秋葉原@0 → つくば；下り=つくば=升序1；秋葉原为端点） =====

@@ -541,3 +541,25 @@ test('direction guide preserves a candidate range and rejects a loop',async()=>{
   const loop=await window.RouteTimetable.enrichSegments([{...segment,lineId:'Yamanote'}],opts);
   assert.equal(loop.times[0].platform,null);
 });
+
+
+test('Toei regular direction guides preserve line-specific platform numbering and shared Shirokanedai tracks', () => {
+  const window = {};
+  vm.runInNewContext(read('data/core/platform-data.js'), { window, Date });
+  const {resolve, resolveTrain}=window.PlatformResolver;
+  for(const [line, rows] of Object.entries({"Asakusa":[["Magome","2","1"],["Nakanobu","2","1"],["Togoshi","2","1"],["Gotanda","2","1"],["Takanawadai","2","1"],["Mita","2","1"],["Daimon","2","1"],["Higashi-Ginza","2","1"],["Takaracho","2","1"],["Nihombashi","2","1"],["Higashi-Nihombashi","2","1"],["Asakusabashi","2","1"],["Kuramae","2","1"],["Honjo-Azumabashi","2","1"],["Ningyocho","4","3"]],"Mita":[["Shibakoen","2","1"],["Onarimon","2","1"],["Uchisaiwaicho","2","1"],["Hibiya","2","1"],["Otemachi","2","1"],["Kasuga","2","1"],["Hakusan","2","1"],["Sengoku","2","1"],["Sugamo","2","1"],["Nishi-Sugamo","2","1"],["Shin-Itabashi","2","1"],["Itabashi-Kuyakushomae","2","1"],["Itabashi-Honcho","2","1"],["Hon-Hasuneuma","2","1"],["Shimura-Sakaue","2","1"],["Shimura-Sanchome","2","1"],["Hasune","2","1"],["Nishidai","2","1"],["Shin-Takashimadaira","2","1"],["Mita","4","3"],["Jimbocho","4","3"],["Shirokanedai","1","2"]],"Shinjuku":[["Shinjuku-Sanchome","2","1"],["Akebonobashi","2","1"],["Ichigaya","2","1"],["Jimbocho","2","1"],["Bakuro-Yokoyama","2","1"],["Hamacho","2","1"],["Morishita","2","1"],["Kikukawa","2","1"],["Sumiyoshi","2","1"],["Nishi-Ojima","2","1"],["Higashi-Ojima","2","1"],["Funabori","2","1"],["Ichinoe","2","1"],["Mizue","2","1"],["Shinozaki","2","1"],["Kudanshita","6","5"],["Ogawamachi","4","3"]]})) {
+    for(const [station,forward,backward] of rows) {
+      assert.equal(resolve(line,station,1,true),forward,line+'/'+station);
+      assert.equal(resolve(line,station,-1,true),backward,line+'/'+station);
+      assert.equal(resolve(line,station,0,true),null,station);
+      assert.equal(resolveTrain(line,'unknown','Weekday','2026-12-07',station,'09:00','departure'),null,station);
+    }
+  }
+  for(const d of [1,-1]) {
+    assert.equal(resolve('Mita','Shirokanedai',d,true),resolve('Namboku','Shirokanedai',d,true));
+    assert.notEqual(resolve('Asakusa','Ningyocho',d,true),resolve('Hibiya','Ningyocho',d,true));
+    assert.notEqual(resolve('Mita','Mita',d,true),resolve('Asakusa','Mita',d,true));
+  }
+  for(const [line,stations] of Object.entries({Asakusa:['Nishi-Magome','Sengakuji'],Mita:['Shirokane-Takanawa','Takashimadaira'],Shinjuku:['Shinjuku','Iwamotocho','Ojima','Moto-Yawata']}))
+    for(const station of stations) assert.equal(resolve(line,station,1,true),null,'complex station excluded');
+});
