@@ -369,3 +369,18 @@ test('first sourced island-platform batch preserves directional guidance without
   }
   assert.equal(resolve('Namboku','Shirokane-Takanawa',1),null,'complex station is excluded');
 });
+
+
+test('second sourced Namboku batch keeps real numbered platforms, not generic 1/2', () => {
+  const window = {};
+  vm.runInNewContext(read('data/core/platform-data.js'), { window, Date });
+  const {resolve, resolveTrain}=window.PlatformResolver;
+  for(const [station,north,south] of [["Shirokanedai","1","2"],["Roppongi-Itchome","1","2"],["Tameike-Sanno","3","4"],["Nagatacho","5","6"],["Yotsuya","3","4"],["Ichigaya","3","4"],["Iidabashi","5","6"],["Korakuen","3","4"],["Oji","1","2"]]) {
+    assert.equal(resolve('Namboku',station,1),north,station);
+    assert.equal(resolve('Namboku',station,-1),south,station);
+    assert.equal(resolve('Namboku',station,0),null,station);
+    assert.equal(resolveTrain('Namboku','unknown','Weekday','2026-12-07',station,'09:00','departure'),null,station);
+  }
+  for(const station of ['Meguro','Shirokane-Takanawa','Oji-Kamiya','Akabane-Iwabuchi'])
+    assert.equal(resolve('Namboku',station,1),null,'exception excluded: '+station);
+});

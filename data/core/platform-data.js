@@ -20,6 +20,15 @@
 window.PLATFORM_DATA = {
   // ===== 南北線（目黒 → 赤羽岩淵；岛式1面2线，通常方向別案内） =====
   "Namboku": {
+    "Shirokanedai": { "1": "1", "-1": "2" }, // 相対式2面2線・三田線共用; https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=384 ; https://wadattsu261.com/content/shirokanedai-toeimita-metronambokuhome-info/
+    "Roppongi-Itchome": { "1": "1", "-1": "2" }, // 島式1面2線; https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=461 ; https://wadattsu261.com/content/roppongiitchome-metronambokuhome-info/
+    "Tameike-Sanno": { "1": "3", "-1": "4" }, // 島式1面2線; https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=472 ; https://wadattsu261.com/content/tameikesanno-metronambokuhome-info/
+    "Nagatacho": { "1": "5", "-1": "6" }, // 島式1面2線; https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=476 ; https://wadattsu261.com/content/n-metronambokuhome-all-info/2/
+    "Yotsuya": { "1": "3", "-1": "4" }, // 島式1面2線; https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=490 ; https://wadattsu261.com/content/yotsuya-jrchuorapid-chuoslow-metronambokuline-transfer-information/
+    "Ichigaya": { "1": "3", "-1": "4" }, // 島式1面2線; https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=496 ; https://wadattsu261.com/content/ichigaya-metroyurakucho-nambokuhome-info/
+    "Iidabashi": { "1": "5", "-1": "6" }, // 島式1面2線; https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=512 ; https://wadattsu261.com/content/iidabashi-metroyurakucho-nambokuhome-info/
+    "Korakuen": { "1": "3", "-1": "4" }, // 島式1面2線; https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=458 ; https://wadattsu261.com/content/korakuen-metronambokuhome-info/
+    "Oji": { "1": "1", "-1": "2" }, // 島式1面2線; https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=428 ; https://wadattsu261.com/content/oji-metronambokuhome-info/
     "Azabu-Juban": { "1": "1", "-1": "2" }, // https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=422
     "Todaimae": { "1": "1", "-1": "2" }, // https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=-1&sno=43
     "Hon-Komagome": { "1": "1", "-1": "2" }, // https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=-1&sno=44
