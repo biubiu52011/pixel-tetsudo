@@ -715,6 +715,23 @@ test('Hachiko north, Kawagoe, Sagami and Kururi keep evidenced numbered platform
       assert.equal(resolveTrain(line,'unknown','Weekday','2026-12-07',station,'09:00','departure'),null,station);
     }
   }
-  for(const [line,stations] of Object.entries({Hachiko:['Myokaku','Kodama','Gumma-Fujioka'],SaikyoKawagoe:['Minami-Furuya'],Kawagoe:['Kasahata','Nishi-Kawagoe'],Sagami:['Chigasaki','Hashimoto'],Kururi:['Yokota','Kururi']}))
+  for(const [line,stations] of Object.entries({Hachiko:['Myokaku','Kodama'],SaikyoKawagoe:['Minami-Furuya'],Kawagoe:['Kasahata','Nishi-Kawagoe'],Sagami:['Chigasaki','Hashimoto'],Kururi:['Yokota','Kururi']}))
     for(const station of stations) for(const dir of [1,-1]) assert.equal(resolve(line,station,dir,true),null,'unverified or variable: '+station);
+});
+
+
+test('Hachiko and Sagami add verified directional platform numbers without guessing for unnumbered stations', () => {
+  const window={};
+  vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+  const {resolve,resolveTrain}=window.PlatformResolver;
+  for(const [line,rows] of Object.entries({"Hachiko":[["Yorii","6","5"],["Gumma-Fujioka","1","2"],["Kuragano","1","3"],["Takasaki",null,"3"]],"Sagami":[["Kita-Chigasaki","1","2"],["Kurami","2","1"],["Shake","2","1"]]})) {
+    for(const [station,forward,backward] of rows) {
+      assert.equal(resolve(line,station,1,true),forward,line+'/'+station);
+      assert.equal(resolve(line,station,-1,true),backward,line+'/'+station);
+      assert.equal(resolve(line,station,0,true),null,station);
+      assert.equal(resolveTrain(line,'unknown','Weekday','2026-12-07',station,'09:00','departure'),null,station);
+    }
+  }
+  for(const [line,stations] of Object.entries({Hachiko:['Myokaku'],Kawagoe:['Nishi-Kawagoe'],Sagami:['Kagawa','Hashimoto']}))
+    for(const station of stations) for(const dir of [1,-1]) assert.equal(resolve(line,station,dir,true),null,'unnumbered or variable: '+station);
 });

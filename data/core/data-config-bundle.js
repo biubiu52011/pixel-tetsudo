@@ -1419,6 +1419,9 @@ window.PLATFORM_DATA = {
     "Kisarazu": { "1": "4" }, // https://www.navitime.co.jp/poi/?node=00008652
   },
   "Sagami": {
+    "Kita-Chigasaki": { "1": "1", "-1": "2" }, // https://newikis.com/ja/北茅ケ崎駅
+    "Kurami": { "1": "2", "-1": "1" }, // https://ja.wikipedia.org/wiki/倉見駅
+    "Shake": { "1": "2", "-1": "1" }, // https://ja.wikipedia.org/wiki/社家駅
     // Published station direction evidence; no unnumbered or variable platform guesses.
     "Samukawa": { "1": "2", "-1": "1" }, // https://x.xlrd.org/x/ja.wikipedia.org/wiki/%E5%AF%92%E5%B7%9D%E9%A7%85
     "Ebina": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/ebina-sagamihome-info/
@@ -1926,6 +1929,10 @@ window.PLATFORM_DATA = {
     "Musashi-Masuko": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/station/23014
   },
   "Hachiko": {
+    "Yorii": { "1": "6", "-1": "5" }, // https://ja.wikipedia.org/wiki/寄居駅
+    "Gumma-Fujioka": { "1": "1", "-1": "2" }, // https://ja.wikipedia.org/wiki/群馬藤岡駅
+    "Kuragano": { "1": "1", "-1": "3" }, // https://w.atwiki.jp/northkanto_railway/pages/55.html
+    "Takasaki": { "-1": "3" }, // https://www.ekitan.com/sta-info/station/2448/indoor-map
     // Published station direction evidence; no unnumbered or variable platform guesses.
     "Moro": { "1": "1", "-1": "2" }, // https://ameblo.jp/s-limited-express/entry-12954784230.html
     "Ogose": { "1": "2", "-1": "2" }, // https://ameblo.jp/s-limited-express/entry-12836481884.html
