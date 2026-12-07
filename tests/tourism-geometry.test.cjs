@@ -158,3 +158,28 @@ test('第二批四条商店街采用有据的连续道路中心线及线上离�
     for(const engine of ['leaflet','maplibre']){const calls=run(engine,g);assert.ok(calls.some(c=>c[0]==='bounds'));assert.equal(calls.filter(c=>c[0]==='center').length,0);}
   }
 });
+
+test('神明六木遊歩道采用可追溯的两段实际步行道，不虚构连接',()=>{
+  const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const audit=JSON.parse(read('data/core/tourism_geometry_audit_walk01.json'));
+  assert.equal(audit.records.length,1);
+  assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);
+  const offline={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),offline);
+  assert.equal(JSON.stringify(offline.window.RAILWAY_TOURISM),JSON.stringify(data));
+  const r=audit.records[0], s=data.spots.find(x=>x.name===r.name);
+  assert.ok(s);assert.equal(s.geometry.type,'MultiLineString');
+  assert.deepEqual(s.geometrySource,r.geometrySource);assert.equal(s.geometrySource.license,'ODbL-1.0');
+  assert.deepEqual(s.coord,r.coord);
+  const lines=s.geometry.coordinates;
+  assert.equal(lines.length,2);assert.deepEqual(lines.map(l=>l.length),r.segments.map(x=>x.points));
+  const distance=(a,b)=>Math.hypot((a[0]-b[0])*90300,(a[1]-b[1])*111000);
+  assert.ok(lines.every(l=>l.length>=2&&l.every(p=>p.length===2&&p.every(Number.isFinite)&&p[0]>139&&p[0]<140&&p[1]>35&&p[1]<36)));
+  const m=lines.reduce((sum,l)=>sum+l.slice(1).reduce((a,p,i)=>a+distance(p,l[i]),0),0);
+  assert.equal(Math.round(m),r.mappedLengthM);assert.ok(Math.abs(m-r.officialLengthM)/r.officialLengthM<0.1);
+  assert.equal(Math.round(distance(lines[0].at(-1),lines[1].at(-1))),r.unmappedGapM);assert.ok(r.unmappedGapM>0);
+  const box={window:{t:k=>k}};vm.runInNewContext(source,box);
+  const geometry=box.window.TourismDetailCore.buildContext(s,'').mapGeometry;
+  assert.equal(geometry.type,'MultiLineString');
+  for(const engine of ['leaflet','maplibre']){const calls=run(engine,geometry);assert.ok(calls.some(c=>c[0]==='bounds'));assert.equal(calls.filter(c=>c[0]==='center').length,0);}
+});
