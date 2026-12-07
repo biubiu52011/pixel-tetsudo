@@ -793,19 +793,19 @@
             }
           }
           // enrich 返回 { times, downgrade }；downgrade = 直通贯通失败需降级为换乘的 transfer 段索引
-          var _times = (res && res.times) ? res.times : (res || {});
+          var _times = Object.assign({},res&&res.platforms||{},res&&res.times||{});
           for (var _ridx in _times) {
-            if (!res || !res.complete || !_times[_ridx]) continue;
+            if (!res || !_times[_ridx]) continue;
             var _tm = _times[_ridx];
             var _depCell = view.querySelector('[data-seg-dep-time="' + _ridx + '"]');
             var _arrCell = view.querySelector('[data-seg-arr-time="' + _ridx + '"]');
-            if (_depCell && _tm.dep) {
+            if (res.complete && _depCell && _tm.dep) {
               _depCell.textContent = _tm.dep;
               _depCell.dataset.timeConfirmed = 'true';
             }
             if (_arrCell) {
               // Display only published arrival clocks, never a station departure proxy.
-              var exactStopArrival=_tm.arr && _tm.arrivalClockConfirmed===true;
+              var exactStopArrival=res.complete && _tm.arr && _tm.arrivalClockConfirmed===true;
               _arrCell.textContent=exactStopArrival?_tm.arr:'—';
               _arrCell.dataset.timeConfirmed=exactStopArrival?'true':'false';
             }
@@ -819,10 +819,9 @@
             var _meta = view.querySelector('[data-seg-meta="' + _ridx + '"]');
             if (_slot && _meta) {
               var _parts = [];
-              if (_tm.train) _parts.push('<span class="journey-seg-train-number">' +
-                window.escapeHtml(_tm.train) + '</span>');
+              // The raw train number is a matching key, not a passenger label.
               if (_tm.platform) _parts.push('<span class="journey-seg-meta-label">' +
-                window.escapeHtml(t('search.platform_guide')) + '</span>' +
+                window.escapeHtml(t('search_result.departure_platform')) + '</span>' +
                 '<span class="journey-seg-platform">' +
                 window.escapeHtml(t('search.platform').replace('{p}', _tm.platform)) + '</span>');
               if (_parts.length) {
@@ -846,7 +845,7 @@
           }
           // Fill existing interchange slots from dated assignments or
           // directional guides; keep provenance internal.
-          var _connections = (res && res.complete && res.connections) || {};
+          var _connections = (res && res.connections) || {};
           Object.keys(_connections).forEach(function(_txIdx) {
             var _c = _connections[_txIdx];
             if (!_c || _c.through) return;
@@ -874,7 +873,8 @@
             var _txt = _tr.querySelector('.journey-transfer-text');
             if (_txt) {
               _txt.classList.remove('journey-transfer-text--through');
-              _txt.textContent = t('search_result.transfer');
+              _txt.textContent = res&&res.complete ? t('search_result.transfer') :
+                ({ja:'乗換未確認',zh:'换乘未确认',en:'Transfer unconfirmed',ko:'환승 미확인'}[window.currentLang]||'Transfer unconfirmed');
             }
             // When a through-service is downgraded, reveal the reserved UI slots.
             var slots = _tr.querySelector('.journey-platform-change');
