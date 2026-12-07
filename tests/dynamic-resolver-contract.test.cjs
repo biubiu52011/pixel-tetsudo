@@ -699,3 +699,22 @@ test('Ome west, Itsukaichi and Hachiko keep verified single platform numbers; ob
     for(const station of stations) for(const direction of [1,-1]) assert.equal(resolve(line,station,direction,true),null,'variable, unnumbered or unverified station excluded: '+station);
   }
 });
+
+
+test('Hachiko north, Kawagoe, Sagami and Kururi keep evidenced numbered platforms and reject ambiguous or unnumbered cases', () => {
+  const window={};
+  vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+  const {resolve,resolveTrain}=window.PlatformResolver;
+  for(const [line,rows] of Object.entries({"Hachiko":[["Moro","1","2"],["Ogose","2","2"]],"SaikyoKawagoe":[["Nisshin","1","2"],["Nishi-Omiya","1","2"],["Sashiogi","1","2"]],"Kawagoe":[["Matoba","1","2"],["Musashi-Takahagi","1","2"]],"Sagami":[["Samukawa","2","1"],["Ebina","2","1"],["Sobudaishita","2","1"],["Hara-Taima","2","1"],["Banda","1","2"],["Minami-Hashimoto","1","2"]],"Kururi":[["Kisarazu","4",null]]})) {
+    for(const [station,forward,backward] of rows) {
+      assert.equal(resolve(line,station,1,true),forward,line+'/'+station);
+      assert.equal(resolve(line,station,-1,true),backward,line+'/'+station);
+      assert.equal(resolve(line,station,0,true),null,station);
+      assert.match(forward,/^[0-9]+$/);
+      if(backward!==null) assert.match(backward,/^[0-9]+$/);
+      assert.equal(resolveTrain(line,'unknown','Weekday','2026-12-07',station,'09:00','departure'),null,station);
+    }
+  }
+  for(const [line,stations] of Object.entries({Hachiko:['Myokaku','Kodama','Gumma-Fujioka'],SaikyoKawagoe:['Minami-Furuya'],Kawagoe:['Kasahata','Nishi-Kawagoe'],Sagami:['Chigasaki','Hashimoto'],Kururi:['Yokota','Kururi']}))
+    for(const station of stations) for(const dir of [1,-1]) assert.equal(resolve(line,station,dir,true),null,'unverified or variable: '+station);
+});
