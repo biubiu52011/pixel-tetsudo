@@ -419,3 +419,23 @@ test('Chiyoda and Hibiya direction guides preserve distinct interchange platform
   assert.equal(resolve('Hibiya','Nakameguro',1),null);
   assert.equal(resolve('Hibiya','Kita-Senju',-1),'6・7');
 });
+
+
+test('Marunouchi, Hanzomon and Tozai ordinary direction platform guides remain line-scoped', () => {
+  const window = {};
+  vm.runInNewContext(read('data/core/platform-data.js'), { window, Date });
+  const {resolve, resolveTrain}=window.PlatformResolver;
+  for(const [line, rows] of Object.entries({"Marunouchi":[["Minami-Asagaya","2","1"],["Shin-Koenji","2","1"],["Higashi-Koenji","2","1"],["Shin-Nakano","2","1"],["Nishi-Shinjuku","2","1"],["Shinjuku-Sanchome","2","1"],["Shinjuku-Gyoemmae","2","1"],["Yotsuya-Sanchome","2","1"],["Yotsuya","2","1"],["Kokkai-Gijidomae","2","1"],["Kasumigaseki","2","1"],["Otemachi","2","1"],["Awajicho","2","1"],["Ochanomizu","2","1"],["Hongo-Sanchome","2","1"],["Korakuen","2","1"],["Myogadani","2","1"],["Shin-Otsuka","2","1"]],"Hanzomon":[["Aoyama-itchome","4","3"],["Nagatacho","4","3"],["Hanzomon","2","1"],["Jimbocho","6","5"],["Otemachi","8","7"],["Mitsukoshimae","4","3"],["Suitengumae","2","1"],["Sumiyoshi","2","1"],["Kinshicho","2","1"]],"Tozai":[["Ochiai","1","2"],["Takadanobaba","1","2"],["Waseda","1","2"],["Kagurazaka","1","2"],["Iidabashi","1","2"],["Kudanshita","1","2"],["Takebashi","1","2"],["Otemachi","3","4"],["Nihombashi","3","4"],["Kayabacho","3","4"],["Monzen-Nakacho","1","2"],["Kiba","1","2"],["Nishi-Kasai","1","2"],["Urayasu","1","2"],["Minami-Gyotoku","1","2"],["Gyotoku","1","2"]]})) {
+    for(const [station,forward,backward] of rows) {
+      assert.equal(resolve(line,station,1),forward,line+'/'+station);
+      assert.equal(resolve(line,station,-1),backward,line+'/'+station);
+      assert.equal(resolve(line,station,0),null,station);
+      assert.equal(resolveTrain(line,'unknown','Weekday','2026-12-07',station,'09:00','departure'),null,station);
+    }
+  }
+  assert.equal(resolve('Tozai','Minami-Sunamachi',1),null,'station reconstruction excluded');
+  assert.equal(resolve('Tozai','Nakano',1),null,'complex terminal excluded');
+  assert.equal(resolve('Tozai','Myoden',1),null,'multiple platforms excluded');
+  assert.equal(resolve('Hanzomon','Kiyosumi-Shirakawa',1),null,'turnback station excluded');
+  assert.equal(resolve('Marunouchi','Nakano-Sakaue',1),null,'branch junction excluded');
+});

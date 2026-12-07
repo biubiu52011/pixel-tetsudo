@@ -1414,6 +1414,25 @@ window.getTransferHint = function(stationId, lang) {
  *       内外回 direction 均判 1）故意不收录，避免错误引导；常磐緩行線（4-6番線）未收录（緩行=千代田線直通系）。
  */
 window.PLATFORM_DATA = {
+  "Tozai": {
+    // Individually sourced ordinary direction guides; not train-specific or real-time assignments.
+    "Ochiai": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/ochiai-metrotozaihome-info/
+    "Takadanobaba": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/takadanobaba-metrotozaihome-info/
+    "Waseda": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/waseda-metrotozaihome-info/
+    "Kagurazaka": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/kagurazaka-metrotozaihome-info/
+    "Iidabashi": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/iidabashi-metrotozailine-toeiooedo-transfer-information/
+    "Kudanshita": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/kudanshita-metrotozaihome-info/
+    "Takebashi": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/takebashi-metrotozaihome-info/
+    "Otemachi": { "1": "3", "-1": "4" }, // https://wadattsu261.com/content/z-metrohanzomonhome-all-info/2/
+    "Nihombashi": { "1": "3", "-1": "4" }, // https://wadattsu261.com/content/nihonbashi-toeiasakusa-metrotozailine-transfer-information/
+    "Kayabacho": { "1": "3", "-1": "4" }, // https://wadattsu261.com/content/kayabacho-metrotozaihome-info/
+    "Monzen-Nakacho": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/monzennakacho-metrotozaihome-info/
+    "Kiba": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/kiba-metrotozaihome-info/
+    "Nishi-Kasai": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/nishikasai-metrotozaihome-info/
+    "Urayasu": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/urayasu-metrotozaihome-info/
+    "Minami-Gyotoku": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/minamigyotoku-metrotozaihome-info/
+    "Gyotoku": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/gyotoku-metrotozaihome-info/
+  },
   // ===== 南北線（目黒 → 赤羽岩淵；岛式1面2线，通常方向別案内） =====
   "Namboku": {
     "Shirokanedai": { "1": "1", "-1": "2" }, // 相対式2面2線・三田線共用; https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=384 ; https://wadattsu261.com/content/shirokanedai-toeimita-metronambokuhome-info/
@@ -1724,6 +1743,25 @@ window.PLATFORM_DATA = {
   },
   // ===== 丸ノ内線（荻窪@0 → 池袋；新宿升序1=池袋方面、降序-1=荻窪方面） =====
   "Marunouchi": {
+    // Individually sourced ordinary direction guides; not train-specific or real-time assignments.
+    "Minami-Asagaya": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/minamiasagaya-metromarunouchihome-info/
+    "Shin-Koenji": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/shinkoenji-metromarunouchihome-info/
+    "Higashi-Koenji": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/higashikoenji-metromarunouchihome-info/
+    "Shin-Nakano": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/shinnakano-metromarunouchihome-info/
+    "Nishi-Shinjuku": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/nishishinjuku-metromarunouchihome-info/
+    "Shinjuku-Sanchome": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/shinjukusanchome-metromarunouchihome-info/
+    "Shinjuku-Gyoemmae": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/shinjukugyoenmae-metromarunouchihome-info/
+    "Yotsuya-Sanchome": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/yotsuyasanchome-metromarunouchihome-info/
+    "Yotsuya": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/yotsuya-metromarunouchihome-info/
+    "Kokkai-Gijidomae": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/kokkaigijidomae-metromarunouchihome-info/
+    "Kasumigaseki": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/kasumigaseki-metrohibiya-marunouchiline-transfer-information/
+    "Otemachi": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/otemachi-metromarunouchihome-info/
+    "Awajicho": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/awajicho-metromarunouchihome-info/
+    "Ochanomizu": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/m-metromarunouchihome-all-info/2/
+    "Hongo-Sanchome": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/hongosanchome-metromarunouchihome-info/
+    "Korakuen": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/korakuen-metromarunouchihome-info/
+    "Myogadani": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/m-metromarunouchihome-all-info/
+    "Shin-Otsuka": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/shinotsuka-metromarunouchihome-info/
     "Shinjuku": { "1": "2", "-1": "1" },     // 池袋方面 2 / 荻窪・方南町方面 1
     "Ikebukuro": { "-1": "1・2" },           // 池袋为端点，発車=荻窪方面（降序-1）1・2
     "Tokyo": { "1": "2", "-1": "1" },         // 池袋方面 2 / 荻窪・方南町方面 1
@@ -1787,6 +1825,16 @@ window.PLATFORM_DATA = {
   },
   // ===== 半蔵門線（渋谷@0 → 押上；升序1=押上・久喜方面） =====
   "Hanzomon": {
+    // Individually sourced ordinary direction guides; not train-specific or real-time assignments.
+    "Aoyama-itchome": { "1": "4", "-1": "3" }, // https://wadattsu261.com/content/aoyamaicchome-metrohanzomonhome-info/
+    "Nagatacho": { "1": "4", "-1": "3" }, // https://wadattsu261.com/content/nagatacho-metrohanzomonhome-info/
+    "Hanzomon": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/hanzomon-metrohanzomonhome-info/
+    "Jimbocho": { "1": "6", "-1": "5" }, // https://wadattsu261.com/content/z-metrohanzomonhome-all-info/2/
+    "Otemachi": { "1": "8", "-1": "7" }, // https://wadattsu261.com/content/z-metrohanzomonhome-all-info/2/
+    "Mitsukoshimae": { "1": "4", "-1": "3" }, // https://wadattsu261.com/content/z-metrohanzomonhome-all-info/2/
+    "Suitengumae": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/z-metrohanzomonhome-all-info/2/
+    "Sumiyoshi": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/sumiyoshi-metrohanzomonhome-info/
+    "Kinshicho": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/kinshicho-metrohanzomonhome-info/
     "Shibuya": { "1": "2" },                    // 押上〈スカイツリー前〉・久喜・南栗橋方面 2
     "Oshiage": { "-1": "1" }                    // 押上为端点，発車=渋谷・中央林間方面（降序-1）1
   },
