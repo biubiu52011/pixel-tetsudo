@@ -183,3 +183,39 @@ test('神明六木遊歩道采用可追溯的两段实际步行道，不虚构�
   assert.equal(geometry.type,'MultiLineString');
   for(const engine of ['leaflet','maplibre']){const calls=run(engine,geometry);assert.ok(calls.some(c=>c[0]==='bounds'));assert.equal(calls.filter(c=>c[0]==='center').length,0);}
 });
+
+test('十条銀座商店街的主街与东西支路采用有源的三段真实道路',()=>{
+  const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const audit=JSON.parse(read('data/core/tourism_geometry_audit_street03.json'));
+  assert.equal(audit.records.length,1);
+  assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);
+  const offline={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),offline);
+  assert.equal(JSON.stringify(offline.window.RAILWAY_TOURISM),JSON.stringify(data));
+  const r=audit.records[0],spot=data.spots.find(s=>s.name===r.name);
+  assert.ok(spot);
+  assert.equal(spot.geometry.type,'MultiLineString');
+  assert.deepEqual(spot.geometrySource,r.geometrySource);
+  assert.deepEqual(spot.coord,r.currentCoord);
+  const lines=spot.geometry.coordinates;
+  assert.equal(lines.length,3);
+  assert.deepEqual(lines.map(l=>l.length),r.segments.map(s=>s.points));
+  assert.deepEqual(lines[1].at(-1),lines[0][3]);
+  assert.deepEqual(lines[2].at(-1),lines[0][2]);
+  for(let i=0;i<3;i++){
+    const line=lines[i];
+    assert.ok(line.every(p=>p.length===2&&p.every(Number.isFinite)&&p[0]>139.72&&p[0]<139.723&&p[1]>35.76&&p[1]<35.765));
+    const length=line.slice(1).reduce((sum,p,k)=>sum+Math.hypot((p[0]-line[k][0])*90300,(p[1]-line[k][1])*111000),0);
+    assert.equal(Math.round(length),r.segments[i].mappedLengthM);
+  }
+  assert.ok(Math.abs(r.segments[0].mappedLengthM-375)/375<0.05);
+  assert.ok(Math.abs(r.segments[1].mappedLengthM+r.segments[2].mappedLengthM-150)/150<0.08);
+  const box={window:{t:k=>k}};vm.runInNewContext(source,box);
+  const geometry=box.window.TourismDetailCore.buildContext(spot,'').mapGeometry;
+  assert.equal(geometry.type,'MultiLineString');
+  for(const engine of ['leaflet','maplibre']){
+    const calls=run(engine,geometry);
+    assert.ok(calls.some(c=>c[0]==='bounds'));
+    assert.equal(calls.filter(c=>c[0]==='center').length,0);
+  }
+});

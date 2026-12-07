@@ -1,0 +1,84 @@
+{
+  "batch": "MAP-STREET-03",
+  "reviewedAt": "2026-12-07",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "https://www.openstreetmap.org/copyright",
+  "method": "Exact named pedestrian arcs from ward TopoJSON, joined only at identical endpoints; three paths share two existing junctions. Main arcade compared with official circa 375m, side branches with published circa 150m combined. Simplified 2026-06-12 snapshot; not a membership boundary.",
+  "records": [
+    {
+      "name": "十条銀座商店街",
+      "type": "MultiLineString",
+      "sourceManifest": "https://github.com/hwcharlton/geo-data/blob/master/packs/kita/road/high.manifest.json",
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://github.com/hwcharlton/geo-data/blob/master/packs/kita/road/high.topo.json",
+        "sourceSnapshot": "https://api.github.com/repos/hwcharlton/geo-data/git/blobs/4001506db452e7ee6bcfbf24c9d268121fbd821a",
+        "sourceDataDate": "2026-06-12",
+        "officialReference": "https://jujo-ginza.com/aboutus/",
+        "officialMap": "https://jujo-ginza.com/map/",
+        "scope": "Three exact named pedestrian centerlines (main arcade, west street, east street); approximate mapped extent, not current membership or legal boundary.",
+        "reviewStatus": "mapped-reference"
+      },
+      "originalCoord": [
+        35.7612,
+        139.7222
+      ],
+      "currentCoord": [
+        35.7624016,
+        139.7212938
+      ],
+      "segments": [
+        {
+          "name": "main",
+          "arcs": [
+            7357,
+            7358,
+            7359,
+            7360,
+            7361,
+            7362,
+            7363,
+            7364,
+            7365,
+            7366,
+            7367,
+            7368,
+            7369,
+            7370,
+            7371,
+            7372
+          ],
+          "points": 17,
+          "mappedLengthM": 390
+        },
+        {
+          "name": "west",
+          "arcs": [
+            7375,
+            7376,
+            7377
+          ],
+          "points": 4,
+          "mappedLengthM": 79
+        },
+        {
+          "name": "east",
+          "arcs": [
+            7378,
+            7379,
+            7380
+          ],
+          "points": 4,
+          "mappedLengthM": 80
+        }
+      ],
+      "officialReferenceLengthM": {
+        "mainApprox": 375,
+        "westEastCombinedApprox": 150
+      },
+      "lengthReference": "https://www.ofsi.or.jp/file/mng_dept/concours/R2gaiyou.pdf#page=15",
+      "selection": "Main named road and two separately named pedestrian branches only; exclude neighboring Jujo Fujimi Ginza, Naka-dori and unnamed streets."
+    }
+  ]
+}
