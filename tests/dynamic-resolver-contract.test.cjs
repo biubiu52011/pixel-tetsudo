@@ -400,3 +400,22 @@ test('Ginza ordinary two-track platform guide uses 2 toward Asakusa and 1 toward
   assert.equal(resolve('Ginza','Akasaka-mitsuke',1),null);
   assert.equal(resolve('Ginza','Shibuya',1),'1・2');
 });
+
+
+test('Chiyoda and Hibiya direction guides preserve distinct interchange platform numbers', () => {
+  const window = {};
+  vm.runInNewContext(read('data/core/platform-data.js'), { window, Date });
+  const {resolve, resolveTrain}=window.PlatformResolver;
+  for(const [line, rows] of Object.entries({"Chiyoda":[["Yoyogi-Koen","2","1"],["Omotesando","2","1"],["Nogizaka","2","1"],["Akasaka","2","1"],["Kokkai-Gijidomae","4","3"],["Kasumigaseki","6","5"],["Hibiya","4","3"],["Nijubashimae","2","1"],["Otemachi","6","5"],["Shin-Ochanomizu","2","1"],["Nezu","2","1"],["Sendagi","2","1"],["Nishi-Nippori","2","1"],["Machiya","2","1"]],"Hibiya":[["Ebisu","2","1"],["Hiroo","2","1"],["Kamiyacho","2","1"],["Toranomon-Hills","2","1"],["Hibiya","2","1"],["Higashi-Ginza","4","3"],["Hatchobori","2","1"],["Kayabacho","2","1"],["Ningyocho","2","1"],["Kodemmacho","2","1"],["Naka-Okachimachi","2","1"],["Iriya","2","1"],["Minowa","2","1"],["Minami-Senju","2","1"]]})) {
+    for(const [station,forward,backward] of rows) {
+      assert.equal(resolve(line,station,1),forward,station);
+      assert.equal(resolve(line,station,-1),backward,station);
+      assert.equal(resolve(line,station,0),null,station);
+      assert.equal(resolveTrain(line,'unknown','Weekday','2026-12-07',station,'09:00','departure'),null,station);
+    }
+  }
+  assert.equal(resolve('Chiyoda','Ayase',1),null);
+  assert.equal(resolve('Hibiya','Okachimachi',1),null);
+  assert.equal(resolve('Hibiya','Nakameguro',1),null);
+  assert.equal(resolve('Hibiya','Kita-Senju',-1),'6・7');
+});

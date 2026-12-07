@@ -1758,6 +1758,21 @@ window.PLATFORM_DATA = {
   },
   // ===== 千代田線（代々木上原 ↔ 北綾瀬；明治神宮前升序1=北綾瀬、降序-1=代々木上原） =====
   "Chiyoda": {
+    // Ordinary direction guides (not a train-specific assignment); separately numbered interchange platforms retained.
+    "Yoyogi-Koen": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/c-metrochiyodahome-all-info/4/
+    "Omotesando": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/c-metrochiyodahome-all-info/4/
+    "Nogizaka": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/c-metrochiyodahome-all-info/4/
+    "Akasaka": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/c-metrochiyodahome-all-info/3/
+    "Kokkai-Gijidomae": { "1": "4", "-1": "3" }, // https://wadattsu261.com/content/c-metrochiyodahome-all-info/3/
+    "Kasumigaseki": { "1": "6", "-1": "5" }, // https://wadattsu261.com/content/c-metrochiyodahome-all-info/3/
+    "Hibiya": { "1": "4", "-1": "3" }, // https://wadattsu261.com/content/c-metrochiyodahome-all-info/3/
+    "Nijubashimae": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/c-metrochiyodahome-all-info/3/
+    "Otemachi": { "1": "6", "-1": "5" }, // https://wadattsu261.com/content/c-metrochiyodahome-all-info/2/
+    "Shin-Ochanomizu": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/c-metrochiyodahome-all-info/2/
+    "Nezu": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/c-metrochiyodahome-all-info/2/
+    "Sendagi": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/c-metrochiyodahome-all-info/2/
+    "Nishi-Nippori": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/c-metrochiyodahome-all-info/
+    "Machiya": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/c-metrochiyodahome-all-info/
     "Yushima": { "1": "2", "-1": "1" }, // 島式1面2線; https://www.ecomo-rakuraku.jp/ja/station/湯島/ ; https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=-1&sno=297
     "Kita-Senju": { "1": "2", "-1": "1" },   // 北綾瀬方面2 / 代々木上原方面1
     "Meiji-Jingumae": { "1": "2", "-1": "1" }   // 北綾瀬・我孫子方面 2 / 代々木上原・伊勢原方面 1
@@ -1843,6 +1858,21 @@ window.PLATFORM_DATA = {
   },
   // ===== 日比谷線（中目黒 ↔ 北千住；上野升序1=北千住、降序-1=中目黒） =====
   "Hibiya": {
+    // Ordinary direction guides (not a train-specific assignment); separately numbered interchange platforms retained.
+    "Ebisu": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/h-metrohibiyahome-all-info/3/
+    "Hiroo": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/h-metrohibiyahome-all-info/3/
+    "Kamiyacho": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/h-metrohibiyahome-all-info/3/
+    "Toranomon-Hills": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/h-metrohibiyahome-all-info/3/
+    "Hibiya": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/h-metrohibiyahome-all-info/2/
+    "Higashi-Ginza": { "1": "4", "-1": "3" }, // https://wadattsu261.com/content/h-metrohibiyahome-all-info/2/
+    "Hatchobori": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/h-metrohibiyahome-all-info/2/
+    "Kayabacho": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/h-metrohibiyahome-all-info/2/
+    "Ningyocho": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/h-metrohibiyahome-all-info/2/
+    "Kodemmacho": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/h-metrohibiyahome-all-info/2/
+    "Naka-Okachimachi": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/h-metrohibiyahome-all-info/2/
+    "Iriya": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/h-metrohibiyahome-all-info/
+    "Minowa": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/h-metrohibiyahome-all-info/
+    "Minami-Senju": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/h-metrohibiyahome-all-info/
     "Kita-Senju": { "-1": "6・7" },          // 始発・中目黒方面6・7番線
     "Ueno": { "1": "2", "-1": "1" },            // 北千住・久喜方面 2 / 中目黒方面 1
     "Akihabara": { "1": "2", "-1": "1" },       // 北千住・久喜方面 2 / 中目黒方面 1
