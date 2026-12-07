@@ -35,4 +35,4 @@ jobs:
           node --check js/route-search.js
           node --check js/route-timetable.js
           node --check js/search-ui.js
-          node --test tests/route-timetable-scoped-station-id.test.cjs tests/route-search-independent-data.test.cjs tools/route-timetable-service-calendar.test.cjs
+          node --test tests/route-timetable-scoped-station-id.test.cjs tests/route-search-independent-data.test.cjs tests/route-search-topology-guards.test.cjs tools/route-timetable-service-calendar.test.cjs

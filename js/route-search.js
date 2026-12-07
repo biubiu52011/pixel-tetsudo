@@ -47,9 +47,12 @@
     if (meta.serviceSequence === null) return [base];
     return meta.serviceSequence.flatMap((st,i) => st === station ? [base + STATE_SEP + i] : []);
   }
+  // An unboarded line change cannot serve as a zero-length ride.
+  function phaseKey(base, phase) { return base + String.fromCharCode(2) + phase; }
   function decodeState(key) {
-    const [station, lineId, visit] = key.split(STATE_SEP);
-    return { station, lineId, visit: visit === undefined ? null : Number(visit) };
+    const [base,phase] = key.split(String.fromCharCode(2));
+    const [station, lineId, visit] = base.split(STATE_SEP);
+    return { station, lineId, visit: visit === undefined ? null : Number(visit), phase:phase||'start' };
   }
   function buildStationGraph() {
     if (_graphCache) return _graphCache;
@@ -399,7 +402,8 @@
     const prev = new Map(); // key -> { key, station, line }
     const rideDur = new Map(); // accumulated ride-only minutes (excludes penalty)
     for (const lid of startLines) {
-      for (const k of stateKeys(layer.lineMeta[lid], fromKey, lid)) {
+      for (const raw of stateKeys(layer.lineMeta[lid], fromKey, lid)) {
+        const k=phaseKey(raw,'start');
         dist.set(k, [0, 0]);
         rideDur.set(k, 0);
         heap.push([0, 0, k]);
@@ -431,7 +435,7 @@
       }
       for (const ai of adj) {
         const nst = explicit ? meta.serviceSequence[ai] : meta.stations[ai];
-        const nk = nst + STATE_SEP + lid + (explicit ? STATE_SEP + ai : '');
+        const nk = phaseKey(nst + STATE_SEP + lid + (explicit ? STATE_SEP + ai : ''),'ride');
         // No source-verified timetable: the normal two-minute topology estimate.
         let d = explicit ? (_isTopologyBreak(meta,st,nst) ? Infinity : 2) : segmentDuration(meta, Math.min(pos, ai));
         if (!Number.isFinite(d)) continue; // a third-sector or abandoned gap is not a ride
@@ -447,9 +451,10 @@
 
       // A new departure from another occurrence is a reboarding, never a
       // zero-cost continuation across the end of an ordered service.
-      if (explicit) {
-        for (const nk of stateKeys(meta,st,lid)) {
-          if (nk === key) continue;
+      if (explicit && state.phase==='ride') {
+        for (const raw of stateKeys(meta,st,lid)) {
+          if (decodeState(raw).visit===state.visit) continue;
+          const nk=phaseKey(raw,'transfer');
           const nc = cost + pen.transfer, nt = transfers + 1;
           const tc = dist.get(nk);
           if (!tc || nc < tc[0] || (nc === tc[0] && nt < tc[1])) {
@@ -460,6 +465,9 @@
           }
         }
       }
+      // Require a real ride between line changes. Initial lines are
+      // seeded directly, so returning to the origin to change is redundant.
+      if(state.phase==='transfer'||(st===fromKey&&state.phase!=='start')) continue;
       // 在同一车站换乘其他线路。
       const otherLines = stationLines.get(st) || new Set();
       // 异名换乘：transferStations[].toStation 将本站连接到目标线路上 ID 不同的车站，
@@ -477,8 +485,13 @@
           if (!layer.lineMeta[ol] || !layer.lineMeta[ol].positions.has(txSt)) continue;
           if (!_plausibleTransfer(layer, st, lid, txSt, ol)) continue;
           const isAlias = txSt !== st;
+          const aliasRule=isAlias && aliases && aliases.get(txSt);
+          const endpointWalk=isAlias && (state.phase==='start'||txSt===toKey);
+          if(state.phase==='start'&&!isAlias)continue;
+          if(endpointWalk && (!aliasRule || !(aliasRule.walk>0)))continue;
           const through = !isAlias && isThroughAtStation(lid, ol, st);
-          let txCost = through ? pen.through : pen.transfer;
+          // A topology boundary is only a prospective through service.
+          let txCost = through ? Math.min(3,pen.transfer) : pen.transfer;
           if (!through) {
             if (isAlias && aliases && aliases.has(txSt)) {
               const rule = aliases.get(txSt);
@@ -490,8 +503,10 @@
               if (p && p.out) txCost += (p.walk || 0);
             }
           }
-          const nc = cost + txCost, nt = transfers + 1;
-          for (const nk of stateKeys(layer.lineMeta[ol],txSt,ol)) {
+          if(endpointWalk)txCost=aliasRule.walk;
+          const nc = cost + txCost, nt = transfers + (endpointWalk?0:1);
+          for (const raw of stateKeys(layer.lineMeta[ol],txSt,ol)) {
+            const nk=phaseKey(raw,'transfer');
             const tc = dist.get(nk);
             if (!tc || nc < tc[0] || (nc === tc[0] && nt < tc[1])) {
               dist.set(nk, [nc, nt]);
@@ -565,13 +580,15 @@
       pushRide(lastSt,lastSt,lastLine,false);
     }
 
+    const routeSegments=buildRouteSegments({lineInfo:lineInfo});
+    const endpointMinutes=routeSegments.reduce((n,s)=>n+(s.endpointWalk?s.walkingDuration:0),0);
     return {
       path: path,
-      durationMin: rideDur.get(endKey) || 0,
+      durationMin: (rideDur.get(endKey) || 0)+endpointMinutes,
       segments: path.length - 1,
       lineInfo: lineInfo,
       mode: mode || "combo",
-      routeSegments: buildRouteSegments({ lineInfo: lineInfo })
+      routeSegments: routeSegments
     };
   }
 
@@ -631,15 +648,32 @@
         if (nextLid && nextLid !== lineId) {
           // 直通徽章同样按接续站判定（避免在非接续共站显示"乗換不要"）
           const targetFrom = route.lineInfo[i + 1] && route.lineInfo[i + 1].from;
-          const through = !!(lineId && nextLid && targetFrom === seg.to && isThroughAtStation(lineId, nextLid, seg.to));
+          const next=route.lineInfo[i+1];
+          const hasIncoming=seg.from!==seg.to, hasOutgoing=next.from!==next.to;
+          function neighbor(info,atEnd) {
+            if(Array.isArray(info.stationPath)&&info.stationPath.length>1)
+              return atEnd?info.stationPath[info.stationPath.length-2]:info.stationPath[1];
+            const order=lineOrder[info.lines[0]];
+            const rail=window.RailwayDB&&window.RailwayDB.getLine&&window.RailwayDB.getLine(info.lines[0]);
+            if(!order||!rail||!rail.stations)return null;
+            const a=order[info.from],b=order[info.to];
+            if(a==null||b==null||a===b)return null;
+            return rail.stations[atEnd?b-Math.sign(b-a):a+Math.sign(b-a)]||null;
+          }
+          const incoming=neighbor(seg,true),outgoing=neighbor(next,false);
+          const through = !!(hasIncoming && hasOutgoing && lineId && nextLid && targetFrom === seg.to &&
+            !(incoming && outgoing && incoming===outgoing) && isThroughAtStation(lineId, nextLid, seg.to));
           const source = window.RailwayDB && window.RailwayDB.getLine ? window.RailwayDB.getLine(lineId) : null;
           const target = window.RailwayDB && window.RailwayDB.getLine ? window.RailwayDB.getLine(nextLid) : null;
           const declaration = ((source && source.transferStations) || []).find(t =>
               t.station === seg.to && t.lineId === nextLid && (!t.toStation || t.toStation === targetFrom)) ||
             ((target && target.transferStations) || []).find(t =>
               t.station === targetFrom && t.lineId === lineId && (!t.toStation || t.toStation === seg.to));
-          const walkingDuration = declaredWalkMinutes(declaration);
-          segments.push({ type: 'transfer', station: seg.to, toStation: targetFrom || seg.to, fromLine: lineId, toLines: [nextLid], walking: declaration ? declaration.type === 'out' : false, walkingDuration: walkingDuration, samePlatform: !!(declaration && declaration.samePlatform === true), through: through });
+          const endpointWalk=targetFrom!==seg.to && !hasIncoming && i===0?'start':
+            targetFrom!==seg.to && !hasOutgoing && i===route.lineInfo.length-2?'end':null;
+          const aliasRule=endpointWalk && buildLayerGraph().aliasTransfers.get(seg.to+STATE_SEP+lineId)?.get(nextLid)?.get(targetFrom);
+          const walkingDuration = endpointWalk && aliasRule ? aliasRule.walk : declaredWalkMinutes(declaration);
+          segments.push({ type: 'transfer', station: seg.to, toStation: targetFrom || seg.to, fromLine: lineId, toLines: [nextLid], walking: !!endpointWalk || (declaration ? declaration.type === 'out' : false), walkingDuration: walkingDuration, samePlatform: !!(declaration && declaration.samePlatform === true), through: through, endpointWalk:endpointWalk });
         }
       }
     }
@@ -746,7 +780,7 @@
       if(!route||!route.routeSegments||!route.routeSegments.some(function(s){return s.type==='ride';}))return;
       if(route.durationMin>maxDuration)return;
       var rides=route.routeSegments.filter(function(s){return s.type==='ride';});
-      if(rides.length>5||route.routeSegments.filter(function(s){return s.type==='transfer';}).length>4)return;
+      // No fixed ride/transfer ceiling; the candidate and probe budgets remain bounded.
       var signature=route.routeSegments.map(function(s){return s.type==='ride'?
         s.lineId+':'+s.fromStation+':'+s.toStation:'tx:'+s.station+':'+s.toStation;}).join('|');
       if(seen.has(signature))return;

@@ -227,8 +227,34 @@
   }
   function enrichSegments(segments, options) {
     var ctx=context(options), rides=[], transfers=[];
-    (segments || []).forEach(function(s,i){if(s.type==='ride') rides.push({seg:s,idx:i});else if(s.type==='transfer') transfers[rides.length-1]={seg:s,idx:i};});
-    if(ctx.minute==null || !rides.length) return Promise.resolve({times:{},complete:false,reason:'invalid'});
+    var startWalk=0,endWalk=0,invalid=false;
+    (segments || []).forEach(function(s,i){
+      if(s.type==='ride')rides.push({seg:s,idx:i});
+      else if(s.type==='transfer'){
+        if(s.endpointWalk){
+          var mins=Number(s.walkingDuration);
+          if(!Number.isInteger(mins)||mins<=0||s.through)invalid=true;
+          if(s.endpointWalk==='start'&&i===0)startWalk=mins;
+          else if(s.endpointWalk==='end'&&i===segments.length-1)endWalk=mins;
+          else invalid=true;
+        }else{
+          if(transfers[rides.length-1]||!rides.length)invalid=true;
+          transfers[rides.length-1]={seg:s,idx:i};
+        }
+      }
+    });
+    if(transfers[rides.length-1])invalid=true;
+    rides.forEach(function(r,i){
+      if(!i)return;
+      var tx=transfers[i-1],prior=rides[i-1];
+      if(!tx||tx.idx!==prior.idx+1||r.idx!==tx.idx+1||
+          (tx.seg.station&&tx.seg.station!==prior.seg.toStation)||
+          ((tx.seg.toStation||tx.seg.station)&&(tx.seg.toStation||tx.seg.station)!==r.seg.fromStation))invalid=true;
+    });
+    if(startWalk && segments[0].toStation!==rides[0]?.seg.fromStation)invalid=true;
+    if(endWalk && segments[segments.length-1].station!==rides[rides.length-1]?.seg.toStation)invalid=true;
+    if(ctx.minute==null || !rides.length || invalid) return Promise.resolve({
+      times:{},complete:false,reason:'invalid',downgrade:(segments||[]).flatMap(function(s,i){return s.type==='transfer'&&s.through?[i]:[];})});
     var ids=Array.from(new Set(rides.map(function(r){return r.seg.lineId;})));
     return Promise.all(ids.map(function(id){return load(id,ctx.date);})).then(function(lists){
       var choices=rides.map(function(r){
@@ -243,7 +269,7 @@
           reason:choices[i].length?'candidate-found':source.reason==='loaded'?'no-matching-stop-pair-or-calendar':source.reason};
       });
       // Dynamic programming retains alternate train choices; greedy boarding can miss a later express or feasible transfer.
-      var reverse=ctx.mode==='arrive', states=[{cursor:ctx.minute,hits:[],train:null}], order=rides.map(function(_,i){return i;});
+      var reverse=ctx.mode==='arrive', states=[{cursor:ctx.minute+(ctx.mode==='arrive'?-endWalk:startWalk),hits:[],train:null}], order=rides.map(function(_,i){return i;});
       if(reverse) order.reverse();
       order.forEach(function(i){
         var next=[];
@@ -300,7 +326,9 @@
       });
       var finalHit=hits[hits.length-1],arrivalConfirmed=finalHit.arrivalClockConfirmed===true;
       // The destination's departure clock is a routing bound, not a verified arrival.
-      return {times:times,connections:connections,downgrade:downgrade,diagnostics:diagnostics,complete:true,serviceDate:ctx.date,departure:hits[0].dep,departureMinute:hits[0].depMin,arrival:arrivalConfirmed?finalHit.arr:null,arrivalMinute:arrivalConfirmed?finalHit.arrMin:null,arrivalClockConfirmed:arrivalConfirmed,durationMin:arrivalConfirmed?finalHit.arrMin-hits[0].depMin:null,initialWait:ctx.mode==='arrive' ? 0 : hits[0].depMin-ctx.minute};
+      function clock(minute){return String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');}
+      var departureMinute=hits[0].depMin-startWalk,arrivalMinute=finalHit.arrMin+endWalk;
+      return {times:times,connections:connections,downgrade:downgrade,diagnostics:diagnostics,complete:true,serviceDate:ctx.date,departure:startWalk?clock(departureMinute):hits[0].dep,departureMinute:departureMinute,arrival:arrivalConfirmed?(endWalk?clock(arrivalMinute):finalHit.arr):null,arrivalMinute:arrivalConfirmed?arrivalMinute:null,arrivalClockConfirmed:arrivalConfirmed,durationMin:arrivalConfirmed?arrivalMinute-departureMinute:null,initialWait:ctx.mode==='arrive' ? 0 : departureMinute-ctx.minute};
     });
   }
   window.RouteTimetable={enrichSegments:enrichSegments,findNextTrain:findNextTrain,getTransferBuffer:buffer,

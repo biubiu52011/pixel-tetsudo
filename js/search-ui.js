@@ -449,11 +449,8 @@
       }
       return evaluate(candidates).then(function(entries){
         // Use the selected service date before rejecting an entire route.
-        // If every fast topology alternative misses the day's timetable,
-        // inspect a wider, bounded set rather than treating eight static
-        // routes as the entire railway network.
-        if(generation!==self._renderGeneration || !service || !service.enrichSegments ||
-            entries.some(function(item){return item.schedule && item.schedule.complete;}))
+        // A matched detour does not prove the initial candidates were best.
+        if(generation!==self._renderGeneration || !service || !service.enrichSegments)
           return entries;
         var first=entries[0]&&entries[0].route;
         if(!first||!first.path||first.path.length<2||
@@ -475,7 +472,7 @@
         function transfers(entry) {
           var connections=entry.schedule&&entry.schedule.connections||{};
           return entry.route.routeSegments.filter(function(seg,i){
-            return seg.type==='transfer' && !(connections[i]?connections[i].through:seg.through);
+            return seg.type==='transfer' && !seg.endpointWalk && !(connections[i]?connections[i].through:seg.through);
           }).length;
         }
         function minutes(clock) {
@@ -627,7 +624,7 @@
       var dur = result.durationMin || 0;
       var transfers = 0;
       var segs = result.routeSegments || result.lineInfo || [];
-      for (var i = 0; i < segs.length; i++) { if (segs[i].type === 'transfer' && !segs[i].through) transfers++; }
+      for (var i = 0; i < segs.length; i++) { if (segs[i].type === 'transfer' && !segs[i].endpointWalk && !segs[i].through) transfers++; }
 
       var origin = window.RailwayDB && window.RailwayDB.resolveStationName ? window.RailwayDB.resolveStationName(result.path[0], lang) : (result.path[0] || '');
       var dest = window.RailwayDB && window.RailwayDB.resolveStationName ? window.RailwayDB.resolveStationName(result.path[result.path.length - 1], lang) : (result.path[result.path.length - 1] || '');
@@ -903,8 +900,8 @@
                 matched.sort(function(a,b) {
                   var aa=a.schedule,bb=b.schedule;
                   if (_rtSelf.currentMode==='transfers') {
-                    var aTx=a.route.routeSegments.filter(function(s){return s.type==='transfer'&&!s.through;}).length;
-                    var bTx=b.route.routeSegments.filter(function(s){return s.type==='transfer'&&!s.through;}).length;
+                    var aTx=a.route.routeSegments.filter(function(s){return s.type==='transfer'&&!s.endpointWalk&&!s.through;}).length;
+                    var bTx=b.route.routeSegments.filter(function(s){return s.type==='transfer'&&!s.endpointWalk&&!s.through;}).length;
                     if (aTx!==bTx) return aTx-bTx;
                   }
                   // Arrive-by: choose the latest feasible departure, not the

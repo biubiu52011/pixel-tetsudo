@@ -24,6 +24,14 @@
       var targetName=window.RailwayDB && window.RailwayDB.resolveStationName ? window.RailwayDB.resolveStationName(seg.toStation,lang) : seg.toStation;
       txSt += ' → '+targetName;
     }
+    if(seg.endpointWalk){
+      var label=({ja:'徒歩',zh:'步行',en:'Walk',ko:'도보'}[lang]||'Walk');
+      var unit=({ja:'分',zh:'分钟',en:' min',ko:'분'}[lang]||' min');
+      return '<div class="journey-transfer" data-tx-idx="'+idx+'">'+
+        '<span class="journey-transfer-icon">'+_txIcon(false)+'</span>'+
+        '<span class="journey-transfer-station">'+window.escapeHtml(txSt)+'</span>'+
+        '<span class="journey-transfer-text">'+window.escapeHtml(label+' '+seg.walkingDuration+unit)+'</span></div>';
+    }
     var lineChange = '';
     // UI placeholder only: verified platform data can later fill data-platform-value slots.
     if (seg.fromLine || (seg.toLines && seg.toLines.length)) {
