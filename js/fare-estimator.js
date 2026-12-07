@@ -82,11 +82,45 @@
     TokyuSetagaya: Object.freeze({operator:'Tokyu',cash:160,ic:160,
       source:'https://www.tokyu.co.jp/railway/sg/howto/',checkedOn:'2026-12-08'})
   });
-  function publishedFare(segments) {
+  // Official adult standard fare including advance-purchased reserved seat.
+  function skylinerFare(s,i,segments,schedule) {
+    var hit=schedule&&schedule.complete===true&&schedule.times&&schedule.times[i];
+    if(!hit||hit.dateVerified!==true||hit.trainType!=='odpt.TrainType:Keisei.Skyliner')return null;
+    var a=s.fromStation,b=s.toStation,city=['Keisei-Ueno','Nippori'],airport=['Airport-Terminal-2','Narita-Airport'];
+    function pair(x,y){return (x.includes(a)&&y.includes(b))||(x.includes(b)&&y.includes(a));}
+    var local=pair(['Shin-Kamagaya'],airport);
+    var rule=pair(city,airport)?[1280,1267,1300]:pair(['Aoto'],airport)?[1150,1141,1050]:
+      local?[930,922,800]:pair(city,['Shin-Kamagaya'])?[760,747,500]:pair(['Aoto'],['Shin-Kamagaya'])?[630,621,300]:null;
+    if(!rule)return null;
+    var before=segments[i-1],after=segments[i+1];
+    if((before&&before.type==='transfer'&&before.through)||(after&&after.type==='transfer'&&after.through))return null;
+    var db=window.RailwayDB;
+    if(!db||!db.getLine)return null;
+    // Do not add independent base fares for a potentially continuous Keisei ticket.
+    if(segments.some(function(other,j){return j!==i&&other&&other.type==='ride'&&
+      (db.getLine(other.lineId)||{}).operator==='Keisei';}))return null;
+    var ids=s.sourceLineIds||[s.lineId];
+    if(!Array.isArray(ids)||!ids.length||ids.some(function(id){
+      var l=db.getLine(id);return (id!=='Keisei'&&id!=='NaritaSkyAccess')||!l||l.operator!=='Keisei'||!Array.isArray(l.stations);
+    }))return null;
+    var first=db.getLine(s.lineId),last=db.getLine(s.arrivalLineId||s.lineId);
+    if(!first||!last||!Array.isArray(first.stations)||!Array.isArray(last.stations)||!first.stations.includes(a)||!last.stations.includes(b))return null;
+    if(local){
+      if(ids.length!==1||ids[0]!=='NaritaSkyAccess'||s.lineId!==ids[0]||s.arrivalLineId||s.servicePath)return null;
+    }else if(ids.length!==2||new Set(ids).size!==2||ids[0]!==s.lineId||ids[1]!==s.arrivalLineId||
+      !Array.isArray(s.servicePath)||s.servicePath[0]!==a||s.servicePath[s.servicePath.length-1]!==b||
+      !s.servicePath.includes('Keisei-Takasago'))return null;
+    return {segmentIndex:i,lineId:s.lineId,cash:rule[0]+rule[2],ic:rule[1]+rule[2],
+      baseCash:rule[0],baseIc:rule[1],supplement:rule[2],service:'Skyliner',
+      source:'https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/skyliner/ticket.php',checkedOn:'2026-12-08'};
+  }
+  function publishedFare(segments,schedule) {
     var items=[], unknown=0, cash=0, ic=0;
     if(!Array.isArray(segments))return {complete:false,cash:null,ic:null,items:[],unknown:0};
     segments.forEach(function(s,i){
       if(!s||s.type!=='ride')return;
+      var special=skylinerFare(s,i,segments,schedule);
+      if(special){cash+=special.cash;ic+=special.ic;items.push(special);return;}
       var rule=FLAT_FARES[s.lineId];
       var line=window.RailwayDB&&window.RailwayDB.getLine&&window.RailwayDB.getLine(s.lineId);
       // 不接受跨线合并区间、未知车站、零长度乘车或任何可能免收/另收的直通关系。

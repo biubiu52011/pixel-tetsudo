@@ -30,3 +30,27 @@ test('四语界面明确区分现行票价及未知总价',()=>{
  assert.equal((tr.match(/"search\.fare_partial":/g)||[]).length,4);
  assert.doesNotMatch(ui,/FareEstimator\.estimateTotal/);
 });
+
+const sky={type:'ride',lineId:'Keisei',arrivalLineId:'NaritaSkyAccess',fromStation:'Keisei-Ueno',toStation:'Narita-Airport',sourceLineIds:['Keisei','NaritaSkyAccess'],servicePath:['Keisei-Ueno','Nippori','Aoto','Keisei-Takasago','Shin-Kamagaya','Airport-Terminal-2','Narita-Airport']};
+const plan=(type='odpt.TrainType:Keisei.Skyliner',verified=true,i=0)=>({complete:true,times:{[i]:{trainType:type,dateVerified:verified}}});
+test('Skyliner adult base fare plus liner fee, verified train and corridor',()=>{
+ const a=api.publishedFare([sky],plan());assert.equal(a.complete,true);assert.equal(a.cash,2580);assert.equal(a.ic,2567);assert.equal(a.items[0].supplement,1300);
+ const reverse={...sky,lineId:'NaritaSkyAccess',arrivalLineId:'Keisei',fromStation:sky.toStation,toStation:sky.fromStation,sourceLineIds:[...sky.sourceLineIds].reverse(),servicePath:[...sky.servicePath].reverse()};
+ assert.equal(api.publishedFare([reverse],plan()).cash,2580);
+ const aoto={...sky,fromStation:'Aoto',servicePath:sky.servicePath.slice(2)};
+ assert.equal(api.publishedFare([aoto],plan()).ic,2191);
+ const local={type:'ride',lineId:'NaritaSkyAccess',fromStation:'Shin-Kamagaya',toStation:'Airport-Terminal-2'};
+ assert.equal(api.publishedFare([local],plan()).cash,1730);
+ assert.equal(api.publishedFare([{...sky,toStation:'Shin-Kamagaya',servicePath:sky.servicePath.slice(0,5)}],plan()).cash,1260);
+ assert.equal(api.publishedFare([{...aoto,toStation:'Shin-Kamagaya',servicePath:sky.servicePath.slice(2,5)}],plan()).ic,921);
+});
+test('Skyliner rejects unverified, ordinary, wrong corridor and split base fares',()=>{
+ for(const p of [undefined,plan('odpt.TrainType:Keisei.AccessExpress'),plan('odpt.TrainType:Keisei.Skyliner',false),{...plan(),complete:false}])assert.equal(api.publishedFare([sky],p).cash,null);
+ for(const s of [{...sky,sourceLineIds:['Keisei']},{...sky,servicePath:['Keisei-Ueno','Narita-Airport']},{type:'ride',lineId:'Keisei',fromStation:'Keisei-Ueno',toStation:'Narita-Airport'}])assert.equal(api.publishedFare([s],plan()).cash,null);
+ assert.equal(api.publishedFare([sky,{type:'transfer',through:true},metro],plan()).cash,null);
+ assert.equal(api.publishedFare([sky,{type:'ride',lineId:'Keisei',fromStation:'Aoto',toStation:'Nippori'}],plan()).cash,null);
+ const mixed=api.publishedFare([metro,sky],plan('odpt.TrainType:Keisei.Skyliner',true,1));assert.equal(mixed.complete,false);assert.equal(mixed.cash,2580);
+});
+test('fare is recalculated from actual matched train',()=>{
+ const ui=fs.readFileSync('js/search-ui.js','utf8');assert.match(ui,/publishedFare\(segs,precomputedSchedule\)/);assert.match(ui,/publishedFare\(segs,res\)/);
+});

@@ -677,7 +677,7 @@
         (transfers > 0 ? transfers + ' ' + t('search_result.transfer_count') : t('search_result.no_transfers')) + '</span>';
       // 官方现行票价与旧有站数估价严格分离；部分金额绝不作为全程总价。
       var published=window.FareEstimator&&window.FareEstimator.publishedFare?
-        window.FareEstimator.publishedFare(segs):null;
+        window.FareEstimator.publishedFare(segs,precomputedSchedule):null;
       var fareLabel=t('search.fare_unconfirmed'),fareClass='journey-fare--unknown';
       if(published&&published.cash!==null){
         var amount='¥'+published.cash.toLocaleString('ja-JP');
@@ -802,6 +802,18 @@
           window.RouteTimetable.enrichSegments(result.routeSegments, result.timeOptions);
         _schedulePromise.then(function(res) {
           if (!view || renderGeneration!==_rtSelf._renderGeneration) return;
+          // Recalculate reserved-seat fare only from the matched train.
+          var fareNode=view.querySelector('.journey-fare');
+          if(fareNode&&window.FareEstimator&&window.FareEstimator.publishedFare){
+            var actual=window.FareEstimator.publishedFare(segs,res),label=t('search.fare_unconfirmed');
+            if(actual.cash!==null){
+              var amount='¥'+actual.cash.toLocaleString('ja-JP');
+              if(actual.cash!==actual.ic)amount+=' / IC ¥'+actual.ic.toLocaleString('ja-JP');
+              label=t(actual.complete?'search.fare_published':'search.fare_partial').replace('{amount}',amount);
+            }
+            fareNode.textContent=label;
+            fareNode.classList.toggle('journey-fare--unknown',!actual.complete);
+          }
           var notice=view.querySelector('.journey-schedule');
           if(notice) {
             var exactArrival=res&&res.complete&&res.arrivalClockConfirmed===true;
