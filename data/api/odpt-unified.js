@@ -2476,6 +2476,14 @@
                 return Promise.resolve([]);
         }
         var serviceDate=explicitDate?requestedServiceDate:_serviceDateJst();
+        // Preserve the existing array API for map consumers. The status
+        // belongs to this exact array/date, not the current map's last status.
+        function routeResult(rows,status) {
+            Object.defineProperty(rows,"_routeSourceStatus",{value:Object.freeze(Object.assign({
+                lineId:lineId,serviceDate:serviceDate,usableRows:rows.length
+            },status)),enumerable:false});
+            return rows;
+        }
         var key=lineId+"|"+serviceDate, hit=_trainRunCache[key];
         // Keep the current train-map cache when an itinerary queries another
         // date. Never substitute cached train plans across service dates.
@@ -2560,10 +2568,17 @@
                 tt._omittedIncompleteRuns=knownOmittedRuns;
                 return tt;
             }).filter(Boolean):[];
+            routeResult(rows,{state:rows.length?"loaded":body.source==="CALENDAR_NOT_VERIFIED"?
+                "calendar-unverified":hasPlanRows?"adapter-rejected":"empty-source",
+                source:body.source||"",rawRows:body.runs.length,
+                calendarStatus:body.calendar_status||"",sourceVerification:sourceVerified?"verified":auditStatus,
+                omittedIncompleteRuns:knownOmittedRuns,
+                dateVerifiedRows:rows.filter(function(r){return r._timetableDateVerified===true;}).length});
             _trainRunCache[key]={at:Date.now(),rows:rows};
             return rows;
         }).catch(function(err){
-            if (!explicitDate && _serviceDateJst() !== serviceDate) return [];
+            if (!explicitDate && _serviceDateJst() !== serviceDate)
+                return routeResult([],{state:"source-error",error:"service-date-expired"});
             if (_serviceDateJst()===serviceDate) _trainRunLastStatus[lineId] = {
                 serviceDate: serviceDate, source: "SOURCE_ERROR", complete: false,
                 partial: false, calendarStatus: "unknown", runs: 0,
@@ -2578,7 +2593,7 @@
                 _trainRunLastWarning[key]=now;
                 console.warn("[ODPT] SQL timetable request failed:",lineId,serviceDate,err&&err.message);
             }
-            return [];
+            return routeResult([],{state:"source-error",error:String(err&&err.message||err)});
         }).finally(function(){ clearTimeout(timeout); delete _trainRunInflight[key]; });
         return _trainRunInflight[key];
     }

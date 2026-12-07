@@ -1,0 +1,83 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const routeCode=fs.readFileSync('js/route-timetable.js','utf8');
+const apiCode=fs.readFileSync('data/api/odpt-unified.js','utf8');
+const options={mode:'depart',date:'2026-12-07',time:'12:00'};
+const seg={type:'ride',lineId:'A',fromStation:'O',toStation:'D'};
+const dep=(st,clock,extra={})=>({'odpt:departureStation':st,'odpt:departureTime':clock,...extra});
+const arr=(st,clock,extra={})=>({'odpt:arrivalStation':st,'odpt:arrivalTime':clock,...extra});
+const row=(stops,extra={})=>({'odpt:trainNumber':'T','odpt:calendar':'odpt.Calendar:Weekday',_serviceDate:'2026-12-07',
+  'odpt:trainTimetableObject':stops,...extra});
+function route(load,aliases={}){
+ const window={RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]},STATION_ALIAS_BY_RAILWAY:aliases},
+   RailwayDB:{getLine:()=>({})},ODPTClient:{getCachedTrainRuns:load}};
+ vm.runInNewContext(routeCode,{window,Date,console});
+ return window.RouteTimetable;
+}
+test('缓存响应保留指定运行日证据，不覆盖当前地图状态',async()=>{
+ const start=apiCode.indexOf('    function getCachedTrainRuns('),end=apiCode.indexOf('\n    }',start)+6;
+ let mode='ok',calls=0;
+ const ctx=vm.createContext({usesSqlTimetable:()=>true,_serviceDateJst:()=>'2026-12-07',
+   _trainRunCache:{},_trainRunInflight:{},_trainRunLastWarning:{},_trainRunLastStatus:{A:{serviceDate:'2026-12-07'}},
+   TRAIN_RUN_CACHE_ENDPOINT:'https://example.invalid',AbortController,Date,console,setTimeout,clearTimeout,
+   _trainRunToTimetable:r=>r.cancelled?null:{_timetableDateVerified:r.verified},
+   fetch:async url=>{
+     calls++;if(mode==='error')throw Error('offline');
+     const day=new URL(url).searchParams.get('service_date');
+     return {ok:true,json:async()=>({ok:true,line_id:'A',service_date:day,source:mode==='calendar'?'CALENDAR_NOT_VERIFIED':'DATABASE',
+       complete:false,audit_coverage_status:'unverified',calendar_status:mode==='calendar'?'unknown':'verified',
+       runs:mode==='calendar'?[]:[{line_id:'A',service_date:day,stops:[{},{}],verified:true,cancelled:mode==='cancelled'}]})};
+   }});
+ vm.runInContext(apiCode.slice(start,end),ctx);
+ const loaded=await ctx.getCachedTrainRuns('A','2026-12-08');
+ assert.equal(loaded.length,1);assert.equal(loaded._routeSourceStatus.dateVerifiedRows,1);
+ assert.equal(loaded._routeSourceStatus.serviceDate,'2026-12-08');
+ assert.equal(ctx._trainRunLastStatus.A.serviceDate,'2026-12-07');
+ assert.equal(Object.keys(loaded).join(','),'0');
+ assert.equal(await ctx.getCachedTrainRuns('A','2026-12-08'),loaded);assert.equal(calls,1);
+ mode='error';const failure=await ctx.getCachedTrainRuns('A','2026-12-09');
+ assert.equal(failure.length,0);assert.equal(failure._routeSourceStatus.state,'source-error');
+ mode='calendar';const calendar=await ctx.getCachedTrainRuns('A','2026-12-10');
+ assert.equal(calendar._routeSourceStatus.state,'calendar-unverified');
+ mode='cancelled';const rejected=await ctx.getCachedTrainRuns('A','2026-12-11');
+ assert.equal(rejected._routeSourceStatus.state,'adapter-rejected');
+ assert.equal(rejected._routeSourceStatus.rawRows,1);
+});
+test('搜索诊断区分请求失败、运行日未知及响应身份错误',async()=>{
+ for(const [state,date,expected]of [['source-error','2026-12-07','source-error'],['calendar-unverified','2026-12-07','calendar-unverified'],['loaded','2026-12-08','source-identity-mismatch']]){
+  const rows=[];Object.defineProperty(rows,'_routeSourceStatus',{value:{lineId:'A',serviceDate:date,state}});
+  const plan=await route(()=>Promise.resolve(rows)).enrichSegments([seg],options);
+  assert.equal(plan.complete,false);assert.equal(plan.diagnostics[0].reason,expected);
+  assert.equal(plan.diagnostics[0].sources[0].reason,expected);
+ }
+});
+test('日期核验优先，未核验计划仍是参考而非现行确认',async()=>{
+ const old=row([dep('O','12:05'),arr('D','12:15')],{_timetableDateVerified:false});
+ const valid=row([dep('O','12:08'),arr('D','12:20')],{_timetableDateVerified:true});
+ const p=await route(()=>Promise.resolve([old,valid])).enrichSegments([seg],options);
+ assert.equal(p.complete,true);assert.equal(p.departure,'12:08');assert.equal(p.serviceDateVerified,true);
+ assert.equal(p.diagnostics[0].dateVerifiedCandidateCount,1);
+ const q=await route(()=>Promise.resolve([old])).enrichSegments([seg],options);
+ assert.equal(q.complete,true);assert.equal(q.serviceDateVerified,false);
+ const proxy=await route(()=>Promise.resolve([row([dep('O','12:05'),dep('D','12:15')])])).enrichSegments([seg],options);
+ assert.equal(proxy.complete,true);assert.equal(proxy.arrival,null);assert.equal(proxy.durationMin,null);
+});
+test('重复停站只使用实际发车时刻，允许较晚有效访问',async()=>{
+ const r=row([arr('O','12:01'),dep('X','12:03'),dep('O','12:05'),arr('D','12:15')]);
+ const p=await route(()=>Promise.resolve([r])).enrichSegments([seg],options);
+ assert.equal(p.complete,true);assert.equal(p.departure,'12:05');
+});
+test('外部别名仅映射实际成员线路，不重写 canonical 查询ID',async()=>{
+ const r=row([dep('Kanda','12:05',{_sqlSourceLineKey:'B'}),arr('D','12:15')]);
+ const service=route(()=>Promise.resolve([r]),{A:{Kanda:'Kanda-Tokyo'},B:{Kanda:'Kanda-Fukuoka'}});
+ assert.equal((await service.enrichSegments([{...seg,fromStation:'Kanda-Fukuoka'}],options)).complete,true);
+ assert.equal((await service.enrichSegments([{...seg,fromStation:'Kanda-Tokyo'}],options)).complete,false);
+ assert.equal((await service.enrichSegments([{...seg,fromStation:'Kanda'}],options)).complete,false);
+});
+test('旅客界面区分已核验运行日、参考计划及日期未确认的时刻',()=>{
+ const ui=fs.readFileSync('js/search-ui.js','utf8'),translations=fs.readFileSync('js/translations.js','utf8');
+ assert.match(ui,/serviceDateVerified===true/);
+ assert.match(ui,/schedule_date_unverified/);
+ assert.match(ui,/_tm\.dateVerified===true\?'true':'false'/);
+ assert.equal((translations.match(/"search\.schedule_date_unverified":/g)||[]).length,4);
+});

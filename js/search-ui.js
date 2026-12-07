@@ -503,6 +503,8 @@
         entries.sort(function(a,b){
           var av=!!a.schedule.complete,bv=!!b.schedule.complete;
           if(av!==bv)return av?-1:1;
+          if(av&&bv&&a.schedule.serviceDateVerified!==b.schedule.serviceDateVerified)
+            return a.schedule.serviceDateVerified===true?-1:1;
           var at=transfers(a),bt=transfers(b);
           if(mode==='transfers'&&at!==bt)return at-bt;
           if(av&&bv){
@@ -587,8 +589,9 @@
         var status=document.createElement('span');
         var verified=!!entry.schedule.complete;
         var exactArrival=verified&&entry.schedule.arrivalClockConfirmed===true;
-        status.className='journey-option-status'+(exactArrival?' is-matched':'');
-        status.textContent=verified?(exactArrival?labels[2]:labels[4]):labels[3];
+        var dateVerified=entry.schedule.serviceDateVerified===true;
+        status.className='journey-option-status'+(exactArrival&&dateVerified?' is-matched':'');
+        status.textContent=verified?(!dateVerified?t('search.schedule_date_unverified'):(exactArrival?labels[2]:labels[4])):labels[3];
         title.appendChild(name);
         title.appendChild(status);
         item.appendChild(title);
@@ -799,13 +802,15 @@
                 t('search.schedule_summary').replace('{d}',res.departure).replace('{a}',res.arrival).replace('{m}',res.durationMin) :
                 res.departure+' → — · '+t('search.arrival_unconfirmed'))+' · '+t('search.schedule_note') :
               t('search.schedule_missing');
-            notice.dataset.scheduleStatus=exactArrival?'matched':'unconfirmed';
+            if(res&&res.complete&&res.serviceDateVerified!==true)
+              notice.textContent=t('search.schedule_date_unverified')+' · '+notice.textContent;
+            notice.dataset.scheduleStatus=exactArrival?(res.serviceDateVerified===true?'matched':'reference'):'unconfirmed';
           }
           if(res && res.complete && res.arrivalClockConfirmed===true) {
             var duration=view.querySelector('.journey-duration');
             if(duration) {
               duration.textContent=res.durationMin+' '+t('search.min_unit');
-              duration.dataset.timeStatus='matched';
+              duration.dataset.timeStatus=res.serviceDateVerified===true?'matched':'reference';
             }
           }
           // enrich 返回 { times, downgrade }；downgrade = 直通贯通失败需降级为换乘的 transfer 段索引
@@ -817,13 +822,13 @@
             var _arrCell = view.querySelector('[data-seg-arr-time="' + _ridx + '"]');
             if (res.complete && _depCell && _tm.dep) {
               _depCell.textContent = _tm.dep;
-              _depCell.dataset.timeConfirmed = 'true';
+              _depCell.dataset.timeConfirmed = _tm.dateVerified===true?'true':'false';
             }
             if (_arrCell) {
               // Display only published arrival clocks, never a station departure proxy.
               var exactStopArrival=res.complete && _tm.arr && _tm.arrivalClockConfirmed===true;
               _arrCell.textContent=exactStopArrival?_tm.arr:'—';
-              _arrCell.dataset.timeConfirmed=exactStopArrival?'true':'false';
+              _arrCell.dataset.timeConfirmed=exactStopArrival&&_tm.dateVerified===true?'true':'false';
             }
             var _arrivalPlatformCell = view.querySelector('[data-seg-arr-platform="' + _ridx + '"]');
             if (_arrivalPlatformCell && _tm.arrivalPlatform) {
