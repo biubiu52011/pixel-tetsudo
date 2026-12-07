@@ -424,6 +424,20 @@ window.PLATFORM_DATA = {
   },
   // ===== 銀座線（渋谷@0 → 浅草；升序1=浅草方面；渋谷为端点） =====
   "Ginza": {
+    // G03/G04/G06/G07/G10/G11/G13/G14/G15/G17/G18: regular platform directions, not train-specific assignments.
+    // Station platform guides: https://wadattsu261.com/content/g-metroginzahome-all-info/ ; cross-check https://eki-ev.com/lines/tokyo-metro-ginza/
+    // Shared four-track interchange stations Omotesando/Akasaka-mitsuke excluded in this batch.
+    "Gaiemmae": { "1": "2", "-1": "1" },
+    "Aoyama-itchome": { "1": "2", "-1": "1" },
+    "Tameike-Sanno": { "1": "2", "-1": "1" },
+    "Toranomon": { "1": "2", "-1": "1" },
+    "Kyobashi": { "1": "2", "-1": "1" },
+    "Nihombashi": { "1": "2", "-1": "1" },
+    "Kanda": { "1": "2", "-1": "1" },
+    "Suehirocho": { "1": "2", "-1": "1" },
+    "Ueno-Hirokoji": { "1": "2", "-1": "1" },
+    "Inaricho": { "1": "2", "-1": "1" },
+    "Tawaramachi": { "1": "2", "-1": "1" },
     "Mitsukoshimae": { "1": "2", "-1": "1" }, // 島式1面2線; https://www.ecomo-rakuraku.jp/ja/station/三越前/ ; https://wadattsu261.com/content/mitsukoshimae-metroginzahome-info/
     "Shibuya": { "1": "1・2" },                 // 浅草方面 1・2
     "Ueno": { "1": "2", "-1": "1" },            // 浅草方面 2 / 渋谷方面 1

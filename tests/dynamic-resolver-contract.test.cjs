@@ -384,3 +384,19 @@ test('second sourced Namboku batch keeps real numbered platforms, not generic 1/
   for(const station of ['Meguro','Shirokane-Takanawa','Oji-Kamiya','Akabane-Iwabuchi'])
     assert.equal(resolve('Namboku',station,1),null,'exception excluded: '+station);
 });
+
+
+test('Ginza ordinary two-track platform guide uses 2 toward Asakusa and 1 toward Shibuya', () => {
+  const window = {};
+  vm.runInNewContext(read('data/core/platform-data.js'), { window, Date });
+  const {resolve, resolveTrain}=window.PlatformResolver;
+  for(const station of ["Gaiemmae","Aoyama-itchome","Tameike-Sanno","Toranomon","Kyobashi","Nihombashi","Kanda","Suehirocho","Ueno-Hirokoji","Inaricho","Tawaramachi"]) {
+    assert.equal(resolve('Ginza',station,1),'2',station);
+    assert.equal(resolve('Ginza',station,-1),'1',station);
+    assert.equal(resolve('Ginza',station,0),null,station);
+    assert.equal(resolveTrain('Ginza','unknown','Weekday','2026-12-07',station,'09:00','departure'),null,station);
+  }
+  assert.equal(resolve('Ginza','Omotesando',1),null);
+  assert.equal(resolve('Ginza','Akasaka-mitsuke',1),null);
+  assert.equal(resolve('Ginza','Shibuya',1),'1・2');
+});
