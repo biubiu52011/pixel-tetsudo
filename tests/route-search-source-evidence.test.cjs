@@ -139,3 +139,38 @@ test('journey ranking compares absolute service dates, actual transfer evidence 
  const unknown=entry('2026-12-07',710,715,{serviceDateVerified:false});
  assert.ok(cmp(actual,unknown,'duration',false)<0);
 });
+
+test('dated published destination is distinct from the alighting station and is scoped',async()=>{
+ const source=fs.readFileSync('js/route-timetable.js','utf8');
+ const terminal='odpt.Station:Op.A.End';
+ const run=row([dep('O','12:05'),arr('D','12:15'),arr(terminal,'12:25')],{_timetableDateVerified:true,'odpt:destinationStation':[terminal]});
+ let rows=[run],stations=['O','D','End'];
+ const window={RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]}},RailwayDB:{getLine:()=>({stations})},ODPTClient:{getCachedTrainRuns:()=>Promise.resolve(rows)}};
+ vm.runInNewContext(source,{window,Date,console});
+ const api=window.RouteTimetable;
+ assert.equal((await api.enrichSegments([seg],options)).times[0].publishedDestination,'End');
+ for(const bad of [{...run,'odpt:destinationStation':[]},{...run,_timetableDateVerified:false},{...run,'odpt:destinationStation':['odpt.Station:Other.B.End']},{...run,'odpt:destinationStation':[terminal,'D']}]) {
+   rows=[bad];assert.equal((await api.enrichSegments([seg],options)).times[0].publishedDestination,null);
+ }
+ rows=[run];stations=['O','D','End','E-nd'];
+ assert.equal((await api.enrichSegments([seg],options)).times[0].publishedDestination,null);
+});
+test('destination badge never substitutes the route alighting station for an unknown train destination',()=>{
+ const window={RailwayDB:{resolveStationName:id=>id==='End'?'終点':id}};
+ vm.runInNewContext(fs.readFileSync('js/search-ui.js','utf8'),{window,document:{readyState:'loading',addEventListener(){}},Date});
+ const label=window.SearchUI.destinationLabel,t=()=>'{s}方面';
+ assert.equal(label({dateVerified:true,publishedDestination:'End'},'ja',t),'終点方面');
+ assert.equal(label({dateVerified:false,publishedDestination:'End'},'ja',t),'');
+ assert.equal(label({dateVerified:true,destination:'D'},'ja',t),'');
+});
+test('platform duplicate is suppressed only when the adjacent visible interchange shows the same number',()=>{
+ const window={};vm.runInNewContext(fs.readFileSync('js/search-ui.js','utf8'),{window,document:{readyState:'loading',addEventListener(){}},Date});
+ const group={hidden:false,querySelector:()=>({textContent:'3'})},duplicate={hidden:false};
+ const view={querySelector:s=>s.startsWith('[data-tx-idx')?{querySelector:()=>group}:duplicate};
+ const segments=[seg,{type:'transfer'},seg],hide=window.SearchUI.suppressDuplicatePlatform;
+ hide(view,segments,1,{through:false},'arrival','4');assert.equal(duplicate.hidden,false);
+ group.hidden=true;hide(view,segments,1,{through:false},'arrival','3');assert.equal(duplicate.hidden,false);
+ group.hidden=false;hide(view,segments,1,{through:true},'arrival','3');assert.equal(duplicate.hidden,false);
+ hide(view,segments,1,{through:false},'arrival','3');assert.equal(duplicate.hidden,true);
+ duplicate.hidden=false;hide(view,segments,1,{through:false},'departure','3');assert.equal(duplicate.hidden,true);
+});

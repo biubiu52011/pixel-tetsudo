@@ -41,7 +41,34 @@
     return at-bt||(a._originalRank||0)-(b._originalRank||0);
   }
 
+  function destinationLabel(hit,lang,t) {
+    if(!hit||hit.dateVerified!==true||!hit.publishedDestination)return '';
+    var db=window.RailwayDB;
+    if(!db||!db.resolveStationName)return '';
+    var name=db.resolveStationName(hit.publishedDestination,lang);
+    if(!name)return '';
+    return t('search.direction').replace('{s}',name);
+  }
+
+  // Suppress a ride's platform only when the adjacent visible interchange
+  // card actually contains the identical, confirmed single number.
+  function suppressDuplicatePlatform(view,segments,idx,connection,role,number) {
+    var seg=segments[idx];
+    if(!seg||seg.type!=='transfer'||seg.endpointWalk||!connection||connection.through||!number)return;
+    var card=view.querySelector('[data-tx-idx="'+idx+'"]');
+    var group=card&&card.querySelector('.journey-platform-change');
+    var value=group&&group.querySelector('[data-platform-value="'+role+'"]');
+    if(!group||group.hidden||!value||value.textContent!==String(number))return;
+    var ride=segments[role==='arrival'?idx-1:idx+1];
+    if(!ride||ride.type!=='ride')return;
+    var selector=role==='arrival'?'data-seg-arr-platform':'data-seg-meta';
+    var duplicate=view.querySelector('['+selector+'="'+(role==='arrival'?idx-1:idx+1)+'"]');
+    if(duplicate)duplicate.hidden=true;
+  }
+
   const SearchUI = {
+    destinationLabel: destinationLabel,
+    suppressDuplicatePlatform: suppressDuplicatePlatform,
     compareJourneys: compareJourneys,
     container: null,
     fromInput: null,
@@ -733,13 +760,8 @@
             }
             if (_stBadge) { html += _stBadge; }
             html += '</div>';
-            // 方向徽章：乗車情報（行先）掛在乗車段頂部——Yahoo式乗車駅直下挂位；恒取段终点（行进方向）
-            // （线路站序反向乘车段曾误显示起点站名，例：新宿→渋谷 显示"新宿方面"，乘客视角应始终是驶向的站）
-            if (seg.direction !== 0 && lineId) {
-              var _dirSt = seg.toStation;
-              var _dirName = (window.RailwayDB && window.RailwayDB.resolveStationName) ? window.RailwayDB.resolveStationName(_dirSt, lang) : _dirSt;
-              html += '<span class="journey-seg-direction-badge">' + window.escapeHtml(t('search.direction').replace('{s}', _dirName)) + '</span>';
-            }
+            // Only a dated actual train may supply its advertised destination.
+            html += '<span class="journey-seg-direction-badge" data-seg-direction="' + i + '" hidden></span>';
             html += '</div>';
             // One station and one time per column. Keep the existing segment indices
             // for timetable callbacks, without changing train matching or route data.
@@ -834,6 +856,12 @@
           for (var _ridx in _times) {
             if (!res || !_times[_ridx]) continue;
             var _tm = _times[_ridx];
+            var _directionCell=view.querySelector('[data-seg-direction="'+_ridx+'"]');
+            if(_directionCell){
+              var _direction=res.complete?destinationLabel(_tm,lang,t):'';
+              _directionCell.textContent=_direction;
+              _directionCell.hidden=!_direction;
+            }
             var _depCell = view.querySelector('[data-seg-dep-time="' + _ridx + '"]');
             var _arrCell = view.querySelector('[data-seg-arr-time="' + _ridx + '"]');
             if (res.complete && _depCell && _tm.dep) {
@@ -848,7 +876,7 @@
             }
             var _arrivalPlatformCell = view.querySelector('[data-seg-arr-platform="' + _ridx + '"]');
             if (_arrivalPlatformCell && _tm.arrivalPlatform) {
-              _arrivalPlatformCell.textContent = window.escapeHtml(t('search.platform').replace('{p}', _tm.arrivalPlatform));
+              _arrivalPlatformCell.textContent = t('search.platform').replace('{p}', _tm.arrivalPlatform);
               _arrivalPlatformCell.hidden = false;
             }
             // The platform is supplementary to the train segment, not a time label.
@@ -921,6 +949,12 @@
             var slots = _tr.querySelector('.journey-platform-change');
             if (slots) slots.hidden = false;
           }
+          Object.keys(_connections).forEach(function(idx){
+            var c=_connections[idx];
+            if(!c||c.through)return;
+            suppressDuplicatePlatform(view,segs,Number(idx),c,'arrival',c.arrivalPlatform);
+            suppressDuplicatePlatform(view,segs,Number(idx),c,'departure',c.departurePlatform);
+          });
           if (_dg.length) {
             var txCount = view.querySelector('.journey-transfers');
             if (txCount) txCount.textContent = (transfers + _dg.length) + ' ' + t('search_result.transfer_count');

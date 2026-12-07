@@ -136,6 +136,32 @@
     _indexBuilds++;
     return result;
   }
+  // A published destination is not necessarily the passenger's alighting
+  // station or the last stop of a split timetable. Resolve only unique IDs
+  // within the actual source member; do not guess from a partial itinerary.
+  function publishedDestination(tt,stops,scope) {
+    var values=tt['odpt:destinationStation'];
+    if(!Array.isArray(values)||values.length!==1||typeof values[0]!=='string')return null;
+    var raw=values[0], token=raw.split('.').pop();
+    if(!token)return null;
+    var db=window.RailwayDB;
+    if(!db||!db.getLine)return null;
+    var last=stops[stops.length-1]||{}, member=last._sqlSourceLineKey||scope;
+    var lastRaw=last['odpt:arrivalStation']||last['odpt:departureStation']||'';
+    // Full source URNs must agree before switching to the final member.
+    if(lastRaw!==raw)member=scope;
+    var line=db.getLine(member);
+    if(!line||!Array.isArray(line.stations))return null;
+    var wanted=key(raw,member);
+    var matches=Array.from(new Set(line.stations.filter(function(id){return canonicalKey(id)===wanted;})));
+    if(matches.length!==1)return null;
+    // For scoped URNs, require a matching source stop, rather than
+    // accidentally resolving another railway's similarly named station.
+    if(raw.indexOf('odpt.Station:')===0&&!stops.some(function(s){
+      return s&&(s['odpt:arrivalStation']===raw||s['odpt:departureStation']===raw);
+    }))return null;
+    return matches[0];
+  }
   function candidates(rows, from, to, ctx, lineId, servicePath, serviceLegs) {
     var out = [], scope = lineId || (rows && rows[0] && rows[0]._sqlLineId) || '';
     var departures = indexedDepartures(rows,ctx,scope).get(canonicalKey(from)) || [];
@@ -181,6 +207,8 @@
           destination:key((tt['odpt:destinationStation'] || [])[0] ||
             stops[stops.length-1]['odpt:arrivalStation'] ||
             stops[stops.length-1]['odpt:departureStation'],scope),
+          publishedDestination:tt._timetableDateVerified===true&&tt._serviceDate===ctx.date?
+            publishedDestination(tt,stops,scope):null,
           dateVerified:tt._timetableDateVerified===true&&tt._serviceDate===ctx.date,
           canonicalId:tt._canonicalTrainTimetableId || null,
           canonicalEvidence:tt._canonicalGroupEvidence || '',
