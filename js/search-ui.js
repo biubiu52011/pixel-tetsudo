@@ -42,12 +42,16 @@
   }
 
   function destinationLabel(hit,lang,t) {
-    if(!hit||hit.dateVerified!==true||!hit.publishedDestination)return '';
+    if(!hit||hit.dateVerified!==true)return '';
+    var parts=[];
+    var loopKey={InnerLoop:'search.loop_inner',OuterLoop:'search.loop_outer'}[hit.publishedLoopDirection];
+    if(loopKey)parts.push(t(loopKey));
     var db=window.RailwayDB;
-    if(!db||!db.resolveStationName)return '';
-    var name=db.resolveStationName(hit.publishedDestination,lang);
-    if(!name)return '';
-    return t('search.direction').replace('{s}',name);
+    if(hit.publishedDestination&&db&&db.resolveStationName){
+      var name=db.resolveStationName(hit.publishedDestination,lang);
+      if(name)parts.push(t('search.direction').replace('{s}',name));
+    }
+    return parts.join(' · ');
   }
 
   // Suppress a ride's platform only when the adjacent visible interchange

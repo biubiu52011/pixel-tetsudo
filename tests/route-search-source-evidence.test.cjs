@@ -174,3 +174,45 @@ test('platform duplicate is suppressed only when the adjacent visible interchang
  hide(view,segments,1,{through:false},'arrival','3');assert.equal(duplicate.hidden,true);
  duplicate.hidden=false;hide(view,segments,1,{through:false},'departure','3');assert.equal(duplicate.hidden,true);
 });
+
+test('loop direction requires exact dated railway-scoped ODPT evidence',async()=>{
+ const ride={...seg,lineId:'Yamanote'};
+ const make=(direction,extra={})=>row([dep('O','12:05'),arr('D','12:15')],{_timetableDateVerified:true,'odpt:railDirection':direction,...extra});
+ for(const [lineId,dir,expected] of [
+  ['Yamanote','odpt.RailDirection:InnerLoop','InnerLoop'],
+  ['Yamanote','odpt.RailDirection:JR-East.OuterLoop','OuterLoop'],
+  ['Oedo','odpt.RailDirection:Toei.InnerLoop','InnerLoop'],
+  ['Oedo','odpt.RailDirection:OuterLoop','OuterLoop'],
+  ['Oedo','odpt.RailDirection:Toei.Inbound',null],
+  ['Oedo','odpt.RailDirection:JR-East.InnerLoop',null],
+  ['A','odpt.RailDirection:InnerLoop',null]
+ ]){
+  const p=await route(()=>Promise.resolve([make(dir)])).enrichSegments([{...ride,lineId}],options);
+  assert.equal(p.times[0].publishedLoopDirection,expected);
+ }
+ const p=await route(()=>Promise.resolve([make('odpt.RailDirection:InnerLoop',{_timetableDateVerified:false})])).enrichSegments([ride],options);
+ assert.equal(p.times[0].publishedLoopDirection,null);
+});
+test('duplicate dated loop evidence survives missing metadata but suppresses conflicts',async()=>{
+ const ride={...seg,lineId:'Oedo'};
+ const base=row([dep('O','12:05'),arr('D','12:15')],{_timetableDateVerified:true});
+ const inner={...base,'odpt:railDirection':'odpt.RailDirection:Toei.InnerLoop'};
+ const outer={...base,'odpt:railDirection':'odpt.RailDirection:Toei.OuterLoop'};
+ for(const rows of [[base,inner],[inner,base]]){
+   const p=await route(()=>Promise.resolve(rows)).enrichSegments([ride],options);
+   assert.equal(p.times[0].publishedLoopDirection,'InnerLoop');
+ }
+ const p=await route(()=>Promise.resolve([inner,outer,inner])).enrichSegments([ride],options);
+ assert.equal(p.times[0].publishedLoopDirection,null);
+});
+test('loop direction and separately verified destination render independently',()=>{
+ const window={RailwayDB:{resolveStationName:()=> '光が丘'}};
+ vm.runInNewContext(fs.readFileSync('js/search-ui.js','utf8'),{window,document:{readyState:'loading',addEventListener(){}},Date});
+ const label=window.SearchUI.destinationLabel,t=k=>({'search.loop_inner':'内回り','search.loop_outer':'外回り','search.direction':'{s}方面'}[k]);
+ assert.equal(label({dateVerified:true,publishedLoopDirection:'OuterLoop'},'ja',t),'外回り');
+ assert.equal(label({dateVerified:true,publishedLoopDirection:'OuterLoop',publishedDestination:'Hikarigaoka'},'ja',t),'外回り · 光が丘方面');
+ assert.equal(label({dateVerified:false,publishedLoopDirection:'InnerLoop'},'ja',t),'');
+ const tr=fs.readFileSync('js/translations.js','utf8');
+ assert.equal((tr.match(/"search\.loop_inner":/g)||[]).length,4);
+ assert.equal((tr.match(/"search\.loop_outer":/g)||[]).length,4);
+});

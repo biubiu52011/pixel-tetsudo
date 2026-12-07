@@ -162,6 +162,19 @@
     }))return null;
     return matches[0];
   }
+  // The source adapter already supplies railDirection. Never derive a loop
+  // direction from a train number, the alighting station or +/- topology.
+  function publishedLoopDirection(tt,scope,date) {
+    if(tt._timetableDateVerified!==true||tt._serviceDate!==date)return null;
+    var operator=scope==='Yamanote'?'JR-East':scope==='Oedo'?'Toei':null;
+    if(!operator)return null;
+    var raw=String(tt['odpt:railDirection']||'');
+    for(var direction of ['InnerLoop','OuterLoop']){
+      if(raw==='odpt.RailDirection:'+direction||
+         raw==='odpt.RailDirection:'+operator+'.'+direction)return direction;
+    }
+    return null;
+  }
   function candidates(rows, from, to, ctx, lineId, servicePath, serviceLegs) {
     var out = [], scope = lineId || (rows && rows[0] && rows[0]._sqlLineId) || '';
     var departures = indexedDepartures(rows,ctx,scope).get(canonicalKey(from)) || [];
@@ -207,6 +220,7 @@
           destination:key((tt['odpt:destinationStation'] || [])[0] ||
             stops[stops.length-1]['odpt:arrivalStation'] ||
             stops[stops.length-1]['odpt:departureStation'],scope),
+          publishedLoopDirection:publishedLoopDirection(tt,scope,ctx.date),
           publishedDestination:tt._timetableDateVerified===true&&tt._serviceDate===ctx.date?
             publishedDestination(tt,stops,scope):null,
           dateVerified:tt._timetableDateVerified===true&&tt._serviceDate===ctx.date,
@@ -363,9 +377,21 @@
             hit.passengerServiceName,hit.canonicalEvidence,hit.sourceTripId,
             hit.previousTimetableIds.slice().sort(),hit.nextTimetableIds.slice().sort()]);
           var old=seen.get(k);
-          if(!old||(hit.dateVerified&&!old.dateVerified)||
-            (hit.dateVerified===old.dateVerified&&hit.arrivalClockConfirmed&&!old.arrivalClockConfirmed))
-            seen.set(k,hit);
+          if(!old){seen.set(k,hit);return;}
+          var preferred=(hit.dateVerified&&!old.dateVerified)||
+            (hit.dateVerified===old.dateVerified&&hit.arrivalClockConfirmed&&!old.arrivalClockConfirmed)?hit:old;
+          // Duplicate copies may omit metadata. Carry confirmed values only;
+          // conflicting confirmed loop directions/destinations are withheld.
+          if(hit.dateVerified&&old.dateVerified){
+            preferred=Object.assign({},preferred);
+            for(var field of ['publishedLoopDirection','publishedDestination']){
+              var conflict=field+'Conflict';
+              if(old[conflict]||hit[conflict]||(old[field]&&hit[field]&&old[field]!==hit[field])){
+                preferred[field]=null;preferred[conflict]=true;
+              }else preferred[field]=old[field]||hit[field]||null;
+            }
+          }
+          seen.set(k,preferred);
         });
         return Array.from(seen.values());
       });
