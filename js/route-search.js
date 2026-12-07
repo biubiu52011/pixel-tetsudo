@@ -809,10 +809,75 @@
     return routes.slice(0,cap);
   }
 
+  // Probe one complete train across an explicit service boundary, even
+  // if it skips the handover station. Never render an unproved probe.
+  function findDirectServiceCandidates(from,to,mode,limit) {
+    const layer=buildLayerGraph(),lines=layer.lineMeta;
+    function endpoints(station){
+      const found=[];
+      for(const id of layer.stationLines.get(station)||[]){
+        found.push({station,lineId:id,walk:null});
+        const aliases=layer.aliasTransfers.get(station+STATE_SEP+id);
+        if(!aliases)continue;
+        for(const [other,targets] of aliases)for(const [target,rule] of targets){
+          if(!lines[other]||!Number.isInteger(rule.walk)||rule.walk<=0||
+            !_plausibleTransfer(layer,station,id,target,other))continue;
+          found.push({station:target,lineId:other,walk:{lineId:id,minutes:rule.walk}});
+        }
+      }
+      return found;
+    }
+    function railPath(id,a,z){
+      const l=lines[id];
+      if(!l||l.serviceSequence!==null)return null;
+      const x=l.positions.get(a),y=l.positions.get(z);
+      if(x==null||y==null||x===y||!Number.isFinite(durationBetween(l,x,y)))return null;
+      const path=l.stations.slice(Math.min(x,y),Math.max(x,y)+1);
+      return x<y?path:path.reverse();
+    }
+    const routes=[],seen=new Set();
+    for(const a of endpoints(from))for(const z of endpoints(to)){
+      if(a.lineId===z.lineId)continue;
+      const first=lines[a.lineId],second=lines[z.lineId];
+      if(!first||!second)continue;
+      const source=window.RailwayDB&&window.RailwayDB.getLine(a.lineId);
+      const target=window.RailwayDB&&window.RailwayDB.getLine(z.lineId);
+      const joins=new Set([...(source?.serviceBoundaries||[]).filter(v=>v.lineId===z.lineId).flatMap(v=>v.handoverStations||[]),
+        ...(target?.serviceBoundaries||[]).filter(v=>v.lineId===a.lineId).flatMap(v=>v.handoverStations||[])]);
+      for(const join of joins){
+        if(!isThroughAtStation(a.lineId,z.lineId,join)||!_plausibleTransfer(layer,join,a.lineId,join,z.lineId))continue;
+        const p=railPath(a.lineId,a.station,join),q=railPath(z.lineId,join,z.station);
+        if(!p||!q||p[p.length-2]===q[1])continue;
+        const full=p.concat(q.slice(1));
+        if(new Set(full).size!==full.length)continue;
+        const signature=[a.lineId,z.lineId,a.station,z.station,join,a.walk?.minutes,z.walk?.minutes].join('|');
+        if(seen.has(signature))continue;seen.add(signature);
+        const info=[];
+        if(a.walk)info.push({from,to:from,lines:[a.walk.lineId]});
+        info.push({from:a.station,to:join,lines:[a.lineId]},{from:join,to:z.station,lines:[z.lineId]});
+        if(z.walk)info.push({from:to,to,lines:[z.walk.lineId]});
+        const segments=buildRouteSegments({lineInfo:info});
+        const ri=segments.findIndex(s=>s.type==='ride');
+        if(ri<0||!segments[ri+1]?.through||segments[ri+2]?.type!=='ride')continue;
+        const r1=segments[ri],r2=segments[ri+2];
+        segments.splice(ri,3,{...r1,toStation:r2.toStation,duration:r1.duration+r2.duration,
+          arrivalLineId:r2.lineId,arrivalDirection:r2.direction,servicePath:full,
+          sourceLineIds:[r1.lineId,r2.lineId],fare:null});
+        const walk=(a.walk?.minutes||0)+(z.walk?.minutes||0);
+        routes.push({path:[from,...full.filter((st,i)=>!(i===0&&st===from)&&!(i===full.length-1&&st===to)),to],
+          durationMin:durationBetween(first,first.positions.get(a.station),first.positions.get(join))+
+            durationBetween(second,second.positions.get(join),second.positions.get(z.station))+walk,
+          lineInfo:info,routeSegments:segments,mode:mode||'combo',serviceOnly:true});
+      }
+    }
+    return routes.sort((a,b)=>a.durationMin-b.durationMin).slice(0,Math.max(1,Math.min(12,Number(limit)||8)));
+  }
+
   // 公共 API.
   window.RouteSearch = {
     findRoute: findRoute,
     findRouteCandidates: findRouteCandidates,
+    findDirectServiceCandidates: findDirectServiceCandidates,
     findStationsByTerm: findStationsByTerm,
     buildStationGraph: buildStationGraph,
     getLinesForSegment: getLinesForSegment,

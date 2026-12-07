@@ -66,6 +66,29 @@
   // this WeakMap cannot keep evicted source arrays alive.
   var _indexes = new WeakMap();
   var _indexBuilds = 0, _indexReuses = 0;
+  function isHistoricalReference(row) {
+    return row && row._timetableDateVerified!==true &&
+      (/historical.reference/i.test(String(row._planSource||'')) ||
+       /historical.source.number.not.current.verified/i.test(String(row._sqlTrainNumberVerification||'')));
+  }
+  function passengerServiceLabel(row) {
+    const type=String(row['odpt:trainType']||'').split('.').pop();
+    const names={Skyliner:'スカイライナー',Morningliner:'モーニングライナー',Eveningliner:'イブニングライナー',
+      NaritaExpress:'成田エクスプレス',Nozomi:'のぞみ',Hikari:'ひかり',Kodama:'こだま',Mizuho:'みずほ',
+      Sakura:'さくら',Kamome:'かもめ',Tsubasa:'つばさ',Komachi:'こまち',Yamabiko:'やまびこ',Nasuno:'なすの',
+      Hayabusa:'はやぶさ',Hayate:'はやて',Hakutaka:'はくたか',Asama:'あさま',Kagayaki:'かがやき',Toki:'とき',Tanigawa:'たにがわ'};
+    const raw=String(row._sqlServiceName||'').trim();
+    let name=names[type]||'';
+    for(const n of Object.values(names)){
+      if(raw===n||new RegExp('^'+n+'\\s*[0-9]+号$').test(raw)){
+        if(!name||name===n){if(raw!==n && row._timetableDateVerified===true)return raw;name=n;}
+        break;
+      }
+    }
+    if(!name)return '';
+    const number=String(row._sqlPublishedTrainNumber||'').trim();
+    return row._timetableDateVerified===true && /^\d{1,4}$/.test(number)?name+number+'号':name;
+  }
   function indexedDepartures(rows, ctx, lineId) {
     var result = new Map();
     if (!Array.isArray(rows) || !rows.length) return result;
@@ -78,7 +101,7 @@
       return entry.byStation;
     }
     rows.forEach(function(tt) {
-      if (!tt || (tt._serviceDate && tt._serviceDate !== ctx.date)) return;
+      if (!tt || isHistoricalReference(tt) || (tt._serviceDate && tt._serviceDate !== ctx.date)) return;
       var cal = String(tt['odpt:calendar'] || '').split(':').pop();
       if (!tt._serviceDate && (!cal || ctx.calendars.indexOf(cal) < 0)) return;
       var stops = tt['odpt:trainTimetableObject'] || [], encountered = new Set();
@@ -102,16 +125,28 @@
     _indexBuilds++;
     return result;
   }
-  function candidates(rows, from, to, ctx, lineId) {
+  function candidates(rows, from, to, ctx, lineId, servicePath) {
     var out = [], scope = lineId || (rows && rows[0] && rows[0]._sqlLineId) || '';
     var departures = indexedDepartures(rows,ctx,scope).get(key(from,scope)) || [];
     var target = key(to,scope);
     departures.forEach(function(entry) {
       var stops=entry.stops, tt=entry.tt;
+      if(servicePath && tt._timetableDateVerified!==true)return;
+      var path=servicePath && servicePath.map(function(st){return key(st,scope);});
       for (var i=entry.start+1;i<stops.length;i++) {
         var stop=stops[i];
         if (!stop ||
             key(stop['odpt:departureStation'] || stop['odpt:arrivalStation'],scope)!==target) continue;
+        if(path){
+          var position=-1,valid=true;
+          for(var j=entry.start;j<=i;j++){
+            var s=stops[j]||{};
+            var token=key(s['odpt:departureStation']||s['odpt:arrivalStation'],scope);
+            position=path.indexOf(token,position+1);
+            if(position<0){valid=false;break;}
+          }
+          if(!valid)break;
+        }
         var publishedArrival=stop['odpt:arrivalTime'] || null;
         var arr=publishedArrival || stop['odpt:departureTime'], arrMin=parseTime(arr);
         if (arrMin != null && arrMin >= entry.depMin) out.push({
@@ -120,6 +155,7 @@
           train:tt['odpt:trainNumber'] || '',calendar:entry.cal,
           trainType:tt['odpt:trainType'] || '',
           serviceName:tt._sqlServiceName || '',
+          passengerServiceName:passengerServiceLabel(tt),
           destination:key((tt['odpt:destinationStation'] || [])[0] ||
             stops[stops.length-1]['odpt:arrivalStation'] ||
             stops[stops.length-1]['odpt:departureStation'],scope),
@@ -178,6 +214,7 @@
     var resolver=window.PlatformResolver;
     if(!resolver) return {value:null,source:null};
     var arrival=role==='arrival', station=arrival?segment.toStation:segment.fromStation;
+    if(arrival && segment.arrivalLineId)segment=Object.assign({},segment,{lineId:segment.arrivalLineId,direction:segment.arrivalDirection});
     var clock=hit && (arrival?(hit.arrivalClockConfirmed===true?hit.arr:null):hit.dep);
     var exact=clock && typeof resolver.resolveTrain==='function' ?
       resolver.resolveTrain(segment.lineId,hit.train,hit.calendar,date,station,clock,role):null;
@@ -255,18 +292,27 @@
     if(endWalk && segments[segments.length-1].station!==rides[rides.length-1]?.seg.toStation)invalid=true;
     if(ctx.minute==null || !rides.length || invalid) return Promise.resolve({
       times:{},complete:false,reason:'invalid',downgrade:(segments||[]).flatMap(function(s,i){return s.type==='transfer'&&s.through?[i]:[];})});
-    var ids=Array.from(new Set(rides.map(function(r){return r.seg.lineId;})));
+    var ids=Array.from(new Set(rides.flatMap(function(r){return r.seg.sourceLineIds||[r.seg.lineId];})));
     return Promise.all(ids.map(function(id){return load(id,ctx.date);})).then(function(lists){
+      function sources(r){return (r.seg.sourceLineIds||[r.seg.lineId]).map(function(id){return {id:id,source:lists[ids.indexOf(id)]};});}
       var choices=rides.map(function(r){
-        var source=lists[ids.indexOf(r.seg.lineId)];
-        return candidates(source.rows,r.seg.fromStation,r.seg.toStation,ctx,r.seg.lineId);
+        var seen=new Set();
+        return sources(r).flatMap(function(v){
+          return candidates(v.source.rows,r.seg.fromStation,r.seg.toStation,ctx,v.id,r.seg.servicePath);
+        }).filter(function(hit){
+          var k=[hit.canonicalId||hit.train,hit.depMin,hit.arrMin,hit.passengerServiceName].join('|');
+          if(seen.has(k))return false;seen.add(k);return true;
+        });
       });
       var diagnostics=rides.map(function(r,i){
-        var source=lists[ids.indexOf(r.seg.lineId)];
+        var ss=sources(r),source=ss[0].source;
+        var count=ss.reduce(function(n,v){return n+v.source.rows.length;},0);
+        var historical=ss.reduce(function(n,v){return n+v.source.rows.filter(isHistoricalReference).length;},0);
         return {segmentIndex:r.idx,lineId:r.seg.lineId,fromStation:r.seg.fromStation,
-          toStation:r.seg.toStation,sourceStatus:source.reason,rowCount:source.rows.length,
-          candidateCount:choices[i].length,
-          reason:choices[i].length?'candidate-found':source.reason==='loaded'?'no-matching-stop-pair-or-calendar':source.reason};
+          toStation:r.seg.toStation,sourceStatus:ss.some(function(v){return v.source.reason==='loaded';})?'loaded':source.reason,
+          rowCount:count,historicalReferenceCount:historical,candidateCount:choices[i].length,
+          reason:choices[i].length?'candidate-found':count>0&&count===historical?'historical-reference-only':
+            count>0?'no-matching-stop-pair-or-calendar':source.reason};
       });
       // Dynamic programming retains alternate train choices; greedy boarding can miss a later express or feasible transfer.
       var reverse=ctx.mode==='arrive', states=[{cursor:ctx.minute+(ctx.mode==='arrive'?-endWalk:startWalk),hits:[],train:null}], order=rides.map(function(_,i){return i;});

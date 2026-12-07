@@ -1,0 +1,56 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+function setup(rows) {
+  const lines={Access:{stations:['Airport','Junction'],serviceBoundaries:[{lineId:'Main',handoverStations:['Junction']}]},
+    Main:{stations:['Junction','Town','Terminal'],serviceBoundaries:[{lineId:'Access',handoverStations:['Junction']}],
+      transferStations:[{station:'Terminal',lineId:'Metro',toStation:'City',type:'out',walkMinutes:3}]},
+    Metro:{stations:['City','Other']}};
+  const stations={},order={};let n=0;
+  for(const [id,l]of Object.entries(lines)){order[id]={};l.stations.forEach((s,i)=>{order[id][s]=i;if(!stations[s])stations[s]=[35.7+n++*0.0001,139.7];});}
+  const window={STATION_COORDS:stations,LINE_STATION_ORDER:order,RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]}},
+    RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>({stations}),getLineDurations:()=>[]},
+    RunningChainResolver:{isThroughAtStation:(a,b,s)=>s==='Junction'&&[a,b].includes('Access')&&[a,b].includes('Main')},
+    ODPTClient:{getCachedTrainRuns:id=>Promise.resolve(rows[id]||[])}};
+  const ctx=vm.createContext({window,Date,console});
+  for(const file of ['js/route-search.js','js/route-timetable.js'])vm.runInContext(fs.readFileSync(file,'utf8'),ctx);
+  return window;
+}
+const stop=(s,clock,dep)=>({'odpt:departureStation':dep?s:undefined,'odpt:arrivalStation':dep?undefined:s,
+  'odpt:departureTime':dep?clock:undefined,'odpt:arrivalTime':dep?undefined:clock});
+const run=(extra={},middle=[])=>({'odpt:trainNumber':'12AE34','odpt:trainType':'odpt.TrainType:Keisei.Skyliner',
+  'odpt:calendar':'odpt.Calendar:Weekday',_serviceDate:'2026-12-07',_timetableDateVerified:true,
+  'odpt:trainTimetableObject':[stop('Airport','12:05',true),...middle,stop('Terminal','12:40',false)],...extra});
+const options={mode:'depart',date:'2026-12-07',time:'12:00'};
+test('cross-boundary express that skips junction can reach a declared terminal alias',async()=>{
+  const window=setup({Access:[run({_sqlPublishedTrainNumber:'25'})],Main:[run({_sqlPublishedTrainNumber:'25'})]});
+  const routes=window.RouteSearch.findDirectServiceCandidates('Airport','City','combo',8);
+  assert.equal(routes.length,1);assert.equal(routes[0].routeSegments.length,2);
+  assert.equal(routes[0].routeSegments[1].endpointWalk,'end');
+  const p=await window.RouteTimetable.enrichSegments(routes[0].routeSegments,options);
+  assert.equal(p.complete,true);assert.equal(p.arrival,'12:43');
+  assert.equal(p.times[0].passengerServiceName,'スカイライナー25号');assert.equal(p.diagnostics[0].candidateCount,1);
+});
+test('historical references never match passenger journeys',async()=>{
+  const old=run({_timetableDateVerified:false,_planSource:'sql-keisei-skyliner-historical-reference'});
+  const window=setup({Access:[old]});
+  const route=window.RouteSearch.findDirectServiceCandidates('Airport','City','combo',8)[0];
+  const p=await window.RouteTimetable.enrichSegments(route.routeSegments,options);
+  assert.equal(p.complete,false);assert.equal(p.diagnostics[0].reason,'historical-reference-only');
+  const direct=await window.RouteTimetable.enrichSegments([{type:'ride',lineId:'Access',fromStation:'Airport',toStation:'Terminal'}],options);
+  assert.equal(direct.complete,false);
+});
+test('unverified or off-corridor trains cannot prove one-train service',async()=>{
+  for(const row of [run({_timetableDateVerified:false}),run({},[stop('OffRoute','12:20',false)])]){
+    const window=setup({Access:[row]});const route=window.RouteSearch.findDirectServiceCandidates('Airport','City','combo',8)[0];
+    assert.equal((await window.RouteTimetable.enrichSegments(route.routeSegments,options)).complete,false);
+  }
+});
+test('public service name stays independent of operating number',async()=>{
+  const window=setup({Access:[run({_sqlServiceName:'12AE34',_sqlPublishedTrainNumber:'12AE34'})]});
+  const route=window.RouteSearch.findDirectServiceCandidates('Airport','City','combo',8)[0];
+  const p=await window.RouteTimetable.enrichSegments(route.routeSegments,options);
+  assert.equal(p.times[0].passengerServiceName,'スカイライナー');
+  assert.equal(p.times[0].train,'12AE34');
+  const ui=fs.readFileSync('js/search-ui.js','utf8');
+  assert.ok(ui.includes('_tm.passengerServiceName'));assert.ok(ui.includes('!e.route.serviceOnly'));
+});

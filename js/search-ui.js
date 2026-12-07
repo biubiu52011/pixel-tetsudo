@@ -447,7 +447,11 @@
             seg.toStation||'',(seg.toLines||[]).join(',')].join(':');
         }).join('|');
       }
-      return evaluate(candidates).then(function(entries){
+      // Separate service probes cannot crowd out ordinary topology options.
+      var firstRoute=candidates[0],serviceProbes=firstRoute&&firstRoute.path&&
+        window.RouteSearch&&window.RouteSearch.findDirectServiceCandidates?
+        window.RouteSearch.findDirectServiceCandidates(firstRoute.path[0],firstRoute.path[firstRoute.path.length-1],self.currentMode,8):[];
+      return evaluate(candidates.concat(serviceProbes)).then(function(entries){
         // Use the selected service date before rejecting an entire route.
         // A matched detour does not prove the initial candidates were best.
         if(generation!==self._renderGeneration || !service || !service.enrichSegments)
@@ -513,7 +517,8 @@
           }
           return at-bt||a._originalRank-b._originalRank;
         });
-        var visible=entries.slice(0,5);
+        var visible=entries.filter(function(e){return !e.route.serviceOnly||
+          (e.schedule.complete&&e.schedule.arrivalClockConfirmed===true);}).slice(0,5);
         self.lastRouteOptions=visible;
         self.lastRouteResult=visible[0]&&visible[0].route||null;
         self.renderRouteOptionList(visible,t,generation);
@@ -689,7 +694,8 @@
             html += '<div class="journey-seg-head">';
             html += '<div class="journey-seg-line-group"><span class="journey-seg-color-mark" aria-hidden="true"></span>';
             html += '<span class="journey-seg-name">' + window.escapeHtml(lineName || '') + '</span>';
-            if (seg.trainType) { html += '<span class="journey-seg-type" data-seg-type="' + i + '">' + window.escapeHtml(t('train_type.' + seg.trainType)) + '</span>'; }
+            html += '<span class="journey-seg-type" data-seg-type="' + i + '"'+
+              (seg.trainType?'':' hidden')+'>'+(seg.trainType?window.escapeHtml(t('train_type.' + seg.trainType)):'')+'</span>';
             // 运行状态徽章与实时页面同步（仅延误/停运时显示）。
             var _stBadge = '';
             if (lineId && window.DataFusion) {
@@ -829,7 +835,11 @@
             // A train's actual type overrides the static line-wide badge.
             // For example, JA Local 759K must not be displayed as Rapid.
             var _typeCell = view.querySelector('[data-seg-type="' + _ridx + '"]');
-            if (_typeCell && _tm.trainType) {
+            if (_typeCell && _tm.passengerServiceName) {
+              _typeCell.textContent = _tm.passengerServiceName;
+              _typeCell.hidden = false;
+            } else if (_typeCell && _tm.trainType) {
+              _typeCell.hidden = false;
               var _typeName = String(_tm.trainType).split('.').pop();
               var _typeKey = {
                 Local:'local',Rapid:'rapid',CommuterRapid:'commuter_rapid',

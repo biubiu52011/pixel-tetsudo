@@ -1414,6 +1414,27 @@ window.getTransferHint = function(stationId, lang) {
  *       内外回 direction 均判 1）故意不收录，避免错误引导；常磐緩行線（4-6番線）未收录（緩行=千代田線直通系）。
  */
 window.PLATFORM_DATA = {
+  "Kururi": {
+    // Published station direction evidence; no unnumbered or variable platform guesses.
+    "Kisarazu": { "1": "4" }, // https://www.navitime.co.jp/poi/?node=00008652
+  },
+  "Sagami": {
+    "Kita-Chigasaki": { "1": "1", "-1": "2" }, // https://newikis.com/ja/北茅ケ崎駅
+    "Kurami": { "1": "2", "-1": "1" }, // https://ja.wikipedia.org/wiki/倉見駅
+    "Shake": { "1": "2", "-1": "1" }, // https://ja.wikipedia.org/wiki/社家駅
+    // Published station direction evidence; no unnumbered or variable platform guesses.
+    "Samukawa": { "1": "2", "-1": "1" }, // https://x.xlrd.org/x/ja.wikipedia.org/wiki/%E5%AF%92%E5%B7%9D%E9%A7%85
+    "Ebina": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/ebina-sagamihome-info/
+    "Sobudaishita": { "1": "2", "-1": "1" }, // https://w.atwiki.jp/ykhmstamelo/pages/113.html
+    "Hara-Taima": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/harataima-sagamihome-info/
+    "Banda": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/station/23287?kind=2
+    "Minami-Hashimoto": { "1": "1", "-1": "2" }, // https://x.xlrd.org/x/ja.wikipedia.org/wiki/%E5%8D%97%E6%A9%8B%E6%9C%AC%E9%A7%85
+  },
+  "Kawagoe": {
+    // Published station direction evidence; no unnumbered or variable platform guesses.
+    "Matoba": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/search/result/%E7%9A%84%E5%A0%B4-%E6%AD%A6%E8%94%B5%E9%AB%98%E8%90%A9
+    "Musashi-Takahagi": { "1": "1", "-1": "2" }, // https://kawatrain.com/1335/
+  },
   "NambuBranch": {
     // Unique published directional platform numbers; variable stations excluded.
     "Shitte": { "1": "3", "-1": "3" }, // https://wadattsu261.com/content/shitte-nambuhome-info/
@@ -1794,6 +1815,10 @@ window.PLATFORM_DATA = {
   },
   // ===== 埼京線（大崎@0 → 大宮@18；南行=大崎方面=站序降序-1） =====
   "SaikyoKawagoe": {
+    // Published station direction evidence; no unnumbered or variable platform guesses.
+    "Nisshin": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/ja-saikyo-kawagoehome-all-info/
+    "Nishi-Omiya": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/nishiomiya-kawagoe-saikyohome-info/
+    "Sashiogi": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/sashiogi-kawagoe-saikyohome-info/
     "Omiya": { "-1": "19・22" },             // 南行（池袋・新宿・大崎・相鉄線方面）当駅始発 19・22
     "Osaki": { "1": "6・7" },                // 北行（新宿・池袋・赤羽・大宮）6・7（主に6番線）
     "Ebisu": { "1": "3", "-1": "4" },        // 北行（新宿・池袋・大宮）3 / 南行（大崎・りんかい線・相鉄線方面）4
@@ -1904,6 +1929,13 @@ window.PLATFORM_DATA = {
     "Musashi-Masuko": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/station/23014
   },
   "Hachiko": {
+    "Yorii": { "1": "6", "-1": "5" }, // https://ja.wikipedia.org/wiki/寄居駅
+    "Gumma-Fujioka": { "1": "1", "-1": "2" }, // https://ja.wikipedia.org/wiki/群馬藤岡駅
+    "Kuragano": { "1": "1", "-1": "3" }, // https://w.atwiki.jp/northkanto_railway/pages/55.html
+    "Takasaki": { "-1": "3" }, // https://www.ekitan.com/sta-info/station/2448/indoor-map
+    // Published station direction evidence; no unnumbered or variable platform guesses.
+    "Moro": { "1": "1", "-1": "2" }, // https://ameblo.jp/s-limited-express/entry-12954784230.html
+    "Ogose": { "1": "2", "-1": "2" }, // https://ameblo.jp/s-limited-express/entry-12836481884.html
     // Station-specific directional guides; turnback and variable stations excluded.
     "Kita-Hachioji": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/kitahachioji-hachikohome-info/
     "Komiya": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/komiya-hachikohome-info/
