@@ -1,0 +1,36 @@
+{
+  "batch": "MAP-PARK-03",
+  "reviewedAt": "2026-12-07",
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "https://www.openstreetmap.org/copyright",
+  "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+  "scope": "Indicative mapped visitor extent only; not legal boundary or guarantee of access. Ward source confirms identity; published area not compared.",
+  "records": [
+    {
+      "name": "桑袋ビオトープ公園",
+      "id": "way/437466014",
+      "type": "Polygon",
+      "osmAreaM2": 11705,
+      "officialArea": null,
+      "points": 8,
+      "parts": 1,
+      "coord": [
+        35.8102047,
+        139.8222022
+      ],
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/way/437466014",
+        "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+        "sourceDataDate": "2026-09-18",
+        "officialReference": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/018.html",
+        "scope": "Indicative mapped park extent from OSM snapshot; location identity confirmed by ward, area not independently checked, not a legal boundary.",
+        "reviewStatus": "mapped-reference"
+      },
+      "officialReference": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/018.html"
+    }
+  ]
+}

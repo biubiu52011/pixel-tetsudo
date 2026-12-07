@@ -219,3 +219,30 @@ test('十条銀座商店街的主街与东西支路采用有源的三段真实�
     assert.equal(calls.filter(c=>c[0]==='center').length,0);
   }
 });
+
+test('桑袋ビオトープ公園采用可追溯的真实闭合范围，原坐标位于范围内',()=>{
+  const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const audit=JSON.parse(read('data/core/tourism_geometry_audit_park03.json'));
+  assert.equal(audit.records.length,1);
+  assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);
+  const offline={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),offline);
+  assert.equal(JSON.stringify(offline.window.RAILWAY_TOURISM),JSON.stringify(data));
+  const r=audit.records[0],spot=data.spots.find(s=>s.name===r.name);
+  assert.ok(spot);assert.deepEqual(spot.coord,r.coord);
+  assert.equal(spot.geometry.type,'Polygon');assert.deepEqual(spot.geometrySource,r.geometrySource);
+  const ring=spot.geometry.coordinates[0];
+  assert.equal(ring.length,r.points);assert.deepEqual(ring[0],ring.at(-1));
+  const point=[spot.coord[1],spot.coord[0]];
+  let inside=false;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const a=ring[i],b=ring[j];
+    if((a[1]>point[1])!==(b[1]>point[1])&&point[0]<(b[0]-a[0])*(point[1]-a[1])/(b[1]-a[1])+a[0])inside=!inside;
+  }
+  assert.ok(inside);
+  assert.ok(ring.every(p=>p.length===2&&p.every(Number.isFinite)&&p[0]>139.82&&p[0]<139.83&&p[1]>35.80&&p[1]<35.82));
+  const box={window:{t:k=>k}};vm.runInNewContext(source,box);
+  const geometry=box.window.TourismDetailCore.buildContext(spot,'').mapGeometry;
+  assert.equal(geometry.type,'Polygon');
+  for(const engine of ['leaflet','maplibre'])assert.ok(run(engine,geometry).some(c=>c[0]==='bounds'));
+});

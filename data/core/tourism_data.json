@@ -35848,7 +35848,56 @@
           "피크닉에"
         ]
       },
-      "address": "東京都足立区花畑8-2-2"
+      "address": "東京都足立区花畑8-2-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              139.821664,
+              35.811098
+            ],
+            [
+              139.822192,
+              35.81095
+            ],
+            [
+              139.822656,
+              35.810921
+            ],
+            [
+              139.822543,
+              35.809605
+            ],
+            [
+              139.822318,
+              35.809497
+            ],
+            [
+              139.821379,
+              35.810804
+            ],
+            [
+              139.821543,
+              35.810914
+            ],
+            [
+              139.821664,
+              35.811098
+            ]
+          ]
+        ]
+      },
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/way/437466014",
+        "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+        "sourceDataDate": "2026-09-18",
+        "officialReference": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/018.html",
+        "scope": "Indicative mapped park extent from OSM snapshot; location identity confirmed by ward, area not independently checked, not a legal boundary.",
+        "reviewStatus": "mapped-reference"
+      }
     },
     {
       "name": "大谷田公園",
