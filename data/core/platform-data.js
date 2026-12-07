@@ -18,6 +18,12 @@
  *       内外回 direction 均判 1）故意不收录，避免错误引导；常磐緩行線（4-6番線）未收录（緩行=千代田線直通系）。
  */
 window.PLATFORM_DATA = {
+  "NambuBranch": {
+    // Unique published directional platform numbers; variable stations excluded.
+    "Shitte": { "1": "3", "-1": "3" }, // https://wadattsu261.com/content/shitte-nambuhome-info/
+    "Odasakae": { "1": "2", "-1": "1" }, // https://transit.yahoo.co.jp/search/result/%E5%B0%8F%E7%94%B0%E6%A0%84-%E5%B7%9D%E5%B4%8E%E6%96%B0%E7%94%BA
+    "Kawasakishimmachi": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/search/result/%E5%B7%9D%E5%B4%8E%E6%96%B0%E7%94%BA-%E5%B0%8F%E7%94%B0%E6%A0%84
+  },
   "KeiseiKanamachi": {
     // Single-track terminal platforms apply to arrival and departure; Shibamata direction guide.
     "Keisei-Takasago": { "1": "5", "-1": "5" }, // https://transit.yahoo.co.jp/search/result/%E4%BA%AC%E6%88%90%E9%87%91%E7%94%BA-%E4%BA%AC%E6%88%90%E9%AB%98%E7%A0%82
@@ -366,17 +372,61 @@ window.PLATFORM_DATA = {
   },
   // ===== 南武線（川崎@0 → 立川@25；上り=川崎方面=站序降序-1） =====
   "Nambu": {
+    // Unique published directional platform numbers; variable stations excluded.
+    "Shitte": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Kashimada": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Hirama": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Mukaigawara": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Musashi-Kosugi": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Musashi-Shinjo": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Tsudayama": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Kuji": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Inadazutsumi": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Bubaigawara": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Nishifu": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Nishi-Kunitachi": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Shukugawara": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Nakanoshima": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Yanokuchi": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Minami-Tama": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Yaho": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Yagawa": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
+    "Fuchu-Hommachi": { "1": "4", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/nanbu.pdf
     "Tachikawa": { "-1": "7・8" },           // 上り（分倍河原・登戸・武蔵溝ノ口・武蔵小杉）7・8
     "Kawasaki": { "1": "5・6" }              // 下り（尻手・登戸・立川）5・6
   },
   // ===== 武蔵野線（府中本町@0 → 西船橋@25；下り=南浦和・西船橋方面=升序1） =====
   "Musashino": {
+    // Unique published directional platform numbers; variable stations excluded.
+    "Kita-Fuchu": { "1": "2", "-1": "1" }, // https://transit.yahoo.co.jp/search/result/%E5%8C%97%E5%BA%9C%E4%B8%AD-%E6%96%B0%E7%A7%8B%E6%B4%A5
+    "Shin-Akitsu": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/shinakitsu-musashinohome-info/
+    "Shin-Matsudo": { "1": "4", "-1": "3" }, // https://wadattsu261.com/content/shinmatsudo-musashinohome-info/
+    "Shin-Misato": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/jm-musashinohome-all-info/2/
+    "Yoshikawa": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/jm-musashinohome-all-info/3/
+    "Koshigaya-Laketown": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/jm-musashinohome-all-info/3/
+    "Minami-Koshigaya": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/jm-musashinohome-all-info/3/
+    "Higashi-Urawa": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/jm-musashinohome-all-info/3/
     "Nishi-Kokubunji": { "1": "4", "-1": "3" }, // 下り（南浦和・新松戸・西船橋）4 / 上り（府中本町）3
     "Musashi-Urawa": { "1": "1", "-1": "2" }, // 下り（南浦和・新松戸・西船橋）1 / 上り（西国分寺・府中本町）2
     "Kaihimmakuhari": { "-1": "2・3" }        // 上り（西船橋・新松戸・府中本町）2・3（朝・夕ラッシュ時のみ）
   },
   // ===== 横浜線（東神奈川@0 → 八王子@19；上り=東神奈川方面=站序降序-1） =====
   "Yokohama": {
+    // Unique published directional platform numbers; variable stations excluded.
+    "Oguchi": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/yokohama.pdf
+    "Kamoi": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/yokohama.pdf
+    "Tokaichiba": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/yokohama.pdf
+    "Nagatsuta": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/yokohama.pdf
+    "Naruse": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/yokohama.pdf
+    "Kobuchi": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/yokohama.pdf
+    "Yabe": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/yokohama.pdf
+    "Sagamihara": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/yokohama.pdf
+    "Hachioji-Minamino": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/yokohama.pdf
+    "Katakura": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/yokohama.pdf
+    "Kikuna": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/yokohama.pdf
+    "Fuchinobe": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/yokohama.pdf
+    "Aihara": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/yokohama.pdf
+    "Shin-Yokohama": { "1": "6", "-1": "5" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/yokohama.pdf
     "Hachioji": { "-1": "5・6" }             // 上り（橋本・町田・東神奈川）5・6
   },
   // ===== 八高線（八王子@0 → 高麗川@8；下り=高麗川方面=升序1） =====
