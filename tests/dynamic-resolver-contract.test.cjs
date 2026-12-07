@@ -439,3 +439,26 @@ test('Marunouchi, Hanzomon and Tozai ordinary direction platform guides remain l
   assert.equal(resolve('Hanzomon','Kiyosumi-Shirakawa',1),null,'turnback station excluded');
   assert.equal(resolve('Marunouchi','Nakano-Sakaue',1),null,'branch junction excluded');
 });
+
+
+test('Yurakucho and Fukutoshin shared and separate platform guides, and Marunouchi branch direction, stay distinct', () => {
+  const window = {};
+  vm.runInNewContext(read('data/core/platform-data.js'), { window, Date });
+  const {resolve, resolveTrain}=window.PlatformResolver;
+  for(const [line, rows] of Object.entries({"Yurakucho":[["Chikatetsu-Narimasu","1","2"],["Chikatetsu-Akatsuka","1","2"],["Heiwadai","1","2"],["Hikawadai","1","2"],["Senkawa","1","2"],["Kanamecho","1","2"],["Higashi-Ikebukuro","1","2"],["Gokokuji","1","2"],["Edogawabashi","1","2"],["Iidabashi","3","4"],["Ichigaya","1","2"],["Kojimachi","1","2"],["Nagatacho","1","2"],["Sakuradamon","1","2"],["Ginza-Itchome","1","2"],["Shin-Tomicho","1","2"],["Tsukishima","1","2"],["Tatsumi","1","2"]],"Fukutoshin":[["Chikatetsu-Narimasu","1","2"],["Chikatetsu-Akatsuka","1","2"],["Heiwadai","1","2"],["Hikawadai","1","2"],["Senkawa","3","4"],["Kanamecho","3","4"],["Zoshigaya","1","2"],["Nishi-Waseda","1","2"],["Shinjuku-Sanchome","3","4"],["Kitasando","1","2"]],"MarunouchiBranch":[["Nakano-Shimbashi","1","2"],["Nakano-fujimicho","1","2"]]})) {
+    for(const [station,forward,backward] of rows) {
+      assert.equal(resolve(line,station,1),forward,line+'/'+station);
+      assert.equal(resolve(line,station,-1),backward,line+'/'+station);
+      assert.equal(resolve(line,station,0),null,station);
+      assert.equal(resolveTrain(line,'unknown','Weekday','2026-12-07',station,'09:00','departure'),null,station);
+    }
+  }
+  for(const station of ['Chikatetsu-Narimasu','Chikatetsu-Akatsuka','Heiwadai','Hikawadai'])
+    for(const direction of [1,-1]) assert.equal(resolve('Yurakucho',station,direction),resolve('Fukutoshin',station,direction),station);
+  for(const station of ['Senkawa','Kanamecho'])
+    for(const direction of [1,-1]) assert.notEqual(resolve('Yurakucho',station,direction),resolve('Fukutoshin',station,direction),station);
+  for(const line of ['Yurakucho','Fukutoshin'])
+    for(const station of ['Wakoshi','Kotake-Mukaihara']) assert.equal(resolve(line,station,1),null,'complex station excluded');
+  assert.equal(resolve('Fukutoshin','Higashi-Shinjuku',1),null);
+  assert.equal(resolve('MarunouchiBranch','Honancho',-1),null);
+});

@@ -18,6 +18,11 @@
  *       内外回 direction 均判 1）故意不收录，避免错误引导；常磐緩行線（4-6番線）未收录（緩行=千代田線直通系）。
  */
 window.PLATFORM_DATA = {
+  "MarunouchiBranch": {
+    // Nakano-Sakaue -> Honancho: direction 1 = Honancho, -1 = Nakano-Sakaue/Ikebukuro.
+    "Nakano-Shimbashi": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/m-metromarunouchihome-all-info/6/
+    "Nakano-fujimicho": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/m-metromarunouchihome-all-info/6/
+  },
   "Tozai": {
     // Individually sourced ordinary direction guides; not train-specific or real-time assignments.
     "Ochiai": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/ochiai-metrotozaihome-info/
@@ -381,6 +386,25 @@ window.PLATFORM_DATA = {
   },
   // ===== 有楽町線（和光市 ↔ 新木場；池袋升序1=新木場、降序-1=和光市） =====
   "Yurakucho": {
+    // Published ordinary directional guides, not train-specific assignments; shared corridor keeps physical platform numbers.
+    "Chikatetsu-Narimasu": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/
+    "Chikatetsu-Akatsuka": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/
+    "Heiwadai": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/
+    "Hikawadai": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/
+    "Senkawa": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/2/
+    "Kanamecho": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/2/
+    "Higashi-Ikebukuro": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/2/
+    "Gokokuji": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/2/
+    "Edogawabashi": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/2/
+    "Iidabashi": { "1": "3", "-1": "4" }, // https://wadattsu261.com/content/iidabashi-metroyurakucho-nambokuhome-info/
+    "Ichigaya": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/3/
+    "Kojimachi": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/3/
+    "Nagatacho": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/3/
+    "Sakuradamon": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/3/
+    "Ginza-Itchome": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/4/
+    "Shin-Tomicho": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/4/
+    "Tsukishima": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/4/
+    "Tatsumi": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/4/
     "Ikebukuro": { "1": "3", "-1": "4" },      // 新木場方面 3 / 和光市・飯能方面 4
     "Toyosu": { "1": "1", "-1": "4" },         // 新木場方面 1 / 和光市・飯能方面 4
     "Yurakucho": { "1": "1", "-1": "2" }       // 新木場方面1 / 和光市・飯能方面2
@@ -394,6 +418,17 @@ window.PLATFORM_DATA = {
   },
   // ===== 副都心線（和光市 ↔ 渋谷；池袋升序1=渋谷、降序-1=和光市） =====
   "Fukutoshin": {
+    // Published ordinary directional guides, not train-specific assignments; shared corridor keeps physical platform numbers.
+    "Chikatetsu-Narimasu": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/
+    "Chikatetsu-Akatsuka": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/
+    "Heiwadai": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/
+    "Hikawadai": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/y-metroyurakuchohome-all-info/
+    "Senkawa": { "1": "3", "-1": "4" }, // https://wadattsu261.com/content/senkawa-metroyurakucho-fukutoshinhome-info/
+    "Kanamecho": { "1": "3", "-1": "4" }, // https://wadattsu261.com/content/kanamecho-metroyurakucho-fukutoshinhome-info/
+    "Zoshigaya": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/zoshigaya-metrofukutoshinhome-info/
+    "Nishi-Waseda": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/nishiwaseda-metrofukutoshinhome-info/
+    "Shinjuku-Sanchome": { "1": "3", "-1": "4" }, // https://wadattsu261.com/content/shinjukusanchome-metrofukutoshinhome-info/
+    "Kitasando": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/kitasando-metrofukutoshinhome-info/
     "Ikebukuro": { "1": "5", "-1": "6" },      // 渋谷方面 5 / 和光市・飯能方面 6
     "Shibuya": { "-1": "5・6" },                // 渋谷为端点，発車=池袋・和光市方面（降序-1）5・6
     "Meiji-Jingumae": { "1": "3", "-1": "4" }   // 渋谷方面 3 / 和光市・飯能方面 4
