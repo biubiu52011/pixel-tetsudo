@@ -1572,6 +1572,25 @@ window.PLATFORM_DATA = {
   },
   // ===== 中央・総武線各駅停車（三鷹@0 → 千葉@38；東行=千葉方面=升序1） =====
   "ChuoSobuLocal": {
+    // Single numbered directional platforms; source per station; multi-platform and turnback stations excluded.
+    "Higashi-Nakano": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
+    "Okubo": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
+    "Sendagaya": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
+    "Ichigaya": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
+    "Asakusabashi": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
+    "Kinshicho": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
+    "Kameido": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
+    "Hirai": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
+    "Shin-Koiwa": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
+    "Koiwa": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
+    "Ichikawa": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
+    "Moto-Yawata": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
+    "Shimosa-Nakayama": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
+    "Inage": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
+    "Shinanomachi": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
+    "Iidabashi": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
+    "Kichijoji": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/kichijoji-chuorapid-chuoslowhome-info/
+    "Ogikubo": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/ogikubo-chuorapid-chuoslowhome-info/
     "Mitaka": { "1": "1・2" },               // 東行（中野・新宿・西船橋・千葉）1・2（当駅始発）
     "Nakano": { "1": "2", "-1": "1" },       // 東行（東中野・新宿・千葉）2 / 西行（高円寺・荻窪・三鷹）1
     "Yoyogi": { "1": "4", "-1": "3" },       // 東行（千駄ケ谷・御茶ノ水・千葉）4 / 西行（中野・三鷹）3
@@ -1620,6 +1639,18 @@ window.PLATFORM_DATA = {
   },
   // ===== 京浜東北線（大宮@0 → 大船@46；南行=大船方面=升序1） =====
   "KeihinTohoku": {
+    // Single numbered directional platforms; source per station; multi-platform and turnback stations excluded.
+    "Saitama-Shintoshin": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/saitamashintoshin-keihin-tohokuhome-info/
+    "Tsurumi": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/keihintohoku.pdf
+    "Shin-Koyasu": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/keihintohoku.pdf
+    "Kannai": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/keihintohoku.pdf
+    "Ishikawacho": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/keihintohoku.pdf
+    "Yamate": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/keihintohoku.pdf
+    "Negishi": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/keihintohoku.pdf
+    "Shin-Sugita": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/keihintohoku.pdf
+    "Yokodai": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/keihintohoku.pdf
+    "Konandai": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/keihintohoku.pdf
+    "Hongodai": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/keihintohoku.pdf
     "Omiya": { "1": "1・2" },                // 南行（上野・東京・横浜）当駅始発 1・2
     "Tabata": { "1": "4", "-1": "1" },       // 南行（上野・東京・横浜）4 / 北行（王子・赤羽・大宮）1
     "Nippori": { "1": "9", "-1": "12" },     // 南行（上野・東京・品川・横浜）9 / 北行（田端・赤羽・大宮）12
@@ -1793,6 +1824,17 @@ window.PLATFORM_DATA = {
   },
   // ===== 武蔵野線（府中本町@0 → 西船橋@25；下り=南浦和・西船橋方面=升序1） =====
   "Musashino": {
+    // Single numbered directional platforms; source per station; multi-platform and turnback stations excluded.
+    "Niiza": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/niiza-musashinohome-info/
+    "Kita-Asaka": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/jm-musashinohome-all-info/4/
+    "Minami-Urawa": { "1": "6", "-1": "5" }, // https://wadattsu261.com/content/minamiurawa-musashinohome-info/
+    "Higashi-Kawaguchi": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/jm-musashinohome-all-info/3/
+    "Misato": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/jm-musashinohome-all-info/2/
+    "Minami-Nagareyama": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/jm-musashinohome-all-info/2/
+    "Shin-Yahashira": { "1": "2", "-1": "1" }, // https://transit.yahoo.co.jp/search/result/%E8%88%B9%E6%A9%8B%E6%B3%95%E5%85%B8-%E6%96%B0%E5%85%AB%E6%9F%B1
+    "Higashi-Matsudo": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/higashimatsudo-musashinohome-info/
+    "Ichikawa-Ono": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/ichikawaono-musashinohome-info/
+    "Funabashi-Hoten": { "1": "2", "-1": "1" }, // https://w.atwiki.jp/jrchibatrain/pages/102.html
     // Unique published directional platform numbers; variable stations excluded.
     "Kita-Fuchu": { "1": "2", "-1": "1" }, // https://transit.yahoo.co.jp/search/result/%E5%8C%97%E5%BA%9C%E4%B8%AD-%E6%96%B0%E7%A7%8B%E6%B4%A5
     "Shin-Akitsu": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/shinakitsu-musashinohome-info/

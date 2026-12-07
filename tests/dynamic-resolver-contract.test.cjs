@@ -640,3 +640,22 @@ test('JR Nambu, Yokohama, Musashino and Nambu branch unique platform guides pres
   for(const [line,stations] of Object.entries({Nambu:['Yako','Musashi-Nakahara','Musashi-Mizonokuchi','Noborito','Inagi-Naganuma'],Yokohama:['Higashi-Kanagawa','Kozukue','Nakayama','Machida','Hashimoto'],Musashino:['Higashi-Tokorozawa','Yoshikawa-Minami','Nishi-Funabashi'],NambuBranch:['Hatchonawate','Hama-Kawasaki']}))
     for(const station of stations) assert.equal(resolve(line,station,1,true),null,'unresolved station excluded');
 });
+
+
+test('Musashino, Keihin-Tohoku and Chuo-Sobu local use single numbered directional platforms, including reversed numbering', () => {
+  const window = {};
+  vm.runInNewContext(read('data/core/platform-data.js'), { window, Date });
+  const {resolve, resolveTrain}=window.PlatformResolver;
+  for(const [line, rows] of Object.entries({"Musashino":[["Niiza","2","1"],["Kita-Asaka","2","1"],["Minami-Urawa","6","5"],["Higashi-Kawaguchi","2","1"],["Misato","2","1"],["Minami-Nagareyama","2","1"],["Shin-Yahashira","2","1"],["Higashi-Matsudo","2","1"],["Ichikawa-Ono","2","1"],["Funabashi-Hoten","2","1"]],"KeihinTohoku":[["Saitama-Shintoshin","1","2"],["Tsurumi","1","2"],["Shin-Koyasu","1","2"],["Kannai","1","2"],["Ishikawacho","1","2"],["Yamate","1","2"],["Negishi","1","2"],["Shin-Sugita","1","2"],["Yokodai","1","2"],["Konandai","1","2"],["Hongodai","1","2"]],"ChuoSobuLocal":[["Higashi-Nakano","2","1"],["Okubo","2","1"],["Sendagaya","2","1"],["Ichigaya","2","1"],["Asakusabashi","2","1"],["Kinshicho","2","1"],["Kameido","2","1"],["Hirai","2","1"],["Shin-Koiwa","2","1"],["Koiwa","2","1"],["Ichikawa","2","1"],["Moto-Yawata","2","1"],["Shimosa-Nakayama","2","1"],["Inage","2","1"],["Shinanomachi","1","2"],["Iidabashi","1","2"],["Kichijoji","2","1"],["Ogikubo","2","1"]]})) {
+    for(const [station,forward,backward] of rows) {
+      assert.equal(resolve(line,station,1,true),forward,line+'/'+station);
+      assert.equal(resolve(line,station,-1,true),backward,line+'/'+station);
+      assert.equal(resolve(line,station,0,true),null,station);
+      assert.match(forward,/^[0-9]+$/);
+      assert.match(backward,/^[0-9]+$/);
+      assert.equal(resolveTrain(line,'unknown','Weekday','2026-12-07',station,'09:00','departure'),null,station);
+    }
+  }
+  for(const [line,stations] of Object.entries({Musashino:['Higashi-Tokorozawa','Yoshikawa-Minami','Nishi-Funabashi'],KeihinTohoku:['Minami-Urawa','Higashi-Jujo','Higashi-Kanagawa','Sakuragicho','Isogo'],ChuoSobuLocal:['Nishi-Funabashi','Makuhari']}))
+    for(const station of stations) assert.equal(resolve(line,station,1,true),null,'variable or unverified station excluded');
+});
