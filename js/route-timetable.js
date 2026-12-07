@@ -165,6 +165,27 @@
       return false;
     return true;
   }
+  // Direction guides supplement a matched train without certifying its
+  // individual platform. Ambiguous directions, loops and wildcard-only
+  // records are excluded; preserve published candidate ranges as-is.
+  function stopPlatform(segment, hit, date, role) {
+    var resolver=window.PlatformResolver;
+    if(!resolver) return {value:null,source:null};
+    var arrival=role==='arrival', station=arrival?segment.toStation:segment.fromStation;
+    var clock=arrival?(hit.arrivalClockConfirmed===true?hit.arr:null):hit.dep;
+    var exact=clock && typeof resolver.resolveTrain==='function' ?
+      resolver.resolveTrain(segment.lineId,hit.train,hit.calendar,date,station,clock,role):null;
+    if(exact) return {value:exact,source:'train'};
+    var direction=segment.direction;
+    if((direction!==1 && direction!==-1) || typeof resolver.resolve!=='function')
+      return {value:null,source:null};
+    var line=window.RailwayDB && window.RailwayDB.getLine && window.RailwayDB.getLine(segment.lineId);
+    if(segment.lineId==='Yamanote' || segment.lineId==='Oedo' ||
+       (line && (line.isDoubleColumnLoop || line.isSixShapedLoop)))
+      return {value:null,source:null};
+    var guide=resolver.resolve(segment.lineId,station,direction,true);
+    return {value:guide||null,source:guide?'direction':null};
+  }
   function enrichSegments(segments, options) {
     var ctx=context(options), rides=[], transfers=[];
     (segments || []).forEach(function(s,i){if(s.type==='ride') rides.push({seg:s,idx:i});else if(s.type==='transfer') transfers[rides.length-1]={seg:s,idx:i};});
@@ -213,16 +234,20 @@
       }
       var hits=states[0].hits, times={}, connections={}, downgrade=[];
       hits.forEach(function(hit,i){times[rides[i].idx]=hit;
-        // Direction-wide ranges are not confirmed boarding platforms.
-        if(window.PlatformResolver && window.PlatformResolver.resolveTrain) {
+        // Prefer dated assignments, then non-expiring directional guides.
+        if(window.PlatformResolver) {
           try {
-            var resolver=window.PlatformResolver,segment=rides[i].seg;
-            hit.platform=resolver.resolveTrain(segment.lineId,hit.train,hit.calendar,ctx.date,segment.fromStation,hit.dep,'departure');
-            hit.arrivalPlatform=resolver.resolveTrain(segment.lineId,hit.train,hit.calendar,ctx.date,segment.toStation,hit.arr,'arrival');
+            var segment=rides[i].seg;
+            var departure=stopPlatform(segment,hit,ctx.date,'departure');
+            var arrival=stopPlatform(segment,hit,ctx.date,'arrival');
+            hit.platform=departure.value;
+            hit.platformSource=departure.source;
+            hit.arrivalPlatform=arrival.value;
+            hit.arrivalPlatformSource=arrival.source;
           } catch(e) {}
         }
         if(i){var tx=transfers[i-1], same=through(tx && tx.seg,hits[i-1],hit), total=hit.depMin-hits[i-1].arrMin;
-          if(tx){connections[tx.idx]={through:same,total:total,walk:same ? 0 : buffer(tx.seg),wait:same ? 0 : total-buffer(tx.seg),arrivalPlatform:!same?(hits[i-1].arrivalPlatform||null):null,departurePlatform:!same?(hit.platform||null):null};if(tx.seg.through && !same) downgrade.push(tx.idx);}}
+          if(tx){connections[tx.idx]={through:same,total:total,walk:same ? 0 : buffer(tx.seg),wait:same ? 0 : total-buffer(tx.seg),arrivalPlatform:!same?(hits[i-1].arrivalPlatform||null):null,departurePlatform:!same?(hit.platform||null):null,arrivalPlatformSource:!same?(hits[i-1].arrivalPlatformSource||null):null,departurePlatformSource:!same?(hit.platformSource||null):null};if(tx.seg.through && !same) downgrade.push(tx.idx);}}
       });
       var finalHit=hits[hits.length-1],arrivalConfirmed=finalHit.arrivalClockConfirmed===true;
       // The destination's departure clock is a routing bound, not a verified arrival.

@@ -462,3 +462,82 @@ test('Yurakucho and Fukutoshin shared and separate platform guides, and Marunouc
   assert.equal(resolve('Fukutoshin','Higashi-Shinjuku',1),null);
   assert.equal(resolve('MarunouchiBranch','Honancho',-1),null);
 });
+
+
+test('route timetable uses scoped non-expiring direction guides only when a dated assignment is absent', async () => {
+  const rows={
+    Chiyoda:[{'odpt:calendar':'odpt.Calendar:Weekday','odpt:trainNumber':'C1','odpt:trainTimetableObject':[
+      {'odpt:departureStation':'Nezu','odpt:departureTime':'09:00'},
+      {'odpt:arrivalStation':'Hibiya','odpt:arrivalTime':'09:12'}
+    ]}],
+    Hibiya:[{'odpt:calendar':'odpt.Calendar:Weekday','odpt:trainNumber':'H2','odpt:trainTimetableObject':[
+      {'odpt:departureStation':'Hibiya','odpt:departureTime':'09:18'},
+      {'odpt:arrivalStation':'Tsukiji','odpt:arrivalTime':'09:24'}
+    ]}]
+  };
+  const window={
+    RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[],'2027':[]}},
+    RailwayDB:{getLine:id=>rows[id]?{}:null},
+    ODPTClient:{getCachedTrainRuns:id=>Promise.resolve(rows[id]||[])}
+  };
+  vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+  vm.runInNewContext(read('js/route-timetable.js'),{window,Date,console});
+  const segments=[
+    {type:'ride',lineId:'Chiyoda',fromStation:'Nezu',toStation:'Hibiya',direction:-1},
+    {type:'transfer',station:'Hibiya',fromLine:'Chiyoda',toLines:['Hibiya'],walkingDuration:3},
+    {type:'ride',lineId:'Hibiya',fromStation:'Hibiya',toStation:'Tsukiji',direction:1}
+  ];
+  const run=(date,segs=segments)=>window.RouteTimetable.enrichSegments(segs,{mode:'depart',date,time:'08:55'});
+  const dec=await run('2026-12-07');
+  assert.equal(dec.complete,true);
+  assert.equal(dec.times[0].platform,'1');
+  assert.equal(dec.times[0].arrivalPlatform,'3');
+  assert.equal(dec.times[0].arrivalPlatformSource,'direction');
+  assert.equal(dec.connections[1].arrivalPlatform,'3');
+  assert.equal(dec.connections[1].departurePlatform,'2');
+  assert.equal(dec.connections[1].departurePlatformSource,'direction');
+  assert.equal(dec.connections[1].walk,3);
+  const later=await run('2027-01-11');
+  assert.equal(later.connections[1].arrivalPlatform,'3','guide does not expire with train edition');
+  window.PLATFORM_TRAIN_PLAN_EDITIONS.push({id:'fixture',validFrom:'2026-12-07',validTo:'2026-12-07',plans:{
+    Chiyoda:{C1:{Weekday:{stops:{Nezu:[null,'09:00','9'],Hibiya:['09:12',null,'8']}}}}
+  }});
+  const exact=await run('2026-12-07');
+  assert.equal(exact.times[0].platform,'9');
+  assert.equal(exact.connections[1].arrivalPlatform,'8');
+  assert.equal(exact.connections[1].arrivalPlatformSource,'train');
+  assert.equal(exact.connections[1].departurePlatform,'2');
+  const unknown=await run('2027-01-11',segments.map(s=>s.type==='ride'?{...s,direction:0}:s));
+  assert.equal(unknown.connections[1].arrivalPlatform,null);
+  assert.equal(unknown.connections[1].departurePlatform,null);
+  assert.equal(window.PlatformResolver.resolve('Takasaki','Shinagawa',1,true),null);
+  assert.equal(window.PlatformResolver.resolve('Takasaki','Shinagawa',1),'6・7');
+  rows.Hibiya=[{...rows.Hibiya[0],'odpt:trainNumber':'C1'}];
+  const through=await run('2027-01-11',segments.map(s=>s.type==='transfer'?{...s,through:true}:s));
+  assert.equal(through.connections[1].through,true);
+  assert.equal(through.connections[1].arrivalPlatform,null);
+  assert.equal(through.connections[1].departurePlatform,null);
+  assert.equal(through.connections[1].walk,0);
+  const ui=read('js/search-ui.js');
+  assert.match(ui,/entry\[2\] === 'train' \? 'confirmed' : 'direction'/);
+  assert.doesNotMatch(ui,/通常站台|固定站台/);
+});
+
+test('direction guide preserves a candidate range and rejects a loop',async()=>{
+  const window={RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]}},
+    RailwayDB:{getLine:()=>({})},ODPTClient:{getCachedTrainRuns:()=>Promise.resolve([
+      {'odpt:calendar':'odpt.Calendar:Weekday','odpt:trainNumber':'X1','odpt:trainTimetableObject':[
+        {'odpt:departureStation':'Kita-Senju','odpt:departureTime':'09:00'},
+        {'odpt:arrivalStation':'Asakusa','odpt:arrivalTime':'09:10'}
+      ]}
+    ])}};
+  vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+  vm.runInNewContext(read('js/route-timetable.js'),{window,Date,console});
+  const segment={type:'ride',lineId:'TobuSkytree',fromStation:'Kita-Senju',toStation:'Asakusa',direction:-1};
+  const opts={mode:'depart',date:'2026-12-07',time:'08:55'};
+  const normal=await window.RouteTimetable.enrichSegments([segment],opts);
+  assert.equal(normal.times[0].platform,'3・4');
+  assert.equal(normal.times[0].platformSource,'direction');
+  const loop=await window.RouteTimetable.enrichSegments([{...segment,lineId:'Yamanote'}],opts);
+  assert.equal(loop.times[0].platform,null);
+});

@@ -2005,7 +2005,7 @@ var _PLATFORM_LINE_ALIAS = {
   "TohokuMain": "UtsunomiyaJR"   // 東北本線（東京～黒磯）= 宇都宮線運行系統 同軌同番線
 };
 window.PlatformResolver = {
-  resolve: function(lineId, stationId, direction) {
+  resolve: function(lineId, stationId, direction, strictDirection) {
     try {
       if (!window.PLATFORM_DATA) return null;
       var L = window.PLATFORM_DATA[_PLATFORM_LINE_ALIAS[lineId] || lineId];
@@ -2014,7 +2014,7 @@ window.PlatformResolver = {
       if (!S) return null;
       var d = String(direction == null ? 0 : direction);
       if (S[d]) return S[d];
-      if (S['*']) return S['*'];
+      if (!strictDirection && S['*']) return S['*'];
       return null;
     } catch (e) {
       return null;
