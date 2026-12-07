@@ -533,6 +533,10 @@ window.PLATFORM_DATA = {
     "Musashi-Masuko": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/station/23014
   },
   "Hachiko": {
+    // 高麗川は高崎方面のみ固定。八王子方面は1・3番線のため未収録。
+    "Komagawa": { "1": "2" }, // https://www.wikizero.net/wiki/ja/%E9%AB%98%E9%BA%97%E5%B7%9D%E9%A7%85
+    // 小川町（埼玉）は折返し発車で番線変動があるため固定番号を収録しない。
+    // https://so4338new.blogspot.com/2023/12/blog-post_2.html
     "Yorii": { "1": "6", "-1": "5" }, // https://ja.wikipedia.org/wiki/寄居駅
     "Gumma-Fujioka": { "1": "1", "-1": "2" }, // https://ja.wikipedia.org/wiki/群馬藤岡駅
     "Kuragano": { "1": "1", "-1": "3" }, // https://w.atwiki.jp/northkanto_railway/pages/55.html

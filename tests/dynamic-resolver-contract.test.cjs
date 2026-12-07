@@ -695,7 +695,7 @@ test('Ome west, Itsukaichi and Hachiko keep verified single platform numbers; ob
       assert.equal(resolveTrain(line,'unknown','Weekday','2026-12-07',station,'09:00','departure'),null,station);
     }
   }
-  for(const [line,stations] of Object.entries({Ome:['Higashi-Ome','Futamatao','Okutama'],Itsukaichi:['Haijima','Musashi-Itsukaichi'],Hachiko:['Haijima','Hakonegasaki','Komagawa']})) {
+  for(const [line,stations] of Object.entries({Ome:['Higashi-Ome','Futamatao','Okutama'],Itsukaichi:['Haijima','Musashi-Itsukaichi'],Hachiko:['Haijima','Hakonegasaki']})) {
     for(const station of stations) for(const direction of [1,-1]) assert.equal(resolve(line,station,direction,true),null,'variable, unnumbered or unverified station excluded: '+station);
   }
 });
@@ -734,4 +734,25 @@ test('Hachiko and Sagami add verified directional platform numbers without guess
   }
   for(const [line,stations] of Object.entries({Hachiko:['Myokaku'],Kawagoe:['Nishi-Kawagoe'],Sagami:['Kagawa','Hashimoto']}))
     for(const station of stations) for(const dir of [1,-1]) assert.equal(resolve(line,station,dir,true),null,'unnumbered or variable: '+station);
+});
+
+
+test('八高线小川町与都营新宿线同名站的 canonical 身份分离，高丽川仅保留确定方向', () => {
+  const db=JSON.parse(read('data/core/railway_data.json'));
+  assert.equal(db.lines.Hachiko.stations[12],'Ogawa-machi');
+  assert.equal(db.lineStationOrder.Hachiko['Ogawa-machi'],12);
+  assert.equal(db.lineStationOrder.Hachiko.Ogawamachi,undefined);
+  assert.equal(db.stationLines.Ogawamachi.includes('Hachiko'),false);
+  assert.deepEqual(db.stationLines['Ogawa-machi'],['Tojo','Hachiko']);
+  assert.equal(db.lineStationOrder.Shinjuku.Ogawamachi,6);
+  assert.equal(db.lineStationOrder.Tojo['Ogawa-machi'],32);
+  assert.deepEqual(JSON.parse(read('data/core/railway_data.compact.json')),db);
+  const offline={}; vm.runInNewContext(read('data/core/railway-data.file.js'),{window:offline});
+  assert.deepEqual(JSON.parse(JSON.stringify(offline.RAILWAY_DATA)),db);
+  const window={}; vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+  const {resolve}=window.PlatformResolver;
+  for(const id of ['Ogawamachi','Ogawa-machi']) for(const dir of [1,-1]) assert.equal(resolve('Hachiko',id,dir,true),null);
+  assert.equal(resolve('Hachiko','Komagawa',1,true),'2');
+  assert.equal(resolve('Hachiko','Komagawa',-1,true),null);
+  assert.equal(resolve('Hachiko','Komagawa',0,true),null);
 });

@@ -64229,8 +64229,7 @@
       "Shinjuku"
     ],
     "Ogawamachi": [
-      "Shinjuku",
-      "Hachiko"
+      "Shinjuku"
     ],
     "Iwamotocho": [
       "Shinjuku"
@@ -68909,7 +68908,8 @@
       "Tojo"
     ],
     "Ogawa-machi": [
-      "Tojo"
+      "Tojo",
+      "Hachiko"
     ],
     "Tobu-Takezawa": [
       "Tojo"
@@ -81368,7 +81368,7 @@
       "Moro": 9,
       "Ogose": 10,
       "Myokaku": 11,
-      "Ogawamachi": 12,
+      "Ogawa-machi": 12,
       "Takezawa": 13,
       "Orihara": 14,
       "Yorii": 15,
