@@ -444,14 +444,26 @@
       function routeKey(route) {
         return (route.routeSegments||[]).map(function(seg){
           return [seg.type,seg.lineId||seg.fromLine||'',seg.fromStation||seg.station||'',
-            seg.toStation||'',(seg.toLines||[]).join(',')].join(':');
+            seg.toStation||'',(seg.toLines||[]).join(','),(seg.sourceLineIds||[]).join(',')].join(':');
         }).join('|');
       }
       // Separate service probes cannot crowd out ordinary topology options.
       var firstRoute=candidates[0],serviceProbes=firstRoute&&firstRoute.path&&
         window.RouteSearch&&window.RouteSearch.findDirectServiceCandidates?
         window.RouteSearch.findDirectServiceCandidates(firstRoute.path[0],firstRoute.path[firstRoute.path.length-1],self.currentMode,8):[];
-      return evaluate(candidates.concat(serviceProbes)).then(function(entries){
+      function expand(routes,limit){
+        var api=window.RouteSearch,seen=new Set(),out=[];
+        if(!api||!api.expandThroughServiceCandidates)return out;
+        routes.forEach(function(r){
+          if(out.length>=limit)return;
+          api.expandThroughServiceCandidates(r,4).forEach(function(v){
+            var k=routeKey(v);
+            if(out.length<limit&&!seen.has(k)){seen.add(k);out.push(v);}
+          });
+        });
+        return out;
+      }
+      return evaluate(candidates.concat(serviceProbes,expand(candidates,8))).then(function(entries){
         // Use the selected service date before rejecting an entire route.
         // A matched detour does not prove the initial candidates were best.
         if(generation!==self._renderGeneration || !service || !service.enrichSegments)
@@ -468,7 +480,8 @@
           visited.add(key);
           return true;
         }).slice(0,12);
-        return extra.length ? evaluate(extra).then(function(next){
+        var extraServices=expand(extra,8).filter(function(r){var k=routeKey(r);if(visited.has(k))return false;visited.add(k);return true;});
+        return extra.length ? evaluate(extra.concat(extraServices)).then(function(next){
           return entries.concat(next);
         }) : entries;
       }).then(function(entries){

@@ -372,6 +372,14 @@
     } catch(e) { return false; }
   }
 
+  // Canonical service boundaries may constrain adjacent approaches.
+  function throughApproachAllowed(lineId,other,station,neighbor) {
+    const line=window.RailwayDB&&window.RailwayDB.getLine&&window.RailwayDB.getLine(lineId);
+    const boundary=(line?.serviceBoundaries||[]).find(b=>b.lineId===other&&b.handoverStations?.includes(station));
+    const allowed=boundary?.approachStations?.[station];
+    return !Array.isArray(allowed)||allowed.includes(neighbor);
+  }
+
   /**
    * 在（车站、线路）状态上运行 Dijkstra，寻找“乘车时间 + 换乘惩罚”最小的路径。
    * 返回结构保持不变：{ path, durationMin, segments, lineInfo, routeSegments }
@@ -489,7 +497,9 @@
           const endpointWalk=isAlias && (state.phase==='start'||txSt===toKey);
           if(state.phase==='start'&&!isAlias)continue;
           if(endpointWalk && (!aliasRule || !(aliasRule.walk>0)))continue;
-          const through = !isAlias && isThroughAtStation(lid, ol, st);
+          const prior=prev.get(key);
+          const through = !isAlias && isThroughAtStation(lid, ol, st) &&
+            throughApproachAllowed(lid,ol,st,prior?.line===lid?prior.station:null);
           // A topology boundary is only a prospective through service.
           let txCost = through ? Math.min(3,pen.transfer) : pen.transfer;
           if (!through) {
@@ -662,7 +672,9 @@
           }
           const incoming=neighbor(seg,true),outgoing=neighbor(next,false);
           const through = !!(hasIncoming && hasOutgoing && lineId && nextLid && targetFrom === seg.to &&
-            !(incoming && outgoing && incoming===outgoing) && isThroughAtStation(lineId, nextLid, seg.to));
+            !(incoming && outgoing && incoming===outgoing) && isThroughAtStation(lineId, nextLid, seg.to) &&
+            throughApproachAllowed(lineId,nextLid,seg.to,incoming) &&
+            throughApproachAllowed(nextLid,lineId,seg.to,outgoing));
           const source = window.RailwayDB && window.RailwayDB.getLine ? window.RailwayDB.getLine(lineId) : null;
           const target = window.RailwayDB && window.RailwayDB.getLine ? window.RailwayDB.getLine(nextLid) : null;
           const declaration = ((source && source.transferStations) || []).find(t =>
@@ -873,11 +885,49 @@
     return routes.sort((a,b)=>a.durationMin-b.durationMin).slice(0,Math.max(1,Math.min(12,Number(limit)||8)));
   }
 
+  // Probe entire trains across contiguous, legitimate through boundaries
+  // inside longer journeys. Preserve the original and actual interchanges.
+  function expandThroughServiceCandidates(route,limit) {
+    const original=route?.routeSegments||[],layer=buildLayerGraph(),out=[];
+    const cap=Math.max(1,Math.min(8,Number(limit)||4));
+    function legPath(ride) {
+      const l=layer.lineMeta[ride.lineId];
+      if(!l||l.serviceSequence!==null)return null;
+      const x=l.positions.get(ride.fromStation),y=l.positions.get(ride.toStation);
+      if(x==null||y==null||x===y||!Number.isFinite(durationBetween(l,x,y)))return null;
+      const p=l.stations.slice(Math.min(x,y),Math.max(x,y)+1);
+      return x<y?p:p.reverse();
+    }
+    for(let i=0;i<original.length&&out.length<cap;i++){
+      if(original[i].type!=='ride'||original[i].servicePath)continue;
+      const first=original[i],firstPath=legPath(first);
+      if(!firstPath)continue;
+      let full=firstPath,legs=[{lineId:first.lineId,stations:firstPath}],duration=Number(first.duration)||0;
+      for(let j=i+2;j<original.length&&out.length<cap&&j<=i+8;j+=2){
+        const tx=original[j-1],last=original[j];
+        if(!tx.through||tx.endpointWalk||last.type!=='ride'||last.servicePath||
+          tx.station!==full[full.length-1]||last.fromStation!==tx.station)break;
+        const p=legPath(last);
+        if(!p||full[full.length-2]===p[1])break;
+        full=full.concat(p.slice(1));
+        if(new Set(full).size!==full.length)break;
+        legs=legs.concat({lineId:last.lineId,stations:p});duration+=Number(last.duration)||0;
+        if(new Set(legs.map(v=>v.lineId)).size!==legs.length)break;
+        const merged={...first,toStation:last.toStation,duration,arrivalLineId:last.lineId,
+          arrivalDirection:last.direction,servicePath:full,serviceLegs:legs,
+          sourceLineIds:legs.map(v=>v.lineId),fare:null};
+        out.push({...route,serviceOnly:true,routeSegments:original.slice(0,i).concat(merged,original.slice(j+1))});
+      }
+    }
+    return out;
+  }
+
   // 公共 API.
   window.RouteSearch = {
     findRoute: findRoute,
     findRouteCandidates: findRouteCandidates,
     findDirectServiceCandidates: findDirectServiceCandidates,
+    expandThroughServiceCandidates: expandThroughServiceCandidates,
     findStationsByTerm: findStationsByTerm,
     buildStationGraph: buildStationGraph,
     getLinesForSegment: getLinesForSegment,

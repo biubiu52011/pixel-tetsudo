@@ -24536,7 +24536,13 @@
           "evidence": {
             "source": "ThroughService direct relation + join station",
             "confidence": "HIGH"
-          }
+          },
+          "approachStations": {
+            "Kita-Senju": [
+              "Minami-Senju"
+            ]
+          },
+          "approachEvidenceUrl": "https://www.tobu.co.jp/railway/women/skytree_line/index.html"
         }
       ]
     },
@@ -24865,6 +24871,16 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/ticket/guide/transfertime/index.html"
+        },
+        {
+          "station": "Higashi-Ikebukuro",
+          "lineId": "Arakawa",
+          "toStation": "Higashi_Ikebukuro_Yon",
+          "type": "out",
+          "note": "徒歩約3分",
+          "walkMinutesApprox": 3,
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/toden/stations/higashi-ikebukuro4-chome/index.html",
+          "walkingEvidenceUrl": "https://www.navitime.co.jp/walk/route/guidance/00006784/02011.00006785"
         }
       ],
       "nameZh": "有乐町线",
@@ -31486,6 +31502,16 @@
           "lineId": "Namboku",
           "toStation": "Oji",
           "note": "Oji"
+        },
+        {
+          "station": "Higashi_Ikebukuro_Yon",
+          "lineId": "Yurakucho",
+          "toStation": "Higashi-Ikebukuro",
+          "type": "out",
+          "note": "徒歩約3分",
+          "walkMinutesApprox": 3,
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/toden/stations/higashi-ikebukuro4-chome/index.html",
+          "walkingEvidenceUrl": "https://www.navitime.co.jp/walk/route/guidance/00006784/02011.00006785"
         }
       ],
       "nameZh": "都电荒川线",
@@ -41407,7 +41433,13 @@
           "evidence": {
             "source": "ThroughService direct relation + join station",
             "confidence": "HIGH"
-          }
+          },
+          "approachStations": {
+            "Kita-Senju": [
+              "Kosuge"
+            ]
+          },
+          "approachEvidenceUrl": "https://www.tobu.co.jp/railway/women/skytree_line/index.html"
         },
         {
           "lineId": "TobuIsesaki",

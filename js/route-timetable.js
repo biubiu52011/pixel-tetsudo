@@ -125,7 +125,7 @@
     _indexBuilds++;
     return result;
   }
-  function candidates(rows, from, to, ctx, lineId, servicePath) {
+  function candidates(rows, from, to, ctx, lineId, servicePath, serviceLegs) {
     var out = [], scope = lineId || (rows && rows[0] && rows[0]._sqlLineId) || '';
     var departures = indexedDepartures(rows,ctx,scope).get(key(from,scope)) || [];
     var target = key(to,scope);
@@ -146,6 +146,17 @@
             if(position<0){valid=false;break;}
           }
           if(!valid)break;
+          // Require proof for every leg; endpoints shared with other
+          // corridors cannot by themselves certify a multi-line service.
+          if(serviceLegs){
+            const canonical=tt._canonicalGroupEvidence==='verified_continuation'||tt._canonicalGroupEvidence==='verified_shared_itinerary';
+            const memberIds=canonical&&Array.isArray(tt._canonicalLineIds)?tt._canonicalLineIds:[];
+            const visited=stops.slice(entry.start,i+1).map(s=>key(s['odpt:departureStation']||s['odpt:arrivalStation'],scope));
+            if(!serviceLegs.every((leg,n)=>memberIds.includes(leg.lineId)||leg.stations.slice(1,-1).some(st=>{
+              const token=key(st,scope);
+              return visited.includes(token)&&!serviceLegs.some((other,k)=>k!==n&&other.stations.map(s=>key(s,scope)).includes(token));
+            })))break;
+          }
         }
         var publishedArrival=stop['odpt:arrivalTime'] || null;
         var arr=publishedArrival || stop['odpt:departureTime'], arrMin=parseTime(arr);
@@ -298,7 +309,7 @@
       var choices=rides.map(function(r){
         var seen=new Set();
         return sources(r).flatMap(function(v){
-          return candidates(v.source.rows,r.seg.fromStation,r.seg.toStation,ctx,v.id,r.seg.servicePath);
+          return candidates(v.source.rows,r.seg.fromStation,r.seg.toStation,ctx,v.id,r.seg.servicePath,r.seg.serviceLegs);
         }).filter(function(hit){
           var k=[hit.canonicalId||hit.train,hit.depMin,hit.arrMin,hit.passengerServiceName].join('|');
           if(seen.has(k))return false;seen.add(k);return true;

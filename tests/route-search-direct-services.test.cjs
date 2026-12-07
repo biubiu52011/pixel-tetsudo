@@ -74,3 +74,48 @@ test('canonical Narita Airport to Ueno exposes the Sky Access/Main direct-servic
     assert.equal(walk.endpointWalk,from==='Ueno'?'start':'end');
   }
 });
+
+test('canonical transfer and north-side Hibiya boundary are enforced',()=>{
+  const data=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8')),lines=data.lines;
+  const window={UNIFIED_LINES:lines,STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,
+    RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data,getLineDurations:id=>lines[id]?.durations||[]}};
+  const ctx=vm.createContext({window,Date,console});
+  for(const file of ['data/core/runtime-config.js','js/running-chain-resolver.js','js/route-search.js'])vm.runInContext(fs.readFileSync(file,'utf8'),ctx);
+  const api=window.RouteSearch;
+  for(const [a,b]of [['Higashi_Ikebukuro_Yon','Ikebukuro'],['Ikebukuro','Higashi_Ikebukuro_Yon']]){
+    const rs=api.findRouteCandidates(a,b,'combo',8);
+    assert.ok(rs.some(r=>r.routeSegments.some(s=>s.endpointWalk&&s.walkingDuration===3)&&r.routeSegments.some(s=>s.lineId==='Yurakucho')));
+  }
+  function tx(a,b,rev){
+    const info=[{from:a,to:'Kita-Senju',lines:['TobuSkytree']},{from:'Kita-Senju',to:b,lines:['Hibiya']}];
+    if(rev)info.reverse().forEach(s=>{[s.from,s.to]=[s.to,s.from]});
+    return api.buildRouteSegments({lineInfo:info}).find(s=>s.type==='transfer');
+  }
+  for(const rev of [false,true]){
+    assert.equal(tx('Kosuge','Minami-Senju',rev).through,true);
+    assert.equal(tx('Ushida','Minami-Senju',rev).through,false);
+  }
+});
+test('multi-boundary whole-run variant preserves actual onward interchange and requires corridor evidence',async()=>{
+  const lines={A:{stations:['O','P','J']},B:{stations:['J','Q','K']},C:{stations:['K','R','D']},Z:{stations:['D','End']}};
+  const stations={},order={};let n=0;
+  for(const [id,l]of Object.entries(lines)){order[id]={};l.stations.forEach((s,i)=>{order[id][s]=i;if(!stations[s])stations[s]=[35.7+n++*0.0001,139.7];});}
+  const rows={A:[{'odpt:trainNumber':'T','odpt:calendar':'odpt.Calendar:Weekday',_timetableDateVerified:true,_serviceDate:'2026-12-07',
+    _canonicalGroupEvidence:'verified_continuation',_canonicalLineIds:['A','B','C'],'odpt:trainTimetableObject':[stop('O','12:05',true),stop('D','12:25',false)]}],
+    Z:[{'odpt:trainNumber':'Z','odpt:calendar':'odpt.Calendar:Weekday','odpt:trainTimetableObject':[stop('D','12:30',true),stop('End','12:40',false)]}]};
+  const window={STATION_COORDS:stations,LINE_STATION_ORDER:order,RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]}},
+    RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>({stations}),getLineDurations:()=>[]},
+    RunningChainResolver:{isThroughAtStation:(a,b,s)=>s==='J'&&[a,b].includes('A')&&[a,b].includes('B')||s==='K'&&[a,b].includes('B')&&[a,b].includes('C')},
+    ODPTClient:{getCachedTrainRuns:id=>Promise.resolve(rows[id]||[])}};
+  const ctx=vm.createContext({window,Date,console});
+  for(const file of ['js/route-search.js','js/route-timetable.js'])vm.runInContext(fs.readFileSync(file,'utf8'),ctx);
+  const lineInfo=[{from:'O',to:'J',lines:['A']},{from:'J',to:'K',lines:['B']},{from:'K',to:'D',lines:['C']},{from:'D',to:'End',lines:['Z']}];
+  const original={routeSegments:window.RouteSearch.buildRouteSegments({lineInfo})};
+  const variant=window.RouteSearch.expandThroughServiceCandidates(original,8).find(r=>r.routeSegments[0].sourceLineIds?.length===3);
+  assert.ok(variant);assert.equal(original.routeSegments.length,7);assert.equal(variant.routeSegments.length,3);
+  assert.equal(variant.routeSegments[1].station,'D');assert.equal(variant.routeSegments[1].through,false);
+  const plan=await window.RouteTimetable.enrichSegments(variant.routeSegments,options);
+  assert.equal(plan.complete,true);assert.equal(plan.arrival,'12:40');
+  rows.A[0]._canonicalLineIds=['A','C'];
+  assert.equal((await window.RouteTimetable.enrichSegments(variant.routeSegments,options)).complete,false);
+});
