@@ -1549,6 +1549,8 @@ window.PLATFORM_DATA = {
   },
   // ===== 中央線快速（東京@0 → 高尾@23；下り=立川・高尾方面=升序1） =====
   "ChuoRapid": {
+    // Single directional platform numbers from station boarding guides; unresolved conflicting or variable platforms excluded.
+    "Asagaya": { "1": "3", "-1": "4" }, // https://wadattsu261.com/content/asagaya-chuorapid-chuoslowhome-info/
     "Tokyo": { "1": "1・2" },                // 下り（御茶ノ水・新宿・立川方面）
     "Kanda": { "1": "6", "-1": "5" },        // 下り（御茶ノ水・新宿・高尾）6 / 上り（東京）5
     "Shinjuku": { "1": "11・12", "-1": "7・8" }, // 下り（中野・立川・高尾）11・12 / 上り（御茶ノ水・東京）7・8
@@ -1572,6 +1574,12 @@ window.PLATFORM_DATA = {
   },
   // ===== 中央・総武線各駅停車（三鷹@0 → 千葉@38；東行=千葉方面=升序1） =====
   "ChuoSobuLocal": {
+    // Single directional platform numbers from station boarding guides; unresolved conflicting or variable platforms excluded.
+    "Asagaya": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/asagaya-chuorapid-chuoslowhome-info/
+    "Higashi-Funabashi": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/jb-chuo-sobuslowhome-all-info/2/
+    "Makuharihongo": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/jb-chuo-sobuslowhome-all-info/
+    "Shin-Kemigawa": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/jb-chuo-sobuslowhome-all-info/
+    "Nishi-Chiba": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/jb-chuo-sobuslowhome-all-info/
     // Single numbered directional platforms; source per station; multi-platform and turnback stations excluded.
     "Higashi-Nakano": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
     "Okubo": { "1": "2", "-1": "1" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/chuo.pdf
@@ -1639,6 +1647,9 @@ window.PLATFORM_DATA = {
   },
   // ===== 京浜東北線（大宮@0 → 大船@46；南行=大船方面=升序1） =====
   "KeihinTohoku": {
+    // Single directional platform numbers from station boarding guides; unresolved conflicting or variable platforms excluded.
+    "Yono": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/jk-keihin-negishiall-info/
+    "Kita-Urawa": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/kitaurawa-keihinhome-info/
     // Single numbered directional platforms; source per station; multi-platform and turnback stations excluded.
     "Saitama-Shintoshin": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/saitamashintoshin-keihin-tohokuhome-info/
     "Tsurumi": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/keihintohoku.pdf
@@ -1762,6 +1773,18 @@ window.PLATFORM_DATA = {
   },
   // ===== 京葉線（東京@0 → 蘇我@17；下り=蘇我方面=升序1） =====
   "Keiyo": {
+    // Single directional platform numbers from station boarding guides; unresolved conflicting or variable platforms excluded.
+    "Hatchobori": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/je-keiyohome-all-info/3/
+    "Etchujima": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/je-keiyohome-all-info/3/
+    "Shiomi": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/je-keiyohome-all-info/3/
+    "Shin-Kiba": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/je-keiyohome-all-info/3/
+    "Kasai-Rinkai-Koen": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/je-keiyohome-all-info/2/
+    "Maihama": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/je-keiyohome-all-info/2/
+    "Ichikawa-Shiohama": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/je-keiyohome-all-info/2/
+    "Futamata-Shinmachi": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/je-keiyohome-all-info/2/
+    "Kemigawahama": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/je-keiyohome-all-info/
+    "Inagekaigan": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/je-keiyohome-all-info/
+    "Makuhari-Toyosuna": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/makuharitoyosuna-keiyohome-info/
     "Tokyo": { "1": "1～4" },                 // 下り（舞浜・海浜幕張・蘇我）京葉地下ホーム 1～4
     "Kaihimmakuhari": { "1": "1・2", "-1": "2・3・4" } // 下り（千葉みなと・蘇我）1・2（主に1） / 上り（南船橋・舞浜・新木場・東京）2・3・4（主に2・3）
   },
@@ -1824,6 +1847,9 @@ window.PLATFORM_DATA = {
   },
   // ===== 武蔵野線（府中本町@0 → 西船橋@25；下り=南浦和・西船橋方面=升序1） =====
   "Musashino": {
+    // Single directional platform numbers from station boarding guides; unresolved conflicting or variable platforms excluded.
+    "Shin-Kodaira": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/shinkodaira-musashinohome-info/
+    "Nishi-Urawa": { "1": "3", "-1": "2" }, // https://wadattsu261.com/content/nishiurawa-musashinohome-info/
     // Single numbered directional platforms; source per station; multi-platform and turnback stations excluded.
     "Niiza": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/niiza-musashinohome-info/
     "Kita-Asaka": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/jm-musashinohome-all-info/4/
@@ -1873,6 +1899,16 @@ window.PLATFORM_DATA = {
   },
   // ===== 青梅線（立川@0 → 奥多摩@24；下り=奥多摩方面=升序1） =====
   "Ome": {
+    // Single directional platform numbers from station boarding guides; unresolved conflicting or variable platforms excluded.
+    "Nishi-Tachikawa": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/jc-omehome-all-info/
+    "Higashi-Nakagami": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/jc-omehome-all-info/
+    "Nakagami": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/jc-omehome-all-info/
+    "Akishima": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/jc-omehome-all-info/
+    "Ushihama": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/jc-omehome-all-info/2/
+    "Fussa": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/jc-omehome-all-info/2/
+    "Hamu": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/jc-omehome-all-info/2/
+    "Kosaku": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/ozaku-omehome-info/
+    "Higashi-Ome": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/higashiome-omehome-info/
     "Tachikawa": { "1": "1・2" }             // 下り（拝島・青梅・奥多摩）1・2
   },
   // ===== 京王線（新宿@0 → 京王八王子；下り=八王子方面=升序1；新宿为端点，全部站台均为下り） =====

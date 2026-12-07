@@ -659,3 +659,23 @@ test('Musashino, Keihin-Tohoku and Chuo-Sobu local use single numbered direction
   for(const [line,stations] of Object.entries({Musashino:['Higashi-Tokorozawa','Yoshikawa-Minami','Nishi-Funabashi'],KeihinTohoku:['Minami-Urawa','Higashi-Jujo','Higashi-Kanagawa','Sakuragicho','Isogo'],ChuoSobuLocal:['Nishi-Funabashi','Makuhari']}))
     for(const station of stations) assert.equal(resolve(line,station,1,true),null,'variable or unverified station excluded');
 });
+
+
+test('additional JR station guides retain unique platform numbers and leave variable stations unresolved', () => {
+  const window={};
+  vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+  const {resolve,resolveTrain}=window.PlatformResolver;
+  for(const [line,rows] of Object.entries({"Musashino":[["Shin-Kodaira","2","1"],["Nishi-Urawa","3","2"]],"KeihinTohoku":[["Yono","2","1"],["Kita-Urawa","1","2"]],"ChuoSobuLocal":[["Asagaya","2","1"],["Higashi-Funabashi","2","1"],["Makuharihongo","2","1"],["Shin-Kemigawa","2","1"],["Nishi-Chiba","2","1"]],"ChuoRapid":[["Asagaya","3","4"]],"Ome":[["Nishi-Tachikawa","1","2"],["Higashi-Nakagami","1","2"],["Nakagami","1","2"],["Akishima","1","2"],["Ushihama","2","1"],["Fussa","1","2"],["Hamu","1","2"],["Kosaku","2","1"],["Higashi-Ome","1","2"]],"Keiyo":[["Hatchobori","1","2"],["Etchujima","1","2"],["Shiomi","1","2"],["Shin-Kiba","1","2"],["Kasai-Rinkai-Koen","1","2"],["Maihama","1","2"],["Ichikawa-Shiohama","1","2"],["Futamata-Shinmachi","1","2"],["Kemigawahama","1","2"],["Inagekaigan","1","2"],["Makuhari-Toyosuna","1","2"]]})) {
+    for(const [station,forward,backward] of rows) {
+      assert.equal(resolve(line,station,1,true),forward,line+'/'+station);
+      assert.equal(resolve(line,station,-1,true),backward,line+'/'+station);
+      assert.equal(resolve(line,station,0,true),null,station);
+      assert.match(forward,/^[0-9]+$/);
+      assert.match(backward,/^[0-9]+$/);
+      assert.equal(resolveTrain(line,'unknown','Weekday','2026-12-07',station,'09:00','departure'),null,station);
+    }
+  }
+  for(const [line,stations] of Object.entries({Ome:['Haijima','Kabe','Ome'],Keiyo:['Shin-Urayasu','Shin-Narashino','Chiba-Minato','Soga'],ChuoRapid:['Kunitachi','Higashi-Koganei','Musashi-Koganei']}))
+    for(const station of stations) assert.equal(resolve(line,station,1,true),null,'variable or conflicting data excluded');
+  assert.notEqual(resolve('ChuoRapid','Asagaya',1,true),resolve('ChuoSobuLocal','Asagaya',1,true));
+});
