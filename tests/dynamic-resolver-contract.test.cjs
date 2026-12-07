@@ -602,3 +602,22 @@ test('unresolved multi-platform arrival and departure never enter transfer field
   assert.equal(res.times[2].arrivalPlatform,'5');
   assert.equal(res.connections[1].walk,3);
 });
+
+
+test('Rinkai, Nippori-Toneri and Keisei Kanamachi unique platform guides are scoped and exclude variable terminals', () => {
+  const window = {};
+  vm.runInNewContext(read('data/core/platform-data.js'), { window, Date });
+  const {resolve, resolveTrain}=window.PlatformResolver;
+  for(const [line, rows] of Object.entries({"Rinkai":[["Shinonome","1","2"],["KokusaiTenjijo","1","2"],["Tokyo-Teleport","1","2"],["Tennozu Isle","1","2"],["Shinagawa-Sea-Side","1","2"],["Oimachi","1","2"]],"Nippori_Toneri":[["Nishi-Nippori","1","2"],["Akado-Shogakkomae","1","2"],["Kuma_Mae","1","2"],["Adachi-Odai","1","2"],["Ogi-Ohashi","1","2"],["Koya","1","2"],["Kohoku","1","2"],["Nishi-Arai-Daishi-Nishi","1","2"],["Yazaike","1","2"],["Toneri","1","2"]],"KeiseiKanamachi":[["Keisei-Takasago","5","5"],["Shibamata","2","1"],["Keisei-Kanamachi","1","1"]]})) {
+    for(const [station,forward,backward] of rows) {
+      assert.equal(resolve(line,station,1,true),forward,line+'/'+station);
+      assert.equal(resolve(line,station,-1,true),backward,line+'/'+station);
+      assert.equal(resolve(line,station,0,true),null,station);
+      assert.match(forward,/^[0-9]+$/);
+      assert.match(backward,/^[0-9]+$/);
+      assert.equal(resolveTrain(line,'unknown','Weekday','2026-12-07',station,'09:00','departure'),null,station);
+    }
+  }
+  for(const [line,stations] of Object.entries({Rinkai:['Shin-Kiba','Osaki'],Nippori_Toneri:['Nippori','Toneri-Koen','Minumadai-Shinsuikoen']}))
+    for(const station of stations) for(const d of [1,-1]) assert.equal(resolve(line,station,d,true),null,'variable station excluded');
+});

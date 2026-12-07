@@ -1414,6 +1414,34 @@ window.getTransferHint = function(stationId, lang) {
  *       内外回 direction 均判 1）故意不收录，避免错误引导；常磐緩行線（4-6番線）未收录（緩行=千代田線直通系）。
  */
 window.PLATFORM_DATA = {
+  "KeiseiKanamachi": {
+    // Single-track terminal platforms apply to arrival and departure; Shibamata direction guide.
+    "Keisei-Takasago": { "1": "5", "-1": "5" }, // https://transit.yahoo.co.jp/search/result/%E4%BA%AC%E6%88%90%E9%87%91%E7%94%BA-%E4%BA%AC%E6%88%90%E9%AB%98%E7%A0%82
+    "Shibamata": { "1": "2", "-1": "1" }, // https://transit.yahoo.co.jp/search/result/%E4%BA%AC%E6%88%90%E9%AB%98%E7%A0%82-%E6%9F%B4%E5%8F%88
+    "Keisei-Kanamachi": { "1": "1", "-1": "1" }, // https://transit.yahoo.co.jp/search/result/%E4%BA%AC%E6%88%90%E9%AB%98%E7%A0%82-%E4%BA%AC%E6%88%90%E9%87%91%E7%94%BA
+  },
+  "Nippori_Toneri": {
+    // Unique numbered directional platforms at intermediate stations; no terminal/turnback ranges.
+    "Nishi-Nippori": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/search/result/%E8%A5%BF%E6%97%A5%E6%9A%AE%E9%87%8C(%E8%88%8E%E4%BA%BA%E3%83%A9%E3%82%A4%E3%83%8A%E3%83%BC)-%E7%86%8A%E9%87%8E%E5%89%8D(%E8%88%8E%E4%BA%BA%E3%83%A9%E3%82%A4%E3%83%8A%E3%83%BC)
+    "Akado-Shogakkomae": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/search/result/%E8%B5%A4%E5%9C%9F%E5%B0%8F%E5%AD%A6%E6%A0%A1%E5%89%8D-%E8%B6%B3%E7%AB%8B%E5%B0%8F%E5%8F%B0
+    "Kuma_Mae": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/search/result/%E7%86%8A%E9%87%8E%E5%89%8D(%E8%88%8E%E4%BA%BA%E3%83%A9%E3%82%A4%E3%83%8A%E3%83%BC)-%E8%A5%BF%E6%97%A5%E6%9A%AE%E9%87%8C(%E8%88%8E%E4%BA%BA%E3%83%A9%E3%82%A4%E3%83%8A%E3%83%BC)
+    "Adachi-Odai": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/search/result/%E8%B6%B3%E7%AB%8B%E5%B0%8F%E5%8F%B0-%E8%88%8E%E4%BA%BA
+    "Ogi-Ohashi": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/search/result/%E6%89%87%E5%A4%A7%E6%A9%8B-%E6%B1%9F%E5%8C%97
+    "Koya": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/search/result/%E9%AB%98%E9%87%8E(%E6%9D%B1%E4%BA%AC%E9%83%BD)-%E6%89%87%E5%A4%A7%E6%A9%8B
+    "Kohoku": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/search/result/%E6%B1%9F%E5%8C%97-%E8%B0%B7%E5%9C%A8%E5%AE%B6
+    "Nishi-Arai-Daishi-Nishi": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/search/result/%E8%A5%BF%E6%96%B0%E4%BA%95%E5%A4%A7%E5%B8%AB%E8%A5%BF-%E8%B0%B7%E5%9C%A8%E5%AE%B6
+    "Yazaike": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/search/result/%E8%B0%B7%E5%9C%A8%E5%AE%B6-%E8%A5%BF%E6%96%B0%E4%BA%95%E5%A4%A7%E5%B8%AB%E8%A5%BF
+    "Toneri": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/search/result/%E8%88%8E%E4%BA%BA-%E6%89%87%E5%A4%A7%E6%A9%8B
+  },
+  "Rinkai": {
+    // Unique numbered directional platforms at intermediate stations; no terminal/turnback ranges.
+    "Shinonome": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/shinonome-rinkaihome-info/
+    "KokusaiTenjijo": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/kokusaitenjijo-rinkaihome-info/
+    "Tokyo-Teleport": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/tokyoteleport-rinkaihome-info/
+    "Tennozu Isle": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/tennozuisle-rinkaihome-info/
+    "Shinagawa-Sea-Side": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/shinagawaseaside-rinkaihome-info/
+    "Oimachi": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/oimachi-rinkaihome-info/
+  },
   "Shinjuku": {
     // Toei official platform numbering notes and station guides; regular directions only, no expiry.
     // https://www.kotsu.metro.tokyo.jp/subway/kanren/pdf/door_shinjuku02.pdf
