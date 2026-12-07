@@ -183,7 +183,10 @@
             stops[stops.length-1]['odpt:departureStation'],scope),
           dateVerified:tt._timetableDateVerified===true&&tt._serviceDate===ctx.date,
           canonicalId:tt._canonicalTrainTimetableId || null,
-          canonicalEvidence:tt._canonicalGroupEvidence || ''
+          canonicalEvidence:tt._canonicalGroupEvidence || '',
+          sourceTripId:tt._sourceTripId || '',
+          previousTimetableIds:Array.isArray(tt._previousTimetableIds)?tt._previousTimetableIds:[],
+          nextTimetableIds:Array.isArray(tt._nextTimetableIds)?tt._nextTimetableIds:[]
         });
         break;
       }
@@ -221,17 +224,17 @@
     return tx.walking === true ? 5 : 3;
   }
   function through(tx,a,b) {
-    if (!(tx && tx.through && a && b && a.train && a.train===b.train &&
-          a.calendar && a.calendar===b.calendar)) return false;
-    // A shared train number alone cannot bridge a long layover.
-    // Accept only a plausible published boundary with a short handoff.
+    if (!(tx && tx.through && a && b && a.dateVerified && b.dateVerified)) return false;
+    // Same internal number and short gap are not proof of staying aboard.
+    // Require dated official canonical continuity or reciprocal source links.
     var gap=b.depMin-a.arrMin;
     if (gap<0 || gap>10) return false;
-    if (a.canonicalEvidence==='verified_continuation' &&
-        b.canonicalEvidence==='verified_continuation' &&
-        a.canonicalId && b.canonicalId && a.canonicalId!==b.canonicalId)
-      return false;
-    return true;
+    function certified(h){return h.canonicalEvidence==='verified_continuation'||
+      h.canonicalEvidence==='verified_shared_itinerary';}
+    if(certified(a)&&certified(b)&&a.canonicalId&&b.canonicalId)
+      return a.canonicalId===b.canonicalId;
+    return !!(a.sourceTripId&&b.sourceTripId&&
+      a.nextTimetableIds.includes(b.sourceTripId)&&b.previousTimetableIds.includes(a.sourceTripId));
   }
   // Direction guides supplement a matched train without certifying its
   // individual platform. Only one unambiguous numbered platform may reach
@@ -322,13 +325,21 @@
     return Promise.all(ids.map(function(id){return load(id,ctx.date);})).then(function(lists){
       function sources(r){return (r.seg.sourceLineIds||[r.seg.lineId]).map(function(id){return {id:id,source:lists[ids.indexOf(id)]};});}
       var choices=rides.map(function(r){
-        var seen=new Set();
-        return sources(r).flatMap(function(v){
+        var seen=new Map();
+        sources(r).flatMap(function(v){
           return candidates(v.source.rows,r.seg.fromStation,r.seg.toStation,ctx,v.id,r.seg.servicePath,r.seg.serviceLegs);
-        }).filter(function(hit){
-          var k=[hit.canonicalId||hit.train,hit.depMin,hit.arrMin,hit.passengerServiceName].join('|');
-          if(seen.has(k))return false;seen.add(k);return true;
+        }).forEach(function(hit){
+          // Preserve distinct continuity identities, never let reference data
+          // shadow a dated match or a published arrival with the same clock.
+          var k=JSON.stringify([hit.canonicalId||hit.train,hit.depMin,hit.arrMin,hit.trainType,
+            hit.passengerServiceName,hit.canonicalEvidence,hit.sourceTripId,
+            hit.previousTimetableIds.slice().sort(),hit.nextTimetableIds.slice().sort()]);
+          var old=seen.get(k);
+          if(!old||(hit.dateVerified&&!old.dateVerified)||
+            (hit.dateVerified===old.dateVerified&&hit.arrivalClockConfirmed&&!old.arrivalClockConfirmed))
+            seen.set(k,hit);
         });
+        return Array.from(seen.values());
       });
       var diagnostics=rides.map(function(r,i){
         var ss=sources(r),source=ss[0].source;

@@ -81,3 +81,23 @@ test('旅客界面区分已核验运行日、参考计划及日期未确认的�
  assert.match(ui,/_tm\.dateVerified===true\?'true':'false'/);
  assert.equal((translations.match(/"search\.schedule_date_unverified":/g)||[]).length,4);
 });
+
+test('duplicate timetable evidence retains verified date and actual arrival regardless of source order',async()=>{
+ const old=row([dep('O','12:05'),dep('D','12:15')],{_timetableDateVerified:false});
+ const datedProxy=row([dep('O','12:05'),dep('D','12:15')],{_timetableDateVerified:true});
+ const datedArrival=row([dep('O','12:05'),arr('D','12:15')],{_timetableDateVerified:true});
+ for(const rows of [[old,datedProxy,datedArrival],[datedArrival,datedProxy,old]]){
+   const p=await route(()=>Promise.resolve(rows)).enrichSegments([seg],options);
+   assert.equal(p.complete,true);assert.equal(p.serviceDateVerified,true);
+   assert.equal(p.arrival,'12:15');assert.equal(p.diagnostics[0].candidateCount,1);
+ }
+});
+test('reciprocal dated timetable links prove continuation, same number alone does not',async()=>{
+ const a=row([dep('O','12:05'),arr('J','12:15')],{_timetableDateVerified:true,_sourceTripId:'A1',_nextTimetableIds:['B1']});
+ const b=row([dep('J','12:16'),arr('D','12:25')],{_timetableDateVerified:true,_sourceTripId:'B1',_previousTimetableIds:['A1'],'odpt:trainNumber':'T2'});
+ const journey=[{...seg,toStation:'J'},{type:'transfer',station:'J',through:true},{...seg,lineId:'B',fromStation:'J'}];
+ const matched=await route(id=>Promise.resolve(id==='A'?[a]:[b])).enrichSegments(journey,options);
+ assert.equal(matched.complete,true);assert.equal(matched.connections[1].through,true);
+ const missing=await route(id=>Promise.resolve(id==='A'?[a]:[{...b,_previousTimetableIds:[],'odpt:trainNumber':'T'}])).enrichSegments(journey,options);
+ assert.equal(missing.complete,false);
+});

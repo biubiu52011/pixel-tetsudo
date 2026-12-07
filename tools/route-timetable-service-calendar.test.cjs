@@ -191,14 +191,17 @@ test('route timetable never equates published departure-only clock with verified
   assert.equal(res.durationMin,null,'duration is unavailable without exact arrival');
 });
 
-test('short matched through connection is accepted; same-number long layover is not',async()=>{
-  async function run(nextDeparture){
+test('dated canonical through connection is accepted; unverified or long layover is not',async()=>{
+  async function run(nextDeparture,verified=true,canonical='C',secondNumber='683S'){
     const window={
       RailwayDB:{getLine:()=>({})},
       RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]}},
       ODPTClient:{getCachedTrainRuns:(line)=>Promise.resolve([{
         'odpt:calendar':'odpt.Calendar:Weekday',
-        'odpt:trainNumber':'683S',
+        'odpt:trainNumber':line==='Rinkai'?'683S':secondNumber,
+        _serviceDate:'2026-11-09',_timetableDateVerified:verified,
+        _canonicalTrainTimetableId:line==='Rinkai'?'C':canonical,
+        _canonicalGroupEvidence:'verified_continuation',
         'odpt:trainTimetableObject':line==='Rinkai'?
           [
             {'odpt:departureStation':'odpt.Station:TWR.Rinkai.ShinKiba','odpt:departureTime':'06:30'},
@@ -220,6 +223,12 @@ test('short matched through connection is accepted; same-number long layover is 
   const good=await run('06:51');
   assert.equal(good.complete,true);
   assert.equal(good.connections[1].through,true);
+  const renumbered=await run('06:51',true,'C','123M');
+  assert.equal(renumbered.connections[1].through,true);
+  const unverified=await run('06:51',false);
+  assert.equal(unverified.complete,false,'two minutes cannot be treated as a verified through or ordinary transfer');
+  const different=await run('06:55',true,'D');
+  assert.equal(different.connections[1].through,false);
   const bad=await run('08:00');
   assert.equal(bad.complete,true);
   assert.equal(bad.connections[1].through,false);
