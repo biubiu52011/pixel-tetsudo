@@ -1414,6 +1414,15 @@ window.getTransferHint = function(stationId, lang) {
  *       内外回 direction 均判 1）故意不收录，避免错误引导；常磐緩行線（4-6番線）未收录（緩行=千代田線直通系）。
  */
 window.PLATFORM_DATA = {
+  // ===== 南北線（目黒 → 赤羽岩淵；岛式1面2线，通常方向別案内） =====
+  "Namboku": {
+    "Azabu-Juban": { "1": "1", "-1": "2" }, // https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=422
+    "Todaimae": { "1": "1", "-1": "2" }, // https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=-1&sno=43
+    "Hon-Komagome": { "1": "1", "-1": "2" }, // https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=-1&sno=44
+    "Komagome": { "1": "1", "-1": "2" }, // https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=-1&sno=45
+    "Nishigahara": { "1": "1", "-1": "2" }, // https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=-1&sno=46
+    "Shimo": { "1": "1", "-1": "2" }, // https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=-1&sno=49
+  },
   // ===== JR福知山線（大阪@0 → 福知山@30；福知山方面=1 / 大阪方面=-1） =====
   // 駅のりば案内による方向別候補。列車別の確定番線ではない。
   "Fukuchiyama": {
@@ -1740,6 +1749,7 @@ window.PLATFORM_DATA = {
   },
   // ===== 千代田線（代々木上原 ↔ 北綾瀬；明治神宮前升序1=北綾瀬、降序-1=代々木上原） =====
   "Chiyoda": {
+    "Yushima": { "1": "2", "-1": "1" }, // 島式1面2線; https://www.ecomo-rakuraku.jp/ja/station/湯島/ ; https://walkingnavi.com/station/text_map.php?area=1&lang=ja&rno=-1&sno=297
     "Kita-Senju": { "1": "2", "-1": "1" },   // 北綾瀬方面2 / 代々木上原方面1
     "Meiji-Jingumae": { "1": "2", "-1": "1" }   // 北綾瀬・我孫子方面 2 / 代々木上原・伊勢原方面 1
   },
@@ -1801,6 +1811,7 @@ window.PLATFORM_DATA = {
   },
   // ===== 銀座線（渋谷@0 → 浅草；升序1=浅草方面；渋谷为端点） =====
   "Ginza": {
+    "Mitsukoshimae": { "1": "2", "-1": "1" }, // 島式1面2線; https://www.ecomo-rakuraku.jp/ja/station/三越前/ ; https://wadattsu261.com/content/mitsukoshimae-metroginzahome-info/
     "Shibuya": { "1": "1・2" },                 // 浅草方面 1・2
     "Ueno": { "1": "2", "-1": "1" },            // 浅草方面 2 / 渋谷方面 1
     "Asakusa": { "-1": "1・2" },                // 浅草为端点，発車=渋谷方面（降序-1）1・2

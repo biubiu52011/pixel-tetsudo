@@ -350,3 +350,22 @@ test('direction platform registry has unique line keys and preserves Kita-Senju 
   assert.equal(resolve('TsukubaExpress', 'Akihabara', 1), '1・2');
   assert.equal(window.PlatformResolver.resolveTrain('Chiyoda', 'unknown', 'Weekday', '2026-12-07', 'Kita-Senju', '09:00', 'departure'), null, 'direction guides are not train-specific evidence');
 });
+
+
+test('first sourced island-platform batch preserves directional guidance without certifying a specific train', () => {
+  const window = {};
+  vm.runInNewContext(read('data/core/platform-data.js'), { window, Date });
+  const {resolve, resolveTrain}=window.PlatformResolver;
+  for(const station of ["Azabu-Juban","Todaimae","Hon-Komagome","Komagome","Nishigahara","Shimo"]) {
+    assert.equal(resolve('Namboku',station,1),'1',station);
+    assert.equal(resolve('Namboku',station,-1),'2',station);
+    assert.equal(resolve('Namboku',station,0),null,station);
+    assert.equal(resolveTrain('Namboku','unknown','Weekday','2026-12-07',station,'09:00','departure'),null,station);
+  }
+  for(const [line,station] of [['Chiyoda','Yushima'],['Ginza','Mitsukoshimae']]) {
+    assert.equal(resolve(line,station,1),'2');
+    assert.equal(resolve(line,station,-1),'1');
+    assert.equal(resolve(line,station,0),null);
+  }
+  assert.equal(resolve('Namboku','Shirokane-Takanawa',1),null,'complex station is excluded');
+});
