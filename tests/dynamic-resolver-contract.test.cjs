@@ -523,7 +523,7 @@ test('route timetable uses scoped non-expiring direction guides only when a date
   assert.doesNotMatch(ui,/通常站台|固定站台/);
 });
 
-test('direction guide preserves a candidate range and rejects a loop',async()=>{
+test('route platforms reject candidate ranges, accept a unique dated assignment, and reject a loop',async()=>{
   const window={RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]}},
     RailwayDB:{getLine:()=>({})},ODPTClient:{getCachedTrainRuns:()=>Promise.resolve([
       {'odpt:calendar':'odpt.Calendar:Weekday','odpt:trainNumber':'X1','odpt:trainTimetableObject':[
@@ -536,8 +536,20 @@ test('direction guide preserves a candidate range and rejects a loop',async()=>{
   const segment={type:'ride',lineId:'TobuSkytree',fromStation:'Kita-Senju',toStation:'Asakusa',direction:-1};
   const opts={mode:'depart',date:'2026-12-07',time:'08:55'};
   const normal=await window.RouteTimetable.enrichSegments([segment],opts);
-  assert.equal(normal.times[0].platform,'3・4');
-  assert.equal(normal.times[0].platformSource,'direction');
+  assert.equal(normal.complete,true);
+  assert.equal(normal.times[0].platform,null);
+  assert.equal(normal.times[0].platformSource,null);
+  assert.equal(window.PlatformResolver.resolve('TobuSkytree','Kita-Senju',-1,true),'3・4','retain candidate data for later verification');
+  window.PLATFORM_TRAIN_PLAN_EDITIONS.push({id:'single-platform-fixture',validFrom:'2026-12-07',validTo:'2026-12-07',plans:{
+    TobuSkytree:{X1:{Weekday:{stops:{'Kita-Senju':[null,'09:00','4'],Asakusa:['09:10',null,'2']}}}}
+  }});
+  const exact=await window.RouteTimetable.enrichSegments([segment],opts);
+  assert.equal(exact.times[0].platform,'4');
+  assert.equal(exact.times[0].arrivalPlatform,'2');
+  assert.equal(exact.times[0].platformSource,'train');
+  window.PLATFORM_TRAIN_PLAN_EDITIONS.at(-1).plans.TobuSkytree.X1.Weekday.stops['Kita-Senju'][2]='3・4';
+  const ambiguous=await window.RouteTimetable.enrichSegments([segment],opts);
+  assert.equal(ambiguous.times[0].platform,null,'even train-specific ranges must not be displayed');
   const loop=await window.RouteTimetable.enrichSegments([{...segment,lineId:'Yamanote'}],opts);
   assert.equal(loop.times[0].platform,null);
 });
@@ -562,4 +574,31 @@ test('Toei regular direction guides preserve line-specific platform numbering an
   }
   for(const [line,stations] of Object.entries({Asakusa:['Nishi-Magome','Sengakuji'],Mita:['Shirokane-Takanawa','Takashimadaira'],Shinjuku:['Shinjuku','Iwamotocho','Ojima','Moto-Yawata']}))
     for(const station of stations) assert.equal(resolve(line,station,1,true),null,'complex station excluded');
+});
+
+
+test('unresolved multi-platform arrival and departure never enter transfer fields',async()=>{
+  const window={RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]}},
+    RailwayDB:{getLine:()=>({})},ODPTClient:{getCachedTrainRuns:id=>Promise.resolve([{
+      'odpt:calendar':'odpt.Calendar:Weekday','odpt:trainNumber':id+'1',
+      'odpt:trainTimetableObject':id==='LineA'?
+        [{'odpt:departureStation':'A','odpt:departureTime':'09:00'},{'odpt:arrivalStation':'B','odpt:arrivalTime':'09:10'}]:
+        [{'odpt:departureStation':'B','odpt:departureTime':'09:16'},{'odpt:arrivalStation':'C','odpt:arrivalTime':'09:25'}]
+    }])}};
+  vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+  window.PLATFORM_DATA.LineA={A:{'1':'1'},B:{'1':'2・3'}};
+  window.PLATFORM_DATA.LineB={B:{'1':'3・4'},C:{'1':'5'}};
+  vm.runInNewContext(read('js/route-timetable.js'),{window,Date,console});
+  const res=await window.RouteTimetable.enrichSegments([
+    {type:'ride',lineId:'LineA',fromStation:'A',toStation:'B',direction:1},
+    {type:'transfer',station:'B',fromLine:'LineA',toLines:['LineB'],walkingDuration:3},
+    {type:'ride',lineId:'LineB',fromStation:'B',toStation:'C',direction:1}
+  ],{mode:'depart',date:'2026-12-07',time:'08:55'});
+  assert.equal(res.complete,true);
+  assert.equal(res.times[0].platform,'1');
+  assert.equal(res.times[0].arrivalPlatform,null);
+  assert.equal(res.connections[1].arrivalPlatform,null);
+  assert.equal(res.connections[1].departurePlatform,null);
+  assert.equal(res.times[2].arrivalPlatform,'5');
+  assert.equal(res.connections[1].walk,3);
 });

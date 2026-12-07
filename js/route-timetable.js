@@ -166,8 +166,8 @@
     return true;
   }
   // Direction guides supplement a matched train without certifying its
-  // individual platform. Ambiguous directions, loops and wildcard-only
-  // records are excluded; preserve published candidate ranges as-is.
+  // individual platform. Only one unambiguous numbered platform may reach
+  // the passenger-facing result; candidate ranges remain in the registry.
   function stopPlatform(segment, hit, date, role) {
     var resolver=window.PlatformResolver;
     if(!resolver) return {value:null,source:null};
@@ -175,7 +175,8 @@
     var clock=arrival?(hit.arrivalClockConfirmed===true?hit.arr:null):hit.dep;
     var exact=clock && typeof resolver.resolveTrain==='function' ?
       resolver.resolveTrain(segment.lineId,hit.train,hit.calendar,date,station,clock,role):null;
-    if(exact) return {value:exact,source:'train'};
+    if(exact) return /^[0-9]+$/.test(String(exact)) ?
+      {value:String(exact),source:'train'} : {value:null,source:null};
     var direction=segment.direction;
     if((direction!==1 && direction!==-1) || typeof resolver.resolve!=='function')
       return {value:null,source:null};
@@ -184,7 +185,8 @@
        (line && (line.isDoubleColumnLoop || line.isSixShapedLoop)))
       return {value:null,source:null};
     var guide=resolver.resolve(segment.lineId,station,direction,true);
-    return {value:guide||null,source:guide?'direction':null};
+    return guide && /^[0-9]+$/.test(String(guide)) ?
+      {value:String(guide),source:'direction'} : {value:null,source:null};
   }
   function enrichSegments(segments, options) {
     var ctx=context(options), rides=[], transfers=[];
