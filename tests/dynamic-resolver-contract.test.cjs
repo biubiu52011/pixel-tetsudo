@@ -665,7 +665,7 @@ test('additional JR station guides retain unique platform numbers and leave vari
   const window={};
   vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
   const {resolve,resolveTrain}=window.PlatformResolver;
-  for(const [line,rows] of Object.entries({"Musashino":[["Shin-Kodaira","2","1"],["Nishi-Urawa","3","2"]],"KeihinTohoku":[["Yono","2","1"],["Kita-Urawa","1","2"]],"ChuoSobuLocal":[["Asagaya","2","1"],["Higashi-Funabashi","2","1"],["Makuharihongo","2","1"],["Shin-Kemigawa","2","1"],["Nishi-Chiba","2","1"]],"ChuoRapid":[["Asagaya","3","4"]],"Ome":[["Nishi-Tachikawa","1","2"],["Higashi-Nakagami","1","2"],["Nakagami","1","2"],["Akishima","1","2"],["Ushihama","2","1"],["Fussa","1","2"],["Hamu","1","2"],["Kosaku","2","1"],["Higashi-Ome","1","2"]],"Keiyo":[["Hatchobori","1","2"],["Etchujima","1","2"],["Shiomi","1","2"],["Shin-Kiba","1","2"],["Kasai-Rinkai-Koen","1","2"],["Maihama","1","2"],["Ichikawa-Shiohama","1","2"],["Futamata-Shinmachi","1","2"],["Kemigawahama","1","2"],["Inagekaigan","1","2"],["Makuhari-Toyosuna","1","2"]]})) {
+  for(const [line,rows] of Object.entries({"Musashino":[["Shin-Kodaira","2","1"],["Nishi-Urawa","3","2"]],"KeihinTohoku":[["Yono","2","1"],["Kita-Urawa","1","2"]],"ChuoSobuLocal":[["Asagaya","2","1"],["Higashi-Funabashi","2","1"],["Makuharihongo","2","1"],["Shin-Kemigawa","2","1"],["Nishi-Chiba","2","1"]],"ChuoRapid":[["Asagaya","3","4"]],"Ome":[["Nishi-Tachikawa","1","2"],["Higashi-Nakagami","1","2"],["Nakagami","1","2"],["Akishima","1","2"],["Ushihama","2","1"],["Fussa","1","2"],["Hamu","1","2"],["Kosaku","2","1"]],"Keiyo":[["Hatchobori","1","2"],["Etchujima","1","2"],["Shiomi","1","2"],["Shin-Kiba","1","2"],["Kasai-Rinkai-Koen","1","2"],["Maihama","1","2"],["Ichikawa-Shiohama","1","2"],["Futamata-Shinmachi","1","2"],["Kemigawahama","1","2"],["Inagekaigan","1","2"],["Makuhari-Toyosuna","1","2"]]})) {
     for(const [station,forward,backward] of rows) {
       assert.equal(resolve(line,station,1,true),forward,line+'/'+station);
       assert.equal(resolve(line,station,-1,true),backward,line+'/'+station);
@@ -678,4 +678,24 @@ test('additional JR station guides retain unique platform numbers and leave vari
   for(const [line,stations] of Object.entries({Ome:['Haijima','Kabe','Ome'],Keiyo:['Shin-Urayasu','Shin-Narashino','Chiba-Minato','Soga'],ChuoRapid:['Kunitachi','Higashi-Koganei','Musashi-Koganei']}))
     for(const station of stations) assert.equal(resolve(line,station,1,true),null,'variable or conflicting data excluded');
   assert.notEqual(resolve('ChuoRapid','Asagaya',1,true),resolve('ChuoSobuLocal','Asagaya',1,true));
+});
+
+
+test('Ome west, Itsukaichi and Hachiko keep verified single platform numbers; obsolete Higashi-Ome mapping removed', () => {
+  const window={};
+  vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+  const {resolve,resolveTrain}=window.PlatformResolver;
+  for(const [line,rows] of Object.entries({"Ome":[["Miyanohira","1","2"],["Hinatawada","1","1"],["Ishigamimae","1","1"],["Ikusabata","1","1"],["Sawai","1","1"],["Mitake","1","2"],["Kawai","1","1"],["Furusato","1","2"],["Hatonosu","1","2"],["Shiromaru","1","1"]],"Itsukaichi":[["Kumagawa","1","1"],["Higashi-Akiru","2","1"],["Akigawa","1","2"],["Musashi-Hikida","1","1"],["Musashi-Masuko","1","2"]],"Hachiko":[["Kita-Hachioji","2","1"],["Komiya","2","1"],["Higashi-Fussa","1","2"],["Kaneko","2","1"],["Higashi-Hanno","2","3"]]})) {
+    for(const [station,forward,backward] of rows) {
+      assert.equal(resolve(line,station,1,true),forward,line+'/'+station);
+      assert.equal(resolve(line,station,-1,true),backward,line+'/'+station);
+      assert.equal(resolve(line,station,0,true),null,station);
+      assert.match(forward,/^[0-9]+$/);
+      assert.match(backward,/^[0-9]+$/);
+      assert.equal(resolveTrain(line,'unknown','Weekday','2026-12-07',station,'09:00','departure'),null,station);
+    }
+  }
+  for(const [line,stations] of Object.entries({Ome:['Higashi-Ome','Futamatao','Okutama'],Itsukaichi:['Haijima','Musashi-Itsukaichi'],Hachiko:['Haijima','Hakonegasaki','Komagawa']})) {
+    for(const station of stations) for(const direction of [1,-1]) assert.equal(resolve(line,station,direction,true),null,'variable, unnumbered or unverified station excluded: '+station);
+  }
 });

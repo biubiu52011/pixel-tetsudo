@@ -1894,7 +1894,22 @@ window.PLATFORM_DATA = {
     "Hachioji": { "-1": "5・6" }             // 上り（橋本・町田・東神奈川）5・6
   },
   // ===== 八高線（八王子@0 → 高麗川@8；下り=高麗川方面=升序1） =====
+  // ===== 五日市線（拝島 → 武蔵五日市；下り=升序1） =====
+  "Itsukaichi": {
+    // Unique numbered station platforms; both directions may use the same track.
+    "Kumagawa": { "1": "1", "-1": "1" }, // https://nazoaruki.com/eki/eki.php?e=kumagawa
+    "Higashi-Akiru": { "1": "2", "-1": "1" }, // https://nazoaruki.com/eki/rosen.php?h=3&s=jci
+    "Akigawa": { "1": "1", "-1": "2" }, // https://nazoaruki.com/eki/rosen.php?h=3&s=jci
+    "Musashi-Hikida": { "1": "1", "-1": "1" }, // https://nazoaruki.com/eki/eki.php?e=musashihikida
+    "Musashi-Masuko": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/station/23014
+  },
   "Hachiko": {
+    // Station-specific directional guides; turnback and variable stations excluded.
+    "Kita-Hachioji": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/kitahachioji-hachikohome-info/
+    "Komiya": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/komiya-hachikohome-info/
+    "Higashi-Fussa": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/station/22939
+    "Kaneko": { "1": "2", "-1": "1" }, // https://transit.yahoo.co.jp/station/22005
+    "Higashi-Hanno": { "1": "2", "-1": "3" }, // https://ameblo.jp/s-limited-express/entry-12812872301.html
     "Hachioji": { "1": "1" }                 // 下り（拝島・高麗川・高崎・川越）1
   },
   // ===== 青梅線（立川@0 → 奥多摩@24；下り=奥多摩方面=升序1） =====
@@ -1908,7 +1923,18 @@ window.PLATFORM_DATA = {
     "Fussa": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/jc-omehome-all-info/2/
     "Hamu": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/jc-omehome-all-info/2/
     "Kosaku": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/ozaku-omehome-info/
-    "Higashi-Ome": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/higashiome-omehome-info/
+    // Higashi-Ome: since 2023-05-14, unnumbered shared boarding place; no numeric assignment.
+    // https://www.jreast.co.jp/press/2023/hachioji/20230222_hc009.pdf
+    "Miyanohira": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/station/23002
+    "Hinatawada": { "1": "1", "-1": "1" }, // https://nazoaruki.com/eki/eki.php?e=hinatawada
+    "Ishigamimae": { "1": "1", "-1": "1" }, // https://nazoaruki.com/eki/eki.php?e=ishigamimae
+    "Ikusabata": { "1": "1", "-1": "1" }, // https://nazoaruki.com/eki/eki.php?e=ikusabata
+    "Sawai": { "1": "1", "-1": "1" }, // https://nazoaruki.com/eki/eki.php?e=sawai
+    "Mitake": { "1": "1", "-1": "2" }, // https://nazoaruki.com/eki/eki.php?e=mitake
+    "Kawai": { "1": "1", "-1": "1" }, // https://nazoaruki.com/eki/eki.php?e=kawai
+    "Furusato": { "1": "1", "-1": "2" }, // https://zh.wikipedia.org/wiki/古里站_(東京都)
+    "Hatonosu": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/station/22908
+    "Shiromaru": { "1": "1", "-1": "1" }, // https://nazoaruki.com/eki/eki.php?e=shiromaru
     "Tachikawa": { "1": "1・2" }             // 下り（拝島・青梅・奥多摩）1・2
   },
   // ===== 京王線（新宿@0 → 京王八王子；下り=八王子方面=升序1；新宿为端点，全部站台均为下り） =====
