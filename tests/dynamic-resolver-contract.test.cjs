@@ -324,3 +324,29 @@ test('fleet reference date windows are sourced, not inferred from operation numb
   assert.match(vehicle,/lineId === 'Seibu_Sayama'[\s\S]{0,130}tt\.timetableDateVerified !== true/,
     'Sayama legacy SQL cannot promote an inferred date to 7000 eligibility');
 });
+
+
+test('direction platform registry has unique line keys and preserves Kita-Senju mappings', () => {
+  const source = read('data/core/platform-data.js');
+  const block = source.split('window.PLATFORM_DATA = ')[1].split('\n};')[0];
+  const ids = Array.from(block.matchAll(/^  "([^"]+)": \{/gm), match => match[1]);
+  assert.ok(ids.length > 0);
+  assert.equal(new Set(ids).size, ids.length, 'duplicate line keys silently overwrite platform records');
+  const window = {};
+  vm.runInNewContext(source, { window, Date });
+  const resolve = window.PlatformResolver.resolve;
+  const cases = [
+    ['Chiyoda', 1, '2'], ['Chiyoda', -1, '1'],
+    ['Hibiya', -1, '6・7'],
+    ['TobuSkytree', 1, '1・2・5'], ['TobuSkytree', -1, '3・4'],
+    ['TsukubaExpress', 1, '1'], ['TsukubaExpress', -1, '2']
+  ];
+  for (const [line, direction, expected] of cases)
+    assert.equal(resolve(line, 'Kita-Senju', direction), expected, line + '/' + direction);
+  assert.equal(resolve('Hibiya', 'Kita-Senju', 1), null, 'do not infer an undocumented direction');
+  assert.equal(resolve('Chiyoda', 'Meiji-Jingumae', 1), '2');
+  assert.equal(resolve('Hibiya', 'Ueno', 1), '2');
+  assert.equal(resolve('TobuSkytree', 'Oshiage', 1), '4');
+  assert.equal(resolve('TsukubaExpress', 'Akihabara', 1), '1・2');
+  assert.equal(window.PlatformResolver.resolveTrain('Chiyoda', 'unknown', 'Weekday', '2026-12-07', 'Kita-Senju', '09:00', 'departure'), null, 'direction guides are not train-specific evidence');
+});
