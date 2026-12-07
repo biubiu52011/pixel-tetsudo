@@ -4,6 +4,13 @@
 
 # Pixel Tetsudo 工程进度
 
+### 2026-12-07 — 观光内容治理第十四批（传统甜品）
+
+- 上批 e1912a55 CI 47718371087 成功；同期地图 bb65e176 CI 47718665945 成功。本批仅修改5家四语介绍与4家营业时间，保留504地点、地图/坐标、菜单价格、visitNotes、图片和其他499条。实际查看5张现有JPEG（店面及甜品主题吻合，未确认授权），未新增图片。和歌藤观光协会22-12与Yahoo地图、辻调校友目录22-13冲突，保留原地址；かどや创立年份1948/1952冲突，删除确定年份，17/18时闭店差异保留。喜田家旧216与2025报道248日元不符，和歌藤旧参考价亦未获当前官方核价，本批不改变既有推荐审计。隔离V8运行真实生成器旅游pair检查、生成及复验，真实分类、四语、字段白名单、三包一致检查通过。原生检出DNS失败，完整Node/浏览器未运行，不手动发布Pages。
+- 島田屋製菓 https://nagasaki-baumukuhen.com/ https://nagasaki-baumukuhen.com/company.html
+- 喜田家、たから家、和歌藤、かどや https://www.adachikanko.net/recommend/2024_09_01-2 （2025-09-24资料） https://www.city.adachi.tokyo.jp/s-shinko/5kagayaku-omise-kekka.html
+- 和歌藤地址复核 https://map.yahoo.co.jp/v3/place/66oiLTqj4Bs https://compitum.net/sns/shop/detail?id=1238 ；かどや年份及时间差异 https://renew.mir.co.jp/towntopics/sightseeing/kita-senju/ https://www.tdupress-online.org/特集/おいしいご飯屋さん-in-北千住-かどや/
+
 ### 2026-12-07 — 商店街范围第二批 MAP-STREET-02（PARTIAL）
 
 - 谷中銀座、戸越銀座、砂町銀座、巣鴨地蔵通り新增四条有源连续 OSM 中心线（约167/1241/681/741m），与官方约170/1300/670/780m相符（差异低于8%）。谷中排除南向支路及东侧延伸；四个旧坐标改为实际道路中段节点。原点、新点及快照SHA见 street02 审计，保留其他字段与并行提交。三套数据同步，缓存及七页指纹更新；新增双引擎回归。完整 Node、CI、浏览器和线上验收待确认，不手动发布 Pages。

@@ -35913,14 +35913,14 @@
         139.82196
       ],
       "dist": "5 min walk",
-      "desc": "1973年創業以来、バウムクーヘンひと筋の専門店。 ごまかしのないバウムクーヘン本来の味にこだわり続けて、研究・開発された商品が“元祖・長崎バウムクーヘン”です。 驚くほどのしっとりとした食感、他に類を見ないやわらかさ、余計なものはひとつもない本物のバウムクーヘンの味を心ゆくまでご堪能ください。",
+      "desc": "1973年創業のバウムクーヘン専門店。南花畑の店舗で、柔らかな食感が特徴の東京・長崎バウムクーヘンを製造・販売する。数量限定の店頭販売もあり、実施日や在庫は来店前に確認したい。",
       "tags": [
         "all",
         "food"
       ],
       "image": "../images/観光地/島田屋製菓.jpg",
       "bestTime": "9:00～18:00（定休日日曜、祝日）",
-      "hours": "9:00～18:00（定休日日曜、祝日）",
+      "hours": "9:00〜18:00（日曜・祝日定休、祝日営業の例外あり）",
       "fee": "長崎バウムクーヘン 1,080円〜",
       "name_i18n": {
         "ja": "島田屋製菓",
@@ -35929,16 +35929,16 @@
         "ko": "시마다야 세이카"
       },
       "desc_i18n": {
-        "ja": "1973年創業以来、バウムクーヘンひと筋の専門店。 ごまかしのないバウムクーヘン本来の味にこだわり続けて、研究・開発された商品が“元祖・長崎バウムクーヘン”です。 驚くほどのしっとりとした食感、他に類を見ないやわらかさ、余計なものはひとつもない本物のバウムクーヘンの味を心ゆくまでご堪能ください。",
-        "zh": "1973年创业以来，一心专做年轮蛋糕（バウムクーヘン）的专门店。坚持不加掩饰的年轮蛋糕本味，研究开发出的商品正是\"元祖·长崎年轮蛋糕\"。惊人地湿润绵密、别处难寻的柔软，没有任何多余之物的真正年轮蛋糕，请尽情享用。",
-        "en": "A Baumkuchen specialist devoted solely to the cake since its founding in 1973. The result of relentless pursuit of the honest, unadorned flavor of Baumkuchen is the \"Ganso Nagasaki Baumkuchen.\" Enjoy its astonishingly moist texture and unrivaled softness — a genuine Baumkuchen with nothing extra, to be savored to the last bite.",
-        "ko": "1973년 창업 이래 바움쿠헨 한길만 걸어온 전문점. 꾸밈없는 바움쿠헨 본연의 맛을 고집하며 연구·개발한 상품이 \"원조·나가사키 바움쿠헨\"이에요. 놀랍도록 촉촉한 식감, 유례없는 부드러움, 불필요한 것이 하나도 없는 진짜 바움쿠헨의 맛을 마음껏 즐겨 보세요."
+        "ja": "1973年創業のバウムクーヘン専門店。南花畑の店舗で、柔らかな食感が特徴の東京・長崎バウムクーヘンを製造・販売する。数量限定の店頭販売もあり、実施日や在庫は来店前に確認したい。",
+        "zh": "创立于1973年的年轮蛋糕专卖店，在南花畑生产并销售口感柔软的东京·长崎年轮蛋糕。店头另有数量限定商品，建议事先确认销售日期与库存。",
+        "en": "A Baumkuchen specialist founded in 1973. Its Minamihanahata shop makes and sells soft-textured Tokyo Nagasaki Baumkuchen. Limited-quantity counter offers are also available on selected days; check availability before visiting.",
+        "ko": "1973년 창업한 바움쿠헨 전문점. 미나미하나하타 매장에서 부드러운 식감의 도쿄·나가사키 바움쿠헨을 제조·판매한다. 수량 한정 매장 상품은 판매일과 재고를 방문 전에 확인하는 것이 좋다."
       },
       "hours_i18n": {
-        "ja": "9:00～18:00（定休日日曜、祝日）",
-        "zh": "9:00～18:00（周日・节假日休息）",
-        "en": "9:00–18:00 (Closed Sun & holidays)",
-        "ko": "9:00~18:00(일·공휴일 휴무)"
+        "ja": "9:00〜18:00（日曜・祝日定休、祝日営業の例外あり）",
+        "zh": "9:00～18:00（周日及节假日休息，部分节假日例外营业）",
+        "en": "9:00–18:00 (closed Sundays and public holidays, with some holiday exceptions)",
+        "ko": "9:00~18:00(일요일·공휴일 휴무, 일부 공휴일 예외 영업)"
       },
       "fee_i18n": {
         "ja": "長崎バウムクーヘン 1,080円〜",
@@ -36800,7 +36800,7 @@
         139.7964978
       ],
       "dist": "東武スカイツリーライン梅島駅から徒歩約3分",
-      "desc": "千住龍田町に本店を構える「喜田家」は、1955年の創業から足立区を中心に多くの店舗を展開する地域に根づいた和菓子本舗。駅の近くや商業施設など、それぞれに立ち寄りやすいお店があるというのも嬉しいところです。千住にちなんだ代表銘菓が数多くあり、なかでもお店の原点でもあるどら焼きははずせません。しっとりとした食感と弾力がある生地の中には、自家炊きした粒あんがたっぷり。材料にこだわり「皮と餡のバランス」を見極めて仕上げる名物の「黒糖どら焼き」以外にも、様々などら焼きを提供して楽しませてくれます。また、千住宿開宿400年を記念した商品も各店舗にて販売中です。寺子屋や大名籠を模したユニークなボックスに人気商品を詰め合わせたものや、葛飾北斎、歌川広重の浮世絵をパッケージ化したミニ羊羹なども。地元に愛される和菓子で開宿400年を祝ってみてはいかがでしょうか。",
+      "desc": "1955年に千住で創業した和菓子店の梅島支店。黒糖を使ったどら焼き「六人衆」や季節の和菓子が特色で、2025年の観光協会案内ではセルフサービスのイートインも紹介されている。利用条件は来店時に確認したい。",
       "tags": [
         "all",
         "food",
@@ -36817,10 +36817,10 @@
         "ko": "키키야 우메지마"
       },
       "desc_i18n": {
-        "ja": "千住龍田町に本店を構える「喜田家」は、1955年の創業から足立区を中心に多くの店舗を展開する地域に根づいた和菓子本舗。駅の近くや商業施設など、それぞれに立ち寄りやすいお店があるというのも嬉しいところです。千住にちなんだ代表銘菓が数多くあり、なかでもお店の原点でもあるどら焼きははずせません。しっとりとした食感と弾力がある生地の中には、自家炊きした粒あんがたっぷり。材料にこだわり「皮と餡のバランス」を見極めて仕上げる名物の「黒糖どら焼き」以外にも、様々などら焼きを提供して楽しませてくれます。また、千住宿開宿400年を記念した商品も各店舗にて販売中です。寺子屋や大名籠を模したユニークなボックスに人気商品を詰め合わせたものや、葛飾北斎、歌川広重の浮世絵をパッケージ化したミニ羊羹なども。地元に愛される和菓子で開宿400年を祝ってみてはいかがでしょうか。",
-        "zh": "总店设在千住龙田町的\"喜田家\"，自1955年创业以来以足立区为中心开设多家店铺，是与地域扎根的和果子本铺。车站附近和商业设施里都有方便顺路光顾的店，这一点也很令人高兴。与千住相关的代表名菓众多，其中作为店铺原点的铜锣烧绝不能错过。湿润有弹性的饼皮里，裹着满满自家熬煮的粒馅。除了一心讲究材料、看准\"饼皮与馅料平衡\"的名物\"黑糖铜锣烧\"，还提供各种铜锣烧让人尽兴。此外，纪念千住宿开宿400年的商品也在各店销售中。有用模仿寺子屋和大名轿的独特盒子装的人气商品组合，也有把葛饰北斋、歌川广重的浮世绘做成包装的迷你羊羹等。要不要用备受本地喜爱的和果子来庆祝开宿400年呢？",
-        "en": "\"Kida-ya,\" headquartered in Senju Tatsu-nacho, has opened many shops centered on Adachi since its founding in 1955 — a wagashi honpo rooted in the region. It's a pleasure that shops sit near stations and in commercial facilities, easy to drop by. Many signature sweets evoke Senju, but above all the dorayaki, the shop's origin, is unmissable. Moist, springy skins enfold generously house-simmered tsubu-an. Besides the famous \"kokuto dorayaki,\" made with an obsession for ingredients and a careful eye on the skin-to-filling balance, other dorayaki varieties delight too. Items commemorating 400 years since the opening of Senju-juku are also on sale at every shop: popular assortments in boxes styled as terakoya or daimyo palanquins, mini yokan packaged with ukiyo-e by Katsushika Hokusai and Utagawa Hiroshige. Why not celebrate the 400th anniversary with wagashi beloved locally?",
-        "ko": "본점을 센주 타츠나초에 둔 '키다야'는 1955년 창업 이래 아다치구를 중심으로 많은 가게를 전개하는 지역에 뿌리내린 일본 과자 본점이에요. 역 근처나 상업 시설 등 들르기 쉬운 곳마다 가게가 있는 것도 기쁜 점이에요. 센주에 얽힌 대표 명과가 많은데 그중에서도 가게의 원점인 도라야키는 빼놓을 수 없어요. 촉촉하고 탄력 있는 반죽 속에 직접 끓인 알팥소가 듬뿍 들어 있어요. 재료에 집착해 '껍질과 팥소의 균형'을 가늠해 마무리하는 명물 '흑설탕 도라야키' 외에도 다양한 도라야키를 제공해 즐거움을 줘요. 또 센주슈쿠 개숙 400주년을 기념한 상품도 각 매장에서 판매 중이에요. 테라코야나 다이묘 가마를 본뜬 독특한 박스에 인기 상품을 담은 것, 카츠시카 호쿠사이, 우타가와 히로시게의 우키요에를 패키지로 만든 미니 양갱 등도 있어요. 지역에 사랑받는 일본 과자로 개숙 400주년을 축하해 보는 건 어떨까요?"
+        "ja": "1955年に千住で創業した和菓子店の梅島支店。黒糖を使ったどら焼き「六人衆」や季節の和菓子が特色で、2025年の観光協会案内ではセルフサービスのイートインも紹介されている。利用条件は来店時に確認したい。",
+        "zh": "1955年创立于千住的和果子品牌梅岛分店，以黑糖铜锣烧「六人衆」及季节和果子为特色。2025年观光协会资料还介绍了自助堂食区，使用条件请到店确认。",
+        "en": "The Umejima branch of a Senju confectionery founded in 1955. Specialties include the brown-sugar dorayaki Rokoninshu and seasonal Japanese sweets. A self-service seating area was featured in a 2025 tourism association guide; confirm access on arrival.",
+        "ko": "1955년 센주에서 창업한 화과자점의 우메지마 지점. 흑설탕 도라야키 ‘로쿠닌슈’와 계절 화과자가 특징이다. 2025년 관광협회 안내에 셀프서비스 취식 공간이 소개되었으며 이용 조건은 매장에서 확인하는 것이 좋다."
       },
       "hours_i18n": {
         "ja": "9:00〜18:00",
@@ -36869,7 +36869,7 @@
         139.80359
       ],
       "dist": "北千住駅から徒歩約5分",
-      "desc": "栗饅頭「栗っ娘」、栗どらやき「千住小町」を筆頭に、注文を受けてから焼くだんご、季節を彩る練り切り、本練羊羹、きり餅各種。先代が世に送り出したものと、2代目の創意に満ちた和菓子が整然と並ぶさまは親子競演さながら。なにしろ多彩な品揃えに目移り必至です。お店があるのは宿場町通り商店街。かつては米俵などの物資や収穫物を運ぶ大八車が行き交っていたそうです。文字通り俵を模した「俵もなか」は当時の風景から生まれたお店の代表格。北海道産の最高級品種小豆‟豊祝”を贅沢に使ったつぶしあんの存在感が際立つ逸品です。小豆は邪気を払い、米俵は富の象徴であることから縁起物として贈答品にも好まれています。秋には芋の風味と自然な甘さがあとを引く「芋ようかん」が期間限定でお目見え。いつ訪れても和菓子の旬を味わえるお店です。",
+      "desc": "千住宿の旧街道沿いにある1955年創業の和菓子店。米俵をかたどった最中や栗を使った菓子、季節の練り切りなどを扱う。2025年の観光協会案内では持ち帰り専門で、予約も可能とされている。",
       "tags": [
         "all",
         "food",
@@ -36879,7 +36879,7 @@
       ],
       "image": "../images/観光地/御菓子司 たから家.jpg",
       "bestTime": "贈り物選びの時間",
-      "hours": "10:00〜17:30",
+      "hours": "10:00〜17:30（木曜・月2回水曜休、2025年案内）",
       "fee": "和菓子 110円〜",
       "name_i18n": {
         "ja": "御菓子司 たから家",
@@ -36888,16 +36888,16 @@
         "ko": "타카라야"
       },
       "desc_i18n": {
-        "ja": "栗饅頭「栗っ娘」、栗どらやき「千住小町」を筆頭に、注文を受けてから焼くだんご、季節を彩る練り切り、本練羊羹、きり餅各種。先代が世に送り出したものと、2代目の創意に満ちた和菓子が整然と並ぶさまは親子競演さながら。なにしろ多彩な品揃えに目移り必至です。お店があるのは宿場町通り商店街。かつては米俵などの物資や収穫物を運ぶ大八車が行き交っていたそうです。文字通り俵を模した「俵もなか」は当時の風景から生まれたお店の代表格。北海道産の最高級品種小豆‟豊祝”を贅沢に使ったつぶしあんの存在感が際立つ逸品です。小豆は邪気を払い、米俵は富の象徴であることから縁起物として贈答品にも好まれています。秋には芋の風味と自然な甘さがあとを引く「芋ようかん」が期間限定でお目見え。いつ訪れても和菓子の旬を味わえるお店です。",
-        "zh": "以栗馒头\"栗っ娘\"、栗铜锣烧\"千住小町\"为首，还有接到订单后才烤的团子、装点季节的练切、本练羊羹、各色切饼。先代推向世间的作品与二代目充满创意的和果子整然陈列，宛如父子同台竞演。丰富多彩的品揃え让人眼花缭乱是必然的。店铺所在的宿场町大道商店街，据说过去曾是运送米俵等物资和收成的大八车来来往往的地方。名副其实模仿俵形的\"俵最中\"，就是诞生自当年风景的店中代表。奢侈使用北海道产最高级品种红豆\"丰祝\"的粒馅，存在感出类拔萃。红豆有驱邪之意，米俵是财富的象征，因此作为吉利之物也深受礼品青睐。秋天还有风味与自然甜味让人回味无穷的\"芋羊羹\"限时登场。无论何时到访，都能尝到和果子的当季美味。",
-        "en": "Led by the chestnut manju \"Kurikko\" and chestnut dorayaki \"Senju Komachi,\" the lineup runs to order-baked dango, seasonal nerikiri, honneri yokan and assorted kirimochi. The founder's creations and the second generation's inventive wagashi stand in neat rows — a parent-and-child duet. With such variety, your eyes can't help wandering. The shop sits on Shukuba-machi-dori shopping street, where daisha carts once hauled rice bales and harvests. The \"tawara (rice bale) monaka,\" literally shaped like a bale, was born of that scenery and is the shop's representative: a tsubushi-an of Hokkaido's finest adzuki variety \"Hosai\" with standout presence. Since adzuki wards off evil and rice bales symbolize wealth, it's favored as a lucky gift. In autumn, the addictive \"imo-yokan\" (sweet potato yokan) appears for a limited season. Whenever you visit, the season's wagashi is in bloom.",
-        "ko": "밤만주 '쿠리코', 밤 도라야키 '센주 코마치'를 필두로 주문을 받고 구워 주는 당고, 계절을 장식하는 네리키리, 본연 양갱, 각종 키리모치. 선대가 세상에 내놓은 것과 2대째의 창의력이 가득한 일본 과자가 정연히 늘어선 모습은 부자 동반 출연 그 자체. 무엇보다 다채로운 상품 구성에 눈이 분주해질 수밖에 없어요. 가게가 있는 곳은 슈쿠바마치도리 상점가. 예전에는 쌀가마니 등의 물자와 수확물을 나르는 다이샤(수레)가 오갔다고 해요. 말 그대로 가마니를 본뜬 '가마니 모나카'는 당시 풍경에서 태어난 가게의 대표격. 홋카이도산 최고급 품종 팥 '호사이'를 호화롭게 쓴 으깬팥소의 존재감이 두드러지는 일품이에요. 팥은 사기를 물리치고 쌀가마니는 부의 상징이라 길한 물건으로 선물용으로도 사랑받아요. 가을에는 고구마 풍미와 자연스러운 단맛이 뒤를 잡는 '감자 양갱'이 기간 한정으로 등장. 언제 찾아도 일본 과자의 제철을 맛볼 수 있는 가게예요."
+        "ja": "千住宿の旧街道沿いにある1955年創業の和菓子店。米俵をかたどった最中や栗を使った菓子、季節の練り切りなどを扱う。2025年の観光協会案内では持ち帰り専門で、予約も可能とされている。",
+        "zh": "创立于1955年、位于千住宿旧街道沿线的和果子店。特色包括米俵造型最中、栗子点心和季节练切。2025年观光协会资料列为外带店，可预约。",
+        "en": "Established in 1955 along the old Senju post-town road, this confectionery offers rice-bale-shaped monaka, chestnut sweets and seasonal nerikiri. The 2025 tourism association guide lists takeaway service and advance orders.",
+        "ko": "1955년 창업한 센주 옛 가도변의 화과자점. 쌀가마니 모양 모나카, 밤 과자와 계절 네리키리를 취급한다. 2025년 관광협회 안내에는 포장 판매와 예약이 가능하다고 나와 있다."
       },
       "hours_i18n": {
-        "ja": "10:00〜17:30",
-        "zh": "10:00〜17:30",
-        "en": "10:00〜17:30",
-        "ko": "10:00〜17:30"
+        "ja": "10:00〜17:30（木曜・月2回水曜休、2025年案内）",
+        "zh": "10:00～17:30（周四及每月两次周三休息，2025年资料）",
+        "en": "10:00–17:30 (closed Thursdays and two Wednesdays a month; 2025 guide)",
+        "ko": "10:00~17:30(목요일 및 월 2회 수요일 휴무, 2025년 안내)"
       },
       "fee_i18n": {
         "ja": "和菓子 110円〜",
@@ -36968,7 +36968,7 @@
         139.80662
       ],
       "dist": "JR常磐線ほか北千住駅東口から徒歩約6分",
-      "desc": "豆大福、おはぎ、まんじゅうといった朝生菓子が自慢。通称‟朝生”は「朝作ったものをその日のうちに」が身上で、ショーケースには定番から季節限定まで15種ほど並びます。なかでも、地元の甘党に支持されているのが豆大福。しなやかな弾力の餅と赤えんどうの優しい塩気、穏やかな甘さの粒あんの三位一体。その日のうちにどころか、買ったそばから口にしたくなる一品です。お店を一人で切り盛りするのは和菓子職人の中野さん。ご実家も和菓子店を営み、この世界に入ったのは自然な流れだったといいます。小さな頃から身近なおやつとして和菓子に触れてきた、中野さんが作るものに共通しているのは飾らない優しい甘さ。お財布に響かない価格も魅力で、ちょっと甘いものが食べたいときのおやつにひとつふたつと手が伸びてしまうはずです。",
+      "desc": "千住旭町の和菓子店。1995年に現在の職人が屋号を引き継いだとされ、豆大福やおはぎなど日持ちの短い生菓子、季節の和菓子が特色。購入後は早めに食べたい。",
       "tags": [
         "all",
         "food",
@@ -36977,7 +36977,7 @@
         "shop"
       ],
       "image": "../images/観光地/和歌藤.jpg",
-      "hours": "9:00〜18:30",
+      "hours": "9:00〜18:30（第2・第4日曜休、2025年案内）",
       "fee": "豆大福 200円前後",
       "name_i18n": {
         "ja": "和歌藤",
@@ -36986,16 +36986,16 @@
         "ko": "와카토"
       },
       "desc_i18n": {
-        "ja": "豆大福、おはぎ、まんじゅうといった朝生菓子が自慢。通称‟朝生”は「朝作ったものをその日のうちに」が身上で、ショーケースには定番から季節限定まで15種ほど並びます。なかでも、地元の甘党に支持されているのが豆大福。しなやかな弾力の餅と赤えんどうの優しい塩気、穏やかな甘さの粒あんの三位一体。その日のうちにどころか、買ったそばから口にしたくなる一品です。お店を一人で切り盛りするのは和菓子職人の中野さん。ご実家も和菓子店を営み、この世界に入ったのは自然な流れだったといいます。小さな頃から身近なおやつとして和菓子に触れてきた、中野さんが作るものに共通しているのは飾らない優しい甘さ。お財布に響かない価格も魅力で、ちょっと甘いものが食べたいときのおやつにひとつふたつと手が伸びてしまうはずです。",
-        "zh": "豆大福、牡丹饼、馒头等\"朝生菓子\"（晨制糕点）是招牌。俗称\"朝生\"讲究\"早上做的当天卖掉\"，陈列柜里从经典款到季节限定约有15种。其中备受本地甜党支持的是豆大福。柔韧有弹性的麻糬、红豌豆柔和的咸味、温和甜度的粒馅三位一体。何止当天，是让人买完就想立刻入口的一品。独自打理店铺的是和果子职人中野。娘家也经营和果子店，进入这个世界是顺理成章的事。从小把和果子当身边零食的中野，做的东西共通之处是不加修饰的温柔甜味。不让人心疼的价格也是魅力所在，想稍微吃点甜食时，总会忍不住伸手拿上一两个。",
-        "en": "Morning-fresh sweets — mame-daifuku, ohagi, manju — are the pride here. The nickname \"chosei\" means \"made this morning, sold today\": the showcase holds about 15 kinds from classics to seasonal. The favorite of local sweet tooths is the mame-daifuku: supple mochi, the gentle salt of red peas, and calmly sweet tsubu-an in a trinity — a piece you want to eat the moment you buy, let alone today. The shop is run single-handedly by wagashi artisan Nakano, whose family also ran a wagashi shop; entering the trade was a natural flow. Raised with wagashi as everyday snacks, Nakano's creations share an unadorned, gentle sweetness. Prices that don't sting the wallet are a draw too — when a little sweetness calls, your hand will reach for one or two.",
-        "ko": "콩다이후쿠, 오하기, 만쥬 등 '아사나마가시'가 자랑. 통칭 '조세이'는 \"아침에 만든 것을 그날 안에\"가 신조로 쇼케이스에는 스테디부터 계절 한정까지 15종 정도가 늘어서요. 그중에서도 지역 단팥 애호가들의 지지를 받는 게 콩다이후쿠. 유연한 탄력의 떡과 붉은 완두콩의 은은한 짠맛, 부드러운 단맛의 알팥소의 삼위일체. 그날 안은커녕 사자마자 입에 넣고 싶어지는 한 접시예요. 가게를 혼자 꾸려 가는 건 일본 과자 장인 나카노 씨. 친정도 일본 과자 가게를 운영해 이 세계에 들어온 건 자연스러운 흐름이었다고 해요. 어릴 적부터 가까운 간식으로 일본 과자를 접해 온 나카노 씨가 만드는 것의 공통점은 꾸밈없는 부드러운 단맛. 지갑에 부담 없는 가격도 매력이라 뭔가 달콤한 게 먹고 싶을 때 하나 둘 집어 들게 될 거예요."
+        "ja": "千住旭町の和菓子店。1995年に現在の職人が屋号を引き継いだとされ、豆大福やおはぎなど日持ちの短い生菓子、季節の和菓子が特色。購入後は早めに食べたい。",
+        "zh": "千住旭町的和果子店，据报道现任点心师于1995年接手店名和店铺。特色为豆大福、萩饼等保质期较短的鲜制点心及季节和果子，购买后宜尽快食用。",
+        "en": "A Japanese confectionery in Senju Asahicho, reportedly taken over by its current artisan in 1995. It specializes in fresh sweets such as mame-daifuku and ohagi, alongside seasonal varieties. Enjoy fresh sweets soon after purchase.",
+        "ko": "센주아사히초의 화과자점. 현재 장인이 1995년에 상호와 가게를 이어받았다고 전해진다. 콩 다이후쿠와 오하기 등 보관 기간이 짧은 생과자 및 계절 화과자가 특징이며 구입 후 가급적 빨리 먹는 것이 좋다."
       },
       "hours_i18n": {
-        "ja": "9:00〜18:30",
-        "zh": "9:00〜18:30",
-        "en": "9:00〜18:30",
-        "ko": "9:00〜18:30"
+        "ja": "9:00〜18:30（第2・第4日曜休、2025年案内）",
+        "zh": "9:00～18:30（每月第二、第四个周日休息，2025年资料）",
+        "en": "9:00–18:30 (closed second and fourth Sundays; 2025 guide)",
+        "ko": "9:00~18:30(둘째·넷째 일요일 휴무, 2025년 안내)"
       },
       "fee_i18n": {
         "ja": "豆大福 200円前後",
@@ -37012,7 +37012,7 @@
         139.803772
       ],
       "dist": "北千住駅西口から徒歩約10分",
-      "desc": "創業1948年。昔から変わらぬ味を求めて老若男女がひっきりなし。なるほど、売り切れ御免とはこのことかと納得させられます。店名そのままに、名物は槍かけだんご。まん丸ではなく平たい顔の三兄弟で「あんだんご」と「焼きだんご」の２種類のみ。だんごの生地には、うるち米を製粉した上新粉を使用。熱湯で練ってせいろで蒸して、冷やしてついて……と、驚くほど手をかけてようやくもちもちの食感に仕上がるのだそう。あんだんごには、なめらかな舌触りのあんがたっぷり。炭火で香ばしく焦げめをつけた焼きだんごには、甘辛いみたらしをとろ〜りとくぐらせて。あんか焼きか、どちらにしようかと迷うのはご無用。ここに来たからには、両方食べるのが正解！ 迷うとしたらどっちを先に食べるか。そこが悩みの種かもしれません。",
+      "desc": "千住の旧日光街道沿いで、平たい形の串だんごを販売する老舗。こしあんをのせたものと、炭火で焼いて甘辛いたれをかけたものが名物。品切れで早く閉店することがあるため、早めの訪問が向いている。",
       "tags": [
         "all",
         "food",
@@ -37022,7 +37022,7 @@
       ],
       "image": "../images/観光地/かどやの槍かけだんご.jpg",
       "bestTime": "散歩の途中",
-      "hours": "9:00～18:00 （売切れ次第終了）",
+      "hours": "9:00〜18:00（売切れ次第終了、水曜・火曜不定休。17:00閉店の掲載もあり）",
       "fee": "あん・焼きだんご 各120円",
       "name_i18n": {
         "ja": "かどやの槍かけだんご",
@@ -37031,16 +37031,16 @@
         "ko": "카도야 야리카게 당고"
       },
       "desc_i18n": {
-        "ja": "創業1948年。昔から変わらぬ味を求めて老若男女がひっきりなし。なるほど、売り切れ御免とはこのことかと納得させられます。店名そのままに、名物は槍かけだんご。まん丸ではなく平たい顔の三兄弟で「あんだんご」と「焼きだんご」の２種類のみ。だんごの生地には、うるち米を製粉した上新粉を使用。熱湯で練ってせいろで蒸して、冷やしてついて……と、驚くほど手をかけてようやくもちもちの食感に仕上がるのだそう。あんだんごには、なめらかな舌触りのあんがたっぷり。炭火で香ばしく焦げめをつけた焼きだんごには、甘辛いみたらしをとろ〜りとくぐらせて。あんか焼きか、どちらにしようかと迷うのはご無用。ここに来たからには、両方食べるのが正解！ 迷うとしたらどっちを先に食べるか。そこが悩みの種かもしれません。",
-        "zh": "创业1948年。追寻多年不变味道的老少客人络绎不绝。让人不由得认同\"售完即止\"的说法。店名所代表的招牌是枪挂团子。不是圆滚滚而是扁平的\"三兄弟\"，只有\"豆沙团子\"和\"烤团子\"两种。团子的饼身使用将粳米磨粉的上新粉。用热水揉制、上蒸笼蒸、放凉捶打……如此令人惊叹的繁复工序才终于做出软糯的口感。豆沙团子裹着满满顺滑的豆沙。用炭火烤出焦香的烤团子，则裹上滑落欲滴的甜辣御手洗酱汁。豆沙还是烤的，纠结选哪个大可不必。既然来了这里，两种都吃才是正解！真要纠结的话，大概是先吃哪个吧。那才是烦恼的根源。",
-        "en": "Founded in 1948. People of all ages come endlessly for the unchanged taste of old — \"sold out\" is no idle warning. True to the name, the specialty is yari-kake dango: flat-faced \"three siblings,\" not round, in just two kinds: an-dango and yaki-dango. The dough uses joshinko from milled non-glutinous rice — kneaded with hot water, steamed in a seiro, cooled and pounded… astonishingly laborious steps that finally yield the mochi-mochi texture. An-dango carries generous smooth anko; yaki-dango, toasted fragrant over charcoal, is dipped in sweet-salty mitarashi that drips lazily. Anko or grilled — don't agonize. Here, the correct answer is both! If anything, the dilemma is which to eat first.",
-        "ko": "창업 1948년. 예부터 변함없는 맛을 찾아 노소 할 것 없이 끊임없이 찾아와요. 과연, '완판 사양'이란 이런 것이라는 데 수긍하게 돼요. 가게 이름 그대로 명물은 야리카케 당고. 동그랗지 않고 납작한 얼굴의 '삼형제'로 '팥 당고'와 '구운 당고' 두 종류뿐이에요. 당고 반죽에는 멥쌀을 갈아 만든 조신코를 사용. 끓는 물에 반죽해 시루에 쪄서 식혀 친다…… 놀라울 만큼 손이 많이 가서야 쫀득한 식감이 완성된다고 해요. 팥 당고에는 부드러운 식감의 팥소가 듬뿍. 숯불에 고소하게 구운 당고에는 달짝지근한 미타라시를 주르륵 적셔서. 팥인가 구운 건가 고민할 필요 없어요. 여기 왔으니 둘 다 먹는 게 정답! 고민된다면 뭘 먼저 먹을지. 그게 고민거리일지도 몰라요."
+        "ja": "千住の旧日光街道沿いで、平たい形の串だんごを販売する老舗。こしあんをのせたものと、炭火で焼いて甘辛いたれをかけたものが名物。品切れで早く閉店することがあるため、早めの訪問が向いている。",
+        "zh": "千住旧日光街道沿线的老字号团子店，以扁平串团子为特色，招牌有细豆沙团子和炭烤甜咸酱汁团子。售罄可能提前闭店，建议早点到访。",
+        "en": "A long-established dango shop on Senju's old Nikko road, known for flattened rice dumplings on skewers. Choose smooth red-bean paste or charcoal-grilled dumplings with a sweet-salty glaze. Visit early because the shop may close when stocks run out.",
+        "ko": "센주의 옛 닛코 가도변에 있는 오래된 당고 가게. 납작한 꼬치 경단에 고운 팥소를 얹거나 숯불에 구워 달콤짭짤한 소스를 입힌 것이 대표 상품이다. 매진 시 일찍 문을 닫을 수 있어 오전 방문이 좋다."
       },
       "hours_i18n": {
-        "ja": "9:00～18:00 （売切れ次第終了）",
-        "zh": "9:00～18:00（售罄即止）",
-        "en": "9:00–18:00 (closes when sold out)",
-        "ko": "9:00~18:00(매진 시 마감)"
+        "ja": "9:00〜18:00（売切れ次第終了、水曜・火曜不定休。17:00閉店の掲載もあり）",
+        "zh": "9:00～18:00（售罄即闭店，周三休息、周二不定休；部分资料列17:00闭店）",
+        "en": "9:00–18:00 (until sold out; closed Wednesdays and some Tuesdays; some listings show 17:00 closing)",
+        "ko": "9:00~18:00(매진 시 종료, 수요일 및 일부 화요일 휴무. 17:00 종료로 안내된 곳도 있음)"
       },
       "fee_i18n": {
         "ja": "あん・焼きだんご 各120円",
