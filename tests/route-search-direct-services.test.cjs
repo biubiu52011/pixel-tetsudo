@@ -54,3 +54,23 @@ test('public service name stays independent of operating number',async()=>{
   const ui=fs.readFileSync('js/search-ui.js','utf8');
   assert.ok(ui.includes('_tm.passengerServiceName'));assert.ok(ui.includes('!e.route.serviceOnly'));
 });
+
+test('canonical Narita Airport to Ueno exposes the Sky Access/Main direct-service probe',()=>{
+  const data=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));
+  const lines=data.lines;
+  const window={UNIFIED_LINES:lines,STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,
+    RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data,getLineDurations:id=>lines[id]?.durations||[]}};
+  const ctx=vm.createContext({window,Date,console});
+  for(const file of ['data/core/runtime-config.js','js/running-chain-resolver.js','js/route-search.js'])
+    vm.runInContext(fs.readFileSync(file,'utf8'),ctx);
+  for(const [from,to] of [['Narita-Airport','Ueno'],['Ueno','Narita-Airport']]){
+    const routes=window.RouteSearch.findDirectServiceCandidates(from,to,'combo',8);
+    const r=routes.find(r=>r.routeSegments.some(s=>s.type==='ride'&&s.sourceLineIds?.includes('NaritaSkyAccess')&&s.sourceLineIds?.includes('Keisei')));
+    assert.ok(r,from+' to '+to);
+    assert.equal(r.serviceOnly,true);
+    assert.equal(r.routeSegments.filter(s=>s.type==='ride').length,1);
+    const walk=r.routeSegments.find(s=>s.endpointWalk);
+    assert.equal(walk.walkingDuration,3);
+    assert.equal(walk.endpointWalk,from==='Ueno'?'start':'end');
+  }
+});
