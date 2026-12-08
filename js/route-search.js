@@ -894,7 +894,7 @@
         const r1=segments[ri],r2=segments[ri+2];
         segments.splice(ri,3,{...r1,toStation:r2.toStation,duration:r1.duration+r2.duration,
           arrivalLineId:r2.lineId,arrivalDirection:r2.direction,servicePath:full,
-          serviceLegs:[{lineId:r1.lineId,stations:p},{lineId:r2.lineId,stations:q}],
+          serviceLegs:[{lineId:r1.lineId,stations:p},{lineId:r2.lineId,stations:q}],directServiceProbe:true,
           sourceLineIds:[r1.lineId,r2.lineId],fare:null});
         const walk=(a.walk?.minutes||0)+(z.walk?.minutes||0);
         routes.push({path:[from,...full.filter((st,i)=>!(i===0&&st===from)&&!(i===full.length-1&&st===to)),to],
