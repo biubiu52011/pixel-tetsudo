@@ -119,3 +119,15 @@ test('multi-boundary whole-run variant preserves actual onward interchange and r
   rows.A[0]._canonicalLineIds=['A','C'];
   assert.equal((await window.RouteTimetable.enrichSegments(variant.routeSegments,options)).complete,false);
 });
+
+test('legacy express stays usable but accounting proof requires every line to be evidenced',async()=>{
+ for(const verified of [false,true]){
+  const extra=verified?{_canonicalGroupEvidence:'verified_continuation',_canonicalLineIds:['Access','Main']}:{};
+  const window=setup({Access:[run(extra)]});
+  const route=window.RouteSearch.findDirectServiceCandidates('Airport','City','combo',8)[0];
+  const p=await window.RouteTimetable.enrichSegments(route.routeSegments,options);
+  assert.equal(p.complete,true);
+  if(verified)assert.deepEqual(JSON.parse(JSON.stringify(p.times[0].verifiedServiceLegs)),JSON.parse(JSON.stringify(route.routeSegments[0].serviceLegs)));
+  else assert.equal(p.times[0].verifiedServiceLegs,null);
+ }
+});
