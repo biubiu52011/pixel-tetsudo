@@ -600,3 +600,54 @@ test('Four-company Hokuso Keisei Toei Keikyu connection keeps the three-company 
   assert.equal(api.publishedFare(broken,schedule(broken)).complete,false);
  }
 });
+
+function mergedFareRide(spec){
+ const legs=spec.map(([lineId,a,b])=>{
+  const seq=data.lines[lineId].stations,x=seq.indexOf(a),y=seq.indexOf(b);
+  assert.ok(x>=0&&y>=0&&x!==y,lineId+' '+a+' '+b);
+  const stations=seq.slice(Math.min(x,y),Math.max(x,y)+1);
+  return {lineId,stations:x<y?stations:stations.reverse()};
+ });
+ return {...mr(legs[0].lineId,legs[0].stations[0],legs.at(-1).stations.at(-1)),
+  arrivalLineId:legs.at(-1).lineId,sourceLineIds:legs.map(l=>l.lineId),
+  serviceLegs:legs,servicePath:legs.flatMap((l,i)=>i?l.stations.slice(1):l.stations)};
+}
+function mergedFareSchedule(ride,type='odpt.TrainType:Keisei.Local',index=0){
+ return {complete:true,times:{[index]:{dateVerified:true,trainType:type,verifiedServiceLegs:JSON.parse(JSON.stringify(ride.serviceLegs))}},connections:{}};
+}
+test('verified merged airport through ride has same fare without new passenger transfers or invented clocks',()=>{
+ const spec=[['KeikyuAirport','Haneda-Kuko-T1T2','Keikyu-Kamata'],['Keikyu','Keikyu-Kamata','Sengakuji'],['Asakusa','Sengakuji','Daimon']];
+ for(const parts of [spec,spec.slice().reverse().map(([l,a,b])=>[l,b,a])]){
+  const ride=mergedFareRide(parts),sch=mergedFareSchedule(ride);
+  const before=JSON.stringify([ride,sch]);
+  const r=api.publishedFare([ride],sch);
+  assert.equal(r.complete,true);assert.equal(r.cash,550);assert.equal(r.ic,541);assert.equal(r.fareOnlySplit,true);
+  assert.equal(r.items.length,2);for(const x of r.items)assert.deepEqual(Array.from(x.segmentIndices),[0]);
+  assert.equal(JSON.stringify([ride,sch]),before);
+ }
+});
+test('verified merged four-company ordinary through rides preserve the once-only 30/40 discount',()=>{
+ for(const [station,discount] of [['HS-Shin-Shibamata',30],['HS-Omachi',40]]){
+  const spec=[['Hokuso',station,'Keisei-Takasago'],['Keisei','Keisei-Takasago','Aoto'],['KeiseiOshiage','Aoto','Oshiage'],['Asakusa','Oshiage','Sengakuji'],['Keikyu','Sengakuji','Shinagawa']];
+  for(const parts of [spec,spec.slice().reverse().map(([l,a,b])=>[l,b,a])]){
+   const ride=mergedFareRide(parts),sch=mergedFareSchedule(ride);
+   const original=[...parts.flatMap(([line,a,b],i)=>i?[{type:'transfer',station:a},mr(line,a,b)]:[mr(line,a,b)])];
+   const os={complete:true,times:Object.fromEntries(original.flatMap((v,i)=>v.type==='ride'?[[i,sch.times[0]]]:[]))};
+   const expected=api.publishedFare(original,os),r=api.publishedFare([ride],sch);
+   assert.equal(expected.complete,true);assert.equal(r.complete,true);assert.equal(r.cash,expected.cash);assert.equal(r.ic,expected.ic);
+   assert.equal(r.discount,discount);assert.equal(r.items.length,4);
+  }
+ }
+});
+test('merged fare split rejects missing or mismatched timetable proof, false join and paid service',()=>{
+ const ride=mergedFareRide([['KeikyuAirport','Haneda-Kuko-T1T2','Keikyu-Kamata'],['Keikyu','Keikyu-Kamata','Sengakuji'],['Asakusa','Sengakuji','Daimon']]);
+ const sch=mergedFareSchedule(ride),h=sch.times[0];
+ for(const hit of [{...h,dateVerified:false},{...h,verifiedServiceLegs:null},{...h,verifiedServiceLegs:h.verifiedServiceLegs.slice(1)},{...h,trainType:'odpt.TrainType:Keikyu.Wing'}]){
+  assert.equal(api.publishedFare([ride],{...sch,times:{0:hit}}).complete,false);
+ }
+ for(const v of [{...ride,servicePath:ride.servicePath.slice(1)},{...ride,arrivalLineId:'Keikyu'},{...ride,serviceLegs:ride.serviceLegs.slice().reverse()}]){
+  assert.equal(api.publishedFare([v],sch).complete,false);
+ }
+ const bad=mergedFareRide([['Hokuso','HS-Shin-Shibamata','Keisei-Takasago'],['Keisei','Keisei-Takasago','Keisei-Koiwa']]);
+ assert.equal(api.publishedFare([bad],mergedFareSchedule(bad)).complete,false);
+});
