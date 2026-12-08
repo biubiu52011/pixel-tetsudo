@@ -94,14 +94,22 @@ def audit(path, route_id, selected_date, station_map, minimum_date):
                 prior = None
                 for r in rows:
                     a,b = clock(r.get("arrival_time")),clock(r.get("departure_time"))
-                    if a is None and b is None:
+                    # A source-explicit untimed pass-through is not a missing
+                    # passenger stop. Preserve it for topology, never synthesize
+                    # a clock or permit passenger boarding/alighting there.
+                    pass_through=(a is None and b is None and
+                        r.get("pickup_type")=="1" and r.get("drop_off_type")=="1" and
+                        r.get("timepoint")=="0")
+                    if a is None and b is None and not pass_through:
                         raise ValueError("missing-stop-clock")
                     for c in (a,b):
                         if c is not None:
                             if prior is not None and c < prior:
                                 raise ValueError("clock-reversal")
                             prior=c
-                    clocks.append({"station_id":station_map[r["stop_id"]],"arrival_time":r.get("arrival_time") or None,"departure_time":r.get("departure_time") or None})
+                    clocks.append({"station_id":station_map[r["stop_id"]],"arrival_time":r.get("arrival_time") or None,"departure_time":r.get("departure_time") or None,
+                        "pickup_type":r.get("pickup_type") or "0","drop_off_type":r.get("drop_off_type") or "0",
+                        "timepoint":r.get("timepoint") or None,"pass_through":pass_through})
                 if clocks[0]["departure_time"] is None or clocks[-1]["arrival_time"] is None:
                     raise ValueError("missing-endpoint-clock")
                 accepted.append({"source_trip_id":tid,"service_id":trip["service_id"],"direction_id":trip.get("direction_id"),"stops":clocks})
