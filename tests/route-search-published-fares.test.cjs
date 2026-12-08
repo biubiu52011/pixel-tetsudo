@@ -496,3 +496,37 @@ test('Published Haneda Daimon connection keeps both operator fares and no obsole
  const reverse=legs.slice().reverse().map(v=>v.type==='ride'?{...v,fromStation:v.toStation,toStation:v.fromStation}:v);
  assert.equal(api.publishedFare(reverse,s).ic,541);
 });
+
+test('Keikyu mandatory Wing ticket differs by boarding zone and direction',()=>{
+ const morning=plan('odpt.TrainType:Keikyu.MorningWing'),evening=plan('odpt.TrainType:Keikyu.EveningWing');
+ for(const [a,b,p,cash,ic,fee] of [
+  ['Yokosuka-Chuo','Shinagawa',morning,920,920,300],
+  ['Kanazawa-Bunko','Shinagawa',morning,810,810,300],
+  ['Yokosuka-Chuo','Sengakuji',morning,970,967,300],
+  ['Shinagawa','Sengakuji',morning,150,150,0],
+  ['Shinagawa','Kanazawa-Bunko',evening,810,810,300],
+  ['Keikyu-Kamata','Yokosuka-Chuo',evening,870,866,300],
+  ['Yokohama','Yokosuka-Chuo',evening,710,703,300],
+  ['Kamiooka','Kanazawa-Bunko',evening,230,228,0],
+  ['Kamiooka','Yokosuka-Chuo',evening,320,313,0]
+ ]){
+  const r=api.publishedFare([mr('Keikyu',a,b)],p);
+  assert.equal(r.complete,true,a+' '+b);assert.equal(r.cash,cash);assert.equal(r.ic,ic);
+  assert.equal(r.items[0].supplement,fee);assert.equal(r.items[0].baseCash,cash-fee);
+ }
+});
+test('Keikyu Wing rejects boarding-only stops, reverse travel, unverified and optional seat services',()=>{
+ const m=plan('odpt.TrainType:Keikyu.MorningWing'),e=plan('odpt.TrainType:Keikyu.EveningWing');
+ for(const [a,b,p] of [
+  ['Shinagawa','Yokohama',e],['Yokohama','Shinagawa',e],['Shinagawa','Kanazawa-Bunko',m],
+  ['Kanazawa-Bunko','Kamiooka',m],['Kita-Shinagawa','Yokosuka-Chuo',e],
+  ['Shinagawa','Kanazawa-Bunko',plan('odpt.TrainType:Keikyu.EveningWing',false)],
+  ['Shinagawa','Kanazawa-Bunko',plan('odpt.TrainType:Keikyu.WingSeat')]
+ ])assert.equal(api.publishedFare([mr('Keikyu',a,b)],p).cash,null,a+' '+b);
+ const r=mr('Keikyu','Shinagawa','Kanazawa-Bunko');
+ assert.equal(api.publishedFare([r],{...e,complete:false}).cash,null);
+ assert.equal(api.publishedFare([{...r,stationPath:['Shinagawa','Kanazawa-Bunko']}],e).cash,null);
+ assert.equal(api.publishedFare([r],plan('odpt.TrainType:Keikyu.RapidLimitedExpress')).cash,510);
+ const joined=[r,{type:'transfer',station:'Kanazawa-Bunko'},mr('Keikyu','Kanazawa-Bunko','Yokosuka-Chuo')];
+ assert.equal(api.publishedFare(joined,{complete:true,times:{0:e.times[0],2:e.times[0]}}).cash,null);
+});
