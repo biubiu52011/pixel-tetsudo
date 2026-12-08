@@ -223,3 +223,26 @@ test('第33批成田支线：真实canonical站序与双向拓扑、独立机场
  const graph=window.RouteSearch.buildStationGraph();
  assert.equal(graph.get('Higashi-Narita').has('Airport-Terminal-2'),false);
 });
+
+test('continuous single-direction loop preserves all 12 directed paths without reboarding',()=>{
+ const ids=['A','B','C','D'],line={name:'Loop',stations:ids,serviceStationSequence:ids,serviceCircular:true};
+ const lines={Loop:line},stations=Object.fromEntries(ids.map((s,i)=>[s,[35+i*.001,139]])),order={Loop:Object.fromEntries(ids.map((s,i)=>[s,i]))};
+ const window={STATION_COORDS:stations,LINE_STATION_ORDER:order,RuntimeConfig:{},RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>({stations}),getLineDurations:()=>[]}};
+ vm.runInContext(fs.readFileSync('js/route-search.js','utf8'),vm.createContext({window,console}));
+ const api=window.RouteSearch,graph=api.buildStationGraph();
+ for(let i=0;i<4;i++){
+   assert.deepEqual(Array.from(graph.get(ids[i])),[ids[(i+1)%4]]);
+   assert.equal(api.getLinesForSegment(ids[i],ids[(i+1)%4]).length,1);
+   assert.equal(api.getLinesForSegment(ids[(i+1)%4],ids[i]).length,0);
+   for(let step=1;step<4;step++){
+     const expected=Array.from({length:step+1},(_,j)=>ids[(i+j)%4]);
+     const r=api.findRoute(ids[i],expected.at(-1),'combo');
+     assert.ok(r);assert.equal(JSON.stringify(r.path),JSON.stringify(expected));
+     assert.equal(r.routeSegments.length,1);
+     assert.equal(JSON.stringify(r.routeSegments[0].stationPath),JSON.stringify(expected));
+   }
+ }
+ line.serviceStationSequence=['A','B','C','D','A'];api.invalidateGraphCache();
+ assert.equal(api.buildStationGraph().get('D').size,0);
+ assert.equal(api.findRoute('D','A','combo'),null);
+});

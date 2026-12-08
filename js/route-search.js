@@ -40,12 +40,18 @@
   function serviceSequence(line,lineId) {
     if (!line) return null;
     if (lineId==='Oedo'&&line.operator!=='Toei') return [];
-    if (lineId!=='Oedo'&&!Object.prototype.hasOwnProperty.call(line, 'serviceStationSequence')) return null;
+    if (lineId!=='Oedo'&&!Object.prototype.hasOwnProperty.call(line, 'serviceStationSequence')) return line.serviceCircular===true ? [] : null;
     const seq = lineId==='Oedo'?OEDO_SERVICE_SEQUENCE:line.serviceStationSequence;
     const known = new Set(line.stations || []);
     return Array.isArray(seq) && seq.length > 1 &&
       seq.every(st => known.has(st)) && new Set(seq).size === known.size &&
-      seq.every((st,i) => i === 0 || st !== seq[i-1]) ? seq : [];
+      seq.every((st,i) => i === 0 || st !== seq[i-1]) &&
+      (lineId==='Oedo'||line.serviceCircular!==true||(seq.length>=3&&seq.length===known.size)) ? seq : [];
+  }
+  // A continuous one-way loop uses one visit per stop, with a closing edge.
+  // Oedo's repeated terminal visits remain separate and require reboarding.
+  function continuousLoop(line,lineId,seq) {
+    return lineId!=='Oedo'&&line.serviceCircular===true&&Array.isArray(seq)&&seq.length>=3;
   }
   const STATE_SEP = String.fromCharCode(1);
   function stateKeys(meta, station, lineId) {
@@ -78,6 +84,8 @@
             if(lineId==='Oedo')graph.get(service[i]).add(service[i-1]);
           }
         }
+        if (continuousLoop(line,lineId,service)&&!_isTopologyBreak(line,service.at(-1),service[0]))
+          graph.get(service.at(-1)).add(service[0]);
         continue;
       }
       // 将本线路的所有车站加入图（建立相邻连接）。
@@ -262,7 +270,8 @@
         durationTotalMin: Number(l.durationTotalMin),
         topologyBreaks: Array.isArray(l.topologyBreaks) ? l.topologyBreaks : [],
         serviceSequence: serviceSequence(l,lid),
-        bidirectionalService: lid==='Oedo'
+        bidirectionalService: lid==='Oedo',
+        serviceCircular: continuousLoop(l,lid,serviceSequence(l,lid))
       };
     }
     _layerCache = { stationLines: stationLines, lineMeta: lineMeta, transferPenalty: buildTransferPenalty(lines), aliasTransfers: buildAliasTransfers(lines), stationGeoContexts: stationGeoContexts, stationCoords: sourceCoords };
@@ -448,6 +457,7 @@
       const explicit = meta.serviceSequence !== null;
       if (explicit) {
         if (state.visit < meta.serviceSequence.length - 1) adj.push(state.visit + 1);
+        else if (meta.serviceCircular) adj.push(0);
         if (meta.bidirectionalService && state.visit > 0) adj.push(state.visit - 1);
       } else {
         if (pos > 0) adj.push(pos - 1);
@@ -660,7 +670,7 @@
       const fare = (!explicitPath && lineId && window.FareEstimator) ? window.FareEstimator.estimateSegment(lineId, hopCount) : null;
       if (seg.from !== seg.to || explicitPath) {
         segments.push({ type: 'ride', lineId, lineName, fromStation: seg.from, toStation: seg.to, duration, direction, trainType: TRAIN_TYPE_BY_LINE[lineId] || null, fare, walking: null,
-          ...(lineId==='Oedo'&&explicitPath?{stationPath:seg.stationPath.slice()}: {}) });
+          ...(explicitPath&&(lineId==='Oedo'||buildLayerGraph().lineMeta[lineId]?.serviceCircular)?{stationPath:seg.stationPath.slice()}: {}) });
       }
       if (i < route.lineInfo.length - 1) {
         if (seg.reboardAfter) {
@@ -720,8 +730,10 @@
       if (line && line.stations) {
         const seq = serviceSequence(line,lineId);
         if (seq !== null) {
-          if (seq.some((st,i)=>((st===station1 && seq[i+1]===station2)||
-            (lineId==='Oedo'&&st===station2&&seq[i+1]===station1))&& !_isTopologyBreak(line,station1,station2))) lines.push(line.name);
+          if ((seq.some((st,i)=>((st===station1 && seq[i+1]===station2)||
+            (lineId==='Oedo'&&st===station2&&seq[i+1]===station1)))||
+            (continuousLoop(line,lineId,seq)&&seq.at(-1)===station1&&seq[0]===station2))&&
+            !_isTopologyBreak(line,station1,station2)) lines.push(line.name);
           continue;
         }
         const idx1 = line.stations.indexOf(station1);
