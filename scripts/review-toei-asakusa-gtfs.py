@@ -34,6 +34,12 @@ def main():
         times=[r for r in mod.table(z,"stop_times.txt") if r["trip_id"] in trips]
         used={r["stop_id"] for r in times}
         source=[r for r in mod.table(z,"stops.txt") if r["stop_id"] in used]
+    from collections import Counter
+    blank=[r for r in times if not r.get("arrival_time") and not r.get("departure_time")]
+    blank_summary=Counter((r.get("pickup_type",""),r.get("drop_off_type",""),r.get("timepoint","")) for r in blank)
+    print("ASAKUSA_BLANK_CLOCKS "+json.dumps({"rows":len(blank),"trips":len({r["trip_id"] for r in blank}),
+        "types":[{"pickup":k[0],"drop_off":k[1],"timepoint":k[2],"count":v} for k,v in blank_summary.items()],
+        "examples":blank[:10]},ensure_ascii=False))
     print("ASAKUSA_SOURCE_STOPS "+json.dumps(source,ensure_ascii=False))
     review=[]; mapping={}
     for stop in source:
