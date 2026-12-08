@@ -244,3 +244,36 @@ test('Oedo explicit service path prices real loop edges and same-station reboard
  assert.equal(api.publishedFare([tail,{...tx,reboard:false},loop]).cash,null);
  assert.equal(api.publishedFare([mr('Oedo','Nishi-Shinjuku-Gochome','Shinjuku-Nishiguchi',{stationPath:['Nishi-Shinjuku-Gochome','Tochomae','Shinjuku-Nishiguchi']})]).cash,null);
 });
+
+test('Toei designated gate transfer continuous fare requires exact dated <=60 minute window',()=>{
+ const examples=[
+ [mr('Asakusa','Asakusa','Kuramae'),{type:'transfer',station:'Kuramae',walking:true},mr('Oedo','Kuramae','Ryogoku')],
+ [mr('Asakusa','Ningyocho','Higashi-Nihombashi'),{type:'transfer',station:'Higashi-Nihombashi',toStation:'Bakuro-Yokoyama',walking:true},mr('Shinjuku','Bakuro-Yokoyama','Hamacho')]
+ ];
+ function schedule(gap,verified=true,arrival=true){return {complete:true,times:{0:{arrMin:720,dateVerified:verified,arrivalClockConfirmed:arrival},2:{depMin:720+gap,dateVerified:true}}};}
+ for(const trip of examples){
+  for(const journey of [trip,[{...trip[2],fromStation:trip[2].toStation,toStation:trip[2].fromStation},{...trip[1],station:trip[2].fromStation,toStation:trip[0].toStation},{...trip[0],fromStation:trip[0].toStation,toStation:trip[0].fromStation}]]){
+   const r=api.publishedFare(journey,schedule(60));assert.equal(r.cash,180);assert.equal(r.ic,178);assert.equal(r.items[0].gateTransfers,1);
+   for(const s of [undefined,schedule(61),schedule(-1),schedule(20,false),schedule(20,true,false)])assert.equal(api.publishedFare(journey,s).cash,null);
+  }
+ }
+});
+test('Metro Toei linked adult minimum fare discounts exactly once and respects official gates',()=>{
+ const a=mr('Tozai','Takebashi','Kudanshita'),b=mr('Shinjuku','Kudanshita','Jimbocho');
+ const tx={type:'transfer',station:'Kudanshita',toStation:'Kudanshita',walking:false};
+ const r=api.publishedFare([a,tx,b]);assert.equal(r.complete,true);assert.equal(r.cash,290);assert.equal(r.ic,286);assert.equal(r.discount,70);assert.equal(r.items[1].segmentIndex,2);
+ const rev=api.publishedFare([mr('Shinjuku','Jimbocho','Kudanshita'),tx,mr('Tozai','Kudanshita','Takebashi')]);assert.equal(rev.ic,286);
+ const g=[mr('Ginza','Tawaramachi','Asakusa'),{type:'transfer',station:'Asakusa',walking:true},mr('Asakusa','Asakusa','Honjo-Azumabashi')];
+ const schedule=gap=>({complete:true,times:{0:{arrMin:720,dateVerified:true,arrivalClockConfirmed:true},2:{depMin:720+gap,dateVerified:true}}});
+ assert.equal(api.publishedFare(g,schedule(60)).ic,286);
+ assert.equal(api.publishedFare(g).cash,null);assert.equal(api.publishedFare(g,schedule(61)).cash,null);
+ for(const invalid of [[a,{...tx,through:true},b],[a,{...tx,station:'Fake'},b],[a,tx,mr('Shinjuku','Kudanshita','Moto-Yawata')],[a,tx,b,{type:'transfer',station:'Jimbocho'},mr('Hanzomon','Jimbocho','Otemachi')]])assert.equal(api.publishedFare(invalid).cash,null);
+});
+test('Toei route segment rendering marks both designated gate transfers without inventing walk minutes',()=>{
+ const window={RailwayDB:{getAllLines:()=>data.lines,getLine:id=>data.lines[id],getData:()=>data},LINE_STATION_ORDER:data.lineStationOrder};
+ vm.runInNewContext(fs.readFileSync('js/route-search.js','utf8'),{window,console});
+ const api=window.RouteSearch;
+ for(const [x,y] of [[{from:'Asakusa',to:'Kuramae',lines:['Asakusa']},{from:'Kuramae',to:'Ryogoku',lines:['Oedo']}],[{from:'Ningyocho',to:'Higashi-Nihombashi',lines:['Asakusa']},{from:'Bakuro-Yokoyama',to:'Hamacho',lines:['Shinjuku']}]]){
+  const seg=api.buildRouteSegments({lineInfo:[x,y]})[1];assert.equal(seg.walking,true);assert.equal(seg.walkingDuration,null);assert.equal(seg.through,false);
+ }
+});

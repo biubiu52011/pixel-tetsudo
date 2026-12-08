@@ -599,6 +599,9 @@
       return (r[0]===one[0]&&r[1]===one[1]&&r[2]===two[0]&&r[3]===two[1])||
         (r[2]===one[0]&&r[3]===one[1]&&r[0]===two[0]&&r[1]===two[1]);
     }))return false;
+    return verifiedGateWindow(prev,next,schedule);
+  }
+  function verifiedGateWindow(prev,next,schedule){
     var p=schedule&&schedule.complete===true&&schedule.times&&schedule.times[prev.i];
     var q=schedule&&schedule.complete===true&&schedule.times&&schedule.times[next.i];
     if(!p||!q||p.dateVerified!==true||q.dateVerified!==true||p.arrivalClockConfirmed!==true||
@@ -700,8 +703,8 @@
     ['Shinjuku','Shinjuku','Oedo','Shinjuku'],
     ['Shinjuku','Morishita','Oedo','Morishita']
   ];
-  // Two designated transfers have gate/fare conditions; include them
-  // in the theoretical lower bound, but not in a confirmed route.
+  // Designated gate transfers require a dated arrival/departure window
+  // and a single continuous fare; do not assume a gate crossing occurred.
   var TOEI_GATE_TRANSFER=[
     ['Asakusa','Kuramae','Oedo','Kuramae'],
     ['Asakusa','Higashi-Nihombashi','Shinjuku','Bakuro-Yokoyama']
@@ -747,7 +750,7 @@
     var db=window.RailwayDB;if(!db||!db.getLine)return null;
     var rides=segments.map(function(s,i){return {s:s,i:i};}).filter(function(v){return v.s&&v.s.type==='ride';});
     if(!rides.length)return null;
-    var first=rides[0],last=rides[rides.length-1],seen=new Set(),actual=0;
+    var first=rides[0],last=rides[rides.length-1],seen=new Set(),actual=0,gateTransfers=0;
     if(segments.some(function(s,i){return !s||(s.type!=='ride'&&(s.type!=='transfer'||
       (s.endpointWalk?!((i===0&&s.endpointWalk==='start')||(i===segments.length-1&&s.endpointWalk==='end')):
       i<=first.i||i>=last.i)));}))return null;
@@ -768,12 +771,16 @@
       if(a<0||b<0)return null;
       if(n){
         var prev=rides[n-1],tx=segments[v.i-1];
-        if(v.i!==prev.i+2||!tx||tx.type!=='transfer'||tx.through||tx.walking||tx.endpointWalk||
+        if(v.i!==prev.i+2||!tx||tx.type!=='transfer'||tx.through||tx.endpointWalk||
           tx.station!==prev.s.toStation||(tx.toStation||tx.station)!==s.fromStation)return null;
+        var gate=TOEI_GATE_TRANSFER.some(function(t){return matchesTransfer(t,prev.s,s);});
+        if(gate){
+          if(!verifiedGateWindow(prev,v,schedule)||++gateTransfers>1)return null;
+        }else if(tx.walking)return null;
         var reboard=tx.reboard===true&&prev.s.lineId==='Oedo'&&s.lineId==='Oedo'&&
           prev.s.toStation==='Tochomae'&&s.fromStation==='Tochomae'&&
           Array.isArray(prev.s.stationPath)&&Array.isArray(s.stationPath);
-        if(!reboard&&!TOEI_TRANSFER.some(function(t){return (t[0]===prev.s.lineId&&t[1]===prev.s.toStation&&t[2]===s.lineId&&t[3]===s.fromStation)||
+        if(!gate&&!reboard&&!TOEI_TRANSFER.some(function(t){return (t[0]===prev.s.lineId&&t[1]===prev.s.toStation&&t[2]===s.lineId&&t[3]===s.fromStation)||
             (t[2]===prev.s.lineId&&t[3]===prev.s.toStation&&t[0]===s.lineId&&t[1]===s.fromStation);}))return null;
       }
       var path;
@@ -802,17 +809,99 @@
     var start=toeiNode(first.s.lineId,first.s.fromStation),end=toeiNode(last.s.lineId,last.s.toStation);
     if(start===end)return null;
     var lower=toeiShortest(TOEI_LOWER_GRAPH,start,end),upper=toeiShortest(TOEI_GRAPH,start,end);
+    // The actual eligible path is also an upper bound, even if it
+    // requires a designated gate. Only quote if that bound and the
+    // unrestricted lower bound agree; do not infer a lower through fare.
+    if(gateTransfers)upper=Math.min(upper,actual);
     var low=toeiBand(lower),high=toeiBand(upper);
     // Until gate exceptions are modeled, quote only when both permitted
     // shortest-path bounds fall in the same official tariff band.
     if(!low||!high||low[0]!==high[0]||low[1]!==high[1]||upper>actual)return null;
     return {segmentIndex:first.i,segmentIndices:rides.map(function(v){return v.i;}),
       lineId:first.s.lineId,operator:'Toei',cash:high[0],ic:high[1],distanceKm:actual/10,
-      shortestKmBounds:[lower/10,upper/10],source:TOEI_SOURCE,distanceSource:TOEI_DISTANCE_SOURCE,checkedOn:'2026-12-08'};
+      shortestKmBounds:[lower/10,upper/10],gateTransfers:gateTransfers,
+      source:TOEI_SOURCE,distanceSource:TOEI_DISTANCE_SOURCE,checkedOn:'2026-12-08'};
+  }
+  // Only explicitly published interchange pairs. Kudanshita is in-gate;
+  // the remaining pairs require a verified <=60 minute gate window.
+  var METRO_TOEI_IN_GATE=[
+    ['Tozai','Kudanshita','Shinjuku','Kudanshita'],
+    ['Hanzomon','Kudanshita','Shinjuku','Kudanshita']
+  ];
+  var METRO_TOEI_GATES=[
+    ['Ginza','Asakusa','Asakusa','Asakusa'],
+    ['Ginza','Nihombashi','Asakusa','Nihombashi'],
+    ['Tozai','Nihombashi','Asakusa','Nihombashi'],
+    ['Ginza','Shimbashi','Asakusa','Shimbashi'],
+    ['Hibiya','Higashi-Ginza','Asakusa','Higashi-Ginza'],
+    ['Hibiya','Ningyocho','Asakusa','Ningyocho'],
+    ['Hanzomon','Suitengumae','Asakusa','Ningyocho'],
+    ['Marunouchi','Awajicho','Shinjuku','Ogawamachi'],
+    ['Chiyoda','Shin-Ochanomizu','Shinjuku','Ogawamachi'],
+    ['Hibiya','Hibiya','Mita','Hibiya'],
+    ['Chiyoda','Hibiya','Mita','Hibiya'],
+    ['Yurakucho','Yurakucho','Mita','Hibiya'],
+    ['Marunouchi','Shinjuku-Sanchome','Shinjuku','Shinjuku-Sanchome'],
+    ['Fukutoshin','Shinjuku-Sanchome','Shinjuku','Shinjuku-Sanchome'],
+    ['Hanzomon','Jimbocho','Mita','Jimbocho'],
+    ['Hanzomon','Jimbocho','Shinjuku','Jimbocho'],
+    ['Yurakucho','Ichigaya','Shinjuku','Ichigaya'],
+    ['Namboku','Ichigaya','Shinjuku','Ichigaya'],
+    ['Ginza','Aoyama-itchome','Oedo','Aoyama-itchome'],
+    ['Hanzomon','Aoyama-itchome','Oedo','Aoyama-itchome'],
+    ['Hibiya','Roppongi','Oedo','Roppongi'],
+    ['Namboku','Azabu-Juban','Oedo','Azabu-Juban'],
+    ['Hanzomon','Kiyosumi-Shirakawa','Oedo','Kiyosumi-Shirakawa'],
+    ['Hanzomon','Sumiyoshi','Shinjuku','Sumiyoshi'],
+    ['Hanzomon','Oshiage','Asakusa','Oshiage'],
+    ['Fukutoshin','Higashi-Shinjuku','Oedo','Higashi-Shinjuku'],
+    ['Hibiya','Akihabara','Shinjuku','Iwamotocho']
+  ];
+  function matchesTransfer(t,a,b){
+    return (t[0]===a.lineId&&t[1]===a.toStation&&t[2]===b.lineId&&t[3]===b.fromStation)||
+      (t[2]===a.lineId&&t[3]===a.toStation&&t[0]===b.lineId&&t[1]===b.fromStation);
+  }
+  function linkedSubwayFare(segments,schedule){
+    var db=window.RailwayDB;if(!db||!db.getLine)return null;
+    var rides=segments.map(function(s,i){return {s:s,i:i};}).filter(function(v){return v.s&&v.s.type==='ride';});
+    if(rides.length<2)return null;
+    function operator(v){return (db.getLine(v.s.lineId)||{}).operator;}
+    var op=operator(rides[0]),other=op==='TokyoMetro'?'Toei':op==='Toei'?'TokyoMetro':null;
+    if(!other)return null;
+    var boundary=rides.findIndex(function(v){return operator(v)!==op;});
+    if(boundary<1||rides.slice(boundary).some(function(v){return operator(v)!==other;}))return null;
+    var prev=rides[boundary-1],next=rides[boundary],index=prev.i+1,tx=segments[index];
+    if(next.i!==index+1||!tx||tx.type!=='transfer'||tx.through||tx.endpointWalk||
+      tx.station!==prev.s.toStation||(tx.toStation||tx.station)!==next.s.fromStation)return null;
+    var gate=METRO_TOEI_GATES.some(function(t){return matchesTransfer(t,prev.s,next.s);});
+    var inGate=!tx.walking&&METRO_TOEI_IN_GATE.some(function(t){return matchesTransfer(t,prev.s,next.s);});
+    if(!inGate&&!(gate&&verifiedGateWindow(prev,next,schedule)))return null;
+    // Do not allocate the shared Meguro corridor or special Ayase fare
+    // across two operators without an official connection fare matrix.
+    var ambiguous=['Meguro','Shirokanedai','Shirokane-Takanawa','Ayase','Kita-Senju'];
+    if(rides.some(function(v){return ambiguous.includes(v.s.fromStation)||ambiguous.includes(v.s.toStation);}))return null;
+    function part(start,end,operator){
+      var ss=segments.slice(start,end),times={};
+      if(schedule&&schedule.times)for(var k=start;k<end;k++)if(schedule.times[k])times[k-start]=schedule.times[k];
+      var sub=schedule?Object.assign({},schedule,{times:times}):null;
+      var item=operator==='TokyoMetro'?metroFare(ss,sub):toeiFare(ss,sub);
+      if(!item)return null;
+      item.segmentIndex+=start;item.segmentIndices=item.segmentIndices.map(function(i){return i+start;});
+      return item;
+    }
+    var a=part(0,index,op),b=part(index+1,segments.length,other);
+    // Both ordinary minimum tiers prove the lowest possible connection
+    // price. Higher bands may have a cheaper official interchange route.
+    if(!a||!b||a.cash!==180||a.ic!==178||b.cash!==180||b.ic!==178)return null;
+    return {complete:true,cash:290,ic:286,items:[a,b],unknown:0,discount:70,
+      discountSource:'https://www.kotsu.metro.tokyo.jp/subway/fare/discount.html',
+      connectionStation:tx.station};
   }
   function publishedFare(segments,schedule) {
     var items=[], unknown=0, cash=0, ic=0;
     if(!Array.isArray(segments))return {complete:false,cash:null,ic:null,items:[],unknown:0};
+    var linked=linkedSubwayFare(segments,schedule);
+    if(linked)return linked;
     var shared=sharedMeguroFare(segments);
     if(shared)return {complete:true,cash:shared.cash,ic:shared.ic,items:[shared],unknown:0};
     var toei=toeiFare(segments,schedule);

@@ -698,7 +698,13 @@
             targetFrom!==seg.to && !hasOutgoing && i===route.lineInfo.length-2?'end':null;
           const aliasRule=endpointWalk && buildLayerGraph().aliasTransfers.get(seg.to+STATE_SEP+lineId)?.get(nextLid)?.get(targetFrom);
           const walkingDuration = endpointWalk && aliasRule ? aliasRule.walk : declaredWalkMinutes(declaration);
-          segments.push({ type: 'transfer', station: seg.to, toStation: targetFrom || seg.to, fromLine: lineId, toLines: [nextLid], walking: !!endpointWalk || (declaration ? declaration.type === 'out' : false), walkingDuration: walkingDuration, samePlatform: !!(declaration && declaration.samePlatform === true), through: through, endpointWalk:endpointWalk });
+          // Official Toei station-outside interchange pairs; the older
+          // declarations do not consistently carry type:'out'.
+          const gatePair=(a,b,x,y)=>(lineId===a&&nextLid===b&&seg.to===x&&targetFrom===y)||
+            (lineId===b&&nextLid===a&&seg.to===y&&targetFrom===x);
+          const designatedGate=gatePair('Asakusa','Oedo','Kuramae','Kuramae')||
+            gatePair('Asakusa','Shinjuku','Higashi-Nihombashi','Bakuro-Yokoyama');
+          segments.push({ type: 'transfer', station: seg.to, toStation: targetFrom || seg.to, fromLine: lineId, toLines: [nextLid], walking: !!endpointWalk || designatedGate || (declaration ? declaration.type === 'out' : false), walkingDuration: walkingDuration, samePlatform: !!(declaration && declaration.samePlatform === true), through: through, endpointWalk:endpointWalk });
         }
       }
     }
