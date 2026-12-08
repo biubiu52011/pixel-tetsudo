@@ -4,9 +4,9 @@
   "totals": {
     "shops": 265,
     "notes": 180,
-    "verified": 197,
-    "unverified": 170,
-    "reviewedShops": 72,
+    "verified": 201,
+    "unverified": 166,
+    "reviewedShops": 73,
     "reportedClosed": 0,
     "noteOnly": 145
   },
@@ -1935,11 +1935,13 @@
     },
     {
       "name": "御菓子司 たから家",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 4,
+      "status": "source_reviewed",
+      "officialItems": 4,
+      "legacyItems": 0,
       "visitorNotes": 1,
-      "officialUrls": []
+      "officialUrls": [
+        "https://www.adachikanko.net/recommend/2024_09_01-2"
+      ]
     },
     {
       "name": "和歌藤",
