@@ -116,3 +116,32 @@ test('Metro short verified in-gate transfer charges one fare and rejects uncerta
   const result=api.publishedFare(v);assert.equal(result.complete,false);assert.equal(result.items.some(x=>x.operator==='TokyoMetro'),false);
  }
 });
+
+test('Metro remaining annex distances use independently verified station order and guard mismatches',()=>{
+ for(const [line,a,b,km,cash,ic] of [
+  ['Yurakucho','Ikebukuro','Higashi-Ikebukuro',0.9,180,178],
+  ['Yurakucho','Ikebukuro','Shin-Kiba',16.8,260,252],
+  ['Fukutoshin','Wakoshi','Kotake-Mukaihara',8.3,null,null],
+  ['Fukutoshin','Kotake-Mukaihara','Ikebukuro',3,180,178],
+  ['Fukutoshin','Shibuya','Ikebukuro',8.9,210,209],
+  ['Chiyoda','Yoyogi-Uehara','Yoyogi-Koen',1,180,178],
+  ['ChiyodaBranch','Ayase','Kita-Ayase',2.1,180,178],
+  ['MarunouchiBranch','Nakano-Sakaue','Honancho',3.2,180,178]
+ ])for(const [x,y] of [[a,b],[b,a]]){
+  const r=api.publishedFare([mr(line,x,y)]);
+  assert.equal(r.cash,cash,line+' '+x+' '+y);
+  assert.equal(r.ic,ic);
+  if(cash!==null)assert.ok(Math.abs(r.items[0].distanceKm-km)<1e-8);
+ }
+ // Hibiya misses Kasumigaseki and duplicates Okachimachi; Namboku's
+ // station order differs from the official annex. Do not price either.
+ for(const [line,a,b] of [['Hibiya','Ueno','Ginza'],['Namboku','Meguro','Ichigaya']]){
+  assert.equal(api.publishedFare([mr(line,a,b)]).cash,null);
+ }
+});
+test('paid Metro service labels are not passed as ordinary confirmed fares',()=>{
+ for(const type of ['S-TRAIN','TH Liner','Romancecar','odpt.TrainType:TokyoMetro.Strain']){
+  const r=api.publishedFare([mr('Fukutoshin','Ikebukuro','Shibuya',{trainType:type})]);
+  assert.equal(r.cash,null,type);
+ }
+});

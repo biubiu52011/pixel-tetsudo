@@ -338,6 +338,9 @@
     ]
   }
 };
+  // Annex 1 snapshots are intentionally independent of the route topology.
+  // A mismatch blocks pricing rather than silently changing route data.
+  Object.assign(METRO_KM,{"Hibiya":{"stations":["Kita-Senju","Minami-Senju","Minowa","Iriya","Ueno","Naka-Okachimachi","Akihabara","Kodemmacho","Ningyocho","Kayabacho","Hatchobori","Tsukiji","Higashi-Ginza","Ginza","Hibiya","Kasumigaseki","Toranomon-Hills","Kamiyacho","Roppongi","Hiroo","Ebisu","Nakameguro"],"km10":[0,21,29,41,53,58,68,77,83,92,97,107,113,117,121,133,141,146,161,178,193,203]},"Yurakucho":{"stations":["Wakoshi","Chikatetsu-Narimasu","Chikatetsu-Akatsuka","Heiwadai","Hikawadai","Kotake-Mukaihara","Senkawa","Kanamecho","Ikebukuro","Higashi-Ikebukuro","Gokokuji","Edogawabashi","Iidabashi","Ichigaya","Kojimachi","Nagatacho","Sakuradamon","Yurakucho","Ginza-Itchome","Shin-Tomicho","Tsukishima","Toyosu","Tatsumi","Shin-Kiba"],"km10":[0,22,36,54,68,83,93,103,115,124,135,148,164,175,184,193,202,212,217,224,237,251,268,283]},"Fukutoshin":{"stations":["Wakoshi","Chikatetsu-Narimasu","Chikatetsu-Akatsuka","Heiwadai","Hikawadai","Kotake-Mukaihara","Senkawa","Kanamecho","Ikebukuro","Zoshigaya","Nishi-Waseda","Higashi-Shinjuku","Shinjuku-Sanchome","Kitasando","Meiji-Jingumae","Shibuya"],"km10":[0,22,36,54,68,83,94,104,113,131,146,155,166,180,192,202]},"Namboku":{"stations":["Meguro","Shirokanedai","Shirokane-Takanawa","Azabu-Juban","Roppongi-Itchome","Tameike-Sanno","Nagatacho","Yotsuya","Ichigaya","Iidabashi","Korakuen","Todaimae","Hon-Komagome","Komagome","Nishigahara","Oji","Oji-Kamiya","Shimo","Akabane-Iwabuchi"],"km10":[0,13,23,36,48,57,64,79,89,100,114,127,136,150,164,174,186,202,213]},"Chiyoda":{"stations":["Yoyogi-Uehara","Yoyogi-Koen","Meiji-Jingumae","Omotesando","Nogizaka","Akasaka","Kokkai-Gijidomae","Kasumigaseki","Hibiya","Nijubashimae","Otemachi","Shin-Ochanomizu","Yushima","Nezu","Sendagi","Nishi-Nippori","Machiya","Kita-Senju","Ayase"],"km10":[0,10,22,31,45,56,64,72,80,87,94,107,119,131,141,150,167,193,219]},"ChiyodaBranch":{"stations":["Ayase","Kita-Ayase"],"km10":[0,21]},"MarunouchiBranch":{"stations":["Nakano-Sakaue","Nakano-Shimbashi","Nakano-fujimicho","Honancho"],"km10":[0,10,19,32]}});
   var METRO_OD={
   "Ginza": [
     [
@@ -528,6 +531,7 @@
     ]
   ]
 };
+  Object.assign(METRO_OD,{"Yurakucho":[["Ikebukuro","Yurakucho",209],["Ikebukuro","Ginza-Itchome",209],["Ikebukuro","Shin-Kiba",252],["Yurakucho","Ichigaya",178],["Yurakucho","Iidabashi",178],["Yurakucho","Shin-Kiba",209],["Ginza-Itchome","Ichigaya",178],["Ginza-Itchome","Iidabashi",178],["Ginza-Itchome","Shin-Kiba",209]],"Fukutoshin":[["Ikebukuro","Shinjuku-Sanchome",178],["Ikebukuro","Meiji-Jingumae",209],["Ikebukuro","Shibuya",209],["Shibuya","Shinjuku-Sanchome",178]],"Chiyoda":[["Nijubashimae","Nishi-Nippori",178],["Nijubashimae","Kita-Senju",209],["Nijubashimae","Meiji-Jingumae",209],["Hibiya","Meiji-Jingumae",178],["Hibiya","Nishi-Nippori",209],["Hibiya","Kita-Senju",209],["Kita-Senju","Nishi-Nippori",178],["Kita-Senju","Meiji-Jingumae",252]],"Namboku":[["Meguro","Ichigaya",209],["Meguro","Iidabashi",209],["Meguro","Oji",252]],"Hibiya":[["Ueno","Kita-Senju",178],["Ueno","Ginza",178],["Ueno","Hibiya",178],["Ueno","Ebisu",252],["Hibiya","Akihabara",178],["Hibiya","Ebisu",209],["Ebisu","Ginza",209],["Ebisu","Akihabara",252],["Ebisu","Kita-Senju",252],["Kita-Senju","Ginza",209]]});
   var METRO_SOURCE='https://www.tokyometro.jp/ticket/types/regular/index.html';
   var METRO_DISTANCE_SOURCE='https://www.tokyometro.jp/ticket/terms/pdf/ryokyaku_eigyo_260614.pdf#page=43';
   var METRO_OD_SOURCE='https://www.tokyometro.jp/info/files/20260414_jp.pdf';
@@ -547,7 +551,7 @@
         l.stations.includes(s.fromStation)&&l.stations.includes(s.toStation)&&
         !s.servicePath&&!s.arrivalLineId&&(!s.sourceLineIds||
         (s.sourceLineIds.length===1&&s.sourceLineIds[0]===s.lineId))&&
-        !/limitedexpress|liner|reserved|特急|座席指定/i.test(String(s.trainType||'')+' '+String(hit&&hit.trainType||'')+' '+String(hit&&hit.passengerServiceName||''));
+        !/limited[\s_-]*express|liner|reserved|s[\s_-]*train|romance[\s_-]*car|特急|座席指定|ロマンスカー/i.test(String(s.trainType||'')+' '+String(hit&&hit.trainType||'')+' '+String(hit&&hit.passengerServiceName||''));
     }))return null;
     // Reject broken chains or unverified fare boundaries, rather than
     // returning a sum of independent minimum fares.
@@ -567,7 +571,8 @@
     for(var n=0;n<rides.length;n++){
       var v=rides[n],s=v.s,table=METRO_KM[s.lineId],line=db.getLine(s.lineId);
       if(!table||table.stations.length!==line.stations.length||
-        !table.stations.every(function(id,k){return line.stations[s.lineId==='Marunouchi'?line.stations.length-1-k:k]===id;}))return null;
+        !(table.stations.every(function(id,k){return line.stations[k]===id;})||
+          table.stations.every(function(id,k){return line.stations[line.stations.length-1-k]===id;})))return null;
       var a=table.stations.indexOf(s.fromStation),b=table.stations.indexOf(s.toStation);
       if(a<0||b<0||a===b)return null;
       if(n){
@@ -578,7 +583,12 @@
           !allowed||!allowed.includes(prev.s.lineId)||!allowed.includes(s.lineId))return null;
       }
       for(var k=a;k!==b;k+=a<b?1:-1){
-        var edge=s.lineId+':'+Math.min(k,k+(a<b?1:-1));
+        var next=k+(a<b?1:-1);
+        // Shared Yurakucho/Fukutoshin physical tracks must not be counted twice.
+        var endpoints=[table.stations[k],table.stations[next]].sort();
+        var shared=['Yurakucho','Fukutoshin'].includes(s.lineId)&&
+          endpoints.every(function(id){return METRO_KM.Yurakucho.stations.slice(0,6).includes(id);});
+        var edge=(shared?'YF-shared':s.lineId)+':'+endpoints.join('|');
         if(visited.has(edge))return null;visited.add(edge);
       }
       total+=Math.abs(table.km10[a]-table.km10[b]);
