@@ -10814,9 +10814,9 @@
     "en": "Aizu-Sakashita"
   },
   "Todera": {
-    "ja": "戸寺",
-    "zh": "户寺",
-    "ko": "토데라",
+    "ja": "塔寺",
+    "zh": "塔寺",
+    "ko": "도데라",
     "en": "Todera"
   },
   "Aizu-Sakamoto": {
@@ -10952,7 +10952,7 @@
     "en": "Echigo-Hirose"
   },
   "Yabukami": {
-    "ja": "薮神",
+    "ja": "藪神",
     "zh": "薮神",
     "ko": "야부카미",
     "en": "Yabukami"
@@ -19763,9 +19763,9 @@
     "ko": "오리카베"
   },
   "Oshirakawa": {
-    "ja": "白川",
+    "ja": "大白川",
     "en": "Oshirakawa",
-    "zh": "白川",
+    "zh": "大白川",
     "ko": "오시라카와"
   },
   "Otabe": {
@@ -35733,5 +35733,11 @@
     "zh": "七岳登山口",
     "ko": "나나카다케토잔구치",
     "en": "Nanakadake Tozanguchi"
+  },
+  "Tadami-Hayato": {
+    "ja": "早戸",
+    "zh": "早户",
+    "ko": "하야토",
+    "en": "Hayato"
   }
 }

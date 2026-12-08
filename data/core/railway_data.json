@@ -8529,8 +8529,8 @@
       "lng": 135.82741944
     },
     "Aizu-Oshio": {
-      "lat": 37.393,
-      "lng": 139.396
+      "lat": 37.392803,
+      "lng": 139.41308
     },
     "Tonami": {
       "lat": 34.74143333,
@@ -19025,6 +19025,66 @@
     "Nanukamachi": {
       "lat": 37.501172,
       "lng": 139.919021
+    },
+    "Niitsuru": {
+      "lat": 37.517211,
+      "lng": 139.828613
+    },
+    "Wakamiya": {
+      "lat": 37.535268,
+      "lng": 139.828285
+    },
+    "Todera": {
+      "lat": 37.569387,
+      "lng": 139.785207
+    },
+    "Godo": {
+      "lat": 37.516355,
+      "lng": 139.709874
+    },
+    "Takiya": {
+      "lat": 37.494304,
+      "lng": 139.697946
+    },
+    "Aizu-Nishikata": {
+      "lat": 37.480929,
+      "lng": 139.661472
+    },
+    "Tadami-Hayato": {
+      "lat": 37.470006,
+      "lng": 139.593578
+    },
+    "Aizu-Mizunuma": {
+      "lat": 37.483001,
+      "lng": 139.560633
+    },
+    "Honna": {
+      "lat": 37.444743,
+      "lng": 139.498787
+    },
+    "Aizu-Kosugawa": {
+      "lat": 37.398698,
+      "lng": 139.469411
+    },
+    "Aizu-Gamo": {
+      "lat": 37.381792,
+      "lng": 139.333321
+    },
+    "Tadami": {
+      "lat": 37.350259,
+      "lng": 139.314783
+    },
+    "Oshirakawa": {
+      "lat": 37.341635,
+      "lng": 139.120921
+    },
+    "Kamijo": {
+      "lat": 37.346791,
+      "lng": 139.05067
+    },
+    "Uonuma-Tanaka": {
+      "lat": 37.294413,
+      "lng": 138.992578
     }
   },
   "lines": {
@@ -44324,19 +44384,19 @@
         "Nishi-Wakamatsu",
         "Aizu-Hongo",
         "Aizu-Takada",
-        "Negishi",
+        "Tadami-Negishi",
         "Niitsuru",
         "Wakamiya",
-        "Aizu-Bange",
+        "Aizu-Sakashita",
         "Todera",
         "Aizu-Sakamoto",
-        "Aizu-Yanaizu",
+        "Aizu-Yanagizu",
         "Godo",
         "Takiya",
         "Aizu-Hinohara",
         "Aizu-Nishikata",
         "Aizu-Miyashita",
-        "Hayato",
+        "Tadami-Hayato",
         "Aizu-Mizunuma",
         "Aizu-Nakagawa",
         "Aizu-Kawaguchi",
@@ -44356,43 +44416,7 @@
         "Yabukami",
         "Koide"
       ],
-      "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
-      ],
+      "durations": [],
       "throughServices": [
         "AizuRailwayAizu"
       ],
@@ -44450,7 +44474,9 @@
             ]
           }
         }
-      ]
+      ],
+      "timetableDataStatus": "station_topology_only",
+      "sourceQuality": "official_station_order_times_unverified"
     },
     "UtsunomiyaJR": {
       "name": "Utsunomiya Line",
@@ -64633,7 +64659,43 @@
     "会津荒海": "Aizu-Arakai",
     "会津山村道場": "Aizu-Sanson-Dojo",
     "七ヶ岳登山口": "Nanakadake-Tozanguchi",
-    "七日町": "Nanukamachi"
+    "七日町": "Nanukamachi",
+    "会津若松": "Aizu-Wakamatsu",
+    "会津本郷": "Aizu-Hongo",
+    "会津高田": "Aizu-Takada",
+    "新鶴": "Niitsuru",
+    "若宮": "Wakamiya",
+    "会津坂下": "Aizu-Sakashita",
+    "塔寺": "Todera",
+    "会津坂本": "Aizu-Sakamoto",
+    "会津柳津": "Aizu-Yanagizu",
+    "郷戸": "Godo",
+    "滝谷": "Takiya",
+    "会津桧原": "Aizu-Hinohara",
+    "会津西方": "Aizu-Nishikata",
+    "会津宮下": "Aizu-Miyashita",
+    "早戸": "Tadami-Hayato",
+    "会津水沼": "Aizu-Mizunuma",
+    "会津中川": "Aizu-Nakagawa",
+    "会津川口": "Aizu-Kawaguchi",
+    "本名": "Honna",
+    "会津越川": "Aizu-Kosugawa",
+    "会津横田": "Aizu-Yokota",
+    "会津大塩": "Aizu-Oshio",
+    "会津塩沢": "Aizu-Shiozawa",
+    "会津蒲生": "Aizu-Gamo",
+    "只見": "Tadami",
+    "大白川": "Oshirakawa",
+    "入広瀬": "Irihirose",
+    "上条": "Kamijo",
+    "越後須原": "Echigo-Suhara",
+    "魚沼田中": "Uonuma-Tanaka",
+    "越後広瀬": "Echigo-Hirose",
+    "藪神": "Yabukami",
+    "小出": "Koide",
+    "根岸（京浜東北線）": "Negishi",
+    "根岸（只見線）": "Tadami-Negishi",
+    "早戸（只見線）": "Tadami-Hayato"
   },
   "stationLines": {
     "Omiya": [
@@ -68320,8 +68382,8 @@
       "Joetsu"
     ],
     "Koide": [
-      "Joetsu",
-      "Tadami"
+      "Tadami",
+      "Joetsu"
     ],
     "Echigo-Horinouchi": [
       "Joetsu"
@@ -71112,7 +71174,6 @@
       "Yonezawa"
     ],
     "Echigo-Hirose": [
-      "Yonezawa",
       "Tadami"
     ],
     "Echigo-Yamabe": [
@@ -71900,18 +71961,9 @@
       "TokaidoMain",
       "Tokaido"
     ],
-    "Nanaka-machi": [
-      "Tadami"
-    ],
     "Nishi-Wakamatsu": [
       "Tadami",
       "AizuRailwayAizu"
-    ],
-    "Shin-Kaku": [
-      "Tadami"
-    ],
-    "Miya-Wakamatsu": [
-      "Tadami"
     ],
     "Aizu-Sakashita": [
       "Tadami"
@@ -71922,28 +71974,10 @@
     "Aizu-Sakamoto": [
       "Tadami"
     ],
-    "Aizu-Yanagi": [
-      "Tadami"
-    ],
-    "Sato-Taki": [
-      "Tadami"
-    ],
-    "Aizu-Nishikawa": [
-      "Tadami"
-    ],
     "Aizu-Miyashita": [
       "Tadami"
     ],
-    "Sata": [
-      "Tadami"
-    ],
     "Aizu-Nakagawa": [
-      "Tadami"
-    ],
-    "Hon-Nara": [
-      "Tadami"
-    ],
-    "Aizu-Koshi": [
       "Tadami"
     ],
     "Aizu-Yokota": [
@@ -71955,26 +71989,10 @@
     "Aizu-Shiozawa": [
       "Tadami"
     ],
-    "Aizu-Kamo": [
-      "Tadami"
-    ],
-    "Tonami": [
-      "Tadami"
-    ],
-    "Otaka": [
-      "Tadami"
-    ],
     "Irihirose": [
       "Tadami"
     ],
-    "Kamiko": [
-      "Tadami"
-    ],
     "Echigo-Suhara": [
-      "Tadami",
-      "Yonezawa"
-    ],
-    "Omagari-Tanaka": [
       "Tadami"
     ],
     "Yabukami": [
@@ -76851,9 +76869,6 @@
     "Narushima-Yonezawa": [
       "Yonezawa"
     ],
-    "Aizu-Minamiwa": [
-      "Tadami"
-    ],
     "Nakano-Shimbashi": [
       "MarunouchiBranch"
     ],
@@ -80507,6 +80522,51 @@
     ],
     "Nanukamachi": [
       "Tadami"
+    ],
+    "Niitsuru": [
+      "Tadami"
+    ],
+    "Wakamiya": [
+      "Tadami"
+    ],
+    "Aizu-Yanagizu": [
+      "Tadami"
+    ],
+    "Godo": [
+      "Tadami"
+    ],
+    "Takiya": [
+      "Tadami"
+    ],
+    "Aizu-Nishikata": [
+      "Tadami"
+    ],
+    "Tadami-Hayato": [
+      "Tadami"
+    ],
+    "Aizu-Mizunuma": [
+      "Tadami"
+    ],
+    "Honna": [
+      "Tadami"
+    ],
+    "Aizu-Kosugawa": [
+      "Tadami"
+    ],
+    "Aizu-Gamo": [
+      "Tadami"
+    ],
+    "Tadami": [
+      "Tadami"
+    ],
+    "Oshirakawa": [
+      "Tadami"
+    ],
+    "Kamijo": [
+      "Tadami"
+    ],
+    "Uonuma-Tanaka": [
+      "Tadami"
     ]
   },
   "lineStationOrder": {
@@ -83694,40 +83754,41 @@
     },
     "Tadami": {
       "Aizu-Wakamatsu": 0,
+      "Nanukamachi": 1,
       "Nishi-Wakamatsu": 2,
       "Aizu-Hongo": 3,
       "Aizu-Takada": 4,
       "Tadami-Negishi": 5,
-      "Shin-Kaku": 6,
-      "Miya-Wakamatsu": 7,
+      "Niitsuru": 6,
+      "Wakamiya": 7,
       "Aizu-Sakashita": 8,
       "Todera": 9,
       "Aizu-Sakamoto": 10,
-      "Aizu-Yanagi": 11,
-      "Sato-Taki": 12,
-      "Aizu-Hinohara": 13,
-      "Aizu-Nishikawa": 14,
-      "Aizu-Miyashita": 15,
-      "Sata": 16,
-      "Aizu-Minamiwa": 17,
-      "Aizu-Nakagawa": 18,
-      "Aizu-Kawaguchi": 19,
-      "Hon-Nara": 20,
-      "Aizu-Koshi": 21,
-      "Aizu-Yokota": 22,
-      "Aizu-Oshio": 23,
-      "Aizu-Shiozawa": 24,
-      "Aizu-Kamo": 25,
-      "Tonami": 26,
-      "Otaka": 27,
-      "Irihirose": 28,
-      "Kamiko": 29,
-      "Echigo-Suhara": 30,
-      "Omagari-Tanaka": 31,
-      "Echigo-Hirose": 32,
-      "Yabukami": 33,
-      "Koide": 34,
-      "Nanukamachi": 1
+      "Aizu-Yanagizu": 11,
+      "Godo": 12,
+      "Takiya": 13,
+      "Aizu-Hinohara": 14,
+      "Aizu-Nishikata": 15,
+      "Aizu-Miyashita": 16,
+      "Tadami-Hayato": 17,
+      "Aizu-Mizunuma": 18,
+      "Aizu-Nakagawa": 19,
+      "Aizu-Kawaguchi": 20,
+      "Honna": 21,
+      "Aizu-Kosugawa": 22,
+      "Aizu-Yokota": 23,
+      "Aizu-Oshio": 24,
+      "Aizu-Shiozawa": 25,
+      "Aizu-Gamo": 26,
+      "Tadami": 27,
+      "Oshirakawa": 28,
+      "Irihirose": 29,
+      "Kamijo": 30,
+      "Echigo-Suhara": 31,
+      "Uonuma-Tanaka": 32,
+      "Echigo-Hirose": 33,
+      "Yabukami": 34,
+      "Koide": 35
     },
     "UtsunomiyaJR": {
       "Tokyo": 0,
