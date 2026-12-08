@@ -20237,6 +20237,19 @@
           "lineId": "UtsunomiyaJR",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Kamakura",
+          "lineId": "Enoshima",
+          "type": "out",
+          "note": "2026-07-14以降：同一交通系ICのみ連絡改札可、その他は西口",
+          "fareBoundary": true,
+          "transferGate": {
+            "requirement": "same_transport_ic",
+            "fallbackExit": "west",
+            "effectiveFrom": "2026-07-14"
+          },
+          "evidenceUrl": "https://www.enoden.co.jp/train-news/29989/"
         }
       ],
       "nameZh": "横须贺线",
@@ -46219,14 +46232,28 @@
         {
           "station": "Kamakura",
           "lineId": "Yokosuka",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "2026-07-14以降：同一交通系ICのみ連絡改札可、その他は西口",
+          "fareBoundary": true,
+          "transferGate": {
+            "requirement": "same_transport_ic",
+            "fallbackExit": "west",
+            "effectiveFrom": "2026-07-14"
+          },
+          "evidenceUrl": "https://www.enoden.co.jp/train-news/29989/"
         },
         {
           "station": "Kamakura",
           "lineId": "ShonanShinjuku",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "2026-07-14以降：同一交通系ICのみ連絡改札可、その他は西口",
+          "fareBoundary": true,
+          "transferGate": {
+            "requirement": "same_transport_ic",
+            "fallbackExit": "west",
+            "effectiveFrom": "2026-07-14"
+          },
+          "evidenceUrl": "https://www.enoden.co.jp/train-news/29989/"
         },
         {
           "station": "Enoshima",

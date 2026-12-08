@@ -506,3 +506,28 @@ test('第34批江之电与湘南单轨：双向站外步行接续、独立站点
  const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));assert.deepEqual(compact.lines[x],lines[x]);assert.deepEqual(compact.lines[y],lines[y]);
  const offline=fs.readFileSync('data/core/railway-data.file.js','utf8');assert.equal(offline,'window.RAILWAY_DATA = '+JSON.stringify(data)+';\n');
 });
+
+test('第34批镰仓：联络改札仅同一交通IC、未知票种保守站外及四语条件提示',()=>{
+ const data=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8')),lines=data.lines,id='Enoshima',jr='Yokosuka',st='Kamakura';
+ const gate={requirement:'same_transport_ic',fallbackExit:'west',effectiveFrom:'2026-07-14'};
+ for(const [a,b] of [[id,jr],[jr,id],[id,'ShonanShinjuku']]){
+   const t=lines[a].transferStations.filter(v=>v.station===st&&v.lineId===b);
+   assert.equal(t.length,1);assert.equal(t[0].type,'out');assert.equal(t[0].fareBoundary,true);assert.deepEqual(t[0].transferGate,gate);assert.equal(t[0].withinStation,undefined);
+ }
+ const window={STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,RuntimeConfig:{},escapeHtml:x=>String(x),RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data,getLineDurations:id=>lines[id]?.durations||[]}};
+ const ctx=vm.createContext({window,console});for(const f of ['js/route-search.js','js/transfer-badge.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
+ const api=window.RouteSearch,blocked=Object.keys(lines).filter(k=>k!==id&&k!==jr);
+ for(const [a,b] of [['Wadazuka','Zushi'],['Zushi','Wadazuka']]){
+   const r=api.findRoute(a,b,'combo',blocked);assert.ok(r);
+   const ts=r.routeSegments.filter(s=>s.type==='transfer');assert.equal(ts.length,1);const tx=ts[0];
+   assert.equal(tx.station,st);assert.equal(tx.walking,true);assert.equal(tx.fareBoundary,true);assert.equal(tx.through,false);assert.equal(tx.walkingDuration,null);assert.equal(tx.transferGate.requirement,gate.requirement);assert.equal(tx.transferGate.fallbackExit,gate.fallbackExit);assert.equal(tx.transferGate.effectiveFrom,gate.effectiveFrom);
+   assert.equal(r.routeSegments.filter(s=>s.type==='ride').length,2);
+   for(const [lang,label] of [['ja','同じ交通系ICカード1枚'],['zh','仅同一张交通IC卡'],['en','same transit IC card only'],['ko','동일한 교통 IC 카드 1장']]){
+     const html=window.TransferBadge.build([tx],0,lang,()=> '');assert.ok(html.includes(label));assert.ok(html.includes('2026-07-14'));
+     assert.ok(!window.TransferBadge.build([{...tx,transferGate:undefined}],0,lang,()=> '').includes(label));
+     assert.ok(!window.TransferBadge.build([{...tx,through:true}],0,lang,()=> '').includes(label));
+   }
+ }
+ assert.ok(!api.buildStationGraph().get('Wadazuka').has('Zushi'));
+ const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));assert.deepEqual(compact.lines[id],lines[id]);assert.deepEqual(compact.lines[jr],lines[jr]);assert.equal(fs.readFileSync('data/core/railway-data.file.js','utf8'),'window.RAILWAY_DATA = '+JSON.stringify(data)+';\n');
+});

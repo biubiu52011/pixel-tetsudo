@@ -77,6 +77,12 @@
       var settlement=({ja:'駅構内で乗換・運賃は別途精算',zh:'站内换乘・车费分别结算',en:'Within station · separate fares',ko:'역 구내 환승 · 운임 별도 정산'}[lang]||'Within station · separate fares');
       html += '<span class="journey-platform-note">'+window.escapeHtml(settlement)+'</span>';
     }
+    // 条件式联络改札不等于所有票种均可站内换乘。未知票种沿站外方案估时。
+    var gate = seg.transferGate;
+    if (!seg.through && gate && gate.requirement === 'same_transport_ic' && gate.fallbackExit === 'west') {
+      var instruction = ({ja:'同じ交通系ICカード1枚のみ連絡改札可。その他の乗車券は西口へ。',zh:'仅同一张交通IC卡可通过联络改札；其他票种请走西口。',en:'Transfer gate: same transit IC card only; other tickets: use west exit.',ko:'동일한 교통 IC 카드 1장만 연결 개찰구 이용 가능. 그 외 승차권은 서쪽 출구 이용.'}[lang]||'Transfer gate: same transit IC card only; other tickets: use west exit.');
+      html += '<span class="journey-platform-note">'+window.escapeHtml((gate.effectiveFrom ? gate.effectiveFrom+' · ' : '')+instruction)+'</span>';
+    }
     // No station-wide hints: they may describe another operator pair at this station.
     html += '</div>';
     return html;

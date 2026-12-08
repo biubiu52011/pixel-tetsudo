@@ -714,7 +714,7 @@
             (lineId===b&&nextLid===a&&seg.to===y&&targetFrom===x);
           const designatedGate=gatePair('Asakusa','Oedo','Kuramae','Kuramae')||
             gatePair('Asakusa','Shinjuku','Higashi-Nihombashi','Bakuro-Yokoyama');
-          segments.push({ type: 'transfer', station: seg.to, toStation: targetFrom || seg.to, fromLine: lineId, toLines: [nextLid], walking: !!endpointWalk || designatedGate || (declaration ? declaration.type === 'out' : false), walkingDuration: walkingDuration, samePlatform: !!(declaration && declaration.samePlatform === true), ...(declaration && declaration.withinStation === true ? {withinStation:true} : {}), ...(declaration && declaration.fareBoundary === true ? {fareBoundary:true} : {}), through: through, endpointWalk:endpointWalk });
+          segments.push({ type: 'transfer', station: seg.to, toStation: targetFrom || seg.to, fromLine: lineId, toLines: [nextLid], walking: !!endpointWalk || designatedGate || (declaration ? declaration.type === 'out' : false), walkingDuration: walkingDuration, samePlatform: !!(declaration && declaration.samePlatform === true), ...(declaration && declaration.withinStation === true ? {withinStation:true} : {}), ...(declaration && declaration.fareBoundary === true ? {fareBoundary:true} : {}), ...(declaration && declaration.transferGate ? {transferGate:{...declaration.transferGate}} : {}), through: through, endpointWalk:endpointWalk });
         }
       }
     }
