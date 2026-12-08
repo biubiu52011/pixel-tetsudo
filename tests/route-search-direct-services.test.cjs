@@ -452,3 +452,19 @@ test('第34批宇都宫LRT：JR出闸步行接续、三线双向及非铁路邻�
  const offline=fs.readFileSync('data/core/railway-data.file.js','utf8');assert.equal(offline,'window.RAILWAY_DATA = '+JSON.stringify(data)+';\n');
  for(const k of [id,...pairs.map(x=>x[0])])assert.deepEqual(compact.lines[k],lines[k]);
 });
+
+
+test('第34批铫子：站内通行与独立票务边界分离，双向换乘及四语提示',()=>{
+ const data=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8')),lines=data.lines,id='ChoshiElectric',jr='SobuMain',st='Choshi';
+ assert.equal(lines[id].stations.length,10);assert.deepEqual(lines[id].throughServices,[]);
+ for(const [a,b] of [[id,jr],[jr,id]]){const tx=lines[a].transferStations.filter(t=>t.station===st&&t.lineId===b);assert.equal(tx.length,1);assert.equal(tx[0].type,'out');assert.equal(tx[0].withinStation,true);assert.equal(tx[0].fareBoundary,true);assert.equal(tx[0].walkMinutesApprox,undefined);}
+ const window={STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,RuntimeConfig:{},escapeHtml:x=>String(x),RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data,getLineDurations:id=>lines[id]?.durations||[]}};
+ const ctx=vm.createContext({window,console});for(const file of ['js/route-search.js','js/transfer-badge.js'])vm.runInContext(fs.readFileSync(file,'utf8'),ctx);
+ const api=window.RouteSearch,g=api.buildStationGraph(),blocked=Object.keys(lines).filter(k=>k!==id&&k!==jr);
+ assert.ok(!g.get('Matsugishi').has('CDE-Nakanocho'));
+ for(const [a,b] of [['Matsugishi','CDE-Tokawa'],['CDE-Tokawa','Matsugishi']]){
+   const r=api.findRoute(a,b,'combo',blocked);assert.ok(r);const txs=r.routeSegments.filter(s=>s.type==='transfer');assert.equal(txs.length,1);const tx=txs[0];assert.equal(tx.station,st);assert.equal(tx.withinStation,true);assert.equal(tx.fareBoundary,true);assert.equal(tx.walking,true);assert.equal(tx.walkingDuration,null);assert.equal(tx.through,false);
+   for(const [lang,label] of [['ja','駅構内で乗換・運賃は別途精算'],['zh','站内换乘・车费分别结算'],['en','Within station · separate fares'],['ko','역 구내 환승 · 운임 별도 정산']]){assert.ok(window.TransferBadge.build([tx],0,lang,()=> '').includes(label));assert.ok(!window.TransferBadge.build([{...tx,withinStation:false}],0,lang,()=> '').includes(label));}
+ }
+ const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));for(const k of [id,jr])assert.deepEqual(compact.lines[k],lines[k]);assert.equal(fs.readFileSync('data/core/railway-data.file.js','utf8'),'window.RAILWAY_DATA = '+JSON.stringify(data)+';\n');
+});

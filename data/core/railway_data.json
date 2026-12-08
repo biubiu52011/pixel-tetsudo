@@ -43640,7 +43640,12 @@
           "station": "Choshi",
           "lineId": "ChoshiElectric",
           "type": "out",
-          "note": ""
+          "note": "JRホーム内の乗換口・JR運賃は別途精算",
+          "withinStation": true,
+          "fareBoundary": true,
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/993.html",
+          "fareEvidenceUrl": "https://www.choshi-dentetsu.jp/news/7723/",
+          "settlementEvidenceUrl": "https://josef1927.com/Sobu_Line/Choshi.html"
         }
       ],
       "nameZh": "总武本线",
@@ -58939,7 +58944,12 @@
           "station": "Choshi",
           "lineId": "SobuMain",
           "type": "out",
-          "note": ""
+          "note": "JRホーム内の乗換口・JR運賃は別途精算",
+          "withinStation": true,
+          "fareBoundary": true,
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/993.html",
+          "fareEvidenceUrl": "https://www.choshi-dentetsu.jp/news/7723/",
+          "settlementEvidenceUrl": "https://josef1927.com/Sobu_Line/Choshi.html"
         }
       ],
       "presentation": {

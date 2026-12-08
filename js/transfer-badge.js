@@ -72,6 +72,11 @@
         '<span class="journey-platform-value" data-platform-value="departure">—</span></div>';
       html += '<span class="journey-platform-note">'+unknown+'</span></div>';
     }
+    // Verified operator-pair instruction, not a station-wide hint.
+    if (!seg.through && seg.withinStation === true && seg.fareBoundary === true) {
+      var settlement=({ja:'駅構内で乗換・運賃は別途精算',zh:'站内换乘・车费分别结算',en:'Within station · separate fares',ko:'역 구내 환승 · 운임 별도 정산'}[lang]||'Within station · separate fares');
+      html += '<span class="journey-platform-note">'+window.escapeHtml(settlement)+'</span>';
+    }
     // No station-wide hints: they may describe another operator pair at this station.
     html += '</div>';
     return html;
