@@ -18645,6 +18645,14 @@
     "Toya-Kushiro": {
       "lat": 43.047886,
       "lng": 144.458386
+    },
+    "Higashi-Narita": {
+      "lat": 35.770132817322,
+      "lng": 140.38725065196
+    },
+    "Shibayama-Chiyoda": {
+      "lat": 35.754135944981,
+      "lng": 140.39941528133
     }
   },
   "lines": {
@@ -28731,7 +28739,8 @@
       ],
       "throughServices": [
         "KeiseiOshiage",
-        "NaritaSkyAccess"
+        "NaritaSkyAccess",
+        "KeiseiHigashiNarita"
       ],
       "transferStations": [
         {
@@ -28888,6 +28897,32 @@
           "type": "in",
           "note": "",
           "toStation": "Keisei-Takasago"
+        },
+        {
+          "station": "Keisei-Narita",
+          "lineId": "KeiseiHigashiNarita",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Airport-Terminal-2",
+          "lineId": "KeiseiHigashiNarita",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Higashi-Narita",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        },
+        {
+          "station": "Airport-Terminal-2",
+          "lineId": "ShibayamaRailway",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Higashi-Narita",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
         }
       ],
       "nameZh": "本线",
@@ -28928,6 +28963,21 @@
           "evidence": {
             "source": "Keisei Main / Narita Sky Access service boundary at Keisei-Takasago",
             "confidence": "HIGH"
+          }
+        },
+        {
+          "lineId": "KeiseiHigashiNarita",
+          "handoverStations": [
+            "Keisei-Narita"
+          ],
+          "evidence": {
+            "source": "https://www.sibatetu.co.jp/schedule.html",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Keisei-Narita": [
+              "Kozu-no-Mori"
+            ]
           }
         }
       ]
@@ -42585,6 +42635,26 @@
           "type": "in",
           "note": "",
           "toStation": "Inba-Nihon-Idai"
+        },
+        {
+          "station": "Airport-Terminal-2",
+          "lineId": "KeiseiHigashiNarita",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Higashi-Narita",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        },
+        {
+          "station": "Airport-Terminal-2",
+          "lineId": "ShibayamaRailway",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Higashi-Narita",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
         }
       ],
       "nameZh": "成田机场Access线",
@@ -44753,6 +44823,26 @@
           "lineId": "Keisei",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Airport-Terminal-2",
+          "lineId": "KeiseiHigashiNarita",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Higashi-Narita",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        },
+        {
+          "station": "Airport-Terminal-2",
+          "lineId": "ShibayamaRailway",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Higashi-Narita",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
         }
       ],
       "serviceBoundaries": []
@@ -58936,6 +59026,216 @@
         "runtimeAuthorized": false,
         "note": "Independent active passenger branch; no timetable, vehicle or PNG admission."
       }
+    },
+    "KeiseiHigashiNarita": {
+      "name": "京成東成田線",
+      "nameEn": "Keisei Higashi-Narita Line",
+      "nameJa": "京成東成田線",
+      "nameZh": "京成东成田线",
+      "nameKo": "게이세이 히가시나리타선",
+      "operator": "Keisei",
+      "color": "#0054a6",
+      "code": "KS",
+      "region": "Chiba Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": 6,
+      "branchOf": null,
+      "stations": [
+        "Keisei-Narita",
+        "Higashi-Narita"
+      ],
+      "durations": [
+        6
+      ],
+      "throughServices": [
+        "Keisei",
+        "ShibayamaRailway"
+      ],
+      "transferStations": [
+        {
+          "station": "Keisei-Narita",
+          "lineId": "Keisei",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Higashi-Narita",
+          "lineId": "ShibayamaRailway",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Higashi-Narita",
+          "lineId": "Keisei",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Airport-Terminal-2",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        },
+        {
+          "station": "Higashi-Narita",
+          "lineId": "NaritaAirportBranch",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Airport-Terminal-2",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        },
+        {
+          "station": "Higashi-Narita",
+          "lineId": "NaritaSkyAccess",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Airport-Terminal-2",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        }
+      ],
+      "presentation": {
+        "code": "KS",
+        "nameJa": "東成田線",
+        "nameZh": "东成田线",
+        "nameEn": "Higashi-Narita Line",
+        "nameKo": "히가시나리타선",
+        "color": "#0054a6",
+        "icon": "",
+        "order": 8,
+        "lineIds": [
+          "KeiseiHigashiNarita"
+        ],
+        "operatorGroup": "KEISEI"
+      },
+      "serviceBoundaries": [
+        {
+          "lineId": "Keisei",
+          "handoverStations": [
+            "Keisei-Narita"
+          ],
+          "evidence": {
+            "source": "https://www.sibatetu.co.jp/schedule.html",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Keisei-Narita": [
+              "Higashi-Narita"
+            ]
+          }
+        },
+        {
+          "lineId": "ShibayamaRailway",
+          "handoverStations": [
+            "Higashi-Narita"
+          ],
+          "evidence": {
+            "source": "https://www.sibatetu.co.jp/company.html",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Higashi-Narita": [
+              "Keisei-Narita"
+            ]
+          }
+        }
+      ]
+    },
+    "ShibayamaRailway": {
+      "name": "芝山鉄道線",
+      "nameEn": "Shibayama Railway Line",
+      "nameJa": "芝山鉄道線",
+      "nameZh": "芝山铁道线",
+      "nameKo": "시바야마 철도선",
+      "operator": "ShibayamaRailway",
+      "color": "#35954a",
+      "code": "",
+      "region": "Chiba Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": 4,
+      "branchOf": null,
+      "stations": [
+        "Higashi-Narita",
+        "Shibayama-Chiyoda"
+      ],
+      "durations": [
+        4
+      ],
+      "throughServices": [
+        "KeiseiHigashiNarita"
+      ],
+      "transferStations": [
+        {
+          "station": "Higashi-Narita",
+          "lineId": "KeiseiHigashiNarita",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Higashi-Narita",
+          "lineId": "Keisei",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Airport-Terminal-2",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        },
+        {
+          "station": "Higashi-Narita",
+          "lineId": "NaritaAirportBranch",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Airport-Terminal-2",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        },
+        {
+          "station": "Higashi-Narita",
+          "lineId": "NaritaSkyAccess",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Airport-Terminal-2",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "芝山鉄道線",
+        "nameZh": "芝山铁道线",
+        "nameEn": "Shibayama Railway Line",
+        "nameKo": "시바야마 철도선",
+        "color": "#35954a",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "ShibayamaRailway"
+        ],
+        "operatorGroup": "SHIBAYAMA"
+      },
+      "serviceBoundaries": [
+        {
+          "lineId": "KeiseiHigashiNarita",
+          "handoverStations": [
+            "Higashi-Narita"
+          ],
+          "evidence": {
+            "source": "https://www.sibatetu.co.jp/company.html",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Higashi-Narita": [
+              "Shibayama-Chiyoda"
+            ]
+          }
+        }
+      ]
     }
   },
   "name_map": {
@@ -62943,7 +63243,10 @@
     "美留和": "Biruwa",
     "磯分内": "Isobunnai",
     "塘路": "Toro-Hokkaido",
-    "遠矢": "Toya-Kushiro"
+    "遠矢": "Toya-Kushiro",
+    "東成田": "Higashi-Narita",
+    "东成田": "Higashi-Narita",
+    "芝山千代田": "Shibayama-Chiyoda"
   },
   "stationLines": {
     "Omiya": [
@@ -65045,7 +65348,8 @@
       "Keisei"
     ],
     "Keisei-Narita": [
-      "Keisei"
+      "Keisei",
+      "KeiseiHigashiNarita"
     ],
     "Airport-Terminal-2": [
       "Keisei",
@@ -78516,6 +78820,13 @@
     ],
     "Toya-Kushiro": [
       "SenmoMain"
+    ],
+    "Higashi-Narita": [
+      "KeiseiHigashiNarita",
+      "ShibayamaRailway"
+    ],
+    "Shibayama-Chiyoda": [
+      "ShibayamaRailway"
     ]
   },
   "lineStationOrder": {
@@ -84903,6 +85214,14 @@
       "Misaki-Hokkaido": 2,
       "Bokoi": 3,
       "Muroran": 4
+    },
+    "KeiseiHigashiNarita": {
+      "Keisei-Narita": 0,
+      "Higashi-Narita": 1
+    },
+    "ShibayamaRailway": {
+      "Higashi-Narita": 0,
+      "Shibayama-Chiyoda": 1
     }
   },
   "line_types": {
@@ -84966,7 +85285,9 @@
     "Yodo": "local",
     "Uchiko": "local",
     "ChitoseAirportBranch": "local",
-    "MuroranBranch": "local"
+    "MuroranBranch": "local",
+    "KeiseiHigashiNarita": "local",
+    "ShibayamaRailway": "local"
   },
   "through_fallback": {
     "SotetsuDirect": {

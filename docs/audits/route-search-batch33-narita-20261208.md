@@ -1,0 +1,7 @@
+# 第33批（第一阶段）：京成东成田线与芝山铁道线
+
+基线 a7e6dd1db3af83f2a03f78c971f37e73323a38bb。新增2个独立canonical线路、2个车站ID（既有京成成田复用），305线4707站。兵库JR柴山保持原样。四语、站点与线路索引、在线/离线生成副本和七页加载器指纹同步。未把东成田并入空港第2ビル。
+
+官方站点/运营关系：https://www.keisei.co.jp/keisei/tetudou/accessj/higashi-narita.php 、https://www.sibatetu.co.jp/company.html 、https://www.sibatetu.co.jp/schedule.html 。芝山站表页面本次读取标注2025-12-13改正，不能当2026年12月现行班次。京成成田—东成田—芝山千代田拓扑参考6/4分钟为估计，不是日期核验到发时刻；参考 https://www.jorudan.co.jp/norikae/route/%E4%BA%AC%E6%88%90%E7%94%B0_%E8%8A%9D%E5%B1%B1%E5%8D%83%E4%BB%A3%E7%94%B0.html 。坐标采用MapFan站点代表坐标（https://mapfan.com/directions/points/35.770132817322%2C140.38725065196%2C%E6%9D%B1%E6%88%90%E7%94%B0%E9%A7%85%EF%BC%88%E4%BA%AC%E6%88%90%E6%9C%AC%E7%B7%9A%EF%BC%89%2CSCH%2CJ%2C3W7%2C/35.754135944981%2C140.39941528133%2C%E8%8A%9D%E5%B1%B1%E5%8D%83%E4%BB%A3%E7%94%B0%E9%A7%85%EF%BC%88%E8%8A%9D%E5%B1%B1%E9%89%84%E9%81%93%E7%B7%9A%EF%BC%89%2CSCH%2CJ%2CGQT%2C/types/walk/settings/now%2C4%2C101）。京成成田本线西侧到东成田线为候选直通边界，东成田为京成/芝山共用站；实际日期及同车连续性仍须时刻表验证。机场第二航站楼仅通过站外步行连接（https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php ，https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf；芝山官方500m公告 https://www.sibatetu.co.jp/news/2026/06/post-561.html），10分钟为参考。芝山普通成人220円但不接受交通系IC，暂不接入运价模块。展示色为暂用色，无图标不冒用其他线路图。
+
+新增真实canonical双向拓扑与步行边隔离回归。舞滨单轨下一阶段须单向环线和站点校验。未修改生产SQL、未部署、未创建PR或新分支，未合并main。

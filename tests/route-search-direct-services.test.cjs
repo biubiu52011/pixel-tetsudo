@@ -197,3 +197,29 @@ test('offline GTFS audit respects dates, exceptions, extended clocks and never a
   fs.writeFileSync(crosswalk,JSON.stringify({a:'A'}));r=audit('2026-12-08',2);assert.deepEqual(r.missing_stop_ids,['b']);assert.equal(r.validated_trip_count,0);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+test('第33批成田支线：真实canonical站序与双向拓扑、独立机场站点',()=>{
+ const data=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8'));
+ const i18n=JSON.parse(fs.readFileSync('data/core/station_i18n.json','utf8'));
+ const lines=data.lines;
+ assert.deepEqual(lines.KeiseiHigashiNarita.stations,['Keisei-Narita','Higashi-Narita']);
+ assert.deepEqual(lines.ShibayamaRailway.stations,['Higashi-Narita','Shibayama-Chiyoda']);
+ assert.equal(i18n['Higashi-Narita'].ja,'東成田');
+ assert.equal(i18n['Shibayama-Chiyoda'].ja,'芝山千代田');
+ assert.notDeepEqual(data.stations['Higashi-Narita'],data.stations['Airport-Terminal-2']);
+ assert.equal(data.stationLines['Higashi-Narita'].length,2);
+ assert.equal(lines.Keisei.stations.includes('Higashi-Narita'),false);
+ assert.equal(lines.ShibayamaRailway.stations.includes('Shibayama'),false);
+ assert.equal(lines.KeiseiHigashiNarita.transferStations.find(t=>t.toStation==='Airport-Terminal-2').type,'out');
+ const window={STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,RuntimeConfig:{},
+ RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data,getLineDurations:id=>lines[id]?.durations||[]}};
+ vm.runInContext(fs.readFileSync('js/route-search.js','utf8'),vm.createContext({window,console}));
+ for(const [a,b] of [['Keisei-Narita','Higashi-Narita'],['Higashi-Narita','Shibayama-Chiyoda'],['Keisei-Narita','Shibayama-Chiyoda']]){
+   for(const [from,to] of [[a,b],[b,a]]){
+     const r=window.RouteSearch.findRoute(from,to,'combo');
+     assert.ok(r,from+' to '+to);assert.equal(r.path[0],from);assert.equal(r.path.at(-1),to);
+   }
+ }
+ const graph=window.RouteSearch.buildStationGraph();
+ assert.equal(graph.get('Higashi-Narita').has('Airport-Terminal-2'),false);
+});
