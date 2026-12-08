@@ -1185,7 +1185,7 @@
     if((line.topologyBreaks||[]).some(function(e){return p.some(function(st,i){return (e.from===st&&e.to===p[i+1])||(e.to===st&&e.from===p[i+1]);});}))return null;
     return p;
   }
-  function keikyuOrdinaryFare(segments,schedule){
+  function keikyuOrdinaryFare(segments,schedule,verifiedHit){
     if(!schedule||schedule.complete!==true)return null;
     var rides=segments.map(function(s,i){return {s:s,i:i};}).filter(function(v){return v.s&&v.s.type==='ride';});
     if(!rides.length)return null;
@@ -1195,7 +1195,7 @@
       i<=first.i||i>=last.i)));}))return null;
     for(var n=0;n<rides.length;n++){
       var v=rides[n],s=v.s,hit=schedule.times&&schedule.times[v.i],ids=s.sourceLineIds||[s.lineId];
-      if(!keikyuOrdinaryHit(hit,s)||!Array.isArray(ids)||!ids.length||ids[0]!==s.lineId||
+      if(!(verifiedHit||keikyuOrdinaryHit)(hit,s)||!Array.isArray(ids)||!ids.length||ids[0]!==s.lineId||
         new Set(ids).size!==ids.length||s.stationPath)return null;
       if(n){
         var tx=segments[v.i-1],prev=previous.s,pid=prev.arrivalLineId||prev.lineId;
@@ -1232,6 +1232,38 @@
     return {segmentIndex:first.i,segmentIndices:rides.map(function(v){return v.i;}),lineId:first.s.lineId,operator:'Keikyu',
       cash:r[2],ic:r[3],distanceKm:km10/10,source:KEIKYU_CASH_SOURCE,icSource:KEIKYU_IC_SOURCE,
       distanceSource:KEIKYU_KM_SOURCE,effectiveFrom:'2023-10-01',checkedOn:'2026-12-08'};
+  }
+  // Mandatory Wing Ticket is distinct from optional Wing Seat on ordinary 快特.
+  // Price only a single date-verified Wing ride using the existing exact OD and
+  // topology gates. Mixed journeys and unknown base fares remain unknown.
+  var KEIKYU_WING_SOURCE='https://kquick.keikyu.co.jp/pc/guide';
+  var KEIKYU_WING_RULE='https://keikyufaq.fastcloud.jp/fa/keikyucall/web/knowledge774.html';
+  var WING_MORNING_BOARD=['Miura-Kaigan','Yokosuka-Chuo','Kanazawa-Bunko','Kamiooka'];
+  var WING_EVENING_BOARD=['Shinagawa','Keikyu-Kamata','Keikyu-Kawasaki','Yokohama'];
+  var WING_EVENING_FREE=['Kamiooka','Kanazawa-Bunko','Kanazawa-Hakkei','Yokosuka-Chuo','Horinouchi','Shin-Otsu','Kita-Kurihama','Keikyu-Kurihama','YRP-Nohbi','Keikyu-Nagasawa','Tsukui-Hama','Miura-Kaigan','Misasaki-Guchi'];
+  function keikyuWingFare(segments,schedule){
+    if(!schedule||schedule.complete!==true)return null;
+    var rides=segments.map(function(s,i){return {s:s,i:i};}).filter(function(v){return v.s&&v.s.type==='ride';});
+    if(rides.length!==1)return null;
+    var v=rides[0],s=v.s,hit=schedule.times&&schedule.times[v.i];
+    if(!hit||hit.dateVerified!==true||!/^odpt\.TrainType:Keikyu\.(MorningWing|EveningWing)$/.test(hit.trainType||''))return null;
+    var a=s.fromStation,b=s.toStation,fee=null;
+    var morning=hit.trainType==='odpt.TrainType:Keikyu.MorningWing';
+    if(morning){
+      if(WING_MORNING_BOARD.includes(a)&&['Shinagawa','Sengakuji'].includes(b))fee=300;
+      else if(a==='Shinagawa'&&b==='Sengakuji')fee=0;
+    }else{
+      if(WING_EVENING_BOARD.includes(a)&&WING_EVENING_FREE.includes(b))fee=300;
+      else if(WING_EVENING_FREE.indexOf(a)>=0&&WING_EVENING_FREE.indexOf(b)>WING_EVENING_FREE.indexOf(a))fee=0;
+    }
+    if(fee===null)return null;
+    var ids=s.sourceLineIds||[s.lineId];
+    if(!ids.every(function(id){return id==='Keikyu'||id==='KeikyuKurihama';}))return null;
+    var base=keikyuOrdinaryFare(segments,schedule,function(h){return h===hit;});
+    if(!base)return null;
+    return Object.assign({},base,{baseCash:base.cash,baseIc:base.ic,cash:base.cash+fee,ic:base.ic+fee,
+      supplement:fee,supplementSource:KEIKYU_WING_SOURCE,supplementRuleSource:KEIKYU_WING_RULE,
+      passengerServiceName:morning?'Morning Wing':'Evening Wing'});
   }
   // First independently published airport connection OD. Airport
   // connection special discount was abolished 2023-10-01. Do not extend
@@ -1274,6 +1306,8 @@
     if(!Array.isArray(segments))return {complete:false,cash:null,ic:null,items:[],unknown:0};
     var airport=keikyuToeiAirportFare(segments,schedule);
     if(airport)return airport;
+    var wing=keikyuWingFare(segments,schedule);
+    if(wing)return {complete:true,cash:wing.cash,ic:wing.ic,items:[wing],unknown:0};
     var keikyu=keikyuOrdinaryFare(segments,schedule);
     if(keikyu)return {complete:true,cash:keikyu.cash,ic:keikyu.ic,items:[keikyu],unknown:0};
     var hokuso=hokusoFare(segments,schedule);
