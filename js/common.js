@@ -74,6 +74,8 @@
       "WataraseKeikokuRailway", "MokaRailway", "KashimaRinkai",
       "JoshinElectricRailway", "ChoshiElectricRailway",
       "IzuHakone", "Ryutetsu", "OdakyuHakone", "Yamaman", "Hokuso", "Izukyu",
+      "ShibayamaRailway", "MaihamaResortLine", "KantoRailway", "KominatoRailway",
+      "YaganRailway", "Jomo", "AizuRailway",
       // Private Rail
       "Keio", "Odakyu", "Seibu", "Tobu", "Tokyu",
       "Keikyu", "Keisei", "Sotetsu", "EnoshimaElectric", "FujisanrokuElectricRailway",
