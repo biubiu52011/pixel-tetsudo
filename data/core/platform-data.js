@@ -420,6 +420,17 @@ window.PLATFORM_DATA = {
   // ===== 埼京線（大崎@0 → 大宮@18；南行=大崎方面=站序降序-1） =====
   "SaikyoKawagoe": {
     // Published station direction evidence; no unnumbered or variable platform guesses.
+    "Itabashi": { "1": "1", "-1": "2" }, // https://eki-ev.com/lines/jr-saikyo/
+    "Jujo": { "1": "1", "-1": "2" }, // https://eki-ev.com/lines/jr-saikyo/
+    "Kita-Akabane": { "1": "2", "-1": "1" }, // https://eki-ev.com/lines/jr-saikyo/
+    "Ukimafunado": { "1": "2", "-1": "1" }, // https://eki-ev.com/lines/jr-saikyo/
+    "Toda-Koen": { "1": "2", "-1": "1" }, // https://eki-ev.com/lines/jr-saikyo/
+    "Toda": { "1": "2", "-1": "1" }, // https://eki-ev.com/lines/jr-saikyo/
+    "Kita-Toda": { "1": "2", "-1": "1" }, // https://eki-ev.com/lines/jr-saikyo/
+    "Naka-Urawa": { "1": "2", "-1": "1" }, // https://eki-ev.com/lines/jr-saikyo/
+    "Minami-Yono": { "1": "2", "-1": "1" }, // https://eki-ev.com/lines/jr-saikyo/
+    "Yono-Hommachi": { "1": "2", "-1": "1" }, // https://eki-ev.com/lines/jr-saikyo/
+    "Kita-Yono": { "1": "2", "-1": "1" }, // https://eki-ev.com/lines/jr-saikyo/
     "Nisshin": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/ja-saikyo-kawagoehome-all-info/
     "Nishi-Omiya": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/nishiomiya-kawagoe-saikyohome-info/
     "Sashiogi": { "1": "1", "-1": "2" }, // https://wadattsu261.com/content/sashiogi-kawagoe-saikyohome-info/
@@ -427,10 +438,10 @@ window.PLATFORM_DATA = {
     "Osaki": { "1": "6・7" },                // 北行（新宿・池袋・赤羽・大宮）6・7（主に6番線）
     "Ebisu": { "1": "3", "-1": "4" },        // 北行（新宿・池袋・大宮）3 / 南行（大崎・りんかい線・相鉄線方面）4
     "Shibuya": { "1": "3", "-1": "4" },      // 北行（新宿・池袋・赤羽・大宮）3 / 南行（恵比寿・大崎・相鉄線方面）4
-    "Shinjuku": { "1": "3", "-1": "1・2" },  // 北行（池袋・大宮・川越）当駅始発 主に3番線 / 南行（渋谷・大崎・相鉄線方面）1・2
+    "Shinjuku": { "-1": "1・2" }, // 北行3・4番線のため固定番号なし。https://wadattsu261.com/content/shinjuku-saikyohome-info/
     "Ikebukuro": { "1": "4", "-1": "1" },    // 北行（赤羽・武蔵浦和・大宮・川越）4 / 南行（新宿・渋谷・大崎）1
-    "Akabane": { "1": "6" }                  // 北行（武蔵浦和・大宮・川越）6
-    ,"Musashi-Urawa": { "1": "6", "-1": "3" } // 北行（大宮・川越）6 / 南行（池袋・新宿・大崎・相鉄線方面）3（4・5は待避/当駅始発）
+    "Akabane": { "1": "8", "-1": "7" } // https://wadattsu261.com/content/akabane-saikyohome-info/
+    // 武蔵浦和は北行5・6、南行3・4番線のため固定番号なし。https://wadattsu261.com/content/musashiurawa-saikyohome-info/
   },
   // ===== 湘南新宿ライン（大宮@0 → 小田原@23；南行=横浜・小田原方面=站序升序1） =====
   "ShonanShinjuku": {
@@ -534,6 +545,7 @@ window.PLATFORM_DATA = {
   },
   "Hachiko": {
     // 高麗川は高崎方面のみ固定。八王子方面は1・3番線のため未収録。
+    "Hakonegasaki": { "1": "2" }, // 八王子方面は折返し列車のため固定番号なし。https://ja.wikipedia.org/wiki/箱根ケ崎駅
     "Komagawa": { "1": "2" }, // https://www.wikizero.net/wiki/ja/%E9%AB%98%E9%BA%97%E5%B7%9D%E9%A7%85
     // 小川町（埼玉）は折返し発車で番線変動があるため固定番号を収録しない。
     // https://so4338new.blogspot.com/2023/12/blog-post_2.html
@@ -570,7 +582,7 @@ window.PLATFORM_DATA = {
     "Ishigamimae": { "1": "1", "-1": "1" }, // https://nazoaruki.com/eki/eki.php?e=ishigamimae
     "Ikusabata": { "1": "1", "-1": "1" }, // https://nazoaruki.com/eki/eki.php?e=ikusabata
     "Sawai": { "1": "1", "-1": "1" }, // https://nazoaruki.com/eki/eki.php?e=sawai
-    "Mitake": { "1": "1", "-1": "2" }, // https://nazoaruki.com/eki/eki.php?e=mitake
+    "Mitake": { "1": "1" }, // 青梅方面は折返し列車の1番線発車もあるため固定番号なし。https://nazoaruki.com/eki/eki.php?e=mitake
     "Kawai": { "1": "1", "-1": "1" }, // https://nazoaruki.com/eki/eki.php?e=kawai
     "Furusato": { "1": "1", "-1": "2" }, // https://zh.wikipedia.org/wiki/古里站_(東京都)
     "Hatonosu": { "1": "1", "-1": "2" }, // https://transit.yahoo.co.jp/station/22908
