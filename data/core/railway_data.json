@@ -18669,6 +18669,102 @@
     "Tokyo-DisneySea": {
       "lat": 35.627235,
       "lng": 139.88949
+    },
+    "Nishi-Toride": {
+      "lat": 35.908656,
+      "lng": 140.059394
+    },
+    "Terahara": {
+      "lat": 35.911972,
+      "lng": 140.054514
+    },
+    "Shin-Toride": {
+      "lat": 35.917483,
+      "lng": 140.042828
+    },
+    "Yumemino": {
+      "lat": 35.921128,
+      "lng": 140.034789
+    },
+    "Inatoi": {
+      "lat": 35.926397,
+      "lng": 140.022436
+    },
+    "Togashira": {
+      "lat": 35.929325,
+      "lng": 140.014092
+    },
+    "Minami-Moriya": {
+      "lat": 35.934244,
+      "lng": 140.002103
+    },
+    "Shin-Moriya": {
+      "lat": 35.966525,
+      "lng": 139.985739
+    },
+    "Kokinu": {
+      "lat": 35.981183,
+      "lng": 139.983211
+    },
+    "Mitsukaido": {
+      "lat": 36.018347,
+      "lng": 139.991967
+    },
+    "Kita-Mitsukaido": {
+      "lat": 36.032086,
+      "lng": 139.992808
+    },
+    "Nakatsuma": {
+      "lat": 36.047228,
+      "lng": 139.990544
+    },
+    "Mitsuma": {
+      "lat": 36.073875,
+      "lng": 139.982758
+    },
+    "Minami-Ishige": {
+      "lat": 36.102411,
+      "lng": 139.973856
+    },
+    "Ishige": {
+      "lat": 36.117228,
+      "lng": 139.974133
+    },
+    "Tamamura": {
+      "lat": 36.1356,
+      "lng": 139.969839
+    },
+    "Sodo": {
+      "lat": 36.154022,
+      "lng": 139.970425
+    },
+    "Daiho": {
+      "lat": 36.203089,
+      "lng": 139.970328
+    },
+    "Tobanoe": {
+      "lat": 36.223244,
+      "lng": 139.976425
+    },
+    "Kurogo": {
+      "lat": 36.247397,
+      "lng": 139.975139
+    },
+    "Otago": {
+      "lat": 36.278242,
+      "lng": 139.959636
+    },
+    "Kantetsu-Sanuki": {
+      "lat": 35.929342,
+      "lng": 140.138208
+    },
+    "Ireji": {
+      "lat": 35.919106,
+      "lng": 140.157106
+    },
+    "Kantetsu-Ryugasaki": {
+      "lat": 35.908492,
+      "lng": 140.179253
     }
   },
   "lines": {
@@ -20956,6 +21052,23 @@
           "toStation": "Matsudo",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Toride",
+          "lineId": "KantetsuJoso",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
+        },
+        {
+          "station": "Ryugasaki",
+          "lineId": "KantetsuRyugasaki",
+          "type": "out",
+          "note": "徒歩約3分",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/",
+          "toStation": "Kantetsu-Sanuki",
+          "walkMinutesApprox": 3,
+          "walkingEvidenceUrl": "https://www.navitime.co.jp/transfer/searchlist?defaultCondition=0&dnvStationCode=00009751&orvStationCode=00002770"
         }
       ],
       "nameZh": "常磐快速线",
@@ -23346,6 +23459,13 @@
           "type": "out",
           "note": "",
           "toStation": "RYT-Koya"
+        },
+        {
+          "station": "Toride",
+          "lineId": "KantetsuJoso",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
         }
       ],
       "nameZh": "常磐缓行线",
@@ -35769,6 +35889,13 @@
           "lineId": "JobanMain",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Shimodate",
+          "lineId": "KantetsuJoso",
+          "type": "in",
+          "note": "改札経路未確認",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/"
         }
       ],
       "nameZh": "水户线",
@@ -39903,6 +40030,13 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.mir.co.jp/route_map/akihabara/"
+        },
+        {
+          "station": "Moriya",
+          "lineId": "KantetsuJoso",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/"
         }
       ],
       "nameZh": "筑波快线",
@@ -44651,6 +44785,23 @@
           "lineId": "OaraiKashima",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Toride",
+          "lineId": "KantetsuJoso",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
+        },
+        {
+          "station": "Ryugasaki",
+          "lineId": "KantetsuRyugasaki",
+          "type": "out",
+          "note": "徒歩約3分",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/",
+          "toStation": "Kantetsu-Sanuki",
+          "walkMinutesApprox": 3,
+          "walkingEvidenceUrl": "https://www.navitime.co.jp/transfer/searchlist?defaultCondition=0&dnvStationCode=00009751&orvStationCode=00002770"
         }
       ],
       "nameZh": "常磐线",
@@ -58017,7 +58168,15 @@
       ],
       "durations": [],
       "throughServices": [],
-      "transferStations": [],
+      "transferStations": [
+        {
+          "station": "Shimodate",
+          "lineId": "KantetsuJoso",
+          "type": "in",
+          "note": "改札経路未確認",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/"
+        }
+      ],
       "presentation": {
         "code": "",
         "nameJa": "真岡線",
@@ -59316,6 +59475,168 @@
         "Tokyo-DisneySea"
       ],
       "serviceCircular": true
+    },
+    "KantetsuJoso": {
+      "name": "常総線",
+      "nameJa": "常総線",
+      "nameZh": "常总线",
+      "nameKo": "조소선",
+      "nameEn": "Joso Line",
+      "operator": "KantoRailway",
+      "code": "",
+      "color": "#377f72",
+      "region": "Ibaraki Area",
+      "type": "straight",
+      "image": "",
+      "branchOf": null,
+      "stations": [
+        "Toride",
+        "Nishi-Toride",
+        "Terahara",
+        "Shin-Toride",
+        "Yumemino",
+        "Inatoi",
+        "Togashira",
+        "Minami-Moriya",
+        "Moriya",
+        "Shin-Moriya",
+        "Kokinu",
+        "Mitsukaido",
+        "Kita-Mitsukaido",
+        "Nakatsuma",
+        "Mitsuma",
+        "Minami-Ishige",
+        "Ishige",
+        "Tamamura",
+        "Sodo",
+        "Shimotsuma",
+        "Daiho",
+        "Tobanoe",
+        "Kurogo",
+        "Otago",
+        "Shimodate"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Toride",
+          "lineId": "Joban",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
+        },
+        {
+          "station": "Toride",
+          "lineId": "JobanLocal",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
+        },
+        {
+          "station": "Toride",
+          "lineId": "JobanMain",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
+        },
+        {
+          "station": "Moriya",
+          "lineId": "TsukubaExpress",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/"
+        },
+        {
+          "station": "Shimodate",
+          "lineId": "Mito",
+          "type": "in",
+          "note": "改札経路未確認",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/"
+        },
+        {
+          "station": "Shimodate",
+          "lineId": "Moka",
+          "type": "in",
+          "note": "改札経路未確認",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/"
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "常総線",
+        "nameZh": "常总线",
+        "nameKo": "조소선",
+        "nameEn": "Joso Line",
+        "color": "#377f72",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "KantetsuJoso"
+        ],
+        "operatorGroup": "KANTO_RAILWAY"
+      }
+    },
+    "KantetsuRyugasaki": {
+      "name": "竜ヶ崎線",
+      "nameJa": "竜ヶ崎線",
+      "nameZh": "龙崎线",
+      "nameKo": "류가사키선",
+      "nameEn": "Ryugasaki Line",
+      "operator": "KantoRailway",
+      "code": "",
+      "color": "#377f72",
+      "region": "Ibaraki Area",
+      "type": "straight",
+      "image": "",
+      "branchOf": null,
+      "stations": [
+        "Kantetsu-Sanuki",
+        "Ireji",
+        "Kantetsu-Ryugasaki"
+      ],
+      "durations": [
+        4,
+        3
+      ],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Kantetsu-Sanuki",
+          "lineId": "Joban",
+          "type": "out",
+          "note": "徒歩約3分",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/",
+          "toStation": "Ryugasaki",
+          "walkMinutesApprox": 3,
+          "walkingEvidenceUrl": "https://www.navitime.co.jp/transfer/searchlist?defaultCondition=0&dnvStationCode=00009751&orvStationCode=00002770"
+        },
+        {
+          "station": "Kantetsu-Sanuki",
+          "lineId": "JobanMain",
+          "type": "out",
+          "note": "徒歩約3分",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/",
+          "toStation": "Ryugasaki",
+          "walkMinutesApprox": 3,
+          "walkingEvidenceUrl": "https://www.navitime.co.jp/transfer/searchlist?defaultCondition=0&dnvStationCode=00009751&orvStationCode=00002770"
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "竜ヶ崎線",
+        "nameZh": "龙崎线",
+        "nameKo": "류가사키선",
+        "nameEn": "Ryugasaki Line",
+        "color": "#377f72",
+        "icon": "",
+        "order": 2,
+        "lineIds": [
+          "KantetsuRyugasaki"
+        ],
+        "operatorGroup": "KANTO_RAILWAY"
+      },
+      "durationTotalMin": 7
     }
   },
   "name_map": {
@@ -63330,7 +63651,32 @@
     "リゾートゲートウェイ・ステーション": "Resort-Gateway",
     "東京ディズニーランド・ステーション": "Tokyo-Disneyland",
     "ベイサイド・ステーション": "Bayside-Station",
-    "東京ディズニーシー・ステーション": "Tokyo-DisneySea"
+    "東京ディズニーシー・ステーション": "Tokyo-DisneySea",
+    "西取手": "Nishi-Toride",
+    "寺原": "Terahara",
+    "新取手": "Shin-Toride",
+    "ゆめみ野": "Yumemino",
+    "稲戸井": "Inatoi",
+    "戸頭": "Togashira",
+    "南守谷": "Minami-Moriya",
+    "新守谷": "Shin-Moriya",
+    "小絹": "Kokinu",
+    "水海道": "Mitsukaido",
+    "北水海道": "Kita-Mitsukaido",
+    "中妻": "Nakatsuma",
+    "三妻": "Mitsuma",
+    "南石下": "Minami-Ishige",
+    "石下": "Ishige",
+    "玉村": "Tamamura",
+    "宗道": "Sodo",
+    "大宝": "Daiho",
+    "騰波ノ江": "Tobanoe",
+    "黒子": "Kurogo",
+    "大田郷": "Otago",
+    "佐貫": "Kantetsu-Sanuki",
+    "入地": "Ireji",
+    "竜ヶ崎": "Kantetsu-Ryugasaki",
+    "下妻": "Shimotsuma"
   },
   "stationLines": {
     "Omiya": [
@@ -63898,7 +64244,8 @@
     "Toride": [
       "Joban",
       "JobanLocal",
-      "JobanMain"
+      "JobanMain",
+      "KantetsuJoso"
     ],
     "Hatchobori": [
       "Keiyo",
@@ -67706,7 +68053,7 @@
       "Mito"
     ],
     "Shimotsuma": [
-      "Mito"
+      "KantetsuJoso"
     ],
     "Niihari": [
       "Mito"
@@ -69484,7 +69831,8 @@
       "TsukubaExpress"
     ],
     "Moriya": [
-      "TsukubaExpress"
+      "TsukubaExpress",
+      "KantetsuJoso"
     ],
     "Banpaku-Kinen-Kouen": [
       "TsukubaExpress"
@@ -77799,7 +78147,9 @@
       "WataraseKeikoku"
     ],
     "Shimodate": [
-      "Moka"
+      "Moka",
+      "Mito",
+      "KantetsuJoso"
     ],
     "MR-Shimodate-Niko-mae": [
       "Moka"
@@ -78923,6 +79273,78 @@
     ],
     "Tokyo-DisneySea": [
       "DisneyResortLine"
+    ],
+    "Nishi-Toride": [
+      "KantetsuJoso"
+    ],
+    "Terahara": [
+      "KantetsuJoso"
+    ],
+    "Shin-Toride": [
+      "KantetsuJoso"
+    ],
+    "Yumemino": [
+      "KantetsuJoso"
+    ],
+    "Inatoi": [
+      "KantetsuJoso"
+    ],
+    "Togashira": [
+      "KantetsuJoso"
+    ],
+    "Minami-Moriya": [
+      "KantetsuJoso"
+    ],
+    "Shin-Moriya": [
+      "KantetsuJoso"
+    ],
+    "Kokinu": [
+      "KantetsuJoso"
+    ],
+    "Mitsukaido": [
+      "KantetsuJoso"
+    ],
+    "Kita-Mitsukaido": [
+      "KantetsuJoso"
+    ],
+    "Nakatsuma": [
+      "KantetsuJoso"
+    ],
+    "Mitsuma": [
+      "KantetsuJoso"
+    ],
+    "Minami-Ishige": [
+      "KantetsuJoso"
+    ],
+    "Ishige": [
+      "KantetsuJoso"
+    ],
+    "Tamamura": [
+      "KantetsuJoso"
+    ],
+    "Sodo": [
+      "KantetsuJoso"
+    ],
+    "Daiho": [
+      "KantetsuJoso"
+    ],
+    "Tobanoe": [
+      "KantetsuJoso"
+    ],
+    "Kurogo": [
+      "KantetsuJoso"
+    ],
+    "Otago": [
+      "KantetsuJoso"
+    ],
+    "Kantetsu-Sanuki": [
+      "KantetsuRyugasaki"
+    ],
+    "Ireji": [
+      "KantetsuRyugasaki"
+    ],
+    "Kantetsu-Ryugasaki": [
+      "KantetsuRyugasaki"
     ]
   },
   "lineStationOrder": {
@@ -85324,6 +85746,38 @@
       "Tokyo-Disneyland": 1,
       "Bayside-Station": 2,
       "Tokyo-DisneySea": 3
+    },
+    "KantetsuJoso": {
+      "Toride": 0,
+      "Nishi-Toride": 1,
+      "Terahara": 2,
+      "Shin-Toride": 3,
+      "Yumemino": 4,
+      "Inatoi": 5,
+      "Togashira": 6,
+      "Minami-Moriya": 7,
+      "Moriya": 8,
+      "Shin-Moriya": 9,
+      "Kokinu": 10,
+      "Mitsukaido": 11,
+      "Kita-Mitsukaido": 12,
+      "Nakatsuma": 13,
+      "Mitsuma": 14,
+      "Minami-Ishige": 15,
+      "Ishige": 16,
+      "Tamamura": 17,
+      "Sodo": 18,
+      "Shimotsuma": 19,
+      "Daiho": 20,
+      "Tobanoe": 21,
+      "Kurogo": 22,
+      "Otago": 23,
+      "Shimodate": 24
+    },
+    "KantetsuRyugasaki": {
+      "Kantetsu-Sanuki": 0,
+      "Ireji": 1,
+      "Kantetsu-Ryugasaki": 2
     }
   },
   "line_types": {
@@ -85390,7 +85844,9 @@
     "MuroranBranch": "local",
     "KeiseiHigashiNarita": "local",
     "ShibayamaRailway": "local",
-    "DisneyResortLine": "local"
+    "DisneyResortLine": "local",
+    "KantetsuJoso": "local",
+    "KantetsuRyugasaki": "local"
   },
   "through_fallback": {
     "SotetsuDirect": {

@@ -35211,5 +35211,149 @@
     "zh": "东京迪士尼海洋站",
     "ko": "도쿄 디즈니씨 스테이션",
     "en": "Tokyo DisneySea Station"
+  },
+  "Nishi-Toride": {
+    "ja": "西取手",
+    "zh": "西取手",
+    "ko": "니시토리데",
+    "en": "Nishi Toride"
+  },
+  "Terahara": {
+    "ja": "寺原",
+    "zh": "寺原",
+    "ko": "테라하라",
+    "en": "Terahara"
+  },
+  "Shin-Toride": {
+    "ja": "新取手",
+    "zh": "新取手",
+    "ko": "신토리데",
+    "en": "Shin Toride"
+  },
+  "Yumemino": {
+    "ja": "ゆめみ野",
+    "zh": "梦见野",
+    "ko": "유메미노",
+    "en": "Yumemino"
+  },
+  "Inatoi": {
+    "ja": "稲戸井",
+    "zh": "稻户井",
+    "ko": "이나토이",
+    "en": "Inatoi"
+  },
+  "Togashira": {
+    "ja": "戸頭",
+    "zh": "户头",
+    "ko": "토가시라",
+    "en": "Togashira"
+  },
+  "Minami-Moriya": {
+    "ja": "南守谷",
+    "zh": "南守谷",
+    "ko": "미나미모리야",
+    "en": "Minami Moriya"
+  },
+  "Shin-Moriya": {
+    "ja": "新守谷",
+    "zh": "新守谷",
+    "ko": "신모리야",
+    "en": "Shin Moriya"
+  },
+  "Kokinu": {
+    "ja": "小絹",
+    "zh": "小绢",
+    "ko": "코키누",
+    "en": "Kokinu"
+  },
+  "Mitsukaido": {
+    "ja": "水海道",
+    "zh": "水海道",
+    "ko": "미츠카이도",
+    "en": "Mitsukaido"
+  },
+  "Kita-Mitsukaido": {
+    "ja": "北水海道",
+    "zh": "北水海道",
+    "ko": "키타미츠카이도",
+    "en": "Kita Mitsukaido"
+  },
+  "Nakatsuma": {
+    "ja": "中妻",
+    "zh": "中妻",
+    "ko": "나카츠마",
+    "en": "Nakatsuma"
+  },
+  "Mitsuma": {
+    "ja": "三妻",
+    "zh": "三妻",
+    "ko": "미츠마",
+    "en": "Mitsuma"
+  },
+  "Minami-Ishige": {
+    "ja": "南石下",
+    "zh": "南石下",
+    "ko": "미나미이시게",
+    "en": "Minami Ishige"
+  },
+  "Ishige": {
+    "ja": "石下",
+    "zh": "石下",
+    "ko": "이시게",
+    "en": "Ishige"
+  },
+  "Tamamura": {
+    "ja": "玉村",
+    "zh": "玉村",
+    "ko": "타마무라",
+    "en": "Tamamura"
+  },
+  "Sodo": {
+    "ja": "宗道",
+    "zh": "宗道",
+    "ko": "소도",
+    "en": "Sodo"
+  },
+  "Daiho": {
+    "ja": "大宝",
+    "zh": "大宝",
+    "ko": "다이호",
+    "en": "Daiho"
+  },
+  "Tobanoe": {
+    "ja": "騰波ノ江",
+    "zh": "腾波之江",
+    "ko": "토바노에",
+    "en": "Tobanoe"
+  },
+  "Kurogo": {
+    "ja": "黒子",
+    "zh": "黑子",
+    "ko": "쿠로고",
+    "en": "Kurogo"
+  },
+  "Otago": {
+    "ja": "大田郷",
+    "zh": "大田乡",
+    "ko": "오타고",
+    "en": "Otago"
+  },
+  "Kantetsu-Sanuki": {
+    "ja": "佐貫",
+    "zh": "佐贯",
+    "ko": "사누키",
+    "en": "Sanuki"
+  },
+  "Ireji": {
+    "ja": "入地",
+    "zh": "入地",
+    "ko": "이레지",
+    "en": "Ireji"
+  },
+  "Kantetsu-Ryugasaki": {
+    "ja": "竜ヶ崎",
+    "zh": "龙崎",
+    "ko": "류가사키",
+    "en": "Ryugasaki"
   }
 }

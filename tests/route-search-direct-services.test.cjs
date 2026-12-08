@@ -280,3 +280,36 @@ test('第33批舞滨单轨：canonical四站12有向OD及JR站外联络',()=>{
  const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));
  assert.deepEqual(compact.lines[id],lines[id]);assert.deepEqual(JSON.parse(fs.readFileSync('data/core/station_i18n.compact.json','utf8'))[ids[0]],i18n[ids[0]]);
 });
+
+test('第34批关东铁道：25+3站正式站序、独立龙崎站、双向可达与接续',()=>{
+ const data=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8')),lines=data.lines;
+ const i18n=JSON.parse(fs.readFileSync('data/core/station_i18n.json','utf8'));
+ const expected={KantetsuJoso:['Toride','Nishi-Toride','Terahara','Shin-Toride','Yumemino','Inatoi','Togashira','Minami-Moriya','Moriya','Shin-Moriya','Kokinu','Mitsukaido','Kita-Mitsukaido','Nakatsuma','Mitsuma','Minami-Ishige','Ishige','Tamamura','Sodo','Shimotsuma','Daiho','Tobanoe','Kurogo','Otago','Shimodate'],KantetsuRyugasaki:['Kantetsu-Sanuki','Ireji','Kantetsu-Ryugasaki']};
+ const window={STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,RuntimeConfig:{},RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data,getLineDurations:id=>lines[id]?.durations||[]}};
+ vm.runInContext(fs.readFileSync('js/route-search.js','utf8'),vm.createContext({window,console}));
+ const api=window.RouteSearch,g=api.buildStationGraph();
+ for(const [id,ids] of Object.entries(expected)){
+   assert.deepEqual(lines[id].stations,ids);assert.equal(lines[id].operator,'KantoRailway');assert.deepEqual(lines[id].throughServices,[]);
+   for(const [n,st]of ids.entries()){
+     assert.equal(data.lineStationOrder[id][st],n);assert.ok(data.stationLines[st].includes(id));assert.ok(Number.isFinite(data.stations[st].lat));assert.ok(['ja','zh','ko','en'].every(k=>i18n[st][k]));
+     if(n){assert.ok(g.get(st).has(ids[n-1]));assert.ok(g.get(ids[n-1]).has(st));}
+   }
+   for(const [a,b]of [[ids[0],ids.at(-1)],[ids.at(-1),ids[0]]]){
+      const r=api.findRoute(a,b,'combo');assert.ok(r,a+'→'+b);
+      assert.ok(r.routeSegments.some(s=>s.type==='ride'&&s.lineId===id));
+   }
+ }
+ assert.deepEqual(data.stationLines.Shimotsuma,['KantetsuJoso']);
+ assert.ok(data.stationLines.Shimodate.includes('Mito'));
+ assert.equal(lines.Mito.stations.includes('Shimotsuma'),false);
+ assert.notEqual(data.name_map['竜ヶ崎'],data.name_map['龍ケ崎市']);
+ assert.equal(g.get('Ryugasaki').has('Kantetsu-Sanuki'),false);
+ for(const [a,b] of [['Ryugasaki','Kantetsu-Ryugasaki'],['Kantetsu-Ryugasaki','Ryugasaki']]){
+   const r=api.findRoute(a,b,'combo');assert.ok(r,a+'→'+b);
+   const walk=r.routeSegments.find(s=>s.endpointWalk);assert.ok(walk);assert.equal(walk.walking,true);assert.equal(walk.walkingDuration,3);assert.equal(walk.through,false);
+ }
+ for(const [st,other] of [['Toride','Joban'],['Moriya','TsukubaExpress'],['Shimodate','Mito'],['Shimodate','Moka']]){
+    assert.ok(lines.KantetsuJoso.transferStations.some(t=>t.station===st&&t.lineId===other));
+    assert.ok(lines[other].transferStations.some(t=>t.station===st&&t.lineId==='KantetsuJoso'));
+ }
+});
