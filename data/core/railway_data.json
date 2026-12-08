@@ -18829,6 +18829,38 @@
     "Yoro-Keikoku": {
       "lat": 35.266409,
       "lng": 140.159382
+    },
+    "Ryuokyo": {
+      "lat": 36.860889,
+      "lng": 139.718583
+    },
+    "Kawaji-Onsen": {
+      "lat": 36.884056,
+      "lng": 139.703778
+    },
+    "Kawaji-Yumoto": {
+      "lat": 36.895167,
+      "lng": 139.702778
+    },
+    "Yunishigawa-Onsen": {
+      "lat": 36.929472,
+      "lng": 139.68825
+    },
+    "Nakamiyori-Onsen": {
+      "lat": 36.985306,
+      "lng": 139.698972
+    },
+    "Kamimiyori-Shiobara-Onsenguchi": {
+      "lat": 37.014361,
+      "lng": 139.727194
+    },
+    "Ojika-Kogen": {
+      "lat": 37.047861,
+      "lng": 139.723861
+    },
+    "Aizu-Kogen-Ozeguchi": {
+      "lat": 37.090028,
+      "lng": 139.705111
     }
   },
   "lines": {
@@ -36180,9 +36212,18 @@
         4
       ],
       "throughServices": [
-        "TobuNikko"
+        "TobuNikko",
+        "YaganAizuKinugawa"
       ],
-      "transferStations": [],
+      "transferStations": [
+        {
+          "station": "Shin-Fujiwara",
+          "lineId": "YaganAizuKinugawa",
+          "type": "in",
+          "note": "接続駅・直通列車あり",
+          "evidenceUrl": "https://www.yagan.co.jp/eki/"
+        }
+      ],
       "nameZh": "鬼怒川线",
       "nameKo": "키누가와선",
       "presentation": {
@@ -36209,6 +36250,22 @@
           "evidence": {
             "source": "https://www.tobu.co.jp/pdf/timetable/time-table_01_kudari.pdf?202603=",
             "confidence": "HIGH"
+          }
+        },
+        {
+          "lineId": "YaganAizuKinugawa",
+          "handoverStations": [
+            "Shin-Fujiwara"
+          ],
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://www.city.nikko.lg.jp/kurashi_tetsuzuki/bus_kokyokotsu/4/10745.html",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Shin-Fujiwara": [
+              "Kinugawa-Koen"
+            ]
           }
         }
       ],
@@ -59919,6 +59976,81 @@
         "operatorGroup": "KOMINATO_RAILWAY"
       },
       "timetableDataStatus": "station_topology_only"
+    },
+    "YaganAizuKinugawa": {
+      "name": "会津鬼怒川線",
+      "nameJa": "会津鬼怒川線",
+      "nameEn": "Aizu Kinugawa Line",
+      "nameZh": "会津鬼怒川线",
+      "nameKo": "아이즈키누가와선",
+      "code": "",
+      "operator": "YaganRailway",
+      "color": "#9d563b",
+      "region": "Kanto Area",
+      "type": "straight",
+      "image": "",
+      "branchOf": null,
+      "stations": [
+        "Shin-Fujiwara",
+        "Ryuokyo",
+        "Kawaji-Onsen",
+        "Kawaji-Yumoto",
+        "Yunishigawa-Onsen",
+        "Nakamiyori-Onsen",
+        "Kamimiyori-Shiobara-Onsenguchi",
+        "Ojika-Kogen",
+        "Aizu-Kogen-Ozeguchi"
+      ],
+      "durations": [],
+      "throughServices": [
+        "Nikkoku"
+      ],
+      "transferStations": [
+        {
+          "station": "Shin-Fujiwara",
+          "lineId": "Nikkoku",
+          "type": "in",
+          "note": "接続駅・直通列車あり",
+          "evidenceUrl": "https://www.yagan.co.jp/eki/"
+        }
+      ],
+      "serviceBoundaries": [
+        {
+          "lineId": "Nikkoku",
+          "handoverStations": [
+            "Shin-Fujiwara"
+          ],
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://www.city.nikko.lg.jp/kurashi_tetsuzuki/bus_kokyokotsu/4/10745.html",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Shin-Fujiwara": [
+              "Ryuokyo"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "会津鬼怒川線",
+        "nameZh": "会津鬼怒川线",
+        "nameEn": "Aizu Kinugawa Line",
+        "nameKo": "아이즈키누가와선",
+        "color": "#9d563b",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "YaganAizuKinugawa"
+        ],
+        "operatorGroup": "YAGAN_RAILWAY"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "operatingPrefectures": [
+        "Tochigi",
+        "Fukushima"
+      ]
     }
   },
   "name_map": {
@@ -63974,7 +64106,15 @@
     "飯給": "Itabu",
     "月崎": "Tsukizaki",
     "上総大久保": "Kazusa-Okubo",
-    "養老渓谷": "Yoro-Keikoku"
+    "養老渓谷": "Yoro-Keikoku",
+    "龍王峡": "Ryuokyo",
+    "川治温泉": "Kawaji-Onsen",
+    "川治湯元": "Kawaji-Yumoto",
+    "湯西川温泉": "Yunishigawa-Onsen",
+    "中三依温泉": "Nakamiyori-Onsen",
+    "上三依塩原温泉口": "Kamimiyori-Shiobara-Onsenguchi",
+    "男鹿高原": "Ojika-Kogen",
+    "会津高原尾瀬口": "Aizu-Kogen-Ozeguchi"
   },
   "stationLines": {
     "Omiya": [
@@ -68450,7 +68590,8 @@
       "Nikkoku"
     ],
     "Shin-Fujiwara": [
-      "Nikkoku"
+      "Nikkoku",
+      "YaganAizuKinugawa"
     ],
     "Akado-Shogakkomae": [
       "Nippori_Toneri"
@@ -79693,6 +79834,30 @@
     ],
     "Yoro-Keikoku": [
       "KominatoRailway"
+    ],
+    "Ryuokyo": [
+      "YaganAizuKinugawa"
+    ],
+    "Kawaji-Onsen": [
+      "YaganAizuKinugawa"
+    ],
+    "Kawaji-Yumoto": [
+      "YaganAizuKinugawa"
+    ],
+    "Yunishigawa-Onsen": [
+      "YaganAizuKinugawa"
+    ],
+    "Nakamiyori-Onsen": [
+      "YaganAizuKinugawa"
+    ],
+    "Kamimiyori-Shiobara-Onsenguchi": [
+      "YaganAizuKinugawa"
+    ],
+    "Ojika-Kogen": [
+      "YaganAizuKinugawa"
+    ],
+    "Aizu-Kogen-Ozeguchi": [
+      "YaganAizuKinugawa"
     ]
   },
   "lineStationOrder": {
@@ -86146,6 +86311,17 @@
       "Kazusa-Okubo": 15,
       "Yoro-Keikoku": 16,
       "ISU-Kazusa-Nakano": 17
+    },
+    "YaganAizuKinugawa": {
+      "Shin-Fujiwara": 0,
+      "Ryuokyo": 1,
+      "Kawaji-Onsen": 2,
+      "Kawaji-Yumoto": 3,
+      "Yunishigawa-Onsen": 4,
+      "Nakamiyori-Onsen": 5,
+      "Kamimiyori-Shiobara-Onsenguchi": 6,
+      "Ojika-Kogen": 7,
+      "Aizu-Kogen-Ozeguchi": 8
     }
   },
   "line_types": {
@@ -86215,7 +86391,8 @@
     "DisneyResortLine": "local",
     "KantetsuJoso": "local",
     "KantetsuRyugasaki": "local",
-    "KominatoRailway": "local"
+    "KominatoRailway": "local",
+    "YaganAizuKinugawa": "local"
   },
   "through_fallback": {
     "SotetsuDirect": {

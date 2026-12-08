@@ -344,3 +344,37 @@ test('第34批小湊铁道：18站资产登记、现行12站双向可乘拓扑�
  assert.ok(lines[id].transferStations.some(t=>t.station==='ISU-Kazusa-Nakano'&&t.lineId==='Isumi'));
  const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));assert.deepEqual(compact.lines[id],lines[id]);assert.deepEqual(compact.lines.Isumi,lines.Isumi);
 });
+
+test('第34批野岩铁道：九站正式站序、端点双向及新藤原唯一东武接续边界',()=>{
+ const data=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8')),lines=data.lines;
+ const i18n=JSON.parse(fs.readFileSync('data/core/station_i18n.json','utf8'));
+ const id='YaganAizuKinugawa',ids=['Shin-Fujiwara','Ryuokyo','Kawaji-Onsen','Kawaji-Yumoto','Yunishigawa-Onsen','Nakamiyori-Onsen','Kamimiyori-Shiobara-Onsenguchi','Ojika-Kogen','Aizu-Kogen-Ozeguchi'];
+ assert.deepEqual(lines[id].stations,ids);assert.equal(lines[id].operator,'YaganRailway');
+ assert.deepEqual(data.stationLines['Shin-Fujiwara'].slice().sort(),['Nikkoku',id].sort());
+ assert.deepEqual(data.stationLines['Aizu-Kogen-Ozeguchi'],[id]);
+ assert.equal(lines[id].stations.includes('Kinugawa-Onsen'),false);
+ for(const [a,b,neighbor] of [[id,'Nikkoku','Ryuokyo'],['Nikkoku',id,'Kinugawa-Koen']]){
+   const boundary=lines[a].serviceBoundaries.find(x=>x.lineId===b);
+   assert.deepEqual(boundary.handoverStations,['Shin-Fujiwara']);assert.equal(boundary.serviceScope,'timetable_verified_trains_only');
+   assert.deepEqual(boundary.approachStations['Shin-Fujiwara'],[neighbor]);
+   assert.ok(lines[a].transferStations.some(x=>x.station==='Shin-Fujiwara'&&x.lineId===b&&x.type==='in'));
+ }
+ const window={STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,RuntimeConfig:{},RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data,getLineDurations:id=>lines[id]?.durations||[]}};
+ vm.runInContext(fs.readFileSync('js/route-search.js','utf8'),vm.createContext({window,console}));
+ const api=window.RouteSearch,g=api.buildStationGraph();
+ for(const [n,st]of ids.entries()){
+   assert.equal(data.lineStationOrder[id][st],n);assert.ok(data.stationLines[st].includes(id));
+   assert.ok(Number.isFinite(data.stations[st].lat));assert.ok(['ja','zh','ko','en'].every(k=>i18n[st][k]));
+   if(n){assert.ok(g.get(st).has(ids[n-1]));assert.ok(g.get(ids[n-1]).has(st));}
+ }
+ for(const [a,b] of [[ids[0],ids.at(-1)],[ids.at(-1),ids[0]]]){
+   const r=api.findRoute(a,b,'combo');assert.ok(r);assert.equal(JSON.stringify(r.path),JSON.stringify(a===ids[0]?ids:ids.slice().reverse()));assert.equal(r.routeSegments.length,1);
+ }
+ for(const [a,b] of [['Kinugawa-Koen','Ryuokyo'],['Ryuokyo','Kinugawa-Koen']]){
+   const r=api.findRoute(a,b,'combo');assert.ok(r);assert.ok(r.path.includes('Shin-Fujiwara'));
+   assert.ok(r.routeSegments.some(s=>s.type==='ride'&&s.lineId===id));assert.ok(r.routeSegments.some(s=>s.type==='ride'&&s.lineId==='Nikkoku'));
+ }
+ assert.equal(g.get('Kinugawa-Koen').has('Ryuokyo'),false);
+ assert.equal(g.get(ids.at(-1)).size,1);
+ const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));assert.deepEqual(compact.lines[id],lines[id]);
+});
