@@ -18653,6 +18653,22 @@
     "Shibayama-Chiyoda": {
       "lat": 35.754135944981,
       "lng": 140.39941528133
+    },
+    "Resort-Gateway": {
+      "lat": 35.63511,
+      "lng": 139.88495
+    },
+    "Tokyo-Disneyland": {
+      "lat": 35.635845,
+      "lng": 139.878445
+    },
+    "Bayside-Station": {
+      "lat": 35.627944444444445,
+      "lng": 139.87641666666667
+    },
+    "Tokyo-DisneySea": {
+      "lat": 35.627235,
+      "lng": 139.88949
     }
   },
   "lines": {
@@ -21158,6 +21174,15 @@
           "lineId": "Sotobo",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Maihama",
+          "lineId": "DisneyResortLine",
+          "type": "out",
+          "note": "徒歩2分",
+          "walkMinutesApprox": 2,
+          "evidenceUrl": "https://www.tokyodisneyresort.co.jp/tdr/resortline/station/",
+          "toStation": "Resort-Gateway"
         }
       ],
       "nameZh": "京叶线",
@@ -59236,6 +59261,61 @@
           }
         }
       ]
+    },
+    "DisneyResortLine": {
+      "name": "ディズニーリゾートライン",
+      "nameEn": "Disney Resort Line",
+      "nameJa": "ディズニーリゾートライン",
+      "nameZh": "迪士尼度假区线",
+      "nameKo": "디즈니 리조트 라인",
+      "code": "",
+      "color": "#499d67",
+      "operator": "MaihamaResortLine",
+      "region": "Chiba Area",
+      "type": "loop",
+      "image": "",
+      "durationTotalMin": 13,
+      "branchOf": null,
+      "stations": [
+        "Resort-Gateway",
+        "Tokyo-Disneyland",
+        "Bayside-Station",
+        "Tokyo-DisneySea"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Resort-Gateway",
+          "lineId": "Keiyo",
+          "type": "out",
+          "note": "徒歩2分",
+          "walkMinutesApprox": 2,
+          "evidenceUrl": "https://www.tokyodisneyresort.co.jp/tdr/resortline/station/",
+          "toStation": "Maihama"
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "ディズニーリゾートライン",
+        "nameZh": "迪士尼度假区线",
+        "nameEn": "Disney Resort Line",
+        "nameKo": "디즈니 리조트 라인",
+        "color": "#499d67",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "DisneyResortLine"
+        ],
+        "operatorGroup": "MAIHAMA_RESORT"
+      },
+      "serviceStationSequence": [
+        "Resort-Gateway",
+        "Tokyo-Disneyland",
+        "Bayside-Station",
+        "Tokyo-DisneySea"
+      ],
+      "serviceCircular": true
     }
   },
   "name_map": {
@@ -63246,7 +63326,11 @@
     "遠矢": "Toya-Kushiro",
     "東成田": "Higashi-Narita",
     "东成田": "Higashi-Narita",
-    "芝山千代田": "Shibayama-Chiyoda"
+    "芝山千代田": "Shibayama-Chiyoda",
+    "リゾートゲートウェイ・ステーション": "Resort-Gateway",
+    "東京ディズニーランド・ステーション": "Tokyo-Disneyland",
+    "ベイサイド・ステーション": "Bayside-Station",
+    "東京ディズニーシー・ステーション": "Tokyo-DisneySea"
   },
   "stationLines": {
     "Omiya": [
@@ -78827,6 +78911,18 @@
     ],
     "Shibayama-Chiyoda": [
       "ShibayamaRailway"
+    ],
+    "Resort-Gateway": [
+      "DisneyResortLine"
+    ],
+    "Tokyo-Disneyland": [
+      "DisneyResortLine"
+    ],
+    "Bayside-Station": [
+      "DisneyResortLine"
+    ],
+    "Tokyo-DisneySea": [
+      "DisneyResortLine"
     ]
   },
   "lineStationOrder": {
@@ -85222,6 +85318,12 @@
     "ShibayamaRailway": {
       "Higashi-Narita": 0,
       "Shibayama-Chiyoda": 1
+    },
+    "DisneyResortLine": {
+      "Resort-Gateway": 0,
+      "Tokyo-Disneyland": 1,
+      "Bayside-Station": 2,
+      "Tokyo-DisneySea": 3
     }
   },
   "line_types": {
@@ -85287,7 +85389,8 @@
     "ChitoseAirportBranch": "local",
     "MuroranBranch": "local",
     "KeiseiHigashiNarita": "local",
-    "ShibayamaRailway": "local"
+    "ShibayamaRailway": "local",
+    "DisneyResortLine": "local"
   },
   "through_fallback": {
     "SotetsuDirect": {

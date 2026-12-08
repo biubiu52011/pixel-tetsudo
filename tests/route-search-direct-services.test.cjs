@@ -246,3 +246,37 @@ test('continuous single-direction loop preserves all 12 directed paths without r
  assert.equal(api.buildStationGraph().get('D').size,0);
  assert.equal(api.findRoute('D','A','combo'),null);
 });
+
+test('第33批舞滨单轨：canonical四站12有向OD及JR站外联络',()=>{
+ const data=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8')),lines=data.lines;
+ const i18n=JSON.parse(fs.readFileSync('data/core/station_i18n.json','utf8'));
+ const id='DisneyResortLine',ids=['Resort-Gateway','Tokyo-Disneyland','Bayside-Station','Tokyo-DisneySea'];
+ assert.deepEqual(lines[id].stations,ids);assert.deepEqual(lines[id].serviceStationSequence,ids);
+ assert.equal(lines[id].serviceCircular,true);assert.equal(lines[id].operator,'MaihamaResortLine');
+ assert.equal(lines[id].stations.includes('Maihama'),false);
+ for(const [n,st] of ids.entries()){
+   assert.deepEqual(data.stationLines[st],[id]);assert.equal(data.lineStationOrder[id][st],n);
+   assert.ok(Number.isFinite(data.stations[st].lat)&&Number.isFinite(data.stations[st].lng));
+   assert.equal(data.name_map[i18n[st].ja],st);assert.ok(['ja','zh','ko','en'].every(k=>i18n[st][k]));
+ }
+ const window={STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,RuntimeConfig:{},RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data,getLineDurations:id=>lines[id]?.durations||[]}};
+ vm.runInContext(fs.readFileSync('js/route-search.js','utf8'),vm.createContext({window,console}));
+ const api=window.RouteSearch,g=api.buildStationGraph();
+ for(let n=0;n<4;n++){
+   assert.deepEqual(Array.from(g.get(ids[n])),[ids[(n+1)%4]]);
+   for(let step=1;step<4;step++){
+      const p=Array.from({length:step+1},(_,j)=>ids[(n+j)%4]),r=api.findRoute(p[0],p.at(-1),'combo');
+      assert.ok(r);assert.equal(JSON.stringify(r.path),JSON.stringify(p));
+      assert.equal(r.routeSegments.length,1);assert.equal(r.routeSegments[0].lineId,id);
+      assert.equal(JSON.stringify(r.routeSegments[0].stationPath),JSON.stringify(p));
+   }
+ }
+ assert.equal(g.get('Maihama').has(ids[0]),false);
+ for(const [a,b] of [['Maihama',ids[2]],[ids[2],'Maihama']]){
+   const r=api.findRoute(a,b,'combo');assert.ok(r,a+'→'+b);
+   const walk=r.routeSegments.find(s=>s.endpointWalk);
+   assert.ok(walk);assert.equal(walk.walking,true);assert.equal(walk.walkingDuration,2);assert.equal(walk.through,false);
+ }
+ const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));
+ assert.deepEqual(compact.lines[id],lines[id]);assert.deepEqual(JSON.parse(fs.readFileSync('data/core/station_i18n.compact.json','utf8'))[ids[0]],i18n[ids[0]]);
+});

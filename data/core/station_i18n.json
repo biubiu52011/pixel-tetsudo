@@ -35187,5 +35187,29 @@
     "zh": "芝山千代田",
     "ko": "시바야마치요다",
     "en": "Shibayama-Chiyoda"
+  },
+  "Resort-Gateway": {
+    "ja": "リゾートゲートウェイ・ステーション",
+    "zh": "度假区总站",
+    "ko": "리조트 게이트웨이 스테이션",
+    "en": "Resort Gateway Station"
+  },
+  "Tokyo-Disneyland": {
+    "ja": "東京ディズニーランド・ステーション",
+    "zh": "东京迪士尼乐园站",
+    "ko": "도쿄 디즈니랜드 스테이션",
+    "en": "Tokyo Disneyland Station"
+  },
+  "Bayside-Station": {
+    "ja": "ベイサイド・ステーション",
+    "zh": "海滨站",
+    "ko": "베이사이드 스테이션",
+    "en": "Bayside Station"
+  },
+  "Tokyo-DisneySea": {
+    "ja": "東京ディズニーシー・ステーション",
+    "zh": "东京迪士尼海洋站",
+    "ko": "도쿄 디즈니씨 스테이션",
+    "en": "Tokyo DisneySea Station"
   }
 }
