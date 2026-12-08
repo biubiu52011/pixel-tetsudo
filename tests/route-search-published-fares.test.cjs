@@ -400,3 +400,46 @@ test('Keisei dated ordinary station pairs and Matsudo fares reject unknown or pa
  assert.equal(api.publishedFare([a],{complete:true,times:{0:{...p.times[0],passengerServiceName:'Evening Liner'}}}).cash,null);
  assert.equal(api.publishedFare([mr('Keisei','Keisei-Ueno','Keisei-Koiwa')],p).cash,null);
 });
+
+test('Hokuso official adult ordinary fare matrix covers all 210 directed station pairs',()=>{
+ const ids=data.lines.Hokuso.stations;
+ const cash=[[190,280,280,330,380,380,430,480,550,620,620,720,770,820],[190,280,280,330,380,430,480,550,550,620,670,770,820],[190,190,280,330,380,430,480,550,550,670,720,820],[190,190,280,330,380,480,480,550,620,720,770],[190,190,280,330,430,480,480,620,670,770],[190,190,330,380,430,480,550,670,720],[190,280,330,380,430,550,620,720],[190,330,380,430,480,620,670],[280,330,380,480,550,620],[190,280,380,480,550],[190,330,430,550],[280,380,480],[280,380],[280]];
+ const ic=[[188,279,279,330,379,379,427,475,546,617,617,720,768,811],[188,279,279,330,379,427,475,546,546,617,669,768,811],[188,188,279,330,379,427,475,546,546,669,720,811],[188,188,279,330,379,475,475,546,617,720,768],[188,188,279,330,427,475,475,617,669,768],[188,188,330,379,427,475,546,669,720],[188,279,330,379,427,546,617,720],[188,330,379,427,475,617,669],[279,330,379,475,546,617],[188,279,379,475,546],[188,330,427,546],[279,379,475],[279,379],[279]];
+ let count=0;
+ for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
+  for(const [a,b] of [[ids[i],ids[j]],[ids[j],ids[i]]]){
+   const r=api.publishedFare([mr('Hokuso',a,b)],plan('odpt.TrainType:Hokuso.Local'));
+   assert.equal(r.complete,true,a+' '+b);assert.equal(r.cash,cash[i][j-i-1]);assert.equal(r.ic,ic[i][j-i-1]);count++;
+  }
+ }
+ assert.equal(count,210);
+ const a=mr('Hokuso','Keisei-Takasago','Shin-Kamagaya'),b=mr('Hokuso','Shin-Kamagaya','Inba-Nihon-Idai');
+ const p=plan('odpt.TrainType:Hokuso.Local');
+ const schedule={complete:true,times:{0:p.times[0],2:p.times[0]}};
+ const tx={type:'transfer',station:'Shin-Kamagaya'};
+ assert.equal(api.publishedFare([a,tx,b],schedule).cash,820);
+ assert.equal(api.publishedFare([a,tx,b],schedule).ic,811);
+ for(const bad of [undefined,plan('odpt.TrainType:Keisei.AccessExpress'),plan('odpt.TrainType:Keisei.Skyliner'),plan('odpt.TrainType:Hokuso.Local',false)])assert.equal(api.publishedFare([a],bad).cash,null);
+ assert.equal(api.publishedFare([a,{...tx,walking:true},b],schedule).cash,null);
+ assert.equal(api.publishedFare([a,tx,mr('Hokuso','Shin-Kamagaya','Keisei-Takasago')],schedule).cash,null);
+});
+test('Morning and Evening Liner official supplements cover all fee groups and require a verified base fare',()=>{
+ const groups=[["Keisei-Ueno","Nippori"],["Aoto"],["Keisei-Funabashi"],["Yachiyodai"],["Keisei-Sakura"],["Keisei-Narita"],["Airport-Terminal-2","Narita-Airport"]],fees=[[250,450,450,600,600,950],[250,450,450,600,600],[250,450,450,500],[250,450,450],[250,250],[250]];
+ for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++)for(const a of groups[i])for(const b of groups[j]){
+  assert.equal(api.commuterLinerSupplement(a,b),fees[i][j-i-1]);assert.equal(api.commuterLinerSupplement(b,a),fees[i][j-i-1]);
+ }
+ const evening=plan('odpt.TrainType:Keisei.EveningLiner'),morning=plan('odpt.TrainType:Keisei.MorningLiner');
+ const examples=[['Keisei-Ueno','Narita-Airport',1060,1052,950],['Keisei-Ueno','Keisei-Funabashi',450,450,450],['Keisei-Ueno','Aoto',280,272,250],['Aoto','Airport-Terminal-2',940,936,600],['Keisei-Funabashi','Keisei-Narita',560,555,450]];
+ for(const [a,b,cash,ic,fee] of examples){
+  for(const [x,y,p] of [[a,b,evening],[b,a,morning]]){
+   const r=api.publishedFare([mr('Keisei',x,y)],p);
+   assert.equal(r.complete,true);assert.equal(r.cash,cash+fee);assert.equal(r.ic,ic+fee);assert.equal(r.items[0].supplement,fee);
+  }
+ }
+ const ride=mr('Keisei','Keisei-Ueno','Narita-Airport');
+ assert.equal(api.publishedFare([ride],morning).cash,null);
+ assert.equal(api.publishedFare([ride],plan('odpt.TrainType:Keisei.EveningLiner',false)).cash,null);
+ assert.equal(api.publishedFare([mr('Keisei','Keisei-Sakura','Keisei-Narita')],evening).cash,null);
+ assert.equal(api.publishedFare([mr('Keisei','Keisei-Ueno','Nippori')],evening).cash,null);
+ assert.equal(api.publishedFare([mr('NaritaSkyAccess','Shin-Kamagaya','Narita-Airport')],evening).cash,null);
+});

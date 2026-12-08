@@ -1064,9 +1064,101 @@
       operator:'Keisei',cash:rule[3],ic:rule[4],baseCash:rule[3],baseIc:rule[4],supplement:0,
       fareRoute:kind,source:source,revisionEvidence:KEISEI_FILING,checkedOn:'2026-12-08'};
   }
+  // Official Hokuso adult cash and IC triangular matrices, 2022-10-01
+  // revised applied fare. Keep cash independent of IC rounding.
+  var HOKUSO_STATIONS=["Keisei-Takasago","HS-Shin-Shibamata","HS-Yagiri","HS-Kita-Kokubun","HS-Akiyama","Higashi-Matsudo","HS-Matsuhidai","HS-Omachi","Shin-Kamagaya","HS-Nishi-Shiroi","HS-Shiroi","HS-Komuro","Chiba-Newtown-Chuo","Inzai-Makinohara","Inba-Nihon-Idai"];
+  var HOKUSO_CASH=[[190,280,280,330,380,380,430,480,550,620,620,720,770,820],[190,280,280,330,380,430,480,550,550,620,670,770,820],[190,190,280,330,380,430,480,550,550,670,720,820],[190,190,280,330,380,480,480,550,620,720,770],[190,190,280,330,430,480,480,620,670,770],[190,190,330,380,430,480,550,670,720],[190,280,330,380,430,550,620,720],[190,330,380,430,480,620,670],[280,330,380,480,550,620],[190,280,380,480,550],[190,330,430,550],[280,380,480],[280,380],[280]];
+  var HOKUSO_IC=[[188,279,279,330,379,379,427,475,546,617,617,720,768,811],[188,279,279,330,379,427,475,546,546,617,669,768,811],[188,188,279,330,379,427,475,546,546,669,720,811],[188,188,279,330,379,475,475,546,617,720,768],[188,188,279,330,427,475,475,617,669,768],[188,188,330,379,427,475,546,669,720],[188,279,330,379,427,546,617,720],[188,330,379,427,475,617,669],[279,330,379,475,546,617],[188,279,379,475,546],[188,330,427,546],[279,379,475],[279,379],[279]];
+  var HOKUSO_SOURCE='https://www.hokuso-railway.co.jp/hokuso-railwaycms/wp-content/uploads/2021/11/20221001_fare_table.pdf#page=1';
+  function hokusoFare(segments,schedule){
+    var db=window.RailwayDB,line=db&&db.getLine&&db.getLine('Hokuso');
+    if(!line||line.operator!=='Hokuso'||!Array.isArray(line.stations)||
+      line.stations.length!==HOKUSO_STATIONS.length||
+      !HOKUSO_STATIONS.every(function(st,i){return line.stations[i]===st;}))return null;
+    var rides=segments.map(function(s,i){return {s:s,i:i};}).filter(function(v){return v.s&&v.s.type==='ride';});
+    if(!rides.length||!schedule||schedule.complete!==true)return null;
+    var first=rides[0],last=rides[rides.length-1],seen=new Set();
+    if(segments.some(function(s,i){return !s||(s.type!=='ride'&&(s.type!=='transfer'||
+      (s.endpointWalk?!((i===0&&s.endpointWalk==='start')||(i===segments.length-1&&s.endpointWalk==='end')):
+      i<=first.i||i>=last.i)));}))return null;
+    for(var n=0;n<rides.length;n++){
+      var v=rides[n],s=v.s,hit=schedule.times&&schedule.times[v.i];
+      if(s.lineId!=='Hokuso'||s.arrivalLineId||s.servicePath||s.stationPath||
+        (s.sourceLineIds&&(!Array.isArray(s.sourceLineIds)||s.sourceLineIds.length!==1||s.sourceLineIds[0]!=='Hokuso'))||
+        !hit||hit.dateVerified!==true||
+        !/^odpt\.TrainType:(?:Hokuso|Keisei|Toei|Keikyu)\.(?:Local|LimitedExpress|Express|Rapid|CommuterLimitedExpress)$/.test(hit.trainType||'')||
+        /access|skyliner|liner|reserved|座席指定|ライナー|アクセス特急/i.test([s.trainType,s.passengerServiceName,hit.passengerServiceName,hit.serviceName].filter(Boolean).join(' ')))return null;
+      var a=HOKUSO_STATIONS.indexOf(s.fromStation),b=HOKUSO_STATIONS.indexOf(s.toStation);
+      if(a<0||b<0||a===b)return null;
+      if(n){
+        var prev=rides[n-1],tx=segments[v.i-1];
+        if(v.i!==prev.i+2||!tx||tx.type!=='transfer'||tx.walking||tx.endpointWalk||tx.through||
+          prev.s.toStation!==s.fromStation||tx.station!==s.fromStation||(tx.toStation||tx.station)!==s.fromStation)return null;
+      }
+      var path=HOKUSO_STATIONS.slice(Math.min(a,b),Math.max(a,b)+1);
+      if(a>b)path.reverse();
+      if((line.topologyBreaks||[]).some(function(e){return path.some(function(st,i){
+        return (e.from===st&&e.to===path[i+1])||(e.to===st&&e.from===path[i+1]);
+      });}))return null;
+      for(var k=n?1:0;k<path.length;k++){if(seen.has(path[k]))return null;seen.add(path[k]);}
+    }
+    var x=HOKUSO_STATIONS.indexOf(first.s.fromStation),y=HOKUSO_STATIONS.indexOf(last.s.toStation);
+    if(x===y)return null;
+    var i=Math.min(x,y),j=Math.max(x,y)-i-1;
+    var cash=HOKUSO_CASH[i]&&HOKUSO_CASH[i][j],ic=HOKUSO_IC[i]&&HOKUSO_IC[i][j];
+    if(!Number.isInteger(cash)||!Number.isInteger(ic))return null;
+    return {segmentIndex:first.i,segmentIndices:rides.map(function(v){return v.i;}),lineId:'Hokuso',
+      operator:'Hokuso',cash:cash,ic:ic,source:HOKUSO_SOURCE,effectiveFrom:'2022-10-01',checkedOn:'2026-12-08'};
+  }
+  // 2024-11-23 adult reserved-seat surcharge, not the monthly PASS.
+  // A published supplement alone does not prove the ordinary base fare.
+  var KEISEI_COMMUTER_LINER_GROUPS=[["Keisei-Ueno","Nippori"],["Aoto"],["Keisei-Funabashi"],["Yachiyodai"],["Keisei-Sakura"],["Keisei-Narita"],["Airport-Terminal-2","Narita-Airport"]];
+  var KEISEI_COMMUTER_LINER_FEES=[[250,450,450,600,600,950],[250,450,450,600,600],[250,450,450,500],[250,450,450],[250,250],[250]];
+  var KEISEI_COMMUTER_LINER_SOURCE='https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/assets/pdf/skyliner/fee.pdf';
+  function commuterLinerSupplement(a,b){
+    var x=KEISEI_COMMUTER_LINER_GROUPS.findIndex(function(g){return g.includes(a);});
+    var y=KEISEI_COMMUTER_LINER_GROUPS.findIndex(function(g){return g.includes(b);});
+    if(x<0||y<0||x===y)return null;
+    return KEISEI_COMMUTER_LINER_FEES[Math.min(x,y)][Math.abs(x-y)-1]||null;
+  }
+  function commuterLinerFare(segments,schedule){
+    if(!schedule||schedule.complete!==true)return null;
+    var rides=segments.map(function(s,i){return {s:s,i:i};}).filter(function(v){return v.s&&v.s.type==='ride';});
+    if(rides.length!==1)return null;
+    var v=rides[0],s=v.s,hit=schedule.times&&schedule.times[v.i],db=window.RailwayDB;
+    if(!hit||hit.dateVerified!==true||!db||!db.getLine||s.lineId!=='Keisei'||
+      s.arrivalLineId||s.servicePath||s.stationPath||
+      (s.sourceLineIds&&(!Array.isArray(s.sourceLineIds)||s.sourceLineIds.length!==1||s.sourceLineIds[0]!=='Keisei'))||
+      !/^odpt\.TrainType:Keisei\.(?:MorningLiner|EveningLiner)$/.test(hit.trainType||''))return null;
+    var line=db.getLine('Keisei'),order=KEISEI_ORDINARY_SEQUENCES.Keisei;
+    if(!line||line.operator!=='Keisei'||!Array.isArray(line.stations)||line.stations.length!==order.length||
+      !order.every(function(st,i){return line.stations[i]===st;}))return null;
+    var a=order.indexOf(s.fromStation),b=order.indexOf(s.toStation),morning=hit.trainType.endsWith('.MorningLiner');
+    if(a<0||b<0||a===b||(morning?a<b:a>b))return null;
+    if(segments.some(function(t,i){return i!==v.i&&(!t||t.type!=='transfer'||
+      !((i===0&&t.endpointWalk==='start')||(i===segments.length-1&&t.endpointWalk==='end')));}))return null;
+    var path=order.slice(Math.min(a,b),Math.max(a,b)+1);
+    if((line.topologyBreaks||[]).some(function(e){return path.some(function(st,i){
+      return (e.from===st&&e.to===path[i+1])||(e.to===st&&e.from===path[i+1]);
+    });}))return null;
+    var fee=commuterLinerSupplement(s.fromStation,s.toStation);
+    var key=odKey(s.fromStation,s.toStation);
+    var base=KEISEI_ORDINARY_OD.find(function(r){return r[2]==='main'&&odKey(r[0],r[1])===key;});
+    if(!fee||!base)return null;
+    var baseSource=base[5]==='filing'?KEISEI_FILING:
+      'https://www.keisei.co.jp/keisei/tetudou/fare/pdf/'+base[5]+'.pdf';
+    return {segmentIndex:v.i,segmentIndices:[v.i],lineId:s.lineId,operator:'Keisei',
+      cash:base[3]+fee,ic:base[4]+fee,baseCash:base[3],baseIc:base[4],supplement:fee,
+      service:morning?'Morning Liner':'Evening Liner',fareRoute:'main',
+      source:KEISEI_COMMUTER_LINER_SOURCE,baseSource:baseSource,checkedOn:'2026-12-08'};
+  }
   function publishedFare(segments,schedule) {
     var items=[], unknown=0, cash=0, ic=0;
     if(!Array.isArray(segments))return {complete:false,cash:null,ic:null,items:[],unknown:0};
+    var hokuso=hokusoFare(segments,schedule);
+    if(hokuso)return {complete:true,cash:hokuso.cash,ic:hokuso.ic,items:[hokuso],unknown:0};
+    var liner=commuterLinerFare(segments,schedule);
+    if(liner)return {complete:true,cash:liner.cash,ic:liner.ic,items:[liner],unknown:0};
     var keisei=keiseiOrdinaryFare(segments,schedule);
     if(keisei)return {complete:true,cash:keisei.cash,ic:keisei.ic,items:[keisei],unknown:0};
     var jr=jrEastFare(segments,schedule);
@@ -1107,6 +1199,7 @@
     estimateTotal: estimateTotal,
     _groups: operatorGroup,
     buildMetroOdIndex:buildMetroOdIndex,
-    jrEastMainBand:jrEastMainBand
+    jrEastMainBand:jrEastMainBand,
+    commuterLinerSupplement:commuterLinerSupplement
   };
 })();
