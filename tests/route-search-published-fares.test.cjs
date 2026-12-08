@@ -651,3 +651,19 @@ test('merged fare split rejects missing or mismatched timetable proof, false joi
  const bad=mergedFareRide([['Hokuso','HS-Shin-Shibamata','Keisei-Takasago'],['Keisei','Keisei-Takasago','Keisei-Koiwa']]);
  assert.equal(api.publishedFare([bad],mergedFareSchedule(bad)).complete,false);
 });
+
+test('Disney Resort Line adult flat fare covers all 12 legal directed pairs and rejects false continuity',()=>{
+ const seq=data.lines.DisneyResortLine.serviceStationSequence;
+ const ride=(i,n)=>{const path=Array.from({length:n+1},(_,j)=>seq[(i+j)%4]);return {type:'ride',lineId:'DisneyResortLine',fromStation:path[0],toStation:path.at(-1),stationPath:path};};
+ for(let i=0;i<4;i++)for(let n=1;n<4;n++){
+   const a=api.publishedFare([ride(i,n)]);assert.equal(a.complete,true);assert.equal(a.cash,300);assert.equal(a.ic,300);
+ }
+ const a=ride(3,2);
+ for(const bad of [{...a,stationPath:[a.fromStation,a.toStation]},{...a,stationPath:undefined},{...a,stationPath:[...a.stationPath,...seq]},{...a,arrivalLineId:'Keiyo'}]){
+    assert.equal(api.publishedFare([bad]).cash,null);
+ }
+ assert.equal(api.publishedFare([a,{type:'transfer',through:true},metro]).cash,null);
+ assert.equal(api.publishedFare([a,ride(1,1)]).cash,null);
+ const partial=api.publishedFare([{type:'ride',lineId:'Keiyo',fromStation:'Maihama',toStation:'Shin-Kiba'},a]);
+ assert.equal(partial.complete,false);assert.equal(partial.cash,300);
+});

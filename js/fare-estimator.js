@@ -80,7 +80,9 @@
     Arakawa: Object.freeze({operator:'Toei',cash:170,ic:168,
       source:'https://www.kotsu.metro.tokyo.jp/toden/fare/regular.html',checkedOn:'2026-12-08'}),
     TokyuSetagaya: Object.freeze({operator:'Tokyu',cash:160,ic:160,
-      source:'https://www.tokyu.co.jp/railway/sg/howto/',checkedOn:'2026-12-08'})
+      source:'https://www.tokyu.co.jp/railway/sg/howto/',checkedOn:'2026-12-08'}),
+    DisneyResortLine: Object.freeze({operator:'MaihamaResortLine',cash:300,ic:300,childCash:150,
+      source:'https://www.tokyodisneyresort.jp/tdr/resortline/fare/',checkedOn:'2026-12-08'})
   });
   // Official adult standard fare including advance-purchased reserved seat.
   function skylinerFare(s,i,segments,schedule) {
@@ -1505,6 +1507,21 @@
         s.servicePath||s.arrivalLineId||(s.sourceLineIds&&s.sourceLineIds.length!==1)||
         (before&&before.type==='transfer'&&before.through)||(after&&after.type==='transfer'&&after.through)){
         unknown++;return;
+      }
+      if(s.lineId==='DisneyResortLine'){
+        // A normal ticket permits up to one loop, not repeated laps.
+        // Require actual ordered topology evidence, not endpoint distance.
+        var seq=['Resort-Gateway','Tokyo-Disneyland','Bayside-Station','Tokyo-DisneySea'];
+        var path=s.stationPath,from=seq.indexOf(s.fromStation);
+        if(line.serviceCircular!==true||!Array.isArray(line.serviceStationSequence)||
+          line.serviceStationSequence.length!==seq.length||
+          !seq.every(function(st,n){return line.serviceStationSequence[n]===st&&line.stations[n]===st;})||
+          line.stations.length!==seq.length||!Array.isArray(path)||path.length<2||path.length>seq.length||
+          path[0]!==s.fromStation||path[path.length-1]!==s.toStation||
+          !path.every(function(st,n){return st===seq[(from+n)%seq.length];})||
+          segments.some(function(other,j){return j!==i&&other&&other.type==='ride'&&other.lineId===s.lineId;})){
+          unknown++;return;
+        }
       }
       cash+=rule.cash;ic+=rule.ic;
       items.push({segmentIndex:i,lineId:s.lineId,cash:rule.cash,ic:rule.ic,
