@@ -167,3 +167,33 @@ test('empty, failed, calendar and adapter source states never establish no servi
    assert.equal(p.diagnostics[0].sources.length,2);
  }
 });
+
+test('offline GTFS audit respects dates, exceptions, extended clocks and never authorizes import',()=>{
+ const cp=require('node:child_process'),os=require('node:os'),path=require('node:path');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'gtfs-audit-'));
+ try{
+  const fixture=path.join(dir,'feed.zip'),crosswalk=path.join(dir,'map.json'),out=path.join(dir,'out.json');
+  const files={
+   'routes.txt':'route_id,route_short_name\nA,A\n',
+   'trips.txt':'route_id,service_id,trip_id,direction_id\nA,W,T1,0\nA,W,T2,1\nA,H,T3,0\n',
+   'stops.txt':'stop_id,stop_name\na,A\nb,B\n',
+   'calendar.txt':'service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\nW,1,1,1,1,1,0,0,20261121,20270312\nH,0,0,0,0,0,1,1,20261121,20270312\n',
+   'calendar_dates.txt':'service_id,date,exception_type\nW,20261230,2\nH,20261230,1\n',
+   'stop_times.txt':'trip_id,arrival_time,departure_time,stop_id,stop_sequence\nT1,,24:01:00,a,1\nT1,24:05:00,,b,2\nT2,,09:10:00,b,1\nT2,09:20:00,,a,2\nT3,,10:00:00,a,1\nT3,10:05:00,,b,2\n'
+  };
+  cp.execFileSync('python3',['-c','import sys,json,zipfile; z=zipfile.ZipFile(sys.argv[1],"w"); [z.writestr(k,v) for k,v in json.loads(sys.argv[2]).items()]; z.close()',fixture,JSON.stringify(files)]);
+  fs.writeFileSync(crosswalk,JSON.stringify({a:'A',b:'B'}));
+  function audit(date,expected=0){
+   const r=cp.spawnSync('python3',['scripts/audit-gtfs-route.py',fixture,'--route-id','A','--date',date,'--minimum-date','2026-11-21','--crosswalk',crosswalk,'--output',out],{encoding:'utf8'});
+   assert.equal(r.status,expected,r.stderr||r.stdout);
+   return JSON.parse(fs.readFileSync(out,'utf8'));
+  }
+  let r=audit('2026-12-08');
+  assert.equal(r.active_trip_count,2);assert.equal(r.validated_trip_count,2);
+  assert.equal(r.trips[0].stops[0].arrival_time,null);assert.equal(r.trips[0].stops[0].departure_time,'24:01:00');
+  assert.equal(r.date_verified,false);assert.equal(r.production_import_authorized,false);
+  r=audit('2026-12-30');assert.equal(r.active_trip_count,1);assert.equal(r.trips[0].source_trip_id,'T3');
+  r=audit('2027-03-13',2);assert.equal(r.active_trip_count,0);assert.equal(r.structurally_ready,false);
+  fs.writeFileSync(crosswalk,JSON.stringify({a:'A'}));r=audit('2026-12-08',2);assert.deepEqual(r.missing_stop_ids,['b']);assert.equal(r.validated_trip_count,0);
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
