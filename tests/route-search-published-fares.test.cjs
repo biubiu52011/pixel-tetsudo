@@ -277,3 +277,44 @@ test('Toei route segment rendering marks both designated gate transfers without 
   const seg=api.buildRouteSegments({lineInfo:[x,y]})[1];assert.equal(seg.walking,true);assert.equal(seg.walkingDuration,null);assert.equal(seg.through,false);
  }
 });
+
+test('JR East March 2026 published adult fares use the post-revision columns in both directions',()=>{
+ const cases=[
+ ['Tokyo','Yokohama',530,528,'Tokaido'],['Tokyo','Hachioji',910,902,'ChuoRapid'],
+ ['Tokyo','Omiya',620,616,'UtsunomiyaJR'],['Tokyo','Toride',810,803,'Joban'],['Tokyo','Chiba',720,715,'SobuRapid'],
+ ['Shinjuku','Yokohama',620,616,'ShonanShinjuku'],['Shinjuku','Omiya',530,528,'SaikyoKawagoe'],
+ ['Shinjuku','Chiba',910,902,'ChuoSobuLocal'],['Omiya','Urawa',210,209,'KeihinTohoku'],['Omiya','Ofuna',1410,1408,'KeihinTohoku'],
+ ['Tokyo','Shinjuku',260,253,'ChuoRapid'],['Tokyo','Ikebukuro',260,253,'Yamanote'],['Tokyo','Shibuya',260,253,'Yamanote'],
+ ['Tokyo','Ueno',200,199,'Yamanote'],['Tokyo','Shinagawa',210,209,'Tokaido'],
+ ['Shinjuku','Ikebukuro',200,199,'Yamanote'],['Shinjuku','Shibuya',200,199,'SaikyoKawagoe'],
+ ['Shinjuku','Ueno',260,253,'Yamanote'],['Shinjuku','Shinagawa',260,253,'Yamanote'],['Shinjuku','Ochanomizu',210,209,'ChuoRapid'],
+ ['Tokyo','Kamakura',1040,1034,'Yokosuka'],['Tokyo','Odawara',1600,1595,'Tokaido'],['Tokyo','Kumagaya',1230,1221,'Takasaki']
+ ];
+ for(const [a,b,cash,ic,id] of cases)for(const [x,y] of [[a,b],[b,a]]){
+  const r=api.publishedFare([mr(id,x,y)]);assert.equal(r.complete,true,id+' '+x+' '+y);
+  assert.equal(r.cash,cash);assert.equal(r.ic,ic);assert.equal(r.items[0].effectiveFrom,'2026-03-14');
+ }
+ const a=mr('Yamanote','Shinjuku','Nippori'),b=mr('Joban','Nippori','Toride'),tx={type:'transfer',station:'Nippori',toStation:'Nippori',walking:false};
+ for(const trip of [[a,tx,b],[mr('Joban','Toride','Nippori'),tx,mr('Yamanote','Nippori','Shinjuku')]]){
+   const r=api.publishedFare(trip);assert.equal(r.cash,910);assert.equal(r.ic,902);assert.equal(r.items.length,1);
+ }
+});
+test('JR East OD fare is one continuous ordinary ticket, never partial or paid train total',()=>{
+ const a=mr('ChuoRapid','Tokyo','Ochanomizu'),b=mr('ChuoSobuLocal','Ochanomizu','Shinjuku');
+ const tx={type:'transfer',station:'Ochanomizu',toStation:'Ochanomizu',walking:false};
+ const trip=[a,tx,b];
+ assert.equal(api.publishedFare(trip).cash,260);assert.equal(api.publishedFare(trip).ic,253);
+ for(const invalid of [[a,{...tx,walking:true},b],[a,b],[a,{...tx,through:true},b],
+   [mr('ChuoRapid','Tokyo','Shinjuku',{trainType:'LimitedExpress'})],
+   [mr('Tokaido','Tokyo','Odawara',{trainType:'local',passengerServiceName:'湘南号'})],
+   [mr('TokaidoShinkansen','Tokyo','Odawara')],
+   [mr('ChuoRapid','Tokyo','Kanda')],
+   [mr('Yamanote','Tokyo','Fake')],
+   [mr('Yamanote','Tokyo','Shinjuku',{sourceLineIds:['Yamanote','ChuoRapid']})]]){
+  const r=api.publishedFare(invalid);assert.equal(r.complete,false);assert.equal(r.cash,null);
+ }
+ const paid={complete:true,times:{0:{dateVerified:true,trainType:'odpt.TrainType:JR-East.LimitedExpress'}}};
+ assert.equal(api.publishedFare([mr('ChuoRapid','Tokyo','Shinjuku')],paid).cash,null);
+ const repeated=[mr('Yamanote','Tokyo','Shinjuku'),{type:'transfer',station:'Shinjuku'},mr('ChuoRapid','Shinjuku','Tokyo'),{type:'transfer',station:'Tokyo'},mr('Tokaido','Tokyo','Shinagawa')];
+ assert.equal(api.publishedFare(repeated).cash,null);
+});

@@ -897,9 +897,71 @@
       discountSource:'https://www.kotsu.metro.tokyo.jp/subway/fare/discount.html',
       connectionStation:tx.station};
   }
+  // JR East 2026-03-14 revision: published adult ordinary station-pair
+  // fares, not the old Yamanote/urban bands or a hop-count estimate.
+  var JR_EAST_OD=[["Tokyo","Yokohama",530,528],["Tokyo","Hachioji",910,902],["Tokyo","Omiya",620,616],["Tokyo","Toride",810,803],["Tokyo","Chiba",720,715],["Shinjuku","Yokohama",620,616],["Shinjuku","Omiya",530,528],["Shinjuku","Toride",910,902],["Shinjuku","Chiba",910,902],["Omiya","Urawa",210,209],["Omiya","Ofuna",1410,1408],["Tokyo","Shinjuku",260,253],["Tokyo","Ikebukuro",260,253],["Tokyo","Shibuya",260,253],["Tokyo","Ueno",200,199],["Tokyo","Shinagawa",210,209],["Shinjuku","Ikebukuro",200,199],["Shinjuku","Shibuya",200,199],["Shinjuku","Ueno",260,253],["Shinjuku","Shinagawa",260,253],["Shinjuku","Ochanomizu",210,209],["Tokyo","Kamakura",1040,1034],["Tokyo","Odawara",1600,1595],["Tokyo","Kumagaya",1230,1221]];
+  var JR_EAST_OD_INDEX=new Map(JR_EAST_OD.map(function(r){return [odKey(r[0],r[1]),r];}));
+  var JR_EAST_CORRIDORS={"Yamanote":["Tokyo","Kanda","Akihabara","Okachimachi","Ueno","Uguisudani","Nippori","Nishi-Nippori","Tabata","Komagome","Sugamo","Otsuka","Ikebukuro","Mejiro","Takadanobaba","Shin-Okubo","Shinjuku","Yoyogi","Harajuku","Shibuya","Ebisu","Meguro","Gotanda","Osaki","Shinagawa","Takanawa-Gateway","Tamachi","Hamamatsucho","Shimbashi","Yurakucho"],"KeihinTohoku":["Omiya","Saitama-Shintoshin","Yono","Kita-Urawa","Urawa","Minami-Urawa","Warabi","Nishi-Kawaguchi","Kawaguchi","Akabane","Higashi-Jujo","Oji","Kami-Nakazato","Tabata","Nishi-Nippori","Nippori","Uguisudani","Ueno","Okachimachi","Akihabara","Kanda","Tokyo","Yurakucho","Shimbashi","Hamamatsucho","Tamachi","Takanawa-Gateway","Shinagawa","Oimachi","Omori","Kamata","Kawasaki","Tsurumi","Shin-Koyasu","Higashi-Kanagawa","Yokohama","Sakuragicho","Kannai","Ishikawacho","Yamate","Negishi","Isogo","Shin-Sugita","Yokodai","Konandai","Hongodai","Ofuna"],"ChuoRapid":["Tokyo","Kanda","Ochanomizu","Yotsuya","Shinjuku","Nakano","Koenji","Asagaya","Ogikubo","Nishi-Ogikubo","Kichijoji","Mitaka","Musashi-Sakai","Higashi-Koganei","Musashi-Koganei","Kokubunji","Nishi-Kokubunji","Kunitachi","Tachikawa","Hino","Toyoda","Hachioji"],"ChuoSobuLocal":["Mitaka","Kichijoji","Nishi-Ogikubo","Ogikubo","Asagaya","Koenji","Nakano","Higashi-Nakano","Okubo","Shinjuku","Yoyogi","Sendagaya","Shinanomachi","Yotsuya","Ichigaya","Iidabashi","Suidobashi","Ochanomizu","Akihabara","Asakusabashi","Ryogoku","Kinshicho","Kameido","Hirai","Shin-Koiwa","Koiwa","Ichikawa","Moto-Yawata","Shimosa-Nakayama","Nishi-Funabashi","Funabashi","Higashi-Funabashi","Tsudanuma","Makuharihongo","Makuhari","Shin-Kemigawa","Inage","Nishi-Chiba","Chiba"],"SaikyoKawagoe":["Osaki","Ebisu","Shibuya","Shinjuku","Ikebukuro","Itabashi","Jujo","Akabane","Kita-Akabane","Ukimafunado","Toda-Koen","Toda","Kita-Toda","Musashi-Urawa","Naka-Urawa","Minami-Yono","Yono-Hommachi","Kita-Yono","Omiya"],"ShonanShinjuku":["Omiya","Urawa","Akabane","Ikebukuro","Shinjuku","Shibuya","Ebisu","Osaki","Nishi-Oi","Musashi-Kosugi","Shin-Kawasaki","Yokohama","Hodogaya","Higashi-Totsuka","Totsuka","Ofuna","Fujisawa","Tsujido","Chigasaki","Hiratsuka","Oiso","Ninomiya","Kozu","Kamonomiya","Odawara"],"Yokosuka":["Kamakura","Kita-Kamakura","Ofuna","Totsuka","Higashi-Totsuka","Hodogaya","Yokohama","Shin-Kawasaki","Musashi-Kosugi","Nishi-Oi","Shinagawa","Shimbashi","Tokyo"],"Tokaido":["Tokyo","Shimbashi","Shinagawa","Kawasaki","Yokohama","Totsuka","Ofuna","Fujisawa","Tsujido","Chigasaki","Hiratsuka","Oiso","Ninomiya","Kozu","Kamonomiya","Odawara"],"UtsunomiyaJR":["Tokyo","Ueno","Oku","Akabane","Urawa","Saitama-Shintoshin","Omiya"],"Takasaki":["Tokyo","Ueno","Oku","Akabane","Urawa","Saitama-Shintoshin","Omiya","Miyahara","Ageo","Kita-Ageo","Okegawa","Kita-Moto","Kounosu","Kita-Kounosu","Fukiage","Gyoda","Kumagaya"],"Joban":["Shinagawa","Shimbashi","Tokyo","Ueno","Nippori","Mikawashima","Minami-Senju","Kita-Senju","Matsudo","Kashiwa","Abiko","Tennodai","Toride"],"JobanLocal":["Kita-Senju","Ayase","Kameari","Kanamachi","Matsudo","Kita-Matsudo","Mabashi","Shin-Matsudo","Kita-Kogane","Minami-Kashiwa","Kashiwa","Kita-Kashiwa","Abiko","Tennodai","Toride"],"SobuRapid":["Tokyo","Shin-Nihonbashi","Bakurocho","Kinshicho","Shin-Koiwa","Ichikawa","Funabashi","Tsudanuma","Inage","Chiba"]};
+  var JR_EAST_OD_SOURCE='https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/dentoku_yamate.pdf';
+  var JR_EAST_EXTRA_SOURCE='https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/hosoku.pdf#page=32';
+  function jrEastFare(segments,schedule){
+    var db=window.RailwayDB;if(!db||!db.getLine)return null;
+    var rides=segments.map(function(s,i){return {s:s,i:i};}).filter(function(v){return v.s&&v.s.type==='ride';});
+    if(!rides.length)return null;
+    var first=rides[0],last=rides[rides.length-1];
+    var published=JR_EAST_OD_INDEX.get(odKey(first.s.fromStation,last.s.toStation));
+    if(!published)return null;
+    if(segments.some(function(s,i){return !s||(s.type!=='ride'&&(s.type!=='transfer'||
+      (s.endpointWalk?!((i===0&&s.endpointWalk==='start')||(i===segments.length-1&&s.endpointWalk==='end')):
+      i<=first.i||i>=last.i)));}))return null;
+    // Only ordinary rail on verified Tokyo-area corridors. No exit/reentry,
+    // paid service, other JR company, Shinkansen, or unproved merged train.
+    var seen=new Set();
+    for(var n=0;n<rides.length;n++){
+      var v=rides[n],s=v.s,line=db.getLine(s.lineId),seq=JR_EAST_CORRIDORS[s.lineId];
+      var hit=schedule&&schedule.times&&schedule.times[v.i];
+      var labels=[s.trainType,s.passengerServiceName,s.serviceName,hit&&hit.trainType,hit&&hit.passengerServiceName,hit&&hit.serviceName].filter(Boolean).join(' ');
+      if(!seq||!line||line.operator!=='JR-East'||!Array.isArray(line.stations)||
+        s.fromStation===s.toStation||s.servicePath||s.stationPath||s.arrivalLineId||
+        (s.sourceLineIds&&(!Array.isArray(s.sourceLineIds)||s.sourceLineIds.length!==1||s.sourceLineIds[0]!==s.lineId))||
+        /limited[\s_-]*express|liner|reserved|shinkansen|green|特急|新幹線|グリーン|座席指定|あずさ|かいじ|成田エクスプレス|narita[\s_-]*express|踊り子|ひたち|ときわ|湘南(?:号|ライナー)/i.test(labels))return null;
+      var offset=line.stations.indexOf(seq[0]);
+      if(offset<0||!seq.every(function(st,i){return line.stations[offset+i]===st;}))return null;
+      var a=seq.indexOf(s.fromStation),b=seq.indexOf(s.toStation);
+      if(a<0||b<0)return null;
+      if(n){
+        var prev=rides[n-1],tx=segments[v.i-1];
+        if(v.i!==prev.i+2||!tx||tx.type!=='transfer'||tx.walking||tx.endpointWalk||
+          tx.reboard||prev.s.lineId===s.lineId||prev.s.toStation!==s.fromStation||
+          tx.station!==s.fromStation||(tx.toStation||tx.station)!==s.fromStation)return null;
+        // A route-level through flag is not a paid-service or continuity
+        // certificate. Only accept dated actual through connections.
+        if(tx.through&&!(schedule&&schedule.complete===true&&schedule.connections&&
+           schedule.connections[v.i-1]&&schedule.connections[v.i-1].through===true&&
+           hit&&hit.dateVerified===true&&schedule.times[prev.i]&&schedule.times[prev.i].dateVerified===true))return null;
+      }
+      for(var k=a;k!==b+(a<b?1:-1);k+=a<b?1:-1){
+        var st=seq[k];if(n&&k===a)continue;
+        if(seen.has(st))return null;seen.add(st);
+      }
+      var min=Math.min(a,b),max=Math.max(a,b);
+      if((line.topologyBreaks||[]).some(function(e){
+        return seq.slice(min,max).some(function(st,i){
+          var next=seq[min+i+1];return (e.from===st&&e.to===next)||(e.to===st&&e.from===next);
+        });
+      }))return null;
+    }
+    var extra=published[0]==='Tokyo'&&['Kamakura','Odawara','Kumagaya'].includes(published[1]);
+    return {segmentIndex:first.i,segmentIndices:rides.map(function(v){return v.i;}),
+      lineId:first.s.lineId,operator:'JR-East',cash:published[2],ic:published[3],
+      source:extra?JR_EAST_EXTRA_SOURCE:JR_EAST_OD_SOURCE,
+      ruleSource:'https://www.jreast.co.jp/kippu/1103.html',effectiveFrom:'2026-03-14',checkedOn:'2026-12-08'};
+  }
   function publishedFare(segments,schedule) {
     var items=[], unknown=0, cash=0, ic=0;
     if(!Array.isArray(segments))return {complete:false,cash:null,ic:null,items:[],unknown:0};
+    var jr=jrEastFare(segments,schedule);
+    if(jr)return {complete:true,cash:jr.cash,ic:jr.ic,items:[jr],unknown:0};
     var linked=linkedSubwayFare(segments,schedule);
     if(linked)return linked;
     var shared=sharedMeguroFare(segments);
