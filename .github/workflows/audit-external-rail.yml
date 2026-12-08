@@ -556,8 +556,12 @@ jobs:
                   if info['mime'] != 'image/svg+xml' or b'<svg' not in original[:8192]:
                       raise ValueError('not SVG')
                   sha = hashlib.sha1(original).hexdigest()
-                  if int(info['sha1'], 36) != int(sha, 16):
-                      raise ValueError('original digest mismatch')
+                  published = str(info['sha1']).lower()
+                  # API SHA-1 can be hex while MediaWiki storage uses base36; both must equal the actual bytes.
+                  matches_hex = len(published) == 40 and all(c in '0123456789abcdef' for c in published) and published == sha
+                  matches_base36 = len(published) <= 31 and int(published, 36) == int(sha, 16)
+                  if not (matches_hex or matches_base36):
+                      raise ValueError('original digest mismatch: published=' + published + ' actual=' + sha)
                   (out / (key + '.svg')).write_bytes(original)
                   entry['original_sha256'] = hashlib.sha256(original).hexdigest()
                   thumb = fetch(info['thumburl'], 'upload.wikimedia.org', 256 * 1024)
