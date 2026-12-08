@@ -1375,9 +1375,99 @@
       connectionSource:HOKUSO_CONNECTION_SOURCE,ruleSource:TOEI_HOKUSO_SOURCE,
       baseSource:'https://www.keisei.co.jp/keisei/tetudou/fare/pdf/'+(local?'111':'215')+'.pdf'};
   }
+  // Split only the accounting representation of a single train. Never modify
+  // passenger segments, invent boundary clocks or count a virtual change.
+  var FARE_THROUGH_JOINS={
+    'Hokuso|Keisei':'Keisei-Takasago',
+    'Keisei|KeiseiOshiage':'Aoto',
+    'Asakusa|KeiseiOshiage':'Oshiage',
+    'Asakusa|Keikyu':'Sengakuji',
+    'Keikyu|KeikyuAirport':'Keikyu-Kamata',
+    'Keikyu|KeikyuKurihama':'Horinouchi',
+    'Keikyu|KeikyuZushi':'Kanazawa-Hakkei'
+  };
+  function fareThroughLegs(s,hit,db){
+    var ids=s.sourceLineIds,legs=s.serviceLegs,proof=hit&&hit.verifiedServiceLegs;
+    if(!hit||hit.dateVerified!==true||!Array.isArray(ids)||ids.length<2||
+      new Set(ids).size!==ids.length||ids[0]!==s.lineId||ids[ids.length-1]!==s.arrivalLineId||
+      !Array.isArray(legs)||!Array.isArray(proof)||legs.length!==ids.length||proof.length!==ids.length||
+      !Array.isArray(s.servicePath)||s.stationPath)return null;
+    var path=[],previous=null;
+    for(var j=0;j<ids.length;j++){
+      var leg=legs[j],verified=proof[j],line=db.getLine(ids[j]);
+      if(!line||!Array.isArray(line.stations)||!leg||!verified||leg.lineId!==ids[j]||verified.lineId!==ids[j]||
+        !Array.isArray(leg.stations)||!Array.isArray(verified.stations)||leg.stations.length<2||
+        leg.stations.length!==verified.stations.length||
+        !leg.stations.every(function(st,k){return st===verified.stations[k];}))return null;
+      var a=line.stations.indexOf(leg.stations[0]),b=line.stations.indexOf(leg.stations[leg.stations.length-1]);
+      if(a<0||b<0||a===b)return null;
+      var expected=line.stations.slice(Math.min(a,b),Math.max(a,b)+1);
+      if(a>b)expected.reverse();
+      if(expected.length!==leg.stations.length||!expected.every(function(st,k){return st===leg.stations[k];})||
+        (line.topologyBreaks||[]).some(function(e){return expected.some(function(st,k){
+          return (e.from===st&&e.to===expected[k+1])||(e.to===st&&e.from===expected[k+1]);
+        });}))return null;
+      if(j){
+        var join=FARE_THROUGH_JOINS[[ids[j-1],ids[j]].sort().join('|')];
+        if(!join||previous[previous.length-1]!==join||expected[0]!==join)return null;
+        // Hokuso joins only the Aoto approach of the Keisei main line.
+        if(join==='Keisei-Takasago'&&(ids[j]==='Keisei'?expected[1]:previous[previous.length-2])!=='Aoto')return null;
+      }
+      path=path.concat(j?expected.slice(1):expected);previous=expected;
+    }
+    if(path[0]!==s.fromStation||path[path.length-1]!==s.toStation||
+      new Set(path).size!==path.length||path.length!==s.servicePath.length||
+      !path.every(function(st,k){return st===s.servicePath[k];}))return null;
+    return legs;
+  }
+  function mergedConnectionFare(segments,schedule){
+    var db=window.RailwayDB;
+    if(!db||!db.getLine||!schedule||schedule.complete!==true)return null;
+    var expanded=[],origin=[],times={},connections={},changed=false;
+    for(var i=0;i<segments.length;i++){
+      var s=segments[i],hit=schedule.times&&schedule.times[i],ids=s&&s.sourceLineIds;
+      var multi=s&&s.type==='ride'&&Array.isArray(ids)&&
+        new Set(ids.map(function(id){return (db.getLine(id)||{}).operator;})).size>1;
+      if(!multi){
+        var at=expanded.length;expanded.push(s);origin.push(i);
+        if(hit)times[at]=hit;
+        if(schedule.connections&&schedule.connections[i])connections[at]=schedule.connections[i];
+        continue;
+      }
+      var legs=fareThroughLegs(s,hit,db);
+      if(!legs)return null;
+      changed=true;
+      // Only service identity/type/date evidence survives the accounting split.
+      // No synthetic departure, arrival, platform or waiting time.
+      var fareHit={dateVerified:hit.dateVerified,trainType:hit.trainType,
+        passengerServiceName:hit.passengerServiceName,serviceName:hit.serviceName};
+      for(var j=0;j<legs.length;j++){
+        var leg=legs[j],a=leg.stations[0],b=leg.stations[leg.stations.length-1];
+        if(j){
+          connections[expanded.length]={through:true};
+          expanded.push({type:'transfer',station:a,toStation:a,through:true});origin.push(i);
+        }
+        times[expanded.length]=fareHit;
+        expanded.push({type:'ride',lineId:leg.lineId,fromStation:a,toStation:b,
+          trainType:s.trainType,passengerServiceName:s.passengerServiceName,serviceName:s.serviceName});
+        origin.push(i);
+      }
+    }
+    if(!changed)return null;
+    var sub={complete:true,times:times,connections:connections};
+    var result=hokusoConnectionFare(expanded,sub)||keikyuToeiAirportFare(expanded,sub);
+    if(!result||!result.complete)return null;
+    result.items=result.items.map(function(item){
+      var indices=Array.from(new Set((item.segmentIndices||[item.segmentIndex]).map(function(i){return origin[i];})));
+      return Object.assign({},item,{segmentIndex:indices[0],segmentIndices:indices});
+    });
+    return Object.assign({},result,{fareOnlySplit:true});
+  }
   function publishedFare(segments,schedule) {
     var items=[], unknown=0, cash=0, ic=0;
     if(!Array.isArray(segments))return {complete:false,cash:null,ic:null,items:[],unknown:0};
+    var merged=mergedConnectionFare(segments,schedule);
+    if(merged)return merged;
     var hokusoConnection=hokusoConnectionFare(segments,schedule);
     if(hokusoConnection)return hokusoConnection;
     var airport=keikyuToeiAirportFare(segments,schedule);
