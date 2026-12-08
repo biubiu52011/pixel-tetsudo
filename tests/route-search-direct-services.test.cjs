@@ -390,7 +390,7 @@ test('第34批上毛线：23站双向拓扑、同名异地与赤城及桐生接�
  const window={STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,RuntimeConfig:{},RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data,getLineDurations:id=>lines[id]?.durations||[]}};
  vm.runInContext(fs.readFileSync('js/route-search.js','utf8'),vm.createContext({window,console}));const api=window.RouteSearch,g=api.buildStationGraph();
  for(let n=1;n<ids.length;n++){assert.ok(g.get(ids[n]).has(ids[n-1]));assert.ok(g.get(ids[n-1]).has(ids[n]));}
- for(const [a,b] of [[ids[0],ids.at(-1)],[ids.at(-1),ids[0]]]){const r=api.findRoute(a,b,'combo');assert.ok(r);assert.equal(JSON.stringify(r.path),JSON.stringify(a===ids[0]?ids:ids.slice().reverse()));}
+ for(const [a,b] of [[ids[0],ids.at(-1)],[ids.at(-1),ids[0]]]){const full=api.findRoute(a,b,'combo');assert.ok(full);assert.equal(full.path[0],a);assert.equal(full.path.at(-1),b);const r=api.findRoute(a,b,'combo',Object.keys(lines).filter(k=>k!==id));assert.ok(r);assert.equal(JSON.stringify(r.path),JSON.stringify(a===ids[0]?ids:ids.slice().reverse()));assert.equal(r.routeSegments.length,1);}
  for(const old of ['Akasaka','Shinkawa-Hokkaido','Higashi-Shinkawa'])assert.ok(!ids.includes(old));
  for(const [a,b] of [['Nishi-Kiryu','WK-Kiryu'],['Jomo-Kiryu-Kyujomae','WK-Undokoen']]){assert.ok(lines[id].transferStations.some(x=>x.station===a&&x.toStation===b&&x.type==='out'));assert.ok(lines.WataraseKeikoku.transferStations.some(x=>x.station===b&&x.toStation===a&&x.type==='out'));}
  assert.ok(!g.get('Jomo-Kiryu-Kyujomae').has('Aioi'));assert.ok(!lines[id].throughServices.includes('Kiryu'));
