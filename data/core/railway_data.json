@@ -19085,6 +19085,50 @@
     "Uonuma-Tanaka": {
       "lat": 37.294413,
       "lng": 138.992578
+    },
+    "Omoigawa": {
+      "lat": 36.350644,
+      "lng": 139.781578
+    },
+    "Ohirashita": {
+      "lat": 36.344339,
+      "lng": 139.6976
+    },
+    "Iwafune": {
+      "lat": 36.326725,
+      "lng": 139.657714
+    },
+    "Ashikaga-Flower-Park": {
+      "lat": 36.315167,
+      "lng": 139.518611
+    },
+    "Ashikaga": {
+      "lat": 36.332053,
+      "lng": 139.456047
+    },
+    "Yamamae": {
+      "lat": 36.347286,
+      "lng": 139.411225
+    },
+    "Omata": {
+      "lat": 36.375217,
+      "lng": 139.374044
+    },
+    "Iwajuku": {
+      "lat": 36.395828,
+      "lng": 139.296867
+    },
+    "Kunisada": {
+      "lat": 36.358786,
+      "lng": 139.242039
+    },
+    "Komagata": {
+      "lat": 36.354272,
+      "lng": 139.139228
+    },
+    "Maebashi-Oshima": {
+      "lat": 36.370558,
+      "lng": 139.109617
     }
   },
   "lines": {
@@ -64745,7 +64789,18 @@
     "小出": "Koide",
     "根岸（京浜東北線）": "Negishi",
     "根岸（只見線）": "Tadami-Negishi",
-    "早戸（只見線）": "Tadami-Hayato"
+    "早戸（只見線）": "Tadami-Hayato",
+    "思川": "Omoigawa",
+    "大平下": "Ohirashita",
+    "岩舟": "Iwafune",
+    "あしかがフラワーパーク": "Ashikaga-Flower-Park",
+    "足利": "Ashikaga",
+    "山前": "Yamamae",
+    "小俣": "Omata",
+    "岩宿": "Iwajuku",
+    "国定": "Kunisada",
+    "駒形": "Komagata",
+    "前橋大島": "Maebashi-Oshima"
   },
   "stationLines": {
     "Omiya": [
@@ -80616,6 +80671,39 @@
     ],
     "Uonuma-Tanaka": [
       "Tadami"
+    ],
+    "Omoigawa": [
+      "Ryomo"
+    ],
+    "Ohirashita": [
+      "Ryomo"
+    ],
+    "Iwafune": [
+      "Ryomo"
+    ],
+    "Ashikaga-Flower-Park": [
+      "Ryomo"
+    ],
+    "Ashikaga": [
+      "Ryomo"
+    ],
+    "Yamamae": [
+      "Ryomo"
+    ],
+    "Omata": [
+      "Ryomo"
+    ],
+    "Iwajuku": [
+      "Ryomo"
+    ],
+    "Kunisada": [
+      "Ryomo"
+    ],
+    "Komagata": [
+      "Ryomo"
+    ],
+    "Maebashi-Oshima": [
+      "Ryomo"
     ]
   },
   "lineStationOrder": {

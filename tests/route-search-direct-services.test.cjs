@@ -468,3 +468,21 @@ test('第34批铫子：站内通行与独立票务边界分离，双向换乘及
  }
  const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));for(const k of [id,jr])assert.deepEqual(compact.lines[k],lines[k]);assert.equal(fs.readFileSync('data/core/railway-data.file.js','utf8'),'window.RAILWAY_DATA = '+JSON.stringify(data)+';\n');
 });
+
+
+test('第34批两毛线11站补齐坐标、成员与日文搜索映射，不覆盖同名异地站',()=>{
+ const data=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8'));
+ const i18n=JSON.parse(fs.readFileSync('data/core/station_i18n.json','utf8'));
+ // 车站坐标参考：https://www.desktoptetsu.com/quiz/all-stations.htm；站序参考 JR 2026年12月时刻表。
+ const expected={"Omoigawa":[36.350644,139.781578],"Ohirashita":[36.344339,139.6976],"Iwafune":[36.326725,139.657714],"Ashikaga-Flower-Park":[36.315167,139.518611],"Ashikaga":[36.332053,139.456047],"Yamamae":[36.347286,139.411225],"Omata":[36.375217,139.374044],"Iwajuku":[36.395828,139.296867],"Kunisada":[36.358786,139.242039],"Komagata":[36.354272,139.139228],"Maebashi-Oshima":[36.370558,139.109617]};
+ for(const [id,[lat,lng]] of Object.entries(expected)){
+  assert.deepEqual(data.stations[id],{lat,lng},id);
+  assert.deepEqual(data.stationLines[id],['Ryomo'],id);
+  assert.equal(data.name_map[i18n[id].ja],id);
+  assert.equal(data.lines.Ryomo.stations[data.lineStationOrder.Ryomo[id]],id);
+  assert.deepEqual(Object.entries(data.lines).filter(([k,v])=>v.stations.includes(id)).map(([k])=>k),['Ryomo']);
+ }
+ assert.equal(data.lines.Ryomo.stations.length,22);
+ assert.deepEqual(JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8')),data);
+ assert.equal(fs.readFileSync('data/core/railway-data.file.js','utf8'),'window.RAILWAY_DATA = '+JSON.stringify(data)+';\n');
+});
