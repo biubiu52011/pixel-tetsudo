@@ -769,12 +769,30 @@
       if(n){
         var prev=rides[n-1],tx=segments[v.i-1];
         if(v.i!==prev.i+2||!tx||tx.type!=='transfer'||tx.through||tx.walking||tx.endpointWalk||
-          tx.station!==prev.s.toStation||(tx.toStation||tx.station)!==s.fromStation||
-          !TOEI_TRANSFER.some(function(t){return (t[0]===prev.s.lineId&&t[1]===prev.s.toStation&&t[2]===s.lineId&&t[3]===s.fromStation)||
+          tx.station!==prev.s.toStation||(tx.toStation||tx.station)!==s.fromStation)return null;
+        var reboard=tx.reboard===true&&prev.s.lineId==='Oedo'&&s.lineId==='Oedo'&&
+          prev.s.toStation==='Tochomae'&&s.fromStation==='Tochomae'&&
+          Array.isArray(prev.s.stationPath)&&Array.isArray(s.stationPath);
+        if(!reboard&&!TOEI_TRANSFER.some(function(t){return (t[0]===prev.s.lineId&&t[1]===prev.s.toStation&&t[2]===s.lineId&&t[3]===s.fromStation)||
             (t[2]===prev.s.lineId&&t[3]===prev.s.toStation&&t[0]===s.lineId&&t[1]===s.fromStation);}))return null;
       }
-      for(var k=a;k!==b;k+=a<b?1:-1){
-        var next=k+(a<b?1:-1),u=toeiNode(s.lineId,line.stations[k]),w=toeiNode(s.lineId,line.stations[next]);
+      var path;
+      if(s.stationPath){
+        if(s.lineId!=='Oedo'||!Array.isArray(s.stationPath)||s.stationPath.length<2||
+          s.stationPath[0]!==s.fromStation||s.stationPath[s.stationPath.length-1]!==s.toStation)return null;
+        var ordered=rows[0].stations.slice().reverse().concat(rows[1].stations.slice().reverse().slice(1));
+        path=s.stationPath;
+        if(![ordered,ordered.slice().reverse()].some(function(seq){return seq.some(function(st,i){
+          return st===path[0]&&path.every(function(id,j){return seq[i+j]===id;});
+        });}))return null;
+      }else{
+        // Legacy endpoints alone cannot identify the Oedo branch/loop
+        // traversal. Keep only unambiguous contiguous inventory edges.
+        path=line.stations.slice(Math.min(a,b),Math.max(a,b)+1);
+        if(a>b)path.reverse();
+      }
+      for(var k=0;k<path.length-1;k++){
+        var u=toeiNode(s.lineId,path[k]),w=toeiNode(s.lineId,path[k+1]);
         var edge=(TOEI_GRAPH.get(u)||[]).find(function(e){return e[0]===w&&e[1]>0;});
         var key=[u,w].sort().join('~');
         if(!edge||seen.has(key))return null;

@@ -216,3 +216,36 @@ test('loop direction and separately verified destination render independently',(
  assert.equal((tr.match(/"search\.loop_inner":/g)||[]).length,4);
  assert.equal((tr.match(/"search\.loop_outer":/g)||[]).length,4);
 });
+
+test('Oedo operational sequence retains real bidirectional service and Tochomae reboarding',()=>{
+ const data=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));
+ const line=data.lines.Oedo,lines={Oedo:line};
+ const window={RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data},LINE_STATION_ORDER:data.lineStationOrder};
+ vm.runInNewContext(fs.readFileSync('js/route-search.js','utf8'),{window,console});
+ const api=window.RouteSearch;
+ const g=api.buildStationGraph();
+ assert.equal(g.get('Hikarigaoka').has('Shinjuku-Nishiguchi'),false);
+ assert.ok(g.get('Tochomae').has('Shinjuku'));assert.ok(g.get('Shinjuku').has('Tochomae'));
+ assert.ok(g.get('Tochomae').has('Shinjuku-Nishiguchi'));
+ for(const [a,b] of [['Hikarigaoka','Shinjuku-Nishiguchi'],['Shinjuku-Nishiguchi','Hikarigaoka']]){
+   const p=api.findRoute(a,b,'duration');
+   assert.ok(p);assert.equal(p.routeSegments.length,3);
+   assert.equal(p.routeSegments[1].station,'Tochomae');assert.equal(p.routeSegments[1].reboard,true);
+   assert.equal(p.routeSegments[1].through,false);
+   assert.equal(p.routeSegments[0].stationPath[0],a);assert.equal(p.routeSegments[2].stationPath.at(-1),b);
+ }
+ const p=api.findRoute('Nishi-Shinjuku-Gochome','Shinjuku','duration');
+ assert.equal(p.routeSegments.length,1);
+ assert.equal(JSON.stringify(p.routeSegments[0].stationPath),JSON.stringify(['Nishi-Shinjuku-Gochome','Tochomae','Shinjuku']));
+ assert.equal(api.getLinesForSegment('Hikarigaoka','Shinjuku-Nishiguchi').length,0);
+ assert.equal(api.getLinesForSegment('Shinjuku','Tochomae').length,1);
+});
+test('Oedo dated timetable must follow the chosen ordered stations, not just endpoints',async()=>{
+ const ride={type:'ride',lineId:'Oedo',fromStation:'Tochomae',toStation:'Shinjuku',stationPath:['Tochomae','Shinjuku']};
+ const good=row([dep('Tochomae','12:10'),arr('Shinjuku','12:12')],{_timetableDateVerified:true});
+ const wrong=row([dep('Tochomae','12:05'),dep('Shinjuku-Nishiguchi','12:06'),arr('Shinjuku','12:08')],{_timetableDateVerified:true});
+ const old={...good,_timetableDateVerified:false};
+ const p=await route(()=>Promise.resolve([wrong,old,good])).enrichSegments([ride],options);
+ assert.equal(p.complete,true);assert.equal(p.departure,'12:10');
+ assert.equal((await route(()=>Promise.resolve([wrong,old])).enrichSegments([ride],options)).complete,false);
+});

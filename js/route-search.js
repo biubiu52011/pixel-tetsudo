@@ -32,9 +32,16 @@
 
   // A service sequence is an ordered list of visits, not a second station registry.
   // Repeated visits have distinct routing states; never infer reverse rides.
-  function serviceSequence(line) {
-    if (!line || !Object.prototype.hasOwnProperty.call(line, 'serviceStationSequence')) return null;
-    const seq = line.serviceStationSequence;
+  // Toei official inner-loop service: Hikarigaoka -> Tochomae ->
+  // Shinjuku -> Daimon -> Ryogoku -> Tochomae (terminus).
+  // Outer-loop service is the reverse. Keep the two Tochomae visits
+  // distinct; crossing between them requires reboarding.
+  const OEDO_SERVICE_SEQUENCE=["Hikarigaoka","Nerima-Kasugacho","Toshimaen","Nerima","Shin-egota","Ochiai-Minami-Nagasaki","Nakai","Higashi-Nakano","Nakano-Sakaue","Nishi-Shinjuku-Gochome","Tochomae","Shinjuku","Yoyogi","Kokuritsu-Kyogijo","Aoyama-itchome","Roppongi","Azabu-Juban","Akabanebashi","Daimon","Shiodome","Tsukijishijo","Kachidoki","Tsukishima","Monzen-Nakacho","Kiyosumi-Shirakawa","Morishita","Ryogoku","Kuramae","Shin-Okachimachi","Ueno-Okachimachi","Hongo-Sanchome","Kasuga","Iidabashi","Ushigome-Kagurazaka","Ushigome-Yanagicho","Wakamatsu-Kawada","Higashi-Shinjuku","Shinjuku-Nishiguchi","Tochomae"];
+  function serviceSequence(line,lineId) {
+    if (!line) return null;
+    if (lineId==='Oedo'&&line.operator!=='Toei') return [];
+    if (lineId!=='Oedo'&&!Object.prototype.hasOwnProperty.call(line, 'serviceStationSequence')) return null;
+    const seq = lineId==='Oedo'?OEDO_SERVICE_SEQUENCE:line.serviceStationSequence;
     const known = new Set(line.stations || []);
     return Array.isArray(seq) && seq.length > 1 &&
       seq.every(st => known.has(st)) && new Set(seq).size === known.size &&
@@ -62,11 +69,14 @@
       if (!line || !line.stations) continue;
       if (_isTrunk(lineId)) continue;
       
-      const service = serviceSequence(line);
+      const service = serviceSequence(line,lineId);
       if (service !== null) {
         for (const st of line.stations) if (!graph.has(st)) graph.set(st, new Set());
         for (let i=1;i<service.length;i++) {
-          if (!_isTopologyBreak(line,service[i-1],service[i])) graph.get(service[i-1]).add(service[i]);
+          if (!_isTopologyBreak(line,service[i-1],service[i])) {
+            graph.get(service[i-1]).add(service[i]);
+            if(lineId==='Oedo')graph.get(service[i]).add(service[i-1]);
+          }
         }
         continue;
       }
@@ -251,7 +261,8 @@
         durations: Array.isArray(l.durations) ? l.durations : [],
         durationTotalMin: Number(l.durationTotalMin),
         topologyBreaks: Array.isArray(l.topologyBreaks) ? l.topologyBreaks : [],
-        serviceSequence: serviceSequence(l)
+        serviceSequence: serviceSequence(l,lid),
+        bidirectionalService: lid==='Oedo'
       };
     }
     _layerCache = { stationLines: stationLines, lineMeta: lineMeta, transferPenalty: buildTransferPenalty(lines), aliasTransfers: buildAliasTransfers(lines), stationGeoContexts: stationGeoContexts, stationCoords: sourceCoords };
@@ -437,6 +448,7 @@
       const explicit = meta.serviceSequence !== null;
       if (explicit) {
         if (state.visit < meta.serviceSequence.length - 1) adj.push(state.visit + 1);
+        if (meta.bidirectionalService && state.visit > 0) adj.push(state.visit - 1);
       } else {
         if (pos > 0) adj.push(pos - 1);
         if (pos < meta.stations.length - 1) adj.push(pos + 1);
@@ -647,7 +659,8 @@
       const hopCount = explicitPath ? seg.stationPath.length - 1 : (lo && lo[seg.from] != null && lo[seg.to] != null) ? Math.abs(lo[seg.to] - lo[seg.from]) : 1;
       const fare = (!explicitPath && lineId && window.FareEstimator) ? window.FareEstimator.estimateSegment(lineId, hopCount) : null;
       if (seg.from !== seg.to || explicitPath) {
-        segments.push({ type: 'ride', lineId, lineName, fromStation: seg.from, toStation: seg.to, duration, direction, trainType: TRAIN_TYPE_BY_LINE[lineId] || null, fare, walking: null });
+        segments.push({ type: 'ride', lineId, lineName, fromStation: seg.from, toStation: seg.to, duration, direction, trainType: TRAIN_TYPE_BY_LINE[lineId] || null, fare, walking: null,
+          ...(lineId==='Oedo'&&explicitPath?{stationPath:seg.stationPath.slice()}: {}) });
       }
       if (i < route.lineInfo.length - 1) {
         if (seg.reboardAfter) {
@@ -699,9 +712,10 @@
     const lines = [];
     for (const [lineId, line] of Object.entries(window.RailwayDB ? window.RailwayDB.getAllLines() : (window.DataLayer ? window.DataLayer.getAllLines() : window.UNIFIED_LINES || {}))) {
       if (line && line.stations) {
-        const seq = serviceSequence(line);
+        const seq = serviceSequence(line,lineId);
         if (seq !== null) {
-          if (seq.some((st,i)=>st===station1 && seq[i+1]===station2 && !_isTopologyBreak(line,station1,station2))) lines.push(line.name);
+          if (seq.some((st,i)=>((st===station1 && seq[i+1]===station2)||
+            (lineId==='Oedo'&&st===station2&&seq[i+1]===station1))&& !_isTopologyBreak(line,station1,station2))) lines.push(line.name);
           continue;
         }
         const idx1 = line.stations.indexOf(station1);
@@ -794,7 +808,7 @@
       var rides=route.routeSegments.filter(function(s){return s.type==='ride';});
       // No fixed ride/transfer ceiling; the candidate and probe budgets remain bounded.
       var signature=route.routeSegments.map(function(s){return s.type==='ride'?
-        s.lineId+':'+s.fromStation+':'+s.toStation:'tx:'+s.station+':'+s.toStation;}).join('|');
+        s.lineId+':'+s.fromStation+':'+s.toStation+(s.stationPath?':'+s.stationPath.join(','):''):'tx:'+s.station+':'+s.toStation;}).join('|');
       if(seen.has(signature))return;
       seen.add(signature);routes.push(route);
       rides.forEach(function(s){if(s.lineId&&!tested.has(s.lineId)&&pending.indexOf(s.lineId)<0)pending.push(s.lineId);});

@@ -233,3 +233,14 @@ test('Toei ordinary in-gate journey charges once and refuses artificial Oedo edg
    assert.equal(api.publishedFare(invalid).cash,null);
  }
 });
+
+test('Oedo explicit service path prices real loop edges and same-station reboarding without fake connections',()=>{
+ const a=mr('Oedo','Nishi-Shinjuku-Gochome','Shinjuku',{stationPath:['Nishi-Shinjuku-Gochome','Tochomae','Shinjuku']});
+ const r=api.publishedFare([a]);assert.equal(r.cash,180);assert.equal(r.ic,178);
+ const tail=mr('Oedo','Nishi-Shinjuku-Gochome','Tochomae',{stationPath:['Nishi-Shinjuku-Gochome','Tochomae']});
+ const loop=mr('Oedo','Tochomae','Shinjuku-Nishiguchi',{stationPath:['Tochomae','Shinjuku-Nishiguchi']});
+ const tx={type:'transfer',station:'Tochomae',toStation:'Tochomae',reboard:true,through:false};
+ assert.equal(api.publishedFare([tail,tx,loop]).cash,180);
+ assert.equal(api.publishedFare([tail,{...tx,reboard:false},loop]).cash,null);
+ assert.equal(api.publishedFare([mr('Oedo','Nishi-Shinjuku-Gochome','Shinjuku-Nishiguchi',{stationPath:['Nishi-Shinjuku-Gochome','Tochomae','Shinjuku-Nishiguchi']})]).cash,null);
+});

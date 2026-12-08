@@ -175,18 +175,26 @@
     }
     return null;
   }
-  function candidates(rows, from, to, ctx, lineId, servicePath, serviceLegs) {
+  function candidates(rows, from, to, ctx, lineId, servicePath, serviceLegs, stationPath) {
     var out = [], scope = lineId || (rows && rows[0] && rows[0]._sqlLineId) || '';
     var departures = indexedDepartures(rows,ctx,scope).get(canonicalKey(from)) || [];
     var target = canonicalKey(to);
     departures.forEach(function(entry) {
       var stops=entry.stops, tt=entry.tt;
-      if(servicePath && tt._timetableDateVerified!==true)return;
+      if((servicePath||stationPath) && tt._timetableDateVerified!==true)return;
+      if(stationPath&&tt._serviceDate!==ctx.date)return;
       var path=servicePath && servicePath.map(canonicalKey);
       for (var i=entry.start+1;i<stops.length;i++) {
         var stop=stops[i];
         if (!stop ||
             stopKey(stop,scope,'arrival')!==target) continue;
+        if(stationPath){
+          // Oedo's two visits to Tochomae cannot be matched by endpoints
+          // alone. All actual stops must match the selected ordered ride.
+          var expected=stationPath.map(canonicalKey);
+          var actual=stops.slice(entry.start,i+1).map(function(s){return stopKey(s,scope);});
+          if(actual.length!==expected.length||actual.some(function(st,n){return st!==expected[n];}))continue;
+        }
         if(path){
           var position=-1,valid=true;
           for(var j=entry.start;j<=i;j++){
@@ -369,7 +377,7 @@
       var choices=rides.map(function(r){
         var seen=new Map();
         sources(r).flatMap(function(v){
-          return candidates(v.source.rows,r.seg.fromStation,r.seg.toStation,ctx,v.id,r.seg.servicePath,r.seg.serviceLegs);
+          return candidates(v.source.rows,r.seg.fromStation,r.seg.toStation,ctx,v.id,r.seg.servicePath,r.seg.serviceLegs,r.seg.stationPath);
         }).forEach(function(hit){
           // Preserve distinct continuity identities, never let reference data
           // shadow a dated match or a published arrival with the same clock.

@@ -1,0 +1,3 @@
+# 第十八批：大江户线运营拓扑与都厅前换乘
+
+基线 46a151b。官方运营概要 https://www.kotsu.metro.tokyo.jp/about/service/subway.html （内回り光が丘发，经都庁前、大門、両国，终到都庁前；外回り反向）及光が丘、都庁前、新宿西口时刻表 https://www.kotsu.metro.tokyo.jp/subway/timetable/oedo/E38AD.html 、https://www.kotsu.metro.tokyo.jp/subway/timetable/oedo/n/E28CD.html 、https://www.kotsu.metro.tokyo.jp/subway/timetable/oedo/E01AD.html 。路线搜索层复用既有serviceSequence/reboard机制，以独立官方38站39次访问序列表示双向服务，重复都庁前访问分离，需换车时非直通。保持原始station inventory、坐标、地图、车辆、站台不变。真实路线stationPath随乘车段传递；日期核验时刻必须逐站匹配，防止仅端点匹配错误环向。票价使用已核验连续物理边与真实序列；都庁前同站换车一张票，非法假邻接/假直通拒绝。三组回归，首页缓存同步。实际班次缺失仍不补造；藏前等特殊改札及70円联络优惠未实现，独立PR CI及浏览器真实OD待验收。不写生产SQL、不合并main。
