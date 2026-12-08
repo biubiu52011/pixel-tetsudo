@@ -253,7 +253,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   assert.equal(migration.changes.filter(c => c.previous.coverRole === 'illustration').length, 9);
   const byName = new Map(data.spots.map(s => [s.name,s]));
   const relocated = new Map(['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).map(r=>[r.name,r.currentName]));
-  relocated.set('BEER VISTA BREWRY','BEER VISTA BREWERY'); // batch45 historical spelling correction
+  for(const n of [17,45]) for(const r of JSON.parse(source('data/core/tourism_global_staging_g0_g1_g2_'+n+'.json')).records) if(r.after&&r.name!==r.after.name) relocated.set(r.name,r.after.name);
   const retiredEntities = new Set(JSON.parse(source('data/core/tourism_entity_review_batches13_16.json')).records.filter(r=>!r.after || r.action==='replace').map(r=>r.name));
   const deleted = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
   for(const name of deleted) assert.ok(!byName.has(name),name+' must not be active');
