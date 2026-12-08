@@ -6,6 +6,7 @@ on:
       - .github/workflows/audit-toei-gtfs-intake.yml
       - scripts/probe-toei-gtfs.py
       - scripts/review-toei-asakusa-gtfs.py
+      - scripts/audit-gtfs-route.py
 permissions:
   contents: read
 jobs:
