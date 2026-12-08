@@ -22,6 +22,23 @@ test('reviewed workshop location and access information stays consistent',()=>{
 
 // 第14批并发配图合并：逐条保留历史记录，验证后继链而非放宽原断言。
 const batch14=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_14.json'));
+
+// Verify each immutable snapshot against its complete audited successor chain.
+function assertArchivedSuccessors(record,batch){
+ let current=record.after;
+ for(let n=batch+1;n<=71;n++){
+  const file='data/core/tourism_global_staging_g0_g1_g2_'+String(n).padStart(2,'0')+'.json';
+  if(!fs.existsSync(path.resolve(__dirname,'..',file)))continue;
+  const matches=JSON.parse(read(file)).records.filter(next=>next.name===current.name);
+  assert.ok(matches.length<=1,record.name+' duplicate successors in '+file);
+  if(!matches.length)continue;
+  assert.deepEqual(matches[0].before,current,record.name+' history discontinuity in '+file);
+  current=matches[0].after;
+  assert.ok(current,record.name+' unexpectedly retired in '+file);
+ }
+ assert.deepEqual(find(record.after.name),current,record.name+' latest audit mismatch');
+}
+
 function assertArchivedCurrent(r,s) {
  const successor=batch14.records.find(x=>x.name===r.after.name);
  if(successor){assert.deepEqual(successor.before,r.after);if(successor.name==='TEMARU OMUSUBI STAND'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_53.json')).records[0];assert.deepEqual(next.before,successor.after);assert.deepEqual(s,next.after);}else if(successor.name==='下町グルメ食堂 勝めし屋'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_60.json')).records[0];assert.deepEqual(next.before,successor.after);assert.deepEqual(s,next.after);}else assert.deepEqual(s,successor.after);}
@@ -60,7 +77,7 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(batch14.records.length,15);
  let fields=0,items=0;
  for(const r of batch14.records){
-  if(r.name==='TEMARU OMUSUBI STAND'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_53.json')).records[0];assert.deepEqual(next.before,r.after);assert.deepEqual(find(r.name),next.after);}else if(r.name==='下町グルメ食堂 勝めし屋'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_60.json')).records[0];assert.deepEqual(next.before,r.after);assert.deepEqual(find(r.name),next.after);}else assert.deepEqual(find(r.name),r.after);
+  assertArchivedSuccessors(r,14);
   const copy=JSON.parse(JSON.stringify(r.before));
   const changedItems=new Set();
   for(const d of r.changes){
@@ -92,7 +109,7 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
 test('batch17 official shop identity, hours and conservative prices',()=>{
  const archive=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_17.json'));
  assert.equal(archive.records.length,3);
- for(const r of archive.records){const s=find(r.after.name);if(r.name==='江戸うさぎ'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_48.json')).records.find(x=>x.name===r.name);const latest=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_64.json')).records.find(x=>x.name===r.name);assert.deepEqual(r.after,next.before);assert.deepEqual(next.after,latest.before);assert.deepEqual(s,latest.after);}else if(r.name==='ブルーボトルコーヒー 清澄白河フラッグシップカフェ'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_52.json')).records.find(x=>x.name===r.name);assert.deepEqual(r.after,next.before);assert.deepEqual(s,next.after);}else if(r.name==='寒天工房 讃岐屋'){const next=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_57.json')).records.find(x=>x.name===r.name);assert.deepEqual(next.before,r.after);assert.deepEqual(s,next.after);}else assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.menu.length,s.menu_i18n.length);assert.equal(s.fee,undefined);assert.equal(s.fee_i18n,undefined);}
+ for(const r of archive.records){const s=find(r.after.name);assertArchivedSuccessors(r,17);assert.deepEqual(s.coord,r.before.coord);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.menu.length,s.menu_i18n.length);assert.equal(s.fee,undefined);assert.equal(s.fee_i18n,undefined);}
  const b=find('ブルーボトルコーヒー 清澄白河フラッグシップカフェ'),e=find('江戸うさぎ'),k=find('寒天工房 讃岐屋');assert.ok(b.menu.every(m=>!m.price));assert.ok(e.menu.every(m=>!m.price));assert.match(e.hours,/11:00～16:30/);assert.match(k.hours,/喫茶12:00～15:30/);assert.deepEqual(k.menu.map(m=>m.price),['850円','1,350円',undefined]);assert.ok(k.menu.slice(0,2).every(m=>m.sourceType==='official'&&m.sourceUrl&&m.verifiedAt));
 });
 
@@ -106,7 +123,7 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
 
  test('batch19 source fares, hours and removed illustration references',()=>{
  const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_19.json'));assert.equal(a.records.length,4);
- for(const r of a.records){const s=find(r.name);assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);if(r.name!=='御菓子司 たから家')assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));}
+ for(const r of a.records){const s=find(r.name);assertArchivedSuccessors(r,19);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);if(r.name!=='御菓子司 たから家')assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));}
  const y=find('深川吉野屋');assert.deepEqual(y.menu.map(m=>m.price),['11,000円（税込）','男性9,000円／女性・高校生7,500円／中学生以下6,000円']);assert.ok(y.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.verifiedAt));assert.match(y.visitNotes[0].text,/季節運航/);
  const t=find('御菓子司 たから家');const old=a.records.find(r=>r.name===t.name).before;assert.deepEqual(t.menu,old.menu.map(({cover,coverRole,...m})=>m));assert.deepEqual(t.menu_i18n,old.menu_i18n);assert.ok(t.menu.every(m=>!m.cover&&!m.coverRole));assert.match(find('喫茶YOU').hours,/16:30/);assert.match(find('木挽町よしや').hours.ja,/10:00～13:00/);
  });
@@ -121,7 +138,7 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
 
  test('batch21 published panda cafe prices and corrected soba and miso ramen information',()=>{
  const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_21.json'));assert.equal(a.records.length,3);
- for(const r of a.records){const s=find(r.name);if(r.name==='味噌一 高円寺本店'){const successor=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_71.json')).records.find(x=>x.name===r.name);assert.deepEqual(successor.before,r.after);assert.deepEqual(s,successor.after);}else assert.deepEqual(s,r.after);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
+ for(const r of a.records){const s=find(r.name);assertArchivedSuccessors(r,21);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));assert.equal(s.fee,undefined);}
  const p=find('パンダ茶房by銀座清月堂');assert.deepEqual(p.menu.map(m=>m.price),['1,320円（税込）','1,760円（税込）']);assert.ok(p.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));assert.match(p.visitNotes[0].text,/来店時に確認/);
  const s=find('なぜ蕎麦にラー油を入れるのか');assert.match(s.hours,/土日祝は21:00/);assert.ok(s.menu.every(m=>m.price===undefined));
  const m=find('味噌一 高円寺本店');assert.match(m.desc,/52種類の材料/);assert.ok(m.menu.every(m=>m.price===undefined));
