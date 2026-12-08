@@ -685,7 +685,7 @@ test('Ome west, Itsukaichi and Hachiko keep verified single platform numbers; ob
   const window={};
   vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
   const {resolve,resolveTrain}=window.PlatformResolver;
-  for(const [line,rows] of Object.entries({"Ome":[["Miyanohira","1","2"],["Hinatawada","1","1"],["Ishigamimae","1","1"],["Ikusabata","1","1"],["Sawai","1","1"],["Mitake","1","2"],["Kawai","1","1"],["Furusato","1","2"],["Hatonosu","1","2"],["Shiromaru","1","1"]],"Itsukaichi":[["Kumagawa","1","1"],["Higashi-Akiru","2","1"],["Akigawa","1","2"],["Musashi-Hikida","1","1"],["Musashi-Masuko","1","2"]],"Hachiko":[["Kita-Hachioji","2","1"],["Komiya","2","1"],["Higashi-Fussa","1","2"],["Kaneko","2","1"],["Higashi-Hanno","2","3"]]})) {
+  for(const [line,rows] of Object.entries({"Ome":[["Miyanohira","1","2"],["Hinatawada","1","1"],["Ishigamimae","1","1"],["Ikusabata","1","1"],["Sawai","1","1"],["Kawai","1","1"],["Furusato","1","2"],["Hatonosu","1","2"],["Shiromaru","1","1"]],"Itsukaichi":[["Kumagawa","1","1"],["Higashi-Akiru","2","1"],["Akigawa","1","2"],["Musashi-Hikida","1","1"],["Musashi-Masuko","1","2"]],"Hachiko":[["Kita-Hachioji","2","1"],["Komiya","2","1"],["Higashi-Fussa","1","2"],["Kaneko","2","1"],["Higashi-Hanno","2","3"]]})) {
     for(const [station,forward,backward] of rows) {
       assert.equal(resolve(line,station,1,true),forward,line+'/'+station);
       assert.equal(resolve(line,station,-1,true),backward,line+'/'+station);
@@ -695,7 +695,7 @@ test('Ome west, Itsukaichi and Hachiko keep verified single platform numbers; ob
       assert.equal(resolveTrain(line,'unknown','Weekday','2026-12-07',station,'09:00','departure'),null,station);
     }
   }
-  for(const [line,stations] of Object.entries({Ome:['Higashi-Ome','Futamatao','Okutama'],Itsukaichi:['Haijima','Musashi-Itsukaichi'],Hachiko:['Haijima','Hakonegasaki','Komagawa']})) {
+  for(const [line,stations] of Object.entries({Ome:['Higashi-Ome','Futamatao','Okutama'],Itsukaichi:['Haijima','Musashi-Itsukaichi'],Hachiko:['Haijima']})) {
     for(const station of stations) for(const direction of [1,-1]) assert.equal(resolve(line,station,direction,true),null,'variable, unnumbered or unverified station excluded: '+station);
   }
 });
@@ -734,4 +734,54 @@ test('Hachiko and Sagami add verified directional platform numbers without guess
   }
   for(const [line,stations] of Object.entries({Hachiko:['Myokaku'],Kawagoe:['Nishi-Kawagoe'],Sagami:['Kagawa','Hashimoto']}))
     for(const station of stations) for(const dir of [1,-1]) assert.equal(resolve(line,station,dir,true),null,'unnumbered or variable: '+station);
+});
+
+
+test('八高线小川町与都营新宿线同名站的 canonical 身份分离，高丽川仅保留确定方向', () => {
+  const db=JSON.parse(read('data/core/railway_data.json'));
+  assert.equal(db.lines.Hachiko.stations[12],'Ogawa-machi');
+  assert.equal(db.lineStationOrder.Hachiko['Ogawa-machi'],12);
+  assert.equal(db.lineStationOrder.Hachiko.Ogawamachi,undefined);
+  assert.equal(db.stationLines.Ogawamachi.includes('Hachiko'),false);
+  assert.deepEqual(db.stationLines['Ogawa-machi'],['Tojo','Hachiko']);
+  assert.equal(db.lineStationOrder.Shinjuku.Ogawamachi,6);
+  assert.equal(db.lineStationOrder.Tojo['Ogawa-machi'],32);
+  assert.deepEqual(JSON.parse(read('data/core/railway_data.compact.json')),db);
+  const offline={}; vm.runInNewContext(read('data/core/railway-data.file.js'),{window:offline});
+  assert.deepEqual(JSON.parse(JSON.stringify(offline.RAILWAY_DATA)),db);
+  const window={}; vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+  const {resolve}=window.PlatformResolver;
+  for(const id of ['Ogawamachi','Ogawa-machi']) for(const dir of [1,-1]) assert.equal(resolve('Hachiko',id,dir,true),null);
+  assert.equal(resolve('Hachiko','Komagawa',1,true),'2');
+  assert.equal(resolve('Hachiko','Komagawa',-1,true),null);
+  assert.equal(resolve('Hachiko','Komagawa',0,true),null);
+});
+
+
+test('第16批固定番线：埼京线普通站、赤羽纠错及折返例外', () => {
+  const window={};
+  vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+  const {resolve}=window.PlatformResolver;
+  for(const [station,forward,backward] of [["Itabashi","1","2"],["Jujo","1","2"],["Kita-Akabane","2","1"],["Ukimafunado","2","1"],["Toda-Koen","2","1"],["Toda","2","1"],["Kita-Toda","2","1"],["Naka-Urawa","2","1"],["Minami-Yono","2","1"],["Yono-Hommachi","2","1"],["Kita-Yono","2","1"],["Akabane","8","7"]]) {
+    assert.equal(resolve('SaikyoKawagoe',station,1,true),forward,station);
+    assert.equal(resolve('SaikyoKawagoe',station,-1,true),backward,station);
+  }
+  assert.equal(resolve('SaikyoKawagoe','Shinjuku',1,true),null);
+  for(const dir of [1,-1]) assert.equal(resolve('SaikyoKawagoe','Musashi-Urawa',dir,true),null);
+  assert.equal(resolve('Ome','Mitake',1,true),'1');
+  assert.equal(resolve('Ome','Mitake',-1,true),null);
+  assert.equal(resolve('Hachiko','Hakonegasaki',1,true),'2');
+  assert.equal(resolve('Hachiko','Hakonegasaki',-1,true),null);
+  for(const line of ['Hachiko','Itsukaichi']) for(const dir of [1,-1]) assert.equal(resolve(line,'Haijima',dir,true),null);
+});
+
+test('第16批真实数据回归：小川町同名站四种输入均保留两种候选', () => {
+  const db=JSON.parse(read('data/core/railway_data.json'));
+  const i18n=JSON.parse(read('data/core/station_i18n.json'));
+  const window={UNIFIED_LINES:db.lines,STATION_I18N:i18n,STATION_NAME_MAP:db.name_map};
+  vm.runInNewContext(read('js/station-resolver.js'),{window});
+  for(const query of ['小川町','小川町駅','Ogawamachi','오가와마치']) {
+    const found=window.StationResolver.resolve(query);
+    for(const id of ['Ogawamachi','Ogawa-machi']) assert.ok(found.some(x=>x.stationId===id&&x.status==='AMBIGUOUS'),query+' / '+id+' / '+JSON.stringify(found));
+  }
 });
