@@ -131,3 +131,39 @@ test('legacy express stays usable but accounting proof requires every line to be
   else assert.equal(p.times[0].verifiedServiceLegs,null);
  }
 });
+
+test('source coverage diagnostics distinguish dated, historical, unverified, wrong date and no matching stop',async()=>{
+ const cases=[
+   [run({}), 'dated-candidate-found', 'dateVerifiedRowCount'],
+   [run({_timetableDateVerified:false,_planSource:'historical-reference'}),'historical-reference-only','historicalReferenceCount'],
+   [run({_timetableDateVerified:false}),'date-unverified-source-only','dateUnverifiedRowCount'],
+   [run({_serviceDate:'2026-12-06'}),'date-or-calendar-mismatch','wrongDateCount'],
+   [run({},[stop('OffRoute','12:20',false)]),'no-matching-dated-stop-pair','dateVerifiedRowCount']
+ ];
+ for(const [row,reason,field] of cases){
+   const w=setup({Access:[row]});
+   const route=w.RouteSearch.findDirectServiceCandidates('Airport','City','combo',8)[0];
+   const p=await w.RouteTimetable.enrichSegments(route.routeSegments,options);
+   assert.equal(p.diagnostics[0].coverageReason,reason);
+   assert.equal(p.diagnostics[0].coverage[field],1);
+   assert.equal(p.diagnostics[0].missingTrainCount,null);
+   if(!p.complete)assert.equal(p.noServiceConfirmed,false);
+ }
+});
+test('empty, failed, calendar and adapter source states never establish no service',async()=>{
+ for(const [state,expected] of [['empty-source','no-source-rows'],['source-error','source-unavailable-or-error'],['calendar-unverified','calendar-unverified'],['adapter-rejected','adapter-rejected']]){
+   const w=setup({});
+   w.ODPTClient.getCachedTrainRuns=(id,date)=>{
+     const rows=[];
+     Object.defineProperty(rows,'_routeSourceStatus',{value:{lineId:id,serviceDate:date,state}});
+     return Promise.resolve(rows);
+   };
+   const route=w.RouteSearch.findDirectServiceCandidates('Airport','City','combo',8)[0];
+   const p=await w.RouteTimetable.enrichSegments(route.routeSegments,options);
+   assert.equal(p.complete,false);assert.equal(p.noServiceConfirmed,false);
+   assert.equal(p.coverageReason,'segment-source-or-match-gap');
+   assert.equal(p.diagnostics[0].coverageReason,expected);
+   assert.equal(p.diagnostics[0].missingTrainCount,null);
+   assert.equal(p.diagnostics[0].sources.length,2);
+ }
+});
