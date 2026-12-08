@@ -530,3 +530,38 @@ test('Keikyu Wing rejects boarding-only stops, reverse travel, unverified and op
  const joined=[r,{type:'transfer',station:'Kanazawa-Bunko'},mr('Keikyu','Kanazawa-Bunko','Yokosuka-Chuo')];
  assert.equal(api.publishedFare(joined,{complete:true,times:{0:e.times[0],2:e.times[0]}}).cash,null);
 });
+
+test('Hokuso through Keisei to Toei uses official Oshiage matrix and 30/40 yen discounts in both directions',()=>{
+ const p=plan('odpt.TrainType:Hokuso.Local').times[0];
+ const tx=station=>({type:'transfer',station,through:true});
+ const baseCash=[390,480,480,530,580,580,630,680,750,820,820,920,970,1020];
+ const baseIc=[387,478,478,529,578,578,626,674,745,816,816,919,967,1010];
+ const ids=data.lines.Hokuso.stations.slice(1);
+ const reverse=legs=>legs.slice().reverse().map(v=>v.type==='ride'?{...v,fromStation:v.toStation,toStation:v.fromStation}:v);
+ const schedule=legs=>({complete:true,times:Object.fromEntries(legs.flatMap((v,i)=>v.type==='ride'?[[i,p]]:[])),connections:Object.fromEntries(legs.flatMap((v,i)=>v.type==='transfer'?[[i,{through:true}]]:[]))});
+ for(let i=0;i<ids.length;i++){
+  const legs=[mr('Hokuso',ids[i],'Keisei-Takasago'),tx('Keisei-Takasago'),mr('Keisei','Keisei-Takasago','Aoto'),tx('Aoto'),mr('KeiseiOshiage','Aoto','Oshiage')];
+  const full=[...legs,tx('Oshiage'),mr('Asakusa','Oshiage','Asakusa')];
+  for(const l of [legs,reverse(legs)]){
+   const r=api.publishedFare(l,schedule(l));assert.equal(r.complete,true,ids[i]);assert.equal(r.cash,baseCash[i]);assert.equal(r.ic,baseIc[i]);assert.equal(r.discount,0);
+  }
+  for(const l of [full,reverse(full)]){
+   const r=api.publishedFare(l,schedule(l)),d=i>=6?40:30;
+   assert.equal(r.complete,true,ids[i]);assert.equal(r.cash,baseCash[i]+180-d);assert.equal(r.ic,baseIc[i]+178-d);assert.equal(r.discount,d);assert.equal(r.items.length,3);
+  }
+ }
+});
+test('Hokuso connection rejects unverified through, paid services, gate breaks, and incorrect boundary',()=>{
+ const p=plan('odpt.TrainType:Keisei.Local').times[0];
+ const legs=[mr('Hokuso','HS-Shin-Shibamata','Keisei-Takasago'),{type:'transfer',station:'Keisei-Takasago',through:true},mr('Keisei','Keisei-Takasago','Aoto'),{type:'transfer',station:'Aoto'},mr('KeiseiOshiage','Aoto','Oshiage'),{type:'transfer',station:'Oshiage',through:true},mr('Asakusa','Oshiage','Asakusa')];
+ const s={complete:true,times:{0:p,2:p,4:p,6:p},connections:{1:{through:true},5:{through:true}}};
+ assert.equal(api.publishedFare(legs,s).cash,540);
+ for(const bad of [{...s,connections:{}},{...s,complete:false},{...s,times:{...s.times,0:{...p,dateVerified:false}}},{...s,times:{...s.times,0:{...p,trainType:'odpt.TrainType:Keisei.AccessExpress'}}}]){
+  assert.equal(api.publishedFare(legs,bad).complete,false);
+ }
+ for(const v of [{...legs[1],walking:true},{...legs[1],station:'Aoto'},{...legs[1],reboard:true}]){
+  assert.equal(api.publishedFare([legs[0],v,...legs.slice(2)],s).complete,false);
+ }
+ const ordinary=api.publishedFare([mr('KeiseiOshiage','Oshiage','Aoto')],plan('odpt.TrainType:Keisei.Local'));
+ assert.equal(ordinary.cash,200);assert.equal(ordinary.ic,199);
+});
