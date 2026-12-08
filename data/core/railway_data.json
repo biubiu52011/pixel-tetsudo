@@ -1089,8 +1089,8 @@
       "lng": 139.012338
     },
     "Maebashi": {
-      "lat": 36.3911,
-      "lng": 139.0606
+      "lat": 36.383236,
+      "lng": 139.073028
     },
     "Takaradai": {
       "lat": 35.7189,
@@ -8529,8 +8529,8 @@
       "lng": 135.82741944
     },
     "Aizu-Oshio": {
-      "lat": 37.393,
-      "lng": 139.396
+      "lat": 37.392803,
+      "lng": 139.41308
     },
     "Tonami": {
       "lat": 34.74143333,
@@ -18645,6 +18645,446 @@
     "Toya-Kushiro": {
       "lat": 43.047886,
       "lng": 144.458386
+    },
+    "Higashi-Narita": {
+      "lat": 35.770132817322,
+      "lng": 140.38725065196
+    },
+    "Shibayama-Chiyoda": {
+      "lat": 35.754135944981,
+      "lng": 140.39941528133
+    },
+    "Resort-Gateway": {
+      "lat": 35.63511,
+      "lng": 139.88495
+    },
+    "Tokyo-Disneyland": {
+      "lat": 35.635845,
+      "lng": 139.878445
+    },
+    "Bayside-Station": {
+      "lat": 35.627944444444445,
+      "lng": 139.87641666666667
+    },
+    "Tokyo-DisneySea": {
+      "lat": 35.627235,
+      "lng": 139.88949
+    },
+    "Nishi-Toride": {
+      "lat": 35.908656,
+      "lng": 140.059394
+    },
+    "Terahara": {
+      "lat": 35.911972,
+      "lng": 140.054514
+    },
+    "Shin-Toride": {
+      "lat": 35.917483,
+      "lng": 140.042828
+    },
+    "Yumemino": {
+      "lat": 35.921128,
+      "lng": 140.034789
+    },
+    "Inatoi": {
+      "lat": 35.926397,
+      "lng": 140.022436
+    },
+    "Togashira": {
+      "lat": 35.929325,
+      "lng": 140.014092
+    },
+    "Minami-Moriya": {
+      "lat": 35.934244,
+      "lng": 140.002103
+    },
+    "Shin-Moriya": {
+      "lat": 35.966525,
+      "lng": 139.985739
+    },
+    "Kokinu": {
+      "lat": 35.981183,
+      "lng": 139.983211
+    },
+    "Mitsukaido": {
+      "lat": 36.018347,
+      "lng": 139.991967
+    },
+    "Kita-Mitsukaido": {
+      "lat": 36.032086,
+      "lng": 139.992808
+    },
+    "Nakatsuma": {
+      "lat": 36.047228,
+      "lng": 139.990544
+    },
+    "Mitsuma": {
+      "lat": 36.073875,
+      "lng": 139.982758
+    },
+    "Minami-Ishige": {
+      "lat": 36.102411,
+      "lng": 139.973856
+    },
+    "Ishige": {
+      "lat": 36.117228,
+      "lng": 139.974133
+    },
+    "Tamamura": {
+      "lat": 36.1356,
+      "lng": 139.969839
+    },
+    "Sodo": {
+      "lat": 36.154022,
+      "lng": 139.970425
+    },
+    "Daiho": {
+      "lat": 36.203089,
+      "lng": 139.970328
+    },
+    "Tobanoe": {
+      "lat": 36.223244,
+      "lng": 139.976425
+    },
+    "Kurogo": {
+      "lat": 36.247397,
+      "lng": 139.975139
+    },
+    "Otago": {
+      "lat": 36.278242,
+      "lng": 139.959636
+    },
+    "Kantetsu-Sanuki": {
+      "lat": 35.929342,
+      "lng": 140.138208
+    },
+    "Ireji": {
+      "lat": 35.919106,
+      "lng": 140.157106
+    },
+    "Kantetsu-Ryugasaki": {
+      "lat": 35.908492,
+      "lng": 140.179253
+    },
+    "Kazusa-Murakami": {
+      "lat": 35.496171,
+      "lng": 140.100355
+    },
+    "Amaariki": {
+      "lat": 35.481729,
+      "lng": 140.124264
+    },
+    "Kazusa-Mitsumata": {
+      "lat": 35.46592,
+      "lng": 140.12672
+    },
+    "Kazusa-Yamada": {
+      "lat": 35.454105,
+      "lng": 140.126128
+    },
+    "Kofudai-Chiba": {
+      "lat": 35.439662,
+      "lng": 140.114174
+    },
+    "Umatate": {
+      "lat": 35.423795,
+      "lng": 140.114719
+    },
+    "Kazusa-Ushiku": {
+      "lat": 35.400213,
+      "lng": 140.142255
+    },
+    "Kazusa-Kawama": {
+      "lat": 35.388047,
+      "lng": 140.150968
+    },
+    "Kazusa-Tsurumai": {
+      "lat": 35.381346,
+      "lng": 140.165006
+    },
+    "Kazusa-Kubo": {
+      "lat": 35.367481,
+      "lng": 140.154438
+    },
+    "Takataki": {
+      "lat": 35.353074,
+      "lng": 140.150246
+    },
+    "Satomi": {
+      "lat": 35.336685,
+      "lng": 140.145505
+    },
+    "Itabu": {
+      "lat": 35.320512,
+      "lng": 140.142358
+    },
+    "Tsukizaki": {
+      "lat": 35.302203,
+      "lng": 140.139394
+    },
+    "Kazusa-Okubo": {
+      "lat": 35.283367,
+      "lng": 140.145924
+    },
+    "Yoro-Keikoku": {
+      "lat": 35.266409,
+      "lng": 140.159382
+    },
+    "Ryuokyo": {
+      "lat": 36.860889,
+      "lng": 139.718583
+    },
+    "Kawaji-Onsen": {
+      "lat": 36.884056,
+      "lng": 139.703778
+    },
+    "Kawaji-Yumoto": {
+      "lat": 36.895167,
+      "lng": 139.702778
+    },
+    "Yunishigawa-Onsen": {
+      "lat": 36.929472,
+      "lng": 139.68825
+    },
+    "Nakamiyori-Onsen": {
+      "lat": 36.985306,
+      "lng": 139.698972
+    },
+    "Kamimiyori-Shiobara-Onsenguchi": {
+      "lat": 37.014361,
+      "lng": 139.727194
+    },
+    "Ojika-Kogen": {
+      "lat": 37.047861,
+      "lng": 139.723861
+    },
+    "Aizu-Kogen-Ozeguchi": {
+      "lat": 37.090028,
+      "lng": 139.705111
+    },
+    "Chuo-Maebashi": {
+      "lat": 36.391144,
+      "lng": 139.074908
+    },
+    "Jomo-Joto": {
+      "lat": 36.391186,
+      "lng": 139.08105
+    },
+    "Jomo-Mitsumata": {
+      "lat": 36.393783,
+      "lng": 139.088933
+    },
+    "Jomo-Katakai": {
+      "lat": 36.393992,
+      "lng": 139.095658
+    },
+    "Jomo-Kamiizumi": {
+      "lat": 36.394189,
+      "lng": 139.106731
+    },
+    "Jomo-Akasaka": {
+      "lat": 36.397453,
+      "lng": 139.117453
+    },
+    "Jomo-Shinzo-Kekkan-Center": {
+      "lat": 36.405172,
+      "lng": 139.128828
+    },
+    "Jomo-Egi": {
+      "lat": 36.407353,
+      "lng": 139.133794
+    },
+    "Jomo-Ogo": {
+      "lat": 36.413003,
+      "lng": 139.156664
+    },
+    "Jomo-Higoshi": {
+      "lat": 36.415531,
+      "lng": 139.173486
+    },
+    "Jomo-Kitahara": {
+      "lat": 36.413667,
+      "lng": 139.184839
+    },
+    "Jomo-Araya": {
+      "lat": 36.413806,
+      "lng": 139.196444
+    },
+    "Jomo-Kasukawa": {
+      "lat": 36.416683,
+      "lng": 139.210708
+    },
+    "Jomo-Zen": {
+      "lat": 36.417083,
+      "lng": 139.221892
+    },
+    "Jomo-Niisato": {
+      "lat": 36.418589,
+      "lng": 139.237728
+    },
+    "Jomo-Nikkawa": {
+      "lat": 36.418222,
+      "lng": 139.257844
+    },
+    "Jomo-Higashi-Nikkawa": {
+      "lat": 36.422003,
+      "lng": 139.267594
+    },
+    "Jomo-Kiryu-Kyujomae": {
+      "lat": 36.4192,
+      "lng": 139.298142
+    },
+    "Jomo-Tennojuku": {
+      "lat": 36.414958,
+      "lng": 139.308125
+    },
+    "Jomo-Fujiyamashita": {
+      "lat": 36.414092,
+      "lng": 139.3159
+    },
+    "Jomo-Maruyamashita": {
+      "lat": 36.416803,
+      "lng": 139.321683
+    },
+    "Nishi-Kiryu": {
+      "lat": 36.413958,
+      "lng": 139.333761
+    },
+    "Minami-Wakamatsu": {
+      "lat": 37.459481,
+      "lng": 139.914387
+    },
+    "Aizu-Kadota": {
+      "lat": 37.442455,
+      "lng": 139.913791
+    },
+    "Aizu-Amaya": {
+      "lat": 37.416692,
+      "lng": 139.917639
+    },
+    "Ashinomaki-Onsen": {
+      "lat": 37.395642,
+      "lng": 139.932307
+    },
+    "Okawa-Dam-Koen": {
+      "lat": 37.34683,
+      "lng": 139.920784
+    },
+    "Ashinomaki-Onsen-Minami": {
+      "lat": 37.334565,
+      "lng": 139.918654
+    },
+    "Yunokami-Onsen": {
+      "lat": 37.304006,
+      "lng": 139.895158
+    },
+    "To-no-Hetsuri": {
+      "lat": 37.27454,
+      "lng": 139.90162
+    },
+    "Yagoshima": {
+      "lat": 37.266301,
+      "lng": 139.889963
+    },
+    "Aizu-Shimogo": {
+      "lat": 37.255185,
+      "lng": 139.864971
+    },
+    "Aizu-Furusato-Koen": {
+      "lat": 37.243051,
+      "lng": 139.858958
+    },
+    "Yoson-Koen": {
+      "lat": 37.224499,
+      "lng": 139.841774
+    },
+    "Tajima-Koko-Mae": {
+      "lat": 37.209514,
+      "lng": 139.800779
+    },
+    "AizuTajima": {
+      "lat": 37.203261,
+      "lng": 139.774279
+    },
+    "Naka-Arai": {
+      "lat": 37.1802,
+      "lng": 139.750885
+    },
+    "Aizu-Arakai": {
+      "lat": 37.153297,
+      "lng": 139.733669
+    },
+    "Aizu-Sanson-Dojo": {
+      "lat": 37.14479,
+      "lng": 139.732039
+    },
+    "Nanakadake-Tozanguchi": {
+      "lat": 37.1242409,
+      "lng": 139.7173209
+    },
+    "Nanukamachi": {
+      "lat": 37.501172,
+      "lng": 139.919021
+    },
+    "Niitsuru": {
+      "lat": 37.517211,
+      "lng": 139.828613
+    },
+    "Wakamiya": {
+      "lat": 37.535268,
+      "lng": 139.828285
+    },
+    "Todera": {
+      "lat": 37.569387,
+      "lng": 139.785207
+    },
+    "Godo": {
+      "lat": 37.516355,
+      "lng": 139.709874
+    },
+    "Takiya": {
+      "lat": 37.494304,
+      "lng": 139.697946
+    },
+    "Aizu-Nishikata": {
+      "lat": 37.480929,
+      "lng": 139.661472
+    },
+    "Tadami-Hayato": {
+      "lat": 37.470006,
+      "lng": 139.593578
+    },
+    "Aizu-Mizunuma": {
+      "lat": 37.483001,
+      "lng": 139.560633
+    },
+    "Honna": {
+      "lat": 37.444743,
+      "lng": 139.498787
+    },
+    "Aizu-Kosugawa": {
+      "lat": 37.398698,
+      "lng": 139.469411
+    },
+    "Aizu-Gamo": {
+      "lat": 37.381792,
+      "lng": 139.333321
+    },
+    "Tadami": {
+      "lat": 37.350259,
+      "lng": 139.314783
+    },
+    "Oshirakawa": {
+      "lat": 37.341635,
+      "lng": 139.120921
+    },
+    "Kamijo": {
+      "lat": 37.346791,
+      "lng": 139.05067
+    },
+    "Uonuma-Tanaka": {
+      "lat": 37.294413,
+      "lng": 138.992578
     }
   },
   "lines": {
@@ -18949,12 +19389,6 @@
         {
           "station": "Ueno",
           "lineId": "UtsunomiyaJR",
-          "type": "in",
-          "note": ""
-        },
-        {
-          "station": "Okachimachi",
-          "lineId": "Hibiya",
           "type": "in",
           "note": ""
         },
@@ -19388,6 +19822,14 @@
           "lineId": "KanazawaSeaside",
           "type": "out",
           "note": "シーサイドライン・別改札乗換"
+        },
+        {
+          "station": "Okachimachi",
+          "lineId": "Hibiya",
+          "type": "out",
+          "note": "",
+          "toStation": "Naka-Okachimachi",
+          "evidenceUrl": "https://www.tokyometro.jp/station/naka-okachimachi/index.html"
         }
       ],
       "nameZh": "京滨东北线・根岸线",
@@ -20930,6 +21372,23 @@
           "toStation": "Matsudo",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Toride",
+          "lineId": "KantetsuJoso",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
+        },
+        {
+          "station": "Ryugasaki",
+          "lineId": "KantetsuRyugasaki",
+          "type": "out",
+          "note": "徒歩約3分",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/",
+          "toStation": "Kantetsu-Sanuki",
+          "walkMinutesApprox": 3,
+          "walkingEvidenceUrl": "https://www.navitime.co.jp/transfer/searchlist?defaultCondition=0&dnvStationCode=00009751&orvStationCode=00002770"
         }
       ],
       "nameZh": "常磐快速线",
@@ -21148,6 +21607,15 @@
           "lineId": "Sotobo",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Maihama",
+          "lineId": "DisneyResortLine",
+          "type": "out",
+          "note": "徒歩2分",
+          "walkMinutesApprox": 2,
+          "evidenceUrl": "https://www.tokyodisneyresort.co.jp/tdr/resortline/station/",
+          "toStation": "Resort-Gateway"
         }
       ],
       "nameZh": "京叶线",
@@ -23311,6 +23779,13 @@
           "type": "out",
           "note": "",
           "toStation": "RYT-Koya"
+        },
+        {
+          "station": "Toride",
+          "lineId": "KantetsuJoso",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
         }
       ],
       "nameZh": "常磐缓行线",
@@ -24177,6 +24652,13 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/news/2020/207641.html"
+        },
+        {
+          "station": "Kasumigaseki",
+          "lineId": "Hibiya",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_hibiya/index.html"
         }
       ],
       "branches": [
@@ -24222,6 +24704,7 @@
         "Roppongi",
         "Kamiyacho",
         "Toranomon-Hills",
+        "Kasumigaseki",
         "Hibiya",
         "Ginza",
         "Higashi-Ginza",
@@ -24232,7 +24715,6 @@
         "Kodemmacho",
         "Akihabara",
         "Naka-Okachimachi",
-        "Okachimachi",
         "Ueno",
         "Iriya",
         "Minowa",
@@ -24240,7 +24722,6 @@
         "Kita-Senju"
       ],
       "durations": [
-        2,
         2,
         2,
         2,
@@ -24354,18 +24835,6 @@
         {
           "station": "Akihabara",
           "lineId": "TsukubaExpress",
-          "type": "in",
-          "note": ""
-        },
-        {
-          "station": "Okachimachi",
-          "lineId": "KeihinTohoku",
-          "type": "in",
-          "note": ""
-        },
-        {
-          "station": "Okachimachi",
-          "lineId": "Yamanote",
           "type": "in",
           "note": ""
         },
@@ -24509,6 +24978,36 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/support/guide/operation/pdf/information_20240801.pdf"
+        },
+        {
+          "station": "Naka-Okachimachi",
+          "lineId": "KeihinTohoku",
+          "type": "out",
+          "note": "",
+          "toStation": "Okachimachi",
+          "evidenceUrl": "https://www.tokyometro.jp/station/naka-okachimachi/index.html"
+        },
+        {
+          "station": "Naka-Okachimachi",
+          "lineId": "Yamanote",
+          "type": "out",
+          "note": "",
+          "toStation": "Okachimachi",
+          "evidenceUrl": "https://www.tokyometro.jp/station/naka-okachimachi/index.html"
+        },
+        {
+          "station": "Kasumigaseki",
+          "lineId": "Marunouchi",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_hibiya/index.html"
+        },
+        {
+          "station": "Kasumigaseki",
+          "lineId": "Chiyoda",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_hibiya/index.html"
         }
       ],
       "nameZh": "日比谷线",
@@ -24536,7 +25035,13 @@
           "evidence": {
             "source": "ThroughService direct relation + join station",
             "confidence": "HIGH"
-          }
+          },
+          "approachStations": {
+            "Kita-Senju": [
+              "Minami-Senju"
+            ]
+          },
+          "approachEvidenceUrl": "https://www.tobu.co.jp/railway/women/skytree_line/index.html"
         }
       ]
     },
@@ -24865,6 +25370,23 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/ticket/guide/transfertime/index.html"
+        },
+        {
+          "station": "Higashi-Ikebukuro",
+          "lineId": "Arakawa",
+          "toStation": "Higashi_Ikebukuro_Yon",
+          "type": "out",
+          "note": "徒歩約3分",
+          "walkMinutesApprox": 3,
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/toden/stations/higashi-ikebukuro4-chome/index.html",
+          "walkingEvidenceUrl": "https://www.navitime.co.jp/walk/route/guidance/00006784/02011.00006785"
+        },
+        {
+          "station": "Iidabashi",
+          "lineId": "Namboku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
         }
       ],
       "nameZh": "有乐町线",
@@ -25101,6 +25623,13 @@
           "lineId": "ToyoRapid",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Iidabashi",
+          "lineId": "Namboku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
         }
       ],
       "nameZh": "东西线",
@@ -26328,6 +26857,13 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/station/naka-okachimachi/index.html"
+        },
+        {
+          "station": "Iidabashi",
+          "lineId": "Namboku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
         }
       ],
       "isSixShapedLoop": true,
@@ -26607,6 +27143,13 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/ticket/guide/transfertime/index.html"
+        },
+        {
+          "station": "Kasumigaseki",
+          "lineId": "Hibiya",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_hibiya/index.html"
         }
       ],
       "branches": [
@@ -26971,13 +27514,13 @@
         "Roppongi-Itchome",
         "Tameike-Sanno",
         "Nagatacho",
-        "Ichigaya",
         "Yotsuya",
+        "Ichigaya",
+        "Iidabashi",
         "Korakuen",
         "Todaimae",
         "Hon-Komagome",
         "Komagome",
-        "Iidabashi",
         "Nishigahara",
         "Oji",
         "Oji-Kamiya",
@@ -26985,7 +27528,6 @@
         "Akabane-Iwabuchi"
       ],
       "durations": [
-        2,
         2,
         2,
         2,
@@ -27173,6 +27715,34 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/station/line_ginza/index.html"
+        },
+        {
+          "station": "Iidabashi",
+          "lineId": "Yurakucho",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
+        },
+        {
+          "station": "Iidabashi",
+          "lineId": "Tozai",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
+        },
+        {
+          "station": "Iidabashi",
+          "lineId": "Oedo",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
+        },
+        {
+          "station": "Iidabashi",
+          "lineId": "ChuoSobuLocal",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
         }
       ],
       "nameZh": "南北线",
@@ -28634,7 +29204,8 @@
       ],
       "throughServices": [
         "KeiseiOshiage",
-        "NaritaSkyAccess"
+        "NaritaSkyAccess",
+        "KeiseiHigashiNarita"
       ],
       "transferStations": [
         {
@@ -28791,6 +29362,32 @@
           "type": "in",
           "note": "",
           "toStation": "Keisei-Takasago"
+        },
+        {
+          "station": "Keisei-Narita",
+          "lineId": "KeiseiHigashiNarita",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Airport-Terminal-2",
+          "lineId": "KeiseiHigashiNarita",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Higashi-Narita",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        },
+        {
+          "station": "Airport-Terminal-2",
+          "lineId": "ShibayamaRailway",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Higashi-Narita",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
         }
       ],
       "nameZh": "本线",
@@ -28831,6 +29428,21 @@
           "evidence": {
             "source": "Keisei Main / Narita Sky Access service boundary at Keisei-Takasago",
             "confidence": "HIGH"
+          }
+        },
+        {
+          "lineId": "KeiseiHigashiNarita",
+          "handoverStations": [
+            "Keisei-Narita"
+          ],
+          "evidence": {
+            "source": "https://www.sibatetu.co.jp/schedule.html",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Keisei-Narita": [
+              "Kozu-no-Mori"
+            ]
           }
         }
       ]
@@ -30763,12 +31375,6 @@
           "note": ""
         },
         {
-          "station": "Okachimachi",
-          "lineId": "Hibiya",
-          "type": "in",
-          "note": ""
-        },
-        {
           "station": "Ueno",
           "lineId": "KeihinTohoku",
           "type": "in",
@@ -31265,6 +31871,14 @@
           "toStation": "Mita",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Okachimachi",
+          "lineId": "Hibiya",
+          "type": "out",
+          "note": "",
+          "toStation": "Naka-Okachimachi",
+          "evidenceUrl": "https://www.tokyometro.jp/station/naka-okachimachi/index.html"
         }
       ],
       "isDoubleColumnLoop": true,
@@ -31486,6 +32100,16 @@
           "lineId": "Namboku",
           "toStation": "Oji",
           "note": "Oji"
+        },
+        {
+          "station": "Higashi_Ikebukuro_Yon",
+          "lineId": "Yurakucho",
+          "toStation": "Higashi-Ikebukuro",
+          "type": "out",
+          "note": "徒歩約3分",
+          "walkMinutesApprox": 3,
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/toden/stations/higashi-ikebukuro4-chome/index.html",
+          "walkingEvidenceUrl": "https://www.navitime.co.jp/walk/route/guidance/00006784/02011.00006785"
         }
       ],
       "nameZh": "都电荒川线",
@@ -32144,6 +32768,13 @@
           "toStation": "Shin-Tsudanuma",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Iidabashi",
+          "lineId": "Namboku",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
         }
       ],
       "nameZh": "中央·总武缓行线",
@@ -34973,6 +35604,13 @@
           "lineId": "WataraseKeikoku",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Akagi",
+          "lineId": "JomoLine",
+          "type": "in",
+          "note": "ホーム上の出場・入場機器で精算",
+          "evidenceUrl": "https://www.pref.gunma.jp/page/736876.html"
         }
       ],
       "nameZh": "桐生线",
@@ -35038,15 +35676,6 @@
           "lineNameJa": "わたらせ渓谷鐵道線",
           "lineNameZh": "渡良濑溪谷铁道",
           "sourceUrl": "https://www.tobu.co.jp/railway/guide/station/info/2909/",
-          "referenceOnly": true,
-          "routeEdge": false
-        },
-        {
-          "station": "Akagi",
-          "operator": "Jomo",
-          "lineNameJa": "上毛電気鉄道線",
-          "lineNameZh": "上毛电气铁道",
-          "sourceUrl": "https://www.tobu.co.jp/railway/guide/station/info/2912/",
           "referenceOnly": true,
           "routeEdge": false
         }
@@ -35578,6 +36207,13 @@
           "lineId": "JobanMain",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Shimodate",
+          "lineId": "KantetsuJoso",
+          "type": "in",
+          "note": "改札経路未確認",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/"
         }
       ],
       "nameZh": "水户线",
@@ -35798,9 +36434,18 @@
         4
       ],
       "throughServices": [
-        "TobuNikko"
+        "TobuNikko",
+        "YaganAizuKinugawa"
       ],
-      "transferStations": [],
+      "transferStations": [
+        {
+          "station": "Shin-Fujiwara",
+          "lineId": "YaganAizuKinugawa",
+          "type": "in",
+          "note": "接続駅・直通列車あり",
+          "evidenceUrl": "https://www.yagan.co.jp/eki/"
+        }
+      ],
       "nameZh": "鬼怒川线",
       "nameKo": "키누가와선",
       "presentation": {
@@ -35827,6 +36472,22 @@
           "evidence": {
             "source": "https://www.tobu.co.jp/pdf/timetable/time-table_01_kudari.pdf?202603=",
             "confidence": "HIGH"
+          }
+        },
+        {
+          "lineId": "YaganAizuKinugawa",
+          "handoverStations": [
+            "Shin-Fujiwara"
+          ],
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://www.city.nikko.lg.jp/kurashi_tetsuzuki/bus_kokyokotsu/4/10745.html",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Shin-Fujiwara": [
+              "Kinugawa-Koen"
+            ]
           }
         }
       ],
@@ -37198,7 +37859,7 @@
         "Ashikaga",
         "Yamamae",
         "Omata",
-        "Koryu",
+        "WK-Kiryu",
         "Iwajuku",
         "Kunisada",
         "Isesaki",
@@ -37263,6 +37924,31 @@
           "lineId": "Joshin",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "WK-Kiryu",
+          "lineId": "WataraseKeikoku",
+          "type": "out",
+          "note": "連絡・IC精算",
+          "evidenceUrl": "https://www.watetsu.com/station/station_wk01.php"
+        },
+        {
+          "station": "WK-Kiryu",
+          "lineId": "JomoLine",
+          "type": "out",
+          "note": "徒歩約5分",
+          "walkMinutesApprox": 5,
+          "evidenceUrl": "https://jomorailway.com/nishikiryu.html",
+          "toStation": "Nishi-Kiryu"
+        },
+        {
+          "station": "Maebashi",
+          "lineId": "JomoLine",
+          "type": "out",
+          "note": "徒歩約15分",
+          "walkMinutesApprox": 15,
+          "evidenceUrl": "https://www.navitime.co.jp/walk/route/guidance/00005303/02011.00006026",
+          "toStation": "Chuo-Maebashi"
         }
       ],
       "nameZh": "两毛线",
@@ -39712,6 +40398,13 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.mir.co.jp/route_map/akihabara/"
+        },
+        {
+          "station": "Moriya",
+          "lineId": "KantetsuJoso",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/"
         }
       ],
       "nameZh": "筑波快线",
@@ -39878,6 +40571,13 @@
           "lineId": "SobuMain",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Goi",
+          "lineId": "KominatoRailway",
+          "type": "out",
+          "note": "乗換改札でJR運賃精算",
+          "evidenceUrl": "https://www.kominato.co.jp/guide/faq/"
         }
       ],
       "nameZh": "内房线",
@@ -41407,7 +42107,13 @@
           "evidence": {
             "source": "ThroughService direct relation + join station",
             "confidence": "HIGH"
-          }
+          },
+          "approachStations": {
+            "Kita-Senju": [
+              "Kosuge"
+            ]
+          },
+          "approachEvidenceUrl": "https://www.tobu.co.jp/railway/women/skytree_line/index.html"
         },
         {
           "lineId": "TobuIsesaki",
@@ -42463,6 +43169,26 @@
           "type": "in",
           "note": "",
           "toStation": "Inba-Nihon-Idai"
+        },
+        {
+          "station": "Airport-Terminal-2",
+          "lineId": "KeiseiHigashiNarita",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Higashi-Narita",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        },
+        {
+          "station": "Airport-Terminal-2",
+          "lineId": "ShibayamaRailway",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Higashi-Narita",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
         }
       ],
       "nameZh": "成田机场Access线",
@@ -42914,7 +43640,12 @@
           "station": "Choshi",
           "lineId": "ChoshiElectric",
           "type": "out",
-          "note": ""
+          "note": "JRホーム内の乗換口・JR運賃は別途精算",
+          "withinStation": true,
+          "fareBoundary": true,
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/993.html",
+          "fareEvidenceUrl": "https://www.choshi-dentetsu.jp/news/7723/",
+          "settlementEvidenceUrl": "https://josef1927.com/Sobu_Line/Choshi.html"
         }
       ],
       "nameZh": "总武本线",
@@ -43658,19 +44389,19 @@
         "Nishi-Wakamatsu",
         "Aizu-Hongo",
         "Aizu-Takada",
-        "Negishi",
+        "Tadami-Negishi",
         "Niitsuru",
         "Wakamiya",
-        "Aizu-Bange",
+        "Aizu-Sakashita",
         "Todera",
         "Aizu-Sakamoto",
-        "Aizu-Yanaizu",
+        "Aizu-Yanagizu",
         "Godo",
         "Takiya",
         "Aizu-Hinohara",
         "Aizu-Nishikata",
         "Aizu-Miyashita",
-        "Hayato",
+        "Tadami-Hayato",
         "Aizu-Mizunuma",
         "Aizu-Nakagawa",
         "Aizu-Kawaguchi",
@@ -43690,44 +44421,10 @@
         "Yabukami",
         "Koide"
       ],
-      "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
+      "durations": [],
+      "throughServices": [
+        "AizuRailwayAizu"
       ],
-      "throughServices": [],
       "transferStations": [
         {
           "station": "Koide",
@@ -43740,6 +44437,13 @@
           "lineId": "BanetsuWest",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Nishi-Wakamatsu",
+          "lineId": "AizuRailwayAizu",
+          "type": "in",
+          "note": "接続駅・直通列車あり",
+          "evidenceUrl": "https://aizutetsudo.jp/faq/faq04/"
         }
       ],
       "nameZh": "只见线",
@@ -43758,7 +44462,26 @@
         ],
         "operatorGroup": "JR_EAST"
       },
-      "serviceBoundaries": []
+      "serviceBoundaries": [
+        {
+          "lineId": "AizuRailwayAizu",
+          "handoverStations": [
+            "Nishi-Wakamatsu"
+          ],
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://aizutetsudo.jp/faq/faq04/",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Nishi-Wakamatsu": [
+              "Nanukamachi"
+            ]
+          }
+        }
+      ],
+      "timetableDataStatus": "station_topology_only",
+      "sourceQuality": "official_station_order_times_unverified"
     },
     "UtsunomiyaJR": {
       "name": "Utsunomiya Line",
@@ -44079,6 +44802,15 @@
           "type": "out",
           "note": "京成上野，徒歩約3分",
           "toStation": "Keisei-Ueno"
+        },
+        {
+          "station": "Utsunomiya",
+          "lineId": "UtsunomiyaLRT",
+          "type": "out",
+          "note": "JR改札外・東口から徒歩約3分",
+          "toStation": "Utsunomiya-LRT-East",
+          "walkMinutesApprox": 3,
+          "evidenceUrl": "https://media.jreast.co.jp/articles/412"
         }
       ],
       "nameZh": "宇都宫线",
@@ -44434,6 +45166,23 @@
           "lineId": "OaraiKashima",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Toride",
+          "lineId": "KantetsuJoso",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
+        },
+        {
+          "station": "Ryugasaki",
+          "lineId": "KantetsuRyugasaki",
+          "type": "out",
+          "note": "徒歩約3分",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/",
+          "toStation": "Kantetsu-Sanuki",
+          "walkMinutesApprox": 3,
+          "walkingEvidenceUrl": "https://www.navitime.co.jp/transfer/searchlist?defaultCondition=0&dnvStationCode=00009751&orvStationCode=00002770"
         }
       ],
       "nameZh": "常磐线",
@@ -44631,6 +45380,26 @@
           "lineId": "Keisei",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Airport-Terminal-2",
+          "lineId": "KeiseiHigashiNarita",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Higashi-Narita",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        },
+        {
+          "station": "Airport-Terminal-2",
+          "lineId": "ShibayamaRailway",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Higashi-Narita",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
         }
       ],
       "serviceBoundaries": []
@@ -45785,6 +46554,15 @@
           "lineId": "OuMain",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Utsunomiya",
+          "lineId": "UtsunomiyaLRT",
+          "type": "out",
+          "note": "JR改札外・東口から徒歩約3分",
+          "toStation": "Utsunomiya-LRT-East",
+          "walkMinutesApprox": 3,
+          "evidenceUrl": "https://media.jreast.co.jp/articles/412"
         }
       ],
       "nameZh": "东北新干线",
@@ -52804,16 +53582,29 @@
         {
           "station": "Utsunomiya-LRT-East",
           "lineId": "UtsunomiyaJR",
-          "type": "in",
-          "note": "JR宇都宮駅東口・徒歩接続",
-          "toStation": "Utsunomiya"
+          "type": "out",
+          "note": "JR改札外・東口から徒歩約3分",
+          "toStation": "Utsunomiya",
+          "walkMinutesApprox": 3,
+          "evidenceUrl": "https://media.jreast.co.jp/articles/412"
         },
         {
           "station": "Utsunomiya-LRT-East",
           "lineId": "TohokuShinkansen",
-          "type": "in",
-          "note": "JR宇都宮駅東口・徒歩接続",
-          "toStation": "Utsunomiya"
+          "type": "out",
+          "note": "JR改札外・東口から徒歩約3分",
+          "toStation": "Utsunomiya",
+          "walkMinutesApprox": 3,
+          "evidenceUrl": "https://media.jreast.co.jp/articles/412"
+        },
+        {
+          "station": "Utsunomiya-LRT-East",
+          "lineId": "Nikko",
+          "type": "out",
+          "note": "JR改札外・東口から徒歩約3分",
+          "toStation": "Utsunomiya",
+          "walkMinutesApprox": 3,
+          "evidenceUrl": "https://media.jreast.co.jp/articles/412"
         }
       ],
       "nameZh": "宇都宫芳贺轻轨线",
@@ -54278,6 +55069,15 @@
           "lineId": "TohokuShinkansen",
           "type": "in/out",
           "note": "宇都宮駅 東北新幹線"
+        },
+        {
+          "station": "Utsunomiya",
+          "lineId": "UtsunomiyaLRT",
+          "type": "out",
+          "note": "JR改札外・東口から徒歩約3分",
+          "toStation": "Utsunomiya-LRT-East",
+          "walkMinutesApprox": 3,
+          "evidenceUrl": "https://media.jreast.co.jp/articles/412"
         }
       ],
       "sourceQuality": "topology_verified_times_approximate",
@@ -57602,6 +58402,13 @@
           "lineId": "Sotobo",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "ISU-Kazusa-Nakano",
+          "lineId": "KominatoRailway",
+          "type": "out",
+          "note": "鉄道運休中・連絡可否未確認",
+          "evidenceUrl": "https://isumirail.co.jp/unkoualert"
         }
       ],
       "presentation": {
@@ -57622,6 +58429,99 @@
       "sourceQuality": "official_station_order_mlit2024_coords",
       "operatingPrefectures": [
         "Chiba"
+      ],
+      "topologyBreaks": [
+        {
+          "from": "Ohara",
+          "to": "ISU-Nishi-Ohara",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Nishi-Ohara",
+          "to": "ISU-Kazusa-Azuma",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Kazusa-Azuma",
+          "to": "ISU-Nittano",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Nittano",
+          "to": "ISU-Kuniyoshi",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Kuniyoshi",
+          "to": "ISU-Kazusa-Nakagawa",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Kazusa-Nakagawa",
+          "to": "ISU-Shiromigaoka",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Shiromigaoka",
+          "to": "ISU-Otaki",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Otaki",
+          "to": "ISU-Koyamatsu",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Koyamatsu",
+          "to": "ISU-Higashi-Fusamoto",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Higashi-Fusamoto",
+          "to": "ISU-Kugahara",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Kugahara",
+          "to": "ISU-Fusamoto",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Fusamoto",
+          "to": "ISU-Nishihata",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Nishihata",
+          "to": "ISU-Kazusa-Nakano",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        }
       ]
     },
     "HitachinakaMinato": {
@@ -57722,6 +58622,31 @@
           "lineId": "Kiryu",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "WK-Kiryu",
+          "lineId": "Ryomo",
+          "type": "out",
+          "note": "連絡・IC精算",
+          "evidenceUrl": "https://www.watetsu.com/station/station_wk01.php"
+        },
+        {
+          "station": "WK-Kiryu",
+          "lineId": "JomoLine",
+          "type": "out",
+          "note": "徒歩約5分",
+          "walkMinutesApprox": 5,
+          "evidenceUrl": "https://jomorailway.com/nishikiryu.html",
+          "toStation": "Nishi-Kiryu"
+        },
+        {
+          "station": "WK-Undokoen",
+          "lineId": "JomoLine",
+          "type": "out",
+          "note": "徒歩約5分",
+          "walkMinutesApprox": 5,
+          "evidenceUrl": "https://watetsu.com/station/station_wk04.php",
+          "toStation": "Jomo-Kiryu-Kyujomae"
         }
       ],
       "presentation": {
@@ -57780,7 +58705,15 @@
       ],
       "durations": [],
       "throughServices": [],
-      "transferStations": [],
+      "transferStations": [
+        {
+          "station": "Shimodate",
+          "lineId": "KantetsuJoso",
+          "type": "in",
+          "note": "改札経路未確認",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/"
+        }
+      ],
       "presentation": {
         "code": "",
         "nameJa": "真岡線",
@@ -58011,7 +58944,12 @@
           "station": "Choshi",
           "lineId": "SobuMain",
           "type": "out",
-          "note": ""
+          "note": "JRホーム内の乗換口・JR運賃は別途精算",
+          "withinStation": true,
+          "fareBoundary": true,
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/993.html",
+          "fareEvidenceUrl": "https://www.choshi-dentetsu.jp/news/7723/",
+          "settlementEvidenceUrl": "https://josef1927.com/Sobu_Line/Choshi.html"
         }
       ],
       "presentation": {
@@ -58814,6 +59752,857 @@
         "runtimeAuthorized": false,
         "note": "Independent active passenger branch; no timetable, vehicle or PNG admission."
       }
+    },
+    "KeiseiHigashiNarita": {
+      "name": "京成東成田線",
+      "nameEn": "Keisei Higashi-Narita Line",
+      "nameJa": "京成東成田線",
+      "nameZh": "京成东成田线",
+      "nameKo": "게이세이 히가시나리타선",
+      "operator": "Keisei",
+      "color": "#0054a6",
+      "code": "KS",
+      "region": "Chiba Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": 6,
+      "branchOf": null,
+      "stations": [
+        "Keisei-Narita",
+        "Higashi-Narita"
+      ],
+      "durations": [
+        6
+      ],
+      "throughServices": [
+        "Keisei",
+        "ShibayamaRailway"
+      ],
+      "transferStations": [
+        {
+          "station": "Keisei-Narita",
+          "lineId": "Keisei",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Higashi-Narita",
+          "lineId": "ShibayamaRailway",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Higashi-Narita",
+          "lineId": "Keisei",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Airport-Terminal-2",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        },
+        {
+          "station": "Higashi-Narita",
+          "lineId": "NaritaAirportBranch",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Airport-Terminal-2",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        },
+        {
+          "station": "Higashi-Narita",
+          "lineId": "NaritaSkyAccess",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Airport-Terminal-2",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        }
+      ],
+      "presentation": {
+        "code": "KS",
+        "nameJa": "東成田線",
+        "nameZh": "东成田线",
+        "nameEn": "Higashi-Narita Line",
+        "nameKo": "히가시나리타선",
+        "color": "#0054a6",
+        "icon": "",
+        "order": 8,
+        "lineIds": [
+          "KeiseiHigashiNarita"
+        ],
+        "operatorGroup": "KEISEI"
+      },
+      "serviceBoundaries": [
+        {
+          "lineId": "Keisei",
+          "handoverStations": [
+            "Keisei-Narita"
+          ],
+          "evidence": {
+            "source": "https://www.sibatetu.co.jp/schedule.html",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Keisei-Narita": [
+              "Higashi-Narita"
+            ]
+          }
+        },
+        {
+          "lineId": "ShibayamaRailway",
+          "handoverStations": [
+            "Higashi-Narita"
+          ],
+          "evidence": {
+            "source": "https://www.sibatetu.co.jp/company.html",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Higashi-Narita": [
+              "Keisei-Narita"
+            ]
+          }
+        }
+      ]
+    },
+    "ShibayamaRailway": {
+      "name": "芝山鉄道線",
+      "nameEn": "Shibayama Railway Line",
+      "nameJa": "芝山鉄道線",
+      "nameZh": "芝山铁道线",
+      "nameKo": "시바야마 철도선",
+      "operator": "ShibayamaRailway",
+      "color": "#35954a",
+      "code": "",
+      "region": "Chiba Area",
+      "type": "straight",
+      "image": "",
+      "durationTotalMin": 4,
+      "branchOf": null,
+      "stations": [
+        "Higashi-Narita",
+        "Shibayama-Chiyoda"
+      ],
+      "durations": [
+        4
+      ],
+      "throughServices": [
+        "KeiseiHigashiNarita"
+      ],
+      "transferStations": [
+        {
+          "station": "Higashi-Narita",
+          "lineId": "KeiseiHigashiNarita",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Higashi-Narita",
+          "lineId": "Keisei",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Airport-Terminal-2",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        },
+        {
+          "station": "Higashi-Narita",
+          "lineId": "NaritaAirportBranch",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Airport-Terminal-2",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        },
+        {
+          "station": "Higashi-Narita",
+          "lineId": "NaritaSkyAccess",
+          "type": "out",
+          "note": "地下連絡通路・徒歩約10分",
+          "toStation": "Airport-Terminal-2",
+          "walkMinutesApprox": 10,
+          "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+          "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "芝山鉄道線",
+        "nameZh": "芝山铁道线",
+        "nameEn": "Shibayama Railway Line",
+        "nameKo": "시바야마 철도선",
+        "color": "#35954a",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "ShibayamaRailway"
+        ],
+        "operatorGroup": "SHIBAYAMA"
+      },
+      "serviceBoundaries": [
+        {
+          "lineId": "KeiseiHigashiNarita",
+          "handoverStations": [
+            "Higashi-Narita"
+          ],
+          "evidence": {
+            "source": "https://www.sibatetu.co.jp/company.html",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Higashi-Narita": [
+              "Shibayama-Chiyoda"
+            ]
+          }
+        }
+      ]
+    },
+    "DisneyResortLine": {
+      "name": "ディズニーリゾートライン",
+      "nameEn": "Disney Resort Line",
+      "nameJa": "ディズニーリゾートライン",
+      "nameZh": "迪士尼度假区线",
+      "nameKo": "디즈니 리조트 라인",
+      "code": "",
+      "color": "#499d67",
+      "operator": "MaihamaResortLine",
+      "region": "Chiba Area",
+      "type": "loop",
+      "image": "",
+      "durationTotalMin": 13,
+      "branchOf": null,
+      "stations": [
+        "Resort-Gateway",
+        "Tokyo-Disneyland",
+        "Bayside-Station",
+        "Tokyo-DisneySea"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Resort-Gateway",
+          "lineId": "Keiyo",
+          "type": "out",
+          "note": "徒歩2分",
+          "walkMinutesApprox": 2,
+          "evidenceUrl": "https://www.tokyodisneyresort.co.jp/tdr/resortline/station/",
+          "toStation": "Maihama"
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "ディズニーリゾートライン",
+        "nameZh": "迪士尼度假区线",
+        "nameEn": "Disney Resort Line",
+        "nameKo": "디즈니 리조트 라인",
+        "color": "#499d67",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "DisneyResortLine"
+        ],
+        "operatorGroup": "MAIHAMA_RESORT"
+      },
+      "serviceStationSequence": [
+        "Resort-Gateway",
+        "Tokyo-Disneyland",
+        "Bayside-Station",
+        "Tokyo-DisneySea"
+      ],
+      "serviceCircular": true
+    },
+    "KantetsuJoso": {
+      "name": "常総線",
+      "nameJa": "常総線",
+      "nameZh": "常总线",
+      "nameKo": "조소선",
+      "nameEn": "Joso Line",
+      "operator": "KantoRailway",
+      "code": "",
+      "color": "#377f72",
+      "region": "Ibaraki Area",
+      "type": "straight",
+      "image": "",
+      "branchOf": null,
+      "stations": [
+        "Toride",
+        "Nishi-Toride",
+        "Terahara",
+        "Shin-Toride",
+        "Yumemino",
+        "Inatoi",
+        "Togashira",
+        "Minami-Moriya",
+        "Moriya",
+        "Shin-Moriya",
+        "Kokinu",
+        "Mitsukaido",
+        "Kita-Mitsukaido",
+        "Nakatsuma",
+        "Mitsuma",
+        "Minami-Ishige",
+        "Ishige",
+        "Tamamura",
+        "Sodo",
+        "Shimotsuma",
+        "Daiho",
+        "Tobanoe",
+        "Kurogo",
+        "Otago",
+        "Shimodate"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Toride",
+          "lineId": "Joban",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
+        },
+        {
+          "station": "Toride",
+          "lineId": "JobanLocal",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
+        },
+        {
+          "station": "Toride",
+          "lineId": "JobanMain",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
+        },
+        {
+          "station": "Moriya",
+          "lineId": "TsukubaExpress",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/"
+        },
+        {
+          "station": "Shimodate",
+          "lineId": "Mito",
+          "type": "in",
+          "note": "改札経路未確認",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/"
+        },
+        {
+          "station": "Shimodate",
+          "lineId": "Moka",
+          "type": "in",
+          "note": "改札経路未確認",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/"
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "常総線",
+        "nameZh": "常总线",
+        "nameKo": "조소선",
+        "nameEn": "Joso Line",
+        "color": "#377f72",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "KantetsuJoso"
+        ],
+        "operatorGroup": "KANTO_RAILWAY"
+      }
+    },
+    "KantetsuRyugasaki": {
+      "name": "竜ヶ崎線",
+      "nameJa": "竜ヶ崎線",
+      "nameZh": "龙崎线",
+      "nameKo": "류가사키선",
+      "nameEn": "Ryugasaki Line",
+      "operator": "KantoRailway",
+      "code": "",
+      "color": "#377f72",
+      "region": "Ibaraki Area",
+      "type": "straight",
+      "image": "",
+      "branchOf": null,
+      "stations": [
+        "Kantetsu-Sanuki",
+        "Ireji",
+        "Kantetsu-Ryugasaki"
+      ],
+      "durations": [
+        4,
+        3
+      ],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Kantetsu-Sanuki",
+          "lineId": "Joban",
+          "type": "out",
+          "note": "徒歩約3分",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/",
+          "toStation": "Ryugasaki",
+          "walkMinutesApprox": 3,
+          "walkingEvidenceUrl": "https://www.navitime.co.jp/transfer/searchlist?defaultCondition=0&dnvStationCode=00009751&orvStationCode=00002770"
+        },
+        {
+          "station": "Kantetsu-Sanuki",
+          "lineId": "JobanMain",
+          "type": "out",
+          "note": "徒歩約3分",
+          "evidenceUrl": "https://www.kantetsu.co.jp/train/",
+          "toStation": "Ryugasaki",
+          "walkMinutesApprox": 3,
+          "walkingEvidenceUrl": "https://www.navitime.co.jp/transfer/searchlist?defaultCondition=0&dnvStationCode=00009751&orvStationCode=00002770"
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "竜ヶ崎線",
+        "nameZh": "龙崎线",
+        "nameKo": "류가사키선",
+        "nameEn": "Ryugasaki Line",
+        "color": "#377f72",
+        "icon": "",
+        "order": 2,
+        "lineIds": [
+          "KantetsuRyugasaki"
+        ],
+        "operatorGroup": "KANTO_RAILWAY"
+      },
+      "durationTotalMin": 7
+    },
+    "KominatoRailway": {
+      "name": "小湊鉄道線",
+      "nameJa": "小湊鉄道線",
+      "nameEn": "Kominato Railway Line",
+      "nameZh": "小湊铁道线",
+      "nameKo": "고미나토 철도선",
+      "code": "",
+      "operator": "KominatoRailway",
+      "color": "#dcbc9f",
+      "region": "Chiba Area",
+      "type": "straight",
+      "image": "",
+      "branchOf": null,
+      "stations": [
+        "Goi",
+        "Kazusa-Murakami",
+        "Amaariki",
+        "Kazusa-Mitsumata",
+        "Kazusa-Yamada",
+        "Kofudai-Chiba",
+        "Umatate",
+        "Kazusa-Ushiku",
+        "Kazusa-Kawama",
+        "Kazusa-Tsurumai",
+        "Kazusa-Kubo",
+        "Takataki",
+        "Satomi",
+        "Itabu",
+        "Tsukizaki",
+        "Kazusa-Okubo",
+        "Yoro-Keikoku",
+        "ISU-Kazusa-Nakano"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Goi",
+          "lineId": "Uchibo",
+          "type": "out",
+          "note": "乗換改札でJR運賃精算",
+          "evidenceUrl": "https://www.kominato.co.jp/guide/faq/"
+        },
+        {
+          "station": "ISU-Kazusa-Nakano",
+          "lineId": "Isumi",
+          "type": "out",
+          "note": "鉄道運休中・連絡可否未確認",
+          "evidenceUrl": "https://isumirail.co.jp/unkoualert"
+        }
+      ],
+      "topologyBreaks": [
+        {
+          "from": "Takataki",
+          "to": "Satomi",
+          "reason": "temporary-rail-suspension-2026-12-08",
+          "sourceUrl": "https://www.kominato.co.jp/",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "Satomi",
+          "to": "Itabu",
+          "reason": "temporary-rail-suspension-2026-12-08",
+          "sourceUrl": "https://www.kominato.co.jp/",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "Itabu",
+          "to": "Tsukizaki",
+          "reason": "temporary-rail-suspension-2026-12-08",
+          "sourceUrl": "https://www.kominato.co.jp/",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "Tsukizaki",
+          "to": "Kazusa-Okubo",
+          "reason": "temporary-rail-suspension-2026-12-08",
+          "sourceUrl": "https://www.kominato.co.jp/",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "Kazusa-Okubo",
+          "to": "Yoro-Keikoku",
+          "reason": "temporary-rail-suspension-2026-12-08",
+          "sourceUrl": "https://www.kominato.co.jp/",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "Yoro-Keikoku",
+          "to": "ISU-Kazusa-Nakano",
+          "reason": "temporary-rail-suspension-2026-12-08",
+          "sourceUrl": "https://www.kominato.co.jp/",
+          "checkedOn": "2026-12-08"
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "小湊鉄道線",
+        "nameZh": "小湊铁道线",
+        "nameEn": "Kominato Railway Line",
+        "nameKo": "고미나토 철도선",
+        "color": "#dcbc9f",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "KominatoRailway"
+        ],
+        "operatorGroup": "KOMINATO_RAILWAY"
+      },
+      "timetableDataStatus": "station_topology_only"
+    },
+    "YaganAizuKinugawa": {
+      "name": "会津鬼怒川線",
+      "nameJa": "会津鬼怒川線",
+      "nameEn": "Aizu Kinugawa Line",
+      "nameZh": "会津鬼怒川线",
+      "nameKo": "아이즈키누가와선",
+      "code": "",
+      "operator": "YaganRailway",
+      "color": "#9d563b",
+      "region": "Kanto Area",
+      "type": "straight",
+      "image": "",
+      "branchOf": null,
+      "stations": [
+        "Shin-Fujiwara",
+        "Ryuokyo",
+        "Kawaji-Onsen",
+        "Kawaji-Yumoto",
+        "Yunishigawa-Onsen",
+        "Nakamiyori-Onsen",
+        "Kamimiyori-Shiobara-Onsenguchi",
+        "Ojika-Kogen",
+        "Aizu-Kogen-Ozeguchi"
+      ],
+      "durations": [],
+      "throughServices": [
+        "Nikkoku",
+        "AizuRailwayAizu"
+      ],
+      "transferStations": [
+        {
+          "station": "Shin-Fujiwara",
+          "lineId": "Nikkoku",
+          "type": "in",
+          "note": "接続駅・直通列車あり",
+          "evidenceUrl": "https://www.yagan.co.jp/eki/"
+        },
+        {
+          "station": "Aizu-Kogen-Ozeguchi",
+          "lineId": "AizuRailwayAizu",
+          "type": "in",
+          "note": "接続駅・直通列車あり",
+          "evidenceUrl": "https://aizutetsudo.jp/station/aizukougenozeguchi/"
+        }
+      ],
+      "serviceBoundaries": [
+        {
+          "lineId": "Nikkoku",
+          "handoverStations": [
+            "Shin-Fujiwara"
+          ],
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://www.city.nikko.lg.jp/kurashi_tetsuzuki/bus_kokyokotsu/4/10745.html",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Shin-Fujiwara": [
+              "Ryuokyo"
+            ]
+          }
+        },
+        {
+          "lineId": "AizuRailwayAizu",
+          "handoverStations": [
+            "Aizu-Kogen-Ozeguchi"
+          ],
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://aizutetsudo.jp/company/",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Aizu-Kogen-Ozeguchi": [
+              "Ojika-Kogen"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "会津鬼怒川線",
+        "nameZh": "会津鬼怒川线",
+        "nameEn": "Aizu Kinugawa Line",
+        "nameKo": "아이즈키누가와선",
+        "color": "#9d563b",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "YaganAizuKinugawa"
+        ],
+        "operatorGroup": "YAGAN_RAILWAY"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "operatingPrefectures": [
+        "Tochigi",
+        "Fukushima"
+      ]
+    },
+    "JomoLine": {
+      "name": "上毛線",
+      "nameJa": "上毛線",
+      "nameEn": "Jomo Line",
+      "nameZh": "上毛线",
+      "nameKo": "조모선",
+      "code": "",
+      "operator": "Jomo",
+      "color": "#6c9945",
+      "region": "Kanto Area",
+      "type": "straight",
+      "image": "",
+      "branchOf": null,
+      "stations": [
+        "Chuo-Maebashi",
+        "Jomo-Joto",
+        "Jomo-Mitsumata",
+        "Jomo-Katakai",
+        "Jomo-Kamiizumi",
+        "Jomo-Akasaka",
+        "Jomo-Shinzo-Kekkan-Center",
+        "Jomo-Egi",
+        "Jomo-Ogo",
+        "Jomo-Higoshi",
+        "Jomo-Kitahara",
+        "Jomo-Araya",
+        "Jomo-Kasukawa",
+        "Jomo-Zen",
+        "Jomo-Niisato",
+        "Jomo-Nikkawa",
+        "Jomo-Higashi-Nikkawa",
+        "Akagi",
+        "Jomo-Kiryu-Kyujomae",
+        "Jomo-Tennojuku",
+        "Jomo-Fujiyamashita",
+        "Jomo-Maruyamashita",
+        "Nishi-Kiryu"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Akagi",
+          "lineId": "Kiryu",
+          "type": "in",
+          "note": "ホーム上の出場・入場機器で精算",
+          "evidenceUrl": "https://www.pref.gunma.jp/page/736876.html"
+        },
+        {
+          "station": "Nishi-Kiryu",
+          "lineId": "WataraseKeikoku",
+          "type": "out",
+          "note": "徒歩約5分",
+          "walkMinutesApprox": 5,
+          "evidenceUrl": "https://jomorailway.com/nishikiryu.html",
+          "toStation": "WK-Kiryu"
+        },
+        {
+          "station": "Nishi-Kiryu",
+          "lineId": "Ryomo",
+          "type": "out",
+          "note": "徒歩約5分",
+          "walkMinutesApprox": 5,
+          "evidenceUrl": "https://jomorailway.com/nishikiryu.html",
+          "toStation": "WK-Kiryu"
+        },
+        {
+          "station": "Jomo-Kiryu-Kyujomae",
+          "lineId": "WataraseKeikoku",
+          "type": "out",
+          "note": "徒歩約5分",
+          "walkMinutesApprox": 5,
+          "evidenceUrl": "https://watetsu.com/station/station_wk04.php",
+          "toStation": "WK-Undokoen"
+        },
+        {
+          "station": "Chuo-Maebashi",
+          "lineId": "Ryomo",
+          "type": "out",
+          "note": "徒歩約15分",
+          "walkMinutesApprox": 15,
+          "evidenceUrl": "https://www.navitime.co.jp/walk/route/guidance/00005303/02011.00006026",
+          "toStation": "Maebashi"
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "上毛線",
+        "nameZh": "上毛线",
+        "nameEn": "Jomo Line",
+        "nameKo": "조모선",
+        "color": "#6c9945",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "JomoLine"
+        ],
+        "operatorGroup": "JOMO"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "operatingPrefectures": [
+        "Gunma"
+      ]
+    },
+    "AizuRailwayAizu": {
+      "name": "会津線",
+      "nameJa": "会津線",
+      "nameEn": "Aizu Line",
+      "nameZh": "会津线",
+      "nameKo": "아이즈선",
+      "code": "",
+      "operator": "AizuRailway",
+      "color": "#5b8e70",
+      "region": "Tohoku Area",
+      "type": "straight",
+      "image": "",
+      "branchOf": null,
+      "stations": [
+        "Nishi-Wakamatsu",
+        "Minami-Wakamatsu",
+        "Aizu-Kadota",
+        "Aizu-Amaya",
+        "Ashinomaki-Onsen",
+        "Okawa-Dam-Koen",
+        "Ashinomaki-Onsen-Minami",
+        "Yunokami-Onsen",
+        "To-no-Hetsuri",
+        "Yagoshima",
+        "Aizu-Shimogo",
+        "Aizu-Furusato-Koen",
+        "Yoson-Koen",
+        "Aizu-Nagano",
+        "Tajima-Koko-Mae",
+        "AizuTajima",
+        "Naka-Arai",
+        "Aizu-Arakai",
+        "Aizu-Sanson-Dojo",
+        "Nanakadake-Tozanguchi",
+        "Aizu-Kogen-Ozeguchi"
+      ],
+      "durations": [],
+      "throughServices": [
+        "Tadami",
+        "YaganAizuKinugawa"
+      ],
+      "transferStations": [
+        {
+          "station": "Nishi-Wakamatsu",
+          "lineId": "Tadami",
+          "type": "in",
+          "note": "JR只見線からの直通列車あり",
+          "evidenceUrl": "https://aizutetsudo.jp/faq/faq04/"
+        },
+        {
+          "station": "Aizu-Kogen-Ozeguchi",
+          "lineId": "YaganAizuKinugawa",
+          "type": "in",
+          "note": "接続駅・直通列車あり",
+          "evidenceUrl": "https://aizutetsudo.jp/station/aizukougenozeguchi/"
+        }
+      ],
+      "serviceBoundaries": [
+        {
+          "lineId": "Tadami",
+          "handoverStations": [
+            "Nishi-Wakamatsu"
+          ],
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://aizutetsudo.jp/faq/faq04/",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Nishi-Wakamatsu": [
+              "Minami-Wakamatsu"
+            ]
+          }
+        },
+        {
+          "lineId": "YaganAizuKinugawa",
+          "handoverStations": [
+            "Aizu-Kogen-Ozeguchi"
+          ],
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://aizutetsudo.jp/company/",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Aizu-Kogen-Ozeguchi": [
+              "Nanakadake-Tozanguchi"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "会津線",
+        "nameZh": "会津线",
+        "nameEn": "Aizu Line",
+        "nameKo": "아이즈선",
+        "color": "#5b8e70",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "AizuRailwayAizu"
+        ],
+        "operatorGroup": "AIZU_RAILWAY"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "operatingPrefectures": [
+        "Fukushima"
+      ]
     }
   },
   "name_map": {
@@ -62821,7 +64610,142 @@
     "美留和": "Biruwa",
     "磯分内": "Isobunnai",
     "塘路": "Toro-Hokkaido",
-    "遠矢": "Toya-Kushiro"
+    "遠矢": "Toya-Kushiro",
+    "東成田": "Higashi-Narita",
+    "东成田": "Higashi-Narita",
+    "芝山千代田": "Shibayama-Chiyoda",
+    "リゾートゲートウェイ・ステーション": "Resort-Gateway",
+    "東京ディズニーランド・ステーション": "Tokyo-Disneyland",
+    "ベイサイド・ステーション": "Bayside-Station",
+    "東京ディズニーシー・ステーション": "Tokyo-DisneySea",
+    "西取手": "Nishi-Toride",
+    "寺原": "Terahara",
+    "新取手": "Shin-Toride",
+    "ゆめみ野": "Yumemino",
+    "稲戸井": "Inatoi",
+    "戸頭": "Togashira",
+    "南守谷": "Minami-Moriya",
+    "新守谷": "Shin-Moriya",
+    "小絹": "Kokinu",
+    "水海道": "Mitsukaido",
+    "北水海道": "Kita-Mitsukaido",
+    "中妻": "Nakatsuma",
+    "三妻": "Mitsuma",
+    "南石下": "Minami-Ishige",
+    "石下": "Ishige",
+    "玉村": "Tamamura",
+    "宗道": "Sodo",
+    "大宝": "Daiho",
+    "騰波ノ江": "Tobanoe",
+    "黒子": "Kurogo",
+    "大田郷": "Otago",
+    "佐貫": "Kantetsu-Sanuki",
+    "入地": "Ireji",
+    "竜ヶ崎": "Kantetsu-Ryugasaki",
+    "下妻": "Shimotsuma",
+    "上総村上": "Kazusa-Murakami",
+    "海士有木": "Amaariki",
+    "上総三又": "Kazusa-Mitsumata",
+    "上総山田": "Kazusa-Yamada",
+    "光風台": "Kofudai-Chiba",
+    "馬立": "Umatate",
+    "上総牛久": "Kazusa-Ushiku",
+    "上総川間": "Kazusa-Kawama",
+    "上総鶴舞": "Kazusa-Tsurumai",
+    "上総久保": "Kazusa-Kubo",
+    "高滝": "Takataki",
+    "里見": "Satomi",
+    "飯給": "Itabu",
+    "月崎": "Tsukizaki",
+    "上総大久保": "Kazusa-Okubo",
+    "養老渓谷": "Yoro-Keikoku",
+    "龍王峡": "Ryuokyo",
+    "川治温泉": "Kawaji-Onsen",
+    "川治湯元": "Kawaji-Yumoto",
+    "湯西川温泉": "Yunishigawa-Onsen",
+    "中三依温泉": "Nakamiyori-Onsen",
+    "上三依塩原温泉口": "Kamimiyori-Shiobara-Onsenguchi",
+    "男鹿高原": "Ojika-Kogen",
+    "会津高原尾瀬口": "Aizu-Kogen-Ozeguchi",
+    "中央前橋": "Chuo-Maebashi",
+    "城東": "Jomo-Joto",
+    "三俣": "Jomo-Mitsumata",
+    "片貝": "Jomo-Katakai",
+    "上泉": "Jomo-Kamiizumi",
+    "赤坂（上毛電鉄）": "Jomo-Akasaka",
+    "心臓血管センター": "Jomo-Shinzo-Kekkan-Center",
+    "江木": "Jomo-Egi",
+    "大胡": "Jomo-Ogo",
+    "樋越": "Jomo-Higoshi",
+    "北原": "Jomo-Kitahara",
+    "新屋": "Jomo-Araya",
+    "粕川": "Jomo-Kasukawa",
+    "膳": "Jomo-Zen",
+    "新里": "Jomo-Niisato",
+    "新川（上毛電鉄）": "Jomo-Nikkawa",
+    "東新川（上毛電鉄）": "Jomo-Higashi-Nikkawa",
+    "桐生球場前": "Jomo-Kiryu-Kyujomae",
+    "天王宿": "Jomo-Tennojuku",
+    "富士山下": "Jomo-Fujiyamashita",
+    "丸山下": "Jomo-Maruyamashita",
+    "西桐生": "Nishi-Kiryu",
+    "西若松": "Nishi-Wakamatsu",
+    "南若松": "Minami-Wakamatsu",
+    "門田": "Aizu-Kadota",
+    "あまや": "Aizu-Amaya",
+    "芦ノ牧温泉": "Ashinomaki-Onsen",
+    "大川ダム公園": "Okawa-Dam-Koen",
+    "芦ノ牧温泉南": "Ashinomaki-Onsen-Minami",
+    "湯野上温泉": "Yunokami-Onsen",
+    "塔のへつり": "To-no-Hetsuri",
+    "弥五島": "Yagoshima",
+    "会津下郷": "Aizu-Shimogo",
+    "ふるさと公園": "Aizu-Furusato-Koen",
+    "養鱒公園": "Yoson-Koen",
+    "会津長野": "Aizu-Nagano",
+    "田島高校前": "Tajima-Koko-Mae",
+    "会津田島": "AizuTajima",
+    "中荒井": "Naka-Arai",
+    "会津荒海": "Aizu-Arakai",
+    "会津山村道場": "Aizu-Sanson-Dojo",
+    "七ヶ岳登山口": "Nanakadake-Tozanguchi",
+    "七日町": "Nanukamachi",
+    "会津若松": "Aizu-Wakamatsu",
+    "会津本郷": "Aizu-Hongo",
+    "会津高田": "Aizu-Takada",
+    "新鶴": "Niitsuru",
+    "若宮": "Wakamiya",
+    "会津坂下": "Aizu-Sakashita",
+    "塔寺": "Todera",
+    "会津坂本": "Aizu-Sakamoto",
+    "会津柳津": "Aizu-Yanagizu",
+    "郷戸": "Godo",
+    "滝谷": "Takiya",
+    "会津桧原": "Aizu-Hinohara",
+    "会津西方": "Aizu-Nishikata",
+    "会津宮下": "Aizu-Miyashita",
+    "早戸": "Tadami-Hayato",
+    "会津水沼": "Aizu-Mizunuma",
+    "会津中川": "Aizu-Nakagawa",
+    "会津川口": "Aizu-Kawaguchi",
+    "本名": "Honna",
+    "会津越川": "Aizu-Kosugawa",
+    "会津横田": "Aizu-Yokota",
+    "会津大塩": "Aizu-Oshio",
+    "会津塩沢": "Aizu-Shiozawa",
+    "会津蒲生": "Aizu-Gamo",
+    "只見": "Tadami",
+    "大白川": "Oshirakawa",
+    "入広瀬": "Irihirose",
+    "上条": "Kamijo",
+    "越後須原": "Echigo-Suhara",
+    "魚沼田中": "Uonuma-Tanaka",
+    "越後広瀬": "Echigo-Hirose",
+    "藪神": "Yabukami",
+    "小出": "Koide",
+    "根岸（京浜東北線）": "Negishi",
+    "根岸（只見線）": "Tadami-Negishi",
+    "早戸（只見線）": "Tadami-Hayato"
   },
   "stationLines": {
     "Omiya": [
@@ -62928,7 +64852,6 @@
     ],
     "Okachimachi": [
       "KeihinTohoku",
-      "Hibiya",
       "Yamanote"
     ],
     "Akihabara": [
@@ -63390,7 +65313,8 @@
     "Toride": [
       "Joban",
       "JobanLocal",
-      "JobanMain"
+      "JobanMain",
+      "KantetsuJoso"
     ],
     "Hatchobori": [
       "Keiyo",
@@ -63875,7 +65799,8 @@
     ],
     "Kasumigaseki": [
       "Marunouchi",
-      "Chiyoda"
+      "Chiyoda",
+      "Hibiya"
     ],
     "Otemachi": [
       "Marunouchi",
@@ -64922,7 +66847,8 @@
       "Keisei"
     ],
     "Keisei-Narita": [
-      "Keisei"
+      "Keisei",
+      "KeiseiHigashiNarita"
     ],
     "Airport-Terminal-2": [
       "Keisei",
@@ -66505,8 +68431,8 @@
       "Joetsu"
     ],
     "Koide": [
-      "Joetsu",
-      "Tadami"
+      "Tadami",
+      "Joetsu"
     ],
     "Echigo-Horinouchi": [
       "Joetsu"
@@ -66995,7 +68921,8 @@
       "WataraseKeikoku"
     ],
     "Akagi": [
-      "Kiryu"
+      "Kiryu",
+      "JomoLine"
     ],
     "Hon_Nakano": [
       "Koizumi"
@@ -67195,7 +69122,7 @@
       "Mito"
     ],
     "Shimotsuma": [
-      "Mito"
+      "KantetsuJoso"
     ],
     "Niihari": [
       "Mito"
@@ -67294,7 +69221,8 @@
       "Nikkoku"
     ],
     "Shin-Fujiwara": [
-      "Nikkoku"
+      "Nikkoku",
+      "YaganAizuKinugawa"
     ],
     "Akado-Shogakkomae": [
       "Nippori_Toneri"
@@ -68451,7 +70379,8 @@
       "Uchibo"
     ],
     "Goi": [
-      "Uchibo"
+      "Uchibo",
+      "KominatoRailway"
     ],
     "Anegasaki": [
       "Uchibo"
@@ -68974,7 +70903,8 @@
       "TsukubaExpress"
     ],
     "Moriya": [
-      "TsukubaExpress"
+      "TsukubaExpress",
+      "KantetsuJoso"
     ],
     "Banpaku-Kinen-Kouen": [
       "TsukubaExpress"
@@ -69294,7 +71224,6 @@
       "Yonezawa"
     ],
     "Echigo-Hirose": [
-      "Yonezawa",
       "Tadami"
     ],
     "Echigo-Yamabe": [
@@ -70082,17 +72011,9 @@
       "TokaidoMain",
       "Tokaido"
     ],
-    "Nanaka-machi": [
-      "Tadami"
-    ],
     "Nishi-Wakamatsu": [
-      "Tadami"
-    ],
-    "Shin-Kaku": [
-      "Tadami"
-    ],
-    "Miya-Wakamatsu": [
-      "Tadami"
+      "Tadami",
+      "AizuRailwayAizu"
     ],
     "Aizu-Sakashita": [
       "Tadami"
@@ -70103,28 +72024,10 @@
     "Aizu-Sakamoto": [
       "Tadami"
     ],
-    "Aizu-Yanagi": [
-      "Tadami"
-    ],
-    "Sato-Taki": [
-      "Tadami"
-    ],
-    "Aizu-Nishikawa": [
-      "Tadami"
-    ],
     "Aizu-Miyashita": [
       "Tadami"
     ],
-    "Sata": [
-      "Tadami"
-    ],
     "Aizu-Nakagawa": [
-      "Tadami"
-    ],
-    "Hon-Nara": [
-      "Tadami"
-    ],
-    "Aizu-Koshi": [
       "Tadami"
     ],
     "Aizu-Yokota": [
@@ -70136,26 +72039,10 @@
     "Aizu-Shiozawa": [
       "Tadami"
     ],
-    "Aizu-Kamo": [
-      "Tadami"
-    ],
-    "Tonami": [
-      "Tadami"
-    ],
-    "Otaka": [
-      "Tadami"
-    ],
     "Irihirose": [
       "Tadami"
     ],
-    "Kamiko": [
-      "Tadami"
-    ],
     "Echigo-Suhara": [
-      "Tadami",
-      "Yonezawa"
-    ],
-    "Omagari-Tanaka": [
       "Tadami"
     ],
     "Yabukami": [
@@ -75032,9 +76919,6 @@
     "Narushima-Yonezawa": [
       "Yonezawa"
     ],
-    "Aizu-Minamiwa": [
-      "Tadami"
-    ],
     "Nakano-Shimbashi": [
       "MarunouchiBranch"
     ],
@@ -77208,7 +79092,8 @@
       "Isumi"
     ],
     "ISU-Kazusa-Nakano": [
-      "Isumi"
+      "Isumi",
+      "KominatoRailway"
     ],
     "HMR-Kokimae": [
       "HitachinakaMinato"
@@ -77241,7 +79126,8 @@
       "HitachinakaMinato"
     ],
     "WK-Kiryu": [
-      "WataraseKeikoku"
+      "WataraseKeikoku",
+      "Ryomo"
     ],
     "WK-Shimo-Shinden": [
       "WataraseKeikoku"
@@ -77289,7 +79175,9 @@
       "WataraseKeikoku"
     ],
     "Shimodate": [
-      "Moka"
+      "Moka",
+      "Mito",
+      "KantetsuJoso"
     ],
     "MR-Shimodate-Niko-mae": [
       "Moka"
@@ -78394,6 +80282,341 @@
     ],
     "Toya-Kushiro": [
       "SenmoMain"
+    ],
+    "Higashi-Narita": [
+      "KeiseiHigashiNarita",
+      "ShibayamaRailway"
+    ],
+    "Shibayama-Chiyoda": [
+      "ShibayamaRailway"
+    ],
+    "Resort-Gateway": [
+      "DisneyResortLine"
+    ],
+    "Tokyo-Disneyland": [
+      "DisneyResortLine"
+    ],
+    "Bayside-Station": [
+      "DisneyResortLine"
+    ],
+    "Tokyo-DisneySea": [
+      "DisneyResortLine"
+    ],
+    "Nishi-Toride": [
+      "KantetsuJoso"
+    ],
+    "Terahara": [
+      "KantetsuJoso"
+    ],
+    "Shin-Toride": [
+      "KantetsuJoso"
+    ],
+    "Yumemino": [
+      "KantetsuJoso"
+    ],
+    "Inatoi": [
+      "KantetsuJoso"
+    ],
+    "Togashira": [
+      "KantetsuJoso"
+    ],
+    "Minami-Moriya": [
+      "KantetsuJoso"
+    ],
+    "Shin-Moriya": [
+      "KantetsuJoso"
+    ],
+    "Kokinu": [
+      "KantetsuJoso"
+    ],
+    "Mitsukaido": [
+      "KantetsuJoso"
+    ],
+    "Kita-Mitsukaido": [
+      "KantetsuJoso"
+    ],
+    "Nakatsuma": [
+      "KantetsuJoso"
+    ],
+    "Mitsuma": [
+      "KantetsuJoso"
+    ],
+    "Minami-Ishige": [
+      "KantetsuJoso"
+    ],
+    "Ishige": [
+      "KantetsuJoso"
+    ],
+    "Tamamura": [
+      "KantetsuJoso"
+    ],
+    "Sodo": [
+      "KantetsuJoso"
+    ],
+    "Daiho": [
+      "KantetsuJoso"
+    ],
+    "Tobanoe": [
+      "KantetsuJoso"
+    ],
+    "Kurogo": [
+      "KantetsuJoso"
+    ],
+    "Otago": [
+      "KantetsuJoso"
+    ],
+    "Kantetsu-Sanuki": [
+      "KantetsuRyugasaki"
+    ],
+    "Ireji": [
+      "KantetsuRyugasaki"
+    ],
+    "Kantetsu-Ryugasaki": [
+      "KantetsuRyugasaki"
+    ],
+    "Kazusa-Murakami": [
+      "KominatoRailway"
+    ],
+    "Amaariki": [
+      "KominatoRailway"
+    ],
+    "Kazusa-Mitsumata": [
+      "KominatoRailway"
+    ],
+    "Kazusa-Yamada": [
+      "KominatoRailway"
+    ],
+    "Kofudai-Chiba": [
+      "KominatoRailway"
+    ],
+    "Umatate": [
+      "KominatoRailway"
+    ],
+    "Kazusa-Ushiku": [
+      "KominatoRailway"
+    ],
+    "Kazusa-Kawama": [
+      "KominatoRailway"
+    ],
+    "Kazusa-Tsurumai": [
+      "KominatoRailway"
+    ],
+    "Kazusa-Kubo": [
+      "KominatoRailway"
+    ],
+    "Takataki": [
+      "KominatoRailway"
+    ],
+    "Satomi": [
+      "KominatoRailway"
+    ],
+    "Itabu": [
+      "KominatoRailway"
+    ],
+    "Tsukizaki": [
+      "KominatoRailway"
+    ],
+    "Kazusa-Okubo": [
+      "KominatoRailway"
+    ],
+    "Yoro-Keikoku": [
+      "KominatoRailway"
+    ],
+    "Ryuokyo": [
+      "YaganAizuKinugawa"
+    ],
+    "Kawaji-Onsen": [
+      "YaganAizuKinugawa"
+    ],
+    "Kawaji-Yumoto": [
+      "YaganAizuKinugawa"
+    ],
+    "Yunishigawa-Onsen": [
+      "YaganAizuKinugawa"
+    ],
+    "Nakamiyori-Onsen": [
+      "YaganAizuKinugawa"
+    ],
+    "Kamimiyori-Shiobara-Onsenguchi": [
+      "YaganAizuKinugawa"
+    ],
+    "Ojika-Kogen": [
+      "YaganAizuKinugawa"
+    ],
+    "Aizu-Kogen-Ozeguchi": [
+      "YaganAizuKinugawa",
+      "AizuRailwayAizu"
+    ],
+    "Chuo-Maebashi": [
+      "JomoLine"
+    ],
+    "Jomo-Joto": [
+      "JomoLine"
+    ],
+    "Jomo-Mitsumata": [
+      "JomoLine"
+    ],
+    "Jomo-Katakai": [
+      "JomoLine"
+    ],
+    "Jomo-Kamiizumi": [
+      "JomoLine"
+    ],
+    "Jomo-Akasaka": [
+      "JomoLine"
+    ],
+    "Jomo-Shinzo-Kekkan-Center": [
+      "JomoLine"
+    ],
+    "Jomo-Egi": [
+      "JomoLine"
+    ],
+    "Jomo-Ogo": [
+      "JomoLine"
+    ],
+    "Jomo-Higoshi": [
+      "JomoLine"
+    ],
+    "Jomo-Kitahara": [
+      "JomoLine"
+    ],
+    "Jomo-Araya": [
+      "JomoLine"
+    ],
+    "Jomo-Kasukawa": [
+      "JomoLine"
+    ],
+    "Jomo-Zen": [
+      "JomoLine"
+    ],
+    "Jomo-Niisato": [
+      "JomoLine"
+    ],
+    "Jomo-Nikkawa": [
+      "JomoLine"
+    ],
+    "Jomo-Higashi-Nikkawa": [
+      "JomoLine"
+    ],
+    "Jomo-Kiryu-Kyujomae": [
+      "JomoLine"
+    ],
+    "Jomo-Tennojuku": [
+      "JomoLine"
+    ],
+    "Jomo-Fujiyamashita": [
+      "JomoLine"
+    ],
+    "Jomo-Maruyamashita": [
+      "JomoLine"
+    ],
+    "Nishi-Kiryu": [
+      "JomoLine"
+    ],
+    "Minami-Wakamatsu": [
+      "AizuRailwayAizu"
+    ],
+    "Aizu-Kadota": [
+      "AizuRailwayAizu"
+    ],
+    "Aizu-Amaya": [
+      "AizuRailwayAizu"
+    ],
+    "Ashinomaki-Onsen": [
+      "AizuRailwayAizu"
+    ],
+    "Okawa-Dam-Koen": [
+      "AizuRailwayAizu"
+    ],
+    "Ashinomaki-Onsen-Minami": [
+      "AizuRailwayAizu"
+    ],
+    "Yunokami-Onsen": [
+      "AizuRailwayAizu"
+    ],
+    "To-no-Hetsuri": [
+      "AizuRailwayAizu"
+    ],
+    "Yagoshima": [
+      "AizuRailwayAizu"
+    ],
+    "Aizu-Shimogo": [
+      "AizuRailwayAizu"
+    ],
+    "Aizu-Furusato-Koen": [
+      "AizuRailwayAizu"
+    ],
+    "Yoson-Koen": [
+      "AizuRailwayAizu"
+    ],
+    "Aizu-Nagano": [
+      "AizuRailwayAizu"
+    ],
+    "Tajima-Koko-Mae": [
+      "AizuRailwayAizu"
+    ],
+    "AizuTajima": [
+      "AizuRailwayAizu"
+    ],
+    "Naka-Arai": [
+      "AizuRailwayAizu"
+    ],
+    "Aizu-Arakai": [
+      "AizuRailwayAizu"
+    ],
+    "Aizu-Sanson-Dojo": [
+      "AizuRailwayAizu"
+    ],
+    "Nanakadake-Tozanguchi": [
+      "AizuRailwayAizu"
+    ],
+    "Nanukamachi": [
+      "Tadami"
+    ],
+    "Niitsuru": [
+      "Tadami"
+    ],
+    "Wakamiya": [
+      "Tadami"
+    ],
+    "Aizu-Yanagizu": [
+      "Tadami"
+    ],
+    "Godo": [
+      "Tadami"
+    ],
+    "Takiya": [
+      "Tadami"
+    ],
+    "Aizu-Nishikata": [
+      "Tadami"
+    ],
+    "Tadami-Hayato": [
+      "Tadami"
+    ],
+    "Aizu-Mizunuma": [
+      "Tadami"
+    ],
+    "Honna": [
+      "Tadami"
+    ],
+    "Aizu-Kosugawa": [
+      "Tadami"
+    ],
+    "Aizu-Gamo": [
+      "Tadami"
+    ],
+    "Tadami": [
+      "Tadami"
+    ],
+    "Oshirakawa": [
+      "Tadami"
+    ],
+    "Kamijo": [
+      "Tadami"
+    ],
+    "Uonuma-Tanaka": [
+      "Tadami"
     ]
   },
   "lineStationOrder": {
@@ -78745,28 +80968,28 @@
       "Akasaka-mitsuke": 12
     },
     "Hibiya": {
+      "Nakameguro": 0,
       "Ebisu": 1,
       "Hiroo": 2,
       "Roppongi": 3,
       "Kamiyacho": 4,
       "Toranomon-Hills": 5,
-      "Hibiya": 6,
-      "Ginza": 7,
-      "Higashi-Ginza": 8,
-      "Tsukiji": 9,
-      "Hatchobori": 10,
-      "Kayabacho": 11,
-      "Ningyocho": 12,
-      "Kodemmacho": 13,
-      "Akihabara": 14,
-      "Naka-Okachimachi": 15,
-      "Okachimachi": 16,
+      "Kasumigaseki": 6,
+      "Hibiya": 7,
+      "Ginza": 8,
+      "Higashi-Ginza": 9,
+      "Tsukiji": 10,
+      "Hatchobori": 11,
+      "Kayabacho": 12,
+      "Ningyocho": 13,
+      "Kodemmacho": 14,
+      "Akihabara": 15,
+      "Naka-Okachimachi": 16,
       "Ueno": 17,
       "Iriya": 18,
       "Minowa": 19,
       "Minami-Senju": 20,
-      "Kita-Senju": 21,
-      "Nakameguro": 0
+      "Kita-Senju": 21
     },
     "Yurakucho": {
       "Wakoshi": 0,
@@ -78978,18 +81201,18 @@
       "Roppongi-Itchome": 4,
       "Tameike-Sanno": 5,
       "Nagatacho": 6,
-      "Ichigaya": 7,
-      "Yotsuya": 8,
-      "Korakuen": 9,
-      "Todaimae": 10,
-      "Hon-Komagome": 11,
-      "Komagome": 12,
+      "Yotsuya": 7,
+      "Ichigaya": 8,
+      "Iidabashi": 9,
+      "Korakuen": 10,
+      "Todaimae": 11,
+      "Hon-Komagome": 12,
+      "Komagome": 13,
       "Nishigahara": 14,
       "Oji": 15,
       "Oji-Kamiya": 16,
       "Shimo": 17,
-      "Akabane-Iwabuchi": 18,
-      "Iidabashi": 13
+      "Akabane-Iwabuchi": 18
     },
     "Fukutoshin": {
       "Wakoshi": 0,
@@ -80479,14 +82702,27 @@
     },
     "Ryomo": {
       "Oyama": 0,
-      "Tochigi": 1,
-      "Sano": 2,
-      "Isesaki": 3,
-      "Maebashi": 4,
-      "Shin-Maebashi": 5,
-      "Ino": 6,
-      "Takasaki-Tonyamachi": 7,
-      "Takasaki": 8
+      "Omoigawa": 1,
+      "Tochigi": 2,
+      "Ohirashita": 3,
+      "Iwafune": 4,
+      "Sano": 5,
+      "Tomita": 6,
+      "Ashikaga-Flower-Park": 7,
+      "Ashikaga": 8,
+      "Yamamae": 9,
+      "Omata": 10,
+      "WK-Kiryu": 11,
+      "Iwajuku": 12,
+      "Kunisada": 13,
+      "Isesaki": 14,
+      "Komagata": 15,
+      "Maebashi-Oshima": 16,
+      "Maebashi": 17,
+      "Shin-Maebashi": 18,
+      "Ino": 19,
+      "Takasaki-Tonyamachi": 20,
+      "Takasaki": 21
     },
     "Sagami": {
       "Chigasaki": 0,
@@ -81568,40 +83804,41 @@
     },
     "Tadami": {
       "Aizu-Wakamatsu": 0,
-      "Nanaka-machi": 1,
+      "Nanukamachi": 1,
       "Nishi-Wakamatsu": 2,
       "Aizu-Hongo": 3,
       "Aizu-Takada": 4,
       "Tadami-Negishi": 5,
-      "Shin-Kaku": 6,
-      "Miya-Wakamatsu": 7,
+      "Niitsuru": 6,
+      "Wakamiya": 7,
       "Aizu-Sakashita": 8,
       "Todera": 9,
       "Aizu-Sakamoto": 10,
-      "Aizu-Yanagi": 11,
-      "Sato-Taki": 12,
-      "Aizu-Hinohara": 13,
-      "Aizu-Nishikawa": 14,
-      "Aizu-Miyashita": 15,
-      "Sata": 16,
-      "Aizu-Minamiwa": 17,
-      "Aizu-Nakagawa": 18,
-      "Aizu-Kawaguchi": 19,
-      "Hon-Nara": 20,
-      "Aizu-Koshi": 21,
-      "Aizu-Yokota": 22,
-      "Aizu-Oshio": 23,
-      "Aizu-Shiozawa": 24,
-      "Aizu-Kamo": 25,
-      "Tonami": 26,
-      "Otaka": 27,
-      "Irihirose": 28,
-      "Kamiko": 29,
-      "Echigo-Suhara": 30,
-      "Omagari-Tanaka": 31,
-      "Echigo-Hirose": 32,
-      "Yabukami": 33,
-      "Koide": 34
+      "Aizu-Yanagizu": 11,
+      "Godo": 12,
+      "Takiya": 13,
+      "Aizu-Hinohara": 14,
+      "Aizu-Nishikata": 15,
+      "Aizu-Miyashita": 16,
+      "Tadami-Hayato": 17,
+      "Aizu-Mizunuma": 18,
+      "Aizu-Nakagawa": 19,
+      "Aizu-Kawaguchi": 20,
+      "Honna": 21,
+      "Aizu-Kosugawa": 22,
+      "Aizu-Yokota": 23,
+      "Aizu-Oshio": 24,
+      "Aizu-Shiozawa": 25,
+      "Aizu-Gamo": 26,
+      "Tadami": 27,
+      "Oshirakawa": 28,
+      "Irihirose": 29,
+      "Kamijo": 30,
+      "Echigo-Suhara": 31,
+      "Uonuma-Tanaka": 32,
+      "Echigo-Hirose": 33,
+      "Yabukami": 34,
+      "Koide": 35
     },
     "UtsunomiyaJR": {
       "Tokyo": 0,
@@ -84781,6 +87018,131 @@
       "Misaki-Hokkaido": 2,
       "Bokoi": 3,
       "Muroran": 4
+    },
+    "KeiseiHigashiNarita": {
+      "Keisei-Narita": 0,
+      "Higashi-Narita": 1
+    },
+    "ShibayamaRailway": {
+      "Higashi-Narita": 0,
+      "Shibayama-Chiyoda": 1
+    },
+    "DisneyResortLine": {
+      "Resort-Gateway": 0,
+      "Tokyo-Disneyland": 1,
+      "Bayside-Station": 2,
+      "Tokyo-DisneySea": 3
+    },
+    "KantetsuJoso": {
+      "Toride": 0,
+      "Nishi-Toride": 1,
+      "Terahara": 2,
+      "Shin-Toride": 3,
+      "Yumemino": 4,
+      "Inatoi": 5,
+      "Togashira": 6,
+      "Minami-Moriya": 7,
+      "Moriya": 8,
+      "Shin-Moriya": 9,
+      "Kokinu": 10,
+      "Mitsukaido": 11,
+      "Kita-Mitsukaido": 12,
+      "Nakatsuma": 13,
+      "Mitsuma": 14,
+      "Minami-Ishige": 15,
+      "Ishige": 16,
+      "Tamamura": 17,
+      "Sodo": 18,
+      "Shimotsuma": 19,
+      "Daiho": 20,
+      "Tobanoe": 21,
+      "Kurogo": 22,
+      "Otago": 23,
+      "Shimodate": 24
+    },
+    "KantetsuRyugasaki": {
+      "Kantetsu-Sanuki": 0,
+      "Ireji": 1,
+      "Kantetsu-Ryugasaki": 2
+    },
+    "KominatoRailway": {
+      "Goi": 0,
+      "Kazusa-Murakami": 1,
+      "Amaariki": 2,
+      "Kazusa-Mitsumata": 3,
+      "Kazusa-Yamada": 4,
+      "Kofudai-Chiba": 5,
+      "Umatate": 6,
+      "Kazusa-Ushiku": 7,
+      "Kazusa-Kawama": 8,
+      "Kazusa-Tsurumai": 9,
+      "Kazusa-Kubo": 10,
+      "Takataki": 11,
+      "Satomi": 12,
+      "Itabu": 13,
+      "Tsukizaki": 14,
+      "Kazusa-Okubo": 15,
+      "Yoro-Keikoku": 16,
+      "ISU-Kazusa-Nakano": 17
+    },
+    "YaganAizuKinugawa": {
+      "Shin-Fujiwara": 0,
+      "Ryuokyo": 1,
+      "Kawaji-Onsen": 2,
+      "Kawaji-Yumoto": 3,
+      "Yunishigawa-Onsen": 4,
+      "Nakamiyori-Onsen": 5,
+      "Kamimiyori-Shiobara-Onsenguchi": 6,
+      "Ojika-Kogen": 7,
+      "Aizu-Kogen-Ozeguchi": 8
+    },
+    "JomoLine": {
+      "Chuo-Maebashi": 0,
+      "Jomo-Joto": 1,
+      "Jomo-Mitsumata": 2,
+      "Jomo-Katakai": 3,
+      "Jomo-Kamiizumi": 4,
+      "Jomo-Akasaka": 5,
+      "Jomo-Shinzo-Kekkan-Center": 6,
+      "Jomo-Egi": 7,
+      "Jomo-Ogo": 8,
+      "Jomo-Higoshi": 9,
+      "Jomo-Kitahara": 10,
+      "Jomo-Araya": 11,
+      "Jomo-Kasukawa": 12,
+      "Jomo-Zen": 13,
+      "Jomo-Niisato": 14,
+      "Jomo-Nikkawa": 15,
+      "Jomo-Higashi-Nikkawa": 16,
+      "Akagi": 17,
+      "Jomo-Kiryu-Kyujomae": 18,
+      "Jomo-Tennojuku": 19,
+      "Jomo-Fujiyamashita": 20,
+      "Jomo-Maruyamashita": 21,
+      "Nishi-Kiryu": 22
+    },
+    "AizuRailwayAizu": {
+      "Nishi-Wakamatsu": 0,
+      "Minami-Wakamatsu": 1,
+      "Aizu-Kadota": 2,
+      "Aizu-Amaya": 3,
+      "Ashinomaki-Onsen": 4,
+      "Okawa-Dam-Koen": 5,
+      "Ashinomaki-Onsen-Minami": 6,
+      "Yunokami-Onsen": 7,
+      "To-no-Hetsuri": 8,
+      "Yagoshima": 9,
+      "Aizu-Shimogo": 10,
+      "Aizu-Furusato-Koen": 11,
+      "Yoson-Koen": 12,
+      "Aizu-Nagano": 13,
+      "Tajima-Koko-Mae": 14,
+      "AizuTajima": 15,
+      "Naka-Arai": 16,
+      "Aizu-Arakai": 17,
+      "Aizu-Sanson-Dojo": 18,
+      "Nanakadake-Tozanguchi": 19,
+      "Aizu-Kogen-Ozeguchi": 20
     }
   },
   "line_types": {
@@ -84844,7 +87206,16 @@
     "Yodo": "local",
     "Uchiko": "local",
     "ChitoseAirportBranch": "local",
-    "MuroranBranch": "local"
+    "MuroranBranch": "local",
+    "KeiseiHigashiNarita": "local",
+    "ShibayamaRailway": "local",
+    "DisneyResortLine": "local",
+    "KantetsuJoso": "local",
+    "KantetsuRyugasaki": "local",
+    "KominatoRailway": "local",
+    "YaganAizuKinugawa": "local",
+    "JomoLine": "local",
+    "AizuRailwayAizu": "local"
   },
   "through_fallback": {
     "SotetsuDirect": {

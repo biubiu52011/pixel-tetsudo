@@ -48,7 +48,8 @@ test('transfer resolver preserves structured walking times and marks absent time
   assert.equal(ctx.declaredWalkMinutes({note:'徒歩約5分'}),5);
   assert.equal(ctx.declaredWalkMinutes({samePlatform:true,walkMinutes:0}),0);
   assert.equal(ctx.declaredWalkMinutes({note:'不明'}),null);
-  assert.match(src,/const walkingDuration = declaredWalkMinutes\(declaration\)/);
+  assert.match(src,/const walkingDuration = endpointWalk && aliasRule \? aliasRule\.walk : declaredWalkMinutes\(declaration\)/);
+  assert.equal(ctx.declaredWalkMinutes({walkMinutesApprox:3}),3);
 });
 
 test('two-minute verified transfer is feasible; unknown walking time is not silently zero', async () => {
@@ -197,7 +198,7 @@ test('DataFusion never treats failed ODPT request with retained payload as live'
   assert.match(source,/apiHealth && apiHealth.state === 'ready'/);
 });
 
-test('schedule search retries deeper topology only when first alternatives have no valid service', async () => {
+test('schedule search extends bounded topology candidates when first alternatives have no valid service', async () => {
   const source = read('js/search-ui.js');
   const start = source.indexOf('    loadRouteOptions: function(candidates,t,timeOptions,generation) {');
   const end = source.indexOf('    renderRouteOptionList: function(entries,t,generation) {',start);
@@ -215,12 +216,15 @@ test('schedule search retries deeper topology only when first alternatives have 
     }},
     RouteTimetable:{enrichSegments(segs) {
       return Promise.resolve(segs[0].lineId==='Scheduled'
-        ? {complete:true,arrivalClockConfirmed:true,departure:'09:00',arrival:'09:20',durationMin:20}
+        ? {complete:true,serviceDateVerified:true,serviceDate:'2026-11-09',arrivalClockConfirmed:true,departure:'09:00',arrival:'09:20',departureMinute:540,arrivalMinute:560,durationMin:20}
         : {complete:false,reason:'no-service'});
     }}
   };
   const ctx={window,Promise,Set};
-  vm.runInNewContext('this.owner={'+source.slice(start,end)+
+  window.escapeHtml=s=>String(s);
+  const helperStart=source.indexOf('  function actualTransfers('), helperEnd=source.indexOf('  function destinationLabel(',helperStart);
+  assert.ok(helperStart>=0 && helperEnd>helperStart);
+  vm.runInNewContext(source.slice(helperStart,helperEnd)+'this.owner={'+source.slice(start,end)+
     'renderRouteOptionList:function(entries){this.rendered=entries;}};',ctx);
   const owner=ctx.owner;
   owner.resultsDiv={};owner.currentMode='duration';owner._renderGeneration=7;
@@ -284,13 +288,16 @@ test('schedule options rank confirmed midnight journeys by railway service-day m
   const window={
     RouteTimetable:{enrichSegments(segs){
       return Promise.resolve(segs[0].lineId==='Night'
-        ? {complete:true,arrivalClockConfirmed:true,departure:'23:55',departureMinute:1435,arrival:'00:05',arrivalMinute:1445,durationMin:10}
-        : {complete:true,arrivalClockConfirmed:true,departure:'23:50',departureMinute:1430,arrival:'23:59',arrivalMinute:1439,durationMin:9});
+        ? {complete:true,serviceDateVerified:true,serviceDate:'2026-11-09',arrivalClockConfirmed:true,departure:'23:55',departureMinute:1435,arrival:'00:05',arrivalMinute:1445,durationMin:10}
+        : {complete:true,serviceDateVerified:true,serviceDate:'2026-11-09',arrivalClockConfirmed:true,departure:'23:50',departureMinute:1430,arrival:'23:59',arrivalMinute:1439,durationMin:9});
     }},
-    RouteSearch:{findRouteCandidates(){throw Error('should not retry already complete journey');}}
+    RouteSearch:{findRouteCandidates(a,b,mode,cap){assert.equal(cap,20);return [afterMidnight,beforeMidnight];}}
   };
   const ctx={window,Promise,Set};
-  vm.runInNewContext('this.owner={'+source.slice(start,end)+
+  window.escapeHtml=s=>String(s);
+  const helperStart=source.indexOf('  function actualTransfers('), helperEnd=source.indexOf('  function destinationLabel(',helperStart);
+  assert.ok(helperStart>=0 && helperEnd>helperStart);
+  vm.runInNewContext(source.slice(helperStart,helperEnd)+'this.owner={'+source.slice(start,end)+
     'renderRouteOptionList:function(entries){this.rendered=entries;}};',ctx);
   const owner=ctx.owner;
   owner.currentMode='duration';owner._renderGeneration=5;owner.resultsDiv={};
@@ -513,7 +520,11 @@ test('route timetable uses scoped non-expiring direction guides only when a date
   assert.equal(window.PlatformResolver.resolve('Takasaki','Shinagawa',1,true),null);
   assert.equal(window.PlatformResolver.resolve('Takasaki','Shinagawa',1),'6・7');
   rows.Hibiya=[{...rows.Hibiya[0],'odpt:trainNumber':'C1'}];
-  const through=await run('2027-01-11',segments.map(s=>s.type==='transfer'?{...s,through:true}:s));
+  const proposed=segments.map(s=>s.type==='transfer'?{...s,through:true}:s);
+  const unverified=await run('2027-01-11',proposed);
+  assert.equal(unverified.connections[1].through,false,'same number alone cannot confirm through service');
+  for(const id of ['Chiyoda','Hibiya']) rows[id]=rows[id].map(row=>({...row,_serviceDate:'2027-01-11',_timetableDateVerified:true,_canonicalTrainTimetableId:'fixture-through',_canonicalGroupEvidence:'verified_continuation'}));
+  const through=await run('2027-01-11',proposed);
   assert.equal(through.connections[1].through,true);
   assert.equal(through.connections[1].arrivalPlatform,null);
   assert.equal(through.connections[1].departurePlatform,null);

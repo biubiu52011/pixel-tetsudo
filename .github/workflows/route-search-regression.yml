@@ -1,0 +1,51 @@
+name: CI - Route search regression
+on:
+  pull_request:
+    paths:
+      - 'js/route-*.js'
+      - 'js/search-ui.js'
+      - 'js/fare-estimator.js'
+      - 'js/translations.js'
+      - 'data/api/odpt-unified.js'
+      - 'js/transfer-badge.js'
+      - 'data/core/**'
+      - 'tests/route-*.test.cjs'
+      - 'tests/dynamic-resolver-contract.test.cjs'
+      - 'tools/route-timetable-service-calendar.test.cjs'
+      - '.github/workflows/route-search-regression.yml'
+  push:
+    branches: [main, 'fix/route-search-audit-*']
+    paths:
+      - 'js/route-*.js'
+      - 'js/search-ui.js'
+      - 'js/fare-estimator.js'
+      - 'js/translations.js'
+      - 'data/api/odpt-unified.js'
+      - 'js/transfer-badge.js'
+      - 'data/core/**'
+      - 'tests/route-*.test.cjs'
+      - 'tests/dynamic-resolver-contract.test.cjs'
+      - 'tools/route-timetable-service-calendar.test.cjs'
+      - '.github/workflows/route-search-regression.yml'
+permissions:
+  contents: read
+jobs:
+  route-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Verify route search and independent passenger data
+        run: |
+          node --check js/transfer-badge.js
+          node --check js/route-search.js
+          node --check js/route-timetable.js
+          node --check js/search-ui.js
+          node --check js/fare-estimator.js
+          node --check data/api/odpt-unified.js
+          node --check js/translations.js
+          node --test tests/dynamic-resolver-contract.test.cjs tests/route-timetable-scoped-station-id.test.cjs tests/route-search-independent-data.test.cjs tests/route-search-topology-guards.test.cjs tests/route-search-direct-services.test.cjs tests/route-search-source-evidence.test.cjs tests/route-search-published-fares.test.cjs tools/route-timetable-service-calendar.test.cjs

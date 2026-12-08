@@ -1,0 +1,3 @@
+# PR #8 合并前冲突处理
+
+修复分支 36254e54b94c10be35fbc1aeaa76f2ebea8c4b45；main 4fc6ca7dc6840199c0e5a19fd0c12a8be517253e；共同基线 8051e3ddb193b977900a4ed0595ad21c48aedf88。GitHub merge API 初次返回冲突。按实际分支引用比较，main 新增4次提交。按字段三方合并 canonical，仅 main 独有的 stationLines.Ogawamachi、stationLines.Ogawa-machi、lineStationOrder.Hachiko 变化，保留修复分支其余字段；312线4815坐标ID不变，Ogawamachi仅Shinjuku，Ogawa-machi为Tojo/Hachiko，Hachiko索引12。同步 compact/file、db-loader 与7页缓存；保留 main 的 platform-data、data-config-bundle、runinfo-web-snapshot、dynamic-resolver-contract 测试和 PROGRESS 番线15/16批记录；专项CI增加 dynamic-resolver-contract 测试并保留原用例。未独立运行本地生成器，未写生产SQL。通过实际CI后按用户明确批准合并main，剩余地域铁路、真实时刻/票价及浏览器/API验收不标记完成。

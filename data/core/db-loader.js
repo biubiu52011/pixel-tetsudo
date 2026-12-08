@@ -100,8 +100,8 @@
   // http(s) 分支加载由
   // data/core/gen-file-data.js 生成的紧凑单行 JSON 副本，而不是可读源文件，
   // 以减少 GitHub Pages 的下载和解析量。可读源文件仍是唯一事实来源。
-  var DATA_FILE = "../data/core/railway_data.compact.json?v=b251c69b52eb";
-  var STATION_I18N_FILE = "../data/core/station_i18n.compact.json?v=01a77fd240e8";
+  var DATA_FILE = "../data/core/railway_data.compact.json?v=1fb705cefd35";
+  var STATION_I18N_FILE = "../data/core/station_i18n.compact.json?v=38e959d7fd8b";
   var TOURISM_DATA_FILE = "../data/core/tourism_data.compact.json";
   var _stationI18n = {};
   var _i18nNormMap = null; // hyphen-insensitive lookup cache, built once in applyData
@@ -647,8 +647,8 @@ function applyData(data, i18n) {
 
   // file:// 协议：通过 <script> 标签加载生成的数据包。
   var FILE_BUNDLES = [
-    "../data/core/railway-data.file.js?v=c825100ec6b3",
-    "../data/core/station-i18n.file.js?v=ab48d236fc7a",
+    "../data/core/railway-data.file.js?v=68d50ffa83aa",
+    "../data/core/station-i18n.file.js?v=81fcc94a2735",
     "../data/core/tourism-data.file.js"
   ];
   function loadScript(url) {

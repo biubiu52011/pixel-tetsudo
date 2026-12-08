@@ -24,6 +24,14 @@
       var targetName=window.RailwayDB && window.RailwayDB.resolveStationName ? window.RailwayDB.resolveStationName(seg.toStation,lang) : seg.toStation;
       txSt += ' → '+targetName;
     }
+    if(seg.endpointWalk){
+      var label=({ja:'徒歩',zh:'步行',en:'Walk',ko:'도보'}[lang]||'Walk');
+      var unit=({ja:'分',zh:'分钟',en:' min',ko:'분'}[lang]||' min');
+      return '<div class="journey-transfer" data-tx-idx="'+idx+'">'+
+        '<span class="journey-transfer-icon">'+_txIcon(false)+'</span>'+
+        '<span class="journey-transfer-station">'+window.escapeHtml(txSt)+'</span>'+
+        '<span class="journey-transfer-text">'+window.escapeHtml(label+' '+seg.walkingDuration+unit)+'</span></div>';
+    }
     var lineChange = '';
     // UI placeholder only: verified platform data can later fill data-platform-value slots.
     if (seg.fromLine || (seg.toLines && seg.toLines.length)) {
@@ -63,6 +71,11 @@
         '<span class="journey-platform-label">'+window.escapeHtml(tr('search_result.departure_platform'))+'</span>'+
         '<span class="journey-platform-value" data-platform-value="departure">—</span></div>';
       html += '<span class="journey-platform-note">'+unknown+'</span></div>';
+    }
+    // Verified operator-pair instruction, not a station-wide hint.
+    if (!seg.through && seg.withinStation === true && seg.fareBoundary === true) {
+      var settlement=({ja:'駅構内で乗換・運賃は別途精算',zh:'站内换乘・车费分别结算',en:'Within station · separate fares',ko:'역 구내 환승 · 운임 별도 정산'}[lang]||'Within station · separate fares');
+      html += '<span class="journey-platform-note">'+window.escapeHtml(settlement)+'</span>';
     }
     // No station-wide hints: they may describe another operator pair at this station.
     html += '</div>';

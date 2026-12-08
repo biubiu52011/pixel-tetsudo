@@ -11,6 +11,17 @@
     // Source CamelCase and canonical hyphenated keys must compare identically.
     return id.replace(/-/g, '').toLowerCase();
   }
+  // Canonical route IDs are already resolved. Only external source stop
+  // tokens are eligible for source aliases, scoped to their actual member.
+  function canonicalKey(s){return String(s||'').split('.').pop().replace(/-/g,'').toLowerCase();}
+  function stopKey(stop,scope,role){
+    if(!stop)return '';
+    var member=stop._sqlSourceLineKey||scope;
+    var token=role==='departure'?stop['odpt:departureStation']:
+      role==='arrival'?(stop['odpt:arrivalStation']||stop['odpt:departureStation']):
+      (stop['odpt:departureStation']||stop['odpt:arrivalStation']);
+    return key(token,member);
+  }
   function parseTime(s) {
     if (!/^\d{1,2}:\d{2}$/.test(String(s || ''))) return null;
     var p = s.split(':').map(Number);
@@ -66,6 +77,55 @@
   // this WeakMap cannot keep evicted source arrays alive.
   var _indexes = new WeakMap();
   var _indexBuilds = 0, _indexReuses = 0;
+  function isHistoricalReference(row) {
+    return row && row._timetableDateVerified!==true &&
+      (/historical.reference/i.test(String(row._planSource||'')) ||
+       /historical.source.number.not.current.verified/i.test(String(row._sqlTrainNumberVerification||'')));
+  }
+  // Classify a source snapshot without claiming the number of absent trains.
+  function auditRows(rows,ctx){
+    var counts={rowCount:rows.length,historicalReferenceCount:0,wrongDateCount:0,
+      calendarMismatchCount:0,dateVerifiedRowCount:0,dateUnverifiedRowCount:0,invalidRowCount:0};
+    rows.forEach(function(row){
+      if(!row){counts.invalidRowCount++;return;}
+      if(isHistoricalReference(row)){counts.historicalReferenceCount++;return;}
+      if(row._serviceDate&&row._serviceDate!==ctx.date){counts.wrongDateCount++;return;}
+      var cal=String(row['odpt:calendar']||'').split(':').pop();
+      if(!row._serviceDate&&(!cal||ctx.calendars.indexOf(cal)<0)){counts.calendarMismatchCount++;return;}
+      if(row._timetableDateVerified===true&&row._serviceDate===ctx.date)counts.dateVerifiedRowCount++;
+      else counts.dateUnverifiedRowCount++;
+    });
+    return counts;
+  }
+  function coverageReason(c,sourceStates,choices){
+    if(choices.length)return choices.some(function(h){return h.dateVerified;})?'dated-candidate-found':'date-unverified-candidates-only';
+    if(c.rowCount&&c.rowCount===c.historicalReferenceCount)return 'historical-reference-only';
+    if(c.rowCount&&c.rowCount===c.wrongDateCount+c.calendarMismatchCount+c.historicalReferenceCount)return 'date-or-calendar-mismatch';
+    if(c.dateVerifiedRowCount)return 'no-matching-dated-stop-pair';
+    if(c.dateUnverifiedRowCount)return 'date-unverified-source-only';
+    if(sourceStates.some(function(s){return ['source-error','source-identity-mismatch','invalid-source','source-unavailable'].includes(s);}))return 'source-unavailable-or-error';
+    if(sourceStates.includes('calendar-unverified'))return 'calendar-unverified';
+    if(sourceStates.includes('adapter-rejected')||c.invalidRowCount)return 'adapter-rejected';
+    return 'no-source-rows';
+  }
+  function passengerServiceLabel(row) {
+    const type=String(row['odpt:trainType']||'').split('.').pop();
+    const names={Skyliner:'スカイライナー',Morningliner:'モーニングライナー',Eveningliner:'イブニングライナー',
+      NaritaExpress:'成田エクスプレス',Nozomi:'のぞみ',Hikari:'ひかり',Kodama:'こだま',Mizuho:'みずほ',
+      Sakura:'さくら',Kamome:'かもめ',Tsubasa:'つばさ',Komachi:'こまち',Yamabiko:'やまびこ',Nasuno:'なすの',
+      Hayabusa:'はやぶさ',Hayate:'はやて',Hakutaka:'はくたか',Asama:'あさま',Kagayaki:'かがやき',Toki:'とき',Tanigawa:'たにがわ'};
+    const raw=String(row._sqlServiceName||'').trim();
+    let name=names[type]||'';
+    for(const n of Object.values(names)){
+      if(raw===n||new RegExp('^'+n+'\\s*[0-9]+号$').test(raw)){
+        if(!name||name===n){if(raw!==n && row._timetableDateVerified===true)return raw;name=n;}
+        break;
+      }
+    }
+    if(!name)return '';
+    const number=String(row._sqlPublishedTrainNumber||'').trim();
+    return row._timetableDateVerified===true && /^\d{1,4}$/.test(number)?name+number+'号':name;
+  }
   function indexedDepartures(rows, ctx, lineId) {
     var result = new Map();
     if (!Array.isArray(rows) || !rows.length) return result;
@@ -78,18 +138,18 @@
       return entry.byStation;
     }
     rows.forEach(function(tt) {
-      if (!tt || (tt._serviceDate && tt._serviceDate !== ctx.date)) return;
+      if (!tt || isHistoricalReference(tt) || (tt._serviceDate && tt._serviceDate !== ctx.date)) return;
       var cal = String(tt['odpt:calendar'] || '').split(':').pop();
       if (!tt._serviceDate && (!cal || ctx.calendars.indexOf(cal) < 0)) return;
-      var stops = tt['odpt:trainTimetableObject'] || [], encountered = new Set();
+      var stops = tt['odpt:trainTimetableObject'] || [];
       for (var i = 0; i < stops.length; i++) {
         var stop = stops[i];
         if (!stop) continue;
-        var station = key(stop['odpt:departureStation'] || stop['odpt:arrivalStation'], scope);
-        if (!station || encountered.has(station)) continue;
-        // The original resolver begins with the FIRST station occurrence,
-        // even when that stop has no departure. Do not silently board later.
-        encountered.add(station);
+        // An actual later departure at a repeated station is a separate
+        // boarding opportunity (loop/ordered service). Arrival-only visits
+        // are never boarding opportunities.
+        var station = stopKey(stop,scope,'departure');
+        if (!station) continue;
         var dep = stop['odpt:departureTime'], depMin = parseTime(dep);
         if (depMin == null) continue;
         if (!result.has(station)) result.set(station, []);
@@ -102,16 +162,88 @@
     _indexBuilds++;
     return result;
   }
-  function candidates(rows, from, to, ctx, lineId) {
+  // A published destination is not necessarily the passenger's alighting
+  // station or the last stop of a split timetable. Resolve only unique IDs
+  // within the actual source member; do not guess from a partial itinerary.
+  function publishedDestination(tt,stops,scope) {
+    var values=tt['odpt:destinationStation'];
+    if(!Array.isArray(values)||values.length!==1||typeof values[0]!=='string')return null;
+    var raw=values[0], token=raw.split('.').pop();
+    if(!token)return null;
+    var db=window.RailwayDB;
+    if(!db||!db.getLine)return null;
+    var last=stops[stops.length-1]||{}, member=last._sqlSourceLineKey||scope;
+    var lastRaw=last['odpt:arrivalStation']||last['odpt:departureStation']||'';
+    // Full source URNs must agree before switching to the final member.
+    if(lastRaw!==raw)member=scope;
+    var line=db.getLine(member);
+    if(!line||!Array.isArray(line.stations))return null;
+    var wanted=key(raw,member);
+    var matches=Array.from(new Set(line.stations.filter(function(id){return canonicalKey(id)===wanted;})));
+    if(matches.length!==1)return null;
+    // For scoped URNs, require a matching source stop, rather than
+    // accidentally resolving another railway's similarly named station.
+    if(raw.indexOf('odpt.Station:')===0&&!stops.some(function(s){
+      return s&&(s['odpt:arrivalStation']===raw||s['odpt:departureStation']===raw);
+    }))return null;
+    return matches[0];
+  }
+  // The source adapter already supplies railDirection. Never derive a loop
+  // direction from a train number, the alighting station or +/- topology.
+  function publishedLoopDirection(tt,scope,date) {
+    if(tt._timetableDateVerified!==true||tt._serviceDate!==date)return null;
+    var operator=scope==='Yamanote'?'JR-East':scope==='Oedo'?'Toei':null;
+    if(!operator)return null;
+    var raw=String(tt['odpt:railDirection']||'');
+    for(var direction of ['InnerLoop','OuterLoop']){
+      if(raw==='odpt.RailDirection:'+direction||
+         raw==='odpt.RailDirection:'+operator+'.'+direction)return direction;
+    }
+    return null;
+  }
+  function candidates(rows, from, to, ctx, lineId, servicePath, serviceLegs, stationPath, directServiceProbe) {
     var out = [], scope = lineId || (rows && rows[0] && rows[0]._sqlLineId) || '';
-    var departures = indexedDepartures(rows,ctx,scope).get(key(from,scope)) || [];
-    var target = key(to,scope);
+    var departures = indexedDepartures(rows,ctx,scope).get(canonicalKey(from)) || [];
+    var target = canonicalKey(to);
     departures.forEach(function(entry) {
       var stops=entry.stops, tt=entry.tt;
+      if((servicePath||stationPath) && tt._timetableDateVerified!==true)return;
+      if(stationPath&&tt._serviceDate!==ctx.date)return;
+      var path=servicePath && servicePath.map(canonicalKey);
       for (var i=entry.start+1;i<stops.length;i++) {
         var stop=stops[i];
         if (!stop ||
-            key(stop['odpt:departureStation'] || stop['odpt:arrivalStation'],scope)!==target) continue;
+            stopKey(stop,scope,'arrival')!==target) continue;
+        if(stationPath){
+          // Oedo's two visits to Tochomae cannot be matched by endpoints
+          // alone. All actual stops must match the selected ordered ride.
+          var expected=stationPath.map(canonicalKey);
+          var actual=stops.slice(entry.start,i+1).map(function(s){return stopKey(s,scope);});
+          if(actual.length!==expected.length||actual.some(function(st,n){return st!==expected[n];}))continue;
+        }
+        var serviceLegsProven=false;
+        if(path){
+          var position=-1,valid=true;
+          for(var j=entry.start;j<=i;j++){
+            var s=stops[j]||{};
+            var token=stopKey(s,scope);
+            position=path.indexOf(token,position+1);
+            if(position<0){valid=false;break;}
+          }
+          if(!valid)break;
+          // Require proof for every leg; endpoints shared with other
+          // corridors cannot by themselves certify a multi-line service.
+          if(serviceLegs){
+            const canonical=tt._canonicalGroupEvidence==='verified_continuation'||tt._canonicalGroupEvidence==='verified_shared_itinerary';
+            const memberIds=canonical&&Array.isArray(tt._canonicalLineIds)?tt._canonicalLineIds:[];
+            const visited=stops.slice(entry.start,i+1).map(s=>stopKey(s,scope));
+            serviceLegsProven=serviceLegs.every((leg,n)=>memberIds.includes(leg.lineId)||leg.stations.slice(1,-1).some(st=>{
+              const token=canonicalKey(st);
+              return visited.includes(token)&&!serviceLegs.some((other,k)=>k!==n&&other.stations.map(canonicalKey).includes(token));
+            }));
+            if(!serviceLegsProven&&!directServiceProbe)break;
+          }
+        }
         var publishedArrival=stop['odpt:arrivalTime'] || null;
         var arr=publishedArrival || stop['odpt:departureTime'], arrMin=parseTime(arr);
         if (arrMin != null && arrMin >= entry.depMin) out.push({
@@ -120,11 +252,22 @@
           train:tt['odpt:trainNumber'] || '',calendar:entry.cal,
           trainType:tt['odpt:trainType'] || '',
           serviceName:tt._sqlServiceName || '',
+          passengerServiceName:passengerServiceLabel(tt),
           destination:key((tt['odpt:destinationStation'] || [])[0] ||
             stops[stops.length-1]['odpt:arrivalStation'] ||
             stops[stops.length-1]['odpt:departureStation'],scope),
+          publishedLoopDirection:publishedLoopDirection(tt,scope,ctx.date),
+          publishedDestination:tt._timetableDateVerified===true&&tt._serviceDate===ctx.date?
+            publishedDestination(tt,stops,scope):null,
+          dateVerified:tt._timetableDateVerified===true&&tt._serviceDate===ctx.date,
+          // Produced only after the dated path and each service leg passed the evidence gate above.
+          verifiedServiceLegs:serviceLegsProven&&Array.isArray(serviceLegs)&&serviceLegs.length>1&&tt._timetableDateVerified===true&&tt._serviceDate===ctx.date?
+            serviceLegs.map(function(leg){return {lineId:leg.lineId,stations:leg.stations.slice()};}):null,
           canonicalId:tt._canonicalTrainTimetableId || null,
-          canonicalEvidence:tt._canonicalGroupEvidence || ''
+          canonicalEvidence:tt._canonicalGroupEvidence || '',
+          sourceTripId:tt._sourceTripId || '',
+          previousTimetableIds:Array.isArray(tt._previousTimetableIds)?tt._previousTimetableIds:[],
+          nextTimetableIds:Array.isArray(tt._nextTimetableIds)?tt._nextTimetableIds:[]
         });
         break;
       }
@@ -137,9 +280,18 @@
   }
   function load(id, serviceDate) {
     var client=window.ODPTClient, line=window.RailwayDB && window.RailwayDB.getLine(id);
-    if(!client || !line || !client.getCachedTrainRuns) return Promise.resolve([]);
+    if(!client || !line || !client.getCachedTrainRuns)
+      return Promise.resolve({rows:[],reason:'source-unavailable'});
     // Query the selected journey date, not the train map's current service day.
-    return Promise.resolve(client.getCachedTrainRuns(id, serviceDate)).catch(function(){return [];});
+    return Promise.resolve().then(function(){
+      return client.getCachedTrainRuns(id, serviceDate);
+    }).then(function(rows){
+      if(!Array.isArray(rows)) return {rows:[],reason:'invalid-source'};
+      var status=rows._routeSourceStatus;
+      if(status&&(status.lineId!==id||status.serviceDate!==serviceDate))
+        return {rows:[],reason:'source-identity-mismatch'};
+      return {rows:rows,reason:status?status.state:(rows.length?'loaded':'empty-source'),status:status||null};
+    }).catch(function(){return {rows:[],reason:'source-error'};});
   }
   // Timetable feasibility uses the transfer's published walking time when
   // available. An unknown transfer retains a conservative default, while a
@@ -153,17 +305,17 @@
     return tx.walking === true ? 5 : 3;
   }
   function through(tx,a,b) {
-    if (!(tx && tx.through && a && b && a.train && a.train===b.train &&
-          a.calendar && a.calendar===b.calendar)) return false;
-    // A shared train number alone cannot bridge a long layover.
-    // Accept only a plausible published boundary with a short handoff.
+    if (!(tx && tx.through && a && b && a.dateVerified && b.dateVerified)) return false;
+    // Same internal number and short gap are not proof of staying aboard.
+    // Require dated official canonical continuity or reciprocal source links.
     var gap=b.depMin-a.arrMin;
     if (gap<0 || gap>10) return false;
-    if (a.canonicalEvidence==='verified_continuation' &&
-        b.canonicalEvidence==='verified_continuation' &&
-        a.canonicalId && b.canonicalId && a.canonicalId!==b.canonicalId)
-      return false;
-    return true;
+    function certified(h){return h.canonicalEvidence==='verified_continuation'||
+      h.canonicalEvidence==='verified_shared_itinerary';}
+    if(certified(a)&&certified(b)&&a.canonicalId&&b.canonicalId)
+      return a.canonicalId===b.canonicalId;
+    return !!(a.sourceTripId&&b.sourceTripId&&
+      a.nextTimetableIds.includes(b.sourceTripId)&&b.previousTimetableIds.includes(a.sourceTripId));
   }
   // Direction guides supplement a matched train without certifying its
   // individual platform. Only one unambiguous numbered platform may reach
@@ -172,7 +324,8 @@
     var resolver=window.PlatformResolver;
     if(!resolver) return {value:null,source:null};
     var arrival=role==='arrival', station=arrival?segment.toStation:segment.fromStation;
-    var clock=arrival?(hit.arrivalClockConfirmed===true?hit.arr:null):hit.dep;
+    if(arrival && segment.arrivalLineId)segment=Object.assign({},segment,{lineId:segment.arrivalLineId,direction:segment.arrivalDirection});
+    var clock=hit && (arrival?(hit.arrivalClockConfirmed===true?hit.arr:null):hit.dep);
     var exact=clock && typeof resolver.resolveTrain==='function' ?
       resolver.resolveTrain(segment.lineId,hit.train,hit.calendar,date,station,clock,role):null;
     if(exact) return /^[0-9]+$/.test(String(exact)) ?
@@ -188,15 +341,134 @@
     return guide && /^[0-9]+$/.test(String(guide)) ?
       {value:String(guide),source:'direction'} : {value:null,source:null};
   }
+  // Reference-route information is independent of a successful journey.
+  // Resolve only unique, applicable directional platforms; never supply
+  // a guessed clock, train number, or confirmed through connection.
+  function unmatchedPlan(segments, rides, transfers, ctx, diagnostics) {
+    var platforms={},connections={},downgrade=[];
+    rides.forEach(function(r){
+      try {
+        var dep=stopPlatform(r.seg,null,ctx.date,'departure');
+        var arr=stopPlatform(r.seg,null,ctx.date,'arrival');
+        platforms[r.idx]={platform:dep.value,platformSource:dep.source,
+          arrivalPlatform:arr.value,arrivalPlatformSource:arr.source};
+      } catch(e) {}
+    });
+    (segments||[]).forEach(function(s,i){
+      if(s.type==='transfer' && s.through) downgrade.push(i);
+    });
+    rides.forEach(function(r,i){
+      if(!i)return;
+      var prior=rides[i-1],tx=transfers[i-1];
+      // Do not attach platforms across omitted/zero-length ride sections.
+      if(!tx || tx.idx!==prior.idx+1 || r.idx!==tx.idx+1 ||
+          tx.seg.station!==prior.seg.toStation ||
+          (tx.seg.toStation||tx.seg.station)!==r.seg.fromStation) return;
+      var a=platforms[prior.idx]||{},b=platforms[r.idx]||{};
+      connections[tx.idx]={through:false,arrivalPlatform:a.arrivalPlatform||null,
+        departurePlatform:b.platform||null,arrivalPlatformSource:a.arrivalPlatformSource||null,
+        departurePlatformSource:b.platformSource||null};
+    });
+    return {times:{},platforms:platforms,connections:connections,downgrade:downgrade,
+      complete:false,reason:'no-service',serviceDate:ctx.date,diagnostics:diagnostics,
+      // Compatibility reason above is not evidence that the railway ran no trains.
+      noServiceConfirmed:false,coverageReason:diagnostics.some(function(d){return !d.candidateCount;})?
+        'segment-source-or-match-gap':'no-feasible-connection'};
+  }
   function enrichSegments(segments, options) {
     var ctx=context(options), rides=[], transfers=[];
-    (segments || []).forEach(function(s,i){if(s.type==='ride') rides.push({seg:s,idx:i});else if(s.type==='transfer') transfers[rides.length-1]={seg:s,idx:i};});
-    if(ctx.minute==null || !rides.length) return Promise.resolve({times:{},complete:false,reason:'invalid'});
-    var ids=Array.from(new Set(rides.map(function(r){return r.seg.lineId;})));
+    var startWalk=0,endWalk=0,invalid=false;
+    (segments || []).forEach(function(s,i){
+      if(s.type==='ride')rides.push({seg:s,idx:i});
+      else if(s.type==='transfer'){
+        if(s.endpointWalk){
+          var mins=Number(s.walkingDuration);
+          if(!Number.isInteger(mins)||mins<=0||s.through)invalid=true;
+          if(s.endpointWalk==='start'&&i===0)startWalk=mins;
+          else if(s.endpointWalk==='end'&&i===segments.length-1)endWalk=mins;
+          else invalid=true;
+        }else{
+          if(transfers[rides.length-1]||!rides.length)invalid=true;
+          transfers[rides.length-1]={seg:s,idx:i};
+        }
+      }
+    });
+    if(transfers[rides.length-1])invalid=true;
+    rides.forEach(function(r,i){
+      if(!i)return;
+      var tx=transfers[i-1],prior=rides[i-1];
+      if(!tx||tx.idx!==prior.idx+1||r.idx!==tx.idx+1||
+          (tx.seg.station&&tx.seg.station!==prior.seg.toStation)||
+          ((tx.seg.toStation||tx.seg.station)&&(tx.seg.toStation||tx.seg.station)!==r.seg.fromStation))invalid=true;
+    });
+    if(startWalk && segments[0].toStation!==rides[0]?.seg.fromStation)invalid=true;
+    if(endWalk && segments[segments.length-1].station!==rides[rides.length-1]?.seg.toStation)invalid=true;
+    if(ctx.minute==null || !rides.length || invalid) return Promise.resolve({
+      times:{},complete:false,reason:'invalid',downgrade:(segments||[]).flatMap(function(s,i){return s.type==='transfer'&&s.through?[i]:[];})});
+    var ids=Array.from(new Set(rides.flatMap(function(r){return r.seg.sourceLineIds||[r.seg.lineId];})));
     return Promise.all(ids.map(function(id){return load(id,ctx.date);})).then(function(lists){
-      var choices=rides.map(function(r){return candidates(lists[ids.indexOf(r.seg.lineId)],r.seg.fromStation,r.seg.toStation,ctx,r.seg.lineId);});
+      function sources(r){return (r.seg.sourceLineIds||[r.seg.lineId]).map(function(id){return {id:id,source:lists[ids.indexOf(id)]};});}
+      var choices=rides.map(function(r){
+        var seen=new Map();
+        sources(r).flatMap(function(v){
+          return candidates(v.source.rows,r.seg.fromStation,r.seg.toStation,ctx,v.id,r.seg.servicePath,r.seg.serviceLegs,r.seg.stationPath,r.seg.directServiceProbe===true);
+        }).forEach(function(hit){
+          // Preserve distinct continuity identities, never let reference data
+          // shadow a dated match or a published arrival with the same clock.
+          var k=JSON.stringify([hit.canonicalId||hit.train,hit.depMin,hit.arrMin,hit.trainType,
+            hit.passengerServiceName,hit.canonicalEvidence,hit.sourceTripId,
+            hit.previousTimetableIds.slice().sort(),hit.nextTimetableIds.slice().sort()]);
+          var old=seen.get(k);
+          if(!old){seen.set(k,hit);return;}
+          var preferred=(hit.dateVerified&&!old.dateVerified)||
+            (hit.dateVerified===old.dateVerified&&hit.arrivalClockConfirmed&&!old.arrivalClockConfirmed)?hit:old;
+          // Duplicate copies may omit metadata. Carry confirmed values only;
+          // conflicting confirmed loop directions/destinations are withheld.
+          if(hit.dateVerified&&old.dateVerified){
+            preferred=Object.assign({},preferred);
+            for(var field of ['publishedLoopDirection','publishedDestination']){
+              var conflict=field+'Conflict';
+              if(old[conflict]||hit[conflict]||(old[field]&&hit[field]&&old[field]!==hit[field])){
+                preferred[field]=null;preferred[conflict]=true;
+              }else preferred[field]=old[field]||hit[field]||null;
+            }
+          }
+          seen.set(k,preferred);
+        });
+        return Array.from(seen.values());
+      });
+      var diagnostics=rides.map(function(r,i){
+        var ss=sources(r),source=ss[0].source;
+        var sourceAudit=ss.map(function(v){return Object.assign({lineId:v.id,reason:v.source.reason,status:v.source.status||null},
+          auditRows(v.source.rows,ctx));});
+        var counts=auditRows([],ctx);
+        sourceAudit.forEach(function(a){Object.keys(counts).forEach(function(k){counts[k]+=a[k];});});
+        var count=counts.rowCount,historical=counts.historicalReferenceCount;
+        return {segmentIndex:r.idx,lineId:r.seg.lineId,fromStation:r.seg.fromStation,
+          toStation:r.seg.toStation,sourceStatus:ss.some(function(v){return v.source.reason==='loaded';})?'loaded':source.reason,
+          rowCount:count,historicalReferenceCount:historical,candidateCount:choices[i].length,
+          dateVerifiedCandidateCount:choices[i].filter(function(h){return h.dateVerified;}).length,
+          sources:sourceAudit,coverage:counts,
+          coverageReason:coverageReason(counts,sourceAudit.map(function(a){return a.reason;}),choices[i]),
+          missingTrainCount:null,
+          reason:choices[i].length?'candidate-found':count>0&&count===historical?'historical-reference-only':
+            count>0?'no-matching-stop-pair-or-calendar':source.reason};
+      });
       // Dynamic programming retains alternate train choices; greedy boarding can miss a later express or feasible transfer.
-      var reverse=ctx.mode==='arrive', states=[{cursor:ctx.minute,hits:[],train:null}], order=rides.map(function(_,i){return i;});
+      var reverse=ctx.mode==='arrive', mode=options&&options.routeMode,
+        states=[{cursor:ctx.minute+(reverse?-endWalk:startWalk),hits:[],unverified:0,changes:0}], order=rides.map(function(_,i){return i;});
+      function quality(a,b){
+        if(a.unverified!==b.unverified)return a.unverified-b.unverified;
+        var lastA=a.hits[rides.length-1],lastB=b.hits[rides.length-1];
+        if(lastA&&lastB&&lastA.arrivalClockConfirmed!==lastB.arrivalClockConfirmed)
+          return lastA.arrivalClockConfirmed?-1:1;
+        if(mode==='transfers'&&a.changes!==b.changes)return a.changes-b.changes;
+        return 0;
+      }
+      function tie(a,b){
+        return reverse?b.hits[rides.length-1].arrMin-a.hits[rides.length-1].arrMin:
+          b.hits[0].depMin-a.hits[0].depMin;
+      }
       if(reverse) order.reverse();
       order.forEach(function(i){
         var next=[];
@@ -207,13 +479,21 @@
             var tx=transfers[reverse ? i : i-1], same=reverse ? through(tx && tx.seg,hit,neighbor) : through(tx && tx.seg,neighbor,hit);
             var gap=neighbor && !same ? buffer(tx && tx.seg) : 0;
             var feasible=reverse ? hit.arrMin+gap<=state.cursor : hit.depMin>=state.cursor+gap;
-            if(feasible && (!best || (reverse ? state.hits[rides.length-1].arrMin>best.hits[rides.length-1].arrMin : state.hits[0].depMin>best.hits[0].depMin))) best=state;
+            if(!feasible)return;
+            var hits=state.hits.slice();hits[i]=hit;
+            var candidate={cursor:reverse?hit.depMin:hit.arrMin,hits:hits,
+              unverified:state.unverified+(hit.dateVerified?0:1),changes:state.changes+(neighbor&&!same?1:0)};
+            if(!best||(quality(candidate,best)||(mode==='combo'?candidate.changes-best.changes:0)||
+              tie(candidate,best)||candidate.changes-best.changes)<0)best=candidate;
           });
-          if(best){var hits=best.hits.slice();hits[i]=hit;next.push({cursor:reverse ? hit.depMin : hit.arrMin,hits:hits});}
+          if(best)next.push(best);
         });
         states=next;
       });
-      states.sort(function(a,b){return reverse ? b.cursor-a.cursor : a.cursor-b.cursor;});
+      states.sort(function(a,b){
+        return quality(a,b)||((reverse?b.cursor-a.cursor:a.cursor-b.cursor)+(mode==='combo'?(a.changes-b.changes)*5:0))||
+          tie(a,b)||a.changes-b.changes;
+      });
       if(!states.length) {
         // At 00:00–03:59 JST, there may be no more trains on the
         // previous railway service day. For "now" only, continue to the
@@ -223,7 +503,7 @@
           var nextDay=new Date(ctx.date+'T12:00:00Z');
           nextDay.setUTCDate(nextDay.getUTCDate()+1);
           var nextDate=nextDay.toISOString().slice(0,10);
-          return enrichSegments(segments,{mode:'depart',date:nextDate,time:'04:00'})
+          return enrichSegments(segments,{mode:'depart',date:nextDate,time:'04:00',routeMode:mode})
             .then(function(nextPlan) {
               if(nextPlan && nextPlan.complete) {
                 nextPlan.initialWait+=Math.max(0,28*60-ctx.minute);
@@ -232,7 +512,7 @@
               return nextPlan;
             });
         }
-        return {times:{},complete:false,reason:'no-service',serviceDate:ctx.date};
+        return unmatchedPlan(segments,rides,transfers,ctx,diagnostics);
       }
       var hits=states[0].hits, times={}, connections={}, downgrade=[];
       hits.forEach(function(hit,i){times[rides[i].idx]=hit;
@@ -253,7 +533,9 @@
       });
       var finalHit=hits[hits.length-1],arrivalConfirmed=finalHit.arrivalClockConfirmed===true;
       // The destination's departure clock is a routing bound, not a verified arrival.
-      return {times:times,connections:connections,downgrade:downgrade,complete:true,serviceDate:ctx.date,departure:hits[0].dep,departureMinute:hits[0].depMin,arrival:arrivalConfirmed?finalHit.arr:null,arrivalMinute:arrivalConfirmed?finalHit.arrMin:null,arrivalClockConfirmed:arrivalConfirmed,durationMin:arrivalConfirmed?finalHit.arrMin-hits[0].depMin:null,initialWait:ctx.mode==='arrive' ? 0 : hits[0].depMin-ctx.minute};
+      function clock(minute){return String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');}
+      var departureMinute=hits[0].depMin-startWalk,arrivalMinute=finalHit.arrMin+endWalk;
+      return {times:times,connections:connections,downgrade:downgrade,diagnostics:diagnostics,complete:true,serviceDateVerified:hits.every(function(h){return h.dateVerified;}),serviceDate:ctx.date,departure:startWalk?clock(departureMinute):hits[0].dep,departureMinute:departureMinute,arrival:arrivalConfirmed?(endWalk?clock(arrivalMinute):finalHit.arr):null,arrivalMinute:arrivalConfirmed?arrivalMinute:null,arrivalClockConfirmed:arrivalConfirmed,durationMin:arrivalConfirmed?arrivalMinute-departureMinute:null,initialWait:ctx.mode==='arrive' ? 0 : departureMinute-ctx.minute};
     });
   }
   window.RouteTimetable={enrichSegments:enrichSegments,findNextTrain:findNextTrain,getTransferBuffer:buffer,

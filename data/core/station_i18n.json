@@ -10814,9 +10814,9 @@
     "en": "Aizu-Sakashita"
   },
   "Todera": {
-    "ja": "戸寺",
-    "zh": "户寺",
-    "ko": "토데라",
+    "ja": "塔寺",
+    "zh": "塔寺",
+    "ko": "도데라",
     "en": "Todera"
   },
   "Aizu-Sakamoto": {
@@ -10952,7 +10952,7 @@
     "en": "Echigo-Hirose"
   },
   "Yabukami": {
-    "ja": "薮神",
+    "ja": "藪神",
     "zh": "薮神",
     "ko": "야부카미",
     "en": "Yabukami"
@@ -19763,9 +19763,9 @@
     "ko": "오리카베"
   },
   "Oshirakawa": {
-    "ja": "白川",
+    "ja": "大白川",
     "en": "Oshirakawa",
-    "zh": "白川",
+    "zh": "大白川",
     "ko": "오시라카와"
   },
   "Otabe": {
@@ -35175,5 +35175,569 @@
     "zh": "远矢",
     "ko": "도야",
     "en": "Toya"
+  },
+  "Higashi-Narita": {
+    "ja": "東成田",
+    "zh": "东成田",
+    "ko": "히가시나리타",
+    "en": "Higashi-Narita"
+  },
+  "Shibayama-Chiyoda": {
+    "ja": "芝山千代田",
+    "zh": "芝山千代田",
+    "ko": "시바야마치요다",
+    "en": "Shibayama-Chiyoda"
+  },
+  "Resort-Gateway": {
+    "ja": "リゾートゲートウェイ・ステーション",
+    "zh": "度假区总站",
+    "ko": "리조트 게이트웨이 스테이션",
+    "en": "Resort Gateway Station"
+  },
+  "Tokyo-Disneyland": {
+    "ja": "東京ディズニーランド・ステーション",
+    "zh": "东京迪士尼乐园站",
+    "ko": "도쿄 디즈니랜드 스테이션",
+    "en": "Tokyo Disneyland Station"
+  },
+  "Bayside-Station": {
+    "ja": "ベイサイド・ステーション",
+    "zh": "海滨站",
+    "ko": "베이사이드 스테이션",
+    "en": "Bayside Station"
+  },
+  "Tokyo-DisneySea": {
+    "ja": "東京ディズニーシー・ステーション",
+    "zh": "东京迪士尼海洋站",
+    "ko": "도쿄 디즈니씨 스테이션",
+    "en": "Tokyo DisneySea Station"
+  },
+  "Nishi-Toride": {
+    "ja": "西取手",
+    "zh": "西取手",
+    "ko": "니시토리데",
+    "en": "Nishi Toride"
+  },
+  "Terahara": {
+    "ja": "寺原",
+    "zh": "寺原",
+    "ko": "테라하라",
+    "en": "Terahara"
+  },
+  "Shin-Toride": {
+    "ja": "新取手",
+    "zh": "新取手",
+    "ko": "신토리데",
+    "en": "Shin Toride"
+  },
+  "Yumemino": {
+    "ja": "ゆめみ野",
+    "zh": "梦见野",
+    "ko": "유메미노",
+    "en": "Yumemino"
+  },
+  "Inatoi": {
+    "ja": "稲戸井",
+    "zh": "稻户井",
+    "ko": "이나토이",
+    "en": "Inatoi"
+  },
+  "Togashira": {
+    "ja": "戸頭",
+    "zh": "户头",
+    "ko": "토가시라",
+    "en": "Togashira"
+  },
+  "Minami-Moriya": {
+    "ja": "南守谷",
+    "zh": "南守谷",
+    "ko": "미나미모리야",
+    "en": "Minami Moriya"
+  },
+  "Shin-Moriya": {
+    "ja": "新守谷",
+    "zh": "新守谷",
+    "ko": "신모리야",
+    "en": "Shin Moriya"
+  },
+  "Kokinu": {
+    "ja": "小絹",
+    "zh": "小绢",
+    "ko": "코키누",
+    "en": "Kokinu"
+  },
+  "Mitsukaido": {
+    "ja": "水海道",
+    "zh": "水海道",
+    "ko": "미츠카이도",
+    "en": "Mitsukaido"
+  },
+  "Kita-Mitsukaido": {
+    "ja": "北水海道",
+    "zh": "北水海道",
+    "ko": "키타미츠카이도",
+    "en": "Kita Mitsukaido"
+  },
+  "Nakatsuma": {
+    "ja": "中妻",
+    "zh": "中妻",
+    "ko": "나카츠마",
+    "en": "Nakatsuma"
+  },
+  "Mitsuma": {
+    "ja": "三妻",
+    "zh": "三妻",
+    "ko": "미츠마",
+    "en": "Mitsuma"
+  },
+  "Minami-Ishige": {
+    "ja": "南石下",
+    "zh": "南石下",
+    "ko": "미나미이시게",
+    "en": "Minami Ishige"
+  },
+  "Ishige": {
+    "ja": "石下",
+    "zh": "石下",
+    "ko": "이시게",
+    "en": "Ishige"
+  },
+  "Tamamura": {
+    "ja": "玉村",
+    "zh": "玉村",
+    "ko": "타마무라",
+    "en": "Tamamura"
+  },
+  "Sodo": {
+    "ja": "宗道",
+    "zh": "宗道",
+    "ko": "소도",
+    "en": "Sodo"
+  },
+  "Daiho": {
+    "ja": "大宝",
+    "zh": "大宝",
+    "ko": "다이호",
+    "en": "Daiho"
+  },
+  "Tobanoe": {
+    "ja": "騰波ノ江",
+    "zh": "腾波之江",
+    "ko": "토바노에",
+    "en": "Tobanoe"
+  },
+  "Kurogo": {
+    "ja": "黒子",
+    "zh": "黑子",
+    "ko": "쿠로고",
+    "en": "Kurogo"
+  },
+  "Otago": {
+    "ja": "大田郷",
+    "zh": "大田乡",
+    "ko": "오타고",
+    "en": "Otago"
+  },
+  "Kantetsu-Sanuki": {
+    "ja": "佐貫",
+    "zh": "佐贯",
+    "ko": "사누키",
+    "en": "Sanuki"
+  },
+  "Ireji": {
+    "ja": "入地",
+    "zh": "入地",
+    "ko": "이레지",
+    "en": "Ireji"
+  },
+  "Kantetsu-Ryugasaki": {
+    "ja": "竜ヶ崎",
+    "zh": "龙崎",
+    "ko": "류가사키",
+    "en": "Ryugasaki"
+  },
+  "Kazusa-Murakami": {
+    "ja": "上総村上",
+    "zh": "上总村上",
+    "ko": "가즈사무라카미",
+    "en": "Kazusa Murakami"
+  },
+  "Amaariki": {
+    "ja": "海士有木",
+    "zh": "海士有木",
+    "ko": "아마아리키",
+    "en": "Amaariki"
+  },
+  "Kazusa-Mitsumata": {
+    "ja": "上総三又",
+    "zh": "上总三又",
+    "ko": "가즈사미쓰마타",
+    "en": "Kazusa Mitsumata"
+  },
+  "Kazusa-Yamada": {
+    "ja": "上総山田",
+    "zh": "上总山田",
+    "ko": "가즈사야마다",
+    "en": "Kazusa Yamada"
+  },
+  "Kofudai-Chiba": {
+    "ja": "光風台",
+    "zh": "光风台",
+    "ko": "고후다이",
+    "en": "Kofudai"
+  },
+  "Umatate": {
+    "ja": "馬立",
+    "zh": "马立",
+    "ko": "우마타테",
+    "en": "Umatate"
+  },
+  "Kazusa-Ushiku": {
+    "ja": "上総牛久",
+    "zh": "上总牛久",
+    "ko": "가즈사우시쿠",
+    "en": "Kazusa Ushiku"
+  },
+  "Kazusa-Kawama": {
+    "ja": "上総川間",
+    "zh": "上总川间",
+    "ko": "가즈사카와마",
+    "en": "Kazusa Kawama"
+  },
+  "Kazusa-Tsurumai": {
+    "ja": "上総鶴舞",
+    "zh": "上总鹤舞",
+    "ko": "가즈사쓰루마이",
+    "en": "Kazusa Tsurumai"
+  },
+  "Kazusa-Kubo": {
+    "ja": "上総久保",
+    "zh": "上总久保",
+    "ko": "가즈사쿠보",
+    "en": "Kazusa Kubo"
+  },
+  "Takataki": {
+    "ja": "高滝",
+    "zh": "高泷",
+    "ko": "다카타키",
+    "en": "Takataki"
+  },
+  "Satomi": {
+    "ja": "里見",
+    "zh": "里见",
+    "ko": "사토미",
+    "en": "Satomi"
+  },
+  "Itabu": {
+    "ja": "飯給",
+    "zh": "饭给",
+    "ko": "이타부",
+    "en": "Itabu"
+  },
+  "Tsukizaki": {
+    "ja": "月崎",
+    "zh": "月崎",
+    "ko": "쓰키자키",
+    "en": "Tsukizaki"
+  },
+  "Kazusa-Okubo": {
+    "ja": "上総大久保",
+    "zh": "上总大久保",
+    "ko": "가즈사오쿠보",
+    "en": "Kazusa Okubo"
+  },
+  "Yoro-Keikoku": {
+    "ja": "養老渓谷",
+    "zh": "养老溪谷",
+    "ko": "요로케이코쿠",
+    "en": "Yoro Keikoku"
+  },
+  "Ryuokyo": {
+    "ja": "龍王峡",
+    "zh": "龙王峡",
+    "ko": "류오쿄",
+    "en": "Ryuokyo"
+  },
+  "Kawaji-Onsen": {
+    "ja": "川治温泉",
+    "zh": "川治温泉",
+    "ko": "가와지온센",
+    "en": "Kawaji Onsen"
+  },
+  "Kawaji-Yumoto": {
+    "ja": "川治湯元",
+    "zh": "川治汤元",
+    "ko": "가와지유모토",
+    "en": "Kawaji Yumoto"
+  },
+  "Yunishigawa-Onsen": {
+    "ja": "湯西川温泉",
+    "zh": "汤西川温泉",
+    "ko": "유니시가와온센",
+    "en": "Yunishigawa Onsen"
+  },
+  "Nakamiyori-Onsen": {
+    "ja": "中三依温泉",
+    "zh": "中三依温泉",
+    "ko": "나카미요리온센",
+    "en": "Nakamiyori Onsen"
+  },
+  "Kamimiyori-Shiobara-Onsenguchi": {
+    "ja": "上三依塩原温泉口",
+    "zh": "上三依盐原温泉口",
+    "ko": "가미미요리시오바라온센구치",
+    "en": "Kamimiyori Shiobara Onsenguchi"
+  },
+  "Ojika-Kogen": {
+    "ja": "男鹿高原",
+    "zh": "男鹿高原",
+    "ko": "오지카코겐",
+    "en": "Ojika Kogen"
+  },
+  "Aizu-Kogen-Ozeguchi": {
+    "ja": "会津高原尾瀬口",
+    "zh": "会津高原尾濑口",
+    "ko": "아이즈코겐오제구치",
+    "en": "Aizu Kogen Ozeguchi"
+  },
+  "Chuo-Maebashi": {
+    "ja": "中央前橋",
+    "zh": "中央前桥",
+    "ko": "주오마에바시",
+    "en": "Chuo Maebashi"
+  },
+  "Jomo-Joto": {
+    "ja": "城東",
+    "zh": "城东",
+    "ko": "조토",
+    "en": "Joto"
+  },
+  "Jomo-Mitsumata": {
+    "ja": "三俣",
+    "zh": "三俣",
+    "ko": "미쓰마타",
+    "en": "Mitsumata"
+  },
+  "Jomo-Katakai": {
+    "ja": "片貝",
+    "zh": "片贝",
+    "ko": "가타카이",
+    "en": "Katakai"
+  },
+  "Jomo-Kamiizumi": {
+    "ja": "上泉",
+    "zh": "上泉",
+    "ko": "가미이즈미",
+    "en": "Kamiizumi"
+  },
+  "Jomo-Akasaka": {
+    "ja": "赤坂",
+    "zh": "赤坂",
+    "ko": "아카사카",
+    "en": "Akasaka"
+  },
+  "Jomo-Shinzo-Kekkan-Center": {
+    "ja": "心臓血管センター",
+    "zh": "心脏血管中心",
+    "ko": "신조켁칸센터",
+    "en": "Shinzo Kekkan Center"
+  },
+  "Jomo-Egi": {
+    "ja": "江木",
+    "zh": "江木",
+    "ko": "에기",
+    "en": "Egi"
+  },
+  "Jomo-Ogo": {
+    "ja": "大胡",
+    "zh": "大胡",
+    "ko": "오고",
+    "en": "Ogo"
+  },
+  "Jomo-Higoshi": {
+    "ja": "樋越",
+    "zh": "樋越",
+    "ko": "히고시",
+    "en": "Higoshi"
+  },
+  "Jomo-Kitahara": {
+    "ja": "北原",
+    "zh": "北原",
+    "ko": "기타하라",
+    "en": "Kitahara"
+  },
+  "Jomo-Araya": {
+    "ja": "新屋",
+    "zh": "新屋",
+    "ko": "아라야",
+    "en": "Araya"
+  },
+  "Jomo-Kasukawa": {
+    "ja": "粕川",
+    "zh": "粕川",
+    "ko": "가스카와",
+    "en": "Kasukawa"
+  },
+  "Jomo-Zen": {
+    "ja": "膳",
+    "zh": "膳",
+    "ko": "젠",
+    "en": "Zen"
+  },
+  "Jomo-Niisato": {
+    "ja": "新里",
+    "zh": "新里",
+    "ko": "니사토",
+    "en": "Niisato"
+  },
+  "Jomo-Nikkawa": {
+    "ja": "新川",
+    "zh": "新川",
+    "ko": "닛카와",
+    "en": "Nikkawa"
+  },
+  "Jomo-Higashi-Nikkawa": {
+    "ja": "東新川",
+    "zh": "东新川",
+    "ko": "히가시닛카와",
+    "en": "Higashi Nikkawa"
+  },
+  "Jomo-Kiryu-Kyujomae": {
+    "ja": "桐生球場前",
+    "zh": "桐生球场前",
+    "ko": "기류규조마에",
+    "en": "Kiryu Kyujomae"
+  },
+  "Jomo-Tennojuku": {
+    "ja": "天王宿",
+    "zh": "天王宿",
+    "ko": "덴노주쿠",
+    "en": "Tennojuku"
+  },
+  "Jomo-Fujiyamashita": {
+    "ja": "富士山下",
+    "zh": "富士山下",
+    "ko": "후지야마시타",
+    "en": "Fujiyamashita"
+  },
+  "Jomo-Maruyamashita": {
+    "ja": "丸山下",
+    "zh": "丸山下",
+    "ko": "마루야마시타",
+    "en": "Maruyamashita"
+  },
+  "Nishi-Kiryu": {
+    "ja": "西桐生",
+    "zh": "西桐生",
+    "ko": "니시키류",
+    "en": "Nishi Kiryu"
+  },
+  "Minami-Wakamatsu": {
+    "ja": "南若松",
+    "zh": "南若松",
+    "ko": "미나미와카마쓰",
+    "en": "Minami Wakamatsu"
+  },
+  "Aizu-Kadota": {
+    "ja": "門田",
+    "zh": "门田",
+    "ko": "가도타",
+    "en": "Kadota"
+  },
+  "Aizu-Amaya": {
+    "ja": "あまや",
+    "zh": "天谷",
+    "ko": "아마야",
+    "en": "Amaya"
+  },
+  "Ashinomaki-Onsen": {
+    "ja": "芦ノ牧温泉",
+    "zh": "芦之牧温泉",
+    "ko": "아시노마키온센",
+    "en": "Ashinomaki Onsen"
+  },
+  "Okawa-Dam-Koen": {
+    "ja": "大川ダム公園",
+    "zh": "大川水坝公园",
+    "ko": "오카와댐코엔",
+    "en": "Okawa Dam Koen"
+  },
+  "Ashinomaki-Onsen-Minami": {
+    "ja": "芦ノ牧温泉南",
+    "zh": "芦之牧温泉南",
+    "ko": "아시노마키온센미나미",
+    "en": "Ashinomaki Onsen Minami"
+  },
+  "Yunokami-Onsen": {
+    "ja": "湯野上温泉",
+    "zh": "汤野上温泉",
+    "ko": "유노카미온센",
+    "en": "Yunokami Onsen"
+  },
+  "To-no-Hetsuri": {
+    "ja": "塔のへつり",
+    "zh": "塔之岪",
+    "ko": "토노헤쓰리",
+    "en": "To-no-Hetsuri"
+  },
+  "Yagoshima": {
+    "ja": "弥五島",
+    "zh": "弥五岛",
+    "ko": "야고시마",
+    "en": "Yagoshima"
+  },
+  "Aizu-Shimogo": {
+    "ja": "会津下郷",
+    "zh": "会津下乡",
+    "ko": "아이즈시모고",
+    "en": "Aizu Shimogo"
+  },
+  "Aizu-Furusato-Koen": {
+    "ja": "ふるさと公園",
+    "zh": "故乡公园",
+    "ko": "후루사토코엔",
+    "en": "Furusato Koen"
+  },
+  "Yoson-Koen": {
+    "ja": "養鱒公園",
+    "zh": "养鳟公园",
+    "ko": "요손코엔",
+    "en": "Yoson Koen"
+  },
+  "Tajima-Koko-Mae": {
+    "ja": "田島高校前",
+    "zh": "田岛高中前",
+    "ko": "다지마코코마에",
+    "en": "Tajima Koko Mae"
+  },
+  "Naka-Arai": {
+    "ja": "中荒井",
+    "zh": "中荒井",
+    "ko": "나카아라이",
+    "en": "Naka Arai"
+  },
+  "Aizu-Arakai": {
+    "ja": "会津荒海",
+    "zh": "会津荒海",
+    "ko": "아이즈아라카이",
+    "en": "Aizu Arakai"
+  },
+  "Aizu-Sanson-Dojo": {
+    "ja": "会津山村道場",
+    "zh": "会津山村道场",
+    "ko": "아이즈산손도조",
+    "en": "Aizu Sanson Dojo"
+  },
+  "Nanakadake-Tozanguchi": {
+    "ja": "七ヶ岳登山口",
+    "zh": "七岳登山口",
+    "ko": "나나카다케토잔구치",
+    "en": "Nanakadake Tozanguchi"
+  },
+  "Tadami-Hayato": {
+    "ja": "早戸",
+    "zh": "早户",
+    "ko": "하야토",
+    "en": "Hayato"
   }
 }

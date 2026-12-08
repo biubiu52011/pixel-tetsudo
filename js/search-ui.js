@@ -4,7 +4,76 @@
 (function() {
   'use strict';
 
+  // One ranking contract for the normal list and legacy retry.
+  function actualTransfers(entry) {
+    var connections=entry.schedule&&entry.schedule.connections||{};
+    return (entry.route.routeSegments||[]).filter(function(seg,i){
+      return seg.type==='transfer'&&!seg.endpointWalk&&!(connections[i]&&connections[i].through===true);
+    }).length;
+  }
+  function datedMinute(schedule,role){
+    var n=schedule[role+'Minute'];
+    var day=Date.parse(schedule.serviceDate+'T00:00:00Z');
+    return Number.isFinite(n)&&Number.isFinite(day)?day/60000+n:null;
+  }
+  function compareJourneys(a,b,mode,arrive){
+    var aa=a.schedule||{},bb=b.schedule||{};
+    function tier(s){
+      if(!s.complete)return 0;
+      return (s.serviceDateVerified===true?3:1)+(s.arrivalClockConfirmed===true?1:0);
+    }
+    var aq=tier(aa),bq=tier(bb);
+    if(aq!==bq)return bq-aq;
+    var at=actualTransfers(a),bt=actualTransfers(b);
+    if(mode==='transfers'&&at!==bt)return at-bt;
+    if(aq){
+      var ac=datedMinute(aa,arrive?'departure':'arrival'),bc=datedMinute(bb,arrive?'departure':'arrival');
+      if(ac!==null&&bc!==null){
+        var delta=(arrive?bc-ac:ac-bc)+(mode==='combo'?(at-bt)*5:0);
+        if(delta)return delta;
+      }else if(ac!==null||bc!==null)return ac!==null?-1:1;
+      if(Number.isFinite(aa.durationMin)&&Number.isFinite(bb.durationMin)&&aa.durationMin!==bb.durationMin)
+        return aa.durationMin-bb.durationMin;
+    }else{
+      var ad=Number(a.route.durationMin),bd=Number(b.route.durationMin);
+      if(Number.isFinite(ad)&&Number.isFinite(bd)&&ad!==bd)return ad-bd;
+    }
+    return at-bt||(a._originalRank||0)-(b._originalRank||0);
+  }
+
+  function destinationLabel(hit,lang,t) {
+    if(!hit||hit.dateVerified!==true)return '';
+    var parts=[];
+    var loopKey={InnerLoop:'search.loop_inner',OuterLoop:'search.loop_outer'}[hit.publishedLoopDirection];
+    if(loopKey)parts.push(t(loopKey));
+    var db=window.RailwayDB;
+    if(hit.publishedDestination&&db&&db.resolveStationName){
+      var name=db.resolveStationName(hit.publishedDestination,lang);
+      if(name)parts.push(t('search.direction').replace('{s}',name));
+    }
+    return parts.join(' · ');
+  }
+
+  // Suppress a ride's platform only when the adjacent visible interchange
+  // card actually contains the identical, confirmed single number.
+  function suppressDuplicatePlatform(view,segments,idx,connection,role,number) {
+    var seg=segments[idx];
+    if(!seg||seg.type!=='transfer'||seg.endpointWalk||!connection||connection.through||!number)return;
+    var card=view.querySelector('[data-tx-idx="'+idx+'"]');
+    var group=card&&card.querySelector('.journey-platform-change');
+    var value=group&&group.querySelector('[data-platform-value="'+role+'"]');
+    if(!group||group.hidden||!value||value.textContent!==String(number))return;
+    var ride=segments[role==='arrival'?idx-1:idx+1];
+    if(!ride||ride.type!=='ride')return;
+    var selector=role==='arrival'?'data-seg-arr-platform':'data-seg-meta';
+    var duplicate=view.querySelector('['+selector+'="'+(role==='arrival'?idx-1:idx+1)+'"]');
+    if(duplicate)duplicate.hidden=true;
+  }
+
   const SearchUI = {
+    destinationLabel: destinationLabel,
+    suppressDuplicatePlatform: suppressDuplicatePlatform,
+    compareJourneys: compareJourneys,
     container: null,
     fromInput: null,
     toInput: null,
@@ -367,7 +436,8 @@
       var timeOptions = {
         mode: this.timeMode ? this.timeMode.value : 'now',
         time: this.timeInput ? this.timeInput.value : '',
-        date: this.dateInput ? this.dateInput.value : ''
+        date: this.dateInput ? this.dateInput.value : '',
+        routeMode: this.currentMode
       };
       if (timeOptions.mode !== 'now') {
         var dateIsValid = /^\d{4}-\d{2}-\d{2}$/.test(timeOptions.date) &&
@@ -444,16 +514,29 @@
       function routeKey(route) {
         return (route.routeSegments||[]).map(function(seg){
           return [seg.type,seg.lineId||seg.fromLine||'',seg.fromStation||seg.station||'',
-            seg.toStation||'',(seg.toLines||[]).join(',')].join(':');
+            seg.toStation||'',(seg.toLines||[]).join(','),(seg.sourceLineIds||[]).join(',')].join(':');
         }).join('|');
       }
-      return evaluate(candidates).then(function(entries){
+      // Separate service probes cannot crowd out ordinary topology options.
+      var firstRoute=candidates[0],serviceProbes=firstRoute&&firstRoute.path&&
+        window.RouteSearch&&window.RouteSearch.findDirectServiceCandidates?
+        window.RouteSearch.findDirectServiceCandidates(firstRoute.path[0],firstRoute.path[firstRoute.path.length-1],self.currentMode,8):[];
+      function expand(routes,limit){
+        var api=window.RouteSearch,seen=new Set(),out=[];
+        if(!api||!api.expandThroughServiceCandidates)return out;
+        routes.forEach(function(r){
+          if(out.length>=limit)return;
+          api.expandThroughServiceCandidates(r,4).forEach(function(v){
+            var k=routeKey(v);
+            if(out.length<limit&&!seen.has(k)){seen.add(k);out.push(v);}
+          });
+        });
+        return out;
+      }
+      return evaluate(candidates.concat(serviceProbes,expand(candidates,8))).then(function(entries){
         // Use the selected service date before rejecting an entire route.
-        // If every fast topology alternative misses the day's timetable,
-        // inspect a wider, bounded set rather than treating eight static
-        // routes as the entire railway network.
-        if(generation!==self._renderGeneration || !service || !service.enrichSegments ||
-            entries.some(function(item){return item.schedule && item.schedule.complete;}))
+        // A matched detour does not prove the initial candidates were best.
+        if(generation!==self._renderGeneration || !service || !service.enrichSegments)
           return entries;
         var first=entries[0]&&entries[0].route;
         if(!first||!first.path||first.path.length<2||
@@ -467,56 +550,17 @@
           visited.add(key);
           return true;
         }).slice(0,12);
-        return extra.length ? evaluate(extra).then(function(next){
+        var extraServices=expand(extra,8).filter(function(r){var k=routeKey(r);if(visited.has(k))return false;visited.add(k);return true;});
+        return extra.length ? evaluate(extra.concat(extraServices)).then(function(next){
           return entries.concat(next);
         }) : entries;
       }).then(function(entries){
         if(generation!==self._renderGeneration)return [];
-        function transfers(entry) {
-          var connections=entry.schedule&&entry.schedule.connections||{};
-          return entry.route.routeSegments.filter(function(seg,i){
-            return seg.type==='transfer' && !(connections[i]?connections[i].through:seg.through);
-          }).length;
-        }
-        function minutes(clock) {
-          var m=String(clock||'').match(/^(\d{1,2}):(\d{2})$/);
-          if(!m)return 0;
-          var hour=Number(m[1]);
-          return (hour<4?hour+24:hour)*60+Number(m[2]);
-        }
         var mode=self.currentMode,arrive=timeOptions.mode==='arrive';
         entries.forEach(function(e,i){e._originalRank=i;});
-        entries.sort(function(a,b){
-          var av=!!a.schedule.complete,bv=!!b.schedule.complete;
-          if(av!==bv)return av?-1:1;
-          var at=transfers(a),bt=transfers(b);
-          if(mode==='transfers'&&at!==bt)return at-bt;
-          if(av&&bv){
-            var aa=a.schedule,bb=b.schedule;
-            // Compare arrival clocks only when both are published arrival times.
-            var aExact=aa.arrivalClockConfirmed===true,bExact=bb.arrivalClockConfirmed===true;
-            if(aExact!==bExact)return aExact?-1:1;
-            // Clock comparisons use service-day minutes, not wall-clock
-            // ordering (00:05 belongs after 23:55 on the same service day).
-            var ac=arrive?-(aa.departureMinute!=null?aa.departureMinute:minutes(aa.departure)):
-              aExact?(aa.arrivalMinute!=null?aa.arrivalMinute:minutes(aa.arrival)):
-              (Number(aa.durationMin)||Number(a.route.durationMin)||0)+(Number(aa.initialWait)||0);
-            var bc=arrive?-(bb.departureMinute!=null?bb.departureMinute:minutes(bb.departure)):
-              bExact?(bb.arrivalMinute!=null?bb.arrivalMinute:minutes(bb.arrival)):
-              (Number(bb.durationMin)||Number(b.route.durationMin)||0)+(Number(bb.initialWait)||0);
-            if(mode==='combo'){ac+=at*5;bc+=bt*5;}
-            if(ac!==bc)return ac-bc;
-            if(aa.durationMin!=null&&bb.durationMin!=null&&aa.durationMin!==bb.durationMin)
-              return aa.durationMin-bb.durationMin;
-          } else {
-            // Static estimates only rank unconfirmed options; never display
-            // those minutes as if they came from an operating timetable.
-            var ad=Number(a.route.durationMin)||0,bd=Number(b.route.durationMin)||0;
-            if(ad!==bd)return ad-bd;
-          }
-          return at-bt||a._originalRank-b._originalRank;
-        });
-        var visible=entries.slice(0,5);
+        entries.sort(function(a,b){return compareJourneys(a,b,mode,arrive);});
+        var visible=entries.filter(function(e){return !e.route.serviceOnly||
+          (e.schedule.complete&&e.schedule.serviceDateVerified===true&&e.schedule.arrivalClockConfirmed===true);}).slice(0,5);
         self.lastRouteOptions=visible;
         self.lastRouteResult=visible[0]&&visible[0].route||null;
         self.renderRouteOptionList(visible,t,generation);
@@ -572,8 +616,9 @@
         var status=document.createElement('span');
         var verified=!!entry.schedule.complete;
         var exactArrival=verified&&entry.schedule.arrivalClockConfirmed===true;
-        status.className='journey-option-status'+(exactArrival?' is-matched':'');
-        status.textContent=verified?(exactArrival?labels[2]:labels[4]):labels[3];
+        var dateVerified=entry.schedule.serviceDateVerified===true;
+        status.className='journey-option-status'+(exactArrival&&dateVerified?' is-matched':'');
+        status.textContent=verified?(!dateVerified?t('search.schedule_date_unverified'):(exactArrival?labels[2]:labels[4])):labels[3];
         title.appendChild(name);
         title.appendChild(status);
         item.appendChild(title);
@@ -627,7 +672,7 @@
       var dur = result.durationMin || 0;
       var transfers = 0;
       var segs = result.routeSegments || result.lineInfo || [];
-      for (var i = 0; i < segs.length; i++) { if (segs[i].type === 'transfer' && !segs[i].through) transfers++; }
+      for (var i = 0; i < segs.length; i++) { if (segs[i].type === 'transfer' && !segs[i].endpointWalk && !segs[i].through) transfers++; }
 
       var origin = window.RailwayDB && window.RailwayDB.resolveStationName ? window.RailwayDB.resolveStationName(result.path[0], lang) : (result.path[0] || '');
       var dest = window.RailwayDB && window.RailwayDB.resolveStationName ? window.RailwayDB.resolveStationName(result.path[result.path.length - 1], lang) : (result.path[result.path.length - 1] || '');
@@ -657,9 +702,17 @@
         window.escapeHtml(t('search.duration_unconfirmed')) + '</span>';
       html += '<span class="journey-transfers">' +
         (transfers > 0 ? transfers + ' ' + t('search_result.transfer_count') : t('search_result.no_transfers')) + '</span>';
-      // FareEstimator currently provides a station-hop proxy, not a verified fare.
-      html += '<span class="journey-fare journey-fare--unknown">' +
-        window.escapeHtml(t('search.fare_unconfirmed')) + '</span>';
+      // 官方现行票价与旧有站数估价严格分离；部分金额绝不作为全程总价。
+      var published=window.FareEstimator&&window.FareEstimator.publishedFare?
+        window.FareEstimator.publishedFare(segs,precomputedSchedule):null;
+      var fareLabel=t('search.fare_unconfirmed'),fareClass='journey-fare--unknown';
+      if(published&&published.cash!==null){
+        var amount='¥'+published.cash.toLocaleString('ja-JP');
+        if(published.cash!==published.ic)amount+=' / IC ¥'+published.ic.toLocaleString('ja-JP');
+        fareLabel=t(published.complete?'search.fare_published':'search.fare_partial').replace('{amount}',amount);
+        if(published.complete)fareClass='';
+      }
+      html += '<span class="journey-fare '+fareClass+'">'+window.escapeHtml(fareLabel)+'</span>';
       html += '</div>';
       html += '<div class="journey-schedule" data-schedule-status="loading" role="status" aria-live="polite">' +
         window.escapeHtml(t('search.schedule_loading')) + '</div>';
@@ -692,7 +745,8 @@
             html += '<div class="journey-seg-head">';
             html += '<div class="journey-seg-line-group"><span class="journey-seg-color-mark" aria-hidden="true"></span>';
             html += '<span class="journey-seg-name">' + window.escapeHtml(lineName || '') + '</span>';
-            if (seg.trainType) { html += '<span class="journey-seg-type" data-seg-type="' + i + '">' + window.escapeHtml(t('train_type.' + seg.trainType)) + '</span>'; }
+            html += '<span class="journey-seg-type" data-seg-type="' + i + '"'+
+              (seg.trainType?'':' hidden')+'>'+(seg.trainType?window.escapeHtml(t('train_type.' + seg.trainType)):'')+'</span>';
             // 运行状态徽章与实时页面同步（仅延误/停运时显示）。
             var _stBadge = '';
             if (lineId && window.DataFusion) {
@@ -710,13 +764,8 @@
             }
             if (_stBadge) { html += _stBadge; }
             html += '</div>';
-            // 方向徽章：乗車情報（行先）掛在乗車段頂部——Yahoo式乗車駅直下挂位；恒取段终点（行进方向）
-            // （线路站序反向乘车段曾误显示起点站名，例：新宿→渋谷 显示"新宿方面"，乘客视角应始终是驶向的站）
-            if (seg.direction !== 0 && lineId) {
-              var _dirSt = seg.toStation;
-              var _dirName = (window.RailwayDB && window.RailwayDB.resolveStationName) ? window.RailwayDB.resolveStationName(_dirSt, lang) : _dirSt;
-              html += '<span class="journey-seg-direction-badge">' + window.escapeHtml(t('search.direction').replace('{s}', _dirName)) + '</span>';
-            }
+            // Only a dated actual train may supply its advertised destination.
+            html += '<span class="journey-seg-direction-badge" data-seg-direction="' + i + '" hidden></span>';
             html += '</div>';
             // One station and one time per column. Keep the existing segment indices
             // for timetable callbacks, without changing train matching or route data.
@@ -775,6 +824,18 @@
           window.RouteTimetable.enrichSegments(result.routeSegments, result.timeOptions);
         _schedulePromise.then(function(res) {
           if (!view || renderGeneration!==_rtSelf._renderGeneration) return;
+          // Recalculate reserved-seat fare only from the matched train.
+          var fareNode=view.querySelector('.journey-fare');
+          if(fareNode&&window.FareEstimator&&window.FareEstimator.publishedFare){
+            var actual=window.FareEstimator.publishedFare(segs,res),label=t('search.fare_unconfirmed');
+            if(actual.cash!==null){
+              var amount='¥'+actual.cash.toLocaleString('ja-JP');
+              if(actual.cash!==actual.ic)amount+=' / IC ¥'+actual.ic.toLocaleString('ja-JP');
+              label=t(actual.complete?'search.fare_published':'search.fare_partial').replace('{amount}',amount);
+            }
+            fareNode.textContent=label;
+            fareNode.classList.toggle('journey-fare--unknown',!actual.complete);
+          }
           var notice=view.querySelector('.journey-schedule');
           if(notice) {
             var exactArrival=res&&res.complete&&res.arrivalClockConfirmed===true;
@@ -783,35 +844,43 @@
                 t('search.schedule_summary').replace('{d}',res.departure).replace('{a}',res.arrival).replace('{m}',res.durationMin) :
                 res.departure+' → — · '+t('search.arrival_unconfirmed'))+' · '+t('search.schedule_note') :
               t('search.schedule_missing');
-            notice.dataset.scheduleStatus=exactArrival?'matched':'unconfirmed';
+            if(res&&res.complete&&res.serviceDateVerified!==true)
+              notice.textContent=t('search.schedule_date_unverified')+' · '+notice.textContent;
+            notice.dataset.scheduleStatus=exactArrival?(res.serviceDateVerified===true?'matched':'reference'):'unconfirmed';
           }
           if(res && res.complete && res.arrivalClockConfirmed===true) {
             var duration=view.querySelector('.journey-duration');
             if(duration) {
               duration.textContent=res.durationMin+' '+t('search.min_unit');
-              duration.dataset.timeStatus='matched';
+              duration.dataset.timeStatus=res.serviceDateVerified===true?'matched':'reference';
             }
           }
           // enrich 返回 { times, downgrade }；downgrade = 直通贯通失败需降级为换乘的 transfer 段索引
-          var _times = (res && res.times) ? res.times : (res || {});
+          var _times = Object.assign({},res&&res.platforms||{},res&&res.times||{});
           for (var _ridx in _times) {
-            if (!res || !res.complete || !_times[_ridx]) continue;
+            if (!res || !_times[_ridx]) continue;
             var _tm = _times[_ridx];
+            var _directionCell=view.querySelector('[data-seg-direction="'+_ridx+'"]');
+            if(_directionCell){
+              var _direction=res.complete?destinationLabel(_tm,lang,t):'';
+              _directionCell.textContent=_direction;
+              _directionCell.hidden=!_direction;
+            }
             var _depCell = view.querySelector('[data-seg-dep-time="' + _ridx + '"]');
             var _arrCell = view.querySelector('[data-seg-arr-time="' + _ridx + '"]');
-            if (_depCell && _tm.dep) {
+            if (res.complete && _depCell && _tm.dep) {
               _depCell.textContent = _tm.dep;
-              _depCell.dataset.timeConfirmed = 'true';
+              _depCell.dataset.timeConfirmed = _tm.dateVerified===true?'true':'false';
             }
             if (_arrCell) {
               // Display only published arrival clocks, never a station departure proxy.
-              var exactStopArrival=_tm.arr && _tm.arrivalClockConfirmed===true;
+              var exactStopArrival=res.complete && _tm.arr && _tm.arrivalClockConfirmed===true;
               _arrCell.textContent=exactStopArrival?_tm.arr:'—';
-              _arrCell.dataset.timeConfirmed=exactStopArrival?'true':'false';
+              _arrCell.dataset.timeConfirmed=exactStopArrival&&_tm.dateVerified===true?'true':'false';
             }
             var _arrivalPlatformCell = view.querySelector('[data-seg-arr-platform="' + _ridx + '"]');
             if (_arrivalPlatformCell && _tm.arrivalPlatform) {
-              _arrivalPlatformCell.textContent = window.escapeHtml(t('search.platform').replace('{p}', _tm.arrivalPlatform));
+              _arrivalPlatformCell.textContent = t('search.platform').replace('{p}', _tm.arrivalPlatform);
               _arrivalPlatformCell.hidden = false;
             }
             // The platform is supplementary to the train segment, not a time label.
@@ -819,10 +888,9 @@
             var _meta = view.querySelector('[data-seg-meta="' + _ridx + '"]');
             if (_slot && _meta) {
               var _parts = [];
-              if (_tm.train) _parts.push('<span class="journey-seg-train-number">' +
-                window.escapeHtml(_tm.train) + '</span>');
+              // The raw train number is a matching key, not a passenger label.
               if (_tm.platform) _parts.push('<span class="journey-seg-meta-label">' +
-                window.escapeHtml(t('search.platform_guide')) + '</span>' +
+                window.escapeHtml(t('search_result.departure_platform')) + '</span>' +
                 '<span class="journey-seg-platform">' +
                 window.escapeHtml(t('search.platform').replace('{p}', _tm.platform)) + '</span>');
               if (_parts.length) {
@@ -833,7 +901,11 @@
             // A train's actual type overrides the static line-wide badge.
             // For example, JA Local 759K must not be displayed as Rapid.
             var _typeCell = view.querySelector('[data-seg-type="' + _ridx + '"]');
-            if (_typeCell && _tm.trainType) {
+            if (_typeCell && _tm.passengerServiceName) {
+              _typeCell.textContent = _tm.passengerServiceName;
+              _typeCell.hidden = false;
+            } else if (_typeCell && _tm.trainType) {
+              _typeCell.hidden = false;
               var _typeName = String(_tm.trainType).split('.').pop();
               var _typeKey = {
                 Local:'local',Rapid:'rapid',CommuterRapid:'commuter_rapid',
@@ -846,7 +918,7 @@
           }
           // Fill existing interchange slots from dated assignments or
           // directional guides; keep provenance internal.
-          var _connections = (res && res.complete && res.connections) || {};
+          var _connections = (res && res.connections) || {};
           Object.keys(_connections).forEach(function(_txIdx) {
             var _c = _connections[_txIdx];
             if (!_c || _c.through) return;
@@ -874,12 +946,19 @@
             var _txt = _tr.querySelector('.journey-transfer-text');
             if (_txt) {
               _txt.classList.remove('journey-transfer-text--through');
-              _txt.textContent = t('search_result.transfer');
+              _txt.textContent = res&&res.complete ? t('search_result.transfer') :
+                ({ja:'乗換未確認',zh:'换乘未确认',en:'Transfer unconfirmed',ko:'환승 미확인'}[window.currentLang]||'Transfer unconfirmed');
             }
             // When a through-service is downgraded, reveal the reserved UI slots.
             var slots = _tr.querySelector('.journey-platform-change');
             if (slots) slots.hidden = false;
           }
+          Object.keys(_connections).forEach(function(idx){
+            var c=_connections[idx];
+            if(!c||c.through)return;
+            suppressDuplicatePlatform(view,segs,Number(idx),c,'arrival',c.arrivalPlatform);
+            suppressDuplicatePlatform(view,segs,Number(idx),c,'departure',c.departurePlatform);
+          });
           if (_dg.length) {
             var txCount = view.querySelector('.journey-transfers');
             if (txCount) txCount.textContent = (transfers + _dg.length) + ' ' + t('search_result.transfer_count');
@@ -900,20 +979,8 @@
               })).then(function(reports) {
                 if (renderGeneration!==_rtSelf._renderGeneration) return;
                 var matched=reports.filter(function(item){return item && item.schedule.complete;});
-                matched.sort(function(a,b) {
-                  var aa=a.schedule,bb=b.schedule;
-                  if (_rtSelf.currentMode==='transfers') {
-                    var aTx=a.route.routeSegments.filter(function(s){return s.type==='transfer'&&!s.through;}).length;
-                    var bTx=b.route.routeSegments.filter(function(s){return s.type==='transfer'&&!s.through;}).length;
-                    if (aTx!==bTx) return aTx-bTx;
-                  }
-                  // Arrive-by: choose the latest feasible departure, not the
-                  // earliest arrival among the candidate routes.
-                  if (result.timeOptions && result.timeOptions.mode==='arrive')
-                    return bb.departure.localeCompare(aa.departure) ||
-                      bb.arrival.localeCompare(aa.arrival);
-                  return aa.arrival.localeCompare(bb.arrival) ||
-                    aa.departure.localeCompare(bb.departure);
+                matched.sort(function(a,b){
+                  return compareJourneys(a,b,_rtSelf.currentMode,result.timeOptions&&result.timeOptions.mode==='arrive');
                 });
                 if (!matched.length) return;
                 var chosen=matched[0].route;

@@ -32,13 +32,26 @@
 
   // A service sequence is an ordered list of visits, not a second station registry.
   // Repeated visits have distinct routing states; never infer reverse rides.
-  function serviceSequence(line) {
-    if (!line || !Object.prototype.hasOwnProperty.call(line, 'serviceStationSequence')) return null;
-    const seq = line.serviceStationSequence;
+  // Toei official inner-loop service: Hikarigaoka -> Tochomae ->
+  // Shinjuku -> Daimon -> Ryogoku -> Tochomae (terminus).
+  // Outer-loop service is the reverse. Keep the two Tochomae visits
+  // distinct; crossing between them requires reboarding.
+  const OEDO_SERVICE_SEQUENCE=["Hikarigaoka","Nerima-Kasugacho","Toshimaen","Nerima","Shin-egota","Ochiai-Minami-Nagasaki","Nakai","Higashi-Nakano","Nakano-Sakaue","Nishi-Shinjuku-Gochome","Tochomae","Shinjuku","Yoyogi","Kokuritsu-Kyogijo","Aoyama-itchome","Roppongi","Azabu-Juban","Akabanebashi","Daimon","Shiodome","Tsukijishijo","Kachidoki","Tsukishima","Monzen-Nakacho","Kiyosumi-Shirakawa","Morishita","Ryogoku","Kuramae","Shin-Okachimachi","Ueno-Okachimachi","Hongo-Sanchome","Kasuga","Iidabashi","Ushigome-Kagurazaka","Ushigome-Yanagicho","Wakamatsu-Kawada","Higashi-Shinjuku","Shinjuku-Nishiguchi","Tochomae"];
+  function serviceSequence(line,lineId) {
+    if (!line) return null;
+    if (lineId==='Oedo'&&line.operator!=='Toei') return [];
+    if (lineId!=='Oedo'&&!Object.prototype.hasOwnProperty.call(line, 'serviceStationSequence')) return line.serviceCircular===true ? [] : null;
+    const seq = lineId==='Oedo'?OEDO_SERVICE_SEQUENCE:line.serviceStationSequence;
     const known = new Set(line.stations || []);
     return Array.isArray(seq) && seq.length > 1 &&
       seq.every(st => known.has(st)) && new Set(seq).size === known.size &&
-      seq.every((st,i) => i === 0 || st !== seq[i-1]) ? seq : [];
+      seq.every((st,i) => i === 0 || st !== seq[i-1]) &&
+      (lineId==='Oedo'||line.serviceCircular!==true||(seq.length>=3&&seq.length===known.size)) ? seq : [];
+  }
+  // A continuous one-way loop uses one visit per stop, with a closing edge.
+  // Oedo's repeated terminal visits remain separate and require reboarding.
+  function continuousLoop(line,lineId,seq) {
+    return lineId!=='Oedo'&&line.serviceCircular===true&&Array.isArray(seq)&&seq.length>=3;
   }
   const STATE_SEP = String.fromCharCode(1);
   function stateKeys(meta, station, lineId) {
@@ -47,9 +60,12 @@
     if (meta.serviceSequence === null) return [base];
     return meta.serviceSequence.flatMap((st,i) => st === station ? [base + STATE_SEP + i] : []);
   }
+  // An unboarded line change cannot serve as a zero-length ride.
+  function phaseKey(base, phase) { return base + String.fromCharCode(2) + phase; }
   function decodeState(key) {
-    const [station, lineId, visit] = key.split(STATE_SEP);
-    return { station, lineId, visit: visit === undefined ? null : Number(visit) };
+    const [base,phase] = key.split(String.fromCharCode(2));
+    const [station, lineId, visit] = base.split(STATE_SEP);
+    return { station, lineId, visit: visit === undefined ? null : Number(visit), phase:phase||'start' };
   }
   function buildStationGraph() {
     if (_graphCache) return _graphCache;
@@ -59,12 +75,17 @@
       if (!line || !line.stations) continue;
       if (_isTrunk(lineId)) continue;
       
-      const service = serviceSequence(line);
+      const service = serviceSequence(line,lineId);
       if (service !== null) {
         for (const st of line.stations) if (!graph.has(st)) graph.set(st, new Set());
         for (let i=1;i<service.length;i++) {
-          if (!_isTopologyBreak(line,service[i-1],service[i])) graph.get(service[i-1]).add(service[i]);
+          if (!_isTopologyBreak(line,service[i-1],service[i])) {
+            graph.get(service[i-1]).add(service[i]);
+            if(lineId==='Oedo')graph.get(service[i]).add(service[i-1]);
+          }
         }
+        if (continuousLoop(line,lineId,service)&&!_isTopologyBreak(line,service.at(-1),service[0]))
+          graph.get(service.at(-1)).add(service[0]);
         continue;
       }
       // 将本线路的所有车站加入图（建立相邻连接）。
@@ -248,7 +269,9 @@
         durations: Array.isArray(l.durations) ? l.durations : [],
         durationTotalMin: Number(l.durationTotalMin),
         topologyBreaks: Array.isArray(l.topologyBreaks) ? l.topologyBreaks : [],
-        serviceSequence: serviceSequence(l)
+        serviceSequence: serviceSequence(l,lid),
+        bidirectionalService: lid==='Oedo',
+        serviceCircular: continuousLoop(l,lid,serviceSequence(l,lid))
       };
     }
     _layerCache = { stationLines: stationLines, lineMeta: lineMeta, transferPenalty: buildTransferPenalty(lines), aliasTransfers: buildAliasTransfers(lines), stationGeoContexts: stationGeoContexts, stationCoords: sourceCoords };
@@ -369,6 +392,14 @@
     } catch(e) { return false; }
   }
 
+  // Canonical service boundaries may constrain adjacent approaches.
+  function throughApproachAllowed(lineId,other,station,neighbor) {
+    const line=window.RailwayDB&&window.RailwayDB.getLine&&window.RailwayDB.getLine(lineId);
+    const boundary=(line?.serviceBoundaries||[]).find(b=>b.lineId===other&&b.handoverStations?.includes(station));
+    const allowed=boundary?.approachStations?.[station];
+    return !Array.isArray(allowed)||allowed.includes(neighbor);
+  }
+
   /**
    * 在（车站、线路）状态上运行 Dijkstra，寻找“乘车时间 + 换乘惩罚”最小的路径。
    * 返回结构保持不变：{ path, durationMin, segments, lineInfo, routeSegments }
@@ -399,7 +430,8 @@
     const prev = new Map(); // key -> { key, station, line }
     const rideDur = new Map(); // accumulated ride-only minutes (excludes penalty)
     for (const lid of startLines) {
-      for (const k of stateKeys(layer.lineMeta[lid], fromKey, lid)) {
+      for (const raw of stateKeys(layer.lineMeta[lid], fromKey, lid)) {
+        const k=phaseKey(raw,'start');
         dist.set(k, [0, 0]);
         rideDur.set(k, 0);
         heap.push([0, 0, k]);
@@ -425,13 +457,15 @@
       const explicit = meta.serviceSequence !== null;
       if (explicit) {
         if (state.visit < meta.serviceSequence.length - 1) adj.push(state.visit + 1);
+        else if (meta.serviceCircular) adj.push(0);
+        if (meta.bidirectionalService && state.visit > 0) adj.push(state.visit - 1);
       } else {
         if (pos > 0) adj.push(pos - 1);
         if (pos < meta.stations.length - 1) adj.push(pos + 1);
       }
       for (const ai of adj) {
         const nst = explicit ? meta.serviceSequence[ai] : meta.stations[ai];
-        const nk = nst + STATE_SEP + lid + (explicit ? STATE_SEP + ai : '');
+        const nk = phaseKey(nst + STATE_SEP + lid + (explicit ? STATE_SEP + ai : ''),'ride');
         // No source-verified timetable: the normal two-minute topology estimate.
         let d = explicit ? (_isTopologyBreak(meta,st,nst) ? Infinity : 2) : segmentDuration(meta, Math.min(pos, ai));
         if (!Number.isFinite(d)) continue; // a third-sector or abandoned gap is not a ride
@@ -447,9 +481,10 @@
 
       // A new departure from another occurrence is a reboarding, never a
       // zero-cost continuation across the end of an ordered service.
-      if (explicit) {
-        for (const nk of stateKeys(meta,st,lid)) {
-          if (nk === key) continue;
+      if (explicit && state.phase==='ride') {
+        for (const raw of stateKeys(meta,st,lid)) {
+          if (decodeState(raw).visit===state.visit) continue;
+          const nk=phaseKey(raw,'transfer');
           const nc = cost + pen.transfer, nt = transfers + 1;
           const tc = dist.get(nk);
           if (!tc || nc < tc[0] || (nc === tc[0] && nt < tc[1])) {
@@ -460,6 +495,9 @@
           }
         }
       }
+      // Require a real ride between line changes. Initial lines are
+      // seeded directly, so returning to the origin to change is redundant.
+      if(state.phase==='transfer'||(st===fromKey&&state.phase!=='start')) continue;
       // 在同一车站换乘其他线路。
       const otherLines = stationLines.get(st) || new Set();
       // 异名换乘：transferStations[].toStation 将本站连接到目标线路上 ID 不同的车站，
@@ -477,8 +515,15 @@
           if (!layer.lineMeta[ol] || !layer.lineMeta[ol].positions.has(txSt)) continue;
           if (!_plausibleTransfer(layer, st, lid, txSt, ol)) continue;
           const isAlias = txSt !== st;
-          const through = !isAlias && isThroughAtStation(lid, ol, st);
-          let txCost = through ? pen.through : pen.transfer;
+          const aliasRule=isAlias && aliases && aliases.get(txSt);
+          const endpointWalk=isAlias && (state.phase==='start'||txSt===toKey);
+          if(state.phase==='start'&&!isAlias)continue;
+          if(endpointWalk && (!aliasRule || !(aliasRule.walk>0)))continue;
+          const prior=prev.get(key);
+          const through = !isAlias && isThroughAtStation(lid, ol, st) &&
+            throughApproachAllowed(lid,ol,st,prior?.line===lid?prior.station:null);
+          // A topology boundary is only a prospective through service.
+          let txCost = through ? Math.min(3,pen.transfer) : pen.transfer;
           if (!through) {
             if (isAlias && aliases && aliases.has(txSt)) {
               const rule = aliases.get(txSt);
@@ -490,8 +535,10 @@
               if (p && p.out) txCost += (p.walk || 0);
             }
           }
-          const nc = cost + txCost, nt = transfers + 1;
-          for (const nk of stateKeys(layer.lineMeta[ol],txSt,ol)) {
+          if(endpointWalk)txCost=aliasRule.walk;
+          const nc = cost + txCost, nt = transfers + (endpointWalk?0:1);
+          for (const raw of stateKeys(layer.lineMeta[ol],txSt,ol)) {
+            const nk=phaseKey(raw,'transfer');
             const tc = dist.get(nk);
             if (!tc || nc < tc[0] || (nc === tc[0] && nt < tc[1])) {
               dist.set(nk, [nc, nt]);
@@ -565,13 +612,15 @@
       pushRide(lastSt,lastSt,lastLine,false);
     }
 
+    const routeSegments=buildRouteSegments({lineInfo:lineInfo});
+    const endpointMinutes=routeSegments.reduce((n,s)=>n+(s.endpointWalk?s.walkingDuration:0),0);
     return {
       path: path,
-      durationMin: rideDur.get(endKey) || 0,
+      durationMin: (rideDur.get(endKey) || 0)+endpointMinutes,
       segments: path.length - 1,
       lineInfo: lineInfo,
       mode: mode || "combo",
-      routeSegments: buildRouteSegments({ lineInfo: lineInfo })
+      routeSegments: routeSegments
     };
   }
 
@@ -620,7 +669,8 @@
       const hopCount = explicitPath ? seg.stationPath.length - 1 : (lo && lo[seg.from] != null && lo[seg.to] != null) ? Math.abs(lo[seg.to] - lo[seg.from]) : 1;
       const fare = (!explicitPath && lineId && window.FareEstimator) ? window.FareEstimator.estimateSegment(lineId, hopCount) : null;
       if (seg.from !== seg.to || explicitPath) {
-        segments.push({ type: 'ride', lineId, lineName, fromStation: seg.from, toStation: seg.to, duration, direction, trainType: TRAIN_TYPE_BY_LINE[lineId] || null, fare, walking: null });
+        segments.push({ type: 'ride', lineId, lineName, fromStation: seg.from, toStation: seg.to, duration, direction, trainType: TRAIN_TYPE_BY_LINE[lineId] || null, fare, walking: null,
+          ...(explicitPath&&(lineId==='Oedo'||buildLayerGraph().lineMeta[lineId]?.serviceCircular)?{stationPath:seg.stationPath.slice()}: {}) });
       }
       if (i < route.lineInfo.length - 1) {
         if (seg.reboardAfter) {
@@ -631,15 +681,40 @@
         if (nextLid && nextLid !== lineId) {
           // 直通徽章同样按接续站判定（避免在非接续共站显示"乗換不要"）
           const targetFrom = route.lineInfo[i + 1] && route.lineInfo[i + 1].from;
-          const through = !!(lineId && nextLid && targetFrom === seg.to && isThroughAtStation(lineId, nextLid, seg.to));
+          const next=route.lineInfo[i+1];
+          const hasIncoming=seg.from!==seg.to, hasOutgoing=next.from!==next.to;
+          function neighbor(info,atEnd) {
+            if(Array.isArray(info.stationPath)&&info.stationPath.length>1)
+              return atEnd?info.stationPath[info.stationPath.length-2]:info.stationPath[1];
+            const order=lineOrder[info.lines[0]];
+            const rail=window.RailwayDB&&window.RailwayDB.getLine&&window.RailwayDB.getLine(info.lines[0]);
+            if(!order||!rail||!rail.stations)return null;
+            const a=order[info.from],b=order[info.to];
+            if(a==null||b==null||a===b)return null;
+            return rail.stations[atEnd?b-Math.sign(b-a):a+Math.sign(b-a)]||null;
+          }
+          const incoming=neighbor(seg,true),outgoing=neighbor(next,false);
+          const through = !!(hasIncoming && hasOutgoing && lineId && nextLid && targetFrom === seg.to &&
+            !(incoming && outgoing && incoming===outgoing) && isThroughAtStation(lineId, nextLid, seg.to) &&
+            throughApproachAllowed(lineId,nextLid,seg.to,incoming) &&
+            throughApproachAllowed(nextLid,lineId,seg.to,outgoing));
           const source = window.RailwayDB && window.RailwayDB.getLine ? window.RailwayDB.getLine(lineId) : null;
           const target = window.RailwayDB && window.RailwayDB.getLine ? window.RailwayDB.getLine(nextLid) : null;
           const declaration = ((source && source.transferStations) || []).find(t =>
               t.station === seg.to && t.lineId === nextLid && (!t.toStation || t.toStation === targetFrom)) ||
             ((target && target.transferStations) || []).find(t =>
               t.station === targetFrom && t.lineId === lineId && (!t.toStation || t.toStation === seg.to));
-          const walkingDuration = declaredWalkMinutes(declaration);
-          segments.push({ type: 'transfer', station: seg.to, toStation: targetFrom || seg.to, fromLine: lineId, toLines: [nextLid], walking: declaration ? declaration.type === 'out' : false, walkingDuration: walkingDuration, samePlatform: !!(declaration && declaration.samePlatform === true), through: through });
+          const endpointWalk=targetFrom!==seg.to && !hasIncoming && i===0?'start':
+            targetFrom!==seg.to && !hasOutgoing && i===route.lineInfo.length-2?'end':null;
+          const aliasRule=endpointWalk && buildLayerGraph().aliasTransfers.get(seg.to+STATE_SEP+lineId)?.get(nextLid)?.get(targetFrom);
+          const walkingDuration = endpointWalk && aliasRule ? aliasRule.walk : declaredWalkMinutes(declaration);
+          // Official Toei station-outside interchange pairs; the older
+          // declarations do not consistently carry type:'out'.
+          const gatePair=(a,b,x,y)=>(lineId===a&&nextLid===b&&seg.to===x&&targetFrom===y)||
+            (lineId===b&&nextLid===a&&seg.to===y&&targetFrom===x);
+          const designatedGate=gatePair('Asakusa','Oedo','Kuramae','Kuramae')||
+            gatePair('Asakusa','Shinjuku','Higashi-Nihombashi','Bakuro-Yokoyama');
+          segments.push({ type: 'transfer', station: seg.to, toStation: targetFrom || seg.to, fromLine: lineId, toLines: [nextLid], walking: !!endpointWalk || designatedGate || (declaration ? declaration.type === 'out' : false), walkingDuration: walkingDuration, samePlatform: !!(declaration && declaration.samePlatform === true), ...(declaration && declaration.withinStation === true ? {withinStation:true} : {}), ...(declaration && declaration.fareBoundary === true ? {fareBoundary:true} : {}), through: through, endpointWalk:endpointWalk });
         }
       }
     }
@@ -653,14 +728,17 @@
     const lines = [];
     for (const [lineId, line] of Object.entries(window.RailwayDB ? window.RailwayDB.getAllLines() : (window.DataLayer ? window.DataLayer.getAllLines() : window.UNIFIED_LINES || {}))) {
       if (line && line.stations) {
-        const seq = serviceSequence(line);
+        const seq = serviceSequence(line,lineId);
         if (seq !== null) {
-          if (seq.some((st,i)=>st===station1 && seq[i+1]===station2 && !_isTopologyBreak(line,station1,station2))) lines.push(line.name);
+          if ((seq.some((st,i)=>((st===station1 && seq[i+1]===station2)||
+            (lineId==='Oedo'&&st===station2&&seq[i+1]===station1)))||
+            (continuousLoop(line,lineId,seq)&&seq.at(-1)===station1&&seq[0]===station2))&&
+            !_isTopologyBreak(line,station1,station2)) lines.push(line.name);
           continue;
         }
         const idx1 = line.stations.indexOf(station1);
         const idx2 = line.stations.indexOf(station2);
-        if ((idx1 >= 0 && idx2 >= 0 && Math.abs(idx1 - idx2) === 1)) {
+        if (idx1 >= 0 && idx2 >= 0 && Math.abs(idx1 - idx2) === 1 && !_isTopologyBreak(line,station1,station2)) {
           lines.push(line.name);
         }
       }
@@ -746,9 +824,9 @@
       if(!route||!route.routeSegments||!route.routeSegments.some(function(s){return s.type==='ride';}))return;
       if(route.durationMin>maxDuration)return;
       var rides=route.routeSegments.filter(function(s){return s.type==='ride';});
-      if(rides.length>5||route.routeSegments.filter(function(s){return s.type==='transfer';}).length>4)return;
+      // No fixed ride/transfer ceiling; the candidate and probe budgets remain bounded.
       var signature=route.routeSegments.map(function(s){return s.type==='ride'?
-        s.lineId+':'+s.fromStation+':'+s.toStation:'tx:'+s.station+':'+s.toStation;}).join('|');
+        s.lineId+':'+s.fromStation+':'+s.toStation+(s.stationPath?':'+s.stationPath.join(','):''):'tx:'+s.station+':'+s.toStation;}).join('|');
       if(seen.has(signature))return;
       seen.add(signature);routes.push(route);
       rides.forEach(function(s){if(s.lineId&&!tested.has(s.lineId)&&pending.indexOf(s.lineId)<0)pending.push(s.lineId);});
@@ -775,10 +853,114 @@
     return routes.slice(0,cap);
   }
 
+  // Probe one complete train across an explicit service boundary, even
+  // if it skips the handover station. Never render an unproved probe.
+  function findDirectServiceCandidates(from,to,mode,limit) {
+    const layer=buildLayerGraph(),lines=layer.lineMeta;
+    function endpoints(station){
+      const found=[];
+      for(const id of layer.stationLines.get(station)||[]){
+        found.push({station,lineId:id,walk:null});
+        const aliases=layer.aliasTransfers.get(station+STATE_SEP+id);
+        if(!aliases)continue;
+        for(const [other,targets] of aliases)for(const [target,rule] of targets){
+          if(!lines[other]||!Number.isInteger(rule.walk)||rule.walk<=0||
+            !_plausibleTransfer(layer,station,id,target,other))continue;
+          found.push({station:target,lineId:other,walk:{lineId:id,minutes:rule.walk}});
+        }
+      }
+      return found;
+    }
+    function railPath(id,a,z){
+      const l=lines[id];
+      if(!l||l.serviceSequence!==null)return null;
+      const x=l.positions.get(a),y=l.positions.get(z);
+      if(x==null||y==null||x===y||!Number.isFinite(durationBetween(l,x,y)))return null;
+      const path=l.stations.slice(Math.min(x,y),Math.max(x,y)+1);
+      return x<y?path:path.reverse();
+    }
+    const routes=[],seen=new Set();
+    for(const a of endpoints(from))for(const z of endpoints(to)){
+      if(a.lineId===z.lineId)continue;
+      const first=lines[a.lineId],second=lines[z.lineId];
+      if(!first||!second)continue;
+      const source=window.RailwayDB&&window.RailwayDB.getLine(a.lineId);
+      const target=window.RailwayDB&&window.RailwayDB.getLine(z.lineId);
+      const joins=new Set([...(source?.serviceBoundaries||[]).filter(v=>v.lineId===z.lineId).flatMap(v=>v.handoverStations||[]),
+        ...(target?.serviceBoundaries||[]).filter(v=>v.lineId===a.lineId).flatMap(v=>v.handoverStations||[])]);
+      for(const join of joins){
+        if(!isThroughAtStation(a.lineId,z.lineId,join)||!_plausibleTransfer(layer,join,a.lineId,join,z.lineId))continue;
+        const p=railPath(a.lineId,a.station,join),q=railPath(z.lineId,join,z.station);
+        if(!p||!q||p[p.length-2]===q[1])continue;
+        const full=p.concat(q.slice(1));
+        if(new Set(full).size!==full.length)continue;
+        const signature=[a.lineId,z.lineId,a.station,z.station,join,a.walk?.minutes,z.walk?.minutes].join('|');
+        if(seen.has(signature))continue;seen.add(signature);
+        const info=[];
+        if(a.walk)info.push({from,to:from,lines:[a.walk.lineId]});
+        info.push({from:a.station,to:join,lines:[a.lineId]},{from:join,to:z.station,lines:[z.lineId]});
+        if(z.walk)info.push({from:to,to,lines:[z.walk.lineId]});
+        const segments=buildRouteSegments({lineInfo:info});
+        const ri=segments.findIndex(s=>s.type==='ride');
+        if(ri<0||!segments[ri+1]?.through||segments[ri+2]?.type!=='ride')continue;
+        const r1=segments[ri],r2=segments[ri+2];
+        segments.splice(ri,3,{...r1,toStation:r2.toStation,duration:r1.duration+r2.duration,
+          arrivalLineId:r2.lineId,arrivalDirection:r2.direction,servicePath:full,
+          serviceLegs:[{lineId:r1.lineId,stations:p},{lineId:r2.lineId,stations:q}],directServiceProbe:true,
+          sourceLineIds:[r1.lineId,r2.lineId],fare:null});
+        const walk=(a.walk?.minutes||0)+(z.walk?.minutes||0);
+        routes.push({path:[from,...full.filter((st,i)=>!(i===0&&st===from)&&!(i===full.length-1&&st===to)),to],
+          durationMin:durationBetween(first,first.positions.get(a.station),first.positions.get(join))+
+            durationBetween(second,second.positions.get(join),second.positions.get(z.station))+walk,
+          lineInfo:info,routeSegments:segments,mode:mode||'combo',serviceOnly:true});
+      }
+    }
+    return routes.sort((a,b)=>a.durationMin-b.durationMin).slice(0,Math.max(1,Math.min(12,Number(limit)||8)));
+  }
+
+  // Probe entire trains across contiguous, legitimate through boundaries
+  // inside longer journeys. Preserve the original and actual interchanges.
+  function expandThroughServiceCandidates(route,limit) {
+    const original=route?.routeSegments||[],layer=buildLayerGraph(),out=[];
+    const cap=Math.max(1,Math.min(8,Number(limit)||4));
+    function legPath(ride) {
+      const l=layer.lineMeta[ride.lineId];
+      if(!l||l.serviceSequence!==null)return null;
+      const x=l.positions.get(ride.fromStation),y=l.positions.get(ride.toStation);
+      if(x==null||y==null||x===y||!Number.isFinite(durationBetween(l,x,y)))return null;
+      const p=l.stations.slice(Math.min(x,y),Math.max(x,y)+1);
+      return x<y?p:p.reverse();
+    }
+    for(let i=0;i<original.length&&out.length<cap;i++){
+      if(original[i].type!=='ride'||original[i].servicePath)continue;
+      const first=original[i],firstPath=legPath(first);
+      if(!firstPath)continue;
+      let full=firstPath,legs=[{lineId:first.lineId,stations:firstPath}],duration=Number(first.duration)||0;
+      for(let j=i+2;j<original.length&&out.length<cap&&j<=i+8;j+=2){
+        const tx=original[j-1],last=original[j];
+        if(!tx.through||tx.endpointWalk||last.type!=='ride'||last.servicePath||
+          tx.station!==full[full.length-1]||last.fromStation!==tx.station)break;
+        const p=legPath(last);
+        if(!p||full[full.length-2]===p[1])break;
+        full=full.concat(p.slice(1));
+        if(new Set(full).size!==full.length)break;
+        legs=legs.concat({lineId:last.lineId,stations:p});duration+=Number(last.duration)||0;
+        if(new Set(legs.map(v=>v.lineId)).size!==legs.length)break;
+        const merged={...first,toStation:last.toStation,duration,arrivalLineId:last.lineId,
+          arrivalDirection:last.direction,servicePath:full,serviceLegs:legs,
+          sourceLineIds:legs.map(v=>v.lineId),fare:null};
+        out.push({...route,serviceOnly:true,routeSegments:original.slice(0,i).concat(merged,original.slice(j+1))});
+      }
+    }
+    return out;
+  }
+
   // 公共 API.
   window.RouteSearch = {
     findRoute: findRoute,
     findRouteCandidates: findRouteCandidates,
+    findDirectServiceCandidates: findDirectServiceCandidates,
+    expandThroughServiceCandidates: expandThroughServiceCandidates,
     findStationsByTerm: findStationsByTerm,
     buildStationGraph: buildStationGraph,
     getLinesForSegment: getLinesForSegment,

@@ -1,0 +1,5 @@
+# 第二十四批：京急普通运价与机场联络计费
+
+基线 9711559。官方2023-10-01成人普通现金表 https://www.keikyu.co.jp/ride/ticket/pdf/tetsudoueigyou_14.pdf 、IC表 https://www.keikyu.co.jp/ride/ticket/pdf/tetsudoueigyou_15.pdf 、营业公里表 https://www.keikyu.co.jp/ride/ticket/pdf/tetsudoueigyou_20.pdf ，均由现行官网 https://www.keikyu.co.jp/ride/ticket/ 链接，PDF第1页截图及文本核验。录入泉岳寺、品川、京急蒲田完整后续站对行与主要区间表 https://www.keikyu.co.jp/assets/pdf/edb41e10b33a66554cf2d162ee1c2783.pdf#page=6 （文本可读，截图失败）；重叠站对金额交叉检查；天空橋至两机场站、机场站之间三组无加算特例。总计228组/ 456双向成人OD，73站五线营业公里基准。未转录的矩阵单元不报价。机场50円成人加算已包含在公布金额中，不重复加收；例外来源 https://www.keikyu.co.jp/ride/ticket/pdf/kasanunchin.pdf#page=2 。实际日期核验普通种别、已知路径与同公司连续计费；付费Wing、未知、折返、跨公司未知边界拒绝报价。
+
+机场联络特殊折扣已于2023-10-01废止 https://www.kotsu.metro.tokyo.jp/pickup_information/news/subway/2023/sub_p_2023051010972_h.html 。首组明确官方跨公司OD羽田T1T2～大門550/541（京急370/363+都营180/178） https://www.keikyu.co.jp/visit/haneda-airport/access/pdf/access_guide.pdf#page=2 ，2026-12-08查询交叉核对。仅分段且实际连续的合法泉岳寺边界，不扩大至未知联络价或合并跨公司乘车段。3组回归，首页缓存同步；完整京急矩阵、Wing费用及其他跨公司直通、现行班次、真实浏览器OD未完成。未修改原始拓扑/地图/车辆/站台/生产SQL，未合并main。
