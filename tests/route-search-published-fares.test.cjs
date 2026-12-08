@@ -443,3 +443,56 @@ test('Morning and Evening Liner official supplements cover all fee groups and re
  assert.equal(api.publishedFare([mr('Keisei','Keisei-Ueno','Nippori')],evening).cash,null);
  assert.equal(api.publishedFare([mr('NaritaSkyAccess','Shin-Kamagaya','Narita-Airport')],evening).cash,null);
 });
+
+test('Keikyu published adult fares preserve airport and specific OD fares, distance independent',()=>{
+ const p=plan('odpt.TrainType:Keikyu.Local');
+ for(const [line,a,b,cash,ic,km] of [
+ ['Keikyu','Sengakuji','Shinagawa',150,150,1.2],
+ ['Keikyu','Shinagawa','Keikyu-Kawasaki',240,240,11.8],
+ ['Keikyu','Shinagawa','Yokohama',320,313,22.2],
+ ['KeikyuAirport','Keikyu-Kamata','Haneda-Kuko-T1T2',280,278,6.5],
+ ['KeikyuAirport','Tenku-Bashi','Haneda-Kuko-T3',150,150,1.2],
+ ['KeikyuAirport','Tenku-Bashi','Haneda-Kuko-T1T2',180,180,3.2],
+ ['KeikyuAirport','Haneda-Kuko-T3','Haneda-Kuko-T1T2',150,150,2]
+ ])for(const [x,y] of [[a,b],[b,a]]){
+   const r=api.publishedFare([mr(line,x,y)],p);assert.equal(r.cash,cash,a+' '+b);assert.equal(r.ic,ic);assert.equal(r.items[0].distanceKm,km);
+ }
+ const ride=mr('Keikyu','Shinagawa','Yokohama');
+ for(const s of [undefined,plan('odpt.TrainType:Keikyu.Local',false),plan('odpt.TrainType:Keikyu.MorningWing'),plan('odpt.TrainType:Keikyu.Local',true)]) {
+   if(s&&s.times[0].dateVerified&&s.times[0].trainType.endsWith('.Local'))continue;
+   assert.equal(api.publishedFare([ride],s).cash,null);
+ }
+ assert.equal(api.publishedFare([ride],{complete:true,times:{0:{...p.times[0],passengerServiceName:'Evening Wing'}}}).cash,null);
+ assert.equal(api.publishedFare([mr('Keikyu','Kita-Shinagawa','Shin-Baba')],p).cash,null);
+});
+test('Keikyu branches use a single OD, dated through service or actual interchange and no duplicate airport add-on',()=>{
+ const p=plan('odpt.TrainType:Keikyu.RapidLimitedExpress');
+ const a=mr('Keikyu','Shinagawa','Keikyu-Kamata'),b=mr('KeikyuAirport','Keikyu-Kamata','Haneda-Kuko-T1T2');
+ const tx={type:'transfer',station:'Keikyu-Kamata',toStation:'Keikyu-Kamata',through:true};
+ const schedule={complete:true,times:{0:p.times[0],2:p.times[0]},connections:{1:{through:true}}};
+ const r=api.publishedFare([a,tx,b],schedule);assert.equal(r.cash,330);assert.equal(r.ic,327);assert.equal(r.items.length,1);assert.equal(r.items[0].distanceKm,14.5);
+ assert.equal(api.publishedFare([a,tx,b],{...schedule,connections:{}}).cash,null);
+ const seq=data.lines.Keikyu.stations;
+ const path=seq.slice(seq.indexOf('Shinagawa'),seq.indexOf('Keikyu-Kamata')+1).concat(data.lines.KeikyuAirport.stations.slice(1));
+ const merged={...a,toStation:b.toStation,arrivalLineId:'KeikyuAirport',sourceLineIds:['Keikyu','KeikyuAirport'],servicePath:path};
+ assert.equal(api.publishedFare([merged],p).cash,330);
+ assert.equal(api.publishedFare([{...merged,servicePath:['Shinagawa','Keikyu-Kamata','Haneda-Kuko-T1T2']}],p).cash,null);
+ for(const [line,join,dest,cash,ic] of [
+ ['Daishi_Keikyu','Keikyu-Kawasaki','Kojima_Shinden',320,313],
+ ['KeikyuZushi','Kanazawa-Hakkei','Zushi-Hayama',620,620],
+ ['KeikyuKurihama','Horinouchi','Misasaki-Guchi',740,740]
+ ]){
+   const r=api.publishedFare([mr('Keikyu','Shinagawa',join),{type:'transfer',station:join},mr(line,join,dest)],schedule);
+   assert.equal(r.cash,cash);assert.equal(r.ic,ic);
+ }
+});
+test('Published Haneda Daimon connection keeps both operator fares and no obsolete airport discount',()=>{
+ const p=plan('odpt.TrainType:Keikyu.Express');
+ const legs=[mr('KeikyuAirport','Haneda-Kuko-T1T2','Keikyu-Kamata'),{type:'transfer',station:'Keikyu-Kamata',through:true},mr('Keikyu','Keikyu-Kamata','Sengakuji'),{type:'transfer',station:'Sengakuji',through:true},mr('Asakusa','Sengakuji','Daimon')];
+ const s={complete:true,times:{0:p.times[0],2:p.times[0],4:p.times[0]},connections:{1:{through:true},3:{through:true}}};
+ const r=api.publishedFare(legs,s);assert.equal(r.cash,550);assert.equal(r.ic,541);assert.equal(r.discount,0);assert.equal(r.items[0].cash,370);assert.equal(r.items[1].cash,180);
+ assert.equal(api.publishedFare(legs,{...s,connections:{1:{through:true}}}).cash,null);
+ assert.equal(api.publishedFare([...legs.slice(0,-1),mr('Asakusa','Sengakuji','Mita')],s).cash,null);
+ const reverse=legs.slice().reverse().map(v=>v.type==='ride'?{...v,fromStation:v.toStation,toStation:v.fromStation}:v);
+ assert.equal(api.publishedFare(reverse,s).ic,541);
+});

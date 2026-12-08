@@ -1152,9 +1152,130 @@
       service:morning?'Morning Liner':'Evening Liner',fareRoute:'main',
       source:KEISEI_COMMUTER_LINER_SOURCE,baseSource:baseSource,checkedOn:'2026-12-08'};
   }
+  // Official 2023-10-01 adult cash/IC matrix rows plus current major OD table.
+  // The three complete origin rows are transcribed independently for cash/IC.
+  // Do not extrapolate untranscribed OD cells from operating distance.
+  var KEIKYU_STATIONS=["Sengakuji","Shinagawa","Kita-Shinagawa","Shin-Baba","Aomono-Yokocho","Samezu","Tachiaigawa","Omori-Kaigan","Heiwajima","Omorimachi","Umayabashi","Keikyu-Kamata","Zoshiki","Rokugodote","Keikyu-Kawasaki","Hatchonawate","Tsurumi-Ichiba","Keikyu-Tsurumi","Kagetsu-Soji-ji","Namamugi","Keikyu-Shin-Koyasu","Koyasu","Kanagawa-Shimmachi","Keikyu-Higashi-Kanagawa","Kanagawa","Yokohama","Tobe","Hinodecho","Koganecho","Minami-Ota","Idogaya","Gumyoji","Kamiooka","Byobugaura","Sugita","Keikyu-Tomioka","Nokendai","Kanazawa-Bunko","Kanazawa-Hakkei","Oppama","Keikyu-Taura","Anjinzuka","Hemi","Shioiri","Yokosuka-Chuo","Kenritsu-Daigaku","Horinouchi","Keikyu-Otsu","Mabori-Kaigan","Uraga","Kokuji","Daitori","Anamori-Inari","Tenku-Bashi","Haneda-Kuko-T3","Haneda-Kuko-T1T2","Minatocho","Suzukimachi","Kawasaki_Daishi","Higashi-Monzen","Daishi_Bashi","Kojima_Shinden","Mutsuura","Jinmuji","Zushi-Hayama","Shin-Otsu","Kita-Kurihama","Keikyu-Kurihama","YRP-Nohbi","Keikyu-Nagasawa","Tsukui-Hama","Miura-Kaigan","Misasaki-Guchi"];
+  var KEIKYU_KM10=[0,12,19,26,34,39,47,60,69,77,84,92,106,118,130,143,150,165,173,181,195,205,212,217,227,234,246,260,268,277,289,303,320,342,355,379,386,407,421,440,457,483,494,504,511,523,535,543,554,567,101,111,118,125,137,157,142,150,155,162,168,175,434,462,480,543,552,580,607,620,632,647,669];
+  var KEIKYU_SEQ={"Keikyu":["Sengakuji","Shinagawa","Kita-Shinagawa","Shin-Baba","Aomono-Yokocho","Samezu","Tachiaigawa","Omori-Kaigan","Heiwajima","Omorimachi","Umayabashi","Keikyu-Kamata","Zoshiki","Rokugodote","Keikyu-Kawasaki","Hatchonawate","Tsurumi-Ichiba","Keikyu-Tsurumi","Kagetsu-Soji-ji","Namamugi","Keikyu-Shin-Koyasu","Koyasu","Kanagawa-Shimmachi","Keikyu-Higashi-Kanagawa","Kanagawa","Yokohama","Tobe","Hinodecho","Koganecho","Minami-Ota","Idogaya","Gumyoji","Kamiooka","Byobugaura","Sugita","Keikyu-Tomioka","Nokendai","Kanazawa-Bunko","Kanazawa-Hakkei","Oppama","Keikyu-Taura","Anjinzuka","Hemi","Shioiri","Yokosuka-Chuo","Kenritsu-Daigaku","Horinouchi","Keikyu-Otsu","Mabori-Kaigan","Uraga"],"KeikyuAirport":["Keikyu-Kamata","Kokuji","Daitori","Anamori-Inari","Tenku-Bashi","Haneda-Kuko-T3","Haneda-Kuko-T1T2"],"Daishi_Keikyu":["Keikyu-Kawasaki","Minatocho","Suzukimachi","Kawasaki_Daishi","Higashi-Monzen","Daishi_Bashi","Kojima_Shinden"],"KeikyuZushi":["Kanazawa-Hakkei","Mutsuura","Jinmuji","Zushi-Hayama"],"KeikyuKurihama":["Horinouchi","Shin-Otsu","Kita-Kurihama","Keikyu-Kurihama","YRP-Nohbi","Keikyu-Nagasawa","Tsukui-Hama","Miura-Kaigan","Misasaki-Guchi"]};
+  var KEIKYU_OD=[["Sengakuji","Shinagawa",150,150],["Sengakuji","Kita-Shinagawa",150,150],["Sengakuji","Shin-Baba",150,150],["Sengakuji","Aomono-Yokocho",180,180],["Sengakuji","Samezu",180,180],["Sengakuji","Tachiaigawa",180,180],["Sengakuji","Omori-Kaigan",180,180],["Sengakuji","Heiwajima",230,228],["Sengakuji","Omorimachi",230,228],["Sengakuji","Umayabashi",230,228],["Sengakuji","Keikyu-Kamata",230,228],["Sengakuji","Zoshiki",280,277],["Sengakuji","Rokugodote",280,277],["Sengakuji","Keikyu-Kawasaki",280,277],["Sengakuji","Hatchonawate",280,277],["Sengakuji","Tsurumi-Ichiba",280,277],["Sengakuji","Keikyu-Tsurumi",320,313],["Sengakuji","Kagetsu-Soji-ji",320,313],["Sengakuji","Namamugi",320,313],["Sengakuji","Keikyu-Shin-Koyasu",320,313],["Sengakuji","Koyasu",350,347],["Sengakuji","Kanagawa-Shimmachi",350,347],["Sengakuji","Keikyu-Higashi-Kanagawa",350,347],["Sengakuji","Kanagawa",350,347],["Sengakuji","Yokohama",350,347],["Sengakuji","Tobe",350,347],["Sengakuji","Hinodecho",410,403],["Sengakuji","Koganecho",410,403],["Sengakuji","Minami-Ota",410,403],["Sengakuji","Idogaya",410,403],["Sengakuji","Gumyoji",460,455],["Sengakuji","Kamiooka",460,455],["Sengakuji","Byobugaura",460,455],["Sengakuji","Sugita",510,510],["Sengakuji","Keikyu-Tomioka",510,510],["Sengakuji","Nokendai",510,510],["Sengakuji","Kanazawa-Bunko",570,566],["Sengakuji","Kanazawa-Hakkei",570,566],["Sengakuji","Oppama",570,566],["Sengakuji","Keikyu-Taura",620,620],["Sengakuji","Anjinzuka",620,620],["Sengakuji","Hemi",620,620],["Sengakuji","Shioiri",670,667],["Sengakuji","Yokosuka-Chuo",670,667],["Sengakuji","Kenritsu-Daigaku",670,667],["Sengakuji","Horinouchi",670,667],["Sengakuji","Keikyu-Otsu",670,667],["Sengakuji","Mabori-Kaigan",710,710],["Sengakuji","Uraga",710,710],["Sengakuji","Kokuji",280,277],["Sengakuji","Daitori",280,277],["Sengakuji","Anamori-Inari",280,277],["Sengakuji","Tenku-Bashi",280,277],["Sengakuji","Haneda-Kuko-T3",330,327],["Sengakuji","Haneda-Kuko-T1T2",370,363],["Sengakuji","Minatocho",280,277],["Sengakuji","Suzukimachi",280,277],["Sengakuji","Kawasaki_Daishi",320,313],["Sengakuji","Higashi-Monzen",320,313],["Sengakuji","Daishi_Bashi",320,313],["Sengakuji","Kojima_Shinden",320,313],["Sengakuji","Mutsuura",570,566],["Sengakuji","Jinmuji",620,620],["Sengakuji","Zushi-Hayama",620,620],["Sengakuji","Shin-Otsu",670,667],["Sengakuji","Kita-Kurihama",710,710],["Sengakuji","Keikyu-Kurihama",710,710],["Sengakuji","YRP-Nohbi",740,740],["Sengakuji","Keikyu-Nagasawa",740,740],["Sengakuji","Tsukui-Hama",740,740],["Sengakuji","Miura-Kaigan",740,740],["Sengakuji","Misasaki-Guchi",740,740],["Shinagawa","Kita-Shinagawa",150,150],["Shinagawa","Shin-Baba",150,150],["Shinagawa","Aomono-Yokocho",150,150],["Shinagawa","Samezu",150,150],["Shinagawa","Tachiaigawa",180,180],["Shinagawa","Omori-Kaigan",180,180],["Shinagawa","Heiwajima",180,180],["Shinagawa","Omorimachi",230,228],["Shinagawa","Umayabashi",230,228],["Shinagawa","Keikyu-Kamata",230,228],["Shinagawa","Zoshiki",230,228],["Shinagawa","Rokugodote",240,240],["Shinagawa","Keikyu-Kawasaki",240,240],["Shinagawa","Hatchonawate",280,277],["Shinagawa","Tsurumi-Ichiba",280,277],["Shinagawa","Keikyu-Tsurumi",320,313],["Shinagawa","Kagetsu-Soji-ji",320,313],["Shinagawa","Namamugi",320,313],["Shinagawa","Keikyu-Shin-Koyasu",320,313],["Shinagawa","Koyasu",320,313],["Shinagawa","Kanagawa-Shimmachi",320,313],["Shinagawa","Keikyu-Higashi-Kanagawa",320,313],["Shinagawa","Kanagawa",320,313],["Shinagawa","Yokohama",320,313],["Shinagawa","Tobe",350,347],["Shinagawa","Hinodecho",350,347],["Shinagawa","Koganecho",410,403],["Shinagawa","Minami-Ota",410,403],["Shinagawa","Idogaya",410,403],["Shinagawa","Gumyoji",410,403],["Shinagawa","Kamiooka",460,455],["Shinagawa","Byobugaura",460,455],["Shinagawa","Sugita",460,455],["Shinagawa","Keikyu-Tomioka",510,510],["Shinagawa","Nokendai",510,510],["Shinagawa","Kanazawa-Bunko",510,510],["Shinagawa","Kanazawa-Hakkei",570,566],["Shinagawa","Oppama",570,566],["Shinagawa","Keikyu-Taura",570,566],["Shinagawa","Anjinzuka",620,620],["Shinagawa","Hemi",620,620],["Shinagawa","Shioiri",620,620],["Shinagawa","Yokosuka-Chuo",620,620],["Shinagawa","Kenritsu-Daigaku",670,667],["Shinagawa","Horinouchi",670,667],["Shinagawa","Keikyu-Otsu",670,667],["Shinagawa","Mabori-Kaigan",670,667],["Shinagawa","Uraga",710,710],["Shinagawa","Kokuji",230,228],["Shinagawa","Daitori",230,228],["Shinagawa","Anamori-Inari",280,277],["Shinagawa","Tenku-Bashi",280,277],["Shinagawa","Haneda-Kuko-T3",330,327],["Shinagawa","Haneda-Kuko-T1T2",330,327],["Shinagawa","Minatocho",280,277],["Shinagawa","Suzukimachi",280,277],["Shinagawa","Kawasaki_Daishi",280,277],["Shinagawa","Higashi-Monzen",280,277],["Shinagawa","Daishi_Bashi",320,313],["Shinagawa","Kojima_Shinden",320,313],["Shinagawa","Mutsuura",570,566],["Shinagawa","Jinmuji",570,566],["Shinagawa","Zushi-Hayama",620,620],["Shinagawa","Shin-Otsu",670,667],["Shinagawa","Kita-Kurihama",670,667],["Shinagawa","Keikyu-Kurihama",710,710],["Shinagawa","YRP-Nohbi",710,710],["Shinagawa","Keikyu-Nagasawa",740,740],["Shinagawa","Tsukui-Hama",740,740],["Shinagawa","Miura-Kaigan",740,740],["Shinagawa","Misasaki-Guchi",740,740],["Keikyu-Kamata","Zoshiki",150,150],["Keikyu-Kamata","Rokugodote",150,150],["Keikyu-Kamata","Keikyu-Kawasaki",180,180],["Keikyu-Kamata","Hatchonawate",180,180],["Keikyu-Kamata","Tsurumi-Ichiba",180,180],["Keikyu-Kamata","Keikyu-Tsurumi",230,228],["Keikyu-Kamata","Kagetsu-Soji-ji",230,228],["Keikyu-Kamata","Namamugi",230,228],["Keikyu-Kamata","Keikyu-Shin-Koyasu",280,277],["Keikyu-Kamata","Koyasu",280,277],["Keikyu-Kamata","Kanagawa-Shimmachi",280,277],["Keikyu-Kamata","Keikyu-Higashi-Kanagawa",280,277],["Keikyu-Kamata","Kanagawa",280,277],["Keikyu-Kamata","Yokohama",320,313],["Keikyu-Kamata","Tobe",320,313],["Keikyu-Kamata","Hinodecho",320,313],["Keikyu-Kamata","Koganecho",320,313],["Keikyu-Kamata","Minami-Ota",320,313],["Keikyu-Kamata","Idogaya",350,347],["Keikyu-Kamata","Gumyoji",350,347],["Keikyu-Kamata","Kamiooka",350,347],["Keikyu-Kamata","Byobugaura",410,403],["Keikyu-Kamata","Sugita",410,403],["Keikyu-Kamata","Keikyu-Tomioka",410,403],["Keikyu-Kamata","Nokendai",460,455],["Keikyu-Kamata","Kanazawa-Bunko",460,455],["Keikyu-Kamata","Kanazawa-Hakkei",460,455],["Keikyu-Kamata","Oppama",510,510],["Keikyu-Kamata","Keikyu-Taura",510,510],["Keikyu-Kamata","Anjinzuka",510,510],["Keikyu-Kamata","Hemi",570,566],["Keikyu-Kamata","Shioiri",570,566],["Keikyu-Kamata","Yokosuka-Chuo",570,566],["Keikyu-Kamata","Kenritsu-Daigaku",570,566],["Keikyu-Kamata","Horinouchi",570,566],["Keikyu-Kamata","Keikyu-Otsu",620,620],["Keikyu-Kamata","Mabori-Kaigan",620,620],["Keikyu-Kamata","Uraga",620,620],["Keikyu-Kamata","Kokuji",150,150],["Keikyu-Kamata","Daitori",150,150],["Keikyu-Kamata","Anamori-Inari",150,150],["Keikyu-Kamata","Tenku-Bashi",180,180],["Keikyu-Kamata","Haneda-Kuko-T3",230,230],["Keikyu-Kamata","Haneda-Kuko-T1T2",280,278],["Keikyu-Kamata","Minatocho",180,180],["Keikyu-Kamata","Suzukimachi",180,180],["Keikyu-Kamata","Kawasaki_Daishi",230,228],["Keikyu-Kamata","Higashi-Monzen",230,228],["Keikyu-Kamata","Daishi_Bashi",230,228],["Keikyu-Kamata","Kojima_Shinden",230,228],["Keikyu-Kamata","Mutsuura",460,455],["Keikyu-Kamata","Jinmuji",510,510],["Keikyu-Kamata","Zushi-Hayama",510,510],["Keikyu-Kamata","Shin-Otsu",620,620],["Keikyu-Kamata","Kita-Kurihama",620,620],["Keikyu-Kamata","Keikyu-Kurihama",620,620],["Keikyu-Kamata","YRP-Nohbi",670,667],["Keikyu-Kamata","Keikyu-Nagasawa",670,667],["Keikyu-Kamata","Tsukui-Hama",670,667],["Keikyu-Kamata","Miura-Kaigan",710,710],["Keikyu-Kamata","Misasaki-Guchi",710,710],["Haneda-Kuko-T1T2","Keikyu-Kawasaki",330,327],["Haneda-Kuko-T1T2","Yokohama",400,397],["Haneda-Kuko-T1T2","Kamiooka",460,453],["Haneda-Kuko-T1T2","Kanazawa-Bunko",560,560],["Haneda-Kuko-T1T2","Yokosuka-Chuo",670,670],["Haneda-Kuko-T1T2","Misasaki-Guchi",790,790],["Keikyu-Kawasaki","Yokohama",240,240],["Keikyu-Kawasaki","Kamiooka",320,313],["Keikyu-Kawasaki","Kanazawa-Bunko",410,403],["Keikyu-Kawasaki","Yokosuka-Chuo",510,510],["Keikyu-Kawasaki","Misasaki-Guchi",670,667],["Yokohama","Kamiooka",230,228],["Yokohama","Kanazawa-Bunko",320,313],["Yokohama","Yokosuka-Chuo",410,403],["Yokohama","Misasaki-Guchi",570,566],["Kamiooka","Kanazawa-Bunko",230,228],["Kamiooka","Yokosuka-Chuo",320,313],["Kamiooka","Misasaki-Guchi",460,455],["Kanazawa-Bunko","Yokosuka-Chuo",280,277],["Kanazawa-Bunko","Misasaki-Guchi",410,403],["Yokosuka-Chuo","Misasaki-Guchi",320,313],["Tenku-Bashi","Haneda-Kuko-T3",150,150],["Tenku-Bashi","Haneda-Kuko-T1T2",180,180],["Haneda-Kuko-T3","Haneda-Kuko-T1T2",150,150]];
+  var KEIKYU_INDEX=new Map(KEIKYU_OD.map(function(r){return [odKey(r[0],r[1]),r];}));
+  var KEIKYU_CASH_SOURCE='https://www.keikyu.co.jp/ride/ticket/pdf/tetsudoueigyou_14.pdf';
+  var KEIKYU_IC_SOURCE='https://www.keikyu.co.jp/ride/ticket/pdf/tetsudoueigyou_15.pdf';
+  var KEIKYU_KM_SOURCE='https://www.keikyu.co.jp/ride/ticket/pdf/tetsudoueigyou_20.pdf';
+  var KEIKYU_BRANCHES={KeikyuAirport:'Keikyu-Kamata',Daishi_Keikyu:'Keikyu-Kawasaki',KeikyuZushi:'Kanazawa-Hakkei',KeikyuKurihama:'Horinouchi'};
+  function keikyuJoin(a,b){
+    if(a==='Keikyu')return KEIKYU_BRANCHES[b]||null;
+    if(b==='Keikyu')return KEIKYU_BRANCHES[a]||null;
+    return null;
+  }
+  function keikyuOrdinaryHit(hit,s){
+    return !!(hit&&hit.dateVerified===true&&
+      /^odpt\.TrainType:(?:Keikyu|Toei|Keisei|Hokuso)\.(?:Local|Rapid|Express|AirportExpress|LimitedExpress|RapidLimitedExpress|AirportRapidLimitedExpress|AirportLimitedExpress|AccessExpress|CommuterLimitedExpress)$/.test(hit.trainType||'')&&
+      !/wing|ウィング|ウイング|liner|ライナー|reserved|座席指定/i.test([s.trainType,s.passengerServiceName,s.serviceName,hit.passengerServiceName,hit.serviceName].filter(Boolean).join(' ')));
+  }
+  function keikyuPathOn(id,a,b){
+    var db=window.RailwayDB,line=db&&db.getLine&&db.getLine(id),seq=KEIKYU_SEQ[id];
+    if(!line||line.operator!=='Keikyu'||!seq||!Array.isArray(line.stations)||
+      seq.length!==line.stations.length||!seq.every(function(st,i){return st===line.stations[i];}))return null;
+    var x=seq.indexOf(a),y=seq.indexOf(b);
+    if(x<0||y<0||x===y)return null;
+    var p=seq.slice(Math.min(x,y),Math.max(x,y)+1);
+    if(x>y)p.reverse();
+    if((line.topologyBreaks||[]).some(function(e){return p.some(function(st,i){return (e.from===st&&e.to===p[i+1])||(e.to===st&&e.from===p[i+1]);});}))return null;
+    return p;
+  }
+  function keikyuOrdinaryFare(segments,schedule){
+    if(!schedule||schedule.complete!==true)return null;
+    var rides=segments.map(function(s,i){return {s:s,i:i};}).filter(function(v){return v.s&&v.s.type==='ride';});
+    if(!rides.length)return null;
+    var first=rides[0],last=rides[rides.length-1],seen=new Set(),previous=null,km10=0;
+    if(segments.some(function(s,i){return !s||(s.type!=='ride'&&(s.type!=='transfer'||
+      (s.endpointWalk?!((i===0&&s.endpointWalk==='start')||(i===segments.length-1&&s.endpointWalk==='end')):
+      i<=first.i||i>=last.i)));}))return null;
+    for(var n=0;n<rides.length;n++){
+      var v=rides[n],s=v.s,hit=schedule.times&&schedule.times[v.i],ids=s.sourceLineIds||[s.lineId];
+      if(!keikyuOrdinaryHit(hit,s)||!Array.isArray(ids)||!ids.length||ids[0]!==s.lineId||
+        new Set(ids).size!==ids.length||s.stationPath)return null;
+      if(n){
+        var tx=segments[v.i-1],prev=previous.s,pid=prev.arrivalLineId||prev.lineId;
+        if(v.i!==previous.i+2||!tx||tx.type!=='transfer'||tx.walking||tx.endpointWalk||tx.reboard||
+          prev.toStation!==s.fromStation||tx.station!==s.fromStation||(tx.toStation||tx.station)!==s.fromStation||
+          (pid!==s.lineId&&keikyuJoin(pid,s.lineId)!==s.fromStation)||
+          (tx.through&&!(schedule.connections&&schedule.connections[v.i-1]&&schedule.connections[v.i-1].through===true)))return null;
+      }
+      var path=[],cursor=s.fromStation;
+      if(ids.length===1){
+        if(s.arrivalLineId||s.servicePath)return null;
+        path=keikyuPathOn(ids[0],cursor,s.toStation);
+        if(!path)return null;
+      }else{
+        if(s.arrivalLineId!==ids[ids.length-1]||!Array.isArray(s.servicePath))return null;
+        for(var j=0;j<ids.length;j++){
+          var end=j===ids.length-1?s.toStation:keikyuJoin(ids[j],ids[j+1]);
+          if(!end)return null;
+          var part=keikyuPathOn(ids[j],cursor,end);
+          if(!part)return null;
+          path=path.concat(j?part.slice(1):part);cursor=end;
+        }
+        if(path.length!==s.servicePath.length||!path.every(function(st,i){return st===s.servicePath[i];}))return null;
+      }
+      for(var k=0;k<path.length;k++){
+        if(k){km10+=Math.abs(KEIKYU_KM10[KEIKYU_STATIONS.indexOf(path[k])]-KEIKYU_KM10[KEIKYU_STATIONS.indexOf(path[k-1])]);}
+        if(n&&k===0)continue;
+        if(seen.has(path[k]))return null;seen.add(path[k]);
+      }
+      previous=v;
+    }
+    var r=KEIKYU_INDEX.get(odKey(first.s.fromStation,last.s.toStation));
+    if(!r)return null;
+    return {segmentIndex:first.i,segmentIndices:rides.map(function(v){return v.i;}),lineId:first.s.lineId,operator:'Keikyu',
+      cash:r[2],ic:r[3],distanceKm:km10/10,source:KEIKYU_CASH_SOURCE,icSource:KEIKYU_IC_SOURCE,
+      distanceSource:KEIKYU_KM_SOURCE,effectiveFrom:'2023-10-01',checkedOn:'2026-12-08'};
+  }
+  // First independently published airport connection OD. Airport
+  // connection special discount was abolished 2023-10-01. Do not extend
+  // the example to unknown OD or other companies.
+  function keikyuToeiAirportFare(segments,schedule){
+    if(!schedule||schedule.complete!==true)return null;
+    var rides=segments.map(function(s,i){return {s:s,i:i};}).filter(function(v){return v.s&&v.s.type==='ride';});
+    if(rides.length<2)return null;
+    var from=rides[0].s.fromStation,to=rides[rides.length-1].s.toStation;
+    if(odKey(from,to)!==odKey('Haneda-Kuko-T1T2','Daimon'))return null;
+    var airportFirst=from==='Haneda-Kuko-T1T2';
+    var boundary=rides.findIndex(function(v){return airportFirst?v.s.lineId==='Asakusa':v.s.lineId!=='Asakusa';});
+    if(boundary<1)return null;
+    var prev=rides[boundary-1],next=rides[boundary],index=prev.i+1,tx=segments[index];
+    if(next.i!==index+1||!tx||tx.type!=='transfer'||tx.walking||tx.endpointWalk||tx.reboard||
+      tx.station!=='Sengakuji'||(tx.toStation||tx.station)!=='Sengakuji'||
+      prev.s.toStation!=='Sengakuji'||next.s.fromStation!=='Sengakuji'||
+      (tx.through&&!(schedule.connections&&schedule.connections[index]&&schedule.connections[index].through===true)))return null;
+    function part(start,end,isAirport){
+      var ss=segments.slice(start,end),times={},connections={};
+      for(var k=start;k<end;k++){
+        if(schedule.times&&schedule.times[k])times[k-start]=schedule.times[k];
+        if(schedule.connections&&schedule.connections[k])connections[k-start]=schedule.connections[k];
+      }
+      var sub=Object.assign({},schedule,{times:times,connections:connections});
+      if(!isAirport&&ss.some(function(s,i){return s.type==='ride'&&(s.lineId!=='Asakusa'||!keikyuOrdinaryHit(times[i],s));}))return null;
+      var item=isAirport?keikyuOrdinaryFare(ss,sub):toeiFare(ss,sub);
+      if(!item)return null;
+      item.segmentIndex+=start;item.segmentIndices=item.segmentIndices.map(function(i){return i+start;});
+      return item;
+    }
+    var a=part(0,index,airportFirst),b=part(index+1,segments.length,!airportFirst);
+    if(!a||!b||a.cash+b.cash!==550||a.ic+b.ic!==541)return null;
+    return {complete:true,cash:550,ic:541,items:[a,b],unknown:0,discount:0,
+      connectionStation:'Sengakuji',connectionSource:'https://www.keikyu.co.jp/visit/haneda-airport/access/pdf/access_guide.pdf#page=2',
+      ruleSource:'https://www.kotsu.metro.tokyo.jp/pickup_information/news/subway/2023/sub_p_2023051010972_h.html'};
+  }
   function publishedFare(segments,schedule) {
     var items=[], unknown=0, cash=0, ic=0;
     if(!Array.isArray(segments))return {complete:false,cash:null,ic:null,items:[],unknown:0};
+    var airport=keikyuToeiAirportFare(segments,schedule);
+    if(airport)return airport;
+    var keikyu=keikyuOrdinaryFare(segments,schedule);
+    if(keikyu)return {complete:true,cash:keikyu.cash,ic:keikyu.ic,items:[keikyu],unknown:0};
     var hokuso=hokusoFare(segments,schedule);
     if(hokuso)return {complete:true,cash:hokuso.cash,ic:hokuso.ic,items:[hokuso],unknown:0};
     var liner=commuterLinerFare(segments,schedule);
