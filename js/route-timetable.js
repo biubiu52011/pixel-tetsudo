@@ -82,6 +82,32 @@
       (/historical.reference/i.test(String(row._planSource||'')) ||
        /historical.source.number.not.current.verified/i.test(String(row._sqlTrainNumberVerification||'')));
   }
+  // Classify a source snapshot without claiming the number of absent trains.
+  function auditRows(rows,ctx){
+    var counts={rowCount:rows.length,historicalReferenceCount:0,wrongDateCount:0,
+      calendarMismatchCount:0,dateVerifiedRowCount:0,dateUnverifiedRowCount:0,invalidRowCount:0};
+    rows.forEach(function(row){
+      if(!row){counts.invalidRowCount++;return;}
+      if(isHistoricalReference(row)){counts.historicalReferenceCount++;return;}
+      if(row._serviceDate&&row._serviceDate!==ctx.date){counts.wrongDateCount++;return;}
+      var cal=String(row['odpt:calendar']||'').split(':').pop();
+      if(!row._serviceDate&&(!cal||ctx.calendars.indexOf(cal)<0)){counts.calendarMismatchCount++;return;}
+      if(row._timetableDateVerified===true&&row._serviceDate===ctx.date)counts.dateVerifiedRowCount++;
+      else counts.dateUnverifiedRowCount++;
+    });
+    return counts;
+  }
+  function coverageReason(c,sourceStates,choices){
+    if(choices.length)return choices.some(function(h){return h.dateVerified;})?'dated-candidate-found':'date-unverified-candidates-only';
+    if(c.rowCount&&c.rowCount===c.historicalReferenceCount)return 'historical-reference-only';
+    if(c.rowCount&&c.rowCount===c.wrongDateCount+c.calendarMismatchCount+c.historicalReferenceCount)return 'date-or-calendar-mismatch';
+    if(c.dateVerifiedRowCount)return 'no-matching-dated-stop-pair';
+    if(c.dateUnverifiedRowCount)return 'date-unverified-source-only';
+    if(sourceStates.some(function(s){return ['source-error','source-identity-mismatch','invalid-source','source-unavailable'].includes(s);}))return 'source-unavailable-or-error';
+    if(sourceStates.includes('calendar-unverified'))return 'calendar-unverified';
+    if(sourceStates.includes('adapter-rejected')||c.invalidRowCount)return 'adapter-rejected';
+    return 'no-source-rows';
+  }
   function passengerServiceLabel(row) {
     const type=String(row['odpt:trainType']||'').split('.').pop();
     const names={Skyliner:'スカイライナー',Morningliner:'モーニングライナー',Eveningliner:'イブニングライナー',
@@ -344,7 +370,10 @@
         departurePlatformSource:b.platformSource||null};
     });
     return {times:{},platforms:platforms,connections:connections,downgrade:downgrade,
-      complete:false,reason:'no-service',serviceDate:ctx.date,diagnostics:diagnostics};
+      complete:false,reason:'no-service',serviceDate:ctx.date,diagnostics:diagnostics,
+      // Compatibility reason above is not evidence that the railway ran no trains.
+      noServiceConfirmed:false,coverageReason:diagnostics.some(function(d){return !d.candidateCount;})?
+        'segment-source-or-match-gap':'no-feasible-connection'};
   }
   function enrichSegments(segments, options) {
     var ctx=context(options), rides=[], transfers=[];
@@ -410,14 +439,18 @@
       });
       var diagnostics=rides.map(function(r,i){
         var ss=sources(r),source=ss[0].source;
-        var count=ss.reduce(function(n,v){return n+v.source.rows.length;},0);
-        var historical=ss.reduce(function(n,v){return n+v.source.rows.filter(isHistoricalReference).length;},0);
+        var sourceAudit=ss.map(function(v){return Object.assign({lineId:v.id,reason:v.source.reason,status:v.source.status||null},
+          auditRows(v.source.rows,ctx));});
+        var counts=auditRows([],ctx);
+        sourceAudit.forEach(function(a){Object.keys(counts).forEach(function(k){counts[k]+=a[k];});});
+        var count=counts.rowCount,historical=counts.historicalReferenceCount;
         return {segmentIndex:r.idx,lineId:r.seg.lineId,fromStation:r.seg.fromStation,
           toStation:r.seg.toStation,sourceStatus:ss.some(function(v){return v.source.reason==='loaded';})?'loaded':source.reason,
           rowCount:count,historicalReferenceCount:historical,candidateCount:choices[i].length,
           dateVerifiedCandidateCount:choices[i].filter(function(h){return h.dateVerified;}).length,
-          sources:ss.map(function(v){return {lineId:v.id,reason:v.source.reason,
-            rowCount:v.source.rows.length,status:v.source.status||null};}),
+          sources:sourceAudit,coverage:counts,
+          coverageReason:coverageReason(counts,sourceAudit.map(function(a){return a.reason;}),choices[i]),
+          missingTrainCount:null,
           reason:choices[i].length?'candidate-found':count>0&&count===historical?'historical-reference-only':
             count>0?'no-matching-stop-pair-or-calendar':source.reason};
       });
