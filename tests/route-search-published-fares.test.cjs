@@ -199,7 +199,12 @@ test('Meguro shared corridor charges the published identical tariff for either o
    assert.equal(r.cash,180);assert.equal(r.ic,178);assert.equal(r.items[0].sharedOperators.length,2);
  }
  assert.equal(api.publishedFare([mr('Mita','Meguro','Shirokane-Takanawa'),mr('Namboku','Shirokane-Takanawa','Azabu-Juban')]).cash,null);
- assert.equal(api.publishedFare([mr('Mita','Meguro','Mita')]).cash,null);
+ // Outside the shared corridor, the general Toei tariff is now supported;
+ // it must not be attributed to the shared-corridor exception.
+ const ordinary=api.publishedFare([mr('Mita','Meguro','Mita')]);
+ assert.equal(ordinary.cash,180);assert.equal(ordinary.ic,178);
+ assert.equal(ordinary.items[0].operator,'Toei');assert.equal(ordinary.items[0].sharedOperators,undefined);
+ assert.equal(api.publishedFare([mr('Mita','Meguro','Fake')]).cash,null);
 });
 
 test('Toei official distance tariffs cover four lines without using station-count estimates',()=>{
