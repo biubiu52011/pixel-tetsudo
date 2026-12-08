@@ -172,3 +172,32 @@ test('Metro topology correction keeps canonical data and generated files identic
  for(const id of ['Marunouchi','Chiyoda'])assert.ok(data.lines.Hibiya.transferStations.some(t=>t.station==='Kasumigaseki'&&t.lineId===id));
  for(const id of ['Yurakucho','Tozai','Oedo','ChuoSobuLocal'])assert.ok(data.lines.Namboku.transferStations.some(t=>t.station==='Iidabashi'&&t.lineId===id));
 });
+
+test('Metro published OD index is bidirectional and withholds conflicting records',()=>{
+ const x=api.buildMetroOdIndex({Ginza:[['Shibuya','Ginza',209],['Ginza','Shibuya',209],
+   ['Shibuya','Ginza',252],['Ginza','Shibuya',209],['Fake','Ginza',178]],
+   Marunouchi:[['Tokyo','Ginza',178],['Ginza','Tokyo',178]]});
+ const key=JSON.stringify(['Ginza','Shibuya']);
+ assert.equal(x.index.has(key),false);assert.equal(x.conflicts.has(key),true);
+ assert.equal(x.index.size,1);assert.equal(x.index.get(JSON.stringify(['Ginza','Tokyo'])).ic,178);
+ const journey=[mr('Ginza','Shibuya','Akasaka-mitsuke'),{type:'transfer',station:'Akasaka-mitsuke'},mr('Marunouchi','Akasaka-mitsuke','Ginza')];
+ const r=api.publishedFare(journey);assert.equal(r.complete,true);assert.equal(r.cash,210);assert.equal(r.ic,209);
+});
+test('Metro timed gate interchange accepts only official pairs with dated exact arrival and at most 60 minutes',()=>{
+ const a=mr('Ginza','Shimbashi','Toranomon'),b=mr('Hibiya','Toranomon-Hills','Roppongi');
+ const tx={type:'transfer',station:'Toranomon',toStation:'Toranomon-Hills',walking:true};
+ const journey=[a,tx,b];
+ function schedule(gap,verified=true,actual=true){return {complete:true,times:{0:{arrMin:720,dateVerified:verified,arrivalClockConfirmed:actual},2:{depMin:720+gap,dateVerified:true}}};}
+ assert.equal(api.publishedFare(journey,schedule(60)).cash,180);
+ for(const s of [undefined,schedule(61),schedule(-1),schedule(30,false),schedule(30,true,false)])assert.equal(api.publishedFare(journey,s).cash,null);
+ assert.equal(api.publishedFare([a,{...tx,toStation:'Kamiyacho'},mr('Hibiya','Kamiyacho','Roppongi')],schedule(20)).cash,null);
+});
+test('Meguro shared corridor charges the published identical tariff for either operator',()=>{
+ const ids=['Meguro','Shirokanedai','Shirokane-Takanawa'];
+ for(const line of ['Namboku','Mita'])for(const a of ids)for(const b of ids){
+   if(a===b)continue;const r=api.publishedFare([mr(line,a,b)]);
+   assert.equal(r.cash,180);assert.equal(r.ic,178);assert.equal(r.items[0].sharedOperators.length,2);
+ }
+ assert.equal(api.publishedFare([mr('Mita','Meguro','Shirokane-Takanawa'),mr('Namboku','Shirokane-Takanawa','Azabu-Juban')]).cash,null);
+ assert.equal(api.publishedFare([mr('Mita','Meguro','Mita')]).cash,null);
+});

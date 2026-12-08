@@ -542,6 +542,85 @@
     'Akasaka-mitsuke':['Ginza','Marunouchi'],'Ginza':['Ginza','Marunouchi'],
     'Nihombashi':['Ginza','Tozai'],'Kudanshita':['Hanzomon','Tozai']
   };
+  // A station-pair index, not a distance estimate. Contradictory published
+  // rows are withheld. The complete annex 2 payload is not yet available.
+  var METRO_CASH_BY_IC=Object.freeze({155:160,178:180,209:210,252:260,293:300,324:330});
+  function odKey(a,b){return JSON.stringify([a,b].sort());}
+  function buildMetroOdIndex(rowsByLine){
+    var index=new Map(),conflicts=new Set();
+    Object.keys(rowsByLine).forEach(function(id){
+      var table=METRO_KM[id];
+      if(!table||!Array.isArray(rowsByLine[id]))return;
+      rowsByLine[id].forEach(function(row){
+        if(!Array.isArray(row)||row.length!==3||row[0]===row[1]||
+           !table.stations.includes(row[0])||!table.stations.includes(row[1])||
+           !Object.prototype.hasOwnProperty.call(METRO_CASH_BY_IC,row[2]))return;
+        var k=odKey(row[0],row[1]),old=index.get(k);
+        if(old&&old.ic!==row[2]){conflicts.add(k);index.delete(k);return;}
+        if(!conflicts.has(k))index.set(k,{cash:METRO_CASH_BY_IC[row[2]],ic:row[2]});
+      });
+    });
+    return {index:index,conflicts:conflicts};
+  }
+  var METRO_OD_INDEX=buildMetroOdIndex(METRO_OD);
+  function metroBand(km10){
+    return km10>0&&km10<=60?178:km10<=110&&km10>60?209:
+      km10<=190&&km10>110?252:km10<=270&&km10>190?293:
+      km10<=400&&km10>270?324:null;
+  }
+  // Metro ordinary ticket guide: these interchanges may require exiting
+  // and re-entering via the designated gate within 60 minutes.
+  // The full scheduled arrival-to-departure interval is a conservative
+  // upper bound, not a guessed gate-to-gate walking time.
+  var METRO_TIMED_TRANSFERS=[
+    ['Ueno','Ginza','Ueno','Hibiya'],
+    ['Mitsukoshimae','Ginza','Mitsukoshimae','Hanzomon'],
+    ['Iidabashi','Tozai','Iidabashi','Yurakucho'],
+    ['Iidabashi','Tozai','Iidabashi','Namboku'],
+    ['Ikebukuro','Marunouchi','Ikebukuro','Fukutoshin'],
+    ['Ikebukuro','Marunouchi','Ikebukuro','Yurakucho'],
+    ['Ikebukuro','Yurakucho','Ikebukuro','Fukutoshin'],
+    ['Shibuya','Ginza','Shibuya','Fukutoshin'],
+    ['Shinjuku-Sanchome','Marunouchi','Shinjuku-Sanchome','Fukutoshin'],
+    ['Hibiya','Hibiya','Yurakucho','Yurakucho'],
+    ['Hibiya','Chiyoda','Yurakucho','Yurakucho'],
+    ['Awajicho','Marunouchi','Shin-Ochanomizu','Chiyoda'],
+    ['Ueno-Hirokoji','Ginza','Naka-Okachimachi','Hibiya'],
+    ['Ningyocho','Hibiya','Suitengumae','Hanzomon'],
+    ['Tsukiji','Hibiya','Shin-Tomicho','Yurakucho'],
+    ['Ginza','Ginza','Ginza-Itchome','Yurakucho'],
+    ['Ginza','Marunouchi','Ginza-Itchome','Yurakucho'],
+    ['Ginza','Hibiya','Ginza-Itchome','Yurakucho'],
+    ['Toranomon','Ginza','Toranomon-Hills','Hibiya']
+  ];
+  function metroTimedTransfer(prev,next,schedule){
+    var a=prev.s,b=next.s,one=[a.toStation,a.lineId],two=[b.fromStation,b.lineId];
+    if(!METRO_TIMED_TRANSFERS.some(function(r){
+      return (r[0]===one[0]&&r[1]===one[1]&&r[2]===two[0]&&r[3]===two[1])||
+        (r[2]===one[0]&&r[3]===one[1]&&r[0]===two[0]&&r[1]===two[1]);
+    }))return false;
+    var p=schedule&&schedule.complete===true&&schedule.times&&schedule.times[prev.i];
+    var q=schedule&&schedule.complete===true&&schedule.times&&schedule.times[next.i];
+    if(!p||!q||p.dateVerified!==true||q.dateVerified!==true||p.arrivalClockConfirmed!==true||
+       !Number.isFinite(p.arrMin)||!Number.isFinite(q.depMin))return false;
+    var gap=q.depMin-p.arrMin;
+    return gap>=0&&gap<=60;
+  }
+  function sharedMeguroFare(segments){
+    var rides=segments.map(function(s,i){return {s:s,i:i};}).filter(function(v){return v.s&&v.s.type==='ride';});
+    if(rides.length!==1)return null;
+    var v=rides[0],s=v.s,db=window.RailwayDB,line=db&&db.getLine&&db.getLine(s.lineId);
+    var stations=['Meguro','Shirokanedai','Shirokane-Takanawa'];
+    if(!line||!Array.isArray(line.stations)||
+       !((s.lineId==='Mita'&&line.operator==='Toei')||(s.lineId==='Namboku'&&line.operator==='TokyoMetro'))||
+       !stations.includes(s.fromStation)||!stations.includes(s.toStation)||s.fromStation===s.toStation||
+       !stations.every(function(id){return line.stations.includes(id);})||
+       s.arrivalLineId||s.servicePath||(s.sourceLineIds&&(s.sourceLineIds.length!==1||s.sourceLineIds[0]!==s.lineId))||
+       segments.some(function(t,i){return i!==v.i&&(!t||t.type!=='transfer'||
+         !((i===0&&t.endpointWalk==='start')||(i===segments.length-1&&t.endpointWalk==='end')));}))return null;
+    return {segmentIndex:v.i,lineId:s.lineId,cash:180,ic:178,sharedOperators:['TokyoMetro','Toei'],
+      source:'https://www.tokyometro.jp/ticket/particularcase/meguro_shiroganetakanawa/index.html',checkedOn:'2026-12-08'};
+  }
   function metroFare(segments,schedule){
     var db=window.RailwayDB;if(!db||!db.getLine)return null;
     var rides=segments.map(function(s,i){return {s:s,i:i};}).filter(function(v){return v.s&&v.s.type==='ride';});
@@ -577,10 +656,12 @@
       if(a<0||b<0||a===b)return null;
       if(n){
         var prev=rides[n-1],tx=segments[v.i-1],allowed=METRO_INTERCHANGE[s.fromStation];
-        if(v.i!==prev.i+2||!tx||tx.type!=='transfer'||tx.through||tx.endpointWalk||tx.walking||
+        if(v.i!==prev.i+2||!tx||tx.type!=='transfer'||tx.through||tx.endpointWalk||
           tx.station!==prev.s.toStation||(tx.toStation||tx.station)!==s.fromStation||
-          prev.s.toStation!==s.fromStation||prev.s.lineId===s.lineId||
-          !allowed||!allowed.includes(prev.s.lineId)||!allowed.includes(s.lineId))return null;
+          prev.s.lineId===s.lineId)return null;
+        var inGate=!tx.walking&&prev.s.toStation===s.fromStation&&
+          allowed&&allowed.includes(prev.s.lineId)&&allowed.includes(s.lineId);
+        if(!inGate&&!metroTimedTransfer(prev,v,schedule))return null;
       }
       for(var k=a;k!==b;k+=a<b?1:-1){
         var next=k+(a<b?1:-1);
@@ -594,19 +675,21 @@
       total+=Math.abs(table.km10[a]-table.km10[b]);
     }
     result.distanceKm=total/10;result.billableKm=Math.ceil(total/10);result.distanceSource=METRO_DISTANCE_SOURCE;
+    var pair=odKey(first.fromStation,last.toStation);
+    if(METRO_OD_INDEX.conflicts.has(pair))return null;
+    var published=METRO_OD_INDEX.index.get(pair);
     if(total<=60)return Object.assign(result,{cash:180,ic:178});
-    if(rides.length!==1)return null;
-    var published=(METRO_OD[first.lineId]||[]).find(function(row){
-      return (row[0]===first.fromStation&&row[1]===first.toStation)||(row[1]===first.fromStation&&row[0]===first.toStation);
-    });
-    if(!published)return null;
-    var cash={178:180,209:210,252:260,293:300,324:330}[published[2]];
-    if(!cash)return null;
-    return Object.assign(result,{cash:cash,ic:published[2],source:METRO_OD_SOURCE});
+    // For a connected multi-line journey, a published station-pair fare
+    // is usable only if the actual route falls in the same fare band.
+    // A cheaper shortest-route exception is not inferred.
+    if(!published||(rides.length!==1&&metroBand(total)!==published.ic))return null;
+    return Object.assign(result,{cash:published.cash,ic:published.ic,source:METRO_OD_SOURCE});
   }
   function publishedFare(segments,schedule) {
     var items=[], unknown=0, cash=0, ic=0;
     if(!Array.isArray(segments))return {complete:false,cash:null,ic:null,items:[],unknown:0};
+    var shared=sharedMeguroFare(segments);
+    if(shared)return {complete:true,cash:shared.cash,ic:shared.ic,items:[shared],unknown:0};
     var metro=metroFare(segments,schedule);
     if(metro)return {complete:true,cash:metro.cash,ic:metro.ic,items:[metro],unknown:0};
     segments.forEach(function(s,i){
@@ -635,6 +718,7 @@
     publishedFare: publishedFare,
     estimateSegment: estimateSegment,
     estimateTotal: estimateTotal,
-    _groups: operatorGroup
+    _groups: operatorGroup,
+    buildMetroOdIndex:buildMetroOdIndex
   };
 })();
