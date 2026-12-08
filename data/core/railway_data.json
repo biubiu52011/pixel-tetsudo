@@ -22418,8 +22418,15 @@
         {
           "station": "Fujisawa",
           "lineId": "OdakyuEnoshima",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "2026-03-14以降：交通系IC1枚のみ連絡改札可、その他は2階改札",
+          "fareBoundary": true,
+          "transferGate": {
+            "requirement": "same_transport_ic",
+            "fallbackExit": "second_floor",
+            "effectiveFrom": "2026-03-14"
+          },
+          "evidenceUrl": "https://www.odakyu.jp/support/ho5toc00000029mi-att/fujisawa-kaisatsu251224.pdf"
         },
         {
           "station": "Fujisawa",
@@ -22540,6 +22547,14 @@
           "lineId": "HakoneTozan",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Fujisawa",
+          "lineId": "Enoshima",
+          "type": "out",
+          "note": "改札外・2階自由通路",
+          "fareBoundary": true,
+          "evidenceUrl": "https://www.city.fujisawa.kanagawa.jp/kouhou/shise/gaiyo/shicho/kishakaiken/2025/20251223_02.html"
         }
       ],
       "nameZh": "湘南新宿线",
@@ -23550,8 +23565,15 @@
         {
           "station": "Fujisawa",
           "lineId": "OdakyuEnoshima",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "2026-03-14以降：交通系IC1枚のみ連絡改札可、その他は2階改札",
+          "fareBoundary": true,
+          "transferGate": {
+            "requirement": "same_transport_ic",
+            "fallbackExit": "second_floor",
+            "effectiveFrom": "2026-03-14"
+          },
+          "evidenceUrl": "https://www.odakyu.jp/support/ho5toc00000029mi-att/fujisawa-kaisatsu251224.pdf"
         },
         {
           "station": "Fujisawa",
@@ -23654,6 +23676,14 @@
           "lineId": "HakoneTozan",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Fujisawa",
+          "lineId": "Enoshima",
+          "type": "out",
+          "note": "改札外・2階自由通路",
+          "fareBoundary": true,
+          "evidenceUrl": "https://www.city.fujisawa.kanagawa.jp/kouhou/shise/gaiyo/shicho/kishakaiken/2025/20251223_02.html"
         }
       ],
       "nameZh": "东海道线",
@@ -29548,6 +29578,15 @@
           "lineId": "Ikebukuro",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Seibu-Chichibu",
+          "lineId": "ChichibuMain",
+          "type": "out",
+          "note": "改札外・徒歩約10～15分（15分を保守的な参考値とする）",
+          "walkMinutesApprox": 15,
+          "evidenceUrl": "https://www.chichibu-railway.co.jp/station/29_ohana.html",
+          "toStation": "CR-Ohanabatake"
         }
       ],
       "nameZh": "秩父线",
@@ -29730,20 +29769,49 @@
         {
           "station": "Fujisawa",
           "lineId": "ShonanShinjuku",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "2026-03-14以降：交通系IC1枚のみ連絡改札可、その他は2階改札",
+          "fareBoundary": true,
+          "transferGate": {
+            "requirement": "same_transport_ic",
+            "fallbackExit": "second_floor",
+            "effectiveFrom": "2026-03-14"
+          },
+          "evidenceUrl": "https://www.odakyu.jp/support/ho5toc00000029mi-att/fujisawa-kaisatsu251224.pdf"
         },
         {
           "station": "Fujisawa",
           "lineId": "Tokaido",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "2026-03-14以降：交通系IC1枚のみ連絡改札可、その他は2階改札",
+          "fareBoundary": true,
+          "transferGate": {
+            "requirement": "same_transport_ic",
+            "fallbackExit": "second_floor",
+            "effectiveFrom": "2026-03-14"
+          },
+          "evidenceUrl": "https://www.odakyu.jp/support/ho5toc00000029mi-att/fujisawa-kaisatsu251224.pdf"
         },
         {
           "station": "Fujisawa",
           "lineId": "TokaidoMain",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "2026-03-14以降：交通系IC1枚のみ連絡改札可、その他は2階改札",
+          "fareBoundary": true,
+          "transferGate": {
+            "requirement": "same_transport_ic",
+            "fallbackExit": "second_floor",
+            "effectiveFrom": "2026-03-14"
+          },
+          "evidenceUrl": "https://www.odakyu.jp/support/ho5toc00000029mi-att/fujisawa-kaisatsu251224.pdf"
+        },
+        {
+          "station": "Fujisawa",
+          "lineId": "Enoshima",
+          "type": "out",
+          "note": "改札外・2階自由通路",
+          "fareBoundary": true,
+          "evidenceUrl": "https://www.city.fujisawa.kanagawa.jp/kouhou/shise/gaiyo/shicho/kishakaiken/2025/20251223_02.html"
         }
       ],
       "nameZh": "江之岛线",
@@ -44312,8 +44380,15 @@
         {
           "station": "Fujisawa",
           "lineId": "OdakyuEnoshima",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "2026-03-14以降：交通系IC1枚のみ連絡改札可、その他は2階改札",
+          "fareBoundary": true,
+          "transferGate": {
+            "requirement": "same_transport_ic",
+            "fallbackExit": "second_floor",
+            "effectiveFrom": "2026-03-14"
+          },
+          "evidenceUrl": "https://www.odakyu.jp/support/ho5toc00000029mi-att/fujisawa-kaisatsu251224.pdf"
         },
         {
           "station": "Tsujido",
@@ -44428,6 +44503,14 @@
           "lineId": "HakoneTozan",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Fujisawa",
+          "lineId": "Enoshima",
+          "type": "out",
+          "note": "改札外・2階自由通路",
+          "fareBoundary": true,
+          "evidenceUrl": "https://www.city.fujisawa.kanagawa.jp/kouhou/shise/gaiyo/shicho/kishakaiken/2025/20251223_02.html"
         }
       ],
       "nameZh": "东海道本线",
@@ -46208,26 +46291,34 @@
         {
           "station": "Fujisawa",
           "lineId": "ShonanShinjuku",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "改札外・2階自由通路",
+          "fareBoundary": true,
+          "evidenceUrl": "https://www.city.fujisawa.kanagawa.jp/kouhou/shise/gaiyo/shicho/kishakaiken/2025/20251223_02.html"
         },
         {
           "station": "Fujisawa",
           "lineId": "Tokaido",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "改札外・2階自由通路",
+          "fareBoundary": true,
+          "evidenceUrl": "https://www.city.fujisawa.kanagawa.jp/kouhou/shise/gaiyo/shicho/kishakaiken/2025/20251223_02.html"
         },
         {
           "station": "Fujisawa",
           "lineId": "TokaidoMain",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "改札外・2階自由通路",
+          "fareBoundary": true,
+          "evidenceUrl": "https://www.city.fujisawa.kanagawa.jp/kouhou/shise/gaiyo/shicho/kishakaiken/2025/20251223_02.html"
         },
         {
           "station": "Fujisawa",
           "lineId": "OdakyuEnoshima",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "改札外・2階自由通路",
+          "fareBoundary": true,
+          "evidenceUrl": "https://www.city.fujisawa.kanagawa.jp/kouhou/shise/gaiyo/shicho/kishakaiken/2025/20251223_02.html"
         },
         {
           "station": "Kamakura",
@@ -58133,8 +58224,10 @@
           "station": "CR-Ohanabatake",
           "lineId": "SeibuChichibu",
           "type": "out",
-          "note": "徒歩約5分",
-          "toStation": "Seibu-Chichibu"
+          "note": "改札外・徒歩約10～15分（15分を保守的な参考値とする）",
+          "toStation": "Seibu-Chichibu",
+          "walkMinutesApprox": 15,
+          "evidenceUrl": "https://www.chichibu-railway.co.jp/station/29_ohana.html"
         }
       ],
       "presentation": {

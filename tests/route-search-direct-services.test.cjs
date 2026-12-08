@@ -531,3 +531,31 @@ test('第34批镰仓：联络改札仅同一交通IC、未知票种保守站外�
  assert.ok(!api.buildStationGraph().get('Wadazuka').has('Zushi'));
  const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));assert.deepEqual(compact.lines[id],lines[id]);assert.deepEqual(compact.lines[jr],lines[jr]);assert.equal(fs.readFileSync('data/core/railway-data.file.js','utf8'),'window.RAILWAY_DATA = '+JSON.stringify(data)+';\n');
 });
+
+test('第34批藤泽：江之电站外、JR小田急IC条件，双向与四语隔离',()=>{
+ const data=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8')),lines=data.lines,st='Fujisawa',en='Enoshima',od='OdakyuEnoshima',jrs=['ShonanShinjuku','Tokaido','TokaidoMain'];
+ const window={STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,RuntimeConfig:{},escapeHtml:x=>String(x),RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data,getLineDurations:id=>lines[id]?.durations||[]}};
+ const ctx=vm.createContext({window,console});for(const f of ['js/route-search.js','js/transfer-badge.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
+ const api=window.RouteSearch;
+ for(const [a,b,x,y,conditional] of [...jrs.map(k=>[en,k,'Ishigami','Tsujido',false]),[en,od,'Ishigami','Fujisawa-Hommachi',false],...jrs.map(k=>[od,k,'Fujisawa-Hommachi','Tsujido',true])]){
+   for(const [l,k] of [[a,b],[b,a]]){const rows=lines[l].transferStations.filter(t=>t.station===st&&t.lineId===k);assert.equal(rows.length,1);assert.equal(rows[0].type,'out');assert.equal(rows[0].fareBoundary,true);assert.equal(!!rows[0].transferGate,conditional);}
+   const blocked=Object.keys(lines).filter(k=>k!==a&&k!==b);
+   for(const [s,t] of [[x,y],[y,x]]){
+     const r=api.findRoute(s,t,'combo',blocked);assert.ok(r);const ts=r.routeSegments.filter(v=>v.type==='transfer');assert.equal(ts.length,1);const tx=ts[0];
+     assert.equal(tx.station,st);assert.equal(tx.walking,true);assert.equal(tx.walkingDuration,null);assert.equal(tx.through,false);assert.equal(tx.fareBoundary,true);
+     if(conditional){assert.equal(tx.transferGate.requirement,'same_transport_ic');assert.equal(tx.transferGate.fallbackExit,'second_floor');assert.equal(tx.transferGate.effectiveFrom,'2026-03-14');}else assert.equal(tx.transferGate,undefined);
+     for(const [lang,out,gate] of [['ja','改札外で乗換','2階改札へ'],['zh','站外换乘','2楼改札'],['en','Outside gates','second-floor gates'],['ko','개찰구 밖 환승','2층 개찰구']]){
+       const html=window.TransferBadge.build([tx],0,lang,()=> '');assert.ok(html.includes(conditional?gate:out));assert.ok(!html.includes(conditional?out:gate));
+     }
+   }
+ }
+});
+test('第34批御花畑西武秩父：官方步行10–15分、保守15分、双向不冒充直通',()=>{
+ const data=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8')),lines=data.lines,a='ChichibuMain',b='SeibuChichibu',x='CR-Ohanabatake',y='Seibu-Chichibu';
+ for(const [l,k,s,t] of [[a,b,x,y],[b,a,y,x]]){const rows=lines[l].transferStations.filter(v=>v.station===s&&v.toStation===t&&v.lineId===k);assert.equal(rows.length,1);assert.equal(rows[0].type,'out');assert.equal(rows[0].walkMinutesApprox,15);assert.ok(!lines[l].throughServices.includes(k));}
+ const window={STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,RuntimeConfig:{},RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data,getLineDurations:id=>lines[id]?.durations||[]}};
+ vm.runInContext(fs.readFileSync('js/route-search.js','utf8'),vm.createContext({window,console}));const api=window.RouteSearch,g=api.buildStationGraph();assert.ok(!g.get(x).has(y));assert.ok(!g.get(y).has(x));assert.equal(api.getLinesForSegment(x,y).length,0);
+ const blocked=Object.keys(lines).filter(k=>k!==a&&k!==b);
+ for(const [s,t] of [['CR-Chichibu','Yokose'],['Yokose','CR-Chichibu']]){const r=api.findRoute(s,t,'combo',blocked);assert.ok(r);const ts=r.routeSegments.filter(v=>v.type==='transfer');assert.equal(ts.length,1);assert.equal(ts[0].walking,true);assert.equal(ts[0].walkingDuration,15);assert.equal(ts[0].through,false);}
+ const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));for(const k of [a,b,'Enoshima','OdakyuEnoshima','Tokaido','TokaidoMain','ShonanShinjuku'])assert.deepEqual(compact.lines[k],lines[k]);assert.equal(fs.readFileSync('data/core/railway-data.file.js','utf8'),'window.RAILWAY_DATA = '+JSON.stringify(data)+';\n');
+});

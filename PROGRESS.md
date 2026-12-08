@@ -4,6 +4,11 @@
 
 # Pixel Tetsudo 工程进度
 
+### 2026-12-09 — 第34批藤泽改札与御花畑步行（PARTIAL）
+
+- 藤泽市2026-01-24新改札 https://www.city.fujisawa.kanagawa.jp/kouhou/shise/gaiyo/shicho/kishakaiken/2025/20251223_02.html ；江之电↔JR三线路表示、小田急双向改札外及独立结算。小田急官方 https://www.odakyu.jp/support/ho5toc00000029mi-att/fujisawa-kaisatsu251224.pdf 2026-03-14起JR联络改札限同一交通IC一枚，非IC经2楼；双向条件及四语提示、未知票种保守估时，未猜步行分钟。御花畑↔西武秩父官方 https://www.chichibu-railway.co.jp/station/29_ohana.html 徒歩10–15分，取15分保守参考并补反向，不将站外路径视为直通。两项隔离真实路由回归通过，14藤泽声明、2秩父步行声明，生成副本与七页指纹同步。横濑长瀞侧与西武秩父三峰口侧已核实休息日班次存在，但现有共享站handover模型不能安全表达异ID跨线物理连接，直通未启用；仍需区分方向、日期、班次。完整CI与浏览器待验，不写生产SQL、不手动发布。
+
+
 ### 2026-12-09 — 第34批镰仓条件式联络改札（PARTIAL）
 
 - 上批 b373030 实际专项147/147，Pages仍SQL门禁阻断。江之电官方 https://www.enoden.co.jp/train-news/29989/ 确认2026-07-14起双方同一张交通IC才能使用联络改札，其他票种经西口。canonical保留现有湘南新宿旅客服务声明，补横须贺物理线路双向条件与独立结算；未知票种用站外估时，不虚构分钟。现有RouteSearch携带条件、TransferBadge四语提示；不新增购票方式选择或历史日期切换。隔离真实源码与新回归通过，生成两副本、loader和七页缓存同步，完整Node/CI与浏览器待验。不改生产SQL或手动发布。

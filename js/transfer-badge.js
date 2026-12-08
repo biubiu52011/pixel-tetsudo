@@ -83,6 +83,14 @@
       var instruction = ({ja:'同じ交通系ICカード1枚のみ連絡改札可。その他の乗車券は西口へ。',zh:'仅同一张交通IC卡可通过联络改札；其他票种请走西口。',en:'Transfer gate: same transit IC card only; other tickets: use west exit.',ko:'동일한 교통 IC 카드 1장만 연결 개찰구 이용 가능. 그 외 승차권은 서쪽 출구 이용.'}[lang]||'Transfer gate: same transit IC card only; other tickets: use west exit.');
       html += '<span class="journey-platform-note">'+window.escapeHtml((gate.effectiveFrom ? gate.effectiveFrom+' · ' : '')+instruction)+'</span>';
     }
+    if (!seg.through && gate && gate.requirement === 'same_transport_ic' && gate.fallbackExit === 'second_floor') {
+      var instruction2 = ({ja:'同じ交通系ICカード1枚のみ連絡改札可。その他の乗車券は2階改札へ。',zh:'仅同一张交通IC卡可通过联络改札；其他票种请走2楼改札。',en:'Transfer gate: same transit IC card only; other tickets: use second-floor gates.',ko:'동일한 교통 IC 카드 1장만 연결 개찰구 이용 가능. 그 외 승차권은 2층 개찰구 이용.'}[lang]||'Transfer gate: same transit IC card only; other tickets: use second-floor gates.');
+      html += '<span class="journey-platform-note">'+window.escapeHtml((gate.effectiveFrom ? gate.effectiveFrom+' · ' : '')+instruction2)+'</span>';
+    }
+    if (!seg.through && seg.walking === true && seg.fareBoundary === true && !gate && seg.withinStation !== true) {
+      var exitNote=({ja:'改札外で乗換・運賃は別途精算',zh:'站外换乘・车费分别结算',en:'Outside gates · separate fares',ko:'개찰구 밖 환승 · 운임 별도 정산'}[lang]||'Outside gates · separate fares');
+      html += '<span class="journey-platform-note">'+window.escapeHtml(exitNote)+'</span>';
+    }
     // No station-wide hints: they may describe another operator pair at this station.
     html += '</div>';
     return html;
