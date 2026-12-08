@@ -133,15 +133,42 @@ test('Metro remaining annex distances use independently verified station order a
   assert.equal(r.ic,ic);
   if(cash!==null)assert.ok(Math.abs(r.items[0].distanceKm-km)<1e-8);
  }
- // Hibiya misses Kasumigaseki and duplicates Okachimachi; Namboku's
- // station order differs from the official annex. Do not price either.
- for(const [line,a,b] of [['Hibiya','Ueno','Ginza'],['Namboku','Meguro','Ichigaya']]){
-  assert.equal(api.publishedFare([mr(line,a,b)]).cash,null);
+ // Restored canonical topology enables only independently verified fares.
+ for(const [line,a,b,km] of [['Hibiya','Toranomon-Hills','Kasumigaseki',0.8],['Hibiya','Kasumigaseki','Hibiya',1.2],['Hibiya','Naka-Okachimachi','Ueno',0.5],['Namboku','Yotsuya','Iidabashi',2.1]]){
+  const r=api.publishedFare([mr(line,a,b)]);
+  assert.equal(r.cash,180);assert.equal(r.ic,178);assert.ok(Math.abs(r.items[0].distanceKm-km)<1e-8);
  }
+ assert.equal(api.publishedFare([mr('Hibiya','Okachimachi','Ueno')]).cash,null);
+ const get=window.RailwayDB.getLine;
+ try{
+  window.RailwayDB.getLine=id=>id==='Hibiya'?{...data.lines.Hibiya,stations:data.lines.Hibiya.stations.filter(s=>s!=='Kasumigaseki')}:get(id);
+  assert.equal(api.publishedFare([mr('Hibiya','Ueno','Ginza')]).cash,null);
+ }finally{window.RailwayDB.getLine=get;}
 });
 test('paid Metro service labels are not passed as ordinary confirmed fares',()=>{
  for(const type of ['S-TRAIN','TH Liner','Romancecar','odpt.TrainType:TokyoMetro.Strain']){
   const r=api.publishedFare([mr('Fukutoshin','Ikebukuro','Shibuya',{trainType:type})]);
   assert.equal(r.cash,null,type);
  }
+});
+
+test('Metro topology correction keeps canonical data and generated files identical',()=>{
+ const source=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8'));
+ assert.equal(JSON.stringify(source),JSON.stringify(data));
+ const local={};vm.runInNewContext(fs.readFileSync('data/core/railway-data.file.js','utf8'),{window:local});
+ assert.equal(JSON.stringify(local.RAILWAY_DATA),JSON.stringify(data));
+ for(const [id,seq] of [['Hibiya',["Nakameguro","Ebisu","Hiroo","Roppongi","Kamiyacho","Toranomon-Hills","Kasumigaseki","Hibiya","Ginza","Higashi-Ginza","Tsukiji","Hatchobori","Kayabacho","Ningyocho","Kodemmacho","Akihabara","Naka-Okachimachi","Ueno","Iriya","Minowa","Minami-Senju","Kita-Senju"]],['Namboku',["Meguro","Shirokanedai","Shirokane-Takanawa","Azabu-Juban","Roppongi-Itchome","Tameike-Sanno","Nagatacho","Yotsuya","Ichigaya","Iidabashi","Korakuen","Todaimae","Hon-Komagome","Komagome","Nishigahara","Oji","Oji-Kamiya","Shimo","Akabane-Iwabuchi"]]]){
+  const l=data.lines[id];assert.deepEqual(l.stations,seq);
+  assert.equal(l.durations.length,seq.length-1);
+  assert.deepEqual(data.lineStationOrder[id],Object.fromEntries(seq.map((s,i)=>[s,i])));
+  for(const st of seq)assert.ok(data.stationLines[st].includes(id),id+' '+st);
+ }
+ assert.ok(!data.stationLines.Okachimachi.includes('Hibiya'));
+ assert.ok(data.stationLines.Okachimachi.includes('Yamanote'));
+ for(const id of ['Yamanote','KeihinTohoku']){
+  assert.ok(data.lines.Hibiya.transferStations.some(t=>t.station==='Naka-Okachimachi'&&t.lineId===id&&t.toStation==='Okachimachi'&&t.type==='out'));
+  assert.ok(data.lines[id].transferStations.some(t=>t.station==='Okachimachi'&&t.lineId==='Hibiya'&&t.toStation==='Naka-Okachimachi'&&t.type==='out'));
+ }
+ for(const id of ['Marunouchi','Chiyoda'])assert.ok(data.lines.Hibiya.transferStations.some(t=>t.station==='Kasumigaseki'&&t.lineId===id));
+ for(const id of ['Yurakucho','Tozai','Oedo','ChuoSobuLocal'])assert.ok(data.lines.Namboku.transferStations.some(t=>t.station==='Iidabashi'&&t.lineId===id));
 });

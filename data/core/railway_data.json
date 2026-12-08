@@ -18954,12 +18954,6 @@
         },
         {
           "station": "Okachimachi",
-          "lineId": "Hibiya",
-          "type": "in",
-          "note": ""
-        },
-        {
-          "station": "Okachimachi",
           "lineId": "Yamanote",
           "type": "in",
           "note": ""
@@ -19388,6 +19382,14 @@
           "lineId": "KanazawaSeaside",
           "type": "out",
           "note": "シーサイドライン・別改札乗換"
+        },
+        {
+          "station": "Okachimachi",
+          "lineId": "Hibiya",
+          "type": "out",
+          "note": "",
+          "toStation": "Naka-Okachimachi",
+          "evidenceUrl": "https://www.tokyometro.jp/station/naka-okachimachi/index.html"
         }
       ],
       "nameZh": "京滨东北线・根岸线",
@@ -24177,6 +24179,13 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/news/2020/207641.html"
+        },
+        {
+          "station": "Kasumigaseki",
+          "lineId": "Hibiya",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_hibiya/index.html"
         }
       ],
       "branches": [
@@ -24222,6 +24231,7 @@
         "Roppongi",
         "Kamiyacho",
         "Toranomon-Hills",
+        "Kasumigaseki",
         "Hibiya",
         "Ginza",
         "Higashi-Ginza",
@@ -24232,7 +24242,6 @@
         "Kodemmacho",
         "Akihabara",
         "Naka-Okachimachi",
-        "Okachimachi",
         "Ueno",
         "Iriya",
         "Minowa",
@@ -24240,7 +24249,6 @@
         "Kita-Senju"
       ],
       "durations": [
-        2,
         2,
         2,
         2,
@@ -24354,18 +24362,6 @@
         {
           "station": "Akihabara",
           "lineId": "TsukubaExpress",
-          "type": "in",
-          "note": ""
-        },
-        {
-          "station": "Okachimachi",
-          "lineId": "KeihinTohoku",
-          "type": "in",
-          "note": ""
-        },
-        {
-          "station": "Okachimachi",
-          "lineId": "Yamanote",
           "type": "in",
           "note": ""
         },
@@ -24509,6 +24505,36 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/support/guide/operation/pdf/information_20240801.pdf"
+        },
+        {
+          "station": "Naka-Okachimachi",
+          "lineId": "KeihinTohoku",
+          "type": "out",
+          "note": "",
+          "toStation": "Okachimachi",
+          "evidenceUrl": "https://www.tokyometro.jp/station/naka-okachimachi/index.html"
+        },
+        {
+          "station": "Naka-Okachimachi",
+          "lineId": "Yamanote",
+          "type": "out",
+          "note": "",
+          "toStation": "Okachimachi",
+          "evidenceUrl": "https://www.tokyometro.jp/station/naka-okachimachi/index.html"
+        },
+        {
+          "station": "Kasumigaseki",
+          "lineId": "Marunouchi",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_hibiya/index.html"
+        },
+        {
+          "station": "Kasumigaseki",
+          "lineId": "Chiyoda",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_hibiya/index.html"
         }
       ],
       "nameZh": "日比谷线",
@@ -24881,6 +24907,13 @@
           "walkMinutesApprox": 3,
           "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/toden/stations/higashi-ikebukuro4-chome/index.html",
           "walkingEvidenceUrl": "https://www.navitime.co.jp/walk/route/guidance/00006784/02011.00006785"
+        },
+        {
+          "station": "Iidabashi",
+          "lineId": "Namboku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
         }
       ],
       "nameZh": "有乐町线",
@@ -25117,6 +25150,13 @@
           "lineId": "ToyoRapid",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Iidabashi",
+          "lineId": "Namboku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
         }
       ],
       "nameZh": "东西线",
@@ -26344,6 +26384,13 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/station/naka-okachimachi/index.html"
+        },
+        {
+          "station": "Iidabashi",
+          "lineId": "Namboku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
         }
       ],
       "isSixShapedLoop": true,
@@ -26623,6 +26670,13 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/ticket/guide/transfertime/index.html"
+        },
+        {
+          "station": "Kasumigaseki",
+          "lineId": "Hibiya",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_hibiya/index.html"
         }
       ],
       "branches": [
@@ -26987,13 +27041,13 @@
         "Roppongi-Itchome",
         "Tameike-Sanno",
         "Nagatacho",
-        "Ichigaya",
         "Yotsuya",
+        "Ichigaya",
+        "Iidabashi",
         "Korakuen",
         "Todaimae",
         "Hon-Komagome",
         "Komagome",
-        "Iidabashi",
         "Nishigahara",
         "Oji",
         "Oji-Kamiya",
@@ -27001,7 +27055,6 @@
         "Akabane-Iwabuchi"
       ],
       "durations": [
-        2,
         2,
         2,
         2,
@@ -27189,6 +27242,34 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/station/line_ginza/index.html"
+        },
+        {
+          "station": "Iidabashi",
+          "lineId": "Yurakucho",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
+        },
+        {
+          "station": "Iidabashi",
+          "lineId": "Tozai",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
+        },
+        {
+          "station": "Iidabashi",
+          "lineId": "Oedo",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
+        },
+        {
+          "station": "Iidabashi",
+          "lineId": "ChuoSobuLocal",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
         }
       ],
       "nameZh": "南北线",
@@ -30779,12 +30860,6 @@
           "note": ""
         },
         {
-          "station": "Okachimachi",
-          "lineId": "Hibiya",
-          "type": "in",
-          "note": ""
-        },
-        {
           "station": "Ueno",
           "lineId": "KeihinTohoku",
           "type": "in",
@@ -31281,6 +31356,14 @@
           "toStation": "Mita",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Okachimachi",
+          "lineId": "Hibiya",
+          "type": "out",
+          "note": "",
+          "toStation": "Naka-Okachimachi",
+          "evidenceUrl": "https://www.tokyometro.jp/station/naka-okachimachi/index.html"
         }
       ],
       "isDoubleColumnLoop": true,
@@ -32170,6 +32253,13 @@
           "toStation": "Shin-Tsudanuma",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Iidabashi",
+          "lineId": "Namboku",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
         }
       ],
       "nameZh": "中央·总武缓行线",
@@ -62960,7 +63050,6 @@
     ],
     "Okachimachi": [
       "KeihinTohoku",
-      "Hibiya",
       "Yamanote"
     ],
     "Akihabara": [
@@ -63907,7 +63996,8 @@
     ],
     "Kasumigaseki": [
       "Marunouchi",
-      "Chiyoda"
+      "Chiyoda",
+      "Hibiya"
     ],
     "Otemachi": [
       "Marunouchi",
@@ -78777,28 +78867,28 @@
       "Akasaka-mitsuke": 12
     },
     "Hibiya": {
+      "Nakameguro": 0,
       "Ebisu": 1,
       "Hiroo": 2,
       "Roppongi": 3,
       "Kamiyacho": 4,
       "Toranomon-Hills": 5,
-      "Hibiya": 6,
-      "Ginza": 7,
-      "Higashi-Ginza": 8,
-      "Tsukiji": 9,
-      "Hatchobori": 10,
-      "Kayabacho": 11,
-      "Ningyocho": 12,
-      "Kodemmacho": 13,
-      "Akihabara": 14,
-      "Naka-Okachimachi": 15,
-      "Okachimachi": 16,
+      "Kasumigaseki": 6,
+      "Hibiya": 7,
+      "Ginza": 8,
+      "Higashi-Ginza": 9,
+      "Tsukiji": 10,
+      "Hatchobori": 11,
+      "Kayabacho": 12,
+      "Ningyocho": 13,
+      "Kodemmacho": 14,
+      "Akihabara": 15,
+      "Naka-Okachimachi": 16,
       "Ueno": 17,
       "Iriya": 18,
       "Minowa": 19,
       "Minami-Senju": 20,
-      "Kita-Senju": 21,
-      "Nakameguro": 0
+      "Kita-Senju": 21
     },
     "Yurakucho": {
       "Wakoshi": 0,
@@ -79010,18 +79100,18 @@
       "Roppongi-Itchome": 4,
       "Tameike-Sanno": 5,
       "Nagatacho": 6,
-      "Ichigaya": 7,
-      "Yotsuya": 8,
-      "Korakuen": 9,
-      "Todaimae": 10,
-      "Hon-Komagome": 11,
-      "Komagome": 12,
+      "Yotsuya": 7,
+      "Ichigaya": 8,
+      "Iidabashi": 9,
+      "Korakuen": 10,
+      "Todaimae": 11,
+      "Hon-Komagome": 12,
+      "Komagome": 13,
       "Nishigahara": 14,
       "Oji": 15,
       "Oji-Kamiya": 16,
       "Shimo": 17,
-      "Akabane-Iwabuchi": 18,
-      "Iidabashi": 13
+      "Akabane-Iwabuchi": 18
     },
     "Fukutoshin": {
       "Wakoshi": 0,
