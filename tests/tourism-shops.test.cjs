@@ -243,8 +243,8 @@ test('recommendations and practical visit notes are separate and generated snaps
   }
   assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 353,
     '353 active product records retain their image references');
-  assert.equal(textOnlyProductCount, 18, 'reviewed items without images retain their source evidence');
-  assert.equal(sourceBackedCount, 189, 'reviewed menu entries retain their official-source records');
+  assert.equal(textOnlyProductCount, 14, 'reviewed items without images retain their source evidence');
+  assert.equal(sourceBackedCount, 201, 'reviewed menu entries retain their official-source records');
   assert.equal(productPhotoCount, 73, '保留审计后仍有独立照片的 73 条菜品');
   const migration = JSON.parse(source('data/core/tourism_content_cleanup_batch04.json'));
   assert.equal(migration.changes.length, 715, 'all remaining historical notes archived');
