@@ -351,7 +351,7 @@ test('第34批野岩铁道：九站正式站序、端点双向及新藤原唯一
  const id='YaganAizuKinugawa',ids=['Shin-Fujiwara','Ryuokyo','Kawaji-Onsen','Kawaji-Yumoto','Yunishigawa-Onsen','Nakamiyori-Onsen','Kamimiyori-Shiobara-Onsenguchi','Ojika-Kogen','Aizu-Kogen-Ozeguchi'];
  assert.deepEqual(lines[id].stations,ids);assert.equal(lines[id].operator,'YaganRailway');
  assert.deepEqual(data.stationLines['Shin-Fujiwara'].slice().sort(),['Nikkoku',id].sort());
- assert.deepEqual(data.stationLines['Aizu-Kogen-Ozeguchi'],[id]);
+ assert.deepEqual(data.stationLines['Aizu-Kogen-Ozeguchi'].slice().sort(),[id,'AizuRailwayAizu'].sort());
  assert.equal(lines[id].stations.includes('Kinugawa-Onsen'),false);
  for(const [a,b,neighbor] of [[id,'Nikkoku','Ryuokyo'],['Nikkoku',id,'Kinugawa-Koen']]){
    const boundary=lines[a].serviceBoundaries.find(x=>x.lineId===b);
@@ -375,7 +375,7 @@ test('第34批野岩铁道：九站正式站序、端点双向及新藤原唯一
    assert.ok(r.routeSegments.some(s=>s.type==='ride'&&s.lineId===id));assert.ok(r.routeSegments.some(s=>s.type==='ride'&&s.lineId==='Nikkoku'));
  }
  assert.equal(g.get('Kinugawa-Koen').has('Ryuokyo'),false);
- assert.equal(g.get(ids.at(-1)).size,1);
+ assert.ok(g.get(ids.at(-1)).has('Nanakadake-Tozanguchi'));assert.ok(g.get(ids.at(-1)).has('Ojika-Kogen'));assert.equal(g.get(ids.at(-1)).size,2);
  const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));assert.deepEqual(compact.lines[id],lines[id]);
 });
 
@@ -395,4 +395,21 @@ test('第34批上毛线：23站双向拓扑、同名异地与赤城及桐生接�
  for(const [a,b] of [['Nishi-Kiryu','WK-Kiryu'],['Jomo-Kiryu-Kyujomae','WK-Undokoen']]){assert.ok(lines[id].transferStations.some(x=>x.station===a&&x.toStation===b&&x.type==='out'));assert.ok(lines.WataraseKeikoku.transferStations.some(x=>x.station===b&&x.toStation===a&&x.type==='out'));}
  assert.ok(!g.get('Jomo-Kiryu-Kyujomae').has('Aioi'));assert.ok(!lines[id].throughServices.includes('Kiryu'));
  const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));assert.deepEqual(compact.lines[id],lines[id]);
+});
+
+
+test('第34批会津线：21站物理归属、双向端点、两端直通边界及前桥步行接续',()=>{
+ const data=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8')),lines=data.lines,id='AizuRailwayAizu',ids=["Nishi-Wakamatsu","Minami-Wakamatsu","Aizu-Kadota","Aizu-Amaya","Ashinomaki-Onsen","Okawa-Dam-Koen","Ashinomaki-Onsen-Minami","Yunokami-Onsen","To-no-Hetsuri","Yagoshima","Aizu-Shimogo","Aizu-Furusato-Koen","Yoson-Koen","Aizu-Nagano","Tajima-Koko-Mae","AizuTajima","Naka-Arai","Aizu-Arakai","Aizu-Sanson-Dojo","Nanakadake-Tozanguchi","Aizu-Kogen-Ozeguchi"];
+ const i18n=JSON.parse(fs.readFileSync('data/core/station_i18n.json','utf8'));
+ assert.deepEqual(lines[id].stations,ids);assert.ok(!ids.includes('Aizu-Wakamatsu'));assert.ok(!ids.includes('Nanukamachi'));assert.ok(!ids.includes('Tajima'));
+ for(const [k,s] of ids.entries()){assert.equal(data.lineStationOrder[id][s],k);assert.ok(data.stationLines[s].includes(id));assert.ok(Number.isFinite(data.stations[s].lat));assert.ok(['ja','zh','ko','en'].every(l=>i18n[s][l]));}
+ for(const [a,b,st,neighbor] of [[id,'Tadami','Nishi-Wakamatsu',ids[1]],['Tadami',id,'Nishi-Wakamatsu','Nanukamachi'],[id,'YaganAizuKinugawa','Aizu-Kogen-Ozeguchi',ids.at(-2)],['YaganAizuKinugawa',id,'Aizu-Kogen-Ozeguchi','Ojika-Kogen']]){const x=lines[a].serviceBoundaries.find(t=>t.lineId===b);assert.deepEqual(x.handoverStations,[st]);assert.deepEqual(x.approachStations[st],[neighbor]);assert.equal(x.serviceScope,'timetable_verified_trains_only');assert.ok(lines[a].transferStations.some(t=>t.station===st&&t.lineId===b));}
+ assert.equal(data.lineStationOrder.Tadami.Nanukamachi,1);assert.ok(data.stationLines.Nanukamachi.includes('Tadami'));assert.ok(Number.isFinite(data.stations.Nanukamachi.lat));
+ const window={STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,RuntimeConfig:{},RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data,getLineDurations:id=>lines[id]?.durations||[]}};
+ vm.runInContext(fs.readFileSync('js/route-search.js','utf8'),vm.createContext({window,console}));const api=window.RouteSearch,g=api.buildStationGraph();
+ for(let k=1;k<ids.length;k++){assert.ok(g.get(ids[k]).has(ids[k-1]));assert.ok(g.get(ids[k-1]).has(ids[k]));}
+ for(const [a,b] of [[ids[0],ids.at(-1)],[ids.at(-1),ids[0]]]){const r=api.findRoute(a,b,'combo');assert.ok(r);assert.equal(JSON.stringify(r.path),JSON.stringify(a===ids[0]?ids:ids.slice().reverse()));}
+ assert.ok(g.get('Nanukamachi').has('Nishi-Wakamatsu'));assert.ok(!g.get('Nanukamachi').has(ids[1]));assert.ok(!g.get('Ojika-Kogen').has(ids.at(-2)));assert.ok(!g.get('Aizu-Hongo').has(ids[1]));
+ assert.equal(data.stations.Maebashi.lat,36.383236);assert.ok(lines.JomoLine.transferStations.some(t=>t.station==='Chuo-Maebashi'&&t.toStation==='Maebashi'&&t.type==='out'&&t.walkMinutesApprox===15));assert.ok(lines.Ryomo.transferStations.some(t=>t.station==='Maebashi'&&t.toStation==='Chuo-Maebashi'&&t.type==='out'&&t.walkMinutesApprox===15));
+ const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));for(const k of [id,'Tadami','YaganAizuKinugawa','JomoLine','Ryomo'])assert.deepEqual(compact.lines[k],lines[k]);
 });

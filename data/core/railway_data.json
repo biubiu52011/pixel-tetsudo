@@ -1089,8 +1089,8 @@
       "lng": 139.012338
     },
     "Maebashi": {
-      "lat": 36.3911,
-      "lng": 139.0606
+      "lat": 36.383236,
+      "lng": 139.073028
     },
     "Takaradai": {
       "lat": 35.7189,
@@ -18949,6 +18949,82 @@
     "Nishi-Kiryu": {
       "lat": 36.413958,
       "lng": 139.333761
+    },
+    "Minami-Wakamatsu": {
+      "lat": 37.459481,
+      "lng": 139.914387
+    },
+    "Aizu-Kadota": {
+      "lat": 37.442455,
+      "lng": 139.913791
+    },
+    "Aizu-Amaya": {
+      "lat": 37.416692,
+      "lng": 139.917639
+    },
+    "Ashinomaki-Onsen": {
+      "lat": 37.395642,
+      "lng": 139.932307
+    },
+    "Okawa-Dam-Koen": {
+      "lat": 37.34683,
+      "lng": 139.920784
+    },
+    "Ashinomaki-Onsen-Minami": {
+      "lat": 37.334565,
+      "lng": 139.918654
+    },
+    "Yunokami-Onsen": {
+      "lat": 37.304006,
+      "lng": 139.895158
+    },
+    "To-no-Hetsuri": {
+      "lat": 37.27454,
+      "lng": 139.90162
+    },
+    "Yagoshima": {
+      "lat": 37.266301,
+      "lng": 139.889963
+    },
+    "Aizu-Shimogo": {
+      "lat": 37.255185,
+      "lng": 139.864971
+    },
+    "Aizu-Furusato-Koen": {
+      "lat": 37.243051,
+      "lng": 139.858958
+    },
+    "Yoson-Koen": {
+      "lat": 37.224499,
+      "lng": 139.841774
+    },
+    "Tajima-Koko-Mae": {
+      "lat": 37.209514,
+      "lng": 139.800779
+    },
+    "AizuTajima": {
+      "lat": 37.203261,
+      "lng": 139.774279
+    },
+    "Naka-Arai": {
+      "lat": 37.1802,
+      "lng": 139.750885
+    },
+    "Aizu-Arakai": {
+      "lat": 37.153297,
+      "lng": 139.733669
+    },
+    "Aizu-Sanson-Dojo": {
+      "lat": 37.14479,
+      "lng": 139.732039
+    },
+    "Nanakadake-Tozanguchi": {
+      "lat": 37.1242409,
+      "lng": 139.7173209
+    },
+    "Nanukamachi": {
+      "lat": 37.501172,
+      "lng": 139.919021
     }
   },
   "lines": {
@@ -37804,6 +37880,15 @@
           "walkMinutesApprox": 5,
           "evidenceUrl": "https://jomorailway.com/nishikiryu.html",
           "toStation": "Nishi-Kiryu"
+        },
+        {
+          "station": "Maebashi",
+          "lineId": "JomoLine",
+          "type": "out",
+          "note": "徒歩約15分",
+          "walkMinutesApprox": 15,
+          "evidenceUrl": "https://www.navitime.co.jp/walk/route/guidance/00005303/02011.00006026",
+          "toStation": "Chuo-Maebashi"
         }
       ],
       "nameZh": "两毛线",
@@ -44308,7 +44393,9 @@
         2,
         2
       ],
-      "throughServices": [],
+      "throughServices": [
+        "AizuRailwayAizu"
+      ],
       "transferStations": [
         {
           "station": "Koide",
@@ -44321,6 +44408,13 @@
           "lineId": "BanetsuWest",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Nishi-Wakamatsu",
+          "lineId": "AizuRailwayAizu",
+          "type": "in",
+          "note": "接続駅・直通列車あり",
+          "evidenceUrl": "https://aizutetsudo.jp/faq/faq04/"
         }
       ],
       "nameZh": "只见线",
@@ -44339,7 +44433,24 @@
         ],
         "operatorGroup": "JR_EAST"
       },
-      "serviceBoundaries": []
+      "serviceBoundaries": [
+        {
+          "lineId": "AizuRailwayAizu",
+          "handoverStations": [
+            "Nishi-Wakamatsu"
+          ],
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://aizutetsudo.jp/faq/faq04/",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Nishi-Wakamatsu": [
+              "Nanukamachi"
+            ]
+          }
+        }
+      ]
     },
     "UtsunomiyaJR": {
       "name": "Utsunomiya Line",
@@ -60130,7 +60241,8 @@
       ],
       "durations": [],
       "throughServices": [
-        "Nikkoku"
+        "Nikkoku",
+        "AizuRailwayAizu"
       ],
       "transferStations": [
         {
@@ -60139,6 +60251,13 @@
           "type": "in",
           "note": "接続駅・直通列車あり",
           "evidenceUrl": "https://www.yagan.co.jp/eki/"
+        },
+        {
+          "station": "Aizu-Kogen-Ozeguchi",
+          "lineId": "AizuRailwayAizu",
+          "type": "in",
+          "note": "接続駅・直通列車あり",
+          "evidenceUrl": "https://aizutetsudo.jp/station/aizukougenozeguchi/"
         }
       ],
       "serviceBoundaries": [
@@ -60155,6 +60274,22 @@
           "approachStations": {
             "Shin-Fujiwara": [
               "Ryuokyo"
+            ]
+          }
+        },
+        {
+          "lineId": "AizuRailwayAizu",
+          "handoverStations": [
+            "Aizu-Kogen-Ozeguchi"
+          ],
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://aizutetsudo.jp/company/",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Aizu-Kogen-Ozeguchi": [
+              "Ojika-Kogen"
             ]
           }
         }
@@ -60253,6 +60388,15 @@
           "walkMinutesApprox": 5,
           "evidenceUrl": "https://watetsu.com/station/station_wk04.php",
           "toStation": "WK-Undokoen"
+        },
+        {
+          "station": "Chuo-Maebashi",
+          "lineId": "Ryomo",
+          "type": "out",
+          "note": "徒歩約15分",
+          "walkMinutesApprox": 15,
+          "evidenceUrl": "https://www.navitime.co.jp/walk/route/guidance/00005303/02011.00006026",
+          "toStation": "Maebashi"
         }
       ],
       "presentation": {
@@ -60272,6 +60416,116 @@
       "timetableDataStatus": "station_topology_only",
       "operatingPrefectures": [
         "Gunma"
+      ]
+    },
+    "AizuRailwayAizu": {
+      "name": "会津線",
+      "nameJa": "会津線",
+      "nameEn": "Aizu Line",
+      "nameZh": "会津线",
+      "nameKo": "아이즈선",
+      "code": "",
+      "operator": "AizuRailway",
+      "color": "#5b8e70",
+      "region": "Tohoku Area",
+      "type": "straight",
+      "image": "",
+      "branchOf": null,
+      "stations": [
+        "Nishi-Wakamatsu",
+        "Minami-Wakamatsu",
+        "Aizu-Kadota",
+        "Aizu-Amaya",
+        "Ashinomaki-Onsen",
+        "Okawa-Dam-Koen",
+        "Ashinomaki-Onsen-Minami",
+        "Yunokami-Onsen",
+        "To-no-Hetsuri",
+        "Yagoshima",
+        "Aizu-Shimogo",
+        "Aizu-Furusato-Koen",
+        "Yoson-Koen",
+        "Aizu-Nagano",
+        "Tajima-Koko-Mae",
+        "AizuTajima",
+        "Naka-Arai",
+        "Aizu-Arakai",
+        "Aizu-Sanson-Dojo",
+        "Nanakadake-Tozanguchi",
+        "Aizu-Kogen-Ozeguchi"
+      ],
+      "durations": [],
+      "throughServices": [
+        "Tadami",
+        "YaganAizuKinugawa"
+      ],
+      "transferStations": [
+        {
+          "station": "Nishi-Wakamatsu",
+          "lineId": "Tadami",
+          "type": "in",
+          "note": "JR只見線からの直通列車あり",
+          "evidenceUrl": "https://aizutetsudo.jp/faq/faq04/"
+        },
+        {
+          "station": "Aizu-Kogen-Ozeguchi",
+          "lineId": "YaganAizuKinugawa",
+          "type": "in",
+          "note": "接続駅・直通列車あり",
+          "evidenceUrl": "https://aizutetsudo.jp/station/aizukougenozeguchi/"
+        }
+      ],
+      "serviceBoundaries": [
+        {
+          "lineId": "Tadami",
+          "handoverStations": [
+            "Nishi-Wakamatsu"
+          ],
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://aizutetsudo.jp/faq/faq04/",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Nishi-Wakamatsu": [
+              "Minami-Wakamatsu"
+            ]
+          }
+        },
+        {
+          "lineId": "YaganAizuKinugawa",
+          "handoverStations": [
+            "Aizu-Kogen-Ozeguchi"
+          ],
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://aizutetsudo.jp/company/",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Aizu-Kogen-Ozeguchi": [
+              "Nanakadake-Tozanguchi"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "会津線",
+        "nameZh": "会津线",
+        "nameEn": "Aizu Line",
+        "nameKo": "아이즈선",
+        "color": "#5b8e70",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "AizuRailwayAizu"
+        ],
+        "operatorGroup": "AIZU_RAILWAY"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "operatingPrefectures": [
+        "Fukushima"
       ]
     }
   },
@@ -64358,7 +64612,28 @@
     "天王宿": "Jomo-Tennojuku",
     "富士山下": "Jomo-Fujiyamashita",
     "丸山下": "Jomo-Maruyamashita",
-    "西桐生": "Nishi-Kiryu"
+    "西桐生": "Nishi-Kiryu",
+    "西若松": "Nishi-Wakamatsu",
+    "南若松": "Minami-Wakamatsu",
+    "門田": "Aizu-Kadota",
+    "あまや": "Aizu-Amaya",
+    "芦ノ牧温泉": "Ashinomaki-Onsen",
+    "大川ダム公園": "Okawa-Dam-Koen",
+    "芦ノ牧温泉南": "Ashinomaki-Onsen-Minami",
+    "湯野上温泉": "Yunokami-Onsen",
+    "塔のへつり": "To-no-Hetsuri",
+    "弥五島": "Yagoshima",
+    "会津下郷": "Aizu-Shimogo",
+    "ふるさと公園": "Aizu-Furusato-Koen",
+    "養鱒公園": "Yoson-Koen",
+    "会津長野": "Aizu-Nagano",
+    "田島高校前": "Tajima-Koko-Mae",
+    "会津田島": "AizuTajima",
+    "中荒井": "Naka-Arai",
+    "会津荒海": "Aizu-Arakai",
+    "会津山村道場": "Aizu-Sanson-Dojo",
+    "七ヶ岳登山口": "Nanakadake-Tozanguchi",
+    "七日町": "Nanukamachi"
   },
   "stationLines": {
     "Omiya": [
@@ -71629,7 +71904,8 @@
       "Tadami"
     ],
     "Nishi-Wakamatsu": [
-      "Tadami"
+      "Tadami",
+      "AizuRailwayAizu"
     ],
     "Shin-Kaku": [
       "Tadami"
@@ -80103,7 +80379,8 @@
       "YaganAizuKinugawa"
     ],
     "Aizu-Kogen-Ozeguchi": [
-      "YaganAizuKinugawa"
+      "YaganAizuKinugawa",
+      "AizuRailwayAizu"
     ],
     "Chuo-Maebashi": [
       "JomoLine"
@@ -80170,6 +80447,66 @@
     ],
     "Nishi-Kiryu": [
       "JomoLine"
+    ],
+    "Minami-Wakamatsu": [
+      "AizuRailwayAizu"
+    ],
+    "Aizu-Kadota": [
+      "AizuRailwayAizu"
+    ],
+    "Aizu-Amaya": [
+      "AizuRailwayAizu"
+    ],
+    "Ashinomaki-Onsen": [
+      "AizuRailwayAizu"
+    ],
+    "Okawa-Dam-Koen": [
+      "AizuRailwayAizu"
+    ],
+    "Ashinomaki-Onsen-Minami": [
+      "AizuRailwayAizu"
+    ],
+    "Yunokami-Onsen": [
+      "AizuRailwayAizu"
+    ],
+    "To-no-Hetsuri": [
+      "AizuRailwayAizu"
+    ],
+    "Yagoshima": [
+      "AizuRailwayAizu"
+    ],
+    "Aizu-Shimogo": [
+      "AizuRailwayAizu"
+    ],
+    "Aizu-Furusato-Koen": [
+      "AizuRailwayAizu"
+    ],
+    "Yoson-Koen": [
+      "AizuRailwayAizu"
+    ],
+    "Aizu-Nagano": [
+      "AizuRailwayAizu"
+    ],
+    "Tajima-Koko-Mae": [
+      "AizuRailwayAizu"
+    ],
+    "AizuTajima": [
+      "AizuRailwayAizu"
+    ],
+    "Naka-Arai": [
+      "AizuRailwayAizu"
+    ],
+    "Aizu-Arakai": [
+      "AizuRailwayAizu"
+    ],
+    "Aizu-Sanson-Dojo": [
+      "AizuRailwayAizu"
+    ],
+    "Nanakadake-Tozanguchi": [
+      "AizuRailwayAizu"
+    ],
+    "Nanukamachi": [
+      "Tadami"
     ]
   },
   "lineStationOrder": {
@@ -83357,7 +83694,6 @@
     },
     "Tadami": {
       "Aizu-Wakamatsu": 0,
-      "Nanaka-machi": 1,
       "Nishi-Wakamatsu": 2,
       "Aizu-Hongo": 3,
       "Aizu-Takada": 4,
@@ -83390,7 +83726,8 @@
       "Omagari-Tanaka": 31,
       "Echigo-Hirose": 32,
       "Yabukami": 33,
-      "Koide": 34
+      "Koide": 34,
+      "Nanukamachi": 1
     },
     "UtsunomiyaJR": {
       "Tokyo": 0,
@@ -86672,6 +87009,29 @@
       "Jomo-Fujiyamashita": 20,
       "Jomo-Maruyamashita": 21,
       "Nishi-Kiryu": 22
+    },
+    "AizuRailwayAizu": {
+      "Nishi-Wakamatsu": 0,
+      "Minami-Wakamatsu": 1,
+      "Aizu-Kadota": 2,
+      "Aizu-Amaya": 3,
+      "Ashinomaki-Onsen": 4,
+      "Okawa-Dam-Koen": 5,
+      "Ashinomaki-Onsen-Minami": 6,
+      "Yunokami-Onsen": 7,
+      "To-no-Hetsuri": 8,
+      "Yagoshima": 9,
+      "Aizu-Shimogo": 10,
+      "Aizu-Furusato-Koen": 11,
+      "Yoson-Koen": 12,
+      "Aizu-Nagano": 13,
+      "Tajima-Koko-Mae": 14,
+      "AizuTajima": 15,
+      "Naka-Arai": 16,
+      "Aizu-Arakai": 17,
+      "Aizu-Sanson-Dojo": 18,
+      "Nanakadake-Tozanguchi": 19,
+      "Aizu-Kogen-Ozeguchi": 20
     }
   },
   "line_types": {
@@ -86743,7 +87103,8 @@
     "KantetsuRyugasaki": "local",
     "KominatoRailway": "local",
     "YaganAizuKinugawa": "local",
-    "JomoLine": "local"
+    "JomoLine": "local",
+    "AizuRailwayAizu": "local"
   },
   "through_fallback": {
     "SotetsuDirect": {
