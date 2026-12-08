@@ -318,3 +318,46 @@ test('JR East OD fare is one continuous ordinary ticket, never partial or paid t
  const repeated=[mr('Yamanote','Tokyo','Shinjuku'),{type:'transfer',station:'Shinjuku'},mr('ChuoRapid','Shinjuku','Tokyo'),{type:'transfer',station:'Tokyo'},mr('Tokaido','Tokyo','Shinagawa')];
  assert.equal(api.publishedFare(repeated).cash,null);
 });
+
+test('JR East March 2026 trunk tariff bands use integer tenths and ceil, not local-line bands',()=>{
+ const bounds=[[3,160,155],[6,200,199],[10,210,209],[15,260,253],[20,350,341],[25,440,440],[30,530,528],[35,620,616],[40,720,715],[45,810,803],[50,910,902],[60,1040,1034],[70,1230,1221],[80,1410,1408],[90,1600,1595],[100,1790,1782]];
+ for(let i=0;i<bounds.length;i++){
+  const [km,cash,ic]=bounds[i];const b=api.jrEastMainBand(km*10);
+  assert.equal(b.cash,cash);assert.equal(b.ic,ic);assert.equal(b.billableKm,km);
+  if(i+1<bounds.length)assert.equal(api.jrEastMainBand(km*10+1).cash,bounds[i+1][1]);
+ }
+ for(const invalid of [0,-1,NaN,undefined,1.1,1001])assert.equal(api.jrEastMainBand(invalid),null);
+});
+test('JR Article 69 exact four published fare-distance pairs use the shorter tariff',()=>{
+ for(const [line,a,b,km,cash,ic] of [
+  ['KeihinTohoku','Akabane','Omiya',17.1,350,341],
+  ['KeihinTohoku','Nippori','Akabane',7.4,210,209],
+  ['KeihinTohoku','Shinagawa','Tsurumi',14.9,260,253],
+  ['Keiyo','Tokyo','Soga',43,810,803],
+  ['SaikyoKawagoe','Akabane','Omiya',17.1,350,341]
+ ])for(const [x,y] of [[a,b],[b,a]]){
+  const r=api.publishedFare([mr(line,x,y)]);assert.equal(r.cash,cash);assert.equal(r.ic,ic);
+  assert.equal(r.items[0].fareDistanceKm,km);assert.equal(r.items[0].billableKm,Math.ceil(km));
+ }
+ assert.equal(api.publishedFare([mr('KeihinTohoku','Akabane','Urawa')]).cash,null);
+});
+test('JR published specific OD overrides distance tariff; retained and abolished rows are distinct',()=>{
+ for(const [line,a,b,cash,ic,status] of [
+  ['Tokaido','Shinagawa','Yokohama',350,341,'continued'],
+  ['ChuoRapid','Shinjuku','Takao',720,715,'continued'],
+  ['ChuoRapid','Shinjuku','Hachioji',620,616,'continued'],
+  ['Yokosuka','Shimbashi','Kamakura',910,902,'ordinary'],
+  ['Yokosuka','Shimbashi','Yokosuka',1230,1221,'abolished'],
+  ['Yokosuka','Yokohama','Kamakura',440,440,'abolished']
+ ])for(const [x,y] of [[a,b],[b,a]]){
+  const r=api.publishedFare([mr(line,x,y)]);assert.equal(r.cash,cash);assert.equal(r.ic,ic);
+  assert.equal(r.items[0].specificStatus,status);
+ }
+ const shibuya=[mr('Yamanote','Shibuya','Shinjuku'),{type:'transfer',station:'Shinjuku'},mr('ChuoRapid','Shinjuku','Kichijoji')];
+ const r=api.publishedFare(shibuya);assert.equal(r.cash,290);assert.equal(r.ic,281);
+ const narita=[mr('Joban','Ueno','Abiko'),{type:'transfer',station:'Abiko'},mr('NaritaAbikoBranch','Abiko','Narita')];
+ assert.equal(api.publishedFare(narita).ic,1221);
+ const ome=[mr('ChuoRapid','Shinjuku','Tachikawa'),{type:'transfer',station:'Tachikawa'},mr('Ome','Tachikawa','Haijima')];
+ assert.equal(api.publishedFare(ome).cash,530);
+ assert.equal(api.publishedFare([mr('ChuoRapid','Shinjuku','Hachioji',{trainType:'LimitedExpress'})]).cash,null);
+});
