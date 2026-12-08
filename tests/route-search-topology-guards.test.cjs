@@ -53,3 +53,20 @@ test('endpoint walks constrain departure and arrival and extend journey clock',a
   const bad=await window.RouteTimetable.enrichSegments([segs[1],{type:'transfer',station:'Alight',through:true},{type:'transfer',station:'Alight',through:true},segs[1]],{mode:'depart',date:'2026-12-07',time:'12:00'});
   assert.equal(bad.complete,false);assert.equal(bad.reason,'invalid');
 });
+
+test('东京赤坂和富士急行赤坂保持独立车站与线路成员索引',()=>{
+  const check=d=>{
+    assert.deepEqual(Array.from(d.stationLines.Akasaka),['Chiyoda']);
+    assert.deepEqual(Array.from(d.stationLines['Akasaka-Fujikyu']),['Fujikyu']);
+    assert.equal(d.lines.Fujikyu.stations[4],'Akasaka-Fujikyu');
+    assert.ok(d.lines.Chiyoda.stations.includes('Akasaka'));
+    assert.ok(!d.lines.Fujikyu.stations.includes('Akasaka'));
+    assert.equal(d.lineStationOrder.Fujikyu.Akasaka,undefined);
+    assert.equal(d.lineStationOrder.Fujikyu['Akasaka-Fujikyu'],4);
+    assert.ok(Math.abs(d.stations.Akasaka.lng-d.stations['Akasaka-Fujikyu'].lng)>0.5);
+  };
+  check(JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8')));
+  check(JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8')));
+  const window={};vm.runInNewContext(fs.readFileSync('data/core/railway-data.file.js','utf8'),{window});
+  check(window.RAILWAY_DATA);
+});
