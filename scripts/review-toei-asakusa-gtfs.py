@@ -44,9 +44,20 @@ def main():
         coord=data["stations"][sid]
         gap=distance_m(float(stop["stop_lat"]),float(stop["stop_lon"]),coord["lat"],coord["lng"])
         entry={"stop_id":stop["stop_id"],"name":name,"station_id":sid,"gap_m":round(gap,1)}
-        entry["status"]="matched" if gap<=300 else "geo-conflict"
+        code=stop.get("stop_code")
+        entry["stop_code"]=code
+        expected="A-%02d"%(ids.index(sid)+1)
+        # A-17 and E-11 share the canonical Kuramae ID but have
+        # different entrances and locations; retain original coordinates.
+        # Source: https://www.kotsu.metro.tokyo.jp/subway/stations/kuramae.html
+        exception=(stop["stop_id"]=="117" and code=="A-17" and sid=="Kuramae"
+                   and gap<=310 and gap>300)
+        matched=code==expected and (gap<=300 or exception)
+        entry["status"]=("reviewed-shared-station-location" if exception else "matched") if matched else "geo-or-code-conflict"
+        if exception:
+            entry["evidence"]="https://www.kotsu.metro.tokyo.jp/subway/stations/kuramae.html"
         review.append(entry)
-        if gap<=300:mapping[stop["stop_id"]]=sid
+        if matched:mapping[stop["stop_id"]]=sid
     output.mkdir(parents=True,exist_ok=True)
     (output/"asakusa-crosswalk-review.json").write_text(json.dumps(review,ensure_ascii=False,indent=2),encoding="utf-8")
     print("ASAKUSA_CROSSWALK "+json.dumps(review,ensure_ascii=False))
