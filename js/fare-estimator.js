@@ -1258,12 +1258,12 @@
     }
     if(fee===null)return null;
     var ids=s.sourceLineIds||[s.lineId];
-    if(!ids.every(function(id){return id==='Keikyu'||id==='KeikyuKurihama';}))return null;
+    if(!Array.isArray(ids)||!ids.length||!ids.every(function(id){return id==='Keikyu'||id==='KeikyuKurihama';}))return null;
     var base=keikyuOrdinaryFare(segments,schedule,function(h){return h===hit;});
     if(!base)return null;
     return Object.assign({},base,{baseCash:base.cash,baseIc:base.ic,cash:base.cash+fee,ic:base.ic+fee,
       supplement:fee,supplementSource:KEIKYU_WING_SOURCE,supplementRuleSource:KEIKYU_WING_RULE,
-      passengerServiceName:morning?'Morning Wing':'Evening Wing'});
+      service:morning?'Morning Wing':'Evening Wing'});
   }
   // First independently published airport connection OD. Airport
   // connection special discount was abolished 2023-10-01. Do not extend
