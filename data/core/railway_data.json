@@ -59880,7 +59880,7 @@
       "code": "",
       "region": "Chiba Area",
       "type": "straight",
-      "image": "",
+      "image": "../images/鉄道/芝山鉄道/芝山鉄道線.png",
       "durationTotalMin": 4,
       "branchOf": null,
       "stations": [
@@ -59938,7 +59938,7 @@
         "nameEn": "Shibayama Railway Line",
         "nameKo": "시바야마 철도선",
         "color": "#35954a",
-        "icon": "",
+        "icon": "../images/鉄道/芝山鉄道/芝山鉄道線.png",
         "order": 1,
         "lineIds": [
           "ShibayamaRailway"
@@ -59974,7 +59974,7 @@
       "operator": "MaihamaResortLine",
       "region": "Chiba Area",
       "type": "loop",
-      "image": "",
+      "image": "../images/鉄道/舞浜リゾートライン/会社ロゴ.png",
       "durationTotalMin": 13,
       "branchOf": null,
       "stations": [
@@ -60003,7 +60003,7 @@
         "nameEn": "Disney Resort Line",
         "nameKo": "디즈니 리조트 라인",
         "color": "#499d67",
-        "icon": "",
+        "icon": "../images/鉄道/舞浜リゾートライン/会社ロゴ.png",
         "order": 1,
         "lineIds": [
           "DisneyResortLine"
@@ -60029,7 +60029,7 @@
       "color": "#377f72",
       "region": "Ibaraki Area",
       "type": "straight",
-      "image": "",
+      "image": "../images/鉄道/関東鉄道/会社ロゴ.png",
       "branchOf": null,
       "stations": [
         "Toride",
@@ -60111,7 +60111,7 @@
         "nameKo": "조소선",
         "nameEn": "Joso Line",
         "color": "#377f72",
-        "icon": "",
+        "icon": "../images/鉄道/関東鉄道/会社ロゴ.png",
         "order": 1,
         "lineIds": [
           "KantetsuJoso"
@@ -60130,7 +60130,7 @@
       "color": "#377f72",
       "region": "Ibaraki Area",
       "type": "straight",
-      "image": "",
+      "image": "../images/鉄道/関東鉄道/会社ロゴ.png",
       "branchOf": null,
       "stations": [
         "Kantetsu-Sanuki",
@@ -60171,7 +60171,7 @@
         "nameKo": "류가사키선",
         "nameEn": "Ryugasaki Line",
         "color": "#377f72",
-        "icon": "",
+        "icon": "../images/鉄道/関東鉄道/会社ロゴ.png",
         "order": 2,
         "lineIds": [
           "KantetsuRyugasaki"
@@ -60191,7 +60191,7 @@
       "color": "#dcbc9f",
       "region": "Chiba Area",
       "type": "straight",
-      "image": "",
+      "image": "../images/鉄道/小湊鐵道/会社ロゴ.png",
       "branchOf": null,
       "stations": [
         "Goi",
@@ -60282,7 +60282,7 @@
         "nameEn": "Kominato Railway Line",
         "nameKo": "고미나토 철도선",
         "color": "#dcbc9f",
-        "icon": "",
+        "icon": "../images/鉄道/小湊鐵道/会社ロゴ.png",
         "order": 1,
         "lineIds": [
           "KominatoRailway"
@@ -60302,7 +60302,7 @@
       "color": "#9d563b",
       "region": "Kanto Area",
       "type": "straight",
-      "image": "",
+      "image": "../images/鉄道/野岩鉄道/会社ロゴ.png",
       "branchOf": null,
       "stations": [
         "Shin-Fujiwara",
@@ -60377,7 +60377,7 @@
         "nameEn": "Aizu Kinugawa Line",
         "nameKo": "아이즈키누가와선",
         "color": "#9d563b",
-        "icon": "",
+        "icon": "../images/鉄道/野岩鉄道/会社ロゴ.png",
         "order": 1,
         "lineIds": [
           "YaganAizuKinugawa"
@@ -60401,7 +60401,7 @@
       "color": "#6c9945",
       "region": "Kanto Area",
       "type": "straight",
-      "image": "",
+      "image": "../images/鉄道/上毛電気鉄道/会社ロゴ.png",
       "branchOf": null,
       "stations": [
         "Chuo-Maebashi",
@@ -60482,7 +60482,7 @@
         "nameEn": "Jomo Line",
         "nameKo": "조모선",
         "color": "#6c9945",
-        "icon": "",
+        "icon": "../images/鉄道/上毛電気鉄道/会社ロゴ.png",
         "order": 1,
         "lineIds": [
           "JomoLine"
@@ -60505,7 +60505,7 @@
       "color": "#5b8e70",
       "region": "Tohoku Area",
       "type": "straight",
-      "image": "",
+      "image": "../images/鉄道/会津鉄道/会社ロゴ.png",
       "branchOf": null,
       "stations": [
         "Nishi-Wakamatsu",
@@ -60592,7 +60592,7 @@
         "nameEn": "Aizu Line",
         "nameKo": "아이즈선",
         "color": "#5b8e70",
-        "icon": "",
+        "icon": "../images/鉄道/会津鉄道/会社ロゴ.png",
         "order": 1,
         "lineIds": [
           "AizuRailwayAizu"

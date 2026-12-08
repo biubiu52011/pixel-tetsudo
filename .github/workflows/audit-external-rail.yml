@@ -508,7 +508,7 @@ jobs:
           ICON_AUDIT_DIR: ${{ runner.temp }}/rail-icon-audit
         run: |
           python3 - <<'PY'
-          import base64, hashlib, json, os, pathlib, time
+          import hashlib, json, os, pathlib, time
           import urllib.parse, urllib.request
           candidates = {
               'shibayama': 'Number prefix Shibayama.svg',
@@ -544,7 +544,7 @@ jobs:
               try:
                   params = {'action': 'query', 'format': 'json', 'formatversion': '2',
                             'titles': 'File:' + title, 'prop': 'imageinfo',
-                            'iiprop': 'url|size|mime|sha1|extmetadata', 'iiurlwidth': '250',
+                            'iiprop': 'url|size|mime|sha1|extmetadata',
                             'iiextmetadatafilter': 'LicenseShortName|LicenseUrl|UsageTerms|Artist|Credit|Restrictions|AttributionRequired|Copyrighted'}
                   data = json.loads(fetch('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(params), 'commons.wikimedia.org', 1024 * 1024))
                   page, = data['query']['pages']
@@ -564,18 +564,8 @@ jobs:
                       raise ValueError('original digest mismatch: published=' + published + ' actual=' + sha)
                   (out / (key + '.svg')).write_bytes(original)
                   entry['original_sha256'] = hashlib.sha256(original).hexdigest()
-                  thumb = fetch(info['thumburl'], 'upload.wikimedia.org', 256 * 1024)
-                  if thumb[:8] != bytes.fromhex('89504e470d0a1a0a'):
-                      raise ValueError('not PNG')
-                  width, height = int.from_bytes(thumb[16:20], 'big'), int.from_bytes(thumb[20:24], 'big')
-                  if not (0 < width <= 600 and 0 < height <= 600):
-                      raise ValueError('thumbnail size out of bounds')
-                  (out / (key + '.png')).write_bytes(thumb)
-                  entry.update({'thumbnail_url': info['thumburl'], 'thumbnail_sha256': hashlib.sha256(thumb).hexdigest(), 'thumbnail_dimensions': [width, height], 'downloaded': True})
+                  entry['downloaded'] = True
                   print('ICON_META', key, json.dumps(entry, ensure_ascii=True), flush=True)
-                  encoded = base64.b64encode(thumb).decode('ascii')
-                  for i in range(0, len(encoded), 2048):
-                      print('ICON_PNG', key, i // 2048, encoded[i:i+2048], flush=True)
               except Exception as exc:
                   entry['error'] = type(exc).__name__ + ': ' + str(exc)
                   print('ICON_ERROR', key, entry['error'], flush=True)

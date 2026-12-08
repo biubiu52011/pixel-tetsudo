@@ -74,3 +74,19 @@
 
 ## 后续收录政策
 建立物理线路、旅客运输运营商、设施持有者、委托运营方、旅客服务产品、运行状态与有效期的独立字段/关系；全日验收分母须先有外部来源全清单。纯货运、未开业、已废止、暂停客运、机场内部非公共APM以及游乐园设施单独分类；钢索、DMV、有公开客票季节性列车可列入扩展范围，不与普通定期客运混计。只读审计不授权生产数据修改。
+
+## 第33–34批线路图标来源与分类
+
+2026-12-09 JST：只读[原始资产审计](https://github.com/biubiu52011/pixel-tetsudo/actions/runs/48117236817/artifacts/16194311042)取得7份SVG，来源SHA-1与原始字节相符；本地逐张目视、校验SHA-256并按比例渲染为128×128或192×192透明索引PNG（宽标志留透明边，不裁切或拉伸）。Commons API均标为Public domain，除芝山外均有商标限制。仅作运营商/线路识别，不主张获官方合作授权、也不用于商品或暗示背书；小湊特殊合作页面明确社章不属无偿授权对象，非对所有信息性识别用途的许可。独立商标许可未获得，若权利人要求调整须处理。公司标志以`ロゴ`路径分组为通用图标，不冒充正式线路记号。芝山SR图标不修改内部code/线路身份，避免与埼玉高速铁路重名代码影响。关铁两线共用社章。PNG字节Git blob与本地生成值一致。
+
+| 线路 | 标志性质 | 原图来源 | SVG SHA-256 | PNG Git blob |
+|---|---|---|---|---|
+| ShibayamaRailway | 线路记号 SR | [Commons](https://commons.wikimedia.org/wiki/File:Number_prefix_Shibayama.svg) | `6280ced073f94cc0493d0d1a910417b2180770a5b8cfac9f609781e038b0d1a7` | `3c58f90af3668785d9734744c3cd82f3fc2174d0` |
+| DisneyResortLine | 运营商标志，非Disney品牌标志 | [Commons](https://commons.wikimedia.org/wiki/File:Maihama_resort_line_logo.svg) | `df5c5a9f11d42f498c4269e18bee7b4ebe2e420e2bc03f18a7251beeadec6c35` | `cb82dbba4fd2090cc15f0b5ba522f7aeef8ea62b` |
+| KantetsuJoso / KantetsuRyugasaki | 运营商社章，共用 | [Commons](https://commons.wikimedia.org/wiki/File:Kantetsu_Logo.svg) | `68995fd4bf0a24853a5b6da40b4d010ea3769ad7c6de4163344915f95153b9eb` | `2692f6caf00625307cd75d3bb1c2486a929fefcf` |
+| KominatoRailway | 运营商社章 | [Commons](https://commons.wikimedia.org/wiki/File:KTK_logomark.svg) | `7ca95d2e13557e8e1129a0f374a8b6bac0056bf1c2a078e864c38e6d69ecf862` | `62f35cc6740c4846518204f6bb31b3508b8270c1` |
+| YaganAizuKinugawa | 运营商完整标志 | [Commons](https://commons.wikimedia.org/wiki/File:Yagan_Railway_logo.svg) | `3d231e4d333ae3b6be120371a856f97210e841e2f85573df9e832df0650c6222` | `d016a4088a7c4aa2868b5cc9d611c39dfc950fd0` |
+| JomoLine | 运营商社章，1975资料，近年车辆报道证实仍用社章 | [Commons](https://commons.wikimedia.org/wiki/File:Jomo_Electric_Railway_logomark.svg) | `943f69558e0259ebaf45712272d3eda6fde9fa18bf6aac0669578ad59aca59a0` | `6a5d51c568d6d0e6c343d673ebe9d07791bee8de` |
+| AizuRailwayAizu | 运营商社章 | [Commons](https://commons.wikimedia.org/wiki/File:Aizu_Tetsudo_logo_1.svg) | `fbc72037adc49bbefa8f8046340ebaecf351c0087469c026f5e444e67990b99d` | `3d2554ea3e3bf6d7461c24416e22fb056364f803` |
+
+上毛现行社章补充参考：https://rail.hobidas.com/feature/516861/ （2025车辆报道）；会津公司标志补充参考：https://kando-fukushima.jp/companies/3999/ 。既有京成东成田KS字节共用不变。浏览器实机视觉验收仍待完成。

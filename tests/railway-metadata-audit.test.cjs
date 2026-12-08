@@ -116,3 +116,22 @@ test('TS-08 source stop tokens map to all 33 existing station identities without
  assert.equal(Object.keys(scopes.UtsunomiyaLRT).length,19);
  assert.equal(Object.keys(scopes.KanazawaSeaside).length,14);
 });
+
+test('新增八条线路使用七份有来源的真实线路记号或运营商标志',()=>{
+ const crypto=require('node:crypto'),path=require('node:path'),vm=require('node:vm');
+ const canonical=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8'));
+ const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));
+ const window={};vm.runInNewContext(fs.readFileSync('data/core/railway-data.file.js','utf8'),{window});
+ const expected=[["ShibayamaRailway","../images/鉄道/芝山鉄道/芝山鉄道線.png","3c58f90af3668785d9734744c3cd82f3fc2174d0"],["DisneyResortLine","../images/鉄道/舞浜リゾートライン/会社ロゴ.png","cb82dbba4fd2090cc15f0b5ba522f7aeef8ea62b"],["KantetsuJoso","../images/鉄道/関東鉄道/会社ロゴ.png","2692f6caf00625307cd75d3bb1c2486a929fefcf"],["KantetsuRyugasaki","../images/鉄道/関東鉄道/会社ロゴ.png","2692f6caf00625307cd75d3bb1c2486a929fefcf"],["KominatoRailway","../images/鉄道/小湊鐵道/会社ロゴ.png","62f35cc6740c4846518204f6bb31b3508b8270c1"],["YaganAizuKinugawa","../images/鉄道/野岩鉄道/会社ロゴ.png","d016a4088a7c4aa2868b5cc9d611c39dfc950fd0"],["JomoLine","../images/鉄道/上毛電気鉄道/会社ロゴ.png","6a5d51c568d6d0e6c343d673ebe9d07791bee8de"],["AizuRailwayAizu","../images/鉄道/会津鉄道/会社ロゴ.png","3d2554ea3e3bf6d7461c24416e22fb056364f803"]];
+ for(const [id,image,sha] of expected){
+  for(const data of [canonical,compact,window.RAILWAY_DATA]){
+   assert.equal(data.lines[id].image,image,id);
+   assert.equal(data.lines[id].presentation.icon,image,id);
+  }
+  const png=fs.readFileSync(path.resolve(image.replace(/^\.\.\//,'')));
+  assert.deepEqual([...png.subarray(0,8)],[137,80,78,71,13,10,26,10]);
+  assert.equal(crypto.createHash('sha1').update('blob '+png.length+'\0').update(png).digest('hex'),sha,id);
+  assert.ok(id==='ShibayamaRailway'?!image.includes('ロゴ'):image.includes('ロゴ'),id);
+ }
+ assert.equal(canonical.lines.KantetsuJoso.image,canonical.lines.KantetsuRyugasaki.image);
+});
