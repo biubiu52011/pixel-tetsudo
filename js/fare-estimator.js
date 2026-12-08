@@ -982,9 +982,93 @@
       special?{fareRule:'published-specific-od',specificStatus:special[4]}:
       band?{fareRule:'article-69-shorter-distance',fareDistanceKm:fareKm10/10,billableKm:band.billableKm,distanceSource:JR_EAST_DISTANCE_SOURCE}:{});
   }
+  // 2026-11-06 filing: use CURRENT fares, not the proposed March 2028 tariff.
+  // Airport promotional pages conflict with the dated station fare PDFs.
+  var KEISEI_ORDINARY_OD=[["Keisei-Ueno","Nippori","main",150,146,"101"],["Keisei-Ueno","Shin-Mikawashima","main",170,167,"101"],["Keisei-Ueno","Machiya","main",170,167,"101"],["Keisei-Ueno","Senju-Ohashi","main",200,199,"101"],["Keisei-Ueno","Keisei-Sekiya","main",200,199,"101"],["Keisei-Ueno","Horikiri-Shobuen","main",200,199,"101"],["Keisei-Ueno","Ohanajaya","main",200,199,"101"],["Keisei-Ueno","Aoto","main",280,272,"101"],["Keisei-Ueno","Keisei-Takasago","main",280,272,"101"],["Keisei-Ueno","Keisei-Funabashi","main",450,450,"101"],["Keisei-Ueno","Yachiyodai","main",560,555,"101"],["Keisei-Ueno","Katsutadai","main",620,618,"101"],["Keisei-Ueno","Keisei-Narita","main",860,859,"101"],["Keisei-Ueno","Airport-Terminal-2","main",1060,1052,"101"],["Keisei-Ueno","Narita-Airport","main",1060,1052,"101"],["Nippori","Shin-Mikawashima","main",150,146,"103"],["Nippori","Machiya","main",150,146,"103"],["Nippori","Senju-Ohashi","main",170,167,"103"],["Nippori","Keisei-Sekiya","main",200,199,"103"],["Nippori","Horikiri-Shobuen","main",200,199,"103"],["Nippori","Ohanajaya","main",200,199,"103"],["Nippori","Aoto","main",200,199,"103"],["Nippori","Airport-Terminal-2","main",1060,1052,"103"],["Nippori","Narita-Airport","main",1060,1052,"103"],["Aoto","Shin-Mikawashima","main",200,199,"110"],["Aoto","Machiya","main",200,199,"110"],["Aoto","Senju-Ohashi","main",200,199,"110"],["Aoto","Keisei-Sekiya","main",170,167,"110"],["Aoto","Horikiri-Shobuen","main",150,146,"110"],["Aoto","Ohanajaya","main",150,146,"110"],["Aoto","Keisei-Takasago","main",150,146,"110"],["Aoto","Airport-Terminal-2","main",940,936,"110"],["Aoto","Narita-Airport","main",940,936,"110"],["Oshiage","Airport-Terminal-2","main",1000,999,"215"],["Oshiage","Narita-Airport","main",1000,999,"215"],["Keisei-Funabashi","Yachiyodai","main",280,272,"filing"],["Keisei-Funabashi","Katsutadai","main",340,335,"filing"],["Keisei-Funabashi","Keisei-Narita","main",560,555,"filing"],["Keisei-Ueno","Airport-Terminal-2","access",1280,1267,"101"],["Keisei-Ueno","Narita-Airport","access",1280,1267,"101"],["Nippori","Airport-Terminal-2","access",1280,1267,"103"],["Nippori","Narita-Airport","access",1280,1267,"103"],["Aoto","Airport-Terminal-2","access",1150,1141,"110"],["Aoto","Narita-Airport","access",1150,1141,"110"],["Oshiage","Airport-Terminal-2","access",1200,1194,"215"],["Oshiage","Narita-Airport","access",1200,1194,"215"],["Shin-Kamagaya","Airport-Terminal-2","access",930,922,"skyliner"],["Shin-Kamagaya","Narita-Airport","access",930,922,"skyliner"],["Matsudo","Yabashira","matsudo",170,167,"filing"],["Matsudo","Shin-Kamagaya","matsudo",210,209,"filing"]];
+  var KEISEI_ORDINARY_SEQUENCES={"Keisei":["Keisei-Ueno","Nippori","Shin-Mikawashima","Machiya","Senju-Ohashi","Keisei-Sekiya","Horikiri-Shobuen","Ohanajaya","Aoto","Keisei-Takasago","Keisei-Koiwa","Edogawa","Konodai","Ichikawa-Mama","Sugano","Keisei-Yawata","Onigoe","Keisei-Nakayama","Higashi-Nakayama","Keisei-Nishifuna","Kaijin","Keisei-Funabashi","Daijingushita","Funabashi-Keibajo","Yatsu","Keisei-Tsudanuma","Keisei-Ohkubo","Mimomi","Yachiyodai","Keisei-Ohwada","Katsutadai","Shizu","Yuri-ga-oka","Keisei-Usui","Keisei-Sakura","Ohsakura","Keisei-Shisui","Sogo-Sando","Kozu-no-Mori","Keisei-Narita","Airport-Terminal-2","Narita-Airport"],"KeiseiOshiage":["Oshiage","Keisei-Hikifune","Yahiro","Yotsugi","Keisei-Tateishi","Aoto"],"NaritaSkyAccess":["Keisei-Takasago","Higashi-Matsudo","Shin-Kamagaya","Chiba-Newtown-Chuo","Inba-Nihon-Idai","Narita-Yukawa","Airport-Terminal-2","Narita-Airport"],"KeiseiMatsudo":["Keisei-Tsudanuma","Shin-Tsudanuma","Maebara","Yakuendai","Keisei-Narashino","Kita-Narashino","Takane-Kido","Takane-Kodan","Takifudo","Misaki-Chiba","Futawa-Mukodai","Kamagaya-Daibutsu","Hatsutomi","Shin-Kamagaya","Kita-Hatsutomi","Kunugiyama","Motoyama-Chiba","Goko","Tokiwadaira","Yabashira","Minoridai","Matsudo-Shinden","Kami-Hongo","Matsudo"]};
+  var KEISEI_FILING='https://new-www.keisei.co.jp/cms/files/keisei/MASTER/0110/7jlhdCwM.pdf#page=21';
+  function keiseiOrdinaryFare(segments,schedule){
+    var db=window.RailwayDB;if(!db||!db.getLine||!schedule||schedule.complete!==true)return null;
+    var rides=segments.map(function(s,i){return {s:s,i:i};}).filter(function(v){return v.s&&v.s.type==='ride';});
+    if(!rides.length)return null;
+    var first=rides[0],last=rides[rides.length-1],used=[],visited=new Set(),previous=null;
+    if(segments.some(function(s,i){return !s||(s.type!=='ride'&&(s.type!=='transfer'||
+      (s.endpointWalk?!((i===0&&s.endpointWalk==='start')||(i===segments.length-1&&s.endpointWalk==='end')):
+      i<=first.i||i>=last.i)));}))return null;
+    function pathOn(id,a,b){
+      var line=db.getLine(id),order=KEISEI_ORDINARY_SEQUENCES[id];
+      if(!line||line.operator!=='Keisei'||!Array.isArray(line.stations)||!order||
+        order.length!==line.stations.length||!order.every(function(st,i){return st===line.stations[i];}))return null;
+      var x=order.indexOf(a),y=order.indexOf(b);
+      if(x<0||y<0||x===y)return null;
+      var path=order.slice(Math.min(x,y),Math.max(x,y)+1);
+      if(x>y)path.reverse();
+      if((line.topologyBreaks||[]).some(function(e){return path.some(function(st,i){return (e.from===st&&e.to===path[i+1])||(e.to===st&&e.from===path[i+1]);});}))return null;
+      return path;
+    }
+    function boundary(a,b){
+      return (a==='Keisei'&&b==='NaritaSkyAccess'||b==='Keisei'&&a==='NaritaSkyAccess')?'Keisei-Takasago':
+        (a==='Keisei'&&b==='KeiseiOshiage'||b==='Keisei'&&a==='KeiseiOshiage')?'Aoto':null;
+    }
+    for(var n=0;n<rides.length;n++){
+      var v=rides[n],s=v.s,hit=schedule.times&&schedule.times[v.i];
+      if(!hit||hit.dateVerified!==true||!/^odpt\.TrainType:Keisei\.(?:Local|Rapid|Express|LimitedExpress|RapidLimitedExpress|CommuterLimitedExpress|AccessExpress)$/.test(hit.trainType||'')||
+        /skyliner|morning.?liner|evening.?liner|city.?liner|reserved|座席指定|ライナー/i.test([s.trainType,s.passengerServiceName,hit.passengerServiceName,hit.serviceName].filter(Boolean).join(' ')))return null;
+      if(n){
+        var tx=segments[v.i-1];
+        if(v.i!==previous.i+2||!tx||tx.type!=='transfer'||tx.walking||tx.endpointWalk||tx.reboard||
+          previous.s.toStation!==s.fromStation||tx.station!==s.fromStation||(tx.toStation||tx.station)!==s.fromStation)return null;
+        var join=boundary(previous.s.arrivalLineId||previous.s.lineId,s.lineId);
+        if(previous.s.lineId!==s.lineId&&join!==s.fromStation)return null;
+        if(tx.through&&!(schedule.connections&&schedule.connections[v.i-1]&&schedule.connections[v.i-1].through===true))return null;
+      }
+      var ids=s.sourceLineIds||[s.lineId],path;
+      if(!Array.isArray(ids)||!ids.length||ids[0]!==s.lineId||s.stationPath)return null;
+      if(ids.length===1){
+        if(s.arrivalLineId||s.servicePath)return null;
+        path=pathOn(ids[0],s.fromStation,s.toStation);
+      }else if(ids.length===2||ids.length===3){
+        if(new Set(ids).size!==ids.length||s.arrivalLineId!==ids[ids.length-1]||!Array.isArray(s.servicePath))return null;
+        var cursor=s.fromStation;path=[];
+        for(var j=0;j<ids.length;j++){
+          var end=j===ids.length-1?s.toStation:boundary(ids[j],ids[j+1]);
+          if(!end)return null;
+          var part=pathOn(ids[j],cursor,end);
+          if(!part)return null;
+          path=path.concat(j?part.slice(1):part);cursor=end;
+        }
+        if(path.length!==s.servicePath.length||!path.every(function(st,i){return st===s.servicePath[i];}))return null;
+      }else return null;
+      if(!path)return null;
+      if(ids.includes('NaritaSkyAccess')&&hit.trainType!=='odpt.TrainType:Keisei.AccessExpress')return null;
+      if(!ids.includes('NaritaSkyAccess')&&hit.trainType==='odpt.TrainType:Keisei.AccessExpress'&&
+        path.includes('Airport-Terminal-2'))return null;
+      for(var k=n?1:0;k<path.length;k++){if(visited.has(path[k]))return null;visited.add(path[k]);}
+      ids.forEach(function(id){if(used[used.length-1]!==id)used.push(id);});
+      previous=v;
+    }
+    if(new Set(used).size!==used.length)return null;
+    var kind=used.includes('KeiseiMatsudo')?(used.length===1?'matsudo':null):
+      used.includes('NaritaSkyAccess')?'access':'main';
+    if(!kind)return null;
+    // A route involving Sky Access must not also use the main-line
+    // airport approach (or reverse at an airport junction).
+    if(kind==='access'&&visited.has('Keisei-Narita'))return null;
+    var key=odKey(first.s.fromStation,last.s.toStation);
+    var rule=KEISEI_ORDINARY_OD.find(function(r){return r[2]===kind&&odKey(r[0],r[1])===key;});
+    if(!rule)return null;
+    var source=rule[5]==='filing'?KEISEI_FILING:rule[5]==='skyliner'?
+      'https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/skyliner/ticket.php':
+      'https://www.keisei.co.jp/keisei/tetudou/fare/pdf/'+rule[5]+'.pdf';
+    return {segmentIndex:first.i,segmentIndices:rides.map(function(v){return v.i;}),lineId:first.s.lineId,
+      operator:'Keisei',cash:rule[3],ic:rule[4],baseCash:rule[3],baseIc:rule[4],supplement:0,
+      fareRoute:kind,source:source,revisionEvidence:KEISEI_FILING,checkedOn:'2026-12-08'};
+  }
   function publishedFare(segments,schedule) {
     var items=[], unknown=0, cash=0, ic=0;
     if(!Array.isArray(segments))return {complete:false,cash:null,ic:null,items:[],unknown:0};
+    var keisei=keiseiOrdinaryFare(segments,schedule);
+    if(keisei)return {complete:true,cash:keisei.cash,ic:keisei.ic,items:[keisei],unknown:0};
     var jr=jrEastFare(segments,schedule);
     if(jr)return {complete:true,cash:jr.cash,ic:jr.ic,items:[jr],unknown:0};
     var linked=linkedSubwayFare(segments,schedule);

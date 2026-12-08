@@ -361,3 +361,42 @@ test('JR published specific OD overrides distance tariff; retained and abolished
  assert.equal(api.publishedFare(ome).cash,530);
  assert.equal(api.publishedFare([mr('ChuoRapid','Shinjuku','Hachioji',{trainType:'LimitedExpress'})]).cash,null);
 });
+
+test('Keisei current adult ordinary fares distinguish main line and Sky Access without liner fee',()=>{
+ const airport=['Airport-Terminal-2','Narita-Airport'];
+ const seq=id=>data.lines[id].stations;
+ function path(id,a,b){const s=seq(id),x=s.indexOf(a),y=s.indexOf(b);return x<y?s.slice(x,y+1):s.slice(y,x+1).reverse();}
+ function access(a,b){
+  const ids=a==='Oshiage'?['KeiseiOshiage','Keisei','NaritaSkyAccess']:['Keisei','NaritaSkyAccess'];
+  const p=(a==='Oshiage'?path('KeiseiOshiage',a,'Aoto').concat(path('Keisei','Aoto','Keisei-Takasago').slice(1)):path('Keisei',a,'Keisei-Takasago')).concat(path('NaritaSkyAccess','Keisei-Takasago',b).slice(1));
+  return {type:'ride',lineId:ids[0],arrivalLineId:ids.at(-1),sourceLineIds:ids,fromStation:a,toStation:b,servicePath:p};
+ }
+ const ordinary=plan('odpt.TrainType:Keisei.LimitedExpress'),express=plan('odpt.TrainType:Keisei.AccessExpress');
+ for(const a of ['Keisei-Ueno','Nippori','Aoto','Oshiage'])for(const b of airport){
+  const expected=a==='Aoto'?[940,936,1150,1141]:a==='Oshiage'?[1000,999,1200,1194]:[1060,1052,1280,1267];
+  const main=a==='Oshiage'?[mr('KeiseiOshiage',a,'Aoto'),{type:'transfer',station:'Aoto'},mr('Keisei','Aoto',b)]:[mr('Keisei',a,b)];
+  const schedule=a==='Oshiage'?{complete:true,times:{0:ordinary.times[0],2:ordinary.times[0]}}:ordinary;
+  const m=api.publishedFare(main,schedule);assert.equal(m.cash,expected[0]);assert.equal(m.ic,expected[1]);assert.equal(m.items[0].supplement,0);
+  const ride=access(a,b),rev={...ride,fromStation:b,toStation:a,lineId:ride.arrivalLineId,arrivalLineId:ride.lineId,sourceLineIds:[...ride.sourceLineIds].reverse(),servicePath:[...ride.servicePath].reverse()};
+  for(const r of [ride,rev]){const v=api.publishedFare([r],express);assert.equal(v.cash,expected[2]);assert.equal(v.ic,expected[3]);assert.equal(v.items[0].supplement,0);}
+  assert.equal(api.publishedFare([ride],ordinary).cash,null);
+ }
+ const local=mr('NaritaSkyAccess','Shin-Kamagaya','Narita-Airport');
+ assert.equal(api.publishedFare([local],express).ic,922);
+ assert.equal(api.publishedFare([local],plan()).cash,1730);
+});
+test('Keisei dated ordinary station pairs and Matsudo fares reject unknown or paid services',()=>{
+ const p=plan('odpt.TrainType:Keisei.Local');
+ for(const [line,a,b,cash,ic] of [
+  ['Keisei','Keisei-Ueno','Nippori',150,146],['Keisei','Keisei-Ueno','Aoto',280,272],
+  ['Keisei','Keisei-Funabashi','Katsutadai',340,335],
+  ['KeiseiMatsudo','Matsudo','Yabashira',170,167],['KeiseiMatsudo','Matsudo','Shin-Kamagaya',210,209]
+ ])for(const [x,y] of [[a,b],[b,a]]){const r=api.publishedFare([mr(line,x,y)],p);assert.equal(r.cash,cash);assert.equal(r.ic,ic);}
+ const a=mr('Keisei','Keisei-Ueno','Aoto'),b=mr('Keisei','Aoto','Narita-Airport'),tx={type:'transfer',station:'Aoto'};
+ const times={complete:true,times:{0:p.times[0],2:p.times[0]}};
+ assert.equal(api.publishedFare([a,tx,b],times).cash,1060);
+ assert.equal(api.publishedFare([a,{...tx,walking:true},b],times).cash,null);
+ for(const s of [undefined,plan('odpt.TrainType:Keisei.Local',false),plan('odpt.TrainType:Keisei.MorningLiner'),plan('odpt.TrainType:Keisei.Unknown')])assert.equal(api.publishedFare([a],s).cash,null);
+ assert.equal(api.publishedFare([a],{complete:true,times:{0:{...p.times[0],passengerServiceName:'Evening Liner'}}}).cash,null);
+ assert.equal(api.publishedFare([mr('Keisei','Keisei-Ueno','Keisei-Koiwa')],p).cash,null);
+});
