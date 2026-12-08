@@ -32,12 +32,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
+          package-manager-cache: false
       - name: Verify route search and independent passenger data
         run: |
+          node --check js/transfer-badge.js
           node --check js/route-search.js
           node --check js/route-timetable.js
           node --check js/search-ui.js
