@@ -378,3 +378,21 @@ test('第34批野岩铁道：九站正式站序、端点双向及新藤原唯一
  assert.equal(g.get(ids.at(-1)).size,1);
  const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));assert.deepEqual(compact.lines[id],lines[id]);
 });
+
+
+test('第34批上毛线：23站双向拓扑、同名异地与赤城及桐生接续',()=>{
+ const data=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8')),lines=data.lines,id='JomoLine',ids=["Chuo-Maebashi","Jomo-Joto","Jomo-Mitsumata","Jomo-Katakai","Jomo-Kamiizumi","Jomo-Akasaka","Jomo-Shinzo-Kekkan-Center","Jomo-Egi","Jomo-Ogo","Jomo-Higoshi","Jomo-Kitahara","Jomo-Araya","Jomo-Kasukawa","Jomo-Zen","Jomo-Niisato","Jomo-Nikkawa","Jomo-Higashi-Nikkawa","Akagi","Jomo-Kiryu-Kyujomae","Jomo-Tennojuku","Jomo-Fujiyamashita","Jomo-Maruyamashita","Nishi-Kiryu"];
+ const i18n=JSON.parse(fs.readFileSync('data/core/station_i18n.json','utf8'));
+ assert.deepEqual(lines[id].stations,ids);assert.deepEqual(lines[id].throughServices,[]);
+ assert.ok(data.stationLines.Akagi.includes('Kiryu'));assert.ok(data.stationLines.Akagi.includes(id));
+ assert.ok(lines.Ryomo.stations.includes('WK-Kiryu'));assert.ok(!lines.Ryomo.stations.includes('Koryu'));assert.ok(data.stationLines['WK-Kiryu'].includes('Ryomo'));
+ for(const [n,s] of ids.entries()){assert.equal(data.lineStationOrder[id][s],n);assert.ok(data.stationLines[s].includes(id));assert.ok(Number.isFinite(data.stations[s].lat));assert.ok(['ja','zh','ko','en'].every(k=>i18n[s][k]));}
+ const window={STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,RuntimeConfig:{},RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data,getLineDurations:id=>lines[id]?.durations||[]}};
+ vm.runInContext(fs.readFileSync('js/route-search.js','utf8'),vm.createContext({window,console}));const api=window.RouteSearch,g=api.buildStationGraph();
+ for(let n=1;n<ids.length;n++){assert.ok(g.get(ids[n]).has(ids[n-1]));assert.ok(g.get(ids[n-1]).has(ids[n]));}
+ for(const [a,b] of [[ids[0],ids.at(-1)],[ids.at(-1),ids[0]]]){const r=api.findRoute(a,b,'combo');assert.ok(r);assert.equal(JSON.stringify(r.path),JSON.stringify(a===ids[0]?ids:ids.slice().reverse()));}
+ for(const old of ['Akasaka','Shinkawa-Hokkaido','Higashi-Shinkawa'])assert.ok(!ids.includes(old));
+ for(const [a,b] of [['Nishi-Kiryu','WK-Kiryu'],['Jomo-Kiryu-Kyujomae','WK-Undokoen']]){assert.ok(lines[id].transferStations.some(x=>x.station===a&&x.toStation===b&&x.type==='out'));assert.ok(lines.WataraseKeikoku.transferStations.some(x=>x.station===b&&x.toStation===a&&x.type==='out'));}
+ assert.ok(!g.get('Jomo-Kiryu-Kyujomae').has('Aioi'));assert.ok(!lines[id].throughServices.includes('Kiryu'));
+ const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));assert.deepEqual(compact.lines[id],lines[id]);
+});

@@ -18861,6 +18861,94 @@
     "Aizu-Kogen-Ozeguchi": {
       "lat": 37.090028,
       "lng": 139.705111
+    },
+    "Chuo-Maebashi": {
+      "lat": 36.391144,
+      "lng": 139.074908
+    },
+    "Jomo-Joto": {
+      "lat": 36.391186,
+      "lng": 139.08105
+    },
+    "Jomo-Mitsumata": {
+      "lat": 36.393783,
+      "lng": 139.088933
+    },
+    "Jomo-Katakai": {
+      "lat": 36.393992,
+      "lng": 139.095658
+    },
+    "Jomo-Kamiizumi": {
+      "lat": 36.394189,
+      "lng": 139.106731
+    },
+    "Jomo-Akasaka": {
+      "lat": 36.397453,
+      "lng": 139.117453
+    },
+    "Jomo-Shinzo-Kekkan-Center": {
+      "lat": 36.405172,
+      "lng": 139.128828
+    },
+    "Jomo-Egi": {
+      "lat": 36.407353,
+      "lng": 139.133794
+    },
+    "Jomo-Ogo": {
+      "lat": 36.413003,
+      "lng": 139.156664
+    },
+    "Jomo-Higoshi": {
+      "lat": 36.415531,
+      "lng": 139.173486
+    },
+    "Jomo-Kitahara": {
+      "lat": 36.413667,
+      "lng": 139.184839
+    },
+    "Jomo-Araya": {
+      "lat": 36.413806,
+      "lng": 139.196444
+    },
+    "Jomo-Kasukawa": {
+      "lat": 36.416683,
+      "lng": 139.210708
+    },
+    "Jomo-Zen": {
+      "lat": 36.417083,
+      "lng": 139.221892
+    },
+    "Jomo-Niisato": {
+      "lat": 36.418589,
+      "lng": 139.237728
+    },
+    "Jomo-Nikkawa": {
+      "lat": 36.418222,
+      "lng": 139.257844
+    },
+    "Jomo-Higashi-Nikkawa": {
+      "lat": 36.422003,
+      "lng": 139.267594
+    },
+    "Jomo-Kiryu-Kyujomae": {
+      "lat": 36.4192,
+      "lng": 139.298142
+    },
+    "Jomo-Tennojuku": {
+      "lat": 36.414958,
+      "lng": 139.308125
+    },
+    "Jomo-Fujiyamashita": {
+      "lat": 36.414092,
+      "lng": 139.3159
+    },
+    "Jomo-Maruyamashita": {
+      "lat": 36.416803,
+      "lng": 139.321683
+    },
+    "Nishi-Kiryu": {
+      "lat": 36.413958,
+      "lng": 139.333761
     }
   },
   "lines": {
@@ -35380,6 +35468,13 @@
           "lineId": "WataraseKeikoku",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Akagi",
+          "lineId": "JomoLine",
+          "type": "in",
+          "note": "ホーム上の出場・入場機器で精算",
+          "evidenceUrl": "https://www.pref.gunma.jp/page/736876.html"
         }
       ],
       "nameZh": "桐生线",
@@ -35445,15 +35540,6 @@
           "lineNameJa": "わたらせ渓谷鐵道線",
           "lineNameZh": "渡良濑溪谷铁道",
           "sourceUrl": "https://www.tobu.co.jp/railway/guide/station/info/2909/",
-          "referenceOnly": true,
-          "routeEdge": false
-        },
-        {
-          "station": "Akagi",
-          "operator": "Jomo",
-          "lineNameJa": "上毛電気鉄道線",
-          "lineNameZh": "上毛电气铁道",
-          "sourceUrl": "https://www.tobu.co.jp/railway/guide/station/info/2912/",
           "referenceOnly": true,
           "routeEdge": false
         }
@@ -37637,7 +37723,7 @@
         "Ashikaga",
         "Yamamae",
         "Omata",
-        "Koryu",
+        "WK-Kiryu",
         "Iwajuku",
         "Kunisada",
         "Isesaki",
@@ -37702,6 +37788,22 @@
           "lineId": "Joshin",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "WK-Kiryu",
+          "lineId": "WataraseKeikoku",
+          "type": "out",
+          "note": "連絡・IC精算",
+          "evidenceUrl": "https://www.watetsu.com/station/station_wk01.php"
+        },
+        {
+          "station": "WK-Kiryu",
+          "lineId": "JomoLine",
+          "type": "out",
+          "note": "徒歩約5分",
+          "walkMinutesApprox": 5,
+          "evidenceUrl": "https://jomorailway.com/nishikiryu.html",
+          "toStation": "Nishi-Kiryu"
         }
       ],
       "nameZh": "两毛线",
@@ -58338,6 +58440,31 @@
           "lineId": "Kiryu",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "WK-Kiryu",
+          "lineId": "Ryomo",
+          "type": "out",
+          "note": "連絡・IC精算",
+          "evidenceUrl": "https://www.watetsu.com/station/station_wk01.php"
+        },
+        {
+          "station": "WK-Kiryu",
+          "lineId": "JomoLine",
+          "type": "out",
+          "note": "徒歩約5分",
+          "walkMinutesApprox": 5,
+          "evidenceUrl": "https://jomorailway.com/nishikiryu.html",
+          "toStation": "Nishi-Kiryu"
+        },
+        {
+          "station": "WK-Undokoen",
+          "lineId": "JomoLine",
+          "type": "out",
+          "note": "徒歩約5分",
+          "walkMinutesApprox": 5,
+          "evidenceUrl": "https://watetsu.com/station/station_wk04.php",
+          "toStation": "Jomo-Kiryu-Kyujomae"
         }
       ],
       "presentation": {
@@ -60050,6 +60177,101 @@
       "operatingPrefectures": [
         "Tochigi",
         "Fukushima"
+      ]
+    },
+    "JomoLine": {
+      "name": "上毛線",
+      "nameJa": "上毛線",
+      "nameEn": "Jomo Line",
+      "nameZh": "上毛线",
+      "nameKo": "조모선",
+      "code": "",
+      "operator": "Jomo",
+      "color": "#6c9945",
+      "region": "Kanto Area",
+      "type": "straight",
+      "image": "",
+      "branchOf": null,
+      "stations": [
+        "Chuo-Maebashi",
+        "Jomo-Joto",
+        "Jomo-Mitsumata",
+        "Jomo-Katakai",
+        "Jomo-Kamiizumi",
+        "Jomo-Akasaka",
+        "Jomo-Shinzo-Kekkan-Center",
+        "Jomo-Egi",
+        "Jomo-Ogo",
+        "Jomo-Higoshi",
+        "Jomo-Kitahara",
+        "Jomo-Araya",
+        "Jomo-Kasukawa",
+        "Jomo-Zen",
+        "Jomo-Niisato",
+        "Jomo-Nikkawa",
+        "Jomo-Higashi-Nikkawa",
+        "Akagi",
+        "Jomo-Kiryu-Kyujomae",
+        "Jomo-Tennojuku",
+        "Jomo-Fujiyamashita",
+        "Jomo-Maruyamashita",
+        "Nishi-Kiryu"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Akagi",
+          "lineId": "Kiryu",
+          "type": "in",
+          "note": "ホーム上の出場・入場機器で精算",
+          "evidenceUrl": "https://www.pref.gunma.jp/page/736876.html"
+        },
+        {
+          "station": "Nishi-Kiryu",
+          "lineId": "WataraseKeikoku",
+          "type": "out",
+          "note": "徒歩約5分",
+          "walkMinutesApprox": 5,
+          "evidenceUrl": "https://jomorailway.com/nishikiryu.html",
+          "toStation": "WK-Kiryu"
+        },
+        {
+          "station": "Nishi-Kiryu",
+          "lineId": "Ryomo",
+          "type": "out",
+          "note": "徒歩約5分",
+          "walkMinutesApprox": 5,
+          "evidenceUrl": "https://jomorailway.com/nishikiryu.html",
+          "toStation": "WK-Kiryu"
+        },
+        {
+          "station": "Jomo-Kiryu-Kyujomae",
+          "lineId": "WataraseKeikoku",
+          "type": "out",
+          "note": "徒歩約5分",
+          "walkMinutesApprox": 5,
+          "evidenceUrl": "https://watetsu.com/station/station_wk04.php",
+          "toStation": "WK-Undokoen"
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "上毛線",
+        "nameZh": "上毛线",
+        "nameEn": "Jomo Line",
+        "nameKo": "조모선",
+        "color": "#6c9945",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "JomoLine"
+        ],
+        "operatorGroup": "JOMO"
+      },
+      "timetableDataStatus": "station_topology_only",
+      "operatingPrefectures": [
+        "Gunma"
       ]
     }
   },
@@ -64114,7 +64336,29 @@
     "中三依温泉": "Nakamiyori-Onsen",
     "上三依塩原温泉口": "Kamimiyori-Shiobara-Onsenguchi",
     "男鹿高原": "Ojika-Kogen",
-    "会津高原尾瀬口": "Aizu-Kogen-Ozeguchi"
+    "会津高原尾瀬口": "Aizu-Kogen-Ozeguchi",
+    "中央前橋": "Chuo-Maebashi",
+    "城東": "Jomo-Joto",
+    "三俣": "Jomo-Mitsumata",
+    "片貝": "Jomo-Katakai",
+    "上泉": "Jomo-Kamiizumi",
+    "赤坂（上毛電鉄）": "Jomo-Akasaka",
+    "心臓血管センター": "Jomo-Shinzo-Kekkan-Center",
+    "江木": "Jomo-Egi",
+    "大胡": "Jomo-Ogo",
+    "樋越": "Jomo-Higoshi",
+    "北原": "Jomo-Kitahara",
+    "新屋": "Jomo-Araya",
+    "粕川": "Jomo-Kasukawa",
+    "膳": "Jomo-Zen",
+    "新里": "Jomo-Niisato",
+    "新川（上毛電鉄）": "Jomo-Nikkawa",
+    "東新川（上毛電鉄）": "Jomo-Higashi-Nikkawa",
+    "桐生球場前": "Jomo-Kiryu-Kyujomae",
+    "天王宿": "Jomo-Tennojuku",
+    "富士山下": "Jomo-Fujiyamashita",
+    "丸山下": "Jomo-Maruyamashita",
+    "西桐生": "Nishi-Kiryu"
   },
   "stationLines": {
     "Omiya": [
@@ -68291,7 +68535,8 @@
       "WataraseKeikoku"
     ],
     "Akagi": [
-      "Kiryu"
+      "Kiryu",
+      "JomoLine"
     ],
     "Hon_Nakano": [
       "Koizumi"
@@ -78540,7 +78785,8 @@
       "HitachinakaMinato"
     ],
     "WK-Kiryu": [
-      "WataraseKeikoku"
+      "WataraseKeikoku",
+      "Ryomo"
     ],
     "WK-Shimo-Shinden": [
       "WataraseKeikoku"
@@ -79858,6 +80104,72 @@
     ],
     "Aizu-Kogen-Ozeguchi": [
       "YaganAizuKinugawa"
+    ],
+    "Chuo-Maebashi": [
+      "JomoLine"
+    ],
+    "Jomo-Joto": [
+      "JomoLine"
+    ],
+    "Jomo-Mitsumata": [
+      "JomoLine"
+    ],
+    "Jomo-Katakai": [
+      "JomoLine"
+    ],
+    "Jomo-Kamiizumi": [
+      "JomoLine"
+    ],
+    "Jomo-Akasaka": [
+      "JomoLine"
+    ],
+    "Jomo-Shinzo-Kekkan-Center": [
+      "JomoLine"
+    ],
+    "Jomo-Egi": [
+      "JomoLine"
+    ],
+    "Jomo-Ogo": [
+      "JomoLine"
+    ],
+    "Jomo-Higoshi": [
+      "JomoLine"
+    ],
+    "Jomo-Kitahara": [
+      "JomoLine"
+    ],
+    "Jomo-Araya": [
+      "JomoLine"
+    ],
+    "Jomo-Kasukawa": [
+      "JomoLine"
+    ],
+    "Jomo-Zen": [
+      "JomoLine"
+    ],
+    "Jomo-Niisato": [
+      "JomoLine"
+    ],
+    "Jomo-Nikkawa": [
+      "JomoLine"
+    ],
+    "Jomo-Higashi-Nikkawa": [
+      "JomoLine"
+    ],
+    "Jomo-Kiryu-Kyujomae": [
+      "JomoLine"
+    ],
+    "Jomo-Tennojuku": [
+      "JomoLine"
+    ],
+    "Jomo-Fujiyamashita": [
+      "JomoLine"
+    ],
+    "Jomo-Maruyamashita": [
+      "JomoLine"
+    ],
+    "Nishi-Kiryu": [
+      "JomoLine"
     ]
   },
   "lineStationOrder": {
@@ -81943,14 +82255,27 @@
     },
     "Ryomo": {
       "Oyama": 0,
-      "Tochigi": 1,
-      "Sano": 2,
-      "Isesaki": 3,
-      "Maebashi": 4,
-      "Shin-Maebashi": 5,
-      "Ino": 6,
-      "Takasaki-Tonyamachi": 7,
-      "Takasaki": 8
+      "Omoigawa": 1,
+      "Tochigi": 2,
+      "Ohirashita": 3,
+      "Iwafune": 4,
+      "Sano": 5,
+      "Tomita": 6,
+      "Ashikaga-Flower-Park": 7,
+      "Ashikaga": 8,
+      "Yamamae": 9,
+      "Omata": 10,
+      "WK-Kiryu": 11,
+      "Iwajuku": 12,
+      "Kunisada": 13,
+      "Isesaki": 14,
+      "Komagata": 15,
+      "Maebashi-Oshima": 16,
+      "Maebashi": 17,
+      "Shin-Maebashi": 18,
+      "Ino": 19,
+      "Takasaki-Tonyamachi": 20,
+      "Takasaki": 21
     },
     "Sagami": {
       "Chigasaki": 0,
@@ -86322,6 +86647,31 @@
       "Kamimiyori-Shiobara-Onsenguchi": 6,
       "Ojika-Kogen": 7,
       "Aizu-Kogen-Ozeguchi": 8
+    },
+    "JomoLine": {
+      "Chuo-Maebashi": 0,
+      "Jomo-Joto": 1,
+      "Jomo-Mitsumata": 2,
+      "Jomo-Katakai": 3,
+      "Jomo-Kamiizumi": 4,
+      "Jomo-Akasaka": 5,
+      "Jomo-Shinzo-Kekkan-Center": 6,
+      "Jomo-Egi": 7,
+      "Jomo-Ogo": 8,
+      "Jomo-Higoshi": 9,
+      "Jomo-Kitahara": 10,
+      "Jomo-Araya": 11,
+      "Jomo-Kasukawa": 12,
+      "Jomo-Zen": 13,
+      "Jomo-Niisato": 14,
+      "Jomo-Nikkawa": 15,
+      "Jomo-Higashi-Nikkawa": 16,
+      "Akagi": 17,
+      "Jomo-Kiryu-Kyujomae": 18,
+      "Jomo-Tennojuku": 19,
+      "Jomo-Fujiyamashita": 20,
+      "Jomo-Maruyamashita": 21,
+      "Nishi-Kiryu": 22
     }
   },
   "line_types": {
@@ -86392,7 +86742,8 @@
     "KantetsuJoso": "local",
     "KantetsuRyugasaki": "local",
     "KominatoRailway": "local",
-    "YaganAizuKinugawa": "local"
+    "YaganAizuKinugawa": "local",
+    "JomoLine": "local"
   },
   "through_fallback": {
     "SotetsuDirect": {

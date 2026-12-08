@@ -35499,5 +35499,137 @@
     "zh": "会津高原尾濑口",
     "ko": "아이즈코겐오제구치",
     "en": "Aizu Kogen Ozeguchi"
+  },
+  "Chuo-Maebashi": {
+    "ja": "中央前橋",
+    "zh": "中央前桥",
+    "ko": "주오마에바시",
+    "en": "Chuo Maebashi"
+  },
+  "Jomo-Joto": {
+    "ja": "城東",
+    "zh": "城东",
+    "ko": "조토",
+    "en": "Joto"
+  },
+  "Jomo-Mitsumata": {
+    "ja": "三俣",
+    "zh": "三俣",
+    "ko": "미쓰마타",
+    "en": "Mitsumata"
+  },
+  "Jomo-Katakai": {
+    "ja": "片貝",
+    "zh": "片贝",
+    "ko": "가타카이",
+    "en": "Katakai"
+  },
+  "Jomo-Kamiizumi": {
+    "ja": "上泉",
+    "zh": "上泉",
+    "ko": "가미이즈미",
+    "en": "Kamiizumi"
+  },
+  "Jomo-Akasaka": {
+    "ja": "赤坂",
+    "zh": "赤坂",
+    "ko": "아카사카",
+    "en": "Akasaka"
+  },
+  "Jomo-Shinzo-Kekkan-Center": {
+    "ja": "心臓血管センター",
+    "zh": "心脏血管中心",
+    "ko": "신조켁칸센터",
+    "en": "Shinzo Kekkan Center"
+  },
+  "Jomo-Egi": {
+    "ja": "江木",
+    "zh": "江木",
+    "ko": "에기",
+    "en": "Egi"
+  },
+  "Jomo-Ogo": {
+    "ja": "大胡",
+    "zh": "大胡",
+    "ko": "오고",
+    "en": "Ogo"
+  },
+  "Jomo-Higoshi": {
+    "ja": "樋越",
+    "zh": "樋越",
+    "ko": "히고시",
+    "en": "Higoshi"
+  },
+  "Jomo-Kitahara": {
+    "ja": "北原",
+    "zh": "北原",
+    "ko": "기타하라",
+    "en": "Kitahara"
+  },
+  "Jomo-Araya": {
+    "ja": "新屋",
+    "zh": "新屋",
+    "ko": "아라야",
+    "en": "Araya"
+  },
+  "Jomo-Kasukawa": {
+    "ja": "粕川",
+    "zh": "粕川",
+    "ko": "가스카와",
+    "en": "Kasukawa"
+  },
+  "Jomo-Zen": {
+    "ja": "膳",
+    "zh": "膳",
+    "ko": "젠",
+    "en": "Zen"
+  },
+  "Jomo-Niisato": {
+    "ja": "新里",
+    "zh": "新里",
+    "ko": "니사토",
+    "en": "Niisato"
+  },
+  "Jomo-Nikkawa": {
+    "ja": "新川",
+    "zh": "新川",
+    "ko": "닛카와",
+    "en": "Nikkawa"
+  },
+  "Jomo-Higashi-Nikkawa": {
+    "ja": "東新川",
+    "zh": "东新川",
+    "ko": "히가시닛카와",
+    "en": "Higashi Nikkawa"
+  },
+  "Jomo-Kiryu-Kyujomae": {
+    "ja": "桐生球場前",
+    "zh": "桐生球场前",
+    "ko": "기류규조마에",
+    "en": "Kiryu Kyujomae"
+  },
+  "Jomo-Tennojuku": {
+    "ja": "天王宿",
+    "zh": "天王宿",
+    "ko": "덴노주쿠",
+    "en": "Tennojuku"
+  },
+  "Jomo-Fujiyamashita": {
+    "ja": "富士山下",
+    "zh": "富士山下",
+    "ko": "후지야마시타",
+    "en": "Fujiyamashita"
+  },
+  "Jomo-Maruyamashita": {
+    "ja": "丸山下",
+    "zh": "丸山下",
+    "ko": "마루야마시타",
+    "en": "Maruyamashita"
+  },
+  "Nishi-Kiryu": {
+    "ja": "西桐生",
+    "zh": "西桐生",
+    "ko": "니시키류",
+    "en": "Nishi Kiryu"
   }
 }
