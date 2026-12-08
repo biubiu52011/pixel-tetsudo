@@ -32528,42 +32528,54 @@
       "address": "東京都足立区千住4-19-13",
       "menu": [
         {
-          "item": "みたらし団子"
+          "item": "栗っ娘",
+          "sourceType": "official",
+          "sourceUrl": "https://www.adachikanko.net/recommend/2024_09_01-2",
+          "verifiedAt": "2026-12-08"
         },
         {
-          "item": "きんつば"
+          "item": "千住小町",
+          "sourceType": "official",
+          "sourceUrl": "https://www.adachikanko.net/recommend/2024_09_01-2",
+          "verifiedAt": "2026-12-08"
         },
         {
-          "item": "どら焼き"
+          "item": "俵もなか",
+          "sourceType": "official",
+          "sourceUrl": "https://www.adachikanko.net/recommend/2024_09_01-2",
+          "verifiedAt": "2026-12-08"
         },
         {
-          "item": "千住小町"
+          "item": "季節の練り切り",
+          "sourceType": "official",
+          "sourceUrl": "https://www.adachikanko.net/recommend/2024_09_01-2",
+          "verifiedAt": "2026-12-08"
         }
       ],
       "menu_i18n": [
         {
-          "ja": "みたらし団子",
-          "zh": "御手洗团子",
-          "en": "Mitarashi dango",
-          "ko": "미타라시 당고"
-        },
-        {
-          "ja": "きんつば",
-          "zh": "金锷烧",
-          "en": "Kintsuba",
-          "ko": "킨츠바"
-        },
-        {
-          "ja": "どら焼き",
-          "zh": "铜锣烧",
-          "en": "Dorayaki",
-          "ko": "도라야키"
+          "ja": "栗っ娘",
+          "zh": "栗子馒头「栗っ娘」",
+          "en": "Kurikko chestnut manju",
+          "ko": "밤 만주 ‘쿠릿코’"
         },
         {
           "ja": "千住小町",
           "zh": "千住小町（栗子铜锣烧）",
           "en": "Senju Komachi (chestnut dorayaki)",
           "ko": "센주 코마치(밤 도라야키)"
+        },
+        {
+          "ja": "俵もなか",
+          "zh": "俵最中（红豆馅）",
+          "en": "Tawara monaka (bean-filled wafer)",
+          "ko": "다와라 모나카(팥소 과자)"
+        },
+        {
+          "ja": "季節の練り切り",
+          "zh": "季节练切",
+          "en": "Seasonal nerikiri",
+          "ko": "계절 네리키리"
         }
       ],
       "visitNotes": [
