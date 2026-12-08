@@ -313,3 +313,34 @@ test('第34批关东铁道：25+3站正式站序、独立龙崎站、双向可�
     assert.ok(lines[other].transferStations.some(t=>t.station===st&&t.lineId==='KantetsuJoso'));
  }
 });
+
+test('第34批小湊铁道：18站资产登记、现行12站双向可乘拓扑、19个停运区间负例',()=>{
+ const data=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8')),lines=data.lines;
+ const i18n=JSON.parse(fs.readFileSync('data/core/station_i18n.json','utf8'));
+ const id='KominatoRailway',ids=['Goi','Kazusa-Murakami','Amaariki','Kazusa-Mitsumata','Kazusa-Yamada','Kofudai-Chiba','Umatate','Kazusa-Ushiku','Kazusa-Kawama','Kazusa-Tsurumai','Kazusa-Kubo','Takataki','Satomi','Itabu','Tsukizaki','Kazusa-Okubo','Yoro-Keikoku','ISU-Kazusa-Nakano'];
+ assert.deepEqual(lines[id].stations,ids);assert.equal(lines[id].topologyBreaks.length,6);assert.equal(lines.Isumi.topologyBreaks.length,13);
+ assert.ok(data.stationLines.Goi.includes('Uchibo'));assert.ok(data.stationLines['ISU-Kazusa-Nakano'].includes('Isumi'));
+ const window={STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,RuntimeConfig:{},RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data,getLineDurations:id=>lines[id]?.durations||[]}};
+ vm.runInContext(fs.readFileSync('js/route-search.js','utf8'),vm.createContext({window,console}));
+ const api=window.RouteSearch,g=api.buildStationGraph();
+ for(const [n,st]of ids.entries()){
+   assert.equal(data.lineStationOrder[id][st],n);assert.ok(data.stationLines[st].includes(id));assert.ok(Number.isFinite(data.stations[st].lat));assert.ok(['ja','zh','ko','en'].every(k=>i18n[st][k]));
+   if(n&&n<12){assert.ok(g.get(st).has(ids[n-1]));assert.ok(g.get(ids[n-1]).has(st));}
+ }
+ for(const [a,b]of [['Goi','Takataki'],['Takataki','Goi']]){
+   const r=api.findRoute(a,b,'combo');assert.ok(r);assert.equal(JSON.stringify(r.path),JSON.stringify(a==='Goi'?ids.slice(0,12):ids.slice(0,12).reverse()));assert.equal(r.routeSegments.length,1);
+ }
+ for(const lineId of [id,'Isumi'])for(const edge of lines[lineId].topologyBreaks){
+   for(const [a,b]of [[edge.from,edge.to],[edge.to,edge.from]]){
+      assert.equal(g.get(a).has(b),false,a+'→'+b);
+      assert.ok(!api.getLinesForSegment(a,b).includes(lines[lineId].name));
+      assert.equal(api.findRoute(a,b,'combo'),null);
+      assert.equal(api.findDirectServiceCandidates(a,b,'combo').length,0);
+   }
+ }
+ assert.equal(api.findRoute('Goi','ISU-Kazusa-Nakano','combo'),null);
+ assert.equal(api.findRoute('Ohara','ISU-Kazusa-Nakano','combo'),null);
+ assert.ok(lines.Uchibo.transferStations.some(t=>t.station==='Goi'&&t.lineId===id&&t.type==='out'));
+ assert.ok(lines[id].transferStations.some(t=>t.station==='ISU-Kazusa-Nakano'&&t.lineId==='Isumi'));
+ const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));assert.deepEqual(compact.lines[id],lines[id]);assert.deepEqual(compact.lines.Isumi,lines.Isumi);
+});

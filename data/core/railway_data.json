@@ -18765,6 +18765,70 @@
     "Kantetsu-Ryugasaki": {
       "lat": 35.908492,
       "lng": 140.179253
+    },
+    "Kazusa-Murakami": {
+      "lat": 35.496171,
+      "lng": 140.100355
+    },
+    "Amaariki": {
+      "lat": 35.481729,
+      "lng": 140.124264
+    },
+    "Kazusa-Mitsumata": {
+      "lat": 35.46592,
+      "lng": 140.12672
+    },
+    "Kazusa-Yamada": {
+      "lat": 35.454105,
+      "lng": 140.126128
+    },
+    "Kofudai-Chiba": {
+      "lat": 35.439662,
+      "lng": 140.114174
+    },
+    "Umatate": {
+      "lat": 35.423795,
+      "lng": 140.114719
+    },
+    "Kazusa-Ushiku": {
+      "lat": 35.400213,
+      "lng": 140.142255
+    },
+    "Kazusa-Kawama": {
+      "lat": 35.388047,
+      "lng": 140.150968
+    },
+    "Kazusa-Tsurumai": {
+      "lat": 35.381346,
+      "lng": 140.165006
+    },
+    "Kazusa-Kubo": {
+      "lat": 35.367481,
+      "lng": 140.154438
+    },
+    "Takataki": {
+      "lat": 35.353074,
+      "lng": 140.150246
+    },
+    "Satomi": {
+      "lat": 35.336685,
+      "lng": 140.145505
+    },
+    "Itabu": {
+      "lat": 35.320512,
+      "lng": 140.142358
+    },
+    "Tsukizaki": {
+      "lat": 35.302203,
+      "lng": 140.139394
+    },
+    "Kazusa-Okubo": {
+      "lat": 35.283367,
+      "lng": 140.145924
+    },
+    "Yoro-Keikoku": {
+      "lat": 35.266409,
+      "lng": 140.159382
     }
   },
   "lines": {
@@ -40203,6 +40267,13 @@
           "lineId": "SobuMain",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Goi",
+          "lineId": "KominatoRailway",
+          "type": "out",
+          "note": "乗換改札でJR運賃精算",
+          "evidenceUrl": "https://www.kominato.co.jp/guide/faq/"
         }
       ],
       "nameZh": "内房线",
@@ -57990,6 +58061,13 @@
           "lineId": "Sotobo",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "ISU-Kazusa-Nakano",
+          "lineId": "KominatoRailway",
+          "type": "out",
+          "note": "鉄道運休中・連絡可否未確認",
+          "evidenceUrl": "https://isumirail.co.jp/unkoualert"
         }
       ],
       "presentation": {
@@ -58010,6 +58088,99 @@
       "sourceQuality": "official_station_order_mlit2024_coords",
       "operatingPrefectures": [
         "Chiba"
+      ],
+      "topologyBreaks": [
+        {
+          "from": "Ohara",
+          "to": "ISU-Nishi-Ohara",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Nishi-Ohara",
+          "to": "ISU-Kazusa-Azuma",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Kazusa-Azuma",
+          "to": "ISU-Nittano",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Nittano",
+          "to": "ISU-Kuniyoshi",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Kuniyoshi",
+          "to": "ISU-Kazusa-Nakagawa",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Kazusa-Nakagawa",
+          "to": "ISU-Shiromigaoka",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Shiromigaoka",
+          "to": "ISU-Otaki",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Otaki",
+          "to": "ISU-Koyamatsu",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Koyamatsu",
+          "to": "ISU-Higashi-Fusamoto",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Higashi-Fusamoto",
+          "to": "ISU-Kugahara",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Kugahara",
+          "to": "ISU-Fusamoto",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Fusamoto",
+          "to": "ISU-Nishihata",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "ISU-Nishihata",
+          "to": "ISU-Kazusa-Nakano",
+          "reason": "temporary-full-rail-suspension-2026-12-08",
+          "sourceUrl": "https://isumirail.co.jp/unkoualert",
+          "checkedOn": "2026-12-08"
+        }
       ]
     },
     "HitachinakaMinato": {
@@ -59637,6 +59808,117 @@
         "operatorGroup": "KANTO_RAILWAY"
       },
       "durationTotalMin": 7
+    },
+    "KominatoRailway": {
+      "name": "小湊鉄道線",
+      "nameJa": "小湊鉄道線",
+      "nameEn": "Kominato Railway Line",
+      "nameZh": "小湊铁道线",
+      "nameKo": "고미나토 철도선",
+      "code": "",
+      "operator": "KominatoRailway",
+      "color": "#dcbc9f",
+      "region": "Chiba Area",
+      "type": "straight",
+      "image": "",
+      "branchOf": null,
+      "stations": [
+        "Goi",
+        "Kazusa-Murakami",
+        "Amaariki",
+        "Kazusa-Mitsumata",
+        "Kazusa-Yamada",
+        "Kofudai-Chiba",
+        "Umatate",
+        "Kazusa-Ushiku",
+        "Kazusa-Kawama",
+        "Kazusa-Tsurumai",
+        "Kazusa-Kubo",
+        "Takataki",
+        "Satomi",
+        "Itabu",
+        "Tsukizaki",
+        "Kazusa-Okubo",
+        "Yoro-Keikoku",
+        "ISU-Kazusa-Nakano"
+      ],
+      "durations": [],
+      "throughServices": [],
+      "transferStations": [
+        {
+          "station": "Goi",
+          "lineId": "Uchibo",
+          "type": "out",
+          "note": "乗換改札でJR運賃精算",
+          "evidenceUrl": "https://www.kominato.co.jp/guide/faq/"
+        },
+        {
+          "station": "ISU-Kazusa-Nakano",
+          "lineId": "Isumi",
+          "type": "out",
+          "note": "鉄道運休中・連絡可否未確認",
+          "evidenceUrl": "https://isumirail.co.jp/unkoualert"
+        }
+      ],
+      "topologyBreaks": [
+        {
+          "from": "Takataki",
+          "to": "Satomi",
+          "reason": "temporary-rail-suspension-2026-12-08",
+          "sourceUrl": "https://www.kominato.co.jp/",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "Satomi",
+          "to": "Itabu",
+          "reason": "temporary-rail-suspension-2026-12-08",
+          "sourceUrl": "https://www.kominato.co.jp/",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "Itabu",
+          "to": "Tsukizaki",
+          "reason": "temporary-rail-suspension-2026-12-08",
+          "sourceUrl": "https://www.kominato.co.jp/",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "Tsukizaki",
+          "to": "Kazusa-Okubo",
+          "reason": "temporary-rail-suspension-2026-12-08",
+          "sourceUrl": "https://www.kominato.co.jp/",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "Kazusa-Okubo",
+          "to": "Yoro-Keikoku",
+          "reason": "temporary-rail-suspension-2026-12-08",
+          "sourceUrl": "https://www.kominato.co.jp/",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "from": "Yoro-Keikoku",
+          "to": "ISU-Kazusa-Nakano",
+          "reason": "temporary-rail-suspension-2026-12-08",
+          "sourceUrl": "https://www.kominato.co.jp/",
+          "checkedOn": "2026-12-08"
+        }
+      ],
+      "presentation": {
+        "code": "",
+        "nameJa": "小湊鉄道線",
+        "nameZh": "小湊铁道线",
+        "nameEn": "Kominato Railway Line",
+        "nameKo": "고미나토 철도선",
+        "color": "#dcbc9f",
+        "icon": "",
+        "order": 1,
+        "lineIds": [
+          "KominatoRailway"
+        ],
+        "operatorGroup": "KOMINATO_RAILWAY"
+      },
+      "timetableDataStatus": "station_topology_only"
     }
   },
   "name_map": {
@@ -63676,7 +63958,23 @@
     "佐貫": "Kantetsu-Sanuki",
     "入地": "Ireji",
     "竜ヶ崎": "Kantetsu-Ryugasaki",
-    "下妻": "Shimotsuma"
+    "下妻": "Shimotsuma",
+    "上総村上": "Kazusa-Murakami",
+    "海士有木": "Amaariki",
+    "上総三又": "Kazusa-Mitsumata",
+    "上総山田": "Kazusa-Yamada",
+    "光風台": "Kofudai-Chiba",
+    "馬立": "Umatate",
+    "上総牛久": "Kazusa-Ushiku",
+    "上総川間": "Kazusa-Kawama",
+    "上総鶴舞": "Kazusa-Tsurumai",
+    "上総久保": "Kazusa-Kubo",
+    "高滝": "Takataki",
+    "里見": "Satomi",
+    "飯給": "Itabu",
+    "月崎": "Tsukizaki",
+    "上総大久保": "Kazusa-Okubo",
+    "養老渓谷": "Yoro-Keikoku"
   },
   "stationLines": {
     "Omiya": [
@@ -69309,7 +69607,8 @@
       "Uchibo"
     ],
     "Goi": [
-      "Uchibo"
+      "Uchibo",
+      "KominatoRailway"
     ],
     "Anegasaki": [
       "Uchibo"
@@ -78066,7 +78365,8 @@
       "Isumi"
     ],
     "ISU-Kazusa-Nakano": [
-      "Isumi"
+      "Isumi",
+      "KominatoRailway"
     ],
     "HMR-Kokimae": [
       "HitachinakaMinato"
@@ -79345,6 +79645,54 @@
     ],
     "Kantetsu-Ryugasaki": [
       "KantetsuRyugasaki"
+    ],
+    "Kazusa-Murakami": [
+      "KominatoRailway"
+    ],
+    "Amaariki": [
+      "KominatoRailway"
+    ],
+    "Kazusa-Mitsumata": [
+      "KominatoRailway"
+    ],
+    "Kazusa-Yamada": [
+      "KominatoRailway"
+    ],
+    "Kofudai-Chiba": [
+      "KominatoRailway"
+    ],
+    "Umatate": [
+      "KominatoRailway"
+    ],
+    "Kazusa-Ushiku": [
+      "KominatoRailway"
+    ],
+    "Kazusa-Kawama": [
+      "KominatoRailway"
+    ],
+    "Kazusa-Tsurumai": [
+      "KominatoRailway"
+    ],
+    "Kazusa-Kubo": [
+      "KominatoRailway"
+    ],
+    "Takataki": [
+      "KominatoRailway"
+    ],
+    "Satomi": [
+      "KominatoRailway"
+    ],
+    "Itabu": [
+      "KominatoRailway"
+    ],
+    "Tsukizaki": [
+      "KominatoRailway"
+    ],
+    "Kazusa-Okubo": [
+      "KominatoRailway"
+    ],
+    "Yoro-Keikoku": [
+      "KominatoRailway"
     ]
   },
   "lineStationOrder": {
@@ -85778,6 +86126,26 @@
       "Kantetsu-Sanuki": 0,
       "Ireji": 1,
       "Kantetsu-Ryugasaki": 2
+    },
+    "KominatoRailway": {
+      "Goi": 0,
+      "Kazusa-Murakami": 1,
+      "Amaariki": 2,
+      "Kazusa-Mitsumata": 3,
+      "Kazusa-Yamada": 4,
+      "Kofudai-Chiba": 5,
+      "Umatate": 6,
+      "Kazusa-Ushiku": 7,
+      "Kazusa-Kawama": 8,
+      "Kazusa-Tsurumai": 9,
+      "Kazusa-Kubo": 10,
+      "Takataki": 11,
+      "Satomi": 12,
+      "Itabu": 13,
+      "Tsukizaki": 14,
+      "Kazusa-Okubo": 15,
+      "Yoro-Keikoku": 16,
+      "ISU-Kazusa-Nakano": 17
     }
   },
   "line_types": {
@@ -85846,7 +86214,8 @@
     "ShibayamaRailway": "local",
     "DisneyResortLine": "local",
     "KantetsuJoso": "local",
-    "KantetsuRyugasaki": "local"
+    "KantetsuRyugasaki": "local",
+    "KominatoRailway": "local"
   },
   "through_fallback": {
     "SotetsuDirect": {

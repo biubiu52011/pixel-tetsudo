@@ -738,7 +738,7 @@
         }
         const idx1 = line.stations.indexOf(station1);
         const idx2 = line.stations.indexOf(station2);
-        if ((idx1 >= 0 && idx2 >= 0 && Math.abs(idx1 - idx2) === 1)) {
+        if (idx1 >= 0 && idx2 >= 0 && Math.abs(idx1 - idx2) === 1 && !_isTopologyBreak(line,station1,station2)) {
           lines.push(line.name);
         }
       }
