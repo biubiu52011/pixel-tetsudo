@@ -1258,7 +1258,8 @@ window.getTransferHint = function(stationId, lang) {
     "KashiiLine": { "Sakado": "Sakado-Fukuoka" },
     "NaritaAbikoBranch": { "Kohoku": "Kohoku-Narita" },
     // SQL legacy stop tokens, observed in published_timetable_plan_stops; never global.
-    "Ryomo": { "Koryu": "WK-Kiryu" },
+    "Ryomo": { "Koryu": "WK-Kiryu", "Tomita": "Tomita-Ryomo" },
+    "Ube": { "Ino": "Ino-Ube" },
     "Tadami": {
       "Negishi": "Tadami-Negishi", "Hayato": "Tadami-Hayato",
       "Aizu-Bange": "Aizu-Sakashita", "Aizu-Yanaizu": "Aizu-Yanagizu"

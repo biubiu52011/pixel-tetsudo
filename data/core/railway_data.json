@@ -19129,6 +19129,14 @@
     "Maebashi-Oshima": {
       "lat": 36.370558,
       "lng": 139.109617
+    },
+    "Tomita-Ryomo": {
+      "lat": 36.316083,
+      "lng": 139.528778
+    },
+    "Ino-Ube": {
+      "lat": 33.966847,
+      "lng": 131.228061
     }
   },
   "lines": {
@@ -37898,7 +37906,7 @@
         "Ohirashita",
         "Iwafune",
         "Sano",
-        "Tomita",
+        "Tomita-Ryomo",
         "Ashikaga-Flower-Park",
         "Ashikaga",
         "Yamamae",
@@ -52412,7 +52420,7 @@
         "Higashi-Shinkawa",
         "Kotoshiba",
         "Ube-Shinkawa",
-        "Ino",
+        "Ino-Ube",
         "Iwahana",
         "Ube"
       ],
@@ -63522,7 +63530,7 @@
     "東新川": "Higashi-Shinkawa",
     "琴芝": "Kotoshiba",
     "宇部新川": "Ube-Shinkawa",
-    "居能": "Ino",
+    "居能": "Ino-Ube",
     "岩鼻": "Iwahana",
     "若松": "Wakamatsu",
     "藤ノ木": "Fujinoki",
@@ -64800,7 +64808,8 @@
     "岩宿": "Iwajuku",
     "国定": "Kunisada",
     "駒形": "Komagata",
-    "前橋大島": "Maebashi-Oshima"
+    "前橋大島": "Maebashi-Oshima",
+    "井野": "Ino"
   },
   "stationLines": {
     "Omiya": [
@@ -68412,8 +68421,7 @@
     ],
     "Ino": [
       "Joetsu",
-      "Ryomo",
-      "Ube"
+      "Ryomo"
     ],
     "Shin-Maebashi": [
       "Joetsu",
@@ -80704,6 +80712,12 @@
     ],
     "Maebashi-Oshima": [
       "Ryomo"
+    ],
+    "Tomita-Ryomo": [
+      "Ryomo"
+    ],
+    "Ino-Ube": [
+      "Ube"
     ]
   },
   "lineStationOrder": {
@@ -82794,7 +82808,6 @@
       "Ohirashita": 3,
       "Iwafune": 4,
       "Sano": 5,
-      "Tomita": 6,
       "Ashikaga-Flower-Park": 7,
       "Ashikaga": 8,
       "Yamamae": 9,
@@ -82809,7 +82822,8 @@
       "Shin-Maebashi": 18,
       "Ino": 19,
       "Takasaki-Tonyamachi": 20,
-      "Takasaki": 21
+      "Takasaki": 21,
+      "Tomita-Ryomo": 6
     },
     "Sagami": {
       "Chigasaki": 0,
@@ -85606,9 +85620,9 @@
       "Higashi-Shinkawa": 12,
       "Kotoshiba": 13,
       "Ube-Shinkawa": 14,
-      "Ino": 15,
       "Iwahana": 16,
-      "Ube": 17
+      "Ube": 17,
+      "Ino-Ube": 15
     },
     "Chikuho": {
       "Wakamatsu": 0,
