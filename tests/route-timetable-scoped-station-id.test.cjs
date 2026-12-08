@@ -79,3 +79,29 @@ test('Yurikamome late Ariake service uses previous service date and never reache
   assert.equal((await window.RouteTimetable.enrichSegments(ride('Toyosu'),opt)).complete,false);
   assert.deepEqual(dates,['2026-11-29','2026-11-29']);
 });
+
+test('production SQL legacy Ryomo and Tadami source tokens resolve only within their line', async()=>{
+ const cases=[['Ryomo','Koryu','WK-Kiryu','Iwajuku'],['Tadami','Negishi','Tadami-Negishi','Niitsuru'],['Tadami','Hayato','Tadami-Hayato','Aizu-Mizunuma'],['Tadami','Aizu-Bange','Aizu-Sakashita','Todera'],['Tadami','Aizu-Yanaizu','Aizu-Yanagizu','Godo']];
+ for(const [line,old,canonical,to] of cases){
+  const source='odpt.Station:JR-East.'+old;
+  const fixture={_sqlLineId:line,_serviceDate:'2026-12-09','odpt:trainNumber':'fixture','odpt:calendar':'odpt.Calendar:Weekday','odpt:trainTimetableObject':[
+   {'odpt:departureStation':source,'odpt:departureTime':'06:00'},
+   {'odpt:arrivalStation':'odpt.Station:JR-East.'+to,'odpt:arrivalTime':'06:05'}]};
+  const window={RailwayDB:{getLine:()=>({operator:'JR-East'})},ODPTClient:{getCachedTrainRuns:()=>Promise.resolve([fixture])}};
+  vm.runInNewContext(fs.readFileSync('data/core/runtime-config.js','utf8'),{window,Date,console,Map,Set,Object});
+  const scopes=window.RuntimeConfig.STATION_ALIAS_BY_RAILWAY;
+  assert.equal(scopes[line][old],canonical);
+  assert.notEqual(window.RuntimeConfig.STATION_ALIAS[old],canonical);
+  const other=line==='Ryomo'?'Tadami':'Ryomo';
+  assert.notEqual(scopes[other][old],canonical);
+  vm.runInNewContext(fs.readFileSync('js/route-timetable.js','utf8'),{window,Date,console});
+  const opt={mode:'depart',date:'2026-12-09',time:'05:55'};
+  const ride=fromStation=>[{type:'ride',lineId:line,fromStation,toStation:to}];
+  const plan=await window.RouteTimetable.enrichSegments(ride(canonical),opt);
+  assert.equal(plan.complete,true,canonical);
+  assert.equal(plan.departure,'06:00');
+  assert.equal(plan.arrival,'06:05');
+  assert.equal((await window.RouteTimetable.enrichSegments(ride(old),opt)).complete,false,old);
+  assert.equal(fixture['odpt:trainTimetableObject'][0]['odpt:departureStation'],source);
+ }
+});
