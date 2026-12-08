@@ -147,9 +147,458 @@
       distanceSource:'https://www.kotsu.metro.tokyo.jp/about/service/pdf/13sanko.pdf#page=16',
       checkedOn:'2026-12-08'};
   }
+  // Tokyo Metro official operating-distance table (2026-06-14 rules, annex 1).
+  // Longer routes require explicit published OD evidence until article 45
+  // shortest-route exceptions and the full annex 2 are implemented.
+  var METRO_KM={
+  "Ginza": {
+    "stations": [
+      "Shibuya",
+      "Omotesando",
+      "Gaiemmae",
+      "Aoyama-itchome",
+      "Akasaka-mitsuke",
+      "Tameike-Sanno",
+      "Toranomon",
+      "Shimbashi",
+      "Ginza",
+      "Kyobashi",
+      "Nihombashi",
+      "Mitsukoshimae",
+      "Kanda",
+      "Suehirocho",
+      "Ueno-Hirokoji",
+      "Ueno",
+      "Inaricho",
+      "Tawaramachi",
+      "Asakusa"
+    ],
+    "km10": [
+      0,
+      12,
+      19,
+      26,
+      39,
+      46,
+      54,
+      62,
+      71,
+      78,
+      85,
+      91,
+      98,
+      109,
+      115,
+      120,
+      127,
+      134,
+      142
+    ]
+  },
+  "Marunouchi": {
+    "stations": [
+      "Ikebukuro",
+      "Shin-Otsuka",
+      "Myogadani",
+      "Korakuen",
+      "Hongo-Sanchome",
+      "Ochanomizu",
+      "Awajicho",
+      "Otemachi",
+      "Tokyo",
+      "Ginza",
+      "Kasumigaseki",
+      "Kokkai-Gijidomae",
+      "Akasaka-mitsuke",
+      "Yotsuya",
+      "Yotsuya-Sanchome",
+      "Shinjuku-Gyoemmae",
+      "Shinjuku-Sanchome",
+      "Shinjuku",
+      "Nishi-Shinjuku",
+      "Nakano-Sakaue",
+      "Shin-Nakano",
+      "Higashi-Koenji",
+      "Shin-Koenji",
+      "Minami-Asagaya",
+      "Ogikubo"
+    ],
+    "km10": [
+      0,
+      18,
+      30,
+      48,
+      56,
+      64,
+      72,
+      81,
+      87,
+      98,
+      108,
+      115,
+      124,
+      137,
+      147,
+      156,
+      163,
+      168,
+      174,
+      185,
+      196,
+      206,
+      215,
+      227,
+      242
+    ]
+  },
+  "Hanzomon": {
+    "stations": [
+      "Shibuya",
+      "Omotesando",
+      "Aoyama-itchome",
+      "Nagatacho",
+      "Hanzomon",
+      "Kudanshita",
+      "Jimbocho",
+      "Otemachi",
+      "Mitsukoshimae",
+      "Suitengumae",
+      "Kiyosumi-Shirakawa",
+      "Sumiyoshi",
+      "Kinshicho",
+      "Oshiage"
+    ],
+    "km10": [
+      0,
+      13,
+      27,
+      41,
+      51,
+      67,
+      71,
+      88,
+      95,
+      108,
+      125,
+      144,
+      154,
+      168
+    ]
+  },
+  "Tozai": {
+    "stations": [
+      "Nakano",
+      "Ochiai",
+      "Takadanobaba",
+      "Waseda",
+      "Kagurazaka",
+      "Iidabashi",
+      "Kudanshita",
+      "Takebashi",
+      "Otemachi",
+      "Nihombashi",
+      "Kayabacho",
+      "Monzen-Nakacho",
+      "Kiba",
+      "Toyocho",
+      "Minami-Sunamachi",
+      "Nishi-Kasai",
+      "Kasai",
+      "Urayasu",
+      "Minami-Gyotoku",
+      "Gyotoku",
+      "Myoden",
+      "Baraki-Nakayama",
+      "Nishi-Funabashi"
+    ],
+    "km10": [
+      0,
+      20,
+      39,
+      56,
+      68,
+      80,
+      87,
+      97,
+      107,
+      115,
+      120,
+      138,
+      149,
+      158,
+      170,
+      197,
+      209,
+      228,
+      240,
+      255,
+      268,
+      289,
+      308
+    ]
+  }
+};
+  var METRO_OD={
+  "Ginza": [
+    [
+      "Ueno",
+      "Asakusa",
+      178
+    ],
+    [
+      "Ueno",
+      "Ginza",
+      178
+    ],
+    [
+      "Ueno",
+      "Shimbashi",
+      178
+    ],
+    [
+      "Ueno",
+      "Shibuya",
+      209
+    ],
+    [
+      "Shibuya",
+      "Shimbashi",
+      178
+    ],
+    [
+      "Shibuya",
+      "Ginza",
+      209
+    ],
+    [
+      "Shibuya",
+      "Kanda",
+      209
+    ],
+    [
+      "Shibuya",
+      "Asakusa",
+      252
+    ],
+    [
+      "Ginza",
+      "Asakusa",
+      209
+    ],
+    [
+      "Shimbashi",
+      "Mitsukoshimae",
+      178
+    ],
+    [
+      "Shimbashi",
+      "Kanda",
+      178
+    ],
+    [
+      "Shimbashi",
+      "Asakusa",
+      209
+    ],
+    [
+      "Shimbashi",
+      "Ginza",
+      178
+    ]
+  ],
+  "Marunouchi": [
+    [
+      "Ikebukuro",
+      "Ochanomizu",
+      209
+    ],
+    [
+      "Ikebukuro",
+      "Tokyo",
+      209
+    ],
+    [
+      "Ikebukuro",
+      "Ginza",
+      209
+    ],
+    [
+      "Shinjuku",
+      "Yotsuya",
+      178
+    ],
+    [
+      "Shinjuku",
+      "Ginza",
+      209
+    ],
+    [
+      "Shinjuku",
+      "Tokyo",
+      209
+    ],
+    [
+      "Shinjuku",
+      "Ogikubo",
+      209
+    ],
+    [
+      "Tokyo",
+      "Ginza",
+      178
+    ],
+    [
+      "Tokyo",
+      "Yotsuya",
+      178
+    ],
+    [
+      "Tokyo",
+      "Ogikubo",
+      252
+    ],
+    [
+      "Ginza",
+      "Yotsuya",
+      178
+    ],
+    [
+      "Ginza",
+      "Ogikubo",
+      252
+    ]
+  ],
+  "Hanzomon": [
+    [
+      "Shibuya",
+      "Otemachi",
+      209
+    ],
+    [
+      "Shibuya",
+      "Kinshicho",
+      252
+    ],
+    [
+      "Otemachi",
+      "Kinshicho",
+      209
+    ],
+    [
+      "Kinshicho",
+      "Mitsukoshimae",
+      178
+    ]
+  ],
+  "Tozai": [
+    [
+      "Otemachi",
+      "Iidabashi",
+      178
+    ],
+    [
+      "Otemachi",
+      "Takadanobaba",
+      209
+    ],
+    [
+      "Otemachi",
+      "Nakano",
+      209
+    ],
+    [
+      "Otemachi",
+      "Nishi-Funabashi",
+      293
+    ],
+    [
+      "Nakano",
+      "Takadanobaba",
+      178
+    ],
+    [
+      "Nakano",
+      "Iidabashi",
+      209
+    ],
+    [
+      "Nakano",
+      "Nishi-Funabashi",
+      324
+    ]
+  ]
+};
+  var METRO_SOURCE='https://www.tokyometro.jp/ticket/types/regular/index.html';
+  var METRO_DISTANCE_SOURCE='https://www.tokyometro.jp/ticket/terms/pdf/ryokyaku_eigyo_260614.pdf#page=43';
+  var METRO_OD_SOURCE='https://www.tokyometro.jp/info/files/20260414_jp.pdf';
+  // Known same-gate interchange pairs only; stations with optional
+  // out-of-gate changes (Otemachi, Mitsukoshimae, etc.) are not inferred.
+  var METRO_INTERCHANGE={
+    'Omotesando':['Ginza','Hanzomon'],'Aoyama-itchome':['Ginza','Hanzomon'],
+    'Akasaka-mitsuke':['Ginza','Marunouchi'],'Ginza':['Ginza','Marunouchi'],
+    'Nihombashi':['Ginza','Tozai'],'Kudanshita':['Hanzomon','Tozai']
+  };
+  function metroFare(segments,schedule){
+    var db=window.RailwayDB;if(!db||!db.getLine)return null;
+    var rides=segments.map(function(s,i){return {s:s,i:i};}).filter(function(v){return v.s&&v.s.type==='ride';});
+    if(!rides.length||!rides.every(function(v){
+      var s=v.s,l=db.getLine(s.lineId),hit=schedule&&schedule.times&&schedule.times[v.i];
+      return l&&l.operator==='TokyoMetro'&&Array.isArray(l.stations)&&s.fromStation!==s.toStation&&
+        l.stations.includes(s.fromStation)&&l.stations.includes(s.toStation)&&
+        !s.servicePath&&!s.arrivalLineId&&(!s.sourceLineIds||
+        (s.sourceLineIds.length===1&&s.sourceLineIds[0]===s.lineId))&&
+        !/limitedexpress|liner|reserved|特急|座席指定/i.test(String(s.trainType||'')+' '+String(hit&&hit.trainType||'')+' '+String(hit&&hit.passengerServiceName||''));
+    }))return null;
+    // Reject broken chains or unverified fare boundaries, rather than
+    // returning a sum of independent minimum fares.
+    if(segments.some(function(s,i){return !s||
+      (s.type!=='ride'&&(s.type!=='transfer'||(s.endpointWalk?
+      !((s.endpointWalk==='start'&&i===0)||(s.endpointWalk==='end'&&i===segments.length-1)):
+      i<=rides[0].i||i>=rides[rides.length-1].i)));}))return null;
+    var first=rides[0].s,last=rides[rides.length-1].s;
+    if(first.fromStation===last.toStation)return null;
+    var result={segmentIndex:rides[0].i,segmentIndices:rides.map(function(v){return v.i;}),
+      lineId:first.lineId,operator:'TokyoMetro',source:METRO_SOURCE,checkedOn:'2026-12-08'};
+    if(rides.length===1&&first.lineId==='Chiyoda'&&
+      [first.fromStation,first.toStation].every(function(id){return id==='Ayase'||id==='Kita-Senju';})){
+      return Object.assign(result,{cash:160,ic:155,source:'https://www.tokyometro.jp/ticket/particularcase/ayase_kitasenju/index.html'});
+    }
+    var total=0,visited=new Set();
+    for(var n=0;n<rides.length;n++){
+      var v=rides[n],s=v.s,table=METRO_KM[s.lineId],line=db.getLine(s.lineId);
+      if(!table||table.stations.length!==line.stations.length||
+        !table.stations.every(function(id,k){return line.stations[s.lineId==='Marunouchi'?line.stations.length-1-k:k]===id;}))return null;
+      var a=table.stations.indexOf(s.fromStation),b=table.stations.indexOf(s.toStation);
+      if(a<0||b<0||a===b)return null;
+      if(n){
+        var prev=rides[n-1],tx=segments[v.i-1],allowed=METRO_INTERCHANGE[s.fromStation];
+        if(v.i!==prev.i+2||!tx||tx.type!=='transfer'||tx.through||tx.endpointWalk||tx.walking||
+          tx.station!==prev.s.toStation||(tx.toStation||tx.station)!==s.fromStation||
+          prev.s.toStation!==s.fromStation||prev.s.lineId===s.lineId||
+          !allowed||!allowed.includes(prev.s.lineId)||!allowed.includes(s.lineId))return null;
+      }
+      for(var k=a;k!==b;k+=a<b?1:-1){
+        var edge=s.lineId+':'+Math.min(k,k+(a<b?1:-1));
+        if(visited.has(edge))return null;visited.add(edge);
+      }
+      total+=Math.abs(table.km10[a]-table.km10[b]);
+    }
+    result.distanceKm=total/10;result.billableKm=Math.ceil(total/10);result.distanceSource=METRO_DISTANCE_SOURCE;
+    if(total<=60)return Object.assign(result,{cash:180,ic:178});
+    if(rides.length!==1)return null;
+    var published=(METRO_OD[first.lineId]||[]).find(function(row){
+      return (row[0]===first.fromStation&&row[1]===first.toStation)||(row[1]===first.fromStation&&row[0]===first.toStation);
+    });
+    if(!published)return null;
+    var cash={178:180,209:210,252:260,293:300,324:330}[published[2]];
+    if(!cash)return null;
+    return Object.assign(result,{cash:cash,ic:published[2],source:METRO_OD_SOURCE});
+  }
   function publishedFare(segments,schedule) {
     var items=[], unknown=0, cash=0, ic=0;
     if(!Array.isArray(segments))return {complete:false,cash:null,ic:null,items:[],unknown:0};
+    var metro=metroFare(segments,schedule);
+    if(metro)return {complete:true,cash:metro.cash,ic:metro.ic,items:[metro],unknown:0};
     segments.forEach(function(s,i){
       if(!s||s.type!=='ride')return;
       var special=skylinerFare(s,i,segments,schedule)||toneriFare(s,i,segments);

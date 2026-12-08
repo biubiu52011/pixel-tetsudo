@@ -15,7 +15,7 @@ test('官方均一票价按每次乘车，成人现金与IC分别核算',()=>{
 });
 test('部分票价不是全程总价，拒绝原有估价字段',()=>{
  const a=api.publishedFare([tram,metro]);assert.equal(a.complete,false);assert.equal(a.cash,170);assert.equal(a.unknown,1);
- const b=api.publishedFare([metro]);assert.equal(b.complete,false);assert.equal(b.cash,null);
+ const b=api.publishedFare([metro]);assert.equal(b.complete,true);assert.equal(b.cash,210);assert.equal(b.ic,209);
  assert.equal(api.publishedFare([{type:'transfer',endpointWalk:'start'}]).complete,false);
 });
 test('跨线、无效站、零长度及潜在直通不套用均一票价',()=>{
@@ -89,4 +89,30 @@ test('Toneri rejects unknown stations, split ticket ambiguity and invalid corrid
  assert.equal(api.publishedFare([ride,{type:'transfer',through:false},toneri('Kohoku','Toneri')]).cash,null);
  const mixed=api.publishedFare([ride,metro]);assert.equal(mixed.complete,false);
  assert.equal(mixed.cash,290);assert.equal(mixed.ic,283);assert.equal(mixed.unknown,1);
+});
+
+const mr=(lineId,fromStation,toStation,extra={})=>({type:'ride',lineId,fromStation,toStation,...extra});
+test('Metro official distance minimum tier and published longer OD fares',()=>{
+ for(const [line,a,b,km,cash,ic] of [
+  ['Ginza','Shibuya','Omotesando',1.2,180,178],
+  ['Ginza','Shibuya','Asakusa',14.2,260,252],
+  ['Marunouchi','Ikebukuro','Tokyo',8.7,210,209],
+  ['Hanzomon','Shibuya','Kinshicho',15.4,260,252],
+  ['Tozai','Nakano','Nishi-Funabashi',30.8,330,324]
+ ])for(const [x,y]of [[a,b],[b,a]]){
+  const r=api.publishedFare([mr(line,x,y)]);
+  assert.equal(r.complete,true);assert.equal(r.cash,cash);assert.equal(r.ic,ic);
+  assert.equal(r.items[0].distanceKm,km);
+ }
+ assert.equal(api.publishedFare([mr('Chiyoda','Kita-Senju','Ayase')]).ic,155);
+ assert.equal(api.publishedFare([mr('Chiyoda','Ayase','Kita-Senju')]).cash,160);
+});
+test('Metro short verified in-gate transfer charges one fare and rejects uncertain boundaries',()=>{
+ const a=mr('Ginza','Shibuya','Akasaka-mitsuke'),b=mr('Marunouchi','Akasaka-mitsuke','Yotsuya');
+ const tx={type:'transfer',station:'Akasaka-mitsuke',toStation:'Akasaka-mitsuke'};
+ const r=api.publishedFare([a,tx,b]);assert.equal(r.complete,true);assert.equal(r.cash,180);assert.equal(r.ic,178);assert.equal(r.items.length,1);
+ assert.equal(r.items[0].distanceKm,5.2);
+ for(const v of [[a,{...tx,walking:true},b],[a,{...tx,through:true},b],[a,b],[a,tx,mr('Marunouchi','Akasaka-mitsuke','Ikebukuro')],[a,tx,b,tram],[mr('Ginza','Shibuya','Asakusa',{trainType:'LimitedExpress'})],[mr('Ginza','Shibuya','Suehirocho')],[mr('Chiyoda','Ayase','Kita-Senju'),metro]]){
+  const result=api.publishedFare(v);assert.equal(result.complete,false);assert.equal(result.items.some(x=>x.operator==='TokyoMetro'),false);
+ }
 });
