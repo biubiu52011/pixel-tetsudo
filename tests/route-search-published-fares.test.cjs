@@ -565,3 +565,38 @@ test('Hokuso connection rejects unverified through, paid services, gate breaks, 
  const ordinary=api.publishedFare([mr('KeiseiOshiage','Oshiage','Aoto')],plan('odpt.TrainType:Keisei.Local'));
  assert.equal(ordinary.cash,200);assert.equal(ordinary.ic,199);
 });
+
+test('Shin-Shibamata seven official discounted station pairs, including Kanamachi branch',()=>{
+ const p=plan('odpt.TrainType:Keisei.Local').times[0];
+ const tx=station=>({type:'transfer',station});
+ const rev=legs=>legs.slice().reverse().map(v=>v.type==='ride'?{...v,fromStation:v.toStation,toStation:v.fromStation}:v);
+ const schedule=legs=>({complete:true,times:Object.fromEntries(legs.flatMap((v,i)=>v.type==='ride'?[[i,p]]:[]))});
+ for(const dest of ['Aoto','Keisei-Tateishi','Ohanajaya','Keisei-Koiwa','Edogawa','Shibamata','Keisei-Kanamachi']){
+  const legs=[mr('Hokuso','HS-Shin-Shibamata','Keisei-Takasago'),tx('Keisei-Takasago')];
+  if(dest==='Keisei-Tateishi')legs.push(mr('Keisei','Keisei-Takasago','Aoto'),tx('Aoto'),mr('KeiseiOshiage','Aoto',dest));
+  else legs.push(mr(['Shibamata','Keisei-Kanamachi'].includes(dest)?'KeiseiKanamachi':'Keisei','Keisei-Takasago',dest));
+  for(const l of [legs,rev(legs)]){
+   const r=api.publishedFare(l,schedule(l));assert.equal(r.complete,true,dest);assert.equal(r.cash,320);assert.equal(r.ic,314);assert.equal(r.discount,20);assert.equal(r.items.length,2);
+  }
+  const wrong=[{...legs[0],fromStation:'HS-Yagiri'},...legs.slice(1)];
+  assert.equal(api.publishedFare(wrong,schedule(wrong)).complete,false);
+ }
+ const l=[mr('Hokuso','HS-Shin-Shibamata','Keisei-Takasago'),{...tx('Keisei-Takasago'),through:true},mr('KeiseiKanamachi','Keisei-Takasago','Shibamata')];
+ assert.equal(api.publishedFare(l,{...schedule(l),connections:{1:{through:true}}}).complete,false);
+});
+test('Four-company Hokuso Keisei Toei Keikyu connection keeps the three-company discount once',()=>{
+ const p=plan('odpt.TrainType:Keisei.Local').times[0];
+ const tx=station=>({type:'transfer',station});
+ const rev=legs=>legs.slice().reverse().map(v=>v.type==='ride'?{...v,fromStation:v.toStation,toStation:v.fromStation}:v);
+ const schedule=legs=>({complete:true,times:Object.fromEntries(legs.flatMap((v,i)=>v.type==='ride'?[[i,p]]:[]))});
+ for(const [station,d] of [['HS-Shin-Shibamata',30],['HS-Omachi',40]]){
+  const legs=[mr('Hokuso',station,'Keisei-Takasago'),tx('Keisei-Takasago'),mr('Keisei','Keisei-Takasago','Aoto'),tx('Aoto'),mr('KeiseiOshiage','Aoto','Oshiage'),tx('Oshiage'),mr('Asakusa','Oshiage','Sengakuji'),tx('Sengakuji'),mr('Keikyu','Sengakuji','Shinagawa')];
+  const three=legs.slice(0,7),base=api.publishedFare(three,schedule(three)),single=api.publishedFare(legs.slice(8),schedule(legs.slice(8)));
+  assert.equal(base.complete,true);assert.equal(single.complete,true);
+  for(const l of [legs,rev(legs)]){
+   const r=api.publishedFare(l,schedule(l));assert.equal(r.complete,true,station);assert.equal(r.cash,base.cash+single.cash);assert.equal(r.ic,base.ic+single.ic);assert.equal(r.discount,d);assert.equal(r.items.length,4);
+  }
+  const broken=[...legs.slice(0,7),{...tx('Sengakuji'),walking:true},legs[8]];
+  assert.equal(api.publishedFare(broken,schedule(broken)).complete,false);
+ }
+});
