@@ -46116,6 +46116,15 @@
           "lineId": "UenoTokyo",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "ShonanEnoshima",
+          "lineId": "Enoshima",
+          "type": "out",
+          "note": "改札外・駅間徒歩約1分",
+          "toStation": "Enoshima",
+          "walkMinutesApprox": 1,
+          "evidenceUrl": "https://www.shonan-monorail.co.jp/news/2025/01/55go-go.html"
         }
       ],
       "nameZh": "湘南单轨",
@@ -46218,6 +46227,15 @@
           "lineId": "ShonanShinjuku",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Enoshima",
+          "lineId": "ShonanMonorail",
+          "type": "out",
+          "note": "改札外・駅間徒歩約1分",
+          "toStation": "ShonanEnoshima",
+          "walkMinutesApprox": 1,
+          "evidenceUrl": "https://www.shonan-monorail.co.jp/news/2025/01/55go-go.html"
         }
       ],
       "nameZh": "江之岛电铁线",

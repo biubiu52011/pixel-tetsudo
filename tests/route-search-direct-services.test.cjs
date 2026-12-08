@@ -486,3 +486,23 @@ test('第34批两毛线11站补齐坐标、成员与日文搜索映射，不覆�
  assert.deepEqual(JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8')),data);
  assert.equal(fs.readFileSync('data/core/railway-data.file.js','utf8'),'window.RAILWAY_DATA = '+JSON.stringify(data)+';\n');
 });
+
+test('第34批江之电与湘南单轨：双向站外步行接续、独立站点及非铁路邻接',()=>{
+ const data=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8')),lines=data.lines,a='Enoshima',b='ShonanEnoshima',x='Enoshima',y='ShonanMonorail';
+ assert.deepEqual(data.stationLines[a],[x]);assert.deepEqual(data.stationLines[b],[y]);
+ for(const [l,k,s,t] of [[x,y,a,b],[y,x,b,a]]){
+   const ts=lines[l].transferStations.filter(v=>v.station===s&&v.toStation===t&&v.lineId===k);
+   assert.equal(ts.length,1);assert.equal(ts[0].type,'out');assert.equal(ts[0].walkMinutesApprox,1);
+   assert.ok(!lines[l].throughServices.includes(k));
+ }
+ const window={STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,RuntimeConfig:{},RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data,getLineDurations:id=>lines[id]?.durations||[]}};
+ vm.runInContext(fs.readFileSync('js/route-search.js','utf8'),vm.createContext({window,console}));
+ const api=window.RouteSearch,g=api.buildStationGraph();assert.ok(!g.get(a).has(b));assert.ok(!g.get(b).has(a));assert.equal(api.getLinesForSegment(a,b).length,0);
+ const blocked=Object.keys(lines).filter(k=>k!==x&&k!==y);
+ for(const [s,t] of [['Koshigoe','Mejiroyamashita'],['Mejiroyamashita','Koshigoe']]){
+   const r=api.findRoute(s,t,'combo',blocked);assert.ok(r,s+'→'+t);
+   const tr=r.routeSegments.filter(v=>v.type==='transfer');assert.equal(tr.length,1);assert.equal(tr[0].walking,true);assert.equal(tr[0].walkingDuration,1);assert.equal(tr[0].through,false);assert.equal(r.routeSegments.filter(v=>v.type==='ride').length,2);
+ }
+ const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));assert.deepEqual(compact.lines[x],lines[x]);assert.deepEqual(compact.lines[y],lines[y]);
+ const offline=fs.readFileSync('data/core/railway-data.file.js','utf8');assert.equal(offline,'window.RAILWAY_DATA = '+JSON.stringify(data)+';\n');
+});
