@@ -54,3 +54,39 @@ test('Skyliner rejects unverified, ordinary, wrong corridor and split base fares
 test('fare is recalculated from actual matched train',()=>{
  const ui=fs.readFileSync('js/search-ui.js','utf8');assert.match(ui,/publishedFare\(segs,precomputedSchedule\)/);assert.match(ui,/publishedFare\(segs,res\)/);
 });
+
+const toneri=(a,b,extra={})=>({type:'ride',lineId:'Nippori_Toneri',fromStation:a,toStation:b,...extra});
+test('Toneri official distances and fare bands cover every ordered station pair',()=>{
+ const ids=data.lines.Nippori_Toneri.stations;
+ // Independent upper triangular reference from official PDF p149.
+ const bands=['112233333444','11222333344','1122233334','112223334','11222333',
+   '1112233','112233','11223','1122','112','11','1'];
+ const fares=[[170,168],[240,231],[290,283],[340,335]];
+ assert.equal(ids.length,13);
+ let count=0;
+ for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
+   const expected=fares[Number(bands[i][j-i-1])-1];
+   assert.ok(expected,'missing official station pair '+i+','+j);
+   for(const [a,b] of [[ids[i],ids[j]],[ids[j],ids[i]]]){
+     const r=api.publishedFare([toneri(a,b)]);
+     assert.equal(r.complete,true,a+' '+b);
+     assert.equal(r.cash,expected[0],a+' '+b);
+     assert.equal(r.ic,expected[1],a+' '+b);count++;
+   }
+ }
+ assert.equal(count,156);
+ const full=api.publishedFare([toneri('Nippori','Minumadai-Shinsuikoen')]);
+ assert.equal(full.items[0].distanceKm,9.7);assert.equal(full.items[0].billableKm,10);
+ const boundary=api.publishedFare([toneri('Nippori','Ogi-Ohashi')]);
+ assert.equal(boundary.items[0].distanceKm,4.1);assert.equal(boundary.items[0].billableKm,5);
+});
+test('Toneri rejects unknown stations, split ticket ambiguity and invalid corridor',()=>{
+ const ride=toneri('Nippori','Kohoku');
+ for(const invalid of [toneri('Nippori','Nippori'),toneri('Nippori','Fake'),
+   {...ride,arrivalLineId:'Arakawa'},{...ride,sourceLineIds:['Arakawa']},
+   {...ride,servicePath:['Nippori','Kohoku']}])assert.equal(api.publishedFare([invalid]).cash,null);
+ assert.equal(api.publishedFare([ride,{type:'transfer',through:true},tram]).cash,null);
+ assert.equal(api.publishedFare([ride,{type:'transfer',through:false},toneri('Kohoku','Toneri')]).cash,null);
+ const mixed=api.publishedFare([ride,metro]);assert.equal(mixed.complete,false);
+ assert.equal(mixed.cash,290);assert.equal(mixed.ic,283);assert.equal(mixed.unknown,1);
+});

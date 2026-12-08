@@ -114,12 +114,45 @@
       baseCash:rule[0],baseIc:rule[1],supplement:rule[2],service:'Skyliner',
       source:'https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/skyliner/ticket.php',checkedOn:'2026-12-08'};
   }
+  // Official operating distances in integer tenths of a km, not geographic distance.
+  var TONERI_KM10=Object.freeze({
+    'Nippori':0,'Nishi-Nippori':7,'Akado-Shogakkomae':17,'Kuma_Mae':24,
+    'Adachi-Odai':30,'Ogi-Ohashi':41,'Koya':46,'Kohoku':52,
+    'Nishi-Arai-Daishi-Nishi':60,'Yazaike':68,'Toneri-Koen':77,
+    'Toneri':87,'Minumadai-Shinsuikoen':97
+  });
+  function toneriFare(s,i,segments) {
+    if(s.lineId!=='Nippori_Toneri')return null;
+    var db=window.RailwayDB,line=db&&db.getLine&&db.getLine(s.lineId);
+    var ids=Object.keys(TONERI_KM10);
+    if(!line||line.operator!=='Toei'||!Array.isArray(line.stations)||
+      line.stations.length!==ids.length||!ids.every(function(id,n){return line.stations[n]===id;}))return null;
+    if(!Object.prototype.hasOwnProperty.call(TONERI_KM10,s.fromStation)||
+      !Object.prototype.hasOwnProperty.call(TONERI_KM10,s.toStation)||s.fromStation===s.toStation||
+      s.servicePath||s.arrivalLineId||(s.sourceLineIds&&
+      (s.sourceLineIds.length!==1||s.sourceLineIds[0]!==s.lineId)))return null;
+    var before=segments[i-1],after=segments[i+1];
+    if((before&&before.type==='transfer'&&before.through)||(after&&after.type==='transfer'&&after.through))return null;
+    // Multiple same-line rides could be one continuous ticket.
+    if(segments.some(function(other,j){return j!==i&&other&&other.type==='ride'&&
+      (other.lineId===s.lineId||other.arrivalLineId===s.lineId||
+        (Array.isArray(other.sourceLineIds)&&other.sourceLineIds.includes(s.lineId)));}))return null;
+    var km10=Math.abs(TONERI_KM10[s.toStation]-TONERI_KM10[s.fromStation]);
+    var billableKm=Math.ceil(km10/10);
+    var rule=billableKm<=2?[170,168]:billableKm<=4?[240,231]:
+      billableKm<=7?[290,283]:[340,335];
+    return {segmentIndex:i,lineId:s.lineId,cash:rule[0],ic:rule[1],
+      distanceKm:km10/10,billableKm:billableKm,
+      source:'https://www.kotsu.metro.tokyo.jp/nippori_toneri/fare/regular.html',
+      distanceSource:'https://www.kotsu.metro.tokyo.jp/about/service/pdf/13sanko.pdf#page=16',
+      checkedOn:'2026-12-08'};
+  }
   function publishedFare(segments,schedule) {
     var items=[], unknown=0, cash=0, ic=0;
     if(!Array.isArray(segments))return {complete:false,cash:null,ic:null,items:[],unknown:0};
     segments.forEach(function(s,i){
       if(!s||s.type!=='ride')return;
-      var special=skylinerFare(s,i,segments,schedule);
+      var special=skylinerFare(s,i,segments,schedule)||toneriFare(s,i,segments);
       if(special){cash+=special.cash;ic+=special.ic;items.push(special);return;}
       var rule=FLAT_FARES[s.lineId];
       var line=window.RailwayDB&&window.RailwayDB.getLine&&window.RailwayDB.getLine(s.lineId);
