@@ -429,3 +429,26 @@ test('第34批只见线：36站正式站序、索引成员、同名异地及合�
  assert.ok(!g.get('Negishi').has('Niitsuru'));assert.ok(!g.get('Hayato').has('Aizu-Miyashita'));assert.ok(!g.get('Aizu-Hongo').has('Minami-Wakamatsu'));assert.ok(g.get('Nishi-Wakamatsu').has('Minami-Wakamatsu'));
  const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));assert.deepEqual(compact.lines[id],lines[id]);assert.deepEqual(compact.lineStationOrder[id],data.lineStationOrder[id]);
 });
+
+
+test('第34批宇都宫LRT：JR出闸步行接续、三线双向及非铁路邻接',()=>{
+ const data=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8')),lines=data.lines,id='UtsunomiyaLRT',st='Utsunomiya-LRT-East',jr='Utsunomiya';
+ const pairs=[['UtsunomiyaJR','Suzumenomiya'],['TohokuShinkansen','Nasushiobara'],['Nikko','Tsuruta']];
+ assert.equal(lines[id].transferStations.length,3);assert.equal(lines[id].stations.length,19);assert.deepEqual(lines[id].throughServices,[]);
+ assert.deepEqual(data.stationLines[st],[id]);assert.ok(!data.stationLines[jr].includes(id));
+ const window={STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,RuntimeConfig:{},RailwayDB:{getAllLines:()=>lines,getLine:id=>lines[id],getData:()=>data,getLineDurations:id=>lines[id]?.durations||[]}};
+ vm.runInContext(fs.readFileSync('js/route-search.js','utf8'),vm.createContext({window,console}));const api=window.RouteSearch,g=api.buildStationGraph();
+ assert.ok(!g.get(st).has(jr));assert.ok(!g.get(jr).has(st));assert.equal(api.getLinesForSegment(st,jr).length,0);
+ for(const [k,neighbor] of pairs){
+   for(const [a,b,x,y] of [[id,k,st,jr],[k,id,jr,st]]){const ts=lines[a].transferStations.filter(t=>t.station===x&&t.toStation===y&&t.lineId===b);assert.equal(ts.length,1);assert.equal(ts[0].type,'out');assert.equal(ts[0].walkMinutesApprox,3);}
+   const blocked=Object.keys(lines).filter(x=>x!==id&&x!==k);
+   for(const [a,b] of [[neighbor,'Higashi-Shukugo'],['Higashi-Shukugo',neighbor]]){
+     const route=api.findRoute(a,b,'combo',blocked);assert.ok(route,a+'→'+b);
+     const transfer=route.routeSegments.filter(t=>t.type==='transfer');assert.equal(transfer.length,1);assert.equal(transfer[0].walking,true);assert.equal(transfer[0].walkingDuration,3);assert.equal(transfer[0].through,false);
+     assert.equal(route.routeSegments.filter(t=>t.type==='ride').length,2);
+   }
+ }
+ const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));
+ const offline=fs.readFileSync('data/core/railway-data.file.js','utf8');assert.equal(offline,'window.RAILWAY_DATA = '+JSON.stringify(data)+';\n');
+ for(const k of [id,...pairs.map(x=>x[0])])assert.deepEqual(compact.lines[k],lines[k]);
+});

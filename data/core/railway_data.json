@@ -44797,6 +44797,15 @@
           "type": "out",
           "note": "京成上野，徒歩約3分",
           "toStation": "Keisei-Ueno"
+        },
+        {
+          "station": "Utsunomiya",
+          "lineId": "UtsunomiyaLRT",
+          "type": "out",
+          "note": "JR改札外・東口から徒歩約3分",
+          "toStation": "Utsunomiya-LRT-East",
+          "walkMinutesApprox": 3,
+          "evidenceUrl": "https://media.jreast.co.jp/articles/412"
         }
       ],
       "nameZh": "宇都宫线",
@@ -46540,6 +46549,15 @@
           "lineId": "OuMain",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Utsunomiya",
+          "lineId": "UtsunomiyaLRT",
+          "type": "out",
+          "note": "JR改札外・東口から徒歩約3分",
+          "toStation": "Utsunomiya-LRT-East",
+          "walkMinutesApprox": 3,
+          "evidenceUrl": "https://media.jreast.co.jp/articles/412"
         }
       ],
       "nameZh": "东北新干线",
@@ -53559,16 +53577,29 @@
         {
           "station": "Utsunomiya-LRT-East",
           "lineId": "UtsunomiyaJR",
-          "type": "in",
-          "note": "JR宇都宮駅東口・徒歩接続",
-          "toStation": "Utsunomiya"
+          "type": "out",
+          "note": "JR改札外・東口から徒歩約3分",
+          "toStation": "Utsunomiya",
+          "walkMinutesApprox": 3,
+          "evidenceUrl": "https://media.jreast.co.jp/articles/412"
         },
         {
           "station": "Utsunomiya-LRT-East",
           "lineId": "TohokuShinkansen",
-          "type": "in",
-          "note": "JR宇都宮駅東口・徒歩接続",
-          "toStation": "Utsunomiya"
+          "type": "out",
+          "note": "JR改札外・東口から徒歩約3分",
+          "toStation": "Utsunomiya",
+          "walkMinutesApprox": 3,
+          "evidenceUrl": "https://media.jreast.co.jp/articles/412"
+        },
+        {
+          "station": "Utsunomiya-LRT-East",
+          "lineId": "Nikko",
+          "type": "out",
+          "note": "JR改札外・東口から徒歩約3分",
+          "toStation": "Utsunomiya",
+          "walkMinutesApprox": 3,
+          "evidenceUrl": "https://media.jreast.co.jp/articles/412"
         }
       ],
       "nameZh": "宇都宫芳贺轻轨线",
@@ -55033,6 +55064,15 @@
           "lineId": "TohokuShinkansen",
           "type": "in/out",
           "note": "宇都宮駅 東北新幹線"
+        },
+        {
+          "station": "Utsunomiya",
+          "lineId": "UtsunomiyaLRT",
+          "type": "out",
+          "note": "JR改札外・東口から徒歩約3分",
+          "toStation": "Utsunomiya-LRT-East",
+          "walkMinutesApprox": 3,
+          "evidenceUrl": "https://media.jreast.co.jp/articles/412"
         }
       ],
       "sourceQuality": "topology_verified_times_approximate",
