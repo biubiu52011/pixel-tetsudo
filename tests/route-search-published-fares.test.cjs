@@ -201,3 +201,30 @@ test('Meguro shared corridor charges the published identical tariff for either o
  assert.equal(api.publishedFare([mr('Mita','Meguro','Shirokane-Takanawa'),mr('Namboku','Shirokane-Takanawa','Azabu-Juban')]).cash,null);
  assert.equal(api.publishedFare([mr('Mita','Meguro','Mita')]).cash,null);
 });
+
+test('Toei official distance tariffs cover four lines without using station-count estimates',()=>{
+ for(const [id,a,b,km,cash,ic] of [
+  ['Asakusa','Nishi-Magome','Togoshi',3.2,180,178],
+  ['Asakusa','Nishi-Magome','Oshiage',18.3,330,325],
+  ['Mita','Meguro','Mita',4,180,178],
+  ['Mita','Meguro','Nishi-Takashimadaira',26.5,380,377],
+  ['Shinjuku','Shinjuku','Akebonobashi',2.3,180,178],
+  ['Shinjuku','Shinjuku','Moto-Yawata',23.5,380,377],
+  ['Oedo','Tochomae','Hikarigaoka',12.1,280,272],
+  ['Oedo','Shinjuku-Nishiguchi','Higashi-Shinjuku',1.4,180,178]
+ ])for(const [x,y] of [[a,b],[b,a]]){
+  const r=api.publishedFare([mr(id,x,y)]);assert.equal(r.cash,cash,id+' '+x+' '+y);
+  assert.equal(r.ic,ic);assert.equal(r.items[0].distanceKm,km);
+ }
+});
+test('Toei ordinary in-gate journey charges once and refuses artificial Oedo edges and uncertain gates',()=>{
+ const a=mr('Asakusa','Sengakuji','Mita'),b=mr('Mita','Mita','Shibakoen');
+ const tx={type:'transfer',station:'Mita',toStation:'Mita'};
+ const r=api.publishedFare([a,tx,b]);assert.equal(r.cash,180);assert.equal(r.ic,178);assert.equal(r.items.length,1);assert.equal(r.items[0].distanceKm,1.7);
+ for(const invalid of [[a,{...tx,walking:true},b],[a,b],
+  [mr('Oedo','Hikarigaoka','Shinjuku-Nishiguchi')],
+  [mr('Asakusa','Asakusa','Kuramae'),{type:'transfer',station:'Kuramae'},mr('Oedo','Kuramae','Ryogoku')],
+  [mr('Asakusa','Ningyocho','Higashi-Nihombashi'),{type:'transfer',station:'Higashi-Nihombashi',toStation:'Bakuro-Yokoyama'},mr('Shinjuku','Bakuro-Yokoyama','Hamacho')]]){
+   assert.equal(api.publishedFare(invalid).cash,null);
+ }
+});

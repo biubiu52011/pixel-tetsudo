@@ -685,11 +685,120 @@
     if(!published||(rides.length!==1&&metroBand(total)!==published.ic))return null;
     return Object.assign(result,{cash:published.cash,ic:published.ic,source:METRO_OD_SOURCE});
   }
+  // Official Toei distance tables, 2025-04-01 edition (fare revision
+  // 2023-03-18), checked against current ordinary fare page 2026-12-08.
+  // Separate Oedo tail and closed loop; never join Hikarigaoka to
+  // Shinjuku-nishiguchi just because the stored station list is flattened.
+  var TOEI_KM=[{"lineId":"Asakusa","stations":["Nishi-Magome","Magome","Nakanobu","Togoshi","Gotanda","Takanawadai","Sengakuji","Mita","Daimon","Shimbashi","Higashi-Ginza","Takaracho","Nihombashi","Ningyocho","Higashi-Nihombashi","Asakusabashi","Kuramae","Asakusa","Honjo-Azumabashi","Oshiage"],"km10":[0,12,21,32,48,55,69,80,95,105,114,122,130,138,145,152,159,168,175,183]},{"lineId":"Mita","stations":["Meguro","Shirokanedai","Shirokane-Takanawa","Mita","Shibakoen","Onarimon","Uchisaiwaicho","Hibiya","Otemachi","Jimbocho","Suidobashi","Kasuga","Hakusan","Sengoku","Sugamo","Nishi-Sugamo","Shin-Itabashi","Itabashi-Kuyakushomae","Itabashi-Honcho","Hon-Hasuneuma","Shimura-Sakaue","Shimura-Sanchome","Hasune","Nishidai","Takashimadaira","Shin-Takashimadaira","Nishi-Takashimadaira"],"km10":[0,13,23,40,46,53,64,73,82,96,106,113,127,137,146,160,170,179,191,200,211,220,232,240,250,257,265]},{"lineId":"Shinjuku","stations":["Shinjuku","Shinjuku-Sanchome","Akebonobashi","Ichigaya","Kudanshita","Jimbocho","Ogawamachi","Iwamotocho","Bakuro-Yokoyama","Hamacho","Morishita","Kikukawa","Sumiyoshi","Nishi-Ojima","Ojima","Higashi-Ojima","Funabori","Ichinoe","Mizue","Shinozaki","Moto-Yawata"],"km10":[0,8,23,37,50,56,65,73,81,87,95,103,112,122,129,141,158,175,192,207,235]},{"lineId":"Oedo","stations":["Tochomae","Nishi-Shinjuku-Gochome","Nakano-Sakaue","Higashi-Nakano","Nakai","Ochiai-Minami-Nagasaki","Shin-egota","Nerima","Toshimaen","Nerima-Kasugacho","Hikarigaoka"],"km10":[0,8,20,30,38,51,67,83,92,107,121]},{"lineId":"Oedo","stations":["Tochomae","Shinjuku-Nishiguchi","Higashi-Shinjuku","Wakamatsu-Kawada","Ushigome-Yanagicho","Ushigome-Kagurazaka","Iidabashi","Kasuga","Hongo-Sanchome","Ueno-Okachimachi","Shin-Okachimachi","Kuramae","Ryogoku","Morishita","Kiyosumi-Shirakawa","Monzen-Nakacho","Tsukishima","Kachidoki","Tsukijishijo","Shiodome","Daimon","Akabanebashi","Azabu-Juban","Roppongi","Aoyama-itchome","Kokuritsu-Kyogijo","Yoyogi","Shinjuku","Tochomae"],"km10":[0,8,22,32,38,48,58,68,76,87,95,105,117,127,133,145,159,167,182,191,200,213,221,232,245,257,272,278,286]}];
+  var TOEI_SOURCE='https://www.kotsu.metro.tokyo.jp/subway/fare/regular.html';
+  var TOEI_DISTANCE_SOURCE='https://www.kotsu.metro.tokyo.jp/about/service/pdf/13sanko.pdf#page=19';
+  var TOEI_TRANSFER=[
+    ['Asakusa','Mita','Mita','Mita'],
+    ['Asakusa','Daimon','Oedo','Daimon'],
+    ['Mita','Jimbocho','Shinjuku','Jimbocho'],
+    ['Mita','Kasuga','Oedo','Kasuga'],
+    ['Shinjuku','Shinjuku','Oedo','Shinjuku'],
+    ['Shinjuku','Morishita','Oedo','Morishita']
+  ];
+  // Two designated transfers have gate/fare conditions; include them
+  // in the theoretical lower bound, but not in a confirmed route.
+  var TOEI_GATE_TRANSFER=[
+    ['Asakusa','Kuramae','Oedo','Kuramae'],
+    ['Asakusa','Higashi-Nihombashi','Shinjuku','Bakuro-Yokoyama']
+  ];
+  function toeiBand(km10){
+    if(!Number.isFinite(km10)||km10<=0||km10>460)return null;
+    return km10<=40?[180,178]:km10<=90?[220,220]:km10<=150?[280,272]:
+      km10<=210?[330,325]:km10<=270?[380,377]:[430,430];
+  }
+  function toeiNode(line,station){return line+'|'+station;}
+  function toeiGraph(includeGateTransfers){
+    var graph=new Map();
+    function edge(a,b,n){
+      if(!graph.has(a))graph.set(a,[]);
+      if(!graph.has(b))graph.set(b,[]);
+      graph.get(a).push([b,n]);graph.get(b).push([a,n]);
+    }
+    TOEI_KM.forEach(function(row){
+      for(var i=1;i<row.stations.length;i++)edge(toeiNode(row.lineId,row.stations[i-1]),
+        toeiNode(row.lineId,row.stations[i]),row.km10[i]-row.km10[i-1]);
+    });
+    TOEI_TRANSFER.concat(includeGateTransfers?TOEI_GATE_TRANSFER:[]).forEach(function(t){
+      edge(toeiNode(t[0],t[1]),toeiNode(t[2],t[3]),0);
+    });
+    return graph;
+  }
+  var TOEI_GRAPH=toeiGraph(false),TOEI_LOWER_GRAPH=toeiGraph(true);
+  function toeiShortest(graph,a,b){
+    var dist=new Map([[a,0]]),pending=new Set(graph.keys());
+    while(pending.size){
+      var best=null,n=Infinity;
+      pending.forEach(function(k){var v=dist.get(k);if(v!==undefined&&v<n){best=k;n=v;}});
+      if(best===null)return Infinity;
+      if(best===b)return n;
+      pending.delete(best);
+      (graph.get(best)||[]).forEach(function(e){
+        var next=n+e[1];if(next<(dist.has(e[0])?dist.get(e[0]):Infinity))dist.set(e[0],next);
+      });
+    }
+    return Infinity;
+  }
+  function toeiFare(segments,schedule){
+    var db=window.RailwayDB;if(!db||!db.getLine)return null;
+    var rides=segments.map(function(s,i){return {s:s,i:i};}).filter(function(v){return v.s&&v.s.type==='ride';});
+    if(!rides.length)return null;
+    var first=rides[0],last=rides[rides.length-1],seen=new Set(),actual=0;
+    if(segments.some(function(s,i){return !s||(s.type!=='ride'&&(s.type!=='transfer'||
+      (s.endpointWalk?!((i===0&&s.endpointWalk==='start')||(i===segments.length-1&&s.endpointWalk==='end')):
+      i<=first.i||i>=last.i)));}))return null;
+    for(var n=0;n<rides.length;n++){
+      var v=rides[n],s=v.s,line=db.getLine(s.lineId);
+      var rows=TOEI_KM.filter(function(r){return r.lineId===s.lineId;});
+      var hit=schedule&&schedule.times&&schedule.times[v.i];
+      if(!rows.length||!line||line.operator!=='Toei'||!Array.isArray(line.stations)||
+         s.fromStation===s.toStation||s.servicePath||s.arrivalLineId||
+         (s.sourceLineIds&&(s.sourceLineIds.length!==1||s.sourceLineIds[0]!==s.lineId))||
+         /liner|reserved|座席指定|ウィング|wing/i.test(String(s.trainType||'')+' '+String(hit&&hit.trainType||'')+' '+String(hit&&hit.passengerServiceName||'')))return null;
+      // Check runtime station sequence against the independent official
+      // data. For the flattened Oedo record, accept only the real
+      // contiguous edges already represented by the route.
+      var expected=s.lineId==='Oedo'?rows[0].stations.concat(rows[1].stations.slice(1,-1)):rows[0].stations;
+      if(expected.length!==line.stations.length||!expected.every(function(id,i){return line.stations[i]===id;}))return null;
+      var a=line.stations.indexOf(s.fromStation),b=line.stations.indexOf(s.toStation);
+      if(a<0||b<0)return null;
+      if(n){
+        var prev=rides[n-1],tx=segments[v.i-1];
+        if(v.i!==prev.i+2||!tx||tx.type!=='transfer'||tx.through||tx.walking||tx.endpointWalk||
+          tx.station!==prev.s.toStation||(tx.toStation||tx.station)!==s.fromStation||
+          !TOEI_TRANSFER.some(function(t){return (t[0]===prev.s.lineId&&t[1]===prev.s.toStation&&t[2]===s.lineId&&t[3]===s.fromStation)||
+            (t[2]===prev.s.lineId&&t[3]===prev.s.toStation&&t[0]===s.lineId&&t[1]===s.fromStation);}))return null;
+      }
+      for(var k=a;k!==b;k+=a<b?1:-1){
+        var next=k+(a<b?1:-1),u=toeiNode(s.lineId,line.stations[k]),w=toeiNode(s.lineId,line.stations[next]);
+        var edge=(TOEI_GRAPH.get(u)||[]).find(function(e){return e[0]===w&&e[1]>0;});
+        var key=[u,w].sort().join('~');
+        if(!edge||seen.has(key))return null;
+        seen.add(key);actual+=edge[1];
+      }
+    }
+    var start=toeiNode(first.s.lineId,first.s.fromStation),end=toeiNode(last.s.lineId,last.s.toStation);
+    if(start===end)return null;
+    var lower=toeiShortest(TOEI_LOWER_GRAPH,start,end),upper=toeiShortest(TOEI_GRAPH,start,end);
+    var low=toeiBand(lower),high=toeiBand(upper);
+    // Until gate exceptions are modeled, quote only when both permitted
+    // shortest-path bounds fall in the same official tariff band.
+    if(!low||!high||low[0]!==high[0]||low[1]!==high[1]||upper>actual)return null;
+    return {segmentIndex:first.i,segmentIndices:rides.map(function(v){return v.i;}),
+      lineId:first.s.lineId,operator:'Toei',cash:high[0],ic:high[1],distanceKm:actual/10,
+      shortestKmBounds:[lower/10,upper/10],source:TOEI_SOURCE,distanceSource:TOEI_DISTANCE_SOURCE,checkedOn:'2026-12-08'};
+  }
   function publishedFare(segments,schedule) {
     var items=[], unknown=0, cash=0, ic=0;
     if(!Array.isArray(segments))return {complete:false,cash:null,ic:null,items:[],unknown:0};
     var shared=sharedMeguroFare(segments);
     if(shared)return {complete:true,cash:shared.cash,ic:shared.ic,items:[shared],unknown:0};
+    var toei=toeiFare(segments,schedule);
+    if(toei)return {complete:true,cash:toei.cash,ic:toei.ic,items:[toei],unknown:0};
     var metro=metroFare(segments,schedule);
     if(metro)return {complete:true,cash:metro.cash,ic:metro.ic,items:[metro],unknown:0};
     segments.forEach(function(s,i){
