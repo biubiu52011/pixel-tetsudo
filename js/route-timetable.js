@@ -232,6 +232,9 @@
           publishedDestination:tt._timetableDateVerified===true&&tt._serviceDate===ctx.date?
             publishedDestination(tt,stops,scope):null,
           dateVerified:tt._timetableDateVerified===true&&tt._serviceDate===ctx.date,
+          // Produced only after the dated path and each service leg passed the evidence gate above.
+          verifiedServiceLegs:path&&Array.isArray(serviceLegs)&&serviceLegs.length>1&&tt._timetableDateVerified===true&&tt._serviceDate===ctx.date?
+            serviceLegs.map(function(leg){return {lineId:leg.lineId,stations:leg.stations.slice()};}):null,
           canonicalId:tt._canonicalTrainTimetableId || null,
           canonicalEvidence:tt._canonicalGroupEvidence || '',
           sourceTripId:tt._sourceTripId || '',
