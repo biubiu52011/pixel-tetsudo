@@ -184,7 +184,7 @@ test('actual homepage recommendation cards generate canonical links in all four 
 });
 test('classification migration preserves visits and official items', () => {
   const shops=data.spots.filter(s=>getType(s)==='shop');
-  assert.equal(shops.length,271);
+  assert.equal(shops.length,265);
   for (const s of shops) assert.ok(!s.menu || s.menu.every(m=>m.kind!=='note'),s.name);
   const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
   assert.equal(audit.reclassified.length,16);
@@ -516,25 +516,6 @@ test('商业街、寺院和观光设施的语义标签修复且页面类型不�
     "spot"
   ],
   [
-    "ペンギンのいるBAR　池袋",
-    [
-      "all",
-      "bar",
-      "drink",
-      "food"
-    ],
-    "shop"
-  ],
-  [
-    "Les Grands Arbres(レ・グラン・ザルブル)",
-    [
-      "all",
-      "cafe",
-      "food"
-    ],
-    "shop"
-  ],
-  [
     "Studio Aurora",
     [
       "all",
@@ -644,7 +625,8 @@ test('商场、公园、座禅标签与永久停业删除规则', () => {
     assert.equal(getType(find(name)),kind,name);
   }
   const archive=JSON.parse(read('data/core/tourism_permanent_closure_archive.json'));
-  assert.equal(archive.records.length,9);
+  assert.equal(archive.records.length,15);
+  for(const name of ['ペンギンのいるBAR　池袋','Les Grands Arbres(レ・グラン・ザルブル)']) assert.ok(archive.records.some(r=>r.name===name),name);
   for(const r of archive.records){assert.ok(r.source.startsWith('https://'));assert.equal(r.record.businessStatus,'reported_closed');assert.ok(!data.spots.some(s=>s.name===r.name),r.name);}
   assert.ok(data.spots.every(s=>s.businessStatus!=='reported_closed'));
 
@@ -762,7 +744,7 @@ test('第十七批：三家商户来源、菜单及访问条件保持一致',()=
  assert.equal(ts.menu.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,4);
  assert.deepEqual(ise.menu.map(m=>m.price),['4,180円','3,740円','5,280円','6,600円']);
  assert.ok(ise.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));assert.match(ise.fee,/10%/);
- for(const s of [ob,ts,ise]){assert.equal(getType(s),'shop');assert.equal(s.menu.length,s.menu_i18n.length);for(const lang of ['ja','zh','en','ko']){assert.ok(s.hours_i18n[lang]);assert.ok(s.fee_i18n[lang]);}}
+ for(const s of [ob,ts,ise]){assert.equal(getType(s),'shop');assert.equal(s.menu.length,s.menu_i18n.length);for(const lang of ['ja','zh','en','ko']){assert.ok(s.hours_i18n[lang]);if(s.fee)assert.ok(s.fee_i18n[lang]);else assert.equal(s.fee_i18n,undefined);}}
  const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
  const shops=data.spots.filter(s=>getType(s)==='shop'),items=shops.flatMap(s=>s.menu||[]);
  assert.equal(audit.totals.verified,items.filter(m=>m.sourceType==='official'&&m.sourceUrl).length);
@@ -787,8 +769,8 @@ test('第十八批：菜单来源、税别、最低点餐数量及访问规则',
 
 test('第十九批：商户菜单税别、午晚餐预约与景点四语访问提示',()=>{
  const na=find('千住の永見'),sa=find('市場食堂 さかなや'),og=find('小川広場');
- assert.match(na.hours,/日曜・祝日休/);assert.equal(na.menu.filter(m=>m.sourceType==='official').length,0);assert.match(na.visitNotes[0].text,/別価格/);
- assert.deepEqual(sa.menu.filter(m=>m.sourceType==='official').map(m=>m.price),['2,200円（税込）','2,200円（税込）','2,530円（税込）']);assert.match(sa.visitNotes[0].text,/昼は予約不可、夜は予約可/);assert.ok(!sa.menu[2].sourceType);
+ assert.match(na.hours,/日曜休/);assert.match(na.hours,/祝日・変更は要確認/);assert.equal(na.menu.filter(m=>m.sourceType==='official').length,0);assert.match(na.visitNotes[0].text,/別価格/);
+ assert.deepEqual(sa.menu.filter(m=>m.sourceType==='official').map(m=>m.price),['2,200円（税込）','2,200円（税込）','2,530円（税込）']);assert.match(sa.visitNotes[0].text,/昼は予約不可、夜は予約可/);assert.equal(sa.menu[2].sourceType,'official');assert.equal(sa.menu[2].price,undefined);
  assert.equal(getType(og),'spot');assert.match(og.tips[0],/現地先着受付/);assert.equal(og.visitNotes,undefined);
  for(const l of ['ja','zh','en','ko']){assert.ok(na.visitNotes[0].i18n[l]);assert.ok(sa.visitNotes[0].i18n[l]);assert.equal(og.tips_i18n[l].length,og.tips.length);assert.ok(og.tips_i18n[l][0]);}
  const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));const shops=data.spots.filter(s=>getType(s)==='shop');assert.equal(audit.totals.verified,shops.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length);assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
@@ -809,7 +791,7 @@ test('第二十一批：银之塔价格、鲷鱼烧体验及神田营业时间',
  const gin=find('銀之塔'),gur=find('浅草たい焼き工房 求楽'),kan=find('神田まつや');
  assert.deepEqual(gin.menu.map(m=>m.price),['2,100円（税込）','2,950円（税込）','4,200円（税込）']);assert.ok(gin.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));assert.match(gin.hours,/LO19:30/);
  assert.equal(gur.menu[0].price,undefined);assert.equal(gur.menu[0].sourceType,'official');assert.equal(gur.menu[1].price,'3,850円（税込）');assert.match(gur.visitNotes[0].text,/2～6名/);assert.match(gur.hours,/予約制/);
- assert.match(kan.hours,/日曜休/);assert.ok(kan.menu.every(m=>!m.sourceType));
+ assert.match(kan.hours,/日曜休/);assert.ok(kan.menu.slice(0,2).every(m=>m.sourceType==='official'&&m.sourceUrl&&m.price===undefined));assert.equal(kan.menu[2].sourceType,undefined);
  for(const s of [gin,gur,kan]){assert.equal(getType(s),'shop');assert.equal(s.menu.length,s.menu_i18n.length);for(const l of ['ja','zh','en','ko']){assert.ok(s.hours_i18n[l]);assert.ok(s.fee_i18n[l]);assert.ok(s.visitNotes[0].i18n[l]);}}
  const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));const shops=data.spots.filter(s=>getType(s)==='shop');assert.equal(audit.totals.verified,shops.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length);assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
 });
