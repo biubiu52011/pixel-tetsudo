@@ -26,7 +26,7 @@ const batch14=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_14.json
 // Verify each immutable snapshot against its complete audited successor chain.
 function assertArchivedSuccessors(record,batch){
  let current=record.after;
- for(let n=batch+1;n<=71;n++){
+ for(let n=batch+1;n<=72;n++){
   const file='data/core/tourism_global_staging_g0_g1_g2_'+String(n).padStart(2,'0')+'.json';
   if(!fs.existsSync(path.resolve(__dirname,'..',file)))continue;
   const matches=JSON.parse(read(file)).records.filter(next=>next.name===current.name);
@@ -101,7 +101,7 @@ test('第14批合并只重放配图字段及独立预算，保留全部事实审
  assert.equal(data.spots.length,496);
  const itemsAll=data.spots.flatMap(s=>s.menu||[]);
  assert.equal(itemsAll.length,367);
- assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,196);
+ assert.equal(itemsAll.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,201);
  assert.equal(itemsAll.filter(m=>!(m.sourceType==='official'&&m.sourceUrl)&&m.price).length,17);
 });
 
@@ -125,7 +125,7 @@ test('batch18 published menu prices and conflicting legacy prices',()=>{
  const a=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_19.json'));assert.equal(a.records.length,4);
  for(const r of a.records){const s=find(r.name);assertArchivedSuccessors(r,19);assert.deepEqual(s.coord,r.before.coord);assert.equal(s.image,r.before.image);assert.equal(s.menu.length,s.menu_i18n.length);if(r.name!=='御菓子司 たから家')assert.deepEqual(s.menu.map(m=>[m.img,m.cover,m.coverRole]),r.before.menu.map(m=>[m.img,m.cover,m.coverRole]));}
  const y=find('深川吉野屋');assert.deepEqual(y.menu.map(m=>m.price),['11,000円（税込）','男性9,000円／女性・高校生7,500円／中学生以下6,000円']);assert.ok(y.menu.every(m=>m.sourceType==='official'&&m.sourceUrl&&m.verifiedAt));assert.match(y.visitNotes[0].text,/季節運航/);
- const t=find('御菓子司 たから家');const old=a.records.find(r=>r.name===t.name).before;assert.deepEqual(t.menu,old.menu.map(({cover,coverRole,...m})=>m));assert.deepEqual(t.menu_i18n,old.menu_i18n);assert.ok(t.menu.every(m=>!m.cover&&!m.coverRole));assert.match(find('喫茶YOU').hours,/16:30/);assert.match(find('木挽町よしや').hours.ja,/10:00～13:00/);
+ const t=find('御菓子司 たから家');const archived=a.records.find(r=>r.name===t.name);assert.deepEqual(archived.after.menu,archived.before.menu.map(({cover,coverRole,...m})=>m));assert.ok(t.menu.every(m=>!m.cover&&!m.coverRole&&!m.price));assert.match(find('喫茶YOU').hours,/16:30/);assert.match(find('木挽町よしや').hours.ja,/10:00～13:00/);
  });
 
  test('batch20 current craft workshop information and unsupported legacy prices',()=>{
@@ -323,4 +323,16 @@ test('第71批门店核验和景点配图有完整来源', () => {
   assert.deepEqual(miso.menu.map(item => item.item), ['味噌一らーめん', 'もやし（トッピング）', '野菜（トッピング）']);
   assert.ok(miso.menu.every(item => !item.sourceType && item.price === undefined));
   assert.deepEqual(miso.menu.map(item => item.item), miso.menu_i18n.map(item => item.ja));
+});
+
+// The city's tourism article names these four products; prices remain unverified.
+test('batch72 repairs Takaraya product attribution with recorded provenance',()=>{
+ const r=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_72.json')).records[0];
+ assert.equal(r.name,'御菓子司 たから家');
+ const preceding=JSON.parse(read('data/core/tourism_global_staging_g0_g1_g2_34.json')).records.find(x=>x.name===r.name);
+ assert.deepEqual(r.before,preceding.after);
+ assert.deepEqual(find(r.name),r.after);
+ assert.deepEqual(r.after.menu.map(m=>m.item),['栗っ娘','千住小町','俵もなか','季節の練り切り']);
+ assert.ok(r.after.menu.every(m=>m.sourceType==='official'&&m.sourceUrl==='https://www.adachikanko.net/recommend/2024_09_01-2'&&m.verifiedAt==='2026-12-08'&&m.price===undefined));
+ assert.equal(r.after.menu.length,r.after.menu_i18n.length);
 });
