@@ -59764,7 +59764,7 @@
       "code": "KS",
       "region": "Chiba Area",
       "type": "straight",
-      "image": "",
+      "image": "../images/鉄道/京成電鉄/京成東成田線.png",
       "durationTotalMin": 6,
       "branchOf": null,
       "stations": [
@@ -59829,7 +59829,7 @@
         "nameEn": "Higashi-Narita Line",
         "nameKo": "히가시나리타선",
         "color": "#0054a6",
-        "icon": "",
+        "icon": "../images/鉄道/京成電鉄/京成東成田線.png",
         "order": 8,
         "lineIds": [
           "KeiseiHigashiNarita"
