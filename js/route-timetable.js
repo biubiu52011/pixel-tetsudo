@@ -175,7 +175,7 @@
     }
     return null;
   }
-  function candidates(rows, from, to, ctx, lineId, servicePath, serviceLegs, stationPath) {
+  function candidates(rows, from, to, ctx, lineId, servicePath, serviceLegs, stationPath, directServiceProbe) {
     var out = [], scope = lineId || (rows && rows[0] && rows[0]._sqlLineId) || '';
     var departures = indexedDepartures(rows,ctx,scope).get(canonicalKey(from)) || [];
     var target = canonicalKey(to);
@@ -195,6 +195,7 @@
           var actual=stops.slice(entry.start,i+1).map(function(s){return stopKey(s,scope);});
           if(actual.length!==expected.length||actual.some(function(st,n){return st!==expected[n];}))continue;
         }
+        var serviceLegsProven=false;
         if(path){
           var position=-1,valid=true;
           for(var j=entry.start;j<=i;j++){
@@ -210,10 +211,11 @@
             const canonical=tt._canonicalGroupEvidence==='verified_continuation'||tt._canonicalGroupEvidence==='verified_shared_itinerary';
             const memberIds=canonical&&Array.isArray(tt._canonicalLineIds)?tt._canonicalLineIds:[];
             const visited=stops.slice(entry.start,i+1).map(s=>stopKey(s,scope));
-            if(!serviceLegs.every((leg,n)=>memberIds.includes(leg.lineId)||leg.stations.slice(1,-1).some(st=>{
+            serviceLegsProven=serviceLegs.every((leg,n)=>memberIds.includes(leg.lineId)||leg.stations.slice(1,-1).some(st=>{
               const token=canonicalKey(st);
               return visited.includes(token)&&!serviceLegs.some((other,k)=>k!==n&&other.stations.map(canonicalKey).includes(token));
-            })))break;
+            }));
+            if(!serviceLegsProven&&!directServiceProbe)break;
           }
         }
         var publishedArrival=stop['odpt:arrivalTime'] || null;
@@ -233,7 +235,7 @@
             publishedDestination(tt,stops,scope):null,
           dateVerified:tt._timetableDateVerified===true&&tt._serviceDate===ctx.date,
           // Produced only after the dated path and each service leg passed the evidence gate above.
-          verifiedServiceLegs:path&&Array.isArray(serviceLegs)&&serviceLegs.length>1&&tt._timetableDateVerified===true&&tt._serviceDate===ctx.date?
+          verifiedServiceLegs:serviceLegsProven&&Array.isArray(serviceLegs)&&serviceLegs.length>1&&tt._timetableDateVerified===true&&tt._serviceDate===ctx.date?
             serviceLegs.map(function(leg){return {lineId:leg.lineId,stations:leg.stations.slice()};}):null,
           canonicalId:tt._canonicalTrainTimetableId || null,
           canonicalEvidence:tt._canonicalGroupEvidence || '',
@@ -380,7 +382,7 @@
       var choices=rides.map(function(r){
         var seen=new Map();
         sources(r).flatMap(function(v){
-          return candidates(v.source.rows,r.seg.fromStation,r.seg.toStation,ctx,v.id,r.seg.servicePath,r.seg.serviceLegs,r.seg.stationPath);
+          return candidates(v.source.rows,r.seg.fromStation,r.seg.toStation,ctx,v.id,r.seg.servicePath,r.seg.serviceLegs,r.seg.stationPath,r.seg.directServiceProbe===true);
         }).forEach(function(hit){
           // Preserve distinct continuity identities, never let reference data
           // shadow a dated match or a published arrival with the same clock.
