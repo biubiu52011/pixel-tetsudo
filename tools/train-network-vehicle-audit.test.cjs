@@ -83,8 +83,40 @@ const legacyJrCentralTopologyOnly=new Set([
 // fleet, vehicle PNG, live position or a fabricated train run. Require an
 // explicit owner status and a real multi-operator transfer before excluding
 // them from the mandatory fleet-source review.
+// Nine newly registered lines are intentionally topology-only in the SQL
+// audit fixture. A transfer or approximate duration is not fleet evidence.
+const sqlAudit=JSON.parse(read('data/audits/supabase-railway-audit-snapshot-20261116.json'));
+const newlyRegisteredTopology={
+  KeiseiHigashiNarita:['Keisei',2,'Keisei-Narita','Higashi-Narita'],
+  ShibayamaRailway:['ShibayamaRailway',2,'Higashi-Narita','Shibayama-Chiyoda'],
+  DisneyResortLine:['MaihamaResortLine',4,'Resort-Gateway','Tokyo-DisneySea'],
+  KantetsuJoso:['KantoRailway',25,'Toride','Shimodate'],
+  KantetsuRyugasaki:['KantoRailway',3,'Kantetsu-Sanuki','Kantetsu-Ryugasaki'],
+  KominatoRailway:['KominatoRailway',18,'Goi','ISU-Kazusa-Nakano'],
+  YaganAizuKinugawa:['YaganRailway',9,'Shin-Fujiwara','Aizu-Kogen-Ozeguchi'],
+  JomoLine:['Jomo',23,'Chuo-Maebashi','Nishi-Kiryu'],
+  AizuRailwayAizu:['AizuRailway',21,'Nishi-Wakamatsu','Aizu-Kogen-Ozeguchi']
+};
 audit.stationTopologyOnlyRoutes=audit.notCoveredRoutes.filter(id=>{
   const route=lines[id];
+  const registered=newlyRegisteredTopology[id];
+  if(registered){
+    const sql=sqlAudit.railway_lines.find(row=>row.id===id);
+    return route?.operator===registered[0]&&
+      sql?.timetable_operator===registered[0]&&
+      sql.timetable_api_enabled===false&&
+      sql.realtime_position_api_enabled===false&&
+      sql.sql_planned_fallback_enabled===false&&
+      (!route.timetableDataStatus||route.timetableDataStatus==='station_topology_only')&&
+      route.stations?.length===registered[1]&&
+      route.stations[0]===registered[2]&&route.stations.at(-1)===registered[3]&&
+      JSON.stringify(route.stations)===JSON.stringify(sqlAudit.line_stations[id])&&
+      route.stations.every((st,i)=>Number.isFinite(railway.stations[st]?.lat)&&
+        Number.isFinite(railway.stations[st]?.lng)&&railway.lineStationOrder[id]?.[st]===i&&
+        railway.stationLines[st]?.includes(id))&&
+      Array.isArray(route.transferStations)&&route.transferStations.some(t=>
+        route.stations.includes(t.station)&&lines[t.lineId]&&/^https:\/\//.test(t.evidenceUrl||''));
+  }
   const legacyJrCentral=legacyJrCentralTopologyOnly.has(id)&&
     route?.operator==='JR-Central'&&
     !route.timetableDataStatus&&!route.sourceQuality&&
@@ -227,7 +259,7 @@ assert.deepEqual(audit.stationTopologyOnlyRoutes.slice().sort(),
    'Iida','KansaiCentral','KiseiCentral','Meisho','MinoAkasaka','Minobu',
    'Sangu','Taita','Takayama','Taketoyo','TokaidoCentral','ChichibuMain',
    'Isumi','HitachinakaMinato','WataraseKeikoku','Moka','OaraiKashima',
-   'Joshin','ChoshiElectric','Sunzu','Daiyuzan','RyutetsuNagareyama','HakoneTozan','YamamanYukarigaoka','Hokuso','Izukyu','Aterazawa'].sort(),
+   'Joshin','ChoshiElectric','Sunzu','Daiyuzan','RyutetsuNagareyama','HakoneTozan','YamamanYukarigaoka','Hokuso','Izukyu','Aterazawa',...Object.keys(newlyRegisteredTopology)].sort(),
   'only independently audited station-topology-only routes may lack fleet evidence');
 assert.deepEqual(audit.notCoveredRoutes.filter(id=>
     !audit.stationTopologyOnlyRoutes.includes(id)),
