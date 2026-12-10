@@ -363,7 +363,8 @@ test('canonical operator catalog agrees with visible cards and filter ranks', ()
   assert.deepEqual(Array.from(new Set(presentation.getPresentationOrder(lines)
     .map(entity => entity.line.operator))), display);
   assert.deepEqual(known.slice(0,7), ['JR-East','JR-Central','JR-West',
-    'JR-Hokkaido','JR-Shikoku','JR-Kyushu','JR-Freight']);
+    'JR-Hokkaido','JR-Shikoku','JR-Kyushu','TokyoMetro']);
+  assert.ok(!known.includes('JR-Freight'));
   const categories = ['JR','Metro','Other','Private'];
   const tiers = known.map(op => presentation.categoryOf(op));
   assert.ok(tiers.every((tier,i) => i===0 ||
