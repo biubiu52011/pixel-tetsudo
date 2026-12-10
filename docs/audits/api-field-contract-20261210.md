@@ -9,3 +9,7 @@
 ## Production RPC reconciliation
 
 Applied migration 20261210110630. Verified the corrected triple conflict target, 48 unchanged exception rows, anon/authenticated EXECUTE denied and service_role EXECUTE allowed. No source import was executed.
+
+## Resource aliases
+
+Canonical gtfsVehicle, gtfsTripUpdate and gtfsAlert now resolve only to pre-existing GTFS endpoints. Legacy resource keys remain valid; cache keys use the resolved endpoint, and no JSON Train resource is substituted for GTFS. Unsupported operators and inherited object keys fail closed.

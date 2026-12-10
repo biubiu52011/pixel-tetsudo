@@ -22,7 +22,22 @@ const endpoints:Record<string,Route>={
   TamaMonorail:{host:"production",endpoints:{alert:"gtfs/realtime/tamamonorail_odpt_train_alert",trainTimetable:"odpt:TrainTimetable?odpt:operator=odpt.Operator:TamaMonorail",trainInformation:"odpt:TrainInformation?odpt:operator=odpt.Operator:TamaMonorail"}},
   HakodateCity:{host:"production",endpoints:{gtfsVehicle:"gtfs/realtime/odpt_HakodateCity_Alllines_vehicle",gtfsTripUpdate:"gtfs/realtime/odpt_HakodateCity_Alllines_trip_update",gtfsAlert:"gtfs/realtime/odpt_HakodateCity_Alllines_alert"}}
 };
-// ODPT Challenge Limited License Article 13: authorization ends on 2027-03-12.
+// Resolve canonical GTFS resource names against existing authorized endpoints.
+ // Legacy keys remain valid; never substitute a JSON Train endpoint for GTFS.
+ function resolveResourceType(operator:string, requested:string):string {
+   if(!Object.prototype.hasOwnProperty.call(endpoints,operator))return "";
+   const resources=endpoints[operator].endpoints;
+   if(Object.prototype.hasOwnProperty.call(resources,requested))return requested;
+   const aliases:Record<string,string>={
+     gtfsVehicle:operator==="Toei"?"train":"",
+     gtfsTripUpdate:"tripUpdate",tripUpdate:"gtfsTripUpdate",
+     gtfsAlert:"alert",alert:"gtfsAlert"
+   };
+   const candidate=Object.prototype.hasOwnProperty.call(aliases,requested)?aliases[requested]:"";
+   return candidate&&Object.prototype.hasOwnProperty.call(resources,candidate)&&
+     resources[candidate].startsWith("gtfs/realtime/")?candidate:"";
+ }
+ // ODPT Challenge Limited License Article 13: authorization ends on 2027-03-12.
  // No hour is specified; conservatively stop from the start of that JST date.
  // A later confirmed license requires a reviewed change, not a secret override.
  const CHALLENGE_CUTOFF_JST="2027-03-12T00:00:00+09:00";
@@ -61,8 +76,8 @@ Deno.serve(async(req:Request)=>{
    credentialValuesExposed:false
  },origin,{"Cache-Control":"no-store"});
  const op=url.searchParams.get("operator")||"";
- const type=url.searchParams.get("type")||"";
- const config=endpoints[op];
+ const type=resolveResourceType(op,url.searchParams.get("type")||"");
+ const config=type?endpoints[op]:null;
  if(!config || !Object.prototype.hasOwnProperty.call(config.endpoints,type))
    return json(400,{ok:false,error:"UNSUPPORTED_ODPT_RESOURCE"},origin);
  const allowed=new Set(["operator","type","railway","calendar"]);
