@@ -9,6 +9,47 @@ const sandbox = {window:{}};
 vm.runInNewContext(read('js/tourism-type.js'), sandbox);
 const getType = sandbox.window.TourismType.getSpotType;
 const find = name => { const s=data.spots.find(s=>s.name===name); assert.ok(s,name); return s; };
+test('观光图片引用存在，寺院照片与地点身份一致', () => {
+  const visitImages = (value, label) => {
+    if (typeof value === 'string' && value.startsWith('../images/')) {
+      const imageFile = path.resolve(__dirname, '..', 'pages', value);
+      assert.ok(fs.existsSync(imageFile), `${label}: ${value}`);
+      if (/\.jpe?g$/i.test(value)) {
+        const bytes = fs.readFileSync(imageFile);
+        assert.equal(bytes.subarray(0, 2).toString('hex'), 'ffd8', label);
+        assert.equal(bytes.subarray(-2).toString('hex'), 'ffd9', `${label}: JPEG 尾标缺失`);
+      } else if (/\.webp$/i.test(value)) {
+        const bytes = fs.readFileSync(imageFile);
+        assert.equal(bytes.subarray(0, 4).toString('ascii'), 'RIFF', label);
+        assert.equal(bytes.subarray(8, 12).toString('ascii'), 'WEBP', label);
+      } else if (/\.png$/i.test(value)) {
+        const bytes = fs.readFileSync(imageFile);
+        assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', label);
+      }
+    } else if (Array.isArray(value)) {
+      value.forEach((entry, index) => visitImages(entry, `${label}[${index}]`));
+    } else if (value && typeof value === 'object') {
+      Object.entries(value).forEach(([key, entry]) => visitImages(entry, `${label}.${key}`));
+    }
+  };
+  for (const spot of data.spots) {
+    visitImages(spot, spot.name);
+  }
+  for (const [name, fileName, source] of [
+    ['金蔵寺', '金蔵寺.jpg', 'File:足立区千住金蔵寺.png'],
+    ['満願寺', '満願寺.jpg', 'File:Mangan-ji_(Adachi).JPG']
+  ]) {
+    const spot = find(name);
+    assert.equal(spot.image, `../images/観光地/${fileName}`);
+    assert.ok(spot.imageSource.includes(source), name);
+  }
+  assert.equal(find('慈眼寺（千住）').image, undefined);
+  for (const name of ['柳原千草園', 'あだち五色桜の散歩みち', '新田さくら公園', '千住スポーツ公園']) {
+    assert.equal(find(name).image, undefined, name);
+  }
+  assert.match(find('青和ばら公園').imageSource, /Nesnad.*CC BY 4\.0/);
+  assert.match(find('東京スカイツリー').imageSource, /Kakidai.*CC BY-SA 3\.0/);
+});
 test('地点保留消费特色但按主体进入景点详情', () => {
   for (const name of ['乙女ロード (Otome Road)','ギャラクシティ','豊洲市場','築地場外市場','かっぱ橋道具街','神保町古書店街','アメヤ横丁','自由が丘','神楽坂','国立印刷局 東京工場','日比谷公園大音楽堂（日比谷野音）']) {
     const s=find(name);
@@ -748,7 +789,7 @@ test('第十三至十六批地点主体、访问点及活动日期修正', () =>
   const b=find('Bar Brass');assert.equal(b.menu.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,4);
   const gate=find('旧岩淵水門（赤水門）');assert.equal(getType(gate),'spot');assert.deepEqual(gate.coord,[35.7867,139.7306]);assert.equal(gate.image,undefined);
   const park=find('東京ドームシティ アトラクションズ');assert.equal(getType(park),'spot');assert.ok(park.highlights.some(h=>h.name==='ビッグ・オー'&&h.image&&h.fee==='1回1,000円'));assert.equal(park.image,undefined);
-  assert.ok(find('回向院（小塚原回向院）').highlights.some(h=>h.name==='観臓記念碑（解体新書）'&&h.image));
+  assert.ok(find('回向院（小塚原回向院）').highlights.some(h=>h.name==='観臓記念碑（解体新書）'&&h.image===undefined));
   assert.deepEqual(find('オバケン シーズン５ 「畏怖 咽び家」').coord,[35.6835,139.65656]);
   assert.match(find('足立の花火').desc,/5月/);assert.match(find('足立の花火').nextDate.ja,/公式発表/);
   assert.ok(data.spots.every(s=>!s.desc_i18n?.zh||s.desc_i18n.zh!==s.desc_i18n.en&&s.desc_i18n.zh!==s.desc_i18n.ko));

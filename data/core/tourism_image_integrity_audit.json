@@ -1,0 +1,54 @@
+{
+  "batch": "IMAGE-INTEGRITY-01",
+  "checkedAt": "2026-12-08",
+  "scope": "首次扫描仅覆盖490张景点主图，以Pillow严格解码；另检查相同文件哈希及简单感知哈希近似重复。",
+  "finding": "没有相同文件或感知距离≤5的近似重复；6张JPEG无法完整解码，容错解码呈全黑，原文件长度约786429至786430字节。",
+  "replaced": [
+    {
+      "name": "青和ばら公園",
+      "oldSha256": "1cf84b5979fdd79bd3414ce503ef5e0aae9ac47ac62a4a1f41ef72b244af41f1",
+      "newSha256": "653ddf7cbd362a53762eb544f0667cba928b9916d1e6d29b6b648dbcfac1d731",
+      "source": "https://commons.wikimedia.org/wiki/File:Seiwa_rose_park_-_2022_May_12.jpeg",
+      "credit": "Nesnad, CC BY 4.0；由原图缩至1280×960。来源明确标注足立区青井3-18-15。"
+    },
+    {
+      "name": "東京スカイツリー",
+      "oldSha256": "a93f47d018730fc651c7fb6b1a336dae501e0e78ad04d494616ebd8cea229cb3",
+      "newSha256": "f28d2cac5ae06c1ca36a51893a4a07eefe5abb7453626199a0c42984fe48c7ad",
+      "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Sky_Tree_2014_Ⅱ.jpg",
+      "credit": "Kakidai, CC BY-SA 3.0；由原图缩至1280×864。来源明确标注墨田区东京晴空塔。"
+    }
+  ],
+  "unlinked": [
+    {
+      "name": "柳原千草園",
+      "oldSha256": "e6a0d0b9aa0f839808b322ffac80776e3c68130c069a0a7c7789a426d857290d"
+    },
+    {
+      "name": "あだち五色桜の散歩みち",
+      "oldSha256": "984eef8b8741119fe469ba305157176c57a785005674136f9d9939eb72761804"
+    },
+    {
+      "name": "新田さくら公園",
+      "oldSha256": "39a915b6b2773e1caa4f5a2230748bb472e9541bddd736e30af86eec96ebba33"
+    },
+    {
+      "name": "千住スポーツ公園",
+      "oldSha256": "594d578851e1abd229e740917eca6252929e58f717ee18c5a4ffd3164d646b8f"
+    }
+  ],
+  "pending": "为4处移除损坏图片引用并删除损坏文件，等待能确认地点身份与再利用许可的替代照片；其他图片未逐张核验地点身份或授权。",
+  "followUp": {
+    "checkedAt": "2026-12-10",
+    "scope": "递归核对504条观光记录中的主图、亮点图和菜单图，共858处本地引用、570个唯一文件；SVG仅核对存在，其余位图以Pillow严格解码并检查实际格式。",
+    "finding": "额外发现回向院的观臓記念碑亮点图无法完整解码。原图被截断，未找到可核实替代图，故移除亮点图引用与损坏文件，保留亮点文字与官方地点来源。",
+    "unlinked": {
+      "name": "観臓記念碑（解体新書）",
+      "oldSha256": "61609918cc0fa3a95ad3ef43c5b12da34c43046a30d40fa523f8b6c7e9e7d213"
+    },
+    "guard": "测试递归检查本地图片路径存在性，以及JPEG、WebP、PNG文件头和JPEG尾标；严格解码作为本次人工审计，文件头尾检查不能代替完整解码。",
+    "formatCorrections": [
+      "北千住fuji 两张菜单图原名为 .jpg，文件实际为 WebP；重命名为 .webp 并同步 canonical 与生成数据。"
+    ]
+  }
+}

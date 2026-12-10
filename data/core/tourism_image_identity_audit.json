@@ -1,0 +1,33 @@
+{
+  "batch": "IMAGE-IDENTITY-01",
+  "checkedAt": "2026-12-08",
+  "scope": "足立区千住、栗原的3处寺院；对全部504条记录检查本地图片路径是否存在。",
+  "records": [
+    {
+      "name": "金蔵寺",
+      "address": "東京都足立区千住2-63",
+      "issue": "旧图是山林中的寺院，没有证据表明是千住这座同名寺院。",
+      "oldSha256": "409a44da5df1fd2703554acfdd57ad37e29ffa29eaa7a64d456311cacbac66fa",
+      "action": "换为Commons收录的千住金蔵寺照片，图中门柱可辨认金蔵寺字样。",
+      "source": "https://commons.wikimedia.org/wiki/File:足立区千住金蔵寺.png",
+      "credit": "Cheer up u; CC0 1.0",
+      "imageSha256": "960847303d9737ddc83f0f72b0d538b44a61252829be1cc615dd42115510337e"
+    },
+    {
+      "name": "満願寺",
+      "address": "東京都足立区栗原3-6-6",
+      "issue": "旧图匾额为成就山，不能作为栗原満願寺展示。",
+      "oldSha256": "1f6b2fe2a1458c19ab6ed424ea42be3fce11ad8363aeb3e17750d4fcb3be141b",
+      "action": "换为Commons归在Mangan-ji (Kurihara, Adachi)类别的山门照片，图中地址牌可见6-6。",
+      "source": "https://commons.wikimedia.org/wiki/File:Mangan-ji_(Adachi).JPG",
+      "credit": "Abasaa / あばさー; public domain (PD-self)",
+      "imageSha256": "9db5003d3a34a59495ab2e91f697e7ac778dc2f1d5642e80e7ed1fc868f48c47"
+    },
+    {
+      "name": "慈眼寺（千住）",
+      "address": "東京都足立区千住1-2-9",
+      "issue": "引用的 ../images/観光地/慈眼寺（千住）.jpg 不存在。",
+      "action": "移除失效引用；找到准确图片前不展示图片。"
+    }
+  ]
+}

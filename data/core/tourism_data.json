@@ -3166,8 +3166,7 @@
           },
           "sourceUrl": "https://www.yuinomori.city.arakawa.tokyo.jp/info?pid=1381",
           "sourceType": "official",
-          "verifiedAt": "2026-12-05",
-          "image": "../images/観光地/観臓記念碑（解体新書）.jpg"
+          "verifiedAt": "2026-12-05"
         }
       ]
     },
@@ -3753,7 +3752,6 @@
         "nature",
         "park"
       ],
-      "image": "../images/観光地/柳原千草園.jpg",
       "bestTime": "春～秋",
       "hours": "24時間開放",
       "fee": "無料",
@@ -4631,7 +4629,7 @@
     {
       "name": "東京スカイツリー",
       "image": "../images/観光地/東京スカイツリー.jpg",
-      "imageSource": "Wikimedia Commons (File:Tokyo_Skytree_2014_Ⅱ.jpg)",
+      "imageSource": "Kakidai, CC BY-SA 3.0; resized from https://commons.wikimedia.org/wiki/File:Tokyo_Sky_Tree_2014_Ⅱ.jpg ; https://creativecommons.org/licenses/by-sa/3.0/",
       "coord": [
         35.7100543,
         139.8107141
@@ -7173,6 +7171,7 @@
         "history"
       ],
       "image": "../images/観光地/金蔵寺.jpg",
+      "imageSource": "Cheer up u, CC0 1.0: https://commons.wikimedia.org/wiki/File:足立区千住金蔵寺.png",
       "bestTime": "日中",
       "hours": "参拝自由（境内）",
       "fee": "無料",
@@ -8382,6 +8381,7 @@
         "history"
       ],
       "image": "../images/観光地/満願寺.jpg",
+      "imageSource": "Abasaa / あばさー, public domain (PD-self): https://commons.wikimedia.org/wiki/File:Mangan-ji_(Adachi).JPG",
       "bestTime": "日中",
       "hours": "参拝自由（境内）",
       "fee": "無料",
@@ -9022,7 +9022,6 @@
         "shrine",
         "history"
       ],
-      "image": "../images/観光地/慈眼寺（千住）.jpg",
       "bestTime": "日中",
       "hours": "参拝自由（境内）",
       "fee": "無料",
@@ -33205,7 +33204,6 @@
         "park",
         "nature"
       ],
-      "image": "../images/観光地/あだち五色桜の散歩みち.jpg",
       "bestTime": "7:00～18:00（自由散策）",
       "hours": "終日開放",
       "fee": "無料",
@@ -33554,6 +33552,7 @@
         "nature"
       ],
       "image": "../images/観光地/青和ばら公園.jpg",
+      "imageSource": "Nesnad, CC BY 4.0; resized from https://commons.wikimedia.org/wiki/File:Seiwa_rose_park_-_2022_May_12.jpeg ; https://creativecommons.org/licenses/by/4.0/",
       "bestTime": "7:00～18:00（自由散策）",
       "hours": "終日開放",
       "fee": "無料",
@@ -33733,7 +33732,6 @@
         "all",
         "park"
       ],
-      "image": "../images/観光地/新田さくら公園.jpg",
       "bestTime": "7:00～18:00（自由散策）",
       "hours": "終日開放",
       "fee": "無料",
@@ -34055,7 +34053,6 @@
         "all",
         "park"
       ],
-      "image": "../images/観光地/千住スポーツ公園.jpg",
       "bestTime": "7:00～18:00（自由散策）",
       "hours": "終日開放",
       "fee": "無料",
@@ -39185,12 +39182,12 @@
         {
           "item": "千住fuji盛り（前菜6種）",
           "price": "1,980円",
-          "img": "../images/料理/北千住fuji_90_千住fuji盛り（前菜6種）.jpg"
+          "img": "../images/料理/北千住fuji_90_千住fuji盛り（前菜6種）.webp"
         },
         {
           "item": "炭焼！宮崎地鶏骨付きモモ焼き",
           "price": "1,480円",
-          "img": "../images/料理/北千住fuji_91_炭焼！宮崎地鶏骨付きモモ焼き.jpg"
+          "img": "../images/料理/北千住fuji_91_炭焼！宮崎地鶏骨付きモモ焼き.webp"
         },
         {
           "item": "2時間飲み放題コース",
