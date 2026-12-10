@@ -5,3 +5,7 @@
 - Read-only production audit: service_exceptions primary key is (feed_sha, service_id, service_date); 48 rows, 3 service IDs and 48 distinct service/date pairs. The inspected deployed RPC definition instead used ON CONFLICT(feed_sha,service_id) in its exceptions branch, while repository migration 20261112020000_tokyo_gtfs_server_batch_import.sql uses the correct triple. Treat as deployment drift; verify and reconcile function definition before next import. No data rewrite or RPC invocation performed.
 - RPC EXECUTE: anon=false, authenticated=false, service_role=true.
 - The response normalization and calendar error changes from the previous batch still require Edge deployment and runtime verification.
+
+## Production RPC reconciliation
+
+Applied migration 20261210110630. Verified the corrected triple conflict target, 48 unchanged exception rows, anon/authenticated EXECUTE denied and service_role EXECUTE allowed. No source import was executed.
