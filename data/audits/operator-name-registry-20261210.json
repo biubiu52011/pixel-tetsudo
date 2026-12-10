@@ -1,0 +1,2341 @@
+{
+  "schemaVersion": 1,
+  "status": "review_snapshot_not_runtime_registry",
+  "asOf": "2026-12-10",
+  "scope": "72 registered passenger operators; name and identity only. Canonical runtime migration pending. Legal names are full Japanese corporate names or operational public institution names; Chinese and Korean are project translations, not official registered names. Category mirrors current presentation ordering, not legal ownership classification.",
+  "sources": [
+    "https://www.mlit.go.jp/statistics/details/content/001884565.pdf",
+    "https://www.mintetsu.or.jp/corporates/index.html",
+    "https://www.kantetsukyo.jp/guide",
+    "https://www.mlit.go.jp/notice/noticedata/sgml/1987/62008000/62008000.html"
+  ],
+  "operators": [
+    {
+      "id": "JR-East",
+      "legalName": "東日本旅客鉄道株式会社",
+      "name": {
+        "en": "East Japan Railway Company",
+        "zh": "东日本旅客铁道",
+        "ja": "東日本旅客鉄道",
+        "ko": "동일본여객철도"
+      },
+      "aliases": {
+        "en": [
+          "JR East"
+        ],
+        "zh": [
+          "JR东日本"
+        ],
+        "ja": [
+          "JR東日本"
+        ],
+        "ko": [
+          "JR동일본"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "JR",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mlit.go.jp/notice/noticedata/sgml/1987/62008000/62008000.html",
+        "https://www.mlit.go.jp/statistics/details/content/001884565.pdf",
+        "https://www.jreast.co.jp/company/about/outline/"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.jreast.co.jp/company/about/outline/",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "JR-Central",
+      "legalName": "東海旅客鉄道株式会社",
+      "name": {
+        "en": "Central Japan Railway Company",
+        "zh": "东海旅客铁道",
+        "ja": "東海旅客鉄道",
+        "ko": "도카이여객철도"
+      },
+      "aliases": {
+        "en": [
+          "JR Central"
+        ],
+        "zh": [
+          "JR东海"
+        ],
+        "ja": [
+          "JR東海"
+        ],
+        "ko": [
+          "JR도카이"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "JR",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mlit.go.jp/notice/noticedata/sgml/1987/62008000/62008000.html",
+        "https://www.mlit.go.jp/statistics/details/content/001884565.pdf",
+        "https://company.jr-central.co.jp/company/outline/"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://company.jr-central.co.jp/company/outline/",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "JR-West",
+      "legalName": "西日本旅客鉄道株式会社",
+      "name": {
+        "en": "West Japan Railway Company",
+        "zh": "西日本旅客铁道",
+        "ja": "西日本旅客鉄道",
+        "ko": "서일본여객철도"
+      },
+      "aliases": {
+        "en": [
+          "JR West"
+        ],
+        "zh": [
+          "JR西日本"
+        ],
+        "ja": [
+          "JR西日本"
+        ],
+        "ko": [
+          "JR서일본"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [
+        "JR West"
+      ],
+      "category": "JR",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mlit.go.jp/notice/noticedata/sgml/1987/62008000/62008000.html",
+        "https://www.mlit.go.jp/statistics/details/content/001884565.pdf",
+        "https://www.westjr.co.jp/company/info/outline/"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.westjr.co.jp/company/info/outline/",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "JR-Hokkaido",
+      "legalName": "北海道旅客鉄道株式会社",
+      "name": {
+        "en": "Hokkaido Railway Company",
+        "zh": "北海道旅客铁道",
+        "ja": "北海道旅客鉄道",
+        "ko": "홋카이도여객철도"
+      },
+      "aliases": {
+        "en": [
+          "JR Hokkaido"
+        ],
+        "zh": [
+          "JR北海道"
+        ],
+        "ja": [
+          "JR北海道"
+        ],
+        "ko": [
+          "JR홋카이도"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "JR",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mlit.go.jp/notice/noticedata/sgml/1987/62008000/62008000.html",
+        "https://www.mlit.go.jp/statistics/details/content/001884565.pdf",
+        "https://www.jrhokkaido.co.jp/corporate/company/comtop.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.jrhokkaido.co.jp/corporate/company/comtop.html",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "JR-Shikoku",
+      "legalName": "四国旅客鉄道株式会社",
+      "name": {
+        "en": "Shikoku Railway Company",
+        "zh": "四国旅客铁道",
+        "ja": "四国旅客鉄道",
+        "ko": "시코쿠여객철도"
+      },
+      "aliases": {
+        "en": [
+          "JR Shikoku"
+        ],
+        "zh": [
+          "JR四国"
+        ],
+        "ja": [
+          "JR四国"
+        ],
+        "ko": [
+          "JR시코쿠"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "JR",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mlit.go.jp/notice/noticedata/sgml/1987/62008000/62008000.html",
+        "https://www.mlit.go.jp/statistics/details/content/001884565.pdf",
+        "https://www.jr-shikoku.co.jp/04_company/company/gaiyou.htm"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.jr-shikoku.co.jp/04_company/company/gaiyou.htm",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "JR-Kyushu",
+      "legalName": "九州旅客鉄道株式会社",
+      "name": {
+        "en": "Kyushu Railway Company",
+        "zh": "九州旅客铁道",
+        "ja": "九州旅客鉄道",
+        "ko": "규슈여객철도"
+      },
+      "aliases": {
+        "en": [
+          "JR Kyushu"
+        ],
+        "zh": [
+          "JR九州"
+        ],
+        "ja": [
+          "JR九州"
+        ],
+        "ko": [
+          "JR큐슈"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "JR",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mlit.go.jp/notice/noticedata/sgml/1987/62008000/62008000.html",
+        "https://www.mlit.go.jp/statistics/details/content/001884565.pdf",
+        "https://www.jrkyushu.co.jp/company/info/outline/"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.jrkyushu.co.jp/company/info/outline/",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "TokyoMetro",
+      "legalName": "東京地下鉄株式会社",
+      "name": {
+        "en": "Tokyo Metro",
+        "zh": "东京地下铁",
+        "ja": "東京地下鉄",
+        "ko": "도쿄 지하철"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [
+          "东京地铁"
+        ],
+        "ja": [
+          "東京メトロ"
+        ],
+        "ko": [
+          "도쿄메트로"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Metro",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Toei",
+      "legalName": "東京都交通局",
+      "name": {
+        "en": "Transportation Bureau, Tokyo Metropolitan Government",
+        "zh": "东京都交通局",
+        "ja": "東京都交通局",
+        "ko": "도쿄도 교통국"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Metro",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kotsu.metro.tokyo.jp/link/",
+        "https://www.jametro.or.jp/links/"
+      ],
+      "englishNameStatus": "project_translation",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "YokohamaMunicipal",
+      "legalName": "横浜市交通局",
+      "name": {
+        "en": "Transportation Bureau, City of Yokohama",
+        "zh": "横滨市交通局",
+        "ja": "横浜市交通局",
+        "ko": "요코하마시 교통국"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Metro",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kotsu.metro.tokyo.jp/link/",
+        "https://www.jametro.or.jp/links/"
+      ],
+      "englishNameStatus": "project_translation",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "OsakaMetro",
+      "legalName": "大阪市高速電気軌道株式会社",
+      "name": {
+        "en": "Osaka Metro",
+        "zh": "大阪市高速电气轨道",
+        "ja": "大阪市高速電気軌道",
+        "ko": "오사카시 고속전기궤도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [
+          "大阪Metro"
+        ],
+        "ja": [],
+        "ko": [
+          "오사카 메트로"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Metro",
+      "passenger": true,
+      "hasLineReference": false,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.osakametro.co.jp/company/company_profile/kaisya_gaiyou.php"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.osakametro.co.jp/company/library/kaisya_gaiyou/teikan.pdf",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "NagoyaMunicipal",
+      "legalName": "名古屋市交通局",
+      "name": {
+        "en": "Transportation Bureau, City of Nagoya",
+        "zh": "名古屋市交通局",
+        "ja": "名古屋市交通局",
+        "ko": "나고야시 교통국"
+      },
+      "aliases": {
+        "en": [
+          "Nagoya Municipal Subway"
+        ],
+        "zh": [
+          "名古屋市营地铁"
+        ],
+        "ja": [],
+        "ko": [
+          "나고야 시영 지하철"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Metro",
+      "passenger": true,
+      "hasLineReference": false,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kotsu.metro.tokyo.jp/link/",
+        "https://www.jametro.or.jp/links/"
+      ],
+      "englishNameStatus": "project_translation",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "KyotoMunicipal",
+      "legalName": "京都市交通局",
+      "name": {
+        "en": "Kyoto Municipal Transportation Bureau",
+        "zh": "京都市交通局",
+        "ja": "京都市交通局",
+        "ko": "교토시 교통국"
+      },
+      "aliases": {
+        "en": [
+          "Kyoto Municipal Subway"
+        ],
+        "zh": [
+          "京都市营地铁"
+        ],
+        "ja": [],
+        "ko": [
+          "교토 시영 지하철"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Metro",
+      "passenger": true,
+      "hasLineReference": false,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kotsu.metro.tokyo.jp/link/",
+        "https://www.jametro.or.jp/links/"
+      ],
+      "englishNameStatus": "project_translation",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "KobeMunicipal",
+      "legalName": "神戸市交通局",
+      "name": {
+        "en": "Kobe City Transportation Bureau",
+        "zh": "神户市交通局",
+        "ja": "神戸市交通局",
+        "ko": "고베시 교통국"
+      },
+      "aliases": {
+        "en": [
+          "Kobe Municipal Subway"
+        ],
+        "zh": [
+          "神户市营地铁"
+        ],
+        "ja": [],
+        "ko": [
+          "고베 시영 지하철"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Metro",
+      "passenger": true,
+      "hasLineReference": false,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kotsu.metro.tokyo.jp/link/",
+        "https://www.jametro.or.jp/links/"
+      ],
+      "englishNameStatus": "project_translation",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "SapporoMunicipal",
+      "legalName": "札幌市交通局",
+      "name": {
+        "en": "Sapporo City Transportation Bureau",
+        "zh": "札幌市交通局",
+        "ja": "札幌市交通局",
+        "ko": "삿포로시 교통국"
+      },
+      "aliases": {
+        "en": [
+          "Sapporo Municipal Subway"
+        ],
+        "zh": [
+          "札幌市营地铁"
+        ],
+        "ja": [],
+        "ko": [
+          "삿포로 시영 지하철"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Metro",
+      "passenger": true,
+      "hasLineReference": false,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kotsu.metro.tokyo.jp/link/",
+        "https://www.jametro.or.jp/links/"
+      ],
+      "englishNameStatus": "project_translation",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "SendaiMunicipal",
+      "legalName": "仙台市交通局",
+      "name": {
+        "en": "Sendai City Transportation Bureau",
+        "zh": "仙台市交通局",
+        "ja": "仙台市交通局",
+        "ko": "센다이시 교통국"
+      },
+      "aliases": {
+        "en": [
+          "Sendai Subway"
+        ],
+        "zh": [
+          "仙台市地铁"
+        ],
+        "ja": [],
+        "ko": [
+          "센다이 지하철"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Metro",
+      "passenger": true,
+      "hasLineReference": false,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kotsu.metro.tokyo.jp/link/",
+        "https://www.jametro.or.jp/links/"
+      ],
+      "englishNameStatus": "project_translation",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "FukuokaMunicipal",
+      "legalName": "福岡市交通局",
+      "name": {
+        "en": "Fukuoka City Transportation Bureau",
+        "zh": "福冈市交通局",
+        "ja": "福岡市交通局",
+        "ko": "후쿠오카시 교통국"
+      },
+      "aliases": {
+        "en": [
+          "Fukuoka City Subway"
+        ],
+        "zh": [
+          "福冈市地铁"
+        ],
+        "ja": [],
+        "ko": [
+          "후쿠오카 지하철"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Metro",
+      "passenger": true,
+      "hasLineReference": false,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kotsu.metro.tokyo.jp/link/",
+        "https://www.jametro.or.jp/links/"
+      ],
+      "englishNameStatus": "project_translation",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "MinatoMirai",
+      "legalName": "横浜高速鉄道株式会社",
+      "name": {
+        "en": "Yokohama Minatomirai Railway Company",
+        "zh": "横滨高速铁道",
+        "ja": "横浜高速鉄道",
+        "ko": "요코하마 고속철도"
+      },
+      "aliases": {
+        "en": [
+          "Yokohama Minatomirai Railway"
+        ],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kantetsukyo.jp/guide"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Rinkai",
+      "legalName": "東京臨海高速鉄道株式会社",
+      "name": {
+        "en": "Tokyo Waterfront Area Rapid Transit",
+        "zh": "东京临海高速铁道",
+        "ja": "東京臨海高速鉄道",
+        "ko": "도쿄 임해 고속철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [
+        "TWR"
+      ],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kantetsukyo.jp/guide"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "TsukubaExpress",
+      "legalName": "首都圏新都市鉄道株式会社",
+      "name": {
+        "en": "Metropolitan Intercity Railway Company",
+        "zh": "首都圈新都市铁道",
+        "ja": "首都圏新都市鉄道",
+        "ko": "수도권 신도시 철도"
+      },
+      "aliases": {
+        "en": [
+          "Metropolitan Intercity Railway"
+        ],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [
+        "MIR"
+      ],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "ToyoRapid",
+      "legalName": "東葉高速鉄道株式会社",
+      "name": {
+        "en": "Toyo Rapid Railway",
+        "zh": "东叶高速铁道",
+        "ja": "東葉高速鉄道",
+        "ko": "도요 고속철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kantetsukyo.jp/guide"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "SaitamaRapidRailway",
+      "legalName": "埼玉高速鉄道株式会社",
+      "name": {
+        "en": "Saitama Railway Corporation",
+        "zh": "埼玉高速铁道",
+        "ja": "埼玉高速鉄道",
+        "ko": "사이타마 고속철도"
+      },
+      "aliases": {
+        "en": [
+          "Saitama Rapid Railway"
+        ],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kantetsukyo.jp/guide"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "HojoRailway",
+      "legalName": "北条鉄道株式会社",
+      "name": {
+        "en": "Hojo Railway",
+        "zh": "北条铁道",
+        "ja": "北条鉄道",
+        "ko": "호조 철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://3sec-tetsudou.jp/companys"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "SendaiAirportTransit",
+      "legalName": "仙台空港鉄道株式会社",
+      "name": {
+        "en": "Sendai Airport Transit",
+        "zh": "仙台机场铁道",
+        "ja": "仙台空港鉄道",
+        "ko": "센다이공항철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "YokohamaSeasideLine",
+      "legalName": "株式会社横浜シーサイドライン",
+      "name": {
+        "en": "Yokohama Seaside Line",
+        "zh": "横滨海滨线",
+        "ja": "横浜シーサイドライン",
+        "ko": "요코하마 시사이드라인"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.seasideline.co.jp/company/company_profile/"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Yurikamome",
+      "legalName": "株式会社ゆりかもめ",
+      "name": {
+        "en": "Yurikamome",
+        "zh": "百合鸥",
+        "ja": "ゆりかもめ",
+        "ko": "유리카모메"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.yurikamome.co.jp/aboutus/overview-2/"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "TamaMonorail",
+      "legalName": "多摩都市モノレール株式会社",
+      "name": {
+        "en": "Tokyo Tama Intercity Monorail",
+        "zh": "多摩都市单轨电车",
+        "ja": "多摩都市モノレール",
+        "ko": "타마 도시 모노레일"
+      },
+      "aliases": {
+        "en": [
+          "Tama Urban Monorail"
+        ],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kantetsukyo.jp/guide"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "TokyoMonorail",
+      "legalName": "東京モノレール株式会社",
+      "name": {
+        "en": "Tokyo Monorail",
+        "zh": "东京单轨电车",
+        "ja": "東京モノレール",
+        "ko": "도쿄 모노레일"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kantetsukyo.jp/guide"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "SaitamaNewUrbanTransit",
+      "legalName": "埼玉新都市交通株式会社",
+      "name": {
+        "en": "Saitama New Urban Transit",
+        "zh": "埼玉新都市交通",
+        "ja": "埼玉新都市交通",
+        "ko": "사이타마 신도시 교통"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kantetsukyo.jp/guide"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "ChibaUrbanMonorail",
+      "legalName": "千葉都市モノレール株式会社",
+      "name": {
+        "en": "Chiba Urban Monorail",
+        "zh": "千叶都市单轨电车",
+        "ja": "千葉都市モノレール",
+        "ko": "치바 어반 모노레일"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kantetsukyo.jp/guide"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "ShonanMonorail",
+      "legalName": "湘南モノレール株式会社",
+      "name": {
+        "en": "Shonan Monorail",
+        "zh": "湘南单轨电车",
+        "ja": "湘南モノレール",
+        "ko": "쇼난 모노레일"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "UtsunomiyaLightRail",
+      "legalName": "宇都宮ライトレール株式会社",
+      "name": {
+        "en": "Utsunomiya Light Rail",
+        "zh": "宇都宫轻轨",
+        "ja": "宇都宮ライトレール",
+        "ko": "우쓰노미야 라이트레일"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kantetsukyo.jp/guide"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "HakodateCity",
+      "legalName": "函館市企業局交通部",
+      "name": {
+        "en": "Hakodate City Transportation Department",
+        "zh": "函馆市企业局交通部",
+        "ja": "函館市企業局交通部",
+        "ko": "하코다테시 기업국 교통부"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.city.hakodate.hokkaido.jp/soshiki/densha_densha_deptdept/more.html",
+        "https://www.jametro.or.jp/links/"
+      ],
+      "englishNameStatus": "project_translation",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "IsumiRailway",
+      "legalName": "いすみ鉄道株式会社",
+      "name": {
+        "en": "Isumi Railway",
+        "zh": "夷隅铁道",
+        "ja": "いすみ鉄道",
+        "ko": "이스미 철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "HitachinakaSeaside",
+      "legalName": "ひたちなか海浜鉄道株式会社",
+      "name": {
+        "en": "Hitachinaka Seaside Railway",
+        "zh": "常陆那珂海滨铁道",
+        "ja": "ひたちなか海浜鉄道",
+        "ko": "히타치나카 해변철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "WataraseKeikokuRailway",
+      "legalName": "わたらせ渓谷鐵道株式会社",
+      "name": {
+        "en": "Watarase Keikoku Railway",
+        "zh": "渡良濑溪谷铁道",
+        "ja": "わたらせ渓谷鐵道",
+        "ko": "와타라세 계곡철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [
+          "わたらせ渓谷鉄道"
+        ],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.watetsu.com/company/about.php"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "MokaRailway",
+      "legalName": "真岡鐵道株式会社",
+      "name": {
+        "en": "Moka Railway",
+        "zh": "真冈铁道",
+        "ja": "真岡鐵道",
+        "ko": "모카 철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kantetsukyo.jp/guide"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "KashimaRinkai",
+      "legalName": "鹿島臨海鉄道株式会社",
+      "name": {
+        "en": "Kashima Rinkai Railway",
+        "zh": "鹿岛临海铁道",
+        "ja": "鹿島臨海鉄道",
+        "ko": "가시마 임해철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.rintetsu.co.jp/company"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "JoshinElectricRailway",
+      "legalName": "上信電鉄株式会社",
+      "name": {
+        "en": "Joshin Dentetsu",
+        "zh": "上信电铁",
+        "ja": "上信電鉄",
+        "ko": "조신 전철"
+      },
+      "aliases": {
+        "en": [
+          "Joshin Electric Railway"
+        ],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "ChoshiElectricRailway",
+      "legalName": "銚子電気鉄道株式会社",
+      "name": {
+        "en": "Choshi Dentetsu",
+        "zh": "铫子电气铁道",
+        "ja": "銚子電気鉄道",
+        "ko": "조시 전기철도"
+      },
+      "aliases": {
+        "en": [
+          "Choshi Electric Railway"
+        ],
+        "zh": [
+          "铫子电铁"
+        ],
+        "ja": [
+          "銚子電鉄"
+        ],
+        "ko": [
+          "초시 전철"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "IzuHakone",
+      "legalName": "伊豆箱根鉄道株式会社",
+      "name": {
+        "en": "Izu Hakone Railway",
+        "zh": "伊豆箱根铁道",
+        "ja": "伊豆箱根鉄道",
+        "ko": "이즈하코네 철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Ryutetsu",
+      "legalName": "流鉄株式会社",
+      "name": {
+        "en": "Ryutetsu",
+        "zh": "流铁",
+        "ja": "流鉄",
+        "ko": "류테쓰"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [
+        {
+          "ja": "総武流山電鉄株式会社",
+          "endDate": "2008-07-31",
+          "source": "https://www.ryutetsu.jp/about.html"
+        }
+      ],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.ryutetsu.jp/about.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "OdakyuHakone",
+      "legalName": "株式会社小田急箱根",
+      "name": {
+        "en": "Odakyu Hakone",
+        "zh": "小田急箱根",
+        "ja": "小田急箱根",
+        "ko": "오다큐 하코네"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Yamaman",
+      "legalName": "山万株式会社",
+      "name": {
+        "en": "Yamaman",
+        "zh": "山万",
+        "ja": "山万",
+        "ko": "야마만"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Hokuso",
+      "legalName": "北総鉄道株式会社",
+      "name": {
+        "en": "Hokuso Railway",
+        "zh": "北总铁道",
+        "ja": "北総鉄道",
+        "ko": "호쿠소 철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kantetsukyo.jp/guide"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Izukyu",
+      "legalName": "伊豆急行株式会社",
+      "name": {
+        "en": "Izu Kyuko",
+        "zh": "伊豆急行",
+        "ja": "伊豆急行",
+        "ko": "이즈 급행"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "ShibayamaRailway",
+      "legalName": "芝山鉄道株式会社",
+      "name": {
+        "en": "Shibayama Railway",
+        "zh": "芝山铁道",
+        "ja": "芝山鉄道",
+        "ko": "시바야마 철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kantetsukyo.jp/guide"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "MaihamaResortLine",
+      "legalName": "株式会社舞浜リゾートライン",
+      "name": {
+        "en": "Maihama Resort Line",
+        "zh": "舞滨度假区线",
+        "ja": "舞浜リゾートライン",
+        "ko": "마이하마 리조트 라인"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mrc.olc.co.jp/"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.tokyodisneyresort.jp/en/privacy/mrc_privacy.html",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "KantoRailway",
+      "legalName": "関東鉄道株式会社",
+      "name": {
+        "en": "Kanto Railway",
+        "zh": "关东铁道",
+        "ja": "関東鉄道",
+        "ko": "간토 철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kantetsukyo.jp/guide"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "KominatoRailway",
+      "legalName": "小湊鐵道株式会社",
+      "name": {
+        "en": "Kominato Railway",
+        "zh": "小凑铁道",
+        "ja": "小湊鐵道",
+        "ko": "고미나토 철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "YaganRailway",
+      "legalName": "野岩鉄道株式会社",
+      "name": {
+        "en": "Yagantetsudo Railway",
+        "zh": "野岩铁道",
+        "ja": "野岩鉄道",
+        "ko": "야간 철도"
+      },
+      "aliases": {
+        "en": [
+          "Yagan Railway"
+        ],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.kantetsukyo.jp/guide"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Jomo",
+      "legalName": "上毛電気鉄道株式会社",
+      "name": {
+        "en": "Jomo Electric Railway",
+        "zh": "上毛电气铁道",
+        "ja": "上毛電気鉄道",
+        "ko": "조모 전기철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [
+          "上毛电铁"
+        ],
+        "ja": [],
+        "ko": [
+          "조모 전철"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "AizuRailway",
+      "legalName": "会津鉄道株式会社",
+      "name": {
+        "en": "Aizu Railway",
+        "zh": "会津铁道",
+        "ja": "会津鉄道",
+        "ko": "아이즈 철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Other",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://3sec-tetsudou.jp/companys"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Keio",
+      "legalName": "京王電鉄株式会社",
+      "name": {
+        "en": "Keio Corporation",
+        "zh": "京王电铁",
+        "ja": "京王電鉄",
+        "ko": "게이오 전차"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Odakyu",
+      "legalName": "小田急電鉄株式会社",
+      "name": {
+        "en": "Odakyu Electric Railway",
+        "zh": "小田急电铁",
+        "ja": "小田急電鉄",
+        "ko": "오다큐 전차"
+      },
+      "aliases": {
+        "en": [
+          "Odakyu Railway"
+        ],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Seibu",
+      "legalName": "西武鉄道株式会社",
+      "name": {
+        "en": "Seibu Railway",
+        "zh": "西武铁道",
+        "ja": "西武鉄道",
+        "ko": "세이부 철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Tobu",
+      "legalName": "東武鉄道株式会社",
+      "name": {
+        "en": "Tobu Railway",
+        "zh": "东武铁道",
+        "ja": "東武鉄道",
+        "ko": "토부 철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Tokyu",
+      "legalName": "東急電鉄株式会社",
+      "name": {
+        "en": "Tokyu Railways",
+        "zh": "东急电铁",
+        "ja": "東急電鉄",
+        "ko": "도큐 전차"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Keikyu",
+      "legalName": "京浜急行電鉄株式会社",
+      "name": {
+        "en": "Keikyu Corporation",
+        "zh": "京滨急行电铁",
+        "ja": "京浜急行電鉄",
+        "ko": "게이힌 급행 전철"
+      },
+      "aliases": {
+        "en": [
+          "Keikyu Railway"
+        ],
+        "zh": [
+          "京急电铁"
+        ],
+        "ja": [
+          "京急電鉄"
+        ],
+        "ko": [
+          "게이큐 전차"
+        ]
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.keikyu.co.jp/company/outline.html",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Keisei",
+      "legalName": "京成電鉄株式会社",
+      "name": {
+        "en": "Keisei Electric Railway",
+        "zh": "京成电铁",
+        "ja": "京成電鉄",
+        "ko": "게이세이 전차"
+      },
+      "aliases": {
+        "en": [
+          "Keisei Railway"
+        ],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Sotetsu",
+      "legalName": "相模鉄道株式会社",
+      "name": {
+        "en": "Sagami Railway",
+        "zh": "相模铁道",
+        "ja": "相模鉄道",
+        "ko": "사가미 철도"
+      },
+      "aliases": {
+        "en": [
+          "Sotetsu Railway"
+        ],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.sotetsu.co.jp/about/companies/sagami-railway/",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "EnoshimaElectric",
+      "legalName": "江ノ島電鉄株式会社",
+      "name": {
+        "en": "Enoshima Electric Railway",
+        "zh": "江之岛电铁",
+        "ja": "江ノ島電鉄",
+        "ko": "에노시마 전철"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "FujisanrokuElectricRailway",
+      "legalName": "富士山麓電気鉄道株式会社",
+      "name": {
+        "en": "Fujikyu Railway",
+        "zh": "富士山麓电气铁道",
+        "ja": "富士山麓電気鉄道",
+        "ko": "후지산로쿠 전기철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Kintetsu",
+      "legalName": "近畿日本鉄道株式会社",
+      "name": {
+        "en": "Kintetsu Railway",
+        "zh": "近畿日本铁道",
+        "ja": "近畿日本鉄道",
+        "ko": "긴키 닛폰 철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": false,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Hankyu",
+      "legalName": "阪急電鉄株式会社",
+      "name": {
+        "en": "Hankyu Railway",
+        "zh": "阪急电铁",
+        "ja": "阪急電鉄",
+        "ko": "한큐 전철"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": false,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Hanshin",
+      "legalName": "阪神電気鉄道株式会社",
+      "name": {
+        "en": "Hanshin Electric Railway",
+        "zh": "阪神电气铁道",
+        "ja": "阪神電気鉄道",
+        "ko": "한신 전기철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": false,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Keihan",
+      "legalName": "京阪電気鉄道株式会社",
+      "name": {
+        "en": "Keihan Electric Railway",
+        "zh": "京阪电气铁道",
+        "ja": "京阪電気鉄道",
+        "ko": "케이한 전기철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": false,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Nankai",
+      "legalName": "南海電気鉄道株式会社",
+      "name": {
+        "en": "Nankai Electric Railway",
+        "zh": "南海电气铁道",
+        "ja": "南海電気鉄道",
+        "ko": "난카이 전기철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": false,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Meitetsu",
+      "legalName": "名古屋鉄道株式会社",
+      "name": {
+        "en": "Nagoya Railroad",
+        "zh": "名古屋铁道",
+        "ja": "名古屋鉄道",
+        "ko": "나고야 철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": false,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "Nishitetsu",
+      "legalName": "西日本鉄道株式会社",
+      "name": {
+        "en": "Nishi-Nippon Railroad",
+        "zh": "西日本铁道",
+        "ja": "西日本鉄道",
+        "ko": "서일본 철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": false,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "KobeDentetsu",
+      "legalName": "神戸電鉄株式会社",
+      "name": {
+        "en": "Kobe Electric Railway",
+        "zh": "神户电铁",
+        "ja": "神戸電鉄",
+        "ko": "고베 전철"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "ChichibuRailway",
+      "legalName": "秩父鉄道株式会社",
+      "name": {
+        "en": "Chichibu Railway",
+        "zh": "秩父铁道",
+        "ja": "秩父鉄道",
+        "ko": "지치부 철도"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": true,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "official",
+      "englishSource": "https://www.kantetsukyo.jp/guide",
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "id": "HiroshimaElectric",
+      "legalName": "広島電鉄株式会社",
+      "name": {
+        "en": "Hiroshima Electric Railway",
+        "zh": "广岛电铁",
+        "ja": "広島電鉄",
+        "ko": "히로시마 전철"
+      },
+      "aliases": {
+        "en": [],
+        "zh": [],
+        "ja": [],
+        "ko": []
+      },
+      "historicalNames": [],
+      "externalIds": [],
+      "category": "Private",
+      "passenger": true,
+      "hasLineReference": false,
+      "legalNameStatus": "source_confirmed",
+      "legalSources": [
+        "https://www.mintetsu.or.jp/corporates/index.html"
+      ],
+      "englishNameStatus": "pending_official_check",
+      "englishSource": null,
+      "zhNameStatus": "project_translation",
+      "koNameStatus": "project_translation",
+      "checkedOn": "2026-12-10"
+    }
+  ]
+}
