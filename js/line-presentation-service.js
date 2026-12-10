@@ -36,8 +36,7 @@
     "JR-West",
     "JR-Hokkaido",
     "JR-Shikoku",
-    "JR-Kyushu",
-    "JR-Freight"
+    "JR-Kyushu"
   ];
 
   // 東武の公式旅客用ライン記号順。内部 canonical ID は変えない。
