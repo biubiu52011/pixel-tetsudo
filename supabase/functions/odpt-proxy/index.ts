@@ -75,7 +75,7 @@ Deno.serve(async(req:Request)=>{
  if(railway&&(!/^odpt\.Railway:[A-Za-z0-9_-]+\.[A-Za-z0-9_.-]{1,70}$/.test(railway) ||
    !railway.startsWith("odpt.Railway:"+op+".")))
    return json(400,{ok:false,error:"INVALID_RAILWAY"},origin);
- if(calendar&&!["odpt.Calendar:Weekday","odpt.Calendar:SaturdayHoliday"].includes(calendar))
+ if(calendar&&!["odpt.Calendar:Weekday","odpt.Calendar:Saturday","odpt.Calendar:Sunday","odpt.Calendar:Holiday","odpt.Calendar:SaturdayHoliday"].includes(calendar))
    return json(400,{ok:false,error:"INVALID_CALENDAR"},origin);
  // Check before key access, upstream fetch, or cache lookup.
  if(config.host==="challenge"&&!challengeAllowed(Date.now())){
