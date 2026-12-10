@@ -5678,7 +5678,7 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
   //   -> canonical stock model -> mapped garage PNG -> displayed line.
   // This is a PLANNED image reference, not observed rolling stock.
   function lookupTrainNumberPng(p) {
-    if (!p || isFallbackTrainNumber(p.trainNumberKind) || !p.trainNumber ||
+    if (!p || /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||"")) || !p.trainNumber ||
         !(p.positionSource === "realtime-api" ||
           p.positionSource === "supabase-train-run" ||
           p.positionSource === "train-timetable" || p.estimated === true))
@@ -5745,7 +5745,7 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
   // A direct ODPT/SQL train NUMBER range is a display-image reference.
   // Do not transform it into an operating number or assert a live carset.
   function lookupTrainNumberRangePng(p,numberBandStatus) {
-    if (p && isFallbackTrainNumber(p.trainNumberKind)) return null;
+    if (p && /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||""))) return null;
     if(p&&p.fusionRole==="shared-track"){
       var shared=window.SharedTrackPairs;
       var original=shared&&shared.restoreSourcePosition&&shared.restoreSourcePosition(p,p.displayLineId);
@@ -6533,7 +6533,7 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
         p.vehicleResolution.identityStatus === "EXACT")));
     // Without independently resolved identity, a compatibility number must
     // not enter any line-specific or last-mile number artwork branch.
-    if (p && isFallbackTrainNumber(p.trainNumberKind) && !identityConfirmed)
+    if (p && /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||"")) && !identityConfirmed)
       return {kind:"unresolved",iconSrc:"",referenceOnly:true,
         actualVehicleConfirmed:false,reason:"unverified-train-number-fallback"};
     // Reference images are renderer-only. A proven physical identity still

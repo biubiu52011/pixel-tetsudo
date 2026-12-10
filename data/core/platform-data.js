@@ -907,13 +907,18 @@ window.PlatformResolver = {
   resolve: function(lineId, stationId, direction, strictDirection) {
     try {
       if (!window.PLATFORM_DATA) return null;
-      var L = window.PLATFORM_DATA[_PLATFORM_LINE_ALIAS[lineId] || lineId];
-      if (!L) return null;
+      var own = Object.prototype.hasOwnProperty;
+      if (typeof lineId !== 'string' || typeof stationId !== 'string') return null;
+      var key = own.call(_PLATFORM_LINE_ALIAS, lineId) ? _PLATFORM_LINE_ALIAS[lineId] : lineId;
+      if (!own.call(window.PLATFORM_DATA, key)) return null;
+      var L = window.PLATFORM_DATA[key];
+      if (!L || !own.call(L, stationId)) return null;
       var S = L[stationId];
       if (!S) return null;
       var d = String(direction == null ? 0 : direction);
-      if (S[d]) return S[d];
-      if (!strictDirection && S['*']) return S['*'];
+      if (d !== '1' && d !== '-1' && d !== '0') return null;
+      if (own.call(S, d) && typeof S[d] === 'string') return S[d];
+      if (!strictDirection && own.call(S, '*') && typeof S['*'] === 'string') return S['*'];
       return null;
     } catch (e) {
       return null;
