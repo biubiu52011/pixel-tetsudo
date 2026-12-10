@@ -1,5 +1,4 @@
-# Deploy only committed main-branch content. Merges and direct pushes to main
-# publish automatically after preflight checks; manual dispatch remains available.
+# 推送 main 执行验证和构建；生产 Pages 仅在手动触发后发布。
 name: CI/CD - Pages
 
 on:
@@ -113,7 +112,7 @@ jobs:
   # propagation and repeatedly reported 0 artifacts despite successful upload.
   deploy:
     needs: [build, train-contracts]
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
