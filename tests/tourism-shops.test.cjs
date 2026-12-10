@@ -64,6 +64,7 @@ function renderShop(spot, lang = 'ja') {
   const core = {
     state: { lang },
     t(key) { return messages[key] || key; },
+    pageTitle(name, station) { return [name, station, 'PIXEL TETSUDO'].filter(Boolean).join(' | '); },
     escapeHtml(value) {
       return value == null ? '' : String(value)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;');

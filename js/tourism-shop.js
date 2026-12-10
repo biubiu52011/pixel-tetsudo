@@ -309,8 +309,7 @@
     bindAboutExpand();
     bindShopContentToggles();
     if (ctx.mapLat != null && ctx.mapLng != null) C.observeMap(ctx.mapLat, ctx.mapLng, ctx.spotName);
-    var pageTitle = ctx.spotName + ' | ' + (ctx.dist.stationName || '') + ' | PIXEL TETSUDO';
-    document.title = pageTitle;
+    document.title = C.pageTitle(ctx.spotName, ctx.dist.stationName);
   }
 
   // 图片点击放大统一走 core 的图集查看器（bindGallery）。

@@ -50,6 +50,10 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  function pageTitle(spotName, stationName) {
+    return [spotName, stationName, 'PIXEL TETSUDO'].filter(Boolean).join(' | ');
+  }
+
   function getStationLabel(key) {
     if (window.RailwayDB && window.RailwayDB.resolveStationName) {
       return window.RailwayDB.resolveStationName(key, state.lang) || key;
@@ -344,8 +348,7 @@
     var mapEl = document.getElementById('tourismMap');
     if (mapEl) mapEl._tdGeometry = ctx.mapGeometry;
     if (ctx.mapLat !== null && ctx.mapLng !== null) observeMap(ctx.mapLat, ctx.mapLng, ctx.spotName);
-    var pageTitle = ctx.spotName + ' | ' + (ctx.dist.stationName || '') + ' | PIXEL TETSUDO';
-    if (document.title) document.title = pageTitle;
+    if (document.title) document.title = pageTitle(ctx.spotName, ctx.dist.stationName);
   }
 
   // 贴士/推荐列表（标题与附加类由类型 JS 传入）
@@ -544,7 +547,7 @@
     var row = document.querySelector('[data-tourism-distance-row]');
     if (row) row.hidden = row.getAttribute('data-tourism-distance-row') === 'ready'
       ? !window.DataLoader.isLoaded() : !(dist.distMain || dist.distText);
-    document.title = getSpotName(spot) + ' | ' + (dist.stationName || '') + ' | PIXEL TETSUDO';
+    document.title = pageTitle(getSpotName(spot), dist.stationName);
   }
 
   // 通用数据加载流程：加载完成后调用类型 JS 提供的 renderArticle
@@ -1060,6 +1063,7 @@
     state: state,
     t: t,
     escapeHtml: escapeHtml,
+    pageTitle: pageTitle,
     getSpotName: getSpotName,
     getI18nField: getI18nField,
     getFixedTranslation: getFixedTranslation,

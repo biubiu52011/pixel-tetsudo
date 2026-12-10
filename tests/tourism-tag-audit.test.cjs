@@ -44,11 +44,29 @@ test('观光图片引用存在，寺院照片与地点身份一致', () => {
     assert.ok(spot.imageSource.includes(source), name);
   }
   assert.equal(find('慈眼寺（千住）').image, undefined);
-  for (const name of ['柳原千草園', 'あだち五色桜の散歩みち', '新田さくら公園', '千住スポーツ公園']) {
+  for (const name of ['あだち五色桜の散歩みち', '新田さくら公園']) {
     assert.equal(find(name).image, undefined, name);
   }
+  for (const [name, author, license] of [
+    ['柳原千草園', 'Kamemaru2000', 'CC BY-SA 3.0'],
+    ['千住スポーツ公園', 'Higa4', 'CC0 1.0']
+  ]) {
+    const spot = find(name);
+    assert.equal(spot.image, `../images/観光地/${name}.jpg`);
+    assert.ok(spot.imageSource.includes(author) && spot.imageSource.includes(license), name);
+  }
+  const park = find('千住スポーツ公園');
+  assert.deepEqual([park.hours_i18n.zh, park.hours_i18n.en, park.hours_i18n.ko], ['全天开放', 'Open 24 hours', '24시간 개방']);
+  assert.deepEqual([park.fee_i18n.zh, park.fee_i18n.en, park.fee_i18n.ko], ['免费', 'Free', '무료']);
   assert.match(find('青和ばら公園').imageSource, /Nesnad.*CC BY 4\.0/);
   assert.match(find('東京スカイツリー').imageSource, /Kakidai.*CC BY-SA 3\.0/);
+});
+test('详情标题在没有车站上下文时不留下空分隔符', () => {
+  const sandbox = {window:{}};
+  vm.runInNewContext(read('js/tourism-core.js'), sandbox);
+  const title = sandbox.window.TourismDetailCore.pageTitle;
+  assert.equal(title('千住スポーツ公園', ''), '千住スポーツ公園 | PIXEL TETSUDO');
+  assert.equal(title('千住スポーツ公園', '千住大橋'), '千住スポーツ公園 | 千住大橋 | PIXEL TETSUDO');
 });
 test('地点保留消费特色但按主体进入景点详情', () => {
   for (const name of ['乙女ロード (Otome Road)','ギャラクシティ','豊洲市場','築地場外市場','かっぱ橋道具街','神保町古書店街','アメヤ横丁','自由が丘','神楽坂','国立印刷局 東京工場','日比谷公園大音楽堂（日比谷野音）']) {

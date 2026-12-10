@@ -37,7 +37,7 @@
       "oldSha256": "594d578851e1abd229e740917eca6252929e58f717ee18c5a4ffd3164d646b8f"
     }
   ],
-  "pending": "为4处移除损坏图片引用并删除损坏文件，等待能确认地点身份与再利用许可的替代照片；其他图片未逐张核验地点身份或授权。",
+  "pending": "首次审计四处无图中已有两处补入可确认地点身份与再利用许可的替代照片；另两处及慈眼寺（千住）、回向院观臓記念碑仍待可靠图片。其他图片未逐张核验地点身份或授权。",
   "followUp": {
     "checkedAt": "2026-12-10",
     "scope": "递归核对504条观光记录中的主图、亮点图和菜单图，共858处本地引用、570个唯一文件；SVG仅核对存在，其余位图以Pillow严格解码并检查实际格式。",
@@ -49,6 +49,20 @@
     "guard": "测试递归检查本地图片路径存在性，以及JPEG、WebP、PNG文件头和JPEG尾标；严格解码作为本次人工审计，文件头尾检查不能代替完整解码。",
     "formatCorrections": [
       "北千住fuji 两张菜单图原名为 .jpg，文件实际为 WebP；重命名为 .webp 并同步 canonical 与生成数据。"
+    ],
+    "recoveredAt20261210": [
+      {
+        "name": "柳原千草園",
+        "sha256": "54f26ce69528ecc9f61ef81dff60213888a4e8cc85e216ff6c1cbc212c8ebe8d",
+        "source": "https://commons.wikimedia.org/wiki/File:Yanagihara_chigusaen_adachi_2009.JPG",
+        "credit": "Kamemaru2000, CC BY-SA 3.0；原图2592×1944，缩至1280×960。来源标明足立区柳原千草園，画面入口石碑写有千草園。"
+      },
+      {
+        "name": "千住スポーツ公園",
+        "sha256": "a4132c7eacb2cdd6ab4c17d9905a0ad5cc85ae18f1d7bac2c706441c8cc265ae",
+        "source": "https://commons.wikimedia.org/wiki/File:Senju_Sports_Park_01.jpg",
+        "credit": "Higa4, CC0 1.0；原图4032×3024，缩至1280×960。来源标明足立区千住スポーツ公園，画面可见运动场和围栏。"
+      }
     ]
   }
 }

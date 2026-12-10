@@ -3807,7 +3807,9 @@
           "벤치가 많아 휴식에 최적"
         ]
       },
-      "address": "東京都足立区柳原一丁目"
+      "address": "東京都足立区柳原一丁目",
+      "image": "../images/観光地/柳原千草園.jpg",
+      "imageSource": "Kamemaru2000, CC BY-SA 3.0; resized from https://commons.wikimedia.org/wiki/File:Yanagihara_chigusaen_adachi_2009.JPG ; https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
       "name": "隅田川テラス（千住発着場）",
@@ -34075,15 +34077,15 @@
       },
       "hours_i18n": {
         "ja": "終日開放",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
+        "zh": "全天开放",
+        "en": "Open 24 hours",
+        "ko": "24시간 개방"
       },
       "fee_i18n": {
         "ja": "無料",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
+        "zh": "免费",
+        "en": "Free",
+        "ko": "무료"
       },
       "bestTime_i18n": {
         "ja": "7:00～18:00",
@@ -34113,7 +34115,9 @@
           "시원한 개방감"
         ]
       },
-      "address": "東京都足立区千住緑町2-1-1"
+      "address": "東京都足立区千住緑町2-1-1",
+      "image": "../images/観光地/千住スポーツ公園.jpg",
+      "imageSource": "Higa4, CC0 1.0; resized from https://commons.wikimedia.org/wiki/File:Senju_Sports_Park_01.jpg ; https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "name": "上沼田東公園",
