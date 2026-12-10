@@ -5460,6 +5460,10 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
     return realtimeLabelIndex;
   }
 
+  // A GTFS compatibility identifier is not a published train number.
+  function isFallbackTrainNumber(kind) {
+    return /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(kind||""));
+  }
   function realtimeResolutionKey(ctx) {
     var currentRevision = window.TrainOperationEvidence && typeof window.TrainOperationEvidence.getRevision === "function"
       ? window.TrainOperationEvidence.getRevision() : 0;
@@ -5467,7 +5471,7 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       ? ctx.formationCandidates.map(String).sort().join(",") : "";
     var fields = [currentRevision, ctx.lineId, ctx.positionLineId, ctx.fusionLineId,
       ctx.operator, ctx.trainOwner, ctx.assignmentOperator, ctx.operationOperator, ctx.railway,
-      ctx.trainNumber, ctx.operationCode, ctx.railDirection, ctx.serviceDate, ctx.serviceTime,
+      ctx.trainNumber, ctx.trainNumberKind, ctx.operationCode, ctx.railDirection, ctx.serviceDate, ctx.serviceTime,
       ctx.calendarType, ctx.formationId, ctx.realtimeVehicleType, ctx.realtimeDerivedVehicleType,
       ctx.realtimeVehicleLabel, ctx.vehicleLabel, ctx.gtfsVehicleLabel,
       ctx.vehicleEvidenceKind, ctx.gtfsVehicleId, ctx.realtimeCarNumber, ctx.vehicleCarNumber, ctx.trainType,
@@ -5480,6 +5484,9 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
   // 单条实时列车记录：列车号 -> 已注册线路证据 -> 身份 -> PNG。
   function resolveRealtime(ctx) {
     ctx=Object.assign({},ctx||{}, {_realtimeVehicleResolution:true});
+    // Preserve separately sourced vehicle/operation evidence, but never derive
+    // a number-based model or operation from a compatibility identifier.
+    if (isFallbackTrainNumber(ctx.trainNumberKind)) ctx.trainNumber = '';
     var _rawRealtimeCacheKey = realtimeResolutionKey(ctx);
     var _rawCachedRealtime = realtimeResolutionCache[_rawRealtimeCacheKey];
     if (_rawCachedRealtime) return Object.assign({}, _rawCachedRealtime);
@@ -5671,7 +5678,7 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
   //   -> canonical stock model -> mapped garage PNG -> displayed line.
   // This is a PLANNED image reference, not observed rolling stock.
   function lookupTrainNumberPng(p) {
-    if (!p || !p.trainNumber ||
+    if (!p || isFallbackTrainNumber(p.trainNumberKind) || !p.trainNumber ||
         !(p.positionSource === "realtime-api" ||
           p.positionSource === "supabase-train-run" ||
           p.positionSource === "train-timetable" || p.estimated === true))
@@ -5738,6 +5745,7 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
   // A direct ODPT/SQL train NUMBER range is a display-image reference.
   // Do not transform it into an operating number or assert a live carset.
   function lookupTrainNumberRangePng(p,numberBandStatus) {
+    if (p && isFallbackTrainNumber(p.trainNumberKind)) return null;
     if(p&&p.fusionRole==="shared-track"){
       var shared=window.SharedTrackPairs;
       var original=shared&&shared.restoreSourcePosition&&shared.restoreSourcePosition(p,p.displayLineId);
@@ -6523,6 +6531,11 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       (p.vehicleResolvedUpstream === true ||
        (p.vehicleResolvedUpstream == null && p.vehicleResolution &&
         p.vehicleResolution.identityStatus === "EXACT")));
+    // Without independently resolved identity, a compatibility number must
+    // not enter any line-specific or last-mile number artwork branch.
+    if (p && isFallbackTrainNumber(p.trainNumberKind) && !identityConfirmed)
+      return {kind:"unresolved",iconSrc:"",referenceOnly:true,
+        actualVehicleConfirmed:false,reason:"unverified-train-number-fallback"};
     // Reference images are renderer-only. A proven physical identity still
     // uses the normal exact-artwork path; an unresolved service must never
     // fall through to an unrelated PNG or turn a conflict into a picture.

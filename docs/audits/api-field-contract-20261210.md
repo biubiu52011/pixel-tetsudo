@@ -17,3 +17,7 @@ Canonical gtfsVehicle, gtfsTripUpdate and gtfsAlert now resolve only to pre-exis
 ## Phase 2 — API-009 / API-010
 
 Four GTFS adapters use operation, trip or entity fallback identifiers in the ODPT-compatible trainNumber field. Added explicit gtfs:trainNumberKind and carried it and sourceTripId into realtime position data. This is provenance, not a claim of official train number or physical vehicle identity; legacy fallback behavior remains for compatibility. Downstream join, rendering and artwork authorization guards still need a separate review. SQL train_number and operation_code are distinct text columns; no schema or data changes.
+
+## Phase 2 — fallback number guards
+
+GTFS fallback numbers are excluded from public-number PNG lookup, number-derived realtime vehicle resolution, positionless schedule evidence, railway recovery and the scheduled-chain bridge. Separately supplied operation/vehicle evidence is retained. Unknown identity uses a neutral marker rather than a number-based illustration. Other schedule join and renderer metadata paths require further review; no source rows or database capabilities changed.

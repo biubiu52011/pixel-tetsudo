@@ -12,6 +12,7 @@ test('GTFS compatibility train numbers carry separate provenance in all four dec
   assert.match(row[1],/"source_parsed"/);
   assert.match(row[1],/"trip_id_fallback"/);
  }
- assert.match(fusion,/trainNumberKind: t\["gtfs:trainNumberKind"\]/);
+ assert.match(fusion,/trainNumberKind: _numberKind/);
+ assert.match(fusion,/var _numberKind = t\["gtfs:trainNumberKind"\]/);
  assert.match(fusion,/sourceTripId: String\(t\["gtfs:tripId"\]/);
 });

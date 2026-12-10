@@ -1667,9 +1667,11 @@
           var fromId = t["odpt:fromStation"] || "";
           var stationKey = String(fromId).split(".").pop();
           var _rawTrainNo = t["odpt:trainNumber"] || t["odpt:train"] || "";
+          var _numberKind = t["gtfs:trainNumberKind"] || "source_unspecified";
+          var _fallbackNumber = /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(_numberKind);
           if (!stationKey) {
             if (!_freshRealtime) return;
-            if (_rawTrainNo) {
+            if (_rawTrainNo && !_fallbackNumber) {
               var _evKey = String(op) + "::" + String(_rawTrainNo);
               _realtimeEvidenceWithoutPosition[_evKey] = {
                 operator: op,
@@ -1696,7 +1698,7 @@
           if (!railwayName) {
             if (!_freshRealtime) return;
             var _identityTrainNo = t["odpt:trainNumber"] || t["odpt:train"] || "";
-            railwayName = _uniqueTimetableRailwayForTrain(op, _identityTrainNo);
+            railwayName = _fallbackNumber ? "" : _uniqueTimetableRailwayForTrain(op, _identityTrainNo);
           }
           // 别名转换（ODPT 拼写差异站 ID → 项目站表 ID）
           // railway 感知别名优先（Oyama=Tojo 大山/Oyama=Utsunomiya 小山 双义），再回退全局
@@ -1845,7 +1847,7 @@
               trainId: trainId,
               trainNumber: trainNumber,
               operationCode: t["odpt:operationCode"] || t.operationCode || "",
-              trainNumberKind: t["gtfs:trainNumberKind"] || "source_unspecified",
+              trainNumberKind: _numberKind,
               sourceTripId: String(t["gtfs:tripId"] || ""),
               serviceDate: _snapshotServiceDate,
               calendarType: _snapshotPlanCalendarType,
@@ -1902,7 +1904,8 @@
                 if(!odptVehicleType)_vehicleEvidenceCalls++;
                 var _decision=window.TrainVehicle.resolveRealtime({
                   lineId:lid,operator:trainOpShort,trainOwner:odptTrainOwner,
-                  trainNumber:positionData.trainNumber,railway: railway,railDirection:railDirection,
+                  trainNumber:positionData.trainNumber,trainNumberKind:positionData.trainNumberKind,
+                  railway: railway,railDirection:railDirection,
                    operationCode: positionData.operationCode,
                   stationIndex:idx,trainType:rawType,destinationStation:destStations,trainId:trainId,
                   fromStation:fromId,toStation:t["odpt:toStation"]||"",
@@ -1913,7 +1916,7 @@
                   realtimeVehicleLabel: t.vehicleLabel || t["gtfs:vehicleLabel"] || "",
                   vehicleEvidenceKind: vehicleEvidenceKind,
                   gtfsVehicleId: t["gtfs:vehicleId"] || "",
-                  realtimeCarNumber: realtimeTrainNumberIsPhysicalCar && railway === "odpt.Railway:Toei.Arakawa" &&
+                  realtimeCarNumber: !_fallbackNumber && realtimeTrainNumberIsPhysicalCar && railway === "odpt.Railway:Toei.Arakawa" &&
                     trainOpShort === "Toei" && /^\d{4}$/.test(positionData.trainNumber)
                       ? positionData.trainNumber : _sourceCar
                 });
@@ -2033,6 +2036,7 @@
             var _scheduledEstimateItineraries = Object.create(null);
             var _scheduledLiveCounts = Object.create(null);
             function _chainBridgeKey(lid, p) {
+              if (p && /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||""))) return "";
               return window.RunningChainResolver &&
                 typeof window.RunningChainResolver.scheduledMatchKey === "function"
                 ? window.RunningChainResolver.scheduledMatchKey(lid, p) : "";
