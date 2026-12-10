@@ -8,8 +8,30 @@ const cors = {
   "Cache-Control": "public, max-age=30, stale-while-revalidate=120",
 };
 
+// Keep the legacy cache flag for old clients; it describes coverage, not a cache hit.
+function normalizeRunResponse(body: Record<string, unknown>) {
+  const confirmedNoService = body.no_service_confirmed === true;
+  const dataStatus = confirmedNoService ? "no_service_confirmed"
+    : body.complete === true ? "complete"
+    : body.partial === true ? "partial" : "unverified";
+  return {
+    ...body,
+    revision: body.revision ?? null,
+    selected_calendar: body.selected_calendar ?? null,
+    audit_coverage_status: body.audit_coverage_status ?? "unverified",
+    audit_issues: Array.isArray(body.audit_issues) ? body.audit_issues : [],
+    no_service_confirmed: confirmedNoService,
+    cancelled_runs: body.cancelled_runs ?? 0,
+    data_status: dataStatus,
+    cache_semantics: "legacy_data_coverage",
+  };
+}
+
 function json(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), {
+  const record = body as Record<string, unknown> | null;
+  const output = status === 200 && record?.ok === true && Array.isArray(record.runs)
+    ? normalizeRunResponse(record) : body;
+  return new Response(JSON.stringify(output), {
     status,
     headers: { ...cors, "Cache-Control": status === 200 ? cors["Cache-Control"] : "no-store",
       "Content-Type": "application/json; charset=utf-8" },
@@ -5924,6 +5946,12 @@ Deno.serve(async (req: Request) => {
   if (parsed.getUTCFullYear() !== year || parsed.getUTCMonth() !== month - 1 ||
       parsed.getUTCDate() !== day) {
     return json({ ok: false, error: "INVALID_SERVICE_DATE" }, 400);
+  }
+
+  // A syntactically valid date outside the verified holiday calendar is
+  // not a database failure and must not silently be treated as a weekday.
+  if (!Object.prototype.hasOwnProperty.call(JP_HOLIDAYS, String(year))) {
+    return json({ ok: false, error: "UNVERIFIED_SERVICE_CALENDAR" }, 422);
   }
 
   let secretKeys: Record<string, string>;
