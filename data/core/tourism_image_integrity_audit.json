@@ -37,7 +37,7 @@
       "oldSha256": "594d578851e1abd229e740917eca6252929e58f717ee18c5a4ffd3164d646b8f"
     }
   ],
-  "pending": "首次审计四处无图中已有两处补入可确认地点身份与再利用许可的替代照片；另两处及慈眼寺（千住）、回向院观臓記念碑仍待可靠图片。其他图片未逐张核验地点身份或授权。",
+  "pending": "柳原千草園、千住スポーツ公園及慈眼寺（千住）已补入可确认地点身份与再利用许可的照片；仍待あだち五色桜の散歩みち、新田さくら公園、回向院观臓記念碑3处的可靠图片。其他图片未逐张核验地点身份或授权。",
   "followUp": {
     "checkedAt": "2026-12-10",
     "scope": "递归核对504条观光记录中的主图、亮点图和菜单图，共858处本地引用、570个唯一文件；SVG仅核对存在，其余位图以Pillow严格解码并检查实际格式。",
@@ -62,6 +62,14 @@
         "sha256": "a4132c7eacb2cdd6ab4c17d9905a0ad5cc85ae18f1d7bac2c706441c8cc265ae",
         "source": "https://commons.wikimedia.org/wiki/File:Senju_Sports_Park_01.jpg",
         "credit": "Higa4, CC0 1.0；原图4032×3024，缩至1280×960。来源标明足立区千住スポーツ公園，画面可见运动场和围栏。"
+      }
+    ],
+    "recoveredAt20261211": [
+      {
+        "name": "慈眼寺（千住）",
+        "sha256": "4df74fe48f39f3c06ca5e03dcdfa13d5894e4326b2e0f218da5c4c5a683f20bc",
+        "source": "https://commons.wikimedia.org/wiki/File:Jigenji_(Adachi).jpg",
+        "credit": "Suikotei, CC BY-SA 4.0；原图4320×3240缩至1280×960。文件描述写明足立区千住慈眼寺，Commons分类地址千住1-2-9与canonical一致，目视为寺院本堂。未借用世田谷、江北等同名寺院照片。"
       }
     ]
   }
