@@ -716,10 +716,31 @@
     }
 
     // 解析内部线路 key 为 ODPT Railway code（带别名）
-    function resolveRailwayCode(operator, railway) {
-      var code = LINE_RAILWAY_CODE[railway] || railway;
-      var identity = makeRailwayIdentity(operator, code);
-      return identity ? identity.odptRailway : null;
+    function resolveTimetableRailwayIdentity(operator, railway) {
+      if (typeof operator !== "string" || !/^[A-Za-z0-9_-]+$/.test(operator) ||
+          typeof railway !== "string" || !railway || railway !== railway.trim()) return null;
+      var identity;
+      if (railway.indexOf("odpt.Railway:") === 0) {
+        identity = parseRailwayIdentity(railway);
+      } else {
+        var own = Object.prototype.hasOwnProperty;
+        var owner = own.call(LINE_TO_OPERATOR, railway) ? LINE_TO_OPERATOR[railway] : null;
+        // A raw official suffix may coincide with another operator's internal ID.
+        // Only accept that collision when a scoped alias confirms the suffix.
+        if (owner && owner !== operator) {
+          var scoped = Object.keys(LINE_TO_OPERATOR).some(function(id) {
+            return LINE_TO_OPERATOR[id] === operator &&
+              (LINE_RAILWAY_CODE[id] || id) === railway;
+          });
+          if (!scoped) return null;
+          identity = makeRailwayIdentity(operator, railway);
+        } else {
+          identity = makeRailwayIdentity(operator,
+            own.call(LINE_RAILWAY_CODE, railway) ? LINE_RAILWAY_CODE[railway] : railway);
+        }
+      }
+      return identity && identity.operator === operator &&
+        /^[A-Za-z0-9_.-]{1,70}$/.test(identity.railwayCode) ? identity : null;
     }
     // ========== API 请求限速 ==========
     // 为每个API服务维护请求队列，确保不超过频率限制
@@ -3098,7 +3119,9 @@
                 return Promise.reject(new Error("TrainTimetable endpoint unavailable: " + operator));
             }
             // railway格式: "odpt.Railway:TokyoMetro.Ginza" 或 "Ginza"
-            var railwayParam = railway.indexOf('odpt.Railway:') === 0 ? railway : resolveRailwayCode(operator, railway);
+            var identity = resolveTimetableRailwayIdentity(operator, railway);
+            if (!identity) return Promise.reject(new Error("INVALID_RAILWAY"));
+            var railwayParam = identity.odptRailway;
             if (useStrictOdptProxy()) {
                 return fetchODPT(proxyUrl(operator,'trainTimetable',railwayParam,
                     opts && opts.calendar || '')).then(extractData);
@@ -3117,8 +3140,8 @@
         // 缓存优先——ODPT_TIMETABLES 已含 IDB 缓存/全量加载数据时零请求
         // （home 搜索经 lazy 模式轻量读 IDB 后命中；trains 全量加载后命中）
         getCompleteTimetable: function(operator, railway) {
-            var requestedIdentity = railway.indexOf('odpt.Railway:') === 0 ? parseRailwayIdentity(railway) : makeRailwayIdentity(operator, LINE_RAILWAY_CODE[railway] || railway);
-            if (!requestedIdentity) return Promise.resolve([]);
+            var requestedIdentity = resolveTimetableRailwayIdentity(operator, railway);
+            if (!requestedIdentity) return Promise.reject(new Error("INVALID_RAILWAY"));
             var ck = requestedIdentity.key;
             if (this._timetableCache[ck]) return Promise.resolve(this._timetableCache[ck]);
             var cachedRows = this._getLocalTimetableRows(operator, railway);
@@ -3149,7 +3172,7 @@
 
         // 获取缓存的时刻表（按线路）
         getCachedTimetable: function(operator, railway) {
-            var identity = railway.indexOf('odpt.Railway:') === 0 ? parseRailwayIdentity(railway) : makeRailwayIdentity(operator, LINE_RAILWAY_CODE[railway] || railway);
+            var identity = resolveTimetableRailwayIdentity(operator, railway);
             return identity ? (this._timetableCache[identity.key] || null) : null;
         },
 
@@ -3158,7 +3181,7 @@
             try {
                 var local = window.ODPT_TIMETABLES && window.ODPT_TIMETABLES[operator];
                 if (!local || !Array.isArray(local) || local.length === 0) return null;
-                var expected = railway.indexOf('odpt.Railway:') === 0 ? parseRailwayIdentity(railway) : makeRailwayIdentity(operator, LINE_RAILWAY_CODE[railway] || railway);
+                var expected = resolveTimetableRailwayIdentity(operator, railway);
                 if (!expected) return null;
                 var rows = local.filter(function(tt) {
                     if (!tt) return false;
@@ -3171,7 +3194,7 @@
 
         // 缓存时刻表
         cacheTimetable: function(operator, railway, data) {
-            var identity = railway.indexOf('odpt.Railway:') === 0 ? parseRailwayIdentity(railway) : makeRailwayIdentity(operator, LINE_RAILWAY_CODE[railway] || railway);
+            var identity = resolveTimetableRailwayIdentity(operator, railway);
             if (identity) this._timetableCache[identity.key] = data;
         },
 
