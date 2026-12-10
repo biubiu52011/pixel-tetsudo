@@ -96,13 +96,23 @@
     // 任意格式（"JR-East" / "JR_EAST" / "jr east"）→ 标准 DB/ODPT 键（"JR-East"）。
     normalizeOp: function(op) {
       if (!op) return op;
-      var key = String(op).replace(/-/g, "_").replace(/ /g, "_").toUpperCase();
-      return TRANSIT_NORMALIZE[key] || op;
+      var key = String(op).trim().replace(/[-\s]+/g, "_").toUpperCase();
+      if (Object.prototype.hasOwnProperty.call(TRANSIT_NORMALIZE, key)) return TRANSIT_NORMALIZE[key];
+      // Accept every registered operator's canonical, legacy LOS and snake-case
+      // forms without rewriting external source identities (TWR/MIR etc.).
+      for (var i = 0; i < this.OP_ORDER.length; i++) {
+        var canonical = this.OP_ORDER[i];
+        var legacy = LOS_KEY_MAP[canonical] || canonical.replace(/-/g, "_").toUpperCase();
+        var snake = canonical.replace(/([a-z0-9])([A-Z])/g, "$1_$2").replace(/-/g, "_").toUpperCase();
+        if (key === legacy || key === snake || key === canonical.replace(/-/g, "_").toUpperCase()) return canonical;
+      }
+      return op;
     },
     // 标准格式/任意格式 → LOS 键（"JR-East" → "JR_EAST"）。
     toLosKey: function(op) {
       if (!op) return op;
-      if (LOS_KEY_MAP[op]) return LOS_KEY_MAP[op];
-      return String(op).replace(/-/g, "_").replace(/ /g, "_").toUpperCase();
+      var canonical = this.normalizeOp(op);
+      if (Object.prototype.hasOwnProperty.call(LOS_KEY_MAP, canonical)) return LOS_KEY_MAP[canonical];
+      return String(canonical).replace(/-/g, "_").replace(/ /g, "_").toUpperCase();
     }
   };
