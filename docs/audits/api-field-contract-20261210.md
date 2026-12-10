@@ -13,3 +13,7 @@ Applied migration 20261210110630. Verified the corrected triple conflict target,
 ## Resource aliases
 
 Canonical gtfsVehicle, gtfsTripUpdate and gtfsAlert now resolve only to pre-existing GTFS endpoints. Legacy resource keys remain valid; cache keys use the resolved endpoint, and no JSON Train resource is substituted for GTFS. Unsupported operators and inherited object keys fail closed.
+
+## Phase 2 — API-009 / API-010
+
+Four GTFS adapters use operation, trip or entity fallback identifiers in the ODPT-compatible trainNumber field. Added explicit gtfs:trainNumberKind and carried it and sourceTripId into realtime position data. This is provenance, not a claim of official train number or physical vehicle identity; legacy fallback behavior remains for compatibility. Downstream join, rendering and artwork authorization guards still need a separate review. SQL train_number and operation_code are distinct text columns; no schema or data changes.

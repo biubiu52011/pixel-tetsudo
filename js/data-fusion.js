@@ -1845,6 +1845,8 @@
               trainId: trainId,
               trainNumber: trainNumber,
               operationCode: t["odpt:operationCode"] || t.operationCode || "",
+              trainNumberKind: t["gtfs:trainNumberKind"] || "source_unspecified",
+              sourceTripId: String(t["gtfs:tripId"] || ""),
               serviceDate: _snapshotServiceDate,
               calendarType: _snapshotPlanCalendarType,
               delayMin: delayMin,
