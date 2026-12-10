@@ -62,13 +62,13 @@
     OP_ORDER: [
       // JR
       "JR-East", "JR-Central", "JR-West", "JR-Hokkaido", "JR-Shikoku",
-      "JR-Kyushu", "JR-Freight",
+      "JR-Kyushu",
       // Metro / Subway
       "TokyoMetro", "Toei", "YokohamaMunicipal", "OsakaMetro", "NagoyaMunicipal",
       "KyotoMunicipal", "KobeMunicipal", "SapporoMunicipal", "SendaiMunicipal", "FukuokaMunicipal",
       // Third-sector and Other rail
       "MinatoMirai", "Rinkai", "TsukubaExpress", "ToyoRapid", "SaitamaRapidRailway",
-      "HojoRailway", "SendaiAirportTransit", "YokohamaSeasideLine", "TWR", "MIR", "Yurikamome", "TamaMonorail",
+      "HojoRailway", "SendaiAirportTransit", "YokohamaSeasideLine", "Yurikamome", "TamaMonorail",
       "TokyoMonorail", "SaitamaNewUrbanTransit", "ChibaUrbanMonorail", "ShonanMonorail", "UtsunomiyaLightRail",
       "HakodateCity", "IsumiRailway", "HitachinakaSeaside",
       "WataraseKeikokuRailway", "MokaRailway", "KashimaRinkai",
