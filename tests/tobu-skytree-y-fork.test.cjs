@@ -195,7 +195,8 @@ test('L corner interpolation keeps the vehicle on painted horizontal then vertic
 });
 test('long station name, Hikifune transfers and through caption obey shared L3 layout',()=>{
  // Branch names and junctions now use the same L3 station renderer.
- assert.ok(source.includes('if (o.labelLines) {'));
+ assert.ok(source.includes('var nameRows = o.labelLines ||'));
+ assert.ok(source.includes('nameRows.forEach(function(row,i)'));
  assert.ok(source.includes('if (o.junctionPlacement) {'));
  assert.ok(source.includes('if (o.horizontalBranch)'));
  assert.ok(source.includes('if (o.transferBelowNode)'));

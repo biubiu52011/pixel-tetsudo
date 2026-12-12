@@ -704,7 +704,7 @@ test('Saikyo Shinjuku 11 services fill 4+4+3, without isolating Seibu-Shinjuku S
   assert.equal(layout.reservedRows(canonical,'Shinjuku','新宿',true),3);
 });
 
-test('named caption remains outside real row after ordinary transfers fill it',()=>{
+test('long named caption stacks below real 4x4 rows without font shrink',()=>{
   const ls=geometrySource.indexOf('window.StationInfoLayout = (function() {');
   const le=geometrySource.indexOf('})();',ls);
   const rs=rendererSource.indexOf('  function _outwardWalkTransferArrow(');
@@ -739,15 +739,12 @@ test('named caption remains outside real row after ordinary transfers fill it',(
     const counts=new Map();
     images.forEach(icon=>counts.set(icon.attrs.y,(counts.get(icon.attrs.y)||0)+1));
     assert.deepEqual(Array.from(counts.values()),[4,4,3]);
-    const dest=all.find(n=>n.tag==='text'&&n.textContent.includes('西武新宿'));
-    assert.ok(dest);
-    const row=images.filter(n=>n.attrs.y===images[0].attrs.y);
-    const edge=side==='left'
-      ? Math.min(...row.map(n=>Number(n.attrs.x)))
-      : Math.max(...row.map(n=>Number(n.attrs.x)+Number(n.attrs.width)));
-    assert.equal(Math.abs(edge-Number(dest.attrs.x)),3,
-      'named caption must stay outside every icon in its 4-column row');
-    assert.equal(dest.textContent,side==='left'?'西武新宿 · 徒歩 ←':'→ 西武新宿 · 徒歩');
+    const dest=all.find(n=>n.attrs['data-caption-layout']==='stacked');
+    assert.ok(dest,'long caption moves below the unchanged badge grid');
+    const text=dest.children.map(n=>n.textContent).join('');
+    assert.ok(text.includes('西武新宿')&&text.includes('SS'));
+    assert.ok(Number(dest.attrs.y)>Math.max(...images.map(i=>Number(i.attrs.y)+Number(i.attrs.height))));
+    assert.equal(dest.attrs['font-size'],'12');
   }
 });
 
@@ -853,5 +850,5 @@ test('shared station typography wraps complete names without shrinking',()=>{
    assert.equal(rows.join('').replace(/\s/g,''),name.replace(/\s/g,''));
  }
  assert.match(rendererSource,/iy0 \+= extraNameHeight/);
- assert.match(geometrySource,/footprint\.below \+ extraNameHeight/);
+ assert.match(geometrySource,/footprint\.below \+ extraNameHeight \+ captionHeight/);
 });

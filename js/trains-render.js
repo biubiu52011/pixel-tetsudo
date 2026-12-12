@@ -445,7 +445,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         }));
         var width = Math.max(nameWidth, plan.totalWidth || 0, 1);
         var badgeTop = (o.transferBelowNode ? Math.max(ty+14,o.y+14) : ty+14) + extraNameHeight;
-        var bottom = Math.max(ty+9+extraNameHeight, badgeTop+plan.rows*window.StationInfoLayout.pitch);
+        var bottom = Math.max(ty+9+extraNameHeight, badgeTop+plan.rows*window.StationInfoLayout.pitch+(plan.captionHeight||0));
         var preferred = _annotationCandidate(trackBoxes,badgeLane.edge,badgeLane.align,width,ty-9,bottom,svgW,0);
         // Keep the outside columns of loops and ordinary nearby offsets.
         // A complex straight junction may change the entire station group
@@ -521,6 +521,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       var badgePlan = window.StationInfoLayout.plan(
         txLines, o.stationId, _sName, isMobileView, _available);
       var rows = badgePlan.rows;
+      var captionHeight = badgePlan.captionHeight || 0;
       // 町屋 SVG: left '町屋駅前 ← [SA][C]', right '[SA][C] → 町屋駅前'.
       // The main-station label is on the first row; the icon grid below.
       // Left station-name right edge = icons' right edge.
@@ -538,11 +539,12 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         // branch title itself is above the horizontal rail. Shift both rows
         // together upward to retain the original track clearance.
         if (o.labelAbove && rows > 0) {
-          ty -= rows * window.StationInfoLayout.pitch;
+          ty -= rows * window.StationInfoLayout.pitch + captionHeight;
           label.setAttribute("y", ty);
         }
         iy0 = ty + (o.labelLines.length - 1) * 18 + 14;
-        var safeY = rows > 0 ? _horizontalBadgeY(o, iy0, rows, window.StationInfoLayout.pitch, ICON) : iy0;
+        var safeY = rows > 0 ? Math.min(iy0,_horizontalBadgeY(o, iy0, rows, window.StationInfoLayout.pitch, ICON) - captionHeight) : iy0;
+        if (!o.labelAbove && rows > 0) safeY = _horizontalBadgeY(o, iy0, rows, window.StationInfoLayout.pitch, ICON);
         if (safeY !== iy0) {
           ty += safeY - iy0;
           label.setAttribute("y", ty);
@@ -678,6 +680,22 @@ function _isTrainArtworkFailureActive(trainUid, p) {
             extraLabel.textContent = leftGrid
               ? entry.extra.replace(/^→\s*/, "") + " " + exitArrow
               : entry.extra.replace(/^→(?=\s)/, exitArrow);
+            if (entry.stackedCaption) {
+              var caption=entry.stackedCaption;
+              var captionRows=leftGrid?caption.left:caption.right;
+              extraLabel.setAttribute("x",_edge);
+              extraLabel.setAttribute("y",iy0+rows*window.StationInfoLayout.pitch+caption.offset+8);
+              extraLabel.setAttribute("text-anchor",_align);
+              extraLabel.setAttribute("data-caption-layout","stacked");
+              extraLabel.textContent="";
+              captionRows.forEach(function(row,index){
+                var span=document.createElementNS(svgNS,"tspan");
+                span.setAttribute("x",_edge);
+                span.setAttribute("dy",index?caption.pitch:0);
+                span.textContent=row;
+                extraLabel.appendChild(span);
+              });
+            }
             itemGroup.appendChild(extraLabel);
           }
         });
@@ -735,7 +753,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           _renderThroughChip(infoGroup, svgNS, p.x, p.y, p.item, ICON, isMobileView, width);
         });
       };
-      var belowY = Math.max(ty + 12, iy0 + rows * (ICON + GAP) + 4);
+      var belowY = Math.max(ty + 12, iy0 + rows * (ICON + GAP) + captionHeight + 4);
       // 上端头（线首 dir=up）在站上方横向一字排开、下端头（线末 dir=down）
       // 在站下方横向一字排开；中间站（dir=middle）贴圆点侧边纵向堆叠（）。
       var drawRow = function(items, x, y, align, width) {

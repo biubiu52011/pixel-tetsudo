@@ -552,7 +552,8 @@ function _branchTerminalCaptionOffset(transferItems, stationId) {
     typeof _isMobileView === "function" ? _isMobileView() : false);
   if (!rows) return 18;
   // Icons begin at y+14. Reserve room beneath the last 16-unit badge.
-  return 14 + (rows - 1) * 18 + 16 + 15;
+  return 14 + (rows - 1) * 18 + 16 + 15 +
+    (window.StationInfoLayout.reservedCaptionHeight ? window.StationInfoLayout.reservedCaptionHeight(transferItems,stationId,null,typeof _isMobileView === "function" ? _isMobileView() : false) : 0);
 }
 
 function _getTransferMap(lineId, staticRevision) {
@@ -966,15 +967,16 @@ window.StationInfoLayout = (function() {
   // Fixed typography and a common label column. Wrap instead of reducing
   // the glyph size. Geometry reserves the same number of rows as painting.
   var NAME_FONT = 16, NAME_WIDTH = 96, NAME_PITCH = 18;
-  function wrapName(value) {
+  function wrapName(value) { return wrapText(value,NAME_FONT,NAME_WIDTH); }
+  function wrapText(value,font,width,weight) {
     var name = String(value || ""), rows = [], row = "";
     var tokens = name.match(/\S+\s*|\s+/gu) || [];
     function flush() { if (row.trim()) rows.push(row.trim()); row = ""; }
     tokens.forEach(function(token) {
-      if (row.trim() && measure(row + token.trimEnd(),NAME_FONT) > NAME_WIDTH) flush();
+      if (row.trim() && measure(row + token.trimEnd(),font,weight) > width) flush();
       Array.from(token).forEach(function(ch) {
         if (!row && /\s/u.test(ch)) return;
-        if (row && measure((row+ch).trimEnd(),NAME_FONT)>NAME_WIDTH) flush();
+        if (row && measure((row+ch).trimEnd(),font,weight)>width) flush();
         if (row || !/\s/u.test(ch)) row += ch;
       });
     });
@@ -1088,19 +1090,40 @@ window.StationInfoLayout = (function() {
       rowWidths[rowIndex] = width;
       gridWidth = Math.max(gridWidth,width);
     });
-    var labelWidth = shown.reduce(function(mx, entry) {
-      return Math.max(mx, entry.extra ? measure(entry.extra, mobile ? FONT.extra.mobile : FONT.extra.desktop) : 0);
-    }, 0);
+    // Preserve the 4x4 badge grid and outside-arrow layout when it fits.
+    // Otherwise the same caption gets a full-width row BELOW the grid.
+    var captionHeight = 0, captionWidth = 0;
+    var captionFont = mobile ? FONT.extra.mobile : FONT.extra.desktop;
+    var annotationWidth = 120, captionPitch = 15;
+    var totalWidth = gridWidth;
+    shown.forEach(function(entry) {
+      if (!entry.extra) return;
+      var rowWidth = Math.max.apply(null,entry.slots.map(function(slot){return rowWidths[slot.row]||0;}));
+      var width = measure(entry.extra,captionFont,700);
+      if (rowWidth+3+width <= annotationWidth) {
+        totalWidth=Math.max(totalWidth,rowWidth+3+width);
+        return;
+      }
+      var codes=entry.slots.map(function(slot){return slot.part.label;}).join(" / ");
+      var right=codes+" "+entry.extra;
+      var left=entry.extra.replace(/^→\s*/,"")+" ← "+codes;
+      var rightRows=wrapText(right,captionFont,NAME_WIDTH,700);
+      var leftRows=wrapText(left,captionFont,NAME_WIDTH,700);
+      var count=Math.max(rightRows.length,leftRows.length);
+      entry.stackedCaption={right:rightRows,left:leftRows,offset:captionHeight,pitch:captionPitch};
+      captionHeight+=count*captionPitch+3;
+      captionWidth=Math.max(captionWidth,NAME_WIDTH);
+    });
     var finalRow = -1;
     visible.forEach(function(slot) { finalRow = Math.max(finalRow, slot.row); });
     if (overflowSlot) finalRow = Math.max(finalRow, overflowSlot.row);
     return {shown:shown, perRow:columns, rows:finalRow+1, rowUsed:rowUsed,
       rowWidths:rowWidths, rowOffsets:rowOffsets, gridWidth:gridWidth,
-      totalWidth:gridWidth+(labelWidth ? labelWidth+3 : 0), contentWidth:gridWidth,
+      totalWidth:Math.max(totalWidth,captionWidth), contentWidth:gridWidth, captionHeight:captionHeight,
       moreText:hidden ? "+"+hidden : "",
       overflowRow:overflowSlot ? overflowSlot.row : 0,
       overflowCol:overflowSlot ? overflowSlot.col : 0,
-      height:(finalRow+1)*PITCH};
+      height:(finalRow+1)*PITCH+captionHeight};
   }
   // Use the exact same group-aware 4x4 plan as the renderer.
   // Counting transfer records over-reserved 3 rows at a four-icon station,
@@ -1113,9 +1136,14 @@ window.StationInfoLayout = (function() {
       : stationId;
     return plan(items, stationId, stationName, !!mobile).rows;
   }
+  function reservedCaptionHeight(items,stationId,stationName,mobile) {
+    if (!stationName) stationName = window.RailwayDB && window.RailwayDB.resolveStationName
+      ? window.RailwayDB.resolveStationName(stationId,window.currentLang)||stationId : stationId;
+    return plan(items,stationId,stationName,!!mobile).captionHeight;
+  }
   return {icon:ICON, gap:GAP, pitch:PITCH, fontSizes:FONT, textColor:textColor,
     nameFont:NAME_FONT, nameWidth:NAME_WIDTH, namePitch:NAME_PITCH, wrapName:wrapName,
-    maxRows:maxRows, list:list, prepare:prepare, plan:plan, reservedRows:reservedRows};
+    maxRows:maxRows, list:list, prepare:prepare, plan:plan, reservedRows:reservedRows,reservedCaptionHeight:reservedCaptionHeight};
 })();
 
 /*
@@ -1570,7 +1598,9 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
           ? window.RailwayDB.resolveStationName(ids[_cp],window.currentLang) || ids[_cp] : ids[_cp];
         var extraNameHeight = typeof model.wrapName === "function"
           ? (model.wrapName(name).length-1)*model.namePitch : 0;
-        below = Math.max(below, footprint.below + extraNameHeight);
+        var captionHeight = typeof model.reservedCaptionHeight === "function"
+          ? model.reservedCaptionHeight(_txLines,ids[_cp],name,_isMobileView()) : 0;
+        below = Math.max(below, footprint.below + extraNameHeight + captionHeight);
         above = Math.max(above, footprint.above);
       }
       return Math.max(MIN_SP, below + above + SP_GAP);
@@ -1678,7 +1708,8 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
         var transferItems = transferMap[s] || [];
         var transferRows = window.StationInfoLayout.reservedRows(
           transferItems, s, name, _isMobileView());
-        widths.push(width); heights.push(rows.length * 18 + transferRows * 18 +
+        var captionHeight = window.StationInfoLayout.reservedCaptionHeight(transferItems,s,name,_isMobileView());
+        widths.push(width); heights.push(rows.length * 18 + transferRows * 18 + captionHeight +
           _throughChipHeight(transferItems,_isMobileView(),throughChipMaxWidth));
       });
       // 相对两侧标签可以在 x 方向重叠；相隔两个节点的标签不得重叠。
