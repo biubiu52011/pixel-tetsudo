@@ -1064,9 +1064,10 @@ function _isTrainArtworkFailureActive(trainUid, p) {
   // Fit the complete static footprint without distorting any text.
   function _fitStaticRouteContent(svg, staticLayer, trainLayer, geometry) {
     if (!staticLayer || typeof staticLayer.getBBox !== "function") return false;
-    var canvasWidth = Number(geometry.svgW);
+    var baseWidth = Number(geometry.baseCanvasWidth || geometry.svgW);
     var originalScale = 1;
-    if (!(canvasWidth > 0)) return false;
+    if (!(baseWidth > 0)) return false;
+    geometry.baseCanvasWidth = baseWidth;
     var gutter = Math.max(10, Math.min(24, Number(geometry.canvasOffsetY) || 24));
     var gutterX = Number.isFinite(geometry.canvasGutterX) ? geometry.canvasGutterX : gutter;
     var measure = function() {
@@ -1078,20 +1079,15 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     };
     var box = measure();
     if (!box) return false;
-    // Use the painted footprint, not an empty logical margin, to decide
-    // whether a route really needs a temporary wide-layout fallback.
-    var innerWidth = canvasWidth - 2 * gutterX;
-    if (!(innerWidth > 0)) return false;
+    // Keep the common coordinate scale. Expand only when actual painted
+    // content cannot fit in the baseline frame. CSS preserves the same
+    // screen pixels per unit and the wrapper owns horizontal scrolling.
+    var canvasWidth = Math.max(baseWidth,Math.ceil(box.width+2*gutterX));
     geometry.staticFootprintWidth = box.width;
-    geometry.staticWidthBudget = innerWidth;
-    var scale = Math.min(originalScale, innerWidth / box.width);
+    geometry.staticWidthBudget = canvasWidth-2*gutterX;
+    var scale = originalScale;
     var centered = (canvasWidth - (Number(geometry.layoutWidth) || box.width)) / 2;
-    // Keep the original centered layout whenever it fits; translate only
-    // to prevent overflow. Oversized complex geometry still fits safely
-    // until it can be migrated to a fixed-unit layout.
-    var offsetX = scale === originalScale
-      ? Math.max(gutterX - box.x, Math.min(centered, canvasWidth - gutterX - box.x - box.width))
-      : (canvasWidth - box.width * scale) / 2 - box.x * scale;
+    var offsetX = Math.max(gutterX-box.x,Math.min(centered,canvasWidth-gutterX-box.x-box.width));
     var minY = Math.min(0,box.y), maxY = Math.max(Number(geometry.layoutHeight)||0,
       box.y+box.height);
     var offsetY = gutter-minY*scale;
@@ -1099,9 +1095,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var changed = Math.abs(Number(geometry.canvasScale)-scale)>0.000001 ||
       Math.abs(Number(geometry.canvasOffsetX)-offsetX)>0.01 ||
       Math.abs(Number(geometry.canvasOffsetY)-offsetY)>0.01 ||
-      Number(geometry.svgH)!==height;
-    geometry.canvasFitReason = scale < originalScale-0.00001
-      ? "unavoidable-static-overflow" : "stable-pitch";
+      Number(geometry.svgH)!==height || Number(geometry.svgW)!==canvasWidth;
+    geometry.canvasFitReason = canvasWidth > baseWidth ? "expanded-unit-canvas" : "stable-pitch";
+    geometry.svgW = canvasWidth;
     geometry.canvasScale = scale;
     geometry.canvasOffsetX = offsetX;
     geometry.canvasOffsetY = offsetY;
@@ -1127,7 +1123,18 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       throw new Error("Invalid fixed train canvas geometry");
     svg.setAttribute("viewBox", "0 0 " + bounds.width + " " + bounds.height);
     svg.setAttribute("data-pt-viewport-source", "route-geometry");
-    svg.setAttribute("data-pt-canvas-fit", "fixed-width-route-height");
+    var baseWidth=Number(geometry.baseCanvasWidth)||420;
+    var wide=bounds.width>baseWidth;
+    svg.setAttribute("data-pt-canvas-fit",wide?"expanded-width-unit-scale":"fixed-width-route-height");
+    svg.setAttribute("data-pt-wide-canvas",wide?"true":"false");
+    if(svg.style&&typeof svg.style.setProperty==="function")
+      svg.style.setProperty("--pt-canvas-ratio",String(bounds.width/baseWidth));
+    var wrap=svg.parentElement;
+    if(wrap&&wrap.classList&&wrap.classList.contains("tp-map-wrap")){
+      wrap.setAttribute("data-pt-wide-canvas",wide?"true":"false");
+      if(wide)wrap.setAttribute("tabindex","0");
+      else wrap.removeAttribute("tabindex");
+    }
     geometry.contentBounds = bounds;
 
     // Audit the transformed drawing against the nonmoving viewBox.
@@ -1407,6 +1414,13 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var rect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : null;
     var realScale = rect && expected && expected.width > 0
       ? rect.width / expected.width : null;
+    var wrap=svg.parentElement;
+    var baseWidth=Number(geometry.baseCanvasWidth)||420;
+    var wide=Number(geometry.svgW)>baseWidth;
+    var wrapWidth=wrap&&wrap.clientWidth;
+    var expectedCssScale=wrapWidth>0?Math.min(wrapWidth,520)/baseWidth:null;
+    var scrollWidth=wrap&&wrap.scrollWidth;
+    var scrollMode=wrap&&typeof getComputedStyle==="function"?getComputedStyle(wrap).overflowX:null;
     var circle = svg.querySelector(".station-node-layer circle[data-station-index]");
     var label = svg.querySelector("text[data-station-label]");
     return {
@@ -1429,6 +1443,12 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       actualCssPxPerUnit: realScale == null ? null :
         Math.round(realScale * (Number(geometry.canvasScale) || 1) * 1000) / 1000,
       fixedCanvasWidth: Number(geometry.svgW) || null,
+      baseCanvasWidth: baseWidth,
+      expandedCanvas: wide,
+      expectedCssPxPerUnit: expectedCssScale,
+      canvasScrollMode: scrollMode,
+      canvasScrollRangePx: wrapWidth>0?Math.max(0,scrollWidth-wrapWidth):null,
+      canvasContentReachable: !!(rect&&wrapWidth>0&&scrollWidth>=rect.width-1&&(!wide||scrollMode==="auto"||scrollMode==="scroll")),
       layoutWidth: Number(geometry.layoutWidth) || null,
       layoutHeight: Number(geometry.layoutHeight) || null,
       staticCanvasOverflow: geometry.canvasOverflow || null,

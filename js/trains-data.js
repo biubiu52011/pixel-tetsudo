@@ -1164,8 +1164,8 @@ window.TrainsConfig = {
     // Keep CSS @media (max-width: 640px) in sync for page padding only.
     MOBILE_BREAKPOINT: 640,
     TABLET_BREAKPOINT: 900,
-    // The SVG viewBox is always 0 0 CANVAS_WIDTH <route-height>.
-    // All other widths are private layout coordinates, not viewport widths.
+    // Baseline viewBox width; mounted wide routes may expand without
+    // changing the shared coordinate scale.
     CANVAS_WIDTH: 420,
     CANVAS_GUTTER: 24,
     BRANCH_COL_W: 96,
@@ -2308,8 +2308,8 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     var layoutHeight = Math.max(1, Number(svgH) || 1);
     // 普通线利用既有横向留白，不以缩小全图换取车道宽度。
     var canvasGutterX = !isLoop && !isSixShapedLoop ? GEOM.STRAIGHT_CANVAS_GUTTER_X : GEOM.CANVAS_GUTTER;
-    // One coordinate unit per viewBox unit for every route. Only the
-    // renderer's explicit wide-content safety fallback may reduce this.
+    // One coordinate unit per viewBox unit for every route. The mounted
+    // frame can expand horizontally but cannot reduce this scale.
     var contentScale = 1;
     var contentOffsetX = (GEOM.CANVAS_WIDTH - layoutWidth * contentScale) / 2;
     var contentOffsetY = GEOM.CANVAS_GUTTER;
@@ -2327,6 +2327,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       stationCoords: stationCoords,
       svgW: svgW,
       svgH: svgH,
+      baseCanvasWidth: GEOM.CANVAS_WIDTH,
       layoutWidth: layoutWidth,
       layoutHeight: layoutHeight,
       canvasScale: contentScale,

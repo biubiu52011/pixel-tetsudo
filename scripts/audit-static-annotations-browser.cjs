@@ -14,7 +14,10 @@ function evaluateScene(row){
  const check=(ok,code,detail)=>{if(!ok)issues.push({code,detail});};
  const n=a.staticAnnotations||{},fonts=a.stationFonts||{},overflow=a.staticCanvasOverflow;
  check(n.status==='measured'&&n.unmeasured===0,'incomplete-annotations',n.status);
- check(a.fixedCanvasWidth===420&&a.matchesStaticBounds===true,'canvas-contract',a.viewport);
+ const width=a.fixedCanvasWidth,wide=width>420;
+ check(a.baseCanvasWidth===420&&Number.isFinite(width)&&width>=420&&a.matchesStaticBounds===true&&a.expandedCanvas===wide&&(!wide||a.canvasFitReason==='expanded-unit-canvas'),'canvas-contract',a.viewport);
+ check(Number.isFinite(a.actualCssPxPerUnit)&&Number.isFinite(a.expectedCssPxPerUnit)&&Math.abs(a.actualCssPxPerUnit-a.expectedCssPxPerUnit)<=0.005,'screen-unit-scale',{actual:a.actualCssPxPerUnit,expected:a.expectedCssPxPerUnit});
+ check(a.canvasContentReachable===true&&(!wide||a.canvasScrollRangePx>0&&a.canvasScrollMode==='auto'),'canvas-reachability',{wide,range:a.canvasScrollRangePx,mode:a.canvasScrollMode});
  check(Number.isFinite(a.routeScale)&&Math.abs(a.routeScale-policy.routeScale)<1e-6,'base-scale',a.routeScale);
  check(Number.isFinite(a.fittedScale)&&Math.abs(a.fittedScale-policy.routeScale)<1e-6&&!a.usesWideLayoutFallback&&a.canvasFitReason!=='unavoidable-static-overflow','route-scaled',a.fittedScale);
  check(overflow&&['left','right','top','bottom'].every(k=>Number.isFinite(overflow[k])&&overflow[k]<=policy.epsilon),'static-overflow',overflow);
@@ -116,6 +119,8 @@ async function main(){
    failed:cases.filter(r=>r.violations.length>0).length,measured:sum('measured'),
    cross:sum('crossStationCount'),within:sum('withinStationCount'),clearance:sum('trackClearanceCount'),
    scaled:a.filter(v=>v.canvasFitReason==='unavoidable-static-overflow').length,
+   expanded:a.filter(v=>v.expandedCanvas).length,
+   maxCanvasWidth:a.length?Math.max(...a.map(v=>v.fixedCanvasWidth||0)):null,
    minCssScale:a.length?Math.min(...a.map(v=>v.actualCssPxPerUnit)):null,
    maxFootprint:a.length?Math.max(...a.map(v=>v.staticFootprintWidth||0)):null,
    clean:a.filter(v=>!v.staticAnnotations.crossStationCount&&!v.staticAnnotations.withinStationCount&&!v.staticAnnotations.trackClearanceCount).length,

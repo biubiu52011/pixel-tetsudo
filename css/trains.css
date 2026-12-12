@@ -22,9 +22,8 @@
   background: var(--bg); border: 2px solid var(--text);
   border-radius: 5px; box-shadow: 4px 4px 0 rgba(32,33,38,.32), inset 2px 2px 0 #ffffff; padding: 14px; overflow-x: clip; overflow-y: visible; flex-shrink: 0;
 }
-/* L1 owns the background; all route geometries share one fixed canvas.
-   Fit wide tracks/branch labels inside the available width instead of
-   exposing a draggable horizontal scroll surface. */
+/* L1 owns the background. Ordinary routes share a 420-unit frame;
+   wider routes retain the same CSS scale in a local scroll surface. */
 .tp-map-wrap {
   width: 100%; max-width: 100%; min-width: 0;
   background: transparent; touch-action: auto;
@@ -34,6 +33,16 @@
   min-width: 0; margin-left: auto; margin-right: auto;
   background: transparent; touch-action: auto;
   -webkit-user-select: none; user-select: none;
+}
+/* Only an expanded frame can scroll horizontally; page width is unchanged.
+   The baseline 520px cap scales in exact proportion to viewBox width. */
+.tp-map-wrap[data-pt-wide-canvas="true"] {
+  overflow-x: auto; overscroll-behavior-x: contain;
+}
+.tp-map-wrap > svg[data-pt-wide-canvas="true"] {
+  width: calc(100% * var(--pt-canvas-ratio, 1));
+  max-width: calc(520px * var(--pt-canvas-ratio, 1));
+  margin-left: 0; margin-right: 0;
 }
 /* Let the browser handle native page scrolling and pinch zoom even over the SVG. */
 /* v4.3.938: 竖列支线名 HTML 图注（SVG 上方，线色着色，正常字号自动换行不裁切——viewBox 不撑宽） */

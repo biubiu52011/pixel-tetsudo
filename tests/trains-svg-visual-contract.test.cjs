@@ -165,9 +165,10 @@ test('one geometry config owns the fixed viewBox width and route-derived height'
   assert.doesNotMatch(geometrySource,/MOBILE_RENDER_SCALE/);
   assert.equal((geometrySource.match(/window\.TrainsConfig\s*=/g)||[]).length,1);
 });
-test('responsive CSS fits fixed frame; no horizontal pan or JS width override',()=>{
+test('responsive CSS preserves one scale with local horizontal scroll only for expanded frames',()=>{
   assert.equal((cssSource.match(/\.tp-map-wrap\s*>\s*svg\s*\{/g)||[]).length,1);
-  assert.doesNotMatch(cssSource,/overflow-x:\s*auto/);
+  assert.match(cssSource,/\.tp-map-wrap\[data-pt-wide-canvas="true"\]\s*\{[^}]*overflow-x:\s*auto/);
+  assert.match(cssSource,/width:\s*calc\(100% \* var\(--pt-canvas-ratio, 1\)\)/);
   assert.match(cssSource,/overflow-x:\s*clip/);
   assert.match(cssSource,/touch-action:\s*auto/);
   assert.match(cssSource,/\.tp-map-wrap\s*>\s*svg\s*\{[^}]*width:\s*100%;[^}]*height:\s*auto;/);
@@ -411,13 +412,18 @@ test('post-render content fit contains long left and right alias labels and move
   assert.equal(env._fitStaticRouteContent(svg,rail,trains,geometry),true);
   assert.equal(rail.attrs.transform,trains.attrs.transform,
     'train positions follow the same transform as the static railway');
-  assert.equal(svg.attrs.viewBox,'0 0 420 '+geometry.svgH);
+  assert.equal(svg.attrs.viewBox,'0 0 708 '+geometry.svgH);
+  assert.equal(geometry.svgW,708);
   const left=geometry.canvasOffsetX-140*geometry.canvasScale;
   const right=geometry.canvasOffsetX+520*geometry.canvasScale;
-  assert.ok(left>=23.9&&right<=396.1,'both sides fit within the 24-unit gutter');
-  assert.ok(geometry.canvasScale<1,'only actual oversized content uses the fallback');
-  assert.equal(geometry.canvasFitReason,'unavoidable-static-overflow');
-  assert.ok(geometry.svgH>=geometry.canvasOffsetY+(1118)*geometry.canvasScale);
+  assert.ok(left>=23.9&&right<=684.1,'both sides fit within the 24-unit gutter');
+  assert.equal(geometry.canvasScale,1,'oversized content expands the frame, never scales');
+  assert.equal(geometry.canvasFitReason,'expanded-unit-canvas');
+  rail.getBBox=()=>({x:0,y:0,width:300,height:1000});
+  env._fitStaticRouteContent(svg,rail,trains,geometry);
+  assert.equal(geometry.svgW,420,'repeated fit can return to baseline');
+  assert.equal(geometry.canvasScale,1);
+  assert.ok(geometry.svgH>=geometry.canvasOffsetY+1000*geometry.canvasScale);
 });
 
 test('horizontal left and right branches keep name first and icons below with outward aliases',()=>{
@@ -836,8 +842,12 @@ test('browser visual gate fails measured shrink, nonstandard fonts and collision
   assert.equal(expected,56);
   const fonts=summarizeFonts([{stationId:'A',units:16,cssPx:13},{stationId:'B',units:16,cssPx:13.4}]);
   assert.equal(fonts.medianCssPx,13.2);
-  const audit={staticAnnotations:{status:'measured',unmeasured:0,crossStationCount:0,withinStationCount:0,trackClearanceCount:0},fixedCanvasWidth:420,matchesStaticBounds:true,routeScale:1,fittedScale:1,usesWideLayoutFallback:false,canvasFitReason:'stable-pitch',staticCanvasOverflow:{left:0,right:0,top:0,bottom:0},horizontalOverflowPx:0,stationFonts:fonts};
+  const audit={staticAnnotations:{status:'measured',unmeasured:0,crossStationCount:0,withinStationCount:0,trackClearanceCount:0},fixedCanvasWidth:420,baseCanvasWidth:420,expandedCanvas:false,actualCssPxPerUnit:1,expectedCssPxPerUnit:1,canvasContentReachable:true,matchesStaticBounds:true,routeScale:1,fittedScale:1,usesWideLayoutFallback:false,canvasFitReason:'stable-pitch',staticCanvasOverflow:{left:0,right:0,top:0,bottom:0},horizontalOverflowPx:0,stationFonts:fonts};
   assert.deepEqual(evaluateScene({audit}),[]);
+  const wide={...audit,fixedCanvasWidth:810,expandedCanvas:true,canvasFitReason:'expanded-unit-canvas',canvasScrollMode:'auto',canvasScrollRangePx:390};
+  assert.deepEqual(evaluateScene({audit:wide}),[]);
+  assert.ok(evaluateScene({audit:{...wide,actualCssPxPerUnit:.5}}).some(v=>v.code==='screen-unit-scale'));
+  assert.ok(evaluateScene({audit:{...wide,canvasContentReachable:false}}).some(v=>v.code==='canvas-reachability'));
   const broken={...audit,fittedScale:.7,usesWideLayoutFallback:true,staticAnnotations:{...audit.staticAnnotations,crossStationCount:1},stationFonts:summarizeFonts([{stationId:'A',units:4,cssPx:3}])};
   const codes=evaluateScene({audit:broken}).map(v=>v.code);
   for(const code of ['route-scaled','crossStationCount','station-font-units','station-font-css-minimum'])assert.ok(codes.includes(code),code);
