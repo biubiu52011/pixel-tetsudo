@@ -56,7 +56,7 @@ async function main(){
       await page.waitForFunction(id=>!!document.querySelector('.tp-map-wrap > svg[data-line-id="'+id+'"]')&&!!window.TrainsRender?.auditRouteCanvas,line,{timeout:45000});
       await page.evaluate(()=>document.fonts.ready);
       await page.waitForFunction(({line,lang})=>{const svg=document.querySelector('.tp-map-wrap > svg[data-line-id="'+line+'"]');return svg?.getAttribute('data-font-state')==='loaded'&&svg.getAttribute('data-lang')===lang;},{line,lang},{timeout:15000});
-      const {audit,labels}=await page.evaluate(()=>{
+      const {audit,labels,footprint}=await page.evaluate(()=>{
        const svg=document.querySelector('.tp-map-wrap > svg');
        const audit=window.TrainsRender.auditRouteCanvas(svg.parentElement.parentElement);
        const labels=Array.from(svg.querySelectorAll('text[data-station-label]'),el=>{
@@ -66,9 +66,35 @@ async function main(){
          cssPx:m&&Number.isFinite(units)?units*Math.hypot(m.c,m.d):null,
          fit:el.getAttribute('data-text-fit')||null};
        });
-       return {audit,labels};
+       // Record the real outermost painted elements in unscaled layout
+       // units. Keep geometry and annotation extents separate so the next
+       // layout fix targets the actual width source, not the whole SVG.
+       const layer=svg.querySelector('.static-layer'),m=layer?.getScreenCTM();
+       const footprint={status:'unavailable'};
+       if(m&&m.a>0&&Math.abs(m.b)<1e-7&&Math.abs(m.c)<1e-7){
+        const describe=(el,kind)=>{
+         const box=el.getBoundingClientRect();
+         if(!Number.isFinite(box.left)||!Number.isFinite(box.right)||box.width<=0)return null;
+         const owner=el.closest('.station-info');
+         const round=x=>Math.round(x*10)/10;
+         return {kind:kind==='annotation'?(el.getAttribute('class')||el.tagName):kind,
+          stationId:owner?.getAttribute('data-station-info')||el.getAttribute('data-station-id')||null,
+          text:el.textContent?.trim().slice(0,120)||null,
+          left:round((box.left-m.e)/m.a),right:round((box.right-m.e)/m.a)};
+        };
+        const extrema=items=>{
+         const a=items.filter(Boolean);
+         return {left:a.slice().sort((x,y)=>x.left-y.left).slice(0,2),
+          right:a.slice().sort((x,y)=>y.right-x.right).slice(0,2)};
+        };
+        const selectors='text[data-station-label], .station-transfer-badges image, .station-transfer-badges rect, .station-transfer-destination, .station-transfer-badges > text, .through-chip';
+        footprint.status='measured';
+        footprint.annotations=extrema(Array.from(layer.querySelectorAll(selectors),el=>describe(el,'annotation')));
+        footprint.geometry=extrema(Array.from(layer.querySelectorAll('.route-track-layer > *, .station-node-layer > *'),el=>describe(el,'geometry')));
+       }
+       return {audit,labels,footprint};
       });
-      if(audit)audit.stationFonts=summarizeFonts(labels);
+      if(audit){audit.stationFonts=summarizeFonts(labels);audit.footprintExtrema=footprint;}
       if(!audit||audit.staticAnnotations?.status!=='measured')throw Error('incomplete mounted SVG audit');
       rows.push({line,lang,view:view.name,audit});
      }catch(e){rows.push({line,lang,view:view.name,error:String(e)});}
@@ -83,6 +109,7 @@ async function main(){
   const cases=rows.filter(r=>r.line===line),a=cases.filter(r=>r.audit).map(r=>r.audit);
   const sum=k=>a.reduce((n,v)=>n+v.staticAnnotations[k],0);
   const minFonts=a.map(v=>v.stationFonts?.minCssPx).filter(Number.isFinite);
+  const worst=cases.filter(r=>r.audit).sort((x,y)=>(y.audit.staticFootprintWidth||0)-(x.audit.staticFootprintWidth||0))[0];
   const violationCounts={};
   for(const row of cases)for(const v of row.violations)violationCounts[v.code]=(violationCounts[v.code]||0)+1;
   return [line,{scenes:a.length,passed:cases.filter(r=>r.violations.length===0).length,
@@ -94,7 +121,8 @@ async function main(){
    clean:a.filter(v=>!v.staticAnnotations.crossStationCount&&!v.staticAnnotations.withinStationCount&&!v.staticAnnotations.trackClearanceCount).length,
    minStationFontCssPx:minFonts.length?Math.min(...minFonts):null,
    nonstandardStationLabels:a.reduce((n,v)=>n+(v.stationFonts?.nonstandardUnits||0),0),
-   smallStationLabels:a.reduce((n,v)=>n+(v.stationFonts?.belowMinimum||0),0),violationCounts}];
+   smallStationLabels:a.reduce((n,v)=>n+(v.stationFonts?.belowMinimum||0),0),
+   widestScene:worst?{lang:worst.lang,view:worst.view,extrema:worst.audit.footprintExtrema}:null,violationCounts}];
  }));
  const failed=rows.filter(r=>r.violations.length>0).length;
  console.log(JSON.stringify({expected,measured:valid.length,errors:rows.length-valid.length,

@@ -430,10 +430,11 @@ test('horizontal left and right branches keep name first and icons below with ou
     setAttribute(k,v){this.attrs[k]=String(v);},
     appendChild(c){this.children.push(c);return c;}};}
   const flat=n=>[n,...n.children.flatMap(flat)];
-  for(const side of ['left','right']){
+  for(const side of ['left','right'])for(const stacked of [false,true]){
+    const target=stacked?'超长换乘站名称':'换乘站';
     const root=node('g'),window={currentLang:'zh',
-      RailwayDB:{resolveStationName:s=>s==='Target'?'换乘站':s},
-      ThroughChip:{badgeText:x=>x.name,measureWidth:(s,font)=>String(s).length*font,
+      RailwayDB:{resolveStationName:s=>s==='Target'?target:s},
+      ThroughChip:{badgeText:x=>x.name,measureWidth:(s,font)=>Array.from(s).reduce((w,c)=>w+font*(/[\u3400-\u9fff]/u.test(c)?1:.5),0),
         normalize:()=>[],layoutGroup:()=>[],layoutRow:()=>[]}};
     const ctx=vm.createContext({window,document:{createElementNS:(_ns,t)=>node(t)},
       _losGroupKey:()=>null});
@@ -449,7 +450,7 @@ test('horizontal left and right branches keep name first and icons below with ou
     const painted=flat(root);
     const main=painted.find(x=>x.attrs['data-station-label']==='Test');
     const img=painted.find(x=>x.tag==='image');
-    const text=painted.find(x=>x.tag==='text'&&x.textContent.includes('换乘站'));
+    const text=painted.find(x=>x.attrs.class==='station-transfer-destination');
     const title=painted.find(x=>x.tag==='title');
     assert.ok(main&&img&&text&&title);
     assert.equal(text.attrs['font-size'],'12');
@@ -466,7 +467,18 @@ test('horizontal left and right branches keep name first and icons below with ou
     assert.equal(Number(img.attrs.y)-Number(main.attrs.y),14);
     assert.equal(Number(img.attrs.y)+16<100,true,
       'horizontal branch title and icons remain above the track');
-    assert.equal(text.textContent,side==='left'?'换乘站 · 步行 ←':'→ 换乘站 · 步行');
+    if(stacked){
+      assert.equal(text.attrs['data-caption-layout'],'stacked');
+      const full=text.children.map(x=>x.textContent).join('').replace(/\s/g,'');
+      const expected=(side==='left'?target+'·步行←M':'M→'+target+'·步行');
+      assert.equal(full,expected,'full destination, walk direction and line code survive wrapping');
+      assert.ok(Number(text.attrs.y)>Number(img.attrs.y)+16,'caption follows all icons');
+      assert.ok(Number(text.attrs.y)+(text.children.length-1)*15+6<=60,
+        'the full caption stays outside the 40-unit track corridor');
+    }else{
+      assert.equal(text.attrs['data-caption-layout'],undefined);
+      assert.equal(text.textContent,side==='left'?'换乘站 · 步行 ←':'→ 换乘站 · 步行');
+    }
     assert.match(title.textContent,/步行/,'accessible title follows current language');
     assert.ok(title.textContent.includes(side==='left'?'←':'→'));
     const textEdge=side==='left'

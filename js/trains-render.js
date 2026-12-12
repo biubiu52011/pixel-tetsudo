@@ -543,8 +543,12 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           label.setAttribute("y", ty);
         }
         iy0 = ty + (o.labelLines.length - 1) * 18 + 14;
-        var safeY = rows > 0 ? Math.min(iy0,_horizontalBadgeY(o, iy0, rows, window.StationInfoLayout.pitch, ICON) - captionHeight) : iy0;
-        if (!o.labelAbove && rows > 0) safeY = _horizontalBadgeY(o, iy0, rows, window.StationInfoLayout.pitch, ICON);
+        var safeY = rows > 0 ? _horizontalBadgeY(o, iy0, rows, window.StationInfoLayout.pitch, ICON) : iy0;
+        if (o.labelAbove && rows > 0 && captionHeight > 0) {
+          // Reserve the entire stacked caption inside the same 40-unit
+          // clearance, without subtracting the height twice.
+          safeY = Math.min(iy0,o.y-40-(rows-1)*window.StationInfoLayout.pitch-ICON-captionHeight);
+        }
         if (safeY !== iy0) {
           ty += safeY - iy0;
           label.setAttribute("y", ty);
@@ -692,7 +696,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
                 var span=document.createElementNS(svgNS,"tspan");
                 span.setAttribute("x",_edge);
                 span.setAttribute("dy",index?caption.pitch:0);
-                span.textContent=row;
+                span.textContent=row.replace(/[←→]/g,exitArrow);
                 extraLabel.appendChild(span);
               });
             }
