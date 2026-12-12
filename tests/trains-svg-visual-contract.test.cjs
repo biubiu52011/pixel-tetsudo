@@ -844,8 +844,10 @@ test('browser visual gate fails measured shrink, nonstandard fonts and collision
   assert.equal(fonts.medianCssPx,13.2);
   const audit={staticAnnotations:{status:'measured',unmeasured:0,crossStationCount:0,withinStationCount:0,trackClearanceCount:0},fixedCanvasWidth:420,baseCanvasWidth:420,expandedCanvas:false,actualCssPxPerUnit:1,expectedCssPxPerUnit:1,canvasContentReachable:true,matchesStaticBounds:true,routeScale:1,fittedScale:1,usesWideLayoutFallback:false,canvasFitReason:'stable-pitch',staticCanvasOverflow:{left:0,right:0,top:0,bottom:0},horizontalOverflowPx:0,stationFonts:fonts};
   assert.deepEqual(evaluateScene({audit}),[]);
-  const wide={...audit,fixedCanvasWidth:810,expandedCanvas:true,canvasFitReason:'expanded-unit-canvas',canvasScrollMode:'auto',canvasScrollRangePx:390};
+  const wide={...audit,fixedCanvasWidth:810,expandedCanvas:true,canvasFitReason:'expanded-unit-canvas',canvasScrollMode:'auto',canvasScrollRangePx:390,renderedWidthPx:810,canvasViewportWidthPx:420};
   assert.deepEqual(evaluateScene({audit:wide}),[]);
+  assert.deepEqual(evaluateScene({audit:{...wide,canvasViewportWidthPx:1000,canvasScrollRangePx:0}}),[],'wide desktop frame can fit without scrolling');
+  assert.ok(evaluateScene({audit:{...wide,canvasScrollRangePx:100}}).some(v=>v.code==='canvas-reachability'));
   assert.ok(evaluateScene({audit:{...wide,actualCssPxPerUnit:.5}}).some(v=>v.code==='screen-unit-scale'));
   assert.ok(evaluateScene({audit:{...wide,canvasContentReachable:false}}).some(v=>v.code==='canvas-reachability'));
   const broken={...audit,fittedScale:.7,usesWideLayoutFallback:true,staticAnnotations:{...audit.staticAnnotations,crossStationCount:1},stationFonts:summarizeFonts([{stationId:'A',units:4,cssPx:3}])};

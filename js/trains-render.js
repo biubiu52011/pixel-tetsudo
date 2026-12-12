@@ -1447,6 +1447,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       expandedCanvas: wide,
       expectedCssPxPerUnit: expectedCssScale,
       canvasScrollMode: scrollMode,
+      canvasViewportWidthPx: wrapWidth>0?wrapWidth:null,
       canvasScrollRangePx: wrapWidth>0?Math.max(0,scrollWidth-wrapWidth):null,
       canvasContentReachable: !!(rect&&wrapWidth>0&&scrollWidth>=rect.width-1&&(!wide||scrollMode==="auto"||scrollMode==="scroll")),
       layoutWidth: Number(geometry.layoutWidth) || null,
