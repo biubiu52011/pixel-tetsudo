@@ -30,7 +30,7 @@ function list() {
     get innerHTML() { return content; },
     set innerHTML(html) {
       content = html;
-      options = [...html.matchAll(/<div class="suggestion-item" role="option" id="([^"]+)" aria-selected="false" data-station-id="([^"]+)" data-station-label="([^"]+)">([^<]+)<\/div>/g)]
+      options = [...html.matchAll(/<div class="suggestion-item" role="option" id="([^"]+)" aria-selected="false" data-station-id="([^"]+)" data-station-label="([^"]+)">([\s\S]*?)<\/div>/g)]
         .map(match => {
           const attrs = { 'aria-selected': 'false', 'data-station-id': match[2], 'data-station-label': match[3] };
           return {
@@ -190,4 +190,31 @@ test('shop and event actions meet minimum touch size without forced site-wide CS
   assert.match(event,/\.btn-add-calendar \{[^}]*min-height: 44px/);
   for(const page of ['home','realtime','trains','history','tourism-spot','tourism-shop','tourism-event'])
     assert.doesNotMatch(read('pages/'+page+'.html'),/ui-system\.css/);
+});
+
+
+test('rich station options retain context on selection, swap and edit',()=>{
+  const m=makeSearch();
+  m.from.id='searchFrom';m.to.id='searchTo';
+  const details={searchFromDetail:{},searchToDetail:{}};
+  const get=m.document.getElementById.bind(m.document);
+  m.document.getElementById=id=>details[id]||get(id);
+  const station={stationId:'Asakusa-TX',displayName:'浅草',detail:'TX',
+    lines:[{id:'TsukubaExpress',name:'つくばエクスプレス',image:'tx.png'}]};
+  m.window.RouteSearch.findStationsByTerm=()=>[station];
+  m.window.StationResolver={stationPresentation:id=>id===station.stationId?station:null};
+  m.from.value='浅草';m.from.handlers.input();
+  assert.match(m.fromList.innerHTML,/station-choice-name/);
+  assert.match(m.fromList.innerHTML,/tx\.png/);
+  m.fromList.querySelectorAll()[0].handlers.click();
+  assert.equal(m.from.value,'浅草');
+  assert.equal(m.from.getAttribute('data-station-id'),'Asakusa-TX');
+  assert.match(details.searchFromDetail.innerHTML,/つくばエクスプレス/);
+  m.ui._swapInputs();
+  assert.equal(m.to.getAttribute('data-station-id'),'Asakusa-TX');
+  assert.match(details.searchToDetail.innerHTML,/つくばエクスプレス/);
+  assert.equal(details.searchFromDetail.hidden,true);
+  m.to.value='別';m.to.handlers.input();
+  assert.equal(details.searchToDetail.hidden,true);
+  assert.equal(m.to.getAttribute('data-station-id'),null);
 });

@@ -88,12 +88,18 @@
       var lang = window.currentLang || 'ja';
       var fill = function(input, id) {
         if (!input || !id) return;
-        var name = (db && db.resolveStationName) ? (db.resolveStationName(id, lang) || id) : id;
+        var validId = !!(window.StationResolver && window.StationResolver.hasCanonicalId && window.StationResolver.hasCanonicalId(id));
+        var name = validId && db && db.resolveStationName ? (db.resolveStationName(id, lang) || id) : id;
         input.value = name;
         // 先派发 input，让监听器清理过期 ID 并刷新建议
         // 再写入权威车站 ID。
         input.dispatchEvent(new Event('input'));
-        input.setAttribute('data-station-id', id);
+        if (validId) {
+          input.setAttribute('data-station-id', id);
+        } else {
+          input.removeAttribute('data-station-id');
+        }
+        SearchUI._refreshStationDetail(input);
       };
       fill(this.fromInput, fromId);
       fill(this.toInput, toId);
@@ -184,9 +190,6 @@
       // 静态 [data-i18n] / [data-i18n-placeholder] 节点只由
       // lang-init.js 负责。这里不要重写任意元素的 textContent：复合
       // 控件可能包含必须在切换语言后保留的结构性图标/符号。
-      // 清空建议缓存，使重新查询时按新语言解析名称。
-      this._suggestionCache = {};
-      this._suggestionCacheDOM = {};
       // 重新解析输入框中已选车站名称（仅在已知 stationId 时）。
       var _lang = window.currentLang || 'ja';
       if (this.fromInput) {
@@ -203,6 +206,8 @@
           if (_tn) this.toInput.value = _tn;
         }
       }
+      this._refreshStationDetail(this.fromInput);
+      this._refreshStationDetail(this.toInput);
       // 如果已执行过搜索，则重新渲染路径结果。
       if (this.lastRouteOptions && this.resultsDiv && this.resultsDiv.innerHTML.trim() !== '') {
         this.renderRouteOptionList(this.lastRouteOptions, t, this._renderGeneration);
@@ -246,6 +251,8 @@
         this.toInput.value = fromVal;
         this.toInput.setAttribute('data-station-id', fromId || '');
       }
+      this._refreshStationDetail(this.fromInput);
+      this._refreshStationDetail(this.toInput);
       this._clearStaleResults();
       // Swapping authoritative IDs must not leave an obsolete menu open.
       [this.fromInput, this.toInput].forEach(input => {
@@ -303,7 +310,9 @@
         input.addEventListener('input', () => {
           this._clearStaleResults();
           input.removeAttribute('data-station-id');
-          clearTimeout(input._suggestTimer);
+          this._refreshStationDetail(input);
+          const oldList = document.getElementById(listId);
+          if (oldList) this._hideSuggestions(oldList, input);
           // Debounce station matching while keeping typing responsive.
           input._suggestTimer = setTimeout(() => this.showSuggestions(input.value, listId, input), 180);
         });
@@ -319,8 +328,6 @@
         }
       });
     },
-
-    _suggestionCache: {},
 
     _hideSuggestions: function(list, input) {
       if (input) clearTimeout(input._suggestTimer);
@@ -346,10 +353,40 @@
         options[chosen].scrollIntoView({ block: 'nearest' });
     },
 
+    // 候选项与选中摘要共用同一展示结构；图标缺失时保留可读线路名。
+    _stationLineMarkup: function(station) {
+      const esc = window.escapeHtml;
+      return (station.lines || []).map(function(line) {
+        const name = esc(line.name);
+        const icon = line.image || (window.LineOperationSystemsResolveIcon && window.LineOperationSystemsResolveIcon(line.id));
+        return '<span class="station-choice-line">' +
+          (icon ? '<img src="' + esc(icon) + '" alt="" loading="lazy">' : '') +
+          '<span>' + name + '</span></span>';
+      }).join('');
+    },
+
+    _stationDetailMarkup: function(station) {
+      return (station.detail ? '<span class="station-choice-detail">' + window.escapeHtml(station.detail) + '</span>' : '') +
+        this._stationLineMarkup(station);
+    },
+
+    _refreshStationDetail: function(input) {
+      if (!input) return;
+      const mount = document.getElementById(input.id + 'Detail');
+      if (!mount) return;
+      const id = input.getAttribute('data-station-id');
+      const station = id && window.StationResolver && window.StationResolver.stationPresentation
+        ? window.StationResolver.stationPresentation(id, window.currentLang) : null;
+      mount.innerHTML = station ? this._stationDetailMarkup(station) : '';
+      mount.hidden = !mount.innerHTML;
+    },
+
     _selectSuggestion: function(option, list, input) {
       input.value = option.getAttribute('data-station-label') || option.textContent;
       input.setAttribute('data-station-id', option.getAttribute('data-station-id') || '');
+      this._refreshStationDetail(input);
       this._hideSuggestions(list, input);
+      this._clearStaleResults();
     },
 
     showSuggestions: function(query, listId, input) {
@@ -360,34 +397,22 @@
         this._hideSuggestions(list, input);
         return;
       }
-      if (!Object.prototype.hasOwnProperty.call(this._suggestionCache, query)) {
-        // Bound query/HTML caches; otherwise long sessions retain every keystroke.
-        if (Object.keys(this._suggestionCache).length >= 40) {
-          this._suggestionCache = {};
-          this._suggestionCacheDOM = {};
-        }
-        this._suggestionCache[query] = window.RouteSearch
-          ? window.RouteSearch.findStationsByTerm(query) : [];
-      }
-      const stations = (this._suggestionCache[query] || []).slice(0, 8);
-      if (!stations || !stations.length) {
+      // 不缓存跨数据快照的候选；滚动列表保留全部精确同名项。
+      const stations = window.RouteSearch ? window.RouteSearch.findStationsByTerm(query) : [];
+      if (!stations.length) {
         this._hideSuggestions(list, input);
         return;
       }
-      this._suggestionCacheDOM = this._suggestionCacheDOM || {};
-      const cacheKey = listId + '_' + query;
-      if (!this._suggestionCacheDOM[cacheKey]) {
-        this._suggestionCacheDOM[cacheKey] = stations.map((station, i) => {
-          const id = station.stationId || station;
-          const name = station.displayName || station;
-          return '<div class="suggestion-item" role="option" id="' +
-            listId + '-option-' + i + '" aria-selected="false" data-station-id="' +
-            window.escapeHtml(id) + '" data-station-label="' +
-            window.escapeHtml(name) + '">' + window.escapeHtml(name) +
-            (station.disambiguation ? ' · ' + window.escapeHtml(station.disambiguation) : '') + '</div>';
-        }).join('');
-      }
-      list.innerHTML = this._suggestionCacheDOM[cacheKey];
+      list.innerHTML = stations.map((station, i) => {
+        const id = station.stationId || station;
+        const name = station.displayName || station;
+        const detail = this._stationDetailMarkup(station);
+        return '<div class="suggestion-item" role="option" id="' +
+          listId + '-option-' + i + '" aria-selected="false" data-station-id="' +
+          window.escapeHtml(id) + '" data-station-label="' + window.escapeHtml(name) + '">' +
+          (detail ? '<span class="station-choice-name">' + window.escapeHtml(name) + '</span>' +
+            '<span class="station-choice-meta">' + detail + '</span>' : window.escapeHtml(name)) + '</div>';
+      }).join('');
       list.classList.add('active');
       list.dataset.activeIndex = '-1';
       input.setAttribute('aria-expanded', 'true');
@@ -408,13 +433,20 @@
       var _resolveInput = function(input) {
         if (!input) return '';
         var selectedId = input.getAttribute('data-station-id');
-        if (selectedId) return selectedId;
+        if (selectedId && (!window.StationResolver || !window.StationResolver.hasCanonicalId ||
+          window.StationResolver.hasCanonicalId(selectedId))) return selectedId;
+        if (selectedId) input.removeAttribute('data-station-id');
         var raw = input.value.trim();
-        if (!raw || !window.StationResolver) return raw;
+        if (!raw || !window.StationResolver) return '';
         var matches = window.StationResolver.resolve(raw) || [];
         var ids = Array.from(new Set(matches.map(function(r) { return r && r.stationId; }).filter(Boolean)));
         if (ids.length > 1) { ambiguousInputs.push(input); return ''; }
-        return ids.length === 1 ? ids[0] : raw;
+        if (ids.length === 1 && (!window.StationResolver.hasCanonicalId || window.StationResolver.hasCanonicalId(ids[0]))) {
+          input.setAttribute('data-station-id', ids[0]);
+          SearchUI._refreshStationDetail(input);
+          return ids[0];
+        }
+        return '';
       };
       const from = _resolveInput(this.fromInput);
       const to = _resolveInput(this.toInput);

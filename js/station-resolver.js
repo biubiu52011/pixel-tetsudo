@@ -266,7 +266,84 @@
     return r.length > 0 && r[0].stationId !== null;
   }
 
+  // 精确 canonical ID 与自由文本分开：历史/URL 恢复不能重新猜测同名站。
+  function hasCanonicalId(id) {
+    if (!id) return false;
+    _buildIndex();
+    return _lineStationIds.has(id);
+  }
+
+  // 展示信息从 canonical 线路与车站名派生；线路 region 不是车站行政区划。
+  function stationPresentation(id, lang) {
+    var db = window.RailwayDB;
+    if (!db || !hasCanonicalId(id)) return null;
+    lang = lang || window.currentLang || 'ja';
+    var name = function(s, l) { return db.resolveStationName ? (db.resolveStationName(s, l) || s) : s; };
+    var displayName = name(id, lang);
+    var lineIds = function(s) {
+      var refs = db.getStationLines ? db.getStationLines(s) : [];
+      return Array.from(new Set((refs || []).map(function(r) {
+        return typeof r === 'string' ? r : r.line_id;
+      }).filter(Boolean)));
+    };
+    var lineName = function(lid) { return db.resolveLineName ? db.resolveLineName(lid, lang) : lid; };
+    var lids = lineIds(id);
+    var lines = lids.map(function(lid) {
+      var l = db.getLine ? db.getLine(lid) : null;
+      return {id:lid, name:lineName(lid), image:l && l.image || ''};
+    });
+    var peers = resolve(displayName).map(function(r) { return r.stationId; }).filter(function(s) {
+      return s && s !== id && name(s, lang) === displayName;
+    });
+    var japanese = name(id, 'ja');
+    var original = japanese !== displayName ? japanese : '';
+    var signature = function(s) { return lineIds(s).map(lineName).sort().join('|'); };
+    var sameLines = peers.filter(function(s) { return signature(s) === signature(id); });
+    // 同一线路同读音（如和気/和木）：展示原文及相邻站，不伪造行政区。
+    var adjacent = function(s) {
+      var result = [];
+      lineIds(s).forEach(function(lid) {
+        var l = db.getLine && db.getLine(lid);
+        var seq = l && l.stations || [];
+        var i = seq.indexOf(s);
+        if (i < 0) return;
+        [seq[i-1],seq[i+1]].filter(Boolean).forEach(function(n) {
+          var label = name(n, lang);
+          if (result.indexOf(label) < 0) result.push(label);
+        });
+      });
+      return result;
+    };
+    var detail = [];
+    if (original && peers.length) detail.push(original);
+    if (sameLines.length) {
+      // 不同 canonical 线路 ID 也可能显示为同一名称（如关西本线）。
+      var operators = lineIds(id).map(function(lid) {
+        var line = db.getLine && db.getLine(lid);
+        return line && line.operator;
+      }).filter(Boolean);
+      var operatorLabel = Array.from(new Set(operators)).sort().join(' / ');
+      var operatorSignature = function(s) {
+        return Array.from(new Set(lineIds(s).map(function(lid) {
+          var line = db.getLine && db.getLine(lid);
+          return line && line.operator;
+        }).filter(Boolean))).sort().join(' / ');
+      };
+      if (operatorLabel) detail.push(operatorLabel);
+      var nearby = adjacent(id);
+      if (nearby.length) detail.push(nearby.join(' / '));
+      if (!nearby.length || sameLines.some(function(s) {
+        return name(s,'ja') === japanese && operatorSignature(s) === operatorLabel && adjacent(s).join('|') === nearby.join('|');
+      })) detail.push(id);
+    }
+    if (!lines.length && peers.length && detail.indexOf(id) < 0) detail.push(id);
+    return {stationId:id, displayName:displayName, lines:lines, detail:detail.join(' · '),
+      ambiguous:peers.length > 0};
+  }
+
   window.StationResolver = {
+    hasCanonicalId: hasCanonicalId,
+    stationPresentation: stationPresentation,
     resolve: resolve,
     findStationIds: findStationIds,
     isKnownStation: isKnownStation,

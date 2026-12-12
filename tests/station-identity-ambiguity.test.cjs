@@ -51,7 +51,9 @@ test('search form requires explicit selection and preserves display labels',()=>
   assert.match(ui,/uncertain\.focus\(\)/);
   assert.match(ui,/getAttribute\('data-station-id'\)/);
   assert.match(ui,/data-station-label/);
-  assert.match(search,/s\.disambiguation = line/);
+  assert.match(search,/StationResolver\.stationPresentation/);
+  assert.match(ui,/_refreshStationDetail/);
+  assert.match(ui,/station-choice-meta/);
   assert.match(loader,/StationResolver\.invalidate\(\)/);
 });
 
@@ -169,4 +171,60 @@ test('verified canonical unlike-name interchanges are bidirectional and safely b
   assert.ok(!d.lines.Musashino.transferStations.some(t=>t.station==='Kita-Asaka'&&t.toStation==='Asaka'));
   assert.match(fs.readFileSync('js/trains-data.js','utf8'),/var maxDistance = sameId \? 170 : 1\.8/);
   assert.match(fs.readFileSync('js/route-search.js','utf8'),/TRANSFER_MAX_DISTANCE_KM = 1\.8/);
+});
+
+
+test('真实同名站展示所有线路并区分同线路同读音',()=>{
+  const d=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8'));
+  const i18n=JSON.parse(fs.readFileSync('data/core/station_i18n.json','utf8'));
+  const window={currentLang:'en',RAILWAY_I18N:i18n,STATION_NAME_MAP:d.name_map,
+    RailwayDB:{getAllLines:()=>d.lines,getStationLines:id=>d.stationLines[id]||[],
+      getLine:id=>d.lines[id],resolveStationName:(id,l)=>i18n[id]?.[l]||id,
+      resolveLineName:id=>d.lines[id]?.nameJa||id}};
+  vm.runInNewContext(fs.readFileSync('js/station-resolver.js','utf8'),{window});
+  vm.runInNewContext(fs.readFileSync('js/route-search.js','utf8'),{window});
+  const options=window.RouteSearch.findStationsByTerm('Waki');
+  assert.equal(options.length,2);
+  assert.notEqual(options[0].detail,options[1].detail);
+  assert.ok(options.every(x=>x.lines.some(l=>l.id==='SanyoMain')));
+  const asakusa=window.RouteSearch.findStationsByTerm('Asakusa');
+  assert.equal(asakusa.length,2);
+  assert.equal(asakusa.find(x=>x.stationId==='Asakusa').lines.length,3);
+  assert.ok(window.StationResolver.hasCanonicalId('Asakusa-TX'));
+  assert.ok(!window.StationResolver.hasCanonicalId('浅草'));
+  for(const lang of ['ja','zh','ko','en']){
+    window.currentLang=lang;
+    const index=new Map();
+    for(const id of new Set(Object.values(d.lines).flatMap(l=>l.stations||[]))){
+      const label=i18n[id]?.[lang];
+      if(!label)continue;
+      if(!index.has(label))index.set(label,[]);
+      index.get(label).push(id);
+    }
+    for(const [label,ids] of index){
+      if(ids.length<2)continue;
+      const found=window.RouteSearch.findStationsByTerm(label);
+      assert.ok(ids.every(id=>found.some(x=>x.stationId===id)),lang+' '+label);
+      const presentation=found.map(x=>JSON.stringify([x.displayName,x.detail,x.lines.map(l=>l.name).sort()]));
+      assert.equal(new Set(presentation).size,presentation.length,lang+' '+label+' display collision');
+    }
+  }
+});
+
+test('历史迁移保留有效ID及歧义旧文本，仅转换唯一别名',()=>{
+  const {window}=setup();
+  const entries=[
+    {from:'Kyobashi',to:'Kyobashi-Osaka'},
+    {from:'京橋',to:'新宿'}
+  ];
+  let storage=JSON.stringify(entries);
+  const localStorage={getItem:()=>storage,setItem:(_,v)=>{storage=v;}};
+  vm.runInNewContext(fs.readFileSync('js/history.js','utf8'),{
+    window,localStorage,document:{readyState:'loading',addEventListener(){}},console
+  });
+  const got=window.SearchHistory.getHistory();
+  assert.equal(got[0].from,'Kyobashi');
+  assert.equal(got[0].to,'Kyobashi-Osaka');
+  assert.equal(got[1].from,'京橋');
+  assert.equal(got[1].to,'Shinjuku');
 });

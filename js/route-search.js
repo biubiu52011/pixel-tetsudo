@@ -759,28 +759,18 @@
       var results = window.StationResolver.resolve(term);
       var lang = window.currentLang || 'en';
       // 过滤 NOT_FOUND/null stationId 结果，防止无 ID 建议项进入渲染层。
+      // 精确同名候选全部保留；宽泛模糊搜索最多展示 40 项，避免一次渲染数千站。
       var options = results
         .filter(function(r) { return r && r.stationId && r.status !== 'NOT_FOUND'; })
-        .slice(0, 10).map(function(r) {
-        var did = r.stationId;
-        var dn = r.displayName || did;
-        if (window.RailwayDB && window.RailwayDB.resolveStationName) {
-          var ln = window.RailwayDB.resolveStationName(did, lang);
-          if (ln && ln !== did) dn = ln;
-        }
-        return { stationId: did, displayName: dn };
-      });
-      var counts = {};
-      options.forEach(function(s) { counts[s.displayName] = (counts[s.displayName] || 0) + 1; });
-      options.forEach(function(s) {
-        if (counts[s.displayName] < 2 || !window.RailwayDB) return;
-        var refs = window.RailwayDB.getStationLines && window.RailwayDB.getStationLines(s.stationId) || [];
-        var lid = refs.length && (typeof refs[0] === 'string' ? refs[0] : refs[0].line_id);
-        var line = lid && window.RailwayDB.getLine && window.RailwayDB.getLine(lid);
-        s.disambiguation = line
-          ? [line.operator, line.nameJa || line.name || lid, line.region].filter(Boolean).join(' · ')
-          : (lid || s.stationId);
-      });
+        .filter(function(r, i, all) { return all.findIndex(function(v) { return v.stationId === r.stationId; }) === i; });
+      if (options.some(function(r) { return r.status !== 'EXACT' && r.status !== 'AMBIGUOUS'; })) {
+        options = options.slice(0, 40);
+      }
+      options = options.map(function(r) {
+        return window.StationResolver.stationPresentation
+          ? window.StationResolver.stationPresentation(r.stationId, lang)
+          : {stationId:r.stationId, displayName:r.displayName || r.stationId};
+      }).filter(Boolean);
       return options;
     }
   // 回退：在线路车站 ID 中进行子串匹配。

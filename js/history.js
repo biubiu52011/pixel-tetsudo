@@ -61,14 +61,14 @@
     var changed = false;
     list.forEach(function(e) {
       if (!e) return;
-      if (e.from) {
-        var r = resolver.resolve(e.from);
-        if (r && r.length && r[0].stationId) { e.from = r[0].stationId; changed = true; }
-      }
-      if (e.to) {
-        var r2 = resolver.resolve(e.to);
-        if (r2 && r2.length && r2[0].stationId) { e.to = r2[0].stationId; changed = true; }
-      }
+      ['from','to'].forEach(function(key) {
+        var value = e[key];
+        if (!value || !resolver.hasCanonicalId || resolver.hasCanonicalId(value)) return;
+        var ids = Array.from(new Set(resolver.resolve(value).map(function(r) { return r.stationId; })
+          .filter(function(id) { return id && resolver.hasCanonicalId(id); })));
+        // 歧义旧文本保留，恢复到搜索框后必须由用户选择。
+        if (ids.length === 1 && ids[0] !== value) { e[key] = ids[0]; changed = true; }
+      });
       // 清理已废弃的冗余字段（fromId/toId/fromName/toName）
       delete e.fromId; delete e.toId; delete e.fromName; delete e.toName;
     });
@@ -222,6 +222,16 @@
     return date.toLocaleDateString(lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : lang === "ko" ? "ko-KR" : "en-US");
   }
 
+  function historyStationLabel(id) {
+    var resolver = window.StationResolver;
+    var station = resolver && resolver.stationPresentation && resolver.stationPresentation(id, window.currentLang);
+    if (station) {
+      var details = [station.detail].concat(station.lines.map(function(line) { return line.name; })).filter(Boolean);
+      return station.displayName + (station.ambiguous && details.length ? ' (' + details.join(' · ') + ')' : '');
+    }
+    return window.RailwayDB ? window.RailwayDB.resolveStationName(id, window.currentLang) || id : id;
+  }
+
   function renderHistory() {
     const container = document.getElementById("historyContainer");
     if (!container) return;
@@ -275,9 +285,9 @@
       html += '<div class="history-entry" data-id="' + entry.id + '">';
       html += '<a class="history-route" href="home.html?from=' +
         encodeURIComponent(entry.from) + '&to=' + encodeURIComponent(entry.to) + '">';
-      html += '<span class="history-from">' + escapeHtml(window.RailwayDB ? window.RailwayDB.resolveStationName(entry.from, window.currentLang) || entry.from : entry.from) + "</span>";
+      html += '<span class="history-from">' + escapeHtml(historyStationLabel(entry.from)) + "</span>";
       html += '<svg class="history-arrow" viewBox="0 0 14 14" width="10" height="10" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" transform="rotate(90 7 7)" d="M6.646.146a.5.5 0 0 1 .708 0l3.5 3.5a.5.5 0 0 1-.354.854H8V13a1 1 0 1 1-2 0V4.5H3.5a.5.5 0 0 1-.354-.854z"/></svg>';
-      html += '<span class="history-to">' + escapeHtml(window.RailwayDB ? window.RailwayDB.resolveStationName(entry.to, window.currentLang) || entry.to : entry.to) + "</span>";
+      html += '<span class="history-to">' + escapeHtml(historyStationLabel(entry.to)) + "</span>";
       html += "</a>";
       html += '<div class="history-meta">';
       if (entry.durationMin > 0) {
