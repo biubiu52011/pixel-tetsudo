@@ -1121,7 +1121,7 @@ window.TrainsConfig = {
     BRANCH_COL_W: 96,
     BRANCH_STUB: 20,
     MAIN_BASE_W_MOBILE: 410,
-    MOBILE_CONTENT_W: 330,
+    MOBILE_CONTENT_W: 396, // 420-unit frame minus the two 12-unit straight gutters
     STRAIGHT_CANVAS_GUTTER_X: 12,
     STRAIGHT_TRAIN_LANE_GAP: 32,
     LOOP_TRAIN_LANE_GAP: 9,
@@ -1476,7 +1476,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       stations[2] === "Oshiage" && stations[3] === "Hikifune" &&
       !isSixShapedLoop && !isLoop;
     var throughChipMaxWidth = _routeThroughChipWidth(isLoop, isSixShapedLoop, _isMobileView());
-    // Bounded by the common 330-unit content baseline, not a wide branch
+    // Bounded by the common straight-route content baseline, not a wide branch
     // canvas. Geometry and renderer consume exactly the same row budget.
     var throughTerminalRowWidth = GEOM.MOBILE_CONTENT_W - 4;
     var _throughRowHeight = function(items, dir) {
@@ -1896,9 +1896,9 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       // 双列环线较窄，外部标签布局保持不变。
       // 不要重新引入更宽的内部方向标签走廊。
       var rectW = _isMobileView() ? 63 : 67.2, rectH = loopRectH;
-      // Equivalent to the previous fixed viewBox widths, without the old
-      // ambiguous conditional operator precedence.
-      svgW = _isMobileView() ? 225 : 240;
+      // Standard loops share the full usable width, not a narrower
+      // coordinate system that changes the final font and icon scale.
+      svgW = GEOM.CANVAS_WIDTH - 2 * GEOM.CANVAS_GUTTER;
       svgH = loopRectH + (_isMobileView() ? 120 : 128); // 加括号
       var cx = svgW / 2, cy = svgH / 2;
       var halfW = rectW / 2, halfH = rectH / 2;
@@ -1950,10 +1950,8 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     } else {
       // 标准直线：扩展画布，使左侧（站名）和右侧（图标）都能使用。
       var isMobileView = _isMobileView();
-      // 桌面和移动端共享 330 单位普通线内容基准，固定 viewBox 不变。
-      // 此前桌面固定 820：svg width=100% 拉到桌面容器（~1000px+）时放大 3-4x+（字 50-68px 巨大）。
-      // 统一内容基准后渲染倍率由 CSS max-width 封顶（，桌面 ≤520px），
-      // 手机（1.51x）与桌面（~1.75x）字号接近，两种尺寸均可读。
+      // Ordinary routes share a single usable content width and unit
+      // scale. CSS alone handles the normal screen-size response.
       var _baseW = GEOM.MOBILE_CONTENT_W;
       var _rightPad = isMobileView ? 24 : 40;
       var mainCx, svgW;
@@ -2236,9 +2234,9 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     var layoutHeight = Math.max(1, Number(svgH) || 1);
     // 普通线利用既有横向留白，不以缩小全图换取车道宽度。
     var canvasGutterX = !isLoop && !isSixShapedLoop ? GEOM.STRAIGHT_CANVAS_GUTTER_X : GEOM.CANVAS_GUTTER;
-    var canvasInnerWidth = GEOM.CANVAS_WIDTH - canvasGutterX * 2;
-    // Fill the available canvas; the measured static footprint still caps overflow.
-    var contentScale = canvasInnerWidth / layoutWidth;
+    // One coordinate unit per viewBox unit for every route. Only the
+    // renderer's explicit wide-content safety fallback may reduce this.
+    var contentScale = 1;
     var contentOffsetX = (GEOM.CANVAS_WIDTH - layoutWidth * contentScale) / 2;
     var contentOffsetY = GEOM.CANVAS_GUTTER;
     svgW = GEOM.CANVAS_WIDTH;
@@ -2258,8 +2256,8 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       layoutWidth: layoutWidth,
       layoutHeight: layoutHeight,
       canvasScale: contentScale,
-      // Immutable route-derived scale. Text must not repeatedly re-zoom the
-      // same cached geometry on full redraws or live-position refreshes.
+      // Immutable shared unit scale. Never accumulate fit changes on
+      // full redraws or live-position refreshes.
       baseCanvasScale: contentScale,
       canvasGutterX: canvasGutterX,
       trainLaneGap: isLoop || isSixShapedLoop ? GEOM.LOOP_TRAIN_LANE_GAP : GEOM.STRAIGHT_TRAIN_LANE_GAP,

@@ -498,23 +498,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         _clampAvail = Math.max(40, Math.floor(geometry.junctionX - tx - 4));
       }
     }
-    // Compact Disney loop: use 95% of the real fixed-viewBox lane, not
-    // the narrow logical layoutWidth inherited from the Yamanote template.
-    // Base geometry is immutable across full redraws and position refreshes.
-    if (_disneyLoopLabel && (anchor === "start" || anchor === "end")) {
-      var _baseK = Number(geometry.baseCanvasScale);
-      var _canvasW = Number(geometry.svgW);
-      var _gutter = Number(geometry.canvasGutterX);
-      if (_baseK > 0 && _canvasW > 0 && Number.isFinite(_gutter)) {
-        var _baseX = (_canvasW - Number(geometry.layoutWidth) * _baseK) / 2;
-        var _edge = _baseX + tx * _baseK;
-        var _remaining = anchor === "end" ? _edge - _gutter : _canvasW - _gutter - _edge;
-        _clampAvail = Math.max(1, Math.floor(_remaining / _baseK * 0.95));
-      }
-      if (_clampAvail > 0) label.setAttribute("data-clamp-avail", String(Math.floor(_clampAvail)));
-    } else if (_clampAvail > 0) {
-      label.setAttribute("data-clamp-avail", String(Math.max(40, Math.round(_clampAvail))));
-    }
+    // Standard loop and ordinary straight labels use the same local
+    // layout width contract; do not apply a line-specific scale.
+    if (_clampAvail > 0) label.setAttribute("data-clamp-avail", String(Math.max(40, Math.round(_clampAvail))));
 
     // 站名。
     var stationName = _sName;
@@ -1082,8 +1068,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
   function _fitStaticRouteContent(svg, staticLayer, trainLayer, geometry) {
     if (!staticLayer || typeof staticLayer.getBBox !== "function") return false;
     var canvasWidth = Number(geometry.svgW);
-    var originalScale = Number(geometry.baseCanvasScale || geometry.canvasScale);
-    if (!(canvasWidth > 0) || !(originalScale > 0)) return false;
+    var originalScale = 1;
+    if (!(canvasWidth > 0)) return false;
     var gutter = Math.max(10, Math.min(24, Number(geometry.canvasOffsetY) || 24));
     var gutterX = Number.isFinite(geometry.canvasGutterX) ? geometry.canvasGutterX : gutter;
     var measure = function() {
@@ -1095,18 +1081,20 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     };
     var box = measure();
     if (!box) return false;
-    var bounds = function(b) {
-      var lo = Math.min(0, b.x);
-      var hi = Math.max(Number(geometry.layoutWidth) || 0, b.x + b.width);
-      return {min:lo,max:hi,span:hi-lo};
-    };
-    var outer = bounds(box);
-    geometry.staticFootprintWidth = outer.span;
-    geometry.staticWidthBudget = (canvasWidth-2*gutterX)/originalScale;
-    // Keep natural glyph widths. If the complete static footprint exceeds
-    // the viewport, fit both layers with the same uniform scale.
-    var scale = Math.min(originalScale, (canvasWidth-2*gutterX)/outer.span);
-    var offsetX = (canvasWidth - outer.span*scale)/2 - outer.min*scale;
+    // Use the painted footprint, not an empty logical margin, to decide
+    // whether a route really needs a temporary wide-layout fallback.
+    var innerWidth = canvasWidth - 2 * gutterX;
+    if (!(innerWidth > 0)) return false;
+    geometry.staticFootprintWidth = box.width;
+    geometry.staticWidthBudget = innerWidth;
+    var scale = Math.min(originalScale, innerWidth / box.width);
+    var centered = (canvasWidth - (Number(geometry.layoutWidth) || box.width)) / 2;
+    // Keep the original centered layout whenever it fits; translate only
+    // to prevent overflow. Oversized complex geometry still fits safely
+    // until it can be migrated to a fixed-unit layout.
+    var offsetX = scale === originalScale
+      ? Math.max(gutterX - box.x, Math.min(centered, canvasWidth - gutterX - box.x - box.width))
+      : (canvasWidth - box.width * scale) / 2 - box.x * scale;
     var minY = Math.min(0,box.y), maxY = Math.max(Number(geometry.layoutHeight)||0,
       box.y+box.height);
     var offsetY = gutter-minY*scale;
@@ -1425,6 +1413,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       canvasFitReason: geometry.canvasFitReason || null,
       routeScale: Number(geometry.baseCanvasScale || geometry.canvasScale) || null,
       fittedScale: Number(geometry.canvasScale) || null,
+      usesWideLayoutFallback: geometry.canvasFitReason === "unavoidable-static-overflow",
       staticFootprintWidth: Number(geometry.staticFootprintWidth) || null,
       staticWidthBudget: Number(geometry.staticWidthBudget) || null,
       actualCssPxPerUnit: realScale == null ? null :

@@ -156,7 +156,9 @@ test('static train and route layers always use the same layout transform',()=>{
 test('one geometry config owns the fixed viewBox width and route-derived height',()=>{
   assert.match(geometrySource,/CANVAS_WIDTH:\s*420/);
   assert.match(geometrySource,/CANVAS_GUTTER:\s*24/);
-  assert.match(geometrySource,/CANVAS_MAX_CONTENT_SCALE:\s*1\.2/);
+  assert.doesNotMatch(geometrySource,/CANVAS_MAX_CONTENT_SCALE/);
+  assert.match(geometrySource,/var contentScale = 1;/);
+  assert.match(geometrySource,/svgW = GEOM\.CANVAS_WIDTH - 2 \* GEOM\.CANVAS_GUTTER;/);
   assert.ok(geometrySource.includes('svgW = GEOM.CANVAS_WIDTH'));
   assert.ok(geometrySource.includes('svgH = Math.ceil(layoutHeight * contentScale'));
   assert.ok(geometrySource.includes('canvasTransform: canvasTransform'));
@@ -413,7 +415,8 @@ test('post-render content fit contains long left and right alias labels and move
   const left=geometry.canvasOffsetX-140*geometry.canvasScale;
   const right=geometry.canvasOffsetX+520*geometry.canvasScale;
   assert.ok(left>=23.9&&right<=396.1,'both sides fit within the 24-unit gutter');
-  assert.ok(geometry.canvasScale<1.2);
+  assert.ok(geometry.canvasScale<1,'only actual oversized content uses the fallback');
+  assert.equal(geometry.canvasFitReason,'unavoidable-static-overflow');
   assert.ok(geometry.svgH>=geometry.canvasOffsetY+(1118)*geometry.canvasScale);
 });
 
@@ -499,8 +502,8 @@ test('long outward aliases keep natural glyph widths with uniform viewport fallb
   const geom={svgW:420,svgH:900,layoutWidth:297,layoutHeight:700,
     canvasScale:1.2,baseCanvasScale:1.2,canvasOffsetX:31.8,canvasOffsetY:24};
   env._fitStaticRouteContent(svg,layer,trains,geom);
-  assert.ok(geom.canvasScale<1.2,'oversized static bounds use a common proportional fit');
-  assert.equal(geom.canvasFitReason,'unavoidable-static-overflow');
+  assert.equal(geom.canvasScale,1,'painted content that fits must keep the shared unit scale');
+  assert.equal(geom.canvasFitReason,'stable-pitch');
   assert.equal(layer.attrs.transform,trains.attrs.transform);
   for(const label of [left,right]) {
     assert.equal(label.getAttribute('textLength'),null,'never force glyph width');
@@ -518,7 +521,8 @@ test('long outward aliases keep natural glyph widths with uniform viewport fallb
 
 test('uniform route scale is an immutable geometry input and viewport fit reports fallback',()=>{
   assert.match(geometrySource,/baseCanvasScale: contentScale/);
-  assert.match(rendererSource,/geometry\.baseCanvasScale \|\| geometry\.canvasScale/);
+  assert.match(rendererSource,/var originalScale = 1;/);
+  assert.match(rendererSource,/usesWideLayoutFallback/);
   assert.match(rendererSource,/station-transfer-destination/);
   assert.doesNotMatch(rendererSource,/spacingAndGlyphs|setAttribute\(["']textLength["']/);
   assert.match(rendererSource,/uniform-font-size/);
@@ -564,7 +568,8 @@ test('普通线路扩大注记通道且保持基础画布倍率和图标对齐',
   const g=config.window.TrainsConfig.GEOM;
   assert.equal(g.STATION_INFO_CLEARANCE,74);
   assert.equal(g.STRAIGHT_TRAIN_LANE_GAP,32);
-  assert.equal(Math.min(g.CANVAS_MAX_CONTENT_SCALE,(g.CANVAS_WIDTH-2*g.STRAIGHT_CANVAS_GUTTER_X)/g.MOBILE_CONTENT_W),1.2);
+  assert.equal(g.MOBILE_CONTENT_W,g.CANVAS_WIDTH-2*g.STRAIGHT_CANVAS_GUTTER_X);
+  assert.match(geometrySource,/var contentScale = 1;/);
   assert.equal(g.LOOP_TRAIN_LANE_GAP,9);
   // 江之电实测目的地半宽13.2456，检验两侧完整标签间距。
   assert.ok(2*g.STRAIGHT_TRAIN_LANE_GAP-2*13.2456035614>=9);
@@ -599,22 +604,24 @@ test('普通线路扩大注记通道且保持基础画布倍率和图标对齐',
   }
 });
 
-test('普通线横向扩大后，静态内容适配保留1.2倍率和纵向边距',()=>{
+test('普通线与标准环线使用同一1:1坐标尺度并保留纵向边距',()=>{
   const start=rendererSource.indexOf('  function _fitStaticRouteContent(');
   const end=rendererSource.indexOf('  // The SVG is a static frame',start);
   const env=vm.createContext({});
   vm.runInContext(rendererSource.slice(start,end),env);
   function node(){return {attrs:{},setAttribute(k,v){this.attrs[k]=String(v);}};}
   const svg=node(),rail=node(),trains=node();
-  rail.getBBox=()=>({x:0,y:0,width:330,height:1000});
-  const geometry={svgW:420,svgH:1248,layoutWidth:330,layoutHeight:1000,
-    canvasScale:1.2,baseCanvasScale:1.2,canvasGutterX:12,canvasOffsetX:12,canvasOffsetY:24};
-  env._fitStaticRouteContent(svg,rail,trains,geometry);
-  assert.equal(geometry.canvasScale,1.2);
-  assert.equal(geometry.canvasOffsetX,12);
-  assert.equal(geometry.canvasOffsetY,24);
-  assert.equal(rail.attrs.transform,trains.attrs.transform);
-  assert.equal(svg.attrs.viewBox,'0 0 420 1248');
+  for(const [layoutWidth,gutter,paintedWidth] of [[396,12,330],[372,24,225],[240,24,225]]) {
+    rail.getBBox=()=>({x:0,y:0,width:paintedWidth,height:1000});
+    const geometry={svgW:420,svgH:1048,layoutWidth,layoutHeight:1000,
+      canvasScale:1,baseCanvasScale:1,canvasGutterX:gutter,canvasOffsetX:(420-layoutWidth)/2,canvasOffsetY:24};
+    env._fitStaticRouteContent(svg,rail,trains,geometry);
+    assert.equal(geometry.canvasScale,1);
+    assert.equal(geometry.canvasOffsetX,(420-layoutWidth)/2);
+    assert.equal(geometry.canvasOffsetY,24);
+    assert.equal(rail.attrs.transform,trains.attrs.transform);
+    assert.equal(svg.attrs.viewBox,'0 0 420 1048');
+  }
 });
 
 test('静态站点碰撞不得隐藏或独立移动列车目的地',()=>{
