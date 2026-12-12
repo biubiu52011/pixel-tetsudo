@@ -2,12 +2,45 @@
 // Run against a locally served build-pages-site artifact (no external data).
 // Install Playwright separately: npm install --no-save playwright && npx playwright install chromium
 // BASE_URL=http://127.0.0.1:8765 node scripts/audit-static-annotations-browser.cjs > audit.json
-const {chromium}=require('playwright');
-const lines=['Yamanote','Oedo','Narita','TobuSkytree','Fukutoshin','Yurakucho'];
+const lines=['Yamanote','Oedo','Narita','TobuSkytree','Fukutoshin','Yurakucho','DisneyResortLine'];
 const languages=['zh','ja','en','ko'];
 const views=[{name:'mobile',width:390,height:844},{name:'desktop',width:1280,height:900}];
 const base=process.env.BASE_URL||'http://127.0.0.1:8765';
-(async()=>{
+const expected=lines.length*languages.length*views.length;
+const policy=Object.freeze({routeScale:1,stationFontUnits:16,minStationCssPx:12,epsilon:0.1});
+function evaluateScene(row){
+ const a=row.audit,issues=[];
+ if(!a)return [{code:'measurement-failed',detail:row.error||'missing audit'}];
+ const check=(ok,code,detail)=>{if(!ok)issues.push({code,detail});};
+ const n=a.staticAnnotations||{},fonts=a.stationFonts||{},overflow=a.staticCanvasOverflow;
+ check(n.status==='measured'&&n.unmeasured===0,'incomplete-annotations',n.status);
+ check(a.fixedCanvasWidth===420&&a.matchesStaticBounds===true,'canvas-contract',a.viewport);
+ check(Number.isFinite(a.routeScale)&&Math.abs(a.routeScale-policy.routeScale)<1e-6,'base-scale',a.routeScale);
+ check(Number.isFinite(a.fittedScale)&&Math.abs(a.fittedScale-policy.routeScale)<1e-6&&!a.usesWideLayoutFallback&&a.canvasFitReason!=='unavoidable-static-overflow','route-scaled',a.fittedScale);
+ check(overflow&&['left','right','top','bottom'].every(k=>Number.isFinite(overflow[k])&&overflow[k]<=policy.epsilon),'static-overflow',overflow);
+ check(Number.isFinite(a.horizontalOverflowPx)&&a.horizontalOverflowPx<=1,'horizontal-overflow',a.horizontalOverflowPx);
+ for(const key of ['crossStationCount','withinStationCount','trackClearanceCount'])
+  check(n[key]===0,key,n[key]);
+ check(fonts.count>0&&fonts.unmeasured===0,'incomplete-font-measurement',fonts);
+ check(fonts.nonstandardUnits===0,'station-font-units',fonts.nonstandardUnits);
+ check(fonts.belowMinimum===0,'station-font-css-minimum',fonts.belowMinimum);
+ return issues;
+}
+function summarizeFonts(labels){
+ const valid=labels.filter(l=>Number.isFinite(l.units)&&l.units>0&&Number.isFinite(l.cssPx)&&l.cssPx>0);
+ const sorted=valid.map(l=>l.cssPx).sort((a,b)=>a-b);
+ const nonstandard=valid.filter(l=>Math.abs(l.units-policy.stationFontUnits)>1e-6);
+ const small=valid.filter(l=>l.cssPx<policy.minStationCssPx-policy.epsilon);
+ const round=n=>Math.round(n*100)/100;
+ return {count:labels.length,unmeasured:labels.length-valid.length,
+  minCssPx:sorted.length?round(sorted[0]):null,
+  medianCssPx:sorted.length?round((sorted[Math.floor((sorted.length-1)/2)]+sorted[Math.floor(sorted.length/2)])/2):null,
+  maxCssPx:sorted.length?round(sorted[sorted.length-1]):null,
+  nonstandardUnits:nonstandard.length,belowMinimum:small.length,
+  nonstandardStations:nonstandard,smallStations:small};
+}
+async function main(){
+ const {chromium}=require('playwright');
  const browser=await chromium.launch({headless:true});
  const rows=[];
  try{
@@ -23,7 +56,19 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8765';
       await page.waitForFunction(id=>!!document.querySelector('.tp-map-wrap > svg[data-line-id="'+id+'"]')&&!!window.TrainsRender?.auditRouteCanvas,line,{timeout:45000});
       await page.evaluate(()=>document.fonts.ready);
       await page.waitForFunction(({line,lang})=>{const svg=document.querySelector('.tp-map-wrap > svg[data-line-id="'+line+'"]');return svg?.getAttribute('data-font-state')==='loaded'&&svg.getAttribute('data-lang')===lang;},{line,lang},{timeout:15000});
-      const audit=await page.evaluate(()=>{const svg=document.querySelector('.tp-map-wrap > svg');return window.TrainsRender.auditRouteCanvas(svg.parentElement.parentElement);});
+      const {audit,labels}=await page.evaluate(()=>{
+       const svg=document.querySelector('.tp-map-wrap > svg');
+       const audit=window.TrainsRender.auditRouteCanvas(svg.parentElement.parentElement);
+       const labels=Array.from(svg.querySelectorAll('text[data-station-label]'),el=>{
+        const units=parseFloat(getComputedStyle(el).fontSize),m=el.getScreenCTM();
+        return {stationId:el.getAttribute('data-station-label'),name:el.textContent,
+         units:Number.isFinite(units)?units:null,
+         cssPx:m&&Number.isFinite(units)?units*Math.hypot(m.c,m.d):null,
+         fit:el.getAttribute('data-text-fit')||null};
+       });
+       return {audit,labels};
+      });
+      if(audit)audit.stationFonts=summarizeFonts(labels);
       if(!audit||audit.staticAnnotations?.status!=='measured')throw Error('incomplete mounted SVG audit');
       rows.push({line,lang,view:view.name,audit});
      }catch(e){rows.push({line,lang,view:view.name,error:String(e)});}
@@ -32,8 +77,29 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8765';
    }finally{await ctx.close();}
   }
  }finally{await browser.close();}
+ rows.forEach(row=>{row.violations=evaluateScene(row);});
  const valid=rows.filter(r=>r.audit);
- const summary=Object.fromEntries(lines.map(line=>{const a=valid.filter(r=>r.line===line).map(r=>r.audit);const sum=k=>a.reduce((n,v)=>n+v.staticAnnotations[k],0);return [line,{scenes:a.length,measured:sum('measured'),cross:sum('crossStationCount'),within:sum('withinStationCount'),clearance:sum('trackClearanceCount'),scaled:a.filter(v=>v.canvasFitReason==='unavoidable-static-overflow').length,minCssScale:a.length?Math.min(...a.map(v=>v.actualCssPxPerUnit)):null,maxFootprint:a.length?Math.max(...a.map(v=>v.staticFootprintWidth||0)):null,clean:a.filter(v=>!v.staticAnnotations.crossStationCount&&!v.staticAnnotations.withinStationCount&&!v.staticAnnotations.trackClearanceCount).length}];}));
- console.log(JSON.stringify({expected:48,measured:valid.length,errors:rows.length-valid.length,summary,rows},null,2));
- if(valid.length!==48)process.exitCode=1;
-})().catch(e=>{console.error(e);process.exitCode=1;});
+ const summary=Object.fromEntries(lines.map(line=>{
+  const cases=rows.filter(r=>r.line===line),a=cases.filter(r=>r.audit).map(r=>r.audit);
+  const sum=k=>a.reduce((n,v)=>n+v.staticAnnotations[k],0);
+  const minFonts=a.map(v=>v.stationFonts?.minCssPx).filter(Number.isFinite);
+  const violationCounts={};
+  for(const row of cases)for(const v of row.violations)violationCounts[v.code]=(violationCounts[v.code]||0)+1;
+  return [line,{scenes:a.length,passed:cases.filter(r=>r.violations.length===0).length,
+   failed:cases.filter(r=>r.violations.length>0).length,measured:sum('measured'),
+   cross:sum('crossStationCount'),within:sum('withinStationCount'),clearance:sum('trackClearanceCount'),
+   scaled:a.filter(v=>v.canvasFitReason==='unavoidable-static-overflow').length,
+   minCssScale:a.length?Math.min(...a.map(v=>v.actualCssPxPerUnit)):null,
+   maxFootprint:a.length?Math.max(...a.map(v=>v.staticFootprintWidth||0)):null,
+   clean:a.filter(v=>!v.staticAnnotations.crossStationCount&&!v.staticAnnotations.withinStationCount&&!v.staticAnnotations.trackClearanceCount).length,
+   minStationFontCssPx:minFonts.length?Math.min(...minFonts):null,
+   nonstandardStationLabels:a.reduce((n,v)=>n+(v.stationFonts?.nonstandardUnits||0),0),
+   smallStationLabels:a.reduce((n,v)=>n+(v.stationFonts?.belowMinimum||0),0),violationCounts}];
+ }));
+ const failed=rows.filter(r=>r.violations.length>0).length;
+ console.log(JSON.stringify({expected,measured:valid.length,errors:rows.length-valid.length,
+  passed:rows.length-failed,failed,policy,summary,rows},null,2));
+ if(valid.length!==expected||failed>0)process.exitCode=1;
+}
+module.exports={evaluateScene,summarizeFonts,policy,expected};
+if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1;});

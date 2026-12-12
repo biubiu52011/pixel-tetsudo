@@ -819,3 +819,20 @@ test('normal SVG labels inherit typography while named-transfer emphasis stays l
   assert.doesNotMatch(rendererSource,/(?:label|nameText|extraLabel|overflowText|_bNameEl|labelText|ldir)\.setAttribute\(["']font-family["'],\s*["']inherit["']\)/);
   assert.doesNotMatch(rendererSource,/(?:label|nameText|overflowText|_bNameEl|labelText|ldir)\.setAttribute\(["']font-weight["'],\s*["']400["']\)/);
 });
+
+
+test('browser visual gate fails measured shrink, nonstandard fonts and collisions',()=>{
+  const {evaluateScene,summarizeFonts,expected}=require('../scripts/audit-static-annotations-browser.cjs');
+  assert.equal(expected,56);
+  const fonts=summarizeFonts([{stationId:'A',units:16,cssPx:13},{stationId:'B',units:16,cssPx:13.4}]);
+  assert.equal(fonts.medianCssPx,13.2);
+  const audit={staticAnnotations:{status:'measured',unmeasured:0,crossStationCount:0,withinStationCount:0,trackClearanceCount:0},fixedCanvasWidth:420,matchesStaticBounds:true,routeScale:1,fittedScale:1,usesWideLayoutFallback:false,canvasFitReason:'stable-pitch',staticCanvasOverflow:{left:0,right:0,top:0,bottom:0},horizontalOverflowPx:0,stationFonts:fonts};
+  assert.deepEqual(evaluateScene({audit}),[]);
+  const broken={...audit,fittedScale:.7,usesWideLayoutFallback:true,staticAnnotations:{...audit.staticAnnotations,crossStationCount:1},stationFonts:summarizeFonts([{stationId:'A',units:4,cssPx:3}])};
+  const codes=evaluateScene({audit:broken}).map(v=>v.code);
+  for(const code of ['route-scaled','crossStationCount','station-font-units','station-font-css-minimum'])assert.ok(codes.includes(code),code);
+  assert.equal(evaluateScene({error:'timeout'})[0].code,'measurement-failed');
+  const missing=summarizeFonts([{stationId:'A',units:16,cssPx:null}]);
+  assert.equal(missing.unmeasured,1);
+  assert.ok(evaluateScene({audit:{...audit,stationFonts:missing}}).some(v=>v.code==='incomplete-font-measurement'));
+});
