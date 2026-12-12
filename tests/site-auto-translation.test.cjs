@@ -127,3 +127,40 @@ test('shared error and loading states render localized copy even without the mai
     assert.equal(children[1].textContent, win.t('status.display_unavailable_hint'));
   }
 });
+
+test('语言浮球首次右上、拖动吸附、误触抑制及旋转复位', () => {
+  const entries=new Map(), events={}, winEvents={};
+  const doc={readyState:'loading',documentElement:{clientWidth:360,lang:''},
+    addEventListener(k,f){events[k]=f;},getElementById(){return null;},
+    querySelectorAll(){return [];},querySelector(){return null;}};
+  function node(){const flags=new Set(),handlers={};
+    return {style:{},handlers,classList:{add:k=>flags.add(k),remove:k=>flags.delete(k),contains:k=>flags.has(k)},
+      addEventListener(k,f){handlers[k]=f;}};}
+  const wrapper=node(),menu=node(),toggle=node();
+  wrapper.getBoundingClientRect=()=>{const x=parseFloat(wrapper.style.left)||0,y=parseFloat(wrapper.style.top)||0;
+    return {left:x,top:y,right:x+48,bottom:y+48,width:48,height:48};};
+  menu.offsetWidth=180;menu.scrollHeight=190;toggle.closest=()=>wrapper;toggle.setPointerCapture=()=>{};
+  const win={innerHeight:640,addEventListener(k,f){winEvents[k]=f;},getComputedStyle(){return {
+    scrollMarginLeft:'12px',scrollMarginRight:'12px',scrollMarginTop:'12px',scrollMarginBottom:'12px'};},
+    setTimeout(){return 1;},clearTimeout(){}};
+  const ctx={window:win,document:doc,navigator:{languages:['ja']},
+    localStorage:{getItem:k=>entries.get(k)||null,setItem:(k,v)=>entries.set(k,v)},location:{hash:'',pathname:'/pages/home.html'}};
+  vm.runInNewContext(script.replace(/\}\)\(\);\s*$/, 'window.__floatTest={bindFloatingSwitcher,positionFloatMenu};\n})();'),ctx);
+  const api=win.__floatTest;api.bindFloatingSwitcher(toggle,menu);
+  assert.equal(wrapper.style.left,'300px');assert.equal(wrapper.style.top,'12px');
+  const e=(x,y)=>({button:0,isPrimary:true,pointerId:1,clientX:x,clientY:y,cancelable:true,preventDefault(){}});
+  toggle.handlers.pointerdown(e(324,36));toggle.handlers.pointermove(e(322,37));toggle.handlers.pointerup(e(322,37));
+  let blocked=false;const click=()=>toggle.handlers.click({detail:1,preventDefault(){blocked=true;},stopImmediatePropagation(){}});
+  click();assert.equal(blocked,false);
+  toggle.handlers.pointerdown(e(324,36));toggle.handlers.pointermove(e(25,560));toggle.handlers.pointerup(e(25,560));
+  assert.equal(wrapper.style.left,'12px');assert.ok(parseFloat(wrapper.style.top)<=580);
+  const saved=JSON.parse(entries.get('pt_lang_float_position_v1'));assert.equal(saved.side,'left');assert.ok(saved.ratio>0.8);
+  click();assert.equal(blocked,true);
+  api.positionFloatMenu();assert.equal(menu.style.top,'auto');assert.equal(menu.style.bottom,'56px');
+  doc.documentElement.clientWidth=240;win.innerHeight=320;winEvents.resize();
+  assert.equal(wrapper.style.left,'12px');assert.ok(parseFloat(wrapper.style.top)<=260);
+  toggle.handlers.keydown({altKey:true,key:'Home',preventDefault(){},stopPropagation(){}});
+  assert.equal(wrapper.style.left,'180px');assert.equal(wrapper.style.top,'12px');
+  assert.equal(JSON.parse(entries.get('pt_lang_float_position_v1')).ratio,0);
+  const handler=toggle.handlers.pointerdown;api.bindFloatingSwitcher(toggle,menu);assert.equal(toggle.handlers.pointerdown,handler);
+});

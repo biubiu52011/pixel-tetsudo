@@ -174,9 +174,152 @@
       if (htmlEl) htmlEl.setAttribute('lang', window.currentLang);
     }
 
+
+    // 浮球位置独立于语言偏好；仍由原事件负责语言切换。
+    var FLOAT_KEY = "pt_lang_float_position_v1";
+    var floating = null;
+    function clampFloat(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    function readFloatPosition() {
+        try {
+            var p = JSON.parse(localStorage.getItem(FLOAT_KEY));
+            if (p && (p.side === "left" || p.side === "right") &&
+                Number.isFinite(p.ratio) && p.ratio >= 0 && p.ratio <= 1) return p;
+        } catch (_) {}
+        return null;
+    }
+    function floatBounds(wrapper) {
+        var css = window.getComputedStyle(wrapper), v = window.visualViewport;
+        function inset(k) { return Math.max(12, parseFloat(css[k]) || 0); }
+        var x = v ? v.offsetLeft : 0, y = v ? v.offsetTop : 0;
+        var w = v ? v.width : document.documentElement.clientWidth, h = v ? v.height : window.innerHeight;
+        var rect = wrapper.getBoundingClientRect();
+        var left = x + inset("scrollMarginLeft"), top = y + inset("scrollMarginTop");
+        var right = x + w - inset("scrollMarginRight"), bottom = y + h - inset("scrollMarginBottom");
+        return {left:left, top:top, right:right, bottom:bottom,
+            maxX:Math.max(left,right-rect.width), maxY:Math.max(top,bottom-rect.height)};
+    }
+    function placeFloat(s,x,y) {
+        var b = floatBounds(s.wrapper);
+        s.wrapper.style.right = "auto";
+        s.wrapper.style.left = clampFloat(x,b.left,b.maxX) + "px";
+        s.wrapper.style.top = clampFloat(y,b.top,b.maxY) + "px";
+    }
+    function positionFloatMenu() {
+        if (!floating) return;
+        var s = floating, b = floatBounds(s.wrapper), rect = s.wrapper.getBoundingClientRect(), m = s.menu;
+        var below = Math.max(0,b.bottom-rect.bottom-8), above = Math.max(0,rect.top-b.top-8);
+        m.style.maxHeight = "none";
+        m.style.width = "";
+        m.style.width = Math.max(0,Math.min(m.offsetWidth,b.right-b.left)) + "px";
+        var down = below >= m.scrollHeight + 4 || below >= above;
+        m.style.maxHeight = (down ? below : above) + "px";
+        m.style.top = down ? (rect.height+8)+"px" : "auto";
+        m.style.bottom = down ? "auto" : (rect.height+8)+"px";
+        m.style.right = "auto";
+        var x = rect.left+rect.width/2 < (b.left+b.right)/2 ? rect.left : rect.right-m.offsetWidth;
+        m.style.left = (clampFloat(x,b.left,Math.max(b.left,b.right-m.offsetWidth))-rect.left)+"px";
+    }
+    function restoreFloat(s) {
+        var b = floatBounds(s.wrapper), p = s.position;
+        s.wrapper.classList.add("is-dragging");
+        placeFloat(s,p.side === "left" ? b.left : b.maxX,b.top+(b.maxY-b.top)*p.ratio);
+        s.wrapper.getBoundingClientRect();
+        s.wrapper.classList.remove("is-dragging");
+        if (s.menu.classList.contains("expanded")) positionFloatMenu();
+    }
+    function dockFloat(s,side,y) {
+        var b = floatBounds(s.wrapper);
+        s.position = {side:side,ratio:b.maxY === b.top ? 0 : clampFloat((y-b.top)/(b.maxY-b.top),0,1)};
+        s.wrapper.classList.remove("is-dragging");
+        placeFloat(s,side === "left" ? b.left : b.maxX,y);
+        try { localStorage.setItem(FLOAT_KEY,JSON.stringify(s.position)); } catch (_) {}
+    }
+    function bindFloatingSwitcher(toggle,menu) {
+        if (floating && floating.toggle === toggle) return;
+        var wrapper = toggle.closest(".lang-switcher-wrapper");
+        if (!wrapper) return;
+        if (floating) window.clearTimeout(floating.timer);
+        var s = {toggle:toggle,menu:menu,wrapper:wrapper,position:readFloatPosition() ||
+            (floating && floating.position) || {side:"right",ratio:0},pointer:null,suppress:false};
+        floating = s;
+        restoreFloat(s);
+        function wake() {
+            wrapper.classList.remove("is-idle");
+            window.clearTimeout(s.timer);
+            s.timer = window.setTimeout(function() {
+                if (!s.pointer && !menu.classList.contains("expanded")) wrapper.classList.add("is-idle");
+            },4000);
+        }
+        wake();
+        toggle.addEventListener("pointerdown",function(e) {
+            if (s.pointer || e.button !== 0 || e.isPrimary === false) return;
+            s.suppress = false; wake();
+            var rect = wrapper.getBoundingClientRect();
+            s.pointer = {id:e.pointerId,sx:e.clientX,sy:e.clientY,x:rect.left,y:rect.top,moved:false};
+            try { toggle.setPointerCapture(e.pointerId); } catch (_) {}
+        });
+        toggle.addEventListener("pointermove",function(e) {
+            var p = s.pointer;
+            if (!p || p.id !== e.pointerId) return;
+            var dx = e.clientX-p.sx, dy = e.clientY-p.sy;
+            if (!p.moved && Math.hypot(dx,dy)<6) return;
+            if (!p.moved) {
+                p.moved = true;
+                closeSwitcher(false);
+                wrapper.classList.add("is-dragging");
+            }
+            placeFloat(s,p.x+dx,p.y+dy);
+            if (e.cancelable) e.preventDefault();
+        });
+        function finish(e,cancelled) {
+            var p = s.pointer;
+            if (!p || p.id !== e.pointerId) return;
+            s.pointer = null;
+            if (p.moved) {
+                var rect = wrapper.getBoundingClientRect(), b = floatBounds(wrapper);
+                dockFloat(s,rect.left+rect.width/2 < (b.left+b.right)/2 ? "left" : "right",rect.top);
+                s.suppress = true;
+            } else if (cancelled) s.suppress = true;
+            wake();
+        }
+        toggle.addEventListener("pointerup",function(e){finish(e,false);});
+        toggle.addEventListener("pointercancel",function(e){finish(e,true);});
+        toggle.addEventListener("lostpointercapture",function(e){finish(e,true);});
+        toggle.addEventListener("click",function(e) {
+            if (s.suppress && (e.detail !== 0 || e.pointerType)) {
+                s.suppress=false; e.preventDefault(); e.stopImmediatePropagation();
+            } else wake();
+        },true);
+        wrapper.addEventListener("focusin",wake);
+        wrapper.addEventListener("pointerenter",wake);
+        toggle.addEventListener("keydown",function(e) {
+            if (!e.altKey || ["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home"].indexOf(e.key)<0) return;
+            e.preventDefault(); e.stopPropagation(); closeSwitcher(false);
+            var b = floatBounds(wrapper), rect = wrapper.getBoundingClientRect();
+            var side = e.key === "ArrowLeft" ? "left" :
+                e.key === "ArrowRight" || e.key === "Home" ? "right" : s.position.side;
+            var y = e.key === "Home" ? b.top : rect.top+(e.key === "ArrowUp" ? -48 : e.key === "ArrowDown" ? 48 : 0);
+            dockFloat(s,side,y); wake();
+        });
+        s.wake = wake;
+    }
+    function refreshFloat() { if (floating && !floating.pointer) restoreFloat(floating); }
+    if (typeof window.addEventListener === "function") {
+        window.addEventListener("resize",refreshFloat);
+        window.addEventListener("pageshow",function() {
+            if (floating) floating.position=readFloatPosition() || floating.position;
+            refreshFloat();
+        });
+        if (window.visualViewport && window.visualViewport.addEventListener) {
+            window.visualViewport.addEventListener("resize",refreshFloat);
+            window.visualViewport.addEventListener("scroll",refreshFloat);
+        }
+    }
+
     function openSwitcher() {
         var sw = document.getElementById("langSwitcher");
         if (sw) sw.classList.add("expanded");
+        positionFloatMenu();
         var btn = document.getElementById("langToggleBtn");
         if (btn) btn.setAttribute("aria-expanded", "true");
         var opts = document.querySelectorAll(".lang-btn");
@@ -191,6 +334,7 @@
         var sw = document.getElementById("langSwitcher");
         var wasExpanded = sw && sw.classList.contains("expanded");
         if (sw) sw.classList.remove("expanded");
+        if (wasExpanded && floating) floating.wake();
         var btn = document.getElementById("langToggleBtn");
         if (btn) {
             btn.setAttribute("aria-expanded", "false");
@@ -209,6 +353,7 @@
         var toggleBtn = document.getElementById("langToggleBtn");
         var switcher = document.getElementById("langSwitcher");
         if (!toggleBtn || !switcher) return;
+        bindFloatingSwitcher(toggleBtn, switcher);
 
         // SiteShell 重新挂载时只替换控件，不改变语言或其订阅者。
         var currentLang = window.currentLang || savedOrPreferredLanguage();
@@ -336,6 +481,8 @@
     document.addEventListener("keydown", function(e) {
         var switcher = document.getElementById("langSwitcher");
         if (!switcher || !switcher.classList.contains("expanded")) return;
+        var toggle = document.getElementById("langToggleBtn");
+        if (!switcher.contains(document.activeElement) && document.activeElement !== toggle) return;
 
         var opts = Array.from(document.querySelectorAll(".lang-btn"));
         if (opts.length === 0) return;

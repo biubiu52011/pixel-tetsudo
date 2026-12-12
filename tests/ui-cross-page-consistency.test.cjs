@@ -286,7 +286,10 @@ test('共享外壳挂载点负责吸顶、页尾和全站视觉层级', () => {
   assert.doesNotMatch(css, /\.pixel-tabs\{[^}]*position:\s*sticky/);
   assert.match(css, /#page-main\{flex:1 0 auto;min-width:0;/);
   assert.match(css, /\[data-site-shell-mount="header"\]\{[^}]*position:relative;z-index:var\(--z-language\)/);
-  assert.match(lang, /\.lang-switcher-wrapper\s*\{[^}]*position: absolute/);
+  assert.match(lang, /\.lang-switcher-wrapper\s*\{[^}]*position: fixed/);
+  assert.match(lang, /\.lang-switcher-wrapper\s*\{[^}]*z-index: var\(--z-language\)/);
+  assert.match(lang, /env\(safe-area-inset-top\)/);
+  assert.doesNotMatch(read('js/site-shell.js'), /class="lang-options"/);
   const layer = name => Number(css.match(new RegExp('--z-' + name + ':\\s*(\\d+)'))[1]);
   assert.ok(layer('suggestion') < layer('navigation'));
   assert.ok(layer('navigation') < layer('language'));

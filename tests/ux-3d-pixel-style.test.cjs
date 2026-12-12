@@ -36,7 +36,9 @@ test('language selector stays circular with a subtle shadow and accessible touch
   assert.match(css, /\.lang-toggle-btn \{[\s\S]*?border-radius: 50%/);
   assert.match(css, /\.lang-toggle-btn \{[\s\S]*?box-shadow: 0 2px 5px rgba\(24,36,48,\.20\)/);
   assert.match(css, /\.lang-toggle-btn:active \{[\s\S]*?translateY\(1px\)/);
-  assert.match(css, /\.lang-toggle-btn::after \{[\s\S]*?width: 44px/);
+  assert.match(css, /--lang-btn-size: 44px;/);
+  assert.match(css, /@media \(max-width: 640px\)[\s\S]*?--lang-btn-size: 48px;/);
+  assert.match(css, /\.lang-toggle-btn \{[\s\S]*?touch-action: none/);
   assert.doesNotMatch(css, /box-shadow: 4px 4px 0 var\(--lang-border\)/);
 });
 

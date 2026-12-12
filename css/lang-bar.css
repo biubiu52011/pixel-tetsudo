@@ -4,11 +4,11 @@
    ============================================ */
 
 :root {
-    --lang-btn-size: 40px;
+    --lang-btn-size: 44px;
     --lang-dropdown-width: 200px;
     --lang-dropdown-radius: 4px;
     --lang-dropdown-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
-    --lang-dropdown-top: 50px;
+    --lang-dropdown-top: 52px;
     --lang-accent: #008803;
     --lang-accent-light: #00c853;
     --lang-accent-dark: #006600;
@@ -19,13 +19,24 @@
 }
 
 .lang-switcher-wrapper {
-    /* 语言入口跟随页眉；不悬浮在吸顶导航或弹窗上。 */
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    z-index: 1;
+    /* 视口悬浮入口，保留共享外壳挂载与 Modal 优先级。 */
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    scroll-margin: 12px;
+    scroll-margin-top: max(12px, env(safe-area-inset-top));
+    scroll-margin-right: max(12px, env(safe-area-inset-right));
+    scroll-margin-bottom: max(12px, env(safe-area-inset-bottom));
+    scroll-margin-left: max(12px, env(safe-area-inset-left));
+    width: var(--lang-btn-size);
+    height: var(--lang-btn-size);
+    z-index: var(--z-language);
     display: flex;
+    transition: left 180ms ease, top 180ms ease;
 }
+
+.lang-switcher-wrapper.is-dragging { transition: none; }
+.lang-switcher-wrapper.is-idle:not(:focus-within):not(:hover) .lang-toggle-btn { opacity: .72; }
 
 /* Toggle Button */
 .lang-toggle-btn {
@@ -36,14 +47,17 @@
     background: #ffffff;
     border: 2px solid #41454b;
     padding: 0;
-    cursor: pointer;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     overflow: visible;
     position: relative;
-    transition: transform 120ms ease, box-shadow 120ms ease;
+    transition: transform 120ms ease, box-shadow 120ms ease, opacity 150ms ease;
     box-shadow: 0 2px 5px rgba(24,36,48,.20);
 }
 
@@ -53,6 +67,7 @@
 
 
 .lang-toggle-btn:active {
+    cursor: grabbing;
     transform: translateY(1px);
     box-shadow: 0 1px 2px rgba(24,36,48,.16);
 }
@@ -87,7 +102,14 @@
     border: 2px solid var(--lang-border);
     border-radius: 4px;
     box-shadow: 0 5px 16px rgba(22,34,47,.16);
-    min-width: var(--lang-dropdown-width);
+    width: min(var(--lang-dropdown-width), calc(100vw - 24px));
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    padding: 4px;
+    gap: 2px;
     z-index: 2;
 
     /* Hidden state */
@@ -106,19 +128,11 @@
     transition-delay: 0s;
 }
 
-/* Options List */
-.lang-options {
-    display: flex;
-    flex-direction: column;
-    padding: 4px;
-    list-style: none;
-    margin: 0;
-    gap: 2px;
-}
-
 /* Language Option Button */
 .lang-btn {
     width: 100%;
+    min-height: 44px;
+    flex-shrink: 0;
     padding: 10px 12px;
     border: 2px solid transparent;
     background: transparent;
@@ -177,26 +191,8 @@
 /* Responsive */
 @media (max-width: 640px) {
     :root {
-        --lang-btn-size: 36px;
-        --lang-dropdown-top: 46px;
-    }
-    .lang-switcher-wrapper {
-        top: 14px;
-        right: 14px;
-        width: 44px;
-        height: 44px;
-        align-items: center;
-        justify-content: center;
-    }
-    /* The transparent button hit area includes the surrounding 4px on each side. */
-    .lang-toggle-btn::after {
-        content: "";
-        position: absolute;
-        width: 44px;
-        height: 44px;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
+        --lang-btn-size: 48px;
+        --lang-dropdown-top: 56px;
     }
     .lang-icon {
         width: 20px;
@@ -217,6 +213,7 @@
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+    .lang-switcher-wrapper,
     .lang-switcher,
     .lang-toggle-btn,
     .lang-btn {
