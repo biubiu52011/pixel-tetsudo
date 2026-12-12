@@ -25,3 +25,7 @@ GTFS fallback numbers are excluded from public-number PNG lookup, number-derived
 ## Phase 2 — CI repair and platform boundary
 
 The previous fallback-number guard failed isolated selector VM tests because the extracted selector did not include its helper. Kept all guards intact using self-contained predicates at the standalone artwork entrypoints; added a direct isolated-selector regression. Platform guide lookup now accepts only own line/station keys and explicit station-order direction 1/-1/0. The legacy generator still guesses platforms but outputs platform-data.generated.js rather than the curated runtime file; it must not be promoted to runtime data. No platform values changed.
+
+## Phase 2 — API-013 timestamp ownership
+
+GTFS vehicle and trip-update timestamps use entity or feed time rather than browser time. Missing source timestamps are excluded from realtime position and enrichment. Explicit expiry is checked for malformed, future or reversed source timestamps. Existing JST 04:00 service-day policy and non-GTFS legacy fallback remain. Regenerated config bundle after platform source change.

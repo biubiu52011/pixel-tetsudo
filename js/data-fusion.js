@@ -1283,7 +1283,15 @@
   // 所有消费者共用同一有效期边界。Infinity 表示无任何时间证据的旧兼容记录；
   // NaN 表示时间证据无效，不得参与实时优先级或车辆证据。
   function _realtimeExpiryDeadline(validRaw, updatedRaw, frequency, receivedAt, now) {
-    if (validRaw) return Date.parse(validRaw);
+    if (validRaw) {
+      var validMs = Date.parse(validRaw);
+      if (!Number.isFinite(validMs)) return NaN;
+      if (updatedRaw) {
+        var sourceMs = Date.parse(updatedRaw);
+        if (!Number.isFinite(sourceMs) || sourceMs > now + 60000 || validMs < sourceMs) return NaN;
+      }
+      return validMs;
+    }
     if (!updatedRaw) {
       if (!Number.isFinite(receivedAt)) return Infinity;
       return receivedAt > now + 60000 ? NaN : receivedAt + 120000;
@@ -1298,7 +1306,7 @@
   }
 
   function _isFreshRealtimeRecord(record, receivedAt) {
-    if (!record) return false;
+    if (!record || record["gtfs:timestampKind"] === "missing" || (record["gtfs:timestampKind"] && !record["dc:date"])) return false;
     var now = Date.now();
     return _realtimeExpiryDeadline(record["dct:valid"], record["dc:date"],
       record["odpt:frequency"], receivedAt, now) >= now;

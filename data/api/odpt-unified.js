@@ -1231,12 +1231,13 @@
         return suffix === "T" ? "Toei" : "";
     }
     function _toeiGtfsIso(timestamp, fallback) {
-        var ms = Number(timestamp) > 0 ? Number(timestamp) * 1000 : Date.now();
-        return new Date(ms).toISOString();
+        var seconds = Number(timestamp) > 0 ? Number(timestamp) : Number(fallback);
+        var date = new Date(seconds * 1000);
+        return Number.isFinite(seconds) && seconds > 0 && Number.isFinite(date.getTime()) ? date.toISOString() : "";
     }
     function _decodeToeiGtfsPositions(buffer) {
         var bytes = new Uint8Array(buffer), feed = _gtfsReadMessage(bytes);
-        var header = _gtfsNested(feed, 1), feedTime = Number(_gtfsField(header, 3)) || Date.now() / 1000;
+        var header = _gtfsNested(feed, 1), feedTime = Number(_gtfsField(header, 3)) || 0;
         var entities = feed[2] == null ? [] : (Array.isArray(feed[2]) ? feed[2] : [feed[2]]);
         var rows = [];
         entities.forEach(function(entityBytes) {
@@ -1267,6 +1268,7 @@
             if (!station) return;
             var code = lineId === "Asakusa" ? "Asakusa" : lineId === "Mita" ? "Mita" : lineId === "Shinjuku" ? "Shinjuku" : lineId === "Oedo" ? "Oedo" : lineId === "Arakawa" ? "Arakawa" : "NipporiToneri";
             var observed = Number(_gtfsField(vehicle, 5)) || feedTime;
+            var timestampKind = Number(_gtfsField(vehicle, 5)) > 0 ? "entity" : feedTime > 0 ? "feed" : "missing";
             var id = _gtfsText(entity, 1) || tripId || _gtfsText(vehicleDesc, 1) || (lineId + "-" + station);
             var trainNumber = _toeiGtfsTrainNumber(tripId);
             var serviceNumber = _toeiGtfsServiceNumber(tripId);
@@ -1291,8 +1293,9 @@
                 "gtfs:currentStopSequence": currentStopSequence,
                 "odpt:vehicleType": vehicleType,
                 "gtfs:vehicleEvidenceKind": _toeiGtfsVehicleEvidenceKind(vehicleId, vehicleLabel, tripId, vehicleType),
+                "gtfs:timestampKind": timestampKind,
                 "dc:date": _toeiGtfsIso(observed, feedTime),
-                "dct:valid": _toeiGtfsIso(observed + 60, feedTime),
+                "dct:valid": observed > 0 ? _toeiGtfsIso(observed + 60) : "",
                 "odpt:frequency": 30,
                 "gtfs:latitude": lat,
                 "gtfs:longitude": lon
@@ -1431,7 +1434,9 @@
             for (var si = 0; si < stopUpdates.length; si++) {
                 if (stopUpdates[si].delay != null) { delaySeconds = stopUpdates[si].delay; break; }
             }
-            var observed = Number(_gtfsField(update, 4)) || Date.now() / 1000;
+            var feedTime = Number(_gtfsField(_gtfsNested(feed, 1), 3)) || 0;
+            var observed = Number(_gtfsField(update, 4)) || feedTime;
+            var timestampKind = Number(_gtfsField(update, 4)) > 0 ? "entity" : feedTime > 0 ? "feed" : "missing";
             var entityId = _gtfsText(entity, 1) || tripId || (lineId + "-trip-update");
             var trainNumber = _toeiGtfsTrainNumber(tripId);
             var serviceNumber = _toeiGtfsServiceNumber(tripId);
@@ -1460,8 +1465,9 @@
                 "gtfs:stopSequenceFirst": firstSequence,
                 "gtfs:stopSequenceLast": lastSequence,
                 "gtfs:stopUpdateCount": stopUpdates.length,
+                "gtfs:tripUpdateTimestampKind": timestampKind,
                 "gtfs:tripUpdateTimestamp": _toeiGtfsIso(observed),
-                "gtfs:tripUpdateValidUntil": _toeiGtfsIso(observed + 60)
+                "gtfs:tripUpdateValidUntil": observed > 0 ? _toeiGtfsIso(observed + 60) : ""
             });
         });
         return rows;
@@ -1479,6 +1485,13 @@
             else index[key]=row;
         }
         updates.forEach(function(update) {
+            if (update["gtfs:tripUpdateTimestampKind"]) {
+                var observed = Date.parse(update["gtfs:tripUpdateTimestamp"] || "");
+                var expires = Date.parse(update["gtfs:tripUpdateValidUntil"] || "");
+                var now = Date.now();
+                if (update["gtfs:tripUpdateTimestampKind"] === "missing" || !Number.isFinite(observed) ||
+                    !Number.isFinite(expires) || observed > now + 60000 || expires < now || expires < observed) return;
+            }
             var sourceRailway=String(update["odpt:railway"]||"");
             if(/^odpt\.Railway:(?:Toei|YokohamaMunicipal)\./.test(sourceRailway)){
                 var st=String(update["gtfs:tripId"]||""),sn=String(update["odpt:trainNumber"]||"");
@@ -1718,7 +1731,7 @@
     }
     function _decodeGenericGtfsPositions(buffer, operator) {
         var feed = _gtfsReadMessage(new Uint8Array(buffer));
-        var header = _gtfsNested(feed, 1), feedTime = Number(_gtfsField(header, 3)) || Date.now() / 1000;
+        var header = _gtfsNested(feed, 1), feedTime = Number(_gtfsField(header, 3)) || 0;
         var rows = [];
         _gtfsRepeated(feed, 2).forEach(function(entityBytes) {
             var entity = _gtfsReadMessage(entityBytes), vehicle = _gtfsNested(entity, 4);
@@ -1735,6 +1748,7 @@
             if (!station) return;
             var code = LINE_RAILWAY_CODE[lineId] || lineId;
             var observed = Number(_gtfsField(vehicle, 5)) || feedTime;
+            var timestampKind = Number(_gtfsField(vehicle, 5)) > 0 ? "entity" : feedTime > 0 ? "feed" : "missing";
             var id = _gtfsText(entity, 1) || tripId || vehicleId || (lineId + "-" + station);
             var yoko = operator === "YokohamaMunicipal";
             var number = yoko ? _yokohamaGtfsTrainNumber(lineId,tripId) : "";
@@ -1761,8 +1775,9 @@
                 "gtfs:currentStopSequence": Number(_gtfsField(vehicle, 3)) || 0,
                 "gtfs:stopId": stopId,
                 "gtfs:vehicleEvidenceKind": _toeiGtfsVehicleEvidenceKind(vehicleId, physicalLabel, tripId, model),
+                "gtfs:timestampKind": timestampKind,
                 "dc:date": _toeiGtfsIso(observed, feedTime),
-                "dct:valid": _toeiGtfsIso(observed + 60, feedTime),
+                "dct:valid": observed > 0 ? _toeiGtfsIso(observed + 60) : "",
                 "odpt:frequency": 30,
                 "gtfs:latitude": lat,
                 "gtfs:longitude": lon
@@ -1796,7 +1811,9 @@
             }
             var delay = null;
             for (var i = 0; i < stops.length; i++) if (stops[i].delay != null) { delay = stops[i].delay; break; }
-            var observed = Number(_gtfsField(update, 4)) || Date.now() / 1000;
+            var feedTime = Number(_gtfsField(_gtfsNested(feed, 1), 3)) || 0;
+            var observed = Number(_gtfsField(update, 4)) || feedTime;
+            var timestampKind = Number(_gtfsField(update, 4)) > 0 ? "entity" : feedTime > 0 ? "feed" : "missing";
             var entityId = _gtfsText(entity, 1) || tripId || (lineId + "-trip-update");
             var vehicleId = _gtfsText(vehicle, 1), vehicleLabel = _gtfsText(vehicle, 2);
             var number = operator==="YokohamaMunicipal" ? _yokohamaGtfsTrainNumber(lineId,tripId) : "";
@@ -1823,8 +1840,9 @@
                 "odpt:vehicleType": yokoUpdateModel,
                 "gtfs:vehicleEvidenceKind": operator==="YokohamaMunicipal" ?
                     _toeiGtfsVehicleEvidenceKind(vehicleId,physicalLabel,tripId,yokoUpdateModel) : "",
+                "gtfs:tripUpdateTimestampKind": timestampKind,
                 "gtfs:tripUpdateTimestamp": _toeiGtfsIso(observed),
-                "gtfs:tripUpdateValidUntil": _toeiGtfsIso(observed + 60)
+                "gtfs:tripUpdateValidUntil": observed > 0 ? _toeiGtfsIso(observed + 60) : ""
             });
         });
         return rows;

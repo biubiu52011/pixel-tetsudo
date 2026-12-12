@@ -48,3 +48,14 @@ test('统一定时器、跨线路元数据刷新和四语混合提示',()=>{
  assert.match(r,/hasRealtime && !hasEstimate/);
  assert.equal(tr.split('"trains.mixed_position_note"').length-1,4);
 });
+
+test('explicit validity does not override invalid or future source timestamps',()=>{
+ const x=fixture(),date=ms=>new Date(ms).toISOString();
+ for(const updated of ['invalid',date(x.now+60001),date(x.now+10000)]){
+  const valid=date(x.now+1000);
+  assert.equal(x.raw({'dc:date':updated,'dct:valid':valid}),false);
+  assert.equal(x.fresh({positionSource:'realtime-api',sourceUpdatedAt:updated,sourceValidUntil:valid}),false);
+ }
+ assert.equal(x.raw({'gtfs:timestampKind':'missing'},x.now),false);
+ assert.equal(x.raw({'gtfs:timestampKind':'entity'},x.now),false);
+});
