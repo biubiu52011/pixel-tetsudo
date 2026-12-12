@@ -1,0 +1,25 @@
+name: Audit production API contracts (read-only)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/audit-production-api-contract.yml'
+      - 'tools/audit-production-api-contract.cjs'
+      - 'supabase/functions/train-runs/index.ts'
+      - 'supabase/functions/odpt-proxy/index.ts'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate local contract harness
+        run: node --test tests/api-production-http-contract.test.cjs
+      - name: Validate deployed read-only HTTP boundaries
+        run: node tools/audit-production-api-contract.cjs
