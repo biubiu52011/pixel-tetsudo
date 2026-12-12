@@ -45,3 +45,7 @@ Production v11 job table RLS is enabled; anon and authenticated have no SELECT/I
 ## Phase 2 — API-011 / API-015 exact platform clock and evidence
 
 Exact platform plan matching now uses the existing 04:00 JST service-day clock domain (00:00–03:59 normalized to 24:00–27:59). Reject invalid minutes, hours beyond 27 and trailing text; no modulo-24 collapse. Restrict nested lookup to own keys and require dateVerified route candidates for train-specific platform attribution. Direction guide remains a separately labeled fallback. No platform values changed. Legacy ingest candidate passed Pages CI, but connector offers no secret metadata listing; production deployment is deferred until configured server credentials and source row compatibility are verified.
+
+## Phase 2 — platform regression and SVG follow-up
+
+Pages and route-search regression failures at e464d58 were caused by two old platform fixtures asserting train-specific evidence without a verified service date. Updated positive fixtures to carry date evidence and added negative assertions before verification; the production date guard is unchanged. Browser audit still reports Oedo cross-station pairs Higashi-Nakano/Kokuritsu-Kyogijo and Nishi-Shinjuku-Gochome/Shinjuku, track clearance Ueno-Okachimachi/Azabu-Juban, and Narita/Shimosa-Manzaki. Candidate adjustments add a 3-unit clearance for the two Oedo stations and permit bounded vertical-only name relocation at measured pairs; no collision tolerances changed. Pending browser verification.

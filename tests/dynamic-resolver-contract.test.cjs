@@ -509,11 +509,17 @@ test('route timetable uses scoped non-expiring direction guides only when a date
   window.PLATFORM_TRAIN_PLAN_EDITIONS.push({id:'fixture',validFrom:'2026-12-07',validTo:'2026-12-07',plans:{
     Chiyoda:{C1:{Weekday:{stops:{Nezu:[null,'09:00','9'],Hibiya:['09:12',null,'8']}}}}
   }});
+  const unverifiedPlan=await run('2026-12-07');
+  assert.equal(unverifiedPlan.times[0].platform,'1');
+  assert.equal(unverifiedPlan.times[0].platformSource,'direction');
+  const undatedChiyoda=rows.Chiyoda;
+  rows.Chiyoda=rows.Chiyoda.map(row=>({...row,_serviceDate:'2026-12-07',_timetableDateVerified:true}));
   const exact=await run('2026-12-07');
   assert.equal(exact.times[0].platform,'9');
   assert.equal(exact.connections[1].arrivalPlatform,'8');
   assert.equal(exact.connections[1].arrivalPlatformSource,'train');
   assert.equal(exact.connections[1].departurePlatform,'2');
+  rows.Chiyoda=undatedChiyoda;
   const unknown=await run('2027-01-11',segments.map(s=>s.type==='ride'?{...s,direction:0}:s));
   assert.equal(unknown.connections[1].arrivalPlatform,null);
   assert.equal(unknown.connections[1].departurePlatform,null);
@@ -554,6 +560,10 @@ test('route platforms reject candidate ranges, accept a unique dated assignment,
   window.PLATFORM_TRAIN_PLAN_EDITIONS.push({id:'single-platform-fixture',validFrom:'2026-12-07',validTo:'2026-12-07',plans:{
     TobuSkytree:{X1:{Weekday:{stops:{'Kita-Senju':[null,'09:00','4'],Asakusa:['09:10',null,'2']}}}}
   }});
+  const unverifiedPlan=await window.RouteTimetable.enrichSegments([segment],opts);
+  assert.equal(unverifiedPlan.times[0].platform,null);
+  const originalLoad=window.ODPTClient.getCachedTrainRuns;
+  window.ODPTClient.getCachedTrainRuns=(...args)=>originalLoad(...args).then(rows=>rows.map(row=>({...row,_serviceDate:opts.date,_timetableDateVerified:true})));
   const exact=await window.RouteTimetable.enrichSegments([segment],opts);
   assert.equal(exact.times[0].platform,'4');
   assert.equal(exact.times[0].arrivalPlatform,'2');

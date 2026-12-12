@@ -254,6 +254,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     if (o.isMobileView && ((geometry.isLoop && o.stationId === "Resort-Gateway") ||
         (geometry.mapFork && geometry.mapFork.kind === "tobu-skytree-hikifune-y" && o.stationId === "Oshiage")))
       clearance += 3;
+    if (geometry.isSixShapedLoop && (o.stationId === "Ueno-Okachimachi" || o.stationId === "Azabu-Juban"))
+      clearance += 3;
     var align = anchor === "middle"
       ? (side === "left" || side === "dual" || (side !== "right" &&
           o.x > Number(geometry.layoutWidth || o.svgW) / 2) ? "end" : "start")
@@ -1275,7 +1277,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
   // Try small offsets before larger ones; sub-2 CSS-pixel overlaps need
   // not move the entire station row by eight layout units.
   (verticalOnly?[0]:[0,-2,2,-4,4,-8,8,-16,16,-24,24]).forEach(function(x){
-    (verticalOnly?[0,-2,2,-4,4,-6,6,-8,8,-12,12]:[0,-2,2,-4,4,-8,8,-16,16,-24,24,-32,32]).forEach(function(y){
+    (verticalOnly?[0,-2,2,-4,4,-6,6,-8,8,-12,12,-16,16,-20,20,-24,24,-32,32,-40,40,-48,48]:[0,-2,2,-4,4,-8,8,-16,16,-24,24,-32,32]).forEach(function(y){
       var p=score(x,y);
       if(!p.valid||p.rail>start.rail||p.cross>start.cross)return;
       if(p.rail+p.cross<best.rail+best.cross||
@@ -1365,11 +1367,15 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     block.nodes.forEach(function(n){moveNode(n,p);});
     block.parts=block.parts.map(function(b){return moveBox(b,p);});
   });
-  // The measured Narita pair has only a thin vertical text intersection.
-  // If moving its complete badge stack cannot help, allow the name alone
-  // a small vertical correction without changing its horizontal alignment.
-  if(/^Narita(?:AirportBranch|AbikoBranch)?$/.test(String(lineId)))blocks.forEach(function(block){
-    if(block.stationId!=="Narita"&&block.stationId!=="Shimosa-Manzaki")return;
+  // If the whole station group cannot move safely, try a bounded vertical
+  // adjustment of the measured colliding name, retaining its horizontal lane.
+  // The browser audit identifies these pairs; all original collision checks
+  // and the fixed canvas envelope remain in force.
+  if(/^Narita(?:AirportBranch|AbikoBranch)?$/.test(String(lineId))||lineId==="Oedo")blocks.forEach(function(block){
+    var affected=lineId==="Oedo"
+      ? ["Higashi-Nakano","Kokuritsu-Kyogijo","Nishi-Shinjuku-Gochome","Shinjuku"]
+      : ["Narita","Shimosa-Manzaki"];
+    if(affected.indexOf(block.stationId)<0)return;
     block.partNodes.forEach(function(n,i){
       if(n.getAttribute("data-station-label")===null)return;
       var others=blocks.flatMap(function(b){return b.parts.filter(function(_,j){return b!==block||j!==i;});});
