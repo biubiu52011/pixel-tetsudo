@@ -325,7 +325,7 @@
     if(!resolver) return {value:null,source:null};
     var arrival=role==='arrival', station=arrival?segment.toStation:segment.fromStation;
     if(arrival && segment.arrivalLineId)segment=Object.assign({},segment,{lineId:segment.arrivalLineId,direction:segment.arrivalDirection});
-    var clock=hit && (arrival?(hit.arrivalClockConfirmed===true?hit.arr:null):hit.dep);
+    var clock=hit && hit.dateVerified===true && (arrival?(hit.arrivalClockConfirmed===true?hit.arr:null):hit.dep);
     var exact=clock && typeof resolver.resolveTrain==='function' ?
       resolver.resolveTrain(segment.lineId,hit.train,hit.calendar,date,station,clock,role):null;
     if(exact) return /^[0-9]+$/.test(String(exact)) ?

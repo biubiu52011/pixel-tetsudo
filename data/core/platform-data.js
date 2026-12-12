@@ -1957,11 +1957,15 @@ window.PlatformResolver.resolveTrain = function(lineId, number, calendar, servic
     if (!Number.isFinite(parsed.getTime()) ||
         parsed.toISOString().slice(0, 10) !== date) return null;
     var cal = String(calendar || '').split(':').pop();
-    var actual = String(clock || '').slice(0, 5);
+    var actual = String(clock || '');
     function minutes(v) {
       var m = /^([0-9]{1,2}):([0-9]{2})$/.exec(String(v || ''));
-      return m ? ((Number(m[1]) % 24) * 60 + Number(m[2])) : -1;
+      if (!m) return -1;
+      var h = Number(m[1]), min = Number(m[2]);
+      if (h > 27 || min > 59) return -1;
+      return (h < 4 ? h + 24 : h) * 60 + min;
     }
+    if (minutes(actual) < 0) return null;
     var platform = null;
     var editions = window.PLATFORM_TRAIN_PLAN_EDITIONS;
     if (!Array.isArray(editions)) return null;
@@ -1969,9 +1973,13 @@ window.PlatformResolver.resolveTrain = function(lineId, number, calendar, servic
       var edition = editions[i];
       if (!edition || !edition.plans || !edition.validFrom || !edition.validTo ||
           date < edition.validFrom || date > edition.validTo) continue;
+      var own = Object.prototype.hasOwnProperty;
+      var n = String(number || ''), st = String(station || '');
+      if (!own.call(edition.plans,lineId)) continue;
       var line = edition.plans[lineId];
-      var run = line && line[String(number || '')] && line[String(number || '')][cal];
-      var entry = run && run.stops && run.stops[String(station || '')];
+      var service = line && own.call(line,n) ? line[n] : null;
+      var run = service && own.call(service,cal) ? service[cal] : null;
+      var entry = run && run.stops && own.call(run.stops,st) ? run.stops[st] : null;
       if (!entry || entry[2] == null) continue;
       var expected = role === 'arrival' ? entry[0] : entry[1];
       if (!expected || !actual || minutes(expected) < 0 ||
