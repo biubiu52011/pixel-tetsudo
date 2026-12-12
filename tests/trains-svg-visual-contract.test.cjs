@@ -525,7 +525,8 @@ test('uniform route scale is an immutable geometry input and viewport fit report
   assert.match(rendererSource,/usesWideLayoutFallback/);
   assert.match(rendererSource,/station-transfer-destination/);
   assert.doesNotMatch(rendererSource,/spacingAndGlyphs|setAttribute\(["']textLength["']/);
-  assert.match(rendererSource,/uniform-font-size/);
+  assert.match(rendererSource,/wrapped-name/);
+  assert.doesNotMatch(rendererSource,/data-clamp-avail|uniform-font-size/);
   assert.match(rendererSource,/canvasFitReason: geometry\.canvasFitReason/);
 });
 
@@ -835,4 +836,22 @@ test('browser visual gate fails measured shrink, nonstandard fonts and collision
   const missing=summarizeFonts([{stationId:'A',units:16,cssPx:null}]);
   assert.equal(missing.unmeasured,1);
   assert.ok(evaluateScene({audit:{...audit,stationFonts:missing}}).some(v=>v.code==='incomplete-font-measurement'));
+});
+
+
+test('shared station typography wraps complete names without shrinking',()=>{
+ const begin=geometrySource.indexOf('window.StationInfoLayout = (function() {');
+ const end=geometrySource.indexOf('})();',begin);
+ const env=vm.createContext({window:{}});
+ vm.runInContext(geometrySource.slice(begin,end+5),env);
+ const model=env.window.StationInfoLayout;
+ assert.equal(model.nameFont,16);assert.equal(model.namePitch,18);assert.equal(model.nameWidth,96);
+ assert.deepEqual(Array.from(model.wrapName('東京')),['東京']);
+ for(const name of ['東京ディズニーランド・ステーション','Resort Gateway Station','도쿄디즈니랜드스테이션']){
+   const rows=Array.from(model.wrapName(name));
+   assert.ok(rows.length>1);
+   assert.equal(rows.join('').replace(/\s/g,''),name.replace(/\s/g,''));
+ }
+ assert.match(rendererSource,/iy0 \+= extraNameHeight/);
+ assert.match(geometrySource,/footprint\.below \+ extraNameHeight/);
 });

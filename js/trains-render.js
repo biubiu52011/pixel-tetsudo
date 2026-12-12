@@ -319,13 +319,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var svgW = o.svgW;
     var svgH = o.svgH;
     // 预取站名并记录字数（供占用检测估算文字宽）
-    var _fullStationName = (o.rS || function(id){ return id; })(o.stationId) || "";
-    var _disneyLoopLabel = geometry.lineId === "DisneyResortLine" && geometry.isLoop &&
-      /^(Resort-Gateway|Tokyo-Disneyland|Bayside-Station|Tokyo-DisneySea)$/.test(String(o.stationId));
-    // Map-only abbreviation: never change the canonical name or station identity.
-    var _sName = _disneyLoopLabel
-      ? _fullStationName.replace(/・ステーション$|\s+Station$/i, "") || _fullStationName
-      : _fullStationName;
+    var _sName = (o.rS || function(id){ return id; })(o.stationId) || "";
+    var nameModel = window.StationInfoLayout;
     o.labelLen = _sName.length;
     // 主线、直通延伸和支线共用此渲染器。同一物理站可能从两个
     // 几何入口到达；先按站点/坐标去重节点，再按站点或同坐标同名去重标签。
@@ -430,6 +425,10 @@ function _isTrainArtworkFailureActive(trainUid, p) {
 
     // 竖列站名和换乘徽章共享同一安全边界，窄环线至少避让
     // 既有列车侧向车道及 14 单位 PNG 的半宽。
+    var nameRows = o.labelLines || (!o.horizontalBranch && anchor !== "middle" &&
+      nameModel && typeof nameModel.wrapName === "function" ? nameModel.wrapName(_sName) : [_sName]);
+    var namePitch = nameModel && nameModel.namePitch || 18;
+    var extraNameHeight = (nameRows.length-1)*namePitch;
     var badgeLane = _stationBadgeLane(o, tx, anchor, side);
     var trackBoxes = _annotationTrackBoxes(geometry);
     var stationAnnotationBox = null;
@@ -439,12 +438,14 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       if (trackBoxes.length && window.StationInfoLayout) {
         var items = (o.transferMap || {})[o.stationId] || [];
         var plan = window.StationInfoLayout.plan(items, o.stationId, _sName, isMobileView, svgW);
-        var nameWidth = Array.from(_sName).reduce(function(w,ch) {
-          return w + (/[^\u0000-\u007f]/.test(ch) ? 16 : 10);
-        },0);
+        var nameWidth = Math.max.apply(null,nameRows.map(function(row) {
+          return Array.from(row).reduce(function(w,ch) {
+            return w + (/[^\u0000-\u007f]/.test(ch) ? 16 : 10);
+          },0);
+        }));
         var width = Math.max(nameWidth, plan.totalWidth || 0, 1);
-        var badgeTop = o.transferBelowNode ? Math.max(ty+14,o.y+14) : ty+14;
-        var bottom = Math.max(ty+9, badgeTop+plan.rows*window.StationInfoLayout.pitch);
+        var badgeTop = (o.transferBelowNode ? Math.max(ty+14,o.y+14) : ty+14) + extraNameHeight;
+        var bottom = Math.max(ty+9+extraNameHeight, badgeTop+plan.rows*window.StationInfoLayout.pitch);
         var preferred = _annotationCandidate(trackBoxes,badgeLane.edge,badgeLane.align,width,ty-9,bottom,svgW,0);
         // Keep the outside columns of loops and ordinary nearby offsets.
         // A complex straight junction may change the entire station group
@@ -471,52 +472,25 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var label = document.createElementNS(svgNS, "text");
     label.setAttribute("x", tx);
     label.setAttribute("y", ty);
-    label.setAttribute("font-size", "16");
+    label.setAttribute("font-size", String(nameModel && nameModel.nameFont || 16));
     label.setAttribute("fill", "#4A4A4A");
     label.setAttribute("text-anchor", anchor);
     // 左右侧站名垂直居中于圆点（top/bottom 保持基线在圆点上下方）
     if (o.junctionPlacement || (side !== "top" && side !== "bottom"))
       label.setAttribute("dominant-baseline", "central");
-    // Avoid track overlap by placement, never by opaque outlines.
-    var _clampAvail = anchor === "end" ? tx - 4
-      : anchor === "start" ? svgW - 2 - tx : 0;
-    if (geometry.isSixShapedLoop) {
-      if (geometry.isDualLoop6) {
-        // 文字保持在环线外侧；使用通用左右宽度限制。
-      } else if (geometry.junctionX === null || o.x >= geometry.junctionX) {
-        // 环线车站：站名区域 = 环线宽度的一半（两侧共用）。
-        var _sc6 = isMobileView ? 1.5 : 1.3;
-        var _m6r = isMobileView ? 66 : (20 * _sc6 + 12);
-        var _tw6 = 70 * _sc6;
-        var _lm6 = 8 * _sc6;
-        var _loopW6 = svgW - _lm6 - _tw6 - _m6r;
-        _clampAvail = Math.max(40, Math.floor(_loopW6 / 2) - 10);
-      } else if (side === "left") {
-        // 尾段车站（光丘方向）站名从 stubX 向右延伸到
-        // 环线左边缘。上方通用支线逻辑错误地使用 tx-4
-        // （向左留空约 31px），把所有尾段标签压缩到 40px。
-        _clampAvail = Math.max(40, Math.floor(geometry.junctionX - tx - 4));
-      }
-    }
-    // Standard loop and ordinary straight labels use the same local
-    // layout width contract; do not apply a line-specific scale.
-    if (_clampAvail > 0) label.setAttribute("data-clamp-avail", String(Math.max(40, Math.round(_clampAvail))));
-
-    // 站名。
-    var stationName = _sName;
-    var nameTspan = document.createElementNS(svgNS, "tspan");
-    if (o.labelLines) {
-      o.labelLines.forEach(function(row,i) {
-        var span = document.createElementNS(svgNS,'tspan');
-        span.setAttribute('x',tx); span.setAttribute('dy',i ? 18 : 0);
-        span.textContent = row; label.appendChild(span);
-      });
-    } else { nameTspan.textContent = stationName; label.appendChild(nameTspan); }
+    // Same font size on every line. Long names grow vertically rather
+    // than shrinking; the transfer grid starts after the last name row.
+    nameRows.forEach(function(row,i) {
+      var span = document.createElementNS(svgNS,'tspan');
+      span.setAttribute('x',tx); span.setAttribute('dy',i ? namePitch : 0);
+      span.textContent = row; label.appendChild(span);
+    });
     label.setAttribute('data-station-label',o.stationId);
-    if (_disneyLoopLabel && _sName !== _fullStationName) {
-      label.setAttribute("aria-label", _fullStationName);
-      var fullNameTitle = document.createElementNS(svgNS, "title");
-      fullNameTitle.textContent = _fullStationName;
+    if (nameRows.length>1) {
+      label.setAttribute("data-text-fit","wrapped-name");
+      label.setAttribute("aria-label",_sName);
+      var fullNameTitle = document.createElementNS(svgNS,"title");
+      fullNameTitle.textContent = _sName;
       infoGroup.appendChild(fullNameTitle);
     }
     infoGroup.appendChild(label);
@@ -558,6 +532,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       // Geometry reserves 14 units for the first-row station name.
       var iy0 = side === "top" ? o.y + 14 : ty + 14;
       if (o.transferBelowNode) iy0 = Math.max(iy0, o.y + 14);
+      if (!o.horizontalBranch) iy0 += extraNameHeight;
       if (o.horizontalBranch) {
         // Place the two-row station label above the icon grid even when the
         // branch title itself is above the horizontal rail. Shift both rows
@@ -1841,38 +1816,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         _mapWrap.appendChild(_bnEl);
       }
       _mapWrap.appendChild(svg);
-      // 将过长站名限制在可用宽度内（行业做法：
-      // 缩小，不裁剪）。挂载后运行以确保 getBBox 准确。
-      try {
-        var _clampTexts = staticLayer.querySelectorAll("text[data-clamp-avail]");
-        for (var _cI = 0; _cI < _clampTexts.length; _cI++) {
-          var _ct = _clampTexts[_cI];
-          var _av = parseFloat(_ct.getAttribute("data-clamp-avail"));
-          var _f = parseFloat(_ct.getAttribute("font-size"));
-          if (!(_av > 0 && _f > 0)) continue;
-          var _spans = _ct.querySelectorAll("tspan");
-          var _estW = 0;
-          // Estimate each line separately; concatenating multi-line labels
-          // incorrectly shrinks already-fitted names.
-          Array.prototype.forEach.call(_spans, function(span) {
-            var row = span.textContent || "";
-            var cjk = (row.match(/[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/g) || []).length;
-            _estW = Math.max(_estW, (cjk * 1.1 + (row.length - cjk) * 0.55) * _f);
-          });
-          try {
-            var _bb = _ct.getBBox();
-            var _fontsReady = !document.fonts || document.fonts.status === "loaded";
-            var _useW = _fontsReady && _bb.width > 0 ? _bb.width : _estW;
-            if (_useW <= _av) continue;
-            // Fit the lane by changing the font size uniformly, never the
-            // horizontal glyph advance. Round down so the full name fits.
-            var _nf = Math.min(_f, _f * _av / _useW);
-            _ct.setAttribute("font-size", String(Math.floor(_nf * 10) / 10));
-            _ct.setAttribute("data-text-fit", "uniform-font-size");
-          } catch (_labelFitError) { /* other station labels can still fit */ }
-        }
-      } catch (e2) { /* clamp is a best-effort readability guard */ }
-      
+      // Names already use the shared wrapped typography model. Never
+      // mutate individual font sizes after mounting.
       // Commit one stable viewport after station labels/transfer badges
       // have their final static sizes. Do NOT include the train-layer:
       // empty/loaded/timetable/realtime states must share the same L1 bounds.

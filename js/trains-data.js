@@ -963,6 +963,24 @@ window.StationInfoLayout = (function() {
     }
     return Math.ceil(width);
   }
+  // Fixed typography and a common label column. Wrap instead of reducing
+  // the glyph size. Geometry reserves the same number of rows as painting.
+  var NAME_FONT = 16, NAME_WIDTH = 96, NAME_PITCH = 18;
+  function wrapName(value) {
+    var name = String(value || ""), rows = [], row = "";
+    var tokens = name.match(/\S+\s*|\s+/gu) || [];
+    function flush() { if (row.trim()) rows.push(row.trim()); row = ""; }
+    tokens.forEach(function(token) {
+      if (row.trim() && measure(row + token.trimEnd(),NAME_FONT) > NAME_WIDTH) flush();
+      Array.from(token).forEach(function(ch) {
+        if (!row && /\s/u.test(ch)) return;
+        if (row && measure((row+ch).trimEnd(),NAME_FONT)>NAME_WIDTH) flush();
+        if (row || !/\s/u.test(ch)) row += ch;
+      });
+    });
+    flush();
+    return rows.length ? rows : [name];
+  }
   function normalizedName(value) {
     return String(value || "").replace(/[\s\u30fb・･\-‐‑–—]/g, "").toLowerCase();
   }
@@ -1096,6 +1114,7 @@ window.StationInfoLayout = (function() {
     return plan(items, stationId, stationName, !!mobile).rows;
   }
   return {icon:ICON, gap:GAP, pitch:PITCH, fontSizes:FONT, textColor:textColor,
+    nameFont:NAME_FONT, nameWidth:NAME_WIDTH, namePitch:NAME_PITCH, wrapName:wrapName,
     maxRows:maxRows, list:list, prepare:prepare, plan:plan, reservedRows:reservedRows};
 })();
 
@@ -1546,7 +1565,12 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
           typeof throughTerminalRowWidth === "number" ? throughTerminalRowWidth : undefined,
           ids[_cp] !== (typeof _mapTopTerminal !== "undefined" ? _mapTopTerminal : stations[0]),
           ids[_cp] !== (typeof _mapBottomTerminal !== "undefined" ? _mapBottomTerminal : stations[stations.length - 1]));
-        below = Math.max(below, footprint.below);
+        var model = window.StationInfoLayout;
+        var name = window.RailwayDB && window.RailwayDB.resolveStationName
+          ? window.RailwayDB.resolveStationName(ids[_cp],window.currentLang) || ids[_cp] : ids[_cp];
+        var extraNameHeight = typeof model.wrapName === "function"
+          ? (model.wrapName(name).length-1)*model.namePitch : 0;
+        below = Math.max(below, footprint.below + extraNameHeight);
         above = Math.max(above, footprint.above);
       }
       return Math.max(MIN_SP, below + above + SP_GAP);
