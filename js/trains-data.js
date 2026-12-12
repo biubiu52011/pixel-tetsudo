@@ -968,6 +968,9 @@ window.StationInfoLayout = (function() {
   // the glyph size. Geometry reserves the same number of rows as painting.
   var NAME_FONT = 16, NAME_WIDTH = 96, NAME_PITCH = 18;
   function wrapName(value) { return wrapText(value,NAME_FONT,NAME_WIDTH); }
+  function nameExtent(value) {
+    return Math.max.apply(null,wrapName(value).map(function(row){return measure(row,NAME_FONT);}));
+  }
   function wrapText(value,font,width,weight) {
     var name = String(value || ""), rows = [], row = "";
     var tokens = name.match(/\S+\s*|\s+/gu) || [];
@@ -1142,7 +1145,7 @@ window.StationInfoLayout = (function() {
     return plan(items,stationId,stationName,!!mobile).captionHeight;
   }
   return {icon:ICON, gap:GAP, pitch:PITCH, fontSizes:FONT, textColor:textColor,
-    nameFont:NAME_FONT, nameWidth:NAME_WIDTH, namePitch:NAME_PITCH, wrapName:wrapName,
+    nameFont:NAME_FONT, nameWidth:NAME_WIDTH, namePitch:NAME_PITCH, wrapName:wrapName, nameExtent:nameExtent,
     maxRows:maxRows, list:list, prepare:prepare, plan:plan, reservedRows:reservedRows,reservedCaptionHeight:reservedCaptionHeight};
 })();
 
@@ -1415,6 +1418,8 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
   }
 
   function _branchLabelLines(text) {
+    var model=window.StationInfoLayout;
+    if (model && typeof model.wrapName === "function") return model.wrapName(text);
     var lines = [], current = '';
     // Break at word boundaries where possible, then by character for long words/CJK.
     var tokens = String(text).match(/[A-Za-z0-9-]+\s*|./gu) || [];
@@ -1494,10 +1499,18 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
   // Keep extra room for wide Latin glyphs; mounted SVG fitting is still the
   // final authority and never clips natural text to this estimate.
   function _sixLoopNameWidth(name) {
+    var model=typeof window!=="undefined"&&window.StationInfoLayout;
+    if (model && typeof model.nameExtent==="function") return model.nameExtent(name);
     return Array.from(String(name || "")).reduce(function(sum,ch) {
       return sum + (/[^\u0000-\u007f]/.test(ch) ? 17.6 :
         /[MW@%]/.test(ch) ? 16 : /[ilI .,'-]/.test(ch) ? 7 : 12);
     },0);
+  }
+
+  function _wrappedRouteNameWidth(name) {
+    var model=window.StationInfoLayout;
+    return model && typeof model.nameExtent==="function"
+      ? model.nameExtent(name) : _measureRouteText(name,16);
   }
 
   function computeRouteGeometry(line, lineId, previousGeometry) {
@@ -1668,7 +1681,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
           var _bn3 = (window.RailwayDB && window.RailwayDB.resolveStationName)
             ? (window.RailwayDB.resolveStationName(_bl3.stations[_bs3], window.currentLang) || _bl3.stations[_bs3])
             : _bl3.stations[_bs3];
-          _mx6 = Math.max(_mx6, _measureRouteText(_bn3 || '',16));
+          _mx6 = Math.max(_mx6, _wrappedRouteNameWidth(_bn3 || ''));
         }
       }
       return _mx6;
@@ -1679,7 +1692,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
         var _mn = (window.RailwayDB && window.RailwayDB.resolveStationName)
           ? (window.RailwayDB.resolveStationName(stations[_mw], window.currentLang) || stations[_mw])
           : stations[_mw];
-        _mainMaxW = Math.max(_mainMaxW, _measureRouteText(_mn || '',16));
+        _mainMaxW = Math.max(_mainMaxW, _wrappedRouteNameWidth(_mn || ''));
       }
       _branchStubL = _mainMaxW + GEOM.STATION_INFO_CLEARANCE + 10; // 与主干站名边缘共用留白
       // 成田有一条较长的并行我孫子支线：在两列之间
@@ -1703,7 +1716,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       ordered.filter(function(s) { return !junction || s !== junction.station; }).forEach(function(s,i) {
         var name = window.RailwayDB && window.RailwayDB.resolveStationName ? window.RailwayDB.resolveStationName(s,window.currentLang) || s : s;
         var rows = _branchLabelLines(name);
-        var width = Math.max.apply(null, rows.map(function(row) { return _measureRouteText(row,16); }));
+        var width = _wrappedRouteNameWidth(name);
         labels[s] = { lines: rows, above: i % 2 === 0, width: width };
         var transferItems = transferMap[s] || [];
         var transferRows = window.StationInfoLayout.reservedRows(
@@ -1976,19 +1989,25 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
         _chipPitch(_leftSeq.map(function(si) { return stations[si]; })));
       var _columnCount = Math.max(_rightCount, _leftCount);
       var _loopStep = Math.max(_pitch, loopRectH / _columnCount);
-      rectH = _loopStep * _columnCount;
+      // Keep the same station interval on both columns. A half-step
+      // alone cannot contain the last station's complete multiline name,
+      // transfer grid and captions before the horizontal rail corridor.
+      var _loopEndIds = [_rightSeq[_rightSeq.length-1],_leftSeq[_leftSeq.length-1]]
+        .filter(function(i){return i!=null;}).map(function(i){return stations[i];});
+      var _loopEndPad = Math.max(_loopStep / 2, _chipPitch(_loopEndIds) + 6);
+      rectH = _loopStep * (_columnCount - 1) + 2 * _loopEndPad;
       halfH = rectH / 2;
       if (rectH > loopRectH) {
         svgH = rectH + (_isMobileView() ? 150 : 160);
         cy = svgH / 2;
       }
       for (var ri = 0; ri < _rightSeq.length; ri++) {
-        var _tR = (ri + 0.5 + (_columnCount - _rightCount) / 2) / _columnCount;
+        var _tR = (_loopEndPad + (ri + (_columnCount - _rightCount) / 2)*_loopStep) / rectH;
         var _sourceRi = _rightSeq[ri];
         loopPts[_sourceRi] = { x: cx + halfW, y: cy - halfH + _tR * rectH, side: "right", stationId: stations[_sourceRi], _loopPos: rectW + _tR * rectH };
       }
       for (var li = 0; li < _leftSeq.length; li++) {
-        var _tL = (li + 0.5 + (_columnCount - _leftCount) / 2) / _columnCount;
+        var _tL = (_loopEndPad + (li + (_columnCount - _leftCount) / 2)*_loopStep) / rectH;
         var _sourceLi = _leftSeq[li];
         loopPts[_sourceLi] = { x: cx - halfW, y: cy - halfH + _tL * rectH, side: "left", stationId: stations[_sourceLi], _loopPos: 2 * rectW + rectH + (1 - _tL) * rectH };
       }

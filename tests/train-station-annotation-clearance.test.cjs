@@ -321,6 +321,15 @@ test('六字形环线按字形宽度估算，保留全角及宽拉丁字符',()=
  const ctx={};vm.runInNewContext(geometry.slice(start,end)+'\nthis.width=_sixLoopNameWidth;',ctx);
  assert.ok(ctx.width('Shinjuku-Nishiguchi')< 'Shinjuku-Nishiguchi'.length*17.6);
  assert.equal(ctx.width('新宿'),35.2);assert.equal(ctx.width('MW'),32);assert.equal(ctx.width(''),0);
+ const layoutStart=geometry.indexOf('window.StationInfoLayout = (function() {');
+ const layoutEnd=geometry.indexOf('})();',layoutStart);
+ const mounted={window:{}};
+ vm.runInNewContext(geometry.slice(layoutStart,layoutEnd+5)+'\n'+geometry.slice(start,end)+'\nthis.width=_sixLoopNameWidth;',mounted);
+ const name='Nishi-Shinjuku-Gochome';
+ const model=mounted.window.StationInfoLayout;
+ assert.equal(mounted.width(name),model.nameExtent(name));
+ assert.ok(mounted.width(name)<=model.nameWidth);
+ assert.equal(mounted.width('新宿'),32);
 });
 function measuredInset(parts,others,tracks,width){
  const start=render.indexOf('  function _chooseAnnotationInset('),end=render.indexOf('  function _relocateMeasuredAnnotations(',start);

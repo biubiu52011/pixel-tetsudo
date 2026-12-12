@@ -864,3 +864,30 @@ test('shared station typography wraps complete names without shrinking',()=>{
  assert.match(rendererSource,/iy0 \+= extraNameHeight/);
  assert.match(geometrySource,/footprint\.below \+ extraNameHeight \+ captionHeight/);
 });
+
+
+test('ordinary loop end rails reserve full station stack without changing equal station pitch',()=>{
+ const start=geometrySource.indexOf('      var _pitch = Math.max(_chipPitch(_rightSeq');
+ const end=geometrySource.indexOf('      var perimeter = 2 * (rectW + rectH);',start);
+ assert.ok(start>=0&&end>start);
+ for(const [right,left] of [[3,3],[3,2],[2,2]]){
+  const stations=Array.from({length:right+left},(_,i)=>'S'+i);
+  const ctx=vm.createContext({stations,_rightCount:right,_leftCount:left,
+   _rightSeq:Array.from({length:right},(_,i)=>i),
+   _leftSeq:Array.from({length:left},(_,i)=>right+i),
+   _chipPitch:()=>116,loopRectH:210,rectW:63,rectH:210,
+   halfH:105,halfW:31.5,cx:186,cy:165,svgH:330,loopPts:[],_isMobileView:()=>true});
+  vm.runInContext(geometrySource.slice(start,end)+'\nthis.pitch=_loopStep;this.pad=_loopEndPad;',ctx);
+  assert.ok(ctx.pad>=122);
+  const top=ctx.cy-ctx.halfH,bottom=ctx.cy+ctx.halfH;
+  for(const seq of [ctx._rightSeq,ctx._leftSeq]){
+   for(let i=1;i<seq.length;i++)assert.ok(Math.abs(ctx.loopPts[seq[i]].y-ctx.loopPts[seq[i-1]].y-ctx.pitch)<1e-6);
+   assert.ok(ctx.loopPts[seq[0]].y-top>=ctx.pad-1e-6);
+   assert.ok(bottom-ctx.loopPts[seq[seq.length-1]].y>=ctx.pad-1e-6);
+  }
+  for(const pt of ctx.loopPts){
+   const expected=pt.side==='right'?ctx.rectW+pt.y-top:2*ctx.rectW+ctx.rectH+bottom-pt.y;
+   assert.ok(Math.abs(pt._loopPos-expected)<1e-6,'train perimeter coordinate matches painted station');
+  }
+ }
+});
