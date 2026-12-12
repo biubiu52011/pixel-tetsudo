@@ -249,3 +249,32 @@ test('Oedo dated timetable must follow the chosen ordered stations, not just end
  assert.equal(p.complete,true);assert.equal(p.departure,'12:10');
  assert.equal((await route(()=>Promise.resolve([wrong,old])).enrichSegments([ride],options)).complete,false);
 });
+
+test('recommendation considers premium cost without altering fastest or fewest-transfer mode',()=>{
+ const window={};vm.runInNewContext(fs.readFileSync('js/route-search.js','utf8'),{window,console});
+ vm.runInNewContext(fs.readFileSync('js/search-ui.js','utf8'),{window,document:{readyState:'loading',addEventListener(){}},Date});
+ const cmp=window.SearchUI.compareJourneys;
+ const entry=(lineId,type,arrival)=>({route:{routeSegments:[{type:'ride',lineId}],durationMin:arrival-720},
+   schedule:{complete:true,serviceDateVerified:true,arrivalClockConfirmed:true,serviceDate:'2026-12-07',
+     departureMinute:720,arrivalMinute:arrival,times:{0:{dateVerified:true,trainType:type}}}});
+ const local=entry('Keio','odpt.TrainType:Keio.LimitedExpress',750);
+ const paid=entry('TokaidoShinkansen','',745);
+ assert.ok(cmp(local,paid,'combo',false)<0);
+ assert.ok(cmp(paid,local,'duration',false)<0);
+ assert.ok(cmp(paid,local,'transfers',false)<0);
+ assert.ok(cmp(entry('TokaidoShinkansen','',730),local,'combo',false)<0);
+ assert.equal(window.RouteSearch.premiumRide({type:'ride',lineId:'Keikyu'},{dateVerified:true,trainType:'odpt.TrainType:Keikyu.LimitedExpress'}),false);
+ assert.equal(window.RouteSearch.premiumRide({type:'ride',lineId:'Odakyu'},{dateVerified:true,trainType:'odpt.TrainType:Odakyu.LimitedExpress'}),true);
+});
+test('same shared railway retains later ordinary train in recommendation mode',async()=>{
+ const window={RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]}},RailwayDB:{getLine:()=>({})}};
+ vm.runInNewContext(fs.readFileSync('js/route-search.js','utf8'),{window,console});
+ const dated={_timetableDateVerified:true};
+ const fast=row([dep('O','12:01'),arr('D','12:20')],{...dated,'odpt:trainNumber':'P','odpt:trainType':'odpt.TrainType:Odakyu.LimitedExpress'});
+ const free=row([dep('O','12:03'),arr('D','12:25')],{...dated,'odpt:trainNumber':'F','odpt:trainType':'odpt.TrainType:Odakyu.RapidExpress'});
+ window.ODPTClient={getCachedTrainRuns:()=>Promise.resolve([fast,free])};
+ vm.runInNewContext(routeCode,{window,Date,console});
+ const api=window.RouteTimetable;
+ assert.equal((await api.enrichSegments([seg],{...options,routeMode:'combo'})).arrival,'12:25');
+ assert.equal((await api.enrichSegments([seg],{...options,routeMode:'duration'})).arrival,'12:20');
+});

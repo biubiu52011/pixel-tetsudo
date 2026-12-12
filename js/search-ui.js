@@ -16,6 +16,54 @@
     var day=Date.parse(schedule.serviceDate+'T00:00:00Z');
     return Number.isFinite(n)&&Number.isFinite(day)?day/60000+n:null;
   }
+  // Generalized cost is separate from the published journey clock.
+  function recommendationCost(entry){
+    var schedule=entry.schedule||{}, segments=entry.route.routeSegments||[];
+    var extra=actualTransfers(entry)*8, api=window.RouteSearch;
+    segments.forEach(function(seg,i){
+      var c=(schedule.connections||{})[i];
+      if(seg.type==='transfer'&&!(c&&c.through)){
+        // Actual arrival already includes walk/wait once. Add only the
+        // additional disutility; unknown durations are not invented.
+        var walk=c?c.walk:seg.walkingDuration;
+        if(Number.isFinite(walk)&&walk>0)extra+=walk;
+        if(c&&Number.isFinite(c.wait)&&c.wait>0)extra+=c.wait*0.5;
+      }
+    });
+    if(Number.isFinite(schedule.initialWait)&&schedule.initialWait>0)extra+=schedule.initialWait*0.5;
+    var paid=0;
+    segments.forEach(function(seg,i){
+      if(api&&api.premiumRide&&api.premiumRide(seg,(schedule.times||{})[i])&&
+        !(schedule.connections&&schedule.connections[i-1]&&schedule.connections[i-1].through))paid++;
+    });
+    // Only published supplements are monetary evidence; unknown premium
+    // fares get a modest policy cost, never a fabricated yen amount.
+    var f=entry._publishedFare;
+    var supplement=f&&Array.isArray(f.items)?f.items.reduce(function(n,x){
+      return n+(Number.isFinite(x.supplement)&&x.supplement>0?x.supplement:0);
+    },0):0;
+    extra+=Math.max(paid*12,supplement/100);
+    return extra+(entry._detourCost||0);
+  }
+  function annotateRecommendationCosts(entries){
+    var api=window.RouteSearch, fare=window.FareEstimator;
+    var eligible=entries.filter(function(e){return e.schedule&&e.schedule.complete&&
+      e.schedule.serviceDateVerified===true&&e.schedule.arrivalClockConfirmed===true;});
+    eligible.forEach(function(e){
+      e._geometry=api&&api.routeGeometry?api.routeGeometry(e.route):null;
+      e._publishedFare=fare&&fare.publishedFare?fare.publishedFare(e.route.routeSegments,e.schedule):null;
+    });
+    var lengths=eligible.filter(function(e){return e._geometry&&!e._geometry.repeated;}).map(function(e){return e._geometry.km;});
+    var shortest=lengths.length?Math.min.apply(null,lengths):null;
+    eligible.forEach(function(e){
+      var g=e._geometry;
+      e._detourCost=0;
+      if(!g)return;
+      if(g.repeated)e._detourCost+=8;
+      if(shortest&&g.km>shortest*1.4&&g.km-shortest>=5)
+        e._detourCost+=Math.min(15,5+(g.km-shortest)*0.25);
+    });
+  }
   function compareJourneys(a,b,mode,arrive){
     var aa=a.schedule||{},bb=b.schedule||{};
     function tier(s){
@@ -29,7 +77,7 @@
     if(aq){
       var ac=datedMinute(aa,arrive?'departure':'arrival'),bc=datedMinute(bb,arrive?'departure':'arrival');
       if(ac!==null&&bc!==null){
-        var delta=(arrive?bc-ac:ac-bc)+(mode==='combo'?(at-bt)*5:0);
+        var delta=(arrive?bc-ac:ac-bc)+(mode==='combo'?recommendationCost(a)-recommendationCost(b):0);
         if(delta)return delta;
       }else if(ac!==null||bc!==null)return ac!==null?-1:1;
       if(Number.isFinite(aa.durationMin)&&Number.isFinite(bb.durationMin)&&aa.durationMin!==bb.durationMin)
@@ -590,6 +638,7 @@
         if(generation!==self._renderGeneration)return [];
         var mode=self.currentMode,arrive=timeOptions.mode==='arrive';
         entries.forEach(function(e,i){e._originalRank=i;});
+        if(mode==='combo')annotateRecommendationCosts(entries);
         entries.sort(function(a,b){return compareJourneys(a,b,mode,arrive);});
         var visible=entries.filter(function(e){return !e.route.serviceOnly||
           (e.schedule.complete&&e.schedule.serviceDateVerified===true&&e.schedule.arrivalClockConfirmed===true);}).slice(0,5);
@@ -1011,6 +1060,7 @@
               })).then(function(reports) {
                 if (renderGeneration!==_rtSelf._renderGeneration) return;
                 var matched=reports.filter(function(item){return item && item.schedule.complete;});
+                if(_rtSelf.currentMode==='combo')annotateRecommendationCosts(matched);
                 matched.sort(function(a,b){
                   return compareJourneys(a,b,_rtSelf.currentMode,result.timeOptions&&result.timeOptions.mode==='arrive');
                 });

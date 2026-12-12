@@ -70,3 +70,19 @@ test('东京赤坂和富士急行赤坂保持独立车站与线路成员索引',
   const window={};vm.runInNewContext(fs.readFileSync('data/core/railway-data.file.js','utf8'),{window});
   check(window.RAILWAY_DATA);
 });
+
+test('ordinary network candidate survives parallel premium corridors',()=>{
+ const api=network({TokaidoShinkansen:{stations:['O','D'],durations:[2]},
+   TohokuShinkansen:{stations:['O','D'],durations:[3]},
+   LocalA:{stations:['O','J'],durations:[9]},LocalB:{stations:['J','D'],durations:[9]}});
+ assert.ok(api.findRouteCandidates('O','D','combo',8).some(r=>r.routeSegments.filter(s=>s.type==='ride').map(s=>s.lineId).join(',')==='LocalA,LocalB'));
+});
+test('geometry compares ordered rail segments and does not guess missing path',()=>{
+ const api=network({A:{stations:['O','J','D']},B:{stations:['J','O','K']}});
+ const route=api.findRoute('O','D','combo');
+ assert.ok(api.routeGeometry(route).km>0);
+ assert.equal(api.routeGeometry(route).repeated,false);
+ assert.equal(api.routeGeometry({routeSegments:[{type:'ride',lineId:'Missing',fromStation:'O',toStation:'D'}]}),null);
+ const loop={routeSegments:[{type:'ride',lineId:'A',fromStation:'O',toStation:'J'},{type:'ride',lineId:'B',fromStation:'J',toStation:'K'}]};
+ assert.equal(api.routeGeometry(loop).repeated,true);
+});

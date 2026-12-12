@@ -456,7 +456,7 @@
       });
       // Dynamic programming retains alternate train choices; greedy boarding can miss a later express or feasible transfer.
       var reverse=ctx.mode==='arrive', mode=options&&options.routeMode,
-        states=[{cursor:ctx.minute+(reverse?-endWalk:startWalk),hits:[],unverified:0,changes:0}], order=rides.map(function(_,i){return i;});
+        states=[{cursor:ctx.minute+(reverse?-endWalk:startWalk),hits:[],unverified:0,changes:0,premium:0}], order=rides.map(function(_,i){return i;});
       function quality(a,b){
         if(a.unverified!==b.unverified)return a.unverified-b.unverified;
         var lastA=a.hits[rides.length-1],lastB=b.hits[rides.length-1];
@@ -481,9 +481,13 @@
             var feasible=reverse ? hit.arrMin+gap<=state.cursor : hit.depMin>=state.cursor+gap;
             if(!feasible)return;
             var hits=state.hits.slice();hits[i]=hit;
+            var api=window.RouteSearch;
+            var paid=api&&api.premiumRide&&api.premiumRide(rides[i].seg,hit);
+            var neighborPaid=neighbor&&api&&api.premiumRide&&api.premiumRide(rides[reverse?i+1:i-1].seg,neighbor);
             var candidate={cursor:reverse?hit.depMin:hit.arrMin,hits:hits,
-              unverified:state.unverified+(hit.dateVerified?0:1),changes:state.changes+(neighbor&&!same?1:0)};
-            if(!best||(quality(candidate,best)||(mode==='combo'?candidate.changes-best.changes:0)||
+              unverified:state.unverified+(hit.dateVerified?0:1),changes:state.changes+(neighbor&&!same?1:0),
+              premium:state.premium+(paid&&(!same||!neighborPaid)?12:0)};
+            if(!best||(quality(candidate,best)||(mode==='combo'?(candidate.changes-best.changes)*8+candidate.premium-best.premium:0)||
               tie(candidate,best)||candidate.changes-best.changes)<0)best=candidate;
           });
           if(best)next.push(best);
@@ -491,7 +495,7 @@
         states=next;
       });
       states.sort(function(a,b){
-        return quality(a,b)||((reverse?b.cursor-a.cursor:a.cursor-b.cursor)+(mode==='combo'?(a.changes-b.changes)*5:0))||
+        return quality(a,b)||((reverse?b.cursor-a.cursor:a.cursor-b.cursor)+(mode==='combo'?(a.changes-b.changes)*8+a.premium-b.premium:0))||
           tie(a,b)||a.changes-b.changes;
       });
       if(!states.length) {

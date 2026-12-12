@@ -799,6 +799,51 @@
   
   // Enumerate several reasonable topology alternatives with the same route
   // engine. A blocked line is temporary and never changes canonical topology.
+  // Dedicated premium lines are separate graph members; shared tracks must
+  // remain searchable because their ordinary and paid services coexist.
+  function dedicatedPremiumLine(id) {
+    return /shinkansen|skyliner|naritaexpress/i.test(String(id||''));
+  }
+
+  // Use exact operator-scoped paid train types, not a generic "LimitedExpress"
+  // or "Liner" match (Keio/Keisei/Keikyu/Tokyu limited expresses and F-Liner are free).
+  function premiumRide(seg,hit) {
+    if (!seg || seg.type!=='ride') return false;
+    if ([seg.lineId,...(seg.sourceLineIds||[])].some(dedicatedPremiumLine)) return true;
+    if (!hit || hit.dateVerified!==true) return false;
+    return /^odpt\.TrainType:(?:(?:JR-East|Odakyu|Seibu|Tobu)\.LimitedExpress|Keisei\.(?:Skyliner|MorningLiner|EveningLiner)|Keikyu\.(?:MorningWing|EveningWing)|Keio\.KeioLiner|Seibu\.(?:HaijimaLiner|S-TRAIN)|(?:Tokyu|TokyoMetro)\.S-TRAIN|(?:Tobu|TokyoMetro)\.TH-LINER|Tobu\.TJ-Liner|JR-East\.NaritaExpress)$/.test(hit.trainType||'');
+  }
+
+  // Compare only complete coordinate paths. Straight-line OD distance is
+  // never used as the baseline; circular and merged services retain order.
+  function routeGeometry(route) {
+    const layer=buildLayerGraph(), coords=layer.stationCoords;
+    let km=0, previous=null, repeated=false, rideCount=0;
+    const visited=new Set();
+    for(const seg of route.routeSegments||[]){
+      if(seg.type!=='ride')continue;
+      rideCount++;
+      const meta=layer.lineMeta[seg.lineId];
+      let path=seg.servicePath||seg.stationPath;
+      if(!path){
+        if(!meta||meta.serviceSequence!==null)return null;
+        const x=meta.positions.get(seg.fromStation),y=meta.positions.get(seg.toStation);
+        if(x==null||y==null||x===y)return null;
+        path=meta.stations.slice(Math.min(x,y),Math.max(x,y)+1);
+        if(x>y)path.reverse();
+      }
+      if(path.length<2||path[0]!==seg.fromStation||path[path.length-1]!==seg.toStation)return null;
+      for(let i=0;i<path.length;i++){
+        const id=path[i],point=_pointFromCanonicalCoords(coords[id]);
+        if(!point)return null;
+        if(i)km+=_geographicDistanceKm(previous,point);
+        if((i||id!==previous?.id)&&visited.has(id))repeated=true;
+        visited.add(id);previous={...point,id};
+      }
+    }
+    return rideCount&&km>0?{km,repeated:repeated&&rideCount>1}:null;
+  }
+
   function findRouteCandidates(from,to,mode,limit) {
     // Deep schedule retries may inspect more topological alternatives than
     // the initial eight; only the selected routes are rendered.
@@ -832,6 +877,10 @@
       if(Number.isFinite(cost)&&cost>0)direct.push({path:[a,b],durationMin:cost,segments:Math.abs(y-x),
         lineInfo:info,mode:mode||'combo',routeSegments:buildRouteSegments({lineInfo:info})});
     });
+    // Reserve an ordinary-network candidate before individual line probes.
+    // Do not remove a shared railway just because it also carries paid trains.
+    var premiumLines=Object.keys(layer.lineMeta).filter(dedicatedPremiumLine);
+    if(premiumLines.length&&cap>=4)add(findRoute(from,to,mode,premiumLines));
     direct.sort(function(x,y){return x.durationMin-y.durationMin;}).forEach(add);
     var probes=0;
     while(pending.length&&routes.length<cap&&probes<(deep?18:12)){
@@ -948,6 +997,8 @@
   // 公共 API.
   window.RouteSearch = {
     findRoute: findRoute,
+    premiumRide: premiumRide,
+    routeGeometry: routeGeometry,
     findRouteCandidates: findRouteCandidates,
     findDirectServiceCandidates: findDirectServiceCandidates,
     expandThroughServiceCandidates: expandThroughServiceCandidates,
