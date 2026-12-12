@@ -1298,9 +1298,22 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     return best;
   }
 
+  // Preserve the existing horizontal envelope, but allow annotation
+  // groups to use the route's already reserved vertical space. This
+  // cannot make a fixed-width route wider or move a station/track.
+  function _annotationRelocationBounds(parts,layoutHeight) {
+    var top=Math.min.apply(null,parts.map(function(b){return b.top;}));
+    var bottom=Math.max.apply(null,parts.map(function(b){return b.bottom;}));
+    var height=Number(layoutHeight);
+    return {left:Math.min.apply(null,parts.map(function(b){return b.left;})),
+      right:Math.max.apply(null,parts.map(function(b){return b.right;})),
+      top:Math.min(0,top),bottom:Number.isFinite(height)&&height>0?Math.max(bottom,height):bottom};
+  }
+
   function _relocateMeasuredAnnotations(svg,geometry,lineId) {
-  // Enable the six measured line families, never unmeasured ordinary routes.
-  if(!geometry.isSixShapedLoop&&!/^(Narita|NaritaAirportBranch|NaritaAbikoBranch|Yamanote|Fukutoshin|Yurakucho)$/.test(String(lineId))&&
+  // All ordinary loops use the same measured collision correction,
+  // including Disney. Retain the validated junction/straight families.
+  if(!geometry.isLoop&&!geometry.isSixShapedLoop&&!/^(Narita|NaritaAirportBranch|NaritaAbikoBranch|Yamanote|Fukutoshin|Yurakucho)$/.test(String(lineId))&&
       !(geometry.mapFork&&geometry.mapFork.kind==="tobu-skytree-hikifune-y"))return;
   if(document.fonts&&document.fonts.status!=="loaded")return;
   var info=svg.querySelector(".station-info-layer"),matrix=info&&info.getScreenCTM();
@@ -1322,9 +1335,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
   }catch(_measurementError){return;}
   var all=blocks.flatMap(function(b){return b.parts;});
   if(!all.length)return;
-  // Never increase the already-measured annotation envelope, which could
-  // cause more whole-map scaling. Leave unresolved cases visible to audit.
-  var bounds={left:Math.min.apply(null,all.map(function(b){return b.left;})),right:Math.max.apply(null,all.map(function(b){return b.right;})),top:Math.min.apply(null,all.map(function(b){return b.top;})),bottom:Math.max.apply(null,all.map(function(b){return b.bottom;}))};
+  // Width stays fixed. Use spare vertical geometry for clearance rather
+  // than shrinking text or requiring a larger horizontal envelope.
+  var bounds=_annotationRelocationBounds(all,geometry.layoutHeight);
   var tracks=_annotationTrackBoxes(geometry);
   if(!tracks.length)return;
   function moveNode(n,p){

@@ -343,3 +343,22 @@ test('外溢整组向内收窄，不进入列车车道或其他注记',()=>{
  assert.equal(measuredInset([screenBox(-20,100,30,116)],[screenBox(30,100,60,116)],[],330),0);
  assert.equal(measuredInset([screenBox(-20,100,350,116)],[],[],330),0);
 });
+
+
+test('实测注记避让允许使用已有纵向空间，但不增加横向占用',()=>{
+ const start=render.indexOf('  function _chooseMeasuredAnnotationOffset(');
+ const end=render.indexOf('  function _relocateMeasuredAnnotations(',start);
+ const ctx={};vm.runInNewContext(render.slice(start,end)+'\nthis.choose=_chooseMeasuredAnnotationOffset;this.bounds=_annotationRelocationBounds;',ctx);
+ const parts=[screenBox(80,100,120,116)];
+ const tracks=[screenBox(60,90,140,114)];
+ const old=screenBox(80,100,120,116);
+ const blocked=ctx.choose(parts,[],tracks,old);
+ assert.equal(blocked.rail,1);
+ const bounds=ctx.bounds(parts,300);
+ assert.equal(bounds.left,80);assert.equal(bounds.right,120);
+ assert.equal(bounds.top,0);assert.equal(bounds.bottom,300);
+ const safe=ctx.choose(parts,[],tracks,bounds);
+ assert.equal(safe.rail,0);assert.equal(safe.x,0);assert.ok(safe.y>=14);
+ assert.equal(ctx.bounds(parts,100).bottom,116);
+ assert.match(render,/if\(!geometry\.isLoop&&!geometry\.isSixShapedLoop/);
+});

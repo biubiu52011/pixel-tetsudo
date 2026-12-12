@@ -122,7 +122,11 @@ async function main(){
    minStationFontCssPx:minFonts.length?Math.min(...minFonts):null,
    nonstandardStationLabels:a.reduce((n,v)=>n+(v.stationFonts?.nonstandardUnits||0),0),
    smallStationLabels:a.reduce((n,v)=>n+(v.stationFonts?.belowMinimum||0),0),
-   widestScene:worst?{lang:worst.lang,view:worst.view,extrema:worst.audit.footprintExtrema}:null,violationCounts}];
+   widestScene:worst?{lang:worst.lang,view:worst.view,extrema:worst.audit.footprintExtrema}:null,
+   collisionScenes:cases.filter(r=>r.audit?.staticAnnotations?.examples?.length).map(r=>({
+    lang:r.lang,view:r.view,examples:r.audit.staticAnnotations.examples.slice(0,4),
+    examplesTruncated:r.audit.staticAnnotations.examples.length>4||r.audit.staticAnnotations.examplesTruncated
+   })),violationCounts}];
  }));
  const failed=rows.filter(r=>r.violations.length>0).length;
  console.log(JSON.stringify({expected,measured:valid.length,errors:rows.length-valid.length,
