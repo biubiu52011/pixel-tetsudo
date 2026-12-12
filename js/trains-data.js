@@ -1118,7 +1118,6 @@ window.TrainsConfig = {
     // All other widths are private layout coordinates, not viewport widths.
     CANVAS_WIDTH: 420,
     CANVAS_GUTTER: 24,
-    CANVAS_MAX_CONTENT_SCALE: 1.2,
     BRANCH_COL_W: 96,
     BRANCH_STUB: 20,
     MAIN_BASE_W_MOBILE: 410,
@@ -2238,8 +2237,8 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     // 普通线利用既有横向留白，不以缩小全图换取车道宽度。
     var canvasGutterX = !isLoop && !isSixShapedLoop ? GEOM.STRAIGHT_CANVAS_GUTTER_X : GEOM.CANVAS_GUTTER;
     var canvasInnerWidth = GEOM.CANVAS_WIDTH - canvasGutterX * 2;
-    var contentScale = Math.min(GEOM.CANVAS_MAX_CONTENT_SCALE,
-      canvasInnerWidth / layoutWidth);
+    // Fill the available canvas; the measured static footprint still caps overflow.
+    var contentScale = canvasInnerWidth / layoutWidth;
     var contentOffsetX = (GEOM.CANVAS_WIDTH - layoutWidth * contentScale) / 2;
     var contentOffsetY = GEOM.CANVAS_GUTTER;
     svgW = GEOM.CANVAS_WIDTH;
