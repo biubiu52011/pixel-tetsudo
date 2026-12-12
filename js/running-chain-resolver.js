@@ -253,6 +253,7 @@
   // 实时 ODPT 记录常常没有这些字段，因此不能在这里编造。
   function scheduledMatchKey(lineId, position){
     if(!lineId || !position) return "";
+    if(/^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(position.trainNumberKind||""))) return "";
     var num=String(position.trainNumber || "").trim();
     var date=String(position.serviceDate || "").slice(0,10);
     var dir=String(position.railDirection || "").split(/[:.]/).pop().trim();

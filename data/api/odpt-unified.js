@@ -1474,15 +1474,18 @@
     }
     function _mergeGtfsTripUpdates(positions, updates) {
         if (!Array.isArray(positions) || !Array.isArray(updates) || !updates.length) return positions || [];
-        var byTrip = Object.create(null), byScopedNumber = Object.create(null), byNumber = Object.create(null);
-        var byScopedOperation = Object.create(null), byScopedVehicle = Object.create(null);
-        // Subway feeds reuse service numbers across runs. For those feeds
-        // index exact full railway+trip identity, and mark duplicates ambiguous.
-        var subwayTrips=Object.create(null),subwayNumbers=Object.create(null);
+        // Scope identifiers to the complete source railway, not the short
+        // suffix or a global number. Duplicate keys remain ambiguous.
+        var byTrip = Object.create(null), byScopedNumber = Object.create(null);
         function uniquePut(index,key,row){
             if(!key)return;
             if(Object.prototype.hasOwnProperty.call(index,key))index[key]=null;
             else index[key]=row;
+        }
+        function sourceNumber(row) {
+            var kind=String(row["gtfs:trainNumberKind"]||"");
+            return /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(kind)
+                ? "" : String(row["odpt:trainNumber"]||"");
         }
         updates.forEach(function(update) {
             if (update["gtfs:tripUpdateTimestampKind"]) {
@@ -1493,42 +1496,26 @@
                     !Number.isFinite(expires) || observed > now + 60000 || expires < now || expires < observed) return;
             }
             var sourceRailway=String(update["odpt:railway"]||"");
-            if(/^odpt\.Railway:(?:Toei|YokohamaMunicipal)\./.test(sourceRailway)){
-                var st=String(update["gtfs:tripId"]||""),sn=String(update["odpt:trainNumber"]||"");
-                if(st)uniquePut(subwayTrips,sourceRailway+"::"+st,update);
-                if(sn)uniquePut(subwayNumbers,sourceRailway+"::"+sn,update);
-            }
-            var tripId = String(update["gtfs:tripId"] || ""), number = String(update["odpt:trainNumber"] || "");
-            var railway = String(update["odpt:railway"] || "").split(".").pop();
-            var operation = String(update["odpt:operationCode"] || ""), vehicle = String(update["gtfs:vehicleId"] || update.vehicleCarNumber || "");
-            if (tripId) byTrip[tripId] = update;
-            if (number && railway) byScopedNumber[railway + "::" + number] = update;
-            if (number && !byNumber[number]) byNumber[number] = update;
-            else if (number) byNumber[number] = null;
-            if (operation && railway) byScopedOperation[railway + "::" + operation] = update;
-            if (vehicle && railway) byScopedVehicle[railway + "::" + vehicle] = update;
+            if(!sourceRailway)return;
+            var tripId=String(update["gtfs:tripId"]||""),number=sourceNumber(update);
+            if(tripId)uniquePut(byTrip,sourceRailway+"::"+tripId,update);
+            if(number)uniquePut(byScopedNumber,sourceRailway+"::"+number,update);
         });
         return positions.map(function(position) {
-            var tripId = String(position["gtfs:tripId"] || ""), number = String(position["odpt:trainNumber"] || "");
-            var railway = String(position["odpt:railway"] || "").split(".").pop();
-            var operation = String(position["odpt:operationCode"] || ""), vehicle = String(position["gtfs:vehicleId"] || position.vehicleCarNumber || "");
-            var update = (tripId && byTrip[tripId]) || (number && byScopedNumber[railway + "::" + number]) ||
-                (operation && byScopedOperation[railway + "::" + operation]) ||
-                (vehicle && byScopedVehicle[railway + "::" + vehicle]) ||
-                (number && byNumber[number]);
             var sourceRailway=String(position["odpt:railway"]||"");
-            if(/^odpt\.Railway:(?:Toei|YokohamaMunicipal)\./.test(sourceRailway)){
-                // Only identical trip IDs may join when both are available.
-                // A missing trip ID may use a unique full number on the same railway.
-                update=(tripId&&subwayTrips[sourceRailway+"::"+tripId])||null;
-                if(!update&&number){
-                    var sameNumber=subwayNumbers[sourceRailway+"::"+number];
-                    if(sameNumber&&(!tripId||!sameNumber["gtfs:tripId"]))update=sameNumber;
-                }
-                if(update){
-                    var expires=Date.parse(update["gtfs:tripUpdateValidUntil"]||"");
-                    if(isFinite(expires)&&expires<Date.now())update=null;
-                }
+            if(!sourceRailway)return position;
+            var tripId=String(position["gtfs:tripId"]||""),number=sourceNumber(position);
+            var tripKey=sourceRailway+"::"+tripId;
+            var update=tripId&&byTrip[tripKey]||null;
+            // Explicit conflicting trip IDs (or an ambiguous exact key)
+            // cannot be repaired by an operation, vehicle or number match.
+            if(!update&&number&&(!tripId||!Object.prototype.hasOwnProperty.call(byTrip,tripKey))){
+                var sameNumber=byScopedNumber[sourceRailway+"::"+number];
+                if(sameNumber&&(!tripId||!sameNumber["gtfs:tripId"]))update=sameNumber;
+            }
+            if(update){
+                var expires=Date.parse(update["gtfs:tripUpdateValidUntil"]||"");
+                if(isFinite(expires)&&expires<Date.now())update=null;
             }
             if (!update) return position;
             if (update["odpt:destinationStation"] && update["odpt:destinationStation"].length) position["odpt:destinationStation"] = update["odpt:destinationStation"];

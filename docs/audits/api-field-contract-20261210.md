@@ -29,3 +29,7 @@ The previous fallback-number guard failed isolated selector VM tests because the
 ## Phase 2 — API-013 timestamp ownership
 
 GTFS vehicle and trip-update timestamps use entity or feed time rather than browser time. Missing source timestamps are excluded from realtime position and enrichment. Explicit expiry is checked for malformed, future or reversed source timestamps. Existing JST 04:00 service-day policy and non-GTFS legacy fallback remain. Regenerated config bundle after platform source change.
+
+## Phase 2 — API-014 / API-015 scoped realtime enrichment
+
+TripUpdate enrichment uses unique full source railway + trip ID, or unique source number only when at least one trip ID is absent. Duplicate keys remain ambiguous; no global number, vehicle or operation fallback. The shared scheduledMatchKey rejects tagged fallback numbers for every caller. No changes to timetable source data or canonical through topology. Independent SVG audit reported a Resort Gateway English mobile track clearance overlap; not changed in this API patch.
