@@ -1,0 +1,2193 @@
+{
+  "schema": 1,
+  "source": "Read-only production railway_lines and manual_timetable_templates count grouped by line_key",
+  "snapshotDate": "2026-12-13",
+  "referenceCommit": "bc9cdb971f2fc17d67c4784080c1e86cb4d4bd12",
+  "batchSize": 12,
+  "lines": [
+    {
+      "id": "ChichibuMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 201
+    },
+    {
+      "id": "Enoshima",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 312
+    },
+    {
+      "id": "JRTozai",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 0
+    },
+    {
+      "id": "KanazawaSeaside",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 551
+    },
+    {
+      "id": "KeioKeibajo",
+      "timetableApi": false,
+      "realtimeApi": true,
+      "sqlFallback": false,
+      "templateCount": 312
+    },
+    {
+      "id": "KoizumiBranch",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 96
+    },
+    {
+      "id": "MinoAkasaka",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 0
+    },
+    {
+      "id": "UtsunomiyaLRT",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 367
+    },
+    {
+      "id": "Arakawa",
+      "timetableApi": false,
+      "realtimeApi": true,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Asakusa",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "ChuoRapid",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 1087
+    },
+    {
+      "id": "Ginza",
+      "timetableApi": true,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1346
+    },
+    {
+      "id": "Hibiya",
+      "timetableApi": true,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1023
+    },
+    {
+      "id": "Joban",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 682
+    },
+    {
+      "id": "JobanLocal",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 562
+    },
+    {
+      "id": "JobanMain",
+      "timetableApi": true,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 712
+    },
+    {
+      "id": "Kawagoe",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 186
+    },
+    {
+      "id": "KeihinTohoku",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 1263
+    },
+    {
+      "id": "KeioInokashira",
+      "timetableApi": false,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 1178
+    },
+    {
+      "id": "KeioMain",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 1675
+    },
+    {
+      "id": "KeioTakao",
+      "timetableApi": false,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 439
+    },
+    {
+      "id": "Keisei",
+      "timetableApi": true,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1413
+    },
+    {
+      "id": "Keiyo",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 1068
+    },
+    {
+      "id": "Marunouchi",
+      "timetableApi": true,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1189
+    },
+    {
+      "id": "Mita",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 758
+    },
+    {
+      "id": "Musashino",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 536
+    },
+    {
+      "id": "Nambu",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 733
+    },
+    {
+      "id": "Noda",
+      "timetableApi": false,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 1247
+    },
+    {
+      "id": "Oedo",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Ogose",
+      "timetableApi": false,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 290
+    },
+    {
+      "id": "SaikyoKawagoe",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": false,
+      "templateCount": 3
+    },
+    {
+      "id": "Shinjuku",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "ShonanShinjuku",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 380
+    },
+    {
+      "id": "SobuRapid",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 612
+    },
+    {
+      "id": "Takasaki",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 450
+    },
+    {
+      "id": "TobuIsesaki",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 698
+    },
+    {
+      "id": "TobuNikko",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 668
+    },
+    {
+      "id": "TobuSkytree",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 1738
+    },
+    {
+      "id": "Tojo",
+      "timetableApi": false,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 1760
+    },
+    {
+      "id": "Tokaido",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 692
+    },
+    {
+      "id": "TokyuToyoko",
+      "timetableApi": true,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1397
+    },
+    {
+      "id": "Tozai",
+      "timetableApi": true,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1007
+    },
+    {
+      "id": "Tsurumi",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 326
+    },
+    {
+      "id": "UtsunomiyaJR",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 599
+    },
+    {
+      "id": "Yamanote",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 1037
+    },
+    {
+      "id": "YokohamaBlue",
+      "timetableApi": true,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 698
+    },
+    {
+      "id": "Yokosuka",
+      "timetableApi": true,
+      "realtimeApi": true,
+      "sqlFallback": true,
+      "templateCount": 691
+    },
+    {
+      "id": "Yurakucho",
+      "timetableApi": true,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 843
+    },
+    {
+      "id": "Agatsuma",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 66
+    },
+    {
+      "id": "AkitaShinkansen",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 46
+    },
+    {
+      "id": "Ako",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 87
+    },
+    {
+      "id": "BanetsuEast",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 70
+    },
+    {
+      "id": "BanetsuWest",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 188
+    },
+    {
+      "id": "Bantan",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 119
+    },
+    {
+      "id": "ChibaMonorail1",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 487
+    },
+    {
+      "id": "ChibaMonorail2",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 401
+    },
+    {
+      "id": "Chikuhi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 65
+    },
+    {
+      "id": "Chikuho",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 95
+    },
+    {
+      "id": "Chiyoda",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1189
+    },
+    {
+      "id": "ChiyodaBranch",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 238
+    },
+    {
+      "id": "ChuoCentral",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 16
+    },
+    {
+      "id": "ChuoMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 793
+    },
+    {
+      "id": "ChuoSobuLocal",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1179
+    },
+    {
+      "id": "ChuoTatsuno",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 268
+    },
+    {
+      "id": "Daishi_Keikyu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 475
+    },
+    {
+      "id": "Daishi_Tobu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 438
+    },
+    {
+      "id": "Echigo",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 251
+    },
+    {
+      "id": "Fujikyu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 152
+    },
+    {
+      "id": "Fukuchiyama",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 388
+    },
+    {
+      "id": "Fukutoshin",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 993
+    },
+    {
+      "id": "Gakkentoshi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 420
+    },
+    {
+      "id": "Gono",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 122
+    },
+    {
+      "id": "Gotemba",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 181
+    },
+    {
+      "id": "Gotoji",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 68
+    },
+    {
+      "id": "Hachiko",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 298
+    },
+    {
+      "id": "Hachinohe",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 85
+    },
+    {
+      "id": "Haijima",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 443
+    },
+    {
+      "id": "HakataMinami",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 109
+    },
+    {
+      "id": "Hakushin",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 201
+    },
+    {
+      "id": "Hanwa",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 651
+    },
+    {
+      "id": "Hanzomon",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 994
+    },
+    {
+      "id": "HimejiLine",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 97
+    },
+    {
+      "id": "Hohi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 185
+    },
+    {
+      "id": "HokkaidoShinkansen",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 26
+    },
+    {
+      "id": "HokurikuShinkansen",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 105
+    },
+    {
+      "id": "IbusukiMakurazaki",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 108
+    },
+    {
+      "id": "Iida",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 4
+    },
+    {
+      "id": "Iiyama",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 116
+    },
+    {
+      "id": "Ikebukuro",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 2088
+    },
+    {
+      "id": "Ishinomaki",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 84
+    },
+    {
+      "id": "Ito",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 152
+    },
+    {
+      "id": "Itsukaichi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 196
+    },
+    {
+      "id": "Iwakado",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 87
+    },
+    {
+      "id": "Joetsu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 68
+    },
+    {
+      "id": "JoetsuShinkansen",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 19
+    },
+    {
+      "id": "Kabe",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 87
+    },
+    {
+      "id": "KagoshimaMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 911
+    },
+    {
+      "id": "KakogawaLine",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 101
+    },
+    {
+      "id": "Kamaishi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 56
+    },
+    {
+      "id": "KansaiCentral",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 4
+    },
+    {
+      "id": "KansaiMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 46
+    },
+    {
+      "id": "Karasuyama",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 54
+    },
+    {
+      "id": "Karatsu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 43
+    },
+    {
+      "id": "KashiiLine",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 172
+    },
+    {
+      "id": "Kashima",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 68
+    },
+    {
+      "id": "Keikyu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 2782
+    },
+    {
+      "id": "KeikyuAirport",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1031
+    },
+    {
+      "id": "KeikyuKurihama",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 606
+    },
+    {
+      "id": "KeikyuZushi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 557
+    },
+    {
+      "id": "KeioSagami",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 808
+    },
+    {
+      "id": "KeioShin",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 690
+    },
+    {
+      "id": "KeioZoo",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 263
+    },
+    {
+      "id": "KeiseiChiba",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 408
+    },
+    {
+      "id": "KeiseiChihara",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 206
+    },
+    {
+      "id": "KeiseiKanamachi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 328
+    },
+    {
+      "id": "KeiseiOshiage",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1862
+    },
+    {
+      "id": "Kesennuma",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 165
+    },
+    {
+      "id": "Kiryu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 164
+    },
+    {
+      "id": "KiseiCentral",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 4
+    },
+    {
+      "id": "KiseiWest",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 87
+    },
+    {
+      "id": "Kitakami",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 38
+    },
+    {
+      "id": "Kitto",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 6
+    },
+    {
+      "id": "Koizumi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 126
+    },
+    {
+      "id": "Kokubunji",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 424
+    },
+    {
+      "id": "Komii",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 108
+    },
+    {
+      "id": "Kosei",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 180
+    },
+    {
+      "id": "Kounan",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 47
+    },
+    {
+      "id": "Kure",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 87
+    },
+    {
+      "id": "Kururi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 80
+    },
+    {
+      "id": "Kyudai",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 130
+    },
+    {
+      "id": "KyushuShinkansen",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 159
+    },
+    {
+      "id": "Maizuru",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 87
+    },
+    {
+      "id": "MarunouchiBranch",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 658
+    },
+    {
+      "id": "Meisho",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 2
+    },
+    {
+      "id": "MinatoMirai",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1216
+    },
+    {
+      "id": "Minobu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 4
+    },
+    {
+      "id": "Misumi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 68
+    },
+    {
+      "id": "Mito",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 134
+    },
+    {
+      "id": "MiyazakiAirport",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 76
+    },
+    {
+      "id": "Miyo",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 94
+    },
+    {
+      "id": "NagasakiMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 284
+    },
+    {
+      "id": "Namboku",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 744
+    },
+    {
+      "id": "NambuBranch",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 160
+    },
+    {
+      "id": "Nara",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 331
+    },
+    {
+      "id": "Narita",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 348
+    },
+    {
+      "id": "NaritaAbikoBranch",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 160
+    },
+    {
+      "id": "NaritaAirportBranch",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 220
+    },
+    {
+      "id": "NaritaSkyAccess",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 481
+    },
+    {
+      "id": "NewShuttle",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 424
+    },
+    {
+      "id": "Nichinan",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 28
+    },
+    {
+      "id": "Nikkoku",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 138
+    },
+    {
+      "id": "Nippo",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 781
+    },
+    {
+      "id": "Nippori_Toneri",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 928
+    },
+    {
+      "id": "NishiKyushuShinkansen",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 92
+    },
+    {
+      "id": "OdakyuEnoshima",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1216
+    },
+    {
+      "id": "OdakyuTama",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 592
+    },
+    {
+      "id": "Odawara",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 2117
+    },
+    {
+      "id": "Ofunato",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 159
+    },
+    {
+      "id": "Oga",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 52
+    },
+    {
+      "id": "Oito",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 141
+    },
+    {
+      "id": "OitoWest",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 40
+    },
+    {
+      "id": "Ome",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 630
+    },
+    {
+      "id": "Ominato",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 40
+    },
+    {
+      "id": "Omura",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 25
+    },
+    {
+      "id": "OsakaHigashi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 379
+    },
+    {
+      "id": "OsakaLoop",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1057
+    },
+    {
+      "id": "OuMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 776
+    },
+    {
+      "id": "RikutoEast",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 104
+    },
+    {
+      "id": "RikutsuWest",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 37
+    },
+    {
+      "id": "Rinkai",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 564
+    },
+    {
+      "id": "Ryomo",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 234
+    },
+    {
+      "id": "Sagami",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 242
+    },
+    {
+      "id": "SaitamaRapid",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 533
+    },
+    {
+      "id": "Sangu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 2
+    },
+    {
+      "id": "SaninMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 53
+    },
+    {
+      "id": "Sano",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 126
+    },
+    {
+      "id": "SanyoMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 58
+    },
+    {
+      "id": "SanyoShinkansen",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 154
+    },
+    {
+      "id": "Sasaguri",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 260
+    },
+    {
+      "id": "Sasebo",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 194
+    },
+    {
+      "id": "SeibuChichibu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 246
+    },
+    {
+      "id": "SeibuEn",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 260
+    },
+    {
+      "id": "SeibuShinjuku",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1147
+    },
+    {
+      "id": "SeibuTamagawa",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 358
+    },
+    {
+      "id": "SeibuTamako",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 432
+    },
+    {
+      "id": "SeibuToshima",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 305
+    },
+    {
+      "id": "SeibuYamaguchi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 162
+    },
+    {
+      "id": "Seibu_Sayama",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 262
+    },
+    {
+      "id": "Senseki",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 415
+    },
+    {
+      "id": "SensekiTohoku",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 388
+    },
+    {
+      "id": "Senzan",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 214
+    },
+    {
+      "id": "Shinetsu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 582
+    },
+    {
+      "id": "Shinonoi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 288
+    },
+    {
+      "id": "ShonanMonorail",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 541
+    },
+    {
+      "id": "SobuMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 522
+    },
+    {
+      "id": "SotetsuIzumino",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 474
+    },
+    {
+      "id": "SotetsuJRDirect",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 184
+    },
+    {
+      "id": "SotetsuMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1457
+    },
+    {
+      "id": "SotetsuShin-Yokohama",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 568
+    },
+    {
+      "id": "Sotobo",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 426
+    },
+    {
+      "id": "Suigun",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 162
+    },
+    {
+      "id": "SuigunBranch",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 60
+    },
+    {
+      "id": "Tadami",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 37
+    },
+    {
+      "id": "Taita",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1
+    },
+    {
+      "id": "Takayama",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 4
+    },
+    {
+      "id": "Taketoyo",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1
+    },
+    {
+      "id": "TamaMonorail",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 472
+    },
+    {
+      "id": "Tazawako",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 273
+    },
+    {
+      "id": "TobuUtsunomiya",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 172
+    },
+    {
+      "id": "Tobu_Kameido",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 452
+    },
+    {
+      "id": "Togane",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 122
+    },
+    {
+      "id": "TohokuMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1264
+    },
+    {
+      "id": "TohokuShinkansen",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 82
+    },
+    {
+      "id": "TokaidoCentral",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 2
+    },
+    {
+      "id": "TokaidoKansai",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 46
+    },
+    {
+      "id": "TokaidoMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 692
+    },
+    {
+      "id": "TokaidoShinkansen",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 132
+    },
+    {
+      "id": "TokyoMonorail",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 849
+    },
+    {
+      "id": "TokyuDenEn",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 996
+    },
+    {
+      "id": "TokyuIkegami",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 768
+    },
+    {
+      "id": "TokyuKodomonokuni",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 248
+    },
+    {
+      "id": "TokyuMeguro",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 934
+    },
+    {
+      "id": "TokyuOimachi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 930
+    },
+    {
+      "id": "TokyuSetagaya",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 677
+    },
+    {
+      "id": "TokyuShinYokohama",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 644
+    },
+    {
+      "id": "TokyuTamagawa",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 708
+    },
+    {
+      "id": "ToyoRapid",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 449
+    },
+    {
+      "id": "Tsugaru",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 36
+    },
+    {
+      "id": "TsukubaExpress",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 843
+    },
+    {
+      "id": "TsurumiOkawa",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 24
+    },
+    {
+      "id": "TsurumiUmiShibaura",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 82
+    },
+    {
+      "id": "Ube",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 87
+    },
+    {
+      "id": "Uchibo",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 370
+    },
+    {
+      "id": "UenoTokyo",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 673
+    },
+    {
+      "id": "Uetsu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 308
+    },
+    {
+      "id": "Yamada",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 98
+    },
+    {
+      "id": "Yamagata",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 299
+    },
+    {
+      "id": "YamagataShinkansen",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 47
+    },
+    {
+      "id": "Yamaguchi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 87
+    },
+    {
+      "id": "Yokohama",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 622
+    },
+    {
+      "id": "YokohamaGreen",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 605
+    },
+    {
+      "id": "Yonezawa",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 78
+    },
+    {
+      "id": "Yurakucho_Seibu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 1049
+    },
+    {
+      "id": "Yurikamome",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": true,
+      "templateCount": 991
+    },
+    {
+      "id": "AizuRailwayAizu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Aterazawa",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "ChikuhiWest",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Chitose",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "ChitoseAirportBranch",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "ChoshiElectric",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Daiyuzan",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "DisneyResortLine",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Dosan",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Furano",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Hakodate2",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Hakodate5",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "HakodateMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "HakoneTozan",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "HanwaHagoromo",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Haruda",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "HidakaMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Hisatsu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "HitachinakaMinato",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Hitahikosan",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "HojoRailway",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Hokuso",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Isumi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Izukyu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "JomoLine",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Joshin",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "KagoshimaMainJA",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "KagoshimaMainJB",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "KansaiAirport",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "KantetsuJoso",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "KantetsuRyugasaki",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "KeiseiHigashiNarita",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "KeiseiMatsudo",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "KominatoRailway",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Kotoku",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Moka",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Mugi",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "MuroranBranch",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "MuroranMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Naruto",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "NemuroMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Nikko",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "OaraiKashima",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "RyutetsuNagareyama",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Sakurai",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "SaninSenzaki",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "SanyoWadamisaki",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Sassho",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "SekihokuMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Sekisho",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "SendaiAirport",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "SenmoMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "ShibayamaRailway",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "ShintetsuAo",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "SoyaMain",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Sunzu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "TohokuRifu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Tokushima",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Uchiko",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Wakamatsu",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "WakayamaLine",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "WataraseKeikoku",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "YaganAizuKinugawa",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Yahiko",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "YamamanYukarigaoka",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Yodo",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Yosan",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    },
+    {
+      "id": "Yumesaki",
+      "timetableApi": false,
+      "realtimeApi": false,
+      "sqlFallback": false,
+      "templateCount": 0
+    }
+  ]
+}

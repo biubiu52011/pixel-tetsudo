@@ -1,0 +1,41 @@
+name: Audit network API coverage (read-only)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/audit-api-network-coverage.yml'
+      - 'tools/audit-api-network-coverage.cjs'
+      - 'data/audits/api-network-registry-20261213.json'
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: 'Batch 1–26 (12 lines maximum)'
+        required: true
+        default: '1'
+        type: string
+      service_date:
+        description: 'Verified JST service date (YYYY-MM-DD)'
+        required: true
+        default: '2026-12-13'
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: network-api-coverage
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate snapshot and audit contract
+        run: node --test tests/api-network-coverage-contract.test.cjs
+      - name: Read bounded production response batch
+        env:
+          BATCH: ${{ inputs.batch || '1' }}
+          SERVICE_DATE: ${{ inputs.service_date || '2026-12-13' }}
+        run: node tools/audit-api-network-coverage.cjs "$BATCH" "$SERVICE_DATE"
