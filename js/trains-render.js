@@ -319,7 +319,13 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var svgW = o.svgW;
     var svgH = o.svgH;
     // 预取站名并记录字数（供占用检测估算文字宽）
-    var _sName = (o.rS || function(id){ return id; })(o.stationId) || "";
+    var _fullStationName = (o.rS || function(id){ return id; })(o.stationId) || "";
+    var _disneyLoopLabel = geometry.lineId === "DisneyResortLine" && geometry.isLoop &&
+      /^(Resort-Gateway|Tokyo-Disneyland|Bayside-Station|Tokyo-DisneySea)$/.test(String(o.stationId));
+    // Map-only abbreviation: never change the canonical name or station identity.
+    var _sName = _disneyLoopLabel
+      ? _fullStationName.replace(/・ステーション$|\s+Station$/i, "") || _fullStationName
+      : _fullStationName;
     o.labelLen = _sName.length;
     // 主线、直通延伸和支线共用此渲染器。同一物理站可能从两个
     // 几何入口到达；先按站点/坐标去重节点，再按站点或同坐标同名去重标签。
@@ -492,7 +498,23 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         _clampAvail = Math.max(40, Math.floor(geometry.junctionX - tx - 4));
       }
     }
-    if (_clampAvail > 0) label.setAttribute("data-clamp-avail", String(Math.max(40, Math.round(_clampAvail))));
+    // Compact Disney loop: use 95% of the real fixed-viewBox lane, not
+    // the narrow logical layoutWidth inherited from the Yamanote template.
+    // Base geometry is immutable across full redraws and position refreshes.
+    if (_disneyLoopLabel && (anchor === "start" || anchor === "end")) {
+      var _baseK = Number(geometry.baseCanvasScale);
+      var _canvasW = Number(geometry.svgW);
+      var _gutter = Number(geometry.canvasGutterX);
+      if (_baseK > 0 && _canvasW > 0 && Number.isFinite(_gutter)) {
+        var _baseX = (_canvasW - Number(geometry.layoutWidth) * _baseK) / 2;
+        var _edge = _baseX + tx * _baseK;
+        var _remaining = anchor === "end" ? _edge - _gutter : _canvasW - _gutter - _edge;
+        _clampAvail = Math.max(1, Math.floor(_remaining / _baseK * 0.95));
+      }
+      if (_clampAvail > 0) label.setAttribute("data-clamp-avail", String(Math.floor(_clampAvail)));
+    } else if (_clampAvail > 0) {
+      label.setAttribute("data-clamp-avail", String(Math.max(40, Math.round(_clampAvail))));
+    }
 
     // 站名。
     var stationName = _sName;
@@ -505,6 +527,12 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       });
     } else { nameTspan.textContent = stationName; label.appendChild(nameTspan); }
     label.setAttribute('data-station-label',o.stationId);
+    if (_disneyLoopLabel && _sName !== _fullStationName) {
+      label.setAttribute("aria-label", _fullStationName);
+      var fullNameTitle = document.createElementNS(svgNS, "title");
+      fullNameTitle.textContent = _fullStationName;
+      infoGroup.appendChild(fullNameTitle);
+    }
     infoGroup.appendChild(label);
 
     // 换乘线路图标（在站名下方圆角背景徽章内分组）。
