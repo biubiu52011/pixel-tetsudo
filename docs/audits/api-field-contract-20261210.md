@@ -33,3 +33,7 @@ GTFS vehicle and trip-update timestamps use entity or feed time rather than brow
 ## Phase 2 — API-014 / API-015 scoped realtime enrichment
 
 TripUpdate enrichment uses unique full source railway + trip ID, or unique source number only when at least one trip ID is absent. Duplicate keys remain ambiguous; no global number, vehicle or operation fallback. The shared scheduledMatchKey rejects tagged fallback numbers for every caller. No changes to timetable source data or canonical through topology. Independent SVG audit reported a Resort Gateway English mobile track clearance overlap; not changed in this API patch.
+
+## Phase 2 — API-016 production deployment audit
+
+Production source was directly compared with repository at 5c3bbfb: train-runs v401, odpt-proxy v11, tokyo-gtfs-sync v5 match. timetable-ingest v11 is active but lacks a repository entrypoint; 77 historical job records, no running jobs in the queried status counts. Do not copy unreviewed deployed source into Git or redeploy/remove it. A read-only metadata baseline, drift checker and manual workflow are added; a scoped edge_functions_read token must be configured as SUPABASE_EDGE_READ_TOKEN before live CI can run. Untracked functions fail the audit visibly. Baseline metadata is not a substitute for initial source comparison; reverify source before updating hashes. SVG candidate fix adds three layout units only to the two affected mobile exterior groups, without changing audit tolerances or station geometry.

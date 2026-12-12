@@ -249,6 +249,11 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var clearance = geometry.stationInfoClearance || offset || (o.isMobileView ? 20 : 10);
     if (Number.isFinite(geometry.trainLaneGap))
       clearance = Math.max(clearance, geometry.trainLaneGap + 7 + 4);
+    // Browser audit: preserve a small additional margin for the two exterior
+    // station groups with measured mobile track-clearance intersections.
+    if (o.isMobileView && ((geometry.isLoop && o.stationId === "Resort-Gateway") ||
+        (geometry.mapFork && geometry.mapFork.kind === "tobu-skytree-hikifune-y" && o.stationId === "Oshiage")))
+      clearance += 3;
     var align = anchor === "middle"
       ? (side === "left" || side === "dual" || (side !== "right" &&
           o.x > Number(geometry.layoutWidth || o.svgW) / 2) ? "end" : "start")
