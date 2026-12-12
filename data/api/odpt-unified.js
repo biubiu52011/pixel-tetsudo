@@ -1189,7 +1189,7 @@
         return match ? match[1] : "";
     }
     function _toeiGtfsRailDirection(lineId, trip) {
-        var directionId = Number(_gtfsField(trip, 6));
+        var directionId = _gtfsField(trip, 6);
         // 大江户线的 GTFS-RT trip_id 末尾 A/B 是都营运用方向标记：
         // A 线＝内回り，B 线＝外回り。不能把环线列车压成
         // Inbound/Outbound，否则六字形环段会沿错误的端点方向显示。
@@ -1704,7 +1704,7 @@
         return "";
     }
     function _gtfsDirection(operator, trip) {
-        var value = Number(_gtfsField(trip, 6));
+        var value = _gtfsField(trip, 6);
         // Current Yokohama GTFS direction=0 (b) is ODPT Outbound,
         // direction=1 (a) is Inbound; verified against official timetable.
         if(operator==="YokohamaMunicipal"){

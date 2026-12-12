@@ -1469,6 +1469,7 @@
     var route = stops.map(normalizedStation);
     var matches = (liveRows || []).filter(function(p) {
       if (!p || p.positionSource !== "realtime-api" || !p.sourceFromStation ||
+          /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||"")) ||
           p.estimated === true ||
           String(p.trainNumber || "").trim().toUpperCase() !==
             String(estimate.trainNumber).trim().toUpperCase() ||
@@ -2417,7 +2418,7 @@
               // still requires one unambiguous scheduled match.
               function _sameLineNumberKey(p) { return _sourcePositionKey(p) || _chainBridgeKey(lid, p); }
                function _terminalMatchKey(p) {
-                 if (!p) return "";
+                 if (!p || /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||""))) return "";
                  var lineMeta = (typeof allLines !== "undefined" && allLines[lid]) || {};
                  var operationRules = lineMeta.operationRules || {};
                  var num = String(p.operationCode || p.trainNumber || "").trim().toUpperCase();

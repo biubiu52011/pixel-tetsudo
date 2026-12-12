@@ -49,3 +49,7 @@ Exact platform plan matching now uses the existing 04:00 JST service-day clock d
 ## Phase 2 — platform regression and SVG follow-up
 
 Pages and route-search regression failures at e464d58 were caused by two old platform fixtures asserting train-specific evidence without a verified service date. Updated positive fixtures to carry date evidence and added negative assertions before verification; the production date guard is unchanged. Browser audit still reports Oedo cross-station pairs Higashi-Nakano/Kokuritsu-Kyogijo and Nishi-Shinjuku-Gochome/Shinjuku, track clearance Ueno-Okachimachi/Azabu-Juban, and Narita/Shimosa-Manzaki. Candidate adjustments add a 3-unit clearance for the two Oedo stations and permit bounded vertical-only name relocation at measured pairs; no collision tolerances changed. Pending browser verification.
+
+## Phase 2 — API-012 / API-014 remaining identity guards
+
+Previous Pages and route regression passed. SVG browser audit no longer reported Oedo or Narita collisions; Yamanote Okachimachi/Hamamatsucho reported one-pixel track clearance intersections. Added local margin only. Schedule identity validates a real service date, Shonan/Tokaido direction conversion is scoped to its actual source railway, Shonan bridge helpers and terminal/source-only matching reject fallback number provenance, and GTFS direction fields no longer coerce missing or nonnumeric values to zero. No operator-specific mapping values changed. Pending CI/browser verification.

@@ -22,3 +22,30 @@ test('fallback number cannot authorize enrichment or any scheduled match key',()
  assert.ok(key('A',base));
  for(const k of ['operation_fallback','trip_id_fallback','entity_id_fallback','missing'])assert.equal(key('A',{...base,trainNumberKind:k}),'');
 });
+
+test('invalid service dates never produce schedule identity',()=>{
+ const base={trainNumber:'123',railDirection:'Inbound'};
+ for(const serviceDate of ['2026-02-30','2026-12-13junk','2026-13-01'])assert.equal(key('A',{...base,serviceDate}),'');
+ assert.ok(key('A',{...base,serviceDate:'2026-12-13'}));
+});
+test('Shonan bridge uses source-specific direction nomenclature and rejects fallback numbers',()=>{
+ const window={};vm.runInNewContext(chain,{window});
+ const resolver=window.RunningChainResolver;
+ const base={trainNumber:'123M',serviceDate:'2026-12-13',railDirection:'Northbound',sourceRailway:'odpt.Railway:JR-East.ShonanShinjuku',positionSource:'realtime-api',sourceFromStation:'A'};
+ assert.ok(resolver.shonanTokaidoCanonicalBridgeKeys('ShonanShinjuku',base).length);
+ assert.equal(resolver.shonanTokaidoCanonicalBridgeKeys('ShonanShinjuku',{...base,railDirection:'Inbound'}).length,0);
+ for(const kind of ['operation_fallback','trip_id_fallback','entity_id_fallback','missing']){
+  const p={...base,trainNumberKind:kind};
+  assert.equal(resolver.shonanTokaidoCanonicalBridgeKeys('ShonanShinjuku',p).length,0);
+  assert.equal(resolver.shonanTakasakiCanonicalBridgeKeys('ShonanShinjuku',p).length,0);
+  assert.equal(resolver.shonanUtsunomiyaCanonicalBridgeKeys('ShonanShinjuku',p).length,0);
+ }
+});
+test('missing GTFS direction cannot be coerced into direction zero',()=>{
+ const context={_gtfsField:(trip,no)=>trip[no],_gtfsText:()=>''};
+ const fn=vm.runInNewContext(section(api,'function _gtfsDirection(','function _decodeGenericGtfsPositions(')+'\n_gtfsDirection',context);
+ assert.equal(fn('Tobu',{}),'');
+ for(const value of [null,'',false,'0',2])assert.equal(fn('Tobu',{6:value}),'');
+ assert.equal(fn('Tobu',{6:0}),'odpt.RailDirection:Tobu.Inbound');
+ assert.equal(fn('Tobu',{6:1}),'odpt.RailDirection:Tobu.Outbound');
+});

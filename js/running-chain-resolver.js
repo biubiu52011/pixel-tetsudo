@@ -255,9 +255,11 @@
     if(!lineId || !position) return "";
     if(/^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(position.trainNumberKind||""))) return "";
     var num=String(position.trainNumber || "").trim();
-    var date=String(position.serviceDate || "").slice(0,10);
+    var date=String(position.serviceDate || "");
     var dir=String(position.railDirection || "").split(/[:.]/).pop().trim();
     if(!num || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !dir) return "";
+    var parsedDate=new Date(date+"T12:00:00Z");
+    if(!Number.isFinite(parsedDate.getTime())||parsedDate.toISOString().slice(0,10)!==date)return "";
     if(/^(?:est_|odpt[.:]|supabase:|manual-template:|planned-trip:)/i.test(num)) return "";
     // 规范化常见 ODPT 环线方向别名，但不修改
     // canonical 车站顺序、环线拓扑或地图几何。
@@ -357,14 +359,15 @@
   // Northbound=Inbound; Southbound=Outbound, without guessing suffixes.
   function shonanTokaidoCanonicalBridgeKeys(lineId, position) {
     if ((lineId!=="ShonanShinjuku"&&lineId!=="Tokaido")||!position)return [];
+    if(/^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(position.trainNumberKind||"")))return [];
     var railway=String(position.sourceRailway||"");
-    var direction=function(raw) {
+    var direction=function(raw,rail) {
       var d=String(raw||"").split(/[:.]/).pop();
-      if(d==="Northbound"||d==="Inbound")return "north";
-      if(d==="Southbound"||d==="Outbound")return "south";
+      if(rail==="odpt.Railway:JR-East.ShonanShinjuku")return d==="Northbound"?"north":d==="Southbound"?"south":"";
+      if(rail==="odpt.Railway:JR-East.Tokaido")return d==="Inbound"?"north":d==="Outbound"?"south":"";
       return "";
     };
-    var observedDirection=direction(position.railDirection);
+    var observedDirection=direction(position.railDirection,railway);
     if(!observedDirection)return [];
     var allowedRailway=lineId==="ShonanShinjuku"
       ? "odpt.Railway:JR-East.ShonanShinjuku"
@@ -391,7 +394,7 @@
         var sourceRailway=alias.line_key==="ShonanShinjuku"
           ? "odpt.Railway:JR-East.ShonanShinjuku" : "odpt.Railway:JR-East.Tokaido";
         if(alias.railway_urn!==sourceRailway||
-           direction(alias.direction_urn)!==observedDirection)return;
+           direction(alias.direction_urn,sourceRailway)!==observedDirection)return;
         var k=key(alias.train_number,observedDirection,sourceRailway);
         if(k&&keys.indexOf(k)<0)keys.push(k);
       });
@@ -409,6 +412,7 @@
   // source-specific train numbers; proximity/same number alone is insufficient.
   function shonanNorthernCanonicalBridgeKeys(lineId,position,northernLine) {
     if(!position || (lineId!=="ShonanShinjuku" && lineId!==northernLine))return [];
+    if(/^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(position.trainNumberKind||"")))return [];
     var railway=String(position.sourceRailway||"");
     var northernRailway=northernLine==="Takasaki"
       ? "odpt.Railway:JR-East.Takasaki" : "odpt.Railway:JR-East.Utsunomiya";

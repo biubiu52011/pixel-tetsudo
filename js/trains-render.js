@@ -256,6 +256,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       clearance += 3;
     if (geometry.isSixShapedLoop && (o.stationId === "Ueno-Okachimachi" || o.stationId === "Azabu-Juban"))
       clearance += 3;
+    if (geometry.isLoop && (o.stationId === "Okachimachi" || o.stationId === "Hamamatsucho"))
+      clearance += 3;
     var align = anchor === "middle"
       ? (side === "left" || side === "dual" || (side !== "right" &&
           o.x > Number(geometry.layoutWidth || o.svgW) / 2) ? "end" : "start")
