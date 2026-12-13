@@ -344,7 +344,7 @@
   // Reference-route information is independent of a successful journey.
   // Resolve only unique, applicable directional platforms; never supply
   // a guessed clock, train number, or confirmed through connection.
-  function unmatchedPlan(segments, rides, transfers, ctx, diagnostics) {
+  function unmatchedPlan(segments, rides, transfers, ctx, diagnostics, choices) {
     var platforms={},connections={},downgrade=[];
     rides.forEach(function(r){
       try {
@@ -369,7 +369,23 @@
         departurePlatform:b.platform||null,arrivalPlatformSource:a.arrivalPlatformSource||null,
         departurePlatformSource:b.platformSource||null};
     });
-    return {times:{},platforms:platforms,connections:connections,downgrade:downgrade,
+    // 独立区间参考不是整程可乘结果，不参与接续、票价或车次证明。
+    var referenceTimes={};
+    rides.forEach(function(r,i){
+      var eligible=(choices[i]||[]).filter(function(h){
+        return ctx.mode==='arrive' ?
+          h.arrivalClockConfirmed===true && h.arrMin<=ctx.minute && h.arrMin>=ctx.minute-60 :
+          h.depMin>=ctx.minute && h.depMin<=ctx.minute+60;
+      });
+      eligible.sort(function(a,b){
+        return Number(b.dateVerified)-Number(a.dateVerified) ||
+          (ctx.mode==='arrive'?b.arrMin-a.arrMin:a.depMin-b.depMin);
+      });
+      var h=eligible[0];
+      if(h)referenceTimes[r.idx]={dep:h.dep,arr:h.arrivalClockConfirmed===true?h.arr:null,
+        dateVerified:h.dateVerified===true,arrivalClockConfirmed:h.arrivalClockConfirmed===true};
+    });
+    return {times:{},referenceTimes:referenceTimes,platforms:platforms,connections:connections,downgrade:downgrade,
       complete:false,reason:'no-service',serviceDate:ctx.date,diagnostics:diagnostics,
       // Compatibility reason above is not evidence that the railway ran no trains.
       noServiceConfirmed:false,coverageReason:diagnostics.some(function(d){return !d.candidateCount;})?
@@ -516,7 +532,7 @@
               return nextPlan;
             });
         }
-        return unmatchedPlan(segments,rides,transfers,ctx,diagnostics);
+        return unmatchedPlan(segments,rides,transfers,ctx,diagnostics,choices);
       }
       var hits=states[0].hits, times={}, connections={}, downgrade=[];
       hits.forEach(function(hit,i){times[rides[i].idx]=hit;

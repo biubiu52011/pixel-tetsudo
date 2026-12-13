@@ -806,3 +806,74 @@ test('第16批真实数据回归：小川町同名站四种输入均保留两种
     for(const id of ['Ogawamachi','Ogawa-machi']) assert.ok(found.some(x=>x.stationId===id&&x.status==='AMBIGUOUS'),query+' / '+id+' / '+JSON.stringify(found));
   }
 });
+
+
+test('区间参考时刻和方向番线不因其他乘车段无班次而消失',async()=>{
+  const day='2026-12-13';
+  const row=(a,b,dep,arr,verified=true)=>({_serviceDate:day,_timetableDateVerified:verified,
+    'odpt:calendar':'odpt.Calendar:SaturdayHoliday','odpt:trainNumber':'S1',
+    'odpt:trainTimetableObject':[{'odpt:departureStation':a,'odpt:departureTime':dep},
+      {'odpt:arrivalStation':b,'odpt:arrivalTime':arr,'odpt:departureStation':b,'odpt:departureTime':arr||'18:14'}]});
+  const first=row('A','B','18:03','18:14');
+  let rows={A:[first],B:[]};
+  const window={RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]}},
+    RailwayDB:{getLine:()=>({})},
+    PlatformResolver:{resolve:(line,station,direction)=>direction===1?'1':null},
+    ODPTClient:{getCachedTrainRuns:async id=>rows[id]||[]}};
+  vm.runInNewContext(read('js/route-timetable.js'),{window,Date,console});
+  const segments=[{type:'ride',lineId:'A',fromStation:'A',toStation:'B',direction:1},
+    {type:'transfer',station:'B',fromLine:'A',toLines:['B'],walkingDuration:3},
+    {type:'ride',lineId:'B',fromStation:'B',toStation:'C',direction:1}];
+  const opts={mode:'depart',date:day,time:'18:00'};
+  const run=()=>window.RouteTimetable.enrichSegments(segments,opts);
+  let result=await run();
+  assert.equal(result.complete,false);
+  assert.equal(Object.keys(result.times).length,0);
+  assert.equal(result.referenceTimes[0].dep,'18:03');
+  assert.equal(result.referenceTimes[0].arr,'18:14');
+  assert.equal(result.connections[1].departurePlatform,'1');
+  assert.equal(result.referenceTimes[2],undefined);
+  rows={A:[row('A','B','18:03',null,false)],B:[]};
+  result=await run();
+  assert.equal(result.referenceTimes[0].arr,null);
+  assert.equal(result.referenceTimes[0].dateVerified,false);
+  result=await window.RouteTimetable.enrichSegments(segments,{mode:'arrive',date:day,time:'18:30'});
+  assert.equal(Object.keys(result.referenceTimes).length,0);
+  rows={A:[{...first,_serviceDate:'2026-12-12'}],B:[]};
+  result=await run();
+  assert.equal(Object.keys(result.referenceTimes).length,0);
+  rows={A:[first],B:[row('B','C','18:20','18:30')]};
+  result=await run();
+  assert.equal(result.complete,true);
+  assert.equal(result.times[2].arr,'18:30');
+  assert.equal(result.referenceTimes,undefined);
+});
+
+test('票价回填抛错时仍回填时钟、参考标签和换乘番线',()=>{
+  const source=read('js/search-ui.js');
+  const start=source.indexOf('          // Recalculate reserved-seat fare only from the matched train.');
+  const end=source.indexOf('          // Static best path may have no trains',start);
+  assert.ok(start>=0&&end>start);
+  for(const complete of [true,false])for(const failFare of [true,false]){
+    const nodes=new Map();
+    const node=key=>{
+      if(!nodes.has(key))nodes.set(key,{textContent:'—',dataset:{},hidden:true,
+        classList:{toggle(){},remove(){}},querySelector(s){return node(key+' '+s);},closest(s){return node(key+' '+s);}});
+      return nodes.get(key);
+    };
+    const window={FareEstimator:{publishedFare(){if(failFare)throw Error('fare fixture');return {cash:null,ic:null,complete:false};}},escapeHtml:String,currentLang:'ja'};
+    const hit={dep:'18:20',arr:'18:22',arrivalClockConfirmed:true,dateVerified:true,platform:'1',arrivalPlatform:'1'};
+    const res={complete,serviceDate:'2026-12-13',serviceDateVerified:complete,
+      arrivalClockConfirmed:complete,departure:'18:20',arrival:'18:22',durationMin:2,
+      times:complete?{2:hit}:{},platforms:complete?{}:{2:{platform:'1',arrivalPlatform:'1'}},
+      referenceTimes:complete?{}:{2:{dep:'18:20',arr:null,dateVerified:false,arrivalClockConfirmed:false}},
+      connections:{1:{through:false,departurePlatform:'1',departurePlatformSource:'direction'}}};
+    const env={window,view:{querySelector:node},res,segs:[],lang:'ja',t:k=>k,transfers:1,
+      destinationLabel:()=>'',suppressDuplicatePlatform:()=>{},console:{warn(){}}};
+    vm.runInNewContext(source.slice(start,end),env);
+    assert.equal(node('[data-seg-dep-time="2"]').textContent,complete?'18:20':'18:20*');
+    assert.equal(node('[data-seg-arr-time="2"]').textContent,complete?'18:22':'—');
+    assert.equal(node('[data-tx-idx="1"] .journey-platform-change [data-platform-value="departure"]').textContent,'1');
+    if(!complete)assert.match(node('[data-seg-reference="2"]').textContent,/日付・接続未確認/);
+  }
+});

@@ -2526,7 +2526,10 @@
         if(_trainRunInflight[key]) return _trainRunInflight[key];
         var url=TRAIN_RUN_CACHE_ENDPOINT+"?line_id="+encodeURIComponent(lineId)+"&service_date="+encodeURIComponent(serviceDate);
         var controller = new AbortController();
-        var timeout = setTimeout(function() { controller.abort(); }, 8000);
+        // 生产已有超过8秒但最终成功的计划响应；保留有限预算及失败诊断。
+        var requestTimeoutMs = 15000;
+        var requestTimedOut = false;
+        var timeout = setTimeout(function() { requestTimedOut = true; controller.abort(); }, requestTimeoutMs);
         _trainRunInflight[key]=fetch(url,{credentials:"omit",signal:controller.signal}).then(function(r){
             if(!r.ok) throw new Error("TrainRun cache HTTP "+r.status);
             return r.json();
@@ -2623,7 +2626,7 @@
                 _trainRunLastWarning[key]=now;
                 console.warn("[ODPT] SQL timetable request failed:",lineId,serviceDate,err&&err.message);
             }
-            return routeResult([],{state:"source-error",error:String(err&&err.message||err)});
+            return routeResult([],{state:"source-error",error:requestTimedOut?"request-timeout":String(err&&err.message||err),timeoutMs:requestTimeoutMs});
         }).finally(function(){ clearTimeout(timeout); delete _trainRunInflight[key]; });
         return _trainRunInflight[key];
     }

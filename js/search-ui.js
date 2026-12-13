@@ -784,8 +784,12 @@
       html += '<span class="journey-transfers">' +
         (transfers > 0 ? transfers + ' ' + t('search_result.transfer_count') : t('search_result.no_transfers')) + '</span>';
       // 官方现行票价与旧有站数估价严格分离；部分金额绝不作为全程总价。
-      var published=window.FareEstimator&&window.FareEstimator.publishedFare?
-        window.FareEstimator.publishedFare(segs,precomputedSchedule):null;
+      // 票价不可用不应阻断路线、时刻或番线的展示。
+      var published=null;
+      try {
+        if(window.FareEstimator&&window.FareEstimator.publishedFare)
+          published=window.FareEstimator.publishedFare(segs,precomputedSchedule);
+      } catch(fareError) { console.warn('[SearchUI] fare preview failed',fareError); }
       var fareLabel=t('search.fare_unconfirmed'),fareClass='journey-fare--unknown';
       if(published&&published.cash!==null){
         var amount='¥'+published.cash.toLocaleString('ja-JP');
@@ -868,6 +872,8 @@
             // Auxiliary metadata is hidden until a backed timetable row supplies it.
             html += '<div class="journey-seg-meta" data-seg-meta="' + i + '" hidden>' +
               '<span class="journey-seg-times" data-seg-times="' + i + '"></span></div>';
+            // 独立参考标签与番线元信息分离，避免换乘番线去重隐藏警告。
+            html += '<div class="journey-seg-meta" data-seg-reference="' + i + '" hidden></div>';
             html += '</div>';
           }
         }
@@ -906,16 +912,20 @@
         _schedulePromise.then(function(res) {
           if (!view || renderGeneration!==_rtSelf._renderGeneration) return;
           // Recalculate reserved-seat fare only from the matched train.
-          var fareNode=view.querySelector('.journey-fare');
-          if(fareNode&&window.FareEstimator&&window.FareEstimator.publishedFare){
-            var actual=window.FareEstimator.publishedFare(segs,res),label=t('search.fare_unconfirmed');
-            if(actual.cash!==null){
-              var amount='¥'+actual.cash.toLocaleString('ja-JP');
-              if(actual.cash!==actual.ic)amount+=' / IC ¥'+actual.ic.toLocaleString('ja-JP');
-              label=t(actual.complete?'search.fare_published':'search.fare_partial').replace('{amount}',amount);
+          try {
+            var fareNode=view.querySelector('.journey-fare');
+            if(fareNode&&window.FareEstimator&&window.FareEstimator.publishedFare){
+              var actual=window.FareEstimator.publishedFare(segs,res),label=t('search.fare_unconfirmed');
+              if(actual.cash!==null){
+                var amount='¥'+actual.cash.toLocaleString('ja-JP');
+                if(actual.cash!==actual.ic)amount+=' / IC ¥'+actual.ic.toLocaleString('ja-JP');
+                label=t(actual.complete?'search.fare_published':'search.fare_partial').replace('{amount}',amount);
+              }
+              fareNode.textContent=label;
+              fareNode.classList.toggle('journey-fare--unknown',!actual.complete);
             }
-            fareNode.textContent=label;
-            fareNode.classList.toggle('journey-fare--unknown',!actual.complete);
+          } catch(fareError) {
+            console.warn('[SearchUI] fare backfill failed',fareError);
           }
           var notice=view.querySelector('.journey-schedule');
           if(notice) {
@@ -996,6 +1006,25 @@
               _typeCell.textContent = _known && _known !== 'train_type.' + _typeKey ?
                 _known : _typeName;
             }
+          }
+          // 单段参考明确标注接续未确认，不写入整程时间或票价。
+          if(res&&!res.complete){
+            var refLabels={
+              ja:['区間参考・接続未確認','日付・接続未確認の参考'],
+              zh:['单段参考·接续未确认','日期及接续未核验的参考时刻'],
+              en:['Leg reference · connection unconfirmed','Reference · date and connection unconfirmed'],
+              ko:['구간 참고 · 환승 미확인','날짜 및 환승 미확인 참고 시각']
+            }[lang]||['Leg reference · connection unconfirmed','Reference · date and connection unconfirmed'];
+            Object.keys(res.referenceTimes||{}).forEach(function(idx){
+              var h=res.referenceTimes[idx];
+              var dep=view.querySelector('[data-seg-dep-time="'+idx+'"]');
+              var arr=view.querySelector('[data-seg-arr-time="'+idx+'"]');
+              var label=refLabels[h.dateVerified?0:1];
+              if(dep&&h.dep){dep.textContent=h.dep+'*';dep.dataset.timeConfirmed='false';dep.title=label;}
+              if(arr&&h.arrivalClockConfirmed&&h.arr){arr.textContent=h.arr+'*';arr.dataset.timeConfirmed='false';arr.title=label;}
+              var slot=view.querySelector('[data-seg-reference="'+idx+'"]');
+              if(slot){slot.textContent='* '+label;slot.hidden=false;}
+            });
           }
           // Fill existing interchange slots from dated assignments or
           // directional guides; keep provenance internal.
