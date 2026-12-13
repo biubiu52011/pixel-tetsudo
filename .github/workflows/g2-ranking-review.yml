@@ -1,0 +1,60 @@
+name: G2 arrival ranking repair verification
+on:
+  push:
+    branches: ['audit/p0-18-landing-20261214']
+    paths: ['.github/workflows/g2-ranking-review.yml','tools/g2-ranking-review.cjs','tools/g2-ranking-live-review.cjs']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Apply scoped repair on actual main baseline
+        run: |
+          cp tools/g2-ranking-review.cjs tools/g2-ranking-live-review.cjs "$RUNNER_TEMP/"
+          git checkout --detach f22b53410eaed51c1a6b5ffa287ff9ca50c6c6f2
+          node "$RUNNER_TEMP/g2-ranking-review.cjs"
+          node scripts/sync-page-scripts.cjs
+          node scripts/sync-page-scripts.cjs --check
+          git diff --check
+          git diff --stat
+          node --check js/route-timetable.js
+          node --check js/search-ui.js
+          node --test tests/dynamic-resolver-contract.test.cjs tests/route-timetable-scoped-station-id.test.cjs tests/route-search-independent-data.test.cjs tests/route-search-topology-guards.test.cjs tests/route-search-direct-services.test.cjs tests/route-search-source-evidence.test.cjs tests/route-search-published-fares.test.cjs tools/route-timetable-service-calendar.test.cjs
+      - name: Check candidate using real production source responses
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+          cp "$RUNNER_TEMP/g2-ranking-live-review.cjs" ./g2-ranking-live-review.cjs
+          node g2-ranking-live-review.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g2-ranking-live-evidence
+          path: ${{ runner.temp }}/g2-production/
+          if-no-files-found: ignore
+      - name: Preserve tested repair commit only on non-production fix branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add js/route-timetable.js js/search-ui.js tests/route-search-source-evidence.test.cjs pages
+          git diff --cached --check
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'fix(route): bound arrival-evidence preference in schedule ranking'
+          gh auth setup-git
+          git push origin HEAD:refs/heads/fix/route-search-audit-g2-20261214
+          git rev-parse HEAD
