@@ -18,6 +18,26 @@
  *       内外回 direction 均判 1）故意不收录，避免错误引导；常磐緩行線（4-6番線）未收录（緩行=千代田線直通系）。
  */
 window.PLATFORM_DATA = {
+  "TokyuIkegami": {
+    // 东急官方2026-03-31上下行站台资料；蒲田方向1、五反田方向2。
+    // https://www.tokyu.co.jp/railway/barrier-free/platform/pdf/ik-1.pdf
+    // https://www.tokyu.co.jp/railway/barrier-free/platform/pdf/ik-2.pdf
+    // 雪が谷大塚始发五反田方向2番亦有公开乘换查询证据；两端多番线不填。
+    // https://www.jorudan.co.jp/norikae/route/雪が谷大塚_五反田.html?Cway=2
+    "Osaki-hirokoji": { "1": "1", "-1": "2" },
+    "Togoshi-ginza": { "1": "1", "-1": "2" },
+    "Ebara-nakanobu": { "1": "1", "-1": "2" },
+    "Hatanodai": { "1": "1", "-1": "2" },
+    "Nagahara": { "1": "1", "-1": "2" },
+    "Senzoku-ike": { "1": "1", "-1": "2" },
+    "Ishikawa-dai": { "1": "1", "-1": "2" },
+    "Yukigaya-otsuka": { "1": "1", "-1": "2" },
+    "Ontakesan": { "1": "1", "-1": "2" },
+    "Kugahara": { "1": "1", "-1": "2" },
+    "Chidoricho": { "1": "1", "-1": "2" },
+    "Ikegami": { "1": "1", "-1": "2" },
+    "Hasunuma": { "1": "1", "-1": "2" },
+  },
   "Kururi": {
     // Published station direction evidence; no unnumbered or variable platform guesses.
     "Kisarazu": { "1": "4" }, // https://www.navitime.co.jp/poi/?node=00008652

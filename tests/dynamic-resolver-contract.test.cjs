@@ -1027,3 +1027,29 @@ test('武藏野线府中本町终到2番、始发3番，独立于车次与南武
  assert.equal(a.complete,false);assert.equal(a.platforms[0].platform,'3');assert.equal(a.platforms[0].platformSource,'direction');
  assert.equal(b.complete,false);assert.equal(b.platforms[0].arrivalPlatform,'2');assert.equal(b.platforms[0].arrivalPlatformSource,'direction');
 });
+
+
+test('东急池上线中间13站双向编号、终点未知及独立方向参考',async()=>{
+ const db=JSON.parse(read('data/core/railway_data.compact.json'));
+ const window={RailwayDB:{getLine:id=>db.lines[id],getAllLines:()=>db.lines,getData:()=>db,getLineDurations:id=>db.lines[id]?.durations||[]},LINE_STATION_ORDER:db.lineStationOrder,RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]},TRUNK_MAIN_LINE_IDS:[]},ODPTClient:{getCachedTrainRuns:async()=>[]}};
+ vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+ const resolve=window.PlatformResolver.resolve,stations=["Osaki-hirokoji","Togoshi-ginza","Ebara-nakanobu","Hatanodai","Nagahara","Senzoku-ike","Ishikawa-dai","Yukigaya-otsuka","Ontakesan","Kugahara","Chidoricho","Ikegami","Hasunuma"];
+ assert.deepEqual(db.lines.TokyuIkegami.stations.slice(1,-1),stations);
+ for(const [i,s] of stations.entries()){
+  assert.equal(db.lineStationOrder.TokyuIkegami[s],i+1,s);
+  assert.equal(resolve('TokyuIkegami',s,1,true),'1',s);
+  assert.equal(resolve('TokyuIkegami',s,-1,true),'2',s);
+  assert.equal(resolve('TokyuIkegami',s,0,true),null,s);
+ }
+ for(const s of ['Gotanda','Kamata'])for(const d of [1,-1])assert.equal(resolve('TokyuIkegami',s,d,true),null,s);
+ assert.equal(resolve('TokyuOimachi','Hatanodai',1,true),null);
+ assert.equal(window.PlatformResolver.resolveTrain('TokyuIkegami','fixture','Weekday','2026-12-14','Hatanodai','06:00','departure'),null);
+ vm.runInNewContext(read('js/route-search.js'),{window,console});
+ vm.runInNewContext(read('js/route-timetable.js'),{window,Date,console});
+ const opts={mode:'depart',date:'2026-12-14',time:'18:00'};
+ for(const [a,b,p] of [['Hatanodai','Nagahara','1'],['Nagahara','Hatanodai','2'],['Ikegami','Hasunuma','1'],['Hasunuma','Ikegami','2']]){
+  const res=await window.RouteTimetable.enrichSegments(window.RouteSearch.findRoute(a,b,'combo').routeSegments,opts);
+  assert.equal(res.complete,false);assert.equal(res.platforms[0].platform,p);assert.equal(res.platforms[0].arrivalPlatform,p);
+  assert.equal(res.platforms[0].platformSource,'direction');
+ }
+});
