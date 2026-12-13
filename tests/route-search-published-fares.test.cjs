@@ -670,8 +670,9 @@ test('Disney Resort Line adult flat fare covers all 12 legal directed pairs and 
 
 test('跨JR与Metro同站普通换乘保留单独购票参考，不确认联络总价',()=>{
  const a=mr('Chiyoda','Kita-Senju','Nishi-Nippori'),b=mr('Yamanote','Nishi-Nippori','Ikebukuro'),tx={type:'transfer',station:'Nishi-Nippori',toStation:'Nishi-Nippori',walking:false,through:false};
- const q=api.publishedFare([a,tx,b]);assert.equal(q.cash,180);assert.equal(q.ic,178);assert.equal(q.complete,false);assert.equal(q.standaloneReference,true);assert.equal(q.items[0].segmentIndex,0);
- const rev=api.publishedFare([mr('Yamanote','Ikebukuro','Nishi-Nippori'),tx,mr('Chiyoda','Nishi-Nippori','Kita-Senju')]);assert.equal(rev.cash,180);assert.equal(rev.items[0].segmentIndex,2);
+ const q=api.publishedFare([a,tx,b]);assert.equal(q.cash,380);assert.equal(q.ic,377);assert.equal(q.complete,false);assert.equal(q.standaloneReference,true);assert.equal(q.items[0].segmentIndex,0);assert.equal(q.items[1].segmentIndex,2);
+ const partial=api.publishedFare([a,tx,mr('Yamanote','Nishi-Nippori','Takadanobaba')]);assert.equal(partial.cash,180);assert.equal(partial.ic,178);assert.equal(partial.complete,false);
+ const rev=api.publishedFare([mr('Yamanote','Ikebukuro','Nishi-Nippori'),tx,mr('Chiyoda','Nishi-Nippori','Kita-Senju')]);assert.equal(rev.cash,380);assert.equal(rev.items[0].segmentIndex,0);assert.equal(rev.items[1].segmentIndex,2);
  for(const bad of [{...tx,through:true},{...tx,walking:true},{...tx,station:'Fake'},{...tx,toStation:'Fake'}])assert.equal(api.publishedFare([a,bad,b]).cash,null);
  assert.equal(api.publishedFare([a,b]).cash,null);
  assert.equal(api.publishedFare([a,tx,b],{complete:true,connections:{1:{through:true}}}).cash,null);
@@ -686,4 +687,28 @@ test('票价排序异常不阻断其他候选的已核验信息',()=>{
  vm.runInNewContext(fn+'\nannotateRecommendationCosts(entries);',{window:fixture,entries,console:{warn(){}}});
  assert.equal(entries[0]._publishedFare,null);assert.equal(entries[1]._publishedFare.cash,180);
  assert.equal(entries[0]._geometry.km,2);assert.equal(entries[1]._detourCost,0);
+});
+
+test('山手线相邻站、京滨东北线共轨站对及西日暮里池袋使用现行成人现金及IC运价',()=>{
+ const seq=data.lines.Yamanote.stations;
+ const km10=[13,7,10,6,11,11,5,8,16,7,11,18,12,9,14,13,7,15,12,16,15,12,9,20,9,13,15,12,11,8];
+ assert.equal(km10.reduce((a,b)=>a+b,0),345);
+ for(let i=0;i<seq.length;i++)for(const [x,y] of [[seq[i],seq[(i+1)%seq.length]],[seq[(i+1)%seq.length],seq[i]]]){
+   const r=api.publishedFare([mr('Yamanote',x,y,{platformPath:[x,y]})]);
+   assert.equal(r.complete,true,x+' '+y);assert.equal(r.cash,160);assert.equal(r.ic,155);
+   assert.equal(r.items[0].fareDistanceKm,km10[i]/10);
+ }
+ const common=['Tabata','Nishi-Nippori','Nippori','Uguisudani','Ueno','Okachimachi','Akihabara','Kanda','Tokyo','Yurakucho','Shimbashi','Hamamatsucho','Tamachi','Takanawa-Gateway','Shinagawa'];
+ for(let i=1;i<common.length;i++)for(const [x,y] of [[common[i-1],common[i]],[common[i],common[i-1]]]){
+   const r=api.publishedFare([mr('KeihinTohoku',x,y)]);assert.equal(r.complete,true);assert.equal(r.cash,160);assert.equal(r.ic,155);
+ }
+ for(const [x,y,path] of [['Nishi-Nippori','Ikebukuro',seq.slice(7,13)],['Ikebukuro','Nishi-Nippori',seq.slice(7,13).reverse()]]){
+   const r=api.publishedFare([mr('Yamanote',x,y,{platformPath:path})]);assert.equal(r.cash,200);assert.equal(r.ic,199);
+   assert.equal(r.items[0].fareDistanceKm,6);assert.equal(r.items[0].fareRule,'yamanote-verified-short-od');
+ }
+ for(const bad of [mr('Yamanote','Tokyo','Kanda',{platformPath:['Tokyo','Ueno','Kanda']}),mr('Yamanote','Tokyo','Kanda',{trainType:'LimitedExpress'}),mr('Yamanote','Tokyo','Kanda',{sourceLineIds:['Yamanote','KeihinTohoku']}),mr('Yamanote','Tokyo','Fake'),mr('Yamanote','Tokyo','Okachimachi'),mr('KeihinTohoku','Omiya','Saitama-Shintoshin')]){
+   assert.equal(api.publishedFare([bad]).cash,null);
+ }
+ const route=mr('Yamanote','Tokyo','Kanda');
+ assert.equal(api.publishedFare([route],{complete:true,times:{0:{dateVerified:true,trainType:'odpt.TrainType:JR-East.LimitedExpress'}}}).cash,null);
 });

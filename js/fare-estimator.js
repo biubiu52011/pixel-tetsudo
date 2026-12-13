@@ -925,6 +925,39 @@
     var row=JR_EAST_MAIN_RATES.find(function(r){return km<=r[0];});
     return row?{cash:row[1],ic:row[2],billableKm:km}:null;
   }
+  // 山手线30个相邻站对、京滨东北线共用营业公里的田端—品川相邻站对，
+  // 以及双向交叉核验的西日暮里—池袋。其他站对仍须独立核验。
+  var JR_EAST_YAMANOTE_KM10=[13,7,10,6,11,11,5,8,16,7,11,18,12,9,14,13,7,15,12,16,15,12,9,20,9,13,15,12,11,8];
+  var JR_EAST_YAMANOTE_DISTANCE_SOURCE='https://machi-ga.com/entry/entry00234.html';
+  var JR_EAST_YAMANOTE_OD_SOURCE='https://www.jorudan.co.jp/norikae/route/%E8%A5%BF%E6%97%A5%E6%9A%AE%E9%87%8C_%E6%B1%A0%E8%A2%8B.html';
+  function jrEastYamanoteShortDistance(rides,db){
+    if(rides.length!==1)return null;
+    var s=rides[0].s,seq=JR_EAST_CORRIDORS.Yamanote,l=db.getLine(s.lineId);
+    if(!['Yamanote','KeihinTohoku'].includes(s.lineId)||!l||l.operator!=='JR-East'||!Array.isArray(l.stations)||
+       JR_EAST_YAMANOTE_KM10.length!==seq.length)return null;
+    var a=seq.indexOf(s.fromStation),b=seq.indexOf(s.toStation),n=seq.length;
+    if(a<0||b<0||a===b)return null;
+    var delta=(b-a+n)%n,km10=null,path=null;
+    if(delta===1||delta===n-1){
+      km10=JR_EAST_YAMANOTE_KM10[delta===1?a:b];path=[s.fromStation,s.toStation];
+    }else if(s.lineId==='Yamanote'&&odKey(s.fromStation,s.toStation)===odKey('Nishi-Nippori','Ikebukuro')){
+      km10=60;path=seq.slice(7,13);if(a>b)path.reverse();
+    }else return null;
+    if(s.lineId==='Yamanote'){
+      if(l.stations.length!==seq.length||!seq.every(function(st,i){return l.stations[i]===st;}))return null;
+    }else{
+      var common=['Tabata','Nishi-Nippori','Nippori','Uguisudani','Ueno','Okachimachi','Akihabara','Kanda','Tokyo','Yurakucho','Shimbashi','Hamamatsucho','Tamachi','Takanawa-Gateway','Shinagawa'];
+      var x=common.indexOf(s.fromStation),y=common.indexOf(s.toStation),offset=l.stations.indexOf(common[0]);
+      if(x<0||y<0||Math.abs(x-y)!==1||offset<0||
+        !common.every(function(st,i){return l.stations[offset+i]===st;}))return null;
+    }
+    if(s.platformPath!==undefined&&(!Array.isArray(s.platformPath)||s.platformPath.length!==path.length||
+      !path.every(function(st,i){return s.platformPath[i]===st;})))return null;
+    if((l.topologyBreaks||[]).some(function(e){return path.slice(1).some(function(st,i){
+      return (e.from===path[i]&&e.to===st)||(e.to===path[i]&&e.from===st);
+    });}))return null;
+    return km10;
+  }
   function jrEastFare(segments,schedule){
     var db=window.RailwayDB;if(!db||!db.getLine)return null;
     var rides=segments.map(function(s,i){return {s:s,i:i};}).filter(function(v){return v.s&&v.s.type==='ride';});
@@ -934,6 +967,8 @@
     var special=JR_EAST_SPECIAL_INDEX.get(pair);
     var published=special||JR_EAST_OD_INDEX.get(pair);
     var fareKm10=JR_EAST_DISTANCE_INDEX.get(pair);
+    var shortYamanote=!published&&fareKm10===undefined?jrEastYamanoteShortDistance(rides,db):null;
+    if(shortYamanote!==null)fareKm10=shortYamanote;
     var band=published?null:jrEastMainBand(fareKm10);
     if(!published&&!band)return null;
     if(segments.some(function(s,i){return !s||(s.type!=='ride'&&(s.type!=='transfer'||
@@ -979,10 +1014,10 @@
     var extra=published&&published[0]==='Tokyo'&&['Kamakura','Odawara','Kumagaya'].includes(published[1]);
     return Object.assign({segmentIndex:first.i,segmentIndices:rides.map(function(v){return v.i;}),
       lineId:first.s.lineId,operator:'JR-East',cash:published?published[2]:band.cash,ic:published?published[3]:band.ic,
-      source:special?JR_EAST_SPECIAL_SOURCE:band?JR_EAST_RATE_SOURCE:extra?JR_EAST_EXTRA_SOURCE:JR_EAST_OD_SOURCE,
-      ruleSource:'https://www.jreast.co.jp/kippu/1103.html',effectiveFrom:'2026-03-14',checkedOn:'2026-12-08'},
+      source:special?JR_EAST_SPECIAL_SOURCE:shortYamanote!==null?'https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/kansen.pdf':band?JR_EAST_RATE_SOURCE:extra?JR_EAST_EXTRA_SOURCE:JR_EAST_OD_SOURCE,
+      ruleSource:'https://www.jreast.co.jp/kippu/1103.html',effectiveFrom:'2026-03-14',checkedOn:shortYamanote!==null?'2026-12-13':'2026-12-08'},
       special?{fareRule:'published-specific-od',specificStatus:special[4]}:
-      band?{fareRule:'article-69-shorter-distance',fareDistanceKm:fareKm10/10,billableKm:band.billableKm,distanceSource:JR_EAST_DISTANCE_SOURCE}:{});
+      band?{fareRule:shortYamanote!==null?'yamanote-verified-short-od':'article-69-shorter-distance',fareDistanceKm:fareKm10/10,billableKm:band.billableKm,distanceSource:shortYamanote!==null?JR_EAST_YAMANOTE_DISTANCE_SOURCE:JR_EAST_DISTANCE_SOURCE,...(shortYamanote===60?{odCrosscheckSource:JR_EAST_YAMANOTE_OD_SOURCE}:{})}:{});
   }
   // 2026-11-06 filing: use CURRENT fares, not the proposed March 2028 tariff.
   // Airport promotional pages conflict with the dated station fare PDFs.

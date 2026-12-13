@@ -4,6 +4,11 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-13 — 山手线及京滨东北线共用区间短程运价（PARTIAL）
+
+- JR东日本2026-03-14改定后幹线成人运价表 https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/kansen.pdf ；山手线30站相邻营业公里 https://machi-ga.com/entry/entry00234.html （2021年5月、高轮开业后，总34.5km）；现行西日暮里—池袋双向6.0km/200/199由 https://www.jorudan.co.jp/norikae/route/%E8%A5%BF%E6%97%A5%E6%9A%AE%E9%87%8C_%E6%B1%A0%E8%A2%8B.html 及反向查询交叉核对；京滨东北与山手线田端—品川并行 https://timetables.jreast.co.jp/timetable/list0972.html 、https://toyokeizai.net/articles/-/107141?display=b 。相邻30+14及特定OD1，共90个有向线路站对，复用现行费率并保持原特定额优先；不推测其他跨线短径。严格线路、路径、付费车种门禁，保留跨公司总价未确认。同步home指纹。
+- 实际源码隔离票价48/48（模拟Node入口）、五组canonical寻路回放通过。西日暮里—池袋200/199，北千住—池袋单独购票参考380/377；东京—有乐町双向160/155。完整Node、正式CI/部署/线上回读待验；未修改SQL/Edge。
+
 ## 2026-12-13 — 票价专项异常隔离与跨公司参考回填（PARTIAL）
 
 - 基于fcd74e3，保留用户要求删除的未接续参考时刻。仅对JR东日本与Metro/京成的两段同站普通非直通换乘，在原优先联络/特急/直通报价均未命中后复用既有公司独立运价，明确四语单独购票参考、总价未确认；拒绝错误站点、站外步行、直通、合并服务；不扩展缺失JR OD或未核验优惠。排序票价异常独立隔离。同步七页资源指纹。
