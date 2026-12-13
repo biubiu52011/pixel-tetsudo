@@ -675,11 +675,11 @@
           self.performSearch();
         });
       });
-      var labels={ja:['経路','件の候補','時刻表一致','時刻未確認','到着時刻未確認'],
-        zh:['方案','个候选','班次已匹配','班次未确认','到达时刻未确认'],
-        en:['Route','options','Timetable matched','Timetable unconfirmed','Arrival time unavailable'],
-        ko:['경로','개 후보','시간표 확인','시간표 미확인','도착 시각 미확인']}[window.currentLang]||
-        ['Route','options','Timetable matched','Timetable unconfirmed','Arrival time unavailable'];
+      var labels={ja:['経路','件の候補','時刻表一致','経路のみ・接続未確認','到着時刻未確認'],
+        zh:['方案','个候选','班次已匹配','仅线路路径·接续未确认','到达时刻未确认'],
+        en:['Route','options','Timetable matched','Route only · connection unconfirmed','Arrival time unavailable'],
+        ko:['경로','개 후보','시간표 확인','경로만 · 환승 미확인','도착 시각 미확인']}[window.currentLang]||
+        ['Route','options','Timetable matched','Route only · connection unconfirmed','Arrival time unavailable'];
       var count=document.createElement('p');
       count.className='journey-options-count';
       count.textContent=entries.length+' '+labels[1];
@@ -1007,8 +1007,9 @@
                 _known : _typeName;
             }
           }
-          // 单段参考明确标注接续未确认，不写入整程时间或票价。
-          if(res&&!res.complete){
+          // 未匹配多段行程只显示网络路径与独立方向番线。
+          // 各段独立参考可能互相倒序，绝不能回填到同一个行程时间轴。
+          if(res&&!res.complete&&segs.filter(function(s){return s&&s.type==='ride';}).length<=1){
             var refLabels={
               ja:['区間参考・接続未確認','日付・接続未確認の参考'],
               zh:['单段参考·接续未确认','日期及接续未核验的参考时刻'],
@@ -1062,6 +1063,21 @@
             // When a through-service is downgraded, reveal the reserved UI slots.
             var slots = _tr.querySelector('.journey-platform-change');
             if (slots) slots.hidden = false;
+          }
+          // 普通换乘也必须标明接续未核实，而不仅是直通降级节点。
+          if(!res||!res.complete){
+            var unconfirmed={ja:'乗換未確認',zh:'换乘未确认',en:'Transfer unconfirmed',ko:'환승 미확인'}[lang]||'Transfer unconfirmed';
+            segs.forEach(function(seg,idx){
+              if(!seg||seg.type!=='transfer'||seg.endpointWalk)return;
+              var card=view.querySelector('[data-tx-idx="'+idx+'"]');
+              if(!card)return;
+              card.dataset.connectionStatus='unconfirmed';
+              card.classList.remove('journey-transfer--through');
+              var label=card.querySelector('.journey-transfer-text');
+              if(label){label.classList.remove('journey-transfer-text--through');label.textContent=unconfirmed;}
+              var slots=card.querySelector('.journey-platform-change');
+              if(slots)slots.hidden=false;
+            });
           }
           Object.keys(_connections).forEach(function(idx){
             var c=_connections[idx];

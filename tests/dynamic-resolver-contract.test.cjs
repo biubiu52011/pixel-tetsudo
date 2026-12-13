@@ -932,3 +932,53 @@ test('独立番线解析及线路同步异常不清空其他已知字段',async(
   assert.equal(plan.complete,false);assert.equal(plan.diagnostics[1].sourceStatus,'source-error');
   assert.equal(plan.referenceTimes[0].dep,'18:03');assert.equal(plan.platforms[0].platform,'1');
 });
+
+test('未接续的独立时刻不拼接成行程：赤羽22:46到、22:40发，保留番线并选取真实可接续候选',async()=>{
+  const date='2026-12-13';
+  const row=(from,to,dep,arr,n,verified)=>({_serviceDate:date,_timetableDateVerified:verified,
+    'odpt:calendar':'odpt.Calendar:SaturdayHoliday','odpt:trainNumber':n,
+    'odpt:trainTimetableObject':[{'odpt:departureStation':from,'odpt:departureTime':dep},
+      {'odpt:arrivalStation':to,'odpt:arrivalTime':arr}]});
+  const segs=[{type:'ride',lineId:'Takasaki',fromStation:'Ueno',toStation:'Akabane',direction:1},
+    {type:'transfer',station:'Akabane',fromLine:'Takasaki',toLines:['ShonanShinjuku'],walkingDuration:3},
+    {type:'ride',lineId:'ShonanShinjuku',fromStation:'Akabane',toStation:'Ikebukuro',direction:1}];
+  const ui=read('js/search-ui.js'),start=ui.indexOf('          // Recalculate reserved-seat fare only from the matched train.'),
+    end=ui.indexOf('          // Static best path may have no trains',start);
+  assert.ok(start>=0&&end>start);
+  for(const verified of [false,true])for(const mode of ['depart','arrive'])for(const feasible of [false,true]){
+    const rows={Takasaki:[row('Ueno','Akabane','22:37','22:46','T1',verified)],
+      ShonanShinjuku:[row('Akabane','Ikebukuro','22:40','22:51','S1',verified)]};
+    if(feasible)rows.ShonanShinjuku.push(row('Akabane','Ikebukuro','22:52','23:03','S2',verified));
+    const window={RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]}},RailwayDB:{getLine:()=>({})},
+      PlatformResolver:{resolve:(line)=>line==='Takasaki'?'4':'5'},
+      ODPTClient:{getCachedTrainRuns:async id=>rows[id]||[]},
+      escapeHtml:String,currentLang:'ja'};
+    vm.runInNewContext(read('js/route-timetable.js'),{window,Date,console});
+    const res=await window.RouteTimetable.enrichSegments(segs,{mode,date,time:mode==='depart'?'22:35':'23:15'});
+    assert.equal(res.complete,feasible);
+    if(!feasible){
+      assert.equal(res.referenceTimes[0].arr,'22:46');
+      assert.equal(res.referenceTimes[2].dep,'22:40');
+    }else{assert.equal(res.times[2].dep,'22:52');}
+    for(const lang of ['ja','zh','en','ko']){
+      const nodes=new Map(),node=key=>{
+        if(!nodes.has(key))nodes.set(key,{textContent:'—',dataset:{},hidden:true,classList:{toggle(){},remove(){}},
+          querySelector(s){return node(key+' '+s);},closest(s){return node(key+' '+s);}});
+        return nodes.get(key);
+      };
+      vm.runInNewContext(ui.slice(start,end),{window,view:{querySelector:node},res,segs,lang,t:k=>k,transfers:1,
+        destinationLabel:()=>'',suppressDuplicatePlatform:()=>{},console:{warn(){}}});
+      assert.equal(node('[data-seg-dep-time="0"]').textContent,feasible?'22:37':'—');
+      assert.equal(node('[data-seg-arr-time="0"]').textContent,feasible?'22:46':'—');
+      assert.equal(node('[data-seg-dep-time="2"]').textContent,feasible?'22:52':'—');
+      assert.equal(node('[data-seg-arr-time="2"]').textContent,feasible?'23:03':'—');
+      assert.equal(node('[data-tx-idx="1"] .journey-platform-change [data-platform-value="arrival"]').textContent,'4');
+      assert.equal(node('[data-tx-idx="1"] .journey-platform-change [data-platform-value="departure"]').textContent,'5');
+      if(!feasible){
+        assert.equal(node('[data-tx-idx="1"]').dataset.connectionStatus,'unconfirmed');
+        assert.equal(node('[data-tx-idx="1"] .journey-transfer-text').textContent,
+          {ja:'乗換未確認',zh:'换乘未确认',en:'Transfer unconfirmed',ko:'환승 미확인'}[lang]);
+      }
+    }
+  }
+});
