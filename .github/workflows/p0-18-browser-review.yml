@@ -1,0 +1,59 @@
+name: P0-18 browser and coordinate acceptance (read-only)
+on:
+  push:
+    branches: ['audit/p0-18-landing-20261214']
+    paths: ['.github/workflows/p0-18-browser-review.yml','tools/p0-18-browser-review.cjs','tools/p0-18-coordinate-review.cjs']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Build exact PR head
+        run: |
+          cp tools/p0-18-browser-review.cjs "$RUNNER_TEMP/"
+          git checkout --detach 26afcad8731d74b90943e9fe5ade7d1927f02529
+          node scripts/build-pages-site.cjs
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+          cp "$RUNNER_TEMP/p0-18-browser-review.cjs" ./p0-18-browser-review.cjs
+      - name: Actual Chromium on built Pages, no production calls
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory .pages-dist >/tmp/p0-18-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/pages/home.html >/dev/null && break; sleep 1; done
+          node p0-18-browser-review.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p0-18-browser-report
+          path: ${{ runner.temp }}/p0-18-browser.json
+          if-no-files-found: ignore
+  coordinates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: node tools/p0-18-coordinate-review.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p0-18-n02-report
+          path: ${{ runner.temp }}/p0-18-n02.json
+          if-no-files-found: ignore
