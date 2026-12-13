@@ -743,3 +743,14 @@ test('东海道线东京至小田原相邻普通运价双向回归',()=>{
  for(const bad of [mr('Tokaido','Fujisawa','Chigasaki'),mr('Tokaido','Fujisawa','Tsujido',{trainType:'LimitedExpress'}),mr('Tokaido','Fujisawa','Tsujido',{platformPath:['Fujisawa','Chigasaki','Tsujido']}),mr('Tokaido','Odawara','Hayakawa'),mr('Tokaido','Fujisawa','Fake')])assert.equal(api.publishedFare([bad]).cash,null);
  const ride=mr('Tokaido','Fujisawa','Tsujido');assert.equal(api.publishedFare([ride],{complete:true,times:{0:{dateVerified:true,trainType:'odpt.TrainType:JR-East.LimitedExpress'}}}).cash,null);
 });
+
+
+test('横须贺线大船至久里滨相邻普通运价双向回归',()=>{
+ const cases=[["Kurihama","Kinugasa",46,200,199],["Kinugasa","Yokosuka",34,200,199],["Yokosuka","Taura",21,160,155],["Taura","Higashi-Zushi",34,200,199],["Higashi-Zushi","Zushi",20,160,155],["Zushi","Kamakura",39,200,199],["Kamakura","Kita-Kamakura",22,160,155],["Kita-Kamakura","Ofuna",23,160,155]];
+ for(const [a,b,km,cash,ic] of cases)for(const [x,y] of [[a,b],[b,a]]){
+  const r=api.publishedFare([mr('Yokosuka',x,y)]);assert.equal(r.complete,true,x+' '+y);assert.equal(r.cash,cash);assert.equal(r.ic,ic);
+  if(r.items[0].fareRule==='verified-adjacent-od')assert.equal(r.items[0].fareDistanceKm,km/10);
+ }
+ for(const bad of [mr('Yokosuka','Kurihama','Yokosuka'),mr('Yokosuka','Kamakura','Zushi',{trainType:'LimitedExpress'}),mr('Yokosuka','Kamakura','Zushi',{platformPath:['Kamakura','Taura','Zushi']}),mr('Yokosuka','Kamakura','Zushi',{arrivalLineId:'Keikyu'}),mr('Yokosuka','Kurihama','Fake')])assert.equal(api.publishedFare([bad]).cash,null);
+ const ride=mr('Yokosuka','Kinugasa','Kurihama');assert.equal(api.publishedFare([ride],{complete:true,times:{0:{dateVerified:true,trainType:'odpt.TrainType:JR-East.LimitedExpress'}}}).cash,null);
+});

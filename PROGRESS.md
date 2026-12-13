@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-13 — 横须贺线大船—久里滨相邻普通运价（PARTIAL）
+
+- 前批42b6b7b专项CI及Pages工作流均成功，实际deploy成功。根据JR改定后官方干线表 https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/kansen.pdf （已核对原PDF图像）、营业公里表 https://kippu-navi.com/data/lines/横須賀線 与 https://railway.sidearrow.net/line/detail/125a38ea/?type=passengers 的搜索索引资料、完整站间表 https://enpedia.rxy.jp/wiki/JR横須賀線 ，大船—久里滨9站8相邻区间双向16个样本、净增16。镰仓—逗子、衣笠—久里滨均为200/199，分别与 https://www.jorudan.co.jp/norikae/route/鎌倉_逗子.html 及 https://www.navitime.co.jp/transfer/searchlist?defaultCondition=0&dnvStationCode=00001627&orvStationCode=00000410 当期公开结果交叉核对。公里表网页直接打开失败，使用检索索引多源一致数据；不延伸东京方向的共轨计费规则，不推断非相邻新OD或付费服务。实际源码隔离票价回归52/52（模拟Node入口），同步首页资源指纹。正式CI、Pages及生产浏览器待验；未改生产SQL/Edge。
+
 ## 2026-12-13 — 东海道线相邻普通运价（PARTIAL）
 
 - 前批4235d4b三项正式CI均成功且Pages deploy成功。依据JR改定后干线运价 https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/kansen.pdf 、内阁府东京—热海营业公里表 https://www8.cao.go.jp/okinawa/6/67_30syosaicyosua_4-2.pdf#page=15（网页文本可读，原PDF截图未取得）及 https://kippu-navi.com/data/lines/東海道本線 ，在现有Tokaido东京—小田原站序内覆盖30个有向相邻普通站对，净新增30；保留既有OD优先及付费服务/错误路径门禁。不延伸小田原以西或推断其他非相邻OD。横滨—户塚260/253、藤泽—辻堂200/199、川崎—横滨260/253与2026-12-13公开查询交叉核对。实际源码隔离票价回归51/51（模拟Node入口），同步首页资源指纹。正式CI、Pages及生产浏览器待验；未改生产SQL/Edge。
