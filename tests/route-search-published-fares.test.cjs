@@ -667,3 +667,23 @@ test('Disney Resort Line adult flat fare covers all 12 legal directed pairs and 
  const partial=api.publishedFare([{type:'ride',lineId:'Keiyo',fromStation:'Maihama',toStation:'Shin-Kiba'},a]);
  assert.equal(partial.complete,false);assert.equal(partial.cash,300);
 });
+
+test('跨JR与Metro同站普通换乘保留单独购票参考，不确认联络总价',()=>{
+ const a=mr('Chiyoda','Kita-Senju','Nishi-Nippori'),b=mr('Yamanote','Nishi-Nippori','Ikebukuro'),tx={type:'transfer',station:'Nishi-Nippori',toStation:'Nishi-Nippori',walking:false,through:false};
+ const q=api.publishedFare([a,tx,b]);assert.equal(q.cash,180);assert.equal(q.ic,178);assert.equal(q.complete,false);assert.equal(q.standaloneReference,true);assert.equal(q.items[0].segmentIndex,0);
+ const rev=api.publishedFare([mr('Yamanote','Ikebukuro','Nishi-Nippori'),tx,mr('Chiyoda','Nishi-Nippori','Kita-Senju')]);assert.equal(rev.cash,180);assert.equal(rev.items[0].segmentIndex,2);
+ for(const bad of [{...tx,through:true},{...tx,walking:true},{...tx,station:'Fake'},{...tx,toStation:'Fake'}])assert.equal(api.publishedFare([a,bad,b]).cash,null);
+ assert.equal(api.publishedFare([a,b]).cash,null);
+ assert.equal(api.publishedFare([a,tx,b],{complete:true,connections:{1:{through:true}}}).cash,null);
+ assert.equal((fs.readFileSync('js/translations.js','utf8').match(/"search\.fare_standalone":/g)||[]).length,4);
+});
+test('票价排序异常不阻断其他候选的已核验信息',()=>{
+ const ui=fs.readFileSync('js/search-ui.js','utf8');
+ const fn=ui.slice(ui.indexOf('  function annotateRecommendationCosts('),ui.indexOf('  function compareJourneys('));
+ const fixture={RouteSearch:{routeGeometry:()=>({km:2,repeated:false})},FareEstimator:{publishedFare:segs=>{if(segs[0].fail)throw Error('fixture');return {cash:180,ic:178,complete:true};}}};
+ const schedule={complete:true,serviceDateVerified:true,arrivalClockConfirmed:true};
+ const entries=[{schedule,route:{routeSegments:[{fail:true}]}},{schedule,route:{routeSegments:[{}]}}];
+ vm.runInNewContext(fn+'\nannotateRecommendationCosts(entries);',{window:fixture,entries,console:{warn(){}}});
+ assert.equal(entries[0]._publishedFare,null);assert.equal(entries[1]._publishedFare.cash,180);
+ assert.equal(entries[0]._geometry.km,2);assert.equal(entries[1]._detourCost,0);
+});

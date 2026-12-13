@@ -51,7 +51,8 @@
       e.schedule.serviceDateVerified===true&&e.schedule.arrivalClockConfirmed===true;});
     eligible.forEach(function(e){
       e._geometry=api&&api.routeGeometry?api.routeGeometry(e.route):null;
-      e._publishedFare=fare&&fare.publishedFare?fare.publishedFare(e.route.routeSegments,e.schedule):null;
+      try { e._publishedFare=fare&&fare.publishedFare?fare.publishedFare(e.route.routeSegments,e.schedule):null; }
+      catch(fareError) { e._publishedFare=null; console.warn('[SearchUI] fare ranking failed',fareError); }
     });
     var lengths=eligible.filter(function(e){return e._geometry&&!e._geometry.repeated;}).map(function(e){return e._geometry.km;});
     var shortest=lengths.length?Math.min.apply(null,lengths):null;
@@ -794,7 +795,7 @@
       if(published&&published.cash!==null){
         var amount='¥'+published.cash.toLocaleString('ja-JP');
         if(published.cash!==published.ic)amount+=' / IC ¥'+published.ic.toLocaleString('ja-JP');
-        fareLabel=t(published.complete?'search.fare_published':'search.fare_partial').replace('{amount}',amount);
+        fareLabel=(published.standaloneReference?t('search.fare_standalone'):t(published.complete?'search.fare_published':'search.fare_partial')).replace('{amount}',amount);
         if(published.complete)fareClass='';
       }
       html += '<span class="journey-fare '+fareClass+'">'+window.escapeHtml(fareLabel)+'</span>';
@@ -917,7 +918,7 @@
               if(actual.cash!==null){
                 var amount='¥'+actual.cash.toLocaleString('ja-JP');
                 if(actual.cash!==actual.ic)amount+=' / IC ¥'+actual.ic.toLocaleString('ja-JP');
-                label=t(actual.complete?'search.fare_published':'search.fare_partial').replace('{amount}',amount);
+                label=(actual.standaloneReference?t('search.fare_standalone'):t(actual.complete?'search.fare_published':'search.fare_partial')).replace('{amount}',amount);
               }
               fareNode.textContent=label;
               fareNode.classList.toggle('journey-fare--unknown',!actual.complete);

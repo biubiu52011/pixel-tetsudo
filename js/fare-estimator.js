@@ -1465,6 +1465,38 @@
     });
     return Object.assign({},result,{fareOnlySplit:true});
   }
+  // 跨公司普通换乘：独立报价仅作单独购票参考，不能证明联络总价。
+  function independentOperatorReference(segments,schedule){
+    var db=window.RailwayDB;
+    if(!db||!db.getLine||segments.length!==3)return null;
+    var a=segments[0],tx=segments[1],b=segments[2];
+    if(!a||!b||!tx||a.type!=='ride'||b.type!=='ride'||tx.type!=='transfer'||
+       tx.through||tx.walking||tx.reboard||tx.endpointWalk||a.toStation!==b.fromStation||
+       tx.station!==a.toStation||(tx.toStation||tx.station)!==b.fromStation||
+       (schedule&&schedule.connections&&schedule.connections[1]&&schedule.connections[1].through))return null;
+    var la=db.getLine(a.lineId),lb=db.getLine(b.lineId);
+    if(!la||!lb||la.operator===lb.operator||
+       ![la.operator,lb.operator].includes('JR-East')||
+       ![la.operator,lb.operator].some(function(op){return op==='TokyoMetro'||op==='Keisei';}))return null;
+    if(![a,b].every(function(s,i){
+      var l=i?lb:la;
+      return Array.isArray(l.stations)&&s.fromStation!==s.toStation&&
+        l.stations.includes(s.fromStation)&&l.stations.includes(s.toStation)&&
+        !s.servicePath&&!s.arrivalLineId&&(!s.sourceLineIds||
+        (Array.isArray(s.sourceLineIds)&&s.sourceLineIds.length===1&&s.sourceLineIds[0]===s.lineId));
+    }))return null;
+    var items=[],cash=0,ic=0,unknown=1;
+    [0,2].forEach(function(i){
+      var sub=schedule?Object.assign({},schedule,{times:{0:schedule.times&&schedule.times[i]},connections:{}}):null;
+      var q=publishedFare([segments[i]],sub);
+      if(!q.complete||!Number.isFinite(q.cash)||!Number.isFinite(q.ic)){unknown++;return;}
+      cash+=q.cash;ic+=q.ic;
+      q.items.forEach(function(item){
+        items.push(Object.assign({},item,{segmentIndex:i,segmentIndices:[i]}));
+      });
+    });
+    return items.length?{complete:false,cash:cash,ic:ic,items:items,unknown:unknown,standaloneReference:true}:null;
+  }
   function publishedFare(segments,schedule) {
     var items=[], unknown=0, cash=0, ic=0;
     if(!Array.isArray(segments))return {complete:false,cash:null,ic:null,items:[],unknown:0};
@@ -1494,6 +1526,8 @@
     if(toei)return {complete:true,cash:toei.cash,ic:toei.ic,items:[toei],unknown:0};
     var metro=metroFare(segments,schedule);
     if(metro)return {complete:true,cash:metro.cash,ic:metro.ic,items:[metro],unknown:0};
+    var independent=independentOperatorReference(segments,schedule);
+    if(independent)return independent;
     segments.forEach(function(s,i){
       if(!s||s.type!=='ride')return;
       var special=skylinerFare(s,i,segments,schedule)||toneriFare(s,i,segments);
