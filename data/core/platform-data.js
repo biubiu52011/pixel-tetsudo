@@ -487,6 +487,8 @@ window.PLATFORM_DATA = {
   },
   // ===== 武蔵野線（府中本町@0 → 西船橋@25；下り=南浦和・西船橋方面=升序1） =====
   "Musashino": {
+    // 府中本町终到普通列车2番、往西船桥始发3番；方向参考，不是逐车次实况。
+    "Fuchu-Hommachi": { "1": "3", "-1": "2" }, // https://wadattsu261.com/content/fuchuhommachi-musashino-nambuhome-info/ ; https://www.jreast.co.jp/estation/stations/1374.html
     // Single directional platform numbers from station boarding guides; unresolved conflicting or variable platforms excluded.
     "Shin-Kodaira": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/shinkodaira-musashinohome-info/
     "Nishi-Urawa": { "1": "3", "-1": "2" }, // https://wadattsu261.com/content/nishiurawa-musashinohome-info/

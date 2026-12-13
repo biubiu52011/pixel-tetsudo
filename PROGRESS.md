@@ -4,6 +4,11 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-13 — 武藏野线府中本町番线与全网覆盖复测（PARTIAL）
+
+- 前批5875e34正式专项CI及Pages工作流均成功。基于府中本町普通武藏野线终到2番、往西船桥始发3番的站台指南 https://wadattsu261.com/content/fuchuhommachi-musashino-nambuhome-info/ 、JR构内图 https://www.jreast.co.jp/estation/stations/1374.html 及站点发车信息交叉核对，新增2个唯一方向参考槽，保留南武线独立身份，不声称具体车次的实际番线。原生成器构建基线逐字相同，使用原生成函数重新生成配置包，同步首页/列车/运行情报三页指纹。新增实际canonical寻路双向回放：府中本町出发3番、到达2番、北府中原有2/1番保持、无班次时标为direction；严格方向0及未验证日期车次保持未知。新增隔离回归通过；正式全套CI与线上验收待回读。
+- 同原全网审计口径复测5875e34：307线、10936有向相邻站样本，现金IC均有1068（9.77%，原674，净增394），32线有结果、25线全相邻样本有结果、0抛错；JR东日本410/3472（原16）。原番线1066/11592，府中本町候选增加2至1068；仍为原始方向槽，包含终点不适用方向，不能等同实际行程覆盖。2026年12月JR时刻表存在，但逐车次详情无法稳定获取；不延长11月专用番线，不将南古谷早班始发例外误作固定1番（https://wadattsu261.com/content/minamifuruya-kawagoe-saikyohome-info/ 、https://timetables.jreast.co.jp/2612/timetable/tt1501/1501010.html）。逐车次及非相邻OD仍待处理。未修改生产SQL/Edge。
+
 ## 2026-12-13 — 京叶、武藏野、埼京川越短程运价及番线复核（PARTIAL）
 
 - 复用FareEstimator相邻OD所有者，新增京叶34、武藏野50、埼京川越46个有向线路站对验证（合计130，4个已有正式OD优先，净增126）。依据JR东日本改定后干线费率 https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/kansen.pdf ，京叶营业公里 https://kippu-navi.com/data/lines/京葉線 与 https://raillab.jp/transport/225 ，武藏野 https://kippu-navi.com/data/lines/武蔵野線 与 https://railway.sidearrow.net/line/detail/68cf0def/?type=passengers ，埼京 https://raillab.jp/transport/325 及埼玉县官方营业公里表 https://www.pref.saitama.lg.jp/documents/2461/eigyoukiro.pdf（同时核对川越与武藏野县内区间，川越全线另参 https://kippu-navi.com/data/lines/川越線）。只核验相邻同线普通成人运价，不外推跨线特殊规则或非相邻OD。首页指纹同步。

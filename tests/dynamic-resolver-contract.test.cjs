@@ -1007,3 +1007,23 @@ test('四语单乘车段也不显示未接续的独立参考及重复警告',()=
     assert.match(node('[data-seg-arr-platform="0"]').textContent,/2/);
   }
 });
+
+test('武藏野线府中本町终到2番、始发3番，独立于车次与南武线',async()=>{
+ const db=JSON.parse(read('data/core/railway_data.compact.json'));
+ const window={RailwayDB:{getLine:id=>db.lines[id],getAllLines:()=>db.lines,getData:()=>db,getLineDurations:id=>db.lines[id]?.durations||[]},LINE_STATION_ORDER:db.lineStationOrder,RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]},TRUNK_MAIN_LINE_IDS:[]},ODPTClient:{getCachedTrainRuns:async()=>[]}};
+ vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+ const resolve=window.PlatformResolver.resolve;
+ assert.equal(resolve('Musashino','Fuchu-Hommachi',1,true),'3');
+ assert.equal(resolve('Musashino','Fuchu-Hommachi',-1,true),'2');
+ assert.equal(resolve('Nambu','Fuchu-Hommachi',1,true),'4');
+ assert.equal(resolve('Nambu','Fuchu-Hommachi',-1,true),'1');
+ assert.equal(resolve('Musashino','Fuchu-Hommachi',0,true),null);
+ assert.equal(window.PlatformResolver.resolveTrain('Musashino','fixture','Weekday','2026-12-14','Fuchu-Hommachi','06:00','departure'),null);
+ vm.runInNewContext(read('js/route-search.js'),{window,console});
+ vm.runInNewContext(read('js/route-timetable.js'),{window,Date,console});
+ const opts={mode:'depart',date:'2026-12-13',time:'18:00'};
+ const a=await window.RouteTimetable.enrichSegments(window.RouteSearch.findRoute('Fuchu-Hommachi','Kita-Fuchu','combo').routeSegments,opts);
+ const b=await window.RouteTimetable.enrichSegments(window.RouteSearch.findRoute('Kita-Fuchu','Fuchu-Hommachi','combo').routeSegments,opts);
+ assert.equal(a.complete,false);assert.equal(a.platforms[0].platform,'3');assert.equal(a.platforms[0].platformSource,'direction');
+ assert.equal(b.complete,false);assert.equal(b.platforms[0].arrivalPlatform,'2');assert.equal(b.platforms[0].arrivalPlatformSource,'direction');
+});
