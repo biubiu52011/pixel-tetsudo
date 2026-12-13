@@ -74,6 +74,7 @@
   }
 
   function invalidate() {
+    _identitySnapshot = null;
     _lineStationIds = null;
     _jpToEn = {}; _enToJp = {};
     _enToCanon = {}; _jpToCanon = {};
@@ -341,7 +342,35 @@
       ambiguous:peers.length > 0};
   }
 
+  // 历史身份迁移元数据，不是第二套 canonical 拓扑。
+  var _identitySnapshot = null;
+  var identitySplits = {
+    Kawai:{id:'Kawai-Suigun',local:'Ome',remote:'SuigunBranch',ja:'川井',newJa:'河合',ko:'카와이'},
+    Kuji:{id:'Kuji-Hachinohe',local:'Nambu',remote:'Hachinohe',ja:'久地',newJa:'久慈',ko:'쿠지'}
+  };
+  function legacyIdentityStatus(value) {
+    var normalize=function(s){return _asciiLower(s||'').replace(/[-_\s]/g,'');};
+    var q=normalize(value);
+    var old=Object.keys(identitySplits).find(function(k){
+      var p=identitySplits[k];
+      return [k,p.id,p.ja,p.newJa,p.ko].some(function(x){return normalize(x)===q;});
+    });
+    if(!old)return null;
+    var p=identitySplits[old],db=window.RailwayDB,lines=db&&db.getAllLines&&db.getAllLines(),i18n=window.RAILWAY_I18N||{};
+    var loaded=!!(window.DataLoader&&window.DataLoader.isLoaded&&window.DataLoader.isLoaded());
+    if(!_identitySnapshot||_identitySnapshot.lines!==lines||_identitySnapshot.i18n!==i18n||_identitySnapshot.loaded!==loaded){
+      _identitySnapshot={lines:lines,i18n:i18n,loaded:loaded,states:Object.create(null)};
+    }
+    if(_identitySnapshot.states[old])return _identitySnapshot.states[old];
+    var membership=function(key){return Object.keys(lines||{}).filter(function(k){return (lines[k].stations||[]).includes(key);});};
+    var a=i18n[old],b=i18n[p.id],oldLines=membership(old),newLines=membership(p.id);
+    var complete=!!(a&&b&&['ja','zh','en','ko'].every(function(l){return typeof a[l]==='string'&&a[l].length>0&&typeof b[l]==='string'&&b[l].length>0;}));
+    var ready=!!(loaded&&hasCanonicalId(old)&&hasCanonicalId(p.id)&&oldLines.length===1&&oldLines[0]===p.local&&newLines.length===1&&newLines[0]===p.remote&&complete&&a.ja===p.ja&&a.zh===p.ja&&b.ja===p.newJa&&b.zh===p.newJa&&a.en===b.en&&a.ko===b.ko);
+    return _identitySnapshot.states[old]=Object.freeze({key:old,ids:Object.freeze([old,p.id]),local:p.local,remote:p.remote,ready:ready});
+  }
   window.StationResolver = {
+    legacyIdentityStatus: legacyIdentityStatus,
+    identitySplitStates: function(){return Object.keys(identitySplits).map(legacyIdentityStatus);},
     hasCanonicalId: hasCanonicalId,
     stationPresentation: stationPresentation,
     resolve: resolve,

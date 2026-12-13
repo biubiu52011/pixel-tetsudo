@@ -6,7 +6,7 @@
 (function() {
   'use strict';
 
-  let _graphCache = null;
+  let _graphCache = null, _graphSource = null, _graphUnavailable = null;
   let _graphVersion = 0;
 
   /**
@@ -67,43 +67,50 @@
     const [station, lineId, visit] = base.split(STATE_SEP);
     return { station, lineId, visit: visit === undefined ? null : Number(visit), phase:phase||'start' };
   }
+  function unavailableIdentityKeys() {
+    var r=window.StationResolver;
+    return new Set(r&&r.identitySplitStates?r.identitySplitStates().filter(function(s){return !s.ready;}).flatMap(function(s){return s.ids;}):[]);
+  }
   function buildStationGraph() {
-    if (_graphCache) return _graphCache;
+    const source=window.RailwayDB?window.RailwayDB.getAllLines():(window.DataLayer?window.DataLayer.getAllLines():window.UNIFIED_LINES||{});
+    const unavailable=unavailableIdentityKeys(), signature=Array.from(unavailable).sort().join('|');
+    if(_graphCache&&_graphSource===source&&_graphUnavailable===signature)return _graphCache;
+    _graphSource=source;_graphUnavailable=signature;
     const graph = new Map();
-    
-    for (const [lineId, line] of Object.entries(window.RailwayDB ? window.RailwayDB.getAllLines() : (window.DataLayer ? window.DataLayer.getAllLines() : window.UNIFIED_LINES || {}))) {
+    for (const [lineId,line] of Object.entries(source)) {
       if (!line || !line.stations) continue;
       if (_isTrunk(lineId)) continue;
       
       const service = serviceSequence(line,lineId);
       if (service !== null) {
-        for (const st of line.stations) if (!graph.has(st)) graph.set(st, new Set());
+        for (const st of line.stations) if (!unavailable.has(st)&&!graph.has(st)) graph.set(st, new Set());
         for (let i=1;i<service.length;i++) {
-          if (!_isTopologyBreak(line,service[i-1],service[i])) {
+          if (!unavailable.has(service[i-1])&&!unavailable.has(service[i])&&!_isTopologyBreak(line,service[i-1],service[i])) {
             graph.get(service[i-1]).add(service[i]);
             if(lineId==='Oedo')graph.get(service[i]).add(service[i-1]);
           }
         }
-        if (continuousLoop(line,lineId,service)&&!_isTopologyBreak(line,service.at(-1),service[0]))
+        if (continuousLoop(line,lineId,service)&&!unavailable.has(service.at(-1))&&!unavailable.has(service[0])&&!_isTopologyBreak(line,service.at(-1),service[0]))
           graph.get(service.at(-1)).add(service[0]);
         continue;
       }
       // 将本线路的所有车站加入图（建立相邻连接）。
       for (let i = 0; i < line.stations.length; i++) {
         const station = line.stations[i];
+        if(unavailable.has(station))continue;
         if (!graph.has(station)) {
           graph.set(station, new Set());
         }
         
         // 连接到前一个车站（如果存在）。
-        if (i > 0 && !_isTopologyBreak(line, line.stations[i - 1], station)) {
+        if (i > 0 && !unavailable.has(line.stations[i-1]) && !_isTopologyBreak(line, line.stations[i - 1], station)) {
           const prev = line.stations[i - 1];
           graph.get(station).add(prev);
           graph.get(prev).add(station);
         }
         
         // 连接到后一个车站（如果存在）。
-        if (i < line.stations.length - 1 && !_isTopologyBreak(line, station, line.stations[i + 1])) {
+        if (i < line.stations.length - 1 && !unavailable.has(line.stations[i+1]) && !_isTopologyBreak(line, station, line.stations[i + 1])) {
           const next = line.stations[i + 1];
           graph.get(station).add(next);
           if (graph.has(next)) { graph.get(next).add(station); }
@@ -239,11 +246,13 @@
 
   // 分层图缓存：（车站、线路）状态。
   // stationLines：Map<station, Set<lineId>>；lineMeta：lineId -> {stations, positions, durations, durationTotalMin}
-  let _layerCache = null;
+  let _layerCache = null, _layerSource = null;
   function buildLayerGraph() {
-    if (_layerCache) return _layerCache;
     const lines = window.RailwayDB ? window.RailwayDB.getAllLines() :
                   (window.DataLayer ? window.DataLayer.getAllLines() : window.UNIFIED_LINES || {});
+    if (_layerCache && _layerSource===lines) return _layerCache;
+    _layerSource=lines;
+    _lineCache.clear();
     const lineIds = Object.keys(lines);
     const stationLines = new Map();
     const lineMeta = {};
@@ -296,6 +305,8 @@
     if (!meta || fromIndex == null || toIndex == null || fromIndex === toIndex) return 0;
     const start = Math.min(fromIndex, toIndex);
     const end = Math.max(fromIndex, toIndex);
+    const unavailable=unavailableIdentityKeys();
+    if(meta.stations.slice(start,end+1).some(function(st){return unavailable.has(st);}))return Infinity;
     let total = 0;
     for (let i = start; i < end; i++) total += segmentDuration(meta, i);
     return total;
@@ -408,6 +419,8 @@
     const excluded=blockedLines&&blockedLines.length?new Set(blockedLines):null;
     const pen = MODE_PENALTY[mode] || MODE_PENALTY.combo;
     if (!fromStation || !toStation) return null;
+    const unavailable=unavailableIdentityKeys();
+    if(Array.from(unavailable).some(function(st){return st.toLowerCase()===fromStation.toLowerCase()||st.toLowerCase()===toStation.toLowerCase();}))return null;
     if (fromStation.toLowerCase() === toStation.toLowerCase()) {
       return { path: [fromStation], durationMin: 0, segments: 0, lineInfo: [] };
     }
@@ -465,6 +478,7 @@
       }
       for (const ai of adj) {
         const nst = explicit ? meta.serviceSequence[ai] : meta.stations[ai];
+        if(unavailable.has(st)||unavailable.has(nst))continue;
         const nk = phaseKey(nst + STATE_SEP + lid + (explicit ? STATE_SEP + ai : ''),'ride');
         // No source-verified timetable: the normal two-minute topology estimate.
         let d = explicit ? (_isTopologyBreak(meta,st,nst) ? Infinity : 2) : segmentDuration(meta, Math.min(pos, ai));
@@ -512,6 +526,7 @@
         const destinations = new Set(otherLines.has(ol) ? [st] : []);
         if (aliases) for (const targetStation of aliases.keys()) destinations.add(targetStation);
         for (const txSt of destinations) {
+          if(unavailable.has(st)||unavailable.has(txSt))continue;
           if (!layer.lineMeta[ol] || !layer.lineMeta[ol].positions.has(txSt)) continue;
           if (!_plausibleTransfer(layer, st, lid, txSt, ol)) continue;
           const isAlias = txSt !== st;
@@ -726,6 +741,9 @@
 
 
   function getLinesForSegment(station1, station2) {
+    buildLayerGraph(); // source replacement invalidates the line cache
+    const unavailable=unavailableIdentityKeys();
+    if(unavailable.has(station1)||unavailable.has(station2))return [];
     const key = station1 + '||' + station2;
     if (_lineCache.has(key)) return _lineCache.get(key);
     const lines = [];
@@ -820,7 +838,7 @@
   // Compare only complete coordinate paths. Straight-line OD distance is
   // never used as the baseline; circular and merged services retain order.
   function routeGeometry(route) {
-    const layer=buildLayerGraph(), coords=layer.stationCoords;
+    const layer=buildLayerGraph(), coords=layer.stationCoords, unavailable=unavailableIdentityKeys();
     let km=0, previous=null, repeated=false, rideCount=0;
     const visited=new Set();
     for(const seg of route.routeSegments||[]){
@@ -835,7 +853,7 @@
         path=meta.stations.slice(Math.min(x,y),Math.max(x,y)+1);
         if(x>y)path.reverse();
       }
-      if(path.length<2||path[0]!==seg.fromStation||path[path.length-1]!==seg.toStation)return null;
+      if(path.length<2||path[0]!==seg.fromStation||path[path.length-1]!==seg.toStation||path.some(function(st){return unavailable.has(st);}))return null;
       for(let i=0;i<path.length;i++){
         const id=path[i],point=_pointFromCanonicalCoords(coords[id]);
         if(!point)return null;
@@ -898,6 +916,8 @@
   // Probe one complete train across an explicit service boundary, even
   // if it skips the handover station. Never render an unproved probe.
   function findDirectServiceCandidates(from,to,mode,limit) {
+    const unavailable=unavailableIdentityKeys();
+    if(unavailable.has(from)||unavailable.has(to))return [];
     const layer=buildLayerGraph(),lines=layer.lineMeta;
     function endpoints(station){
       const found=[];
@@ -963,6 +983,8 @@
   // Probe entire trains across contiguous, legitimate through boundaries
   // inside longer journeys. Preserve the original and actual interchanges.
   function expandThroughServiceCandidates(route,limit) {
+    const unavailable=unavailableIdentityKeys();
+    if((route?.path||[]).some(function(st){return unavailable.has(st);}))return [];
     const original=route?.routeSegments||[],layer=buildLayerGraph(),out=[];
     const cap=Math.max(1,Math.min(8,Number(limit)||4));
     function legPath(ride) {

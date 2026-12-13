@@ -8,6 +8,77 @@
   const STORAGE_KEY = "pixel_tetsudo_search_history";
   const MAX_HISTORY = 50;
 
+  function splitStatus(v) {
+    var r=window.StationResolver;
+    return r&&r.legacyIdentityStatus ? r.legacyIdentityStatus(v) : null;
+  }
+  function affected(e) {
+    var values=[e.from,e.to].concat(Array.isArray(e.path)?e.path:[]);
+    (Array.isArray(e.lineInfo)?e.lineInfo:[]).forEach(function(x){if(x&&typeof x==='object')values.push(x.from,x.to);});
+    var found=values.map(splitStatus).filter(Boolean),r=window.StationResolver;
+    var groups=r&&r.identitySplitStates?r.identitySplitStates():[],db=window.RailwayDB;
+    // Actual RouteSearch lineInfo describes whole rides; a compressed route can omit intermediate stations.
+    (Array.isArray(e.lineInfo)?e.lineInfo:[]).forEach(function(edge){
+      if(!edge||!Array.isArray(edge.lines))return;
+      edge.lines.forEach(function(line){
+        groups.forEach(function(s){
+          if(line!==s.local&&line!==s.remote)return;
+          var l=db&&db.getLine&&db.getLine(line),seq=l&&l.stations||[];
+          var id=seq.includes(s.ids[1])?s.ids[1]:s.ids[0];
+          var a=seq.indexOf(edge.from===s.key?id:edge.from),b=seq.indexOf(edge.to===s.key?id:edge.to),i=seq.indexOf(id);
+          if(a>=0&&b>=0&&i>=Math.min(a,b)&&i<=Math.max(a,b))found.push(s);
+        });
+      });
+    });
+    return found;
+  }
+  function protectedEntry(e) {
+    return !!(e&&(e.legacyIdentity||e.unconfirmedIdentity||affected(e).some(function(s){return !s.ready||e.identityVersion!==2;})));
+  }
+  function endpointIdentity(e,key,status) {
+    var path=e.path,edges=e.lineInfo;
+    if(e[key]!==status.key||!Array.isArray(path)||path.length<2||!Array.isArray(edges)||!edges.length||path[0]!==e.from||path[path.length-1]!==e.to)return null;
+    var start=key==='from',edge=edges[start?0:edges.length-1];
+    if(!edge||(start?edge.from:edge.to)!==e[key]||!Array.isArray(edge.lines)||edge.lines.length!==1)return null;
+    var line=edge.lines[0],id=line===status.local?status.ids[0]:line===status.remote?status.ids[1]:null;
+    var db=window.RailwayDB,meta=id&&db&&db.getLine&&db.getLine(line),seq=meta&&meta.stations||[];
+    var other=start?edge.to:edge.from,a=seq.indexOf(id),b=seq.indexOf(other);
+    if(a<0||b<0||a===b)return null;
+    var expected=seq.slice(Math.min(a,b),Math.max(a,b)+1);
+    if(a>b)expected.reverse();
+    if(expected.some(function(st,i){return i>0&&(meta.topologyBreaks||[]).some(function(edge){return (edge.from===st&&edge.to===expected[i-1])||(edge.to===st&&edge.from===expected[i-1]);});}))return null;
+    // Direct line candidates deliberately persist only two path endpoints.
+    if(path.length===2&&edges.length===1&&edge.from===e.from&&edge.to===e.to)return id;
+    var actual=start?path.slice():path.slice().reverse(),end=actual.indexOf(other);
+    if(end<1||actual.lastIndexOf(other)!==end)return null;
+    actual=actual.slice(0,end+1);actual[0]=id;
+    return actual.length===expected.length&&actual.every(function(v,i){return v===expected[i];})?id:null;
+  }
+  function migrateSplit(e) {
+    var groups=affected(e);
+    if(!groups.length||e.identityVersion===2||groups.some(function(s){return !s.ready;}))return false;
+    var original=JSON.parse(JSON.stringify(e)),uncertain={};
+    ['from','to'].forEach(function(key){
+      var s=splitStatus(original[key]);if(!s)return;
+      var id=endpointIdentity(original,key,s);
+      if(id)e[key]=id;else uncertain[key]=true;
+    });
+    e.legacyIdentity=original;e.identityVersion=2;
+    if(Object.keys(uncertain).length)e.unconfirmedIdentity=uncertain;
+    e.path=[];e.lineInfo=[];e.durationMin=0;
+    return true;
+  }
+  function pending(e,key) {
+    var s=splitStatus(e[key]);
+    return !!((e.unconfirmedIdentity&&e.unconfirmedIdentity[key])||(s&&(!s.ready||e.identityVersion!==2)));
+  }
+  function routeHref(e) {
+    var url='home.html?from='+encodeURIComponent(e.from)+'&to='+encodeURIComponent(e.to);
+    if(e.identityVersion===2)url+='&identityVersion=2';
+    if(pending(e,'from'))url+='&fromUnconfirmed=1';
+    if(pending(e,'to'))url+='&toUnconfirmed=1';
+    return url;
+  }
   function getHistory() {
     try {
       const data = localStorage.getItem(STORAGE_KEY);
@@ -30,7 +101,7 @@
     var out = [];
     var changed = false;
     list.forEach(function(e) {
-      if (!e || !e.from || !e.to) { out.push(e); return; }
+      if (!e || !e.from || !e.to || protectedEntry(e)) { out.push(e); return; }
       var key = e.from + "||" + e.to;
       if (!map[key]) {
         e.count = e.count || 1;
@@ -61,13 +132,15 @@
     var changed = false;
     list.forEach(function(e) {
       if (!e) return;
+      if (migrateSplit(e)) { changed=true; return; }
+      if (protectedEntry(e)) return;
       ['from','to'].forEach(function(key) {
         var value = e[key];
         if (!value || !resolver.hasCanonicalId || resolver.hasCanonicalId(value)) return;
         var ids = Array.from(new Set(resolver.resolve(value).map(function(r) { return r.stationId; })
           .filter(function(id) { return id && resolver.hasCanonicalId(id); })));
         // 歧义旧文本保留，恢复到搜索框后必须由用户选择。
-        if (ids.length === 1 && ids[0] !== value) { e[key] = ids[0]; changed = true; }
+        if (ids.length === 1 && ids[0] !== value && !splitStatus(ids[0])) { e[key] = ids[0]; changed = true; }
       });
       // 清理已废弃的冗余字段（fromId/toId/fromName/toName）
       delete e.fromId; delete e.toId; delete e.fromName; delete e.toName;
@@ -87,13 +160,16 @@
   function saveToHistory(from, to, result) {
     const history = getHistory();
     const now = new Date().toISOString();
+    var incoming={from:from,to:to,path:result&&result.path,lineInfo:result&&result.lineInfo};
+    // Never persist an unverified new journey as a valid historical identity.
+    if(affected(incoming).some(function(s){return !s.ready;}))return null;
 
     // 相同 from→to 的搜索合并为一条：移到最前、刷新时间/路径/耗时，count+1。
     // 不再每次 unshift 新条目，避免历史里出现一堆一样的记录。
     var existingIdx = -1;
     for (var i = 0; i < history.length; i++) {
       var h = history[i];
-      if (h && h.from === from && h.to === to) { existingIdx = i; break; }
+      if (h && !protectedEntry(h) && h.from === from && h.to === to) { existingIdx = i; break; }
     }
     if (existingIdx >= 0) {
       var existing = history.splice(existingIdx, 1)[0];
@@ -112,8 +188,10 @@
       return existing;
     }
 
+    var id=Date.now();
+    while(history.some(function(e){return e&&e.id===id;}))id++;
     const entry = {
-      id: Date.now(),
+      id: id,
       timestamp: now,
       from: from,
       to: to,
@@ -122,10 +200,16 @@
       lineInfo: result ? result.lineInfo : [],
       count: 1
     };
-    history.unshift(entry);
-    if (history.length > MAX_HISTORY) {
-      history.pop();
+    var groups=affected(entry);
+    if(!groups.some(function(s){return !s.ready;}))entry.identityVersion=2;
+    // 保留待确认/已迁移原始证据，不因新查询而挤掉它。
+    if(history.length>=MAX_HISTORY){
+      var drop=-1;
+      for(var j=history.length-1;j>=0;j--){if(!protectedEntry(history[j])){drop=j;break;}}
+      if(drop<0){console.warn('[History] no capacity without evicting legacy identity evidence');return null;}
+      history.splice(drop,1);
     }
+    history.unshift(entry);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
     } catch (e) {
@@ -222,7 +306,8 @@
     return date.toLocaleDateString(lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : lang === "ko" ? "ko-KR" : "en-US");
   }
 
-  function historyStationLabel(id) {
+  function historyStationLabel(id, uncertain) {
+    if(uncertain)return id+' (?)';
     var resolver = window.StationResolver;
     var station = resolver && resolver.stationPresentation && resolver.stationPresentation(id, window.currentLang);
     if (station) {
@@ -280,17 +365,17 @@
         }
         return nm;
       }
-      const lines = entry.lineInfo ? [...new Set(_extractLines(entry.lineInfo))].map(function(lid){ return _resolveLineIdOrName(lid, _lang); }).join(", ") : "";
+      const stale=affected(entry).some(function(s){return !s.ready||entry.identityVersion!==2;});
+      const lines = !stale && entry.lineInfo ? [...new Set(_extractLines(entry.lineInfo))].map(function(lid){ return _resolveLineIdOrName(lid, _lang); }).join(", ") : "";
 
       html += '<div class="history-entry" data-id="' + entry.id + '">';
-      html += '<a class="history-route" href="home.html?from=' +
-        encodeURIComponent(entry.from) + '&to=' + encodeURIComponent(entry.to) + '">';
-      html += '<span class="history-from">' + escapeHtml(historyStationLabel(entry.from)) + "</span>";
+      html += '<a class="history-route" href="' + routeHref(entry) + '">';
+      html += '<span class="history-from">' + escapeHtml(historyStationLabel(entry.from,pending(entry,'from'))) + "</span>";
       html += '<svg class="history-arrow" viewBox="0 0 14 14" width="10" height="10" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" transform="rotate(90 7 7)" d="M6.646.146a.5.5 0 0 1 .708 0l3.5 3.5a.5.5 0 0 1-.354.854H8V13a1 1 0 1 1-2 0V4.5H3.5a.5.5 0 0 1-.354-.854z"/></svg>';
-      html += '<span class="history-to">' + escapeHtml(historyStationLabel(entry.to)) + "</span>";
+      html += '<span class="history-to">' + escapeHtml(historyStationLabel(entry.to,pending(entry,'to'))) + "</span>";
       html += "</a>";
       html += '<div class="history-meta">';
-      if (entry.durationMin > 0) {
+      if (!stale && entry.durationMin > 0) {
         html += '<span class="history-duration">' + entry.durationMin + " " + t("unit.minute") + "</span>";
       }
       if (entry.count) {
@@ -337,7 +422,7 @@
           if (item) {
             entryEl.classList.add("rs-loading");
             setTimeout(function() {
-              window.location.href = "home.html?from=" + encodeURIComponent(item.from) + "&to=" + encodeURIComponent(item.to);
+              window.location.href = routeHref(item);
             }, 150);
           }
         }

@@ -368,6 +368,8 @@
    * Kohoku（NipporiToneri=江北/Kohoku, NaritaAbikoBranch=湖北/Kohoku-Narita）双义。
    */
   var STATION_ALIAS_BY_RAILWAY = {
+    SuigunBranch: { Kawai: "Kawai-Suigun" },
+    Hachinohe: { Kuji: "Kuji-Hachinohe" },
     // Exact TokyoGTFS source stop crosswalk (TS-08); never a global alias.
     "UtsunomiyaLRT": {
       "UtsunomiyaStationEast": "Utsunomiya-LRT-East",

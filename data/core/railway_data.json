@@ -19137,6 +19137,14 @@
     "Ino-Ube": {
       "lat": 33.966847,
       "lng": 131.228061
+    },
+    "Kawai-Suigun": {
+      "lat": 36.508275,
+      "lng": 140.517153
+    },
+    "Kuji-Hachinohe": {
+      "lat": 40.189938,
+      "lng": 141.770808
     }
   },
   "lines": {
@@ -23162,12 +23170,6 @@
         {
           "station": "Musashi-Kosugi",
           "lineId": "TokyuToyoko",
-          "type": "in",
-          "note": ""
-        },
-        {
-          "station": "Kuji",
-          "lineId": "Hachinohe",
           "type": "in",
           "note": ""
         },
@@ -30012,12 +30014,6 @@
           "lineId": "Hachiko",
           "type": "in",
           "note": ""
-        },
-        {
-          "station": "Kawai",
-          "lineId": "SuigunBranch",
-          "type": "in",
-          "note": ""
         }
       ],
       "nameZh": "青梅线",
@@ -33355,7 +33351,7 @@
         "Kita-Takaishi",
         "Samuraihama",
         "Rikuchu-Sekine",
-        "Kuji"
+        "Kuji-Hachinohe"
       ],
       "durations": [
         2,
@@ -33386,14 +33382,7 @@
         2
       ],
       "throughServices": [],
-      "transferStations": [
-        {
-          "station": "Kuji",
-          "lineId": "Nambu",
-          "type": "in",
-          "note": ""
-        }
-      ],
+      "transferStations": [],
       "nameZh": "八户线",
       "nameKo": "하치노헤선",
       "presentation": {
@@ -39550,7 +39539,7 @@
         "Kami-Sugaya",
         "Minami-Sakeide",
         "Gada",
-        "Kawai",
+        "Kawai-Suigun",
         "Tani-Kawara",
         "Hitachi-Ota"
       ],
@@ -39567,12 +39556,6 @@
         {
           "station": "Kami-Sugaya",
           "lineId": "Suigun",
-          "type": "in",
-          "note": ""
-        },
-        {
-          "station": "Kawai",
-          "lineId": "Ome",
           "type": "in",
           "note": ""
         }
@@ -64947,7 +64930,9 @@
     "国定": "Kunisada",
     "駒形": "Komagata",
     "前橋大島": "Maebashi-Oshima",
-    "井野": "Ino"
+    "井野": "Ino",
+    "河合": "Kawai-Suigun",
+    "久慈": "Kuji-Hachinohe"
   },
   "stationLines": {
     "Omiya": [
@@ -65831,8 +65816,7 @@
       "Nambu"
     ],
     "Kuji": [
-      "Nambu",
-      "Hachinohe"
+      "Nambu"
     ],
     "Shukugawara": [
       "Nambu"
@@ -67328,8 +67312,7 @@
       "Ome"
     ],
     "Kawai": [
-      "Ome",
-      "SuigunBranch"
+      "Ome"
     ],
     "Furusato": [
       "Ome"
@@ -80856,6 +80839,12 @@
     ],
     "Ino-Ube": [
       "Ube"
+    ],
+    "Kawai-Suigun": [
+      "SuigunBranch"
+    ],
+    "Kuji-Hachinohe": [
+      "Hachinohe"
     ]
   },
   "lineStationOrder": {
@@ -82171,7 +82160,7 @@
       "Kita-Takaishi": 20,
       "Samuraihama": 21,
       "Rikuchu-Sekine": 22,
-      "Kuji": 23
+      "Kuji-Hachinohe": 23
     },
     "Hakushin": {
       "Niigata": 0,
@@ -83233,9 +83222,9 @@
       "Kami-Sugaya": 0,
       "Minami-Sakeide": 1,
       "Gada": 2,
-      "Kawai": 3,
       "Tani-Kawara": 4,
-      "Hitachi-Ota": 5
+      "Hitachi-Ota": 5,
+      "Kawai-Suigun": 3
     },
     "Tazawako": {
       "Morioka": 0,

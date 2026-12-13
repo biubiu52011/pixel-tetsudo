@@ -969,8 +969,12 @@
     if(offset<0||!seq.every(function(st,i){return line.stations[offset+i]===st;}))return null;
     var a=seq.indexOf(s.fromStation),b=seq.indexOf(s.toStation);
     if(a<0||b<0||Math.abs(a-b)!==1)return null;
-    // 已知同名异地站身份冲突，暂停该站相关运价，待 canonical 拆分。
-    if((rule.excludedStations||[]).some(function(st){return st===s.fromStation||st===s.toStation;}))return null;
+    // 拆分后的同名异地站仅在完整身份数据就绪时恢复已核验相邻运价。
+    if((rule.excludedStations||[]).some(function(st){
+      if(st!==s.fromStation&&st!==s.toStation)return false;
+      var resolver=window.StationResolver,state=resolver&&resolver.legacyIdentityStatus&&resolver.legacyIdentityStatus(st);
+      return !state||!state.ready||state.local!==s.lineId||state.ids[0]!==st;
+    }))return null;
     if(s.platformPath!==undefined&&(!Array.isArray(s.platformPath)||s.platformPath.length!==2||
        s.platformPath[0]!==s.fromStation||s.platformPath[1]!==s.toStation))return null;
     if((line.topologyBreaks||[]).some(function(e){return (e.from===s.fromStation&&e.to===s.toStation)||

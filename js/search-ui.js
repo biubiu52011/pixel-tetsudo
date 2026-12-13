@@ -132,17 +132,21 @@
     // 公共 API：按车站 ID 填充起点/终点输入框。以下两种恢复路径共用这一入口：
     // ?from=&to= URL 恢复（init）和历史恢复（SearchHistory.restoreFromRecent）。
     // 同时设置 value 和权威的 data-station-id；调用方不得直接操作内部状态。
-    setRoute: function(fromId, toId) {
+    setRoute: function(fromId, toId, restore) {
       var db = window.RailwayDB;
       var lang = window.currentLang || 'ja';
-      var fill = function(input, id) {
+      var fill = function(input, id, unconfirmed) {
         if (!input || !id) return;
-        var validId = !!(window.StationResolver && window.StationResolver.hasCanonicalId && window.StationResolver.hasCanonicalId(id));
+        var r=window.StationResolver,s=r&&r.legacyIdentityStatus&&r.legacyIdentityStatus(id);
+        var pending=!!(s&&(!s.ready||unconfirmed||(restore&&!restore.versioned&&id!==s.ids[1])));
+        var validId = !pending && !!(window.StationResolver && window.StationResolver.hasCanonicalId && window.StationResolver.hasCanonicalId(id));
         var name = validId && db && db.resolveStationName ? (db.resolveStationName(id, lang) || id) : id;
-        input.value = name;
+        input.value = pending?s.key:name;
         // 先派发 input，让监听器清理过期 ID 并刷新建议
         // 再写入权威车站 ID。
         input.dispatchEvent(new Event('input'));
+        input.removeAttribute('data-station-reconfirm');
+        if(pending)input.setAttribute('data-station-reconfirm',s.key);
         if (validId) {
           input.setAttribute('data-station-id', id);
         } else {
@@ -150,8 +154,8 @@
         }
         SearchUI._refreshStationDetail(input);
       };
-      fill(this.fromInput, fromId);
-      fill(this.toInput, toId);
+      fill(this.fromInput,fromId,restore&&restore.from);
+      fill(this.toInput,toId,restore&&restore.to);
     },
 
     init: function() {
@@ -209,7 +213,7 @@
                           window.DataLoader && window.DataLoader.isLoaded && window.DataLoader.isLoaded());
           var _err = !!(window.DataLoader && window.DataLoader.getError && window.DataLoader.getError());
           if (_ready || _err || _tries > 300) {
-            self.setRoute(_fromParam, _toParam);
+            self.setRoute(_fromParam,_toParam,{versioned:_params.get('identityVersion')==='2',from:_params.get('fromUnconfirmed')==='1',to:_params.get('toUnconfirmed')==='1'});
             try { window.history.replaceState({}, '', window.location.pathname); } catch(e) {}
           } else {
             _tries++;
@@ -291,14 +295,20 @@
       var fromVal = this.fromInput ? this.fromInput.value : '';
       var toVal = this.toInput ? this.toInput.value : '';
       var fromId = this.fromInput ? (this.fromInput.getAttribute('data-station-id') || '') : '';
+      var fromConfirm=this.fromInput&&this.fromInput.getAttribute('data-station-reconfirm');
+      var toConfirm=this.toInput&&this.toInput.getAttribute('data-station-reconfirm');
       var toId = this.toInput ? (this.toInput.getAttribute('data-station-id') || '') : '';
       if (this.fromInput) {
         this.fromInput.value = toVal;
         this.fromInput.setAttribute('data-station-id', toId || '');
+        this.fromInput.removeAttribute('data-station-reconfirm');
+        if(toConfirm)this.fromInput.setAttribute('data-station-reconfirm',toConfirm);
       }
       if (this.toInput) {
         this.toInput.value = fromVal;
         this.toInput.setAttribute('data-station-id', fromId || '');
+        this.toInput.removeAttribute('data-station-reconfirm');
+        if(fromConfirm)this.toInput.setAttribute('data-station-reconfirm',fromConfirm);
       }
       this._refreshStationDetail(this.fromInput);
       this._refreshStationDetail(this.toInput);
@@ -359,6 +369,10 @@
         input.addEventListener('input', () => {
           this._clearStaleResults();
           input.removeAttribute('data-station-id');
+          var pending=input.getAttribute('data-station-reconfirm'),r=window.StationResolver;
+          var state=r&&r.legacyIdentityStatus&&r.legacyIdentityStatus(input.value);
+          // 输入同一组的日中韩英或大小写变体，不能绕过历史重确认。
+          if(pending&&(!state||state.key!==pending))input.removeAttribute('data-station-reconfirm');
           this._refreshStationDetail(input);
           const oldList = document.getElementById(listId);
           if (oldList) this._hideSuggestions(oldList, input);
@@ -431,6 +445,11 @@
     },
 
     _selectSuggestion: function(option, list, input) {
+      var r=window.StationResolver,pending=input.getAttribute('data-station-reconfirm');
+      var chosen=option.getAttribute('data-station-id');
+      var state=r&&r.legacyIdentityStatus&&r.legacyIdentityStatus(pending||chosen);
+      if(state&&(!state.ready||(pending&&!state.ids.includes(chosen))))return;
+      input.removeAttribute('data-station-reconfirm');
       input.value = option.getAttribute('data-station-label') || option.textContent;
       input.setAttribute('data-station-id', option.getAttribute('data-station-id') || '');
       this._refreshStationDetail(input);
@@ -447,7 +466,14 @@
         return;
       }
       // 不缓存跨数据快照的候选；滚动列表保留全部精确同名项。
-      const stations = window.RouteSearch ? window.RouteSearch.findStationsByTerm(query) : [];
+      var r=window.StationResolver,pending=input.getAttribute('data-station-reconfirm');
+      var state=r&&r.legacyIdentityStatus&&r.legacyIdentityStatus(pending||query);
+      if(state&&!state.ready){this._hideSuggestions(list,input);return;}
+      const stations = pending&&state?state.ids.map(function(id){return r.stationPresentation(id,window.currentLang);}).filter(Boolean):
+        (window.RouteSearch ? window.RouteSearch.findStationsByTerm(query) : []).filter(function(x){
+          var s=r&&r.legacyIdentityStatus&&r.legacyIdentityStatus(x.stationId||x);
+          return !s||s.ready;
+        });
       if (!stations.length) {
         this._hideSuggestions(list, input);
         return;
@@ -482,6 +508,9 @@
       var _resolveInput = function(input) {
         if (!input) return '';
         var selectedId = input.getAttribute('data-station-id');
+        var r=window.StationResolver,pending=input.getAttribute('data-station-reconfirm');
+        var state=r&&r.legacyIdentityStatus&&r.legacyIdentityStatus(pending||selectedId||input.value);
+        if(pending||(state&&!state.ready)){input.removeAttribute('data-station-id');ambiguousInputs.push(input);return '';}
         if (selectedId && (!window.StationResolver || !window.StationResolver.hasCanonicalId ||
           window.StationResolver.hasCanonicalId(selectedId))) return selectedId;
         if (selectedId) input.removeAttribute('data-station-id');
@@ -489,7 +518,7 @@
         if (!raw || !window.StationResolver) return '';
         var matches = window.StationResolver.resolve(raw) || [];
         var ids = Array.from(new Set(matches.map(function(r) { return r && r.stationId; }).filter(Boolean)));
-        if (ids.length > 1) { ambiguousInputs.push(input); return ''; }
+        if (ids.length > 1 || ids.some(function(id){var s=r.legacyIdentityStatus&&r.legacyIdentityStatus(id);return s&&!s.ready;})) { ambiguousInputs.push(input); return ''; }
         if (ids.length === 1 && (!window.StationResolver.hasCanonicalId || window.StationResolver.hasCanonicalId(ids[0]))) {
           input.setAttribute('data-station-id', ids[0]);
           SearchUI._refreshStationDetail(input);
@@ -501,9 +530,11 @@
       const to = _resolveInput(this.toInput);
       if (ambiguousInputs.length) {
         var uncertain = ambiguousInputs[0];
+        this._clearStaleResults();
+        var r=window.StationResolver,s=r&&r.legacyIdentityStatus&&r.legacyIdentityStatus(uncertain.getAttribute('data-station-reconfirm')||uncertain.value);
         if (this.resultsDiv) this.resultsDiv.innerHTML =
           '<div class="search-error" role="alert">' +
-          window.escapeHtml((window.t && window.t('search.ambiguous_station')) ||
+          window.escapeHtml((window.t && window.t(s&&!s.ready?'search.search_unavailable':'search.ambiguous_station')) ||
             'Select a station from the suggestions.') + '</div>';
         uncertain.focus();
         this.showSuggestions(uncertain.value, uncertain.getAttribute('aria-controls'), uncertain);
