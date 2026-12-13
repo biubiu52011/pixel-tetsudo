@@ -872,8 +872,6 @@
             // Auxiliary metadata is hidden until a backed timetable row supplies it.
             html += '<div class="journey-seg-meta" data-seg-meta="' + i + '" hidden>' +
               '<span class="journey-seg-times" data-seg-times="' + i + '"></span></div>';
-            // 独立参考标签与番线元信息分离，避免换乘番线去重隐藏警告。
-            html += '<div class="journey-seg-meta" data-seg-reference="' + i + '" hidden></div>';
             html += '</div>';
           }
         }
@@ -1007,26 +1005,7 @@
                 _known : _typeName;
             }
           }
-          // 未匹配多段行程只显示网络路径与独立方向番线。
-          // 各段独立参考可能互相倒序，绝不能回填到同一个行程时间轴。
-          if(res&&!res.complete&&segs.filter(function(s){return s&&s.type==='ride';}).length<=1){
-            var refLabels={
-              ja:['区間参考・接続未確認','日付・接続未確認の参考'],
-              zh:['单段参考·接续未确认','日期及接续未核验的参考时刻'],
-              en:['Leg reference · connection unconfirmed','Reference · date and connection unconfirmed'],
-              ko:['구간 참고 · 환승 미확인','날짜 및 환승 미확인 참고 시각']
-            }[lang]||['Leg reference · connection unconfirmed','Reference · date and connection unconfirmed'];
-            Object.keys(res.referenceTimes||{}).forEach(function(idx){
-              var h=res.referenceTimes[idx];
-              var dep=view.querySelector('[data-seg-dep-time="'+idx+'"]');
-              var arr=view.querySelector('[data-seg-arr-time="'+idx+'"]');
-              var label=refLabels[h.dateVerified?0:1];
-              if(dep&&h.dep){dep.textContent=h.dep+'*';dep.dataset.timeConfirmed='false';dep.title=label;}
-              if(arr&&h.arrivalClockConfirmed&&h.arr){arr.textContent=h.arr+'*';arr.dataset.timeConfirmed='false';arr.title=label;}
-              var slot=view.querySelector('[data-seg-reference="'+idx+'"]');
-              if(slot){slot.textContent='* '+label;slot.hidden=false;}
-            });
-          }
+          // 未接续的独立参考时刻仅供内部诊断，不在旅客行程显示。
           // Fill existing interchange slots from dated assignments or
           // directional guides; keep provenance internal.
           var _connections = (res && res.connections) || {};

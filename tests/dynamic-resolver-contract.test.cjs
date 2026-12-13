@@ -849,7 +849,7 @@ test('区间参考时刻和方向番线不因其他乘车段无班次而消失',
   assert.equal(result.referenceTimes,undefined);
 });
 
-test('票价回填抛错时仍回填时钟、参考标签和换乘番线',()=>{
+test('票价回填抛错时仍回填已匹配时钟和换乘番线，不显示独立参考时刻',()=>{
   const source=read('js/search-ui.js');
   const start=source.indexOf('          // Recalculate reserved-seat fare only from the matched train.');
   const end=source.indexOf('          // Static best path may have no trains',start);
@@ -871,10 +871,11 @@ test('票价回填抛错时仍回填时钟、参考标签和换乘番线',()=>{
     const env={window,view:{querySelector:node},res,segs:[],lang:'ja',t:k=>k,transfers:1,
       destinationLabel:()=>'',suppressDuplicatePlatform:()=>{},console:{warn(){}}};
     vm.runInNewContext(source.slice(start,end),env);
-    assert.equal(node('[data-seg-dep-time="2"]').textContent,complete?'18:20':'18:20*');
+    assert.equal(node('[data-seg-dep-time="2"]').textContent,complete?'18:20':'—');
     assert.equal(node('[data-seg-arr-time="2"]').textContent,complete?'18:22':'—');
     assert.equal(node('[data-tx-idx="1"] .journey-platform-change [data-platform-value="departure"]').textContent,'1');
-    if(!complete)assert.match(node('[data-seg-reference="2"]').textContent,/日付・接続未確認/);
+    assert.equal(nodes.has('[data-seg-reference="2"]'),false);
+    assert.doesNotMatch(source,/data-seg-reference|日付・接続未確認の参考/);
   }
 });
 
@@ -980,5 +981,29 @@ test('未接续的独立时刻不拼接成行程：赤羽22:46到、22:40发，�
           {ja:'乗換未確認',zh:'换乘未确认',en:'Transfer unconfirmed',ko:'환승 미확인'}[lang]);
       }
     }
+  }
+});
+
+test('四语单乘车段也不显示未接续的独立参考及重复警告',()=>{
+  const source=read('js/search-ui.js'),start=source.indexOf('          // Recalculate reserved-seat fare only from the matched train.'),
+    end=source.indexOf('          // Static best path may have no trains',start);
+  assert.ok(start>=0&&end>start);
+  for(const lang of ['ja','zh','en','ko'])for(const verified of [true,false]){
+    const nodes=new Map(),node=key=>{
+      if(!nodes.has(key))nodes.set(key,{textContent:'—',dataset:{},hidden:true,classList:{toggle(){},remove(){}},
+        querySelector(s){return node(key+' '+s);},closest(s){return node(key+' '+s);}});
+      return nodes.get(key);
+    };
+    const res={complete:false,times:{},platforms:{0:{platform:'1',arrivalPlatform:'2',platformSource:'direction',arrivalPlatformSource:'direction'}},
+      referenceTimes:{0:{dep:'22:37',arr:'22:46',dateVerified:verified,arrivalClockConfirmed:true}},connections:{}};
+    const segs=[{type:'ride',lineId:'Takasaki',fromStation:'Ueno',toStation:'Akabane'}];
+    vm.runInNewContext(source.slice(start,end),{window:{currentLang:lang,escapeHtml:String},view:{querySelector:node},res,segs,lang,t:k=>k==='search.platform'?'{p}番線':k,transfers:0,
+      destinationLabel:()=>'',suppressDuplicatePlatform:()=>{},console:{warn(){}}});
+    assert.equal(node('[data-seg-dep-time="0"]').textContent,'—');
+    assert.equal(node('[data-seg-arr-time="0"]').textContent,'—');
+    assert.equal(nodes.has('[data-seg-reference="0"]'),false);
+    assert.equal(node('.journey-schedule').textContent,'search.schedule_missing');
+    assert.equal(node('[data-seg-arr-platform="0"]').hidden,false);
+    assert.match(node('[data-seg-arr-platform="0"]').textContent,/2/);
   }
 });
