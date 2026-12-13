@@ -2163,6 +2163,31 @@ window.PLATFORM_DATA = {
   },
   // ===== 東急田園都市線（渋谷@0 → 中央林間；下り=長津田方面=升序1；渋谷为端点） =====
   "TokyuDenEn": {
+    // 中央林间方向+1、涩谷方向-1；2026-03-31官方逐站资料，部分截图失败；梶谷、鹭沼、长津田多番线及中央林间折返暂不填。
+    // https://www.tokyu.co.jp/railway/barrier-free/platform/pdf/dt-1.pdf
+    // https://www.tokyu.co.jp/railway/barrier-free/platform/pdf/dt-2.pdf
+    "Ikejiri-Ohashi": { "1": "1", "-1": "2" },
+    "Sangenjaya": { "1": "1", "-1": "2" },
+    "Komazawa-Daigaku": { "1": "1", "-1": "2" },
+    "Sakura-Shimmachi": { "1": "1", "-1": "2" },
+    "Yoga": { "1": "1", "-1": "2" },
+    "Futako-Tamagawa": { "1": "1", "-1": "4" },
+    "Futako-Shinchi": { "1": "1", "-1": "4" },
+    "Takatsu": { "1": "1", "-1": "4" },
+    "Mizonokuchi": { "1": "1", "-1": "4" },
+    "Miyazakidai": { "1": "1", "-1": "2" },
+    "Miyamaedaira": { "1": "1", "-1": "2" },
+    "Tama-Plaza": { "1": "1", "-1": "2" },
+    "Azamino": { "1": "1", "-1": "2" },
+    "Eda": { "1": "2", "-1": "4" },
+    "Ichigao": { "1": "1", "-1": "2" },
+    "Fujigaoka": { "1": "1", "-1": "3" },
+    "Aobadai": { "1": "1", "-1": "2" },
+    "Tana": { "1": "1", "-1": "2" },
+    "Tsukushino": { "1": "1", "-1": "2" },
+    "Suzukakedai": { "1": "1", "-1": "2" },
+    "Minami-Machida-Grandberry-Park": { "1": "1", "-1": "2" },
+    "Tsukimino": { "1": "1", "-1": "2" },
     "Shibuya": { "1": "1" }                     // 二子玉川・長津田・中央林間方面 1
   },
   // ===== 半蔵門線（渋谷@0 → 押上；升序1=押上・久喜方面） =====
@@ -2217,6 +2242,25 @@ window.PLATFORM_DATA = {
   },
   // ===== 東急東横線（渋谷@0 → 横浜；下り=横浜方面=升序1；渋谷为端点） =====
   "TokyuToyoko": {
+    // 横滨方向+1、涩谷方向-1；2026-03-31官方文本与2024-08-30截图核对，元住吉折返、菊名多番线暂不填。
+    // https://www.tokyu.co.jp/railway/barrier-free/platform/pdf/ty-1.pdf
+    // https://www.tokyu.co.jp/railway/barrier-free/platform/pdf/ty-2.pdf
+    "Daikanyama": { "1": "1", "-1": "2" },
+    "Nakameguro": { "1": "1", "-1": "4" },
+    "Yutenji": { "1": "1", "-1": "3" },
+    "Gakugei-Daigaku": { "1": "1", "-1": "2" },
+    "Toritsu-Daigaku": { "1": "1", "-1": "2" },
+    "Den-en-chofu": { "1": "1", "-1": "4" },
+    "Tamagawa": { "1": "1", "-1": "4" },
+    "Shin-Maruko": { "1": "1", "-1": "4" },
+    "Musashi-Kosugi": { "1": "1", "-1": "4" },
+    "Hiyoshi": { "1": "1", "-1": "4" },
+    "Tsunashima": { "1": "1", "-1": "2" },
+    "Okurayama": { "1": "1", "-1": "2" },
+    "Myorenji": { "1": "1", "-1": "2" },
+    "Hakuraku": { "1": "1", "-1": "2" },
+    "Higashi-Hakuraku": { "1": "1", "-1": "2" },
+    "Tammachi": { "1": "1", "-1": "2" },
     "Shibuya": { "1": "3・4" },                 // 横浜・元町・中華街方面 3・4
     "Yokohama": { "-1": "2" },                  // 横浜为端点，発車=渋谷・池袋方面（降序-1）2
     "Jiyugaoka": { "1": "3・4", "-1": "5・6" }  // 横浜・元町方面 3・4 / 渋谷・池袋方面 5・6
