@@ -1,0 +1,30 @@
+name: Production route acceptance (read-only)
+on:
+  push:
+    branches: ['audit/p0-18-landing-20261214']
+    paths: ['.github/workflows/p0-18-production-review.yml','tools/p0-18-production-review.cjs']
+permissions:
+  contents: read
+jobs:
+  production:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - run: node tools/p0-18-production-review.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-route-evidence
+          path: ${{ runner.temp }}/live-acceptance/
+          if-no-files-found: error
