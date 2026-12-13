@@ -4,6 +4,12 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-13 — 京叶、武藏野、埼京川越短程运价及番线复核（PARTIAL）
+
+- 复用FareEstimator相邻OD所有者，新增京叶34、武藏野50、埼京川越46个有向线路站对验证（合计130，4个已有正式OD优先，净增126）。依据JR东日本改定后干线费率 https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/kansen.pdf ，京叶营业公里 https://kippu-navi.com/data/lines/京葉線 与 https://raillab.jp/transport/225 ，武藏野 https://kippu-navi.com/data/lines/武蔵野線 与 https://railway.sidearrow.net/line/detail/68cf0def/?type=passengers ，埼京 https://raillab.jp/transport/325 及埼玉县官方营业公里表 https://www.pref.saitama.lg.jp/documents/2461/eigyoukiro.pdf（同时核对川越与武藏野县内区间，川越全线另参 https://kippu-navi.com/data/lines/川越線）。只核验相邻同线普通成人运价，不外推跨线特殊规则或非相邻OD。首页指纹同步。
+- 实际源码隔离票价50/50（模拟Node入口），七组canonical寻路回放：舞浜—新浦安200/199、幕张丰砂—海滨幕张160/155、北朝霞—西浦和200/199、吉川—吉川美南160/155、南古谷—川越200/199、板桥—十条160/155，既有跨公司北千住—池袋380/377参考保持。前批6500197正式专项CI及Pages成功。完整Node检出、当前正式CI与线上回读待验。
+- 现有番线原始方向槽只读审计（含终点不适用方向）：Keiyo 22/36唯一，3多值，11空；Musashino 44/52唯一，0多值，8空；SaikyoKawagoe 36/48唯一，3多值，9空。西浦和/武藏浦和方向例外、板桥/十条已有编号核对一致；吉川美南2番双向共用、千叶港2番可双向、南古谷川越方向1番而大宫方向2/3番，相关来源 https://railf.jp/news/2012/03/19/182800.html 、https://wadattsu261.com/content/je-keiyohome-all-info/ 、https://www.jreast.co.jp/estation/stations/1501.html 、https://www.jorudan.co.jp/norikae/route/南古谷_川越.html 。本批未更改番线数据，保留多番线防猜测门禁，南古谷单侧待按现行班次/站构图进一步核验；武藏野海滨幕张注册为非本线站序的直通身份问题保留，不删除。未修改生产SQL/Edge。
+
 ## 2026-12-13 — 中央总武与常磐短程运价补全（PARTIAL）
 
 - JR东日本现行2026-03-14改定后干线成人费率 https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/kansen.pdf ，站序与营业公里参考 https://ja.wikipedia.org/wiki/中央線快速#駅一覧 、https://ja.wikipedia.org/wiki/中央・総武緩行線#駅一覧 、https://ja.wikipedia.org/wiki/横須賀・総武快速線#駅一覧 、https://ja.wikipedia.org/wiki/常磐線#駅一覧 ，常磐与中央线路公里另核对 https://kippu-navi.com/data/lines/常磐線 、https://kippu-navi.com/data/lines/中央本線 。现行北千住—松户260/253与新小岩—市川200/199另经Jorudan实际公开运价交叉验证。中央快速23、中央总武缓行38、总武快速9、常磐日暮里—取手8、常磐缓行绫濑—取手13，共91个无向/182有向线路相邻站对。复用FareEstimator干线费率，绑定显式站序、拓扑、线路身份及既有特定运价优先；不覆盖北千住—绫濑共用区间、非相邻新OD及付费服务。同步home指纹。
