@@ -279,18 +279,18 @@
     return candidates(rows,from,to,ctx,lineId).filter(function(h){return h.depMin>=minute && (!filter || filter[h.train]);}).sort(function(a,b){return a.arrMin-b.arrMin || a.depMin-b.depMin;})[0] || null;
   }
   function load(id, serviceDate) {
-    var client=window.ODPTClient, line=window.RailwayDB && window.RailwayDB.getLine(id);
-    if(!client || !line || !client.getCachedTrainRuns)
-      return Promise.resolve({rows:[],reason:'source-unavailable'});
-    // Query the selected journey date, not the train map's current service day.
+    // 单一线路的同步异常也必须进入该来源的降级处理。
     return Promise.resolve().then(function(){
-      return client.getCachedTrainRuns(id, serviceDate);
-    }).then(function(rows){
-      if(!Array.isArray(rows)) return {rows:[],reason:'invalid-source'};
-      var status=rows._routeSourceStatus;
-      if(status&&(status.lineId!==id||status.serviceDate!==serviceDate))
-        return {rows:[],reason:'source-identity-mismatch'};
-      return {rows:rows,reason:status?status.state:(rows.length?'loaded':'empty-source'),status:status||null};
+      var client=window.ODPTClient, line=window.RailwayDB && window.RailwayDB.getLine(id);
+      if(!client || !line || !client.getCachedTrainRuns)
+        return {rows:[],reason:'source-unavailable'};
+      return Promise.resolve(client.getCachedTrainRuns(id, serviceDate)).then(function(rows){
+        if(!Array.isArray(rows)) return {rows:[],reason:'invalid-source'};
+        var status=rows._routeSourceStatus;
+        if(status&&(status.lineId!==id||status.serviceDate!==serviceDate))
+          return {rows:[],reason:'source-identity-mismatch'};
+        return {rows:rows,reason:status?status.state:(rows.length?'loaded':'empty-source'),status:status||null};
+      });
     }).catch(function(){return {rows:[],reason:'source-error'};});
   }
   // Timetable feasibility uses the transfer's published walking time when
@@ -331,15 +331,35 @@
     if(exact) return /^[0-9]+$/.test(String(exact)) ?
       {value:String(exact),source:'train'} : {value:null,source:null};
     var direction=segment.direction;
-    if((direction!==1 && direction!==-1) || typeof resolver.resolve!=='function')
-      return {value:null,source:null};
     var line=window.RailwayDB && window.RailwayDB.getLine && window.RailwayDB.getLine(segment.lineId);
-    if(segment.lineId==='Yamanote' || segment.lineId==='Oedo' ||
-       (line && (line.isDoubleColumnLoop || line.isSixShapedLoop)))
+    if(segment.lineId==='Yamanote'){
+      // 仅接受完整的实际搜索邻接路径。环线首尾跨界按模运算处理。
+      // 已匹配列车还须有一致的正式内/外回方向；不猜测折返/始发番线。
+      var seq=line&&line.stations,path=segment.platformPath;
+      if(!line||line.operator!=='JR-East'||!Array.isArray(seq)||seq.length<3||
+         !Array.isArray(path)||path.length<2||path[0]!==segment.fromStation||
+         path[path.length-1]!==segment.toStation||new Set(path).size!==path.length||
+         !path.every(function(st){return seq.includes(st);})||station==='Osaki')
+        return {value:null,source:null};
+      var signs=path.slice(1).map(function(st,i){
+        var delta=(seq.indexOf(st)-seq.indexOf(path[i])+seq.length)%seq.length;
+        return delta===1?1:delta===seq.length-1?-1:0;
+      });
+      direction=signs[0];
+      if(!direction||!signs.every(function(d){return d===direction;})||
+         (hit&&(hit.dateVerified!==true||hit.publishedLoopDirection!==(direction===1?'InnerLoop':'OuterLoop'))))
+        return {value:null,source:null};
+    }else if(segment.lineId==='Oedo'||(line&&(line.isDoubleColumnLoop||line.isSixShapedLoop)))
+      return {value:null,source:null};
+    if((direction!==1 && direction!==-1) || typeof resolver.resolve!=='function')
       return {value:null,source:null};
     var guide=resolver.resolve(segment.lineId,station,direction,true);
     return guide && /^[0-9]+$/.test(String(guide)) ?
       {value:String(guide),source:'direction'} : {value:null,source:null};
+  }
+  function safeStopPlatform(segment,hit,date,role){
+    try { return stopPlatform(segment,hit,date,role); }
+    catch(e) { return {value:null,source:null}; }
   }
   // Reference-route information is independent of a successful journey.
   // Resolve only unique, applicable directional platforms; never supply
@@ -348,8 +368,8 @@
     var platforms={},connections={},downgrade=[];
     rides.forEach(function(r){
       try {
-        var dep=stopPlatform(r.seg,null,ctx.date,'departure');
-        var arr=stopPlatform(r.seg,null,ctx.date,'arrival');
+        var dep=safeStopPlatform(r.seg,null,ctx.date,'departure');
+        var arr=safeStopPlatform(r.seg,null,ctx.date,'arrival');
         platforms[r.idx]={platform:dep.value,platformSource:dep.source,
           arrivalPlatform:arr.value,arrivalPlatformSource:arr.source};
       } catch(e) {}
@@ -540,8 +560,8 @@
         if(window.PlatformResolver) {
           try {
             var segment=rides[i].seg;
-            var departure=stopPlatform(segment,hit,ctx.date,'departure');
-            var arrival=stopPlatform(segment,hit,ctx.date,'arrival');
+            var departure=safeStopPlatform(segment,hit,ctx.date,'departure');
+            var arrival=safeStopPlatform(segment,hit,ctx.date,'arrival');
             hit.platform=departure.value;
             hit.platformSource=departure.source;
             hit.arrivalPlatform=arrival.value;

@@ -877,3 +877,58 @@ test('票价回填抛错时仍回填时钟、参考标签和换乘番线',()=>{
     if(!complete)assert.match(node('[data-seg-reference="2"]').textContent,/日付・接続未確認/);
   }
 });
+
+test('山手线实际邻接路径保留唯一方向番线，未证实车次与多番线不猜测',async()=>{
+  const db=JSON.parse(read('data/core/railway_data.compact.json'));
+  const window={RailwayDB:{getLine:id=>db.lines[id],getAllLines:()=>db.lines,getData:()=>db,getLineDurations:id=>db.lines[id]?.durations||[]},
+    LINE_STATION_ORDER:db.lineStationOrder,RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]},TRUNK_MAIN_LINE_IDS:[]},
+    ODPTClient:{getCachedTrainRuns:async()=>[]}};
+  vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+  vm.runInNewContext(read('js/route-search.js'),{window,console});
+  vm.runInNewContext(read('js/route-timetable.js'),{window,Date,console});
+  const opts={mode:'depart',date:'2026-12-13',time:'18:00'};
+  const route=window.RouteSearch.findRoute('Nishi-Nippori','Ikebukuro','combo');
+  const ride=route.routeSegments[0];assert.equal(ride.lineId,'Yamanote');
+  assert.deepEqual(Array.from(ride.platformPath),['Nishi-Nippori','Tabata','Komagome','Sugamo','Otsuka','Ikebukuro']);
+  const plan=await window.RouteTimetable.enrichSegments(route.routeSegments,opts);
+  assert.equal(plan.platforms[0].platform,'3');assert.equal(plan.platforms[0].arrivalPlatform,null);
+  const rev={...ride,fromStation:ride.toStation,toStation:ride.fromStation,platformPath:ride.platformPath.slice().reverse()};
+  const reverse=await window.RouteTimetable.enrichSegments([rev],opts);
+  assert.equal(reverse.platforms[0].platform,null);assert.equal(reverse.platforms[0].arrivalPlatform,'2');
+  for(const p of [undefined,['Nishi-Nippori','Ikebukuro'],['Nishi-Nippori','Tabata','Nishi-Nippori','Ikebukuro']]){
+    const bad=await window.RouteTimetable.enrichSegments([{...ride,platformPath:p}],opts);
+    assert.equal(bad.platforms[0].platform,null);
+  }
+  window.ODPTClient.getCachedTrainRuns=async()=>[{_serviceDate:opts.date,_timetableDateVerified:true,
+    'odpt:calendar':'odpt.Calendar:SaturdayHoliday','odpt:trainNumber':'fixture',
+    'odpt:railDirection':'odpt.RailDirection:JR-East.InnerLoop',
+    'odpt:trainTimetableObject':[{'odpt:departureStation':ride.fromStation,'odpt:departureTime':'18:03'},{'odpt:arrivalStation':ride.toStation,'odpt:arrivalTime':'18:14'}]}];
+  const matched=await window.RouteTimetable.enrichSegments([ride],opts);
+  assert.equal(matched.complete,true);assert.equal(matched.times[0].platform,'3');
+  const load=window.ODPTClient.getCachedTrainRuns;
+  window.ODPTClient.getCachedTrainRuns=async()=> (await load()).map(r=>({...r,'odpt:railDirection':'odpt.RailDirection:JR-East.OuterLoop'}));
+  const conflicting=await window.RouteTimetable.enrichSegments([ride],opts);
+  assert.equal(conflicting.times[0].platform,null);
+});
+test('独立番线解析及线路同步异常不清空其他已知字段',async()=>{
+  const opts={mode:'depart',date:'2026-12-13',time:'18:00'};
+  const row={_serviceDate:opts.date,_timetableDateVerified:true,'odpt:calendar':'odpt.Calendar:SaturdayHoliday','odpt:trainNumber':'S1',
+    'odpt:trainTimetableObject':[{'odpt:departureStation':'A','odpt:departureTime':'18:03'},{'odpt:arrivalStation':'B','odpt:arrivalTime':'18:14'}]};
+  const s={type:'ride',lineId:'L',fromStation:'A',toStation:'B',direction:1};
+  for(const full of [false,true])for(const fail of ['A','B']){
+    const window={RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]}},RailwayDB:{getLine:()=>({})},
+      PlatformResolver:{resolve:(line,station)=>{if(station===fail)throw Error('fixture');return '1';}},
+      ODPTClient:{getCachedTrainRuns:async()=>full?[row]:[]}};
+    vm.runInNewContext(read('js/route-timetable.js'),{window,Date,console});
+    const plan=await window.RouteTimetable.enrichSegments([s],opts);
+    assert.equal(plan.complete,full);
+    const h=(full?plan.times:plan.platforms)[0];
+    assert.equal(h.platform,fail==='A'?null:'1');assert.equal(h.arrivalPlatform,fail==='B'?null:'1');
+  }
+  const window={RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]}},RailwayDB:{getLine:id=>{if(id==='M')throw Error('fixture');return {};}},
+    PlatformResolver:{resolve:()=> '1'},ODPTClient:{getCachedTrainRuns:async()=>[row]}};
+  vm.runInNewContext(read('js/route-timetable.js'),{window,Date,console});
+  const plan=await window.RouteTimetable.enrichSegments([s,{type:'transfer',station:'B'}, {type:'ride',lineId:'M',fromStation:'B',toStation:'C',direction:1}],opts);
+  assert.equal(plan.complete,false);assert.equal(plan.diagnostics[1].sourceStatus,'source-error');
+  assert.equal(plan.referenceTimes[0].dep,'18:03');assert.equal(plan.platforms[0].platform,'1');
+});

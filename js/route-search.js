@@ -568,6 +568,8 @@
     function pushRide(from,to,lineId,reboard) {
       const info = {from,to,lines:[lineId]};
       if (layer.lineMeta[lineId]?.serviceSequence !== null && segPath.length) info.stationPath = segPath.slice();
+      // 山手线的实际搜索路径仅用于方向番线证明。
+      if (lineId==='Yamanote' && segPath.length>1) info.platformPath=segPath.slice();
       if (reboard) info.reboardAfter = true;
       lineInfo.push(info);
     }
@@ -670,6 +672,7 @@
       const fare = (!explicitPath && lineId && window.FareEstimator) ? window.FareEstimator.estimateSegment(lineId, hopCount) : null;
       if (seg.from !== seg.to || explicitPath) {
         segments.push({ type: 'ride', lineId, lineName, fromStation: seg.from, toStation: seg.to, duration, direction, trainType: TRAIN_TYPE_BY_LINE[lineId] || null, fare, walking: null,
+          ...(lineId==='Yamanote'&&Array.isArray(seg.platformPath)?{platformPath:seg.platformPath.slice()}:{}),
           ...(explicitPath&&(lineId==='Oedo'||buildLayerGraph().lineMeta[lineId]?.serviceCircular)?{stationPath:seg.stationPath.slice()}: {}) });
       }
       if (i < route.lineInfo.length - 1) {
