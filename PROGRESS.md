@@ -4,6 +4,11 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-13 — 中央总武与常磐短程运价补全（PARTIAL）
+
+- JR东日本现行2026-03-14改定后干线成人费率 https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/kansen.pdf ，站序与营业公里参考 https://ja.wikipedia.org/wiki/中央線快速#駅一覧 、https://ja.wikipedia.org/wiki/中央・総武緩行線#駅一覧 、https://ja.wikipedia.org/wiki/横須賀・総武快速線#駅一覧 、https://ja.wikipedia.org/wiki/常磐線#駅一覧 ，常磐与中央线路公里另核对 https://kippu-navi.com/data/lines/常磐線 、https://kippu-navi.com/data/lines/中央本線 。现行北千住—松户260/253与新小岩—市川200/199另经Jorudan实际公开运价交叉验证。中央快速23、中央总武缓行38、总武快速9、常磐日暮里—取手8、常磐缓行绫濑—取手13，共91个无向/182有向线路相邻站对。复用FareEstimator干线费率，绑定显式站序、拓扑、线路身份及既有特定运价优先；不覆盖北千住—绫濑共用区间、非相邻新OD及付费服务。同步home指纹。
+- 实际源码隔离票价49/49（模拟Node入口）、6组canonical寻路回放通过；新宿—中野200/199、北千住—松户260/253、新小岩—市川200/199、龟有—金町160/155，既有山手及跨公司结果保持。前批0b4209b的Pages及专项CI均成功。全仓库Node、正式CI/部署/真实网页回读待验；未修改SQL/Edge。
+
 ## 2026-12-13 — 山手线及京滨东北线共用区间短程运价（PARTIAL）
 
 - JR东日本2026-03-14改定后幹线成人运价表 https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/kansen.pdf ；山手线30站相邻营业公里 https://machi-ga.com/entry/entry00234.html （2021年5月、高轮开业后，总34.5km）；现行西日暮里—池袋双向6.0km/200/199由 https://www.jorudan.co.jp/norikae/route/%E8%A5%BF%E6%97%A5%E6%9A%AE%E9%87%8C_%E6%B1%A0%E8%A2%8B.html 及反向查询交叉核对；京滨东北与山手线田端—品川并行 https://timetables.jreast.co.jp/timetable/list0972.html 、https://toyokeizai.net/articles/-/107141?display=b 。相邻30+14及特定OD1，共90个有向线路站对，复用现行费率并保持原特定额优先；不推测其他跨线短径。严格线路、路径、付费车种门禁，保留跨公司总价未确认。同步home指纹。

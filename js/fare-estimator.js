@@ -958,6 +958,24 @@
     });}))return null;
     return km10;
   }
+  // 有明确营业公里的短程邻接站对。线路ID、站序及距离一并绑定；不外推其他OD。
+  // 常磐缓行北千住—绫濑的共用区间另需专项运价规则，不在本表内。
+  var JR_EAST_ADJACENT_KM={"ChuoRapid":{"stations":["Tokyo","Kanda","Ochanomizu","Yotsuya","Shinjuku","Nakano","Koenji","Asagaya","Ogikubo","Nishi-Ogikubo","Kichijoji","Mitaka","Musashi-Sakai","Higashi-Koganei","Musashi-Koganei","Kokubunji","Nishi-Kokubunji","Kunitachi","Tachikawa","Hino","Toyoda","Hachioji","Nishi-Hachioji","Takao"],"km10":[0,13,26,66,103,147,161,173,187,206,225,241,257,274,291,314,328,345,375,408,431,474,498,531],"source":"https://ja.wikipedia.org/wiki/中央線快速#駅一覧"},"ChuoSobuLocal":{"stations":["Mitaka","Kichijoji","Nishi-Ogikubo","Ogikubo","Asagaya","Koenji","Nakano","Higashi-Nakano","Okubo","Shinjuku","Yoyogi","Sendagaya","Shinanomachi","Yotsuya","Ichigaya","Iidabashi","Suidobashi","Ochanomizu","Akihabara","Asakusabashi","Ryogoku","Kinshicho","Kameido","Hirai","Shin-Koiwa","Koiwa","Ichikawa","Moto-Yawata","Shimosa-Nakayama","Nishi-Funabashi","Funabashi","Higashi-Funabashi","Tsudanuma","Makuharihongo","Makuhari","Shin-Kemigawa","Inage","Nishi-Chiba","Chiba"],"km10":[602,586,567,548,534,522,508,489,478,464,457,447,440,427,419,404,395,387,378,367,359,344,329,310,292,264,238,218,202,186,160,142,125,96,76,60,33,14,0],"source":"https://ja.wikipedia.org/wiki/中央・総武緩行線#駅一覧"},"SobuRapid":{"stations":["Tokyo","Shin-Nihonbashi","Bakurocho","Kinshicho","Shin-Koiwa","Ichikawa","Funabashi","Tsudanuma","Inage","Chiba"],"km10":[0,12,23,48,100,154,232,267,359,392],"source":"https://ja.wikipedia.org/wiki/横須賀・総武快速線#駅一覧"},"Joban":{"stations":["Nippori","Mikawashima","Minami-Senju","Kita-Senju","Matsudo","Kashiwa","Abiko","Tennodai","Toride"],"km10":[0,12,34,52,157,269,313,340,374],"source":"https://ja.wikipedia.org/wiki/常磐線#駅一覧"},"JobanLocal":{"stations":["Ayase","Kameari","Kanamachi","Matsudo","Kita-Matsudo","Mabashi","Shin-Matsudo","Kita-Kogane","Minami-Kashiwa","Kashiwa","Kita-Kashiwa","Abiko","Tennodai","Toride"],"km10":[77,99,118,157,178,191,207,220,245,269,292,313,340,374],"source":"https://ja.wikipedia.org/wiki/常磐線#駅一覧"}};
+  function jrEastAdjacentDistance(rides,db){
+    if(rides.length!==1)return null;
+    var s=rides[0].s,rule=JR_EAST_ADJACENT_KM[s.lineId],line=db.getLine(s.lineId);
+    if(!rule||!line||line.operator!=='JR-East'||!Array.isArray(line.stations))return null;
+    var seq=rule.stations,offset=line.stations.indexOf(seq[0]);
+    if(offset<0||!seq.every(function(st,i){return line.stations[offset+i]===st;}))return null;
+    var a=seq.indexOf(s.fromStation),b=seq.indexOf(s.toStation);
+    if(a<0||b<0||Math.abs(a-b)!==1)return null;
+    if(s.platformPath!==undefined&&(!Array.isArray(s.platformPath)||s.platformPath.length!==2||
+       s.platformPath[0]!==s.fromStation||s.platformPath[1]!==s.toStation))return null;
+    if((line.topologyBreaks||[]).some(function(e){return (e.from===s.fromStation&&e.to===s.toStation)||
+       (e.to===s.fromStation&&e.from===s.toStation);}))return null;
+    var km10=Math.abs(rule.km10[a]-rule.km10[b]);
+    return Number.isInteger(km10)&&km10>0?{km10:km10,source:rule.source}:null;
+  }
   function jrEastFare(segments,schedule){
     var db=window.RailwayDB;if(!db||!db.getLine)return null;
     var rides=segments.map(function(s,i){return {s:s,i:i};}).filter(function(v){return v.s&&v.s.type==='ride';});
@@ -969,6 +987,8 @@
     var fareKm10=JR_EAST_DISTANCE_INDEX.get(pair);
     var shortYamanote=!published&&fareKm10===undefined?jrEastYamanoteShortDistance(rides,db):null;
     if(shortYamanote!==null)fareKm10=shortYamanote;
+    var adjacent=!published&&fareKm10===undefined?jrEastAdjacentDistance(rides,db):null;
+    if(adjacent)fareKm10=adjacent.km10;
     var band=published?null:jrEastMainBand(fareKm10);
     if(!published&&!band)return null;
     if(segments.some(function(s,i){return !s||(s.type!=='ride'&&(s.type!=='transfer'||
@@ -1014,10 +1034,10 @@
     var extra=published&&published[0]==='Tokyo'&&['Kamakura','Odawara','Kumagaya'].includes(published[1]);
     return Object.assign({segmentIndex:first.i,segmentIndices:rides.map(function(v){return v.i;}),
       lineId:first.s.lineId,operator:'JR-East',cash:published?published[2]:band.cash,ic:published?published[3]:band.ic,
-      source:special?JR_EAST_SPECIAL_SOURCE:shortYamanote!==null?'https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/kansen.pdf':band?JR_EAST_RATE_SOURCE:extra?JR_EAST_EXTRA_SOURCE:JR_EAST_OD_SOURCE,
-      ruleSource:'https://www.jreast.co.jp/kippu/1103.html',effectiveFrom:'2026-03-14',checkedOn:shortYamanote!==null?'2026-12-13':'2026-12-08'},
+      source:special?JR_EAST_SPECIAL_SOURCE:(shortYamanote!==null||adjacent)?'https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/kansen.pdf':band?JR_EAST_RATE_SOURCE:extra?JR_EAST_EXTRA_SOURCE:JR_EAST_OD_SOURCE,
+      ruleSource:'https://www.jreast.co.jp/kippu/1103.html',effectiveFrom:'2026-03-14',checkedOn:(shortYamanote!==null||adjacent)?'2026-12-13':'2026-12-08'},
       special?{fareRule:'published-specific-od',specificStatus:special[4]}:
-      band?{fareRule:shortYamanote!==null?'yamanote-verified-short-od':'article-69-shorter-distance',fareDistanceKm:fareKm10/10,billableKm:band.billableKm,distanceSource:shortYamanote!==null?JR_EAST_YAMANOTE_DISTANCE_SOURCE:JR_EAST_DISTANCE_SOURCE,...(shortYamanote===60?{odCrosscheckSource:JR_EAST_YAMANOTE_OD_SOURCE}:{})}:{});
+      band?{fareRule:adjacent?'verified-adjacent-od':shortYamanote!==null?'yamanote-verified-short-od':'article-69-shorter-distance',fareDistanceKm:fareKm10/10,billableKm:band.billableKm,distanceSource:adjacent?adjacent.source:shortYamanote!==null?JR_EAST_YAMANOTE_DISTANCE_SOURCE:JR_EAST_DISTANCE_SOURCE,...(shortYamanote===60?{odCrosscheckSource:JR_EAST_YAMANOTE_OD_SOURCE}:{})}:{});
   }
   // 2026-11-06 filing: use CURRENT fares, not the proposed March 2028 tariff.
   // Airport promotional pages conflict with the dated station fare PDFs.
