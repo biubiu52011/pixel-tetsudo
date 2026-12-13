@@ -62,7 +62,25 @@ test('history actions are reversible and delete is distinct from close', () => {
   assert.match(src, /historyUndoNotice/);
   assert.match(src, /M4 7h16M9 7V4h6v3/);
   assert.match(src, /history-delete-btn[^\n]+aria-label/);
-  assert.match(src, /class="history-route" href="home\.html\?from=/);
+  // The native link and card shortcut must share the same versioned URL builder.
+  assert.match(src, /class="history-route" href="'\s*\+\s*routeHref\(entry\)/);
+  assert.match(src, /window\.location\.href\s*=\s*routeHref\(item\)/);
+  const builder = src.match(/function routeHref\(e\) \{[\s\S]*?\n  \}/);
+  assert.ok(builder, 'shared history route URL builder');
+  const build = vm.runInNewContext(builder[0] + '\nrouteHref', {
+    pending: (entry, end) => !!entry.unconfirmedIdentity?.[end]
+  });
+  const legacy = build({from:'Kawai',to:'Tokyo',identityVersion:2,unconfirmedIdentity:{from:true}});
+  const parsed = new URL(legacy, 'https://example.invalid/pages/');
+  assert.equal(parsed.pathname, '/pages/home.html');
+  assert.equal(parsed.searchParams.get('from'), 'Kawai');
+  assert.equal(parsed.searchParams.get('to'), 'Tokyo');
+  assert.equal(parsed.searchParams.get('identityVersion'), '2');
+  assert.equal(parsed.searchParams.get('fromUnconfirmed'), '1');
+  assert.equal(parsed.searchParams.has('toUnconfirmed'), false);
+  const current = new URL(build({from:'Kawai-Suigun',to:'Hitachi-Ota',identityVersion:2}), 'https://example.invalid/pages/');
+  assert.equal(current.searchParams.get('from'), 'Kawai-Suigun');
+  assert.equal(current.searchParams.has('fromUnconfirmed'), false);
   assert.doesNotMatch(src, /history-entry" role="link"/);
   assert.match(src, /if \(e\.target\.closest\("\.history-route"\)\) return/);
 });

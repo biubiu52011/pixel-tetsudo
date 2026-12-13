@@ -2963,7 +2963,7 @@
       "Kita-Takaishi",
       "Samuraihama",
       "Rikuchu-Sekine",
-      "Kuji"
+      "Kuji-Hachinohe"
     ],
     "Haijima": [
       "Kodaira",
@@ -7068,7 +7068,7 @@
       "Kami-Sugaya",
       "Minami-Sakeide",
       "Gada",
-      "Kawai",
+      "Kawai-Suigun",
       "Tani-Kawara",
       "Hitachi-Ota"
     ],
@@ -16126,6 +16126,14 @@
         "line_stations.Ube"
       ],
       "source": "Production read-only SQL readback after guarded topology synchronization: nine new topology-only lines (107 ordered station occurrences, three runtime authorization flags false) and five existing lines (117 station occurrences; prior runtime flags preserved). Canonical Git blob 443065b4fa6eb920b121599d02247a7cdf0fca40. Other snapshot rows, historical evidence dates, train number and artwork records unchanged."
+    },
+    {
+      "date": "2026-12-14",
+      "scope": [
+        "line_stations.Hachinohe",
+        "line_stations.SuigunBranch"
+      ],
+      "source": "Production SQL readback after P0-18 identity split (22 + 6 ordered members). Only Kuji-Hachinohe and Kawai-Suigun changed; remaining station order, historical snapshot rows, source timetable and artwork evidence unchanged. Main identity commit 26afcad8731d74b90943e9fe5ade7d1927f02529."
     }
   ]
 }
