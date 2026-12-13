@@ -1423,6 +1423,30 @@ window.getTransferHint = function(stationId, lang) {
  *       内外回 direction 均判 1）故意不收录，避免错误引导；常磐緩行線（4-6番線）未收录（緩行=千代田線直通系）。
  */
 window.PLATFORM_DATA = {
+  "TokyuTamagawa": {
+    // 2026-03-31官方上下行资料及独立乘车指南；多摩川、蒲田多番线留空。
+    // https://www.tokyu.co.jp/railway/barrier-free/platform/pdf/tm-1.pdf
+    // https://www.tokyu.co.jp/railway/barrier-free/platform/pdf/tm-2.pdf
+    "Numabe": { "1": "1", "-1": "2" },
+    "Unoki": { "1": "1", "-1": "2" },
+    "Shimomaruko": { "1": "1", "-1": "2" },
+    "Musashi-Nitta": { "1": "1", "-1": "2" },
+    "Yaguchi-No-Watashi": { "1": "1", "-1": "2" },
+  },
+  "TokyuMeguro": {
+    // 2026-03-31官方上下行资料；+1日吉方向、-1目黑方向；武藏小山多番线，奥泽始发例外及两端暂留空。
+    // https://www.tokyu.co.jp/railway/barrier-free/platform/pdf/mg-1.pdf
+    // https://www.tokyu.co.jp/railway/barrier-free/platform/pdf/mg-2.pdf
+    "Fudo-mae": { "1": "1", "-1": "2" },
+    "Nishi-koyama": { "1": "1", "-1": "2" },
+    "Senzoku": { "1": "1", "-1": "2" },
+    "Ookayama": { "1": "1", "-1": "4" },
+    "Den-en-chofu": { "1": "2", "-1": "3" },
+    "Tamagawa": { "1": "2", "-1": "3" },
+    "Shin-Maruko": { "1": "2", "-1": "3" },
+    "Musashi-Kosugi": { "1": "2", "-1": "3" },
+    "Motosumiyoshi": { "1": "3", "-1": "4" },
+  },
   "TokyuIkegami": {
     // 东急官方2026-03-31上下行站台资料；蒲田方向1、五反田方向2。
     // https://www.tokyu.co.jp/railway/barrier-free/platform/pdf/ik-1.pdf
@@ -2199,6 +2223,21 @@ window.PLATFORM_DATA = {
   },
   // ===== 東急大井町線（大井町 ↔ 溝の口；自由が丘升序1=二子玉川・溝の口、降序-1=大井町） =====
   "TokyuOimachi": {
+    // 官方2026-03-31下行、2026-06-30上行资料；+1溝の口方向、-1大井町方向。
+    // https://www.tokyu.co.jp/railway/barrier-free/platform/pdf/om-1.pdf
+    // https://www.tokyu.co.jp/railway/barrier-free/platform/pdf/om-2.pdf
+    // 旗の台多番线及二子玉川、两端暂留空；自由が丘原记录不变。
+    "Shimo-shimmei": { "1": "1", "-1": "2" },
+    "Togoshi-koen": { "1": "1", "-1": "2" },
+    "Nakanobu": { "1": "1", "-1": "2" },
+    "Ebara-machi": { "1": "1", "-1": "2" },
+    "Kita-senzoku": { "1": "1", "-1": "2" },
+    "Ookayama": { "1": "2", "-1": "3" },
+    "Midorigaoka": { "1": "1", "-1": "2" },
+    "Kuhombutsu": { "1": "1", "-1": "2" },
+    "Oyamadai": { "1": "1", "-1": "2" },
+    "Todoroki": { "1": "1", "-1": "2" },
+    "Kaminoge": { "1": "1", "-1": "2" },
     "Jiyugaoka": { "1": "1", "-1": "2" }         // 二子玉川・溝の口方面 1 / 大井町方面 2
   },
   // ===== みなとみらい線（横浜@0 → 元町・中華街；下り=元町方面=升序1） =====

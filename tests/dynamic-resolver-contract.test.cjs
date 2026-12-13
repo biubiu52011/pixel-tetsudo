@@ -1053,3 +1053,25 @@ test('东急池上线中间13站双向编号、终点未知及独立方向参考
   assert.equal(res.platforms[0].platformSource,'direction');
  }
 });
+
+
+test('第19批东急三线唯一方向番线、例外门禁和同站线路隔离',async()=>{
+ const db=JSON.parse(read('data/core/railway_data.compact.json'));
+ const window={RailwayDB:{getLine:id=>db.lines[id],getAllLines:()=>db.lines,getData:()=>db,getLineDurations:id=>db.lines[id]?.durations||[]},LINE_STATION_ORDER:db.lineStationOrder,RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]},TRUNK_MAIN_LINE_IDS:[]},ODPTClient:{getCachedTrainRuns:async()=>[]}};
+ vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+ const resolve=window.PlatformResolver.resolve,rows={"TokyuTamagawa":[["Numabe","1","2"],["Unoki","1","2"],["Shimomaruko","1","2"],["Musashi-Nitta","1","2"],["Yaguchi-No-Watashi","1","2"]],"TokyuMeguro":[["Fudo-mae","1","2"],["Nishi-koyama","1","2"],["Senzoku","1","2"],["Ookayama","1","4"],["Den-en-chofu","2","3"],["Tamagawa","2","3"],["Shin-Maruko","2","3"],["Musashi-Kosugi","2","3"],["Motosumiyoshi","3","4"]],"TokyuOimachi":[["Shimo-shimmei","1","2"],["Togoshi-koen","1","2"],["Nakanobu","1","2"],["Ebara-machi","1","2"],["Kita-senzoku","1","2"],["Ookayama","2","3"],["Midorigaoka","1","2"],["Kuhombutsu","1","2"],["Oyamadai","1","2"],["Todoroki","1","2"],["Kaminoge","1","2"]]},ignored={"TokyuTamagawa":["Tamagawa","Kamata"],"TokyuMeguro":["Meguro","Musashi-koyama","Okusawa","Hiyoshi"],"TokyuOimachi":["Oimachi","Hatanodai","Futako-Tamagawa","Mizonokuchi"]};
+ for(const [line,stations] of Object.entries(rows))for(const [s,d,u] of stations){
+  assert.equal(db.lines[line].stations[db.lineStationOrder[line][s]],s);
+  assert.equal(resolve(line,s,1,true),d,s);assert.equal(resolve(line,s,-1,true),u,s);assert.equal(resolve(line,s,0,true),null,s);
+  assert.equal(window.PlatformResolver.resolveTrain(line,'fixture','Weekday','2026-12-14',s,'06:00','departure'),null);
+ }
+ for(const [line,stations] of Object.entries(ignored))for(const s of stations)for(const d of [1,-1])assert.equal(resolve(line,s,d,true),null,s);
+ assert.equal(resolve('TokyuMeguro','Ookayama',1,true),'1');assert.equal(resolve('TokyuOimachi','Ookayama',1,true),'2');assert.equal(resolve('TokyuMeguro','Ookayama',-1,true),'4');assert.equal(resolve('TokyuOimachi','Ookayama',-1,true),'3');
+ assert.equal(resolve('TokyuOimachi','Jiyugaoka',1,true),'1');assert.equal(resolve('TokyuIkegami','Hatanodai',1,true),'1');
+ vm.runInNewContext(read('js/route-search.js'),{window,console});vm.runInNewContext(read('js/route-timetable.js'),{window,Date,console});
+ const opts={mode:'depart',date:'2026-12-14',time:'18:00'};
+ for(const [line,a,b,p] of [['TokyuTamagawa','Numabe','Unoki','1'],['TokyuTamagawa','Unoki','Numabe','2'],['TokyuMeguro','Nishi-koyama','Senzoku','1'],['TokyuMeguro','Senzoku','Nishi-koyama','2'],['TokyuOimachi','Shimo-shimmei','Togoshi-koen','1'],['TokyuOimachi','Togoshi-koen','Shimo-shimmei','2']]){
+  const route=window.RouteSearch.findRoute(a,b,'combo');const res=await window.RouteTimetable.enrichSegments(route.routeSegments,opts);
+  assert.equal(res.complete,false);assert.equal(res.platforms[0].platform,p);assert.equal(res.platforms[0].arrivalPlatform,p);assert.equal(res.platforms[0].platformSource,'direction');
+ }
+});
