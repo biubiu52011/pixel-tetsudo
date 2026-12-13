@@ -1,4 +1,4 @@
-# 推送 main 执行验证和构建；生产 Pages 仅在手动触发后发布。
+# main 推送或手动触发：全部发布门禁通过后自动发布当前 main。
 name: CI/CD - Pages
 
 on:
@@ -15,6 +15,11 @@ jobs:
   train-contracts:
     name: Verify train and PNG contracts
     uses: ./.github/workflows/verify-train-png.yml
+    permissions:
+      contents: read
+  route-regression:
+    name: Verify route search regression
+    uses: ./.github/workflows/route-search-regression.yml
     permissions:
       contents: read
   build:
@@ -111,8 +116,8 @@ jobs:
   # searches for it. The previous same-job upload/deploy raced metadata
   # propagation and repeatedly reported 0 artifacts despite successful upload.
   deploy:
-    needs: [build, train-contracts]
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: [build, train-contracts, route-regression]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -125,6 +130,21 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # 在串行部署锁内复核 main，防止较旧的 CI 晚完成并覆盖新版。
+      - name: Verify current main before deployment
+        id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')"
+          if [ "$current" = "$GITHUB_SHA" ]; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'current=false' >> "$GITHUB_OUTPUT"
+            echo "Skip superseded Pages build: $GITHUB_SHA (main: $current)"
+          fi
       - name: Deploy to GitHub Pages
+        if: steps.head.outputs.current == 'true'
         id: deployment
         uses: actions/deploy-pages@v5

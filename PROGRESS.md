@@ -4,6 +4,11 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-13 — Pages 自动发布恢复（PARTIAL）
+
+- 按用户明确授权，复用 static.yml：main push/手动触发均在原 build、train-contracts 及新增复用的完整 route-regression 全部成功后进入串行部署。部署锁内查询当前 main SHA，过时构建跳过，避免旧版本覆盖新版本；保留现有 artifact、environment、最小权限及全部验证。未更改数据库、Edge 或 Release。
+- 51e51f4 原正式换乘 CI 156/156，原 Pages build 成功但 deploy skipped；自动发布改动的实际新 CI、部署与线上资源回读以远端记录为准。完整本地检出不可用，仅执行隔离工作流结构及分支/门禁矩阵检查。
+
 ## 2026-12-13 — 换乘时刻及番线全空公共回填修复（PARTIAL）
 
 - 复用 RouteTimetable、SearchUI、ODPTClient：票价预览/异步回填异常不得阻断其他字段；接续失败保留独立区间参考时刻（相应方向60分钟内、核验日期优先；到达模式需独立到达时刻），与整程 times/complete、接续、总耗时和票价证据分离。参考警告独立于番线去重节点；不扩展11月专用番线版本，不猜测到达时刻或番线。

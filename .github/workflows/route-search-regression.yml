@@ -1,5 +1,6 @@
 name: CI - Route search regression
 on:
+  workflow_call:
   pull_request:
     paths:
       - 'js/route-*.js'
