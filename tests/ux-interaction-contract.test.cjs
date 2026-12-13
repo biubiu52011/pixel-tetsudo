@@ -175,8 +175,15 @@ test('site shell marks exactly the active section as current', () => {
 
 test('history route link and delete button are siblings, not nested interactive controls', () => {
   const source=read('js/history.js');
-  assert.match(source,/class="history-route" href="home\.html\?from=/);
+  assert.match(source,/class="history-route" href="'\s*\+\s*routeHref\(entry\)/);
   assert.match(source,/class="history-delete-btn"/);
+  // Preserve native link semantics, and enforce that the link closes before the delete button.
+  const render = source.slice(source.indexOf('function renderHistory('));
+  const linkStart = render.indexOf('<a class="history-route"');
+  const linkEnd = render.indexOf('</a>',linkStart);
+  const deleteStart = render.indexOf('class="history-delete-btn"',linkStart);
+  assert.ok(linkStart >= 0 && linkEnd > linkStart && deleteStart > linkEnd);
+  assert.match(source,/window\.location\.href\s*=\s*routeHref\(item\)/);
   assert.doesNotMatch(source,/history-entry" role="link"/);
   assert.match(source,/if \(e\.target\.closest\("\.history-route"\)\) return;/);
 });
