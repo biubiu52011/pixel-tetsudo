@@ -411,6 +411,8 @@
       noServiceConfirmed:false,coverageReason:diagnostics.some(function(d){return !d.candidateCount;})?
         'segment-source-or-match-gap':'no-feasible-connection'};
   }
+  // Ranking-only penalty; never convert the published departure bound into an arrival clock.
+  var ARRIVAL_REFERENCE_PENALTY_MIN=10;
   function enrichSegments(segments, options) {
     var ctx=context(options), rides=[], transfers=[];
     var startWalk=0,endWalk=0,invalid=false;
@@ -495,11 +497,12 @@
         states=[{cursor:ctx.minute+(reverse?-endWalk:startWalk),hits:[],unverified:0,changes:0,premium:0}], order=rides.map(function(_,i){return i;});
       function quality(a,b){
         if(a.unverified!==b.unverified)return a.unverified-b.unverified;
-        var lastA=a.hits[rides.length-1],lastB=b.hits[rides.length-1];
-        if(lastA&&lastB&&lastA.arrivalClockConfirmed!==lastB.arrivalClockConfirmed)
-          return lastA.arrivalClockConfirmed?-1:1;
         if(mode==='transfers'&&a.changes!==b.changes)return a.changes-b.changes;
         return 0;
+      }
+      function arrivalPenalty(state){
+        var last=state.hits[rides.length-1];
+        return last&&last.arrivalClockConfirmed!==true?ARRIVAL_REFERENCE_PENALTY_MIN:0;
       }
       function tie(a,b){
         return reverse?b.hits[rides.length-1].arrMin-a.hits[rides.length-1].arrMin:
@@ -524,14 +527,14 @@
               unverified:state.unverified+(hit.dateVerified?0:1),changes:state.changes+(neighbor&&!same?1:0),
               premium:state.premium+(paid&&(!same||!neighborPaid)?12:0)};
             if(!best||(quality(candidate,best)||(mode==='combo'?(candidate.changes-best.changes)*8+candidate.premium-best.premium:0)||
-              tie(candidate,best)||candidate.changes-best.changes)<0)best=candidate;
+              arrivalPenalty(candidate)-arrivalPenalty(best)||tie(candidate,best)||candidate.changes-best.changes)<0)best=candidate;
           });
           if(best)next.push(best);
         });
         states=next;
       });
       states.sort(function(a,b){
-        return quality(a,b)||((reverse?b.cursor-a.cursor:a.cursor-b.cursor)+(mode==='combo'?(a.changes-b.changes)*8+a.premium-b.premium:0))||
+        return quality(a,b)||((reverse?b.cursor-a.cursor:a.cursor-b.cursor)+arrivalPenalty(a)-arrivalPenalty(b)+(mode==='combo'?(a.changes-b.changes)*8+a.premium-b.premium:0))||
           tie(a,b)||a.changes-b.changes;
       });
       if(!states.length) {
@@ -575,9 +578,10 @@
       // The destination's departure clock is a routing bound, not a verified arrival.
       function clock(minute){return String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');}
       var departureMinute=hits[0].depMin-startWalk,arrivalMinute=finalHit.arrMin+endWalk;
-      return {times:times,connections:connections,downgrade:downgrade,diagnostics:diagnostics,complete:true,serviceDateVerified:hits.every(function(h){return h.dateVerified;}),serviceDate:ctx.date,departure:startWalk?clock(departureMinute):hits[0].dep,departureMinute:departureMinute,arrival:arrivalConfirmed?(endWalk?clock(arrivalMinute):finalHit.arr):null,arrivalMinute:arrivalConfirmed?arrivalMinute:null,arrivalClockConfirmed:arrivalConfirmed,durationMin:arrivalConfirmed?arrivalMinute-departureMinute:null,initialWait:ctx.mode==='arrive' ? 0 : departureMinute-ctx.minute};
+      return {times:times,connections:connections,downgrade:downgrade,diagnostics:diagnostics,complete:true,serviceDateVerified:hits.every(function(h){return h.dateVerified;}),serviceDate:ctx.date,departure:startWalk?clock(departureMinute):hits[0].dep,departureMinute:departureMinute,arrival:arrivalConfirmed?(endWalk?clock(arrivalMinute):finalHit.arr):null,arrivalMinute:arrivalConfirmed?arrivalMinute:null,arrivalBoundMinute:arrivalMinute,arrivalClockPenaltyMin:arrivalConfirmed?0:ARRIVAL_REFERENCE_PENALTY_MIN,arrivalClockConfirmed:arrivalConfirmed,durationMin:arrivalConfirmed?arrivalMinute-departureMinute:null,initialWait:ctx.mode==='arrive' ? 0 : departureMinute-ctx.minute};
     });
   }
   window.RouteTimetable={enrichSegments:enrichSegments,findNextTrain:findNextTrain,getTransferBuffer:buffer,
+    ARRIVAL_REFERENCE_PENALTY_MIN:ARRIVAL_REFERENCE_PENALTY_MIN,
     getIndexStats:function(){return {builds:_indexBuilds,reuses:_indexReuses};}};
 })();

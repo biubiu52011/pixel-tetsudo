@@ -278,3 +278,32 @@ test('same shared railway retains later ordinary train in recommendation mode',a
  assert.equal((await api.enrichSegments([seg],{...options,routeMode:'combo'})).arrival,'12:25');
  assert.equal((await api.enrichSegments([seg],{...options,routeMode:'duration'})).arrival,'12:20');
 });
+
+test('an independent arrival clock cannot force a five-hour later reference journey',async()=>{
+ const early=row([dep('O','18:30'),dep('D','18:55')],{'odpt:trainNumber':'E'});
+ const late=row([dep('O','23:51'),arr('D','24:39')],{'odpt:trainNumber':'L'});
+ const q={...options,time:'18:23'};
+ for(const routeMode of ['duration','combo','transfers']){
+  const p=await route(()=>Promise.resolve([late,early])).enrichSegments([seg],{...q,routeMode});
+  assert.equal(p.departure,'18:30');assert.equal(p.arrival,null);
+  assert.equal(p.arrivalMinute,null);assert.equal(p.arrivalBoundMinute,1135);
+  assert.equal(p.durationMin,null);assert.equal(p.serviceDateVerified,false);
+ }
+});
+test('arrival-bound ordering uses a bounded preference, preserving exact clocks and verified dates',()=>{
+ const window={};vm.runInNewContext(fs.readFileSync('js/search-ui.js','utf8'),{window,document:{readyState:'loading',addEventListener(){}},Date});
+ const cmp=window.SearchUI.compareJourneys;
+ const make=(dep,arr,bound,dateVerified=false)=>({route:{durationMin:30,routeSegments:[]},schedule:{complete:true,serviceDate:'2026-12-07',serviceDateVerified:dateVerified,departureMinute:dep,arrivalMinute:arr,arrivalBoundMinute:bound,arrivalClockConfirmed:arr!==null,arrivalClockPenaltyMin:arr===null?10:0}});
+ const early=make(1110,null,1135),late=make(1431,1479,1479);
+ assert.ok(cmp(early,late,'duration',false)<0);
+ assert.ok(cmp(early,late,'combo',false)<0);
+ assert.ok(cmp(make(1115,1140,1140),early,'duration',false)<0);
+ assert.ok(cmp(make(1431,1479,1479,true),early,'duration',false)<0);
+});
+test('arrive-by uses conservative clock bounds without inventing actual arrival',async()=>{
+ const early=row([dep('O','12:05'),arr('D','12:20')]);
+ const later=row([dep('O','13:30'),dep('D','13:50')],{'odpt:trainNumber':'L'});
+ const p=await route(()=>Promise.resolve([early,later])).enrichSegments([seg],{...options,mode:'arrive',time:'14:00'});
+ assert.equal(p.departure,'13:30');assert.equal(p.arrival,null);
+ assert.equal(p.arrivalMinute,null);assert.equal(p.arrivalBoundMinute,830);
+});

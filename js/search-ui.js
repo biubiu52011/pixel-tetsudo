@@ -13,6 +13,8 @@
   }
   function datedMinute(schedule,role){
     var n=schedule[role+'Minute'];
+    // The destination departure clock is only a conservative ranking bound.
+    if(role==='arrival'&&!Number.isFinite(n)&&Number.isFinite(schedule.arrivalBoundMinute))n=schedule.arrivalBoundMinute;
     var day=Date.parse(schedule.serviceDate+'T00:00:00Z');
     return Number.isFinite(n)&&Number.isFinite(day)?day/60000+n:null;
   }
@@ -69,7 +71,7 @@
     var aa=a.schedule||{},bb=b.schedule||{};
     function tier(s){
       if(!s.complete)return 0;
-      return (s.serviceDateVerified===true?3:1)+(s.arrivalClockConfirmed===true?1:0);
+      return s.serviceDateVerified===true?2:1;
     }
     var aq=tier(aa),bq=tier(bb);
     if(aq!==bq)return bq-aq;
@@ -78,9 +80,11 @@
     if(aq){
       var ac=datedMinute(aa,arrive?'departure':'arrival'),bc=datedMinute(bb,arrive?'departure':'arrival');
       if(ac!==null&&bc!==null){
-        var delta=(arrive?bc-ac:ac-bc)+(mode==='combo'?recommendationCost(a)-recommendationCost(b):0);
+        var penalty=function(s){return s.arrivalClockConfirmed!==true&&Number.isFinite(s.arrivalBoundMinute)?(Number.isFinite(s.arrivalClockPenaltyMin)?s.arrivalClockPenaltyMin:10):0;};
+        var delta=(arrive?bc-ac:ac-bc)+penalty(aa)-penalty(bb)+(mode==='combo'?recommendationCost(a)-recommendationCost(b):0);
         if(delta)return delta;
       }else if(ac!==null||bc!==null)return ac!==null?-1:1;
+      if(aa.arrivalClockConfirmed!==bb.arrivalClockConfirmed)return aa.arrivalClockConfirmed===true?-1:1;
       if(Number.isFinite(aa.durationMin)&&Number.isFinite(bb.durationMin)&&aa.durationMin!==bb.durationMin)
         return aa.durationMin-bb.durationMin;
     }else{
