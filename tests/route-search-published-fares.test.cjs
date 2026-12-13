@@ -732,3 +732,14 @@ test('京叶、武藏野及埼京川越线相邻站现行运价双向回归',()=
  for(const bad of [mr('Keiyo','Tokyo','Etchujima'),mr('Musashino','Kita-Fuchu','Shin-Kodaira'),mr('Keiyo','Maihama','Shin-Urayasu',{trainType:'LimitedExpress'}),mr('Musashino','Yoshikawa','Yoshikawa-Minami',{platformPath:['Yoshikawa','Misato','Yoshikawa-Minami']}),mr('SaikyoKawagoe','Omiya','Fake'),mr('Musashino','Nishi-Funabashi','Minami-Funabashi',{arrivalLineId:'Keiyo'})])assert.equal(api.publishedFare([bad]).cash,null);
  const ride=mr('SaikyoKawagoe','Minami-Furuya','Kawagoe');assert.equal(api.publishedFare([ride],{complete:true,times:{0:{dateVerified:true,trainType:'odpt.TrainType:JR-East.LimitedExpress'}}}).cash,null);
 });
+
+
+test('东海道线东京至小田原相邻普通运价双向回归',()=>{
+ const cases=[["Tokyo","Shimbashi",19,160,155],["Shimbashi","Shinagawa",49,200,199],["Shinagawa","Kawasaki",114,260,253],["Kawasaki","Yokohama",106,260,253],["Yokohama","Totsuka",121,260,253],["Totsuka","Ofuna",56,200,199],["Ofuna","Fujisawa",46,200,199],["Fujisawa","Tsujido",37,200,199],["Tsujido","Chigasaki",38,200,199],["Chigasaki","Hiratsuka",52,200,199],["Hiratsuka","Oiso",40,200,199],["Oiso","Ninomiya",53,200,199],["Ninomiya","Kozu",46,200,199],["Kozu","Kamonomiya",31,200,199],["Kamonomiya","Odawara",31,200,199]];
+ for(const [a,b,km,cash,ic] of cases)for(const [x,y] of [[a,b],[b,a]]){
+  const r=api.publishedFare([mr('Tokaido',x,y)]);assert.equal(r.complete,true,x+' '+y);assert.equal(r.cash,cash);assert.equal(r.ic,ic);
+  if(r.items[0].fareRule==='verified-adjacent-od')assert.equal(r.items[0].fareDistanceKm,km/10);
+ }
+ for(const bad of [mr('Tokaido','Fujisawa','Chigasaki'),mr('Tokaido','Fujisawa','Tsujido',{trainType:'LimitedExpress'}),mr('Tokaido','Fujisawa','Tsujido',{platformPath:['Fujisawa','Chigasaki','Tsujido']}),mr('Tokaido','Odawara','Hayakawa'),mr('Tokaido','Fujisawa','Fake')])assert.equal(api.publishedFare([bad]).cash,null);
+ const ride=mr('Tokaido','Fujisawa','Tsujido');assert.equal(api.publishedFare([ride],{complete:true,times:{0:{dateVerified:true,trainType:'odpt.TrainType:JR-East.LimitedExpress'}}}).cash,null);
+});

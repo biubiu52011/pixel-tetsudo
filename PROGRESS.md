@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-13 — 东海道线相邻普通运价（PARTIAL）
+
+- 前批4235d4b三项正式CI均成功且Pages deploy成功。依据JR改定后干线运价 https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/kansen.pdf 、内阁府东京—热海营业公里表 https://www8.cao.go.jp/okinawa/6/67_30syosaicyosua_4-2.pdf#page=15（网页文本可读，原PDF截图未取得）及 https://kippu-navi.com/data/lines/東海道本線 ，在现有Tokaido东京—小田原站序内覆盖30个有向相邻普通站对，净新增30；保留既有OD优先及付费服务/错误路径门禁。不延伸小田原以西或推断其他非相邻OD。横滨—户塚260/253、藤泽—辻堂200/199、川崎—横滨260/253与2026-12-13公开查询交叉核对。实际源码隔离票价回归51/51（模拟Node入口），同步首页资源指纹。正式CI、Pages及生产浏览器待验；未改生产SQL/Edge。
+
 ## 2026-12-13 — 武藏野线府中本町番线与全网覆盖复测（PARTIAL）
 
 - 前批5875e34正式专项CI及Pages工作流均成功。基于府中本町普通武藏野线终到2番、往西船桥始发3番的站台指南 https://wadattsu261.com/content/fuchuhommachi-musashino-nambuhome-info/ 、JR构内图 https://www.jreast.co.jp/estation/stations/1374.html 及站点发车信息交叉核对，新增2个唯一方向参考槽，保留南武线独立身份，不声称具体车次的实际番线。原生成器构建基线逐字相同，使用原生成函数重新生成配置包，同步首页/列车/运行情报三页指纹。新增实际canonical寻路双向回放：府中本町出发3番、到达2番、北府中原有2/1番保持、无班次时标为direction；严格方向0及未验证日期车次保持未知。新增隔离回归通过；正式全套CI与线上验收待回读。
