@@ -754,3 +754,15 @@ test('横须贺线大船至久里滨相邻普通运价双向回归',()=>{
  for(const bad of [mr('Yokosuka','Kurihama','Yokosuka'),mr('Yokosuka','Kamakura','Zushi',{trainType:'LimitedExpress'}),mr('Yokosuka','Kamakura','Zushi',{platformPath:['Kamakura','Taura','Zushi']}),mr('Yokosuka','Kamakura','Zushi',{arrivalLineId:'Keikyu'}),mr('Yokosuka','Kurihama','Fake')])assert.equal(api.publishedFare([bad]).cash,null);
  const ride=mr('Yokosuka','Kinugasa','Kurihama');assert.equal(api.publishedFare([ride],{complete:true,times:{0:{dateVerified:true,trainType:'odpt.TrainType:JR-East.LimitedExpress'}}}).cash,null);
 });
+
+
+test('青梅线普通相邻运价双向及川井身份冲突门禁',()=>{
+ const cases=[["Tachikawa","Nishi-Tachikawa",19],["Nishi-Tachikawa","Higashi-Nakagami",8],["Higashi-Nakagami","Nakagami",9],["Nakagami","Akishima",14],["Akishima","Haijima",19],["Haijima","Ushihama",17],["Ushihama","Fussa",10],["Fussa","Hamu",21],["Hamu","Kosaku",24],["Kosaku","Kabe",18],["Kabe","Higashi-Ome",13],["Higashi-Ome","Ome",13],["Ome","Miyanohira",21],["Miyanohira","Hinatawada",8],["Hinatawada","Ishigamimae",10],["Ishigamimae","Futamatao",12],["Futamatao","Ikusabata",9],["Ikusabata","Sawai",14],["Sawai","Mitake",13],["Furusato","Hatonosu",22],["Hatonosu","Shiromaru",14],["Shiromaru","Okutama",20]];
+ for(const [a,b,km] of cases)for(const [x,y] of [[a,b],[b,a]]){
+  const r=api.publishedFare([mr('Ome',x,y)]);assert.equal(r.complete,true,x+' '+y);assert.equal(r.cash,160);assert.equal(r.ic,155);
+  if(r.items[0].fareRule==='verified-adjacent-od')assert.equal(r.items[0].fareDistanceKm,km/10);
+ }
+ for(const [a,b] of [['Mitake','Kawai'],['Kawai','Furusato']])for(const [x,y] of [[a,b],[b,a]])assert.equal(api.publishedFare([mr('Ome',x,y)]).cash,null);
+ for(const bad of [mr('Ome','Haijima','Fussa'),mr('Ome','Ome','Miyanohira',{trainType:'LimitedExpress'}),mr('Ome','Ome','Miyanohira',{platformPath:['Ome','Fussa','Miyanohira']}),mr('Ome','Ome','Miyanohira',{arrivalLineId:'Itsukaichi'}),mr('Ome','Okutama','Fake')])assert.equal(api.publishedFare([bad]).cash,null);
+ const ride=mr('Ome','Ome','Miyanohira');assert.equal(api.publishedFare([ride],{complete:true,times:{0:{dateVerified:true,trainType:'odpt.TrainType:JR-East.LimitedExpress'}}}).cash,null);
+});

@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-13 — 青梅线相邻普通运价及川井身份门禁（PARTIAL）
+
+- 前批553f864专项CI成功，Pages发布状态另行回读。青梅线25站/37.2km，营业公里逐站核对 https://ptus.org/line/ome/ 与 https://ekimeguri.blog.jp/OmeLine.html ，干线分类 https://kippu-navi.com/data/lines/青梅線 ，2026-03-14改定后JR官方干线运价 https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/kansen.pdf （原PDF图像核验）；拝島—牛浜160/155、古里—川井160/155公开查询交叉核对。24相邻区间中22区间双向44样本新增44；川井Kawai同时出现在SuigunBranch（不同实际车站），御嶽—川井及川井—古里4有向站对保留未知，待P0-18 canonical身份拆分，不修改原数据。Hamu经station_i18n确认羽村。只对新相邻营业公里规则采用其核验站序，不拓宽原跨线/既有OD走廊门禁。实际源码隔离票价53/53（模拟Node入口），全量原始相邻有向样本11536差分仅青梅线44新增，无其他金额变动。同步首页指纹、专项回归；正式CI/Pages、真实线上浏览器待验；未改生产SQL/Edge。
+
 ## 2026-12-13 — 横须贺线大船—久里滨相邻普通运价（PARTIAL）
 
 - 前批42b6b7b专项CI及Pages工作流均成功，实际deploy成功。根据JR改定后官方干线表 https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/kansen.pdf （已核对原PDF图像）、营业公里表 https://kippu-navi.com/data/lines/横須賀線 与 https://railway.sidearrow.net/line/detail/125a38ea/?type=passengers 的搜索索引资料、完整站间表 https://enpedia.rxy.jp/wiki/JR横須賀線 ，大船—久里滨9站8相邻区间双向16个样本、净增16。镰仓—逗子、衣笠—久里滨均为200/199，分别与 https://www.jorudan.co.jp/norikae/route/鎌倉_逗子.html 及 https://www.navitime.co.jp/transfer/searchlist?defaultCondition=0&dnvStationCode=00001627&orvStationCode=00000410 当期公开结果交叉核对。公里表网页直接打开失败，使用检索索引多源一致数据；不延伸东京方向的共轨计费规则，不推断非相邻新OD或付费服务。实际源码隔离票价回归52/52（模拟Node入口），同步首页资源指纹。正式CI、Pages及生产浏览器待验；未改生产SQL/Edge。
