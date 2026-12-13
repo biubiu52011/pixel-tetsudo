@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-13 — 南武线本支线相邻普通运价及久地身份门禁（PARTIAL）
+
+- 前批1f079a0专项CI及Pages实际deploy均成功。核对南武本线26站35.5km、滨川崎支线5站4.1km，营业公里 https://ekimeguri.blog.jp/NambuLine.html 及 https://kippu-navi.com/data/lines/南武線 （后者索引可读，直接打开失败），JR改定后干线运价 https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/kansen.pdf 原PDF图像已核验。25+4区间中27区间双向54样本净增54，保留现有特殊OD优先和付费服务/错误路径门禁。久地Kuji同时出现在Hachinohe，津田山—久地、久地—宿河原4有向样本未知；JR官方不同站号 https://www.jreast.co.jp/estation/station/info.aspx?StationCd=615 与 https://www.jreast.co.jp/estation/station/info.aspx?StationCd=616 。川井/河合官方不同站号519/520（https://www.jreast.co.jp/estation/station/info.aspx?StationCd=519 、https://www.jreast.co.jp/estation/station/info.aspx?StationCd=520），均待canonical身份拆分及下游映射验收，未改拓扑。隔离票价54/54（模拟Node入口）；全量11536原始相邻有向样本差分仅本批54新增，其他票价不变。同步首页指纹和专项回归；正式CI/Pages与实际浏览器待验，未改生产SQL/Edge。
+
 ## 2026-12-13 — 青梅线相邻普通运价及川井身份门禁（PARTIAL）
 
 - 前批553f864专项CI成功，Pages发布状态另行回读。青梅线25站/37.2km，营业公里逐站核对 https://ptus.org/line/ome/ 与 https://ekimeguri.blog.jp/OmeLine.html ，干线分类 https://kippu-navi.com/data/lines/青梅線 ，2026-03-14改定后JR官方干线运价 https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/kansen.pdf （原PDF图像核验）；拝島—牛浜160/155、古里—川井160/155公开查询交叉核对。24相邻区间中22区间双向44样本新增44；川井Kawai同时出现在SuigunBranch（不同实际车站），御嶽—川井及川井—古里4有向站对保留未知，待P0-18 canonical身份拆分，不修改原数据。Hamu经station_i18n确认羽村。只对新相邻营业公里规则采用其核验站序，不拓宽原跨线/既有OD走廊门禁。实际源码隔离票价53/53（模拟Node入口），全量原始相邻有向样本11536差分仅青梅线44新增，无其他金额变动。同步首页指纹、专项回归；正式CI/Pages、真实线上浏览器待验；未改生产SQL/Edge。

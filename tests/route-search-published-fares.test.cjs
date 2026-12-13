@@ -766,3 +766,15 @@ test('青梅线普通相邻运价双向及川井身份冲突门禁',()=>{
  for(const bad of [mr('Ome','Haijima','Fussa'),mr('Ome','Ome','Miyanohira',{trainType:'LimitedExpress'}),mr('Ome','Ome','Miyanohira',{platformPath:['Ome','Fussa','Miyanohira']}),mr('Ome','Ome','Miyanohira',{arrivalLineId:'Itsukaichi'}),mr('Ome','Okutama','Fake')])assert.equal(api.publishedFare([bad]).cash,null);
  const ride=mr('Ome','Ome','Miyanohira');assert.equal(api.publishedFare([ride],{complete:true,times:{0:{dateVerified:true,trainType:'odpt.TrainType:JR-East.LimitedExpress'}}}).cash,null);
 });
+
+
+test('南武本支线相邻普通运价及久地身份冲突门禁',()=>{
+ const cases=[["Nambu","Kawasaki","Shitte",17],["Nambu","Shitte","Yako",9],["Nambu","Yako","Kashimada",15],["Nambu","Kashimada","Hirama",12],["Nambu","Hirama","Mukaigawara",13],["Nambu","Mukaigawara","Musashi-Kosugi",9],["Nambu","Musashi-Kosugi","Musashi-Nakahara",17],["Nambu","Musashi-Nakahara","Musashi-Shinjo",13],["Nambu","Musashi-Shinjo","Musashi-Mizonokuchi",22],["Nambu","Musashi-Mizonokuchi","Tsudayama",12],["Nambu","Shukugawara","Noborito",11],["Nambu","Noborito","Nakanoshima",22],["Nambu","Nakanoshima","Inadazutsumi",13],["Nambu","Inadazutsumi","Yanokuchi",16],["Nambu","Yanokuchi","Inagi-Naganuma",17],["Nambu","Inagi-Naganuma","Minami-Tama",14],["Nambu","Minami-Tama","Fuchu-Hommachi",24],["Nambu","Fuchu-Hommachi","Bubaigawara",9],["Nambu","Bubaigawara","Nishifu",12],["Nambu","Nishifu","Yaho",16],["Nambu","Yaho","Yagawa",14],["Nambu","Yagawa","Nishi-Kunitachi",13],["Nambu","Nishi-Kunitachi","Tachikawa",12],["NambuBranch","Hama-Kawasaki","Odasakae",14],["NambuBranch","Odasakae","Kawasakishimmachi",7],["NambuBranch","Kawasakishimmachi","Hatchonawate",9],["NambuBranch","Hatchonawate","Shitte",11]];
+ for(const [id,a,b,km] of cases)for(const [x,y] of [[a,b],[b,a]]){
+  const r=api.publishedFare([mr(id,x,y)]);assert.equal(r.complete,true,id+' '+x+' '+y);assert.equal(r.cash,160);assert.equal(r.ic,155);
+  if(r.items[0].fareRule==='verified-adjacent-od')assert.equal(r.items[0].fareDistanceKm,km/10);
+ }
+ for(const [a,b] of [['Tsudayama','Kuji'],['Kuji','Shukugawara']])for(const [x,y] of [[a,b],[b,a]])assert.equal(api.publishedFare([mr('Nambu',x,y)]).cash,null);
+ for(const bad of [mr('Nambu','Kawasaki','Yako'),mr('Nambu','Shitte','Yako',{trainType:'LimitedExpress'}),mr('Nambu','Shitte','Yako',{platformPath:['Shitte','Kawasaki','Yako']}),mr('NambuBranch','Shitte','Hatchonawate',{arrivalLineId:'Nambu'}),mr('Nambu','Tachikawa','Fake')])assert.equal(api.publishedFare([bad]).cash,null);
+ const ride=mr('Nambu','Shitte','Yako');assert.equal(api.publishedFare([ride],{complete:true,times:{0:{dateVerified:true,trainType:'odpt.TrainType:JR-East.LimitedExpress'}}}).cash,null);
+});
