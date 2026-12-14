@@ -77,7 +77,9 @@ test('外部别名仅映射实际成员线路，不重写 canonical 查询ID',as
 test('旅客界面区分已核验运行日、参考计划及日期未确认的时刻',()=>{
  const ui=fs.readFileSync('js/search-ui.js','utf8'),translations=fs.readFileSync('js/translations.js','utf8');
  assert.match(ui,/serviceDateVerified===true/);
- assert.match(ui,/schedule_date_unverified/);
+ assert.match(ui,/res\.serviceDateVerified!==true\?statusLabels\[1\]/);
+ assert.match(ui,/参考時刻/);
+ assert.doesNotMatch(ui,/search\.schedule_note/);
  assert.match(ui,/_tm\.dateVerified===true\?'true':'false'/);
  assert.equal((translations.match(/"search\.schedule_date_unverified":/g)||[]).length,4);
 });
