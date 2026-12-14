@@ -685,7 +685,7 @@
       }).catch(function(){
         if(generation===self._renderGeneration && self.resultsDiv)
           self.resultsDiv.innerHTML='<div class="search-error" role="alert">'+
-            window.escapeHtml(t('search.schedule_missing'))+'</div>';
+            window.escapeHtml(t('search.search_unavailable'))+'</div>';
         return [];
       });
     },
@@ -730,14 +730,7 @@
         title.className='journey-option-heading';
         var name=document.createElement('strong');
         name.textContent=labels[0]+' '+(i+1);
-        var status=document.createElement('span');
-        var verified=!!entry.schedule.complete;
-        var exactArrival=verified&&entry.schedule.arrivalClockConfirmed===true;
-        var dateVerified=entry.schedule.serviceDateVerified===true;
-        status.className='journey-option-status'+(exactArrival&&dateVerified?' is-matched':'');
-        status.textContent=verified?(!dateVerified?t('search.schedule_date_unverified'):(exactArrival?labels[2]:labels[4])):labels[3];
         title.appendChild(name);
-        title.appendChild(status);
         item.appendChild(title);
         var mount=document.createElement('div');
         mount.className='journey-option-mount';
@@ -815,8 +808,7 @@
         window.escapeHtml(dest) + '</span></div>';
       html += '<div class="journey-header">';
       // Static graph minutes are not timetable travel times. Show time only after confirmation.
-      html += '<span class="journey-duration" data-time-status="unconfirmed">' +
-        window.escapeHtml(t('search.duration_unconfirmed')) + '</span>';
+      html += '<span class="journey-duration hidden" data-time-status="unconfirmed" hidden></span>';
       html += '<span class="journey-transfers">' +
         (transfers > 0 ? transfers + ' ' + t('search_result.transfer_count') : t('search_result.no_transfers')) + '</span>';
       // 官方现行票价与旧有站数估价严格分离；部分金额绝不作为全程总价。
@@ -826,17 +818,16 @@
         if(window.FareEstimator&&window.FareEstimator.publishedFare)
           published=window.FareEstimator.publishedFare(segs,precomputedSchedule);
       } catch(fareError) { console.warn('[SearchUI] fare preview failed',fareError); }
-      var fareLabel=t('search.fare_unconfirmed'),fareClass='journey-fare--unknown';
-      if(published&&published.cash!==null){
+      var fareLabel='',fareClass='journey-fare--unknown';
+      if(published&&Number.isFinite(published.cash)){
         var amount='¥'+published.cash.toLocaleString('ja-JP');
-        if(published.cash!==published.ic)amount+=' / IC ¥'+published.ic.toLocaleString('ja-JP');
-        fareLabel=(published.standaloneReference?t('search.fare_standalone'):t(published.complete?'search.fare_published':'search.fare_partial')).replace('{amount}',amount);
+        if(Number.isFinite(published.ic)&&published.cash!==published.ic)amount+=' / IC ¥'+published.ic.toLocaleString('ja-JP');
+        fareLabel=published.complete&&!published.standaloneReference?amount:(published.standaloneReference?t('search.fare_standalone'):t('search.fare_partial')).replace('{amount}',amount);
         if(published.complete)fareClass='';
       }
-      html += '<span class="journey-fare '+fareClass+'">'+window.escapeHtml(fareLabel)+'</span>';
+      html += '<span class="journey-fare '+fareClass+(fareLabel?'':' hidden')+'"'+(fareLabel?'':' hidden')+'>'+window.escapeHtml(fareLabel)+'</span>';
       html += '</div>';
-      html += '<div class="journey-schedule" data-schedule-status="loading" role="status" aria-live="polite">' +
-        window.escapeHtml(t('search.schedule_loading')) + '</div>';
+      html += '<div class="journey-schedule hidden" data-schedule-status="loading" role="status" aria-live="polite" hidden></div>';
       html += '</div>';
       // Keep details expanded by default; users may collapse them on mobile.
       html += '<details class="journey-details" open>';
@@ -893,14 +884,14 @@
             html += '<div class="journey-seg-route" role="group" aria-label="' +
               window.escapeHtml(fromSt + ' → ' + toSt) + '">';
             html += '<div class="journey-seg-stop journey-seg-stop--from">' +
-              '<div class="journey-seg-stop-clock">' +
-              '<span class="journey-seg-stop-time" data-time-confirmed="false" data-seg-dep-time="' + i + '">—</span>' +
+              '<div class="journey-seg-stop-clock hidden" hidden>' +
+              '<span class="journey-seg-stop-time" data-time-confirmed="false" data-seg-dep-time="' + i + '"></span>' +
               '<span class="journey-seg-stop-label">' + window.escapeHtml(t('search.time_dep')) + '</span></div>' +
               '<strong class="journey-seg-stop-name">' + window.escapeHtml(fromSt) + '</strong></div>';
             html += '<span class="journey-seg-route-arrow" aria-hidden="true">→</span>';
             html += '<div class="journey-seg-stop journey-seg-stop--to">' +
-              '<div class="journey-seg-stop-clock">' +
-              '<span class="journey-seg-stop-time" data-time-confirmed="false" data-seg-arr-time="' + i + '">—</span>' +
+              '<div class="journey-seg-stop-clock hidden" hidden>' +
+              '<span class="journey-seg-stop-time" data-time-confirmed="false" data-seg-arr-time="' + i + '"></span>' +
               '<span class="journey-seg-stop-label">' + window.escapeHtml(t('search.time_arr')) + '</span></div>' +
               '<strong class="journey-seg-stop-name">' + window.escapeHtml(toSt) + '</strong>' +
               '<span class="journey-seg-platform" data-seg-arr-platform="' + i + '" hidden></span></div>';
@@ -949,14 +940,16 @@
           try {
             var fareNode=view.querySelector('.journey-fare');
             if(fareNode&&window.FareEstimator&&window.FareEstimator.publishedFare){
-              var actual=window.FareEstimator.publishedFare(segs,res),label=t('search.fare_unconfirmed');
-              if(actual.cash!==null){
+              var actual=window.FareEstimator.publishedFare(segs,res),label='';
+              if(actual&&Number.isFinite(actual.cash)){
                 var amount='¥'+actual.cash.toLocaleString('ja-JP');
-                if(actual.cash!==actual.ic)amount+=' / IC ¥'+actual.ic.toLocaleString('ja-JP');
-                label=(actual.standaloneReference?t('search.fare_standalone'):t(actual.complete?'search.fare_published':'search.fare_partial')).replace('{amount}',amount);
+                if(Number.isFinite(actual.ic)&&actual.cash!==actual.ic)amount+=' / IC ¥'+actual.ic.toLocaleString('ja-JP');
+                label=actual.complete&&!actual.standaloneReference?amount:(actual.standaloneReference?t('search.fare_standalone'):t('search.fare_partial')).replace('{amount}',amount);
               }
               fareNode.textContent=label;
-              fareNode.classList.toggle('journey-fare--unknown',!actual.complete);
+              fareNode.hidden=!label;
+              fareNode.classList.toggle('hidden',!label);
+              fareNode.classList.toggle('journey-fare--unknown',!(actual&&actual.complete));
             }
           } catch(fareError) {
             console.warn('[SearchUI] fare backfill failed',fareError);
@@ -964,20 +957,24 @@
           var notice=view.querySelector('.journey-schedule');
           if(notice) {
             var exactArrival=res&&res.complete&&res.arrivalClockConfirmed===true;
-            notice.textContent=res&&res.complete ?
-              res.serviceDate+' · '+(exactArrival ?
-                t('search.schedule_summary').replace('{d}',res.departure).replace('{a}',res.arrival).replace('{m}',res.durationMin) :
-                res.departure+' → — · '+t('search.arrival_unconfirmed'))+' · '+t('search.schedule_note') :
-              t('search.schedule_missing');
-            if(res&&res.complete&&res.serviceDateVerified!==true)
-              notice.textContent=t('search.schedule_date_unverified')+' · '+notice.textContent;
+            var statusLabels={ja:['経路のみ（接続未確認）','参考時刻','到着時刻未確認'],zh:['仅路线（接续未确认）','参考时刻','到达时刻未确认'],en:['Route only · connection unconfirmed','Reference times','Arrival time unavailable'],ko:['경로만 · 환승 미확인','참고 시각','도착 시각 미확인']}[lang]||['Route only · connection unconfirmed','Reference times','Arrival time unavailable'];
+            var statusText=!res||!res.complete?statusLabels[0]:res.serviceDateVerified!==true?statusLabels[1]:!exactArrival?statusLabels[2]:'';
+            // Keep aggregate clocks only when endpoint walking makes them differ from train clocks.
+            if(exactArrival&&segs.some(function(seg){return seg.endpointWalk;})){
+              statusText=(statusText?statusText+' · ':'')+res.departure+' → '+res.arrival;
+            }
+            notice.textContent=statusText;
+            notice.hidden=!statusText;
+            notice.classList.toggle('hidden',!statusText);
             notice.dataset.scheduleStatus=exactArrival?(res.serviceDateVerified===true?'matched':'reference'):'unconfirmed';
           }
-          if(res && res.complete && res.arrivalClockConfirmed===true) {
+          if(res && res.complete && res.arrivalClockConfirmed===true && Number.isFinite(res.durationMin)) {
             var duration=view.querySelector('.journey-duration');
             if(duration) {
               duration.textContent=res.durationMin+' '+t('search.min_unit');
               duration.dataset.timeStatus=res.serviceDateVerified===true?'matched':'reference';
+              duration.hidden=false;
+              duration.classList.toggle('hidden',false);
             }
           }
           // enrich 返回 { times, downgrade }；downgrade = 直通贯通失败需降级为换乘的 transfer 段索引
@@ -996,12 +993,16 @@
             if (res.complete && _depCell && _tm.dep) {
               _depCell.textContent = _tm.dep;
               _depCell.dataset.timeConfirmed = _tm.dateVerified===true?'true':'false';
+              var depClock=_depCell.closest('.journey-seg-stop-clock');
+              if(depClock){depClock.hidden=false;depClock.classList.toggle('hidden',false);}
             }
             if (_arrCell) {
               // Display only published arrival clocks, never a station departure proxy.
               var exactStopArrival=res.complete && _tm.arr && _tm.arrivalClockConfirmed===true;
-              _arrCell.textContent=exactStopArrival?_tm.arr:'—';
+              _arrCell.textContent=exactStopArrival?_tm.arr:'';
               _arrCell.dataset.timeConfirmed=exactStopArrival&&_tm.dateVerified===true?'true':'false';
+              var arrClock=_arrCell.closest('.journey-seg-stop-clock');
+              if(arrClock){arrClock.hidden=!exactStopArrival;arrClock.classList.toggle('hidden',!exactStopArrival);}
             }
             var _arrivalPlatformCell = view.querySelector('[data-seg-arr-platform="' + _ridx + '"]');
             if (_arrivalPlatformCell && _tm.arrivalPlatform) {
@@ -1056,12 +1057,15 @@
               if (!_cell || !entry[1]) return;
               _cell.textContent = entry[1];
               var _slot = _cell.closest('.journey-platform-slot');
-              if (_slot) _slot.dataset.platformStatus = entry[2] === 'train' ? 'confirmed' : 'direction';
+              if (_slot) {
+                _slot.dataset.platformStatus = entry[2] === 'train' ? 'confirmed' : 'direction';
+                _slot.hidden=false;
+                _slot.classList.toggle('hidden',false);
+              }
             });
-            if (_c.arrivalPlatform && _c.departurePlatform) {
-              var _note = _change.querySelector('.journey-platform-note');
-              if (_note) _note.hidden = true;
-            }
+            _change.hidden=!(_c.arrivalPlatform||_c.departurePlatform);
+            var _arrow=_change.querySelector('.journey-platform-arrow');
+            if(_arrow){_arrow.hidden=!(_c.arrivalPlatform&&_c.departurePlatform);_arrow.classList.toggle('hidden',_arrow.hidden);}
           });
           // 直通降级：ODPT 分表无贯通车次时，"乗換不要"改回换乘文案并去除直通样式（避免误导）
           var _dg = (res && res.downgrade) || [];
@@ -1072,16 +1076,13 @@
             var _txt = _tr.querySelector('.journey-transfer-text');
             if (_txt) {
               _txt.classList.remove('journey-transfer-text--through');
-              _txt.textContent = res&&res.complete ? t('search_result.transfer') :
-                ({ja:'乗換未確認',zh:'换乘未确认',en:'Transfer unconfirmed',ko:'환승 미확인'}[window.currentLang]||'Transfer unconfirmed');
+              _txt.textContent = t('search_result.transfer');
             }
-            // When a through-service is downgraded, reveal the reserved UI slots.
-            var slots = _tr.querySelector('.journey-platform-change');
-            if (slots) slots.hidden = false;
+            // Platform visibility is controlled only by actual available values.
           }
           // 普通换乘也必须标明接续未核实，而不仅是直通降级节点。
           if(!res||!res.complete){
-            var unconfirmed={ja:'乗換未確認',zh:'换乘未确认',en:'Transfer unconfirmed',ko:'환승 미확인'}[lang]||'Transfer unconfirmed';
+            // One route-level status already explains that connections are unconfirmed.
             segs.forEach(function(seg,idx){
               if(!seg||seg.type!=='transfer'||seg.endpointWalk)return;
               var card=view.querySelector('[data-tx-idx="'+idx+'"]');
@@ -1089,9 +1090,7 @@
               card.dataset.connectionStatus='unconfirmed';
               card.classList.remove('journey-transfer--through');
               var label=card.querySelector('.journey-transfer-text');
-              if(label){label.classList.remove('journey-transfer-text--through');label.textContent=unconfirmed;}
-              var slots=card.querySelector('.journey-platform-change');
-              if(slots)slots.hidden=false;
+              if(label){label.classList.remove('journey-transfer-text--through');label.textContent=t('search_result.transfer');}
             });
           }
           Object.keys(_connections).forEach(function(idx){
@@ -1137,7 +1136,21 @@
         }).catch(function(){
           if(renderGeneration===_rtSelf._renderGeneration){
             var notice=view.querySelector('.journey-schedule');
-            if(notice) { notice.textContent=t('search.schedule_missing');notice.dataset.scheduleStatus='unconfirmed'; }
+            if(notice) {
+              notice.textContent=({ja:'経路のみ（接続未確認）',zh:'仅路线（接续未确认）',en:'Route only · connection unconfirmed',ko:'경로만 · 환승 미확인'}[lang]||'Route only · connection unconfirmed');
+              notice.dataset.scheduleStatus='unconfirmed';
+              notice.hidden=false;
+              notice.classList.toggle('hidden',false);
+            }
+            segs.forEach(function(seg,idx){
+              if(!seg||seg.type!=='transfer'||seg.endpointWalk)return;
+              var card=view.querySelector('[data-tx-idx="'+idx+'"]');
+              if(!card)return;
+              card.dataset.connectionStatus='unconfirmed';
+              card.classList.remove('journey-transfer--through');
+              var label=card.querySelector('.journey-transfer-text');
+              if(label){label.classList.remove('journey-transfer-text--through');label.textContent=t('search_result.transfer');}
+            });
           }
         });
       }
