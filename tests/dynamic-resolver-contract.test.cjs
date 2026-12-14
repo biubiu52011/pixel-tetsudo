@@ -1118,3 +1118,25 @@ test('第21批京王四线普通站方向番线、同站跨线和例外门禁',a
   assert.equal(res.complete,false);assert.equal(res.platforms[0].platform,p);assert.equal(res.platforms[0].arrivalPlatform,q);assert.equal(res.platforms[0].platformSource,'direction');
  }
 });
+
+
+test('第22批高尾线与小田急两支线普通站、同站隔离及例外门禁',async()=>{
+ const db=JSON.parse(read('data/core/railway_data.compact.json'));
+ const window={RailwayDB:{getLine:id=>db.lines[id],getAllLines:()=>db.lines,getData:()=>db,getLineDurations:id=>db.lines[id]?.durations||[]},LINE_STATION_ORDER:db.lineStationOrder,RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]},TRUNK_MAIN_LINE_IDS:[]},ODPTClient:{getCachedTrainRuns:async()=>[]}};
+ vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+ const resolve=window.PlatformResolver.resolve,rows={"KeioTakao":[["Keio-Katakura","1","2"],["Yamada","1","2"],["Mejirodai","1","2"],["Hazama","1","2"],["Takao","6","5"]],"OdakyuTama":[["Satsuki-Dai","1","2"],["Kuraki-Hira","1","2"],["Kurokawa","1","2"],["Haruhi-No","1","2"],["Odakyu-Ei-Zan","1","2"],["Odakyu-Tama-Center","1","2"]],"OdakyuEnoshima":[["Higashi-Rinkan","1","2"],["Chuo-Rinkan","1","2"],["Minami-Rinkan","1","2"],["Tsuruma","1","2"],["Sakuragaoka","1","2"],["Kozashibuya","1","2"],["Shonandai","1","2"],["Mutsukawa","1","2"],["Zengyo","1","2"],["Fujisawa-Hommachi","1","2"],["Hon-Kugenuma","1","2"],["Kugenuma-Kaigan","1","2"]]},ignored={"KeioTakao":["Kita-No","Takaosanguchi"],"OdakyuTama":["Shin-Yurigaoka","Karakita"],"OdakyuEnoshima":["Sagami-Ono","Yamato","Chogo","Fujisawa","Katase-Enoshima"],"KeioKeibajo":["Higashi-Fuchu","Fuchu-Keibajo"],"KeioZoo":["Takahatafudo","Tama-Dobutsukoen"]};
+ for(const [line,stations] of Object.entries(rows))for(const [s,d,u] of stations){
+  assert.equal(db.lines[line].stations[db.lineStationOrder[line][s]],s);
+  assert.equal(resolve(line,s,1,true),d,s);assert.equal(resolve(line,s,-1,true),u,s);assert.equal(resolve(line,s,0,true),null,s);
+  assert.equal(window.PlatformResolver.resolveTrain(line,'fixture','Weekday','2026-12-14',s,'06:00','departure'),null);
+ }
+ for(const [line,stations] of Object.entries(ignored))for(const s of stations)for(const d of [1,-1])assert.equal(resolve(line,s,d,true),null,s);
+ assert.equal(resolve('KeioTakao','Takao',1,true),'6');assert.equal(resolve('KeioTakao','Takao',-1,true),'5');
+ assert.equal(resolve('TokyuDenEn','Chuo-Rinkan',1,true),null);assert.equal(resolve('OdakyuEnoshima','Chuo-Rinkan',1,true),'1');
+ vm.runInNewContext(read('js/route-search.js'),{window,console});vm.runInNewContext(read('js/route-timetable.js'),{window,Date,console});
+ const opts={mode:'depart',date:'2026-12-14',time:'18:00'};
+ for(const [line,a,b,p,q] of [['KeioTakao','Hazama','Takao','1','6'],['KeioTakao','Takao','Hazama','5','2'],['OdakyuTama','Satsuki-Dai','Kuraki-Hira','1','1'],['OdakyuTama','Kuraki-Hira','Satsuki-Dai','2','2'],['OdakyuEnoshima','Higashi-Rinkan','Chuo-Rinkan','1','1'],['OdakyuEnoshima','Chuo-Rinkan','Higashi-Rinkan','2','2'],['OdakyuEnoshima','Hon-Kugenuma','Kugenuma-Kaigan','1','1'],['OdakyuEnoshima','Kugenuma-Kaigan','Hon-Kugenuma','2','2']]){
+  const route=window.RouteSearch.findRoute(a,b,'combo');const res=await window.RouteTimetable.enrichSegments(route.routeSegments,opts);
+  assert.equal(res.complete,false);assert.equal(res.platforms[0].platform,p);assert.equal(res.platforms[0].arrivalPlatform,q);assert.equal(res.platforms[0].platformSource,'direction');
+ }
+});

@@ -1423,6 +1423,48 @@ window.getTransferHint = function(stationId, lang) {
  *       内外回 direction 均判 1）故意不收录，避免错误引导；常磐緩行線（4-6番線）未收录（緩行=千代田線直通系）。
  */
 window.PLATFORM_DATA = {
+  "OdakyuEnoshima": {
+    // 逐站公开方向指南；例外与多番线留空；既有stationId不改。
+    // https://eki-ev.com/lines/odakyu-enoshima/
+    // https://wadattsu261.com/content/chuorinkan-odakyuenoshimahome-info/
+    // https://wadattsu261.com/content/mutsuainichidaimae-odakyuenoshimahome-info/
+    // https://www.jorudan.co.jp/norikae/route/片瀬江ノ島_本鵠沼.html
+    "Higashi-Rinkan": { "1": "1", "-1": "2" },
+    "Chuo-Rinkan": { "1": "1", "-1": "2" },
+    "Minami-Rinkan": { "1": "1", "-1": "2" },
+    "Tsuruma": { "1": "1", "-1": "2" },
+    "Sakuragaoka": { "1": "1", "-1": "2" },
+    "Kozashibuya": { "1": "1", "-1": "2" },
+    "Shonandai": { "1": "1", "-1": "2" },
+    "Mutsukawa": { "1": "1", "-1": "2" },
+    "Zengyo": { "1": "1", "-1": "2" },
+    "Fujisawa-Hommachi": { "1": "1", "-1": "2" },
+    "Hon-Kugenuma": { "1": "1", "-1": "2" },
+    "Kugenuma-Kaigan": { "1": "1", "-1": "2" },
+  },
+  "OdakyuTama": {
+    // 逐站公开方向指南；例外与多番线留空；既有stationId不改。
+    // https://eki-ev.com/lines/odakyu-tama/
+    // https://origuchi.webtool-japan.com/stations/odakyu-tama/list
+    // https://wadattsu261.com/content/odakyutamacenter-odakyutamahome-info/
+    "Satsuki-Dai": { "1": "1", "-1": "2" },
+    "Kuraki-Hira": { "1": "1", "-1": "2" },
+    "Kurokawa": { "1": "1", "-1": "2" },
+    "Haruhi-No": { "1": "1", "-1": "2" },
+    "Odakyu-Ei-Zan": { "1": "1", "-1": "2" },
+    "Odakyu-Tama-Center": { "1": "1", "-1": "2" },
+  },
+  "KeioTakao": {
+    // 高尾官方2025-03原图6/5覆盖旧指南1/2；普通站下行1上行2。
+    // https://eki-ev.com/lines/keio-takao/
+    // https://wadattsu261.com/content/ko-keiotakaohome-all-info/
+    // https://www.keio.co.jp/train/station/station_map/pdf/ko52_takao.pdf
+    "Keio-Katakura": { "1": "1", "-1": "2" },
+    "Yamada": { "1": "1", "-1": "2" },
+    "Mejirodai": { "1": "1", "-1": "2" },
+    "Hazama": { "1": "1", "-1": "2" },
+    "Takao": { "1": "6", "-1": "5" },
+  },
   "KeioSagami": {
     // 公开逐站方向指南交叉核对；常规方向参考，折返及多番线例外暂不填。
     // https://eki-ev.com/lines/keio-sagamihara/

@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-14 — 第22批京王高尾线、小田急多摩线与江之岛线番线扩充（PARTIAL）
+
+- 第21批三项CI及Pages deploy成功。第22批依逐站方向表 https://eki-ev.com/lines/keio-takao/ 、https://eki-ev.com/lines/odakyu-tama/ 、https://eki-ev.com/lines/odakyu-enoshima/ ，交叉核对 https://wadattsu261.com/content/ko-keiotakaohome-all-info/ 、https://origuchi.webtool-japan.com/stations/odakyu-tama/list 、https://wadattsu261.com/content/odakyutamacenter-odakyutamahome-info/ 及江之岛线多站指南与本鹄沼双向查询。高尾官方2025-03原图 https://www.keio.co.jp/train/station/station_map/pdf/ko52_takao.pdf 已截图确认6/5（旧指南1/2不采用）。高尾5组、多摩6组、江之岛12组，共新增3线23组46方向，累计70线772组1475方向1356唯一、119非唯一（91.93%）。北野、高尾山口、竞马场线、动物园线、多摩两端、相模大野、大和、长后、藤泽、片濑江之岛暂留空；常规方向不代表逐班次。Kuraki-Hira/Haruhi-No显示译名有误，Mutsukawa旧ID；结合现有唯一线路、站序及坐标 https://mapfan.com/spots/SCH%2CJ%2CAHE 、https://mapcarta.com/ja/N7674874325 、https://mapfan.com/spots/SCH%2CJ%2CNHE 对应栗平、はるひ野、六会日大前，保留ID与原拓扑，命名问题另审。原749组逐项不变，新增隔离回归177项含8组方向寻路，原生成器旧/新/过期包验证与三页指纹同步。未运行完整本地Node检出，正式CI、Pages、真实生产浏览器与逐站现场验收待回读；未改SQL/Edge或其他UI。
+
 ## 2026-12-14 — 第21批京王本线、新线、井之头线、相模原线番线扩充（PARTIAL）
 
 - 第20批三项CI成功。第21批采用 https://eki-ev.com/lines/keio-line/ 、https://eki-ev.com/lines/keio-inokashira/ 、https://eki-ev.com/lines/keio-sagamihara/ 的逐站方向表与 https://wadattsu261.com/content/ko-keiohome-all-info/ （1–6页）、https://wadattsu261.com/content/in-keioinokashirahome-all-info/ （1–3页）、https://wadattsu261.com/content/ko-keiosagamiharahome-all-info/ （1–2页）及初台、幡谷专页交叉；千岁乌山官方2025-03原图 https://www.keio.co.jp/train/station/station_map/pdf/ko12_chitose-karasuyama.pdf 已截图核对。其他站非现场或逐车次全验。京王本线21组、新线2组、井之头13组、相模原8组，共新增1线44组88方向，累计67线749组1429方向1310唯一、119非唯一（91.67%）。明大前本线1/2，井之头3/4；其余本批1/2。排除笹塚、樱上水、八幡山、调布、若叶台、永福町、富士见丘等多番线或折返例外；不以电梯指南的单一代表编号推定多番线。原705组逐项不变，新增隔离回归294项含8组方向寻路，生成包与三页指纹同步。通过固定HEAD源码隔离执行，未运行完整本地Node检出，正式CI/Pages及生产浏览器待回读；未改SQL/Edge、拓扑及无关UI。
