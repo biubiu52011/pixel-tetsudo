@@ -57,20 +57,17 @@
     {
       var tr = window.t || function(key) { return ({
         'search_result.arrival_platform':'降車番線',
-        'search_result.departure_platform':'乗車番線',
-        'search_result.platform_unconfirmed':'番線未確認'
+        'search_result.departure_platform':'乗車番線'
       })[key] || key; };
-      var unknown=window.escapeHtml(tr('search_result.platform_unconfirmed'));
-      html += '<div class="journey-platform-change" role="group"'+
-        (seg.through ? ' hidden' : '')+' aria-label="'+window.escapeHtml(txSt)+'">';
-      html += '<div class="journey-platform-slot journey-platform-slot--arrival" data-platform-status="unconfirmed">'+
+      html += '<div class="journey-platform-change" role="group" hidden aria-label="'+window.escapeHtml(txSt)+'">';
+      html += '<div class="journey-platform-slot journey-platform-slot--arrival hidden" data-platform-status="unconfirmed" hidden>'+
         '<span class="journey-platform-label">'+window.escapeHtml(tr('search_result.arrival_platform'))+'</span>'+
-        '<span class="journey-platform-value" data-platform-value="arrival">—</span></div>';
-      html += '<span class="journey-platform-arrow" aria-hidden="true">→</span>';
-      html += '<div class="journey-platform-slot journey-platform-slot--departure" data-platform-status="unconfirmed">'+
+        '<span class="journey-platform-value" data-platform-value="arrival"></span></div>';
+      html += '<span class="journey-platform-arrow hidden" aria-hidden="true" hidden>→</span>';
+      html += '<div class="journey-platform-slot journey-platform-slot--departure hidden" data-platform-status="unconfirmed" hidden>'+
         '<span class="journey-platform-label">'+window.escapeHtml(tr('search_result.departure_platform'))+'</span>'+
-        '<span class="journey-platform-value" data-platform-value="departure">—</span></div>';
-      html += '<span class="journey-platform-note">'+unknown+'</span></div>';
+        '<span class="journey-platform-value" data-platform-value="departure"></span></div>';
+      html += '</div>';
     }
     // Verified operator-pair instruction, not a station-wide hint.
     if (!seg.through && seg.withinStation === true && seg.fareBoundary === true) {
