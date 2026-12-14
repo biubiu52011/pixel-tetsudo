@@ -4,6 +4,13 @@
 
 # Pixel Tetsudo 工程进度
 
+### 2026-12-14 — 活动详情字段及历届记录整改
+
+- 公共 hero 按主分类和四语显示值去重；空标签容器不生成。基本信息过滤纯占位文本，活动网格奇数行自动跨列，活动用開催時間/会場，景点神社参拝時間；不改 CSS、菜单和地图。
+- 足立の花火补齐第42–45回、第46回取消状态、第47回取消状态、第48回视频关联。第49回 2027-05-29 为12月9日区议会公布的方案，正式决定预计2027年1月，未生成日历。同步三数据产物。
+- 资料：https://www.adachikanko.net/news/archives/31544 https://www.adachikanko.net/news/archives/38883 https://www.adachikanko.net/news/archives/50358 https://www.adachikanko.net/en/adachi_no_hanabi45 https://www.city.adachi.tokyo.jp/hisho/ku/kucho/20250602.html https://www.adachikanko.net/adachi_no_hanabi48 https://www.gikai-adachi.jp/voices/GikaiDoc/attach/Nittei/Nt8414_20261209houkoku01.pdf#page=42
+- V8 四语实际渲染、数据产物一致性、排序、占位和奇数网格断言通过。新增 Node 回归；完整 CI、浏览器和生产验证尚未执行。
+
 ## 2026-12-14 — 番线新标准B1：身份、到发侧及班次冲突门禁（PARTIAL）
 
 - 第22批CI及Pages deploy成功。保留70线772组1475方向原始登记。严格查询按当前canonical站序拒绝非成员及不适用别名；旧宇都宫/高崎品川、常磐龟有、武藏野海滨幕张原始记录保留，合法直通末段使用arrivalLineId。到发角色对应的站序相邻侧必须存在；重叠现行逐班次证据冲突或同角色同钟点明确无数字时禁止回退方向，缺失/过期版次仍允许有证据的固定方向，兼容原resolveTrain API。未推定无编号。固定f9bd67c源码隔离10个测试、968项断言，复跑27有效OD的25节点仍9双数字/11单端/5双缺，逐节点无变化；生成器旧/新/过期门禁，三页bundle和首页时刻表Git blob指纹同步。非实时班次、非真实浏览器，完整本地Node检出未运行，正式CI/Pages及逐站证据仍待验收；无SQL/Edge/拓扑/UI修改。后续处理现行逐班次与枢纽实际缺口。

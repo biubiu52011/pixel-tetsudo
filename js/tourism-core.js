@@ -272,6 +272,20 @@
   }
 
   // 公共上下文：字段/徽章/章节/坐标（类型 JS 基于它构建专属部分）
+  // Whole-field placeholders only: preserve concrete times, restrictions and mixed information.
+  function meaningfulInfo(value) {
+    var v = String(value || '').trim();
+    if (!v || v === t('detail.unavailable')) return '';
+    if (/^(?:不明|未確認|情報なし|未定|要問い合わせ|要確認|店舗による|(?:店舗|施設|イベント)(?:ごとに|により)異なる|店舗ごとに異なる。来店前に確認。|開催日時は主催者発表による|営業状況未確認。来店前に要確認。|詳細は公式サイトをご確認ください|举办日期及时间以主办方公告为准|Date and time subject to organizer announcement|개최 일시: 주최 측 공지 확인|unknown|not available|tba)[。.]?$/i.test(v)) return '';
+    return v;
+  }
+  function infoRows(rows, fullRow) {
+    var visible = rows.filter(Boolean);
+    if (visible.length % 2) {
+      visible[visible.length - 1] = visible[visible.length - 1].replace('class="info-row"', 'class="info-row info-row--full"');
+    }
+    return visible.join('') + (fullRow || '');
+  }
   function buildContext(spot, stationKey) {
     var spotName = getSpotName(spot);
     var localizedDesc = getFixedTranslation(spot, 'desc');
@@ -290,23 +304,24 @@
       ? '<div class="article-hero-img"><img src="' + escapeHtml(spot.image) + '" alt="' + escapeHtml(spotName) + '" data-gallery="' + escapeHtml(spot.name || '') + '" data-gallery-idx="0"></div>'
       : '';
     var tagsHtml = '';
-    // "all" is a listing/filter category, not a useful detail label when a
-    // more specific classification is already available. Keep the source data intact.
-    var hasSpecificTag = tags.some(function(tag) { return tag !== 'all'; });
-    for (var i = 0; i < tags.length; i++) {
-      if (hasSpecificTag && tags[i] === 'all') continue;
-      var tagKey = 'tourism.tag_' + tags[i].replace(/-/g, '_');
-      tagsHtml += '<span class="tag-badge ' + escapeHtml(tags[i]) + '">' + escapeHtml(t(tagKey)) + '</span>';
-    }
     var spotType = getSpotType(spot);
+    var seenLabels = new Set([String(t('detail.type_' + spotType)).normalize('NFKC').trim().toLowerCase()]);
+    tags.forEach(function(tag) {
+      if (!tag || tag === 'all' || tag === spotType) return;
+      var label = t('tourism.tag_' + tag.replace(/-/g, '_'));
+      var key = String(label).normalize('NFKC').trim().toLowerCase();
+      if (seenLabels.has(key)) return;
+      seenLabels.add(key);
+      tagsHtml += '<span class="tag-badge ' + escapeHtml(tag) + '">' + escapeHtml(label) + '</span>';
+    });
     var typeBadge = '<span class="type-badge type-badge--' + spotType + '">' + escapeHtml(t('detail.type_' + spotType)) + '</span>';
     var stationBadge = '<span data-tourism-station>' + stationBadgeHtml(dist) + '</span>';
     var spotHours = getI18nField(spot, 'hours') || '';
-    spotHours = translateCommonTerms(spotHours);
+    spotHours = meaningfulInfo(translateCommonTerms(spotHours));
     var spotFee = getI18nField(spot, 'fee') || '';
-    spotFee = translateCommonTerms(spotFee);
+    spotFee = meaningfulInfo(translateCommonTerms(spotFee));
     var spotBestTime = getI18nField(spot, 'bestTime') || '';
-    spotBestTime = translateCommonTerms(spotBestTime);
+    spotBestTime = meaningfulInfo(translateCommonTerms(spotBestTime));
     var spotAddress = spot.address || '';
     var addressRow = spotAddress
       ? '<div class="info-row info-row--full"><span class="info-label">' + t('detail.address') + '</span><span class="info-value">' + escapeHtml(spotAddress) + '</span></div>'
@@ -337,7 +352,7 @@
     var type = getSpotType(ctx.spot);
     var isPlace = type === 'spot';
     var heading = '<h1 class="article-title">' + escapeHtml(ctx.spotName) + '</h1>';
-    var meta = '<div class="hero-meta"><span class="hero-primary">' + ctx.stationBadge + ctx.typeBadge + '</span><span class="hero-tags">' + ctx.tagsHtml + '</span></div>';
+    var meta = '<div class="hero-meta"><span class="hero-primary">' + ctx.stationBadge + ctx.typeBadge + '</span>' + (ctx.tagsHtml ? '<span class="hero-tags">' + ctx.tagsHtml + '</span>' : '') + '</div>';
     var titleBlock = '<div class="article-hero-content">' + (isPlace ? heading + meta : meta + heading) + '</div>';
     // 景点采用标题在前的地点指南；活动、商家继续使用原有 hero 顺序。
     var html = '<div class="article-hero ' + ctx.heroClass + (ctx.imageHtml ? ' article-hero--with-image' : '') + '">'
@@ -1074,6 +1089,8 @@
     getSpotType: getSpotType,
     computeDistance: computeDistance,
     distValueHtml: distValueHtml,
+    meaningfulInfo: meaningfulInfo,
+    infoRows: infoRows,
     buildContext: buildContext,
     renderInto: renderInto,
     buildTipsHtml: buildTipsHtml,

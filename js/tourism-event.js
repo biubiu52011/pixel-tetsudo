@@ -96,46 +96,54 @@
     var periodRow = ctx.spotBestTime ? '<div class="info-row"><span class="info-label">' + C.t('detail.period') + '</span><span class="info-value">' + C.escapeHtml(ctx.spotBestTime) + '</span></div>' : '';
     // 活动无固定营业时间：仅具体时间（軽トラ市・特設ブース）才显示"開催時間"行
     var extra = (ctx.spotHours && ctx.spotHours !== C.t('detail.unavailable'))
-      ? '<div class="info-row"><span class="info-label">' + C.t('detail.info_hours') + '</span><span class="info-value">' + C.escapeHtml(ctx.spotHours) + '</span></div>'
+      ? '<div class="info-row"><span class="info-label">' + C.t('detail.event_hours') + '</span><span class="info-value">' + C.escapeHtml(ctx.spotHours) + '</span></div>'
       : '';
     var feeLabel = /[円前後〜～]/.test(ctx.spotFee) ? C.t('detail.info_fee_per_person') : C.t('detail.info_fee');
     var feeRow = ctx.spotFee ? '<div class="info-row"><span class="info-label">' + feeLabel + '</span><span class="info-value">' + C.escapeHtml(ctx.spotFee) + '</span></div>' : '';
-    if (!periodRow && !extra && !feeRow && !ctx.addressRow) return '';
+    var venue = C.meaningfulInfo(C.getI18nField(ctx.spot, 'venue'));
+    var venueRow = venue ? '<div class="info-row info-row--full"><span class="info-label">' + C.t('detail.event_venue') + '</span><span class="info-value">' + C.escapeHtml(venue) + '</span></div>' : '';
+    if (!periodRow && !extra && !feeRow && !ctx.addressRow && !venueRow) return '';
     return '<div class="article-section"><h3 class="section-heading">' + C.t('detail.basic_info') + '</h3><div class="info-grid">'
-      + periodRow + extra + feeRow + ctx.addressRow + '</div></div>';
+      + C.infoRows([periodRow, extra, feeRow], venueRow + ctx.addressRow) + '</div></div>';
   }
 
   // 歴代開催・映像板块：有 pastEditions/videos 时替代原 tips；都没有则回退原 tips
   function buildEditionsSection(spot) {
     var hasEditions = Array.isArray(spot.pastEditions) && spot.pastEditions.length > 0;
     var hasVideos = Array.isArray(spot.videos) && spot.videos.length > 0;
-    if (!hasEditions && !hasVideos) {
+    var next = pickI18n(spot.nextDate);
+    // Real scheduled or proposed dates are useful; a year-only instruction is not.
+    var hasNext = !!next && /(?:\d{1,2}月|\d{1,2}월|\d{4}-\d{2}-\d{2}|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b)/i.test(next);
+    if (!hasEditions && !hasVideos && !hasNext) {
       return C.buildTipsHtml(spot, 'detail.tips');
     }
     var items = '';
-    if (spot.nextDate) {
+    if (hasNext) {
       var calBtn = (Array.isArray(spot.nextDateTime) && spot.nextDateTime.length > 0)
         ? '<button type="button" class="btn-add-calendar">' + C.escapeHtml(C.t('detail.add_calendar')) + '</button>'
         : '';
       items += '<div class="edition-next">'
         + '<span class="edition-next-label">' + C.t('detail.next_edition') + '</span>'
-        + '<span class="edition-next-date">' + C.escapeHtml(pickI18n(spot.nextDate)) + '</span>'
+        + '<span class="edition-next-date">' + C.escapeHtml(next) + '</span>'
         + calBtn
         + '</div>';
     }
     if (hasEditions) {
-      items += '<div class="edition-list">' + spot.pastEditions.map(function(e) {
+      items += '<div class="edition-list">' + spot.pastEditions.slice().sort(function(a, b) { return String(b.date).localeCompare(String(a.date)); }).map(function(e) {
         var label = C.t('detail.edition').replace('{n}', e.num);
         var note = pickI18n(e.note);
+        var date = String(e.date).replace(/-/g, '/');
+        if (e.status === 'cancelled' || /中止|取消|Canceled|Cancelled|취소|중지/i.test(note)) date += ' ' + C.t('detail.scheduled_date');
         return '<div class="edition-item">'
           + '<span class="edition-label">' + C.escapeHtml(label) + '</span>'
-          + '<span class="edition-date">' + C.escapeHtml(String(e.date).replace(/-/g, '/')) + '</span>'
+          + '<span class="edition-date">' + C.escapeHtml(date) + '</span>'
           + (note ? '<span class="edition-note">' + C.escapeHtml(note) + '</span>' : '')
-          + '</div>';
+          + '</div>' + videoHtml((spot.videos || []).filter(function(v) { return v.editionNum === e.num; }));
       }).join('') + '</div>';
     }
-    if (hasVideos) {
-      items += '<div class="video-list">' + spot.videos.map(function(v) {
+    function videoHtml(videos) {
+      if (!videos.length) return '';
+      return '<div class="video-list">' + videos.map(function(v) {
         var title = pickI18n(v.title);
         var embedUrl = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.videoId);
         var watchUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.videoId);
@@ -145,7 +153,11 @@
           + '</div>';
       }).join('') + '</div>';
     }
-    return '<div class="article-section"><h3 class="section-heading">' + C.t('detail.past_editions') + '</h3>' + items + '</div>';
+    if (hasVideos) {
+      var known = new Set((spot.pastEditions || []).map(function(e) { return e.num; }));
+      items += videoHtml(spot.videos.filter(function(v) { return !known.has(v.editionNum); }));
+    }
+    return '<div class="article-section"><h3 class="section-heading">' + C.t('detail.event_history') + '</h3>' + items + '</div>';
   }
 
   function renderArticle(spot, stationKey) {

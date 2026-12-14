@@ -9383,9 +9383,8 @@
         "event"
       ],
       "image": "../images/観光地/足立の花火.jpg",
-      "bestTime": "例年5月下旬（開催日は要確認）",
-      "hours": "開催日時は主催者発表による",
-      "fee": "無料",
+      "bestTime": "5月下旬",
+      "fee": "無料（一部有料観覧席あり）",
       "tips": [
         "会場は荒川河川敷。北千住駅などからアクセスできる。",
         "開催日の交通規制・観覧ルールは主催者の案内を確認。"
@@ -9402,23 +9401,17 @@
         "en": "Adachi's signature fireworks festival on the Arakawa riverbank, held in late May in recent years.",
         "ko": "아라카와 강변에서 열리는 아다치구의 대표 불꽃축제로, 최근에는 5월 하순에 열린다."
       },
-      "hours_i18n": {
-        "ja": "開催日時は主催者発表による",
-        "zh": "举办日期及时间以主办方公告为准",
-        "en": "Date and time subject to organizer announcement",
-        "ko": "개최 일시: 주최 측 공지 확인"
-      },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "免费",
-        "en": "Free",
-        "ko": "무료"
+        "ja": "無料（一部有料観覧席あり）",
+        "zh": "免费（部分观赏席收费）",
+        "en": "Free (some paid viewing seats)",
+        "ko": "무료(일부 유료 관람석)"
       },
       "bestTime_i18n": {
-        "ja": "例年5月下旬（開催日は要確認）",
-        "zh": "通常为5月下旬（具体日期待确认）",
-        "en": "Typically late May; confirm event date",
-        "ko": "통상 5월 하순(개최일 확인 필요)"
+        "ja": "5月下旬",
+        "zh": "5月下旬",
+        "en": "Late May",
+        "ko": "5월 하순"
       },
       "tips_i18n": {
         "ja": [
@@ -9441,14 +9434,59 @@
       "address": "東京都足立区千住大川町先",
       "pastEditions": [
         {
-          "num": 46,
-          "date": "2024-07-20",
+          "num": 42,
+          "date": "2020-05-30",
+          "note": {
+            "ja": "新型コロナウイルス感染症対策のため中止",
+            "zh": "因新冠疫情防控取消",
+            "en": "Cancelled due to COVID-19 precautions",
+            "ko": "코로나19 감염 예방을 위해 취소"
+          },
+          "status": "cancelled"
+        },
+        {
+          "num": 43,
+          "date": "2021-11-06",
+          "note": {
+            "ja": "新型コロナウイルス感染症対策のため中止",
+            "zh": "因新冠疫情防控取消",
+            "en": "Cancelled due to COVID-19 precautions",
+            "ko": "코로나19 감염 예방을 위해 취소"
+          },
+          "status": "cancelled"
+        },
+        {
+          "num": 44,
+          "date": "2022-07-23",
+          "note": {
+            "ja": "新型コロナウイルス感染症対策のため中止",
+            "zh": "因新冠疫情防控取消",
+            "en": "Cancelled due to COVID-19 precautions",
+            "ko": "코로나19 감염 예방을 위해 취소"
+          },
+          "status": "cancelled"
+        },
+        {
+          "num": 45,
+          "date": "2023-07-22",
           "note": {
             "ja": "",
             "zh": "",
             "en": "",
             "ko": ""
-          }
+          },
+          "status": "held"
+        },
+        {
+          "num": 46,
+          "date": "2024-07-20",
+          "note": {
+            "ja": "雷雨接近のため中止",
+            "zh": "因雷雨临近取消",
+            "en": "Cancelled due to approaching thunderstorms",
+            "ko": "뇌우 접근으로 취소"
+          },
+          "status": "cancelled"
         },
         {
           "num": 47,
@@ -9458,7 +9496,8 @@
             "zh": "因强风中止",
             "en": "Canceled (strong winds)",
             "ko": "강풍으로 중지"
-          }
+          },
+          "status": "cancelled"
         },
         {
           "num": 48,
@@ -9468,34 +9507,44 @@
             "zh": "",
             "en": "",
             "ko": ""
-          }
+          },
+          "status": "held"
         }
       ],
       "videos": [
         {
           "videoId": "KLOkjRZe_4I",
           "title": {
-            "ja": "第48回（2026）TBS NEWS 生中継",
-            "zh": "第48届（2026）TBS NEWS 直播",
-            "en": "48th (2026) TBS NEWS Live",
-            "ko": "제48회(2026) TBS NEWS 생중계"
-          }
+            "ja": "TBS NEWS 生中継",
+            "zh": "TBS NEWS 直播",
+            "en": "TBS NEWS Live",
+            "ko": "TBS NEWS 생중계"
+          },
+          "editionNum": 48
         },
         {
           "videoId": "ZwLZuObb0Eo",
           "title": {
-            "ja": "第48回（2026）フィナーレ 8K",
-            "zh": "第48届（2026）终场 8K",
-            "en": "48th (2026) Finale 8K",
-            "ko": "제48회(2026) 피날레 8K"
-          }
+            "ja": "フィナーレ 8K",
+            "zh": "终场 8K",
+            "en": "Finale 8K",
+            "ko": "피날레 8K"
+          },
+          "editionNum": 48
         }
       ],
       "nextDate": {
-        "ja": "2027年の開催日時は公式発表をご確認ください",
-        "zh": "2027年举办日期及时间以官方公告为准",
-        "en": "Check official announcements for the 2027 date and time",
-        "ko": "2027년 개최 일시는 공식 발표를 확인하세요"
+        "ja": "2027年5月29日（開催案）",
+        "zh": "2027年5月29日（拟定）",
+        "en": "May 29, 2027 (proposed)",
+        "ko": "2027년 5월 29일(개최안)"
+      },
+      "venue": "荒川河川敷（東京メトロ千代田線鉄橋～西新井橋間）",
+      "venue_i18n": {
+        "ja": "荒川河川敷（東京メトロ千代田線鉄橋～西新井橋間）",
+        "zh": "荒川河滩（东京Metro千代田线铁桥至西新井桥）",
+        "en": "Arakawa riverbank (Chiyoda Line railway bridge to Nishiarai Bridge)",
+        "ko": "아라카와 강변(도쿄메트로 지요다선 철교~니시아라이바시)"
       }
     },
     {

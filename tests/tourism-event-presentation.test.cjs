@@ -1,0 +1,22 @@
+const assert = require('node:assert/strict');
+const {test} = require('node:test');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const read = p => fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+const data = JSON.parse(read('data/core/tourism_data.json'));
+for (const lang of ['ja','zh','en','ko']) test('event detail presentation '+lang,()=>{
+  const sandbox = {window:{currentLang:lang}, document:{getElementById:()=>({getAttribute:()=>true})}};
+  for(const p of ['js/translations.js','js/tourism-core.js']) vm.runInNewContext(read(p),sandbox);
+  const C=sandbox.window.TourismDetailCore; C.state.lang=lang;
+  let render,ctx,body; C.start=fn=>render=fn; C.renderInto=(c,q,b)=>{ctx=c;body=b;};
+  vm.runInNewContext(read('js/tourism-event.js'),sandbox);
+  const x=data.spots.find(s=>s.name==='足立の花火'); render(x,'');
+  assert.ok(!ctx.tagsHtml.includes('tag-badge event')); assert.ok(ctx.tagsHtml.includes('seasonal'));
+  assert.ok(body.includes('2020/05/30')); assert.ok(body.includes('2024/07/20'));
+  assert.ok(body.indexOf('2026/05/30')<body.indexOf('KLOkjRZe_4I')); assert.ok(body.indexOf('KLOkjRZe_4I')<body.indexOf('2025/05/31'));
+  assert.ok(!body.includes('btn-add-calendar'));
+  assert.equal(C.meaningfulInfo('施設により異なる'),''); assert.ok(C.meaningfulInfo('10:00～21:00（店舗により異なる）'));
+  assert.match(C.infoRows(['<div class="info-row">one</div>'],''),/info-row--full/);
+  render({name:'test',tags:['event'],nextDate:{ja:'2027年の開催日時は公式発表をご確認ください'}},''); assert.ok(!body.includes('edition-next'));
+});
