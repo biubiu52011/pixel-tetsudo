@@ -47,5 +47,6 @@ test('internal operational number is not rendered by the journey UI',()=>{
   assert.doesNotMatch(ui,/journey-seg-train-number/);
   assert.doesNotMatch(ui,/t\('search\.platform_guide'\)/);
   assert.match(ui,/res&&res\.platforms/);
-  assert.match(ui,/乗換未確認/);
+  assert.match(ui,/経路のみ（接続未確認）/);
+  assert.doesNotMatch(ui,/乗換未確認/);
 });
