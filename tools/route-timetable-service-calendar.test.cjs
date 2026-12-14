@@ -299,8 +299,9 @@ test('per-itinerary UI keeps independent schedule and platform slots',()=>{
   assert.match(ui,/self\.renderResults\(entry\.route,t,entry\.schedule,mount,true\)/);
   assert.match(ui,/view\.querySelector\('\[data-seg-arr-time=/);
   assert.match(ui,/view\.querySelector\('\[data-seg-meta=/);
-  assert.match(ui,/entry\.schedule\.complete/);
+  assert.match(ui,/res&&res\.complete&&res\.arrivalClockConfirmed===true/);
   assert.match(ui,/_tm\.arrivalClockConfirmed===true/);
-  assert.match(ui,/_arrCell\.textContent=exactStopArrival\?_tm\.arr:'—'/);
+  assert.match(ui,/_arrCell\.textContent=exactStopArrival\?_tm\.arr:''/);
+  assert.match(ui,/arrClock\.hidden=!exactStopArrival/);
   assert.doesNotMatch(ui,/'≈'\s*\+\s*_tm\.arr/);
 });
