@@ -296,13 +296,15 @@
   // Timetable feasibility uses the transfer's published walking time when
   // available. An unknown transfer retains a conservative default, while a
   // verified same-platform change may explicitly require zero walking.
-  function buffer(tx) {
-    if (!tx) return 3;
+  function buffer(tx,conditions) {
+    var preference=conditions&&conditions.transferTime;
+    var extra=preference==='long'?3:0;
+    if (!tx) return preference==='short'?2:3+extra;
     var raw = tx.walkingDuration;
     var minutes = raw == null || raw === '' ? NaN : Number(raw);
-    if (Number.isFinite(minutes) && minutes > 0) return minutes;
-    if (minutes === 0 && tx.samePlatform === true) return 0;
-    return tx.walking === true ? 5 : 3;
+    if (Number.isFinite(minutes) && minutes > 0) return minutes+extra;
+    if (minutes === 0 && tx.samePlatform === true) return extra;
+    return (tx.walking === true ? (preference==='short'?4:5) : (preference==='short'?2:3))+extra;
   }
   function through(tx,a,b) {
     if (!(tx && tx.through && a && b && a.dateVerified && b.dateVerified)) return false;
@@ -426,9 +428,13 @@
   var ARRIVAL_REFERENCE_PENALTY_MIN=10;
   function enrichSegments(segments, options) {
     var ctx=context(options), rides=[], transfers=[];
+    var conditions=options&&options.conditions, searchApi=window.RouteSearch;
     var startWalk=0,endWalk=0,invalid=false;
     (segments || []).forEach(function(s,i){
-      if(s.type==='ride')rides.push({seg:s,idx:i});
+      if(s.type==='ride'){
+        if(searchApi&&searchApi.segmentAllowed&&!searchApi.segmentAllowed(s,conditions))invalid=true;
+        rides.push({seg:s,idx:i});
+      }
       else if(s.type==='transfer'){
         if(s.endpointWalk){
           var mins=Number(s.walkingDuration);
@@ -484,7 +490,9 @@
           }
           seen.set(k,preferred);
         });
-        return Array.from(seen.values());
+        return Array.from(seen.values()).filter(function(hit){
+          return !searchApi||!searchApi.trainAllowed||searchApi.trainAllowed(r.seg,hit,conditions);
+        });
       });
       var diagnostics=rides.map(function(r,i){
         var ss=sources(r),source=ss[0].source;
@@ -527,7 +535,7 @@
           states.forEach(function(state){
             var neighbor=state.hits[reverse ? i+1 : i-1];
             var tx=transfers[reverse ? i : i-1], same=reverse ? through(tx && tx.seg,hit,neighbor) : through(tx && tx.seg,neighbor,hit);
-            var gap=neighbor && !same ? buffer(tx && tx.seg) : 0;
+            var gap=neighbor && !same ? buffer(tx && tx.seg,conditions) : 0;
             var feasible=reverse ? hit.arrMin+gap<=state.cursor : hit.depMin>=state.cursor+gap;
             if(!feasible)return;
             var hits=state.hits.slice();hits[i]=hit;
@@ -557,7 +565,7 @@
           var nextDay=new Date(ctx.date+'T12:00:00Z');
           nextDay.setUTCDate(nextDay.getUTCDate()+1);
           var nextDate=nextDay.toISOString().slice(0,10);
-          return enrichSegments(segments,{mode:'depart',date:nextDate,time:'04:00',routeMode:mode})
+          return enrichSegments(segments,{mode:'depart',date:nextDate,time:'04:00',routeMode:mode,conditions:conditions})
             .then(function(nextPlan) {
               if(nextPlan && nextPlan.complete) {
                 nextPlan.initialWait+=Math.max(0,28*60-ctx.minute);
@@ -583,7 +591,7 @@
           } catch(e) {}
         }
         if(i){var tx=transfers[i-1], same=through(tx && tx.seg,hits[i-1],hit), total=hit.depMin-hits[i-1].arrMin;
-          if(tx){connections[tx.idx]={through:same,total:total,walk:same ? 0 : buffer(tx.seg),wait:same ? 0 : total-buffer(tx.seg),arrivalPlatform:!same?(hits[i-1].arrivalPlatform||null):null,departurePlatform:!same?(hit.platform||null):null,arrivalPlatformSource:!same?(hits[i-1].arrivalPlatformSource||null):null,departurePlatformSource:!same?(hit.platformSource||null):null};if(tx.seg.through && !same) downgrade.push(tx.idx);}}
+          if(tx){connections[tx.idx]={through:same,total:total,walk:same ? 0 : buffer(tx.seg,conditions),wait:same ? 0 : total-buffer(tx.seg,conditions),arrivalPlatform:!same?(hits[i-1].arrivalPlatform||null):null,departurePlatform:!same?(hit.platform||null):null,arrivalPlatformSource:!same?(hits[i-1].arrivalPlatformSource||null):null,departurePlatformSource:!same?(hit.platformSource||null):null};if(tx.seg.through && !same) downgrade.push(tx.idx);}}
       });
       var finalHit=hits[hits.length-1],arrivalConfirmed=finalHit.arrivalClockConfirmed===true;
       // The destination's departure clock is a routing bound, not a verified arrival.
