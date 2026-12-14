@@ -1140,3 +1140,49 @@ test('第22批高尾线与小田急两支线普通站、同站隔离及例外门
   assert.equal(res.complete,false);assert.equal(res.platforms[0].platform,p);assert.equal(res.platforms[0].arrivalPlatform,q);assert.equal(res.platforms[0].platformSource,'direction');
  }
 });
+
+
+test('新标准：四组非成员身份、到发角色和班次冲突不能回退为方向数字',async()=>{
+  const db=JSON.parse(read('data/core/railway_data.compact.json'));
+  const day='2026-12-14', opts={mode:'depart',date:day,time:'18:00'};
+  const row=(a,b,n)=>({_serviceDate:day,_timetableDateVerified:true,
+    'odpt:calendar':'odpt.Calendar:Weekday','odpt:trainNumber':n,
+    'odpt:trainTimetableObject':[{'odpt:departureStation':a,'odpt:departureTime':'18:03'},{'odpt:arrivalStation':b,'odpt:arrivalTime':'18:14'}]});
+  const window={RailwayDB:{getLine:id=>db.lines[id],getAllLines:()=>db.lines,getData:()=>db,getLineDurations:id=>db.lines[id]?.durations||[]},
+    LINE_STATION_ORDER:db.lineStationOrder,RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]}},
+    ODPTClient:{getCachedTrainRuns:async()=>[]}};
+  vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+  vm.runInNewContext(read('js/route-timetable.js'),{window,Date,console});
+  const resolver=window.PlatformResolver,run=segs=>window.RouteTimetable.enrichSegments(segs,opts);
+  for(const [l,s] of [['UtsunomiyaJR','Shinagawa'],['Takasaki','Shinagawa'],['Joban','Kameari'],['Musashino','Kaihimmakuhari']]){
+    for(const dir of [-1,1]) assert.equal(resolver.resolve(l,s,dir,true),null,l+'/'+s);
+    assert.equal(resolver.resolveTrainEvidence(l,'S','Weekday',day,s,'18:03','departure').status,'invalid-station');
+  }
+  assert.equal(resolver.resolve('Joban','Kameari',1),'1','历史原始登记不删除');
+  assert.equal(resolver.resolve('JobanLocal','Kameari',1,true),window.PLATFORM_DATA.JobanLocal?.Kameari?.['1']??null);
+  const l='Chiyoda',a='Nezu',b='Hibiya',n='S1',ride={type:'ride',lineId:l,fromStation:a,toStation:b,direction:-1};
+  let result=await run([ride]);assert.equal(result.platforms[0].platform,'1');assert.equal(result.platforms[0].arrivalPlatform,'3');
+  window.ODPTClient.getCachedTrainRuns=async()=>[row(a,b,n)];
+  const edition=(id,pa,pb,from=day,to=day)=>({id,validFrom:from,validTo:to,plans:{Chiyoda:{S1:{Weekday:{stops:{Nezu:[null,'18:03',pa],Hibiya:['18:14',null,pb]}}}}}});
+  window.PLATFORM_TRAIN_PLAN_EDITIONS.push(edition('expired','9','8','2026-11-01','2026-11-30'));
+  result=await run([ride]);assert.equal(result.complete,true);assert.equal(result.times[0].platform,'1');assert.equal(result.times[0].arrivalPlatform,'3');
+  window.PLATFORM_TRAIN_PLAN_EDITIONS.push(edition('valid','9','8'));
+  result=await run([ride]);assert.equal(result.times[0].platform,'9');assert.equal(result.times[0].arrivalPlatform,'8');assert.equal(result.times[0].platformSource,'train');
+  assert.equal(resolver.resolveTrainEvidence(l,n,'Weekday',day,a,'18:03','arrival').status,'missing');
+  window.PLATFORM_TRAIN_PLAN_EDITIONS.push(edition('conflict','7','8'));
+  result=await run([ride]);assert.equal(resolver.resolveTrainEvidence(l,n,'Weekday',day,a,'18:03','departure').status,'conflict');
+  assert.equal(resolver.resolveTrain(l,n,'Weekday',day,a,'18:03','departure'),null);
+  assert.equal(result.times[0].platform,null);assert.equal(result.times[0].arrivalPlatform,'8');
+  window.PLATFORM_TRAIN_PLAN_EDITIONS.pop();window.PLATFORM_TRAIN_PLAN_EDITIONS.at(-1).plans.Chiyoda.S1.Weekday.stops.Nezu[2]=null;
+  result=await run([ride]);assert.equal(resolver.resolveTrainEvidence(l,n,'Weekday',day,a,'18:03','departure').status,'unavailable');assert.equal(result.times[0].platform,null);
+  assert.equal(result.times[0].arrivalPlatform,'8');
+  window.ODPTClient.getCachedTrainRuns=async()=>[];
+  const line=db.lines.KeioTakao,first=line.stations[0],last=line.stations.at(-1);
+  window.PLATFORM_DATA.KeioTakao[first]={'1':'3','-1':'4'};
+  window.PLATFORM_DATA.KeioTakao[last]={'1':'1','-1':'2'};
+  const valid={type:'ride',lineId:'KeioTakao',fromStation:first,toStation:last,direction:1};
+  result=await run([valid]);assert.equal(result.platforms[0].platform,'3');assert.equal(result.platforms[0].arrivalPlatform,'1');
+  result=await run([{...valid,direction:-1}]);assert.equal(result.platforms[0].platform,null);assert.equal(result.platforms[0].arrivalPlatform,null);
+  const merged={type:'ride',lineId:'KeioMain',fromStation:'Daitabashi',toStation:'Shinsen',direction:1,arrivalLineId:'KeioInokashira',arrivalDirection:-1};
+  result=await run([merged]);assert.equal(result.platforms[0].platform,'1');assert.equal(result.platforms[0].arrivalPlatform,'2');
+});

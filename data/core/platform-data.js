@@ -1109,6 +1109,13 @@ var _PLATFORM_LINE_ALIAS = {
   "TokaidoMain": "Tokaido",      // 東海道本線（東京～熱海）= 東海道線運行系統 同軌同番線
   "TohokuMain": "UtsunomiyaJR"   // 東北本線（東京～黒磯）= 宇都宮線運行系統 同軌同番線
 };
+// canonical 站序可用时，不将历史跨线登记或别名误用到非成员车站。
+function _platformStationMember(lineId, stationId) {
+  var db = window.RailwayDB;
+  if (!db || typeof db.getLine !== 'function') return true;
+  var line = db.getLine(lineId);
+  return !line || !Array.isArray(line.stations) || line.stations.includes(stationId);
+}
 window.PlatformResolver = {
   resolve: function(lineId, stationId, direction, strictDirection) {
     try {
@@ -1116,6 +1123,8 @@ window.PlatformResolver = {
       var own = Object.prototype.hasOwnProperty;
       if (typeof lineId !== 'string' || typeof stationId !== 'string') return null;
       var key = own.call(_PLATFORM_LINE_ALIAS, lineId) ? _PLATFORM_LINE_ALIAS[lineId] : lineId;
+      if (strictDirection && (!_platformStationMember(lineId, stationId) ||
+          !_platformStationMember(key, stationId))) return null;
       if (!own.call(window.PLATFORM_DATA, key)) return null;
       var L = window.PLATFORM_DATA[key];
       if (!L || !own.call(L, stationId)) return null;
@@ -2154,14 +2163,15 @@ window.PLATFORM_TRAIN_PLAN_EDITIONS = [{
 
 // Exact public train plan only. Direction-based resolve() remains a station
 // guide; it MUST NOT certify a particular train's boarding platform.
-window.PlatformResolver.resolveTrain = function(lineId, number, calendar, serviceDate, station, clock, role) {
+window.PlatformResolver.resolveTrainEvidence = function(lineId, number, calendar, serviceDate, station, clock, role) {
   try {
+    if (!_platformStationMember(lineId, station)) return {status:'invalid-station',value:null};
     var date = String(serviceDate || '');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) ||
-        (role !== 'arrival' && role !== 'departure')) return null;
+        (role !== 'arrival' && role !== 'departure')) return {status:'missing',value:null};
     var parsed = new Date(date + 'T12:00:00Z');
     if (!Number.isFinite(parsed.getTime()) ||
-        parsed.toISOString().slice(0, 10) !== date) return null;
+        parsed.toISOString().slice(0, 10) !== date) return {status:'missing',value:null};
     var cal = String(calendar || '').split(':').pop();
     var actual = String(clock || '');
     function minutes(v) {
@@ -2171,10 +2181,10 @@ window.PlatformResolver.resolveTrain = function(lineId, number, calendar, servic
       if (h > 27 || min > 59) return -1;
       return (h < 4 ? h + 24 : h) * 60 + min;
     }
-    if (minutes(actual) < 0) return null;
-    var platform = null;
+    if (minutes(actual) < 0) return {status:'missing',value:null};
+    var platform = null, matched = false;
     var editions = window.PLATFORM_TRAIN_PLAN_EDITIONS;
-    if (!Array.isArray(editions)) return null;
+    if (!Array.isArray(editions)) return {status:'missing',value:null};
     for (var i = 0; i < editions.length; i++) {
       var edition = editions[i];
       if (!edition || !edition.plans || !edition.validFrom || !edition.validTo ||
@@ -2186,14 +2196,23 @@ window.PlatformResolver.resolveTrain = function(lineId, number, calendar, servic
       var service = line && own.call(line,n) ? line[n] : null;
       var run = service && own.call(service,cal) ? service[cal] : null;
       var entry = run && run.stops && own.call(run.stops,st) ? run.stops[st] : null;
-      if (!entry || entry[2] == null) continue;
+      if (!entry) continue;
       var expected = role === 'arrival' ? entry[0] : entry[1];
       if (!expected || !actual || minutes(expected) < 0 ||
           minutes(expected) !== minutes(actual)) continue;
       // Overlapping editions must agree; do not guess which platform wins.
-      if (platform != null && platform !== entry[2]) return null;
-      platform = entry[2];
+      var value = entry[2] == null || entry[2] === '' ? null : String(entry[2]);
+      if (matched && platform !== value) return {status:'conflict',value:null};
+      matched = true;
+      platform = value;
     }
-    return platform;
-  } catch (_) { return null; }
+    return matched ? {status:platform == null ? 'unavailable' : 'matched',value:platform} :
+      {status:'missing',value:null};
+  } catch (_) { return {status:'error',value:null}; }
+};
+
+// 原API兼容；换乘层区分无记录、冲突与不可用的具体班次证据。
+window.PlatformResolver.resolveTrain = function() {
+  var evidence = window.PlatformResolver.resolveTrainEvidence.apply(null, arguments);
+  return evidence.status === 'matched' ? evidence.value : null;
 };

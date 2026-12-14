@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-14 — 番线新标准B1：身份、到发侧及班次冲突门禁（PARTIAL）
+
+- 第22批CI及Pages deploy成功。保留70线772组1475方向原始登记。严格查询按当前canonical站序拒绝非成员及不适用别名；旧宇都宫/高崎品川、常磐龟有、武藏野海滨幕张原始记录保留，合法直通末段使用arrivalLineId。到发角色对应的站序相邻侧必须存在；重叠现行逐班次证据冲突或同角色同钟点明确无数字时禁止回退方向，缺失/过期版次仍允许有证据的固定方向，兼容原resolveTrain API。未推定无编号。固定f9bd67c源码隔离10个测试、968项断言，复跑27有效OD的25节点仍9双数字/11单端/5双缺，逐节点无变化；生成器旧/新/过期门禁，三页bundle和首页时刻表Git blob指纹同步。非实时班次、非真实浏览器，完整本地Node检出未运行，正式CI/Pages及逐站证据仍待验收；无SQL/Edge/拓扑/UI修改。后续处理现行逐班次与枢纽实际缺口。
+
 ## 2026-12-14 — 第22批京王高尾线、小田急多摩线与江之岛线番线扩充（PARTIAL）
 
 - 第21批三项CI及Pages deploy成功。第22批依逐站方向表 https://eki-ev.com/lines/keio-takao/ 、https://eki-ev.com/lines/odakyu-tama/ 、https://eki-ev.com/lines/odakyu-enoshima/ ，交叉核对 https://wadattsu261.com/content/ko-keiotakaohome-all-info/ 、https://origuchi.webtool-japan.com/stations/odakyu-tama/list 、https://wadattsu261.com/content/odakyutamacenter-odakyutamahome-info/ 及江之岛线多站指南与本鹄沼双向查询。高尾官方2025-03原图 https://www.keio.co.jp/train/station/station_map/pdf/ko52_takao.pdf 已截图确认6/5（旧指南1/2不采用）。高尾5组、多摩6组、江之岛12组，共新增3线23组46方向，累计70线772组1475方向1356唯一、119非唯一（91.93%）。北野、高尾山口、竞马场线、动物园线、多摩两端、相模大野、大和、长后、藤泽、片濑江之岛暂留空；常规方向不代表逐班次。Kuraki-Hira/Haruhi-No显示译名有误，Mutsukawa旧ID；结合现有唯一线路、站序及坐标 https://mapfan.com/spots/SCH%2CJ%2CAHE 、https://mapcarta.com/ja/N7674874325 、https://mapfan.com/spots/SCH%2CJ%2CNHE 对应栗平、はるひ野、六会日大前，保留ID与原拓扑，命名问题另审。原749组逐项不变，新增隔离回归177项含8组方向寻路，原生成器旧/新/过期包验证与三页指纹同步。未运行完整本地Node检出，正式CI、Pages、真实生产浏览器与逐站现场验收待回读；未改SQL/Edge或其他UI。

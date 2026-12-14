@@ -325,13 +325,19 @@
     if(!resolver) return {value:null,source:null};
     var arrival=role==='arrival', station=arrival?segment.toStation:segment.fromStation;
     if(arrival && segment.arrivalLineId)segment=Object.assign({},segment,{lineId:segment.arrivalLineId,direction:segment.arrivalDirection});
-    var clock=hit && hit.dateVerified===true && (arrival?(hit.arrivalClockConfirmed===true?hit.arr:null):hit.dep);
-    var exact=clock && typeof resolver.resolveTrain==='function' ?
-      resolver.resolveTrain(segment.lineId,hit.train,hit.calendar,date,station,clock,role):null;
-    if(exact) return /^[0-9]+$/.test(String(exact)) ?
-      {value:String(exact),source:'train'} : {value:null,source:null};
-    var direction=segment.direction;
     var line=window.RailwayDB && window.RailwayDB.getLine && window.RailwayDB.getLine(segment.lineId);
+    var seq=line&&line.stations;
+    if(Array.isArray(seq)&&!seq.includes(station)) return {value:null,source:null};
+    var clock=hit && hit.dateVerified===true && (arrival?(hit.arrivalClockConfirmed===true?hit.arr:null):hit.dep);
+    if(clock && typeof resolver.resolveTrainEvidence==='function') {
+      var evidence=resolver.resolveTrainEvidence(segment.lineId,hit.train,hit.calendar,date,station,clock,role);
+      if(!evidence || evidence.status!=='missing') return evidence&&evidence.status==='matched'&&/^[0-9]+$/.test(String(evidence.value)) ?
+        {value:String(evidence.value),source:'train'} : {value:null,source:null};
+    } else if(clock && typeof resolver.resolveTrain==='function') {
+      var exact=resolver.resolveTrain(segment.lineId,hit.train,hit.calendar,date,station,clock,role);
+      if(exact) return /^[0-9]+$/.test(String(exact)) ? {value:String(exact),source:'train'} : {value:null,source:null};
+    }
+    var direction=segment.direction;
     if(segment.lineId==='Yamanote'){
       // 仅接受完整的实际搜索邻接路径。环线首尾跨界按模运算处理。
       // 已匹配列车还须有一致的正式内/外回方向；不猜测折返/始发番线。
@@ -353,6 +359,11 @@
       return {value:null,source:null};
     if((direction!==1 && direction!==-1) || typeof resolver.resolve!=='function')
       return {value:null,source:null};
+    // 固定方向须存在到发对应的一侧邻接；终点到达与始发出发不可互换。
+    if(segment.lineId!=='Yamanote'&&Array.isArray(seq)) {
+      var i=seq.indexOf(station),adjacent=i+(arrival?-direction:direction);
+      if(adjacent<0||adjacent>=seq.length) return {value:null,source:null};
+    }
     var guide=resolver.resolve(segment.lineId,station,direction,true);
     return guide && /^[0-9]+$/.test(String(guide)) ?
       {value:String(guide),source:'direction'} : {value:null,source:null};
