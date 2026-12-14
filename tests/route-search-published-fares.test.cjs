@@ -26,7 +26,8 @@ test('跨线、无效站、零长度及潜在直通不套用均一票价',()=>{
 });
 test('四语界面明确区分现行票价及未知总价',()=>{
  const ui=fs.readFileSync('js/search-ui.js','utf8'),tr=fs.readFileSync('js/translations.js','utf8');
- assert.match(ui,/published\.complete\?'search\.fare_published':'search\.fare_partial'/);
+ assert.match(ui,/published\.complete&&!published\.standaloneReference\?amount:/);
+ assert.match(ui,/published\.standaloneReference\?'search\.fare_standalone':'search\.fare_partial'/);
  assert.equal((tr.match(/"search\.fare_partial":/g)||[]).length,4);
  assert.doesNotMatch(ui,/FareEstimator\.estimateTotal/);
 });
