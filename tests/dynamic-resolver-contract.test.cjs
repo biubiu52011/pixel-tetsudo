@@ -1097,3 +1097,24 @@ test('第20批东急东横线与田园都市线普通站方向番线及例外门
   assert.equal(res.complete,false);assert.equal(res.platforms[0].platform,p);assert.equal(res.platforms[0].arrivalPlatform,q);assert.equal(res.platforms[0].platformSource,'direction');
  }
 });
+
+
+test('第21批京王四线普通站方向番线、同站跨线和例外门禁',async()=>{
+ const db=JSON.parse(read('data/core/railway_data.compact.json'));
+ const window={RailwayDB:{getLine:id=>db.lines[id],getAllLines:()=>db.lines,getData:()=>db,getLineDurations:id=>db.lines[id]?.durations||[]},LINE_STATION_ORDER:db.lineStationOrder,RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]},TRUNK_MAIN_LINE_IDS:[]},ODPTClient:{getCachedTrainRuns:async()=>[]}};
+ vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+ const resolve=window.PlatformResolver.resolve,rows={"KeioMain":[["Daitabashi","1","2"],["Meidaimae","1","2"],["Shimo-takaido","1","2"],["Kamikitazawa","1","2"],["Roka-koen","1","2"],["Chitose-Karasuyama","1","2"],["Sengawa","1","2"],["Shibasaki","1","2"],["Kokuryo","1","2"],["Fuda","1","2"],["Nishi-Chofu","1","2"],["Tobitakyu","1","2"],["Musashidai","1","2"],["Tamareien","1","2"],["Bubaigawara","1","2"],["Nakagawara","1","2"],["Seiseki-Sakuragaoka","1","2"],["Mogusaen","1","2"],["Minamidaira","1","2"],["Hiyamajo-koen","1","2"],["Naganuma","1","2"]],"KeioShin":[["Hatsudai","1","2"],["Hatagaya","1","2"]],"KeioInokashira":[["Shinsen","1","2"],["Komaba-Todaimae","1","2"],["Ikenoue","1","2"],["Shimokitazawa","1","2"],["Shin-Daita","1","2"],["Higashi-Matsubara","1","2"],["Nishi-Eifuku","1","2"],["Hamadayama","1","2"],["Takaido","1","2"],["Kugayama","1","2"],["Mitakadai","1","2"],["Inokashira-Koen","1","2"],["Meidaimae","3","4"]],"KeioSagami":[["Keio-Tamagawa","1","2"],["Keio-Inadazutsumi","1","2"],["Keio-Yomiuriland","1","2"],["Inagi","1","2"],["Keio-Nagayama","1","2"],["Keio-Horinouchi","1","2"],["Minami-Osawa","1","2"],["Tamasakai","1","2"]]},ignored={"KeioMain":["Sasazuka","Sakurajosui","Hachimanyama","Tsutsujigaoka","Chofu","Higashi-Fuchu","Fuchu","Takahatafudo","Kita-No","Keio-Hachioji"],"KeioShin":["Sasazuka"],"KeioInokashira":["Eifukucho","Fujimigaoka","Kichijoji"],"KeioSagami":["Chofu","Wakabadai","Keio-Tama-Center","Hashimoto"]};
+ for(const [line,stations] of Object.entries(rows))for(const [s,d,u] of stations){
+  assert.equal(db.lines[line].stations[db.lineStationOrder[line][s]],s);
+  assert.equal(resolve(line,s,1,true),d,s);assert.equal(resolve(line,s,-1,true),u,s);assert.equal(resolve(line,s,0,true),null,s);
+  assert.equal(window.PlatformResolver.resolveTrain(line,'fixture','Weekday','2026-12-14',s,'06:00','departure'),null);
+ }
+ for(const [line,stations] of Object.entries(ignored))for(const s of stations)for(const d of [1,-1])assert.equal(resolve(line,s,d,true),null,s);
+ assert.equal(resolve('KeioMain','Meidaimae',1,true),'1');assert.equal(resolve('KeioMain','Meidaimae',-1,true),'2');assert.equal(resolve('KeioInokashira','Meidaimae',1,true),'3');assert.equal(resolve('KeioInokashira','Meidaimae',-1,true),'4');assert.equal(resolve('KeioMain','Shinjuku',1,true),'1・2・3');assert.equal(resolve('KeioShin','Shinjuku',1,true),'4');
+ vm.runInNewContext(read('js/route-search.js'),{window,console});vm.runInNewContext(read('js/route-timetable.js'),{window,Date,console});
+ const opts={mode:'depart',date:'2026-12-14',time:'18:00'};
+ for(const [line,a,b,p,q] of [['KeioMain','Daitabashi','Meidaimae','1','1'],['KeioMain','Meidaimae','Daitabashi','2','2'],['KeioShin','Hatsudai','Hatagaya','1','1'],['KeioShin','Hatagaya','Hatsudai','2','2'],['KeioInokashira','Higashi-Matsubara','Meidaimae','1','3'],['KeioInokashira','Meidaimae','Higashi-Matsubara','4','2'],['KeioSagami','Keio-Tamagawa','Keio-Inadazutsumi','1','1'],['KeioSagami','Keio-Inadazutsumi','Keio-Tamagawa','2','2']]){
+  const route=window.RouteSearch.findRoute(a,b,'combo');const res=await window.RouteTimetable.enrichSegments(route.routeSegments,opts);
+  assert.equal(res.complete,false);assert.equal(res.platforms[0].platform,p);assert.equal(res.platforms[0].arrivalPlatform,q);assert.equal(res.platforms[0].platformSource,'direction');
+ }
+});

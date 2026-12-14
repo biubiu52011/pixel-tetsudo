@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-14 — 第21批京王本线、新线、井之头线、相模原线番线扩充（PARTIAL）
+
+- 第20批三项CI成功。第21批采用 https://eki-ev.com/lines/keio-line/ 、https://eki-ev.com/lines/keio-inokashira/ 、https://eki-ev.com/lines/keio-sagamihara/ 的逐站方向表与 https://wadattsu261.com/content/ko-keiohome-all-info/ （1–6页）、https://wadattsu261.com/content/in-keioinokashirahome-all-info/ （1–3页）、https://wadattsu261.com/content/ko-keiosagamiharahome-all-info/ （1–2页）及初台、幡谷专页交叉；千岁乌山官方2025-03原图 https://www.keio.co.jp/train/station/station_map/pdf/ko12_chitose-karasuyama.pdf 已截图核对。其他站非现场或逐车次全验。京王本线21组、新线2组、井之头13组、相模原8组，共新增1线44组88方向，累计67线749组1429方向1310唯一、119非唯一（91.67%）。明大前本线1/2，井之头3/4；其余本批1/2。排除笹塚、樱上水、八幡山、调布、若叶台、永福町、富士见丘等多番线或折返例外；不以电梯指南的单一代表编号推定多番线。原705组逐项不变，新增隔离回归294项含8组方向寻路，生成包与三页指纹同步。通过固定HEAD源码隔离执行，未运行完整本地Node检出，正式CI/Pages及生产浏览器待回读；未改SQL/Edge、拓扑及无关UI。
+
 ## 2026-12-14 — 第20批东急东横线及田园都市线普通站番线扩充（PARTIAL）
 
 - 第19批三项CI与Pages deploy成功。第20批按东急官方 https://www.tokyu.co.jp/railway/barrier-free/platform/ 的ty-1/2、dt-1/2（解析文本2026-03-31）补充东横16组32方向、田园都市22组44方向。ty-1/2四页截图显示2024-08-30旧版，与2026-03-31逐站文本交叉；dt-1第1页截图为2026-03-31，其他3页截图失败，依据逐站解析及 https://wadattsu261.com/content/dt-tokyudenentoshihome-all-info/2/ 与 https://wadattsu261.com/content/dt-tokyudenentoshihome-all-info/3/ 、https://www.tokyu.co.jp/railway/station_map/pdf/dt17-eda.pdf 等交叉；不声称全原图或现场验收。元住吉折返、菊名、梶谷、鹭沼、长津田与中央林间暂留空；原涩谷、横滨、自由之丘保持原样。新增38组76方向，累计66线705组1341方向1222唯一、119非唯一（91.13%）。原667组逐项不变，新增隔离回归232项含6组寻路，通过原生成器旧/新/过期包门禁及三页指纹同步。基于并行修复995de9b重新验证，不覆盖其时刻表、搜索UI与首页其他脚本指纹。通过GitHub固定HEAD源码隔离执行，未运行完整本地Node检出；正式CI、Pages及生产页面验收待回读。未改SQL/Edge、拓扑或无关UI。

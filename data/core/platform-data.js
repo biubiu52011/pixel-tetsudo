@@ -18,6 +18,19 @@
  *       内外回 direction 均判 1）故意不收录，避免错误引导；常磐緩行線（4-6番線）未收录（緩行=千代田線直通系）。
  */
 window.PLATFORM_DATA = {
+  "KeioSagami": {
+    // 公开逐站方向指南交叉核对；常规方向参考，折返及多番线例外暂不填。
+    // https://eki-ev.com/lines/keio-sagamihara/
+    // https://wadattsu261.com/content/ko-keiosagamiharahome-all-info/
+    "Keio-Tamagawa": { "1": "1", "-1": "2" },
+    "Keio-Inadazutsumi": { "1": "1", "-1": "2" },
+    "Keio-Yomiuriland": { "1": "1", "-1": "2" },
+    "Inagi": { "1": "1", "-1": "2" },
+    "Keio-Nagayama": { "1": "1", "-1": "2" },
+    "Keio-Horinouchi": { "1": "1", "-1": "2" },
+    "Minami-Osawa": { "1": "1", "-1": "2" },
+    "Tamasakai": { "1": "1", "-1": "2" },
+  },
   "TokyuTamagawa": {
     // 2026-03-31官方上下行资料及独立乘车指南；多摩川、蒲田多番线留空。
     // https://www.tokyu.co.jp/railway/barrier-free/platform/pdf/tm-1.pdf
@@ -637,10 +650,40 @@ window.PLATFORM_DATA = {
   },
   // ===== 京王線（新宿@0 → 京王八王子；下り=八王子方面=升序1；新宿为端点，全部站台均为下り） =====
   "KeioMain": {
+    // 公开逐站方向指南交叉核对；常规方向参考，折返及多番线例外暂不填。
+    // https://eki-ev.com/lines/keio-line/
+    // https://wadattsu261.com/content/ko-keiohome-all-info/
+    // https://www.keio.co.jp/train/station/station_map/pdf/ko12_chitose-karasuyama.pdf
+    "Daitabashi": { "1": "1", "-1": "2" },
+    "Meidaimae": { "1": "1", "-1": "2" },
+    "Shimo-takaido": { "1": "1", "-1": "2" },
+    "Kamikitazawa": { "1": "1", "-1": "2" },
+    "Roka-koen": { "1": "1", "-1": "2" },
+    "Chitose-Karasuyama": { "1": "1", "-1": "2" },
+    "Sengawa": { "1": "1", "-1": "2" },
+    "Shibasaki": { "1": "1", "-1": "2" },
+    "Kokuryo": { "1": "1", "-1": "2" },
+    "Fuda": { "1": "1", "-1": "2" },
+    "Nishi-Chofu": { "1": "1", "-1": "2" },
+    "Tobitakyu": { "1": "1", "-1": "2" },
+    "Musashidai": { "1": "1", "-1": "2" },
+    "Tamareien": { "1": "1", "-1": "2" },
+    "Bubaigawara": { "1": "1", "-1": "2" },
+    "Nakagawara": { "1": "1", "-1": "2" },
+    "Seiseki-Sakuragaoka": { "1": "1", "-1": "2" },
+    "Mogusaen": { "1": "1", "-1": "2" },
+    "Minamidaira": { "1": "1", "-1": "2" },
+    "Hiyamajo-koen": { "1": "1", "-1": "2" },
+    "Naganuma": { "1": "1", "-1": "2" },
     "Shinjuku": { "1": "1・2・3" }           // 下り（京王八王子・高尾山口・橋本方面）1・2・3
   },
   // ===== 京王新線（新宿@0 → 幡ヶ谷；下り=京王八王子方面=升序1） =====
   "KeioShin": {
+    // 公开逐站方向指南交叉核对；常规方向参考，折返及多番线例外暂不填。
+    // https://wadattsu261.com/content/hatsudai-keiohome-info/
+    // https://wadattsu261.com/content/hatagaya-keiohome-info/
+    "Hatsudai": { "1": "1", "-1": "2" },
+    "Hatagaya": { "1": "1", "-1": "2" },
     "Shinjuku": { "1": "4" }                 // 下り（京王八王子・高尾山口・橋本方面）4
   },
   // ===== 小田原線（新宿@0 → 小田原；下り=小田原方面=升序1；新宿为端点） =====
@@ -754,6 +797,22 @@ window.PLATFORM_DATA = {
   },
   // ===== 京王井の頭線（渋谷@0 → 吉祥寺；下り=吉祥寺方面=升序1；渋谷为端点） =====
   "KeioInokashira": {
+    // 公开逐站方向指南交叉核对；常规方向参考，折返及多番线例外暂不填。
+    // https://eki-ev.com/lines/keio-inokashira/
+    // https://wadattsu261.com/content/in-keioinokashirahome-all-info/
+    "Shinsen": { "1": "1", "-1": "2" },
+    "Komaba-Todaimae": { "1": "1", "-1": "2" },
+    "Ikenoue": { "1": "1", "-1": "2" },
+    "Shimokitazawa": { "1": "1", "-1": "2" },
+    "Shin-Daita": { "1": "1", "-1": "2" },
+    "Higashi-Matsubara": { "1": "1", "-1": "2" },
+    "Nishi-Eifuku": { "1": "1", "-1": "2" },
+    "Hamadayama": { "1": "1", "-1": "2" },
+    "Takaido": { "1": "1", "-1": "2" },
+    "Kugayama": { "1": "1", "-1": "2" },
+    "Mitakadai": { "1": "1", "-1": "2" },
+    "Inokashira-Koen": { "1": "1", "-1": "2" },
+    "Meidaimae": { "1": "3", "-1": "4" },
     "Shibuya": { "1": "1・2" }                  // 吉祥寺方面 1・2
   },
   // ===== 東急田園都市線（渋谷@0 → 中央林間；下り=長津田方面=升序1；渋谷为端点） =====
