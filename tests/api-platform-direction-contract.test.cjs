@@ -29,11 +29,20 @@ test('train-specific platform lookup validates clocks on the same JST service da
  assert.equal(w.PlatformResolver.resolveTrain('constructor','0001','Weekday','2026-12-12','A','24:05','departure'),null);
 });
 test('unverified route candidate cannot certify an individual train platform',()=>{
- const src=fs.readFileSync('js/route-timetable.js','utf8'),a=src.indexOf('function stopPlatform('),b=src.indexOf('// Reference-route information',a);
+ // 执行生产所有者及其状态 helper；不在测试中复制判定逻辑。
+ const src=fs.readFileSync('js/route-timetable.js','utf8'),a=src.indexOf('function unknownPlatform('),b=src.indexOf('// Reference-route information',a);
  assert.ok(a>=0&&b>a);
- const sandbox=vm.createContext({window:{PlatformResolver:{resolveTrain:()=> '7',resolve:()=> '2'},RailwayDB:{getLine:()=>({})}}});
+ let trainLookups=0;
+ const sandbox=vm.createContext({window:{PlatformResolver:{resolveTrain:()=>{trainLookups++;return '7';},resolve:()=> '2'},RailwayDB:{getLine:()=>({})}}});
  const fn=vm.runInContext(src.slice(a,b)+'\nstopPlatform',sandbox);
  const seg={lineId:'Test',fromStation:'A',toStation:'B',direction:1};
- assert.equal(fn(seg,{train:'0001',calendar:'Weekday',dep:'24:05',dateVerified:false},'2026-12-12','departure').source,'direction');
- assert.equal(fn(seg,{train:'0001',calendar:'Weekday',dep:'24:05',dateVerified:true},'2026-12-12','departure').source,'train');
+ const hit={train:'0001',calendar:'Weekday',dep:'24:05'};
+ const plain=x=>JSON.parse(JSON.stringify(x));
+ assert.deepEqual(plain(fn(seg,{...hit,dateVerified:false},'2026-12-12','departure')),{value:'2',source:'direction',status:'numbered',reason:null});
+ assert.equal(trainLookups,0);
+ assert.deepEqual(plain(fn(seg,{...hit,dateVerified:true},'2026-12-12','departure')),{value:'7',source:'train',status:'numbered',reason:null});
+ assert.equal(trainLookups,1);
+ sandbox.window.PlatformResolver.resolve=()=> '1・2';
+ assert.deepEqual(plain(fn(seg,{...hit,dateVerified:false},'2026-12-12','departure')),{value:null,source:null,status:'unknown',reason:'non-unique-direction'});
+ assert.equal(trainLookups,1);
 });
