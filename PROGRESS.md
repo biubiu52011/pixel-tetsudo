@@ -22,6 +22,9 @@
 
 ## 2026-12-15 — 观光详情与列表信息治理（PARTIAL）
 
+- 2026-12-15 Café Kaya 补全：三类详情入口保持不变，504条分类逐项前后相同；273家店铺共用 Shop，Café Kaya 显式声明 shop，四语介绍/营业日/评论预算参考同步。采用店方管理的 https://tabelog.com/tokyo/A1321/A132101/13202107/dtlmenu/drink/ 与 https://tabelog.com/tokyo/A1321/A132101/13202107/dtlmenu/ 、https://artscape.jp/exhibitions/48724/ 交叉，三项历史公开菜单名称保留来源及发布日期，不录入2016旧价格、不虚构图片，介绍提示到店确认。其余503条保持不变；缺推荐店铺147→146，官方来源名称73→76。候选数据/生成包、全库分类和商家来源计数、四语实际渲染函数隔离检查通过；完整本地检出因DNS失败未运行，正式CI及线上验收待回读。未新增页面、CSS、PR或分支。
+
+
 - 前期PR #13专项换乘回归成功但未合入；遵循现行DIRECT_MAIN规则，基于最新main a139cff直接整合该批有效修改及列表/商家标签治理，不创建PR、不动CSS/地图/菜单/筛选原数据。公共TourismType提供展示标签按实际翻译去重；详情、首页推荐、商家标签共用，去除空标签和空简介容器。公共基本信息屏蔽纯占位而保留含具体时间或限制的内容；活动奇数信息跨列、专用開催時間/会場、取消与原定日期、倒序、视频关联、多日记录和无编号记录；日语用字四语同步。
 - 审阅504条记录、7项活动。足立第42–44回疫情停办、第46回雷雨中止、第47回强风中止、第49回5月29日仍为拟案；参照 https://www.adachikanko.net/news/archives/31544 https://www.adachikanko.net/news/archives/38883 https://www.adachikanko.net/news/archives/50358 https://www.adachikanko.net/news/archives/89532 https://www.adachikanko.net/news/archives/92577 https://www.adachikanko.net/adachi_no_hanabi48 https://rokucho-guide.com/guide/adachi-hanabi-2027/ 。浅草神社官方 https://asakusajinja.jp/sanjamatsuri/schedule/ 公布2027/05/14–16；浅草森巴官方 https://www.asakusa-samba.org/2026/10/27/thedateof42nd/ 公布2027/09/25。其余年度活动缺确切公告不展示推测日期，2026具体时间留历史而非伪装当前时间；皇居骑行周日与开放时间一致。其他497条canonical记录不变。三套数据按生成器规则同步。
 - 固定源码V8语法、504×4详情标签/7×4活动渲染共2044例及数据包一致性通过；新增自动发现的Node回归测试，页面脚本指纹同步。未运行完整Node检出、真实移动端浏览器或线上发布验收；独立地图弹窗/搜索结果未找到同类标签入口，历史完整性与全部文案逐条事实核实不视为完成。CI和部署需回读。

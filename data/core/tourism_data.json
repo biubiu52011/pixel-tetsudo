@@ -23584,15 +23584,15 @@
         139.690892
       ],
       "dist": "千川駅・要町駅より徒歩9分",
-      "desc": "熊谷守一美術館に併設された小さなカフェ。画家の次女・熊谷榧さん作の器でコーヒーを飲み、焼き菓子とともに静かな時間を過ごせる。",
+      "desc": "豊島区千早の熊谷守一美術館1階にある喫茶室。美術館を創設した画家・熊谷守一の次女、熊谷榧の陶作品や油絵、版画を眺めながら休憩できる。榧が手がけた器で提供されるコーヒーや紅茶、手作りのお菓子が特色。美術館や3階の貸しギャラリーの鑑賞後に立ち寄るほか、近隣住民の喫茶室としても利用されている。メニューと価格は来店時に要確認。",
       "tags": [
         "all",
         "food",
         "cafe"
       ],
       "image": "../images/観光地/Café Kaya.jpg",
-      "hours": "10:30～17:30(L.O.17:00)／美術館開館日に準ずる",
-      "fee": "ドリンク ～1,000円",
+      "hours": "火～日 10:30～17:30（L.O.17:00）／月曜定休・臨時休業あり",
+      "fee": "予算（口コミ集計・目安）～999円",
       "name_i18n": {
         "ja": "Café Kaya",
         "zh": "Café Kaya",
@@ -23600,24 +23600,68 @@
         "ko": "카페 카야"
       },
       "desc_i18n": {
-        "ja": "熊谷守一美術館に併設された小さなカフェ。画家の次女・熊谷榧さん作の器でコーヒーを飲み、焼き菓子とともに静かな時間を過ごせる。",
-        "zh": "紧邻熊谷守一美术馆的小咖啡馆。用画家次女熊谷榧手捏的器皿喝咖啡，配烤点心度过静谧时光。",
-        "en": "A tiny cafe within the Kumagai Morikazu Museum; drink coffee from cups hand-thrown by the artist's daughter Kaya, with baked sweets.",
-        "ko": "쿠마가이 모리카쿠 미술관에 병설된 작은 카페. 화가의 차녀 카야가 빚은 그릇에 커피를 마시며 구움과자와 조용한 시간."
+        "ja": "豊島区千早の熊谷守一美術館1階にある喫茶室。美術館を創設した画家・熊谷守一の次女、熊谷榧の陶作品や油絵、版画を眺めながら休憩できる。榧が手がけた器で提供されるコーヒーや紅茶、手作りのお菓子が特色。美術館や3階の貸しギャラリーの鑑賞後に立ち寄るほか、近隣住民の喫茶室としても利用されている。メニューと価格は来店時に要確認。",
+        "zh": "位于丰岛区千早的熊谷守一美术馆一楼，是一间结合艺术欣赏与休憩的咖啡馆。馆内可欣赏美术馆创立者、画家熊谷守一次女熊谷榧的陶艺、油画及版画作品。以她制作的器皿盛装咖啡、红茶，并供应手工点心。除了供美术馆及三楼画廊的访客休息，也作为附近居民的日常咖啡馆。菜单及价格请以到店时为准。",
+        "en": "This café on the first floor of the Kumagai Morikazu Museum in Chihaya, Toshima, offers a quiet break among ceramics, oil paintings and prints by Kaya Kumagai, the artist Morikazu's daughter and the museum's founder. Coffee and tea served in vessels she made, along with handmade sweets, are its distinctive features. It welcomes museum and third-floor gallery visitors as well as local residents. Confirm the current menu and prices at the café.",
+        "ko": "도시마구 지하야의 구마가이 모리카즈 미술관 1층에 있는 카페. 미술관을 설립한 화가 구마가이 모리카즈의 차녀 구마가이 가야의 도예, 유화, 판화 작품을 감상하며 쉴 수 있다. 가야가 만든 그릇에 담긴 커피와 홍차, 수제 과자가 특징이다. 미술관과 3층 대관 갤러리 관람객뿐 아니라 지역 주민도 이용한다. 메뉴와 가격은 방문 시 확인할 것."
       },
       "hours_i18n": {
-        "ja": "10:30～17:30(L.O.17:00)／美術館開館日に準ずる",
-        "zh": "10:30~17:30(L.O.17:00)／随美术馆开馆日",
-        "en": "10:30-17:30 (LO 17:00) / follows museum days",
-        "ko": "10:30-17:30 (LO 17:00) / 미술관 개관일에 준함"
+        "ja": "火～日 10:30～17:30（L.O.17:00）／月曜定休・臨時休業あり",
+        "zh": "周二至周日 10:30–17:30（最后点单17:00）／周一休息，可能临时休业",
+        "en": "Tue–Sun 10:30–17:30 (last order 17:00); closed Mon, occasional closures",
+        "ko": "화~일 10:30~17:30 (마지막 주문 17:00) / 월요일 휴무, 임시 휴업 가능"
       },
       "fee_i18n": {
-        "ja": "ドリンク ～1,000円",
-        "zh": "饮品 约1000日元以内",
-        "en": "Drink up to ~1,000 JPY",
-        "ko": "음료 ~1,000엔"
+        "ja": "予算（口コミ集計・目安）～999円",
+        "zh": "约999日元以内（评论消费统计，仅供参考）",
+        "en": "Up to ¥999 (review-based spending estimate)",
+        "ko": "999엔 이하 (후기 기준 예산 참고치)"
       },
-      "address": "東京都豊島区千早2-27-6"
+      "address": "東京都豊島区千早2-27-6",
+      "tourismType": "shop",
+      "menu": [
+        {
+          "item": "ブレンドコーヒー",
+          "sourceUrl": "https://tabelog.com/tokyo/A1321/A132101/13202107/dtlmenu/drink/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15",
+          "sourceUpdatedAt": "2016-11-25"
+        },
+        {
+          "item": "紅茶",
+          "sourceUrl": "https://tabelog.com/tokyo/A1321/A132101/13202107/dtlmenu/drink/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15",
+          "sourceUpdatedAt": "2016-11-25"
+        },
+        {
+          "item": "Cafe Kayaケーキ（クルミのパウンドケーキ）",
+          "sourceUrl": "https://tabelog.com/tokyo/A1321/A132101/13202107/dtlmenu/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15",
+          "sourceUpdatedAt": "2016-11-25"
+        }
+      ],
+      "menu_i18n": [
+        {
+          "ja": "ブレンドコーヒー",
+          "zh": "混合咖啡",
+          "en": "Blend coffee",
+          "ko": "블렌드 커피"
+        },
+        {
+          "ja": "紅茶",
+          "zh": "红茶",
+          "en": "Black tea",
+          "ko": "홍차"
+        },
+        {
+          "ja": "Cafe Kayaケーキ（クルミのパウンドケーキ）",
+          "zh": "Cafe Kaya 核桃磅蛋糕",
+          "en": "Cafe Kaya walnut pound cake",
+          "ko": "Cafe Kaya 호두 파운드케이크"
+        }
+      ]
     },
     {
       "name": "ウクレレ・マニア",

@@ -257,8 +257,8 @@ test('recommendations and practical visit notes are separate and generated snaps
     '371 active product records retain valid image references after four deleted illustrations');
   assert.equal(removedIllustrationCount, 4);
   assert.equal(removedIllustrations.size, 0);
-  assert.equal(textOnlyProductCount, 10, 'reviewed items without images retain their source evidence');
-  assert.equal(sourceBackedCount, 73, 'reviewed menu entries retain their official-source records');
+  assert.equal(textOnlyProductCount, 13, 'reviewed items without images retain their source evidence');
+  assert.equal(sourceBackedCount, 76, 'reviewed menu entries retain their official-source records');
   assert.equal(productPhotoCount, 73, '保留审计后仍有独立照片的 73 条菜品');
   const migration = JSON.parse(source('data/core/tourism_content_cleanup_batch04.json'));
   assert.equal(migration.changes.length, 715, 'all remaining historical notes archived');
@@ -861,4 +861,25 @@ test('截图中的两家店使用同一推荐列表，真实菜品与占位数�
   assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,0);
   assert.doesNotMatch(html,/たから家_\d+_.*?\.svg|data-gallery-idx="/);
   assert.match(html,/情報未確認/);
+});
+
+
+test('Café Kaya 归属统一店铺模板，四语介绍及推荐不使用旧价格或虚构照片', () => {
+  const {spots} = JSON.parse(source('data/core/tourism_data.json'));
+  const spot = spots.find(s => s.name === 'Café Kaya');
+  const sandbox = {window:{}};
+  execute('js/tourism-type.js', sandbox);
+  assert.equal(spot.tourismType, 'shop');
+  assert.equal(sandbox.window.TourismType.getSpotType(spot), 'shop');
+  assert.equal(spot.desc, spot.desc_i18n.ja);
+  assert.equal(spot.menu.length, 3);
+  for (const lang of ['ja','zh','en','ko']) {
+    assert.ok(spot.desc_i18n[lang].length > 80);
+    const html = renderShop(spot, lang);
+    assert.match(html, /article-content--shop/);
+    assert.match(html, /dp-menu-list/);
+    for (const name of spot.menu_i18n.map(m => m[lang])) assert.ok(html.includes(name), name);
+    assert.doesNotMatch(html, /class="dp-dish-price"|class="dp-dish-img"/);
+  }
+  assert.ok(spot.menu.every(m => m.sourceType === 'official' && m.sourceUpdatedAt === '2016-11-25' && !m.price && !m.img && !m.cover));
 });
