@@ -4121,11 +4121,11 @@
     {
       "name": "素盞雄神社",
       "coord": [
-        35.737111,
-        139.793139
+        35.737015,
+        139.795654
       ],
-      "dist": "9 min walk",
-      "desc": "少し西へ歩くと着く、地域の総鎮守。壮麗な富士塚が境内にあって迫力がある。毎年の「天王祭」は、神輿を激しく揺らすことで有名で、見応え十分。",
+      "dist": "南千住駅・千住大橋駅 徒歩各8分（公式案内）",
+      "desc": "南千住の日光街道沿い、千住大橋の南側に鎮座する神社。素盞雄大神と飛鳥大神を祀り、南千住、三河島、町屋、三ノ輪など61町の鎮守として親しまれている。通称は「お天王さま」。\n\n神社の伝承によれば、修験者の黒珍が795年に瑞光石で二神の神託を受け、祠を建てたことに始まる。1718年の火災で両社殿が焼失し、1727年に二神を一つの社殿に祀る瑞光殿が造営された。1995年には鎮座1200年祭が行われた。\n\n境内は飛鳥の杜と呼ばれる。創建伝承にまつわる石や1864年に築かれた富士塚のほか、子育ての銀杏、千住宿の文人たちが1820年に建立した松尾芭蕉の句碑、江戸時代の石塔群などが残る。春の桃花と秋の銀杏も見どころである。\n\n疫神祭、天王祭、飛鳥祭は神社の由緒と結び付いた祭礼である。天王祭では地域の神輿文化に触れることができる。祭礼の公開日程や神輿渡御の有無は年によって異なるため、公式案内を確認したい。",
       "tags": [
         "all",
         "shrine",
@@ -4133,12 +4133,13 @@
       ],
       "image": "../images/観光地/素盞雄神社.jpg",
       "bestTime": "通年",
-      "hours": "境内自由参拝",
-      "fee": "無料",
+      "hours": "6:00～17:00（東京都の参拝案内。祭礼時は公式情報を確認）",
+      "fee": "境内参拝無料（ご祈祷・授与品は別途）",
       "tips": [
-        "地域の総鎮守",
-        "富士塚がある",
-        "天王祭が有名"
+        "南千住駅（JR・日比谷線・TX）と京成千住大橋駅から各8分、都電三ノ輪橋から10分、都バス草43千住大橋停留所から1分。",
+        "ご祈祷は予約優先。電話03-3891-8281（一般9:00～17:30、ご祈祷問い合わせ10:00～16:00）。",
+        "富士塚の登拝は通常できず、7月1日の御山開きの指定時間のみ（天候等による中止あり）。",
+        "祭礼の参列・見物はその年の公式告知を確認し、参拝者や神事の妨げにならないようにする。"
       ],
       "name_i18n": {
         "ja": "素盞雄神社",
@@ -4147,22 +4148,22 @@
         "ko": "스사노오 신사"
       },
       "desc_i18n": {
-        "ja": "少し西へ歩くと着く、地域の総鎮守。壮麗な富士塚が境内にあって迫力がある。毎年の「天王祭」は、神輿を激しく揺らすことで有名で、見応え十分。",
-        "zh": "稍微向西走就能到达的当地总镇守。院内有壮丽的富士冢，很有气势。每年的\"天王祭\"以激烈晃动神轿而闻名，非常值得一看。",
-        "en": "A short walk west, this is the local guardian shrine. A magnificent Fujizuka (miniature Mt. Fuji) on the grounds is impressive. The annual \"Tennosai\" festival is famous for its vigorous shrine-carrying, well worth seeing.",
-        "ko": "조금 서쪽으로 걸어가면 닿는 지역의 총진수. 장엄한 후지즈카(미니어처 후지산)가 경내에 있어 위압적이에요. 매년 열리는 「덴노사이」는 신례를 격렬하게 흔드는 것으로 유명해 볼거리가 충분해요."
+        "ja": "南千住の日光街道沿い、千住大橋の南側に鎮座する神社。素盞雄大神と飛鳥大神を祀り、南千住、三河島、町屋、三ノ輪など61町の鎮守として親しまれている。通称は「お天王さま」。\n\n神社の伝承によれば、修験者の黒珍が795年に瑞光石で二神の神託を受け、祠を建てたことに始まる。1718年の火災で両社殿が焼失し、1727年に二神を一つの社殿に祀る瑞光殿が造営された。1995年には鎮座1200年祭が行われた。\n\n境内は飛鳥の杜と呼ばれる。創建伝承にまつわる石や1864年に築かれた富士塚のほか、子育ての銀杏、千住宿の文人たちが1820年に建立した松尾芭蕉の句碑、江戸時代の石塔群などが残る。春の桃花と秋の銀杏も見どころである。\n\n疫神祭、天王祭、飛鳥祭は神社の由緒と結び付いた祭礼である。天王祭では地域の神輿文化に触れることができる。祭礼の公開日程や神輿渡御の有無は年によって異なるため、公式案内を確認したい。",
+        "zh": "位于南千住日光街道旁、千住大桥南侧，供奉素盏雄大神和飞鸟大神，是南千住、三河岛、町屋及三轮等61个町的守护神社，俗称「お天王さま」。\n\n据神社传说，795年修验者黑珍在瑞光石处接受两位神明的神谕，建祠供奉。1718年火灾烧毁两座社殿，1727年修建合祀两神的瑞光殿。1995年举行镇座1200周年祭典。\n\n神社境内称飞鸟之森，保留与创建传说有关的灵石、1864年建成的富士冢、祈愿儿童成长的银杏树、千住宿文人1820年建立的松尾芭蕉句碑及江户时代石塔群。春季桃花、秋季银杏也值得观赏。\n\n疫神祭、天王祭与飞鸟祭均与神社历史相联系。天王祭体现当地神轿文化，具体公开日程及神轿巡游安排每年可能不同，请查阅官网。",
+        "en": "Located beside Nikko Kaido south of Senju Bridge, this shrine enshrines Susanoo and Asuka and serves 61 local communities including Minami-Senju, Mikawashima, Machiya and Minowa. It is popularly known as Otenno-sama.\n\nAccording to shrine tradition, the ascetic Kokuchin established a sanctuary after receiving an oracle at the Zuikoseki sacred stone in 795. Both shrine buildings burned in 1718; a shared sanctuary for the two deities was erected in 1727. The shrine marked its 1,200th anniversary in 1995.\n\nThe grounds, called Asuka no Mori, contain the sacred stone, a miniature Mount Fuji built in 1864, a ginkgo associated with child-rearing prayers, a Basho monument erected by local literati in 1820 and Edo-period stone monuments. Peach blossoms in spring and ginkgo leaves in autumn mark the seasons.\n\nThe Ekijin, Tenno and Asuka festivals reflect the shrine's traditions. The Tenno festival showcases local mikoshi culture; consult the official schedule for public events and processions each year.",
+        "ko": "미나미센주 닛코 가도변 센주오하시 남쪽에 있는 신사이다. 스사노오 대신과 아스카 대신을 모시며 미나미센주·미카와시마·마치야·미노와 등 61개 마을의 수호 신사로 사랑받는다. 오텐노사마라고도 불린다.\n\n신사 전승에 따르면 수행자 고쿠친이 795년 즈이코세키에서 두 신의 계시를 받아 사당을 세웠다. 1718년 화재로 두 사전이 소실되었으며 1727년 두 신을 함께 모시는 즈이코덴이 건립되었다. 1995년에는 진좌 1200주년 제례를 치렀다.\n\n아스카의 숲이라 불리는 경내에는 창건 전승의 영석, 1864년 조성된 후지즈카, 아이의 성장을 기원하는 은행나무, 1820년 지역 문인들이 세운 마쓰오 바쇼의 시비와 에도 시대 석탑군이 남아 있다. 봄의 복숭아꽃과 가을의 은행나무도 볼거리이다.\n\n역신제·덴노제·아스카제는 신사의 역사와 연결된 제례이다. 덴노제에서는 지역 미코시 문화를 접할 수 있다. 공개 일정과 행렬 여부는 매년 공식 안내를 확인한다."
       },
       "hours_i18n": {
-        "ja": "境内自由参拝",
-        "zh": "院内自由参拜",
-        "en": "Free worship on grounds",
-        "ko": "경내 자유 참배"
+        "ja": "6:00～17:00（東京都の参拝案内。祭礼時は公式情報を確認）",
+        "zh": "6:00–17:00（东京都参拜指南；祭典期间请查阅官网）",
+        "en": "06:00–17:00 (Tokyo visitor guide; check special festival hours)",
+        "ko": "6:00~17:00(도쿄도 참배 안내; 제례 시 공식 정보 확인)"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "免费",
-        "en": "Free",
-        "ko": "무료"
+        "ja": "境内参拝無料（ご祈祷・授与品は別途）",
+        "zh": "普通参拜免费（祈祷及授予品另计）",
+        "en": "Free general worship; prayers and shrine items separately charged",
+        "ko": "경내 참배 무료(기도·수여품 별도)"
       },
       "bestTime_i18n": {
         "ja": "通年",
@@ -4172,27 +4173,166 @@
       },
       "tips_i18n": {
         "ja": [
-          "地域の総鎮守",
-          "富士塚がある",
-          "天王祭が有名"
+          "南千住駅（JR・日比谷線・TX）と京成千住大橋駅から各8分、都電三ノ輪橋から10分、都バス草43千住大橋停留所から1分。",
+          "ご祈祷は予約優先。電話03-3891-8281（一般9:00～17:30、ご祈祷問い合わせ10:00～16:00）。",
+          "富士塚の登拝は通常できず、7月1日の御山開きの指定時間のみ（天候等による中止あり）。",
+          "祭礼の参列・見物はその年の公式告知を確認し、参拝者や神事の妨げにならないようにする。"
         ],
         "zh": [
-          "当地的总镇守",
-          "有富士冢",
-          "天王祭很有名"
+          "南千住站（JR、日比谷线、TX）及京成千住大桥站各步行8分钟，都电三轮桥站10分钟，草43千住大桥巴士站1分钟。",
+          "祈祷预约优先。电话03-3891-8281（一般咨询9:00–17:30，祈祷咨询10:00–16:00）。",
+          "富士冢平时不可登攀，仅7月1日开山仪式指定时段开放，天气等原因可能取消。",
+          "祭典参列与观看请核对当年官方公告，不妨碍参拜者及神事。"
         ],
         "en": [
-          "Local guardian shrine",
-          "Fujizuka (mini Mt. Fuji) here",
-          "Tennosai festival is famous"
+          "8 min from Minami-Senju (JR, Hibiya Line, TX) or Keisei Senjuohashi; 10 min from Minowabashi tram stop; 1 min from Senjuohashi bus stop (草43).",
+          "Prayer services prioritize reservations. Call 03-3891-8281 (general 09:00–17:30; prayer inquiries 10:00–16:00).",
+          "Climbing the Fuji mound is limited to designated hours on July 1, weather permitting.",
+          "Check annual festival announcements and avoid obstructing worshippers or ceremonies."
         ],
         "ko": [
-          "지역의 총진수",
-          "후지즈카 있음",
-          "덴노사이가 유명"
+          "미나미센주역(JR·히비야선·TX)과 게이세이 센주오하시역 각 8분, 미노와바시 전차 정류장 10분, 草43 센주오하시 버스 정류장 1분.",
+          "기도는 예약 우선. 전화 03-3891-8281(일반 9:00~17:30, 기도 문의 10:00~16:00).",
+          "후지즈카 등배는 7월 1일 산 개방 행사 지정 시간에만 가능하며 날씨에 따라 취소될 수 있다.",
+          "제례 참석·관람은 해당 연도 공식 공지를 확인하고 참배객과 신사를 방해하지 않는다."
         ]
       },
-      "address": "東京都荒川区南千住6-60-1"
+      "address": "東京都荒川区南千住6-60-1",
+      "highlights": [
+        {
+          "name": "瑞光石",
+          "name_i18n": {
+            "ja": "瑞光石",
+            "zh": "瑞光石",
+            "en": "Zuikoseki sacred stone",
+            "ko": "즈이코세키"
+          },
+          "desc": "創建伝承の中心となる霊石。周辺の瑞光という地名・学校名にもゆかりがある。",
+          "desc_i18n": {
+            "ja": "創建伝承の中心となる霊石。周辺の瑞光という地名・学校名にもゆかりがある。",
+            "zh": "神社创建传说中的灵石，与周边瑞光学校名称有关。",
+            "en": "Sacred stone central to the founding tradition and the names of local schools.",
+            "ko": "창건 전승의 중심인 영석으로 주변 학교 이름의 유래가 되었다."
+          },
+          "sourceUrl": "https://susanoo.or.jp/guide/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "富士塚・小塚原富士",
+          "name_i18n": {
+            "ja": "富士塚・小塚原富士",
+            "zh": "富士冢·小塚原富士",
+            "en": "Kozukahara Fuji mound",
+            "ko": "고즈카하라 후지즈카"
+          },
+          "desc": "1864年築造の富士信仰の塚。浅間神社と奉納碑があり、荒川区指定文化財。",
+          "desc_i18n": {
+            "ja": "1864年築造の富士信仰の塚。浅間神社と奉納碑があり、荒川区指定文化財。",
+            "zh": "1864年建成的富士信仰遗迹，设浅间神社及奉纳碑，为荒川区指定文化财。",
+            "en": "A Fuji worship mound built in 1864 with a Sengen shrine and dedicatory monuments; designated ward heritage.",
+            "ko": "1864년 조성된 후지 신앙의 유적으로 센겐 신사와 봉납비가 있으며 구 지정 문화재이다."
+          },
+          "sourceUrl": "https://susanoo.or.jp/guide/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "子育ての銀杏",
+          "name_i18n": {
+            "ja": "子育ての銀杏",
+            "zh": "育儿银杏",
+            "en": "Child-rearing ginkgo",
+            "ko": "육아 기원 은행나무"
+          },
+          "desc": "子どもの健やかな成長を願う信仰にゆかりがあり、現在も絵馬が奉納される。",
+          "desc_i18n": {
+            "ja": "子どもの健やかな成長を願う信仰にゆかりがあり、現在も絵馬が奉納される。",
+            "zh": "与祈愿儿童健康成长的信仰有关，如今仍有人奉纳绘马。",
+            "en": "Associated with prayers for children's healthy growth; votive plaques are still offered.",
+            "ko": "아이의 건강한 성장을 기원하는 신앙과 관련되며 지금도 에마를 봉납한다."
+          },
+          "sourceUrl": "https://susanoo.or.jp/guide/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "奥の細道矢立初めの句碑",
+          "name_i18n": {
+            "ja": "奥の細道矢立初めの句碑",
+            "zh": "《奥之细道》启程句碑",
+            "en": "Basho's departure haiku monument",
+            "ko": "오쿠노호소미치 출발 하이쿠 시비"
+          },
+          "desc": "千住宿の文人が1820年に建立。1995年の鎮座1200年祭に際して復刻された区指定文化財の句碑。",
+          "desc_i18n": {
+            "ja": "千住宿の文人が1820年に建立。1995年の鎮座1200年祭に際して復刻された区指定文化財の句碑。",
+            "zh": "千住宿文人1820年立碑，1995年镇座1200周年之际复刻，为区指定文化财。",
+            "en": "First erected by Senju literati in 1820; reproduced for the 1995 anniversary, commemorating a ward-designated monument.",
+            "ko": "센주숙 문인들이 1820년 세웠으며 1995년 진좌 1200주년을 맞아 복각한 구 지정 문화재 시비이다."
+          },
+          "sourceUrl": "https://susanoo.or.jp/guide/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "地蔵・庚申塔",
+          "name_i18n": {
+            "ja": "地蔵・庚申塔",
+            "zh": "地藏及庚申塔",
+            "en": "Jizo and Koshin stone monuments",
+            "ko": "지장·고신탑"
+          },
+          "desc": "江戸時代の庚申塔三基などを含む石塔群。庚申塔は荒川区指定文化財。",
+          "desc_i18n": {
+            "ja": "江戸時代の庚申塔三基などを含む石塔群。庚申塔は荒川区指定文化財。",
+            "zh": "包含三座江户时代庚申塔的石塔群，庚申塔为区指定文化财。",
+            "en": "Stone monuments including three Edo-period Koshin towers designated as ward heritage.",
+            "ko": "에도 시대 고신탑 세 기 등을 포함한 석탑군으로 고신탑은 구 지정 문화재이다."
+          },
+          "sourceUrl": "https://susanoo.or.jp/guide/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "末社 福徳稲荷神社・菅原神社・稲荷神社",
+          "name_i18n": {
+            "ja": "末社 福徳稲荷神社・菅原神社・稲荷神社",
+            "zh": "末社福德稻荷神社、菅原神社及稻荷神社",
+            "en": "Subsidiary Inari and Sugawara shrines",
+            "ko": "말사 후쿠토쿠 이나리 신사·스가와라 신사·이나리 신사"
+          },
+          "desc": "境内に鎮座する末社。福徳稲荷神社では2月二の午に祭礼が行われる。",
+          "desc_i18n": {
+            "ja": "境内に鎮座する末社。福徳稲荷神社では2月二の午に祭礼が行われる。",
+            "zh": "境内附属神社，福德稻荷神社在2月第二个午日举行祭礼。",
+            "en": "Subsidiary shrines on the grounds; Fukutoku Inari observes its festival on the second Horse day of February.",
+            "ko": "경내 말사로 후쿠토쿠 이나리 신사에서는 2월 두 번째 말날 제례를 지낸다."
+          },
+          "sourceUrl": "https://susanoo.or.jp/guide/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "飛鳥の杜・天王祭",
+          "name_i18n": {
+            "ja": "飛鳥の杜・天王祭",
+            "zh": "飞鸟之森与天王祭",
+            "en": "Asuka grove and Tenno festival",
+            "ko": "아스카의 숲과 덴노제"
+          },
+          "desc": "桃花や銀杏が季節を彩る境内。6月3日は天王祭の祭日で、実際の公開行事の日程は年ごとに確認。",
+          "desc_i18n": {
+            "ja": "桃花や銀杏が季節を彩る境内。6月3日は天王祭の祭日で、実際の公開行事の日程は年ごとに確認。",
+            "zh": "春桃秋银杏点缀境内。6月3日为天王祭祭日，实际公开活动时间以每年公告为准。",
+            "en": "Seasonal peach and ginkgo trees; June 3 is the traditional Tenno festival date, with public events announced annually.",
+            "ko": "복숭아꽃과 은행나무가 계절을 장식한다. 6월 3일은 덴노제 제일이며 공개 행사는 매년 공지를 확인한다."
+          },
+          "sourceUrl": "https://susanoo.or.jp/saigi/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        }
+      ]
     },
     {
       "name": "関屋の里（冨嶽三十六景）",

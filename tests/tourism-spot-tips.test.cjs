@@ -181,3 +181,21 @@ test('景点基本信息费用统一为四语料金，不根据金额或范围�
     }
   }
 });
+
+
+test('素盞雄神社：代表点、官方参拜资料与七项四语看点', () => {
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const spot=data.spots.find(s=>s.name==='素盞雄神社');
+  const review=JSON.parse(read('data/core/tourism_susanoo_review_20261216.json'));
+  assert.deepEqual(spot,review.after);
+  assert.deepEqual(spot.coord,[35.737015,139.795654]);
+  assert.match(spot.desc,/795年/);
+  assert.match(spot.hours,/6:00～17:00/);
+  assert.match(spot.fee,/無料/);
+  assert.match(spot.dist,/南千住駅・千住大橋駅/);
+  assert.equal(spot.highlights.length,7);
+  for(const lang of ['ja','zh','en','ko']) {
+    assert.equal(spot.tips_i18n[lang].length,4);
+    for(const h of spot.highlights) assert.ok(h.name_i18n[lang] && h.desc_i18n[lang] && h.sourceUrl.startsWith('https://'));
+  }
+});
