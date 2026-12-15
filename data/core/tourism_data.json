@@ -23203,15 +23203,15 @@
         139.736522
       ],
       "dist": "茗荷谷駅より徒歩1分",
-      "desc": "茗荷谷の肉丼の名店。甘辛く炒めた肉とニラを紅生姜と合わせた「札幌丼」が、全国丼グランプリで5年連続金賞。",
+      "desc": "茗荷谷駅前の銀嶺ビル2階にある、1972年創業の町中華。看板の肉丼は先代が学生向けに考案し、二代目が独自のタレを改良した料理。湯通しした豚肉に玉ねぎとニラを合わせる。全国丼連盟の2024年掲載の店主コメントでは第1回から10年連続金賞。自家製チャーシューも楽しめるブーブー丼や、炒飯に卵焼きをのせたチャン玉もある。営業時間・店内価格は来店前に確認を。",
       "tags": [
         "all",
         "food",
         "restaurant"
       ],
       "image": "../images/観光地/札幌軒.jpg",
-      "hours": "11:00～23:00／日曜休み",
-      "fee": "チャン玉 836円〜",
+      "hours": "月～金 11:00～15:00（L.O.14:30）、17:00～22:30（L.O.22:00）／土 11:00～22:30（L.O.22:00）／祝 11:00～15:00（L.O.14:30）／日曜定休（掲載情報・要確認）",
+      "fee": "予算（口コミ集計・目安）1,000～1,999円",
       "name_i18n": {
         "ja": "札幌軒",
         "zh": "札幌轩",
@@ -23219,64 +23219,89 @@
         "ko": "삿포로켄"
       },
       "desc_i18n": {
-        "ja": "茗荷谷の肉丼の名店。甘辛く炒めた肉とニラを紅生姜と合わせた「札幌丼」が、全国丼グランプリで5年連続金賞。",
-        "zh": "茗荷谷的肉盖饭名店。甜辣炒肉配韭菜、佐红姜的「札幌丼」，在全国盖饭大赛连续5年获金奖。",
-        "en": "A meat-bowl specialist in Myogadani; the sweet-spicy Sapporo-don won gold five years running at a national donburi contest.",
-        "ko": "묘가다니의 고기덮밥 명점. 달콤짭짤하게 볶은 고기와 부추를 단무지와 곁들인 '삿포로동'이 전국 덮밥 그랑프리 5년 연속 금상."
+        "ja": "茗荷谷駅前の銀嶺ビル2階にある、1972年創業の町中華。看板の肉丼は先代が学生向けに考案し、二代目が独自のタレを改良した料理。湯通しした豚肉に玉ねぎとニラを合わせる。全国丼連盟の2024年掲載の店主コメントでは第1回から10年連続金賞。自家製チャーシューも楽しめるブーブー丼や、炒飯に卵焼きをのせたチャン玉もある。営業時間・店内価格は来店前に確認を。",
+        "zh": "位于茗荷谷站前银岭大厦二楼，是一家创立于1972年的日式中华料理店。招牌猪肉盖饭最初由第一代店主为学生设计，第二代店主改良了酱汁，以焯过水的猪肉搭配洋葱和韭菜制作。全国盖饭联盟2024年刊登的店主留言记载，该菜自首届比赛起连续十年获金奖。此外还有同时品尝猪肉与自制叉烧的双拼盖饭，以及在炒饭上盖薄煎蛋的チャン玉。到店前请确认营业时间和堂食价格。",
+        "en": "Founded in 1972, this neighborhood Chinese-style diner occupies the second floor of the Ginrei Building near Myogadani Station. Its signature pork rice bowl was devised for students by the original owner; the second-generation owner refined the sauce. Blanched pork is paired with onions and garlic chives. A proprietor's statement published by the national donburi association in 2024 records ten consecutive gold awards from the first contest. Other dishes include a mixed pork and house-made chashu bowl and fried rice topped with an omelette. Check hours and dine-in prices before visiting.",
+        "ko": "묘가다니역 앞 긴레이 빌딩 2층에 있는 1972년 창업의 일본식 중화요리점. 대표 메뉴인 돼지고기 덮밥은 초대 점주가 학생들을 위해 개발했고 2대 점주가 특제 소스를 개량했다. 데친 돼지고기에 양파와 부추를 곁들인다. 전국 덮밥 연맹이 2024년 공개한 점주 소감에는 제1회부터 10년 연속 금상 수상이 기록되어 있다. 수제 차슈와 돼지고기를 함께 즐기는 부부동, 볶음밥 위에 달걀부침을 올린 찬다마도 있다. 영업시간과 매장 가격은 방문 전 확인할 것."
       },
       "hours_i18n": {
-        "ja": "11:00～23:00／日曜休み",
-        "zh": "11:00~23:00／周日休",
-        "en": "11:00-23:00 / closed Sun",
-        "ko": "11:00-23:00 / 일요일 휴무"
+        "ja": "月～金 11:00～15:00（L.O.14:30）、17:00～22:30（L.O.22:00）／土 11:00～22:30（L.O.22:00）／祝 11:00～15:00（L.O.14:30）／日曜定休（掲載情報・要確認）",
+        "zh": "周一至周五 11:00–15:00（最后点单14:30）、17:00–22:30（最后点单22:00）；周六 11:00–22:30（最后点单22:00）；节假日 11:00–15:00（最后点单14:30）；周日休息（公开信息，请事先确认）",
+        "en": "Mon–Fri 11:00–15:00 (LO 14:30), 17:00–22:30 (LO 22:00); Sat 11:00–22:30 (LO 22:00); public holidays 11:00–15:00 (LO 14:30); closed Sun (listing, confirm before visiting)",
+        "ko": "월~금 11:00~15:00 (LO 14:30), 17:00~22:30 (LO 22:00) / 토 11:00~22:30 (LO 22:00) / 공휴일 11:00~15:00 (LO 14:30) / 일요일 휴무 (공개 정보, 방문 전 확인)"
       },
       "fee_i18n": {
-        "ja": "チャン玉 836円〜",
-        "zh": "蛋包炒饭 836日元起",
-        "en": "From ¥836 (Chan-dama)",
-        "ko": "찬다마 836엔~"
+        "ja": "予算（口コミ集計・目安）1,000～1,999円",
+        "zh": "人均约1,000–1,999日元（评论消费统计，仅供参考）",
+        "en": "¥1,000–1,999 (review-based spending estimate)",
+        "ko": "1,000~1,999엔 (후기 기준 예산 참고치)"
       },
-      "address": "東京都文京区大塚1-4-10",
+      "address": "東京都文京区大塚1-4-10 銀嶺ビル2F",
       "menu": [
         {
+          "item": "肉丼",
+          "sourceUrl": "https://don.or.jp/don_project/%E6%9C%AD%E5%B9%8C%E8%BB%92-3/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "ブーブー丼",
+          "sourceUrl": "https://don.or.jp/don_project/%E6%9C%AD%E5%B9%8C%E8%BB%92-3/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "チャーシュー丼",
+          "sourceUrl": "https://don.or.jp/don_project/%E6%9C%AD%E5%B9%8C%E8%BB%92-3/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
           "item": "チャン玉",
-          "price": "836円",
-          "cover": "../images/観光地/札幌軒.jpg",
-          "coverRole": "shop"
+          "sourceUrl": "https://www.ubereats.com/jp/store/%E6%9C%AD%E5%B9%8C%E8%BB%92-sapporoken/Tj9LHbjXR2SV8uVSmOHDOg",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
         },
         {
           "item": "餃子（6個）",
-          "price": "440円",
-          "cover": "../images/観光地/札幌軒.jpg",
-          "coverRole": "shop"
-        },
-        {
-          "item": "チャーシュー盛り（ハーフ）",
-          "price": "429円",
-          "cover": "../images/観光地/札幌軒.jpg",
-          "coverRole": "shop"
+          "sourceUrl": "https://www.ubereats.com/jp/store/%E6%9C%AD%E5%B9%8C%E8%BB%92-sapporoken/Tj9LHbjXR2SV8uVSmOHDOg",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
         }
       ],
       "menu_i18n": [
         {
-          "ja": "チャン玉（チャーハンの玉子包み）",
-          "zh": "蛋包炒饭（招牌）",
-          "en": "Chan-dama (egg-wrapped fried rice)",
-          "ko": "찬다마(볶음밥 오믈렛)"
+          "ja": "肉丼",
+          "zh": "猪肉盖饭",
+          "en": "Pork rice bowl",
+          "ko": "돼지고기 덮밥"
+        },
+        {
+          "ja": "ブーブー丼",
+          "zh": "猪肉叉烧双拼盖饭",
+          "en": "Mixed pork and chashu rice bowl",
+          "ko": "돼지고기·차슈 덮밥"
+        },
+        {
+          "ja": "チャーシュー丼",
+          "zh": "叉烧盖饭",
+          "en": "Chashu rice bowl",
+          "ko": "차슈 덮밥"
+        },
+        {
+          "ja": "チャン玉",
+          "zh": "煎蛋盖炒饭",
+          "en": "Fried rice topped with omelette",
+          "ko": "달걀부침 볶음밥"
         },
         {
           "ja": "餃子（6個）",
           "zh": "饺子（6个）",
-          "en": "Gyoza (6 pcs)",
+          "en": "Gyoza (6 pieces)",
           "ko": "군만두(6개)"
-        },
-        {
-          "ja": "チャーシュー盛り（ハーフ）",
-          "zh": "叉烧拼盘（半份）",
-          "en": "Char siu plate (half)",
-          "ko": "차슈 접시(하프)"
         }
-      ]
+      ],
+      "tourismType": "shop"
     },
     {
       "name": "喫茶 蔵",
