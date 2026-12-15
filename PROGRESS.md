@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-16 — 上野恩賜公園详情补全（PARTIAL）
+
+- 依据東京都建設局官方公园介绍 https://www.kensetsu.metro.tokyo.lg.jp/ja/jimusho/toubuk/ueno/kouenannai 、见所 https://www.kensetsu.metro.tokyo.lg.jp/ja/jimusho/toubuk/ueno/midokoro 、设施 https://www.kensetsu.metro.tokyo.lg.jp/jimusho/toubuk/ueno/sisetu 、交通 https://www.kensetsu.metro.tokyo.lg.jp/ja/jimusho/toubuk/ueno/access 、四季自然 https://www.kensetsu.metro.tokyo.lg.jp/ja/jimusho/toubuk/ueno/midokoro/shizen ，补全四语历史介绍、6项结构化见所、5项游览提示、四季推荐、费用区分及官方所在地。沿用原详情模板、主图、坐标及已审核边界；不为见所借用未确认照片，不在正文插入外链。canonical、HTTP compact、file:// 数据同步，500条中仅该景点变化；正式CI/CD、线上及主图目视待验。
+
 ## 2026-12-15 — CI/CD 门禁恢复与去重（PARTIAL）
 
 - 第二轮基线 `140624c`：上一轮 main 独立路线触发已消除，但后续七次 Pages 连续失败。恢复最新观光在线/离线生成包、宝可梦中心审计及已撤出黒猫舎的历史记录，原图 blob 归档在 docs/audits（不进入 Pages）。现役500，商家268，官方推荐147，未核验300，访问备注111。保留旧来源，未重新认定闭店。将生成产物、页面指纹及观光完整回归移至前置门禁；部署后在原串行锁内增加公开资源字节回读。隔离验证包、逐商家计数与历史媒体差分，JS 语法通过；完整 Git 检出、正式 CI/CD 与生产回读待验。未改 SQL、Edge、保护规则或授权。

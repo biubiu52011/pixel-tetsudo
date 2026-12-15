@@ -12425,20 +12425,22 @@
         139.774
       ],
       "dist": "0 min walk",
-      "desc": "桜の名所として名高い都立公園。博物館・美術館・動物園が集まる文化の杜。",
+      "desc": "上野の台地と不忍池に広がる都立公園。江戸時代には東叡山寛永寺の境内だった一帯が、1873年に日本最初期の公園の一つとなり、1924年に東京市へ下賜されたことから「恩賜」の名が付いた。園内には竹の台広場や桜並木、不忍池の水辺、歴史的な寺社や記念碑が点在する。周辺には国立西洋美術館、東京国立博物館、国立科学博物館、東京都美術館、東京文化会館、恩賜上野動物園などが集まり、自然散策と芸術・歴史を一度に楽しめる。",
       "tags": [
         "all",
         "park",
         "nature",
         "landmark"
       ],
-      "bestTime": "春（桜）",
+      "bestTime": "春（桜）・夏（蓮）・秋（紅葉）",
       "hours": "5:00～23:00",
-      "fee": "無料（公園）",
+      "fee": "無料（公園散策。動物園・美術館・博物館・ボート等は別途）",
       "tips": [
-        "春の桜並木が圧巻",
-        "上野動物園も隣接",
-        "不忍池のボートも"
+        "アクセス：JR上野駅から徒歩約2分、東京メトロ上野駅から約4分、京成上野駅から約1分、上野御徒町駅から約5分（公式アクセス案内の目安）。",
+        "開園時間は5:00～23:00。時間外は立入禁止。動物園・美術館などの開館時間とは異なる。",
+        "桜の季節は混雑しやすい。夏の不忍池の蓮は午前中の観賞がおすすめ。秋は紅葉の散策も楽しめる。",
+        "不忍池のボート場は有料。受付終了が営業終了より早く、季節や天候により利用時間が変わるため、当日の案内を確認。",
+        "散策は上野駅公園口から竹の台広場、歴史的な寺社を経て不忍池へ向かうルートがおすすめ。台地と池の間に高低差がある。"
       ],
       "name_i18n": {
         "ja": "上野恩賜公園",
@@ -12447,10 +12449,10 @@
         "ko": "우에노 공원"
       },
       "desc_i18n": {
-        "ja": "桜の名所として名高い都立公園。博物館・美術館・動物園が集まる文化の杜。",
-        "zh": "以樱花闻名的都立公园。博物馆、美术馆、动物园汇聚的文化之森。",
-        "en": "A park famous for cherry blossoms, and a cultural hub with museums and a zoo.",
-        "ko": "벚꽃 명소로 유명한 도립공원이에요. 박물관・미술관・동물원이 모인 문화의 숲이에요."
+        "ja": "上野の台地と不忍池に広がる都立公園。江戸時代には東叡山寛永寺の境内だった一帯が、1873年に日本最初期の公園の一つとなり、1924年に東京市へ下賜されたことから「恩賜」の名が付いた。園内には竹の台広場や桜並木、不忍池の水辺、歴史的な寺社や記念碑が点在する。周辺には国立西洋美術館、東京国立博物館、国立科学博物館、東京都美術館、東京文化会館、恩賜上野動物園などが集まり、自然散策と芸術・歴史を一度に楽しめる。",
+        "zh": "上野恩赐公园是横跨上野台地与不忍池的都立公园。江户时代这里曾是东叡山宽永寺的境内，1873年成为日本最早一批公园之一，1924年由皇室赐予东京市，因此得名“恩赐”。竹之台广场、樱花步道、不忍池水景、历史寺社与纪念碑分布其间，周边还汇集国立西洋美术馆、东京国立博物馆、国立科学博物馆、东京都美术馆、东京文化会馆和上野动物园等设施，是兼具自然散策、艺术与历史体验的文化区域。",
+        "en": "Ueno Park is a metropolitan park encompassing the Ueno plateau and Shinobazu Pond. Once part of the grounds of Kan'ei-ji Temple, it became one of Japan's earliest public parks in 1873 and acquired its imperial-gift name after being granted to Tokyo City in 1924. Its open spaces, cherry-lined paths, pond, historic religious sites and monuments are complemented by nearby institutions including the National Museum of Western Art, Tokyo National Museum, National Museum of Nature and Science, Tokyo Metropolitan Art Museum, Tokyo Bunka Kaikan and Ueno Zoo.",
+        "ko": "우에노 대지와 시노바즈 연못에 걸쳐 있는 도립공원이다. 에도 시대에는 도에이잔 간에이지의 경내였으며, 1873년 일본 최초기 공원 중 하나로 지정되었다. 1924년 도쿄시에 하사되면서 은사(恩賜)라는 이름이 붙었다. 다케노다이 광장, 벚꽃길, 연못, 역사적인 사찰·신사와 기념비가 있으며, 주변에는 국립서양미술관, 도쿄국립박물관, 국립과학박물관, 도쿄도미술관, 도쿄문화회관, 우에노동물원이 모여 있어 자연과 문화·역사를 함께 즐길 수 있다."
       },
       "hours_i18n": {
         "ja": "5:00～23:00",
@@ -12459,41 +12461,49 @@
         "ko": "5:00~23:00"
       },
       "fee_i18n": {
-        "ja": "無料（公園）",
-        "zh": "免费（公园）",
-        "en": "Free (park)",
-        "ko": "무료（공원）"
+        "ja": "無料（公園散策。動物園・美術館・博物館・ボート等は別途）",
+        "zh": "公园散策免费；动物园、美术馆、博物馆及划船等另计",
+        "en": "Free park access; zoo, museums, boating and other facilities have separate admission or charges",
+        "ko": "공원 산책 무료(동물원·미술관·박물관·보트 등 별도 요금)"
       },
       "bestTime_i18n": {
-        "ja": "春（桜）",
-        "zh": "春（樱花）",
-        "en": "Spring (cherry blossoms)",
-        "ko": "봄（벚꽃）"
+        "ja": "春（桜）・夏（蓮）・秋（紅葉）",
+        "zh": "春季（樱花）、夏季（荷花）、秋季（红叶）",
+        "en": "Spring (cherry blossoms), summer (lotus), autumn (foliage)",
+        "ko": "봄(벚꽃)·여름(연꽃)·가을(단풍)"
       },
       "tips_i18n": {
         "ja": [
-          "春の桜並木が圧巻",
-          "上野動物園も隣接",
-          "不忍池のボートも"
+          "アクセス：JR上野駅から徒歩約2分、東京メトロ上野駅から約4分、京成上野駅から約1分、上野御徒町駅から約5分（公式アクセス案内の目安）。",
+          "開園時間は5:00～23:00。時間外は立入禁止。動物園・美術館などの開館時間とは異なる。",
+          "桜の季節は混雑しやすい。夏の不忍池の蓮は午前中の観賞がおすすめ。秋は紅葉の散策も楽しめる。",
+          "不忍池のボート場は有料。受付終了が営業終了より早く、季節や天候により利用時間が変わるため、当日の案内を確認。",
+          "散策は上野駅公園口から竹の台広場、歴史的な寺社を経て不忍池へ向かうルートがおすすめ。台地と池の間に高低差がある。"
         ],
         "zh": [
-          "春天的樱花道壮观",
-          "上野动物园就在旁边",
-          "不忍池可划船"
+          "交通：JR上野站步行约2分钟、东京地铁上野站约4分钟、京成上野站约1分钟、上野御徒町站约5分钟（官方交通指引参考值）。",
+          "公园开放时间为5:00～23:00，其余时间禁止进入；动物园、美术馆等有各自的开放时间。",
+          "樱花季容易拥挤；夏季建议上午欣赏不忍池荷花，秋季可漫步赏红叶。",
+          "不忍池划船另行收费，售票截止早于营业结束，时间会随季节及天气变化，请确认当天公告。",
+          "推荐从上野站公园口出发，经竹之台广场和历史寺社前往不忍池；台地与池畔之间存在高低差。"
         ],
         "en": [
-          "Spectacular spring cherry blossoms",
-          "Ueno Zoo is adjacent",
-          "Row boats on Shinobazu Pond"
+          "Access: approximately 2 min from JR Ueno, 4 min from Tokyo Metro Ueno, 1 min from Keisei Ueno and 5 min from Ueno-okachimachi, per the official access guide.",
+          "The park is open 05:00–23:00; entry outside these hours is prohibited. Individual facilities have different hours.",
+          "Expect crowds during cherry blossom season. Mornings are recommended for summer lotus viewing; autumn offers foliage walks.",
+          "Boating at Shinobazu Pond is charged separately. Ticket sales end before closing and seasonal or weather-related changes may apply; check the day's information.",
+          "Suggested walk: Ueno Station Park Exit, Takenodai Square, historic temple or shrine sites, then Shinobazu Pond. There is an elevation difference between the plateau and pond."
         ],
         "ko": [
-          "봄 벚꽃길이 장관",
-          "우에노 동물원도 인접",
-          "시노부즈 연못 보트도"
+          "교통: 공식 안내 기준 JR 우에노역 약 2분, 도쿄메트로 우에노역 약 4분, 게이세이 우에노역 약 1분, 우에노오카치마치역 약 5분.",
+          "공원 개방 시간은 05:00~23:00이며 이외 시간에는 출입할 수 없다. 동물원·미술관 등의 운영 시간은 별도이다.",
+          "벚꽃철에는 혼잡할 수 있다. 여름 연꽃은 오전 감상을 추천하며 가을에는 단풍 산책도 좋다.",
+          "시노바즈 연못 보트는 유료이다. 발권은 영업 종료 전에 마감하며 계절과 날씨에 따라 달라지므로 당일 안내를 확인한다.",
+          "추천 산책은 우에노역 공원 출구에서 다케노다이 광장과 역사적인 사찰·신사를 거쳐 시노바즈 연못으로 가는 코스이다. 대지와 연못 사이에는 높이 차가 있다."
         ]
       },
       "image": "../images/観光地/上野恩賜公園.jpg",
-      "address": "東京都台東区上野公園5-20",
+      "address": "東京都台東区上野公園・池之端三丁目",
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -13744,7 +13754,165 @@
         ],
         "excludedPolygonApproxAreaM2": 104652,
         "areaMethod": "approximate local planar shoelace, not surveyed"
-      }
+      },
+      "highlights": [
+        {
+          "name": "竹の台広場・大噴水",
+          "name_i18n": {
+            "ja": "竹の台広場・大噴水",
+            "zh": "竹之台广场与大喷泉",
+            "en": "Takenodai Square and fountain",
+            "ko": "다케노다이 광장과 대분수"
+          },
+          "desc": "園の中心にある広場。文化施設への散策の起点になり、催しが行われることもある。",
+          "desc_i18n": {
+            "ja": "園の中心にある広場。文化施設への散策の起点になり、催しが行われることもある。",
+            "zh": "公园中央广场，是前往各文化设施的散策起点，也会举办活动。",
+            "en": "A central open square, useful as a starting point for cultural visits and sometimes used for events.",
+            "ko": "공원 중앙 광장으로 문화시설 산책의 출발점이며 행사도 열린다."
+          },
+          "location": "公園中央部",
+          "location_i18n": {
+            "ja": "公園中央部",
+            "zh": "公园中央",
+            "en": "Central park",
+            "ko": "공원 중앙부"
+          },
+          "sourceUrl": "https://www.kensetsu.metro.tokyo.lg.jp/jimusho/toubuk/ueno/sisetu",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "桜並木",
+          "name_i18n": {
+            "ja": "桜並木",
+            "zh": "樱花步道",
+            "en": "Cherry blossom paths",
+            "ko": "벚꽃길"
+          },
+          "desc": "早咲きの品種からソメイヨシノまで楽しめる。開花時期は天候により変わる。",
+          "desc_i18n": {
+            "ja": "早咲きの品種からソメイヨシノまで楽しめる。開花時期は天候により変わる。",
+            "zh": "从早开品种到染井吉野樱均可观赏，具体花期随天气变化。",
+            "en": "Early-flowering varieties and Somei-yoshino can be seen; bloom dates depend on weather.",
+            "ko": "일찍 피는 품종부터 소메이요시노까지 볼 수 있으며 개화 시기는 날씨에 따라 달라진다."
+          },
+          "location": "上野の台地",
+          "location_i18n": {
+            "ja": "上野の台地",
+            "zh": "上野台地",
+            "en": "Ueno plateau",
+            "ko": "우에노 대지"
+          },
+          "sourceUrl": "https://www.kensetsu.metro.tokyo.lg.jp/ja/jimusho/toubuk/ueno/midokoro/shizen",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "不忍池・不忍弁天堂",
+          "name_i18n": {
+            "ja": "不忍池・不忍弁天堂",
+            "zh": "不忍池与不忍辩天堂",
+            "en": "Shinobazu Pond and Bentendo",
+            "ko": "시노바즈 연못과 벤텐도"
+          },
+          "desc": "水辺の散歩や夏の蓮が楽しめる。池の中ほどに弁財天を祀る八角形のお堂があり、1958年に再建された。",
+          "desc_i18n": {
+            "ja": "水辺の散歩や夏の蓮が楽しめる。池の中ほどに弁財天を祀る八角形のお堂があり、1958年に再建された。",
+            "zh": "可沿水边散步并欣赏夏季荷花。池中的八角形辩天堂供奉辩财天，现有建筑于1958年重建。",
+            "en": "Enjoy waterside walks and summer lotus flowers. The octagonal hall dedicated to Benzaiten was rebuilt in 1958.",
+            "ko": "물가 산책과 여름 연꽃을 즐길 수 있다. 벤자이텐을 모신 팔각형 불당은 1958년에 재건되었다."
+          },
+          "location": "公園南西側",
+          "location_i18n": {
+            "ja": "公園南西側",
+            "zh": "公园西南侧",
+            "en": "Southwest side",
+            "ko": "공원 남서쪽"
+          },
+          "sourceUrl": "https://www.kensetsu.metro.tokyo.lg.jp/ja/jimusho/toubuk/ueno/midokoro",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "西郷隆盛像・清水観音堂",
+          "name_i18n": {
+            "ja": "西郷隆盛像・清水観音堂",
+            "zh": "西乡隆盛像与清水观音堂",
+            "en": "Saigo Takamori statue and Kiyomizu Kannon-do",
+            "ko": "사이고 다카모리 동상과 기요미즈 관음당"
+          },
+          "desc": "明治維新ゆかりの銅像と、京都の清水寺を模した1631年創建の観音堂を巡る歴史散策。",
+          "desc_i18n": {
+            "ja": "明治維新ゆかりの銅像と、京都の清水寺を模した1631年創建の観音堂を巡る歴史散策。",
+            "zh": "可探访与明治维新有关的西乡铜像，以及1631年仿京都清水寺建造的观音堂。",
+            "en": "A historical walk linking a Meiji Restoration monument and the Kannon hall founded in 1631 on the model of Kyoto's Kiyomizu-dera.",
+            "ko": "메이지유신과 관련된 동상과 교토 기요미즈데라를 본떠 1631년에 세운 관음당을 둘러볼 수 있다."
+          },
+          "location": "公園南側",
+          "location_i18n": {
+            "ja": "公園南側",
+            "zh": "公园南侧",
+            "en": "South side",
+            "ko": "공원 남쪽"
+          },
+          "sourceUrl": "https://www.kensetsu.metro.tokyo.lg.jp/ja/jimusho/toubuk/ueno/midokoro",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "国立西洋美術館・博物館エリア",
+          "name_i18n": {
+            "ja": "国立西洋美術館・博物館エリア",
+            "zh": "国立西洋美术馆与博物馆区域",
+            "en": "National Museum of Western Art and museum district",
+            "ko": "국립서양미술관과 박물관 구역"
+          },
+          "desc": "美術・科学・歴史の施設が集まる。各施設の展示、休館日、料金は個別に確認する必要がある。",
+          "desc_i18n": {
+            "ja": "美術・科学・歴史の施設が集まる。各施設の展示、休館日、料金は個別に確認する必要がある。",
+            "zh": "艺术、科学及历史文化设施集中分布，各馆的展览、闭馆日和门票须分别确认。",
+            "en": "Art, science and history institutions are clustered here; check exhibitions, closing days and admission separately.",
+            "ko": "미술·과학·역사 시설이 모여 있으며 전시, 휴관일, 요금은 기관별로 확인해야 한다."
+          },
+          "location": "台地北側・上野駅公園口周辺",
+          "location_i18n": {
+            "ja": "台地北側・上野駅公園口周辺",
+            "zh": "台地北侧及上野站公园口附近",
+            "en": "Northern plateau and Ueno Station Park Exit area",
+            "ko": "대지 북쪽·우에노역 공원 출구 주변"
+          },
+          "sourceUrl": "https://www.kensetsu.metro.tokyo.lg.jp/jimusho/toubuk/ueno/sisetu",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "恩賜上野動物園",
+          "name_i18n": {
+            "ja": "恩賜上野動物園",
+            "zh": "上野动物园",
+            "en": "Ueno Zoo",
+            "ko": "우에노동물원"
+          },
+          "desc": "上野の台地と不忍池側に園舎が広がる動物園。公園とは別に入園券が必要で、開園日や入園時間も異なる。",
+          "desc_i18n": {
+            "ja": "上野の台地と不忍池側に園舎が広がる動物園。公園とは別に入園券が必要で、開園日や入園時間も異なる。",
+            "zh": "动物园分布于上野台地及不忍池一侧，须另购门票，开放日及入园时间与公园不同。",
+            "en": "The zoo extends across the plateau and pond-side area, with separate tickets and opening schedules from the public park.",
+            "ko": "대지와 연못 쪽에 걸쳐 있는 동물원으로 공원과 별도의 입장권 및 운영 일정이 적용된다."
+          },
+          "location": "公園西側",
+          "location_i18n": {
+            "ja": "公園西側",
+            "zh": "公园西侧",
+            "en": "West side",
+            "ko": "공원 서쪽"
+          },
+          "sourceUrl": "https://www.kensetsu.metro.tokyo.lg.jp/jimusho/toubuk/ueno/sisetu",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        }
+      ]
     },
     {
       "name": "お台場（ダイバーシティ東京）",
