@@ -14305,7 +14305,7 @@
         139.765789
       ],
       "dist": "JR日暮里駅 徒歩5分 / 千代田線千駄木駅 徒歩5分",
-      "desc": "昭和の風情が残る下町商店街。約60店舗が軒を連ね、食べ歩きグルメや猫スポットとして人気。夕暮れの夕焼けだんだんが有名。",
+      "desc": "谷中銀座商店街は、1945年頃に自然に形成された、東京の下町文化を今に伝える商店街です。約170mの通りに約60の店が並び、精肉店や惣菜店、菓子店、飲食店、日用品店など、地域の暮らしを支える個人商店が集まっています。現在は地元の買い物客に加え、谷中・根津・千駄木を巡る「谷根千散策」の観光客も訪れます。日暮里駅側の「夕やけだんだん」から商店街を見渡せるほか、周辺の寺院や路地と合わせて昔ながらの東京の街並みを楽しめます。",
       "tags": [
         "all",
         "shopping",
@@ -14313,12 +14313,12 @@
         "history"
       ],
       "bestTime": "昼〜夕方",
-      "hours": "店舗により異なる（多くは 10:00-18:00 前後）",
+      "hours": "営業時間・定休日は店舗により異なる",
       "fee": "無料（買物・飲食は実費）",
       "tips": [
-        "夕焼けだんだんは日没前がおすすめ",
-        "谷中ぎんざ名物の肉のサトウのメンチカツ",
-        "「谷根千」散策の中心"
+        "夕やけだんだんから商店街を見渡せる",
+        "惣菜や和菓子などの買い物を楽しめる",
+        "周辺の寺院や路地と合わせて散策するのがおすすめ"
       ],
       "name_i18n": {
         "ja": "谷中銀座商店街",
@@ -14327,16 +14327,16 @@
         "ko": "야나카 긴자 상점가"
       },
       "desc_i18n": {
-        "ja": "昭和の風情が残る下町商店街。約60店舗が軒を連ね、食べ歩きグルメや猫スポットとして人気。夕暮れの夕焼けだんだんが有名。",
-        "zh": "保留昭和风情的下町商店街，约60家店铺林立，是边走边吃与撸猫的人气地。",
-        "en": "A nostalgic Showa-era shopping street with about 60 shops, popular for street food and cat spotting.",
-        "ko": "쇼와 정취가 남은 하정 상점가. 약 60개 점포가 늘어서 있으며 먹거리와 고양이 명소로 인기."
+        "ja": "谷中銀座商店街は、1945年頃に自然に形成された、東京の下町文化を今に伝える商店街です。約170mの通りに約60の店が並び、精肉店や惣菜店、菓子店、飲食店、日用品店など、地域の暮らしを支える個人商店が集まっています。現在は地元の買い物客に加え、谷中・根津・千駄木を巡る「谷根千散策」の観光客も訪れます。日暮里駅側の「夕やけだんだん」から商店街を見渡せるほか、周辺の寺院や路地と合わせて昔ながらの東京の街並みを楽しめます。",
+        "zh": "谷中银座商店街约于1945年自然形成，是保留东京下町生活文化的传统商业街。全长约170米，沿街约有60家店铺，包括肉铺、熟食店、点心店、餐饮店和日用品店等，许多独立商铺至今仍服务周边居民。这里也是连接谷中、根津与千驮木的「谷根千」散步路线上的代表性景点。从日暮里站一侧的夕阳阶梯（夕やけだんだん）可以俯瞰商店街，还可结合附近的寺院和小巷，感受东京传统街区的日常生活。",
+        "en": "Yanaka Ginza emerged around 1945 and preserves the everyday culture of Tokyo’s traditional downtown neighborhoods. About 60 shops line its roughly 170-meter street, including independent butchers, prepared-food shops, confectioners, eateries and daily-goods stores serving local residents. It is also a popular stop on walks through Yanaka, Nezu and Sendagi, collectively known as Yanesen. The Yuyake Dandan steps on the Nippori Station side overlook the shopping street, and nearby temples and narrow lanes make it a rewarding area to explore on foot.",
+        "ko": "야나카 긴자 상점가는 1945년경 자연스럽게 형성되어 도쿄의 옛 서민 생활문화를 간직한 거리입니다. 약 170m의 거리에 정육점, 반찬 가게, 과자점, 음식점, 생활용품점 등 약 60개의 점포가 자리하며 지역 주민의 일상을 지원하는 개인 상점이 많습니다. 야나카·네즈·센다기를 잇는 ‘야네센’ 산책의 대표적인 명소이기도 합니다. 닛포리역 쪽의 유야케 단단 계단에서 상점가를 내려다볼 수 있으며, 주변 사찰과 골목을 함께 둘러보면 도쿄의 옛 거리 풍경을 즐길 수 있습니다."
       },
       "hours_i18n": {
-        "ja": "店舗により異なる（多くは 10:00-18:00 前後）",
-        "zh": "因店铺而异（多为10:00-18:00前后）",
-        "en": "Varies by shop (mostly around 10:00-18:00)",
-        "ko": "점포마다 상이（대부분 10:00-18:00 전후）"
+        "ja": "営業時間・定休日は店舗により異なる",
+        "zh": "营业时间及休息日因店铺而异",
+        "en": "Opening hours and closing days vary by shop",
+        "ko": "영업시간과 휴무일은 점포마다 다름"
       },
       "fee_i18n": {
         "ja": "無料（買物・飲食は実費）",
@@ -14352,24 +14352,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "夕焼けだんだんは日没前がおすすめ",
-          "谷中ぎんざ名物の肉のサトウのメンチカツ",
-          "「谷根千」散策の中心"
+          "夕やけだんだんから商店街を見渡せる",
+          "惣菜や和菓子などの買い物を楽しめる",
+          "周辺の寺院や路地と合わせて散策するのがおすすめ"
         ],
         "zh": [
-          "夕阳阶梯建议日落前前往",
-          "谷中银座名物肉之SATO炸肉饼",
-          "「谷根千」散步的中心"
+          "可从夕阳阶梯俯瞰商店街",
+          "适合选购熟食、日式点心等",
+          "推荐结合周边寺院及小巷散步"
         ],
         "en": [
-          "Visit Yuyake-dandan before sunset",
-          "Try the famous menchi-katsu at Niku no Sato",
-          "The heart of the \"Yanesen\" walking area"
+          "Look over the street from Yuyake Dandan",
+          "Browse prepared foods and Japanese sweets",
+          "Combine the visit with a walk through nearby temples and lanes"
         ],
         "ko": [
-          "석양 계단은 해지기 전 추천",
-          "야나카 긴자 명물 니쿠노사토의 멘치카츠",
-          "\"야네센\" 산책의 중심"
+          "유야케 단단에서 상점가를 내려다볼 수 있음",
+          "반찬과 일본 전통 과자 등을 구경하거나 구입하기 좋음",
+          "주변 사찰과 골목을 함께 산책하는 것을 추천"
         ]
       },
       "image": "../images/観光地/谷中銀座商店街.jpg",
