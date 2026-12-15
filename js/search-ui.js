@@ -616,8 +616,6 @@
         if(result) {
           options.forEach(function(r){r.timeOptions=timeOptions;});
           this.loadRouteOptions(options,t,timeOptions,this._renderGeneration);
-          if(window.SearchHistory && window.SearchHistory.saveToHistory)
-            window.SearchHistory.saveToHistory(from,to,result);
         } else if(this.resultsDiv) {
           this.resultsDiv.innerHTML='<div class="search-error" role="alert">'+
             window.escapeHtml(t('search.no_results'))+'</div>';
@@ -702,10 +700,11 @@
         var mode=timeOptions.routeMode||self.currentMode,arrive=timeOptions.mode==='arrive',conditions=timeOptions.conditions;
         var api=window.RouteSearch,strictPaid=conditions&&conditions.allowPaidTrains===false;
         entries=entries.filter(function(e){
+          // A topology path or an independently matched leg is not a journey.
+          if(!e.schedule||e.schedule.complete!==true)return false;
           if(api&&api.routeAllowed&&!api.routeAllowed(e.route,conditions))return false;
-          // A topology-only fallback cannot certify the paid-train exclusion.
-          if(strictPaid&&(!e.schedule.complete||e.schedule.serviceDateVerified!==true))return false;
-          return !e.schedule.complete||!api||!api.trainAllowed||e.route.routeSegments.every(function(seg,i){
+          if(strictPaid&&e.schedule.serviceDateVerified!==true)return false;
+          return !api||!api.trainAllowed||e.route.routeSegments.every(function(seg,i){
             return seg.type!=='ride'||api.trainAllowed(seg,(e.schedule.times||{})[i],conditions);
           });
         });
@@ -726,6 +725,10 @@
         self.lastRouteOptions=visible;
         self.lastRouteResult=visible[0]&&visible[0].route||null;
         self.renderRouteOptionList(visible,t,generation);
+        if(self.lastRouteResult&&window.SearchHistory&&window.SearchHistory.saveToHistory){
+          var path=self.lastRouteResult.path;
+          if(path&&path.length)window.SearchHistory.saveToHistory(path[0],path[path.length-1],self.lastRouteResult);
+        }
         return visible;
       }).catch(function(){
         if(generation===self._renderGeneration && self.resultsDiv)
@@ -738,6 +741,7 @@
     renderRouteOptionList: function(entries,t,generation) {
       if(!this.resultsDiv||generation!==this._renderGeneration)return;
       var self=this,mode=this.currentMode,container=this.resultsDiv;
+      entries=(entries||[]).filter(function(e){return e.schedule&&e.schedule.complete===true;});
       container.replaceChildren();
       var toolbar=document.createElement('div');
       toolbar.className='journey-options-toolbar';
@@ -756,11 +760,16 @@
           self.performSearch();
         });
       });
-      var labels={ja:['経路','件の候補','時刻表一致','経路のみ・接続未確認','到着時刻未確認'],
-        zh:['方案','个候选','班次已匹配','仅线路路径·接续未确认','到达时刻未确认'],
-        en:['Route','options','Timetable matched','Route only · connection unconfirmed','Arrival time unavailable'],
-        ko:['경로','개 후보','시간표 확인','경로만 · 환승 미확인','도착 시각 미확인']}[window.currentLang]||
-        ['Route','options','Timetable matched','Route only · connection unconfirmed','Arrival time unavailable'];
+      if(!entries.length){
+        var empty=document.createElement('div');
+        empty.className='search-error';
+        empty.setAttribute('role','alert');
+        empty.textContent=t('search.no_results');
+        container.appendChild(empty);
+        return;
+      }
+      var labels={ja:['経路','件の候補'],zh:['方案','个候选'],
+        en:['Route','options'],ko:['경로','개 후보']}[window.currentLang]||['Route','options'];
       var count=document.createElement('p');
       count.className='journey-options-count';
       count.textContent=entries.length+' '+labels[1];
@@ -823,6 +832,14 @@
       var view=mount||this.resultsDiv;
       if(!view)return;
       var renderGeneration=this._renderGeneration||0;
+      // All public result cards must pass the same connection gate.
+      if(!precomputedSchedule&&!mount){
+        return this.loadRouteOptions([result],t,result.timeOptions||{routeMode:this.currentMode},this._renderGeneration);
+      }
+      if(!precomputedSchedule||precomputedSchedule.complete!==true){
+        view.replaceChildren();
+        return;
+      }
       var lang = window.currentLang || 'ja';
       var dur = result.durationMin || 0;
       var transfers = 0;
@@ -981,6 +998,7 @@
           window.RouteTimetable.enrichSegments(result.routeSegments, result.timeOptions);
         _schedulePromise.then(function(res) {
           if (!view || renderGeneration!==_rtSelf._renderGeneration) return;
+          if(!res||res.complete!==true){view.replaceChildren();return;}
           // Recalculate reserved-seat fare only from the matched train.
           try {
             var fareNode=view.querySelector('.journey-fare');
@@ -1002,8 +1020,8 @@
           var notice=view.querySelector('.journey-schedule');
           if(notice) {
             var exactArrival=res&&res.complete&&res.arrivalClockConfirmed===true;
-            var statusLabels={ja:['経路のみ（接続未確認）','参考時刻','到着時刻未確認'],zh:['仅路线（接续未确认）','参考时刻','到达时刻未确认'],en:['Route only · connection unconfirmed','Reference times','Arrival time unavailable'],ko:['경로만 · 환승 미확인','참고 시각','도착 시각 미확인']}[lang]||['Route only · connection unconfirmed','Reference times','Arrival time unavailable'];
-            var statusText=!res||!res.complete?statusLabels[0]:res.serviceDateVerified!==true?statusLabels[1]:!exactArrival?statusLabels[2]:'';
+            var statusLabels={ja:['参考時刻','到着時刻未確認'],zh:['参考时刻','到达时刻未确认'],en:['Reference times','Arrival time unavailable'],ko:['참고 시각','도착 시각 미확인']}[lang]||['Reference times','Arrival time unavailable'];
+            var statusText=res.serviceDateVerified!==true?statusLabels[0]:!exactArrival?statusLabels[1]:'';
             // Keep aggregate clocks only when endpoint walking makes them differ from train clocks.
             if(exactArrival&&segs.some(function(seg){return seg.endpointWalk;})){
               statusText=(statusText?statusText+' · ':'')+res.departure+' → '+res.arrival;
@@ -1148,57 +1166,11 @@
             var txCount = view.querySelector('.journey-transfers');
             if (txCount) txCount.textContent = (transfers + _dg.length) + ' ' + t('search_result.transfer_count');
           }
-          // Static best path may have no trains on the selected date.
-          // Look for alternate valid itineraries; do not invent platform/time
-          // data or label an unverified route as a booked connection.
-          if ((!res || !res.complete) && !_precomputedSchedule && !compact &&
-              window.RouteSearch && window.RouteSearch.findRouteCandidates) {
-            var alternatives=window.RouteSearch.findRouteCandidates(
-              result.path[0],result.path[result.path.length-1],
-              _rtSelf.currentMode,6,result.timeOptions&&result.timeOptions.conditions).slice(1);
-            if (alternatives.length) {
-              Promise.all(alternatives.map(function(candidate){
-                return window.RouteTimetable.enrichSegments(candidate.routeSegments,result.timeOptions)
-                  .then(function(schedule){return {route:candidate,schedule:schedule};})
-                  .catch(function(){return null;});
-              })).then(function(reports) {
-                if (renderGeneration!==_rtSelf._renderGeneration) return;
-                var matched=reports.filter(function(item){return item && item.schedule.complete;});
-                if(_rtSelf.currentMode==='combo')annotateRecommendationCosts(matched);
-                if(_rtSelf.currentMode==='fare')annotateFares(matched);
-                matched.sort(function(a,b){
-                  return compareJourneys(a,b,_rtSelf.currentMode,result.timeOptions&&result.timeOptions.mode==='arrive',result.timeOptions&&result.timeOptions.conditions);
-                });
-                if (!matched.length) return;
-                var chosen=matched[0].route;
-                chosen.timeOptions=result.timeOptions;
-                _rtSelf.renderResults(chosen,t,matched[0].schedule);
-                _rtSelf.lastRouteResult=chosen;
-                if (window.SearchHistory && window.SearchHistory.saveToHistory)
-                  window.SearchHistory.saveToHistory(chosen.path[0],chosen.path[chosen.path.length-1],chosen);
-              }).catch(function(){});
-            }
-          }
-        }).catch(function(){
-          if(renderGeneration===_rtSelf._renderGeneration){
-            var notice=view.querySelector('.journey-schedule');
-            if(notice) {
-              notice.textContent=({ja:'経路のみ（接続未確認）',zh:'仅路线（接续未确认）',en:'Route only · connection unconfirmed',ko:'경로만 · 환승 미확인'}[lang]||'Route only · connection unconfirmed');
-              notice.dataset.scheduleStatus='unconfirmed';
-              notice.hidden=false;
-              notice.classList.toggle('hidden',false);
-            }
-            segs.forEach(function(seg,idx){
-              if(!seg||seg.type!=='transfer'||seg.endpointWalk)return;
-              var card=view.querySelector('[data-tx-idx="'+idx+'"]');
-              if(!card)return;
-              card.dataset.connectionStatus='unconfirmed';
-              card.classList.remove('journey-transfer--through');
-              var label=card.querySelector('.journey-transfer-text');
-              if(label){label.classList.remove('journey-transfer-text--through');label.textContent=t('search_result.transfer');}
-            });
-          }
+        }).catch(function(err){
+          if(renderGeneration!==_rtSelf._renderGeneration)return;
+          console.warn('[SearchUI] journey rendering failed',err);
         });
+
       }
       // 模式标签切换：使用新模式重新搜索（在 innerHTML 提交后绑定）。
       var _self = this;

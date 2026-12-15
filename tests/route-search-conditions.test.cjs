@@ -52,3 +52,26 @@ test('paid-train restriction applies before timetable selection on shared tracks
  const result=await t.enrichSegments([ride('Odakyu')],{...options,conditions:{allowPaidTrains:false}});
  assert.equal(result.complete,true);assert.equal(result.arrival,'12:25');
 });
+
+test('only complete connections enter the passenger result list; missing sources do not create fallback routes',async()=>{
+ const w=setup(),u=w.SearchUI;
+ const a={path:['O','D'],routeSegments:[ride('Odakyu')]},b={path:['O','D'],routeSegments:[ride('Keio')]};
+ w.RouteSearch.findRouteCandidates=()=>[a,b];w.RouteSearch.findDirectServiceCandidates=()=>[];
+ w.RouteSearch.expandThroughServiceCandidates=()=>[];
+ const history=[],renders=[];
+ w.SearchHistory={saveToHistory:(from,to,r)=>history.push(r)};
+ u.resultsDiv={};u._renderGeneration=1;u.currentMode='combo';
+ u.renderRouteOptionList=(entries)=>renders.push(entries);
+ const opt={routeMode:'combo',mode:'depart'};
+ w.RouteTimetable.enrichSegments=async segs=>({complete:segs[0].lineId==='Keio',serviceDateVerified:true,arrivalClockConfirmed:true});
+ const first=await u.loadRouteOptions([a,b],x=>x,opt,1);
+ assert.equal(first.length,1);assert.equal(first[0].route,b);
+ assert.equal(history.length,1);assert.equal(history[0],b);
+ w.RouteTimetable.enrichSegments=async()=>({complete:false});
+ const second=await u.loadRouteOptions([a,b],x=>x,opt,1);
+ assert.equal(second.length,0);assert.equal(u.lastRouteResult,null);assert.equal(renders.at(-1).length,0);
+ assert.equal(history.length,1);
+ w.RouteTimetable.enrichSegments=async()=>{throw Error('offline');};
+ const third=await u.loadRouteOptions([a,b],x=>x,opt,1);
+ assert.equal(third.length,0);assert.equal(history.length,1);
+});
