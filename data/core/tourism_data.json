@@ -933,7 +933,7 @@
         139.71845
       ],
       "dist": "12 min walk",
-      "desc": "池袋のランドマーク的存在。ショッピングモールに水族館、展望台、ナンジャタウンまで入っていて、一日中いても飽きない。",
+      "desc": "1978年に開業した東池袋の大規模複合施設。旧巣鴨刑務所・東京拘置所の跡地を再開発し、当時国内最高層だった高さ約240mのサンシャイン60を中心に、商業・業務・文化施設を一体的に整備した。\n\n現在は五つの建物で構成され、専門店街アルパとALTAでは買い物や食事を楽しめる。ワールドインポートマートビルには屋上の水族館とプラネタリウム、屋内テーマパークがあり、サンシャイン60の最上階からは東京の街並みを見渡せる。文化会館ビルには劇場、博物館、展示ホールがある。\n\nアルパの噴水広場は音楽や作品関連の催事にも使われ、ポケモンセンターなどのキャラクターショップとともに池袋のファン文化を支えている。乙女ロードと合わせて散策するのにも適している。地下通路から東池袋駅へアクセスできる。",
       "tags": [
         "all",
         "mall",
@@ -941,12 +941,12 @@
         "landmark"
       ],
       "image": "../images/観光地/サンシャインシティ (Sunshine City).jpg",
-      "hours": "施設により異なる（概ね10:00～22:00）",
-      "fee": "無料（入場）、各施設別途料金",
+      "hours": "アルパ物販10:00～20:00・飲食11:00～22:00／ALTA物販11:00～20:00／展望台11:00～21:00／水族館・その他施設は季節・施設別",
+      "fee": "共用商業エリア無料（水族館・展望台・劇場などは別料金）",
       "tips": [
-        "池袋のランドマーク",
-        "水族館・展望台は別途料金",
-        "休日は混雑するので早めに"
+        "水族館・展望台などは事前に営業日とチケットを確認",
+        "東池袋駅から地下連絡通路を利用可能",
+        "展覧会・イベントは会場と開催時間を確認"
       ],
       "name_i18n": {
         "ja": "サンシャインシティ",
@@ -955,46 +955,514 @@
         "ko": "선샤인 시티"
       },
       "desc_i18n": {
-        "ja": "池袋のランドマーク的存在。ショッピングモールに水族館、展望台、ナンジャタウンまで入っていて、一日中いても飽きない。",
-        "zh": "池袋的地标级存在。商场、水族馆、展望台、NAMJATOWN全都在里面，待一整天也不会腻。",
-        "en": "Ikebukuros landmark. Houses a shopping mall, aquarium, observation deck, and Namjatown — you wont get bored even spending a whole day here.",
-        "ko": "이케부쿠로의 랜드마크. 쇼핑몰에 수족관, 전망대, 남쟈타운까지 다 들어있어 하루 종일 있어도 안 질려요."
+        "ja": "1978年に開業した東池袋の大規模複合施設。旧巣鴨刑務所・東京拘置所の跡地を再開発し、当時国内最高層だった高さ約240mのサンシャイン60を中心に、商業・業務・文化施設を一体的に整備した。\n\n現在は五つの建物で構成され、専門店街アルパとALTAでは買い物や食事を楽しめる。ワールドインポートマートビルには屋上の水族館とプラネタリウム、屋内テーマパークがあり、サンシャイン60の最上階からは東京の街並みを見渡せる。文化会館ビルには劇場、博物館、展示ホールがある。\n\nアルパの噴水広場は音楽や作品関連の催事にも使われ、ポケモンセンターなどのキャラクターショップとともに池袋のファン文化を支えている。乙女ロードと合わせて散策するのにも適している。地下通路から東池袋駅へアクセスできる。",
+        "zh": "1978年开业的东池袋大型综合开发设施，利用原巢鸭监狱及东京拘置所旧址进行再开发，以当时日本最高、约240米高的Sunshine 60为核心，整合商业、办公及文化功能。\n\n如今由五座建筑组成。ALPA和ALTA提供购物餐饮；World Import Mart大楼设有屋顶水族馆、天象馆及室内主题乐园；Sunshine 60顶层可俯瞰东京。文化会馆大楼设有剧场、博物馆及展览厅。\n\nALPA喷泉广场经常举办音乐及作品主题活动，与宝可梦中心等角色商店共同构成池袋粉丝文化的重要组成部分，适合与乙女路一同游览。地下通道可通往东池袋站。",
+        "en": "Opened in 1978, this large mixed-use development in Higashi-Ikebukuro occupies the former Sugamo Prison and Tokyo Detention House site. Its roughly 240-metre Sunshine 60 tower was Japan's tallest building when completed, anchoring a complex of commercial, office and cultural spaces.\n\nThe five-building complex offers shopping and dining at ALPA and ALTA, a rooftop aquarium and planetarium and indoor amusement attractions in the World Import Mart Building, panoramic views from Sunshine 60, and a theatre, museum and exhibition halls in the Culture Hall Building.\n\nALPA's fountain plaza hosts music and franchise-related events. Character shops including the Pokémon Center make the complex part of Ikebukuro's fan culture, conveniently combined with Otome Road. An underground passage connects to Higashi-Ikebukuro Station.",
+        "ko": "1978년 개장한 히가시이케부쿠로의 대규모 복합시설이다. 옛 스가모 형무소와 도쿄 구치소 부지를 재개발해 당시 일본에서 가장 높았던 약 240m의 선샤인60을 중심으로 상업·업무·문화 시설을 조성했다.\n\n현재 다섯 건물로 구성되며 알파와 알타에서 쇼핑과 식사를 즐길 수 있다. 월드 임포트 마트 빌딩에는 옥상 수족관과 플라네타륨, 실내 테마파크가 있고 선샤인60 최상층에서는 도쿄 시내를 조망할 수 있다. 문화회관 빌딩에는 극장·박물관·전시홀이 있다.\n\n알파 분수광장에서는 음악과 작품 관련 행사가 열리며 포켓몬센터 등 캐릭터 매장과 함께 이케부쿠로의 팬 문화를 형성한다. 오토메 로드와 함께 둘러보기 좋으며 지하 통로로 히가시이케부쿠로역에 연결된다."
       },
       "hours_i18n": {
-        "ja": "施設により異なる（概ね10:00～22:00）",
-        "zh": "因设施而异（大致10:00～22:00）",
-        "en": "Varies by facility（approximately10:00～22:00）",
-        "ko": "시설마다 상이（대략10:00～22:00）"
+        "ja": "アルパ物販10:00～20:00・飲食11:00～22:00／ALTA物販11:00～20:00／展望台11:00～21:00／水族館・その他施設は季節・施設別",
+        "zh": "ALPA购物10:00～20:00、餐饮11:00～22:00／ALTA购物11:00～20:00／展望台11:00～21:00／水族馆等依季节及设施而异",
+        "en": "ALPA shops 10:00–20:00, dining 11:00–22:00 / ALTA shops 11:00–20:00 / Observatory 11:00–21:00 / Other hours vary",
+        "ko": "알파 쇼핑 10:00~20:00·식당 11:00~22:00 / 알타 쇼핑 11:00~20:00 / 전망대 11:00~21:00 / 기타 시설별·계절별 상이"
       },
       "fee_i18n": {
-        "ja": "無料（入場）、各施設別途料金",
-        "zh": "免费（入场）、各设施另行收费",
-        "en": "Free（Admission）、Separate fees per facility",
-        "ko": "무료（입장）、시설별 별도 요금"
+        "ja": "共用商業エリア無料（水族館・展望台・劇場などは別料金）",
+        "zh": "公共商业区免费（水族馆、展望台、剧场等另收费）",
+        "en": "Free public shopping areas; aquarium, observatory, theatre etc. separately ticketed",
+        "ko": "공용 상업 구역 무료 (수족관·전망대·극장 등 별도 요금)"
       },
       "tips_i18n": {
         "ja": [
-          "池袋のランドマーク",
-          "水族館・展望台は別途料金",
-          "休日は混雑するので早めに"
+          "水族館・展望台などは事前に営業日とチケットを確認",
+          "東池袋駅から地下連絡通路を利用可能",
+          "展覧会・イベントは会場と開催時間を確認"
         ],
         "zh": [
-          "池袋的地标",
-          "水族馆、展望台另行收费",
-          "假日拥挤请尽早前往"
+          "水族馆及展望台等请提前确认开放日期及门票",
+          "可经地下通道前往东池袋站",
+          "展览活动请确认场地及时间"
         ],
         "en": [
-          "Ikebukuro landmark",
-          "Aquarium and observation deck require separate fees",
-          "Crowded on holidays, go early"
+          "Check attraction opening dates and tickets in advance",
+          "Underground access to Higashi-Ikebukuro Station",
+          "Check event venues and schedules"
         ],
         "ko": [
-          "이케부쿠로 랜드마크",
-          "수족관·전망대 별도 요금",
-          "휴일은 혼잡하니 일찍 가기"
+          "수족관·전망대 운영일과 입장권 사전 확인",
+          "히가시이케부쿠로역 지하 통로 이용 가능",
+          "전시·행사 장소와 시간 확인"
         ]
       },
-      "address": "東京都豊島区東池袋3-1"
+      "address": "東京都豊島区東池袋3-1",
+      "floorGuideBuildings": [
+        {
+          "name": "サンシャイン60ビル",
+          "name_i18n": {
+            "ja": "サンシャイン60ビル",
+            "zh": "Sunshine 60大楼",
+            "en": "Sunshine 60 Building",
+            "ko": "선샤인60 빌딩"
+          },
+          "floorGuide": [
+            {
+              "floor": "60F",
+              "name": "てんぼうパーク",
+              "name_i18n": {
+                "ja": "てんぼうパーク",
+                "zh": "展望公园",
+                "en": "Tenbou Park",
+                "ko": "전망 파크"
+              },
+              "desc": "展望台",
+              "desc_i18n": {
+                "ja": "展望台",
+                "zh": "城市观景台",
+                "en": "Observation deck",
+                "ko": "전망대"
+              }
+            },
+            {
+              "floor": "59F",
+              "name": "スカイレストラン",
+              "name_i18n": {
+                "ja": "スカイレストラン",
+                "zh": "高空餐厅",
+                "en": "Sky restaurants",
+                "ko": "스카이 레스토랑"
+              },
+              "desc": "眺望を楽しむ飲食店",
+              "desc_i18n": {
+                "ja": "眺望を楽しむ飲食店",
+                "zh": "景观餐饮",
+                "en": "Dining with city views",
+                "ko": "전망 식당"
+              }
+            },
+            {
+              "floor": "58F",
+              "name": "スカイレストラン",
+              "name_i18n": {
+                "ja": "スカイレストラン",
+                "zh": "高空餐厅",
+                "en": "Sky restaurants",
+                "ko": "스카이 레스토랑"
+              },
+              "desc": "眺望を楽しむ飲食店",
+              "desc_i18n": {
+                "ja": "眺望を楽しむ飲食店",
+                "zh": "景观餐饮",
+                "en": "Dining with city views",
+                "ko": "전망 식당"
+              }
+            },
+            {
+              "floor": "1F",
+              "name": "オフィスロビー",
+              "name_i18n": {
+                "ja": "オフィスロビー",
+                "zh": "办公楼大厅",
+                "en": "Office lobby",
+                "ko": "오피스 로비"
+              },
+              "desc": "ビル入口",
+              "desc_i18n": {
+                "ja": "ビル入口",
+                "zh": "大楼入口",
+                "en": "Building entrance",
+                "ko": "빌딩 입구"
+              }
+            }
+          ],
+          "facilities": []
+        },
+        {
+          "name": "ワールドインポートマートビル",
+          "name_i18n": {
+            "ja": "ワールドインポートマートビル",
+            "zh": "World Import Mart大楼",
+            "en": "World Import Mart Building",
+            "ko": "월드 임포트 마트 빌딩"
+          },
+          "floorGuide": [
+            {
+              "floor": "RF",
+              "name": "水族館・満天",
+              "name_i18n": {
+                "ja": "水族館・満天",
+                "zh": "水族馆及满天天象馆",
+                "en": "Aquarium & Manten planetarium",
+                "ko": "수족관·만텐 플라네타륨"
+              },
+              "desc": "屋上（10F）の有料施設",
+              "desc_i18n": {
+                "ja": "屋上（10F）の有料施設",
+                "zh": "屋顶（10层）收费设施",
+                "en": "Ticketed rooftop attractions (10F)",
+                "ko": "옥상(10층) 유료 시설"
+              }
+            },
+            {
+              "floor": "5F",
+              "name": "パスポートセンター・会議室",
+              "name_i18n": {
+                "ja": "パスポートセンター・会議室",
+                "zh": "护照中心及会议室",
+                "en": "Passport centre & meeting rooms",
+                "ko": "여권센터·회의실"
+              },
+              "desc": "行政・ビジネス施設",
+              "desc_i18n": {
+                "ja": "行政・ビジネス施設",
+                "zh": "行政及商务设施",
+                "en": "Administrative and business services",
+                "ko": "행정·비즈니스 시설"
+              }
+            },
+            {
+              "floor": "4F",
+              "name": "展示ホールA",
+              "name_i18n": {
+                "ja": "展示ホールA",
+                "zh": "展览厅A",
+                "en": "Exhibition Hall A",
+                "ko": "전시홀 A"
+              },
+              "desc": "展示会・催事",
+              "desc_i18n": {
+                "ja": "展示会・催事",
+                "zh": "展会及活动",
+                "en": "Exhibitions and events",
+                "ko": "전시회·행사"
+              }
+            },
+            {
+              "floor": "3F",
+              "name": "バンダイナムコ関連ショップ",
+              "name_i18n": {
+                "ja": "バンダイナムコ関連ショップ",
+                "zh": "万代南梦宫相关店铺",
+                "en": "Bandai Namco shops",
+                "ko": "반다이남코 관련 매장"
+              },
+              "desc": "ガシャポン・一番くじ",
+              "desc_i18n": {
+                "ja": "ガシャポン・一番くじ",
+                "zh": "扭蛋及一番赏",
+                "en": "Capsule toys and Ichibankuji",
+                "ko": "가샤폰·이치방쿠지"
+              }
+            },
+            {
+              "floor": "2F",
+              "name": "NAMJATOWN",
+              "name_i18n": {
+                "ja": "NAMJATOWN",
+                "zh": "NAMJATOWN主题乐园",
+                "en": "NAMJATOWN",
+                "ko": "남쟈타운"
+              },
+              "desc": "屋内テーマパーク",
+              "desc_i18n": {
+                "ja": "屋内テーマパーク",
+                "zh": "室内主题乐园",
+                "en": "Indoor theme park",
+                "ko": "실내 테마파크"
+              }
+            },
+            {
+              "floor": "1F",
+              "name": "ALTA",
+              "name_i18n": {
+                "ja": "ALTA",
+                "zh": "ALTA购物区",
+                "en": "ALTA",
+                "ko": "알타"
+              },
+              "desc": "ファッション・雑貨・飲食",
+              "desc_i18n": {
+                "ja": "ファッション・雑貨・飲食",
+                "zh": "服饰、杂货及餐饮",
+                "en": "Fashion, goods and dining",
+                "ko": "패션·잡화·식음료"
+              }
+            },
+            {
+              "floor": "B1F",
+              "name": "ALTA",
+              "name_i18n": {
+                "ja": "ALTA",
+                "zh": "ALTA购物区",
+                "en": "ALTA",
+                "ko": "알타"
+              },
+              "desc": "ファッション・雑貨・飲食",
+              "desc_i18n": {
+                "ja": "ファッション・雑貨・飲食",
+                "zh": "服饰、杂货及餐饮",
+                "en": "Fashion, goods and dining",
+                "ko": "패션·잡화·식음료"
+              }
+            }
+          ],
+          "facilities": [
+            {
+              "type": "locker",
+              "floors": [
+                "4F",
+                "RF"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "専門店街アルパ",
+          "name_i18n": {
+            "ja": "専門店街アルパ",
+            "zh": "ALPA专门店街",
+            "en": "ALPA shopping mall",
+            "ko": "알파 전문점가"
+          },
+          "floorGuide": [
+            {
+              "floor": "3F",
+              "name": "レストラン",
+              "name_i18n": {
+                "ja": "レストラン",
+                "zh": "餐厅",
+                "en": "Restaurants",
+                "ko": "레스토랑"
+              },
+              "desc": "飲食店街",
+              "desc_i18n": {
+                "ja": "飲食店街",
+                "zh": "餐饮区",
+                "en": "Dining area",
+                "ko": "식당가"
+              }
+            },
+            {
+              "floor": "2F",
+              "name": "ショップ",
+              "name_i18n": {
+                "ja": "ショップ",
+                "zh": "购物区",
+                "en": "Shops",
+                "ko": "쇼핑"
+              },
+              "desc": "ポケモンセンターメガトウキョーなど",
+              "desc_i18n": {
+                "ja": "ポケモンセンターメガトウキョーなど",
+                "zh": "宝可梦中心等",
+                "en": "Pokémon Center Mega Tokyo and other shops",
+                "ko": "포켓몬센터 메가 도쿄 등"
+              }
+            },
+            {
+              "floor": "1F",
+              "name": "ショップ・飲食",
+              "name_i18n": {
+                "ja": "ショップ・飲食",
+                "zh": "购物及餐饮",
+                "en": "Shops & dining",
+                "ko": "쇼핑·식음료"
+              },
+              "desc": "ファッション・生活雑貨",
+              "desc_i18n": {
+                "ja": "ファッション・生活雑貨",
+                "zh": "服饰及生活杂货",
+                "en": "Fashion and lifestyle goods",
+                "ko": "패션·생활잡화"
+              }
+            },
+            {
+              "floor": "B1F",
+              "name": "ショップ・噴水広場",
+              "name_i18n": {
+                "ja": "ショップ・噴水広場",
+                "zh": "购物及喷泉广场",
+                "en": "Shops & fountain plaza",
+                "ko": "쇼핑·분수광장"
+              },
+              "desc": "イベント・飲食・地下連絡通路",
+              "desc_i18n": {
+                "ja": "イベント・飲食・地下連絡通路",
+                "zh": "活动、餐饮及地下通道",
+                "en": "Events, dining and underground passage",
+                "ko": "행사·식음료·지하 연결통로"
+              }
+            }
+          ],
+          "facilities": [
+            {
+              "type": "locker",
+              "floors": [
+                "B1F",
+                "1F"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "文化会館ビル",
+          "name_i18n": {
+            "ja": "文化会館ビル",
+            "zh": "文化会馆大楼",
+            "en": "Culture Hall Building",
+            "ko": "문화회관 빌딩"
+          },
+          "floorGuide": [
+            {
+              "floor": "7F",
+              "name": "古代オリエント博物館・会議室",
+              "name_i18n": {
+                "ja": "古代オリエント博物館・会議室",
+                "zh": "古代东方博物馆及会议室",
+                "en": "Ancient Orient Museum & meeting rooms",
+                "ko": "고대 오리엔트 박물관·회의실"
+              },
+              "desc": "古代文化の展示",
+              "desc_i18n": {
+                "ja": "古代文化の展示",
+                "zh": "古代文化展览",
+                "en": "Ancient culture exhibits",
+                "ko": "고대 문화 전시"
+              }
+            },
+            {
+              "floor": "5F",
+              "name": "スポーツクラブ・特別ホール",
+              "name_i18n": {
+                "ja": "スポーツクラブ・特別ホール",
+                "zh": "体育俱乐部及特别大厅",
+                "en": "Sports club & special hall",
+                "ko": "스포츠클럽·특별홀"
+              },
+              "desc": "運動・催事",
+              "desc_i18n": {
+                "ja": "運動・催事",
+                "zh": "运动及活动",
+                "en": "Fitness and events",
+                "ko": "운동·행사"
+              }
+            },
+            {
+              "floor": "4F",
+              "name": "展示ホールB・サンシャイン劇場",
+              "name_i18n": {
+                "ja": "展示ホールB・サンシャイン劇場",
+                "zh": "展览厅B及Sunshine剧场",
+                "en": "Exhibition Hall B & Sunshine Theatre",
+                "ko": "전시홀 B·선샤인 극장"
+              },
+              "desc": "展示会・舞台公演",
+              "desc_i18n": {
+                "ja": "展示会・舞台公演",
+                "zh": "展会及舞台演出",
+                "en": "Exhibitions and performances",
+                "ko": "전시회·공연"
+              }
+            },
+            {
+              "floor": "3F",
+              "name": "展示ホールC",
+              "name_i18n": {
+                "ja": "展示ホールC",
+                "zh": "展览厅C",
+                "en": "Exhibition Hall C",
+                "ko": "전시홀 C"
+              },
+              "desc": "催事会場",
+              "desc_i18n": {
+                "ja": "催事会場",
+                "zh": "活动场地",
+                "en": "Event venue",
+                "ko": "행사장"
+              }
+            },
+            {
+              "floor": "2F",
+              "name": "展示ホールD",
+              "name_i18n": {
+                "ja": "展示ホールD",
+                "zh": "展览厅D",
+                "en": "Exhibition Hall D",
+                "ko": "전시홀 D"
+              },
+              "desc": "催事会場",
+              "desc_i18n": {
+                "ja": "催事会場",
+                "zh": "活动场地",
+                "en": "Event venue",
+                "ko": "행사장"
+              }
+            },
+            {
+              "floor": "1F",
+              "name": "バスターミナル",
+              "name_i18n": {
+                "ja": "バスターミナル",
+                "zh": "巴士总站",
+                "en": "Bus terminal",
+                "ko": "버스터미널"
+              },
+              "desc": "高速バスなど",
+              "desc_i18n": {
+                "ja": "高速バスなど",
+                "zh": "高速巴士等",
+                "en": "Intercity buses",
+                "ko": "고속버스 등"
+              }
+            }
+          ],
+          "facilities": [
+            {
+              "type": "locker",
+              "floors": [
+                "1F",
+                "2F",
+                "4F"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "サンシャインシティプリンスホテル",
+          "name_i18n": {
+            "ja": "サンシャインシティプリンスホテル",
+            "zh": "Sunshine City王子酒店",
+            "en": "Sunshine City Prince Hotel",
+            "ko": "선샤인시티 프린스호텔"
+          },
+          "floorGuide": [
+            {
+              "floor": "1F",
+              "name": "ホテルロビー・飲食",
+              "name_i18n": {
+                "ja": "ホテルロビー・飲食",
+                "zh": "酒店大堂及餐饮",
+                "en": "Hotel lobby & dining",
+                "ko": "호텔 로비·식음료"
+              },
+              "desc": "宿泊受付・レストラン",
+              "desc_i18n": {
+                "ja": "宿泊受付・レストラン",
+                "zh": "住宿办理及餐厅",
+                "en": "Hotel reception and restaurants",
+                "ko": "숙박 접수·레스토랑"
+              }
+            }
+          ],
+          "facilities": []
+        }
+      ],
+      "floorGuideSources": [
+        "https://sunshinecity.jp/information/floor_map/",
+        "https://sunshinecity.jp/information/guide.html",
+        "https://sunshinecity.jp/information/opening_hour.html",
+        "https://sunshinecity.jp/information/about/"
+      ],
+      "tourismType": "spot"
     },
     {
       "name": "西武百貨店 池袋本店",
