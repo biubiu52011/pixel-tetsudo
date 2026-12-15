@@ -811,7 +811,7 @@ test('第十三至十六批地点主体、访问点及活动日期修正', () =>
   const park=find('東京ドームシティ アトラクションズ');assert.equal(getType(park),'spot');assert.ok(park.highlights.some(h=>h.name==='ビッグ・オー'&&h.image&&h.fee==='1回1,000円'));assert.equal(park.image,undefined);
   assert.ok(find('回向院（小塚原回向院）').highlights.some(h=>h.name==='観臓記念碑（解体新書）'&&h.image===undefined));
   assert.deepEqual(find('オバケン シーズン５ 「畏怖 咽び家」').coord,[35.6835,139.65656]);
-  assert.match(find('足立の花火').desc,/5月/);assert.match(find('足立の花火').nextDate.ja,/公式発表/);
+  assert.match(find('足立の花火').desc,/5月/);assert.equal(find('足立の花火').nextDate.ja,'2027年5月29日（開催案）');assert.ok(!find('足立の花火').nextDateTime?.length);
   assert.ok(data.spots.every(s=>!s.desc_i18n?.zh||s.desc_i18n.zh!==s.desc_i18n.en&&s.desc_i18n.zh!==s.desc_i18n.ko));
 });
 

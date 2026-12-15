@@ -67,7 +67,17 @@
         e._detourCost+=Math.min(15,5+(g.km-shortest)*0.25);
     });
   }
-  function compareJourneys(a,b,mode,arrive){
+  function fareAmount(entry,conditions){
+    var f=entry._publishedFare, kind=conditions&&conditions.fareType==='cash'?'cash':'ic';
+    return f&&f.complete===true&&!f.standaloneReference&&Number.isFinite(f[kind])&&f[kind]>=0?f[kind]:null;
+  }
+  function annotateFares(entries){
+    entries.forEach(function(e){
+      try { e._publishedFare=window.FareEstimator?.publishedFare(e.route.routeSegments,e.schedule)||null; }
+      catch(err){e._publishedFare=null;}
+    });
+  }
+  function compareJourneys(a,b,mode,arrive,conditions){
     var aa=a.schedule||{},bb=b.schedule||{};
     function tier(s){
       if(!s.complete)return 0;
@@ -75,6 +85,11 @@
     }
     var aq=tier(aa),bq=tier(bb);
     if(aq!==bq)return bq-aq;
+    if(mode==='fare'){
+      var af=fareAmount(a,conditions),bf=fareAmount(b,conditions);
+      if(af!==null&&bf!==null&&af!==bf)return af-bf;
+      if((af===null)!==(bf===null))return af===null?1:-1;
+    }
     var at=actualTransfers(a),bt=actualTransfers(b);
     if(mode==='transfers'&&at!==bt)return at-bt;
     if(aq){
@@ -127,6 +142,12 @@
     destinationLabel: destinationLabel,
     suppressDuplicatePlatform: suppressDuplicatePlatform,
     compareJourneys: compareJourneys,
+    // Programmatic contract only; existing toolbar markup and controls stay frozen.
+    setSearchConditions: function(primary,secondary){
+      this.currentMode=['combo','duration','fare','transfers'].includes(primary)?primary:'combo';
+      this.secondaryConditions=window.RouteSearch.normalizeConditions(secondary);
+      return {routeMode:this.currentMode,conditions:{...this.secondaryConditions}};
+    },
     container: null,
     fromInput: null,
     toInput: null,
@@ -553,7 +574,8 @@
         mode: this.timeMode ? this.timeMode.value : 'now',
         time: this.timeInput ? this.timeInput.value : '',
         date: this.dateInput ? this.dateInput.value : '',
-        routeMode: this.currentMode
+        routeMode: this.currentMode||'combo',
+        conditions: window.RouteSearch?.normalizeConditions(this.secondaryConditions)
       };
       if (timeOptions.mode !== 'now') {
         var dateIsValid = /^\d{4}-\d{2}-\d{2}$/.test(timeOptions.date) &&
@@ -586,9 +608,9 @@
       var result=null;
       if(window.RouteSearch) {
         var options=window.RouteSearch.findRouteCandidates?
-          window.RouteSearch.findRouteCandidates(from,to,this.currentMode,8):[];
+          window.RouteSearch.findRouteCandidates(from,to,this.currentMode,8,timeOptions.conditions):[];
         if(!options.length) {
-          result=window.RouteSearch.findRoute(from,to,this.currentMode);
+          result=window.RouteSearch.findRoute(from,to,this.currentMode,null,timeOptions.conditions);
           if(result)options=[result];
         } else result=options[0];
         if(result) {
@@ -614,16 +636,21 @@
       var service=window.RouteTimetable;
       // A route is not a verified journey until its own train sequence matches.
       function evaluate(routes) {
-        return Promise.all(routes.map(function(route){
+        return Promise.all(routes.flatMap(function(route){
           route.timeOptions=timeOptions;
+          var queries=[timeOptions];
+          if(timeOptions.routeMode==='fare'&&timeOptions.conditions?.allowPaidTrains!==false)
+            queries.push({...timeOptions,conditions:{...timeOptions.conditions,allowPaidTrains:false}});
+          return queries.map(function(query){
           if(!service||!service.enrichSegments)
             return Promise.resolve({route:route,schedule:{complete:false,reason:'no-source'}});
           return Promise.resolve().then(function(){
-            return service.enrichSegments(route.routeSegments,timeOptions);
+            return service.enrichSegments(route.routeSegments,query);
           }).then(function(res){
             return {route:route,schedule:res||{complete:false}};
           }).catch(function(){
             return {route:route,schedule:{complete:false,reason:'source-error'}};
+          });
           });
         }));
       }
@@ -636,7 +663,7 @@
       // Separate service probes cannot crowd out ordinary topology options.
       var firstRoute=candidates[0],serviceProbes=firstRoute&&firstRoute.path&&
         window.RouteSearch&&window.RouteSearch.findDirectServiceCandidates?
-        window.RouteSearch.findDirectServiceCandidates(firstRoute.path[0],firstRoute.path[firstRoute.path.length-1],self.currentMode,8):[];
+        window.RouteSearch.findDirectServiceCandidates(firstRoute.path[0],firstRoute.path[firstRoute.path.length-1],self.currentMode,8,timeOptions.conditions):[];
       function expand(routes,limit){
         var api=window.RouteSearch,seen=new Set(),out=[];
         if(!api||!api.expandThroughServiceCandidates)return out;
@@ -659,7 +686,7 @@
             !window.RouteSearch||!window.RouteSearch.findRouteCandidates) return entries;
         var visited=new Set(entries.map(function(item){return routeKey(item.route);}));
         var deeper=window.RouteSearch.findRouteCandidates(
-          first.path[0],first.path[first.path.length-1],self.currentMode,20);
+          first.path[0],first.path[first.path.length-1],self.currentMode,20,timeOptions.conditions);
         var extra=(deeper||[]).filter(function(route){
           var key=routeKey(route);
           if(visited.has(key))return false;
@@ -672,10 +699,28 @@
         }) : entries;
       }).then(function(entries){
         if(generation!==self._renderGeneration)return [];
-        var mode=self.currentMode,arrive=timeOptions.mode==='arrive';
+        var mode=timeOptions.routeMode||self.currentMode,arrive=timeOptions.mode==='arrive',conditions=timeOptions.conditions;
+        var api=window.RouteSearch,strictPaid=conditions&&conditions.allowPaidTrains===false;
+        entries=entries.filter(function(e){
+          if(api&&api.routeAllowed&&!api.routeAllowed(e.route,conditions))return false;
+          // A topology-only fallback cannot certify the paid-train exclusion.
+          if(strictPaid&&(!e.schedule.complete||e.schedule.serviceDateVerified!==true))return false;
+          return !e.schedule.complete||!api||!api.trainAllowed||e.route.routeSegments.every(function(seg,i){
+            return seg.type!=='ride'||api.trainAllowed(seg,(e.schedule.times||{})[i],conditions);
+          });
+        });
+        if(mode==='fare'){
+          var distinct=new Set();
+          entries=entries.filter(function(e){
+            var k=routeKey(e.route)+'|'+JSON.stringify([e.schedule.serviceDate,e.schedule.complete,
+              Object.values(e.schedule.times||{}).map(h=>[h.train,h.trainType,h.depMin,h.arrMin])]);
+            if(distinct.has(k))return false;distinct.add(k);return true;
+          });
+          annotateFares(entries);
+        }
         entries.forEach(function(e,i){e._originalRank=i;});
         if(mode==='combo')annotateRecommendationCosts(entries);
-        entries.sort(function(a,b){return compareJourneys(a,b,mode,arrive);});
+        entries.sort(function(a,b){return compareJourneys(a,b,mode,arrive,conditions);});
         var visible=entries.filter(function(e){return !e.route.serviceOnly||
           (e.schedule.complete&&e.schedule.serviceDateVerified===true&&e.schedule.arrivalClockConfirmed===true);}).slice(0,5);
         self.lastRouteOptions=visible;
@@ -1110,7 +1155,7 @@
               window.RouteSearch && window.RouteSearch.findRouteCandidates) {
             var alternatives=window.RouteSearch.findRouteCandidates(
               result.path[0],result.path[result.path.length-1],
-              _rtSelf.currentMode,6).slice(1);
+              _rtSelf.currentMode,6,result.timeOptions&&result.timeOptions.conditions).slice(1);
             if (alternatives.length) {
               Promise.all(alternatives.map(function(candidate){
                 return window.RouteTimetable.enrichSegments(candidate.routeSegments,result.timeOptions)
@@ -1120,8 +1165,9 @@
                 if (renderGeneration!==_rtSelf._renderGeneration) return;
                 var matched=reports.filter(function(item){return item && item.schedule.complete;});
                 if(_rtSelf.currentMode==='combo')annotateRecommendationCosts(matched);
+                if(_rtSelf.currentMode==='fare')annotateFares(matched);
                 matched.sort(function(a,b){
-                  return compareJourneys(a,b,_rtSelf.currentMode,result.timeOptions&&result.timeOptions.mode==='arrive');
+                  return compareJourneys(a,b,_rtSelf.currentMode,result.timeOptions&&result.timeOptions.mode==='arrive',result.timeOptions&&result.timeOptions.conditions);
                 });
                 if (!matched.length) return;
                 var chosen=matched[0].route;

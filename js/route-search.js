@@ -415,8 +415,8 @@
    * 在（车站、线路）状态上运行 Dijkstra，寻找“乘车时间 + 换乘惩罚”最小的路径。
    * 返回结构保持不变：{ path, durationMin, segments, lineInfo, routeSegments }
    */
-  function findRoute(fromStation, toStation, mode, blockedLines) {
-    const excluded=blockedLines&&blockedLines.length?new Set(blockedLines):null;
+  function findRoute(fromStation, toStation, mode, blockedLines, conditions) {
+    const excluded=new Set([...(blockedLines||[]),...excludedConditionLines(conditions)]);
     const pen = MODE_PENALTY[mode] || MODE_PENALTY.combo;
     if (!fromStation || !toStation) return null;
     const unavailable=unavailableIdentityKeys();
@@ -835,6 +835,46 @@
     return /^odpt\.TrainType:(?:(?:JR-East|Odakyu|Seibu|Tobu)\.LimitedExpress|Keisei\.(?:Skyliner|MorningLiner|EveningLiner)|Keikyu\.(?:MorningWing|EveningWing)|Keio\.KeioLiner|Seibu\.(?:HaijimaLiner|S-TRAIN)|(?:Tokyu|TokyoMetro)\.S-TRAIN|(?:Tobu|TokyoMetro)\.TH-LINER|Tobu\.TJ-Liner|JR-East\.NaritaExpress)$/.test(hit.trainType||'');
   }
 
+  // Primary mode and secondary preferences are independent; no DOM contract changes.
+  function normalizeConditions(value) {
+    const v=value||{};
+    return {allowShinkansen:v.allowShinkansen!==false,allowPaidTrains:v.allowPaidTrains!==false,
+      fareType:v.fareType==='cash'?'cash':'ic',
+      transferTime:['short','long'].includes(v.transferTime)?v.transferTime:'normal'};
+  }
+  function shinkansenLine(id){return /shinkansen/i.test(String(id||''));}
+  function excludedConditionLines(conditions){
+    const c=normalizeConditions(conditions);
+    if(c.allowShinkansen&&c.allowPaidTrains)return [];
+    return Object.keys(buildLayerGraph().lineMeta).filter(id=>
+      (!c.allowShinkansen&&shinkansenLine(id))||
+      (!c.allowPaidTrains&&!shinkansenLine(id)&&dedicatedPremiumLine(id)));
+  }
+  function segmentAllowed(seg,conditions){
+    if(!seg||seg.type!=='ride')return true;
+    const c=normalizeConditions(conditions), ids=[seg.lineId,seg.arrivalLineId,...(seg.sourceLineIds||[])];
+    return !ids.some(id=>(!c.allowShinkansen&&shinkansenLine(id))||
+      (!c.allowPaidTrains&&!shinkansenLine(id)&&dedicatedPremiumLine(id)));
+  }
+  function trainAllowed(seg,hit,conditions){
+    const c=normalizeConditions(conditions);
+    if(!segmentAllowed(seg,c))return false;
+    const ids=[seg.lineId,seg.arrivalLineId,...(seg.sourceLineIds||[])];
+    const type=String(hit?.trainType||'');
+    const shinkansen=ids.some(shinkansenLine)||/shinkansen/i.test(type);
+    // The separate Shinkansen switch owns these services.
+    if(shinkansen)return c.allowShinkansen;
+    if(c.allowPaidTrains)return true;
+    if(!type)return false; // no evidence of an ordinary train type
+    // Match identified paid classes even for reference rows: uncertainty cannot
+    // turn an identified premium service into a free service.
+    return !premiumRide(seg,{...hit,dateVerified:true})&&
+      !/^odpt\.TrainType:(?:(?:JR-Hokkaido|JR-Central|JR-West|JR-Shikoku|JR-Kyushu)\.LimitedExpress|JR-East\.(?:CommuterLimitedExpress|Azusa|Kaiji|Hitachi|Tokiwa|Shonan|SaphirOdoriko|Odoriko)|Odakyu\.Romancecar|Tobu\.(?:Revaty|Spacia|SpaciaX)|Seibu\.Laview)$/i.test(type);
+  }
+  function routeAllowed(route,conditions){
+    return (route?.routeSegments||[]).every(seg=>segmentAllowed(seg,conditions));
+  }
+
   // Compare only complete coordinate paths. Straight-line OD distance is
   // never used as the baseline; circular and merged services retain order.
   function routeGeometry(route) {
@@ -865,11 +905,11 @@
     return rideCount&&km>0?{km,repeated:repeated&&rideCount>1}:null;
   }
 
-  function findRouteCandidates(from,to,mode,limit) {
+  function findRouteCandidates(from,to,mode,limit,conditions) {
     // Deep schedule retries may inspect more topological alternatives than
     // the initial eight; only the selected routes are rendered.
     var cap=Math.max(1,Math.min(24,Number(limit)||8));
-    var first=findRoute(from,to,mode);
+    var first=findRoute(from,to,mode,null,conditions);
     if(!first||!first.routeSegments)return [];
     var seen=new Set(),routes=[],pending=[],tested=new Set();
     var deep = cap > 12;
@@ -877,7 +917,7 @@
       ? Math.max(90, first.durationMin*4, first.durationMin+90)
       : Math.max(35, first.durationMin*3, first.durationMin+30);
     function add(route) {
-      if(!route||!route.routeSegments||!route.routeSegments.some(function(s){return s.type==='ride';}))return;
+      if(!route||!route.routeSegments||!route.routeSegments.some(function(s){return s.type==='ride';})||!routeAllowed(route,conditions))return;
       if(route.durationMin>maxDuration)return;
       var rides=route.routeSegments.filter(function(s){return s.type==='ride';});
       // No fixed ride/transfer ceiling; the candidate and probe budgets remain bounded.
@@ -888,9 +928,20 @@
       rides.forEach(function(s){if(s.lineId&&!tested.has(s.lineId)&&pending.indexOf(s.lineId)<0)pending.push(s.lineId);});
     }
     add(first);
-    ['transfers','duration','combo'].forEach(function(m){if(m!==mode)add(findRoute(from,to,m));});
+    ['transfers','duration','combo'].forEach(function(m){if(m!==mode)add(findRoute(from,to,m,null,conditions));});
     var layer=buildLayerGraph(),direct=[];
     var a=first.path[0],b=first.path[first.path.length-1];
+    // Fare mode additionally probes single-operator itineraries: a slower route
+    // can avoid a second base fare. This is bounded exploration, not a global fare proof.
+    if(mode==='fare'){
+      var db=window.RailwayDB,operator=id=>db?.getLine(id)?.operator;
+      var originOps=new Set(Array.from(layer.stationLines.get(a)||[],operator).filter(Boolean));
+      var destinationOps=new Set(Array.from(layer.stationLines.get(b)||[],operator).filter(Boolean));
+      Array.from(originOps).filter(op=>destinationOps.has(op)).slice(0,6).forEach(op=>{
+        var blocked=Object.keys(layer.lineMeta).filter(id=>operator(id)!==op);
+        add(findRoute(from,to,'combo',blocked,conditions));
+      });
+    }
     Object.keys(layer.lineMeta).forEach(function(id){
       var l=layer.lineMeta[id],x=l.positions.get(a),y=l.positions.get(b);
       if(l.serviceSequence!==null||x==null||y==null||x===y)return;
@@ -901,21 +952,21 @@
     // Reserve an ordinary-network candidate before individual line probes.
     // Do not remove a shared railway just because it also carries paid trains.
     var premiumLines=Object.keys(layer.lineMeta).filter(dedicatedPremiumLine);
-    if(premiumLines.length&&cap>=4)add(findRoute(from,to,mode,premiumLines));
+    if(premiumLines.length&&cap>=4)add(findRoute(from,to,mode,premiumLines,conditions));
     direct.sort(function(x,y){return x.durationMin-y.durationMin;}).forEach(add);
     var probes=0;
     while(pending.length&&routes.length<cap&&probes<(deep?18:12)){
       var blocked=pending.shift();
       if(tested.has(blocked))continue;
       tested.add(blocked);probes++;
-      add(findRoute(from,to,mode,[blocked]));
+      add(findRoute(from,to,mode,[blocked],conditions));
     }
     return routes.slice(0,cap);
   }
 
   // Probe one complete train across an explicit service boundary, even
   // if it skips the handover station. Never render an unproved probe.
-  function findDirectServiceCandidates(from,to,mode,limit) {
+  function findDirectServiceCandidates(from,to,mode,limit,conditions) {
     const unavailable=unavailableIdentityKeys();
     if(unavailable.has(from)||unavailable.has(to))return [];
     const layer=buildLayerGraph(),lines=layer.lineMeta;
@@ -977,7 +1028,7 @@
           lineInfo:info,routeSegments:segments,mode:mode||'combo',serviceOnly:true});
       }
     }
-    return routes.sort((a,b)=>a.durationMin-b.durationMin).slice(0,Math.max(1,Math.min(12,Number(limit)||8)));
+    return routes.filter(r=>routeAllowed(r,conditions)).sort((a,b)=>a.durationMin-b.durationMin).slice(0,Math.max(1,Math.min(12,Number(limit)||8)));
   }
 
   // Probe entire trains across contiguous, legitimate through boundaries
@@ -1023,6 +1074,10 @@
   window.RouteSearch = {
     findRoute: findRoute,
     premiumRide: premiumRide,
+    normalizeConditions: normalizeConditions,
+    segmentAllowed: segmentAllowed,
+    trainAllowed: trainAllowed,
+    routeAllowed: routeAllowed,
     routeGeometry: routeGeometry,
     findRouteCandidates: findRouteCandidates,
     findDirectServiceCandidates: findDirectServiceCandidates,
