@@ -126,8 +126,8 @@
   }
 
 
-  function buildAboutCard(ctx, notesHtml) {
-    if (!ctx.desc && !notesHtml) return '';
+  function buildAboutCard(ctx) {
+    if (!ctx.desc) return '';
     var longText = String(ctx.desc || '').length > 235;
     var about = ctx.desc
       ? '<h2 class="dp-sec-title">' + C.escapeHtml(C.t('detail.about'))
@@ -137,7 +137,7 @@
           + ' aria-controls="dp-about-description">' + C.escapeHtml(shopText('more')) + '</button>' : '')
       : '';
     return '<section class="dp-card dp-about' + (longText ? ' dp-about--collapsible' : '') + '">'
-      + about + (notesHtml || '') + '</section>';
+      + about + '</section>';
   }
 
   // 真实照片保留图集能力，无图项目不伪造图片；混排时保留原始顺序。
@@ -225,7 +225,7 @@
   }
 
 
-  // 访问备注附在介绍卡下方；闭店警告仍独立醒目提示。
+  // 保留已知迁址与闭店警告；未核验访问备注仅供内部审计。
   function buildRelocationNotice(spot) {
     if (spot.businessStatus !== 'relocated') return '';
     var lang = C.state.lang || 'ja';
@@ -239,7 +239,7 @@
       + '</section>';
   }
 
-  function buildVisitorNotes(spot) {
+  function buildClosureWarning(spot) {
     if (spot.businessStatus === 'reported_closed') {
       return '<section class="dp-card dp-visitor-notes dp-visitor-notes--warning">'
         + '<p class="dp-visitor-note-text">' + C.escapeHtml(C.t('detail.closed_warning')) + '</p>'
@@ -248,19 +248,7 @@
             + '" target="_blank" rel="noopener noreferrer">' + C.escapeHtml(C.t('detail.check_source')) + '</a>'
           : '') + '</section>';
     }
-    var notes = [];
-    (Array.isArray(spot.visitNotes) ? spot.visitNotes : []).forEach(function(item) {
-      if (!item) return;
-      var translated = item.i18n && item.i18n[C.state.lang];
-      var value = translated || (item.i18n && item.i18n.ja) || item.text;
-      if (typeof value === 'string' && value.trim()) notes.push(value.trim());
-    });
-    if (!notes.length) return '';
-    return '<div class="dp-visit-notes"><h3 class="dp-visit-notes-title">'
-      + C.escapeHtml(C.t('detail.visit_notes')) + ' · ' + C.escapeHtml(C.t('detail.unverified'))
-      + '</h3><ul class="dp-visit-notes-list">'
-      + notes.map(function(value) { return '<li>' + C.escapeHtml(value) + '</li>'; }).join('')
-      + '</ul></div>';
+    return '';
   }
 
   // ⑥ 位置地图
@@ -310,11 +298,9 @@
 
   function renderShopPage(spot, stationKey) {
     var ctx = C.buildContext(spot, stationKey);
-    var notes = buildVisitorNotes(spot);
-    var isClosed = spot.businessStatus === 'reported_closed';
     var html = buildHero(ctx) + buildRelocationNotice(spot) + buildHeadCard(ctx)
-      + buildRecommendationsCard(spot) + buildAboutCard(ctx, isClosed ? '' : notes)
-      + (isClosed ? notes : '') + buildMapCard(ctx)
+      + buildRecommendationsCard(spot) + buildAboutCard(ctx)
+      + buildClosureWarning(spot) + buildMapCard(ctx)
       + '<div class="dp-note">' + C.escapeHtml(C.t('detail.ai_note')) + '</div>';
     var container = document.getElementById('articleContainer');
     if (!container) return;

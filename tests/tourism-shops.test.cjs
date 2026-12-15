@@ -72,7 +72,7 @@ function renderShop(spot, lang = 'ja') {
     buildContext(s) {
       return {
         spot: s, spotName: s.name, spotFee: s.fee_i18n?.[lang] || s.fee || '無料', spotHours: s.hours || '10:00',
-        spotBestTime: s.bestTime_i18n?.[lang] || s.bestTime || '', spotAddress: '', desc: s.desc || 'About',
+        spotBestTime: s.bestTime_i18n?.[lang] || s.bestTime || '', spotAddress: '', desc: s.desc ?? 'About',
         tags: s.tags || [], tagsHtml: '', typeBadge: '', heroClass: '',
         mapLat: 35.6, mapLng: 139.6,
         dist: { distMain: '', distText: '', stationName: '' },
@@ -120,9 +120,7 @@ test('historical visit notes never masquerade as product recommendation cards', 
     menu: [{ item: 'Handmade goods', kind: 'note', cover: '../images/観光地/test.jpg', coverRole: 'shop' }],
     visitNotes: [{ text: 'Open early', i18n: { ja: '朝から営業' } }],
   });
-  assert.match(html, /訪問メモ/);
-  assert.doesNotMatch(html, /Handmade goods|手作り雑貨/);
-  assert.match(html, /朝から営業/);
+  assert.doesNotMatch(html, /訪問メモ|dp-visit-notes|Handmade goods|手作り雑貨|朝から営業/);
   assert.doesNotMatch(html, /dp-menu-carousel|dp-dish-thumb|dp-dish-img|すべて見る/);
 });
 
@@ -139,7 +137,7 @@ test('带官方来源的推荐项保留内容且菜单不显示外链', () => {
   assert.match(html, /おすすめ/);
   assert.match(html, /500円/);
   assert.doesNotMatch(html, /公式情報|dp-dish-source|www\.galaxcity\.jp/);
-  assert.match(html, /訪問メモ/);
+  assert.doesNotMatch(html, /訪問メモ|dp-visit-notes|予約制/);
   assert.doesNotMatch(html, /class="dp-dish-name">徒歩3分/);
 });
 
@@ -732,16 +730,17 @@ test('long mixed hours stay in one responsive fact rather than an unbroken detai
   assert.match(html, /テイクアウト/);
 });
 
-test('visitor notes are grouped with the overview rather than standalone repeated cards', () => {
+test('未核验访问备注不展示，介绍卡仍完整', () => {
   const html = renderShop({
     name:'Shop with note',tags:['food'],desc:'Original description',
     visitNotes:[{text:'Only a reminder',i18n:{ja:'冬期限定の料理'}}]
   });
-  assert.match(html, /class="dp-visit-notes"/);
-  assert.match(html, /dp-visit-notes-list/);
-  assert.match(html, /冬期限定の料理/);
+  assert.doesNotMatch(html, /dp-visit-notes|訪問メモ|冬期限定の料理/);
+  assert.match(html, /Original description/);
   assert.doesNotMatch(html, /class="dp-card dp-visitor-notes"/);
   assert.equal((html.match(/class="dp-card dp-about/g) || []).length, 1);
+  const empty = renderShop({name:'No description',tags:['food'],desc:'',visitNotes:[{text:'Internal reminder'}]});
+  assert.doesNotMatch(empty, /dp-card dp-about|Internal reminder|dp-visit-notes/);
 });
 
 test('shop-only UI labels support Japanese, Chinese, English and Korean without changing global translations', () => {
@@ -762,7 +761,8 @@ test('shop CSS has one pixel-style fact hierarchy, responsive rules and no fake 
   assert.match(css,/\.dp-facts \{/);
   assert.match(css,/\.dp-hero-img \{/);
   assert.doesNotMatch(css,/\.dp-photo-tag \{|\.dp-hero-shade \{/);
-  assert.match(css,/\.dp-visit-notes \{/);
+  assert.doesNotMatch(css,/\.dp-visit-notes(?:\s|[-{])/);
+  assert.match(css,/\.dp-visitor-notes--warning/);
   assert.match(css,/\.dp-menu-inline-toggle/);
   assert.match(css,/@media \(max-width: 640px\)/);
   assert.doesNotMatch(css,/\.dp-dish-badge \{/);
@@ -809,10 +809,10 @@ test('batch 02 removes generic time and duplicate prices from source while retai
   const html = renderShop({name:'No recommendations',tags:['shopping']});
   assert.doesNotMatch(html, /dp-menu-head|dp-visit-notes|内容なし/);
 });
- test('structured visit notes localize independently from recommendations', () => {
+ test('四语结构化访问备注仅留在数据中，不渲染', () => {
   const fixture = {name:'Test shop',tags:['food'],visitNotes:[{text:'要予約',i18n:{ja:'要予約',zh:'需要预约',en:'Reservation required',ko:'예약 필요'}}]};
   for(const [lang,value] of Object.entries(fixture.visitNotes[0].i18n)) {
-    const html=renderShop(fixture,lang);assert.ok(html.includes(value));assert.doesNotMatch(html,/dp-menu-head/);
+    const html=renderShop(fixture,lang);assert.ok(!html.includes(value),lang);assert.doesNotMatch(html,/dp-menu-head|dp-visit-notes|訪問メモ/);
   }
 });
 

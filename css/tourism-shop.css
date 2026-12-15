@@ -181,19 +181,6 @@
   background: var(--bg3); color: var(--text); font: inherit; font-size: 13px;
   font-weight: 700; cursor: pointer; box-shadow: 3px 3px 0 rgba(32,33,38,.36), inset 1px 1px 0 #ffffff; transition: transform 90ms steps(2,end), box-shadow 90ms steps(2,end);
 }
-.article-content--shop .dp-visit-notes { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--border); }
-.article-content--shop .dp-visit-notes-title {
-  margin: 0 0 8px; color: var(--text-muted); font-size: 12px; font-weight: 800; line-height: 1.5;
-}
-.article-content--shop .dp-visit-notes-list {
-  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px;
-  margin: 0; padding: 0; list-style: none;
-}
-.article-content--shop .dp-visit-notes-list li {
-  max-width: 100%; padding: 6px 8px; border: 1px solid var(--border);
-  border-radius: 4px; background: var(--bg3); color: var(--text);
-  font-size: 12px; line-height: 1.55; overflow-wrap: anywhere;
-}
 .article-content--shop .dp-visitor-notes--warning { border-color: #b42320; background: #fff7f6; }
 .article-content--shop .dp-visitor-note-text { margin: 0; font-size: 13px; line-height: 1.7; color: var(--text); }
 
