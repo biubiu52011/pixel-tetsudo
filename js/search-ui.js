@@ -117,9 +117,43 @@
     var db=window.RailwayDB;
     if(hit.publishedDestination&&db&&db.resolveStationName){
       var name=db.resolveStationName(hit.publishedDestination,lang);
-      if(name)parts.push(t('search.direction').replace('{s}',name));
+      if(name)parts.push(t('search.destination').replace('{s}',name));
     }
     return parts.join(' · ');
+  }
+
+  // Route heading is not a train destination. Use only the first proven
+  // boarding-path edge, never an inferred terminal or a reference train.
+  function routeDirectionLabel(seg,lang,t) {
+    var db=window.RailwayDB;
+    if(!seg||seg.type!=='ride'||!db||!db.getLine||!db.resolveStationName)return '';
+    var line=db.getLine(seg.lineId), seq=line&&line.stations;
+    if(!Array.isArray(seq))return '';
+    var path=Array.isArray(seg.serviceLegs)&&seg.serviceLegs.length&&
+      seg.serviceLegs[0].lineId===seg.lineId?seg.serviceLegs[0].stations:
+      (seg.platformPath||seg.stationPath);
+    var from=seg.fromStation, next=null;
+    if(Array.isArray(path)&&path.length>1&&path[0]===from){
+      // The route engine supplied an explicit ordered service path.
+      next=path[1];
+    }else{
+      if(seg.lineId==='Yamanote'||seg.lineId==='Oedo'||line.serviceCircular||
+         line.isDoubleColumnLoop||line.isSixShapedLoop)return '';
+      var i=seq.indexOf(from), j=seq.indexOf(seg.toStation), d=seg.direction;
+      if(i<0||j<0||seq.lastIndexOf(from)!==i||seq.lastIndexOf(seg.toStation)!==j||
+         (d!==1&&d!==-1)||Math.sign(j-i)!==d)return '';
+      next=seq[i+d];
+    }
+    if(!next||next===from||!seq.includes(from)||!seq.includes(next)||
+       (Array.isArray(line.topologyBreaks)&&line.topologyBreaks.some(function(e){
+         return (e.from===from&&e.to===next)||(e.from===next&&e.to===from);
+       })))return '';
+    var name=db.resolveStationName(next,lang);
+    return name?t('search.direction').replace('{s}',name):'';
+  }
+
+  function segmentDirectionLabel(seg,hit,lang,t) {
+    return destinationLabel(hit,lang,t)||routeDirectionLabel(seg,lang,t);
   }
 
   // Suppress a ride's platform only when the adjacent visible interchange
@@ -140,6 +174,7 @@
 
   const SearchUI = {
     destinationLabel: destinationLabel,
+    segmentDirectionLabel: segmentDirectionLabel,
     suppressDuplicatePlatform: suppressDuplicatePlatform,
     compareJourneys: compareJourneys,
     // Programmatic contract only; existing toolbar markup and controls stay frozen.
@@ -912,8 +947,10 @@
             }
             if (_stBadge) { html += _stBadge; }
             html += '</div>';
-            // Only a dated actual train may supply its advertised destination.
-            html += '<span class="journey-seg-direction-badge" data-seg-direction="' + i + '" hidden></span>';
+            // Render the route heading immediately; a dated train can replace it.
+            var _heading=segmentDirectionLabel(seg,precomputedSchedule&&precomputedSchedule.times&&precomputedSchedule.times[i],lang,t);
+            html += '<span class="journey-seg-direction-badge" data-seg-direction="' + i + '"'+
+              (_heading?'':' hidden')+'>'+window.escapeHtml(_heading)+'</span>';
             html += '</div>';
             // One station and one time per column. Keep the existing segment indices
             // for timetable callbacks, without changing train matching or route data.
@@ -1006,7 +1043,7 @@
             var _tm = _times[_ridx];
             var _directionCell=view.querySelector('[data-seg-direction="'+_ridx+'"]');
             if(_directionCell){
-              var _direction=res.complete?destinationLabel(_tm,lang,t):'';
+              var _direction=segmentDirectionLabel(segs[_ridx],res.times&&res.times[_ridx],lang,t);
               _directionCell.textContent=_direction;
               _directionCell.hidden=!_direction;
             }

@@ -160,8 +160,8 @@ test('dated published destination is distinct from the alighting station and is 
 test('destination badge never substitutes the route alighting station for an unknown train destination',()=>{
  const window={RailwayDB:{resolveStationName:id=>id==='End'?'終点':id}};
  vm.runInNewContext(fs.readFileSync('js/search-ui.js','utf8'),{window,document:{readyState:'loading',addEventListener(){}},Date});
- const label=window.SearchUI.destinationLabel,t=()=>'{s}方面';
- assert.equal(label({dateVerified:true,publishedDestination:'End'},'ja',t),'終点方面');
+ const label=window.SearchUI.destinationLabel,t=()=>'{s}行';
+ assert.equal(label({dateVerified:true,publishedDestination:'End'},'ja',t),'終点行');
  assert.equal(label({dateVerified:false,publishedDestination:'End'},'ja',t),'');
  assert.equal(label({dateVerified:true,destination:'D'},'ja',t),'');
 });
@@ -210,9 +210,9 @@ test('duplicate dated loop evidence survives missing metadata but suppresses con
 test('loop direction and separately verified destination render independently',()=>{
  const window={RailwayDB:{resolveStationName:()=> '光が丘'}};
  vm.runInNewContext(fs.readFileSync('js/search-ui.js','utf8'),{window,document:{readyState:'loading',addEventListener(){}},Date});
- const label=window.SearchUI.destinationLabel,t=k=>({'search.loop_inner':'内回り','search.loop_outer':'外回り','search.direction':'{s}方面'}[k]);
+ const label=window.SearchUI.destinationLabel,t=k=>({'search.loop_inner':'内回り','search.loop_outer':'外回り','search.direction':'{s}方面','search.destination':'{s}行'}[k]);
  assert.equal(label({dateVerified:true,publishedLoopDirection:'OuterLoop'},'ja',t),'外回り');
- assert.equal(label({dateVerified:true,publishedLoopDirection:'OuterLoop',publishedDestination:'Hikarigaoka'},'ja',t),'外回り · 光が丘方面');
+ assert.equal(label({dateVerified:true,publishedLoopDirection:'OuterLoop',publishedDestination:'Hikarigaoka'},'ja',t),'外回り · 光が丘行');
  assert.equal(label({dateVerified:false,publishedLoopDirection:'InnerLoop'},'ja',t),'');
  const tr=fs.readFileSync('js/translations.js','utf8');
  assert.equal((tr.match(/"search\.loop_inner":/g)||[]).length,4);
@@ -308,4 +308,24 @@ test('arrive-by uses conservative clock bounds without inventing actual arrival'
  const p=await route(()=>Promise.resolve([early,later])).enrichSegments([seg],{...options,mode:'arrive',time:'14:00'});
  assert.equal(p.departure,'13:30');assert.equal(p.arrival,null);
  assert.equal(p.arrivalMinute,null);assert.equal(p.arrivalBoundMinute,830);
+});
+
+test('route heading is available independently of timetable; actual destination takes precedence',()=>{
+ const lines={A:{stations:['O','N','D','End']},Yamanote:{stations:['A','B','C'],serviceCircular:true}};
+ const window={RailwayDB:{getLine:id=>lines[id],resolveStationName:id=>id}};
+ vm.runInNewContext(fs.readFileSync('js/search-ui.js','utf8'),{window,document:{readyState:'loading',addEventListener(){}},Date});
+ const label=window.SearchUI.segmentDirectionLabel,t=k=>({'search.direction':'{s}方面','search.destination':'{s}行','search.loop_inner':'内回り'}[k]);
+ const ride={type:'ride',lineId:'A',fromStation:'O',toStation:'D',direction:1};
+ assert.equal(label(ride,null,'ja',t),'N方面');
+ assert.equal(label(ride,{dateVerified:false,publishedDestination:'End'},'ja',t),'N方面');
+ assert.equal(label(ride,{dateVerified:true,publishedDestination:'End'},'ja',t),'End行');
+ assert.equal(label({...ride,fromStation:'D',toStation:'O',direction:-1},null,'ja',t),'N方面');
+ assert.equal(label({...ride,direction:-1},null,'ja',t),'');
+ lines.A.topologyBreaks=[{from:'O',to:'N'}];
+ assert.equal(label(ride,null,'ja',t),'');
+ const loop={type:'ride',lineId:'Yamanote',fromStation:'C',toStation:'B',direction:0,platformPath:['C','A','B']};
+ assert.equal(label(loop,null,'ja',t),'A方面');
+ assert.equal(label({...loop,platformPath:null},null,'ja',t),'');
+ assert.equal(label(loop,{dateVerified:true,publishedLoopDirection:'InnerLoop'},'ja',t),'内回り');
+ assert.equal((fs.readFileSync('js/translations.js','utf8').match(/"search\.destination":/g)||[]).length,4);
 });
