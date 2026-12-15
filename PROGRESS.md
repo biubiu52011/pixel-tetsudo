@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-16 — 国立西洋美術館详情及用地范围（PARTIAL）
+
+- 五段四语介绍、六项见所、开放及票价、2027/1/12–3/19予定常设展休室、2027/3/20调价，依据 https://www.nmwa.go.jp/jp/about/ 、https://www.nmwa.go.jp/jp/about/building.html 、https://www.nmwa.go.jp/jp/collection/introduction.html 、https://www.nmwa.go.jp/jp/visit/ 、https://www.nmwa.go.jp/jp/visit/floorplans.html 、https://www.artmuseums.go.jp/2026/09/13310.html 。OSM way 203960903 v39 场馆用地 Polygon（12个坐标含闭环，约9697㎡），不使用建筑单体或上野公园轮廓。三套数据仅修改该条；保留原图路径，图片目视、CI/CD及线上验收待完成。坐标来源 https://github.com/biubiu52011/pixel-tetsudo/actions/runs/49597774398 。
+
 ## 2026-12-16 — 上野動物園园区范围修正（PARTIAL）
 
 - 用户明确要求园区面状范围而非三个入口点。由独立只读 Actions https://github.com/biubiu52011/pixel-tetsudo/actions/runs/49596240441 获取 OSM relation 21311152 的东园 way 1065775337 v13（91节点）和西园 way 1065775338 v13（78节点）完整轮廓；MultiPolygon 两闭合外环，校验无自交，面积约 147034 m²，ODbL 出典入库。三套数据只修改该条 geometry/geometrySource，保留四语介绍、交通及其他字段。原提交 CI/CD 已通过；本次正式 CI/CD 与浏览器目视仍待验。

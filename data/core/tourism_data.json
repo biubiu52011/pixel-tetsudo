@@ -16402,7 +16402,7 @@
         139.7758
       ],
       "dist": "JR上野駅 徒歩1分",
-      "desc": "ル・コルビュジエ設計の本館が世界遺産に登録されている美術館。モネやルノワールなど西洋美術の名作を多数所蔵。",
+      "desc": "国立西洋美術館は、上野恩賜公園に位置する西洋美術専門の国立美術館である。1959年、フランス政府から寄贈返還された松方コレクションを基礎として設立された。西洋美術の収集・展示に加え、作品の調査研究、保存修復、教育普及を担う、日本の西洋美術研究と鑑賞の重要な拠点である。\n\n松方コレクションは実業家の松方幸次郎が20世紀初頭に欧州で収集した美術作品を中心とする。モネらの印象派絵画やロダンの彫刻などが美術館の出発点となった。その後も収集を重ね、現在の常設展では中世末期から近代に至る西洋絵画、彫刻などを紹介している。作品の展示状況は保存や貸出、展示替えにより変わる。\n\n1959年に完成した本館は、近代建築を代表する建築家ル・コルビュジエが設計した日本で唯一の作品である。ピロティ、中央の19世紀ホール、スロープでつながる展示空間などに、建築家の構想が表れている。2007年に本館が重要文化財に指定され、2016年には本館と園地を含む敷地が、7か国17資産からなる世界文化遺産の一部として登録された。\n\n1979年には前川國男設計の新館、1997年には前庭地下を利用する企画展示館が加わった。2022年の再開館に合わせて前庭も整備され、建築と屋外彫刻の関係を鑑賞できる空間となっている。本館・新館の常設展と企画展、前庭の彫刻を組み合わせると、美術作品だけでなく建築や展示空間の魅力も楽しめる。\n\nJR上野駅公園口から徒歩1分と交通の便がよく、周辺の博物館や公園と合わせた訪問にも適している。常設展と企画展の料金・会期は異なるため、訪問前に公式カレンダーや展示情報を確認したい。",
       "tags": [
         "all",
         "museum",
@@ -16410,13 +16410,15 @@
         "history",
         "landmark"
       ],
-      "bestTime": "通年",
-      "hours": "9:30-17:30（金土は20:00まで）",
-      "fee": "常設展 500円",
+      "bestTime": "通年（見学目安1～2時間、企画展は別途）",
+      "hours": "9:30～17:30（金・土20:00まで、入館は閉館30分前まで）／原則月曜休館（祝日等は翌平日）、12/28～1/1休館。展示替え等は公式カレンダー参照。",
+      "fee": "常設展：一般500円・大学生250円（2027/3/20から一般1,000円・大学生500円）。高校生以下・18歳未満・65歳以上、障害者手帳所持者と付添1名は無料（要証明）。企画展別料金。",
       "tips": [
-        "本館建築はユネスコ世界遺産「ル・コルビュジエの建築作品」の一部",
-        "ロダンの「考える人」は庭で無料鑑賞できる",
-        "月曜休館"
+        "JR上野駅公園口から徒歩1分。美術館専用駐車場なし。",
+        "常設展無料観覧日：原則毎月第2日曜、5月18日、11月3日。詳細は公式案内確認。",
+        "前庭の屋外彫刻、建築外観は無料で鑑賞できる範囲がある。",
+        "2027年1月12日～3月19日（予定）は施設整備のため常設展長期休室。企画展の状況は別途確認。",
+        "常設展は2027年3月20日から料金改定。展示作品・開催日・入館条件は公式情報参照。"
       ],
       "name_i18n": {
         "ja": "国立西洋美術館",
@@ -16425,53 +16427,287 @@
         "ko": "국립서양미술관"
       },
       "desc_i18n": {
-        "ja": "ル・コルビュジエ設計の本館が世界遺産に登録されている美術館。モネやルノワールなど西洋美術の名作を多数所蔵。",
-        "zh": "勒·柯布西耶设计的主馆为世界遗产，收藏莫奈、雷诺阿等西洋美术名作。",
-        "en": "A UNESCO World Heritage building designed by Le Corbusier, housing masterpieces of Western art from Monet to Rodin.",
-        "ko": "르 코르뷔지에가 설계한 본관이 세계유산으로 등록. 모네, 르누아르 등 서양 미술 명작 다수 소장."
+        "ja": "国立西洋美術館は、上野恩賜公園に位置する西洋美術専門の国立美術館である。1959年、フランス政府から寄贈返還された松方コレクションを基礎として設立された。西洋美術の収集・展示に加え、作品の調査研究、保存修復、教育普及を担う、日本の西洋美術研究と鑑賞の重要な拠点である。\n\n松方コレクションは実業家の松方幸次郎が20世紀初頭に欧州で収集した美術作品を中心とする。モネらの印象派絵画やロダンの彫刻などが美術館の出発点となった。その後も収集を重ね、現在の常設展では中世末期から近代に至る西洋絵画、彫刻などを紹介している。作品の展示状況は保存や貸出、展示替えにより変わる。\n\n1959年に完成した本館は、近代建築を代表する建築家ル・コルビュジエが設計した日本で唯一の作品である。ピロティ、中央の19世紀ホール、スロープでつながる展示空間などに、建築家の構想が表れている。2007年に本館が重要文化財に指定され、2016年には本館と園地を含む敷地が、7か国17資産からなる世界文化遺産の一部として登録された。\n\n1979年には前川國男設計の新館、1997年には前庭地下を利用する企画展示館が加わった。2022年の再開館に合わせて前庭も整備され、建築と屋外彫刻の関係を鑑賞できる空間となっている。本館・新館の常設展と企画展、前庭の彫刻を組み合わせると、美術作品だけでなく建築や展示空間の魅力も楽しめる。\n\nJR上野駅公園口から徒歩1分と交通の便がよく、周辺の博物館や公園と合わせた訪問にも適している。常設展と企画展の料金・会期は異なるため、訪問前に公式カレンダーや展示情報を確認したい。",
+        "zh": "国立西洋美术馆位于上野恩赐公园，是专门收藏及展示西方艺术的国立美术馆。1959年以法国政府捐赠返还的松方收藏为基础设立。除收藏及展示外，也承担研究、保护修复与艺术教育等职能，是日本西方艺术研究和鉴赏的重要机构。\n\n松方收藏主要来自实业家松方幸次郎于20世纪初在欧洲收集的艺术作品。莫奈等印象派绘画及罗丹雕塑构成了美术馆最初的收藏基础。此后不断扩充馆藏，常设展介绍中世纪晚期至近现代的西方绘画及雕塑。具体展品可能因保存、外借或换展调整。\n\n1959年竣工的主馆由近代建筑大师勒·柯布西耶设计，是他在日本唯一的建筑作品。底层架空柱、中央19世纪大厅及坡道连接的展示空间体现其建筑理念。2007年主馆被指定为日本重要文化财，2016年包括主馆及园地在内的用地成为横跨七国、由17项资产组成的世界文化遗产的一部分。\n\n1979年增建前川国男设计的新馆，1997年增设利用前庭地下空间的特展馆。2022年重新开放时前庭亦完成整备，游客可以欣赏建筑与室外雕塑的关系。常设展、企划展与前庭雕塑可结合游览，感受艺术作品及建筑展示空间的魅力。\n\n从JR上野站公园口步行约1分钟，适合与周边博物馆及公园组合参观。常设展与企划展的票价及展期不同，出发前请确认官方日历及展览信息。",
+        "en": "The National Museum of Western Art, in Ueno Park, was established in 1959 around the Matsukata Collection donated back by the French government. Dedicated to Western art, it also conducts research, conservation and education.\n\nIndustrialist Kojiro Matsukata assembled artworks in Europe in the early twentieth century. Impressionist paintings and Rodin sculptures formed the core of the museum, which later expanded its holdings. The permanent collection presents Western painting and sculpture from the late Middle Ages to the modern era. Displays change with conservation, loans and rotations.\n\nThe Main Building, completed in 1959, is Le Corbusier's only architectural work in Japan. Its pilotis, central Nineteenth Century Hall and ramp-linked galleries express his architectural ideas. Designated an Important Cultural Property in 2007, the building and grounds became part of the transnational UNESCO World Heritage property of seventeen components in seven countries in 2016.\n\nA New Wing designed by Kunio Maekawa opened in 1979, followed in 1997 by special exhibition facilities extending below the forecourt. The forecourt was restored for the 2022 reopening. Visitors can combine the permanent collection, special exhibitions and outdoor sculptures to appreciate art and architecture together.\n\nThe museum is a one-minute walk from JR Ueno Station's Park Exit and can be combined with nearby museums and the park. Check the official calendar for exhibition dates, admissions and closures.",
+        "ko": "우에노 은사공원에 있는 국립서양미술관은 프랑스 정부에서 기증 반환된 마쓰카타 컬렉션을 바탕으로 1959년에 설립되었다. 서양미술의 수집과 전시뿐 아니라 조사 연구, 보존 복원 및 미술 교육을 담당한다.\n\n실업가 마쓰카타 고지로가 20세기 초 유럽에서 수집한 작품 중 인상주의 회화와 로댕의 조각 등이 미술관의 기초가 되었다. 이후 소장품을 확충하여 중세 후기부터 근대까지의 서양 회화와 조각을 상설 전시한다. 보존, 대여 및 전시 교체에 따라 작품이 달라질 수 있다.\n\n1959년 완공된 본관은 르 코르뷔지에가 설계한 일본 유일의 건축 작품이다. 필로티와 중앙의 19세기 홀, 경사로로 이어지는 전시 공간에서 건축가의 구상을 살펴볼 수 있다. 본관은 2007년 중요문화재로 지정되었으며 2016년 본관과 부지를 포함한 구역이 7개국 17개 자산으로 구성된 세계문화유산의 일부가 되었다.\n\n1979년 마에카와 구니오가 설계한 신관과 1997년 앞뜰 지하의 기획전시관이 추가되었다. 2022년 재개관에 맞추어 앞뜰도 정비되었다. 상설전, 기획전과 야외 조각을 함께 감상하면 미술과 건축의 매력을 느낄 수 있다.\n\nJR 우에노역 공원 출구에서 도보 1분으로 주변 박물관이나 공원과 함께 방문하기 좋다. 전시별 요금과 일정이 다르므로 공식 달력 및 안내를 확인하자."
       },
       "hours_i18n": {
-        "ja": "9:30-17:30（金土は20:00まで）",
-        "zh": "9:30-17:30（周五六至20:00）",
-        "en": "9:30-17:30 (Fri/Sat until 20:00)",
-        "ko": "9:30-17:30（금토 20:00까지）"
+        "ja": "9:30～17:30（金・土20:00まで、入館は閉館30分前まで）／原則月曜休館（祝日等は翌平日）、12/28～1/1休館。展示替え等は公式カレンダー参照。",
+        "zh": "9:30～17:30（周五、六至20:00，闭馆前30分钟停止入馆）；原则周一休馆（节假日顺延），12/28～1/1休馆；换展等见官方日历。",
+        "en": "09:30–17:30 (Fri/Sat until 20:00; last admission 30 min before closing); normally closed Mondays (next weekday after a holiday), Dec 28–Jan 1. Check official calendar.",
+        "ko": "09:30~17:30(금·토 20:00까지, 입장은 폐관 30분 전까지). 원칙 월요일 휴관(공휴일 다음 평일), 12/28~1/1 휴관. 공식 달력 참고."
       },
       "fee_i18n": {
-        "ja": "常設展 500円",
-        "zh": "常设展500日元",
-        "en": "Permanent collection 500 yen",
-        "ko": "상설전 500엔"
+        "ja": "常設展：一般500円・大学生250円（2027/3/20から一般1,000円・大学生500円）。高校生以下・18歳未満・65歳以上、障害者手帳所持者と付添1名は無料（要証明）。企画展別料金。",
+        "zh": "常设展：成人500日元、大学生250日元（2027/3/20起成人1000、大学生500日元）。高中生及以下、未满18岁、65岁及以上、持残障证者及一名陪同免费（须证明）；企划展另计。",
+        "en": "Permanent collection: ¥500 adults, ¥250 university students (from Mar 20, 2027: ¥1,000/¥500). Free for high school or younger, under 18, age 65+, disabled visitors and one companion (proof required). Special exhibitions separately priced.",
+        "ko": "상설전 일반 500엔·대학생 250엔(2027/3/20부터 일반 1,000엔·대학생 500엔). 고등학생 이하·18세 미만·65세 이상·장애인 수첩 소지자와 동반 1인 무료(증명 필요). 기획전 별도."
       },
       "bestTime_i18n": {
-        "ja": "通年",
-        "zh": "全年",
-        "en": "Year-round",
-        "ko": "연중"
+        "ja": "通年（見学目安1～2時間、企画展は別途）",
+        "zh": "全年（建议1～2小时，特展另计）",
+        "en": "Year-round (allow 1–2 hours, more for special exhibitions)",
+        "ko": "연중(권장 1~2시간, 기획전 별도)"
       },
       "tips_i18n": {
         "ja": [
-          "本館建築はユネスコ世界遺産「ル・コルビュジエの建築作品」の一部",
-          "ロダンの「考える人」は庭で無料鑑賞できる",
-          "月曜休館"
+          "JR上野駅公園口から徒歩1分。美術館専用駐車場なし。",
+          "常設展無料観覧日：原則毎月第2日曜、5月18日、11月3日。詳細は公式案内確認。",
+          "前庭の屋外彫刻、建築外観は無料で鑑賞できる範囲がある。",
+          "2027年1月12日～3月19日（予定）は施設整備のため常設展長期休室。企画展の状況は別途確認。",
+          "常設展は2027年3月20日から料金改定。展示作品・開催日・入館条件は公式情報参照。"
         ],
         "zh": [
-          "主馆建筑是联合国教科文组织世界遗产的一部分",
-          "罗丹的《思想者》可在庭园免费观赏",
-          "周一闭馆"
+          "JR上野站公园口步行1分钟；无专用停车场。",
+          "常设展免费日：原则每月第二个周日、5月18日、11月3日，详见官方公告。",
+          "前庭室外雕塑及建筑外观有可免费欣赏区域。",
+          "2027年1月12日至3月19日（计划）常设展因设施整备暂停，特展另行确认。",
+          "2027年3月20日起常设展涨价；展品、展期及入馆条件以官方信息为准。"
         ],
         "en": [
-          "The main building is part of the Le Corbusier UNESCO World Heritage listing",
-          "Rodin's Thinker can be viewed free in the garden",
-          "Closed on Mondays"
+          "One minute from JR Ueno Park Exit; no museum parking.",
+          "Free permanent collection days: generally second Sunday monthly, May 18 and Nov 3; check official notices.",
+          "Outdoor sculptures and architecture can be appreciated in free-access areas.",
+          "Permanent collection closure planned Jan 12–Mar 19, 2027 for facility maintenance; check special exhibitions separately.",
+          "Permanent collection fees change Mar 20, 2027. Check official notices for displays and entry conditions."
         ],
         "ko": [
-          "본관 건축은 유네스코 세계유산의 일부",
-          "로댕의 「생각하는 사람」은 정원에서 무료 감상 가능",
-          "월요일 휴관"
+          "JR 우에노역 공원 출구 도보 1분. 전용 주차장 없음.",
+          "상설전 무료일: 원칙 매월 둘째 일요일, 5/18, 11/3. 공식 안내 확인.",
+          "앞뜰 야외 조각 및 건축 외관은 무료 관람 가능 구역이 있다.",
+          "2027/1/12~3/19(예정) 시설 정비로 상설전 휴실. 기획전 별도 확인.",
+          "2027/3/20 상설전 요금 개정. 전시 및 입장 조건은 공식 안내 확인."
         ]
       },
       "image": "../images/観光地/国立西洋美術館.jpg",
-      "address": "東京都台東区上野公園7-7"
+      "address": "東京都台東区上野公園7-7",
+      "highlights": [
+        {
+          "name": "ル・コルビュジエの本館",
+          "name_i18n": {
+            "ja": "ル・コルビュジエの本館",
+            "zh": "勒·柯布西耶主馆",
+            "en": "Le Corbusier's Main Building",
+            "ko": "르 코르뷔지에 본관"
+          },
+          "desc": "ピロティやスロープ、19世紀ホールなど近代建築の特徴を鑑賞。",
+          "desc_i18n": {
+            "ja": "ピロティやスロープ、19世紀ホールなど近代建築の特徴を鑑賞。",
+            "zh": "欣赏架空柱、坡道及19世纪大厅等近代建筑特点。",
+            "en": "Explore pilotis, ramps and the Nineteenth Century Hall.",
+            "ko": "필로티, 경사로, 19세기 홀을 감상한다."
+          },
+          "location": "本館",
+          "location_i18n": {
+            "ja": "本館",
+            "zh": "主馆",
+            "en": "Main Building",
+            "ko": "본관"
+          },
+          "sourceUrl": "https://www.nmwa.go.jp/jp/about/building.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "松方コレクション",
+          "name_i18n": {
+            "ja": "松方コレクション",
+            "zh": "松方收藏",
+            "en": "Matsukata Collection",
+            "ko": "마쓰카타 컬렉션"
+          },
+          "desc": "印象派絵画やロダンの彫刻を核とするコレクション。",
+          "desc_i18n": {
+            "ja": "印象派絵画やロダンの彫刻を核とするコレクション。",
+            "zh": "以印象派绘画与罗丹雕塑为核心的收藏。",
+            "en": "A collection rooted in Impressionism and Rodin's sculptures.",
+            "ko": "인상주의 회화와 로댕 조각을 중심으로 한 컬렉션."
+          },
+          "location": "本館・新館",
+          "location_i18n": {
+            "ja": "本館・新館",
+            "zh": "主馆及新馆",
+            "en": "Main Building and New Wing",
+            "ko": "본관·신관"
+          },
+          "sourceUrl": "https://www.nmwa.go.jp/jp/collection/introduction.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "西洋絵画の常設展",
+          "name_i18n": {
+            "ja": "西洋絵画の常設展",
+            "zh": "西方绘画常设展",
+            "en": "Permanent collection of Western paintings",
+            "ko": "서양 회화 상설전"
+          },
+          "desc": "中世末期から近代までの作品を展示。展示替えあり。",
+          "desc_i18n": {
+            "ja": "中世末期から近代までの作品を展示。展示替えあり。",
+            "zh": "展示中世纪晚期至近代作品，展品会调整。",
+            "en": "Works from the late Middle Ages to modern art; displays rotate.",
+            "ko": "중세 후기부터 근대까지 작품 전시. 교체 있음."
+          },
+          "location": "本館・新館",
+          "location_i18n": {
+            "ja": "本館・新館",
+            "zh": "主馆及新馆",
+            "en": "Main Building and New Wing",
+            "ko": "본관·신관"
+          },
+          "sourceUrl": "https://www.nmwa.go.jp/jp/collection/introduction.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "ロダンの屋外彫刻",
+          "name_i18n": {
+            "ja": "ロダンの屋外彫刻",
+            "zh": "罗丹室外雕塑",
+            "en": "Rodin outdoor sculptures",
+            "ko": "로댕 야외 조각"
+          },
+          "desc": "《考える人》《地獄の門》などと建築の関係を楽しめる。",
+          "desc_i18n": {
+            "ja": "《考える人》《地獄の門》などと建築の関係を楽しめる。",
+            "zh": "欣赏《思想者》《地狱之门》等与建筑的关系。",
+            "en": "Appreciate The Thinker, The Gates of Hell and architecture together.",
+            "ko": "생각하는 사람, 지옥의 문과 건축의 조화를 감상한다."
+          },
+          "location": "前庭",
+          "location_i18n": {
+            "ja": "前庭",
+            "zh": "前庭",
+            "en": "Forecourt",
+            "ko": "앞뜰"
+          },
+          "sourceUrl": "https://www.nmwa.go.jp/jp/about/building.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "前川國男設計の新館",
+          "name_i18n": {
+            "ja": "前川國男設計の新館",
+            "zh": "前川国男设计的新馆",
+            "en": "Kunio Maekawa's New Wing",
+            "ko": "마에카와 구니오 신관"
+          },
+          "desc": "1979年に加わった展示空間。",
+          "desc_i18n": {
+            "ja": "1979年に加わった展示空間。",
+            "zh": "1979年增建的展览空间。",
+            "en": "Gallery spaces added in 1979.",
+            "ko": "1979년 증축된 전시 공간."
+          },
+          "location": "新館",
+          "location_i18n": {
+            "ja": "新館",
+            "zh": "新馆",
+            "en": "New Wing",
+            "ko": "신관"
+          },
+          "sourceUrl": "https://www.nmwa.go.jp/jp/about/building.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "企画展示館",
+          "name_i18n": {
+            "ja": "企画展示館",
+            "zh": "企划展馆",
+            "en": "Special exhibition galleries",
+            "ko": "기획전시관"
+          },
+          "desc": "前庭地下を利用した企画展の会場。会期・料金は展覧会ごとに確認。",
+          "desc_i18n": {
+            "ja": "前庭地下を利用した企画展の会場。会期・料金は展覧会ごとに確認。",
+            "zh": "利用前庭地下空间举办特展，展期及费用因展而异。",
+            "en": "Special exhibitions beneath the forecourt; dates and prices vary.",
+            "ko": "앞뜰 지하의 기획전 공간. 전시별 기간·요금 확인."
+          },
+          "location": "企画展示館",
+          "location_i18n": {
+            "ja": "企画展示館",
+            "zh": "企划展馆",
+            "en": "Special exhibition wing",
+            "ko": "기획전시관"
+          },
+          "sourceUrl": "https://www.nmwa.go.jp/jp/visit/floorplans.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        }
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              139.7759035,
+              35.7160953
+            ],
+            [
+              139.7756855,
+              35.7157831
+            ],
+            [
+              139.7756487,
+              35.7157976
+            ],
+            [
+              139.7753142,
+              35.7152963
+            ],
+            [
+              139.7752346,
+              35.7151841
+            ],
+            [
+              139.7751417,
+              35.7150531
+            ],
+            [
+              139.7755298,
+              35.7148797
+            ],
+            [
+              139.7758536,
+              35.7147259
+            ],
+            [
+              139.7762733,
+              35.7153098
+            ],
+            [
+              139.7762388,
+              35.7153262
+            ],
+            [
+              139.7765622,
+              35.7157762
+            ],
+            [
+              139.7759035,
+              35.7160953
+            ]
+          ]
+        ]
+      },
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/way/203960903",
+        "sourceWayVersion": 39,
+        "sourceSnapshot": "https://github.com/biubiu52011/pixel-tetsudo/actions/runs/49597774398",
+        "fetchedAt": "2026-12-16",
+        "scope": "Mapped museum grounds including forecourt and buildings; not building footprint or UNESCO surveyed boundary.",
+        "officialReference": "https://www.nmwa.go.jp/jp/about/building.html",
+        "reviewStatus": "mapped-reference",
+        "osmAreaM2": 9697,
+        "areaMethod": "approximate local planar shoelace"
+      }
     },
     {
       "name": "江戸東京博物館",
