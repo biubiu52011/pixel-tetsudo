@@ -16,8 +16,15 @@ body[data-page="tourism-spot"] .article-content--spot .guide-list {
   margin: 0;
   min-width: 0;
 }
-body[data-page="tourism-spot"] .guide-section .highlight-list + .guide-list {
-  margin-top: 16px;
+body[data-page="tourism-spot"] .guide-copy .highlight-photo {
+  margin-top: 10px;
+  max-width: 360px;
+}
+body[data-page="tourism-spot"] .guide-copy .highlight-meta + .guide-description {
+  margin-top: 4px;
+}
+body[data-page="tourism-spot"] .guide-row[data-guide-source="highlight"] {
+  align-items: flex-start;
 }
 body[data-page="tourism-spot"] .guide-row {
   display: flex;

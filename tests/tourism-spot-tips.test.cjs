@@ -62,12 +62,18 @@ test('图文指南样式限于景点，支持长文本及行间分隔', () => {
   assert.ok(!css.includes('tips-list--spot'));
 });
 
-test('看点卡片与提示共用一个指南标题，保留单独内容与空态', () => {
+test('结构化看点与提示共用统一图文列表，保留图片与元数据和空态', () => {
   const { render } = setup('ja');
-  const item = { name: 'test', highlights: [{ name: '展示物', desc: '説明', image: '../images/test.jpg' }], tips: ['予約'] };
+  const item = { name: 'test', highlights: [{ name: '展示物', desc: '説明', image: '../images/test.jpg', location: '本館', fee: '500円', hours: '9:30' }], tips: ['予約'] };
   const both = render(item);
   assert.equal((both.match(/<h3 class="section-heading">ガイド<\/h3>/g) || []).length, 1);
-  assert.ok(both.includes('highlight-item'));
+  assert.ok(!both.includes('highlight-item'));
+  assert.ok(!both.includes('highlight-list'));
+  assert.equal((both.match(/class="guide-row"/g) || []).length, 2);
+  assert.equal((both.match(/class="guide-list"/g) || []).length, 1);
+  assert.ok(both.includes('data-guide-source="highlight"'));
+  assert.ok(both.includes('本館') && both.includes('500円') && both.includes('9:30'));
+  assert.ok(!render({ name: 'test', highlights: [{ name: 'bad', image: 'https://example.com/bad.jpg' }] }).includes('bad.jpg'));
   assert.ok(both.includes('../images/test.jpg'));
   assert.ok(both.includes('guide-list'));
   assert.ok(!both.includes('<h3 class="section-heading">見どころ</h3>'));
@@ -85,7 +91,11 @@ test('看点卡片与提示共用一个指南标题，保留单独内容与空�
       const html = render(spot);
       const valid = (spot.tips || []).filter(t => typeof t === 'string' && t.trim());
       const found = Array.from(html.matchAll(/data-guide-kind="([^"]+)"/g), m => m[1]);
-      assert.equal(found.length, valid.length);
+      const features = (spot.highlights || []).filter(h => h && (h.name_i18n?.[lang] || h.name || h.name_i18n?.ja));
+      assert.equal(found.length, valid.length + features.length);
+      assert.equal((html.match(/data-guide-source="highlight"/g) || []).length, features.length);
+      assert.ok(!html.includes('class="highlight-list"'));
+      assert.equal((html.match(/class="guide-list"/g) || []).length, found.length ? 1 : 0);
       assert.ok(!html.includes('detail.guide_'));
       if (lang === 'ja') kinds.set(spot.name, found);
       else assert.deepEqual(found, kinds.get(spot.name));

@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-16 — 景点ガイド统一图文列表（PARTIAL）
+
+- 核查8处共29项结构化 highlights，旧版卡片与 tips 图标行混排。统一景点渲染为一个 guide-list，保留看点原名、四语说明、位置、费用、开放时间及本地图片；语义图标取日文标题，未知使用看点图标。普通 tips 原规则及店铺/活动、地图、楼层、500条数据库均不变。三详情页资源指纹同步，专项测试新增混合列表、元数据、外链图片拒绝及全景点四语计数断言。正式 CI/CD 和手机目视待验。
+
 ## 2026-12-16 — 国立西洋美術館详情及用地范围（PARTIAL）
 
 - 五段四语介绍、六项见所、开放及票价、2027/1/12–3/19予定常设展休室、2027/3/20调价，依据 https://www.nmwa.go.jp/jp/about/ 、https://www.nmwa.go.jp/jp/about/building.html 、https://www.nmwa.go.jp/jp/collection/introduction.html 、https://www.nmwa.go.jp/jp/visit/ 、https://www.nmwa.go.jp/jp/visit/floorplans.html 、https://www.artmuseums.go.jp/2026/09/13310.html 。OSM way 203960903 v39 场馆用地 Polygon（12个坐标含闭环，约9697㎡），不使用建筑单体或上野公园轮廓。三套数据仅修改该条；保留原图路径，图片目视、CI/CD及线上验收待完成。坐标来源 https://github.com/biubiu52011/pixel-tetsudo/actions/runs/49597774398 。

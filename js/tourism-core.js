@@ -391,6 +391,15 @@
   }
 
   // 特色是主体地点的补充介绍，不是嵌套详情页。来源只留在数据层。
+  // Shared local-gallery validation for both highlight renderers.
+  function buildHighlightPhoto(feature, name) {
+    return typeof feature.image === 'string'
+        && /^\.\.\/images\/(?:[^/\\?#]+\/)*[^/\\?#]+\.(?:jpe?g|png|webp|avif)$/i.test(feature.image)
+        && !/(?:^|\/)\.\.(?:\/|$)/.test(feature.image.slice(3))
+        && !/%/.test(feature.image)
+        ? '<img class="highlight-photo" src="' + escapeHtml(feature.image) + '" alt="' + escapeHtml(name) + '" loading="lazy" decoding="async">' : '';
+  }
+
   function buildHighlightsHtml(spot, contentOnly) {
     if (!spot || !Array.isArray(spot.highlights)) return '';
     var items = spot.highlights.map(function(feature) {
@@ -404,11 +413,7 @@
       var meta = (locationText ? '<span class="highlight-location">' + escapeHtml(locationText) + '</span>' : '')
         + (feeText ? '<span class="highlight-fee">' + escapeHtml(feeText) + '</span>' : '');
       // 只接受站内图库路径；没有实景照片时自然省略，不显示占位或外链。
-      var image = typeof feature.image === 'string'
-        && /^\.\.\/images\/(?:[^/\\?#]+\/)*[^/\\?#]+\.(?:jpe?g|png|webp|avif)$/i.test(feature.image)
-        && !/(?:^|\/)\.\.(?:\/|$)/.test(feature.image.slice(3))
-        && !/%/.test(feature.image)
-        ? '<img class="highlight-photo" src="' + escapeHtml(feature.image) + '" alt="' + escapeHtml(name) + '" loading="lazy" decoding="async">' : '';
+      var image = buildHighlightPhoto(feature, name);
       return '<article class="highlight-item">' + image
         + '<div class="highlight-copy"><h4 class="highlight-title">' + escapeHtml(name) + '</h4>'
         + (meta ? '<div class="highlight-meta">' + meta + '</div>' : '')
@@ -456,27 +461,54 @@
     return 'info';
   }
 
+  function guideIconHtml(kind) {
+    return '<span class="guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + GUIDE_ICONS[kind] + '</svg></span>';
+  }
+
   function buildGuideRows(spot) {
     if (!Array.isArray(spot.tips)) return '';
-    var rows = spot.tips.map(function(raw, i) {
+    return spot.tips.map(function(raw, i) {
       if (typeof raw !== 'string' || !raw.trim()) return '';
       var localized = spot.tips_i18n && spot.tips_i18n[state.lang] && spot.tips_i18n[state.lang][i];
       var canonical = spot.tips_i18n && spot.tips_i18n.ja && spot.tips_i18n.ja[i] || raw;
       var kind = guideKind(canonical);
       var auto = state.lang !== 'ja' && !localized;
       return '<li class="guide-row" data-guide-kind="' + kind + '">'
-        + '<span class="guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + GUIDE_ICONS[kind] + '</svg></span>'
+        + guideIconHtml(kind)
         + '<div class="guide-copy"><h4 class="guide-title">' + escapeHtml(t('detail.guide_' + kind)) + '</h4>'
         + '<p class="guide-description"' + (auto ? ' data-auto-translate="ja"' : '') + '>' + escapeHtml(localized || raw) + '</p></div></li>';
     }).join('');
-    return rows ? '<ul class="guide-list">' + rows + '</ul>' : '';
   }
 
-  // 结构化亮点和图文导览保持在同一章节，保留原有照片、费用与时间。
+  // Structured highlights use the same visual guide rows as ordinary tips.
+  function buildHighlightGuideRows(spot) {
+    if (!Array.isArray(spot.highlights)) return '';
+    return spot.highlights.map(function(feature) {
+      if (!feature || typeof feature !== 'object') return '';
+      var name = getI18nField(feature, 'name');
+      if (!name) return '';
+      var canonical = (feature.name_i18n && feature.name_i18n.ja) || feature.name || '';
+      var kind = guideKind(canonical);
+      if (kind === 'info') kind = 'highlight';
+      var description = getI18nField(feature, 'desc');
+      var locationText = getI18nField(feature, 'location');
+      var feeText = getI18nField(feature, 'fee');
+      var hours = getI18nField(feature, 'hours');
+      var meta = (locationText ? '<span class="highlight-location">' + escapeHtml(locationText) + '</span>' : '')
+        + (feeText ? '<span class="highlight-fee">' + escapeHtml(feeText) + '</span>' : '');
+      return '<li class="guide-row" data-guide-kind="' + kind + '" data-guide-source="highlight">'
+        + guideIconHtml(kind)
+        + '<div class="guide-copy"><h4 class="guide-title">' + escapeHtml(name) + '</h4>'
+        + (meta ? '<div class="highlight-meta">' + meta + '</div>' : '')
+        + (description ? '<p class="guide-description">' + escapeHtml(description) + '</p>' : '')
+        + (hours ? '<p class="highlight-hours"><span class="highlight-hours-label">' + escapeHtml(t('detail.info_hours')) + '</span><span>' + escapeHtml(hours) + '</span></p>' : '')
+        + buildHighlightPhoto(feature, name) + '</div></li>';
+    }).join('');
+  }
+
   function buildGuideHtml(spot) {
-    var highlights = buildHighlightsHtml(spot, true);
-    var guide = buildGuideRows(spot);
-    return highlights || guide ? '<section class="article-section highlight-section guide-section"><h3 class="section-heading">' + escapeHtml(t('detail.tips')) + '</h3>' + highlights + guide + '</section>' : '';
+    var rows = buildHighlightGuideRows(spot) + buildGuideRows(spot);
+    return rows ? '<section class="article-section highlight-section guide-section"><h3 class="section-heading">' + escapeHtml(t('detail.tips')) + '</h3><ul class="guide-list">' + rows + '</ul></section>' : '';
   }
 
   // 楼层导览由共享组件渲染，设施仅按明确楼层关联。
