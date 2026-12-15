@@ -19243,8 +19243,8 @@
     {
       "name": "Butterfly dogcandy（バタフライ ドッグキャンディ）",
       "coord": [
-        35.743846,
-        139.777706
+        35.743843,
+        139.777705
       ],
       "dist": "東京メトロ千代田線 町屋駅 徒歩4分／都電荒川線 町屋二丁目駅 徒歩1分",
       "desc": "町屋の犬服専門アトリエ。オートクチュール経験のある職人が小型犬から大型犬まで、サイズ・生地・デザインを選べるセミオーダー服を製作する。フルオーダーや初心者向けの少人数制ソーイングレッスンにも対応。",
@@ -19254,7 +19254,7 @@
         "shopping"
       ],
       "image": "../images/観光地/Butterfly dogcandy（バタフライ ドッグキャンディ）.jpg",
-      "hours": "レッスンは予約制・日程はコースによる（来訪前に要確認）",
+      "hours": "予約制。2025年8月22日告知：水曜昼・土曜は通常、日曜・水曜18時以降は当面休止。最新日程は要確認。",
       "fee": "セミオーダー基本料金 5,500円～／体験限定価格 5,500円～／通常レッスン 6,600円/回（材料費・入会金別）",
       "name_i18n": {
         "ja": "Butterfly dogcandy（バタフライ ドッグキャンディ）",
@@ -19269,10 +19269,10 @@
         "ko": "마치야의 반려견 의류 공방. 오트쿠튀르 경험이 있는 전문가가 소형견부터 대형견까지 치수·원단·디자인을 선택할 수 있는 반맞춤 의류를 제작하며 완전 맞춤 및 초보자 소규모 재봉 수업도 제공한다."
       },
       "hours_i18n": {
-        "ja": "レッスンは予約制・日程はコースによる（来訪前に要確認）",
-        "zh": "课程需预约，时间依课程而异（到访前确认）",
-        "en": "Lessons by reservation; schedules vary by course (confirm before visiting)",
-        "ko": "수업 예약제, 과정별 일정 상이(방문 전 확인)"
+        "ja": "予約制。2025年8月22日告知：水曜昼・土曜は通常、日曜・水曜18時以降は当面休止。最新日程は要確認。",
+        "zh": "预约制。2025年8月22日公告：周三白天及周六正常，周日及周三18时后暂时停课；最新安排需确认。",
+        "en": "Reservation required. Notice of Aug 22, 2025: Wednesday daytime and Saturday lessons continued; Sunday and Wednesday after 18:00 were suspended until further notice. Confirm current dates.",
+        "ko": "예약제. 2025년 8월 22일 공지: 수요일 낮·토요일 정상, 일요일·수요일 18시 이후 당분간 휴강. 최신 일정 확인 필요."
       },
       "fee_i18n": {
         "ja": "セミオーダー基本料金 5,500円～／体験限定価格 5,500円～／通常レッスン 6,600円/回（材料費・入会金別）",
@@ -19283,12 +19283,12 @@
       "address": "東京都荒川区町屋2-17-26 バタフライ3F",
       "visitNotes": [
         {
-          "text": "商品価格は公式通販の基本料金。生地・デザイン変更などで変動する。来訪・レッスンは事前に問い合わせを。",
+          "text": "商品は公式通販の基本料金。レッスンは事前予約・日程確認を。体験プランによってはペット同伴不可のため、首回り・胴回り・着丈を事前に採寸。",
           "i18n": {
-            "ja": "商品価格は公式通販の基本料金。生地・デザイン変更などで変動する。来訪・レッスンは事前に問い合わせを。",
-            "zh": "商品为官方网店基础价，选材和设计调整可能另收费。到访及课程请提前联系。",
-            "en": "Prices are official online base prices; fabric and design changes may cost extra. Contact the atelier before visiting or booking.",
-            "ko": "공식 온라인몰 기본가로 원단·디자인 변경 시 달라질 수 있다. 방문 및 수업은 사전 문의할 것."
+            "ja": "商品は公式通販の基本料金。レッスンは事前予約・日程確認を。体験プランによってはペット同伴不可のため、首回り・胴回り・着丈を事前に採寸。",
+            "zh": "商品为官方网店基础价。课程须提前预约并确认日期；部分体验不允许携带宠物，需提前测量颈围、胸围及背长。",
+            "en": "Product prices are official online base prices. Reserve and confirm lesson dates. Some workshops prohibit pets; measure neck, chest and back length in advance.",
+            "ko": "상품은 공식 온라인몰 기본가. 수업은 사전 예약 및 일정 확인 필요. 일부 체험은 반려동물 동반 불가로 목둘레·가슴둘레·등길이를 미리 측정할 것."
           }
         }
       ],
@@ -19297,28 +19297,28 @@
         {
           "item": "タンクトップ",
           "price": "5,500円",
-          "sourceUrl": "https://butterflydog.shop-pro.jp/?cbid=2910549&csid=0&mode=cate",
+          "sourceUrl": "https://butterflydog.shop-pro.jp/?pid=180403011",
           "sourceType": "official",
           "verifiedAt": "2026-12-16"
         },
         {
           "item": "Tシャツ",
           "price": "6,600円",
-          "sourceUrl": "https://butterflydog.shop-pro.jp/?cbid=2910549&csid=0&mode=cate",
+          "sourceUrl": "https://butterflydog.shop-pro.jp/?pid=180410395",
           "sourceType": "official",
           "verifiedAt": "2026-12-16"
         },
         {
           "item": "キャミソール",
           "price": "5,500円",
-          "sourceUrl": "https://butterflydog.shop-pro.jp/?cbid=2910549&csid=0&mode=cate",
+          "sourceUrl": "https://butterflydog.shop-pro.jp/?pid=180867763",
           "sourceType": "official",
           "verifiedAt": "2026-12-16"
         },
         {
           "item": "オールインワン",
           "price": "10,780円",
-          "sourceUrl": "https://butterflydog.shop-pro.jp/?cbid=2910549&csid=0&mode=cate",
+          "sourceUrl": "https://butterflydog.shop-pro.jp/?pid=180877407",
           "sourceType": "official",
           "verifiedAt": "2026-12-16"
         }
