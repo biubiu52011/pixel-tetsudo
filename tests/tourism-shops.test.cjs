@@ -1110,3 +1110,20 @@ test('relocated studio detail resolves old URL in all four languages without old
     assert.equal(window.TourismDetailCore.computeDistance(spot,'Nishi-Nippori').stationName,'');
   }
 });
+
+
+test('Cha Tea is the takeaway British tea and baking shop, not the separate tea school', () => {
+  const { spots } = JSON.parse(source('data/core/tourism_data.json'));
+  const spot = spots.find(s => s.name === 'Cha Tea');
+  assert.equal(spot.tourismType, 'shop');
+  assert.equal(spot.address, '東京都荒川区西日暮里3-9-21');
+  assert.match(spot.hours, /11:00～16:00/);
+  assert.match(spot.hours, /11:00～17:00/);
+  assert.equal(spot.menu.length, 8);
+  assert.ok(spot.menu.every(m => m.sourceType === 'official' && m.sourceUrl && !m.price && !m.img && !m.cover));
+  assert.match(spot.visitNotes[0].text, /3-3-11/);
+  for (const lang of ['ja','zh','en','ko']) {
+    assert.ok(spot.desc_i18n[lang] && spot.hours_i18n[lang] && spot.fee_i18n[lang]);
+    assert.equal(spot.menu_i18n.filter(m => m[lang]).length, 8);
+  }
+});

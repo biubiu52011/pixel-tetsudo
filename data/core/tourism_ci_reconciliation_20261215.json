@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-15",
-  "purpose": "恢复四项已提交观光更新的审计链；前后记录来自固定Git提交，非全量重新核验。プネウマカレー十项价格本次对照官方网页核验。 ポポーの新規更新を追記：第三者取材・口コミによる商品例（公式未確認）、現行価格不採用。 美火土陶椀：公式移転告知に基づき旧東京拠点を除外、原記録を保存（事業廃止ではない）。 旧URLの案内は新工房情報へ更新し、周辺観光検索からは除外。",
+  "purpose": "恢复四项已提交观光更新的审计链；前后记录来自固定Git提交，非全量重新核验。プネウマカレー十项价格本次对照官方网页核验。 ポポーの新規更新を追記：第三者取材・口コミによる商品例（公式未確認）、現行価格不採用。 美火土陶椀：公式移転告知に基づき旧東京拠点を除外、原記録を保存（事業廃止ではない）。 旧URLの案内は新工房情報へ更新し、周辺観光検索からは除外。 Cha Tea: 店舗と紅茶教室の混同を訂正、公式商品例8件を価格なしで登録。",
   "baseline": "02f272173c20c526759b6b8654096f8993c4c732",
   "sourceHead": "d88bd93d2a86672c70140d7b4a6618ff6393457f",
   "records": [
@@ -1261,6 +1261,245 @@
         ]
       },
       "detailVisibility": "direct_link_only"
+    },
+    {
+      "name": "Cha Tea",
+      "sources": [
+        "https://chatea.tea-school.com/",
+        "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea",
+        "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E5%BA%97%E8%88%97%E6%A1%88%E5%86%85",
+        "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E7%B4%85%E8%8C%B6",
+        "https://arakawa.news/chatea/"
+      ],
+      "reviewedAt": "2026-12-15",
+      "reason": "Correct conflation of shop and separate reservation-only tea school. Official product examples, no current price claims; retain existing hero and coordinates pending independent visual/geographic verification.",
+      "before": {
+        "name": "Cha Tea",
+        "coord": [
+          35.729501,
+          139.767785
+        ],
+        "dist": "西日暮里駅から徒歩5分",
+        "desc": "英国邸宅のような建物で紅茶を学ぶ教室。淹れ方の基本からティーパーティーの開き方までコースで学べる。",
+        "tags": [
+          "all",
+          "food",
+          "cafe"
+        ],
+        "image": "../images/観光地/Cha Tea.jpg",
+        "hours": "完全予約制（体験レッスンあり・詳細はHP）",
+        "fee": "入場・体験は実費",
+        "name_i18n": {
+          "ja": "Cha Tea",
+          "zh": "Cha Tea",
+          "en": "Cha Tea",
+          "ko": "차 티"
+        },
+        "desc_i18n": {
+          "ja": "英国邸宅のような建物で紅茶を学ぶ教室。淹れ方の基本からティーパーティーの開き方までコースで学べる。",
+          "zh": "在英伦宅邸般建筑里学红茶的教室，从冲泡基础到茶会举办皆可按课程学习。",
+          "en": "A tea school in an English-mansion-style house; courses cover brewing basics to hosting tea parties.",
+          "ko": "영국 저택 같은 건물에서 홍차를 배우는 교실, 우리는 법 기본부터 티파티 열기까지 코스로 학습."
+        },
+        "hours_i18n": {
+          "ja": "完全予約制（体験レッスンあり・詳細はHP）",
+          "zh": "完全预约制（有体验课·详见官网）",
+          "en": "Reservation required (taster lessons available; see HP)",
+          "ko": "완전예약제 (체험 레슨 있음·상세 HP)"
+        },
+        "fee_i18n": {
+          "ja": "入場・体験は実費",
+          "zh": "入场与体验自费",
+          "en": "Admission and experience at your own expense",
+          "ko": "입장·체험은 별도"
+        },
+        "address": "東京都荒川区西日暮里3-9-21",
+        "visitNotes": [
+          {
+            "text": "チケット制で都合の良い日に",
+            "i18n": {
+              "ja": "チケット制で都合の良い日に",
+              "zh": "凭券制可安排方便日",
+              "en": "Ticket system for flexible dates",
+              "ko": "티켓제로 편한 날에"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "Cha Tea",
+        "coord": [
+          35.729501,
+          139.767785
+        ],
+        "dist": "西日暮里駅から徒歩5分",
+        "desc": "谷中の住宅街にある英国菓子と紅茶の持ち帰り専門店。2002年創業のCha Tea紅茶教室が2021年に開いた店舗で、ロンドンの街並みを思わせる細身の英国風建築が目印。店内にはインド、スリランカ、中国、ネパールなどの産地から選んだ紅茶の茶葉やティーバッグが並び、2階の工房で作るスコーン、ショートブレッド、ヴィクトリアサンドウィッチなどの焼き菓子を販売する。お気に入りの茶葉と菓子を選び、自宅で英国式のティータイムを楽しめる。日暮里・西日暮里から谷中を散策する途中の買い物にもおすすめ。店内飲食はなく、近くの予約制紅茶教室とは別の施設。",
+        "tags": [
+          "all",
+          "food",
+          "sweets",
+          "shopping"
+        ],
+        "image": "../images/観光地/Cha Tea.jpg",
+        "hours": "平日11:00～16:00／土日祝11:00～17:00（営業日は公式カレンダー・Xで確認）",
+        "fee": "商品により異なる（店頭で確認）",
+        "name_i18n": {
+          "ja": "Cha Tea",
+          "zh": "Cha Tea",
+          "en": "Cha Tea",
+          "ko": "차 티"
+        },
+        "desc_i18n": {
+          "ja": "谷中の住宅街にある英国菓子と紅茶の持ち帰り専門店。2002年創業のCha Tea紅茶教室が2021年に開いた店舗で、ロンドンの街並みを思わせる細身の英国風建築が目印。店内にはインド、スリランカ、中国、ネパールなどの産地から選んだ紅茶の茶葉やティーバッグが並び、2階の工房で作るスコーン、ショートブレッド、ヴィクトリアサンドウィッチなどの焼き菓子を販売する。お気に入りの茶葉と菓子を選び、自宅で英国式のティータイムを楽しめる。日暮里・西日暮里から谷中を散策する途中の買い物にもおすすめ。店内飲食はなく、近くの予約制紅茶教室とは別の施設。",
+          "zh": "位于谷中住宅区的英国传统糕点与红茶外带专门店。源自2002年创立的Cha Tea红茶教室，专门店于2021年开业，狭长的英式建筑令人联想到伦敦街景。店内销售来自印度、斯里兰卡、中国、尼泊尔等产地的精选红茶，包括散装茶叶和茶包；二楼工房制作司康、黄油酥饼、维多利亚夹心蛋糕等英式糕点。可以搭配茶叶与糕点，将英式下午茶文化带回家，也适合从日暮里或西日暮里漫步谷中时顺路选购。店内不提供堂食，与附近需要预约的红茶教室是不同设施。",
+          "en": "A takeaway specialist in British baking and tea in Yanaka's residential streets. Opened in 2021 by Cha Tea, whose tea school began in 2002, the narrow British-style building recalls a London streetscape. It offers selected loose-leaf teas and tea bags from origins including India, Sri Lanka, China and Nepal, alongside scones, shortbread and Victoria sponge cakes baked upstairs. Choose a tea and a treat for a British-style tea break at home, or stop by while exploring Yanaka from Nippori or Nishi-Nippori. There is no eat-in service; the nearby appointment-only tea school is a separate venue.",
+          "ko": "야나카 주택가에 자리한 영국식 과자와 홍차 포장 전문점. 2002년 시작한 Cha Tea 홍차 교실이 2021년 개점했으며 런던 거리를 연상시키는 좁고 긴 영국풍 건물이 눈에 띈다. 인도·스리랑카·중국·네팔 등에서 고른 찻잎과 티백을 판매하고 2층 공방에서 스콘, 쇼트브레드, 빅토리아 스펀지케이크 등을 만든다. 홍차와 과자를 골라 집에서 영국식 티타임을 즐기거나 닛포리·니시닛포리에서 야나카를 산책하며 들르기 좋다. 매장 내 취식은 불가하며 인근 예약제 홍차 교실과는 별도 시설이다."
+        },
+        "hours_i18n": {
+          "ja": "平日11:00～16:00／土日祝11:00～17:00（営業日は公式カレンダー・Xで確認）",
+          "zh": "营业日内：平日11:00–16:00／周末及节假日11:00–17:00（营业日期请查官网日历及X）",
+          "en": "On opening days: weekdays 11:00–16:00; weekends/holidays 11:00–17:00 (check official calendar and X)",
+          "ko": "영업일 기준 평일 11:00~16:00 / 주말·공휴일 11:00~17:00 (공식 달력·X 확인)"
+        },
+        "fee_i18n": {
+          "ja": "商品により異なる（店頭で確認）",
+          "zh": "因商品而异（以店内标价为准）",
+          "en": "Varies by product; check in store",
+          "ko": "상품별 상이 (매장 확인)"
+        },
+        "address": "東京都荒川区西日暮里3-9-21",
+        "visitNotes": [
+          {
+            "text": "テイクアウトのみ。店内飲食はできません。紅茶教室（西日暮里3-3-11）は別施設で完全予約制。",
+            "i18n": {
+              "ja": "テイクアウトのみ。店内飲食はできません。紅茶教室（西日暮里3-3-11）は別施設で完全予約制。",
+              "zh": "仅外带，不提供堂食。红茶教室（西日暮里3-3-11）为独立设施，须提前预约。",
+              "en": "Takeaway only; no eat-in. The tea school at 3-3-11 Nishi-Nippori is separate and requires a reservation.",
+              "ko": "포장 전용이며 매장 내 취식은 불가하다. 니시닛포리 3-3-11의 홍차 교실은 별도 시설로 예약이 필요하다."
+            }
+          },
+          {
+            "text": "営業日は公式カレンダー・Xを確認。住宅街のため開店前の待機は15分前から、壁に沿って静かに並ぶ。",
+            "i18n": {
+              "ja": "営業日は公式カレンダー・Xを確認。住宅街のため開店前の待機は15分前から、壁に沿って静かに並ぶ。",
+              "zh": "到店前查看官网日历及X；店铺位于住宅区，请勿早于开门前15分钟排队，并沿墙安静等候。",
+              "en": "Check the official calendar and X before visiting. If queuing before opening, arrive no more than 15 minutes early and wait quietly along the wall.",
+              "ko": "방문 전 공식 달력과 X를 확인한다. 주택가이므로 개점 15분 전부터 벽을 따라 조용히 줄을 선다."
+            }
+          },
+          {
+            "text": "掲載商品は公式サイトの紹介例。日ごとの品ぞろえ・価格は店頭で確認を。",
+            "i18n": {
+              "ja": "掲載商品は公式サイトの紹介例。日ごとの品ぞろえ・価格は店頭で確認を。",
+              "zh": "推荐商品为官网展示示例，每日实际供应和价格请以店内为准。",
+              "en": "Products shown are examples from the official site; check daily availability and prices at the shop.",
+              "ko": "소개 상품은 공식 사이트의 예시이며 당일 판매 상품과 가격은 매장에서 확인한다."
+            }
+          }
+        ],
+        "tourismType": "shop",
+        "menu": [
+          {
+            "item": "クラシックスコーン",
+            "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "紅茶のスコーン",
+            "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "ショートブレッド",
+            "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "ヴィクトリアサンドウィッチ",
+            "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "レモンドリズルケーキ",
+            "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "キャロットケーキ",
+            "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "リーフティー",
+            "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E7%B4%85%E8%8C%B6",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "ティーバッグ",
+            "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E7%B4%85%E8%8C%B6",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "クラシックスコーン",
+            "zh": "经典司康",
+            "en": "Classic scone",
+            "ko": "클래식 스콘"
+          },
+          {
+            "ja": "紅茶のスコーン",
+            "zh": "红茶司康",
+            "en": "Tea scone",
+            "ko": "홍차 스콘"
+          },
+          {
+            "ja": "ショートブレッド",
+            "zh": "黄油酥饼",
+            "en": "Shortbread",
+            "ko": "쇼트브레드"
+          },
+          {
+            "ja": "ヴィクトリアサンドウィッチ",
+            "zh": "维多利亚夹心蛋糕",
+            "en": "Victoria sponge cake",
+            "ko": "빅토리아 스펀지케이크"
+          },
+          {
+            "ja": "レモンドリズルケーキ",
+            "zh": "柠檬糖浆蛋糕",
+            "en": "Lemon drizzle cake",
+            "ko": "레몬 드리즐 케이크"
+          },
+          {
+            "ja": "キャロットケーキ",
+            "zh": "胡萝卜蛋糕",
+            "en": "Carrot cake",
+            "ko": "당근 케이크"
+          },
+          {
+            "ja": "リーフティー",
+            "zh": "散装茶叶",
+            "en": "Loose-leaf tea",
+            "ko": "잎홍차"
+          },
+          {
+            "ja": "ティーバッグ",
+            "zh": "茶包",
+            "en": "Tea bags",
+            "ko": "티백"
+          }
+        ]
+      }
     }
   ]
 }
