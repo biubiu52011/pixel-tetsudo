@@ -875,7 +875,7 @@ test('票价回填抛错时仍回填已匹配时钟和换乘番线，不显示�
     assert.equal(node('[data-seg-arr-time="2"]').textContent,complete?'18:22':'');
     assert.equal(node('[data-seg-arr-time="2"] .journey-seg-stop-clock').hidden,!complete);
     assert.equal(node('.journey-duration').hidden,!complete);
-    assert.equal(node('.journey-schedule').hidden,complete);
+    assert.equal(nodes.has('.journey-schedule'),false);
     assert.equal(node('.journey-fare').hidden,true);
     assert.equal(node('[data-tx-idx="1"] .journey-platform-change').hidden,false);
     assert.equal(node('[data-tx-idx="1"] .journey-platform-change .journey-platform-arrow').hidden,true);
@@ -1008,9 +1008,8 @@ test('四语单乘车段也不显示未接续的独立参考及重复警告',()=
     assert.equal(node('[data-seg-dep-time="0"]').textContent,'');
     assert.equal(node('[data-seg-arr-time="0"]').textContent,'');
     assert.equal(nodes.has('[data-seg-reference="0"]'),false);
-    assert.equal(node('.journey-schedule').textContent,
-      {ja:'経路のみ（接続未確認）',zh:'仅路线（接续未确认）',en:'Route only · connection unconfirmed',ko:'경로만 · 환승 미확인'}[lang]);
-    assert.equal(node('.journey-schedule').hidden,false);
+    assert.equal(nodes.has('.journey-schedule'),false);
+    assert.doesNotMatch(source,/journey-schedule/);
     assert.equal(node('.journey-duration').hidden,true);
     assert.equal(node('[data-seg-arr-platform="0"]').hidden,false);
     assert.match(node('[data-seg-arr-platform="0"]').textContent,/2/);
