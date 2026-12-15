@@ -970,3 +970,21 @@ test('Pia Cuore uses the shared shop template and dated menu names without histo
     assert.doesNotMatch(html, /class="dp-dish-price"|class="dp-dish-img"/);
   }
 });
+
+
+test('Viet Shop legacy route retains current VIET MART localized identity without stale fee or hero', () => {
+  const spot = JSON.parse(source('data/core/tourism_data.json')).spots.find(s => s.name === 'Viet Shop（ベトショップ）');
+  const sandbox = {window:{}};
+  execute('js/tourism-type.js', sandbox);
+  assert.equal(sandbox.window.TourismType.getSpotType(spot), 'shop');
+  assert.match(spot.address, /高田馬場TOYBOXビル/);
+  assert.equal(spot.fee, undefined);
+  assert.equal(spot.image, undefined);
+  assert.equal(spot.menu, undefined);
+  for (const lang of ['ja','zh','en','ko']) {
+    assert.match(spot.name_i18n[lang], /VIET MART/);
+    const html = renderShop(spot,lang);
+    assert.match(html, /article-content--shop/);
+    assert.doesNotMatch(html, /class="dp-dish-price"|class="dp-hero-img"/);
+  }
+});
