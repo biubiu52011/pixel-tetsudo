@@ -67,7 +67,7 @@
 
 | 能力 | 当前所有者 | 边界 |
 | --- | --- | --- |
-| 详情上下文、介绍、看点、指南、楼层、地图 | `js/tourism-core.js` / `TourismDetailCore` | 三类型共用；介绍转义后保留换行 |
+| 详情上下文、介绍、看点、指南、楼层、地图 | `js/tourism-core.js` / `TourismDetailCore` | 三类型共用；介绍转义后保留换行；来源站与按代表点计算的到访站分离，到访站出口须已核验 |
 | 景点正文组装 | `js/tourism-spot.js` | 基本信息（费用固定 `detail.info_fee`）、介绍、楼层、指南、地图 |
 | 活动、店铺组装 | `js/tourism-event.js`、`js/tourism-shop.js` | 保留各类型原有布局 |
 | 共用及类型视觉 | `css/tourism-styles.css`、`css/tourism-{spot,event,shop}.css` | 类型样式限定于所属页面 |

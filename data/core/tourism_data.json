@@ -23423,8 +23423,8 @@
         35.71176920876921,
         139.77905293153458
       ],
-      "dist": "銀座線・日比谷線 上野駅 徒歩5分",
-      "desc": "上野の地下に広がる昭和38年創業の純喫茶。中世ヨーロッパ調の空間で名物ミックスサンドを。",
+      "dist": "上野駅 徒歩約4分",
+      "desc": "1963（昭和38）年創業の喫茶店。上野駅東側の光和ビル地下1階にあり、階段を下りるとヨーロッパの城を思わせる空間が広がる。\n\nシャンデリアや装飾を施した壁、ソファ、エルミタージュを題材としたステンドグラスが特徴。昭和の喫茶店文化を感じながら、上野の街歩きの合間にコーヒーや軽食を楽しめる。\n\nミックスサンド、ナポリタン、クリームソーダなど昔ながらの喫茶メニューが知られる。価格や営業状況は来店前に確認を。全席喫煙可との掲載情報があるため、煙が苦手な方や年齢制限の対象となる方は事前確認をおすすめする。",
       "tags": [
         "all",
         "food",
@@ -23437,7 +23437,7 @@
         "en": "9:00–20:00 (closed Sun, holidays)",
         "ko": "9:00~20:00 (일·공휴일 휴무)"
       },
-      "fee": "飲食は実費",
+      "fee": "平均予算 1,000～1,999円（口コミ集計・目安）",
       "name_i18n": {
         "ja": "古城",
         "zh": "古城",
@@ -23445,10 +23445,10 @@
         "ko": "코조"
       },
       "desc_i18n": {
-        "ja": "上野の地下に広がる昭和38年創業の純喫茶。中世ヨーロッパ調の空間で名物ミックスサンドを。",
-        "zh": "上野地下、创业于1963年的纯咖啡馆，在中世欧式空间品尝招牌混合三明治。",
-        "en": "A pure kissaten founded in 1963, below Ueno: a medieval-European space for its signature mixed sandwich.",
-        "ko": "우에노 지하에 펼쳐진 1963년 창업 순카페. 중세 유럽풍 공간에서 명물 믹스샌드를."
+        "ja": "1963（昭和38）年創業の喫茶店。上野駅東側の光和ビル地下1階にあり、階段を下りるとヨーロッパの城を思わせる空間が広がる。\n\nシャンデリアや装飾を施した壁、ソファ、エルミタージュを題材としたステンドグラスが特徴。昭和の喫茶店文化を感じながら、上野の街歩きの合間にコーヒーや軽食を楽しめる。\n\nミックスサンド、ナポリタン、クリームソーダなど昔ながらの喫茶メニューが知られる。価格や営業状況は来店前に確認を。全席喫煙可との掲載情報があるため、煙が苦手な方や年齢制限の対象となる方は事前確認をおすすめする。",
+        "zh": "创立于1963年（昭和38年）的老式咖啡馆，位于上野站东侧光和大厦地下一层。沿楼梯下行，便进入带有欧洲古堡风格的室内空间。\n\n吊灯、装饰墙面、沙发以及以冬宫为题材的彩绘玻璃，呈现出昭和时代的喫茶店文化。可以在游览上野的间隙品尝咖啡和简餐。\n\n混合三明治、日式拿坡里意面和奶油苏打等传统餐品较为知名。价格及营业情况请在到访前确认。公开信息显示全席可吸烟，对烟雾敏感或可能受年龄限制的访客建议提前确认。",
+        "en": "Founded in 1963, this traditional kissaten occupies the basement of the Kowa Building east of Ueno Station. A staircase leads into an interior inspired by European castles.\n\nChandeliers, ornate walls, sofas and stained glass depicting the Hermitage evoke Showa-era café culture. Enjoy coffee and light meals during a walk around Ueno.\n\nMixed sandwiches, Japanese-style Napolitan spaghetti and cream soda are familiar café offerings. Check current prices and opening arrangements before visiting. Listings indicate smoking is permitted throughout; visitors sensitive to smoke or subject to age restrictions should check in advance.",
+        "ko": "1963년(쇼와 38년)에 문을 연 전통 찻집으로, 우에노역 동쪽 고와 빌딩 지하 1층에 있다. 계단을 내려가면 유럽의 성을 연상시키는 공간이 펼쳐진다.\n\n샹들리에와 장식 벽면, 소파, 에르미타주를 소재로 한 스테인드글라스가 쇼와 시대의 찻집 문화를 보여 준다. 우에노를 둘러보는 중 커피와 간단한 식사를 즐길 수 있다.\n\n믹스 샌드위치, 일본식 나폴리탄 스파게티, 크림소다 등이 알려져 있다. 가격과 영업 상황은 방문 전 확인하자. 전 좌석 흡연 가능으로 안내되어 있으므로 연기에 민감하거나 연령 제한에 해당하는 방문객은 미리 확인하는 것이 좋다."
       },
       "hours_i18n": {
         "ja": "9:00～20:00（日曜・祝日休）",
@@ -23457,12 +23457,12 @@
         "ko": "9:00~20:00 (일·공휴일 휴무)"
       },
       "fee_i18n": {
-        "ja": "飲食は実費",
-        "zh": "餐饮实付",
-        "en": "Food & drink at own cost",
-        "ko": "음식 실비"
+        "ja": "平均予算 1,000～1,999円（口コミ集計・目安）",
+        "zh": "人均消费约1,000～1,999日元（用户评价统计，仅供参考）",
+        "en": "Average budget: ¥1,000–1,999 (review-based estimate)",
+        "ko": "평균 예산 약 1,000~1,999엔(후기 집계 기준)"
       },
-      "address": "東京都台東区東上野三丁目"
+      "address": "東京都台東区東上野3-39-10 光和ビルB1F"
     },
     {
       "name": "Saci Pereré",

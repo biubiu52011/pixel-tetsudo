@@ -1217,3 +1217,41 @@ test('松崎大包堂：工房体验和预约信息按区官方证据展示', ()
   assert.match(spot.visitNotes[0].text,/予約/);
   for(const lang of ['ja','zh','en','ko']) for(const field of [spot.desc_i18n,spot.hours_i18n,spot.fee_i18n,spot.menu_i18n[0],spot.visitNotes[0].i18n]) assert.ok(field[lang]);
 });
+
+
+test('详情到访站与来源站分离，古城使用上野已核验出口', () => {
+  const data = JSON.parse(source('data/core/tourism_data.json'));
+  const railway = JSON.parse(source('data/core/railway_data.compact.json'));
+  const window = {
+    STATION_COORDS: Object.fromEntries(Object.entries(railway.stations).map(([id, s]) => [id, [s.lat, s.lng]])),
+    STATION_EXITS: data.station_exits, addEventListener() {}, t: k => k
+  };
+  const sandbox = { window };
+  execute('js/tourism-proximity.js', sandbox);
+  sandbox.TourismProximity = window.TourismProximity;
+  execute('js/tourism-core.js', sandbox);
+  const core = window.TourismDetailCore;
+  const spot = data.spots.find(s => s.name === '古城');
+  assert.ok(spot);
+  assert.equal(spot.address, '東京都台東区東上野3-39-10 光和ビルB1F');
+  assert.match(spot.fee, /口コミ集計/);
+  core.state.currentStationKey = 'Nishi-Nippori';
+  const distance = core.computeDistance(spot, 'Nishi-Nippori');
+  assert.equal(distance.stationName, 'Ueno');
+  assert.match(distance.distMain, /^Ueno /);
+  assert.equal(core.state.currentStationKey, 'Nishi-Nippori');
+  assert.equal(core.computeDistance(spot, 'Ueno').stationName, 'Ueno');
+  assert.equal(core.computeDistance(spot, null).stationName, 'Ueno');
+  assert.equal(core.computeDistance({...spot, businessStatus: 'relocated'}, 'Nishi-Nippori').stationName, '');
+  assert.equal(core.computeDistance({dist: 'test'}, 'Nishi-Nippori').distText, 'test');
+  window.STATION_EXITS = {};
+  const fallback = core.computeDistance(spot, 'Nishi-Nippori');
+  assert.equal(fallback.stationName, 'Ueno');
+  assert.ok(fallback.distText);
+  assert.equal(fallback.distMain, '');
+  for (const lang of ['ja','zh','en','ko']) {
+    core.state.lang = lang;
+    assert.equal(core.getI18nField(spot, 'desc').split('\n\n').length, 3);
+    assert.match(core.getI18nField(spot, 'fee'), /1,000/);
+  }
+});
