@@ -68,7 +68,7 @@
 | 能力 | 当前所有者 | 边界 |
 | --- | --- | --- |
 | 详情上下文、介绍、看点、指南、楼层、地图 | `js/tourism-core.js` / `TourismDetailCore` | 三类型共用；介绍转义后保留换行 |
-| 景点正文组装 | `js/tourism-spot.js` | 基本信息、介绍、楼层、指南、地图 |
+| 景点正文组装 | `js/tourism-spot.js` | 基本信息（费用固定 `detail.info_fee`）、介绍、楼层、指南、地图 |
 | 活动、店铺组装 | `js/tourism-event.js`、`js/tourism-shop.js` | 保留各类型原有布局 |
 | 共用及类型视觉 | `css/tourism-styles.css`、`css/tourism-{spot,event,shop}.css` | 类型样式限定于所属页面 |
 
@@ -158,7 +158,7 @@ RouteSearch/RouteTimetable 仍为业务计算所有者，页面控件不复制�
 | 运行日/位置语义 | `node --test tests/train-position-service-day.test.cjs` |
 | 车次号图片运行时 | `node --test tests/train-number-png-runtime.test.cjs` |
 | 运行情报语义 | `node tools/runinfo-evaluator.test.js` 与相关范围测试 |
-| 景点指南 | `node --test tests/tourism-spot-tips.test.cjs` |
+| 景点指南及费用标签（四语、全部现役景点） | `node --test tests/tourism-spot-tips.test.cjs` |
 | 观光地图 | `node --test tests/tourism-geometry.test.cjs` |
 | 观光数据/店铺审计 | `node --test tests/tourism-shops.test.cjs` |
 | 首页搜索条件 | `node --test tests/route-search-conditions.test.cjs` |

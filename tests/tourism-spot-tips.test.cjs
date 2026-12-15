@@ -152,3 +152,32 @@ test('小石川植物園：官方历史、收费与七项四语看点', () => {
     }
   }
 });
+
+
+test('景点基本信息费用统一为四语料金，不根据金额或范围推断人均', () => {
+  const data = JSON.parse(read('data/core/tourism_data.json'));
+  const labels = { ja:'料金', zh:'费用', en:'Fee', ko:'요금' };
+  const fixtures = ['500円', '1,000円～', '300円〜500円', '500円前後', '無料', '要確認', '¥500 per person', '<script>500円</script>'];
+  for (const [lang, label] of Object.entries(labels)) {
+    const { C, render } = setup(lang);
+    assert.equal(C.t('detail.info_fee'), label);
+    const row = '<span class="info-label">' + label + '</span><span class="info-value">';
+    const wrong = '<span class="info-label">' + C.t('detail.info_fee_per_person') + '</span>';
+    for (const fee of fixtures) {
+      const sample = {name:'test',fee};
+      const html = render(sample);
+      const expected = C.buildContext(sample,'').spotFee;
+      if (expected) assert.ok(html.includes(row + C.escapeHtml(expected) + '</span>'), lang + ': ' + fee);
+      else assert.ok(!html.includes(row), lang + ': ' + fee);
+      assert.ok(!html.includes(wrong));
+    }
+    assert.ok(!render({name:'test'}).includes(row));
+    for (const item of data.spots.filter(s=>C.getSpotType(s)==='spot')) {
+      const html = render(item);
+      const fee = C.buildContext(item,'').spotFee;
+      if (fee) assert.ok(html.includes(row+C.escapeHtml(fee)+'</span>'), item.name + ' ' + lang);
+      else assert.ok(!html.includes(row), item.name + ' ' + lang);
+      assert.ok(!html.includes(wrong), item.name + ' ' + lang);
+    }
+  }
+});

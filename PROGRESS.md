@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-16 — 景点基本信息料金标签统一（PARTIAL）
+
+- 修正 `js/tourism-spot.js`：移除根据円、前後和范围符号判断人均的正则，所有景点费用行固定复用 `detail.info_fee` 四语翻译，保留费用正文、转义及空值隐藏；店铺、活动、数据库和共享 CSS 不变。同步景点页脚本指纹、ENGINEERING 与 COMPONENTS；专项回归覆盖价格范围、免费、缺失、转义及全部现役景点四语。隔离执行实际控制器和翻译、完整现役数据，共 1872 项断言通过；正式 Node 套件及 CI/CD、线上目视待验。上一笔小石川植物园 `78fb399` 的 Pages 49631073268 及 SVG 49631073561 均成功。
+
 ## 2026-12-16 — 小石川植物園（PARTIAL）
 
 - 依据 https://koishikawa-bg.jp/overview/ 、https://koishikawa-bg.jp/overview/timeline/ 、https://koishikawa-bg.jp/overview/guide/ 、https://koishikawa-bg.jp/access/ 、https://koishikawa-bg.jp/ennai/ 及国指定文化财资料，修正1684年前身、1877年大学附属化、开放时间及400円旧价，四语四段介绍、7项结构化看点、5条参观提示；白山站A1约10分钟。500条现役仅此条事实变化，保留原路由、代表坐标及主图。原图目视为日本庭园池景及红白建筑，出处和授权待核；不新增看点图。OSM way 23061245 的完整节点因 API/DNS 不可用未取得，不补造园界。证据 `data/core/tourism_koishikawa_botanical_review_20261216.json`。三套数据及缓存63、七页指纹同步。隔离数据与四语字段校验通过，完整本地 Git 检出及正式 Node 全套测试、CI/CD、线上验收待完成。

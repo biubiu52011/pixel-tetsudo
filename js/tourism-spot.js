@@ -20,7 +20,8 @@
     var label = ctx.tags.indexOf('shrine') >= 0 ? 'detail.worship_hours'
       : ctx.tags.indexOf('park') >= 0 ? 'detail.park_hours' : 'detail.info_hours';
     var hoursRow = ctx.spotHours ? '<div class="info-row"><span class="info-label">' + C.t(label) + '</span><span class="info-value">' + C.escapeHtml(ctx.spotHours) + '</span></div>' : '';
-    var feeLabel = /[円前後〜～]/.test(ctx.spotFee) ? C.t('detail.info_fee_per_person') : C.t('detail.info_fee');
+    // 景点费用是入场、设施等价格说明；金额或范围符号不代表人均消费。
+    var feeLabel = C.t('detail.info_fee');
     var feeRow = ctx.spotFee ? '<div class="info-row"><span class="info-label">' + feeLabel + '</span><span class="info-value">' + C.escapeHtml(ctx.spotFee) + '</span></div>' : '';
     if (!hoursRow && !feeRow && !ctx.addressRow) return '';
     return '<div class="article-section"><h3 class="section-heading">' + C.t('detail.basic_info') + '</h3><div class="info-grid">'
