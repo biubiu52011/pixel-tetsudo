@@ -1843,7 +1843,6 @@ window.PLATFORM_DATA = {
     "Ueno": { "1": "11・12" },               // 下り（松戸・取手・水戸・成田）上野始発快速 主に11・12番線
     "Nippori": { "1": "4", "-1": "3" },      // 下り（北千住・松戸・取手）4 / 上り（上野・東京・品川）3
     "Kita-Senju": { "1": "1", "-1": "3" },   // 下り（松戸・柏・取手・水戸）1 / 上り（日暮里・上野・東京・品川）3
-    "Kameari": { "1": "1", "-1": "2" },      // 下り（松戸・柏・我孫子）1 / 上り（北千住・西日暮里・上野）2 ※快速は当駅通過（緩行ホームと共有）
     "Matsudo": { "1": "1", "-1": "3" },      // 下り（柏・取手・水戸）1 / 上り（北千住・上野・東京・品川）3
     "Kashiwa": { "1": "4", "-1": "3" },      // 下り（我孫子・取手・水戸）4 / 上り（松戸・上野・東京・品川）3
     "Abiko": { "1": "1・2", "-1": "2・4" },  // 下り（天王台・取手・土浦・水戸・いわき）1・2（2は待避のみ） / 上り（柏・松戸・上野・東京・品川）2・4（当駅始発は4）
@@ -1852,6 +1851,8 @@ window.PLATFORM_DATA = {
   // ===== 常磐線（各駅停車/緩行線）（上野@0 → 取手@18；下り=取手方面=升序1） =====
   // ※千代田線直通（代々木上原方面）。wiki のりば：緩行専用ホーム（快速と別線路）。
   "JobanLocal": {
+    "Kita-Senju": { "1": "2", "-1": "1" }, // JR公式2024-10 地下千代田線・常磐緩行線共用 https://www.jreast.co.jp/estation/stations/img/floormap/0571_b2-b1.png
+    "Kameari": { "1": "1", "-1": "2" }, // https://www.jreast.co.jp/equipment/equipment_1/wheelchair/pdf/joban.pdf
     "Ayase": { "1": "3・4", "-1": "1・2" },  // 下り（我孫子・取手）3・4 / 上り（北千住・上野・代々木上原）1・2（千代田線と共用）
     "Matsudo": { "1": "4・5", "-1": "6" },   // 下り（新松戸・我孫子・取手）4・5 / 上り（金町・亀有・代々木上原）6
     "Kashiwa": { "1": "2", "-1": "1" },      // 下り（北柏・我孫子）2 / 上り（新松戸・金町・代々木上原）1
@@ -1859,6 +1860,9 @@ window.PLATFORM_DATA = {
     "Toride": { "-1": "1・2" }               // 上り（我孫子・新松戸・北千住・代々木上原）1・2（平日朝夕のみ運転）
   },
   // ===== 東海道線（東京@0 → 熱海@13；下り=横浜・小田原方面=升序1） =====
+  "UenoTokyo": {
+    "Totsuka": { "1": "3", "-1": "2" } // JR官方构内图：2023-10；东海道线/上野东京线；https://www.jreast.co.jp/estation/stations/img/floormap/1057_b1-2f.png
+  },
   "Tokaido": {
     "Tokyo": { "1": "9・10" },               // 下り（品川・横浜・小田原・熱海・伊東）9・10
     "Shimbashi": { "1": "1", "-1": "2" },    // 下り（品川・横浜・小田原・熱海）1 / 上り（東京・上野・大宮・宇都宮・高崎・水戸）2
@@ -1883,6 +1887,7 @@ window.PLATFORM_DATA = {
   },
   // ===== 総武線（快速）（東京@0 → 千葉@9；下り=千葉方面=升序1） =====
   "SobuRapid": {
+    "Shin-Nihonbashi": { "1": "2", "-1": "1" }, // 東京方面1・千葉方面2 https://wadattsu261.com/content/shinnihonbashi-soburapidhome-info/
     "Tokyo": { "1": "3・4" },                // 下り（市川・千葉・成田空港）総武地下ホーム 3・4
     "Funabashi": { "1": "4", "-1": "3" },    // 下り（津田沼・千葉・成田空港）4 / 上り（錦糸町・東京）3
     "Tsudanuma": { "1": "1", "-1": "2・3" }, // 下り（稲毛・千葉）1（一部2） / 上り（錦糸町・東京）2・3
@@ -2399,6 +2404,7 @@ window.PLATFORM_DATA = {
   },
   // ===== 横浜市営地下鉄ブルーライン（あざみ野 ↔ 湘南台；横浜升序1=あざみ野、降序-1=湘南台） =====
   "YokohamaBlue": {
+    "Totsuka": { "1": "2", "-1": "1" }, // https://wadattsu261.com/content/totsuka-yokohamablueline-info/
     "Yokohama": { "1": "2", "-1": "1" }         // あざみ野方面 2 / 湘南台方面 1
   },
   // ===== 銀座線（渋谷@0 → 浅草；升序1=浅草方面；渋谷为端点） =====
@@ -2521,7 +2527,35 @@ function _platformStationMember(lineId, stationId) {
   var line = db.getLine(lineId);
   return !line || !Array.isArray(line.stations) || line.stations.includes(stationId);
 }
+// 确认无编号的乘车处；不能由缺失数字推断。
+var _PLATFORM_UNNUMBERED = {
+  Ome: { "Higashi-Ome": { validFrom: "2023-05-14", source: "https://www.jreast.co.jp/press/2023/hachioji/20230222_hc009.pdf" } }
+};
+// 大江户线按实际运营站序，不使用旧PLATFORM_DATA的物理站序方向。
+var _PLATFORM_SERVICE_DIRECTION = {
+  Oedo: { Iidabashi: { "1":"1", "-1":"2" } } // https://wadattsu261.com/content/iidabashi-toeioedohome-info/
+};
 window.PlatformResolver = {
+  resolveServiceDirection: function(lineId,stationId,direction) {
+    var own=Object.prototype.hasOwnProperty;
+    if(direction!==1&&direction!==-1)return null;
+    var db=window.RailwayDB,line=db&&db.getLine&&db.getLine(lineId);
+    if(!line||!Array.isArray(line.stations)||!line.stations.includes(stationId))return null;
+    var group=own.call(_PLATFORM_SERVICE_DIRECTION,lineId)&&_PLATFORM_SERVICE_DIRECTION[lineId];
+    var record=group&&own.call(group,stationId)&&group[stationId];
+    return record&&own.call(record,String(direction))?record[String(direction)]:null;
+  },
+  resolveUnnumbered: function(lineId, stationId, serviceDate) {
+    var own=Object.prototype.hasOwnProperty, db=window.RailwayDB;
+    var line=db&&db.getLine&&db.getLine(lineId);
+    if(!line||!Array.isArray(line.stations)||!line.stations.includes(stationId))return false;
+    if(typeof serviceDate!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(serviceDate))return false;
+    var date=new Date(serviceDate+'T12:00:00Z');
+    if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==serviceDate)return false;
+    var group=own.call(_PLATFORM_UNNUMBERED,lineId)&&_PLATFORM_UNNUMBERED[lineId];
+    var record=group&&own.call(group,stationId)&&group[stationId];
+    return !!(record&&serviceDate>=record.validFrom);
+  },
   resolve: function(lineId, stationId, direction, strictDirection) {
     try {
       if (!window.PLATFORM_DATA) return null;
@@ -3606,7 +3640,12 @@ window.PlatformResolver.resolveTrainEvidence = function(lineId, number, calendar
       if (!expected || !actual || minutes(expected) < 0 ||
           minutes(expected) !== minutes(actual)) continue;
       // Overlapping editions must agree; do not guess which platform wins.
-      var value = entry[2] == null || entry[2] === '' ? null : String(entry[2]);
+      // 兼容原三元组；第三项可按角色单独记载，未公布的角色不借用另一侧。
+      var raw = entry[2];
+      if (raw && typeof raw === 'object') {
+        raw = !Array.isArray(raw) && own.call(raw,role) ? raw[role] : null;
+      }
+      var value = (typeof raw === 'string' || typeof raw === 'number') && raw !== '' ? String(raw) : null;
       if (matched && platform !== value) return {status:'conflict',value:null};
       matched = true;
       platform = value;
@@ -3614,6 +3653,62 @@ window.PlatformResolver.resolveTrainEvidence = function(lineId, number, calendar
     return matched ? {status:platform == null ? 'unavailable' : 'matched',value:platform} :
       {status:'missing',value:null};
   } catch (_) { return {status:'error',value:null}; }
+};
+
+// 站别公开发车表：仅为已核日期的计划证据，不是实时番线，也不是车次号表。
+// 东急 MG01 下行 2026-03-14 改正原图：普通1番，蓝点明确标注2番例外。
+// 2026-12-14 周一复核范围：18时及明确蓝点4班。未核运行日、到达角色保持未知。
+var _PLATFORM_DEPARTURE_PLAN_EDITIONS = [{
+  source: 'https://www.tokyu.co.jp/railway/timetable/pdf/202603_mg01_meguro_2.pdf',
+  timetable: 'https://transfer.navitime.biz/tokyu/pc/diagram/TrainDiagram?rrCd=00000791&stCd=00008684&updown=1',
+  validFrom:'2026-12-14',validTo:'2026-12-14',calendar:'Weekday',
+  lineId:'TokyuMeguro',station:'Meguro',direction:1,
+  // 发车时刻、完整车种、公开终点canonical ID、番线。不能用乘客下车站代替终点。
+  rows:[
+    ['05:00','Local','Shin-Yokohama','2'], ['05:08','Local','Shonandai','2'],
+    ['05:38','Local','Ebina','2'], ['05:54','Local','Shin-Yokohama','2'],
+    ['18:02','Local','Hiyoshi','1'], ['18:06','Express','Ebina','1'],
+    ['18:10','Local','Shin-Yokohama','1'], ['18:14','Local','Hiyoshi','1'],
+    ['18:18','Local','Musashi-Kosugi','1'], ['18:21','Express','Ebina','1'],
+    ['18:25','Local','Hiyoshi','1'], ['18:29','Local','Hiyoshi','1'],
+    ['18:32','Local','Hiyoshi','1'], ['18:35','Express','Ebina','1'],
+    ['18:39','Local','Hiyoshi','1'], ['18:43','Local','Shin-Yokohama','1'],
+    ['18:47','Local','Hiyoshi','1'], ['18:50','Express','Ebina','1'],
+    ['18:55','Local','Shin-Yokohama','1'], ['18:59','Local','Musashi-Kosugi','1']
+  ]
+},{
+  // TY01：3/14改点公告明确深夜武蔵小杉行急行从5番线始发。
+  // 仅2026-12-14运行日（自然日12/15 00:08）；未核其它日期、到达或相邻时刻。
+  source:'https://www.tokyu.co.jp/company/news/pdf/20260122_timetablechange_d.pdf',
+  timetable:'https://www.tokyu.co.jp/railway/timetable/pdf/202603_ty01_shibuya_2.pdf',
+  validFrom:'2026-12-14',validTo:'2026-12-14',calendar:'Weekday',
+  lineId:'TokyuToyoko',station:'Shibuya',direction:1,
+  rows:[['24:08','Express','Musashi-Kosugi','5']]
+}];
+window.PlatformResolver.resolvePublishedDepartureEvidence = function(lineId,station,date,clock,role,hit,direction) {
+  var missing={status:'missing',value:null};
+  if(role!=='departure'||!hit||hit.dateVerified!==true||hit.sourceLineId!==lineId||
+     typeof hit.train!=='string'||!hit.train.trim()||hit.publishedDestinationConflict||
+     !hit.publishedDestination||!_platformStationMember(lineId,station))return missing;
+  var db=window.RailwayDB,line=db&&db.getLine&&db.getLine(lineId);
+  if(!line||!Array.isArray(line.stations)||!line.stations.includes(station))return missing;
+  var m=/^([0-9]{1,2}):([0-9]{2})$/.exec(String(clock||''));
+  if(!m||Number(m[1])>27||Number(m[2])>59)return missing;
+  // 与RouteTimetable的运行日时钟一致：0–3时为同一运行日的24–27时。
+  var hour=Number(m[1]);
+  var time=String(hour<4?hour+24:hour).padStart(2,'0')+':'+m[2];
+  var value=null;
+  for(var edition of _PLATFORM_DEPARTURE_PLAN_EDITIONS){
+    if(edition.lineId!==lineId||edition.station!==station||edition.direction!==direction||
+       date<edition.validFrom||date>edition.validTo||date!==edition.validFrom||
+       hit.calendar!==edition.calendar)continue;
+    for(var row of edition.rows){
+      if(row[0]!==time||hit.trainType!=='odpt.TrainType:Tokyu.'+row[1]||row[2]!==hit.publishedDestination)continue;
+      if(value!==null&&value!==row[3])return {status:'conflict',value:null};
+      value=row[3];
+    }
+  }
+  return value===null?missing:{status:'matched',value:value};
 };
 
 // 原API兼容；换乘层区分无记录、冲突与不可用的具体班次证据。

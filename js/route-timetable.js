@@ -249,7 +249,7 @@
         if (arrMin != null && arrMin >= entry.depMin) out.push({
           dep:entry.dep,arr:arr,depMin:entry.depMin,arrMin:arrMin,
           arrivalClockConfirmed:!!publishedArrival,
-          train:tt['odpt:trainNumber'] || '',calendar:entry.cal,
+          train:tt['odpt:trainNumber'] || '',calendar:entry.cal,sourceLineId:scope,
           trainType:tt['odpt:trainType'] || '',
           serviceName:tt._sqlServiceName || '',
           passengerServiceName:passengerServiceLabel(tt),
@@ -322,23 +322,39 @@
   // Direction guides supplement a matched train without certifying its
   // individual platform. Only one unambiguous numbered platform may reach
   // the passenger-facing result; candidate ranges remain in the registry.
+  function unknownPlatform(reason){return {value:null,source:null,status:'unknown',reason:reason};}
+  function numberedPlatform(value,source){return {value:String(value),source:source,status:'numbered',reason:null};}
   function stopPlatform(segment, hit, date, role) {
     var resolver=window.PlatformResolver;
-    if(!resolver) return {value:null,source:null};
+    if(!resolver) return unknownPlatform('resolver-unavailable');
     var arrival=role==='arrival', station=arrival?segment.toStation:segment.fromStation;
     if(arrival && segment.arrivalLineId)segment=Object.assign({},segment,{lineId:segment.arrivalLineId,direction:segment.arrivalDirection});
     var line=window.RailwayDB && window.RailwayDB.getLine && window.RailwayDB.getLine(segment.lineId);
     var seq=line&&line.stations;
-    if(Array.isArray(seq)&&!seq.includes(station)) return {value:null,source:null};
+    if(Array.isArray(seq)&&!seq.includes(station)) return unknownPlatform('invalid-station');
+    var unnumbered=typeof resolver.resolveUnnumbered==='function'&&resolver.resolveUnnumbered(segment.lineId,station,date);
     var clock=hit && hit.dateVerified===true && (arrival?(hit.arrivalClockConfirmed===true?hit.arr:null):hit.dep);
+    // 仅已匹配的、经核日期的站别发车计划；需要实际线路、到发角色及邻接方向一致。
+    var scheduled=null;
+    if(clock && !arrival && Array.isArray(seq) && seq.indexOf(segment.toStation)>seq.indexOf(station) &&
+       segment.direction===1 && typeof resolver.resolvePublishedDepartureEvidence==='function') {
+      scheduled=resolver.resolvePublishedDepartureEvidence(segment.lineId,station,date,clock,role,hit,segment.direction);
+      if(scheduled&&scheduled.status==='conflict')return unknownPlatform('conflict');
+    }
     if(clock && typeof resolver.resolveTrainEvidence==='function') {
       var evidence=resolver.resolveTrainEvidence(segment.lineId,hit.train,hit.calendar,date,station,clock,role);
-      if(!evidence || evidence.status!=='missing') return evidence&&evidence.status==='matched'&&/^[0-9]+$/.test(String(evidence.value)) ?
-        {value:String(evidence.value),source:'train'} : {value:null,source:null};
+      if(!evidence || evidence.status!=='missing'){
+        if(evidence&&evidence.status==='matched'){
+          if(!/^[0-9]+$/.test(String(evidence.value)))return unknownPlatform('non-numeric-train-evidence');
+          return unnumbered||(scheduled&&scheduled.status==='matched'&&String(scheduled.value)!==String(evidence.value))?unknownPlatform('conflict'):numberedPlatform(evidence.value,'train');
+        }
+        return unknownPlatform(evidence?evidence.status:'missing-evidence');
+      }
     } else if(clock && typeof resolver.resolveTrain==='function') {
       var exact=resolver.resolveTrain(segment.lineId,hit.train,hit.calendar,date,station,clock,role);
-      if(exact) return /^[0-9]+$/.test(String(exact)) ? {value:String(exact),source:'train'} : {value:null,source:null};
+      if(exact) return /^[0-9]+$/.test(String(exact)) ? (unnumbered?unknownPlatform('conflict'):numberedPlatform(exact,'train')) : unknownPlatform('non-numeric-train-evidence');
     }
+    if(scheduled&&scheduled.status==='matched')return unnumbered?unknownPlatform('conflict'):numberedPlatform(scheduled.value,'schedule');
     var direction=segment.direction;
     if(segment.lineId==='Yamanote'){
       // 仅接受完整的实际搜索邻接路径。环线首尾跨界按模运算处理。
@@ -348,7 +364,7 @@
          !Array.isArray(path)||path.length<2||path[0]!==segment.fromStation||
          path[path.length-1]!==segment.toStation||new Set(path).size!==path.length||
          !path.every(function(st){return seq.includes(st);})||station==='Osaki')
-        return {value:null,source:null};
+        return unknownPlatform('inapplicable-direction');
       var signs=path.slice(1).map(function(st,i){
         var delta=(seq.indexOf(st)-seq.indexOf(path[i])+seq.length)%seq.length;
         return delta===1?1:delta===seq.length-1?-1:0;
@@ -356,23 +372,32 @@
       direction=signs[0];
       if(!direction||!signs.every(function(d){return d===direction;})||
          (hit&&(hit.dateVerified!==true||hit.publishedLoopDirection!==(direction===1?'InnerLoop':'OuterLoop'))))
-        return {value:null,source:null};
-    }else if(segment.lineId==='Oedo'||(line&&(line.isDoubleColumnLoop||line.isSixShapedLoop)))
-      return {value:null,source:null};
+        return unknownPlatform('inapplicable-direction');
+    }else if(segment.lineId==='Oedo'){
+      var search=window.RouteSearch;
+      var serviceDirection=search&&typeof search.servicePathDirection==='function'?
+        search.servicePathDirection(segment.lineId,segment.stationPath,segment.fromStation,segment.toStation):0;
+      var serviceGuide=serviceDirection&&typeof resolver.resolveServiceDirection==='function'?
+        resolver.resolveServiceDirection(segment.lineId,station,serviceDirection):null;
+      return serviceGuide&&/^[0-9]+$/.test(String(serviceGuide))?
+        numberedPlatform(serviceGuide,'direction'):unknownPlatform(serviceDirection?'missing-direction':'inapplicable-direction');
+    }else if(line&&(line.isDoubleColumnLoop||line.isSixShapedLoop))
+      return unknownPlatform('inapplicable-direction');
     if((direction!==1 && direction!==-1) || typeof resolver.resolve!=='function')
-      return {value:null,source:null};
+      return unknownPlatform('inapplicable-direction');
     // 固定方向须存在到发对应的一侧邻接；终点到达与始发出发不可互换。
     if(segment.lineId!=='Yamanote'&&Array.isArray(seq)) {
       var i=seq.indexOf(station),adjacent=i+(arrival?-direction:direction);
-      if(adjacent<0||adjacent>=seq.length) return {value:null,source:null};
+      if(adjacent<0||adjacent>=seq.length) return unknownPlatform('inapplicable-direction');
     }
     var guide=resolver.resolve(segment.lineId,station,direction,true);
+    if(unnumbered) return guide?unknownPlatform('conflict'):{value:null,source:'station',status:'unnumbered',reason:'official-unnumbered'};
     return guide && /^[0-9]+$/.test(String(guide)) ?
-      {value:String(guide),source:'direction'} : {value:null,source:null};
+      numberedPlatform(guide,'direction') : unknownPlatform(guide?'non-unique-direction':'missing-direction');
   }
   function safeStopPlatform(segment,hit,date,role){
     try { return stopPlatform(segment,hit,date,role); }
-    catch(e) { return {value:null,source:null}; }
+    catch(e) { return unknownPlatform('error'); }
   }
   // Reference-route information is independent of a successful journey.
   // Resolve only unique, applicable directional platforms; never supply
@@ -384,7 +409,7 @@
         var dep=safeStopPlatform(r.seg,null,ctx.date,'departure');
         var arr=safeStopPlatform(r.seg,null,ctx.date,'arrival');
         platforms[r.idx]={platform:dep.value,platformSource:dep.source,
-          arrivalPlatform:arr.value,arrivalPlatformSource:arr.source};
+          arrivalPlatform:arr.value,arrivalPlatformSource:arr.source,platformStatus:dep.status,platformReason:dep.reason,arrivalPlatformStatus:arr.status,arrivalPlatformReason:arr.reason};
       } catch(e) {}
     });
     (segments||[]).forEach(function(s,i){
@@ -400,7 +425,7 @@
       var a=platforms[prior.idx]||{},b=platforms[r.idx]||{};
       connections[tx.idx]={through:false,arrivalPlatform:a.arrivalPlatform||null,
         departurePlatform:b.platform||null,arrivalPlatformSource:a.arrivalPlatformSource||null,
-        departurePlatformSource:b.platformSource||null};
+        departurePlatformSource:b.platformSource||null,arrivalPlatformStatus:a.arrivalPlatformStatus||'unknown',departurePlatformStatus:b.platformStatus||'unknown',arrivalPlatformReason:a.arrivalPlatformReason||null,departurePlatformReason:b.platformReason||null};
     });
     // 独立区间参考不是整程可乘结果，不参与接续、票价或车次证明。
     var referenceTimes={};
@@ -588,10 +613,12 @@
             hit.platformSource=departure.source;
             hit.arrivalPlatform=arrival.value;
             hit.arrivalPlatformSource=arrival.source;
+            hit.platformStatus=departure.status;hit.platformReason=departure.reason;
+            hit.arrivalPlatformStatus=arrival.status;hit.arrivalPlatformReason=arrival.reason;
           } catch(e) {}
         }
         if(i){var tx=transfers[i-1], same=through(tx && tx.seg,hits[i-1],hit), total=hit.depMin-hits[i-1].arrMin;
-          if(tx){connections[tx.idx]={through:same,total:total,walk:same ? 0 : buffer(tx.seg,conditions),wait:same ? 0 : total-buffer(tx.seg,conditions),arrivalPlatform:!same?(hits[i-1].arrivalPlatform||null):null,departurePlatform:!same?(hit.platform||null):null,arrivalPlatformSource:!same?(hits[i-1].arrivalPlatformSource||null):null,departurePlatformSource:!same?(hit.platformSource||null):null};if(tx.seg.through && !same) downgrade.push(tx.idx);}}
+          if(tx){connections[tx.idx]={through:same,total:total,walk:same ? 0 : buffer(tx.seg,conditions),wait:same ? 0 : total-buffer(tx.seg,conditions),arrivalPlatform:!same?(hits[i-1].arrivalPlatform||null):null,departurePlatform:!same?(hit.platform||null):null,arrivalPlatformSource:!same?(hits[i-1].arrivalPlatformSource||null):null,departurePlatformSource:!same?(hit.platformSource||null):null,arrivalPlatformStatus:!same?(hits[i-1].arrivalPlatformStatus||'unknown'):null,departurePlatformStatus:!same?(hit.platformStatus||'unknown'):null,arrivalPlatformReason:!same?(hits[i-1].arrivalPlatformReason||null):null,departurePlatformReason:!same?(hit.platformReason||null):null};if(tx.seg.through && !same) downgrade.push(tx.idx);}}
       });
       var finalHit=hits[hits.length-1],arrivalConfirmed=finalHit.arrivalClockConfirmed===true;
       // The destination's departure clock is a routing bound, not a verified arrival.

@@ -49,6 +49,17 @@
       (lineId==='Oedo'||line.serviceCircular!==true||(seq.length>=3&&seq.length===known.size)) ? seq : [];
   }
   // A continuous one-way loop uses one visit per stop, with a closing edge.
+  // 以现有运营站序验证完整乘车路径；重复终点访问不得合并。
+  function servicePathDirection(lineId,path,from,to) {
+    const db=window.RailwayDB,line=db&&db.getLine&&db.getLine(lineId);
+    const seq=serviceSequence(line,lineId);
+    if(!Array.isArray(seq)||!Array.isArray(path)||path.length<2||
+       path[0]!==from||path[path.length-1]!==to||new Set(path).size!==path.length)return 0;
+    const matches=[];
+    for(let i=0;i<seq.length;i++)if(seq[i]===from)
+      for(const d of [1,-1])if(path.every((st,k)=>seq[i+k*d]===st))matches.push(d);
+    return matches.length===1?matches[0]:0;
+  }
   // Oedo's repeated terminal visits remain separate and require reboarding.
   function continuousLoop(line,lineId,seq) {
     return lineId!=='Oedo'&&line.serviceCircular===true&&Array.isArray(seq)&&seq.length>=3;
@@ -1073,6 +1084,7 @@
   // 公共 API.
   window.RouteSearch = {
     findRoute: findRoute,
+    servicePathDirection: servicePathDirection,
     premiumRide: premiumRide,
     normalizeConditions: normalizeConditions,
     segmentAllowed: segmentAllowed,

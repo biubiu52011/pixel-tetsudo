@@ -172,6 +172,13 @@
     if(duplicate)duplicate.hidden=true;
   }
 
+  // 仅消费已解析的站台状态，不由空值或文字反推编号。
+  function platformLabel(value,status,t,full) {
+    if(status==='unnumbered') return t('search_result.platform_unnumbered');
+    if((status==null||status==='numbered') && /^[0-9]+$/.test(String(value)))
+      return full?t('search.platform').replace('{p}',String(value)):String(value);
+    return null;
+  }
   const SearchUI = {
     destinationLabel: destinationLabel,
     segmentDirectionLabel: segmentDirectionLabel,
@@ -1064,8 +1071,9 @@
               if(arrClock){arrClock.hidden=!exactStopArrival;arrClock.classList.toggle('hidden',!exactStopArrival);}
             }
             var _arrivalPlatformCell = view.querySelector('[data-seg-arr-platform="' + _ridx + '"]');
-            if (_arrivalPlatformCell && _tm.arrivalPlatform) {
-              _arrivalPlatformCell.textContent = t('search.platform').replace('{p}', _tm.arrivalPlatform);
+            var _arrivalLabel = platformLabel(_tm.arrivalPlatform,_tm.arrivalPlatformStatus,t,true);
+            if (_arrivalPlatformCell && _arrivalLabel) {
+              _arrivalPlatformCell.textContent = _arrivalLabel;
               _arrivalPlatformCell.hidden = false;
             }
             // The platform is supplementary to the train segment, not a time label.
@@ -1074,10 +1082,11 @@
             if (_slot && _meta) {
               var _parts = [];
               // The raw train number is a matching key, not a passenger label.
-              if (_tm.platform) _parts.push('<span class="journey-seg-meta-label">' +
+              var _departureLabel = platformLabel(_tm.platform,_tm.platformStatus,t,true);
+              if (_departureLabel) _parts.push('<span class="journey-seg-meta-label">' +
                 window.escapeHtml(t('search_result.departure_platform')) + '</span>' +
                 '<span class="journey-seg-platform">' +
-                window.escapeHtml(t('search.platform').replace('{p}', _tm.platform)) + '</span>');
+                window.escapeHtml(_departureLabel) + '</span>');
               if (_parts.length) {
                 _slot.innerHTML = _parts.join(' ');
                 _meta.hidden = false;
@@ -1111,20 +1120,23 @@
             var _card = view.querySelector('[data-tx-idx="' + _txIdx + '"]');
             var _change = _card && _card.querySelector('.journey-platform-change');
             if (!_change) return;
-            [['arrival',_c.arrivalPlatform,_c.arrivalPlatformSource],['departure',_c.departurePlatform,_c.departurePlatformSource]].forEach(function(entry) {
+            var _resolvedCount=0;
+            [['arrival',_c.arrivalPlatform,_c.arrivalPlatformSource,_c.arrivalPlatformStatus],['departure',_c.departurePlatform,_c.departurePlatformSource,_c.departurePlatformStatus]].forEach(function(entry) {
               var _cell = _change.querySelector('[data-platform-value="' + entry[0] + '"]');
-              if (!_cell || !entry[1]) return;
-              _cell.textContent = entry[1];
+              var _label=platformLabel(entry[1],entry[3],t,false);
+              if (!_cell || !_label) return;
+              _resolvedCount++;
+              _cell.textContent = _label;
               var _slot = _cell.closest('.journey-platform-slot');
               if (_slot) {
-                _slot.dataset.platformStatus = entry[2] === 'train' ? 'confirmed' : 'direction';
+                _slot.dataset.platformStatus = entry[3] === 'unnumbered' ? 'unnumbered' : entry[2] === 'train' ? 'confirmed' : entry[2] === 'schedule' ? 'scheduled' : 'direction';
                 _slot.hidden=false;
                 _slot.classList.toggle('hidden',false);
               }
             });
-            _change.hidden=!(_c.arrivalPlatform||_c.departurePlatform);
+            _change.hidden=_resolvedCount===0;
             var _arrow=_change.querySelector('.journey-platform-arrow');
-            if(_arrow){_arrow.hidden=!(_c.arrivalPlatform&&_c.departurePlatform);_arrow.classList.toggle('hidden',_arrow.hidden);}
+            if(_arrow){_arrow.hidden=_resolvedCount!==2;_arrow.classList.toggle('hidden',_arrow.hidden);}
           });
           // 直通降级：ODPT 分表无贯通车次时，"乗換不要"改回换乘文案并去除直通样式（避免误导）
           var _dg = (res && res.downgrade) || [];

@@ -8,6 +8,13 @@ function read(path) {
   return fs.readFileSync(path, 'utf8');
 }
 
+// UI 片段回归复用生产 helper，不复制站台状态判定。
+function platformUiFragment(source,start,end){
+  const a=source.indexOf('  function platformLabel('),b=source.indexOf('  const SearchUI = {',a);
+  assert.ok(a>=0&&b>a);
+  return source.slice(a,b)+source.slice(start,end);
+}
+
 test('train platform lookup is edition-scoped, strict, and extensible without changing resolver code', () => {
   const window = {};
   vm.runInNewContext(read('data/core/platform-data.js'), { window, Date });
@@ -536,7 +543,7 @@ test('route timetable uses scoped non-expiring direction guides only when a date
   assert.equal(through.connections[1].departurePlatform,null);
   assert.equal(through.connections[1].walk,0);
   const ui=read('js/search-ui.js');
-  assert.match(ui,/entry\[2\] === 'train' \? 'confirmed' : 'direction'/);
+  assert.match(ui,/_slot\.dataset\.platformStatus = entry\[3\] === 'unnumbered' \? 'unnumbered' : entry\[2\] === 'train' \? 'confirmed' : entry\[2\] === 'schedule' \? 'scheduled' : 'direction'/);
   assert.doesNotMatch(ui,/通常站台|固定站台/);
 });
 
@@ -879,7 +886,7 @@ test('票价回填抛错时仍回填已匹配时钟和换乘番线，不显示�
       connections:{1:{through:false,departurePlatform:'1',departurePlatformSource:'direction'}}};
     const env={window,view:{querySelector:node},res,segs:[],lang:'ja',t:k=>k,transfers:1,
       suppressDuplicatePlatform:()=>{},console:{warn(){}}};
-    vm.runInNewContext(directionHelpers(source)+source.slice(start,end),env);
+    vm.runInNewContext(directionHelpers(source)+platformUiFragment(source,start,end),env);
     assert.equal(node('[data-seg-dep-time="2"]').textContent,complete?'18:20':'');
     assert.equal(node('[data-seg-arr-time="2"]').textContent,complete?'18:22':'');
     assert.equal(node('[data-seg-arr-time="2"] .journey-seg-stop-clock').hidden,!complete);
@@ -982,7 +989,7 @@ test('未接续的独立时刻不拼接成行程：赤羽22:46到、22:40发，�
           querySelector(s){return node(key+' '+s);},closest(s){return node(key+' '+s);}});
         return nodes.get(key);
       };
-      vm.runInNewContext(directionHelpers(ui)+ui.slice(start,end),{window,view:{querySelector:node},res,segs,lang,t:k=>k,transfers:1,
+      vm.runInNewContext(directionHelpers(ui)+platformUiFragment(ui,start,end),{window,view:{querySelector:node},res,segs,lang,t:k=>k,transfers:1,
         suppressDuplicatePlatform:()=>{},console:{warn(){}}});
       assert.equal(node('[data-seg-dep-time="0"]').textContent,feasible?'22:37':'');
       assert.equal(node('[data-seg-arr-time="0"]').textContent,feasible?'22:46':'');
@@ -1012,7 +1019,7 @@ test('四语单乘车段也不显示未接续的独立参考及重复警告',()=
     const res={complete:false,times:{},platforms:{0:{platform:'1',arrivalPlatform:'2',platformSource:'direction',arrivalPlatformSource:'direction'}},
       referenceTimes:{0:{dep:'22:37',arr:'22:46',dateVerified:verified,arrivalClockConfirmed:true}},connections:{}};
     const segs=[{type:'ride',lineId:'Takasaki',fromStation:'Ueno',toStation:'Akabane'}];
-    vm.runInNewContext(directionHelpers(source)+source.slice(start,end),{window:{currentLang:lang,escapeHtml:String},view:{querySelector:node},res,segs,lang,t:k=>k==='search.platform'?'{p}番線':k,transfers:0,
+    vm.runInNewContext(directionHelpers(source)+platformUiFragment(source,start,end),{window:{currentLang:lang,escapeHtml:String},view:{querySelector:node},res,segs,lang,t:k=>k==='search.platform'?'{p}番線':k,transfers:0,
       suppressDuplicatePlatform:()=>{},console:{warn(){}}});
     assert.equal(node('[data-seg-dep-time="0"]').textContent,'');
     assert.equal(node('[data-seg-arr-time="0"]').textContent,'');
@@ -1175,7 +1182,9 @@ test('新标准：四组非成员身份、到发角色和班次冲突不能回�
     for(const dir of [-1,1]) assert.equal(resolver.resolve(l,s,dir,true),null,l+'/'+s);
     assert.equal(resolver.resolveTrainEvidence(l,'S','Weekday',day,s,'18:03','departure').status,'invalid-station');
   }
-  assert.equal(resolver.resolve('Joban','Kameari',1),'1','历史原始登记不删除');
+  assert.equal(resolver.resolve('Joban','Kameari',1),null,'龟有不再错误登记于快速线');
+  assert.equal(resolver.resolve('JobanLocal','Kameari',1,true),'1');
+  assert.equal(resolver.resolve('JobanLocal','Kameari',-1,true),'2');
   assert.equal(resolver.resolve('JobanLocal','Kameari',1,true),window.PLATFORM_DATA.JobanLocal?.Kameari?.['1']??null);
   const l='Chiyoda',a='Nezu',b='Hibiya',n='S1',ride={type:'ride',lineId:l,fromStation:a,toStation:b,direction:-1};
   let result=await run([ride]);assert.equal(result.platforms[0].platform,'1');assert.equal(result.platforms[0].arrivalPlatform,'3');
@@ -1202,4 +1211,122 @@ test('新标准：四组非成员身份、到发角色和班次冲突不能回�
   result=await run([{...valid,direction:-1}]);assert.equal(result.platforms[0].platform,null);assert.equal(result.platforms[0].arrivalPlatform,null);
   const merged={type:'ride',lineId:'KeioMain',fromStation:'Daitabashi',toStation:'Shinsen',direction:1,arrivalLineId:'KeioInokashira',arrivalDirection:-1};
   result=await run([merged]);assert.equal(result.platforms[0].platform,'1');assert.equal(result.platforms[0].arrivalPlatform,'2');
+});
+
+
+test('B2：龟有身份、东青梅无编号与矛盾证据端到端状态',async()=>{
+  const db=JSON.parse(read('data/core/railway_data.compact.json'));
+  const date='2026-12-14',opts={mode:'depart',date,time:'18:00'};
+  const window={RailwayDB:{getLine:id=>db.lines[id],getAllLines:()=>db.lines,getData:()=>db,getLineDurations:id=>db.lines[id]?.durations||[]},
+    LINE_STATION_ORDER:db.lineStationOrder,RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[],'2023':[]}},ODPTClient:{getCachedTrainRuns:async()=>[]}};
+  vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+  vm.runInNewContext(read('js/route-timetable.js'),{window,Date,console});
+  const resolver=window.PlatformResolver,ride=(lineId,fromStation,toStation,direction)=>({type:'ride',lineId,fromStation,toStation,direction});
+  const run=(segs,options=opts)=>window.RouteTimetable.enrichSegments(segs,options);
+  for(const [a,b,d,role,value] of [['Kameari','Kanamachi',1,'platform','1'],['Ayase','Kameari',1,'arrivalPlatform','1'],['Kameari','Ayase',-1,'platform','2'],['Kanamachi','Kameari',-1,'arrivalPlatform','2']]){
+    const r=await run([ride('JobanLocal',a,b,d)]);
+    assert.equal(r.complete,false);assert.equal(r.platforms[0][role],value);assert.equal(r.platforms[0][role+'Status'],'numbered');
+  }
+  assert.equal(resolver.resolve('Joban','Kameari',1),null);
+  for(const [l,s,d,v] of [['Ome','Higashi-Ome','2023-05-13',false],['Ome','Higashi-Ome','2023-05-14',true],['Ome','Higashi-Ome','2026-02-30',false],['JobanLocal','Higashi-Ome',date,false]])
+    assert.equal(resolver.resolveUnnumbered(l,s,d),v);
+  for(const [a,b,d,role] of [['Higashi-Ome','Ome',1,'platform'],['Kabe','Higashi-Ome',1,'arrivalPlatform'],['Higashi-Ome','Kabe',-1,'platform'],['Ome','Higashi-Ome',-1,'arrivalPlatform']]){
+    const r=await run([ride('Ome',a,b,d)]);
+    assert.equal(r.platforms[0][role],null);assert.equal(r.platforms[0][role+'Status'],'unnumbered');assert.equal(r.platforms[0][role+'Reason'],'official-unnumbered');
+  }
+  let r=await run([ride('Ome','Kabe','Higashi-Ome',1),{type:'transfer',station:'Higashi-Ome',toStation:'Higashi-Ome',walkingDuration:3},ride('Ome','Higashi-Ome','Kabe',-1)]);
+  assert.equal(r.connections[1].arrivalPlatformStatus,'unnumbered');assert.equal(r.connections[1].departurePlatformStatus,'unnumbered');
+  const row={_serviceDate:date,_timetableDateVerified:true,'odpt:calendar':'odpt.Calendar:Weekday','odpt:trainNumber':'S1',
+    'odpt:trainTimetableObject':[{'odpt:departureStation':'Higashi-Ome','odpt:departureTime':'18:03'},{'odpt:arrivalStation':'Ome','odpt:arrivalTime':'18:14'}]};
+  window.ODPTClient.getCachedTrainRuns=async()=>[row];
+  const edition=v=>({id:'B2-fixture',validFrom:date,validTo:date,plans:{Ome:{S1:{Weekday:{stops:{'Higashi-Ome':[null,'18:03',v]}}}}}});
+  for(const [value,status,reason] of [[undefined,'unnumbered','official-unnumbered'],['1','unknown','conflict'],['1・2','unknown','non-numeric-train-evidence'],[null,'unknown','unavailable']]){
+    if(value!==undefined)window.PLATFORM_TRAIN_PLAN_EDITIONS.push(edition(value));
+    r=await run([ride('Ome','Higashi-Ome','Ome',1)]);
+    assert.equal(r.complete,true);assert.equal(r.times[0].platform,null);assert.equal(r.times[0].platformStatus,status);assert.equal(r.times[0].platformReason,reason);
+    if(value!==undefined)window.PLATFORM_TRAIN_PLAN_EDITIONS.pop();
+  }
+});
+
+test('B2：绫濑同车次不等于直通，双向证据和真实换乘分别保留',async()=>{
+  const db=JSON.parse(read('data/core/railway_data.compact.json')),date='2026-12-14',opts={mode:'depart',date,time:'18:00'};
+  const window={RailwayDB:{getLine:id=>db.lines[id],getAllLines:()=>db.lines,getData:()=>db,getLineDurations:id=>db.lines[id]?.durations||[]},LINE_STATION_ORDER:db.lineStationOrder,RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]}},ODPTClient:{getCachedTrainRuns:async()=>[]}};
+  vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+  vm.runInNewContext(read('js/route-timetable.js'),{window,Date,console});
+  const segs=[{type:'ride',lineId:'JobanLocal',fromStation:'Shin-Matsudo',toStation:'Ayase',direction:-1},{type:'transfer',station:'Ayase',toStation:'Ayase',through:true,walkingDuration:3},{type:'ride',lineId:'Chiyoda',fromStation:'Ayase',toStation:'Nishi-Nippori',direction:-1}];
+  const row=(a,b,dep,arr,meta)=>({_serviceDate:date,_timetableDateVerified:true,'odpt:calendar':'odpt.Calendar:Weekday','odpt:trainNumber':'S1','odpt:trainTimetableObject':[{'odpt:departureStation':a,'odpt:departureTime':dep},{'odpt:arrivalStation':b,'odpt:arrivalTime':arr}],...meta});
+  for(const [a,b,gap,complete,through] of [[{_sourceTripId:'A',_nextTimetableIds:['B']},{_sourceTripId:'B',_previousTimetableIds:['A']},1,true,true],[{_canonicalTrainTimetableId:'G',_canonicalGroupEvidence:'verified_continuation'},{_canonicalTrainTimetableId:'G',_canonicalGroupEvidence:'verified_shared_itinerary'},1,true,true],[{},{},1,false,false],[{},{},4,true,false],[{_sourceTripId:'A',_nextTimetableIds:['B']},{_sourceTripId:'B'},4,true,false],[{_serviceDate:'2026-12-13'},{},4,false,false]]){
+    window.ODPTClient.getCachedTrainRuns=async id=>id==='JobanLocal'?[row('Shin-Matsudo','Ayase','18:03','18:20',a)]:id==='Chiyoda'?[row('Ayase','Nishi-Nippori','18:'+String(20+gap),'18:34',b)]:[];
+    const r=await window.RouteTimetable.enrichSegments(segs,opts);
+    assert.equal(r.complete,complete);assert.equal(r.connections[1]?.through??false,through);
+    if(through){assert.equal(r.connections[1].arrivalPlatform,null);assert.equal(r.connections[1].departurePlatform,null);assert.equal(r.connections[1].arrivalPlatformStatus,null);assert.equal(r.connections[1].departurePlatformStatus,null);}
+    else assert.ok(r.downgrade.includes(1));
+  }
+});
+
+test('B2：三态 UI 与四语、未知不渲染数字、直通不渲染换乘框',()=>{
+  const source=read('js/search-ui.js'),begin=source.indexOf('var _connections ='),end=source.indexOf('          // 直通降级：',begin);
+  assert.ok(begin>=0&&end>begin);
+  const tr=read('js/translations.js');
+  for(const label of ['Unnumbered platform','无编号站台','番線番号なし','번호 없는 승강장']){
+    assert.ok(tr.includes('"search_result.platform_unnumbered": "'+label+'"'));
+    for(const [c,expected] of [[{arrivalPlatform:'1',arrivalPlatformSource:'train',arrivalPlatformStatus:'numbered',departurePlatform:null,departurePlatformStatus:'unnumbered'},['1',label,true,'confirmed','unnumbered']],[{arrivalPlatform:'1',arrivalPlatformStatus:'unknown',departurePlatform:'2',departurePlatformStatus:'numbered',departurePlatformSource:'direction'},['—','2',false,undefined,'direction']],[{through:true,arrivalPlatform:'1',departurePlatform:'2'},['—','—',false,undefined,undefined]]]){
+      const slots=[{dataset:{},hidden:true,classList:{toggle(){}}},{dataset:{},hidden:true,classList:{toggle(){}}}],arrival={textContent:'—',closest:()=>slots[0]},departure={textContent:'—',closest:()=>slots[1]},arrow={hidden:true,classList:{toggle(){}}};
+      const change={hidden:true,querySelector:q=>q.includes('arrival')?arrival:q.includes('departure')?departure:arrow};const view={querySelector:()=>({querySelector:()=>change})};
+      vm.runInNewContext(platformUiFragment(source,begin,end),{res:{connections:{1:c}},view,t:key=>key==='search_result.platform_unnumbered'?label:key});
+      assert.deepEqual([arrival.textContent,departure.textContent,!arrow.hidden,slots[0].dataset.platformStatus,slots[1].dataset.platformStatus],expected);
+    }
+  }
+});
+
+
+test('C1–C2：户塚、新日本桥、饭田桥真实参考路径及错误方向门禁',async()=>{
+  const db=JSON.parse(read('data/core/railway_data.compact.json'));
+  const window={RailwayDB:{getLine:id=>db.lines[id],getAllLines:()=>db.lines,getData:()=>db,getLineDurations:id=>db.lines[id]?.durations||[]},
+    LINE_STATION_ORDER:db.lineStationOrder,RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]},TRUNK_MAIN_LINE_IDS:[]},ODPTClient:{getCachedTrainRuns:async()=>[]}};
+  for(const p of ['data/core/platform-data.js','js/route-search.js','js/route-timetable.js'])vm.runInNewContext(read(p),{window,Date,console});
+  const opts={mode:'depart',date:'2026-12-14',time:'18:00'};
+  for(const [a,b,expected] of [['Shonandai','Yokohama','2/2'],['Higashi-Ikebukuro','Kasuga','3/2'],['Nishi-Funabashi','Otemachi','2/3,1/3']]){
+    const route=window.RouteSearch.findRoute(a,b,'combo');
+    assert.ok(route);
+    const r=await window.RouteTimetable.enrichSegments(route.routeSegments,opts);
+    assert.equal(r.complete,false);
+    const cs=Object.values(r.connections);
+    assert.equal(cs.map(c=>c.arrivalPlatform+'/'+c.departurePlatform).join(','),expected);
+    for(const c of cs){assert.equal(c.arrivalPlatformStatus,'numbered');assert.equal(c.departurePlatformStatus,'numbered');}
+  }
+  for(const [a,b,role,v] of [['Iidabashi','Kasuga','platform','2'],['Kasuga','Iidabashi','arrivalPlatform','1'],['Iidabashi','Ushigome-Kagurazaka','platform','1'],['Ushigome-Kagurazaka','Iidabashi','arrivalPlatform','2']]){
+    const r=await window.RouteTimetable.enrichSegments([{type:'ride',lineId:'Oedo',fromStation:a,toStation:b,stationPath:[a,b],direction:0}],opts);
+    assert.equal(r.platforms[0][role],v);
+    assert.equal(r.platforms[0][role+'Status'],'numbered');
+  }
+  for(const path of [undefined,['Iidabashi','Hongo-Sanchome'],['Iidabashi','Kasuga','Iidabashi','Hongo-Sanchome']]){
+    const r=await window.RouteTimetable.enrichSegments([{type:'ride',lineId:'Oedo',fromStation:'Iidabashi',toStation:'Hongo-Sanchome',stationPath:path,direction:1}],opts);
+    assert.equal(r.platforms[0].platform,null);assert.equal(r.platforms[0].platformStatus,'unknown');
+  }
+  assert.equal(window.RouteSearch.servicePathDirection('Oedo',['Shinjuku-Nishiguchi','Tochomae','Nishi-Shinjuku-Gochome'],'Shinjuku-Nishiguchi','Nishi-Shinjuku-Gochome'),0);
+  assert.equal(window.PlatformResolver.resolveServiceDirection('Oedo','Roppongi',1),null);
+  assert.equal(window.PlatformResolver.resolveServiceDirection('Oedo','Ryogoku',-1),null);
+});
+
+test('C3：逐班次到发角色独立、冲突、缺失及旧标量兼容',()=>{
+  const window={};vm.runInNewContext(read('data/core/platform-data.js'),{window,Date});
+  const date='2026-12-14',e=(id,v)=>({id,validFrom:date,validTo:date,plans:{UenoTokyo:{Fixture:{Weekday:{stops:{Ueno:['23:01','23:03',v]}}}}}});
+  const lookup=(role,time,day=date,cal='Weekday')=>window.PlatformResolver.resolveTrainEvidence('UenoTokyo','Fixture',cal,day,'Ueno',time,role);
+  assert.equal(window.PLATFORM_TRAIN_PLAN_EDITIONS.length,1); // 审查候选不进入生产表。
+  window.PLATFORM_TRAIN_PLAN_EDITIONS.push(e('first',{arrival:'7',departure:'8'}));
+  assert.equal(lookup('arrival','23:01').value,'7');assert.equal(lookup('departure','23:03').value,'8');
+  assert.equal(lookup('arrival','23:03').status,'missing');assert.equal(lookup('departure','23:03','2026-12-15').status,'missing');
+  assert.equal(lookup('departure','23:03',date,'SaturdayHoliday').status,'missing');
+  window.PLATFORM_TRAIN_PLAN_EDITIONS.push(e('conflict',{arrival:'7',departure:'9'}));
+  assert.equal(lookup('arrival','23:01').status,'matched');assert.equal(lookup('departure','23:03').status,'conflict');
+  window.PLATFORM_TRAIN_PLAN_EDITIONS.pop();window.PLATFORM_TRAIN_PLAN_EDITIONS.pop();
+  window.PLATFORM_TRAIN_PLAN_EDITIONS.push(e('partial',{departure:'8'}));
+  assert.equal(lookup('arrival','23:01').status,'unavailable');assert.equal(lookup('departure','23:03').value,'8');
+  window.PLATFORM_TRAIN_PLAN_EDITIONS.pop();
+  for(const v of ['7',7]){
+    window.PLATFORM_TRAIN_PLAN_EDITIONS.push(e('legacy',v));
+    assert.equal(lookup('arrival','23:01').value,'7');assert.equal(lookup('departure','23:03').value,'7');
+    window.PLATFORM_TRAIN_PLAN_EDITIONS.pop();
+  }
 });
