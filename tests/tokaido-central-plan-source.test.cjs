@@ -38,9 +38,30 @@ test('topology routing does not imply a published train plan or verified travel 
   // Two-minute-per-hop fallback is only a graph weight. A user-facing timetable
   // requires a published, same-date source, not this static route duration.
   const ui = fs.readFileSync('js/search-ui.js', 'utf8');
-  assert.match(ui, /search\.duration_unconfirmed/);
-  assert.match(ui, /res\.arrivalClockConfirmed===true/);
-  assert.match(ui, /search\.schedule_missing/);
+  assert.match(ui, /journey-duration hidden" data-time-status="unconfirmed" hidden><\/span>/);
+  assert.doesNotMatch(ui, /search\.duration_unconfirmed|search\.schedule_note/);
+  const start=ui.indexOf("          var notice=view.querySelector('.journey-schedule');");
+  const end=ui.indexOf('          // enrich 返回',start);
+  assert.ok(start>=0&&end>start);
+  // Static topology weights must never become visible timetable durations.
+  for(const fixture of [
+    {res:{complete:false},duration:false,notice:'経路のみ（接続未確認）'},
+    {res:{complete:true,serviceDateVerified:true,arrivalClockConfirmed:false,durationMin:null},duration:false,notice:'到着時刻未確認'},
+    {res:{complete:true,serviceDateVerified:false,arrivalClockConfirmed:true,durationMin:8},duration:true,notice:'参考時刻'},
+    {res:{complete:true,serviceDateVerified:true,arrivalClockConfirmed:true,durationMin:8},duration:true,notice:''}
+  ]){
+    const nodes=new Map();
+    const node=key=>{
+      if(!nodes.has(key))nodes.set(key,{textContent:'',hidden:true,dataset:{},classList:{toggle(){}}});
+      return nodes.get(key);
+    };
+    vm.runInNewContext(ui.slice(start,end),{view:{querySelector:node},res:fixture.res,
+      segs:route.routeSegments,lang:'ja',t:k=>k==='search.min_unit'?'分':k});
+    assert.equal(node('.journey-duration').hidden,!fixture.duration);
+    assert.equal(node('.journey-duration').textContent,fixture.duration?'8 分':'');
+    assert.equal(node('.journey-schedule').textContent,fixture.notice);
+    assert.equal(node('.journey-schedule').hidden,!fixture.notice);
+  }
 });
 
 test('JR-Central timetable source must not create a map disclaimer card', () => {
