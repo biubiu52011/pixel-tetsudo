@@ -26567,15 +26567,14 @@
         139.708215
       ],
       "dist": "高田馬場駅から徒歩5分",
-      "desc": "学生の支援で復活した名画座。往年の名作を二本立てで上映する、高田馬場を代表する映画館。",
+      "desc": "1951年に高田馬場で開館した早稲田松竹は、1975年から名画座としての上映を中心に続けてきた映画館です。国内外の旧作や近年の話題作を、監督やテーマなどの視点から組み合わせた独自のプログラムで紹介しています。\n\n通常は一枚の入場券で二作品を鑑賞できる二本立て方式を採用しています。一般のロードショーが終了した作品をスクリーンで再び楽しめるほか、知らなかった作品との出会いも魅力です。特別上映では料金や上映方式が異なる場合があります。\n\n上映日程とチケット販売時刻は公式サイトで確認でき、学生割引や最終一作品のみの鑑賞料金も設定されています。",
       "tags": [
         "all",
-        "history",
         "play"
       ],
       "image": "../images/観光地/早稲田松竹.jpg",
-      "hours": "上映時間による／無休",
-      "fee": "鑑賞料金 一般1,500円",
+      "hours": "上映スケジュールによる（休館・特別上映は公式サイト参照）",
+      "fee": "通常二本立て：一般1,500円／学生1,200円／シニア・障害者1,100円／ラスト1本1,000円",
       "name_i18n": {
         "ja": "早稲田松竹",
         "zh": "早稻田松竹",
@@ -26583,24 +26582,26 @@
         "ko": "와세다 쇼치쿠"
       },
       "desc_i18n": {
-        "ja": "学生の支援で復活した名画座。往年の名作を二本立てで上映する、高田馬場を代表する映画館。",
-        "zh": "靠学生支持复活的名画座，双场上映往年名作，高田马场标志性影院。",
-        "en": "A revival house cinema saved by Waseda students, screening classic films on double bills in Takadanobaba.",
-        "ko": "학생들의 응원으로 부활한 명화좌, 옛 명작을 두 편 상영하는 다카다노바타 대표 영화관."
+        "ja": "1951年に高田馬場で開館した早稲田松竹は、1975年から名画座としての上映を中心に続けてきた映画館です。国内外の旧作や近年の話題作を、監督やテーマなどの視点から組み合わせた独自のプログラムで紹介しています。\n\n通常は一枚の入場券で二作品を鑑賞できる二本立て方式を採用しています。一般のロードショーが終了した作品をスクリーンで再び楽しめるほか、知らなかった作品との出会いも魅力です。特別上映では料金や上映方式が異なる場合があります。\n\n上映日程とチケット販売時刻は公式サイトで確認でき、学生割引や最終一作品のみの鑑賞料金も設定されています。",
+        "zh": "早稻田松竹于1951年在高田马场开业，自1975年起主要采用经典电影放映馆模式运营。影院围绕导演、主题等策划片单，将国内外经典影片与近年来的热门作品搭配放映。\n\n通常一张门票可以观看两部影片，既能在大银幕上重温已结束公映的作品，也有机会发现陌生的佳作。特别放映的票价及观影方式可能不同。\n\n具体片单、放映时间及售票时间可在官网查询，影院还设有学生优惠和仅观看最后一部影片的票价。",
+        "en": "Opened in Takadanobaba in 1951, Waseda Shochiku has operated primarily as a repertory cinema since 1975. Its curated programs pair Japanese and international classics with more recent films, often organized around directors or themes.\n\nRegular double bills allow visitors to watch two films on one admission ticket, offering a chance to rediscover films after their original theatrical runs and encounter unfamiliar works. Special screenings may have different prices and formats.\n\nCheck the official website for programs and ticket sale times. Student discounts and a reduced rate for the final single film are also available.",
+        "ko": "1951년 다카다노바바에서 문을 연 와세다 쇼치쿠는 1975년부터 명화좌 방식의 상영을 중심으로 운영해 온 영화관입니다. 감독이나 주제에 맞춰 국내외 고전 영화와 최근 화제작을 조합한 프로그램을 선보입니다.\n\n일반적으로 입장권 한 장으로 두 작품을 관람할 수 있습니다. 개봉이 끝난 작품을 다시 큰 화면에서 감상하거나 새로운 작품을 발견하는 재미가 있습니다. 특별 상영은 요금과 방식이 다를 수 있습니다.\n\n상영 일정과 티켓 판매 시간은 공식 홈페이지에서 확인할 수 있으며 학생 할인과 마지막 한 작품만 관람하는 요금도 마련되어 있습니다."
       },
       "hours_i18n": {
-        "ja": "上映時間による／無休",
-        "zh": "依上映时间／无休",
-        "en": "Varies by screening / open daily",
-        "ko": "상영 시간에 따름 / 무휴"
+        "ja": "上映スケジュールによる（休館・特別上映は公式サイト参照）",
+        "zh": "依放映日程（休馆及特别放映见官网）",
+        "en": "Depends on screening schedule; check official website for closures and special screenings",
+        "ko": "상영 일정에 따름 (휴관 및 특별 상영은 공식 홈페이지 참조)"
       },
       "fee_i18n": {
-        "ja": "鑑賞料金 一般1,500円",
-        "zh": "观影票价 普通1,500日元",
-        "en": "Admission 1,500 JPY",
-        "ko": "관람료 일반 1,500엔"
+        "ja": "通常二本立て：一般1,500円／学生1,200円／シニア・障害者1,100円／ラスト1本1,000円",
+        "zh": "普通双片连映：成人1,500日元／学生1,200日元／老年人及残障人士1,100日元／最后一部1,000日元",
+        "en": "Regular double bill: adults ¥1,500; students ¥1,200; seniors and disabled visitors ¥1,100; final single film ¥1,000",
+        "ko": "일반 두 편 상영: 성인 1,500엔／학생 1,200엔／시니어·장애인 1,100엔／마지막 한 편 1,000엔"
       },
-      "address": "東京都新宿区高田馬場1-5-16"
+      "address": "東京都新宿区高田馬場1-5-16",
+      "tourismType": "shop",
+      "officialStoreUrl": "https://wasedashochiku.co.jp/"
     },
     {
       "name": "アジアンクッキングスタジオ",
