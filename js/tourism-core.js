@@ -108,7 +108,7 @@
 
   // 从全局 TOURISM_SPOTS 池获取所有景点（不绑定车站）。
   function getAllSpots() {
-    return window.TOURISM_SPOTS || [];
+    return (window.TOURISM_SPOTS || []).concat(window.TOURISM_RELOCATED_DETAILS || []);
   }
 
   // 优先使用明确 ID，否则按当前名称定位。
@@ -222,6 +222,7 @@
   // 距离/出站指引计算：只使用当前车站已核验出口，绝不借用邻站出口。
   function computeDistance(spot, stationKey) {
     var ctx = { stationName: '', distText: '', distMain: '', distSub: '' };
+    if (spot && spot.businessStatus === 'relocated') return ctx;
     if (window.DataLoader && !window.DataLoader.isLoaded()) return ctx;
     var coord = getValidCoordinates(spot);
     var mapLat = coord ? coord[0] : null;
@@ -612,6 +613,10 @@
       var pageType = ((window.location && window.location.pathname) || '').match(/\/tourism-(shop|spot|event)\.html$/i);
       if (pageType && getSpotType(target) !== pageType[1].toLowerCase()) {
         unavailable(); return;
+      }
+      if (target.businessStatus === 'relocated') {
+        stationKey = null;
+        state.currentStationKey = null;
       }
       state.currentSpot = target;
       var identity = JSON.stringify([target, state.lang, stationKey]);

@@ -42560,5 +42560,85 @@
     ],
     "reviewedAt": "2026-10-30",
     "note": "A displayed exit must have an operator-confirmed name and station ownership, an independently mapped coordinate, and reviewStatus=verified. OSM labels alone, gates, estimates, station-centre fallbacks and cross-station aliases are rejected."
-  }
+  },
+  "relocatedDetails": [
+    {
+      "name": "美火土陶椀（みかど とうわん）",
+      "tourismType": "shop",
+      "businessStatus": "relocated",
+      "tags": [
+        "all",
+        "play"
+      ],
+      "name_i18n": {
+        "ja": "美火土陶碗 高遠工房（みかどとうわん）",
+        "zh": "美火土陶碗 高远工房",
+        "en": "Mikado Towan Takato Studio",
+        "ko": "미카도 토완 다카토 공방"
+      },
+      "address": "長野県伊那市高遠町西高遠旭町954-2",
+      "formerAddress": "東京都荒川区西日暮里3-6-2",
+      "businessStatusSource": "https://mikadotouwan.jimdofree.com/",
+      "businessStatusReviewedAt": "2026-12-15",
+      "relocationNotice_i18n": {
+        "ja": "西日暮里工房は信州高遠工房へ移転しました。以下は長野県の新工房の案内です。旧住所での来訪・営業は確認できていません。",
+        "zh": "西日暮里工房已迁往信州高远工房。以下为长野县新工房的信息；旧址是否仍对外营业尚未确认。",
+        "en": "The Nishi-Nippori workshop has relocated to Takato, Nagano. The information below concerns the new studio; visitor access or business operations at the former address have not been confirmed.",
+        "ko": "니시닛포리 공방은 나가노현 다카토 공방으로 이전했습니다. 아래는 새 공방의 안내이며 이전 주소의 방문·영업 여부는 확인되지 않았습니다."
+      },
+      "desc_i18n": {
+        "ja": "長野県伊那市高遠町にある陶磁器の制作工房と陶芸教室。陶芸の一日体験では約1時間半制作し、選んだ2点を焼成する。作品の完成は通常2～3週間後。月2回の陶芸教室では材料費と焼成費が月謝に含まれる。オリジナルの茶器や猫をモチーフにした磁器なども制作・販売する。体験の日時は電話で問い合わせを。",
+        "zh": "位于长野县伊那市高远町的陶瓷制作工房及陶艺教室。一日体验约90分钟，从制作的作品中选两件烧制，通常2～3周后完成。每月两次的陶艺课程费用包含材料及烧制费。工房还制作销售原创茶器、猫主题瓷器等。体验日期和时间请电话咨询。",
+        "en": "A ceramics studio and pottery school in Takato, Ina, Nagano. The one-day workshop provides around 90 minutes of making time and firing for two selected pieces, usually ready in two to three weeks. The twice-monthly course includes materials and firing. The studio also produces and sells original tea utensils and cat-themed porcelain. Contact the studio by phone to arrange a visit.",
+        "ko": "나가노현 이나시 다카토마치의 도자기 공방 겸 도예 교실. 일일 체험은 약 90분 동안 제작한 뒤 두 작품을 골라 소성하며, 보통 2~3주 뒤 완성된다. 월 2회 수업에는 재료비와 소성비가 포함된다. 독창적인 다기와 고양이 모티브의 자기 제품도 제작·판매한다. 체험 일정은 전화로 문의할 것."
+      },
+      "desc": "長野県伊那市高遠町にある陶磁器の制作工房と陶芸教室。陶芸の一日体験では約1時間半制作し、選んだ2点を焼成する。作品の完成は通常2～3週間後。月2回の陶芸教室では材料費と焼成費が月謝に含まれる。オリジナルの茶器や猫をモチーフにした磁器なども制作・販売する。体験の日時は電話で問い合わせを。",
+      "hours_i18n": {
+        "ja": "営業時間の掲載なし／体験日時は電話で要確認（090-2906-0891）",
+        "zh": "官网未公布营业时间；体验日期及时间请电话确认（090-2906-0891）",
+        "en": "Opening hours not published; contact 090-2906-0891 for workshop dates and times",
+        "ko": "영업시간 미공개 / 체험 일정은 전화로 확인 (090-2906-0891)"
+      },
+      "hours": "営業時間の掲載なし／体験日時は電話で要確認（090-2906-0891）",
+      "fee_i18n": {
+        "ja": "一日陶芸体験 3,000円／陶芸教室（月2回）6,000円",
+        "zh": "一日陶艺体验3,000日元／陶艺课每月两次6,000日元",
+        "en": "One-day pottery experience ¥3,000 / twice-monthly pottery course ¥6,000",
+        "ko": "일일 도예 체험 3,000엔 / 도예 교실 월 2회 6,000엔"
+      },
+      "fee": "一日陶芸体験 3,000円／陶芸教室（月2回）6,000円",
+      "menu": [
+        {
+          "item": "一日陶芸体験（約90分・2点焼成）",
+          "price": "3,000円",
+          "kind": "experience",
+          "sourceType": "official",
+          "sourceUrl": "https://mikadotouwan.jimdofree.com/",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "陶芸教室（月2回・材料費・焼成費込）",
+          "price": "6,000円／月",
+          "kind": "experience",
+          "sourceType": "official",
+          "sourceUrl": "https://mikadotouwan.jimdofree.com/",
+          "verifiedAt": "2026-12-15"
+        }
+      ],
+      "menu_i18n": [
+        {
+          "ja": "一日陶芸体験（約90分・2点焼成）",
+          "zh": "一日陶艺体验（约90分钟、烧制两件）",
+          "en": "One-day pottery experience (about 90 min; two pieces fired)",
+          "ko": "일일 도예 체험(약 90분·두 작품 소성)"
+        },
+        {
+          "ja": "陶芸教室（月2回・材料費・焼成費込）",
+          "zh": "陶艺课（每月两次，含材料及烧制）",
+          "en": "Pottery course (twice monthly, materials and firing included)",
+          "ko": "도예 교실(월 2회·재료비·소성비 포함)"
+        }
+      ]
+    }
+  ]
 }

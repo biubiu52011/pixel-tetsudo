@@ -422,7 +422,7 @@ function applyData(data, i18n) {
   // tourism 使用独立缓存键（pt_tourism_v*）——realtime 等页面
   // 通过 PT_SKIP_TOURISM 跳过 2.24MB tourism_data.json 的下载/解析/缓存读写。
   // 统一商家 menu 数据后单独升级旅游缓存，防止旧 tips 快照先显示。
-  var TOURISM_CACHE_KEY = "pt_tourism_v" + DB_CACHE_VERSION + "_verified_recs_58_geometry";
+  var TOURISM_CACHE_KEY = "pt_tourism_v" + DB_CACHE_VERSION + "_verified_recs_59_relocated";
   var SKIP_TOURISM = !!(window.PT_SKIP_TOURISM);
 
   function cacheRead() {
@@ -581,6 +581,8 @@ function applyData(data, i18n) {
   function applyTourismData(override) {
     override = override || {};
     if (override.spots && Array.isArray(override.spots)) window.TOURISM_SPOTS = override.spots;
+    // Relocated venues are direct-link guides only; never enter nearby discovery buckets.
+    window.TOURISM_RELOCATED_DETAILS = Array.isArray(override.relocatedDetails) ? override.relocatedDetails : [];
     var buckets = (window.TourismType && window.TourismType.partitionSpots)
       ? window.TourismType.partitionSpots(window.TOURISM_SPOTS || [])
       : { event: [], shop: [], spot: (window.TOURISM_SPOTS || []) };

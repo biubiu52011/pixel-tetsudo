@@ -226,6 +226,19 @@
 
 
   // 访问备注附在介绍卡下方；闭店警告仍独立醒目提示。
+  function buildRelocationNotice(spot) {
+    if (spot.businessStatus !== 'relocated') return '';
+    var lang = C.state.lang || 'ja';
+    var copy = { ja: ['移転のお知らせ','公式サイト'], zh: ['迁址公告','官方网站'], en: ['Relocation notice','Official website'], ko: ['이전 안내','공식 사이트'] };
+    var labels = copy[lang] || copy.ja;
+    var notice = spot.relocationNotice_i18n || {};
+    return '<section class="dp-card dp-visitor-notes dp-visitor-notes--warning" aria-label="' + C.escapeHtml(labels[0]) + '">'
+      + '<h2 class="dp-sec-title">' + C.escapeHtml(labels[0]) + '</h2><p class="dp-visitor-note-text">' + C.escapeHtml(notice[lang] || notice.ja || '') + '</p>'
+      + (spot.businessStatusSource && /^https:\/\//i.test(spot.businessStatusSource)
+        ? '<a class="dp-dish-source" href="' + C.escapeHtml(spot.businessStatusSource) + '" target="_blank" rel="noopener noreferrer">' + C.escapeHtml(labels[1]) + '</a>' : '')
+      + '</section>';
+  }
+
   function buildVisitorNotes(spot) {
     if (spot.businessStatus === 'reported_closed') {
       return '<section class="dp-card dp-visitor-notes dp-visitor-notes--warning">'
@@ -299,7 +312,7 @@
     var ctx = C.buildContext(spot, stationKey);
     var notes = buildVisitorNotes(spot);
     var isClosed = spot.businessStatus === 'reported_closed';
-    var html = buildHero(ctx) + buildHeadCard(ctx)
+    var html = buildHero(ctx) + buildRelocationNotice(spot) + buildHeadCard(ctx)
       + buildRecommendationsCard(spot) + buildAboutCard(ctx, isClosed ? '' : notes)
       + (isClosed ? notes : '') + buildMapCard(ctx)
       + '<div class="dp-note">' + C.escapeHtml(C.t('detail.ai_note')) + '</div>';

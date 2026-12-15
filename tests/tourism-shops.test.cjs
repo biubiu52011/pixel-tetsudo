@@ -1082,3 +1082,31 @@ test('Mikado Towan relocation retires only the former Tokyo visitor location', (
   assert.ok(!audit.shops.some(s=>s.name===name));
   assert.ok(!JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.some(s=>s.name===name));
 });
+
+
+test('relocated studio detail resolves old URL in all four languages without old station access', () => {
+  const data=JSON.parse(source('data/core/tourism_data.json'));
+  const name='美火土陶椀（みかど とうわん）';
+  const spot=data.relocatedDetails.find(s=>s.name===name);
+  assert.ok(spot && !spot.coord && !spot.image);
+  assert.ok(!data.spots.some(s=>s.name===name));
+  assert.deepEqual(spot.menu.map(m=>m.price), ['3,000円','6,000円／月']);
+  for (const lang of ['ja','zh','en','ko']) {
+    const article={innerHTML:''};
+    const document={ title:'Pixel Tetsudo', getElementById(id){return id==='articleContainer'?article:null;}, querySelector(){return null;}, querySelectorAll(){return [];}, addEventListener(){} };
+    const window={currentLang:lang,location:{pathname:'/pages/tourism-shop.html',search:'?station=Nishi-Nippori&name='+encodeURIComponent(name)},TOURISM_SPOTS:data.spots,TOURISM_RELOCATED_DETAILS:data.relocatedDetails,DataLoader:{getTourismStatus(){return 'ready';},isLoaded(){return true;},load(){return Promise.resolve();}},addEventListener(){}};
+    const sandbox={window,document,URLSearchParams};
+    execute('js/tourism-type.js',sandbox);
+    execute('js/tourism-core.js',sandbox);
+    execute('js/tourism-shop.js',sandbox);
+    assert.match(article.innerHTML,/article-content--shop/);
+    assert.ok(article.innerHTML.includes(spot.relocationNotice_i18n[lang]));
+    assert.ok(article.innerHTML.includes(spot.address));
+    assert.ok(article.innerHTML.includes(spot.menu_i18n[0][lang]));
+    assert.match(article.innerHTML,/3,000円/);
+    assert.match(article.innerHTML,/https:\/\/mikadotouwan\.jimdofree\.com\//);
+    assert.doesNotMatch(article.innerHTML,/id="tourismMap"|徒歩3分/);
+    assert.equal(window.TourismDetailCore.state.currentStationKey,null);
+    assert.equal(window.TourismDetailCore.computeDistance(spot,'Nishi-Nippori').stationName,'');
+  }
+});
