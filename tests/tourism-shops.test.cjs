@@ -1219,7 +1219,7 @@ test('松崎大包堂：工房体验和预约信息按区官方证据展示', ()
 });
 
 
-test('详情到访站与来源站分离，古城使用上野已核验出口', () => {
+test('详情沿用当前选定站且不借用其他站出口，古城与浄閑寺回归', () => {
   const data = JSON.parse(source('data/core/tourism_data.json'));
   const railway = JSON.parse(source('data/core/railway_data.compact.json'));
   const window = {
@@ -1237,21 +1237,35 @@ test('详情到访站与来源站分离，古城使用上野已核验出口', ()
   assert.match(spot.fee, /口コミ集計/);
   core.state.currentStationKey = 'Nishi-Nippori';
   const distance = core.computeDistance(spot, 'Nishi-Nippori');
-  assert.equal(distance.stationName, 'Ueno');
-  assert.match(distance.distMain, /^Ueno /);
+  assert.equal(distance.stationName, 'Nishi-Nippori');
+  assert.equal(distance.distMain, '');
+  assert.ok(distance.distText);
+  const temple = data.spots.find(s => s.name === '浄閑寺（投込寺）');
+  assert.ok(temple);
+  assert.deepEqual(temple.coord, [35.7307236, 139.7928206]);
+  assert.equal(temple.highlights.length, 4);
+  const templeDistance = core.computeDistance(temple, 'Nishi-Nippori');
+  assert.equal(templeDistance.stationName, 'Nishi-Nippori');
+  assert.ok(!templeDistance.distMain || templeDistance.distMain.startsWith('Nishi-Nippori '));
+  assert.equal(core.computeDistance(temple, 'Minowa').stationName, 'Minowa');
   assert.equal(core.state.currentStationKey, 'Nishi-Nippori');
   assert.equal(core.computeDistance(spot, 'Ueno').stationName, 'Ueno');
-  assert.equal(core.computeDistance(spot, null).stationName, 'Ueno');
+  assert.match(core.computeDistance(spot, 'Ueno').distMain, /^Ueno /);
+  assert.equal(core.computeDistance(spot, null).stationName, 'Nishi-Nippori');
   assert.equal(core.computeDistance({...spot, businessStatus: 'relocated'}, 'Nishi-Nippori').stationName, '');
   assert.equal(core.computeDistance({dist: 'test'}, 'Nishi-Nippori').distText, 'test');
   window.STATION_EXITS = {};
   const fallback = core.computeDistance(spot, 'Nishi-Nippori');
-  assert.equal(fallback.stationName, 'Ueno');
+  assert.equal(fallback.stationName, 'Nishi-Nippori');
   assert.ok(fallback.distText);
   assert.equal(fallback.distMain, '');
   for (const lang of ['ja','zh','en','ko']) {
     core.state.lang = lang;
     assert.equal(core.getI18nField(spot, 'desc').split('\n\n').length, 3);
     assert.match(core.getI18nField(spot, 'fee'), /1,000/);
+    assert.equal(temple.desc_i18n[lang].split('\n\n').length, 4);
+    assert.equal(temple.tips_i18n[lang].length, 3);
+    assert.ok(temple.hours_i18n[lang]);
+    assert.ok(temple.highlights.every(h => h.name_i18n[lang] && h.desc_i18n[lang]));
   }
 });

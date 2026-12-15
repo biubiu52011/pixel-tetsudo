@@ -219,7 +219,7 @@
     return 'spot';
   }
 
-  // 详情到访站取对象代表点最近的 canonical 车站；来源站仅作回退。出口必须属于到访站。
+  // 距离/出站指引计算：只使用当前车站已核验出口，绝不借用邻站出口。
   function computeDistance(spot, stationKey) {
     var ctx = { stationName: '', distText: '', distMain: '', distSub: '' };
     if (spot && spot.businessStatus === 'relocated') return ctx;
@@ -228,19 +228,19 @@
     var mapLat = coord ? coord[0] : null;
     var mapLng = coord ? coord[1] : null;
     var stationCoords = window.STATION_COORDS || {};
-    var sourceStation = stationKey || state.currentStationKey || spot.station || '';
-    var proximity = window.TourismProximity;
-    var nearest = coord && proximity && proximity.getNearestStation
-      ? proximity.getNearestStation(mapLat, mapLng) : null;
-    var spotStation = nearest && nearest.stationId ? nearest.stationId : sourceStation;
-    if (spotStation) ctx.stationName = getStationLabel(spotStation);
+    var spotStation = stationKey || state.currentStationKey || spot.station || '';
+    if (stationKey || state.currentStationKey) {
+      ctx.stationName = getStationLabel(stationKey || state.currentStationKey);
+    } else if (spotStation && stationCoords[spotStation]) {
+      ctx.stationName = getStationLabel(spotStation);
+    }
     if (!coord) {
       if (spot.dist) ctx.distText = spot.dist;
       return ctx;
     }
     var exitReco = null;
     if (window.TourismProximity && TourismProximity.recommendExitStation) {
-      exitReco = TourismProximity.recommendExitStation(mapLat, mapLng, spotStation || null, TourismProximity.EXIT_RECOMMEND_MAX_DISTANCE_M || 2000);
+      exitReco = TourismProximity.recommendExitStation(mapLat, mapLng, stationKey || state.currentStationKey || null, TourismProximity.EXIT_RECOMMEND_MAX_DISTANCE_M || 2000);
     }
     if (exitReco && exitReco.best) {
       var _bestLabel = getStationLabel(exitReco.best.stationId);

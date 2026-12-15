@@ -3845,11 +3845,11 @@
     {
       "name": "浄閑寺（投込寺）",
       "coord": [
-        35.730303,
-        139.794611
+        35.7307236,
+        139.7928206
       ],
-      "dist": "7 min walk",
-      "desc": "「投入寺」の名で知られるお寺。江戸時代、吉原遊郭で亡くなった遊女たちが多くここに葬られた。永井荷風も度々訪れて追悼した場所で、しんみりとした空気が流れている。",
+      "dist": "東京メトロ日比谷線 三ノ輪駅 徒歩約1分",
+      "desc": "南千住にある浄土宗の寺院。榮法山清光院浄閑寺と号し、江戸時代から地域の人々の信仰を支えてきた。明暦元年（1655）の開創と伝わり、三ノ輪駅のすぐ近くに位置する。\n\n明暦の大火後、近隣に移転した新吉原では、遊廓で働く女性たちが厳しい生活を送った。身寄りのない死者を寺が供養し、1855年の安政江戸地震でも多くの犠牲者が葬られたことから、投込寺の通称で知られるようになった。境内の新吉原総霊塔は、女性たちや関係者の冥福を祈る場所である。\n\n寺に残る過去帳には、檀家のほか遊女やその子どもの記録もあり、当時の社会を知る貴重な史料となっている。過去帳は常設公開の展示物ではないため、見学を希望する場合は寺に確認したい。\n\n作家の永井荷風はこの寺と周辺の町をたびたび訪れ、作品や日記にその情景を残した。境内には荷風の文学碑や落語家三遊亭歌笑の記念塚もある。現在も供養と墓参の場であり、歴史に思いを寄せながら静かに参拝したい。",
       "tags": [
         "all",
         "shrine",
@@ -3857,12 +3857,12 @@
       ],
       "image": "../images/観光地/浄閑寺（投込寺）.jpg",
       "bestTime": "通年",
-      "hours": "境内自由参拝",
+      "hours": "8:30～17:00（12～2月は16:30まで。参拝案内の目安）",
       "fee": "無料",
       "tips": [
-        "「投入寺」の異名",
-        "遊女の墓が多い",
-        "永井荷風ゆかりの地"
+        "日比谷線三ノ輪駅から徒歩約1分（観光案内）。",
+        "墓参や法要を優先し、墓地・堂内の立入や撮影は寺の案内に従う。",
+        "過去帳は常設公開資料ではない。拝観や特別行事は寺へ事前確認。"
       ],
       "name_i18n": {
         "ja": "浄閑寺（投込寺）",
@@ -3871,16 +3871,16 @@
         "ko": "조칸지(나게코미데라)"
       },
       "desc_i18n": {
-        "ja": "「投入寺」の名で知られるお寺。江戸時代、吉原遊郭で亡くなった遊女たちが多くここに葬られた。永井荷風も度々訪れて追悼した場所で、しんみりとした空気が流れている。",
-        "zh": "以\"投入寺\"之名闻名的寺庙。江户时代，吉原游郭中去世的游女多被埋葬于此。永井荷风也曾常来此凭吊，空气中弥漫着沉静的氛围。",
-        "en": "A temple known by the name \"Nagekomi-dera\" (Throw-in Temple). During the Edo period, many courtesans from the nearby Yoshiwara pleasure district who passed away were buried here. A place Nagai Kafu visited frequently to pay his respects, with a somber, contemplative atmosphere.",
-        "ko": "「나게코미데라(던져 넣는 절)」라는 이름으로 알려진 절. 에도 시대, 요시와라 유곽에서 세상을 떠난 유녀들이 많이 이곳에 묻혔어요. 나가이 카후도 자주 찾아와 추도했던 곳으로, 차분하고 엄숙한 분위기가 흐르고 있어요."
+        "ja": "南千住にある浄土宗の寺院。榮法山清光院浄閑寺と号し、江戸時代から地域の人々の信仰を支えてきた。明暦元年（1655）の開創と伝わり、三ノ輪駅のすぐ近くに位置する。\n\n明暦の大火後、近隣に移転した新吉原では、遊廓で働く女性たちが厳しい生活を送った。身寄りのない死者を寺が供養し、1855年の安政江戸地震でも多くの犠牲者が葬られたことから、投込寺の通称で知られるようになった。境内の新吉原総霊塔は、女性たちや関係者の冥福を祈る場所である。\n\n寺に残る過去帳には、檀家のほか遊女やその子どもの記録もあり、当時の社会を知る貴重な史料となっている。過去帳は常設公開の展示物ではないため、見学を希望する場合は寺に確認したい。\n\n作家の永井荷風はこの寺と周辺の町をたびたび訪れ、作品や日記にその情景を残した。境内には荷風の文学碑や落語家三遊亭歌笑の記念塚もある。現在も供養と墓参の場であり、歴史に思いを寄せながら静かに参拝したい。",
+        "zh": "位于南千住的净土宗寺院，全称荣法山清光院净闲寺，自江户时代以来承载当地居民的信仰。相传创建于明历元年（1655年），紧邻三之轮站。\n\n明历大火后，新吉原迁至附近，游廓中的女性生活艰辛。寺院为无依无靠的逝者举行供养，1855年安政江户地震后又安葬了许多遇难者，因而以「投込寺」闻名。境内的新吉原总灵塔用于悼念这些女性及相关逝者。\n\n寺中保存的亡者名册（过去年代记录）除檀家外，还记载游女及其子女，是了解当时社会的重要史料。这些名册并非常设公开展品，如希望查阅请事先向寺院确认。\n\n作家永井荷风曾多次探访寺院和周边街区，在作品及日记中留下记录。境内设有荷风文学碑和落语家三游亭歌笑纪念冢。这里至今仍是供养和扫墓的场所，参访时应保持安静与尊重。",
+        "en": "Jokan-ji is a Jodo Buddhist temple in Minami-Senju, formally known as Eihosan Seikoin Jokan-ji. Traditionally founded in 1655, it has served the local community since the Edo period and stands close to Minowa Station.\n\nAfter the Great Fire of Meireki, the nearby Shin-Yoshiwara district became home to women living under harsh conditions in the licensed quarter. The temple conducted memorial rites for people who died without family support and received victims of the 1855 Ansei Edo earthquake. This history gave rise to its nickname Nagekomi-dera. The Shin-Yoshiwara memorial tower commemorates the women and others associated with the district.\n\nThe temple preserves historical death registers recording parishioners, women of the quarter and their children, valuable evidence of contemporary society. These documents are not a permanent public exhibit; ask the temple before seeking access.\n\nWriter Nagai Kafu visited the temple and its neighborhood repeatedly and recorded them in his works and diaries. A literary monument to Kafu and a memorial to rakugo performer Sanyutei Kasho stand on the grounds. The temple remains a place of remembrance and grave visits; please visit quietly and respectfully.",
+        "ko": "미나미센주에 있는 정토종 사찰로 정식 명칭은 에이호산 세이코인 조칸지이다. 1655년 창건되었다고 전해지며 에도 시대부터 지역 주민의 신앙을 지탱해 왔다. 미노와역 바로 가까이에 있다.\n\n메이레키 대화재 이후 인근으로 옮겨 온 신요시와라 유곽에서 여성들은 어려운 삶을 살았다. 사찰은 연고 없는 사망자를 추모했으며 1855년 안세이 에도 지진 희생자들도 매장되면서 나게코미데라라는 별칭으로 알려졌다. 경내 신요시와라 총령탑은 이 여성들과 관련 희생자들을 추모하는 곳이다.\n\n사찰에 남은 사망자 명부에는 신도뿐 아니라 유곽 여성과 그 자녀의 기록도 있어 당시 사회를 이해하는 중요한 사료가 된다. 상설 공개 전시물이 아니므로 열람을 원할 때는 사찰에 문의한다.\n\n작가 나가이 가후는 사찰과 주변 거리를 여러 차례 찾아 작품과 일기에 기록했다. 경내에는 가후 문학비와 라쿠고 연희자 산유테이 가쇼 기념총이 있다. 지금도 추모와 성묘가 이루어지는 곳이므로 조용하고 예의를 갖추어 방문한다."
       },
       "hours_i18n": {
-        "ja": "境内自由参拝",
-        "zh": "院内自由参拜",
-        "en": "Free worship on grounds",
-        "ko": "경내 자유 참배"
+        "ja": "8:30～17:00（12～2月は16:30まで。参拝案内の目安）",
+        "zh": "8:30–17:00（12月至2月16:30关闭；参拜指南参考）",
+        "en": "08:30–17:00 (until 16:30 Dec–Feb; visitor-guide reference)",
+        "ko": "8:30~17:00(12~2월은 16:30까지, 참배 안내 기준)"
       },
       "fee_i18n": {
         "ja": "無料",
@@ -3896,27 +3896,105 @@
       },
       "tips_i18n": {
         "ja": [
-          "「投入寺」の異名",
-          "遊女の墓が多い",
-          "永井荷風ゆかりの地"
+          "日比谷線三ノ輪駅から徒歩約1分（観光案内）。",
+          "墓参や法要を優先し、墓地・堂内の立入や撮影は寺の案内に従う。",
+          "過去帳は常設公開資料ではない。拝観や特別行事は寺へ事前確認。"
         ],
         "zh": [
-          "别名\"投入寺\"",
-          "有很多游女的墓",
-          "与永井荷风有缘的地方"
+          "日比谷线三之轮站步行约1分钟（观光指南）。",
+          "优先礼让扫墓者和法事，墓地、堂内通行及拍摄遵守寺院规定。",
+          "亡者名册并非常设公开资料，参观或特殊活动请提前向寺院确认。"
         ],
         "en": [
-          "Also known as \"Nagekomi-dera\"",
-          "Many graves of courtesans",
-          "Place connected to Nagai Kafu"
+          "About one minute from Minowa Station on the Hibiya Line (visitor guide).",
+          "Give priority to mourners and services; follow temple rules on access and photography.",
+          "Historical registers are not a permanent public exhibit; confirm special visits and events with the temple."
         ],
         "ko": [
-          "「던져 넣는 절」이란 별명",
-          "유녀의 묘가 많음",
-          "나가이 카후와 인연 있는 곳"
+          "히비야선 미노와역에서 도보 약 1분(관광 안내).",
+          "성묘객과 법요를 우선하고 묘지·법당 출입 및 촬영은 사찰 안내를 따른다.",
+          "사망자 명부는 상설 공개 자료가 아니다. 특별 관람과 행사는 사찰에 미리 문의한다."
         ]
       },
-      "address": "東京都荒川区南千住2-1-12"
+      "address": "東京都荒川区南千住2-1-12",
+      "highlights": [
+        {
+          "name": "新吉原総霊塔",
+          "name_i18n": {
+            "ja": "新吉原総霊塔",
+            "zh": "新吉原总灵塔",
+            "en": "Shin-Yoshiwara memorial tower",
+            "ko": "신요시와라 총령탑"
+          },
+          "desc": "新吉原で亡くなった女性や関係者を供養する塔。安政江戸地震の犠牲者の記憶も伝える。",
+          "desc_i18n": {
+            "ja": "新吉原で亡くなった女性や関係者を供養する塔。安政江戸地震の犠牲者の記憶も伝える。",
+            "zh": "供养新吉原逝世女性及相关人员的纪念塔，也承载安政江户地震遇难者的记忆。",
+            "en": "A tower honoring deceased women and others connected to Shin-Yoshiwara, including memories of the Ansei Edo earthquake.",
+            "ko": "신요시와라에서 사망한 여성과 관련자를 추모하며 안세이 에도 지진 희생자의 기억도 전하는 탑이다."
+          },
+          "sourceUrl": "https://otera.jodo.or.jp/temple/13-345/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "永井荷風の文学碑・筆塚",
+          "name_i18n": {
+            "ja": "永井荷風の文学碑・筆塚",
+            "zh": "永井荷风文学碑及笔冢",
+            "en": "Nagai Kafu literary monument and brush mound",
+            "ko": "나가이 가후 문학비·붓무덤"
+          },
+          "desc": "寺を訪ねた作家をしのぶ碑。周辺の町と荷風文学のつながりを伝える。",
+          "desc_i18n": {
+            "ja": "寺を訪ねた作家をしのぶ碑。周辺の町と荷風文学のつながりを伝える。",
+            "zh": "纪念曾探访寺院的作家，记录周边街区与荷风文学的联系。",
+            "en": "Memorials to the writer who visited the temple, recalling the neighborhood's place in his literature.",
+            "ko": "사찰을 찾았던 작가를 기리며 주변 거리와 가후 문학의 연관성을 전한다."
+          },
+          "sourceUrl": "https://ja.monumen.to/spots/4754",
+          "sourceType": "reference",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "浄閑寺表門",
+          "name_i18n": {
+            "ja": "浄閑寺表門",
+            "zh": "净闲寺表门",
+            "en": "Jokan-ji front gate",
+            "ko": "조칸지 정문"
+          },
+          "desc": "街路から境内に入る木造の表門。寺の歴史を伝える建築の一つ。",
+          "desc_i18n": {
+            "ja": "街路から境内に入る木造の表門。寺の歴史を伝える建築の一つ。",
+            "zh": "由街道进入寺院的木造正门，是承载寺院历史的建筑之一。",
+            "en": "The wooden front gate from the street into the grounds, a feature of the temple's historic architecture.",
+            "ko": "거리에서 경내로 들어가는 목조 정문으로 사찰의 역사를 전하는 건축물이다."
+          },
+          "sourceUrl": "https://www.tesshow.jp/arakawa/temple_ssenju_jokan.html",
+          "sourceType": "reference",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "三遊亭歌笑記念塚",
+          "name_i18n": {
+            "ja": "三遊亭歌笑記念塚",
+            "zh": "三游亭歌笑纪念冢",
+            "en": "Sanyutei Kasho memorial mound",
+            "ko": "산유테이 가쇼 기념총"
+          },
+          "desc": "落語家三遊亭歌笑をしのぶ記念塚。寺と近代の演芸文化の縁を伝える。",
+          "desc_i18n": {
+            "ja": "落語家三遊亭歌笑をしのぶ記念塚。寺と近代の演芸文化の縁を伝える。",
+            "zh": "纪念落语家三游亭歌笑，体现寺院与近代演艺文化的联系。",
+            "en": "A memorial to rakugo performer Sanyutei Kasho, reflecting the temple's link to modern performing arts.",
+            "ko": "라쿠고 연희자 산유테이 가쇼를 기리는 기념총으로 근대 공연 문화와의 인연을 전한다."
+          },
+          "sourceUrl": "https://otera.jodo.or.jp/temple/13-345/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        }
+      ]
     },
     {
       "name": "千住桜堤",
