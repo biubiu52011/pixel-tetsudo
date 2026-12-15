@@ -22,6 +22,8 @@
 
 ## 2026-12-15 — 观光详情与列表信息治理（PARTIAL）
 
+- 2026-12-15 JUNGLE BOOKS：仅扩充四语店铺介绍，依据店方 https://junglebooks.wixsite.com/junglebookstop 、https://reserva.be/junglebooks/about 与东京Metro https://findmy.tokyo/challenge/565 补充杂司谷街区、古书品类、塔罗咨询、天然石定制及观光企划；预约提醒不承诺占卜效果，不修改价格、营业时间、图片、推荐项目、模板或分类。原介绍与证据归档 data/core/tourism_jungle_books_intro_20261215.json。三套数据同步，缓存53→54，现役数量502不变；完整CI和线上验收待回读。
+
 - 2026-12-15 レッドロック：按用户指示将池袋入口旧记录（实际为高田马场地址）替换为神户三宫本店，https://r.gnavi.co.jp/p09w7hj40000/ 确认第1号店与地址，https://r.gnavi.co.jp/p09w7hj40000/menu1/ 核验四项菜价；坐标来源与完整前后记录见 data/core/tourism_red_rock_review_20261215.json。旧图保留但取消引用，营业结束时间注明待确认；502条现役数量不变，官方推荐95→99、未核验304→301，三套数据及审计同步，缓存52→53。未改模板/CSS、未新建PR或分支。完整CI及线上验收待回读。
 
 - 2026-12-15 米とサーカス：https://asia-tokyo-world.com/store/kome-to-circus/ 与 https://tabelog.com/tokyo/A1305/A130503/13124219/dtlmenu/（2026-11-18更新）确认营业、22:30结束、车站步行1分钟、晚间饮品/小菜条件；官方同页开门时间不一致，标明需确认。https://prtimes.jp/main/html/rd/p/000000019.000117818.html 确认秋冬獣鍋为季节性；4项常规熟食/植物菜品核验含税价格，移除3项旧推荐与店铺图占位，原主图及地址保留，历史记录 data/core/tourism_kome_circus_review_20261215.json。四语同步；官方推荐91→95、未核验307→304，其余501条不变。上轮Pages #4515失败于tourism-tag-audit旧活跃企鹅BAR标签断言（359/360通过）；仅移除该已永久停业店的活跃断言，保留闭店归档及不存在断言。三套数据及数量一致性验证，完整CI和线上验收待回读。未改模板、CSS、未新增PR或分支。

@@ -1,0 +1,33 @@
+{
+  "asOf": "2026-12-15",
+  "records": [
+    {
+      "name": "JUNGLE BOOKS",
+      "sources": [
+        "https://junglebooks.wixsite.com/junglebookstop",
+        "https://junglebooks.wixsite.com/junglebookstop/news",
+        "https://findmy.tokyo/challenge/565",
+        "https://reserva.be/junglebooks/about"
+      ],
+      "before": {
+        "desc": "雑司が谷の古本屋にして本格占い処。鑑定歴20年超のオーナーが、本を眺めるついでに鑑定。",
+        "desc_i18n": {
+          "ja": "雑司が谷の古本屋にして本格占い処。鑑定歴20年超のオーナーが、本を眺めるついでに鑑定。",
+          "zh": "杂司谷的旧书店兼正宗占卜处，有20年以上经验的店主可在淘书间隙为你占卜。",
+          "en": "A used-book store in Zōshigali that is also a serious fortune-telling spot; a 20-year veteran reads you while you browse.",
+          "ko": "조시가야의 헌책방 겸 정통 점술집. 감정 경력 20년 넘는 원장이 책 구경 겸 상담."
+        }
+      },
+      "after": {
+        "desc": "雑司が谷の住宅街、弦巻通りにある古本と占いを組み合わせた個性派書店。画集やデザイン書、国内外の文学、人文書、小説などを取り扱う。店内では占い師・田波有希（タナミユキ）によるタロット鑑定のほか、好みや相談内容に合わせて石を選ぶオーダーメイドの天然石アクセサリーも楽しめる。東京メトロの「Find my Tokyo.」でも紹介された、読書や街歩きの途中に立ち寄れる小さな店。鑑定やアクセサリー制作を希望する場合は事前に予約を確認したい。",
+        "desc_i18n": {
+          "ja": "雑司が谷の住宅街、弦巻通りにある古本と占いを組み合わせた個性派書店。画集やデザイン書、国内外の文学、人文書、小説などを取り扱う。店内では占い師・田波有希（タナミユキ）によるタロット鑑定のほか、好みや相談内容に合わせて石を選ぶオーダーメイドの天然石アクセサリーも楽しめる。東京メトロの「Find my Tokyo.」でも紹介された、読書や街歩きの途中に立ち寄れる小さな店。鑑定やアクセサリー制作を希望する場合は事前に予約を確認したい。",
+          "zh": "位于杂司谷住宅区弦卷通上的特色独立书店，将旧书选购与占卜体验结合。店内收藏画集、设计类书籍、中外文学、人文书籍及小说等。除了淘书，还可体验占卜师田波有希的塔罗牌咨询，或根据个人喜好与咨询内容挑选天然石，定制专属饰品。这里曾被东京Metro的「Find my Tokyo.」观光企划介绍，是散步探索杂司谷时值得停留的小店。若计划体验占卜或定制饰品，建议事先确认预约。",
+          "en": "An independent bookshop on Tsurumaki-dori in a residential part of Zoshigaya, combining secondhand books with fortune-telling. Its selection includes art and design books, Japanese and international literature, humanities and fiction. Visitors can also arrange a tarot reading with Yuki Tanami or have natural-stone accessories made to order, with stones chosen to suit their preferences and consultation. Featured in Tokyo Metro’s Find my Tokyo campaign, it is a distinctive stop while exploring the neighborhood. Check booking arrangements in advance for readings or custom accessories.",
+          "ko": "조시가야 주택가의 쓰루마키 거리에 있는 헌책과 점술을 결합한 개성 있는 독립 서점. 화집, 디자인 서적, 국내외 문학, 인문서, 소설 등을 판매한다. 책을 고르는 것 외에도 점술가 다나미 유키의 타로 상담을 받거나 취향과 상담 내용에 맞춰 고른 천연석으로 맞춤 액세서리를 제작할 수 있다. 도쿄메트로의 ‘Find my Tokyo.’에도 소개된 곳으로, 동네를 산책하며 들르기 좋다. 타로 상담이나 맞춤 제작을 원한다면 사전에 예약 여부를 확인하는 것이 좋다."
+        }
+      },
+      "decision": "Expand descriptions only; preserve all other fields."
+    }
+  ]
+}
