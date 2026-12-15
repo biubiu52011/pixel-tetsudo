@@ -1640,16 +1640,17 @@
         35.731778,
         139.715361
       ],
-      "dist": "7 min walk",
-      "desc": "世界最大級のアニメグッズ専門店。全9階建てで、二次元好きにはたまらない聖地。期間限定のイベントやコラボグッズも頻繁に開催されている。",
+      "dist": "池袋駅東口 徒歩5分",
+      "desc": "池袋東口のアニメ・マンガ・ゲーム専門の旗艦店。書籍、キャラクターグッズ、音楽・映像商品に加え、推し活用品やコラボドリンク、企画展、劇場、イベントホールも楽しめる。",
       "tags": [
         "all",
+        "mall",
         "shopping",
         "modern"
       ],
       "image": "../images/観光地/アニメイト 池袋本店.jpg",
       "hours": "10:00～21:00",
-      "fee": "無料",
+      "fee": "入館無料（商品・一部イベントは有料）",
       "name_i18n": {
         "ja": "アニメイト 池袋本店",
         "zh": "Animate 池袋本店",
@@ -1657,10 +1658,10 @@
         "ko": "아니메이트 이케부쿠로 본점"
       },
       "desc_i18n": {
-        "ja": "世界最大級のアニメグッズ専門店。全9階建てで、二次元好きにはたまらない聖地。期間限定のイベントやコラボグッズも頻繁に開催されている。",
-        "zh": "世界最大级的动漫周边专卖店。全9层，是二次元爱好者的圣地。期间限定活动和联名周边也频繁举办。",
-        "en": "One of the worlds largest anime merchandise stores. 9 floors total — a sacred place for anime fans. Limited-time events and collaboration goods happen frequently.",
-        "ko": "세계 최대 규모의 애니메이션 굿즈 전문점. 총 9층으로, 2차원 팬이라면 꼭 가봐야 할 성지. 기간 한정 이벤트와 콜라보 굿즈도 자주 열려요."
+        "ja": "池袋東口のアニメ・マンガ・ゲーム専門の旗艦店。書籍、キャラクターグッズ、音楽・映像商品に加え、推し活用品やコラボドリンク、企画展、劇場、イベントホールも楽しめる。",
+        "zh": "池袋东口的动漫、漫画及游戏旗舰店，汇集书籍、角色周边、音像商品、推活用品及联名饮品，并设有展览、剧场和活动大厅。",
+        "en": "An anime, manga and game flagship store near Ikebukuro's east exit, with books, merchandise, media, fan accessories, themed drinks, exhibitions, a theatre and event halls.",
+        "ko": "이케부쿠로역 동쪽 출구의 애니메이션·만화·게임 플래그십 매장. 서적, 캐릭터 굿즈, 음반·영상, 팬 활동용품, 콜라보 음료와 전시·극장·이벤트 홀을 갖추고 있다."
       },
       "hours_i18n": {
         "ja": "10:00～21:00",
@@ -1669,77 +1670,204 @@
         "ko": "10:00～21:00"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "免费",
-        "en": "Free",
-        "ko": "무료"
+        "ja": "入館無料（商品・一部イベントは有料）",
+        "zh": "免费入场（商品及部分活动另收费）",
+        "en": "Free entry (goods and some events cost extra)",
+        "ko": "입장 무료 (상품·일부 행사 별도 요금)"
       },
       "address": "東京都豊島区東池袋1-20-7",
-      "menu": [
-        {
-          "item": "キャラクターグッズ（4・5F）",
-          "kind": "category",
-          "sourceUrl": "https://www.animate.co.jp/shop/ikebukuro/floor/",
-          "sourceType": "official",
-          "verifiedAt": "2026-11-03",
-          "cover": "../images/観光地/アニメイト 池袋本店.jpg",
-          "coverRole": "shop"
-        },
-        {
-          "item": "マンガ・画材（2・3F）",
-          "kind": "category",
-          "sourceUrl": "https://www.animate.co.jp/shop/ikebukuro/floor/",
-          "sourceType": "official",
-          "verifiedAt": "2026-11-03",
-          "cover": "../images/観光地/アニメイト 池袋本店.jpg",
-          "coverRole": "shop"
-        },
-        {
-          "item": "animate ONLY SHOP（7F）",
-          "kind": "experience",
-          "sourceUrl": "https://www.animate.co.jp/shop/ikebukuro/floor/",
-          "sourceType": "official",
-          "verifiedAt": "2026-11-03",
-          "cover": "../images/観光地/アニメイト 池袋本店.jpg",
-          "coverRole": "shop"
-        }
-      ],
-      "menu_i18n": [
-        {
-          "ja": "キャラクターグッズ（4・5F）",
-          "zh": "角色周边（4、5层）",
-          "en": "Character goods (floors 4–5)",
-          "ko": "캐릭터 굿즈(4·5층)"
-        },
-        {
-          "ja": "マンガ・画材（2・3F）",
-          "zh": "漫画与画材（2、3层）",
-          "en": "Manga and art supplies (floors 2–3)",
-          "ko": "만화·화구(2·3층)"
-        },
-        {
-          "ja": "animate ONLY SHOP（7F）",
-          "zh": "主题限定专区（7层）",
-          "en": "Themed ONLY SHOP (floor 7)",
-          "ko": "테마 한정 숍(7층)"
-        }
-      ],
-      "recommendationReviewedAt": "2026-11-03",
       "visitNotes": [
         {
-          "text": "限定グッズは早めに",
+          "text": "免税対応。イベントの入場条件・料金は開催内容により異なる。",
           "i18n": {
-            "ja": "限定グッズは早めに",
-            "zh": "限定周边请尽早购买",
-            "en": "Get limited goods early",
-            "ko": "한정 굿즈는 일찍 구매"
+            "ja": "免税対応。イベントの入場条件・料金は開催内容により異なる。",
+            "zh": "支持免税。活动入场条件和费用因活动而异。",
+            "en": "Tax-free shopping available. Event admission rules and fees vary.",
+            "ko": "면세 가능. 행사 입장 조건과 요금은 행사별 상이."
           }
         }
       ],
       "brandId": "animate",
       "branchType": "flagship",
       "officialStoreUrl": "https://www.animate.co.jp/shop/ikebukuro/",
-      "brandReviewedAt": "2026-12-07"
+      "brandReviewedAt": "2026-12-07",
+      "tourismType": "spot",
+      "floorGuide": [
+        {
+          "floor": "9F",
+          "name": "イベントホール",
+          "name_i18n": {
+            "ja": "イベントホール",
+            "zh": "活动大厅",
+            "en": "Event halls",
+            "ko": "이벤트 홀"
+          },
+          "desc": "BLACK・WHITE／公演・サイン会",
+          "desc_i18n": {
+            "ja": "BLACK・WHITE／公演・サイン会",
+            "zh": "BLACK、WHITE／演出及签名会",
+            "en": "BLACK and WHITE / shows and signings",
+            "ko": "BLACK·WHITE / 공연·사인회"
+          }
+        },
+        {
+          "floor": "8F",
+          "name": "Space Galleria",
+          "name_i18n": {
+            "ja": "Space Galleria",
+            "zh": "Space Galleria 展览馆",
+            "en": "Space Galleria",
+            "ko": "Space Galleria"
+          },
+          "desc": "作品別の企画展",
+          "desc_i18n": {
+            "ja": "作品別の企画展",
+            "zh": "作品主题展览",
+            "en": "Themed exhibitions",
+            "ko": "작품별 기획 전시"
+          }
+        },
+        {
+          "floor": "7F",
+          "name": "animate ONLY SHOP",
+          "name_i18n": {
+            "ja": "animate ONLY SHOP",
+            "zh": "animate 主题限定店",
+            "en": "animate ONLY SHOP",
+            "ko": "animate ONLY SHOP"
+          },
+          "desc": "北館・南館の期間限定販売と展示",
+          "desc_i18n": {
+            "ja": "北館・南館の期間限定販売と展示",
+            "zh": "南北馆限时销售与展示",
+            "en": "Limited-time sales and displays in both wings",
+            "ko": "북관·남관 한정 판매 및 전시"
+          }
+        },
+        {
+          "floor": "6F",
+          "name": "音楽・映像・ゲーム",
+          "name_i18n": {
+            "ja": "音楽・映像・ゲーム",
+            "zh": "音乐、影像及游戏",
+            "en": "Music, video & games",
+            "ko": "음악·영상·게임"
+          },
+          "desc": "CD・Blu-ray・DVD・ゲームソフト",
+          "desc_i18n": {
+            "ja": "CD・Blu-ray・DVD・ゲームソフト",
+            "zh": "CD、蓝光、DVD、游戏软件",
+            "en": "CDs, Blu-rays, DVDs and video games",
+            "ko": "CD·Blu-ray·DVD·게임"
+          }
+        },
+        {
+          "floor": "5F",
+          "name": "キャラクターグッズ",
+          "name_i18n": {
+            "ja": "キャラクターグッズ",
+            "zh": "角色周边",
+            "en": "Character goods",
+            "ko": "캐릭터 굿즈"
+          },
+          "desc": "トレーディング商品・キーホルダー",
+          "desc_i18n": {
+            "ja": "トレーディング商品・キーホルダー",
+            "zh": "随机周边、钥匙扣",
+            "en": "Blind-pack goods and keychains",
+            "ko": "랜덤 굿즈·키링"
+          }
+        },
+        {
+          "floor": "4F",
+          "name": "キャラクターグッズ・Space A la mode",
+          "name_i18n": {
+            "ja": "キャラクターグッズ・Space A la mode",
+            "zh": "角色周边及 Space A la mode",
+            "en": "Character goods & Space A la mode",
+            "ko": "캐릭터 굿즈·Space A la mode"
+          },
+          "desc": "ぬいぐるみ・痛バッグ・コラボ服飾",
+          "desc_i18n": {
+            "ja": "ぬいぐるみ・痛バッグ・コラボ服飾",
+            "zh": "玩偶、痛包、联名服饰",
+            "en": "Plushies, ita bags, collaboration apparel",
+            "ko": "인형·이타백·콜라보 의류"
+          }
+        },
+        {
+          "floor": "3F",
+          "name": "マンガ・画材",
+          "name_i18n": {
+            "ja": "マンガ・画材",
+            "zh": "漫画及画材",
+            "en": "Manga & art supplies",
+            "ko": "만화·화구"
+          },
+          "desc": "少女・女性向けマンガ・BL",
+          "desc_i18n": {
+            "ja": "少女・女性向けマンガ・BL",
+            "zh": "少女、女性向漫画及BL",
+            "en": "Shojo, women's manga and BL",
+            "ko": "소녀·여성 만화·BL"
+          }
+        },
+        {
+          "floor": "2F",
+          "name": "マンガ",
+          "name_i18n": {
+            "ja": "マンガ",
+            "zh": "漫画",
+            "en": "Manga",
+            "ko": "만화"
+          },
+          "desc": "少年・青年マンガ・ライトノベル",
+          "desc_i18n": {
+            "ja": "少年・青年マンガ・ライトノベル",
+            "zh": "少年、青年漫画及轻小说",
+            "en": "Shonen, seinen manga and light novels",
+            "ko": "소년·청년 만화·라이트노벨"
+          }
+        },
+        {
+          "floor": "1F",
+          "name": "グッズ・Gratte・受取サービス",
+          "name_i18n": {
+            "ja": "グッズ・Gratte・受取サービス",
+            "zh": "周边、Gratte及到店取货",
+            "en": "Goods, Gratte & order pickup",
+            "ko": "굿즈·Gratte·매장 수령"
+          },
+          "desc": "カプセルトイ・プリントドリンク・クッキー",
+          "desc_i18n": {
+            "ja": "カプセルトイ・プリントドリンク・クッキー",
+            "zh": "扭蛋、角色印花饮品及饼干",
+            "en": "Capsule toys, printed drinks and cookies",
+            "ko": "캡슐토이·프린트 음료·쿠키"
+          }
+        },
+        {
+          "floor": "B2F",
+          "name": "アニメイトシアター",
+          "name_i18n": {
+            "ja": "アニメイトシアター",
+            "zh": "Animate 剧场",
+            "en": "Animate Theatre",
+            "ko": "애니메이트 시어터"
+          },
+          "desc": "舞台・朗読劇・トークイベント",
+          "desc_i18n": {
+            "ja": "舞台・朗読劇・トークイベント",
+            "zh": "舞台剧、朗读剧、谈话活动",
+            "en": "Plays, readings and talk events",
+            "ko": "연극·낭독극·토크 행사"
+          }
+        }
+      ],
+      "floorGuideSources": [
+        "https://www.animate.co.jp/shop/ikebukuro/floor/",
+        "https://www.animate.co.jp/shop/ikebukuro/"
+      ]
     },
     {
       "name": "乙女ロード (Otome Road)",
