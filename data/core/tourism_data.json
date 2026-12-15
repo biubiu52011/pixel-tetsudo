@@ -19065,8 +19065,8 @@
         35.716242,
         139.737059
       ],
-      "dist": "丸ノ内線 茗荷谷駅 徒歩5分",
-      "desc": "茗荷坂のふもとに佇むお寺。江戸時代から続く「縛られ地蔵」に願いを込めて縄を縛る風習。",
+      "dist": "丸ノ内線 茗荷谷駅 徒歩約1～2分",
+      "desc": "茗荷谷駅近くの青龍山林泉寺は、1602年に伊藤半兵衛長光を開基、通山宗徹を開山として創建された曹洞宗の寺院。1663年に普蔵院から現在の寺名に改められた。本尊は釈迦如来。境内の上階中庭には高さ約1メートルの「縛られ地蔵」があり、江戸時代から盗難除けや厄除けを願う人々の信仰を集めてきた。願掛けの際に縄を結び、成就したらほどくという習わしが伝わり、年末には縄をほどいて供養が行われる。葛飾区東水元の南蔵院にも同様の地蔵があるが、ここは文京区小日向の林泉寺である。",
       "tags": [
         "all",
         "history",
@@ -19074,17 +19074,12 @@
       ],
       "image": "../images/観光地/林泉寺（縛られ地蔵尊）.jpg",
       "bestTime": "昼",
-      "hours": {
-        "ja": "境内自由参拝",
-        "zh": "境内自由参拜",
-        "en": "Grounds open freely",
-        "ko": "경내 자유 참배"
-      },
-      "fee": "参拝無料（御浄財は任意）",
+      "hours": "参拝可能時間は寺院に確認",
+      "fee": "参拝料・縄の取り扱いは寺院に確認",
       "tips": [
-        "願いを縛り、叶ったら解く。",
-        "他では出会えない縛られ地蔵。",
-        "江戸時代から続く祈りの風習。"
+        "地蔵尊に縄を結び、願いがかなったらほどくという習わし。縄の取り扱いは現地の案内に従う。",
+        "年末には縄をほどいて供養する行事が行われる。日程は寺院に確認。",
+        "葛飾区の南蔵院とは別の寺院。茗荷谷駅から訪れる際は小日向4-7-2を目印に。"
       ],
       "name_i18n": {
         "ja": "林泉寺（縛られ地蔵尊）",
@@ -19093,22 +19088,22 @@
         "ko": "린센지 (묶인 지장존)"
       },
       "desc_i18n": {
-        "ja": "茗荷坂のふもとに佇むお寺。江戸時代から続く「縛られ地蔵」に願いを込めて縄を縛る風習。",
-        "zh": "茗荷坂下的寺院，延续江户时代向\"被缚地藏\"许愿绑绳的习俗。",
-        "en": "A temple at the foot of Myōga-zaka, preserving the Edo custom of tying rope to the \"Bound Jizō\" to pray.",
-        "ko": "묘가자카 기슭에 자리한 절. 에도 시대부터 이어지는 \"묶인 지장\"에 소원을 담아 줄을 매는 풍습."
+        "ja": "茗荷谷駅近くの青龍山林泉寺は、1602年に伊藤半兵衛長光を開基、通山宗徹を開山として創建された曹洞宗の寺院。1663年に普蔵院から現在の寺名に改められた。本尊は釈迦如来。境内の上階中庭には高さ約1メートルの「縛られ地蔵」があり、江戸時代から盗難除けや厄除けを願う人々の信仰を集めてきた。願掛けの際に縄を結び、成就したらほどくという習わしが伝わり、年末には縄をほどいて供養が行われる。葛飾区東水元の南蔵院にも同様の地蔵があるが、ここは文京区小日向の林泉寺である。",
+        "zh": "青龙山林泉寺位于茗荷谷站附近，是1602年由伊藤半兵卫长光发起、通山宗彻开山的曹洞宗寺院，1663年由普藏院改为现名，本尊为释迦如来。寺院上层庭院中安置着约一米高的「被缚地藏尊」，江户时代以来便有祈求防盗、消灾的民间信仰。当地流传着许愿时系绳、愿望实现后解绳的习俗，每年年末还会解开绳索举行供养仪式。葛饰区东水元的南藏院也有同类地藏，这里则是文京区小日向的林泉寺。",
+        "en": "Near Myogadani Station, Seiryuzan Rinsenji is a Soto Zen temple founded in 1602 by patron Ito Hanbei Nagamitsu with Tsuzan Sotetsu as its founding priest. It was renamed from Fuzoin in 1663 and venerates Shakyamuni Buddha. Its upper courtyard houses the roughly one-metre-tall Bound Jizo, associated with Edo-period prayers for protection from theft and misfortune. The custom is to tie a rope when making a wish and untie it when the wish is fulfilled; ropes are also removed for an annual year-end memorial service. This is Rinsenji in Bunkyo, distinct from the similarly named Jizo at Nanzo-in in Katsushika.",
+        "ko": "묘가다니역 인근의 세이류잔 린센지는 1602년 이토 한베이 나가미쓰의 후원과 쓰잔 소테쓰의 개산으로 창건된 조동종 사찰이다. 1663년 후조인에서 현재 이름으로 바뀌었으며 본존은 석가여래다. 위층 중정에는 높이 약 1m의 ‘묶인 지장보살’이 있다. 에도 시대부터 도난과 액운을 막아 달라는 신앙이 이어졌으며, 소원을 빌 때 줄을 묶고 이루어지면 푸는 풍습이 전해진다. 연말에는 줄을 풀고 공양하는 의식도 열린다. 가쓰시카구 히가시미즈모토의 난조인에도 비슷한 지장상이 있으나 이곳은 분쿄구 고히나타의 린센지다."
       },
       "hours_i18n": {
-        "ja": "境内自由参拝",
-        "zh": "境内自由参拜",
-        "en": "Grounds open freely",
-        "ko": "경내 자유 참배"
+        "ja": "参拝可能時間は寺院に確認",
+        "zh": "参拜开放时间请向寺院确认",
+        "en": "Confirm visiting hours with the temple",
+        "ko": "참배 가능 시간은 사찰에 확인"
       },
       "fee_i18n": {
-        "ja": "参拝無料（御浄財は任意）",
-        "zh": "参拜免费（随喜捐）",
-        "en": "Free worship (offerings optional)",
-        "ko": "참배 무료 (시주 임의)"
+        "ja": "参拝料・縄の取り扱いは寺院に確認",
+        "zh": "参拜费用及祈愿绳使用方式请向寺院确认",
+        "en": "Ask the temple about admission and prayer ropes",
+        "ko": "참배료와 소원 줄 이용 방법은 사찰에 확인"
       },
       "bestTime_i18n": {
         "ja": "昼",
@@ -19118,24 +19113,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "願いを縛り、叶ったら解く。",
-          "他では出会えない縛られ地蔵。",
-          "江戸時代から続く祈りの風習。"
+          "地蔵尊に縄を結び、願いがかなったらほどくという習わし。縄の取り扱いは現地の案内に従う。",
+          "年末には縄をほどいて供養する行事が行われる。日程は寺院に確認。",
+          "葛飾区の南蔵院とは別の寺院。茗荷谷駅から訪れる際は小日向4-7-2を目印に。"
         ],
         "zh": [
-          "许愿绑绳、灵验解绳。",
-          "别处难得一见的被缚地藏。",
-          "延续江户时代的祈祷习俗。"
+          "许愿时系绳、实现后解绳；使用祈愿绳时遵循现场指引。",
+          "年末有解绳供养仪式，具体日期请向寺院确认。",
+          "与葛饰区南藏院不同，前往时请认准文京区小日向4-7-2。"
         ],
         "en": [
-          "Tie a rope to wish, untie it when granted.",
-          "A \"bound Jizō\" you rarely see elsewhere.",
-          "A prayer custom since the Edo period."
+          "The custom is to tie a rope when making a wish and untie it when fulfilled; follow on-site instructions.",
+          "Ropes are removed for a year-end memorial service; confirm the date with the temple.",
+          "This is not Nanzo-in in Katsushika. Use the Bunkyo address, 4-7-2 Kohinata."
         ],
         "ko": [
-          "소원을 매고, 이루면 푼다.",
-          "다른 곳에선 만나기 힘든 묶인 지장.",
-          "에도 시대부터 이어지는 기도 풍습."
+          "소원을 빌며 줄을 묶고 이루어지면 푸는 풍습이 있다. 현장 안내를 따른다.",
+          "연말에는 줄을 풀어 공양하는 의식이 열린다. 일정은 사찰에 확인한다.",
+          "가쓰시카구 난조인과 다른 사찰이다. 분쿄구 고히나타 4-7-2를 확인한다."
         ]
       },
       "address": "東京都文京区小日向4-7-2"

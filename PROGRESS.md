@@ -22,6 +22,8 @@
 
 ## 2026-12-15 — 观光详情与列表信息治理（PARTIAL）
 
+- 2026-12-15 林泉寺（縛られ地蔵尊）：寺院官网 https://rinsenji.or.jp/about_rinsenji/ 、https://rinsenji.or.jp/access/ 与文京区 https://www.city.bunkyo.lg.jp/b014/p003829.html 确认1602创寺、1663改名、曹洞宗、年末解绳供养及原地址小日向4-7-2正确；步行5分→约1–2分，四语扩充历史与提示，区分葛饰南蔵院，未证实参拜时间/费用改为确认提示；不宣称文化财指定。原图目视为缚绳地藏，具体来源待核，暂保留。前后证据 data/core/tourism_rinsenji_review_20261215.json。三套数据与七页脚本指纹一并同步，缓存54→55，502条现役不变，无菜单审计变化。上一轮 Pages #49491688478 已成功；本轮完整CI及线上待回读。
+
 - 2026-12-15 JUNGLE BOOKS：仅扩充四语店铺介绍，依据店方 https://junglebooks.wixsite.com/junglebookstop 、https://reserva.be/junglebooks/about 与东京Metro https://findmy.tokyo/challenge/565 补充杂司谷街区、古书品类、塔罗咨询、天然石定制及观光企划；预约提醒不承诺占卜效果，不修改价格、营业时间、图片、推荐项目、模板或分类。原介绍与证据归档 data/core/tourism_jungle_books_intro_20261215.json。三套数据同步，缓存53→54，现役数量502不变；完整CI和线上验收待回读。
 
 - 2026-12-15 レッドロック：按用户指示将池袋入口旧记录（实际为高田马场地址）替换为神户三宫本店，https://r.gnavi.co.jp/p09w7hj40000/ 确认第1号店与地址，https://r.gnavi.co.jp/p09w7hj40000/menu1/ 核验四项菜价；坐标来源与完整前后记录见 data/core/tourism_red_rock_review_20261215.json。旧图保留但取消引用，营业结束时间注明待确认；502条现役数量不变，官方推荐95→99、未核验304→301，三套数据及审计同步，缓存52→53。未改模板/CSS、未新建PR或分支。完整CI及线上验收待回读。
