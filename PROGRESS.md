@@ -22,6 +22,8 @@
 
 ## 2026-12-15 — 观光详情与列表信息治理（PARTIAL）
 
+- 2026-12-15 レッドロック：按用户指示将池袋入口旧记录（实际为高田马场地址）替换为神户三宫本店，https://r.gnavi.co.jp/p09w7hj40000/ 确认第1号店与地址，https://r.gnavi.co.jp/p09w7hj40000/menu1/ 核验四项菜价；坐标来源与完整前后记录见 data/core/tourism_red_rock_review_20261215.json。旧图保留但取消引用，营业结束时间注明待确认；502条现役数量不变，官方推荐95→99、未核验304→301，三套数据及审计同步，缓存52→53。未改模板/CSS、未新建PR或分支。完整CI及线上验收待回读。
+
 - 2026-12-15 米とサーカス：https://asia-tokyo-world.com/store/kome-to-circus/ 与 https://tabelog.com/tokyo/A1305/A130503/13124219/dtlmenu/（2026-11-18更新）确认营业、22:30结束、车站步行1分钟、晚间饮品/小菜条件；官方同页开门时间不一致，标明需确认。https://prtimes.jp/main/html/rd/p/000000019.000117818.html 确认秋冬獣鍋为季节性；4项常规熟食/植物菜品核验含税价格，移除3项旧推荐与店铺图占位，原主图及地址保留，历史记录 data/core/tourism_kome_circus_review_20261215.json。四语同步；官方推荐91→95、未核验307→304，其余501条不变。上轮Pages #4515失败于tourism-tag-audit旧活跃企鹅BAR标签断言（359/360通过）；仅移除该已永久停业店的活跃断言，保留闭店归档及不存在断言。三套数据及数量一致性验证，完整CI和线上验收待回读。未改模板、CSS、未新增PR或分支。
 
 - 2026-12-15 ペンギンのいるBAR 池袋：店长2022-06-02公告 https://camp-fire.jp/projects/314567/view/activities/385111 确认池袋旧店2022-06-15停业搬迁；https://kichijoji.keizai.biz/headline/3211/ 与 https://tabelog.com/tokyo/A1320/A132001/13276413/ 确认吉祥寺新店2022-10-17开业，https://kichifan.com/2024/03/13/pengindining/ 、https://kichinavi.net/penguin-dining/ 确认2024-04-07闭店，旧店 https://tabelog.com/tokyo/A1305/A130501/13160857/ 标闭店。按永久闭店规则撤出现役列表及推荐审计，旧完整记录、历史备注索引及原图引用归档，原图片文件保留；不新增吉祥寺店、不迁用图片。现役503→502、店铺272→271、遗留未核验308→307，官方推荐91、缺推荐143不变。三套数据同步、计数验证，正式CI和线上验收待回读。未改模板/CSS、未新增PR或分支。

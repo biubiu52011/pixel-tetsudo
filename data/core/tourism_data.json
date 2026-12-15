@@ -23031,96 +23031,112 @@
       ]
     },
     {
-      "name": "レッドロック",
+      "name": "レッドロック 本店",
       "coord": [
-        35.714189,
-        139.705937
+        34.6922271,
+        135.1918153
       ],
-      "dist": "高田馬場駅より徒歩8分",
-      "desc": "フォトジェニックな肉丼ブームの火付け役。名物ローストビーフ丼は山盛りの肉の頂点に卵黄がのり、開店前から行列。",
+      "dist": "阪急神戸三宮駅西口から徒歩約1分",
+      "desc": "神戸・三宮の高架下にあるレッドロックの第1号店。山盛りのローストビーフ丼に卵黄とヨーグルトソースを合わせた名物料理で、肉丼ブームを広めた本店。",
       "tags": [
         "all",
         "food"
       ],
-      "image": "../images/観光地/レッドロック.jpg",
-      "hours": "11:30～23:00(L.O.22:00)／無休",
-      "fee": "ローストビーフ丼 1,000円〜",
+      "hours": "11:30～21:30（L.O.21:00、閉店時刻は要確認）",
+      "fee": "ローストビーフ丼 1,650円（通常）",
       "name_i18n": {
-        "ja": "レッドロック",
-        "zh": "Red Rock",
-        "en": "Red Rock",
-        "ko": "레드 록"
+        "ja": "レッドロック 本店",
+        "zh": "Red Rock 神户三宫本店",
+        "en": "Red Rock Main Store (Kobe Sannomiya)",
+        "ko": "레드 록 본점 (고베 산노미야)"
       },
       "desc_i18n": {
-        "ja": "フォトジェニックな肉丼ブームの火付け役。名物ローストビーフ丼は山盛りの肉の頂点に卵黄がのり、開店前から行列。",
-        "zh": "带火高颜值肉丼风潮的店。招牌烤牛肉盖饭堆满牛肉顶端卧着蛋黄，开门前就排队。",
-        "en": "The shop that started the photogenic meat-bowl boom; the roast beef bowl heaped high with an egg yolk draws a line before opening.",
-        "ko": "사진 찍기 좋은 고기덮밥 열풍의 선구자. 명물 로스트비프 덮밥은 고기 산 정상에 계란 노른자, 오픈 전부터 대기."
+        "ja": "神戸・三宮の高架下にあるレッドロックの第1号店。山盛りのローストビーフ丼に卵黄とヨーグルトソースを合わせた名物料理で、肉丼ブームを広めた本店。",
+        "zh": "位于神户三宫高架桥下的品牌首店，以堆叠烤牛肉、蛋黄及酸奶酱的盖饭闻名，是推动肉丼风潮的发祥店。",
+        "en": "The original Red Rock restaurant under the railway viaduct in Kobe Sannomiya, known for its piled roast beef bowl with egg yolk and yogurt sauce that helped popularize meat bowls.",
+        "ko": "고베 산노미야 고가 아래에 있는 레드 록 1호점. 달걀노른자와 요거트 소스를 곁들인 산처럼 쌓은 로스트비프 덮밥으로 유명하다."
       },
       "hours_i18n": {
-        "ja": "11:30～23:00(L.O.22:00)／無休",
-        "zh": "11:30~23:00(L.O.22:00)／无休",
-        "en": "11:30-23:00 (LO 22:00) / open",
-        "ko": "11:30-23:00 (LO 22:00) / 무휴"
+        "ja": "11:30～21:30（L.O.21:00、閉店時刻は要確認）",
+        "zh": "11:30～21:30（最后点餐21:00，结束时间请确认）",
+        "en": "11:30–21:30 (last order 21:00; confirm closing time)",
+        "ko": "11:30~21:30 (주문 마감 21:00, 폐점 시간 확인 필요)"
       },
       "fee_i18n": {
-        "ja": "ローストビーフ丼 1,000円〜",
-        "zh": "烤牛肉盖饭 1,000日元起",
-        "en": "From ¥1,000 (Roast Beef Bowl)",
-        "ko": "로스트비프 덮밥 1,000엔~"
+        "ja": "ローストビーフ丼 1,650円（通常）",
+        "zh": "烤牛肉盖饭 1,650日元（普通款）",
+        "en": "Roast beef bowl ¥1,650 (regular)",
+        "ko": "로스트비프 덮밥 1,650엔 (일반)"
       },
-      "address": "東京都豊島区高田3-11-14",
+      "address": "兵庫県神戸市中央区北長狭通1-31-33 三宮阪急西口商店街",
       "menu": [
         {
           "item": "ローストビーフ丼",
-          "price": "1,000円",
-          "cover": "../images/観光地/レッドロック.jpg",
-          "coverRole": "shop"
+          "price": "1,650円",
+          "sourceUrl": "https://r.gnavi.co.jp/p09w7hj40000/menu1/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "黒毛和牛ローストビーフ丼",
+          "price": "2,420円",
+          "sourceUrl": "https://r.gnavi.co.jp/p09w7hj40000/menu1/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
         },
         {
           "item": "ステーキ丼",
-          "price": "1,150円",
-          "cover": "../images/観光地/レッドロック.jpg",
-          "coverRole": "shop"
+          "price": "1,980円",
+          "sourceUrl": "https://r.gnavi.co.jp/p09w7hj40000/menu1/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
         },
         {
-          "item": "レッドロックカレー",
-          "price": "825円",
-          "cover": "../images/観光地/レッドロック.jpg",
-          "coverRole": "shop"
+          "item": "黒毛和牛ステーキ丼",
+          "price": "2,750円",
+          "sourceUrl": "https://r.gnavi.co.jp/p09w7hj40000/menu1/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
         }
       ],
       "menu_i18n": [
         {
           "ja": "ローストビーフ丼",
           "zh": "烤牛肉盖饭",
-          "en": "Roast Beef Bowl",
+          "en": "Roast beef bowl",
           "ko": "로스트비프 덮밥"
+        },
+        {
+          "ja": "黒毛和牛ローストビーフ丼",
+          "zh": "黑毛和牛烤牛肉盖饭",
+          "en": "Japanese Black wagyu roast beef bowl",
+          "ko": "흑모와규 로스트비프 덮밥"
         },
         {
           "ja": "ステーキ丼",
           "zh": "牛排盖饭",
-          "en": "Steak Bowl",
+          "en": "Steak bowl",
           "ko": "스테이크 덮밥"
         },
         {
-          "ja": "レッドロックカレー",
-          "zh": "红岩咖喱",
-          "en": "Red Rock Curry",
-          "ko": "레드락 카레"
+          "ja": "黒毛和牛ステーキ丼",
+          "zh": "黑毛和牛牛排盖饭",
+          "en": "Japanese Black wagyu steak bowl",
+          "ko": "흑모와규 스테이크 덮밥"
         }
       ],
       "visitNotes": [
         {
-          "text": "開店前から行列ができる人気店",
+          "text": "阪急神戸三宮駅西口から徒歩約1分。営業時間の掲載に差があるため来店前に確認。",
           "i18n": {
-            "ja": "開店前から行列ができる人気店",
-            "zh": "开门前就排队的人气店",
-            "en": "A line forms before opening",
-            "ko": "오픈 전부터 대기 인기점"
+            "ja": "阪急神戸三宮駅西口から徒歩約1分。営業時間の掲載に差があるため来店前に確認。",
+            "zh": "阪急神户三宫站西口步行约1分钟。不同平台营业时间有差异，出发前请确认。",
+            "en": "About one minute on foot from Hankyu Kobe-Sannomiya west exit; check hours before visiting because listings differ.",
+            "ko": "한큐 고베산노미야역 서쪽 출구에서 도보 약 1분. 안내 영업시간에 차이가 있어 방문 전 확인 필요."
           }
         }
-      ]
+      ],
+      "tourismType": "shop"
     },
     {
       "name": "寒天工房 讃岐屋",

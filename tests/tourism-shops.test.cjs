@@ -1006,3 +1006,17 @@ test('Kome to Circus shop uses sourced cooked dishes and flags inconsistent open
     assert.doesNotMatch(html,/class="dp-dish-img"/);
   }
 });
+
+
+test('Red Rock canonical location is the Kobe original store', () => {
+  const catalog = JSON.parse(fs.readFileSync(require('node:path').join(__dirname, '../data/core/tourism_data.json'), 'utf8'));
+  const matches = catalog.spots.filter(s => s.name.startsWith('レッドロック'));
+  assert.equal(matches.length, 1);
+  const spot = matches[0];
+  assert.equal(spot.name, 'レッドロック 本店');
+  assert.match(spot.address, /兵庫県神戸市中央区北長狭通/);
+  assert.ok(spot.coord[0] < 35 && spot.coord[1] < 136);
+  assert.equal(spot.image, undefined);
+  assert.equal(spot.menu.length, 4);
+  assert.ok(spot.menu.every(m => m.sourceUrl && !m.cover));
+});
