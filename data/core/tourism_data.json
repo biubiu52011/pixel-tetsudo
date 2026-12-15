@@ -23000,77 +23000,145 @@
         139.772624
       ],
       "dist": "日暮里駅より徒歩5分",
-      "desc": "谷中の和菓子店。壁に描かれたおばけのイラストが目印で、名物はイチゴの舌をのぞかせた「妖怪★いちご大福」。",
+      "desc": "和洋菓子 EDO USAGIは、荒川区西日暮里にある菓子店です。東京下町の土産菓子メーカー・大藤が2005年に「江戸うさぎ」として立ち上げ、2022年7月に和菓子と洋菓子を組み合わせた店へとリニューアルしました。\n\n看板商品の妖怪フルーツ大福は、谷中の墓地からやってきた食いしん坊の妖怪をイメージしています。やわらかな餅と甘さを抑えた餡に、いちごやあんずなどを口にくわえたように挟むのが特徴で、果物の種類は季節によって変わります。生しゅうもちあんやフィナンシェ、店内限定のレトロプリンなども楽しめます。\n\n日暮里繊維街との連携では、洋裁を題材とした「ソーイングスイーツ」の企画も展開してきました。店内には持ち帰り用カウンターとイートインスペースがあり、お菓子と日本茶やコーヒーを組み合わせて楽しめます。日暮里の散策途中に立ち寄る休憩スポットとしても、手土産を選ぶ店としても利用できます。",
       "tags": [
         "all",
         "food"
       ],
       "image": "../images/観光地/江戸うさぎ.jpg",
-      "hours": "9:00～18:00（冬季～17:30）／日・祝・年末年始休み",
-      "fee": "あんみつ 600円〜",
+      "hours": "11:00～16:30（水・日曜定休、臨時休業あり）",
+      "fee": "商品ごとに異なる（持ち帰り・店内価格別）",
       "name_i18n": {
-        "ja": "江戸うさぎ",
-        "zh": "江户兔",
-        "en": "Edo Usagi",
-        "ko": "에도 우사기"
+        "ja": "和洋菓子 EDO USAGI（江戸うさぎ）",
+        "zh": "和洋菓子 EDO USAGI（江户兔）",
+        "en": "EDO USAGI Japanese & Western Sweets",
+        "ko": "화양과자 EDO USAGI (에도 우사기)"
       },
       "desc_i18n": {
-        "ja": "谷中の和菓子店。壁に描かれたおばけのイラストが目印で、名物はイチゴの舌をのぞかせた「妖怪★いちご大福」。",
-        "zh": "谷中的和果子店。墙上妖怪插画为标志，招牌是露出草莓舌头的「妖怪草莓大福」。",
-        "en": "A Yanaka sweets shop marked by ghostly murals; the signature is 'Yokai Strawberry Daifuku' showing the berry's tongue.",
-        "ko": "야나카의 화과자집. 벽의 요괴 일러스트가 표지. 명물은 딸기 혀를 내민 '요괴 딸기 다이후쿠'."
+        "ja": "和洋菓子 EDO USAGIは、荒川区西日暮里にある菓子店です。東京下町の土産菓子メーカー・大藤が2005年に「江戸うさぎ」として立ち上げ、2022年7月に和菓子と洋菓子を組み合わせた店へとリニューアルしました。\n\n看板商品の妖怪フルーツ大福は、谷中の墓地からやってきた食いしん坊の妖怪をイメージしています。やわらかな餅と甘さを抑えた餡に、いちごやあんずなどを口にくわえたように挟むのが特徴で、果物の種類は季節によって変わります。生しゅうもちあんやフィナンシェ、店内限定のレトロプリンなども楽しめます。\n\n日暮里繊維街との連携では、洋裁を題材とした「ソーイングスイーツ」の企画も展開してきました。店内には持ち帰り用カウンターとイートインスペースがあり、お菓子と日本茶やコーヒーを組み合わせて楽しめます。日暮里の散策途中に立ち寄る休憩スポットとしても、手土産を選ぶ店としても利用できます。",
+        "zh": "和洋菓子 EDO USAGI位于荒川区西日暮里，由东京下町的伴手礼糕点企业大藤于2005年创立，原名「江户兔」。2022年7月完成改造后，发展为融合传统日式和果子与西式甜点的店铺。\n\n招牌「妖怪水果大福」以从谷中墓地而来的贪吃妖怪为灵感，将草莓、杏子等夹在柔软的糯米外皮与低甜度豆沙之间，形成仿佛妖怪嘴里含着水果的可爱造型。水果口味随季节变化。此外还有日西结合的糯米豆沙泡芙、费南雪及仅限堂食的复古布丁等甜点。\n\n店铺曾与日暮里纤维街合作，推出以裁缝为主题的「缝纫甜点」企划。店内设有外带柜台与堂食空间，可搭配日本茶或咖啡享用甜点。既适合日暮里散步途中休息，也适合挑选伴手礼。",
+        "en": "EDO USAGI is a confectionery shop in Nishi-Nippori, Arakawa. Founded in 2005 as Edo Usagi by Tokyo downtown souvenir confectioner Daito, it reopened in July 2022 with a concept combining Japanese and Western sweets.\n\nIts signature Yokai Fruit Daifuku takes inspiration from a hungry little spirit from Yanaka Cemetery. Soft mochi and mildly sweet bean paste frame strawberries, apricots and other seasonal ingredients so that each sweet appears to hold a fruit in its mouth. The shop also offers mochi-and-bean-paste choux pastries, financiers and retro-style pudding for dine-in guests.\n\nIts Sewing Sweets project has drawn on the sewing culture of nearby Nippori Textile Town. A takeaway counter and seating area allow visitors to enjoy sweets with Japanese tea or coffee, making it a stop for a walking break or an edible souvenir.",
+        "ko": "화양과자 EDO USAGI는 아라카와구 니시닛포리에 있는 과자점입니다. 도쿄 서민가의 기념품 과자 업체 다이토가 2005년 ‘에도 우사기’를 창립했으며, 2022년 7월 일본 전통 과자와 서양 과자를 결합한 매장으로 새롭게 문을 열었습니다.\n\n대표 상품인 요괴 과일 다이후쿠는 야나카 묘지에서 온 먹보 요괴를 모티프로 합니다. 부드러운 떡과 단맛을 줄인 팥소 사이에 딸기와 살구 등을 입에 문 듯 끼운 귀여운 모양이 특징이며, 과일 종류는 계절에 따라 달라집니다. 떡과 팥소를 넣은 슈, 피낭시에, 매장 내 취식 전용 레트로 푸딩도 즐길 수 있습니다.\n\n인근 닛포리 섬유 거리와 연계해 재봉 문화를 소재로 한 ‘소잉 스위츠’ 기획도 전개해 왔습니다. 포장 카운터와 매장 내 좌석이 있어 일본차나 커피와 함께 과자를 즐길 수 있으며, 닛포리 산책 중 휴식을 취하거나 선물용 과자를 고르기 좋습니다."
       },
       "hours_i18n": {
-        "ja": "9:00～18:00（冬季～17:30）／日・祝・年末年始休み",
-        "zh": "9:00~18:00（冬季到17:30）／日·祝·年末年始休",
-        "en": "9:00-18:00 (winter till 17:30) / closed Sun,hol,NY",
-        "ko": "9:00-18:00 (동절기 17:30까지) / 일·공휴일·연말연시 휴무"
+        "ja": "11:00～16:30（水・日曜定休、臨時休業あり）",
+        "zh": "11:00～16:30（周三、周日休息，可能临时休业）",
+        "en": "11:00–16:30; closed Wed and Sun; occasional closures",
+        "ko": "11:00~16:30 (수·일요일 휴무, 임시 휴업 가능)"
       },
       "fee_i18n": {
-        "ja": "あんみつ 600円〜",
-        "zh": "馅蜜 600日元起",
-        "en": "From ¥600 (Anmitsu)",
-        "ko": "안미츠 600엔~"
+        "ja": "商品ごとに異なる（持ち帰り・店内価格別）",
+        "zh": "因商品而异（外带与堂食价格不同）",
+        "en": "Varies by item (takeaway and dine-in prices differ)",
+        "ko": "상품별 상이 (포장·매장 취식 가격 별도)"
       },
       "address": "東京都荒川区西日暮里2-14-11",
       "menu": [
         {
-          "item": "フルーツあんみつ",
-          "price": "600円",
-          "cover": "../images/観光地/江戸うさぎ.jpg",
-          "coverRole": "shop"
+          "item": "妖怪いちご大福",
+          "price": "390円（店内398円）",
+          "sourceType": "official",
+          "sourceUrl": "https://edousagi.com/apps/note/wp-content/uploads/2026/12/12%E6%9C%88%EF%BD%9E-2.jpg",
+          "verifiedAt": "2026-12-15"
         },
         {
-          "item": "東京ごまだれ餅（16個入り）",
-          "price": "1,188円",
-          "cover": "../images/観光地/江戸うさぎ.jpg",
-          "coverRole": "shop"
+          "item": "妖怪あんず大福",
+          "price": "340円（店内346円）",
+          "sourceType": "official",
+          "sourceUrl": "https://edousagi.com/apps/note/wp-content/uploads/2026/12/12%E6%9C%88%EF%BD%9E-2.jpg",
+          "verifiedAt": "2026-12-15"
         },
         {
-          "item": "妖怪いちご＆あんず大福（6個入り）",
-          "price": "2,490円",
-          "cover": "../images/観光地/江戸うさぎ.jpg",
-          "coverRole": "shop"
+          "item": "くり大福（期間限定）",
+          "price": "390円（店内398円）",
+          "sourceType": "official",
+          "sourceUrl": "https://edousagi.com/apps/note/wp-content/uploads/2026/12/12%E6%9C%88%EF%BD%9E-2.jpg",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "シナモンアップル大福（期間限定）",
+          "price": "360円（店内367円）",
+          "sourceType": "official",
+          "sourceUrl": "https://edousagi.com/apps/note/wp-content/uploads/2026/12/12%E6%9C%88%EF%BD%9E-2.jpg",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "特製レトロプリン（店内限定）",
+          "price": "550円",
+          "sourceType": "official",
+          "sourceUrl": "https://edousagi.com/apps/note/wp-content/uploads/2026/12/12%E6%9C%88%EF%BD%9E-2.jpg",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "フィナンシェ（当日焼き）",
+          "price": "300円（店内305円）",
+          "sourceType": "official",
+          "sourceUrl": "https://edousagi.com/apps/note/wp-content/uploads/2026/12/12%E6%9C%88%EF%BD%9E-2.jpg",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "生しゅうもちあん（プレーン）",
+          "price": "300円（店内306円）",
+          "sourceType": "official",
+          "sourceUrl": "https://edousagi.com/apps/note/wp-content/uploads/2026/12/12%E6%9C%88%EF%BD%9E-2.jpg",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "つゆひかり（緑茶）",
+          "price": "300円（店内305円）",
+          "sourceType": "official",
+          "sourceUrl": "https://edousagi.com/apps/note/wp-content/uploads/2026/12/12%E6%9C%88%EF%BD%9E-2.jpg",
+          "verifiedAt": "2026-12-15"
         }
       ],
       "menu_i18n": [
         {
-          "ja": "フルーツあんみつ",
-          "zh": "水果馅蜜",
-          "en": "Fruit Anmitsu",
-          "ko": "후르츠 안미츠"
+          "ja": "妖怪いちご大福",
+          "zh": "妖怪草莓大福",
+          "en": "Yokai strawberry daifuku",
+          "ko": "요괴 딸기 다이후쿠"
         },
         {
-          "ja": "東京ごまだれ餅（16個入り）",
-          "zh": "东京黑芝麻麻糬（16个装）",
-          "en": "Tokyo Goma-dare Mochi (16 pcs)",
-          "ko": "도쿄 참깨 모찌(16개입)"
+          "ja": "妖怪あんず大福",
+          "zh": "妖怪杏子大福",
+          "en": "Yokai apricot daifuku",
+          "ko": "요괴 살구 다이후쿠"
         },
         {
-          "ja": "妖怪いちご＆あんず大福（6個入り）",
-          "zh": "妖怪草莓&杏子大福（6个装）",
-          "en": "Yokai Strawberry & Apricot Daifuku (6 pcs)",
-          "ko": "요카이 딸기&살구 다이후쿠(6개입)"
+          "ja": "くり大福（期間限定）",
+          "zh": "栗子大福（限时）",
+          "en": "Chestnut daifuku (limited season)",
+          "ko": "밤 다이후쿠 (기간 한정)"
+        },
+        {
+          "ja": "シナモンアップル大福（期間限定）",
+          "zh": "肉桂苹果大福（限时）",
+          "en": "Cinnamon apple daifuku (limited season)",
+          "ko": "시나몬 사과 다이후쿠 (기간 한정)"
+        },
+        {
+          "ja": "特製レトロプリン（店内限定）",
+          "zh": "特制复古布丁（仅堂食）",
+          "en": "Retro pudding (dine-in only)",
+          "ko": "레트로 푸딩 (매장 취식 전용)"
+        },
+        {
+          "ja": "フィナンシェ（当日焼き）",
+          "zh": "费南雪（当日烘焙）",
+          "en": "Freshly baked financier",
+          "ko": "당일 구운 피낭시에"
+        },
+        {
+          "ja": "生しゅうもちあん（プレーン）",
+          "zh": "糯米豆沙泡芙（原味）",
+          "en": "Mochi and bean-paste choux (plain)",
+          "ko": "모치 팥소 슈 (플레인)"
+        },
+        {
+          "ja": "つゆひかり（緑茶）",
+          "zh": "露光绿茶",
+          "en": "Tsuyuhikari green tea",
+          "ko": "쓰유히카리 녹차"
         }
       ]
     },
