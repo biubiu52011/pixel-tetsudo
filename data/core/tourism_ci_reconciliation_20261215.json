@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-15",
-  "purpose": "恢复四项已提交观光更新的审计链；前后记录来自固定Git提交，非全量重新核验。プネウマカレー十项价格本次对照官方网页核验。 ポポーの新規更新を追記：第三者取材・口コミによる商品例（公式未確認）、現行価格不採用。 美火土陶椀：公式移転告知に基づき旧東京拠点を除外、原記録を保存（事業廃止ではない）。 旧URLの案内は新工房情報へ更新し、周辺観光検索からは除外。 Cha Tea: 店舗と紅茶教室の混同を訂正、公式商品例8件を価格なしで登録。 creer ijima: 2024年改装後の体験工房、住所・営業時間・公式6料金を更新。 JAMBO: 新規通常予約停止・電話予約不可、公式料金例6件を記録。",
+  "purpose": "恢复四项已提交观光更新的审计链；前后记录来自固定Git提交，非全量重新核验。プネウマカレー十项价格本次对照官方网页核验。 ポポーの新規更新を追記：第三者取材・口コミによる商品例（公式未確認）、現行価格不採用。 美火土陶椀：公式移転告知に基づき旧東京拠点を除外、原記録を保存（事業廃止ではない）。 旧URLの案内は新工房情報へ更新し、周辺観光検索からは除外。 Cha Tea: 店舗と紅茶教室の混同を訂正、公式商品例8件を価格なしで登録。 creer ijima: 2024年改装後の体験工房、住所・営業時間・公式6料金を更新。 JAMBO: 新規通常予約停止・電話予約不可、公式料金例6件を記録。 ZAKUROらんぷ家: 2026年5月改定の公式料金8種類、年齢・予約・受取条件を更新。",
   "baseline": "02f272173c20c526759b6b8654096f8993c4c732",
   "sourceHead": "d88bd93d2a86672c70140d7b4a6618ff6393457f",
   "records": [
@@ -1931,6 +1931,285 @@
             "zh": "松卷螺旋烫",
             "en": "Loose spiral perm",
             "ko": "느슨한 스파이럴 펌"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ZAKUROらんぷ家",
+      "sources": [
+        "https://zakuro-lampya.com/",
+        "https://zakuro-lampya.com/work",
+        "https://zakuro-lampya.com/question",
+        "https://zakuro-lampya.com/access",
+        "https://zakuro-lampya.com/company",
+        "https://zakuro-lampya.com/yoyaku",
+        "https://tguide.jp/ja/spot/1065"
+      ],
+      "reviewedAt": "2026-12-15",
+      "reason": "Expand craft history and independently identify lamp shop. Replace stale hours with September 2026 secondary listing, explicitly qualified. Official workshop page confirms eight regular rate groups, age restriction, three-hour seat limit, cancellation and finishing/pickup conditions. Existing address, coordinate and hero retained; coordinate/hero not independently verified. No product images adopted.",
+      "before": {
+        "name": "ZAKUROらんぷ家",
+        "coord": [
+          35.727748,
+          139.76596
+        ],
+        "dist": "千代田線 千駄木駅 徒歩5分（日暮里駅 徒歩5分）",
+        "desc": "トルコ伝統のモザイクランプを作れる体験工房。選びきれないほどのガラスをペタペタ貼って完成。",
+        "tags": [
+          "all",
+          "play"
+        ],
+        "image": "../images/観光地/ZAKUROらんぷ家.jpg",
+        "hours": {
+          "ja": "月～金・祝 11:00～19:00／土日 11:00～20:00（木曜休・予約制）",
+          "zh": "周一～五・祝 11:00–19:00／周末 11:00–20:00（周四休、需预约）",
+          "en": "Mon–Fri & hol 11:00–19:00 / Sat–Sun 11:00–20:00 (closed Thu, by booking)",
+          "ko": "월~금·공휴 11:00~19:00/주말 11:00~20:00 (목요일 휴무·예약제)"
+        },
+        "fee": "モザイクランプ体験 5,500円〜",
+        "name_i18n": {
+          "ja": "ZAKUROらんぷ家",
+          "zh": "ZAKURO灯家",
+          "en": "Zakuro Lamp-ya",
+          "ko": "자쿠로 램프야"
+        },
+        "desc_i18n": {
+          "ja": "トルコ伝統のモザイクランプを作れる体験工房。選びきれないほどのガラスをペタペタ貼って完成。",
+          "zh": "可制作土耳其传统马赛克灯的体验工房，贴上琳琅满目的玻璃片即可完成。",
+          "en": "A workshop where you can make traditional Turkish mosaic lamps, sticking on countless pieces of glass.",
+          "ko": "터키 전통 모자이크 램프를 만들 수 있는 체험 공방. 고를 수 없을 만큼 많은 유리를 철철 붙여 완성."
+        },
+        "hours_i18n": {
+          "ja": "月～金・祝 11:00～19:00／土日 11:00～20:00（木曜休・予約制）",
+          "zh": "周一～五・祝 11:00–19:00／周末 11:00–20:00（周四休、需预约）",
+          "en": "Mon–Fri & hol 11:00–19:00 / Sat–Sun 11:00–20:00 (closed Thu, by booking)",
+          "ko": "월~금·공휴 11:00~19:00/주말 11:00~20:00 (목요일 휴무·예약제)"
+        },
+        "fee_i18n": {
+          "ja": "モザイクランプ体験 5,500円〜",
+          "zh": "马赛克灯体验 5500日元起",
+          "en": "Mosaic lamp experience from 5,500 JPY",
+          "ko": "모자이크 램프 체험 5,500엔~"
+        },
+        "address": "東京都荒川区西日暮里3-15-5",
+        "visitNotes": [
+          {
+            "text": "2～3時間でオリジナルランプが完成。",
+            "i18n": {
+              "ja": "2～3時間でオリジナルランプが完成。",
+              "zh": "2–3小时完成原创灯。",
+              "en": "Finish an original lamp in 2–3 hours.",
+              "ko": "2~3시간이면 오리지널 램프 완성."
+            }
+          },
+          {
+            "text": "空きがあれば当日体験も可。",
+            "i18n": {
+              "ja": "空きがあれば当日体験も可。",
+              "zh": "有空位当天也可体验。",
+              "en": "Same-day sessions if space allows.",
+              "ko": "빈자리 있으면 당일 체험도 가능."
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "ZAKUROらんぷ家",
+        "coord": [
+          35.727748,
+          139.76596
+        ],
+        "dist": "日暮里駅西口・千駄木駅道灌山下口から徒歩5分、西日暮里駅から徒歩10分",
+        "desc": "谷中銀座商店街に2015年1月に開いたトルコモザイクランプの専門店。近隣のZAKUROレストランのオーナーが始めたランプ販売と手作り体験を発展させ、かつてのカフェを工房に改装した。トルコから取り寄せたガラス片や金具を使い、オスマン時代から伝わる工芸を体験できる。ガラスの色や模様を選んで組み合わせ、ランプのシェードに貼り付けることで、自分だけの照明やキャンドルホルダーを作る。スタッフが製作後の仕上げを行うため当日は持ち帰れないが、完成品の販売もあり、谷中散策の途中にトルコの工芸文化に触れられる。レストランとは別店舗。",
+        "tags": [
+          "all",
+          "play",
+          "experience",
+          "shopping"
+        ],
+        "image": "../images/観光地/ZAKUROらんぷ家.jpg",
+        "hours": "平日11:00～18:00／土日祝11:00～19:00、水曜休（掲載情報・営業日は公式予約ページで確認）",
+        "fee": "体験5,500円～（材料費・税込、配送別料金／2026年5月1日改定）",
+        "name_i18n": {
+          "ja": "ZAKUROらんぷ家",
+          "zh": "ZAKURO灯家",
+          "en": "Zakuro Lamp-ya",
+          "ko": "자쿠로 램프야"
+        },
+        "desc_i18n": {
+          "ja": "谷中銀座商店街に2015年1月に開いたトルコモザイクランプの専門店。近隣のZAKUROレストランのオーナーが始めたランプ販売と手作り体験を発展させ、かつてのカフェを工房に改装した。トルコから取り寄せたガラス片や金具を使い、オスマン時代から伝わる工芸を体験できる。ガラスの色や模様を選んで組み合わせ、ランプのシェードに貼り付けることで、自分だけの照明やキャンドルホルダーを作る。スタッフが製作後の仕上げを行うため当日は持ち帰れないが、完成品の販売もあり、谷中散策の途中にトルコの工芸文化に触れられる。レストランとは別店舗。",
+          "zh": "2015年1月开业于谷中银座商店街的土耳其马赛克灯专门店。附近ZAKURO餐厅的经营者最初在餐厅开展灯具销售与制作体验，随后将原咖啡厅改造成专门工房。这里使用从土耳其进口的玻璃片和金属配件，让游客接触源自奥斯曼时代的传统工艺。参加者可自由搭配玻璃颜色及图案，贴在玻璃灯罩上，制作独一无二的灯具或烛台。作品由店员进行后续加工，不能当日带走；店内也出售成品，适合在谷中散步时感受土耳其手工艺文化。灯具店与同品牌餐厅为不同店铺。",
+          "en": "A Turkish mosaic-lamp specialist opened on Yanaka Ginza shopping street in January 2015. The owner of the nearby ZAKURO restaurant developed its lamp sales and craft sessions into a dedicated workshop in a former café. Glass pieces and metal fittings imported from Türkiye introduce visitors to a craft with Ottoman-era roots. Choose colors and patterns and arrange them on a glass shade to create a personal lamp or candle holder. Staff finish the piece after the session, so it cannot be taken home that day. Ready-made lamps are also sold, making this a distinctive craft stop on a Yanaka walk. The restaurant is a separate venue.",
+          "ko": "2015년 1월 야나카 긴자 상점가에 문을 연 튀르키예 모자이크 램프 전문점. 인근 ZAKURO 레스토랑 운영자가 시작한 램프 판매와 만들기 체험을 발전시켜 옛 카페를 공방으로 개조했다. 튀르키예에서 들여온 유리 조각과 금속 부품으로 오스만 시대부터 전해진 공예를 체험한다. 색과 무늬를 골라 유리 갓에 붙여 나만의 램프나 촛대를 만들 수 있다. 체험 후 직원이 마무리 작업을 하므로 당일 수령은 불가하다. 완제품도 판매해 야나카 산책 중 튀르키예 공예 문화를 접하기 좋다. 레스토랑과는 별도 매장이다."
+        },
+        "hours_i18n": {
+          "ja": "平日11:00～18:00／土日祝11:00～19:00、水曜休（掲載情報・営業日は公式予約ページで確認）",
+          "zh": "平日11:00–18:00／周末及节假日11:00–19:00，周三休（公开观光资料，营业日请查官方预约页）",
+          "en": "Weekdays 11:00–18:00; weekends and public holidays 11:00–19:00; closed Wed (published visitor information; check official booking calendar)",
+          "ko": "평일 11:00~18:00 / 주말·공휴일 11:00~19:00, 수요일 휴무 (관광 안내 정보, 공식 예약 일정 확인)"
+        },
+        "fee_i18n": {
+          "ja": "体験5,500円～（材料費・税込、配送別料金／2026年5月1日改定）",
+          "zh": "体验5,500日元起（含材料及税，配送另计；2026年5月1日修订）",
+          "en": "Workshops from ¥5,500 (materials and tax included, shipping extra; revised May 1, 2026)",
+          "ko": "체험 5,500엔부터 (재료비·세금 포함, 배송비 별도 / 2026년 5월 1일 개정)"
+        },
+        "address": "東京都荒川区西日暮里3-15-5",
+        "visitNotes": [
+          {
+            "text": "対象は11歳以上。安全のため10歳以下は入店不可（ベビーカーも含む）。1人1点を製作し、付き添いの店内待機や複数人で1点の製作は不可。",
+            "i18n": {
+              "ja": "対象は11歳以上。安全のため10歳以下は入店不可（ベビーカーも含む）。1人1点を製作し、付き添いの店内待機や複数人で1点の製作は不可。",
+              "zh": "限11岁及以上；安全起见，10岁及以下儿童（含婴儿车内儿童）不得入场。每人须制作一件，不允许多人共做一件或陪同者在店内等候。",
+              "en": "Ages 11 and up only; children aged 10 or under, including those in strollers, cannot enter. Each participant makes one piece; sharing one project or waiting inside as a companion is not allowed.",
+              "ko": "11세 이상 참가 가능. 안전상 10세 이하는 유모차 포함 입장 불가. 1인 1작품 필수이며 여러 명이 한 작품을 만들거나 동행인이 매장 내 대기할 수 없다."
+            }
+          },
+          {
+            "text": "WEB予約優先。電話03-3822-0610（受付11:00～18:00）でも予約可。空席があれば当日参加可。キャンセルは原則3日前まで。",
+            "i18n": {
+              "ja": "WEB予約優先。電話03-3822-0610（受付11:00～18:00）でも予約可。空席があれば当日参加可。キャンセルは原則3日前まで。",
+              "zh": "优先网上预约，也可拨打03-3822-0610（11:00–18:00）。有空位可当天参加，原则上须提前3天取消预约。",
+              "en": "Online booking takes priority; phone 03-3822-0610 (11:00–18:00) also accepted. Walk-ins depend on availability. Cancel at least three days ahead in principle.",
+              "ko": "온라인 예약 우선. 전화 03-3822-0610 (11:00~18:00)도 가능. 빈자리가 있으면 당일 참가 가능하며 취소는 원칙적으로 3일 전까지."
+            }
+          },
+          {
+            "text": "体験は約2～3時間、席の利用は最大3時間。時間内に終わらない場合はスタッフが仕上げる。商品は当日選択、輸入・在庫状況で変更あり。",
+            "i18n": {
+              "ja": "体験は約2～3時間、席の利用は最大3時間。時間内に終わらない場合はスタッフが仕上げる。商品は当日選択、輸入・在庫状況で変更あり。",
+              "zh": "体验约2–3小时，座位使用最长3小时；未做完的部分由工作人员完成。款式当天选择，受进口与库存影响。",
+              "en": "Allow about 2–3 hours; seat time is capped at three hours. Staff finish unfinished sections. Choose the model on arrival; availability depends on imports and stock.",
+              "ko": "체험은 약 2~3시간, 좌석 이용 최대 3시간. 미완성 부분은 직원이 마무리한다. 제품은 당일 선택하며 수입·재고 상황에 따라 달라진다."
+            }
+          },
+          {
+            "text": "当日持ち帰り不可。仕上げに最長約4週間。配送は別料金、店頭受取は前日までに予約（水曜以外11:30～17:00）。保管は原則1年間。最新の休業・受取条件は公式告知を確認。",
+            "i18n": {
+              "ja": "当日持ち帰り不可。仕上げに最長約4週間。配送は別料金、店頭受取は前日までに予約（水曜以外11:30～17:00）。保管は原則1年間。最新の休業・受取条件は公式告知を確認。",
+              "zh": "不能当天带走；后续加工最长约4周。邮寄另收费；到店领取须最晚前一天预约（周三除外，11:30–17:00），原则上保存一年。节假日及领取变更以官网公告为准。",
+              "en": "No same-day collection; finishing may take up to about four weeks. Shipping costs extra. Reserve in-store collection by the previous day (11:30–17:00 except Wed). Storage is normally one year; check official holiday and pickup notices.",
+              "ko": "당일 수령 불가. 마무리는 최대 약 4주 소요. 배송비 별도, 매장 수령은 전날까지 예약 (수요일 제외 11:30~17:00). 보관은 원칙적으로 1년이며 휴무·수령 변경은 공식 공지 확인."
+            }
+          },
+          {
+            "text": "掲載料金は2026年5月改定の通常料金例。材料費と税を含み、配送費は別。商品の在庫や料金、期間限定キャンペーンは公式サイトで確認。",
+            "i18n": {
+              "ja": "掲載料金は2026年5月改定の通常料金例。材料費と税を含み、配送費は別。商品の在庫や料金、期間限定キャンペーンは公式サイトで確認。",
+              "zh": "所列为2026年5月修订的常规体验价格，含材料和税，不含运费。库存、价格及限时活动以官网为准。",
+              "en": "Listed prices are regular workshop rates revised in May 2026, including materials and tax but excluding shipping. Check the website for availability, price changes and temporary promotions.",
+              "ko": "2026년 5월 개정 일반 체험 요금 예시이며 재료비·세금 포함, 배송비 별도. 재고·요금·기간 한정 행사는 공식 사이트 확인."
+            }
+          }
+        ],
+        "tourismType": "shop",
+        "menu": [
+          {
+            "item": "スタンドライト",
+            "price": "S 7,480円／M 8,250円／L 9,900円",
+            "sourceUrl": "https://zakuro-lampya.com/work",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "キャンドルホルダー",
+            "price": "5,500円",
+            "sourceUrl": "https://zakuro-lampya.com/work",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "シェードランプ",
+            "price": "S 8,580円／M 11,000円／L 12,100円",
+            "sourceUrl": "https://zakuro-lampya.com/work",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "くるりんランプ",
+            "price": "7,480円～",
+            "sourceUrl": "https://zakuro-lampya.com/work",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "シーリングランプ",
+            "price": "S 7,480円／M 8,250円／L 9,900円／T 14,000円（平日限定）",
+            "sourceUrl": "https://zakuro-lampya.com/work",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "アラジンランプ",
+            "price": "S 8,250円／M 9,900円／L 12,100円",
+            "sourceUrl": "https://zakuro-lampya.com/work",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "すずらんランプ",
+            "price": "7,480円～",
+            "sourceUrl": "https://zakuro-lampya.com/work",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "ヒラールランプ",
+            "price": "S 12,100円／M 13,200円／L 14,300円",
+            "sourceUrl": "https://zakuro-lampya.com/work",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "スタンドライト",
+            "zh": "台灯",
+            "en": "Stand lamp",
+            "ko": "스탠드 램프"
+          },
+          {
+            "ja": "キャンドルホルダー",
+            "zh": "烛台",
+            "en": "Candle holder",
+            "ko": "캔들 홀더"
+          },
+          {
+            "ja": "シェードランプ",
+            "zh": "曲线灯罩灯",
+            "en": "Shade lamp",
+            "ko": "셰이드 램프"
+          },
+          {
+            "ja": "くるりんランプ",
+            "zh": "圆环摇摆灯",
+            "en": "Kururin lamp",
+            "ko": "쿠루린 램프"
+          },
+          {
+            "ja": "シーリングランプ",
+            "zh": "天花吊灯",
+            "en": "Ceiling lamp",
+            "ko": "천장 램프"
+          },
+          {
+            "ja": "アラジンランプ",
+            "zh": "阿拉丁灯",
+            "en": "Aladdin lamp",
+            "ko": "알라딘 램프"
+          },
+          {
+            "ja": "すずらんランプ",
+            "zh": "铃兰灯",
+            "en": "Lily-of-the-valley lamp",
+            "ko": "은방울꽃 램프"
+          },
+          {
+            "ja": "ヒラールランプ",
+            "zh": "新月灯",
+            "en": "Hilal crescent lamp",
+            "ko": "힐랄 초승달 램프"
           }
         ]
       }

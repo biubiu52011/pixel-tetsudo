@@ -1161,3 +1161,23 @@ test('JAMBO communicates the new-client booking restriction and itemized service
     assert.equal(spot.menu_i18n.filter(m => m[lang]).length, 6);
   }
 });
+
+
+test('ZAKURO lamp workshop retains official May 2026 rates and visitor restrictions', () => {
+  const { spots } = JSON.parse(source('data/core/tourism_data.json'));
+  const spot = spots.find(s => s.name === 'ZAKUROらんぷ家');
+  assert.equal(spot.tourismType, 'shop');
+  assert.equal(spot.address, '東京都荒川区西日暮里3-15-5');
+  assert.match(spot.hours, /水曜休/);
+  assert.match(spot.fee, /2026年5月1日改定/);
+  assert.match(spot.visitNotes[0].text, /11歳以上/);
+  assert.match(spot.visitNotes[2].text, /最大3時間/);
+  assert.match(spot.visitNotes[3].text, /当日持ち帰り不可/);
+  assert.equal(spot.menu.length, 8);
+  assert.ok(spot.menu.every(m => m.sourceType === 'official' && m.sourceUrl === 'https://zakuro-lampya.com/work' && m.price && !m.img && !m.cover));
+  assert.match(spot.menu[4].price, /14,000円（平日限定）/);
+  for (const lang of ['ja','zh','en','ko']) {
+    assert.ok(spot.desc_i18n[lang] && spot.hours_i18n[lang] && spot.fee_i18n[lang]);
+    assert.equal(spot.menu_i18n.filter(m => m[lang]).length, 8);
+  }
+});
