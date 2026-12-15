@@ -199,3 +199,18 @@ test('素盞雄神社：代表点、官方参拜资料与七项四语看点', ()
     for(const h of spot.highlights) assert.ok(h.name_i18n[lang] && h.desc_i18n[lang] && h.sourceUrl.startsWith('https://'));
   }
 });
+
+
+test('旧古河庭園：真实代表点、费用与四语看点', () => {
+  const catalog = JSON.parse(read('data/core/tourism_data.json'));
+  const spot = catalog.spots.find(s => s.name === '旧古河庭園');
+  assert.deepEqual(spot.coord, [35.742984, 139.746709]);
+  assert.match(spot.hours, /16:30/);
+  assert.match(spot.fee, /70円/);
+  assert.equal(spot.highlights.length, 5);
+  for (const lang of ['ja','zh','en','ko']) {
+    assert.equal(spot.tips_i18n[lang].length, 4);
+    assert.ok(spot.highlights.every(h => h.name_i18n[lang] && h.desc_i18n[lang]));
+  }
+  assert.deepEqual(spot, JSON.parse(read('data/core/tourism_kyu_furukawa_review_20261216.json')).after);
+});

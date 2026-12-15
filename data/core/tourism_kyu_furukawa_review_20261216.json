@@ -1,0 +1,274 @@
+{
+  "base": "7cbc3027c1c2cb66deaf731b3f5f1fd6c390328e",
+  "reviewedAt": "2026-12-16",
+  "name": "旧古河庭園",
+  "sources": [
+    "https://www.tokyo-park.or.jp/park/kyu-furukawa/index.html",
+    "https://www.navitime.co.jp/poi?spot=02301-1401251",
+    "https://www.metro.tokyo.lg.jp/information/press/2026/09/2026090907",
+    "https://online.bunka.go.jp/heritages/detail/212120"
+  ],
+  "notes": [
+    "NAVITIME代表点，非入口实测；原点偏移约710米。",
+    "交通说明不覆盖当前选定车站出口逻辑。",
+    "2027-01-18、2027-02-15 12:00闭园（11:30停止入园）；一次性通知仅保留审计，避免长期字段过期。",
+    "官方面积30780.86平方米，未获得可信闭合边界；保留代表点。原主图目视匹配庭园特征，出处及授权未核实，不新增图。"
+  ],
+  "before": {
+    "name": "旧古河庭園",
+    "coord": [
+      35.7492,
+      139.7485
+    ],
+    "dist": "7 min walk",
+    "desc": "洋館・バラ園・日本庭園が一体となった名園。バラの咲く春と秋はとりわけ美しい。",
+    "tags": [
+      "all",
+      "nature",
+      "history",
+      "park"
+    ],
+    "bestTime": "春・秋（バラ）",
+    "hours": "9:00～17:00",
+    "fee": "有料（大人150円）",
+    "tips": [
+      "バラ園が見どころ",
+      "洋館の見学",
+      "紅葉も美しい"
+    ],
+    "name_i18n": {
+      "ja": "旧古河庭園",
+      "zh": "旧古河庭园",
+      "en": "Former Furukawa Garden",
+      "ko": "구 후루카와 정원"
+    },
+    "desc_i18n": {
+      "ja": "洋館・バラ園・日本庭園が一体となった名園。バラの咲く春と秋はとりわけ美しい。",
+      "zh": "西洋洋房、玫瑰园与日本庭园融为一体的名园，玫瑰盛开的春秋尤为美丽。",
+      "en": "A stately garden blending a Western mansion, rose garden and Japanese garden; especially beautiful in rose season.",
+      "ko": "서양관·장미원·일본정원이 어우러진 명원. 장미가 피는 봄과 가을이 특히 아름다워요."
+    },
+    "hours_i18n": {
+      "ja": "9:00～17:00",
+      "zh": "9:00～17:00",
+      "en": "9:00–17:00",
+      "ko": "9:00~17:00"
+    },
+    "fee_i18n": {
+      "ja": "有料（大人150円）",
+      "zh": "收费（成人150日元）",
+      "en": "Paid (adult ¥150)",
+      "ko": "유료（성인 150엔）"
+    },
+    "bestTime_i18n": {
+      "ja": "春・秋（バラ）",
+      "zh": "春・秋（玫瑰）",
+      "en": "Spring & autumn (roses)",
+      "ko": "봄・가을（장미）"
+    },
+    "tips_i18n": {
+      "ja": [
+        "バラ園が見どころ",
+        "洋館の見学",
+        "紅葉も美しい"
+      ],
+      "zh": [
+        "玫瑰园是看点",
+        "参观西式建筑",
+        "红叶也很美"
+      ],
+      "en": [
+        "Rose garden highlight",
+        "Tour the Western mansion",
+        "Beautiful autumn leaves"
+      ],
+      "ko": [
+        "장미원이 볼거리",
+        "양관 견학",
+        "단풍도 아름다워요"
+      ]
+    },
+    "image": "../images/観光地/旧古河庭園.jpg",
+    "address": "東京都北区西ケ原1-27-39"
+  },
+  "after": {
+    "name": "旧古河庭園",
+    "coord": [
+      35.742984,
+      139.746709
+    ],
+    "dist": "JR上中里駅・東京メトロ西ケ原駅 徒歩7分／JR駒込駅 徒歩12分（公式案内）",
+    "desc": "北区西ケ原にある国指定名勝。陸奥宗光の邸宅に由来し、古河家の所有となった後、大正期に庭園が整備された。1917年完成の洋館と洋風庭園はジョサイア・コンドル、1919年完成の日本庭園は七代目小川治兵衛が手がけた。\n\n高台の石造りの洋館、斜面のバラ園、低地の日本庭園を組み合わせた構成が特徴。春秋のバラ、秋の紅葉、冬の雪吊りなど四季の景観を楽しめる。\n\n1956年に一般公開され、2006年に国の名勝に指定された。洋館と茶室は大谷美術館が管理し、庭園とは利用条件が異なる。",
+    "tags": [
+      "all",
+      "nature",
+      "history",
+      "park"
+    ],
+    "bestTime": "春・秋（バラ）",
+    "hours": "9:00～17:00（最終入園16:30）。12/29～1/1休園、臨時休園あり",
+    "fee": "一般150円／65歳以上70円／小学生以下・都内在住在学の中学生無料。洋館別料金",
+    "tips": [
+      "上中里駅・西ケ原駅から徒歩7分、駒込駅から徒歩12分（公式案内）。",
+      "洋館・茶室の利用日や料金は大谷美術館の案内を確認。",
+      "園内は階段・坂が多い。車いす利用時は公式の通行可能ルートを確認。",
+      "維持管理による臨時休園は訪問前に公式案内を確認。"
+    ],
+    "name_i18n": {
+      "ja": "旧古河庭園",
+      "zh": "旧古河庭园",
+      "en": "Former Furukawa Garden",
+      "ko": "구 후루카와 정원"
+    },
+    "desc_i18n": {
+      "ja": "北区西ケ原にある国指定名勝。陸奥宗光の邸宅に由来し、古河家の所有となった後、大正期に庭園が整備された。1917年完成の洋館と洋風庭園はジョサイア・コンドル、1919年完成の日本庭園は七代目小川治兵衛が手がけた。\n\n高台の石造りの洋館、斜面のバラ園、低地の日本庭園を組み合わせた構成が特徴。春秋のバラ、秋の紅葉、冬の雪吊りなど四季の景観を楽しめる。\n\n1956年に一般公開され、2006年に国の名勝に指定された。洋館と茶室は大谷美術館が管理し、庭園とは利用条件が異なる。",
+      "zh": "位于北区西原的国家指定名胜。原为陆奥宗光宅邸，后归古河家所有，大正时期整备庭园。1917年完工的洋馆及西洋庭园由乔赛亚·康德设计，1919年完工的日本庭园由第七代小川治兵卫营造。\n\n庭园利用高差，从高处石质洋馆经坡地玫瑰园通往低处日式庭园。春秋赏玫瑰，秋季赏红叶，冬季可欣赏雪吊景观。\n\n1956年对公众开放，2006年获国家名胜指定。洋馆和茶室由大谷美术馆管理，使用条件与庭园不同。",
+      "en": "A nationally designated Place of Scenic Beauty in Nishigahara, Kita City. Originally the residence of Mutsu Munemitsu, the property later passed to the Furukawa family. Josiah Conder designed the mansion and Western garden, completed in 1917; seventh-generation Ogawa Jihei designed the Japanese garden, completed in 1919.\n\nThe landscape descends from the stone mansion through terraced rose beds to the Japanese garden. Enjoy spring and autumn roses, autumn foliage and winter tree supports.\n\nOpened to the public in 1956 and designated a national scenic site in 2006. The Otani Museum manages the mansion and tea house separately.",
+      "ko": "기타구 니시가하라에 있는 국가 지정 명승이다. 무쓰 무네미쓰의 저택에서 유래해 후루카와 가문 소유가 된 뒤 다이쇼 시대에 정원이 조성되었다. 1917년 완공된 서양관과 서양식 정원은 조사이어 콘더, 1919년 완공된 일본 정원은 7대 오가와 지헤이가 설계했다.\n\n높은 곳의 석조 서양관에서 경사면의 장미원을 지나 낮은 곳의 일본 정원으로 이어진다. 봄과 가을의 장미, 가을 단풍, 겨울 유키쓰리를 즐길 수 있다.\n\n1956년 일반 공개되었고 2006년 국가 명승으로 지정되었다. 서양관과 다실은 오타니 미술관에서 별도로 관리한다."
+    },
+    "hours_i18n": {
+      "ja": "9:00～17:00（最終入園16:30）。12/29～1/1休園、臨時休園あり",
+      "zh": "9:00–17:00（16:30停止入园）。12月29日至1月1日休园，另有临时休园",
+      "en": "09:00–17:00 (last admission 16:30); closed Dec 29–Jan 1 and on occasional maintenance dates",
+      "ko": "9:00~17:00(최종 입장 16:30), 12/29~1/1 휴원 및 임시 휴원 있음"
+    },
+    "fee_i18n": {
+      "ja": "一般150円／65歳以上70円／小学生以下・都内在住在学の中学生無料。洋館別料金",
+      "zh": "普通150日元／65岁以上70日元／小学生及以下、在东京都居住或就读的初中生免费。洋馆另收费",
+      "en": "General ¥150; age 65+ ¥70; free for elementary-school children and younger and junior-high students living or studying in Tokyo. Mansion admission separate.",
+      "ko": "일반 150엔／65세 이상 70엔／초등학생 이하 및 도쿄도 거주·재학 중학생 무료. 서양관 별도 요금"
+    },
+    "bestTime_i18n": {
+      "ja": "春・秋（バラ）",
+      "zh": "春・秋（玫瑰）",
+      "en": "Spring & autumn (roses)",
+      "ko": "봄・가을（장미）"
+    },
+    "tips_i18n": {
+      "ja": [
+        "上中里駅・西ケ原駅から徒歩7分、駒込駅から徒歩12分（公式案内）。",
+        "洋館・茶室の利用日や料金は大谷美術館の案内を確認。",
+        "園内は階段・坂が多い。車いす利用時は公式の通行可能ルートを確認。",
+        "維持管理による臨時休園は訪問前に公式案内を確認。"
+      ],
+      "zh": [
+        "上中里站、西原站步行7分钟，驹込站步行12分钟（官方指引）。",
+        "洋馆及茶室的开放日期和费用请查询大谷美术馆。",
+        "园内坡道、台阶较多，轮椅使用者请查阅官方无障碍路线。",
+        "出发前确认官方临时休园通知。"
+      ],
+      "en": [
+        "Official access: 7 minutes from Kaminakazato or Nishigahara; 12 minutes from Komagome.",
+        "Check the Otani Museum for mansion and tea house opening days and fees.",
+        "The grounds have slopes and steps; wheelchair users should check the official accessible route.",
+        "Check official notices for maintenance closures before visiting."
+      ],
+      "ko": [
+        "가미나카자토·니시가하라역 도보 7분, 고마고메역 도보 12분(공식 안내).",
+        "서양관·다실 이용일과 요금은 오타니 미술관 안내를 확인한다.",
+        "경사와 계단이 있으므로 휠체어 이용자는 공식 통행 가능 경로를 확인한다.",
+        "임시 휴원은 방문 전 공식 안내를 확인한다."
+      ]
+    },
+    "image": "../images/観光地/旧古河庭園.jpg",
+    "address": "東京都北区西ケ原1-27-39",
+    "sourceUrl": "https://www.tokyo-park.or.jp/park/kyu-furukawa/index.html",
+    "highlights": [
+      {
+        "name": "洋館",
+        "name_i18n": {
+          "ja": "洋館",
+          "zh": "西式宅邸",
+          "en": "Western mansion",
+          "ko": "서양관"
+        },
+        "desc": "1917年完成のコンドル設計の洋館。内部見学は別料金・別日程。",
+        "desc_i18n": {
+          "ja": "1917年完成のコンドル設計の洋館。内部見学は別料金・別日程。",
+          "zh": "1917年完工的康德设计洋馆，内部参观另收费、开放时间另定。",
+          "en": "Conder's mansion completed in 1917; interior visits have separate admission and hours.",
+          "ko": "1917년 완공된 콘더 설계의 서양관으로 내부 관람은 별도 요금·일정이다."
+        },
+        "sourceUrl": "https://www.tokyo-park.or.jp/park/kyu-furukawa/index.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "西洋庭園・バラ園",
+        "name_i18n": {
+          "ja": "西洋庭園・バラ園",
+          "zh": "西洋庭园及玫瑰园",
+          "en": "Western garden and roses",
+          "ko": "서양식 정원·장미원"
+        },
+        "desc": "整形式の植栽と石段を組み合わせた斜面の庭園。春秋のバラが見どころ。",
+        "desc_i18n": {
+          "ja": "整形式の植栽と石段を組み合わせた斜面の庭園。春秋のバラが見どころ。",
+          "zh": "坡地庭园结合规则式植栽与石阶，春秋玫瑰尤为著名。",
+          "en": "Formal planting and stone terraces on the slope, with roses in spring and autumn.",
+          "ko": "경사면의 정형식 식재와 돌계단, 봄·가을 장미가 볼거리다."
+        },
+        "sourceUrl": "https://www.tokyo-park.or.jp/park/kyu-furukawa/index.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "日本庭園・心字池",
+        "name_i18n": {
+          "ja": "日本庭園・心字池",
+          "zh": "日本庭园及心字池",
+          "en": "Japanese garden and Shinji Pond",
+          "ko": "일본 정원·신지 연못"
+        },
+        "desc": "小川治兵衛による池を中心とした庭園。周囲の樹木と石組が景観をつくる。",
+        "desc_i18n": {
+          "ja": "小川治兵衛による池を中心とした庭園。周囲の樹木と石組が景観をつくる。",
+          "zh": "小川治兵卫营造的池庭，周围树木与石组共同构成景观。",
+          "en": "Ogawa Jihei's pond-centered garden, framed by trees and stone arrangements.",
+          "ko": "오가와 지헤이가 만든 연못 중심 정원으로 나무와 돌 배치가 경관을 이룬다."
+        },
+        "sourceUrl": "https://www.tokyo-park.or.jp/park/kyu-furukawa/index.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "枯滝・大滝",
+        "name_i18n": {
+          "ja": "枯滝・大滝",
+          "zh": "枯瀑与大瀑",
+          "en": "Dry waterfall and great waterfall",
+          "ko": "마른 폭포·큰 폭포"
+        },
+        "desc": "石で水流を表現する枯滝と、谷の地形を利用した大滝。",
+        "desc_i18n": {
+          "ja": "石で水流を表現する枯滝と、谷の地形を利用した大滝。",
+          "zh": "以石块表现水流的枯瀑，以及借助谷地高差营造的大瀑。",
+          "en": "A dry waterfall evoking water with stones and a larger waterfall using the valley's relief.",
+          "ko": "돌로 물길을 표현한 마른 폭포와 골짜기의 지형을 이용한 큰 폭포다."
+        },
+        "sourceUrl": "https://www.tokyo-park.or.jp/park/kyu-furukawa/index.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "茶室",
+        "name_i18n": {
+          "ja": "茶室",
+          "zh": "茶室",
+          "en": "Tea house",
+          "ko": "다실"
+        },
+        "desc": "日本庭園内の茶室。利用条件は管理者の大谷美術館の案内を確認。",
+        "desc_i18n": {
+          "ja": "日本庭園内の茶室。利用条件は管理者の大谷美術館の案内を確認。",
+          "zh": "日本庭园中的茶室，使用条件请查询管理方大谷美术馆。",
+          "en": "Tea house in the Japanese garden; check the Otani Museum for access conditions.",
+          "ko": "일본 정원의 다실로 이용 조건은 오타니 미술관 안내를 확인한다."
+        },
+        "sourceUrl": "https://www.tokyo-park.or.jp/park/kyu-furukawa/index.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      }
+    ]
+  }
+}
