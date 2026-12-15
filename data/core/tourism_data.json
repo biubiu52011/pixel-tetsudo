@@ -23150,11 +23150,11 @@
         139.694536
       ],
       "dist": "下落合駅より徒歩7分",
-      "desc": "神田川沿いにある創業100年の寒天工房。あんみつ・寒天・ところてんが名物で、店自慢の縁側でいただく。",
+      "desc": "神田川沿いに店を構える「寒天工房 讃岐屋」は、1914年（大正3年）創業の老舗寒天専門店です。香川県出身の初代店主が故郷のところてんの味を再現したことに始まり、寒天や求肥などの甘味材料の製造を続けてきました。伊豆産の天草の風味を大切にした寒天は、独特の食感とすっきりした味わいが魅力です。\n\n工房を併設した店舗では、こし餡や小倉餡のあんみつ、白玉やクリームを組み合わせた甘味、ところてんなどを楽しめます。持ち帰りにも対応しており、神田川沿いの散策途中の休憩や和菓子のお土産選びにもおすすめです。",
       "tags": [
         "all",
         "food",
-        "history"
+        "sweets"
       ],
       "image": "../images/観光地/寒天工房 讃岐屋.jpg",
       "hours": "11:00～17:00／水曜休み",
@@ -23166,10 +23166,10 @@
         "ko": "칸텐 고보 사누키야"
       },
       "desc_i18n": {
-        "ja": "神田川沿いにある創業100年の寒天工房。あんみつ・寒天・ところてんが名物で、店自慢の縁側でいただく。",
-        "zh": "神田川旁创业百年的寒天工坊。招牌是红豆寒天、寒天、碎寒天，在引以为傲的廊下享用。",
-        "en": "A 100-year agar workshop by the Kanda River; anmitsu, kanten and tokoroten are the draw, enjoyed on the engawa veranda.",
-        "ko": "칸다가와 강변 창업 100년 한천 공방. 안미츠·한천·토코로텐이 명물, 자랑스러운 툇마루에서."
+        "ja": "神田川沿いに店を構える「寒天工房 讃岐屋」は、1914年（大正3年）創業の老舗寒天専門店です。香川県出身の初代店主が故郷のところてんの味を再現したことに始まり、寒天や求肥などの甘味材料の製造を続けてきました。伊豆産の天草の風味を大切にした寒天は、独特の食感とすっきりした味わいが魅力です。\n\n工房を併設した店舗では、こし餡や小倉餡のあんみつ、白玉やクリームを組み合わせた甘味、ところてんなどを楽しめます。持ち帰りにも対応しており、神田川沿いの散策途中の休憩や和菓子のお土産選びにもおすすめです。",
+        "zh": "坐落于神田川畔的寒天工房赞岐屋创立于1914年（大正3年），是一家百年寒天专门店。来自香川县的创始人最初希望重现故乡的琼脂凉粉（ところてん），此后持续生产寒天、求肥等日式甜品原料。以伊豆产石花菜为原料的寒天，具有独特口感和清爽风味。\n\n店铺与制作工房相连，供应细红豆沙或颗粒红豆馅的馅蜜、搭配白玉糯米团和冰淇淋的甜品，以及琼脂凉粉等，也提供外带服务。适合沿神田川散步时休息，或选购日式甜品作为伴手礼。",
+        "en": "Located beside the Kanda River, Kanten Kobo Sanukiya is a specialist agar confectionery shop founded in 1914. Its founder from Kagawa sought to recreate the tokoroten of his hometown, establishing a business producing agar and gyuhi rice confectionery ingredients. The agar, made with tengusa seaweed from Izu, is valued for its distinctive texture and refreshing flavor.\n\nThe shop adjoins its production workshop and serves anmitsu with smooth or chunky red bean paste, desserts with shiratama rice dumplings and ice cream, and tokoroten agar noodles. Takeaway is also available, making it a pleasant stop during a riverside walk or for picking up Japanese sweets as gifts.",
+        "ko": "간다강변에 자리한 한천 공방 사누키야는 1914년(다이쇼 3년)에 창업한 한천 전문점입니다. 가가와현 출신의 창업자가 고향의 토코로텐 맛을 재현한 것을 시작으로 한천과 규히 등 일본 전통 디저트 재료를 만들어 왔습니다. 이즈산 우뭇가사리의 풍미를 살린 한천은 독특한 식감과 깔끔한 맛이 특징입니다.\n\n제조 공방과 연결된 매장에서는 고운 팥앙금이나 통팥앙금을 곁들인 안미츠, 시라타마 경단과 아이스크림을 더한 디저트, 토코로텐 등을 즐길 수 있습니다. 포장도 가능해 간다강 산책 중 쉬어 가거나 일본 전통 과자를 선물로 고르기에 좋습니다."
       },
       "hours_i18n": {
         "ja": "11:00～17:00／水曜休み",
@@ -23223,7 +23223,8 @@
           "en": "Giuhi Mochi",
           "ko": "규히 모찌"
         }
-      ]
+      ],
+      "tourismType": "shop"
     },
     {
       "name": "文京シビックセンター 25階 展望ラウンジ",
