@@ -26993,79 +26993,293 @@
     {
       "name": "東京都恩賜上野動物園",
       "coord": [
-        35.713923269515554,
-        139.76827758031547
+        35.715848,
+        139.772988
       ],
-      "dist": "上野駅より徒歩8分",
-      "desc": "上野の名物パンダだけでなく、ハシビロコウやピンクのフラミンゴ、ヘビクイワシなど世界の美しい鳥たちも人気。",
+      "dist": "JR上野駅公園口から正門まで徒歩5分",
+      "desc": "恩賜上野動物園は、上野恩賜公園内にある日本最初の動物園で、1882年3月20日に開園した。明治時代に博物館の付属施設として出発し、日本の近代動物園の発展を支えてきた。現在は動物の展示だけでなく、希少種の保存、飼育繁殖、調査研究、環境教育にも取り組む施設である。\n\n園内は上野の台地に広がる東園と、不忍池に近い西園に分かれ、イソップ橋でつながる。東園にはアジアゾウ、ゴリラ、トラなどの展示施設があり、動物の生息環境や行動について学ぶことができる。JR上野駅公園口からは正門が便利である。\n\n西園ではキリン、サイ、カバ、ハシビロコウなどが見られる。両生爬虫類館、小獣館、子ども動物園すてっぷなどもあり、さまざまな生き物や自然環境について理解を深められる。弁天門は京成上野駅方面、池之端門は根津駅方面からのアクセスに適している。\n\n1972年に日本で初めてジャイアントパンダを迎え、飼育・繁殖と保全活動に長年取り組んだ。2026年1月にシャオシャオとレイレイが中国へ返還され、現在ジャイアントパンダの展示は行われていない。この歴史は動物園の保全研究を理解する重要な一面である。\n\n都心で世界各地の動物と生物多様性について学ぶことができ、周辺の博物館や美術館、公園散策と組み合わせて訪れることもできる。園内の高低差や動物ごとの公開終了時間を考慮して見学順を決めたい。展示は動物の体調や飼育管理により変更されるため、事前に公式案内を確認するとよい。",
       "tags": [
         "all",
         "play",
         "landmark"
       ],
       "image": "../images/観光地/東京都恩賜上野動物園.jpg",
-      "bestTime": "昼",
-      "hours": "9:30～17:00／月曜休園（祝日等の場合は翌平日）",
-      "fee": "入園料 一般600円",
+      "bestTime": "開園直後～午前（見学目安3～4時間）",
+      "hours": "9:30～17:00（入園・券売16:00まで）／原則月曜休園（祝日等は翌平日）、年末年始12/29～1/1。例外は公式カレンダー参照。",
+      "fee": "一般600円／65歳以上300円／中学生200円／都内在住・在学の中学生、小学生以下無料（証明書等の条件あり）",
       "tips": [
-        "パンダはもちろん鳥たちも個性豊か",
-        "一躍有名になったハシビロコウは必見",
-        "ピンクのベニイロフラミンゴも見もの"
+        "正門：JR上野駅公園口5分。弁天門：京成上野駅4分、JR上野駅不忍口5分、地下鉄上野駅8分、上野御徒町駅10分。池之端門：根津駅5分（公式徒歩目安）。",
+        "東園・西園はイソップ橋で結ばれ、高低差がある。",
+        "動物ごとに公開終了時間が異なる。展示状況は公式案内で確認。",
+        "無料開園日：3/20、5/4、10/1。年パス一般2,400円、65歳以上1,200円。"
       ],
       "name_i18n": {
         "ja": "東京都恩賜上野動物園",
         "zh": "东京都恩赐上野动物园",
-        "en": "Ueno Zoo",
-        "ko": "도쿄도 온시 우에노 동물원"
+        "en": "Ueno Zoological Gardens",
+        "ko": "우에노 동물원"
       },
       "desc_i18n": {
-        "ja": "上野の名物パンダだけでなく、ハシビロコウやピンクのフラミンゴ、ヘビクイワシなど世界の美しい鳥たちも人気。",
-        "zh": "上野不仅有招牌熊猫，鲸头鹳、粉红火烈鸟、蛇鹫等世界美丽鸟类也人气十足。",
-        "en": "Beyond the famous pandas, Ueno Zoo is loved for its striking birds—the shoebill, pink flamingos and secretary birds.",
-        "ko": "우에노의 명물 판다는 물론, 하시비로코우코ウ(신발부리황새)·분홍 플라밍고·뱀잡이수리 등 아름다운 새들도 인기."
+        "ja": "恩賜上野動物園は、上野恩賜公園内にある日本最初の動物園で、1882年3月20日に開園した。明治時代に博物館の付属施設として出発し、日本の近代動物園の発展を支えてきた。現在は動物の展示だけでなく、希少種の保存、飼育繁殖、調査研究、環境教育にも取り組む施設である。\n\n園内は上野の台地に広がる東園と、不忍池に近い西園に分かれ、イソップ橋でつながる。東園にはアジアゾウ、ゴリラ、トラなどの展示施設があり、動物の生息環境や行動について学ぶことができる。JR上野駅公園口からは正門が便利である。\n\n西園ではキリン、サイ、カバ、ハシビロコウなどが見られる。両生爬虫類館、小獣館、子ども動物園すてっぷなどもあり、さまざまな生き物や自然環境について理解を深められる。弁天門は京成上野駅方面、池之端門は根津駅方面からのアクセスに適している。\n\n1972年に日本で初めてジャイアントパンダを迎え、飼育・繁殖と保全活動に長年取り組んだ。2026年1月にシャオシャオとレイレイが中国へ返還され、現在ジャイアントパンダの展示は行われていない。この歴史は動物園の保全研究を理解する重要な一面である。\n\n都心で世界各地の動物と生物多様性について学ぶことができ、周辺の博物館や美術館、公園散策と組み合わせて訪れることもできる。園内の高低差や動物ごとの公開終了時間を考慮して見学順を決めたい。展示は動物の体調や飼育管理により変更されるため、事前に公式案内を確認するとよい。",
+        "zh": "恩赐上野动物园位于上野恩赐公园内，1882年3月20日开放，是日本第一座动物园。它起初是明治时期博物馆的附属设施，在日本近代动物园的发展中发挥了重要作用。如今除动物展示外，还承担珍稀物种保护、饲养繁殖、调查研究和环境教育等职能。\n\n园内分为上野台地的东园和邻近不忍池的西园，两园由伊索桥连接。东园设有亚洲象、大猩猩、老虎等展示设施，可了解动物的生活环境与行为。从JR上野站公园口前往正门较为便利。\n\n西园可观察长颈鹿、犀牛、河马和鲸头鹳等动物，另有两栖爬行动物馆、小型哺乳动物馆及儿童动物园Step等设施，有助于认识生物多样性和自然环境。弁天门方便从京成上野站抵达，池之端门则靠近根津站。\n\n1972年，日本首批大熊猫来到这里，园方长期开展饲养、繁殖和保护工作。2026年1月晓晓和蕾蕾返还中国，目前园内没有大熊猫展示。其历史仍是理解动物园保护研究的重要部分。\n\n这里是在都市中心认识世界动物与生物多样性的场所，可结合周边博物馆、美术馆及公园散步安排游览。园内存在高低差，各动物展示结束时间也不同。展示可能因健康状况和饲养管理调整，建议事先查询官方公告。",
+        "en": "Ueno Zoological Gardens opened in Ueno Park on 20 March 1882 as Japan's first zoo. Originally attached to a museum in the Meiji era, it helped develop modern zoological gardens in Japan. Its work today includes conservation, breeding, research and environmental education as well as animal exhibits.\n\nAesop Bridge connects the East Garden on the Ueno plateau and the West Garden near Shinobazu Pond. The East Garden features exhibits for Asian elephants, gorillas and tigers. Its Main Gate is convenient from JR Ueno Station's Park Exit.\n\nThe West Garden features giraffes, rhinoceroses, hippopotamuses and shoebills, as well as the amphibian and reptile house, small mammal house and Children's Zoo STEP. Benten Gate is convenient from Keisei Ueno and Ikenohata Gate from Nezu Station.\n\nJapan's first giant pandas arrived in 1972, beginning decades of husbandry, breeding and conservation. Xiao Xiao and Lei Lei returned to China in January 2026, and giant pandas are no longer on display. This history remains part of the zoo's conservation legacy.\n\nVisitors can explore wildlife and biodiversity in central Tokyo and combine a visit with the nearby museums, galleries and park. Consider the slopes and exhibit closing times when planning your visit. Check official notices as exhibits can change for animal health and management reasons.",
+        "ko": "우에노 은사공원에 있는 우에노 동물원은 1882년 3월 20일 문을 연 일본 최초의 동물원이다. 메이지 시대 박물관의 부속 시설에서 출발하여 근대 동물원 발전에 기여했다. 현재는 동물 전시뿐 아니라 희귀종 보전, 사육과 번식, 조사 연구 및 환경 교육에도 힘쓰고 있다.\n\n동물원은 우에노 대지의 동원과 시노바즈 연못 가까이의 서원으로 나뉘며 이솝 다리로 연결된다. 동원에서는 아시아코끼리, 고릴라, 호랑이 등의 전시를 볼 수 있다. JR 우에노역 공원 출구에서는 정문이 편리하다.\n\n서원에서는 기린, 코뿔소, 하마, 넓적부리황새 등을 관찰할 수 있다. 양서파충류관, 소형 포유류관, 어린이 동물원 STEP도 있다. 벤텐문은 게이세이 우에노역, 이케노하타문은 네즈역에서 접근하기 좋다.\n\n1972년 일본 최초의 자이언트판다가 이곳에 도착하여 오랜 사육과 번식, 보전 활동이 이어졌다. 2026년 1월 샤오샤오와 레이레이가 중국으로 반환되어 현재 자이언트판다 전시는 없다. 그 역사는 보전 연구의 중요한 부분이다.\n\n도심에서 세계의 동물과 생물 다양성을 배울 수 있으며 주변 박물관, 미술관 및 공원 산책과 함께 방문하기 좋다. 경사와 동물별 관람 종료 시간을 고려하고 전시 변경 여부를 공식 안내에서 확인하자."
       },
       "hours_i18n": {
-        "ja": "9:30～17:00／月曜休園（祝日等の場合は翌平日）",
-        "zh": "9:30~17:00／周一休园（逢祝日顺延）",
-        "en": "9:30-17:00 / closed Mon (or next weekday)",
-        "ko": "9:30-17:00 / 월요일 휴원 (공휴일 시 다음 평일)"
+        "ja": "9:30～17:00（入園・券売16:00まで）／原則月曜休園（祝日等は翌平日）、年末年始12/29～1/1。例外は公式カレンダー参照。",
+        "zh": "9:30～17:00（16:00停止入园及售票）；原则周一休园（节假日顺延），12/29～1/1休园，例外见官方日历。",
+        "en": "09:30–17:00 (last admission and ticket sales 16:00); normally closed Mondays (next weekday after holiday), Dec 29–Jan 1. Check official calendar for exceptions.",
+        "ko": "09:30~17:00(입장·발권 16:00까지), 원칙 월요일 휴원(공휴일 다음 평일), 12/29~1/1 휴원. 예외는 공식 달력 참고."
       },
       "fee_i18n": {
-        "ja": "入園料 一般600円",
-        "zh": "入园费 普通600日元",
-        "en": "Admission 600 JPY (adult)",
-        "ko": "입장료 일반 600엔"
+        "ja": "一般600円／65歳以上300円／中学生200円／都内在住・在学の中学生、小学生以下無料（証明書等の条件あり）",
+        "zh": "成人600日元；65岁以上300日元；初中生200日元；东京都内居住或就读的初中生及小学生以下免费（按要求出示证明）",
+        "en": "Adults ¥600; age 65+ ¥300; junior high ¥200; junior high students living or studying in Tokyo and primary school children or younger free (proof where applicable).",
+        "ko": "일반 600엔／65세 이상 300엔／중학생 200엔／도쿄도 거주·재학 중학생 및 초등학생 이하 무료(필요시 증명서 제시)"
       },
       "bestTime_i18n": {
-        "ja": "昼",
-        "zh": "白天",
-        "en": "Daytime",
-        "ko": "낮"
+        "ja": "開園直後～午前（見学目安3～4時間）",
+        "zh": "开园后至上午（建议3～4小时）",
+        "en": "Morning (allow 3–4 hours)",
+        "ko": "개장 직후~오전(권장 3~4시간)"
       },
       "tips_i18n": {
         "ja": [
-          "パンダはもちろん鳥たちも個性豊か",
-          "一躍有名になったハシビロコウは必見",
-          "ピンクのベニイロフラミンゴも見もの"
+          "正門：JR上野駅公園口5分。弁天門：京成上野駅4分、JR上野駅不忍口5分、地下鉄上野駅8分、上野御徒町駅10分。池之端門：根津駅5分（公式徒歩目安）。",
+          "東園・西園はイソップ橋で結ばれ、高低差がある。",
+          "動物ごとに公開終了時間が異なる。展示状況は公式案内で確認。",
+          "無料開園日：3/20、5/4、10/1。年パス一般2,400円、65歳以上1,200円。"
         ],
         "zh": [
-          "熊猫之外鸟类个性丰富",
-          "一举成名的鲸头鹳必看",
-          "粉红火烈鸟也值得一看"
+          "正门：JR上野站公园口5分钟；弁天门：京成上野站4分钟、JR上野站不忍口5分钟、地铁上野站8分钟、上野御徒町站10分钟；池之端门：根津站5分钟（官方步行参考）。",
+          "东园与西园由伊索桥相连，园内有高低差。",
+          "各动物展示结束时间不同，请查看官方公告。",
+          "免费开放日：3/20、5/4、10/1；成人年票2400日元、65岁以上1200日元。"
         ],
         "en": [
-          "Pandas aside, the birds have fans",
-          "The famous shoebill is a must",
-          "The pink flamingos are a sight"
+          "Main Gate: JR Ueno Park Exit 5 min. Benten Gate: Keisei Ueno 4 min, JR Ueno Shinobazu Exit 5 min, Metro Ueno 8 min, Ueno-okachimachi 10 min. Ikenohata Gate: Nezu 5 min (official walking estimates).",
+          "Aesop Bridge connects the gardens; expect slopes.",
+          "Check official notices for animal-specific exhibit closing times.",
+          "Free days Mar 20, May 4 and Oct 1; annual passes adults ¥2,400, 65+ ¥1,200."
         ],
         "ko": [
-          "판다 외 새들도 개성 만점",
-          "일약 유명해진 하시비로코우 필견",
-          "분홍 플라밍고도 볼거리"
+          "정문: JR 우에노역 공원 출구 5분. 벤텐문: 게이세이 우에노역 4분, JR 우에노역 시노바즈 출구 5분, 지하철 우에노역 8분, 우에노오카치마치역 10분. 이케노하타문: 네즈역 5분(공식 도보 안내).",
+          "이솝 다리로 동원과 서원이 연결되며 경사가 있다.",
+          "동물별 관람 종료 시간은 공식 안내를 확인한다.",
+          "무료 개원일 3/20, 5/4, 10/1. 연간권 일반 2,400엔, 65세 이상 1,200엔."
         ]
       },
       "address": "東京都台東区上野公園9-83",
-      "tourismType": "spot"
+      "tourismType": "spot",
+      "highlights": [
+        {
+          "name": "ゾウの展示",
+          "name_i18n": {
+            "ja": "ゾウの展示",
+            "zh": "亚洲象展示",
+            "en": "Asian elephants",
+            "ko": "아시아코끼리"
+          },
+          "desc": "アジアゾウの生態や行動を観察する。",
+          "desc_i18n": {
+            "ja": "アジアゾウの生態や行動を観察する。",
+            "zh": "观察亚洲象的生态与行为。",
+            "en": "Observe Asian elephant behaviour.",
+            "ko": "아시아코끼리의 행동을 관찰한다."
+          },
+          "location": "東園",
+          "location_i18n": {
+            "ja": "東園",
+            "zh": "东园",
+            "en": "East Garden",
+            "ko": "동원"
+          },
+          "sourceUrl": "https://www.tokyo-zoo.net/ueno/visitor-info/access/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "ゴリラ・トラの住む森",
+          "name_i18n": {
+            "ja": "ゴリラ・トラの住む森",
+            "zh": "大猩猩与老虎森林",
+            "en": "Gorilla and tiger forest",
+            "ko": "고릴라와 호랑이의 숲"
+          },
+          "desc": "森林の動物の生態を学べる。",
+          "desc_i18n": {
+            "ja": "森林の動物の生態を学べる。",
+            "zh": "了解森林动物生态。",
+            "en": "Learn about forest wildlife.",
+            "ko": "숲의 동물 생태를 배운다."
+          },
+          "location": "東園",
+          "location_i18n": {
+            "ja": "東園",
+            "zh": "东园",
+            "en": "East Garden",
+            "ko": "동원"
+          },
+          "sourceUrl": "https://www.tokyo-zoo.net/ueno/visitor-info/access/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "ホッキョクグマの展示",
+          "name_i18n": {
+            "ja": "ホッキョクグマの展示",
+            "zh": "北极熊展示",
+            "en": "Polar bear exhibit",
+            "ko": "북극곰 전시"
+          },
+          "desc": "北極の動物の展示。公開状況は当日確認。",
+          "desc_i18n": {
+            "ja": "北極の動物の展示。公開状況は当日確認。",
+            "zh": "北极动物展示，开放情况以当天为准。",
+            "en": "Arctic wildlife; check availability.",
+            "ko": "북극 동물 전시. 공개 여부 확인."
+          },
+          "location": "東園",
+          "location_i18n": {
+            "ja": "東園",
+            "zh": "东园",
+            "en": "East Garden",
+            "ko": "동원"
+          },
+          "sourceUrl": "https://www.tokyo-zoo.net/ueno/visitor-info/access/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "アフリカの動物",
+          "name_i18n": {
+            "ja": "アフリカの動物",
+            "zh": "非洲动物",
+            "en": "African animals",
+            "ko": "아프리카 동물"
+          },
+          "desc": "キリン、サイ、カバなどの展示。",
+          "desc_i18n": {
+            "ja": "キリン、サイ、カバなどの展示。",
+            "zh": "长颈鹿、犀牛及河马等展示。",
+            "en": "Giraffes, rhinos and hippos.",
+            "ko": "기린, 코뿔소, 하마 등."
+          },
+          "location": "西園",
+          "location_i18n": {
+            "ja": "西園",
+            "zh": "西园",
+            "en": "West Garden",
+            "ko": "서원"
+          },
+          "sourceUrl": "https://www.tokyo-zoo.net/ueno/visitor-info/access/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "ハシビロコウ",
+          "name_i18n": {
+            "ja": "ハシビロコウ",
+            "zh": "鲸头鹳",
+            "en": "Shoebill",
+            "ko": "넓적부리황새"
+          },
+          "desc": "大きなくちばしが特徴の鳥。",
+          "desc_i18n": {
+            "ja": "大きなくちばしが特徴の鳥。",
+            "zh": "以巨大鸟喙著称的鸟。",
+            "en": "A bird with a distinctive large bill.",
+            "ko": "큰 부리가 특징인 새."
+          },
+          "location": "西園",
+          "location_i18n": {
+            "ja": "西園",
+            "zh": "西园",
+            "en": "West Garden",
+            "ko": "서원"
+          },
+          "sourceUrl": "https://www.tokyo-zoo.net/ueno/visitor-info/access/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "両生爬虫類館",
+          "name_i18n": {
+            "ja": "両生爬虫類館",
+            "zh": "两栖爬行动物馆",
+            "en": "Amphibian and reptile house",
+            "ko": "양서파충류관"
+          },
+          "desc": "両生類・爬虫類の多様性を紹介。",
+          "desc_i18n": {
+            "ja": "両生類・爬虫類の多様性を紹介。",
+            "zh": "展示两栖及爬行动物多样性。",
+            "en": "Explore amphibian and reptile diversity.",
+            "ko": "양서류와 파충류의 다양성."
+          },
+          "location": "西園",
+          "location_i18n": {
+            "ja": "西園",
+            "zh": "西园",
+            "en": "West Garden",
+            "ko": "서원"
+          },
+          "sourceUrl": "https://www.tokyo-zoo.net/ueno/visitor-info/access/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "子ども動物園すてっぷ",
+          "name_i18n": {
+            "ja": "子ども動物園すてっぷ",
+            "zh": "儿童动物园Step",
+            "en": "Children's Zoo STEP",
+            "ko": "어린이 동물원 STEP"
+          },
+          "desc": "身近な生き物を学べる施設。",
+          "desc_i18n": {
+            "ja": "身近な生き物を学べる施設。",
+            "zh": "了解身边动物的设施。",
+            "en": "Learn about familiar animals.",
+            "ko": "친근한 동물을 배울 수 있는 시설."
+          },
+          "location": "西園",
+          "location_i18n": {
+            "ja": "西園",
+            "zh": "西园",
+            "en": "West Garden",
+            "ko": "서원"
+          },
+          "sourceUrl": "https://www.tokyo-zoo.net/ueno/visitor-info/access/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        }
+      ],
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            139.772988,
+            35.715848
+          ],
+          [
+            139.772301,
+            35.712439
+          ],
+          [
+            139.768238,
+            35.713968
+          ]
+        ]
+      },
+      "geometrySource": {
+        "provider": "Tokyo Zoological Park Society",
+        "url": "https://www.tokyo-zoo.net/ueno/visitor-info/access/",
+        "officialReference": "https://www.tokyo-zoo.net/ueno/map/index.html",
+        "verifiedAt": "2026-12-16",
+        "scope": "Three official entrance coordinates (Main, Benten, Ikenohata); points only, not a surveyed zoo perimeter.",
+        "reviewStatus": "official-entrances"
+      }
     },
     {
       "name": "市谷亀岡八幡宮",

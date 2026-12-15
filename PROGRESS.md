@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-16 — 上野動物園介绍与入口地图补全（PARTIAL）
+
+- 四语五段介绍、票价、开放时间、七项见所、三入口交通；参考 https://www.tokyo-zoo.net/ueno/about/ 、https://www.tokyo-zoo.net/ueno/visitor-info/access/ 、https://www.tokyo-zoo.net/ueno/visitor-info/tickets/ 、https://www.tokyo-zoo.net/ueno/panda/history/index.html 。三套数据同步，仅修改该条。正门代表坐标，官方三入口 MultiPoint；不作为园区边界，OSM 边界待核验。图片目视和 CI/CD 及线上验收待完成。
+
 ## 2026-12-16 — 上野恩賜公園长篇介绍补全（PARTIAL）
 
 - 按用户反馈将紹介扩充至日文826字、五段，四语同步。依据東京都建設局 https://www.kensetsu.metro.tokyo.lg.jp/ja/jimusho/toubuk/ueno/kouenannai 、https://www.kensetsu.metro.tokyo.lg.jp/jimusho/toubuk/ueno/midokoro 、国立国会図書館 https://www.ndl.go.jp/en/landmarks/column/ueno_park 、国際子ども図書館 https://www.kodomo.go.jp/guide/ya/tokyo/ueno/spots_park.html 、上野文化の杜 https://ueno-bunka.jp/history/ 。补充历史沿革、博览会、文化设施、史迹及自然；约54万平方米避免混用各统计时点面积。三套数据同步，500条仅该景点介绍变化，保留边界、见所、指南、图片。共享介绍在HTML转义后保留换行，三详情页资源指纹同步，正式CI/CD及手机端目视待验。
