@@ -27113,48 +27113,6 @@
       "address": "東京都杉並区高円寺南一丁目"
     },
     {
-      "name": "chura＊chura",
-      "coord": [
-        35.737548,
-        139.690038
-      ],
-      "dist": "千川駅から徒歩すぐ",
-      "desc": "沖縄出身オーナーの揚げたてサーターアンダギーとシーサー・ラテアートが楽しめる沖縄カフェ。",
-      "tags": [
-        "all",
-        "food",
-        "cafe"
-      ],
-      "image": "../images/観光地/chura＊chura.jpg",
-      "hours": "10:00〜22:00（変更の可能性あり）／不定休",
-      "fee": "ランチ 1,100円前後",
-      "name_i18n": {
-        "ja": "chura＊chura",
-        "zh": "chura*chura",
-        "en": "chura*chura",
-        "ko": "추라추라"
-      },
-      "desc_i18n": {
-        "ja": "沖縄出身オーナーの揚げたてサーターアンダギーとシーサー・ラテアートが楽しめる沖縄カフェ。",
-        "zh": "冲绳出身店主的现炸冲绳甜甜圈与石狮拉花拿铁的冲绳咖啡馆。",
-        "en": "An Okinawan café by an Okinawa-raised owner, serving fresh sata-andagi and shisa latte art.",
-        "ko": "오키나와 출신 오너의 갓 튀긴 사타안다기와 시사 라테아트를 즐기는 오키나와 카페."
-      },
-      "hours_i18n": {
-        "ja": "10:00〜22:00（変更の可能性あり）／不定休",
-        "zh": "10:00~22:00（可能变更）／不定期休",
-        "en": "10:00-22:00 (subject to change) / irregular holidays",
-        "ko": "10:00~22:00 (변경 가능성) / 부정기 휴무"
-      },
-      "fee_i18n": {
-        "ja": "ランチ 1,100円前後",
-        "zh": "午餐 约1100日元",
-        "en": "Lunch ~1,100 JPY",
-        "ko": "점심 약 1,100엔"
-      },
-      "address": "東京都豊島区要町3-10-4"
-    },
-    {
       "name": "押上温泉 大黒湯",
       "coord": [
         35.705028,

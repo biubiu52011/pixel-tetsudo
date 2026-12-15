@@ -663,6 +663,82 @@
         110,
         111
       ]
+    },
+    {
+      "name": "chura＊chura",
+      "source": "https://s-nerima.jp/wp/133011",
+      "sourceType": "corroborated_secondary_closure_and_replacement",
+      "sources": [
+        "https://s-nerima.jp/wp/133011",
+        "https://tabelog.com/tokyo/A1322/A132202/13235958/",
+        "https://food-stadium.com/headline/37745/4/",
+        "https://s-nerima.jp/wp/187902"
+      ],
+      "reviewedAt": "2026-12-15",
+      "closedAt": "2024-11-23",
+      "replacementEvidence": {
+        "name": "焼鳥 小山湯",
+        "openedAt": "2025-02-17",
+        "address": "東京都豊島区要町3-10-4 岩田ビル1F",
+        "source": "https://food-stadium.com/headline/37745/4/"
+      },
+      "record": {
+        "name": "chura＊chura",
+        "coord": [
+          35.737548,
+          139.690038
+        ],
+        "dist": "千川駅から徒歩すぐ",
+        "desc": "沖縄出身オーナーの揚げたてサーターアンダギーとシーサー・ラテアートが楽しめる沖縄カフェ。",
+        "tags": [
+          "all",
+          "food",
+          "cafe"
+        ],
+        "image": "../images/観光地/chura＊chura.jpg",
+        "hours": "10:00〜22:00（変更の可能性あり）／不定休",
+        "fee": "ランチ 1,100円前後",
+        "name_i18n": {
+          "ja": "chura＊chura",
+          "zh": "chura*chura",
+          "en": "chura*chura",
+          "ko": "추라추라"
+        },
+        "desc_i18n": {
+          "ja": "沖縄出身オーナーの揚げたてサーターアンダギーとシーサー・ラテアートが楽しめる沖縄カフェ。",
+          "zh": "冲绳出身店主的现炸冲绳甜甜圈与石狮拉花拿铁的冲绳咖啡馆。",
+          "en": "An Okinawan café by an Okinawa-raised owner, serving fresh sata-andagi and shisa latte art.",
+          "ko": "오키나와 출신 오너의 갓 튀긴 사타안다기와 시사 라테아트를 즐기는 오키나와 카페."
+        },
+        "hours_i18n": {
+          "ja": "10:00〜22:00（変更の可能性あり）／不定休",
+          "zh": "10:00~22:00（可能变更）／不定期休",
+          "en": "10:00-22:00 (subject to change) / irregular holidays",
+          "ko": "10:00~22:00 (변경 가능성) / 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "ランチ 1,100円前後",
+          "zh": "午餐 约1100日元",
+          "en": "Lunch ~1,100 JPY",
+          "ko": "점심 약 1,100엔"
+        },
+        "address": "東京都豊島区要町3-10-4",
+        "businessStatus": "reported_closed",
+        "businessStatusSource": "https://s-nerima.jp/wp/133011",
+        "businessStatusReviewedAt": "2026-12-15"
+      },
+      "previousAudit": {
+        "name": "chura＊chura",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 0,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": [
+        348,
+        349
+      ]
     }
   ],
   "previousTotals": {
@@ -683,5 +759,34 @@
     "reportedClosed": 0,
     "noteOnly": 148,
     "spots": 506
-  }
+  },
+  "followUpBatches": [
+    {
+      "reviewedAt": "2026-12-15",
+      "base": "e89953c35f95f5e42c43ec415c75de94e4259239",
+      "names": [
+        "chura＊chura"
+      ],
+      "previousTotals": {
+        "shops": 273,
+        "notes": 100,
+        "verified": 84,
+        "unverified": 309,
+        "reviewedShops": 24,
+        "reportedClosed": 0,
+        "noteOnly": 145,
+        "spots": 504
+      },
+      "currentTotals": {
+        "shops": 272,
+        "notes": 100,
+        "verified": 84,
+        "unverified": 309,
+        "reviewedShops": 24,
+        "reportedClosed": 0,
+        "noteOnly": 144,
+        "spots": 503
+      }
+    }
+  ]
 }
