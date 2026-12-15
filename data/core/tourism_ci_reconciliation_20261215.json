@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-15",
-  "purpose": "恢复四项已提交观光更新的审计链；前后记录来自固定Git提交，非全量重新核验。プネウマカレー十项价格本次对照官方网页核验。 ポポーの新規更新を追記：第三者取材・口コミによる商品例（公式未確認）、現行価格不採用。",
+  "purpose": "恢复四项已提交观光更新的审计链；前后记录来自固定Git提交，非全量重新核验。プネウマカレー十项价格本次对照官方网页核验。 ポポーの新規更新を追記：第三者取材・口コミによる商品例（公式未確認）、現行価格不採用。 美火土陶椀：公式移転告知に基づき旧東京拠点を除外、原記録を保存（事業廃止ではない）。",
   "baseline": "02f272173c20c526759b6b8654096f8993c4c732",
   "sourceHead": "d88bd93d2a86672c70140d7b4a6618ff6393457f",
   "records": [
@@ -1076,6 +1076,112 @@
           }
         ]
       }
+    },
+    {
+      "name": "美火土陶椀（みかど とうわん）",
+      "action": "retire_relocated_outside_catalog",
+      "sources": [
+        "https://mikadotouwan.jimdofree.com/",
+        "https://findmy.tokyo/challenge/193"
+      ],
+      "reviewedAt": "2026-12-15",
+      "reason": "Operator confirms relocation of the former Nishi-Nippori studio to Shinshu Takato; no confirmed current pottery experience at old Tokyo address. Existing record incorrectly mixes Tokyo coordinates with Nagano address. Business continues at the new studio; relocation date not published.",
+      "formerAddress": "東京都荒川区西日暮里3-6-2",
+      "relocation": {
+        "address": "長野県伊那市高遠町西高遠旭町954-2",
+        "status": "operating_at_new_location",
+        "source": "https://mikadotouwan.jimdofree.com/"
+      },
+      "previousAudit": {
+        "name": "美火土陶椀（みかど とうわん）",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 0,
+        "visitorNotes": 2,
+        "officialUrls": []
+      },
+      "previousTotals": {
+        "shops": 270,
+        "notes": 103,
+        "verified": 106,
+        "unverified": 306,
+        "reviewedShops": 28,
+        "reportedClosed": 0,
+        "noteOnly": 142,
+        "spots": 502
+      },
+      "currentTotals": {
+        "shops": 269,
+        "notes": 101,
+        "verified": 106,
+        "unverified": 306,
+        "reviewedShops": 28,
+        "reportedClosed": 0,
+        "noteOnly": 141,
+        "spots": 501
+      },
+      "before": {
+        "name": "美火土陶椀（みかど とうわん）",
+        "coord": [
+          35.730743,
+          139.765443
+        ],
+        "dist": "西日暮里駅より徒歩3分",
+        "desc": "西日暮里の陶芸教室。茶道具専門の陶芸家が教え、初心者でも希望すれば電動ろくろで湯呑み作りが体験できる。",
+        "tags": [
+          "all",
+          "play"
+        ],
+        "image": "../images/観光地/美火土陶椀（みかど とうわん）.jpg",
+        "hours": "10:30～21:00／月・水曜休み",
+        "fee": "体験料は実費",
+        "name_i18n": {
+          "ja": "美火土陶椀（みかど とうわん）",
+          "zh": "美火土陶碗",
+          "en": "Mikado Towan",
+          "ko": "미카도 토완"
+        },
+        "desc_i18n": {
+          "ja": "西日暮里の陶芸教室。茶道具専門の陶芸家が教え、初心者でも希望すれば電動ろくろで湯呑み作りが体験できる。",
+          "zh": "西日暮里的陶艺教室。由茶道具专业陶艺家指导，初学者如愿也可用电动拉坯机做茶杯。",
+          "en": "A pottery studio in Nishi-Nippori; a tea-ceramic potter coaches you, and beginners can try the electric wheel to make a teacup.",
+          "ko": "니시닛포리의 도예 교실. 다도 도구 전문 도예가가 지도, 초보자도 희망 시 전기 물레로 찻잔 만들기."
+        },
+        "hours_i18n": {
+          "ja": "10:30～21:00／月・水曜休み",
+          "zh": "10:30~21:00／周一周三休",
+          "en": "10:30-21:00 / closed Mon, Wed",
+          "ko": "10:30-21:00 / 월·수요일 휴무"
+        },
+        "fee_i18n": {
+          "ja": "体験料は実費",
+          "zh": "入场·体验费用自理",
+          "en": "Entry & experience at your own expense",
+          "ko": "입장·체험은 실비"
+        },
+        "address": "長野県伊那市高遠町西高遠旭町954-2",
+        "visitNotes": [
+          {
+            "text": "初心者でも電動ろくろを使える",
+            "i18n": {
+              "ja": "初心者でも電動ろくろを使える",
+              "zh": "初学者也可使用电动拉坯机",
+              "en": "Beginners may use the electric wheel",
+              "ko": "초보자도 전기 물레 사용 가능"
+            }
+          },
+          {
+            "text": "焼き上がりは約2週間後",
+            "i18n": {
+              "ja": "焼き上がりは約2週間後",
+              "zh": "烧制约两周后完成",
+              "en": "Fired and ready in about two weeks",
+              "ko": "완성은 약 2주 후"
+            }
+          }
+        ]
+      },
+      "after": null
     }
   ]
 }

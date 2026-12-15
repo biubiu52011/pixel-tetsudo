@@ -259,7 +259,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   }
   const reconciliation = JSON.parse(source('data/core/tourism_ci_reconciliation_20261215.json'));
   const countMedia = records => {
-    const items=records.flatMap(s=>s.menu||[]);
+    const items=records.flatMap(s=>s?.menu||[]);
     return {
       image:items.filter(m=>m.img||m.cover).length,
       text:items.filter(m=>!m.img&&!m.cover&&m.imageStatus!=='removed').length,
@@ -284,6 +284,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   const byName = new Map(data.spots.map(s => [s.name,s]));
   const relocated = new Map(['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).map(r=>[r.name,r.currentName]));
   const retiredEntities = new Set(JSON.parse(source('data/core/tourism_entity_review_batches13_16.json')).records.filter(r=>!r.after || r.action==='replace').map(r=>r.name));
+  for (const r of reconciliation.records.filter(r=>!r.after)) retiredEntities.add(r.name);
   const deleted = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
   const brandReview = JSON.parse(source('data/core/tourism_brand_review_ch01.json')).records;
   for (const r of brandReview) { if (r.action === 'replace' || r.action === 'retire') retiredEntities.add(r.name); else if (r.before && r.after && r.name !== r.after.name) relocated.set(r.name,r.after.name); }
@@ -796,6 +797,7 @@ test('batch 02 removes generic time and duplicate prices from source while retai
  assert.equal(audit.changes.length,225);
  const removed = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
  const retired = new Set(JSON.parse(source('data/core/tourism_entity_review_batches13_16.json')).records.filter(r=>!r.after || r.action==='replace').map(r=>r.name));
+ for(const r of JSON.parse(source('data/core/tourism_ci_reconciliation_20261215.json')).records.filter(r=>!r.after)) retired.add(r.name);
  const brandReview=JSON.parse(source('data/core/tourism_brand_review_ch01.json')).records;
  for(const r of brandReview) if(r.action==='replace'||r.action==='retire') retired.add(r.name);
  for(const r of JSON.parse(source('data/core/tourism_red_rock_review_20261215.json')).records){assert.equal(r.before.name,r.name);assert.equal(r.after.name,r.currentName);assert.ok(data.spots.some(s=>s.name===r.currentName));assert.ok(!data.spots.some(s=>s.name===r.name));retired.add(r.name);}
@@ -1061,4 +1063,22 @@ test('ポポー retains the shop template and clearly unverified secondary menu 
     assert.doesNotMatch(html, /class="dp-dish-price"/);
     for (const item of spot.menu_i18n.map(m => m[lang]).slice(0,6)) assert.ok(html.includes(item), item);
   }
+});
+
+
+test('Mikado Towan relocation retires only the former Tokyo visitor location', () => {
+  const name='美火土陶椀（みかど とうわん）';
+  const { spots }=JSON.parse(source('data/core/tourism_data.json'));
+  const audit=JSON.parse(source('data/core/tourism_recommendation_audit.json'));
+  const r=JSON.parse(source('data/core/tourism_ci_reconciliation_20261215.json')).records.find(r=>r.name===name);
+  assert.ok(r);
+  assert.equal(r.action,'retire_relocated_outside_catalog');
+  assert.equal(r.after,null);
+  assert.equal(r.relocation.status,'operating_at_new_location');
+  assert.match(r.relocation.address,/長野県伊那市/);
+  assert.equal(r.sources[0],'https://mikadotouwan.jimdofree.com/');
+  assert.equal(r.before.visitNotes.length,2);
+  assert.ok(!spots.some(s=>s.name===name));
+  assert.ok(!audit.shops.some(s=>s.name===name));
+  assert.ok(!JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.some(s=>s.name===name));
 });
