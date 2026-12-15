@@ -6,7 +6,8 @@
 
 ## 2026-12-16 — 素盞雄神社（PARTIAL）
 
-- 依据神社官方由绪、境内案内、祭典、祈祷及交通 https://susanoo.or.jp/ ，东京都参拜指南 https://www.sangyo-rodo1.metro.tokyo.lg.jp/tourism/accessible/course18_07.html ，历史地名数据库 https://geoshape.ex.nii.ac.jp/nrct-poi/resource/13/130000357500.html ，补四语四段介绍、7项看点、4条参观提示、6–17时及普通参拜免费。代表点改为35.737015,139.795654，修正约230米偏移；非入口实测，未取得可信境界，保留点地图。原主图目视确认为有神社匾额的拜殿，作者及授权未确认，未增图片。500条现役仅此条事实变动，保留名称、地址、分类。证据 `data/core/tourism_susanoo_review_20261216.json`；三套数据、缓存64及七页指纹同步，隔离数据、四语及新增专项断言通过。正式 Node 全套测试、CI/CD、线上验收待完成。上一笔料金修复 `bbb7740` 的 Pages 49632107300 已成功。
+- 依据神社官方由绪、境内案内、祭典、祈祷及交通 https://susanoo.or.jp/ ，东京都参拜指南 https://www.sangyo-rodo1.metro.tokyo.lg.jp/tourism/accessible/course18_07.html ，历史地名数据库 https://geoshape.ex.nii.ac.jp/nrct-poi/resource/13/130000357500.html ，补四语四段介绍、7项看点、4条参观提示、6–17时及普通参拜免费。代表点改为35.737015,139.795654，修正约230米偏移；非入口实测，未取得可信境界，保留点地图。原主图目视确认为有神社匾额的拜殿，作者及授权未确认，未增图片。500条现役仅此条事实变动，保留名称、地址、分类。证据 `data/core/tourism_susanoo_review_20261216.json`；三套数据、缓存64及七页指纹同步，隔离数据、四语及新增专项断言通过。正式 Pages CI/CD [49633385005](https://github.com/biubiu52011/pixel-tetsudo/actions/runs/49633385005) 与静态 SVG 审计 [49633385233](https://github.com/biubiu52011/pixel-tetsudo/actions/runs/49633385233) 均成功（提交 `c14c0c5`）；观光生成一致性、历史证据、构建、部署及部署后公开资源回读均通过。真实设备目视仍待验。上一笔料金修复 `bbb7740` 的 Pages 49632107300 已成功。
+- 后续媒体/几何核查：Commons 拝殿与小塚原富士候选 [Haiden Facade.jpg](https://commons.wikimedia.org/wiki/File:Haiden_Facade.jpg)、[Kozukahara Fuji.jpg](https://commons.wikimedia.org/wiki/File:Kozukahara_Fuji.jpg)，作者 Souka Kinmei，CC BY 4.0，拍摄日期 2026-03-08；仅核实来源页面及授权声明，尚未下载、目视及入库，不推定原图授权。OSM 候选 way 235078257（https://mapcarta.com/W235078257），原始 way/full API 未取得，未确认闭合节点与用地范围，继续保留代表点。
 
 ## 2026-12-16 — 景点基本信息料金标签统一（PARTIAL）
 
