@@ -253,12 +253,12 @@ test('recommendations and practical visit notes are separate and generated snaps
       }
     }
   }
-  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 363,
-    '363 product records retain image references after removing three Kome to Circus storefront placeholders');
+  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360,
+    '360 product records retain image references after removing three Red Rock legacy storefront placeholders');
   assert.equal(removedIllustrationCount, 4);
   assert.equal(removedIllustrations.size, 0);
-  assert.equal(textOnlyProductCount, 32, 'reviewed items without images retain their source evidence');
-  assert.equal(sourceBackedCount, 95, 'reviewed menu entries retain their official-source records');
+  assert.equal(textOnlyProductCount, 36, 'reviewed items without images retain their source evidence');
+  assert.equal(sourceBackedCount, 99, 'reviewed menu entries retain their official-source records');
   assert.equal(productPhotoCount, 73, '保留审计后仍有独立照片的 73 条菜品');
   const migration = JSON.parse(source('data/core/tourism_content_cleanup_batch04.json'));
   assert.equal(migration.changes.length, 715, 'all remaining historical notes archived');
@@ -271,6 +271,8 @@ test('recommendations and practical visit notes are separate and generated snaps
   const deleted = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
   const brandReview = JSON.parse(source('data/core/tourism_brand_review_ch01.json')).records;
   for (const r of brandReview) { if (r.action === 'replace' || r.action === 'retire') retiredEntities.add(r.name); else if (r.before && r.after && r.name !== r.after.name) relocated.set(r.name,r.after.name); }
+  const redRockReview=JSON.parse(source('data/core/tourism_red_rock_review_20261215.json')).records;
+  for(const r of redRockReview){assert.equal(r.before.name,r.name);assert.equal(r.after.name,r.currentName);assert.ok(!byName.has(r.name));assert.ok(byName.has(r.currentName));retiredEntities.add(r.name);}
   for(const name of deleted) assert.ok(!byName.has(name),name+' must not be active');
   assert.ok(data.spots.every(s=>s.businessStatus!=='reported_closed'));
   for (const c of migration.changes) {
@@ -320,6 +322,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     assert.ok(r.sources.length && r.sources.every(u=>u.startsWith('https://')),r.name);
     reconcileNotes(r.name,r.before,r.after);
   }
+  for(const r of redRockReview){assert.ok(r.sources.length && r.sources.every(u=>u.startsWith('https://')),r.name);reconcileNotes(r.name,r.before,r.after,r.currentName);}
   for(const spot of data.spots) assert.deepEqual(spot.visitNotes ?? [],expectedNotes.get(spot.name) ?? [],spot.name);
   assert.equal(noteCount,[...expectedNotes.values()].reduce((n,a)=>n+a.length,0));
   const compact = JSON.stringify(data);
@@ -775,6 +778,7 @@ test('batch 02 removes generic time and duplicate prices from source while retai
  const retired = new Set(JSON.parse(source('data/core/tourism_entity_review_batches13_16.json')).records.filter(r=>!r.after || r.action==='replace').map(r=>r.name));
  const brandReview=JSON.parse(source('data/core/tourism_brand_review_ch01.json')).records;
  for(const r of brandReview) if(r.action==='replace'||r.action==='retire') retired.add(r.name);
+ for(const r of JSON.parse(source('data/core/tourism_red_rock_review_20261215.json')).records){assert.equal(r.before.name,r.name);assert.equal(r.after.name,r.currentName);assert.ok(data.spots.some(s=>s.name===r.currentName));assert.ok(!data.spots.some(s=>s.name===r.name));retired.add(r.name);}
  for(const c of audit.changes){assert.ok(c.previous);assert.ok(c.previous_i18n);const moved=['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).find(r=>r.name===c.name);const brandMove=brandReview.find(r=>r.name===c.name&&r.before&&r.after&&r.action!=='replace');const x=data.spots.find(s=>s.name===(brandMove?brandMove.after.name:moved?moved.currentName:c.name));if(moved && !moved.currentName){assert.equal(x,undefined,c.name);continue;}if(removed.has(c.name)||retired.has(c.name)){assert.equal(x,undefined,c.name);continue;}assert.ok(x,c.name);assert.equal(x[c.field],undefined,c.name);assert.equal(x[c.field+'_i18n'],undefined,c.name);assert.ok(x.hours,c.name);}
  const x=data.spots.find(s=>s.name==='LUSH-COFFEE Roaster Laboratory');assert.ok(x.menu.some(m=>m.item==='カフェラテ'&&m.price==='560円〜'));assert.ok(x.menu.some(m=>m.item==='プリン'&&m.price==='630円'));
 });
