@@ -1,0 +1,434 @@
+{
+  "base": "417ce9f129763db7fc5a5c31c11fe2e78b980861",
+  "asOf": "2026-12-06",
+  "status": "staging_review",
+  "records": [
+    {
+      "name": "SOBA CAFE IKEMORI 赤坂",
+      "before": {
+        "name": "SOBA CAFE IKEMORI 赤坂",
+        "coord": [
+          35.66923511622655,
+          139.7358349302738
+        ],
+        "dist": "千代田線 赤坂駅7番出口 徒歩5分",
+        "desc": "DEEN池森秀一さんが営む創作蕎麦店。黒胡椒とネギたっぷりの「革命つけそば」が驚くほど美味。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
+        "hours": "火～土 11:00～20:00（LO19:30）、日・月・祝休",
+        "name_i18n": {
+          "ja": "SOBA CAFE IKEMORI 赤坂",
+          "zh": "SOBA CAFE IKEMORI 赤坂",
+          "en": "SOBA CAFE IKEMORI Akasaka",
+          "ko": "소바 카페 이케모리 아카사카"
+        },
+        "desc_i18n": {
+          "ja": "DEEN池森秀一さんが営む創作蕎麦店。黒胡椒とネギたっぷりの「革命つけそば」が驚くほど美味。",
+          "zh": "DEEN池森秀一经营的创新荞麦店，黑胡椒与大葱满满的\"革命蘸面\"好吃惊人。",
+          "en": "An innovative soba shop run by DEEN's Shuichi Ikemori; the \"Kakumei tsukesoba\" with black pepper and scallions is surprisingly good.",
+          "ko": "DEEN 이케모리 슈이치 씨가 경영하는 창작 소바집. 검은 후추와 파 가득한 \"혁명 붙어 소바\"가 놀라울 만큼 맛있음."
+        },
+        "hours_i18n": {
+          "ja": "火～土 11:00～20:00（LO19:30）、日・月・祝休",
+          "zh": "周二至周六11:00–20:00（最后点餐19:30），周日、周一及节假日休息",
+          "en": "Tue–Sat 11:00–20:00 (LO 19:30); closed Sun, Mon and public holidays.",
+          "ko": "화~토 11:00~20:00(LO19:30), 일·월·공휴일 휴무"
+        },
+        "address": "東京都港区赤坂6-10-4 1F",
+        "menu": [
+          {
+            "item": "もりそば",
+            "price": "1,300円（税込）",
+            "cover": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://soba-cafe.jp/pdf/sobacafe_AKASAKA.pdf",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "革命つけそば",
+            "price": "1,500円（税込）",
+            "cover": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://soba-cafe.jp/pdf/sobacafe_AKASAKA.pdf",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "池森セレクトセット",
+            "price": "1,700円（税込）",
+            "cover": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://soba-cafe.jp/pdf/sobacafe_AKASAKA.pdf",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "もりそば",
+            "zh": "冷荞麦面",
+            "en": "Mori soba",
+            "ko": "모리소바"
+          },
+          {
+            "ja": "革命つけそば",
+            "zh": "革命蘸荞麦面",
+            "en": "Kakumei tsukesoba",
+            "ko": "혁명 츠케소바"
+          },
+          {
+            "ja": "池森セレクトセット",
+            "zh": "池森精选套餐",
+            "en": "Ikemori Select Set",
+            "ko": "이케모리 셀렉트 세트"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "予約不可。池森セレクトセットは4種類のつゆから2種類を選択。",
+            "i18n": {
+              "ja": "予約不可。池森セレクトセットは4種類のつゆから2種類を選択。",
+              "zh": "不接受预约；池森精选套餐可从4种蘸汁中选择2种。",
+              "en": "Reservations not accepted. The Ikemori Select Set includes a choice of two of four dipping sauces.",
+              "ko": "예약 불가. 이케모리 셀렉트 세트는 4종 소스 중 2종 선택."
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "SOBA CAFE IKEMORI 赤坂",
+        "coord": [
+          35.66923511622655,
+          139.7358349302738
+        ],
+        "dist": "千代田線 赤坂駅7番出口 徒歩5分",
+        "desc": "DEEN池森秀一さんが営む創作蕎麦店。黒胡椒とネギたっぷりの「革命つけそば」が驚くほど美味。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
+        "hours": "火～土 11:00～20:00（LO19:30）、日・月・祝休",
+        "name_i18n": {
+          "ja": "SOBA CAFE IKEMORI 赤坂",
+          "zh": "SOBA CAFE IKEMORI 赤坂",
+          "en": "SOBA CAFE IKEMORI Akasaka",
+          "ko": "소바 카페 이케모리 아카사카"
+        },
+        "desc_i18n": {
+          "ja": "DEEN池森秀一さんが営む創作蕎麦店。黒胡椒とネギたっぷりの「革命つけそば」が驚くほど美味。",
+          "zh": "DEEN池森秀一经营的创新荞麦店，黑胡椒与大葱满满的\"革命蘸面\"好吃惊人。",
+          "en": "An innovative soba shop run by DEEN's Shuichi Ikemori; the \"Kakumei tsukesoba\" with black pepper and scallions is surprisingly good.",
+          "ko": "DEEN 이케모리 슈이치 씨가 경영하는 창작 소바집. 검은 후추와 파 가득한 \"혁명 붙어 소바\"가 놀라울 만큼 맛있음."
+        },
+        "hours_i18n": {
+          "ja": "火～土 11:00～20:00（LO19:30）、日・月・祝休",
+          "zh": "周二至周六11:00–20:00（最后点餐19:30），周日、周一及节假日休息",
+          "en": "Tue–Sat 11:00–20:00 (LO 19:30); closed Sun, Mon and public holidays.",
+          "ko": "화~토 11:00~20:00(LO19:30), 일·월·공휴일 휴무"
+        },
+        "address": "東京都港区赤坂6-10-4 1F",
+        "menu": [
+          {
+            "item": "もりそば",
+            "price": "1,200円（税込）",
+            "cover": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://soba-cafe.jp/pdf/sobacafe_AKASAKA.pdf",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "革命つけそば",
+            "price": "1,400円（税込）",
+            "cover": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://soba-cafe.jp/pdf/sobacafe_AKASAKA.pdf",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "池森セレクトセット",
+            "price": "1,600円（税込）",
+            "cover": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://soba-cafe.jp/pdf/sobacafe_AKASAKA.pdf",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "もりそば",
+            "zh": "冷荞麦面",
+            "en": "Mori soba",
+            "ko": "모리소바"
+          },
+          {
+            "ja": "革命つけそば",
+            "zh": "革命蘸荞麦面",
+            "en": "Kakumei tsukesoba",
+            "ko": "혁명 츠케소바"
+          },
+          {
+            "ja": "池森セレクトセット",
+            "zh": "池森精选套餐",
+            "en": "Ikemori Select Set",
+            "ko": "이케모리 셀렉트 세트"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "予約不可。池森セレクトセットは4種類のつゆから2種類を選択。",
+            "i18n": {
+              "ja": "予約不可。池森セレクトセットは4種類のつゆから2種類を選択。",
+              "zh": "不接受预约；池森精选套餐可从4种蘸汁中选择2种。",
+              "en": "Reservations not accepted. The Ikemori Select Set includes a choice of two of four dipping sauces.",
+              "ko": "예약 불가. 이케모리 셀렉트 세트는 4종 소스 중 2종 선택."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://soba-cafe.jp/pdf/sobacafe_AKASAKA.pdf",
+        "https://tabelog.com/tokyo/A1308/A130801/13273168/dtlmenu/",
+        "https://soba-cafe.jp/"
+      ],
+      "reason": "Correct batch11 transcription error: official PDF text lines 106,114,151–153 and store-managed menu corroborate prices; PDF screenshot failed again. Preserve previously confirmed access and product references."
+    },
+    {
+      "name": "下町グルメ食堂 勝めし屋",
+      "before": {
+        "name": "下町グルメ食堂 勝めし屋",
+        "coord": [
+          35.7498422,
+          139.797978
+        ],
+        "dist": "ＪＲ常磐線ほか北千住駅西口から徒歩約8分",
+        "desc": "2018年にオープンした、からあげやタンメン、もつ鍋などの定食がそろう食堂。さまざまな飲食店に携わってきた代表取締役の関根 勝さんが、自宅と同じ町内で開業しました。名物の「じゃんから定食」は、特製のタレで豚肉と玉ねぎを炒めたじゃんじゃん焼きと旨塩仕立ての大きなからあげがセットになった、大満足の一品。香りだけでもおなかが空いてくるほどです。からあげは旨塩味のほか、＋100円で韓国風味やネギ塩味、おろしポン酢味などに変更も可能です。関根さん曰く「こだわらないことにこだわること」がコンセプト。「いろんな角度からものを捉えて柔軟に対応しています。料理は、基本的なことですが新鮮で安心安全な食材を使い、あたりまえのことにもひとつひとつ確実に丁寧に向き合っていますね」。さくっと一杯飲んだり、お弁当や単品を持ち帰りしたりも可能。毎日のランチや夕食にはもちろん、日常的に重宝しそうなお店です。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+        "hours": "10:30～22:00",
+        "fee": "定食 580円〜",
+        "name_i18n": {
+          "ja": "下町グルメ食堂 勝めし屋",
+          "zh": "下町美食食堂 胜盖饭屋",
+          "en": "Katsumeshiya",
+          "ko": "가츠메시야"
+        },
+        "desc_i18n": {
+          "ja": "2018年にオープンした、からあげやタンメン、もつ鍋などの定食がそろう食堂。さまざまな飲食店に携わってきた代表取締役の関根 勝さんが、自宅と同じ町内で開業しました。名物の「じゃんから定食」は、特製のタレで豚肉と玉ねぎを炒めたじゃんじゃん焼きと旨塩仕立ての大きなからあげがセットになった、大満足の一品。香りだけでもおなかが空いてくるほどです。からあげは旨塩味のほか、＋100円で韓国風味やネギ塩味、おろしポン酢味などに変更も可能です。関根さん曰く「こだわらないことにこだわること」がコンセプト。「いろんな角度からものを捉えて柔軟に対応しています。料理は、基本的なことですが新鮮で安心安全な食材を使い、あたりまえのことにもひとつひとつ確実に丁寧に向き合っていますね」。さくっと一杯飲んだり、お弁当や単品を持ち帰りしたりも可能。毎日のランチや夕食にはもちろん、日常的に重宝しそうなお店です。",
+          "zh": "2018年开业、提供炸鸡、汤面、牛杂锅等定食的食堂。参与过各种餐饮店的董事长关根胜在自家同一条街区内开业。名物\"じゃんから定食\"是特制酱汁炒猪肉洋葱的\"じゃんじゃん焼き\"配以咸味酱汁调味的超大炸鸡，一份就让人大满足，光闻到香气就饿了。炸鸡除了咸味，+100日元还能换成韩式风味、葱盐味、萝卜泥柚子醋味等。关根说，理念是\"对不讲究这件事本身很讲究\"。\"从各种角度看待事物、灵活应对。料理方面，用新鲜安心的食材是基本，理所当然的事情也会一件一件认真对待\"。可以站着喝一杯，也可以打包便当和单品。作为每天午餐晚餐自不必说，是会日常用起来很顺手的店。",
+          "en": "A shokudo opened in 2018 serving karaage, tanmen and motsu-nabe set meals. President Sekine Masaru, who has worked across many restaurants, opened it in the same neighborhood as his home. The signature \"jankara set\" pairs \"janjan-yaki\" (pork and onion stir-fried in a special sauce) with a jumbo umashio karaage — one deeply satisfying plate; the aroma alone makes you hungry. Beyond the umashio version, the karaage can be swapped for +¥100 to Korean-style, negi-shio or grated-daikon ponzu. Sekine's concept: \"obsess over not obsessing.\" \"We see things from every angle and respond flexibly. On the cooking side, fresh, safe ingredients are the basics — we meet even the obvious tasks one by one, carefully and reliably.\" Drop in for a quick drink, or take out a bento or a single item. Handy for everyday lunches and dinners alike.",
+          "ko": "2018년에 오픈한 가라아게, 탄멘, 모츠나베 등 정식이 갖춰진 식당이에요. 여러 음식점에 몸담아 온 대표이사 세키네 마사루 씨가 자택과 같은 동네에 오픈했어요. 명물 '잔카라 정식'은 특제 소스에 돼지고기와 양파를 볶은 잔잔구이에 맛소금 양념의 큰 가라아게가 세트로 나오는 대만족 한 접시. 향기만으로도 배가 고파질 정도예요. 가라아게는 맛소금 외에도 +100엔으로 한국식, 파소금, 간 무 폰즈 등으로 변경 가능해요. 세키네 씨 말로는 \"집착하지 않는 것에 집착하는 것\"이 콘셉트. \"여러 각도에서 사물을 바라보고 유연하게 대응하고 있어요. 요리는 기본적인 것이지만 신선하고 안심되는 식자재를 쓰고, 당연한 일도 하나하나 확실하고 정성스럽게 대하고 있어요.\" 가볍게 한잔하거나 도시락이나 단품을 포장해 갈 수도 있어요. 매일의 점심과 저녁은 물론 일상적으로 유용할 가게예요."
+        },
+        "hours_i18n": {
+          "ja": "10:30～22:00",
+          "zh": "10:30～22:00",
+          "en": "10:30～22:00",
+          "ko": "10:30～22:00"
+        },
+        "fee_i18n": {
+          "ja": "定食 580円〜",
+          "zh": "定食 580日元起",
+          "en": "Set meals from ¥580",
+          "ko": "정식 580엔~"
+        },
+        "address": "東京都足立区千住中居町28-1",
+        "menu": [
+          {
+            "item": "ライスカレー",
+            "price": "580円",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_0_ライスカレー.jpg"
+          },
+          {
+            "item": "じゃんじゃん定食",
+            "price": "680円",
+            "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "豚キムチ定食",
+            "price": "850円",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_2_豚キムチ定食.jpg"
+          },
+          {
+            "item": "肉ひつまぶし定食",
+            "price": "980円",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_3_肉ひつまぶし定食.jpg"
+          },
+          {
+            "item": "ロースカツ定食",
+            "price": "1,080円",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_4_ロースカツ定食.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ライスカレー",
+            "zh": "日式咖喱饭",
+            "en": "Rice curry",
+            "ko": "라이스 카레"
+          },
+          {
+            "ja": "じゃんじゃん定食",
+            "zh": "酱酱定食（甜辣猪五花盖饭）",
+            "en": "Janjan teishoku (pork bowl)",
+            "ko": "잔잔 정식"
+          },
+          {
+            "ja": "豚キムチ定食",
+            "zh": "猪肉泡菜定食",
+            "en": "Pork kimchi teishoku",
+            "ko": "돼지김치 정식"
+          },
+          {
+            "ja": "肉ひつまぶし定食",
+            "zh": "肉碎拌饭定食",
+            "en": "Niku hitsumabushi teishoku",
+            "ko": "고기 히츠마부시 정식"
+          },
+          {
+            "ja": "ロースカツ定食",
+            "zh": "炸猪里脊定食",
+            "en": "Roast katsu teishoku",
+            "ko": "로스카츠 정식"
+          }
+        ]
+      },
+      "after": {
+        "name": "下町グルメ食堂 勝めし屋",
+        "coord": [
+          35.7498422,
+          139.797978
+        ],
+        "dist": "北千住駅4番出口 徒歩約9分",
+        "desc": "北千住の定食店。豚肉と玉ねぎを炒めたじゃんじゃん焼きと唐揚げを組み合わせたじゃんから定食が名物。弁当や単品の持ち帰りにも対応する。掲載商品や価格は店舗に確認。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+        "hours": "平日10:30～15:00（LO14:45）・17:00～22:00（LO21:45）、土日祝10:30～22:00（LO21:45）、定休日なし",
+        "name_i18n": {
+          "ja": "下町グルメ食堂 勝めし屋",
+          "zh": "下町美食食堂 胜盖饭屋",
+          "en": "Katsumeshiya",
+          "ko": "가츠메시야"
+        },
+        "desc_i18n": {
+          "ja": "北千住の定食店。豚肉と玉ねぎを炒めたじゃんじゃん焼きと唐揚げを組み合わせたじゃんから定食が名物。弁当や単品の持ち帰りにも対応する。掲載商品や価格は店舗に確認。",
+          "zh": "北千住的定食店，特色是猪肉洋葱炒制的酱酱烧与炸鸡组合的定食，也提供便当及单品外带。所列商品及价格请向店家确认。",
+          "en": "A set-meal restaurant in Kitasenju known for jankara, combining stir-fried pork and onions with fried chicken. Bento and individual takeaway dishes are available. Confirm listed items and prices with the restaurant.",
+          "ko": "기타센주의 정식 식당. 돼지고기와 양파를 볶은 잔잔구이와 닭튀김을 함께 내는 잔카라 정식이 대표 메뉴다. 도시락과 단품 포장도 가능하며 상품과 가격은 매장에 확인."
+        },
+        "hours_i18n": {
+          "ja": "平日10:30～15:00（LO14:45）・17:00～22:00（LO21:45）、土日祝10:30～22:00（LO21:45）、定休日なし",
+          "zh": "平日10:30–15:00（最后点餐14:45）、17:00–22:00（21:45）；周末及节假日10:30–22:00（21:45），无固定休息日",
+          "en": "Weekdays 10:30–15:00 (LO 14:45), 17:00–22:00 (LO 21:45); weekends and holidays 10:30–22:00 (LO 21:45); no regular closing day.",
+          "ko": "평일 10:30~15:00(LO14:45), 17:00~22:00(LO21:45), 주말·공휴일 10:30~22:00(LO21:45), 정기 휴무 없음"
+        },
+        "address": "東京都足立区千住中居町28-1",
+        "menu": [
+          {
+            "item": "ライスカレー",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_0_ライスカレー.jpg"
+          },
+          {
+            "item": "じゃんじゃん定食",
+            "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "豚キムチ定食",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_2_豚キムチ定食.jpg"
+          },
+          {
+            "item": "肉ひつまぶし定食",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_3_肉ひつまぶし定食.jpg"
+          },
+          {
+            "item": "ロースカツ定食",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_4_ロースカツ定食.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ライスカレー",
+            "zh": "日式咖喱饭",
+            "en": "Rice curry",
+            "ko": "라이스 카레"
+          },
+          {
+            "ja": "じゃんじゃん定食",
+            "zh": "酱酱烧定食（炒猪肉洋葱）",
+            "en": "Janjan set meal (stir-fried pork and onions)",
+            "ko": "잔잔 정식(돼지고기·양파 볶음)"
+          },
+          {
+            "ja": "豚キムチ定食",
+            "zh": "猪肉泡菜定食",
+            "en": "Pork kimchi teishoku",
+            "ko": "돼지김치 정식"
+          },
+          {
+            "ja": "肉ひつまぶし定食",
+            "zh": "肉碎拌饭定食",
+            "en": "Niku hitsumabushi teishoku",
+            "ko": "고기 히츠마부시 정식"
+          },
+          {
+            "ja": "ロースカツ定食",
+            "zh": "炸猪里脊定食",
+            "en": "Roast katsu teishoku",
+            "ko": "로스카츠 정식"
+          }
+        ]
+      },
+      "sources": [
+        "https://katumesiya.owst.jp/",
+        "https://katsumeshiya.localinfo.jp/",
+        "https://tabelog.com/tokyo/A1324/A132402/13220013/",
+        "https://katumesiya.owst.jp/foods"
+      ],
+      "reason": "Store-managed reservation site confirms split weekday hours and exit 4; old 2019 site differs. Menu page and Hotpepper menu inaccessible; remove five unsupported numeric prices and unverified surcharge, not claiming discontinuation. Keep all image references."
+    }
+  ],
+  "checks": {
+    "spots": 502,
+    "menu": 385,
+    "official": 90,
+    "unverifiedPriced": 243,
+    "notes": 89,
+    "changed": 2
+  },
+  "retainedReview": [
+    {
+      "name": "食堂ソラノシタ",
+      "source": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
+      "prices": [
+        "770",
+        "935",
+        "880",
+        "1100",
+        "1485"
+      ],
+      "note": "All five confirmed in store-managed menu; older municipal directory hours differ from store-managed listing."
+    }
+  ],
+  "limitations": [
+    "PDF screenshot failed; extracted text corroborated by store-managed menu.",
+    "Menu sources cached; no live same-day confirmation."
+  ]
+}

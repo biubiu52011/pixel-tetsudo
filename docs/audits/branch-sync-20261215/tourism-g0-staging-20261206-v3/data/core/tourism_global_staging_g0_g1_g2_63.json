@@ -1,0 +1,228 @@
+{
+  "batch": "G0/G1/G2-63",
+  "asOf": "2026-12-07",
+  "base": "3e7abe234b4b89b30204bec41bd7267f5693d007",
+  "status": "staging_review",
+  "summary": {
+    "locations": 496,
+    "changed": 1,
+    "menu": 367,
+    "official": 188,
+    "unverified": 179,
+    "unverifiedPriced": 17,
+    "visitNotes": 170
+  },
+  "records": [
+    {
+      "index": 458,
+      "name": "TAVETALINA",
+      "before": {
+        "name": "TAVETALINA",
+        "coord": [
+          35.7949,
+          139.7921
+        ],
+        "dist": "東武スカイツリーライン竹ノ塚駅東口から徒歩約3分",
+        "desc": "都内の有名ピッツェリアで腕を磨いてきた大田さんがオーナーシェフを務める薪窯焼きピザ専門店「TAVETALINA」。自慢のピッツァは約30種。そのほかにも、前菜からパスタ、グリル料理まで幅広いメニューを提供しています。メニューのタブレットを開くと、アサイーボウルのバリエーションの多さに驚かされます。アロエ入りのビューティボウル、シリアルたっぷりのクリスピーボウルなど、トッピングの違いではあるものの、お好みのフルーツでカスタムできるものを含めて全11種。アサイーボウルはどれもプレーンヨーグルト入りですが、グリークヨーグルトを使ったものも5種類あり、こちらはお好みのフルーツソースを選ぶスタイルです。また、二人でシェアできるポーションも魅力。「ピッツァとアサイーボウルをシェアして楽しんでいる高校生もいるんですよ」と話す大田さん。2023年にオープンして以来、幅広い年齢層に愛されている様子が伺えます。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/TAVETALINA.jpg",
+        "hours": "11:30～14:00（LO13:30）、17:00～22:00（LO21:30）、火曜休",
+        "name_i18n": {
+          "ja": "TAVETALINA",
+          "zh": "TAVETALINA",
+          "en": "TAVETALINA",
+          "ko": "타베탈리나"
+        },
+        "desc_i18n": {
+          "ja": "都内の有名ピッツェリアで腕を磨いてきた大田さんがオーナーシェフを務める薪窯焼きピザ専門店「TAVETALINA」。自慢のピッツァは約30種。そのほかにも、前菜からパスタ、グリル料理まで幅広いメニューを提供しています。メニューのタブレットを開くと、アサイーボウルのバリエーションの多さに驚かされます。アロエ入りのビューティボウル、シリアルたっぷりのクリスピーボウルなど、トッピングの違いではあるものの、お好みのフルーツでカスタムできるものを含めて全11種。アサイーボウルはどれもプレーンヨーグルト入りですが、グリークヨーグルトを使ったものも5種類あり、こちらはお好みのフルーツソースを選ぶスタイルです。また、二人でシェアできるポーションも魅力。「ピッツァとアサイーボウルをシェアして楽しんでいる高校生もいるんですよ」と話す大田さん。2023年にオープンして以来、幅広い年齢層に愛されている様子が伺えます。",
+          "zh": "曾在都内知名披萨店磨练技艺的大田担任老板兼主厨的薪窑披萨专门店\"TAVETALINA\"。引以为傲的披萨约有30种，此外从前菜到意面、烧烤料理，菜单覆盖面很广。打开点餐平板，巴西莓碗的丰富变化令人惊讶。含芦荟的美容碗、谷物满满的酥脆碗等，虽然差别主要在配料上，但包括可用喜欢的水果定制的在内共11种。巴西莓碗都含原味酸奶，其中用希腊酸奶的也有5种，这一系列是自选水果酱汁的风格。两人分享的份量也很有魅力。\"有高中生会分享披萨和巴西莓碗来吃呢\"，大田说。自2023年开业以来，这家店显然深受各年龄段喜爱。",
+          "en": "A wood-fired pizza specialist run by owner-chef Ota, who sharpened his craft at famous Tokyo pizzerias. The proud pizzas number about 30 kinds, and the menu runs from antipasti to pasta and grilled dishes. Open the tablet menu and you'll be surprised by the range of acai bowls: a beauty bowl with aloe, a crispy bowl thick with cereal — mostly different toppings, plus custom bowls with your choice of fruit, eleven kinds in all. Every acai bowl includes plain yogurt; five use Greek yogurt, in a style where you pick a fruit sauce. Sharing-sized portions are another draw. \"High-schoolers share a pizza and an acai bowl,\" Ota laughs. Since opening in 2023 it clearly wins over every age group.",
+          "ko": "도내 유명 피자 가게에서 실력을 쌓아 온 오타 씨가 오너셰프로 있는 장작화덕 피자 전문점 '타베탈리나'. 자랑하는 피자는 약 30종. 그 외에도 전채부터 파스타, 그릴 요리까지 폭넓은 메뉴를 제공해요. 태블릿 메뉴를 열면 아사이볼의 변화가 풍부함에 놀라게 돼요. 알로에가 든 뷰티볼, 시리얼 가득한 크리스피볼 등 토핑 차이긴 하지만 좋아하는 과일로 커스텀할 수 있는 것까지 합쳐 총 11종. 아사이볼은 모두 플레인 요거트가 들어 있지만 그릭 요거트를 쓴 것도 5종 있어 이쪽은 좋아하는 과일 소스를 고르는 스타일이에요. 둘이서 나눠 먹을 수 있는 포션도 매력. \"피자와 아사이볼을 나눠 먹는 고등학생도 있답니다\"라고 오타 씨. 2023년 오픈 이래 폭넓은 연령층에게 사랑받고 있는 모습이에요."
+        },
+        "hours_i18n": {
+          "ja": "11:30～14:00（LO13:30）、17:00～22:00（LO21:30）、火曜休",
+          "zh": "11:30～14:00（最后点单13:30），17:00～22:00（最后点单21:30），周二休",
+          "en": "11:30–14:00 (L.O. 13:30), 17:00–22:00 (L.O. 21:30); Tue closed",
+          "ko": "11:30~14:00(LO13:30), 17:00~22:00(LO21:30), 화요일 휴무"
+        },
+        "address": "東京都足立区竹の塚6-10-8",
+        "menu": [
+          {
+            "item": "ソーセージチーズソース揚げピザ",
+            "cover": "../images/観光地/TAVETALINA.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "グリルチキンとキノコミックスのハーフ＆ハーフ",
+            "cover": "../images/観光地/TAVETALINA.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ランチピザ（ミニサラダセット）",
+            "cover": "../images/観光地/TAVETALINA.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ソーセージチーズソース揚げピザ",
+            "zh": "香肠芝士酱炸披萨",
+            "en": "Fried pizza with sausage & cheese sauce",
+            "ko": "소시지 치즈소스 튀김피자"
+          },
+          {
+            "ja": "グリルチキンとキノコミックスのハーフ＆ハーフ",
+            "zh": "烤鸡蘑菇豪华半半披萨",
+            "en": "Grilled chicken & mushroom half & half",
+            "ko": "그릴 치킨&버섯 하프&하프"
+          },
+          {
+            "ja": "ランチピザ（ミニサラダセット）",
+            "zh": "午餐披萨（迷你沙拉套餐）",
+            "en": "Lunch pizza (mini salad set)",
+            "ko": "런치 피자(미니 샐러드 세트)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "テーブルのタブレットで注文",
+            "i18n": {
+              "ja": "テーブルのタブレットで注文",
+              "zh": "用平板点餐",
+              "en": "Order via table tablet",
+              "ko": "테이블 태블릿 주문"
+            }
+          },
+          {
+            "text": "店舗管理の食べログでは火曜休、全席禁煙、予約・カード・交通系IC・QR決済可。旧取材の揚げピザ価格と他の掲載商品の現行価格は確認できない。メニューは来店時に確認。",
+            "i18n": {
+              "ja": "店舗管理の食べログでは火曜休、全席禁煙、予約・カード・交通系IC・QR決済可。旧取材の揚げピザ価格と他の掲載商品の現行価格は確認できない。メニューは来店時に確認。",
+              "zh": "店家管理的食べログ列周二休、全席禁烟、可预约并支持银行卡、交通IC卡和二维码支付。旧采访中的炸披萨及其余菜品现价未核实，请到店确认。",
+              "en": "Store-managed listing states Tuesday closure, nonsmoking, reservations and card/transit IC/QR payments. The historical fried pizza price and other listed current prices are unverified; confirm in store.",
+              "ko": "매장 관리 다베로그는 화요일 휴무, 전석 금연, 예약·카드·교통 IC·QR 결제 가능으로 안내. 과거 취재의 튀긴 피자 가격 및 나머지 상품 현행 가격 미확인. 매장에서 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132404/13286502/dtlmenu/",
+        "https://tabelog.com/tokyo/A1324/A132404/13286502/dtlmenu/lunch/",
+        "https://retty.me/area/PRE13/ARE21/SUB2104/100001708784/",
+        "https://takenotsuka-topic.com/gourmet/3582-20240923",
+        "https://tavetalina.com/"
+      ],
+      "reason": "Dated store-managed menu confirms fried pizza and lunch half-and-half with mini salad, not current prices. Specific chicken-mushroom combination appears only in older reporting. Retty and Tabelog disagree on hours, closure and parking. Former domain displays unrelated material and is not a valid source; preserved solely as audit evidence.",
+      "after": {
+        "name": "TAVETALINA",
+        "coord": [
+          35.7949,
+          139.7921
+        ],
+        "dist": "東武スカイツリーライン竹ノ塚駅東口から徒歩約3分",
+        "desc": "都内の有名ピッツェリアで腕を磨いてきた大田さんがオーナーシェフを務める薪窯焼きピザ専門店「TAVETALINA」。自慢のピッツァは約30種。そのほかにも、前菜からパスタ、グリル料理まで幅広いメニューを提供しています。メニューのタブレットを開くと、アサイーボウルのバリエーションの多さに驚かされます。アロエ入りのビューティボウル、シリアルたっぷりのクリスピーボウルなど、トッピングの違いではあるものの、お好みのフルーツでカスタムできるものを含めて全11種。アサイーボウルはどれもプレーンヨーグルト入りですが、グリークヨーグルトを使ったものも5種類あり、こちらはお好みのフルーツソースを選ぶスタイルです。また、二人でシェアできるポーションも魅力。「ピッツァとアサイーボウルをシェアして楽しんでいる高校生もいるんですよ」と話す大田さん。2023年にオープンして以来、幅広い年齢層に愛されている様子が伺えます。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/TAVETALINA.jpg",
+        "hours": "11:30～14:00（LO13:30）、17:00～22:00（LO21:30）、火曜休",
+        "name_i18n": {
+          "ja": "TAVETALINA",
+          "zh": "TAVETALINA",
+          "en": "TAVETALINA",
+          "ko": "타베탈리나"
+        },
+        "desc_i18n": {
+          "ja": "都内の有名ピッツェリアで腕を磨いてきた大田さんがオーナーシェフを務める薪窯焼きピザ専門店「TAVETALINA」。自慢のピッツァは約30種。そのほかにも、前菜からパスタ、グリル料理まで幅広いメニューを提供しています。メニューのタブレットを開くと、アサイーボウルのバリエーションの多さに驚かされます。アロエ入りのビューティボウル、シリアルたっぷりのクリスピーボウルなど、トッピングの違いではあるものの、お好みのフルーツでカスタムできるものを含めて全11種。アサイーボウルはどれもプレーンヨーグルト入りですが、グリークヨーグルトを使ったものも5種類あり、こちらはお好みのフルーツソースを選ぶスタイルです。また、二人でシェアできるポーションも魅力。「ピッツァとアサイーボウルをシェアして楽しんでいる高校生もいるんですよ」と話す大田さん。2023年にオープンして以来、幅広い年齢層に愛されている様子が伺えます。",
+          "zh": "曾在都内知名披萨店磨练技艺的大田担任老板兼主厨的薪窑披萨专门店\"TAVETALINA\"。引以为傲的披萨约有30种，此外从前菜到意面、烧烤料理，菜单覆盖面很广。打开点餐平板，巴西莓碗的丰富变化令人惊讶。含芦荟的美容碗、谷物满满的酥脆碗等，虽然差别主要在配料上，但包括可用喜欢的水果定制的在内共11种。巴西莓碗都含原味酸奶，其中用希腊酸奶的也有5种，这一系列是自选水果酱汁的风格。两人分享的份量也很有魅力。\"有高中生会分享披萨和巴西莓碗来吃呢\"，大田说。自2023年开业以来，这家店显然深受各年龄段喜爱。",
+          "en": "A wood-fired pizza specialist run by owner-chef Ota, who sharpened his craft at famous Tokyo pizzerias. The proud pizzas number about 30 kinds, and the menu runs from antipasti to pasta and grilled dishes. Open the tablet menu and you'll be surprised by the range of acai bowls: a beauty bowl with aloe, a crispy bowl thick with cereal — mostly different toppings, plus custom bowls with your choice of fruit, eleven kinds in all. Every acai bowl includes plain yogurt; five use Greek yogurt, in a style where you pick a fruit sauce. Sharing-sized portions are another draw. \"High-schoolers share a pizza and an acai bowl,\" Ota laughs. Since opening in 2023 it clearly wins over every age group.",
+          "ko": "도내 유명 피자 가게에서 실력을 쌓아 온 오타 씨가 오너셰프로 있는 장작화덕 피자 전문점 '타베탈리나'. 자랑하는 피자는 약 30종. 그 외에도 전채부터 파스타, 그릴 요리까지 폭넓은 메뉴를 제공해요. 태블릿 메뉴를 열면 아사이볼의 변화가 풍부함에 놀라게 돼요. 알로에가 든 뷰티볼, 시리얼 가득한 크리스피볼 등 토핑 차이긴 하지만 좋아하는 과일로 커스텀할 수 있는 것까지 합쳐 총 11종. 아사이볼은 모두 플레인 요거트가 들어 있지만 그릭 요거트를 쓴 것도 5종 있어 이쪽은 좋아하는 과일 소스를 고르는 스타일이에요. 둘이서 나눠 먹을 수 있는 포션도 매력. \"피자와 아사이볼을 나눠 먹는 고등학생도 있답니다\"라고 오타 씨. 2023년 오픈 이래 폭넓은 연령층에게 사랑받고 있는 모습이에요."
+        },
+        "hours_i18n": {
+          "ja": "11:30～14:00（LO13:30）、17:00～22:00（LO21:30）、火曜休",
+          "zh": "11:30～14:00（最后点单13:30），17:00～22:00（最后点单21:30），周二休",
+          "en": "11:30–14:00 (L.O. 13:30), 17:00–22:00 (L.O. 21:30); Tue closed",
+          "ko": "11:30~14:00(LO13:30), 17:00~22:00(LO21:30), 화요일 휴무"
+        },
+        "address": "東京都足立区竹の塚6-10-8",
+        "menu": [
+          {
+            "item": "ソーセージチーズソース揚げピザ",
+            "cover": "../images/観光地/TAVETALINA.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13286502/dtlmenu/",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "グリルチキンとキノコミックスのハーフ＆ハーフ",
+            "cover": "../images/観光地/TAVETALINA.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ランチ ハーフ＆ハーフ（ミニサラダ付き）",
+            "cover": "../images/観光地/TAVETALINA.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13286502/dtlmenu/lunch/",
+            "verifiedAt": "2026-12-07"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ソーセージチーズソース揚げピザ",
+            "zh": "香肠芝士酱炸披萨",
+            "en": "Fried pizza with sausage & cheese sauce",
+            "ko": "소시지 치즈소스 튀김피자"
+          },
+          {
+            "ja": "グリルチキンとキノコミックスのハーフ＆ハーフ",
+            "zh": "烤鸡蘑菇豪华半半披萨",
+            "en": "Grilled chicken & mushroom half & half",
+            "ko": "그릴 치킨&버섯 하프&하프"
+          },
+          {
+            "ja": "ランチ ハーフ＆ハーフ（ミニサラダ付き）",
+            "zh": "午餐半半披萨（附迷你沙拉）",
+            "en": "Lunch half-and-half pizza (with mini salad)",
+            "ko": "런치 하프앤하프 피자(미니 샐러드 포함)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "テーブルのタブレットで注文",
+            "i18n": {
+              "ja": "テーブルのタブレットで注文",
+              "zh": "用平板点餐",
+              "en": "Order via table tablet",
+              "ko": "테이블 태블릿 주문"
+            }
+          },
+          {
+            "text": "店舗管理の食べログでは火曜休、全席禁煙、予約・カード・交通系IC・QR決済可。旧取材の揚げピザ価格と他の掲載商品の現行価格は確認できない。メニューは来店時に確認。",
+            "i18n": {
+              "ja": "店舗管理の食べログでは火曜休、全席禁煙、予約・カード・交通系IC・QR決済可。旧取材の揚げピザ価格と他の掲載商品の現行価格は確認できない。メニューは来店時に確認。",
+              "zh": "店家管理的食べログ列周二休、全席禁烟、可预约并支持银行卡、交通IC卡和二维码支付。旧采访中的炸披萨及其余菜品现价未核实，请到店确认。",
+              "en": "Store-managed listing states Tuesday closure, nonsmoking, reservations and card/transit IC/QR payments. The historical fried pizza price and other listed current prices are unverified; confirm in store.",
+              "ko": "매장 관리 다베로그는 화요일 휴무, 전석 금연, 예약·카드·교통 IC·QR 결제 가능으로 안내. 과거 취재의 튀긴 피자 가격 및 나머지 상품 현행 가격 미확인. 매장에서 확인."
+            }
+          },
+          {
+            "text": "店舗管理の2025年12月4日料理メニューと11月26日ランチメニューで、ソーセージチーズソース揚げピザとハーフ＆ハーフのミニサラダ付きランチを確認。掲載時点の価格であり現行価格・提供状況は未確認。グリルチキンとキノコの組合せは旧取材のみ。店舗掲載情報間で定休日・昼の閉店時刻・夜のLO・駐車場の案内が異なるため来店前に確認。旧公式サイトは無関係な内容が表示されるため利用しない。",
+            "i18n": {
+              "ja": "店舗管理の2025年12月4日料理メニューと11月26日ランチメニューで、ソーセージチーズソース揚げピザとハーフ＆ハーフのミニサラダ付きランチを確認。掲載時点の価格であり現行価格・提供状況は未確認。グリルチキンとキノコの組合せは旧取材のみ。店舗掲載情報間で定休日・昼の閉店時刻・夜のLO・駐車場の案内が異なるため来店前に確認。旧公式サイトは無関係な内容が表示されるため利用しない。",
+              "zh": "店方管理的2025年12月4日料理菜单及11月26日午餐菜单确认香肠芝士酱炸披萨和附迷你沙拉的半半披萨午餐。旧标价不代表现价，当日供应待确认；烤鸡蘑菇组合仅有旧采访佐证。不同店方平台的休息日、午餐结束时间、晚餐最后点单及停车场信息有冲突，请提前确认。旧官网显示无关内容，不建议使用。",
+              "en": "Store-managed menus dated 4 December and 26 November 2025 confirm sausage-and-cheese fried pizza and a half-and-half lunch with mini salad. Current prices and availability are unconfirmed; the chicken and mushroom combination is supported only by older coverage. Store listings disagree on closure days, lunch closing time, dinner last order and parking; confirm before visiting. The former website displays unrelated content and should not be used.",
+              "ko": "2025년 12월 4일과 11월 26일 매장 메뉴에서 소시지 치즈소스 튀김피자와 미니 샐러드가 포함된 하프앤하프 런치를 확인했다. 현행 가격·제공 여부는 미확인. 치킨과 버섯 조합은 과거 취재 자료에만 나온다. 매장 게시 정보의 휴무일·점심 종료 시간·저녁 주문 마감·주차 안내가 서로 달라 방문 전 확인 필요. 옛 공식 사이트는 무관한 내용이 표시되어 이용하지 않는 것이 좋다."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

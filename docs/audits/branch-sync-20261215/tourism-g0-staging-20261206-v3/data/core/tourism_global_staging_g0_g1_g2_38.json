@@ -1,0 +1,484 @@
+{
+  "batch": "G0/G1/G2-38",
+  "asOf": "2026-12-06",
+  "base": "32d9074b0d6a995f848bf3721871dde63d7e12c8",
+  "status": "staging_review",
+  "summary": {
+    "locations": 500,
+    "changed": 3,
+    "menu": 376,
+    "official": 136,
+    "unverified": 240,
+    "unverifiedPriced": 57,
+    "visitNotes": 139
+  },
+  "records": [
+    {
+      "index": 397,
+      "name": "きぼし食堂",
+      "before": {
+        "name": "きぼし食堂",
+        "coord": [
+          35.8091042,
+          139.8181808
+        ],
+        "dist": "東武スカイツリーライン谷塚駅 徒歩6分",
+        "desc": "足立区花畑の団地地帯にあり、1970年代の団地竣工と同時期に創業した老舗です。当初は精肉店や鮮魚店などが入るスーパーで、現在の食堂の形態になってから20年以上が経ちます。 4〜6種の新鮮な魚介を堪能できる「刺し身盛り定食」は、こんもりと盛られたごはんが見事。普通盛りで450g、大盛り（＋250円）だと800gもありますが、ぺろりと平らげる人がほとんどだとか。メニューがずらりと貼り出された壁も壮観で、「これでもだいぶ減らしたんですよ。以前は10倍くらいありました」と店主の長谷川さん。唐揚げ、ステーキ、トンカツやオムライスなど、よりどりみどりのラインナップでつい迷ってしまいます。 以前から多かったという家族連れのため、お子さま用オムハンバーグも近年登場。アルコールメニューやおつまみも豊富で、店内にはカラオケルームもあり、お昼から飲むのも楽しそうです。 ※ 本ページの内容は、「ボリュームたっぷり！満腹グルメ」の記事を基に作成しております。 ※ この情報は、2024年11月15日時点のものです",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/きぼし食堂.jpg",
+        "bestTime": "11:30〜22:30 LO（定休日水曜）",
+        "hours": "11:30〜22:30 LO（定休日水曜）",
+        "fee": "定食 1,080円〜",
+        "name_i18n": {
+          "ja": "きぼし食堂",
+          "zh": "木亮食堂",
+          "en": "Kiboshi Shokudo",
+          "ko": "키보시 식당"
+        },
+        "desc_i18n": {
+          "ja": "足立区花畑の団地地帯にあり、1970年代の団地竣工と同時期に創業した老舗です。当初は精肉店や鮮魚店などが入るスーパーで、現在の食堂の形態になってから20年以上が経ちます。 4〜6種の新鮮な魚介を堪能できる「刺し身盛り定食」は、こんもりと盛られたごはんが見事。普通盛りで450g、大盛り（＋250円）だと800gもありますが、ぺろりと平らげる人がほとんどだとか。メニューがずらりと貼り出された壁も壮観で、「これでもだいぶ減らしたんですよ。以前は10倍くらいありました」と店主の長谷川さん。唐揚げ、ステーキ、トンカツやオムライスなど、よりどりみどりのラインナップでつい迷ってしまいます。 以前から多かったという家族連れのため、お子さま用オムハンバーグも近年登場。アルコールメニューやおつまみも豊富で、店内にはカラオケルームもあり、お昼から飲むのも楽しそうです。 ※ 本ページの内容は、「ボリュームたっぷり！満腹グルメ」の記事を基に作成しております。 ※ この情報は、2024年11月15日時点のものです",
+          "zh": "位于足立区花畑的住宅区，与1970年代团地竣工同期创业的老字号。当初是卖精肉、鲜鱼等的超市，改成现在食堂的形态已有20多年。能尝到4～6种新鲜鱼贝的\"刺身拼盘定食\"，米饭堆得冒尖，颇为壮观。普通份450克，大份（+250日元）足有800克，据说大多数人都能一口气吃完。菜单贴满整面墙也相当壮观，\"这已经精简很多了，以前大概有10倍\"，店主长谷川说。炸鸡、牛排、炸猪排、蛋包饭等琳琅满目，让人挑花眼。为了一直很多的家庭客人，近年还推出了儿童版蛋包饭汉堡排。酒类和下酒菜也很丰富，店里还有卡拉OK包间，白天就开始喝也很快乐。※本页内容基于《分量十足！饱腹美食》报道编撰。※信息截至2024年11月15日。",
+          "en": "In the danchi housing district of Adachi's Hanahata stands this long-established restaurant, founded around the same time the apartment blocks went up in the 1970s. It began as a supermarket with a butcher and fishmonger, and has been a restaurant in its present form for over 20 years. The \"sashimi assortment set meal,\" with four to six kinds of fresh seafood, comes with a mound of rice — a standard 450 g, or 800 g for the large (+¥250), and most guests polish it off. The wall papered with menu after menu is itself a sight: \"We've cut way back; it used to be about ten times this,\" says owner Hasegawa. Karaage, steak, tonkatsu, omurice — the lineup is so varied you can't decide. With family guests long a mainstay, a kids' omu-hamburg set appeared in recent years. Alcohol and snacks are plentiful too, and there's a karaoke room, so starting to drink from lunchtime looks like fun. ※Based on the article \"Packed with Volume! Full-Belly Food.\" ※As of November 15, 2024.",
+          "ko": "아다치구 하나하타의 단지 지구에 있으며 1970년대 단지 준공과 동시기에 창업한 노포예요. 처음엔 정육점과 생선가게 등이 들어선 슈퍼마켓이었고 지금의 식당 형태가 된 지 20년이 넘었어요. 4~6종의 신선한 해산물을 즐길 수 있는 '회덮밥 정식'은 산처럼 담긴 밥이 장관. 보통 450g, 대량(+250엔)은 800g인데도 대부분 후루룩 비워 버린다고 해요. 메뉴가 빼곡히 붙은 벽도 웅장해서 \"그래도 많이 줄인 거예요. 예전엔 10배쯤 됐어요\"라고 주인장 하세가와 씨. 튀김, 스테이크, 돈가스, 오므라이스 등 골고루 갖춰진 라인업에 고르기가 어려울 정도. 예전부터 많았다는 가족 손님을 위해 최근에는 아이용 오므함버그도 등장. 알코올 메뉴와 안주도 풍부하고 가게 안에는 노래방룸도 있어 낮부터 마셔도 즐거워요. ※본 페이지 내용은 '볼륨 가득! 배부른 미식' 기사를 바탕으로 작성했어요. ※정보 기준일: 2024년 11월 15일."
+        },
+        "hours_i18n": {
+          "ja": "11:30〜22:30 LO（定休日水曜）",
+          "zh": "11:30～22:30 最后点单（周三休息）",
+          "en": "11:30–22:30 L.O. (Closed Wed)",
+          "ko": "11:30~22:30 LO(수요일 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "定食 1,080円〜",
+          "zh": "定食 1,080日元起",
+          "en": "Teishoku from ¥1,080",
+          "ko": "정식 1,080엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "営業時間内",
+          "zh": "营业时间内",
+          "en": "During opening hours",
+          "ko": "영업시간 내"
+        },
+        "address": "東京都足立区花畑7-8-5",
+        "menu": [
+          {
+            "item": "ぶた生姜焼定食",
+            "price": "1,080円",
+            "cover": "../images/観光地/きぼし食堂.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ぶた生姜焼定食",
+            "zh": "猪肉生姜烧定食",
+            "en": "Pork ginger teishoku",
+            "ko": "돼지고기 생강구이 정식"
+          }
+        ]
+      },
+      "after": {
+        "name": "きぼし食堂",
+        "coord": [
+          35.8091042,
+          139.8181808
+        ],
+        "dist": "東武スカイツリーライン谷塚駅東口から徒歩約30分、または草加記念体育館バス停から徒歩約6分",
+        "desc": "花畑の団地近くにある昔ながらの食堂。刺身、唐揚げ、生姜焼きなど幅広い定食を提供する。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/きぼし食堂.jpg",
+        "hours": "11:30～22:30（LO）、水曜休（2024年観光協会掲載、要確認）",
+        "name_i18n": {
+          "ja": "きぼし食堂",
+          "zh": "木亮食堂",
+          "en": "Kiboshi Shokudo",
+          "ko": "키보시 식당"
+        },
+        "desc_i18n": {
+          "ja": "花畑の団地近くにある昔ながらの食堂。刺身、唐揚げ、生姜焼きなど幅広い定食を提供する。",
+          "zh": "花畑团地附近的传统食堂，提供刺身、炸鸡、生姜烧等多种定食。",
+          "en": "A long-established diner near the Hanahata housing estate serving varied set meals including sashimi, fried chicken and ginger pork.",
+          "ko": "하나하타 단지 인근의 오래된 식당으로 회, 가라아게, 생강구이 등 다양한 정식을 제공한다."
+        },
+        "hours_i18n": {
+          "ja": "11:30～22:30（LO）、水曜休（2024年観光協会掲載、要確認）",
+          "zh": "11:30至22:30（最后点单），周三休（2024年观光协会资料，到访前确认）",
+          "en": "11:30–22:30 (L.O.), Wed closed (2024 tourism association listing; confirm before visiting)",
+          "ko": "11:30~22:30(LO), 수요일 휴무(2024년 관광협회 정보, 방문 전 확인)"
+        },
+        "address": "東京都足立区花畑7-8-5",
+        "menu": [
+          {
+            "item": "ぶた生姜焼定食",
+            "cover": "../images/観光地/きぼし食堂.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ぶた生姜焼定食",
+            "zh": "猪肉生姜烧定食",
+            "en": "Pork ginger teishoku",
+            "ko": "돼지고기 생강구이 정식"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "観光協会の2024年情報では予約・持ち帰り可（例外あり）。営業時間・提供メニュー・店頭価格は来店前に確認。",
+            "i18n": {
+              "ja": "観光協会の2024年情報では予約・持ち帰り可（例外あり）。営業時間・提供メニュー・店頭価格は来店前に確認。",
+              "zh": "2024年观光协会资料列可预约及外带（有例外）；到访前确认营业、供应及店头价格。",
+              "en": "The 2024 tourism listing indicates reservations and takeout with exceptions. Confirm hours, availability and prices before visiting.",
+              "ko": "2024년 관광협회 정보에는 예약 및 포장 가능(예외 있음)으로 안내된다. 방문 전 영업시간·메뉴·가격 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.adachikanko.net/recommend/11_01",
+        "https://tabelog.com/tokyo/A1324/A132404/13110360/",
+        "https://map.yahoo.co.jp/v3/place/wA8OXWjkldo/review?from_srv=loco_web"
+      ],
+      "reason": "Tourism association dated 2024 confirms Yatsuka east exit 30 min or bus stop 6 min, not station 6 min; Tabelog distance 1717m corroborates. Legacy ginger pork price unverified; remove old rice surcharge too. Current hours not independently confirmed."
+    },
+    {
+      "index": 400,
+      "name": "Binti 亀有店",
+      "before": {
+        "name": "Binti 亀有店",
+        "coord": [
+          35.771442,
+          139.846681
+        ],
+        "dist": "ＪＲ常磐線亀有駅 徒歩6分",
+        "desc": "亀有駅近くの環七通り沿いで10年以上営業しているインド・アジアン料理店。看板メニューのインドカレーは、そのメニューの多さに驚かされます。 ランチのカレーは9種類から、ディナーなら30種類以上から選ぶことができます。ナンも8種類、ビリヤニも4種類と、思わず迷ってしまう豊富さ。カレーのほかにもサモサやチキンティッカなど、インド・ネパールを中心とするアジア料理全般がそろっています。カレーの辛さは甘口から激辛まで、ディナーだとレベル1〜50で選ぶことができるという段階の多さもうれしいポイント。夜はパーティーコースの用意もあり、宴会利用も多いのだとか。 「ちょっと入りづらいかもしれないけれど、入ったらいいところですよ」と胸を張るのは、ネパール出身のスタッフ・アシスさん。厨房に立つのはアシスさんのお父さんで、お店のスタッフはネパール出身の方がほとんど。お客さんとの楽しげな会話や活気ある雰囲気も魅力です。 ※ 本ページの内容は、「やみつき必至！ 辛さがおいしい一品」の記事を基に作成しております。 ※ この情報は、2025年2月4日時点のものです",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/Binti 亀有店.jpg",
+        "bestTime": "11:00～15:00・17:00～23:00（土曜・日曜・祝日は11:00～23:00）（定休日なし）",
+        "hours": "11:00～15:00・17:00～23:00（土曜・日曜・祝日は11:00～23:00）（定休日なし）",
+        "fee": "ランチ 750円〜",
+        "name_i18n": {
+          "ja": "Binti 亀有店",
+          "zh": "Binti 龟有店",
+          "en": "Binti Kameari",
+          "ko": "빈티 가메아리점"
+        },
+        "desc_i18n": {
+          "ja": "亀有駅近くの環七通り沿いで10年以上営業しているインド・アジアン料理店。看板メニューのインドカレーは、そのメニューの多さに驚かされます。 ランチのカレーは9種類から、ディナーなら30種類以上から選ぶことができます。ナンも8種類、ビリヤニも4種類と、思わず迷ってしまう豊富さ。カレーのほかにもサモサやチキンティッカなど、インド・ネパールを中心とするアジア料理全般がそろっています。カレーの辛さは甘口から激辛まで、ディナーだとレベル1〜50で選ぶことができるという段階の多さもうれしいポイント。夜はパーティーコースの用意もあり、宴会利用も多いのだとか。 「ちょっと入りづらいかもしれないけれど、入ったらいいところですよ」と胸を張るのは、ネパール出身のスタッフ・アシスさん。厨房に立つのはアシスさんのお父さんで、お店のスタッフはネパール出身の方がほとんど。お客さんとの楽しげな会話や活気ある雰囲気も魅力です。 ※ 本ページの内容は、「やみつき必至！ 辛さがおいしい一品」の記事を基に作成しております。 ※ この情報は、2025年2月4日時点のものです",
+          "zh": "位于龟有站附近环七大道沿线、已营业10年以上的印度·亚洲料理店。招牌印度咖喱种类之多令人惊叹。午餐可选9种咖喱，晚餐则有30种以上；馕也有8种、印度香饭4种，丰富到让人挑花眼。除了咖喱，还备有萨莫萨、鸡肉提卡等以印度、尼泊尔为中心的亚洲料理。咖喱辣度从微甜到极辣，晚餐更可在1~50级中选择，阶梯之细是贴心之处。夜间还提供派对套餐，宴会使用也很多。\"也许有点难走进来，但进来会发现是家好店\"，来自尼泊尔的店员阿西斯自豪地说。掌勺的是阿西斯的父亲，店里员工大多是尼泊尔出身。与客人愉快的交谈和活力十足的氛围也是魅力所在。※本页内容基于《必上瘾！辣得美味的一品》报道编撰。※信息截至2025年2月4日。",
+          "en": "An Indian-Asian restaurant on Route 7 near Kameari Station, in business for over 10 years. The sheer variety of the signature Indian curries is a surprise. Lunch offers 9 curries; dinner, 30-plus. Naan comes in 8 kinds, biryani in 4 — enough to make you hesitate. Beyond curry there is samosa, chicken tikka and the whole span of South Asian cooking centered on India and Nepal. Spice levels run from mild to searing, and at dinner you can pick from levels 1–50. Party courses are available at night, and group bookings are common. \"It may feel a little hard to step inside, but once you do, it's a good place,\" says Asis, a Nepali staffer, proudly. His father runs the kitchen, and most of the staff are from Nepal. The lively chatter with customers and the energetic atmosphere are part of the charm. ※Based on the article \"Addictive! Spicy and Delicious.\" ※As of February 4, 2025.",
+          "ko": "카메아리역 근처 환7번 도로변에서 10년 넘게 영업 중인 인도·아시아 요리집. 시그니처 인도 카레는 메뉴가 많아 놀라게 돼요. 점심 카레는 9종, 디너는 30종 이상에서 고를 수 있어요. 난도 8종, 비리야니도 4종으로 고민하게 만드는 풍부함. 카레 외에도 사모사, 치킨 티카 등 인도·네팔 중심의 아시아 요리가 두루 갖춰져 있어요. 카레 매운맛은 순한 맛부터 아주 매운 맛까지, 디너는 레벨 1~50으로 고를 수 있는 단계의 세분화가 기특한 포인트. 밤에는 파티 코스도 준비되어 회식 이용도 많다고 해요. \"좀 들어가기 어려울 수도 있는데, 들어가면 좋은 곳이에요\"라고 자랑하는 것은 네팔 출신 스태프 아시스 씨. 주방은 아시스 씨의 아버지가 서고 직원 대부분이 네팔 출신이에요. 손님과 즐거운 대화와 활기찬 분위기도 매력이에요. ※본 페이지 내용은 \"중독 확실! 매운맛이 맛있는 한 접시\" 기사를 바탕으로 작성했어요. ※정보 기준일: 2025년 2월 4일."
+        },
+        "hours_i18n": {
+          "ja": "11:00～15:00・17:00～23:00（土曜・日曜・祝日は11:00～23:00）（定休日なし）",
+          "zh": "11:00～15:00・17:00～23:00（周六日节假日11:00～23:00）（无休）",
+          "en": "11:00–15:00 & 17:00–23:00 (Sat/Sun/holidays 11:00–23:00) (Open daily)",
+          "ko": "11:00~15:00·17:00~23:00(토·일·공휴일은 11:00~23:00) (정기휴무 없음)"
+        },
+        "fee_i18n": {
+          "ja": "ランチ 750円〜",
+          "zh": "午餐 750日元起",
+          "en": "Lunch from ¥750",
+          "ko": "런치 750엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "営業時間内",
+          "zh": "营业时间内",
+          "en": "During opening hours",
+          "ko": "영업시간 내"
+        },
+        "address": "東京都足立区中川4-33-5",
+        "menu": [
+          {
+            "item": "ランチカレーセット",
+            "price": "750円",
+            "cover": "../images/観光地/Binti 亀有店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "マトンほうれん草カレー",
+            "price": "1,045円",
+            "cover": "../images/観光地/Binti 亀有店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ランチカレーセット",
+            "zh": "午餐咖喱套餐",
+            "en": "Lunch curry set",
+            "ko": "런치 카레 세트"
+          },
+          {
+            "ja": "マトンほうれん草カレー",
+            "zh": "羊肉菠菜咖喱",
+            "en": "Mutton spinach curry",
+            "ko": "양고기 시금치 카레"
+          }
+        ]
+      },
+      "after": {
+        "name": "Binti 亀有店",
+        "coord": [
+          35.771442,
+          139.846681
+        ],
+        "dist": "JR常磐線亀有駅北口から徒歩約6分",
+        "desc": "亀有駅北口側のインド・ネパール料理店。カレー、ナン、ビリヤニなどを提供する。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/Binti 亀有店.jpg",
+        "hours": "火～金11:00～15:00、17:00～23:00／土日11:00～23:00、月曜休の掲載あり（旧情報と相違、祝日等要確認）",
+        "name_i18n": {
+          "ja": "Binti 亀有店",
+          "zh": "Binti 龟有店",
+          "en": "Binti Kameari",
+          "ko": "빈티 가메아리점"
+        },
+        "desc_i18n": {
+          "ja": "亀有駅北口側のインド・ネパール料理店。カレー、ナン、ビリヤニなどを提供する。",
+          "zh": "龟有站北口一侧的印度及尼泊尔料理店，供应咖喱、馕饼和印度香饭等。",
+          "en": "An Indian and Nepalese restaurant near Kameari Station’s north exit, serving curries, naan and biryani.",
+          "ko": "가메아리역 북쪽 출구 인근 인도·네팔 음식점으로 카레, 난, 비리야니 등을 제공한다."
+        },
+        "hours_i18n": {
+          "ja": "火～金11:00～15:00、17:00～23:00／土日11:00～23:00、月曜休の掲載あり（旧情報と相違、祝日等要確認）",
+          "zh": "周二至周五11:00–15:00、17:00–23:00，周末11:00–23:00；目录列周一休，与旧资料冲突，节假日等需确认",
+          "en": "Tue–Fri 11:00–15:00 and 17:00–23:00; Sat–Sun 11:00–23:00; Mon closed per newer listing, conflicting with older information. Confirm holidays.",
+          "ko": "화~금 11:00~15:00, 17:00~23:00, 토·일 11:00~23:00. 월요일 휴무 안내(기존 정보와 상이), 공휴일 등 확인 필요."
+        },
+        "address": "東京都足立区中川4-33-5",
+        "menu": [
+          {
+            "item": "ランチカレーセット",
+            "cover": "../images/観光地/Binti 亀有店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "マトンほうれん草カレー",
+            "cover": "../images/観光地/Binti 亀有店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ランチカレーセット",
+            "zh": "午餐咖喱套餐",
+            "en": "Lunch curry set",
+            "ko": "런치 카레 세트"
+          },
+          {
+            "ja": "マトンほうれん草カレー",
+            "zh": "羊肉菠菜咖喱",
+            "en": "Mutton spinach curry",
+            "ko": "양고기 시금치 카레"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "予約・持ち帰り可の掲載あり。カード・電子マネー・QR決済可とされる。月曜・祝日の営業、店内価格、喫煙条件は要確認。ネット注文価格と店内価格は区別する。",
+            "i18n": {
+              "ja": "予約・持ち帰り可の掲載あり。カード・電子マネー・QR決済可とされる。月曜・祝日の営業、店内価格、喫煙条件は要確認。ネット注文価格と店内価格は区別する。",
+              "zh": "目录列可预约、外带，支持银行卡、电子钱包及二维码支付。周一及节假日营业、堂食价格、吸烟条件需确认；网络订单价格不等于堂食价格。",
+              "en": "Listings indicate reservations, takeout, cards, e-money and QR payments. Confirm Monday and holiday hours, dine-in prices and smoking rules. Online order prices may differ.",
+              "ko": "예약·포장, 카드·전자머니·QR 결제 가능으로 안내됨. 월요일·공휴일 영업, 매장 가격, 흡연 조건은 확인 필요. 온라인 주문 가격과 매장 가격은 구분한다."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.adachikanko.net/recommend/2025_01_01",
+        "https://tabelog.com/tokyo/A1324/A132403/13164511/",
+        "https://binti.jp/menu/products/list",
+        "https://www.ubereats.com/jp/store/%E3%82%A4%E3%83%B3%E3%83%88%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E3%83%86%E3%82%A3%E3%83%BC%E4%BA%80%E6%9C%89%E5%BA%97/L5OBuVmIUuK8CTjMQaCIEA"
+      ],
+      "reason": "2025 association lists no regular closure; newer Tabelog entry lists Monday closed. Online order and delivery prices not verified as current Kameari dine-in prices; retain names, remove both prices."
+    },
+    {
+      "index": 406,
+      "name": "パウえる 江北店",
+      "before": {
+        "name": "パウえる 江北店",
+        "coord": [
+          35.78305,
+          139.7625
+        ],
+        "dist": "日暮里・舎人ライナー西新井大師西駅 徒歩9分",
+        "desc": "配送専門の青果店であり、都内でサラダのテイクアウト専門店も営む「野菜の丸平」が2023年から始めたかき氷店。「メンバーでアイディアを出し合って、何軒も食べてまわったり、いくつも試作したりしました」とスタッフの廣野さん。フルーツを引き立てるための氷の形や乗せ方など、試行錯誤を重ねたといいます。 5〜6種類あるかき氷はどれもフルーツが主役。老舗の純氷メーカー「小野田商店」の氷を使用し、果汁たっぷりな自家製フルーツソースと練乳がかかっています。プロが旬を見極めた新鮮なフルーツをこれだけ贅沢に楽しむことができるとあらば、毎週のように食べに来るお客さんがいるというのも納得です。 店内には、社長自らデザインしたというお店のロゴや、創作の「グルメ賞ノミネート」というステッカーなど、遊び心たっぷりで待ち時間も楽しめそうです。 ※ 本ページの内容は、「ひんやりと幸せ気分のかき氷」の記事を基に作成しております。 ※ この情報は、2024年8月15日時点のものです",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/パウえる 江北店.jpg",
+        "hours": "店舗による",
+        "fee": "かき氷 1,380円〜",
+        "name_i18n": {
+          "ja": "パウえる 江北店",
+          "zh": "Pauer 江北店",
+          "en": "Pauer Kōhoku",
+          "ko": "파우에르 고호쿠점"
+        },
+        "desc_i18n": {
+          "ja": "配送専門の青果店であり、都内でサラダのテイクアウト専門店も営む「野菜の丸平」が2023年から始めたかき氷店。「メンバーでアイディアを出し合って、何軒も食べてまわったり、いくつも試作したりしました」とスタッフの廣野さん。フルーツを引き立てるための氷の形や乗せ方など、試行錯誤を重ねたといいます。 5〜6種類あるかき氷はどれもフルーツが主役。老舗の純氷メーカー「小野田商店」の氷を使用し、果汁たっぷりな自家製フルーツソースと練乳がかかっています。プロが旬を見極めた新鮮なフルーツをこれだけ贅沢に楽しむことができるとあらば、毎週のように食べに来るお客さんがいるというのも納得です。 店内には、社長自らデザインしたというお店のロゴや、創作の「グルメ賞ノミネート」というステッカーなど、遊び心たっぷりで待ち時間も楽しめそうです。 ※ 本ページの内容は、「ひんやりと幸せ気分のかき氷」の記事を基に作成しております。 ※ この情報は、2024年8月15日時点のものです",
+          "zh": "专营配送的青果店、在都内经营沙拉外卖专门店的\"野菜の丸平\"，于2023年推出的刨冰店。\"大家一起出点子，连吃好几家店、反复试作\"，店员广野说。为了凸显水果，冰的形状、摆放方式等都经过了反复摸索。5~6种刨冰全都是水果唱主角。使用老牌纯冰厂商\"小野田商店\"的冰，淋上果汁满满的自制水果酱与炼乳。当季水果由专业人士把关，能如此奢侈地享用，难怪每周都来吃的客人络绎不绝。店内还有社长亲自设计的Logo、原创的\"美食奖提名\"贴纸等，充满玩心，等待的时间也不无聊。※本页内容基于《清凉的幸福时光·刨冰》报道编撰。※信息截至2024年8月15日。",
+          "en": "\"Yasai no Maruhei\" — a delivery-focused produce store that also runs salad takeout shops in Tokyo — started this shaved-ice shop in 2023. \"We pooled ideas, ate our way around countless shops and ran many trials,\" says staffer Hirono. The shape of the ice and how fruit sits on it were refined over and over to let the fruit shine. All five or six varieties are fruit-forward, served on ice from veteran pure-ice maker \"Onoda Shoten,\" finished with juice-rich homemade fruit sauce and condensed milk. With professionals picking peak-season fruit this lavishly, it's no wonder some customers come almost weekly. The shop logo, designed by the president himself, and playful stickers like a \"Gourmet Award Nominee\" keep even the wait entertaining. ※Based on the article \"Cool, Happy Moments: Shaved Ice.\" ※As of August 15, 2024.",
+          "ko": "배송 전문 청과점이자 도쿄에서 샐러드 테이크아웃 전문점도 운영하는 \"야사이노 마루헤이\"가 2023년부터 시작한 빙수집. \"멤버들이 아이디어를 모아 여러 가게를 먹어 다니고 여러 번 시제품을 만들었어요\"라고 말하는 스태프 히로노. 과일을 살리기 위한 얼음 모양이나 올리는 방식까지 시행착오를 거듭했다고. 5~6종의 빙수는 전부 과일이 주인공. 노포 순빙 제조사 \"오노다 상점\"의 얼음을 사용하고 과즙 가득한 수제 과일 소스와 연유를 뿌려요. 프로가 제철을 골라낸 신선한 과일을 이렇게 호화롭게 즐길 수 있다니 매주 찾는 손님이 있다는 것도 수긍이 돼요. 매장에는 사장이 직접 디자인했다는 로고와 창작 \"미식상 후보\" 스티커 등 장난기 가득해 대기 시간도 즐거워요. ※본 페이지 내용은 \"시원하고 행복한 빙수\" 기사를 바탕으로 작성했어요. ※정보 기준일: 2024년 8월 15일."
+        },
+        "hours_i18n": {
+          "ja": "店舗による",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "かき氷 1,380円〜",
+          "zh": "刨冰 1,380日元起",
+          "en": "Kakigori from ¥1,380",
+          "ko": "빙수 1,380엔~"
+        },
+        "address": "東京都足立区江北7-14-16",
+        "menu": [
+          {
+            "item": "南瓜（かぼちゃ）",
+            "price": "1,380円",
+            "cover": "../images/観光地/パウえる 江北店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "メロン",
+            "price": "1,450円",
+            "cover": "../images/観光地/パウえる 江北店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "練乳トッピング",
+            "price": "+150円",
+            "cover": "../images/観光地/パウえる 江北店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "南瓜（かぼちゃ）",
+            "zh": "南瓜刨冰",
+            "en": "Pumpkin kakigori",
+            "ko": "호박 빙수"
+          },
+          {
+            "ja": "メロン",
+            "zh": "蜜瓜刨冰",
+            "en": "Melon kakigori",
+            "ko": "멜론 빙수"
+          },
+          {
+            "ja": "練乳トッピング",
+            "zh": "炼乳加料",
+            "en": "Condensed milk topping",
+            "ko": "연유 토핑"
+          }
+        ]
+      },
+      "after": {
+        "name": "パウえる 江北店",
+        "coord": [
+          35.78305,
+          139.7625
+        ],
+        "dist": "日暮里・舎人ライナー西新井大師西駅 徒歩9分",
+        "desc": "青果店が江北で運営する季節営業のかき氷店。果物を使ったかき氷などを提供する。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/パウえる 江北店.jpg",
+        "hours": "かき氷は夏季限定・営業日は変動（掲載例：土日祝10:00～15:00、要事前確認）",
+        "name_i18n": {
+          "ja": "パウえる 江北店",
+          "zh": "Pauer 江北店",
+          "en": "Pauer Kōhoku",
+          "ko": "파우에르 고호쿠점"
+        },
+        "desc_i18n": {
+          "ja": "青果店が江北で運営する季節営業のかき氷店。果物を使ったかき氷などを提供する。",
+          "zh": "果蔬商在江北运营的季节性刨冰店，提供水果刨冰等甜品。",
+          "en": "A seasonal shaved-ice shop operated by a produce business in Kohoku, featuring fruit-based shaved ice.",
+          "ko": "고호쿠에서 청과 업체가 운영하는 계절 한정 빙수점으로 과일 빙수 등을 제공한다."
+        },
+        "hours_i18n": {
+          "ja": "かき氷は夏季限定・営業日は変動（掲載例：土日祝10:00～15:00、要事前確認）",
+          "zh": "刨冰为夏季限定，营业日会变动（目录示例：周末及节假日10:00–15:00，需提前确认）",
+          "en": "Seasonal summer shaved ice; opening days vary (directory example: weekends/holidays 10:00–15:00; confirm beforehand).",
+          "ko": "빙수는 여름 한정이며 영업일은 변동됨(등록 예: 주말·공휴일 10:00~15:00, 사전 확인 필요)."
+        },
+        "address": "東京都足立区江北7-14-16",
+        "menu": [
+          {
+            "item": "南瓜（かぼちゃ）",
+            "cover": "../images/観光地/パウえる 江北店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "メロン",
+            "cover": "../images/観光地/パウえる 江北店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "練乳トッピング",
+            "cover": "../images/観光地/パウえる 江北店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "南瓜（かぼちゃ）",
+            "zh": "南瓜刨冰",
+            "en": "Pumpkin kakigori",
+            "ko": "호박 빙수"
+          },
+          {
+            "ja": "メロン",
+            "zh": "蜜瓜刨冰",
+            "en": "Melon kakigori",
+            "ko": "멜론 빙수"
+          },
+          {
+            "ja": "練乳トッピング",
+            "zh": "炼乳加料",
+            "en": "Condensed milk topping",
+            "ko": "연유 토핑"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "夏季以外のかき氷営業は未確認。予約不可との掲載あり。営業日・当日の果物・トッピング・価格は要確認。2024年のメロンと練乳の価格は現行価格ではない。",
+            "i18n": {
+              "ja": "夏季以外のかき氷営業は未確認。予約不可との掲載あり。営業日・当日の果物・トッピング・価格は要確認。2024年のメロンと練乳の価格は現行価格ではない。",
+              "zh": "非夏季的刨冰营业未核实；目录列不可预约。到访前确认营业日、当天水果、配料及价格，2024年蜜瓜与炼乳报价不代表现价。",
+              "en": "Shaved-ice service outside summer is unconfirmed. Reservations are listed as unavailable. Confirm opening dates, fruit, toppings and prices; 2024 melon and condensed milk prices are historical.",
+              "ko": "여름 외 빙수 영업은 미확인. 예약 불가로 안내됨. 영업일·당일 과일·토핑·가격 확인 필요. 2024년 멜론과 연유 가격은 과거 정보다."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.adachikanko.net/recommend/2024_08_01",
+        "https://tabelog.com/tokyo/A1324/A132404/13285560/",
+        "https://tabelog.com/tokyo/A1324/A132404/13285560/dtlrvwlst/B538441198/",
+        "https://tabelog.com/tokyo/A1324/A132404/13285560/dtlrvwlst/B534516986/",
+        "https://map.yahoo.co.jp/v3/place/WcL3Y6zTAxY"
+      ],
+      "reason": "2024 association documents seasonal shaved ice and dated melon and condensed milk prices. 2026 July/August visits corroborate seasonal operation. Directory weekend hours conflict with old Saturday-only schedule; no current price list. Remove 3 legacy prices; retain seasonal location and images."
+    }
+  ]
+}

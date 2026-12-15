@@ -1,0 +1,586 @@
+{
+  "batch": "G0/G1/G2-23",
+  "asOf": "2026-12-06",
+  "base": "9a2f7a384d98e026ec0a8fbe4bf37527a0ef8f8b",
+  "status": "staging_review",
+  "summary": {
+    "locations": 502,
+    "changed": 3,
+    "menu": 385,
+    "official": 109,
+    "unverified": 276,
+    "unverifiedPriced": 186,
+    "visitNotes": 98
+  },
+  "records": [
+    {
+      "index": 459,
+      "name": "茶匠 おくむら園",
+      "before": {
+        "name": "茶匠 おくむら園",
+        "coord": [
+          35.7709682,
+          139.7884297
+        ],
+        "dist": "東武スカイツリーライン西新井駅西口から徒歩約9分",
+        "desc": "奥村さんご夫妻は、ともに日本茶界で最も権威ある茶審査技術の有段者。お店を営むかたわら、日本茶インストラクターリーダー、日本茶アドバイザー専任講師として、地元の小・中学校で講習会を実施するなど多岐にわたって活動中。足立区界隈でも一目置かれるお茶を知りつくしたスペシャリストです。お店で扱うお茶は、古くから高級煎茶の産地として知られる静岡県森町をメインに、狭山、八女、鹿児島など、著名な生産地を網羅。各産地の個性を見極め、持ち味を活かしてブレンドした商品や、特定の農園で栽培された単一産地のものなど、常時25種ほどが揃います。店の奥の喫茶「遊葉茶房」では、バラエティ豊かな煎茶、玉露、ほうじ茶、玄米茶などを提供。お茶の淹れ方や知識を学べる日本茶講座も開催しています。初心者はもちろん、日頃から愛飲している人にも日本茶の奥深さやおいしさのヒントが見つかると定評があります。",
+        "tags": [
+          "all",
+          "cafe",
+          "shop",
+          "local_specialty",
+          "food"
+        ],
+        "image": "../images/観光地/茶匠 おくむら園.jpg",
+        "bestTime": "午後の喫茶時間",
+        "hours": "10:30〜18:30／遊葉茶房10:30〜18:30（LO18:00）",
+        "fee": "茶葉 540円〜",
+        "name_i18n": {
+          "ja": "茶匠 おくむら園",
+          "zh": "茶匠 奥村园",
+          "en": "Okmuraen",
+          "ko": "오쿠무라엔"
+        },
+        "desc_i18n": {
+          "ja": "奥村さんご夫妻は、ともに日本茶界で最も権威ある茶審査技術の有段者。お店を営むかたわら、日本茶インストラクターリーダー、日本茶アドバイザー専任講師として、地元の小・中学校で講習会を実施するなど多岐にわたって活動中。足立区界隈でも一目置かれるお茶を知りつくしたスペシャリストです。お店で扱うお茶は、古くから高級煎茶の産地として知られる静岡県森町をメインに、狭山、八女、鹿児島など、著名な生産地を網羅。各産地の個性を見極め、持ち味を活かしてブレンドした商品や、特定の農園で栽培された単一産地のものなど、常時25種ほどが揃います。店の奥の喫茶「遊葉茶房」では、バラエティ豊かな煎茶、玉露、ほうじ茶、玄米茶などを提供。お茶の淹れ方や知識を学べる日本茶講座も開催しています。初心者はもちろん、日頃から愛飲している人にも日本茶の奥深さやおいしさのヒントが見つかると定評があります。",
+          "zh": "奥村夫妇都是日本茶界最具权威的茶叶审评技术段位持有者。经营店铺之余，还作为日本茶讲师、顾问专任讲师，在本地中小学举办讲习会等，活动范围广泛，是在足立区一带也备受瞩目的懂茶专家。店里经营的是以自古作为高级煎茶产地而闻名的静冈县森町为主，涵盖狭山、八女、鹿儿岛等著名产地的茶。辨别各产地的个性、活用其特点调和的商品，以及特定茶园栽培的单产地茶等，常年备有约25种。店深处的茶室\"遊葉茶房\"提供种类丰富的煎茶、玉露、焙茶、玄米茶等。还举办能学习泡茶方法和知识的日本茶讲座。无论是初学者还是平时爱喝茶的人，都能从中发现日本茶的深邃与美味，广受好评。",
+          "en": "The Okumuras are both dan-holders of the most authoritative tea-tasting technique in the Japanese tea world. Beyond running the shop, they lecture widely as Japanese tea instructors and advisors, holding classes at local elementary and junior high schools — tea specialists respected even around Adachi. The teas they carry center on Shizuoka's Mori-machi, long famed for premium sencha, and cover celebrated regions including Sayama, Yabe and Kagoshima. Blends that discern each region's character and play to its strengths, single-origin teas from specific farms — about 25 kinds are always on hand. The tearoom \"Yuha Sabo\" at the back offers a rich range of sencha, gyokuro, hojicha and genmaicha, plus Japanese tea classes where you can learn brewing and knowledge. Both beginners and daily drinkers find hints of the depth and deliciousness of Japanese tea, by reputation.",
+          "ko": "오쿠무라 부부는 둘 다 일본차계에서 가장 권위 있는 차 심사 기술의 유단자예요. 가게를 운영하면서 일본차 강사, 일본차 어드바이저 전임 강사로 지역 초·중학교에서 강습회를 여는 등 다방면으로 활동 중. 아다치구 일대에서도 눈여겨보는 차를 꿰뚫는 스페셜리스트예요. 가게에서 다루는 차는 예로부터 고급 센차 산지로 알려진 시즈오카현 모리마치를 중심으로 사야마, 야베, 가고시마 등 유명 산지를 망라해요. 각 산지의 개성을 가려내 개성을 살려 블렌드한 상품, 특정 농원에서 재배한 단일 산지 것 등 상시 25종 정도가 갖춰져요. 가게 안쪽 다실 '유하사보'에서는 다채로운 센차, 교쿠로, 호지차, 현미차 등을 제공해요. 차 우리는 법과 지식을 배울 수 있는 일본차 강좌도 열고 있어요. 초보자는 물론 평소 즐겨 마시는 사람에게도 일본차의 깊이와 맛의 힌트를 찾을 수 있다고 정평이 나 있어요."
+        },
+        "hours_i18n": {
+          "ja": "10:30〜18:30／遊葉茶房10:30〜18:30（LO18:00）",
+          "zh": "10:30～18:30／游叶茶房10:30～18:30（最后点单18:00）",
+          "en": "10:30–18:30 / Yuha Tea Room 10:30–18:30 (L.O. 18:00)",
+          "ko": "10:30~18:30／유하 찻집 10:30~18:30(LO 18:00)"
+        },
+        "fee_i18n": {
+          "ja": "茶葉 540円〜",
+          "zh": "茶叶 540日元起",
+          "en": "Tea leaves from ¥540",
+          "ko": "차잎 540엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "午後の喫茶時間",
+          "zh": "午后品茶时光",
+          "en": "Afternoon tea time",
+          "ko": "오후 찻자리"
+        },
+        "address": "東京都足立区関原3-15-1",
+        "menu": [
+          {
+            "item": "粉茶 100g",
+            "price": "540円",
+            "cover": "../images/観光地/茶匠 おくむら園.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "番茶 100g",
+            "price": "1,500円",
+            "cover": "../images/観光地/茶匠 おくむら園.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "抹茶入り玄米茶（特）100g",
+            "price": "3,240円",
+            "cover": "../images/観光地/茶匠 おくむら園.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "粉茶 100g",
+            "zh": "粉茶 100g",
+            "en": "Konacha 100g",
+            "ko": "코나차 100g"
+          },
+          {
+            "ja": "番茶 100g",
+            "zh": "番茶 100g",
+            "en": "Bancha 100g",
+            "ko": "반차 100g"
+          },
+          {
+            "ja": "抹茶入り玄米茶（特）100g",
+            "zh": "抹茶玄米茶（特级）100g",
+            "en": "Matcha genmaicha (special) 100g",
+            "ko": "말차 현미차(특) 100g"
+          }
+        ]
+      },
+      "after": {
+        "name": "茶匠 おくむら園",
+        "coord": [
+          35.7709682,
+          139.7884297
+        ],
+        "dist": "東武スカイツリーライン西新井駅西口から徒歩約9分",
+        "desc": "奥村さんご夫妻は、ともに日本茶界で最も権威ある茶審査技術の有段者。お店を営むかたわら、日本茶インストラクターリーダー、日本茶アドバイザー専任講師として、地元の小・中学校で講習会を実施するなど多岐にわたって活動中。足立区界隈でも一目置かれるお茶を知りつくしたスペシャリストです。お店で扱うお茶は、古くから高級煎茶の産地として知られる静岡県森町をメインに、狭山、八女、鹿児島など、著名な生産地を網羅。各産地の個性を見極め、持ち味を活かしてブレンドした商品や、特定の農園で栽培された単一産地のものなど、常時25種ほどが揃います。店の奥の喫茶「遊葉茶房」では、バラエティ豊かな煎茶、玉露、ほうじ茶、玄米茶などを提供。お茶の淹れ方や知識を学べる日本茶講座も開催しています。初心者はもちろん、日頃から愛飲している人にも日本茶の奥深さやおいしさのヒントが見つかると定評があります。",
+        "tags": [
+          "all",
+          "cafe",
+          "shop",
+          "local_specialty",
+          "food"
+        ],
+        "image": "../images/観光地/茶匠 おくむら園.jpg",
+        "bestTime": "午後の喫茶時間",
+        "hours": "売店10:30～18:30／遊葉茶房10:30～18:30（L.O.18:00）／日曜休",
+        "name_i18n": {
+          "ja": "茶匠 おくむら園",
+          "zh": "茶匠 奥村园",
+          "en": "Okumuraen",
+          "ko": "오쿠무라엔"
+        },
+        "desc_i18n": {
+          "ja": "奥村さんご夫妻は、ともに日本茶界で最も権威ある茶審査技術の有段者。お店を営むかたわら、日本茶インストラクターリーダー、日本茶アドバイザー専任講師として、地元の小・中学校で講習会を実施するなど多岐にわたって活動中。足立区界隈でも一目置かれるお茶を知りつくしたスペシャリストです。お店で扱うお茶は、古くから高級煎茶の産地として知られる静岡県森町をメインに、狭山、八女、鹿児島など、著名な生産地を網羅。各産地の個性を見極め、持ち味を活かしてブレンドした商品や、特定の農園で栽培された単一産地のものなど、常時25種ほどが揃います。店の奥の喫茶「遊葉茶房」では、バラエティ豊かな煎茶、玉露、ほうじ茶、玄米茶などを提供。お茶の淹れ方や知識を学べる日本茶講座も開催しています。初心者はもちろん、日頃から愛飲している人にも日本茶の奥深さやおいしさのヒントが見つかると定評があります。",
+          "zh": "奥村夫妇都是日本茶界最具权威的茶叶审评技术段位持有者。经营店铺之余，还作为日本茶讲师、顾问专任讲师，在本地中小学举办讲习会等，活动范围广泛，是在足立区一带也备受瞩目的懂茶专家。店里经营的是以自古作为高级煎茶产地而闻名的静冈县森町为主，涵盖狭山、八女、鹿儿岛等著名产地的茶。辨别各产地的个性、活用其特点调和的商品，以及特定茶园栽培的单产地茶等，常年备有约25种。店深处的茶室\"遊葉茶房\"提供种类丰富的煎茶、玉露、焙茶、玄米茶等。还举办能学习泡茶方法和知识的日本茶讲座。无论是初学者还是平时爱喝茶的人，都能从中发现日本茶的深邃与美味，广受好评。",
+          "en": "The Okumuras are both dan-holders of the most authoritative tea-tasting technique in the Japanese tea world. Beyond running the shop, they lecture widely as Japanese tea instructors and advisors, holding classes at local elementary and junior high schools — tea specialists respected even around Adachi. The teas they carry center on Shizuoka's Mori-machi, long famed for premium sencha, and cover celebrated regions including Sayama, Yabe and Kagoshima. Blends that discern each region's character and play to its strengths, single-origin teas from specific farms — about 25 kinds are always on hand. The tearoom \"Yuha Sabo\" at the back offers a rich range of sencha, gyokuro, hojicha and genmaicha, plus Japanese tea classes where you can learn brewing and knowledge. Both beginners and daily drinkers find hints of the depth and deliciousness of Japanese tea, by reputation.",
+          "ko": "오쿠무라 부부는 둘 다 일본차계에서 가장 권위 있는 차 심사 기술의 유단자예요. 가게를 운영하면서 일본차 강사, 일본차 어드바이저 전임 강사로 지역 초·중학교에서 강습회를 여는 등 다방면으로 활동 중. 아다치구 일대에서도 눈여겨보는 차를 꿰뚫는 스페셜리스트예요. 가게에서 다루는 차는 예로부터 고급 센차 산지로 알려진 시즈오카현 모리마치를 중심으로 사야마, 야베, 가고시마 등 유명 산지를 망라해요. 각 산지의 개성을 가려내 개성을 살려 블렌드한 상품, 특정 농원에서 재배한 단일 산지 것 등 상시 25종 정도가 갖춰져요. 가게 안쪽 다실 '유하사보'에서는 다채로운 센차, 교쿠로, 호지차, 현미차 등을 제공해요. 차 우리는 법과 지식을 배울 수 있는 일본차 강좌도 열고 있어요. 초보자는 물론 평소 즐겨 마시는 사람에게도 일본차의 깊이와 맛의 힌트를 찾을 수 있다고 정평이 나 있어요."
+        },
+        "hours_i18n": {
+          "ja": "売店10:30～18:30／遊葉茶房10:30～18:30（L.O.18:00）／日曜休",
+          "zh": "商店10:30–18:30／游叶茶房10:30–18:30（最后点单18:00）／周日休息",
+          "en": "Shop 10:30–18:30 / Yuha Tea Room 10:30–18:30 (L.O. 18:00); closed Sun",
+          "ko": "매장 10:30~18:30 / 유하 찻집 10:30~18:30 (LO 18:00) / 일요일 휴무"
+        },
+        "bestTime_i18n": {
+          "ja": "午後の喫茶時間",
+          "zh": "午后品茶时光",
+          "en": "Afternoon tea time",
+          "ko": "오후 찻자리"
+        },
+        "address": "東京都足立区関原3-15-1",
+        "menu": [
+          {
+            "item": "粉茶 100g",
+            "price": "324円（オンライン価格）",
+            "cover": "../images/観光地/茶匠 おくむら園.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://chashou.stores.jp/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "番茶 100g",
+            "price": "324円（オンライン価格）",
+            "cover": "../images/観光地/茶匠 おくむら園.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://chashou.stores.jp/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "抹茶入り玄米茶（特）100g",
+            "cover": "../images/観光地/茶匠 おくむら園.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://chashou.stores.jp/items/6049b9826728be67c07bf38a",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "粉茶 100g",
+            "zh": "粉茶 100g",
+            "en": "Konacha 100g",
+            "ko": "코나차 100g"
+          },
+          {
+            "ja": "番茶 100g",
+            "zh": "番茶 100g",
+            "en": "Bancha 100g",
+            "ko": "반차 100g"
+          },
+          {
+            "ja": "抹茶入り玄米茶（特）100g",
+            "zh": "抹茶玄米茶（特级）100g",
+            "en": "Matcha genmaicha (special) 100g",
+            "ko": "말차 현미차(특) 100g"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "粉茶・番茶の価格は公式通販掲載価格。抹茶入り玄米茶（特）の価格は掲載時期により異なるため、店頭価格・在庫とあわせて確認。",
+            "i18n": {
+              "ja": "粉茶・番茶の価格は公式通販掲載価格。抹茶入り玄米茶（特）の価格は掲載時期により異なるため、店頭価格・在庫とあわせて確認。",
+              "zh": "粉茶、番茶为官方网店标价；特级抹茶玄米茶不同时间的页面报价不一致，请到店确认价格及库存。",
+              "en": "Konacha and bancha prices are official online listings. Special matcha genmaicha prices vary between snapshots; confirm counter prices and stock.",
+              "ko": "분차·반차는 공식 온라인 가격이며 특급 말차 현미차는 게시 시점별 가격이 달라 매장 가격과 재고를 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.okumuraen.com/about.html",
+        "https://chashou.stores.jp/",
+        "https://chashou.stores.jp/items",
+        "https://chashou.stores.jp/items/6049b9826728be67c07bf38a"
+      ],
+      "reason": "Official linked online shop distinguishes regular konacha ¥324 from premium ¥540 and bancha ¥324; matcha genmaicha special product page older cache ¥540 versus newer index ¥588, so verify identity only, do not assert current price. Online prices are not counter prices. Official store Sunday closure."
+    },
+    {
+      "index": 214,
+      "name": "gonno bakery market",
+      "before": {
+        "name": "gonno bakery market",
+        "coord": [
+          35.65995940552615,
+          139.8635324693438
+        ],
+        "dist": "東西線 葛西駅 徒歩15分",
+        "desc": "葛西の住宅街にあるかわいいパン屋。テラス席でカフェも楽しめ、眼鏡の食パンがTVCM出演。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/gonno bakery market.jpg",
+        "hours": {
+          "ja": "8:00～16:00（月・火曜休）",
+          "zh": "8:00–16:00（周一、二休）",
+          "en": "8:00–16:00 (closed Mon, Tue)",
+          "ko": "8:00~16:00 (월·화 휴무)"
+        },
+        "fee": "パン 180円〜",
+        "name_i18n": {
+          "ja": "gonno bakery market",
+          "zh": "gonno bakery market",
+          "en": "gonno bakery market",
+          "ko": "곤노 베이커리 마켓"
+        },
+        "desc_i18n": {
+          "ja": "葛西の住宅街にあるかわいいパン屋。テラス席でカフェも楽しめ、眼鏡の食パンがTVCM出演。",
+          "zh": "葛西住宅区可爱面包店，露台可享咖啡，戴眼镜的吐司曾上电视广告。",
+          "en": "A cute bakery in a Kasai residential neighborhood with terrace café; its glasses-wearing toast starred in a TV CM.",
+          "ko": "카사이 주택가에 있는 귀여운 빵집. 테라스에서 카페도 즐기며, 안경 쓴 식빵이 TV CM 출연."
+        },
+        "hours_i18n": {
+          "ja": "8:00～16:00（月・火曜休）",
+          "zh": "8:00–16:00（周一、二休）",
+          "en": "8:00–16:00 (closed Mon, Tue)",
+          "ko": "8:00~16:00 (월·화 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "パン 180円〜",
+          "zh": "面包 180日元起",
+          "en": "Bread from ¥180",
+          "ko": "빵 180엔~"
+        },
+        "address": "東京都江戸川区西葛西7-29-10",
+        "menu": [
+          {
+            "item": "チョコタルト",
+            "price": "180円",
+            "img": "../images/料理/gonno bakery market_0_チョコタルト.jpg"
+          },
+          {
+            "item": "クリームパン",
+            "price": "200円",
+            "img": "../images/料理/gonno bakery market_1_クリームパン.jpg"
+          },
+          {
+            "item": "パンの盛り合わせ",
+            "price": "250円",
+            "img": "../images/料理/gonno bakery market_2_パンの盛り合わせ.jpg"
+          },
+          {
+            "item": "フレッシュトマトとバジルのピッツァ",
+            "price": "950円",
+            "img": "../images/料理/gonno bakery market_3_フレッシュトマトとバジルのピッツァ.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "チョコタルト",
+            "zh": "巧克力挞",
+            "en": "Chocolate tart",
+            "ko": "초코 타르트"
+          },
+          {
+            "ja": "クリームパン",
+            "zh": "奶油面包",
+            "en": "Cream bun",
+            "ko": "크림빵"
+          },
+          {
+            "ja": "パンの盛り合わせ",
+            "zh": "面包拼盘",
+            "en": "Bread assortment",
+            "ko": "빵 모둠"
+          },
+          {
+            "ja": "フレッシュトマトとバジルのピッツァ",
+            "zh": "鲜番茄罗勒披萨",
+            "en": "Fresh tomato & basil pizza",
+            "ko": "신선한 토마토와 바질 피자"
+          }
+        ]
+      },
+      "after": {
+        "name": "gonno bakery market",
+        "coord": [
+          35.65995940552615,
+          139.8635324693438
+        ],
+        "dist": "東京メトロ東西線 西葛西駅 徒歩約15分",
+        "desc": "葛西の住宅街にあるかわいいパン屋。テラス席でカフェも楽しめ、眼鏡の食パンがTVCM出演。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/gonno bakery market.jpg",
+        "hours": {
+          "ja": "8:00～16:00（L.O.15:00）／月・火曜休（木曜は要確認）",
+          "zh": "8:00–16:00（最后点单15:00）／周一、二休息（周四需确认）",
+          "en": "8:00–16:00 (L.O. 15:00); closed Mon/Tue; check Thu",
+          "ko": "8:00~16:00 (LO 15:00) / 월·화 휴무(목요일 확인 필요)"
+        },
+        "name_i18n": {
+          "ja": "gonno bakery market",
+          "zh": "gonno bakery market",
+          "en": "gonno bakery market",
+          "ko": "곤노 베이커리 마켓"
+        },
+        "desc_i18n": {
+          "ja": "葛西の住宅街にあるかわいいパン屋。テラス席でカフェも楽しめ、眼鏡の食パンがTVCM出演。",
+          "zh": "葛西住宅区可爱面包店，露台可享咖啡，戴眼镜的吐司曾上电视广告。",
+          "en": "A cute bakery in a Kasai residential neighborhood with terrace café; its glasses-wearing toast starred in a TV CM.",
+          "ko": "카사이 주택가에 있는 귀여운 빵집. 테라스에서 카페도 즐기며, 안경 쓴 식빵이 TV CM 출연."
+        },
+        "hours_i18n": {
+          "ja": "8:00～16:00（L.O.15:00）／月・火曜休（木曜は要確認）",
+          "zh": "8:00–16:00（最后点单15:00）／周一、二休息（周四需确认）",
+          "en": "8:00–16:00 (L.O. 15:00); closed Mon/Tue; check Thu",
+          "ko": "8:00~16:00 (LO 15:00) / 월·화 휴무(목요일 확인 필요)"
+        },
+        "address": "東京都江戸川区西葛西7-29-10",
+        "menu": [
+          {
+            "item": "チョコタルト",
+            "img": "../images/料理/gonno bakery market_0_チョコタルト.jpg"
+          },
+          {
+            "item": "クリームパン",
+            "img": "../images/料理/gonno bakery market_1_クリームパン.jpg"
+          },
+          {
+            "item": "パンの盛り合わせ",
+            "img": "../images/料理/gonno bakery market_2_パンの盛り合わせ.jpg"
+          },
+          {
+            "item": "フレッシュトマトとバジルのピッツァ",
+            "img": "../images/料理/gonno bakery market_3_フレッシュトマトとバジルのピッツァ.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "チョコタルト",
+            "zh": "巧克力挞",
+            "en": "Chocolate tart",
+            "ko": "초코 타르트"
+          },
+          {
+            "ja": "クリームパン",
+            "zh": "奶油面包",
+            "en": "Cream bun",
+            "ko": "크림빵"
+          },
+          {
+            "ja": "パンの盛り合わせ",
+            "zh": "面包拼盘",
+            "en": "Bread assortment",
+            "ko": "빵 모둠"
+          },
+          {
+            "ja": "フレッシュトマトとバジルのピッツァ",
+            "zh": "鲜番茄罗勒披萨",
+            "en": "Fresh tomato & basil pizza",
+            "ko": "신선한 토마토와 바질 피자"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "定休日の掲載に相違があるため、木曜の営業と商品の価格・在庫を事前に確認。売り切れの場合あり。",
+            "i18n": {
+              "ja": "定休日の掲載に相違があるため、木曜の営業と商品の価格・在庫を事前に確認。売り切れの場合あり。",
+              "zh": "休息日资料存在差异，请提前确认周四营业及商品价格、库存；可能售罄。",
+              "en": "Published closing days conflict; confirm Thursday opening, prices and stock before visiting. Items may sell out.",
+              "ko": "휴무일 안내가 달라 목요일 영업, 상품 가격 및 재고를 방문 전 확인. 품절될 수 있음."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://gonno-bakery.com/nishikasai/",
+        "https://tabelog.com/tokyo/A1313/A131305/13226611/dtlmenu/",
+        "https://www.baychiba.info/blog/news/91742/"
+      ],
+      "reason": "Official store page confirms Nishi-Kasai branch, 8–16 and LO15; official information says Mon/Tue closed while embedded account snapshot also lists Thu. Preserve uncertainty and remove unverified old prices; Tabelog legacy dinner menu inconsistent with current hours. Correct wrong station name using address and published access."
+    },
+    {
+      "index": 162,
+      "name": "めぐろ三ツ星食堂",
+      "before": {
+        "name": "めぐろ三ツ星食堂",
+        "coord": [
+          35.633831,
+          139.719028
+        ],
+        "dist": "JR山手線目黒駅 徒歩4分 / 南北線目黒駅 徒歩4分",
+        "desc": "目黒駅近くの昭和レトロな洋食店。ふわとろオムライスが名物で、観葉植物が並ぶ木造の店先が目印。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "hours": "火-金 11:30-14:30/18:00-21:30、土 11:30-14:30（月・日・祝定休）",
+        "fee": "オムライス 1,500円〜",
+        "name_i18n": {
+          "ja": "めぐろ三ツ星食堂",
+          "zh": "目黑三星食堂",
+          "en": "Meguro Mitsuboshi Shokudo",
+          "ko": "메구로 미츠보시 식당"
+        },
+        "desc_i18n": {
+          "ja": "目黒駅近くの昭和レトロな洋食店。ふわとろオムライスが名物で、観葉植物が並ぶ木造の店先が目印。",
+          "zh": "目黑站附近的昭和复古西餐店。招牌是松软嫩滑的蛋包饭，店门口摆放绿植的木造门面是其标志。",
+          "en": "Showa-retro Western restaurant near Meguro Station. Famous for fluffy omelette rice, marked by a wooden storefront lined with plants.",
+          "ko": "메구로역 근처 쇼와 레트로 양식당. 부드러운 오므라이스가 명물이며 식물이 늘어선 목조 점포가 랜드마크."
+        },
+        "hours_i18n": {
+          "ja": "火-金 11:30-14:30/18:00-21:30、土 11:30-14:30（月・日・祝定休）",
+          "zh": "周二至周五 11:30-14:30/18:00-21:30、周六 11:30-14:30（周一・周日・节假日休息）",
+          "en": "Tue-Fri 11:30-14:30/18:00-21:30, Sat 11:30-14:30 (closed Mon, Sun, holidays)",
+          "ko": "화-금 11:30-14:30/18:00-21:30、토 11:30-14:30（월·일·공휴일 휴무）"
+        },
+        "fee_i18n": {
+          "ja": "オムライス 1,500円〜",
+          "zh": "蛋包饭 1,500日元起",
+          "en": "From ¥1,500 (Omurice)",
+          "ko": "오므라이스 1,500엔~"
+        },
+        "image": "../images/観光地/めぐろ三ツ星食堂.jpg",
+        "address": "東京都品川区上大崎3-4-6",
+        "menu": [
+          {
+            "item": "お正油オムライス",
+            "price": "1,500円",
+            "img": "../images/料理/めぐろ三ツ星食堂_90_お正油オムライス.webp"
+          },
+          {
+            "item": "オムエビカレー",
+            "price": "1,100円",
+            "img": "../images/料理/めぐろ三ツ星食堂_91_オムエビカレー.webp"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "お正油オムライス",
+            "zh": "酱油蛋包饭（招牌）",
+            "en": "Shoyu Omurice (signature)",
+            "ko": "쇼유 오므라이스(시그니처)"
+          },
+          {
+            "ja": "オムエビカレー",
+            "zh": "虾仁蛋包咖喱",
+            "en": "Omurice Shrimp Curry",
+            "ko": "오무라이스 새우 카레"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "現金のみ（CASH ONLY）",
+            "i18n": {
+              "ja": "現金のみ（CASH ONLY）",
+              "zh": "仅收现金",
+              "en": "Cash only",
+              "ko": "현금만 가능"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "めぐろ三ツ星食堂",
+        "coord": [
+          35.633831,
+          139.719028
+        ],
+        "dist": "JR山手線目黒駅 徒歩4分 / 南北線目黒駅 徒歩4分",
+        "desc": "目黒駅近くの昭和レトロな洋食店。ふわとろオムライスが名物で、観葉植物が並ぶ木造の店先が目印。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "hours": "火～土11:30～14:30（L.O.14:00）、火・木・金18:00～21:30（L.O.21:00）／月・日・祝休",
+        "name_i18n": {
+          "ja": "めぐろ三ツ星食堂",
+          "zh": "目黑三星食堂",
+          "en": "Meguro Mitsuboshi Shokudo",
+          "ko": "메구로 미츠보시 식당"
+        },
+        "desc_i18n": {
+          "ja": "目黒駅近くの昭和レトロな洋食店。ふわとろオムライスが名物で、観葉植物が並ぶ木造の店先が目印。",
+          "zh": "目黑站附近的昭和复古西餐店。招牌是松软嫩滑的蛋包饭，店门口摆放绿植的木造门面是其标志。",
+          "en": "Showa-retro Western restaurant near Meguro Station. Famous for fluffy omelette rice, marked by a wooden storefront lined with plants.",
+          "ko": "메구로역 근처 쇼와 레트로 양식당. 부드러운 오므라이스가 명물이며 식물이 늘어선 목조 점포가 랜드마크."
+        },
+        "hours_i18n": {
+          "ja": "火～土11:30～14:30（L.O.14:00）、火・木・金18:00～21:30（L.O.21:00）／月・日・祝休",
+          "zh": "周二至周六11:30–14:30（最后点单14:00），周二、四、五18:00–21:30（最后点单21:00）；周一、日及节假日休息",
+          "en": "Tue–Sat 11:30–14:30 (L.O.14:00); Tue/Thu/Fri 18:00–21:30 (L.O.21:00); closed Mon, Sun and holidays",
+          "ko": "화~토 11:30~14:30 (LO 14:00), 화·목·금 18:00~21:30 (LO 21:00) / 월·일·공휴일 휴무"
+        },
+        "image": "../images/観光地/めぐろ三ツ星食堂.jpg",
+        "address": "東京都品川区上大崎3-4-6",
+        "menu": [
+          {
+            "item": "お正油オムライス",
+            "img": "../images/料理/めぐろ三ツ星食堂_90_お正油オムライス.webp"
+          },
+          {
+            "item": "オムエビカレー",
+            "img": "../images/料理/めぐろ三ツ星食堂_91_オムエビカレー.webp"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "お正油オムライス",
+            "zh": "酱油蛋包饭（招牌）",
+            "en": "Shoyu Omurice (signature)",
+            "ko": "쇼유 오므라이스(시그니처)"
+          },
+          {
+            "ja": "オムエビカレー",
+            "zh": "虾仁蛋包咖喱",
+            "en": "Omurice Shrimp Curry",
+            "ko": "오무라이스 새우 카레"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "現金のみ（CASH ONLY）",
+            "i18n": {
+              "ja": "現金のみ（CASH ONLY）",
+              "zh": "仅收现金",
+              "en": "Cash only",
+              "ko": "현금만 가능"
+            }
+          },
+          {
+            "text": "ランチのオムライスは曜日替わり。メニュー・価格・営業時間は来店前に確認。",
+            "i18n": {
+              "ja": "ランチのオムライスは曜日替わり。メニュー・価格・営業時間は来店前に確認。",
+              "zh": "午餐蛋包饭按星期轮换，请到访前确认菜单、价格和营业时间。",
+              "en": "Lunch omurice varies by day; confirm menu, prices and hours before visiting.",
+              "ko": "점심 오므라이스는 요일별로 달라 메뉴·가격·영업시간을 방문 전 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://media.jreast.co.jp/articles/1231",
+        "https://tabelog.com/tokyo/A1316/A131601/13013942/",
+        "https://retty.me/area/PRE13/ARE13/SUB704/100000023608/menu/"
+      ],
+      "reason": "JR East article updated June 20 2026 documents size-specific lunch prices, not an undifferentiated present price; restaurant-managed current menu not confirmed. Remove both stale prices and duplicate fee, retain cash-only note. Public directory distinguishes Wed/Sat lunch-only and last-order times; confirm changes before visit."
+    }
+  ]
+}

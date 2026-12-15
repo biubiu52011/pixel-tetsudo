@@ -1,0 +1,332 @@
+{
+  "batch": "G0/G1/G2-55",
+  "asOf": "2026-12-07",
+  "base": "c8686b0c542564c69ec49346c59ca3f34ab8c238",
+  "status": "staging_review",
+  "summary": {
+    "locations": 496,
+    "changed": 2,
+    "menu": 367,
+    "official": 166,
+    "unverified": 201,
+    "unverifiedPriced": 17,
+    "visitNotes": 162
+  },
+  "records": [
+    {
+      "index": 353,
+      "name": "GINZA HAKKO 木の香（きのか）",
+      "before": {
+        "name": "GINZA HAKKO 木の香（きのか）",
+        "coord": [
+          35.668629,
+          139.763556
+        ],
+        "dist": "東銀座駅 徒歩8分",
+        "desc": "東銀座近くの木のコンセプトショップ。電熱ペンで木に絵を描くウッドバーニングや、マトリョーシカ作りを体験できる。",
+        "tags": [
+          "all",
+          "shopping",
+          "play"
+        ],
+        "image": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
+        "hours": "11:00～18:00（不定休）／B1Fは催事により異なる",
+        "name_i18n": {
+          "ja": "GINZA HAKKO 木の香",
+          "zh": "GINZA HAKKO 木之香",
+          "en": "GINZA HAKKO Kinoka",
+          "ko": "긴za 하코 키노카"
+        },
+        "desc_i18n": {
+          "ja": "東銀座近くの木のコンセプトショップ。電熱ペンで木に絵を描くウッドバーニングや、マトリョーシカ作りを体験できる。",
+          "zh": "东银座附近的木制概念店，可体验用电热笔在木头上作画的烙画与俄罗斯套娃制作。",
+          "en": "A wood-themed shop near Higashi-Ginza offering wood-burning and matryoshka doll workshops.",
+          "ko": "히가시긴자 인근 나무 컨셉숍. 전열펜으로 나무에 그림을 그리는 우드버닝과 마트료시카 만들기를 체험한다."
+        },
+        "hours_i18n": {
+          "ja": "11:00～18:00（不定休）／B1Fは催事により異なる",
+          "zh": "11:00–18:00（不定期休息）／地下1层随活动而异",
+          "en": "11:00–18:00 (irregular closing days); B1 hours vary by event",
+          "ko": "11:00~18:00(부정기 휴무) / 지하 1층은 행사에 따라 다름"
+        },
+        "address": "東京都中央区銀座7-10-5",
+        "menu": [
+          {
+            "item": "こけし絵付け体験",
+            "cover": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "マトリョーシカ",
+            "cover": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://kinoka.woodburning.jp/",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "こけし絵付け体験",
+            "zh": "木偶彩绘体验",
+            "en": "Kokeshi painting experience",
+            "ko": "코케시 그림 그리기 체험"
+          },
+          {
+            "ja": "マトリョーシカ",
+            "zh": "俄罗斯套娃",
+            "en": "Matryoshka doll",
+            "ko": "마트료시카"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "絵付けなどの単発教室は不定期開催。開催日・参加費・予約条件は事前確認。",
+            "i18n": {
+              "ja": "絵付けなどの単発教室は不定期開催。開催日・参加費・予約条件は事前確認。",
+              "zh": "彩绘等单次课程不定期举办，需提前确认日期、费用及预约条件。",
+              "en": "One-off painting workshops are held periodically; confirm dates, fees and reservation requirements in advance.",
+              "ko": "그림 그리기 등 일회성 수업은 부정기 개최. 일정·참가비·예약 조건 사전 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://kinoka.woodburning.jp/diary/246771",
+        "https://kinoka.woodburning.jp/about",
+        "https://www.ginza-web.com/detail/118/news/instagram-21087.html"
+      ],
+      "reason": "Official indexed event announcement confirms a past occasional workshop, not ongoing availability; direct event page could not be opened, so no specific workshop date or fee asserted. Official shop page verifies address, floors, exits and hours. Corrected Korean name typo.",
+      "after": {
+        "name": "GINZA HAKKO 木の香（きのか）",
+        "coord": [
+          35.668629,
+          139.763556
+        ],
+        "dist": "銀座駅 A3出口 徒歩5分／東銀座駅 A1出口 徒歩8分",
+        "desc": "東銀座近くの木のコンセプトショップ。電熱ペンで木に絵を描くウッドバーニングや、マトリョーシカ作りを体験できる。",
+        "tags": [
+          "all",
+          "shopping",
+          "play"
+        ],
+        "image": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
+        "hours": "11:00～18:00（不定休）／B1Fは催事により異なる",
+        "name_i18n": {
+          "ja": "GINZA HAKKO 木の香",
+          "zh": "GINZA HAKKO 木之香",
+          "en": "GINZA HAKKO Kinoka",
+          "ko": "긴자 하코 키노카"
+        },
+        "desc_i18n": {
+          "ja": "東銀座近くの木のコンセプトショップ。電熱ペンで木に絵を描くウッドバーニングや、マトリョーシカ作りを体験できる。",
+          "zh": "东银座附近的木制概念店，可体验用电热笔在木头上作画的烙画与俄罗斯套娃制作。",
+          "en": "A wood-themed shop near Higashi-Ginza offering wood-burning and matryoshka doll workshops.",
+          "ko": "히가시긴자 인근 나무 컨셉숍. 전열펜으로 나무에 그림을 그리는 우드버닝과 마트료시카 만들기를 체험한다."
+        },
+        "hours_i18n": {
+          "ja": "11:00～18:00（不定休）／B1Fは催事により異なる",
+          "zh": "11:00–18:00（不定期休息）／地下1层随活动而异",
+          "en": "11:00–18:00 (irregular closing days); B1 hours vary by event",
+          "ko": "11:00~18:00(부정기 휴무) / 지하 1층은 행사에 따라 다름"
+        },
+        "address": "東京都中央区銀座7-10-5 ランディック第3銀座ビル1F・B1F",
+        "menu": [
+          {
+            "item": "こけし絵付け体験（不定期）",
+            "cover": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://kinoka.woodburning.jp/diary/246771",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "マトリョーシカ",
+            "cover": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://kinoka.woodburning.jp/",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "こけし絵付け体験（不定期）",
+            "zh": "木偶彩绘体验（不定期）",
+            "en": "Kokeshi painting workshop (occasional)",
+            "ko": "코케시 채색 체험(부정기)"
+          },
+          {
+            "ja": "マトリョーシカ",
+            "zh": "俄罗斯套娃",
+            "en": "Matryoshka doll",
+            "ko": "마트료시카"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "こけし絵付けは不定期開催。2026年9月22～27日の展示企画で絵付け体験が案内されたが、次回開催日・参加費は未確認。常設体験ではなく、予約条件を事前確認。1Fは店舗、B1Fはギャラリーで催事により営業時間が異なる。",
+            "i18n": {
+              "ja": "こけし絵付けは不定期開催。2026年9月22～27日の展示企画で絵付け体験が案内されたが、次回開催日・参加費は未確認。常設体験ではなく、予約条件を事前確認。1Fは店舗、B1Fはギャラリーで催事により営業時間が異なる。",
+              "zh": "木偶彩绘不定期举办。官方2026年9月22日至27日展览曾公告彩绘体验，但下一次举办日期及费用未确认。并非常设体验，请提前确认预约条件。1楼为商店，地下1层为展览空间，营业时间随活动而异。",
+              "en": "Kokeshi painting is an occasional workshop. An exhibition scheduled for September 22–27, 2026 advertised a painting workshop; the next date and fee are unconfirmed. It is not a standing activity; check booking conditions in advance. The shop is on 1F and gallery on B1F, where hours vary by event.",
+              "ko": "코케시 채색은 부정기 개최. 2026년 9월 22~27일 전시 기획에서 채색 체험을 안내했으나 다음 일정과 참가비는 미확인. 상설 체험이 아니므로 예약 조건을 사전 확인. 1층은 매장, 지하 1층은 갤러리로 행사에 따라 운영 시간이 다르다."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 359,
+      "name": "銀座 尚呼（なおこ）",
+      "before": {
+        "name": "銀座 尚呼（なおこ）",
+        "coord": [
+          35.673814,
+          139.7715
+        ],
+        "dist": "銀座一丁目駅から徒歩約2分",
+        "desc": "彫金・七宝・蒔絵などの伝統技術を扱う銀座の工房。彫金教室やシルバーリング制作体験、ブライダルジュエリーを提供する。",
+        "tags": [
+          "all",
+          "shopping",
+          "history"
+        ],
+        "image": "../images/観光地/銀座 尚呼（なおこ）.jpg",
+        "hours": "10:00～18:00／火曜休",
+        "name_i18n": {
+          "ja": "呼 銀座",
+          "zh": "呼 银座",
+          "en": "Kou Ginza",
+          "ko": "코 긴자"
+        },
+        "desc_i18n": {
+          "ja": "彫金・七宝・蒔絵などの伝統技術を扱う銀座の工房。彫金教室やシルバーリング制作体験、ブライダルジュエリーを提供する。",
+          "zh": "银座传统金工工房，涉及雕金、七宝及莳绘等工艺，提供金工课程、银戒指制作体验和婚礼首饰。",
+          "en": "A Ginza workshop specializing in traditional metalwork, cloisonné and maki-e, offering classes, silver ring workshops and bridal jewelry.",
+          "ko": "조금·칠보·마키에 등 전통 기술을 다루는 긴자 공방. 금속공예 수업, 실버 반지 체험, 웨딩 주얼리를 제공한다."
+        },
+        "hours_i18n": {
+          "ja": "10:00～18:00／火曜休",
+          "zh": "10:00–18:00／周二休息",
+          "en": "10:00–18:00 / Closed Tue",
+          "ko": "10:00~18:00 / 화요일 휴무"
+        },
+        "address": "東京都中央区銀座1-18-6 井門銀座一丁目ビル B1階",
+        "menu": [
+          {
+            "item": "オーダーメイドリング",
+            "cover": "../images/観光地/銀座 尚呼（なおこ）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "シルバーリング制作体験（1個）",
+            "price": "6,600円",
+            "cover": "../images/観光地/銀座 尚呼（なおこ）.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://www.metalhearts.jp/trial",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "オーダーメイドリング",
+            "zh": "定制戒指",
+            "en": "Custom-made ring",
+            "ko": "오더메이드 링"
+          },
+          {
+            "ja": "シルバーリング制作体験（1個）",
+            "zh": "银戒指制作体验（1枚）",
+            "en": "Silver ring workshop (one ring)",
+            "ko": "실버 반지 제작 체험(1개)"
+          }
+        ]
+      },
+      "sources": [
+        "https://www.metalhearts.jp/bridal"
+      ],
+      "reason": "Official bridal page confirms custom wedding rings, address, opening hours and recommended advance appointment. No fixed price verified. Existing workshop price/source unchanged.",
+      "after": {
+        "name": "銀座 尚呼（なおこ）",
+        "coord": [
+          35.673814,
+          139.7715
+        ],
+        "dist": "銀座一丁目駅から徒歩約2分",
+        "desc": "彫金・七宝・蒔絵などの伝統技術を扱う銀座の工房。彫金教室やシルバーリング制作体験、ブライダルジュエリーを提供する。",
+        "tags": [
+          "all",
+          "shopping",
+          "history"
+        ],
+        "image": "../images/観光地/銀座 尚呼（なおこ）.jpg",
+        "hours": "10:00～18:00／火曜休",
+        "name_i18n": {
+          "ja": "呼 銀座",
+          "zh": "呼 银座",
+          "en": "Kou Ginza",
+          "ko": "코 긴자"
+        },
+        "desc_i18n": {
+          "ja": "彫金・七宝・蒔絵などの伝統技術を扱う銀座の工房。彫金教室やシルバーリング制作体験、ブライダルジュエリーを提供する。",
+          "zh": "银座传统金工工房，涉及雕金、七宝及莳绘等工艺，提供金工课程、银戒指制作体验和婚礼首饰。",
+          "en": "A Ginza workshop specializing in traditional metalwork, cloisonné and maki-e, offering classes, silver ring workshops and bridal jewelry.",
+          "ko": "조금·칠보·마키에 등 전통 기술을 다루는 긴자 공방. 금속공예 수업, 실버 반지 체험, 웨딩 주얼리를 제공한다."
+        },
+        "hours_i18n": {
+          "ja": "10:00～18:00／火曜休",
+          "zh": "10:00–18:00／周二休息",
+          "en": "10:00–18:00 / Closed Tue",
+          "ko": "10:00~18:00 / 화요일 휴무"
+        },
+        "address": "東京都中央区銀座1-18-6 井門銀座一丁目ビル B1階",
+        "menu": [
+          {
+            "item": "オーダーメイドリング",
+            "cover": "../images/観光地/銀座 尚呼（なおこ）.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://www.metalhearts.jp/bridal",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "シルバーリング制作体験（1個）",
+            "price": "6,600円",
+            "cover": "../images/観光地/銀座 尚呼（なおこ）.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://www.metalhearts.jp/trial",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "オーダーメイドリング",
+            "zh": "定制戒指",
+            "en": "Custom-made ring",
+            "ko": "오더메이드 링"
+          },
+          {
+            "ja": "シルバーリング制作体験（1個）",
+            "zh": "银戒指制作体验（1枚）",
+            "en": "Silver ring workshop (one ring)",
+            "ko": "실버 반지 제작 체험(1개)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "オーダーメイドの結婚指輪はデザインや予算を相談して制作する。来店前の予約を推奨。定額の販売価格は確認できない。制作体験とは別のサービスで、納期・見積もりは個別に確認。",
+            "i18n": {
+              "ja": "オーダーメイドの結婚指輪はデザインや予算を相談して制作する。来店前の予約を推奨。定額の販売価格は確認できない。制作体験とは別のサービスで、納期・見積もりは個別に確認。",
+              "zh": "定制结婚戒指根据设计和预算商议制作，建议到访前预约。未确认统一售价。这与戒指制作体验属于不同服务，交付时间和报价请单独确认。",
+              "en": "Custom wedding rings are designed after discussing preferences and budget. Advance appointments are recommended. No fixed price was verified. This is separate from the ring-making workshop; confirm quotations and lead times individually.",
+              "ko": "맞춤 결혼반지는 디자인과 예산을 상담해 제작한다. 방문 전 예약을 권장한다. 정해진 판매가는 미확인. 반지 제작 체험과 별도 서비스이며 견적과 제작 기간은 개별 확인."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "batch": "G0/G1/G2-48",
+  "asOf": "2026-12-06",
+  "base": "5d0c6159aaac74eab58bc8f5121046f6d11f9b89",
+  "status": "staging_review",
+  "summary": {
+    "locations": 497,
+    "changed": 2,
+    "menu": 371,
+    "official": 149,
+    "unverified": 222,
+    "unverifiedPriced": 17,
+    "visitNotes": 158
+  },
+  "records": [
+    {
+      "index": 159,
+      "name": "銀座木村家本店",
+      "before": {
+        "name": "銀座木村家本店",
+        "coord": [
+          35.6724,
+          139.7654
+        ],
+        "dist": "銀座線・日比谷線・丸ノ内線銀座駅 徒歩1分",
+        "desc": "1869年創業、あんぱん発祥の店。銀座4丁目交差点に建つ老舗で、酒種あんぱんは今も変わらぬ味。",
+        "tags": [
+          "all",
+          "shopping",
+          "food",
+          "history"
+        ],
+        "hours": "本店売場10:00～20:00／2階喫茶・レストランは各階の公式案内を確認",
+        "name_i18n": {
+          "ja": "銀座木村家本店",
+          "zh": "银座木村家总店",
+          "en": "Ginza Kimuraya Main Store",
+          "ko": "긴자 키무라야 본점"
+        },
+        "desc_i18n": {
+          "ja": "1869年創業、あんぱん発祥の店。銀座4丁目交差点に建つ老舗で、酒種あんぱんは今も変わらぬ味。",
+          "zh": "1869年创业、红豆面包发源的老店，位于银座四丁目路口。",
+          "en": "Founded 1869, birthplace of anpan, standing at the Ginza 4-chome crossing.",
+          "ko": "1869년 창업, 앙팡 발상지의 노포. 긴자 4초메 교차로에 위치."
+        },
+        "hours_i18n": {
+          "ja": "本店売場10:00～20:00／2階喫茶・レストランは各階の公式案内を確認",
+          "zh": "本店卖场10:00–20:00／2楼咖啡厅及餐厅请查各楼层官网",
+          "en": "Main shop 10:00–20:00; check official hours for the 2F cafe and restaurants",
+          "ko": "본점 매장 10:00~20:00／2층 카페 및 식당은 층별 공식 안내 확인"
+        },
+        "image": "../images/観光地/銀座木村家本店.jpg",
+        "address": "東京都中央区銀座4-5-7",
+        "menu": [
+          {
+            "item": "桜あんぱん",
+            "img": "../images/料理/銀座木村家本店_90_桜あんぱん.jpg"
+          },
+          {
+            "item": "酒種チーズクリーム",
+            "img": "../images/料理/銀座木村家本店_91_酒種チーズクリーム.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "桜あんぱん",
+            "zh": "樱花豆沙包",
+            "en": "Sakura anpan",
+            "ko": "사쿠라 앙빵"
+          },
+          {
+            "ja": "酒種チーズクリーム",
+            "zh": "酒种芝士奶油包",
+            "en": "Sakadane cheese cream",
+            "ko": "사카다네 치즈크림"
+          }
+        ]
+      },
+      "sources": [
+        "https://www.kimuraya-sohonten.co.jp/collections/ginza_store_items/detail/1",
+        "https://www.kimuraya-sohonten.co.jp/collections/ginza_store_items/detail/6",
+        "https://www.kimuraya-sohonten.co.jp/shoplist/detail/29",
+        "https://www.kimuraya-sohonten.co.jp/faq",
+        "https://tabelog.com/tokyo/A1301/A130101/13002417/"
+      ],
+      "reason": "Official branch product detail pages confirm two identities but not prices. Official FAQ confirms 2026-04-04 first-floor rebrand; preserve existing building-level identity since upper-floor restaurants still use Ginza Kimuraya name. Branch page confirms 10–20; store-managed listing confirms A9, holidays and takeaway. No external URL in visitor-facing note.",
+      "after": {
+        "name": "銀座木村家本店",
+        "coord": [
+          35.6724,
+          139.7654
+        ],
+        "dist": "銀座線・日比谷線・丸ノ内線銀座駅 徒歩1分",
+        "desc": "1869年創業、あんぱん発祥の店。銀座4丁目交差点に建つ老舗で、酒種あんぱんは今も変わらぬ味。",
+        "tags": [
+          "all",
+          "shopping",
+          "food",
+          "history"
+        ],
+        "hours": "本店売場10:00～20:00／2階喫茶・レストランは各階の公式案内を確認",
+        "name_i18n": {
+          "ja": "銀座木村家本店",
+          "zh": "银座木村家总店",
+          "en": "Ginza Kimuraya Main Store",
+          "ko": "긴자 키무라야 본점"
+        },
+        "desc_i18n": {
+          "ja": "1869年創業、あんぱん発祥の店。銀座4丁目交差点に建つ老舗で、酒種あんぱんは今も変わらぬ味。",
+          "zh": "1869年创业、红豆面包发源的老店，位于银座四丁目路口。",
+          "en": "Founded 1869, birthplace of anpan, standing at the Ginza 4-chome crossing.",
+          "ko": "1869년 창업, 앙팡 발상지의 노포. 긴자 4초메 교차로에 위치."
+        },
+        "hours_i18n": {
+          "ja": "本店売場10:00～20:00／2階喫茶・レストランは各階の公式案内を確認",
+          "zh": "本店卖场10:00–20:00／2楼咖啡厅及餐厅请查各楼层官网",
+          "en": "Main shop 10:00–20:00; check official hours for the 2F cafe and restaurants",
+          "ko": "본점 매장 10:00~20:00／2층 카페 및 식당은 층별 공식 안내 확인"
+        },
+        "image": "../images/観光地/銀座木村家本店.jpg",
+        "address": "東京都中央区銀座4-5-7",
+        "menu": [
+          {
+            "item": "桜あんぱん",
+            "img": "../images/料理/銀座木村家本店_90_桜あんぱん.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.kimuraya-sohonten.co.jp/collections/ginza_store_items/detail/1",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "酒種チーズクリーム",
+            "img": "../images/料理/銀座木村家本店_91_酒種チーズクリーム.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.kimuraya-sohonten.co.jp/collections/ginza_store_items/detail/6",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "桜あんぱん",
+            "zh": "樱花豆沙包",
+            "en": "Sakura anpan",
+            "ko": "사쿠라 앙빵"
+          },
+          {
+            "ja": "酒種チーズクリーム",
+            "zh": "酒种芝士奶油包",
+            "en": "Sakadane cheese cream",
+            "ko": "사카다네 치즈크림"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "2026年4月4日のブランド統合で1階売場は「木村屋總本店 銀座本店」に改称。1階10:00～20:00、銀座駅A9出口すぐ。店舗掲載では12月31日・1月1日休、予約不可、持ち帰り可。酒種 桜・酒種チーズクリームは銀座本店公式商品情報で確認済み。店頭価格・在庫は未確認。2階以上の喫茶・レストランは別の営業時間。",
+            "i18n": {
+              "ja": "2026年4月4日のブランド統合で1階売場は「木村屋總本店 銀座本店」に改称。1階10:00～20:00、銀座駅A9出口すぐ。店舗掲載では12月31日・1月1日休、予約不可、持ち帰り可。酒種 桜・酒種チーズクリームは銀座本店公式商品情報で確認済み。店頭価格・在庫は未確認。2階以上の喫茶・レストランは別の営業時間。",
+              "zh": "2026年4月4日品牌整合后，1楼卖场改称「木村屋總本店 銀座本店」。1楼10:00–20:00，银座站A9出口即到。店铺资料列12月31日及1月1日休、不接受预约、可外带。樱花豆沙包及酒种芝士奶油包已在银座总店官方商品页核验，店头价格及库存未确认。2楼及以上餐饮营业时间另计。",
+              "en": "Following the April 4, 2026 brand integration, the ground-floor bakery is named Kimuraya Sohonten Ginza Main Store. Open 10:00–20:00, by Ginza exit A9. The store listing states closed Dec 31 and Jan 1, no reservations, takeaway available. Both bread items are confirmed by the official Ginza product pages; shop prices and stock are unconfirmed. Upper-floor restaurants have separate hours.",
+              "ko": "2026년 4월 4일 브랜드 통합으로 1층 매장은 '木村屋總本店 銀座本店'으로 변경. 1층 10:00~20:00, 긴자역 A9 출구 바로 앞. 점포 정보상 12월 31일·1월 1일 휴무, 예약 불가, 포장 가능. 두 빵은 긴자 본점 공식 상품 정보에서 확인했으며 매장 가격·재고는 미확인. 상층 카페·식당의 영업시간은 별도."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 239,
+      "name": "江戸うさぎ",
+      "before": {
+        "name": "江戸うさぎ",
+        "coord": [
+          35.730279,
+          139.772624
+        ],
+        "dist": "日暮里駅より徒歩5分",
+        "desc": "日暮里の和洋菓子店。季節の果物を使った妖怪フルーツ大福が名物。2022年に和洋菓子 EDO USAGIとしてリニューアル。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/江戸うさぎ.jpg",
+        "hours": "11:00～16:30（水・日曜休）",
+        "name_i18n": {
+          "ja": "江戸うさぎ",
+          "zh": "江户兔",
+          "en": "Edo Usagi",
+          "ko": "에도 우사기"
+        },
+        "desc_i18n": {
+          "ja": "日暮里の和洋菓子店。季節の果物を使った妖怪フルーツ大福が名物。2022年に和洋菓子 EDO USAGIとしてリニューアル。",
+          "zh": "日暮里的和洋菓子店，以时令水果妖怪大福闻名，2022年以和洋菓子 EDO USAGI之名重新开业。",
+          "en": "A Nippori sweets shop known for seasonal fruit yokai daifuku; renewed in 2022 as EDO USAGI.",
+          "ko": "닛포리의 화양과자점으로 제철 과일 요괴 다이후쿠가 명물이며 2022년 EDO USAGI로 리뉴얼했다."
+        },
+        "hours_i18n": {
+          "ja": "11:00～16:30（水・日曜休）",
+          "zh": "11:00–16:30（周三、周日休）",
+          "en": "11:00–16:30 (closed Wed and Sun)",
+          "ko": "11:00~16:30 (수·일요일 휴무)"
+        },
+        "address": "東京都荒川区西日暮里2-14-11",
+        "menu": [
+          {
+            "item": "フルーツあんみつ",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "東京ごまだれ餅（16個入り）",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "妖怪いちご＆あんず大福（6個入り）",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "フルーツあんみつ",
+            "zh": "水果馅蜜",
+            "en": "Fruit Anmitsu",
+            "ko": "후르츠 안미츠"
+          },
+          {
+            "ja": "東京ごまだれ餅（16個入り）",
+            "zh": "东京黑芝麻麻糬（16个装）",
+            "en": "Tokyo Goma-dare Mochi (16 pcs)",
+            "ko": "도쿄 참깨 모찌(16개입)"
+          },
+          {
+            "ja": "妖怪いちご＆あんず大福（6個入り）",
+            "zh": "妖怪草莓&杏子大福（6个装）",
+            "en": "Yokai Strawberry & Apricot Daifuku (6 pcs)",
+            "ko": "요카이 딸기&살구 다이후쿠(6개입)"
+          }
+        ]
+      },
+      "sources": [
+        "https://edousagi.com/?pid=155837685",
+        "https://edousagi.com/?pid=166370597",
+        "https://edousagi.com/apps/note/menu/",
+        "https://tabelog.com/tokyo/A1311/A131105/13032185/"
+      ],
+      "reason": "Official mochi detail says not normally stocked in store, but can prepare after advance contact. Official online price ¥1,188 incl tax is not verified in-store price and is archived here only. Six-piece daifuku online listing indexed but direct detail unavailable; no in-store confirmation. Fruit anmitsu current availability unconfirmed. Existing identity, photos and four-language menu kept.",
+      "after": {
+        "name": "江戸うさぎ",
+        "coord": [
+          35.730279,
+          139.772624
+        ],
+        "dist": "日暮里駅より徒歩5分",
+        "desc": "日暮里の和洋菓子店。季節の果物を使った妖怪フルーツ大福が名物。2022年に和洋菓子 EDO USAGIとしてリニューアル。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/江戸うさぎ.jpg",
+        "hours": "11:00～16:30（水・日曜休）",
+        "name_i18n": {
+          "ja": "江戸うさぎ",
+          "zh": "江户兔",
+          "en": "Edo Usagi",
+          "ko": "에도 우사기"
+        },
+        "desc_i18n": {
+          "ja": "日暮里の和洋菓子店。季節の果物を使った妖怪フルーツ大福が名物。2022年に和洋菓子 EDO USAGIとしてリニューアル。",
+          "zh": "日暮里的和洋菓子店，以时令水果妖怪大福闻名，2022年以和洋菓子 EDO USAGI之名重新开业。",
+          "en": "A Nippori sweets shop known for seasonal fruit yokai daifuku; renewed in 2022 as EDO USAGI.",
+          "ko": "닛포리의 화양과자점으로 제철 과일 요괴 다이후쿠가 명물이며 2022년 EDO USAGI로 리뉴얼했다."
+        },
+        "hours_i18n": {
+          "ja": "11:00～16:30（水・日曜休）",
+          "zh": "11:00–16:30（周三、周日休）",
+          "en": "11:00–16:30 (closed Wed and Sun)",
+          "ko": "11:00~16:30 (수·일요일 휴무)"
+        },
+        "address": "東京都荒川区西日暮里2-14-11",
+        "menu": [
+          {
+            "item": "フルーツあんみつ",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "東京ごまだれ餅（16個入り）",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://edousagi.com/?pid=155837685",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "妖怪いちご＆あんず大福（6個入り）",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "フルーツあんみつ",
+            "zh": "水果馅蜜",
+            "en": "Fruit Anmitsu",
+            "ko": "후르츠 안미츠"
+          },
+          {
+            "ja": "東京ごまだれ餅（16個入り）",
+            "zh": "东京黑芝麻麻糬（16个装）",
+            "en": "Tokyo Goma-dare Mochi (16 pcs)",
+            "ko": "도쿄 참깨 모찌(16개입)"
+          },
+          {
+            "ja": "妖怪いちご＆あんず大福（6個入り）",
+            "zh": "妖怪草莓&杏子大福（6个装）",
+            "en": "Yokai Strawberry & Apricot Daifuku (6 pcs)",
+            "ko": "요카이 딸기&살구 다이후쿠(6개입)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "東京ごまだれ餅（16個入）は通常店頭販売していないため、店舗購入希望時は事前連絡が必要（公式商品情報）。店頭価格は未確認。妖怪フルーツ大福は季節・在庫により変動し、6個セットとフルーツあんみつの店頭提供・価格は未確認。",
+            "i18n": {
+              "ja": "東京ごまだれ餅（16個入）は通常店頭販売していないため、店舗購入希望時は事前連絡が必要（公式商品情報）。店頭価格は未確認。妖怪フルーツ大福は季節・在庫により変動し、6個セットとフルーツあんみつの店頭提供・価格は未確認。",
+              "zh": "东京芝麻酱麻糬（16个装）通常不在店头销售，如需到店购买须提前联系备货（官方商品信息）。店头价格未核实。妖怪水果大福随季节及库存变化，6个装组合和水果馅蜜的店内供应及价格尚未确认。",
+              "en": "The 16-piece Tokyo sesame-sauce mochi is not normally sold at the shop; contact the store in advance to arrange an in-person purchase (official product information). In-store price unconfirmed. Seasonal fruit daifuku availability varies; in-store availability and prices of the six-piece set and fruit anmitsu remain unconfirmed.",
+              "ko": "도쿄 참깨소스 모찌(16개입)는 일반 매장 판매 상품이 아니므로 매장 구매 시 사전 연락 필요(공식 상품 정보). 매장 가격은 미확인. 요괴 과일 다이후쿠는 계절·재고에 따라 변동하며 6개 세트와 과일 안미츠의 매장 판매 여부·가격은 미확인."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

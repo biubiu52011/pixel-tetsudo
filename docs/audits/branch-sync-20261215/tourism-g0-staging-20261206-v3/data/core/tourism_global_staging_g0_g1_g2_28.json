@@ -1,0 +1,546 @@
+{
+  "batch": "G0/G1/G2-28",
+  "asOf": "2026-12-06",
+  "base": "6f319a5c3b16342cf3d5ce7dc5ee401d21f15a64",
+  "status": "staging_review",
+  "summary": {
+    "locations": 501,
+    "changed": 3,
+    "menu": 381,
+    "official": 120,
+    "unverified": 261,
+    "unverifiedPriced": 147,
+    "visitNotes": 111
+  },
+  "records": [
+    {
+      "index": 191,
+      "name": "獣肉酒家　米とサーカス",
+      "before": {
+        "name": "獣肉酒家　米とサーカス",
+        "coord": [
+          35.714111,
+          139.704561
+        ],
+        "dist": "東西線 高田馬場駅 徒歩3分",
+        "desc": "高田馬場で鹿・熊・馬・猪・ワニなど世界の獣肉が揃う話題店。焼肉やしゃぶしゃぶで楽しむ。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+        "hours": {
+          "ja": "月～木・日 17:00～翌1:00／金土祝前 17:00～翌5:00(LO4:30)（無休）",
+          "zh": "周一～四・日 17:00–翌1:00／金土祝前 17:00–翌5:00(LO4:30)（无休）",
+          "en": "Mon–Thu & Sun 17:00–1:00 / Fri–Sat & eve-of-hol 17:00–5:00 (LO4:30) (open daily)",
+          "ko": "월~목·일 17:00~익일1:00/금토공휴전 17:00~익일5:00 (LO4:30) (연중무휴)"
+        },
+        "fee": "飲放コース 3,980円〜",
+        "name_i18n": {
+          "ja": "獣肉酒家　米とサーカス",
+          "zh": "兽肉酒家 米与马戏团",
+          "en": "Junikushu-ya Kome to Circus",
+          "ko": "수육주가 케메토 서커스"
+        },
+        "desc_i18n": {
+          "ja": "高田馬場で鹿・熊・馬・猪・ワニなど世界の獣肉が揃う話題店。焼肉やしゃぶしゃぶで楽しむ。",
+          "zh": "高田马场汇集鹿、熊、马、猪、鳄鱼等世界野味的话题店，以烧肉涮涮锅享用。",
+          "en": "A talked-about Takadanobaba spot with exotic meats—venison, bear, horse, boar, crocodile—enjoyed as yakiniku or shabu-shabu.",
+          "ko": "다카다노바바에서 사슴·곰·말·멧돼지·악어 등 세계 야생고기가 모인 화제집. 야키니쿠나 샤브샤브로 즐긴다."
+        },
+        "hours_i18n": {
+          "ja": "月～木・日 17:00～翌1:00／金土祝前 17:00～翌5:00(LO4:30)（無休）",
+          "zh": "周一～四・日 17:00–翌1:00／金土祝前 17:00–翌5:00(LO4:30)（无休）",
+          "en": "Mon–Thu & Sun 17:00–1:00 / Fri–Sat & eve-of-hol 17:00–5:00 (LO4:30) (open daily)",
+          "ko": "월~목·일 17:00~익일1:00/금토공휴전 17:00~익일5:00 (LO4:30) (연중무휴)"
+        },
+        "fee_i18n": {
+          "ja": "飲放コース 3,980円〜",
+          "zh": "畅饮套餐 3,980日元起",
+          "en": "All-you-can-drink course from ¥3,980",
+          "ko": "음료 무제한 코스 3,980엔~"
+        },
+        "address": "東京都新宿区高田馬場2-19-8",
+        "menu": [
+          {
+            "item": "牛すじ煮込み（期間限定）",
+            "price": "1,380円",
+            "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "トリを詰めたトリ（ハーフ）",
+            "price": "2,980円",
+            "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "飲み放題コース",
+            "price": "3,980円〜",
+            "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "牛すじ煮込み（期間限定）",
+            "zh": "炖牛筋（期间限定）",
+            "en": "Simmered beef tendon (limited)",
+            "ko": "소힘줄 조림(기간한정)"
+          },
+          {
+            "ja": "トリを詰めたトリ（ハーフ）",
+            "zh": "鸡中酿鸡（半份）",
+            "en": "Chicken stuffed with chicken (half)",
+            "ko": "닭 속 닭(하프)"
+          },
+          {
+            "ja": "飲み放題コース",
+            "zh": "畅饮套餐",
+            "en": "All-you-can-drink course",
+            "ko": "음료 무제한 코스"
+          }
+        ]
+      },
+      "after": {
+        "name": "獣肉酒家　米とサーカス",
+        "coord": [
+          35.714111,
+          139.704561
+        ],
+        "dist": "東西線 高田馬場駅 徒歩3分",
+        "desc": "高田馬場で鹿・熊・馬・猪・ワニなど世界の獣肉が揃う話題店。焼肉やしゃぶしゃぶで楽しむ。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+        "hours": "月・水～日・祝16:00～22:30／火17:00～22:30／土日祝12:00～15:00、平日ランチは要確認",
+        "name_i18n": {
+          "ja": "獣肉酒家　米とサーカス",
+          "zh": "兽肉酒家 米与马戏团",
+          "en": "Junikushu-ya Kome to Circus",
+          "ko": "수육주가 케메토 서커스"
+        },
+        "desc_i18n": {
+          "ja": "高田馬場で鹿・熊・馬・猪・ワニなど世界の獣肉が揃う話題店。焼肉やしゃぶしゃぶで楽しむ。",
+          "zh": "高田马场汇集鹿、熊、马、猪、鳄鱼等世界野味的话题店，以烧肉涮涮锅享用。",
+          "en": "A talked-about Takadanobaba spot with exotic meats—venison, bear, horse, boar, crocodile—enjoyed as yakiniku or shabu-shabu.",
+          "ko": "다카다노바바에서 사슴·곰·말·멧돼지·악어 등 세계 야생고기가 모인 화제집. 야키니쿠나 샤브샤브로 즐긴다."
+        },
+        "hours_i18n": {
+          "ja": "月・水～日・祝16:00～22:30／火17:00～22:30／土日祝12:00～15:00、平日ランチは要確認",
+          "zh": "周一、三至日及节假日16:00–22:30；周二17:00–22:30；周末节假日12:00–15:00午餐，平日午餐待确认",
+          "en": "Mon, Wed–Sun and holidays 16:00–22:30; Tue 17:00–22:30; weekend/holiday lunch 12:00–15:00; confirm weekday lunch.",
+          "ko": "월·수~일·공휴일 16:00~22:30 / 화 17:00~22:30 / 주말·공휴일 런치 12:00~15:00, 평일 런치 확인 필요"
+        },
+        "address": "東京都新宿区高田馬場2-19-8",
+        "menu": [
+          {
+            "item": "牛すじ煮込み（期間限定）",
+            "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "トリを詰めたトリ（ハーフ）",
+            "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "北海道産エゾ鹿の紅葉鍋コース",
+            "price": "2,980円（2名～・飲み放題別）",
+            "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://asia-tokyo-world.com/wp-content/uploads/338d8b32e9c3d2bfc721d593bc9ba568.pdf",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "牛すじ煮込み（期間限定）",
+            "zh": "炖牛筋（期间限定）",
+            "en": "Simmered beef tendon (limited)",
+            "ko": "소힘줄 조림(기간한정)"
+          },
+          {
+            "ja": "トリを詰めたトリ（ハーフ）",
+            "zh": "鸡中酿鸡（半份）",
+            "en": "Chicken stuffed with chicken (half)",
+            "ko": "닭 속 닭(하프)"
+          },
+          {
+            "ja": "北海道産エゾ鹿の紅葉鍋コース",
+            "zh": "北海道虾夷鹿肉火锅套餐",
+            "en": "Hokkaido venison hotpot course",
+            "ko": "홋카이도 에조사슴 전골 코스"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "公式コース表は2025年6月版。2名から、飲み放題は別料金。限定料理・平日ランチ・現在の価格は来店前に確認。",
+            "i18n": {
+              "ja": "公式コース表は2025年6月版。2名から、飲み放題は別料金。限定料理・平日ランチ・現在の価格は来店前に確認。",
+              "zh": "官网套餐表为2025年6月版；2人起，畅饮另收费。限定菜品、平日午餐及现价请提前确认。",
+              "en": "Official course sheet is the June 2025 edition; minimum two guests, drinks plan extra. Confirm limited dishes, weekday lunch and current prices before visiting.",
+              "ko": "공식 코스표는 2025년 6월판. 2명부터, 음료 무제한은 별도 요금. 한정 메뉴·평일 런치·현재 가격은 방문 전 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://asia-tokyo-world.com/store/kome-to-circus/",
+        "https://asia-tokyo-world.com/wp-content/uploads/338d8b32e9c3d2bfc721d593bc9ba568.pdf",
+        "https://tabelog.com/tokyo/A1305/A130503/13124219/dtlmenu/lunch/",
+        "https://asia-tokyo-world.com/faq/"
+      ],
+      "reason": "Official store and store-managed Tabelog contradict legacy late-night hours; both agree on evening closing 22:30, but weekday lunch differs. Official linked June 2025 course PDF screenshot confirms Hokkaido venison hotpot course 2980 yen, minimum 2, drinks extra; tax not stated. Replace generic former course with this named course and archive legacy price. Other two dishes not confirmed current; remove prices, retain identities as historical recommendations with availability caveat."
+    },
+    {
+      "index": 227,
+      "name": "中野ビール工房",
+      "before": {
+        "name": "中野ビール工房",
+        "coord": [
+          35.709173,
+          139.66663
+        ],
+        "dist": "中野駅より徒歩5分",
+        "desc": "中野で自家製地ビールが飲める店。店奥の工房で作られた常時5種類のビールとおつまみがすべて500円均一。",
+        "tags": [
+          "all",
+          "play",
+          "drink"
+        ],
+        "image": "../images/観光地/中野ビール工房.jpg",
+        "hours": "平日18:00～、土日祝15:00～／年中無休",
+        "fee": "500円〜",
+        "name_i18n": {
+          "ja": "中野ビール工房",
+          "zh": "中野啤酒工坊",
+          "en": "Nakano Beer Kobo",
+          "ko": "나카노 비어 코보"
+        },
+        "desc_i18n": {
+          "ja": "中野で自家製地ビールが飲める店。店奥の工房で作られた常時5種類のビールとおつまみがすべて500円均一。",
+          "zh": "中野可喝到自酿地啤酒的店。店深处工坊现酿，常年约5种，啤酒与下酒菜全部统一500日元。",
+          "en": "A Nakano spot for house-brewed craft beer; around five kinds on tap brewed in the back, and all beer and snacks are a flat ¥500.",
+          "ko": "나카노의 수제 맥주집. 안쪽 작업실에서 빚은 상시 5종, 맥주·안주 모두 500엔 균일."
+        },
+        "hours_i18n": {
+          "ja": "平日18:00～、土日祝15:00～／年中無休",
+          "zh": "平日18:00起、周末15:00起／全年无休",
+          "en": "Weekdays from 18:00, weekends from 15:00 / open daily",
+          "ko": "평일 18:00~, 주말 15:00~ / 연중무휴"
+        },
+        "fee_i18n": {
+          "ja": "500円〜",
+          "zh": "500日元〜",
+          "en": "from ¥500",
+          "ko": "500엔〜"
+        },
+        "address": "東京都中野区中野5-53-4",
+        "menu": [
+          {
+            "item": "クラフトビール（ジョッキ400ml）",
+            "price": "500円",
+            "cover": "../images/観光地/中野ビール工房.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "フード",
+            "price": "500円〜",
+            "cover": "../images/観光地/中野ビール工房.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "クラフトビール（ジョッキ400ml）",
+            "zh": "精酿啤酒（杯400ml）",
+            "en": "Craft beer (jug 400ml)",
+            "ko": "크래프트 맥주(잔 400ml)"
+          },
+          {
+            "ja": "フード",
+            "zh": "餐食",
+            "en": "Food",
+            "ko": "푸드"
+          }
+        ]
+      },
+      "after": {
+        "name": "中野ビール工房",
+        "coord": [
+          35.709173,
+          139.66663
+        ],
+        "dist": "中野駅北口から徒歩6分",
+        "desc": "中野の路地裏にある店内醸造のブルワリーパブ。自家製クラフトビールと、フィッシュ＆チップスなどの料理を提供する。",
+        "tags": [
+          "all",
+          "play",
+          "drink"
+        ],
+        "image": "../images/観光地/中野ビール工房.jpg",
+        "hours": "火～金17:00～23:30（L.O.23:00）／土13:00～23:30（L.O.23:00）／日祝13:00～22:00（L.O.21:30）／月曜休",
+        "name_i18n": {
+          "ja": "中野ビール工房",
+          "zh": "中野啤酒工坊",
+          "en": "Nakano Beer Kobo",
+          "ko": "나카노 비어 코보"
+        },
+        "desc_i18n": {
+          "ja": "中野の路地裏にある店内醸造のブルワリーパブ。自家製クラフトビールと、フィッシュ＆チップスなどの料理を提供する。",
+          "zh": "中野小巷内的自酿啤酒餐吧，供应自家精酿啤酒及炸鱼薯条等餐食。",
+          "en": "A backstreet brewpub in Nakano offering house-brewed craft beer and dishes such as fish and chips.",
+          "ko": "나카노 골목의 매장 양조 브루펍. 자체 양조 맥주와 피시 앤드 칩스 등의 요리를 제공한다."
+        },
+        "hours_i18n": {
+          "ja": "火～金17:00～23:30（L.O.23:00）／土13:00～23:30（L.O.23:00）／日祝13:00～22:00（L.O.21:30）／月曜休",
+          "zh": "周二至五17:00–23:30（最后点单23:00）；周六13:00–23:30（最后点单23:00）；周日及节假日13:00–22:00（最后点单21:30）；周一休",
+          "en": "Tue–Fri 17:00–23:30 (L.O. 23:00); Sat 13:00–23:30 (L.O. 23:00); Sun/holidays 13:00–22:00 (L.O. 21:30); closed Mon.",
+          "ko": "화~금 17:00~23:30(주문 마감 23:00) / 토 13:00~23:30(주문 마감 23:00) / 일·공휴일 13:00~22:00(주문 마감 21:30) / 월 휴무"
+        },
+        "address": "東京都中野区中野5-53-4",
+        "menu": [
+          {
+            "item": "自家醸造クラフトビール",
+            "cover": "../images/観光地/中野ビール工房.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://www.beerkobo.com/shop/detail.html?id=213",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "フィッシュ＆チップス",
+            "cover": "../images/観光地/中野ビール工房.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://www.beerkobo.com/shop/detail.html?id=213",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "自家醸造クラフトビール",
+            "zh": "自酿精酿啤酒",
+            "en": "House-brewed craft beer",
+            "ko": "자체 양조 크래프트 맥주"
+          },
+          {
+            "ja": "フィッシュ＆チップス",
+            "zh": "炸鱼薯条",
+            "en": "Fish and chips",
+            "ko": "피시 앤드 칩스"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "銘柄・提供サイズ・価格は店頭で確認。",
+            "i18n": {
+              "ja": "銘柄・提供サイズ・価格は店頭で確認。",
+              "zh": "酒款、供应规格和价格以店内为准。",
+              "en": "Check current varieties, serving sizes and prices in store.",
+              "ko": "맥주 종류·제공 용량·가격은 매장에서 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.beerkobo.com/shop/detail.html?id=213",
+        "https://tabelog.com/tokyo/A1319/A131902/13168602/dtlmenu/",
+        "https://tabelog.com/tokyo/A1319/A131902/13168602/dtlmenu/drink/"
+      ],
+      "reason": "Official store confirms Tuesday–Saturday opening hours and Monday closure, same address, station walk six minutes, house-brewed craft beer and fish and chips. Legacy flat 500 yen price and fixed number/400 ml size unsupported; remove both numeric prices, replace generic food with confirmed fish and chips, mark both identities official without price."
+    },
+    {
+      "index": 410,
+      "name": "TAMBOURIN CURRY＆BAR",
+      "before": {
+        "name": "TAMBOURIN CURRY＆BAR",
+        "coord": [
+          35.75012,
+          139.80171
+        ],
+        "dist": "北千住駅から徒歩約4分",
+        "desc": "お皿にカレーと副菜を盛り付け、それらを混ぜて味わうのが特徴のひとつでもあるスリランカカレー。「味がひとつではないところがいいなと思いました」と店主・長田勇気さん。バンド活動もしていた長田さんは、音楽のように自由度が高いカレーに可能性を感じたといいます。 看板メニューの「本日のスリランカカレー」は、ココナッツがベースのスリランカの味にアレンジを加えたもので、香り豊かなスパイスとさまざまな味や食感の副菜が絶妙なバランス。使用しているバスマティライスは香りがよく味の主張は控えめで、カレーや副菜の味をより引き立てます。 また、お酒の種類やおつまみにぴったりな一品料理も多く、長田さんのおすすめは白ワイン。夜だけでなく、ランチでもお酒と一緒にカレーを楽しむお客さんも少なくないそうです。 2015年に店を構えて以降、姉妹店「ビリヤニ食堂」「デビルカレー」が北千住にオープンするなど、長田さんが生み出す味はスパイス好きを虜にしています。 ※ 本ページの内容は、「スパイス香り立つ！ 絶品カレー」の記事を基に作成しております。 ※ この情報は、2024年8月13日時点のものです",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/TAMBOURIN CURRY＆BAR.jpg",
+        "bestTime": "11:30～21:00（カレーが無くなり次第終了）（定休日不定休）",
+        "hours": "11:30～21:00（カレーが無くなり次第終了）（定休日不定休）",
+        "fee": "ランチ 1,000円〜2,000円 / ディナー 2,000円〜3,000円",
+        "name_i18n": {
+          "ja": "TAMBOURIN CURRY＆BAR",
+          "zh": "TAMBOURIN CURRY & BAR",
+          "en": "Tambourin Curry & Bar",
+          "ko": "탕브랭 커리 & 바"
+        },
+        "desc_i18n": {
+          "ja": "お皿にカレーと副菜を盛り付け、それらを混ぜて味わうのが特徴のひとつでもあるスリランカカレー。「味がひとつではないところがいいなと思いました」と店主・長田勇気さん。バンド活動もしていた長田さんは、音楽のように自由度が高いカレーに可能性を感じたといいます。 看板メニューの「本日のスリランカカレー」は、ココナッツがベースのスリランカの味にアレンジを加えたもので、香り豊かなスパイスとさまざまな味や食感の副菜が絶妙なバランス。使用しているバスマティライスは香りがよく味の主張は控えめで、カレーや副菜の味をより引き立てます。 また、お酒の種類やおつまみにぴったりな一品料理も多く、長田さんのおすすめは白ワイン。夜だけでなく、ランチでもお酒と一緒にカレーを楽しむお客さんも少なくないそうです。 2015年に店を構えて以降、姉妹店「ビリヤニ食堂」「デビルカレー」が北千住にオープンするなど、長田さんが生み出す味はスパイス好きを虜にしています。 ※ 本ページの内容は、「スパイス香り立つ！ 絶品カレー」の記事を基に作成しております。 ※ この情報は、2024年8月13日時点のものです",
+          "zh": "将咖喱与配菜盛在同一盘中、边拌边吃的斯里兰卡咖喱，是这家店的特色之一。\"喜欢它味道不单一的地方\"，店主长田勇气说。曾活跃于乐队的长田，从咖喱如音乐般自由的高自由度中看到了可能。招牌的\"今日斯里兰卡咖喱\"以椰子为基底，对斯里兰卡风味加以改良，香料香气馥郁，多样的配菜在味道与口感上达到绝妙平衡。所用的巴斯马蒂香米香气突出、味道克制，更能衬托咖喱与配菜。酒类与下酒小菜也很丰富，长田最推荐白葡萄酒。不仅是夜晚，午餐时边喝酒边吃咖喱的客人也不在少数。自2015年开店以来，北千住相继开出姐妹店\"Biriyani食堂\"\"Devil Curry\"，长田创造的滋味俘获了无数香料爱好者。※本页内容基于《香气四溢！绝品咖喱》报道编撰。※信息截至2024年8月13日。",
+          "en": "Sri Lankan curry where rice, curry and sides are arranged on one plate and mixed together as you eat — that is one of this shop's signatures. \"I love that the flavors aren't just one note,\" says owner Osada Yuki. A former band member, Osada saw in curry the same free-form possibilities as music. The signature \"Today's Sri Lankan Curry\" reworks the coconut-based Sri Lankan style with fragrant spices and a medley of sides in perfect balance of flavor and texture. The basmati rice is aromatic yet mild, letting the curry and sides shine. There is also a wide range of drinks and bar snacks — Osada's pick is white wine. Plenty of guests enjoy curry with alcohol even at lunch, not just at night. Since opening in 2015, sister shops \"Biriyani Shokudo\" and \"Devil Curry\" have joined him in Kitasenju, and his cooking keeps winning over spice lovers. ※Based on the article \"Aromatic! Superb Curry.\" ※As of August 13, 2024.",
+          "ko": "접시에 카레와 반찬을 함께 담아 비벼 먹는 스리랑카 카레가 이 집의 특징 중 하나예요. \"맛이 하나가 아닌 점이 좋았어요\"라고 말하는 주인장 오사다 유키. 밴드 활동을 하기도 했던 그는 음악처럼 자유도 높은 카레에서 가능성을 느꼈다고 해요. 시그니처 \"오늘의 스리랑카 카레\"는 코코넛 베이스의 스리랑카 맛을 변형한 것으로 향긋한 향신료와 다양한 맛·식감의 반찬이 절묘한 균형을 이뤄요. 쓰는 바스마티 쌀은 향이 좋고 맛이 절제되어 카레와 반찬을 더 살려줘요. 술과 안주도 다양하며 주인장 추천은 화이트 와인. 밤뿐 아니라 점심에도 술과 함께 카레를 즐기는 손님이 적지 않다고 해요. 2015년 개업 이후 자매점 \"비리야니 식당\" \"데빌 카레\"가 키타센주에 문을 여는 등 오사다 씨의 맛은 향신료 마니아를 사로잡고 있어요. ※본 페이지 내용은 \"향신료 향기 가득! 절품 카레\" 기사를 바탕으로 작성했어요. ※정보 기준일: 2024년 8월 13일."
+        },
+        "hours_i18n": {
+          "ja": "11:30～21:00（カレーが無くなり次第終了）（定休日不定休）",
+          "zh": "11:30～21:00（咖喱售罄即结束）（不定期休息）",
+          "en": "11:30–21:00 (closes when the curry runs out) (Irregular holidays)",
+          "ko": "11:30~21:00(카레 매진 시 마감) (부정기 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "ランチ 1,000円〜2,000円 / ディナー 2,000円〜3,000円",
+          "zh": "午餐 1,000～2,000日元 / 晚餐 2,000～3,000日元",
+          "en": "Lunch ¥1,000–2,000 / Dinner ¥2,000–3,000",
+          "ko": "점심 1,000~2,000엔 / 저녁 2,000~3,000엔"
+        },
+        "bestTime_i18n": {
+          "ja": "営業時間内",
+          "zh": "营业时间内",
+          "en": "During opening hours",
+          "ko": "영업시간 내"
+        },
+        "address": "東京都足立区千住2-29-1",
+        "menu": [
+          {
+            "item": "タンブリンカレー（スリランカ式）",
+            "price": "1,250円",
+            "cover": "../images/観光地/TAMBOURIN CURRY＆BAR.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "チキンカレー",
+            "price": "1,050円",
+            "cover": "../images/観光地/TAMBOURIN CURRY＆BAR.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ポークカレー",
+            "price": "1,050円",
+            "cover": "../images/観光地/TAMBOURIN CURRY＆BAR.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "タンブリンカレー（スリランカ式）",
+            "zh": "坦布林咖喱（斯里兰卡式）",
+            "en": "Tambourin curry (Sri Lankan)",
+            "ko": "탐부린 카레(스리랑카식)"
+          },
+          {
+            "ja": "チキンカレー",
+            "zh": "鸡肉咖喱",
+            "en": "Chicken curry",
+            "ko": "치킨 카레"
+          },
+          {
+            "ja": "ポークカレー",
+            "zh": "猪肉咖喱",
+            "en": "Pork curry",
+            "ko": "포크 카레"
+          }
+        ]
+      },
+      "after": {
+        "name": "TAMBOURIN CURRY＆BAR",
+        "coord": [
+          35.75012,
+          139.80171
+        ],
+        "dist": "北千住駅から徒歩約4分",
+        "desc": "お皿にカレーと副菜を盛り付け、それらを混ぜて味わうのが特徴のひとつでもあるスリランカカレー。「味がひとつではないところがいいなと思いました」と店主・長田勇気さん。バンド活動もしていた長田さんは、音楽のように自由度が高いカレーに可能性を感じたといいます。 看板メニューの「本日のスリランカカレー」は、ココナッツがベースのスリランカの味にアレンジを加えたもので、香り豊かなスパイスとさまざまな味や食感の副菜が絶妙なバランス。使用しているバスマティライスは香りがよく味の主張は控えめで、カレーや副菜の味をより引き立てます。 また、お酒の種類やおつまみにぴったりな一品料理も多く、長田さんのおすすめは白ワイン。夜だけでなく、ランチでもお酒と一緒にカレーを楽しむお客さんも少なくないそうです。 2015年に店を構えて以降、姉妹店「ビリヤニ食堂」「デビルカレー」が北千住にオープンするなど、長田さんが生み出す味はスパイス好きを虜にしています。 ※ 本ページの内容は、「スパイス香り立つ！ 絶品カレー」の記事を基に作成しております。 ※ この情報は、2024年8月13日時点のものです",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/TAMBOURIN CURRY＆BAR.jpg",
+        "hours": "11:30～22:00（平日15:00～17:30は中休みの案内あり）／臨時休業あり、L.O.は要確認",
+        "fee": "ランチ 1,000円〜2,000円 / ディナー 2,000円〜3,000円",
+        "name_i18n": {
+          "ja": "TAMBOURIN CURRY＆BAR",
+          "zh": "TAMBOURIN CURRY & BAR",
+          "en": "Tambourin Curry & Bar",
+          "ko": "탕브랭 커리 & 바"
+        },
+        "desc_i18n": {
+          "ja": "お皿にカレーと副菜を盛り付け、それらを混ぜて味わうのが特徴のひとつでもあるスリランカカレー。「味がひとつではないところがいいなと思いました」と店主・長田勇気さん。バンド活動もしていた長田さんは、音楽のように自由度が高いカレーに可能性を感じたといいます。 看板メニューの「本日のスリランカカレー」は、ココナッツがベースのスリランカの味にアレンジを加えたもので、香り豊かなスパイスとさまざまな味や食感の副菜が絶妙なバランス。使用しているバスマティライスは香りがよく味の主張は控えめで、カレーや副菜の味をより引き立てます。 また、お酒の種類やおつまみにぴったりな一品料理も多く、長田さんのおすすめは白ワイン。夜だけでなく、ランチでもお酒と一緒にカレーを楽しむお客さんも少なくないそうです。 2015年に店を構えて以降、姉妹店「ビリヤニ食堂」「デビルカレー」が北千住にオープンするなど、長田さんが生み出す味はスパイス好きを虜にしています。 ※ 本ページの内容は、「スパイス香り立つ！ 絶品カレー」の記事を基に作成しております。 ※ この情報は、2024年8月13日時点のものです",
+          "zh": "将咖喱与配菜盛在同一盘中、边拌边吃的斯里兰卡咖喱，是这家店的特色之一。\"喜欢它味道不单一的地方\"，店主长田勇气说。曾活跃于乐队的长田，从咖喱如音乐般自由的高自由度中看到了可能。招牌的\"今日斯里兰卡咖喱\"以椰子为基底，对斯里兰卡风味加以改良，香料香气馥郁，多样的配菜在味道与口感上达到绝妙平衡。所用的巴斯马蒂香米香气突出、味道克制，更能衬托咖喱与配菜。酒类与下酒小菜也很丰富，长田最推荐白葡萄酒。不仅是夜晚，午餐时边喝酒边吃咖喱的客人也不在少数。自2015年开店以来，北千住相继开出姐妹店\"Biriyani食堂\"\"Devil Curry\"，长田创造的滋味俘获了无数香料爱好者。※本页内容基于《香气四溢！绝品咖喱》报道编撰。※信息截至2024年8月13日。",
+          "en": "Sri Lankan curry where rice, curry and sides are arranged on one plate and mixed together as you eat — that is one of this shop's signatures. \"I love that the flavors aren't just one note,\" says owner Osada Yuki. A former band member, Osada saw in curry the same free-form possibilities as music. The signature \"Today's Sri Lankan Curry\" reworks the coconut-based Sri Lankan style with fragrant spices and a medley of sides in perfect balance of flavor and texture. The basmati rice is aromatic yet mild, letting the curry and sides shine. There is also a wide range of drinks and bar snacks — Osada's pick is white wine. Plenty of guests enjoy curry with alcohol even at lunch, not just at night. Since opening in 2015, sister shops \"Biriyani Shokudo\" and \"Devil Curry\" have joined him in Kitasenju, and his cooking keeps winning over spice lovers. ※Based on the article \"Aromatic! Superb Curry.\" ※As of August 13, 2024.",
+          "ko": "접시에 카레와 반찬을 함께 담아 비벼 먹는 스리랑카 카레가 이 집의 특징 중 하나예요. \"맛이 하나가 아닌 점이 좋았어요\"라고 말하는 주인장 오사다 유키. 밴드 활동을 하기도 했던 그는 음악처럼 자유도 높은 카레에서 가능성을 느꼈다고 해요. 시그니처 \"오늘의 스리랑카 카레\"는 코코넛 베이스의 스리랑카 맛을 변형한 것으로 향긋한 향신료와 다양한 맛·식감의 반찬이 절묘한 균형을 이뤄요. 쓰는 바스마티 쌀은 향이 좋고 맛이 절제되어 카레와 반찬을 더 살려줘요. 술과 안주도 다양하며 주인장 추천은 화이트 와인. 밤뿐 아니라 점심에도 술과 함께 카레를 즐기는 손님이 적지 않다고 해요. 2015년 개업 이후 자매점 \"비리야니 식당\" \"데빌 카레\"가 키타센주에 문을 여는 등 오사다 씨의 맛은 향신료 마니아를 사로잡고 있어요. ※본 페이지 내용은 \"향신료 향기 가득! 절품 카레\" 기사를 바탕으로 작성했어요. ※정보 기준일: 2024년 8월 13일."
+        },
+        "hours_i18n": {
+          "ja": "11:30～22:00（平日15:00～17:30は中休みの案内あり）／臨時休業あり、L.O.は要確認",
+          "zh": "11:30–22:00（官网注明平日15:00–17:30午休）；可能临时休息，最后点单时间待确认",
+          "en": "11:30–22:00 (official site lists a weekday break 15:00–17:30); occasional closures; confirm last orders.",
+          "ko": "11:30~22:00(공식 사이트 평일 15:00~17:30 브레이크 안내) / 임시 휴무 가능, 주문 마감 확인 필요"
+        },
+        "fee_i18n": {
+          "ja": "ランチ 1,000円〜2,000円 / ディナー 2,000円〜3,000円",
+          "zh": "午餐 1,000～2,000日元 / 晚餐 2,000～3,000日元",
+          "en": "Lunch ¥1,000–2,000 / Dinner ¥2,000–3,000",
+          "ko": "점심 1,000~2,000엔 / 저녁 2,000~3,000엔"
+        },
+        "address": "東京都足立区千住2-29-1",
+        "menu": [
+          {
+            "item": "タンブリンカレー（スリランカ式）",
+            "cover": "../images/観光地/TAMBOURIN CURRY＆BAR.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "チキンカレー",
+            "cover": "../images/観光地/TAMBOURIN CURRY＆BAR.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ポークカレー",
+            "cover": "../images/観光地/TAMBOURIN CURRY＆BAR.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "タンブリンカレー（スリランカ式）",
+            "zh": "坦布林咖喱（斯里兰卡式）",
+            "en": "Tambourin curry (Sri Lankan)",
+            "ko": "탐부린 카레(스리랑카식)"
+          },
+          {
+            "ja": "チキンカレー",
+            "zh": "鸡肉咖喱",
+            "en": "Chicken curry",
+            "ko": "치킨 카레"
+          },
+          {
+            "ja": "ポークカレー",
+            "zh": "猪肉咖喱",
+            "en": "Pork curry",
+            "ko": "포크 카레"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "旧掲載価格はテイクアウト支援時のもの。現在の店内メニュー・価格と平日の中休みは来店前に確認。",
+            "i18n": {
+              "ja": "旧掲載価格はテイクアウト支援時のもの。現在の店内メニュー・価格と平日の中休みは来店前に確認。",
+              "zh": "旧报价源于外带支援时期；现行堂食菜单、价格及平日午休请到访前确认。",
+              "en": "Former prices were from a takeaway support listing; confirm the current dine-in menu, prices and weekday afternoon break.",
+              "ko": "이전 가격은 포장 지원 당시의 정보. 현재 매장 메뉴·가격과 평일 브레이크 타임은 방문 전 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.tambourin-curry.com/%E8%A4%87%E8%A3%BD-top",
+        "https://tabelog.com/tokyo/A1324/A132402/13184684/",
+        "https://opti.jp/takeout/list/10.html",
+        "https://retty.me/area/PRE13/ARE21/SUB2101/100001222513/"
+      ],
+      "reason": "All three former prices match a legacy emergency-support takeaway list, not current dine-in prices. Remove all three prices; preserve independently supported lunch/dinner budget from store-managed listing, remove duplicate bestTime. Official website lists weekday midday break, store-managed Tabelog shows all-day service; state this conflict rather than assume continuous weekday service."
+    }
+  ]
+}

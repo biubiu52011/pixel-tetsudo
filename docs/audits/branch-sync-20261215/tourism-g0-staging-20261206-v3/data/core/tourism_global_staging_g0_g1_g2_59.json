@@ -1,0 +1,388 @@
+{
+  "batch": "G0/G1/G2-59",
+  "asOf": "2026-12-07",
+  "base": "947de4d8a4da2f94d3a5651f6cdbde22ae968fba",
+  "status": "staging_review",
+  "summary": {
+    "locations": 496,
+    "changed": 2,
+    "menu": 367,
+    "official": 176,
+    "unverified": 191,
+    "unverifiedPriced": 17,
+    "visitNotes": 165
+  },
+  "records": [
+    {
+      "index": 213,
+      "name": "gonno bakery market",
+      "before": {
+        "name": "gonno bakery market",
+        "coord": [
+          35.65995940552615,
+          139.8635324693438
+        ],
+        "dist": "東京メトロ東西線 西葛西駅 徒歩約15分",
+        "desc": "葛西の住宅街にあるかわいいパン屋。テラス席でカフェも楽しめ、眼鏡の食パンがTVCM出演。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/gonno bakery market.jpg",
+        "hours": {
+          "ja": "8:00～16:00（L.O.15:00）／月・火曜休（木曜は要確認）",
+          "zh": "8:00–16:00（最后点单15:00）／周一、二休息（周四需确认）",
+          "en": "8:00–16:00 (L.O. 15:00); closed Mon/Tue; check Thu",
+          "ko": "8:00~16:00 (LO 15:00) / 월·화 휴무(목요일 확인 필요)"
+        },
+        "name_i18n": {
+          "ja": "gonno bakery market",
+          "zh": "gonno bakery market",
+          "en": "gonno bakery market",
+          "ko": "곤노 베이커리 마켓"
+        },
+        "desc_i18n": {
+          "ja": "葛西の住宅街にあるかわいいパン屋。テラス席でカフェも楽しめ、眼鏡の食パンがTVCM出演。",
+          "zh": "葛西住宅区可爱面包店，露台可享咖啡，戴眼镜的吐司曾上电视广告。",
+          "en": "A cute bakery in a Kasai residential neighborhood with terrace café; its glasses-wearing toast starred in a TV CM.",
+          "ko": "카사이 주택가에 있는 귀여운 빵집. 테라스에서 카페도 즐기며, 안경 쓴 식빵이 TV CM 출연."
+        },
+        "hours_i18n": {
+          "ja": "8:00～16:00（L.O.15:00）／月・火曜休（木曜は要確認）",
+          "zh": "8:00–16:00（最后点单15:00）／周一、二休息（周四需确认）",
+          "en": "8:00–16:00 (L.O. 15:00); closed Mon/Tue; check Thu",
+          "ko": "8:00~16:00 (LO 15:00) / 월·화 휴무(목요일 확인 필요)"
+        },
+        "address": "東京都江戸川区西葛西7-29-10",
+        "menu": [
+          {
+            "item": "チョコタルト",
+            "img": "../images/料理/gonno bakery market_0_チョコタルト.jpg"
+          },
+          {
+            "item": "クリームパン",
+            "img": "../images/料理/gonno bakery market_1_クリームパン.jpg"
+          },
+          {
+            "item": "パンの盛り合わせ",
+            "img": "../images/料理/gonno bakery market_2_パンの盛り合わせ.jpg"
+          },
+          {
+            "item": "フレッシュトマトとバジルのピッツァ",
+            "img": "../images/料理/gonno bakery market_3_フレッシュトマトとバジルのピッツァ.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "チョコタルト",
+            "zh": "巧克力挞",
+            "en": "Chocolate tart",
+            "ko": "초코 타르트"
+          },
+          {
+            "ja": "クリームパン",
+            "zh": "奶油面包",
+            "en": "Cream bun",
+            "ko": "크림빵"
+          },
+          {
+            "ja": "パンの盛り合わせ",
+            "zh": "面包拼盘",
+            "en": "Bread assortment",
+            "ko": "빵 모둠"
+          },
+          {
+            "ja": "フレッシュトマトとバジルのピッツァ",
+            "zh": "鲜番茄罗勒披萨",
+            "en": "Fresh tomato & basil pizza",
+            "ko": "신선한 토마토와 바질 피자"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "定休日の掲載に相違があるため、木曜の営業と商品の価格・在庫を事前に確認。売り切れの場合あり。",
+            "i18n": {
+              "ja": "定休日の掲載に相違があるため、木曜の営業と商品の価格・在庫を事前に確認。売り切れの場合あり。",
+              "zh": "休息日资料存在差异，请提前确认周四营业及商品价格、库存；可能售罄。",
+              "en": "Published closing days conflict; confirm Thursday opening, prices and stock before visiting. Items may sell out.",
+              "ko": "휴무일 안내가 달라 목요일 영업, 상품 가격 및 재고를 방문 전 확인. 품절될 수 있음."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://gonno-bakery.com/nishikasai/",
+        "https://www.hotpepper.jp/strJ001234384/food/",
+        "https://map.yahoo.co.jp/v3/place/nHwlcvAbMG-/menu",
+        "https://mail.boulansserie.com/article4393.html"
+      ],
+      "reason": "Official branch confirms building/unit and 8:00–16:00 (LO15:00); embedded Instagram and information section conflict about Thursday. Store-managed menu dated 2022-06-01 confirms historical chocolate tart and cream bun identity only; cream bun also corroborated by proprietor interview and user menu. No current prices or stock inferred. Remaining items unverified.",
+      "after": {
+        "name": "gonno bakery market",
+        "coord": [
+          35.65995940552615,
+          139.8635324693438
+        ],
+        "dist": "東京メトロ東西線 西葛西駅 徒歩約15分",
+        "desc": "葛西の住宅街にあるかわいいパン屋。テラス席でカフェも楽しめ、眼鏡の食パンがTVCM出演。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/gonno bakery market.jpg",
+        "hours": {
+          "ja": "8:00～16:00（L.O.15:00）／月・火曜休（木曜は要確認）",
+          "zh": "8:00–16:00（最后点单15:00）／周一、二休息（周四需确认）",
+          "en": "8:00–16:00 (L.O. 15:00); closed Mon/Tue; check Thu",
+          "ko": "8:00~16:00 (LO 15:00) / 월·화 휴무(목요일 확인 필요)"
+        },
+        "name_i18n": {
+          "ja": "gonno bakery market",
+          "zh": "gonno bakery market",
+          "en": "gonno bakery market",
+          "ko": "곤노 베이커리 마켓"
+        },
+        "desc_i18n": {
+          "ja": "葛西の住宅街にあるかわいいパン屋。テラス席でカフェも楽しめ、眼鏡の食パンがTVCM出演。",
+          "zh": "葛西住宅区可爱面包店，露台可享咖啡，戴眼镜的吐司曾上电视广告。",
+          "en": "A cute bakery in a Kasai residential neighborhood with terrace café; its glasses-wearing toast starred in a TV CM.",
+          "ko": "카사이 주택가에 있는 귀여운 빵집. 테라스에서 카페도 즐기며, 안경 쓴 식빵이 TV CM 출연."
+        },
+        "hours_i18n": {
+          "ja": "8:00～16:00（L.O.15:00）／月・火曜休（木曜は要確認）",
+          "zh": "8:00–16:00（最后点单15:00）／周一、二休息（周四需确认）",
+          "en": "8:00–16:00 (L.O. 15:00); closed Mon/Tue; check Thu",
+          "ko": "8:00~16:00 (LO 15:00) / 월·화 휴무(목요일 확인 필요)"
+        },
+        "address": "東京都江戸川区西葛西7-29-10 西葛西アパートメント2-101",
+        "menu": [
+          {
+            "item": "チョコタルト",
+            "img": "../images/料理/gonno bakery market_0_チョコタルト.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.hotpepper.jp/strJ001234384/food/",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "クリームパン",
+            "img": "../images/料理/gonno bakery market_1_クリームパン.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.hotpepper.jp/strJ001234384/food/",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "パンの盛り合わせ",
+            "img": "../images/料理/gonno bakery market_2_パンの盛り合わせ.jpg"
+          },
+          {
+            "item": "フレッシュトマトとバジルのピッツァ",
+            "img": "../images/料理/gonno bakery market_3_フレッシュトマトとバジルのピッツァ.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "チョコタルト",
+            "zh": "巧克力挞",
+            "en": "Chocolate tart",
+            "ko": "초코 타르트"
+          },
+          {
+            "ja": "クリームパン",
+            "zh": "卡仕达奶油面包",
+            "en": "Custard cream bun",
+            "ko": "커스터드 크림빵"
+          },
+          {
+            "ja": "パンの盛り合わせ",
+            "zh": "面包拼盘",
+            "en": "Bread assortment",
+            "ko": "빵 모둠"
+          },
+          {
+            "ja": "フレッシュトマトとバジルのピッツァ",
+            "zh": "鲜番茄罗勒披萨",
+            "en": "Fresh tomato & basil pizza",
+            "ko": "신선한 토마토와 바질 피자"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "公式店舗案内は8:00～16:00（L.O.15:00）。月・火曜休だが、公式サイト内のSNS表示には木曜休の記載もあり、木曜は要確認。チョコタルト・クリームパンは2022年6月1日更新の店舗掲載メニューで商品名を確認したもので、現行価格・販売・在庫は未確認。",
+            "i18n": {
+              "ja": "公式店舗案内は8:00～16:00（L.O.15:00）。月・火曜休だが、公式サイト内のSNS表示には木曜休の記載もあり、木曜は要確認。チョコタルト・クリームパンは2022年6月1日更新の店舗掲載メニューで商品名を確認したもので、現行価格・販売・在庫は未確認。",
+              "zh": "官网门店资料为8:00–16:00（最后点单15:00），周一、二休；官网内社交账号亦显示周四休息，周四需提前确认。巧克力挞、卡仕达面包仅核实2022年6月1日更新的商家菜单品名，当前价格、供应及库存未核实。",
+              "en": "The official branch lists 8:00–16:00 (LO 15:00) and Mon/Tue closure; its embedded social profile also mentions Thursday closure, so confirm Thursdays. Chocolate tart and custard bun names are documented in the store's menu updated June 1, 2022; current prices, availability and stock are unconfirmed.",
+              "ko": "공식 매장 안내는 8:00~16:00(LO 15:00), 월·화 휴무이나 사이트 내 SNS에는 목요일 휴무도 표기되어 목요일 방문 전 확인 필요. 초코 타르트·커스터드 크림빵은 2022년 6월 1일 갱신된 매장 메뉴에서 상품명만 확인했으며 현재 가격·판매·재고는 미확인."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 162,
+      "name": "めぐろ三ツ星食堂",
+      "before": {
+        "name": "めぐろ三ツ星食堂",
+        "coord": [
+          35.633831,
+          139.719028
+        ],
+        "dist": "JR山手線目黒駅 徒歩4分 / 南北線目黒駅 徒歩4分",
+        "desc": "目黒駅近くの昭和レトロな洋食店。ふわとろオムライスが名物で、観葉植物が並ぶ木造の店先が目印。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "hours": "火～土11:30～14:30（L.O.14:00）、火・木・金18:00～21:30（L.O.21:00）／月・日・祝休",
+        "name_i18n": {
+          "ja": "めぐろ三ツ星食堂",
+          "zh": "目黑三星食堂",
+          "en": "Meguro Mitsuboshi Shokudo",
+          "ko": "메구로 미츠보시 식당"
+        },
+        "desc_i18n": {
+          "ja": "目黒駅近くの昭和レトロな洋食店。ふわとろオムライスが名物で、観葉植物が並ぶ木造の店先が目印。",
+          "zh": "目黑站附近的昭和复古西餐店。招牌是松软嫩滑的蛋包饭，店门口摆放绿植的木造门面是其标志。",
+          "en": "Showa-retro Western restaurant near Meguro Station. Famous for fluffy omelette rice, marked by a wooden storefront lined with plants.",
+          "ko": "메구로역 근처 쇼와 레트로 양식당. 부드러운 오므라이스가 명물이며 식물이 늘어선 목조 점포가 랜드마크."
+        },
+        "hours_i18n": {
+          "ja": "火～土11:30～14:30（L.O.14:00）、火・木・金18:00～21:30（L.O.21:00）／月・日・祝休",
+          "zh": "周二至周六11:30–14:30（最后点单14:00），周二、四、五18:00–21:30（最后点单21:00）；周一、日及节假日休息",
+          "en": "Tue–Sat 11:30–14:30 (L.O.14:00); Tue/Thu/Fri 18:00–21:30 (L.O.21:00); closed Mon, Sun and holidays",
+          "ko": "화~토 11:30~14:30 (LO 14:00), 화·목·금 18:00~21:30 (LO 21:00) / 월·일·공휴일 휴무"
+        },
+        "image": "../images/観光地/めぐろ三ツ星食堂.jpg",
+        "address": "東京都品川区上大崎3-4-6",
+        "menu": [
+          {
+            "item": "お正油オムライス",
+            "img": "../images/料理/めぐろ三ツ星食堂_90_お正油オムライス.webp"
+          },
+          {
+            "item": "オムエビカレー",
+            "img": "../images/料理/めぐろ三ツ星食堂_91_オムエビカレー.webp"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "お正油オムライス",
+            "zh": "酱油蛋包饭（招牌）",
+            "en": "Shoyu Omurice (signature)",
+            "ko": "쇼유 오므라이스(시그니처)"
+          },
+          {
+            "ja": "オムエビカレー",
+            "zh": "虾仁蛋包咖喱",
+            "en": "Omurice Shrimp Curry",
+            "ko": "오무라이스 새우 카레"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "現金のみ（CASH ONLY）",
+            "i18n": {
+              "ja": "現金のみ（CASH ONLY）",
+              "zh": "仅收现金",
+              "en": "Cash only",
+              "ko": "현금만 가능"
+            }
+          },
+          {
+            "text": "ランチのオムライスは曜日替わり。メニュー・価格・営業時間は来店前に確認。",
+            "i18n": {
+              "ja": "ランチのオムライスは曜日替わり。メニュー・価格・営業時間は来店前に確認。",
+              "zh": "午餐蛋包饭按星期轮换，请到访前确认菜单、价格和营业时间。",
+              "en": "Lunch omurice varies by day; confirm menu, prices and hours before visiting.",
+              "ko": "점심 오므라이스는 요일별로 달라 메뉴·가격·영업시간을 방문 전 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://media.jreast.co.jp/articles/1231",
+        "https://tabelog.com/tokyo/A1316/A131601/13013942/"
+      ],
+      "reason": "JR East article updated 2026-06-20 explicitly states facts as of April 2025, corroborates both dish names, building, 5-minute east-exit access and weekday-specific lunch; not restaurant primary evidence, leave sourceType unverified. No current prices imported; hours retained.",
+      "after": {
+        "name": "めぐろ三ツ星食堂",
+        "coord": [
+          35.633831,
+          139.719028
+        ],
+        "dist": "目黒駅東口から徒歩約5分",
+        "desc": "目黒駅近くの昭和レトロな洋食店。ふわとろオムライスが名物で、観葉植物が並ぶ木造の店先が目印。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "hours": "火～土11:30～14:30（L.O.14:00）、火・木・金18:00～21:30（L.O.21:00）／月・日・祝休",
+        "name_i18n": {
+          "ja": "めぐろ三ツ星食堂",
+          "zh": "目黑三星食堂",
+          "en": "Meguro Mitsuboshi Shokudo",
+          "ko": "메구로 미츠보시 식당"
+        },
+        "desc_i18n": {
+          "ja": "目黒駅近くの昭和レトロな洋食店。ふわとろオムライスが名物で、観葉植物が並ぶ木造の店先が目印。",
+          "zh": "目黑站附近的昭和复古西餐店。招牌是松软嫩滑的蛋包饭，店门口摆放绿植的木造门面是其标志。",
+          "en": "Showa-retro Western restaurant near Meguro Station. Famous for fluffy omelette rice, marked by a wooden storefront lined with plants.",
+          "ko": "메구로역 근처 쇼와 레트로 양식당. 부드러운 오므라이스가 명물이며 식물이 늘어선 목조 점포가 랜드마크."
+        },
+        "hours_i18n": {
+          "ja": "火～土11:30～14:30（L.O.14:00）、火・木・金18:00～21:30（L.O.21:00）／月・日・祝休",
+          "zh": "周二至周六11:30–14:30（最后点单14:00），周二、四、五18:00–21:30（最后点单21:00）；周一、日及节假日休息",
+          "en": "Tue–Sat 11:30–14:30 (L.O.14:00); Tue/Thu/Fri 18:00–21:30 (L.O.21:00); closed Mon, Sun and holidays",
+          "ko": "화~토 11:30~14:30 (LO 14:00), 화·목·금 18:00~21:30 (LO 21:00) / 월·일·공휴일 휴무"
+        },
+        "image": "../images/観光地/めぐろ三ツ星食堂.jpg",
+        "address": "東京都品川区上大崎3-4-6 瑛和目黒ビル1F",
+        "menu": [
+          {
+            "item": "お正油オムライス",
+            "img": "../images/料理/めぐろ三ツ星食堂_90_お正油オムライス.webp"
+          },
+          {
+            "item": "オムエビカレー",
+            "img": "../images/料理/めぐろ三ツ星食堂_91_オムエビカレー.webp"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "お正油オムライス",
+            "zh": "酱油蛋包饭（招牌）",
+            "en": "Shoyu Omurice (signature)",
+            "ko": "쇼유 오므라이스(시그니처)"
+          },
+          {
+            "ja": "オムエビカレー",
+            "zh": "虾仁蛋包咖喱",
+            "en": "Omurice Shrimp Curry",
+            "ko": "오무라이스 새우 카레"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "現金のみ（CASH ONLY）",
+            "i18n": {
+              "ja": "現金のみ（CASH ONLY）",
+              "zh": "仅收现金",
+              "en": "Cash only",
+              "ko": "현금만 가능"
+            }
+          },
+          {
+            "text": "JR東日本の記事（2025年4月取材情報）ではお正油オムライスのランチ提供は火・水・木・土曜、オムエビカレーも掲載。曜日・価格・営業時間は来店前に確認。",
+            "i18n": {
+              "ja": "JR東日本の記事（2025年4月取材情報）ではお正油オムライスのランチ提供は火・水・木・土曜、オムエビカレーも掲載。曜日・価格・営業時間は来店前に確認。",
+              "zh": "JR东日本文章（2025年4月资料）显示酱油蛋包饭午餐供应为周二、三、四、六，也介绍了虾仁蛋包咖喱；到访前确认供应日、价格及营业时间。",
+              "en": "JR East's article (information as of April 2025) lists shoyu omurice at lunch on Tue/Wed/Thu/Sat and also describes shrimp omelette curry. Confirm serving days, prices and hours before visiting.",
+              "ko": "JR동일본 기사(2025년 4월 기준)는 쇼유 오므라이스 점심 제공일을 화·수·목·토로 안내하고 새우 오므 카레도 소개한다. 제공 요일·가격·영업시간은 방문 전 확인."
+            }
+          }
+        ],
+        "distSource": "https://media.jreast.co.jp/articles/1231"
+      }
+    }
+  ]
+}

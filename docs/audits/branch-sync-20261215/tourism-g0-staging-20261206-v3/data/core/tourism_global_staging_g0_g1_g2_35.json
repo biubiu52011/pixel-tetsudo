@@ -1,0 +1,586 @@
+{
+  "batch": "G0/G1/G2-35",
+  "asOf": "2026-12-06",
+  "base": "59ffff773f2f35a77bc03d6fbee3dd141adc5dda",
+  "status": "staging_review",
+  "summary": {
+    "locations": 501,
+    "changed": 3,
+    "menu": 379,
+    "official": 131,
+    "unverified": 248,
+    "unverifiedPriced": 80,
+    "visitNotes": 131
+  },
+  "records": [
+    {
+      "index": 473,
+      "name": "北千住fuji",
+      "before": {
+        "name": "北千住fuji",
+        "coord": [
+          35.74953,
+          139.80834
+        ],
+        "dist": "JR常磐線ほか北千住駅東口から徒歩約5分",
+        "desc": "「わざわざ足を運んでくれる人のための特別な空間にしたかったから、あえて繁華街から少し離れたところに店を出しました」と話すのは、店主の竹崎さん。店は北千住駅東口の住宅街にある2階建ての古民家。かつてプラモデル店として親しまれていたその家を「なるべく元の風合いを活かしながら、今に馴染むように手を加えました」といいます。この店の主役は、店の真ん中に置かれたキッチン。炭火焼きの香ばしい匂いが広がり、料理が出来上がるまでのライブ感も楽しめるのが魅力です。一品料理は、和食や中華をベースにした創作料理が中心。冷製チンジャオロースのように、オリジナリティあふれる遊び心がプラスされています。千住ネギや近所の豆腐屋さんの豆腐など、地元食材もさりげなく取り入れ、器は江戸から明治、大正期の古いものを使用し、細部にまでこだわりを感じさせます。古きよき空間に、今のセンスがほどよく溶け合う。いつもより少しだけ豊かな夜を過ごせる、北千住の隠れ家です。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "drink"
+        ],
+        "image": "../images/観光地/北千住fuji.jpg",
+        "hours": "16:00～23:00（LO 22:30）",
+        "fee": "飲放コース 6,000円〜",
+        "name_i18n": {
+          "ja": "北千住fuji",
+          "zh": "北千住fuji",
+          "en": "Kitasenju Fuji",
+          "ko": "기타센주 후지"
+        },
+        "desc_i18n": {
+          "ja": "「わざわざ足を運んでくれる人のための特別な空間にしたかったから、あえて繁華街から少し離れたところに店を出しました」と話すのは、店主の竹崎さん。店は北千住駅東口の住宅街にある2階建ての古民家。かつてプラモデル店として親しまれていたその家を「なるべく元の風合いを活かしながら、今に馴染むように手を加えました」といいます。この店の主役は、店の真ん中に置かれたキッチン。炭火焼きの香ばしい匂いが広がり、料理が出来上がるまでのライブ感も楽しめるのが魅力です。一品料理は、和食や中華をベースにした創作料理が中心。冷製チンジャオロースのように、オリジナリティあふれる遊び心がプラスされています。千住ネギや近所の豆腐屋さんの豆腐など、地元食材もさりげなく取り入れ、器は江戸から明治、大正期の古いものを使用し、細部にまでこだわりを感じさせます。古きよき空間に、今のセンスがほどよく溶け合う。いつもより少しだけ豊かな夜を過ごせる、北千住の隠れ家です。",
+          "zh": "\"想为专程前来的人打造一个特别的空间，所以特意把店开在了离闹市区稍远的地方\"，店主竹崎说。店是北千住站东口住宅区里一栋两层古民宅。这栋曾被当作塑料模型店而为人熟知的房子，\"尽可能保留原来的风貌，又做了融入当下的改造\"。这家店的主角是位于正中间的厨房。炭火烤的香气四溢，还能享受料理出炉前的现场感，这是它的魅力所在。单品料理以日料和中餐为基底的创作料理为主，还加入了像冷制青椒肉丝那样充满原创性的巧思。千住葱、附近豆腐店的豆腐等本地食材也被不动声色地融入其中，餐具则使用江户到明治、大正时代的旧物，细节处尽显讲究。古老美好的空间里，当下的品味恰到好处地交融。这里是能度过比平时稍显丰盛夜晚的北千住隐秘小店。",
+          "en": "\"I wanted a special space for people who make the trip, so I deliberately placed the shop a little away from the busy quarters,\" says owner Takezaki. The shop occupies a two-story kominka in the residential area east of Kitasenju Station. The house, once loved as a plastic model shop, was \"kept as close to its original character as possible while being adapted to the present.\" The protagonist is the kitchen at the center: charcoal-grilling fragrance fills the air, and the live show of dishes coming together is part of the appeal. The small plates are creative cooking grounded in washoku and Chinese — with playful originals like a chilled chinjao-rosu. Senju negi, tofu from a neighborhood shop, and other local ingredients slip in quietly, while vessels are antiques from Edo through Meiji and Taisho — attention to every detail. Old warmth and current taste blend just right. A Kitasenju hideaway for an evening a little richer than usual.",
+          "ko": "\"일부러 찾아와 주는 사람을 위한 특별한 공간을 만들고 싶어서, 굳이 번화가에서 조금 떨어진 곳에 가게를 냈어요\"라고 주인장 다케자키 씨. 가게는 기타센쥬역 동쪽 출구 주택가에 있는 2층 고민가. 예전에 프라모델 가게로 사랑받던 이 집을 \"가능한 한 원래 분위기를 살리면서 지금에 맞게 손을 봤어요\"라고 해요. 이 가게의 주인공은 한가운데 놓인 주방. 숯불구이의 고소한 향이 퍼지고 요리가 완성되기까지의 라이브 감각도 즐길 수 있는 게 매력이에요. 일품 요리는 일식과 중식을 바탕으로 한 창작 요리가 중심. 냉채 칭자오러우스처럼 독창성이 넘치는 재미를 더했어요. 센주 파, 근처 두부 가게의 두부 등 지역 식자재도 자연스럽게 녹아 있고, 그릇은 에도에서 메이지·다이쇼 시대의 오래된 것을 사용해 디테일까지 정성을 느끼게 해요. 오래된 좋은 공간에 지금의 감각이 절묘하게 어우러져요. 평소보다 조금 더 풍요로운 밤을 보낼 수 있는 기타센쥬의 숨은 가게예요."
+        },
+        "hours_i18n": {
+          "ja": "16:00～23:00（LO 22:30）",
+          "zh": "16:00～23:00（LO 22:30）",
+          "en": "16:00～23:00（LO 22:30）",
+          "ko": "16:00～23:00（LO 22:30）"
+        },
+        "fee_i18n": {
+          "ja": "飲放コース 6,000円〜",
+          "zh": "畅饮套餐 6,000日元起",
+          "en": "All-you-can-drink course from ¥6,000",
+          "ko": "음료 무제한 코스 6,000엔~"
+        },
+        "address": "東京都足立区千住旭町7-28",
+        "menu": [
+          {
+            "item": "千住fuji盛り（前菜6種）",
+            "price": "1,980円",
+            "img": "../images/料理/北千住fuji_90_千住fuji盛り（前菜6種）.jpg"
+          },
+          {
+            "item": "炭焼！宮崎地鶏骨付きモモ焼き",
+            "price": "1,480円",
+            "img": "../images/料理/北千住fuji_91_炭焼！宮崎地鶏骨付きモモ焼き.jpg"
+          },
+          {
+            "item": "2時間飲み放題コース",
+            "price": "6,000円",
+            "cover": "../images/観光地/北千住fuji.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "千住fuji盛り（前菜6種）",
+            "zh": "千住fuji拼盘（前菜6种）",
+            "en": "Senju fuji platter (6 appetizers)",
+            "ko": "센주후지 모둠(전채 6종)"
+          },
+          {
+            "ja": "炭焼！宮崎地鶏骨付きモモ焼き",
+            "zh": "炭烤！宫崎地鸡带骨鸡腿",
+            "en": "Charcoal-grilled Miyazaki jidori bone-in thigh",
+            "ko": "숯불! 미야자키 지도리 뼈있는 닭다리구이"
+          },
+          {
+            "ja": "2時間飲み放題コース",
+            "zh": "2小时畅饮套餐",
+            "en": "2-hour all-you-can-drink course",
+            "ko": "2시간 음료 무제한 코스"
+          }
+        ]
+      },
+      "after": {
+        "name": "北千住fuji",
+        "coord": [
+          35.74953,
+          139.80834
+        ],
+        "dist": "JR常磐線ほか北千住駅東口から徒歩約5分",
+        "desc": "「わざわざ足を運んでくれる人のための特別な空間にしたかったから、あえて繁華街から少し離れたところに店を出しました」と話すのは、店主の竹崎さん。店は北千住駅東口の住宅街にある2階建ての古民家。かつてプラモデル店として親しまれていたその家を「なるべく元の風合いを活かしながら、今に馴染むように手を加えました」といいます。この店の主役は、店の真ん中に置かれたキッチン。炭火焼きの香ばしい匂いが広がり、料理が出来上がるまでのライブ感も楽しめるのが魅力です。一品料理は、和食や中華をベースにした創作料理が中心。冷製チンジャオロースのように、オリジナリティあふれる遊び心がプラスされています。千住ネギや近所の豆腐屋さんの豆腐など、地元食材もさりげなく取り入れ、器は江戸から明治、大正期の古いものを使用し、細部にまでこだわりを感じさせます。古きよき空間に、今のセンスがほどよく溶け合う。いつもより少しだけ豊かな夜を過ごせる、北千住の隠れ家です。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "drink"
+        ],
+        "image": "../images/観光地/北千住fuji.jpg",
+        "hours": "16:00～23:00（料理・ドリンクLO22:30）、定休日なし",
+        "name_i18n": {
+          "ja": "北千住fuji",
+          "zh": "北千住fuji",
+          "en": "Kitasenju Fuji",
+          "ko": "기타센주 후지"
+        },
+        "desc_i18n": {
+          "ja": "「わざわざ足を運んでくれる人のための特別な空間にしたかったから、あえて繁華街から少し離れたところに店を出しました」と話すのは、店主の竹崎さん。店は北千住駅東口の住宅街にある2階建ての古民家。かつてプラモデル店として親しまれていたその家を「なるべく元の風合いを活かしながら、今に馴染むように手を加えました」といいます。この店の主役は、店の真ん中に置かれたキッチン。炭火焼きの香ばしい匂いが広がり、料理が出来上がるまでのライブ感も楽しめるのが魅力です。一品料理は、和食や中華をベースにした創作料理が中心。冷製チンジャオロースのように、オリジナリティあふれる遊び心がプラスされています。千住ネギや近所の豆腐屋さんの豆腐など、地元食材もさりげなく取り入れ、器は江戸から明治、大正期の古いものを使用し、細部にまでこだわりを感じさせます。古きよき空間に、今のセンスがほどよく溶け合う。いつもより少しだけ豊かな夜を過ごせる、北千住の隠れ家です。",
+          "zh": "\"想为专程前来的人打造一个特别的空间，所以特意把店开在了离闹市区稍远的地方\"，店主竹崎说。店是北千住站东口住宅区里一栋两层古民宅。这栋曾被当作塑料模型店而为人熟知的房子，\"尽可能保留原来的风貌，又做了融入当下的改造\"。这家店的主角是位于正中间的厨房。炭火烤的香气四溢，还能享受料理出炉前的现场感，这是它的魅力所在。单品料理以日料和中餐为基底的创作料理为主，还加入了像冷制青椒肉丝那样充满原创性的巧思。千住葱、附近豆腐店的豆腐等本地食材也被不动声色地融入其中，餐具则使用江户到明治、大正时代的旧物，细节处尽显讲究。古老美好的空间里，当下的品味恰到好处地交融。这里是能度过比平时稍显丰盛夜晚的北千住隐秘小店。",
+          "en": "\"I wanted a special space for people who make the trip, so I deliberately placed the shop a little away from the busy quarters,\" says owner Takezaki. The shop occupies a two-story kominka in the residential area east of Kitasenju Station. The house, once loved as a plastic model shop, was \"kept as close to its original character as possible while being adapted to the present.\" The protagonist is the kitchen at the center: charcoal-grilling fragrance fills the air, and the live show of dishes coming together is part of the appeal. The small plates are creative cooking grounded in washoku and Chinese — with playful originals like a chilled chinjao-rosu. Senju negi, tofu from a neighborhood shop, and other local ingredients slip in quietly, while vessels are antiques from Edo through Meiji and Taisho — attention to every detail. Old warmth and current taste blend just right. A Kitasenju hideaway for an evening a little richer than usual.",
+          "ko": "\"일부러 찾아와 주는 사람을 위한 특별한 공간을 만들고 싶어서, 굳이 번화가에서 조금 떨어진 곳에 가게를 냈어요\"라고 주인장 다케자키 씨. 가게는 기타센쥬역 동쪽 출구 주택가에 있는 2층 고민가. 예전에 프라모델 가게로 사랑받던 이 집을 \"가능한 한 원래 분위기를 살리면서 지금에 맞게 손을 봤어요\"라고 해요. 이 가게의 주인공은 한가운데 놓인 주방. 숯불구이의 고소한 향이 퍼지고 요리가 완성되기까지의 라이브 감각도 즐길 수 있는 게 매력이에요. 일품 요리는 일식과 중식을 바탕으로 한 창작 요리가 중심. 냉채 칭자오러우스처럼 독창성이 넘치는 재미를 더했어요. 센주 파, 근처 두부 가게의 두부 등 지역 식자재도 자연스럽게 녹아 있고, 그릇은 에도에서 메이지·다이쇼 시대의 오래된 것을 사용해 디테일까지 정성을 느끼게 해요. 오래된 좋은 공간에 지금의 감각이 절묘하게 어우러져요. 평소보다 조금 더 풍요로운 밤을 보낼 수 있는 기타센쥬의 숨은 가게예요."
+        },
+        "hours_i18n": {
+          "ja": "16:00～23:00（料理・ドリンクLO22:30）、定休日なし",
+          "zh": "16:00～23:00（餐饮最后点单22:30），无固定休息日",
+          "en": "16:00–23:00 (food/drink L.O. 22:30); no regular closing day",
+          "ko": "16:00~23:00(음식·음료 LO22:30), 정기 휴무 없음"
+        },
+        "address": "東京都足立区千住旭町7-28",
+        "menu": [
+          {
+            "item": "千住fuji盛り（前菜6種）",
+            "img": "../images/料理/北千住fuji_90_千住fuji盛り（前菜6種）.jpg",
+            "price": "1,980円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://kitasenjufuji.owst.jp/foods",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "炭焼！宮崎地鶏骨付きモモ焼き",
+            "img": "../images/料理/北千住fuji_91_炭焼！宮崎地鶏骨付きモモ焼き.jpg",
+            "price": "1,480円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://kitasenjufuji.owst.jp/foods",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "2時間飲み放題コース",
+            "cover": "../images/観光地/北千住fuji.jpg",
+            "coverRole": "shop",
+            "price": "6,000円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://kitasenjufuji.owst.jp/courses",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "千住fuji盛り（前菜6種）",
+            "zh": "千住fuji拼盘（前菜6种）",
+            "en": "Senju fuji platter (6 appetizers)",
+            "ko": "센주후지 모둠(전채 6종)"
+          },
+          {
+            "ja": "炭焼！宮崎地鶏骨付きモモ焼き",
+            "zh": "炭烤！宫崎地鸡带骨鸡腿",
+            "en": "Charcoal-grilled Miyazaki jidori bone-in thigh",
+            "ko": "숯불! 미야자키 지도리 뼈있는 닭다리구이"
+          },
+          {
+            "ja": "2時間飲み放題コース",
+            "zh": "2小时畅饮套餐",
+            "en": "2-hour all-you-can-drink course",
+            "ko": "2시간 음료 무제한 코스"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "公式案内では全席禁煙、店外喫煙可。カード・交通系IC・QR決済可。2時間飲み放題コースは7品・1名から、終了30分前LO。価格・提供内容は来店時に確認。",
+            "i18n": {
+              "ja": "公式案内では全席禁煙、店外喫煙可。カード・交通系IC・QR決済可。2時間飲み放題コースは7品・1名から、終了30分前LO。価格・提供内容は来店時に確認。",
+              "zh": "官网列全席禁烟、店外可吸烟；支持银行卡、交通IC卡及二维码支付。两小时畅饮套餐含7道菜、1人起，结束前30分钟停止点单。到店确认现价及供应。",
+              "en": "Official listing states indoor nonsmoking, outdoor smoking permitted; cards, transit IC and QR payments accepted. Two-hour course has seven dishes, from one guest, last order 30 minutes before end. Confirm current prices and availability.",
+              "ko": "공식 안내상 전석 금연, 실외 흡연 가능. 카드·교통 IC·QR 결제 가능. 2시간 음료 무제한 코스는 7품·1명부터, 종료 30분 전 LO. 현행 가격·제공 내용 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://kitasenjufuji.owst.jp/foods",
+        "https://kitasenjufuji.owst.jp/courses",
+        "https://kitasenjufuji.owst.jp/"
+      ],
+      "reason": "Official menu confirms three tax-inclusive prices and course constraints, official homepage confirms opening, payment and smoking conditions."
+    },
+    {
+      "index": 471,
+      "name": "寿司と炭火 大地",
+      "before": {
+        "name": "寿司と炭火 大地",
+        "coord": [
+          35.76115,
+          139.8267
+        ],
+        "dist": "JR常磐線・東京メトロ千代田線綾瀬駅東口から徒歩約3分",
+        "desc": "カジュアルでモダンな雰囲気とスタッフの朗らかな接客がそうさせるのか、お品書きを見るまでは創作和食店のような趣。実際は生けすを備え、締めたての活魚を使った本格的な江戸前寿司が楽しめるお店です。ネタとのバランスを熟考して吟味したという米は、山形県産の雪若丸。しっかりとした粒感が特徴です。さらに、江戸前の寿司職人たちが絶大な信頼をおく老舗醸造の合わせ酢でシャリを仕上げています。そのまま食べられるように、ネタごとに塩や煮切り醤油をほどこすひと手間を惜しみません。たとえば塩だけでも藻塩、岩塩、雪塩など数種類を使い分けるこだわりようです。日本酒のラインナップは常時30種ほどあり、人気の３種飲み比べセットも充実。「甘口から辛口まで味わいが異なるものを組み合わせているので、どんなタイプが好みなのかを知るきっかけにもなります」と、渡邊店長。日本酒談義のさなか、寿司だけではなく炭火焼きも二枚看板で、さらに肌寒い時期から登場するおでんも人気と聞けば、ますます足を運ぶ機会が増えそうです。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "drink"
+        ],
+        "image": "../images/観光地/寿司と炭火 大地.jpg",
+        "hours": "16:00〜24:00（料理LO23:00、ドリンクLO23:30）、",
+        "fee": "海鮮ばらちらし 1,620円〜",
+        "name_i18n": {
+          "ja": "寿司と炭火 大地",
+          "zh": "寿司与炭火 大地",
+          "en": "Sushi to Sumibi Daichi",
+          "ko": "스시토 숌비 다이치"
+        },
+        "desc_i18n": {
+          "ja": "カジュアルでモダンな雰囲気とスタッフの朗らかな接客がそうさせるのか、お品書きを見るまでは創作和食店のような趣。実際は生けすを備え、締めたての活魚を使った本格的な江戸前寿司が楽しめるお店です。ネタとのバランスを熟考して吟味したという米は、山形県産の雪若丸。しっかりとした粒感が特徴です。さらに、江戸前の寿司職人たちが絶大な信頼をおく老舗醸造の合わせ酢でシャリを仕上げています。そのまま食べられるように、ネタごとに塩や煮切り醤油をほどこすひと手間を惜しみません。たとえば塩だけでも藻塩、岩塩、雪塩など数種類を使い分けるこだわりようです。日本酒のラインナップは常時30種ほどあり、人気の３種飲み比べセットも充実。「甘口から辛口まで味わいが異なるものを組み合わせているので、どんなタイプが好みなのかを知るきっかけにもなります」と、渡邊店長。日本酒談義のさなか、寿司だけではなく炭火焼きも二枚看板で、さらに肌寒い時期から登場するおでんも人気と聞けば、ますます足を運ぶ機会が増えそうです。",
+          "zh": "轻松摩登的氛围和店员明朗的接待，让这家店在看菜单之前像是一家创作和食店。实际上店里备有活鱼池，能品尝到使用刚处理好的活鱼的正宗江户前寿司。与鱼料平衡仔细斟酌过的大米选用山形县产雪若丸，颗粒感扎实是其特征。醋饭则用江户前寿司职人们极为信赖的老字号酿造混合醋。为了能直接入口，每种鱼料都毫不吝啬地施以盐或煮切酱油。光是盐就分藻盐、岩盐、雪盐等好几种，讲究至极。日本酒常备约30种，人气3种对比套装也很充实。\"把甜口到辛口风味各异的组合在一起，也是了解自己偏好的契机\"，渡边店长说。聊着日本酒的话题，寿司之外炭火烤也是另一块招牌，天冷时出场的关东煮也很有人气——这么听下来，登门的理由越来越多。",
+          "en": "With its casual-modern air and cheerful service, this place reads as a creative washoku restaurant until you see the menu. In fact it keeps a live tank, and serves proper Edomae sushi made with fish finished just before serving. The rice, chosen to balance the toppings, is Yamagata's Yukimaru, known for its firm bite. The shari is finished with a blended vinegar from a long-established brewery that Edomae sushi chefs trust implicitly. Each topping gets a practiced touch of salt or nikiri soy so it can be eaten as-is; even the salts alone — seaweed salt, rock salt, snow salt — are switched by the piece. Some 30 sakes are always on hand, with a popular three-glass comparison set. \"Pairing dry and sweet styles lets people discover their own preferences,\" says manager Watanabe. Between the sushi and the charcoal-grilled items (the other banner), plus the oden that appears as the weather cools, there's every reason to keep coming back.",
+          "ko": "캐주얼하고 모던한 분위기와 스태프의 밝은 응대 덕에 메뉴판을 보기 전까지는 창작 일식집 같은 인상. 실제로는 활어 수조를 갖추고 방금 손질한 활어로 만든 정통 에도마에 초밥을 즐길 수 있는 가게예요. 토핑과의 균형을 신중히 고른 쌀은 야마가타현산 유키마루. 단단한 식감이 특징이에요. 초밥 밥은 에도마에 초밥 장인들이 크게 신뢰하는 노포 양조의 블렌드 식초로 마무리해요. 그대로 먹을 수 있도록 토핑마다 소금이나 조림간장을 더하는 손길을 아끼지 않아요. 소금만 해도 해조소금, 암염, 설염 등 몇 종류를 구분해 쓸 정도로 깐깐해요. 일본주는 상시 30종 정도 갖추고 인기 3종 비교 세트도 충실해요. \"단맛부터 매운맛까지 맛이 다른 것을 조합해 두어 자신이 어떤 타입인지 알게 되는 계기도 돼요\"라고 와타나베 점장. 일본주 이야기를 나누는 사이, 초밥뿐 아니라 숯불구이도 양대 간판이고 쌀쌀한 계절부터 등장하는 오뎅도 인기라니 갈 일이 더 늘 것 같아요."
+        },
+        "hours_i18n": {
+          "ja": "16:00〜24:00（料理LO23:00、ドリンクLO23:30）、",
+          "zh": "16:00～24:00（餐食最后点单23:00、饮品最后点单23:30）",
+          "en": "16:00–24:00 (food L.O. 23:00, drinks L.O. 23:30)",
+          "ko": "16:00~24:00(푸드 LO 23:00, 드링크 LO 23:30)"
+        },
+        "fee_i18n": {
+          "ja": "海鮮ばらちらし 1,620円〜",
+          "zh": "海鲜散寿司 1,620日元起",
+          "en": "Seafood chirashi from ¥1,620",
+          "ko": "해산물 바라치라시 1,620엔~"
+        },
+        "address": "東京都足立区綾瀬2-24-11",
+        "menu": [
+          {
+            "item": "海鮮ばらちらし",
+            "price": "1,620円",
+            "cover": "../images/観光地/寿司と炭火 大地.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "カニといくらのポテサラ",
+            "price": "748円",
+            "cover": "../images/観光地/寿司と炭火 大地.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "奈良漬けクリームチーズ",
+            "price": "638円",
+            "cover": "../images/観光地/寿司と炭火 大地.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "海鮮ばらちらし",
+            "zh": "海鲜散寿司",
+            "en": "Seafood chirashi",
+            "ko": "해산물 바라치라시"
+          },
+          {
+            "ja": "カニといくらのポテサラ",
+            "zh": "蟹肉与鲑鱼子土豆沙拉",
+            "en": "Crab & salmon roe potato salad",
+            "ko": "게와 이쿠라 포테이토 샐러드"
+          },
+          {
+            "ja": "奈良漬けクリームチーズ",
+            "zh": "奈良渍奶油芝士",
+            "en": "Nara-zuke cream cheese",
+            "ko": "나라즈케 크림치즈"
+          }
+        ]
+      },
+      "after": {
+        "name": "寿司と炭火 大地",
+        "coord": [
+          35.76115,
+          139.8267
+        ],
+        "dist": "JR常磐線・東京メトロ千代田線綾瀬駅東口から徒歩約3分",
+        "desc": "カジュアルでモダンな雰囲気とスタッフの朗らかな接客がそうさせるのか、お品書きを見るまでは創作和食店のような趣。実際は生けすを備え、締めたての活魚を使った本格的な江戸前寿司が楽しめるお店です。ネタとのバランスを熟考して吟味したという米は、山形県産の雪若丸。しっかりとした粒感が特徴です。さらに、江戸前の寿司職人たちが絶大な信頼をおく老舗醸造の合わせ酢でシャリを仕上げています。そのまま食べられるように、ネタごとに塩や煮切り醤油をほどこすひと手間を惜しみません。たとえば塩だけでも藻塩、岩塩、雪塩など数種類を使い分けるこだわりようです。日本酒のラインナップは常時30種ほどあり、人気の３種飲み比べセットも充実。「甘口から辛口まで味わいが異なるものを組み合わせているので、どんなタイプが好みなのかを知るきっかけにもなります」と、渡邊店長。日本酒談義のさなか、寿司だけではなく炭火焼きも二枚看板で、さらに肌寒い時期から登場するおでんも人気と聞けば、ますます足を運ぶ機会が増えそうです。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "drink"
+        ],
+        "image": "../images/観光地/寿司と炭火 大地.jpg",
+        "hours": "16:00～翌0:00（料理LO23:00、ドリンクLO23:30）、定休日なし",
+        "name_i18n": {
+          "ja": "寿司と炭火 大地",
+          "zh": "寿司与炭火 大地",
+          "en": "Sushi to Sumibi Daichi",
+          "ko": "스시토 숌비 다이치"
+        },
+        "desc_i18n": {
+          "ja": "カジュアルでモダンな雰囲気とスタッフの朗らかな接客がそうさせるのか、お品書きを見るまでは創作和食店のような趣。実際は生けすを備え、締めたての活魚を使った本格的な江戸前寿司が楽しめるお店です。ネタとのバランスを熟考して吟味したという米は、山形県産の雪若丸。しっかりとした粒感が特徴です。さらに、江戸前の寿司職人たちが絶大な信頼をおく老舗醸造の合わせ酢でシャリを仕上げています。そのまま食べられるように、ネタごとに塩や煮切り醤油をほどこすひと手間を惜しみません。たとえば塩だけでも藻塩、岩塩、雪塩など数種類を使い分けるこだわりようです。日本酒のラインナップは常時30種ほどあり、人気の３種飲み比べセットも充実。「甘口から辛口まで味わいが異なるものを組み合わせているので、どんなタイプが好みなのかを知るきっかけにもなります」と、渡邊店長。日本酒談義のさなか、寿司だけではなく炭火焼きも二枚看板で、さらに肌寒い時期から登場するおでんも人気と聞けば、ますます足を運ぶ機会が増えそうです。",
+          "zh": "轻松摩登的氛围和店员明朗的接待，让这家店在看菜单之前像是一家创作和食店。实际上店里备有活鱼池，能品尝到使用刚处理好的活鱼的正宗江户前寿司。与鱼料平衡仔细斟酌过的大米选用山形县产雪若丸，颗粒感扎实是其特征。醋饭则用江户前寿司职人们极为信赖的老字号酿造混合醋。为了能直接入口，每种鱼料都毫不吝啬地施以盐或煮切酱油。光是盐就分藻盐、岩盐、雪盐等好几种，讲究至极。日本酒常备约30种，人气3种对比套装也很充实。\"把甜口到辛口风味各异的组合在一起，也是了解自己偏好的契机\"，渡边店长说。聊着日本酒的话题，寿司之外炭火烤也是另一块招牌，天冷时出场的关东煮也很有人气——这么听下来，登门的理由越来越多。",
+          "en": "With its casual-modern air and cheerful service, this place reads as a creative washoku restaurant until you see the menu. In fact it keeps a live tank, and serves proper Edomae sushi made with fish finished just before serving. The rice, chosen to balance the toppings, is Yamagata's Yukimaru, known for its firm bite. The shari is finished with a blended vinegar from a long-established brewery that Edomae sushi chefs trust implicitly. Each topping gets a practiced touch of salt or nikiri soy so it can be eaten as-is; even the salts alone — seaweed salt, rock salt, snow salt — are switched by the piece. Some 30 sakes are always on hand, with a popular three-glass comparison set. \"Pairing dry and sweet styles lets people discover their own preferences,\" says manager Watanabe. Between the sushi and the charcoal-grilled items (the other banner), plus the oden that appears as the weather cools, there's every reason to keep coming back.",
+          "ko": "캐주얼하고 모던한 분위기와 스태프의 밝은 응대 덕에 메뉴판을 보기 전까지는 창작 일식집 같은 인상. 실제로는 활어 수조를 갖추고 방금 손질한 활어로 만든 정통 에도마에 초밥을 즐길 수 있는 가게예요. 토핑과의 균형을 신중히 고른 쌀은 야마가타현산 유키마루. 단단한 식감이 특징이에요. 초밥 밥은 에도마에 초밥 장인들이 크게 신뢰하는 노포 양조의 블렌드 식초로 마무리해요. 그대로 먹을 수 있도록 토핑마다 소금이나 조림간장을 더하는 손길을 아끼지 않아요. 소금만 해도 해조소금, 암염, 설염 등 몇 종류를 구분해 쓸 정도로 깐깐해요. 일본주는 상시 30종 정도 갖추고 인기 3종 비교 세트도 충실해요. \"단맛부터 매운맛까지 맛이 다른 것을 조합해 두어 자신이 어떤 타입인지 알게 되는 계기도 돼요\"라고 와타나베 점장. 일본주 이야기를 나누는 사이, 초밥뿐 아니라 숯불구이도 양대 간판이고 쌀쌀한 계절부터 등장하는 오뎅도 인기라니 갈 일이 더 늘 것 같아요."
+        },
+        "hours_i18n": {
+          "ja": "16:00～翌0:00（料理LO23:00、ドリンクLO23:30）、定休日なし",
+          "zh": "16:00～次日0:00（餐食最后点单23:00、饮品23:30），无固定休息日",
+          "en": "16:00–midnight (food L.O. 23:00, drinks 23:30); no regular closing day",
+          "ko": "16:00~익일 0:00(음식 LO23:00, 음료 23:30), 정기 휴무 없음"
+        },
+        "address": "東京都足立区綾瀬2-24-11 ホワイトハウス101",
+        "menu": [
+          {
+            "item": "海鮮ばらちらし",
+            "cover": "../images/観光地/寿司と炭火 大地.jpg",
+            "coverRole": "shop",
+            "price": "1,620円（税込・テイクアウト）",
+            "sourceType": "official",
+            "sourceUrl": "https://sushinodaichi-ayase.owst.jp/takeouts",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "カニといくらのポテサラ",
+            "cover": "../images/観光地/寿司と炭火 大地.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "奈良漬けクリームチーズ",
+            "cover": "../images/観光地/寿司と炭火 大地.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "海鮮ばらちらし",
+            "zh": "海鲜散寿司",
+            "en": "Seafood chirashi",
+            "ko": "해산물 바라치라시"
+          },
+          {
+            "ja": "カニといくらのポテサラ",
+            "zh": "蟹肉与鲑鱼子土豆沙拉",
+            "en": "Crab & salmon roe potato salad",
+            "ko": "게와 이쿠라 포테이토 샐러드"
+          },
+          {
+            "ja": "奈良漬けクリームチーズ",
+            "zh": "奈良渍奶油芝士",
+            "en": "Nara-zuke cream cheese",
+            "ko": "나라즈케 크림치즈"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "海鮮ばらちらしは公式テイクアウト価格。高温期は持ち帰りを休止する場合あり。テラス席ペット可、席により喫煙条件が異なる。旧掲載の副菜2品は現行の価格・提供状況未確認。",
+            "i18n": {
+              "ja": "海鮮ばらちらしは公式テイクアウト価格。高温期は持ち帰りを休止する場合あり。テラス席ペット可、席により喫煙条件が異なる。旧掲載の副菜2品は現行の価格・提供状況未確認。",
+              "zh": "海鲜散寿司为官方外带报价，高温季节可能暂停外带；露台可携宠物，吸烟规则因座位而异。其余两种配菜的现价和供应尚未核实。",
+              "en": "Seafood bara-chirashi price is for official takeaway; takeaway may pause in hot weather. Pets permitted on terrace; smoking rules depend on seating. Current prices and availability of the other two sides unverified.",
+              "ko": "해산물 바라치라시는 공식 포장 가격이며 더운 시기 포장 중단 가능. 테라스 반려동물 동반 가능, 좌석별 흡연 조건 상이. 나머지 두 안주의 현행 가격·제공 여부 미확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://sushinodaichi-ayase.owst.jp/takeouts",
+        "https://sushinodaichi-ayase.owst.jp/",
+        "https://tabelog.com/tokyo/A1324/A132404/13260379/dtlmenu/"
+      ],
+      "reason": "Official takeaway menu and store-managed directory confirm 1620 yen and hot-weather restriction; two sides absent from retrieved menus, remove prices without assuming discontinued."
+    },
+    {
+      "index": 462,
+      "name": "TAVETALINA",
+      "before": {
+        "name": "TAVETALINA",
+        "coord": [
+          35.7949,
+          139.7921
+        ],
+        "dist": "東武スカイツリーライン竹ノ塚駅東口から徒歩約5分",
+        "desc": "都内の有名ピッツェリアで腕を磨いてきた大田さんがオーナーシェフを務める薪窯焼きピザ専門店「TAVETALINA」。自慢のピッツァは約30種。そのほかにも、前菜からパスタ、グリル料理まで幅広いメニューを提供しています。メニューのタブレットを開くと、アサイーボウルのバリエーションの多さに驚かされます。アロエ入りのビューティボウル、シリアルたっぷりのクリスピーボウルなど、トッピングの違いではあるものの、お好みのフルーツでカスタムできるものを含めて全11種。アサイーボウルはどれもプレーンヨーグルト入りですが、グリークヨーグルトを使ったものも5種類あり、こちらはお好みのフルーツソースを選ぶスタイルです。また、二人でシェアできるポーションも魅力。「ピッツァとアサイーボウルをシェアして楽しんでいる高校生もいるんですよ」と話す大田さん。2023年にオープンして以来、幅広い年齢層に愛されている様子が伺えます。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/TAVETALINA.jpg",
+        "bestTime": "ランチ・ディナー",
+        "hours": "11:30〜14:00(LO)／17:00〜22:00(LO21:30)",
+        "fee": "ランチピザ 1,588円〜",
+        "name_i18n": {
+          "ja": "TAVETALINA",
+          "zh": "TAVETALINA",
+          "en": "TAVETALINA",
+          "ko": "타베탈리나"
+        },
+        "desc_i18n": {
+          "ja": "都内の有名ピッツェリアで腕を磨いてきた大田さんがオーナーシェフを務める薪窯焼きピザ専門店「TAVETALINA」。自慢のピッツァは約30種。そのほかにも、前菜からパスタ、グリル料理まで幅広いメニューを提供しています。メニューのタブレットを開くと、アサイーボウルのバリエーションの多さに驚かされます。アロエ入りのビューティボウル、シリアルたっぷりのクリスピーボウルなど、トッピングの違いではあるものの、お好みのフルーツでカスタムできるものを含めて全11種。アサイーボウルはどれもプレーンヨーグルト入りですが、グリークヨーグルトを使ったものも5種類あり、こちらはお好みのフルーツソースを選ぶスタイルです。また、二人でシェアできるポーションも魅力。「ピッツァとアサイーボウルをシェアして楽しんでいる高校生もいるんですよ」と話す大田さん。2023年にオープンして以来、幅広い年齢層に愛されている様子が伺えます。",
+          "zh": "曾在都内知名披萨店磨练技艺的大田担任老板兼主厨的薪窑披萨专门店\"TAVETALINA\"。引以为傲的披萨约有30种，此外从前菜到意面、烧烤料理，菜单覆盖面很广。打开点餐平板，巴西莓碗的丰富变化令人惊讶。含芦荟的美容碗、谷物满满的酥脆碗等，虽然差别主要在配料上，但包括可用喜欢的水果定制的在内共11种。巴西莓碗都含原味酸奶，其中用希腊酸奶的也有5种，这一系列是自选水果酱汁的风格。两人分享的份量也很有魅力。\"有高中生会分享披萨和巴西莓碗来吃呢\"，大田说。自2023年开业以来，这家店显然深受各年龄段喜爱。",
+          "en": "A wood-fired pizza specialist run by owner-chef Ota, who sharpened his craft at famous Tokyo pizzerias. The proud pizzas number about 30 kinds, and the menu runs from antipasti to pasta and grilled dishes. Open the tablet menu and you'll be surprised by the range of acai bowls: a beauty bowl with aloe, a crispy bowl thick with cereal — mostly different toppings, plus custom bowls with your choice of fruit, eleven kinds in all. Every acai bowl includes plain yogurt; five use Greek yogurt, in a style where you pick a fruit sauce. Sharing-sized portions are another draw. \"High-schoolers share a pizza and an acai bowl,\" Ota laughs. Since opening in 2023 it clearly wins over every age group.",
+          "ko": "도내 유명 피자 가게에서 실력을 쌓아 온 오타 씨가 오너셰프로 있는 장작화덕 피자 전문점 '타베탈리나'. 자랑하는 피자는 약 30종. 그 외에도 전채부터 파스타, 그릴 요리까지 폭넓은 메뉴를 제공해요. 태블릿 메뉴를 열면 아사이볼의 변화가 풍부함에 놀라게 돼요. 알로에가 든 뷰티볼, 시리얼 가득한 크리스피볼 등 토핑 차이긴 하지만 좋아하는 과일로 커스텀할 수 있는 것까지 합쳐 총 11종. 아사이볼은 모두 플레인 요거트가 들어 있지만 그릭 요거트를 쓴 것도 5종 있어 이쪽은 좋아하는 과일 소스를 고르는 스타일이에요. 둘이서 나눠 먹을 수 있는 포션도 매력. \"피자와 아사이볼을 나눠 먹는 고등학생도 있답니다\"라고 오타 씨. 2023년 오픈 이래 폭넓은 연령층에게 사랑받고 있는 모습이에요."
+        },
+        "hours_i18n": {
+          "ja": "11:30〜14:00(LO)／17:00〜22:00(LO21:30)",
+          "zh": "11:30〜14:00(LO)／17:00〜22:00(LO21:30)",
+          "en": "11:30〜14:00(LO)／17:00〜22:00(LO21:30)",
+          "ko": "11:30〜14:00(LO)／17:00〜22:00(LO21:30)"
+        },
+        "fee_i18n": {
+          "ja": "ランチピザ 1,588円〜",
+          "zh": "午餐披萨 1,588日元起",
+          "en": "Lunch pizza from ¥1,588",
+          "ko": "런치 피자 1,588엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "ランチ・ディナー",
+          "zh": "午/晚餐",
+          "en": "Lunch/dinner",
+          "ko": "런치·디너"
+        },
+        "address": "東京都足立区竹の塚6-10-8",
+        "menu": [
+          {
+            "item": "ソーセージチーズソース揚げピザ",
+            "price": "1,588円",
+            "cover": "../images/観光地/TAVETALINA.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "グリルチキンとキノコミックスのハーフ＆ハーフ",
+            "price": "1,750円",
+            "cover": "../images/観光地/TAVETALINA.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ランチピザ（ミニサラダセット）",
+            "price": "1,690円",
+            "cover": "../images/観光地/TAVETALINA.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ソーセージチーズソース揚げピザ",
+            "zh": "香肠芝士酱炸披萨",
+            "en": "Fried pizza with sausage & cheese sauce",
+            "ko": "소시지 치즈소스 튀김피자"
+          },
+          {
+            "ja": "グリルチキンとキノコミックスのハーフ＆ハーフ",
+            "zh": "烤鸡蘑菇豪华半半披萨",
+            "en": "Grilled chicken & mushroom half & half",
+            "ko": "그릴 치킨&버섯 하프&하프"
+          },
+          {
+            "ja": "ランチピザ（ミニサラダセット）",
+            "zh": "午餐披萨（迷你沙拉套餐）",
+            "en": "Lunch pizza (mini salad set)",
+            "ko": "런치 피자(미니 샐러드 세트)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "テーブルのタブレットで注文",
+            "i18n": {
+              "ja": "テーブルのタブレットで注文",
+              "zh": "用平板点餐",
+              "en": "Order via table tablet",
+              "ko": "테이블 태블릿 주문"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "TAVETALINA",
+        "coord": [
+          35.7949,
+          139.7921
+        ],
+        "dist": "東武スカイツリーライン竹ノ塚駅東口から徒歩約3分",
+        "desc": "都内の有名ピッツェリアで腕を磨いてきた大田さんがオーナーシェフを務める薪窯焼きピザ専門店「TAVETALINA」。自慢のピッツァは約30種。そのほかにも、前菜からパスタ、グリル料理まで幅広いメニューを提供しています。メニューのタブレットを開くと、アサイーボウルのバリエーションの多さに驚かされます。アロエ入りのビューティボウル、シリアルたっぷりのクリスピーボウルなど、トッピングの違いではあるものの、お好みのフルーツでカスタムできるものを含めて全11種。アサイーボウルはどれもプレーンヨーグルト入りですが、グリークヨーグルトを使ったものも5種類あり、こちらはお好みのフルーツソースを選ぶスタイルです。また、二人でシェアできるポーションも魅力。「ピッツァとアサイーボウルをシェアして楽しんでいる高校生もいるんですよ」と話す大田さん。2023年にオープンして以来、幅広い年齢層に愛されている様子が伺えます。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/TAVETALINA.jpg",
+        "hours": "11:30～14:00（LO13:30）、17:00～22:00（LO21:30）、火曜休",
+        "name_i18n": {
+          "ja": "TAVETALINA",
+          "zh": "TAVETALINA",
+          "en": "TAVETALINA",
+          "ko": "타베탈리나"
+        },
+        "desc_i18n": {
+          "ja": "都内の有名ピッツェリアで腕を磨いてきた大田さんがオーナーシェフを務める薪窯焼きピザ専門店「TAVETALINA」。自慢のピッツァは約30種。そのほかにも、前菜からパスタ、グリル料理まで幅広いメニューを提供しています。メニューのタブレットを開くと、アサイーボウルのバリエーションの多さに驚かされます。アロエ入りのビューティボウル、シリアルたっぷりのクリスピーボウルなど、トッピングの違いではあるものの、お好みのフルーツでカスタムできるものを含めて全11種。アサイーボウルはどれもプレーンヨーグルト入りですが、グリークヨーグルトを使ったものも5種類あり、こちらはお好みのフルーツソースを選ぶスタイルです。また、二人でシェアできるポーションも魅力。「ピッツァとアサイーボウルをシェアして楽しんでいる高校生もいるんですよ」と話す大田さん。2023年にオープンして以来、幅広い年齢層に愛されている様子が伺えます。",
+          "zh": "曾在都内知名披萨店磨练技艺的大田担任老板兼主厨的薪窑披萨专门店\"TAVETALINA\"。引以为傲的披萨约有30种，此外从前菜到意面、烧烤料理，菜单覆盖面很广。打开点餐平板，巴西莓碗的丰富变化令人惊讶。含芦荟的美容碗、谷物满满的酥脆碗等，虽然差别主要在配料上，但包括可用喜欢的水果定制的在内共11种。巴西莓碗都含原味酸奶，其中用希腊酸奶的也有5种，这一系列是自选水果酱汁的风格。两人分享的份量也很有魅力。\"有高中生会分享披萨和巴西莓碗来吃呢\"，大田说。自2023年开业以来，这家店显然深受各年龄段喜爱。",
+          "en": "A wood-fired pizza specialist run by owner-chef Ota, who sharpened his craft at famous Tokyo pizzerias. The proud pizzas number about 30 kinds, and the menu runs from antipasti to pasta and grilled dishes. Open the tablet menu and you'll be surprised by the range of acai bowls: a beauty bowl with aloe, a crispy bowl thick with cereal — mostly different toppings, plus custom bowls with your choice of fruit, eleven kinds in all. Every acai bowl includes plain yogurt; five use Greek yogurt, in a style where you pick a fruit sauce. Sharing-sized portions are another draw. \"High-schoolers share a pizza and an acai bowl,\" Ota laughs. Since opening in 2023 it clearly wins over every age group.",
+          "ko": "도내 유명 피자 가게에서 실력을 쌓아 온 오타 씨가 오너셰프로 있는 장작화덕 피자 전문점 '타베탈리나'. 자랑하는 피자는 약 30종. 그 외에도 전채부터 파스타, 그릴 요리까지 폭넓은 메뉴를 제공해요. 태블릿 메뉴를 열면 아사이볼의 변화가 풍부함에 놀라게 돼요. 알로에가 든 뷰티볼, 시리얼 가득한 크리스피볼 등 토핑 차이긴 하지만 좋아하는 과일로 커스텀할 수 있는 것까지 합쳐 총 11종. 아사이볼은 모두 플레인 요거트가 들어 있지만 그릭 요거트를 쓴 것도 5종 있어 이쪽은 좋아하는 과일 소스를 고르는 스타일이에요. 둘이서 나눠 먹을 수 있는 포션도 매력. \"피자와 아사이볼을 나눠 먹는 고등학생도 있답니다\"라고 오타 씨. 2023년 오픈 이래 폭넓은 연령층에게 사랑받고 있는 모습이에요."
+        },
+        "hours_i18n": {
+          "ja": "11:30～14:00（LO13:30）、17:00～22:00（LO21:30）、火曜休",
+          "zh": "11:30～14:00（最后点单13:30），17:00～22:00（最后点单21:30），周二休",
+          "en": "11:30–14:00 (L.O. 13:30), 17:00–22:00 (L.O. 21:30); Tue closed",
+          "ko": "11:30~14:00(LO13:30), 17:00~22:00(LO21:30), 화요일 휴무"
+        },
+        "address": "東京都足立区竹の塚6-10-8",
+        "menu": [
+          {
+            "item": "ソーセージチーズソース揚げピザ",
+            "cover": "../images/観光地/TAVETALINA.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "グリルチキンとキノコミックスのハーフ＆ハーフ",
+            "cover": "../images/観光地/TAVETALINA.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ランチピザ（ミニサラダセット）",
+            "cover": "../images/観光地/TAVETALINA.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ソーセージチーズソース揚げピザ",
+            "zh": "香肠芝士酱炸披萨",
+            "en": "Fried pizza with sausage & cheese sauce",
+            "ko": "소시지 치즈소스 튀김피자"
+          },
+          {
+            "ja": "グリルチキンとキノコミックスのハーフ＆ハーフ",
+            "zh": "烤鸡蘑菇豪华半半披萨",
+            "en": "Grilled chicken & mushroom half & half",
+            "ko": "그릴 치킨&버섯 하프&하프"
+          },
+          {
+            "ja": "ランチピザ（ミニサラダセット）",
+            "zh": "午餐披萨（迷你沙拉套餐）",
+            "en": "Lunch pizza (mini salad set)",
+            "ko": "런치 피자(미니 샐러드 세트)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "テーブルのタブレットで注文",
+            "i18n": {
+              "ja": "テーブルのタブレットで注文",
+              "zh": "用平板点餐",
+              "en": "Order via table tablet",
+              "ko": "테이블 태블릿 주문"
+            }
+          },
+          {
+            "text": "店舗管理の食べログでは火曜休、全席禁煙、予約・カード・交通系IC・QR決済可。旧取材の揚げピザ価格と他の掲載商品の現行価格は確認できない。メニューは来店時に確認。",
+            "i18n": {
+              "ja": "店舗管理の食べログでは火曜休、全席禁煙、予約・カード・交通系IC・QR決済可。旧取材の揚げピザ価格と他の掲載商品の現行価格は確認できない。メニューは来店時に確認。",
+              "zh": "店家管理的食べログ列周二休、全席禁烟、可预约并支持银行卡、交通IC卡和二维码支付。旧采访中的炸披萨及其余菜品现价未核实，请到店确认。",
+              "en": "Store-managed listing states Tuesday closure, nonsmoking, reservations and card/transit IC/QR payments. The historical fried pizza price and other listed current prices are unverified; confirm in store.",
+              "ko": "매장 관리 다베로그는 화요일 휴무, 전석 금연, 예약·카드·교통 IC·QR 결제 가능으로 안내. 과거 취재의 튀긴 피자 가격 및 나머지 상품 현행 가격 미확인. 매장에서 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132404/13286502/dtlmenu/",
+        "https://tabelog.com/tokyo/A1324/A132404/13286502/dtlmenu/lunch/",
+        "https://www.adachi-asahi.jp/?p=39610",
+        "https://tavetalina.foodre.jp/"
+      ],
+      "reason": "2024 local report matches old fried pizza price; official website direct access failed and retrieved store-managed menus do not establish the three current prices. Current directory confirms Tue closure and corrected last orders; remove three prices."
+    }
+  ]
+}

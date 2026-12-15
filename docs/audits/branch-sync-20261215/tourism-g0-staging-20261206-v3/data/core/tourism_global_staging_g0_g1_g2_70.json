@@ -1,0 +1,137 @@
+{
+  "batch": "G0/G1/G2-70",
+  "asOf": "2026-12-07",
+  "base": "15e3f61d02edd5c09ae49659df9f69ec48a55288",
+  "status": "staging_review",
+  "summary": {
+    "locations": 496,
+    "changed": 1,
+    "menu": 367,
+    "official": 196,
+    "unverified": 171,
+    "unverifiedPriced": 17,
+    "visitNotes": 179
+  },
+  "records": [
+    {
+      "index": 405,
+      "name": "カレーシャ",
+      "before": {
+        "name": "カレーシャ",
+        "coord": [
+          35.8130542,
+          139.7676695
+        ],
+        "dist": "日暮里・舎人ライナー見沼代親水公園駅 徒歩3分",
+        "desc": "舎人氷川神社の参道脇にあるスパイスカレー店。旧店名は喫茶アジェンデ＆カレーシャ。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/喫茶アジェンデ＆カレーシャ.jpg",
+        "hours": "木～日11:00～15:00・17:00～21:00／月～水休（祝日の営業は店舗に確認）",
+        "name_i18n": {
+          "ja": "カレーシャ",
+          "zh": "咖喱莎",
+          "en": "Curry-sha",
+          "ko": "카레샤"
+        },
+        "desc_i18n": {
+          "ja": "舎人氷川神社の参道脇にあるスパイスカレー店。旧店名は喫茶アジェンデ＆カレーシャ。",
+          "zh": "位于舍人冰川神社参道旁的香料咖喱店，旧名喫茶アジェンデ＆カレーシャ。",
+          "en": "A spice curry shop beside the approach to Toneri Hikawa Shrine, formerly Kissa Allende & Curry-sha.",
+          "ko": "토네리 히카와 신사 참배길 옆의 스파이스 카레점. 옛 이름은 킷사 아옌데 & 카레샤."
+        },
+        "hours_i18n": {
+          "ja": "木～日11:00～15:00・17:00～21:00／月～水休（祝日の営業は店舗に確認）",
+          "zh": "周四至周日11:00–15:00、17:00–21:00／周一至周三休（节假日请确认）",
+          "en": "Thu–Sun 11:00–15:00 and 17:00–21:00; closed Mon–Wed (confirm holiday hours).",
+          "ko": "목~일 11:00~15:00·17:00~21:00／월~수 휴무(공휴일 영업 확인)"
+        },
+        "address": "東京都足立区舎人5-21-34",
+        "menu": [
+          {
+            "item": "スパイス入門カレー",
+            "cover": "../images/観光地/喫茶アジェンデ＆カレーシャ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "スパイス入門カレー",
+            "zh": "香料入门咖喱",
+            "en": "Spice intro curry",
+            "ko": "스파이스 입문 카레"
+          }
+        ]
+      },
+      "sources": [
+        "https://demae-can.com/shop/menu/3308561",
+        "https://tabelog.com/tokyo/A1324/A132404/13274601/",
+        "https://san-tatsu.jp/spots/550811/",
+        "https://article.yahoo.co.jp/detail/9441d43b194fff327d00578197719a82f772cad4"
+      ],
+      "reason": "Same-address former-name merchant delivery listing identifies chicken keema (spice level 0); introductory spice curry was the description. No evidence of current dine-in availability, so no official-source upgrade or price. Published dining hours conflict.",
+      "after": {
+        "name": "カレーシャ",
+        "coord": [
+          35.8130542,
+          139.7676695
+        ],
+        "dist": "日暮里・舎人ライナー見沼代親水公園駅 徒歩3分",
+        "desc": "舎人氷川神社の参道脇にあるスパイスカレー店。旧店名は喫茶アジェンデ＆カレーシャ。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/喫茶アジェンデ＆カレーシャ.jpg",
+        "hours": "木～日11:00～15:00・17:00～21:00／月～水休（祝日の営業は店舗に確認）",
+        "name_i18n": {
+          "ja": "カレーシャ",
+          "zh": "咖喱莎",
+          "en": "Curry-sha",
+          "ko": "카레샤"
+        },
+        "desc_i18n": {
+          "ja": "舎人氷川神社の参道脇にあるスパイスカレー店。旧店名は喫茶アジェンデ＆カレーシャ。",
+          "zh": "位于舍人冰川神社参道旁的香料咖喱店，旧名喫茶アジェンデ＆カレーシャ。",
+          "en": "A spice curry shop beside the approach to Toneri Hikawa Shrine, formerly Kissa Allende & Curry-sha.",
+          "ko": "토네리 히카와 신사 참배길 옆의 스파이스 카레점. 옛 이름은 킷사 아옌데 & 카레샤."
+        },
+        "hours_i18n": {
+          "ja": "木～日11:00～15:00・17:00～21:00／月～水休（祝日の営業は店舗に確認）",
+          "zh": "周四至周日11:00–15:00、17:00–21:00／周一至周三休（节假日请确认）",
+          "en": "Thu–Sun 11:00–15:00 and 17:00–21:00; closed Mon–Wed (confirm holiday hours).",
+          "ko": "목~일 11:00~15:00·17:00~21:00／월~수 휴무(공휴일 영업 확인)"
+        },
+        "address": "東京都足立区舎人5-21-34",
+        "menu": [
+          {
+            "item": "チキンキーマ（辛さ0・旧宅配メニュー）",
+            "cover": "../images/観光地/喫茶アジェンデ＆カレーシャ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "チキンキーマ（辛さ0・旧宅配メニュー）",
+            "zh": "鸡肉碎咖喱（辣度0・旧外卖菜单）",
+            "en": "Chicken keema (spice level 0; legacy delivery menu)",
+            "ko": "치킨 키마(맵기 0·이전 배달 메뉴)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "旧店名の同住所の出前館メニューではチキンキーマ（辛さ0）を確認。スパイス入門カレーは商品説明で、店内の現行提供・価格は未確認。宅配の価格は店頭価格に転用しない。店内営業時間は掲載先により昼15:00／14:30終了、夜17:00／17:30開始と異なるため要確認。",
+            "i18n": {
+              "ja": "旧店名の同住所の出前館メニューではチキンキーマ（辛さ0）を確認。スパイス入門カレーは商品説明で、店内の現行提供・価格は未確認。宅配の価格は店頭価格に転用しない。店内営業時間は掲載先により昼15:00／14:30終了、夜17:00／17:30開始と異なるため要確認。",
+              "zh": "同址旧店名的出前馆菜单列鸡肉碎咖喱（辣度0）；香料入门咖喱是商品描述，当前堂食供应及价格未核验，不套用外卖报价。堂食资料的午餐结束时间15:00／14:30、晚餐开始时间17:00／17:30不同，到访前请确认。",
+              "en": "The former-name delivery listing at the same address identifies chicken keema (spice level 0); introductory spice curry is the description, not the item name. Current dine-in availability and prices remain unverified; delivery prices do not establish in-store prices. Published dining hours differ: lunch ends at 15:00 or 14:30 and dinner starts at 17:00 or 17:30. Confirm before visiting.",
+              "ko": "같은 주소의 이전 상호 배달 메뉴에서 치킨 키마(맵기 0)를 확인했다. 스파이스 입문 카레는 상품 설명이며 현재 매장 판매 여부와 가격은 미확인. 배달 가격을 매장 가격으로 사용하지 않는다. 런치 종료 15:00/14:30, 디너 시작 17:00/17:30으로 안내가 달라 방문 전 확인 필요."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

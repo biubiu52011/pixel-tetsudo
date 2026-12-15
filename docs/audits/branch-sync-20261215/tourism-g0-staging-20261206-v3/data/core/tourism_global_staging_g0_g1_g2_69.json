@@ -1,0 +1,209 @@
+{
+  "batch": "G0/G1/G2-69",
+  "asOf": "2026-12-07",
+  "base": "983f25dcc23b3511a9131555f7d1bcef12c3a0df",
+  "status": "staging_review",
+  "summary": {
+    "locations": 496,
+    "changed": 1,
+    "menu": 367,
+    "official": 196,
+    "unverified": 171,
+    "unverifiedPriced": 17,
+    "visitNotes": 178
+  },
+  "records": [
+    {
+      "index": 252,
+      "name": "レッドロック",
+      "before": {
+        "name": "レッドロック",
+        "coord": [
+          35.714189,
+          139.705937
+        ],
+        "dist": "高田馬場駅より徒歩8分",
+        "desc": "ローストビーフ丼などの肉丼で知られる店舗。高田馬場店の現在の営業状況は未確認。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/レッドロック.jpg",
+        "hours": "営業状況未確認（来店前に要確認）",
+        "name_i18n": {
+          "ja": "レッドロック",
+          "zh": "Red Rock",
+          "en": "Red Rock",
+          "ko": "레드 록"
+        },
+        "desc_i18n": {
+          "ja": "ローストビーフ丼などの肉丼で知られる店舗。高田馬場店の現在の営業状況は未確認。",
+          "zh": "以烤牛肉盖饭等肉类盖饭闻名的店铺，高田马场店当前营业状态待确认。",
+          "en": "Known for meat rice bowls including roast beef; current operation of the Takadanobaba branch is unconfirmed.",
+          "ko": "로스트비프 덮밥 등 고기 덮밥으로 알려진 매장. 다카다노바바점의 현재 영업 상태는 미확인."
+        },
+        "hours_i18n": {
+          "ja": "営業状況未確認（来店前に要確認）",
+          "zh": "营业状态待确认（到访前请核实）",
+          "en": "Operating status unconfirmed; check before visiting",
+          "ko": "영업 상태 미확인(방문 전 확인 필요)"
+        },
+        "address": "東京都豊島区高田3-11-14",
+        "menu": [
+          {
+            "item": "ローストビーフ丼",
+            "cover": "../images/観光地/レッドロック.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ステーキ丼",
+            "cover": "../images/観光地/レッドロック.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "レッドロックカレー",
+            "cover": "../images/観光地/レッドロック.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ローストビーフ丼",
+            "zh": "烤牛肉盖饭",
+            "en": "Roast Beef Bowl",
+            "ko": "로스트비프 덮밥"
+          },
+          {
+            "ja": "ステーキ丼",
+            "zh": "牛排盖饭",
+            "en": "Steak Bowl",
+            "ko": "스테이크 덮밥"
+          },
+          {
+            "ja": "レッドロックカレー",
+            "zh": "红岩咖喱",
+            "en": "Red Rock Curry",
+            "ko": "레드락 카레"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "掲載情報に相違があるため、来店前に営業状況を確認。",
+            "i18n": {
+              "ja": "掲載情報に相違があるため、来店前に営業状況を確認。",
+              "zh": "公开资料存在差异，到访前请核实营业状态。",
+              "en": "Public listings conflict; check operating status before visiting.",
+              "ko": "공개 정보가 서로 달라 방문 전에 영업 상태를 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://ggst000.gorp.jp/",
+        "https://r.gnavi.co.jp/hwyn24et0000/menu1/",
+        "https://tabelog.com/tokyo/A1305/A130503/13172881/"
+      ],
+      "reason": "The branch-branded site links to its own Gurunavi menu, which identifies all three legacy dishes. Older price and current operation/supply cannot be established; Tabelog has suspended listing, so no closure assertion or old price is imported.",
+      "after": {
+        "name": "レッドロック",
+        "coord": [
+          35.714189,
+          139.705937
+        ],
+        "dist": "高田馬場駅より徒歩8分",
+        "desc": "ローストビーフ丼などの肉丼で知られる店舗。高田馬場店の現在の営業状況は未確認。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/レッドロック.jpg",
+        "hours": "営業状況未確認（来店前に要確認）",
+        "name_i18n": {
+          "ja": "レッドロック",
+          "zh": "Red Rock",
+          "en": "Red Rock",
+          "ko": "레드 록"
+        },
+        "desc_i18n": {
+          "ja": "ローストビーフ丼などの肉丼で知られる店舗。高田馬場店の現在の営業状況は未確認。",
+          "zh": "以烤牛肉盖饭等肉类盖饭闻名的店铺，高田马场店当前营业状态待确认。",
+          "en": "Known for meat rice bowls including roast beef; current operation of the Takadanobaba branch is unconfirmed.",
+          "ko": "로스트비프 덮밥 등 고기 덮밥으로 알려진 매장. 다카다노바바점의 현재 영업 상태는 미확인."
+        },
+        "hours_i18n": {
+          "ja": "営業状況未確認（来店前に要確認）",
+          "zh": "营业状态待确认（到访前请核实）",
+          "en": "Operating status unconfirmed; check before visiting",
+          "ko": "영업 상태 미확인(방문 전 확인 필요)"
+        },
+        "address": "東京都豊島区高田3-11-14",
+        "menu": [
+          {
+            "item": "ローストビーフ丼",
+            "cover": "../images/観光地/レッドロック.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://r.gnavi.co.jp/hwyn24et0000/menu1/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "ステーキ丼",
+            "cover": "../images/観光地/レッドロック.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://r.gnavi.co.jp/hwyn24et0000/menu1/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "レッドロックカレー",
+            "cover": "../images/観光地/レッドロック.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://r.gnavi.co.jp/hwyn24et0000/menu1/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-07"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ローストビーフ丼",
+            "zh": "烤牛肉盖饭",
+            "en": "Roast Beef Bowl",
+            "ko": "로스트비프 덮밥"
+          },
+          {
+            "ja": "ステーキ丼",
+            "zh": "牛排盖饭",
+            "en": "Steak Bowl",
+            "ko": "스테이크 덮밥"
+          },
+          {
+            "ja": "レッドロックカレー",
+            "zh": "红岩咖喱",
+            "en": "Red Rock Curry",
+            "ko": "레드락 카레"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "掲載情報に相違があるため、来店前に営業状況を確認。",
+            "i18n": {
+              "ja": "掲載情報に相違があるため、来店前に営業状況を確認。",
+              "zh": "公开资料存在差异，到访前请核实营业状态。",
+              "en": "Public listings conflict; check operating status before visiting.",
+              "ko": "공개 정보가 서로 달라 방문 전에 영업 상태를 확인."
+            }
+          },
+          {
+            "text": "高田馬場店の店名義の旧メニューでローストビーフ丼・ステーキ丼・レッドロックカレーを確認。現行の提供・価格は未確認。店舗案内は11:30～23:00（L.O.22:00）とする一方、食べログは掲載保留のため、営業状況は来店前に要確認。",
+            "i18n": {
+              "ja": "高田馬場店の店名義の旧メニューでローストビーフ丼・ステーキ丼・レッドロックカレーを確認。現行の提供・価格は未確認。店舗案内は11:30～23:00（L.O.22:00）とする一方、食べログは掲載保留のため、営業状況は来店前に要確認。",
+              "zh": "高田马场店名义的旧菜单确认烤牛肉盖饭、牛排盖饭和Red Rock咖喱的历史商品身份；现行供应及价格尚未确认。门店资料列11:30–23:00（最后点单22:00），但食べログ暂停刊载，实际营业状态请到访前核实。",
+              "en": "The Takadanobaba branch's older published menu identifies the roast beef bowl, steak bowl and Red Rock curry; current availability and prices are unconfirmed. The branch site lists 11:30–23:00 (L.O. 22:00), but Tabelog has suspended its listing. Confirm operating status before visiting.",
+              "ko": "다카다노바바점 명의의 이전 메뉴에서 로스트비프 덮밥·스테이크 덮밥·레드록 카레를 확인했다. 현재 판매 여부와 가격은 미확인. 매장 안내는 11:30~23:00(라스트 오더 22:00)이지만 타베로그는 게재 보류 상태이므로 방문 전 영업 여부 확인 필요."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

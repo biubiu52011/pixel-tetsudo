@@ -1,0 +1,797 @@
+const assert = require('node:assert/strict');
+const { test } = require('node:test');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const read = file => fs.readFileSync(path.resolve(__dirname, '..', file), 'utf8');
+const data = JSON.parse(read('data/core/tourism_data.json'));
+const sandbox = {window:{}};
+vm.runInNewContext(read('js/tourism-type.js'), sandbox);
+const getType = sandbox.window.TourismType.getSpotType;
+const find = name => { const s=data.spots.find(s=>s.name===name); assert.ok(s,name); return s; };
+test('地点保留消费特色但按主体进入景点详情', () => {
+  for (const name of ['乙女ロード (Otome Road)','ギャラクシティ','豊洲市場','築地場外市場','かっぱ橋道具街','神保町古書店街','アメヤ横丁','自由が丘','神楽坂','国立印刷局 東京工場','日比谷公園大音楽堂（日比谷野音）']) {
+    const s=find(name);
+    assert.equal(getType(s),'spot',name);
+    assert.ok(s.tags.some(t=>['shopping','food','play'].includes(t)),name);
+  }
+});
+test('错误自然、神社、餐饮标签修正', () => {
+  for (const [name, tags, type] of [
+    ['不二茶',['all','drink'],'shop'],
+    ['味噌一 高円寺本店',['all','food','restaurant'],'shop'],
+    ['HININE NOTE（ハイナインノート）',['all','shopping','play'],'shop'],
+    ['魔法の文学館',['all','museum'],'spot'],
+    ['GINZA HAKKO 木の香（きのか）',['all','shopping','play'],'shop'],
+    ['銀座 尚呼（なおこ）',['all','shopping','history'],'shop'],
+    ['AFRIKA ROSE/アフリカの花屋',['all','shopping'],'shop'],
+    ['東京スカイツリー',['all','landmark','modern'],'spot'],
+    ['深川吉野屋',['all','play','food'],'shop'],
+    ['パレスサイクリング',['all','event','play'],'event']
+  ]) {
+    const s=find(name);
+    assert.deepEqual(s.tags,tags,name);
+    assert.equal(getType(s),type,name);
+  }
+});
+test('神社寺院四语共用现有标签键，数据包同步', () => {
+  const source=read('js/translations.js');
+  const values=[...source.matchAll(/"tourism\.tag_shrine":\s*("(?:[^"\\]|\\.)*")/g)].map(m=>JSON.parse(m[1]));
+  assert.deepEqual(values,['Shrines & Temples','神社・寺院','神社・寺院','신사・사찰']);
+  assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);
+  const w={window:{}};
+  vm.runInNewContext(read('data/core/tourism-data.file.js'),w);
+  assert.equal(JSON.stringify(w.window.RAILWAY_TOURISM),JSON.stringify(data));
+});
+
+test('tourism details require the current name or ID and the correct page type', () => {
+  function boot(page, query, records, nearby) {
+    const redirects = [], renders = [], events = {};
+    const article = {innerHTML:''};
+    const document = {querySelector:()=>null, getElementById:id=>id==='articleContainer'?article:null, addEventListener(){}};
+    const window = {currentLang:'ja', TOURISM_SPOTS:records, STATION_COORDS:{Test:[35,139]},
+      TourismProximity:{getNearbySpotsByStation:()=> (nearby || records).map(spot=>({spot}))},
+      location:{pathname:'/pixel-tetsudo/pages/tourism-'+page+'.html',search:query,hash:'#details',replace:url=>redirects.push(url)},
+      DataLoader:{getTourismStatus:()=> 'ready',isLoaded:()=>true,load:()=>new Promise(()=>{})},
+      addEventListener:(name, fn)=>{events[name]=fn;}};
+    const ctx = {window,document,URLSearchParams,TourismProximity:window.TourismProximity};
+    vm.runInNewContext(read('js/tourism-type.js'),ctx);
+    vm.runInNewContext(read('js/tourism-core.js'),ctx);
+    window.TourismDetailCore.start(spot=>renders.push(spot.name));
+    if (redirects.length) events['pt:railway-ready']();
+    return {redirects,renders,html:article.innerHTML};
+  }
+  // Every current catalog entry must resolve directly on its canonical page.
+  // Neither of the other page types may render it or redirect.
+  const types = ['spot','shop','event'];
+  const counts = {spot:0,shop:0,event:0};
+  const names = new Map();
+  for (const record of data.spots) {
+    const type = getType(record);
+    counts[type]++;
+    assert.ok(record.name);
+    for (const lang of ['ja','zh','en','ko']) assert.ok(record.name_i18n?.[lang],record.name+' '+lang);
+    for (const name of new Set([record.name,...Object.values(record.name_i18n || {}),...['ja','zh','en','ko'].map(lang=>record['name_'+lang])].filter(Boolean))) {
+      assert.ok(!names.has(name),name+' conflicts with '+names.get(name));
+      names.set(name,record.name);
+    }
+    const query='?station=Test&name='+encodeURIComponent(record.name);
+    for (const page of types) {
+      const result=boot(page,query,data.spots);
+      assert.deepEqual(result.redirects,[],record.name+' '+page);
+      assert.deepEqual(result.renders,page===type?[record.name]:[],record.name+' '+page);
+      if(page!==type) assert.match(result.html,/td-error-msg/,record.name+' '+page);
+    }
+  }
+  assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),data.spots.length);
+  assert.ok(types.every(type=>counts[type]>0));
+  const records = [{name:'Place',id:'p',tourismType:'spot',aliases:['Old place']},{name:'Shop',id:'s',tourismType:'shop'},{name:'Event',id:'e',tourismType:'event'}];
+  // Regression against all 22 real migrated catalog records, not just synthetic fixtures.
+  const migrated = {
+    'shop:spot': ['乙女ロード (Otome Road)','ギャラクシティ','豊洲市場','築地場外市場','かっぱ橋道具街','神保町古書店街','アメヤ横丁','自由が丘','神楽坂','日比谷図書文化館','魔法の文学館','国立印刷局 東京工場'],
+    'spot:shop': ['あぶまた味噌','ストックプラス','HININE NOTE（ハイナインノート）','やげん堀 新仲見世本店','AFRIKA ROSE/アフリカの花屋','TOSPA（トスパ）','不二茶','麻布十番 麻の葉','松崎大包堂'],
+    'shop:event': ['パレスサイクリング']
+  };
+  assert.equal(Object.values(migrated).flat().length,22);
+  for (const [transition, names] of Object.entries(migrated)) {
+    const [from,to] = transition.split(':');
+    for (const name of names) {
+      const record=find(name);
+      assert.equal(getType(record),to,name);
+      const variants=new Set([name,...['ja','zh','en','ko'].map(lang=>{
+        assert.ok(record.name_i18n?.[lang],name+' '+lang);
+        return record.name_i18n[lang];
+      })]);
+      for (const variant of variants) {
+        const query='?station=Test&name='+encodeURIComponent(variant);
+        const result=boot(from,query,data.spots);
+        assert.deepEqual(result.redirects,[],name+' '+variant);
+        assert.match(result.html,/td-error-msg/,name+' '+variant);
+        assert.deepEqual(result.renders,[],name);
+        const destination=boot(to,query,data.spots);
+        assert.deepEqual(destination.redirects,[],name);
+        assert.deepEqual(destination.renders,[name],name+' '+variant);
+      }
+    }
+  }
+  assert.deepEqual(boot('shop','?id=s&name=Place',records).renders,['Shop']);
+  assert.match(boot('spot','?id=s&name=Place',records).html,/td-error-msg/);
+  assert.deepEqual(boot('spot','?name=Place',records).renders,['Place']);
+  for (const result of [boot('spot','?name=Missing&index=0',records),boot('spot','?id=missing&name=Shop',records),
+    boot('spot','?station=Test&index=0',records),boot('spot','?name=Old%20place',records),
+    boot('spot','?name='+encodeURIComponent('東京都庁展望室'),data.spots),boot('spot','?name=Shop',[...records,{name:'Shop',tourismType:'event'}])]) {
+    assert.deepEqual(result.redirects,[]);
+    assert.deepEqual(result.renders,[]);
+    assert.match(result.html,/td-error-msg/);
+  }
+});
+test('sightseeing links use canonical names and current categories without index selectors', () => {
+  const source=read('js/sightseeing.js');
+  assert.ok(source.includes("const detailType = getSpotType(s);"));
+  assert.ok(source.includes("encodeURIComponent(s.name)"));
+  assert.ok(source.includes("'tourism-' + detailType + '.html?station='"));
+  assert.ok(!source.includes("'&index='"));
+  for (const s of data.spots) assert.ok(!Object.hasOwn(s,'aliases'),s.name);
+});
+test('actual homepage recommendation cards generate canonical links in all four languages', () => {
+  const source=read('js/sightseeing.js');
+  const station='Test & Station';
+  const languages=['ja','zh','en','ko'];
+  // Supply bounded batches to the real homepage renderer: each batch fits
+  // within its actual 30-card limit. Distances are fixtures, not geo claims.
+  for(let offset=0;offset<data.spots.length;offset+=30) {
+    const records=data.spots.slice(offset,offset+30);
+    const active=records.filter(s=>s.businessStatus!=='reported_closed');
+    const grid={innerHTML:''};
+    const document={
+      readyState:'loading',
+      getElementById:id=>id==='smGrid'?grid:null,
+      querySelector:()=>null,
+      addEventListener(){}
+    };
+    const proximity={
+      getNearbySpotsByStation:key=>{
+        assert.equal(key,station);
+        return records.map((spot,i)=>({spot,distance:100+i,stationId:station}));
+      },
+      formatWalkMinutes:()=>'2 min'
+    };
+    const window={TOURISM_SPOTS:records,STATION_COORDS:{[station]:[0,0]},
+      TourismProximity:proximity,addEventListener(){}};
+    const ctx={window,document,TourismProximity:proximity,setTimeout:()=>0};
+    vm.runInNewContext(read('js/tourism-type.js'),ctx);
+    vm.runInNewContext(source,ctx);
+    window.SightseeingModule.init({station,lang:'ja'});
+    for(const lang of languages) {
+      window.SightseeingModule.setLang(lang);
+      assert.doesNotMatch(grid.innerHTML, /https?:\/\/|www\.[a-z0-9.-]+\.[a-z]{2,}|<iframe\b|(?:href|action|formaction)\s*=\s*["'](?:\/\/|[a-z][a-z0-9+.-]*:)/i,lang+' batch '+offset);
+      const links=[...grid.innerHTML.matchAll(/<a href="([^"]+)" class="sm-card/g)].map(m=>new URL(m[1],'https://example.invalid/pages/'));
+      assert.equal(links.length,active.length,lang+' batch '+offset);
+      const expected=new Map(active.map(s=>[s.id||s.tourismId||s.name,s]));
+      for(const link of links) {
+        const key=link.searchParams.get('id')||link.searchParams.get('name');
+        const record=expected.get(key);
+        assert.ok(record,lang+' unknown or duplicate link '+key);
+        assert.equal(link.pathname,'/pages/tourism-'+getType(record)+'.html',record.name);
+        assert.equal(link.searchParams.get('station'),station,record.name);
+        assert.ok(!link.searchParams.has('index'),record.name);
+        assert.equal([...link.searchParams.keys()].length,2,record.name);
+        expected.delete(key);
+      }
+      assert.equal(expected.size,0,lang+' batch '+offset);
+    }
+  }
+});
+test('classification migration preserves visits and official items', () => {
+  const shops=data.spots.filter(s=>getType(s)==='shop');
+  assert.equal(shops.length,265);
+  for (const s of shops) assert.ok(!s.menu || s.menu.every(m=>m.kind!=='note'),s.name);
+  const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
+  assert.equal(audit.reclassified.length,16);
+  for (const entry of audit.reclassified) {
+    const s=find(entry.name);
+    assert.equal(getType(s),entry.currentType);
+    assert.ok(!(s.menu || []).some(m=>m.kind==='note'),s.name);
+    assert.equal((s.menu || []).filter(m=>m.sourceType==='official' && m.sourceUrl).length,entry.officialItems,s.name);
+    assert.equal((s.menu || []).length,entry.officialItems+entry.legacyItems,s.name);
+    assert.equal(entry.visitorNotes,0,s.name);
+    if (s.tips) for (const lang of ['ja','zh','en','ko']) assert.equal(s.tips_i18n[lang].length,s.tips.length);
+    else assert.equal(s.tips_i18n,undefined,s.name);
+  }
+});
+
+
+test('商业街、寺院和观光设施的语义标签修复且页面类型不变', () => {
+  const expected = [
+  [
+    "宿場町通り商店街",
+    [
+      "all",
+      "shopping",
+      "food",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "柳原商栄会商店街",
+    [
+      "all",
+      "shopping",
+      "food",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "千住旭町商店街（学園通り）",
+    [
+      "all",
+      "shopping",
+      "food"
+    ],
+    "spot"
+  ],
+  [
+    "谷中銀座商店街",
+    [
+      "all",
+      "shopping",
+      "food",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "巣鴨地蔵通り商店街",
+    [
+      "all",
+      "shopping",
+      "food"
+    ],
+    "spot"
+  ],
+  [
+    "戸越銀座商店街",
+    [
+      "all",
+      "shopping",
+      "food"
+    ],
+    "spot"
+  ],
+  [
+    "砂町銀座商店街",
+    [
+      "all",
+      "shopping",
+      "food"
+    ],
+    "spot"
+  ],
+  [
+    "高円寺純情商店街",
+    [
+      "all",
+      "shopping",
+      "food"
+    ],
+    "spot"
+  ],
+  [
+    "十条銀座商店街",
+    [
+      "all",
+      "shopping",
+      "food"
+    ],
+    "spot"
+  ],
+  [
+    "延命寺（首振地蔵）",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "回向院（小塚原回向院）",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "浄閑寺（投込寺）",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "素盞雄神社",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "西新井大師（総持寺）",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "東岳寺",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "実性寺",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "長建寺",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "浄光寺",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "法受寺",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "金蔵寺",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "南光寺",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "源正寺",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "炎天寺",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "薬師寺（綾瀬）",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "善立寺",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "瑞応寺",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "恵明寺",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "薬師寺（伊興）",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "満願寺",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "慈眼寺（千住）",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "常護寺",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "縁起寺 花畑阿弥陀堂",
+    [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "国立西洋美術館",
+    [
+      "all",
+      "museum",
+      "modern",
+      "history",
+      "landmark"
+    ],
+    "spot"
+  ],
+  [
+    "江戸東京博物館",
+    [
+      "all",
+      "museum",
+      "history",
+      "modern"
+    ],
+    "spot"
+  ],
+  [
+    "Studio Aurora",
+    [
+      "all",
+      "play"
+    ],
+    "shop"
+  ],
+  [
+    "上川口屋（かみかわぐちや）",
+    [
+      "all",
+      "shopping",
+      "history",
+      "sweets"
+    ],
+    "shop"
+  ],
+  [
+    "江東区立深川図書館",
+    [
+      "all",
+      "history",
+      "modern"
+    ],
+    "spot"
+  ],
+  [
+    "汐入公園",
+    [
+      "all",
+      "park",
+      "nature"
+    ],
+    "spot"
+  ],
+  [
+    "荒川区立 瑞光公園",
+    [
+      "all",
+      "park",
+      "nature"
+    ],
+    "spot"
+  ],
+  [
+    "清澄庭園",
+    [
+      "all",
+      "park",
+      "nature",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "東京大学大学院理学系研究科附属植物園（小石川植物園）",
+    [
+      "all",
+      "park",
+      "nature",
+      "history"
+    ],
+    "spot"
+  ],
+  [
+    "東京都恩賜上野動物園",
+    [
+      "all",
+      "play",
+      "landmark"
+    ],
+    "spot"
+  ],
+  [
+    "なぎさポニーランド",
+    [
+      "all",
+      "park",
+      "nature",
+      "play"
+    ],
+    "spot"
+  ],
+  [
+    "浅草（浅草寺・仲見世通り）",
+    [
+      "all",
+      "shrine",
+      "history",
+      "landmark",
+      "shopping"
+    ],
+    "spot"
+  ]
+];
+  for (const [name,tags,type] of expected) {
+    const s=find(name);
+    assert.deepEqual(s.tags,tags,name);
+    assert.equal(getType(s),type,name);
+  }
+});
+
+
+test('商场、公园、座禅标签与永久停业删除规则', () => {
+  for (const [name,tags,kind] of [["虹の広場（荒川河川敷）",["all","park","nature"],"spot"],["Bivi 南千住",["all","mall","shopping","food"],"spot"],["Akasaka Zen Space",["all","play"],"shop"]]) {
+    assert.deepEqual(find(name).tags,tags,name);
+    assert.equal(getType(find(name)),kind,name);
+  }
+  const archive=JSON.parse(read('data/core/tourism_permanent_closure_archive.json'));
+  assert.equal(archive.records.length,15);
+  for(const name of ['ペンギンのいるBAR　池袋','Les Grands Arbres(レ・グラン・ザルブル)']) assert.ok(archive.records.some(r=>r.name===name),name);
+  for(const r of archive.records){assert.ok(r.source.startsWith('https://'));if(r.record.businessStatus)assert.equal(r.record.businessStatus,'reported_closed');else assert.ok(Array.isArray(r.sources)&&r.sources.length>=2,r.name+' needs closure provenance');assert.ok(!data.spots.some(s=>s.name===r.name),r.name);}
+  assert.ok(data.spots.every(s=>s.businessStatus!=='reported_closed'));
+
+});
+
+
+test('六处图书馆开放时间和复合文化设施标签', () => {
+  for (const [name,hours] of [["江東区立深川図書館","月～土9:00～20:00、日祝・12/28 9:00～19:00。第3金曜（祝休日なら第3木曜）、1/4、12/29～1/3、特別整理期間休館。"],["日比谷図書文化館","月～金10:00～22:00、土10:00～19:00、日祝10:00～17:00。第3月曜、12/29～1/3、特別整理期間休館。"],["毎日書道図書館","火・木・第1土曜11:00～17:00（祝日を除く）"],["東書文庫","9:30～16:00。展示室：月～金、閲覧室：水～金。電話予約制。12:00～13:00は展示見学・資料出納不可。"],["小石川図書館","平日・土9:00～21:00、日祝・12/29 9:00～19:00。第3月曜（祝日なら翌日）、12/30～1/4、特別整理期間休館。"],["東京都立中央図書館","平日10:00～21:00、土日祝休日10:00～17:30。特別文庫室は17:30まで。休館日は公式カレンダー参照。"]]) {
+    const s=find(name);
+    assert.equal(getType(s),'spot',name);
+    assert.equal(s.hours_i18n.ja,hours,name);
+    assert.equal(typeof s.hours==='string'?s.hours:s.hours.ja,hours,name);
+    for (const lang of ['ja','zh','en','ko']) assert.ok(s.hours_i18n[lang],name+' '+lang);
+  }
+  assert.ok(find('日比谷図書文化館').tags.includes('museum'));
+});
+
+
+test('失效景点保留原址身份并移除过时访问信息', () => {
+  for (const name of ['旧近衛師団司令部庁舎','日比谷公園大音楽堂（日比谷野音）']) {
+    const s=find(name);
+    assert.equal(getType(s),'spot');
+    assert.equal(s.fee,undefined);
+    assert.equal(s.fee_i18n,undefined);
+    assert.equal(s.bestTime,undefined);
+    assert.equal(s.bestTime_i18n,undefined);
+    for (const lang of ['ja','zh','en','ko']) assert.ok(s.desc_i18n[lang]);
+  }
+  assert.ok(!data.spots.some(s=>s.name==='アミューズミュージアム'));
+  assert.ok(!find('旧近衛師団司令部庁舎').tags.includes('museum'));
+  assert.match(find('日比谷公園大音楽堂（日比谷野音）').hours_i18n.ja,/使用休止/);
+  assert.match(find('文京シビックセンター 25階 展望ラウンジ').desc_i18n.ja,/2026年11月30日/);
+  assert.match(find('文京シビックセンター 25階 展望ラウンジ').hours_i18n.ja,/2026年12月20日/);
+});
+
+
+test('identity review retains only current visitor destinations',()=>{
+ const audit=JSON.parse(read('data/core/tourism_identity_review_batch04.json'));
+ for(const r of audit.records){assert.ok(r.sources.length);if(r.currentName)assert.ok(data.spots.some(s=>s.name===r.currentName));if(r.name!==r.currentName)assert.ok(!data.spots.some(s=>s.name===r.name));}
+ assert.equal(find('山古志本舗 和光本店').address,'埼玉県和光市本町3-13');
+ assert.equal(find('Tir na nÓg（ティルナノーグ）').menu[0].price,'1,800円');
+});
+
+
+test('batch05 current venue identities and access',()=>{
+ const audit=JSON.parse(read('data/core/tourism_identity_review_batch05.json'));
+ for(const r of audit.records){assert.ok(r.sources.length);assert.ok(!data.spots.some(s=>s.name===r.name));assert.ok(data.spots.some(s=>s.name===r.currentName));}
+ const bird=find('鳥のいるカフェ 千駄木店');assert.equal(bird.address,'東京都文京区千駄木3-42-16 1F');assert.ok(!bird.tags.includes('food'));assert.match(bird.fee,/2,200/);assert.equal(bird.image,undefined);
+ const ramen=find('戯拉戯拉 西船橋本店');assert.equal(ramen.address,'千葉県船橋市西船5-3-10');assert.equal(ramen.menu,undefined);assert.equal(ramen.image,undefined);
+});
+
+
+test('batch07 gallery no longer routes as café; uncertain closure retained',()=>{
+ const gallery=find('Noe Cafe gallery');
+ assert.equal(getType(gallery),'spot');
+ assert.deepEqual(gallery.tags,['all','museum']);
+ assert.equal(gallery.fee,undefined);
+ assert.equal(gallery.visitNotes,undefined);
+ assert.ok(!data.spots.some(s=>s.name==='NOE CAFE'));
+ assert.match(find('黒猫舎（くろねこしゃ）').hours_i18n.ja,/未確認/);
+});
+
+
+test('batch08 renewed museums and permanent square identity',()=>{
+ assert.match(find('江戸東京博物館').fee_i18n.ja,/800円/);
+ assert.match(find('江戸東京博物館').desc_i18n.ja,/2026年3月31日/);
+ assert.doesNotMatch(JSON.stringify(find('江戸東京博物館')),/2027年再開予定/);
+ assert.match(find('目黒雅叙園').hours_i18n.ja,/2027\/3\/30/);
+ assert.match(find('目黒雅叙園').desc_i18n.ja,/LXR/);
+ assert.deepEqual(find('小川広場').tags,['all','park']);
+ assert.ok(!data.spots.some(s=>s.name==='小川広場（東京メトロ特設ブース）'));
+});
+
+
+test('Obaken current access and November 2026 announced price', () => {
+ const spot=data.spots.find(s=>s.name==='オバケン シーズン５ 「畏怖 咽び家」');
+ assert.ok(spot);
+ assert.match(spot.fee,/3,600円/);
+ assert.match(spot.hours,/火・水曜定休/);
+ assert.match(spot.address,/方南町駅1番出口/);
+ for(const lang of ['ja','zh','en','ko']) { assert.ok(spot.fee_i18n[lang]); assert.ok(spot.hours_i18n[lang]); assert.ok(spot.visitNotes[0].i18n[lang]); }
+});
+
+
+test('第十一批：结束导览撤出，商业街按景点展示访问规则',()=>{
+ const mid=find('東京ミッドタウン');
+ assert.equal(getType(mid),'spot');
+ assert.ok(!data.spots.some(s=>s.name==='東京ミッドタウン（ユビキタス・アートツアー®）'));
+ assert.equal(mid.highlights[0].name,'アートワーク');
+ const street=find('新宿ゴールデン街');
+ assert.equal(getType(street),'spot');
+ assert.equal(street.visitNotes,undefined);
+ assert.match(street.tips_i18n.ja[0],/許可/);
+ for(const lang of ['ja','zh','en','ko']) {assert.equal(street.tips_i18n[lang].length,3);assert.ok(mid.highlights[0].desc_i18n[lang]);}
+});
+
+
+test('第十三至十六批地点主体、访问点及活动日期修正', () => {
+  for(const n of ['高田馬場ミャンマー語教室','赤水門の鷹狩り訓練','東京ドームシティアトラクションズ 「ビッグ・オー」','観臓記念碑（解体新書）']) assert.ok(!data.spots.some(s=>s.name===n),n);
+  const g=find('ギャラクシティ');assert.equal(g.highlights.length,3);assert.ok(!g.menu&&!g.menu_i18n);assert.ok(g.highlights.every(h=>h.sourceType==='official'&&h.fee_i18n));
+  assert.equal(find('浅草聚楽').menu.filter(m=>m.sourceType==='official').length,6);assert.equal(find('ジャギ飯店').menu.filter(m=>m.sourceType==='official').length,7);assert.ok(find('TEMARU OMUSUBI STAND').menu.every(m=>m.price===undefined));
+  const b=find('Bar Brass');assert.equal(b.menu.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,4);
+  const gate=find('旧岩淵水門（赤水門）');assert.equal(getType(gate),'spot');assert.deepEqual(gate.coord,[35.7867,139.7306]);assert.equal(gate.image,'../images/観光地/旧岩淵水門（赤水門）.jpg');
+  const park=find('東京ドームシティ アトラクションズ');assert.equal(getType(park),'spot');assert.ok(park.highlights.some(h=>h.name==='ビッグ・オー'&&h.image&&h.fee==='1回1,000円'));assert.equal(park.image,'../images/観光地/東京ドームシティ アトラクションズ.jpg');
+  assert.ok(find('回向院（小塚原回向院）').highlights.some(h=>h.name==='観臓記念碑（解体新書）'&&h.image));
+  assert.deepEqual(find('オバケン シーズン５ 「畏怖 咽び家」').coord,[35.6835,139.65656]);
+  assert.match(find('足立の花火').desc,/5月/);assert.match(find('足立の花火').nextDate.ja,/公式発表/);
+  assert.ok(data.spots.every(s=>!s.desc_i18n?.zh||s.desc_i18n.zh!==s.desc_i18n.en&&s.desc_i18n.zh!==s.desc_i18n.ko));
+});
+
+
+test('第十七批：三家商户来源、菜单及访问条件保持一致',()=>{
+ const ob=find('尾花（Obana）うなぎ料理'),ts=find('にっぽんの洋食 赤坂 津つ井'),ise=find('和牛すき焼き 伊勢重');
+ assert.match(ob.hours,/16:00～19:30/);assert.equal(ob.menu.filter(m=>m.sourceType==='official').length,0);
+ assert.equal(ts.menu.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,4);
+ assert.deepEqual(ise.menu.map(m=>m.price),['4,180円','3,740円','5,280円','6,600円']);
+ assert.ok(ise.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));assert.match(ise.fee,/10%/);
+ for(const s of [ob,ts,ise]){assert.equal(getType(s),'shop');assert.equal(s.menu.length,s.menu_i18n.length);for(const lang of ['ja','zh','en','ko']){assert.ok(s.hours_i18n[lang]);if(s.fee)assert.ok(s.fee_i18n[lang]);else assert.equal(s.fee_i18n,undefined);}}
+ const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
+ const shops=data.spots.filter(s=>getType(s)==='shop'),items=shops.flatMap(s=>s.menu||[]);
+ assert.equal(audit.totals.verified,items.filter(m=>m.sourceType==='official'&&m.sourceUrl).length);
+ assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
+});
+
+
+test('第十八批：菜单来源、税别、最低点餐数量及访问规则',()=>{
+ const na=find('ナイルレストラン'),ma=find('卍力'),mg=find('マグロマート');
+ assert.match(na.hours,/第1水曜/);assert.equal(na.menu[0].price,'1,600円');
+ assert.match(ma.visitNotes[0].text,/ネギへの変更/);
+ assert.deepEqual(mg.menu.map(m=>m.price),['1,180円（税抜・2人前から）','880円（税抜）','980円（税抜）','3,780円（税抜）']);
+ assert.match(mg.fee,/440円（税込）/);assert.match(mg.visitNotes[1].text,/現金のみ/);
+ assert.ok(mg.menu.slice(1).every(m=>!m.img&&!m.cover));
+ for(const s of [na,ma,mg]){assert.equal(getType(s),'shop');assert.equal(s.menu.length,s.menu_i18n.length);assert.ok(s.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));for(const lang of ['ja','zh','en','ko']){assert.ok(s.hours_i18n[lang]);assert.ok(s.fee_i18n[lang]);}}
+ const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
+ const shops=data.spots.filter(s=>getType(s)==='shop'),items=shops.flatMap(s=>s.menu||[]);
+ assert.equal(audit.totals.verified,items.filter(m=>m.sourceType==='official'&&m.sourceUrl).length);
+ assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
+});
+
+
+test('第十九批：商户菜单税别、午晚餐预约与景点四语访问提示',()=>{
+ const na=find('千住の永見'),sa=find('市場食堂 さかなや'),og=find('小川広場');
+ assert.match(na.hours,/日曜休/);assert.match(na.hours,/祝日・変更は要確認/);assert.equal(na.menu.filter(m=>m.sourceType==='official').length,0);assert.match(na.visitNotes[0].text,/別価格/);
+ assert.deepEqual(sa.menu.filter(m=>m.sourceType==='official'&&m.price!==undefined).map(m=>m.price),['2,200円（税込）','2,200円（税込）','2,530円（税込）']);assert.match(sa.visitNotes[0].text,/昼は予約不可、夜は予約可/);assert.equal(sa.menu[2].sourceType,'official');assert.equal(sa.menu[2].price,undefined);
+ assert.equal(getType(og),'spot');assert.match(og.tips[0],/現地先着受付/);assert.equal(og.visitNotes,undefined);
+ for(const l of ['ja','zh','en','ko']){assert.ok(na.visitNotes[0].i18n[l]);assert.ok(sa.visitNotes[0].i18n[l]);assert.equal(og.tips_i18n[l].length,og.tips.length);assert.ok(og.tips_i18n[l][0]);}
+ const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));const shops=data.spots.filter(s=>getType(s)==='shop');assert.equal(audit.totals.verified,shops.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length);assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
+});
+
+
+test('第二十批：寿司与洋食含税价格、浅草咖啡菜单不虚构价格',()=>{
+ const su=find('築地玉寿司　晴海通り店'),ma=find('日比谷松本楼'),pe=find('ペリカンカフェ');
+ assert.deepEqual(su.menu.map(m=>m.price),['2,750円（税込）','3,080円（税込）','1,650円（税込）']);assert.match(su.address,/B1～2F/);
+ assert.deepEqual(ma.menu.map(m=>m.price),['1,350円（税込）','2,000円（税込）','3,300円（税込・ディナーメニュー掲載）']);assert.match(ma.hours,/20:00（LO）/);
+ assert.deepEqual(pe.menu.map(m=>m.item),['炭焼きトースト','フルーツサンド','ハムカツサンド']);assert.ok(pe.menu.every(m=>m.price===undefined));assert.match(pe.hours,/祝日営業/);
+ for(const s of [su,ma,pe]){assert.equal(getType(s),'shop');assert.equal(s.menu.length,s.menu_i18n.length);assert.ok(s.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));for(const l of ['ja','zh','en','ko']){assert.ok(s.hours_i18n[l]);assert.ok(s.fee_i18n[l]);assert.ok(s.visitNotes[0].i18n[l]);assert.ok(s.menu_i18n.every(m=>m[l]));}}
+ const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));const shops=data.spots.filter(s=>getType(s)==='shop');assert.equal(audit.totals.verified,shops.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length);assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
+});
+
+
+test('第二十一批：银之塔价格、鲷鱼烧体验及神田营业时间',()=>{
+ const gin=find('銀之塔'),gur=find('浅草たい焼き工房 求楽'),kan=find('神田まつや');
+ assert.deepEqual(gin.menu.map(m=>m.price),['2,100円（税込）','2,950円（税込）','4,200円（税込）']);assert.ok(gin.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));assert.match(gin.hours,/LO19:30/);
+ assert.equal(gur.menu[0].price,undefined);assert.equal(gur.menu[0].sourceType,'official');assert.equal(gur.menu[1].price,'3,850円（税込）');assert.match(gur.visitNotes[0].text,/2～6名/);assert.match(gur.hours,/予約制/);
+ assert.match(kan.hours,/日曜休/);assert.ok(kan.menu.slice(0,2).every(m=>m.sourceType==='official'&&m.sourceUrl&&m.price===undefined));assert.equal(kan.menu[2].sourceType,undefined);
+ for(const s of [gin,gur,kan]){assert.equal(getType(s),'shop');assert.equal(s.menu.length,s.menu_i18n.length);for(const l of ['ja','zh','en','ko']){assert.ok(s.hours_i18n[l]);assert.ok(s.fee_i18n[l]);assert.ok(s.visitNotes[0].i18n[l]);}}
+ const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));const shops=data.spots.filter(s=>getType(s)==='shop');assert.equal(audit.totals.verified,shops.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length);assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
+});

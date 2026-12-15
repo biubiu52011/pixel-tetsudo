@@ -1,0 +1,205 @@
+{
+  "batch": "G0/G1/G2-62",
+  "asOf": "2026-12-07",
+  "base": "23321733c7927afc62a686e6d084ff7fbe5276ec",
+  "status": "staging_review",
+  "summary": {
+    "locations": 496,
+    "changed": 1,
+    "menu": 367,
+    "official": 186,
+    "unverified": 181,
+    "unverifiedPriced": 17,
+    "visitNotes": 169
+  },
+  "records": [
+    {
+      "index": 462,
+      "name": "LUSH-COFFEE Roaster Laboratory",
+      "before": {
+        "name": "LUSH-COFFEE Roaster Laboratory",
+        "coord": [
+          35.7506,
+          139.80281
+        ],
+        "dist": "北千住駅西口から徒歩約4分",
+        "desc": "北千住の東ティモール産コーヒー専門店。店内で焙煎したコーヒーや豆の販売を行う。",
+        "tags": [
+          "all",
+          "cafe",
+          "food"
+        ],
+        "image": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+        "hours": "9:00～20:00（フードL.O.は公式サイト17:00、店舗掲載情報18:00。要確認）",
+        "name_i18n": {
+          "ja": "LUSH-COFFEE Roaster Laboratory",
+          "zh": "LUSH-COFFEE Roaster Laboratory",
+          "en": "LUSH-COFFEE",
+          "ko": "러시 커피"
+        },
+        "desc_i18n": {
+          "ja": "北千住の東ティモール産コーヒー専門店。店内で焙煎したコーヒーや豆の販売を行う。",
+          "zh": "北千住的东帝汶咖啡专门店，供应店内烘焙的咖啡并出售咖啡豆。",
+          "en": "East Timorese coffee specialist in Kitasenju, serving in-house roasted coffee and selling beans.",
+          "ko": "기타센주의 동티모르 커피 전문점으로 매장에서 볶은 커피를 제공하고 원두를 판매한다."
+        },
+        "hours_i18n": {
+          "ja": "9:00～20:00（フードL.O.は公式サイト17:00、店舗掲載情報18:00。要確認）",
+          "zh": "9:00–20:00（餐食最后点单：官网17:00、商家目录18:00，须确认）",
+          "en": "09:00–20:00; food last order 17:00 on official site, 18:00 on business listing; confirm",
+          "ko": "9:00~20:00(음식 주문 마감 공식 홈페이지 17:00, 매장 게시 정보 18:00, 확인 필요)"
+        },
+        "address": "東京都足立区千住3-33 園生ビル1F",
+        "menu": [
+          {
+            "item": "本日のコーヒー",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "カフェラテ",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "プリン",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "本日のコーヒー",
+            "zh": "今日咖啡",
+            "en": "Coffee of the day",
+            "ko": "오늘의 커피"
+          },
+          {
+            "ja": "カフェラテ",
+            "zh": "拿铁",
+            "en": "Cafe latte",
+            "ko": "카페라테"
+          },
+          {
+            "ja": "プリン",
+            "zh": "布丁",
+            "en": "Pudding",
+            "ko": "푸딩"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "予約不可。ペット同伴可の掲載あり。利用条件は店舗に確認。",
+            "i18n": {
+              "ja": "予約不可。ペット同伴可の掲載あり。利用条件は店舗に確認。",
+              "zh": "不接受预约；公开店家资料显示可携带宠物，具体条件请向店家确认。",
+              "en": "No reservations; pets allowed per the shop-managed listing. Confirm conditions with staff.",
+              "ko": "예약 불가. 매장 관리 정보상 반려동물 동반 가능, 조건은 매장에 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132402/13263965/dtlmenu/drink/",
+        "https://lush-coffee.com/%E5%BA%97%E8%88%97%E6%83%85%E5%A0%B1/",
+        "https://www.tdupress-online.org/%E7%89%B9%E9%9B%86/%E3%81%8A%E3%81%84%E3%81%97%E3%81%84%E3%81%94%E9%A3%AF%E5%B1%8B%E3%81%95%E3%82%93/%E3%81%8A%E3%81%84%E3%81%97%E3%81%84%E3%81%94%E9%A3%AF%E5%B1%8B%E3%81%95%E3%82%93-in-%E5%8C%97%E5%8D%83%E4%BD%8F%E3%80%8Clush-coffee-roasterlaboratory%E3%80%8D/"
+      ],
+      "reason": "Store-managed menu dated 2021-12-02 lists coffee of the day R; historical identity only. No price imported. Third-party coverage not primary menu provenance for latte or pudding. Official location and last-order discrepancy already recorded.",
+      "after": {
+        "name": "LUSH-COFFEE Roaster Laboratory",
+        "coord": [
+          35.7506,
+          139.80281
+        ],
+        "dist": "北千住駅西口から徒歩約4分",
+        "desc": "北千住の東ティモール産コーヒー専門店。店内で焙煎したコーヒーや豆の販売を行う。",
+        "tags": [
+          "all",
+          "cafe",
+          "food"
+        ],
+        "image": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+        "hours": "9:00～20:00（フードL.O.は公式サイト17:00、店舗掲載情報18:00。要確認）",
+        "name_i18n": {
+          "ja": "LUSH-COFFEE Roaster Laboratory",
+          "zh": "LUSH-COFFEE Roaster Laboratory",
+          "en": "LUSH-COFFEE",
+          "ko": "러시 커피"
+        },
+        "desc_i18n": {
+          "ja": "北千住の東ティモール産コーヒー専門店。店内で焙煎したコーヒーや豆の販売を行う。",
+          "zh": "北千住的东帝汶咖啡专门店，供应店内烘焙的咖啡并出售咖啡豆。",
+          "en": "East Timorese coffee specialist in Kitasenju, serving in-house roasted coffee and selling beans.",
+          "ko": "기타센주의 동티모르 커피 전문점으로 매장에서 볶은 커피를 제공하고 원두를 판매한다."
+        },
+        "hours_i18n": {
+          "ja": "9:00～20:00（フードL.O.は公式サイト17:00、店舗掲載情報18:00。要確認）",
+          "zh": "9:00–20:00（餐食最后点单：官网17:00、商家目录18:00，须确认）",
+          "en": "09:00–20:00; food last order 17:00 on official site, 18:00 on business listing; confirm",
+          "ko": "9:00~20:00(음식 주문 마감 공식 홈페이지 17:00, 매장 게시 정보 18:00, 확인 필요)"
+        },
+        "address": "東京都足立区千住3-33 園生ビル1F",
+        "menu": [
+          {
+            "item": "本日のコーヒー",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13263965/dtlmenu/drink/",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "カフェラテ",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "プリン",
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "本日のコーヒー",
+            "zh": "今日咖啡",
+            "en": "Coffee of the day",
+            "ko": "오늘의 커피"
+          },
+          {
+            "ja": "カフェラテ",
+            "zh": "拿铁",
+            "en": "Cafe latte",
+            "ko": "카페라테"
+          },
+          {
+            "ja": "プリン",
+            "zh": "布丁",
+            "en": "Pudding",
+            "ko": "푸딩"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "予約不可。ペット同伴可の掲載あり。利用条件は店舗に確認。",
+            "i18n": {
+              "ja": "予約不可。ペット同伴可の掲載あり。利用条件は店舗に確認。",
+              "zh": "不接受预约；公开店家资料显示可携带宠物，具体条件请向店家确认。",
+              "en": "No reservations; pets allowed per the shop-managed listing. Confirm conditions with staff.",
+              "ko": "예약 불가. 매장 관리 정보상 반려동물 동반 가능, 조건은 매장에 확인."
+            }
+          },
+          {
+            "text": "店舗掲載の2021年12月2日更新メニューで東ティモール産「本日のコーヒー」（R）の掲載を確認。現行の価格・サイズ・銘柄・提供状況は未確認。カフェラテ・プリンは近年の第三者資料に掲載があるが、現行の店舗メニュー・価格は未確認。",
+            "i18n": {
+              "ja": "店舗掲載の2021年12月2日更新メニューで東ティモール産「本日のコーヒー」（R）の掲載を確認。現行の価格・サイズ・銘柄・提供状況は未確認。カフェラテ・プリンは近年の第三者資料に掲載があるが、現行の店舗メニュー・価格は未確認。",
+              "zh": "店家2021年12月2日更新的菜单列有东帝汶产今日咖啡（R杯），现行价格、规格、豆种及供应未确认。拿铁与布丁有近期第三方资料佐证，但现行店方菜单及价格尚未核实。",
+              "en": "The store-managed menu updated 2 December 2021 lists East Timorese coffee of the day (R size). Current price, size, beans and availability are unconfirmed. Recent third-party coverage mentions latte and pudding, but the current store menu and prices remain unconfirmed.",
+              "ko": "2021년 12월 2일 갱신된 매장 메뉴에 동티모르산 오늘의 커피(R)가 기재되어 있다. 현재 가격·크기·원두·제공 여부는 미확인. 라테와 푸딩은 최근 제3자 자료에 나오지만 현행 매장 메뉴와 가격은 미확인."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

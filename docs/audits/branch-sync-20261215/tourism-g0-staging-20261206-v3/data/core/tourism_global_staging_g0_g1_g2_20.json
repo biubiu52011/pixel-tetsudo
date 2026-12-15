@@ -1,0 +1,501 @@
+{
+  "batch": "G0/G1/G2-20",
+  "asOf": "2026-12-06",
+  "base": "c06de14588ebdc89697e0abda36b3af02d5a287f",
+  "status": "staging_review",
+  "summary": {
+    "locations": 502,
+    "changed": 3,
+    "menu": 385,
+    "official": 102,
+    "unverified": 283,
+    "unverifiedPriced": 209,
+    "visitNotes": 92
+  },
+  "records": [
+    {
+      "index": 356,
+      "name": "GINZA HAKKO 木の香（きのか）",
+      "before": {
+        "name": "GINZA HAKKO 木の香（きのか）",
+        "coord": [
+          35.668629,
+          139.763556
+        ],
+        "dist": "東銀座駅 徒歩8分",
+        "desc": "東銀座近くの木のコンセプトショップ。電熱ペンで木に絵を描くウッドバーニングや、マトリョーシカ作りを体験できる。",
+        "tags": [
+          "all",
+          "shopping",
+          "play"
+        ],
+        "image": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
+        "hours": "11:00～20:00／不定休",
+        "fee": "2,970円〜",
+        "name_i18n": {
+          "ja": "GINZA HAKKO 木の香",
+          "zh": "GINZA HAKKO 木之香",
+          "en": "GINZA HAKKO Kinoka",
+          "ko": "긴za 하코 키노카"
+        },
+        "desc_i18n": {
+          "ja": "東銀座近くの木のコンセプトショップ。電熱ペンで木に絵を描くウッドバーニングや、マトリョーシカ作りを体験できる。",
+          "zh": "东银座附近的木制概念店，可体验用电热笔在木头上作画的烙画与俄罗斯套娃制作。",
+          "en": "A wood-themed shop near Higashi-Ginza offering wood-burning and matryoshka doll workshops.",
+          "ko": "히가시긴자 인근 나무 컨셉숍. 전열펜으로 나무에 그림을 그리는 우드버닝과 마트료시카 만들기를 체험한다."
+        },
+        "hours_i18n": {
+          "ja": "11:00～20:00／不定休",
+          "zh": "11:00～20:00／不定期休息",
+          "en": "11:00–20:00 / Irregular holidays",
+          "ko": "11:00~20:00／부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "2,970円〜",
+          "zh": "2,970日元〜",
+          "en": "from ¥2,970",
+          "ko": "2,970엔〜"
+        },
+        "address": "東京都中央区銀座7-10-5",
+        "menu": [
+          {
+            "item": "こけし絵付け体験",
+            "price": "2,970円〜",
+            "cover": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "マトリョーシカ",
+            "price": "7,700円〜",
+            "cover": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "こけし絵付け体験",
+            "zh": "木偶彩绘体验",
+            "en": "Kokeshi painting experience",
+            "ko": "코케시 그림 그리기 체험"
+          },
+          {
+            "ja": "マトリョーシカ",
+            "zh": "俄罗斯套娃",
+            "en": "Matryoshka doll",
+            "ko": "마트료시카"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "少人数制で初心者も安心。",
+            "i18n": {
+              "ja": "少人数制で安心。",
+              "zh": "小班教学安心。",
+              "en": "Small groups, beginner-friendly.",
+              "ko": "소수 제한으로 안심."
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "GINZA HAKKO 木の香（きのか）",
+        "coord": [
+          35.668629,
+          139.763556
+        ],
+        "dist": "東銀座駅 徒歩8分",
+        "desc": "東銀座近くの木のコンセプトショップ。電熱ペンで木に絵を描くウッドバーニングや、マトリョーシカ作りを体験できる。",
+        "tags": [
+          "all",
+          "shopping",
+          "play"
+        ],
+        "image": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
+        "hours": "11:00～18:00（不定休）／B1Fは催事により異なる",
+        "name_i18n": {
+          "ja": "GINZA HAKKO 木の香",
+          "zh": "GINZA HAKKO 木之香",
+          "en": "GINZA HAKKO Kinoka",
+          "ko": "긴za 하코 키노카"
+        },
+        "desc_i18n": {
+          "ja": "東銀座近くの木のコンセプトショップ。電熱ペンで木に絵を描くウッドバーニングや、マトリョーシカ作りを体験できる。",
+          "zh": "东银座附近的木制概念店，可体验用电热笔在木头上作画的烙画与俄罗斯套娃制作。",
+          "en": "A wood-themed shop near Higashi-Ginza offering wood-burning and matryoshka doll workshops.",
+          "ko": "히가시긴자 인근 나무 컨셉숍. 전열펜으로 나무에 그림을 그리는 우드버닝과 마트료시카 만들기를 체험한다."
+        },
+        "hours_i18n": {
+          "ja": "11:00～18:00（不定休）／B1Fは催事により異なる",
+          "zh": "11:00–18:00（不定期休息）／地下1层随活动而异",
+          "en": "11:00–18:00 (irregular closing days); B1 hours vary by event",
+          "ko": "11:00~18:00(부정기 휴무) / 지하 1층은 행사에 따라 다름"
+        },
+        "address": "東京都中央区銀座7-10-5",
+        "menu": [
+          {
+            "item": "こけし絵付け体験",
+            "cover": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "マトリョーシカ",
+            "cover": "../images/観光地/GINZA HAKKO 木の香（きのか）.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://kinoka.woodburning.jp/",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "こけし絵付け体験",
+            "zh": "木偶彩绘体验",
+            "en": "Kokeshi painting experience",
+            "ko": "코케시 그림 그리기 체험"
+          },
+          {
+            "ja": "マトリョーシカ",
+            "zh": "俄罗斯套娃",
+            "en": "Matryoshka doll",
+            "ko": "마트료시카"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "絵付けなどの単発教室は不定期開催。開催日・参加費・予約条件は事前確認。",
+            "i18n": {
+              "ja": "絵付けなどの単発教室は不定期開催。開催日・参加費・予約条件は事前確認。",
+              "zh": "彩绘等单次课程不定期举办，需提前确认日期、费用及预约条件。",
+              "en": "One-off painting workshops are held periodically; confirm dates, fees and reservation requirements in advance.",
+              "ko": "그림 그리기 등 일회성 수업은 부정기 개최. 일정·참가비·예약 조건 사전 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://kinoka.woodburning.jp/about",
+        "https://kinoka.woodburning.jp/",
+        "https://kinoka.woodburning.jp/free/woodburning",
+        "https://kinoka.woodburning.jp/diary/246771"
+      ],
+      "reason": "Official shop hours 11–18; gallery hours vary. Product category confirmed, no fixed price. Kokeshi workshop event search result only; direct event page failed; keep unverified and remove old price, explain event schedule."
+    },
+    {
+      "index": 362,
+      "name": "銀座 尚呼（なおこ）",
+      "before": {
+        "name": "銀座 尚呼（なおこ）",
+        "coord": [
+          35.673814,
+          139.7715
+        ],
+        "dist": "銀座一丁目駅から徒歩約2分",
+        "desc": "江戸の伝統金属技法・木目金を用いたジュエリーが人気の工房兼店。結婚・婚約指輪のオーダーメイドも手がける。",
+        "tags": [
+          "all",
+          "shopping",
+          "history"
+        ],
+        "image": "../images/観光地/銀座 尚呼（なおこ）.jpg",
+        "hours": "10:30～18:00／月土祝休",
+        "fee": "6,600円〜",
+        "name_i18n": {
+          "ja": "銀座 尚呼（なおこ）",
+          "zh": "银座 尚呼",
+          "en": "Ginza Naoko",
+          "ko": "긴자 나오코"
+        },
+        "desc_i18n": {
+          "ja": "江戸の伝統金属技法・木目金を用いたジュエリーが人気の工房兼店。結婚・婚約指輪のオーダーメイドも手がける。",
+          "zh": "以江户传统金属工艺木目金首饰闻名的工房兼店铺，也承接结婚、订婚戒指的定制。",
+          "en": "A workshop-shop known for jewelry made with the traditional Edo mokume-gane metal technique, taking custom orders for wedding and engagement rings.",
+          "ko": "에도 전통 금속 기법 메쿠메가네 주얼리로 인기인 공방 겸 가게. 결혼·약혼 반지 주문 제작도 맡아요."
+        },
+        "hours_i18n": {
+          "ja": "10:30～18:00／月土祝休",
+          "zh": "10:30～18:00／周一・周六・节假日休息",
+          "en": "10:30–18:00 / Closed Mon, Sat & holidays",
+          "ko": "10:30~18:00／월·토·공휴일 휴무"
+        },
+        "fee_i18n": {
+          "ja": "6,600円〜",
+          "zh": "6,600日元〜",
+          "en": "from ¥6,600",
+          "ko": "6,600엔〜"
+        },
+        "address": "東京都中央区銀座1-18-6 井門銀座一丁目ビル B1階",
+        "menu": [
+          {
+            "item": "オーダーメイドリング",
+            "price": "100,000円〜",
+            "cover": "../images/観光地/銀座 尚呼（なおこ）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "彫金体験",
+            "price": "6,600円〜",
+            "cover": "../images/観光地/銀座 尚呼（なおこ）.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "オーダーメイドリング",
+            "zh": "定制戒指",
+            "en": "Custom-made ring",
+            "ko": "오더메이드 링"
+          },
+          {
+            "ja": "彫金体験",
+            "zh": "雕金体验",
+            "en": "Metal engraving experience",
+            "ko": "조금 체험"
+          }
+        ]
+      },
+      "after": {
+        "name": "銀座 尚呼（なおこ）",
+        "coord": [
+          35.673814,
+          139.7715
+        ],
+        "dist": "銀座一丁目駅から徒歩約2分",
+        "desc": "彫金・七宝・蒔絵などの伝統技術を扱う銀座の工房。彫金教室やシルバーリング制作体験、ブライダルジュエリーを提供する。",
+        "tags": [
+          "all",
+          "shopping",
+          "history"
+        ],
+        "image": "../images/観光地/銀座 尚呼（なおこ）.jpg",
+        "hours": "10:00～18:00／火曜休",
+        "name_i18n": {
+          "ja": "呼 銀座",
+          "zh": "呼 银座",
+          "en": "Kou Ginza",
+          "ko": "코 긴자"
+        },
+        "desc_i18n": {
+          "ja": "彫金・七宝・蒔絵などの伝統技術を扱う銀座の工房。彫金教室やシルバーリング制作体験、ブライダルジュエリーを提供する。",
+          "zh": "银座传统金工工房，涉及雕金、七宝及莳绘等工艺，提供金工课程、银戒指制作体验和婚礼首饰。",
+          "en": "A Ginza workshop specializing in traditional metalwork, cloisonné and maki-e, offering classes, silver ring workshops and bridal jewelry.",
+          "ko": "조금·칠보·마키에 등 전통 기술을 다루는 긴자 공방. 금속공예 수업, 실버 반지 체험, 웨딩 주얼리를 제공한다."
+        },
+        "hours_i18n": {
+          "ja": "10:00～18:00／火曜休",
+          "zh": "10:00–18:00／周二休息",
+          "en": "10:00–18:00 / Closed Tue",
+          "ko": "10:00~18:00 / 화요일 휴무"
+        },
+        "address": "東京都中央区銀座1-18-6 井門銀座一丁目ビル B1階",
+        "menu": [
+          {
+            "item": "オーダーメイドリング",
+            "cover": "../images/観光地/銀座 尚呼（なおこ）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "シルバーリング制作体験（1個）",
+            "price": "6,600円",
+            "cover": "../images/観光地/銀座 尚呼（なおこ）.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://www.metalhearts.jp/trial",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "オーダーメイドリング",
+            "zh": "定制戒指",
+            "en": "Custom-made ring",
+            "ko": "오더메이드 링"
+          },
+          {
+            "ja": "シルバーリング制作体験（1個）",
+            "zh": "银戒指制作体验（1枚）",
+            "en": "Silver ring workshop (one ring)",
+            "ko": "실버 반지 제작 체험(1개)"
+          }
+        ]
+      },
+      "sources": [
+        "https://www.metalhearts.jp/trial",
+        "https://www.metalhearts.jp/about",
+        "https://kouginza.jp/school/experience.html"
+      ],
+      "reason": "Official workshop name is 呼 銀座, same address; stable existing catalog key retained, localized display name corrected. Silver ring fee ¥6600 each; tax unspecified; custom ring old price unsupported. Distinct mokumegane course not substituted."
+    },
+    {
+      "index": 205,
+      "name": "スパイスマジック カルカッタ南口店",
+      "before": {
+        "name": "スパイスマジック カルカッタ南口店",
+        "coord": [
+          35.663607643219564,
+          139.86236630685443
+        ],
+        "dist": "東西線 西葛西駅 南口 徒歩4分",
+        "desc": "西葛西で珍しい南インド料理が食べられる店。名物ドーサプレートとサンバルが人気。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+        "hours": {
+          "ja": "ランチ 11:00～15:00／ディナー 17:00～22:00（無休）",
+          "zh": "午餐 11:00–15:00／晚餐 17:00–22:00（无休）",
+          "en": "Lunch 11:00–15:00 / dinner 17:00–22:00 (open daily)",
+          "ko": "런치 11:00~15:00/디너 17:00~22:00 (연중무휴)"
+        },
+        "fee": "ランチ 1,080円〜",
+        "name_i18n": {
+          "ja": "スパイスマジック カルカッタ南口店",
+          "zh": "Spice Magic Calcutta South Exit",
+          "en": "Spice Magic Calcutta Minamiguchi",
+          "ko": "스파이스 매직 칼커타 남구점"
+        },
+        "desc_i18n": {
+          "ja": "西葛西で珍しい南インド料理が食べられる店。名物ドーサプレートとサンバルが人気。",
+          "zh": "西葛西少见的南印度料理店，招牌多莎饼套餐与桑巴酱受欢迎。",
+          "en": "A rare South-Indian spot in Nishi-Kasai; the dosa plate and sambar are popular.",
+          "ko": "니시카사이에서 보기 드문 남인도 요리점. 명물 도사 플레이트와 Sambal 인기."
+        },
+        "hours_i18n": {
+          "ja": "ランチ 11:00～15:00／ディナー 17:00～22:00（無休）",
+          "zh": "午餐 11:00–15:00／晚餐 17:00–22:00（无休）",
+          "en": "Lunch 11:00–15:00 / dinner 17:00–22:00 (open daily)",
+          "ko": "런치 11:00~15:00/디너 17:00~22:00 (연중무휴)"
+        },
+        "fee_i18n": {
+          "ja": "ランチ 1,080円〜",
+          "zh": "午餐 1,080日元起",
+          "en": "Lunch from ¥1,080",
+          "ko": "런치 1,080엔~"
+        },
+        "address": "東京都江戸川区西葛西6-24-5",
+        "menu": [
+          {
+            "item": "マサラ・ドーサセット",
+            "price": "1,080円",
+            "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "キーマドーサセット",
+            "price": "1,250円",
+            "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "HOLIDAY SP ドーサセット",
+            "price": "1,280円",
+            "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "マサラ・ドーサセット",
+            "zh": "玛莎拉薄饼套餐",
+            "en": "Masala dosa set",
+            "ko": "마살라 도사 세트"
+          },
+          {
+            "ja": "キーマドーサセット",
+            "zh": "基玛薄饼套餐",
+            "en": "Keema dosa set",
+            "ko": "키마 도사 세트"
+          },
+          {
+            "ja": "HOLIDAY SP ドーサセット",
+            "zh": "假日特别薄饼套餐",
+            "en": "Holiday special dosa set",
+            "ko": "홀리데이 SP 도사 세트"
+          }
+        ]
+      },
+      "after": {
+        "name": "スパイスマジック カルカッタ南口店",
+        "coord": [
+          35.663607643219564,
+          139.86236630685443
+        ],
+        "dist": "東西線 西葛西駅 南口 徒歩4分",
+        "desc": "西葛西で珍しい南インド料理が食べられる店。名物ドーサプレートとサンバルが人気。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+        "hours": {
+          "ja": "ランチ11:00～15:00／ディナー17:00～22:00（L.O.21:30）",
+          "zh": "午餐11:00–15:00／晚餐17:00–22:00（最后点单21:30）",
+          "en": "Lunch 11:00–15:00 / dinner 17:00–22:00 (L.O. 21:30)",
+          "ko": "런치 11:00~15:00 / 디너 17:00~22:00(라스트 오더 21:30)"
+        },
+        "name_i18n": {
+          "ja": "スパイスマジック カルカッタ南口店",
+          "zh": "Spice Magic Calcutta South Exit",
+          "en": "Spice Magic Calcutta Minamiguchi",
+          "ko": "스파이스 매직 칼커타 남구점"
+        },
+        "desc_i18n": {
+          "ja": "西葛西で珍しい南インド料理が食べられる店。名物ドーサプレートとサンバルが人気。",
+          "zh": "西葛西少见的南印度料理店，招牌多莎饼套餐与桑巴酱受欢迎。",
+          "en": "A rare South-Indian spot in Nishi-Kasai; the dosa plate and sambar are popular.",
+          "ko": "니시카사이에서 보기 드문 남인도 요리점. 명물 도사 플레이트와 Sambal 인기."
+        },
+        "hours_i18n": {
+          "ja": "ランチ11:00～15:00／ディナー17:00～22:00（L.O.21:30）",
+          "zh": "午餐11:00–15:00／晚餐17:00–22:00（最后点单21:30）",
+          "en": "Lunch 11:00–15:00 / dinner 17:00–22:00 (L.O. 21:30)",
+          "ko": "런치 11:00~15:00 / 디너 17:00~22:00(라스트 오더 21:30)"
+        },
+        "address": "東京都江戸川区西葛西6-24-5",
+        "menu": [
+          {
+            "item": "マサラ・ドーサセット",
+            "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "キーマドーサセット",
+            "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "HOLIDAY SP ドーサセット",
+            "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "マサラ・ドーサセット",
+            "zh": "玛莎拉薄饼套餐",
+            "en": "Masala dosa set",
+            "ko": "마살라 도사 세트"
+          },
+          {
+            "ja": "キーマドーサセット",
+            "zh": "基玛薄饼套餐",
+            "en": "Keema dosa set",
+            "ko": "키마 도사 세트"
+          },
+          {
+            "ja": "HOLIDAY SP ドーサセット",
+            "zh": "假日特别薄饼套餐",
+            "en": "Holiday special dosa set",
+            "ko": "홀리데이 SP 도사 세트"
+          }
+        ]
+      },
+      "sources": [
+        "https://tabelog.com/tokyo/A1313/A131305/13039480/dtlmenu/lunch/",
+        "https://edogawa.mypl.net/shop/00000380911/news?d=3299311",
+        "https://map.yahoo.co.jp/v3/place/LfvyQ_Dnnvk/menu"
+      ],
+      "reason": "Tabelog lunch menu dated 2013-04-08; newer promotional search result without confirmed prices; remove three unsupported legacy amounts; no delivery-price substitutions. Tabelog lists dinner LO 21:30; no confirmed regular closure day."
+    }
+  ]
+}

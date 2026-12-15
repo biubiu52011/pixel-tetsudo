@@ -1,0 +1,488 @@
+{
+  "batch": "G0/G1/G2-17",
+  "asOf": "2026-12-06",
+  "base": "7911e43e32ac1e0952da924f953da67408abd8eb",
+  "status": "staging_review",
+  "summary": {
+    "locations": 502,
+    "changed": 3,
+    "menu": 385,
+    "official": 95,
+    "unverified": 290,
+    "unverifiedPriced": 224,
+    "visitNotes": 92
+  },
+  "records": [
+    {
+      "index": 219,
+      "name": "BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ",
+      "before": {
+        "name": "BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ",
+        "coord": [
+          35.677739,
+          139.800706
+        ],
+        "dist": "清澄白河駅より徒歩10分",
+        "desc": "サードウェーブコーヒーの代名詞・ブルーボトルの清澄白河ロースタリー。焙煎の様子を間近に見ながら、こだわりの一杯を味わえる。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ.jpg",
+        "hours": "8:00～19:00／年中無休",
+        "fee": "カフェラテ 520円〜",
+        "name_i18n": {
+          "ja": "BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ",
+          "zh": "蓝瓶咖啡 清澄白河烘焙店&咖啡",
+          "en": "Blue Bottle Coffee Kiyosumi-Shirakawa Roastery & Cafe",
+          "ko": "블루 보틀 커피 Kiyosumi-Shirakawa 로스터리 & 카페"
+        },
+        "desc_i18n": {
+          "ja": "サードウェーブコーヒーの代名詞・ブルーボトルの清澄白河ロースタリー。焙煎の様子を間近に見ながら、こだわりの一杯を味わえる。",
+          "zh": "第三波咖啡代名词蓝瓶的清澄白河烘焙店。可近距离观看烘焙，享用讲究的咖啡。",
+          "en": "The Kiyosumi-Shirakawa roastery of third-wave icon Blue Bottle; watch the roasting up close while enjoying a crafted cup.",
+          "ko": "서드 웨이브 커피의 대명사 블루 보틀의 기요스미시라카와 로스터리. 로스팅을 가까이에서 보며 한 잔을 즐긴다."
+        },
+        "hours_i18n": {
+          "ja": "8:00～19:00／年中無休",
+          "zh": "8:00~19:00／全年无休",
+          "en": "8:00-19:00 / open daily",
+          "ko": "8:00-19:00 / 연중무휴"
+        },
+        "fee_i18n": {
+          "ja": "カフェラテ 520円〜",
+          "zh": "拿铁 520日元起",
+          "en": "From ¥520 (Café Latte)",
+          "ko": "카페라테 520엔~"
+        },
+        "address": "東京都江東区平野1-4-8",
+        "menu": [
+          {
+            "item": "カフェラテ",
+            "price": "520円",
+            "cover": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "コールドブリュー",
+            "price": "671円",
+            "cover": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "カフェラテ",
+            "zh": "拿铁",
+            "en": "Café Latte",
+            "ko": "카페라테"
+          },
+          {
+            "ja": "コールドブリュー",
+            "zh": "冷萃咖啡",
+            "en": "Cold Brew",
+            "ko": "콜드브루"
+          }
+        ]
+      },
+      "after": {
+        "name": "ブルーボトルコーヒー 清澄白河フラッグシップカフェ",
+        "coord": [
+          35.677739,
+          139.800706
+        ],
+        "dist": "清澄白河駅より徒歩10分",
+        "desc": "ブルーボトルコーヒーの日本1号店。2019年にフラッグシップカフェとしてリニューアルしたスペシャルティコーヒーの店。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ.jpg",
+        "hours": "8:00～19:00／年中無休",
+        "name_i18n": {
+          "ja": "ブルーボトルコーヒー 清澄白河フラッグシップカフェ",
+          "zh": "蓝瓶咖啡 清澄白河旗舰店",
+          "en": "Blue Bottle Coffee Kiyosumi Shirakawa Flagship Cafe",
+          "ko": "블루보틀 커피 기요스미시라카와 플래그십 카페"
+        },
+        "desc_i18n": {
+          "ja": "ブルーボトルコーヒーの日本1号店。2019年にフラッグシップカフェとしてリニューアルしたスペシャルティコーヒーの店。",
+          "zh": "蓝瓶咖啡日本首店，2019年改装为旗舰咖啡馆，提供精品咖啡。",
+          "en": "Blue Bottle's first Japanese cafe, renewed in 2019 as a flagship specialty coffee cafe.",
+          "ko": "블루보틀의 일본 1호점으로 2019년 플래그십 스페셜티 커피 카페로 리뉴얼했다."
+        },
+        "hours_i18n": {
+          "ja": "8:00～19:00／年中無休",
+          "zh": "8:00~19:00／全年无休",
+          "en": "8:00-19:00 / open daily",
+          "ko": "8:00-19:00 / 연중무휴"
+        },
+        "address": "東京都江東区平野1-4-8",
+        "menu": [
+          {
+            "item": "カフェラテ",
+            "cover": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "コールドブリュー",
+            "cover": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "カフェラテ",
+            "zh": "拿铁",
+            "en": "Café Latte",
+            "ko": "카페라테"
+          },
+          {
+            "ja": "コールドブリュー",
+            "zh": "冷萃咖啡",
+            "en": "Cold Brew",
+            "ko": "콜드브루"
+          }
+        ]
+      },
+      "sources": [
+        "https://store.bluebottlecoffee.jp/pages/kiyosumi",
+        "https://prtimes.jp/main/html/rd/p/000000002.000048883.html",
+        "https://bluebottlecoffee.co.jp/menu/jp/kiyosumi.html"
+      ],
+      "reason": "Current official name and 2019 reopening confirmed; remove obsolete claim about viewing roasting. Official menu link inaccessible; no delivery prices substituted. Preserve images and menu names as unverified."
+    },
+    {
+      "index": 240,
+      "name": "江戸うさぎ",
+      "before": {
+        "name": "江戸うさぎ",
+        "coord": [
+          35.730279,
+          139.772624
+        ],
+        "dist": "日暮里駅より徒歩5分",
+        "desc": "谷中の和菓子店。壁に描かれたおばけのイラストが目印で、名物はイチゴの舌をのぞかせた「妖怪★いちご大福」。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/江戸うさぎ.jpg",
+        "hours": "9:00～18:00（冬季～17:30）／日・祝・年末年始休み",
+        "fee": "あんみつ 600円〜",
+        "name_i18n": {
+          "ja": "江戸うさぎ",
+          "zh": "江户兔",
+          "en": "Edo Usagi",
+          "ko": "에도 우사기"
+        },
+        "desc_i18n": {
+          "ja": "谷中の和菓子店。壁に描かれたおばけのイラストが目印で、名物はイチゴの舌をのぞかせた「妖怪★いちご大福」。",
+          "zh": "谷中的和果子店。墙上妖怪插画为标志，招牌是露出草莓舌头的「妖怪草莓大福」。",
+          "en": "A Yanaka sweets shop marked by ghostly murals; the signature is 'Yokai Strawberry Daifuku' showing the berry's tongue.",
+          "ko": "야나카의 화과자집. 벽의 요괴 일러스트가 표지. 명물은 딸기 혀를 내민 '요괴 딸기 다이후쿠'."
+        },
+        "hours_i18n": {
+          "ja": "9:00～18:00（冬季～17:30）／日・祝・年末年始休み",
+          "zh": "9:00~18:00（冬季到17:30）／日·祝·年末年始休",
+          "en": "9:00-18:00 (winter till 17:30) / closed Sun,hol,NY",
+          "ko": "9:00-18:00 (동절기 17:30까지) / 일·공휴일·연말연시 휴무"
+        },
+        "fee_i18n": {
+          "ja": "あんみつ 600円〜",
+          "zh": "馅蜜 600日元起",
+          "en": "From ¥600 (Anmitsu)",
+          "ko": "안미츠 600엔~"
+        },
+        "address": "東京都荒川区西日暮里2-14-11",
+        "menu": [
+          {
+            "item": "フルーツあんみつ",
+            "price": "600円",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "東京ごまだれ餅（16個入り）",
+            "price": "1,188円",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "妖怪いちご＆あんず大福（6個入り）",
+            "price": "2,490円",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "フルーツあんみつ",
+            "zh": "水果馅蜜",
+            "en": "Fruit Anmitsu",
+            "ko": "후르츠 안미츠"
+          },
+          {
+            "ja": "東京ごまだれ餅（16個入り）",
+            "zh": "东京黑芝麻麻糬（16个装）",
+            "en": "Tokyo Goma-dare Mochi (16 pcs)",
+            "ko": "도쿄 참깨 모찌(16개입)"
+          },
+          {
+            "ja": "妖怪いちご＆あんず大福（6個入り）",
+            "zh": "妖怪草莓&杏子大福（6个装）",
+            "en": "Yokai Strawberry & Apricot Daifuku (6 pcs)",
+            "ko": "요카이 딸기&살구 다이후쿠(6개입)"
+          }
+        ]
+      },
+      "after": {
+        "name": "江戸うさぎ",
+        "coord": [
+          35.730279,
+          139.772624
+        ],
+        "dist": "日暮里駅より徒歩5分",
+        "desc": "日暮里の和洋菓子店。季節の果物を使った妖怪フルーツ大福が名物。2022年に和洋菓子 EDO USAGIとしてリニューアル。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/江戸うさぎ.jpg",
+        "hours": "11:00～16:30（水・日曜休）",
+        "name_i18n": {
+          "ja": "江戸うさぎ",
+          "zh": "江户兔",
+          "en": "Edo Usagi",
+          "ko": "에도 우사기"
+        },
+        "desc_i18n": {
+          "ja": "日暮里の和洋菓子店。季節の果物を使った妖怪フルーツ大福が名物。2022年に和洋菓子 EDO USAGIとしてリニューアル。",
+          "zh": "日暮里的和洋菓子店，以时令水果妖怪大福闻名，2022年以和洋菓子 EDO USAGI之名重新开业。",
+          "en": "A Nippori sweets shop known for seasonal fruit yokai daifuku; renewed in 2022 as EDO USAGI.",
+          "ko": "닛포리의 화양과자점으로 제철 과일 요괴 다이후쿠가 명물이며 2022년 EDO USAGI로 리뉴얼했다."
+        },
+        "hours_i18n": {
+          "ja": "11:00～16:30（水・日曜休）",
+          "zh": "11:00–16:30（周三、周日休）",
+          "en": "11:00–16:30 (closed Wed and Sun)",
+          "ko": "11:00~16:30 (수·일요일 휴무)"
+        },
+        "address": "東京都荒川区西日暮里2-14-11",
+        "menu": [
+          {
+            "item": "フルーツあんみつ",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "東京ごまだれ餅（16個入り）",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "妖怪いちご＆あんず大福（6個入り）",
+            "cover": "../images/観光地/江戸うさぎ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "フルーツあんみつ",
+            "zh": "水果馅蜜",
+            "en": "Fruit Anmitsu",
+            "ko": "후르츠 안미츠"
+          },
+          {
+            "ja": "東京ごまだれ餅（16個入り）",
+            "zh": "东京黑芝麻麻糬（16个装）",
+            "en": "Tokyo Goma-dare Mochi (16 pcs)",
+            "ko": "도쿄 참깨 모찌(16개입)"
+          },
+          {
+            "ja": "妖怪いちご＆あんず大福（6個入り）",
+            "zh": "妖怪草莓&杏子大福（6个装）",
+            "en": "Yokai Strawberry & Apricot Daifuku (6 pcs)",
+            "ko": "요카이 딸기&살구 다이후쿠(6개입)"
+          }
+        ]
+      },
+      "sources": [
+        "https://edousagi.com/",
+        "https://edousagi.com/apps/note/menu/"
+      ],
+      "reason": "Official shop hours supersede old Metro information. Existing three product prices not confirmed as in-store prices; online pack and refrigeration prices not substituted."
+    },
+    {
+      "index": 254,
+      "name": "寒天工房 讃岐屋",
+      "before": {
+        "name": "寒天工房 讃岐屋",
+        "coord": [
+          35.711296,
+          139.694536
+        ],
+        "dist": "下落合駅より徒歩7分",
+        "desc": "神田川沿いにある創業100年の寒天工房。あんみつ・寒天・ところてんが名物で、店自慢の縁側でいただく。",
+        "tags": [
+          "all",
+          "food",
+          "history"
+        ],
+        "image": "../images/観光地/寒天工房 讃岐屋.jpg",
+        "hours": "11:00～17:00／水曜休み",
+        "fee": "あんみつ 790円〜",
+        "name_i18n": {
+          "ja": "寒天工房 讃岐屋",
+          "zh": "寒天工房 赞岐屋",
+          "en": "Kanten Kobo Sanukiya",
+          "ko": "칸텐 고보 사누키야"
+        },
+        "desc_i18n": {
+          "ja": "神田川沿いにある創業100年の寒天工房。あんみつ・寒天・ところてんが名物で、店自慢の縁側でいただく。",
+          "zh": "神田川旁创业百年的寒天工坊。招牌是红豆寒天、寒天、碎寒天，在引以为傲的廊下享用。",
+          "en": "A 100-year agar workshop by the Kanda River; anmitsu, kanten and tokoroten are the draw, enjoyed on the engawa veranda.",
+          "ko": "칸다가와 강변 창업 100년 한천 공방. 안미츠·한천·토코로텐이 명물, 자랑스러운 툇마루에서."
+        },
+        "hours_i18n": {
+          "ja": "11:00～17:00／水曜休み",
+          "zh": "11:00~17:00／周三休",
+          "en": "11:00-17:00 / closed Wed",
+          "ko": "11:00-17:00 / 수요일 휴무"
+        },
+        "fee_i18n": {
+          "ja": "あんみつ 790円〜",
+          "zh": "馅蜜 790日元起",
+          "en": "From ¥790 (Anmitsu)",
+          "ko": "안미츠 790엔~"
+        },
+        "address": "東京都新宿区高田馬場3-46-11",
+        "menu": [
+          {
+            "item": "小倉餡あんみつ",
+            "price": "790円",
+            "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "クリーム白玉小倉餡あんみつ",
+            "price": "1,350円",
+            "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "求肥餅",
+            "price": "594円",
+            "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "小倉餡あんみつ",
+            "zh": "红豆馅蜜",
+            "en": "Ogura-an Anmitsu",
+            "ko": "오구라앙 안미츠"
+          },
+          {
+            "ja": "クリーム白玉小倉餡あんみつ",
+            "zh": "奶油白玉红豆馅蜜",
+            "en": "Cream Shiratama Ogura Anmitsu",
+            "ko": "크림 시라타마 오구라 안미츠"
+          },
+          {
+            "ja": "求肥餅",
+            "zh": "求肥麻糬",
+            "en": "Giuhi Mochi",
+            "ko": "규히 모찌"
+          }
+        ]
+      },
+      "after": {
+        "name": "寒天工房 讃岐屋",
+        "coord": [
+          35.711296,
+          139.694536
+        ],
+        "dist": "下落合駅より徒歩7分",
+        "desc": "神田川沿いにある創業100年の寒天工房。あんみつ・寒天・ところてんが名物で、店自慢の縁側でいただく。",
+        "tags": [
+          "all",
+          "food",
+          "history"
+        ],
+        "image": "../images/観光地/寒天工房 讃岐屋.jpg",
+        "hours": "持ち帰り11:00～17:00／喫茶12:00～15:30（水曜休）",
+        "name_i18n": {
+          "ja": "寒天工房 讃岐屋",
+          "zh": "寒天工房 赞岐屋",
+          "en": "Kanten Kobo Sanukiya",
+          "ko": "칸텐 고보 사누키야"
+        },
+        "desc_i18n": {
+          "ja": "神田川沿いにある創業100年の寒天工房。あんみつ・寒天・ところてんが名物で、店自慢の縁側でいただく。",
+          "zh": "神田川旁创业百年的寒天工坊。招牌是红豆寒天、寒天、碎寒天，在引以为傲的廊下享用。",
+          "en": "A 100-year agar workshop by the Kanda River; anmitsu, kanten and tokoroten are the draw, enjoyed on the engawa veranda.",
+          "ko": "칸다가와 강변 창업 100년 한천 공방. 안미츠·한천·토코로텐이 명물, 자랑스러운 툇마루에서."
+        },
+        "hours_i18n": {
+          "ja": "持ち帰り11:00～17:00／喫茶12:00～15:30（水曜休）",
+          "zh": "外带11:00–17:00／堂食12:00–15:30（周三休）",
+          "en": "Takeaway 11:00–17:00 / cafe 12:00–15:30 (closed Wed)",
+          "ko": "포장 11:00~17:00 / 카페 12:00~15:30 (수요일 휴무)"
+        },
+        "address": "東京都新宿区高田馬場3-46-11",
+        "menu": [
+          {
+            "item": "小倉餡あんみつ",
+            "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
+            "coverRole": "shop",
+            "price": "850円",
+            "sourceType": "official",
+            "sourceUrl": "https://www.sanukiya.co.jp/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "クリーム白玉あんみつ",
+            "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
+            "coverRole": "shop",
+            "price": "1,350円",
+            "sourceType": "official",
+            "sourceUrl": "https://www.sanukiya.co.jp/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "求肥餅",
+            "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "小倉餡あんみつ",
+            "zh": "红豆馅蜜",
+            "en": "Ogura-an Anmitsu",
+            "ko": "오구라앙 안미츠"
+          },
+          {
+            "ja": "クリーム白玉あんみつ",
+            "zh": "冰淇淋白玉馅蜜",
+            "en": "Cream Shiratama Anmitsu",
+            "ko": "크림 시라타마 안미츠"
+          },
+          {
+            "ja": "求肥餅",
+            "zh": "求肥麻糬",
+            "en": "Giuhi Mochi",
+            "ko": "규히 모찌"
+          }
+        ]
+      },
+      "sources": [
+        "https://www.sanukiya.co.jp/",
+        "https://www.enjoytokyo.jp/spot/l_20109729/"
+      ],
+      "reason": "Official dine-in menu confirms 850 and 1350 yen; tax status not stated, do not infer. Giuhi price unconfirmed. Distinguish cafe hours from takeaway."
+    }
+  ]
+}

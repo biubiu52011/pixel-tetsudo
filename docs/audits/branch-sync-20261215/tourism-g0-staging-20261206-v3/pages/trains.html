@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.shonan-monorail.co.jp https://chiba-monorail.co.jp; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api-challenge.odpt.org https://api.odpt.org https://r.jina.ai https://pnupwfmgbtxqhpzsrhfn.supabase.co; upgrade-insecure-requests; frame-src https://www.openstreetmap.org; object-src 'none';"
+    />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#008803" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Pixel Tetsudo - Train Realtime" />
+    <meta
+      http-equiv="Permissions-Policy"
+      content="camera=(), microphone=(), geolocation=(self)"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Pixel Tetsudo</title>
+    <link rel="icon" href="../images/pixel-tetsudo.ico" type="image/x-icon" />
+    <!-- pt:scripts:head:start -->
+    <script src="../js/lang-init.js?v=e0cfb9157623"></script>
+    <!-- pt:scripts:head:end -->
+    <link rel="stylesheet" href="../css/style.css?v=3ae823291833" />
+    <link rel="stylesheet" href="../css/lang-bar.css?v=54ff2dbea97a" />
+    <link rel="stylesheet" href="../css/trains.css?v=b0647b9b29f7" />
+    <link rel="stylesheet" href="../css/ux-refinements.css?v=71432706b4df" />
+    <link rel="preconnect" href="https://api.odpt.org" crossorigin />
+    <link rel="preconnect" href="https://api-challenge.odpt.org" crossorigin />
+  </head>
+
+  <body data-page="trains">
+    <div id="app" data-site-shell-root>
+      <div data-site-shell-mount="header"></div>
+      <div data-site-shell-mount="navigation"></div>
+
+      <main id="page-main">
+        <section id="tab-trains" class="tab-content active">
+          <div class="railway-browser" data-railway-browser>
+            <div id="trainsFilterBar" class="rs-filter-bar"></div>
+            <div
+              id="trainsLineListContent"
+              class="pixel-card rs-line-list-shell rs-line-list-content"
+              data-state-host="railway-lines"
+            ></div>
+          </div>
+
+          <div id="trainsDetailView" class="trains-detail hidden">
+            <button id="trainsBackBtn" class="back-btn">
+              <span aria-hidden="true">←</span>
+              <span data-i18n="detail.back">戻る</span>
+            </button>
+            <div id="trainsDetailTitle" class="detail-title"></div>
+            <div id="trainsMapContainer" class="tp-line-map"></div>
+          </div>
+        </section>
+      </main>
+
+      <div data-site-shell-mount="footer"></div>
+    </div>
+
+    <!-- pt:scripts:body:start -->
+    <script defer src="../data/core/db-loader.js?v=6e806ccc2e62"></script>
+    <script defer src="../data/core/data-config-bundle.js?v=2f117bc86995"></script>
+    <script defer src="../data/api/odpt-links.js?v=c3ef70c3b783"></script>
+    <script defer src="../data/api/odpt-unified.js?v=4e3469bec7d1"></script>
+    <script defer src="../js/running-chain-resolver.js?v=43f5e501182b"></script>
+    <script defer src="../js/runinfo-evaluator.js?v=3357201fdc88"></script>
+    <script defer src="../js/runinfo-web.js?v=e67f1f11336c"></script>
+    <script defer src="../js/data-fusion.js?v=d5253b61de62"></script>
+    <script defer src="../js/translations.js?v=678d22b51e1e"></script>
+    <script defer src="../js/common.js?v=19c32de29b59"></script>
+    <script defer src="../js/line-presentation-service.js?v=96fe023dae40"></script>
+    <script defer src="../js/data-state.js?v=334e8c6c8fc8"></script>
+    <script defer src="../js/site-shell.js?v=f8b193098379"></script>
+    <script defer src="../js/trains-data.js?v=6212bdd59f46"></script>
+    <script defer src="../js/through-chip.js?v=4141d1005de1"></script>
+    <script defer src="../js/trains-detail-loader.js?v=d95ca0f882dd"></script>
+    <script defer src="../js/trains-page.js?v=eb4cb3b2d24c"></script>
+    <!-- pt:scripts:body:end -->
+    <!-- pt:scripts:lazy:start -->
+    <template id="pt-trains-detail-assets">
+      <span data-script-src="../data/core/major-vehicle-fleet-presets.js?v=51983b6395c9"></span>
+      <span data-script-src="../data/timetables/keiyo-musashino-through-index.js?v=415eadc656dd" data-line-scope="Keiyo,Musashino"></span>
+      <span data-script-src="../data/timetables/north-south-through-index.js?v=6408f20dc3ea" data-line-scope="Tokaido,UenoTokyo,Takasaki,UtsunomiyaJR,ShonanShinjuku,Joban,JobanMain,Yokosuka,SobuRapid,SobuMain,ChuoMain,ChuoRapid,Narita,NaritaAirportBranch,Ito,Kawagoe,SaikyoKawagoe"></span>
+      <span data-script-src="../data/timetables/north-south-mh-index.js?v=c1cc9576c782" data-line-scope="Tokaido,UenoTokyo,Takasaki,UtsunomiyaJR,ShonanShinjuku,Joban,JobanMain,Yokosuka,SobuRapid,SobuMain,ChuoMain,ChuoRapid,Narita,NaritaAirportBranch,Ito,Kawagoe,SaikyoKawagoe"></span>
+      <span data-script-src="../data/timetables/train-coupling-index.js?v=508a1ec7e3a9" data-line-exclude-scope="Tojo,Ogose,Yurikamome"></span>
+      <span data-script-src="../data/timetables/vehicle-garage-png-map.js?v=b167a13a55ec"></span>
+      <span data-script-src="../data/timetables/joban-e231-h-index.js?v=573e3b5f1cfb" data-line-scope="Joban,JobanMain"></span>
+      <span data-script-src="../data/timetables/jreast-sobu-yokosuka-number-index.js?v=c2d2732140a7" data-line-scope="Yokosuka,SobuRapid,SobuMain,Narita,NaritaAirportBranch,Uchibo,Sotobo,Kashima,Keiyo"></span>
+      <span data-script-src="../data/timetables/jreast-chiba-number-index.js?v=cb276b45f994" data-line-scope="Yokosuka,SobuRapid,SobuMain,Narita,NaritaAirportBranch,Uchibo,Sotobo,Kashima,Keiyo"></span>
+      <span data-script-src="../data/timetables/jreast-togane-number-index.js?v=f178a022fe05" data-line-scope="Togane,Keiyo,Sotobo"></span>
+      <span data-script-src="../data/timetables/jreast-narita-abiko-number-index.js?v=eca1df17f3bc" data-line-scope="NaritaAbikoBranch,Narita,Joban,JobanMain"></span>
+      <span data-script-src="../data/timetables/jreast-shonan-mixed-number-index.js?v=255ab390f814" data-line-scope="Takasaki,UtsunomiyaJR,ShonanShinjuku,UenoTokyo,Tokaido"></span>
+      <span data-script-src="../data/timetables/jreast-yamanote-number-index.js?v=e8e87f1d368f" data-line-scope="Yamanote"></span>
+      <span data-script-src="../data/timetables/jreast-yokohama-number-index.js?v=f52fda084204" data-line-scope="Yokohama"></span>
+      <span data-script-src="../data/timetables/jreast-keihin-number-index.js?v=aebdb1da223b" data-line-scope="KeihinTohoku"></span>
+      <span data-script-src="../data/timetables/jreast-hakushin-number-index.js?v=492652b72e8d" data-line-scope="Hakushin"></span>
+      <span data-script-src="../data/timetables/jreast-gono-number-index.js?v=b1c817fc8392" data-line-scope="Gono"></span>
+      <span data-script-src="../data/timetables/jreast-oga-number-index.js?v=b35f1e07dee4" data-line-scope="Oga"></span>
+      <span data-script-src="../data/timetables/jreast-ishinomaki-number-index.js?v=c7bc680ebe73" data-line-scope="Ishinomaki"></span>
+      <span data-script-src="../data/timetables/jreast-kitakami-number-index.js?v=ec8549725c2f" data-line-scope="Kitakami"></span>
+      <span data-script-src="../data/timetables/jreast-yamada-number-index.js?v=893c685fec91" data-line-scope="Yamada"></span>
+      <span data-script-src="../data/timetables/jreast-iiyama-number-index.js?v=eabd100b563b" data-line-scope="Iiyama"></span>
+      <span data-script-src="../data/timetables/jreast-ominato-number-index.js?v=f6d64076ef27" data-line-scope="Ominato"></span>
+      <span data-script-src="../data/timetables/jreast-rikutsu-west-number-index.js?v=56612763b4d3" data-line-scope="RikutsuWest"></span>
+      <span data-script-src="../data/timetables/jreast-rikuto-east-number-index.js?v=0d3d42936b02" data-line-scope="RikutoEast"></span>
+      <span data-script-src="../data/timetables/jreast-regional-number-index.js?v=045247c09895" data-line-scope="Kururi,Karasuyama,Hachinohe"></span>
+      <span data-script-src="../data/timetables/jreast-ryomo-number-index.js?v=5f365b776e23" data-line-scope="Ryomo"></span>
+      <span data-script-src="../data/timetables/jreast-sotetsu-jr-direct-number-index.js?v=87f46b5b5f30" data-line-scope="SotetsuJRDirect,SaikyoKawagoe"></span>
+      <span data-script-src="../data/timetables/jreast-chuo-main-number-index.js?v=a99ca497b7f4" data-line-scope="ChuoMain"></span>
+      <span data-script-src="../data/timetables/tobu-isesaki-number-png.js?v=72e1a205479e" data-line-scope="TobuIsesaki"></span>
+      <span data-script-src="../data/timetables/tobu-koizumi-number-png.js?v=b97bfbf40dd7" data-line-scope="Koizumi"></span>
+      <span data-script-src="../data/timetables/tobu-sano-number-png.js?v=8f391aa46e44" data-line-scope="Sano"></span>
+      <span data-script-src="../data/timetables/tobu-kiryu-number-png.js?v=eda5d9fbefca" data-line-scope="Kiryu,KoizumiBranch,Koizumi"></span>
+      <span data-script-src="../data/timetables/tobu-utsunomiya-number-png.js?v=ba4f7c19b625" data-line-scope="TobuUtsunomiya"></span>
+      <span data-script-src="../data/timetables/train-number-png-ranges.js?v=763fc1460852" data-line-exclude-scope="Tojo,Ogose,Yurikamome"></span>
+      <span data-script-src="../data/timetables/jreast-senzan-number-index.js?v=29b5becdce5b" data-line-scope="Senzan"></span>
+      <span data-script-src="../data/timetables/jreast-shinonoi-number-index.js?v=894140f55191" data-line-scope="Shinonoi"></span>
+      <span data-script-src="../data/timetables/jreast-suigun-number-index.js?v=875f26303c52" data-line-scope="Suigun,SuigunBranch"></span>
+      <span data-script-src="../data/timetables/jreast-tadami-number-index.js?v=8547772cffef" data-line-scope="Tadami"></span>
+      <span data-script-src="../data/timetables/jreast-tazawako-number-index.js?v=46cf78edf459" data-line-scope="Tazawako"></span>
+      <span data-script-src="../data/timetables/jreast-tsugaru-number-index.js?v=4bebcb61b9b0" data-line-scope="Tsugaru"></span>
+      <span data-script-src="../data/timetables/jreast-uetsu-number-index.js?v=dc6f995524ec" data-line-scope="Uetsu"></span>
+      <span data-script-src="../data/timetables/jreast-yamagata-number-index.js?v=6962d3fb6521" data-line-scope="Yamagata"></span>
+      <span data-script-src="../data/timetables/tobu-tojo-through-fleet.js?v=a54cfe289466" data-line-scope="Tojo,Ogose"></span>
+      <span data-script-src="../js/train-vehicle.js?v=8a0d8e350a77"></span>
+      <span data-script-src="../data/timetables/vehicle-operation-evidence-data.js?v=cf12e2e7ed9a" data-line-exclude-scope="Tojo,Ogose,Yurikamome"></span>
+      <span data-script-src="../data/timetables/nambu-branch-official.js?v=32afc5696efa" data-line-scope="NambuBranch,Nambu"></span>
+      <span data-script-src="../js/train-position-estimator.js?v=dd45f8152b53"></span>
+      <span data-script-src="../js/train-track-layout.js?v=e1b11bab8f26"></span>
+      <span data-script-src="../js/trains-render.js?v=dea382a25e5e"></span>
+    </template>
+    <!-- pt:scripts:lazy:end -->
+  </body>
+</html>

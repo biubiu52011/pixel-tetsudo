@@ -1,0 +1,5406 @@
+{
+  "batch": "G0/G1/G2-14",
+  "asOf": "2026-12-06",
+  "base": "2c168c6c",
+  "main": "151abb5c8d1f030d16d088c434dd2b337eb3d59c",
+  "previousStaging": "897a0fae9e9182e7d154b67236ce226bfa815dd2",
+  "canonicalBlobs": [
+    "aa1e017df6912125c4ad2755b360696a8df277e2",
+    "05c55753888db6edfcd7227e52c952ced10ad508",
+    "ea78d79148a45427089483f1fc8adec51c9efacd"
+  ],
+  "summary": {
+    "locations": 502,
+    "changed": 15,
+    "unchanged": 487,
+    "menu": 385,
+    "official": 93,
+    "unverified": 292,
+    "unverifiedPriced": 232,
+    "visitNotes": 92,
+    "imageFieldChanges": 69,
+    "correctedItemImages": 23,
+    "mainDifferences": 41,
+    "media": 375,
+    "photos": 73,
+    "textOnly": 10
+  },
+  "records": [
+    {
+      "index": 21,
+      "name": "尾花（Obana）うなぎ料理",
+      "changes": [
+        {
+          "menuIndex": 0,
+          "item": "うな重（小）",
+          "field": "img",
+          "before": "../images/料理/尾花（Obana）うなぎ料理_0_うな重（小）.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 0,
+          "item": "うな重（小）",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/尾花（Obana）うなぎ料理.jpg"
+        },
+        {
+          "menuIndex": 0,
+          "item": "うな重（小）",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        },
+        {
+          "menuIndex": 1,
+          "item": "うな重（大）",
+          "field": "img",
+          "before": "../images/料理/尾花（Obana）うなぎ料理_1_うな重（大）.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 1,
+          "item": "うな重（大）",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/尾花（Obana）うなぎ料理.jpg"
+        },
+        {
+          "menuIndex": 1,
+          "item": "うな重（大）",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        },
+        {
+          "menuIndex": 3,
+          "item": "蒲焼（小）",
+          "field": "img",
+          "before": "../images/料理/尾花（Obana）うなぎ料理_3_蒲焼（小）.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 3,
+          "item": "蒲焼（小）",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/尾花（Obana）うなぎ料理.jpg"
+        },
+        {
+          "menuIndex": 3,
+          "item": "蒲焼（小）",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        }
+      ],
+      "before": {
+        "name": "尾花（Obana）うなぎ料理",
+        "coord": [
+          35.731778,
+          139.798083
+        ],
+        "dist": "5 min walk",
+        "desc": "駅から歩いて5分。東京でも指折りの百年を超えるうなぎの老舗で、かつてミシュランの星も獲得していた。料理だけでなく、伝統的な日本庭園も見どころの一つ。",
+        "tags": [
+          "food",
+          "all"
+        ],
+        "image": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+        "hours": "水～日・祝 11:30～13:30／16:00～19:30（売切れ次第終了）月・火休",
+        "fee": "うな重 6,000円〜",
+        "name_i18n": {
+          "ja": "尾花（Obana）うなぎ料理",
+          "zh": "尾花（Obana）鳗鱼饭",
+          "en": "Obana Unagi Cuisine",
+          "ko": "오바나 장어 요리"
+        },
+        "desc_i18n": {
+          "ja": "駅から歩いて5分。東京でも指折りの百年を超えるうなぎの老舗で、かつてミシュランの星も獲得していた。料理だけでなく、伝統的な日本庭園も見どころの一つ。",
+          "zh": "从车站步行5分钟。东京数一数二的百年鳗鱼老店，曾获米其林一星。不仅是料理，传统日式庭院本身也是看点之一。",
+          "en": "A 5-minute walk from the station. One of Tokyos top century-old eel restaurants, once awarded a Michelin star. Beyond the food, the traditional Japanese garden is also one of the highlights.",
+          "ko": "역에서 걸어서 5분. 도쿄에서도 손꼽히는 백 년이 넘은 장어 노포로, 한때 미슐랭 스타도 받았어요. 요리뿐만 아니라 전통적인 일본 정원도 볼거리 중 하나예요."
+        },
+        "hours_i18n": {
+          "ja": "水～日・祝 11:30～13:30／16:00～19:30（売切れ次第終了）月・火休",
+          "zh": "周三至周日及节假日 11:30–13:30／16:00–19:30（售完提前结束）；周一、周二休",
+          "en": "Wed–Sun and holidays 11:30–13:30 / 16:00–19:30 (closes when sold out); closed Mon–Tue",
+          "ko": "수~일·공휴일 11:30~13:30 / 16:00~19:30(소진 시 종료), 월·화 휴무"
+        },
+        "fee_i18n": {
+          "ja": "うな重 6,000円〜",
+          "zh": "鳗鱼重盒 6,000日元起",
+          "en": "Unaju from ¥6,000",
+          "ko": "우나주 6,000엔~"
+        },
+        "address": "東京都荒川区南千住5-33-1",
+        "menu": [
+          {
+            "item": "うな重（小）",
+            "price": "6,000円",
+            "img": "../images/料理/尾花（Obana）うなぎ料理_0_うな重（小）.jpg"
+          },
+          {
+            "item": "うな重（大）",
+            "price": "7,000円",
+            "img": "../images/料理/尾花（Obana）うなぎ料理_1_うな重（大）.jpg"
+          },
+          {
+            "item": "白焼",
+            "price": "6,000円",
+            "img": "../images/料理/尾花（Obana）うなぎ料理_2_白焼.jpg"
+          },
+          {
+            "item": "蒲焼（小）",
+            "price": "5,600円",
+            "img": "../images/料理/尾花（Obana）うなぎ料理_3_蒲焼（小）.jpg"
+          },
+          {
+            "item": "蒲焼（大）",
+            "price": "6,600円",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "うな重（小）",
+            "zh": "鳗鱼重盒（小）",
+            "en": "Unaju (small)",
+            "ko": "우나주(소)"
+          },
+          {
+            "ja": "うな重（大）",
+            "zh": "鳗鱼重盒（大）",
+            "en": "Unaju (large)",
+            "ko": "우나주(대)"
+          },
+          {
+            "ja": "白焼",
+            "zh": "白烧鳗鱼",
+            "en": "Shirayaki",
+            "ko": "시라야키"
+          },
+          {
+            "ja": "蒲焼（小）",
+            "zh": "蒲烧（小）",
+            "en": "Kabayaki (small)",
+            "ko": "가바야키(소)"
+          },
+          {
+            "ja": "蒲焼（大）",
+            "zh": "蒲烧（大）",
+            "en": "Kabayaki (large)",
+            "ko": "가바야키(대)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "予約不可（掲載店舗情報による）。",
+            "i18n": {
+              "ja": "予約不可（掲載店舗情報による）。",
+              "zh": "不接受预约（据公开店铺资料）。",
+              "en": "Reservations are not accepted, according to published restaurant listings.",
+              "ko": "예약 불가(공개 매장 정보 기준)."
+            }
+          },
+          {
+            "text": "現金のみ（掲載情報による）。価格・営業は来店前に要確認。",
+            "i18n": {
+              "ja": "現金のみ（掲載情報による）。価格・営業は来店前に要確認。",
+              "zh": "据公开店铺资料仅收现金；到访前确认价格及营业情况。",
+              "en": "Listed as cash only; confirm prices and opening hours before visiting.",
+              "ko": "공개 매장 정보상 현금만 가능. 방문 전 가격과 영업시간 확인."
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "尾花（Obana）うなぎ料理",
+        "coord": [
+          35.731778,
+          139.798083
+        ],
+        "dist": "5 min walk",
+        "desc": "駅から歩いて5分。東京でも指折りの百年を超えるうなぎの老舗で、かつてミシュランの星も獲得していた。料理だけでなく、伝統的な日本庭園も見どころの一つ。",
+        "tags": [
+          "food",
+          "all"
+        ],
+        "image": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+        "hours": "水～日・祝 11:30～13:30／16:00～19:30（売切れ次第終了）月・火休",
+        "fee": "うな重 6,000円〜",
+        "name_i18n": {
+          "ja": "尾花（Obana）うなぎ料理",
+          "zh": "尾花（Obana）鳗鱼饭",
+          "en": "Obana Unagi Cuisine",
+          "ko": "오바나 장어 요리"
+        },
+        "desc_i18n": {
+          "ja": "駅から歩いて5分。東京でも指折りの百年を超えるうなぎの老舗で、かつてミシュランの星も獲得していた。料理だけでなく、伝統的な日本庭園も見どころの一つ。",
+          "zh": "从车站步行5分钟。东京数一数二的百年鳗鱼老店，曾获米其林一星。不仅是料理，传统日式庭院本身也是看点之一。",
+          "en": "A 5-minute walk from the station. One of Tokyos top century-old eel restaurants, once awarded a Michelin star. Beyond the food, the traditional Japanese garden is also one of the highlights.",
+          "ko": "역에서 걸어서 5분. 도쿄에서도 손꼽히는 백 년이 넘은 장어 노포로, 한때 미슐랭 스타도 받았어요. 요리뿐만 아니라 전통적인 일본 정원도 볼거리 중 하나예요."
+        },
+        "hours_i18n": {
+          "ja": "水～日・祝 11:30～13:30／16:00～19:30（売切れ次第終了）月・火休",
+          "zh": "周三至周日及节假日 11:30–13:30／16:00–19:30（售完提前结束）；周一、周二休",
+          "en": "Wed–Sun and holidays 11:30–13:30 / 16:00–19:30 (closes when sold out); closed Mon–Tue",
+          "ko": "수~일·공휴일 11:30~13:30 / 16:00~19:30(소진 시 종료), 월·화 휴무"
+        },
+        "fee_i18n": {
+          "ja": "うな重 6,000円〜",
+          "zh": "鳗鱼重盒 6,000日元起",
+          "en": "Unaju from ¥6,000",
+          "ko": "우나주 6,000엔~"
+        },
+        "address": "東京都荒川区南千住5-33-1",
+        "menu": [
+          {
+            "item": "うな重（小）",
+            "price": "6,000円",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "うな重（大）",
+            "price": "7,000円",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "白焼",
+            "price": "6,000円",
+            "img": "../images/料理/尾花（Obana）うなぎ料理_2_白焼.jpg"
+          },
+          {
+            "item": "蒲焼（小）",
+            "price": "5,600円",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "蒲焼（大）",
+            "price": "6,600円",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "うな重（小）",
+            "zh": "鳗鱼重盒（小）",
+            "en": "Unaju (small)",
+            "ko": "우나주(소)"
+          },
+          {
+            "ja": "うな重（大）",
+            "zh": "鳗鱼重盒（大）",
+            "en": "Unaju (large)",
+            "ko": "우나주(대)"
+          },
+          {
+            "ja": "白焼",
+            "zh": "白烧鳗鱼",
+            "en": "Shirayaki",
+            "ko": "시라야키"
+          },
+          {
+            "ja": "蒲焼（小）",
+            "zh": "蒲烧（小）",
+            "en": "Kabayaki (small)",
+            "ko": "가바야키(소)"
+          },
+          {
+            "ja": "蒲焼（大）",
+            "zh": "蒲烧（大）",
+            "en": "Kabayaki (large)",
+            "ko": "가바야키(대)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "予約不可（掲載店舗情報による）。",
+            "i18n": {
+              "ja": "予約不可（掲載店舗情報による）。",
+              "zh": "不接受预约（据公开店铺资料）。",
+              "en": "Reservations are not accepted, according to published restaurant listings.",
+              "ko": "예약 불가(공개 매장 정보 기준)."
+            }
+          },
+          {
+            "text": "現金のみ（掲載情報による）。価格・営業は来店前に要確認。",
+            "i18n": {
+              "ja": "現金のみ（掲載情報による）。価格・営業は来店前に要確認。",
+              "zh": "据公开店铺资料仅收现金；到访前确认价格及营业情况。",
+              "en": "Listed as cash only; confirm prices and opening hours before visiting.",
+              "ko": "공개 매장 정보상 현금만 가능. 방문 전 가격과 영업시간 확인."
+            }
+          }
+        ]
+      },
+      "main": {
+        "name": "尾花（Obana）うなぎ料理",
+        "coord": [
+          35.731778,
+          139.798083
+        ],
+        "dist": "5 min walk",
+        "desc": "駅から歩いて5分。東京でも指折りの百年を超えるうなぎの老舗で、かつてミシュランの星も獲得していた。料理だけでなく、伝統的な日本庭園も見どころの一つ。",
+        "tags": [
+          "food",
+          "all"
+        ],
+        "image": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+        "hours": "水～日・祝 11:30～13:30／16:00～19:30（売切れ次第終了）月・火休",
+        "fee": "うな重 6,000円〜",
+        "name_i18n": {
+          "ja": "尾花（Obana）うなぎ料理",
+          "zh": "尾花（Obana）鳗鱼饭",
+          "en": "Obana Unagi Cuisine",
+          "ko": "오바나 장어 요리"
+        },
+        "desc_i18n": {
+          "ja": "駅から歩いて5分。東京でも指折りの百年を超えるうなぎの老舗で、かつてミシュランの星も獲得していた。料理だけでなく、伝統的な日本庭園も見どころの一つ。",
+          "zh": "从车站步行5分钟。东京数一数二的百年鳗鱼老店，曾获米其林一星。不仅是料理，传统日式庭院本身也是看点之一。",
+          "en": "A 5-minute walk from the station. One of Tokyos top century-old eel restaurants, once awarded a Michelin star. Beyond the food, the traditional Japanese garden is also one of the highlights.",
+          "ko": "역에서 걸어서 5분. 도쿄에서도 손꼽히는 백 년이 넘은 장어 노포로, 한때 미슐랭 스타도 받았어요. 요리뿐만 아니라 전통적인 일본 정원도 볼거리 중 하나예요."
+        },
+        "hours_i18n": {
+          "ja": "水～日・祝 11:30～13:30／16:00～19:30（売切れ次第終了）月・火休",
+          "zh": "周三至周日及节假日 11:30–13:30／16:00–19:30（售完提前结束）；周一、周二休",
+          "en": "Wed–Sun and holidays 11:30–13:30 / 16:00–19:30 (closes when sold out); closed Mon–Tue",
+          "ko": "수~일·공휴일 11:30~13:30 / 16:00~19:30(소진 시 종료), 월·화 휴무"
+        },
+        "fee_i18n": {
+          "ja": "うな重 6,000円〜",
+          "zh": "鳗鱼重盒 6,000日元起",
+          "en": "Unaju from ¥6,000",
+          "ko": "우나주 6,000엔~"
+        },
+        "address": "東京都荒川区南千住5-33-1",
+        "menu": [
+          {
+            "item": "うな重（小）",
+            "price": "6,000円",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "うな重（大）",
+            "price": "7,000円",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "白焼",
+            "price": "6,000円",
+            "img": "../images/料理/尾花（Obana）うなぎ料理_2_白焼.jpg"
+          },
+          {
+            "item": "蒲焼（小）",
+            "price": "5,600円",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "蒲焼（大）",
+            "price": "6,600円",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "うな重（小）",
+            "zh": "鳗鱼重盒（小）",
+            "en": "Unaju (small)",
+            "ko": "우나주(소)"
+          },
+          {
+            "ja": "うな重（大）",
+            "zh": "鳗鱼重盒（大）",
+            "en": "Unaju (large)",
+            "ko": "우나주(대)"
+          },
+          {
+            "ja": "白焼",
+            "zh": "白烧鳗鱼",
+            "en": "Shirayaki",
+            "ko": "시라야키"
+          },
+          {
+            "ja": "蒲焼（小）",
+            "zh": "蒲烧（小）",
+            "en": "Kabayaki (small)",
+            "ko": "가바야키(소)"
+          },
+          {
+            "ja": "蒲焼（大）",
+            "zh": "蒲烧（大）",
+            "en": "Kabayaki (large)",
+            "ko": "가바야키(대)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "予約不可（掲載店舗情報による）。",
+            "i18n": {
+              "ja": "予約不可（掲載店舗情報による）。",
+              "zh": "不接受预约（据公开店铺资料）。",
+              "en": "Reservations are not accepted, according to published restaurant listings.",
+              "ko": "예약 불가(공개 매장 정보 기준)."
+            }
+          },
+          {
+            "text": "現金のみ（掲載情報による）。価格・営業は来店前に要確認。",
+            "i18n": {
+              "ja": "現金のみ（掲載情報による）。価格・営業は来店前に要確認。",
+              "zh": "据公开店铺资料仅收现金；到访前确认价格及营业情况。",
+              "en": "Listed as cash only; confirm prices and opening hours before visiting.",
+              "ko": "공개 매장 정보상 현금만 가능. 방문 전 가격과 영업시간 확인."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 195,
+      "name": "L’ESSENTIELLE（レセンシエル）",
+      "changes": [
+        {
+          "field": "imageSource",
+          "before": null,
+          "after": "https://findmy.tokyo/challenge/303"
+        }
+      ],
+      "before": {
+        "name": "L’ESSENTIELLE（レセンシエル）",
+        "coord": [
+          35.716306,
+          139.741947
+        ],
+        "dist": "丸ノ内線 茗荷谷駅 徒歩8分",
+        "desc": "茗荷谷の香りがテーマのパティスリー。ローズ・トンカ・バジル・山椒など香り高いケーキが並ぶ。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/L’ESSENTIELLE（レセンシエル）.jpg",
+        "hours": {
+          "ja": "10:00～18:00（木曜休）",
+          "zh": "10:00–18:00（周四休）",
+          "en": "10:00–18:00 (closed Thu)",
+          "ko": "10:00~18:00(목요일 휴무)"
+        },
+        "fee": "ケーキは店頭価格・季節で変動",
+        "name_i18n": {
+          "ja": "L’ESSENTIELLE（レセンシエル）",
+          "zh": "L'ESSENTIELLE",
+          "en": "L'ESSENTIELLE",
+          "ko": "레상시엘"
+        },
+        "desc_i18n": {
+          "ja": "茗荷谷の香りがテーマのパティスリー。ローズ・トンカ・バジル・山椒など香り高いケーキが並ぶ。",
+          "zh": "茗荷谷以香气为主题的甜点店，玫瑰、顿加豆、罗勒、花椒等飘香的蛋糕陈列。",
+          "en": "A pastry shop in Myōgadani themed on aroma; cakes scented with rose, tonka, basil and sanshō.",
+          "ko": "묘가다니의 향기가 테마인 파티스리. 로즈·통카·바질·산초 등 향긋한 케이크가 진열."
+        },
+        "hours_i18n": {
+          "ja": "10:00～18:00（木曜休）",
+          "zh": "10:00–18:00（周四休）",
+          "en": "10:00–18:00 (closed Thu)",
+          "ko": "10:00~18:00(목요일 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "ケーキは店頭価格・季節で変動",
+          "zh": "蛋糕价格与品种因季节及到店情况而变化",
+          "en": "Cake prices and selection vary seasonally",
+          "ko": "케이크 가격·종류는 계절에 따라 변동"
+        },
+        "address": "東京都文京区小石川4-16-7",
+        "menu": [
+          {
+            "item": "シューアラクレーム",
+            "kind": "product",
+            "sourceUrl": "https://www.lessentielle.info/cake",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/recommend-illustrations/lessentielle-aroma-cake.svg",
+            "coverRole": "illustration"
+          },
+          {
+            "item": "フロマージュ ユズ（柚子・山椒）",
+            "kind": "product",
+            "sourceUrl": "https://www.lessentielle.info/cake",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/recommend-illustrations/lessentielle-spice-cake.svg",
+            "coverRole": "illustration"
+          },
+          {
+            "item": "フロレゾン（フランボワーズ）",
+            "kind": "product",
+            "sourceUrl": "https://www.lessentielle.info/cake",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/recommend-illustrations/lessentielle-pastry-selection.svg",
+            "coverRole": "illustration"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "シューアラクレーム",
+            "zh": "香草奶油泡芙",
+            "en": "Choux à la crème",
+            "ko": "슈 아 라 크렘"
+          },
+          {
+            "ja": "フロマージュ ユズ（柚子・山椒）",
+            "zh": "柚子花椒芝士蛋糕",
+            "en": "Yuzu and sansho fromage",
+            "ko": "유자 산초 프로마주"
+          },
+          {
+            "ja": "フロレゾン（フランボワーズ）",
+            "zh": "覆盆子慕斯蛋糕",
+            "en": "Floraison raspberry mousse",
+            "ko": "플로레종 라즈베리 무스"
+          }
+        ],
+        "recommendationReviewedAt": "2026-11-03"
+      },
+      "after": {
+        "name": "L’ESSENTIELLE（レセンシエル）",
+        "coord": [
+          35.716306,
+          139.741947
+        ],
+        "dist": "丸ノ内線 茗荷谷駅 徒歩8分",
+        "desc": "茗荷谷の香りがテーマのパティスリー。ローズ・トンカ・バジル・山椒など香り高いケーキが並ぶ。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/L’ESSENTIELLE（レセンシエル）.jpg",
+        "hours": {
+          "ja": "10:00～18:00（木曜休）",
+          "zh": "10:00–18:00（周四休）",
+          "en": "10:00–18:00 (closed Thu)",
+          "ko": "10:00~18:00(목요일 휴무)"
+        },
+        "fee": "ケーキは店頭価格・季節で変動",
+        "name_i18n": {
+          "ja": "L’ESSENTIELLE（レセンシエル）",
+          "zh": "L'ESSENTIELLE",
+          "en": "L'ESSENTIELLE",
+          "ko": "레상시엘"
+        },
+        "desc_i18n": {
+          "ja": "茗荷谷の香りがテーマのパティスリー。ローズ・トンカ・バジル・山椒など香り高いケーキが並ぶ。",
+          "zh": "茗荷谷以香气为主题的甜点店，玫瑰、顿加豆、罗勒、花椒等飘香的蛋糕陈列。",
+          "en": "A pastry shop in Myōgadani themed on aroma; cakes scented with rose, tonka, basil and sanshō.",
+          "ko": "묘가다니의 향기가 테마인 파티스리. 로즈·통카·바질·산초 등 향긋한 케이크가 진열."
+        },
+        "hours_i18n": {
+          "ja": "10:00～18:00（木曜休）",
+          "zh": "10:00–18:00（周四休）",
+          "en": "10:00–18:00 (closed Thu)",
+          "ko": "10:00~18:00(목요일 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "ケーキは店頭価格・季節で変動",
+          "zh": "蛋糕价格与品种因季节及到店情况而变化",
+          "en": "Cake prices and selection vary seasonally",
+          "ko": "케이크 가격·종류는 계절에 따라 변동"
+        },
+        "address": "東京都文京区小石川4-16-7",
+        "menu": [
+          {
+            "item": "シューアラクレーム",
+            "kind": "product",
+            "sourceUrl": "https://www.lessentielle.info/cake",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/recommend-illustrations/lessentielle-aroma-cake.svg",
+            "coverRole": "illustration"
+          },
+          {
+            "item": "フロマージュ ユズ（柚子・山椒）",
+            "kind": "product",
+            "sourceUrl": "https://www.lessentielle.info/cake",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/recommend-illustrations/lessentielle-spice-cake.svg",
+            "coverRole": "illustration"
+          },
+          {
+            "item": "フロレゾン（フランボワーズ）",
+            "kind": "product",
+            "sourceUrl": "https://www.lessentielle.info/cake",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/recommend-illustrations/lessentielle-pastry-selection.svg",
+            "coverRole": "illustration"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "シューアラクレーム",
+            "zh": "香草奶油泡芙",
+            "en": "Choux à la crème",
+            "ko": "슈 아 라 크렘"
+          },
+          {
+            "ja": "フロマージュ ユズ（柚子・山椒）",
+            "zh": "柚子花椒芝士蛋糕",
+            "en": "Yuzu and sansho fromage",
+            "ko": "유자 산초 프로마주"
+          },
+          {
+            "ja": "フロレゾン（フランボワーズ）",
+            "zh": "覆盆子慕斯蛋糕",
+            "en": "Floraison raspberry mousse",
+            "ko": "플로레종 라즈베리 무스"
+          }
+        ],
+        "recommendationReviewedAt": "2026-11-03",
+        "imageSource": "https://findmy.tokyo/challenge/303"
+      },
+      "main": {
+        "name": "L’ESSENTIELLE（レセンシエル）",
+        "coord": [
+          35.716306,
+          139.741947
+        ],
+        "dist": "丸ノ内線 茗荷谷駅 徒歩8分",
+        "desc": "茗荷谷の香りがテーマのパティスリー。ローズ・トンカ・バジル・山椒など香り高いケーキが並ぶ。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/L’ESSENTIELLE（レセンシエル）.jpg",
+        "hours": {
+          "ja": "10:00～18:00（木曜休）",
+          "zh": "10:00–18:00（周四休）",
+          "en": "10:00–18:00 (closed Thu)",
+          "ko": "10:00~18:00(목요일 휴무)"
+        },
+        "fee": "ケーキは店頭価格・季節で変動",
+        "name_i18n": {
+          "ja": "L’ESSENTIELLE（レセンシエル）",
+          "zh": "L'ESSENTIELLE",
+          "en": "L'ESSENTIELLE",
+          "ko": "레상시엘"
+        },
+        "desc_i18n": {
+          "ja": "茗荷谷の香りがテーマのパティスリー。ローズ・トンカ・バジル・山椒など香り高いケーキが並ぶ。",
+          "zh": "茗荷谷以香气为主题的甜点店，玫瑰、顿加豆、罗勒、花椒等飘香的蛋糕陈列。",
+          "en": "A pastry shop in Myōgadani themed on aroma; cakes scented with rose, tonka, basil and sanshō.",
+          "ko": "묘가다니의 향기가 테마인 파티스리. 로즈·통카·바질·산초 등 향긋한 케이크가 진열."
+        },
+        "hours_i18n": {
+          "ja": "10:00～18:00（木曜休）",
+          "zh": "10:00–18:00（周四休）",
+          "en": "10:00–18:00 (closed Thu)",
+          "ko": "10:00~18:00(목요일 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "ケーキは店頭価格・季節で変動",
+          "zh": "蛋糕价格与品种因季节及到店情况而变化",
+          "en": "Cake prices and selection vary seasonally",
+          "ko": "케이크 가격·종류는 계절에 따라 변동"
+        },
+        "address": "東京都文京区小石川4-16-7",
+        "menu": [
+          {
+            "item": "シューアラクレーム",
+            "kind": "product",
+            "sourceUrl": "https://www.lessentielle.info/cake",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/recommend-illustrations/lessentielle-aroma-cake.svg",
+            "coverRole": "illustration"
+          },
+          {
+            "item": "フロマージュ ユズ（柚子・山椒）",
+            "kind": "product",
+            "sourceUrl": "https://www.lessentielle.info/cake",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/recommend-illustrations/lessentielle-spice-cake.svg",
+            "coverRole": "illustration"
+          },
+          {
+            "item": "フロレゾン（フランボワーズ）",
+            "kind": "product",
+            "sourceUrl": "https://www.lessentielle.info/cake",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/recommend-illustrations/lessentielle-pastry-selection.svg",
+            "coverRole": "illustration"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "シューアラクレーム",
+            "zh": "香草奶油泡芙",
+            "en": "Choux à la crème",
+            "ko": "슈 아 라 크렘"
+          },
+          {
+            "ja": "フロマージュ ユズ（柚子・山椒）",
+            "zh": "柚子花椒芝士蛋糕",
+            "en": "Yuzu and sansho fromage",
+            "ko": "유자 산초 프로마주"
+          },
+          {
+            "ja": "フロレゾン（フランボワーズ）",
+            "zh": "覆盆子慕斯蛋糕",
+            "en": "Floraison raspberry mousse",
+            "ko": "플로레종 라즈베리 무스"
+          }
+        ],
+        "recommendationReviewedAt": "2026-11-03",
+        "imageSource": "https://findmy.tokyo/challenge/303"
+      }
+    },
+    {
+      "index": 206,
+      "name": "浅草聚楽",
+      "changes": [
+        {
+          "menuIndex": 0,
+          "item": "オムライス",
+          "field": "img",
+          "before": "../images/料理/浅草聚楽_0_オムライス.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 0,
+          "item": "オムライス",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/浅草聚楽.jpg"
+        },
+        {
+          "menuIndex": 0,
+          "item": "オムライス",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        },
+        {
+          "menuIndex": 1,
+          "item": "オムハヤシ",
+          "field": "img",
+          "before": "../images/料理/浅草聚楽_1_オムハヤシ.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 1,
+          "item": "オムハヤシ",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/浅草聚楽.jpg"
+        },
+        {
+          "menuIndex": 1,
+          "item": "オムハヤシ",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        },
+        {
+          "menuIndex": 2,
+          "item": "100％ビーフダブルハンバーグ",
+          "field": "img",
+          "before": "../images/料理/浅草聚楽_2_100％ビーフダブルハンバーグ.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 2,
+          "item": "100％ビーフダブルハンバーグ",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/浅草聚楽.jpg"
+        },
+        {
+          "menuIndex": 2,
+          "item": "100％ビーフダブルハンバーグ",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        },
+        {
+          "menuIndex": 3,
+          "item": "海老フライ",
+          "field": "img",
+          "before": "../images/料理/浅草聚楽_3_海老フライ.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 3,
+          "item": "海老フライ",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/浅草聚楽.jpg"
+        },
+        {
+          "menuIndex": 3,
+          "item": "海老フライ",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        },
+        {
+          "menuIndex": 5,
+          "item": "うな重セット",
+          "field": "img",
+          "before": "../images/料理/浅草聚楽_5_うな重セット.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 5,
+          "item": "うな重セット",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/浅草聚楽.jpg"
+        },
+        {
+          "menuIndex": 5,
+          "item": "うな重セット",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        }
+      ],
+      "before": {
+        "name": "浅草聚楽",
+        "coord": [
+          35.71225724755701,
+          139.79383014378905
+        ],
+        "dist": "銀座線 浅草駅 徒歩5分",
+        "desc": "1924年創業の浅草洋食店。2024年創業100周年を記念し、100年前の人気メニューを現代版で再現。",
+        "tags": [
+          "all",
+          "food",
+          "history"
+        ],
+        "image": "../images/観光地/浅草聚楽.jpg",
+        "hours": {
+          "ja": "月～金 11:30～20:00／土日 11:00～20:00（年中無休）",
+          "zh": "周一～五 11:30–20:00／周末 11:00–20:00（全年无休）",
+          "en": "Mon–Fri 11:30–20:00 / Sat–Sun 11:00–20:00 (open daily)",
+          "ko": "월~금 11:30~20:00/주말 11:00~20:00 (연중무휴)"
+        },
+        "fee": "オムライス 1,408円〜 / うな重セット 3,850円",
+        "name_i18n": {
+          "ja": "浅草聚楽",
+          "zh": "Asakusa Juraku",
+          "en": "Asakusa Juraku",
+          "ko": "아사쿠사 주라쿠"
+        },
+        "desc_i18n": {
+          "ja": "1924年創業の浅草洋食店。2024年創業100周年を記念し、100年前の人気メニューを現代版で再現。",
+          "zh": "创业于1924年的浅草洋食店，2024年创业100周年复刻百年前人气菜单现代版。",
+          "en": "An Asakusa yōshoku diner since 1924, re-creating its 1924 bestsellers in a modern edition for its 2024 centenary.",
+          "ko": "1924년 창업 아사쿠사 양식집. 2024년 개업 100주년을 기념해 100년 전 인기 메뉴를 현대판으로 재현."
+        },
+        "hours_i18n": {
+          "ja": "月～金 11:30～20:00／土日 11:00～20:00（年中無休）",
+          "zh": "周一～五 11:30–20:00／周末 11:00–20:00（全年无休）",
+          "en": "Mon–Fri 11:30–20:00 / Sat–Sun 11:00–20:00 (open daily)",
+          "ko": "월~금 11:30~20:00/주말 11:00~20:00 (연중무휴)"
+        },
+        "fee_i18n": {
+          "ja": "オムライス 1,408円〜 / うな重セット 3,850円",
+          "zh": "蛋包饭 1,408日元起 / 鳗鱼饭套餐 3,850日元",
+          "en": "Omelette rice from ¥1,408 / Eel set ¥3,850",
+          "ko": "오므라이스 1,408엔~ / 장어 정식 3,850엔"
+        },
+        "address": "東京都台東区浅草1-23-9",
+        "menu": [
+          {
+            "item": "オムライス",
+            "price": "1,408円",
+            "img": "../images/料理/浅草聚楽_0_オムライス.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "オムハヤシ",
+            "price": "1,628円",
+            "img": "../images/料理/浅草聚楽_1_オムハヤシ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "100％ビーフダブルハンバーグ",
+            "price": "1,738円",
+            "img": "../images/料理/浅草聚楽_2_100％ビーフダブルハンバーグ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "海老フライ",
+            "price": "1,925円",
+            "img": "../images/料理/浅草聚楽_3_海老フライ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "大人のお子様ランチ",
+            "price": "2,530円",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05",
+            "img": "../images/料理/浅草聚楽_4_大人のお子様ランチ.jpg"
+          },
+          {
+            "item": "うな重セット",
+            "price": "3,850円",
+            "img": "../images/料理/浅草聚楽_5_うな重セット.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "オムライス",
+            "zh": "蛋包饭",
+            "en": "Omelette rice",
+            "ko": "오므라이스"
+          },
+          {
+            "ja": "オムハヤシ",
+            "zh": "蛋包林氏烩饭",
+            "en": "Omelette hayashi rice",
+            "ko": "오므하야시"
+          },
+          {
+            "ja": "100％ビーフダブルハンバーグ",
+            "zh": "100%牛肉双层汉堡排",
+            "en": "100% beef double hamburg steak",
+            "ko": "100% 비프 더블 햄버그"
+          },
+          {
+            "ja": "海老フライ",
+            "zh": "炸虾",
+            "en": "Fried shrimp",
+            "ko": "새우 튀김"
+          },
+          {
+            "ja": "大人のお子様ランチ",
+            "zh": "大人的儿童套餐",
+            "en": "Adult kids lunch",
+            "ko": "어른용 어린이 런치"
+          },
+          {
+            "ja": "うな重セット",
+            "zh": "鳗鱼饭套餐",
+            "en": "Grilled eel set",
+            "ko": "장어덮밥 세트"
+          }
+        ],
+        "recommendationReviewedAt": "2026-12-05"
+      },
+      "after": {
+        "name": "浅草聚楽",
+        "coord": [
+          35.71225724755701,
+          139.79383014378905
+        ],
+        "dist": "銀座線 浅草駅 徒歩5分",
+        "desc": "1924年創業の浅草洋食店。2024年創業100周年を記念し、100年前の人気メニューを現代版で再現。",
+        "tags": [
+          "all",
+          "food",
+          "history"
+        ],
+        "image": "../images/観光地/浅草聚楽.jpg",
+        "hours": {
+          "ja": "月～金 11:30～20:00／土日 11:00～20:00（年中無休）",
+          "zh": "周一～五 11:30–20:00／周末 11:00–20:00（全年无休）",
+          "en": "Mon–Fri 11:30–20:00 / Sat–Sun 11:00–20:00 (open daily)",
+          "ko": "월~금 11:30~20:00/주말 11:00~20:00 (연중무휴)"
+        },
+        "fee": "オムライス 1,408円〜 / うな重セット 3,850円",
+        "name_i18n": {
+          "ja": "浅草聚楽",
+          "zh": "Asakusa Juraku",
+          "en": "Asakusa Juraku",
+          "ko": "아사쿠사 주라쿠"
+        },
+        "desc_i18n": {
+          "ja": "1924年創業の浅草洋食店。2024年創業100周年を記念し、100年前の人気メニューを現代版で再現。",
+          "zh": "创业于1924年的浅草洋食店，2024年创业100周年复刻百年前人气菜单现代版。",
+          "en": "An Asakusa yōshoku diner since 1924, re-creating its 1924 bestsellers in a modern edition for its 2024 centenary.",
+          "ko": "1924년 창업 아사쿠사 양식집. 2024년 개업 100주년을 기념해 100년 전 인기 메뉴를 현대판으로 재현."
+        },
+        "hours_i18n": {
+          "ja": "月～金 11:30～20:00／土日 11:00～20:00（年中無休）",
+          "zh": "周一～五 11:30–20:00／周末 11:00–20:00（全年无休）",
+          "en": "Mon–Fri 11:30–20:00 / Sat–Sun 11:00–20:00 (open daily)",
+          "ko": "월~금 11:30~20:00/주말 11:00~20:00 (연중무휴)"
+        },
+        "fee_i18n": {
+          "ja": "オムライス 1,408円〜 / うな重セット 3,850円",
+          "zh": "蛋包饭 1,408日元起 / 鳗鱼饭套餐 3,850日元",
+          "en": "Omelette rice from ¥1,408 / Eel set ¥3,850",
+          "ko": "오므라이스 1,408엔~ / 장어 정식 3,850엔"
+        },
+        "address": "東京都台東区浅草1-23-9",
+        "menu": [
+          {
+            "item": "オムライス",
+            "price": "1,408円",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "オムハヤシ",
+            "price": "1,628円",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "100％ビーフダブルハンバーグ",
+            "price": "1,738円",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "海老フライ",
+            "price": "1,925円",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "大人のお子様ランチ",
+            "price": "2,530円",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05",
+            "img": "../images/料理/浅草聚楽_4_大人のお子様ランチ.jpg"
+          },
+          {
+            "item": "うな重セット",
+            "price": "3,850円",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "オムライス",
+            "zh": "蛋包饭",
+            "en": "Omelette rice",
+            "ko": "오므라이스"
+          },
+          {
+            "ja": "オムハヤシ",
+            "zh": "蛋包林氏烩饭",
+            "en": "Omelette hayashi rice",
+            "ko": "오므하야시"
+          },
+          {
+            "ja": "100％ビーフダブルハンバーグ",
+            "zh": "100%牛肉双层汉堡排",
+            "en": "100% beef double hamburg steak",
+            "ko": "100% 비프 더블 햄버그"
+          },
+          {
+            "ja": "海老フライ",
+            "zh": "炸虾",
+            "en": "Fried shrimp",
+            "ko": "새우 튀김"
+          },
+          {
+            "ja": "大人のお子様ランチ",
+            "zh": "大人的儿童套餐",
+            "en": "Adult kids lunch",
+            "ko": "어른용 어린이 런치"
+          },
+          {
+            "ja": "うな重セット",
+            "zh": "鳗鱼饭套餐",
+            "en": "Grilled eel set",
+            "ko": "장어덮밥 세트"
+          }
+        ],
+        "recommendationReviewedAt": "2026-12-05"
+      },
+      "main": {
+        "name": "浅草聚楽",
+        "coord": [
+          35.71225724755701,
+          139.79383014378905
+        ],
+        "dist": "銀座線 浅草駅 徒歩5分",
+        "desc": "1924年創業の浅草洋食店。2024年創業100周年を記念し、100年前の人気メニューを現代版で再現。",
+        "tags": [
+          "all",
+          "food",
+          "history"
+        ],
+        "image": "../images/観光地/浅草聚楽.jpg",
+        "hours": {
+          "ja": "月～金 11:30～20:00／土日 11:00～20:00（年中無休）",
+          "zh": "周一～五 11:30–20:00／周末 11:00–20:00（全年无休）",
+          "en": "Mon–Fri 11:30–20:00 / Sat–Sun 11:00–20:00 (open daily)",
+          "ko": "월~금 11:30~20:00/주말 11:00~20:00 (연중무휴)"
+        },
+        "fee": "オムライス 1,408円〜 / うな重セット 3,850円",
+        "name_i18n": {
+          "ja": "浅草聚楽",
+          "zh": "Asakusa Juraku",
+          "en": "Asakusa Juraku",
+          "ko": "아사쿠사 주라쿠"
+        },
+        "desc_i18n": {
+          "ja": "1924年創業の浅草洋食店。2024年創業100周年を記念し、100年前の人気メニューを現代版で再現。",
+          "zh": "创业于1924年的浅草洋食店，2024年创业100周年复刻百年前人气菜单现代版。",
+          "en": "An Asakusa yōshoku diner since 1924, re-creating its 1924 bestsellers in a modern edition for its 2024 centenary.",
+          "ko": "1924년 창업 아사쿠사 양식집. 2024년 개업 100주년을 기념해 100년 전 인기 메뉴를 현대판으로 재현."
+        },
+        "hours_i18n": {
+          "ja": "月～金 11:30～20:00／土日 11:00～20:00（年中無休）",
+          "zh": "周一～五 11:30–20:00／周末 11:00–20:00（全年无休）",
+          "en": "Mon–Fri 11:30–20:00 / Sat–Sun 11:00–20:00 (open daily)",
+          "ko": "월~금 11:30~20:00/주말 11:00~20:00 (연중무휴)"
+        },
+        "fee_i18n": {
+          "ja": "オムライス 1,408円〜 / うな重セット 3,850円",
+          "zh": "蛋包饭 1,408日元起 / 鳗鱼饭套餐 3,850日元",
+          "en": "Omelette rice from ¥1,408 / Eel set ¥3,850",
+          "ko": "오므라이스 1,408엔~ / 장어 정식 3,850엔"
+        },
+        "address": "東京都台東区浅草1-23-9",
+        "menu": [
+          {
+            "item": "オムライス",
+            "price": "1,408円",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "オムハヤシ",
+            "price": "1,628円",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "100％ビーフダブルハンバーグ",
+            "price": "1,738円",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "海老フライ",
+            "price": "1,925円",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "大人のお子様ランチ",
+            "price": "2,530円",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05",
+            "img": "../images/料理/浅草聚楽_4_大人のお子様ランチ.jpg"
+          },
+          {
+            "item": "うな重セット",
+            "price": "3,850円",
+            "sourceType": "official",
+            "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "オムライス",
+            "zh": "蛋包饭",
+            "en": "Omelette rice",
+            "ko": "오므라이스"
+          },
+          {
+            "ja": "オムハヤシ",
+            "zh": "蛋包林氏烩饭",
+            "en": "Omelette hayashi rice",
+            "ko": "오므하야시"
+          },
+          {
+            "ja": "100％ビーフダブルハンバーグ",
+            "zh": "100%牛肉双层汉堡排",
+            "en": "100% beef double hamburg steak",
+            "ko": "100% 비프 더블 햄버그"
+          },
+          {
+            "ja": "海老フライ",
+            "zh": "炸虾",
+            "en": "Fried shrimp",
+            "ko": "새우 튀김"
+          },
+          {
+            "ja": "大人のお子様ランチ",
+            "zh": "大人的儿童套餐",
+            "en": "Adult kids lunch",
+            "ko": "어른용 어린이 런치"
+          },
+          {
+            "ja": "うな重セット",
+            "zh": "鳗鱼饭套餐",
+            "en": "Grilled eel set",
+            "ko": "장어덮밥 세트"
+          }
+        ],
+        "recommendationReviewedAt": "2026-12-05"
+      }
+    },
+    {
+      "index": 216,
+      "name": "にっぽんの洋食 赤坂 津つ井",
+      "changes": [
+        {
+          "menuIndex": 0,
+          "item": "オムライス",
+          "field": "img",
+          "before": "../images/料理/にっぽんの洋食 赤坂 津つ井_0_オムライス.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 0,
+          "item": "オムライス",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/にっぽんの洋食 赤坂 津つ井.jpg"
+        },
+        {
+          "menuIndex": 0,
+          "item": "オムライス",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        },
+        {
+          "menuIndex": 1,
+          "item": "ハンバーグ",
+          "field": "img",
+          "before": "../images/料理/にっぽんの洋食 赤坂 津つ井_1_ハンバーグ.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 1,
+          "item": "ハンバーグ",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/にっぽんの洋食 赤坂 津つ井.jpg"
+        },
+        {
+          "menuIndex": 1,
+          "item": "ハンバーグ",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        }
+      ],
+      "before": {
+        "name": "にっぽんの洋食 赤坂 津つ井",
+        "coord": [
+          35.66871127275014,
+          139.7378284742337
+        ],
+        "dist": "千代田線 赤坂駅 徒歩7分",
+        "desc": "1950年創業の和魂洋才の洋食店。日本初の「赤坂名物ビフテキ丼」は箸で食べる洋食の代表作。",
+        "tags": [
+          "all",
+          "food",
+          "history"
+        ],
+        "image": "../images/観光地/にっぽんの洋食 赤坂 津つ井.jpg",
+        "bestTime": "昼（平日）",
+        "hours": "月～金 11:30～15:00（L.O.14:30）／17:00～22:00（L.O.21:30）土日祝・年末年始休",
+        "fee": "単品・セットは公式メニュー参照（例：オムライス2,000円、赤坂御膳5,500円・税込）",
+        "name_i18n": {
+          "ja": "にっぽんの洋食 赤坂 津つ井",
+          "zh": "日本洋食 赤坂津翼",
+          "en": "Nippon no Yōshoku Akasaka Tsubame",
+          "ko": "닛폰노 요쇼쿠 아카사카 쓰바메"
+        },
+        "desc_i18n": {
+          "ja": "1950年創業の和魂洋才の洋食店。日本初の「赤坂名物ビフテキ丼」は箸で食べる洋食の代表作。",
+          "zh": "创业于1950年、和魂洋才的洋食店，日本首创\"赤坂招牌牛排饭\"是用筷子吃洋食代表作。",
+          "en": "A 1950 yōshoku shop blending Japanese spirit; the original \"Akasaka bifteki-don\" is a chopsticks-eaten Western classic.",
+          "ko": "1950년 창업화화양재의 양식집. 일본 최초 \"아카사카 명물 비프덮밥\"은 젓가락으로 먹는 양식의 대표작."
+        },
+        "hours_i18n": {
+          "ja": "月～金 11:30～15:00（L.O.14:30）／17:00～22:00（L.O.21:30）土日祝・年末年始休",
+          "zh": "周一至周五 11:30–15:00（最后点餐14:30）／17:00–22:00（最后点餐21:30）；周末、节假日及年末年初休",
+          "en": "Mon–Fri 11:30–15:00 (LO 14:30) / 17:00–22:00 (LO 21:30); closed weekends, holidays and New Year",
+          "ko": "월~금 11:30~15:00(LO 14:30) / 17:00~22:00(LO 21:30), 주말·공휴일·연말연시 휴무"
+        },
+        "fee_i18n": {
+          "ja": "単品・セットは公式メニュー参照（例：オムライス2,000円、赤坂御膳5,500円・税込）",
+          "zh": "单品及套餐见官网（例如蛋包饭2,000日元、赤坂御膳5,500日元，含税）",
+          "en": "See official menu (e.g. omurice ¥2,000, Akasaka Gozen ¥5,500, tax included)",
+          "ko": "단품·세트는 공식 메뉴 참조(예: 오므라이스 2,000엔, 아카사카 고젠 5,500엔, 세금 포함)"
+        },
+        "bestTime_i18n": {
+          "ja": "昼（平日）",
+          "zh": "白天（工作日）",
+          "en": "Daytime (weekdays)",
+          "ko": "주간 (평일)"
+        },
+        "address": "東京都港区赤坂2-22-24 泉赤坂ビル1F・B1",
+        "menu": [
+          {
+            "item": "オムライス",
+            "price": "2,000円",
+            "img": "../images/料理/にっぽんの洋食 赤坂 津つ井_0_オムライス.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ハンバーグ",
+            "price": "2,860円",
+            "img": "../images/料理/にっぽんの洋食 赤坂 津つ井_1_ハンバーグ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ビーフシチュー",
+            "price": "3,800円（半 2,200円）",
+            "img": "../images/料理/にっぽんの洋食 赤坂 津つ井_2_ビーフシチュー.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "赤坂御膳",
+            "price": "5,500円",
+            "img": "../images/料理/にっぽんの洋食 赤坂 津つ井_3_赤坂御膳.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "オムライス",
+            "zh": "蛋包饭",
+            "en": "Omurice",
+            "ko": "오므라이스"
+          },
+          {
+            "ja": "ハンバーグ",
+            "zh": "汉堡肉排",
+            "en": "Hamburger steak",
+            "ko": "함버그 스테이크"
+          },
+          {
+            "ja": "ビーフシチュー",
+            "zh": "红酒炖牛肉",
+            "en": "Beef stew",
+            "ko": "비프 스튜"
+          },
+          {
+            "ja": "赤坂御膳",
+            "zh": "赤坂御膳",
+            "en": "Akasaka Gozen",
+            "ko": "아카사카 고젠"
+          }
+        ]
+      },
+      "after": {
+        "name": "にっぽんの洋食 赤坂 津つ井",
+        "coord": [
+          35.66871127275014,
+          139.7378284742337
+        ],
+        "dist": "千代田線 赤坂駅 徒歩7分",
+        "desc": "1950年創業の和魂洋才の洋食店。日本初の「赤坂名物ビフテキ丼」は箸で食べる洋食の代表作。",
+        "tags": [
+          "all",
+          "food",
+          "history"
+        ],
+        "image": "../images/観光地/にっぽんの洋食 赤坂 津つ井.jpg",
+        "bestTime": "昼（平日）",
+        "hours": "月～金 11:30～15:00（L.O.14:30）／17:00～22:00（L.O.21:30）土日祝・年末年始休",
+        "fee": "単品・セットは公式メニュー参照（例：オムライス2,000円、赤坂御膳5,500円・税込）",
+        "name_i18n": {
+          "ja": "にっぽんの洋食 赤坂 津つ井",
+          "zh": "日本洋食 赤坂津翼",
+          "en": "Nippon no Yōshoku Akasaka Tsubame",
+          "ko": "닛폰노 요쇼쿠 아카사카 쓰바메"
+        },
+        "desc_i18n": {
+          "ja": "1950年創業の和魂洋才の洋食店。日本初の「赤坂名物ビフテキ丼」は箸で食べる洋食の代表作。",
+          "zh": "创业于1950年、和魂洋才的洋食店，日本首创\"赤坂招牌牛排饭\"是用筷子吃洋食代表作。",
+          "en": "A 1950 yōshoku shop blending Japanese spirit; the original \"Akasaka bifteki-don\" is a chopsticks-eaten Western classic.",
+          "ko": "1950년 창업화화양재의 양식집. 일본 최초 \"아카사카 명물 비프덮밥\"은 젓가락으로 먹는 양식의 대표작."
+        },
+        "hours_i18n": {
+          "ja": "月～金 11:30～15:00（L.O.14:30）／17:00～22:00（L.O.21:30）土日祝・年末年始休",
+          "zh": "周一至周五 11:30–15:00（最后点餐14:30）／17:00–22:00（最后点餐21:30）；周末、节假日及年末年初休",
+          "en": "Mon–Fri 11:30–15:00 (LO 14:30) / 17:00–22:00 (LO 21:30); closed weekends, holidays and New Year",
+          "ko": "월~금 11:30~15:00(LO 14:30) / 17:00~22:00(LO 21:30), 주말·공휴일·연말연시 휴무"
+        },
+        "fee_i18n": {
+          "ja": "単品・セットは公式メニュー参照（例：オムライス2,000円、赤坂御膳5,500円・税込）",
+          "zh": "单品及套餐见官网（例如蛋包饭2,000日元、赤坂御膳5,500日元，含税）",
+          "en": "See official menu (e.g. omurice ¥2,000, Akasaka Gozen ¥5,500, tax included)",
+          "ko": "단품·세트는 공식 메뉴 참조(예: 오므라이스 2,000엔, 아카사카 고젠 5,500엔, 세금 포함)"
+        },
+        "bestTime_i18n": {
+          "ja": "昼（平日）",
+          "zh": "白天（工作日）",
+          "en": "Daytime (weekdays)",
+          "ko": "주간 (평일)"
+        },
+        "address": "東京都港区赤坂2-22-24 泉赤坂ビル1F・B1",
+        "menu": [
+          {
+            "item": "オムライス",
+            "price": "2,000円",
+            "sourceType": "official",
+            "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/にっぽんの洋食 赤坂 津つ井.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ハンバーグ",
+            "price": "2,860円",
+            "sourceType": "official",
+            "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/にっぽんの洋食 赤坂 津つ井.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ビーフシチュー",
+            "price": "3,800円（半 2,200円）",
+            "img": "../images/料理/にっぽんの洋食 赤坂 津つ井_2_ビーフシチュー.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "赤坂御膳",
+            "price": "5,500円",
+            "img": "../images/料理/にっぽんの洋食 赤坂 津つ井_3_赤坂御膳.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "オムライス",
+            "zh": "蛋包饭",
+            "en": "Omurice",
+            "ko": "오므라이스"
+          },
+          {
+            "ja": "ハンバーグ",
+            "zh": "汉堡肉排",
+            "en": "Hamburger steak",
+            "ko": "함버그 스테이크"
+          },
+          {
+            "ja": "ビーフシチュー",
+            "zh": "红酒炖牛肉",
+            "en": "Beef stew",
+            "ko": "비프 스튜"
+          },
+          {
+            "ja": "赤坂御膳",
+            "zh": "赤坂御膳",
+            "en": "Akasaka Gozen",
+            "ko": "아카사카 고젠"
+          }
+        ]
+      },
+      "main": {
+        "name": "にっぽんの洋食 赤坂 津つ井",
+        "coord": [
+          35.66871127275014,
+          139.7378284742337
+        ],
+        "dist": "千代田線 赤坂駅 徒歩7分",
+        "desc": "1950年創業の和魂洋才の洋食店。日本初の「赤坂名物ビフテキ丼」は箸で食べる洋食の代表作。",
+        "tags": [
+          "all",
+          "food",
+          "history"
+        ],
+        "image": "../images/観光地/にっぽんの洋食 赤坂 津つ井.jpg",
+        "bestTime": "昼（平日）",
+        "hours": "月～金 11:30～15:00（L.O.14:30）／17:00～22:00（L.O.21:30）土日祝・年末年始休",
+        "fee": "単品・セットは公式メニュー参照（例：オムライス2,000円、赤坂御膳5,500円・税込）",
+        "name_i18n": {
+          "ja": "にっぽんの洋食 赤坂 津つ井",
+          "zh": "日本洋食 赤坂津翼",
+          "en": "Nippon no Yōshoku Akasaka Tsubame",
+          "ko": "닛폰노 요쇼쿠 아카사카 쓰바메"
+        },
+        "desc_i18n": {
+          "ja": "1950年創業の和魂洋才の洋食店。日本初の「赤坂名物ビフテキ丼」は箸で食べる洋食の代表作。",
+          "zh": "创业于1950年、和魂洋才的洋食店，日本首创\"赤坂招牌牛排饭\"是用筷子吃洋食代表作。",
+          "en": "A 1950 yōshoku shop blending Japanese spirit; the original \"Akasaka bifteki-don\" is a chopsticks-eaten Western classic.",
+          "ko": "1950년 창업화화양재의 양식집. 일본 최초 \"아카사카 명물 비프덮밥\"은 젓가락으로 먹는 양식의 대표작."
+        },
+        "hours_i18n": {
+          "ja": "月～金 11:30～15:00（L.O.14:30）／17:00～22:00（L.O.21:30）土日祝・年末年始休",
+          "zh": "周一至周五 11:30–15:00（最后点餐14:30）／17:00–22:00（最后点餐21:30）；周末、节假日及年末年初休",
+          "en": "Mon–Fri 11:30–15:00 (LO 14:30) / 17:00–22:00 (LO 21:30); closed weekends, holidays and New Year",
+          "ko": "월~금 11:30~15:00(LO 14:30) / 17:00~22:00(LO 21:30), 주말·공휴일·연말연시 휴무"
+        },
+        "fee_i18n": {
+          "ja": "単品・セットは公式メニュー参照（例：オムライス2,000円、赤坂御膳5,500円・税込）",
+          "zh": "单品及套餐见官网（例如蛋包饭2,000日元、赤坂御膳5,500日元，含税）",
+          "en": "See official menu (e.g. omurice ¥2,000, Akasaka Gozen ¥5,500, tax included)",
+          "ko": "단품·세트는 공식 메뉴 참조(예: 오므라이스 2,000엔, 아카사카 고젠 5,500엔, 세금 포함)"
+        },
+        "bestTime_i18n": {
+          "ja": "昼（平日）",
+          "zh": "白天（工作日）",
+          "en": "Daytime (weekdays)",
+          "ko": "주간 (평일)"
+        },
+        "address": "東京都港区赤坂2-22-24 泉赤坂ビル1F・B1",
+        "menu": [
+          {
+            "item": "オムライス",
+            "price": "2,000円",
+            "sourceType": "official",
+            "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/にっぽんの洋食 赤坂 津つ井.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ハンバーグ",
+            "price": "2,860円",
+            "sourceType": "official",
+            "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/にっぽんの洋食 赤坂 津つ井.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ビーフシチュー",
+            "price": "3,800円（半 2,200円）",
+            "img": "../images/料理/にっぽんの洋食 赤坂 津つ井_2_ビーフシチュー.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "赤坂御膳",
+            "price": "5,500円",
+            "img": "../images/料理/にっぽんの洋食 赤坂 津つ井_3_赤坂御膳.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "オムライス",
+            "zh": "蛋包饭",
+            "en": "Omurice",
+            "ko": "오므라이스"
+          },
+          {
+            "ja": "ハンバーグ",
+            "zh": "汉堡肉排",
+            "en": "Hamburger steak",
+            "ko": "함버그 스테이크"
+          },
+          {
+            "ja": "ビーフシチュー",
+            "zh": "红酒炖牛肉",
+            "en": "Beef stew",
+            "ko": "비프 스튜"
+          },
+          {
+            "ja": "赤坂御膳",
+            "zh": "赤坂御膳",
+            "en": "Akasaka Gozen",
+            "ko": "아카사카 고젠"
+          }
+        ]
+      }
+    },
+    {
+      "index": 284,
+      "name": "マグロマート",
+      "changes": [
+        {
+          "menuIndex": 0,
+          "item": "マグロマート盛り（1人前）",
+          "field": "img",
+          "before": "../images/料理/マグロマート_0_マグロマート盛り（1人前）.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 0,
+          "item": "マグロマート盛り（1人前）",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/マグロマート.jpg"
+        },
+        {
+          "menuIndex": 0,
+          "item": "マグロマート盛り（1人前）",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        }
+      ],
+      "before": {
+        "name": "マグロマート",
+        "coord": [
+          35.710526,
+          139.666389
+        ],
+        "dist": "中野駅から徒歩8分",
+        "desc": "ほぼ全てマグロメニューの中野の人気店。骨付きの中落ちをスプーンですくって豪快に味わう。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/マグロマート.jpg",
+        "hours": "平日17:00～22:00（L.O.21:15）／土日祝16:00～23:00（L.O.22:15）不定休",
+        "fee": "盛り1人前1,180円（2人前から）／定番コース3,780円（いずれも税抜）。お通し440円（税込）",
+        "name_i18n": {
+          "ja": "マグロマート",
+          "zh": "金枪鱼市场",
+          "en": "Maguro Mart",
+          "ko": "마구로 마트"
+        },
+        "desc_i18n": {
+          "ja": "ほぼ全てマグロメニューの中野の人気店。骨付きの中落ちをスプーンですくって豪快に味わう。",
+          "zh": "中野几乎全是金枪鱼菜品的名店，用勺子舀着吃带骨中落。",
+          "en": "A Nakano spot where nearly every dish is tuna; scoop bone-in nakaochi with a spoon for a hearty bite.",
+          "ko": "거의 전 메뉴가 참다랑어인 나카노 인기점, 뼈째 중오치를 숟가락으로 퍼먹는 호쾌한 맛."
+        },
+        "hours_i18n": {
+          "ja": "平日17:00～22:00（L.O.21:15）／土日祝16:00～23:00（L.O.22:15）不定休",
+          "zh": "工作日17:00–22:00（最后点餐21:15）；周末节假日16:00–23:00（最后点餐22:15）；不定休",
+          "en": "Weekdays 17:00–22:00 (LO 21:15); weekends/holidays 16:00–23:00 (LO 22:15); irregular closures",
+          "ko": "평일 17:00~22:00(LO 21:15), 주말·공휴일 16:00~23:00(LO 22:15), 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "盛り1人前1,180円（2人前から）／定番コース3,780円（いずれも税抜）。お通し440円（税込）",
+          "zh": "拼盘每人份1,180日元（2份起点）；经典套餐3,780日元（均未税）；餐前小菜440日元（含税）",
+          "en": "Platter ¥1,180 per serving (min. two); signature course ¥3,780 (both before tax); cover appetizer ¥440 incl. tax",
+          "ko": "모둠 1인분 1,180엔(2인분부터), 기본 코스 3,780엔(모두 세전), 기본 안주 440엔(세금 포함)"
+        },
+        "address": "東京都中野区中野5-50-3 1F・2F",
+        "menu": [
+          {
+            "item": "マグロマート盛り（1人前）",
+            "price": "1,180円（税抜・2人前から）",
+            "img": "../images/料理/マグロマート_0_マグロマート盛り（1人前）.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13236734/dtlmenu/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "マグロユッケ",
+            "price": "880円（税抜）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13236734/dtlmenu/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "生うにしょ",
+            "price": "980円（税抜）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13236734/dtlmenu/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "マグロ定番コース",
+            "price": "3,780円（税抜）",
+            "sourceType": "official",
+            "sourceUrl": "https://www.tablecheck.com/ja/shops/maguro-mart/reserve",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "マグロマート盛り（1人前）",
+            "zh": "金枪鱼玛特拼盘（1人份）",
+            "en": "Maguro Mart platter (1 serving)",
+            "ko": "마구로마트 모둠(1인분)"
+          },
+          {
+            "ja": "マグロユッケ",
+            "zh": "生拌金枪鱼",
+            "en": "Tuna yukhoe",
+            "ko": "참치 육회"
+          },
+          {
+            "ja": "生うにしょ",
+            "zh": "生海胆拌金枪鱼",
+            "en": "Tuna with fresh sea urchin",
+            "ko": "참치와 생 성게"
+          },
+          {
+            "ja": "マグロ定番コース",
+            "zh": "金枪鱼经典套餐",
+            "en": "Signature tuna course",
+            "ko": "참치 기본 코스"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "本マグロの中落ちは数量限定。",
+            "i18n": {
+              "ja": "本マグロの中落ちは数量限定。",
+              "zh": "金枪鱼中落数量有限。",
+              "en": "Tuna nakaochi is limited in quantity.",
+              "ko": "참치 나카오치는 수량 한정."
+            }
+          },
+          {
+            "text": "現金のみ。予約受付は来店日の30日前の正午から。店内禁煙・2時間制。",
+            "i18n": {
+              "ja": "現金のみ。予約受付は来店日の30日前の正午から。店内禁煙・2時間制。",
+              "zh": "仅收现金；到访日前30天中午开放预约；室内禁烟、用餐限2小时。",
+              "en": "Cash only; reservations open at noon 30 days ahead. Non-smoking; two-hour seating limit.",
+              "ko": "현금만 가능. 방문 30일 전 정오부터 예약 가능. 금연·2시간 이용 제한."
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "マグロマート",
+        "coord": [
+          35.710526,
+          139.666389
+        ],
+        "dist": "中野駅から徒歩8分",
+        "desc": "ほぼ全てマグロメニューの中野の人気店。骨付きの中落ちをスプーンですくって豪快に味わう。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/マグロマート.jpg",
+        "hours": "平日17:00～22:00（L.O.21:15）／土日祝16:00～23:00（L.O.22:15）不定休",
+        "fee": "盛り1人前1,180円（2人前から）／定番コース3,780円（いずれも税抜）。お通し440円（税込）",
+        "name_i18n": {
+          "ja": "マグロマート",
+          "zh": "金枪鱼市场",
+          "en": "Maguro Mart",
+          "ko": "마구로 마트"
+        },
+        "desc_i18n": {
+          "ja": "ほぼ全てマグロメニューの中野の人気店。骨付きの中落ちをスプーンですくって豪快に味わう。",
+          "zh": "中野几乎全是金枪鱼菜品的名店，用勺子舀着吃带骨中落。",
+          "en": "A Nakano spot where nearly every dish is tuna; scoop bone-in nakaochi with a spoon for a hearty bite.",
+          "ko": "거의 전 메뉴가 참다랑어인 나카노 인기점, 뼈째 중오치를 숟가락으로 퍼먹는 호쾌한 맛."
+        },
+        "hours_i18n": {
+          "ja": "平日17:00～22:00（L.O.21:15）／土日祝16:00～23:00（L.O.22:15）不定休",
+          "zh": "工作日17:00–22:00（最后点餐21:15）；周末节假日16:00–23:00（最后点餐22:15）；不定休",
+          "en": "Weekdays 17:00–22:00 (LO 21:15); weekends/holidays 16:00–23:00 (LO 22:15); irregular closures",
+          "ko": "평일 17:00~22:00(LO 21:15), 주말·공휴일 16:00~23:00(LO 22:15), 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "盛り1人前1,180円（2人前から）／定番コース3,780円（いずれも税抜）。お通し440円（税込）",
+          "zh": "拼盘每人份1,180日元（2份起点）；经典套餐3,780日元（均未税）；餐前小菜440日元（含税）",
+          "en": "Platter ¥1,180 per serving (min. two); signature course ¥3,780 (both before tax); cover appetizer ¥440 incl. tax",
+          "ko": "모둠 1인분 1,180엔(2인분부터), 기본 코스 3,780엔(모두 세전), 기본 안주 440엔(세금 포함)"
+        },
+        "address": "東京都中野区中野5-50-3 1F・2F",
+        "menu": [
+          {
+            "item": "マグロマート盛り（1人前）",
+            "price": "1,180円（税抜・2人前から）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13236734/dtlmenu/",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/マグロマート.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "マグロユッケ",
+            "price": "880円（税抜）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13236734/dtlmenu/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "生うにしょ",
+            "price": "980円（税抜）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13236734/dtlmenu/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "マグロ定番コース",
+            "price": "3,780円（税抜）",
+            "sourceType": "official",
+            "sourceUrl": "https://www.tablecheck.com/ja/shops/maguro-mart/reserve",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "マグロマート盛り（1人前）",
+            "zh": "金枪鱼玛特拼盘（1人份）",
+            "en": "Maguro Mart platter (1 serving)",
+            "ko": "마구로마트 모둠(1인분)"
+          },
+          {
+            "ja": "マグロユッケ",
+            "zh": "生拌金枪鱼",
+            "en": "Tuna yukhoe",
+            "ko": "참치 육회"
+          },
+          {
+            "ja": "生うにしょ",
+            "zh": "生海胆拌金枪鱼",
+            "en": "Tuna with fresh sea urchin",
+            "ko": "참치와 생 성게"
+          },
+          {
+            "ja": "マグロ定番コース",
+            "zh": "金枪鱼经典套餐",
+            "en": "Signature tuna course",
+            "ko": "참치 기본 코스"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "本マグロの中落ちは数量限定。",
+            "i18n": {
+              "ja": "本マグロの中落ちは数量限定。",
+              "zh": "金枪鱼中落数量有限。",
+              "en": "Tuna nakaochi is limited in quantity.",
+              "ko": "참치 나카오치는 수량 한정."
+            }
+          },
+          {
+            "text": "現金のみ。予約受付は来店日の30日前の正午から。店内禁煙・2時間制。",
+            "i18n": {
+              "ja": "現金のみ。予約受付は来店日の30日前の正午から。店内禁煙・2時間制。",
+              "zh": "仅收现金；到访日前30天中午开放预约；室内禁烟、用餐限2小时。",
+              "en": "Cash only; reservations open at noon 30 days ahead. Non-smoking; two-hour seating limit.",
+              "ko": "현금만 가능. 방문 30일 전 정오부터 예약 가능. 금연·2시간 이용 제한."
+            }
+          }
+        ]
+      },
+      "main": {
+        "name": "マグロマート",
+        "coord": [
+          35.710526,
+          139.666389
+        ],
+        "dist": "中野駅から徒歩8分",
+        "desc": "ほぼ全てマグロメニューの中野の人気店。骨付きの中落ちをスプーンですくって豪快に味わう。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/マグロマート.jpg",
+        "hours": "平日17:00～22:00（L.O.21:15）／土日祝16:00～23:00（L.O.22:15）不定休",
+        "fee": "盛り1人前1,180円（2人前から）／定番コース3,780円（いずれも税抜）。お通し440円（税込）",
+        "name_i18n": {
+          "ja": "マグロマート",
+          "zh": "金枪鱼市场",
+          "en": "Maguro Mart",
+          "ko": "마구로 마트"
+        },
+        "desc_i18n": {
+          "ja": "ほぼ全てマグロメニューの中野の人気店。骨付きの中落ちをスプーンですくって豪快に味わう。",
+          "zh": "中野几乎全是金枪鱼菜品的名店，用勺子舀着吃带骨中落。",
+          "en": "A Nakano spot where nearly every dish is tuna; scoop bone-in nakaochi with a spoon for a hearty bite.",
+          "ko": "거의 전 메뉴가 참다랑어인 나카노 인기점, 뼈째 중오치를 숟가락으로 퍼먹는 호쾌한 맛."
+        },
+        "hours_i18n": {
+          "ja": "平日17:00～22:00（L.O.21:15）／土日祝16:00～23:00（L.O.22:15）不定休",
+          "zh": "工作日17:00–22:00（最后点餐21:15）；周末节假日16:00–23:00（最后点餐22:15）；不定休",
+          "en": "Weekdays 17:00–22:00 (LO 21:15); weekends/holidays 16:00–23:00 (LO 22:15); irregular closures",
+          "ko": "평일 17:00~22:00(LO 21:15), 주말·공휴일 16:00~23:00(LO 22:15), 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "盛り1人前1,180円（2人前から）／定番コース3,780円（いずれも税抜）。お通し440円（税込）",
+          "zh": "拼盘每人份1,180日元（2份起点）；经典套餐3,780日元（均未税）；餐前小菜440日元（含税）",
+          "en": "Platter ¥1,180 per serving (min. two); signature course ¥3,780 (both before tax); cover appetizer ¥440 incl. tax",
+          "ko": "모둠 1인분 1,180엔(2인분부터), 기본 코스 3,780엔(모두 세전), 기본 안주 440엔(세금 포함)"
+        },
+        "address": "東京都中野区中野5-50-3 1F・2F",
+        "menu": [
+          {
+            "item": "マグロマート盛り（1人前）",
+            "price": "1,180円（税抜・2人前から）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13236734/dtlmenu/",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/マグロマート.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "マグロユッケ",
+            "price": "880円（税抜）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13236734/dtlmenu/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "生うにしょ",
+            "price": "980円（税抜）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13236734/dtlmenu/",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "マグロ定番コース",
+            "price": "3,780円（税抜）",
+            "sourceType": "official",
+            "sourceUrl": "https://www.tablecheck.com/ja/shops/maguro-mart/reserve",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "マグロマート盛り（1人前）",
+            "zh": "金枪鱼玛特拼盘（1人份）",
+            "en": "Maguro Mart platter (1 serving)",
+            "ko": "마구로마트 모둠(1인분)"
+          },
+          {
+            "ja": "マグロユッケ",
+            "zh": "生拌金枪鱼",
+            "en": "Tuna yukhoe",
+            "ko": "참치 육회"
+          },
+          {
+            "ja": "生うにしょ",
+            "zh": "生海胆拌金枪鱼",
+            "en": "Tuna with fresh sea urchin",
+            "ko": "참치와 생 성게"
+          },
+          {
+            "ja": "マグロ定番コース",
+            "zh": "金枪鱼经典套餐",
+            "en": "Signature tuna course",
+            "ko": "참치 기본 코스"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "本マグロの中落ちは数量限定。",
+            "i18n": {
+              "ja": "本マグロの中落ちは数量限定。",
+              "zh": "金枪鱼中落数量有限。",
+              "en": "Tuna nakaochi is limited in quantity.",
+              "ko": "참치 나카오치는 수량 한정."
+            }
+          },
+          {
+            "text": "現金のみ。予約受付は来店日の30日前の正午から。店内禁煙・2時間制。",
+            "i18n": {
+              "ja": "現金のみ。予約受付は来店日の30日前の正午から。店内禁煙・2時間制。",
+              "zh": "仅收现金；到访日前30天中午开放预约；室内禁烟、用餐限2小时。",
+              "en": "Cash only; reservations open at noon 30 days ahead. Non-smoking; two-hour seating limit.",
+              "ko": "현금만 가능. 방문 30일 전 정오부터 예약 가능. 금연·2시간 이용 제한."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 293,
+      "name": "ナイルレストラン",
+      "changes": [
+        {
+          "menuIndex": 0,
+          "item": "ムルギーランチ",
+          "field": "img",
+          "before": "../images/料理/ナイルレストラン_0_ムルギーランチ.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 0,
+          "item": "ムルギーランチ",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/ナイルレストラン.jpg"
+        },
+        {
+          "menuIndex": 0,
+          "item": "ムルギーランチ",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        }
+      ],
+      "before": {
+        "name": "ナイルレストラン",
+        "coord": [
+          35.67011,
+          139.767201
+        ],
+        "dist": "東銀座駅から徒歩2分",
+        "desc": "日本最古のインド料理店。名物ムルギーランチは骨付きチキンとイエローライスを混ぜて味わう元祖メニュー。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/ナイルレストラン.jpg",
+        "hours": "11:30～21:30（日祝20:30まで）／火曜・第1水曜休",
+        "fee": "ムルギーランチ 1,600円（夜も注文可・公式掲載価格）",
+        "name_i18n": {
+          "ja": "ナイルレストラン",
+          "zh": "尼罗河餐厅",
+          "en": "The Nile Restaurant",
+          "ko": "나일 레스토랑"
+        },
+        "desc_i18n": {
+          "ja": "日本最古のインド料理店。名物ムルギーランチは骨付きチキンとイエローライスを混ぜて味わう元祖メニュー。",
+          "zh": "日本最古老的印度餐厅，名物穆尔吉午餐为带骨鸡肉配黄米饭拌食的元祖菜单。",
+          "en": "Japan's oldest Indian restaurant; its signature murghi lunch mixes bone-in chicken with yellow rice—the original.",
+          "ko": "일본 최고(最古) 인도 요리점, 명물 무르기 정식은 뼈째 치킨과 옐로 라이스를 비벼 먹는 원조 메뉴."
+        },
+        "hours_i18n": {
+          "ja": "11:30～21:30（日祝20:30まで）／火曜・第1水曜休",
+          "zh": "11:30–21:30（周日及节假日20:30结束）；周二及每月第一个周三休",
+          "en": "11:30–21:30 (Sun/holidays until 20:30); closed Tue and first Wed of month",
+          "ko": "11:30~21:30(일·공휴일 20:30까지), 화요일·첫째 수요일 휴무"
+        },
+        "fee_i18n": {
+          "ja": "ムルギーランチ 1,600円（夜も注文可・公式掲載価格）",
+          "zh": "招牌鸡肉咖喱饭1,600日元（晚餐也供应，官网标价）",
+          "en": "Murgi Lunch ¥1,600 (also served at dinner; official listed price)",
+          "ko": "무르기 런치 1,600엔(저녁에도 주문 가능, 공식 표시 가격)"
+        },
+        "address": "東京都中央区銀座4-10-7",
+        "menu": [
+          {
+            "item": "ムルギーランチ",
+            "price": "1,600円",
+            "img": "../images/料理/ナイルレストラン_0_ムルギーランチ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ginza-nair.com/menu",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "チキンマサラ",
+            "price": "1,550円",
+            "img": "../images/料理/ナイルレストラン_1_チキンマサラ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ginza-nair.com/menu",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "チャンナマサラ",
+            "price": "1,350円",
+            "img": "../images/料理/ナイルレストラン_2_チャンナマサラ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ginza-nair.com/menu",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ラサム",
+            "price": "650円",
+            "img": "../images/料理/ナイルレストラン_3_ラサム.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ginza-nair.com/menu",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ムルギーランチ",
+            "zh": "姆尔吉午餐（招牌鸡肉咖喱）",
+            "en": "Murgi Lunch (signature chicken curry)",
+            "ko": "무르기 런치(시그니처 치킨 카레)"
+          },
+          {
+            "ja": "チキンマサラ",
+            "zh": "鸡肉玛莎拉",
+            "en": "Chicken Masala",
+            "ko": "치킨 마살라"
+          },
+          {
+            "ja": "チャンナマサラ",
+            "zh": "鹰嘴豆玛莎拉",
+            "en": "Channa Masala",
+            "ko": "찬나 마살라"
+          },
+          {
+            "ja": "ラサム（スープ）",
+            "zh": "拉桑汤（南印酸辣汤）",
+            "en": "Rasam (soup)",
+            "ko": "라삼(수프)"
+          }
+        ]
+      },
+      "after": {
+        "name": "ナイルレストラン",
+        "coord": [
+          35.67011,
+          139.767201
+        ],
+        "dist": "東銀座駅から徒歩2分",
+        "desc": "日本最古のインド料理店。名物ムルギーランチは骨付きチキンとイエローライスを混ぜて味わう元祖メニュー。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/ナイルレストラン.jpg",
+        "hours": "11:30～21:30（日祝20:30まで）／火曜・第1水曜休",
+        "fee": "ムルギーランチ 1,600円（夜も注文可・公式掲載価格）",
+        "name_i18n": {
+          "ja": "ナイルレストラン",
+          "zh": "尼罗河餐厅",
+          "en": "The Nile Restaurant",
+          "ko": "나일 레스토랑"
+        },
+        "desc_i18n": {
+          "ja": "日本最古のインド料理店。名物ムルギーランチは骨付きチキンとイエローライスを混ぜて味わう元祖メニュー。",
+          "zh": "日本最古老的印度餐厅，名物穆尔吉午餐为带骨鸡肉配黄米饭拌食的元祖菜单。",
+          "en": "Japan's oldest Indian restaurant; its signature murghi lunch mixes bone-in chicken with yellow rice—the original.",
+          "ko": "일본 최고(最古) 인도 요리점, 명물 무르기 정식은 뼈째 치킨과 옐로 라이스를 비벼 먹는 원조 메뉴."
+        },
+        "hours_i18n": {
+          "ja": "11:30～21:30（日祝20:30まで）／火曜・第1水曜休",
+          "zh": "11:30–21:30（周日及节假日20:30结束）；周二及每月第一个周三休",
+          "en": "11:30–21:30 (Sun/holidays until 20:30); closed Tue and first Wed of month",
+          "ko": "11:30~21:30(일·공휴일 20:30까지), 화요일·첫째 수요일 휴무"
+        },
+        "fee_i18n": {
+          "ja": "ムルギーランチ 1,600円（夜も注文可・公式掲載価格）",
+          "zh": "招牌鸡肉咖喱饭1,600日元（晚餐也供应，官网标价）",
+          "en": "Murgi Lunch ¥1,600 (also served at dinner; official listed price)",
+          "ko": "무르기 런치 1,600엔(저녁에도 주문 가능, 공식 표시 가격)"
+        },
+        "address": "東京都中央区銀座4-10-7",
+        "menu": [
+          {
+            "item": "ムルギーランチ",
+            "price": "1,600円",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ginza-nair.com/menu",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/ナイルレストラン.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "チキンマサラ",
+            "price": "1,550円",
+            "img": "../images/料理/ナイルレストラン_1_チキンマサラ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ginza-nair.com/menu",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "チャンナマサラ",
+            "price": "1,350円",
+            "img": "../images/料理/ナイルレストラン_2_チャンナマサラ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ginza-nair.com/menu",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ラサム",
+            "price": "650円",
+            "img": "../images/料理/ナイルレストラン_3_ラサム.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ginza-nair.com/menu",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ムルギーランチ",
+            "zh": "姆尔吉午餐（招牌鸡肉咖喱）",
+            "en": "Murgi Lunch (signature chicken curry)",
+            "ko": "무르기 런치(시그니처 치킨 카레)"
+          },
+          {
+            "ja": "チキンマサラ",
+            "zh": "鸡肉玛莎拉",
+            "en": "Chicken Masala",
+            "ko": "치킨 마살라"
+          },
+          {
+            "ja": "チャンナマサラ",
+            "zh": "鹰嘴豆玛莎拉",
+            "en": "Channa Masala",
+            "ko": "찬나 마살라"
+          },
+          {
+            "ja": "ラサム（スープ）",
+            "zh": "拉桑汤（南印酸辣汤）",
+            "en": "Rasam (soup)",
+            "ko": "라삼(수프)"
+          }
+        ]
+      },
+      "main": {
+        "name": "ナイルレストラン",
+        "coord": [
+          35.67011,
+          139.767201
+        ],
+        "dist": "東銀座駅から徒歩2分",
+        "desc": "日本最古のインド料理店。名物ムルギーランチは骨付きチキンとイエローライスを混ぜて味わう元祖メニュー。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/ナイルレストラン.jpg",
+        "hours": "11:30～21:30（日祝20:30まで）／火曜・第1水曜休",
+        "fee": "ムルギーランチ 1,600円（夜も注文可・公式掲載価格）",
+        "name_i18n": {
+          "ja": "ナイルレストラン",
+          "zh": "尼罗河餐厅",
+          "en": "The Nile Restaurant",
+          "ko": "나일 레스토랑"
+        },
+        "desc_i18n": {
+          "ja": "日本最古のインド料理店。名物ムルギーランチは骨付きチキンとイエローライスを混ぜて味わう元祖メニュー。",
+          "zh": "日本最古老的印度餐厅，名物穆尔吉午餐为带骨鸡肉配黄米饭拌食的元祖菜单。",
+          "en": "Japan's oldest Indian restaurant; its signature murghi lunch mixes bone-in chicken with yellow rice—the original.",
+          "ko": "일본 최고(最古) 인도 요리점, 명물 무르기 정식은 뼈째 치킨과 옐로 라이스를 비벼 먹는 원조 메뉴."
+        },
+        "hours_i18n": {
+          "ja": "11:30～21:30（日祝20:30まで）／火曜・第1水曜休",
+          "zh": "11:30–21:30（周日及节假日20:30结束）；周二及每月第一个周三休",
+          "en": "11:30–21:30 (Sun/holidays until 20:30); closed Tue and first Wed of month",
+          "ko": "11:30~21:30(일·공휴일 20:30까지), 화요일·첫째 수요일 휴무"
+        },
+        "fee_i18n": {
+          "ja": "ムルギーランチ 1,600円（夜も注文可・公式掲載価格）",
+          "zh": "招牌鸡肉咖喱饭1,600日元（晚餐也供应，官网标价）",
+          "en": "Murgi Lunch ¥1,600 (also served at dinner; official listed price)",
+          "ko": "무르기 런치 1,600엔(저녁에도 주문 가능, 공식 표시 가격)"
+        },
+        "address": "東京都中央区銀座4-10-7",
+        "menu": [
+          {
+            "item": "ムルギーランチ",
+            "price": "1,600円",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ginza-nair.com/menu",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/ナイルレストラン.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "チキンマサラ",
+            "price": "1,550円",
+            "img": "../images/料理/ナイルレストラン_1_チキンマサラ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ginza-nair.com/menu",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "チャンナマサラ",
+            "price": "1,350円",
+            "img": "../images/料理/ナイルレストラン_2_チャンナマサラ.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ginza-nair.com/menu",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ラサム",
+            "price": "650円",
+            "img": "../images/料理/ナイルレストラン_3_ラサム.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ginza-nair.com/menu",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ムルギーランチ",
+            "zh": "姆尔吉午餐（招牌鸡肉咖喱）",
+            "en": "Murgi Lunch (signature chicken curry)",
+            "ko": "무르기 런치(시그니처 치킨 카레)"
+          },
+          {
+            "ja": "チキンマサラ",
+            "zh": "鸡肉玛莎拉",
+            "en": "Chicken Masala",
+            "ko": "치킨 마살라"
+          },
+          {
+            "ja": "チャンナマサラ",
+            "zh": "鹰嘴豆玛莎拉",
+            "en": "Channa Masala",
+            "ko": "찬나 마살라"
+          },
+          {
+            "ja": "ラサム（スープ）",
+            "zh": "拉桑汤（南印酸辣汤）",
+            "en": "Rasam (soup)",
+            "ko": "라삼(수프)"
+          }
+        ]
+      }
+    },
+    {
+      "index": 305,
+      "name": "Readin’ Writin’",
+      "changes": [
+        {
+          "field": "imageSource",
+          "before": null,
+          "after": "https://findmy.tokyo/challenge/228"
+        }
+      ],
+      "before": {
+        "name": "Readin’ Writin’",
+        "coord": [
+          35.709093,
+          139.789887
+        ],
+        "dist": "田原町駅から徒歩2分",
+        "desc": "元新聞記者が店主を務める書店兼ライティング教室。作文・ブログ・自分史など目的に合わせて教われる。",
+        "tags": [
+          "all",
+          "shopping"
+        ],
+        "image": "../images/観光地/Readin’ Writin’.jpg",
+        "hours": "12:00〜18:00／月曜定休",
+        "fee": "ドリンク 500円前後／書籍 実費",
+        "name_i18n": {
+          "ja": "Readin’ Writin’",
+          "zh": "Readin' Writin'",
+          "en": "Readin' Writin'",
+          "ko": "레딘 라이팅"
+        },
+        "desc_i18n": {
+          "ja": "元新聞記者が店主を務める書店兼ライティング教室。作文・ブログ・自分史など目的に合わせて教われる。",
+          "zh": "前新闻记者经营的书店兼写作教室，按作文、博客、个人史等目的因材施教。",
+          "en": "A bookshop-writing class run by a former reporter, tailored to essays, blogs, memoirs and more.",
+          "ko": "전 신문기자가 운영하는 서점 겸 라이팅 교실, 작문·블로그·자서전 등 목적에 맞춰 지도."
+        },
+        "hours_i18n": {
+          "ja": "12:00〜18:00／月曜定休",
+          "zh": "12:00~18:00／周一休",
+          "en": "12:00-18:00 / closed Mondays",
+          "ko": "12:00~18:00 / 월요일 정기휴무"
+        },
+        "fee_i18n": {
+          "ja": "ドリンク 500円前後／書籍 実費",
+          "zh": "饮品约500日元／书籍另计",
+          "en": "Drinks around ¥500 / books at your own expense",
+          "ko": "음료 약 500엔 / 도서 별도"
+        },
+        "address": "東京都台東区寿2-4-7",
+        "visitNotes": [
+          {
+            "text": "子どもから高齢者まで参加可",
+            "i18n": {
+              "ja": "子どもから高齢者まで参加可",
+              "zh": "儿童到老人均可参加",
+              "en": "Open from children to seniors",
+              "ko": "아이부터 노인까지 참가 가능"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "Readin’ Writin’",
+        "coord": [
+          35.709093,
+          139.789887
+        ],
+        "dist": "田原町駅から徒歩2分",
+        "desc": "元新聞記者が店主を務める書店兼ライティング教室。作文・ブログ・自分史など目的に合わせて教われる。",
+        "tags": [
+          "all",
+          "shopping"
+        ],
+        "image": "../images/観光地/Readin’ Writin’.jpg",
+        "hours": "12:00〜18:00／月曜定休",
+        "fee": "ドリンク 500円前後／書籍 実費",
+        "name_i18n": {
+          "ja": "Readin’ Writin’",
+          "zh": "Readin' Writin'",
+          "en": "Readin' Writin'",
+          "ko": "레딘 라이팅"
+        },
+        "desc_i18n": {
+          "ja": "元新聞記者が店主を務める書店兼ライティング教室。作文・ブログ・自分史など目的に合わせて教われる。",
+          "zh": "前新闻记者经营的书店兼写作教室，按作文、博客、个人史等目的因材施教。",
+          "en": "A bookshop-writing class run by a former reporter, tailored to essays, blogs, memoirs and more.",
+          "ko": "전 신문기자가 운영하는 서점 겸 라이팅 교실, 작문·블로그·자서전 등 목적에 맞춰 지도."
+        },
+        "hours_i18n": {
+          "ja": "12:00〜18:00／月曜定休",
+          "zh": "12:00~18:00／周一休",
+          "en": "12:00-18:00 / closed Mondays",
+          "ko": "12:00~18:00 / 월요일 정기휴무"
+        },
+        "fee_i18n": {
+          "ja": "ドリンク 500円前後／書籍 実費",
+          "zh": "饮品约500日元／书籍另计",
+          "en": "Drinks around ¥500 / books at your own expense",
+          "ko": "음료 약 500엔 / 도서 별도"
+        },
+        "address": "東京都台東区寿2-4-7",
+        "visitNotes": [
+          {
+            "text": "子どもから高齢者まで参加可",
+            "i18n": {
+              "ja": "子どもから高齢者まで参加可",
+              "zh": "儿童到老人均可参加",
+              "en": "Open from children to seniors",
+              "ko": "아이부터 노인까지 참가 가능"
+            }
+          }
+        ],
+        "imageSource": "https://findmy.tokyo/challenge/228"
+      },
+      "main": {
+        "name": "Readin’ Writin’",
+        "coord": [
+          35.709093,
+          139.789887
+        ],
+        "dist": "田原町駅から徒歩2分",
+        "desc": "元新聞記者が店主を務める書店兼ライティング教室。作文・ブログ・自分史など目的に合わせて教われる。",
+        "tags": [
+          "all",
+          "shopping"
+        ],
+        "image": "../images/観光地/Readin’ Writin’.jpg",
+        "hours": "12:00〜18:00／月曜定休",
+        "fee": "ドリンク 500円前後／書籍 実費",
+        "name_i18n": {
+          "ja": "Readin’ Writin’",
+          "zh": "Readin' Writin'",
+          "en": "Readin' Writin'",
+          "ko": "레딘 라이팅"
+        },
+        "desc_i18n": {
+          "ja": "元新聞記者が店主を務める書店兼ライティング教室。作文・ブログ・自分史など目的に合わせて教われる。",
+          "zh": "前新闻记者经营的书店兼写作教室，按作文、博客、个人史等目的因材施教。",
+          "en": "A bookshop-writing class run by a former reporter, tailored to essays, blogs, memoirs and more.",
+          "ko": "전 신문기자가 운영하는 서점 겸 라이팅 교실, 작문·블로그·자서전 등 목적에 맞춰 지도."
+        },
+        "hours_i18n": {
+          "ja": "12:00〜18:00／月曜定休",
+          "zh": "12:00~18:00／周一休",
+          "en": "12:00-18:00 / closed Mondays",
+          "ko": "12:00~18:00 / 월요일 정기휴무"
+        },
+        "fee_i18n": {
+          "ja": "ドリンク 500円前後／書籍 実費",
+          "zh": "饮品约500日元／书籍另计",
+          "en": "Drinks around ¥500 / books at your own expense",
+          "ko": "음료 약 500엔 / 도서 별도"
+        },
+        "address": "東京都台東区寿2-4-7",
+        "visitNotes": [
+          {
+            "text": "子どもから高齢者まで参加可",
+            "i18n": {
+              "ja": "子どもから高齢者まで参加可",
+              "zh": "儿童到老人均可参加",
+              "en": "Open from children to seniors",
+              "ko": "아이부터 노인까지 참가 가능"
+            }
+          }
+        ],
+        "imageSource": "https://findmy.tokyo/challenge/228"
+      }
+    },
+    {
+      "index": 325,
+      "name": "M’amour（マムール）",
+      "changes": [
+        {
+          "field": "image",
+          "before": "../images/観光地/M’amour（マムール）.jpg",
+          "after": null
+        }
+      ],
+      "before": {
+        "name": "M’amour（マムール）",
+        "coord": [
+          35.630943018025356,
+          139.70313707989976
+        ],
+        "dist": "目黒駅から徒歩15分",
+        "desc": "目黒の家具屋通りにあるフランス雑貨・アンティークのセレクトショップ。実用的で美しい食器やカトラリーが揃う。",
+        "tags": [
+          "all",
+          "shopping"
+        ],
+        "image": "../images/観光地/M’amour（マムール）.jpg",
+        "hours": "12:00～18:00（月火は要予約／金土日は通常営業・水木休）",
+        "fee": "商品により異なる（掲載商品例1,760円～）",
+        "name_i18n": {
+          "ja": "M’amour（マムール）",
+          "zh": "M'amour",
+          "en": "M'amour",
+          "ko": "마무르"
+        },
+        "desc_i18n": {
+          "ja": "目黒の家具屋通りにあるフランス雑貨・アンティークのセレクトショップ。実用的で美しい食器やカトラリーが揃う。",
+          "zh": "目黑家具街的法国杂货·古董精选店，实用而美丽的餐具与刀具齐全。",
+          "en": "A French goods and antique select shop on Meguro's furniture street, stocked with practical, beautiful tableware.",
+          "ko": "메구로 가구 거리에 있는 프랑스 잡화·앤티크 셀렉트숍, 실용적이고 아름다운 식기·커트러리 완비."
+        },
+        "hours_i18n": {
+          "ja": "12:00～18:00（月火は要予約／金土日は通常営業・水木休）",
+          "zh": "12:00–18:00（周一、周二须预约；周五至周日正常营业；周三、周四休）",
+          "en": "12:00–18:00 (appointment Mon–Tue; open Fri–Sun; closed Wed–Thu)",
+          "ko": "12:00~18:00(월·화 예약제, 금~일 일반 영업, 수·목 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "商品により異なる（掲載商品例1,760円～）",
+          "zh": "依商品而异（所列示例从1,760日元起）",
+          "en": "Varies by product (listed examples from ¥1,760)",
+          "ko": "상품별 상이(예시 상품 1,760엔부터)"
+        },
+        "address": "東京都目黒区下目黒5-1-11",
+        "menu": [
+          {
+            "item": "ヴェルサイユローズゴブレット",
+            "kind": "product",
+            "sourceUrl": "https://m-amour.stores.jp/items?page=2",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "price": "2,200円（税込）",
+            "cover": "../images/観光地/recommend-illustrations/mamour-french-glassware.svg",
+            "coverRole": "illustration"
+          },
+          {
+            "item": "ビストロワイングラス",
+            "kind": "product",
+            "sourceUrl": "https://m-amour.stores.jp/items?page=2",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "price": "1,760円（税込）",
+            "cover": "../images/観光地/recommend-illustrations/mamour-tableware.svg",
+            "coverRole": "illustration"
+          },
+          {
+            "item": "フルールドリス カトラリー（ケーキフォーク・ティースプーン）",
+            "kind": "product",
+            "sourceUrl": "https://m-amour.stores.jp/?category_id=60f3e5cd053624739cbd3217",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "price": "1,980円（税込）",
+            "cover": "../images/観光地/recommend-illustrations/mamour-appointment.svg",
+            "coverRole": "illustration"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ヴェルサイユローズゴブレット",
+            "zh": "凡尔赛玫瑰玻璃杯",
+            "en": "Versailles Rose goblet",
+            "ko": "베르사유 로즈 고블렛"
+          },
+          {
+            "ja": "ビストロワイングラス",
+            "zh": "Bistro葡萄酒杯",
+            "en": "Bistro wine glass",
+            "ko": "비스트로 와인잔"
+          },
+          {
+            "ja": "フルールドリス カトラリー（ケーキフォーク・ティースプーン）",
+            "zh": "百合花纹餐具（蛋糕叉/茶匙）",
+            "en": "Fleur-de-lis cake fork / teaspoon",
+            "ko": "플뢰르 드 리스 케이크 포크·티스푼"
+          }
+        ],
+        "recommendationReviewedAt": "2026-11-03",
+        "visitNotes": [
+          {
+            "text": "アポイント制なので事前連絡を",
+            "i18n": {
+              "ja": "アポイント制なので事前連絡を",
+              "zh": "预约制请提前联系",
+              "en": "Appointment system—contact ahead",
+              "ko": "아포인트제라 사전 연락"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "M’amour（マムール）",
+        "coord": [
+          35.630943018025356,
+          139.70313707989976
+        ],
+        "dist": "目黒駅から徒歩15分",
+        "desc": "目黒の家具屋通りにあるフランス雑貨・アンティークのセレクトショップ。実用的で美しい食器やカトラリーが揃う。",
+        "tags": [
+          "all",
+          "shopping"
+        ],
+        "hours": "12:00～18:00（月火は要予約／金土日は通常営業・水木休）",
+        "fee": "商品により異なる（掲載商品例1,760円～）",
+        "name_i18n": {
+          "ja": "M’amour（マムール）",
+          "zh": "M'amour",
+          "en": "M'amour",
+          "ko": "마무르"
+        },
+        "desc_i18n": {
+          "ja": "目黒の家具屋通りにあるフランス雑貨・アンティークのセレクトショップ。実用的で美しい食器やカトラリーが揃う。",
+          "zh": "目黑家具街的法国杂货·古董精选店，实用而美丽的餐具与刀具齐全。",
+          "en": "A French goods and antique select shop on Meguro's furniture street, stocked with practical, beautiful tableware.",
+          "ko": "메구로 가구 거리에 있는 프랑스 잡화·앤티크 셀렉트숍, 실용적이고 아름다운 식기·커트러리 완비."
+        },
+        "hours_i18n": {
+          "ja": "12:00～18:00（月火は要予約／金土日は通常営業・水木休）",
+          "zh": "12:00–18:00（周一、周二须预约；周五至周日正常营业；周三、周四休）",
+          "en": "12:00–18:00 (appointment Mon–Tue; open Fri–Sun; closed Wed–Thu)",
+          "ko": "12:00~18:00(월·화 예약제, 금~일 일반 영업, 수·목 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "商品により異なる（掲載商品例1,760円～）",
+          "zh": "依商品而异（所列示例从1,760日元起）",
+          "en": "Varies by product (listed examples from ¥1,760)",
+          "ko": "상품별 상이(예시 상품 1,760엔부터)"
+        },
+        "address": "東京都目黒区下目黒5-1-11",
+        "menu": [
+          {
+            "item": "ヴェルサイユローズゴブレット",
+            "kind": "product",
+            "sourceUrl": "https://m-amour.stores.jp/items?page=2",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "price": "2,200円（税込）",
+            "cover": "../images/観光地/recommend-illustrations/mamour-french-glassware.svg",
+            "coverRole": "illustration"
+          },
+          {
+            "item": "ビストロワイングラス",
+            "kind": "product",
+            "sourceUrl": "https://m-amour.stores.jp/items?page=2",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "price": "1,760円（税込）",
+            "cover": "../images/観光地/recommend-illustrations/mamour-tableware.svg",
+            "coverRole": "illustration"
+          },
+          {
+            "item": "フルールドリス カトラリー（ケーキフォーク・ティースプーン）",
+            "kind": "product",
+            "sourceUrl": "https://m-amour.stores.jp/?category_id=60f3e5cd053624739cbd3217",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "price": "1,980円（税込）",
+            "cover": "../images/観光地/recommend-illustrations/mamour-appointment.svg",
+            "coverRole": "illustration"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ヴェルサイユローズゴブレット",
+            "zh": "凡尔赛玫瑰玻璃杯",
+            "en": "Versailles Rose goblet",
+            "ko": "베르사유 로즈 고블렛"
+          },
+          {
+            "ja": "ビストロワイングラス",
+            "zh": "Bistro葡萄酒杯",
+            "en": "Bistro wine glass",
+            "ko": "비스트로 와인잔"
+          },
+          {
+            "ja": "フルールドリス カトラリー（ケーキフォーク・ティースプーン）",
+            "zh": "百合花纹餐具（蛋糕叉/茶匙）",
+            "en": "Fleur-de-lis cake fork / teaspoon",
+            "ko": "플뢰르 드 리스 케이크 포크·티스푼"
+          }
+        ],
+        "recommendationReviewedAt": "2026-11-03",
+        "visitNotes": [
+          {
+            "text": "アポイント制なので事前連絡を",
+            "i18n": {
+              "ja": "アポイント制なので事前連絡を",
+              "zh": "预约制请提前联系",
+              "en": "Appointment system—contact ahead",
+              "ko": "아포인트제라 사전 연락"
+            }
+          }
+        ]
+      },
+      "main": {
+        "name": "M’amour（マムール）",
+        "coord": [
+          35.630943018025356,
+          139.70313707989976
+        ],
+        "dist": "目黒駅から徒歩15分",
+        "desc": "目黒の家具屋通りにあるフランス雑貨・アンティークのセレクトショップ。実用的で美しい食器やカトラリーが揃う。",
+        "tags": [
+          "all",
+          "shopping"
+        ],
+        "hours": "12:00～18:00（月火は要予約／金土日は通常営業・水木休）",
+        "fee": "商品により異なる（掲載商品例1,760円～）",
+        "name_i18n": {
+          "ja": "M’amour（マムール）",
+          "zh": "M'amour",
+          "en": "M'amour",
+          "ko": "마무르"
+        },
+        "desc_i18n": {
+          "ja": "目黒の家具屋通りにあるフランス雑貨・アンティークのセレクトショップ。実用的で美しい食器やカトラリーが揃う。",
+          "zh": "目黑家具街的法国杂货·古董精选店，实用而美丽的餐具与刀具齐全。",
+          "en": "A French goods and antique select shop on Meguro's furniture street, stocked with practical, beautiful tableware.",
+          "ko": "메구로 가구 거리에 있는 프랑스 잡화·앤티크 셀렉트숍, 실용적이고 아름다운 식기·커트러리 완비."
+        },
+        "hours_i18n": {
+          "ja": "12:00～18:00（月火は要予約／金土日は通常営業・水木休）",
+          "zh": "12:00–18:00（周一、周二须预约；周五至周日正常营业；周三、周四休）",
+          "en": "12:00–18:00 (appointment Mon–Tue; open Fri–Sun; closed Wed–Thu)",
+          "ko": "12:00~18:00(월·화 예약제, 금~일 일반 영업, 수·목 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "商品により異なる（掲載商品例1,760円～）",
+          "zh": "依商品而异（所列示例从1,760日元起）",
+          "en": "Varies by product (listed examples from ¥1,760)",
+          "ko": "상품별 상이(예시 상품 1,760엔부터)"
+        },
+        "address": "東京都目黒区下目黒5-1-11",
+        "menu": [
+          {
+            "item": "ヴェルサイユローズゴブレット",
+            "kind": "product",
+            "sourceUrl": "https://m-amour.stores.jp/items?page=2",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "price": "2,200円（税込）",
+            "cover": "../images/観光地/recommend-illustrations/mamour-french-glassware.svg",
+            "coverRole": "illustration"
+          },
+          {
+            "item": "ビストロワイングラス",
+            "kind": "product",
+            "sourceUrl": "https://m-amour.stores.jp/items?page=2",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "price": "1,760円（税込）",
+            "cover": "../images/観光地/recommend-illustrations/mamour-tableware.svg",
+            "coverRole": "illustration"
+          },
+          {
+            "item": "フルールドリス カトラリー（ケーキフォーク・ティースプーン）",
+            "kind": "product",
+            "sourceUrl": "https://m-amour.stores.jp/?category_id=60f3e5cd053624739cbd3217",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "price": "1,980円（税込）",
+            "cover": "../images/観光地/recommend-illustrations/mamour-appointment.svg",
+            "coverRole": "illustration"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ヴェルサイユローズゴブレット",
+            "zh": "凡尔赛玫瑰玻璃杯",
+            "en": "Versailles Rose goblet",
+            "ko": "베르사유 로즈 고블렛"
+          },
+          {
+            "ja": "ビストロワイングラス",
+            "zh": "Bistro葡萄酒杯",
+            "en": "Bistro wine glass",
+            "ko": "비스트로 와인잔"
+          },
+          {
+            "ja": "フルールドリス カトラリー（ケーキフォーク・ティースプーン）",
+            "zh": "百合花纹餐具（蛋糕叉/茶匙）",
+            "en": "Fleur-de-lis cake fork / teaspoon",
+            "ko": "플뢰르 드 리스 케이크 포크·티스푼"
+          }
+        ],
+        "recommendationReviewedAt": "2026-11-03",
+        "visitNotes": [
+          {
+            "text": "アポイント制なので事前連絡を",
+            "i18n": {
+              "ja": "アポイント制なので事前連絡を",
+              "zh": "预约制请提前联系",
+              "en": "Appointment system—contact ahead",
+              "ko": "아포인트제라 사전 연락"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 381,
+      "name": "上川口屋（かみかわぐちや）",
+      "changes": [
+        {
+          "menuIndex": 2,
+          "item": "ばら売りキャラメル",
+          "field": "img",
+          "before": "../images/料理/上川口屋（かみかわぐちや）_2_ばら売りキャラメル.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 2,
+          "item": "ばら売りキャラメル",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/上川口屋（かみかわぐちや）.jpg"
+        },
+        {
+          "menuIndex": 2,
+          "item": "ばら売りキャラメル",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        }
+      ],
+      "before": {
+        "name": "上川口屋（かみかわぐちや）",
+        "coord": [
+          35.721956,
+          139.713779
+        ],
+        "dist": "雑司が谷駅 徒歩3分",
+        "desc": "雑司が谷の鬼子母神堂境内にある歴史ある駄菓子屋。昔ながらの菓子が並ぶ。",
+        "tags": [
+          "all",
+          "shopping",
+          "history",
+          "sweets"
+        ],
+        "image": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+        "hours": "10:00～17:00／雨・雪・台風など悪天候の日は休業",
+        "name_i18n": {
+          "ja": "上川口屋（かみかわぐちや）",
+          "zh": "上川口屋",
+          "en": "Kamikawaguchiya",
+          "ko": "가미카와구치야"
+        },
+        "desc_i18n": {
+          "ja": "雑司が谷の鬼子母神堂境内にある歴史ある駄菓子屋。昔ながらの菓子が並ぶ。",
+          "zh": "位于杂司谷鬼子母神堂境内的老字号零食糖果店。",
+          "en": "Historic candy shop within the Kishimojin Hall grounds in Zoshigaya.",
+          "ko": "조시가야 기시모진도 경내에 있는 오래된 과자점."
+        },
+        "hours_i18n": {
+          "ja": "10:00～17:00／雨・雪・台風など悪天候の日は休業",
+          "zh": "10:00–17:00／雨雪、台风等恶劣天气休息",
+          "en": "10:00–17:00; closed in bad weather including rain, snow and typhoons",
+          "ko": "10:00~17:00／비·눈·태풍 등 악천후 시 휴무"
+        },
+        "address": "東京都豊島区雑司が谷3-15-20",
+        "menu": [
+          {
+            "item": "糸引き飴",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "きなこ飴",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ばら売りキャラメル",
+            "img": "../images/料理/上川口屋（かみかわぐちや）_2_ばら売りキャラメル.jpg"
+          },
+          {
+            "item": "ふうせんガム",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "糸引き飴",
+            "zh": "拉丝糖",
+            "en": "Itobiki candy",
+            "ko": "실타래엿"
+          },
+          {
+            "ja": "きなこ飴",
+            "zh": "黄豆粉糖",
+            "en": "Kinako candy",
+            "ko": "키나코엿"
+          },
+          {
+            "ja": "ばら売りキャラメル",
+            "zh": "散装焦糖",
+            "en": "Bulk caramel",
+            "ko": "낱개 캐러멜"
+          },
+          {
+            "ja": "ふうせんガム",
+            "zh": "气球口香糖",
+            "en": "Balloon gum",
+            "ko": "풍선껌"
+          }
+        ]
+      },
+      "after": {
+        "name": "上川口屋（かみかわぐちや）",
+        "coord": [
+          35.721956,
+          139.713779
+        ],
+        "dist": "雑司が谷駅 徒歩3分",
+        "desc": "雑司が谷の鬼子母神堂境内にある歴史ある駄菓子屋。昔ながらの菓子が並ぶ。",
+        "tags": [
+          "all",
+          "shopping",
+          "history",
+          "sweets"
+        ],
+        "image": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+        "hours": "10:00～17:00／雨・雪・台風など悪天候の日は休業",
+        "name_i18n": {
+          "ja": "上川口屋（かみかわぐちや）",
+          "zh": "上川口屋",
+          "en": "Kamikawaguchiya",
+          "ko": "가미카와구치야"
+        },
+        "desc_i18n": {
+          "ja": "雑司が谷の鬼子母神堂境内にある歴史ある駄菓子屋。昔ながらの菓子が並ぶ。",
+          "zh": "位于杂司谷鬼子母神堂境内的老字号零食糖果店。",
+          "en": "Historic candy shop within the Kishimojin Hall grounds in Zoshigaya.",
+          "ko": "조시가야 기시모진도 경내에 있는 오래된 과자점."
+        },
+        "hours_i18n": {
+          "ja": "10:00～17:00／雨・雪・台風など悪天候の日は休業",
+          "zh": "10:00–17:00／雨雪、台风等恶劣天气休息",
+          "en": "10:00–17:00; closed in bad weather including rain, snow and typhoons",
+          "ko": "10:00~17:00／비·눈·태풍 등 악천후 시 휴무"
+        },
+        "address": "東京都豊島区雑司が谷3-15-20",
+        "menu": [
+          {
+            "item": "糸引き飴",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "きなこ飴",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ばら売りキャラメル",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ふうせんガム",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "糸引き飴",
+            "zh": "拉丝糖",
+            "en": "Itobiki candy",
+            "ko": "실타래엿"
+          },
+          {
+            "ja": "きなこ飴",
+            "zh": "黄豆粉糖",
+            "en": "Kinako candy",
+            "ko": "키나코엿"
+          },
+          {
+            "ja": "ばら売りキャラメル",
+            "zh": "散装焦糖",
+            "en": "Bulk caramel",
+            "ko": "낱개 캐러멜"
+          },
+          {
+            "ja": "ふうせんガム",
+            "zh": "气球口香糖",
+            "en": "Balloon gum",
+            "ko": "풍선껌"
+          }
+        ]
+      },
+      "main": {
+        "name": "上川口屋（かみかわぐちや）",
+        "coord": [
+          35.721956,
+          139.713779
+        ],
+        "dist": "雑司が谷駅 徒歩3分",
+        "desc": "雑司が谷の鬼子母神門前に佇む創業約200年の駄菓子屋。昔ながらの菓子が並ぶ。",
+        "tags": [
+          "all",
+          "shopping",
+          "history",
+          "sweets"
+        ],
+        "image": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+        "hours": "10:00～17:00／雨天・台風等臨時休",
+        "fee": "10円〜",
+        "name_i18n": {
+          "ja": "上川口屋（かみかわぐちや）",
+          "zh": "上川口屋",
+          "en": "Kamikawaguchiya",
+          "ko": "가미카와구치야"
+        },
+        "desc_i18n": {
+          "ja": "雑司が谷の鬼子母神門前に佇む創業約200年の駄菓子屋。昔ながらの菓子が並ぶ。",
+          "zh": "杂司谷鬼子母神门前创业约200年的老铺零食店，摆满怀旧零食。",
+          "en": "A roughly 200-year-old candy shop by Kishimojin Temple in Zōshigaya, lined with old-school sweets.",
+          "ko": "조시가야 기시보진 앞 약 200년 된 옛날 과자 가게. 추억의 과자가 가득해요."
+        },
+        "hours_i18n": {
+          "ja": "10:00～17:00／雨天・台風等臨時休",
+          "zh": "10:00～17:00／雨天・台风等临时休息",
+          "en": "10:00–17:00 / Closed temporarily on rainy/typhoon days",
+          "ko": "10:00~17:00／우천·태풍 등 임시 휴무"
+        },
+        "fee_i18n": {
+          "ja": "10円〜",
+          "zh": "10日元〜",
+          "en": "from ¥10",
+          "ko": "10엔〜"
+        },
+        "address": "東京都豊島区雑司が谷3-15-20",
+        "menu": [
+          {
+            "item": "糸引き飴",
+            "price": "10円",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "きなこ飴",
+            "price": "10円",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ばら売りキャラメル",
+            "price": "10円",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ふうせんガム",
+            "price": "10円",
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "糸引き飴",
+            "zh": "拉丝糖",
+            "en": "Itobiki candy",
+            "ko": "실타래엿"
+          },
+          {
+            "ja": "きなこ飴",
+            "zh": "黄豆粉糖",
+            "en": "Kinako candy",
+            "ko": "키나코엿"
+          },
+          {
+            "ja": "ばら売りキャラメル",
+            "zh": "散装焦糖",
+            "en": "Bulk caramel",
+            "ko": "낱개 캐러멜"
+          },
+          {
+            "ja": "ふうせんガム",
+            "zh": "气球口香糖",
+            "en": "Balloon gum",
+            "ko": "풍선껌"
+          }
+        ]
+      }
+    },
+    {
+      "index": 395,
+      "name": "TEMARU OMUSUBI STAND",
+      "changes": [
+        {
+          "menuIndex": 3,
+          "item": "大人のわかめおむすび",
+          "field": "img",
+          "before": "../images/料理/TEMARU OMUSUBI STAND_3_大人のわかめおむすび.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 3,
+          "item": "大人のわかめおむすび",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/TEMARU OMUSUBI STAND.jpg"
+        },
+        {
+          "menuIndex": 3,
+          "item": "大人のわかめおむすび",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        }
+      ],
+      "before": {
+        "name": "TEMARU OMUSUBI STAND",
+        "coord": [
+          35.66371978698146,
+          139.868775726033
+        ],
+        "dist": "葛西駅 徒歩5分",
+        "desc": "葛西で話題のまぜごはんおむすびスタンド。テイクアウトを中心に人気を集める。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+        "hours": "11:00～17:00(売切次第終了)／日祝・土不定休",
+        "fee": "店頭価格は要確認",
+        "name_i18n": {
+          "ja": "TEMARU OMUSUBI STAND",
+          "zh": "TEMARU 饭团站",
+          "en": "TEMARU OMUSUBI STAND",
+          "ko": "테마루 오무스비 스탠드"
+        },
+        "desc_i18n": {
+          "ja": "葛西で話題のまぜごはんおむすびスタンド。テイクアウトを中心に人気を集める。",
+          "zh": "葛西热门的拌饭饭团外带店，主打外带而人气渐涨。",
+          "en": "A talked-about mixed-rice onigiri takeaway stand in Kasai, popular for its grab-and-go wraps.",
+          "ko": "카사이에서 화제인 철밥 삼각김밥 스탠드. 테이크아웃 중심으로 인기를 끌어요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～17:00(売切次第終了)／日祝・土不定休",
+          "zh": "11:00～17:00（售罄即止）／周日・节假日及周六不定期休息",
+          "en": "11:00–17:00 (closes when sold out) / Closed Sun/holidays, Sat irregular",
+          "ko": "11:00~17:00(매진 시 마감)／일·공휴일·토요일 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "店頭価格は要確認",
+          "zh": "门店售价待核实",
+          "en": "Confirm in-store prices",
+          "ko": "매장 가격 확인 필요"
+        },
+        "address": "東京都江戸川区中葛西5-18-14",
+        "menu": [
+          {
+            "item": "焼鮭とクリームチーズのマヨおむすび",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_0_焼鮭とクリームチーズのマヨおむすび.jpg"
+          },
+          {
+            "item": "韓国おむすびチュモッパ",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_1_韓国おむすびチュモッパ.jpg"
+          },
+          {
+            "item": "じゃこガーリック",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_2_じゃこガーリック.jpg"
+          },
+          {
+            "item": "大人のわかめおむすび",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_3_大人のわかめおむすび.jpg"
+          },
+          {
+            "item": "ツナマヨとかつお節の佃煮おむすび",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_4_ツナマヨとかつお節の佃煮おむすび.jpg"
+          },
+          {
+            "item": "緑茶（HOT/ICE）",
+            "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "焼鮭とクリームチーズのマヨおむすび",
+            "zh": "烤三文鱼奶油芝士蛋黄酱饭团",
+            "en": "Grilled salmon & cream cheese mayo onigiri",
+            "ko": "구운 연어 크림치즈 마요 주먹밥"
+          },
+          {
+            "ja": "韓国おむすびチュモッパ",
+            "zh": "韩式拌饭团",
+            "en": "Korean chumoppa",
+            "ko": "한국식 주먹밥 츄모빠"
+          },
+          {
+            "ja": "じゃこガーリック",
+            "zh": "小银鱼蒜香饭团",
+            "en": "Whitebait garlic",
+            "ko": "잔멸치 마늘"
+          },
+          {
+            "ja": "大人のわかめおむすび",
+            "zh": "海带饭团",
+            "en": "Wakame onigiri",
+            "ko": "미역 주먹밥"
+          },
+          {
+            "ja": "ツナマヨとかつお節の佃煮おむすび",
+            "zh": "金枪鱼蛋黄酱柴鱼佃煮饭团",
+            "en": "Tuna mayo & bonito tsukudani onigiri",
+            "ko": "참치마요 가쓰오부시 조림 주먹밥"
+          },
+          {
+            "ja": "緑茶（HOT/ICE）",
+            "zh": "绿茶（热/冰）",
+            "en": "Green tea (hot/iced)",
+            "ko": "녹차(핫/아이스)"
+          }
+        ]
+      },
+      "after": {
+        "name": "TEMARU OMUSUBI STAND",
+        "coord": [
+          35.66371978698146,
+          139.868775726033
+        ],
+        "dist": "葛西駅 徒歩5分",
+        "desc": "葛西で話題のまぜごはんおむすびスタンド。テイクアウトを中心に人気を集める。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+        "hours": "11:00～17:00(売切次第終了)／日祝・土不定休",
+        "fee": "店頭価格は要確認",
+        "name_i18n": {
+          "ja": "TEMARU OMUSUBI STAND",
+          "zh": "TEMARU 饭团站",
+          "en": "TEMARU OMUSUBI STAND",
+          "ko": "테마루 오무스비 스탠드"
+        },
+        "desc_i18n": {
+          "ja": "葛西で話題のまぜごはんおむすびスタンド。テイクアウトを中心に人気を集める。",
+          "zh": "葛西热门的拌饭饭团外带店，主打外带而人气渐涨。",
+          "en": "A talked-about mixed-rice onigiri takeaway stand in Kasai, popular for its grab-and-go wraps.",
+          "ko": "카사이에서 화제인 철밥 삼각김밥 스탠드. 테이크아웃 중심으로 인기를 끌어요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～17:00(売切次第終了)／日祝・土不定休",
+          "zh": "11:00～17:00（售罄即止）／周日・节假日及周六不定期休息",
+          "en": "11:00–17:00 (closes when sold out) / Closed Sun/holidays, Sat irregular",
+          "ko": "11:00~17:00(매진 시 마감)／일·공휴일·토요일 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "店頭価格は要確認",
+          "zh": "门店售价待核实",
+          "en": "Confirm in-store prices",
+          "ko": "매장 가격 확인 필요"
+        },
+        "address": "東京都江戸川区中葛西5-18-14",
+        "menu": [
+          {
+            "item": "焼鮭とクリームチーズのマヨおむすび",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_0_焼鮭とクリームチーズのマヨおむすび.jpg"
+          },
+          {
+            "item": "韓国おむすびチュモッパ",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_1_韓国おむすびチュモッパ.jpg"
+          },
+          {
+            "item": "じゃこガーリック",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_2_じゃこガーリック.jpg"
+          },
+          {
+            "item": "大人のわかめおむすび",
+            "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ツナマヨとかつお節の佃煮おむすび",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_4_ツナマヨとかつお節の佃煮おむすび.jpg"
+          },
+          {
+            "item": "緑茶（HOT/ICE）",
+            "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "焼鮭とクリームチーズのマヨおむすび",
+            "zh": "烤三文鱼奶油芝士蛋黄酱饭团",
+            "en": "Grilled salmon & cream cheese mayo onigiri",
+            "ko": "구운 연어 크림치즈 마요 주먹밥"
+          },
+          {
+            "ja": "韓国おむすびチュモッパ",
+            "zh": "韩式拌饭团",
+            "en": "Korean chumoppa",
+            "ko": "한국식 주먹밥 츄모빠"
+          },
+          {
+            "ja": "じゃこガーリック",
+            "zh": "小银鱼蒜香饭团",
+            "en": "Whitebait garlic",
+            "ko": "잔멸치 마늘"
+          },
+          {
+            "ja": "大人のわかめおむすび",
+            "zh": "海带饭团",
+            "en": "Wakame onigiri",
+            "ko": "미역 주먹밥"
+          },
+          {
+            "ja": "ツナマヨとかつお節の佃煮おむすび",
+            "zh": "金枪鱼蛋黄酱柴鱼佃煮饭团",
+            "en": "Tuna mayo & bonito tsukudani onigiri",
+            "ko": "참치마요 가쓰오부시 조림 주먹밥"
+          },
+          {
+            "ja": "緑茶（HOT/ICE）",
+            "zh": "绿茶（热/冰）",
+            "en": "Green tea (hot/iced)",
+            "ko": "녹차(핫/아이스)"
+          }
+        ]
+      },
+      "main": {
+        "name": "TEMARU OMUSUBI STAND",
+        "coord": [
+          35.66371978698146,
+          139.868775726033
+        ],
+        "dist": "葛西駅 徒歩5分",
+        "desc": "葛西で話題のまぜごはんおむすびスタンド。テイクアウトを中心に人気を集める。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+        "hours": "11:00～17:00(売切次第終了)／日祝・土不定休",
+        "fee": "店頭価格は要確認",
+        "name_i18n": {
+          "ja": "TEMARU OMUSUBI STAND",
+          "zh": "TEMARU 饭团站",
+          "en": "TEMARU OMUSUBI STAND",
+          "ko": "테마루 오무스비 스탠드"
+        },
+        "desc_i18n": {
+          "ja": "葛西で話題のまぜごはんおむすびスタンド。テイクアウトを中心に人気を集める。",
+          "zh": "葛西热门的拌饭饭团外带店，主打外带而人气渐涨。",
+          "en": "A talked-about mixed-rice onigiri takeaway stand in Kasai, popular for its grab-and-go wraps.",
+          "ko": "카사이에서 화제인 철밥 삼각김밥 스탠드. 테이크아웃 중심으로 인기를 끌어요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～17:00(売切次第終了)／日祝・土不定休",
+          "zh": "11:00～17:00（售罄即止）／周日・节假日及周六不定期休息",
+          "en": "11:00–17:00 (closes when sold out) / Closed Sun/holidays, Sat irregular",
+          "ko": "11:00~17:00(매진 시 마감)／일·공휴일·토요일 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "店頭価格は要確認",
+          "zh": "门店售价待核实",
+          "en": "Confirm in-store prices",
+          "ko": "매장 가격 확인 필요"
+        },
+        "address": "東京都江戸川区中葛西5-18-14",
+        "menu": [
+          {
+            "item": "焼鮭とクリームチーズのマヨおむすび",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_0_焼鮭とクリームチーズのマヨおむすび.jpg"
+          },
+          {
+            "item": "韓国おむすびチュモッパ",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_1_韓国おむすびチュモッパ.jpg"
+          },
+          {
+            "item": "じゃこガーリック",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_2_じゃこガーリック.jpg"
+          },
+          {
+            "item": "大人のわかめおむすび",
+            "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ツナマヨとかつお節の佃煮おむすび",
+            "img": "../images/料理/TEMARU OMUSUBI STAND_4_ツナマヨとかつお節の佃煮おむすび.jpg"
+          },
+          {
+            "item": "緑茶（HOT/ICE）",
+            "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "焼鮭とクリームチーズのマヨおむすび",
+            "zh": "烤三文鱼奶油芝士蛋黄酱饭团",
+            "en": "Grilled salmon & cream cheese mayo onigiri",
+            "ko": "구운 연어 크림치즈 마요 주먹밥"
+          },
+          {
+            "ja": "韓国おむすびチュモッパ",
+            "zh": "韩式拌饭团",
+            "en": "Korean chumoppa",
+            "ko": "한국식 주먹밥 츄모빠"
+          },
+          {
+            "ja": "じゃこガーリック",
+            "zh": "小银鱼蒜香饭团",
+            "en": "Whitebait garlic",
+            "ko": "잔멸치 마늘"
+          },
+          {
+            "ja": "大人のわかめおむすび",
+            "zh": "海带饭团",
+            "en": "Wakame onigiri",
+            "ko": "미역 주먹밥"
+          },
+          {
+            "ja": "ツナマヨとかつお節の佃煮おむすび",
+            "zh": "金枪鱼蛋黄酱柴鱼佃煮饭团",
+            "en": "Tuna mayo & bonito tsukudani onigiri",
+            "ko": "참치마요 가쓰오부시 조림 주먹밥"
+          },
+          {
+            "ja": "緑茶（HOT/ICE）",
+            "zh": "绿茶（热/冰）",
+            "en": "Green tea (hot/iced)",
+            "ko": "녹차(핫/아이스)"
+          }
+        ]
+      }
+    },
+    {
+      "index": 399,
+      "name": "キッチンフライパン",
+      "changes": [
+        {
+          "menuIndex": 1,
+          "item": "チキンソースカツ丼",
+          "field": "img",
+          "before": "../images/料理/キッチンフライパン_1_チキンソースカツ丼.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 1,
+          "item": "チキンソースカツ丼",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/キッチンフライパン.jpg"
+        },
+        {
+          "menuIndex": 1,
+          "item": "チキンソースカツ丼",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        },
+        {
+          "menuIndex": 2,
+          "item": "ロースソースカツ丼",
+          "field": "img",
+          "before": "../images/料理/キッチンフライパン_2_ロースソースカツ丼.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 2,
+          "item": "ロースソースカツ丼",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/キッチンフライパン.jpg"
+        },
+        {
+          "menuIndex": 2,
+          "item": "ロースソースカツ丼",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        },
+        {
+          "menuIndex": 4,
+          "item": "特大ロースソースカツ丼",
+          "field": "img",
+          "before": "../images/料理/キッチンフライパン_4_特大ロースソースカツ丼.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 4,
+          "item": "特大ロースソースカツ丼",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/キッチンフライパン.jpg"
+        },
+        {
+          "menuIndex": 4,
+          "item": "特大ロースソースカツ丼",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        }
+      ],
+      "before": {
+        "name": "キッチンフライパン",
+        "coord": [
+          35.74724,
+          139.80091
+        ],
+        "dist": "北千住駅西口から徒歩約7分",
+        "desc": "1978年創業、千住の胃袋を支えてきた洋食店。福島県会津美里町出身の店主・伊藤さんの実家は精肉店で、その目利きと仕込みの技術が活きるメニューが「会津ソースかつ丼」です。生パン粉を使った衣にデミグラスソースをベースにした特製ソースがたっぷり染み込んだかつは、驚くほどやわらかく、豚肉のうまみとソースのまろやかさがぴったり。千切りキャベツと合わせて、どんどんごはんが進みます。 会津ソースかつ丼のメニューはチキンやロースなど数種類あり、なかでも特大ロースは通常の2倍ほどの大きさ。「テレビ取材のために用意したのがきっかけで、特大ロースを出すようになったんですよ」と伊藤さん。数年前からは、2019年に閉店した伊藤さんの兄夫婦の店の味を引き継いだ「いとう食堂のソースかつ丼」も加わりました。ソースもパン粉も異なるので、食べ比べてみるのもおすすめです。 ※ 本ページの内容は、「ボリュームたっぷり！満腹グルメ」の記事を基に作成しております。 ※ この情報は、2024年11月15日時点のものです",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/キッチンフライパン.jpg",
+        "bestTime": "12:00～13:30LO・18:30～20:00LO（土曜・祝日は夜のみ）（定休日日曜）",
+        "hours": "12:00～13:30LO・18:30～20:00LO（土曜・祝日は夜のみ）（定休日日曜）",
+        "fee": "ソースカツ丼 1,100円〜",
+        "name_i18n": {
+          "ja": "キッチンフライパン",
+          "zh": "厨房平底锅",
+          "en": "Kitchen Frying Pan",
+          "ko": "키친 프라이팬"
+        },
+        "desc_i18n": {
+          "ja": "1978年創業、千住の胃袋を支えてきた洋食店。福島県会津美里町出身の店主・伊藤さんの実家は精肉店で、その目利きと仕込みの技術が活きるメニューが「会津ソースかつ丼」です。生パン粉を使った衣にデミグラスソースをベースにした特製ソースがたっぷり染み込んだかつは、驚くほどやわらかく、豚肉のうまみとソースのまろやかさがぴったり。千切りキャベツと合わせて、どんどんごはんが進みます。 会津ソースかつ丼のメニューはチキンやロースなど数種類あり、なかでも特大ロースは通常の2倍ほどの大きさ。「テレビ取材のために用意したのがきっかけで、特大ロースを出すようになったんですよ」と伊藤さん。数年前からは、2019年に閉店した伊藤さんの兄夫婦の店の味を引き継いだ「いとう食堂のソースかつ丼」も加わりました。ソースもパン粉も異なるので、食べ比べてみるのもおすすめです。 ※ 本ページの内容は、「ボリュームたっぷり！満腹グルメ」の記事を基に作成しております。 ※ この情報は、2024年11月15日時点のものです",
+          "zh": "1978年创业、一直支撑着千住人们胃口的西餐厅。店主伊藤出身福岛县会津美里町，老家是精肉店，那套挑肉眼光与备料技术孕育出的招牌正是\"会津酱汁猪排饭\"。生面包粉炸的衣，吸饱了以多蜜酱汁为基底的特制酱汁，猪排软嫩得惊人，猪肉的鲜味与酱汁的醇厚相得益彰。配上细切卷心菜，米饭根本停不下来。会津酱汁猪排饭有鸡肉、里脊等好几种，其中特大里脊是普通的两倍大。\"因为电视取材准备过一次，从此就开始卖特大里脊了\"，伊藤说。几年前起，还加入了继承2019年闭店的哥哥夫妇店铺味道的\"伊藤食堂酱汁猪排饭\"。酱汁和面包粉都不同，对比着吃也值得推荐。※本页内容基于《分量十足！饱腹美食》报道编撰。※信息截至2024年11月15日。",
+          "en": "A Western-style restaurant founded in 1978 that has long fueled Senju. Owner Ito hails from Aizumisato, Fukushima, where his family ran a butcher shop — and that eye for meat and technique of preparation gave birth to the signature \"Aizu sauce katsudon.\" Fresh breadcrumbs and a special demi-glace-based sauce soak into a cutlet so tender it's astonishing; the pork's umami and the sauce's mellow richness are a perfect match, and with shredded cabbage the rice disappears fast. The Aizu sauce katsudon comes in chicken and loin versions, the jumbo loin nearly twice the regular size. \"We made one for a TV shoot, and that's how the jumbo loin started,\" Ito laughs. A few years back he added the \"Ito Shokudo sauce katsudon,\" carrying on the taste of the shop his brother and sister-in-law closed in 2019. The sauce and crumbs differ, so comparing the two is a treat. ※Based on the article \"Packed with Volume! Full-Belly Food.\" ※As of November 15, 2024.",
+          "ko": "1978년 창업, 센주의 배를 받쳐 온 양식집이에요. 주인장 이토 씨는 후쿠시마현 아이즈미사토 출신으로 본가는 정육점. 그 고기 감별안과 손질 기술이 빛나는 메뉴가 '아이즈 소스 가츠동'이에요. 생빵가루 튀김옷에 데미그라스 소스 베이스의 특제 소스가 듬뿍 스며든 가츠는 놀라울 만큼 부드럽고 돼지고기 감칠맛과 소스의 부드러움이 딱 맞아요. 채 썬 양배추와 함께 밥이 술술 들어가요. 아이즈 소스 가츠동은 치킨, 로스 등 몇 종류가 있고 그중 특대 로스는 보통의 2배쯤 커요. \"TV 취재 때문에 준비한 게 계기가 돼서 특대 로스를 내게 됐어요\"라고 이토 씨. 몇 년 전부터는 2019년에 문을 닫은 이토 씨 형님 부부 가게의 맛을 이어받은 '이토 식당 소스 가츠동'도 추가됐어요. 소스도 빵가루도 달라서 비교해 먹는 것도 추천이에요. ※본 페이지 내용은 '볼륨 가득! 배부른 미식' 기사를 바탕으로 작성했어요. ※정보 기준일: 2024년 11월 15일."
+        },
+        "hours_i18n": {
+          "ja": "12:00～13:30LO・18:30～20:00LO（土曜・祝日は夜のみ）（定休日日曜）",
+          "zh": "12:00～13:30最后点单・18:30～20:00最后点单（周六、节假日仅晚间）（周日休息）",
+          "en": "12:00–13:30 L.O. & 18:30–20:00 L.O. (Sat/holidays evenings only) (Closed Sundays)",
+          "ko": "12:00~13:30 LO·18:30~20:00 LO(토·공휴일은 저녁만) (일요일 정기휴무)"
+        },
+        "fee_i18n": {
+          "ja": "ソースカツ丼 1,100円〜",
+          "zh": "酱汁炸猪排盖饭 1,100日元起",
+          "en": "Sauce katsudon from ¥1,100",
+          "ko": "소스 돈카츠덮밥 1,100엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "営業時間内",
+          "zh": "营业时间内",
+          "en": "During opening hours",
+          "ko": "영업시간 내"
+        },
+        "address": "東京都足立区千住1-23-18",
+        "menu": [
+          {
+            "item": "ミックスフライ定食",
+            "price": "1,000円",
+            "img": "../images/料理/キッチンフライパン_0_ミックスフライ定食.jpg"
+          },
+          {
+            "item": "チキンソースカツ丼",
+            "price": "1,100円",
+            "img": "../images/料理/キッチンフライパン_1_チキンソースカツ丼.jpg"
+          },
+          {
+            "item": "ロースソースカツ丼",
+            "price": "1,100円",
+            "img": "../images/料理/キッチンフライパン_2_ロースソースカツ丼.jpg"
+          },
+          {
+            "item": "ロースカツカレー",
+            "price": "1,300円",
+            "img": "../images/料理/キッチンフライパン_3_ロースカツカレー.jpg"
+          },
+          {
+            "item": "特大ロースソースカツ丼",
+            "price": "1,400円",
+            "img": "../images/料理/キッチンフライパン_4_特大ロースソースカツ丼.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ミックスフライ定食",
+            "zh": "综合炸物定食",
+            "en": "Mixed fry teishoku",
+            "ko": "믹스 프라이 정식"
+          },
+          {
+            "ja": "チキンソースカツ丼",
+            "zh": "鸡肉酱汁猪排盖饭",
+            "en": "Chicken sauce katsudon",
+            "ko": "치킨 소스 돈카츠덮밥"
+          },
+          {
+            "ja": "ロースソースカツ丼",
+            "zh": "里脊酱汁猪排盖饭",
+            "en": "Loin sauce katsudon",
+            "ko": "로스 소스 돈카츠덮밥"
+          },
+          {
+            "ja": "ロースカツカレー",
+            "zh": "里脊猪排咖喱",
+            "en": "Loin katsu curry",
+            "ko": "로스 카츠 카레"
+          },
+          {
+            "ja": "特大ロースソースカツ丼",
+            "zh": "特大里脊酱汁猪排盖饭",
+            "en": "Jumbo loin sauce katsudon",
+            "ko": "특대 로스 소스 돈카츠덮밥"
+          }
+        ]
+      },
+      "after": {
+        "name": "キッチンフライパン",
+        "coord": [
+          35.74724,
+          139.80091
+        ],
+        "dist": "北千住駅西口から徒歩約7分",
+        "desc": "1978年創業、千住の胃袋を支えてきた洋食店。福島県会津美里町出身の店主・伊藤さんの実家は精肉店で、その目利きと仕込みの技術が活きるメニューが「会津ソースかつ丼」です。生パン粉を使った衣にデミグラスソースをベースにした特製ソースがたっぷり染み込んだかつは、驚くほどやわらかく、豚肉のうまみとソースのまろやかさがぴったり。千切りキャベツと合わせて、どんどんごはんが進みます。 会津ソースかつ丼のメニューはチキンやロースなど数種類あり、なかでも特大ロースは通常の2倍ほどの大きさ。「テレビ取材のために用意したのがきっかけで、特大ロースを出すようになったんですよ」と伊藤さん。数年前からは、2019年に閉店した伊藤さんの兄夫婦の店の味を引き継いだ「いとう食堂のソースかつ丼」も加わりました。ソースもパン粉も異なるので、食べ比べてみるのもおすすめです。 ※ 本ページの内容は、「ボリュームたっぷり！満腹グルメ」の記事を基に作成しております。 ※ この情報は、2024年11月15日時点のものです",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/キッチンフライパン.jpg",
+        "bestTime": "12:00～13:30LO・18:30～20:00LO（土曜・祝日は夜のみ）（定休日日曜）",
+        "hours": "12:00～13:30LO・18:30～20:00LO（土曜・祝日は夜のみ）（定休日日曜）",
+        "fee": "ソースカツ丼 1,100円〜",
+        "name_i18n": {
+          "ja": "キッチンフライパン",
+          "zh": "厨房平底锅",
+          "en": "Kitchen Frying Pan",
+          "ko": "키친 프라이팬"
+        },
+        "desc_i18n": {
+          "ja": "1978年創業、千住の胃袋を支えてきた洋食店。福島県会津美里町出身の店主・伊藤さんの実家は精肉店で、その目利きと仕込みの技術が活きるメニューが「会津ソースかつ丼」です。生パン粉を使った衣にデミグラスソースをベースにした特製ソースがたっぷり染み込んだかつは、驚くほどやわらかく、豚肉のうまみとソースのまろやかさがぴったり。千切りキャベツと合わせて、どんどんごはんが進みます。 会津ソースかつ丼のメニューはチキンやロースなど数種類あり、なかでも特大ロースは通常の2倍ほどの大きさ。「テレビ取材のために用意したのがきっかけで、特大ロースを出すようになったんですよ」と伊藤さん。数年前からは、2019年に閉店した伊藤さんの兄夫婦の店の味を引き継いだ「いとう食堂のソースかつ丼」も加わりました。ソースもパン粉も異なるので、食べ比べてみるのもおすすめです。 ※ 本ページの内容は、「ボリュームたっぷり！満腹グルメ」の記事を基に作成しております。 ※ この情報は、2024年11月15日時点のものです",
+          "zh": "1978年创业、一直支撑着千住人们胃口的西餐厅。店主伊藤出身福岛县会津美里町，老家是精肉店，那套挑肉眼光与备料技术孕育出的招牌正是\"会津酱汁猪排饭\"。生面包粉炸的衣，吸饱了以多蜜酱汁为基底的特制酱汁，猪排软嫩得惊人，猪肉的鲜味与酱汁的醇厚相得益彰。配上细切卷心菜，米饭根本停不下来。会津酱汁猪排饭有鸡肉、里脊等好几种，其中特大里脊是普通的两倍大。\"因为电视取材准备过一次，从此就开始卖特大里脊了\"，伊藤说。几年前起，还加入了继承2019年闭店的哥哥夫妇店铺味道的\"伊藤食堂酱汁猪排饭\"。酱汁和面包粉都不同，对比着吃也值得推荐。※本页内容基于《分量十足！饱腹美食》报道编撰。※信息截至2024年11月15日。",
+          "en": "A Western-style restaurant founded in 1978 that has long fueled Senju. Owner Ito hails from Aizumisato, Fukushima, where his family ran a butcher shop — and that eye for meat and technique of preparation gave birth to the signature \"Aizu sauce katsudon.\" Fresh breadcrumbs and a special demi-glace-based sauce soak into a cutlet so tender it's astonishing; the pork's umami and the sauce's mellow richness are a perfect match, and with shredded cabbage the rice disappears fast. The Aizu sauce katsudon comes in chicken and loin versions, the jumbo loin nearly twice the regular size. \"We made one for a TV shoot, and that's how the jumbo loin started,\" Ito laughs. A few years back he added the \"Ito Shokudo sauce katsudon,\" carrying on the taste of the shop his brother and sister-in-law closed in 2019. The sauce and crumbs differ, so comparing the two is a treat. ※Based on the article \"Packed with Volume! Full-Belly Food.\" ※As of November 15, 2024.",
+          "ko": "1978년 창업, 센주의 배를 받쳐 온 양식집이에요. 주인장 이토 씨는 후쿠시마현 아이즈미사토 출신으로 본가는 정육점. 그 고기 감별안과 손질 기술이 빛나는 메뉴가 '아이즈 소스 가츠동'이에요. 생빵가루 튀김옷에 데미그라스 소스 베이스의 특제 소스가 듬뿍 스며든 가츠는 놀라울 만큼 부드럽고 돼지고기 감칠맛과 소스의 부드러움이 딱 맞아요. 채 썬 양배추와 함께 밥이 술술 들어가요. 아이즈 소스 가츠동은 치킨, 로스 등 몇 종류가 있고 그중 특대 로스는 보통의 2배쯤 커요. \"TV 취재 때문에 준비한 게 계기가 돼서 특대 로스를 내게 됐어요\"라고 이토 씨. 몇 년 전부터는 2019년에 문을 닫은 이토 씨 형님 부부 가게의 맛을 이어받은 '이토 식당 소스 가츠동'도 추가됐어요. 소스도 빵가루도 달라서 비교해 먹는 것도 추천이에요. ※본 페이지 내용은 '볼륨 가득! 배부른 미식' 기사를 바탕으로 작성했어요. ※정보 기준일: 2024년 11월 15일."
+        },
+        "hours_i18n": {
+          "ja": "12:00～13:30LO・18:30～20:00LO（土曜・祝日は夜のみ）（定休日日曜）",
+          "zh": "12:00～13:30最后点单・18:30～20:00最后点单（周六、节假日仅晚间）（周日休息）",
+          "en": "12:00–13:30 L.O. & 18:30–20:00 L.O. (Sat/holidays evenings only) (Closed Sundays)",
+          "ko": "12:00~13:30 LO·18:30~20:00 LO(토·공휴일은 저녁만) (일요일 정기휴무)"
+        },
+        "fee_i18n": {
+          "ja": "ソースカツ丼 1,100円〜",
+          "zh": "酱汁炸猪排盖饭 1,100日元起",
+          "en": "Sauce katsudon from ¥1,100",
+          "ko": "소스 돈카츠덮밥 1,100엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "営業時間内",
+          "zh": "营业时间内",
+          "en": "During opening hours",
+          "ko": "영업시간 내"
+        },
+        "address": "東京都足立区千住1-23-18",
+        "menu": [
+          {
+            "item": "ミックスフライ定食",
+            "price": "1,000円",
+            "img": "../images/料理/キッチンフライパン_0_ミックスフライ定食.jpg"
+          },
+          {
+            "item": "チキンソースカツ丼",
+            "price": "1,100円",
+            "cover": "../images/観光地/キッチンフライパン.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ロースソースカツ丼",
+            "price": "1,100円",
+            "cover": "../images/観光地/キッチンフライパン.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ロースカツカレー",
+            "price": "1,300円",
+            "img": "../images/料理/キッチンフライパン_3_ロースカツカレー.jpg"
+          },
+          {
+            "item": "特大ロースソースカツ丼",
+            "price": "1,400円",
+            "cover": "../images/観光地/キッチンフライパン.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ミックスフライ定食",
+            "zh": "综合炸物定食",
+            "en": "Mixed fry teishoku",
+            "ko": "믹스 프라이 정식"
+          },
+          {
+            "ja": "チキンソースカツ丼",
+            "zh": "鸡肉酱汁猪排盖饭",
+            "en": "Chicken sauce katsudon",
+            "ko": "치킨 소스 돈카츠덮밥"
+          },
+          {
+            "ja": "ロースソースカツ丼",
+            "zh": "里脊酱汁猪排盖饭",
+            "en": "Loin sauce katsudon",
+            "ko": "로스 소스 돈카츠덮밥"
+          },
+          {
+            "ja": "ロースカツカレー",
+            "zh": "里脊猪排咖喱",
+            "en": "Loin katsu curry",
+            "ko": "로스 카츠 카레"
+          },
+          {
+            "ja": "特大ロースソースカツ丼",
+            "zh": "特大里脊酱汁猪排盖饭",
+            "en": "Jumbo loin sauce katsudon",
+            "ko": "특대 로스 소스 돈카츠덮밥"
+          }
+        ]
+      },
+      "main": {
+        "name": "キッチンフライパン",
+        "coord": [
+          35.74724,
+          139.80091
+        ],
+        "dist": "北千住駅西口から徒歩約7分",
+        "desc": "1978年創業、千住の胃袋を支えてきた洋食店。福島県会津美里町出身の店主・伊藤さんの実家は精肉店で、その目利きと仕込みの技術が活きるメニューが「会津ソースかつ丼」です。生パン粉を使った衣にデミグラスソースをベースにした特製ソースがたっぷり染み込んだかつは、驚くほどやわらかく、豚肉のうまみとソースのまろやかさがぴったり。千切りキャベツと合わせて、どんどんごはんが進みます。 会津ソースかつ丼のメニューはチキンやロースなど数種類あり、なかでも特大ロースは通常の2倍ほどの大きさ。「テレビ取材のために用意したのがきっかけで、特大ロースを出すようになったんですよ」と伊藤さん。数年前からは、2019年に閉店した伊藤さんの兄夫婦の店の味を引き継いだ「いとう食堂のソースかつ丼」も加わりました。ソースもパン粉も異なるので、食べ比べてみるのもおすすめです。 ※ 本ページの内容は、「ボリュームたっぷり！満腹グルメ」の記事を基に作成しております。 ※ この情報は、2024年11月15日時点のものです",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/キッチンフライパン.jpg",
+        "bestTime": "12:00～13:30LO・18:30～20:00LO（土曜・祝日は夜のみ）（定休日日曜）",
+        "hours": "12:00～13:30LO・18:30～20:00LO（土曜・祝日は夜のみ）（定休日日曜）",
+        "fee": "ソースカツ丼 1,100円〜",
+        "name_i18n": {
+          "ja": "キッチンフライパン",
+          "zh": "厨房平底锅",
+          "en": "Kitchen Frying Pan",
+          "ko": "키친 프라이팬"
+        },
+        "desc_i18n": {
+          "ja": "1978年創業、千住の胃袋を支えてきた洋食店。福島県会津美里町出身の店主・伊藤さんの実家は精肉店で、その目利きと仕込みの技術が活きるメニューが「会津ソースかつ丼」です。生パン粉を使った衣にデミグラスソースをベースにした特製ソースがたっぷり染み込んだかつは、驚くほどやわらかく、豚肉のうまみとソースのまろやかさがぴったり。千切りキャベツと合わせて、どんどんごはんが進みます。 会津ソースかつ丼のメニューはチキンやロースなど数種類あり、なかでも特大ロースは通常の2倍ほどの大きさ。「テレビ取材のために用意したのがきっかけで、特大ロースを出すようになったんですよ」と伊藤さん。数年前からは、2019年に閉店した伊藤さんの兄夫婦の店の味を引き継いだ「いとう食堂のソースかつ丼」も加わりました。ソースもパン粉も異なるので、食べ比べてみるのもおすすめです。 ※ 本ページの内容は、「ボリュームたっぷり！満腹グルメ」の記事を基に作成しております。 ※ この情報は、2024年11月15日時点のものです",
+          "zh": "1978年创业、一直支撑着千住人们胃口的西餐厅。店主伊藤出身福岛县会津美里町，老家是精肉店，那套挑肉眼光与备料技术孕育出的招牌正是\"会津酱汁猪排饭\"。生面包粉炸的衣，吸饱了以多蜜酱汁为基底的特制酱汁，猪排软嫩得惊人，猪肉的鲜味与酱汁的醇厚相得益彰。配上细切卷心菜，米饭根本停不下来。会津酱汁猪排饭有鸡肉、里脊等好几种，其中特大里脊是普通的两倍大。\"因为电视取材准备过一次，从此就开始卖特大里脊了\"，伊藤说。几年前起，还加入了继承2019年闭店的哥哥夫妇店铺味道的\"伊藤食堂酱汁猪排饭\"。酱汁和面包粉都不同，对比着吃也值得推荐。※本页内容基于《分量十足！饱腹美食》报道编撰。※信息截至2024年11月15日。",
+          "en": "A Western-style restaurant founded in 1978 that has long fueled Senju. Owner Ito hails from Aizumisato, Fukushima, where his family ran a butcher shop — and that eye for meat and technique of preparation gave birth to the signature \"Aizu sauce katsudon.\" Fresh breadcrumbs and a special demi-glace-based sauce soak into a cutlet so tender it's astonishing; the pork's umami and the sauce's mellow richness are a perfect match, and with shredded cabbage the rice disappears fast. The Aizu sauce katsudon comes in chicken and loin versions, the jumbo loin nearly twice the regular size. \"We made one for a TV shoot, and that's how the jumbo loin started,\" Ito laughs. A few years back he added the \"Ito Shokudo sauce katsudon,\" carrying on the taste of the shop his brother and sister-in-law closed in 2019. The sauce and crumbs differ, so comparing the two is a treat. ※Based on the article \"Packed with Volume! Full-Belly Food.\" ※As of November 15, 2024.",
+          "ko": "1978년 창업, 센주의 배를 받쳐 온 양식집이에요. 주인장 이토 씨는 후쿠시마현 아이즈미사토 출신으로 본가는 정육점. 그 고기 감별안과 손질 기술이 빛나는 메뉴가 '아이즈 소스 가츠동'이에요. 생빵가루 튀김옷에 데미그라스 소스 베이스의 특제 소스가 듬뿍 스며든 가츠는 놀라울 만큼 부드럽고 돼지고기 감칠맛과 소스의 부드러움이 딱 맞아요. 채 썬 양배추와 함께 밥이 술술 들어가요. 아이즈 소스 가츠동은 치킨, 로스 등 몇 종류가 있고 그중 특대 로스는 보통의 2배쯤 커요. \"TV 취재 때문에 준비한 게 계기가 돼서 특대 로스를 내게 됐어요\"라고 이토 씨. 몇 년 전부터는 2019년에 문을 닫은 이토 씨 형님 부부 가게의 맛을 이어받은 '이토 식당 소스 가츠동'도 추가됐어요. 소스도 빵가루도 달라서 비교해 먹는 것도 추천이에요. ※본 페이지 내용은 '볼륨 가득! 배부른 미식' 기사를 바탕으로 작성했어요. ※정보 기준일: 2024년 11월 15일."
+        },
+        "hours_i18n": {
+          "ja": "12:00～13:30LO・18:30～20:00LO（土曜・祝日は夜のみ）（定休日日曜）",
+          "zh": "12:00～13:30最后点单・18:30～20:00最后点单（周六、节假日仅晚间）（周日休息）",
+          "en": "12:00–13:30 L.O. & 18:30–20:00 L.O. (Sat/holidays evenings only) (Closed Sundays)",
+          "ko": "12:00~13:30 LO·18:30~20:00 LO(토·공휴일은 저녁만) (일요일 정기휴무)"
+        },
+        "fee_i18n": {
+          "ja": "ソースカツ丼 1,100円〜",
+          "zh": "酱汁炸猪排盖饭 1,100日元起",
+          "en": "Sauce katsudon from ¥1,100",
+          "ko": "소스 돈카츠덮밥 1,100엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "営業時間内",
+          "zh": "营业时间内",
+          "en": "During opening hours",
+          "ko": "영업시간 내"
+        },
+        "address": "東京都足立区千住1-23-18",
+        "menu": [
+          {
+            "item": "ミックスフライ定食",
+            "price": "1,000円",
+            "img": "../images/料理/キッチンフライパン_0_ミックスフライ定食.jpg"
+          },
+          {
+            "item": "チキンソースカツ丼",
+            "price": "1,100円",
+            "cover": "../images/観光地/キッチンフライパン.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ロースソースカツ丼",
+            "price": "1,100円",
+            "cover": "../images/観光地/キッチンフライパン.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ロースカツカレー",
+            "price": "1,300円",
+            "img": "../images/料理/キッチンフライパン_3_ロースカツカレー.jpg"
+          },
+          {
+            "item": "特大ロースソースカツ丼",
+            "price": "1,400円",
+            "cover": "../images/観光地/キッチンフライパン.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ミックスフライ定食",
+            "zh": "综合炸物定食",
+            "en": "Mixed fry teishoku",
+            "ko": "믹스 프라이 정식"
+          },
+          {
+            "ja": "チキンソースカツ丼",
+            "zh": "鸡肉酱汁猪排盖饭",
+            "en": "Chicken sauce katsudon",
+            "ko": "치킨 소스 돈카츠덮밥"
+          },
+          {
+            "ja": "ロースソースカツ丼",
+            "zh": "里脊酱汁猪排盖饭",
+            "en": "Loin sauce katsudon",
+            "ko": "로스 소스 돈카츠덮밥"
+          },
+          {
+            "ja": "ロースカツカレー",
+            "zh": "里脊猪排咖喱",
+            "en": "Loin katsu curry",
+            "ko": "로스 카츠 카레"
+          },
+          {
+            "ja": "特大ロースソースカツ丼",
+            "zh": "特大里脊酱汁猪排盖饭",
+            "en": "Jumbo loin sauce katsudon",
+            "ko": "특대 로스 소스 돈카츠덮밥"
+          }
+        ]
+      }
+    },
+    {
+      "index": 447,
+      "name": "下町グルメ食堂 勝めし屋",
+      "changes": [
+        {
+          "menuIndex": 4,
+          "item": "ロースカツ定食",
+          "field": "img",
+          "before": "../images/料理/下町グルメ食堂 勝めし屋_4_ロースカツ定食.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 4,
+          "item": "ロースカツ定食",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/下町グルメ食堂 勝めし屋.jpg"
+        },
+        {
+          "menuIndex": 4,
+          "item": "ロースカツ定食",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        }
+      ],
+      "before": {
+        "name": "下町グルメ食堂 勝めし屋",
+        "coord": [
+          35.7498422,
+          139.797978
+        ],
+        "dist": "北千住駅4番出口 徒歩約9分",
+        "desc": "北千住の定食店。豚肉と玉ねぎを炒めたじゃんじゃん焼きと唐揚げを組み合わせたじゃんから定食が名物。弁当や単品の持ち帰りにも対応する。掲載商品や価格は店舗に確認。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+        "hours": "平日10:30～15:00（LO14:45）・17:00～22:00（LO21:45）、土日祝10:30～22:00（LO21:45）、定休日なし",
+        "name_i18n": {
+          "ja": "下町グルメ食堂 勝めし屋",
+          "zh": "下町美食食堂 胜盖饭屋",
+          "en": "Katsumeshiya",
+          "ko": "가츠메시야"
+        },
+        "desc_i18n": {
+          "ja": "北千住の定食店。豚肉と玉ねぎを炒めたじゃんじゃん焼きと唐揚げを組み合わせたじゃんから定食が名物。弁当や単品の持ち帰りにも対応する。掲載商品や価格は店舗に確認。",
+          "zh": "北千住的定食店，特色是猪肉洋葱炒制的酱酱烧与炸鸡组合的定食，也提供便当及单品外带。所列商品及价格请向店家确认。",
+          "en": "A set-meal restaurant in Kitasenju known for jankara, combining stir-fried pork and onions with fried chicken. Bento and individual takeaway dishes are available. Confirm listed items and prices with the restaurant.",
+          "ko": "기타센주의 정식 식당. 돼지고기와 양파를 볶은 잔잔구이와 닭튀김을 함께 내는 잔카라 정식이 대표 메뉴다. 도시락과 단품 포장도 가능하며 상품과 가격은 매장에 확인."
+        },
+        "hours_i18n": {
+          "ja": "平日10:30～15:00（LO14:45）・17:00～22:00（LO21:45）、土日祝10:30～22:00（LO21:45）、定休日なし",
+          "zh": "平日10:30–15:00（最后点餐14:45）、17:00–22:00（21:45）；周末及节假日10:30–22:00（21:45），无固定休息日",
+          "en": "Weekdays 10:30–15:00 (LO 14:45), 17:00–22:00 (LO 21:45); weekends and holidays 10:30–22:00 (LO 21:45); no regular closing day.",
+          "ko": "평일 10:30~15:00(LO14:45), 17:00~22:00(LO21:45), 주말·공휴일 10:30~22:00(LO21:45), 정기 휴무 없음"
+        },
+        "address": "東京都足立区千住中居町28-1",
+        "menu": [
+          {
+            "item": "ライスカレー",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_0_ライスカレー.jpg"
+          },
+          {
+            "item": "じゃんじゃん定食",
+            "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "豚キムチ定食",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_2_豚キムチ定食.jpg"
+          },
+          {
+            "item": "肉ひつまぶし定食",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_3_肉ひつまぶし定食.jpg"
+          },
+          {
+            "item": "ロースカツ定食",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_4_ロースカツ定食.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ライスカレー",
+            "zh": "日式咖喱饭",
+            "en": "Rice curry",
+            "ko": "라이스 카레"
+          },
+          {
+            "ja": "じゃんじゃん定食",
+            "zh": "酱酱烧定食（炒猪肉洋葱）",
+            "en": "Janjan set meal (stir-fried pork and onions)",
+            "ko": "잔잔 정식(돼지고기·양파 볶음)"
+          },
+          {
+            "ja": "豚キムチ定食",
+            "zh": "猪肉泡菜定食",
+            "en": "Pork kimchi teishoku",
+            "ko": "돼지김치 정식"
+          },
+          {
+            "ja": "肉ひつまぶし定食",
+            "zh": "肉碎拌饭定食",
+            "en": "Niku hitsumabushi teishoku",
+            "ko": "고기 히츠마부시 정식"
+          },
+          {
+            "ja": "ロースカツ定食",
+            "zh": "炸猪里脊定食",
+            "en": "Roast katsu teishoku",
+            "ko": "로스카츠 정식"
+          }
+        ]
+      },
+      "after": {
+        "name": "下町グルメ食堂 勝めし屋",
+        "coord": [
+          35.7498422,
+          139.797978
+        ],
+        "dist": "北千住駅4番出口 徒歩約9分",
+        "desc": "北千住の定食店。豚肉と玉ねぎを炒めたじゃんじゃん焼きと唐揚げを組み合わせたじゃんから定食が名物。弁当や単品の持ち帰りにも対応する。掲載商品や価格は店舗に確認。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+        "hours": "平日10:30～15:00（LO14:45）・17:00～22:00（LO21:45）、土日祝10:30～22:00（LO21:45）、定休日なし",
+        "name_i18n": {
+          "ja": "下町グルメ食堂 勝めし屋",
+          "zh": "下町美食食堂 胜盖饭屋",
+          "en": "Katsumeshiya",
+          "ko": "가츠메시야"
+        },
+        "desc_i18n": {
+          "ja": "北千住の定食店。豚肉と玉ねぎを炒めたじゃんじゃん焼きと唐揚げを組み合わせたじゃんから定食が名物。弁当や単品の持ち帰りにも対応する。掲載商品や価格は店舗に確認。",
+          "zh": "北千住的定食店，特色是猪肉洋葱炒制的酱酱烧与炸鸡组合的定食，也提供便当及单品外带。所列商品及价格请向店家确认。",
+          "en": "A set-meal restaurant in Kitasenju known for jankara, combining stir-fried pork and onions with fried chicken. Bento and individual takeaway dishes are available. Confirm listed items and prices with the restaurant.",
+          "ko": "기타센주의 정식 식당. 돼지고기와 양파를 볶은 잔잔구이와 닭튀김을 함께 내는 잔카라 정식이 대표 메뉴다. 도시락과 단품 포장도 가능하며 상품과 가격은 매장에 확인."
+        },
+        "hours_i18n": {
+          "ja": "平日10:30～15:00（LO14:45）・17:00～22:00（LO21:45）、土日祝10:30～22:00（LO21:45）、定休日なし",
+          "zh": "平日10:30–15:00（最后点餐14:45）、17:00–22:00（21:45）；周末及节假日10:30–22:00（21:45），无固定休息日",
+          "en": "Weekdays 10:30–15:00 (LO 14:45), 17:00–22:00 (LO 21:45); weekends and holidays 10:30–22:00 (LO 21:45); no regular closing day.",
+          "ko": "평일 10:30~15:00(LO14:45), 17:00~22:00(LO21:45), 주말·공휴일 10:30~22:00(LO21:45), 정기 휴무 없음"
+        },
+        "address": "東京都足立区千住中居町28-1",
+        "menu": [
+          {
+            "item": "ライスカレー",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_0_ライスカレー.jpg"
+          },
+          {
+            "item": "じゃんじゃん定食",
+            "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "豚キムチ定食",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_2_豚キムチ定食.jpg"
+          },
+          {
+            "item": "肉ひつまぶし定食",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_3_肉ひつまぶし定食.jpg"
+          },
+          {
+            "item": "ロースカツ定食",
+            "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ライスカレー",
+            "zh": "日式咖喱饭",
+            "en": "Rice curry",
+            "ko": "라이스 카레"
+          },
+          {
+            "ja": "じゃんじゃん定食",
+            "zh": "酱酱烧定食（炒猪肉洋葱）",
+            "en": "Janjan set meal (stir-fried pork and onions)",
+            "ko": "잔잔 정식(돼지고기·양파 볶음)"
+          },
+          {
+            "ja": "豚キムチ定食",
+            "zh": "猪肉泡菜定食",
+            "en": "Pork kimchi teishoku",
+            "ko": "돼지김치 정식"
+          },
+          {
+            "ja": "肉ひつまぶし定食",
+            "zh": "肉碎拌饭定食",
+            "en": "Niku hitsumabushi teishoku",
+            "ko": "고기 히츠마부시 정식"
+          },
+          {
+            "ja": "ロースカツ定食",
+            "zh": "炸猪里脊定食",
+            "en": "Roast katsu teishoku",
+            "ko": "로스카츠 정식"
+          }
+        ]
+      },
+      "main": {
+        "name": "下町グルメ食堂 勝めし屋",
+        "coord": [
+          35.7498422,
+          139.797978
+        ],
+        "dist": "ＪＲ常磐線ほか北千住駅西口から徒歩約8分",
+        "desc": "2018年にオープンした、からあげやタンメン、もつ鍋などの定食がそろう食堂。さまざまな飲食店に携わってきた代表取締役の関根 勝さんが、自宅と同じ町内で開業しました。名物の「じゃんから定食」は、特製のタレで豚肉と玉ねぎを炒めたじゃんじゃん焼きと旨塩仕立ての大きなからあげがセットになった、大満足の一品。香りだけでもおなかが空いてくるほどです。からあげは旨塩味のほか、＋100円で韓国風味やネギ塩味、おろしポン酢味などに変更も可能です。関根さん曰く「こだわらないことにこだわること」がコンセプト。「いろんな角度からものを捉えて柔軟に対応しています。料理は、基本的なことですが新鮮で安心安全な食材を使い、あたりまえのことにもひとつひとつ確実に丁寧に向き合っていますね」。さくっと一杯飲んだり、お弁当や単品を持ち帰りしたりも可能。毎日のランチや夕食にはもちろん、日常的に重宝しそうなお店です。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+        "hours": "10:30～22:00",
+        "fee": "定食 580円〜",
+        "name_i18n": {
+          "ja": "下町グルメ食堂 勝めし屋",
+          "zh": "下町美食食堂 胜盖饭屋",
+          "en": "Katsumeshiya",
+          "ko": "가츠메시야"
+        },
+        "desc_i18n": {
+          "ja": "2018年にオープンした、からあげやタンメン、もつ鍋などの定食がそろう食堂。さまざまな飲食店に携わってきた代表取締役の関根 勝さんが、自宅と同じ町内で開業しました。名物の「じゃんから定食」は、特製のタレで豚肉と玉ねぎを炒めたじゃんじゃん焼きと旨塩仕立ての大きなからあげがセットになった、大満足の一品。香りだけでもおなかが空いてくるほどです。からあげは旨塩味のほか、＋100円で韓国風味やネギ塩味、おろしポン酢味などに変更も可能です。関根さん曰く「こだわらないことにこだわること」がコンセプト。「いろんな角度からものを捉えて柔軟に対応しています。料理は、基本的なことですが新鮮で安心安全な食材を使い、あたりまえのことにもひとつひとつ確実に丁寧に向き合っていますね」。さくっと一杯飲んだり、お弁当や単品を持ち帰りしたりも可能。毎日のランチや夕食にはもちろん、日常的に重宝しそうなお店です。",
+          "zh": "2018年开业、提供炸鸡、汤面、牛杂锅等定食的食堂。参与过各种餐饮店的董事长关根胜在自家同一条街区内开业。名物\"じゃんから定食\"是特制酱汁炒猪肉洋葱的\"じゃんじゃん焼き\"配以咸味酱汁调味的超大炸鸡，一份就让人大满足，光闻到香气就饿了。炸鸡除了咸味，+100日元还能换成韩式风味、葱盐味、萝卜泥柚子醋味等。关根说，理念是\"对不讲究这件事本身很讲究\"。\"从各种角度看待事物、灵活应对。料理方面，用新鲜安心的食材是基本，理所当然的事情也会一件一件认真对待\"。可以站着喝一杯，也可以打包便当和单品。作为每天午餐晚餐自不必说，是会日常用起来很顺手的店。",
+          "en": "A shokudo opened in 2018 serving karaage, tanmen and motsu-nabe set meals. President Sekine Masaru, who has worked across many restaurants, opened it in the same neighborhood as his home. The signature \"jankara set\" pairs \"janjan-yaki\" (pork and onion stir-fried in a special sauce) with a jumbo umashio karaage — one deeply satisfying plate; the aroma alone makes you hungry. Beyond the umashio version, the karaage can be swapped for +¥100 to Korean-style, negi-shio or grated-daikon ponzu. Sekine's concept: \"obsess over not obsessing.\" \"We see things from every angle and respond flexibly. On the cooking side, fresh, safe ingredients are the basics — we meet even the obvious tasks one by one, carefully and reliably.\" Drop in for a quick drink, or take out a bento or a single item. Handy for everyday lunches and dinners alike.",
+          "ko": "2018년에 오픈한 가라아게, 탄멘, 모츠나베 등 정식이 갖춰진 식당이에요. 여러 음식점에 몸담아 온 대표이사 세키네 마사루 씨가 자택과 같은 동네에 오픈했어요. 명물 '잔카라 정식'은 특제 소스에 돼지고기와 양파를 볶은 잔잔구이에 맛소금 양념의 큰 가라아게가 세트로 나오는 대만족 한 접시. 향기만으로도 배가 고파질 정도예요. 가라아게는 맛소금 외에도 +100엔으로 한국식, 파소금, 간 무 폰즈 등으로 변경 가능해요. 세키네 씨 말로는 \"집착하지 않는 것에 집착하는 것\"이 콘셉트. \"여러 각도에서 사물을 바라보고 유연하게 대응하고 있어요. 요리는 기본적인 것이지만 신선하고 안심되는 식자재를 쓰고, 당연한 일도 하나하나 확실하고 정성스럽게 대하고 있어요.\" 가볍게 한잔하거나 도시락이나 단품을 포장해 갈 수도 있어요. 매일의 점심과 저녁은 물론 일상적으로 유용할 가게예요."
+        },
+        "hours_i18n": {
+          "ja": "10:30～22:00",
+          "zh": "10:30～22:00",
+          "en": "10:30～22:00",
+          "ko": "10:30～22:00"
+        },
+        "fee_i18n": {
+          "ja": "定食 580円〜",
+          "zh": "定食 580日元起",
+          "en": "Set meals from ¥580",
+          "ko": "정식 580엔~"
+        },
+        "address": "東京都足立区千住中居町28-1",
+        "menu": [
+          {
+            "item": "ライスカレー",
+            "price": "580円",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_0_ライスカレー.jpg"
+          },
+          {
+            "item": "じゃんじゃん定食",
+            "price": "680円",
+            "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "豚キムチ定食",
+            "price": "850円",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_2_豚キムチ定食.jpg"
+          },
+          {
+            "item": "肉ひつまぶし定食",
+            "price": "980円",
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_3_肉ひつまぶし定食.jpg"
+          },
+          {
+            "item": "ロースカツ定食",
+            "price": "1,080円",
+            "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ライスカレー",
+            "zh": "日式咖喱饭",
+            "en": "Rice curry",
+            "ko": "라이스 카레"
+          },
+          {
+            "ja": "じゃんじゃん定食",
+            "zh": "酱酱定食（甜辣猪五花盖饭）",
+            "en": "Janjan teishoku (pork bowl)",
+            "ko": "잔잔 정식"
+          },
+          {
+            "ja": "豚キムチ定食",
+            "zh": "猪肉泡菜定食",
+            "en": "Pork kimchi teishoku",
+            "ko": "돼지김치 정식"
+          },
+          {
+            "ja": "肉ひつまぶし定食",
+            "zh": "肉碎拌饭定食",
+            "en": "Niku hitsumabushi teishoku",
+            "ko": "고기 히츠마부시 정식"
+          },
+          {
+            "ja": "ロースカツ定食",
+            "zh": "炸猪里脊定食",
+            "en": "Roast katsu teishoku",
+            "ko": "로스카츠 정식"
+          }
+        ]
+      }
+    },
+    {
+      "index": 464,
+      "name": "ジャギ飯店",
+      "changes": [
+        {
+          "menuIndex": 2,
+          "item": "究極のノーマル炒飯",
+          "field": "img",
+          "before": "../images/料理/ジャギ飯店_3_元祖ジャギ炒飯.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 2,
+          "item": "究極のノーマル炒飯",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/ジャギ飯店.jpg"
+        },
+        {
+          "menuIndex": 2,
+          "item": "究極のノーマル炒飯",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        },
+        {
+          "menuIndex": 3,
+          "item": "金玉黒炒飯",
+          "field": "img",
+          "before": "../images/料理/ジャギ飯店_4_金玉黒炒飯.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 3,
+          "item": "金玉黒炒飯",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/ジャギ飯店.jpg"
+        },
+        {
+          "menuIndex": 3,
+          "item": "金玉黒炒飯",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        },
+        {
+          "field": "fee",
+          "before": null,
+          "after": "予算3,000～3,999円程度（店舗掲載情報）"
+        },
+        {
+          "field": "fee_i18n",
+          "before": null,
+          "after": {
+            "ja": "予算3,000～3,999円程度（店舗掲載情報）",
+            "zh": "预算约3000–3999日元（店家刊载）",
+            "en": "Approx. ¥3,000–3,999 per person (listed budget)",
+            "ko": "예산 약 3,000~3,999엔(매장 게재 정보)"
+          }
+        }
+      ],
+      "before": {
+        "name": "ジャギ飯店",
+        "coord": [
+          35.74804,
+          139.80399
+        ],
+        "dist": "北千住駅西口から徒歩約3分",
+        "desc": "北千住駅西口近くの中華居酒屋。焼餃子や水餃子、炒飯などを提供。店の案内では20歳未満は同伴者を含め入店不可。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/ジャギ飯店.jpg",
+        "hours": "16:30～23:30（料理LO22:15、ドリンクLO23:00）、金曜・土曜・祝前日16:30～24:00（料理ＬＯ22:45、ドリンクＬＯ23:30）",
+        "name_i18n": {
+          "ja": "ジャギ飯店",
+          "zh": "邪気饭店",
+          "en": "Jagi Hanten",
+          "ko": "자기 한텐"
+        },
+        "desc_i18n": {
+          "ja": "北千住駅西口近くの中華居酒屋。焼餃子や水餃子、炒飯などを提供。店の案内では20歳未満は同伴者を含め入店不可。",
+          "zh": "北千住站西口附近的中式居酒屋，提供煎饺、水饺及炒饭等。店家注明未满20岁者（包括同行者）不得入内。",
+          "en": "A Chinese-style izakaya near Kita-senju Station west exit serving dumplings and fried rice. The venue states that guests under 20, including accompanying guests, cannot enter.",
+          "ko": "기타센주역 서쪽 출구 인근의 중식 이자카야로 군만두, 물만두, 볶음밥 등을 제공한다. 매장 안내에 따르면 동반자를 포함해 20세 미만은 입장할 수 없다."
+        },
+        "hours_i18n": {
+          "ja": "16:30～23:30（料理LO22:15、ドリンクLO23:00）、金曜・土曜・祝前日16:30～24:00（料理ＬＯ22:45、ドリンクＬＯ23:30）",
+          "zh": "16:30～23:30（餐食最后点单22:15、饮品最后点单23:00）、周五六・节假日前日16:30～24:00（餐食最后点单22:45、饮品最后点单23:30）",
+          "en": "16:30–23:30 (food L.O. 22:15, drinks L.O. 23:00); Fri/Sat/day before holiday 16:30–24:00 (food L.O. 22:45, drinks L.O. 23:30)",
+          "ko": "16:30~23:30(푸드 LO 22:15, 드링크 LO 23:00), 금·토·공휴일 전날 16:30~24:00(푸드 LO 22:45, 드링크 LO 23:30)"
+        },
+        "address": "東京都足立区千住1-39-8 ときわビル3F",
+        "menu": [
+          {
+            "item": "無骨な町中華の焼餃子4個",
+            "price": "660円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ロールレタス水餃子2個",
+            "price": "660円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "究極のノーマル炒飯",
+            "price": "957円",
+            "img": "../images/料理/ジャギ飯店_3_元祖ジャギ炒飯.jpg",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "金玉黒炒飯",
+            "price": "1,089円",
+            "img": "../images/料理/ジャギ飯店_4_金玉黒炒飯.jpg",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ジャギ台湾",
+            "price": "1,265円",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "超ゴマ団子2個",
+            "price": "385円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "中華爛漫コース（2時間飲み放題・3名以上）",
+            "price": "6,000円",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://www.hotpepper.jp/strJ004558450/course/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "無骨な町中華の焼餃子4個",
+            "zh": "中式煎饺（4个）",
+            "en": "Pan-fried gyoza (4 pieces)",
+            "ko": "군만두 4개"
+          },
+          {
+            "ja": "ロールレタス水餃子2個",
+            "zh": "生菜包水饺（2个）",
+            "en": "Lettuce-wrapped boiled gyoza (2 pieces)",
+            "ko": "상추로 감싼 물만두 2개"
+          },
+          {
+            "ja": "究極のノーマル炒飯",
+            "zh": "经典炒饭",
+            "en": "Classic fried rice",
+            "ko": "기본 볶음밥"
+          },
+          {
+            "ja": "金玉黒炒飯",
+            "zh": "蛋黄黑炒饭",
+            "en": "Black fried rice with egg yolk",
+            "ko": "달걀노른자를 올린 검은 볶음밥"
+          },
+          {
+            "ja": "ジャギ台湾",
+            "zh": "JAGI台湾拌面",
+            "en": "Jagi Taiwan noodles",
+            "ko": "자기 대만 비빔면"
+          },
+          {
+            "ja": "超ゴマ団子2個",
+            "zh": "芝麻团子（2个）",
+            "en": "Sesame dumplings (2 pieces)",
+            "ko": "참깨 경단 2개"
+          },
+          {
+            "ja": "中華爛漫コース（2時間飲み放題・3名以上）",
+            "zh": "中华烂漫套餐（2小时畅饮，至少3人）",
+            "en": "Chinese course (2-hour drinks package, minimum 3 guests)",
+            "ko": "중화 난만 코스(2시간 음료 무제한, 3명 이상)"
+          }
+        ],
+        "recommendationReviewedAt": "2026-12-05"
+      },
+      "after": {
+        "name": "ジャギ飯店",
+        "coord": [
+          35.74804,
+          139.80399
+        ],
+        "dist": "北千住駅西口から徒歩約3分",
+        "desc": "北千住駅西口近くの中華居酒屋。焼餃子や水餃子、炒飯などを提供。店の案内では20歳未満は同伴者を含め入店不可。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/ジャギ飯店.jpg",
+        "hours": "16:30～23:30（料理LO22:15、ドリンクLO23:00）、金曜・土曜・祝前日16:30～24:00（料理ＬＯ22:45、ドリンクＬＯ23:30）",
+        "name_i18n": {
+          "ja": "ジャギ飯店",
+          "zh": "邪気饭店",
+          "en": "Jagi Hanten",
+          "ko": "자기 한텐"
+        },
+        "desc_i18n": {
+          "ja": "北千住駅西口近くの中華居酒屋。焼餃子や水餃子、炒飯などを提供。店の案内では20歳未満は同伴者を含め入店不可。",
+          "zh": "北千住站西口附近的中式居酒屋，提供煎饺、水饺及炒饭等。店家注明未满20岁者（包括同行者）不得入内。",
+          "en": "A Chinese-style izakaya near Kita-senju Station west exit serving dumplings and fried rice. The venue states that guests under 20, including accompanying guests, cannot enter.",
+          "ko": "기타센주역 서쪽 출구 인근의 중식 이자카야로 군만두, 물만두, 볶음밥 등을 제공한다. 매장 안내에 따르면 동반자를 포함해 20세 미만은 입장할 수 없다."
+        },
+        "hours_i18n": {
+          "ja": "16:30～23:30（料理LO22:15、ドリンクLO23:00）、金曜・土曜・祝前日16:30～24:00（料理ＬＯ22:45、ドリンクＬＯ23:30）",
+          "zh": "16:30～23:30（餐食最后点单22:15、饮品最后点单23:00）、周五六・节假日前日16:30～24:00（餐食最后点单22:45、饮品最后点单23:30）",
+          "en": "16:30–23:30 (food L.O. 22:15, drinks L.O. 23:00); Fri/Sat/day before holiday 16:30–24:00 (food L.O. 22:45, drinks L.O. 23:30)",
+          "ko": "16:30~23:30(푸드 LO 22:15, 드링크 LO 23:00), 금·토·공휴일 전날 16:30~24:00(푸드 LO 22:45, 드링크 LO 23:30)"
+        },
+        "address": "東京都足立区千住1-39-8 ときわビル3F",
+        "menu": [
+          {
+            "item": "無骨な町中華の焼餃子4個",
+            "price": "660円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ロールレタス水餃子2個",
+            "price": "660円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "究極のノーマル炒飯",
+            "price": "957円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "金玉黒炒飯",
+            "price": "1,089円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ジャギ台湾",
+            "price": "1,265円",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "超ゴマ団子2個",
+            "price": "385円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "中華爛漫コース（2時間飲み放題・3名以上）",
+            "price": "6,000円",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://www.hotpepper.jp/strJ004558450/course/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "無骨な町中華の焼餃子4個",
+            "zh": "中式煎饺（4个）",
+            "en": "Pan-fried gyoza (4 pieces)",
+            "ko": "군만두 4개"
+          },
+          {
+            "ja": "ロールレタス水餃子2個",
+            "zh": "生菜包水饺（2个）",
+            "en": "Lettuce-wrapped boiled gyoza (2 pieces)",
+            "ko": "상추로 감싼 물만두 2개"
+          },
+          {
+            "ja": "究極のノーマル炒飯",
+            "zh": "经典炒饭",
+            "en": "Classic fried rice",
+            "ko": "기본 볶음밥"
+          },
+          {
+            "ja": "金玉黒炒飯",
+            "zh": "蛋黄黑炒饭",
+            "en": "Black fried rice with egg yolk",
+            "ko": "달걀노른자를 올린 검은 볶음밥"
+          },
+          {
+            "ja": "ジャギ台湾",
+            "zh": "JAGI台湾拌面",
+            "en": "Jagi Taiwan noodles",
+            "ko": "자기 대만 비빔면"
+          },
+          {
+            "ja": "超ゴマ団子2個",
+            "zh": "芝麻团子（2个）",
+            "en": "Sesame dumplings (2 pieces)",
+            "ko": "참깨 경단 2개"
+          },
+          {
+            "ja": "中華爛漫コース（2時間飲み放題・3名以上）",
+            "zh": "中华烂漫套餐（2小时畅饮，至少3人）",
+            "en": "Chinese course (2-hour drinks package, minimum 3 guests)",
+            "ko": "중화 난만 코스(2시간 음료 무제한, 3명 이상)"
+          }
+        ],
+        "recommendationReviewedAt": "2026-12-05",
+        "fee": "予算3,000～3,999円程度（店舗掲載情報）",
+        "fee_i18n": {
+          "ja": "予算3,000～3,999円程度（店舗掲載情報）",
+          "zh": "预算约3000–3999日元（店家刊载）",
+          "en": "Approx. ¥3,000–3,999 per person (listed budget)",
+          "ko": "예산 약 3,000~3,999엔(매장 게재 정보)"
+        }
+      },
+      "main": {
+        "name": "ジャギ飯店",
+        "coord": [
+          35.74804,
+          139.80399
+        ],
+        "dist": "北千住駅西口から徒歩約3分",
+        "desc": "北千住駅西口近くの中華居酒屋。焼餃子や水餃子、炒飯などを提供。店の案内では20歳未満は同伴者を含め入店不可。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/ジャギ飯店.jpg",
+        "hours": "16:30～23:30（料理LO22:15、ドリンクLO23:00）、金曜・土曜・祝前日16:30～24:00（料理ＬＯ22:45、ドリンクＬＯ23:30）",
+        "name_i18n": {
+          "ja": "ジャギ飯店",
+          "zh": "邪気饭店",
+          "en": "Jagi Hanten",
+          "ko": "자기 한텐"
+        },
+        "desc_i18n": {
+          "ja": "北千住駅西口近くの中華居酒屋。焼餃子や水餃子、炒飯などを提供。店の案内では20歳未満は同伴者を含め入店不可。",
+          "zh": "北千住站西口附近的中式居酒屋，提供煎饺、水饺及炒饭等。店家注明未满20岁者（包括同行者）不得入内。",
+          "en": "A Chinese-style izakaya near Kita-senju Station west exit serving dumplings and fried rice. The venue states that guests under 20, including accompanying guests, cannot enter.",
+          "ko": "기타센주역 서쪽 출구 인근의 중식 이자카야로 군만두, 물만두, 볶음밥 등을 제공한다. 매장 안내에 따르면 동반자를 포함해 20세 미만은 입장할 수 없다."
+        },
+        "hours_i18n": {
+          "ja": "16:30～23:30（料理LO22:15、ドリンクLO23:00）、金曜・土曜・祝前日16:30～24:00（料理ＬＯ22:45、ドリンクＬＯ23:30）",
+          "zh": "16:30～23:30（餐食最后点单22:15、饮品最后点单23:00）、周五六・节假日前日16:30～24:00（餐食最后点单22:45、饮品最后点单23:30）",
+          "en": "16:30–23:30 (food L.O. 22:15, drinks L.O. 23:00); Fri/Sat/day before holiday 16:30–24:00 (food L.O. 22:45, drinks L.O. 23:30)",
+          "ko": "16:30~23:30(푸드 LO 22:15, 드링크 LO 23:00), 금·토·공휴일 전날 16:30~24:00(푸드 LO 22:45, 드링크 LO 23:30)"
+        },
+        "address": "東京都足立区千住1-39-8 ときわビル3F",
+        "menu": [
+          {
+            "item": "無骨な町中華の焼餃子4個",
+            "price": "660円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "ロールレタス水餃子2個",
+            "price": "660円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "究極のノーマル炒飯",
+            "price": "957円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "金玉黒炒飯",
+            "price": "1,089円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ジャギ台湾",
+            "price": "1,265円",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "超ゴマ団子2個",
+            "price": "385円",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          },
+          {
+            "item": "中華爛漫コース（2時間飲み放題・3名以上）",
+            "price": "6,000円",
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop",
+            "sourceUrl": "https://www.hotpepper.jp/strJ004558450/course/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-05"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "無骨な町中華の焼餃子4個",
+            "zh": "中式煎饺（4个）",
+            "en": "Pan-fried gyoza (4 pieces)",
+            "ko": "군만두 4개"
+          },
+          {
+            "ja": "ロールレタス水餃子2個",
+            "zh": "生菜包水饺（2个）",
+            "en": "Lettuce-wrapped boiled gyoza (2 pieces)",
+            "ko": "상추로 감싼 물만두 2개"
+          },
+          {
+            "ja": "究極のノーマル炒飯",
+            "zh": "经典炒饭",
+            "en": "Classic fried rice",
+            "ko": "기본 볶음밥"
+          },
+          {
+            "ja": "金玉黒炒飯",
+            "zh": "蛋黄黑炒饭",
+            "en": "Black fried rice with egg yolk",
+            "ko": "달걀노른자를 올린 검은 볶음밥"
+          },
+          {
+            "ja": "ジャギ台湾",
+            "zh": "JAGI台湾拌面",
+            "en": "Jagi Taiwan noodles",
+            "ko": "자기 대만 비빔면"
+          },
+          {
+            "ja": "超ゴマ団子2個",
+            "zh": "芝麻团子（2个）",
+            "en": "Sesame dumplings (2 pieces)",
+            "ko": "참깨 경단 2개"
+          },
+          {
+            "ja": "中華爛漫コース（2時間飲み放題・3名以上）",
+            "zh": "中华烂漫套餐（2小时畅饮，至少3人）",
+            "en": "Chinese course (2-hour drinks package, minimum 3 guests)",
+            "ko": "중화 난만 코스(2시간 음료 무제한, 3명 이상)"
+          }
+        ],
+        "fee": "予算3,000～3,999円程度（店舗掲載情報）",
+        "fee_i18n": {
+          "ja": "予算3,000～3,999円程度（店舗掲載情報）",
+          "zh": "预算约3000–3999日元（店家刊载）",
+          "en": "Approx. ¥3,000–3,999 per person (listed budget)",
+          "ko": "예산 약 3,000~3,999엔(매장 게재 정보)"
+        },
+        "recommendationReviewedAt": "2026-12-05"
+      }
+    },
+    {
+      "index": 470,
+      "name": "食堂ソラノシタ",
+      "changes": [
+        {
+          "menuIndex": 0,
+          "item": "あだち菜うどん（ごぼう天ぷら付）",
+          "field": "img",
+          "before": "../images/料理/食堂ソラノシタ_0_あだち菜うどん（ごぼう天ぷら付）.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 0,
+          "item": "あだち菜うどん（ごぼう天ぷら付）",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/食堂ソラノシタ.jpg"
+        },
+        {
+          "menuIndex": 0,
+          "item": "あだち菜うどん（ごぼう天ぷら付）",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        }
+      ],
+      "before": {
+        "name": "食堂ソラノシタ",
+        "coord": [
+          35.7725238,
+          139.8070816
+        ],
+        "dist": "東武スカイツリーライン梅島駅から徒歩約12分",
+        "desc": "「米艶（こめつや）たまごのプリン」は、商品名そのままに米艶卵を使った白いプリン。北海道産米を主飼料にして育てた鶏の卵で、生だと黄身が淡黄色、熱を通すことによって真っ白に仕上がるのが特徴。北海道のお米が育んだ奇跡の卵ともいわれています。なめらかで柔らかい甘み、濃厚なコク、栄養価も高い米艶卵のよさを生かしたプリン生地。瓶の底に沈むカラメルは苦味を極力抑えた優しい味わいでペロリといただける軽やかな食べ心地も魅力です。食後のデザートはもちろん、ランチタイムの賑わいが落ち着いた頃、窓際の特等席でカフェタイムというのもご一興。 白いプリンが珍しいとあって、差し入れや手みやげに買い求める人も多く、オープン当初から根強いファンに愛されています。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "cafe",
+          "family"
+        ],
+        "image": "../images/観光地/食堂ソラノシタ.jpg",
+        "bestTime": "ランチ後のカフェタイム",
+        "hours": "11:00～22:00（施設休館日・年末年始休、貸切時は一般営業休止）",
+        "name_i18n": {
+          "ja": "食堂ソラノシタ",
+          "zh": "天空之下食堂",
+          "en": "Shokudo Sora-no-Shita",
+          "ko": "소라노시타"
+        },
+        "desc_i18n": {
+          "ja": "「米艶（こめつや）たまごのプリン」は、商品名そのままに米艶卵を使った白いプリン。北海道産米を主飼料にして育てた鶏の卵で、生だと黄身が淡黄色、熱を通すことによって真っ白に仕上がるのが特徴。北海道のお米が育んだ奇跡の卵ともいわれています。なめらかで柔らかい甘み、濃厚なコク、栄養価も高い米艶卵のよさを生かしたプリン生地。瓶の底に沈むカラメルは苦味を極力抑えた優しい味わいでペロリといただける軽やかな食べ心地も魅力です。食後のデザートはもちろん、ランチタイムの賑わいが落ち着いた頃、窓際の特等席でカフェタイムというのもご一興。 白いプリンが珍しいとあって、差し入れや手みやげに買い求める人も多く、オープン当初から根強いファンに愛されています。",
+          "zh": "\"米艶鸡蛋布丁\"正如品名所示，是用米艶蛋做的白色布丁。这种鸡蛋来自以北海道产大米为主饲料饲养的鸡，生蛋黄呈淡黄色，经过加热则会变成纯白色，是北海道大米孕育的\"奇迹之蛋\"。布丁体充分运用了米艶蛋顺滑柔和的甜味、浓郁醇厚和高营养的优点。沉在瓶底的焦糖将苦味压到最低，温柔的味道可以轻松吃光，轻快的口感也是魅力。作为餐后甜点自不必说，午餐高峰过去后，在窗边的特等座享受咖啡时光也是一番情趣。因为白色布丁很罕见，买来当伴手礼和礼物的人很多，从开业之初就深受忠实粉丝喜爱。",
+          "en": "\"Kome-tsuya Egg Pudding\" is, as the name says, a white pudding made with kome-tsuya eggs — from hens raised chiefly on Hokkaido rice. The raw yolk is pale yellow, but cooking turns it pure white — a \"miracle egg\" raised by Hokkaido rice. The pudding body draws on the egg's smooth, soft sweetness, rich depth and high nutrition. The caramel at the bottom of the jar keeps bitterness to a minimum, gentle enough to polish off in no time; the light mouthfeel is a draw too. Perfect as dessert after a meal — or, once the lunch rush settles, a cafe moment in the window seat is a pleasure of its own. The unusual white pudding draws many to buy it as gifts and omiyage, loved by devoted fans since opening.",
+          "ko": "'고메츠야 계란 푸딩'은 상품명 그대로 고메츠야 계란을 쓴 하얀 푸딩. 홋카이도산 쌀을 주사료로 키운 닭의 계란으로 생것은 노른자가 옅은 노란색, 열을 가하면 순백색으로 완성되는 것이 특징. 홋카이도의 쌀이 키워 낸 '기적의 계란'이라고도 해요. 부드럽고 연한 단맛, 진한 감칠맛, 영양가도 높은 고메츠야 계란의 장점을 살린 푸딩 반죽. 병 바닥에 가라앉은 캐러멜은 쓴맛을 최대한 억제한 부드러운 맛으로 후루룩 먹을 수 있는 가벼운 식감도 매력이에요. 식후 디저트는 물론 런치 타임의 북적임이 가라앉을 무렵 창가 특등석에서 카페 타임을 즐기는 것도 일미. 하얀 푸딩이 드물다 보니 선물이나 기념품으로 사 가는 사람도 많고 오픈 초기부터 뿌리 깊은 팬에게 사랑받고 있어요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～22:00（施設休館日・年末年始休、貸切時は一般営業休止）",
+          "zh": "11:00–22:00（设施闭馆日及年末年初休息，包场时暂停普通营业）",
+          "en": "11:00–22:00; closed on facility closure days and year-end/New Year, and for private events.",
+          "ko": "11:00~22:00(시설 휴관일·연말연시 휴무, 대관 시 일반 영업 중단)"
+        },
+        "bestTime_i18n": {
+          "ja": "ランチ後のカフェタイム",
+          "zh": "午餐后下午茶",
+          "en": "Cafe time after lunch",
+          "ko": "런치 후 티타임"
+        },
+        "address": "東京都足立区中央本町1-17-1 足立区役所南館14F",
+        "menu": [
+          {
+            "item": "あだち菜うどん（ごぼう天ぷら付）",
+            "price": "770円（税込）",
+            "img": "../images/料理/食堂ソラノシタ_0_あだち菜うどん（ごぼう天ぷら付）.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "本日の給食",
+            "price": "935円（税込）",
+            "cover": "../images/観光地/食堂ソラノシタ.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "食堂のカレーライス",
+            "price": "880円（税込）",
+            "img": "../images/料理/食堂ソラノシタ_2_食堂のカレーライス.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "ハンバーグカレー",
+            "price": "1,100円（税込）",
+            "img": "../images/料理/食堂ソラノシタ_3_合挽きハンバーグカレー.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "本日の豆皿定食",
+            "price": "1,485円（税込）",
+            "cover": "../images/観光地/食堂ソラノシタ.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "あだち菜うどん（ごぼう天ぷら付）",
+            "zh": "足立时蔬乌冬（配牛蒡天妇罗）",
+            "en": "Adachi vegetable udon (w/ burdock tempura)",
+            "ko": "아다치 채소 우동(우엉 덴푸라)"
+          },
+          {
+            "ja": "本日の給食",
+            "zh": "今日营养餐",
+            "en": "Today's school lunch set",
+            "ko": "오늘의 급식"
+          },
+          {
+            "ja": "食堂のカレーライス",
+            "zh": "食堂咖喱饭",
+            "en": "Curry rice",
+            "ko": "카레라이스"
+          },
+          {
+            "ja": "ハンバーグカレー",
+            "zh": "汉堡排咖喱",
+            "en": "Hamburg steak curry",
+            "ko": "함버그 카레"
+          },
+          {
+            "ja": "本日の豆皿定食",
+            "zh": "今日豆皿定食",
+            "en": "Today's small-dish set",
+            "ko": "오늘의 소접시 정식"
+          }
+        ]
+      },
+      "after": {
+        "name": "食堂ソラノシタ",
+        "coord": [
+          35.7725238,
+          139.8070816
+        ],
+        "dist": "東武スカイツリーライン梅島駅から徒歩約12分",
+        "desc": "「米艶（こめつや）たまごのプリン」は、商品名そのままに米艶卵を使った白いプリン。北海道産米を主飼料にして育てた鶏の卵で、生だと黄身が淡黄色、熱を通すことによって真っ白に仕上がるのが特徴。北海道のお米が育んだ奇跡の卵ともいわれています。なめらかで柔らかい甘み、濃厚なコク、栄養価も高い米艶卵のよさを生かしたプリン生地。瓶の底に沈むカラメルは苦味を極力抑えた優しい味わいでペロリといただける軽やかな食べ心地も魅力です。食後のデザートはもちろん、ランチタイムの賑わいが落ち着いた頃、窓際の特等席でカフェタイムというのもご一興。 白いプリンが珍しいとあって、差し入れや手みやげに買い求める人も多く、オープン当初から根強いファンに愛されています。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "cafe",
+          "family"
+        ],
+        "image": "../images/観光地/食堂ソラノシタ.jpg",
+        "bestTime": "ランチ後のカフェタイム",
+        "hours": "11:00～22:00（施設休館日・年末年始休、貸切時は一般営業休止）",
+        "name_i18n": {
+          "ja": "食堂ソラノシタ",
+          "zh": "天空之下食堂",
+          "en": "Shokudo Sora-no-Shita",
+          "ko": "소라노시타"
+        },
+        "desc_i18n": {
+          "ja": "「米艶（こめつや）たまごのプリン」は、商品名そのままに米艶卵を使った白いプリン。北海道産米を主飼料にして育てた鶏の卵で、生だと黄身が淡黄色、熱を通すことによって真っ白に仕上がるのが特徴。北海道のお米が育んだ奇跡の卵ともいわれています。なめらかで柔らかい甘み、濃厚なコク、栄養価も高い米艶卵のよさを生かしたプリン生地。瓶の底に沈むカラメルは苦味を極力抑えた優しい味わいでペロリといただける軽やかな食べ心地も魅力です。食後のデザートはもちろん、ランチタイムの賑わいが落ち着いた頃、窓際の特等席でカフェタイムというのもご一興。 白いプリンが珍しいとあって、差し入れや手みやげに買い求める人も多く、オープン当初から根強いファンに愛されています。",
+          "zh": "\"米艶鸡蛋布丁\"正如品名所示，是用米艶蛋做的白色布丁。这种鸡蛋来自以北海道产大米为主饲料饲养的鸡，生蛋黄呈淡黄色，经过加热则会变成纯白色，是北海道大米孕育的\"奇迹之蛋\"。布丁体充分运用了米艶蛋顺滑柔和的甜味、浓郁醇厚和高营养的优点。沉在瓶底的焦糖将苦味压到最低，温柔的味道可以轻松吃光，轻快的口感也是魅力。作为餐后甜点自不必说，午餐高峰过去后，在窗边的特等座享受咖啡时光也是一番情趣。因为白色布丁很罕见，买来当伴手礼和礼物的人很多，从开业之初就深受忠实粉丝喜爱。",
+          "en": "\"Kome-tsuya Egg Pudding\" is, as the name says, a white pudding made with kome-tsuya eggs — from hens raised chiefly on Hokkaido rice. The raw yolk is pale yellow, but cooking turns it pure white — a \"miracle egg\" raised by Hokkaido rice. The pudding body draws on the egg's smooth, soft sweetness, rich depth and high nutrition. The caramel at the bottom of the jar keeps bitterness to a minimum, gentle enough to polish off in no time; the light mouthfeel is a draw too. Perfect as dessert after a meal — or, once the lunch rush settles, a cafe moment in the window seat is a pleasure of its own. The unusual white pudding draws many to buy it as gifts and omiyage, loved by devoted fans since opening.",
+          "ko": "'고메츠야 계란 푸딩'은 상품명 그대로 고메츠야 계란을 쓴 하얀 푸딩. 홋카이도산 쌀을 주사료로 키운 닭의 계란으로 생것은 노른자가 옅은 노란색, 열을 가하면 순백색으로 완성되는 것이 특징. 홋카이도의 쌀이 키워 낸 '기적의 계란'이라고도 해요. 부드럽고 연한 단맛, 진한 감칠맛, 영양가도 높은 고메츠야 계란의 장점을 살린 푸딩 반죽. 병 바닥에 가라앉은 캐러멜은 쓴맛을 최대한 억제한 부드러운 맛으로 후루룩 먹을 수 있는 가벼운 식감도 매력이에요. 식후 디저트는 물론 런치 타임의 북적임이 가라앉을 무렵 창가 특등석에서 카페 타임을 즐기는 것도 일미. 하얀 푸딩이 드물다 보니 선물이나 기념품으로 사 가는 사람도 많고 오픈 초기부터 뿌리 깊은 팬에게 사랑받고 있어요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～22:00（施設休館日・年末年始休、貸切時は一般営業休止）",
+          "zh": "11:00–22:00（设施闭馆日及年末年初休息，包场时暂停普通营业）",
+          "en": "11:00–22:00; closed on facility closure days and year-end/New Year, and for private events.",
+          "ko": "11:00~22:00(시설 휴관일·연말연시 휴무, 대관 시 일반 영업 중단)"
+        },
+        "bestTime_i18n": {
+          "ja": "ランチ後のカフェタイム",
+          "zh": "午餐后下午茶",
+          "en": "Cafe time after lunch",
+          "ko": "런치 후 티타임"
+        },
+        "address": "東京都足立区中央本町1-17-1 足立区役所南館14F",
+        "menu": [
+          {
+            "item": "あだち菜うどん（ごぼう天ぷら付）",
+            "price": "770円（税込）",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
+            "verifiedAt": "2026-12-06",
+            "cover": "../images/観光地/食堂ソラノシタ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "本日の給食",
+            "price": "935円（税込）",
+            "cover": "../images/観光地/食堂ソラノシタ.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "食堂のカレーライス",
+            "price": "880円（税込）",
+            "img": "../images/料理/食堂ソラノシタ_2_食堂のカレーライス.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "ハンバーグカレー",
+            "price": "1,100円（税込）",
+            "img": "../images/料理/食堂ソラノシタ_3_合挽きハンバーグカレー.jpg",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "本日の豆皿定食",
+            "price": "1,485円（税込）",
+            "cover": "../images/観光地/食堂ソラノシタ.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1324/A132404/13247702/dtlmenu/",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "あだち菜うどん（ごぼう天ぷら付）",
+            "zh": "足立时蔬乌冬（配牛蒡天妇罗）",
+            "en": "Adachi vegetable udon (w/ burdock tempura)",
+            "ko": "아다치 채소 우동(우엉 덴푸라)"
+          },
+          {
+            "ja": "本日の給食",
+            "zh": "今日营养餐",
+            "en": "Today's school lunch set",
+            "ko": "오늘의 급식"
+          },
+          {
+            "ja": "食堂のカレーライス",
+            "zh": "食堂咖喱饭",
+            "en": "Curry rice",
+            "ko": "카레라이스"
+          },
+          {
+            "ja": "ハンバーグカレー",
+            "zh": "汉堡排咖喱",
+            "en": "Hamburg steak curry",
+            "ko": "함버그 카레"
+          },
+          {
+            "ja": "本日の豆皿定食",
+            "zh": "今日豆皿定食",
+            "en": "Today's small-dish set",
+            "ko": "오늘의 소접시 정식"
+          }
+        ]
+      },
+      "main": {
+        "name": "食堂ソラノシタ",
+        "coord": [
+          35.7725238,
+          139.8070816
+        ],
+        "dist": "東武スカイツリーライン梅島駅から徒歩約12分",
+        "desc": "「米艶（こめつや）たまごのプリン」は、商品名そのままに米艶卵を使った白いプリン。北海道産米を主飼料にして育てた鶏の卵で、生だと黄身が淡黄色、熱を通すことによって真っ白に仕上がるのが特徴。北海道のお米が育んだ奇跡の卵ともいわれています。なめらかで柔らかい甘み、濃厚なコク、栄養価も高い米艶卵のよさを生かしたプリン生地。瓶の底に沈むカラメルは苦味を極力抑えた優しい味わいでペロリといただける軽やかな食べ心地も魅力です。食後のデザートはもちろん、ランチタイムの賑わいが落ち着いた頃、窓際の特等席でカフェタイムというのもご一興。 白いプリンが珍しいとあって、差し入れや手みやげに買い求める人も多く、オープン当初から根強いファンに愛されています。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "cafe",
+          "family"
+        ],
+        "image": "../images/観光地/食堂ソラノシタ.jpg",
+        "bestTime": "ランチ後のカフェタイム",
+        "hours": "11:00~21:00 （LO20:00）",
+        "fee": "定食・丼 715円〜",
+        "name_i18n": {
+          "ja": "食堂ソラノシタ",
+          "zh": "天空之下食堂",
+          "en": "Shokudo Sora-no-Shita",
+          "ko": "소라노시타"
+        },
+        "desc_i18n": {
+          "ja": "「米艶（こめつや）たまごのプリン」は、商品名そのままに米艶卵を使った白いプリン。北海道産米を主飼料にして育てた鶏の卵で、生だと黄身が淡黄色、熱を通すことによって真っ白に仕上がるのが特徴。北海道のお米が育んだ奇跡の卵ともいわれています。なめらかで柔らかい甘み、濃厚なコク、栄養価も高い米艶卵のよさを生かしたプリン生地。瓶の底に沈むカラメルは苦味を極力抑えた優しい味わいでペロリといただける軽やかな食べ心地も魅力です。食後のデザートはもちろん、ランチタイムの賑わいが落ち着いた頃、窓際の特等席でカフェタイムというのもご一興。 白いプリンが珍しいとあって、差し入れや手みやげに買い求める人も多く、オープン当初から根強いファンに愛されています。",
+          "zh": "\"米艶鸡蛋布丁\"正如品名所示，是用米艶蛋做的白色布丁。这种鸡蛋来自以北海道产大米为主饲料饲养的鸡，生蛋黄呈淡黄色，经过加热则会变成纯白色，是北海道大米孕育的\"奇迹之蛋\"。布丁体充分运用了米艶蛋顺滑柔和的甜味、浓郁醇厚和高营养的优点。沉在瓶底的焦糖将苦味压到最低，温柔的味道可以轻松吃光，轻快的口感也是魅力。作为餐后甜点自不必说，午餐高峰过去后，在窗边的特等座享受咖啡时光也是一番情趣。因为白色布丁很罕见，买来当伴手礼和礼物的人很多，从开业之初就深受忠实粉丝喜爱。",
+          "en": "\"Kome-tsuya Egg Pudding\" is, as the name says, a white pudding made with kome-tsuya eggs — from hens raised chiefly on Hokkaido rice. The raw yolk is pale yellow, but cooking turns it pure white — a \"miracle egg\" raised by Hokkaido rice. The pudding body draws on the egg's smooth, soft sweetness, rich depth and high nutrition. The caramel at the bottom of the jar keeps bitterness to a minimum, gentle enough to polish off in no time; the light mouthfeel is a draw too. Perfect as dessert after a meal — or, once the lunch rush settles, a cafe moment in the window seat is a pleasure of its own. The unusual white pudding draws many to buy it as gifts and omiyage, loved by devoted fans since opening.",
+          "ko": "'고메츠야 계란 푸딩'은 상품명 그대로 고메츠야 계란을 쓴 하얀 푸딩. 홋카이도산 쌀을 주사료로 키운 닭의 계란으로 생것은 노른자가 옅은 노란색, 열을 가하면 순백색으로 완성되는 것이 특징. 홋카이도의 쌀이 키워 낸 '기적의 계란'이라고도 해요. 부드럽고 연한 단맛, 진한 감칠맛, 영양가도 높은 고메츠야 계란의 장점을 살린 푸딩 반죽. 병 바닥에 가라앉은 캐러멜은 쓴맛을 최대한 억제한 부드러운 맛으로 후루룩 먹을 수 있는 가벼운 식감도 매력이에요. 식후 디저트는 물론 런치 타임의 북적임이 가라앉을 무렵 창가 특등석에서 카페 타임을 즐기는 것도 일미. 하얀 푸딩이 드물다 보니 선물이나 기념품으로 사 가는 사람도 많고 오픈 초기부터 뿌리 깊은 팬에게 사랑받고 있어요."
+        },
+        "hours_i18n": {
+          "ja": "11:00~21:00 （LO20:00）",
+          "zh": "11:00~21:00 （LO20:00）",
+          "en": "11:00~21:00 （LO20:00）",
+          "ko": "11:00~21:00 （LO20:00）"
+        },
+        "fee_i18n": {
+          "ja": "定食・丼 715円〜",
+          "zh": "定食・盖饭 715日元起",
+          "en": "Teishoku & bowl from ¥715",
+          "ko": "정식·덮밥 715엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "ランチ後のカフェタイム",
+          "zh": "午餐后下午茶",
+          "en": "Cafe time after lunch",
+          "ko": "런치 후 티타임"
+        },
+        "address": "東京都足立区中央本町1-17-1 足立区役所南館14F",
+        "menu": [
+          {
+            "item": "あだち菜うどん（ごぼう天ぷら付）",
+            "price": "715円",
+            "cover": "../images/観光地/食堂ソラノシタ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "本日の給食",
+            "price": "748円",
+            "cover": "../images/観光地/食堂ソラノシタ.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "食堂のカレーライス",
+            "price": "770円",
+            "img": "../images/料理/食堂ソラノシタ_2_食堂のカレーライス.jpg"
+          },
+          {
+            "item": "合挽きハンバーグカレー",
+            "price": "1,078円",
+            "img": "../images/料理/食堂ソラノシタ_3_合挽きハンバーグカレー.jpg"
+          },
+          {
+            "item": "本日の豆皿定食",
+            "price": "1,485円",
+            "cover": "../images/観光地/食堂ソラノシタ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "あだち菜うどん（ごぼう天ぷら付）",
+            "zh": "足立时蔬乌冬（配牛蒡天妇罗）",
+            "en": "Adachi vegetable udon (w/ burdock tempura)",
+            "ko": "아다치 채소 우동(우엉 덴푸라)"
+          },
+          {
+            "ja": "本日の給食",
+            "zh": "今日营养餐",
+            "en": "Today's school lunch set",
+            "ko": "오늘의 급식"
+          },
+          {
+            "ja": "食堂のカレーライス",
+            "zh": "食堂咖喱饭",
+            "en": "Curry rice",
+            "ko": "카레라이스"
+          },
+          {
+            "ja": "合挽きハンバーグカレー",
+            "zh": "混合肉汉堡排咖喱",
+            "en": "Hamburg steak curry",
+            "ko": "함버그 카레"
+          },
+          {
+            "ja": "本日の豆皿定食",
+            "zh": "今日豆皿定食",
+            "en": "Today's small-dish set",
+            "ko": "오늘의 소접시 정식"
+          }
+        ]
+      }
+    },
+    {
+      "index": 485,
+      "name": "AREUM BAGEL 北千住店",
+      "changes": [
+        {
+          "menuIndex": 0,
+          "item": "プレーンベーグル",
+          "field": "img",
+          "before": "../images/料理/AREUM BAGEL 北千住店_92_プレーンベーグル.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 0,
+          "item": "プレーンベーグル",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/AREUM BAGEL 北千住店.jpg"
+        },
+        {
+          "menuIndex": 0,
+          "item": "プレーンベーグル",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        },
+        {
+          "menuIndex": 2,
+          "item": "ドバイチョコ",
+          "field": "img",
+          "before": "../images/料理/AREUM BAGEL 北千住店_91_ドバイチョコ.jpg",
+          "after": null
+        },
+        {
+          "menuIndex": 2,
+          "item": "ドバイチョコ",
+          "field": "cover",
+          "before": null,
+          "after": "../images/観光地/AREUM BAGEL 北千住店.jpg"
+        },
+        {
+          "menuIndex": 2,
+          "item": "ドバイチョコ",
+          "field": "coverRole",
+          "before": null,
+          "after": "shop"
+        }
+      ],
+      "before": {
+        "name": "AREUM BAGEL 北千住店",
+        "coord": [
+          35.74967,
+          139.80241
+        ],
+        "dist": "北千住駅西口から徒歩約3分",
+        "desc": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+        "tags": [
+          "all",
+          "food",
+          "shop",
+          "bakery"
+        ],
+        "image": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+        "hours": "11:00〜19:00（売り切れ次第終了）",
+        "fee": "ベーグル 380円〜",
+        "name_i18n": {
+          "ja": "AREUM BAGEL 北千住店",
+          "zh": "AREUM BAGEL 北千住店",
+          "en": "Areum Bagel Kitasenju",
+          "ko": "아름 베이글 기타센주"
+        },
+        "desc_i18n": {
+          "ja": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+          "zh": "由韩国人气烘焙咖啡店\"Bakery Ten\"监制的贝果专门店。2025年春天1号店开业后迅速成为话题，正接连开设多家分店，人气高涨。最大的特色是以独自反复改良的制法做出的弹牙松软口感。高含水量的面团水煮后烘烤，沉甸甸的重量和尺寸吃得很满足。越嚼越能感受到小麦丰富的香气和风味。每天早上在店内现烤的贝果，从原味到甜点系、奶酪咸点系共11种。当天售完即止，中午过后就有售罄的日子，排队是必然的。",
+          "en": "A bagel specialist produced by the popular Korean bakery cafe \"Bakery Ten.\" The first shop opened in spring 2025 and became a sensation overnight; locations are multiplying in quick succession. The defining feature is the dense-yet-fluffy texture of a method refined in-house: high-hydration dough, boiled and baked, weighty and generous in size, deeply satisfying. The more you chew, the more the wheat's aroma and flavor unfold. Baked in-store every morning, the bagels run eleven kinds from plain to sweet and cheese-savory. Sold until the day's batch is gone — some days sell out by early afternoon, so be ready to queue.",
+          "ko": "한국의 인기 베이커리 카페 'Bakery Ten'이 프로듀스하는 베이글 전문점. 2025년 봄 1호점을 오픈하자 순식간에 화제가 되어 잇따라 다점포 전개 중인 인기예요. 가장 큰 특징은 독자적으로 개량을 거듭한 제법으로 완성하는 쫀득하고 폭신한 식감. 고함수 반죽을 삶아 구워 내 묵직한 무게감과 사이즈로 든든함도 충분해요. 씹을수록 밀가루의 풍부한 향과 풍미가 퍼져요. 매일 아침 매장에서 구워 내는 베이글은 플레인을 비롯해 디저트류, 치즈를 쓴 식사류까지 총 11종. 당일 판매분이 소진되면 마감하는 스타일로 오후가 지나면 완판되는 날도 있어 줄 서는 건 필수예요."
+        },
+        "hours_i18n": {
+          "ja": "11:00〜19:00（売り切れ次第終了）",
+          "zh": "11:00～19:00（售罄即止）",
+          "en": "11:00–19:00 (closes when sold out)",
+          "ko": "11:00~19:00(매진 시 마감)"
+        },
+        "fee_i18n": {
+          "ja": "ベーグル 380円〜",
+          "zh": "贝果 380日元起",
+          "en": "Bagels from ¥380",
+          "ko": "베이글 380엔~"
+        },
+        "address": "東京都足立区千住2-31",
+        "menu": [
+          {
+            "item": "プレーンベーグル",
+            "price": "380円",
+            "img": "../images/料理/AREUM BAGEL 北千住店_92_プレーンベーグル.jpg"
+          },
+          {
+            "item": "抹茶あんこ餅",
+            "price": "570円",
+            "img": "../images/料理/AREUM BAGEL 北千住店_90_抹茶あんこ餅.jpg"
+          },
+          {
+            "item": "ドバイチョコ",
+            "price": "750円",
+            "img": "../images/料理/AREUM BAGEL 北千住店_91_ドバイチョコ.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "プレーンベーグル",
+            "zh": "原味贝果",
+            "en": "Plain bagel",
+            "ko": "플레인 베이글"
+          },
+          {
+            "ja": "抹茶あんこ餅",
+            "zh": "抹茶红豆麻薯贝果",
+            "en": "Matcha anko mochi bagel",
+            "ko": "말차 앙코 모찌 베이글"
+          },
+          {
+            "ja": "ドバイチョコ",
+            "zh": "迪拜巧克力贝果",
+            "en": "Dubai chocolate bagel",
+            "ko": "두바이 초콜릿 베이글"
+          }
+        ]
+      },
+      "after": {
+        "name": "AREUM BAGEL 北千住店",
+        "coord": [
+          35.74967,
+          139.80241
+        ],
+        "dist": "北千住駅西口から徒歩約3分",
+        "desc": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+        "tags": [
+          "all",
+          "food",
+          "shop",
+          "bakery"
+        ],
+        "image": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+        "hours": "11:00〜19:00（売り切れ次第終了）",
+        "fee": "ベーグル 380円〜",
+        "name_i18n": {
+          "ja": "AREUM BAGEL 北千住店",
+          "zh": "AREUM BAGEL 北千住店",
+          "en": "Areum Bagel Kitasenju",
+          "ko": "아름 베이글 기타센주"
+        },
+        "desc_i18n": {
+          "ja": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+          "zh": "由韩国人气烘焙咖啡店\"Bakery Ten\"监制的贝果专门店。2025年春天1号店开业后迅速成为话题，正接连开设多家分店，人气高涨。最大的特色是以独自反复改良的制法做出的弹牙松软口感。高含水量的面团水煮后烘烤，沉甸甸的重量和尺寸吃得很满足。越嚼越能感受到小麦丰富的香气和风味。每天早上在店内现烤的贝果，从原味到甜点系、奶酪咸点系共11种。当天售完即止，中午过后就有售罄的日子，排队是必然的。",
+          "en": "A bagel specialist produced by the popular Korean bakery cafe \"Bakery Ten.\" The first shop opened in spring 2025 and became a sensation overnight; locations are multiplying in quick succession. The defining feature is the dense-yet-fluffy texture of a method refined in-house: high-hydration dough, boiled and baked, weighty and generous in size, deeply satisfying. The more you chew, the more the wheat's aroma and flavor unfold. Baked in-store every morning, the bagels run eleven kinds from plain to sweet and cheese-savory. Sold until the day's batch is gone — some days sell out by early afternoon, so be ready to queue.",
+          "ko": "한국의 인기 베이커리 카페 'Bakery Ten'이 프로듀스하는 베이글 전문점. 2025년 봄 1호점을 오픈하자 순식간에 화제가 되어 잇따라 다점포 전개 중인 인기예요. 가장 큰 특징은 독자적으로 개량을 거듭한 제법으로 완성하는 쫀득하고 폭신한 식감. 고함수 반죽을 삶아 구워 내 묵직한 무게감과 사이즈로 든든함도 충분해요. 씹을수록 밀가루의 풍부한 향과 풍미가 퍼져요. 매일 아침 매장에서 구워 내는 베이글은 플레인을 비롯해 디저트류, 치즈를 쓴 식사류까지 총 11종. 당일 판매분이 소진되면 마감하는 스타일로 오후가 지나면 완판되는 날도 있어 줄 서는 건 필수예요."
+        },
+        "hours_i18n": {
+          "ja": "11:00〜19:00（売り切れ次第終了）",
+          "zh": "11:00～19:00（售罄即止）",
+          "en": "11:00–19:00 (closes when sold out)",
+          "ko": "11:00~19:00(매진 시 마감)"
+        },
+        "fee_i18n": {
+          "ja": "ベーグル 380円〜",
+          "zh": "贝果 380日元起",
+          "en": "Bagels from ¥380",
+          "ko": "베이글 380엔~"
+        },
+        "address": "東京都足立区千住2-31",
+        "menu": [
+          {
+            "item": "プレーンベーグル",
+            "price": "380円",
+            "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "抹茶あんこ餅",
+            "price": "570円",
+            "img": "../images/料理/AREUM BAGEL 北千住店_90_抹茶あんこ餅.jpg"
+          },
+          {
+            "item": "ドバイチョコ",
+            "price": "750円",
+            "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "プレーンベーグル",
+            "zh": "原味贝果",
+            "en": "Plain bagel",
+            "ko": "플레인 베이글"
+          },
+          {
+            "ja": "抹茶あんこ餅",
+            "zh": "抹茶红豆麻薯贝果",
+            "en": "Matcha anko mochi bagel",
+            "ko": "말차 앙코 모찌 베이글"
+          },
+          {
+            "ja": "ドバイチョコ",
+            "zh": "迪拜巧克力贝果",
+            "en": "Dubai chocolate bagel",
+            "ko": "두바이 초콜릿 베이글"
+          }
+        ]
+      },
+      "main": {
+        "name": "AREUM BAGEL 北千住店",
+        "coord": [
+          35.74967,
+          139.80241
+        ],
+        "dist": "北千住駅西口から徒歩約3分",
+        "desc": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+        "tags": [
+          "all",
+          "food",
+          "shop",
+          "bakery"
+        ],
+        "image": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+        "hours": "11:00〜19:00（売り切れ次第終了）",
+        "fee": "ベーグル 380円〜",
+        "name_i18n": {
+          "ja": "AREUM BAGEL 北千住店",
+          "zh": "AREUM BAGEL 北千住店",
+          "en": "Areum Bagel Kitasenju",
+          "ko": "아름 베이글 기타센주"
+        },
+        "desc_i18n": {
+          "ja": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+          "zh": "由韩国人气烘焙咖啡店\"Bakery Ten\"监制的贝果专门店。2025年春天1号店开业后迅速成为话题，正接连开设多家分店，人气高涨。最大的特色是以独自反复改良的制法做出的弹牙松软口感。高含水量的面团水煮后烘烤，沉甸甸的重量和尺寸吃得很满足。越嚼越能感受到小麦丰富的香气和风味。每天早上在店内现烤的贝果，从原味到甜点系、奶酪咸点系共11种。当天售完即止，中午过后就有售罄的日子，排队是必然的。",
+          "en": "A bagel specialist produced by the popular Korean bakery cafe \"Bakery Ten.\" The first shop opened in spring 2025 and became a sensation overnight; locations are multiplying in quick succession. The defining feature is the dense-yet-fluffy texture of a method refined in-house: high-hydration dough, boiled and baked, weighty and generous in size, deeply satisfying. The more you chew, the more the wheat's aroma and flavor unfold. Baked in-store every morning, the bagels run eleven kinds from plain to sweet and cheese-savory. Sold until the day's batch is gone — some days sell out by early afternoon, so be ready to queue.",
+          "ko": "한국의 인기 베이커리 카페 'Bakery Ten'이 프로듀스하는 베이글 전문점. 2025년 봄 1호점을 오픈하자 순식간에 화제가 되어 잇따라 다점포 전개 중인 인기예요. 가장 큰 특징은 독자적으로 개량을 거듭한 제법으로 완성하는 쫀득하고 폭신한 식감. 고함수 반죽을 삶아 구워 내 묵직한 무게감과 사이즈로 든든함도 충분해요. 씹을수록 밀가루의 풍부한 향과 풍미가 퍼져요. 매일 아침 매장에서 구워 내는 베이글은 플레인을 비롯해 디저트류, 치즈를 쓴 식사류까지 총 11종. 당일 판매분이 소진되면 마감하는 스타일로 오후가 지나면 완판되는 날도 있어 줄 서는 건 필수예요."
+        },
+        "hours_i18n": {
+          "ja": "11:00〜19:00（売り切れ次第終了）",
+          "zh": "11:00～19:00（售罄即止）",
+          "en": "11:00–19:00 (closes when sold out)",
+          "ko": "11:00~19:00(매진 시 마감)"
+        },
+        "fee_i18n": {
+          "ja": "ベーグル 380円〜",
+          "zh": "贝果 380日元起",
+          "en": "Bagels from ¥380",
+          "ko": "베이글 380엔~"
+        },
+        "address": "東京都足立区千住2-31",
+        "menu": [
+          {
+            "item": "プレーンベーグル",
+            "price": "380円",
+            "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "抹茶あんこ餅",
+            "price": "570円",
+            "img": "../images/料理/AREUM BAGEL 北千住店_90_抹茶あんこ餅.jpg"
+          },
+          {
+            "item": "ドバイチョコ",
+            "price": "750円",
+            "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "プレーンベーグル",
+            "zh": "原味贝果",
+            "en": "Plain bagel",
+            "ko": "플레인 베이글"
+          },
+          {
+            "ja": "抹茶あんこ餅",
+            "zh": "抹茶红豆麻薯贝果",
+            "en": "Matcha anko mochi bagel",
+            "ko": "말차 앙코 모찌 베이글"
+          },
+          {
+            "ja": "ドバイチョコ",
+            "zh": "迪拜巧克力贝果",
+            "en": "Dubai chocolate bagel",
+            "ko": "두바이 초콜릿 베이글"
+          }
+        ]
+      }
+    }
+  ],
+  "reason": "Reconcile 23 concurrent image corrections, two image sources, one removed hero, and independently reviewed Jagi budget; preserve all staged product prices and immutable history."
+}

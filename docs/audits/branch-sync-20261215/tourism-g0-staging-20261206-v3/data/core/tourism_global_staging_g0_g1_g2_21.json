@@ -1,0 +1,482 @@
+{
+  "batch": "G0/G1/G2-21",
+  "asOf": "2026-12-06",
+  "base": "5c713860efd6657db75ed65814263bf76375a679",
+  "status": "staging_review",
+  "summary": {
+    "locations": 502,
+    "changed": 3,
+    "menu": 385,
+    "official": 104,
+    "unverified": 281,
+    "unverifiedPriced": 202,
+    "visitNotes": 93
+  },
+  "records": [
+    {
+      "index": 331,
+      "name": "パンダ茶房by銀座清月堂",
+      "before": {
+        "name": "パンダ茶房by銀座清月堂",
+        "coord": [
+          35.7074261199712,
+          139.77337530849377
+        ],
+        "dist": "上野駅から徒歩7分",
+        "desc": "松坂屋上野店にあるパンダモチーフの人気カフェ。愛らしいパンダシルエットのパフェや店内のぬいぐるみが話題。",
+        "tags": [
+          "all",
+          "food",
+          "cafe"
+        ],
+        "image": "../images/観光地/パンダ茶房by銀座清月堂.jpg",
+        "hours": "10:00〜19:00（L.O.18:30）／不定休",
+        "fee": "1,320円〜",
+        "name_i18n": {
+          "ja": "パンダ茶房by銀座清月堂",
+          "zh": "熊猫茶房by银座清月堂",
+          "en": "Panda Sabo by Ginza Seigetsudo",
+          "ko": "판다 다방 by 긴자 세이게츠도"
+        },
+        "desc_i18n": {
+          "ja": "松坂屋上野店にあるパンダモチーフの人気カフェ。愛らしいパンダシルエットのパフェや店内のぬいぐるみが話題。",
+          "zh": "松坂屋上野店内熊猫主题人气咖啡，可爱熊猫剪影芭菲与店内玩偶话题不断。",
+          "en": "A panda-themed café in Matsuzakaya Ueno, famous for panda-silhouette parfaits and plush toys all around.",
+          "ko": "마쓰자카야 우노 점에 있는 판다 모티브 인기 카페, 귀여운 판다 실루엣 파르페와 매장 인형이 화제."
+        },
+        "hours_i18n": {
+          "ja": "10:00〜19:00（L.O.18:30）／不定休",
+          "zh": "10:00~19:00（L.O.18:30）／不定期休",
+          "en": "10:00-19:00 (L.O. 18:30) / irregular holidays",
+          "ko": "10:00~19:00 (L.O. 18:30) / 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "1,320円〜",
+          "zh": "1,320日元〜",
+          "en": "from ¥1,320",
+          "ko": "1,320엔〜"
+        },
+        "address": "東京都台東区上野3-29-5 松坂屋上野店本館M2F",
+        "menu": [
+          {
+            "item": "有機栽培珈琲ゼリーパフェ",
+            "price": "1,320円",
+            "cover": "../images/観光地/パンダ茶房by銀座清月堂.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "白桃のパンダパフェ",
+            "price": "1,760円",
+            "cover": "../images/観光地/パンダ茶房by銀座清月堂.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "有機栽培珈琲ゼリーパフェ",
+            "zh": "有机咖啡果冻芭菲",
+            "en": "Organic coffee jelly parfait",
+            "ko": "유기농 커피 젤리 파르페"
+          },
+          {
+            "ja": "白桃のパンダパフェ",
+            "zh": "白桃熊猫芭菲",
+            "en": "White peach panda parfait",
+            "ko": "백도 팬더 파르페"
+          }
+        ]
+      },
+      "after": {
+        "name": "パンダ茶房by銀座清月堂",
+        "coord": [
+          35.7074261199712,
+          139.77337530849377
+        ],
+        "dist": "上野駅から徒歩7分",
+        "desc": "松坂屋上野店にあるパンダモチーフの人気カフェ。愛らしいパンダシルエットのパフェや店内のぬいぐるみが話題。",
+        "tags": [
+          "all",
+          "food",
+          "cafe"
+        ],
+        "image": "../images/観光地/パンダ茶房by銀座清月堂.jpg",
+        "hours": "10:00〜19:00（L.O.18:30）／不定休",
+        "name_i18n": {
+          "ja": "パンダ茶房by銀座清月堂",
+          "zh": "熊猫茶房by银座清月堂",
+          "en": "Panda Sabo by Ginza Seigetsudo",
+          "ko": "판다 다방 by 긴자 세이게츠도"
+        },
+        "desc_i18n": {
+          "ja": "松坂屋上野店にあるパンダモチーフの人気カフェ。愛らしいパンダシルエットのパフェや店内のぬいぐるみが話題。",
+          "zh": "松坂屋上野店内熊猫主题人气咖啡，可爱熊猫剪影芭菲与店内玩偶话题不断。",
+          "en": "A panda-themed café in Matsuzakaya Ueno, famous for panda-silhouette parfaits and plush toys all around.",
+          "ko": "마쓰자카야 우노 점에 있는 판다 모티브 인기 카페, 귀여운 판다 실루엣 파르페와 매장 인형이 화제."
+        },
+        "hours_i18n": {
+          "ja": "10:00〜19:00（L.O.18:30）／不定休",
+          "zh": "10:00~19:00（L.O.18:30）／不定期休",
+          "en": "10:00-19:00 (L.O. 18:30) / irregular holidays",
+          "ko": "10:00~19:00 (L.O. 18:30) / 부정기 휴무"
+        },
+        "address": "東京都台東区上野3-29-5 松坂屋上野店本館M2F",
+        "menu": [
+          {
+            "item": "有機栽培珈琲ゼリーパフェ",
+            "price": "1,320円（税込）",
+            "cover": "../images/観光地/パンダ茶房by銀座清月堂.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://www.matsuzakaya.co.jp/ueno/topics/220601_pandasabo.html",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "白桃のパンダパフェ",
+            "price": "1,760円（税込）",
+            "cover": "../images/観光地/パンダ茶房by銀座清月堂.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://www.matsuzakaya.co.jp/ueno/topics/220601_pandasabo.html",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "有機栽培珈琲ゼリーパフェ",
+            "zh": "有机咖啡果冻芭菲",
+            "en": "Organic coffee jelly parfait",
+            "ko": "유기농 커피 젤리 파르페"
+          },
+          {
+            "ja": "白桃のパンダパフェ",
+            "zh": "白桃熊猫芭菲",
+            "en": "White peach panda parfait",
+            "ko": "백도 팬더 파르페"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "掲載価格は百貨店の公開紹介情報による。メニューの提供状況・価格は来店時に確認。",
+            "i18n": {
+              "ja": "掲載価格は百貨店の公開紹介情報による。メニューの提供状況・価格は来店時に確認。",
+              "zh": "所列价格来自百货店公开介绍，实际供应及价格请到店确认。",
+              "en": "Prices are from the department store's published feature; confirm current availability and prices at the café.",
+              "ko": "백화점 공개 소개 자료의 가격이며, 현재 판매 여부와 가격은 매장에서 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.matsuzakaya.co.jp/ueno/topics/220601_pandasabo.html",
+        "https://www.matsuzakaya.co.jp/ueno/",
+        "https://www.matsuzakaya.co.jp/ueno/restaurant/"
+      ],
+      "reason": "Department store current homepage search index still links its published menu article, which specifies both tax-inclusive prices. The older article and inaccessible full current menu do not establish present stock; add explicit availability caveat."
+    },
+    {
+      "index": 374,
+      "name": "なぜ蕎麦にラー油を入れるのか",
+      "before": {
+        "name": "なぜ蕎麦にラー油を入れるのか",
+        "coord": [
+          35.6999151,
+          139.7076117
+        ],
+        "dist": "東新宿駅 徒歩1分",
+        "desc": "東新宿駅前の個性派つけ蕎麦店。ラー油の効いたピリ辛つけ汁が名物で、生卵やフライドガーリックのトッピングも楽しめる。",
+        "tags": [
+          "all",
+          "food",
+          "history"
+        ],
+        "image": "../images/観光地/なぜ蕎麦にラー油を入れるのか.jpg",
+        "hours": "11:00～16:00、17:30～22:00／無休",
+        "fee": "1,050円〜",
+        "name_i18n": {
+          "ja": "なぜ蕎麦にラー油を入れるのか",
+          "zh": "为什么荞麦面要加辣油",
+          "en": "Why Put Chili Oil in Soba",
+          "ko": "왜 소바에 라유를 넣는가"
+        },
+        "desc_i18n": {
+          "ja": "東新宿駅前の個性派つけ蕎麦店。ラー油の効いたピリ辛つけ汁が名物で、生卵やフライドガーリックのトッピングも楽しめる。",
+          "zh": "东新宿站前的个性蘸面荞麦店。辣油蘸汁微辣上头是招牌，还可加生蛋、炸蒜等配料。",
+          "en": "An idiosyncratic dipping-soba spot by Higashi-Shinjuku Station; the chili-oil dipping sauce is the draw, with raw egg and fried garlic toppings to try.",
+          "ko": "히가시신주쿠역 앞 개성 넘치는 츠케소바집. 라유가 들어간 매콤한 츠유가 명물이고, 날계란이나 튀긴 마늘 토핑도 즐길 수 있어요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～16:00、17:30～22:00／無休",
+          "zh": "11:00～16:00、17:30～22:00／无休",
+          "en": "11:00–16:00, 17:30–22:00 / Open daily",
+          "ko": "11:00~16:00, 17:30~22:00／무휴"
+        },
+        "fee_i18n": {
+          "ja": "1,050円〜",
+          "zh": "1,050日元〜",
+          "en": "from ¥1,050",
+          "ko": "1,050엔〜"
+        },
+        "address": "東京都新宿区大久保1-3-22",
+        "menu": [
+          {
+            "item": "肉そば（大）",
+            "price": "1,050円",
+            "cover": "../images/観光地/なぜ蕎麦にラー油を入れるのか.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ポーク蕎麦とろ入り",
+            "price": "1,170円",
+            "cover": "../images/観光地/なぜ蕎麦にラー油を入れるのか.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "肉そば（大）",
+            "zh": "肉荞麦面（大）",
+            "en": "Meat soba (large)",
+            "ko": "고기 소바(대)"
+          },
+          {
+            "ja": "ポーク蕎麦とろ入り",
+            "zh": "猪肉荞麦面加山药泥",
+            "en": "Pork soba with grated yam",
+            "ko": "돼지고기 소바(토로 추가)"
+          }
+        ]
+      },
+      "after": {
+        "name": "なぜ蕎麦にラー油を入れるのか",
+        "coord": [
+          35.6999151,
+          139.7076117
+        ],
+        "dist": "東新宿駅 徒歩1分",
+        "desc": "東新宿駅前の個性派つけ蕎麦店。ラー油の効いたピリ辛つけ汁が名物で、生卵やフライドガーリックのトッピングも楽しめる。",
+        "tags": [
+          "all",
+          "food",
+          "history"
+        ],
+        "image": "../images/観光地/なぜ蕎麦にラー油を入れるのか.jpg",
+        "hours": "11:00～16:00、17:30～21:30（土日祝は21:00閉店）",
+        "name_i18n": {
+          "ja": "なぜ蕎麦にラー油を入れるのか",
+          "zh": "为什么荞麦面要加辣油",
+          "en": "Why Put Chili Oil in Soba",
+          "ko": "왜 소바에 라유를 넣는가"
+        },
+        "desc_i18n": {
+          "ja": "東新宿駅前の個性派つけ蕎麦店。ラー油の効いたピリ辛つけ汁が名物で、生卵やフライドガーリックのトッピングも楽しめる。",
+          "zh": "东新宿站前的个性蘸面荞麦店。辣油蘸汁微辣上头是招牌，还可加生蛋、炸蒜等配料。",
+          "en": "An idiosyncratic dipping-soba spot by Higashi-Shinjuku Station; the chili-oil dipping sauce is the draw, with raw egg and fried garlic toppings to try.",
+          "ko": "히가시신주쿠역 앞 개성 넘치는 츠케소바집. 라유가 들어간 매콤한 츠유가 명물이고, 날계란이나 튀긴 마늘 토핑도 즐길 수 있어요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～16:00、17:30～21:30（土日祝は21:00閉店）",
+          "zh": "11:00–16:00、17:30–21:30（周末及节假日21:00闭店）",
+          "en": "11:00–16:00, 17:30–21:30 (closes 21:00 weekends and holidays)",
+          "ko": "11:00~16:00, 17:30~21:30(주말·공휴일 21:00 폐점)"
+        },
+        "address": "東京都新宿区大久保1-3-22",
+        "menu": [
+          {
+            "item": "肉そば（大）",
+            "cover": "../images/観光地/なぜ蕎麦にラー油を入れるのか.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ポーク蕎麦とろ入り",
+            "cover": "../images/観光地/なぜ蕎麦にラー油を入れるのか.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "肉そば（大）",
+            "zh": "肉荞麦面（大）",
+            "en": "Meat soba (large)",
+            "ko": "고기 소바(대)"
+          },
+          {
+            "ja": "ポーク蕎麦とろ入り",
+            "zh": "猪肉荞麦面加山药泥",
+            "en": "Pork soba with grated yam",
+            "ko": "돼지고기 소바(토로 추가)"
+          }
+        ]
+      },
+      "sources": [
+        "https://www.nomimono.co.jp/brand/nazesoba/shop/higashi_shinjukuten.php",
+        "https://nomimono.co.jp/brand/nazesoba/",
+        "https://demae-can.com/shop/menu/3207170"
+      ],
+      "reason": "Official branch confirms 11–16, 17:30–21:30, weekends and holidays 21:00; delivery prices cannot substantiate in-store prices. Preserve menu identities and illustrations; remove unsupported amounts."
+    },
+    {
+      "index": 380,
+      "name": "味噌一 高円寺本店",
+      "before": {
+        "name": "味噌一 高円寺本店",
+        "coord": [
+          35.699251,
+          139.654425
+        ],
+        "dist": "東高円寺駅 徒歩7分",
+        "desc": "東高円寺の味噌ラーメン店。52種の味噌ダレから選べ、20円のカンパでトッピングが増える独自システムで知られる。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/味噌一 高円寺本店.jpg",
+        "hours": "11:00～翌5:00／無休",
+        "fee": "味噌一らーめん 1,000円〜",
+        "name_i18n": {
+          "ja": "味噌一 高円寺本店",
+          "zh": "味噌一 高圆寺本店",
+          "en": "Miso-ichi Koenji Honten",
+          "ko": "미소이치 코엔지 본점"
+        },
+        "desc_i18n": {
+          "ja": "東高円寺の味噌ラーメン店。52種の味噌ダレから選べ、20円のカンパでトッピングが増える独自システムで知られる。",
+          "zh": "东高圆寺的味噌拉面店。可选52种味噌酱，20日元\"捐献加料\"即可追加配料的独特系统闻名。",
+          "en": "A miso-ramen shop in Higashi-Koenji known for its unique kanpa system: pick from 52 miso bases, and a 20-yen donation adds toppings.",
+          "ko": "히가시코엔지 미소 라멘집. 52종 미소 소스에서 고르고 20엔 캉파로 토핑이 늘어나는 독특한 시스템으로 유명해요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～翌5:00／無休",
+          "zh": "11:00～次日5:00／无休",
+          "en": "11:00–5:00 a.m. / Open daily",
+          "ko": "11:00~다음 날 5:00／무휴"
+        },
+        "fee_i18n": {
+          "ja": "味噌一らーめん 1,000円〜",
+          "zh": "味噌一拉面 1,000日元起",
+          "en": "From ¥1,000 (Misoichi Ramen)",
+          "ko": "미소이치 라멘 1,000엔~"
+        },
+        "address": "東京都杉並区高円寺南2-35-15 三晃ビル1F",
+        "menu": [
+          {
+            "item": "味噌一らーめん",
+            "price": "1,000円",
+            "cover": "../images/観光地/味噌一 高円寺本店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "味噌一豆芽（もやし）",
+            "price": "1,100円",
+            "cover": "../images/観光地/味噌一 高円寺本店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "味噌一野菜（野菜）",
+            "price": "1,150円",
+            "cover": "../images/観光地/味噌一 高円寺本店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "味噌一らーめん",
+            "zh": "味噌一拉面",
+            "en": "Misoichi Ramen",
+            "ko": "미소이치 라멘"
+          },
+          {
+            "ja": "味噌一豆芽（もやし）",
+            "zh": "味噌一豆芽拉面",
+            "en": "Misoichi Bean Sprout",
+            "ko": "미소이치 콩나물"
+          },
+          {
+            "ja": "味噌一野菜（野菜）",
+            "zh": "味噌一蔬菜拉面",
+            "en": "Misoichi Vegetable",
+            "ko": "미소이치 야채"
+          }
+        ]
+      },
+      "after": {
+        "name": "味噌一 高円寺本店",
+        "coord": [
+          35.699251,
+          139.654425
+        ],
+        "dist": "東高円寺駅 徒歩7分",
+        "desc": "環七通り沿いの味噌ラーメン専門店。52種類の材料を合わせた独自の味噌ダレが特徴。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/味噌一 高円寺本店.jpg",
+        "hours": "11:00～翌5:00（掲載情報・変更の場合あり）",
+        "name_i18n": {
+          "ja": "味噌一 高円寺本店",
+          "zh": "味噌一 高圆寺本店",
+          "en": "Miso-ichi Koenji Honten",
+          "ko": "미소이치 코엔지 본점"
+        },
+        "desc_i18n": {
+          "ja": "環七通り沿いの味噌ラーメン専門店。52種類の材料を合わせた独自の味噌ダレが特徴。",
+          "zh": "环七通沿线的味噌拉面专门店，特色是使用52种原料调配的独家味噌酱。",
+          "en": "A miso ramen specialist on Kannana-dori, known for its signature miso sauce blended from 52 ingredients.",
+          "ko": "간나나도리의 미소 라멘 전문점. 52가지 재료를 배합한 독자적인 미소 소스가 특징."
+        },
+        "hours_i18n": {
+          "ja": "11:00～翌5:00（掲載情報・変更の場合あり）",
+          "zh": "11:00–次日5:00（公开资料，可能变更）",
+          "en": "11:00–05:00 next day (listed hours; subject to change)",
+          "ko": "11:00~다음 날 05:00(공개 정보, 변경 가능)"
+        },
+        "address": "東京都杉並区高円寺南2-35-15 三晃ビル1F",
+        "menu": [
+          {
+            "item": "味噌一らーめん",
+            "cover": "../images/観光地/味噌一 高円寺本店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "味噌一豆芽（もやし）",
+            "cover": "../images/観光地/味噌一 高円寺本店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "味噌一野菜（野菜）",
+            "cover": "../images/観光地/味噌一 高円寺本店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "味噌一らーめん",
+            "zh": "味噌一拉面",
+            "en": "Misoichi Ramen",
+            "ko": "미소이치 라멘"
+          },
+          {
+            "ja": "味噌一豆芽（もやし）",
+            "zh": "味噌一豆芽拉面",
+            "en": "Misoichi Bean Sprout",
+            "ko": "미소이치 콩나물"
+          },
+          {
+            "ja": "味噌一野菜（野菜）",
+            "zh": "味噌一蔬菜拉面",
+            "en": "Misoichi Vegetable",
+            "ko": "미소이치 야채"
+          }
+        ]
+      },
+      "sources": [
+        "https://san-tatsu.jp/articles/204117/",
+        "https://tabelog.com/tokyo/A1319/A131904/13004327/dtlmenu/",
+        "https://retty.me/area/PRE13/ARE12/SUB1204/100000117681/"
+      ],
+      "reason": "2022 interview confirms a single signature sauce blended from 52 ingredients, not 52 selectable misos. Old menu prices not current primary-source verified; official site inaccessible. Avoid claiming current donation price or fixed day-off; preserve posted hours with caveat."
+    }
+  ]
+}

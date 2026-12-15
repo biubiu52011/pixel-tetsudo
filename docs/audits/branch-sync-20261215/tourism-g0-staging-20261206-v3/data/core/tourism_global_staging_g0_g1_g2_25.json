@@ -1,0 +1,627 @@
+{
+  "batch": "G0/G1/G2-25",
+  "asOf": "2026-12-06",
+  "base": "858b860c4ee0d04e9e1b521305475d0d381ecdba",
+  "status": "staging_review",
+  "summary": {
+    "locations": 502,
+    "changed": 3,
+    "menu": 385,
+    "official": 113,
+    "unverified": 272,
+    "unverifiedPriced": 172,
+    "visitNotes": 103
+  },
+  "records": [
+    {
+      "index": 21,
+      "name": "尾花（Obana）うなぎ料理",
+      "before": {
+        "name": "尾花（Obana）うなぎ料理",
+        "coord": [
+          35.731778,
+          139.798083
+        ],
+        "dist": "5 min walk",
+        "desc": "駅から歩いて5分。東京でも指折りの百年を超えるうなぎの老舗で、かつてミシュランの星も獲得していた。料理だけでなく、伝統的な日本庭園も見どころの一つ。",
+        "tags": [
+          "food",
+          "all"
+        ],
+        "image": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+        "hours": "水～日・祝 11:30～13:30／16:00～19:30（売切れ次第終了）月・火休",
+        "fee": "うな重 6,000円〜",
+        "name_i18n": {
+          "ja": "尾花（Obana）うなぎ料理",
+          "zh": "尾花（Obana）鳗鱼饭",
+          "en": "Obana Unagi Cuisine",
+          "ko": "오바나 장어 요리"
+        },
+        "desc_i18n": {
+          "ja": "駅から歩いて5分。東京でも指折りの百年を超えるうなぎの老舗で、かつてミシュランの星も獲得していた。料理だけでなく、伝統的な日本庭園も見どころの一つ。",
+          "zh": "从车站步行5分钟。东京数一数二的百年鳗鱼老店，曾获米其林一星。不仅是料理，传统日式庭院本身也是看点之一。",
+          "en": "A 5-minute walk from the station. One of Tokyos top century-old eel restaurants, once awarded a Michelin star. Beyond the food, the traditional Japanese garden is also one of the highlights.",
+          "ko": "역에서 걸어서 5분. 도쿄에서도 손꼽히는 백 년이 넘은 장어 노포로, 한때 미슐랭 스타도 받았어요. 요리뿐만 아니라 전통적인 일본 정원도 볼거리 중 하나예요."
+        },
+        "hours_i18n": {
+          "ja": "水～日・祝 11:30～13:30／16:00～19:30（売切れ次第終了）月・火休",
+          "zh": "周三至周日及节假日 11:30–13:30／16:00–19:30（售完提前结束）；周一、周二休",
+          "en": "Wed–Sun and holidays 11:30–13:30 / 16:00–19:30 (closes when sold out); closed Mon–Tue",
+          "ko": "수~일·공휴일 11:30~13:30 / 16:00~19:30(소진 시 종료), 월·화 휴무"
+        },
+        "fee_i18n": {
+          "ja": "うな重 6,000円〜",
+          "zh": "鳗鱼重盒 6,000日元起",
+          "en": "Unaju from ¥6,000",
+          "ko": "우나주 6,000엔~"
+        },
+        "address": "東京都荒川区南千住5-33-1",
+        "menu": [
+          {
+            "item": "うな重（小）",
+            "price": "6,000円",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "うな重（大）",
+            "price": "7,000円",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "白焼",
+            "price": "6,000円",
+            "img": "../images/料理/尾花（Obana）うなぎ料理_2_白焼.jpg"
+          },
+          {
+            "item": "蒲焼（小）",
+            "price": "5,600円",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "蒲焼（大）",
+            "price": "6,600円",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "うな重（小）",
+            "zh": "鳗鱼重盒（小）",
+            "en": "Unaju (small)",
+            "ko": "우나주(소)"
+          },
+          {
+            "ja": "うな重（大）",
+            "zh": "鳗鱼重盒（大）",
+            "en": "Unaju (large)",
+            "ko": "우나주(대)"
+          },
+          {
+            "ja": "白焼",
+            "zh": "白烧鳗鱼",
+            "en": "Shirayaki",
+            "ko": "시라야키"
+          },
+          {
+            "ja": "蒲焼（小）",
+            "zh": "蒲烧（小）",
+            "en": "Kabayaki (small)",
+            "ko": "가바야키(소)"
+          },
+          {
+            "ja": "蒲焼（大）",
+            "zh": "蒲烧（大）",
+            "en": "Kabayaki (large)",
+            "ko": "가바야키(대)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "予約不可（掲載店舗情報による）。",
+            "i18n": {
+              "ja": "予約不可（掲載店舗情報による）。",
+              "zh": "不接受预约（据公开店铺资料）。",
+              "en": "Reservations are not accepted, according to published restaurant listings.",
+              "ko": "예약 불가(공개 매장 정보 기준)."
+            }
+          },
+          {
+            "text": "現金のみ（掲載情報による）。価格・営業は来店前に要確認。",
+            "i18n": {
+              "ja": "現金のみ（掲載情報による）。価格・営業は来店前に要確認。",
+              "zh": "据公开店铺资料仅收现金；到访前确认价格及营业情况。",
+              "en": "Listed as cash only; confirm prices and opening hours before visiting.",
+              "ko": "공개 매장 정보상 현금만 가능. 방문 전 가격과 영업시간 확인."
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "尾花（Obana）うなぎ料理",
+        "coord": [
+          35.731778,
+          139.798083
+        ],
+        "dist": "5 min walk",
+        "desc": "駅から歩いて5分。東京でも指折りの百年を超えるうなぎの老舗で、かつてミシュランの星も獲得していた。料理だけでなく、伝統的な日本庭園も見どころの一つ。",
+        "tags": [
+          "food",
+          "all"
+        ],
+        "image": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+        "hours": "水～日・祝 11:30～13:30／16:00～19:30（売切れ次第終了）月・火休",
+        "name_i18n": {
+          "ja": "尾花（Obana）うなぎ料理",
+          "zh": "尾花（Obana）鳗鱼饭",
+          "en": "Obana Unagi Cuisine",
+          "ko": "오바나 장어 요리"
+        },
+        "desc_i18n": {
+          "ja": "駅から歩いて5分。東京でも指折りの百年を超えるうなぎの老舗で、かつてミシュランの星も獲得していた。料理だけでなく、伝統的な日本庭園も見どころの一つ。",
+          "zh": "从车站步行5分钟。东京数一数二的百年鳗鱼老店，曾获米其林一星。不仅是料理，传统日式庭院本身也是看点之一。",
+          "en": "A 5-minute walk from the station. One of Tokyos top century-old eel restaurants, once awarded a Michelin star. Beyond the food, the traditional Japanese garden is also one of the highlights.",
+          "ko": "역에서 걸어서 5분. 도쿄에서도 손꼽히는 백 년이 넘은 장어 노포로, 한때 미슐랭 스타도 받았어요. 요리뿐만 아니라 전통적인 일본 정원도 볼거리 중 하나예요."
+        },
+        "hours_i18n": {
+          "ja": "水～日・祝 11:30～13:30／16:00～19:30（売切れ次第終了）月・火休",
+          "zh": "周三至周日及节假日 11:30–13:30／16:00–19:30（售完提前结束）；周一、周二休",
+          "en": "Wed–Sun and holidays 11:30–13:30 / 16:00–19:30 (closes when sold out); closed Mon–Tue",
+          "ko": "수~일·공휴일 11:30~13:30 / 16:00~19:30(소진 시 종료), 월·화 휴무"
+        },
+        "address": "東京都荒川区南千住5-33-1",
+        "menu": [
+          {
+            "item": "うな重（小）",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "うな重（大）",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "白焼",
+            "img": "../images/料理/尾花（Obana）うなぎ料理_2_白焼.jpg"
+          },
+          {
+            "item": "蒲焼（小）",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "蒲焼（大）",
+            "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "うな重（小）",
+            "zh": "鳗鱼重盒（小）",
+            "en": "Unaju (small)",
+            "ko": "우나주(소)"
+          },
+          {
+            "ja": "うな重（大）",
+            "zh": "鳗鱼重盒（大）",
+            "en": "Unaju (large)",
+            "ko": "우나주(대)"
+          },
+          {
+            "ja": "白焼",
+            "zh": "白烧鳗鱼",
+            "en": "Shirayaki",
+            "ko": "시라야키"
+          },
+          {
+            "ja": "蒲焼（小）",
+            "zh": "蒲烧（小）",
+            "en": "Kabayaki (small)",
+            "ko": "가바야키(소)"
+          },
+          {
+            "ja": "蒲焼（大）",
+            "zh": "蒲烧（大）",
+            "en": "Kabayaki (large)",
+            "ko": "가바야키(대)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "予約不可（掲載店舗情報による）。",
+            "i18n": {
+              "ja": "予約不可（掲載店舗情報による）。",
+              "zh": "不接受预约（据公开店铺资料）。",
+              "en": "Reservations are not accepted, according to published restaurant listings.",
+              "ko": "예약 불가(공개 매장 정보 기준)."
+            }
+          },
+          {
+            "text": "現金のみ（掲載情報による）。価格・営業は来店前に要確認。",
+            "i18n": {
+              "ja": "現金のみ（掲載情報による）。価格・営業は来店前に要確認。",
+              "zh": "据公开店铺资料仅收现金；到访前确认价格及营业情况。",
+              "en": "Listed as cash only; confirm prices and opening hours before visiting.",
+              "ko": "공개 매장 정보상 현금만 가능. 방문 전 가격과 영업시간 확인."
+            }
+          },
+          {
+            "text": "掲載情報では未就学児入店不可。全員が揃ってから案内。",
+            "i18n": {
+              "ja": "掲載情報では未就学児入店不可。全員が揃ってから案内。",
+              "zh": "据公开店铺资料，未入学儿童不可入店；同行者到齐后方可入座。",
+              "en": "Published listing says preschool children are not admitted; the whole party must be present before seating.",
+              "ko": "공개 매장 정보상 미취학 아동 입장 불가. 일행 전원이 모인 후 안내."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlmenu/",
+        "https://tabelog.com/tokyo/A1324/A132401/13003509/"
+      ],
+      "reason": "The five prices originate in a user-edited menu last edited 2024-10-28, not a current primary source. Remove old numeric prices and duplicate fee; keep dishes, images and existing visit guidance. Listing states no preschool children and all guests must be present before seating."
+    },
+    {
+      "index": 220,
+      "name": "清澄白河フジマル醸造所",
+      "before": {
+        "name": "清澄白河フジマル醸造所",
+        "coord": [
+          35.679139,
+          139.800706
+        ],
+        "dist": "清澄白河駅より徒歩5分",
+        "desc": "1階にワイン醸造所、2階にイタリア料理店を備える都市型ワイナリー。ワインの小売販売も行う。専用テイスティングルームと従来の試飲メニューは終了。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/清澄白河フジマル醸造所.jpg",
+        "hours": "水～日11:30～15:00（L.O.14:00）／17:00～23:00（L.O.21:30）、月・火休（祝日は変動）",
+        "fee": "グラスワイン 880円〜 / ランチコース 7,150円",
+        "name_i18n": {
+          "ja": "清澄白河フジマル醸造所",
+          "zh": "清澄白河藤丸酿酒所",
+          "en": "Kiyosumi-Shirakawa Fujimaru Brewery",
+          "ko": "기요스미시라카와 후지마루 양조소"
+        },
+        "desc_i18n": {
+          "ja": "1階にワイン醸造所、2階にイタリア料理店を備える都市型ワイナリー。ワインの小売販売も行う。専用テイスティングルームと従来の試飲メニューは終了。",
+          "zh": "一楼为葡萄酒酿造所，二楼为意大利餐厅，亦提供葡萄酒零售。独立品鉴室及原品鉴套餐已停止。",
+          "en": "Urban winery with production on the first floor and an Italian restaurant upstairs, also offering wine retail. The dedicated tasting room and former tasting menu have ended.",
+          "ko": "1층 와인 양조장과 2층 이탈리아 레스토랑을 갖춘 도시형 와이너리. 와인 소매도 운영하며 전용 시음실과 기존 시음 메뉴는 종료되었다."
+        },
+        "hours_i18n": {
+          "ja": "水～日11:30～15:00（L.O.14:00）／17:00～23:00（L.O.21:30）、月・火休（祝日は変動）",
+          "zh": "周三至周日11:30–15:00（最后点单14:00）、17:00–23:00（最后点单21:30）；周一、周二休，节假日另有调整",
+          "en": "Wed–Sun 11:30–15:00 (last order 14:00), 17:00–23:00 (last order 21:30); closed Mon–Tue, holiday exceptions",
+          "ko": "수~일 11:30~15:00(주문 마감 14:00), 17:00~23:00(주문 마감 21:30), 월·화 휴무(공휴일 변동)"
+        },
+        "fee_i18n": {
+          "ja": "グラスワイン 880円〜 / ランチコース 7,150円",
+          "zh": "杯装葡萄酒 880日元起 / 午市套餐 7,150日元",
+          "en": "Glass wine from ¥880 / Lunch course ¥7,150",
+          "ko": "잔 와인 880엔~ / 런치 코스 7,150엔"
+        },
+        "address": "東京都江東区三好2-5-3",
+        "menu": [
+          {
+            "item": "グラス生樽ワイン",
+            "price": "880円〜",
+            "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "舟形マッシュルームと自家製セミドライトマトのサラダ",
+            "price": "1,320円",
+            "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "シェフのおまかせコース（ランチ）",
+            "price": "7,150円",
+            "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "グラス生樽ワイン",
+            "zh": "杯装生桶葡萄酒",
+            "en": "Glass Wine (from barrel)",
+            "ko": "잔 생통 와인"
+          },
+          {
+            "ja": "舟形マッシュルームと自家製セミドライトマトのサラダ",
+            "zh": "舟形蘑菇与自制半干番茄沙拉",
+            "en": "Boat-shaped mushroom & home-dried tomato salad",
+            "ko": "보트 버섯 & 셀프 드라이 토마토 샐러드"
+          },
+          {
+            "ja": "シェフのおまかせコース（ランチ）",
+            "zh": "主厨精选午市套餐",
+            "en": "Chef's omakase course (lunch)",
+            "ko": "쉐프 오마카세 코스(런치)"
+          }
+        ]
+      },
+      "after": {
+        "name": "清澄白河フジマル醸造所",
+        "coord": [
+          35.679139,
+          139.800706
+        ],
+        "dist": "清澄白河駅より徒歩5分",
+        "desc": "1階にワイン醸造所、2階にイタリア料理店を備える都市型ワイナリー。ワインの小売販売も行う。専用テイスティングルームと従来の試飲メニューは終了。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/清澄白河フジマル醸造所.jpg",
+        "hours": "水～日11:30～15:00（L.O.14:00）／17:00～23:00（L.O.21:30）、月・火休（祝日は変動）",
+        "name_i18n": {
+          "ja": "清澄白河フジマル醸造所",
+          "zh": "清澄白河藤丸酿酒所",
+          "en": "Kiyosumi-Shirakawa Fujimaru Brewery",
+          "ko": "기요스미시라카와 후지마루 양조소"
+        },
+        "desc_i18n": {
+          "ja": "1階にワイン醸造所、2階にイタリア料理店を備える都市型ワイナリー。ワインの小売販売も行う。専用テイスティングルームと従来の試飲メニューは終了。",
+          "zh": "一楼为葡萄酒酿造所，二楼为意大利餐厅，亦提供葡萄酒零售。独立品鉴室及原品鉴套餐已停止。",
+          "en": "Urban winery with production on the first floor and an Italian restaurant upstairs, also offering wine retail. The dedicated tasting room and former tasting menu have ended.",
+          "ko": "1층 와인 양조장과 2층 이탈리아 레스토랑을 갖춘 도시형 와이너리. 와인 소매도 운영하며 전용 시음실과 기존 시음 메뉴는 종료되었다."
+        },
+        "hours_i18n": {
+          "ja": "水～日11:30～15:00（L.O.14:00）／17:00～23:00（L.O.21:30）、月・火休（祝日は変動）",
+          "zh": "周三至周日11:30–15:00（最后点单14:00）、17:00–23:00（最后点单21:30）；周一、周二休，节假日另有调整",
+          "en": "Wed–Sun 11:30–15:00 (last order 14:00), 17:00–23:00 (last order 21:30); closed Mon–Tue, holiday exceptions",
+          "ko": "수~일 11:30~15:00(주문 마감 14:00), 17:00~23:00(주문 마감 21:30), 월·화 휴무(공휴일 변동)"
+        },
+        "address": "東京都江東区三好2-5-3",
+        "menu": [
+          {
+            "item": "グラス生樽ワイン",
+            "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "舟形マッシュルームと自家製セミドライトマトのサラダ",
+            "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "シェフのおまかせコース（ランチ）",
+            "price": "7,150円（税込）",
+            "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://www.tablecheck.com/ja/kiyosumi-shirakawa-fujimaru",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "グラス生樽ワイン",
+            "zh": "杯装生桶葡萄酒",
+            "en": "Glass Wine (from barrel)",
+            "ko": "잔 생통 와인"
+          },
+          {
+            "ja": "舟形マッシュルームと自家製セミドライトマトのサラダ",
+            "zh": "舟形蘑菇与自制半干番茄沙拉",
+            "en": "Boat-shaped mushroom & home-dried tomato salad",
+            "ko": "보트 버섯 & 셀프 드라이 토마토 샐러드"
+          },
+          {
+            "ja": "シェフのおまかせコース（ランチ）",
+            "zh": "主厨精选午市套餐",
+            "en": "Chef's omakase course (lunch)",
+            "ko": "쉐프 오마카세 코스(런치)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "ランチのおまかせコースは前日までに予約（掲載コースは1～4名）。料理内容は季節により変動。",
+            "i18n": {
+              "ja": "ランチのおまかせコースは前日までに予約（掲載コースは1～4名）。料理内容は季節により変動。",
+              "zh": "午间主厨套餐需提前一天预约（公布套餐适用1–4人）；菜品随季节变化。",
+              "en": "Reserve the lunch course by the previous day (listed for 1–4 guests); dishes vary seasonally.",
+              "ko": "런치 오마카세는 전날까지 예약(공개 코스 1~4명). 요리는 계절에 따라 변동."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.tablecheck.com/ja/kiyosumi-shirakawa-fujimaru",
+        "https://tabelog.com/tokyo/A1313/A131303/13183713/party/84146735",
+        "https://tabelog.com/tokyo/A1313/A131303/13183713/dtlmenu/"
+      ],
+      "reason": "TableCheck reservation menu and store-managed Tabelog course agree on ¥7,150 tax-inclusive lunch course. Course requires reservation by previous day, 1–4 guests. Remove two other unsupported numeric prices and duplicate fee. Do not reinstate old tasting room."
+    },
+    {
+      "index": 397,
+      "name": "豆虎 赤坂焙煎所",
+      "before": {
+        "name": "豆虎 赤坂焙煎所",
+        "coord": [
+          35.6726,
+          139.7373
+        ],
+        "dist": "赤坂駅より徒歩4分／赤坂見附駅より徒歩3分",
+        "desc": "赤坂にある自家焙煎コーヒー専門店。こだわりの豆を一杯ずつ丁寧にドリップする。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+        "hours": "10:00～20:00／年中無休",
+        "fee": "450円〜",
+        "name_i18n": {
+          "ja": "豆虎 赤坂焙煎所",
+          "zh": "豆虎 赤坂烘焙所",
+          "en": "Mametora Akasaka Baisho",
+          "ko": "마메토라 아카사카 배전소"
+        },
+        "desc_i18n": {
+          "ja": "赤坂にある自家焙煎コーヒー専門店。こだわりの豆を一杯ずつ丁寧にドリップする。",
+          "zh": "赤坂的自家烘焙咖啡专卖店，精选咖啡豆逐杯精心手冲。",
+          "en": "A specialty roaster in Akasaka, carefully hand-dripping its chosen beans one cup at a time.",
+          "ko": "아카사카 홈로스트 커피 전문점. 엄선한 원두를 한 잔씩 정성껏 내려요."
+        },
+        "hours_i18n": {
+          "ja": "10:00～20:00／年中無休",
+          "zh": "10:00～20:00／全年无休",
+          "en": "10:00–20:00 / Open all year round",
+          "ko": "10:00~20:00／연중무휴"
+        },
+        "fee_i18n": {
+          "ja": "450円〜",
+          "zh": "450日元〜",
+          "en": "from ¥450",
+          "ko": "450엔〜"
+        },
+        "address": "東京都港区赤坂3-6-18 赤坂ニューロイヤルビル1F",
+        "menu": [
+          {
+            "item": "本日のスペシャルティコーヒー",
+            "price": "450円〜",
+            "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "本日の水出しアイスコーヒー",
+            "price": "500円〜",
+            "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "カフェオレ",
+            "price": "450円〜",
+            "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "本日のスペシャルティコーヒー",
+            "zh": "今日精品咖啡",
+            "en": "Today's specialty coffee",
+            "ko": "오늘의 스페셜티 커피"
+          },
+          {
+            "ja": "本日の水出しアイスコーヒー",
+            "zh": "今日冷萃冰咖啡",
+            "en": "Today's cold-brew iced coffee",
+            "ko": "오늘의 더치 아이스 커피"
+          },
+          {
+            "ja": "カフェオレ",
+            "zh": "牛奶咖啡",
+            "en": "Café au lait",
+            "ko": "카페오레"
+          }
+        ]
+      },
+      "after": {
+        "name": "豆虎 赤坂焙煎所",
+        "coord": [
+          35.6726,
+          139.7373
+        ],
+        "dist": "赤坂駅より徒歩4分／赤坂見附駅より徒歩3分",
+        "desc": "赤坂にある自家焙煎コーヒー専門店。こだわりの豆を一杯ずつ丁寧にドリップする。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+        "hours": "営業時間は掲載情報に相違あり（来店前に要確認）",
+        "name_i18n": {
+          "ja": "豆虎 赤坂焙煎所",
+          "zh": "豆虎 赤坂烘焙所",
+          "en": "Mametora Akasaka Baisho",
+          "ko": "마메토라 아카사카 배전소"
+        },
+        "desc_i18n": {
+          "ja": "赤坂にある自家焙煎コーヒー専門店。こだわりの豆を一杯ずつ丁寧にドリップする。",
+          "zh": "赤坂的自家烘焙咖啡专卖店，精选咖啡豆逐杯精心手冲。",
+          "en": "A specialty roaster in Akasaka, carefully hand-dripping its chosen beans one cup at a time.",
+          "ko": "아카사카 홈로스트 커피 전문점. 엄선한 원두를 한 잔씩 정성껏 내려요."
+        },
+        "hours_i18n": {
+          "ja": "営業時間は掲載情報に相違あり（来店前に要確認）",
+          "zh": "各公开资料营业时间不一致（到访前请确认）",
+          "en": "Published opening hours differ; confirm before visiting.",
+          "ko": "공개 영업시간 정보가 서로 다름(방문 전 확인 필요)."
+        },
+        "address": "東京都港区赤坂3-6-18 赤坂ニューロイヤルビル1F",
+        "menu": [
+          {
+            "item": "本日のスペシャルティコーヒー",
+            "price": "450円〜",
+            "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "本日の水出しアイスコーヒー",
+            "price": "500円〜",
+            "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "カフェオレ",
+            "price": "450円〜",
+            "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "本日のスペシャルティコーヒー",
+            "zh": "今日精品咖啡",
+            "en": "Today's specialty coffee",
+            "ko": "오늘의 스페셜티 커피"
+          },
+          {
+            "ja": "本日の水出しアイスコーヒー",
+            "zh": "今日冷萃冰咖啡",
+            "en": "Today's cold-brew iced coffee",
+            "ko": "오늘의 더치 아이스 커피"
+          },
+          {
+            "ja": "カフェオレ",
+            "zh": "牛奶咖啡",
+            "en": "Café au lait",
+            "ko": "카페오레"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "掲載価格はTBSの店舗取材時の参考価格。現行価格・営業時間は来店前に確認。",
+            "i18n": {
+              "ja": "掲載価格はTBSの店舗取材時の参考価格。現行価格・営業時間は来店前に確認。",
+              "zh": "所示价格为TBS店铺采访时的参考价；现价及营业时间请到访前确认。",
+              "en": "Prices are reference figures from a TBS shop interview; confirm current prices and hours before visiting.",
+              "ko": "표시 가격은 TBS 매장 취재 당시 참고 가격. 방문 전 현재 가격과 영업시간 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://innovation.tbs.co.jp/akasaka_report/1160/",
+        "https://tabelog.com/tokyo/A1308/A130801/13189035/",
+        "https://www.mametora.jp/shopinfo",
+        "https://www.mametora.jp/cafe"
+      ],
+      "reason": "TBS shop interview confirms all three existing prices as published reference prices, not a current primary menu. Official site direct access failed and TBS hours differ from store-managed Tabelog. Do not choose an unsupported exact schedule; retain prices as reference, remove duplicate budget and flag hours."
+    }
+  ]
+}

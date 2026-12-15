@@ -1,0 +1,759 @@
+{
+  "batch": "G0/G1/G2-46",
+  "asOf": "2026-12-06",
+  "base": "a3cda23c0de0581847967ad7a4ff1892d70a5f7d",
+  "status": "staging_review",
+  "summary": {
+    "locations": 497,
+    "changed": 4,
+    "menu": 371,
+    "official": 143,
+    "unverified": 228,
+    "unverifiedPriced": 20,
+    "visitNotes": 156
+  },
+  "records": [
+    {
+      "index": 484,
+      "name": "ざわさん 北千住サンロード店",
+      "before": {
+        "name": "ざわさん 北千住サンロード店",
+        "coord": [
+          35.75266,
+          139.80298
+        ],
+        "dist": "北千住駅から徒歩約4分",
+        "desc": "開店前から行列のできる「立呑み ざわさん」の姉妹店。1階は予約不可の立ち飲みカウンター、2階は予約可能なテーブル席。気分や人数に合わせて利用できる使い勝手のよさもありがたいかぎりです。もつ焼きをはじめ、和の一品が揃う本店と行き来する人も多く「はしごを楽しんでもらえるよう、当店は和イタリアンを意識したメニュー構成」と、高澤店長。足立市場で仕入れた食材と向き合い、その日かぎりのお品書きで勝負する心意気に魅了されたファンも多く、1階は開店直後に満席になるほどの人気ぶりです。ピークともなると、ぎゅうぎゅうとひしめき合う距離感も心地よく感じるかも。 また、地元の名店の食材を使ったメニューも揃います。「商店街も市場もなくてはならない存在。お店を通じて地域活性を担えるように街を盛り上げたい」。その思いに共感するかのように、この日も立ち飲みカウンターは熱気を帯びていました。",
+        "tags": [
+          "all",
+          "food",
+          "drink",
+          "restaurant"
+        ],
+        "image": "../images/観光地/ざわさん 北千住サンロード店.jpg",
+        "hours": "15:00〜23:00、土曜・日曜・祝日13:00〜23:00",
+        "fee": "酎ハイ 300円〜",
+        "name_i18n": {
+          "ja": "ざわさん 北千住サンロード店",
+          "zh": "座先生 北千住太阳路店",
+          "en": "Zawasan Sunroad",
+          "ko": "자와산 산로도"
+        },
+        "desc_i18n": {
+          "ja": "開店前から行列のできる「立呑み ざわさん」の姉妹店。1階は予約不可の立ち飲みカウンター、2階は予約可能なテーブル席。気分や人数に合わせて利用できる使い勝手のよさもありがたいかぎりです。もつ焼きをはじめ、和の一品が揃う本店と行き来する人も多く「はしごを楽しんでもらえるよう、当店は和イタリアンを意識したメニュー構成」と、高澤店長。足立市場で仕入れた食材と向き合い、その日かぎりのお品書きで勝負する心意気に魅了されたファンも多く、1階は開店直後に満席になるほどの人気ぶりです。ピークともなると、ぎゅうぎゅうとひしめき合う距離感も心地よく感じるかも。 また、地元の名店の食材を使ったメニューも揃います。「商店街も市場もなくてはならない存在。お店を通じて地域活性を担えるように街を盛り上げたい」。その思いに共感するかのように、この日も立ち飲みカウンターは熱気を帯びていました。",
+          "zh": "开门前就排起长队的\"立呑み ざわさん\"的姐妹店。1楼是不可预约的立饮吧台，2楼是可以预约的餐桌座。能按心情和人数选择，这种便利性也令人感激。以烤内脏为主的日式单品与总店互通，往返于两家的客人也很多——\"为了让客人享受串店的乐趣，本店采用意日融合的菜单构成\"，高泽店长说。面对在足立市场进的食材，以当天限定的菜单一决胜负，这种心意吸引了很多粉丝，1楼刚开门就满座，人气可见一斑。高峰期时，摩肩接踵的距离感也许反而让人感到惬意。此外，使用本地名店食材的菜单也很充实。\"商店街和市场都是不可或缺的存在。希望通过店铺为地区活力做贡献，让街区热闹起来\"。仿佛呼应这份心意，这天立饮吧台也热气腾腾。",
+          "en": "The sister shop of \"Tachinomi Zawasan,\" where lines form before opening. The first floor is a standing counter (no reservations), the second floor reservable table seating. The flexibility to match mood and party size is a blessing. Many guests also visit the main shop for its kushi-yaki and washoku lineup — \"so guests can enjoy a crawl, we've shaped the menu with Italian-Japanese touches,\" says manager Takazawa. Fans are drawn by the commitment to Adachi Market ingredients and the day-only menu; the first floor fills right at opening. At peak, the shoulder-to-shoulder closeness can feel part of the charm. Dishes using ingredients from local master shops round out the menu. \"The shopping street and the market are indispensable. Through the shop I want to help energize the area.\" As if in answer, the standing counter radiated heat that day.",
+          "ko": "오픈 전부터 줄이 서는 '입식 사와상'의 자매점. 1층은 예약 불가의 입식 카운터, 2층은 예약 가능한 테이블석. 기분이나 인원수에 맞춰 이용할 수 있는 편리함도 고마울 따름이에요. 모츠야키를 비롯해 일본식 일품 요리가 갖춰진 본점과 오가는 사람도 많아 \"하시고(전전긍긍하며 술집 순례)를 즐길 수 있도록 저희 가게는 와일드 이탈리안을 의식한 메뉴 구성\"이라고 다카자와 점장. 아다치 시장에서 사들인 식자재를 대하며 그날 한정 메뉴로 승부하는 마음가짐에 매료된 팬도 많고 1층은 개점 직후에 만석이 될 정도의 인기예요. 피크 때는 빽빽하게 붙어 있는 거리감도 오히려 기분 좋게 느껴질지도 몰라요. 또 지역 명점의 식자재를 쓴 메뉴도 갖춰져요. \"상점가도 시장도 없어서는 안 될 존재예요. 가게를 통해 지역 활성화에 기여할 수 있도록 거리를 북돋우고 싶어요.\" 그 마음에 공감하듯 이날도 입식 카운터는 열기로 가득했어요."
+        },
+        "hours_i18n": {
+          "ja": "15:00〜23:00、土曜・日曜・祝日13:00〜23:00",
+          "zh": "15:00～23:00、周六日节假日13:00～23:00",
+          "en": "15:00–23:00, Sat/Sun/holidays 13:00–23:00",
+          "ko": "15:00~23:00, 토·일·공휴일 13:00~23:00"
+        },
+        "fee_i18n": {
+          "ja": "酎ハイ 300円〜",
+          "zh": "嗨棒 300日元起",
+          "en": "Chu-hi from ¥300",
+          "ko": "츄하이 300엔~"
+        },
+        "address": "東京都足立区千住4-19-16",
+        "menu": [
+          {
+            "item": "酎ハイ",
+            "price": "300円",
+            "img": "../images/料理/ざわさん 北千住サンロード店_0_酎ハイ.jpg"
+          },
+          {
+            "item": "煮込み",
+            "price": "200円",
+            "img": "../images/料理/ざわさん 北千住サンロード店_1_煮込み.jpg"
+          },
+          {
+            "item": "鶏レバー醤油漬け",
+            "price": "300円",
+            "img": "../images/料理/ざわさん 北千住サンロード店_2_鶏レバー醤油漬け.jpg"
+          },
+          {
+            "item": "白子ポン酢",
+            "price": "450円",
+            "img": "../images/料理/ざわさん 北千住サンロード店_3_白子ポン酢.jpg"
+          },
+          {
+            "item": "ホタテとホタルイカの天麩羅",
+            "price": "500円",
+            "img": "../images/料理/ざわさん 北千住サンロード店_4_ホタテとホタルイカの天麩羅.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "酎ハイ",
+            "zh": "嗨棒（烧酒苏打）",
+            "en": "Chu-hi (shochu highball)",
+            "ko": "츄하이"
+          },
+          {
+            "ja": "煮込み",
+            "zh": "炖牛杂",
+            "en": "Simmered offal",
+            "ko": "곱창 조림"
+          },
+          {
+            "ja": "鶏レバー醤油漬け",
+            "zh": "酱油渍鸡肝",
+            "en": "Soy-marinated chicken liver",
+            "ko": "간장 절임 닭간"
+          },
+          {
+            "ja": "白子ポン酢",
+            "zh": "醋橘渍白子",
+            "en": "Shirako with ponzu",
+            "ko": "백자 폰즈"
+          },
+          {
+            "ja": "ホタテとホタルイカの天麩羅",
+            "zh": "扇贝萤鱿天妇罗",
+            "en": "Scallop & firefly squid tempura",
+            "ko": "가리비 반딧불오징어 덴푸라"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "1階は開店即満席",
+            "i18n": {
+              "ja": "1階は開店即満席",
+              "zh": "一层开门即满",
+              "en": "1F fills at open",
+              "ko": "1층은 오픈 즉시 만석"
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.hotpepper.jp/strJ004576064/",
+        "https://1000bero.net/restaurant-2414/",
+        "https://gourmet.suntory.co.jp/shop/0X00737777/"
+      ],
+      "reason": "Same branch listing updated 2026-03-06 gives 15–23, Wednesday closure, cashless only and seven-minute access. Field report from Feb–Mar 2026 supports ¥300 chuhai only among legacy prices; different branch not used as evidence. Remove four unsupported prices, keep names/images pending availability review.",
+      "after": {
+        "name": "ざわさん 北千住サンロード店",
+        "coord": [
+          35.75266,
+          139.80298
+        ],
+        "dist": "北千住駅から徒歩約7分",
+        "desc": "千住4丁目の立ち飲み居酒屋。1階は立ち飲み、2階はテーブル席。魚介や日替わりの料理などを提供する。",
+        "tags": [
+          "all",
+          "food",
+          "drink",
+          "restaurant"
+        ],
+        "image": "../images/観光地/ざわさん 北千住サンロード店.jpg",
+        "hours": "15:00～23:00／水曜休（祝日・変更は要確認）",
+        "name_i18n": {
+          "ja": "ざわさん 北千住サンロード店",
+          "zh": "座先生 北千住太阳路店",
+          "en": "Zawasan Sunroad",
+          "ko": "자와산 산로도"
+        },
+        "desc_i18n": {
+          "ja": "千住4丁目の立ち飲み居酒屋。1階は立ち飲み、2階はテーブル席。魚介や日替わりの料理などを提供する。",
+          "zh": "千住四丁目的立饮居酒屋，一楼立饮、二楼桌席，供应海鲜及每日变化的菜品。",
+          "en": "Standing izakaya in Senju 4-chome, with standing space on the ground floor and tables upstairs. Serves seafood and rotating dishes.",
+          "ko": "센주 4초메의 선술집. 1층은 스탠딩, 2층은 테이블석이며 해산물 및 일일 메뉴를 제공한다."
+        },
+        "hours_i18n": {
+          "ja": "15:00～23:00／水曜休（祝日・変更は要確認）",
+          "zh": "15:00–23:00／周三休（节假日及变动请确认）",
+          "en": "15:00–23:00; closed Wednesdays (confirm holidays and changes).",
+          "ko": "15:00~23:00 / 수요일 휴무(공휴일·변경 확인)."
+        },
+        "address": "東京都足立区千住4-19-16",
+        "menu": [
+          {
+            "item": "酎ハイ",
+            "price": "300円",
+            "img": "../images/料理/ざわさん 北千住サンロード店_0_酎ハイ.jpg"
+          },
+          {
+            "item": "煮込み",
+            "img": "../images/料理/ざわさん 北千住サンロード店_1_煮込み.jpg"
+          },
+          {
+            "item": "鶏レバー醤油漬け",
+            "img": "../images/料理/ざわさん 北千住サンロード店_2_鶏レバー醤油漬け.jpg"
+          },
+          {
+            "item": "白子ポン酢",
+            "img": "../images/料理/ざわさん 北千住サンロード店_3_白子ポン酢.jpg"
+          },
+          {
+            "item": "ホタテとホタルイカの天麩羅",
+            "img": "../images/料理/ざわさん 北千住サンロード店_4_ホタテとホタルイカの天麩羅.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "酎ハイ",
+            "zh": "嗨棒（烧酒苏打）",
+            "en": "Chu-hi (shochu highball)",
+            "ko": "츄하이"
+          },
+          {
+            "ja": "煮込み",
+            "zh": "炖牛杂",
+            "en": "Simmered offal",
+            "ko": "곱창 조림"
+          },
+          {
+            "ja": "鶏レバー醤油漬け",
+            "zh": "酱油渍鸡肝",
+            "en": "Soy-marinated chicken liver",
+            "ko": "간장 절임 닭간"
+          },
+          {
+            "ja": "白子ポン酢",
+            "zh": "醋橘渍白子",
+            "en": "Shirako with ponzu",
+            "ko": "백자 폰즈"
+          },
+          {
+            "ja": "ホタテとホタルイカの天麩羅",
+            "zh": "扇贝萤鱿天妇罗",
+            "en": "Scallop & firefly squid tempura",
+            "ko": "가리비 반딧불오징어 덴푸라"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "1階は開店即満席",
+            "i18n": {
+              "ja": "1階は開店即満席",
+              "zh": "一层开门即满",
+              "en": "1F fills at open",
+              "ko": "1층은 오픈 즉시 만석"
+            }
+          },
+          {
+            "text": "酎ハイ300円は2026年2～3月の現地取材に基づく参考価格。他4品の現行価格・提供状況は未確認。2026年3月6日更新の店舗情報では現金不可・全席禁煙。2階の予約条件は要確認。",
+            "i18n": {
+              "ja": "酎ハイ300円は2026年2～3月の現地取材に基づく参考価格。他4品の現行価格・提供状況は未確認。2026年3月6日更新の店舗情報では現金不可・全席禁煙。2階の予約条件は要確認。",
+              "zh": "烧酒苏打300日元为2026年2—3月实地报道参考价，其余4项现价及供应未核实。2026年3月6日更新的店铺信息注明不收现金、全席禁烟；二楼预约条件请确认。",
+              "en": "The ¥300 chuhai is a February–March 2026 field-report reference price. Current availability and prices of the four other items are unconfirmed. The listing updated March 6, 2026 states cash is not accepted and all seating is nonsmoking; confirm upstairs reservations.",
+              "ko": "츄하이 300엔은 2026년 2~3월 현지 취재 참고 가격. 나머지 4개 품목의 현행 가격·제공 여부 미확인. 2026년 3월 6일 갱신 점포 정보상 현금 불가·전석 금연, 2층 예약 조건 확인 필요."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 486,
+      "name": "WAVY DUNES",
+      "before": {
+        "name": "WAVY DUNES",
+        "coord": [
+          35.7751305,
+          139.7879781
+        ],
+        "dist": "東武スカイツリーライン西新井駅西口から徒歩約2分",
+        "desc": "モルトウイスキーとフレッシュフルーツのカクテルが二枚看板。本格的なバークオリティと、スタイリッシュかつカジュアルな趣を兼ね備えた一軒です。オープンは2024年11月。全面ガラス張りの店構えにしたのは「バーになじみのない人も臆せずにドアを開けてほしいから」と店主の山口裕司さん。豊富なカクテルメニューを目にしてオーダーに迷ったときは、たとえば好きなフルーツの味を伝えてみてほしいと話します。「思いがけず好みのカクテルと出会えたり、新たな発見があるとバーの楽しみ方がもっと広がるはずです」。そう言って勧めてくれた一杯は、スパイスの香りが複雑に溶け合ったホットバタードラム。心をゆっくりほぐすようなホットカクテルは、寒い日にかぎらず好んでオーダーする女性も多いそうです。店名の「WAVY DUNES」は、トム・クルーズ主演の映画『カクテル』の原作に登場する言葉に由来。直訳すると“波打つ砂丘”の意味ですが、その言葉に込められた思惑は、山口さんのカクテルを片手に聞くにかぎります。",
+        "tags": [
+          "all",
+          "drink",
+          "bar",
+          "food"
+        ],
+        "image": "../images/観光地/WAVY DUNES.jpg",
+        "bestTime": "夜ごはん後",
+        "hours": "16:00～翌1:00",
+        "fee": "チャージ 300円＋ドリンク 1,150円〜",
+        "name_i18n": {
+          "ja": "WAVY DUNES",
+          "zh": "WAVY DUNES",
+          "en": "WAVY DUNES",
+          "ko": "웨이브이던스"
+        },
+        "desc_i18n": {
+          "ja": "モルトウイスキーとフレッシュフルーツのカクテルが二枚看板。本格的なバークオリティと、スタイリッシュかつカジュアルな趣を兼ね備えた一軒です。オープンは2024年11月。全面ガラス張りの店構えにしたのは「バーになじみのない人も臆せずにドアを開けてほしいから」と店主の山口裕司さん。豊富なカクテルメニューを目にしてオーダーに迷ったときは、たとえば好きなフルーツの味を伝えてみてほしいと話します。「思いがけず好みのカクテルと出会えたり、新たな発見があるとバーの楽しみ方がもっと広がるはずです」。そう言って勧めてくれた一杯は、スパイスの香りが複雑に溶け合ったホットバタードラム。心をゆっくりほぐすようなホットカクテルは、寒い日にかぎらず好んでオーダーする女性も多いそうです。店名の「WAVY DUNES」は、トム・クルーズ主演の映画『カクテル』の原作に登場する言葉に由来。直訳すると“波打つ砂丘”の意味ですが、その言葉に込められた思惑は、山口さんのカクテルを片手に聞くにかぎります。",
+          "zh": "麦芽威士忌与鲜果鸡尾酒双招牌，兼具正宗酒吧品质与时尚休闲格调的一家店。2024年11月开业。之所以做成整面玻璃的店面，\"是希望不熟悉酒吧的人也能不怯场推门进来\"，店主山口裕司说。面对琳琅满目的鸡尾酒菜单不知如何下单时，不妨说出喜欢的水果口味试试。\"说不定会意外邂逅合口味的鸡尾酒，有了新发现，酒吧的乐趣也会更宽广\"。他这样推荐的一杯，是香料香气复杂交融的热黄油朗姆酒。这种缓缓融化心情的热鸡尾酒，据说不少女性在冷天以外也爱点。店名\"WAVY DUNES\"出自汤姆·克鲁斯主演的电影《鸡尾酒》原著中出现的词句。直译是\"波浪起伏的沙丘\"，这个词承载的深意，还是端着山口的鸡尾酒听他讲吧。",
+          "en": "Malt whisky and fresh-fruit cocktails are the twin banners of this bar, pairing serious bar quality with a stylish, casual vibe. It opened in November 2024. The all-glass front, says owner Yamaguchi Yuji, exists \"so that people unfamiliar with bars can push the door open without hesitation.\" When the long cocktail menu leaves you stuck, tell them a fruit you love, he suggests. \"Meeting an unexpected favorite, making a new discovery — that's how the pleasure of bars widens.\" The drink he pressed on us was a hot buttered rum with spice aromas melting intricately together. This hot cocktail, which slowly unties the heart, is ordered by many women even beyond cold days, he says. The name \"WAVY DUNES\" comes from a phrase in the novel behind the Tom Cruise film Cocktail. Literally \"undulating sand dunes\" — but the intention behind the name is best heard from Yamaguchi himself, cocktail in hand.",
+          "ko": "몰트 위스키와 신선한 과일 칵테일이 양대 간판. 본격적인 바 퀄리티와 스타일리시하면서 캐주얼한 정취를 겸비한 가게예요. 오픈은 2024년 11월. 전면 유리로 만든 것은 \"바에 익숙하지 않은 사람도 주저 없이 문을 열어 주었으면 해서요\"라고 주인장 야마구치 유지 씨. 풍부한 칵테일 메뉴를 보고 주문이 망설여질 땐 좋아하는 과일 맛을 말해 보라고 조언해요. \"뜻밖에 취향의 칵테일을 만나거나 새로운 발견이 있으면 바를 즐기는 방법이 더 넓어질 거예요.\" 그렇게 권해 준 한 잔은 향신료 향이 복잡하게 어우러진 핫 버터드 럼. 마음을 천천히 풀어 주는 핫 칵테일은 추운 날뿐 아니라 즐겨 주문하는 여성도 많다고 해요. 가게 이름 'WAVY DUNES'는 톰 크루즈 주연 영화 <칵테일> 원작에 등장하는 말에서 유래했어요. 직역하면 '물결치는 사구'라는 뜻인데 그 말에 담긴 뜻은 야마구치 씨의 칵테일을 한 손에 듣는 게 제일이에요."
+        },
+        "hours_i18n": {
+          "ja": "16:00～翌1:00",
+          "zh": "16:00～次日1:00",
+          "en": "16:00–1:00 a.m.",
+          "ko": "16:00~다음 날 1:00"
+        },
+        "fee_i18n": {
+          "ja": "チャージ 300円＋ドリンク 1,150円〜",
+          "zh": "座位费 300日元＋饮品 1,150日元起",
+          "en": "Cover ¥300 + drinks from ¥1,150",
+          "ko": "차지 300엔+음료 1,150엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "夜ごはん後",
+          "zh": "晚餐后",
+          "en": "After dinner",
+          "ko": "저녁식사 후"
+        },
+        "address": "東京都足立区西新井栄町2-8-3",
+        "menu": [
+          {
+            "item": "ホットバタードラム",
+            "price": "1,150円",
+            "cover": "../images/観光地/WAVY DUNES.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "LOCO GIRL",
+            "price": "1,250円",
+            "cover": "../images/観光地/WAVY DUNES.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ホットバタードラム",
+            "zh": "热黄油朗姆",
+            "en": "Hot buttered rum",
+            "ko": "핫 버터드 럼"
+          },
+          {
+            "ja": "LOCO GIRL",
+            "zh": "LOCO GIRL（招牌鸡尾酒）",
+            "en": "LOCO GIRL (signature cocktail)",
+            "ko": "LOCO GIRL"
+          }
+        ]
+      },
+      "sources": [
+        "https://www.adachikanko.net/recommend/%E4%BB%8A%E5%A4%9C%E3%81%AF%E3%83%90%E3%83%BC%E3%81%A7%E5%A4%A2%E8%A6%8B%E5%BF%83%E5%9C%B0%E3%81%AE%E3%82%AB%E3%82%AF%E3%83%86%E3%83%AB%E3%82%92",
+        "https://www.hotpepper.jp/strJ003984472/map/"
+      ],
+      "reason": "Tourism association dated 2026-02-28 supports both legacy prices and cover charge; no current official item price confirmed. Booking listing corroborates hours and Thursday closure and states age restriction. Preserve dated reference prices and move cover fee to qualified notes.",
+      "after": {
+        "name": "WAVY DUNES",
+        "coord": [
+          35.7751305,
+          139.7879781
+        ],
+        "dist": "東武スカイツリーライン西新井駅西口から徒歩約2分",
+        "desc": "モルトウイスキーとフレッシュフルーツのカクテルが二枚看板。本格的なバークオリティと、スタイリッシュかつカジュアルな趣を兼ね備えた一軒です。オープンは2024年11月。全面ガラス張りの店構えにしたのは「バーになじみのない人も臆せずにドアを開けてほしいから」と店主の山口裕司さん。豊富なカクテルメニューを目にしてオーダーに迷ったときは、たとえば好きなフルーツの味を伝えてみてほしいと話します。「思いがけず好みのカクテルと出会えたり、新たな発見があるとバーの楽しみ方がもっと広がるはずです」。そう言って勧めてくれた一杯は、スパイスの香りが複雑に溶け合ったホットバタードラム。心をゆっくりほぐすようなホットカクテルは、寒い日にかぎらず好んでオーダーする女性も多いそうです。店名の「WAVY DUNES」は、トム・クルーズ主演の映画『カクテル』の原作に登場する言葉に由来。直訳すると“波打つ砂丘”の意味ですが、その言葉に込められた思惑は、山口さんのカクテルを片手に聞くにかぎります。",
+        "tags": [
+          "all",
+          "drink",
+          "bar",
+          "food"
+        ],
+        "image": "../images/観光地/WAVY DUNES.jpg",
+        "bestTime": "夜ごはん後",
+        "hours": "16:00～翌1:00／木曜休",
+        "name_i18n": {
+          "ja": "WAVY DUNES",
+          "zh": "WAVY DUNES",
+          "en": "WAVY DUNES",
+          "ko": "웨이브이던스"
+        },
+        "desc_i18n": {
+          "ja": "モルトウイスキーとフレッシュフルーツのカクテルが二枚看板。本格的なバークオリティと、スタイリッシュかつカジュアルな趣を兼ね備えた一軒です。オープンは2024年11月。全面ガラス張りの店構えにしたのは「バーになじみのない人も臆せずにドアを開けてほしいから」と店主の山口裕司さん。豊富なカクテルメニューを目にしてオーダーに迷ったときは、たとえば好きなフルーツの味を伝えてみてほしいと話します。「思いがけず好みのカクテルと出会えたり、新たな発見があるとバーの楽しみ方がもっと広がるはずです」。そう言って勧めてくれた一杯は、スパイスの香りが複雑に溶け合ったホットバタードラム。心をゆっくりほぐすようなホットカクテルは、寒い日にかぎらず好んでオーダーする女性も多いそうです。店名の「WAVY DUNES」は、トム・クルーズ主演の映画『カクテル』の原作に登場する言葉に由来。直訳すると“波打つ砂丘”の意味ですが、その言葉に込められた思惑は、山口さんのカクテルを片手に聞くにかぎります。",
+          "zh": "麦芽威士忌与鲜果鸡尾酒双招牌，兼具正宗酒吧品质与时尚休闲格调的一家店。2024年11月开业。之所以做成整面玻璃的店面，\"是希望不熟悉酒吧的人也能不怯场推门进来\"，店主山口裕司说。面对琳琅满目的鸡尾酒菜单不知如何下单时，不妨说出喜欢的水果口味试试。\"说不定会意外邂逅合口味的鸡尾酒，有了新发现，酒吧的乐趣也会更宽广\"。他这样推荐的一杯，是香料香气复杂交融的热黄油朗姆酒。这种缓缓融化心情的热鸡尾酒，据说不少女性在冷天以外也爱点。店名\"WAVY DUNES\"出自汤姆·克鲁斯主演的电影《鸡尾酒》原著中出现的词句。直译是\"波浪起伏的沙丘\"，这个词承载的深意，还是端着山口的鸡尾酒听他讲吧。",
+          "en": "Malt whisky and fresh-fruit cocktails are the twin banners of this bar, pairing serious bar quality with a stylish, casual vibe. It opened in November 2024. The all-glass front, says owner Yamaguchi Yuji, exists \"so that people unfamiliar with bars can push the door open without hesitation.\" When the long cocktail menu leaves you stuck, tell them a fruit you love, he suggests. \"Meeting an unexpected favorite, making a new discovery — that's how the pleasure of bars widens.\" The drink he pressed on us was a hot buttered rum with spice aromas melting intricately together. This hot cocktail, which slowly unties the heart, is ordered by many women even beyond cold days, he says. The name \"WAVY DUNES\" comes from a phrase in the novel behind the Tom Cruise film Cocktail. Literally \"undulating sand dunes\" — but the intention behind the name is best heard from Yamaguchi himself, cocktail in hand.",
+          "ko": "몰트 위스키와 신선한 과일 칵테일이 양대 간판. 본격적인 바 퀄리티와 스타일리시하면서 캐주얼한 정취를 겸비한 가게예요. 오픈은 2024년 11월. 전면 유리로 만든 것은 \"바에 익숙하지 않은 사람도 주저 없이 문을 열어 주었으면 해서요\"라고 주인장 야마구치 유지 씨. 풍부한 칵테일 메뉴를 보고 주문이 망설여질 땐 좋아하는 과일 맛을 말해 보라고 조언해요. \"뜻밖에 취향의 칵테일을 만나거나 새로운 발견이 있으면 바를 즐기는 방법이 더 넓어질 거예요.\" 그렇게 권해 준 한 잔은 향신료 향이 복잡하게 어우러진 핫 버터드 럼. 마음을 천천히 풀어 주는 핫 칵테일은 추운 날뿐 아니라 즐겨 주문하는 여성도 많다고 해요. 가게 이름 'WAVY DUNES'는 톰 크루즈 주연 영화 <칵테일> 원작에 등장하는 말에서 유래했어요. 직역하면 '물결치는 사구'라는 뜻인데 그 말에 담긴 뜻은 야마구치 씨의 칵테일을 한 손에 듣는 게 제일이에요."
+        },
+        "hours_i18n": {
+          "ja": "16:00～翌1:00／木曜休",
+          "zh": "16:00–次日1:00／周四休",
+          "en": "16:00–01:00; closed Thursdays.",
+          "ko": "16:00~익일 01:00 / 목요일 휴무."
+        },
+        "bestTime_i18n": {
+          "ja": "夜ごはん後",
+          "zh": "晚餐后",
+          "en": "After dinner",
+          "ko": "저녁식사 후"
+        },
+        "address": "東京都足立区西新井栄町2-8-3",
+        "menu": [
+          {
+            "item": "ホットバタードラム",
+            "price": "1,150円",
+            "cover": "../images/観光地/WAVY DUNES.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "LOCO GIRL",
+            "price": "1,250円",
+            "cover": "../images/観光地/WAVY DUNES.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ホットバタードラム",
+            "zh": "热黄油朗姆",
+            "en": "Hot buttered rum",
+            "ko": "핫 버터드 럼"
+          },
+          {
+            "ja": "LOCO GIRL",
+            "zh": "LOCO GIRL（招牌鸡尾酒）",
+            "en": "LOCO GIRL (signature cocktail)",
+            "ko": "LOCO GIRL"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "2品の掲載価格とチャージ300円は2026年2月28日時点の観光協会取材による参考情報。現行料金は店頭で確認。予約サイトでは同伴者を含め20歳未満入店不可。",
+            "i18n": {
+              "ja": "2品の掲載価格とチャージ300円は2026年2月28日時点の観光協会取材による参考情報。現行料金は店頭で確認。予約サイトでは同伴者を含め20歳未満入店不可。",
+              "zh": "两项酒品价格及300日元座位费为2026年2月28日观光协会取材参考信息，现行收费以店内为准。预约平台注明未满20岁者（含同行人员）不得入店。",
+              "en": "Both menu prices and the ¥300 cover charge are reference information from the tourism association as of Feb 28, 2026. Confirm current charges; the reservation listing excludes anyone under 20, including accompanying guests.",
+              "ko": "두 메뉴 가격과 차지 300엔은 2026년 2월 28일 관광협회 취재 참고 정보. 현행 요금은 매장 확인. 예약 사이트상 동반자를 포함한 만 20세 미만 입장 불가."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 487,
+      "name": "Bar Sora [宇宙]",
+      "before": {
+        "name": "Bar Sora [宇宙]",
+        "coord": [
+          35.7939,
+          139.7975
+        ],
+        "dist": "東武スカイツリーライン竹ノ塚駅東口から徒歩約5分",
+        "desc": "「竹の塚は温かみのあるローカルな街」と話すのは、オーナーバーテンダーの大友貴央さん。地元愛が強く、別の街から来た人も分け隔てなく受け入れる雰囲気を接客しながら感じると言います。ビルの２階にある大人の秘密基地のような空間は、バーテンダーとゲストの距離感や、ゲスト同士の間隔もほどよく、それぞれが会話を楽しみながら過ごせる心地よさ。バックバーの陳列もさることながら、国産ジンのボトルが所狭しとカウンターを陣取り、ジン好きを喜ばせています。今後はテキーラも増やしていきたいそうです。14年前に営業職からバーの世界へ飛び込んだという大友さん。「もともとバーが好きで、密かにバーテンダーにも憧れていました」。楽しそうに話す親しみやすい人柄がそうさせるのか、肩ひじ張らずにふらりと立ち寄れる空気感がそこかしこに。竹の塚の夜になくてはならない一軒です。",
+        "tags": [
+          "all",
+          "drink",
+          "bar",
+          "food"
+        ],
+        "image": "../images/観光地/Bar Sora 宇宙.jpg",
+        "bestTime": "夜ひとりで",
+        "hours": "19:00～翌3:00（LO翌2:30）",
+        "fee": "チャージ 600円＋サービス料10%／カクテル 1,000円〜",
+        "name_i18n": {
+          "ja": "Bar Sora [宇宙]",
+          "zh": "Bar Sora [宇宙]",
+          "en": "Bar Sora [Uchu]",
+          "ko": "바 소라"
+        },
+        "desc_i18n": {
+          "ja": "「竹の塚は温かみのあるローカルな街」と話すのは、オーナーバーテンダーの大友貴央さん。地元愛が強く、別の街から来た人も分け隔てなく受け入れる雰囲気を接客しながら感じると言います。ビルの２階にある大人の秘密基地のような空間は、バーテンダーとゲストの距離感や、ゲスト同士の間隔もほどよく、それぞれが会話を楽しみながら過ごせる心地よさ。バックバーの陳列もさることながら、国産ジンのボトルが所狭しとカウンターを陣取り、ジン好きを喜ばせています。今後はテキーラも増やしていきたいそうです。14年前に営業職からバーの世界へ飛び込んだという大友さん。「もともとバーが好きで、密かにバーテンダーにも憧れていました」。楽しそうに話す親しみやすい人柄がそうさせるのか、肩ひじ張らずにふらりと立ち寄れる空気感がそこかしこに。竹の塚の夜になくてはならない一軒です。",
+          "zh": "\"竹之塚是个有温度的地方小城\"，老板调酒师大友贵央说。他本地情结很强，接待中也能感受到那种无论来自哪个城市的人都一视同仁接纳的氛围。位于大楼2楼的成人秘密基地般的空间里，调酒师与客人的距离感、客人彼此间的间隔都恰到好处，各自都能享受交谈、自在度过。背吧的陈列自不必说，国产金酒的瓶子挤满了吧台，让金酒爱好者欣喜。今后还想增加龙舌兰。大友14年前从营业职位跳进了酒吧世界。\"我本来就喜欢酒吧，也偷偷憧憬过当调酒师\"。他愉快聊天的亲切性格，似乎也让店里到处弥漫着不用绷紧神经、可以随意造访的空气。这是竹之塚夜晚不可或缺的一家店。",
+          "en": "\"Takenotsuka is a warm, local town,\" says owner-bartender Otomo Takao. His local love runs deep, and he feels the atmosphere of welcoming people from other towns without distinction in his service. On the second floor of a building, a grown-up secret-base space where the distance between bartender and guest — and between guests — is just right, letting everyone enjoy conversation at ease. The back bar display aside, bottles of domestic gin crowd the counter, delighting gin lovers. Tequila is next to expand, he says. Otomo leapt from a sales job into the bar world 14 years ago. \"I always loved bars, and secretly admired bartenders too.\" His friendly, cheerful manner seems to fill the place with an easy, shoulder-relaxed air. An indispensable spot for Takenotsuka nights.",
+          "ko": "\"다케노즈카는 따뜻한 동네라서 좋아요\"라고 말하는 오너 바텐더 오토모 타카오 씨. 지역 사랑이 강하고 다른 동네에서 온 사람도 가리지 않고 받아들이는 분위기를 접객하면서 느낀다고 해요. 건물 2층에 있는 어른의 비밀기지 같은 공간은 바텐더와 게스트의 거리감, 게스트끼리의 간격도 적당해서 각자 대화를 즐기며 지낼 수 있는 편안함이 있어요. 백바의 진열도 그렇지만 국산 진 병이 빼곡히 카운터를 차지해 진 애호가를 기쁘게 해요. 앞으로는 데킬라도 늘리고 싶다고 해요. 14년 전 영업직에서 바의 세계로 뛰어든 오토모 씨. \"원래 바를 좋아했고 몰래 바텐더도 동경했어요.\" 즐겁게 이야기하는 친근한 성격 덕인지 어깨에 힘 빼고 그냥 들를 수 있는 분위기가 곳곳에. 다케노즈카의 밤에 없어서는 안 될 한 집이에요."
+        },
+        "hours_i18n": {
+          "ja": "19:00～翌3:00（LO翌2:30）",
+          "zh": "19:00～次日3:00（最后点单次日2:30）",
+          "en": "19:00–3:00 a.m. (L.O. 2:30 a.m.)",
+          "ko": "19:00~다음 날 3:00(LO 다음 날 2:30)"
+        },
+        "fee_i18n": {
+          "ja": "チャージ 600円＋サービス料10%／カクテル 1,000円〜",
+          "zh": "座位费 600日元＋服务费10%／鸡尾酒 1,000日元起",
+          "en": "Cover ¥600 + 10% service / cocktails from ¥1,000",
+          "ko": "차지 600엔+서비스료 10%/칵테일 1,000엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "夜ひとりで",
+          "zh": "独自夜晚",
+          "en": "Solo evening",
+          "ko": "밤 혼자"
+        },
+        "address": "東京都足立区竹ノ塚6-1-12 第8マルホンビル2F",
+        "menu": [
+          {
+            "item": "君の宇宙",
+            "price": "1,000円",
+            "cover": "../images/観光地/Bar Sora 宇宙.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "フレッシュ苺とカルヴァドスのカクテル",
+            "price": "1,500円",
+            "cover": "../images/観光地/Bar Sora 宇宙.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "君の宇宙",
+            "zh": "你的宇宙（招牌鸡尾酒）",
+            "en": "Kimi no Uchū (signature cocktail)",
+            "ko": "너의 우주"
+          },
+          {
+            "ja": "フレッシュ苺とカルヴァドスのカクテル",
+            "zh": "鲜草莓与卡尔瓦多斯鸡尾酒",
+            "en": "Fresh strawberry & Calvados cocktail",
+            "ko": "신선한 딸기와 캘바도스 칵테일"
+          }
+        ]
+      },
+      "sources": [
+        "https://www.adachikanko.net/recommend/%E4%BB%8A%E5%A4%9C%E3%81%AF%E3%83%90%E3%83%BC%E3%81%A7%E5%A4%A2%E8%A6%8B%E5%BF%83%E5%9C%B0%E3%81%AE%E3%82%AB%E3%82%AF%E3%83%86%E3%83%AB%E3%82%92"
+      ],
+      "reason": "Dated operator interview via tourism association verifies both reference prices, charge, service fee and holiday exception. Direct Tabelog page inaccessible; no independent current official item prices established.",
+      "after": {
+        "name": "Bar Sora [宇宙]",
+        "coord": [
+          35.7939,
+          139.7975
+        ],
+        "dist": "東武スカイツリーライン竹ノ塚駅東口から徒歩約5分",
+        "desc": "「竹の塚は温かみのあるローカルな街」と話すのは、オーナーバーテンダーの大友貴央さん。地元愛が強く、別の街から来た人も分け隔てなく受け入れる雰囲気を接客しながら感じると言います。ビルの２階にある大人の秘密基地のような空間は、バーテンダーとゲストの距離感や、ゲスト同士の間隔もほどよく、それぞれが会話を楽しみながら過ごせる心地よさ。バックバーの陳列もさることながら、国産ジンのボトルが所狭しとカウンターを陣取り、ジン好きを喜ばせています。今後はテキーラも増やしていきたいそうです。14年前に営業職からバーの世界へ飛び込んだという大友さん。「もともとバーが好きで、密かにバーテンダーにも憧れていました」。楽しそうに話す親しみやすい人柄がそうさせるのか、肩ひじ張らずにふらりと立ち寄れる空気感がそこかしこに。竹の塚の夜になくてはならない一軒です。",
+        "tags": [
+          "all",
+          "drink",
+          "bar",
+          "food"
+        ],
+        "image": "../images/観光地/Bar Sora 宇宙.jpg",
+        "bestTime": "夜ひとりで",
+        "hours": "19:00～翌3:00（L.O.翌2:30）／日曜休（月曜祝日の場合は日曜営業・月曜休、変更は要確認）",
+        "name_i18n": {
+          "ja": "Bar Sora [宇宙]",
+          "zh": "Bar Sora [宇宙]",
+          "en": "Bar Sora [Uchu]",
+          "ko": "바 소라"
+        },
+        "desc_i18n": {
+          "ja": "「竹の塚は温かみのあるローカルな街」と話すのは、オーナーバーテンダーの大友貴央さん。地元愛が強く、別の街から来た人も分け隔てなく受け入れる雰囲気を接客しながら感じると言います。ビルの２階にある大人の秘密基地のような空間は、バーテンダーとゲストの距離感や、ゲスト同士の間隔もほどよく、それぞれが会話を楽しみながら過ごせる心地よさ。バックバーの陳列もさることながら、国産ジンのボトルが所狭しとカウンターを陣取り、ジン好きを喜ばせています。今後はテキーラも増やしていきたいそうです。14年前に営業職からバーの世界へ飛び込んだという大友さん。「もともとバーが好きで、密かにバーテンダーにも憧れていました」。楽しそうに話す親しみやすい人柄がそうさせるのか、肩ひじ張らずにふらりと立ち寄れる空気感がそこかしこに。竹の塚の夜になくてはならない一軒です。",
+          "zh": "\"竹之塚是个有温度的地方小城\"，老板调酒师大友贵央说。他本地情结很强，接待中也能感受到那种无论来自哪个城市的人都一视同仁接纳的氛围。位于大楼2楼的成人秘密基地般的空间里，调酒师与客人的距离感、客人彼此间的间隔都恰到好处，各自都能享受交谈、自在度过。背吧的陈列自不必说，国产金酒的瓶子挤满了吧台，让金酒爱好者欣喜。今后还想增加龙舌兰。大友14年前从营业职位跳进了酒吧世界。\"我本来就喜欢酒吧，也偷偷憧憬过当调酒师\"。他愉快聊天的亲切性格，似乎也让店里到处弥漫着不用绷紧神经、可以随意造访的空气。这是竹之塚夜晚不可或缺的一家店。",
+          "en": "\"Takenotsuka is a warm, local town,\" says owner-bartender Otomo Takao. His local love runs deep, and he feels the atmosphere of welcoming people from other towns without distinction in his service. On the second floor of a building, a grown-up secret-base space where the distance between bartender and guest — and between guests — is just right, letting everyone enjoy conversation at ease. The back bar display aside, bottles of domestic gin crowd the counter, delighting gin lovers. Tequila is next to expand, he says. Otomo leapt from a sales job into the bar world 14 years ago. \"I always loved bars, and secretly admired bartenders too.\" His friendly, cheerful manner seems to fill the place with an easy, shoulder-relaxed air. An indispensable spot for Takenotsuka nights.",
+          "ko": "\"다케노즈카는 따뜻한 동네라서 좋아요\"라고 말하는 오너 바텐더 오토모 타카오 씨. 지역 사랑이 강하고 다른 동네에서 온 사람도 가리지 않고 받아들이는 분위기를 접객하면서 느낀다고 해요. 건물 2층에 있는 어른의 비밀기지 같은 공간은 바텐더와 게스트의 거리감, 게스트끼리의 간격도 적당해서 각자 대화를 즐기며 지낼 수 있는 편안함이 있어요. 백바의 진열도 그렇지만 국산 진 병이 빼곡히 카운터를 차지해 진 애호가를 기쁘게 해요. 앞으로는 데킬라도 늘리고 싶다고 해요. 14년 전 영업직에서 바의 세계로 뛰어든 오토모 씨. \"원래 바를 좋아했고 몰래 바텐더도 동경했어요.\" 즐겁게 이야기하는 친근한 성격 덕인지 어깨에 힘 빼고 그냥 들를 수 있는 분위기가 곳곳에. 다케노즈카의 밤에 없어서는 안 될 한 집이에요."
+        },
+        "hours_i18n": {
+          "ja": "19:00～翌3:00（L.O.翌2:30）／日曜休（月曜祝日の場合は日曜営業・月曜休、変更は要確認）",
+          "zh": "19:00–次日3:00（末单2:30）／周日休（周一为节假日则周日营业、周一休，变动请确认）",
+          "en": "19:00–03:00 (last order 02:30); closed Sundays unless Monday is a holiday, then open Sunday and closed Monday (confirm changes).",
+          "ko": "19:00~익일 03:00(주문 마감 02:30) / 일요일 휴무(월요일 공휴일이면 일요일 영업·월요일 휴무, 변경 확인)."
+        },
+        "bestTime_i18n": {
+          "ja": "夜ひとりで",
+          "zh": "独自夜晚",
+          "en": "Solo evening",
+          "ko": "밤 혼자"
+        },
+        "address": "東京都足立区竹ノ塚6-1-12 第8マルホンビル2F",
+        "menu": [
+          {
+            "item": "君の宇宙",
+            "price": "1,000円",
+            "cover": "../images/観光地/Bar Sora 宇宙.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "フレッシュ苺とカルヴァドスのカクテル",
+            "price": "1,500円",
+            "cover": "../images/観光地/Bar Sora 宇宙.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "君の宇宙",
+            "zh": "你的宇宙（招牌鸡尾酒）",
+            "en": "Kimi no Uchū (signature cocktail)",
+            "ko": "너의 우주"
+          },
+          {
+            "ja": "フレッシュ苺とカルヴァドスのカクテル",
+            "zh": "鲜草莓与卡尔瓦多斯鸡尾酒",
+            "en": "Fresh strawberry & Calvados cocktail",
+            "ko": "신선한 딸기와 캘바도스 칵테일"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "2品の掲載価格・チャージ600円・サービス料10％は2026年2月28日時点の観光協会取材による参考情報。現行料金・季節の苺カクテルの提供は来店前に確認。",
+            "i18n": {
+              "ja": "2品の掲載価格・チャージ600円・サービス料10％は2026年2月28日時点の観光協会取材による参考情報。現行料金・季節の苺カクテルの提供は来店前に確認。",
+              "zh": "两项酒品价格、600日元座位费及10%服务费为2026年2月28日观光协会取材参考信息；现价及季节性草莓酒供应请在前往前确认。",
+              "en": "The two prices, ¥600 cover charge and 10% service charge are reference information from the tourism association as of Feb 28, 2026. Confirm current charges and seasonal strawberry cocktail availability before visiting.",
+              "ko": "두 메뉴 가격, 차지 600엔 및 서비스료 10%는 2026년 2월 28일 관광협회 취재 참고 정보. 현행 요금 및 계절 딸기 칵테일 제공 여부는 방문 전 확인."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 488,
+      "name": "ROCK BAR 7th-chord",
+      "before": {
+        "name": "ROCK BAR 7th-chord",
+        "coord": [
+          35.74837,
+          139.80552
+        ],
+        "dist": "JR常磐線ほか北千住駅東口から徒歩約１分",
+        "desc": "夜は本格的なカクテルやウイスキーが楽しめるロックバー、昼は自家焙煎コーヒーや軽食を提供するカフェとして営業。あえて飲食店がひしめく北千住駅の西口エリアではなく、東口の人通りの少ない路地に店を構えた店主の佐藤さん。駅近にもかかわらず、穴場的なロケーションが気に入っていると言います。店内は一人で過ごせるカウンター席、デートやグループで利用できるソファ席やテーブル席があり、様々なシーンになじむ空間も長く愛される理由のひとつです。2010年にオープンして以来、幅広い世代の音楽好きが集うバーですが、食事メニューにも力を注いでいます。実は音楽好きにかぎらず、お酒や食事目当てにやってくる人も多いそう。オリジナルカクテルやモクテルも数多く、好みの味わいやイメージを伝えれば、おすすめを提案してくれます。もちろん、好きな曲をリクエストすることも可能。音楽とお酒、食事もしっかり楽しめるご機嫌なバーだけに、その存在を知られたくないと思っている人もきっといるはずです。",
+        "tags": [
+          "all",
+          "drink",
+          "bar",
+          "cafe",
+          "food"
+        ],
+        "image": "../images/観光地/ROCK BAR 7th-chord.jpg",
+        "bestTime": "夜／昼カフェ",
+        "hours": "18:00〜翌2:00 （LO翌1:30)、金曜・土曜18:00〜翌4:00 (LO翌3:30)",
+        "fee": "チャージ 300円＋カクテル 800円〜",
+        "name_i18n": {
+          "ja": "ROCK BAR 7th-chord",
+          "zh": "ROCK BAR 7th-chord",
+          "en": "ROCK BAR 7th-chord",
+          "ko": "락 바 세스코드"
+        },
+        "desc_i18n": {
+          "ja": "夜は本格的なカクテルやウイスキーが楽しめるロックバー、昼は自家焙煎コーヒーや軽食を提供するカフェとして営業。あえて飲食店がひしめく北千住駅の西口エリアではなく、東口の人通りの少ない路地に店を構えた店主の佐藤さん。駅近にもかかわらず、穴場的なロケーションが気に入っていると言います。店内は一人で過ごせるカウンター席、デートやグループで利用できるソファ席やテーブル席があり、様々なシーンになじむ空間も長く愛される理由のひとつです。2010年にオープンして以来、幅広い世代の音楽好きが集うバーですが、食事メニューにも力を注いでいます。実は音楽好きにかぎらず、お酒や食事目当てにやってくる人も多いそう。オリジナルカクテルやモクテルも数多く、好みの味わいやイメージを伝えれば、おすすめを提案してくれます。もちろん、好きな曲をリクエストすることも可能。音楽とお酒、食事もしっかり楽しめるご機嫌なバーだけに、その存在を知られたくないと思っている人もきっといるはずです。",
+          "zh": "夜晚是能享受正宗鸡尾酒和威士忌的摇滚酒吧，白天则作为提供自家烘焙咖啡和轻食的咖啡店营业。店主佐藤特意没有选择餐饮店林立的北千住站西口一带，而是把店开在东口行人稀少的小巷里。虽然离车站很近，但他很喜欢这个隐秘的位置。店内既有适合一个人待着的吧台座，也有适合约会和聚会的沙发座、餐桌座，能融入各种场景的空间也是它长久受欢迎的原因之一。自2010年开业以来，这里一直是各年龄段音乐爱好者聚集的酒吧，在餐食上也下了不少功夫。其实不只是音乐爱好者，冲着酒和饭来的人据说也很多。原创鸡尾酒和无酒精鸡尾酒（mocktail）种类繁多，说出喜欢的味道或印象，店员就会为你推荐。当然，也可以点自己喜欢的歌。音乐、酒、餐食都能尽兴的这家令人愉快的酒吧，肯定也有人不希望它的存在被别人知道吧。",
+          "en": "By night a rock bar for serious cocktails and whisky, by day a cafe serving house-roasted coffee and light meals. Owner Sato deliberately skipped the restaurant-packed west exit of Kitasenju and set up instead on a quiet back street by the east exit — close to the station, yet a hidden gem he loves. Inside, counter seats for solo visitors and sofa and table seats for dates and groups make the space fit any scene, one reason it's been loved so long. Since opening in 2010 it has gathered music fans of all generations, but food gets real effort too; in fact, many come for the drinks and dishes alone. Original cocktails and mocktails are plentiful — tell them a flavor or mood you like and they'll suggest one. Requesting a favorite song is possible, of course. A bar where music, drinks and food all satisfy — surely some people don't want anyone to know it exists.",
+          "ko": "밤에는 본격적인 칵테일과 위스키를 즐길 수 있는 락바, 낮에는 직접 로스팅한 커피와 가벼운 식사를 제공하는 카페로 영업해요. 일부러 음식점이 즐비한 기타센쥬역 서쪽 출구가 아닌, 동쪽 출구의 사람이 드문 골목에 가게를 낸 주인장 사토 씨. 역에서 가까운데도 아늑한 위치가 마음에 든다고 해요. 매장은 혼자 보낼 수 있는 카운터석, 데이트나 단체로 이용할 수 있는 소파석과 테이블석이 있어 다양한 장면에 어울리는 공간도 오래 사랑받는 이유 중 하나예요. 2010년 오픈 이래 폭넓은 세대의 음악팬이 모이는 바지만 식사 메뉴에도 힘을 쏟고 있어요. 사실 음악팬뿐 아니라 술이나 식사 때문에 찾아오는 사람도 많다고. 오리지널 칵테일과 무알코올 칵테일(목테일)도 많아 취향이나 이미지를 말하면 추천을 제안해 줘요. 물론 좋아하는 곡을 리퀘스트하는 것도 가능. 음악과 술, 식사까지 제대로 즐길 수 있는 기분 좋은 바라서 그 존재를 알리고 싶지 않아 하는 사람도 분명 있을 거예요."
+        },
+        "hours_i18n": {
+          "ja": "18:00〜翌2:00 （LO翌1:30)、金曜・土曜18:00〜翌4:00 (LO翌3:30)",
+          "zh": "18:00～次日2:00（最后点单次日1:30）、周五六18:00～次日4:00（最后点单次日3:30）",
+          "en": "18:00–2:00 a.m. (L.O. 1:30 a.m.); Fri–Sat 18:00–4:00 a.m. (L.O. 3:30 a.m.)",
+          "ko": "18:00~다음 날 2:00(LO 다음 날 1:30), 금·토 18:00~다음 날 4:00(LO 다음 날 3:30)"
+        },
+        "fee_i18n": {
+          "ja": "チャージ 300円＋カクテル 800円〜",
+          "zh": "座位费 300日元＋鸡尾酒 800日元起",
+          "en": "Cover ¥300 + cocktails from ¥800",
+          "ko": "차지 300엔+칵테일 800엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "夜／昼カフェ",
+          "zh": "夜/昼咖啡馆",
+          "en": "Night / daytime cafe",
+          "ko": "밤·낮 카페"
+        },
+        "address": "東京都足立区千住旭町41-8",
+        "menu": [
+          {
+            "item": "マリー",
+            "price": "800円",
+            "cover": "../images/観光地/ROCK BAR 7th-chord.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "レフア",
+            "price": "800円",
+            "cover": "../images/観光地/ROCK BAR 7th-chord.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "マリー",
+            "zh": "玛丽（鸡尾酒）",
+            "en": "Marie (cocktail)",
+            "ko": "마리"
+          },
+          {
+            "ja": "レフア",
+            "zh": "蕾花（鸡尾酒）",
+            "en": "Lehua (cocktail)",
+            "ko": "레후아"
+          }
+        ]
+      },
+      "sources": [
+        "https://www.adachikanko.net/recommend/%E4%BB%8A%E5%A4%9C%E3%81%AF%E3%83%90%E3%83%BC%E3%81%A7%E5%A4%A2%E8%A6%8B%E5%BF%83%E5%9C%B0%E3%81%AE%E3%82%AB%E3%82%AF%E3%83%86%E3%83%AB%E3%82%92",
+        "https://www.seventhchord.jp/"
+      ],
+      "reason": "Official hours and Tuesday closure match dated association interview; official menu does not show these two cocktail names or current prices. Preserve dated reference prices, qualify charge, add distinct café hours; no new products introduced.",
+      "after": {
+        "name": "ROCK BAR 7th-chord",
+        "coord": [
+          35.74837,
+          139.80552
+        ],
+        "dist": "JR常磐線ほか北千住駅東口から徒歩約１分",
+        "desc": "夜は本格的なカクテルやウイスキーが楽しめるロックバー、昼は自家焙煎コーヒーや軽食を提供するカフェとして営業。あえて飲食店がひしめく北千住駅の西口エリアではなく、東口の人通りの少ない路地に店を構えた店主の佐藤さん。駅近にもかかわらず、穴場的なロケーションが気に入っていると言います。店内は一人で過ごせるカウンター席、デートやグループで利用できるソファ席やテーブル席があり、様々なシーンになじむ空間も長く愛される理由のひとつです。2010年にオープンして以来、幅広い世代の音楽好きが集うバーですが、食事メニューにも力を注いでいます。実は音楽好きにかぎらず、お酒や食事目当てにやってくる人も多いそう。オリジナルカクテルやモクテルも数多く、好みの味わいやイメージを伝えれば、おすすめを提案してくれます。もちろん、好きな曲をリクエストすることも可能。音楽とお酒、食事もしっかり楽しめるご機嫌なバーだけに、その存在を知られたくないと思っている人もきっといるはずです。",
+        "tags": [
+          "all",
+          "drink",
+          "bar",
+          "cafe",
+          "food"
+        ],
+        "image": "../images/観光地/ROCK BAR 7th-chord.jpg",
+        "bestTime": "夜／昼カフェ",
+        "hours": "日・月・水・木18:00～翌2:00（L.O.翌1:30）、金・土18:00～翌4:00（L.O.翌3:30）／火曜休",
+        "name_i18n": {
+          "ja": "ROCK BAR 7th-chord",
+          "zh": "ROCK BAR 7th-chord",
+          "en": "ROCK BAR 7th-chord",
+          "ko": "락 바 세스코드"
+        },
+        "desc_i18n": {
+          "ja": "夜は本格的なカクテルやウイスキーが楽しめるロックバー、昼は自家焙煎コーヒーや軽食を提供するカフェとして営業。あえて飲食店がひしめく北千住駅の西口エリアではなく、東口の人通りの少ない路地に店を構えた店主の佐藤さん。駅近にもかかわらず、穴場的なロケーションが気に入っていると言います。店内は一人で過ごせるカウンター席、デートやグループで利用できるソファ席やテーブル席があり、様々なシーンになじむ空間も長く愛される理由のひとつです。2010年にオープンして以来、幅広い世代の音楽好きが集うバーですが、食事メニューにも力を注いでいます。実は音楽好きにかぎらず、お酒や食事目当てにやってくる人も多いそう。オリジナルカクテルやモクテルも数多く、好みの味わいやイメージを伝えれば、おすすめを提案してくれます。もちろん、好きな曲をリクエストすることも可能。音楽とお酒、食事もしっかり楽しめるご機嫌なバーだけに、その存在を知られたくないと思っている人もきっといるはずです。",
+          "zh": "夜晚是能享受正宗鸡尾酒和威士忌的摇滚酒吧，白天则作为提供自家烘焙咖啡和轻食的咖啡店营业。店主佐藤特意没有选择餐饮店林立的北千住站西口一带，而是把店开在东口行人稀少的小巷里。虽然离车站很近，但他很喜欢这个隐秘的位置。店内既有适合一个人待着的吧台座，也有适合约会和聚会的沙发座、餐桌座，能融入各种场景的空间也是它长久受欢迎的原因之一。自2010年开业以来，这里一直是各年龄段音乐爱好者聚集的酒吧，在餐食上也下了不少功夫。其实不只是音乐爱好者，冲着酒和饭来的人据说也很多。原创鸡尾酒和无酒精鸡尾酒（mocktail）种类繁多，说出喜欢的味道或印象，店员就会为你推荐。当然，也可以点自己喜欢的歌。音乐、酒、餐食都能尽兴的这家令人愉快的酒吧，肯定也有人不希望它的存在被别人知道吧。",
+          "en": "By night a rock bar for serious cocktails and whisky, by day a cafe serving house-roasted coffee and light meals. Owner Sato deliberately skipped the restaurant-packed west exit of Kitasenju and set up instead on a quiet back street by the east exit — close to the station, yet a hidden gem he loves. Inside, counter seats for solo visitors and sofa and table seats for dates and groups make the space fit any scene, one reason it's been loved so long. Since opening in 2010 it has gathered music fans of all generations, but food gets real effort too; in fact, many come for the drinks and dishes alone. Original cocktails and mocktails are plentiful — tell them a flavor or mood you like and they'll suggest one. Requesting a favorite song is possible, of course. A bar where music, drinks and food all satisfy — surely some people don't want anyone to know it exists.",
+          "ko": "밤에는 본격적인 칵테일과 위스키를 즐길 수 있는 락바, 낮에는 직접 로스팅한 커피와 가벼운 식사를 제공하는 카페로 영업해요. 일부러 음식점이 즐비한 기타센쥬역 서쪽 출구가 아닌, 동쪽 출구의 사람이 드문 골목에 가게를 낸 주인장 사토 씨. 역에서 가까운데도 아늑한 위치가 마음에 든다고 해요. 매장은 혼자 보낼 수 있는 카운터석, 데이트나 단체로 이용할 수 있는 소파석과 테이블석이 있어 다양한 장면에 어울리는 공간도 오래 사랑받는 이유 중 하나예요. 2010년 오픈 이래 폭넓은 세대의 음악팬이 모이는 바지만 식사 메뉴에도 힘을 쏟고 있어요. 사실 음악팬뿐 아니라 술이나 식사 때문에 찾아오는 사람도 많다고. 오리지널 칵테일과 무알코올 칵테일(목테일)도 많아 취향이나 이미지를 말하면 추천을 제안해 줘요. 물론 좋아하는 곡을 리퀘스트하는 것도 가능. 음악과 술, 식사까지 제대로 즐길 수 있는 기분 좋은 바라서 그 존재를 알리고 싶지 않아 하는 사람도 분명 있을 거예요."
+        },
+        "hours_i18n": {
+          "ja": "日・月・水・木18:00～翌2:00（L.O.翌1:30）、金・土18:00～翌4:00（L.O.翌3:30）／火曜休",
+          "zh": "周日、周一、周三、周四18:00–次日2:00（末单1:30），周五、周六18:00–次日4:00（末单3:30）／周二休",
+          "en": "Sun, Mon, Wed, Thu 18:00–02:00 (last order 01:30); Fri–Sat 18:00–04:00 (last order 03:30); closed Tuesdays.",
+          "ko": "일·월·수·목 18:00~익일 02:00(주문 마감 01:30), 금·토 18:00~익일 04:00(주문 마감 03:30) / 화요일 휴무."
+        },
+        "bestTime_i18n": {
+          "ja": "夜／昼カフェ",
+          "zh": "夜/昼咖啡馆",
+          "en": "Night / daytime cafe",
+          "ko": "밤·낮 카페"
+        },
+        "address": "東京都足立区千住旭町41-8",
+        "menu": [
+          {
+            "item": "マリー",
+            "price": "800円",
+            "cover": "../images/観光地/ROCK BAR 7th-chord.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "レフア",
+            "price": "800円",
+            "cover": "../images/観光地/ROCK BAR 7th-chord.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "マリー",
+            "zh": "玛丽（鸡尾酒）",
+            "en": "Marie (cocktail)",
+            "ko": "마리"
+          },
+          {
+            "ja": "レフア",
+            "zh": "蕾花（鸡尾酒）",
+            "en": "Lehua (cocktail)",
+            "ko": "레후아"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "マリー・レフア各800円とチャージ300円は2026年2月28日時点の観光協会取材による参考情報。公式メニューには2品の現行価格を確認できないため店頭確認。昼のWANI CAFEは月・水・金10:00～15:00、日9:00～15:00（公式案内）。",
+            "i18n": {
+              "ja": "マリー・レフア各800円とチャージ300円は2026年2月28日時点の観光協会取材による参考情報。公式メニューには2品の現行価格を確認できないため店頭確認。昼のWANI CAFEは月・水・金10:00～15:00、日9:00～15:00（公式案内）。",
+              "zh": "两款酒各800日元及300日元座位费为2026年2月28日观光协会取材参考信息，官网菜单未能确认两款现价，以店内为准。白天WANI CAFE按官网为周一、三、五10:00–15:00，周日9:00–15:00。",
+              "en": "The ¥800 prices for Marie and Lehua and ¥300 cover charge are reference information from the tourism association as of Feb 28, 2026. Current prices for these two items were not found in the official menu. Official WANI CAFE hours: Mon, Wed, Fri 10:00–15:00 and Sun 09:00–15:00.",
+              "ko": "마리·레후아 각 800엔과 차지 300엔은 2026년 2월 28일 관광협회 취재 참고 정보. 공식 메뉴에서 두 품목의 현행 가격 미확인. 주간 WANI CAFE는 공식 안내상 월·수·금 10:00~15:00, 일 09:00~15:00."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

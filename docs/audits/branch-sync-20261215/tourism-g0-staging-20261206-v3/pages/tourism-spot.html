@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.basemaps.cartocdn.com https://api.maptiler.com; font-src 'self'; connect-src 'self' https://api.maptiler.com; worker-src 'self' blob:; upgrade-insecure-requests; frame-src 'none'; object-src 'none';"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#008803" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Pixel Tetsudo - Spot Detail" />
+    <meta
+      http-equiv="Permissions-Policy"
+      content="camera=(), microphone=(), geolocation=(self)"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Pixel Tetsudo</title>
+    <link rel="icon" href="../images/pixel-tetsudo.ico" type="image/x-icon" />
+    <!-- pt:scripts:head:start -->
+    <script src="../js/lang-init.js?v=e0cfb9157623"></script>
+    <!-- pt:scripts:head:end -->
+    <link rel="stylesheet" href="../css/style.css?v=3ae823291833" />
+    <link rel="stylesheet" href="../css/lang-bar.css?v=54ff2dbea97a" />
+    <link rel="stylesheet" href="../css/tourism-styles.css?v=b8bc0ddc49bc" />
+    <link rel="stylesheet" href="../css/tourism-spot.css?v=4abc92445682" />
+  </head>
+  <body data-page="tourism-spot">
+    <div id="app" data-site-shell-root>
+      <div data-site-shell-mount="header"></div>
+      <div data-site-shell-mount="navigation"></div>
+
+      <main id="page-main">
+        <section id="tab-tourism-spot" class="tab-content active">
+          <div class="tourism-detail-page">
+            <div data-tourism-detail-back></div>
+            <div id="articleContainer"></div>
+          </div>
+        </section>
+      </main>
+
+      <div data-site-shell-mount="footer"></div>
+    </div>
+
+    <!-- pt:scripts:body:start -->
+    <script defer src="../js/tourism-type.js?v=a12abed22a29"></script>
+    <script defer src="../data/core/db-loader.js?v=6e806ccc2e62"></script>
+    <script defer src="../js/translations.js?v=678d22b51e1e"></script>
+    <script defer src="../js/site-shell.js?v=f8b193098379"></script>
+    <script defer src="../js/tourism-proximity.js?v=5613ccf88059"></script>
+    <script defer src="../js/tourism-core.js?v=a9d855ba9753"></script>
+    <script defer src="../js/tourism-spot.js?v=4f226d35e466"></script>
+    <!-- pt:scripts:body:end -->
+  </body>
+</html>

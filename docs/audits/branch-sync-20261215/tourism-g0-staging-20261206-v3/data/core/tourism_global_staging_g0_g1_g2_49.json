@@ -1,0 +1,122 @@
+{
+  "batch": "G0/G1/G2-49",
+  "asOf": "2026-12-06",
+  "base": "1cb92aea03b2634734707491a3abb6605f5090ea",
+  "status": "staging_review",
+  "summary": {
+    "locations": 496,
+    "changed": 1,
+    "menu": 367,
+    "official": 149,
+    "unverified": 218,
+    "unverifiedPriced": 17,
+    "visitNotes": 157
+  },
+  "records": [
+    {
+      "index": 453,
+      "name": "Cielo Azzurro",
+      "before": {
+        "name": "Cielo Azzurro",
+        "coord": [
+          35.74876,
+          139.80421
+        ],
+        "dist": "北千住駅から徒歩約2分",
+        "desc": "北千住で手打ちパスタと季節のコース料理を提供していたイタリア料理店。閉店情報があるため、現在の営業・提供内容は未確認。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/Cielo Azzurro.jpg",
+        "hours": "営業状況未確認（閉店情報あり。来店前に確認）",
+        "name_i18n": {
+          "ja": "Cielo Azzurro",
+          "zh": "Cielo Azzurro",
+          "en": "Cielo Azzurro",
+          "ko": "첼로 아주로"
+        },
+        "desc_i18n": {
+          "ja": "北千住で手打ちパスタと季節のコース料理を提供していたイタリア料理店。閉店情報があるため、現在の営業・提供内容は未確認。",
+          "zh": "曾在北千住供应手工意面及季节套餐的意大利餐厅。因有闭店信息，当前营业及供应内容尚未确认。",
+          "en": "An Italian restaurant in Kitasenju previously known for handmade pasta and seasonal courses. Closure has been reported; current operation and menu are unconfirmed.",
+          "ko": "기타센주에서 수제 파스타와 계절 코스를 제공하던 이탈리아 식당. 폐점 정보가 있어 현재 영업 및 메뉴는 미확인."
+        },
+        "hours_i18n": {
+          "ja": "営業状況未確認（閉店情報あり。来店前に確認）",
+          "zh": "营业状态未确认（有闭店信息，到访前请核实）",
+          "en": "Operating status unconfirmed (closure reported; verify before visiting).",
+          "ko": "영업 상태 미확인(폐점 정보 있음, 방문 전 확인)"
+        },
+        "address": "東京都足立区千住2-65",
+        "menu": [
+          {
+            "item": "ピッツァランチ（マルゲリータ）",
+            "cover": "../images/観光地/Cielo Azzurro.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ランチBコース",
+            "cover": "../images/観光地/Cielo Azzurro.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ランチコース",
+            "cover": "../images/観光地/Cielo Azzurro.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ディナーコース",
+            "cover": "../images/観光地/Cielo Azzurro.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ピッツァランチ（マルゲリータ）",
+            "zh": "披萨午餐（玛格丽特）",
+            "en": "Pizza lunch (Margherita)",
+            "ko": "피자 런치(마르게리타)"
+          },
+          {
+            "ja": "ランチBコース",
+            "zh": "午餐B套餐",
+            "en": "Lunch course B",
+            "ko": "런치 B코스"
+          },
+          {
+            "ja": "ランチコース",
+            "zh": "午餐套餐",
+            "en": "Lunch course",
+            "ko": "런치 코스"
+          },
+          {
+            "ja": "ディナーコース",
+            "zh": "晚餐套餐",
+            "en": "Dinner course",
+            "ko": "디너 코스"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "食べログ・Yahoo!マップの新しい検索索引は閉店表示だが、開いた本文は古い営業中情報。閉店日と移転の有無は未確認。",
+            "i18n": {
+              "ja": "食べログ・Yahoo!マップの新しい検索索引は閉店表示だが、開いた本文は古い営業中情報。閉店日と移転の有無は未確認。",
+              "zh": "食べログ和Yahoo地图较新的搜索索引标记闭店，但打开正文仍显示旧营业资料；闭店日期及是否迁址尚未确认。",
+              "en": "Newer Tabelog and Yahoo! Maps search indexes report closure, but opened pages return older operating information. Closure date and possible relocation remain unconfirmed.",
+              "ko": "타베로그·Yahoo! 지도 최신 검색 색인은 폐점으로 표시되나 열린 본문은 이전 영업 정보. 폐점일 및 이전 여부 미확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132402/13057277/",
+        "https://map.yahoo.co.jp/v3/place/Xtb947E_NIs",
+        "https://tabelog.com/en/tokyo/A1324/A132402/13057277/"
+      ],
+      "reason": "Tabelog direct page explicitly reports permanent closure and matches Senju 2-65, corroborated by newer Yahoo Maps search index marked 閉店; the opened Yahoo page is an older snapshot showing operating hours, which is disclosed. English Tabelog confirms permanent closure but is the same source. No current reopening evidence located. Exact closure date, relocation and independent operator notice not confirmed. Google Maps status not directly checked. Remove obsolete site only.",
+      "after": null
+    }
+  ]
+}

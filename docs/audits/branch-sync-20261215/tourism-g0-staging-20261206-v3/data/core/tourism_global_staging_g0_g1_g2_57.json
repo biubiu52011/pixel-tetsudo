@@ -1,0 +1,359 @@
+{
+  "batch": "G0/G1/G2-57",
+  "asOf": "2026-12-07",
+  "base": "39313660463f68b22f4e627fde935c778e0bf66b",
+  "status": "staging_review",
+  "summary": {
+    "locations": 496,
+    "changed": 2,
+    "menu": 367,
+    "official": 173,
+    "unverified": 194,
+    "unverifiedPriced": 17,
+    "visitNotes": 164
+  },
+  "records": [
+    {
+      "index": 253,
+      "name": "寒天工房 讃岐屋",
+      "before": {
+        "name": "寒天工房 讃岐屋",
+        "coord": [
+          35.711296,
+          139.694536
+        ],
+        "dist": "下落合駅より徒歩7分",
+        "desc": "神田川沿いにある創業100年の寒天工房。あんみつ・寒天・ところてんが名物で、店自慢の縁側でいただく。",
+        "tags": [
+          "all",
+          "food",
+          "history"
+        ],
+        "image": "../images/観光地/寒天工房 讃岐屋.jpg",
+        "hours": "持ち帰り11:00～17:00／喫茶12:00～15:30（水曜休）",
+        "name_i18n": {
+          "ja": "寒天工房 讃岐屋",
+          "zh": "寒天工房 赞岐屋",
+          "en": "Kanten Kobo Sanukiya",
+          "ko": "칸텐 고보 사누키야"
+        },
+        "desc_i18n": {
+          "ja": "神田川沿いにある創業100年の寒天工房。あんみつ・寒天・ところてんが名物で、店自慢の縁側でいただく。",
+          "zh": "神田川旁创业百年的寒天工坊。招牌是红豆寒天、寒天、碎寒天，在引以为傲的廊下享用。",
+          "en": "A 100-year agar workshop by the Kanda River; anmitsu, kanten and tokoroten are the draw, enjoyed on the engawa veranda.",
+          "ko": "칸다가와 강변 창업 100년 한천 공방. 안미츠·한천·토코로텐이 명물, 자랑스러운 툇마루에서."
+        },
+        "hours_i18n": {
+          "ja": "持ち帰り11:00～17:00／喫茶12:00～15:30（水曜休）",
+          "zh": "外带11:00–17:00／堂食12:00–15:30（周三休）",
+          "en": "Takeaway 11:00–17:00 / cafe 12:00–15:30 (closed Wed)",
+          "ko": "포장 11:00~17:00 / 카페 12:00~15:30 (수요일 휴무)"
+        },
+        "address": "東京都新宿区高田馬場3-46-11",
+        "menu": [
+          {
+            "item": "小倉餡あんみつ",
+            "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
+            "coverRole": "shop",
+            "price": "850円",
+            "sourceType": "official",
+            "sourceUrl": "https://www.sanukiya.co.jp/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "クリーム白玉あんみつ",
+            "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
+            "coverRole": "shop",
+            "price": "1,350円",
+            "sourceType": "official",
+            "sourceUrl": "https://www.sanukiya.co.jp/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "求肥餅",
+            "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "小倉餡あんみつ",
+            "zh": "红豆馅蜜",
+            "en": "Ogura-an Anmitsu",
+            "ko": "오구라앙 안미츠"
+          },
+          {
+            "ja": "クリーム白玉あんみつ",
+            "zh": "冰淇淋白玉馅蜜",
+            "en": "Cream Shiratama Anmitsu",
+            "ko": "크림 시라타마 안미츠"
+          },
+          {
+            "ja": "求肥餅",
+            "zh": "求肥麻糬",
+            "en": "Giuhi Mochi",
+            "ko": "규히 모찌"
+          }
+        ]
+      },
+      "sources": [
+        "https://shop.sanukiya.co.jp/?cid=&keyword=&mode=srh",
+        "https://shop.sanukiya.co.jp/?mode=f1",
+        "https://www.sanukiya.co.jp/"
+      ],
+      "reason": "Official online search catalog explicitly lists plain gyuhi mochi at 594 yen; direct catalog fetch unavailable, visible search text and official product feature corroborate identity only. Store price and stock unverified. Existing two cafe prices and hours unchanged; corrected English spelling.",
+      "after": {
+        "name": "寒天工房 讃岐屋",
+        "coord": [
+          35.711296,
+          139.694536
+        ],
+        "dist": "下落合駅より徒歩7分",
+        "desc": "神田川沿いにある創業100年の寒天工房。あんみつ・寒天・ところてんが名物で、店自慢の縁側でいただく。",
+        "tags": [
+          "all",
+          "food",
+          "history"
+        ],
+        "image": "../images/観光地/寒天工房 讃岐屋.jpg",
+        "hours": "持ち帰り11:00～17:00／喫茶12:00～15:30（水曜休）",
+        "name_i18n": {
+          "ja": "寒天工房 讃岐屋",
+          "zh": "寒天工房 赞岐屋",
+          "en": "Kanten Kobo Sanukiya",
+          "ko": "칸텐 고보 사누키야"
+        },
+        "desc_i18n": {
+          "ja": "神田川沿いにある創業100年の寒天工房。あんみつ・寒天・ところてんが名物で、店自慢の縁側でいただく。",
+          "zh": "神田川旁创业百年的寒天工坊。招牌是红豆寒天、寒天、碎寒天，在引以为傲的廊下享用。",
+          "en": "A 100-year agar workshop by the Kanda River; anmitsu, kanten and tokoroten are the draw, enjoyed on the engawa veranda.",
+          "ko": "칸다가와 강변 창업 100년 한천 공방. 안미츠·한천·토코로텐이 명물, 자랑스러운 툇마루에서."
+        },
+        "hours_i18n": {
+          "ja": "持ち帰り11:00～17:00／喫茶12:00～15:30（水曜休）",
+          "zh": "外带11:00–17:00／堂食12:00–15:30（周三休）",
+          "en": "Takeaway 11:00–17:00 / cafe 12:00–15:30 (closed Wed)",
+          "ko": "포장 11:00~17:00 / 카페 12:00~15:30 (수요일 휴무)"
+        },
+        "address": "東京都新宿区高田馬場3-46-11",
+        "menu": [
+          {
+            "item": "小倉餡あんみつ",
+            "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
+            "coverRole": "shop",
+            "price": "850円",
+            "sourceType": "official",
+            "sourceUrl": "https://www.sanukiya.co.jp/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "クリーム白玉あんみつ",
+            "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
+            "coverRole": "shop",
+            "price": "1,350円",
+            "sourceType": "official",
+            "sourceUrl": "https://www.sanukiya.co.jp/",
+            "verifiedAt": "2026-12-06"
+          },
+          {
+            "item": "求肥餅",
+            "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://shop.sanukiya.co.jp/?cid=&keyword=&mode=srh",
+            "verifiedAt": "2026-12-07"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "小倉餡あんみつ",
+            "zh": "红豆馅蜜",
+            "en": "Ogura-an Anmitsu",
+            "ko": "오구라앙 안미츠"
+          },
+          {
+            "ja": "クリーム白玉あんみつ",
+            "zh": "冰淇淋白玉馅蜜",
+            "en": "Cream Shiratama Anmitsu",
+            "ko": "크림 시라타마 안미츠"
+          },
+          {
+            "ja": "求肥餅",
+            "zh": "求肥麻糬",
+            "en": "Gyuhi mochi",
+            "ko": "규히 모찌"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "求肥餅は公式通販の商品一覧に掲載。店頭在庫・店頭価格は未確認。喫茶と持ち帰りの営業時間が異なるため、利用目的に合わせて来店。",
+            "i18n": {
+              "ja": "求肥餅は公式通販の商品一覧に掲載。店頭在庫・店頭価格は未確認。喫茶と持ち帰りの営業時間が異なるため、利用目的に合わせて来店。",
+              "zh": "求肥麻糬列于官方网店商品目录，实体店库存及价格未核实。堂食与外带营业时间不同，请按到访目的选择时间。",
+              "en": "Gyuhi mochi is listed in the official online catalog; in-store stock and price are unconfirmed. Cafe and takeaway hours differ.",
+              "ko": "규히 모찌는 공식 온라인 상품 목록에 기재되어 있으나 매장 재고와 가격은 미확인. 카페와 포장 영업시간이 다르므로 이용 목적에 맞춰 방문."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 436,
+      "name": "島田屋製菓",
+      "before": {
+        "name": "島田屋製菓",
+        "coord": [
+          35.7888106,
+          139.82196
+        ],
+        "dist": "つくばエクスプレス六町駅 A3出口から徒歩約5分",
+        "desc": "1973年創業のバウムクーヘン専門店。しっとりとした食感の「元祖 東京・長崎バウムクーヘン」を製造・販売する。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/島田屋製菓.jpg",
+        "hours": "9:00～18:00（定休日日曜、祝日）",
+        "name_i18n": {
+          "ja": "島田屋製菓",
+          "zh": "岛田屋制菓",
+          "en": "Shimadaya Seika",
+          "ko": "시마다야 세이카"
+        },
+        "desc_i18n": {
+          "ja": "1973年創業のバウムクーヘン専門店。しっとりとした食感の「元祖 東京・長崎バウムクーヘン」を製造・販売する。",
+          "zh": "1973年创立的年轮蛋糕专门店，制作及销售口感湿润的元祖东京·长崎年轮蛋糕。",
+          "en": "A Baumkuchen specialist founded in 1973, making and selling its moist Ganso Tokyo Nagasaki Baumkuchen.",
+          "ko": "1973년 창업한 바움쿠헨 전문점으로 촉촉한 원조 도쿄 나가사키 바움쿠헨을 제조·판매한다."
+        },
+        "hours_i18n": {
+          "ja": "9:00～18:00（定休日日曜、祝日）",
+          "zh": "9:00～18:00（周日・节假日休息）",
+          "en": "9:00–18:00 (Closed Sun & holidays)",
+          "ko": "9:00~18:00(일·공휴일 휴무)"
+        },
+        "address": "東京都足立区南花畑2-12-8",
+        "menu": [
+          {
+            "item": "長崎バウムクーヘン（大・3個入）",
+            "cover": "../images/観光地/島田屋製菓.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "長崎バウムクーヘン（夜食用）",
+            "cover": "../images/観光地/島田屋製菓.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "長崎バウムクーヘン（大・3個入）",
+            "zh": "长崎年轮蛋糕（大·3个装）",
+            "en": "Nagasaki Baumkuchen (large, 3 pcs)",
+            "ko": "나가사키 바움쿠헨(대·3개입)"
+          },
+          {
+            "ja": "長崎バウムクーヘン（夜食用）",
+            "zh": "长崎年轮蛋糕（夜宵用）",
+            "en": "Nagasaki Baumkuchen (night snack)",
+            "ko": "나가사키 바움쿠헨(야식용)"
+          }
+        ],
+        "distSource": "https://nagasaki-baumukuhen.com/company.html",
+        "visitNotes": [
+          {
+            "text": "商品の価格・詰め合わせ・在庫は店頭で確認。",
+            "i18n": {
+              "ja": "商品の価格・詰め合わせ・在庫は店頭で確認。",
+              "zh": "商品价格、组合及库存请到店确认。",
+              "en": "Confirm prices, pack sizes and stock in store.",
+              "ko": "상품 가격·구성·재고는 매장에서 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.ayomi.co.jp/shopping/item/80/",
+        "https://nagasaki-baumukuhen.com/onlineshop.html",
+        "https://nagasaki-baumukuhen.com/company.html",
+        "https://nagasaki-baumukuhen.com/"
+      ],
+      "reason": "Manufacturer expressly authorizes Adachi Yomiuri online retailer and warns online prices differ from store. Exact large three-pack and dimensions confirmed on retailer page. No current official night-snack pack confirmation; retain unverified. Historical outlet promotions not treated as current schedule or price. Existing hours and coordinates retained.",
+      "after": {
+        "name": "島田屋製菓",
+        "coord": [
+          35.7888106,
+          139.82196
+        ],
+        "dist": "つくばエクスプレス六町駅 A3出口から徒歩約5分",
+        "desc": "1973年創業のバウムクーヘン専門店。しっとりとした食感の「元祖 東京・長崎バウムクーヘン」を製造・販売する。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/島田屋製菓.jpg",
+        "hours": "9:00～18:00（定休日日曜、祝日）",
+        "name_i18n": {
+          "ja": "島田屋製菓",
+          "zh": "岛田屋制菓",
+          "en": "Shimadaya Seika",
+          "ko": "시마다야 세이카"
+        },
+        "desc_i18n": {
+          "ja": "1973年創業のバウムクーヘン専門店。しっとりとした食感の「元祖 東京・長崎バウムクーヘン」を製造・販売する。",
+          "zh": "1973年创立的年轮蛋糕专门店，制作及销售口感湿润的元祖东京·长崎年轮蛋糕。",
+          "en": "A Baumkuchen specialist founded in 1973, making and selling its moist Ganso Tokyo Nagasaki Baumkuchen.",
+          "ko": "1973년 창업한 바움쿠헨 전문점으로 촉촉한 원조 도쿄 나가사키 바움쿠헨을 제조·판매한다."
+        },
+        "hours_i18n": {
+          "ja": "9:00～18:00（定休日日曜、祝日）",
+          "zh": "9:00～18:00（周日・节假日休息）",
+          "en": "9:00–18:00 (Closed Sun & holidays)",
+          "ko": "9:00~18:00(일·공휴일 휴무)"
+        },
+        "address": "東京都足立区南花畑2-12-8",
+        "menu": [
+          {
+            "item": "長崎バウムクーヘン（大・3個入）",
+            "cover": "../images/観光地/島田屋製菓.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://www.ayomi.co.jp/shopping/item/80/",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "長崎バウムクーヘン（夜食用）",
+            "cover": "../images/観光地/島田屋製菓.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "長崎バウムクーヘン（大・3個入）",
+            "zh": "长崎年轮蛋糕（大·3个装）",
+            "en": "Nagasaki Baumkuchen (large, 3 pcs)",
+            "ko": "나가사키 바움쿠헨(대·3개입)"
+          },
+          {
+            "ja": "長崎バウムクーヘン（夜食用）",
+            "zh": "长崎年轮蛋糕（夜宵用）",
+            "en": "Nagasaki Baumkuchen (night snack)",
+            "ko": "나가사키 바움쿠헨(야식용)"
+          }
+        ],
+        "distSource": "https://nagasaki-baumukuhen.com/company.html",
+        "visitNotes": [
+          {
+            "text": "大3個入りはメーカーが正式委託する通販で確認（直径約14cm、厚さ約3.5cm）。通販と店頭の価格は異なる。夜食用の現行販売は未確認。数量限定の店頭訳あり品は販売日・時刻・在庫を事前確認。日曜・祝日は原則休み。",
+            "i18n": {
+              "ja": "大3個入りはメーカーが正式委託する通販で確認（直径約14cm、厚さ約3.5cm）。通販と店頭の価格は異なる。夜食用の現行販売は未確認。数量限定の店頭訳あり品は販売日・時刻・在庫を事前確認。日曜・祝日は原則休み。",
+              "zh": "大3个装已通过厂商正式授权网店确认（直径约14厘米、厚约3.5厘米）。网店与门店售价不同；夜宵用规格当前供应未核实。实体店限量瑕疵特价品的销售日期、时间及库存请提前确认。原则上周日及节假日休息。",
+              "en": "The manufacturer's authorized online retailer lists the three-piece large pack (about 14 cm diameter and 3.5 cm thick). Online and store prices differ. Current availability of the night-snack pack is unconfirmed. Check dates, times and stock for limited outlet offers. Generally closed Sundays and public holidays.",
+              "ko": "제조사가 공식 위탁한 온라인 판매처에서 대형 3개입(지름 약 14cm, 두께 약 3.5cm)을 확인했다. 온라인과 매장 가격은 다르다. 야식용 상품의 현재 판매 여부는 미확인. 매장 한정 할인 상품의 판매일·시간·재고는 사전 확인. 원칙적으로 일요일·공휴일 휴무."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

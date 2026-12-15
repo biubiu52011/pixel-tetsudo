@@ -244,7 +244,8 @@ test('tourism hero keeps 2660e0d desktop composition and stacks mobile photo, ti
   assert.doesNotMatch(specific.tagsHtml, /tag-badge all/);
   assert.match(specific.imageHtml, /data-gallery/);
   assert.match(specific.imageHtml, /data-gallery-idx="0"/);
-  assert.match(build({ name_ja:'Other', tags:['all'] }, null).tagsHtml, /tag-badge all/);
+  assert.equal(build({ name_ja:'Other', tags:['all'] }, null).tagsHtml, '', 'all is a filter, not a displayed label');
+  assert.match(core, /ctx\.tagsHtml \? '<span class="hero-tags">'/, 'empty tag wrapper is omitted');
   assert.deepEqual(fixture.tags, ['all','mall'], 'source filter tags must not change');
 });
 

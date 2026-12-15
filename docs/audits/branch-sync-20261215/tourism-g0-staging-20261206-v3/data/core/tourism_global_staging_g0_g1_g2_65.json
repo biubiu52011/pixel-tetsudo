@@ -1,0 +1,401 @@
+{
+  "batch": "G0/G1/G2-65",
+  "asOf": "2026-12-07",
+  "base": "51e975c628c72d128a082838fdabca2c7dbb40de",
+  "status": "staging_review",
+  "summary": {
+    "locations": 496,
+    "changed": 2,
+    "menu": 367,
+    "official": 190,
+    "unverified": 177,
+    "unverifiedPriced": 17,
+    "visitNotes": 173
+  },
+  "records": [
+    {
+      "index": 219,
+      "name": "清澄白河フジマル醸造所",
+      "before": {
+        "name": "清澄白河フジマル醸造所",
+        "coord": [
+          35.679139,
+          139.800706
+        ],
+        "dist": "清澄白河駅より徒歩5分",
+        "desc": "1階にワイン醸造所、2階にイタリア料理店を備える都市型ワイナリー。ワインの小売販売も行う。専用テイスティングルームと従来の試飲メニューは終了。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/清澄白河フジマル醸造所.jpg",
+        "hours": "水～日11:30～15:00（L.O.14:00）／17:00～23:00（L.O.21:30）、月・火休（祝日は変動）",
+        "name_i18n": {
+          "ja": "清澄白河フジマル醸造所",
+          "zh": "清澄白河藤丸酿酒所",
+          "en": "Kiyosumi-Shirakawa Fujimaru Brewery",
+          "ko": "기요스미시라카와 후지마루 양조소"
+        },
+        "desc_i18n": {
+          "ja": "1階にワイン醸造所、2階にイタリア料理店を備える都市型ワイナリー。ワインの小売販売も行う。専用テイスティングルームと従来の試飲メニューは終了。",
+          "zh": "一楼为葡萄酒酿造所，二楼为意大利餐厅，亦提供葡萄酒零售。独立品鉴室及原品鉴套餐已停止。",
+          "en": "Urban winery with production on the first floor and an Italian restaurant upstairs, also offering wine retail. The dedicated tasting room and former tasting menu have ended.",
+          "ko": "1층 와인 양조장과 2층 이탈리아 레스토랑을 갖춘 도시형 와이너리. 와인 소매도 운영하며 전용 시음실과 기존 시음 메뉴는 종료되었다."
+        },
+        "hours_i18n": {
+          "ja": "水～日11:30～15:00（L.O.14:00）／17:00～23:00（L.O.21:30）、月・火休（祝日は変動）",
+          "zh": "周三至周日11:30–15:00（最后点单14:00）、17:00–23:00（最后点单21:30）；周一、周二休，节假日另有调整",
+          "en": "Wed–Sun 11:30–15:00 (last order 14:00), 17:00–23:00 (last order 21:30); closed Mon–Tue, holiday exceptions",
+          "ko": "수~일 11:30~15:00(주문 마감 14:00), 17:00~23:00(주문 마감 21:30), 월·화 휴무(공휴일 변동)"
+        },
+        "address": "東京都江東区三好2-5-3",
+        "menu": [
+          {
+            "item": "グラス生樽ワイン",
+            "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "舟形マッシュルームと自家製セミドライトマトのサラダ",
+            "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "シェフのおまかせコース（ランチ）",
+            "price": "7,150円（税込）",
+            "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://www.tablecheck.com/ja/kiyosumi-shirakawa-fujimaru",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "グラス生樽ワイン",
+            "zh": "杯装生桶葡萄酒",
+            "en": "Glass Wine (from barrel)",
+            "ko": "잔 생통 와인"
+          },
+          {
+            "ja": "舟形マッシュルームと自家製セミドライトマトのサラダ",
+            "zh": "舟形蘑菇与自制半干番茄沙拉",
+            "en": "Boat-shaped mushroom & home-dried tomato salad",
+            "ko": "보트 버섯 & 셀프 드라이 토마토 샐러드"
+          },
+          {
+            "ja": "シェフのおまかせコース（ランチ）",
+            "zh": "主厨精选午市套餐",
+            "en": "Chef's omakase course (lunch)",
+            "ko": "쉐프 오마카세 코스(런치)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "ランチのおまかせコースは前日までに予約（掲載コースは1～4名）。料理内容は季節により変動。",
+            "i18n": {
+              "ja": "ランチのおまかせコースは前日までに予約（掲載コースは1～4名）。料理内容は季節により変動。",
+              "zh": "午间主厨套餐需提前一天预约（公布套餐适用1–4人）；菜品随季节变化。",
+              "en": "Reserve the lunch course by the previous day (listed for 1–4 guests); dishes vary seasonally.",
+              "ko": "런치 오마카세는 전날까지 예약(공개 코스 1~4명). 요리는 계절에 따라 변동."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://tabelog.com/tokyo/A1313/A131303/13183713/dtlmenu/drink/",
+        "https://tabelog.com/tokyo/A1313/A131303/13183713/",
+        "https://ameblo.jp/vfmco216/entry-12846871517.html"
+      ],
+      "reason": "Store-managed drink menu search index confirms draft wine by the glass, direct fetch unavailable; no new price. Salad only corroborated by historical independent reviews; no primary confirmation. Correct Funagata place-name translation.",
+      "after": {
+        "name": "清澄白河フジマル醸造所",
+        "coord": [
+          35.679139,
+          139.800706
+        ],
+        "dist": "清澄白河駅より徒歩5分",
+        "desc": "1階にワイン醸造所、2階にイタリア料理店を備える都市型ワイナリー。ワインの小売販売も行う。専用テイスティングルームと従来の試飲メニューは終了。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/清澄白河フジマル醸造所.jpg",
+        "hours": "水～日11:30～15:00（L.O.14:00）／17:00～23:00（L.O.21:30）、月・火休（祝日は変動）",
+        "name_i18n": {
+          "ja": "清澄白河フジマル醸造所",
+          "zh": "清澄白河藤丸酿酒所",
+          "en": "Kiyosumi-Shirakawa Fujimaru Brewery",
+          "ko": "기요스미시라카와 후지마루 양조소"
+        },
+        "desc_i18n": {
+          "ja": "1階にワイン醸造所、2階にイタリア料理店を備える都市型ワイナリー。ワインの小売販売も行う。専用テイスティングルームと従来の試飲メニューは終了。",
+          "zh": "一楼为葡萄酒酿造所，二楼为意大利餐厅，亦提供葡萄酒零售。独立品鉴室及原品鉴套餐已停止。",
+          "en": "Urban winery with production on the first floor and an Italian restaurant upstairs, also offering wine retail. The dedicated tasting room and former tasting menu have ended.",
+          "ko": "1층 와인 양조장과 2층 이탈리아 레스토랑을 갖춘 도시형 와이너리. 와인 소매도 운영하며 전용 시음실과 기존 시음 메뉴는 종료되었다."
+        },
+        "hours_i18n": {
+          "ja": "水～日11:30～15:00（L.O.14:00）／17:00～23:00（L.O.21:30）、月・火休（祝日は変動）",
+          "zh": "周三至周日11:30–15:00（最后点单14:00）、17:00–23:00（最后点单21:30）；周一、周二休，节假日另有调整",
+          "en": "Wed–Sun 11:30–15:00 (last order 14:00), 17:00–23:00 (last order 21:30); closed Mon–Tue, holiday exceptions",
+          "ko": "수~일 11:30~15:00(주문 마감 14:00), 17:00~23:00(주문 마감 21:30), 월·화 휴무(공휴일 변동)"
+        },
+        "address": "東京都江東区三好2-5-3",
+        "menu": [
+          {
+            "item": "グラス生樽ワイン",
+            "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://tabelog.com/tokyo/A1313/A131303/13183713/dtlmenu/drink/",
+            "verifiedAt": "2026-12-07"
+          },
+          {
+            "item": "舟形マッシュルームと自家製セミドライトマトのサラダ",
+            "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "シェフのおまかせコース（ランチ）",
+            "price": "7,150円（税込）",
+            "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://www.tablecheck.com/ja/kiyosumi-shirakawa-fujimaru",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "グラス生樽ワイン",
+            "zh": "杯装生桶葡萄酒",
+            "en": "Glass Wine (from barrel)",
+            "ko": "잔 생통 와인"
+          },
+          {
+            "ja": "舟形マッシュルームと自家製セミドライトマトのサラダ",
+            "zh": "舟形蘑菇与自制半干番茄沙拉",
+            "en": "Funagata mushrooms and house-made semi-dried tomato salad",
+            "ko": "후나가타 양송이버섯과 수제 세미드라이 토마토 샐러드"
+          },
+          {
+            "ja": "シェフのおまかせコース（ランチ）",
+            "zh": "主厨精选午市套餐",
+            "en": "Chef's omakase course (lunch)",
+            "ko": "쉐프 오마카세 코스(런치)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "ランチのおまかせコースは前日までに予約（掲載コースは1～4名）。料理内容は季節により変動。",
+            "i18n": {
+              "ja": "ランチのおまかせコースは前日までに予約（掲載コースは1～4名）。料理内容は季節により変動。",
+              "zh": "午间主厨套餐需提前一天预约（公布套餐适用1–4人）；菜品随季节变化。",
+              "en": "Reserve the lunch course by the previous day (listed for 1–4 guests); dishes vary seasonally.",
+              "ko": "런치 오마카세는 전날까지 예약(공개 코스 1~4명). 요리는 계절에 따라 변동."
+            }
+          },
+          {
+            "text": "店舗掲載ドリンクメニューでグラス生樽ワインを確認。掲載価格・銘柄・現在の提供は要確認。舟形マッシュルームのサラダは過去の来店記録のみで、現行メニューは未確認。",
+            "i18n": {
+              "ja": "店舗掲載ドリンクメニューでグラス生樽ワインを確認。掲載価格・銘柄・現在の提供は要確認。舟形マッシュルームのサラダは過去の来店記録のみで、現行メニューは未確認。",
+              "zh": "店方饮品菜单列有杯装生桶葡萄酒，标价、酒款及当前供应需确认。舟形蘑菇沙拉仅有历史到访记录，现行菜单未确认。",
+              "en": "The store-listed drinks menu includes draft wine by the glass; confirm current price, selection and availability. The Funagata mushroom salad is documented only in past visitor reports; current availability is unconfirmed.",
+              "ko": "매장 등록 음료 메뉴에서 잔 생통 와인을 확인했다. 가격·와인 종류·현재 제공 여부는 확인 필요. 후나가타 양송이버섯 샐러드는 과거 방문 기록만 있어 현재 제공 여부는 미확인."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 191,
+      "name": "獣肉酒家　米とサーカス",
+      "before": {
+        "name": "獣肉酒家　米とサーカス",
+        "coord": [
+          35.714111,
+          139.704561
+        ],
+        "dist": "東西線 高田馬場駅 徒歩3分",
+        "desc": "高田馬場で鹿・熊・馬・猪・ワニなど世界の獣肉が揃う話題店。焼肉やしゃぶしゃぶで楽しむ。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+        "hours": "月・水～日・祝16:00～22:30／火17:00～22:30／土日祝12:00～15:00、平日ランチは要確認",
+        "name_i18n": {
+          "ja": "獣肉酒家　米とサーカス",
+          "zh": "兽肉酒家 米与马戏团",
+          "en": "Junikushu-ya Kome to Circus",
+          "ko": "수육주가 케메토 서커스"
+        },
+        "desc_i18n": {
+          "ja": "高田馬場で鹿・熊・馬・猪・ワニなど世界の獣肉が揃う話題店。焼肉やしゃぶしゃぶで楽しむ。",
+          "zh": "高田马场汇集鹿、熊、马、猪、鳄鱼等世界野味的话题店，以烧肉涮涮锅享用。",
+          "en": "A talked-about Takadanobaba spot with exotic meats—venison, bear, horse, boar, crocodile—enjoyed as yakiniku or shabu-shabu.",
+          "ko": "다카다노바바에서 사슴·곰·말·멧돼지·악어 등 세계 야생고기가 모인 화제집. 야키니쿠나 샤브샤브로 즐긴다."
+        },
+        "hours_i18n": {
+          "ja": "月・水～日・祝16:00～22:30／火17:00～22:30／土日祝12:00～15:00、平日ランチは要確認",
+          "zh": "周一、三至日及节假日16:00–22:30；周二17:00–22:30；周末节假日12:00–15:00午餐，平日午餐待确认",
+          "en": "Mon, Wed–Sun and holidays 16:00–22:30; Tue 17:00–22:30; weekend/holiday lunch 12:00–15:00; confirm weekday lunch.",
+          "ko": "월·수~일·공휴일 16:00~22:30 / 화 17:00~22:30 / 주말·공휴일 런치 12:00~15:00, 평일 런치 확인 필요"
+        },
+        "address": "東京都新宿区高田馬場2-19-8",
+        "menu": [
+          {
+            "item": "牛すじ煮込み（期間限定）",
+            "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "トリを詰めたトリ（ハーフ）",
+            "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "北海道産エゾ鹿の紅葉鍋コース",
+            "price": "2,980円（2名～・飲み放題別）",
+            "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://asia-tokyo-world.com/wp-content/uploads/338d8b32e9c3d2bfc721d593bc9ba568.pdf",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "牛すじ煮込み（期間限定）",
+            "zh": "炖牛筋（期间限定）",
+            "en": "Simmered beef tendon (limited)",
+            "ko": "소힘줄 조림(기간한정)"
+          },
+          {
+            "ja": "トリを詰めたトリ（ハーフ）",
+            "zh": "鸡中酿鸡（半份）",
+            "en": "Chicken stuffed with chicken (half)",
+            "ko": "닭 속 닭(하프)"
+          },
+          {
+            "ja": "北海道産エゾ鹿の紅葉鍋コース",
+            "zh": "北海道虾夷鹿肉火锅套餐",
+            "en": "Hokkaido venison hotpot course",
+            "ko": "홋카이도 에조사슴 전골 코스"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "公式コース表は2025年6月版。2名から、飲み放題は別料金。限定料理・平日ランチ・現在の価格は来店前に確認。",
+            "i18n": {
+              "ja": "公式コース表は2025年6月版。2名から、飲み放題は別料金。限定料理・平日ランチ・現在の価格は来店前に確認。",
+              "zh": "官网套餐表为2025年6月版；2人起，畅饮另收费。限定菜品、平日午餐及现价请提前确认。",
+              "en": "Official course sheet is the June 2025 edition; minimum two guests, drinks plan extra. Confirm limited dishes, weekday lunch and current prices before visiting.",
+              "ko": "공식 코스표는 2025년 6월판. 2명부터, 음료 무제한은 별도 요금. 한정 메뉴·평일 런치·현재 가격은 방문 전 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://prtimes.jp/main/html/rd/p/000000015.000117818.html",
+        "https://asia-tokyo-world.com/store/kome-to-circus/"
+      ],
+      "reason": "Operator release dates the collaboration through 2026-10-12 and beef tendon through 2026-08-30. Existing generic legacy items cannot be assumed identical or currently served; retain unverified. Branch official page confirms evening drink/cover charge and noon order requirement.",
+      "after": {
+        "name": "獣肉酒家　米とサーカス",
+        "coord": [
+          35.714111,
+          139.704561
+        ],
+        "dist": "東西線 高田馬場駅 徒歩3分",
+        "desc": "高田馬場で鹿・熊・馬・猪・ワニなど世界の獣肉が揃う話題店。焼肉やしゃぶしゃぶで楽しむ。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+        "hours": "月・水～日・祝16:00～22:30／火17:00～22:30／土日祝12:00～15:00、平日ランチは要確認",
+        "name_i18n": {
+          "ja": "獣肉酒家　米とサーカス",
+          "zh": "兽肉酒家 米与马戏团",
+          "en": "Junikushu-ya Kome to Circus",
+          "ko": "수육주가 케메토 서커스"
+        },
+        "desc_i18n": {
+          "ja": "高田馬場で鹿・熊・馬・猪・ワニなど世界の獣肉が揃う話題店。焼肉やしゃぶしゃぶで楽しむ。",
+          "zh": "高田马场汇集鹿、熊、马、猪、鳄鱼等世界野味的话题店，以烧肉涮涮锅享用。",
+          "en": "A talked-about Takadanobaba spot with exotic meats—venison, bear, horse, boar, crocodile—enjoyed as yakiniku or shabu-shabu.",
+          "ko": "다카다노바바에서 사슴·곰·말·멧돼지·악어 등 세계 야생고기가 모인 화제집. 야키니쿠나 샤브샤브로 즐긴다."
+        },
+        "hours_i18n": {
+          "ja": "月・水～日・祝16:00～22:30／火17:00～22:30／土日祝12:00～15:00、平日ランチは要確認",
+          "zh": "周一、三至日及节假日16:00–22:30；周二17:00–22:30；周末节假日12:00–15:00午餐，平日午餐待确认",
+          "en": "Mon, Wed–Sun and holidays 16:00–22:30; Tue 17:00–22:30; weekend/holiday lunch 12:00–15:00; confirm weekday lunch.",
+          "ko": "월·수~일·공휴일 16:00~22:30 / 화 17:00~22:30 / 주말·공휴일 런치 12:00~15:00, 평일 런치 확인 필요"
+        },
+        "address": "東京都新宿区高田馬場2-19-8",
+        "menu": [
+          {
+            "item": "牛すじ煮込み（期間限定）",
+            "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "トリを詰めたトリ（ハーフ）",
+            "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "北海道産エゾ鹿の紅葉鍋コース",
+            "price": "2,980円（2名～・飲み放題別）",
+            "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
+            "coverRole": "shop",
+            "sourceType": "official",
+            "sourceUrl": "https://asia-tokyo-world.com/wp-content/uploads/338d8b32e9c3d2bfc721d593bc9ba568.pdf",
+            "verifiedAt": "2026-12-06"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "牛すじ煮込み（期間限定）",
+            "zh": "炖牛筋（期间限定）",
+            "en": "Simmered beef tendon (limited)",
+            "ko": "소힘줄 조림(기간한정)"
+          },
+          {
+            "ja": "トリを詰めたトリ（ハーフ）",
+            "zh": "鸡中酿鸡（半份）",
+            "en": "Chicken stuffed with chicken (half)",
+            "ko": "닭 속 닭(하프)"
+          },
+          {
+            "ja": "北海道産エゾ鹿の紅葉鍋コース",
+            "zh": "北海道虾夷鹿肉火锅套餐",
+            "en": "Hokkaido venison hotpot course",
+            "ko": "홋카이도 에조사슴 전골 코스"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "公式コース表は2025年6月版。2名から、飲み放題は別料金。限定料理・平日ランチ・現在の価格は来店前に確認。",
+            "i18n": {
+              "ja": "公式コース表は2025年6月版。2名から、飲み放題は別料金。限定料理・平日ランチ・現在の価格は来店前に確認。",
+              "zh": "官网套餐表为2025年6月版；2人起，畅饮另收费。限定菜品、平日午餐及现价请提前确认。",
+              "en": "Official course sheet is the June 2025 edition; minimum two guests, drinks plan extra. Confirm limited dishes, weekday lunch and current prices before visiting.",
+              "ko": "공식 코스표는 2025년 6월판. 2명부터, 음료 무제한은 별도 요금. 한정 메뉴·평일 런치·현재 가격은 방문 전 확인."
+            }
+          },
+          {
+            "text": "2026年のアニメコラボは7月18日～10月12日予定、牛アキレス煮込みは8月30日までと告知。旧限定料理2品の現在の提供は未確認。公式店舗案内では12:00～16:00は1品注文、16:00以降は原則1ドリンクとお通しが必要（コースにより例外あり）。",
+            "i18n": {
+              "ja": "2026年のアニメコラボは7月18日～10月12日予定、牛アキレス煮込みは8月30日までと告知。旧限定料理2品の現在の提供は未確認。公式店舗案内では12:00～16:00は1品注文、16:00以降は原則1ドリンクとお通しが必要（コースにより例外あり）。",
+              "zh": "2026年动漫联名公告期限为7月18日至10月12日，其中牛筋菜至8月30日。两项旧限定料理当前供应未确认。门店官网注明12:00–16:00至少点一项，16:00后原则上需点一杯饮品并收取小菜费（部分套餐例外）。",
+              "en": "The 2026 anime collaboration was scheduled for July 18–October 12, with the beef Achilles tendon dish ending August 30. Current availability of both legacy limited dishes is unconfirmed. The branch requires one order from 12:00 to 16:00, and generally one drink plus a cover appetizer thereafter (course exceptions apply).",
+              "ko": "2026년 애니메이션 협업은 7월 18일~10월 12일 예정이었으며 소 아킬레스건 요리는 8월 30일까지로 공지되었다. 기존 한정 요리 두 품목의 현재 제공 여부는 미확인. 공식 매장 안내에 따르면 12:00~16:00에는 1품 주문, 16:00 이후에는 원칙적으로 1음료 및 기본 안주 요금이 필요하다(코스별 예외 있음)."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+{
+  "batch": "G0/G1/G2-27",
+  "asOf": "2026-12-06",
+  "base": "195e82f857430a8223e8563db35a1957de75c5fb",
+  "status": "staging_review",
+  "summary": {
+    "locations": 501,
+    "changed": 3,
+    "menu": 381,
+    "official": 117,
+    "unverified": 264,
+    "unverifiedPriced": 155,
+    "visitNotes": 108
+  },
+  "records": [
+    {
+      "index": 197,
+      "name": "東京スパイスハウス",
+      "before": {
+        "name": "東京スパイスハウス",
+        "coord": [
+          35.706588,
+          139.620183
+        ],
+        "dist": "丸ノ内線 荻窪駅 徒歩2分",
+        "desc": "荻窪の博物館のようなスパイス専門店。40年愛し続けるご夫婦が好みに合わせてブレンド。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/東京スパイスハウス.jpg",
+        "hours": {
+          "ja": "10:00～18:00（日曜休）",
+          "zh": "10:00–18:00（周日休）",
+          "en": "10:00–18:00 (closed Sun)",
+          "ko": "10:00~18:00 (일요일 휴무)"
+        },
+        "fee": "カレー 1,380円〜",
+        "name_i18n": {
+          "ja": "東京スパイスハウス",
+          "zh": "东京香料屋",
+          "en": "Tokyo Spice House",
+          "ko": "도쿄 스파이스 하우스"
+        },
+        "desc_i18n": {
+          "ja": "荻窪の博物館のようなスパイス専門店。40年愛し続けるご夫婦が好みに合わせてブレンド。",
+          "zh": "荻窪博物馆般的香料专门店，热爱香料40年的夫妇按喜好调配。",
+          "en": "A museum-like spice shop in Ogikubo; a couple who love spices for 40 years blend to your taste.",
+          "ko": "오기쿠보의 박물관 같은 스파이스 전문점. 40년 사랑해온 부부가 취향에 맞춰 블렌딩."
+        },
+        "hours_i18n": {
+          "ja": "10:00～18:00（日曜休）",
+          "zh": "10:00–18:00（周日休）",
+          "en": "10:00–18:00 (closed Sun)",
+          "ko": "10:00~18:00 (일요일 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "カレー 1,380円〜",
+          "zh": "咖喱 1,380日元起",
+          "en": "Curry from ¥1,380",
+          "ko": "카레 1,380엔~"
+        },
+        "address": "東京都杉並区天沼三丁目",
+        "menu": [
+          {
+            "item": "スパイシーポテ山",
+            "price": "330円",
+            "cover": "../images/観光地/東京スパイスハウス.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "2種盛カレー",
+            "price": "1,380円",
+            "cover": "../images/観光地/東京スパイスハウス.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ポークスープカレー",
+            "price": "1,510円",
+            "cover": "../images/観光地/東京スパイスハウス.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "スパイシーポテ山",
+            "zh": "香辣土豆山",
+            "en": "Spicy potato mountain",
+            "ko": "스파이시 포테산"
+          },
+          {
+            "ja": "2種盛カレー",
+            "zh": "双拼咖喱",
+            "en": "Two-curry platter",
+            "ko": "2종 카레"
+          },
+          {
+            "ja": "ポークスープカレー",
+            "zh": "猪肉汤咖喱",
+            "en": "Pork soup curry",
+            "ko": "포크 수프카레"
+          }
+        ]
+      },
+      "after": {
+        "name": "東京スパイスハウス",
+        "coord": [
+          35.706588,
+          139.620183
+        ],
+        "dist": "荻窪駅北口から徒歩3分",
+        "desc": "荻窪のスパイス専門店とバー。日曜は香辛料の店頭販売、不定期のランチではグリーンカレーを提供する。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/東京スパイスハウス.jpg",
+        "hours": "バー18:00～24:00／ランチ主に火・金・土11:30～15:00（不定休）／日曜はスパイス販売",
+        "name_i18n": {
+          "ja": "東京スパイスミュージアム（東京スパイスハウス）",
+          "zh": "东京香料博物馆（东京香料屋）",
+          "en": "Tokyo Spices Museum (Tokyo Spice House)",
+          "ko": "도쿄 스파이스 뮤지엄(도쿄 스파이스 하우스)"
+        },
+        "desc_i18n": {
+          "ja": "荻窪のスパイス専門店とバー。日曜は香辛料の店頭販売、不定期のランチではグリーンカレーを提供する。",
+          "zh": "荻窪的香料专卖店兼酒吧。周日销售香料，不定期午餐提供绿咖喱。",
+          "en": "Spice shop and bar in Ogikubo, with Sunday spice sales and green curry on irregular lunch days.",
+          "ko": "오기쿠보의 향신료 전문점 겸 바. 일요일에는 향신료를 판매하고 비정기 런치에는 그린 카레를 제공한다."
+        },
+        "hours_i18n": {
+          "ja": "バー18:00～24:00／ランチ主に火・金・土11:30～15:00（不定休）／日曜はスパイス販売",
+          "zh": "酒吧18:00–24:00；午餐主要周二、五、六11:30–15:00（不定休）；周日销售香料",
+          "en": "Bar 18:00–24:00; lunch mainly Tue, Fri, Sat 11:30–15:00 (irregular); spice sales Sun.",
+          "ko": "바 18:00~24:00 / 런치 주로 화·금·토 11:30~15:00(부정기) / 일요일 향신료 판매"
+        },
+        "address": "東京都杉並区天沼3-28-8",
+        "menu": [
+          {
+            "item": "オーナー特製グリーンカレー",
+            "sourceType": "official",
+            "sourceUrl": "https://spicesmuseum.tokyo/",
+            "verifiedAt": "2026-12-06",
+            "cover": "../images/観光地/東京スパイスハウス.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "オーナー特製グリーンカレー",
+            "zh": "店主特制绿咖喱",
+            "en": "Owner's green curry",
+            "ko": "점주 특제 그린 카레"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "ランチ営業日は不定期。来店前に営業日・価格を確認。",
+            "i18n": {
+              "ja": "ランチ営業日は不定期。来店前に営業日・価格を確認。",
+              "zh": "午餐营业日不固定，到访前确认营业日和价格。",
+              "en": "Lunch days vary; confirm opening days and prices before visiting.",
+              "ko": "런치 영업일은 비정기이므로 방문 전 영업일과 가격을 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://spicesmuseum.tokyo/",
+        "https://www.pen-online.jp/article/006750.html",
+        "https://map.yahoo.co.jp/v3/place/ugPi9cBn4uU/menu",
+        "https://www.timeout.jp/tokyo/ja/%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0/%E6%9D%B1%E4%BA%AC%E3%82%B9%E3%83%91%E3%82%A4%E3%82%B9%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0"
+      ],
+      "reason": "Two former recommendations demonstrably belong to Curry no Wakusei in Shimokitazawa; third pork soup curry cannot be verified for this shop. Archive all three and replace with green curry identity confirmed by the official announcement of 2025-07-30; no confirmed price. Official site separates Sunday spice sales, irregular lunch and bar hours. Preserve original canonical name and photo."
+    },
+    {
+      "index": 255,
+      "name": "札幌軒",
+      "before": {
+        "name": "札幌軒",
+        "coord": [
+          35.717618,
+          139.736522
+        ],
+        "dist": "茗荷谷駅より徒歩1分",
+        "desc": "茗荷谷の肉丼の名店。甘辛く炒めた肉とニラを紅生姜と合わせた「札幌丼」が、全国丼グランプリで5年連続金賞。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/札幌軒.jpg",
+        "hours": "11:00～23:00／日曜休み",
+        "fee": "チャン玉 836円〜",
+        "name_i18n": {
+          "ja": "札幌軒",
+          "zh": "札幌轩",
+          "en": "Sapporo-ken",
+          "ko": "삿포로켄"
+        },
+        "desc_i18n": {
+          "ja": "茗荷谷の肉丼の名店。甘辛く炒めた肉とニラを紅生姜と合わせた「札幌丼」が、全国丼グランプリで5年連続金賞。",
+          "zh": "茗荷谷的肉盖饭名店。甜辣炒肉配韭菜、佐红姜的「札幌丼」，在全国盖饭大赛连续5年获金奖。",
+          "en": "A meat-bowl specialist in Myogadani; the sweet-spicy Sapporo-don won gold five years running at a national donburi contest.",
+          "ko": "묘가다니의 고기덮밥 명점. 달콤짭짤하게 볶은 고기와 부추를 단무지와 곁들인 '삿포로동'이 전국 덮밥 그랑프리 5년 연속 금상."
+        },
+        "hours_i18n": {
+          "ja": "11:00～23:00／日曜休み",
+          "zh": "11:00~23:00／周日休",
+          "en": "11:00-23:00 / closed Sun",
+          "ko": "11:00-23:00 / 일요일 휴무"
+        },
+        "fee_i18n": {
+          "ja": "チャン玉 836円〜",
+          "zh": "蛋包炒饭 836日元起",
+          "en": "From ¥836 (Chan-dama)",
+          "ko": "찬다마 836엔~"
+        },
+        "address": "東京都文京区大塚1-4-10",
+        "menu": [
+          {
+            "item": "チャン玉",
+            "price": "836円",
+            "cover": "../images/観光地/札幌軒.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "餃子（6個）",
+            "price": "440円",
+            "cover": "../images/観光地/札幌軒.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "チャーシュー盛り（ハーフ）",
+            "price": "429円",
+            "cover": "../images/観光地/札幌軒.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "チャン玉（チャーハンの玉子包み）",
+            "zh": "蛋包炒饭（招牌）",
+            "en": "Chan-dama (egg-wrapped fried rice)",
+            "ko": "찬다마(볶음밥 오믈렛)"
+          },
+          {
+            "ja": "餃子（6個）",
+            "zh": "饺子（6个）",
+            "en": "Gyoza (6 pcs)",
+            "ko": "군만두(6개)"
+          },
+          {
+            "ja": "チャーシュー盛り（ハーフ）",
+            "zh": "叉烧拼盘（半份）",
+            "en": "Char siu plate (half)",
+            "ko": "차슈 접시(하프)"
+          }
+        ]
+      },
+      "after": {
+        "name": "札幌軒",
+        "coord": [
+          35.717618,
+          139.736522
+        ],
+        "dist": "茗荷谷駅より徒歩1分",
+        "desc": "茗荷谷駅前の中華料理店。豚肉を使った名物「肉丼」は全国丼グランプリ東日本肉丼部門の金賞受賞歴がある。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/札幌軒.jpg",
+        "hours": "月～土11:00～22:30（L.O.22:00）／祝日11:00～17:00（L.O.16:30）／日曜休（掲載情報）",
+        "name_i18n": {
+          "ja": "札幌軒",
+          "zh": "札幌轩",
+          "en": "Sapporo-ken",
+          "ko": "삿포로켄"
+        },
+        "desc_i18n": {
+          "ja": "茗荷谷駅前の中華料理店。豚肉を使った名物「肉丼」は全国丼グランプリ東日本肉丼部門の金賞受賞歴がある。",
+          "zh": "茗荷谷站前的中餐馆，招牌猪肉盖饭「肉丼」曾获全国盖饭大奖赛东日本肉盖饭组金奖。",
+          "en": "Chinese restaurant near Myogadani Station; its signature pork rice bowl has won gold in the eastern Japan meat-bowl division of the national donburi competition.",
+          "ko": "묘가다니역 앞 중식당. 대표 돼지고기 덮밥인 니쿠동은 전국 덮밥 그랑프리 동일본 고기덮밥 부문 금상 수상 경력이 있다."
+        },
+        "hours_i18n": {
+          "ja": "月～土11:00～22:30（L.O.22:00）／祝日11:00～17:00（L.O.16:30）／日曜休（掲載情報）",
+          "zh": "周一至六11:00–22:30（最后点单22:00）；节假日11:00–17:00（最后点单16:30）；周日休（公开资料）",
+          "en": "Mon–Sat 11:00–22:30 (L.O. 22:00); holidays 11:00–17:00 (L.O. 16:30); closed Sun, per listing.",
+          "ko": "월~토 11:00~22:30(주문 마감 22:00) / 공휴일 11:00~17:00(주문 마감 16:30) / 일요일 휴무(공개 정보)"
+        },
+        "address": "東京都文京区大塚1-4-10 銀嶺ビル2F",
+        "menu": [
+          {
+            "item": "チャン玉",
+            "cover": "../images/観光地/札幌軒.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "餃子（6個）",
+            "cover": "../images/観光地/札幌軒.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "チャーシュー盛り（ハーフ）",
+            "cover": "../images/観光地/札幌軒.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "チャン玉（チャーハンの玉子包み）",
+            "zh": "蛋包炒饭（招牌）",
+            "en": "Chan-dama (egg-wrapped fried rice)",
+            "ko": "찬다마(볶음밥 오믈렛)"
+          },
+          {
+            "ja": "餃子（6個）",
+            "zh": "饺子（6个）",
+            "en": "Gyoza (6 pcs)",
+            "ko": "군만두(6개)"
+          },
+          {
+            "ja": "チャーシュー盛り（ハーフ）",
+            "zh": "叉烧拼盘（半份）",
+            "en": "Char siu plate (half)",
+            "ko": "차슈 접시(하프)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "掲載の営業時間・現行価格は来店前に確認。",
+            "i18n": {
+              "ja": "掲載の営業時間・現行価格は来店前に確認。",
+              "zh": "营业时间及现价请到访前确认。",
+              "en": "Confirm listed opening hours and current prices before visiting.",
+              "ko": "방문 전 영업시간과 현재 가격을 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://don.or.jp/project/gp/2016_result/400/",
+        "https://don.or.jp/don_project/%E6%9C%AD%E5%B9%8C%E8%BB%92-3/",
+        "https://tabelog.com/tokyo/A1323/A132302/13003841/",
+        "https://tabelog.com/tokyo/A1323/A132302/13003841/dtlrvwlst/",
+        "https://san-tatsu.jp/supporter/reports/1520/"
+      ],
+      "reason": "Award organizer verifies the winning dish is Nikudon, not Sapporodon; exact consecutive count removed. Listing gives holiday-specific hours. 2026 customer price differs from legacy, no current shop-published menu; remove three prices and duplicate fee, retain dishes."
+    },
+    {
+      "index": 256,
+      "name": "喫茶 蔵",
+      "before": {
+        "name": "喫茶 蔵",
+        "coord": [
+          35.747901,
+          139.803685
+        ],
+        "dist": "北千住駅より徒歩7分",
+        "desc": "大正12年建ての質屋蔵を改装した北千住の喫茶店。木目調の落ち着いた店内で、ケーキやランチ、コーヒーが楽しめる。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/喫茶 蔵.jpg",
+        "hours": "10:00～18:00／日曜・祝日休み",
+        "fee": "コーヒー 600円〜",
+        "name_i18n": {
+          "ja": "喫茶 蔵",
+          "zh": "喫茶 藏",
+          "en": "Kissa Kura",
+          "ko": "키사 쿠라"
+        },
+        "desc_i18n": {
+          "ja": "大正12年建ての質屋蔵を改装した北千住の喫茶店。木目調の落ち着いた店内で、ケーキやランチ、コーヒーが楽しめる。",
+          "zh": "北千住将大正12年当铺仓库改造的喫茶店。木纹沉静店内，可享蛋糕、午餐与咖啡。",
+          "en": "A Kitasenju kissaten converted from a 1923 pawnbroker's storehouse; enjoy cake, lunch and coffee in a warm, woody room.",
+          "ko": "기타센주에서 다이쇼 12년 지어진 전당포 창고를 개조한 다방. 나무 질감의 차분한 실내에서 케이크·런치·커피."
+        },
+        "hours_i18n": {
+          "ja": "10:00～18:00／日曜・祝日休み",
+          "zh": "10:00~18:00／周日·祝日休",
+          "en": "10:00-18:00 / closed Sun, holidays",
+          "ko": "10:00-18:00 / 일요일·공휴일 휴무"
+        },
+        "fee_i18n": {
+          "ja": "コーヒー 600円〜",
+          "zh": "咖啡 600日元起",
+          "en": "Coffee from ¥600",
+          "ko": "커피 600엔~"
+        },
+        "address": "東京都足立区千住1-34-10",
+        "menu": [
+          {
+            "item": "ホットコーヒー",
+            "price": "600円",
+            "cover": "../images/観光地/喫茶 蔵.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "アイスコーヒー",
+            "price": "620円",
+            "cover": "../images/観光地/喫茶 蔵.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "たい焼きセット",
+            "price": "700円",
+            "cover": "../images/観光地/喫茶 蔵.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ホットコーヒー",
+            "zh": "热咖啡",
+            "en": "Hot coffee",
+            "ko": "핫커피"
+          },
+          {
+            "ja": "アイスコーヒー",
+            "zh": "冰咖啡",
+            "en": "Iced coffee",
+            "ko": "아이스커피"
+          },
+          {
+            "ja": "たい焼きセット",
+            "zh": "鲷鱼烧套餐",
+            "en": "Taiyaki set",
+            "ko": "타이야키 세트"
+          }
+        ]
+      },
+      "after": {
+        "name": "喫茶 蔵",
+        "coord": [
+          35.747901,
+          139.803685
+        ],
+        "dist": "北千住駅より徒歩7分",
+        "desc": "大正12年建ての質屋蔵を改装した北千住の喫茶店。木目調の落ち着いた店内で、ケーキやランチ、コーヒーが楽しめる。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/喫茶 蔵.jpg",
+        "hours": "水～金10:00～18:00（L.O.16:30）／土日祝は10:00開店、閉店時刻は掲載情報に相違あり／月・火休（祝日は営業・振替休あり）",
+        "name_i18n": {
+          "ja": "喫茶 蔵",
+          "zh": "喫茶 藏",
+          "en": "Kissa Kura",
+          "ko": "키사 쿠라"
+        },
+        "desc_i18n": {
+          "ja": "大正12年建ての質屋蔵を改装した北千住の喫茶店。木目調の落ち着いた店内で、ケーキやランチ、コーヒーが楽しめる。",
+          "zh": "北千住将大正12年当铺仓库改造的喫茶店。木纹沉静店内，可享蛋糕、午餐与咖啡。",
+          "en": "A Kitasenju kissaten converted from a 1923 pawnbroker's storehouse; enjoy cake, lunch and coffee in a warm, woody room.",
+          "ko": "기타센주에서 다이쇼 12년 지어진 전당포 창고를 개조한 다방. 나무 질감의 차분한 실내에서 케이크·런치·커피."
+        },
+        "hours_i18n": {
+          "ja": "水～金10:00～18:00（L.O.16:30）／土日祝は10:00開店、閉店時刻は掲載情報に相違あり／月・火休（祝日は営業・振替休あり）",
+          "zh": "周三至五10:00–18:00（最后点单16:30）；周末及节假日10:00开门，结束时间资料不一致；周一、二休（节假日营业，可能调休）",
+          "en": "Wed–Fri 10:00–18:00 (L.O. 16:30); weekends/holidays open 10:00, conflicting closing times; closed Mon/Tue except holidays, substitute closures possible.",
+          "ko": "수~금 10:00~18:00(주문 마감 16:30) / 주말·공휴일 10:00 개점, 마감 시간 정보 상이 / 월·화 휴무(공휴일 영업·대체 휴무 가능)"
+        },
+        "address": "東京都足立区千住1-34-10",
+        "menu": [
+          {
+            "item": "ホットコーヒー",
+            "cover": "../images/観光地/喫茶 蔵.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "アイスコーヒー",
+            "cover": "../images/観光地/喫茶 蔵.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "たい焼きセット",
+            "cover": "../images/観光地/喫茶 蔵.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ホットコーヒー",
+            "zh": "热咖啡",
+            "en": "Hot coffee",
+            "ko": "핫커피"
+          },
+          {
+            "ja": "アイスコーヒー",
+            "zh": "冰咖啡",
+            "en": "Iced coffee",
+            "ko": "아이스커피"
+          },
+          {
+            "ja": "たい焼きセット",
+            "zh": "鲷鱼烧套餐",
+            "en": "Taiyaki set",
+            "ko": "타이야키 세트"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "予約不可。土日祝の閉店時刻・振替休日・現在の価格は来店前に確認。",
+            "i18n": {
+              "ja": "予約不可。土日祝の閉店時刻・振替休日・現在の価格は来店前に確認。",
+              "zh": "不接受预约；周末及节假日结束时间、调休日及现价请提前确认。",
+              "en": "No reservations; confirm weekend/holiday closing times, substitute closures and current prices before visiting.",
+              "ko": "예약 불가. 주말·공휴일 마감 시간과 대체 휴무, 현재 가격은 방문 전 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132402/13020899/",
+        "https://www.hotpepper.jp/strJ000610135/",
+        "https://www.adachikanko.net/spot/%E5%96%AB%E8%8C%B6-%E8%94%B5%EF%BC%88%E3%81%8D%E3%81%A3%E3%81%95-%E3%81%8F%E3%82%89%EF%BC%89",
+        "https://tabelog.com/tokyo/A1324/A132402/13020899/dtlrvwlst/B13420210/"
+      ],
+      "reason": "Newer September 2026 Tabelog index lists 10–18 LO16:30 Wed–Sun/holidays and Mon/Tue closure with holiday substitutions; opened snapshot and Hotpepper still show earlier weekend closing. Flag weekend variation instead of presenting it as settled. 2024 tourism association report lists taiyaki set 900 vs 2016 review 700; no current primary-source menu. Remove all three legacy prices and duplicate fee."
+    }
+  ]
+}

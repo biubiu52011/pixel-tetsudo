@@ -1,0 +1,54 @@
+name: P0-18 isolated landing review
+on:
+  push:
+    branches: ['audit/p0-18-landing-20261214']
+    paths:
+      - '.github/workflows/p0-18-landing-review.yml'
+      - 'tools/p0-18-landing-review.cjs'
+permissions:
+  contents: read
+jobs:
+  landing-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Verify exact clean baseline and apply saved candidate
+        run: |
+          cp tools/p0-18-landing-review.cjs "$RUNNER_TEMP/p0-18-landing-review.cjs"
+          node --check "$RUNNER_TEMP/p0-18-landing-review.cjs"
+          git checkout --detach 92bcd7aaf0c34c79111c498126aad7a41d95a5f6
+          git status --short
+          node "$RUNNER_TEMP/p0-18-landing-review.cjs"
+      - name: Run existing full route search CI test set
+        run: |
+          node --check js/transfer-badge.js
+          node --check js/route-search.js
+          node --check js/route-timetable.js
+          node --check js/search-ui.js
+          node --check js/fare-estimator.js
+          node --check data/api/odpt-unified.js
+          node --check js/translations.js
+          node --test tests/dynamic-resolver-contract.test.cjs tests/route-timetable-scoped-station-id.test.cjs tests/route-search-independent-data.test.cjs tests/route-search-topology-guards.test.cjs tests/route-search-direct-services.test.cjs tests/route-search-source-evidence.test.cjs tests/route-search-published-fares.test.cjs tools/route-timetable-service-calendar.test.cjs
+      - name: Export review diff without committing
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/p0-18-review"
+          git rev-parse HEAD > "$RUNNER_TEMP/p0-18-review/base-sha.txt"
+          git status --short > "$RUNNER_TEMP/p0-18-review/status.txt"
+          git diff --stat > "$RUNNER_TEMP/p0-18-review/stat.txt"
+          git diff --binary > "$RUNNER_TEMP/p0-18-review/candidate.patch"
+          cat "$RUNNER_TEMP/p0-18-review/stat.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p0-18-landing-review
+          path: ${{ runner.temp }}/p0-18-review/
+          retention-days: 14

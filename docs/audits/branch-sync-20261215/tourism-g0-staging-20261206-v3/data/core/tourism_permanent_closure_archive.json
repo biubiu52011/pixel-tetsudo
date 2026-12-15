@@ -1,0 +1,1243 @@
+{
+  "base": "acc92e2417bbe8acd987f25d4729b1d343b3b4b0",
+  "reviewedAt": "2026-12-06",
+  "rule": "Permanent closure: delete entire active location, preserve evidence only in audit archive.",
+  "records": [
+    {
+      "name": "アミューズミュージアム",
+      "source": "https://prtimes.jp/main/html/rd/p/000000246.000002883.html",
+      "sourceType": "existing_reviewed_evidence",
+      "record": {
+        "name": "アミューズミュージアム",
+        "coord": [
+          35.714508,
+          139.797915
+        ],
+        "dist": "銀座線 浅草駅 徒歩5分",
+        "desc": "浅草にあった布文化と浮世絵の美術館。建物の老朽化により2019年3月31日に浅草館の営業を終了した。旧所在地では見学できない。",
+        "tags": [
+          "all",
+          "museum"
+        ],
+        "image": "../images/観光地/アミューズミュージアム.jpg",
+        "name_i18n": {
+          "ja": "アミューズミュージアム",
+          "zh": "Amuse Museum",
+          "en": "Amuse Museum",
+          "ko": "뮤즈 박물관"
+        },
+        "desc_i18n": {
+          "ja": "浅草にあった布文化と浮世絵の美術館。建物の老朽化により2019年3月31日に浅草館の営業を終了した。旧所在地では見学できない。",
+          "zh": "曾位于浅草的布艺文化及浮世绘美术馆，因建筑老化于2019年3月31日结束浅草馆营业。原址不再提供参观。",
+          "en": "Former textile and ukiyo-e museum in Asakusa. The Asakusa venue closed on March 31, 2019 due to building deterioration; visits at the former address are no longer available.",
+          "ko": "아사쿠사에 있던 직물 문화와 우키요에 미술관. 건물 노후화로 2019년 3월 31일 아사쿠사관 운영을 종료했으며 옛 주소에서는 관람할 수 없다."
+        },
+        "address": "東京都台東区浅草二丁目",
+        "businessStatus": "reported_closed",
+        "businessStatusSource": "https://prtimes.jp/main/html/rd/p/000000246.000002883.html"
+      },
+      "previousAudit": null,
+      "historicalNoteIndices": []
+    },
+    {
+      "name": "小山酒造",
+      "source": "https://www.tsr-net.co.jp/data/detail/1188987_1527.html",
+      "sourceType": "existing_reviewed_evidence",
+      "record": {
+        "name": "小山酒造",
+        "coord": [
+          35.785912,
+          139.722746
+        ],
+        "dist": "赤羽岩淵駅から徒歩4分",
+        "desc": "1878年創業の旧酒蔵。2018年2月28日に清酒製造事業から撤退した。現在は酒蔵見学の案内対象外。",
+        "tags": [
+          "all",
+          "history",
+          "food"
+        ],
+        "image": "../images/観光地/小山酒造.jpg",
+        "name_i18n": {
+          "ja": "小山酒造",
+          "zh": "小山酒造",
+          "en": "Oyama Shuzo",
+          "ko": "오야마 주조"
+        },
+        "desc_i18n": {
+          "ja": "1878年創業の旧酒蔵。2018年2月28日に清酒製造事業から撤退した。現在は酒蔵見学の案内対象外。",
+          "zh": "创立于1878年的旧酿酒厂，2018年2月28日退出清酒制造业务。不再作为酒厂参观地点推荐。",
+          "en": "Former sake brewery founded in 1878. Sake production ended on February 28, 2018. No brewery tours are recommended.",
+          "ko": "1878년 창업한 옛 양조장으로 2018년 2월 28일 청주 제조 사업에서 철수했다. 양조장 견학 추천 대상이 아니다."
+        },
+        "address": "東京都北区岩淵町26-10",
+        "tourismType": "shop",
+        "businessStatus": "reported_closed",
+        "businessStatusSource": "https://www.tsr-net.co.jp/data/detail/1188987_1527.html",
+        "businessStatusReviewedAt": "2026-12-04"
+      },
+      "previousAudit": {
+        "name": "小山酒造",
+        "status": "reported_closed",
+        "officialItems": 0,
+        "legacyItems": 0,
+        "visitorNotes": 0,
+        "officialUrls": [],
+        "statusSource": "https://www.tsr-net.co.jp/data/detail/1188987_1527.html"
+      },
+      "historicalNoteIndices": [
+        257
+      ]
+    },
+    {
+      "name": "Sabö Asaichi(サボウアサイチ)",
+      "source": "https://tabelog.com/tokyo/A1311/A131101/13201512/",
+      "sourceType": "secondary_directory",
+      "record": {
+        "name": "Sabö Asaichi(サボウアサイチ)",
+        "coord": [
+          35.71151,
+          139.784869
+        ],
+        "dist": "稲荷町駅から徒歩4分",
+        "desc": "豆腐屋が作るおからパンのモーニングが評判。日替わりランチの具沢山みそ汁も絶品と評判のカフェ。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/Sabö Asaichi(サボウアサイチ).jpg",
+        "hours": "閉店情報あり（営業状況要確認）",
+        "fee": "現在の販売・価格情報は確認できません",
+        "name_i18n": {
+          "ja": "Sabö Asaichi(サボウアサイチ)",
+          "zh": "Sabö Asaichi",
+          "en": "Sabö Asaichi",
+          "ko": "사보우 아사이치"
+        },
+        "desc_i18n": {
+          "ja": "豆腐屋が作るおからパンのモーニングが評判。日替わりランチの具沢山みそ汁も絶品と評判のカフェ。",
+          "zh": "豆腐店制作豆渣面包早餐口碑佳，每日更换午餐料多味噌汤也被赞绝品。",
+          "en": "A café famed for its okara (soy-pulp) bread morning set from a tofu shop; the hearty daily miso lunch is also great.",
+          "ko": "두부집이 만든 오카라 식빵 모닝이 평판, 일일 런치의 건더기 풍부한 미소국도 절품 카페."
+        },
+        "hours_i18n": {
+          "ja": "閉店情報あり（営業状況要確認）",
+          "zh": "有歇业记录（营业状态待确认）",
+          "en": "Reported closed (verify status before visiting)",
+          "ko": "폐점 정보 있음(영업 여부 확인 필요)"
+        },
+        "fee_i18n": {
+          "ja": "現在の販売・価格情報は確認できません",
+          "zh": "目前无法确认营业和售价",
+          "en": "Current operating status and prices unverified",
+          "ko": "현재 영업 여부와 가격 확인 불가"
+        },
+        "address": "東京都台東区東上野6-1-15",
+        "businessStatus": "reported_closed",
+        "businessStatusSource": "https://tabelog.com/tokyo/A1311/A131101/13201512/",
+        "businessStatusReviewedAt": "2026-11-03"
+      },
+      "previousAudit": {
+        "name": "Sabö Asaichi(サボウアサイチ)",
+        "status": "reported_closed",
+        "officialItems": 0,
+        "legacyItems": 0,
+        "visitorNotes": 0,
+        "officialUrls": [],
+        "statusSource": "https://tabelog.com/tokyo/A1311/A131101/13201512/"
+      },
+      "historicalNoteIndices": [
+        300,
+        301,
+        302
+      ]
+    },
+    {
+      "name": "シチズンプラザスケートリンク",
+      "source": "https://tihf.jp/?cnt=128202699839969300&ctg=6",
+      "sourceType": "existing_reviewed_evidence",
+      "record": {
+        "name": "シチズンプラザスケートリンク",
+        "coord": [
+          35.711419,
+          139.698157
+        ],
+        "dist": "高田馬場駅 徒歩7分",
+        "desc": "高田馬場にあった屋内スケートリンク。2021年1月31日に閉館し、現在は利用できない。",
+        "tags": [
+          "all",
+          "play"
+        ],
+        "image": "../images/観光地/シチズンプラザスケートリンク.jpg",
+        "name_i18n": {
+          "ja": "シチズンプラザスケートリンク",
+          "zh": "市民广场溜冰场",
+          "en": "Citizen Plaza Skate Rink",
+          "ko": "시티즌 플라자 스케이트장"
+        },
+        "desc_i18n": {
+          "ja": "高田馬場にあった屋内スケートリンク。2021年1月31日に閉館し、現在は利用できない。",
+          "zh": "曾位于高田马场的室内滑冰场，已于2021年1月31日关闭，不再开放。",
+          "en": "Former indoor ice rink in Takadanobaba, permanently closed on January 31, 2021.",
+          "ko": "다카다노바바에 있었던 실내 스케이트장으로 2021년 1월 31일 폐관했다."
+        },
+        "address": "東京都新宿区高田馬場三丁目",
+        "businessStatus": "reported_closed",
+        "businessStatusSource": "https://tihf.jp/?cnt=128202699839969300&ctg=6",
+        "businessStatusReviewedAt": "2026-12-05"
+      },
+      "previousAudit": {
+        "name": "シチズンプラザスケートリンク",
+        "status": "reported_closed",
+        "officialItems": 0,
+        "legacyItems": 0,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": [
+        467,
+        468,
+        469
+      ]
+    },
+    {
+      "name": "InSPYre（インスパイヤ）",
+      "source": "https://www.timesclub.jp/sp/tanomachi_ex/tokyo/shinjuku/002.html",
+      "sources": [
+        "https://iko-yo.net/facilities/66170",
+        "https://yokoso-shinjuku.com/area-tourism/east-sightseeing/inspyre-shinjuku/"
+      ],
+      "closed": "2021-03",
+      "sourceType": "corroborated_public_directory",
+      "reviewedAt": "2026-12-05",
+      "base": "7d5c0fdebf156270d54c568b687e0b12b256a507",
+      "record": {
+        "name": "InSPYre（インスパイヤ）",
+        "coord": [
+          35.695839,
+          139.7016
+        ],
+        "dist": "西武新宿駅より徒歩3分",
+        "desc": "新宿歌舞伎町の本格スパイ体験アトラクション。エージェントとしてレーザーを避け、暗号を解き10分以内にミッションを遂行する。",
+        "tags": [
+          "all",
+          "play"
+        ],
+        "image": "../images/観光地/InSPYre（インスパイヤ）.jpg",
+        "hours": "11:00～翌5:00／無休",
+        "fee": "1プレイ 1,000円（初回カード別途100円）",
+        "name_i18n": {
+          "ja": "InSPYre（インスパイヤ）",
+          "zh": "InSPYre",
+          "en": "InSPYre",
+          "ko": "인스파이어"
+        },
+        "desc_i18n": {
+          "ja": "新宿歌舞伎町の本格スパイ体験アトラクション。エージェントとしてレーザーを避け、暗号を解き10分以内にミッションを遂行する。",
+          "zh": "新宿歌舞伎町的正宗间谍体验游乐。作为特工避开激光、破解暗号，10分钟内完成任务。",
+          "en": "A real spy-experience attraction in Shinjuku Kabukicho; dodge lasers and crack codes to complete a mission within 10 minutes.",
+          "ko": "신주쿠 가부키초의 본격 스파이 체험 어트랙션. 요원이 되어 레이저를 피하고 암호를 풀어 10분 내 임무 수행."
+        },
+        "hours_i18n": {
+          "ja": "11:00～翌5:00／無休",
+          "zh": "11:00~次日5:00／无休",
+          "en": "11:00-05:00 next day / open",
+          "ko": "11:00~익일 5:00 / 무휴"
+        },
+        "fee_i18n": {
+          "ja": "1プレイ 1,000円（初回カード別途100円）",
+          "zh": "每局1000日元（首次办卡另付100日元）",
+          "en": "1,000 JPY per play (100 JPY card fee first visit)",
+          "ko": "1플레이 1,000엔(첫 카드 별도 100엔)"
+        },
+        "address": "東京都新宿区歌舞伎町1-20-1",
+        "businessStatus": "reported_closed",
+        "businessStatusSource": "https://www.timesclub.jp/sp/tanomachi_ex/tokyo/shinjuku/002.html"
+      },
+      "previousAudit": {
+        "name": "InSPYre（インスパイヤ）",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 0,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": [
+        181,
+        182,
+        183
+      ]
+    },
+    {
+      "name": "アミューズ カフェシアター",
+      "source": "https://www.livewalker.com/web/detail/22582",
+      "sources": [
+        "https://tabelog.com/tokyo/A1311/A131102/13170807/dtlmenu/",
+        "https://www.eventernote.com/places/11606"
+      ],
+      "closed": "2021-03-28",
+      "sourceType": "corroborated_public_directory",
+      "reviewedAt": "2026-12-05",
+      "base": "7d5c0fdebf156270d54c568b687e0b12b256a507",
+      "record": {
+        "name": "アミューズ カフェシアター",
+        "coord": [
+          35.713879,
+          139.793076
+        ],
+        "dist": "浅草駅 徒歩8分",
+        "desc": "浅草ドン・キホーテビル7階のカフェシアター。ショータイムにはスタッフがステージに上がり、昭和歌謡ショーを繰り広げる。",
+        "tags": [
+          "all",
+          "food",
+          "play"
+        ],
+        "image": "../images/観光地/アミューズ カフェシアター.jpg",
+        "hours": "公演により異なる(昼13:00～/夜19:00～)／不定休",
+        "fee": "ショーチャージ 5,400円〜（1ドリンク付）",
+        "name_i18n": {
+          "ja": "アミューズ カフェシアター",
+          "zh": "Amuse 咖啡剧场",
+          "en": "Amuse Cafe Theater",
+          "ko": "어뮤즈 카페씨어터"
+        },
+        "desc_i18n": {
+          "ja": "浅草ドン・キホーテビル7階のカフェシアター。ショータイムにはスタッフがステージに上がり、昭和歌謡ショーを繰り広げる。",
+          "zh": "浅草唐吉诃德大楼7层的咖啡剧场，演出时段员工登台献上昭和歌谣秀。",
+          "en": "A cafe-theater on the 7th floor of Asakusa's Don Quijote building, where staff take the stage for Showa pop shows.",
+          "ko": "아사쿠사 돈키호테 빌딩 7층 카페 극장. 쇼 타임에는 스태프가 무대에 올라 쇼와 가요쇼를 펼친다."
+        },
+        "hours_i18n": {
+          "ja": "公演により異なる(昼13:00～/夜19:00～)／不定休",
+          "zh": "因演出而异（日场13:00～／夜场19:00～）／不定期休息",
+          "en": "Varies by performance (matinee from 13:00 / evening from 19:00) / Irregular holidays",
+          "ko": "공연에 따라 다름(낮 13:00~/밤 19:00~) / 부정기 휴무"
+        },
+        "fee_i18n": {
+          "ja": "ショーチャージ 5,400円〜（1ドリンク付）",
+          "zh": "演出座位费 5,400日元起（含1杯饮品）",
+          "en": "Show charge from ¥5,400 (incl. 1 drink)",
+          "ko": "쇼 차지 5,400엔~(음료 1잔 포함)"
+        },
+        "address": "東京都台東区浅草2-10 ドン・キホーテビル7F",
+        "menu": [
+          {
+            "item": "ショーチャージ（1ドリンク付）",
+            "price": "5,400円",
+            "cover": "../images/観光地/アミューズ カフェシアター.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ショーチャージ（1ドリンク付）",
+            "zh": "演出座位费（含1杯饮品）",
+            "en": "Show charge (incl. 1 drink)",
+            "ko": "쇼 차지(음료 1잔 포함)"
+          }
+        ],
+        "businessStatus": "reported_closed",
+        "businessStatusSource": "https://www.livewalker.com/web/detail/22582"
+      },
+      "previousAudit": {
+        "name": "アミューズ カフェシアター",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 1,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": [
+        447,
+        448,
+        449
+      ]
+    },
+    {
+      "name": "Brew Parlor 3615",
+      "source": "https://tabelog.com/tokyo/A1302/A130204/13253761/",
+      "sources": [
+        "https://www.happycow.net/reviews/brew-parlor-3615-tokyo-181527",
+        "https://tabelog.com/tokyo/A1313/A131303/13183662/",
+        "https://tabelog.com/tokyo/A1302/A130204/13253761/dtlrvwlst/B496110107/"
+      ],
+      "closed": "reported 2025-03",
+      "reason": "Former Kiyosumi address superseded by Hamacho branch, now explicitly closed on Tabelog and HappyCow.",
+      "sourceType": "corroborated_public_directory",
+      "reviewedAt": "2026-12-05",
+      "base": "846eae89adf47241b5cd437ad4bd84d6b8d72d1b",
+      "record": {
+        "name": "Brew Parlor 3615",
+        "coord": [
+          35.682108,
+          139.79801
+        ],
+        "dist": "清澄白河駅から徒歩2分",
+        "desc": "「Brew It Yourself」がコンセプト。道具を選んで自分でハンドドリップコーヒーを淹れられる清澄白河のコーヒー店。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/Brew Parlor 3615.jpg",
+        "hours": "7:00～19:00／水曜定休",
+        "fee": "ドリンク ～1,000円",
+        "name_i18n": {
+          "ja": "Brew Parlor 3615",
+          "zh": "Brew Parlor 3615",
+          "en": "Brew Parlor 3615",
+          "ko": "브루 파로 3615"
+        },
+        "desc_i18n": {
+          "ja": "「Brew It Yourself」がコンセプト。道具を選んで自分でハンドドリップコーヒーを淹れられる清澄白河のコーヒー店。",
+          "zh": "以“Brew It Yourself”为理念，可自选器具亲手手冲咖啡的清澄白河咖啡店。",
+          "en": "A Kiyosumi-Shirakawa café built around the 'Brew It Yourself' concept, where you pick your gear and hand-brew your own cup.",
+          "ko": "'Brew It Yourself' 콘셉트, 도구를 골라 직접 핸드드립 커피를 내리는 기요스미 시라카와 카페."
+        },
+        "hours_i18n": {
+          "ja": "7:00～19:00／水曜定休",
+          "zh": "7:00~19:00／周三定休",
+          "en": "7:00-19:00 / closed Wednesdays",
+          "ko": "7:00~19:00 / 수요일 정기휴무"
+        },
+        "fee_i18n": {
+          "ja": "ドリンク ～1,000円",
+          "zh": "饮品 约1000日元以内",
+          "en": "Drink up to ~1,000 JPY",
+          "ko": "음료 ~1,000엔"
+        },
+        "address": "東京都江東区清澄3-6-15",
+        "businessStatus": "reported_closed",
+        "businessStatusSource": "https://tabelog.com/tokyo/A1302/A130204/13253761/"
+      },
+      "previousAudit": {
+        "name": "Brew Parlor 3615",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 0,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": [
+        245,
+        246,
+        247
+      ]
+    },
+    {
+      "name": "フランス菓子CADOT",
+      "source": "https://tabelog.com/tokyo/A1323/A132301/13060794/",
+      "sources": [
+        "https://www.iwata-museum.org/ja/profile/soichiro_takada.html",
+        "https://kissafreak.hatenadiary.jp/archive/2017/08"
+      ],
+      "closed": "2017-08-31",
+      "reason": "Matching Nishigahara address; museum biography corroborates August 2017 closure.",
+      "sourceType": "corroborated_public_directory",
+      "reviewedAt": "2026-12-05",
+      "base": "846eae89adf47241b5cd437ad4bd84d6b8d72d1b",
+      "record": {
+        "name": "フランス菓子CADOT",
+        "coord": [
+          35.740777,
+          139.745145
+        ],
+        "dist": "駒込駅から徒歩6〜7分",
+        "desc": "日本で初めて本場フランス形のマドレーヌを販売した洋菓子店。川端康成も愛した名店。",
+        "tags": [
+          "all",
+          "shopping",
+          "food",
+          "sweets"
+        ],
+        "image": "../images/観光地/フランス菓子CADOT.jpg",
+        "hours": "9:00～19:00／不定休（月2回）",
+        "fee": "ケーキ 1個 400円〜／予算 1,000円前後",
+        "name_i18n": {
+          "ja": "フランス菓子CADOT",
+          "zh": "法式甜点CADOT",
+          "en": "Patisserie CADOT",
+          "ko": "카도"
+        },
+        "desc_i18n": {
+          "ja": "日本で初めて本場フランス形のマドレーヌを販売した洋菓子店。川端康成も愛した名店。",
+          "zh": "日本首家发售正宗法式玛德琳的西点店，川端康成也曾光顾。",
+          "en": "A pastry shop that first sold authentic French madeleines in Japan, beloved by author Yasunari Kawabata.",
+          "ko": "일본에서 처음 본격 프랑스식 마들렌을 판매한 양과자점, 가와바타 야스나리가 사랑한 명점."
+        },
+        "hours_i18n": {
+          "ja": "9:00～19:00／不定休（月2回）",
+          "zh": "9:00~19:00／不定期休（每月2次）",
+          "en": "9:00-19:00 / irregular holidays (about twice a month)",
+          "ko": "9:00~19:00 / 부정기 휴무 (월 2회)"
+        },
+        "fee_i18n": {
+          "ja": "ケーキ 1個 400円〜／予算 1,000円前後",
+          "zh": "蛋糕一个约400日元起／预算约1000日元",
+          "en": "Cake from ¥400 each / budget around ¥1,000",
+          "ko": "케이크 1개 400엔~／예산 약 1,000엔"
+        },
+        "address": "東京都北区西ケ原1-49-3",
+        "businessStatus": "reported_closed",
+        "businessStatusSource": "https://tabelog.com/tokyo/A1323/A132301/13060794/"
+      },
+      "previousAudit": {
+        "name": "フランス菓子CADOT",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 0,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": [
+        254,
+        255,
+        256
+      ]
+    },
+    {
+      "name": "ゴールドカレー 中野坂上店",
+      "source": "https://tabelog.com/tokyo/A1319/A131903/13168369/dtlrvwlst/B50871831/",
+      "sources": [
+        "https://dekamori-tabehoudai.com/katsushikaku-goldcurry/"
+      ],
+      "closed": "before 2018-09-08",
+      "reason": "Nakano-Sakaue branch closed; later separate Mizumoto branch also closed; do not confuse chain with branch.",
+      "sourceType": "corroborated_public_directory",
+      "reviewedAt": "2026-12-05",
+      "base": "846eae89adf47241b5cd437ad4bd84d6b8d72d1b",
+      "record": {
+        "name": "ゴールドカレー 中野坂上店",
+        "coord": [
+          35.696903,
+          139.684813
+        ],
+        "dist": "中野坂上駅より徒歩4分",
+        "desc": "金沢カレーの有名店ゴールドカレーの東京初号店。名物は最大10kgの大食いチャレンジカレーで成功すれば賞金10万円。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/ゴールドカレー 中野坂上店.jpg",
+        "hours": "月～金11:00～22:00、土日11:00～21:00／ほぼ無休",
+        "fee": "ゴールドカツカレー 780円〜",
+        "name_i18n": {
+          "ja": "ゴールドカレー 中野坂上店",
+          "zh": "Gold Curry 中野坂上店",
+          "en": "Gold Curry Nakano-Sakaue",
+          "ko": "골드 커리 나카노사카우에점"
+        },
+        "desc_i18n": {
+          "ja": "金沢カレーの有名店ゴールドカレーの東京初号店。名物は最大10kgの大食いチャレンジカレーで成功すれば賞金10万円。",
+          "zh": "金泽咖喱名店Gold Curry东京一号店。招牌是最大10kg的大胃王挑战咖喱，60分钟吃完奖10万日元。",
+          "en": "The first Tokyo branch of famed Kanazawa-style Gold Curry; the signature is a 10kg eating-challenge curry—finish it in 60 minutes for a ¥100,000 prize.",
+          "ko": "가나자와 카레 명점 골드 커리의 도쿄 1호점. 최대 10kg 대식 챌린지, 60분 완식 시 상금 10만엔."
+        },
+        "hours_i18n": {
+          "ja": "月～金11:00～22:00、土日11:00～21:00／ほぼ無休",
+          "zh": "周一至五11:00-22:00、周末11:00-21:00／基本无休",
+          "en": "Mon-Fri 11-22, weekends 11-21 / mostly open",
+          "ko": "월~금 11-22, 주말 11-21 / 연중무휴(연말연시 제외)"
+        },
+        "fee_i18n": {
+          "ja": "ゴールドカツカレー 780円〜",
+          "zh": "黄金炸猪排咖喱 780日元起",
+          "en": "Gold cutlet curry from ¥780",
+          "ko": "골드 카츠카레 780엔~"
+        },
+        "address": "東京都中野区中央1-35-6 レッチフィールド中野坂上2F",
+        "menu": [
+          {
+            "item": "ゴールドカツカレー（M）",
+            "price": "780円",
+            "cover": "../images/観光地/ゴールドカレー 中野坂上店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ミルフィーユカツカレー",
+            "price": "800円",
+            "cover": "../images/観光地/ゴールドカレー 中野坂上店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "Gカツ（トッピング）",
+            "price": "350円",
+            "cover": "../images/観光地/ゴールドカレー 中野坂上店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ゴールドカツカレー（M）",
+            "zh": "黄金炸猪排咖喱（M）",
+            "en": "Gold cutlet curry (M)",
+            "ko": "골드 카츠카레(M)"
+          },
+          {
+            "ja": "ミルフィーユカツカレー",
+            "zh": "千层猪排咖喱",
+            "en": "Mille-feuille cutlet curry",
+            "ko": "밀푀유 카츠카레"
+          },
+          {
+            "ja": "Gカツ（トッピング）",
+            "zh": "金牌炸猪排（加料）",
+            "en": "Gold cutlet (topping)",
+            "ko": "골드 카츠(토핑)"
+          }
+        ],
+        "businessStatus": "reported_closed",
+        "businessStatusSource": "https://tabelog.com/tokyo/A1319/A131903/13168369/dtlrvwlst/B50871831/"
+      },
+      "previousAudit": {
+        "name": "ゴールドカレー 中野坂上店",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 3,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": [
+        121,
+        122,
+        123
+      ]
+    },
+    {
+      "name": "Les Grands Arbres(レ・グラン・ザルブル)",
+      "source": "https://azabu-guide.jp/grandsarbres/",
+      "sourceType": "corroborated_permanent_closure",
+      "sources": [
+        "https://azabu-guide.jp/grandsarbres/",
+        "https://tabelog.com/tokyo/A1307/A130703/13155232/",
+        "https://map.yahoo.co.jp/v3/place/wUfTQkaZbX6"
+      ],
+      "closedAt": "2024-09",
+      "reviewedAt": "2026-12-06",
+      "record": {
+        "name": "Les Grands Arbres(レ・グラン・ザルブル)",
+        "coord": [
+          35.651328,
+          139.722814
+        ],
+        "dist": "日比谷線 広尾駅 徒歩1分",
+        "desc": "広尾のツリーハウスが登れる花屋併設カフェ。花と緑に囲まれた3階・屋上席まで22時まで営業。",
+        "tags": [
+          "all",
+          "cafe",
+          "food"
+        ],
+        "image": "../images/観光地/Les Grands Arbres(レ・グラン・ザルブル).jpg",
+        "hours": {
+          "ja": "月～土 ランチ11:00～15:30／ティー15:30～18:00／ディナー18:00～22:00、日 11:00～19:00（不定休）",
+          "zh": "周一～六 午餐11:00–15:30／下午茶15:30–18:00／晚餐18:00–22:00，日 11:00–19:00（不定休）",
+          "en": "Mon–Sat lunch 11:00–15:30 / tea 15:30–18:00 / dinner 18:00–22:00, Sun 11:00–19:00 (irregular)",
+          "ko": "월~토 런치 11:00~15:30/티타임 15:30~18:00/디너 18:00~22:00, 일 11:00~19:00 (부정휴무)"
+        },
+        "fee": "1,650円〜",
+        "name_i18n": {
+          "ja": "Les Grands Arbres(レ・グラン・ザルブル)",
+          "zh": "Les Grands Arbres",
+          "en": "Les Grands Arbres",
+          "ko": "레 그랑 자르브르"
+        },
+        "desc_i18n": {
+          "ja": "広尾のツリーハウスが登れる花屋併設カフェ。花と緑に囲まれた3階・屋上席まで22時まで営業。",
+          "zh": "位于广尾、可爬上树屋的花店兼咖啡馆，3楼与屋顶座位被花草环绕，营业至22点。",
+          "en": "A florist-café in Hiro-o where you can climb a treehouse; the 3rd-floor and rooftop seats are ringed by flowers and open until 10 pm.",
+          "ko": "히로오의 나무집에 오를 수 있는 꽃집 겸 카페. 꽃과 녹지에 둘러싸인 3층·옥상 좌석은 22시까지 영업."
+        },
+        "hours_i18n": {
+          "ja": "月～土 ランチ11:00～15:30／ティー15:30～18:00／ディナー18:00～22:00、日 11:00～19:00（不定休）",
+          "zh": "周一～六 午餐11:00–15:30／下午茶15:30–18:00／晚餐18:00–22:00，日 11:00–19:00（不定休）",
+          "en": "Mon–Sat lunch 11:00–15:30 / tea 15:30–18:00 / dinner 18:00–22:00, Sun 11:00–19:00 (irregular)",
+          "ko": "월~토 런치 11:00~15:30/티타임 15:30~18:00/디너 18:00~22:00, 일 11:00~19:00 (부정휴무)"
+        },
+        "fee_i18n": {
+          "ja": "1,650円〜",
+          "zh": "1,650日元〜",
+          "en": "from ¥1,650",
+          "ko": "1,650엔〜"
+        },
+        "address": "東京都港区南麻布5-15-11",
+        "menu": [
+          {
+            "item": "ひよこ豆のフムスプレート",
+            "price": "1,650円",
+            "cover": "../images/観光地/Les Grands Arbres(レ・グラン・ザルブル).jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "カプチーノ（ランチセット）",
+            "price": "350円",
+            "cover": "../images/観光地/Les Grands Arbres(レ・グラン・ザルブル).jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ひよこ豆のフムスプレート",
+            "zh": "鹰嘴豆泥拼盘",
+            "en": "Chickpea hummus plate",
+            "ko": "병아리콩 후무스 플레이트"
+          },
+          {
+            "ja": "カプチーノ（ランチセット）",
+            "zh": "卡布奇诺（午餐套餐）",
+            "en": "Cappuccino (lunch set)",
+            "ko": "카푸치노(런치 세트)"
+          }
+        ]
+      },
+      "previousAudit": {
+        "name": "Les Grands Arbres(レ・グラン・ザルブル)",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 2,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": []
+    },
+    {
+      "name": "定食屋 かあちゃん",
+      "source": "https://tabelog.com/tokyo/A1324/A132404/13106785/",
+      "sourceType": "corroborated_permanent_closure",
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132404/13106785/",
+        "https://adachi-biyori.com/ayase-kitaayase-open-close/",
+        "https://tenant-next.online/archives/closure_info/10%E6%9C%8818%E6%97%A5%E3%80%80%E5%AE%9A%E9%A3%9F%E5%B1%8B-%E3%81%8B%E3%81%82%E3%81%A1%E3%82%83%E3%82%93%E3%80%80%E9%96%89%E5%BA%97"
+      ],
+      "closedAt": "2026-10-18",
+      "reviewedAt": "2026-12-06",
+      "record": {
+        "name": "定食屋 かあちゃん",
+        "coord": [
+          35.7618,
+          139.82753
+        ],
+        "dist": "JR常磐線・東京メトロ千代田線綾瀬駅東口から徒歩約１分",
+        "desc": "定番の定食メニューの中でも人気があるのは、から揚げと生姜焼き。ごろりと大きな塊のから揚げ5個盛りはなかなかのボリュームです。スタッフが口を揃えて「漬け込むタレは企業秘密」と笑いながらも、豆板醤を使っていると教えてくれました。色濃く揚がり、口にするとピリ辛でクセになる味わいです。豚肩ロースの生姜焼きはやや甘めの味つけ。「肉が固くならないよう、さっと焼くのがコツ。簡単なようで実は加減が難しい」と話します。根強いファンが多く、朝定食でも提供するほど。「朝からでも食べたい生姜焼き」を目当てに早起きしてやってくる人もいるそうです。 創業以来、早朝４時から営業していたそうですが、９年ほど前に経営者が変わりメニューを一新。現在のスタイルになってからは、男女問わず、仕事帰りの若いお客さんが増えたといいます。「揚げ物や焼き魚など、お家で調理するのが面倒だと感じる料理や家庭的な惣菜が人気」。かあちゃんの味を求める人で賑わう定食屋さんです。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "family",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/定食屋 かあちゃん.jpg",
+        "bestTime": "朝〜夜",
+        "hours": "10:30〜22:30、土曜・日曜・祝日8:00〜22:30",
+        "fee": "定食 680円〜",
+        "name_i18n": {
+          "ja": "定食屋 かあちゃん",
+          "zh": "定食屋 妈妈",
+          "en": "Teishokuya Kaachan",
+          "ko": "정식당 가짜안"
+        },
+        "desc_i18n": {
+          "ja": "定番の定食メニューの中でも人気があるのは、から揚げと生姜焼き。ごろりと大きな塊のから揚げ5個盛りはなかなかのボリュームです。スタッフが口を揃えて「漬け込むタレは企業秘密」と笑いながらも、豆板醤を使っていると教えてくれました。色濃く揚がり、口にするとピリ辛でクセになる味わいです。豚肩ロースの生姜焼きはやや甘めの味つけ。「肉が固くならないよう、さっと焼くのがコツ。簡単なようで実は加減が難しい」と話します。根強いファンが多く、朝定食でも提供するほど。「朝からでも食べたい生姜焼き」を目当てに早起きしてやってくる人もいるそうです。 創業以来、早朝４時から営業していたそうですが、９年ほど前に経営者が変わりメニューを一新。現在のスタイルになってからは、男女問わず、仕事帰りの若いお客さんが増えたといいます。「揚げ物や焼き魚など、お家で調理するのが面倒だと感じる料理や家庭的な惣菜が人気」。かあちゃんの味を求める人で賑わう定食屋さんです。",
+          "zh": "定食菜单里人气最高的是炸鸡和生姜烧。五大块个头十足的炸鸡分量相当可观。店员们笑着说\"腌制的酱汁是商业机密\"，但还是透露用了豆瓣酱。炸得颜色浓郁，入口微辣，让人上瘾。猪肩里脊生姜烧是略甜的调味。\"肉不会变硬，快炒是诀窍。看似简单其实火候很难拿捏\"，店员说。它有众多忠实粉丝，甚至早餐时段也会供应。\"早上就想吃生姜烧\"的人为此早起专程前来。这家店创业以来一直从凌晨4点营业，约9年前经营者更换、菜单焕然一新。改成现在的形态后，不分男女，下班后年轻客人增多了。\"炸物、烤鱼这些在家做很麻烦的菜和家常小菜很有人气\"。这家定食屋满是来追寻\"妈妈的味道\"的人。",
+          "en": "In the set-meal lineup, karaage and ginger-yaki lead. The karaage arrives as five hefty chunks — serious volume. The staff laugh and call the marinade \"a trade secret,\" then admit it uses doubanjiang (chili bean paste): dark-fried, with a tingling spice that grows on you. The pork shoulder ginger-yaki leans slightly sweet. \"Flash-fry so the meat stays tender — it looks easy but the timing is tricky,\" they say. With devoted fans, it's even served as a morning set; people wake early for \"ginger-yaki you want even at breakfast.\" The shop opened at 4 a.m. from its founding until the owner changed and the menu was rebuilt about nine years ago. Since then, young customers of both sexes on their way home from work have multiplied. \"Fried things and grilled fish — dishes you'd find a hassle at home, plus homely side dishes, are the hits.\" A set-meal shop bustling with people after a taste of \"mom's cooking.\"",
+          "ko": "정식 메뉴 중에서도 인기가 높은 건 가라아게와 생강구이. 큼직한 가라아게 5개가 올라간 양은 꽤 볼륨 있어요. 스태프들은 \"재우는 양념은 기업 비밀\"이라며 웃으면서도 두반장을 쓴다고 알려 줬어요. 진하게 튀겨져 입에 넣으면 새콤달콤 매콤한 중독되는 맛이에요. 돼지 앞다리살 생강구이는 살짝 단맛의 양념. \"고기가 질겨지지 않게 재빨리 굽는 게 비결. 쉬워 보이지만 사실 가감이 어려워요\"라고 해요. 뿌리 깊은 팬이 많아 아침 정식으로도 제공할 정도. \"아침부터 먹고 싶은 생강구이\"를 위해 일찍 일어나 찾아오는 사람도 있다고 해요. 창업 이래 새벽 4시부터 영업했지만 약 9년 전 경영자가 바뀌며 메뉴를 일신했어요. 지금의 스타일이 된 후로는 남녀를 가리지 않고 퇴근길 젊은 손님이 늘었다고 해요. \"튀김이나 구운 생선처럼 집에서 조리하기 번거로운 요리나 가정식 반찬이 인기예요.\" 엄마의 맛을 찾는 사람들로 북적이는 정식집이에요."
+        },
+        "hours_i18n": {
+          "ja": "10:30〜22:30、土曜・日曜・祝日8:00〜22:30",
+          "zh": "10:30～22:30、周六日节假日8:00～22:30",
+          "en": "10:30–22:30, Sat/Sun/holidays 8:00–22:30",
+          "ko": "10:30~22:30, 토·일·공휴일 8:00~22:30"
+        },
+        "fee_i18n": {
+          "ja": "定食 680円〜",
+          "zh": "定食 680日元起",
+          "en": "Teishoku from ¥680",
+          "ko": "정식 680엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "朝〜夜",
+          "zh": "早到晚",
+          "en": "Morning to night",
+          "ko": "아침~밤"
+        },
+        "address": "東京都足立区綾瀬2-26-8",
+        "menu": [
+          {
+            "item": "コロッケ定食",
+            "price": "680円",
+            "cover": "../images/観光地/定食屋 かあちゃん.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "生姜焼き定食",
+            "price": "780円",
+            "cover": "../images/観光地/定食屋 かあちゃん.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "赤魚の季節野菜ソース掛け",
+            "price": "950円",
+            "cover": "../images/観光地/定食屋 かあちゃん.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "コロッケ定食",
+            "zh": "可乐饼定食",
+            "en": "Croquette teishoku",
+            "ko": "크로켓 정식"
+          },
+          {
+            "ja": "生姜焼き定食",
+            "zh": "生姜烧肉定食",
+            "en": "Ginger pork teishoku",
+            "ko": "생강구이 정식"
+          },
+          {
+            "ja": "赤魚の季節野菜ソース掛け",
+            "zh": "赤鱼配时蔬酱汁",
+            "en": "Rockfish with seasonal veg sauce",
+            "ko": "붉은 도미 계절채소 소스"
+          }
+        ]
+      },
+      "previousAudit": {
+        "name": "定食屋 かあちゃん",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 3,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": []
+    },
+    {
+      "name": "コートロッジ 中野店",
+      "source": "https://maps.app.goo.gl/H1cWgbxMJQqYCKeN7",
+      "sourceType": "corroborated_permanent_closure",
+      "sources": [
+        "https://maps.app.goo.gl/H1cWgbxMJQqYCKeN7",
+        "https://curry-hunter.jp/articles/restaurant/court-lodge-nakano/",
+        "https://tabelog.com/tokyo/A1319/A131903/13006855/dtlrvwlst/B75978944/"
+      ],
+      "closedAt": null,
+      "reviewedAt": "2026-12-06",
+      "evidence": {
+        "type": "user_supplied_google_maps_screenshot",
+        "providedAt": "2026-12-06",
+        "visibleName": "コートロッジ 中野店",
+        "visibleStatus": "閉業",
+        "sourceUrl": "https://maps.app.goo.gl/H1cWgbxMJQqYCKeN7",
+        "directMapAccess": false,
+        "description": "Screenshot supplied in conversation; status visible, no closure date shown. Image itself not copied into public repository."
+      },
+      "reason": "User-provided Google Maps screenshot on 2026-12-06 explicitly displays 閉業 for コートロッジ 中野店. Independent Curry Hunter listing labels the same address 閉店・移転 and gives no established closing date; Tabelog listing retained with operating status unconfirmed. Google Maps short URL not independently readable; screenshot is the primary supplied evidence. No confirmed reopening or relocation. Remove this location only, not the brand or other branches; exact closure date unknown.",
+      "record": {
+        "name": "コートロッジ 中野店",
+        "coord": [
+          35.699599,
+          139.675102
+        ],
+        "dist": "中野坂上駅 徒歩10分",
+        "desc": "中野区中央でスリランカ料理を提供していた店舗。現在の営業状況は確認できていない。",
+        "tags": [
+          "all",
+          "food",
+          "shopping"
+        ],
+        "image": "../images/観光地/コートロッジ 中野店.jpg",
+        "hours": "営業状況未確認（休業・移転・閉店の可能性あり）",
+        "name_i18n": {
+          "ja": "コートロッジ 中野店",
+          "zh": "Court Lodge 中野店",
+          "en": "Court Lodge Nakano",
+          "ko": "코트로지 나카노점"
+        },
+        "desc_i18n": {
+          "ja": "中野区中央でスリランカ料理を提供していた店舗。現在の営業状況は確認できていない。",
+          "zh": "曾在中野区中央经营的斯里兰卡餐厅，现行营业情况尚未确认。",
+          "en": "A Sri Lankan restaurant historically located in Nakano Chuo; current operation unconfirmed.",
+          "ko": "나카노구 주오에서 스리랑카 요리를 제공했던 식당. 현재 영업 여부 미확인."
+        },
+        "hours_i18n": {
+          "ja": "営業状況未確認（休業・移転・閉店の可能性あり）",
+          "zh": "营业情况待核实（可能休业、迁址或闭店）",
+          "en": "Operating status unconfirmed (possible suspension, relocation or closure).",
+          "ko": "영업 상태 미확인(휴업·이전·폐점 가능성)."
+        },
+        "address": "東京都中野区中央3-4-1",
+        "menu": [
+          {
+            "item": "ホリデイBセット",
+            "cover": "../images/観光地/コートロッジ 中野店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "日祝限定ランチセット",
+            "cover": "../images/観光地/コートロッジ 中野店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ホリデイBセット",
+            "zh": "假日B套餐",
+            "en": "Holiday B set",
+            "ko": "홀리데이 B 세트"
+          },
+          {
+            "ja": "日祝限定ランチセット",
+            "zh": "周末节假日限定午餐套餐",
+            "en": "Weekend/holiday lunch set",
+            "ko": "주말·공휴일 한정 런치 세트"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "閉店・移転情報があるが確定できていない。来店前に営業・所在地を確認。旧メニューの提供も未確認。",
+            "i18n": {
+              "ja": "閉店・移転情報があるが確定できていない。来店前に営業・所在地を確認。旧メニューの提供も未確認。",
+              "zh": "存在闭店或迁址信息，但尚不能确认；前往前核实营业及地址，旧菜单供应亦未确认。",
+              "en": "Closure or relocation reports remain unconfirmed; check operation and address before visiting. Legacy menu availability is unconfirmed.",
+              "ko": "폐점·이전 정보가 있으나 확정되지 않음. 방문 전 영업 및 주소 확인. 기존 메뉴 제공 여부 미확인."
+            }
+          }
+        ]
+      },
+      "previousAudit": {
+        "name": "コートロッジ 中野店",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 2,
+        "visitorNotes": 1,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": []
+    },
+    {
+      "name": "アヤセベーカリー",
+      "source": "https://tabelog.com/tokyo/A1324/A132404/13193482/dtlmap/",
+      "sourceType": "corroborated_permanent_closure",
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132404/13193482/dtlmap/",
+        "https://tabelog.com/tokyo/A1324/A132404/13321233/dtlrvwlst/"
+      ],
+      "closedAt": null,
+      "reviewedAt": "2026-12-06",
+      "reason": "Closed bakery at Ayase 3-15-15; corroborated by cafe listing at the same address explicitly identifying the former bakery site. Exact closure date unknown; no direct Google Maps verification. Remove old business only.",
+      "record": {
+        "name": "アヤセベーカリー",
+        "coord": [
+          35.763806,
+          139.826382
+        ],
+        "dist": "綾瀬駅から徒歩3分",
+        "desc": "直径50cmの「一升パン」が名物。名前や年齢をデザインした縁起物パンを、結婚式や誕生日のお祝いに。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/アヤセベーカリー.jpg",
+        "hours": "9:00〜19:00（オーダー制・店頭販売なし・約1週間前後でお渡し）",
+        "fee": "パン 160円〜",
+        "name_i18n": {
+          "ja": "アヤセベーカリー",
+          "zh": "绫濑面包店",
+          "en": "Ayase Bakery",
+          "ko": "아야세 베이커리"
+        },
+        "desc_i18n": {
+          "ja": "直径50cmの「一升パン」が名物。名前や年齢をデザインした縁起物パンを、結婚式や誕生日のお祝いに。",
+          "zh": "直径50cm的“一升面包”是名物，可设计名字年龄的吉祥面包用于婚礼、生日庆祝。",
+          "en": "A bakery famous for a 50cm 'issho bread'—a custom name-and-age celebratory loaf for weddings and birthdays.",
+          "ko": "지름 50cm '일승빵'이 명물, 이름·나이를 디자인한 길상 빵을 결혼식·생일 축하에."
+        },
+        "hours_i18n": {
+          "ja": "9:00〜19:00（オーダー制・店頭販売なし・約1週間前後でお渡し）",
+          "zh": "9:00~19:00（预约制·无店售·约1周交付）",
+          "en": "9:00-19:00 (made-to-order, no walk-in sales, ~1 week lead time)",
+          "ko": "9:00~19:00 (오더제·점내 판매 없음·약 1주일 소요)"
+        },
+        "fee_i18n": {
+          "ja": "パン 160円〜",
+          "zh": "面包 160日元起",
+          "en": "Bread from ¥160",
+          "ko": "빵 160엔~"
+        },
+        "address": "東京都足立区綾瀬3-15-15",
+        "menu": [
+          {
+            "item": "栗あんぱん",
+            "price": "160円",
+            "cover": "../images/観光地/アヤセベーカリー.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "照り焼きチキンバーガー",
+            "price": "560円",
+            "cover": "../images/観光地/アヤセベーカリー.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "栗あんぱん",
+            "zh": "栗子红豆面包",
+            "en": "Chestnut anpan",
+            "ko": "밤 앙빵"
+          },
+          {
+            "ja": "照り焼きチキンバーガー",
+            "zh": "照烧鸡肉堡",
+            "en": "Teriyaki chicken burger",
+            "ko": "데리야키 치킨 버거"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "事前オーダーが必要",
+            "i18n": {
+              "ja": "事前オーダーが必要",
+              "zh": "需提前下单",
+              "en": "Advance order required",
+              "ko": "사전 오더 필요"
+            }
+          }
+        ]
+      },
+      "previousAudit": {
+        "name": "アヤセベーカリー",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 2,
+        "visitorNotes": 1,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": [
+        339,
+        340,
+        341
+      ]
+    },
+    {
+      "name": "ペンギンのいるBAR　池袋",
+      "source": "https://tabelog.com/tokyo/A1305/A130501/13160857/",
+      "sourceType": "corroborated_permanent_closure",
+      "sources": [
+        "https://tabelog.com/tokyo/A1305/A130501/13160857/",
+        "https://www.atpress.ne.jp/news/329987",
+        "https://kichifan.com/2024/03/13/pengindining/",
+        "https://tabelog.com/tokyo/A1320/A132001/13276413/"
+      ],
+      "closedAt": null,
+      "reviewedAt": "2026-12-06",
+      "reason": "Operator release confirms relocation from Ikebukuro to Kichijoji on 2022-10-17. Both sites are listed as closed; local report confirms Kichijoji closure on 2024-04-07. Delete the obsolete Ikebukuro site, not the operator or unrelated Okinawa location. Exact last trading day of Ikebukuro unknown.",
+      "record": {
+        "name": "ペンギンのいるBAR　池袋",
+        "coord": [
+          35.733151,
+          139.707947
+        ],
+        "dist": "池袋駅 徒歩5分",
+        "desc": "池袋駅近くでペンギンが泳ぐユニークなバー。えさやりタイムが人気で、フードも充実、家族連れでも楽しめる。",
+        "tags": [
+          "all",
+          "bar",
+          "drink",
+          "food"
+        ],
+        "image": "../images/観光地/ペンギンのいるBAR 池袋.jpg",
+        "hours": "18:00～翌3:00(日曜は翌1:00)／無休(年始除く)",
+        "fee": "フローズンカクテル 1,320円〜",
+        "name_i18n": {
+          "ja": "ペンギンのいるBAR 池袋",
+          "zh": "有企鹅的BAR 池袋",
+          "en": "The Bar with Penguins Ikebukuro",
+          "ko": "펭귄이 있는 BAR 이케부쿠로"
+        },
+        "desc_i18n": {
+          "ja": "池袋駅近くでペンギンが泳ぐユニークなバー。えさやりタイムが人気で、フードも充実、家族連れでも楽しめる。",
+          "zh": "池袋站附近有企鹅游水的独特酒吧。投喂时间人气十足，餐食也很丰富，适合全家同乐。",
+          "en": "A unique bar near Ikebukuro where penguins swim. Feeding time is a hit, food is plentiful, and families are welcome.",
+          "ko": "이케부쿠로역 근처 펭귄이 헤엄치는 독특한 바. 먹이 주는 시간이 인기이고, 음식도 푸짐하며 가족 단위로도 즐길 수 있어요."
+        },
+        "hours_i18n": {
+          "ja": "18:00～翌3:00(日曜は翌1:00)／無休(年始除く)",
+          "zh": "18:00～次日3:00（周日为次日1:00）／无休（年初除外）",
+          "en": "18:00–3:00 a.m. (until 1:00 a.m. Sundays) / Open daily (except New Year)",
+          "ko": "18:00~다음 날 3:00(일요일은 다음 날 1:00) / 무휴(연초 제외)"
+        },
+        "fee_i18n": {
+          "ja": "フローズンカクテル 1,320円〜",
+          "zh": "冰沙鸡尾酒 1,320日元起",
+          "en": "From ¥1,320 (Frozen Cocktail)",
+          "ko": "프로즌 칵테일 1,320엔~"
+        },
+        "address": "東京都豊島区池袋二丁目",
+        "menu": [
+          {
+            "item": "フローズンカクテル各種",
+            "price": "1,320円",
+            "cover": "../images/観光地/ペンギンのいるBAR 池袋.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "フローズンカクテル各種",
+            "zh": "冰沙鸡尾酒（多种）",
+            "en": "Frozen Cocktails",
+            "ko": "프로즌 칵테일(다양)"
+          }
+        ]
+      },
+      "previousAudit": {
+        "name": "ペンギンのいるBAR　池袋",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 1,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": [
+        488
+      ]
+    },
+    {
+      "name": "Cielo Azzurro",
+      "source": "https://tabelog.com/tokyo/A1324/A132402/13057277/",
+      "sourceType": "corroborated_permanent_closure",
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132402/13057277/",
+        "https://map.yahoo.co.jp/v3/place/Xtb947E_NIs",
+        "https://tabelog.com/en/tokyo/A1324/A132402/13057277/"
+      ],
+      "closedAt": null,
+      "reviewedAt": "2026-12-06",
+      "reason": "Tabelog direct page explicitly reports permanent closure and matches Senju 2-65, corroborated by newer Yahoo Maps search index marked 閉店; the opened Yahoo page is an older snapshot showing operating hours, which is disclosed. English Tabelog confirms permanent closure but is the same source. No current reopening evidence located. Exact closure date, relocation and independent operator notice not confirmed. Google Maps status not directly checked. Remove obsolete site only.",
+      "record": {
+        "name": "Cielo Azzurro",
+        "coord": [
+          35.74876,
+          139.80421
+        ],
+        "dist": "北千住駅から徒歩約2分",
+        "desc": "北千住で手打ちパスタと季節のコース料理を提供していたイタリア料理店。閉店情報があるため、現在の営業・提供内容は未確認。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/Cielo Azzurro.jpg",
+        "hours": "営業状況未確認（閉店情報あり。来店前に確認）",
+        "name_i18n": {
+          "ja": "Cielo Azzurro",
+          "zh": "Cielo Azzurro",
+          "en": "Cielo Azzurro",
+          "ko": "첼로 아주로"
+        },
+        "desc_i18n": {
+          "ja": "北千住で手打ちパスタと季節のコース料理を提供していたイタリア料理店。閉店情報があるため、現在の営業・提供内容は未確認。",
+          "zh": "曾在北千住供应手工意面及季节套餐的意大利餐厅。因有闭店信息，当前营业及供应内容尚未确认。",
+          "en": "An Italian restaurant in Kitasenju previously known for handmade pasta and seasonal courses. Closure has been reported; current operation and menu are unconfirmed.",
+          "ko": "기타센주에서 수제 파스타와 계절 코스를 제공하던 이탈리아 식당. 폐점 정보가 있어 현재 영업 및 메뉴는 미확인."
+        },
+        "hours_i18n": {
+          "ja": "営業状況未確認（閉店情報あり。来店前に確認）",
+          "zh": "营业状态未确认（有闭店信息，到访前请核实）",
+          "en": "Operating status unconfirmed (closure reported; verify before visiting).",
+          "ko": "영업 상태 미확인(폐점 정보 있음, 방문 전 확인)"
+        },
+        "address": "東京都足立区千住2-65",
+        "menu": [
+          {
+            "item": "ピッツァランチ（マルゲリータ）",
+            "cover": "../images/観光地/Cielo Azzurro.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ランチBコース",
+            "cover": "../images/観光地/Cielo Azzurro.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ランチコース",
+            "cover": "../images/観光地/Cielo Azzurro.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ディナーコース",
+            "cover": "../images/観光地/Cielo Azzurro.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ピッツァランチ（マルゲリータ）",
+            "zh": "披萨午餐（玛格丽特）",
+            "en": "Pizza lunch (Margherita)",
+            "ko": "피자 런치(마르게리타)"
+          },
+          {
+            "ja": "ランチBコース",
+            "zh": "午餐B套餐",
+            "en": "Lunch course B",
+            "ko": "런치 B코스"
+          },
+          {
+            "ja": "ランチコース",
+            "zh": "午餐套餐",
+            "en": "Lunch course",
+            "ko": "런치 코스"
+          },
+          {
+            "ja": "ディナーコース",
+            "zh": "晚餐套餐",
+            "en": "Dinner course",
+            "ko": "디너 코스"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "食べログ・Yahoo!マップの新しい検索索引は閉店表示だが、開いた本文は古い営業中情報。閉店日と移転の有無は未確認。",
+            "i18n": {
+              "ja": "食べログ・Yahoo!マップの新しい検索索引は閉店表示だが、開いた本文は古い営業中情報。閉店日と移転の有無は未確認。",
+              "zh": "食べログ和Yahoo地图较新的搜索索引标记闭店，但打开正文仍显示旧营业资料；闭店日期及是否迁址尚未确认。",
+              "en": "Newer Tabelog and Yahoo! Maps search indexes report closure, but opened pages return older operating information. Closure date and possible relocation remain unconfirmed.",
+              "ko": "타베로그·Yahoo! 지도 최신 검색 색인은 폐점으로 표시되나 열린 본문은 이전 영업 정보. 폐점일 및 이전 여부 미확인."
+            }
+          }
+        ]
+      },
+      "previousAudit": {
+        "name": "Cielo Azzurro",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 4,
+        "visitorNotes": 1,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": [
+        637,
+        638
+      ]
+    }
+  ],
+  "previousTotals": {
+    "shops": 284,
+    "notes": 80,
+    "verified": 17,
+    "unverified": 377,
+    "reviewedShops": 6,
+    "reportedClosed": 3,
+    "noteOnly": 154
+  },
+  "currentTotals": {
+    "shops": 276,
+    "notes": 80,
+    "verified": 17,
+    "unverified": 373,
+    "reviewedShops": 6,
+    "reportedClosed": 0,
+    "noteOnly": 148,
+    "spots": 506
+  }
+}

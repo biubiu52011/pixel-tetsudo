@@ -1,0 +1,87 @@
+name: P0-18 apply verified patch to repair branch
+on:
+  push:
+    branches: ['audit/p0-18-landing-20261214']
+    paths:
+      - '.github/workflows/p0-18-promote-review.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: d928b8c8bcef7ac0e445afdbcfc243f93dd77a41
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: p0-18-landing-review
+          run-id: 49169117217
+          repository: biubiu52011/pixel-tetsudo
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/verified-p0-18
+      - name: Apply only verified source changes to current fixed baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'd928b8c8bcef7ac0e445afdbcfc243f93dd77a41'
+          test -z "$(git status --porcelain)"
+          test "$(cat "$RUNNER_TEMP/verified-p0-18/base-sha.txt")" = '92bcd7aaf0c34c79111c498126aad7a41d95a5f6'
+          echo "55a12fae3d014ea6521bb13edb03418c2419b244c24fc92c1cc92bb4408b9cfe  $RUNNER_TEMP/verified-p0-18/candidate.patch" | sha256sum -c -
+          git apply --check --index --include='data/core/db-loader.js' --include='data/core/railway_data.json' --include='data/core/runtime-config.js' --include='data/core/station_i18n.json' --include='js/fare-estimator.js' --include='js/history.js' --include='js/route-search.js' --include='js/search-ui.js' --include='js/station-resolver.js' --include='tests/route-search-topology-guards.test.cjs' "$RUNNER_TEMP/verified-p0-18/candidate.patch"
+          git apply --index --include='data/core/db-loader.js' --include='data/core/railway_data.json' --include='data/core/runtime-config.js' --include='data/core/station_i18n.json' --include='js/fare-estimator.js' --include='js/history.js' --include='js/route-search.js' --include='js/search-ui.js' --include='js/station-resolver.js' --include='tests/route-search-topology-guards.test.cjs' "$RUNNER_TEMP/verified-p0-18/candidate.patch"
+          node data/core/generate-all.js
+          node scripts/sync-page-scripts.cjs
+          node data/core/generate-all.js --check
+          node scripts/sync-page-scripts.cjs --check
+          git add -- data/core/db-loader.js data/core/railway_data.json data/core/runtime-config.js data/core/station_i18n.json js/fare-estimator.js js/history.js js/route-search.js js/search-ui.js js/station-resolver.js tests/route-search-topology-guards.test.cjs data/core/data-config-bundle.js data/core/railway-data.file.js data/core/railway_data.compact.json data/core/station-i18n.file.js data/core/station_i18n.compact.json pages/history.html pages/home.html pages/realtime.html pages/tourism-event.html pages/tourism-shop.html pages/tourism-spot.html pages/trains.html
+          printf '%s\n' data/core/data-config-bundle.js data/core/db-loader.js data/core/railway-data.file.js data/core/railway_data.compact.json data/core/railway_data.json data/core/runtime-config.js data/core/station-i18n.file.js data/core/station_i18n.compact.json data/core/station_i18n.json js/fare-estimator.js js/history.js js/route-search.js js/search-ui.js js/station-resolver.js pages/history.html pages/home.html pages/realtime.html pages/tourism-event.html pages/tourism-shop.html pages/tourism-spot.html pages/trains.html tests/route-search-topology-guards.test.cjs > "$RUNNER_TEMP/expected-files"
+          git diff --cached --name-only | LC_ALL=C sort > "$RUNNER_TEMP/actual-files"
+          diff -u "$RUNNER_TEMP/expected-files" "$RUNNER_TEMP/actual-files"
+          test -z "$(git diff --name-only)"
+          test -z "$(git ls-files --others --exclude-standard)"
+          git diff --cached --check
+          git diff --cached --stat
+      - name: Run complete existing route regression on rebased candidate
+        run: |
+          node --check js/transfer-badge.js
+          node --check js/route-search.js
+          node --check js/route-timetable.js
+          node --check js/search-ui.js
+          node --check js/fare-estimator.js
+          node --check data/api/odpt-unified.js
+          node --check js/translations.js
+          node --test tests/dynamic-resolver-contract.test.cjs tests/route-timetable-scoped-station-id.test.cjs tests/route-search-independent-data.test.cjs tests/route-search-topology-guards.test.cjs tests/route-search-direct-services.test.cjs tests/route-search-source-evidence.test.cjs tests/route-search-published-fares.test.cjs tools/route-timetable-service-calendar.test.cjs
+          node --test tests/station-identity-ambiguity.test.cjs tests/history-responsive-layout.test.cjs
+      - name: Commit and push only new non-production repair branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'd928b8c8bcef7ac0e445afdbcfc243f93dd77a41'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'fix(route): split Kawai and Kuji station identities and guard legacy caches'
+          gh auth setup-git
+          if git ls-remote --exit-code --heads origin 'refs/heads/fix/route-search-audit-p0-18-20261214'; then
+            echo 'Repair branch already exists; refuse to overwrite'
+            exit 1
+          else
+            status=$?
+            test "$status" -eq 2
+          fi
+          git push origin 'HEAD:refs/heads/fix/route-search-audit-p0-18-20261214'
+          git rev-parse HEAD
+          git show --stat --oneline HEAD

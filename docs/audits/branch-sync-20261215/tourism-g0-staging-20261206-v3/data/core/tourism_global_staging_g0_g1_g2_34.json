@@ -1,0 +1,606 @@
+{
+  "batch": "G0/G1/G2-34",
+  "asOf": "2026-12-06",
+  "base": "bfe77e2ef9a9dae6fd23bebbb921eb8a23024fe4",
+  "status": "staging_review",
+  "summary": {
+    "locations": 501,
+    "changed": 3,
+    "menu": 379,
+    "official": 127,
+    "unverified": 252,
+    "unverifiedPriced": 89,
+    "visitNotes": 128
+  },
+  "records": [
+    {
+      "index": 451,
+      "name": "御菓子司 たから家",
+      "before": {
+        "name": "御菓子司 たから家",
+        "coord": [
+          35.75246,
+          139.80359
+        ],
+        "dist": "北千住駅から徒歩約5分",
+        "desc": "栗饅頭「栗っ娘」、栗どらやき「千住小町」を筆頭に、注文を受けてから焼くだんご、季節を彩る練り切り、本練羊羹、きり餅各種。先代が世に送り出したものと、2代目の創意に満ちた和菓子が整然と並ぶさまは親子競演さながら。なにしろ多彩な品揃えに目移り必至です。お店があるのは宿場町通り商店街。かつては米俵などの物資や収穫物を運ぶ大八車が行き交っていたそうです。文字通り俵を模した「俵もなか」は当時の風景から生まれたお店の代表格。北海道産の最高級品種小豆‟豊祝”を贅沢に使ったつぶしあんの存在感が際立つ逸品です。小豆は邪気を払い、米俵は富の象徴であることから縁起物として贈答品にも好まれています。秋には芋の風味と自然な甘さがあとを引く「芋ようかん」が期間限定でお目見え。いつ訪れても和菓子の旬を味わえるお店です。",
+        "tags": [
+          "all",
+          "food",
+          "sweets",
+          "local_specialty",
+          "shop"
+        ],
+        "image": "../images/観光地/御菓子司 たから家.jpg",
+        "bestTime": "贈り物選びの時間",
+        "hours": "10:00〜17:30",
+        "fee": "和菓子 110円〜",
+        "name_i18n": {
+          "ja": "御菓子司 たから家",
+          "zh": "御果子司 宝家",
+          "en": "Takaraya",
+          "ko": "타카라야"
+        },
+        "desc_i18n": {
+          "ja": "栗饅頭「栗っ娘」、栗どらやき「千住小町」を筆頭に、注文を受けてから焼くだんご、季節を彩る練り切り、本練羊羹、きり餅各種。先代が世に送り出したものと、2代目の創意に満ちた和菓子が整然と並ぶさまは親子競演さながら。なにしろ多彩な品揃えに目移り必至です。お店があるのは宿場町通り商店街。かつては米俵などの物資や収穫物を運ぶ大八車が行き交っていたそうです。文字通り俵を模した「俵もなか」は当時の風景から生まれたお店の代表格。北海道産の最高級品種小豆‟豊祝”を贅沢に使ったつぶしあんの存在感が際立つ逸品です。小豆は邪気を払い、米俵は富の象徴であることから縁起物として贈答品にも好まれています。秋には芋の風味と自然な甘さがあとを引く「芋ようかん」が期間限定でお目見え。いつ訪れても和菓子の旬を味わえるお店です。",
+          "zh": "以栗馒头\"栗っ娘\"、栗铜锣烧\"千住小町\"为首，还有接到订单后才烤的团子、装点季节的练切、本练羊羹、各色切饼。先代推向世间的作品与二代目充满创意的和果子整然陈列，宛如父子同台竞演。丰富多彩的品揃え让人眼花缭乱是必然的。店铺所在的宿场町大道商店街，据说过去曾是运送米俵等物资和收成的大八车来来往往的地方。名副其实模仿俵形的\"俵最中\"，就是诞生自当年风景的店中代表。奢侈使用北海道产最高级品种红豆\"丰祝\"的粒馅，存在感出类拔萃。红豆有驱邪之意，米俵是财富的象征，因此作为吉利之物也深受礼品青睐。秋天还有风味与自然甜味让人回味无穷的\"芋羊羹\"限时登场。无论何时到访，都能尝到和果子的当季美味。",
+          "en": "Led by the chestnut manju \"Kurikko\" and chestnut dorayaki \"Senju Komachi,\" the lineup runs to order-baked dango, seasonal nerikiri, honneri yokan and assorted kirimochi. The founder's creations and the second generation's inventive wagashi stand in neat rows — a parent-and-child duet. With such variety, your eyes can't help wandering. The shop sits on Shukuba-machi-dori shopping street, where daisha carts once hauled rice bales and harvests. The \"tawara (rice bale) monaka,\" literally shaped like a bale, was born of that scenery and is the shop's representative: a tsubushi-an of Hokkaido's finest adzuki variety \"Hosai\" with standout presence. Since adzuki wards off evil and rice bales symbolize wealth, it's favored as a lucky gift. In autumn, the addictive \"imo-yokan\" (sweet potato yokan) appears for a limited season. Whenever you visit, the season's wagashi is in bloom.",
+          "ko": "밤만주 '쿠리코', 밤 도라야키 '센주 코마치'를 필두로 주문을 받고 구워 주는 당고, 계절을 장식하는 네리키리, 본연 양갱, 각종 키리모치. 선대가 세상에 내놓은 것과 2대째의 창의력이 가득한 일본 과자가 정연히 늘어선 모습은 부자 동반 출연 그 자체. 무엇보다 다채로운 상품 구성에 눈이 분주해질 수밖에 없어요. 가게가 있는 곳은 슈쿠바마치도리 상점가. 예전에는 쌀가마니 등의 물자와 수확물을 나르는 다이샤(수레)가 오갔다고 해요. 말 그대로 가마니를 본뜬 '가마니 모나카'는 당시 풍경에서 태어난 가게의 대표격. 홋카이도산 최고급 품종 팥 '호사이'를 호화롭게 쓴 으깬팥소의 존재감이 두드러지는 일품이에요. 팥은 사기를 물리치고 쌀가마니는 부의 상징이라 길한 물건으로 선물용으로도 사랑받아요. 가을에는 고구마 풍미와 자연스러운 단맛이 뒤를 잡는 '감자 양갱'이 기간 한정으로 등장. 언제 찾아도 일본 과자의 제철을 맛볼 수 있는 가게예요."
+        },
+        "hours_i18n": {
+          "ja": "10:00〜17:30",
+          "zh": "10:00〜17:30",
+          "en": "10:00〜17:30",
+          "ko": "10:00〜17:30"
+        },
+        "fee_i18n": {
+          "ja": "和菓子 110円〜",
+          "zh": "日式点心 110日元起",
+          "en": "Japanese sweets from ¥110",
+          "ko": "일본 과자 110엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "贈り物選びの時間",
+          "zh": "挑选伴手礼时",
+          "en": "When choosing a gift",
+          "ko": "답례품 고를 때"
+        },
+        "address": "東京都足立区千住4-19-13",
+        "menu": [
+          {
+            "item": "みたらし団子",
+            "price": "110円"
+          },
+          {
+            "item": "きんつば",
+            "price": "150円"
+          },
+          {
+            "item": "どら焼き",
+            "price": "160円"
+          },
+          {
+            "item": "千住小町",
+            "price": "210円"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "みたらし団子",
+            "zh": "御手洗团子",
+            "en": "Mitarashi dango",
+            "ko": "미타라시 당고"
+          },
+          {
+            "ja": "きんつば",
+            "zh": "金锷烧",
+            "en": "Kintsuba",
+            "ko": "킨츠바"
+          },
+          {
+            "ja": "どら焼き",
+            "zh": "铜锣烧",
+            "en": "Dorayaki",
+            "ko": "도라야키"
+          },
+          {
+            "ja": "千住小町",
+            "zh": "千住小町（豆沙点心）",
+            "en": "Senju Komachi (bean sweet)",
+            "ko": "센주 코마치(팥소 과자)"
+          }
+        ]
+      },
+      "after": {
+        "name": "御菓子司 たから家",
+        "coord": [
+          35.75246,
+          139.80359
+        ],
+        "dist": "北千住駅西口から徒歩約5分",
+        "desc": "栗饅頭「栗っ娘」、栗どらやき「千住小町」を筆頭に、注文を受けてから焼くだんご、季節を彩る練り切り、本練羊羹、きり餅各種。先代が世に送り出したものと、2代目の創意に満ちた和菓子が整然と並ぶさまは親子競演さながら。なにしろ多彩な品揃えに目移り必至です。お店があるのは宿場町通り商店街。かつては米俵などの物資や収穫物を運ぶ大八車が行き交っていたそうです。文字通り俵を模した「俵もなか」は当時の風景から生まれたお店の代表格。北海道産の最高級品種小豆‟豊祝”を贅沢に使ったつぶしあんの存在感が際立つ逸品です。小豆は邪気を払い、米俵は富の象徴であることから縁起物として贈答品にも好まれています。秋には芋の風味と自然な甘さがあとを引く「芋ようかん」が期間限定でお目見え。いつ訪れても和菓子の旬を味わえるお店です。",
+        "tags": [
+          "all",
+          "food",
+          "sweets",
+          "local_specialty",
+          "shop"
+        ],
+        "image": "../images/観光地/御菓子司 たから家.jpg",
+        "hours": "10:00～17:30（観光協会掲載）、木曜・月2回水曜休。要確認",
+        "name_i18n": {
+          "ja": "御菓子司 たから家",
+          "zh": "御果子司 宝家",
+          "en": "Takaraya",
+          "ko": "타카라야"
+        },
+        "desc_i18n": {
+          "ja": "栗饅頭「栗っ娘」、栗どらやき「千住小町」を筆頭に、注文を受けてから焼くだんご、季節を彩る練り切り、本練羊羹、きり餅各種。先代が世に送り出したものと、2代目の創意に満ちた和菓子が整然と並ぶさまは親子競演さながら。なにしろ多彩な品揃えに目移り必至です。お店があるのは宿場町通り商店街。かつては米俵などの物資や収穫物を運ぶ大八車が行き交っていたそうです。文字通り俵を模した「俵もなか」は当時の風景から生まれたお店の代表格。北海道産の最高級品種小豆‟豊祝”を贅沢に使ったつぶしあんの存在感が際立つ逸品です。小豆は邪気を払い、米俵は富の象徴であることから縁起物として贈答品にも好まれています。秋には芋の風味と自然な甘さがあとを引く「芋ようかん」が期間限定でお目見え。いつ訪れても和菓子の旬を味わえるお店です。",
+          "zh": "以栗馒头\"栗っ娘\"、栗铜锣烧\"千住小町\"为首，还有接到订单后才烤的团子、装点季节的练切、本练羊羹、各色切饼。先代推向世间的作品与二代目充满创意的和果子整然陈列，宛如父子同台竞演。丰富多彩的品揃え让人眼花缭乱是必然的。店铺所在的宿场町大道商店街，据说过去曾是运送米俵等物资和收成的大八车来来往往的地方。名副其实模仿俵形的\"俵最中\"，就是诞生自当年风景的店中代表。奢侈使用北海道产最高级品种红豆\"丰祝\"的粒馅，存在感出类拔萃。红豆有驱邪之意，米俵是财富的象征，因此作为吉利之物也深受礼品青睐。秋天还有风味与自然甜味让人回味无穷的\"芋羊羹\"限时登场。无论何时到访，都能尝到和果子的当季美味。",
+          "en": "Led by the chestnut manju \"Kurikko\" and chestnut dorayaki \"Senju Komachi,\" the lineup runs to order-baked dango, seasonal nerikiri, honneri yokan and assorted kirimochi. The founder's creations and the second generation's inventive wagashi stand in neat rows — a parent-and-child duet. With such variety, your eyes can't help wandering. The shop sits on Shukuba-machi-dori shopping street, where daisha carts once hauled rice bales and harvests. The \"tawara (rice bale) monaka,\" literally shaped like a bale, was born of that scenery and is the shop's representative: a tsubushi-an of Hokkaido's finest adzuki variety \"Hosai\" with standout presence. Since adzuki wards off evil and rice bales symbolize wealth, it's favored as a lucky gift. In autumn, the addictive \"imo-yokan\" (sweet potato yokan) appears for a limited season. Whenever you visit, the season's wagashi is in bloom.",
+          "ko": "밤만주 '쿠리코', 밤 도라야키 '센주 코마치'를 필두로 주문을 받고 구워 주는 당고, 계절을 장식하는 네리키리, 본연 양갱, 각종 키리모치. 선대가 세상에 내놓은 것과 2대째의 창의력이 가득한 일본 과자가 정연히 늘어선 모습은 부자 동반 출연 그 자체. 무엇보다 다채로운 상품 구성에 눈이 분주해질 수밖에 없어요. 가게가 있는 곳은 슈쿠바마치도리 상점가. 예전에는 쌀가마니 등의 물자와 수확물을 나르는 다이샤(수레)가 오갔다고 해요. 말 그대로 가마니를 본뜬 '가마니 모나카'는 당시 풍경에서 태어난 가게의 대표격. 홋카이도산 최고급 품종 팥 '호사이'를 호화롭게 쓴 으깬팥소의 존재감이 두드러지는 일품이에요. 팥은 사기를 물리치고 쌀가마니는 부의 상징이라 길한 물건으로 선물용으로도 사랑받아요. 가을에는 고구마 풍미와 자연스러운 단맛이 뒤를 잡는 '감자 양갱'이 기간 한정으로 등장. 언제 찾아도 일본 과자의 제철을 맛볼 수 있는 가게예요."
+        },
+        "hours_i18n": {
+          "ja": "10:00～17:30（観光協会掲載）、木曜・月2回水曜休。要確認",
+          "zh": "10:00～17:30（观光协会资料），周四及每月两次周三休；待确认",
+          "en": "10:00–17:30 (tourism listing); Thu and two Wed/month closed; confirm hours",
+          "ko": "10:00~17:30(관광협회 안내), 목요일 및 월 2회 수요일 휴무. 확인 필요"
+        },
+        "address": "東京都足立区千住4-19-13",
+        "menu": [
+          {
+            "item": "みたらし団子"
+          },
+          {
+            "item": "きんつば"
+          },
+          {
+            "item": "どら焼き"
+          },
+          {
+            "item": "千住小町"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "みたらし団子",
+            "zh": "御手洗团子",
+            "en": "Mitarashi dango",
+            "ko": "미타라시 당고"
+          },
+          {
+            "ja": "きんつば",
+            "zh": "金锷烧",
+            "en": "Kintsuba",
+            "ko": "킨츠바"
+          },
+          {
+            "ja": "どら焼き",
+            "zh": "铜锣烧",
+            "en": "Dorayaki",
+            "ko": "도라야키"
+          },
+          {
+            "ja": "千住小町",
+            "zh": "千住小町（栗子铜锣烧）",
+            "en": "Senju Komachi (chestnut dorayaki)",
+            "ko": "센주 코마치(밤 도라야키)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "観光協会では持ち帰り・予約可、席なし。食べログの営業時間（9:00～19:00）とは異なるため来店前に確認。現行価格は未確認。",
+            "i18n": {
+              "ja": "観光協会では持ち帰り・予約可、席なし。食べログの営業時間（9:00～19:00）とは異なるため来店前に確認。現行価格は未確認。",
+              "zh": "观光协会列可外带、预约，无座位；食べログ列9:00～19:00，营业时间有差异，请提前确认。现价未核实。",
+              "en": "Tourism association lists takeaway, reservations and no seating; Tabelog lists 9:00–19:00, so confirm hours before visiting. Current prices unverified.",
+              "ko": "관광협회는 포장·예약 가능, 좌석 없음으로 안내한다. 타베로그의 9:00~19:00와 달라 방문 전 확인. 현행 가격 미확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.adachikanko.net/recommend/2024_09_01-2",
+        "https://tabelog.com/tokyo/A1324/A132402/13122291/"
+      ],
+      "reason": "Tourism association 2025-09 hours conflict with Tabelog; remove four unsupported prices, correct chestnut dorayaki translation."
+    },
+    {
+      "index": 460,
+      "name": "KiKi北千住",
+      "before": {
+        "name": "KiKi北千住",
+        "coord": [
+          35.7442134,
+          139.8047161
+        ],
+        "dist": "JR常磐線ほか北千住駅西口から徒歩約7分",
+        "desc": "築90年の平屋をセルフリノベーションした日本茶喫茶の店。路地裏のアプローチに心躍らせながらお店へ到着したら、靴を脱いで店内へ。木の温もりがそうさせるのか、コンセプトでもある「素に戻る喫茶時間」が流れているのを実感します。心を落ち着かせてお茶を味わいたくなる空間です。提供するのはオリジナル日本茶「muica（むいか）」を使ったドリンク各種。茶葉は６種類。オーナー夫婦と、富士山麓で90年以上の歴史を持つ「富士山まる茂茶園」の5代目茶師とで共同開発した唯一無二のお茶です。ストレートのホットやアイス、炭酸で抽出したティーソーダ、たっぷりの茶葉で煮出したラテなど楽しみかたは様々。22時まで営業する日には日本茶をアレンジしたアルコール類も登場します。 日本茶とのペアリングも楽しいスイーツやフードも充実。スタッフに相談しながら、あれこれオーダーを悩むのも豊かな喫茶時間かもしれません。",
+        "tags": [
+          "all",
+          "cafe",
+          "food"
+        ],
+        "image": "../images/観光地/KiKi北千住.jpg",
+        "bestTime": "平日午後／週末夜",
+        "hours": "12:00～17:00（LO16:15）、土曜・日曜・祝日～22:00（LO21:15）",
+        "fee": "KIKIパフェ 950円〜 / くつろぎセット 1,500円",
+        "name_i18n": {
+          "ja": "KiKi北千住",
+          "zh": "KiKi北千住",
+          "en": "KiKi Kitasenju",
+          "ko": "키키 키타센주"
+        },
+        "desc_i18n": {
+          "ja": "築90年の平屋をセルフリノベーションした日本茶喫茶の店。路地裏のアプローチに心躍らせながらお店へ到着したら、靴を脱いで店内へ。木の温もりがそうさせるのか、コンセプトでもある「素に戻る喫茶時間」が流れているのを実感します。心を落ち着かせてお茶を味わいたくなる空間です。提供するのはオリジナル日本茶「muica（むいか）」を使ったドリンク各種。茶葉は６種類。オーナー夫婦と、富士山麓で90年以上の歴史を持つ「富士山まる茂茶園」の5代目茶師とで共同開発した唯一無二のお茶です。ストレートのホットやアイス、炭酸で抽出したティーソーダ、たっぷりの茶葉で煮出したラテなど楽しみかたは様々。22時まで営業する日には日本茶をアレンジしたアルコール類も登場します。 日本茶とのペアリングも楽しいスイーツやフードも充実。スタッフに相談しながら、あれこれオーダーを悩むのも豊かな喫茶時間かもしれません。",
+          "zh": "将建成90年的平房自行翻修改造的日本茶喫茶店。穿过小巷里的通道，心情雀跃地来到店前，脱鞋入内。或许是木头的温暖使然，能切实感受到概念中所说的\"回归本真的喫茶时光\"在缓缓流淌。这是个让人静下心来品味茶香的空间。提供的是用原创日本茶\"muica\"调制的各种饮品。茶叶有6种，是店主夫妇与富士山麓有90多年历史的\"富士山まる茂茶園\"第5代茶师共同开发的独一无二的茶。纯饮的热茶、冰茶、用碳酸萃取的茶汽水、用大量茶叶煮出的茶拿铁等，享用方式多种多样。营业到22点的日子还会有日本茶调制的酒类登场。与日本茶搭配愉快的甜品和餐食也很充实。一边和店员商量一边纠结点什么，也许就是丰盛的喫茶时光。",
+          "en": "A Japanese tea cafe born from self-renovating a single-story house built 90 years ago. Arrive down the back-alley approach with your heart racing, slip off your shoes, and step in. Perhaps it's the warmth of the wood — you truly feel the concept at work: \"tea time to return to your true self.\" A space that settles the mind and invites you to savor tea. Drinks are built around the original Japanese tea \"muica,\" in six leaf varieties — a one-of-a-kind tea co-developed by the owner couple with the fifth-generation tea master of Fujisan Marumo Tea Garden, over 90 years old at the foot of Mt. Fuji. Enjoy it straight and hot, iced, as a carbonated tea soda, or as a latte brewed with generous leaves. On evenings open until 10 p.m., tea-arranged alcohol appears too. Sweets and food that pair delightfully with Japanese tea are plentiful. Musing over the order while consulting the staff is itself a rich tea time.",
+          "ko": "지은 지 90년 된 단층집을 셀프 리노베이션한 일본차 찻집이에요. 골목길 접근로에서 설레는 마음으로 가게에 도착하면 신발을 벗고 안으로. 나무의 온기가 그런지 콘셉트인 '본래 모습으로 돌아가는 차 한잔의 시간'이 흐르는 것을 실감해요. 마음을 가라앉히고 차를 음미하고 싶어지는 공간이에요. 제공하는 건 오리지널 일본차 '무이카'를 사용한 음료 각종. 찻잎은 6종으로 오너 부부와 후지산 기슭에서 90년 이상의 역사를 가진 '후지산 마루모 찻밭'의 5대째 차사와 공동 개발한 유일무이한 차예요. 스트레이트 핫, 아이스, 탄산으로 추출한 티소다, 많은 찻잎으로 우려낸 라떼 등 즐기는 방식도 다양해요. 22시까지 영업하는 날에는 일본차를 응용한 알코올류도 등장해요. 일본차와의 페어링도 즐거운 스위트와 푸드도 충실해요. 스태프와 상담하며 주문을 고민하는 것도 풍요로운 차 한잔의 시간일지도 몰라요."
+        },
+        "hours_i18n": {
+          "ja": "12:00～17:00（LO16:15）、土曜・日曜・祝日～22:00（LO21:15）",
+          "zh": "12:00～17:00（最后点单16:15）、周六日节假日～22:00（最后点单21:15）",
+          "en": "12:00–17:00 (L.O. 16:15), Sat/Sun/holidays until 22:00 (L.O. 21:15)",
+          "ko": "12:00~17:00(LO 16:15), 토·일·공휴일 ~22:00(LO 21:15)"
+        },
+        "fee_i18n": {
+          "ja": "KIKIパフェ 950円〜 / くつろぎセット 1,500円",
+          "zh": "KIKI芭菲 950日元起 / 放松套餐 1,500日元",
+          "en": "KIKI parfait from ¥950 / Relax set ¥1,500",
+          "ko": "KIKI 파르페 950엔~ / 휴식 세트 1,500엔"
+        },
+        "bestTime_i18n": {
+          "ja": "平日午後／週末夜",
+          "zh": "平日下午/周末晚上",
+          "en": "Weekday afternoon / weekend night",
+          "ko": "평일 오후·주말 밤"
+        },
+        "address": "東京都足立区千住東1-16-2",
+        "menu": [
+          {
+            "item": "くつろぎセット",
+            "price": "1,500円",
+            "cover": "../images/料理/KiKi北千住_0_くつろぎセット.png",
+            "coverRole": "illustration",
+            "imageDisclosure": "ai_generated_reference",
+            "imageGeneratedAt": "2026-12-03"
+          },
+          {
+            "item": "KIKIパフェ",
+            "price": "950円",
+            "cover": "../images/料理/KiKi北千住_1_KIKIパフェ.png",
+            "coverRole": "illustration",
+            "imageDisclosure": "ai_generated_reference",
+            "imageGeneratedAt": "2026-12-03"
+          },
+          {
+            "item": "春のKiKiパフェ",
+            "price": "1,150円",
+            "cover": "../images/料理/KiKi北千住_2_春のKiKiパフェ.png",
+            "coverRole": "illustration",
+            "imageDisclosure": "ai_generated_reference",
+            "imageGeneratedAt": "2026-12-03"
+          },
+          {
+            "item": "白玉いちご最中",
+            "price": "650円",
+            "cover": "../images/料理/KiKi北千住_3_白玉いちご最中.png",
+            "coverRole": "illustration",
+            "imageDisclosure": "ai_generated_reference",
+            "imageGeneratedAt": "2026-12-03"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "くつろぎセット",
+            "zh": "放松套餐",
+            "en": "Relax set",
+            "ko": "휴식 세트"
+          },
+          {
+            "ja": "KIKIパフェ",
+            "zh": "KIKI芭菲",
+            "en": "KIKI parfait",
+            "ko": "KIKI 파르페"
+          },
+          {
+            "ja": "春のKiKiパフェ",
+            "zh": "春季KIKI芭菲",
+            "en": "Spring KIKI parfait",
+            "ko": "봄 KIKI 파르페"
+          },
+          {
+            "ja": "白玉いちご最中",
+            "zh": "白玉草莓最中",
+            "en": "Shiratama strawberry monaka",
+            "ko": "시라타마 딸기 모나카"
+          }
+        ]
+      },
+      "after": {
+        "name": "KiKi北千住",
+        "coord": [
+          35.7442134,
+          139.8047161
+        ],
+        "dist": "JR常磐線ほか北千住駅西口から徒歩約7分",
+        "desc": "築90年の平屋をセルフリノベーションした日本茶喫茶の店。路地裏のアプローチに心躍らせながらお店へ到着したら、靴を脱いで店内へ。木の温もりがそうさせるのか、コンセプトでもある「素に戻る喫茶時間」が流れているのを実感します。心を落ち着かせてお茶を味わいたくなる空間です。提供するのはオリジナル日本茶「muica（むいか）」を使ったドリンク各種。茶葉は６種類。オーナー夫婦と、富士山麓で90年以上の歴史を持つ「富士山まる茂茶園」の5代目茶師とで共同開発した唯一無二のお茶です。ストレートのホットやアイス、炭酸で抽出したティーソーダ、たっぷりの茶葉で煮出したラテなど楽しみかたは様々。22時まで営業する日には日本茶をアレンジしたアルコール類も登場します。 日本茶とのペアリングも楽しいスイーツやフードも充実。スタッフに相談しながら、あれこれオーダーを悩むのも豊かな喫茶時間かもしれません。",
+        "tags": [
+          "all",
+          "cafe",
+          "food"
+        ],
+        "image": "../images/観光地/KiKi北千住.jpg",
+        "hours": "月・木・金12:00～17:00、土・日・祝12:00～22:00、火・水曜休",
+        "name_i18n": {
+          "ja": "KiKi北千住",
+          "zh": "KiKi北千住",
+          "en": "KiKi Kitasenju",
+          "ko": "키키 키타센주"
+        },
+        "desc_i18n": {
+          "ja": "築90年の平屋をセルフリノベーションした日本茶喫茶の店。路地裏のアプローチに心躍らせながらお店へ到着したら、靴を脱いで店内へ。木の温もりがそうさせるのか、コンセプトでもある「素に戻る喫茶時間」が流れているのを実感します。心を落ち着かせてお茶を味わいたくなる空間です。提供するのはオリジナル日本茶「muica（むいか）」を使ったドリンク各種。茶葉は６種類。オーナー夫婦と、富士山麓で90年以上の歴史を持つ「富士山まる茂茶園」の5代目茶師とで共同開発した唯一無二のお茶です。ストレートのホットやアイス、炭酸で抽出したティーソーダ、たっぷりの茶葉で煮出したラテなど楽しみかたは様々。22時まで営業する日には日本茶をアレンジしたアルコール類も登場します。 日本茶とのペアリングも楽しいスイーツやフードも充実。スタッフに相談しながら、あれこれオーダーを悩むのも豊かな喫茶時間かもしれません。",
+          "zh": "将建成90年的平房自行翻修改造的日本茶喫茶店。穿过小巷里的通道，心情雀跃地来到店前，脱鞋入内。或许是木头的温暖使然，能切实感受到概念中所说的\"回归本真的喫茶时光\"在缓缓流淌。这是个让人静下心来品味茶香的空间。提供的是用原创日本茶\"muica\"调制的各种饮品。茶叶有6种，是店主夫妇与富士山麓有90多年历史的\"富士山まる茂茶園\"第5代茶师共同开发的独一无二的茶。纯饮的热茶、冰茶、用碳酸萃取的茶汽水、用大量茶叶煮出的茶拿铁等，享用方式多种多样。营业到22点的日子还会有日本茶调制的酒类登场。与日本茶搭配愉快的甜品和餐食也很充实。一边和店员商量一边纠结点什么，也许就是丰盛的喫茶时光。",
+          "en": "A Japanese tea cafe born from self-renovating a single-story house built 90 years ago. Arrive down the back-alley approach with your heart racing, slip off your shoes, and step in. Perhaps it's the warmth of the wood — you truly feel the concept at work: \"tea time to return to your true self.\" A space that settles the mind and invites you to savor tea. Drinks are built around the original Japanese tea \"muica,\" in six leaf varieties — a one-of-a-kind tea co-developed by the owner couple with the fifth-generation tea master of Fujisan Marumo Tea Garden, over 90 years old at the foot of Mt. Fuji. Enjoy it straight and hot, iced, as a carbonated tea soda, or as a latte brewed with generous leaves. On evenings open until 10 p.m., tea-arranged alcohol appears too. Sweets and food that pair delightfully with Japanese tea are plentiful. Musing over the order while consulting the staff is itself a rich tea time.",
+          "ko": "지은 지 90년 된 단층집을 셀프 리노베이션한 일본차 찻집이에요. 골목길 접근로에서 설레는 마음으로 가게에 도착하면 신발을 벗고 안으로. 나무의 온기가 그런지 콘셉트인 '본래 모습으로 돌아가는 차 한잔의 시간'이 흐르는 것을 실감해요. 마음을 가라앉히고 차를 음미하고 싶어지는 공간이에요. 제공하는 건 오리지널 일본차 '무이카'를 사용한 음료 각종. 찻잎은 6종으로 오너 부부와 후지산 기슭에서 90년 이상의 역사를 가진 '후지산 마루모 찻밭'의 5대째 차사와 공동 개발한 유일무이한 차예요. 스트레이트 핫, 아이스, 탄산으로 추출한 티소다, 많은 찻잎으로 우려낸 라떼 등 즐기는 방식도 다양해요. 22시까지 영업하는 날에는 일본차를 응용한 알코올류도 등장해요. 일본차와의 페어링도 즐거운 스위트와 푸드도 충실해요. 스태프와 상담하며 주문을 고민하는 것도 풍요로운 차 한잔의 시간일지도 몰라요."
+        },
+        "hours_i18n": {
+          "ja": "月・木・金12:00～17:00、土・日・祝12:00～22:00、火・水曜休",
+          "zh": "周一、四、五12:00～17:00，周六日及节假日12:00～22:00，周二、三休",
+          "en": "Mon/Thu/Fri 12:00–17:00; Sat/Sun/holidays 12:00–22:00; Tue/Wed closed",
+          "ko": "월·목·금 12:00~17:00, 토·일·공휴일 12:00~22:00, 화·수요일 휴무"
+        },
+        "address": "東京都足立区千住東1-16-2",
+        "menu": [
+          {
+            "item": "くつろぎセット",
+            "cover": "../images/料理/KiKi北千住_0_くつろぎセット.png",
+            "coverRole": "illustration",
+            "imageDisclosure": "ai_generated_reference",
+            "imageGeneratedAt": "2026-12-03"
+          },
+          {
+            "item": "KIKIパフェ",
+            "cover": "../images/料理/KiKi北千住_1_KIKIパフェ.png",
+            "coverRole": "illustration",
+            "imageDisclosure": "ai_generated_reference",
+            "imageGeneratedAt": "2026-12-03"
+          },
+          {
+            "item": "春のKiKiパフェ",
+            "cover": "../images/料理/KiKi北千住_2_春のKiKiパフェ.png",
+            "coverRole": "illustration",
+            "imageDisclosure": "ai_generated_reference",
+            "imageGeneratedAt": "2026-12-03"
+          },
+          {
+            "item": "白玉いちご最中",
+            "cover": "../images/料理/KiKi北千住_3_白玉いちご最中.png",
+            "coverRole": "illustration",
+            "imageDisclosure": "ai_generated_reference",
+            "imageGeneratedAt": "2026-12-03"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "くつろぎセット",
+            "zh": "放松套餐",
+            "en": "Relax set",
+            "ko": "휴식 세트"
+          },
+          {
+            "ja": "KIKIパフェ",
+            "zh": "KIKI芭菲",
+            "en": "KIKI parfait",
+            "ko": "KIKI 파르페"
+          },
+          {
+            "ja": "春のKiKiパフェ",
+            "zh": "春季KIKI芭菲",
+            "en": "Spring KIKI parfait",
+            "ko": "봄 KIKI 파르페"
+          },
+          {
+            "ja": "白玉いちご最中",
+            "zh": "白玉草莓最中",
+            "en": "Shiratama strawberry monaka",
+            "ko": "시라타마 딸기 모나카"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "予約可・全席禁煙の掲載あり。公式2024年改定告知と旧観光資料でLOが異なるため要確認。季節の甘味・セットの提供状況と現行価格は未確認。",
+            "i18n": {
+              "ja": "予約可・全席禁煙の掲載あり。公式2024年改定告知と旧観光資料でLOが異なるため要確認。季節の甘味・セットの提供状況と現行価格は未確認。",
+              "zh": "可预约，目录列全席禁烟。2024年官方改版公告与旧观光资料最后点单时间不同，请确认；季节甜品、套餐供应及现价未核实。",
+              "en": "Reservations available; listed nonsmoking. The 2024 official announcement and older tourism listing give different last-order times; confirm. Seasonal sweets, sets and current prices unverified.",
+              "ko": "예약 가능, 전석 금연 안내. 2024년 공식 개편 안내와 이전 관광 자료의 마지막 주문 시간이 달라 확인 필요. 계절 디저트·세트 제공 여부 및 현행 가격 미확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://ki-ki.jp/posts/kiki2024renewal",
+        "https://tabelog.com/tokyo/A1324/A132402/13259149/",
+        "https://www.adachikanko.net/spot/20220707-02"
+      ],
+      "reason": "Official search excerpt (page inaccessible directly) and current directory confirm schedule; remove four unsupported prices and flag last-order conflict."
+    },
+    {
+      "index": 484,
+      "name": "AREUM BAGEL 北千住店",
+      "before": {
+        "name": "AREUM BAGEL 北千住店",
+        "coord": [
+          35.74967,
+          139.80241
+        ],
+        "dist": "北千住駅西口から徒歩約3分",
+        "desc": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+        "tags": [
+          "all",
+          "food",
+          "shop",
+          "bakery"
+        ],
+        "image": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+        "hours": "11:00〜19:00（売り切れ次第終了）",
+        "fee": "ベーグル 380円〜",
+        "name_i18n": {
+          "ja": "AREUM BAGEL 北千住店",
+          "zh": "AREUM BAGEL 北千住店",
+          "en": "Areum Bagel Kitasenju",
+          "ko": "아름 베이글 기타센주"
+        },
+        "desc_i18n": {
+          "ja": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+          "zh": "由韩国人气烘焙咖啡店\"Bakery Ten\"监制的贝果专门店。2025年春天1号店开业后迅速成为话题，正接连开设多家分店，人气高涨。最大的特色是以独自反复改良的制法做出的弹牙松软口感。高含水量的面团水煮后烘烤，沉甸甸的重量和尺寸吃得很满足。越嚼越能感受到小麦丰富的香气和风味。每天早上在店内现烤的贝果，从原味到甜点系、奶酪咸点系共11种。当天售完即止，中午过后就有售罄的日子，排队是必然的。",
+          "en": "A bagel specialist produced by the popular Korean bakery cafe \"Bakery Ten.\" The first shop opened in spring 2025 and became a sensation overnight; locations are multiplying in quick succession. The defining feature is the dense-yet-fluffy texture of a method refined in-house: high-hydration dough, boiled and baked, weighty and generous in size, deeply satisfying. The more you chew, the more the wheat's aroma and flavor unfold. Baked in-store every morning, the bagels run eleven kinds from plain to sweet and cheese-savory. Sold until the day's batch is gone — some days sell out by early afternoon, so be ready to queue.",
+          "ko": "한국의 인기 베이커리 카페 'Bakery Ten'이 프로듀스하는 베이글 전문점. 2025년 봄 1호점을 오픈하자 순식간에 화제가 되어 잇따라 다점포 전개 중인 인기예요. 가장 큰 특징은 독자적으로 개량을 거듭한 제법으로 완성하는 쫀득하고 폭신한 식감. 고함수 반죽을 삶아 구워 내 묵직한 무게감과 사이즈로 든든함도 충분해요. 씹을수록 밀가루의 풍부한 향과 풍미가 퍼져요. 매일 아침 매장에서 구워 내는 베이글은 플레인을 비롯해 디저트류, 치즈를 쓴 식사류까지 총 11종. 당일 판매분이 소진되면 마감하는 스타일로 오후가 지나면 완판되는 날도 있어 줄 서는 건 필수예요."
+        },
+        "hours_i18n": {
+          "ja": "11:00〜19:00（売り切れ次第終了）",
+          "zh": "11:00～19:00（售罄即止）",
+          "en": "11:00–19:00 (closes when sold out)",
+          "ko": "11:00~19:00(매진 시 마감)"
+        },
+        "fee_i18n": {
+          "ja": "ベーグル 380円〜",
+          "zh": "贝果 380日元起",
+          "en": "Bagels from ¥380",
+          "ko": "베이글 380엔~"
+        },
+        "address": "東京都足立区千住2-31",
+        "menu": [
+          {
+            "item": "プレーンベーグル",
+            "price": "380円",
+            "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "抹茶あんこ餅",
+            "price": "570円",
+            "img": "../images/料理/AREUM BAGEL 北千住店_90_抹茶あんこ餅.jpg"
+          },
+          {
+            "item": "ドバイチョコ",
+            "price": "750円",
+            "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "プレーンベーグル",
+            "zh": "原味贝果",
+            "en": "Plain bagel",
+            "ko": "플레인 베이글"
+          },
+          {
+            "ja": "抹茶あんこ餅",
+            "zh": "抹茶红豆麻薯贝果",
+            "en": "Matcha anko mochi bagel",
+            "ko": "말차 앙코 모찌 베이글"
+          },
+          {
+            "ja": "ドバイチョコ",
+            "zh": "迪拜巧克力贝果",
+            "en": "Dubai chocolate bagel",
+            "ko": "두바이 초콜릿 베이글"
+          }
+        ]
+      },
+      "after": {
+        "name": "AREUM BAGEL 北千住店",
+        "coord": [
+          35.74967,
+          139.80241
+        ],
+        "dist": "北千住駅西口から徒歩約3分",
+        "desc": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+        "tags": [
+          "all",
+          "food",
+          "shop",
+          "bakery"
+        ],
+        "image": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+        "hours": "11:00～19:00（売り切れ次第終了）、不定休",
+        "name_i18n": {
+          "ja": "AREUM BAGEL 北千住店",
+          "zh": "AREUM BAGEL 北千住店",
+          "en": "Areum Bagel Kitasenju",
+          "ko": "아름 베이글 기타센주"
+        },
+        "desc_i18n": {
+          "ja": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+          "zh": "由韩国人气烘焙咖啡店\"Bakery Ten\"监制的贝果专门店。2025年春天1号店开业后迅速成为话题，正接连开设多家分店，人气高涨。最大的特色是以独自反复改良的制法做出的弹牙松软口感。高含水量的面团水煮后烘烤，沉甸甸的重量和尺寸吃得很满足。越嚼越能感受到小麦丰富的香气和风味。每天早上在店内现烤的贝果，从原味到甜点系、奶酪咸点系共11种。当天售完即止，中午过后就有售罄的日子，排队是必然的。",
+          "en": "A bagel specialist produced by the popular Korean bakery cafe \"Bakery Ten.\" The first shop opened in spring 2025 and became a sensation overnight; locations are multiplying in quick succession. The defining feature is the dense-yet-fluffy texture of a method refined in-house: high-hydration dough, boiled and baked, weighty and generous in size, deeply satisfying. The more you chew, the more the wheat's aroma and flavor unfold. Baked in-store every morning, the bagels run eleven kinds from plain to sweet and cheese-savory. Sold until the day's batch is gone — some days sell out by early afternoon, so be ready to queue.",
+          "ko": "한국의 인기 베이커리 카페 'Bakery Ten'이 프로듀스하는 베이글 전문점. 2025년 봄 1호점을 오픈하자 순식간에 화제가 되어 잇따라 다점포 전개 중인 인기예요. 가장 큰 특징은 독자적으로 개량을 거듭한 제법으로 완성하는 쫀득하고 폭신한 식감. 고함수 반죽을 삶아 구워 내 묵직한 무게감과 사이즈로 든든함도 충분해요. 씹을수록 밀가루의 풍부한 향과 풍미가 퍼져요. 매일 아침 매장에서 구워 내는 베이글은 플레인을 비롯해 디저트류, 치즈를 쓴 식사류까지 총 11종. 당일 판매분이 소진되면 마감하는 스타일로 오후가 지나면 완판되는 날도 있어 줄 서는 건 필수예요."
+        },
+        "hours_i18n": {
+          "ja": "11:00～19:00（売り切れ次第終了）、不定休",
+          "zh": "11:00～19:00（售罄即止），不定休",
+          "en": "11:00–19:00 (until sold out); irregular closing days",
+          "ko": "11:00~19:00(매진 시 마감), 부정기 휴무"
+        },
+        "address": "東京都足立区千住2-31 1F",
+        "menu": [
+          {
+            "item": "プレーンベーグル",
+            "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "抹茶あんこ餅",
+            "price": "570円",
+            "img": "../images/料理/AREUM BAGEL 北千住店_90_抹茶あんこ餅.jpg"
+          },
+          {
+            "item": "ドバイチョコ",
+            "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "プレーンベーグル",
+            "zh": "原味贝果",
+            "en": "Plain bagel",
+            "ko": "플레인 베이글"
+          },
+          {
+            "ja": "抹茶あんこ餅",
+            "zh": "抹茶红豆麻薯贝果",
+            "en": "Matcha anko mochi bagel",
+            "ko": "말차 앙코 모찌 베이글"
+          },
+          {
+            "ja": "ドバイチョコ",
+            "zh": "迪拜巧克力贝果",
+            "en": "Dubai chocolate bagel",
+            "ko": "두바이 초콜릿 베이글"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "観光協会掲載ではテイクアウト専門、予約不可。抹茶あんこ餅570円は2026年6月取材時の参考価格。現行価格は店頭で確認。他商品の提供状況・価格は未確認。",
+            "i18n": {
+              "ja": "観光協会掲載ではテイクアウト専門、予約不可。抹茶あんこ餅570円は2026年6月取材時の参考価格。現行価格は店頭で確認。他商品の提供状況・価格は未確認。",
+              "zh": "观光协会列仅外带、不可预约。抹茶红豆麻薯570日元为2026年6月采访参考价，现价以门店为准。其他商品供应及价格未核实。",
+              "en": "Tourism association lists takeaway only, no reservations. Matcha anko mochi ¥570 is a June 2026 interview reference price; confirm at shop. Other items' availability and prices unverified.",
+              "ko": "관광협회 안내상 포장 전문, 예약 불가. 말차 앙코 모치 570엔은 2026년 6월 취재 기준 참고 가격이며 매장에서 확인. 다른 상품의 제공 여부·가격 미확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.seesoo.co.jp/areumbagel",
+        "https://www.adachikanko.net/recommend/2026_06_01",
+        "https://senjuing.com/areum-bagel/"
+      ],
+      "reason": "Official brand confirms address; June 2026 tourism interview confirms 1F, takeout and schedule. Retain one dated nonofficial reference and remove two unsupported prices."
+    }
+  ]
+}

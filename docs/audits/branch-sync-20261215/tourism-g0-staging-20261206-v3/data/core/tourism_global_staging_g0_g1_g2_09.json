@@ -1,0 +1,739 @@
+{
+  "base": "2a007c26706d2ec642650598ad6100ecb7ae458a",
+  "mainObserved": "2c168c6cdf54cf5f1fe373fb8eec4f46b44cf3da",
+  "asOf": "2026-12-05",
+  "status": "staging_review",
+  "records": [
+    {
+      "name": "赤坂四川飯店",
+      "before": {
+        "name": "赤坂四川飯店",
+        "coord": [
+          35.679852,
+          139.739327
+        ],
+        "dist": "永田町駅から徒歩2分",
+        "desc": "四川料理の神様・陳建民の流れをくむ陳健一の店。花椒がしっかり効いた本場四川の陳麻婆豆腐が名物。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/赤坂四川飯店.jpg",
+        "hours": "11:30〜15:00(L.O.14:00)、17:00〜22:00(L.O.21:00)／年中無休",
+        "fee": "担々麺 1,100円〜 / ランチコース 7,700円",
+        "name_i18n": {
+          "ja": "赤坂四川飯店",
+          "zh": "赤坂四川饭店",
+          "en": "Akasaka Shisen Hanten",
+          "ko": "아카사카 사천반점"
+        },
+        "desc_i18n": {
+          "ja": "四川料理の神様・陳建民の流れをくむ陳健一の店。花椒がしっかり効いた本場四川の陳麻婆豆腐が名物。",
+          "zh": "承继川菜泰斗陈建民、由其之子陈健一主理，花椒浓郁的本格四川陈麻婆豆腐是名物。",
+          "en": "Kenichi Chen's restaurant, son of Sichuan cuisine legend Chen Kenmin, famed for its numbing Sichuan mapo tofu.",
+          "ko": "사천 요리의 거장 천켄민의 맥을 잇는 천켄이치의 집, 화자오가 살아있는 본고장 사천 천마파두부가 명물."
+        },
+        "hours_i18n": {
+          "ja": "11:30〜15:00(L.O.14:00)、17:00〜22:00(L.O.21:00)／年中無休",
+          "zh": "11:30~15:00(L.O.14:00)、17:00~22:00(L.O.21:00)／全年无休",
+          "en": "11:30-15:00, 17:00-22:00 / open year-round",
+          "ko": "11:30~15:00(L.O.14:00), 17:00~22:00(L.O.21:00) / 연중무휴"
+        },
+        "fee_i18n": {
+          "ja": "担々麺 1,100円〜",
+          "zh": "担担面 1,100日元起",
+          "en": "From ¥1,100 (Dan Dan Noodles)",
+          "ko": "단단면 1,100엔~"
+        },
+        "address": "東京都千代田区平河町2-5-5",
+        "menu": [
+          {
+            "item": "担々麺",
+            "price": "1,100円",
+            "cover": "../images/観光地/赤坂四川飯店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "正宗担々麺",
+            "price": "1,300円",
+            "cover": "../images/観光地/赤坂四川飯店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ランチコース（月替わり）",
+            "price": "7,700円",
+            "cover": "../images/観光地/赤坂四川飯店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "担々麺",
+            "zh": "担担面",
+            "en": "Dan Dan Noodles",
+            "ko": "단단면"
+          },
+          {
+            "ja": "正宗担々麺（汁なし・黒酢）",
+            "zh": "正宗担担面（干拌·黑醋）",
+            "en": "Authentic Dan Dan Noodles (brothless)",
+            "ko": "정종 단단면(국물 없음)"
+          },
+          {
+            "ja": "ランチコース（月替わり）",
+            "zh": "午市套餐（每月更换）",
+            "en": "Lunch Course (monthly)",
+            "ko": "런치 코스(월별)"
+          }
+        ]
+      },
+      "after": {
+        "name": "赤坂四川飯店",
+        "coord": [
+          35.679852,
+          139.739327
+        ],
+        "dist": "永田町駅から徒歩2分",
+        "desc": "四川料理の神様・陳建民の流れをくむ陳健一の店。花椒がしっかり効いた本場四川の陳麻婆豆腐が名物。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/赤坂四川飯店.jpg",
+        "hours": "11:30～15:00（LO14:00）、17:00～22:00（LO21:00）／原則月曜休・年末年始休。特別営業日は公式案内を確認",
+        "name_i18n": {
+          "ja": "赤坂四川飯店",
+          "zh": "赤坂四川饭店",
+          "en": "Akasaka Shisen Hanten",
+          "ko": "아카사카 사천반점"
+        },
+        "desc_i18n": {
+          "ja": "四川料理の神様・陳建民の流れをくむ陳健一の店。花椒がしっかり効いた本場四川の陳麻婆豆腐が名物。",
+          "zh": "承继川菜泰斗陈建民、由其之子陈健一主理，花椒浓郁的本格四川陈麻婆豆腐是名物。",
+          "en": "Kenichi Chen's restaurant, son of Sichuan cuisine legend Chen Kenmin, famed for its numbing Sichuan mapo tofu.",
+          "ko": "사천 요리의 거장 천켄민의 맥을 잇는 천켄이치의 집, 화자오가 살아있는 본고장 사천 천마파두부가 명물."
+        },
+        "hours_i18n": {
+          "ja": "11:30～15:00（LO14:00）、17:00～22:00（LO21:00）／原則月曜休・年末年始休。特別営業日は公式案内を確認",
+          "zh": "11:30–15:00（LO14:00）、17:00–22:00（LO21:00）／原则上周一及年末年初休，特殊营业日请查官网",
+          "en": "11:30–15:00 (LO14:00), 17:00–22:00 (LO21:00); normally closed Mondays and year-end/New Year. Check official exceptions.",
+          "ko": "11:30~15:00(LO14:00), 17:00~22:00(LO21:00)／원칙 월요일·연말연시 휴무. 특별 영업일은 공식 안내 확인"
+        },
+        "address": "東京都千代田区平河町2-5-5 全国旅館会館5・6F",
+        "menu": [
+          {
+            "item": "担々麺",
+            "cover": "../images/観光地/赤坂四川飯店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "正宗担々麺",
+            "cover": "../images/観光地/赤坂四川飯店.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "ランチコース（月替わり）",
+            "cover": "../images/観光地/赤坂四川飯店.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "担々麺",
+            "zh": "担担面",
+            "en": "Dan Dan Noodles",
+            "ko": "단단면"
+          },
+          {
+            "ja": "正宗担々麺（汁なし・黒酢）",
+            "zh": "正宗担担面（干拌·黑醋）",
+            "en": "Authentic Dan Dan Noodles (brothless)",
+            "ko": "정종 단단면(국물 없음)"
+          },
+          {
+            "ja": "ランチコース（月替わり）",
+            "zh": "午市套餐（每月更换）",
+            "en": "Lunch Course (monthly)",
+            "ko": "런치 코스(월별)"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "月替わりランチコースは2名からの予約案内あり。料金・サービス料は最新予約ページで確認。",
+            "i18n": {
+              "ja": "月替わりランチコースは2名からの予約案内あり。料金・サービス料は最新予約ページで確認。",
+              "zh": "月度午餐套餐有2人起订的预约条件；价格及服务费请查最新预约页。",
+              "en": "Monthly lunch course is listed for parties of two or more. Confirm current price and service charge on the reservation page.",
+              "ko": "월별 런치 코스는 2인부터 예약 안내. 최신 요금·서비스료는 예약 페이지 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.sisen.jp/shop/akasaka/",
+        "https://www.sisen.jp/news/407/",
+        "https://www.tablecheck.com/ja/shops/akasakasisen/reserve"
+      ]
+    },
+    {
+      "name": "麻布 香雅堂",
+      "before": {
+        "name": "麻布 香雅堂",
+        "coord": [
+          35.653775,
+          139.73593
+        ],
+        "dist": "麻布十番駅から徒歩1分",
+        "desc": "和の香り専門店で、日本三大芸道のひとつ「香道」のお稽古や初心者向け体験レッスンが受けられる。",
+        "tags": [
+          "all",
+          "shopping",
+          "play"
+        ],
+        "image": "../images/観光地/麻布 香雅堂.jpg",
+        "hours": "10:00～18:00／日曜・祝日ほか臨時休業あり",
+        "fee": "香道体験 3,000円",
+        "name_i18n": {
+          "ja": "麻布 香雅堂",
+          "zh": "麻布香雅堂",
+          "en": "Azabu Kogado",
+          "ko": "아자부 코고도"
+        },
+        "desc_i18n": {
+          "ja": "和の香り専門店で、日本三大芸道のひとつ「香道」のお稽古や初心者向け体験レッスンが受けられる。",
+          "zh": "和香专门店，可体验日本三大艺道之一“香道”的课程与初学者体验。",
+          "en": "A Japanese incense boutique offering lessons and beginner workshops on kōdō, one of Japan's three classical arts.",
+          "ko": "와향 전문점에서 일본 3대 예도 중 하나인 '향도' 강습·초보자 체험 수강."
+        },
+        "hours_i18n": {
+          "ja": "10:00～18:00／日曜・祝日ほか臨時休業あり",
+          "zh": "10:00~18:00／周日、祝日及临时休业",
+          "en": "10:00-18:00 / closed Sundays, holidays and occasional dates",
+          "ko": "10:00~18:00 / 일·공휴일 및 임시 휴무"
+        },
+        "fee_i18n": {
+          "ja": "香道体験 3,000円",
+          "zh": "香道体验 3,000日元",
+          "en": "Kodo incense ceremony experience 3,000 JPY",
+          "ko": "향도 체험 3,000엔"
+        },
+        "address": "東京都港区麻布十番1-11-12",
+        "visitNotes": [
+          {
+            "text": "初心者向け「組香」体験が人気",
+            "i18n": {
+              "ja": "初心者向け「組香」体験が人気",
+              "zh": "面向初学者的“组香”体验受欢迎",
+              "en": "The beginner 'kumikō' game is popular",
+              "ko": "초보자용 '조향' 체험이 인기"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "麻布 香雅堂",
+        "coord": [
+          35.65373957,
+          139.73593741
+        ],
+        "dist": "麻布十番駅1番出口から徒歩約1分",
+        "desc": "和の香り専門店で、日本三大芸道のひとつ「香道」のお稽古や初心者向け体験レッスンが受けられる。",
+        "tags": [
+          "all",
+          "shopping",
+          "play"
+        ],
+        "image": "../images/観光地/麻布 香雅堂.jpg",
+        "hours": "11:00～18:00／日曜・祝日休（催事等は公式案内）",
+        "name_i18n": {
+          "ja": "麻布 香雅堂",
+          "zh": "麻布香雅堂",
+          "en": "Azabu Kogado",
+          "ko": "아자부 코고도"
+        },
+        "desc_i18n": {
+          "ja": "和の香り専門店で、日本三大芸道のひとつ「香道」のお稽古や初心者向け体験レッスンが受けられる。",
+          "zh": "和香专门店，可体验日本三大艺道之一“香道”的课程与初学者体验。",
+          "en": "A Japanese incense boutique offering lessons and beginner workshops on kōdō, one of Japan's three classical arts.",
+          "ko": "와향 전문점에서 일본 3대 예도 중 하나인 '향도' 강습·초보자 체험 수강."
+        },
+        "hours_i18n": {
+          "ja": "11:00～18:00／日曜・祝日休（催事等は公式案内）",
+          "zh": "11:00–18:00／周日、节假日休（活动等请查官网）",
+          "en": "11:00–18:00; closed Sundays and public holidays (see official event notices)",
+          "ko": "11:00~18:00／일·공휴일 휴무(행사는 공식 안내 확인)"
+        },
+        "address": "東京都港区麻布十番3-3-5",
+        "visitNotes": [
+          {
+            "text": "香道体験・催事の開催日、参加費、予約条件は公式案内を確認。",
+            "i18n": {
+              "ja": "香道体験・催事の開催日、参加費、予約条件は公式案内を確認。",
+              "zh": "香道体验及活动的举办日、费用、预约条件请查官方公告。",
+              "en": "Check official notices for incense experiences, dates, fees and booking requirements.",
+              "ko": "향도 체험·행사 일정, 참가비, 예약 조건은 공식 안내 확인."
+            }
+          }
+        ]
+      },
+      "sources": [
+        "https://www.azabujuban.or.jp/shop/shop_category/shopping/439/",
+        "https://map.yahoo.co.jp/v3/place/9gJpFlX2N7A",
+        "https://kogado.stores.jp/items/6b0e5f380106b68946e9aead"
+      ]
+    },
+    {
+      "name": "舎人氷川神社",
+      "before": {
+        "name": "舎人氷川神社",
+        "coord": [
+          35.80725,
+          139.77071
+        ],
+        "dist": "",
+        "desc": "舎人の街を見守る氷川神社。氷川信仰を受け継ぎ、地域の鎮守として静かに佇む。",
+        "tags": [
+          "all",
+          "shrine"
+        ],
+        "image": "../images/観光地/舎人氷川神社.jpg",
+        "bestTime": "日中",
+        "hours": "参拝自由（境内）",
+        "fee": "無料",
+        "tips": [
+          "都営日暮里・舎人ライナー「舎人駅」から"
+        ],
+        "name_i18n": {
+          "ja": "舎人氷川神社",
+          "zh": "舍人冰川神社",
+          "en": "Toneri Hikawa Shrine",
+          "ko": "토네리 히카와 신사"
+        },
+        "desc_i18n": {
+          "ja": "舎人の街を見守る氷川神社。氷川信仰を受け継ぎ、地域の鎮守として静かに佇む。",
+          "zh": "守护舎人街区的氷川神社。传承氷川信仰，静静矗立为地区的守护神社。",
+          "en": "A Hikawa shrine watching over Toneri. Rooted in Hikawa faith, it stands quietly as the area's guardian.",
+          "ko": "토네리 동네를 지키는 히카와 신사. 히카와 신앙을 이어받아 지역의 수호신으로 조용히 자리해요."
+        },
+        "hours_i18n": {
+          "ja": "参拝自由（境内）",
+          "zh": "院内自由参拜",
+          "en": "Free to worship (within the grounds)",
+          "ko": "경내 자유 참배"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        },
+        "bestTime_i18n": {
+          "ja": "日中",
+          "zh": "白天",
+          "en": "Daytime",
+          "ko": "낮"
+        },
+        "tips_i18n": {
+          "ja": [
+            "都営日暮里・舎人ライナー「舎人駅」から"
+          ],
+          "zh": [
+            "从站出发"
+          ],
+          "en": [
+            "From  Station"
+          ],
+          "ko": [
+            "역에서 출발"
+          ]
+        },
+        "address": "東京都足立区舎人5-21-34"
+      },
+      "after": {
+        "name": "舎人氷川神社",
+        "coord": [
+          35.8134388,
+          139.7694303
+        ],
+        "dist": "見沼代親水公園駅西口から徒歩約2分",
+        "desc": "舎人の街を見守る氷川神社。氷川信仰を受け継ぎ、地域の鎮守として静かに佇む。",
+        "tags": [
+          "all",
+          "shrine"
+        ],
+        "image": "../images/観光地/舎人氷川神社.jpg",
+        "bestTime": "日中",
+        "hours": "参拝自由（境内）",
+        "fee": "無料",
+        "tips": [
+          "日暮里・舎人ライナー見沼代親水公園駅西口から徒歩約2分。"
+        ],
+        "name_i18n": {
+          "ja": "舎人氷川神社",
+          "zh": "舍人冰川神社",
+          "en": "Toneri Hikawa Shrine",
+          "ko": "토네리 히카와 신사"
+        },
+        "desc_i18n": {
+          "ja": "舎人の街を見守る氷川神社。氷川信仰を受け継ぎ、地域の鎮守として静かに佇む。",
+          "zh": "守护舎人街区的氷川神社。传承氷川信仰，静静矗立为地区的守护神社。",
+          "en": "A Hikawa shrine watching over Toneri. Rooted in Hikawa faith, it stands quietly as the area's guardian.",
+          "ko": "토네리 동네를 지키는 히카와 신사. 히카와 신앙을 이어받아 지역의 수호신으로 조용히 자리해요."
+        },
+        "hours_i18n": {
+          "ja": "参拝自由（境内）",
+          "zh": "院内自由参拜",
+          "en": "Free to worship (within the grounds)",
+          "ko": "경내 자유 참배"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        },
+        "bestTime_i18n": {
+          "ja": "日中",
+          "zh": "白天",
+          "en": "Daytime",
+          "ko": "낮"
+        },
+        "tips_i18n": {
+          "ja": [
+            "日暮里・舎人ライナー見沼代親水公園駅西口から徒歩約2分。"
+          ],
+          "zh": [
+            "日暮里・舍人线见沼代亲水公园站西口步行约2分钟。"
+          ],
+          "en": [
+            "About 2 minutes on foot from Minumadai-shinsuikoen Station west exit."
+          ],
+          "ko": [
+            "닛포리·토네리 라이너 미누마다이신스이코엔역 서쪽 출구에서 도보 약 2분."
+          ]
+        },
+        "address": "東京都足立区舎人5-21-34"
+      },
+      "sources": [
+        "https://www.adachikanko.net/spot/id-074",
+        "https://map.yahoo.co.jp/v3/place/2Dz9cTmN9Kk",
+        "https://yaokami.jp/1130726/"
+      ]
+    },
+    {
+      "name": "喫茶アジェンデ＆カレーシャ",
+      "before": {
+        "name": "喫茶アジェンデ＆カレーシャ",
+        "coord": [
+          35.8130542,
+          139.7676695
+        ],
+        "dist": "日暮里・舎人ライナー見沼代親水公園駅 徒歩3分",
+        "desc": "舎人氷川神社の参道脇にあるこの店がオープンしたのは2020年。当初は喫茶店としてのスタートで、その後カレーもメニューに加わりました。 「独学でカレーを作っていた友人が、あちこちのお店を食べ歩いて完成させた味なんですよ」と話すのは、オーナーの柿沼節也さん。ほろりと崩れるやわらかなチキンが絶品の「チキン2辛」は、鰹出汁を効かせた大阪スタイルのスパイスカレー。スパイスの向こうにしっかりと旨みを感じられます。 もうひとつの名物が、オープン当初に考案したキューバサンド。柿沼さんが旅先で食べた味をアレンジしたもので、辛いものが苦手でカレーを食べられない子ども連れに重宝されているそうです。 さらに、自家製のデザートも人気。サラダ・ケーキ・ドリンクをつけられる豪華3点セット880円を追加すれば、大満足のランチ＆カフェタイムになりそうです。 ※ 本ページの内容は、「スパイス香り立つ！ 絶品カレー」の記事を基に作成しております。 ※ この情報は、2024年8月13日時点のものです",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/喫茶アジェンデ＆カレーシャ.jpg",
+        "bestTime": "10:30〜15:00・17:00〜21:00（定休日月曜）",
+        "hours": "10:30〜15:00・17:00〜21:00（定休日月曜）",
+        "fee": "カレー 1,188円〜",
+        "name_i18n": {
+          "ja": "喫茶アジェンデ＆カレーシャ",
+          "zh": "咖啡 Agende &咖喱 Shya",
+          "en": "Kissa Agende & Curry-sha",
+          "ko": "키사 아젠데 & 커리샤"
+        },
+        "desc_i18n": {
+          "ja": "舎人氷川神社の参道脇にあるこの店がオープンしたのは2020年。当初は喫茶店としてのスタートで、その後カレーもメニューに加わりました。 「独学でカレーを作っていた友人が、あちこちのお店を食べ歩いて完成させた味なんですよ」と話すのは、オーナーの柿沼節也さん。ほろりと崩れるやわらかなチキンが絶品の「チキン2辛」は、鰹出汁を効かせた大阪スタイルのスパイスカレー。スパイスの向こうにしっかりと旨みを感じられます。 もうひとつの名物が、オープン当初に考案したキューバサンド。柿沼さんが旅先で食べた味をアレンジしたもので、辛いものが苦手でカレーを食べられない子ども連れに重宝されているそうです。 さらに、自家製のデザートも人気。サラダ・ケーキ・ドリンクをつけられる豪華3点セット880円を追加すれば、大満足のランチ＆カフェタイムになりそうです。 ※ 本ページの内容は、「スパイス香り立つ！ 絶品カレー」の記事を基に作成しております。 ※ この情報は、2024年8月13日時点のものです",
+          "zh": "位于舎人氷川神社参道旁，2020年开业。起初是喫茶店，后来菜单里加入了咖喱。\"自学做咖喱的朋友吃遍各家店、反复打磨而成的味道\"，店主柿沼节也说。入口即化的软嫩鸡肉堪称绝品的\"鸡肉2辛\"，是加入鲣鱼高汤的大阪风香料咖喱，香料之下能扎实地感受到鲜味。另一道名物是开业之初构思的古巴三明治。这是柿沼将旅途中吃到的味道改良而来，据说对不吃辣、吃不了咖喱的带娃家庭特别有用。此外自制甜点也人气十足。追加880日元即可得到沙拉+蛋糕+饮品的高级3点套餐，午餐&咖啡时光必将大满足。※本页内容基于《香气四溢！绝品咖喱》报道编撰。※信息截至2024年8月13日。",
+          "en": "By the approach to Toneri Hikawa Shrine, opened in 2020 — first as a kissaten, with curry added later. \"A friend who taught himself to make curry toured countless shops to perfect this flavor,\" says owner Kakinuma Setsuya. The \"Chicken 2-kara,\" with fall-apart tender chicken, is an Osaka-style spice curry with katsuo (bonito) broth — real umami behind the spices. Another signature is the Cuban sandwich devised at opening, adapting a taste Kakinuma found while traveling; reportedly a lifesaver for families with kids who can't handle spicy curry. Homemade desserts are popular too, and a lavish 880-yen set adds salad, cake and a drink for a thoroughly satisfying lunch-and-café time. ※Based on the article \"Aromatic! Superb Curry.\" ※As of August 13, 2024.",
+          "ko": "토네리 히카와 신사 참배길 옆에 2020년 문을 연 곳. 처음엔 커피숍으로 시작해 나중에 카레가 메뉴에 더해졌어요. \"독학으로 카레를 만들던 친구가 여러 가게를 먹어 다니며 완성한 맛이에요\"라고 말하는 오너 카키누마 세츠야. 흐물흐물 부드러운 치킨이 절품인 \"치킨 2카라\"는 가쓰오 육수를 넣은 오사카 스타일 스파이스 카레. 향신료 너머로 감칠맛이 확실히 느껴져요. 또 하나의 명물은 개업 초에 고안한 쿠바 샌드위치. 카키누마 씨가 여행지에서 먹은 맛을 변형한 것으로 매운 음식을 못 먹는 아이 동반 가족에게 유용하다고 해요. 수제 디저트도 인기. 샐러드·케이크·음료를 골라 담을 수 있는 호화 3종 세트 880엔을 추가하면 알찬 점심&카페 타임이 될 거예요. ※본 페이지 내용은 \"향신료 향기 가득! 절품 카레\" 기사를 바탕으로 작성했어요. ※정보 기준일: 2024년 8월 13일."
+        },
+        "hours_i18n": {
+          "ja": "10:30〜15:00・17:00〜21:00（定休日月曜）",
+          "zh": "10:30～15:00・17:00～21:00（周一休息）",
+          "en": "10:30–15:00 & 17:00–21:00 (Closed Mon)",
+          "ko": "10:30~15:00·17:00~21:00(월요일 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "カレー 1,188円〜",
+          "zh": "咖喱 1,188日元起",
+          "en": "Curry from ¥1,188",
+          "ko": "카레 1,188엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "営業時間内",
+          "zh": "营业时间内",
+          "en": "During opening hours",
+          "ko": "영업시간 내"
+        },
+        "address": "東京都足立区舎人5-21-34",
+        "menu": [
+          {
+            "item": "スパイス入門カレー",
+            "price": "1,188円",
+            "cover": "../images/観光地/喫茶アジェンデ＆カレーシャ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "スパイス入門カレー",
+            "zh": "香料入门咖喱",
+            "en": "Spice intro curry",
+            "ko": "스파이스 입문 카레"
+          }
+        ]
+      },
+      "after": {
+        "name": "カレーシャ",
+        "coord": [
+          35.8130542,
+          139.7676695
+        ],
+        "dist": "日暮里・舎人ライナー見沼代親水公園駅 徒歩3分",
+        "desc": "舎人氷川神社の参道脇にあるスパイスカレー店。旧店名は喫茶アジェンデ＆カレーシャ。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/喫茶アジェンデ＆カレーシャ.jpg",
+        "hours": "木～日11:00～15:00・17:00～21:00／月～水休（祝日の営業は店舗に確認）",
+        "name_i18n": {
+          "ja": "カレーシャ",
+          "zh": "咖喱莎",
+          "en": "Curry-sha",
+          "ko": "카레샤"
+        },
+        "desc_i18n": {
+          "ja": "舎人氷川神社の参道脇にあるスパイスカレー店。旧店名は喫茶アジェンデ＆カレーシャ。",
+          "zh": "位于舍人冰川神社参道旁的香料咖喱店，旧名喫茶アジェンデ＆カレーシャ。",
+          "en": "A spice curry shop beside the approach to Toneri Hikawa Shrine, formerly Kissa Allende & Curry-sha.",
+          "ko": "토네리 히카와 신사 참배길 옆의 스파이스 카레점. 옛 이름은 킷사 아옌데 & 카레샤."
+        },
+        "hours_i18n": {
+          "ja": "木～日11:00～15:00・17:00～21:00／月～水休（祝日の営業は店舗に確認）",
+          "zh": "周四至周日11:00–15:00、17:00–21:00／周一至周三休（节假日请确认）",
+          "en": "Thu–Sun 11:00–15:00 and 17:00–21:00; closed Mon–Wed (confirm holiday hours).",
+          "ko": "목~일 11:00~15:00·17:00~21:00／월~수 휴무(공휴일 영업 확인)"
+        },
+        "address": "東京都足立区舎人5-21-34",
+        "menu": [
+          {
+            "item": "スパイス入門カレー",
+            "cover": "../images/観光地/喫茶アジェンデ＆カレーシャ.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "スパイス入門カレー",
+            "zh": "香料入门咖喱",
+            "en": "Spice intro curry",
+            "ko": "스파이스 입문 카레"
+          }
+        ]
+      },
+      "sources": [
+        "https://tabelog.com/tokyo/A1324/A132404/13274601/",
+        "https://san-tatsu.jp/spots/550811/",
+        "https://retty.me/area/PRE13/ARE21/SUB2104/100001824589/map/"
+      ]
+    },
+    {
+      "name": "びあマ北千住",
+      "before": {
+        "name": "びあマ北千住",
+        "coord": [
+          35.74909,
+          139.80408
+        ],
+        "dist": "北千住駅西口から徒歩約2分",
+        "desc": "手前はスタンディングバー、奥には国内外のクラフトビール缶や瓶が約1,000種揃うボトルショップ。腰かけたい向きにはハイチェアもありますが、こちらは平日だけの設置です。タップ（樽生）はレギュラー２種とその都度入れ替わる８種の計10種類。ショーケースの商品を店内で飲めるいわゆる角打ちもOKです（抜栓料220円〜）。熱狂的なビール好きが集う一方で、「ふらっと気軽に利用する人が圧倒的に多い」と店長の巻木光広さん。待ち合わせ、０次会、はしご酒の小休止、〆の一杯まで様々なタイミングやシチュエーションに寄り添うフレキシブルさが魅力です。 巻木さんいわく「隣り合わせたお客さん同士が地元の話題で盛り上がったり、飲食店の情報交換をしていることも」。クラフトビール片手に自然と会話が生まれるムードがあり、気づけば街のインフォメーションのような場所と化しているのも面白いところです。",
+        "tags": [
+          "all",
+          "food",
+          "drink",
+          "shop",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/びあマ北千住.jpg",
+        "bestTime": "待ち合わせ・0次会",
+        "hours": "月曜～土曜・祝前日14:00〜23:00（LO22:00）、日曜・祝日13:00〜22:00（LO21:00）※テイクアウトは閉店まで可",
+        "name_i18n": {
+          "ja": "びあマ北千住",
+          "zh": "啤酒市场北千住",
+          "en": "Bia-ma Kitasenju",
+          "ko": "비어마 기타센주"
+        },
+        "desc_i18n": {
+          "ja": "手前はスタンディングバー、奥には国内外のクラフトビール缶や瓶が約1,000種揃うボトルショップ。腰かけたい向きにはハイチェアもありますが、こちらは平日だけの設置です。タップ（樽生）はレギュラー２種とその都度入れ替わる８種の計10種類。ショーケースの商品を店内で飲めるいわゆる角打ちもOKです（抜栓料220円〜）。熱狂的なビール好きが集う一方で、「ふらっと気軽に利用する人が圧倒的に多い」と店長の巻木光広さん。待ち合わせ、０次会、はしご酒の小休止、〆の一杯まで様々なタイミングやシチュエーションに寄り添うフレキシブルさが魅力です。 巻木さんいわく「隣り合わせたお客さん同士が地元の話題で盛り上がったり、飲食店の情報交換をしていることも」。クラフトビール片手に自然と会話が生まれるムードがあり、気づけば街のインフォメーションのような場所と化しているのも面白いところです。",
+          "zh": "前面是站立酒吧，深处是摆满国内外精酿啤酒罐装瓶装约1000种的瓶装店。想坐的人也有高脚凳，不过只在工作日摆放。生啤是常规2种加上随时更换的8种共10种。陈列柜里的商品也能在店内喝（所谓\"角打ち\"，开瓶费220日元起）。狂热啤酒爱好者聚集于此的同时，\"顺路随意来喝的人占压倒性多数\"，店长卷木光广说。等人、开场前小酌、串店巡游的小憩、收尾一杯——能陪伴各种时机和场景的灵活性是它的魅力。卷木说：\"邻座的客人会因为本地话题热闹起来，也会互相交换餐饮店情报。\"端着精酿啤酒，话题自然而生，不知不觉成了街区信息站一样的地方，这也是有趣之处。",
+          "en": "The front is a standing bar; beyond it, a bottle shop stocking some 1,000 craft beers in cans and bottles, domestic and imported. High chairs appear for those who want to sit — but only on weekdays. Ten taps: two regulars plus eight that rotate. You can also drink showcase bottles on site (\"kakuchi,\" corkage from ¥220). Hardcore beer lovers gather, yet \"the overwhelming majority are people who just drop by casually,\" says manager Makiki Mitsuhiro. Waiting for someone, a pre-party glass, a pause in a bar crawl, a nightcap — it flexibly fits every timing and occasion. \"Neighboring guests get animated over local talk or trade restaurant intel,\" Makiki says. With a craft beer in hand, conversation comes naturally, and before you know it the place has become something like the neighborhood's information desk — an amusing turn.",
+          "ko": "앞쪽은 스탠딩 바, 안쪽에는 국내외 크래프트 맥주 캔·병이 약 1,000종 갖춰진 보틀숍. 앉고 싶은 사람을 위한 하이체어도 있지만 이건 평일에만 비치돼요. 탭(생맥주)은 레귤러 2종에 그때그때 바뀌는 8종 합계 10종. 쇼케이스 상품을 매장에서 마실 수 있는 이른바 '카쿠우치'도 가능해요(개전 요금 220엔~). 열광적인 맥주 마니아가 모이는 한편 \"그냥 가볍게 들르는 사람이 압도적으로 많아요\"라고 점장 마키키 미츠히로 씨. 기다리는 사람, 0차, 하시고(술집 순례)의 잠깐 쉼, 마지막 한 잔까지 다양한 타이밍과 상황에 맞춰 주는 유연함이 매력이에요. 마키키 씨 말로는 \"이웃한 손님끼리 지역 화제로 즐겁게 이야기하거나 음식점 정보를 교환하기도 해요.\" 크래프트 맥주를 한 손에 자연스럽게 대화가 피어나고 어느새 거리의 안내소 같은 곳이 되어 버린 것도 재미있는 점이에요."
+        },
+        "hours_i18n": {
+          "ja": "月曜～土曜・祝前日14:00〜23:00（LO22:00）、日曜・祝日13:00〜22:00（LO21:00）※テイクアウトは閉店まで可",
+          "zh": "周一至周六・节假日前日14:00～23:00（最后点单22:00）、周日・节假日13:00～22:00（最后点单21:00）※外带可至闭店",
+          "en": "Mon–Sat & day before holiday 14:00–23:00 (L.O. 22:00), Sun/holidays 13:00–22:00 (L.O. 21:00) ※Takeout until closing",
+          "ko": "월~토·공휴일 전날 14:00~23:00(LO 22:00), 일·공휴일 13:00~22:00(LO 21:00) ※테이크아웃은 폐점까지 가능"
+        },
+        "bestTime_i18n": {
+          "ja": "待ち合わせ・0次会",
+          "zh": "碰头/0次会",
+          "en": "Meet-up / pre-drinks",
+          "ko": "만남·0차"
+        },
+        "address": "東京都足立区千住2-62",
+        "menu": [
+          {
+            "item": "クラフトビール",
+            "price": "300円〜",
+            "cover": "../images/観光地/びあマ北千住.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "クラフトビール3種飲み比べセット",
+            "price": "1,500円",
+            "cover": "../images/観光地/びあマ北千住.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "自家製ピクルス",
+            "price": "400円",
+            "cover": "../images/観光地/びあマ北千住.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "クラフトビール",
+            "zh": "精酿啤酒",
+            "en": "Craft beer",
+            "ko": "크래프트 맥주"
+          },
+          {
+            "ja": "クラフトビール3種飲み比べセット",
+            "zh": "精酿啤酒3种对比品饮套装",
+            "en": "3-beer tasting set",
+            "ko": "크래프트 맥주 3종 시음 세트"
+          },
+          {
+            "ja": "自家製ピクルス",
+            "zh": "自制泡菜",
+            "en": "Homemade pickles",
+            "ko": "수제 피클"
+          }
+        ]
+      },
+      "after": {
+        "name": "びあマ北千住",
+        "coord": [
+          35.74909,
+          139.80408
+        ],
+        "dist": "北千住駅西口から徒歩約2分",
+        "desc": "北千住のクラフトビール専門店として掲載されている。公式予約サイトと公式LINEの営業情報が一致しないため、現地営業状況は要確認。",
+        "tags": [
+          "all",
+          "food",
+          "drink",
+          "shop",
+          "local_specialty"
+        ],
+        "image": "../images/観光地/びあマ北千住.jpg",
+        "hours": "営業状況未確認（公式情報に相違あり）。来店前に店舗へ確認。",
+        "name_i18n": {
+          "ja": "びあマ北千住",
+          "zh": "啤酒市场北千住",
+          "en": "Bia-ma Kitasenju",
+          "ko": "비어마 기타센주"
+        },
+        "desc_i18n": {
+          "ja": "北千住のクラフトビール専門店として掲載されている。公式予約サイトと公式LINEの営業情報が一致しないため、現地営業状況は要確認。",
+          "zh": "曾以北千住精酿啤酒专门店对外营业；官方预约网站与官方LINE的营业信息不一致，当前营业状况待确认。",
+          "en": "Listed as a craft beer specialty shop in Kitasenju. Its booking site and official LINE give conflicting operating information; verify before visiting.",
+          "ko": "기타센주의 크래프트 맥주 전문점으로 등록되어 있으나 예약 사이트와 공식 LINE의 영업 정보가 달라 방문 전 확인 필요."
+        },
+        "hours_i18n": {
+          "ja": "営業状況未確認（公式情報に相違あり）。来店前に店舗へ確認。",
+          "zh": "营业状态未确认（官方信息存在冲突），到访前请向店家确认。",
+          "en": "Operating status unconfirmed due to conflicting official information; contact venue before visiting.",
+          "ko": "영업 상태 미확인(공식 정보 상이). 방문 전 매장 확인."
+        },
+        "address": "東京都足立区千住2-62 吉岡ビル1F",
+        "menu": [
+          {
+            "item": "クラフトビール",
+            "cover": "../images/観光地/びあマ北千住.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "クラフトビール3種飲み比べセット",
+            "cover": "../images/観光地/びあマ北千住.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "自家製ピクルス",
+            "cover": "../images/観光地/びあマ北千住.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "クラフトビール",
+            "zh": "精酿啤酒",
+            "en": "Craft beer",
+            "ko": "크래프트 맥주"
+          },
+          {
+            "ja": "クラフトビール3種飲み比べセット",
+            "zh": "精酿啤酒3种对比品饮套装",
+            "en": "3-beer tasting set",
+            "ko": "크래프트 맥주 3종 시음 세트"
+          },
+          {
+            "ja": "自家製ピクルス",
+            "zh": "自制泡菜",
+            "en": "Homemade pickles",
+            "ko": "수제 피클"
+          }
+        ]
+      },
+      "sources": [
+        "https://biamakitasennjyu.owst.jp/",
+        "https://page.line.me/dab9700w"
+      ]
+    }
+  ],
+  "checks": {
+    "before": {
+      "spots": 502,
+      "menu": 385,
+      "official": 82,
+      "unverifiedPriced": 266,
+      "notes": 87
+    },
+    "after": {
+      "spots": 502,
+      "menu": 385,
+      "official": 82,
+      "unverifiedPriced": 259,
+      "notes": 88
+    },
+    "unchanged": 497,
+    "changedCoords": [
+      "麻布 香雅堂",
+      "舎人氷川神社"
+    ],
+    "allImagesUnchanged": true
+  },
+  "coordinateEvidence": {
+    "Kogado": "Yahoo map static pin 35.65373957,139.73593741; address confirmed association and operator event page",
+    "Toneri": "Yahoo map pin 35.8134388,139.7694303; shrine directory route link 35.813341611919,139.76948272620; not surveyed"
+  },
+  "limitations": "Akasaka Dec notice search index differs from cached body; 7700 cached Jul-Aug menu withdrawn pending current menu. BiaMa official conflict unresolved. Curry old name route not guaranteed; no alias added per project rule. Existing photos retained, not reverified. Full CI pending."
+}
