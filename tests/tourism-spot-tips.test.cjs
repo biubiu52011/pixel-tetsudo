@@ -132,3 +132,23 @@ test('东京大佛使用赤塚真实坐标，池袋周边不再误收录', () =>
     assert.ok(html.includes('15:45') && html.includes('1977') && html.includes('guide-list'));
   }
 });
+
+
+test('小石川植物園：官方历史、收费与七项四语看点', () => {
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const spot=data.spots.find(s=>s.name.includes('（小石川植物園）'));
+  assert.ok(spot);
+  assert.match(spot.desc,/1684年/);
+  assert.match(spot.desc,/1877年/);
+  assert.ok(!spot.desc.includes('1648年'));
+  assert.match(spot.fee,/500円/);
+  assert.match(spot.dist,/白山駅 A1出口/);
+  assert.equal(spot.highlights.length,7);
+  for(const lang of ['ja','zh','en','ko']) {
+    assert.equal(spot.tips_i18n[lang].length,5);
+    for(const h of spot.highlights) {
+      assert.ok(h.name_i18n[lang] && h.desc_i18n[lang]);
+      assert.ok(h.sourceUrl.startsWith('https://'));
+    }
+  }
+});

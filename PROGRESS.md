@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-16 — 小石川植物園（PARTIAL）
+
+- 依据 https://koishikawa-bg.jp/overview/ 、https://koishikawa-bg.jp/overview/timeline/ 、https://koishikawa-bg.jp/overview/guide/ 、https://koishikawa-bg.jp/access/ 、https://koishikawa-bg.jp/ennai/ 及国指定文化财资料，修正1684年前身、1877年大学附属化、开放时间及400円旧价，四语四段介绍、7项结构化看点、5条参观提示；白山站A1约10分钟。500条现役仅此条事实变化，保留原路由、代表坐标及主图。原图目视为日本庭园池景及红白建筑，出处和授权待核；不新增看点图。OSM way 23061245 的完整节点因 API/DNS 不可用未取得，不补造园界。证据 `data/core/tourism_koishikawa_botanical_review_20261216.json`。三套数据及缓存63、七页指纹同步。隔离数据与四语字段校验通过，完整本地 Git 检出及正式 Node 全套测试、CI/CD、线上验收待完成。
+
 ## 2026-12-16 — 松崎大包堂（PARTIAL）
 
 - 荒川区见学体验指南、区无形文化财资料与东京都工艺介绍交叉核对：四语介绍、预约、木版画摺体验参考价1000日元／约30分钟、町屋站步行15分钟及营业时间冲突说明；保留 Shop 类型、原坐标及主图，改工艺/体验标签。原图实际目视为木版画作业，具体出处及授权未确认；无新增图片。证据 `data/core/tourism_matsuzaki_review_20261216.json`。现役500条，仅此条事实变动；商家268，官方推荐158→159，未核验300，访问备注112→113。补接上一批 Vidulus 与本批审计至既有历史回归，不修改历史快照及门禁。三套数据、缓存62和七页指纹同步。隔离数据、全商家计数、推荐历史计数与测试语法校验通过；完整本地 Git 检出及正式 Node 全套测试、CI/CD、线上浏览器待验。

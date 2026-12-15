@@ -1,0 +1,329 @@
+{
+  "base": "9457000daee448fca2f140163f6c0819fb45624f",
+  "reviewedAt": "2026-12-16",
+  "name": "東京大学大学院理学系研究科附属植物園（小石川植物園）",
+  "sources": [
+    "https://koishikawa-bg.jp/overview/",
+    "https://koishikawa-bg.jp/overview/timeline/",
+    "https://koishikawa-bg.jp/overview/guide/",
+    "https://koishikawa-bg.jp/access/",
+    "https://koishikawa-bg.jp/ennai/",
+    "https://koishikawa-bg.jp/ennai/glasshouse/",
+    "https://koishikawa-bg.jp/ennai/newton/",
+    "https://koishikawa-bg.jp/kaikainfo/",
+    "https://kunishitei.bunka.go.jp/heritage/detail/401/00003765",
+    "https://www.syougai.metro.tokyo.lg.jp/bunkazai/week/koishikawa/"
+  ],
+  "notes": [
+    "修正1648年为1684年前身，1877年附属化；去除过时400円提示。",
+    "原图实际目视为日本庭园池景及红白建筑，主题与园区相符；原作者及授权未确认，不将其重复用作看点图。",
+    "OSM way 23061245 已定位，但 API/DNS 不可用，未取得节点；保留原代表点（本馆附近），不补造面状边界。",
+    "保留原路由名称及标签，白山站官方交通参考，不改变车站索引算法。"
+  ],
+  "before": {
+    "name": "東京大学大学院理学系研究科附属植物園（小石川植物園）",
+    "coord": [
+      35.718566,
+      139.746446
+    ],
+    "dist": "茗荷谷駅 徒歩15分",
+    "desc": "東京大学理学系研究科附属の植物園。1648年開園の日本最古の植物園で、約4000種もの植物が集まる。",
+    "tags": [
+      "all",
+      "park",
+      "nature",
+      "history"
+    ],
+    "image": "../images/観光地/東京大学大学院理学系研究科附属植物園（小石川植物園）.jpg",
+    "bestTime": "昼",
+    "hours": "詳細は小石川植物園HP参照／月曜休",
+    "fee": "入園料 高校生以上 500円（小中学生150円）",
+    "tips": [
+      "1648年開園の日本最古。",
+      "約4000種の植物。",
+      "大人400円で入園可。"
+    ],
+    "name_i18n": {
+      "ja": "小石川植物園",
+      "zh": "小石川植物园",
+      "en": "Koishikawa Botanical Gardens",
+      "ko": "고이시카와 식물원"
+    },
+    "desc_i18n": {
+      "ja": "東京大学理学系研究科附属の植物園。1648年開園の日本最古の植物園で、約4000種もの植物が集まる。",
+      "zh": "东京大学理学系研究科附属植物园。1648年开园，是日本最古老的植物园，汇集约4000种植物。",
+      "en": "The University of Tokyo's Koishikawa Botanical Garden — Japan's oldest, opened in 1648, with some 4,000 species of plants.",
+      "ko": "도쿄대학 이학계 연구과 부속 고이시카와 식물원. 1648년 개원한 일본 최초의 식물원으로 약 4000종의 식물이 모여 있어요."
+    },
+    "hours_i18n": {
+      "ja": "詳細は小石川植物園HP参照／月曜休",
+      "zh": "详见小石川植物园官网／周一休息",
+      "en": "See Koishikawa Botanical Garden's website / Closed Mondays",
+      "ko": "자세한 내용은 고이시카와 식물원 공식 사이트 참조 / 월요일 휴무"
+    },
+    "fee_i18n": {
+      "ja": "入園料 高校生以上 500円（小中学生150円）",
+      "zh": "入园费 高中生以上500日元（中小学生150日元）",
+      "en": "Admission 500 JPY for high school+ (150 JPY elementary/junior)",
+      "ko": "입장료 고등학생 이상 500엔 (초중학생 150엔)"
+    },
+    "bestTime_i18n": {
+      "ja": "昼",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "1648年開園。",
+        "約4000種。",
+        "大人400円。"
+      ],
+      "zh": [
+        "1648年开园。",
+        "约4000种植物。",
+        "成人400日元。"
+      ],
+      "en": [
+        "Founded in 1648.",
+        "About 4000 species.",
+        "400 yen for adults."
+      ],
+      "ko": [
+        "1648년 개원.",
+        "약 4000종.",
+        "어른 400엔."
+      ]
+    },
+    "address": "東京都文京区白山3-7-1"
+  },
+  "after": {
+    "name": "東京大学大学院理学系研究科附属植物園（小石川植物園）",
+    "coord": [
+      35.718566,
+      139.746446
+    ],
+    "dist": "都営三田線 白山駅 A1出口 徒歩約10分",
+    "desc": "文京区白山にある東京大学大学院理学系研究科附属の植物園。日本最古の近代植物園として知られ、植物学の研究・教育と植物多様性の保全を担う現役の大学施設である。一般にも公開され、台地と低地に広がる樹林や庭園を散策しながら、植物学と医学の歴史を学ぶことができる。\n\nこの土地には1652年に館林藩の下屋敷（白山御殿）が設けられ、幼少期の徳川綱吉が暮らした。1684年に幕府が南薬園を移し、小石川御薬園が成立。1721年には徳川吉宗の時代に敷地全体へ拡張され、現在の園の原形となった。園内には養生所や青木昆陽による甘薯試作にゆかりのある遺構も残る。\n\n1877年の東京大学創設に伴って附属植物園となり、一般公開されてきた。イチョウやソテツの精子発見に関わる記念樹は日本の近代植物学の歩みを伝える。ニュートンのリンゴやメンデルのブドウなど、科学史に関係する植物も園内で保存されている。\n\n園内には分類標本園、薬園保存園、公開温室、日本庭園、ツバキ園、梅林などがあり、季節によって花や紅葉、樹木の姿が変わる。公開温室では東アジアや小笠原の植物、ラン科植物などを観察できる。2012年に国の名勝及び史跡に指定された。研究施設のため、立入制限区域や植物採集禁止などの利用規則を守って見学したい。",
+    "tags": [
+      "all",
+      "park",
+      "nature",
+      "history"
+    ],
+    "image": "../images/観光地/東京大学大学院理学系研究科附属植物園（小石川植物園）.jpg",
+    "bestTime": "昼",
+    "hours": "9:00～16:30（入園16:00まで）／月曜休（祝日・連休の場合は翌平日）、12/29～1/3休",
+    "fee": "高校生以上500円、小・中学生150円、6歳未満無料",
+    "tips": [
+      "白山駅A1出口約10分、茗荷谷駅1番出口・後楽園駅地上改札から各約15分。都営バス上60「白山2丁目（東大植物園前）」約3分。",
+      "年間パスポート2,500円（購入条件あり）。5月4日は無料。退園後の再入園は不可。",
+      "植物・落葉・種子などの採集、植栽区画への立入り、動植物の持ち込みは禁止。食事は可、ゴミは持ち帰り。",
+      "公開温室10:00～15:00、柴田記念館10:30～16:00。開花状況や臨時休止は公式サイトで確認。",
+      "園内には駐車場がない。正門脇に駐輪場あり。旧東京医学校本館の小石川分館から植物園へ直接入園できない。"
+    ],
+    "name_i18n": {
+      "ja": "小石川植物園",
+      "zh": "小石川植物园",
+      "en": "Koishikawa Botanical Gardens",
+      "ko": "고이시카와 식물원"
+    },
+    "desc_i18n": {
+      "ja": "文京区白山にある東京大学大学院理学系研究科附属の植物園。日本最古の近代植物園として知られ、植物学の研究・教育と植物多様性の保全を担う現役の大学施設である。一般にも公開され、台地と低地に広がる樹林や庭園を散策しながら、植物学と医学の歴史を学ぶことができる。\n\nこの土地には1652年に館林藩の下屋敷（白山御殿）が設けられ、幼少期の徳川綱吉が暮らした。1684年に幕府が南薬園を移し、小石川御薬園が成立。1721年には徳川吉宗の時代に敷地全体へ拡張され、現在の園の原形となった。園内には養生所や青木昆陽による甘薯試作にゆかりのある遺構も残る。\n\n1877年の東京大学創設に伴って附属植物園となり、一般公開されてきた。イチョウやソテツの精子発見に関わる記念樹は日本の近代植物学の歩みを伝える。ニュートンのリンゴやメンデルのブドウなど、科学史に関係する植物も園内で保存されている。\n\n園内には分類標本園、薬園保存園、公開温室、日本庭園、ツバキ園、梅林などがあり、季節によって花や紅葉、樹木の姿が変わる。公開温室では東アジアや小笠原の植物、ラン科植物などを観察できる。2012年に国の名勝及び史跡に指定された。研究施設のため、立入制限区域や植物採集禁止などの利用規則を守って見学したい。",
+      "zh": "位于文京区白山，是东京大学研究生院理学系研究科附属植物园，也是日本历史最悠久的近代植物园。作为仍在运行的大学研究与教育设施，承担植物学研究和植物多样性保护，并向公众开放。游客可沿高地与低地之间的林地和庭园散步，了解植物学及医学史。\n\n1652年这里建有馆林藩的别邸白山御殿，幼年德川纲吉曾居住于此。1684年幕府将南药园迁入，形成小石川御药园；1721年德川吉宗时期扩建至整个御殿用地，奠定现有园区格局。园内还保留与养生所及青木昆阳试种甘薯有关的遗迹。\n\n1877年东京大学创立后成为其附属植物园，并向公众开放。与银杏、苏铁精子发现有关的纪念树记录了日本近代植物学的发展；园内还保存牛顿苹果树、孟德尔葡萄等与科学史相关的植物。\n\n园区包括分类标本园、药园保存园、公开温室、日式庭园、山茶园及梅林等，四季植物景观各有特色。公开温室展示东亚、小笠原群岛及兰科等植物。2012年被指定为日本国家名胜及史迹。由于是研究设施，参观须遵守限制进入区域、禁止采集植物等规则。",
+      "en": "Located in Hakusan, Bunkyo, this botanical garden belongs to the University of Tokyo's Graduate School of Science. Japan's oldest modern botanical garden remains an active center for botanical research, education and plant diversity conservation. Its publicly accessible woodland and gardens offer opportunities to explore botanical and medical history.\n\nIn 1652 the site became the Hakusan residence of the Tatebayashi domain, where the young Tokugawa Tsunayoshi lived. The shogunate relocated its southern medicinal garden here in 1684, creating the Koishikawa medicinal garden. An expansion under Tokugawa Yoshimune in 1721 established much of its present layout. Remains associated with the former charitable clinic and Aoki Konyo's sweet potato cultivation experiments survive.\n\nIt became a university botanical garden in 1877 and has welcomed the public since. Historic ginkgo and cycad specimens associated with discoveries of motile sperm commemorate milestones in Japanese botany. Plants linked to scientific history include Newton's apple tree and Mendel's grapevine.\n\nVisitors can explore systematic collections, the medicinal garden, public glasshouses, the Japanese garden, camellias and plum trees. The glasshouses feature East Asian, Ogasawara and orchid collections. The garden was designated a national Place of Scenic Beauty and Historic Site in 2012. As an active research facility, it prohibits collecting specimens and entering restricted areas.",
+      "ko": "분쿄구 하쿠산에 있는 도쿄대학교 대학원 이학계 연구과 부속 식물원이다. 일본에서 가장 오래된 근대 식물원으로 식물학 연구·교육과 식물 다양성 보전을 담당하는 현역 대학 시설이다. 일반 공개 구역의 숲과 정원을 걸으며 식물학과 의학의 역사를 살펴볼 수 있다.\n\n1652년 다테바야시번의 별저인 하쿠산 고텐이 들어섰으며 어린 도쿠가와 쓰나요시가 이곳에 살았다. 1684년 막부의 남약원이 이전되어 고이시카와 약원이 되었고 1721년 도쿠가와 요시무네 시대에 전체 부지로 확대되었다. 양생소와 아오키 곤요의 고구마 시험 재배 관련 유적도 남아 있다.\n\n1877년 도쿄대학교 설립과 함께 부속 식물원이 되어 일반에 공개되었다. 은행나무와 소철의 정자 발견 관련 기념수는 일본 근대 식물학의 역사를 전한다. 뉴턴의 사과나무와 멘델의 포도나무 등 과학사 관련 식물도 보존한다.\n\n분류 표본원, 약원 보존원, 공개 온실, 일본 정원, 동백나무원, 매화나무 숲 등에서 계절별 경관을 즐길 수 있다. 온실에서는 동아시아와 오가사와라, 난초과 식물을 관찰할 수 있다. 2012년 국가 명승 및 사적으로 지정되었다. 연구 시설이므로 출입 제한 구역과 식물 채집 금지 등 관람 규칙을 지켜야 한다."
+    },
+    "hours_i18n": {
+      "ja": "9:00～16:30（入園16:00まで）／月曜休（祝日・連休の場合は翌平日）、12/29～1/3休",
+      "zh": "9:00–16:30（16:00停止入园）；周一休园（遇节假日或连休顺延至下一非节假日），12/29–1/3休园",
+      "en": "09:00–16:30 (last entry 16:00); closed Mondays (next non-holiday after a holiday period) and Dec 29–Jan 3",
+      "ko": "9:00~16:30(입장 16:00까지) / 월요일 휴원(공휴일·연휴 후 첫 평일), 12/29~1/3 휴원"
+    },
+    "fee_i18n": {
+      "ja": "高校生以上500円、小・中学生150円、6歳未満無料",
+      "zh": "高中生及以上500日元，中小学生150日元，未满6岁免费",
+      "en": "High school age and above ¥500; elementary and junior high ¥150; under six free",
+      "ko": "고등학생 이상 500엔, 초·중학생 150엔, 만 6세 미만 무료"
+    },
+    "bestTime_i18n": {
+      "ja": "昼",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "白山駅A1出口約10分、茗荷谷駅1番出口・後楽園駅地上改札から各約15分。都営バス上60「白山2丁目（東大植物園前）」約3分。",
+        "年間パスポート2,500円（購入条件あり）。5月4日は無料。退園後の再入園は不可。",
+        "植物・落葉・種子などの採集、植栽区画への立入り、動植物の持ち込みは禁止。食事は可、ゴミは持ち帰り。",
+        "公開温室10:00～15:00、柴田記念館10:30～16:00。開花状況や臨時休止は公式サイトで確認。",
+        "園内には駐車場がない。正門脇に駐輪場あり。旧東京医学校本館の小石川分館から植物園へ直接入園できない。"
+      ],
+      "zh": [
+        "白山站A1出口约10分钟，茗荷谷站1号出口及后乐园站地面检票口各约15分钟。都营巴士上60「白山2丁目（东大植物园前）」约3分钟。",
+        "年票2500日元（有购买条件），5月4日免费，出园后不可再次入园。",
+        "禁止采集植物、落叶、种子等，禁止进入栽培区或携带动植物入园。可用餐，垃圾须带走。",
+        "公开温室10:00–15:00，柴田纪念馆10:30–16:00。花期及临时关闭请查看官网。",
+        "园内无停车场，正门旁有自行车停车处。旧东京医学校本馆的小石川分馆不能直接进入植物园。"
+      ],
+      "en": [
+        "Hakusan A1 about 10 min; Myogadani Exit 1 and Korakuen ground-level ticket gate about 15 min each. Toei bus 上60 to Hakusan 2-chome, about 3 min on foot.",
+        "Annual pass ¥2,500 (eligibility conditions apply); free on May 4; no re-entry after leaving.",
+        "Do not collect plants, fallen leaves or seeds, enter planting beds or bring animals or plants. Food is permitted; take rubbish home.",
+        "Public glasshouses 10:00–15:00; Shibata Memorial Hall 10:30–16:00. Check official notices for flowering and temporary closures.",
+        "No car parking; bicycle parking beside the main gate. The Koishikawa museum annex does not provide direct entry to the garden."
+      ],
+      "ko": [
+        "하쿠산역 A1 약 10분, 묘가다니역 1번 출구·고라쿠엔역 지상 개찰구 각 약 15분. 도에이 버스 上60 하쿠산 2초메 정류장 약 3분.",
+        "연간 이용권 2,500엔(구매 조건 있음), 5월 4일 무료, 퇴장 후 재입장 불가.",
+        "식물·낙엽·씨앗 채집, 식재 구역 출입 및 동식물 반입 금지. 식사는 가능하며 쓰레기는 가져간다.",
+        "공개 온실 10:00~15:00, 시바타 기념관 10:30~16:00. 개화 및 임시 휴관은 공식 사이트 확인.",
+        "주차장 없음. 정문 옆 자전거 주차장 있음. 옛 도쿄 의학교 본관의 고이시카와 분관에서는 식물원에 직접 입장할 수 없다."
+      ]
+    },
+    "address": "東京都文京区白山3-7-1",
+    "highlights": [
+      {
+        "name": "公開温室",
+        "name_i18n": {
+          "ja": "公開温室",
+          "zh": "公开温室",
+          "en": "Public glasshouses",
+          "ko": "공개 온실"
+        },
+        "desc": "乾燥地の植物、有用植物、東アジア・小笠原の植物やラン科植物をテーマ別に展示。",
+        "desc_i18n": {
+          "ja": "乾燥地の植物、有用植物、東アジア・小笠原の植物やラン科植物をテーマ別に展示。",
+          "zh": "按主题展示干旱地区、有用植物、东亚及小笠原植物和兰科植物。",
+          "en": "Themed collections include dryland and useful plants, East Asian and Ogasawara flora, and orchids.",
+          "ko": "건조지·유용 식물, 동아시아·오가사와라 식물 및 난초과를 주제별로 전시한다."
+        },
+        "sourceUrl": "https://koishikawa-bg.jp/ennai/glasshouse/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16",
+        "hours": "10:00～15:00",
+        "hours_i18n": {
+          "ja": "10:00～15:00",
+          "zh": "10:00–15:00",
+          "en": "10:00–15:00",
+          "ko": "10:00~15:00"
+        }
+      },
+      {
+        "name": "日本庭園",
+        "name_i18n": {
+          "ja": "日本庭園",
+          "zh": "日式庭园",
+          "en": "Japanese garden",
+          "ko": "일본 정원"
+        },
+        "desc": "池と樹林が織りなす景観。旧東京医学校本館の建物を望むことができる。",
+        "desc_i18n": {
+          "ja": "池と樹林が織りなす景観。旧東京医学校本館の建物を望むことができる。",
+          "zh": "池塘与林地构成庭园景观，可远望旧东京医学校本馆建筑。",
+          "en": "A pond and wooded landscape with views of the former Tokyo Medical School building.",
+          "ko": "연못과 숲이 어우러진 정원으로 옛 도쿄 의학교 본관 건물을 바라볼 수 있다."
+        },
+        "sourceUrl": "https://kunishitei.bunka.go.jp/heritage/detail/401/00003765",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "ニュートンのリンゴ・メンデルのブドウ",
+        "name_i18n": {
+          "ja": "ニュートンのリンゴ・メンデルのブドウ",
+          "zh": "牛顿苹果树与孟德尔葡萄",
+          "en": "Newton's apple and Mendel's grapevine",
+          "ko": "뉴턴의 사과나무와 멘델의 포도나무"
+        },
+        "desc": "科学史にゆかりのある植物を観察できる。リンゴの結実は季節による。",
+        "desc_i18n": {
+          "ja": "科学史にゆかりのある植物を観察できる。リンゴの結実は季節による。",
+          "zh": "观察与科学史相关的植物，苹果是否结果取决于季节。",
+          "en": "See plants associated with the history of science; fruit depends on the season.",
+          "ko": "과학사와 관련된 식물을 관찰할 수 있으며 사과 열매는 계절에 따라 달라진다."
+        },
+        "sourceUrl": "https://koishikawa-bg.jp/ennai/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "精子発見のイチョウ・ソテツ",
+        "name_i18n": {
+          "ja": "精子発見のイチョウ・ソテツ",
+          "zh": "精子发现纪念银杏与苏铁",
+          "en": "Historic ginkgo and cycad",
+          "ko": "정자 발견 관련 은행나무와 소철"
+        },
+        "desc": "日本の近代植物学における重要な発見を伝える記念樹。",
+        "desc_i18n": {
+          "ja": "日本の近代植物学における重要な発見を伝える記念樹。",
+          "zh": "纪念日本近代植物学重要发现的树木。",
+          "en": "Historic specimens commemorating important discoveries in modern Japanese botany.",
+          "ko": "일본 근대 식물학의 중요한 발견을 기리는 기념수."
+        },
+        "sourceUrl": "https://koishikawa-bg.jp/ennai/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "薬園保存園・分類標本園",
+        "name_i18n": {
+          "ja": "薬園保存園・分類標本園",
+          "zh": "药园保存园与分类标本园",
+          "en": "Medicinal and systematic collections",
+          "ko": "약원 보존원과 분류 표본원"
+        },
+        "desc": "薬用植物と分類学に基づく植栽を観察できる。区画内には入らないこと。",
+        "desc_i18n": {
+          "ja": "薬用植物と分類学に基づく植栽を観察できる。区画内には入らないこと。",
+          "zh": "观察药用植物及按分类学布置的植栽，不得进入栽培区。",
+          "en": "Observe medicinal plants and systematic collections without stepping into planting beds.",
+          "ko": "약용 식물과 분류학에 따른 식재를 관찰하되 구획 안에는 들어가지 않는다."
+        },
+        "sourceUrl": "https://koishikawa-bg.jp/ennai/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "小石川養生所の井戸・甘薯試作跡",
+        "name_i18n": {
+          "ja": "小石川養生所の井戸・甘薯試作跡",
+          "zh": "小石川养生所水井及甘薯试种遗迹",
+          "en": "Clinic well and sweet potato trial site",
+          "ko": "고이시카와 양생소 우물과 고구마 시험 재배지"
+        },
+        "desc": "江戸時代の医療と薬園の利用を伝える歴史的な遺構。",
+        "desc_i18n": {
+          "ja": "江戸時代の医療と薬園の利用を伝える歴史的な遺構。",
+          "zh": "反映江户时代医疗及药园用途的历史遗迹。",
+          "en": "Historic remains illustrating Edo-period medicine and the use of the medicinal garden.",
+          "ko": "에도 시대 의료와 약원의 이용 역사를 전하는 유적."
+        },
+        "sourceUrl": "https://koishikawa-bg.jp/overview/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "ツバキ園・梅林・イロハモミジ並木",
+        "name_i18n": {
+          "ja": "ツバキ園・梅林・イロハモミジ並木",
+          "zh": "山茶园、梅林及红叶枫道",
+          "en": "Camellias, plum grove and maple avenue",
+          "ko": "동백나무원·매화나무 숲·단풍나무 길"
+        },
+        "desc": "季節によって花や紅葉を楽しめる。開花・紅葉情報は公式発表を確認。",
+        "desc_i18n": {
+          "ja": "季節によって花や紅葉を楽しめる。開花・紅葉情報は公式発表を確認。",
+          "zh": "随季节欣赏花卉和红叶，实际花期与红叶情况请查看官网。",
+          "en": "Seasonal flowers and autumn foliage; consult the garden's current reports.",
+          "ko": "계절별 꽃과 단풍을 즐길 수 있으며 실제 상황은 공식 안내를 확인한다."
+        },
+        "sourceUrl": "https://koishikawa-bg.jp/kaikainfo/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      }
+    ]
+  }
+}
