@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-16 — 上野動物園园区范围修正（PARTIAL）
+
+- 用户明确要求园区面状范围而非三个入口点。由独立只读 Actions https://github.com/biubiu52011/pixel-tetsudo/actions/runs/49596240441 获取 OSM relation 21311152 的东园 way 1065775337 v13（91节点）和西园 way 1065775338 v13（78节点）完整轮廓；MultiPolygon 两闭合外环，校验无自交，面积约 147034 m²，ODbL 出典入库。三套数据只修改该条 geometry/geometrySource，保留四语介绍、交通及其他字段。原提交 CI/CD 已通过；本次正式 CI/CD 与浏览器目视仍待验。
+
 ## 2026-12-16 — 上野動物園介绍与入口地图补全（PARTIAL）
 
 - 四语五段介绍、票价、开放时间、七项见所、三入口交通；参考 https://www.tokyo-zoo.net/ueno/about/ 、https://www.tokyo-zoo.net/ueno/visitor-info/access/ 、https://www.tokyo-zoo.net/ueno/visitor-info/tickets/ 、https://www.tokyo-zoo.net/ueno/panda/history/index.html 。三套数据同步，仅修改该条。正门代表坐标，官方三入口 MultiPoint；不作为园区边界，OSM 边界待核验。图片目视和 CI/CD 及线上验收待完成。
