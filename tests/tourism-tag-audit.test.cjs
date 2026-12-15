@@ -576,16 +576,6 @@ test('商业街、寺院和观光设施的语义标签修复且页面类型不�
     "spot"
   ],
   [
-    "ペンギンのいるBAR　池袋",
-    [
-      "all",
-      "bar",
-      "drink",
-      "food"
-    ],
-    "shop"
-  ],
-  [
     "Les Grands Arbres(レ・グラン・ザルブル)",
     [
       "all",

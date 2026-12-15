@@ -253,12 +253,12 @@ test('recommendations and practical visit notes are separate and generated snaps
       }
     }
   }
-  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 366,
-    '366 product records retain image references after retiring Penguin Bar Ikebukuro');
+  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 363,
+    '363 product records retain image references after removing three Kome to Circus storefront placeholders');
   assert.equal(removedIllustrationCount, 4);
   assert.equal(removedIllustrations.size, 0);
-  assert.equal(textOnlyProductCount, 28, 'reviewed items without images retain their source evidence');
-  assert.equal(sourceBackedCount, 91, 'reviewed menu entries retain their official-source records');
+  assert.equal(textOnlyProductCount, 32, 'reviewed items without images retain their source evidence');
+  assert.equal(sourceBackedCount, 95, 'reviewed menu entries retain their official-source records');
   assert.equal(productPhotoCount, 73, '保留审计后仍有独立照片的 73 条菜品');
   const migration = JSON.parse(source('data/core/tourism_content_cleanup_batch04.json'));
   assert.equal(migration.changes.length, 715, 'all remaining historical notes archived');
@@ -986,5 +986,23 @@ test('Viet Shop legacy route retains current VIET MART localized identity withou
     const html = renderShop(spot,lang);
     assert.match(html, /article-content--shop/);
     assert.doesNotMatch(html, /class="dp-dish-price"|class="dp-hero-img"/);
+  }
+});
+
+
+test('Kome to Circus shop uses sourced cooked dishes and flags inconsistent opening hours', () => {
+  const spot=JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name==='獣肉酒家　米とサーカス');
+  const sandbox={window:{}};execute('js/tourism-type.js',sandbox);
+  assert.equal(sandbox.window.TourismType.getSpotType(spot),'shop');
+  assert.equal(typeof spot.hours,'string');
+  assert.match(spot.hours,/要確認/);
+  assert.deepEqual(spot.menu.map(m=>m.price),['1,680円','2,280円','1,480円','680円']);
+  assert.ok(spot.menu.every(m=>m.sourceType==='official'&&!m.cover&&!m.img));
+  for(const lang of ['ja','zh','en','ko']){
+    const html=renderShop(spot,lang);
+    assert.match(html,/article-content--shop/);
+    for(const m of spot.menu_i18n)assert.ok(html.includes(m[lang]));
+    assert.equal((html.match(/class="dp-dish-price"/g)||[]).length,4);
+    assert.doesNotMatch(html,/class="dp-dish-img"/);
   }
 });

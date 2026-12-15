@@ -18706,20 +18706,15 @@
         35.714111,
         139.704561
       ],
-      "dist": "東西線 高田馬場駅 徒歩3分",
-      "desc": "高田馬場で鹿・熊・馬・猪・ワニなど世界の獣肉が揃う話題店。焼肉やしゃぶしゃぶで楽しむ。",
+      "dist": "JR・東京メトロ・西武線 高田馬場駅から徒歩1分",
+      "desc": "高田馬場駅近くの一軒家を改装したジビエ居酒屋。鹿や猪などの肉料理や昆虫料理を扱う。2026年秋冬は肉とスープを選ぶ獣鍋を提供（季節限定・入荷状況による）。夕方以降は原則1ドリンクとお通しが必要で、コースにより例外あり。昆虫料理は甲殻類・魚介類アレルギーのある方は控えること。料理は十分に加熱して食べたい。",
       "tags": [
         "all",
         "food"
       ],
       "image": "../images/観光地/獣肉酒家 米とサーカス.jpg",
-      "hours": {
-        "ja": "月～木・日 17:00～翌1:00／金土祝前 17:00～翌5:00(LO4:30)（無休）",
-        "zh": "周一～四・日 17:00–翌1:00／金土祝前 17:00–翌5:00(LO4:30)（无休）",
-        "en": "Mon–Thu & Sun 17:00–1:00 / Fri–Sat & eve-of-hol 17:00–5:00 (LO4:30) (open daily)",
-        "ko": "월~목·일 17:00~익일1:00/금토공휴전 17:00~익일5:00 (LO4:30) (연중무휴)"
-      },
-      "fee": "飲放コース 3,980円〜",
+      "hours": "火17:00～22:30／土日祝12:00～15:00・16:00～22:30／月水木金は22:30まで（昼営業・開店時刻は掲載情報に差があり要確認）",
+      "fee": "夕食予算3,000～3,999円（掲載目安・別途注文条件あり）",
       "name_i18n": {
         "ja": "獣肉酒家　米とサーカス",
         "zh": "兽肉酒家 米与马戏团",
@@ -18727,64 +18722,81 @@
         "ko": "수육주가 케메토 서커스"
       },
       "desc_i18n": {
-        "ja": "高田馬場で鹿・熊・馬・猪・ワニなど世界の獣肉が揃う話題店。焼肉やしゃぶしゃぶで楽しむ。",
-        "zh": "高田马场汇集鹿、熊、马、猪、鳄鱼等世界野味的话题店，以烧肉涮涮锅享用。",
-        "en": "A talked-about Takadanobaba spot with exotic meats—venison, bear, horse, boar, crocodile—enjoyed as yakiniku or shabu-shabu.",
-        "ko": "다카다노바바에서 사슴·곰·말·멧돼지·악어 등 세계 야생고기가 모인 화제집. 야키니쿠나 샤브샤브로 즐긴다."
+        "ja": "高田馬場駅近くの一軒家を改装したジビエ居酒屋。鹿や猪などの肉料理や昆虫料理を扱う。2026年秋冬は肉とスープを選ぶ獣鍋を提供（季節限定・入荷状況による）。夕方以降は原則1ドリンクとお通しが必要で、コースにより例外あり。昆虫料理は甲殻類・魚介類アレルギーのある方は控えること。料理は十分に加熱して食べたい。",
+        "zh": "高田马场站附近由独栋住宅改造的野味居酒屋，提供鹿肉、野猪肉等料理及昆虫料理。2026年秋冬推出可选择肉类与汤底的野味锅（季节限定，视到货情况）。晚间原则上须点一份饮品并收取餐前小菜费用，部分套餐除外。甲壳类或海鲜过敏者应避免昆虫料理；肉类应充分加热食用。",
+        "en": "A game-meat izakaya in a converted house near Takadanobaba Station, serving venison, boar and other dishes as well as insect cuisine. Its autumn–winter 2026 hot pot offers a choice of meats and broth, subject to seasonal supply. Evening guests generally need to order a drink and pay for an appetizer, with course exceptions. People allergic to crustaceans or seafood should avoid insect dishes; eat meat thoroughly cooked.",
+        "ko": "다카다노바바역 인근 단독주택을 개조한 지비에 이자카야. 사슴·멧돼지 등 고기 요리와 곤충 요리를 취급한다. 2026년 가을·겨울에는 고기와 육수를 선택하는 전골을 제공한다(계절 한정·입고 상황에 따라 변동). 저녁에는 원칙적으로 음료 1잔 주문 및 기본 안주 요금이 필요하며 일부 코스는 예외다. 갑각류·해산물 알레르기가 있으면 곤충 요리를 피하고 고기는 충분히 익혀 먹을 것."
       },
       "hours_i18n": {
-        "ja": "月～木・日 17:00～翌1:00／金土祝前 17:00～翌5:00(LO4:30)（無休）",
-        "zh": "周一～四・日 17:00–翌1:00／金土祝前 17:00–翌5:00(LO4:30)（无休）",
-        "en": "Mon–Thu & Sun 17:00–1:00 / Fri–Sat & eve-of-hol 17:00–5:00 (LO4:30) (open daily)",
-        "ko": "월~목·일 17:00~익일1:00/금토공휴전 17:00~익일5:00 (LO4:30) (연중무휴)"
+        "ja": "火17:00～22:30／土日祝12:00～15:00・16:00～22:30／月水木金は22:30まで（昼営業・開店時刻は掲載情報に差があり要確認）",
+        "zh": "周二17:00–22:30／周末及节假日12:00–15:00、16:00–22:30／周一、三、四、五营业至22:30（午市及开门时间资料不一致，请确认）",
+        "en": "Tue 17:00–22:30; weekends/holidays 12:00–15:00 and 16:00–22:30; Mon/Wed/Thu/Fri until 22:30 (published lunch/opening times differ; confirm)",
+        "ko": "화 17:00~22:30／주말·공휴일 12:00~15:00 및 16:00~22:30／월·수·목·금 22:30까지(점심·개점 시간 정보가 달라 확인 필요)"
       },
       "fee_i18n": {
-        "ja": "飲放コース 3,980円〜",
-        "zh": "畅饮套餐 3,980日元起",
-        "en": "All-you-can-drink course from ¥3,980",
-        "ko": "음료 무제한 코스 3,980엔~"
+        "ja": "夕食予算3,000～3,999円（掲載目安・別途注文条件あり）",
+        "zh": "晚餐参考预算3,000～3,999日元（另有点单条件）",
+        "en": "Published dinner budget ¥3,000–3,999; ordering conditions apply",
+        "ko": "저녁 참고 예산 3,000~3,999엔(별도 주문 조건 있음)"
       },
       "address": "東京都新宿区高田馬場2-19-8",
       "menu": [
         {
-          "item": "牛すじ煮込み（期間限定）",
-          "price": "1,380円",
-          "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
-          "coverRole": "shop"
+          "item": "鹿のシンプル塩焼き",
+          "price": "1,680円",
+          "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13124219/dtlmenu/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
         },
         {
-          "item": "トリを詰めたトリ（ハーフ）",
-          "price": "2,980円",
-          "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
-          "coverRole": "shop"
+          "item": "猪のシンプル塩焼き",
+          "price": "2,280円",
+          "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13124219/dtlmenu/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
         },
         {
-          "item": "飲み放題コース",
-          "price": "3,980円〜",
-          "cover": "../images/観光地/獣肉酒家 米とサーカス.jpg",
-          "coverRole": "shop"
+          "item": "ウサギのから揚げ",
+          "price": "1,480円",
+          "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13124219/dtlmenu/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "サボテン",
+          "price": "680円",
+          "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13124219/dtlmenu/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
         }
       ],
       "menu_i18n": [
         {
-          "ja": "牛すじ煮込み（期間限定）",
-          "zh": "炖牛筋（期间限定）",
-          "en": "Simmered beef tendon (limited)",
-          "ko": "소힘줄 조림(기간한정)"
+          "ja": "鹿のシンプル塩焼き",
+          "zh": "盐烤鹿肉",
+          "en": "Salt-grilled venison",
+          "ko": "사슴고기 소금구이"
         },
         {
-          "ja": "トリを詰めたトリ（ハーフ）",
-          "zh": "鸡中酿鸡（半份）",
-          "en": "Chicken stuffed with chicken (half)",
-          "ko": "닭 속 닭(하프)"
+          "ja": "猪のシンプル塩焼き",
+          "zh": "盐烤野猪肉",
+          "en": "Salt-grilled boar",
+          "ko": "멧돼지고기 소금구이"
         },
         {
-          "ja": "飲み放題コース",
-          "zh": "畅饮套餐",
-          "en": "All-you-can-drink course",
-          "ko": "음료 무제한 코스"
+          "ja": "ウサギのから揚げ",
+          "zh": "炸兔肉",
+          "en": "Fried rabbit",
+          "ko": "토끼고기 튀김"
+        },
+        {
+          "ja": "サボテン",
+          "zh": "仙人掌料理",
+          "en": "Cactus dish",
+          "ko": "선인장 요리"
         }
-      ]
+      ],
+      "tourismType": "shop"
     },
     {
       "name": "小川広場",
