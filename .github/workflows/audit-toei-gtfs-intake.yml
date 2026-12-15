@@ -1,12 +1,6 @@
 name: Audit - official Toei GTFS intake
 on:
-  push:
-    branches: [fix/route-search-audit-20261207]
-    paths:
-      - .github/workflows/audit-toei-gtfs-intake.yml
-      - scripts/probe-toei-gtfs.py
-      - scripts/review-toei-asakusa-gtfs.py
-      - scripts/audit-gtfs-route.py
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

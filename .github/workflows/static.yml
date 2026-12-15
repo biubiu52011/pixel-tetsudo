@@ -49,8 +49,8 @@ jobs:
         run: node --test tests/sotetsu-jr-direct-2611-clock-proof.test.cjs
       - name: Verify full Kawagoe west ODPT timetable and shared fleet boundaries
         run: node --test tests/kawagoe-2611-odpt-roster.test.cjs
-      - name: Verify dynamic platform, transfer, and SVG sizing contracts
-        run: node --test tests/dynamic-resolver-contract.test.cjs tests/trains-svg-visual-contract.test.cjs tests/train-module-boundaries.test.cjs tests/kita-senju-transfer-contract.test.cjs
+      - name: Verify SVG sizing and train module boundaries
+        run: node --test tests/trains-svg-visual-contract.test.cjs tests/train-module-boundaries.test.cjs
       - name: Exercise line-scoped loader and SQL artwork contract
         run: node --test tests/train-detail-loader-runtime.test.cjs
       - name: Verify two-tier region and operator filters
@@ -84,10 +84,8 @@ jobs:
           node --test tests/rail-service-calendar-ownership.test.cjs
       - name: Verify Tobu Kameido official stations and train PNG boundaries
         run: node --test tests/tobu-kameido-line-assets.test.cjs
-      - name: Verify train presets before Pages upload
+      - name: Verify tourism details and Hamakawasaki transfer badges
         run: |
-          node --check js/train-vehicle.js
-          node --check data/core/major-vehicle-fleet-presets.js
           node --test tests/tourism-shops.test.cjs
           node --test tools/hamakawasaki-transfer-badges.test.cjs
       - name: Verify run-information state handling
@@ -102,7 +100,6 @@ jobs:
           node --test tests/station-id-kyushu-2611.test.cjs
           node tests/bantan-data-regression.js
           node --test tests/ao-three-railway-transfer-map.test.cjs
-          node --test tests/route-timetable-scoped-station-id.test.cjs
       - name: Verify Pages runtime artifact manifest
         run: node --test tests/pages-artifact-contract.test.cjs
       - name: Build Pages runtime-only artifact

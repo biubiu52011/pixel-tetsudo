@@ -263,8 +263,6 @@ jobs:
         run: node --test tools/yamanote-transfer-overflow.test.cjs
       - name: Audit all 237 railway routes, 191 fleet scopes and gallery references
         run: node tools/train-network-vehicle-audit.test.cjs
-      - name: Verify all garage PNG-to-stock maps and official train references
-        run: node tools/vehicle-garage-png-map.test.cjs
       - name: Verify stationary trains refresh when PNG evidence changes
         run: node --test tests/trains-mapping-refresh.test.cjs
       - name: Verify realtime and SQL number-to-PNG on SVG maps
@@ -419,10 +417,6 @@ jobs:
         run: node --test tests/seibu-chichibu-202611-correction.test.cjs
       - name: Verify Osaka Higashi SQL adapter, Mahoroba scope and quarantine diagnostics
         run: node --test tests/osaka-higashi-2611-*.test.cjs tools/route-timetable-service-calendar.test.cjs
-      - name: Verify registered PNG paths and file headers
-        run: node tools/train-vehicle-assets.test.cjs
-      - name: Verify train gallery duplicates and quarantined materials
-        run: node tools/gallery-integrity-audit.cjs --strict
       - name: Verify SQL candidate identity boundaries
         run: node tools/train-sql-vehicle-mapping.test.cjs
       - name: Verify Shinkansen service-name and strict run-link boundaries

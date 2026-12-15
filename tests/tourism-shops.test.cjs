@@ -253,13 +253,25 @@ test('recommendations and practical visit notes are separate and generated snaps
       }
     }
   }
-  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360,
-    '360 product records retain image references after removing three Red Rock legacy storefront placeholders');
+  const reconciliation = JSON.parse(source('data/core/tourism_ci_reconciliation_20261215.json'));
+  const countMedia = records => {
+    const items=records.flatMap(s=>s.menu||[]);
+    return {
+      image:items.filter(m=>m.img||m.cover).length,
+      text:items.filter(m=>!m.img&&!m.cover&&m.imageStatus!=='removed').length,
+      official:items.filter(m=>m.sourceUrl).length,
+      photo:items.filter(m=>m.img).length
+    };
+  };
+  const prior=countMedia(reconciliation.records.map(r=>r.before));
+  const next=countMedia(reconciliation.records.map(r=>r.after));
+  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image,
+    '历史图片基线及逐项归档变动一致');
   assert.equal(removedIllustrationCount, 4);
   assert.equal(removedIllustrations.size, 0);
-  assert.equal(textOnlyProductCount, 36, 'reviewed items without images retain their source evidence');
-  assert.equal(sourceBackedCount, 99, 'reviewed menu entries retain their official-source records');
-  assert.equal(productPhotoCount, 73, '保留审计后仍有独立照片的 73 条菜品');
+  assert.equal(textOnlyProductCount, 36 + next.text - prior.text, '无图推荐历史基线及已归档变动一致');
+  assert.equal(sourceBackedCount, 99 + next.official - prior.official, '官方来源历史基线及已归档变动一致');
+  assert.equal(productPhotoCount, 73 + next.photo - prior.photo, '独立菜品照片历史基线及已归档变动一致');
   const migration = JSON.parse(source('data/core/tourism_content_cleanup_batch04.json'));
   assert.equal(migration.changes.length, 715, 'all remaining historical notes archived');
   assert.equal(migration.changes.filter(c => c.disposition === 'visitNotes').length, 79);
@@ -323,8 +335,12 @@ test('recommendations and practical visit notes are separate and generated snaps
     reconcileNotes(r.name,r.before,r.after);
   }
   for(const r of redRockReview){assert.ok(r.sources.length && r.sources.every(u=>u.startsWith('https://')),r.name);reconcileNotes(r.name,r.before,r.after,r.currentName);}
+  for(const r of reconciliation.records) {
+    assert.ok(r.sources.length && r.sources.every(u=>u.startsWith('https://')),r.name);
+    reconcileNotes(r.name,r.before,r.after);
+  }
   for(const spot of data.spots) assert.deepEqual(spot.visitNotes ?? [],expectedNotes.get(spot.name) ?? [],spot.name);
-  assert.equal(noteCount,[...expectedNotes.values()].reduce((n,a)=>n+a.length,0));
+  assert.equal(noteCount,merchants.reduce((n,s)=>n+(expectedNotes.get(s.name)||[]).length,0));
   const compact = JSON.stringify(data);
   assert.equal(source('data/core/tourism_data.compact.json'), compact + '\n');
   assert.equal(

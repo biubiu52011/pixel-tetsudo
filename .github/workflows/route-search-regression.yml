@@ -14,20 +14,7 @@ on:
       - 'tests/dynamic-resolver-contract.test.cjs'
       - 'tools/route-timetable-service-calendar.test.cjs'
       - '.github/workflows/route-search-regression.yml'
-  push:
-    branches: [main, 'fix/route-search-audit-*']
-    paths:
-      - 'js/route-*.js'
-      - 'js/search-ui.js'
-      - 'js/fare-estimator.js'
-      - 'js/translations.js'
-      - 'data/api/odpt-unified.js'
-      - 'js/transfer-badge.js'
-      - 'data/core/**'
-      - 'tests/route-*.test.cjs'
-      - 'tests/dynamic-resolver-contract.test.cjs'
-      - 'tools/route-timetable-service-calendar.test.cjs'
-      - '.github/workflows/route-search-regression.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

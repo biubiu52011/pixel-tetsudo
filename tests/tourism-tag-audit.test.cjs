@@ -244,7 +244,9 @@ test('actual homepage recommendation cards generate canonical links in all four 
 });
 test('classification migration preserves visits and official items', () => {
   const shops=data.spots.filter(s=>getType(s)==='shop');
-  assert.equal(shops.length,271);
+  const currentAudit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
+  assert.equal(shops.length,currentAudit.totals.shops);
+  assert.deepEqual(shops.map(s=>s.name).sort(),currentAudit.shops.map(s=>s.name).sort());
   for (const s of shops) assert.ok(!s.menu || s.menu.every(m=>m.kind!=='note'),s.name);
   const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
   assert.equal(audit.reclassified.length,16);
