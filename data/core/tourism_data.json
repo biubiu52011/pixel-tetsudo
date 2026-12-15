@@ -12123,11 +12123,11 @@
     {
       "name": "東京大仏（乗蓮寺）",
       "coord": [
-        35.7509,
-        139.6958
+        35.782055,
+        139.644631
       ],
-      "dist": "8 min walk",
-      "desc": "室町時代に創建された浄土宗の乗蓮寺。阿弥陀如来を本尊とし、境内には青銅製の東京大仏がある。",
+      "dist": "都営三田線 西高島平駅 徒歩約20分／東武東上線 下赤塚駅 徒歩約25分",
+      "desc": "板橋区赤塚の乗蓮寺は室町時代に創建された浄土宗の寺院で、1971年に仲宿から現在地へ移転した。東京大仏は戦災や震災の悲劇が繰り返されないことを願い1977年に建立された青銅製の阿弥陀如来坐像。台座を含む高さは約13メートル、重さ約32トンで、板橋十景の一つ。",
       "tags": [
         "all",
         "shrine",
@@ -12135,10 +12135,12 @@
         "landmark"
       ],
       "bestTime": "昼間",
-      "hours": "9:00～17:00",
+      "hours": "9:00～16:00（最終入門15:45）",
       "fee": "無料",
       "tips": [
-        "東京大仏は青銅製で重さ約32トン。板橋十景の一つに選ばれている。"
+        "東京大仏は1977年建立の青銅製阿弥陀如来坐像。",
+        "西高島平駅から徒歩約20分、下赤塚駅から徒歩約25分。",
+        "最終入門15:45、完全閉門16:00。年末年始などは寺院公式サイトで確認。"
       ],
       "name_i18n": {
         "ja": "東京大仏（乗蓮寺）",
@@ -12147,16 +12149,16 @@
         "ko": "도쿄 대불（조렌지）"
       },
       "desc_i18n": {
-        "ja": "室町時代に創建された浄土宗の乗蓮寺。阿弥陀如来を本尊とし、境内には青銅製の東京大仏がある。",
-        "zh": "室町时代创建的净土宗乘莲寺，以阿弥陀如来为本尊，境内设有青铜东京大佛。",
-        "en": "Jorenji is a Jodo Buddhist temple founded in the Muromachi period, dedicated to Amida Buddha and home to the bronze Tokyo Daibutsu.",
-        "ko": "무로마치 시대에 창건된 정토종 조렌지는 아미타여래를 본존으로 모시며 경내에 청동 도쿄 대불이 있다."
+        "ja": "板橋区赤塚の乗蓮寺は室町時代に創建された浄土宗の寺院で、1971年に仲宿から現在地へ移転した。東京大仏は戦災や震災の悲劇が繰り返されないことを願い1977年に建立された青銅製の阿弥陀如来坐像。台座を含む高さは約13メートル、重さ約32トンで、板橋十景の一つ。",
+        "zh": "位于板桥区赤冢的乘莲寺是室町时代创建的净土宗寺院，1971年由仲宿迁至现址。东京大佛是1977年为祈愿战争和地震灾难不再重演而建造的青铜阿弥陀如来坐像，含基座高约13米、重约32吨，入选板桥十景。",
+        "en": "Jorenji is a Jodo Buddhist temple in Akatsuka, Itabashi, founded in the Muromachi period and relocated from Nakajuku in 1971. Its bronze seated Amida Buddha was erected in 1977 in the hope that the tragedies of war and earthquakes would not recur. Including its base it is about 13 metres high, weighs about 32 tonnes and is one of Itabashi’s ten scenic sites.",
+        "ko": "이타바시구 아카쓰카의 조렌지는 무로마치 시대에 창건된 정토종 사찰로 1971년 나카주쿠에서 현재 위치로 이전했다. 전쟁과 지진의 비극이 되풀이되지 않기를 바라며 1977년에 조성한 청동 아미타여래 좌상인 도쿄 대불은 받침대를 포함해 높이 약 13m, 무게 약 32톤이며 이타바시 10경 중 하나다."
       },
       "hours_i18n": {
-        "ja": "9:00～17:00",
-        "zh": "9:00～17:00",
-        "en": "9:00–17:00",
-        "ko": "9:00~17:00"
+        "ja": "9:00～16:00（最終入門15:45）",
+        "zh": "9:00～16:00（最晚15:45入内）",
+        "en": "9:00–16:00 (last entry 15:45)",
+        "ko": "9:00~16:00 (마지막 입장 15:45)"
       },
       "fee_i18n": {
         "ja": "無料",
@@ -12172,16 +12174,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "東京大仏は青銅製で重さ約32トン。板橋十景の一つに選ばれている。"
+          "東京大仏は1977年建立の青銅製阿弥陀如来坐像。",
+          "西高島平駅から徒歩約20分、下赤塚駅から徒歩約25分。",
+          "最終入門15:45、完全閉門16:00。年末年始などは寺院公式サイトで確認。"
         ],
         "zh": [
-          "东京大佛为青铜铸造，重约32吨，入选板桥十景。"
+          "东京大佛是1977年建成的青铜阿弥陀如来坐像。",
+          "从西高岛平站步行约20分钟，从下赤冢站步行约25分钟。",
+          "最晚15:45入内，16:00完全关门；年末年初等特殊安排请查询寺院官网。"
         ],
         "en": [
-          "The bronze Tokyo Daibutsu weighs about 32 tonnes and is one of Itabashi's ten scenic sites."
+          "The Tokyo Daibutsu is a bronze seated Amida Buddha erected in 1977.",
+          "Allow about 20 minutes on foot from Nishi-takashimadaira or 25 minutes from Shimo-akatsuka Station.",
+          "Last entry is 15:45; gates close at 16:00. Check the temple website for special arrangements, including New Year."
         ],
         "ko": [
-          "청동 도쿄 대불은 약 32톤이며 이타바시 10경 중 하나다."
+          "도쿄 대불은 1977년에 조성한 청동 아미타여래 좌상이다.",
+          "니시타카시마다이라역에서 도보 약 20분, 시모아카쓰카역에서 약 25분.",
+          "마지막 입장은 15:45이며 16:00에 완전히 문을 닫는다. 연말연시 등 특별 일정은 사찰 공식 사이트에서 확인한다."
         ]
       },
       "image": "../images/観光地/東京大仏（乗蓮寺）.jpg",

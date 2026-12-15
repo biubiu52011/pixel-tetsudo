@@ -105,3 +105,20 @@ test('景点基本信息在介绍和指南之前，缺失时不显示空栏目',
     assert.ok(!render({ name: 'test', desc: '説明', tips: ['予約'] }).includes(heading('detail.basic_info')));
   }
 });
+
+
+test('东京大佛使用赤塚真实坐标，池袋周边不再误收录', () => {
+  const data = JSON.parse(read('data/core/tourism_data.json'));
+  const rail = JSON.parse(read('data/core/railway_data.json'));
+  const spot = data.spots.find(s => s.name === '東京大仏（乗蓮寺）');
+  assert.deepEqual(spot.coord, [35.782055, 139.644631]);
+  const window = { TOURISM_SPOTS: data.spots, STATION_COORDS: Object.fromEntries(Object.entries(rail.stations).map(([k,v]) => [k,[v.lat,v.lng]])), STATION_EXITS: data.station_exits || {}, addEventListener() {} };
+  vm.runInNewContext(read('js/tourism-proximity.js'), {window});
+  const contains = id => window.TourismProximity.getNearbySpotsByStation(id,{radius:3000,limit:10000}).some(r => r.spot.name === spot.name);
+  assert.equal(contains('Ikebukuro'), false);
+  for (const id of ['Nishi-Takashimadaira','Shimo-Akatsuka','Chikatetsu-Akatsuka']) assert.equal(contains(id), true);
+  for (const lang of ['ja','zh','en','ko']) {
+    const html = setup(lang).render(spot);
+    assert.ok(html.includes('15:45') && html.includes('1977') && html.includes('guide-list'));
+  }
+});

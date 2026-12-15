@@ -22,6 +22,8 @@
 
 ## 2026-12-15 — 观光详情与列表信息治理（PARTIAL）
 
+- 2026-12-15 東京大仏（乗蓮寺）：依据板桥区 https://www.city.itabashi.tokyo.jp/bunka/kanko/jyukei/1006827.html 、观光协会 https://itabashi-kanko.jp/see/detail?id=96 与寺院官网 https://www.tokyo-daibutsu.com/ 修正交通、四语介绍及开放时间（9:00–16:00，15:45最晚入内）；依据 https://mugenkei.com/spot/1650364601/ 与 https://vinformation.net/geography/map/mt5_53395500/ 将错误坐标35.7509,139.6958修正至35.782055,139.644631。保留全局景点身份及原图片引用（未目视核验），不新增站点锚点；池袋3km周边排除，西高岛平、下赤冢、地下铁赤冢可发现。前后记录及来源归档 data/core/tourism_tokyo_daibutsu_review_20261215.json。现役502条，其余501条逐项不变；实际生成器隔离运行、线上/离线数据一致、既有邻近查询及四语详情渲染通过。缓存55→56，七页加载器指纹同步；完整本地检出因DNS不可用未执行，正式CI及线上验收待回读。未新增模板/CSS/PR/分支。
+
 - 2026-12-15 林泉寺（縛られ地蔵尊）：寺院官网 https://rinsenji.or.jp/about_rinsenji/ 、https://rinsenji.or.jp/access/ 与文京区 https://www.city.bunkyo.lg.jp/b014/p003829.html 确认1602创寺、1663改名、曹洞宗、年末解绳供养及原地址小日向4-7-2正确；步行5分→约1–2分，四语扩充历史与提示，区分葛饰南蔵院，未证实参拜时间/费用改为确认提示；不宣称文化财指定。原图目视为缚绳地藏，具体来源待核，暂保留。前后证据 data/core/tourism_rinsenji_review_20261215.json。三套数据与七页脚本指纹一并同步，缓存54→55，502条现役不变，无菜单审计变化。上一轮 Pages #49491688478 已成功；本轮完整CI及线上待回读。
 
 - 2026-12-15 JUNGLE BOOKS：仅扩充四语店铺介绍，依据店方 https://junglebooks.wixsite.com/junglebookstop 、https://reserva.be/junglebooks/about 与东京Metro https://findmy.tokyo/challenge/565 补充杂司谷街区、古书品类、塔罗咨询、天然石定制及观光企划；预约提醒不承诺占卜效果，不修改价格、营业时间、图片、推荐项目、模板或分类。原介绍与证据归档 data/core/tourism_jungle_books_intro_20261215.json。三套数据同步，缓存53→54，现役数量502不变；完整CI和线上验收待回读。
