@@ -845,9 +845,6 @@
       html += '</div></div>';
       }
       html += '<div class="journey-overview">';
-      html += '<div class="journey-summary-route"><span>' + window.escapeHtml(origin) +
-        '</span><span class="journey-summary-arrow" aria-hidden="true">→</span><span>' +
-        window.escapeHtml(dest) + '</span></div>';
       html += '<div class="journey-header">';
       // Static graph minutes are not timetable travel times. Show time only after confirmation.
       html += '<span class="journey-duration hidden" data-time-status="unconfirmed" hidden></span>';
@@ -870,10 +867,8 @@
       html += '<span class="journey-fare '+fareClass+(fareLabel?'':' hidden')+'"'+(fareLabel?'':' hidden')+'>'+window.escapeHtml(fareLabel)+'</span>';
       html += '</div>';
       html += '</div>';
-      // Keep details expanded by default; users may collapse them on mobile.
-      html += '<details class="journey-details" open>';
-      html += '<summary class="journey-details-toggle">' +
-        window.escapeHtml(t('search.route_details')) + '</summary>';
+      // The timeline stays expanded; endpoints already appear in its nodes.
+      html += '<div class="journey-details">';
       html += '<div class="journey-timeline">';
       // 起点节点。
       html += '<div class="journey-node journey-node--origin">';
@@ -951,7 +946,7 @@
       html += '<span class="journey-node-label">' + window.escapeHtml(dest) + '</span>';
       html += '</div>';
       html += '</div>';
-      html += '</details>';
+      html += '</div>';
       html += '</div>';
 
       var destStation = result.path[result.path.length - 1];

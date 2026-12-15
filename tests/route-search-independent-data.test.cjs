@@ -50,3 +50,15 @@ test('internal operational number is not rendered by the journey UI',()=>{
   assert.doesNotMatch(ui,/journey-schedule|経路のみ（接続未確認）/);
   assert.doesNotMatch(ui,/乗換未確認/);
 });
+
+test('compact route summary retains comparison metrics and renders the timeline without duplicate headings',()=>{
+  const ui=fs.readFileSync('js/search-ui.js','utf8');
+  const css=fs.readFileSync('css/home-mobile.css','utf8');
+  const redundant=/journey-summary-route|journey-summary-arrow|journey-details-toggle/;
+  assert.doesNotMatch(ui,redundant);
+  assert.doesNotMatch(css,redundant);
+  assert.doesNotMatch(ui,/<summary\b|<details\b|<\/details>/);
+  for(const cls of ['journey-overview','journey-header','journey-duration','journey-transfers','journey-fare','journey-details','journey-timeline','journey-node--origin','journey-node--dest'])
+    assert.ok(ui.includes(cls),cls);
+  assert.doesNotMatch(ui,/journey-schedule/);
+});
