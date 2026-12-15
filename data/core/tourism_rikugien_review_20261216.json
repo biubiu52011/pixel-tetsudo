@@ -1,0 +1,294 @@
+{
+  "reviewedAt": "2026-12-16",
+  "name": "六義園",
+  "sources": [
+    "https://www.tokyo-park.or.jp/park/rikugien/",
+    "https://www.tokyo-park.or.jp/park/rikugien/facility/",
+    "https://www.city.bunkyo.lg.jp/b014/p003839.html",
+    "https://www.geonames.org/8504838/rikugien.html",
+    "https://mapfan.com/spots/SCC4W%2CJ%2CB2"
+  ],
+  "notes": [
+    "坐标为景点代表点，不是入口或园界。",
+    "原主图已目视为庭园水景，具体地点与授权仍待确认。",
+    "看点不新增未经授权的官网图片。"
+  ],
+  "before": {
+    "name": "六義園",
+    "coord": [
+      35.7413,
+      139.7471
+    ],
+    "dist": "JR駒込駅 徒歩7分 / 東京メトロ千石駅 徒歩10分",
+    "desc": "江戸時代に徳川五代将軍綱吉の側用人・柳沢吉保が造営した回遊式築山泉水庭園。都内随一の大名庭園として知られる。",
+    "tags": [
+      "all",
+      "park",
+      "nature",
+      "history"
+    ],
+    "bestTime": "春（枝垂れ桜）・秋（紅葉）",
+    "hours": "9:00-17:00（入園は16:30まで）",
+    "fee": "大人300円",
+    "tips": [
+      "春の枝垂れ桜はライトアップも行われる",
+      "茶屋では抹茶を楽しめる",
+      "紅葉シーズンは夜間特別公開あり"
+    ],
+    "name_i18n": {
+      "ja": "六義園",
+      "zh": "六义园",
+      "en": "Rikugien Garden",
+      "ko": "리쿠기엔 정원"
+    },
+    "desc_i18n": {
+      "ja": "江戸時代に徳川五代将軍綱吉の側用人・柳沢吉保が造営した回遊式築山泉水庭園。都内随一の大名庭園として知られる。",
+      "zh": "由德川五代将军纲吉的侧用人柳泽吉保营造的回游式筑山泉水庭园。",
+      "en": "A strolling-style garden built by Yanagisawa Yoshiyasu, chamberlain to the 5th Tokugawa shogun.",
+      "ko": "도쿠가와 5대 쇼군 쓰나요시의 측근 야나기사와 요시야스가 조성한 회유식 정원."
+    },
+    "hours_i18n": {
+      "ja": "9:00-17:00（入園は16:30まで）",
+      "zh": "9:00-17:00（16:30前入园）",
+      "en": "9:00-17:00 (last entry 16:30)",
+      "ko": "9:00-17:00（입장 16:30까지）"
+    },
+    "fee_i18n": {
+      "ja": "大人300円",
+      "zh": "成人300日元",
+      "en": "Adults 300 yen",
+      "ko": "어른 300엔"
+    },
+    "bestTime_i18n": {
+      "ja": "春（枝垂れ桜）・秋（紅葉）",
+      "zh": "春季（垂枝樱）・秋季（红叶）",
+      "en": "Spring (weeping cherry) / Autumn (fall colors)",
+      "ko": "봄（수양벚꽃）·가을（단풍）"
+    },
+    "tips_i18n": {
+      "ja": [
+        "春の枝垂れ桜はライトアップも行われる",
+        "茶屋では抹茶を楽しめる",
+        "紅葉シーズンは夜間特別公開あり"
+      ],
+      "zh": [
+        "春季垂枝樱有夜间点灯",
+        "茶屋可品尝抹茶",
+        "红叶季有夜间特别开放"
+      ],
+      "en": [
+        "Spring weeping cherry blossoms are lit up at night",
+        "Matcha is available at the teahouse",
+        "Special night openings during autumn colors"
+      ],
+      "ko": [
+        "봄 수양벚꽃은 라이트업도 진행",
+        "찻집에서 말차를 즐길 수 있음",
+        "단풍 시즌에는 야간 특별 공개 있음"
+      ]
+    },
+    "image": "../images/観光地/六義園.jpg",
+    "address": "東京都文京区本駒込6-16-3"
+  },
+  "after": {
+    "name": "六義園",
+    "coord": [
+      35.73306,
+      139.74653
+    ],
+    "dist": "JR山手線 駒込駅（南口）・東京メトロ南北線 駒込駅 徒歩7分／都営三田線 千石駅 徒歩10分",
+    "desc": "六義園は、徳川綱吉から駒込の土地を与えられた柳澤吉保が1695年から7年をかけて造営した江戸の大名庭園である。池と築山を設け、園路を巡りながら変化する景色を楽しむ回遊式築山泉水庭園で、小石川後楽園と並び称されてきた。\n\n名称は和歌の六体にちなむ。大泉水と中の島を中心に紀州・和歌の浦や古典文学の名勝を表現し、出汐湊や渡月橋などの名にも和歌の趣が残る。\n\n明治期には三菱創業者の岩崎彌太郎の所有となり、1938年に東京市へ寄付され一般公開された。1953年には国の特別名勝に指定された。春のしだれ桜、ツツジ、秋の紅葉など季節ごとの景観を楽しめる。",
+    "tags": [
+      "all",
+      "park",
+      "nature",
+      "history"
+    ],
+    "bestTime": "3月下旬（しだれ桜）・春（ツツジ）・秋（紅葉）。開花・紅葉状況による。",
+    "hours": "9:00～17:00（最終入園16:30）／12月29日～1月1日休園。特別公開時は変更あり。",
+    "fee": "一般300円／65歳以上150円／小学生以下（要付添）・都内在住または在学の中学生無料。5月4日・10月1日は無料公開。",
+    "tips": [
+      "春の桜・秋の紅葉の特別公開は年ごとの公式発表を確認。",
+      "庭園ガイドは土日祝11時・14時、英語は第1・第3日曜の同時刻。7・8月休止、天候等で中止あり。",
+      "ペット同伴不可（補助犬を除く）。専用駐車場なし。"
+    ],
+    "name_i18n": {
+      "ja": "六義園",
+      "zh": "六义园",
+      "en": "Rikugien Garden",
+      "ko": "리쿠기엔 정원"
+    },
+    "desc_i18n": {
+      "ja": "六義園は、徳川綱吉から駒込の土地を与えられた柳澤吉保が1695年から7年をかけて造営した江戸の大名庭園である。池と築山を設け、園路を巡りながら変化する景色を楽しむ回遊式築山泉水庭園で、小石川後楽園と並び称されてきた。\n\n名称は和歌の六体にちなむ。大泉水と中の島を中心に紀州・和歌の浦や古典文学の名勝を表現し、出汐湊や渡月橋などの名にも和歌の趣が残る。\n\n明治期には三菱創業者の岩崎彌太郎の所有となり、1938年に東京市へ寄付され一般公開された。1953年には国の特別名勝に指定された。春のしだれ桜、ツツジ、秋の紅葉など季節ごとの景観を楽しめる。",
+      "zh": "六义园是柳泽吉保于1695年获德川纲吉赐予驹込土地后，历时七年营造的江户大名庭园。开池筑山，沿环游步道欣赏不断变化的风景，与小石川后乐园并称江户代表性庭园。\n\n园名取自和歌的六体，以大泉水和中之岛为核心，再现纪州和歌浦以及古典文学中的名胜，出汐湊、渡月桥等名称亦蕴含和歌意境。\n\n明治时期归三菱创始人岩崎弥太郎所有，1938年捐赠给东京市并向公众开放，1953年获指定为国家特别名胜。春季垂枝樱、杜鹃和秋季红叶各具特色。",
+      "en": "Rikugien is an Edo-period daimyo garden built over seven years from 1695 by Yanagisawa Yoshiyasu on land granted by Tokugawa Tsunayoshi. The pond, artificial hills and winding paths create a changing sequence of views; it was celebrated alongside Koishikawa Korakuen.\n\nIts name refers to six forms of waka poetry. Around the central pond and island, the landscape evokes Wakanoura in Kishu and scenes from classical literature, reflected in names such as Deshio-no-minato and Togetsukyo.\n\nThe garden came into the ownership of Mitsubishi founder Iwasaki Yataro in the Meiji era. Donated to Tokyo City and opened to the public in 1938, it became a nationally designated Special Place of Scenic Beauty in 1953. Weeping cherry blossoms, azaleas and autumn foliage mark the changing seasons.",
+      "ko": "리쿠기엔은 야나기사와 요시야스가 도쿠가와 쓰나요시에게 받은 고마고메의 땅에 1695년부터 7년에 걸쳐 조성한 에도 시대 다이묘 정원이다. 연못과 인공 언덕, 산책로를 따라 달라지는 경치를 감상하는 회유식 정원으로 고이시카와 고라쿠엔과 함께 이름을 떨쳤다.\n\n정원 이름은 와카의 여섯 형식에서 유래한다. 중심 연못과 섬 주변에 기슈의 와카노우라와 고전 문학 속 명승을 재현했으며 데시오노미나토와 도게쓰교 등의 이름에도 와카의 정취가 남아 있다.\n\n메이지 시대에 미쓰비시 창업자 이와사키 야타로의 소유가 되었고 1938년 도쿄시에 기증되어 일반에 공개되었다. 1953년 국가 특별명승으로 지정되었다. 수양벚꽃과 철쭉, 가을 단풍 등 계절마다 다른 경치를 즐길 수 있다."
+    },
+    "hours_i18n": {
+      "ja": "9:00～17:00（最終入園16:30）／12月29日～1月1日休園。特別公開時は変更あり。",
+      "zh": "9:00–17:00（最晚入园16:30）；12月29日至1月1日休园，特别开放时段另行公布。",
+      "en": "9:00–17:00 (last entry 16:30); closed Dec 29–Jan 1. Special openings may differ.",
+      "ko": "9:00~17:00 (최종 입장 16:30) / 12월 29일~1월 1일 휴원. 특별 개원 시 변경 가능."
+    },
+    "fee_i18n": {
+      "ja": "一般300円／65歳以上150円／小学生以下（要付添）・都内在住または在学の中学生無料。5月4日・10月1日は無料公開。",
+      "zh": "普通300日元／65岁以上150日元／小学生及以下（须陪同）与在东京都居住或就学的初中生免费。5月4日、10月1日免费开放。",
+      "en": "General ¥300; ages 65+ ¥150; elementary-school children and younger (with a guardian), and junior high students living or studying in Tokyo, free. Free entry May 4 and Oct 1.",
+      "ko": "일반 300엔 / 65세 이상 150엔 / 초등학생 이하(보호자 동반) 및 도쿄도 거주·재학 중학생 무료. 5월 4일과 10월 1일 무료 개방."
+    },
+    "bestTime_i18n": {
+      "ja": "3月下旬（しだれ桜）・春（ツツジ）・秋（紅葉）。開花・紅葉状況による。",
+      "zh": "3月下旬（垂枝樱）、春季（杜鹃）、秋季（红叶），视实际花期和叶色而定。",
+      "en": "Late March (weeping cherry), spring (azaleas), autumn (foliage); timing varies.",
+      "ko": "3월 하순(수양벚꽃), 봄(철쭉), 가을(단풍). 개화 및 단풍 상황에 따라 달라짐."
+    },
+    "tips_i18n": {
+      "ja": [
+        "春の桜・秋の紅葉の特別公開は年ごとの公式発表を確認。",
+        "庭園ガイドは土日祝11時・14時、英語は第1・第3日曜の同時刻。7・8月休止、天候等で中止あり。",
+        "ペット同伴不可（補助犬を除く）。専用駐車場なし。"
+      ],
+      "zh": [
+        "春樱及秋叶特别开放请确认当年官方公告。",
+        "免费庭园导览通常在周末及节假日11时、14时；英语导览为每月第1、3个周日同一时间。7、8月暂停，天气等原因可能取消。",
+        "禁止携带宠物（辅助犬除外），无专用停车场。"
+      ],
+      "en": [
+        "Check annual official announcements for seasonal cherry blossom and autumn illumination events.",
+        "Free garden tours run on weekends and holidays at 11:00 and 14:00; English tours on the first and third Sundays at those times. Suspended in July and August; weather may cause cancellation.",
+        "No pets except assistance dogs; no dedicated car park."
+      ],
+      "ko": [
+        "벚꽃과 단풍 특별 개원은 해당 연도 공식 안내를 확인할 것.",
+        "무료 정원 안내는 토·일·공휴일 11시와 14시, 영어 안내는 첫째·셋째 일요일 같은 시간에 진행. 7·8월 휴지, 기상 등에 따라 취소 가능.",
+        "보조견 외 반려동물 동반 불가. 전용 주차장 없음."
+      ]
+    },
+    "image": "../images/観光地/六義園.jpg",
+    "address": "東京都文京区本駒込6-16-3",
+    "tourismType": "spot",
+    "highlights": [
+      {
+        "name": "しだれ桜",
+        "name_i18n": {
+          "ja": "しだれ桜",
+          "zh": "垂枝樱",
+          "en": "Weeping cherry tree",
+          "ko": "수양벚꽃"
+        },
+        "desc": "内庭大門の先にある庭園を代表する桜。例年3月下旬に淡い花が枝を覆う。",
+        "desc_i18n": {
+          "ja": "内庭大門の先にある庭園を代表する桜。例年3月下旬に淡い花が枝を覆う。",
+          "zh": "位于内庭大门内，是庭园代表性樱树，通常3月下旬盛开。",
+          "en": "The garden’s signature cherry tree stands beyond the inner gate and generally blooms in late March.",
+          "ko": "내정문 안쪽의 대표적인 벚나무로 보통 3월 하순에 꽃이 핀다."
+        },
+        "sourceUrl": "https://www.tokyo-park.or.jp/park/rikugien/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "出汐湊・大泉水",
+        "name_i18n": {
+          "ja": "出汐湊・大泉水",
+          "zh": "出汐湊・大泉水",
+          "en": "Deshio-no-minato and central pond",
+          "ko": "데시오노미나토·대연못"
+        },
+        "desc": "池畔から中の島と蓬莱島を望む景勝地。",
+        "desc_i18n": {
+          "ja": "池畔から中の島と蓬莱島を望む景勝地。",
+          "zh": "从池畔可眺望中之岛和蓬莱岛。",
+          "en": "A viewpoint on the pond shore overlooking the central island and Horai Island.",
+          "ko": "연못가에서 나카노시마와 호라이섬을 조망하는 곳."
+        },
+        "sourceUrl": "https://www.tokyo-park.or.jp/park/rikugien/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "妹山・背山",
+        "name_i18n": {
+          "ja": "妹山・背山",
+          "zh": "妹山・背山",
+          "en": "Imoyama and Seyama",
+          "ko": "이모야마·세야마"
+        },
+        "desc": "中の島の二つの築山は男女の関係を表現する。",
+        "desc_i18n": {
+          "ja": "中の島の二つの築山は男女の関係を表現する。",
+          "zh": "中之岛上的两座人工山丘象征男女关系。",
+          "en": "Two artificial hills on the central island symbolize a couple.",
+          "ko": "나카노시마의 두 인공 언덕은 남녀의 관계를 상징한다."
+        },
+        "sourceUrl": "https://www.tokyo-park.or.jp/park/rikugien/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "渡月橋",
+        "name_i18n": {
+          "ja": "渡月橋",
+          "zh": "渡月桥",
+          "en": "Togetsukyo Bridge",
+          "ko": "도게쓰교"
+        },
+        "desc": "和歌の一節にちなんで名付けられた、大きな石で構成される橋。",
+        "desc_i18n": {
+          "ja": "和歌の一節にちなんで名付けられた、大きな石で構成される橋。",
+          "zh": "由大型石块组成、以和歌诗句命名的桥。",
+          "en": "A bridge of large stones named after a line of waka poetry.",
+          "ko": "와카의 한 구절에서 이름을 따온 큰 돌로 이루어진 다리."
+        },
+        "sourceUrl": "https://www.tokyo-park.or.jp/park/rikugien/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "つつじ茶屋",
+        "name_i18n": {
+          "ja": "つつじ茶屋",
+          "zh": "杜鹃茶屋",
+          "en": "Tsutsuji Teahouse",
+          "ko": "쓰쓰지 찻집"
+        },
+        "desc": "岩崎家の時代にツツジの古木を用いて建てた四阿。秋には周囲の紅葉と調和する。",
+        "desc_i18n": {
+          "ja": "岩崎家の時代にツツジの古木を用いて建てた四阿。秋には周囲の紅葉と調和する。",
+          "zh": "岩崎家时期用老杜鹃木建造的休憩亭，秋日与周围红叶相映。",
+          "en": "A pavilion built with old azalea wood in the Iwasaki era, framed by autumn foliage.",
+          "ko": "이와사키 가문 시대에 오래된 철쭉 목재로 지은 정자로 가을 단풍과 어우러진다."
+        },
+        "sourceUrl": "https://www.tokyo-park.or.jp/park/rikugien/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "吹上茶屋",
+        "name_i18n": {
+          "ja": "吹上茶屋",
+          "zh": "吹上茶屋",
+          "en": "Fukiage Teahouse",
+          "ko": "후키아게 찻집"
+        },
+        "desc": "池を眺めながら抹茶と和菓子を味わえる売店。園オリジナルの土産も扱う。",
+        "desc_i18n": {
+          "ja": "池を眺めながら抹茶と和菓子を味わえる売店。園オリジナルの土産も扱う。",
+          "zh": "可欣赏池景、品尝抹茶与日式点心，并购买庭园原创纪念品。",
+          "en": "Enjoy matcha and Japanese sweets overlooking the pond; garden souvenirs are also sold.",
+          "ko": "연못을 바라보며 말차와 화과자를 맛보고 정원 기념품을 살 수 있다."
+        },
+        "sourceUrl": "https://www.tokyo-park.or.jp/park/rikugien/facility/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16",
+        "hours": "9:00～16:45（L.O.16:30）",
+        "hours_i18n": {
+          "ja": "9:00～16:45（L.O.16:30）",
+          "zh": "9:00–16:45（最晚点单16:30）",
+          "en": "9:00–16:45 (last order 16:30)",
+          "ko": "9:00~16:45 (마지막 주문 16:30)"
+        }
+      }
+    ]
+  }
+}

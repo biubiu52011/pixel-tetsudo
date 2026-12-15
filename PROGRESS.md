@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-16 — 六義園详情及坐标修正（PARTIAL）
+
+- 依据東京都公園協会 https://www.tokyo-park.or.jp/park/rikugien/ 、https://www.tokyo-park.or.jp/park/rikugien/facility/ 、文京区与 GeoNames/MapFan 核对，修正景点代表坐标、千石站运营者、四语历史介绍、开园及票价、参观指南，新增6项四语结构化看点；保留原名、地址、标签及主图引用，不新增园界或未经授权照片。原图已目视为庭园水景，具体地点及授权未确认。证据归档 `data/core/tourism_rikugien_review_20261216.json`。现役500条，仅此条变化；在线与离线数据按现行生成公式同步，缓存版本及七页加载器指纹同步。远程隔离数据校验通过；完整本地 Git 检出因 DNS 不可用未执行，正式 CI/CD、手机及线上验收待回读。
+
 ## 2026-12-16 — 现役开发文档专项同步（PARTIAL）
 
 - 基线 `ea25f2f5`，核对观光共享详情及景点控制器、地图双引擎、首页条件控件及样式、专项测试和 Pages 工作流。将已形成的长期契约同步至 ENGINEERING、COMPONENTS、AGENTS、README 与文档索引；保留旧审计及任务记录，未改变运行时代码、数据、测试或 CI 配置。
