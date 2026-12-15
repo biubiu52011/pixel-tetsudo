@@ -28076,19 +28076,19 @@
         139.740136
       ],
       "dist": "茗荷谷駅から徒歩6分",
-      "desc": "約2万枚のレコード室を持つ図書館。ヘッドホンで試聴でき、職員のおすすめをかける時間帯もある。",
+      "desc": "文京区立小石川図書館は、1910年に始まった東京市立の簡易図書館をルーツとする公共図書館である。1947年に区立図書館として発足し、1951年に現在地へ移転。1966年竣工の館舎には、1階と2階の間に設けられた低い天井の書架室など、当時の建築の特徴が残る。\n\n音楽資料の収集に力を入れており、約2万枚のレコードと約2万1千点のCDに加え、楽譜や音楽書を所蔵する。1960年代に整備されたレコードライブラリーでは、音楽を聴くことと関連資料を読むことを組み合わせた利用ができる。館内資料の試聴を希望する場合は、資料を2階の窓口へ持参する。レコードの鑑賞企画も行われている。\n\n3階には小石川で亡くなった歌人・石川啄木に関する書籍を集めた常設コーナーがあり、4階のホールは映画上映、落語、講演、音楽会などの会場にもなる。乳幼児と保護者が絵本を楽しめるスペースもある。地域の読書施設であると同時に、音楽と文学の資料に触れられる文化施設である。\n\n入館は無料で、区外在住者も利用登録が可能。館内にはエレベーターがないため、階段の利用が難しい場合は職員に資料の取り出しを相談できる。",
       "tags": [
         "all",
-        "history"
+        "history",
+        "culture"
       ],
       "image": "../images/観光地/小石川図書館.jpg",
-      "bestTime": "昼",
       "hours": "平日・土9:00～21:00、日祝・12/29 9:00～19:00。第3月曜（祝日なら翌日）、12/30～1/4、特別整理期間休館。",
       "fee": "利用無料",
       "tips": [
-        "区外利用者も手続きすれば可",
-        "水曜正午・土曜夜・日曜朝はおすすめ時間",
-        "レコードをかける特別な時間"
+        "試聴は館内資料に限り、2階窓口で申し込む。",
+        "エレベーターなし。上層階の資料は職員に相談できる。",
+        "区外在住者も本人確認書類を持参して利用登録できる。"
       ],
       "name_i18n": {
         "ja": "小石川図書館",
@@ -28097,10 +28097,10 @@
         "ko": "고이시카와 도서관"
       },
       "desc_i18n": {
-        "ja": "約2万枚のレコード室を持つ図書館。ヘッドホンで試聴でき、職員のおすすめをかける時間帯もある。",
-        "zh": "藏约2万张唱片室的图书馆，可耳机试听，还有职员推荐播放时段。",
-        "en": "A library with a ~20,000-record room; listen via headphones, with staff-picked listening hours.",
-        "ko": "약 2만 장 레코드실을 가진 도서관, 헤드폰 시청 가능하고 사원 추천 재생 시간대도 있음."
+        "ja": "文京区立小石川図書館は、1910年に始まった東京市立の簡易図書館をルーツとする公共図書館である。1947年に区立図書館として発足し、1951年に現在地へ移転。1966年竣工の館舎には、1階と2階の間に設けられた低い天井の書架室など、当時の建築の特徴が残る。\n\n音楽資料の収集に力を入れており、約2万枚のレコードと約2万1千点のCDに加え、楽譜や音楽書を所蔵する。1960年代に整備されたレコードライブラリーでは、音楽を聴くことと関連資料を読むことを組み合わせた利用ができる。館内資料の試聴を希望する場合は、資料を2階の窓口へ持参する。レコードの鑑賞企画も行われている。\n\n3階には小石川で亡くなった歌人・石川啄木に関する書籍を集めた常設コーナーがあり、4階のホールは映画上映、落語、講演、音楽会などの会場にもなる。乳幼児と保護者が絵本を楽しめるスペースもある。地域の読書施設であると同時に、音楽と文学の資料に触れられる文化施設である。\n\n入館は無料で、区外在住者も利用登録が可能。館内にはエレベーターがないため、階段の利用が難しい場合は職員に資料の取り出しを相談できる。",
+        "zh": "文京区立小石川图书馆的历史可追溯至1910年创立的东京市立简易图书馆。1947年成为区立图书馆，1951年迁至现址，1966年建成的馆舍仍保留一、二层之间低层高书库等时代建筑特色。\n\n该馆重点收藏音乐资料，拥有约2万张黑胶唱片、约2.1万张CD，以及乐谱和音乐书籍。20世纪60年代设置的唱片图书室将音乐试听与文献阅读相结合。试听馆藏音源时，需携带资料前往二楼柜台申请。馆内也举办唱片鉴赏活动。\n\n三楼设有纪念在小石川去世的诗人石川啄木的常设文献专区；四楼大厅举办电影、落语、讲座及音乐会等活动。馆内另设亲子绘本阅读区。这不仅是社区阅读设施，也是接触音乐及文学资料的文化空间。\n\n免费入馆，区外居民也可办理读者证。馆内没有电梯，难以上下楼梯的访客可请工作人员协助取阅资料。",
+        "en": "Koishikawa Library traces its origins to a municipal reading library established in 1910. It became a Bunkyo ward library in 1947, moved to its current site in 1951 and occupies a building completed in 1966. Low-ceiling book stacks between the first and second floors preserve an unusual feature of its original design.\n\nThe library specialises in music, holding roughly 20,000 vinyl records, 21,000 CDs, scores and music books. Its record library, established in the 1960s, combines listening with reading about music. To listen to library recordings, take the material to the second-floor counter. Record appreciation programmes are also held.\n\nThe third floor contains a permanent collection about poet Takuboku Ishikawa, who died in Koishikawa. The fourth-floor hall accommodates film screenings, rakugo, talks and concerts. A picture-book area serves young children and caregivers. Together these spaces support local reading, music and literary culture.\n\nAdmission is free and people living outside Bunkyo may register for a library card. There is no lift; visitors who have difficulty using stairs can ask staff to retrieve materials.",
+        "ko": "고이시카와 도서관은 1910년에 설립된 도쿄 시립 간이도서관에 뿌리를 둔 공공도서관이다. 1947년 분쿄구립 도서관으로 출범하고 1951년 현재 위치로 이전했다. 1966년 완공된 건물에는 1층과 2층 사이의 낮은 천장 서가 등 당시 건축 특징이 남아 있다.\n\n음악 자료를 중점적으로 수집하며 레코드 약 2만 장, CD 약 2만 1천 점, 악보와 음악 서적을 소장한다. 1960년대에 마련된 레코드 라이브러리는 음악 감상과 관련 자료의 열람을 함께 할 수 있는 공간이다. 소장 음원을 듣고 싶다면 자료를 2층 안내 데스크에 가져가 신청하면 된다. 레코드 감상 행사도 열린다.\n\n3층에는 고이시카와에서 생을 마친 시인 이시카와 다쿠보쿠의 상설 자료 코너가 있으며 4층 홀에서는 영화 상영, 라쿠고, 강연, 음악회 등이 개최된다. 영유아와 보호자를 위한 그림책 공간도 있다. 지역의 독서 시설이자 음악과 문학을 접할 수 있는 문화 공간이다.\n\n입장은 무료이며 분쿄구 외 거주자도 이용증을 발급받을 수 있다. 엘리베이터가 없으므로 계단 이용이 어려운 방문객은 직원에게 자료를 가져다 달라고 요청할 수 있다."
       },
       "hours_i18n": {
         "ja": "平日・土9:00～21:00、日祝・12/29 9:00～19:00。第3月曜（祝日なら翌日）、12/30～1/4、特別整理期間休館。",
@@ -28114,35 +28114,142 @@
         "en": "Free admission",
         "ko": "이용 무료"
       },
-      "bestTime_i18n": {
-        "ja": "昼",
-        "zh": "白天",
-        "en": "Daytime",
-        "ko": "낮"
-      },
       "tips_i18n": {
         "ja": [
-          "区外利用者も手続きすれば可",
-          "水曜正午・土曜夜・日曜朝はおすすめ時間",
-          "レコードをかける特別な時間"
+          "試聴は館内資料に限り、2階窓口で申し込む。",
+          "エレベーターなし。上層階の資料は職員に相談できる。",
+          "区外在住者も本人確認書類を持参して利用登録できる。"
         ],
         "zh": [
-          "区外读者手续后可利用",
-          "周三正午·周六晚·周日早为推荐时段",
-          "听唱片的特别时光"
+          "仅可试听馆藏音源，需在二楼柜台申请。",
+          "无电梯，可请工作人员协助取阅楼上资料。",
+          "区外居民也可携带身份证明办理读者证。"
         ],
         "en": [
-          "Non-residents can register to use it",
-          "Wed noon / Sat evening / Sun morning are pick hours",
-          "A special time with records playing"
+          "Listening is limited to library materials; apply at the second-floor counter.",
+          "No lift; staff can retrieve materials from upper floors.",
+          "Non-residents can register in person with identification."
         ],
         "ko": [
-          "구 외 이용자도 수속하면 이용",
-          "수요일 정오·토요일 밤·일요일 아침 추천 시간",
-          "레코드를 트는 특별한 시간"
+          "소장 자료만 감상 가능하며 2층 데스크에서 신청한다.",
+          "엘리베이터 없음. 상층 자료는 직원에게 요청할 수 있다.",
+          "구 외 거주자도 신분증을 지참해 등록할 수 있다."
         ]
       },
-      "address": "東京都文京区小石川五丁目20"
+      "address": "東京都文京区小石川5-9-20",
+      "tourismType": "spot",
+      "floorGuide": [
+        {
+          "floor": "4F",
+          "name": "ホール",
+          "name_i18n": {
+            "ja": "ホール",
+            "zh": "活动大厅",
+            "en": "Hall",
+            "ko": "홀"
+          },
+          "desc": "映画会・落語・講演・コンサート",
+          "desc_i18n": {
+            "ja": "映画会・落語・講演・コンサート",
+            "zh": "电影、落语、讲座、音乐会",
+            "en": "Films, rakugo, talks and concerts",
+            "ko": "영화·라쿠고·강연·음악회"
+          }
+        },
+        {
+          "floor": "3F",
+          "name": "閲覧席・石川啄木コーナー",
+          "name_i18n": {
+            "ja": "閲覧席・石川啄木コーナー",
+            "zh": "阅览席及石川啄木专区",
+            "en": "Reading seats & Takuboku Ishikawa collection",
+            "ko": "열람석·이시카와 다쿠보쿠 코너"
+          },
+          "desc": "閲覧席約40席。啄木関係書籍を展示",
+          "desc_i18n": {
+            "ja": "閲覧席約40席。啄木関係書籍を展示",
+            "zh": "约40个阅览席，常设啄木相关书籍",
+            "en": "Around 40 reading seats and books on Takuboku",
+            "ko": "열람석 약 40석 및 다쿠보쿠 관련 서적"
+          }
+        },
+        {
+          "floor": "2F",
+          "name": "音楽資料・試聴設備",
+          "name_i18n": {
+            "ja": "音楽資料・試聴設備",
+            "zh": "音乐资料及试听设备",
+            "en": "Music & listening equipment",
+            "ko": "음악 자료·감상 기기"
+          },
+          "desc": "レコード・CD・試聴機・PC優先席・検索端末・コピー機",
+          "desc_i18n": {
+            "ja": "レコード・CD・試聴機・PC優先席・検索端末・コピー機",
+            "zh": "唱片、CD、试听设备、电脑优先席、检索终端及复印机",
+            "en": "Records, CDs, players, laptop-priority seats, search terminals and copiers",
+            "ko": "레코드·CD·감상 기기·PC 우선석·검색 단말·복사기"
+          }
+        },
+        {
+          "floor": "1F",
+          "name": "入口・カウンター",
+          "name_i18n": {
+            "ja": "入口・カウンター",
+            "zh": "入口及服务柜台",
+            "en": "Entrance & counter",
+            "ko": "입구·데스크"
+          },
+          "desc": "閲覧席・検索端末・図書除菌機",
+          "desc_i18n": {
+            "ja": "閲覧席・検索端末・図書除菌機",
+            "zh": "阅览席、检索终端、图书除菌机",
+            "en": "Reading seats, catalogue terminal and book sanitiser",
+            "ko": "열람석·검색 단말·도서 살균기"
+          }
+        },
+        {
+          "floor": "B1F",
+          "name": "おはなしの部屋",
+          "name_i18n": {
+            "ja": "おはなしの部屋",
+            "zh": "故事室",
+            "en": "Story room",
+            "ko": "이야기 방"
+          },
+          "desc": "授乳時は1階で申し込み",
+          "desc_i18n": {
+            "ja": "授乳時は1階で申し込み",
+            "zh": "哺乳使用需在一楼申请",
+            "en": "Ask at the first-floor counter to use for nursing",
+            "ko": "수유 이용은 1층에서 신청"
+          }
+        }
+      ],
+      "facilities": [
+        {
+          "type": "nursing",
+          "floors": [
+            "B1F"
+          ],
+          "note_i18n": {
+            "ja": "1階カウンターで申込",
+            "zh": "一楼柜台申请",
+            "en": "Apply at first-floor counter",
+            "ko": "1층 데스크에서 신청"
+          }
+        },
+        {
+          "type": "toilet",
+          "floors": [
+            "1F"
+          ]
+        }
+      ],
+      "floorGuideSources": [
+        "https://www.lib.city.bunkyo.tokyo.jp/viewer/info.html?id=18",
+        "https://www.lib.city.bunkyo.tokyo.jp/viewer/info.html?id=5",
+        "https://news.joysound.com/article/639401"
+      ]
     },
     {
       "name": "さかづきBrewing",
