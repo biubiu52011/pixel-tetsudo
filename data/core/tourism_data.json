@@ -18434,20 +18434,15 @@
         139.765414
       ],
       "dist": "千代田線 西日暮里駅 徒歩1分",
-      "desc": "西日暮里駅すぐの老舗サンドイッチ屋。あふれんばかりの具が詰まったボリューム満点の一品。",
+      "desc": "西日暮里駅近くの手作りサンドイッチ専門店。たまごやツナ、野菜の定番から、魚のフライ、ハンバーグ、フルーツなど幅広い種類を扱う。具材がたっぷり入ったサンドイッチを持ち帰り、朝食や昼食に楽しめる。朝から行列ができることもあり、人気の商品は早い時間に売り切れる。品ぞろえや価格は店頭で確認を。",
       "tags": [
         "all",
         "food",
         "restaurant"
       ],
       "image": "../images/観光地/ポポー.jpg",
-      "hours": {
-        "ja": "6:00～売り切れ次第終了（日曜・祝休）",
-        "zh": "6:00–售完即止（日、祝休）",
-        "en": "6:00 until sold out (closed Sun, hol)",
-        "ko": "6:00~매진 시 종료 (일·공휴일 휴무)"
-      },
-      "fee": "サンドイッチ 250円前後",
+      "hours": "火～土 7:00～13:00（売り切れ次第終了）／日・月・祝休（掲載情報・要確認）",
+      "fee": "予算（口コミ集計・目安）～999円",
       "name_i18n": {
         "ja": "ポポー",
         "zh": "Popō",
@@ -18455,33 +18450,134 @@
         "ko": "포포"
       },
       "desc_i18n": {
-        "ja": "西日暮里駅すぐの老舗サンドイッチ屋。あふれんばかりの具が詰まったボリューム満点の一品。",
-        "zh": "西日暮里站旁的老牌三明治店，馅料满到溢出、分量十足。",
-        "en": "A long-standing sandwich shop by Nishi-Nippori Station, stuffed to overflowing with fillings.",
-        "ko": "니시닛포리 역 바로 노포 샌드위치 집. 넘칠 듯 속을 채운 푸짐한 한 끼."
+        "ja": "西日暮里駅近くの手作りサンドイッチ専門店。たまごやツナ、野菜の定番から、魚のフライ、ハンバーグ、フルーツなど幅広い種類を扱う。具材がたっぷり入ったサンドイッチを持ち帰り、朝食や昼食に楽しめる。朝から行列ができることもあり、人気の商品は早い時間に売り切れる。品ぞろえや価格は店頭で確認を。",
+        "zh": "位于西日暮里站附近的手工三明治专卖店，提供鸡蛋、金枪鱼、蔬菜等经典口味，也有炸鱼、汉堡肉和水果等馅料。三明治分量充足，仅提供外带，适合作为早餐或午餐。早晨可能排队，热门商品常提前售罄，具体品种和价格请以店内为准。",
+        "en": "A handmade sandwich shop near Nishi-Nippori Station, offering classic egg, tuna and vegetable fillings as well as fried fish, hamburger patties and fruit. Its generously filled sandwiches are available for takeaway breakfast or lunch. Queues may form in the morning and popular varieties can sell out early. Check the counter for current choices and prices.",
+        "ko": "니시닛포리역 근처의 수제 샌드위치 전문점. 달걀·참치·채소 등 기본 메뉴와 생선튀김, 함박스테이크, 과일을 넣은 다양한 샌드위치를 판매한다. 속이 푸짐하며 포장 전용으로 아침이나 점심에 좋다. 아침부터 줄이 생길 수 있고 인기 상품은 일찍 매진되므로 종류와 가격은 매장에서 확인할 것."
       },
       "hours_i18n": {
-        "ja": "6:00～売り切れ次第終了（日曜・祝休）",
-        "zh": "6:00–售完即止（日、祝休）",
-        "en": "6:00 until sold out (closed Sun, hol)",
-        "ko": "6:00~매진 시 종료 (일·공휴일 휴무)"
+        "ja": "火～土 7:00～13:00（売り切れ次第終了）／日・月・祝休（掲載情報・要確認）",
+        "zh": "周二至周六 7:00–13:00（售完即止）；周日、周一及节假日休息（公开信息，请事先确认）",
+        "en": "Tue–Sat 7:00–13:00 (closes when sold out); closed Sun, Mon and public holidays (confirm before visiting)",
+        "ko": "화~토 7:00~13:00 (매진 시 종료) / 일·월·공휴일 휴무 (공개 정보, 방문 전 확인)"
       },
       "fee_i18n": {
-        "ja": "サンドイッチ 250円前後",
-        "zh": "三明治 约250日元",
-        "en": "Sandwich approx. 250 JPY",
-        "ko": "샌드위치 약 250엔"
+        "ja": "予算（口コミ集計・目安）～999円",
+        "zh": "人均999日元以内（评论消费统计，仅供参考）",
+        "en": "Up to ¥999 (review-based spending estimate)",
+        "ko": "999엔 이하 (후기 기준 예산 참고치)"
       },
       "address": "東京都荒川区西日暮里3-6-12",
       "visitNotes": [
         {
-          "text": "売り切れ次第終了、早起きが必須。",
+          "text": "持ち帰り専門。人気商品は早い時間に売り切れるため、早めの来店がおすすめ。メニューは取材・口コミ情報に基づく例で、現在の品ぞろえと価格は店頭で確認を。",
           "i18n": {
-            "ja": "売り切れ次第終了、早起きが必須。",
-            "zh": "售完即止，必须早起。",
-            "en": "Sells out early; get up early.",
-            "ko": "매진 시 종료, 일찍 가야 함."
+            "ja": "持ち帰り専門。人気商品は早い時間に売り切れるため、早めの来店がおすすめ。メニューは取材・口コミ情報に基づく例で、現在の品ぞろえと価格は店頭で確認を。",
+            "zh": "仅提供外带。热门商品可能提前售罄，建议尽早到店。菜单为探店报道和评论中的实例，实际供应及价格请以店内为准。",
+            "en": "Takeaway only. Popular varieties may sell out early; visit early. Menu examples come from reports and reviews; check current availability and prices at the shop.",
+            "ko": "포장 전용. 인기 상품은 일찍 매진될 수 있으므로 이른 방문을 추천한다. 메뉴는 취재·후기 사례이며 현재 종류와 가격은 매장에서 확인할 것."
           }
+        }
+      ],
+      "tourismType": "shop",
+      "menu": [
+        {
+          "item": "ミックスサンド",
+          "sourceUrl": "https://jyohoku.follow-up.co.jp/shopping/bakery/arakawa-popo-w898-20260216/",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "フィッシュサンド",
+          "sourceUrl": "https://jyohoku.follow-up.co.jp/shopping/bakery/arakawa-popo-w898-20260216/",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "たまごサンド",
+          "sourceUrl": "https://jyohoku.follow-up.co.jp/shopping/bakery/arakawa-popo-w898-20260216/",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "ツナサンド",
+          "sourceUrl": "https://jyohoku.follow-up.co.jp/shopping/bakery/arakawa-popo-w898-20260216/",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "ハンバーグサンド",
+          "sourceUrl": "https://jyohoku.follow-up.co.jp/shopping/bakery/arakawa-popo-w898-20260216/",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "フルーツサンド",
+          "sourceUrl": "https://jyohoku.follow-up.co.jp/shopping/bakery/arakawa-popo-w898-20260216/",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "チーズハム",
+          "sourceUrl": "https://arakawa-story.com/?p=18660",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "エビカツ",
+          "sourceUrl": "https://tabelog.com/tokyo/A1311/A131105/13095090/dtlrvwlst/B458056629/",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-15"
+        }
+      ],
+      "menu_i18n": [
+        {
+          "ja": "ミックスサンド",
+          "zh": "综合三明治",
+          "en": "Mixed sandwich",
+          "ko": "믹스 샌드위치"
+        },
+        {
+          "ja": "フィッシュサンド",
+          "zh": "炸鱼三明治",
+          "en": "Fried fish sandwich",
+          "ko": "생선튀김 샌드위치"
+        },
+        {
+          "ja": "たまごサンド",
+          "zh": "鸡蛋三明治",
+          "en": "Egg sandwich",
+          "ko": "달걀 샌드위치"
+        },
+        {
+          "ja": "ツナサンド",
+          "zh": "金枪鱼三明治",
+          "en": "Tuna sandwich",
+          "ko": "참치 샌드위치"
+        },
+        {
+          "ja": "ハンバーグサンド",
+          "zh": "汉堡肉三明治",
+          "en": "Hamburger patty sandwich",
+          "ko": "함박스테이크 샌드위치"
+        },
+        {
+          "ja": "フルーツサンド",
+          "zh": "水果三明治",
+          "en": "Fruit sandwich",
+          "ko": "과일 샌드위치"
+        },
+        {
+          "ja": "チーズハム",
+          "zh": "芝士火腿三明治",
+          "en": "Cheese and ham sandwich",
+          "ko": "치즈 햄 샌드위치"
+        },
+        {
+          "ja": "エビカツ",
+          "zh": "炸虾三明治",
+          "en": "Shrimp cutlet sandwich",
+          "ko": "새우카츠 샌드위치"
         }
       ]
     },

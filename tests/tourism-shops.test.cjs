@@ -245,9 +245,13 @@ test('recommendations and practical visit notes are separate and generated snaps
           assert.ok(!Object.prototype.hasOwnProperty.call(item, 'img'), 'do not invent a product photo');
         }
         if (item.sourceUrl) {
-          sourceBackedCount++;
           assert.ok(item.sourceUrl.startsWith('https://'), 'source URLs must use HTTPS');
-          assert.equal(item.sourceType, 'official', 'manually reviewed items need official provenance');
+          assert.ok(['official', 'secondary'].includes(item.sourceType), 'source provenance must be explicit');
+          if (item.sourceType === 'official') sourceBackedCount++;
+          else {
+            assert.equal(item.price, undefined, 'secondary evidence must not publish current menu prices');
+            assert.ok(!item.img && !item.cover, 'secondary evidence alone does not license product photos');
+          }
           assert.match(item.verifiedAt || '', /^20\d\d-\d\d-\d\d$/);
         }
       }
@@ -259,7 +263,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     return {
       image:items.filter(m=>m.img||m.cover).length,
       text:items.filter(m=>!m.img&&!m.cover&&m.imageStatus!=='removed').length,
-      official:items.filter(m=>m.sourceUrl).length,
+      official:items.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,
       photo:items.filter(m=>m.img).length
     };
   };
@@ -1039,4 +1043,22 @@ test('Red Rock canonical location is the Kobe original store', () => {
   assert.equal(spot.image, undefined);
   assert.equal(spot.menu.length, 4);
   assert.ok(spot.menu.every(m => m.sourceUrl && !m.cover));
+});
+
+
+test('ポポー retains the shop template and clearly unverified secondary menu examples', () => {
+  const { spots } = JSON.parse(source('data/core/tourism_data.json'));
+  const spot = spots.find(s => s.name === 'ポポー');
+  assert.equal(spot.tourismType, 'shop');
+  assert.match(spot.hours, /7:00～13:00/);
+  assert.match(spot.hours, /日・月・祝休/);
+  assert.equal(spot.menu.length, 8);
+  assert.ok(spot.menu.every(m => m.sourceType === 'secondary' && m.sourceUrl && !m.price && !m.img && !m.cover));
+  for (const lang of ['ja','zh','en','ko']) {
+    assert.ok(spot.desc_i18n[lang] && spot.hours_i18n[lang] && spot.fee_i18n[lang]);
+    const html = renderShop(spot, lang);
+    assert.match(html, /情報未確認/);
+    assert.doesNotMatch(html, /class="dp-dish-price"/);
+    for (const item of spot.menu_i18n.map(m => m[lang]).slice(0,6)) assert.ok(html.includes(item), item);
+  }
 });
