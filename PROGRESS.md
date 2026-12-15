@@ -22,6 +22,9 @@
 
 ## 2026-12-15 — 观光详情与列表信息治理（PARTIAL）
 
+- 2026-12-15 ゲーセンミカド：店方 https://mi-ka-do.net/ 、https://mi-ka-do.net/baba/access/ 确认高田马场店与池袋店身份及出口；补充楼层、四语介绍、经典街机/对战格斗/预约机台租用（https://mi-ka-do.net/baba/timerental/ ，2台一组1小时1500日元、前日预约）。TAITO 2026年11月合作活动 https://www.taito.co.jp/taitomilestones/event/Mikado_2026 明确已结束，当前机台列表 https://mi-ka-do.net/baba/gamelist/ 调整中，不把期间限定机种当常设；营业时间 https://oshifuturelab.com/articles/arcade-mikado-akihabara-seichi-junrei/ 与 https://www.am-net.jp/location/profile.cgi?_v=1216090746&tpl=view 有差异，保留常规10–24时参考并注明需确认，删除未经核实的统一每局100日元。保留原主图，不增未经核实机台照片。503条路由及其余502条不变；官方推荐84→87，缺推荐144→143。数据包、全库计数及四语隔离渲染通过；完整本地检出和线上验收未做，正式CI待回读。未新增模板、CSS、PR或分支。
+
+
 - 2026-12-15 chura＊chura：地方报道 https://s-nerima.jp/wp/133011 明确2024-11-23闭店，食べログ https://tabelog.com/tokyo/A1322/A132202/13235958/ 标闭店，原址继任烧鸟小山湯2025-02-17开业（https://food-stadium.com/headline/37745/4/ 、https://s-nerima.jp/wp/187902）。按既有永久闭店规则从现役列表、推荐审计及线上/离线数据中撤除，原始记录、历史备注索引、来源与原图引用归档；不自动新增或改名为新店，不迁用旧图。现役504→503、店铺273→272、缺推荐145→144，其余503条逐项保持。数据包、全库分类/推荐计数、三种详情页失效路由隔离检查通过；未执行完整本地检出及线上验收，正式CI待回读。未新建模板、CSS、PR或分支。
 
 

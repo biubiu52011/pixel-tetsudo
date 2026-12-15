@@ -22945,15 +22945,14 @@
         35.712787,
         139.703466
       ],
-      "dist": "高田馬場駅より徒歩1分",
-      "desc": "高田馬場のアーケードゲーム聖地。最新作はもちろん、1980～90年代のレトロゲームが今も稼働し、世界中のゲーマーが集まる。",
+      "dist": "JR高田馬場駅戸山口から徒歩30秒／東京メトロ1番出口から45秒／西武新宿線早稲田口から1分",
+      "desc": "高田馬場駅戸山口近くの2フロアを使ったアーケードゲーム専門店。昔のアーケード作品や対戦格闘ゲームを実機で遊べるほか、大会や配信も行う。2026年11月にはタイトーとの企画で往年のゲームを紹介し、スペースインベーダー大会も開催された（終了済み）。対戦台の時間貸しもあり、仲間との対戦会に利用できる。ここは池袋店ではなく高田馬場店。稼働タイトル一覧は公式サイトで調整中のため、遊びたい作品や料金、貸切による営業時間変更は事前に確認したい。",
       "tags": [
         "all",
         "play"
       ],
       "image": "../images/観光地/ゲーセンミカド.jpg",
-      "hours": "10:00～24:00／無休",
-      "fee": "1プレイ 100円前後",
+      "hours": "通常10:00～24:00（掲載情報・要確認。貸切等で変更あり）",
       "name_i18n": {
         "ja": "ゲーセンミカド",
         "zh": "游戏中心Mikado",
@@ -22961,24 +22960,63 @@
         "ko": "게임센터 미카도"
       },
       "desc_i18n": {
-        "ja": "高田馬場のアーケードゲーム聖地。最新作はもちろん、1980～90年代のレトロゲームが今も稼働し、世界中のゲーマーが集まる。",
-        "zh": "高田马场的街机游戏圣地。不仅有最新作，1980-90年代的复古游戏至今仍在运行，汇集全球玩家。",
-        "en": "A Takadanobaba mecca of arcade games; alongside new titles, 1980s-90s cabinets still run, drawing top players worldwide.",
-        "ko": "다카다노바바의 아케이드 게임 성지. 최신작은 물론 80~90년대 레트로 게임이 현역 가동, 세계의 게이머가 집결."
+        "ja": "高田馬場駅戸山口近くの2フロアを使ったアーケードゲーム専門店。昔のアーケード作品や対戦格闘ゲームを実機で遊べるほか、大会や配信も行う。2026年11月にはタイトーとの企画で往年のゲームを紹介し、スペースインベーダー大会も開催された（終了済み）。対戦台の時間貸しもあり、仲間との対戦会に利用できる。ここは池袋店ではなく高田馬場店。稼働タイトル一覧は公式サイトで調整中のため、遊びたい作品や料金、貸切による営業時間変更は事前に確認したい。",
+        "zh": "位于高田马场站户山口附近、占据大楼一至二层的街机游戏中心。玩家可体验经典街机和对战格斗游戏，店方还举办比赛及直播。2026年11月曾与TAITO合作举办经典街机活动及《太空侵略者》比赛（已结束）。店内也提供格斗街机按时租用服务，适合组织玩家对战。本条目为高田马场店而非池袋店。官方网的在运行游戏清单正在调整，具体机台、收费及包场导致的营业时间变更请提前确认。",
+        "en": "A two-floor arcade near Takadanobaba Station's Toyama exit, focusing on classic arcade titles and competitive fighting games, with tournaments and streaming events. A November 2026 collaboration with Taito featured classic cabinets and a Space Invaders tournament; that event has ended. Fighting-game cabinet pairs can also be rented for private matches. This listing is for Takadanobaba, not Ikebukuro. The official game list is being revised, so check the desired machines, prices and any changes to opening hours before visiting.",
+        "ko": "다카다노바바역 도야마 출구 근처 건물 1~2층의 아케이드 게임 전문점. 고전 아케이드와 대전 격투 게임을 즐길 수 있고 대회와 방송도 진행한다. 2026년 11월 타이토와 고전 게임 행사 및 스페이스 인베이더 대회를 개최했다(종료). 격투 게임 기기 시간 대여도 가능해 대전 모임에 이용할 수 있다. 이곳은 이케부쿠로점이 아닌 다카다노바바점이다. 공식 가동 게임 목록은 정비 중이므로 원하는 기기와 요금, 대관에 따른 영업시간 변경을 방문 전 확인할 것."
       },
       "hours_i18n": {
-        "ja": "10:00～24:00／無休",
-        "zh": "10:00~24:00／无休",
-        "en": "10:00-24:00 / open",
-        "ko": "10:00-24:00 / 무휴"
+        "ja": "通常10:00～24:00（掲載情報・要確認。貸切等で変更あり）",
+        "zh": "通常10:00–24:00（公开资料，需确认；包场等可能调整）",
+        "en": "Usually 10:00–24:00 (published listing, confirm; private events may change hours)",
+        "ko": "통상 10:00~24:00 (공개 정보, 확인 필요; 대관 등에 따라 변경)"
       },
-      "fee_i18n": {
-        "ja": "1プレイ 100円前後",
-        "zh": "每局 约100日元",
-        "en": "Approx. 100 JPY per play",
-        "ko": "1플레이 약 100엔"
-      },
-      "address": "東京都新宿区高田馬場4-5-10"
+      "address": "東京都新宿区高田馬場4-5-10 オアシスプラザビル1・2F",
+      "tourismType": "shop",
+      "menu": [
+        {
+          "item": "レトロアーケードゲーム",
+          "kind": "experience",
+          "sourceUrl": "https://mi-ka-do.net/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "対戦格闘ゲーム",
+          "kind": "experience",
+          "sourceUrl": "https://mi-ka-do.net/baba/timerental/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "対戦台タイムレンタル（2台1セット・要前日予約）",
+          "kind": "experience",
+          "price": "1,500円／1時間",
+          "sourceUrl": "https://mi-ka-do.net/baba/timerental/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        }
+      ],
+      "menu_i18n": [
+        {
+          "ja": "レトロアーケードゲーム",
+          "zh": "复古街机体验",
+          "en": "Classic arcade gaming",
+          "ko": "레트로 아케이드 게임"
+        },
+        {
+          "ja": "対戦格闘ゲーム",
+          "zh": "对战格斗游戏",
+          "en": "Competitive fighting games",
+          "ko": "대전 격투 게임"
+        },
+        {
+          "ja": "対戦台タイムレンタル（2台1セット・要前日予約）",
+          "zh": "格斗街机按时租用（两台一组，须提前一天预约）",
+          "en": "Fighting-game cabinet rental (pair; reserve by previous day)",
+          "ko": "대전 기기 시간 대여(2대 1세트, 전날까지 예약)"
+        }
+      ]
     },
     {
       "name": "レッドロック",

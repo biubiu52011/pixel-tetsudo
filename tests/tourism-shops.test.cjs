@@ -257,8 +257,8 @@ test('recommendations and practical visit notes are separate and generated snaps
     '368 product records retain image references after four deleted illustrations and three 札幌軒 storefront placeholders removed');
   assert.equal(removedIllustrationCount, 4);
   assert.equal(removedIllustrations.size, 0);
-  assert.equal(textOnlyProductCount, 21, 'reviewed items without images retain their source evidence');
-  assert.equal(sourceBackedCount, 84, 'reviewed menu entries retain their official-source records');
+  assert.equal(textOnlyProductCount, 24, 'reviewed items without images retain their source evidence');
+  assert.equal(sourceBackedCount, 87, 'reviewed menu entries retain their official-source records');
   assert.equal(productPhotoCount, 73, '保留审计后仍有独立照片的 73 条菜品');
   const migration = JSON.parse(source('data/core/tourism_content_cleanup_batch04.json'));
   assert.equal(migration.changes.length, 715, 'all remaining historical notes archived');
@@ -924,5 +924,27 @@ test('味覚庵是中井梅干直营店而非荞麦面店，继续使用统一Sh
     assert.match(html, /article-content--shop/);
     for (const m of spot.menu_i18n) assert.ok(html.includes(m[lang]));
     assert.doesNotMatch(html, /class="dp-dish-price"|class="dp-dish-img"|class="dp-hero-img"/);
+  }
+});
+
+
+test('ゲーセンミカド使用统一店铺模板、实际门店身份及已核验体验费用', () => {
+  const spot = JSON.parse(source('data/core/tourism_data.json')).spots.find(s => s.name === 'ゲーセンミカド');
+  const sandbox = {window:{}};
+  execute('js/tourism-type.js', sandbox);
+  assert.equal(spot.tourismType, 'shop');
+  assert.equal(sandbox.window.TourismType.getSpotType(spot), 'shop');
+  assert.match(spot.address, /高田馬場4-5-10/);
+  assert.match(spot.desc, /終了済み/);
+  assert.equal(spot.fee, undefined);
+  assert.equal(spot.menu.length, 3);
+  assert.deepEqual(spot.menu.map(m => m.price), [undefined,undefined,'1,500円／1時間']);
+  assert.ok(spot.menu.every(m => m.kind === 'experience' && m.sourceType === 'official' && !m.img && !m.cover));
+  for (const lang of ['ja','zh','en','ko']) {
+    const html = renderShop(spot,lang);
+    assert.match(html, /article-content--shop/);
+    for (const m of spot.menu_i18n) assert.ok(html.includes(m[lang]));
+    assert.equal((html.match(/class="dp-dish-price"/g)||[]).length, 1);
+    assert.doesNotMatch(html, /class="dp-dish-img"/);
   }
 });
