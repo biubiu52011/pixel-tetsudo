@@ -292,7 +292,18 @@ test('recommendations and practical visit notes are separate and generated snaps
   assert.ok(data.spots.every(s=>s.businessStatus!=='reported_closed'));
   for (const c of migration.changes) {
     for (const lang of ['ja','zh','en','ko']) assert.ok(c.previous_i18n[lang]);
-    if (c.previous.cover) assert.ok(fs.existsSync(path.resolve(__dirname,'..',c.previous.cover.replace(/^\.\.\//,''))));
+    if (c.previous.cover) {
+      const archive = reconciliation.records.find(r=>!r.after && r.name===c.name && r.archivedImage?.original===c.previous.cover)?.archivedImage;
+      const rel=archive ? archive.path : c.previous.cover.replace(/^\.\.\//,'');
+      const absolute=path.resolve(__dirname,'..',rel);
+      assert.ok(fs.existsSync(absolute),c.name+' '+rel);
+      if (archive) {
+        assert.ok(rel.startsWith('docs/audits/retired-tourism/'));
+        const bytes=fs.readFileSync(absolute);
+        const sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+        assert.equal(sha,archive.sha,c.name+' 原图归档 Git blob 校验');
+      }
+    }
     assert.ok(byName.has(relocated.has(c.name) ? relocated.get(c.name) : c.name) || deleted.has(c.name) || retiredEntities.has(c.name) || (relocated.has(c.name) && relocated.get(c.name)===null), c.name);
   }
   // Reconstruct active notes by applying source-reviewed changes to the immutable archive.

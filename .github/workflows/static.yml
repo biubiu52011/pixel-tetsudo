@@ -12,17 +12,32 @@ permissions:
 # CI may supersede older builds; Pages deployments remain serial.
 
 jobs:
+  preflight:
+    name: Verify generated data and tourism consistency
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify canonical and generated artifacts
+        run: node data/core/generate-all.js --check
+      - name: Verify ordered page scripts
+        run: node scripts/sync-page-scripts.cjs --check
+      - name: Verify tourism audit and historical evidence
+        run: node --test tests/tourism-shops.test.cjs
   train-contracts:
+    needs: preflight
     name: Verify train and PNG contracts
     uses: ./.github/workflows/verify-train-png.yml
     permissions:
       contents: read
   route-regression:
+    needs: preflight
     name: Verify route search regression
     uses: ./.github/workflows/route-search-regression.yml
     permissions:
       contents: read
   build:
+    needs: preflight
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency:
@@ -33,10 +48,6 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Verify generated static configuration
-        run: node data/core/gen-config-bundle.js --check
-      - name: Generate ordered page scripts
-        run: node scripts/sync-page-scripts.cjs --check
       - name: Test page script manifest
         run: node --test tests/page-scripts.test.cjs
       - name: Verify canonical line ordering and train overview
@@ -84,10 +95,8 @@ jobs:
           node --test tests/rail-service-calendar-ownership.test.cjs
       - name: Verify Tobu Kameido official stations and train PNG boundaries
         run: node --test tests/tobu-kameido-line-assets.test.cjs
-      - name: Verify tourism details and Hamakawasaki transfer badges
-        run: |
-          node --test tests/tourism-shops.test.cjs
-          node --test tools/hamakawasaki-transfer-badges.test.cjs
+      - name: Verify Hamakawasaki transfer badges
+        run: node --test tools/hamakawasaki-transfer-badges.test.cjs
       - name: Verify run-information state handling
         run: |
           node --check js/runinfo-evaluator.js
@@ -113,7 +122,7 @@ jobs:
   # searches for it. The previous same-job upload/deploy raced metadata
   # propagation and repeatedly reported 0 artifacts despite successful upload.
   deploy:
-    needs: [build, train-contracts, route-regression]
+    needs: [preflight, build, train-contracts, route-regression]
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     permissions:
@@ -145,3 +154,33 @@ jobs:
         if: steps.head.outputs.current == 'true'
         id: deployment
         uses: actions/deploy-pages@v5
+      - name: Checkout exact deployed commit for readback
+        if: steps.head.outputs.current == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Verify public runtime resources against deployed commit
+        if: steps.head.outputs.current == 'true'
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          test -n "$PAGE_URL"
+          case "$PAGE_URL" in https://*) ;; *) echo "::error::Unexpected Pages URL"; exit 1;; esac
+          temp="$(mktemp)"
+          trap 'rm -f "$temp"' EXIT
+          for file in index.html pages/{home,history,realtime,trains,tourism-event,tourism-shop,tourism-spot}.html data/core/{railway_data,station_i18n,tourism_data}.compact.json data/core/db-loader.js; do
+            matched=false
+            for attempt in 1 2 3 4 5 6; do
+              if curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 30 -H 'Cache-Control: no-cache' "${PAGE_URL%/}/$file?pt-ci=$GITHUB_SHA-$attempt" -o "$temp" && cmp -s "$file" "$temp"; then
+                matched=true
+                break
+              fi
+              sleep 5
+            done
+            if [ "$matched" != true ]; then
+              echo "::error file=$file::Public resource does not match deployed commit $GITHUB_SHA"
+              exit 1
+            fi
+            echo "PASS $file"
+          done

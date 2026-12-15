@@ -761,14 +761,19 @@ test('batch05 current venue identities and access',()=>{
 });
 
 
-test('batch07 gallery no longer routes as café; uncertain closure retained',()=>{
+test('batch07 gallery routes as a spot; retired café remains in historical evidence',()=>{
  const gallery=find('Noe Cafe gallery');
  assert.equal(getType(gallery),'spot');
  assert.deepEqual(gallery.tags,['all','museum']);
  assert.equal(gallery.fee,undefined);
  assert.equal(gallery.visitNotes,undefined);
  assert.ok(!data.spots.some(s=>s.name==='NOE CAFE'));
- assert.match(find('黒猫舎（くろねこしゃ）').hours_i18n.ja,/未確認/);
+ const retired=JSON.parse(read('data/core/tourism_ci_reconciliation_20261215.json')).records.find(r=>r.name==='黒猫舎（くろねこしゃ）');
+ assert.ok(retired && retired.after===null);
+ assert.match(retired.before.hours_i18n.ja,/未確認/);
+ assert.ok(!data.spots.some(s=>s.name===retired.name));
+ assert.ok(retired.sources.some(url=>url.includes('55b5d958ec05886b29c0598bad805c63ab4e0d28')));
+ assert.ok(retired.archivedImage?.sha);
 });
 
 

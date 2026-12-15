@@ -2455,6 +2455,364 @@
           }
         ]
       }
+    },
+    {
+      "name": "ポケモンセンターMEGA TOKYO",
+      "sources": [
+        "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-megatokyo/",
+        "https://sunshinecity.jp/shop/shop_list/entry-584.html",
+        "https://www.pokemon-card.com/info/2000/20000101_001097.html",
+        "https://www.pokemongo.jp/golab/",
+        "https://shop.pokemon.co.jp/ja/shop/pokemoncafe-pikachusweets/"
+      ],
+      "reason": "恢复提交 2f63f12 已记录的官方菜单及访问备注变更；本轮未重新核验来源。",
+      "before": {
+        "name": "ポケモンセンターMEGA TOKYO",
+        "coord": [
+          35.7288,
+          139.71955
+        ],
+        "dist": "12 min walk",
+        "desc": "池袋サンシャインシティ内にあるポケモン公式ショップ。ぬいぐるみ・カード・ゲームなど、限定グッズも充実。",
+        "tags": [
+          "all",
+          "shopping"
+        ],
+        "image": "../images/観光地/ポケモンセンター MEGA TOKYO.jpg",
+        "hours": "10:00～20:00",
+        "fee": "無料（入場）",
+        "name_i18n": {
+          "ja": "ポケモンセンターMEGA TOKYO",
+          "zh": "宝可梦中心 MEGA TOKYO",
+          "en": "Pokémon Center MEGA TOKYO",
+          "ko": "포켓몬센터 MEGA TOKYO"
+        },
+        "desc_i18n": {
+          "ja": "池袋サンシャインシティ内にあるポケモン公式ショップ。ぬいぐるみ・カード・ゲームなど、限定グッズも充実。",
+          "zh": "位于池袋太阳城的宝可梦官方商店。玩偶、卡牌、游戏等商品齐全，还有限定周边。",
+          "en": "The official Pokémon shop inside Sunshine City Ikebukuro. Plush toys, cards, games and exclusive goods in abundance.",
+          "ko": "이케부쿠로 선샤인시티 안에 있는 포켓몬 공식 스토어예요. 인형, 카드, 게임 등 한정 굿즈도 가득해요."
+        },
+        "hours_i18n": {
+          "ja": "10:00～20:00",
+          "zh": "10:00～20:00",
+          "en": "10:00～20:00",
+          "ko": "10:00～20:00"
+        },
+        "fee_i18n": {
+          "ja": "無料（入場）",
+          "zh": "免费（入场）",
+          "en": "Free（entry）",
+          "ko": "무료（입장）"
+        },
+        "address": "東京都豊島区東池袋3-1-2 サンシャインシティ専門店街アルパ2F",
+        "menu": [
+          {
+            "item": "ポケモンカードステーション",
+            "kind": "experience",
+            "sourceUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-megatokyo",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/ポケモンセンター MEGA TOKYO.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "Pokémon GO Lab.",
+            "kind": "experience",
+            "sourceUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-megatokyo",
+            "sourceType": "official",
+            "verifiedAt": "2026-11-03",
+            "cover": "../images/観光地/ポケモンセンター MEGA TOKYO.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ポケモンカードステーション",
+            "zh": "宝可梦卡牌专区",
+            "en": "Pokémon Card Station",
+            "ko": "포켓몬 카드 스테이션"
+          },
+          {
+            "ja": "Pokémon GO Lab.",
+            "zh": "Pokémon GO体验区",
+            "en": "Pokémon GO Lab",
+            "ko": "포켓몬 GO 랩"
+          }
+        ],
+        "recommendationReviewedAt": "2026-11-03",
+        "visitNotes": [
+          {
+            "text": "限定グッズは売り切れ注意",
+            "i18n": {
+              "ja": "限定グッズは売り切れ注意",
+              "zh": "限定周边可能售罄",
+              "en": "Exclusive goods may sell out",
+              "ko": "한정 굿즈는 품절 주의"
+            }
+          },
+          {
+            "text": "土日は混雑しやすい",
+            "i18n": {
+              "ja": "土日は混雑しやすい",
+              "zh": "周末人流较多",
+              "en": "Crowded on weekends",
+              "ko": "주말에는 혼잡할 수 있어요"
+            }
+          }
+        ],
+        "brandId": "pokemon-center",
+        "branchType": "themed",
+        "officialStoreUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-megatokyo",
+        "brandReviewedAt": "2026-12-07"
+      },
+      "after": {
+        "name": "ポケモンセンターMEGA TOKYO",
+        "coord": [
+          35.7288,
+          139.71955
+        ],
+        "dist": "池袋駅 徒歩約8分",
+        "desc": "ポケモンセンターメガトウキョーは、池袋のサンシャインシティ専門店街アルパ2階に2014年12月に開業したポケモンの大型公式ショップ。2019年12月には売場と関連施設が拡充され、買い物とゲーム体験を組み合わせた施設へと発展した。\n\nゲームソフト、カードゲーム、ぬいぐるみ、キャラクター雑貨などのオリジナル商品を取り扱う。コレクション向けの商品から日常使いの雑貨、贈り物まで、幅広い用途で商品を選べる。新商品や期間限定商品は発売時期によって品ぞろえや販売方法が変わる。\n\n同じフロアにはカード対戦や交流の場となるポケモンカードステーション、トレーナー同士の交流を楽しめる世界初の公式Pokémon GOスペース「Pokémon GO Lab.」、ポケモンを題材にした飲食物を持ち帰りで提供する別店舗「ピカチュウスイーツ」がある。サンシャインシティの他のキャラクターショップや乙女ロードと合わせて巡ることもできる。",
+        "tags": [
+          "all",
+          "shopping"
+        ],
+        "image": "../images/観光地/ポケモンセンター MEGA TOKYO.jpg",
+        "hours": "10:00～20:00",
+        "fee": "入店無料（商品・一部体験は別途）",
+        "name_i18n": {
+          "ja": "ポケモンセンターMEGA TOKYO",
+          "zh": "宝可梦中心 MEGA TOKYO",
+          "en": "Pokémon Center MEGA TOKYO",
+          "ko": "포켓몬센터 MEGA TOKYO"
+        },
+        "desc_i18n": {
+          "ja": "ポケモンセンターメガトウキョーは、池袋のサンシャインシティ専門店街アルパ2階に2014年12月に開業したポケモンの大型公式ショップ。2019年12月には売場と関連施設が拡充され、買い物とゲーム体験を組み合わせた施設へと発展した。\n\nゲームソフト、カードゲーム、ぬいぐるみ、キャラクター雑貨などのオリジナル商品を取り扱う。コレクション向けの商品から日常使いの雑貨、贈り物まで、幅広い用途で商品を選べる。新商品や期間限定商品は発売時期によって品ぞろえや販売方法が変わる。\n\n同じフロアにはカード対戦や交流の場となるポケモンカードステーション、トレーナー同士の交流を楽しめる世界初の公式Pokémon GOスペース「Pokémon GO Lab.」、ポケモンを題材にした飲食物を持ち帰りで提供する別店舗「ピカチュウスイーツ」がある。サンシャインシティの他のキャラクターショップや乙女ロードと合わせて巡ることもできる。",
+          "zh": "宝可梦中心 MEGA TOKYO 于2014年12月在池袋阳光城ALPA二层开业，是大型宝可梦官方商店。2019年12月扩充卖场及关联设施，发展为结合购物与游戏体验的综合主题店。\n\n店内经营游戏软件、集换式卡牌、毛绒玩偶及原创角色杂货，可选购收藏品、日用杂货和礼品。新品及限时商品的供应情况和销售方式随发售时期变化。\n\n同层设有提供卡牌对战与交流的宝可梦卡牌体验区、全球首个Pokémon GO官方交流空间Pokémon GO Lab.，以及另设的外带主题甜品店皮卡丘甜品。可与阳光城其他角色商店及乙女路一同游览。",
+          "en": "Pokémon Center MEGA TOKYO opened in December 2014 on the second floor of ALPA at Sunshine City in Ikebukuro. Its retail and related spaces expanded in December 2019, combining shopping with gaming experiences.\n\nThe official shop offers games, trading cards, plush toys and original character merchandise, from collectibles to everyday goods and gifts. Availability and purchase procedures for new and limited products vary by release.\n\nThe same floor houses the Pokémon Card Station for card battles and community activities, Pokémon GO Lab., the first official space for Pokémon GO, and a separate takeaway sweets shop, Pikachu Sweets. Visitors can combine their visit with other character shops at Sunshine City and nearby Otome Road.",
+          "ko": "포켓몬센터 MEGA TOKYO는 2014년 12월 이케부쿠로 선샤인시티 알파 2층에 개장한 대형 포켓몬 공식 매장이다. 2019년 12월 판매 공간과 관련 시설을 확장해 쇼핑과 게임 체험을 함께 즐길 수 있는 공간으로 발전했다.\n\n게임 소프트웨어, 트레이딩 카드, 봉제인형, 캐릭터 오리지널 굿즈 등을 취급하며 수집품부터 생활잡화와 선물까지 고를 수 있다. 신상품과 한정 상품의 재고 및 판매 방식은 출시 시기에 따라 달라진다.\n\n같은 층에는 카드 대전과 교류를 위한 포켓몬 카드 스테이션, 세계 최초의 공식 Pokémon GO 공간인 Pokémon GO Lab., 별도의 테이크아웃 디저트 매장인 피카츄 스위츠가 있다. 선샤인시티의 다른 캐릭터 매장이나 오토메 로드와 함께 둘러보기 좋다."
+        },
+        "hours_i18n": {
+          "ja": "10:00～20:00",
+          "zh": "10:00～20:00",
+          "en": "10:00～20:00",
+          "ko": "10:00～20:00"
+        },
+        "fee_i18n": {
+          "ja": "入店無料（商品・一部体験は別途）",
+          "zh": "免费入店（商品及部分体验另付费）",
+          "en": "Free entry (goods and some activities cost extra)",
+          "ko": "입장 무료 (상품·일부 체험 별도)"
+        },
+        "address": "東京都豊島区東池袋3-1-2 サンシャインシティ専門店街アルパ2F",
+        "menu": [
+          {
+            "item": "ぬいぐるみ・マスコット",
+            "kind": "category",
+            "sourceUrl": "https://sunshinecity.jp/shop/shop_list/entry-584.html",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "ポケモンカードゲーム",
+            "kind": "category",
+            "sourceUrl": "https://sunshinecity.jp/shop/shop_list/entry-584.html",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "ゲームソフト・関連商品",
+            "kind": "category",
+            "sourceUrl": "https://sunshinecity.jp/shop/shop_list/entry-584.html",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "オリジナルキャラクターグッズ",
+            "kind": "category",
+            "sourceUrl": "https://sunshinecity.jp/shop/shop_list/entry-584.html",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "ポケモンカードステーション",
+            "kind": "experience",
+            "sourceUrl": "https://www.pokemon-card.com/info/2000/20000101_001097.html",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "Pokémon GO Lab.",
+            "kind": "experience",
+            "sourceUrl": "https://www.pokemongo.jp/golab/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "ピカチュウスイーツ（同フロアの別店舗）",
+            "kind": "experience",
+            "sourceUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncafe-pikachusweets/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "ぬいぐるみ・マスコット",
+            "zh": "毛绒玩偶及挂件",
+            "en": "Plush toys & mascots",
+            "ko": "봉제인형·마스코트"
+          },
+          {
+            "ja": "ポケモンカードゲーム",
+            "zh": "宝可梦集换式卡牌",
+            "en": "Pokémon Trading Card Game",
+            "ko": "포켓몬 카드 게임"
+          },
+          {
+            "ja": "ゲームソフト・関連商品",
+            "zh": "游戏软件及相关商品",
+            "en": "Video games & related goods",
+            "ko": "게임 소프트웨어·관련 상품"
+          },
+          {
+            "ja": "オリジナルキャラクターグッズ",
+            "zh": "原创角色周边",
+            "en": "Original character merchandise",
+            "ko": "오리지널 캐릭터 굿즈"
+          },
+          {
+            "ja": "ポケモンカードステーション",
+            "zh": "宝可梦卡牌体验区",
+            "en": "Pokémon Card Station",
+            "ko": "포켓몬 카드 스테이션"
+          },
+          {
+            "ja": "Pokémon GO Lab.",
+            "zh": "Pokémon GO官方体验区",
+            "en": "Pokémon GO Lab.",
+            "ko": "Pokémon GO Lab."
+          },
+          {
+            "ja": "ピカチュウスイーツ（同フロアの別店舗）",
+            "zh": "皮卡丘甜品（同层独立店铺）",
+            "en": "Pikachu Sweets (separate shop on the same floor)",
+            "ko": "피카츄 스위츠 (같은 층 별도 매장)"
+          }
+        ],
+        "recommendationReviewedAt": "2026-12-15",
+        "visitNotes": [
+          {
+            "text": "新商品・限定商品の販売方法や混雑時の入店条件は日によって異なる。",
+            "i18n": {
+              "ja": "新商品・限定商品の販売方法や混雑時の入店条件は日によって異なる。",
+              "zh": "新品、限定品的销售方式及拥挤时的入店条件因日期而异。",
+              "en": "Sales procedures and entry rules on busy days may vary.",
+              "ko": "신상품·한정 상품 판매 방식과 혼잡 시 입장 조건은 날짜에 따라 다르다."
+            }
+          }
+        ],
+        "brandId": "pokemon-center",
+        "branchType": "themed",
+        "officialStoreUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-megatokyo/",
+        "brandReviewedAt": "2026-12-15",
+        "tourismType": "shop"
+      }
+    },
+    {
+      "name": "黒猫舎（くろねこしゃ）",
+      "sources": [
+        "https://github.com/biubiu52011/pixel-tetsudo/commit/55b5d958ec05886b29c0598bad805c63ab4e0d28"
+      ],
+      "reason": "按既有提交撤出现役，保留旧记录和原图 Git blob；本轮不另行认定闭店事实。",
+      "before": {
+        "name": "黒猫舎（くろねこしゃ）",
+        "coord": [
+          35.740871,
+          139.777339
+        ],
+        "dist": "町屋駅より徒歩6分",
+        "desc": "荒川の閑静な住宅街に佇むレトロな純喫茶。名物は猫の形をした鮭おにぎり「猫むすび」で、食べるのがもったいない可愛さ。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+        "hours": "営業状況未確認。来店前に要確認。",
+        "fee": "猫むすび御膳 750円〜",
+        "name_i18n": {
+          "ja": "黒猫舎（くろねこしゃ）",
+          "zh": "黑猫舍",
+          "en": "Kuroneko-sha",
+          "ko": "쿠로네코샤"
+        },
+        "desc_i18n": {
+          "ja": "荒川の閑静な住宅街に佇むレトロな純喫茶。名物は猫の形をした鮭おにぎり「猫むすび」で、食べるのがもったいない可愛さ。",
+          "zh": "坐落在荒川幽静住宅街的复古纯喫茶。招牌是猫形鲑鱼饭团「猫饭团」，可爱得舍不得吃。",
+          "en": "A retro kissaten in a quiet Arakawa residential street; the cat-shaped salmon 'neko-musubi' is too cute to eat.",
+          "ko": "아라카와 고요한 주택가의 레트로 순다방. 명물은 고양이 모양 연어 주먹밥 '네코무스비'."
+        },
+        "hours_i18n": {
+          "ja": "営業状況未確認。来店前に要確認。",
+          "zh": "营业状态尚未确认，前往前请核实。",
+          "en": "Operating status unconfirmed; verify before visiting.",
+          "ko": "영업 상태 미확인. 방문 전 확인 필요."
+        },
+        "fee_i18n": {
+          "ja": "猫むすび御膳 750円〜",
+          "zh": "猫咪饭团御膳 750日元起",
+          "en": "From ¥750 (Neko-musubi Gozen)",
+          "ko": "네코 무스비 정식 750엔~"
+        },
+        "address": "東京都荒川区荒川6-30-1",
+        "menu": [
+          {
+            "item": "猫むすび御膳",
+            "price": "750円",
+            "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "猫FACE",
+            "price": "1,400円",
+            "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+            "coverRole": "shop"
+          },
+          {
+            "item": "全部羊羹",
+            "price": "1,800円",
+            "cover": "../images/観光地/黒猫舎（くろねこしゃ）.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "猫むすび御膳",
+            "zh": "猫咪饭团御膳",
+            "en": "Neko-musubi Gozen",
+            "ko": "네코 무스비 정식"
+          },
+          {
+            "ja": "猫FACE（猫形最中）",
+            "zh": "猫脸最中",
+            "en": "Cat FACE (cat-shaped monaka)",
+            "ko": "캣 FACE(고양이 모나카)"
+          },
+          {
+            "ja": "全部羊羹",
+            "zh": "全部羊羹（猫咪造型羊羹）",
+            "en": "\"All\" Yokan (cat-shaped)",
+            "ko": "\"전부\" 요칸(고양이 모양)"
+          }
+        ]
+      },
+      "after": null,
+      "archivedImage": {
+        "path": "docs/audits/retired-tourism/黒猫舎（くろねこしゃ）.jpg",
+        "sha": "ddf0889b5da72f6d33744e77190cab3ccadfb2f5",
+        "original": "../images/観光地/黒猫舎（くろねこしゃ）.jpg"
+      }
     }
   ]
 }
