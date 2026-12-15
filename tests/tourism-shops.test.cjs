@@ -253,8 +253,8 @@ test('recommendations and practical visit notes are separate and generated snaps
       }
     }
   }
-  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 367,
-    '367 product records retain image references after removal of Pia Cuore storefront placeholder');
+  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 366,
+    '366 product records retain image references after retiring Penguin Bar Ikebukuro');
   assert.equal(removedIllustrationCount, 4);
   assert.equal(removedIllustrations.size, 0);
   assert.equal(textOnlyProductCount, 28, 'reviewed items without images retain their source evidence');

@@ -244,7 +244,7 @@ test('actual homepage recommendation cards generate canonical links in all four 
 });
 test('classification migration preserves visits and official items', () => {
   const shops=data.spots.filter(s=>getType(s)==='shop');
-  assert.equal(shops.length,272);
+  assert.equal(shops.length,271);
   for (const s of shops) assert.ok(!s.menu || s.menu.every(m=>m.kind!=='note'),s.name);
   const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));
   assert.equal(audit.reclassified.length,16);
@@ -704,13 +704,19 @@ test('商场、公园、座禅标签与永久停业删除规则', () => {
     assert.equal(getType(find(name)),kind,name);
   }
   const archive=JSON.parse(read('data/core/tourism_permanent_closure_archive.json'));
-  assert.equal(archive.records.length,11);
+  assert.equal(archive.records.length,12);
   const chura=archive.records.find(r=>r.name==='chura＊chura');
   assert.equal(chura.closedAt,'2024-11-23');
   assert.equal(chura.replacementEvidence.openedAt,'2025-02-17');
   assert.equal(chura.record.address,'東京都豊島区要町3-10-4');
   assert.ok(chura.sources.length>=3);
   assert.ok(!data.spots.some(s=>s.name==='chura＊chura'));
+  const penguin=archive.records.find(r=>r.name==='ペンギンのいるBAR　池袋');
+  assert.equal(penguin.closedAt,'2022-06-15');
+  assert.equal(penguin.relocationEvidence.openedAt,'2022-10-17');
+  assert.equal(penguin.relocationEvidence.closedAt,'2024-04-07');
+  assert.ok(penguin.sources.length>=4);
+  assert.ok(!data.spots.some(s=>s.name===penguin.name));
   for(const r of archive.records){assert.ok(r.source.startsWith('https://'));assert.equal(r.record.businessStatus,'reported_closed');assert.ok(!data.spots.some(s=>s.name===r.name),r.name);}
   assert.ok(data.spots.every(s=>s.businessStatus!=='reported_closed'));
 

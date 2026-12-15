@@ -22,6 +22,8 @@
 
 ## 2026-12-15 — 观光详情与列表信息治理（PARTIAL）
 
+- 2026-12-15 ペンギンのいるBAR 池袋：店长2022-06-02公告 https://camp-fire.jp/projects/314567/view/activities/385111 确认池袋旧店2022-06-15停业搬迁；https://kichijoji.keizai.biz/headline/3211/ 与 https://tabelog.com/tokyo/A1320/A132001/13276413/ 确认吉祥寺新店2022-10-17开业，https://kichifan.com/2024/03/13/pengindining/ 、https://kichinavi.net/penguin-dining/ 确认2024-04-07闭店，旧店 https://tabelog.com/tokyo/A1305/A130501/13160857/ 标闭店。按永久闭店规则撤出现役列表及推荐审计，旧完整记录、历史备注索引及原图引用归档，原图片文件保留；不新增吉祥寺店、不迁用图片。现役503→502、店铺272→271、遗留未核验308→307，官方推荐91、缺推荐143不变。三套数据同步、计数验证，正式CI和线上验收待回读。未改模板/CSS、未新增PR或分支。
+
 - 2026-12-15 Viet Shop：旧目录 https://tabelog.com/tokyo/A1305/A130503/13198520/ 标掲載保留，现名VIET MART目录 https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/ 同地址、同Facebook；转载店方2025帖子 https://www.findglocal.com/JP/Shinjuku-ku/756832641053466/Viet-Mart-Takadanobaba-%E3%83%99%E3%83%88%E3%83%9E%E3%83%BC%E3%83%88 佐证现名、TOYBOX楼及步行约2分钟。保留原路由键，四语显示名更新为VIET MART，分类食品/购物、营业时间注明待确认，删除旧午餐999円及暂时隐藏未核验主图（文件保留）。转载中2025年バインクオン及节庆食品作为历史介绍，官方Facebook无法直读，不新增现行已核验推荐。原记录与证据归档 data/core/tourism_viet_mart_review_20261215.json。503条现役及推荐计数不变，其余502条不变；完整CI及线上验收待回读。未新增模板、CSS、PR或分支。
 
 - 2026-12-15 Pia Cuore：https://www.hotpepper.jp/strJ001049904/ 与 https://www.jimore.net/info/piacuore/ 对照确认高田马场新东大楼3F、通常18–24时（日曜休，需确认）；地方更新索引 https://www.jimore.net/updateinfo/ 2026-12-04仍有更新。https://www.hotpepper.jp/strJ001049904/food/ 为2024-03-29店铺发布菜单，核验四项菜名，不将旧价当当前价；删除旧2300円起套餐及店铺图作为菜品封面，旧记录及备注修正归档于 data/core/tourism_pia_cuore_review_20261215.json。四语同步，保留原主图，表演预约条件改为向店方确认。官方推荐87→91、遗留309→308、缺推荐仍143。503条现役及其余502条保持，未改模板/CSS、未开PR或分支。完整测试及线上验收待回读。
