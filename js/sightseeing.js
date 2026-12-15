@@ -19,6 +19,9 @@
     park: 'tourism.tag_park',
     modern: 'tourism.tag_modern',
     play: 'tourism.tag_play',
+    experience: 'tourism.tag_experience',
+    craft: 'tourism.tag_craft',
+    culture: 'tourism.tag_culture',
     // 补齐数据中实际使用的细分标签，避免无图卡片出现空白。
     restaurant: 'tourism.tag_restaurant',
     cafe: 'tourism.tag_cafe',
@@ -39,7 +42,7 @@
   // 非类型维度（landmark/family/駅直结 等）保留在 TAG_LABELS 作卡片徽章，不进筛选条
   const TAG_FILTERS = [
     { key: 'culture', label: 'tourism.group_culture',
-      match: ['shrine', 'temple', 'museum', 'history', 'modern']
+      match: ['shrine', 'temple', 'museum', 'history', 'modern', 'craft', 'culture']
     },
     { key: 'gourmet', label: 'tourism.group_gourmet',
       // 亲子 family 是受众维度，不应把游乐设施误归入美食筛选。
@@ -53,7 +56,7 @@
       match: ['nature', 'park']
     },
     { key: 'experience', label: 'tourism.group_experience',
-      match: ['play', 'event', 'seasonal']
+      match: ['play', 'event', 'seasonal', 'experience']
     }
   ];
 
@@ -108,7 +111,7 @@
     // 百货商场优先归景点。
     if (tags.indexOf('mall') >= 0) return 'spot';
     // TourismType 是正常路径的唯一分类来源；回退路径也覆盖吃、喝、购物与玩乐。
-    var shopTags = ['food', 'restaurant', 'cafe', 'sweets', 'drink', 'bar', 'bakery', 'local_specialty', 'shopping', 'shop', 'store', 'hotel', 'play'];
+    var shopTags = ['food', 'restaurant', 'cafe', 'sweets', 'drink', 'bar', 'bakery', 'local_specialty', 'shopping', 'shop', 'store', 'hotel', 'play', 'experience'];
     if (tags.some(function(tag) { return shopTags.indexOf(tag) >= 0; })) return 'shop';
     return 'spot';
   }

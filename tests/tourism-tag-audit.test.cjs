@@ -875,3 +875,58 @@ test('第二十一批：银之塔价格、鲷鱼烧体验及神田营业时间',
  for(const s of [gin,gur,kan]){assert.equal(getType(s),'shop');assert.equal(s.menu.length,s.menu_i18n.length);for(const l of ['ja','zh','en','ko']){assert.ok(s.hours_i18n[l]);assert.ok(s.fee_i18n[l]);assert.ok(s.visitNotes[0].i18n[l]);}}
  const audit=JSON.parse(read('data/core/tourism_recommendation_audit.json'));const shops=data.spots.filter(s=>getType(s)==='shop');assert.equal(audit.totals.verified,shops.flatMap(s=>s.menu||[]).filter(m=>m.sourceType==='official'&&m.sourceUrl).length);assert.equal(audit.totals.notes,shops.reduce((n,s)=>n+(s.visitNotes||[]).length,0));
 });
+
+test('传统工艺体验使用独立标签并保留商家路由和既有筛选组', () => {
+  const context = { window: {} };
+  vm.runInNewContext(read('js/tourism-type.js'), context);
+  vm.runInNewContext(read('js/translations.js'), context);
+  const type = context.window.TourismType;
+  const shop = find('おかめ工房');
+  assert.deepEqual(shop.tags, ['all', 'experience', 'craft', 'shopping']);
+  assert.equal(type.getSpotType(shop), 'shop');
+  assert.equal(type.getSpotType({tags:['all','experience']}), 'shop');
+  assert.equal(type.getSpotType({tags:['all','event','experience']}), 'event');
+  assert.equal(type.getSpotType({tourismType:'spot',tags:['all','experience']}), 'spot');
+  const station = 'Nakai';
+  const grid = {innerHTML:''};
+  let click;
+  const filters = {innerHTML:'',dataset:{},addEventListener:(name,fn)=>{if(name==='click')click=fn;}};
+  const records = [shop, find('東京大仏（乗蓮寺）')];
+  const proximity = {
+    getNearbySpotsByStation:()=>records.map((spot,i)=>({spot,distance:100+i,stationId:station})),
+    formatWalkMinutes:()=>'2 min'
+  };
+  const window = Object.assign(context.window,{
+    TOURISM_SPOTS:records,STATION_COORDS:{[station]:[35.71,139.68]},
+    TourismProximity:proximity,addEventListener(){}
+  });
+  const document = {
+    readyState:'loading',
+    getElementById:id=>id==='smGrid'?grid:id==='smTagFilters'?filters:null,
+    querySelector:()=>null, addEventListener(){}
+  };
+  vm.runInNewContext(read('js/sightseeing.js'),{window,document,TourismProximity:proximity,setTimeout:()=>0});
+  window.SightseeingModule.init({station,lang:'ja'});
+  const select = key => click({target:{closest:()=>({getAttribute:()=>key})},preventDefault(){}});
+  for (const [lang, labels] of Object.entries({
+    en:['Experience','Crafts','Culture'], zh:['体验','工艺','文化'],
+    ja:['体験','工芸','文化'], ko:['체험','공예','문화']
+  })) {
+    window.currentLang = lang;
+    window.SightseeingModule.setLang(lang);
+    assert.deepEqual(['experience','craft','culture'].map(key=>window.t('tourism.tag_'+key)),labels);
+    select('experience');
+    assert.ok(grid.innerHTML.includes('tourism-shop.html?station=Nakai'));
+    assert.ok(grid.innerHTML.includes(encodeURIComponent(shop.name)));
+    assert.ok(!grid.innerHTML.includes(encodeURIComponent(records[1].name)));
+    assert.ok(grid.innerHTML.includes(labels[0]) && grid.innerHTML.includes(labels[1]));
+    select('culture');
+    assert.ok(grid.innerHTML.includes(encodeURIComponent(shop.name)));
+    select('shopping');
+    assert.ok(grid.innerHTML.includes(encodeURIComponent(shop.name)));
+    select(null);
+  }
+  for (const tag of ['experience','craft','culture']) {
+    assert.ok(read('css/tourism-styles.css').includes('.tag-badge.'+tag));
+  }
+});

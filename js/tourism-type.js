@@ -19,7 +19,8 @@
     shop: 1,
     store: 1,
     hotel: 1,
-    play: 1
+    play: 1,
+    experience: 1
   };
 
   function normalizeType(value) {
