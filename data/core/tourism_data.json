@@ -30080,7 +30080,7 @@
         139.70671
       ],
       "dist": "高田馬場駅 徒歩30秒",
-      "desc": "高田馬場駅すぐのスパイスカレー店。看板メニューのスープカレーに加え、いりこのアンチョビチキンも人気。売り切れ次第閉店なので早めに。",
+      "desc": "高田馬場のスパイスカレー専門店。伊吹島産のアンチョビでうま味を加え、毎朝挽くスパイスで香り豊かに仕上げたチキンカレーを提供する。木・金曜には数量限定の辛口カレーもあり、持ち帰りにも対応する。",
       "tags": [
         "all",
         "food"
@@ -30095,10 +30095,10 @@
         "ko": "프네우마 카레"
       },
       "desc_i18n": {
-        "ja": "高田馬場駅すぐのスパイスカレー店。看板メニューのスープカレーに加え、いりこのアンチョビチキンも人気。売り切れ次第閉店なので早めに。",
-        "zh": "高田马场站旁的香料咖喱店。招牌汤咖喱之外，煮干鳀鱼鸡肉也颇受欢迎。售罄即关门，建议趁早。",
-        "en": "A spice curry shop right by Takadanobaba Station; soup curry is the signature, with niboshi anchovy chicken also a hit. It closes when sold out, so go early.",
-        "ko": "다카다노바바역 바로 앞 스파이스 카레 전문점. 시그니처 수프카레 외에 니보시 안초비 치킨도 인기. 매진되면 문을 닫으니 일찍 가세요."
+        "ja": "高田馬場のスパイスカレー専門店。伊吹島産のアンチョビでうま味を加え、毎朝挽くスパイスで香り豊かに仕上げたチキンカレーを提供する。木・金曜には数量限定の辛口カレーもあり、持ち帰りにも対応する。",
+        "zh": "高田马场的香料咖喱专门店，以伊吹岛产鳀鱼增添鲜味，每天研磨香料制作鸡肉咖喱。周四、周五供应限量辣味咖喱，支持外带。",
+        "en": "A spice curry shop in Takadanobaba serving chicken curry with anchovies from Ibuki Island and freshly ground spices. Limited spicy curry is available Thursdays and Fridays; takeaway is offered.",
+        "ko": "다카다노바바의 스파이스 카레 전문점으로 이부키섬산 안초비와 매일 갈아 만든 향신료를 사용한다. 목·금요일에는 한정 매운 카레를 판매하며 포장도 가능하다."
       },
       "hours_i18n": {
         "ja": "10:45～15:30、17:00～20:00(売切次第閉店)／日祝休",
@@ -30112,45 +30112,129 @@
         "en": "from ¥650",
         "ko": "650엔〜"
       },
-      "address": "東京都新宿区高田馬場1-17-10",
+      "address": "東京都新宿区高田馬場1-17-10 ふじ荘1F（西北側）",
       "menu": [
         {
-          "item": "チキンカレー（並盛）",
+          "item": "アンチョビチキンカレー",
           "price": "650円",
-          "cover": "../images/観光地/プネウマカレー.jpg",
-          "coverRole": "shop"
+          "sourceType": "official",
+          "sourceUrl": "https://pneumacurry.jimdofree.com/"
         },
         {
-          "item": "チキンカレー（大盛）",
-          "price": "750円",
-          "cover": "../images/観光地/プネウマカレー.jpg",
-          "coverRole": "shop"
+          "item": "特製辛口チキンカレー（木・金限定）",
+          "price": "700円",
+          "sourceType": "official",
+          "sourceUrl": "https://pneumacurry.jimdofree.com/"
         },
         {
-          "item": "チーズトッピング",
+          "item": "フライドオニオン",
+          "price": "50円",
+          "sourceType": "official",
+          "sourceUrl": "https://pneumacurry.jimdofree.com/"
+        },
+        {
+          "item": "たまご",
+          "price": "60円",
+          "sourceType": "official",
+          "sourceUrl": "https://pneumacurry.jimdofree.com/"
+        },
+        {
+          "item": "ひよこ豆のピクルス",
+          "price": "70円",
+          "sourceType": "official",
+          "sourceUrl": "https://pneumacurry.jimdofree.com/"
+        },
+        {
+          "item": "チーズ",
           "price": "100円",
-          "cover": "../images/観光地/プネウマカレー.jpg",
-          "coverRole": "shop"
+          "sourceType": "official",
+          "sourceUrl": "https://pneumacurry.jimdofree.com/"
+        },
+        {
+          "item": "ラッシー（スパイス入り）",
+          "price": "300円",
+          "sourceType": "official",
+          "sourceUrl": "https://pneumacurry.jimdofree.com/"
+        },
+        {
+          "item": "瓶ビール（334ml）",
+          "price": "350円",
+          "sourceType": "official",
+          "sourceUrl": "https://pneumacurry.jimdofree.com/"
+        },
+        {
+          "item": "チキンカレー・ルーのみ（持ち帰り）",
+          "price": "440円",
+          "sourceType": "official",
+          "sourceUrl": "https://pneumacurry.jimdofree.com/"
+        },
+        {
+          "item": "限定カレー・ルーのみ（持ち帰り）",
+          "price": "490円",
+          "sourceType": "official",
+          "sourceUrl": "https://pneumacurry.jimdofree.com/"
         }
       ],
       "menu_i18n": [
         {
-          "ja": "チキンカレー（並盛）",
-          "zh": "鸡肉咖喱（普通份）",
-          "en": "Chicken curry (regular)",
-          "ko": "치킨커리(보통)"
+          "ja": "アンチョビチキンカレー",
+          "zh": "鳀鱼鸡肉咖喱",
+          "en": "Anchovy chicken curry",
+          "ko": "안초비 치킨 카레"
         },
         {
-          "ja": "チキンカレー（大盛）",
-          "zh": "鸡肉咖喱（大份）",
-          "en": "Chicken curry (large)",
-          "ko": "치킨커리(대용량)"
+          "ja": "特製辛口チキンカレー（木・金限定）",
+          "zh": "特制辣味鸡肉咖喱（周四、周五限定）",
+          "en": "Special spicy chicken curry (Thu/Fri)",
+          "ko": "특제 매운 치킨 카레 (목·금)"
         },
         {
-          "ja": "チーズトッピング",
-          "zh": "芝士加料",
-          "en": "Cheese topping",
-          "ko": "치즈 토핑"
+          "ja": "フライドオニオン",
+          "zh": "炸洋葱",
+          "en": "Fried onions",
+          "ko": "튀긴 양파"
+        },
+        {
+          "ja": "たまご",
+          "zh": "鸡蛋",
+          "en": "Egg",
+          "ko": "달걀"
+        },
+        {
+          "ja": "ひよこ豆のピクルス",
+          "zh": "腌鹰嘴豆",
+          "en": "Pickled chickpeas",
+          "ko": "병아리콩 피클"
+        },
+        {
+          "ja": "チーズ",
+          "zh": "芝士",
+          "en": "Cheese",
+          "ko": "치즈"
+        },
+        {
+          "ja": "ラッシー（スパイス入り）",
+          "zh": "香料酸奶饮料",
+          "en": "Spiced lassi",
+          "ko": "스파이스 라씨"
+        },
+        {
+          "ja": "瓶ビール（334ml）",
+          "zh": "瓶装啤酒（334ml）",
+          "en": "Bottled beer (334 ml)",
+          "ko": "병맥주 (334ml)"
+        },
+        {
+          "ja": "チキンカレー・ルーのみ（持ち帰り）",
+          "zh": "鸡肉咖喱汁（外带）",
+          "en": "Chicken curry sauce (takeaway)",
+          "ko": "치킨 카레 소스 (포장)"
+        },
+        {
+          "ja": "限定カレー・ルーのみ（持ち帰り）",
+          "zh": "限定咖喱汁（外带）",
+          "en": "Limited curry sauce (takeaway)",
+          "ko": "한정 카레 소스 (포장)"
         }
       ],
       "visitNotes": [
@@ -30161,6 +30245,33 @@
             "zh": "售完即止。",
             "en": "Closes when sold out.",
             "ko": "완매 시 종료."
+          }
+        },
+        {
+          "text": "木・金曜の辛口カレーは15食限定。",
+          "i18n": {
+            "ja": "木・金曜の辛口カレーは15食限定。",
+            "zh": "周四、周五辣味咖喱限量15份。",
+            "en": "Spicy curry is limited to 15 servings on Thursdays and Fridays.",
+            "ko": "목·금요일 매운 카레는 15인분 한정."
+          }
+        },
+        {
+          "text": "中盛り＋50円、大盛り＋100円、ご飯少なめ−30円。",
+          "i18n": {
+            "ja": "中盛り＋50円、大盛り＋100円、ご飯少なめ−30円。",
+            "zh": "中份加50日元、大份加100日元、少饭减30日元。",
+            "en": "Medium +¥50, large +¥100, less rice −¥30.",
+            "ko": "중간 +50엔, 대용량 +100엔, 밥 적게 −30엔."
+          }
+        },
+        {
+          "text": "2026年12月10日～2027年1月5日は冬季休業（公式告知）。",
+          "i18n": {
+            "ja": "2026年12月10日～2027年1月5日は冬季休業（公式告知）。",
+            "zh": "2026年12月10日至2027年1月5日冬季休业（官方公告）。",
+            "en": "Winter closure: Dec 10, 2026–Jan 5, 2027 (official notice).",
+            "ko": "2026년 12월 10일~2027년 1월 5일 동계 휴업(공식 공지)."
           }
         }
       ]
