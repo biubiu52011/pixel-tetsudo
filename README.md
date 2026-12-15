@@ -39,15 +39,24 @@ ODPT 观测 + SQL 计划时刻表 -> ODPTClient -> DataFusion / 位置推定
 - 实时观测、时刻表推定和车辆证据必须分别保留来源。
 - 生成的 `.compact.json` 和 `.file.js` 是产物，不是独立编辑入口。
 
+## 观光与搜索
+
+景点、店铺和活动共享详情底座并保留各类型信息结构；景点的看点与提示统一为图文指南。
+地图以有证据的实际对象几何为准（点、线或面），没有可靠范围时显示真实代表点。
+首页搜索条件由 SearchUI 统一管理，复用既有站内选择控件；长期约束见工程规范。
+
 ## 开发检查
 
 ```powershell
 node data/core/generate-all.js --check
+node scripts/sync-page-scripts.cjs --check
 node --test tests/railway-browser-contract.test.cjs
 node --test tests/train-position-service-day.test.cjs
 git diff --check
 ```
 
+观光地图、景点指南和搜索条件分别运行 `tests/tourism-geometry.test.cjs`、
+`tests/tourism-spot-tips.test.cjs`、`tests/route-search-conditions.test.cjs`（使用 `node --test`）。
 再根据实际变更组件运行其他测试。本地测试、哈希比较或截图都不等于生产验收。
 
 ## 文档

@@ -1,6 +1,7 @@
 # Pixel Tetsudo 组件索引
 
-状态：当前源码级所有权。2026-11-26 已对照变更前 HEAD `2117c424` 核对源码。
+状态：当前源码级所有权。2026-11-26 已对照变更前 HEAD `2117c424` 核对源码；
+2026-12-16 基于 `ea25f2f5` 专项复核观光详情/地图、首页搜索条件及 CI/CD 入口，其他模块保留此前核对范围。
 部署版本和生产健康状态不属于本文件；时效证据记录在 `PROGRESS.md`。
 
 修改消费者前，先使用本索引找到现有所有者。下列公共入口是门面选录，不代表所有
@@ -61,6 +62,36 @@
 `SiteShell.mount()` 在页面、版本及挂载/组件节点未变时复用已有外壳，不重复发送 ready；`SiteShell.render()` 为显式重建入口。自动构建版本仅写入外壳导航，业务链接由各业务所有者管理；显式 `applyBuildToken(root)` 保留原相对路径和查询/片段。
 
 `css/style.css` 拥有全站视觉层级变量和公共挂载点布局：页眉及语言入口、吸顶导航、可伸展的 `#page-main`、自然贴底页尾。语言选择器在原 header 挂载点保留生命周期，`lang-bar.css` 固定至视口，`lang-init.js` 复用原语言交互并负责拖动、边缘吸附、菜单方向、键盘停靠及独立位置存储；不得覆盖 Modal；运行情报和观光弹窗使用 `--z-modal`，撤销通知使用 `--z-toast`，图库使用 `--z-gallery`。SVG 内部层级不参与全站 z-index。`DataState.clearPageState(container)` 在内容成功渲染或隐藏内容释放后清除占位状态，不改变数据来源语义。列车与运行情报列表共用 setRailwayPageRetry，恢复回调仅重新渲染，不再次请求 canonical 加载器；迟到的加载错误保留已挂载线路卡片。
+
+### 3.1 观光详情与地图
+
+| 能力 | 当前所有者 | 边界 |
+| --- | --- | --- |
+| 详情上下文、介绍、看点、指南、楼层、地图 | `js/tourism-core.js` / `TourismDetailCore` | 三类型共用；介绍转义后保留换行 |
+| 景点正文组装 | `js/tourism-spot.js` | 基本信息、介绍、楼层、指南、地图 |
+| 活动、店铺组装 | `js/tourism-event.js`、`js/tourism-shop.js` | 保留各类型原有布局 |
+| 共用及类型视觉 | `css/tourism-styles.css`、`css/tourism-{spot,event,shop}.css` | 类型样式限定于所属页面 |
+
+`TourismDetailCore.buildGuideHtml(spot)` 为景点指南入口；内部
+`buildHighlightGuideRows` 与 `buildGuideRows` 合并为单一 `guide-list`。
+看点用 `data-guide-source="highlight"` 标记，保留图片与元数据；普通提示保持原有语义分类。
+`buildHighlightPhoto` 统一站内图片路径检查；活动/店铺仍可使用各自现有渲染，
+不得将旧 highlight 卡片重新混入景点指南。`css/tourism-spot.css` 拥有图文行样式。
+
+共享地图内部 `getDetailGeometry` 读取当前对象的 `geometry`（兼容 `mapGeometry`），
+检查支持类型及基本坐标结构；闭环、自交与事实来源由数据审核承担，不能仅依赖运行时检查。
+`detailBounds` 和 `detailZoom` 统一边界及引擎尺度，`_initMapMaplibre` 与
+`_initMapLeaflet` 使用同一对象几何，后者为回退；无几何使用代表点。
+不将入口点、邻近对象或推测边界写成主体用地。
+
+### 3.2 首页搜索条件
+
+`pages/home.html` 提供四个原生 select（`searchTimeMode`、`searchPriority`、
+`searchFareType`、`searchTransferTime`）及次要条件面板。
+`js/search-ui.js` / SearchUI 的 `_initConditionMenus`、`_refreshConditionMenus`、
+`_bindConditionControls` 管理自绘 listbox、原生状态同步、语言和交互；
+`css/home-mobile.css` 拥有其 `condition-menu*` 样式。
+RouteSearch/RouteTimetable 仍为业务计算所有者，页面控件不复制算法。
 
 ## 4. 列车页所有权与加载顺序
 
@@ -127,6 +158,10 @@
 | 运行日/位置语义 | `node --test tests/train-position-service-day.test.cjs` |
 | 车次号图片运行时 | `node --test tests/train-number-png-runtime.test.cjs` |
 | 运行情报语义 | `node tools/runinfo-evaluator.test.js` 与相关范围测试 |
+| 景点指南 | `node --test tests/tourism-spot-tips.test.cjs` |
+| 观光地图 | `node --test tests/tourism-geometry.test.cjs` |
+| 观光数据/店铺审计 | `node --test tests/tourism-shops.test.cjs` |
+| 首页搜索条件 | `node --test tests/route-search-conditions.test.cjs` |
 | 页面脚本同步 | `scripts/` 下现有页面脚本测试与同步检查器 |
 
 根据变更所有者和全部受影响消费者选择额外测试。本地检查不能证明当前 Supabase、
