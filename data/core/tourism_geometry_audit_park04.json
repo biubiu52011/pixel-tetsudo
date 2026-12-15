@@ -1,0 +1,81 @@
+{
+  "batch": "MAP-PARK-04",
+  "reviewedAt": "2026-12-16",
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "https://www.openstreetmap.org/copyright",
+  "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+  "fetchedAt": "2026-09-18T09:32:35.109Z",
+  "scope": "Indicative visitor extent; existing coordinate contained and mapped area within 12% of official published area; not legal boundary; no live OSM verification.",
+  "records": [
+    {
+      "name": "新宿御苑",
+      "id": "way/15772074",
+      "type": "Polygon",
+      "osmAreaM2": 577142,
+      "officialArea": 583000,
+      "points": 72,
+      "coord": [
+        35.6852,
+        139.71
+      ],
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/way/15772074",
+        "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+        "fetchedAt": "2026-09-18T09:32:35.109Z",
+        "scope": "mapped visitor area; not legal or surveyed boundary",
+        "officialReference": "https://policies.env.go.jp/national-garden/shinjukugyoen/intro/overview/",
+        "osmAreaM2": 577142,
+        "officialReferenceAreaM2": 583000
+      }
+    }
+  ],
+  "officialGIS": {
+    "catalog": "https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d2000000024",
+    "url": "https://data.storage.data.metro.tokyo.lg.jp/toshiseibi/01_kouenryokuchi.zip",
+    "status": "Download unavailable in current environment; geometry not ingested."
+  },
+  "deferredReasons": {
+    "上野恩賜公園": "OSM relation/5413419 (640416 m²) exceeds official 538506.96 m² by 18.9%; MAP-PARK-01 deferral retained. Use verified official GIS.",
+    "小石川後楽園": "Existing coordinate 35.7057,139.762 outside OSM way/20028327; verify location before import.",
+    "葛西臨海公園": "Existing representative coordinate outside OSM way/689336469 despite area difference within threshold; verify access point and mapped scope."
+  },
+  "remainingParkTaggedWithoutGeometry": [
+    "虹の広場（荒川河川敷）",
+    "荒川区立 瑞光公園",
+    "柳原千草園",
+    "隅田川テラス（千住発着場）",
+    "小石川後楽園",
+    "上野恩賜公園",
+    "石神井公園",
+    "葛西臨海公園",
+    "旧古河庭園",
+    "六義園",
+    "哲学堂公園",
+    "堀切菖蒲園",
+    "名主の滝公園",
+    "小川広場",
+    "横十間川親水公園",
+    "常夜灯公園",
+    "なぎさポニーランド",
+    "清澄庭園",
+    "新倉ふるさと民家園",
+    "東京大学大学院理学系研究科附属植物園（小石川植物園）",
+    "あだち五色桜の散歩みち",
+    "伊興遺跡公園",
+    "千住ほんちょう公園",
+    "江北公園",
+    "総合スポーツセンター公園",
+    "千住スポーツ公園",
+    "上沼田東公園",
+    "大谷田南公園",
+    "都立舎人公園",
+    "都市農業公園",
+    "足立堀之内公園",
+    "葛西用水親水水路"
+  ],
+  "remainingNote": "Inventory only: park tag may include linear walks, small sites and other exceptions. Review individually; do not fabricate geometry."
+}

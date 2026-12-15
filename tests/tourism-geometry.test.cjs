@@ -246,3 +246,24 @@ test('桑袋ビオトープ公園采用可追溯的真实闭合范围，原坐�
   assert.equal(geometry.type,'Polygon');
   for(const engine of ['leaflet','maplibre'])assert.ok(run(engine,geometry).some(c=>c[0]==='bounds'));
 });
+
+
+test('MAP-PARK-04 verified polygon and explicit remaining park-tag inventory',()=>{
+  const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const audit=JSON.parse(read('data/core/tourism_geometry_audit_park04.json'));
+  assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);
+  const offline={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),offline);
+  assert.equal(JSON.stringify(offline.window.RAILWAY_TOURISM),JSON.stringify(data));
+  const box={window:{t:k=>k}};vm.runInNewContext(source,box);
+  for(const r of audit.records){
+    const s=data.spots.find(x=>x.name===r.name);assert.ok(s);
+    assert.equal(s.geometry.type,r.type);assert.deepEqual(s.geometrySource,r.geometrySource);
+    assert.ok(Math.abs(r.osmAreaM2-r.officialArea)/r.officialArea<=0.12);
+    for(const ring of s.geometry.coordinates){assert.ok(ring.length>=4);assert.deepEqual(ring[0],ring.at(-1));assert.ok(ring.every(p=>p.length===2&&p.every(Number.isFinite)));}
+    const g=box.window.TourismDetailCore.buildContext(s,'').mapGeometry;
+    for(const engine of ['leaflet','maplibre'])assert.ok(run(engine,g).some(c=>c[0]==='bounds'));
+  }
+  const known=new Set(audit.remainingParkTaggedWithoutGeometry);
+  for(const s of data.spots.filter(x=>x.tags?.includes('park')&&!x.geometry))assert.ok(known.has(s.name),'Unreviewed park without geometry: '+s.name);
+});
