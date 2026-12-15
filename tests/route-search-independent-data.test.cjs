@@ -50,3 +50,13 @@ test('internal operational number is not rendered by the journey UI',()=>{
   assert.doesNotMatch(ui,/journey-schedule|経路のみ（接続未確認）/);
   assert.doesNotMatch(ui,/乗換未確認/);
 });
+
+test('journey details are rendered directly without a native summary or collapse control',()=>{
+  const ui=fs.readFileSync('js/search-ui.js','utf8');
+  const css=fs.readFileSync('css/home-mobile.css','utf8');
+  assert.doesNotMatch(ui,/<summary\b|<details\b|<\/details>|journey-details-toggle/);
+  assert.doesNotMatch(css,/journey-details-toggle/);
+  assert.match(ui,/<div class="journey-details">/);
+  assert.match(ui,/<div class="journey-timeline">/);
+  assert.match(ui,/data-seg-dep-time/);
+});

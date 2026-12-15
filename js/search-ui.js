@@ -870,10 +870,8 @@
       html += '<span class="journey-fare '+fareClass+(fareLabel?'':' hidden')+'"'+(fareLabel?'':' hidden')+'>'+window.escapeHtml(fareLabel)+'</span>';
       html += '</div>';
       html += '</div>';
-      // Keep details expanded by default; users may collapse them on mobile.
-      html += '<details class="journey-details" open>';
-      html += '<summary class="journey-details-toggle">' +
-        window.escapeHtml(t('search.route_details')) + '</summary>';
+      // Render the timeline directly, with no native details/summary toggle.
+      html += '<div class="journey-details">';
       html += '<div class="journey-timeline">';
       // 起点节点。
       html += '<div class="journey-node journey-node--origin">';
@@ -951,7 +949,7 @@
       html += '<span class="journey-node-label">' + window.escapeHtml(dest) + '</span>';
       html += '</div>';
       html += '</div>';
-      html += '</details>';
+      html += '</div>';
       html += '</div>';
 
       var destStation = result.path[result.path.length - 1];
