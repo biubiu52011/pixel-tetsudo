@@ -267,3 +267,16 @@ test('MAP-PARK-04 verified polygon and explicit remaining park-tag inventory',()
   const known=new Set(audit.remainingParkTaggedWithoutGeometry);
   for(const s of data.spots.filter(x=>x.tags?.includes('park')&&!x.geometry))assert.ok(known.has(s.name),'Unreviewed park without geometry: '+s.name);
 });
+
+
+test('MAP-PARK-05 Ueno reviewed source subset and additional real park geometry',()=>{
+  const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+  const data=JSON.parse(read('data/core/tourism_data.json')),audit=JSON.parse(read('data/core/tourism_geometry_audit_park05.json'));
+  assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);
+  const offline={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),offline);assert.equal(JSON.stringify(offline.window.RAILWAY_TOURISM),JSON.stringify(data));
+  const box={window:{t:k=>k}};vm.runInNewContext(source,box);
+  for(const r of audit.records){const s=data.spots.find(x=>x.name===r.name);assert.ok(s);assert.deepEqual(s.coord,r.coord);assert.equal(s.geometry.type,r.type);assert.deepEqual(s.geometrySource,r.geometrySource);const polys=s.geometry.type==='Polygon'?[s.geometry.coordinates]:s.geometry.coordinates;assert.equal(polys.length,r.parts);for(const rings of polys)for(const ring of rings){assert.ok(ring.length>=4);assert.deepEqual(ring[0],ring.at(-1));assert.ok(ring.every(p=>p.length===2&&p.every(Number.isFinite)));}if(r.officialArea)assert.ok(Math.abs(r.osmAreaM2-r.officialArea)/r.officialArea<0.12);const g=box.window.TourismDetailCore.buildContext(s,'').mapGeometry;for(const engine of ['leaflet','maplibre'])assert.ok(run(engine,g).some(c=>c[0]==='bounds'));}
+  const u=data.spots.find(x=>x.name==='上野恩賜公園');assert.equal(u.geometry.type,'MultiPolygon');assert.deepEqual(u.geometrySource.selectedPolygonIndices,[0,2]);assert.deepEqual(u.geometrySource.excludedPolygonIndices,[1]);assert.deepEqual(u.geometry.coordinates.map(p=>p[0].length),[296,8]);assert.ok(u.geometrySource.osmAreaM2<540000);assert.match(u.geometrySource.scope,/not a legal/);
+  const k=data.spots.find(x=>x.name==='小石川後楽園');assert.deepEqual(k.coord,[35.70536,139.74946]);
+  const known=new Set(audit.remainingParkTaggedWithoutGeometry);for(const s of data.spots.filter(x=>x.tags?.includes('park')&&!x.geometry))assert.ok(known.has(s.name),'Unreviewed park without geometry: '+s.name);
+});

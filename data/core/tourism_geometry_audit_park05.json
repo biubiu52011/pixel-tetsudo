@@ -1,0 +1,150 @@
+{
+  "batch": "MAP-PARK-05",
+  "reviewedAt": "2026-12-16",
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "https://www.openstreetmap.org/copyright",
+  "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+  "fetchedAt": "2026-09-18T09:32:35.109Z",
+  "scope": "Indicative mapped extents; original source polygon rings retained, no fabricated connections. Ueno uses an explicitly reviewed subset, not official GIS. Official GIS ZIP download remains blocked by DNS.",
+  "records": [
+    {
+      "name": "上野恩賜公園",
+      "id": "relation/5413419",
+      "type": "MultiPolygon",
+      "oldCoord": [
+        35.7158,
+        139.774
+      ],
+      "coord": [
+        35.7158,
+        139.774
+      ],
+      "parts": 2,
+      "points": 304,
+      "osmAreaM2": 535763,
+      "officialArea": 538972.59,
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/relation/5413419",
+        "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+        "fetchedAt": "2026-09-18T09:32:35.109Z",
+        "scope": "Indicative OSM visitor extent, selecting unchanged main and small polygons after excluding the separate Tokyo National Museum block (2026 management plan pp. 2, 11 distinguishes open area). Does not reproduce every official open-area strip or hole; not a legal or surveyed boundary.",
+        "officialReference": "https://www.kensetsu.metro.tokyo.lg.jp/documents/d/kensetsu/080326kbetsumpueno",
+        "osmAreaM2": 535763,
+        "officialReferenceAreaM2": 538972.59,
+        "reviewStatus": "mapped-reference",
+        "sourceRelationAreaM2": 640416,
+        "selectedPolygonIndices": [
+          0,
+          2
+        ],
+        "excludedPolygonIndices": [
+          1
+        ],
+        "excludedPolygonApproxAreaM2": 104652,
+        "areaMethod": "approximate local planar shoelace, not surveyed"
+      }
+    },
+    {
+      "name": "小石川後楽園",
+      "id": "way/20028327",
+      "type": "Polygon",
+      "oldCoord": [
+        35.7057,
+        139.762
+      ],
+      "coord": [
+        35.70536,
+        139.74946
+      ],
+      "parts": 1,
+      "points": 41,
+      "osmAreaM2": 77577,
+      "officialArea": 70847.17,
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/way/20028327",
+        "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+        "fetchedAt": "2026-09-18T09:32:35.109Z",
+        "scope": "Indicative OSM garden extent; official address and published area checked. Representative point from OSM-derived place listing, not entrance or surveyed boundary.",
+        "officialReference": "https://www.city.bunkyo.lg.jp/b036/p004909/index.html",
+        "osmAreaM2": 77577,
+        "officialReferenceAreaM2": 70847.17,
+        "reviewStatus": "mapped-reference",
+        "coordReference": "https://famimap.jp/place/14825/%E5%B0%8F%E7%9F%B3%E5%B7%9D%E5%BE%8C%E6%A5%BD%E5%9C%92"
+      }
+    },
+    {
+      "name": "伊興遺跡公園",
+      "id": "way/596581555",
+      "type": "Polygon",
+      "oldCoord": [
+        35.8045008,
+        139.7866475
+      ],
+      "coord": [
+        35.8045008,
+        139.7866475
+      ],
+      "parts": 1,
+      "points": 12,
+      "osmAreaM2": 2373,
+      "officialArea": null,
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/way/596581555",
+        "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+        "fetchedAt": "2026-09-18T09:32:35.109Z",
+        "scope": "Indicative mapped park extent; ward confirms identity/address, no independent official area comparison, not legal boundary.",
+        "officialReference": "https://www.city.adachi.tokyo.jp/bunka/ikoisekikoentenzikan.html",
+        "osmAreaM2": 2373,
+        "officialReferenceAreaM2": null,
+        "reviewStatus": "mapped-reference"
+      }
+    }
+  ],
+  "remainingParkTaggedWithoutGeometry": [
+    "虹の広場（荒川河川敷）",
+    "荒川区立 瑞光公園",
+    "柳原千草園",
+    "隅田川テラス（千住発着場）",
+    "石神井公園",
+    "葛西臨海公園",
+    "旧古河庭園",
+    "六義園",
+    "哲学堂公園",
+    "堀切菖蒲園",
+    "名主の滝公園",
+    "小川広場",
+    "横十間川親水公園",
+    "常夜灯公園",
+    "なぎさポニーランド",
+    "清澄庭園",
+    "新倉ふるさと民家園",
+    "東京大学大学院理学系研究科附属植物園（小石川植物園）",
+    "あだち五色桜の散歩みち",
+    "千住ほんちょう公園",
+    "江北公園",
+    "総合スポーツセンター公園",
+    "千住スポーツ公園",
+    "上沼田東公園",
+    "大谷田南公園",
+    "都立舎人公園",
+    "都市農業公園",
+    "足立堀之内公園",
+    "葛西用水親水水路"
+  ],
+  "deferredReasons": {
+    "葛西臨海公園": "Representative point outside polygon; verify access and boundary.",
+    "千住スポーツ公園": "Mapped area 15067m² versus official 17738.83m²; retain deferral pending scope review.",
+    "上沼田東公園": "Mapped area 16487m² versus ward's post-renovation 20997.16m²; verify scope.",
+    "都市農業公園": "Different published area definitions and extent; verify riverbank inclusion.",
+    "名主の滝公園": "Reconstruction scheduled; confirm current access and extent."
+  },
+  "remainingNote": "Park tag includes potential linear and small-area exceptions; no artificial geometry."
+}
