@@ -756,3 +756,36 @@ body[data-page="home"] #searchContainer .journey-option-heading{display:flex;ali
 body[data-page="home"] #searchContainer .journey-option-status{font-size:11px;font-weight:500;color:var(--text-muted);text-align:right;}
 body[data-page="home"] #searchContainer .journey-option-status.is-matched{font-weight:700;color:var(--green-dim);}
 body[data-page="home"] #searchContainer .journey-option-mount .journey-card{border-top-left-radius:0;border-top-right-radius:0;}
+
+/* Compact search condition row: default two selects and one disclosure. */
+body[data-page="home"] #searchContainer > .search-inputs {gap:10px;}
+body[data-page="home"] #searchContainer .search-time-controls,
+body[data-page="home"] #searchContainer .search-time-controls[data-time-mode="now"],
+body[data-page="home"] #searchContainer .search-time-controls:has(#searchTimeMode option[value="now"]:checked),
+body[data-page="home"] #searchContainer .search-time-controls:not([data-time-mode="now"]) {
+  position:relative;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 44px;
+  gap:8px;align-items:center;padding:0;border:0;background:transparent;
+}
+body[data-page="home"] #searchContainer .search-time-controls label[for="searchDate"] {grid-column:1;}
+body[data-page="home"] #searchContainer .search-time-controls label[for="searchTime"] {grid-column:2 / 4;}
+body[data-page="home"] #searchContainer .search-time-controls .search-input {font-size:13px;min-height:44px;}
+body[data-page="home"] #searchContainer .search-details-toggle {
+  position:relative;display:grid;place-items:center;min-height:44px;width:44px;padding:0;
+  border:2px solid #46464b;border-radius:4px;background:var(--card);color:var(--text);cursor:pointer;
+  box-shadow:2px 2px 0 rgba(32,33,38,.2);font:inherit;
+}
+body[data-page="home"] #searchContainer .search-details-toggle.conditions-changed,
+body[data-page="home"] #searchContainer .search-details-toggle[aria-expanded="true"] {color:var(--green);border-color:var(--green);background:var(--green-pale);}
+body[data-page="home"] #searchContainer #searchDetailsChanged:not([hidden]) {position:absolute;top:4px;right:4px;width:7px;height:7px;background:var(--green);border-radius:50%;}
+body[data-page="home"] #searchContainer .search-details-panel {
+  position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:min(100%,320px);
+  padding:12px;background:var(--card);border:2px solid var(--text);border-radius:4px;box-shadow:4px 4px 0 rgba(32,33,38,.2);
+}
+body[data-page="home"] #searchContainer .search-details-panel[hidden] {display:none;}
+body[data-page="home"] #searchContainer .search-details-panel label {display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;font-size:13px;border-bottom:1px solid var(--border);}
+body[data-page="home"] #searchContainer .search-details-panel select {max-width:52%;min-height:40px;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:4px;padding:4px;}
+body[data-page="home"] #searchContainer .search-details-panel input[type="checkbox"] {width:24px;height:24px;accent-color:var(--green);margin:0;}
+body[data-page="home"] #searchContainer .search-details-actions {display:flex;justify-content:space-between;gap:8px;margin-top:6px;}
+body[data-page="home"] #searchContainer .search-details-actions button {min-height:44px;border:0;background:transparent;color:var(--green);font:inherit;cursor:pointer;}
+body[data-page="home"] #searchContainer .search-details-toggle:focus-visible,
+body[data-page="home"] #searchContainer .search-details-panel :focus-visible {outline:2px solid var(--green);outline-offset:2px;}

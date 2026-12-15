@@ -70,3 +70,20 @@ test('ordinary route-only candidates remain available without a schedule notice 
  assert.equal(fallback.length,2);assert.equal(renders.at(-1).length,2);
  assert.equal(fs.readFileSync('js/search-ui.js','utf8').includes('journey-schedule'),false);
 });
+
+test('compact search conditions share one state and expose all four primary modes',()=>{
+ const u=setup().SearchUI;
+ const element=()=>({value:'',checked:false,hidden:true,classList:{toggle(name,on){this[name]=on;}}});
+ u.priorityInput=element();u.detailsToggle=element();u.detailsChanged=element();
+ u.conditionControls={shinkansen:element(),paid:element(),fare:element(),transfer:element()};
+ u.setSearchConditions('fare',{allowShinkansen:false,allowPaidTrains:false,fareType:'cash',transferTime:'long'});
+ assert.equal(u.priorityInput.value,'fare');assert.equal(u.conditionControls.shinkansen.checked,false);
+ assert.equal(u.conditionControls.paid.checked,false);assert.equal(u.conditionControls.fare.value,'cash');
+ assert.equal(u.conditionControls.transfer.value,'long');assert.equal(u.detailsChanged.hidden,false);
+ u.setSearchConditions('fare',{});assert.equal(u.priorityInput.value,'fare');assert.equal(u.detailsChanged.hidden,true);
+ const html=fs.readFileSync('pages/home.html','utf8'),script=fs.readFileSync('js/search-ui.js','utf8');
+ assert.match(html,/id="searchPriority"[\s\S]*?<option value="fare"/);
+ assert.match(html,/id="searchDetails" class="search-details-panel" hidden/);
+ assert.doesNotMatch(html,/id="searchTimeGroupLabel"/);
+ assert.doesNotMatch(script,/class="journey-mode-label"/);
+});

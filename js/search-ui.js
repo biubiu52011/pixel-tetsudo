@@ -184,11 +184,48 @@
     segmentDirectionLabel: segmentDirectionLabel,
     suppressDuplicatePlatform: suppressDuplicatePlatform,
     compareJourneys: compareJourneys,
-    // Programmatic contract only; existing toolbar markup and controls stay frozen.
+    // Shared state for compact route search controls.
     setSearchConditions: function(primary,secondary){
       this.currentMode=['combo','duration','fare','transfers'].includes(primary)?primary:'combo';
       this.secondaryConditions=window.RouteSearch.normalizeConditions(secondary);
+      this._syncConditionControls();
       return {routeMode:this.currentMode,conditions:{...this.secondaryConditions}};
+    },
+    _syncConditionControls: function(){
+      var c=this.secondaryConditions;
+      if(this.priorityInput)this.priorityInput.value=this.currentMode||'combo';
+      if(!this.conditionControls||!c)return;
+      var fields=this.conditionControls;
+      fields.shinkansen.checked=c.allowShinkansen;
+      fields.paid.checked=c.allowPaidTrains;
+      fields.fare.value=c.fareType;
+      fields.transfer.value=c.transferTime;
+      var changed=!c.allowShinkansen||!c.allowPaidTrains||c.fareType!=='ic'||c.transferTime!=='normal';
+      this.detailsToggle.classList.toggle('conditions-changed',changed);
+      if(this.detailsChanged)this.detailsChanged.hidden=!changed;
+    },
+    _bindConditionControls: function(){
+      var get=id=>document.getElementById(id);
+      this.priorityInput=get('searchPriority');
+      this.detailsToggle=get('searchDetailsToggle');
+      this.detailsChanged=get('searchDetailsChanged');
+      this.detailsPanel=get('searchDetails');
+      if(!this.priorityInput||!this.detailsToggle||!this.detailsPanel||!window.RouteSearch)return;
+      var fields={shinkansen:get('searchAllowShinkansen'),paid:get('searchAllowPaid'),fare:get('searchFareType'),transfer:get('searchTransferTime')};
+      if(Object.values(fields).some(x=>!x))return;
+      this.conditionControls=fields;
+      var change=()=>{this.setSearchConditions(this.priorityInput.value,{allowShinkansen:fields.shinkansen.checked,allowPaidTrains:fields.paid.checked,fareType:fields.fare.value,transferTime:fields.transfer.value});this._clearStaleResults();};
+      this.priorityInput.addEventListener('change',change);
+      Object.values(fields).forEach(el=>el.addEventListener('change',change));
+      var toggle=open=>{this.detailsPanel.hidden=!open;this.detailsToggle.setAttribute('aria-expanded',String(open));};
+      this.detailsToggle.addEventListener('click',()=>toggle(this.detailsPanel.hidden));
+      this.container.addEventListener('keydown',e=>{if(e.key==='Escape'&&!this.detailsPanel.hidden&&(this.detailsPanel.contains(e.target)||e.target===this.detailsToggle)){toggle(false);this.detailsToggle.focus();}});
+      document.addEventListener('click',e=>{if(!this.detailsPanel.hidden&&!this.detailsPanel.contains(e.target)&&!this.detailsToggle.contains(e.target))toggle(false);});
+      var reset=get('searchDetailsReset');
+      if(reset)reset.addEventListener('click',()=>{this.setSearchConditions(this.currentMode,{});this._clearStaleResults();});
+      var done=get('searchDetailsDone');
+      if(done)done.addEventListener('click',()=>{toggle(false);this.detailsToggle.focus();});
+      this.setSearchConditions(this.currentMode,this.secondaryConditions);
     },
     container: null,
     fromInput: null,
@@ -231,7 +268,7 @@
         return;
       }
       // Diagnostic marker: identifies the active UI script even on legacy HTML.
-      this.container.setAttribute('data-route-ui-version', 'v3');
+      this.container.setAttribute('data-route-ui-version', 'v5');
 
       this.fromInput = document.getElementById('searchFrom');
       this.toInput = document.getElementById('searchTo');
@@ -263,6 +300,8 @@
         this.timeInput.addEventListener('change', () => this._clearStaleResults());
         updateTimeMode();
       }
+
+      this._bindConditionControls();
 
       // 解析 ?from=/&to= URL 参数。等 RailwayDB 数据就绪后再真正填充；
       // 解析罗马字车站 ID（如 Kita-Senju）需要名称映射；
@@ -781,23 +820,6 @@
       if(!this.resultsDiv||generation!==this._renderGeneration)return;
       var self=this,mode=this.currentMode,container=this.resultsDiv;
       container.replaceChildren();
-      var toolbar=document.createElement('div');
-      toolbar.className='journey-options-toolbar';
-      toolbar.innerHTML='<div class="journey-mode-label">'+window.escapeHtml(t('search.mode_group'))+'</div>'+
-        '<div class="journey-modes" role="group" aria-label="'+window.escapeHtml(t('search.mode_group'))+'">'+
-        [['combo',t('search.mode.combo')],['duration',t('search.mode.duration')],['transfers',t('search.mode.transfers')]]
-        .map(function(pair){return '<button type="button" class="mode-tab'+
-          (pair[0]===mode?' active':'')+'" aria-pressed="'+(pair[0]===mode?'true':'false')+
-          '" data-mode="'+pair[0]+'">'+window.escapeHtml(pair[1])+'</button>';}).join('')+'</div>';
-      container.appendChild(toolbar);
-      toolbar.querySelectorAll('[data-mode]').forEach(function(button){
-        button.addEventListener('click',function(){
-          var choice=this.getAttribute('data-mode');
-          if(choice===self.currentMode)return;
-          self.currentMode=choice;
-          self.performSearch();
-        });
-      });
       var labels={ja:['経路','件の候補'],zh:['方案','个候选'],
         en:['Route','options'],ko:['경로','개 후보']}[window.currentLang]||['Route','options'];
       var count=document.createElement('p');
@@ -872,20 +894,6 @@
       var dest = window.RailwayDB && window.RailwayDB.resolveStationName ? window.RailwayDB.resolveStationName(result.path[result.path.length - 1], lang) : (result.path[result.path.length - 1] || '');
 
       var html = '<div class="search-result journey-card">';
-      if(!compact){
-      html += '<div class="journey-mode-area">';
-      html += '<div class="journey-mode-label">' + window.escapeHtml(t('search.mode_group')) + '</div>';
-      // Switch search criterion; the route engine currently returns one path, not a candidate list.
-      var _modes = [['combo', t('search.mode.combo')], ['duration', t('search.mode.duration')], ['transfers', t('search.mode.transfers')]];
-      html += '<div class="journey-modes" role="group" aria-label="' + window.escapeHtml(t('search.mode_group')) + '">';
-      for (var _mi = 0; _mi < _modes.length; _mi++) {
-        var _active = _modes[_mi][0] === this.currentMode;
-        var _mCls = _active ? 'mode-tab active' : 'mode-tab';
-        html += '<button type="button" class="' + _mCls + '" aria-pressed="' + (_active ? 'true' : 'false') +
-          '" data-mode="' + _modes[_mi][0] + '">' + window.escapeHtml(_modes[_mi][1]) + '</button>';
-      }
-      html += '</div></div>';
-      }
       html += '<div class="journey-overview">';
       html += '<div class="journey-header">';
       // Static graph minutes are not timetable travel times. Show time only after confirmation.
@@ -1219,15 +1227,7 @@
           }
         });
       }
-      // 模式标签切换：使用新模式重新搜索（在 innerHTML 提交后绑定）。
-      var _self = this;
-      var _modeTabs = !compact && view ? view.querySelectorAll('.mode-tab') : [];
-      for (var _ti = 0; _ti < _modeTabs.length; _ti++) {
-        _modeTabs[_ti].addEventListener('click', function() {
-          _self.currentMode = this.getAttribute('data-mode');
-          _self.performSearch();
-        });
-      }
+
     },
 
 
