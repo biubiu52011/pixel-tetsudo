@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-16 — 上野恩賜公園长篇介绍补全（PARTIAL）
+
+- 按用户反馈将紹介扩充至日文826字、五段，四语同步。依据東京都建設局 https://www.kensetsu.metro.tokyo.lg.jp/ja/jimusho/toubuk/ueno/kouenannai 、https://www.kensetsu.metro.tokyo.lg.jp/jimusho/toubuk/ueno/midokoro 、国立国会図書館 https://www.ndl.go.jp/en/landmarks/column/ueno_park 、国際子ども図書館 https://www.kodomo.go.jp/guide/ya/tokyo/ueno/spots_park.html 、上野文化の杜 https://ueno-bunka.jp/history/ 。补充历史沿革、博览会、文化设施、史迹及自然；约54万平方米避免混用各统计时点面积。三套数据同步，500条仅该景点介绍变化，保留边界、见所、指南、图片。共享介绍在HTML转义后保留换行，三详情页资源指纹同步，正式CI/CD及手机端目视待验。
+
 ## 2026-12-16 — 上野恩賜公園详情补全（PARTIAL）
 
 - 依据東京都建設局官方公园介绍 https://www.kensetsu.metro.tokyo.lg.jp/ja/jimusho/toubuk/ueno/kouenannai 、见所 https://www.kensetsu.metro.tokyo.lg.jp/ja/jimusho/toubuk/ueno/midokoro 、设施 https://www.kensetsu.metro.tokyo.lg.jp/jimusho/toubuk/ueno/sisetu 、交通 https://www.kensetsu.metro.tokyo.lg.jp/ja/jimusho/toubuk/ueno/access 、四季自然 https://www.kensetsu.metro.tokyo.lg.jp/ja/jimusho/toubuk/ueno/midokoro/shizen ，补全四语历史介绍、6项结构化见所、5项游览提示、四季推荐、费用区分及官方所在地。沿用原详情模板、主图、坐标及已审核边界；不为见所借用未确认照片，不在正文插入外链。canonical、HTTP compact、file:// 数据同步，500条中仅该景点变化；正式CI/CD、线上及主图目视待验。

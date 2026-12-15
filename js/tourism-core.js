@@ -335,7 +335,7 @@
       : '';
     var aboutSection = '<div class="article-section">'
       + '<h3 class="section-heading">' + t('detail.about') + '</h3>'
-      + '<p class="article-text"' + (autoDesc ? ' data-auto-translate="ja"' : '') + '>' + escapeHtml(desc) + '</p>'
+      + '<p class="article-text"' + (autoDesc ? ' data-auto-translate="ja"' : '') + '>' + escapeHtml(desc).replace(/\r?\n/g, '<br>') + '</p>'
       + '</div>';
     var mapSection = (coord || mapGeometry)
       ? '<div class="article-section"><h3 class="section-heading">' + t('detail.location')
