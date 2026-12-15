@@ -30092,18 +30092,17 @@
     {
       "name": "味覚庵",
       "coord": [
-        35.715772,
-        139.686045
+        35.715795937863,
+        139.68627918363
       ],
-      "dist": "中井駅 徒歩3分",
-      "desc": "中井駅から徒歩3分ほどの街の立ち食いそば店。仕事帰りにも気軽に立ち寄れる。",
+      "dist": "西武新宿線中井駅北口から徒歩1分／都営大江戸線中井駅A1出口から徒歩4分",
+      "desc": "新宿区中井にあるマルヤマ食品の梅干し直売店。和歌山県みなべ町の紀州南高梅を中心に、はちみつ梅やしそ漬梅、白干梅など、味付けの異なる梅干しを取り扱う。店頭では試食も用意されており、自宅用や贈答用の品を選べる。林芙美子記念館の近くにあり、中井の散策途中にも立ち寄りやすい。掲載商品は公式通販の品ぞろえを参考にしており、店頭在庫と価格は店舗で確認を。",
       "tags": [
         "all",
-        "food"
+        "shopping",
+        "local_specialty"
       ],
-      "image": "../images/観光地/味覚庵.jpg",
-      "hours": "9:00～19:00／日祝休",
-      "fee": "ランチ 1,000円前後（立ち食いそば）",
+      "hours": "9:00～19:00／日曜・祝日定休",
       "name_i18n": {
         "ja": "味覚庵",
         "zh": "味觉庵",
@@ -30111,24 +30110,61 @@
         "ko": "미카쿠안"
       },
       "desc_i18n": {
-        "ja": "中井駅から徒歩3分ほどの街の立ち食いそば店。仕事帰りにも気軽に立ち寄れる。",
-        "zh": "距中井站步行约3分钟的街边立食荞麦店，下班也可轻松驻足。",
-        "en": "A standing soba eatery about 3 minutes from Nakai Station, easy to drop by after work.",
-        "ko": "나카이역 도보 약 3분 서서 먹는 소바 가게. 퇴근길에도 가볍게 들르기 좋아요."
+        "ja": "新宿区中井にあるマルヤマ食品の梅干し直売店。和歌山県みなべ町の紀州南高梅を中心に、はちみつ梅やしそ漬梅、白干梅など、味付けの異なる梅干しを取り扱う。店頭では試食も用意されており、自宅用や贈答用の品を選べる。林芙美子記念館の近くにあり、中井の散策途中にも立ち寄りやすい。掲載商品は公式通販の品ぞろえを参考にしており、店頭在庫と価格は店舗で確認を。",
+        "zh": "位于新宿区中井的丸山食品梅干直营店，主要销售和歌山县南部町产的纪州南高梅。店内经营蜂蜜梅、紫苏腌梅、传统盐渍梅等不同口味的梅干，并提供试吃，适合选购家庭用食品及伴手礼。门店靠近林芙美子纪念馆，可在中井散步途中顺路参观。推荐商品参考品牌官方网店，实体店库存及售价请现场确认。",
+        "en": "Maruyama Foods' direct retail shop in Nakai, Shinjuku, specializes in pickled plums, particularly Kishu Nanko plums grown in Minabe, Wakayama. Honey-seasoned, shiso-pickled and traditional salt-pickled varieties are among its offerings. The shop offers tastings to help visitors choose products for home use or gifts. It is close to the Fumiko Hayashi Memorial Museum, making it a convenient stop while exploring Nakai. Recommendations refer to the official online catalog; confirm in-store stock and prices locally.",
+        "ko": "신주쿠구 나카이에 있는 마루야마식품의 우메보시 직영점. 와카야마현 미나베산 기슈 난코우메를 중심으로 꿀절임 매실, 차조기 절임 매실, 전통 소금절임 매실 등을 취급한다. 매장에서는 시식도 가능해 가정용이나 선물용 상품을 고를 수 있다. 하야시 후미코 기념관 근처에 있어 나카이 산책 중 들르기 좋다. 추천 상품은 공식 온라인몰을 참고했으며 매장 재고와 가격은 현장에서 확인할 것."
       },
       "hours_i18n": {
-        "ja": "9:00～19:00／日祝休",
-        "zh": "9:00～19:00／周日・节假日休息",
-        "en": "9:00–19:00 / Closed Sun & holidays",
-        "ko": "9:00~19:00／일·공휴일 휴무"
+        "ja": "9:00～19:00／日曜・祝日定休",
+        "zh": "9:00–19:00／周日及节假日休息",
+        "en": "9:00–19:00; closed Sundays and public holidays",
+        "ko": "9:00~19:00 / 일요일·공휴일 휴무"
       },
-      "fee_i18n": {
-        "ja": "ランチ 1,000円前後（立ち食いそば）",
-        "zh": "午餐 约1000日元（立食荞麦面）",
-        "en": "Lunch ~1,000 JPY (stand-up soba)",
-        "ko": "점심 약 1,000엔 (스탄드 소바)"
-      },
-      "address": "東京都新宿区中井1-4-12"
+      "address": "東京都新宿区中井1-1-10",
+      "tourismType": "shop",
+      "coordSource": "https://map.yahoo.co.jp/v3/place/zOrlMic2r-s",
+      "menu": [
+        {
+          "item": "はちみつ梅",
+          "sourceType": "official",
+          "sourceUrl": "https://mikakuan.com/collections/standard/products/%E3%81%AF%E3%81%A1%E3%81%BF%E3%81%A4%E6%A2%85-%E3%82%B3%E3%83%94%E3%83%BC",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "しそ漬梅「技」",
+          "sourceType": "official",
+          "sourceUrl": "https://mikakuan.com/collections/standard/products/%E3%81%97%E3%81%9D%E6%BC%AC%E6%A2%85-%E6%8A%80%E3%82%8F%E3%81%96-%E3%82%B3%E3%83%94%E3%83%BC",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "白干梅",
+          "sourceType": "official",
+          "sourceUrl": "https://mikakuan.com/collections/standard/products/%E7%99%BD%E5%B9%B2%E6%A2%85%E3%81%97%E3%82%89%E3%81%BC%E3%81%97%E3%81%86%E3%82%81-%E3%82%B3%E3%83%94%E3%83%BC",
+          "verifiedAt": "2026-12-15"
+        }
+      ],
+      "menu_i18n": [
+        {
+          "ja": "はちみつ梅",
+          "zh": "蜂蜜梅",
+          "en": "Honey-seasoned pickled plums",
+          "ko": "꿀절임 매실"
+        },
+        {
+          "ja": "しそ漬梅「技」",
+          "zh": "紫苏腌梅「技」",
+          "en": "Shiso-pickled plums Waza",
+          "ko": "차조기 절임 매실 와자"
+        },
+        {
+          "ja": "白干梅",
+          "zh": "传统盐渍梅",
+          "en": "Traditional salt-pickled plums",
+          "ko": "전통 소금절임 매실"
+        }
+      ],
+      "sourceUrl": "https://www.maruyama-foods.com/aboutus/shop"
     },
     {
       "name": "なぜ蕎麦にラー油を入れるのか",
