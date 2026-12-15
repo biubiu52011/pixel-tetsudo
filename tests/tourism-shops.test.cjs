@@ -1127,3 +1127,21 @@ test('Cha Tea is the takeaway British tea and baking shop, not the separate tea 
     assert.equal(spot.menu_i18n.filter(m => m[lang]).length, 8);
   }
 });
+
+
+test('creer ijima reflects the renewed 2024 workshop and official course prices', () => {
+  const { spots } = JSON.parse(source('data/core/tourism_data.json'));
+  const spot = spots.find(s => s.name === 'creer ijima（クレエ・イジマ）');
+  assert.equal(spot.tourismType, 'shop');
+  assert.equal(spot.address, '東京都荒川区西日暮里2-50-10 井島ビル1F');
+  assert.match(spot.hours, /土・日・祝休/);
+  assert.match(spot.desc, /2024年/);
+  assert.equal(spot.menu.length, 6);
+  assert.ok(spot.menu.every(m => m.sourceType === 'official' && m.sourceUrl && m.price.includes('税込') && !m.img && !m.cover));
+  assert.ok(spot.menu.slice(3).every(m => m.price.includes('送料')));
+  assert.match(spot.visitNotes[2].text, /24時間以上/);
+  for (const lang of ['ja','zh','en','ko']) {
+    assert.ok(spot.desc_i18n[lang] && spot.hours_i18n[lang] && spot.fee_i18n[lang]);
+    assert.equal(spot.menu_i18n.filter(m => m[lang]).length, 6);
+  }
+});

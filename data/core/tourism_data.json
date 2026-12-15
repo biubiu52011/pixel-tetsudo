@@ -26903,15 +26903,17 @@
         35.730837,
         139.770162
       ],
-      "dist": "西日暮里駅から徒歩3分",
-      "desc": "75年の歴史を持つ貴金属加工会社の直営店。ロストワックス技法でシルバーリングやペンダントを作る体験。",
+      "dist": "西日暮里駅・日暮里駅から徒歩約5分",
+      "desc": "日暮里と西日暮里の間にある、井島貴金属精錬株式会社の宝飾店兼ものづくり体験工房。1939年から荒川区で貴金属の精錬や鋳造、板・線材の加工を手がける同社が、2024年に本社ビル1階を改装して新しい体験スペースを設けた。現在は銀のアクセサリーに文字などを打刻するスタンピング体験と、自分で色を付けるキャンドル作りを案内している。指輪やバングル、ペンダントトップなどを自分の手で仕上げることができ、荒川のものづくりに触れながら旅の記念品を作るのに向いている。体験内容・料金はコースによって異なるため、事前予約時に確認を。",
       "tags": [
         "all",
-        "play"
+        "play",
+        "experience",
+        "shopping"
       ],
       "image": "../images/観光地/creer ijima（クレエ・イジマ）.jpg",
-      "hours": "10:00〜18:30／日曜・祝日休み（一日体験は要予約）",
-      "fee": "入場・体験は実費",
+      "hours": "平日9:00～12:00・13:00～17:00／土・日・祝休（体験工房の案内）",
+      "fee": "体験 5,500円～（税込・キャンドルは送料別）",
       "name_i18n": {
         "ja": "creer ijima（クレエ・イジマ）",
         "zh": "creer ijima",
@@ -26919,33 +26921,143 @@
         "ko": "쿠레에 이지마"
       },
       "desc_i18n": {
-        "ja": "75年の歴史を持つ貴金属加工会社の直営店。ロストワックス技法でシルバーリングやペンダントを作る体験。",
-        "zh": "75年历史贵金属加工公司直营店，可用失蜡法体验制作银戒与吊坠。",
-        "en": "The retail shop of a 75-year refinery; lost-wax workshops let you cast silver rings and pendants.",
-        "ko": "75년 역사 귀금속 가공사 직영점, 로스트왁스 기법으로 은반지·펜던트 만드는 체험."
+        "ja": "日暮里と西日暮里の間にある、井島貴金属精錬株式会社の宝飾店兼ものづくり体験工房。1939年から荒川区で貴金属の精錬や鋳造、板・線材の加工を手がける同社が、2024年に本社ビル1階を改装して新しい体験スペースを設けた。現在は銀のアクセサリーに文字などを打刻するスタンピング体験と、自分で色を付けるキャンドル作りを案内している。指輪やバングル、ペンダントトップなどを自分の手で仕上げることができ、荒川のものづくりに触れながら旅の記念品を作るのに向いている。体験内容・料金はコースによって異なるため、事前予約時に確認を。",
+        "zh": "位于日暮里与西日暮里之间，由井岛贵金属精炼株式会社经营的珠宝店兼手工体验工房。该公司自1939年起在荒川区从事贵金属精炼、铸造及板材、线材加工，2024年改造总部大楼一层，增设新的手工体验空间。目前主要提供在银饰上敲印文字等图案的金属刻印体验，以及自行调色的蜡烛制作。游客可选择戒指、手镯或吊坠等项目，亲手制作旅行纪念品，同时感受荒川区的制造业文化。体验内容及费用因课程而异，建议预约时确认。",
+        "en": "A jewelry shop and craft workshop between Nippori and Nishi-Nippori, operated by Ijima Precious Metals. The company has worked in Arakawa since 1939, refining and casting precious metals and processing sheet and wire. In 2024 it remodeled the ground floor of its headquarters to create a new visitor workshop. Current activities include stamping letters and designs onto silver accessories and coloring handmade candles. Visitors can make rings, bangles or pendant tops as personal keepsakes while exploring the local manufacturing culture. Confirm course details and fees when booking.",
+        "ko": "닛포리와 니시닛포리 사이에 있는 이지마 귀금속 정련 주식회사의 주얼리 매장 겸 공예 체험 공방. 1939년부터 아라카와구에서 귀금속 정련·주조와 판재·선재 가공을 해 온 회사가 2024년 본사 건물 1층을 개조해 새 체험 공간을 마련했다. 현재 은 액세서리에 글자 등을 새기는 스탬핑 체험과 직접 색을 입히는 양초 만들기를 안내한다. 반지, 뱅글, 펜던트 등을 직접 만들어 여행 기념품으로 간직하며 지역 제조 문화를 접할 수 있다. 체험 내용과 요금은 과정별로 다르므로 예약할 때 확인한다."
       },
       "hours_i18n": {
-        "ja": "10:00〜18:30／日曜・祝日休み（一日体験は要予約）",
-        "zh": "10:00~18:30／周日祝日休（一日体验需预约）",
-        "en": "10:00-18:30 / closed Sun & holidays (day workshop by booking)",
-        "ko": "10:00~18:30 / 일·공휴일 휴무 (1일 체험은 예약)"
+        "ja": "平日9:00～12:00・13:00～17:00／土・日・祝休（体験工房の案内）",
+        "zh": "平日9:00–12:00、13:00–17:00；周六、周日及节假日休（体验工房营业时间）",
+        "en": "Weekdays 9:00–12:00 and 13:00–17:00; closed weekends and public holidays (workshop hours)",
+        "ko": "평일 9:00~12:00·13:00~17:00 / 토·일·공휴일 휴무 (체험 공방 기준)"
       },
       "fee_i18n": {
-        "ja": "入場・体験は実費",
-        "zh": "入场与体验自费",
-        "en": "Admission and experience at your own expense",
-        "ko": "입장·체험은 별도"
+        "ja": "体験 5,500円～（税込・キャンドルは送料別）",
+        "zh": "体验5,500日元起（含税，蜡烛另计运费）",
+        "en": "Workshops from ¥5,500 (tax included; candle shipping extra)",
+        "ko": "체험 5,500엔부터 (세금 포함, 양초 배송비 별도)"
       },
-      "address": "東京都荒川区西日暮里二丁目西日暮里2-26-8",
+      "address": "東京都荒川区西日暮里2-50-10 井島ビル1F",
       "visitNotes": [
         {
-          "text": "所要0.5〜1時間と手軽",
+          "text": "体験は電話（03-3803-1301）または公式予約フォームから予約。フォームは前日まで、当日は電話で確認。",
           "i18n": {
-            "ja": "所要0.5〜1時間と手軽",
-            "zh": "0.5~1小时轻松",
-            "en": "Just 0.5-1 hour, easy",
-            "ko": "소요 0.5~1시간으로 가볍게"
+            "ja": "体験は電話（03-3803-1301）または公式予約フォームから予約。フォームは前日まで、当日は電話で確認。",
+            "zh": "通过电话（03-3803-1301）或官网表单预约；线上预约须在前一天完成，当天请电话询问。",
+            "en": "Reserve by phone (03-3803-1301) or official form by the previous day; call for same-day inquiries.",
+            "ko": "전화(03-3803-1301) 또는 공식 양식으로 예약. 양식은 전날까지, 당일은 전화 문의."
           }
+        },
+        {
+          "text": "銀アクセサリーは説明込み約1～2時間、小学生以上、最大22名。コース内容で料金が変わる。",
+          "i18n": {
+            "ja": "銀アクセサリーは説明込み約1～2時間、小学生以上、最大22名。コース内容で料金が変わる。",
+            "zh": "银饰体验含讲解约1–2小时，面向小学生及以上，最多22人；费用因课程而异。",
+            "en": "Silver workshops take about 1–2 hours including instruction, for elementary-school age and above, up to 22 people; fees vary by course.",
+            "ko": "은 액세서리는 설명 포함 약 1~2시간, 초등학생 이상, 최대 22명. 과정에 따라 요금이 다르다."
+          }
+        },
+        {
+          "text": "キャンドルは約30分～2時間、平日16:00最終受付。硬化に24時間以上かかるため原則配送（送料別）、後日受取は相談。幼児は保護者同伴で相談可。",
+          "i18n": {
+            "ja": "キャンドルは約30分～2時間、平日16:00最終受付。硬化に24時間以上かかるため原則配送（送料別）、後日受取は相談。幼児は保護者同伴で相談可。",
+            "zh": "蜡烛制作约30分钟至2小时，平日最晚16:00受理；凝固需至少24小时，原则上另付运费邮寄，也可咨询日后自取。幼儿在监护人陪同下可咨询参加。",
+            "en": "Candle making takes about 30 minutes to 2 hours; last weekday start 16:00. Curing takes at least 24 hours, so shipping normally applies at extra cost; ask about later pickup. Younger children may participate with a guardian by arrangement.",
+            "ko": "양초 체험은 약 30분~2시간, 평일 16시 최종 접수. 경화에 24시간 이상 걸려 원칙적으로 별도 배송비가 있으며 추후 수령은 문의. 유아는 보호자 동반 시 상담 가능."
+          }
+        },
+        {
+          "text": "体験工房は井島ビル1階。貴金属取引など本社の受付時間・フロアとは異なる。",
+          "i18n": {
+            "ja": "体験工房は井島ビル1階。貴金属取引など本社の受付時間・フロアとは異なる。",
+            "zh": "体验工房位于井岛大楼一层；与总部贵金属交易等业务的受理时间和楼层不同。",
+            "en": "The workshop is on the ground floor; the headquarters' precious-metal business has separate reception hours and floors.",
+            "ko": "체험 공방은 이지마 빌딩 1층에 있으며 본사의 귀금속 거래 등은 접수 시간과 층이 다르다."
+          }
+        }
+      ],
+      "tourismType": "shop",
+      "menu": [
+        {
+          "item": "シルバーリング作り",
+          "price": "13,200円～（税込）",
+          "sourceUrl": "https://ijima-tokyo-monozukuri.com/index.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "シルバーバングル作り",
+          "price": "19,800円～（税込）",
+          "sourceUrl": "https://ijima-tokyo-monozukuri.com/index.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "ピクス材（ペンダントトップ）",
+          "price": "8,800円～（税込）",
+          "sourceUrl": "https://ijima-tokyo-monozukuri.com/index.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "キャンドル作り（小）",
+          "price": "5,500円（税込）＋送料",
+          "sourceUrl": "https://ijima-tokyo-monozukuri.com/index.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "キャンドル作り（中）",
+          "price": "7,700円（税込）＋送料",
+          "sourceUrl": "https://ijima-tokyo-monozukuri.com/index.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "キャンドル作り（大）",
+          "price": "19,800円（税込）＋送料",
+          "sourceUrl": "https://ijima-tokyo-monozukuri.com/index.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        }
+      ],
+      "menu_i18n": [
+        {
+          "ja": "シルバーリング作り",
+          "zh": "银戒指制作",
+          "en": "Silver ring workshop",
+          "ko": "은반지 만들기"
+        },
+        {
+          "ja": "シルバーバングル作り",
+          "zh": "银手镯制作",
+          "en": "Silver bangle workshop",
+          "ko": "은 뱅글 만들기"
+        },
+        {
+          "ja": "ピクス材（ペンダントトップ）",
+          "zh": "银材吊坠制作",
+          "en": "Silver pendant-top workshop",
+          "ko": "은 펜던트 만들기"
+        },
+        {
+          "ja": "キャンドル作り（小）",
+          "zh": "小号蜡烛制作",
+          "en": "Small candle workshop",
+          "ko": "소형 양초 만들기"
+        },
+        {
+          "ja": "キャンドル作り（中）",
+          "zh": "中号蜡烛制作",
+          "en": "Medium candle workshop",
+          "ko": "중형 양초 만들기"
+        },
+        {
+          "ja": "キャンドル作り（大）",
+          "zh": "大号蜡烛制作",
+          "en": "Large candle workshop",
+          "ko": "대형 양초 만들기"
         }
       ]
     },
