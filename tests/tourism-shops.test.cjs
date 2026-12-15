@@ -253,12 +253,12 @@ test('recommendations and practical visit notes are separate and generated snaps
       }
     }
   }
-  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 368,
-    '368 product records retain image references after four deleted illustrations and three 札幌軒 storefront placeholders removed');
+  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 367,
+    '367 product records retain image references after removal of Pia Cuore storefront placeholder');
   assert.equal(removedIllustrationCount, 4);
   assert.equal(removedIllustrations.size, 0);
-  assert.equal(textOnlyProductCount, 24, 'reviewed items without images retain their source evidence');
-  assert.equal(sourceBackedCount, 87, 'reviewed menu entries retain their official-source records');
+  assert.equal(textOnlyProductCount, 28, 'reviewed items without images retain their source evidence');
+  assert.equal(sourceBackedCount, 91, 'reviewed menu entries retain their official-source records');
   assert.equal(productPhotoCount, 73, '保留审计后仍有独立照片的 73 条菜品');
   const migration = JSON.parse(source('data/core/tourism_content_cleanup_batch04.json'));
   assert.equal(migration.changes.length, 715, 'all remaining historical notes archived');
@@ -313,6 +313,10 @@ test('recommendations and practical visit notes are separate and generated snaps
   }
   for (const r of brandReview) { if (r.action === 'closed') continue; if(r.before) reconcileNotes(r.name,r.before,r.after,r.after?.name); else if(r.after) expectedNotes.set(r.after.name,r.after.visitNotes ?? []); }
   for (const r of JSON.parse(source('data/core/tourism_visit_notes_review_20261207.json')).records) {
+    assert.ok(r.sources.length && r.sources.every(u=>u.startsWith('https://')),r.name);
+    reconcileNotes(r.name,r.before,r.after);
+  }
+  for (const r of JSON.parse(source('data/core/tourism_pia_cuore_review_20261215.json')).records) {
     assert.ok(r.sources.length && r.sources.every(u=>u.startsWith('https://')),r.name);
     reconcileNotes(r.name,r.before,r.after);
   }
@@ -946,5 +950,23 @@ test('ゲーセンミカド使用统一店铺模板、实际门店身份及已�
     for (const m of spot.menu_i18n) assert.ok(html.includes(m[lang]));
     assert.equal((html.match(/class="dp-dish-price"/g)||[]).length, 1);
     assert.doesNotMatch(html, /class="dp-dish-img"/);
+  }
+});
+
+
+test('Pia Cuore uses the shared shop template and dated menu names without historic prices', () => {
+  const spot = JSON.parse(source('data/core/tourism_data.json')).spots.find(s => s.name === 'Pia Cuore（ピアクオーレ）');
+  const sandbox = {window:{}};
+  execute('js/tourism-type.js', sandbox);
+  assert.equal(sandbox.window.TourismType.getSpotType(spot), 'shop');
+  assert.match(spot.address, /新東ビル3F/);
+  assert.match(spot.hours, /日曜定休/);
+  assert.equal(spot.menu.length, 4);
+  assert.ok(spot.menu.every(m => m.sourceType === 'official' && !m.price && !m.img && !m.cover));
+  for (const lang of ['ja','zh','en','ko']) {
+    const html = renderShop(spot,lang);
+    assert.match(html, /article-content--shop/);
+    for (const m of spot.menu_i18n) assert.ok(html.includes(m[lang]));
+    assert.doesNotMatch(html, /class="dp-dish-price"|class="dp-dish-img"/);
   }
 });

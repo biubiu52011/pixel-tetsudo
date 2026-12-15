@@ -22,6 +22,8 @@
 
 ## 2026-12-15 — 观光详情与列表信息治理（PARTIAL）
 
+- 2026-12-15 Pia Cuore：https://www.hotpepper.jp/strJ001049904/ 与 https://www.jimore.net/info/piacuore/ 对照确认高田马场新东大楼3F、通常18–24时（日曜休，需确认）；地方更新索引 https://www.jimore.net/updateinfo/ 2026-12-04仍有更新。https://www.hotpepper.jp/strJ001049904/food/ 为2024-03-29店铺发布菜单，核验四项菜名，不将旧价当当前价；删除旧2300円起套餐及店铺图作为菜品封面，旧记录及备注修正归档于 data/core/tourism_pia_cuore_review_20261215.json。四语同步，保留原主图，表演预约条件改为向店方确认。官方推荐87→91、遗留309→308、缺推荐仍143。503条现役及其余502条保持，未改模板/CSS、未开PR或分支。完整测试及线上验收待回读。
+
 - 2026-12-15 ゲーセンミカド：店方 https://mi-ka-do.net/ 、https://mi-ka-do.net/baba/access/ 确认高田马场店与池袋店身份及出口；补充楼层、四语介绍、经典街机/对战格斗/预约机台租用（https://mi-ka-do.net/baba/timerental/ ，2台一组1小时1500日元、前日预约）。TAITO 2026年11月合作活动 https://www.taito.co.jp/taitomilestones/event/Mikado_2026 明确已结束，当前机台列表 https://mi-ka-do.net/baba/gamelist/ 调整中，不把期间限定机种当常设；营业时间 https://oshifuturelab.com/articles/arcade-mikado-akihabara-seichi-junrei/ 与 https://www.am-net.jp/location/profile.cgi?_v=1216090746&tpl=view 有差异，保留常规10–24时参考并注明需确认，删除未经核实的统一每局100日元。保留原主图，不增未经核实机台照片。503条路由及其余502条不变；官方推荐84→87，缺推荐144→143。数据包、全库计数及四语隔离渲染通过；完整本地检出和线上验收未做，正式CI待回读。未新增模板、CSS、PR或分支。
 
 

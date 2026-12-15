@@ -1,0 +1,192 @@
+{
+  "asOf": "2026-12-15",
+  "records": [
+    {
+      "name": "Pia Cuore（ピアクオーレ）",
+      "sources": [
+        "https://www.hotpepper.jp/strJ001049904/food/",
+        "https://www.hotpepper.jp/strJ001049904/",
+        "https://www.jimore.net/info/piacuore/",
+        "https://www.jimore.net/updateinfo/"
+      ],
+      "before": {
+        "name": "Pia Cuore（ピアクオーレ）",
+        "coord": [
+          35.712829,
+          139.706416
+        ],
+        "dist": "高田馬場駅から徒歩3分",
+        "desc": "赤と黒を基調にしたイタリアンカフェ&バー。ボトルシェーカーを操るカクテルショーが目玉のエンタメ空間。",
+        "tags": [
+          "all",
+          "food",
+          "drink",
+          "bar"
+        ],
+        "image": "../images/観光地/Pia Cuore（ピアクオーレ）.jpg",
+        "hours": "火〜日・祝前日18:00〜翌5:00／月曜定休（月曜・ランチは貸切のみ）",
+        "fee": "2,300円〜",
+        "name_i18n": {
+          "ja": "Pia Cuore（ピアクオーレ）",
+          "zh": "Pia Cuore",
+          "en": "Pia Cuore",
+          "ko": "피아 쿠오레"
+        },
+        "desc_i18n": {
+          "ja": "赤と黒を基調にしたイタリアンカフェ&バー。ボトルシェーカーを操るカクテルショーが目玉のエンタメ空間。",
+          "zh": "以红黑为基调的意式咖啡馆酒吧，瓶摇花式调酒表演为亮点的娱乐空间。",
+          "en": "A red-and-black Italian café-bar whose draw is a flair cocktail show spinning bottles and shakers.",
+          "ko": "빨강·검정 톤의 이탈리안 카페&바, 병과 셰이커를 돌리는 칵테일 쇼가 볼거리인 엔터 공간."
+        },
+        "hours_i18n": {
+          "ja": "火〜日・祝前日18:00〜翌5:00／月曜定休（月曜・ランチは貸切のみ）",
+          "zh": "周二~日·节前日18:00~次日5:00／周一休（周一·午市仅包场）",
+          "en": "Tue-Sun & eve-of-hol 18:00-5:00 / closed Mon (Mon & lunch private only)",
+          "ko": "화~일·공휴 전날 18:00~익일 5:00 / 월요일 정기휴무 (월·런치 전세만)"
+        },
+        "fee_i18n": {
+          "ja": "2,300円〜",
+          "zh": "2,300日元〜",
+          "en": "from ¥2,300",
+          "ko": "2,300엔〜"
+        },
+        "address": "東京都新宿区高田馬場2-14-7",
+        "menu": [
+          {
+            "item": "飲み放題付きコース",
+            "price": "2,300円〜",
+            "cover": "../images/観光地/Pia Cuore（ピアクオーレ）.jpg",
+            "coverRole": "shop"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "飲み放題付きコース",
+            "zh": "含畅饮套餐",
+            "en": "Course with all-you-can-drink",
+            "ko": "무제한 음주 코스"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "カクテルショーは要予約",
+            "i18n": {
+              "ja": "カクテルショーは要予約",
+              "zh": "调酒表演需预约",
+              "en": "The cocktail show needs a reservation",
+              "ko": "칵테일 쇼는 예약"
+            }
+          }
+        ]
+      },
+      "after": {
+        "name": "Pia Cuore（ピアクオーレ）",
+        "coord": [
+          35.712829,
+          139.706416
+        ],
+        "dist": "JR高田馬場駅早稲田口から徒歩3分（早稲田通り沿い）",
+        "desc": "早稲田通り沿いの新東ビル3階にある、2013年開業の創作イタリアンダイニングバー。チーズを使ったリゾットやオムライスなどの手作り料理と、ボトルやシェーカーを使うフレアバーテンディングが特徴。誕生日や記念日、貸切パーティーにも対応する。料理の掲載メニューは2024年3月更新のため、現在の提供内容・価格やショーの実施条件は店舗に確認したい。",
+        "tags": [
+          "all",
+          "food",
+          "drink",
+          "bar"
+        ],
+        "image": "../images/観光地/Pia Cuore（ピアクオーレ）.jpg",
+        "hours": "通常18:00〜24:00／日曜定休（掲載情報。変更あり・要確認）",
+        "fee": "掲載予算2,001〜3,000円（目安）",
+        "name_i18n": {
+          "ja": "Pia Cuore（ピアクオーレ）",
+          "zh": "Pia Cuore",
+          "en": "Pia Cuore",
+          "ko": "피아 쿠오레"
+        },
+        "desc_i18n": {
+          "ja": "早稲田通り沿いの新東ビル3階にある、2013年開業の創作イタリアンダイニングバー。チーズを使ったリゾットやオムライスなどの手作り料理と、ボトルやシェーカーを使うフレアバーテンディングが特徴。誕生日や記念日、貸切パーティーにも対応する。料理の掲載メニューは2024年3月更新のため、現在の提供内容・価格やショーの実施条件は店舗に確認したい。",
+          "zh": "2013年开业的创意意式餐吧，位于早稻田通沿线的新东大楼三楼。特色为芝士烩饭、蛋包饭等自制料理，以及使用酒瓶和摇壶进行的花式调酒表演。也承接生日、纪念日及包场聚会。公开菜单更新于2024年3月，当前菜品、价格及表演安排请向店方确认。",
+          "en": "A creative Italian dining bar opened in 2013 on the third floor of Shinto Building along Waseda-dori. Its specialties include house-made cheese risotto and omelette rice, along with flair bartending using bottles and shakers. Birthday, anniversary and private-party arrangements are available. The published food menu dates to March 2024; confirm current dishes, prices and show arrangements with the venue.",
+          "ko": "와세다도리 신토빌딩 3층에 2013년 문을 연 창작 이탈리안 다이닝 바. 치즈 리소토와 오므라이스 등 수제 요리와 병·셰이커를 이용한 플레어 바텐딩이 특징이다. 생일, 기념일, 대관 모임에도 대응한다. 공개 메뉴는 2024년 3월 갱신 자료이므로 현재 메뉴·가격 및 공연 일정은 매장에 확인할 것."
+        },
+        "hours_i18n": {
+          "ja": "通常18:00〜24:00／日曜定休（掲載情報。変更あり・要確認）",
+          "zh": "通常18:00–24:00／周日休（公开资料，可能调整，请确认）",
+          "en": "Usually 18:00–24:00; closed Sundays (published listing; confirm changes)",
+          "ko": "통상 18:00~24:00／일요일 휴무(공개 정보, 변경 가능·확인 필요)"
+        },
+        "fee_i18n": {
+          "ja": "掲載予算2,001〜3,000円（目安）",
+          "zh": "公开预算约2,001–3,000日元（参考）",
+          "en": "Published budget ¥2,001–3,000 (guide)",
+          "ko": "공개 예산 2,001~3,000엔(참고)"
+        },
+        "address": "東京都新宿区高田馬場2-14-7 新東ビル3F",
+        "menu": [
+          {
+            "item": "きのこのクリームチーズリゾット",
+            "sourceUrl": "https://www.hotpepper.jp/strJ001049904/food/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "とろとろチーズのオムライス",
+            "sourceUrl": "https://www.hotpepper.jp/strJ001049904/food/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "自家製レバーパテ",
+            "sourceUrl": "https://www.hotpepper.jp/strJ001049904/food/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          },
+          {
+            "item": "小エビとアボカドのアンチョビタルタル",
+            "sourceUrl": "https://www.hotpepper.jp/strJ001049904/food/",
+            "sourceType": "official",
+            "verifiedAt": "2026-12-15"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "きのこのクリームチーズリゾット",
+            "zh": "蘑菇奶油芝士烩饭",
+            "en": "Mushroom cream cheese risotto",
+            "ko": "버섯 크림치즈 리소토"
+          },
+          {
+            "ja": "とろとろチーズのオムライス",
+            "zh": "流心芝士蛋包饭",
+            "en": "Melted-cheese omelette rice",
+            "ko": "녹인 치즈 오므라이스"
+          },
+          {
+            "ja": "自家製レバーパテ",
+            "zh": "自制肝酱",
+            "en": "House-made liver pâté",
+            "ko": "수제 간 파테"
+          },
+          {
+            "ja": "小エビとアボカドのアンチョビタルタル",
+            "zh": "小虾牛油果凤尾鱼塔塔",
+            "en": "Shrimp and avocado anchovy tartare",
+            "ko": "새우·아보카도 앤초비 타르타르"
+          }
+        ],
+        "visitNotes": [
+          {
+            "text": "フレアショーの実施日時・予約条件は店舗に確認",
+            "i18n": {
+              "ja": "フレアショーの実施日時・予約条件は店舗に確認",
+              "zh": "花式调酒表演的时间及预约条件请向店方确认",
+              "en": "Confirm flair show times and reservation conditions with the venue",
+              "ko": "플레어 쇼 시간 및 예약 조건은 매장에 확인"
+            }
+          }
+        ],
+        "tourismType": "shop"
+      },
+      "decision": "Retain shared shop template. Merchant menu dated 2024-03-29; verify names only, not current prices. Correct usual hours and address; show reservation condition not established; retain venue cover only."
+    }
+  ]
+}
