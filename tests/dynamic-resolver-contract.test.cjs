@@ -849,6 +849,15 @@ test('区间参考时刻和方向番线不因其他乘车段无班次而消失',
   assert.equal(result.referenceTimes,undefined);
 });
 
+// The extracted async render fragment uses the same real direction helpers
+// as the full SearchUI closure; keep them in the VM instead of stubbing them.
+function directionHelpers(source) {
+  const start=source.indexOf('  function destinationLabel(');
+  const end=source.indexOf('  // Suppress a ride',start);
+  assert.ok(start>=0&&end>start);
+  return source.slice(start,end);
+}
+
 test('票价回填抛错时仍回填已匹配时钟和换乘番线，不显示独立参考时刻',()=>{
   const source=read('js/search-ui.js');
   const start=source.indexOf('          // Recalculate reserved-seat fare only from the matched train.');
@@ -869,8 +878,8 @@ test('票价回填抛错时仍回填已匹配时钟和换乘番线，不显示�
       referenceTimes:complete?{}:{2:{dep:'18:20',arr:null,dateVerified:false,arrivalClockConfirmed:false}},
       connections:{1:{through:false,departurePlatform:'1',departurePlatformSource:'direction'}}};
     const env={window,view:{querySelector:node},res,segs:[],lang:'ja',t:k=>k,transfers:1,
-      destinationLabel:()=>'',suppressDuplicatePlatform:()=>{},console:{warn(){}}};
-    vm.runInNewContext(source.slice(start,end),env);
+      suppressDuplicatePlatform:()=>{},console:{warn(){}}};
+    vm.runInNewContext(directionHelpers(source)+source.slice(start,end),env);
     assert.equal(node('[data-seg-dep-time="2"]').textContent,complete?'18:20':'');
     assert.equal(node('[data-seg-arr-time="2"]').textContent,complete?'18:22':'');
     assert.equal(node('[data-seg-arr-time="2"] .journey-seg-stop-clock').hidden,!complete);
@@ -973,8 +982,8 @@ test('未接续的独立时刻不拼接成行程：赤羽22:46到、22:40发，�
           querySelector(s){return node(key+' '+s);},closest(s){return node(key+' '+s);}});
         return nodes.get(key);
       };
-      vm.runInNewContext(ui.slice(start,end),{window,view:{querySelector:node},res,segs,lang,t:k=>k,transfers:1,
-        destinationLabel:()=>'',suppressDuplicatePlatform:()=>{},console:{warn(){}}});
+      vm.runInNewContext(directionHelpers(ui)+ui.slice(start,end),{window,view:{querySelector:node},res,segs,lang,t:k=>k,transfers:1,
+        suppressDuplicatePlatform:()=>{},console:{warn(){}}});
       assert.equal(node('[data-seg-dep-time="0"]').textContent,feasible?'22:37':'');
       assert.equal(node('[data-seg-arr-time="0"]').textContent,feasible?'22:46':'');
       assert.equal(node('[data-seg-dep-time="2"]').textContent,feasible?'22:52':'');
@@ -1003,8 +1012,8 @@ test('四语单乘车段也不显示未接续的独立参考及重复警告',()=
     const res={complete:false,times:{},platforms:{0:{platform:'1',arrivalPlatform:'2',platformSource:'direction',arrivalPlatformSource:'direction'}},
       referenceTimes:{0:{dep:'22:37',arr:'22:46',dateVerified:verified,arrivalClockConfirmed:true}},connections:{}};
     const segs=[{type:'ride',lineId:'Takasaki',fromStation:'Ueno',toStation:'Akabane'}];
-    vm.runInNewContext(source.slice(start,end),{window:{currentLang:lang,escapeHtml:String},view:{querySelector:node},res,segs,lang,t:k=>k==='search.platform'?'{p}番線':k,transfers:0,
-      destinationLabel:()=>'',suppressDuplicatePlatform:()=>{},console:{warn(){}}});
+    vm.runInNewContext(directionHelpers(source)+source.slice(start,end),{window:{currentLang:lang,escapeHtml:String},view:{querySelector:node},res,segs,lang,t:k=>k==='search.platform'?'{p}番線':k,transfers:0,
+      suppressDuplicatePlatform:()=>{},console:{warn(){}}});
     assert.equal(node('[data-seg-dep-time="0"]').textContent,'');
     assert.equal(node('[data-seg-arr-time="0"]').textContent,'');
     assert.equal(nodes.has('[data-seg-reference="0"]'),false);
