@@ -26609,14 +26609,14 @@
         139.70822
       ],
       "dist": "高田馬場駅から徒歩3分",
-      "desc": "タイ料理レストラン・スパイスロード主宰の本格タイ料理教室。各回3品以上を約2時間半で学ぶ。",
+      "desc": "高田馬場のアジアンクッキングスタジオは、タイ料理を中心とした料理教室です。従来の講座では香辛料やハーブ、調味料の使い方を学びながら、複数の料理を実際に調理し、タイの食文化に触れることができました。\n\n現在、公式サイトではタイ料理教室の開催休止が案内されています。再開時期は未発表で、今後の開催日程やメニューは公式サイトで告知される予定です。来訪前に最新情報をご確認ください。",
       "tags": [
         "all",
-        "play"
+        "experience"
       ],
       "image": "../images/観光地/アジアンクッキングスタジオ.jpg",
-      "hours": "平日午後・土曜午後クラス（要申込・詳細HP）",
-      "fee": "入場・体験は実費",
+      "hours": "タイ料理教室開催休止中（再開時期未定）",
+      "fee": "再開後の受講料は未発表",
       "name_i18n": {
         "ja": "アジアンクッキングスタジオ",
         "zh": "亚洲烹饪工作室",
@@ -26624,24 +26624,37 @@
         "ko": "아시안 쿠킹 스튜디오"
       },
       "desc_i18n": {
-        "ja": "タイ料理レストラン・スパイスロード主宰の本格タイ料理教室。各回3品以上を約2時間半で学ぶ。",
-        "zh": "泰国菜餐厅“香料路”主办的正宗泰菜教室，每次约2.5小时学3道以上。",
-        "en": "An authentic Thai cooking school run by Spice Road; each ~2.5-hour class makes three or more dishes.",
-        "ko": "타이 레스토랑 스파이스로드가 운영하는 본격 타이 요리 교실, 매회 3품 이상 약 2시간 반."
+        "ja": "高田馬場のアジアンクッキングスタジオは、タイ料理を中心とした料理教室です。従来の講座では香辛料やハーブ、調味料の使い方を学びながら、複数の料理を実際に調理し、タイの食文化に触れることができました。\n\n現在、公式サイトではタイ料理教室の開催休止が案内されています。再開時期は未発表で、今後の開催日程やメニューは公式サイトで告知される予定です。来訪前に最新情報をご確認ください。",
+        "zh": "位于高田马场的亚洲烹饪工作室是一家以泰国料理为主的烹饪教室。以往的课程通过实际制作多道菜品，介绍香料、香草和调味料的使用方法，帮助参与者了解泰国饮食文化。\n\n目前官方网站公告泰国料理课程暂停举办，恢复日期尚未公布。重新开课后的课程安排及菜品将在官网发布，请勿在未确认恢复的情况下前往。",
+        "en": "Asian Cooking Studio in Takadanobaba is a cooking school focused on Thai cuisine. Its previous classes introduced spices, herbs and seasonings through hands-on preparation of several dishes, offering an introduction to Thai food culture.\n\nThe official website currently states that Thai cooking classes are suspended. No reopening date has been announced. Future schedules and menus will be posted on the official website; check before visiting.",
+        "ko": "다카다노바바의 아시안 쿠킹 스튜디오는 태국 요리를 중심으로 운영해 온 요리 교실입니다. 기존 수업에서는 향신료와 허브, 조미료의 사용법을 배우고 여러 요리를 직접 만들며 태국의 식문화를 접할 수 있었습니다.\n\n현재 공식 홈페이지에는 태국 요리 수업 중단이 안내되어 있습니다. 재개 일정은 발표되지 않았으며 향후 수업 일정과 메뉴는 공식 홈페이지에서 공지될 예정입니다. 방문 전 최신 정보를 확인하세요."
       },
       "hours_i18n": {
-        "ja": "平日午後・土曜午後クラス（要申込・詳細HP）",
-        "zh": "平日午后·周六午后班（需报名·详见官网）",
-        "en": "Weekday-evening & Saturday-morning classes (book via HP)",
-        "ko": "평일 오후·토요일 오전 클래스 (신청·상세 HP)"
+        "ja": "タイ料理教室開催休止中（再開時期未定）",
+        "zh": "泰国料理课程暂停（恢复日期未定）",
+        "en": "Thai cooking classes suspended (reopening date unannounced)",
+        "ko": "태국 요리 수업 중단 중 (재개 일정 미정)"
       },
       "fee_i18n": {
-        "ja": "入場・体験は実費",
-        "zh": "入场与体验自费",
-        "en": "Admission and experience at your own expense",
-        "ko": "입장·체험은 별도"
+        "ja": "再開後の受講料は未発表",
+        "zh": "恢复后的课程费用尚未公布",
+        "en": "Fees after reopening not announced",
+        "ko": "재개 후 수강료 미발표"
       },
-      "address": "東京都新宿区高田馬場1-5-14"
+      "address": "東京都新宿区高田馬場1-5-14 プラージュ高田馬場305",
+      "tourismType": "shop",
+      "visitNotes": [
+        {
+          "text": "タイ料理教室開催休止中（再開時期未定）",
+          "i18n": {
+            "ja": "タイ料理教室開催休止中（再開時期未定）",
+            "zh": "泰国料理课程暂停（恢复日期未定）",
+            "en": "Thai cooking classes suspended (reopening date unannounced)",
+            "ko": "태국 요리 수업 중단 중 (재개 일정 미정)"
+          }
+        }
+      ],
+      "officialStoreUrl": "https://asian-road.net/cooking/"
     },
     {
       "name": "Pia Cuore（ピアクオーレ）",
