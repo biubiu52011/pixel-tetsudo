@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-16 — バッグ工房ヴィドゥルス（PARTIAL）
+
+- 官方 https://vidulus-bag.com/about/ 、https://vidulus-bag.com/price_list/ 、https://vidulus-bag.com/requestrepair/ 、https://vidulus-bag.com/remake_achievement/ 及商店街 https://machiya-ave.jp/stores/vidulus-bag 核对营业时间、工房历史、维修与改造业务；7项官方含税参考价及免费估价、预约和送修说明四语同步。删除泛玩乐标签，保留 Shop 类型，采用既有工艺及购物标签，不宣称旧制作体验仍开放。保留原路由键、地址、坐标和主图；原图目视为迷你书包，具体出处及授权待核，不作为项目配图。证据归档 `data/core/tourism_vidulus_review_20261216.json`。500条现役，仅此条变化；商家268、官方推荐151→158、未核验300、访问备注111→112。三套数据、审计、缓存60→61及七页指纹同步。远程隔离数据与全商家计数校验通过；完整本地检出、正式 CI/CD 和线上浏览器验收未完成。
+
 ## 2026-12-16 — 六義園详情及坐标修正（PARTIAL）
 
 - 依据東京都公園協会 https://www.tokyo-park.or.jp/park/rikugien/ 、https://www.tokyo-park.or.jp/park/rikugien/facility/ 、文京区与 GeoNames/MapFan 核对，修正景点代表坐标、千石站运营者、四语历史介绍、开园及票价、参观指南，新增6项四语结构化看点；保留原名、地址、标签及主图引用，不新增园界或未经授权照片。原图已目视为庭园水景，具体地点及授权未确认。证据归档 `data/core/tourism_rikugien_review_20261216.json`。现役500条，仅此条变化；在线与离线数据按现行生成公式同步，缓存版本及七页加载器指纹同步。远程隔离数据校验通过；完整本地 Git 检出因 DNS 不可用未执行，正式 CI/CD、手机及线上验收待回读。

@@ -1,0 +1,216 @@
+{
+  "base": "1f42f678359adb36b163c5d8401824a3d0918a46",
+  "reviewedAt": "2026-12-16",
+  "name": "バッグ工房　ヴィドゥルス",
+  "sources": [
+    "https://vidulus-bag.com/about/",
+    "https://vidulus-bag.com/price_list/",
+    "https://vidulus-bag.com/requestrepair/",
+    "https://vidulus-bag.com/remake_achievement/",
+    "https://vidulus-bag.com/product/remake/",
+    "https://machiya-ave.jp/stores/vidulus-bag",
+    "https://vidulus-bag.com/news/"
+  ],
+  "notes": [
+    "原图目视为迷你书包作品，官网有同类改造实例；具体图片出处和授权未确认，保留原引用，不作为某项服务图片。",
+    "旧体验信息未证实当前举办；不录入体验推荐，不新增无注册标签。",
+    "地址获官方核实，原坐标未独立精确核验，保持不变。"
+  ],
+  "before": {
+    "name": "バッグ工房　ヴィドゥルス",
+    "coord": [
+      35.746415,
+      139.782814
+    ],
+    "dist": "町屋駅から徒歩7分",
+    "desc": "ランドセル修理工房。6年間使った思い出のランドセルを、手のひらサイズの精巧なミニチュアに加工。",
+    "tags": [
+      "all",
+      "play"
+    ],
+    "image": "../images/観光地/バッグ工房 ヴィドゥルス.jpg",
+    "hours": "月〜土10:00〜20:00、第1・2日曜12:00〜19:00／第3〜5日曜休み",
+    "fee": "修理・オーダー 1,000円〜",
+    "name_i18n": {
+      "ja": "バッグ工房　ヴィドゥルス",
+      "zh": "包工坊 Vidurus",
+      "en": "Bag Atelier Vidurus",
+      "ko": "가방 공방 비도루스"
+    },
+    "desc_i18n": {
+      "ja": "ランドセル修理工房。6年間使った思い出のランドセルを、手のひらサイズの精巧なミニチュアに加工。",
+      "zh": "书包修理工房，将使用6年的回忆书包加工成掌心大小精巧迷你模型。",
+      "en": "A bag repair atelier that shrinks your six-year randoseru into an exquisitely detailed palm-sized keepsake.",
+      "ko": "랜도셀 수리 공방, 6년간 쓴 추억의 랜도셀을 손바닥 만한 정교한 미니어처로 가공."
+    },
+    "hours_i18n": {
+      "ja": "月〜土10:00〜20:00、第1・2日曜12:00〜19:00／第3〜5日曜休み",
+      "zh": "周一~六10:00~20:00、第1·2周日12:00~19:00／第3~5周日休",
+      "en": "Mon-Sat 10:00-20:00, 1st/2nd Sun 12:00-19:00 / closed 3rd-5th Sun",
+      "ko": "월~토 10:00~20:00, 제1·2일 12:00~19:00 / 제3~5일 휴무"
+    },
+    "fee_i18n": {
+      "ja": "修理・オーダー 1,000円〜",
+      "zh": "维修/定制 1000日元起",
+      "en": "Repair / custom order from 1,000 JPY",
+      "ko": "수리·오더 1,000엔~"
+    },
+    "address": "東京都荒川区町屋3-8-20"
+  },
+  "after": {
+    "name": "バッグ工房　ヴィドゥルス",
+    "coord": [
+      35.746415,
+      139.782814
+    ],
+    "dist": "東京メトロ千代田線 町屋駅 徒歩7分（公式案内）",
+    "desc": "町屋の荒川銀座商和会商店街にある、大正時代後期から革製品の加工を続けるバッグ・かばんの工房。修理は店内の工房で行い、ファスナーや金具、持ち手、内装の交換から、スーツケースの車輪や楽器ケースの修理まで相談できる。\n\n愛用のバッグを使いやすい形に作り替えるリメイクやオーダーメイドにも対応する。ランドセルを小さな記念品や小物に作り替えた実績も公式サイトで紹介されている。受付からミシンや作業台が見え、奥には作家の手仕事を紹介するギャラリーがある。",
+    "tags": [
+      "all",
+      "craft",
+      "shopping"
+    ],
+    "image": "../images/観光地/バッグ工房 ヴィドゥルス.jpg",
+    "hours": "火～日 10:00～19:00／月曜・祝日定休（臨時休業は公式告知を確認）",
+    "fee": "修理内容別の料金・見積もり制。相談・見積もり無料。表示料金は目安（税込）。",
+    "name_i18n": {
+      "ja": "バッグ工房　ヴィドゥルス",
+      "zh": "箱包工房 Vidulus",
+      "en": "Vidulus Bag Atelier",
+      "ko": "가방 공방 비둘루스"
+    },
+    "desc_i18n": {
+      "ja": "町屋の荒川銀座商和会商店街にある、大正時代後期から革製品の加工を続けるバッグ・かばんの工房。修理は店内の工房で行い、ファスナーや金具、持ち手、内装の交換から、スーツケースの車輪や楽器ケースの修理まで相談できる。\n\n愛用のバッグを使いやすい形に作り替えるリメイクやオーダーメイドにも対応する。ランドセルを小さな記念品や小物に作り替えた実績も公式サイトで紹介されている。受付からミシンや作業台が見え、奥には作家の手仕事を紹介するギャラリーがある。",
+      "zh": "位于町屋荒川银座商和会商店街的箱包工房，从大正时代后期开始从事皮革加工。维修在店内完成，可咨询拉链、金属配件、提手、内衬、行李箱滚轮及乐器箱维修。\n\n也提供箱包改造和定制服务，官网展示了将旧日式学生书包改造成微缩纪念品或小物的实例。从接待处可以看到缝纫机和工作台，店内深处设有展示手工艺人作品的空间。",
+      "en": "A bag and luggage workshop on Machiya's Arakawa Ginza shopping street, with leatherworking roots in the late Taisho era. Repairs are undertaken on site, including zippers, fittings, handles, linings, suitcase wheels and instrument cases.\n\nThe atelier also offers bag redesign and custom work. Its official portfolio includes school backpacks remade into miniature keepsakes and accessories. Sewing machines and worktables are visible from reception, and a small gallery showcases handmade pieces.",
+      "ko": "마치야 아라카와 긴자 상점가에 있는 가방 공방으로 다이쇼 시대 후기부터 가죽 제품을 가공해 왔다. 지퍼·금속 부품·손잡이·안감 교체부터 여행 가방 바퀴와 악기 케이스 수리까지 매장 내 공방에서 작업한다.\n\n가방 리메이크와 주문 제작도 상담할 수 있으며 공식 사이트에는 란도셀을 미니어처 기념품이나 소품으로 바꾼 사례가 소개되어 있다. 접수처에서 재봉틀과 작업대가 보이며 안쪽에는 수공예 작품 갤러리가 있다."
+    },
+    "hours_i18n": {
+      "ja": "火～日 10:00～19:00／月曜・祝日定休（臨時休業は公式告知を確認）",
+      "zh": "周二至周日10:00–19:00；周一及日本法定节假日休息（临时休业请查看官方公告）",
+      "en": "Tue–Sun 10:00–19:00; closed Mondays and Japanese public holidays (check announcements for temporary closures)",
+      "ko": "화~일 10:00~19:00 / 월요일·일본 공휴일 휴무(임시 휴무는 공식 공지 확인)"
+    },
+    "fee_i18n": {
+      "ja": "修理内容別の料金・見積もり制。相談・見積もり無料。表示料金は目安（税込）。",
+      "zh": "按维修项目报价，咨询及估价免费。标示价格为参考含税价。",
+      "en": "Priced by repair type and quotation; consultations and estimates are free. Listed prices are indicative, including tax.",
+      "ko": "수리 항목별 요금·견적제. 상담 및 견적 무료. 표시 요금은 세금 포함 참고 가격."
+    },
+    "address": "東京都荒川区町屋3-8-20",
+    "tourismType": "shop",
+    "menu": [
+      {
+        "item": "ベルト穴あけ（1か所）",
+        "price": "550円",
+        "kind": "service",
+        "sourceType": "official",
+        "sourceUrl": "https://vidulus-bag.com/price_list/",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "金具修理",
+        "price": "1,100円～",
+        "kind": "service",
+        "sourceType": "official",
+        "sourceUrl": "https://vidulus-bag.com/price_list/",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "ファスナー修理",
+        "price": "3,850円～",
+        "kind": "service",
+        "sourceType": "official",
+        "sourceUrl": "https://vidulus-bag.com/price_list/",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "スーツケースのタイヤ交換（1か所）",
+        "price": "3,850円～",
+        "kind": "service",
+        "sourceType": "official",
+        "sourceUrl": "https://vidulus-bag.com/price_list/",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "リュック肩ベルト元切れ修理（1か所）",
+        "price": "4,400円～",
+        "kind": "service",
+        "sourceType": "official",
+        "sourceUrl": "https://vidulus-bag.com/price_list/",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "革製持ち手交換修理",
+        "price": "5,500円～",
+        "kind": "service",
+        "sourceType": "official",
+        "sourceUrl": "https://vidulus-bag.com/price_list/",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "内装・裏地交換",
+        "price": "11,000円～",
+        "kind": "service",
+        "sourceType": "official",
+        "sourceUrl": "https://vidulus-bag.com/price_list/",
+        "verifiedAt": "2026-12-16"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "ベルト穴あけ（1か所）",
+        "zh": "皮带打孔（1处）",
+        "en": "Belt hole punching (one hole)",
+        "ko": "벨트 구멍 뚫기(1곳)"
+      },
+      {
+        "ja": "金具修理",
+        "zh": "金属配件维修",
+        "en": "Hardware repair",
+        "ko": "금속 부품 수리"
+      },
+      {
+        "ja": "ファスナー修理",
+        "zh": "拉链维修",
+        "en": "Zipper repair",
+        "ko": "지퍼 수리"
+      },
+      {
+        "ja": "スーツケースのタイヤ交換（1か所）",
+        "zh": "行李箱滚轮更换（1处）",
+        "en": "Suitcase wheel replacement (one wheel)",
+        "ko": "여행 가방 바퀴 교체(1곳)"
+      },
+      {
+        "ja": "リュック肩ベルト元切れ修理（1か所）",
+        "zh": "背包肩带根部维修（1处）",
+        "en": "Backpack strap attachment repair (one point)",
+        "ko": "배낭 어깨끈 연결부 수리(1곳)"
+      },
+      {
+        "ja": "革製持ち手交換修理",
+        "zh": "皮革提手更换",
+        "en": "Leather handle replacement",
+        "ko": "가죽 손잡이 교체"
+      },
+      {
+        "ja": "内装・裏地交換",
+        "zh": "箱包内衬更换",
+        "en": "Interior lining replacement",
+        "ko": "안감 교체"
+      }
+    ],
+    "visitNotes": [
+      {
+        "text": "修理品の持ち込み・配送に対応。LINEや電話で相談でき、品物の状態を確認して正式料金・納期を提示する。リメイク・急ぎの依頼は事前相談・予約を。一般向け制作体験の現在の開催は未確認。",
+        "i18n": {
+          "ja": "修理品の持ち込み・配送に対応。LINEや電話で相談でき、品物の状態を確認して正式料金・納期を提示する。リメイク・急ぎの依頼は事前相談・予約を。一般向け制作体験の現在の開催は未確認。",
+          "zh": "支持到店送修或邮寄送修，可通过LINE或电话咨询，检查物品后提供正式价格和交付日期。改造或加急请提前咨询预约。目前未确认面向公众的制作体验是否仍举办。",
+          "en": "Drop-off and mail-in repairs are available. Contact the atelier by LINE or phone; final price and turnaround depend on inspection. Consult or reserve in advance for redesign or urgent requests. Current public craft workshops have not been confirmed.",
+          "ko": "방문 및 택배 수리가 가능하며 LINE·전화로 상담할 수 있다. 물품 확인 후 최종 견적과 납기를 안내한다. 리메이크·긴급 수리는 사전 상담 및 예약을 권장한다. 일반인 제작 체험의 현재 개최 여부는 확인되지 않았다."
+        }
+      }
+    ]
+  }
+}
