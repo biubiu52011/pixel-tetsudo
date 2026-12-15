@@ -30390,14 +30390,14 @@
         139.76848
       ],
       "dist": "西日暮里駅 徒歩6分",
-      "desc": "西日暮里のヘアブレイディング専門サロン。アフロやドレッド向けの編み込みを中心としたヘアスタイルを得意とする。",
+      "desc": "2001年に西日暮里で開業した、ブレイズやドレッドロックス、カーリーヘアを専門とする美容室。創業者MIKA JAMBOは海外で多様なヘアスタイルを学び、国内のプロ向けブレイディング教育や業界団体の活動にも携わってきた。地毛の質感を生かした編み込みやエクステンションなど、髪質と希望に応じたスタイルを提案する。2017年にはテレビ東京の街紹介番組でも取り上げられた。一般の見学施設ではなく完全予約制の美容サービスで、公式サイトでは現在、新規客の通常予約を停止中。アシスタントの受付状況は公式案内から確認できる。",
       "tags": [
         "all",
         "shopping"
       ],
       "image": "../images/観光地/JAMBO.jpg",
-      "hours": "11:00～19:00(完全予約制)／水日曜休",
-      "fee": "ヘアブレイド 4,000円〜",
+      "hours": "11:00～19:00（日により異なる）／水・日休、ほか不定休／完全予約制・新規通常予約停止中",
+      "fee": "施術・髪の長さ・本数により異なる（基本料金2,200円が加算されるメニューあり）",
       "name_i18n": {
         "ja": "JAMBO",
         "zh": "JAMBO",
@@ -30405,24 +30405,136 @@
         "ko": "잠보"
       },
       "desc_i18n": {
-        "ja": "西日暮里のヘアブレイディング専門サロン。アフロやドレッド向けの編み込みを中心としたヘアスタイルを得意とする。",
-        "zh": "西日暮里的编发专门沙龙。以适合非洲式爆炸头、脏辫的编发造型为中心。",
-        "en": "A hair-braiding salon in Nishi-Nippori, specializing in braided styles for afros and dreadlocks.",
-        "ko": "니시닛포리의 브레이드 전문 살롱. 아프로나 드레드락에 어울리는 땋기 헤어스타일을 중심으로 해요."
+        "ja": "2001年に西日暮里で開業した、ブレイズやドレッドロックス、カーリーヘアを専門とする美容室。創業者MIKA JAMBOは海外で多様なヘアスタイルを学び、国内のプロ向けブレイディング教育や業界団体の活動にも携わってきた。地毛の質感を生かした編み込みやエクステンションなど、髪質と希望に応じたスタイルを提案する。2017年にはテレビ東京の街紹介番組でも取り上げられた。一般の見学施設ではなく完全予約制の美容サービスで、公式サイトでは現在、新規客の通常予約を停止中。アシスタントの受付状況は公式案内から確認できる。",
+        "zh": "2001年开业于西日暮里的特色美发沙龙，专长为编发、锁发（脏辫）及卷发造型。创办人MIKA JAMBO曾赴海外学习不同的美发风格，并参与日本专业编发教育及行业协会活动。店铺根据发质及个人需求提供贴头编发、接发等造型方案，2017年曾被东京电视台的街区介绍节目报道。这里是完全预约制的专业美发服务场所，不是开放参观的景点。官网目前暂停普通新客预约；助理造型师的受理情况请通过官方渠道确认。",
+        "en": "Opened in Nishi-Nippori in 2001, JAMBO specializes in braids, locs and curly hairstyles. Founder MIKA JAMBO explored hairstyles overseas and has worked in professional braiding education and industry associations in Japan. The salon offers styles such as cornrows and extensions tailored to hair texture and individual preferences. It appeared on a TV Tokyo neighborhood feature in 2017. This is an appointment-only salon, not a public visitor attraction. Its official website currently says regular bookings for new clients are paused; check the official contacts for assistant-stylist availability.",
+        "ko": "2001년 니시닛포리에서 개업한 브레이드·드레드록·곱슬머리 전문 미용실이다. 창업자 MIKA JAMBO는 해외에서 다양한 헤어스타일을 익히고 일본의 전문 브레이딩 교육과 업계 협회 활동에도 참여해 왔다. 모발의 질감과 고객의 희망에 맞춰 콘로우와 붙임머리 등을 제안한다. 2017년 TV도쿄의 지역 소개 프로그램에도 등장했다. 일반 견학 시설이 아닌 완전 예약제 미용실이며, 공식 홈페이지는 현재 신규 고객의 일반 예약을 중단했다고 안내한다. 어시스턴트 스타일리스트의 예약 가능 여부는 공식 안내를 확인할 것."
       },
       "hours_i18n": {
-        "ja": "11:00～19:00(完全予約制)／水日曜休",
-        "zh": "11:00～19:00（完全预约制）／周三・周日休息",
-        "en": "11:00–19:00 (reservation only) / Closed Wed & Sun",
-        "ko": "11:00~19:00(완전 예약제)／수·일 휴무"
+        "ja": "11:00～19:00（日により異なる）／水・日休、ほか不定休／完全予約制・新規通常予約停止中",
+        "zh": "11:00–19:00（因日期而异）；周三、周日及不定休；完全预约制，普通新客预约暂停",
+        "en": "11:00–19:00 (varies by day); closed Wed, Sun and irregular days; appointments only, regular new-client bookings paused",
+        "ko": "11:00~19:00 (날짜별 상이) / 수·일 휴무, 기타 비정기 휴무 / 완전 예약제·신규 일반 예약 중단"
       },
       "fee_i18n": {
-        "ja": "ヘアブレイド 4,000円〜",
-        "zh": "编发造型约4000日元起",
-        "en": "Hair braiding from ¥4,000",
-        "ko": "헤어 브레이딩 4,000엔~"
+        "ja": "施術・髪の長さ・本数により異なる（基本料金2,200円が加算されるメニューあり）",
+        "zh": "因项目、发长及编发数量而异（部分项目另加2,200日元基础费）",
+        "en": "Depends on service, length and strand count (some services add a ¥2,200 base charge)",
+        "ko": "시술·길이·가닥 수에 따라 상이 (일부 메뉴 기본료 2,200엔 추가)"
       },
-      "address": "東京都荒川区西日暮里6-42-8 安藤ビル1F"
+      "address": "東京都荒川区西日暮里6-42-8 安藤ビル1F",
+      "visitNotes": [
+        {
+          "text": "一般見学・飛び込み利用は想定されていない。新規客の通常予約は停止中。再開は公式Instagramで案内。アシスタントの受付は公式お問い合わせページから個別に確認。",
+          "i18n": {
+            "ja": "一般見学・飛び込み利用は想定されていない。新規客の通常予約は停止中。再開は公式Instagramで案内。アシスタントの受付は公式お問い合わせページから個別に確認。",
+            "zh": "不提供普通参观或随到随做服务；普通新客预约暂停，恢复消息由官方Instagram发布，助理造型师的受理情况请通过官网联系页面逐一确认。",
+            "en": "Not intended for sightseeing or walk-ins. Regular new-client bookings are paused; reopening will be announced on Instagram. Check assistant availability through the official contact page.",
+            "ko": "일반 견학이나 현장 방문 시술을 위한 시설이 아니다. 신규 고객의 일반 예약 중단 중이며 재개는 공식 인스타그램으로 공지된다. 어시스턴트 예약은 공식 문의 페이지에서 개별 확인."
+          }
+        },
+        {
+          "text": "電話予約不可。担当スタイリストのInstagramへ直接問い合わせる。撮影・所属事務所からの依頼には別条件がある。",
+          "i18n": {
+            "ja": "電話予約不可。担当スタイリストのInstagramへ直接問い合わせる。撮影・所属事務所からの依頼には別条件がある。",
+            "zh": "不接受电话预约，请直接联系造型师Instagram；拍摄及所属经纪公司的委托适用其他条件。",
+            "en": "No telephone bookings. Contact the stylist directly on Instagram. Separate conditions apply for shoots and agency requests.",
+            "ko": "전화 예약 불가. 담당 스타일리스트의 인스타그램으로 직접 문의한다. 촬영 및 소속사 의뢰에는 별도 조건이 적용된다."
+          }
+        },
+        {
+          "text": "掲載料金は公式料金表の一部。毛質、長さ、本数、追加施術で変動し、基本料金が別途かかる場合がある。最終金額と受付状況は予約時に確認。税込・税別の表示は料金表で明示されていない。",
+          "i18n": {
+            "ja": "掲載料金は公式料金表の一部。毛質、長さ、本数、追加施術で変動し、基本料金が別途かかる場合がある。最終金額と受付状況は予約時に確認。税込・税別の表示は料金表で明示されていない。",
+            "zh": "所列为官方价目表的部分项目，实际费用因发质、长度、数量及额外服务而变动，部分另加基础费。预约时确认最终报价和是否受理；价目表未明确注明含税或未税。",
+            "en": "Listed examples are from the official price list. Hair texture, length, strand count and additional treatments affect the total; a base fee may apply. Confirm the final quote and availability when booking. Tax treatment is not explicitly stated on the price list.",
+            "ko": "공식 요금표의 일부 예시다. 모질·길이·가닥 수·추가 시술에 따라 달라지며 기본료가 별도일 수 있다. 예약 시 최종 금액과 접수 가능 여부를 확인한다. 요금표에는 세금 포함 여부가 명시되지 않았다."
+          }
+        }
+      ],
+      "tourismType": "shop",
+      "menu": [
+        {
+          "item": "ブレイズ（少本数・地毛）",
+          "price": "基本2,200円＋330円～／1本",
+          "sourceUrl": "https://jambo-thug.com/price/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "サイド・フロントコーンロウ（地毛）",
+          "price": "基本2,200円＋490円／1本",
+          "sourceUrl": "https://jambo-thug.com/price/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "ドレッド（10～15cm・太め約50本）",
+          "price": "基本2,200円＋27,500円（必要な場合パーマ27,950円追加）",
+          "sourceUrl": "https://jambo-thug.com/price/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "エクステンション（ストレート・ハイブリッド20本）",
+          "price": "9,933円",
+          "sourceUrl": "https://jambo-thug.com/price/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "フリーデザインコーンロウ",
+          "price": "基本2,200円＋8,800円／時間",
+          "sourceUrl": "https://jambo-thug.com/price/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "item": "スパイラルパーマ（緩め）",
+          "price": "基本2,200円＋16,940円（長さ加算あり）",
+          "sourceUrl": "https://jambo-thug.com/price/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-15"
+        }
+      ],
+      "menu_i18n": [
+        {
+          "ja": "ブレイズ（少本数・地毛）",
+          "zh": "少量原生发编发",
+          "en": "Braids (small number, natural hair)",
+          "ko": "브레이드 (소량·자연 모발)"
+        },
+        {
+          "ja": "サイド・フロントコーンロウ（地毛）",
+          "zh": "侧边或前部贴头编发（原生发）",
+          "en": "Side/front cornrows (natural hair)",
+          "ko": "사이드·프런트 콘로우 (자연 모발)"
+        },
+        {
+          "ja": "ドレッド（10～15cm・太め約50本）",
+          "zh": "短款粗锁发（10–15厘米，约50根）",
+          "en": "Short thick locs (10–15 cm, approx. 50)",
+          "ko": "짧은 굵은 드레드 (10~15cm, 약 50가닥)"
+        },
+        {
+          "ja": "エクステンション（ストレート・ハイブリッド20本）",
+          "zh": "直发或混合材质接发（20根）",
+          "en": "Straight/hybrid extensions (20 strands)",
+          "ko": "스트레이트·하이브리드 붙임머리 (20가닥)"
+        },
+        {
+          "ja": "フリーデザインコーンロウ",
+          "zh": "自由设计贴头编发",
+          "en": "Custom-design cornrows",
+          "ko": "자유 디자인 콘로우"
+        },
+        {
+          "ja": "スパイラルパーマ（緩め）",
+          "zh": "松卷螺旋烫",
+          "en": "Loose spiral perm",
+          "ko": "느슨한 스파이럴 펌"
+        }
+      ]
     },
     {
       "name": "銀座 尚呼（なおこ）",

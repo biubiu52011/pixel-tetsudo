@@ -1145,3 +1145,19 @@ test('creer ijima reflects the renewed 2024 workshop and official course prices'
     assert.equal(spot.menu_i18n.filter(m => m[lang]).length, 6);
   }
 });
+
+
+test('JAMBO communicates the new-client booking restriction and itemized service charges', () => {
+  const { spots } = JSON.parse(source('data/core/tourism_data.json'));
+  const spot = spots.find(s => s.name === 'JAMBO');
+  assert.equal(spot.tourismType, 'shop');
+  assert.match(spot.hours, /新規通常予約停止中/);
+  assert.match(spot.visitNotes[1].text, /電話予約不可/);
+  assert.equal(spot.menu.length, 6);
+  assert.ok(spot.menu.every(m => m.sourceType === 'official' && m.sourceUrl === 'https://jambo-thug.com/price/' && m.price && !m.img && !m.cover));
+  assert.match(spot.menu[0].price, /2,200円＋330円/);
+  for (const lang of ['ja','zh','en','ko']) {
+    assert.ok(spot.desc_i18n[lang] && spot.hours_i18n[lang] && spot.fee_i18n[lang]);
+    assert.equal(spot.menu_i18n.filter(m => m[lang]).length, 6);
+  }
+});
