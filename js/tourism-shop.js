@@ -60,14 +60,17 @@
     // 通用 shop 仅作为筛选用途，存在其他标签时无需重复展示。
     if (tags.length > 1) tags = tags.filter(function(tag) { return tag !== 'shop'; });
     if (tags.some(function(tag) { return ['restaurant','cafe','sweets','bakery','bar'].indexOf(tag) >= 0; })) tags = tags.filter(function(tag) { return tag !== 'food'; });
-    if (!tags.length) return ctx.typeBadge || '';
-    var chips = tags.map(function(tag, i) {
-      var label = C.t('tourism.tag_' + String(tag).replace(/-/g, '_'));
+    var visible = window.TourismType && window.TourismType.displayTags
+      ? window.TourismType.displayTags(tags, C.t)
+      : tags.filter(function(tag, i) { return tags.indexOf(tag) === i; }).map(function(tag) { return {tag:tag, label:C.t('tourism.tag_' + String(tag).replace(/-/g, '_'))}; });
+    if (!visible.length) return ctx.typeBadge || '';
+    var chips = visible.map(function(item, i) {
+      var tag = item.tag, label = item.label;
       return '<span class="tag-badge ' + C.escapeHtml(tag)
         + (i >= 3 ? ' dp-tag-extra' : '') + '">' + C.escapeHtml(label) + '</span>';
     }).join('');
     return '<div class="dp-chips" aria-label="' + C.escapeHtml(C.t('detail.type_shop')) + '">' + chips
-      + (tags.length > 3 ? '<button type="button" class="dp-tags-toggle" aria-expanded="false">'
+      + (visible.length > 3 ? '<button type="button" class="dp-tags-toggle" aria-expanded="false">'
         + '+' + (tags.length - 3) + '</button>' : '') + '</div>';
   }
 

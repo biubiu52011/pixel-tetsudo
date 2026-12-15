@@ -328,8 +328,15 @@ function renderGrid() {
       if (distText && exitText && distText === exitText) exitText = '';
       const distRowHtml = (distText || exitText) ? '<p class="sm-dist">' + (distText ? _escSpot(distText) : '') + (distText && exitText ? ' · ' : '') + (exitText ? _escSpot(exitText) : '') + '</p>' : '';
       
-      const tagsHtml = tags.filter(function(tag) { return tag !== 'all'; }).map(function(tag) {
-        return '<span>' + t('tourism.tag_' + tag) + '</span>';
+      const thumbLabel = image ? '' : labelForTags(tags);
+      const excluded = isEvent ? ['event'] : [];
+      const visibleTags = window.TourismType && window.TourismType.displayTags
+        ? window.TourismType.displayTags(tags, t, excluded, [thumbLabel])
+        : tags.filter(function(tag, i) { return tag !== 'all' && excluded.indexOf(tag) < 0 && tags.indexOf(tag) === i; })
+          .map(function(tag) { return {tag: tag, label: t('tourism.tag_' + tag)}; })
+          .filter(function(item) { return item.label !== thumbLabel; });
+      const tagsHtml = visibleTags.map(function(item) {
+        return '<span>' + _escSpot(item.label) + '</span>';
       }).join('');
 
       // 详情页按类型路由到活动、景点或店铺页面。
@@ -345,8 +352,8 @@ function renderGrid() {
         '<div class="sm-body">' +
           '<h3>' + _escSpot(name) + '</h3>' +
           distRowHtml +
-          '<p class="sm-desc">' + _escSpot(desc) + '</p>' +
-          '<div class="sm-card-tags">' + tagsHtml + '</div>' +
+          (desc ? '<p class="sm-desc">' + _escSpot(desc) + '</p>' : '') +
+          (tagsHtml ? '<div class="sm-card-tags">' + tagsHtml + '</div>' : '') +
         '</div>' +
       '</a>';
     }).join('');

@@ -59,8 +59,25 @@
     return buckets;
   }
 
+  // 显示标签与筛选标签分离；调用者声明已经显示的分类或文字。
+  function displayTags(tags, translate, excludedTags, excludedLabels) {
+    var normalize = function(value) { return String(value || '').normalize('NFKC').trim().toLowerCase(); };
+    var seen = new Set((excludedLabels || []).map(normalize));
+    return (Array.isArray(tags) ? tags : []).reduce(function(result, tag) {
+      if (!tag || tag === 'all' || (excludedTags || []).indexOf(tag) >= 0) return result;
+      var key = 'tourism.tag_' + String(tag).replace(/-/g, '_');
+      var label = translate(key);
+      var normalized = normalize(label);
+      if (!normalized || label === key || seen.has(normalized)) return result;
+      seen.add(normalized);
+      result.push({tag: tag, label: label});
+      return result;
+    }, []);
+  }
+
   window.TourismType = {
     getSpotType: getSpotType,
-    partitionSpots: partitionSpots
+    partitionSpots: partitionSpots,
+    displayTags: displayTags
   };
 })();

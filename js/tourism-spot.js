@@ -17,7 +17,9 @@
 
   // 信息网格：営業時間 / 入場料 / 住所
   function buildInfoGrid(ctx) {
-    var hoursRow = ctx.spotHours ? '<div class="info-row"><span class="info-label">' + C.t('detail.info_hours') + '</span><span class="info-value">' + C.escapeHtml(ctx.spotHours) + '</span></div>' : '';
+    var label = ctx.tags.indexOf('shrine') >= 0 ? 'detail.worship_hours'
+      : ctx.tags.indexOf('park') >= 0 ? 'detail.park_hours' : 'detail.info_hours';
+    var hoursRow = ctx.spotHours ? '<div class="info-row"><span class="info-label">' + C.t(label) + '</span><span class="info-value">' + C.escapeHtml(ctx.spotHours) + '</span></div>' : '';
     var feeLabel = /[円前後〜～]/.test(ctx.spotFee) ? C.t('detail.info_fee_per_person') : C.t('detail.info_fee');
     var feeRow = ctx.spotFee ? '<div class="info-row"><span class="info-label">' + feeLabel + '</span><span class="info-value">' + C.escapeHtml(ctx.spotFee) + '</span></div>' : '';
     if (!hoursRow && !feeRow && !ctx.addressRow) return '';

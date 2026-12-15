@@ -9383,9 +9383,8 @@
         "event"
       ],
       "image": "../images/観光地/足立の花火.jpg",
-      "bestTime": "例年5月下旬（開催日は要確認）",
-      "hours": "開催日時は主催者発表による",
-      "fee": "無料",
+      "bestTime": "5月下旬",
+      "fee": "無料（一部有料観覧席あり）",
       "tips": [
         "会場は荒川河川敷。北千住駅などからアクセスできる。",
         "開催日の交通規制・観覧ルールは主催者の案内を確認。"
@@ -9402,23 +9401,17 @@
         "en": "Adachi's signature fireworks festival on the Arakawa riverbank, held in late May in recent years.",
         "ko": "아라카와 강변에서 열리는 아다치구의 대표 불꽃축제로, 최근에는 5월 하순에 열린다."
       },
-      "hours_i18n": {
-        "ja": "開催日時は主催者発表による",
-        "zh": "举办日期及时间以主办方公告为准",
-        "en": "Date and time subject to organizer announcement",
-        "ko": "개최 일시: 주최 측 공지 확인"
-      },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "免费",
-        "en": "Free",
-        "ko": "무료"
+        "ja": "無料（一部有料観覧席あり）",
+        "zh": "免费（部分观赏席收费）",
+        "en": "Free (some paid viewing seats)",
+        "ko": "무료(일부 유료 관람석)"
       },
       "bestTime_i18n": {
-        "ja": "例年5月下旬（開催日は要確認）",
-        "zh": "通常为5月下旬（具体日期待确认）",
-        "en": "Typically late May; confirm event date",
-        "ko": "통상 5월 하순(개최일 확인 필요)"
+        "ja": "5月下旬",
+        "zh": "5月下旬",
+        "en": "Late May",
+        "ko": "5월 하순"
       },
       "tips_i18n": {
         "ja": [
@@ -9441,14 +9434,59 @@
       "address": "東京都足立区千住大川町先",
       "pastEditions": [
         {
-          "num": 46,
-          "date": "2024-07-20",
+          "num": 42,
+          "date": "2020-05-30",
+          "note": {
+            "ja": "新型コロナウイルス感染症対策のため中止",
+            "zh": "因新冠疫情防控取消",
+            "en": "Cancelled due to COVID-19 precautions",
+            "ko": "코로나19 감염 예방을 위해 취소"
+          },
+          "status": "cancelled"
+        },
+        {
+          "num": 43,
+          "date": "2021-11-06",
+          "note": {
+            "ja": "新型コロナウイルス感染症対策のため中止",
+            "zh": "因新冠疫情防控取消",
+            "en": "Cancelled due to COVID-19 precautions",
+            "ko": "코로나19 감염 예방을 위해 취소"
+          },
+          "status": "cancelled"
+        },
+        {
+          "num": 44,
+          "date": "2022-07-23",
+          "note": {
+            "ja": "新型コロナウイルス感染症対策のため中止",
+            "zh": "因新冠疫情防控取消",
+            "en": "Cancelled due to COVID-19 precautions",
+            "ko": "코로나19 감염 예방을 위해 취소"
+          },
+          "status": "cancelled"
+        },
+        {
+          "num": 45,
+          "date": "2023-07-22",
           "note": {
             "ja": "",
             "zh": "",
             "en": "",
             "ko": ""
-          }
+          },
+          "status": "held"
+        },
+        {
+          "num": 46,
+          "date": "2024-07-20",
+          "note": {
+            "ja": "雷雨接近のため中止",
+            "zh": "因雷雨临近取消",
+            "en": "Cancelled due to approaching thunderstorms",
+            "ko": "뇌우 접근으로 취소"
+          },
+          "status": "cancelled"
         },
         {
           "num": 47,
@@ -9458,7 +9496,8 @@
             "zh": "因强风中止",
             "en": "Canceled (strong winds)",
             "ko": "강풍으로 중지"
-          }
+          },
+          "status": "cancelled"
         },
         {
           "num": 48,
@@ -9468,34 +9507,44 @@
             "zh": "",
             "en": "",
             "ko": ""
-          }
+          },
+          "status": "held"
         }
       ],
       "videos": [
         {
           "videoId": "KLOkjRZe_4I",
           "title": {
-            "ja": "第48回（2026）TBS NEWS 生中継",
-            "zh": "第48届（2026）TBS NEWS 直播",
-            "en": "48th (2026) TBS NEWS Live",
-            "ko": "제48회(2026) TBS NEWS 생중계"
-          }
+            "ja": "TBS NEWS 生中継",
+            "zh": "TBS NEWS 直播",
+            "en": "TBS NEWS Live",
+            "ko": "TBS NEWS 생중계"
+          },
+          "editionNum": 48
         },
         {
           "videoId": "ZwLZuObb0Eo",
           "title": {
-            "ja": "第48回（2026）フィナーレ 8K",
-            "zh": "第48届（2026）终场 8K",
-            "en": "48th (2026) Finale 8K",
-            "ko": "제48회(2026) 피날레 8K"
-          }
+            "ja": "フィナーレ 8K",
+            "zh": "终场 8K",
+            "en": "Finale 8K",
+            "ko": "피날레 8K"
+          },
+          "editionNum": 48
         }
       ],
       "nextDate": {
-        "ja": "2027年の開催日時は公式発表をご確認ください",
-        "zh": "2027年举办日期及时间以官方公告为准",
-        "en": "Check official announcements for the 2027 date and time",
-        "ko": "2027년 개최 일시는 공식 발표를 확인하세요"
+        "ja": "2027年5月29日（開催案）",
+        "zh": "2027年5月29日（拟定）",
+        "en": "May 29, 2027 (proposed)",
+        "ko": "2027년 5월 29일(개최안)"
+      },
+      "venue": "荒川河川敷（東京メトロ千代田線鉄橋～西新井橋間）",
+      "venue_i18n": {
+        "ja": "荒川河川敷（東京メトロ千代田線鉄橋～西新井橋間）",
+        "zh": "荒川河滩（东京Metro千代田线铁桥至西新井桥）",
+        "en": "Arakawa riverbank (Chiyoda Line railway bridge to Nishiarai Bridge)",
+        "ko": "아라카와 강변(도쿄메트로 지요다선 철교~니시아라이바시)"
       }
     },
     {
@@ -25673,7 +25722,7 @@
         "play"
       ],
       "image": "../images/観光地/パレスサイクリング.jpg",
-      "bestTime": "日曜昼",
+      "bestTime": "日曜",
       "hours": "日曜 10:00〜16:00解放",
       "fee": "無料（日曜限定・要事前予約）",
       "name_i18n": {
@@ -25701,10 +25750,10 @@
         "ko": "무료(일요일 한정·예약 필요)"
       },
       "bestTime_i18n": {
-        "ja": "終日",
-        "zh": "全天",
-        "en": "All day",
-        "ko": "종일"
+        "ja": "日曜",
+        "zh": "周日",
+        "en": "Sunday",
+        "ko": "일요일"
       },
       "address": "東京都千代田区皇居外苑1-1",
       "tips": [
@@ -41015,8 +41064,7 @@
         "seasonal",
         "event"
       ],
-      "bestTime": "7月25日（19:00～20:30）",
-      "hours": "19:00～20:30",
+      "bestTime": "7月下旬",
       "fee": "無料（有料観覧席あり）",
       "tips": [
         "河川敷がないため、周辺道路では歩きながら観覧する方式が基本。",
@@ -41035,12 +41083,6 @@
         "en": "Japan's oldest fireworks festival, dating back to 1733. About 20,000 fireworks light up the night sky over Asakusa and Tokyo Skytree.",
         "ko": "1733년 료고쿠 카와비라키에서 시작된 일본에서 가장 오래된 불꽃놀이. 약 2만 발이 스카이트리와 아사쿠사 밤하늘을 수놓아요."
       },
-      "hours_i18n": {
-        "ja": "19:00～20:30",
-        "zh": "19:00–20:30",
-        "en": "19:00–20:30",
-        "ko": "19:00~20:30"
-      },
       "fee_i18n": {
         "ja": "無料（有料観覧席あり）",
         "zh": "免费（另有付费观览席）",
@@ -41048,10 +41090,10 @@
         "ko": "무료（유료 관람석 있음）"
       },
       "bestTime_i18n": {
-        "ja": "7月25日（19:00～20:30）",
-        "zh": "7月25日（19:00–20:30）",
-        "en": "Jul 25 (19:00–20:30)",
-        "ko": "7월 25일 (19:00~20:30)"
+        "ja": "7月下旬",
+        "zh": "7月下旬",
+        "en": "Late July",
+        "ko": "7월 하순"
       },
       "tips_i18n": {
         "ja": [
@@ -41081,19 +41123,14 @@
           "num": 49,
           "date": "2026-07-25",
           "note": {
-            "ja": "第49回開催。約2万発。",
-            "zh": "第49届举办，约2万发。",
-            "en": "49th edition, approx. 20,000 fireworks.",
-            "ko": "제49회 개최. 약 2만 발."
-          }
+            "ja": "19:00～20:30 · 約2万発",
+            "zh": "19:00–20:30 · 约2万发",
+            "en": "19:00–20:30 · Approx. 20,000 fireworks",
+            "ko": "19:00~20:30 · 약 2만 발"
+          },
+          "status": "held"
         }
-      ],
-      "nextDate": {
-        "ja": "2027年7月下旬（予定）※詳細は公式発表をご確認ください",
-        "zh": "2027年7月下旬（预定）※以官方公布为准",
-        "en": "Late Jul 2027 (TBA) ※check official announcement",
-        "ko": "2027년 7월 하순(예정) ※공식 발표 확인"
-      }
+      ]
     },
     {
       "name": "三社祭（浅草神社例大祭）",
@@ -41110,8 +41147,7 @@
         "seasonal",
         "event"
       ],
-      "bestTime": "5月15日～17日",
-      "hours": "例年5月第3金曜～日曜",
+      "bestTime": "5月中旬",
       "fee": "無料",
       "tips": [
         "東京メトロ銀座線「浅草駅」から徒歩5分",
@@ -41130,12 +41166,6 @@
         "en": "One of Tokyo's three great festivals. About 100 portable shrines and a grand procession fill Asakusa for three days.",
         "ko": "도쿄 3대 축제 중 하나. 약 100기의 신여(미코시)와 화려한 대행렬로 아사쿠사 거리가 사흘간 축제 분위기에 물들어요."
       },
-      "hours_i18n": {
-        "ja": "例年5月第3金曜～日曜",
-        "zh": "历年5月第3个周五至周日",
-        "en": "Usually the 3rd Fri–Sun of May",
-        "ko": "매년 5월 셋째 주 금~일"
-      },
       "fee_i18n": {
         "ja": "無料",
         "zh": "免费",
@@ -41143,10 +41173,10 @@
         "ko": "무료"
       },
       "bestTime_i18n": {
-        "ja": "5月15日～17日",
-        "zh": "5月15日–17日",
-        "en": "May 15–17",
-        "ko": "5월 15일~17일"
+        "ja": "5月中旬",
+        "zh": "5月中旬",
+        "en": "Mid-May",
+        "ko": "5월 중순"
       },
       "tips_i18n": {
         "ja": [
@@ -41176,18 +41206,20 @@
           "num": "",
           "date": "2026-05-15",
           "note": {
-            "ja": "2026年5月15日～17日開催。",
-            "zh": "2026年5月15日–17日举办。",
-            "en": "Held May 15–17, 2026.",
-            "ko": "2026년 5월 15일~17일 개최."
-          }
+            "ja": "",
+            "zh": "",
+            "en": "",
+            "ko": ""
+          },
+          "status": "held",
+          "endDate": "2026-05-17"
         }
       ],
       "nextDate": {
-        "ja": "2027年5月中旬（予定）※詳細は公式発表をご確認ください",
-        "zh": "2027年5月中旬（预定）※以官方公布为准",
-        "en": "Mid-May 2027 (TBA) ※check official announcement",
-        "ko": "2027년 5월 중순(예정) ※공식 발표 확인"
+        "ja": "2027年5月14日～16日",
+        "zh": "2027年5月14日至16日",
+        "en": "May 14–16, 2027",
+        "ko": "2027년 5월 14~16일"
       }
     },
     {
@@ -41205,8 +41237,7 @@
         "seasonal",
         "event"
       ],
-      "bestTime": "8月29日（13:00～）",
-      "hours": "13:00～（小雨決行）",
+      "bestTime": "9月下旬（2027年）",
       "fee": "無料（有料観覧席あり）",
       "tips": [
         "東京メトロ銀座線「浅草駅」から徒歩3分",
@@ -41225,12 +41256,6 @@
         "en": "The largest samba carnival in the Northern Hemisphere. About 5,000 dancers parade through Asakusa's main streets.",
         "ko": "북반구 최대 규모의 삼바 카니발. 약 5,000명의 무용수가 아사쿠사 중심가를 행진하는 여름 풍경."
       },
-      "hours_i18n": {
-        "ja": "13:00～（小雨決行）",
-        "zh": "13:00起（小雨照常举行）",
-        "en": "From 13:00 (held in light rain)",
-        "ko": "13:00~ (약한 비에도 진행)"
-      },
       "fee_i18n": {
         "ja": "無料（有料観覧席あり）",
         "zh": "免费（另有付费观览席）",
@@ -41238,10 +41263,10 @@
         "ko": "무료（유료 관람석 있음）"
       },
       "bestTime_i18n": {
-        "ja": "8月29日（13:00～）",
-        "zh": "8月29日（13:00起）",
-        "en": "Aug 29 (from 13:00)",
-        "ko": "8월 29일 (13:00~)"
+        "ja": "9月下旬（2027年）",
+        "zh": "9月下旬（2027年）",
+        "en": "Late September (2027)",
+        "ko": "9월 하순(2027년)"
       },
       "tips_i18n": {
         "ja": [
@@ -41271,18 +41296,19 @@
           "num": 41,
           "date": "2026-08-29",
           "note": {
-            "ja": "第41回開催。約5,000人が参加。",
-            "zh": "第41届举办，约5,000人参加。",
-            "en": "41st edition, approx. 5,000 participants.",
-            "ko": "제41회 개최. 약 5,000명 참가."
-          }
+            "ja": "13:00～（小雨決行） · 約5,000人が参加",
+            "zh": "13:00起（小雨照常举行） · 约5,000人参加",
+            "en": "From 13:00 (held in light rain) · Approx. 5,000 participants",
+            "ko": "13:00~ (약한 비에도 진행) · 약 5,000명 참가"
+          },
+          "status": "held"
         }
       ],
       "nextDate": {
-        "ja": "2027年8月下旬（予定）※詳細は公式発表をご確認ください",
-        "zh": "2027年8月下旬（预定）※以官方公布为准",
-        "en": "Late Aug 2027 (TBA) ※check official announcement",
-        "ko": "2027년 8월 하순(예정) ※공식 발표 확인"
+        "ja": "2027年9月25日",
+        "zh": "2027年9月25日",
+        "en": "September 25, 2027",
+        "ko": "2027년 9월 25일"
       }
     },
     {
@@ -41300,8 +41326,7 @@
         "seasonal",
         "event"
       ],
-      "bestTime": "8月8日（19:30～20:30）",
-      "hours": "19:30～20:30",
+      "bestTime": "8月",
       "fee": "有料（全席指定）",
       "tips": [
         "チケットは会場別に販売されるため、購入前に公演内容と座席を確認。",
@@ -41319,12 +41344,6 @@
         "en": "A summer fireworks event around Meiji Jingu Gaien, with music performances and seating arrangements varying by venue.",
         "ko": "메이지진구 가이엔 일대에서 열리는 여름 불꽃 행사로 공연과 관람석 방식은 회장마다 다르다."
       },
-      "hours_i18n": {
-        "ja": "19:30～20:30",
-        "zh": "19:30–20:30",
-        "en": "19:30–20:30",
-        "ko": "19:30~20:30"
-      },
       "fee_i18n": {
         "ja": "有料（全席指定）",
         "zh": "收费（全席指定）",
@@ -41332,10 +41351,10 @@
         "ko": "유료（전석 지정）"
       },
       "bestTime_i18n": {
-        "ja": "8月8日（19:30～20:30）",
-        "zh": "8月8日（19:30–20:30）",
-        "en": "Aug 8 (19:30–20:30)",
-        "ko": "8월 8일 (19:30~20:30)"
+        "ja": "8月",
+        "zh": "8月",
+        "en": "August",
+        "ko": "8월"
       },
       "tips_i18n": {
         "ja": [
@@ -41361,19 +41380,14 @@
           "num": 45,
           "date": "2026-08-08",
           "note": {
-            "ja": "第45回開催。約1万発。",
-            "zh": "第45届举办，约1万发。",
-            "en": "45th edition, approx. 10,000 fireworks.",
-            "ko": "제45회 개최. 약 1만 발."
-          }
+            "ja": "19:30～20:30 · 約1万発",
+            "zh": "19:30–20:30 · 约1万发",
+            "en": "19:30–20:30 · Approx. 10,000 fireworks",
+            "ko": "19:30~20:30 · 약 1만 발"
+          },
+          "status": "held"
         }
-      ],
-      "nextDate": {
-        "ja": "2027年8月上旬（予定）※詳細は公式発表をご確認ください",
-        "zh": "2027年8月上旬（预定）※以官方公布为准",
-        "en": "Early Aug 2027 (TBA) ※check official announcement",
-        "ko": "2027년 8월 상순(예정) ※공식 발표 확인"
-      }
+      ]
     },
     {
       "name": "東京高円寺阿波おどり",
@@ -41390,8 +41404,7 @@
         "seasonal",
         "event"
       ],
-      "bestTime": "8月29日～30日（17:00～20:00）",
-      "hours": "17:00～20:00",
+      "bestTime": "8月下旬",
       "fee": "無料（協賛金任意）",
       "tips": [
         "高円寺駅周辺の商店街や高南通りに複数の演舞場が設けられる。",
@@ -41410,12 +41423,6 @@
         "en": "About 10,000 dancers and 1 million spectators gather for this Awa dance that closes Tokyo's summer.",
         "ko": "약 1만 명의 무용수와 약 100만 명의 관객이 모이는 도쿄 여름의 피날레 아와오도리."
       },
-      "hours_i18n": {
-        "ja": "17:00～20:00",
-        "zh": "17:00–20:00",
-        "en": "17:00–20:00",
-        "ko": "17:00~20:00"
-      },
       "fee_i18n": {
         "ja": "無料（協賛金任意）",
         "zh": "免费（赞助金自愿）",
@@ -41423,10 +41430,10 @@
         "ko": "무료（협찬금 자율）"
       },
       "bestTime_i18n": {
-        "ja": "8月29日～30日（17:00～20:00）",
-        "zh": "8月29日–30日（17:00–20:00）",
-        "en": "Aug 29–30 (17:00–20:00)",
-        "ko": "8월 29일~30일 (17:00~20:00)"
+        "ja": "8月下旬",
+        "zh": "8月下旬",
+        "en": "Late August",
+        "ko": "8월 하순"
       },
       "tips_i18n": {
         "ja": [
@@ -41456,19 +41463,15 @@
           "num": 67,
           "date": "2026-08-29",
           "note": {
-            "ja": "第67回開催（8月29日・30日）。",
-            "zh": "第67届举办（8月29日·30日）。",
-            "en": "67th edition (Aug 29–30).",
-            "ko": "제67회 개최(8월 29일·30일)."
-          }
+            "ja": "17:00～20:00",
+            "zh": "17:00–20:00",
+            "en": "17:00–20:00",
+            "ko": "17:00~20:00"
+          },
+          "status": "held",
+          "endDate": "2026-08-30"
         }
-      ],
-      "nextDate": {
-        "ja": "2027年8月下旬（予定）※詳細は公式発表をご確認ください",
-        "zh": "2027年8月下旬（预定）※以官方公布为准",
-        "en": "Late Aug 2027 (TBA) ※check official announcement",
-        "ko": "2027년 8월 하순(예정) ※공식 발표 확인"
-      }
+      ]
     },
     {
       "name": "パンのペリカン",

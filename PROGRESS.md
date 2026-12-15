@@ -4,6 +4,13 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-15 — 观光详情与列表信息治理（PARTIAL）
+
+- 前期PR #13专项换乘回归成功但未合入；遵循现行DIRECT_MAIN规则，基于最新main a139cff直接整合该批有效修改及列表/商家标签治理，不创建PR、不动CSS/地图/菜单/筛选原数据。公共TourismType提供展示标签按实际翻译去重；详情、首页推荐、商家标签共用，去除空标签和空简介容器。公共基本信息屏蔽纯占位而保留含具体时间或限制的内容；活动奇数信息跨列、专用開催時間/会場、取消与原定日期、倒序、视频关联、多日记录和无编号记录；日语用字四语同步。
+- 审阅504条记录、7项活动。足立第42–44回疫情停办、第46回雷雨中止、第47回强风中止、第49回5月29日仍为拟案；参照 https://www.adachikanko.net/news/archives/31544 https://www.adachikanko.net/news/archives/38883 https://www.adachikanko.net/news/archives/50358 https://www.adachikanko.net/news/archives/89532 https://www.adachikanko.net/news/archives/92577 https://www.adachikanko.net/adachi_no_hanabi48 https://rokucho-guide.com/guide/adachi-hanabi-2027/ 。浅草神社官方 https://asakusajinja.jp/sanjamatsuri/schedule/ 公布2027/05/14–16；浅草森巴官方 https://www.asakusa-samba.org/2026/10/27/thedateof42nd/ 公布2027/09/25。其余年度活动缺确切公告不展示推测日期，2026具体时间留历史而非伪装当前时间；皇居骑行周日与开放时间一致。其他497条canonical记录不变。三套数据按生成器规则同步。
+- 固定源码V8语法、504×4详情标签/7×4活动渲染共2044例及数据包一致性通过；新增自动发现的Node回归测试，页面脚本指纹同步。未运行完整Node检出、真实移动端浏览器或线上发布验收；独立地图弹窗/搜索结果未找到同类标签入口，历史完整性与全部文案逐条事实核实不视为完成。CI和部署需回读。
+
+
 ## 2026-12-14 — 番线新标准B1：身份、到发侧及班次冲突门禁（PARTIAL）
 
 - 第22批CI及Pages deploy成功。保留70线772组1475方向原始登记。严格查询按当前canonical站序拒绝非成员及不适用别名；旧宇都宫/高崎品川、常磐龟有、武藏野海滨幕张原始记录保留，合法直通末段使用arrivalLineId。到发角色对应的站序相邻侧必须存在；重叠现行逐班次证据冲突或同角色同钟点明确无数字时禁止回退方向，缺失/过期版次仍允许有证据的固定方向，兼容原resolveTrain API。未推定无编号。固定f9bd67c源码隔离10个测试、968项断言，复跑27有效OD的25节点仍9双数字/11单端/5双缺，逐节点无变化；生成器旧/新/过期门禁，三页bundle和首页时刻表Git blob指纹同步。非实时班次、非真实浏览器，完整本地Node检出未运行，正式CI/Pages及逐站证据仍待验收；无SQL/Edge/拓扑/UI修改。后续处理现行逐班次与枢纽实际缺口。
