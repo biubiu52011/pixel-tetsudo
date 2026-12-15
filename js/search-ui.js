@@ -203,6 +203,88 @@
       var changed=!c.allowShinkansen||!c.allowPaidTrains||c.fareType!=='ic'||c.transferTime!=='normal';
       this.detailsToggle.classList.toggle('conditions-changed',changed);
       if(this.detailsChanged)this.detailsChanged.hidden=!changed;
+      this._refreshConditionMenus();
+    },
+    // Native selects remain the canonical values and fallback; the visible UI
+    // is a site-styled, keyboard-operable listbox, not a system picker.
+    _refreshConditionMenus: function(){
+      (this.conditionMenus||[]).forEach(menu=>menu.refresh());
+    },
+    _initConditionMenus: function(){
+      var ids=['searchTimeMode','searchPriority','searchFareType','searchTransferTime'];
+      var menus=this.conditionMenus=[];
+      var make=(tag,cls)=>{var el=document.createElement(tag);el.className=cls;return el;};
+      ids.forEach(id=>{
+        var select=document.getElementById(id);
+        if(!select||!select.options||!select.options.length||select.hidden)return;
+        var old=select.parentElement;
+        var label=old.querySelector('span[data-i18n]');
+        if(!label)return;
+        // Avoid nesting an interactive button inside a native label.
+        var row=make('div',old.className+' condition-select-row');
+        old.replaceWith(row);
+        while(old.firstChild)row.appendChild(old.firstChild);
+        label.id=id+'-label';
+        var wrap=make('div','condition-menu');
+        var trigger=make('button','condition-menu-trigger');
+        trigger.type='button';
+        var caption=make('span','condition-menu-caption');caption.id=id+'-caption';
+        var arrow=make('span','condition-menu-chevron');arrow.setAttribute('aria-hidden','true');
+        trigger.append(caption,arrow);
+        trigger.setAttribute('aria-labelledby',label.id+' '+caption.id);
+        trigger.setAttribute('aria-haspopup','listbox');
+        trigger.setAttribute('aria-expanded','false');
+        var list=make('div','condition-menu-list');
+        list.id=id+'-list';list.hidden=true;list.setAttribute('role','listbox');
+        list.setAttribute('aria-labelledby',label.id);
+        trigger.setAttribute('aria-controls',list.id);
+        var options=Array.from(select.options),buttons=[];
+        var textFor=opt=>{var key=opt.getAttribute('data-i18n');return key&&window.t?window.t(key):opt.textContent.trim();};
+        var refresh=()=>{
+          caption.textContent=textFor(options.find(opt=>opt.value===select.value)||options[0]);
+          buttons.forEach((button,i)=>{
+            button.firstChild.textContent=textFor(options[i]);
+            button.setAttribute('aria-selected',String(options[i].value===select.value));
+          });
+        };
+        var close=(focus)=>{list.hidden=true;trigger.setAttribute('aria-expanded','false');wrap.classList.remove('is-open');if(focus)trigger.focus();};
+        var open=()=>{
+          menus.forEach(menu=>menu.close(false));
+          refresh();list.hidden=false;wrap.classList.add('is-open');trigger.setAttribute('aria-expanded','true');
+          (buttons[options.findIndex(opt=>opt.value===select.value)]||buttons[0]).focus();
+        };
+        var choose=i=>{
+          if(select.value!==options[i].value){
+            select.value=options[i].value;
+            select.dispatchEvent(new Event('change',{bubbles:true}));
+          }
+          refresh();close(true);
+        };
+        options.forEach((opt,i)=>{
+          var b=make('button','condition-menu-option');b.type='button';b.tabIndex=-1;
+          b.setAttribute('role','option');
+          var name=make('span','condition-menu-option-label'),check=make('span','condition-menu-check');
+          check.textContent='✓';check.setAttribute('aria-hidden','true');b.append(name,check);
+          b.addEventListener('click',()=>choose(i));
+          b.addEventListener('keydown',e=>{
+            var next={ArrowDown:(i+1)%buttons.length,ArrowUp:(i+buttons.length-1)%buttons.length,Home:0,End:buttons.length-1}[e.key];
+            if(next!==undefined){e.preventDefault();buttons[next].focus();}
+            else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close(true);}
+            else if(e.key==='Tab'){close(true);}
+          });
+          buttons.push(b);list.appendChild(b);
+        });
+        trigger.addEventListener('click',()=>list.hidden?open():close(true));
+        trigger.addEventListener('keydown',e=>{
+          if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open();}
+          else if(e.key==='Escape'&&!list.hidden){e.preventDefault();e.stopPropagation();close(true);}
+        });
+        select.addEventListener('change',refresh);
+        wrap.append(trigger,list);row.appendChild(wrap);
+        select.hidden=true;select.tabIndex=-1;
+        menus.push({wrap,close,refresh});refresh();
+      });
+      if(menus.length)document.addEventListener('click',e=>menus.forEach(menu=>{if(!menu.wrap.contains(e.target))menu.close(false);}));
     },
     _bindConditionControls: function(){
       var get=id=>document.getElementById(id);
@@ -268,7 +350,7 @@
         return;
       }
       // Diagnostic marker: identifies the active UI script even on legacy HTML.
-      this.container.setAttribute('data-route-ui-version', 'v5');
+      this.container.setAttribute('data-route-ui-version', 'v6');
 
       this.fromInput = document.getElementById('searchFrom');
       this.toInput = document.getElementById('searchTo');
@@ -302,6 +384,7 @@
       }
 
       this._bindConditionControls();
+      this._initConditionMenus();
 
       // 解析 ?from=/&to= URL 参数。等 RailwayDB 数据就绪后再真正填充；
       // 解析罗马字车站 ID（如 Kita-Senju）需要名称映射；
@@ -341,6 +424,7 @@
       if (this.searchBtn) this.searchBtn.textContent = t('search.btn');
       if (this.resultsDiv) this.resultsDiv.setAttribute('aria-label', t('search.results_heading'));
       this._updateSwapLabel();
+      this._refreshConditionMenus();
       [this.fromInput, this.toInput].forEach(input => {
         if (!input) return;
         const list = document.getElementById(input.getAttribute('aria-controls'));

@@ -87,3 +87,16 @@ test('compact search conditions share one state and expose all four primary mode
  assert.doesNotMatch(html,/id="searchTimeGroupLabel"/);
  assert.doesNotMatch(script,/class="journey-mode-label"/);
 });
+
+test('four condition selectors use the same custom listbox and retain canonical values',()=>{
+ const script=fs.readFileSync('js/search-ui.js','utf8'),css=fs.readFileSync('css/home-mobile.css','utf8');
+ assert.match(script,/ids=\['searchTimeMode','searchPriority','searchFareType','searchTransferTime'\]/);
+ assert.match(script,/setAttribute\('aria-haspopup','listbox'\)/);
+ assert.match(script,/setAttribute\('role','option'\)/);
+ assert.match(script,/select\.dispatchEvent\(new Event\('change',\{bubbles:true\}\)\)/);
+ assert.match(script,/select\.hidden=true;select\.tabIndex=-1/);
+ assert.match(script,/ArrowDown:[\s\S]*?ArrowUp:[\s\S]*?Home:0,End:buttons\.length-1/);
+ assert.match(script,/this\._refreshConditionMenus\(\)/);
+ assert.match(css,/\.condition-select-row select\[hidden\] \{display:none!important;\}/);
+ assert.match(css,/\.condition-menu-option\[aria-selected="true"\]/);
+});
