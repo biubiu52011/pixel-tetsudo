@@ -265,8 +265,12 @@ test('recommendations and practical visit notes are separate and generated snaps
       photo:items.filter(m=>m.img).length
     };
   };
-  const prior=countMedia(reconciliation.records.map(r=>r.before));
-  const next=countMedia(reconciliation.records.map(r=>r.after));
+  // 延续不可变审计快照：分别读取新批次的完整前后记录。
+  const subsequentReviews = ['tourism_vidulus_review_20261216.json','tourism_matsuzaki_review_20261216.json']
+    .map(file => JSON.parse(source('data/core/'+file)));
+  const reviewedRecords = [...reconciliation.records,...subsequentReviews];
+  const prior=countMedia(reviewedRecords.map(r=>r.before));
+  const next=countMedia(reviewedRecords.map(r=>r.after));
   assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image,
     '历史图片基线及逐项归档变动一致');
   assert.equal(removedIllustrationCount, 4);
@@ -350,6 +354,10 @@ test('recommendations and practical visit notes are separate and generated snaps
   }
   for(const r of redRockReview){assert.ok(r.sources.length && r.sources.every(u=>u.startsWith('https://')),r.name);reconcileNotes(r.name,r.before,r.after,r.currentName);}
   for(const r of reconciliation.records) {
+    assert.ok(r.sources.length && r.sources.every(u=>u.startsWith('https://')),r.name);
+    reconcileNotes(r.name,r.before,r.after);
+  }
+  for (const r of subsequentReviews) {
     assert.ok(r.sources.length && r.sources.every(u=>u.startsWith('https://')),r.name);
     reconcileNotes(r.name,r.before,r.after);
   }
@@ -1191,4 +1199,21 @@ test('ZAKURO lamp workshop retains official May 2026 rates and visitor restricti
     assert.ok(spot.desc_i18n[lang] && spot.hours_i18n[lang] && spot.fee_i18n[lang]);
     assert.equal(spot.menu_i18n.filter(m => m[lang]).length, 8);
   }
+});
+
+
+test('松崎大包堂：工房体验和预约信息按区官方证据展示', () => {
+  const spot=JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name==='松崎大包堂');
+  const review=JSON.parse(source('data/core/tourism_matsuzaki_review_20261216.json'));
+  assert.deepEqual(spot,review.after);
+  assert.equal(spot.tourismType,'shop');
+  assert.ok(spot.tags.includes('craft') && spot.tags.includes('experience'));
+  assert.equal(spot.menu.length,1);
+  assert.equal(spot.menu[0].price,'1,000円');
+  assert.equal(spot.menu[0].sourceType,'official');
+  assert.equal(spot.menu[0].kind,'experience');
+  assert.ok(!spot.menu[0].img && !spot.menu[0].cover);
+  assert.match(spot.dist,/町屋駅.*徒歩15分/);
+  assert.match(spot.visitNotes[0].text,/予約/);
+  for(const lang of ['ja','zh','en','ko']) for(const field of [spot.desc_i18n,spot.hours_i18n,spot.fee_i18n,spot.menu_i18n[0],spot.visitNotes[0].i18n]) assert.ok(field[lang]);
 });
