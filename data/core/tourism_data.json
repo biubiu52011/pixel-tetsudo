@@ -19246,20 +19246,16 @@
         35.743846,
         139.777706
       ],
-      "dist": "千代田線 町屋駅 徒歩5分",
-      "desc": "オートクチュール経験のあるオーナーが教えるハンドメイドドッグウェア教室。小型犬～大型犬まで型紙あり。",
+      "dist": "東京メトロ千代田線 町屋駅 徒歩4分／都電荒川線 町屋二丁目駅 徒歩1分",
+      "desc": "町屋の犬服専門アトリエ。オートクチュール経験のある職人が小型犬から大型犬まで、サイズ・生地・デザインを選べるセミオーダー服を製作する。フルオーダーや初心者向けの少人数制ソーイングレッスンにも対応。",
       "tags": [
         "all",
-        "play"
+        "play",
+        "shopping"
       ],
       "image": "../images/観光地/Butterfly dogcandy（バタフライ ドッグキャンディ）.jpg",
-      "hours": {
-        "ja": "10:00～16:00（月・金曜休）",
-        "zh": "10:00–16:00（周一、五休）",
-        "en": "10:00–16:00 (closed Mon, Fri)",
-        "ko": "10:00~16:00 (월·금 휴무)"
-      },
-      "fee": "ソーイングレッスン 5,500円〜（材料費込・要予約）",
+      "hours": "レッスンは予約制・日程はコースによる（来訪前に要確認）",
+      "fee": "セミオーダー基本料金 5,500円～／体験限定価格 5,500円～／通常レッスン 6,600円/回（材料費・入会金別）",
       "name_i18n": {
         "ja": "Butterfly dogcandy（バタフライ ドッグキャンディ）",
         "zh": "Butterfly dogcandy",
@@ -19267,33 +19263,90 @@
         "ko": "버터플라이 도그캔디"
       },
       "desc_i18n": {
-        "ja": "オートクチュール経験のあるオーナーが教えるハンドメイドドッグウェア教室。小型犬～大型犬まで型紙あり。",
-        "zh": "由有高级定制经验的店主执教的手工狗服教室，从小型犬到大型犬都有纸样。",
-        "en": "A handmade dogwear school run by a couture-trained owner, with patterns from toy breeds to large dogs.",
-        "ko": "오트쿠튀르 경험 원장이 지도하는 핸드메이드 개 옷 교실. 소형견~대형견까지 패턴 있음."
+        "ja": "町屋の犬服専門アトリエ。オートクチュール経験のある職人が小型犬から大型犬まで、サイズ・生地・デザインを選べるセミオーダー服を製作する。フルオーダーや初心者向けの少人数制ソーイングレッスンにも対応。",
+        "zh": "町屋的宠物服装工作室，由有高级定制经验的裁缝为大小型犬制作可选尺寸、面料及款式的半定制服装，也提供全定制及初学者小班缝纫课程。",
+        "en": "A dogwear atelier in Machiya offering semi-custom clothing for small to large dogs, with selectable size, fabric and design. A couture-trained professional also offers full custom orders and beginner-friendly small-group sewing lessons.",
+        "ko": "마치야의 반려견 의류 공방. 오트쿠튀르 경험이 있는 전문가가 소형견부터 대형견까지 치수·원단·디자인을 선택할 수 있는 반맞춤 의류를 제작하며 완전 맞춤 및 초보자 소규모 재봉 수업도 제공한다."
       },
       "hours_i18n": {
-        "ja": "10:00～16:00（月・金曜休）",
-        "zh": "10:00–16:00（周一、五休）",
-        "en": "10:00–16:00 (closed Mon, Fri)",
-        "ko": "10:00~16:00 (월·금 휴무)"
+        "ja": "レッスンは予約制・日程はコースによる（来訪前に要確認）",
+        "zh": "课程需预约，时间依课程而异（到访前确认）",
+        "en": "Lessons by reservation; schedules vary by course (confirm before visiting)",
+        "ko": "수업 예약제, 과정별 일정 상이(방문 전 확인)"
       },
       "fee_i18n": {
-        "ja": "ソーイングレッスン 5,500円〜（材料費込・要予約）",
-        "zh": "缝纫课程 5500日元起（含材料费・需预约）",
-        "en": "Sewing class from 5,500 JPY (incl. materials, booking req.)",
-        "ko": "재봉 수업 5,500엔~(재료비 포함·예약 필요)"
+        "ja": "セミオーダー基本料金 5,500円～／体験限定価格 5,500円～／通常レッスン 6,600円/回（材料費・入会金別）",
+        "zh": "半定制基础价5,500日元起／限定体验价5,500日元起／常规课程6,600日元/次（材料费及入会费另计）",
+        "en": "Semi-custom base price from ¥5,500; special trial from ¥5,500; regular lessons ¥6,600/session (materials and enrollment extra)",
+        "ko": "반맞춤 기본가 5,500엔~ / 체험 한정가 5,500엔~ / 정규 수업 회당 6,600엔(재료비·입회비 별도)"
       },
-      "address": "東京都荒川区町屋2-17-26",
+      "address": "東京都荒川区町屋2-17-26 バタフライ3F",
       "visitNotes": [
         {
-          "text": "初心者も大歓迎、1回で作る体験レッスン。",
+          "text": "商品価格は公式通販の基本料金。生地・デザイン変更などで変動する。来訪・レッスンは事前に問い合わせを。",
           "i18n": {
-            "ja": "初心者も大歓迎、1回で作る体験レッスン。",
-            "zh": "新手欢迎，一次完成体验课。",
-            "en": "Beginners welcome; one-session trial lessons.",
-            "ko": "초보도 환영, 1회 완성 체험 레슨."
+            "ja": "商品価格は公式通販の基本料金。生地・デザイン変更などで変動する。来訪・レッスンは事前に問い合わせを。",
+            "zh": "商品为官方网店基础价，选材和设计调整可能另收费。到访及课程请提前联系。",
+            "en": "Prices are official online base prices; fabric and design changes may cost extra. Contact the atelier before visiting or booking.",
+            "ko": "공식 온라인몰 기본가로 원단·디자인 변경 시 달라질 수 있다. 방문 및 수업은 사전 문의할 것."
           }
+        }
+      ],
+      "tourismType": "shop",
+      "menu": [
+        {
+          "item": "タンクトップ",
+          "price": "5,500円",
+          "sourceUrl": "https://butterflydog.shop-pro.jp/?cbid=2910549&csid=0&mode=cate",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "item": "Tシャツ",
+          "price": "6,600円",
+          "sourceUrl": "https://butterflydog.shop-pro.jp/?cbid=2910549&csid=0&mode=cate",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "item": "キャミソール",
+          "price": "5,500円",
+          "sourceUrl": "https://butterflydog.shop-pro.jp/?cbid=2910549&csid=0&mode=cate",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "item": "オールインワン",
+          "price": "10,780円",
+          "sourceUrl": "https://butterflydog.shop-pro.jp/?cbid=2910549&csid=0&mode=cate",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        }
+      ],
+      "menu_i18n": [
+        {
+          "ja": "タンクトップ",
+          "zh": "宠物背心",
+          "en": "Dog tank top",
+          "ko": "반려견 민소매"
+        },
+        {
+          "ja": "Tシャツ",
+          "zh": "宠物T恤",
+          "en": "Dog T-shirt",
+          "ko": "반려견 티셔츠"
+        },
+        {
+          "ja": "キャミソール",
+          "zh": "宠物吊带衫",
+          "en": "Dog camisole",
+          "ko": "반려견 캐미솔"
+        },
+        {
+          "ja": "オールインワン",
+          "zh": "宠物连体服",
+          "en": "Dog all-in-one",
+          "ko": "반려견 올인원"
         }
       ]
     },
