@@ -10087,23 +10087,24 @@
     {
       "name": "石洞美術館",
       "coord": [
-        35.74068,
-        139.79628
+        35.740783,
+        139.79595
       ],
-      "dist": "2 min walk",
-      "desc": "2006年開館の工芸美術館。佐藤千壽の収集品を基盤とし、中国・日本・西アジアなどの陶磁器を中心に、仏像、茶の湯釜、漆器なども収蔵する。",
+      "dist": "京成線 千住大橋駅 徒歩3分（公式案内）",
+      "desc": "千住大橋のたもとに2006年4月に開館した工芸美術館。公益財団法人美術工芸振興佐藤基金が設立し、実業家・佐藤千壽（1918～2008）の収集品を核としている。館名は佐藤の雅号「石洞」に由来する。\n\n2,000件余りの所蔵品のうち約半数は各地のやきもので、中国明末の古染付やスペインのイスパノ・モレスク陶器が特色。茶の湯釜、ガンダーラの仏像、漆器、絵画なども収蔵し、館蔵品を中心とした企画展を年3回ほど開催する。\n\n千住金属工業本社ビルの六角形の建物にあり、銅板葺きの屋根と煉瓦タイルの外観が特徴。隣接する茶館「妙好」では、福祉活動と結びついた喫茶サービスも利用できる。",
       "tags": [
         "all",
         "museum"
       ],
-      "image": "../images/観光地/石洞美術館.jpg",
       "bestTime": "日中",
-      "hours": "10:00～17:00（入館は16:30まで・月曜休館）",
-      "fee": "一般500円・学生300円（小学生以下・65歳以上・障害者手帳所持者は無料、条件あり）",
+      "hours": "10:00～17:00（入館16:30まで）。月曜休館（祝日の場合は開館、翌日休館）、展示替期間・夏季・年末年始・臨時休館あり",
+      "fee": "一般500円・学生300円。小学生以下（要引率者）、65歳以上、障害者手帳所持者は無料。一般以外は証明書提示。",
       "tips": [
-        "所蔵品の中心は世界各地の陶磁器。中国・明末の古染付も特色あるコレクションで、展示内容は展覧会ごとに変わる。",
-        "六角形の平面と銅板屋根を持つ建物も見どころ。",
-        "車椅子用トイレと貸出用車椅子1台がある。展示室のスロープやエレベーター利用については事前相談ができる。"
+        "京成線千住大橋駅から徒歩3分。北千住駅西口からはるかぜ5号も利用できる。公共交通機関での来館を推奨。",
+        "展示は企画展ごとに変わる。展示替期間や臨時休館は来館前に確認（03-3888-7520）。",
+        "車椅子用トイレと貸出用車椅子1台あり。展示室はスロープのある2階構成で介助者が必要。エレベーター利用は事前相談。",
+        "学生・65歳以上などの優待は証明書を持参。小学生以下は引率者が必要。ぐるっとパス対象館（対象条件を確認）。",
+        "茶館「妙好」は月～金10:00～16:30、土日祝休み（夏季・年末年始等も休業あり）。美術館とは営業日が異なる。電話03-3888-9882。"
       ],
       "name_i18n": {
         "ja": "石洞美術館",
@@ -10112,22 +10113,22 @@
         "ko": "세키도 미술관"
       },
       "desc_i18n": {
-        "ja": "2006年開館の工芸美術館。佐藤千壽の収集品を基盤とし、中国・日本・西アジアなどの陶磁器を中心に、仏像、茶の湯釜、漆器なども収蔵する。",
-        "zh": "2006年开馆的工艺美术馆，以佐藤千寿收藏为基础，主要收藏中国、日本及西亚等地陶瓷，并收藏佛像、茶釜、漆器等。",
-        "en": "An art and craft museum opened in 2006, based on the collection of Senju Sato. It focuses on ceramics from China, Japan, West Asia and elsewhere, alongside Buddhist sculpture, tea kettles and lacquerware.",
-        "ko": "2006년 개관한 공예 미술관으로 사토 센주의 수집품을 기반으로 중국·일본·서아시아 등의 도자기와 불상, 다도 솥, 칠기 등을 소장한다."
+        "ja": "千住大橋のたもとに2006年4月に開館した工芸美術館。公益財団法人美術工芸振興佐藤基金が設立し、実業家・佐藤千壽（1918～2008）の収集品を核としている。館名は佐藤の雅号「石洞」に由来する。\n\n2,000件余りの所蔵品のうち約半数は各地のやきもので、中国明末の古染付やスペインのイスパノ・モレスク陶器が特色。茶の湯釜、ガンダーラの仏像、漆器、絵画なども収蔵し、館蔵品を中心とした企画展を年3回ほど開催する。\n\n千住金属工業本社ビルの六角形の建物にあり、銅板葺きの屋根と煉瓦タイルの外観が特徴。隣接する茶館「妙好」では、福祉活動と結びついた喫茶サービスも利用できる。",
+        "zh": "2006年4月在千住大桥桥畔开馆的工艺美术馆，由公益财团法人美术工艺振兴佐藤基金设立，以实业家佐藤千寿（1918～2008）的收藏为核心。馆名取自其雅号“石洞”。\n\n馆藏超过2000件，其中约一半为各地陶瓷，以中国明末古染付青花瓷和西班牙伊斯帕诺-摩尔陶器为特色。此外收藏茶釜、犍陀罗佛像、漆器及绘画等，每年举办约三次以馆藏为主的企划展。\n\n美术馆位于千住金属工业总部的六边形建筑内，铜板屋顶和砖瓦外墙颇具特色。邻接的茶馆“妙好”提供与社会福祉活动相结合的咖啡及轻食服务。",
+        "en": "Opened beside Senju Ohashi in April 2006, this decorative arts museum was established by the Satoh Foundation for the Promotion of Fine Arts and Crafts. Its collection centres on businessman Senju Sato (1918–2008), whose art name Sekido gives the museum its name.\n\nAbout half of its more than 2,000 objects are ceramics from around the world, notably late-Ming kosometsuke blue-and-white porcelain and Hispano-Moresque ware. Tea kettles, Gandharan Buddhist sculptures, lacquerware and paintings are also represented. Around three collection-based temporary exhibitions are held annually.\n\nThe museum occupies a distinctive hexagonal building at the Senju Metal Industry headquarters, with a copper roof and brick tiles. The adjoining Myoko tea room offers refreshments through a social welfare initiative.",
+        "ko": "2006년 4월 센주오하시 인근에 문을 연 공예 미술관이다. 공익재단법인 미술공예진흥 사토기금이 설립했으며 실업가 사토 센주(1918~2008)의 수집품을 중심으로 한다. 관명은 그의 아호 세키도에서 유래했다.\n\n2,000여 점의 소장품 가운데 약 절반은 세계 각지의 도자기이며 명말 고소메쓰케 청화백자와 스페인의 이스파노 모레스크 도기가 특징이다. 다도 솥, 간다라 불상, 칠기, 회화 등도 소장하며 연 3회 정도 소장품 중심 기획전을 개최한다.\n\n센주금속공업 본사 육각형 건물에 자리하며 동판 지붕과 벽돌 타일 외관이 특징이다. 인접한 찻집 묘코에서는 사회복지 활동과 연계된 음료와 간식을 이용할 수 있다."
       },
       "hours_i18n": {
-        "ja": "10:00～17:00（入館は16:30まで・月曜休館）",
-        "zh": "10:00–17:00（最晚入馆16:30・周一休息）",
-        "en": "10:00–17:00 (last entry 16:30; closed Mondays)",
-        "ko": "10:00~17:00 (최종 입장 16:30, 월요일 휴관)"
+        "ja": "10:00～17:00（入館16:30まで）。月曜休館（祝日の場合は開館、翌日休館）、展示替期間・夏季・年末年始・臨時休館あり",
+        "zh": "10:00–17:00（16:30停止入馆）。周一闭馆（遇节假日开放，次日闭馆）；换展、夏季、年末年初及临时闭馆除外",
+        "en": "10:00–17:00 (last entry 16:30). Closed Mondays (open on public holidays, closed the following day), exhibition changeovers, summer, New Year and occasional closures.",
+        "ko": "10:00~17:00(입장 16:30까지). 월요일 휴관(공휴일에는 개관, 다음 날 휴관), 전시 교체·여름·연말연시·임시 휴관 있음."
       },
       "fee_i18n": {
-        "ja": "一般500円・学生300円（小学生以下・65歳以上・障害者手帳所持者は無料、条件あり）",
-        "zh": "普通500日元、学生300日元（小学生及以下、65岁以上、持残障证者免费，适用条件以馆方为准）",
-        "en": "Adults ¥500; students ¥300 (free for elementary-age and younger, age 65+, and disability certificate holders, conditions apply)",
-        "ko": "일반 500엔·학생 300엔(초등학생 이하·65세 이상·장애인 수첩 소지자 무료, 조건 있음)"
+        "ja": "一般500円・学生300円。小学生以下（要引率者）、65歳以上、障害者手帳所持者は無料。一般以外は証明書提示。",
+        "zh": "成人500日元、学生300日元；小学生及以下（需陪同）、65岁以上、持残障证者免费。非普通成人票须出示证明。",
+        "en": "Adults ¥500; students ¥300. Free for accompanied elementary-school children and younger, ages 65+, and disability certificate holders. Proof of eligibility required for non-standard admission.",
+        "ko": "일반 500엔·학생 300엔. 초등학생 이하(인솔자 필요), 65세 이상, 장애인 수첩 소지자 무료. 일반권 이외에는 증명서 제시."
       },
       "bestTime_i18n": {
         "ja": "日中",
@@ -10137,27 +10138,135 @@
       },
       "tips_i18n": {
         "ja": [
-          "所蔵品の中心は世界各地の陶磁器。中国・明末の古染付も特色あるコレクションで、展示内容は展覧会ごとに変わる。",
-          "六角形の平面と銅板屋根を持つ建物も見どころ。",
-          "車椅子用トイレと貸出用車椅子1台がある。展示室のスロープやエレベーター利用については事前相談ができる。"
+          "京成線千住大橋駅から徒歩3分。北千住駅西口からはるかぜ5号も利用できる。公共交通機関での来館を推奨。",
+          "展示は企画展ごとに変わる。展示替期間や臨時休館は来館前に確認（03-3888-7520）。",
+          "車椅子用トイレと貸出用車椅子1台あり。展示室はスロープのある2階構成で介助者が必要。エレベーター利用は事前相談。",
+          "学生・65歳以上などの優待は証明書を持参。小学生以下は引率者が必要。ぐるっとパス対象館（対象条件を確認）。",
+          "茶館「妙好」は月～金10:00～16:30、土日祝休み（夏季・年末年始等も休業あり）。美術館とは営業日が異なる。電話03-3888-9882。"
         ],
         "zh": [
-          "藏品以世界各地陶瓷为主，中国明末古染付青花瓷也是特色收藏；展品随展览更换。",
-          "六边形平面及铜板屋顶的建筑外观亦是一处看点。",
-          "设有无障碍卫生间及1台借用轮椅，展厅坡道及电梯使用可提前咨询。"
+          "京成线千住大桥站步行3分钟。北千住站西口也可乘坐社区巴士5号线；建议使用公共交通。",
+          "展品随企划展更换，到访前确认换展期间及临时闭馆（03-3888-7520）。",
+          "设无障碍卫生间及一台借用轮椅；两层展厅之间设坡道，需要陪同协助者。电梯使用请提前咨询。",
+          "学生、65岁以上等优惠对象请携带证明；小学生及以下需陪同。支持东京博物馆通票（确认适用条件）。",
+          "茶馆“妙好”周一至周五10:00–16:30，周末及节假日休息（夏季、年末年初等亦可能休息）。与美术馆营业日不同。电话03-3888-9882。"
         ],
         "en": [
-          "Ceramics from around the world form the core collection, including late-Ming blue-and-white wares; displays change with each exhibition.",
-          "The hexagonal building plan and copper roof are also architectural highlights.",
-          "An accessible restroom and one loan wheelchair are available. Contact the museum in advance about ramps or lift access."
+          "Three minutes on foot from Keisei Senju Ohashi Station. Harukaze community bus 5 also runs from Kita-Senju west exit. Public transport is recommended.",
+          "Displays change with each exhibition. Confirm changeover and temporary closures before visiting (03-3888-7520).",
+          "Accessible restroom and one loan wheelchair available. The two-level gallery has a ramp; assistance is required. Contact the museum in advance for lift access.",
+          "Bring proof for student, senior and other concessions; young children need an accompanying person. Grutto Pass participating museum; check applicable conditions.",
+          "Myoko tea room opens weekdays 10:00–16:30; closed weekends, holidays and some summer/New Year dates. Hours differ from the museum. Tel. 03-3888-9882."
         ],
         "ko": [
-          "세계 각지의 도자기가 중심이며 명말 고소메쓰케도 특징적인 소장품이다. 전시 내용은 기획전마다 달라진다.",
-          "육각형 평면과 동판 지붕을 갖춘 건물도 볼거리다.",
-          "휠체어용 화장실과 대여 휠체어 한 대가 있다. 전시실 경사로와 엘리베이터 이용은 사전에 문의할 수 있다."
+          "게이세이 센주오하시역 도보 3분. 기타센주역 서쪽 출구에서 하루카제 5번 버스도 이용 가능. 대중교통 권장.",
+          "전시 내용은 기획전마다 바뀐다. 전시 교체 및 임시 휴관은 방문 전 확인(03-3888-7520).",
+          "휠체어용 화장실과 대여 휠체어 1대가 있다. 경사로가 있는 2층 구성 전시실은 보조자가 필요하며 엘리베이터 이용은 사전 문의.",
+          "학생·65세 이상 등 할인 대상은 증명서 지참. 초등학생 이하는 인솔자 필요. 구룻토 패스 대상관(적용 조건 확인).",
+          "찻집 묘코는 평일 10:00~16:30, 주말·공휴일 휴무(여름·연말연시 등 별도 휴무). 미술관과 영업일이 다르다. 전화 03-3888-9882."
         ]
       },
-      "address": "東京都足立区千住橋戸町23"
+      "address": "東京都足立区千住橋戸町23",
+      "highlights": [
+        {
+          "name": "六角形の美術館建築",
+          "name_i18n": {
+            "ja": "六角形の美術館建築",
+            "zh": "六边形美术馆建筑",
+            "en": "Hexagonal museum building",
+            "ko": "육각형 미술관 건축"
+          },
+          "desc": "銅板屋根と煉瓦タイルの外観、スロープで結ばれた2層の展示室。",
+          "desc_i18n": {
+            "ja": "銅板屋根と煉瓦タイルの外観、スロープで結ばれた2層の展示室。",
+            "zh": "铜板屋顶及砖瓦外墙，两层展厅由坡道连接。",
+            "en": "Copper roof, brick-tiled exterior and two gallery levels linked by a ramp.",
+            "ko": "동판 지붕과 벽돌 타일 외관, 경사로로 연결된 두 층의 전시실."
+          },
+          "sourceUrl": "https://sekido-museum.jp/about/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "中国・古染付",
+          "name_i18n": {
+            "ja": "中国・古染付",
+            "zh": "中国古染付青花瓷",
+            "en": "Chinese kosometsuke porcelain",
+            "ko": "중국 고소메쓰케"
+          },
+          "desc": "明末の景徳鎮民窯で作られた自由な絵付けの青花磁器。代表的な館蔵品群。",
+          "desc_i18n": {
+            "ja": "明末の景徳鎮民窯で作られた自由な絵付けの青花磁器。代表的な館蔵品群。",
+            "zh": "明末景德镇民窑烧制的自由绘饰青花瓷，是代表性馆藏。",
+            "en": "Expressively painted blue-and-white porcelain from Jingdezhen private kilns in the late Ming period.",
+            "ko": "명말 징더전 민요의 자유로운 그림이 특징인 청화백자로 대표 소장품군이다."
+          },
+          "sourceUrl": "https://sekido-museum.jp/list/260901.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "世界の陶磁器",
+          "name_i18n": {
+            "ja": "世界の陶磁器",
+            "zh": "世界陶瓷收藏",
+            "en": "Ceramics from around the world",
+            "ko": "세계의 도자기"
+          },
+          "desc": "中国、日本、朝鮮半島、東南・西アジア、欧州などの約1,000件を収蔵。",
+          "desc_i18n": {
+            "ja": "中国、日本、朝鮮半島、東南・西アジア、欧州などの約1,000件を収蔵。",
+            "zh": "收藏中国、日本、朝鲜半岛、东南亚、西亚及欧洲等地约1000件陶瓷。",
+            "en": "Around 1,000 ceramic objects from East, Southeast and West Asia, Europe and elsewhere.",
+            "ko": "중국·일본·한반도·동남아·서아시아·유럽 등 약 1,000점의 도자기를 소장한다."
+          },
+          "sourceUrl": "https://sekido-museum.jp/collection/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "茶の湯釜・宗教美術",
+          "name_i18n": {
+            "ja": "茶の湯釜・宗教美術",
+            "zh": "茶釜及宗教工艺",
+            "en": "Tea kettles and religious art",
+            "ko": "다도 솥·종교 미술"
+          },
+          "desc": "芦屋釜・天明釜などの金工とガンダーラ仏像を含む宗教美術、漆器などのコレクション。",
+          "desc_i18n": {
+            "ja": "芦屋釜・天明釜などの金工とガンダーラ仏像を含む宗教美術、漆器などのコレクション。",
+            "zh": "包括芦屋釜、天明釜等金属工艺，以及犍陀罗佛像等宗教美术和漆器。",
+            "en": "Metalwork including Ashiya and Tenmyo tea kettles, religious art including Gandharan sculpture, and lacquerware.",
+            "ko": "아시야가마·덴묘가마 등 금속공예, 간다라 불상 등 종교 미술과 칠기 소장품."
+          },
+          "sourceUrl": "https://sekido-museum.jp/collection/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "茶館「妙好」",
+          "name_i18n": {
+            "ja": "茶館「妙好」",
+            "zh": "茶馆“妙好”",
+            "en": "Myoko tea room",
+            "ko": "찻집 묘코"
+          },
+          "desc": "隣接する六角形の喫茶室。足立区の友愛会が運営し、障がい者の自立訓練と社会参加の場となっている。",
+          "desc_i18n": {
+            "ja": "隣接する六角形の喫茶室。足立区の友愛会が運営し、障がい者の自立訓練と社会参加の場となっている。",
+            "zh": "邻接的六边形茶馆，由足立区友爱会运营，为残障人士提供自立训练和社会参与场所。",
+            "en": "An adjoining hexagonal café operated by Adachi's Yuai-kai, supporting independence training and social participation for people with disabilities.",
+            "ko": "인접한 육각형 찻집으로 아다치구 유아이카이가 운영하며 장애인의 자립 훈련과 사회 참여를 지원한다."
+          },
+          "sourceUrl": "https://sekido-museum.jp/myoko/index.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        }
+      ],
+      "sourceUrl": "https://sekido-museum.jp/about/",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-16"
     },
     {
       "name": "仲町氷川神社",

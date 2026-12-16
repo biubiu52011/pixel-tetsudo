@@ -295,3 +295,22 @@ test('延命寺：首切地蔵正式显示、旧名称兼容及四语资料', ()
     assert.ok(setup(lang).render(spot).includes('1741'));
   }
 });
+
+
+test('石洞美術館：馆方票务、交通、四语看点与参观提示', () => {
+  const data = JSON.parse(read('data/core/tourism_data.json'));
+  const spot = data.spots.find(s => s.name === '石洞美術館');
+  const review = JSON.parse(read('data/core/tourism_sekido_review_20261216.json'));
+  assert.deepEqual(spot, review.after);
+  assert.deepEqual(spot.coord, [35.740783, 139.79595]);
+  assert.match(spot.dist, /千住大橋駅 徒歩3分/);
+  assert.match(spot.hours, /翌日休館/);
+  assert.match(spot.fee, /学生300円/);
+  assert.equal(spot.image, undefined);
+  assert.equal(spot.highlights.length, 5);
+  for (const lang of ['ja','zh','en','ko']) {
+    assert.equal(spot.tips_i18n[lang].length, 5);
+    assert.ok(spot.highlights.every(h => h.name_i18n[lang] && h.desc_i18n[lang] && h.sourceType === 'official' && h.sourceUrl.startsWith('https://')));
+    assert.ok(setup(lang).render(spot).includes('2006'));
+  }
+});
