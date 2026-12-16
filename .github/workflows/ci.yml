@@ -1,15 +1,28 @@
-name: CI - Train/PNG contracts
-
-# Reusable CI gate for Pages deployments; manual runs validate without publishing.
+# 统一只读验证；既可独立运行，也可由发布工作流调用。
+name: CI - Verification
 on:
   workflow_call:
+  pull_request:
   workflow_dispatch:
-
 permissions:
   contents: read
 
 jobs:
+  preflight:
+    name: Verify generated data and tourism consistency
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify canonical and generated artifacts
+        run: node data/core/generate-all.js --check
+      - name: Verify ordered page scripts
+        run: node scripts/sync-page-scripts.cjs --check
+      - name: Verify tourism audit and historical evidence
+        run: node --test tests/tourism-shops.test.cjs
   gallery:
+    name: Railway - gallery
+    needs: preflight
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -22,7 +35,9 @@ jobs:
           node tools/gallery-integrity-audit.cjs --strict
           node tools/vehicle-garage-png-map.test.cjs
           node tools/train-vehicle-assets.test.cjs
-  verify:
+  railway:
+    name: Railway - data, SQL and PNG
+    needs: preflight
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -218,3 +233,125 @@ jobs:
           node tools/shonan-tokaido-canonical-hybrid.test.cjs
           node tools/shonan-omiya-northern-canonical-hybrid.test.cjs
           node tools/boso-realtime-published-plan-audit.test.cjs
+  route-regression:
+    name: Route search and transfer
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Verify route search and independent passenger data
+        run: |
+          node --check js/transfer-badge.js
+          node --check js/route-search.js
+          node --check js/route-timetable.js
+          node --check js/search-ui.js
+          node --check js/fare-estimator.js
+          node --check data/api/odpt-unified.js
+          node --check js/translations.js
+          node --test tests/dynamic-resolver-contract.test.cjs tests/route-timetable-scoped-station-id.test.cjs tests/route-search-independent-data.test.cjs tests/route-search-topology-guards.test.cjs tests/route-search-direct-services.test.cjs tests/route-search-source-evidence.test.cjs tests/route-search-published-fares.test.cjs tests/route-search-conditions.test.cjs tools/route-timetable-service-calendar.test.cjs
+  build:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: pages-ci-build-${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+      - name: Run pages-manifest-presentation regression group
+        run: node scripts/ci-test-registry.cjs --suite pages-manifest-presentation
+      - name: Verify CI test registry and mandatory extended regressions
+        run: node scripts/ci-test-registry.cjs
+      - name: Run pages-ui-data-contracts regression group
+        run: node scripts/ci-test-registry.cjs --suite pages-ui-data-contracts
+      - name: Verify UI content, accessibility and cross-page UX contracts
+        run: |
+          node --test tests/ux-content-clarity.test.cjs
+          node --test tests/ux-accessibility.test.cjs
+          node --test tests/ux-interaction-contract.test.cjs
+          node --test tests/ux-3d-pixel-style.test.cjs
+          node --test tests/ui-cross-page-consistency.test.cjs
+          node --test tests/architecture-ownership.test.cjs
+          node --test tests/rail-service-calendar-ownership.test.cjs
+      - name: Run pages-transfer-contracts regression group
+        run: node scripts/ci-test-registry.cjs --suite pages-transfer-contracts
+      - name: Verify run-information state handling
+        run: |
+          node --check js/runinfo-evaluator.js
+          node --check js/runinfo-web.js
+          node --test tests/runinfo-evaluator-partial-cancellation.test.cjs tests/runinfo-web-snapshot.test.cjs
+          node tests/runinfo-regression.js
+          node --test tests/runinfo-operator-delivery.test.cjs
+          node --test tests/realtime-affected-section-i18n.test.cjs
+          node --test tests/station-identity-ambiguity.test.cjs
+          node --test tests/station-id-kyushu-2611.test.cjs
+          node tests/bantan-data-regression.js
+          node --test tests/ao-three-railway-transfer-map.test.cjs
+      - name: Verify Pages runtime artifact manifest
+        run: node --test tests/pages-artifact-contract.test.cjs
+      - name: Build Pages runtime-only artifact
+        run: node scripts/build-pages-site.cjs
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.pages-dist'
+  browser:
+    name: Browser - SVG visual gate
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify static renderer and page manifest
+        run: |
+          node --check js/trains-render.js
+          node --check scripts/audit-static-annotations-browser.cjs
+          node scripts/sync-page-scripts.cjs --check
+      - name: Download exact Pages build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/pages-artifact
+      - name: Extract published runtime for browser verification
+        run: |
+          mkdir -p .pages-dist
+          tar -xf "${RUNNER_TEMP}/pages-artifact/artifact.tar" -C .pages-dist
+          test -f .pages-dist/pages/trains.html
+      - name: Install Chromium driver
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install chromium
+          # 优先使用 runner 已安装的系统依赖；仅在真实启动失败时安装。
+          if ! node -e 'const {chromium}=require("playwright"); (async()=>{const b=await chromium.launch({headless:true}); await b.close()})().catch(e=>{console.error(e);process.exit(1)})'; then
+            npx playwright install-deps chromium
+            node -e 'const {chromium}=require("playwright"); (async()=>{const b=await chromium.launch({headless:true}); await b.close()})().catch(e=>{console.error(e);process.exit(1)})'
+          fi
+      - name: Enforce 56 mounted SVG visual scenarios
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory .pages-dist > /tmp/svg-audit-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/pages/trains.html >/dev/null && break; sleep 1; done
+          audit_status=0
+          node scripts/audit-static-annotations-browser.cjs > static-svg-audit.json || audit_status=$?
+          node -e 'const r=require("./static-svg-audit.json");console.log(JSON.stringify({expected:r.expected,measured:r.measured,passed:r.passed,failed:r.failed,policy:r.policy,summary:r.summary},null,2))'
+          exit "$audit_status"
+      - name: Upload measured report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-svg-audit
+          path: static-svg-audit.json
+          if-no-files-found: ignore

@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
 // 只认 Pages 必需工作流中的实际执行命令，不把 paths 或只读审计计为发布覆盖。
-const gateFiles=['static.yml','verify-train-png.yml','route-search-regression.yml'];
+const gateFiles=['ci.yml'];
 const testRe=/^(?:tests|tools)\/[A-Za-z0-9._*/-]+\.test\.(?:cjs|js|mjs)$/;
 function parseGate(yaml){
  const direct=[],groups=[];

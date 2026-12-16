@@ -1,0 +1,77 @@
+# main 发布调用统一 CI；只允许通过全部验证的同一提交进入部署。
+name: CD - Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ci:
+    name: Required verification
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+  deploy:
+    needs: ci
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # 在串行部署锁内复核 main，防止较旧的 CI 晚完成并覆盖新版。
+      - name: Verify current main before deployment
+        id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')"
+          if [ "$current" = "$GITHUB_SHA" ]; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'current=false' >> "$GITHUB_OUTPUT"
+            echo "Skip superseded Pages build: $GITHUB_SHA (main: $current)"
+          fi
+      - name: Deploy to GitHub Pages
+        if: steps.head.outputs.current == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v5
+      - name: Checkout exact deployed commit for readback
+        if: steps.head.outputs.current == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Verify public runtime resources against deployed commit
+        if: steps.head.outputs.current == 'true'
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          test -n "$PAGE_URL"
+          case "$PAGE_URL" in https://*) ;; *) echo "::error::Unexpected Pages URL"; exit 1;; esac
+          temp="$(mktemp)"
+          trap 'rm -f "$temp"' EXIT
+          for file in index.html pages/{home,history,realtime,trains,tourism-event,tourism-shop,tourism-spot}.html data/core/{railway_data,station_i18n,tourism_data}.compact.json data/core/db-loader.js; do
+            matched=false
+            for attempt in 1 2 3 4 5 6; do
+              if curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 30 -H 'Cache-Control: no-cache' "${PAGE_URL%/}/$file?pt-ci=$GITHUB_SHA-$attempt" -o "$temp" && cmp -s "$file" "$temp"; then
+                matched=true
+                break
+              fi
+              sleep 5
+            done
+            if [ "$matched" != true ]; then
+              echo "::error file=$file::Public resource does not match deployed commit $GITHUB_SHA"
+              exit 1
+            fi
+            echo "PASS $file"
+          done

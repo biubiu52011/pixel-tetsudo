@@ -49,9 +49,9 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
           echo "updated=true" >> "$GITHUB_OUTPUT"
-      - name: Dispatch Pages CI/CD after updated snapshot commit
+      - name: Dispatch Pages release after updated snapshot commit
         # GITHUB_TOKEN pushes do not trigger another push workflow, but dispatch does.
         if: ${{ steps.publish.outputs.updated == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run static.yml --ref main
+        run: gh workflow run cd-pages.yml --ref main

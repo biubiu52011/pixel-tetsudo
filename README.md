@@ -67,6 +67,7 @@ git diff --check
 - [`PROGRESS.md`](PROGRESS.md)：当前与历史执行证据。
 - [`docs/README.md`](docs/README.md)：现役与历史文档索引。
 
-已授权的普通变更默认直接提交到 `main`。main 推送通过既有 Pages 构建、列车/PNG
-契约及换乘专项回归后，自动发布仍为当前 main 的提交；保留手动触发。自动发布仅限
-Pages，不授权 Supabase 写入/迁移、Edge 部署或 Release 登记。
+已授权的普通变更默认直接提交到 `main`。`cd-pages.yml` 调用唯一只读 `ci.yml`，
+预检、铁路/PNG、路线回归、扩展测试、构建及同产物浏览器视觉门禁全部通过后，
+才发布仍为当前 main 的提交并回读公开资源。PR/独立 CI 不发布；保留手动发布。
+自动发布仅限 Pages，不授权 Supabase 写入/迁移、Edge 部署或 Release 登记。
