@@ -1,0 +1,225 @@
+{
+  "base": "4baf52f6958d51d2e9bf5df0a7bff329fee89556",
+  "reviewedAt": "2026-12-16",
+  "name": "荒川区立 瑞光公園",
+  "sources": [
+    "https://www.city.arakawa.tokyo.jp/a043/shisetsuannai/koukyoushisetsu/kouenyuuen002.html",
+    "https://maps.google.com/maps?q=35.733885%2C139.790596",
+    "https://arakawa.news/kouensomurie_banngaihen/"
+  ],
+  "notes": [
+    "区设施页列1957-12-10为开园日期；不将其表述为更早历史沿革的绝对结论。",
+    "旧主图呈河岸公园，与官方照片和实际位置不符。撤下引用，原blob 75858f40fd1f183a85a7365e52580af23ed48d4c，保留文件待核；无可靠授权替代图。",
+    "来源只保留审计/内部sourceUrl，不嵌入正文；当前车站契约不变。"
+  ],
+  "before": {
+    "name": "荒川区立 瑞光公園",
+    "coord": [
+      35.736025,
+      139.795028
+    ],
+    "dist": "8 min walk",
+    "desc": "住宅街の中にひっそりある緑の公園。歴史の解説板がいくつか置いてあって、散歩しながら学べる。ベンチも多くて、ちょっと休憩するのに最適。",
+    "tags": [
+      "all",
+      "park",
+      "nature"
+    ],
+    "image": "../images/観光地/荒川区立 瑞光公園.jpg",
+    "bestTime": "通年",
+    "hours": "24時間開放",
+    "fee": "無料",
+    "tips": [
+      "住宅街の静かな公園",
+      "歴史解説板あり",
+      "ベンチで休憩できる"
+    ],
+    "name_i18n": {
+      "ja": "荒川区立 瑞光公園",
+      "zh": "荒川区立 瑞光公园",
+      "en": "Arakawa City Zuiko Park",
+      "ko": "아라카와 구립 즈이코 공원"
+    },
+    "desc_i18n": {
+      "ja": "住宅街の中にひっそりある緑の公園。歴史の解説板がいくつか置いてあって、散歩しながら学べる。ベンチも多くて、ちょっと休憩するのに最適。",
+      "zh": "隐匿在住宅区中的绿色公园。设有几块历史解说牌，可以边散步边学习。长椅很多，稍作休息最合适。",
+      "en": "A quiet green park tucked in a residential area. Several historical information boards are placed around, so you can learn while strolling. Lots of benches, perfect for a short rest.",
+      "ko": "주택가 한가운데 조용히 자리한 녹지 공원. 역사 해설판이 몇 개 놓여있어 산책하면서 배울 수 있어요. 벤치도 많아 잠시 쉬어가기 최적이에요."
+    },
+    "hours_i18n": {
+      "ja": "24時間開放",
+      "zh": "24小时开放",
+      "en": "Open 24 hours",
+      "ko": "24시간 개방"
+    },
+    "fee_i18n": {
+      "ja": "無料",
+      "zh": "免费",
+      "en": "Free",
+      "ko": "무료"
+    },
+    "bestTime_i18n": {
+      "ja": "通年",
+      "zh": "全年",
+      "en": "Year-round",
+      "ko": "연중"
+    },
+    "tips_i18n": {
+      "ja": [
+        "住宅街の静かな公園",
+        "歴史解説板あり",
+        "ベンチで休憩できる"
+      ],
+      "zh": [
+        "住宅区中的安静公园",
+        "有历史解说牌",
+        "可以在长椅上休息"
+      ],
+      "en": [
+        "Quiet park in a residential area",
+        "Historical information boards available",
+        "Can rest on benches"
+      ],
+      "ko": [
+        "주택가의 조용한 공원",
+        "역사 해설판 있음",
+        "벤치에서 휴식 가능"
+      ]
+    },
+    "address": "東京都荒川区南千住1-26-10"
+  },
+  "after": {
+    "name": "荒川区立 瑞光公園",
+    "coord": [
+      35.733885,
+      139.790596
+    ],
+    "dist": "都電荒川線 荒川一中前停留場 徒歩3分（区の案内）",
+    "desc": "荒川区立瑞光公園は、南千住の瑞光小学校とジョイフル三ノ輪商店街の間に位置する区立公園である。区の施設案内では開園年月日を1957年12月10日、面積を約1,092平方メートルとしている。\n\n園内にはブランコやシーソーのある遊具エリアと、砂場やロッキング遊具のエリアが整備されている。広場は地域行事にも利用される。\n\n出入口はバリアフリーに対応しており、公衆トイレと休憩用のベンチがある。",
+    "tags": [
+      "all",
+      "park",
+      "nature"
+    ],
+    "bestTime": "通年",
+    "hours": "公式案内に時間の記載なし",
+    "fee": "無料",
+    "tips": [
+      "出入口はバリアフリー対応。",
+      "公衆トイレと休憩用ベンチあり。"
+    ],
+    "name_i18n": {
+      "ja": "荒川区立 瑞光公園",
+      "zh": "荒川区立 瑞光公园",
+      "en": "Arakawa City Zuiko Park",
+      "ko": "아라카와 구립 즈이코 공원"
+    },
+    "desc_i18n": {
+      "ja": "荒川区立瑞光公園は、南千住の瑞光小学校とジョイフル三ノ輪商店街の間に位置する区立公園である。区の施設案内では開園年月日を1957年12月10日、面積を約1,092平方メートルとしている。\n\n園内にはブランコやシーソーのある遊具エリアと、砂場やロッキング遊具のエリアが整備されている。広場は地域行事にも利用される。\n\n出入口はバリアフリーに対応しており、公衆トイレと休憩用のベンチがある。",
+      "zh": "荒川区立瑞光公园位于南千住瑞光小学与Joyful三之轮商店街之间。区政府设施资料记载开放日期为1957年12月10日，面积约1,092平方米。\n\n园内设有秋千、跷跷板等游乐区，以及沙坑和摇摆游具区。广场也用于社区活动。\n\n出入口支持无障碍通行，园内设有公共厕所和休息长椅。",
+      "en": "Zuiko Park is a municipal park between Zuiko Elementary School and the Joyful Minowa shopping street in Minami-Senju. The city lists December 10, 1957 as its opening date and an area of approximately 1,092 square metres.\n\nThe park has an area with swings and seesaws, and another with a sandbox and rocking equipment. The plaza is also used for neighbourhood events.\n\nAccessible entrances, a public toilet and benches are available.",
+      "ko": "즈이코 공원은 미나미센주의 즈이코 초등학교와 조이풀 미노와 상점가 사이에 위치한 구립 공원이다. 구의 시설 안내에는 개원일이 1957년 12월 10일, 면적이 약 1,092㎡로 기재되어 있다.\n\n그네와 시소가 있는 놀이 구역과 모래밭·흔들 놀이기구 구역이 있다. 광장은 지역 행사에도 활용된다.\n\n출입구는 배리어프리 대응이며 공중화장실과 휴식용 벤치가 있다."
+    },
+    "hours_i18n": {
+      "ja": "公式案内に時間の記載なし",
+      "zh": "未公布开放时间",
+      "en": "Opening hours not specified",
+      "ko": "이용 시간 미공개"
+    },
+    "fee_i18n": {
+      "ja": "無料",
+      "zh": "免费",
+      "en": "Free",
+      "ko": "무료"
+    },
+    "bestTime_i18n": {
+      "ja": "通年",
+      "zh": "全年",
+      "en": "Year-round",
+      "ko": "연중"
+    },
+    "tips_i18n": {
+      "ja": [
+        "出入口はバリアフリー対応。",
+        "公衆トイレと休憩用ベンチあり。"
+      ],
+      "zh": [
+        "出入口支持无障碍通行。",
+        "设有公共厕所和休息长椅。"
+      ],
+      "en": [
+        "Accessible entrances.",
+        "Public toilet and benches available."
+      ],
+      "ko": [
+        "출입구는 배리어프리 대응이다.",
+        "공중화장실과 벤치가 있다."
+      ]
+    },
+    "address": "東京都荒川区南千住1-26-10",
+    "highlights": [
+      {
+        "name": "遊具エリア",
+        "name_i18n": {
+          "ja": "遊具エリア",
+          "zh": "儿童游乐区",
+          "en": "Playground",
+          "ko": "놀이 구역"
+        },
+        "desc": "ブランコやシーソーなどの遊具がある。",
+        "desc_i18n": {
+          "ja": "ブランコやシーソーなどの遊具がある。",
+          "zh": "设有秋千、跷跷板等游具。",
+          "en": "Includes swings and seesaws.",
+          "ko": "그네와 시소 등이 있다."
+        },
+        "sourceUrl": "https://www.city.arakawa.tokyo.jp/a043/shisetsuannai/koukyoushisetsu/kouenyuuen002.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "砂場・ロッキング遊具",
+        "name_i18n": {
+          "ja": "砂場・ロッキング遊具",
+          "zh": "沙坑及摇摆游具",
+          "en": "Sandbox and rocking equipment",
+          "ko": "모래밭·흔들 놀이기구"
+        },
+        "desc": "年齢に応じて遊べる区画。",
+        "desc_i18n": {
+          "ja": "年齢に応じて遊べる区画。",
+          "zh": "适合不同年龄儿童的游乐区域。",
+          "en": "A play area suited to different ages.",
+          "ko": "연령에 맞게 놀 수 있는 구역이다."
+        },
+        "sourceUrl": "https://www.city.arakawa.tokyo.jp/a043/shisetsuannai/koukyoushisetsu/kouenyuuen002.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "イベント広場",
+        "name_i18n": {
+          "ja": "イベント広場",
+          "zh": "活动广场",
+          "en": "Event plaza",
+          "ko": "행사 광장"
+        },
+        "desc": "地域の行事にも使われる広場。",
+        "desc_i18n": {
+          "ja": "地域の行事にも使われる広場。",
+          "zh": "用于当地社区活动的广场。",
+          "en": "A plaza also used for neighbourhood events.",
+          "ko": "지역 행사에도 쓰이는 광장이다."
+        },
+        "sourceUrl": "https://www.city.arakawa.tokyo.jp/a043/shisetsuannai/koukyoushisetsu/kouenyuuen002.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      }
+    ]
+  },
+  "otherContentCleanup": {
+    "name": "焼小籠包 ぎょうざ 樹苞 六町本店",
+    "before": "つくばエクスプレス六町駅から徒歩約10分 ＨＰ： https://kibou-tutumu.com/",
+    "after": "つくばエクスプレス六町駅から徒歩約10分"
+  }
+}

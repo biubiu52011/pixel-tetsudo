@@ -1269,3 +1269,20 @@ test('详情沿用当前选定站且不借用其他站出口，古城与浄閑�
     assert.ok(temple.highlights.every(h => h.name_i18n[lang] && h.desc_i18n[lang]));
   }
 });
+
+
+function visibleLinkViolations(value, field = '') {
+  const evidence = new Set(['sourceUrl','source','geometrySource','coordSource','floorGuideSources','officialStoreUrl','imageSource','businessStatusSource']);
+  if (typeof value === 'string') return /(?:https?\s*:\s*\/\/|www\.|(?:^|\s)\/\/[\w.-]+\.[a-z]{2,}|<a\b[^>]*\bhref\s*=)/i.test(value) ? [field] : [];
+  if (Array.isArray(value)) return value.flatMap((v,i)=>visibleLinkViolations(v,`${field}[${i}]`));
+  if (value && typeof value === 'object') return Object.entries(value).flatMap(([k,v])=>evidence.has(k)?[]:visibleLinkViolations(v,field?`${field}.${k}`:k));
+  return [];
+}
+
+test('全部观光记录的四语正文不得包含外链，内部来源证据保留', () => {
+  const catalog = JSON.parse(source('data/core/tourism_data.json'));
+  const records = [...catalog.spots, ...(catalog.relocatedDetails || [])];
+  assert.deepEqual(records.flatMap(s => visibleLinkViolations(s, s.name)), []);
+  assert.deepEqual(visibleLinkViolations({ sourceUrl: 'https://example.com' }), []);
+  assert.deepEqual(visibleLinkViolations({"desc_i18n":{"zh":"https://example.com"},"tips":["www.example.com"],"highlights":[{"desc":"<a href='https://example.com'>link</a>","sourceUrl":"https://example.com"}],"image":"//example.com/image.jpg"}), ['desc_i18n.zh', 'tips[0]', 'highlights[0].desc', 'image']);
+});
