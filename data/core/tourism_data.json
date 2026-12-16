@@ -31732,16 +31732,16 @@
         35.711488,
         139.754337
       ],
-      "dist": "春日駅から徒歩2分（後楽園から8分）",
-      "desc": "ふるふる卵が評判の洋食屋。特製デミグラスソースと絡むオムライスは、街で長く愛される行列メニュー。",
+      "dist": "春日駅 A6出口 徒歩2分／後楽園駅 8出口 徒歩5分（店舗案内）",
+      "desc": "2011年5月1日開業の文京区西片の洋食店。ランチの特製オムライスはスープ付きで、デミグラス、キノコクリーム、2種類のソースを選べる。ディナーには黒毛和牛と国産豚の合挽肉を使ったハンバーグなどの洋食もある。店内は12席で全席禁煙。",
       "tags": [
         "all",
         "food",
         "restaurant"
       ],
       "image": "../images/観光地/レストランツムラ.jpg",
-      "hours": "12:00〜13:30(L.O)、18:00〜21:00(L.O)／月・火曜定休",
-      "fee": "ランチ 1,000円前後／ディナー 3,000円前後",
+      "hours": "12:00～14:00（L.O.13:30）／18:00～22:00（料理L.O.20:30、ドリンクL.O.21:30）／月・火曜休（祝日も休）",
+      "fee": "昼1,000～1,999円／夜3,000～3,999円（口コミ集計・目安）",
       "name_i18n": {
         "ja": "レストランツムラ",
         "zh": "津村餐厅",
@@ -31749,33 +31749,102 @@
         "ko": "레스토랑 쓰무라"
       },
       "desc_i18n": {
-        "ja": "ふるふる卵が評判の洋食屋。特製デミグラスソースと絡むオムライスは、街で長く愛される行列メニュー。",
-        "zh": "以滑嫩蛋皮闻名的洋食屋，与特制德米格拉斯酱交融的蛋包饭是长期排队名物。",
-        "en": "A Western-style diner loved for its fluffy omelet rice with house demiglace sauce, a long-standing queue-puller.",
-        "ko": "몽글몽글 계란으로 평판 있는 양식집, 특수 데미글라스 소스와 어우러진 오므라이스는 오래 사랑받는 대기 메뉴."
+        "ja": "2011年5月1日開業の文京区西片の洋食店。ランチの特製オムライスはスープ付きで、デミグラス、キノコクリーム、2種類のソースを選べる。ディナーには黒毛和牛と国産豚の合挽肉を使ったハンバーグなどの洋食もある。店内は12席で全席禁煙。",
+        "zh": "2011年5月1日开业，位于文京区西片的日式西餐厅。午餐特制蛋包饭附汤，可选德米格拉斯酱、蘑菇奶油酱或双酱。晚餐另有黑毛和牛与日本国产猪肉混合肉馅制成的汉堡肉饼等西餐。店内12席，全席禁烟。",
+        "en": "A Japanese-style Western restaurant opened on May 1, 2011 in Nishikata, Bunkyo. Its lunch omelette rice comes with soup and a choice of demi-glace, mushroom cream or both sauces. Dinner includes hamburger steaks made with Japanese Black beef and domestic pork. All 12 seats are non-smoking.",
+        "ko": "2011년 5월 1일 문을 연 분쿄구 니시카타의 양식당. 점심 특제 오므라이스는 데미글라스, 버섯 크림 또는 두 가지 소스 중 선택할 수 있으며 수프가 포함된다. 저녁에는 흑모 와규와 일본산 돼지고기를 섞은 함박스테이크 등도 제공한다. 12석 모두 금연이다."
       },
       "hours_i18n": {
-        "ja": "12:00〜13:30(L.O)、18:00〜21:00(L.O)／月・火曜定休",
-        "zh": "12:00~13:30(L.O)、18:00~21:00(L.O)／月·火休",
-        "en": "12:00-13:30, 18:00-21:00 / closed Mon & Tue",
-        "ko": "12:00~13:30(L.O), 18:00~21:00(L.O) / 월·화 정기휴무"
+        "ja": "12:00～14:00（L.O.13:30）／18:00～22:00（料理L.O.20:30、ドリンクL.O.21:30）／月・火曜休（祝日も休）",
+        "zh": "12:00–14:00（最后点餐13:30）／18:00–22:00（餐品20:30、饮品21:30停止点单）／周一、周二休息（含节假日）",
+        "en": "12:00–14:00 (last order 13:30); 18:00–22:00 (food last order 20:30, drinks 21:30); closed Mon and Tue, including holidays.",
+        "ko": "12:00~14:00(주문 마감 13:30) / 18:00~22:00(음식 20:30, 음료 21:30 주문 마감) / 월·화 휴무(공휴일 포함)"
       },
       "fee_i18n": {
-        "ja": "ランチ 1,000円前後／ディナー 3,000円前後",
-        "zh": "午餐约1000日元/晚餐约3000日元",
-        "en": "Lunch ~1,000 JPY / Dinner ~3,000 JPY",
-        "ko": "런치 약 1,000엔 / 디너 약 3,000엔"
+        "ja": "昼1,000～1,999円／夜3,000～3,999円（口コミ集計・目安）",
+        "zh": "午餐1,000–1,999日元／晚餐3,000–3,999日元（评价统计，仅供参考）",
+        "en": "Lunch ¥1,000–1,999; dinner ¥3,000–3,999 (review-based estimates).",
+        "ko": "점심 1,000~1,999엔 / 저녁 3,000~3,999엔(후기 집계 기준)"
       },
       "address": "東京都文京区西片1-2-7",
       "visitNotes": [
         {
-          "text": "行列必至の人気店",
+          "text": "予約はディナーのみ、2名以上・1人3,000円以上。小学生未満は入店不可。",
           "i18n": {
-            "ja": "行列必至の人気店",
-            "zh": "排队名店",
-            "en": "Expect a queue",
-            "ko": "웨이팅 필수 인기점"
+            "ja": "予約はディナーのみ、2名以上・1人3,000円以上。小学生未満は入店不可。",
+            "zh": "仅晚餐接受预约，须2人以上且人均消费至少3,000日元；未达小学年龄的儿童不得入店。",
+            "en": "Dinner reservations only, for at least two people spending at least ¥3,000 each. Children below elementary-school age are not admitted.",
+            "ko": "예약은 저녁에만 2명 이상, 1인 3,000엔 이상 이용 시 가능하다. 초등학생 미만은 입장할 수 없다."
           }
+        }
+      ],
+      "menu": [
+        {
+          "item": "ランチ 特製オムライス（デミグラスソース）",
+          "price": "1,600円",
+          "sourceUrl": "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/lunch/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "item": "ランチ 特製オムライス（キノコクリームソース）",
+          "price": "1,800円",
+          "sourceUrl": "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/lunch/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "item": "ランチ 特製オムライス（デミグラス＆キノコクリームソース）",
+          "price": "1,600円",
+          "sourceUrl": "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/lunch/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "item": "ディナー デミハンバーグ",
+          "price": "2,000円",
+          "sourceUrl": "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "item": "ディナー チーズハンバーグ",
+          "price": "2,200円",
+          "sourceUrl": "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        }
+      ],
+      "menu_i18n": [
+        {
+          "ja": "ランチ 特製オムライス（デミグラスソース）",
+          "zh": "午餐 特制蛋包饭（德米格拉斯酱）",
+          "en": "Lunch special omelette rice (demi-glace)",
+          "ko": "점심 특제 오므라이스(데미글라스)"
+        },
+        {
+          "ja": "ランチ 特製オムライス（キノコクリームソース）",
+          "zh": "午餐 特制蛋包饭（蘑菇奶油酱）",
+          "en": "Lunch special omelette rice (mushroom cream)",
+          "ko": "점심 특제 오므라이스(버섯 크림)"
+        },
+        {
+          "ja": "ランチ 特製オムライス（デミグラス＆キノコクリームソース）",
+          "zh": "午餐 特制蛋包饭（双酱）",
+          "en": "Lunch special omelette rice (both sauces)",
+          "ko": "점심 특제 오므라이스(두 가지 소스)"
+        },
+        {
+          "ja": "ディナー デミハンバーグ",
+          "zh": "晚餐 德米格拉斯酱汉堡肉饼",
+          "en": "Dinner demi-glace hamburger steak",
+          "ko": "저녁 데미글라스 함박스테이크"
+        },
+        {
+          "ja": "ディナー チーズハンバーグ",
+          "zh": "晚餐 芝士汉堡肉饼",
+          "en": "Dinner cheese hamburger steak",
+          "ko": "저녁 치즈 함박스테이크"
         }
       ]
     },
