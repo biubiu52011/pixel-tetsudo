@@ -1,19 +1,92 @@
-name: Merge checksum-locked TokyoGTFS source into SQL quarantine
-
-# SQL staging writes require deliberate manual triggering.
+# 保留 OIDC 服务端 workflow_ref 白名单路径；仅人工选择隔离导入。
+name: Operations - TokyoGTFS import
 on:
   workflow_dispatch:
-
+    inputs:
+      mode:
+        description: 选择单一暂存方式（默认不执行）
+        type: choice
+        required: true
+        default: select
+        options:
+          - select
+          - credential-stage
+          - oidc-import
+      expected_sha256:
+        description: 'Credential stage only: expected SHA-256 of audited rail.zip'
+        required: true
+        default: bb1bf605817e7a3a65caffbcd019843aa0ffd5cb3b2c9fbb0444c8b3072ff87f
+        type: string
 permissions:
   contents: read
-  id-token: write
-
 concurrency:
-  group: tokyo-gtfs-source-import
+  group: tokyo-gtfs-manual-import
   cancel-in-progress: false
-
 jobs:
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      MODE: ${{ inputs.mode }}
+      REF: ${{ github.ref }}
+    steps:
+      - name: Require deliberate choice on main
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REF" == refs/heads/main ]] || { echo "::error::Only main may stage GTFS"; exit 1; }
+          case "$MODE" in
+            credential-stage|oidc-import) ;;
+            *) echo "::error::Select an explicit staging mode"; exit 1 ;;
+          esac
+  stage:
+    name: GTFS - credentialed staging
+    needs: select
+    if: inputs.mode == 'credential-stage'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm credential is configured
+        shell: bash
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::Set SUPABASE_DB_URL as Actions secret, never in repository source."
+            exit 1
+          fi
+      - name: Fetch and checksum-lock source
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 --output rail.zip https://mkuran.pl/gtfs/tokyo/rail.zip
+          echo "$EXPECTED_SHA256  rail.zip" | sha256sum --check -
+      - name: Build isolated staging import
+        run: python3 scripts/prepare_tokyo_gtfs_stage.py rail.zip /tmp/tokyo-gtfs
+      - name: Install psql
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql-client
+      - name: Apply GTFS staging only
+        shell: bash
+        run: |
+          set -o pipefail
+          gunzip -c /tmp/tokyo-gtfs/tokyo-gtfs-priority-stage.sql.gz | psql "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1
+      - name: Check actual source row counts
+        shell: bash
+        run: |
+          psql "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -c \
+            "SELECT f.feed_sha,f.staged_trip_count,(SELECT count(*) FROM gtfs_stage.trips t WHERE t.feed_sha=f.feed_sha) actual_trips,f.staged_stop_time_count,(SELECT count(*) FROM gtfs_stage.stop_times s WHERE s.feed_sha=f.feed_sha) actual_stop_times FROM gtfs_stage.feed_imports f WHERE feed_sha='$EXPECTED_SHA256';"
   import:
+    name: GTFS - OIDC quarantine
+    needs: select
+    if: inputs.mode == 'oidc-import'
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

@@ -4,6 +4,11 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-16 — CI/CD 治理第三阶段：运维入口收敛（PARTIAL）
+
+- 现役 10→7 个 workflow；三个 API 只读审计统一为 audit-api.yml，保留网络批次、服务日、原自动触发范围与 Edge 手动约束。GTFS 凭证暂存和 OIDC 隔离导入统一至原 tokyo-gtfs-sync.yml，现役 Edge 严格绑定此 workflow_ref，故保留路径、不改 Edge 或 SQL；默认 select 拒绝执行、main 手动选择单模式、统一串行锁、OIDC 权限仅赋予对应 job。未触发导入。保留独立来源审计、运行情报及 CI/CD。
+- 第二阶段之后连续 Pages 失败于 tourism-shop.html 脚本指纹；并行修复已校正，本次保留其提交。新增 2 项运维拓扑断言隔离通过，原审计及导入 job 执行内容原样保留。未执行完整本地 Node、真实远端审计或数据库导入；新提交正式 CI/线上发布待回读。DIRECT_MAIN，不创建 PR/分支。
+
 ## 2026-12-16 — 店铺详情脚本指纹回归（PARTIAL）
 
 - 中村鞄更新 `4e27a138` 的 Pages 49690614773 及后续 `8d065373` 的 Pages 49690905164 均在有序页面脚本预检失败，发布未执行。对当前 main Git 树及现役 manifest 隔离逐页重建七页 head/body/lazy 资源区，仅 tourism-shop 的 `tourism-shop.js` 指纹多出末尾一位（13位而非生成器规定12位）。恢复正确指纹；其他页面、观光事实、门禁及运行时代码不变。七页生成区隔离比对通过，正式 CI/CD 与公开页面回读待确认。DIRECT_MAIN，不创建 PR/分支。

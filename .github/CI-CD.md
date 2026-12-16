@@ -18,18 +18,14 @@
 | --- | --- |
 | ci.yml | PR / 手动 / 复用；唯一验证、构建与浏览器入口，不部署 |
 | cd-pages.yml | main push / 手动；调用 CI 后唯一 Pages 发布 |
-| audit-api-network-coverage.yml | 相关 main push / 手动；分批历史网络快照 |
-| audit-production-api-contract.yml | 相关 main push / 手动；生产 HTTP 只读边界 |
-| audit-edge-deployment.yml | 手动；Edge 只读部署漂移 |
+| audit-api.yml | 相关 main push / 手动 scope；网络覆盖、生产 HTTP、Edge 漂移只读 |
 | audit-external-rail.yml | 相关 main push / 手动；外部铁路只读 |
 | audit-toei-gtfs-intake.yml | 手动；都营来源审计 |
-| tokyo-gtfs-stage.yml | 手动；校验和锁定、数据库凭证暂存 |
-| tokyo-gtfs-sync.yml | 手动；校验和锁定、OIDC 隔离导入 |
+| tokyo-gtfs-sync.yml | 仅 main 手动选择；凭证暂存或固定校验和 OIDC 隔离导入 |
 | runinfo-snapshot.yml | 定时 / 相关 main push / 手动；官方运行状态快照 |
 
 runinfo 机器人仅在验证过的快照变化成功提交后显式 dispatch cd-pages.yml。
-外部 API 可用性不阻塞普通 Pages 发布；GTFS 两个导入入口具有不同认证和暂存语义，
-不得自动升级生产数据。任何数据库/Edge 生产变更或保护规则变更需另行授权。
+外部 API 可用性不阻塞普通 Pages 发布；GTFS 导入统一入口但保留两种认证和暂存语义，默认 select 拒绝执行；仅 OIDC job 获 id-token:write，只有凭证 job 读取数据库凭证，统一并发锁。保留 tokyo-gtfs-sync.yml 路径以符合现役 Edge workflow_ref 白名单；不得自动升级生产数据。任何数据库/Edge 生产变更或保护规则变更需另行授权。
 
 ## 维护
 

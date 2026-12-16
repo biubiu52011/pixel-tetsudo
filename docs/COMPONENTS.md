@@ -174,6 +174,7 @@ RouteSearch/RouteTimetable 仍为业务计算所有者，页面控件不复制�
 | 发布回归分组与测试归属 | `scripts/ci-regression-suites.json`、`scripts/ci-test-registry.cjs`；独立审计例外见 `scripts/ci-test-legacy.json` |
 | CI 注册及发布拓扑自身回归 | `node --test tests/ci-test-registry.test.cjs tests/ci-workflow-topology.test.cjs` |
 | CI 与 Pages 发布 | `.github/workflows/ci.yml`（只读验证、构建、浏览器）；`.github/workflows/cd-pages.yml`（调用 CI、串行发布及回读） |
+| API 与数据运维 | `.github/workflows/audit-api.yml`（只读 scope）；`audit-external-rail.yml`、`audit-toei-gtfs-intake.yml`（只读来源）；`tokyo-gtfs-sync.yml`（手动隔离暂存）；`runinfo-snapshot.yml`（定时状态快照） |
 
 根据变更所有者和全部受影响消费者选择额外测试。本地检查不能证明当前 Supabase、
 Edge、Pages、浏览器或设备状态。

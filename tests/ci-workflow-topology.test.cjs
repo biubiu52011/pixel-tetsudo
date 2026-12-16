@@ -27,3 +27,34 @@ test('运行情报机器人仍然只通过完整发布入口更新 Pages',()=>{
  assert.match(snapshot,/if: \$\{\{ steps\.publish\.outputs\.updated == 'true' \}\}/);
  assert.match(snapshot,/gh workflow run cd-pages\.yml --ref main/);
 });
+
+test('API 审计统一但 Edge 仅手动且始终只读',()=>{
+ const api=read('audit-api');
+ assert.match(api,/push:[\s\S]*workflow_dispatch:/);
+ assert.match(api,/contents: read/);
+ assert.doesNotMatch(api,/(?:contents|pages|id-token): write/);
+ assert.match(api,/edge\) edge=true ;;/);
+ assert.match(api,/if: needs\.select\.outputs\.edge == 'true'/);
+ assert.match(api,/network\) network=true ;;/);
+ assert.match(api,/contract\) contract=true ;;/);
+ assert.match(api,/node tools\/audit-api-network-coverage\.cjs/);
+ assert.match(api,/node tools\/audit-production-api-contract\.cjs/);
+ assert.match(api,/node tools\/audit-edge-deployment-drift\.cjs/);
+});
+test('GTFS 仅明确选择一种 main 暂存模式并保留 OIDC 身份边界',()=>{
+ const gtfs=read('tokyo-gtfs-sync');
+ assert.match(gtfs,/workflow_dispatch:/);
+ assert.doesNotMatch(gtfs,/^  (?:push|schedule|pull_request|workflow_call):/m);
+ assert.match(gtfs,/default: select/);
+ assert.match(gtfs,/Only main may stage GTFS/);
+ assert.match(gtfs,/Select an explicit staging mode/);
+ assert.match(gtfs,/group: tokyo-gtfs-manual-import/);
+ assert.match(gtfs,/stage:[\s\S]*?if: inputs\.mode == 'credential-stage'/);
+ assert.match(gtfs,/import:[\s\S]*?if: inputs\.mode == 'oidc-import'/);
+ assert.equal((gtfs.match(/id-token: write/g)||[]).length,1);
+ assert.doesNotMatch(gtfs.slice(0,gtfs.indexOf('  import:\n')),/id-token: write/);
+ assert.doesNotMatch(gtfs.slice(gtfs.indexOf('  import:\n')),/SUPABASE_DB_URL/);
+ assert.match(gtfs,/sha256sum --check/);
+ const edge=fs.readFileSync('supabase/functions/tokyo-gtfs-sync/index.ts','utf8');
+ assert.match(edge,/\.github\/workflows\/tokyo-gtfs-sync\.yml@refs\/heads\/main/);
+});

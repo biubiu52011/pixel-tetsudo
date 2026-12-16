@@ -1,0 +1,132 @@
+# 只读审计；不参与 Pages 发布，不自动部署 Edge。
+name: Audit - API and Edge
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/audit-api.yml'
+      - 'tools/audit-api-network-coverage.cjs'
+      - 'data/audits/api-network-registry-20261213.json'
+      - 'tools/audit-production-api-contract.cjs'
+      - 'supabase/functions/train-runs/index.ts'
+      - 'supabase/functions/odpt-proxy/index.ts'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 选择只读审计范围
+        type: choice
+        required: true
+        default: contract
+        options:
+          - contract
+          - network
+          - edge
+      batch:
+        description: 'Network only: batch 1–26 (12 lines maximum)'
+        required: true
+        default: '1'
+        type: string
+      service_date:
+        description: 'Network only: verified JST service date (YYYY-MM-DD)'
+        required: true
+        default: '2026-12-13'
+        type: string
+permissions:
+  contents: read
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      network: ${{ steps.scope.outputs.network }}
+      contract: ${{ steps.scope.outputs.contract }}
+      edge: ${{ steps.scope.outputs.edge }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Select manual scope or relevant changed paths
+        id: scope
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          SCOPE: ${{ inputs.scope }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          network=false; contract=false; edge=false
+          if [[ "$EVENT" == workflow_dispatch ]]; then
+            case "$SCOPE" in
+              network) network=true ;;
+              contract) contract=true ;;
+              edge) edge=true ;;
+              *) echo "::error::Unknown API audit scope"; exit 1 ;;
+            esac
+          elif [[ "$EVENT" == push ]]; then
+            if [[ -z "$BEFORE" || "$BEFORE" =~ ^0+$ ]] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              network=true; contract=true
+            else
+              changed="$(git diff --name-only "$BEFORE" HEAD)"
+              while IFS= read -r path; do
+                case "$path" in
+                  .github/workflows/audit-api.yml) network=true; contract=true ;;
+                  tools/audit-api-network-coverage.cjs|data/audits/api-network-registry-20261213.json) network=true ;;
+                  tools/audit-production-api-contract.cjs|supabase/functions/train-runs/index.ts|supabase/functions/odpt-proxy/index.ts) contract=true ;;
+                esac
+              done <<< "$changed"
+            fi
+          else
+            echo "::error::Unsupported audit event"; exit 1
+          fi
+          printf 'network=%s\ncontract=%s\nedge=%s\n' "$network" "$contract" "$edge" >> "$GITHUB_OUTPUT"
+  network:
+    name: API - network coverage
+    needs: select
+    if: needs.select.outputs.network == 'true'
+    concurrency:
+      group: network-api-coverage
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate snapshot and audit contract
+        run: node --test tests/api-network-coverage-contract.test.cjs
+      - name: Read bounded production response batch
+        env:
+          BATCH: ${{ inputs.batch || '1' }}
+          SERVICE_DATE: ${{ inputs.service_date || '2026-12-13' }}
+        run: node tools/audit-api-network-coverage.cjs "$BATCH" "$SERVICE_DATE"
+  contract:
+    name: API - production HTTP contract
+    needs: select
+    if: needs.select.outputs.contract == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate local contract harness
+        run: node --test tests/api-production-http-contract.test.cjs
+      - name: Validate deployed read-only HTTP boundaries
+        run: node tools/audit-production-api-contract.cjs
+  edge:
+    name: API - Edge deployment drift
+    needs: select
+    if: needs.select.outputs.edge == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check production metadata and repository source
+        env:
+          SUPABASE_EDGE_READ_TOKEN: ${{ secrets.SUPABASE_EDGE_READ_TOKEN }}
+        run: node tools/audit-edge-deployment-drift.cjs
