@@ -828,6 +828,7 @@ test('第十三至十六批地点主体、访问点及活动日期修正', () =>
 test('第十七批：三家商户来源、菜单及访问条件保持一致',()=>{
  const ob=find('尾花（Obana）うなぎ料理'),ts=find('にっぽんの洋食 赤坂 津つ井'),ise=find('和牛すき焼き 伊勢重');
  assert.match(ob.hours,/16:00～19:30/);assert.equal(ob.menu.filter(m=>m.sourceType==='official').length,0);
+ assert.deepEqual(ob.coord,[35.73151,139.79693]);assert.match(ob.dist,/南千住駅/);assert.equal(ob.image,undefined);assert.ok(ob.menu.every(m=>m.sourceType==='secondary'&&m.sourceUrl&&!m.price&&!m.img&&!m.cover));
  assert.equal(ts.menu.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,4);
  assert.deepEqual(ise.menu.map(m=>m.price),['4,180円','3,740円','5,280円','6,600円']);
  assert.ok(ise.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));assert.match(ise.fee,/10%/);

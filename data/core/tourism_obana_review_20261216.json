@@ -1,0 +1,319 @@
+{
+  "base": "aed99db7fd119bb1985a544c0d76ae7a6e315eff",
+  "reviewedAt": "2026-12-16",
+  "name": "尾花（Obana）うなぎ料理",
+  "sources": [
+    "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlmenu/",
+    "https://unakoto.jp/restaurant/obana/",
+    "https://r.gnavi.co.jp/6a7grn2v0000/",
+    "https://mapcarta.com/ja/N573262199",
+    "https://www.openstreetmap.org/node/573262199"
+  ],
+  "notes": [
+    "当前站为查询上下文，不迁移或改 canonical 路由键。OSM 代表点经 Mapcarta 核对，非实测入口。",
+    "二级菜单为用户投稿历史价格，不发布为当前价格；补充三项菜品名称，官方来源未取得。",
+    "原主图及白烧图身份、授权未独立确认，撤下引用但保留文件；无新图片二进制导入。"
+  ],
+  "before": {
+    "name": "尾花（Obana）うなぎ料理",
+    "coord": [
+      35.731778,
+      139.798083
+    ],
+    "dist": "5 min walk",
+    "desc": "駅から歩いて5分。東京でも指折りの百年を超えるうなぎの老舗で、かつてミシュランの星も獲得していた。料理だけでなく、伝統的な日本庭園も見どころの一つ。",
+    "tags": [
+      "food",
+      "all"
+    ],
+    "image": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+    "hours": "水～日・祝 11:30～13:30／16:00～19:30（売切れ次第終了）月・火休",
+    "fee": "うな重 6,000円〜",
+    "name_i18n": {
+      "ja": "尾花（Obana）うなぎ料理",
+      "zh": "尾花（Obana）鳗鱼饭",
+      "en": "Obana Unagi Cuisine",
+      "ko": "오바나 장어 요리"
+    },
+    "desc_i18n": {
+      "ja": "駅から歩いて5分。東京でも指折りの百年を超えるうなぎの老舗で、かつてミシュランの星も獲得していた。料理だけでなく、伝統的な日本庭園も見どころの一つ。",
+      "zh": "从车站步行5分钟。东京数一数二的百年鳗鱼老店，曾获米其林一星。不仅是料理，传统日式庭院本身也是看点之一。",
+      "en": "A 5-minute walk from the station. One of Tokyos top century-old eel restaurants, once awarded a Michelin star. Beyond the food, the traditional Japanese garden is also one of the highlights.",
+      "ko": "역에서 걸어서 5분. 도쿄에서도 손꼽히는 백 년이 넘은 장어 노포로, 한때 미슐랭 스타도 받았어요. 요리뿐만 아니라 전통적인 일본 정원도 볼거리 중 하나예요."
+    },
+    "hours_i18n": {
+      "ja": "水～日・祝 11:30～13:30／16:00～19:30（売切れ次第終了）月・火休",
+      "zh": "周三至周日及节假日 11:30–13:30／16:00–19:30（售完提前结束）；周一、周二休",
+      "en": "Wed–Sun and holidays 11:30–13:30 / 16:00–19:30 (closes when sold out); closed Mon–Tue",
+      "ko": "수~일·공휴일 11:30~13:30 / 16:00~19:30(소진 시 종료), 월·화 휴무"
+    },
+    "fee_i18n": {
+      "ja": "うな重 6,000円〜",
+      "zh": "鳗鱼重盒 6,000日元起",
+      "en": "Unaju from ¥6,000",
+      "ko": "우나주 6,000엔~"
+    },
+    "address": "東京都荒川区南千住5-33-1",
+    "menu": [
+      {
+        "item": "うな重（小）",
+        "price": "6,000円",
+        "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+        "coverRole": "shop"
+      },
+      {
+        "item": "うな重（大）",
+        "price": "7,000円",
+        "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+        "coverRole": "shop"
+      },
+      {
+        "item": "白焼",
+        "price": "6,000円",
+        "img": "../images/料理/尾花（Obana）うなぎ料理_2_白焼.jpg"
+      },
+      {
+        "item": "蒲焼（小）",
+        "price": "5,600円",
+        "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+        "coverRole": "shop"
+      },
+      {
+        "item": "蒲焼（大）",
+        "price": "6,600円",
+        "cover": "../images/観光地/尾花（Obana）うなぎ料理.jpg",
+        "coverRole": "shop"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "うな重（小）",
+        "zh": "鳗鱼重盒（小）",
+        "en": "Unaju (small)",
+        "ko": "우나주(소)"
+      },
+      {
+        "ja": "うな重（大）",
+        "zh": "鳗鱼重盒（大）",
+        "en": "Unaju (large)",
+        "ko": "우나주(대)"
+      },
+      {
+        "ja": "白焼",
+        "zh": "白烧鳗鱼",
+        "en": "Shirayaki",
+        "ko": "시라야키"
+      },
+      {
+        "ja": "蒲焼（小）",
+        "zh": "蒲烧（小）",
+        "en": "Kabayaki (small)",
+        "ko": "가바야키(소)"
+      },
+      {
+        "ja": "蒲焼（大）",
+        "zh": "蒲烧（大）",
+        "en": "Kabayaki (large)",
+        "ko": "가바야키(대)"
+      }
+    ],
+    "visitNotes": [
+      {
+        "text": "予約不可（掲載店舗情報による）。",
+        "i18n": {
+          "ja": "予約不可（掲載店舗情報による）。",
+          "zh": "不接受预约（据公开店铺资料）。",
+          "en": "Reservations are not accepted, according to published restaurant listings.",
+          "ko": "예약 불가(공개 매장 정보 기준)."
+        }
+      },
+      {
+        "text": "現金のみ（掲載情報による）。価格・営業は来店前に要確認。",
+        "i18n": {
+          "ja": "現金のみ（掲載情報による）。価格・営業は来店前に要確認。",
+          "zh": "据公开店铺资料仅收现金；到访前确认价格及营业情况。",
+          "en": "Listed as cash only; confirm prices and opening hours before visiting.",
+          "ko": "공개 매장 정보상 현금만 가능. 방문 전 가격과 영업시간 확인."
+        }
+      }
+    ]
+  },
+  "after": {
+    "name": "尾花（Obana）うなぎ料理",
+    "coord": [
+      35.73151,
+      139.79693
+    ],
+    "dist": "JR・東京メトロ日比谷線・TX 南千住駅 徒歩4～5分（掲載交通案内）",
+    "desc": "荒川区南千住の老舗うなぎ料理専門店。住宅街の日本家屋で、蒲焼や白焼、うな重などの川魚料理を提供している。\n\nうざくやう巻などの一品料理もあり、うなぎを中心に食事を楽しめる。調理や混雑状況により待ち時間が生じるため、時間に余裕を持って訪れたい。\n\n南千住駅から徒歩4～5分ほど。予約を受け付けず、昼・夜ともにうなぎがなくなり次第終了する。",
+    "tags": [
+      "food",
+      "all"
+    ],
+    "hours": "水～日・祝 11:30～13:30／16:00～19:30（売切れ次第終了）月・火休",
+    "fee": "うな重・白焼・蒲焼などの料金は来店前に電話で確認。",
+    "name_i18n": {
+      "ja": "尾花（うなぎ）",
+      "zh": "尾花（鳗鱼料理）",
+      "en": "Obana (Unagi)",
+      "ko": "오바나(장어 요리)"
+    },
+    "desc_i18n": {
+      "ja": "荒川区南千住の老舗うなぎ料理専門店。住宅街の日本家屋で、蒲焼や白焼、うな重などの川魚料理を提供している。\n\nうざくやう巻などの一品料理もあり、うなぎを中心に食事を楽しめる。調理や混雑状況により待ち時間が生じるため、時間に余裕を持って訪れたい。\n\n南千住駅から徒歩4～5分ほど。予約を受け付けず、昼・夜ともにうなぎがなくなり次第終了する。",
+      "zh": "位于荒川区南千住住宅街的鳗鱼料理老店，在传统日式建筑中提供蒲烧、白烧、鳗鱼饭等河鲜料理。\n\n另有醋拌鳗鱼、鳗鱼玉子卷等单点菜品。烹制和排队可能需要较长时间，建议预留充足时间。\n\n从南千住站步行约4～5分钟。不接受预约，午晚两场均在鳗鱼售完后提前结束。",
+      "en": "A long-established eel restaurant in the residential neighborhood of Minamisenju, Arakawa, serving grilled eel, shirayaki and unaju in a traditional Japanese building.\n\nSide dishes include eel with vinegar and eel omelette. Allow extra time for preparation and queues.\n\nThe restaurant is about a four-to-five-minute walk from Minamisenju Station. Reservations are not accepted; each service ends when eel sells out.",
+      "ko": "아라카와구 미나미센주 주택가의 오래된 장어 전문점이다. 전통 일본식 건물에서 가바야키, 시라야키, 우나주 등 민물고기 요리를 제공한다.\n\n장어 초무침과 장어 계란말이 등도 즐길 수 있다. 조리 및 대기 시간이 길어질 수 있으므로 여유 있게 방문하는 것이 좋다.\n\n미나미센주역에서 도보 약 4~5분. 예약은 받지 않으며 점심과 저녁 모두 장어가 소진되면 영업을 종료한다."
+    },
+    "hours_i18n": {
+      "ja": "水～日・祝 11:30～13:30／16:00～19:30（売切れ次第終了）月・火休",
+      "zh": "周三至周日及节假日 11:30–13:30／16:00–19:30（售完提前结束）；周一、周二休",
+      "en": "Wed–Sun and holidays 11:30–13:30 / 16:00–19:30 (closes when sold out); closed Mon–Tue",
+      "ko": "수~일·공휴일 11:30~13:30 / 16:00~19:30(소진 시 종료), 월·화 휴무"
+    },
+    "fee_i18n": {
+      "ja": "うな重・白焼・蒲焼などの料金は来店前に電話で確認。",
+      "zh": "鳗鱼饭、白烧、蒲烧等价格请到访前电话确认。",
+      "en": "Confirm current prices for unaju, shirayaki and kabayaki by phone before visiting.",
+      "ko": "우나주·시라야키·가바야키 등의 현재 가격은 방문 전 전화로 확인."
+    },
+    "address": "東京都荒川区南千住5-33-1",
+    "menu": [
+      {
+        "item": "うな重（小）",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlmenu/",
+        "sourceType": "secondary",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "うな重（大）",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlmenu/",
+        "sourceType": "secondary",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "白焼",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlmenu/",
+        "sourceType": "secondary",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "蒲焼（小）",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlmenu/",
+        "sourceType": "secondary",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "蒲焼（大）",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlmenu/",
+        "sourceType": "secondary",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "うざく",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlmenu/",
+        "sourceType": "secondary",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "う巻",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlmenu/",
+        "sourceType": "secondary",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "きも吸い",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlmenu/",
+        "sourceType": "secondary",
+        "verifiedAt": "2026-12-16"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "うな重（小）",
+        "zh": "鳗鱼重盒（小）",
+        "en": "Unaju (small)",
+        "ko": "우나주(소)"
+      },
+      {
+        "ja": "うな重（大）",
+        "zh": "鳗鱼重盒（大）",
+        "en": "Unaju (large)",
+        "ko": "우나주(대)"
+      },
+      {
+        "ja": "白焼",
+        "zh": "白烧鳗鱼",
+        "en": "Shirayaki",
+        "ko": "시라야키"
+      },
+      {
+        "ja": "蒲焼（小）",
+        "zh": "蒲烧（小）",
+        "en": "Kabayaki (small)",
+        "ko": "가바야키(소)"
+      },
+      {
+        "ja": "蒲焼（大）",
+        "zh": "蒲烧（大）",
+        "en": "Kabayaki (large)",
+        "ko": "가바야키(대)"
+      },
+      {
+        "ja": "うざく",
+        "zh": "醋拌鳗鱼",
+        "en": "Eel and cucumber in vinegar",
+        "ko": "장어 초무침"
+      },
+      {
+        "ja": "う巻",
+        "zh": "鳗鱼玉子卷",
+        "en": "Eel omelette",
+        "ko": "장어 계란말이"
+      },
+      {
+        "ja": "きも吸い",
+        "zh": "鳗鱼肝清汤",
+        "en": "Eel liver clear soup",
+        "ko": "장어 간 맑은국"
+      }
+    ],
+    "visitNotes": [
+      {
+        "text": "予約不可。到着順に並び、同行者全員が揃ってから案内される（掲載情報）。",
+        "i18n": {
+          "ja": "予約不可。到着順に並び、同行者全員が揃ってから案内される（掲載情報）。",
+          "zh": "不接受预约；按到达顺序排队，同伴到齐后安排入座（据公开资料）。",
+          "en": "No reservations; queue in arrival order and have the entire party present before seating, according to listings.",
+          "ko": "예약 불가. 도착 순서대로 대기하며 일행이 모두 모인 뒤 안내된다(공개 정보)."
+        }
+      },
+      {
+        "text": "現金のみ。カード・電子マネー・QR決済不可。",
+        "i18n": {
+          "ja": "現金のみ。カード・電子マネー・QR決済不可。",
+          "zh": "仅收现金，不支持银行卡、电子货币或二维码支付。",
+          "en": "Cash only; cards, electronic money and QR payments are not accepted.",
+          "ko": "현금만 가능하며 카드·전자머니·QR 결제는 불가하다."
+        }
+      },
+      {
+        "text": "未就学児の入店不可。店内は禁煙で、料理以外の撮影は控える（掲載情報）。",
+        "i18n": {
+          "ja": "未就学児の入店不可。店内は禁煙で、料理以外の撮影は控える（掲載情報）。",
+          "zh": "据公开资料，学龄前儿童不得入店；店内禁烟，请勿拍摄料理以外的内容。",
+          "en": "Published listings state that preschool children are not admitted, the dining area is non-smoking, and photography other than food is discouraged.",
+          "ko": "공개 정보상 미취학 아동 입장 불가, 실내 금연이며 음식 외 촬영은 자제한다."
+        }
+      },
+      {
+        "text": "専用駐車場なし。営業時間・臨時休業・料金は電話03-3801-4670で確認。",
+        "i18n": {
+          "ja": "専用駐車場なし。営業時間・臨時休業・料金は電話03-3801-4670で確認。",
+          "zh": "无专用停车场；营业、临时休息及价格请致电03-3801-4670确认。",
+          "en": "No dedicated parking. Confirm hours, temporary closures and prices at 03-3801-4670.",
+          "ko": "전용 주차장 없음. 영업시간·임시 휴무·가격은 03-3801-4670으로 확인."
+        }
+      }
+    ]
+  }
+}
