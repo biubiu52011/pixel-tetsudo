@@ -18640,23 +18640,25 @@
     {
       "name": "王子稲荷神社",
       "coord": [
-        35.7535,
-        139.7373
+        35.75604,
+        139.733338
       ],
-      "dist": "JR王子駅 徒歩5分 / 都電荒川線 王子駅前駅 徒歩3分",
-      "desc": "「王子稲荷」として親しまれる関東最古の稲荷神社。桜の名所としても知られ、狐の石像が多数安置されている。",
+      "dist": "JR王子駅北口から徒歩8分（GO TOKYO案内）",
+      "desc": "北区岸町にある稲荷神社。平安時代に建立されたとされ、関東の稲荷信仰の総社として江戸の人々にも親しまれてきた。\n\n大晦日に各地の狐が集まり、身支度を整えて初詣に来るという伝承が残る。現在は地元の人々が狐の装束で歩く年越し行事が行われる。\n\n境内には落語にゆかりのある狐の穴跡があり、鬼女図の絵馬や谷文晁の龍図も伝わる。2月の午の日には火災除けを願う凧市が開かれる。",
       "tags": [
         "all",
         "shrine",
         "history"
       ],
-      "bestTime": "通年",
-      "hours": "境内自由",
-      "fee": "境内無料",
+      "bestTime": "通年（2月の凧市・年末年始は混雑）",
+      "hours": "通常の参拝時間は公表なし。絵馬公開：1月1～3日と2月の午の日10:00～16:00（行事日程は年ごとに確認）",
+      "fee": "通常参拝の料金は公表なし。授与品等は別途確認。",
       "tips": [
-        "江戸時代の「王子狐の行列」が有名",
-        "境内の桜は開花時期にライトアップ",
-        "音無川沿いの桜並木が美しい"
+        "JR王子駅北口から徒歩8分。",
+        "通常の参拝時間は施設へ確認。電話03-3907-3032。",
+        "境内にトイレあり。段差や階段に注意。",
+        "凧市は2月の午の日、案内時間は10:00～18:00。年ごとの開催日を確認。",
+        "年越し行列は装束稲荷神社から出発する別の行事。混雑や当年の開催案内に注意。"
       ],
       "name_i18n": {
         "ja": "王子稲荷神社",
@@ -18665,53 +18667,157 @@
         "ko": "오지 이나리 신사"
       },
       "desc_i18n": {
-        "ja": "「王子稲荷」として親しまれる関東最古の稲荷神社。桜の名所としても知られ、狐の石像が多数安置されている。",
-        "zh": "被亲切称为「王子稻荷」的关东最古老稻荷神社，供奉众多狐狸石像。",
-        "en": "One of the Kanto region's oldest Inari shrines, famous for its fox statues and cherry blossoms.",
-        "ko": "\"오지 이나리\"로 친숙한 간토 최고(最古)의 이나리 신사. 여우 석상이 다수 안치."
+        "ja": "北区岸町にある稲荷神社。平安時代に建立されたとされ、関東の稲荷信仰の総社として江戸の人々にも親しまれてきた。\n\n大晦日に各地の狐が集まり、身支度を整えて初詣に来るという伝承が残る。現在は地元の人々が狐の装束で歩く年越し行事が行われる。\n\n境内には落語にゆかりのある狐の穴跡があり、鬼女図の絵馬や谷文晁の龍図も伝わる。2月の午の日には火災除けを願う凧市が開かれる。",
+        "zh": "位于北区岸町的稻荷神社，相传创建于平安时代，作为关东稻荷信仰的总社，自江户时代便受到民众敬仰。\n\n当地传说各地狐狸会在除夕聚集、整理装束并前来新年参拜。如今当地居民身着狐狸装束举行跨年民俗活动。\n\n境内有与落语相关的狐狸洞遗迹，并收藏鬼女图绘马和谷文晁的龙图。每年2月午日举办祈求防火的风筝集市。",
+        "en": "Located in Kishimachi, Kita City, this Inari shrine is traditionally dated to the Heian period. As a head shrine of Inari worship in the Kanto region, it was popular with the people of Edo.\n\nLocal folklore tells of foxes gathering and dressing up on New Year's Eve before visiting the shrine. Today residents celebrate the legend with a costumed procession.\n\nThe grounds contain a fox-den site associated with rakugo storytelling. The shrine also holds a painted votive plaque depicting a demon woman and a dragon painting by Tani Buncho. A February kite fair is associated with protection from fire.",
+        "ko": "기타구 기시마치에 자리한 이나리 신사로, 헤이안 시대에 창건되었다고 전해진다. 간토 지역 이나리 신앙의 총사로 에도 시대 서민들의 신앙을 모았다.\n\n섣달그믐에 각지의 여우가 모여 차림을 갖추고 새해 참배를 한다는 전설이 전해진다. 오늘날에는 주민들이 여우 복장으로 행렬을 펼친다.\n\n경내에는 라쿠고와 관련된 여우 굴 터가 있으며 귀녀 그림 에마와 다니 분초의 용 그림을 소장한다. 2월 말의 날에는 화재 예방을 기원하는 연 시장이 열린다."
       },
       "hours_i18n": {
-        "ja": "境内自由",
-        "zh": "院内自由",
-        "en": "Grounds free",
-        "ko": "경내 자유"
+        "ja": "通常の参拝時間は公表なし。絵馬公開：1月1～3日と2月の午の日10:00～16:00（行事日程は年ごとに確認）",
+        "zh": "普通参拜时间未公布。绘马公开：1月1–3日及2月午日10:00–16:00（活动日期每年确认）",
+        "en": "Regular visiting hours not published. Votive painting viewing: Jan 1–3 and February days of the Horse, 10:00–16:00; confirm annual event dates.",
+        "ko": "통상 참배 시간 미공개. 에마 공개: 1월 1~3일과 2월 말의 날 10:00~16:00（연도별 일정 확인）"
       },
       "fee_i18n": {
-        "ja": "境内無料",
-        "zh": "院内免费",
-        "en": "Free",
-        "ko": "경내 무료"
+        "ja": "通常参拝の料金は公表なし。授与品等は別途確認。",
+        "zh": "普通参拜费用未公布，护身符等另行确认。",
+        "en": "Regular visiting fees not published; confirm prices for amulets and other offerings separately.",
+        "ko": "통상 참배 요금 미공개. 부적 등은 별도 확인."
       },
       "bestTime_i18n": {
-        "ja": "通年",
-        "zh": "全年",
-        "en": "Year-round",
-        "ko": "연중"
+        "ja": "通年（2月の凧市・年末年始は混雑）",
+        "zh": "全年（2月风筝集市及年末年初较拥挤）",
+        "en": "Year-round; busy during the February kite fair and New Year",
+        "ko": "연중（2월 연 시장 및 연말연시 혼잡）"
       },
       "tips_i18n": {
         "ja": [
-          "江戸時代の「王子狐の行列」が有名",
-          "境内の桜は開花時期にライトアップ",
-          "音無川沿いの桜並木が美しい"
+          "JR王子駅北口から徒歩8分。",
+          "通常の参拝時間は施設へ確認。電話03-3907-3032。",
+          "境内にトイレあり。段差や階段に注意。",
+          "凧市は2月の午の日、案内時間は10:00～18:00。年ごとの開催日を確認。",
+          "年越し行列は装束稲荷神社から出発する別の行事。混雑や当年の開催案内に注意。"
         ],
         "zh": [
-          "江户时代的「王子狐狸行列」很有名",
-          "院内樱花花期有点灯",
-          "音无川沿岸的樱花并木很美"
+          "JR王子站北口步行8分钟。",
+          "普通参拜时间请向神社确认，电话03-3907-3032。",
+          "境内设有洗手间，注意台阶。",
+          "风筝集市在2月午日举办，公布时段为10:00–18:00，具体日期每年确认。",
+          "跨年狐狸行列从装束稻荷神社出发，注意人流及当年活动安排。"
         ],
         "en": [
-          "Famous for the Edo-era \"Oji Fox Parade\"",
-          "Cherry blossoms lit up in season",
-          "Beautiful cherry avenue along Otonashigawa river"
+          "Eight minutes on foot from JR Oji Station north exit.",
+          "Confirm regular visiting hours with the shrine: 03-3907-3032.",
+          "Toilets are available; watch for steps.",
+          "The kite fair takes place on February days of the Horse, with published hours of 10:00–18:00; check annual dates.",
+          "The New Year procession starts at Shozoku Inari Shrine; check current arrangements and expect crowds."
         ],
         "ko": [
-          "에도 시대의 「오지 여우 행렬」이 유명",
-          "경내 벚꽃은 개화기에 라이트업",
-          "오토나시가와 강변 벚꽃 가로수가 아름다움"
+          "JR 오지역 북쪽 출구에서 도보 8분.",
+          "통상 참배 시간은 신사에 확인. 전화 03-3907-3032.",
+          "경내 화장실이 있으며 계단과 단차에 주의.",
+          "연 시장은 2월 말의 날 개최, 안내 시간 10:00~18:00. 연도별 날짜 확인.",
+          "새해 여우 행렬은 쇼조쿠 이나리 신사에서 출발한다. 혼잡과 당해 일정에 주의."
         ]
       },
-      "image": "../images/観光地/王子稲荷神社.jpg",
-      "address": "東京都北区岸町1-12-26"
+      "address": "東京都北区岸町1-12-26",
+      "highlights": [
+        {
+          "name": "社殿・拝殿",
+          "name_i18n": {
+            "ja": "社殿・拝殿",
+            "zh": "社殿与拜殿",
+            "en": "Shrine and worship hall",
+            "ko": "사전·배전"
+          },
+          "desc": "関東稲荷総社として伝わる歴史ある参拝の中心。",
+          "desc_i18n": {
+            "ja": "関東稲荷総社として伝わる歴史ある参拝の中心。",
+            "zh": "关东稻荷总社的历史参拜中心。",
+            "en": "Historic centre of worship at the head shrine.",
+            "ko": "간토 이나리 총사의 역사 깊은 참배 중심."
+          },
+          "sourceUrl": "https://www.gotokyo.org/jp/spot/851/index.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "狐の穴跡",
+          "name_i18n": {
+            "ja": "狐の穴跡",
+            "zh": "狐狸洞遗迹",
+            "en": "Fox-den site",
+            "ko": "여우 굴 터"
+          },
+          "desc": "落語『王子の狐』にゆかりのある境内の名所。",
+          "desc_i18n": {
+            "ja": "落語『王子の狐』にゆかりのある境内の名所。",
+            "zh": "与落语《王子的狐狸》有关的境内景点。",
+            "en": "A site associated with the rakugo story Oji no Kitsune.",
+            "ko": "라쿠고 『오지의 여우』와 관련된 경내 명소."
+          },
+          "sourceUrl": "https://kanko.city.kita.lg.jp/spot/375-2/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "額面著色鬼女図・龍図",
+          "name_i18n": {
+            "ja": "額面著色鬼女図・龍図",
+            "zh": "鬼女图绘马与龙图",
+            "en": "Demon-woman plaque and dragon painting",
+            "ko": "귀녀도 에마·용 그림"
+          },
+          "desc": "鬼女図は国認定重要美術品。絵馬の公開日は限定される。谷文晁の龍図も所蔵。",
+          "desc_i18n": {
+            "ja": "鬼女図は国認定重要美術品。絵馬の公開日は限定される。谷文晁の龍図も所蔵。",
+            "zh": "鬼女图为国家认定重要美术品，绘马限期公开，另藏谷文晁龙图。",
+            "en": "The demon-woman plaque is a nationally recognised Important Art Object with limited viewing dates; the shrine also holds a dragon painting by Tani Buncho.",
+            "ko": "귀녀도는 국가 인정 중요미술품이며 에마 공개일이 제한된다. 다니 분초의 용 그림도 소장한다."
+          },
+          "sourceUrl": "https://kanko.city.kita.lg.jp/spot/375-2/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "初午祭・凧市",
+          "name_i18n": {
+            "ja": "初午祭・凧市",
+            "zh": "初午祭与风筝集市",
+            "en": "Hatsuuma festival and kite fair",
+            "ko": "하쓰우마 축제·연 시장"
+          },
+          "desc": "江戸の火災除けの信仰を受け継ぐ行事。火防の凧を授かる参拝者でにぎわう。",
+          "desc_i18n": {
+            "ja": "江戸の火災除けの信仰を受け継ぐ行事。火防の凧を授かる参拝者でにぎわう。",
+            "zh": "延续江户防火祈愿传统，参拜者前来领取防火风筝。",
+            "en": "A tradition of seeking protection from fire through kite-shaped charms.",
+            "ko": "에도의 화재 예방 기원 전통을 이어가는 행사로 연 모양 부적을 받는 참배객이 모인다."
+          },
+          "sourceUrl": "https://kanko.city.kita.lg.jp/event/593-2/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "王子狐の行列",
+          "name_i18n": {
+            "ja": "王子狐の行列",
+            "zh": "王子狐狸行列",
+            "en": "Oji Fox Procession",
+            "ko": "오지 여우 행렬"
+          },
+          "desc": "狐の初詣伝説を題材とする現代の年越し行事。装束稲荷神社から王子稲荷神社へ向かう。",
+          "desc_i18n": {
+            "ja": "狐の初詣伝説を題材とする現代の年越し行事。装束稲荷神社から王子稲荷神社へ向かう。",
+            "zh": "以狐狸新年参拜传说为题材的现代跨年民俗活动，从装束稻荷神社前往王子稻荷神社。",
+            "en": "A modern New Year celebration inspired by fox folklore, travelling from Shozoku Inari to Oji Inari.",
+            "ko": "여우의 새해 참배 전설을 소재로 쇼조쿠 이나리 신사에서 오지 이나리 신사로 향하는 현대 연말 행사."
+          },
+          "sourceUrl": "https://kanko.city.kita.lg.jp/spot/375-2/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        }
+      ]
     },
     {
       "name": "堀切菖蒲園",
