@@ -25176,19 +25176,18 @@
     {
       "name": "国立印刷局 東京工場",
       "coord": [
-        35.748087,
-        139.742155
+        35.747524,
+        139.742893
       ],
-      "dist": "西ケ原駅より徒歩1分",
-      "desc": "国立印刷局の東京工場で、お札の印刷風景を見学できる。裁断前の大判のまま刷られた紙幣は圧巻。事前予約制。",
+      "dist": "西ケ原駅1番出口 徒歩1分／JR上中里駅 徒歩10分（公式案内）",
+      "desc": "北区西ケ原にある国立印刷局の製造施設。2014年4月に虎の門工場と滝野川工場を再編して東京工場が発足した。日本銀行券、収入印紙などの製造を担う。\n\n予約制の工場見学では、国立印刷局の業務紹介、紙幣の製造現場の見学、展示室での学習を通じて、お札の役割や偽造防止技術を学べる。製造設備の稼働状況は生産の都合により異なる。\n\n見学は約90分、無料。個人・団体とも事前予約が必要で、案内は日本語のみ。一般の博物館のような自由入場はできない。",
       "tags": [
         "all",
         "history",
         "play"
       ],
-      "image": "../images/観光地/国立印刷局 東京工場.jpg",
       "bestTime": "昼",
-      "hours": "見学は火・木曜10:00／13:40～（要事前予約）",
+      "hours": "火・木曜 10:00／13:40（約90分、祝日・年末年始・臨時中止日を除く、要予約）",
       "fee": "見学無料（要予約）",
       "name_i18n": {
         "ja": "国立印刷局 東京工場",
@@ -25197,16 +25196,16 @@
         "ko": "국립인쇄국 도쿄 공장"
       },
       "desc_i18n": {
-        "ja": "国立印刷局の東京工場で、お札の印刷風景を見学できる。裁断前の大判のまま刷られた紙幣は圧巻。事前予約制。",
-        "zh": "在国立印刷局东京工厂可参观纸币印刷场景。未裁切的大版纸币震撼人心，需事前预约。",
-        "en": "Tour the Tokyo Factory of the National Printing Bureau to watch banknotes being printed; the uncut sheets of bills are stunning. Reservation required.",
-        "ko": "국립인쇄국 도쿄 공장에서 지폐 인쇄 풍경을 견학. 재단 전 대형 지폐가 압권. 사전 예약제."
+        "ja": "北区西ケ原にある国立印刷局の製造施設。2014年4月に虎の門工場と滝野川工場を再編して東京工場が発足した。日本銀行券、収入印紙などの製造を担う。\n\n予約制の工場見学では、国立印刷局の業務紹介、紙幣の製造現場の見学、展示室での学習を通じて、お札の役割や偽造防止技術を学べる。製造設備の稼働状況は生産の都合により異なる。\n\n見学は約90分、無料。個人・団体とも事前予約が必要で、案内は日本語のみ。一般の博物館のような自由入場はできない。",
+        "zh": "位于北区西原的国立印刷局生产设施。2014年4月，虎之门工厂和泷野川工厂重组成立东京工厂，负责制造日本银行券、收入印纸等产品。\n\n预约参观包含机构职能介绍、纸币生产现场观览和展厅学习，可了解纸币的作用与防伪技术。生产设备是否运转取决于当日生产安排。\n\n全程约90分钟，免费。个人和团体均需事先预约，仅提供日语讲解，不可像普通博物馆一样自由入场。",
+        "en": "The National Printing Bureau's production facility in Nishigahara, Kita City, was formed in April 2014 by reorganizing the Toranomon and Takinogawa plants. It produces Bank of Japan notes, revenue stamps and other printed securities.\n\nReserved tours introduce the bureau's work, offer a view of banknote production and explain currency and anti-counterfeiting technology through exhibits. Machinery may be stopped depending on production schedules.\n\nThe free guided tour lasts about 90 minutes. Advance booking is required for individuals and groups, and the tour is conducted only in Japanese. Walk-in admission is unavailable.",
+        "ko": "기타구 니시가하라에 위치한 국립인쇄국 생산 시설이다. 2014년 4월 도라노몬 공장과 다키노가와 공장을 재편하여 도쿄 공장이 출범했다. 일본은행권과 수입인지 등을 제조한다.\n\n예약제 견학은 국립인쇄국 업무 소개, 지폐 생산 현장 관람, 전시실 학습으로 구성되며 지폐의 역할과 위조 방지 기술을 배울 수 있다. 생산 일정에 따라 기계가 가동되지 않을 수 있다.\n\n견학은 무료이며 약 90분 소요된다. 개인과 단체 모두 사전 예약이 필요하고 일본어로만 안내한다. 자유 입장은 불가능하다."
       },
       "hours_i18n": {
-        "ja": "見学は火・木曜10:00／13:40～（要事前予約）",
-        "zh": "参观周二、周四10:00/13:40起（需预约）",
-        "en": "Tours Tue/Thu 10:00 & 13:40 (book ahead)",
-        "ko": "견학 화·목 10:00/13:40~ (사전 예약)"
+        "ja": "火・木曜 10:00／13:40（約90分、祝日・年末年始・臨時中止日を除く、要予約）",
+        "zh": "周二、周四10:00／13:40（约90分钟；节假日、年末年初及临时取消日除外；需预约）",
+        "en": "Tue/Thu 10:00 or 13:40 (about 90 min; excluding holidays, year-end/New Year and cancellations; reservation required)",
+        "ko": "화·목 10:00 또는 13:40(약 90분, 공휴일·연말연시·임시 취소일 제외, 예약 필수)"
       },
       "fee_i18n": {
         "ja": "見学無料（要予約）",
@@ -25223,32 +25222,142 @@
       "address": "東京都北区西ケ原2-3-15",
       "tourismType": "spot",
       "tips": [
-        "事前電話予約と書類提出が必要",
-        "大きな印刷機でお札が刷られる様子は迫力",
-        "偽造防止技術も学べる"
+        "希望月の2か月前の初営業日9:00から見学日の2週間前までインターネット予約を受け付ける。全員の氏名・年齢・住所を登録。各回40人まで、空き状況による。",
+        "原則小学生以上。中学生以下は原則保護者・教師同伴。高校生以上は指定の身分証明書原本を持参し、予約確認メールを提示する。",
+        "開始10～20分前に来場。見学案内は日本語のみで、途中退場はできない。撮影・録音は許可された場所に限る。",
+        "東京メトロ南北線西ケ原駅1番出口から徒歩1分、JR京浜東北線上中里駅から徒歩10分。来場時は公式の入場案内に従う。",
+        "見学問い合わせ：03-5567-1102（平日9:00～12:00、13:00～16:00）。階段の利用が難しい場合は予約時に相談。臨時中止や空き状況は予約案内で確認。"
       ],
       "tips_i18n": {
         "ja": [
-          "事前電話予約と書類提出が必要",
-          "大きな印刷機でお札が刷られる様子は迫力",
-          "偽造防止技術も学べる"
+          "希望月の2か月前の初営業日9:00から見学日の2週間前までインターネット予約を受け付ける。全員の氏名・年齢・住所を登録。各回40人まで、空き状況による。",
+          "原則小学生以上。中学生以下は原則保護者・教師同伴。高校生以上は指定の身分証明書原本を持参し、予約確認メールを提示する。",
+          "開始10～20分前に来場。見学案内は日本語のみで、途中退場はできない。撮影・録音は許可された場所に限る。",
+          "東京メトロ南北線西ケ原駅1番出口から徒歩1分、JR京浜東北線上中里駅から徒歩10分。来場時は公式の入場案内に従う。",
+          "見学問い合わせ：03-5567-1102（平日9:00～12:00、13:00～16:00）。階段の利用が難しい場合は予約時に相談。臨時中止や空き状況は予約案内で確認。"
         ],
         "zh": [
-          "需事前电话预约并提交材料",
-          "大型印刷机印钞场面震撼",
-          "还可了解防伪技术"
+          "网上预约从参观月份前两个月的首个工作日9:00起至参观日前两周；登记所有参观者姓名、年龄、地址，每场最多40人，视余位而定。",
+          "原则上小学及以上；初中生及以下原则上由监护人或教师陪同。高中生及以上携带指定身份证件原件，并出示预约确认邮件。",
+          "提前10–20分钟到场；仅提供日语讲解，不可中途退出。仅在允许的区域拍照或录音。",
+          "东京地铁南北线西原站1号出口步行1分钟，JR京滨东北线上中里站步行10分钟；请遵照官方入场指引。",
+          "参观咨询：03-5567-1102（工作日9:00–12:00、13:00–16:00）。上下楼梯困难者请在预约时咨询；临时取消及余位以预约公告为准。"
         ],
         "en": [
-          "Phone booking and paperwork required",
-          "Huge presses printing bills are impressive",
-          "Learn anti-counterfeiting tech too"
+          "Online booking opens at 09:00 on the first business day of the month two months before the visit and closes two weeks before the visit. Register each visitor's name, age and address; up to 40 per session, subject to availability.",
+          "Generally for elementary-school age and above; junior-high pupils and younger normally need a guardian or teacher. High-school age and older must bring an accepted original ID and present booking confirmation.",
+          "Arrive 10–20 minutes before the tour. Japanese-only guidance; no early departure. Photography and recording are limited to permitted areas.",
+          "One minute on foot from Tokyo Metro Nishigahara Exit 1 or ten minutes from JR Kaminakazato. Follow official visitor admission instructions.",
+          "Tour enquiries: 03-5567-1102 (weekdays 09:00–12:00 and 13:00–16:00). Discuss stair-access difficulties when booking. Check notices for cancellations and availability."
         ],
         "ko": [
-          "사전 전화 예약·서류 제출 필요",
-          "대형 인쇄기가 지폐 찍는 모습이 장관",
-          "위조 방지 기술도 학습 가능"
+          "견학 희망 월의 두 달 전 첫 영업일 9시부터 견학일 2주 전까지 온라인 예약. 전원 성명·나이·주소 등록, 회당 최대 40명(잔여석에 따름).",
+          "원칙적으로 초등학생 이상. 중학생 이하는 원칙적으로 보호자 또는 교사 동반. 고등학생 이상은 지정 신분증 원본과 예약 확인 메일을 제시한다.",
+          "시작 10~20분 전 도착. 일본어 안내만 제공하며 중도 퇴장 불가. 촬영·녹음은 허가된 장소에서만 가능하다.",
+          "도쿄메트로 난보쿠선 니시가하라역 1번 출구 도보 1분, JR 게이힌토호쿠선 가미나카자토역 도보 10분. 공식 입장 안내에 따른다.",
+          "견학 문의 03-5567-1102(평일 9:00~12:00, 13:00~16:00). 계단 이용이 어려우면 예약 시 상담. 임시 취소 및 잔여석은 예약 안내 확인."
         ]
-      }
+      },
+      "highlights": [
+        {
+          "name": "東京工場の沿革",
+          "name_i18n": {
+            "ja": "東京工場の沿革",
+            "zh": "东京工厂沿革",
+            "en": "History of the Tokyo Factory",
+            "ko": "도쿄 공장의 연혁"
+          },
+          "desc": "2014年に虎の門工場と滝野川工場を再編。現在の東京工場の成り立ちを知る。",
+          "desc_i18n": {
+            "ja": "2014年に虎の門工場と滝野川工場を再編。現在の東京工場の成り立ちを知る。",
+            "zh": "2014年由虎之门工厂与泷野川工厂重组成立，了解现今东京工厂的由来。",
+            "en": "Learn how the Tokyo Factory was established in 2014 through the reorganization of two plants.",
+            "ko": "2014년 두 공장 재편으로 출범한 도쿄 공장의 연혁을 알아본다."
+          },
+          "sourceUrl": "https://www.npb.go.jp/guide/enkaku.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "国立印刷局の業務紹介",
+          "name_i18n": {
+            "ja": "国立印刷局の業務紹介",
+            "zh": "国立印刷局职能介绍",
+            "en": "Introduction to the Bureau",
+            "ko": "국립인쇄국 업무 소개"
+          },
+          "desc": "映像を通じて国立印刷局の仕事と紙幣の役割を学ぶ（約30分）。",
+          "desc_i18n": {
+            "ja": "映像を通じて国立印刷局の仕事と紙幣の役割を学ぶ（約30分）。",
+            "zh": "通过影像了解印刷局的职能与纸币的作用（约30分钟）。",
+            "en": "A video introduces the bureau's work and the role of currency (about 30 min).",
+            "ko": "영상으로 국립인쇄국 업무와 지폐의 역할을 배운다(약 30분)."
+          },
+          "sourceUrl": "https://www.npb.go.jp/event/kengaku/tokyo.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "お札の製造現場",
+          "name_i18n": {
+            "ja": "お札の製造現場",
+            "zh": "纸币生产现场",
+            "en": "Banknote production",
+            "ko": "지폐 생산 현장"
+          },
+          "desc": "見学コースから紙幣の印刷作業を観覧する（約20分）。生産状況により機械が停止している場合もある。",
+          "desc_i18n": {
+            "ja": "見学コースから紙幣の印刷作業を観覧する（約20分）。生産状況により機械が停止している場合もある。",
+            "zh": "在公开参观路线观览纸币印刷作业（约20分钟）；设备可能因生产安排停运。",
+            "en": "Observe banknote printing on the public tour (about 20 min); equipment may not be running.",
+            "ko": "공개 견학 코스에서 지폐 인쇄 작업을 관람한다(약 20분). 기계가 정지해 있을 수 있다."
+          },
+          "sourceUrl": "https://www.npb.go.jp/event/kengaku/tokyo.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "偽造防止技術の展示",
+          "name_i18n": {
+            "ja": "偽造防止技術の展示",
+            "zh": "防伪技术展示",
+            "en": "Anti-counterfeiting exhibits",
+            "ko": "위조 방지 기술 전시"
+          },
+          "desc": "展示パネルや体験装置で紙幣の製造工程と偽造防止の仕組みを学ぶ。",
+          "desc_i18n": {
+            "ja": "展示パネルや体験装置で紙幣の製造工程と偽造防止の仕組みを学ぶ。",
+            "zh": "通过展板与体验装置学习纸币制造流程和防伪原理。",
+            "en": "Panels and interactive exhibits explain banknote manufacture and anti-counterfeiting features.",
+            "ko": "전시 패널과 체험 장치로 지폐 제조 과정과 위조 방지 원리를 배운다."
+          },
+          "sourceUrl": "https://www.npb.go.jp/event/kengaku/tokyo.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "name": "1億円の重さ体験",
+          "name_i18n": {
+            "ja": "1億円の重さ体験",
+            "zh": "一亿日元重量体验",
+            "en": "Weight of 100 million yen",
+            "ko": "1억 엔 무게 체험"
+          },
+          "desc": "展示室で1億円相当の重さを体験し、指定されたコーナーで記念撮影ができる。",
+          "desc_i18n": {
+            "ja": "展示室で1億円相当の重さを体験し、指定されたコーナーで記念撮影ができる。",
+            "zh": "在展厅体验相当于一亿日元纸币的重量，并在指定区域拍摄纪念照片。",
+            "en": "Experience the weight equivalent to 100 million yen in banknotes and take a commemorative photo in the designated area.",
+            "ko": "전시실에서 1억 엔 상당의 무게를 체험하고 지정 코너에서 기념사진을 찍을 수 있다."
+          },
+          "sourceUrl": "https://www.npb.go.jp/event/kengaku/tokyo.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        }
+      ],
+      "sourceUrl": "https://www.npb.go.jp/event/kengaku/tokyo.html",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-16"
     },
     {
       "name": "旧岩淵水門（赤水門）",
