@@ -58,8 +58,13 @@ test('观光图片引用存在，寺院照片与地点身份一致', () => {
     assert.ok(spot.imageSource.includes(author) && spot.imageSource.includes(license), name);
   }
   const park = find('千住スポーツ公園');
-  assert.deepEqual([park.hours_i18n.zh, park.hours_i18n.en, park.hours_i18n.ko], ['全天开放', 'Open 24 hours', '24시간 개방']);
-  assert.deepEqual([park.fee_i18n.zh, park.fee_i18n.en, park.fee_i18n.ko], ['免费', 'Free', '무료']);
+  assert.deepEqual([park.hours_i18n.zh, park.hours_i18n.en, park.hours_i18n.ko], ["09:00–21:00（各设施及季节不同）；每月第三个周一（遇节假日则次日）、12月29日至1月3日休馆","09:00–21:00 (varies by facility and season); closed third Monday (next day if a holiday) and Dec 29–Jan 3","09:00~21:00(시설·계절별 상이); 매월 셋째 월요일(공휴일이면 다음 날), 12월 29일~1월 3일 휴관"]);
+  assert.deepEqual([park.fee_i18n.zh, park.fee_i18n.en, park.fee_i18n.ko], ["体育设施收费（按设施及使用类别）","Sports facilities charge fees (by facility and usage type)","체육시설 유료(시설·이용 구분별)"]);
+  assert.equal(park.highlights.length, 5);
+  for (const lang of ['ja','zh','en','ko']) {
+    assert.equal(park.tips_i18n[lang].length, 5);
+    assert.ok(park.highlights.every(h => h.name_i18n[lang] && h.desc_i18n[lang] && h.hours_i18n[lang] && h.fee_i18n[lang]));
+  }
   assert.match(find('青和ばら公園').imageSource, /Nesnad.*CC BY 4\.0/);
   assert.match(find('東京スカイツリー').imageSource, /Kakidai.*CC BY-SA 3\.0/);
 });

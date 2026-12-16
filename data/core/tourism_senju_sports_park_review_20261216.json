@@ -1,0 +1,339 @@
+{
+  "base": "416872fe66ef5bb66ef86a381b12813f7ae6d338",
+  "reviewedAt": "2026-12-16",
+  "name": "千住スポーツ公園",
+  "sources": [
+    "https://www.city.adachi.tokyo.jp/sports/shisetsu/spo-sen.html",
+    "https://www.city.adachi.tokyo.jp/sports/shisetsu/koen/037.html",
+    "https://www.city.adachi.tokyo.jp/sports/shisetsu/yoyaku/okuagaishisetsuyoyaku.html",
+    "https://commons.wikimedia.org/wiki/File:Senju_Sports_Park_01.jpg",
+    "https://mapcarta.com/W185584242"
+  ],
+  "notes": [
+    "官方核实设施、收费、预约、休馆及交通。保留当前站契约、原坐标与主图许可记录；没有重新下载核对图片字节或取得可信园界。"
+  ],
+  "before": {
+    "name": "千住スポーツ公園",
+    "coord": [
+      35.7444769,
+      139.7950373
+    ],
+    "dist": "千住大橋駅から徒歩約3分",
+    "desc": "屋外テニスコートや砂地の運動場を備えたスポーツ公園。サッカーゴールもあり、気軽に体を動かせる。",
+    "tags": [
+      "all",
+      "park"
+    ],
+    "bestTime": "7:00～18:00（自由散策）",
+    "hours": "終日開放",
+    "fee": "無料",
+    "tips": [
+      "広い運動場",
+      "軽い運動に",
+      "開放感ある"
+    ],
+    "name_i18n": {
+      "ja": "千住スポーツ公園",
+      "zh": "千住体育公园",
+      "en": "Senju Sports Park",
+      "ko": "센주 스포츠 공원"
+    },
+    "desc_i18n": {
+      "ja": "屋外テニスコートや砂地の運動場を備えたスポーツ公園。サッカーゴールもあり、気軽に体を動かせる。",
+      "zh": "配备室外网球场与沙地运动场的体育公园。还有足球门，可轻松活动身体。",
+      "en": "A sports park with outdoor tennis courts and a sand playing field, plus soccer goals — an easy place to get moving.",
+      "ko": "실외 테니스 코트와 모래 운동장을 갖춘 스포츠 공원. 축구 골대도 있어 가볍게 몸을 움직일 수 있어요."
+    },
+    "hours_i18n": {
+      "ja": "終日開放",
+      "zh": "全天开放",
+      "en": "Open 24 hours",
+      "ko": "24시간 개방"
+    },
+    "fee_i18n": {
+      "ja": "無料",
+      "zh": "免费",
+      "en": "Free",
+      "ko": "무료"
+    },
+    "bestTime_i18n": {
+      "ja": "7:00～18:00",
+      "zh": "7:00～18:00",
+      "en": "7:00～18:00",
+      "ko": "7:00～18:00"
+    },
+    "tips_i18n": {
+      "ja": [
+        "広い運動場",
+        "軽い運動に",
+        "開放感ある"
+      ],
+      "zh": [
+        "宽广运动场",
+        "适合轻运动",
+        "开阔通透"
+      ],
+      "en": [
+        "Wide sports field",
+        "Light exercise",
+        "Open feeling"
+      ],
+      "ko": [
+        "넓은 운동장",
+        "가벼운 운동",
+        "시원한 개방감"
+      ]
+    },
+    "address": "東京都足立区千住緑町2-1-1",
+    "image": "../images/観光地/千住スポーツ公園.jpg",
+    "imageSource": "Higa4, CC0 1.0; resized from https://commons.wikimedia.org/wiki/File:Senju_Sports_Park_01.jpg ; https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "after": {
+    "name": "千住スポーツ公園",
+    "coord": [
+      35.7444769,
+      139.7950373
+    ],
+    "dist": "京成線 千住大橋駅から徒歩約5分",
+    "desc": "千住緑町にある足立区のスポーツ公園。地域のスポーツ活動に利用される屋内外の施設が集まっている。\n\n屋外には砂入り人工芝のテニスコート3面、少年サッカー場と200mトラックを備えた運動場がある。屋内には弓道場、相撲場兼ホール、会議室が設けられている。\n\n施設利用は有料で、施設・季節・利用区分により条件が異なる。2026年4月から現地窓口は一般予約の受付ではなく予約操作を支援する。",
+    "tags": [
+      "all",
+      "park"
+    ],
+    "bestTime": "9:00～17:00（屋外施設利用の目安）",
+    "hours": "9:00～21:00（施設・季節別）／第3月曜（祝日の場合は翌日）・12/29～1/3休館",
+    "fee": "スポーツ施設有料（施設・利用区分別）",
+    "tips": [
+      "京成線千住大橋駅から徒歩約5分。",
+      "施設ごとの予約・利用条件を確認。現地窓口は一般予約の操作を支援する。",
+      "弓道の個人利用には有段者などの条件がある。",
+      "有料駐車場12台、30分100円。",
+      "第3月曜日（祝日の場合は翌日）・年末年始は休館。"
+    ],
+    "name_i18n": {
+      "ja": "千住スポーツ公園",
+      "zh": "千住体育公园",
+      "en": "Senju Sports Park",
+      "ko": "센주 스포츠 공원"
+    },
+    "desc_i18n": {
+      "ja": "千住緑町にある足立区のスポーツ公園。地域のスポーツ活動に利用される屋内外の施設が集まっている。\n\n屋外には砂入り人工芝のテニスコート3面、少年サッカー場と200mトラックを備えた運動場がある。屋内には弓道場、相撲場兼ホール、会議室が設けられている。\n\n施設利用は有料で、施設・季節・利用区分により条件が異なる。2026年4月から現地窓口は一般予約の受付ではなく予約操作を支援する。",
+      "zh": "位于千住绿町的足立区体育公园，集中设置供居民开展体育活动的室内外设施。\n\n室外有三面填砂人工草坪网球场，以及设少年足球场和200米跑道的运动场。室内设弓道场、相扑场兼多功能厅及会议室。\n\n体育设施收费，具体条件随设施、季节及使用类别而异。自2026年4月起现场窗口不再直接受理一般预约，改为协助预约操作。",
+      "en": "A municipal sports park in Senju Midoricho, Adachi, with indoor and outdoor facilities for local sporting activities.\n\nIt has three sand-filled artificial-turf tennis courts, a sports ground with a youth football pitch and a 200-metre track, an indoor kyudo range, a sumo and multipurpose hall, and a meeting room.\n\nSports facilities charge usage fees; conditions vary by facility, season and usage type. Since April 2026 the counter assists with general reservations rather than accepting them directly.",
+      "ko": "센주미도리초의 아다치구 체육공원으로 주민의 스포츠 활동을 위한 실내외 시설을 갖추고 있다.\n\n모래를 채운 인조잔디 테니스 코트 3면과 유소년 축구장 및 200m 트랙이 있는 운동장, 궁도장, 스모장 겸 다목적 홀, 회의실이 있다.\n\n체육시설은 유료이며 시설·계절·이용 구분에 따라 조건이 다르다. 2026년 4월부터 현장 창구는 일반 예약을 직접 접수하지 않고 예약 조작을 지원한다."
+    },
+    "hours_i18n": {
+      "ja": "9:00～21:00（施設・季節別）／第3月曜（祝日の場合は翌日）・12/29～1/3休館",
+      "zh": "09:00–21:00（各设施及季节不同）；每月第三个周一（遇节假日则次日）、12月29日至1月3日休馆",
+      "en": "09:00–21:00 (varies by facility and season); closed third Monday (next day if a holiday) and Dec 29–Jan 3",
+      "ko": "09:00~21:00(시설·계절별 상이); 매월 셋째 월요일(공휴일이면 다음 날), 12월 29일~1월 3일 휴관"
+    },
+    "fee_i18n": {
+      "ja": "スポーツ施設有料（施設・利用区分別）",
+      "zh": "体育设施收费（按设施及使用类别）",
+      "en": "Sports facilities charge fees (by facility and usage type)",
+      "ko": "체육시설 유료(시설·이용 구분별)"
+    },
+    "bestTime_i18n": {
+      "ja": "9:00～17:00（屋外施設利用の目安）",
+      "zh": "09:00–17:00（室外设施使用参考）",
+      "en": "09:00–17:00 (general outdoor facility hours)",
+      "ko": "09:00~17:00(야외시설 이용 참고)"
+    },
+    "tips_i18n": {
+      "ja": [
+        "京成線千住大橋駅から徒歩約5分。",
+        "施設ごとの予約・利用条件を確認。現地窓口は一般予約の操作を支援する。",
+        "弓道の個人利用には有段者などの条件がある。",
+        "有料駐車場12台、30分100円。",
+        "第3月曜日（祝日の場合は翌日）・年末年始は休館。"
+      ],
+      "zh": [
+        "京成线千住大桥站步行约5分钟。",
+        "请确认各设施的预约及使用条件，现场窗口提供一般预约操作协助。",
+        "个人弓道使用有段位等条件。",
+        "收费停车位12个，每30分钟100日元。",
+        "每月第三个周一（遇节假日则次日）及年末年初休馆。"
+      ],
+      "en": [
+        "About five minutes on foot from Keisei Senju Ohashi Station.",
+        "Check facility booking and eligibility conditions; the counter assists with general reservations.",
+        "Individual kyudo use has eligibility requirements including grade qualifications.",
+        "12 paid parking spaces, ¥100 per 30 minutes.",
+        "Closed on the third Monday (next day if a holiday) and over the New Year period."
+      ],
+      "ko": [
+        "게이세이 센주오하시역에서 도보 약 5분.",
+        "시설별 예약 및 이용 조건을 확인하고 현장 창구에서 일반 예약 조작을 지원받을 수 있다.",
+        "개인 궁도 이용에는 유단자 등 자격 조건이 있다.",
+        "유료 주차장 12대, 30분당 100엔.",
+        "매월 셋째 월요일(공휴일이면 다음 날) 및 연말연시 휴관."
+      ]
+    },
+    "address": "東京都足立区千住緑町2-1-1",
+    "image": "../images/観光地/千住スポーツ公園.jpg",
+    "imageSource": "Higa4, CC0 1.0; resized from https://commons.wikimedia.org/wiki/File:Senju_Sports_Park_01.jpg ; https://creativecommons.org/publicdomain/zero/1.0/",
+    "highlights": [
+      {
+        "name": "テニスコート",
+        "name_i18n": {
+          "ja": "テニスコート",
+          "zh": "网球场",
+          "en": "Tennis courts",
+          "ko": "테니스 코트"
+        },
+        "desc": "砂入り人工芝3面、夜間照明あり。",
+        "desc_i18n": {
+          "ja": "砂入り人工芝3面、夜間照明あり。",
+          "zh": "三面填砂人工草坪，配夜间照明。",
+          "en": "Three sand-filled artificial-turf courts with floodlights.",
+          "ko": "모래를 채운 인조잔디 3면, 야간 조명 있음."
+        },
+        "hours": "9:00～17:00（3～11月は21:00まで）",
+        "hours_i18n": {
+          "ja": "9:00～17:00（3～11月は21:00まで）",
+          "zh": "09:00–17:00（3–11月延至21:00）",
+          "en": "09:00–17:00 (until 21:00 Mar–Nov)",
+          "ko": "09:00~17:00(3~11월은 21:00까지)"
+        },
+        "fee": "1面1時間600円、照明200円追加",
+        "fee_i18n": {
+          "ja": "1面1時間600円、照明200円追加",
+          "zh": "每面每小时600日元，照明另加200日元",
+          "en": "¥600 per court/hour; floodlights +¥200",
+          "ko": "1면 시간당 600엔, 조명 200엔 추가"
+        },
+        "sourceType": "official",
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/sports/shisetsu/spo-sen.html"
+      },
+      {
+        "name": "運動場",
+        "name_i18n": {
+          "ja": "運動場",
+          "zh": "运动场",
+          "en": "Sports ground",
+          "ko": "운동장"
+        },
+        "desc": "少年サッカー場1面と200mトラック。",
+        "desc_i18n": {
+          "ja": "少年サッカー場1面と200mトラック。",
+          "zh": "一面少年足球场及200米跑道。",
+          "en": "A youth football pitch and 200-metre track.",
+          "ko": "유소년 축구장 1면과 200m 트랙."
+        },
+        "hours": "9:00～17:00",
+        "hours_i18n": {
+          "ja": "9:00～17:00",
+          "zh": "09:00–17:00",
+          "en": "09:00–17:00",
+          "ko": "09:00~17:00"
+        },
+        "fee": "1面2時間1,500円",
+        "fee_i18n": {
+          "ja": "1面2時間1,500円",
+          "zh": "每面2小时1,500日元",
+          "en": "¥1,500 per pitch/2 hours",
+          "ko": "1면 2시간 1,500엔"
+        },
+        "sourceType": "official",
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/sports/shisetsu/spo-sen.html"
+      },
+      {
+        "name": "弓道場",
+        "name_i18n": {
+          "ja": "弓道場",
+          "zh": "弓道场",
+          "en": "Kyudo range",
+          "ko": "궁도장"
+        },
+        "desc": "6射・28m。個人利用には資格条件がある。",
+        "desc_i18n": {
+          "ja": "6射・28m。個人利用には資格条件がある。",
+          "zh": "六个射位，射距28米；个人使用有资格条件。",
+          "en": "Six shooting positions at 28 metres; eligibility conditions apply to individual use.",
+          "ko": "6개 사대, 28m 거리. 개인 이용 자격 조건 있음."
+        },
+        "hours": "9:00～21:00",
+        "hours_i18n": {
+          "ja": "9:00～21:00",
+          "zh": "09:00–21:00",
+          "en": "09:00–21:00",
+          "ko": "09:00~21:00"
+        },
+        "fee": "個人大人550円（条件あり）、団体別料金",
+        "fee_i18n": {
+          "ja": "個人大人550円（条件あり）、団体別料金",
+          "zh": "成人个人550日元（有条件），团体另计",
+          "en": "Individual adult ¥550 (conditions apply); separate group fees",
+          "ko": "개인 성인 550엔(조건 있음), 단체 별도 요금"
+        },
+        "sourceType": "official",
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/sports/shisetsu/spo-sen.html"
+      },
+      {
+        "name": "相撲場兼ホール",
+        "name_i18n": {
+          "ja": "相撲場兼ホール",
+          "zh": "相扑场兼多功能厅",
+          "en": "Sumo and multipurpose hall",
+          "ko": "스모장 겸 다목적 홀"
+        },
+        "desc": "団体利用の屋内施設。",
+        "desc_i18n": {
+          "ja": "団体利用の屋内施設。",
+          "zh": "供团体使用的室内设施。",
+          "en": "Indoor facility for group use.",
+          "ko": "단체 이용 실내 시설."
+        },
+        "hours": "9:00～21:00",
+        "hours_i18n": {
+          "ja": "9:00～21:00",
+          "zh": "09:00–21:00",
+          "en": "09:00–21:00",
+          "ko": "09:00~21:00"
+        },
+        "fee": "1,400～2,000円/区分",
+        "fee_i18n": {
+          "ja": "1,400～2,000円/区分",
+          "zh": "每时段1,400–2,000日元",
+          "en": "¥1,400–2,000 per session",
+          "ko": "시간대별 1,400~2,000엔"
+        },
+        "sourceType": "official",
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/sports/shisetsu/spo-sen.html"
+      },
+      {
+        "name": "会議室",
+        "name_i18n": {
+          "ja": "会議室",
+          "zh": "会议室",
+          "en": "Meeting room",
+          "ko": "회의실"
+        },
+        "desc": "会議などに利用できる屋内施設。",
+        "desc_i18n": {
+          "ja": "会議などに利用できる屋内施設。",
+          "zh": "可用于会议等活动的室内设施。",
+          "en": "Indoor space for meetings and related activities.",
+          "ko": "회의 등에 사용할 수 있는 실내 시설."
+        },
+        "hours": "9:00～21:00",
+        "hours_i18n": {
+          "ja": "9:00～21:00",
+          "zh": "09:00–21:00",
+          "en": "09:00–21:00",
+          "ko": "09:00~21:00"
+        },
+        "fee": "1時間500円",
+        "fee_i18n": {
+          "ja": "1時間500円",
+          "zh": "每小时500日元",
+          "en": "¥500 per hour",
+          "ko": "시간당 500엔"
+        },
+        "sourceType": "official",
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/sports/shisetsu/spo-sen.html"
+      }
+    ]
+  }
+}
