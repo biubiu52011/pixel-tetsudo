@@ -38224,15 +38224,14 @@
         35.73442755513863,
         139.7996667092859
       ],
-      "dist": "南千住駅 徒歩1分",
-      "desc": "南千住駅前の高架下にある全天候型スケートボードパーク。初心者向けの体験レッスンも開かれ、年齢や国籍を超えて交流できる。",
+      "dist": "日比谷線南千住駅から徒歩約1分",
+      "desc": "2024年に東京メトロが南千住駅近くの日比谷線高架下に開設した会員制スケートボードパーク。約300㎡の敷地に高さの異なる3台のミニランプとフラットスペースを備える。\n\n初心者体験会では用具の装着や基本動作を学び、スクールではレベルに応じて練習する。フリー滑走は予約制の無人営業で、スクール開催時は利用エリアが制限される。\n\n屋根・壁のない屋外施設で、悪天候時は滑走を中止する場合がある。",
       "tags": [
         "all",
         "play"
       ],
-      "image": "../images/観光地/スケボーパーク＆スケボースクール「RAMP ZERO」.jpg",
-      "hours": "詳細はRAMP ZERO HP参照／不定休",
-      "fee": "フリー滑走 1日 1,200円〜／レッスン 3,500円〜",
+      "hours": "フリー滑走 6:00～23:00（年中無休）／スクールは時間割制",
+      "fee": "フリー滑走1日 月～金1,200円・土日1,500円／一般レッスン1回3,500円（税込）",
       "name_i18n": {
         "ja": "RAMP ZERO",
         "zh": "RAMP ZERO",
@@ -38240,24 +38239,145 @@
         "ko": "램프 제로"
       },
       "desc_i18n": {
-        "ja": "南千住駅前の高架下にある全天候型スケートボードパーク。初心者向けの体験レッスンも開かれ、年齢や国籍を超えて交流できる。",
-        "zh": "南千住站前高架桥下的全天候滑板公园。开设面向初学者的体验课程，跨越年龄与国籍的交流场所。",
-        "en": "An all-weather skateboard park under the tracks near Minami-Senju, with beginner lessons — a place to connect across ages and nationalities.",
-        "ko": "미나미센주역 앞 고가 아래 있는 전천후 스케이트보드 파크. 초보자용 체험 레슨도 열리며 나이와 국적을 넘어 교류할 수 있어요."
+        "ja": "2024年に東京メトロが南千住駅近くの日比谷線高架下に開設した会員制スケートボードパーク。約300㎡の敷地に高さの異なる3台のミニランプとフラットスペースを備える。\n\n初心者体験会では用具の装着や基本動作を学び、スクールではレベルに応じて練習する。フリー滑走は予約制の無人営業で、スクール開催時は利用エリアが制限される。\n\n屋根・壁のない屋外施設で、悪天候時は滑走を中止する場合がある。",
+        "zh": "东京Metro于2024年在南千住站附近的日比谷线高架下开设的会员制滑板场。约300平方米的场地设有三座不同高度的迷你坡道及平地练习区。\n\n初学者体验课教授护具穿戴与基本动作，正式课程按水平练习。自由滑行为预约制无人运营，课程举行时部分区域受限。\n\n场地为无屋顶及墙壁的室外设施，恶劣天气可能停止滑行。",
+        "en": "A members-only skatepark opened by Tokyo Metro in 2024 beneath the Hibiya Line viaduct near Minami-Senju Station. Its roughly 300-square-metre grounds have three mini ramps of different heights and a flat practice area.\n\nBeginner sessions teach protective equipment and basic movements; lessons are arranged by skill level. Independent skating is self-service and requires a reservation, with areas restricted during lessons.\n\nThe outdoor facility has no roof or walls; skating may be suspended in adverse weather.",
+        "ko": "2024년 도쿄메트로가 미나미센주역 인근 히비야선 고가 아래 개설한 회원제 스케이트보드 파크이다. 약 300㎡에 높이가 다른 미니 램프 3개와 평지 연습 공간이 있다.\n\n초보자 체험회에서는 보호 장비 착용과 기본 동작을 배우며 강습은 수준에 따라 진행된다. 자유 활주는 예약제 무인 운영이며 강습 시간에는 일부 구역 이용이 제한된다.\n\n지붕과 벽이 없는 야외 시설로 악천후에는 활주를 중단할 수 있다."
       },
       "hours_i18n": {
-        "ja": "詳細はRAMP ZERO HP参照／不定休",
-        "zh": "详见RAMP ZERO官网／不定期休息",
-        "en": "See the RAMP ZERO website / Irregular holidays",
-        "ko": "자세한 내용은 RAMP ZERO 공식 사이트 참조 / 부정기 휴무"
+        "ja": "フリー滑走 6:00～23:00（年中無休）／スクールは時間割制",
+        "zh": "自由滑行 06:00–23:00（全年营业）；课程按时间表",
+        "en": "Independent skating 06:00–23:00 daily; lessons by timetable",
+        "ko": "자유 활주 06:00~23:00(연중무휴); 강습은 시간표에 따름"
       },
       "fee_i18n": {
-        "ja": "フリー滑走 1日 1,200円〜／レッスン 3,500円〜",
-        "zh": "自由滑 一日1200日元起/课程3500日元起",
-        "en": "Free skate day from 1,200 JPY / Lesson from 3,500 JPY",
-        "ko": "프리스케이트 1일 1,200엔~ / 레슨 3,500엔~"
+        "ja": "フリー滑走1日 月～金1,200円・土日1,500円／一般レッスン1回3,500円（税込）",
+        "zh": "自由滑行日票周一至周五1,200日元、周六周日1,500日元；普通课程每次3,500日元（含税）",
+        "en": "Day pass ¥1,200 Mon–Fri, ¥1,500 Sat–Sun; standard lesson ¥3,500 (tax included)",
+        "ko": "자유 활주 1일 월~금 1,200엔·토일 1,500엔; 일반 강습 1회 3,500엔(세금 포함)"
       },
-      "address": "東京都荒川区南千住4-2-3"
+      "address": "東京都荒川区南千住4-2-3",
+      "menu": [
+        {
+          "item": "フリー滑走1日（月～金）",
+          "kind": "experience",
+          "price": "1,200円",
+          "sourceUrl": "https://www.ramp0.jp/skateboarding/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "item": "フリー滑走1日（土日）",
+          "kind": "experience",
+          "price": "1,500円",
+          "sourceUrl": "https://www.ramp0.jp/skateboarding/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "item": "初心者体験会",
+          "kind": "experience",
+          "price": "2,000円",
+          "sourceUrl": "https://www.ramp0.jp/school/beginner/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "item": "一般会員レッスン（1回）",
+          "kind": "experience",
+          "price": "3,500円",
+          "sourceUrl": "https://www.ramp0.jp/school/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "item": "月謝制スクール（月3回）",
+          "kind": "experience",
+          "price": "9,900円",
+          "sourceUrl": "https://www.ramp0.jp/school/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        }
+      ],
+      "menu_i18n": [
+        {
+          "ja": "フリー滑走1日（月～金）",
+          "zh": "自由滑行日票（周一至周五）",
+          "en": "Day pass (Mon–Fri)",
+          "ko": "자유 활주 1일권(월~금)"
+        },
+        {
+          "ja": "フリー滑走1日（土日）",
+          "zh": "自由滑行日票（周六、周日）",
+          "en": "Day pass (Sat–Sun)",
+          "ko": "자유 활주 1일권(토·일)"
+        },
+        {
+          "ja": "初心者体験会",
+          "zh": "初学者体验课",
+          "en": "Beginner session",
+          "ko": "초보자 체험회"
+        },
+        {
+          "ja": "一般会員レッスン（1回）",
+          "zh": "普通会员课程（单次）",
+          "en": "Standard member lesson (one session)",
+          "ko": "일반 회원 강습(1회)"
+        },
+        {
+          "ja": "月謝制スクール（月3回）",
+          "zh": "月费课程（每月3次）",
+          "en": "Monthly school plan (3 lessons)",
+          "ko": "월회비 강습(월 3회)"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "利用には無料の会員登録と予約が必要。5歳以上が対象で、18歳未満は保護者等の同意が必要。",
+          "i18n": {
+            "ja": "利用には無料の会員登録と予約が必要。5歳以上が対象で、18歳未満は保護者等の同意が必要。",
+            "zh": "使用需免费注册会员并预约；5岁以上可参加，未满18岁需监护人同意。",
+            "en": "Free registration and booking required; ages 5 and above, guardian consent for under-18s.",
+            "ko": "무료 회원 등록과 예약이 필요하다. 5세 이상 이용 가능하며 18세 미만은 보호자 동의가 필요하다."
+          }
+        },
+        {
+          "text": "フリー滑走は開始1時間前までに予約・キャンセル。予約終了時刻までに退場。年末年始等は特別料金の場合がある。",
+          "i18n": {
+            "ja": "フリー滑走は開始1時間前までに予約・キャンセル。予約終了時刻までに退場。年末年始等は特別料金の場合がある。",
+            "zh": "自由滑行须提前1小时预约或取消，并在预约结束前离场；年末年初等可能采用特别价格。",
+            "en": "Book or cancel independent skating at least one hour before start; leave by booked end time. Special holiday pricing may apply.",
+            "ko": "자유 활주는 시작 1시간 전까지 예약·취소하며 예약 종료 시각까지 퇴장한다. 연말연시에는 특별 요금이 적용될 수 있다."
+          }
+        },
+        {
+          "text": "12歳以下はヘルメット・プロテクター必須。13歳以上も着用推奨。フリー滑走は用具レンタルなし。初心者体験会は無料レンタルあり。",
+          "i18n": {
+            "ja": "12歳以下はヘルメット・プロテクター必須。13歳以上も着用推奨。フリー滑走は用具レンタルなし。初心者体験会は無料レンタルあり。",
+            "zh": "12岁及以下必须佩戴头盔及护具，13岁以上也建议佩戴。自由滑行无租借服务，初学者体验课可免费借用装备。",
+            "en": "Helmets and pads mandatory for ages 12 and under and recommended for older skaters. No rentals for independent skating; free equipment loans for beginner sessions.",
+            "ko": "12세 이하는 헬멧과 보호대 필수, 13세 이상도 착용 권장. 자유 활주는 장비 대여가 없으며 초보자 체험회에서는 무료 대여가 가능하다."
+          }
+        },
+        {
+          "text": "雨・強風などで滑走面が安全でない場合は中止する。施設内にトイレ、更衣室、ロッカーはない。",
+          "i18n": {
+            "ja": "雨・強風などで滑走面が安全でない場合は中止する。施設内にトイレ、更衣室、ロッカーはない。",
+            "zh": "雨天、强风等导致场地不安全时应停止滑行。场内无厕所、更衣室及储物柜。",
+            "en": "Stop skating if rain, strong wind or other conditions make the surface unsafe. No toilets, changing rooms or lockers on site.",
+            "ko": "비나 강풍 등으로 활주면이 안전하지 않으면 이용을 중단한다. 시설 내 화장실·탈의실·사물함은 없다."
+          }
+        },
+        {
+          "text": "初心者体験会は平日無料の案内あり（2026年12月17日確認）。開催日程・適用条件は予約時に確認。",
+          "i18n": {
+            "ja": "初心者体験会は平日無料の案内あり（2026年12月17日確認）。開催日程・適用条件は予約時に確認。",
+            "zh": "截至2026年12月17日，初学者体验课有平日免费活动；预约时确认日期及适用条件。",
+            "en": "A weekday-free beginner offer was advertised on 17 Dec 2026; check schedule and eligibility when booking.",
+            "ko": "2026년 12월 17일 확인 기준 초보자 체험회 평일 무료 안내가 있으며 예약 시 일정과 적용 조건을 확인한다."
+          }
+        }
+      ]
     },
     {
       "name": "クロサワ楽器 お茶の水駅前店",
