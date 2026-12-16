@@ -41743,19 +41743,19 @@
     {
       "name": "中村鞄製作所 東京本店",
       "coord": [
-        35.745,
-        139.7922
+        35.77088965,
+        139.7701649
       ],
-      "dist": "千住大橋駅から徒歩約6分",
-      "desc": "1960年創業のランドセル専門工房。百貨店や量販店では扱わず、自社工房で一点ずつ作り続ける姿勢が支持される。",
+      "dist": "日暮里・舎人ライナー 高野駅西口 徒歩4分／江北駅西口 徒歩6分（店舗案内）",
+      "desc": "中村鞄製作所は1960年に創業した、東京都足立区江北に拠点を置くランドセル専門メーカーである。自社工房で職人が一つひとつ手作りし、小学校の6年間にわたって使用するランドセルの耐久性や背負い心地を重視している。\n\n製品には馬革コードバン、牛革ボルサ、国産人工皮革ベルエースなどが使用され、素材や色、デザインの異なるモデルを展開している。背あてにはソフト牛革を使用している。\n\n東京本店には展示・販売スペースと製造工房が併設され、実際にランドセルを比較・試着できる。対象者限定の工房見学も行われており、日本のランドセル文化と足立区の鞄づくりを知ることができる。",
       "tags": [
         "all",
         "shopping"
       ],
       "image": "../images/観光地/中村鞄製作所 東京本店.png",
-      "bestTime": "9:30～17:30（電話：9:00～17:00） ※事前に ホームページ から来店予約が必要（定休日不定休）",
-      "hours": "9:30～17:30（電話：9:00～17:00） ※事前に ホームページ から来店予約が必要（定休日不定休）",
-      "fee": "見学無料／ランドセル 68,000円〜",
+      "bestTime": "営業時間内（工房見学は平日の指定時間内）",
+      "hours": "9:00～17:00（不定休・来店予約推奨）／工房見学は平日9:00～16:00（12:00～14:00・15:00～15:15を除く）。購入検討中の子ども、同社製品を使用中の小学生とその保護者が対象。",
+      "fee": "ランドセル価格例：2027年度 No.6 牛革ボルサ黒 74,800円（税込）",
       "name_i18n": {
         "ja": "中村鞄製作所 東京本店",
         "zh": "中村书包制作所 东京本店",
@@ -41763,28 +41763,28 @@
         "ko": "나카무라 가방 제작소 도쿄 본점"
       },
       "desc_i18n": {
-        "ja": "1960年創業のランドセル専門工房。百貨店や量販店では扱わず、自社工房で一点ずつ作り続ける姿勢が支持される。",
-        "zh": "1960年创业的书包专门工房。不在百货店和量贩店销售，坚持在自家工房逐一制作，这份匠心深受信赖。",
-        "en": "A randoseru specialist workshop founded in 1960. Not sold at department stores or mass retailers; its craftsmen keep making each bag by hand in their own workshop.",
-        "ko": "1960년 창업한 란도셀 전문 공방이에요. 백화점·대형마트에서는 취급하지 않고 자체 공방에서 하나씩 만드는 태도가 신뢰를 받아요."
+        "ja": "中村鞄製作所は1960年に創業した、東京都足立区江北に拠点を置くランドセル専門メーカーである。自社工房で職人が一つひとつ手作りし、小学校の6年間にわたって使用するランドセルの耐久性や背負い心地を重視している。\n\n製品には馬革コードバン、牛革ボルサ、国産人工皮革ベルエースなどが使用され、素材や色、デザインの異なるモデルを展開している。背あてにはソフト牛革を使用している。\n\n東京本店には展示・販売スペースと製造工房が併設され、実際にランドセルを比較・試着できる。対象者限定の工房見学も行われており、日本のランドセル文化と足立区の鞄づくりを知ることができる。",
+        "zh": "中村书包制作所创立于1960年，是一家以东京都足立区江北为据点的日式小学生书包（Randoseru）制造商。品牌在自家工房由工匠逐一制作书包，注重小学六年使用期间的耐用性及背负舒适度。\n\n产品采用马臀皮Cordovan、牛皮Borsa及日本国产人造革Bellace等材质，提供不同颜色及设计的款式，背垫则使用柔软牛皮。\n\n东京本店设有商品展示销售空间及制造工房，顾客可以现场比较并试背不同款式。工房也面向符合条件的访客开放参观，是了解日本小学生书包文化与足立区制包工艺的特色场所。",
+        "en": "Founded in 1960, Nakamura Kaban is a specialist maker of Japanese elementary-school backpacks (randoseru) based in Kohoku, Adachi, Tokyo. Craftspeople make the bags individually in its own workshop, emphasizing durability and carrying comfort throughout six years of primary school.\n\nThe range includes models made with cordovan horsehide, Borsa cowhide and Japanese-made Bellace synthetic leather, in various colours and designs. Soft cowhide is used for the back padding.\n\nThe Tokyo flagship combines a showroom and retail space with a manufacturing workshop. Customers can compare and try on different models. Workshop visits are available to eligible visitors, offering insight into Japanese randoseru culture and Adachi's bag-making craft.",
+        "ko": "나카무라 가방 제작소는 1960년 창업한 도쿄도 아다치구 고호쿠의 란도셀 전문 제조업체이다. 자체 공방에서 장인들이 가방을 하나씩 만들며 초등학교 6년 동안 사용할 수 있는 내구성과 착용감을 중시한다.\n\n말 엉덩이 가죽인 코드반, 소가죽 보르사, 일본산 인조 가죽 벨에이스 등 다양한 소재와 색상, 디자인의 제품을 선보인다. 등받이에는 부드러운 소가죽을 사용한다.\n\n도쿄 본점에는 전시·판매 공간과 제조 공방이 함께 있어 여러 모델을 비교하고 직접 메어 볼 수 있다. 대상자에 한해 공방 견학도 가능하며 일본의 란도셀 문화와 아다치구의 가방 제작 기술을 살펴볼 수 있다."
       },
       "hours_i18n": {
-        "ja": "9:30～17:30（電話：9:00～17:00） ※事前に ホームページ から来店予約が必要（定休日不定休）",
-        "zh": "9:30～17:30（电话受理9:00～17:00）※到店前需在官网预约（不定期休息）",
-        "en": "9:30–17:30 (phone 9:00–17:00) ※Reservation required via website before visiting (Irregular holidays)",
-        "ko": "9:30~17:30(전화 9:00~17:00) ※방문 전 홈페이지에서 예약 필요 (부정기 휴무)"
+        "ja": "9:00～17:00（不定休・来店予約推奨）／工房見学は平日9:00～16:00（12:00～14:00・15:00～15:15を除く）。購入検討中の子ども、同社製品を使用中の小学生とその保護者が対象。",
+        "zh": "9:00–17:00（不定期休息，建议预约）／工房参观：工作日9:00–16:00（12:00–14:00及15:00–15:15暂停）。限考虑购买书包的儿童、正在使用该品牌书包的小学生及其监护人。",
+        "en": "9:00–17:00 (irregular closures; advance booking recommended). Workshop visits on weekdays 9:00–16:00, excluding 12:00–14:00 and 15:00–15:15. Limited to children considering a randoseru purchase, elementary-school users of the brand and their guardians.",
+        "ko": "9:00~17:00(부정기 휴무, 방문 예약 권장). 공방 견학은 평일 9:00~16:00(12:00~14:00 및 15:00~15:15 제외). 구매를 고려하는 어린이, 해당 브랜드 란도셀을 사용 중인 초등학생과 보호자만 가능하다."
       },
       "fee_i18n": {
-        "ja": "見学無料／ランドセル 68,000円〜",
-        "zh": "参观免费／书包 68,000日元起",
-        "en": "Free to view / Randoseru from 68,000 JPY",
-        "ko": "견학 무료 / 란도셀 68,000엔~"
+        "ja": "ランドセル価格例：2027年度 No.6 牛革ボルサ黒 74,800円（税込）",
+        "zh": "书包价格参考：2027年度 No.6 黑色牛皮Borsa款 74,800日元（含税）",
+        "en": "Example price: 2027 No. 6 black Borsa cowhide randoseru, ¥74,800 (tax included)",
+        "ko": "가격 예시: 2027년도 No.6 검정 보르사 소가죽 란도셀 74,800엔(세금 포함)"
       },
       "bestTime_i18n": {
-        "ja": "営業時間内",
-        "zh": "营业时间内",
-        "en": "During opening hours",
-        "ko": "영업시간 내"
+        "ja": "営業時間内（工房見学は平日の指定時間内）",
+        "zh": "营业时间内（工房参观限工作日指定时间）",
+        "en": "During opening hours (workshop visits at designated weekday times)",
+        "ko": "영업시간 내(공방 견학은 평일 지정 시간)"
       },
       "address": "東京都足立区江北1-32-1",
       "visitNotes": [

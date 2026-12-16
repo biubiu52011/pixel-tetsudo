@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-16 — 中村鞄製作所 東京本店（PARTIAL）
+
+- 品牌官方制造、产品、本店及预约资料核对：四语正式介绍、营业及限定工房参观、2027年度具体款含税价格示例、高野/江北西口交通，Mapion 同址代表点（非入口实测）。仅该记录改变，保留当前车站算法、原图、分类、既有预约备注与推荐计数。原图身份及授权待核。证据 `data/core/tourism_nakamura_kaban_review_20261216.json`；正文无外链。在线/离线生成公式、单记录差分、四语隔离检查通过；缓存71→72及七页指纹同步。完整 Node 套件、CI/CD 和线上回读待核；DIRECT_MAIN，不创建 PR/分支。
+
 ## 2026-12-16 — CI/CD 治理第二阶段：统一验证和发布（PARTIAL）
 
 - 上一笔 f3183b0 正式 [Pages 49689588159](https://github.com/biubiu52011/pixel-tetsudo/actions/runs/49689588159) 与 [SVG 49689588134](https://github.com/biubiu52011/pixel-tetsudo/actions/runs/49689588134) 全部成功，部署后资源回读及 56 项视觉场景通过。分支 API 确认 main protected=false、必需检查为空，rulesets=[]；保护详情端点仍 403，不调整任何保护权限。
