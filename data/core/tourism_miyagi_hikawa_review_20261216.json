@@ -1,0 +1,270 @@
+{
+  "base": "75622cc2f903edbb25f2301c4974abc6d5322a4e",
+  "reviewedAt": "2026-12-16",
+  "name": "宮城氷川神社",
+  "sources": [
+    "https://www.hikawajinja.com/miyagi.html",
+    "https://tme-adachi.com/kohoku/archives/chizu/13",
+    "https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-kohoku.html",
+    "https://mapcarta.com/ja/N1989928694",
+    "https://www.openstreetmap.org/node/1989928694"
+  ],
+  "imageCandidate": {
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miyagi_Hikawa-jinja_(Odai,_Adachi)_01.jpg",
+    "author": "Higa4",
+    "license": "CC0 1.0",
+    "status": "visually verified, download failed DNS; not imported"
+  },
+  "notes": [
+    "OSM representative point, not surveyed entrance or boundary.",
+    "Unverified 14-minute claim removed.",
+    "Original image visually matches but provenance and licence unverified; reference removed, binary retained.",
+    "Regular hours and fees not published."
+  ],
+  "before": {
+    "name": "宮城氷川神社",
+    "coord": [
+      35.76219,
+      139.75813
+    ],
+    "dist": "14 min walk",
+    "desc": "素戔嗚尊を祀る宮城地区の鎮守。旧境内は現在の荒川河川敷にあり、中世の宮城氏の居館跡と伝えられる。",
+    "tags": [
+      "all",
+      "shrine"
+    ],
+    "image": "../images/観光地/宮城氷川神社.jpg",
+    "bestTime": "日中",
+    "hours": "参拝自由（境内）",
+    "fee": "無料",
+    "tips": [
+      "境内の浅間神社には地域に伝わる足立姫も祀られているという。足立姫の物語は地域の伝説として受け継がれる。",
+      "戦後に造られた大型の宮神輿が祭礼で担がれる。開催日は神事を担当する江北氷川神社の案内を確認する。"
+    ],
+    "name_i18n": {
+      "ja": "宮城氷川神社",
+      "zh": "宫城冰川神社",
+      "en": "Miyagi Hikawa Shrine",
+      "ko": "미야기 히카와 신사"
+    },
+    "desc_i18n": {
+      "ja": "素戔嗚尊を祀る宮城地区の鎮守。旧境内は現在の荒川河川敷にあり、中世の宮城氏の居館跡と伝えられる。",
+      "zh": "供奉素戋呜尊的宫城地区镇守神社。旧境内位于如今的荒川河滩，相传为中世宫城氏的居馆遗址。",
+      "en": "Guardian shrine of the Miyagi district, dedicated to Susanoo. Its former grounds, now within the Arakawa floodplain, are traditionally associated with the medieval Miyagi clan's residence.",
+      "ko": "스사노오를 모시는 미야기 지역의 수호 신사다. 현재 아라카와 하천 부지에 있던 옛 경내는 중세 미야기씨의 거처 터로 전해진다."
+    },
+    "hours_i18n": {
+      "ja": "参拝自由（境内）",
+      "zh": "院内自由参拜",
+      "en": "Free to worship (within the grounds)",
+      "ko": "경내 자유 참배"
+    },
+    "fee_i18n": {
+      "ja": "無料",
+      "zh": "免费",
+      "en": "Free",
+      "ko": "무료"
+    },
+    "bestTime_i18n": {
+      "ja": "日中",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "境内の浅間神社には地域に伝わる足立姫も祀られているという。足立姫の物語は地域の伝説として受け継がれる。",
+        "戦後に造られた大型の宮神輿が祭礼で担がれる。開催日は神事を担当する江北氷川神社の案内を確認する。"
+      ],
+      "zh": [
+        "境内浅间神社据传亦供奉地方传说中的足立姬，其故事作为地方传说流传至今。",
+        "战后制作的大型宫神轿在祭典中出巡；具体日期须查阅负责神事的江北冰川神社公告。"
+      ],
+      "en": [
+        "The Sengen shrine on the grounds is said to honour Princess Adachi, whose story survives as local folklore.",
+        "A large portable shrine made after the war is carried during festivals. Check announcements from Kohoku Hikawa Shrine, which provides ritual services."
+      ],
+      "ko": [
+        "경내 센겐 신사에는 지역 전설 속 아다치 공주도 모셔져 있다고 한다. 공주의 이야기는 지역 설화로 전해진다.",
+        "전후 제작한 대형 가마가 제례 때 운행된다. 일정은 신사를 담당하는 고호쿠 히카와 신사의 안내를 확인한다."
+      ]
+    },
+    "address": "東京都足立区宮城1-38-6"
+  },
+  "after": {
+    "name": "宮城氷川神社",
+    "coord": [
+      35.7619,
+      139.75849
+    ],
+    "dist": "尾久駅からの徒歩経路・所要時間は未確認",
+    "desc": "宮城公園の隣にある、素戔嗚尊を祀る宮城地区の鎮守。旧境内は荒川河川敷にあり、放水路工事で現在地へ移転した。\n\n旧境内は中世の宮城氏の居館跡と伝わる。末社の浅間神社には木花咲耶姫命と足立姫が祀られているという。\n\n戦後に新調された大型の宮神輿は祭礼で担がれる。境内には宮城氏居館の跡の石碑や保護樹のイチョウがある。",
+    "tags": [
+      "all",
+      "shrine"
+    ],
+    "bestTime": "日中",
+    "hours": "通常の参拝時間は公表なし。",
+    "fee": "通常参拝の料金は公表なし。",
+    "tips": [
+      "参拝は日中を目安にし、時間は事前に確認する。",
+      "神事の問い合わせは江北氷川神社（03-3897-6483）へ。",
+      "祭礼の日程は当年の案内を確認する。",
+      "尾久駅からの実際の徒歩経路・所要時間は未確認。"
+    ],
+    "name_i18n": {
+      "ja": "宮城氷川神社",
+      "zh": "宫城冰川神社",
+      "en": "Miyagi Hikawa Shrine",
+      "ko": "미야기 히카와 신사"
+    },
+    "desc_i18n": {
+      "ja": "宮城公園の隣にある、素戔嗚尊を祀る宮城地区の鎮守。旧境内は荒川河川敷にあり、放水路工事で現在地へ移転した。\n\n旧境内は中世の宮城氏の居館跡と伝わる。末社の浅間神社には木花咲耶姫命と足立姫が祀られているという。\n\n戦後に新調された大型の宮神輿は祭礼で担がれる。境内には宮城氏居館の跡の石碑や保護樹のイチョウがある。",
+      "zh": "位于宫城公园旁，供奉素戋呜尊的宫城地区镇守神社。旧境内位于荒川河滩，因放水路工程迁至现址。\n\n旧境内相传为中世宫城氏的居馆遗址。末社浅间神社据传供奉木花咲耶姬命与足立姬。\n\n战后重新制作的大型宫神轿在祭典中出巡。境内有宫城氏居馆遗址石碑及受保护的银杏树。",
+      "en": "Beside Miyagi Park, this guardian shrine enshrines Susanoo. It relocated from the Arakawa floodplain during floodway construction.\n\nThe former site is traditionally associated with the medieval Miyagi clan residence. The subsidiary Sengen shrine is said to enshrine Konohanasakuya-hime and Princess Adachi.\n\nA large postwar portable shrine is carried at festivals. The grounds contain a monument to the Miyagi clan residence and a protected ginkgo tree.",
+      "ko": "미야기 공원 옆에 있는 지역의 수호 신사로 스사노오를 모신다. 옛 경내는 아라카와 하천 부지에 있었으며 방수로 공사로 이전했다.\n\n옛 경내는 중세 미야기씨의 거처 터로 전해진다. 말사 센겐 신사에는 고노하나사쿠야히메와 아다치 공주를 모신다고 한다.\n\n전후 새로 만든 대형 미코시가 제례 때 운행된다. 경내에는 미야기씨 거처 터 기념비와 보호수인 은행나무가 있다."
+    },
+    "hours_i18n": {
+      "ja": "通常の参拝時間は公表なし。",
+      "zh": "普通参拜时间未公布。",
+      "en": "Regular visiting hours not published.",
+      "ko": "통상 참배 시간 미공개."
+    },
+    "fee_i18n": {
+      "ja": "通常参拝の料金は公表なし。",
+      "zh": "普通参拜费用未公布。",
+      "en": "Regular visiting fees not published.",
+      "ko": "통상 참배 요금 미공개."
+    },
+    "bestTime_i18n": {
+      "ja": "日中",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "参拝は日中を目安にし、時間は事前に確認する。",
+        "神事の問い合わせは江北氷川神社（03-3897-6483）へ。",
+        "祭礼の日程は当年の案内を確認する。",
+        "尾久駅からの実際の徒歩経路・所要時間は未確認。"
+      ],
+      "zh": [
+        "建议白天参拜，时间请提前确认。",
+        "神事咨询请联系江北冰川神社（03-3897-6483）。",
+        "祭典日期以当年公告为准。",
+        "尾久站出发的实际步行路线及时间尚未确认。"
+      ],
+      "en": [
+        "Visit during daylight and confirm visiting hours.",
+        "For ritual enquiries contact Kohoku Hikawa Shrine (03-3897-6483).",
+        "Check current-year festival dates.",
+        "Actual walking route and time from Oku Station are unverified."
+      ],
+      "ko": [
+        "낮에 방문하고 참배 시간을 확인한다.",
+        "신사 의식 관련 문의는 고호쿠 히카와 신사(03-3897-6483)로 한다.",
+        "제례 일정은 해당 연도 안내를 확인한다.",
+        "오쿠역에서 실제 도보 경로와 소요 시간은 미확인이다."
+      ]
+    },
+    "address": "東京都足立区宮城1-38-6",
+    "highlights": [
+      {
+        "name": "社殿・拝殿",
+        "name_i18n": {
+          "ja": "社殿・拝殿",
+          "zh": "社殿与拜殿",
+          "en": "Shrine and worship hall",
+          "ko": "사전·배전"
+        },
+        "desc": "素戔嗚尊を祀る参拝の中心。",
+        "desc_i18n": {
+          "ja": "素戔嗚尊を祀る参拝の中心。",
+          "zh": "供奉素戋呜尊的参拜中心。",
+          "en": "Worship centre dedicated to Susanoo.",
+          "ko": "스사노오를 모시는 참배 중심."
+        },
+        "sourceUrl": "https://www.hikawajinja.com/miyagi.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "浅間神社・足立姫伝説",
+        "name_i18n": {
+          "ja": "浅間神社・足立姫伝説",
+          "zh": "浅间神社与足立姬传说",
+          "en": "Sengen shrine and Princess Adachi",
+          "ko": "센겐 신사와 아다치 공주 전설"
+        },
+        "desc": "木花咲耶姫命と足立姫を祀ると伝わる末社。",
+        "desc_i18n": {
+          "ja": "木花咲耶姫命と足立姫を祀ると伝わる末社。",
+          "zh": "据传供奉木花咲耶姬命与足立姬的末社。",
+          "en": "Subsidiary shrine associated with Konohanasakuya-hime and Princess Adachi.",
+          "ko": "고노하나사쿠야히메와 아다치 공주를 모신다고 전해지는 말사."
+        },
+        "sourceUrl": "https://tme-adachi.com/kohoku/archives/chizu/13",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "富士塚",
+        "name_i18n": {
+          "ja": "富士塚",
+          "zh": "富士塚",
+          "en": "Fujizuka mound",
+          "ko": "후지즈카"
+        },
+        "desc": "足立区立郷土博物館の地域資料に掲載される富士塚。",
+        "desc_i18n": {
+          "ja": "足立区立郷土博物館の地域資料に掲載される富士塚。",
+          "zh": "足立区乡土博物馆地区资料记载的富士塚。",
+          "en": "Fujizuka mound recorded in Adachi local history museum's guide.",
+          "ko": "아다치구 향토박물관 자료에 수록된 후지즈카."
+        },
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-kohoku.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "宮城氏居館の跡の石碑",
+        "name_i18n": {
+          "ja": "宮城氏居館の跡の石碑",
+          "zh": "宫城氏居馆遗址石碑",
+          "en": "Miyagi clan residence monument",
+          "ko": "미야기씨 거처 터 기념비"
+        },
+        "desc": "宮城氏と当地の歴史を伝える石碑。",
+        "desc_i18n": {
+          "ja": "宮城氏と当地の歴史を伝える石碑。",
+          "zh": "记述宫城氏与当地历史的石碑。",
+          "en": "Monument recalling the Miyagi clan and local history.",
+          "ko": "미야기씨와 지역 역사를 전하는 기념비."
+        },
+        "sourceUrl": "https://tme-adachi.com/kohoku/archives/chizu/13",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "宮神輿・祭礼",
+        "name_i18n": {
+          "ja": "宮神輿・祭礼",
+          "zh": "宫神轿与祭典",
+          "en": "Portable shrine and festivals",
+          "ko": "미코시와 제례"
+        },
+        "desc": "戦後に新調された大型の神輿。",
+        "desc_i18n": {
+          "ja": "戦後に新調された大型の神輿。",
+          "zh": "战后重新制作的大型神轿。",
+          "en": "Large postwar portable shrine.",
+          "ko": "전후 새로 만든 대형 미코시."
+        },
+        "sourceUrl": "https://www.hikawajinja.com/miyagi.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      }
+    ]
+  }
+}

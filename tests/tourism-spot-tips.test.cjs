@@ -261,3 +261,19 @@ test('旧古河庭園：真实代表点、费用与四语看点', () => {
   };
   assert.deepEqual(spot, { ...reviewed, geometry, geometrySource });
 });
+
+
+test('宮城氷川神社：代表点、四语看点及证据边界', () => {
+  const data = JSON.parse(read('data/core/tourism_data.json'));
+  const spot = data.spots.find(s => s.name === '宮城氷川神社');
+  const review = JSON.parse(read('data/core/tourism_miyagi_hikawa_review_20261216.json'));
+  assert.deepEqual(spot, review.after);
+  assert.deepEqual(spot.coord, [35.7619, 139.75849]);
+  assert.match(spot.dist, /尾久駅.*未確認/);
+  assert.equal(spot.image, undefined);
+  assert.equal(spot.highlights.length, 5);
+  for (const lang of ['ja','zh','en','ko']) {
+    assert.equal(spot.tips_i18n[lang].length, 4);
+    assert.ok(spot.highlights.every(h => h.name_i18n[lang] && h.desc_i18n[lang] && h.sourceUrl));
+  }
+});
