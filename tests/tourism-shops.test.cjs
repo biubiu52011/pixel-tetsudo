@@ -159,7 +159,7 @@ test('reported-closed venue has a warning and is not shown as an active menu', (
     visitNotes: [{ text: 'Open early', i18n: { ja: 'Open early' } }],
   });
   assert.match(html, /閉店情報あり/);
-  assert.match(html, /閉店情報の出典/);
+  assert.doesNotMatch(html, /閉店情報の出典|dp-dish-source|tabelog\.com/);
   assert.doesNotMatch(html, /dp-menu-carousel|Historical breakfast|Open early/);
 });
 
@@ -1123,7 +1123,7 @@ test('relocated studio detail resolves old URL in all four languages without old
     assert.ok(article.innerHTML.includes(spot.address));
     assert.ok(article.innerHTML.includes(spot.menu_i18n[0][lang]));
     assert.match(article.innerHTML,/3,000円/);
-    assert.match(article.innerHTML,/https:\/\/mikadotouwan\.jimdofree\.com\//);
+    assert.doesNotMatch(article.innerHTML,/dp-dish-source|mikadotouwan\.jimdofree\.com/);
     assert.doesNotMatch(article.innerHTML,/id="tourismMap"|徒歩3分/);
     assert.equal(window.TourismDetailCore.state.currentStationKey,null);
     assert.equal(window.TourismDetailCore.computeDistance(spot,'Nishi-Nippori').stationName,'');
@@ -1285,4 +1285,15 @@ test('全部观光记录的四语正文不得包含外链，内部来源证据�
   assert.deepEqual(records.flatMap(s => visibleLinkViolations(s, s.name)), []);
   assert.deepEqual(visibleLinkViolations({ sourceUrl: 'https://example.com' }), []);
   assert.deepEqual(visibleLinkViolations({"desc_i18n":{"zh":"https://example.com"},"tips":["www.example.com"],"highlights":[{"desc":"<a href='https://example.com'>link</a>","sourceUrl":"https://example.com"}],"image":"//example.com/image.jpg"}), ['desc_i18n.zh', 'tips[0]', 'highlights[0].desc', 'image']);
+});
+
+
+test('图库不展示普通来源网址，保留许可证要求的署名与来源', () => {
+  const sandbox = { window: {} };
+  execute('js/tourism-core.js', sandbox);
+  const credit = sandbox.window.TourismDetailCore.galleryAttribution;
+  assert.equal(credit('https://findmy.tokyo/challenge/303'), '');
+  assert.equal(credit('公式サイト bekkan.k-toyo.jp'), '');
+  const attribution = 'Nesnad, CC BY 4.0; resized from https://commons.wikimedia.org/wiki/File:Example.jpg ; https://creativecommons.org/licenses/by/4.0/';
+  assert.equal(credit(attribution), attribution);
 });

@@ -31,7 +31,9 @@ for (const lang of ['ja','zh','en','ko']) test('观光分类与活动信息无�
   render(find('足立の花火'),'');
   assert.ok(!ctx.tagsHtml.includes('tag-badge event')); assert.ok(ctx.tagsHtml.includes('seasonal'));
   assert.ok(body.includes('2020/05/30')); assert.ok(body.includes('2024/07/20'));
-  assert.ok(body.indexOf('2026/05/30')<body.indexOf('KLOkjRZe_4I')); assert.ok(body.indexOf('KLOkjRZe_4I')<body.indexOf('2025/05/31'));
+  const videoTitle = find('足立の花火').videos[0].title[lang];
+  assert.ok(body.indexOf('2026/05/30')<body.indexOf(videoTitle)); assert.ok(body.indexOf(videoTitle)<body.indexOf('2025/05/31'));
+  assert.doesNotMatch(body, /youtube|KLOkjRZe_4I|<iframe|<a\b[^>]*href=/i);
   assert.ok(!body.includes('btn-add-calendar'));
   render(find('三社祭（浅草神社例大祭）'),'');
   assert.ok(body.includes('2026/05/15 – 2026/05/17')); assert.ok(!body.includes('class="edition-label"'));

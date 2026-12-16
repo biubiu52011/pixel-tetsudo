@@ -1064,6 +1064,13 @@
     document.body.classList.add('tgl-lock');
   }
 
+  // 只展示署名与许可证信息。CC 许可所需的作品和许可 URI 保持原样；普通来源地址只留在数据中。
+  function galleryAttribution(value) {
+    var text = String(value || '').trim();
+    if (/\bCC(?:0|\s+BY(?:-SA)?)\b|public domain|Wikimedia Commons/i.test(text)) return text;
+    return '';
+  }
+
   // 从 spot 组装图集：主图(index 0) + 菜单图（图注/来源/徽章随图切换）
   function galleryItemsForSpot(spot) {
     var items = [];
@@ -1073,13 +1080,13 @@
     var badgeClass = 'type-badge--' + type;
     if (spot.image) {
       var feeText = (spot.fee_i18n && spot.fee_i18n[state.lang]) || spot.fee || '';
-      items.push({ src: spot.image, label: name, name: name, badge: badge, badgeClass: badgeClass, source: spot.imageSource || '', price: feeText });
+      items.push({ src: spot.image, label: name, name: name, badge: badge, badgeClass: badgeClass, source: galleryAttribution(spot.imageSource), price: feeText });
     }
     var menu = spot.menu || [];
     for (var i = 0; i < menu.length; i++) {
       if (menu[i] && menu[i].img) {
         var itemText = (spot.menu_i18n && spot.menu_i18n[i] && spot.menu_i18n[i][state.lang]) || menu[i].item || '';
-        items.push({ src: menu[i].img, label: itemText, name: name, badge: badge, badgeClass: badgeClass, source: spot.imageSource || '', price: menu[i].price || '' });
+        items.push({ src: menu[i].img, label: itemText, name: name, badge: badge, badgeClass: badgeClass, source: galleryAttribution(spot.imageSource), price: menu[i].price || '' });
       }
     }
     return items;
@@ -1144,6 +1151,7 @@
     initMap: initMap,
     observeMap: observeMap,
     bindGallery: bindGallery,
+    galleryAttribution: galleryAttribution,
     galleryIndexForMenu: galleryIndexForMenu,
     galleryOpenForSpot: galleryOpenForSpot
   };

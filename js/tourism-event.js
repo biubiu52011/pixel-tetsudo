@@ -146,11 +146,9 @@
       if (!videos.length) return '';
       return '<div class="video-list">' + videos.map(function(v) {
         var title = pickI18n(v.title);
-        var embedUrl = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.videoId);
-        var watchUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.videoId);
+        // 视频证据留在 canonical；详情只显示已记录的影像标题，不嵌入外站播放器。
         return '<div class="video-item">'
-          + '<div class="video-title"><a href="' + C.escapeHtml(watchUrl) + '" target="_blank" rel="noopener noreferrer">' + C.escapeHtml(title) + '</a></div>'
-          + '<div class="video-frame"><iframe src="' + embedUrl + '" title="' + C.escapeHtml(title) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
+          + '<div class="video-title">' + C.escapeHtml(title) + '</div>'
           + '</div>';
       }).join('') + '</div>';
     }
