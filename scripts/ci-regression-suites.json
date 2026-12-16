@@ -1,0 +1,1009 @@
+{
+  "version": 1,
+  "suites": {
+    "pages-manifest-presentation": [
+      {
+        "name": "Test page script manifest",
+        "args": [
+          "--test",
+          "tests/page-scripts.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify canonical line ordering and train overview",
+        "args": [
+          "--test",
+          "tests/line-overview-presentation.test.cjs",
+          "tests/train-overview-dom.test.cjs"
+        ]
+      }
+    ],
+    "pages-ui-data-contracts": [
+      {
+        "name": "Verify multilingual site switching and station names",
+        "args": [
+          "--test",
+          "tests/site-auto-translation.test.cjs",
+          "tests/station-i18n-completeness.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Sotetsu-JR published November train clocks, vehicle PNG mapping and date guards",
+        "args": [
+          "--test",
+          "tests/sotetsu-jr-direct-2611-clock-proof.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify full Kawagoe west ODPT timetable and shared fleet boundaries",
+        "args": [
+          "--test",
+          "tests/kawagoe-2611-odpt-roster.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify SVG sizing and train module boundaries",
+        "args": [
+          "--test",
+          "tests/trains-svg-visual-contract.test.cjs",
+          "tests/train-module-boundaries.test.cjs"
+        ]
+      },
+      {
+        "name": "Exercise line-scoped loader and SQL artwork contract",
+        "args": [
+          "--test",
+          "tests/train-detail-loader-runtime.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify two-tier region and operator filters",
+        "args": [
+          "--test",
+          "tests/railway-region-filter.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Rinkai line color, station transfers and Saikyo handover",
+        "args": [
+          "--test",
+          "tests/rinkai-line-audit.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR-Central ChuoCentral canonical 40-station SQL route and Okuwa safety",
+        "args": [
+          "--test",
+          "tests/chuo-central-sql-registry.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify operator filter labels",
+        "args": [
+          "--test",
+          "tests/operator-labels.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify history card responsive layout",
+        "args": [
+          "--test",
+          "tests/history-responsive-layout.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR East Yamanote official train-number evidence batch",
+        "args": [
+          "--test",
+          "tests/jreast-yamanote-2611-official-number-evidence.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR East Tadami official train-number evidence batch",
+        "args": [
+          "--test",
+          "tests/jreast-tadami-2611-official-number-evidence.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR-West JR Tōzai read-only source evidence",
+        "args": [
+          "--test",
+          "tests/jrwest-tozai-evidence-feed-runtime.test.cjs"
+        ]
+      },
+      {
+        "name": "Forbid supplementary information panels in train-map details",
+        "args": [
+          "--test",
+          "tests/train-detail-no-evidence-panels.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify geometry reuse only on position snapshots",
+        "args": [
+          "--test",
+          "tests/trains-geometry-position-snapshot.test.cjs"
+        ]
+      }
+    ],
+    "pages-transfer-contracts": [
+      {
+        "name": "Verify Tobu Kameido official stations and train PNG boundaries",
+        "args": [
+          "--test",
+          "tests/tobu-kameido-line-assets.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Hamakawasaki transfer badges",
+        "args": [
+          "--test",
+          "tools/hamakawasaki-transfer-badges.test.cjs"
+        ]
+      }
+    ],
+    "railway-topology-fukuchiyama": [
+      {
+        "name": "Verify TX transfer identity and official reference minutes",
+        "args": [
+          "--test",
+          "tests/tsukuba-transfer-contract.test.cjs",
+          "tests/kita-senju-transfer-contract.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Gakkentoshi–Osaka Higashi transfer ownership and fleet scope",
+        "args": [
+          "--test",
+          "tests/gakkentoshi-transfer-source-ownership.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR Takarazuka full 31-station rail topology and generated bundles",
+        "args": [
+          "--test",
+          "tests/fukuchiyama-line-stations-2611.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR Takarazuka historical fleet references (unconfirmed, no PNG)",
+        "args": [
+          "--test",
+          "tests/fukuchiyama-2611-fleet-reference.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR Takarazuka C-number PNG illustration and M/MO candidate safety",
+        "args": [
+          "--test",
+          "tests/fukuchiyama-1199ch-candidate-marker.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify northern Fukuchiyama local 223-5500 fleet stays line-scoped",
+        "args": [
+          "--test",
+          "tests/fukuchiyama-north-local-fleet-scope.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Fukuchiyama November 2531M official north sample and 2774M type reconciliation",
+        "args": [
+          "--test",
+          "tests/fukuchiyama-2611-official-north-sample.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Fukuchiyama northbound 2528M and 2532M official November samples",
+        "args": [
+          "--test",
+          "tests/fukuchiyama-2611-northbound-official-samples.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Fukuchiyama Kounotori 3008/3010 north segments and scoped fleet candidates",
+        "args": [
+          "--test",
+          "tests/fukuchiyama-2611-kounotori-north-scope.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Fukuchiyama late Rapid and Kounotori vehicle candidate scopes",
+        "args": [
+          "--test",
+          "tests/fukuchiyama-2611-evening-mapping.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify all 50 Fukuchiyama Kounotori source families and 7025 Friday",
+        "args": [
+          "--test",
+          "tests/fukuchiyama-2611-kounotori-family-and-friday.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify eight Tambaji Rapid source corrections and partial-service calendar scope",
+        "args": [
+          "--test",
+          "tests/fukuchiyama-2611-danbaro-scope.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Fukuchiyama G color and both November 28 late service cutbacks",
+        "args": [
+          "--test",
+          "tests/fukuchiyama-2611-disruption-line-color.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR regional line colors across East, Central, West and Kyushu",
+        "args": [
+          "--test",
+          "tests/jr-line-colors-20261109.test.cjs",
+          "tests/jreast-line-colors-20261116.test.cjs",
+          "tests/jrwest-line-colors-20261117.test.cjs",
+          "tests/jr-central-line-colors-20261117.test.cjs",
+          "tests/jrkyushu-line-colors-20261117.test.cjs"
+        ]
+      }
+    ],
+    "railway-source-fleet-mapping": [
+      {
+        "name": "Verify Tobu Isesaki official 303E, TI symbols and Chichibu 37 stops",
+        "args": [
+          "--test",
+          "tests/tobu-isesaki-canonical-202611.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Tobu Isesaki exact 2611 number PNG reference and red TI color",
+        "args": [
+          "--test",
+          "tests/tobu-isesaki-2611-number-png.test.cjs",
+          "tests/tobu-isesaki-png-ranges-202611.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Tobu Sano 61 local plus 2 Liberty number PNG guards and station hop medians",
+        "args": [
+          "--test",
+          "tests/tobu-sano-2611-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Tobu Utsunomiya exact 401N-486N 20400 reference, geometry and current-date quarantine",
+        "args": [
+          "--test",
+          "tests/tobu-utsunomiya-2611-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Tobu Kiryu historical numbers, blue route and fail-closed PNG",
+        "args": [
+          "--test",
+          "tests/tobu-kiryu-2611-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Tobu Nikko canonical Local hop medians, Kinugawa boundary and official-number PNG reference",
+        "args": [
+          "--test",
+          "tests/tobu-nikko-2611-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Tobu 634 summer historical numbers and no stock-identity authorization",
+        "args": [
+          "--test",
+          "tests/private-tobu-634-2026-summer-reference-2611.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Izukyu 3000 Aloha exact 2026 published numbers without auto stock identity",
+        "args": [
+          "--test",
+          "tests/private-izukyu-aloha-3000-20260314-official-number-reference.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify official Odakyu MSE seven March-2026 train numbers without review-PNG release",
+        "args": [
+          "--test",
+          "tests/private-odakyu-mse-60000-official-march2026-7-numbers-2611.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Tobu 50090 twenty dated TJ Liner numbers without inferred intervals",
+        "args": [
+          "--test",
+          "tests/private21-tobu-50090-tj-liner-20-dated-number-references.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR51 historical TOHOKU EMOTION 8421D-8422D and no automatic vehicle authorization",
+        "args": [
+          "--test",
+          "tests/jr51-tohoku-emotion-8421-8422-historical-number-reference.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR52 WEST EXPRESS Ginga two official Sanyo train numbers and review-only image",
+        "args": [
+          "--test",
+          "tests/jr52-westexpress-ginga-sanyo-8076-8079-official-reference.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR53 Hanaakari exact 9510D-9511D numbers and keep PNG review-only",
+        "args": [
+          "--test",
+          "tests/jr53-hanaakari-2026-autumn-9510-9511-sanyo-reference.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR54 Shiki-shima historical Takasaki 8011M without automatic live-stock identity",
+        "args": [
+          "--test",
+          "tests/jr54-shikishima-takasaki-8011m-historical-reference.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR55 JR West Super Oki 3001D-3002D exact official timetable numbers and review-only PNG",
+        "args": [
+          "--test",
+          "tests/jr55-sanin-kiha187-superoki-3001-3002-official-number-reference.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR56 KiHa189 Hamakaze exact official 1D-2D Bantan numbers, still review-only",
+        "args": [
+          "--test",
+          "tests/jr56-bantan-kiha189-hamakaze-1d-2d-official-reference.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Private23 Chichibu C58 363 historical 5001-5002 without competing carriage art",
+        "args": [
+          "--test",
+          "tests/private23-chichibu-c58-paleo-5001-5002-historical-reference.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR61 H5 E5 313 321 twelve observed number references",
+        "args": [
+          "--test",
+          "tests/jr61-h5-e5-313-321-twelve-number-references.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR60 three observed single-number PNG references",
+        "args": [
+          "--test",
+          "tests/jr60-three-observed-numbers-reference.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR59 Yamaguchi 8521–8522 C57 reference-only band",
+        "args": [
+          "--test",
+          "tests/jr59-yamaguchi-sl-c57-number-reference.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Third09 Tsukuba Express eight photo-observed passenger numbers",
+        "args": [
+          "--test",
+          "tests/third09-tsukuba-three-families-eight-observed-numbers.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Third08 Watarase WKT550 and wa99 six official 2026 train numbers",
+        "args": [
+          "--test",
+          "tests/third08-watarase-wkt550-wa99-six-official-2026.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Third07 Hitachinaka KiHa11 136D and KiHa100 238D exact eyewitness date references",
+        "args": [
+          "--test",
+          "tests/third07-hitachinaka-kiha11-136d-kiha100-238d-historical.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Third06 Moka C12 6001-6002 and Isumi 350 5D historical-only source keys",
+        "args": [
+          "--test",
+          "tests/third06-moka-c12-isumi350-historical-number-refs.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Private25 Keio 2000 2701F debut-only 6707/4708 exact historical references",
+        "args": [
+          "--test",
+          "tests/private25-keio-2000-debut-6707-4708-historical-reference.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Private24 Tobu SL Taiju 1-8 numbers without authorizing dated C11 artwork",
+        "args": [
+          "--test",
+          "tests/private24-tobu-sl-taiju-c11-1-8-number-reference.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR58 E501 K754 Oct-2026 historical 9621M / 9725M single-PNG references",
+        "args": [
+          "--test",
+          "tests/jr58-e501-sakigake-k754-9621-9725-20261003-reference.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR57 three official Ocean Arrow 283 train numbers and four strict corridor references",
+        "args": [
+          "--test",
+          "tests/jr57-ocean-arrow-283-2026-official-numbers-corridors.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR route branch topology, BRT isolation and non-JR gaps",
+        "args": [
+          "--test",
+          "tests/jr-route-topology-20261109.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify all 13 JR Central conventional SQL station and date-scoped import contracts",
+        "args": [
+          "--test",
+          "tests/jr-central-all-lines-sql-registry.test.cjs",
+          "tests/jr-central-shared-plan-import.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR-Central official geography and station-name isolation",
+        "args": [
+          "--test",
+          "tests/jr-central-mlit2024-geography.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR Central timetable audit status and source-only metadata correction",
+        "args": [
+          "--test",
+          "tests/jr-central-current-audit-metadata.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR missing-line inventory and route boundaries",
+        "args": [
+          "--test",
+          "tests/jr-missing-line-inventory-20261109.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Fujikyu and three JR branch routes from official station orders",
+        "args": [
+          "--test",
+          "tests/new-rail-lines-fujikyu-20261109.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Tobu Noda official A-number bands and 5-car PNG candidate safety",
+        "args": [
+          "--test",
+          "tests/tobu-noda-fivecar-number-png.test.cjs",
+          "tests/tobu-noda-2611-number-bands-sql.test.cjs",
+          "tests/tobu-noda-illustrative-marker-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Tobu Skytree PNG-number bands and scoped gallery",
+        "args": [
+          "--test",
+          "tests/tobu-skytree-png-number-bands.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Tobu Skytree TokyoGTFS SQL promotion and date-scoped fallback",
+        "args": [
+          "--test",
+          "tests/tobu-skytree-gtfs-plan-fallback.test.cjs",
+          "tests/tobu-noda-gtfs-plan-fallback.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Fujikyu SQL special-service PNG number ranges",
+        "args": [
+          "--test",
+          "tests/fujikyu-png-number-ranges.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify topology-only production route registration is fail-closed",
+        "args": [
+          "--test",
+          "tests/new-rail-registry-20261109.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Kakogawa turquoise line, Tanigawa transfer and November SQL provenance",
+        "args": [
+          "--test",
+          "tests/kakogawa-2611-canonical-source.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR-Central SQL import license gates, canonical stops and timetable audit",
+        "args": [
+          "--test",
+          "tests/tokaido-central-sql-plan-import.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Kosei official 18/21-stop clocks and Kyoto/Kobe through-number references",
+        "args": [
+          "--test",
+          "tests/jrwest-kosei-2611-verified-clocks-through.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify train-runs SQL batching and JR canonical identity",
+        "args": [
+          "--test",
+          "tests/train-runs-query-batches.test.cjs",
+          "tests/jreast-canonical-train-number-segments.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Boso dated official number exceptions and historical SQL guards",
+        "args": [
+          "--test",
+          "tests/boso-2611-dated-service-exceptions.test.cjs",
+          "tests/boso-202611-schedule-fallback.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify scoped major vehicle fleet presets and neutral markers",
+        "args": [
+          "tools/train-major-fleet-presets.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Seibu Ikebukuro current route and dated fleet PNG guards",
+        "args": [
+          "--test",
+          "tests/seibu-ikebukuro-202611-audit.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Seibu Yurakucho cross-owner fleet and PNG safety",
+        "args": [
+          "--test",
+          "tests/seibu-yurakucho-202611-audit.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Seibu Sayama route and date-scoped 4/8/10-car fleet safety",
+        "args": [
+          "--test",
+          "tests/seibu-sayama-202611-route-fleet.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify visual folding of dense train markers on SVG maps",
+        "args": [
+          "tools/train-visual-fold.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify up/down train lanes and Ueno-Tokyo four-stop projection",
+        "args": [
+          "--test",
+          "tests/trains-track-marker-alignment.test.cjs",
+          "tests/trains-uenotokyo-map-projection.test.cjs",
+          "tests/tobu-skytree-y-fork.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Yamanote crowded transfer +N SVG layout",
+        "args": [
+          "--test",
+          "tools/yamanote-transfer-overflow.test.cjs"
+        ]
+      },
+      {
+        "name": "Audit all 237 railway routes, 191 fleet scopes and gallery references",
+        "args": [
+          "tools/train-network-vehicle-audit.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify stationary trains refresh when PNG evidence changes",
+        "args": [
+          "--test",
+          "tests/trains-mapping-refresh.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify realtime and SQL number-to-PNG on SVG maps",
+        "args": [
+          "--test",
+          "tests/train-number-png-runtime.test.cjs",
+          "tests/vehicle-artwork-continuity.test.cjs",
+          "tests/yokosuka-sobu-202611-number-png.test.cjs",
+          "tests/guard-only-number-png-source.test.cjs",
+          "tests/saikyo-rinkai-2611-svg-png-boundary.test.cjs"
+        ]
+      }
+    ],
+    "railway-regional-number-mapping": [
+      {
+        "name": "Verify JobanMain source-only E531 and northern 701/E721 candidate-only SVG rules",
+        "args": [
+          "--test",
+          "tests/joban-main-source-only-vehicle.test.cjs",
+          "tests/joban-main-north-mixed-fleet.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify regional 2611 Ishinomaki / Oga official numbers and PNG guards",
+        "args": [
+          "--test",
+          "tests/ishinomaki-2611-official-number-png.test.cjs",
+          "tests/oga-2611-official-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Kitakami and Yamada 2611 public numbers, flood/rockfall, valid PNGs",
+        "args": [
+          "--test",
+          "tests/kitakami-2611-official-number-png.test.cjs",
+          "tests/kitakami-2611-sql-full-roster.test.cjs",
+          "tests/yamada-2611-official-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify 54 Iiyama locals and dated Oykot / Shu Kura service numbers",
+        "args": [
+          "--test",
+          "tests/iiyama-2611-official-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Ominato Nov 2026 exact services and maintenance cancellations",
+        "args": [
+          "--test",
+          "tests/ominato-2611-official-number-estimate.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify OuMain Nov 2026 six E751 Tsugaru number-to-PNG guards",
+        "args": [
+          "--test",
+          "tests/oumain-2611-tsugaru-e751-exact-number-png.test.cjs",
+          "tests/oumain-2611-source-segment-safety.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Rikutsu West Nov 2026 official numbers and Mogamigawa Rapid",
+        "args": [
+          "--test",
+          "tests/rikutsu-west-2611-official-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Rikuto East Nov 2026 numbers, special rapids and flood closure",
+        "args": [
+          "--test",
+          "tests/rikuto-east-2611-official-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify regional 2611 Kururi Karasuyama Hachinohe official numbers and exceptions",
+        "args": [
+          "--test",
+          "tests/jreast-regional-2611-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify 2611 Hakushin 91 E129 trains, 7 Inaho, Kairi dates and no wrong art",
+        "args": [
+          "--test",
+          "tests/hakushin-2611-official-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Joetsu 2611 train-number, northern/southern fleets and Shu*Kura calendar",
+        "args": [
+          "--test",
+          "tests/joetsu-2611-number-vehicle.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Kamaishi 2611 SQL-number model and Hinabi calendar",
+        "args": [
+          "--test",
+          "tests/kamaishi-2611-sql-number-vehicle.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Kashima 2611 SQL number, November 7 swaps, E131/E235 reference artwork",
+        "args": [
+          "--test",
+          "tests/kashima-2611-sql-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Kesennuma 2611 rail and BRT exclusion, November maintenance, KiHa110 art",
+        "args": [
+          "--test",
+          "tests/kesennuma-2611-rail-sql-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Komii 2611 published services, rockfall, HIGH RAIL dates and PNG",
+        "args": [
+          "--test",
+          "tests/komii-2611-sql-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Hanawa 2611 official train number, date and PNG",
+        "args": [
+          "--test",
+          "tests/hanawa-2611-exact-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Kururi 2611 open-rail scope and KiHaE130 PNG",
+        "args": [
+          "--test",
+          "tests/kururi-2611-open-rail-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Mito 2611 exact-number and dated E531 family PNG",
+        "args": [
+          "--test",
+          "tests/mito-2611-exact-number-e531.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Kabe 2611 synthetic source quarantine and 227 Red Wing number references",
+        "args": [
+          "--test",
+          "tests/kabe-2611-redwing-number-scope.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Kosei 2611 179 source-only M/MH mixed fleet and special exclusions",
+        "args": [
+          "--test",
+          "tests/kosei-2611-source-fleet.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR-West JR Tozai 2611 five official cross-line anchors and fleet isolation",
+        "args": [
+          "--test",
+          "tests/jrwest-tozai-2611-source-link.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR-West Kyoto/Kobe 2611 source-only C/T/M mixed fleet mapping",
+        "args": [
+          "--test",
+          "tests/jrwest-kyoto-kobe-2611-source-fleet.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Sotetsu-JR 2611 dual E233/12000 source-only candidate mapping",
+        "args": [
+          "--test",
+          "tests/sotetsu-jr-direct-2611-fleet-scope.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Miyo Yahiko 2611 E129 seasonal numbers and dates",
+        "args": [
+          "--test",
+          "tests/miyo-2611-yahiko-e129-dated-number.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Oito JR-West 2611 company split, 4xxD number proof and no false PNG",
+        "args": [
+          "--test",
+          "tests/oito-west-2611-company-kiha120-number.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Oito JR-East only 2611 SQL number and stock proof",
+        "args": [
+          "--test",
+          "tests/oito-east-2611-sql-scope.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Ofunato 2611 rail/BRT and Pokemon proof",
+        "args": [
+          "--test",
+          "tests/ofunato-2611-rail-brt-pokemon-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Gono 2611 numbered planned-service rendering and date admission",
+        "args": [
+          "--test",
+          "tests/gono-2611-number-schedule.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Suigun 2611 main/branch KiHa E130, dated extras and missing Kazekko art",
+        "args": [
+          "--test",
+          "tests/suigun-2611-number-fleet.test.cjs",
+          "tests/suigun-2611-edge-calendar.test.cjs",
+          "tests/suigun-branch-2611-completeness.test.cjs",
+          "tests/suigun-branch-2611-through-continuity.test.cjs"
+        ]
+      }
+    ],
+    "railway-central-line-mapping": [
+      {
+        "name": "Verify Shinonoi 2611 383 Shinano, mixed locals and SQL scope",
+        "args": [
+          "--test",
+          "tests/shinonoi-2611-number-fleet.test.cjs",
+          "tests/shinonoi-2611-edge-scope.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Senzan 2611 E721, SATONO PNG and date-filtered API positions",
+        "args": [
+          "--test",
+          "tests/senzan-2611-number-fleet.test.cjs",
+          "tests/senzan-2611-edge-calendar.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Yokohama 2611 official 622 K numbers and E233-6000 SVG reference image",
+        "args": [
+          "--test",
+          "tests/yokohama-2611-official-number-png.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Ryomo November 2611 exact numbers, 211 fleet and E231/E233 exceptions",
+        "args": [
+          "--test",
+          "tests/ryomo-2611-number-fleet.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Chuo-Sobu local historical 1179 sources, E235 transfer and Tozai isolation",
+        "args": [
+          "--test",
+          "tests/chuo-sobu-local-2611-source-scope-and-e235-fleet.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Chuo Main 2611 four-way published train-number inventory",
+        "args": [
+          "--test",
+          "tests/chuo-main-2611-number-index.test.cjs"
+        ]
+      }
+    ],
+    "railway-sql-source-contracts": [
+      {
+        "name": "Verify dated references, Takao source handover and train split/join rules",
+        "args": [
+          "--test",
+          "tests/scheduled-vehicle-mapping.test.cjs",
+          "tests/chuo-takao-source-handover.test.cjs",
+          "tests/chuo-main-timetable-only.test.cjs",
+          "tests/chuo-main-official-vehicle-index.test.cjs",
+          "tests/train-coupling.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR Central Tokaido 2026 F/M SQL PNG scope",
+        "args": [
+          "--test",
+          "tests/tokaido-central-sql-png-range.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify JR Central Tokaido sparse dated train-position estimation",
+        "args": [
+          "--test",
+          "tests/tokaido-central-sparse-estimate.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify source-linked JR Central dated candidate staging",
+        "args": [
+          "--test",
+          "tests/tokaido-central-research-candidates.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify vehicle PNG decisions and SVG projection",
+        "args": [
+          "tools/train-png-display-contract.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Seibu Toshima topology and unverified PNG scope",
+        "args": [
+          "tools/seibu-toshima-202611-audit.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Seibu Chichibu intervals and 4000-family PNG isolation",
+        "args": [
+          "--test",
+          "tests/seibu-chichibu-202611-correction.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Osaka Higashi SQL adapter, Mahoroba scope and quarantine diagnostics",
+        "args": [
+          "--test",
+          "tests/osaka-higashi-2611-*.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify SQL candidate identity boundaries",
+        "args": [
+          "tools/train-sql-vehicle-mapping.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify Shinkansen service-name and strict run-link boundaries",
+        "args": [
+          "tools/train-sql-service-reconciliation.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify sourced service crosswalk and scoped N700S model",
+        "args": [
+          "tools/train-official-source-crosswalk.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify sourced JR mixed fleet plans never become exact PNGs",
+        "args": [
+          "tools/train-official-fleet-plan.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify conventional-line scoped source maps and no-guessing boundaries",
+        "args": [
+          "tools/train-conventional-source-mapping.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify scoped Keio and Tobu artwork and multi-vehicle Kuroshio",
+        "args": [
+          "tools/train-conventional-expansion.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify non-exclusive JR West fleet and JR Kyushu corridor references",
+        "args": [
+          "tools/train-regional-fleet-scope.test.cjs"
+        ]
+      },
+      {
+        "name": "Verify fan-source audit and official Sonic double-clock matches",
+        "args": [
+          "tools/train-railfan-official-corroboration.test.cjs"
+        ]
+      }
+    ]
+  }
+}

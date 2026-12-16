@@ -183,6 +183,7 @@ Supabase 时刻表数据代表公布计划：修订版本、生效日期、运�
 
 - `static.yml` 是 main 的唯一 Pages 发布编排；先运行 canonical 产物、页面脚本和观光审计预检，再运行铁路/PNG、路线回归及全量扩展测试。预检失败不启动耗时发布验证。
 - `verify-train-png.yml`、`route-search-regression.yml` 保留独立手动 CI 能力；SVG 浏览器审计和外部只读审计独立运行。
+- 发布测试命令的业务分组由 `scripts/ci-regression-suites.json` 管理；`scripts/ci-test-registry.cjs` 只计算三个必需发布工作流中的真实执行命令及其分组，拒绝重复、缺失和未引用的测试归属。新增未登记测试自动进入必需扩展回归；历史快照审计与隔离项必须在 `scripts/ci-test-legacy.json` 中明确记录理由。不得用路径触发器或外部审计冒充发布覆盖。
 - Pages 部署在串行锁内确认当前 main 后执行；同一锁内按部署 SHA 回读公开首页、七页和关键数据资源，逐字节比较。回读失败不视为生产验收成功，不自动回滚。
 - 观光更新应一次提交 canonical、生成产物、商家审计及适用的历史记录。生成产物与历史审计不得由部署任务自动改写。
 

@@ -169,6 +169,8 @@ RouteSearch/RouteTimetable 仍为业务计算所有者，页面控件不复制�
 | 观光数据/店铺审计 | `node --test tests/tourism-shops.test.cjs` |
 | 首页搜索条件 | `node --test tests/route-search-conditions.test.cjs` |
 | 页面脚本同步 | `scripts/` 下现有页面脚本测试与同步检查器 |
+| 发布回归分组与测试归属 | `scripts/ci-regression-suites.json`、`scripts/ci-test-registry.cjs`；独立审计例外见 `scripts/ci-test-legacy.json` |
+| CI 注册机制自身回归 | `node --test tests/ci-test-registry.test.cjs` |
 
 根据变更所有者和全部受影响消费者选择额外测试。本地检查不能证明当前 Supabase、
 Edge、Pages、浏览器或设备状态。

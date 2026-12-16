@@ -121,34 +121,8 @@ jobs:
           node --check data/timetables/jreast-yamada-number-index.js
           node --check data/timetables/jreast-regional-number-index.js
           node --check data/timetables/jreast-sotetsu-jr-direct-number-index.js
-      - name: Verify TX transfer identity and official reference minutes
-        run: node --test tests/tsukuba-transfer-contract.test.cjs tests/kita-senju-transfer-contract.test.cjs
-      - name: Verify Gakkentoshi–Osaka Higashi transfer ownership and fleet scope
-        run: node --test tests/gakkentoshi-transfer-source-ownership.test.cjs
-      - name: Verify JR Takarazuka full 31-station rail topology and generated bundles
-        run: node --test tests/fukuchiyama-line-stations-2611.test.cjs
-      - name: Verify JR Takarazuka historical fleet references (unconfirmed, no PNG)
-        run: node --test tests/fukuchiyama-2611-fleet-reference.test.cjs
-      - name: Verify JR Takarazuka C-number PNG illustration and M/MO candidate safety
-        run: node --test tests/fukuchiyama-1199ch-candidate-marker.test.cjs
-      - name: Verify northern Fukuchiyama local 223-5500 fleet stays line-scoped
-        run: node --test tests/fukuchiyama-north-local-fleet-scope.test.cjs
-      - name: Verify Fukuchiyama November 2531M official north sample and 2774M type reconciliation
-        run: node --test tests/fukuchiyama-2611-official-north-sample.test.cjs
-      - name: Verify Fukuchiyama northbound 2528M and 2532M official November samples
-        run: node --test tests/fukuchiyama-2611-northbound-official-samples.test.cjs
-      - name: Verify Fukuchiyama Kounotori 3008/3010 north segments and scoped fleet candidates
-        run: node --test tests/fukuchiyama-2611-kounotori-north-scope.test.cjs
-      - name: Verify Fukuchiyama late Rapid and Kounotori vehicle candidate scopes
-        run: node --test tests/fukuchiyama-2611-evening-mapping.test.cjs
-      - name: Verify all 50 Fukuchiyama Kounotori source families and 7025 Friday
-        run: node --test tests/fukuchiyama-2611-kounotori-family-and-friday.test.cjs
-      - name: Verify eight Tambaji Rapid source corrections and partial-service calendar scope
-        run: node --test tests/fukuchiyama-2611-danbaro-scope.test.cjs
-      - name: Verify Fukuchiyama G color and both November 28 late service cutbacks
-        run: node --test tests/fukuchiyama-2611-disruption-line-color.test.cjs
-      - name: Verify JR regional line colors across East, Central, West and Kyushu
-        run: node --test tests/jr-line-colors-20261109.test.cjs tests/jreast-line-colors-20261116.test.cjs tests/jrwest-line-colors-20261117.test.cjs tests/jr-central-line-colors-20261117.test.cjs tests/jrkyushu-line-colors-20261117.test.cjs
+      - name: Run railway-topology-fukuchiyama regression group
+        run: node scripts/ci-test-registry.cjs --suite railway-topology-fukuchiyama
       - name: Verify source-correlated Wakoshi through-service and ODPT proxy security
         run: |
           node --check data/api/odpt-unified.js
@@ -159,114 +133,8 @@ jobs:
         run: |
           node --check data/timetables/tobu-tojo-through-fleet.js
           node --test tests/tobu-tojo-through-fleet-202611.test.cjs tests/tobu-tojo-realtime-policy-202611.test.cjs tests/tobu-tojo-ogose-station-audit.test.cjs tests/tobu-tojo-ogose-gtfs-2611-fallback.test.cjs
-      - name: Verify Tobu Isesaki official 303E, TI symbols and Chichibu 37 stops
-        run: node --test tests/tobu-isesaki-canonical-202611.test.cjs
-      - name: Verify Tobu Isesaki exact 2611 number PNG reference and red TI color
-        run: node --test tests/tobu-isesaki-2611-number-png.test.cjs tests/tobu-isesaki-png-ranges-202611.test.cjs
-      - name: Verify Tobu Sano 61 local plus 2 Liberty number PNG guards and station hop medians
-        run: node --test tests/tobu-sano-2611-number-png.test.cjs
-      - name: Verify Tobu Utsunomiya exact 401N-486N 20400 reference, geometry and current-date quarantine
-        run: node --test tests/tobu-utsunomiya-2611-number-png.test.cjs
-      - name: Verify Tobu Kiryu historical numbers, blue route and fail-closed PNG
-        run: node --test tests/tobu-kiryu-2611-number-png.test.cjs
-      - name: Verify Tobu Nikko canonical Local hop medians, Kinugawa boundary and official-number PNG reference
-        run: node --test tests/tobu-nikko-2611-number-png.test.cjs
-      - name: Verify Tobu 634 summer historical numbers and no stock-identity authorization
-        run: node --test tests/private-tobu-634-2026-summer-reference-2611.test.cjs
-      - name: Verify Izukyu 3000 Aloha exact 2026 published numbers without auto stock identity
-        run: node --test tests/private-izukyu-aloha-3000-20260314-official-number-reference.test.cjs
-      - name: Verify official Odakyu MSE seven March-2026 train numbers without review-PNG release
-        run: node --test tests/private-odakyu-mse-60000-official-march2026-7-numbers-2611.test.cjs
-      - name: Verify Tobu 50090 twenty dated TJ Liner numbers without inferred intervals
-        run: node --test tests/private21-tobu-50090-tj-liner-20-dated-number-references.test.cjs
-      - name: Verify JR51 historical TOHOKU EMOTION 8421D-8422D and no automatic vehicle authorization
-        run: node --test tests/jr51-tohoku-emotion-8421-8422-historical-number-reference.test.cjs
-      - name: Verify JR52 WEST EXPRESS Ginga two official Sanyo train numbers and review-only image
-        run: node --test tests/jr52-westexpress-ginga-sanyo-8076-8079-official-reference.test.cjs
-      - name: Verify JR53 Hanaakari exact 9510D-9511D numbers and keep PNG review-only
-        run: node --test tests/jr53-hanaakari-2026-autumn-9510-9511-sanyo-reference.test.cjs
-      - name: Verify JR54 Shiki-shima historical Takasaki 8011M without automatic live-stock identity
-        run: node --test tests/jr54-shikishima-takasaki-8011m-historical-reference.test.cjs
-      - name: Verify JR55 JR West Super Oki 3001D-3002D exact official timetable numbers and review-only PNG
-        run: node --test tests/jr55-sanin-kiha187-superoki-3001-3002-official-number-reference.test.cjs
-      - name: Verify JR56 KiHa189 Hamakaze exact official 1D-2D Bantan numbers, still review-only
-        run: node --test tests/jr56-bantan-kiha189-hamakaze-1d-2d-official-reference.test.cjs
-      - name: Verify Private23 Chichibu C58 363 historical 5001-5002 without competing carriage art
-        run: node --test tests/private23-chichibu-c58-paleo-5001-5002-historical-reference.test.cjs
-      - name: Verify JR61 H5 E5 313 321 twelve observed number references
-        run: node --test tests/jr61-h5-e5-313-321-twelve-number-references.test.cjs
-      - name: Verify JR60 three observed single-number PNG references
-        run: node --test tests/jr60-three-observed-numbers-reference.test.cjs
-      - name: Verify JR59 Yamaguchi 8521–8522 C57 reference-only band
-        run: node --test tests/jr59-yamaguchi-sl-c57-number-reference.test.cjs
-      - name: Verify Third09 Tsukuba Express eight photo-observed passenger numbers
-        run: node --test tests/third09-tsukuba-three-families-eight-observed-numbers.test.cjs
-      - name: Verify Third08 Watarase WKT550 and wa99 six official 2026 train numbers
-        run: node --test tests/third08-watarase-wkt550-wa99-six-official-2026.test.cjs
-      - name: Verify Third07 Hitachinaka KiHa11 136D and KiHa100 238D exact eyewitness date references
-        run: node --test tests/third07-hitachinaka-kiha11-136d-kiha100-238d-historical.test.cjs
-      - name: Verify Third06 Moka C12 6001-6002 and Isumi 350 5D historical-only source keys
-        run: node --test tests/third06-moka-c12-isumi350-historical-number-refs.test.cjs
-      - name: Verify Private25 Keio 2000 2701F debut-only 6707/4708 exact historical references
-        run: node --test tests/private25-keio-2000-debut-6707-4708-historical-reference.test.cjs
-      - name: Verify Private24 Tobu SL Taiju 1-8 numbers without authorizing dated C11 artwork
-        run: node --test tests/private24-tobu-sl-taiju-c11-1-8-number-reference.test.cjs
-      - name: Verify JR58 E501 K754 Oct-2026 historical 9621M / 9725M single-PNG references
-        run: node --test tests/jr58-e501-sakigake-k754-9621-9725-20261003-reference.test.cjs
-      - name: Verify JR57 three official Ocean Arrow 283 train numbers and four strict corridor references
-        run: node --test tests/jr57-ocean-arrow-283-2026-official-numbers-corridors.test.cjs
-      - name: Verify JR route branch topology, BRT isolation and non-JR gaps
-        run: node --test tests/jr-route-topology-20261109.test.cjs
-      - name: Verify all 13 JR Central conventional SQL station and date-scoped import contracts
-        run: node --test tests/jr-central-all-lines-sql-registry.test.cjs tests/jr-central-shared-plan-import.test.cjs
-      - name: Verify JR-Central official geography and station-name isolation
-        run: node --test tests/jr-central-mlit2024-geography.test.cjs
-      - name: Verify JR Central timetable audit status and source-only metadata correction
-        run: node --test tests/jr-central-current-audit-metadata.test.cjs
-      - name: Verify JR missing-line inventory and route boundaries
-        run: node --test tests/jr-missing-line-inventory-20261109.test.cjs
-      - name: Verify Fujikyu and three JR branch routes from official station orders
-        run: node --test tests/new-rail-lines-fujikyu-20261109.test.cjs
-      - name: Verify Tobu Noda official A-number bands and 5-car PNG candidate safety
-        run: node --test tests/tobu-noda-fivecar-number-png.test.cjs tests/tobu-noda-2611-number-bands-sql.test.cjs tests/tobu-noda-illustrative-marker-png.test.cjs
-      - name: Verify Tobu Skytree PNG-number bands and scoped gallery
-        run: node --test tests/tobu-skytree-png-number-bands.test.cjs
-      - name: Verify Tobu Skytree TokyoGTFS SQL promotion and date-scoped fallback
-        run: node --test tests/tobu-skytree-gtfs-plan-fallback.test.cjs tests/tobu-noda-gtfs-plan-fallback.test.cjs
-      - name: Verify Fujikyu SQL special-service PNG number ranges
-        run: node --test tests/fujikyu-png-number-ranges.test.cjs
-      - name: Verify topology-only production route registration is fail-closed
-        run: node --test tests/new-rail-registry-20261109.test.cjs
-      - name: Verify Kakogawa turquoise line, Tanigawa transfer and November SQL provenance
-        run: node --test tests/kakogawa-2611-canonical-source.test.cjs
-      - name: Verify JR-Central SQL import license gates, canonical stops and timetable audit
-        run: node --test tests/tokaido-central-sql-plan-import.test.cjs
-      - name: Verify Kosei official 18/21-stop clocks and Kyoto/Kobe through-number references
-        run: node --test tests/jrwest-kosei-2611-verified-clocks-through.test.cjs
-      - name: Verify train-runs SQL batching and JR canonical identity
-        run: node --test tests/train-runs-query-batches.test.cjs tests/jreast-canonical-train-number-segments.test.cjs
-      - name: Verify Boso dated official number exceptions and historical SQL guards
-        run: node --test tests/boso-2611-dated-service-exceptions.test.cjs tests/boso-202611-schedule-fallback.test.cjs
-      - name: Verify scoped major vehicle fleet presets and neutral markers
-        run: node tools/train-major-fleet-presets.test.cjs
-      - name: Verify Seibu Ikebukuro current route and dated fleet PNG guards
-        run: node --test tests/seibu-ikebukuro-202611-audit.test.cjs
-      - name: Verify Seibu Yurakucho cross-owner fleet and PNG safety
-        run: node --test tests/seibu-yurakucho-202611-audit.test.cjs
-      - name: Verify Seibu Sayama route and date-scoped 4/8/10-car fleet safety
-        run: node --test tests/seibu-sayama-202611-route-fleet.test.cjs
-      - name: Verify visual folding of dense train markers on SVG maps
-        run: node tools/train-visual-fold.test.cjs
-      - name: Verify up/down train lanes and Ueno-Tokyo four-stop projection
-        run: node --test tests/trains-track-marker-alignment.test.cjs tests/trains-uenotokyo-map-projection.test.cjs tests/tobu-skytree-y-fork.test.cjs
-      - name: Verify Yamanote crowded transfer +N SVG layout
-        run: node --test tools/yamanote-transfer-overflow.test.cjs
-      - name: Audit all 237 railway routes, 191 fleet scopes and gallery references
-        run: node tools/train-network-vehicle-audit.test.cjs
-      - name: Verify stationary trains refresh when PNG evidence changes
-        run: node --test tests/trains-mapping-refresh.test.cjs
-      - name: Verify realtime and SQL number-to-PNG on SVG maps
-        run: node --test tests/train-number-png-runtime.test.cjs tests/vehicle-artwork-continuity.test.cjs tests/yokosuka-sobu-202611-number-png.test.cjs tests/guard-only-number-png-source.test.cjs tests/saikyo-rinkai-2611-svg-png-boundary.test.cjs
+      - name: Run railway-source-fleet-mapping regression group
+        run: node scripts/ci-test-registry.cjs --suite railway-source-fleet-mapping
       - name: Verify current in-service family PNG-to-number subset
         run: |
           node --check tools/build-current-service-png-number-map.cjs
@@ -307,64 +175,8 @@ jobs:
             exit 1
           fi
           node -e "const r=require('/tmp/train-number-png-runtime-audit.json'); const future=r.negativeProbes['future-service-date']; console.log(JSON.stringify({dated:r.sampleRows,distinct:r.distinctServiceKeys,png:r.returnVehicleRows,neutral:r.returnNeutralRows,planned:r.plannedReferenceRows,guards:r.negativeProbes,safetyIssues:r.safetyIssues})); if(r.sampleRows!==174 || r.distinctServiceKeys!==173 || r.returnVehicleRows+r.returnNeutralRows!==r.sampleRows || r.safetyIssues.length || r.negativeProbes['wrong-display-line'].stillImage || r.negativeProbes['missing-source-railway'].stillImage || r.negativeProbes['future-service-date'].unexpectedStillImage || future.allowedStillImage!==3 || future.openEndedReferenceStillImage!==86 || future.stillImage!==future.allowedStillImage+future.openEndedReferenceStillImage) process.exit(1);"
-      - name: Verify JobanMain source-only E531 and northern 701/E721 candidate-only SVG rules
-        run: node --test tests/joban-main-source-only-vehicle.test.cjs tests/joban-main-north-mixed-fleet.test.cjs
-      - name: Verify regional 2611 Ishinomaki / Oga official numbers and PNG guards
-        run: node --test tests/ishinomaki-2611-official-number-png.test.cjs tests/oga-2611-official-number-png.test.cjs
-      - name: Verify Kitakami and Yamada 2611 public numbers, flood/rockfall, valid PNGs
-        run: node --test tests/kitakami-2611-official-number-png.test.cjs tests/kitakami-2611-sql-full-roster.test.cjs tests/yamada-2611-official-number-png.test.cjs
-      - name: Verify 54 Iiyama locals and dated Oykot / Shu Kura service numbers
-        run: node --test tests/iiyama-2611-official-number-png.test.cjs
-      - name: Verify Ominato Nov 2026 exact services and maintenance cancellations
-        run: node --test tests/ominato-2611-official-number-estimate.test.cjs
-      - name: Verify OuMain Nov 2026 six E751 Tsugaru number-to-PNG guards
-        run: node --test tests/oumain-2611-tsugaru-e751-exact-number-png.test.cjs tests/oumain-2611-source-segment-safety.test.cjs
-      - name: Verify Rikutsu West Nov 2026 official numbers and Mogamigawa Rapid
-        run: node --test tests/rikutsu-west-2611-official-number-png.test.cjs
-      - name: Verify Rikuto East Nov 2026 numbers, special rapids and flood closure
-        run: node --test tests/rikuto-east-2611-official-number-png.test.cjs
-      - name: Verify regional 2611 Kururi Karasuyama Hachinohe official numbers and exceptions
-        run: node --test tests/jreast-regional-2611-number-png.test.cjs
-      - name: Verify 2611 Hakushin 91 E129 trains, 7 Inaho, Kairi dates and no wrong art
-        run: node --test tests/hakushin-2611-official-number-png.test.cjs
-      - name: Verify Joetsu 2611 train-number, northern/southern fleets and Shu*Kura calendar
-        run: node --test tests/joetsu-2611-number-vehicle.test.cjs
-      - name: Verify Kamaishi 2611 SQL-number model and Hinabi calendar
-        run: node --test tests/kamaishi-2611-sql-number-vehicle.test.cjs
-      - name: Verify Kashima 2611 SQL number, November 7 swaps, E131/E235 reference artwork
-        run: node --test tests/kashima-2611-sql-number-png.test.cjs
-      - name: Verify Kesennuma 2611 rail and BRT exclusion, November maintenance, KiHa110 art
-        run: node --test tests/kesennuma-2611-rail-sql-number-png.test.cjs
-      - name: Verify Komii 2611 published services, rockfall, HIGH RAIL dates and PNG
-        run: node --test tests/komii-2611-sql-number-png.test.cjs
-      - name: Verify Hanawa 2611 official train number, date and PNG
-        run: node --test tests/hanawa-2611-exact-number-png.test.cjs
-      - name: Verify Kururi 2611 open-rail scope and KiHaE130 PNG
-        run: node --test tests/kururi-2611-open-rail-number-png.test.cjs
-      - name: Verify Mito 2611 exact-number and dated E531 family PNG
-        run: node --test tests/mito-2611-exact-number-e531.test.cjs
-      - name: Verify Kabe 2611 synthetic source quarantine and 227 Red Wing number references
-        run: node --test tests/kabe-2611-redwing-number-scope.test.cjs
-      - name: Verify Kosei 2611 179 source-only M/MH mixed fleet and special exclusions
-        run: node --test tests/kosei-2611-source-fleet.test.cjs
-      - name: Verify JR-West JR Tozai 2611 five official cross-line anchors and fleet isolation
-        run: node --test tests/jrwest-tozai-2611-source-link.test.cjs
-      - name: Verify JR-West Kyoto/Kobe 2611 source-only C/T/M mixed fleet mapping
-        run: node --test tests/jrwest-kyoto-kobe-2611-source-fleet.test.cjs
-      - name: Verify Sotetsu-JR 2611 dual E233/12000 source-only candidate mapping
-        run: node --test tests/sotetsu-jr-direct-2611-fleet-scope.test.cjs
-      - name: Verify Miyo Yahiko 2611 E129 seasonal numbers and dates
-        run: node --test tests/miyo-2611-yahiko-e129-dated-number.test.cjs
-      - name: Verify Oito JR-West 2611 company split, 4xxD number proof and no false PNG
-        run: node --test tests/oito-west-2611-company-kiha120-number.test.cjs
-      - name: Verify Oito JR-East only 2611 SQL number and stock proof
-        run: node --test tests/oito-east-2611-sql-scope.test.cjs
-      - name: Verify Ofunato 2611 rail/BRT and Pokemon proof
-        run: node --test tests/ofunato-2611-rail-brt-pokemon-number-png.test.cjs
-      - name: Verify Gono 2611 numbered planned-service rendering and date admission
-        run: node --test tests/gono-2611-number-schedule.test.cjs
-      - name: Verify Suigun 2611 main/branch KiHa E130, dated extras and missing Kazekko art
-        run: node --test tests/suigun-2611-number-fleet.test.cjs tests/suigun-2611-edge-calendar.test.cjs tests/suigun-branch-2611-completeness.test.cjs tests/suigun-branch-2611-through-continuity.test.cjs
+      - name: Run railway-regional-number-mapping regression group
+        run: node scripts/ci-test-registry.cjs --suite railway-regional-number-mapping
       - name: Verify Tadami 2611 base numbers, source-scope, holiday rules and gallery PNG
         run: |
           node --check data/timetables/jreast-tadami-number-index.js
@@ -385,54 +197,14 @@ jobs:
         run: |
           node --check data/timetables/jreast-yamagata-number-index.js
           node --test tests/yamagata-2611-mixed-vehicle-index.test.cjs
-      - name: Verify Shinonoi 2611 383 Shinano, mixed locals and SQL scope
-        run: node --test tests/shinonoi-2611-number-fleet.test.cjs tests/shinonoi-2611-edge-scope.test.cjs
-      - name: Verify Senzan 2611 E721, SATONO PNG and date-filtered API positions
-        run: node --test tests/senzan-2611-number-fleet.test.cjs tests/senzan-2611-edge-calendar.test.cjs
-      - name: Verify Yokohama 2611 official 622 K numbers and E233-6000 SVG reference image
-        run: node --test tests/yokohama-2611-official-number-png.test.cjs
-      - name: Verify Ryomo November 2611 exact numbers, 211 fleet and E231/E233 exceptions
-        run: node --test tests/ryomo-2611-number-fleet.test.cjs
-      - name: Verify Chuo-Sobu local historical 1179 sources, E235 transfer and Tozai isolation
-        run: node --test tests/chuo-sobu-local-2611-source-scope-and-e235-fleet.test.cjs
-      - name: Verify Chuo Main 2611 four-way published train-number inventory
-        run: node --test tests/chuo-main-2611-number-index.test.cjs
+      - name: Run railway-central-line-mapping regression group
+        run: node scripts/ci-test-registry.cjs --suite railway-central-line-mapping
       - name: Verify E233/E231 numbered mixed-fleet references and archived 215 trains
         run: |
           node --check data/timetables/jreast-shonan-mixed-number-index.js
           node --test tests/shonan-215-202611-number-families.test.cjs
-      - name: Verify dated references, Takao source handover and train split/join rules
-        run: node --test tests/scheduled-vehicle-mapping.test.cjs tests/chuo-takao-source-handover.test.cjs tests/chuo-main-timetable-only.test.cjs tests/chuo-main-official-vehicle-index.test.cjs tests/train-coupling.test.cjs
-      - name: Verify JR Central Tokaido 2026 F/M SQL PNG scope
-        run: node --test tests/tokaido-central-sql-png-range.test.cjs
-      - name: Verify JR Central Tokaido sparse dated train-position estimation
-        run: node --test tests/tokaido-central-sparse-estimate.test.cjs
-      - name: Verify source-linked JR Central dated candidate staging
-        run: node --test tests/tokaido-central-research-candidates.test.cjs
-      - name: Verify vehicle PNG decisions and SVG projection
-        run: node tools/train-png-display-contract.test.cjs
-      - name: Verify Seibu Toshima topology and unverified PNG scope
-        run: node tools/seibu-toshima-202611-audit.test.cjs
-      - name: Verify Seibu Chichibu intervals and 4000-family PNG isolation
-        run: node --test tests/seibu-chichibu-202611-correction.test.cjs
-      - name: Verify Osaka Higashi SQL adapter, Mahoroba scope and quarantine diagnostics
-        run: node --test tests/osaka-higashi-2611-*.test.cjs tools/route-timetable-service-calendar.test.cjs
-      - name: Verify SQL candidate identity boundaries
-        run: node tools/train-sql-vehicle-mapping.test.cjs
-      - name: Verify Shinkansen service-name and strict run-link boundaries
-        run: node tools/train-sql-service-reconciliation.test.cjs
-      - name: Verify sourced service crosswalk and scoped N700S model
-        run: node tools/train-official-source-crosswalk.test.cjs
-      - name: Verify sourced JR mixed fleet plans never become exact PNGs
-        run: node tools/train-official-fleet-plan.test.cjs
-      - name: Verify conventional-line scoped source maps and no-guessing boundaries
-        run: node tools/train-conventional-source-mapping.test.cjs
-      - name: Verify scoped Keio and Tobu artwork and multi-vehicle Kuroshio
-        run: node tools/train-conventional-expansion.test.cjs
-      - name: Verify non-exclusive JR West fleet and JR Kyushu corridor references
-        run: node tools/train-regional-fleet-scope.test.cjs
-      - name: Verify fan-source audit and official Sonic double-clock matches
-        run: node tools/train-railfan-official-corroboration.test.cjs
+      - name: Run railway-sql-source-contracts regression group
+        run: node scripts/ci-test-registry.cjs --suite railway-sql-source-contracts
       - name: Verify official Hamakawasaki branch timetable and exact live isolation
         run: |
           node --check data/timetables/nambu-branch-official.js

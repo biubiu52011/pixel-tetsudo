@@ -52,5 +52,8 @@
     "tools/shinkansen-line-identity.test.cjs",
     "tools/tourism-exit-integrity.test.cjs"
   ],
-  "quarantined": {}
+  "quarantined": {},
+  "auditOnly": {
+    "tests/api-network-coverage-contract.test.cjs": "历史批次快照与固定线路总数的审计契约，归属 audit-api-network-coverage.yml；不将历史快照当作现役发布门禁。"
+  }
 }

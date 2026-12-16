@@ -48,42 +48,12 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Test page script manifest
-        run: node --test tests/page-scripts.test.cjs
-      - name: Verify canonical line ordering and train overview
-        run: node --test tests/line-overview-presentation.test.cjs tests/train-overview-dom.test.cjs
+      - name: Run pages-manifest-presentation regression group
+        run: node scripts/ci-test-registry.cjs --suite pages-manifest-presentation
       - name: Verify CI test registry and mandatory extended regressions
         run: node scripts/ci-test-registry.cjs
-      - name: Verify multilingual site switching and station names
-        run: node --test tests/site-auto-translation.test.cjs tests/station-i18n-completeness.test.cjs
-      - name: Verify Sotetsu-JR published November train clocks, vehicle PNG mapping and date guards
-        run: node --test tests/sotetsu-jr-direct-2611-clock-proof.test.cjs
-      - name: Verify full Kawagoe west ODPT timetable and shared fleet boundaries
-        run: node --test tests/kawagoe-2611-odpt-roster.test.cjs
-      - name: Verify SVG sizing and train module boundaries
-        run: node --test tests/trains-svg-visual-contract.test.cjs tests/train-module-boundaries.test.cjs
-      - name: Exercise line-scoped loader and SQL artwork contract
-        run: node --test tests/train-detail-loader-runtime.test.cjs
-      - name: Verify two-tier region and operator filters
-        run: node --test tests/railway-region-filter.test.cjs
-      - name: Verify Rinkai line color, station transfers and Saikyo handover
-        run: node --test tests/rinkai-line-audit.test.cjs
-      - name: Verify JR-Central ChuoCentral canonical 40-station SQL route and Okuwa safety
-        run: node --test tests/chuo-central-sql-registry.test.cjs
-      - name: Verify operator filter labels
-        run: node --test tests/operator-labels.test.cjs
-      - name: Verify history card responsive layout
-        run: node --test tests/history-responsive-layout.test.cjs
-      - name: Verify JR East Yamanote official train-number evidence batch
-        run: node --test tests/jreast-yamanote-2611-official-number-evidence.test.cjs
-      - name: Verify JR East Tadami official train-number evidence batch
-        run: node --test tests/jreast-tadami-2611-official-number-evidence.test.cjs
-      - name: Verify JR-West JR Tōzai read-only source evidence
-        run: node --test tests/jrwest-tozai-evidence-feed-runtime.test.cjs
-      - name: Forbid supplementary information panels in train-map details
-        run: node --test tests/train-detail-no-evidence-panels.test.cjs
-      - name: Verify geometry reuse only on position snapshots
-        run: node --test tests/trains-geometry-position-snapshot.test.cjs
+      - name: Run pages-ui-data-contracts regression group
+        run: node scripts/ci-test-registry.cjs --suite pages-ui-data-contracts
       - name: Verify UI content, accessibility and cross-page UX contracts
         run: |
           node --test tests/ux-content-clarity.test.cjs
@@ -93,10 +63,8 @@ jobs:
           node --test tests/ui-cross-page-consistency.test.cjs
           node --test tests/architecture-ownership.test.cjs
           node --test tests/rail-service-calendar-ownership.test.cjs
-      - name: Verify Tobu Kameido official stations and train PNG boundaries
-        run: node --test tests/tobu-kameido-line-assets.test.cjs
-      - name: Verify Hamakawasaki transfer badges
-        run: node --test tools/hamakawasaki-transfer-badges.test.cjs
+      - name: Run pages-transfer-contracts regression group
+        run: node scripts/ci-test-registry.cjs --suite pages-transfer-contracts
       - name: Verify run-information state handling
         run: |
           node --check js/runinfo-evaluator.js

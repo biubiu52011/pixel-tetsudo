@@ -11,6 +11,7 @@
 | [`../ENGINEERING.md`](../ENGINEERING.md) | 长期架构、数据和验证规则 |
 | [`COMPONENTS.md`](COMPONENTS.md) | 当前模块所有权、API 与加载关系 |
 | [`../PROGRESS.md`](../PROGRESS.md) | 执行状态和证据日志 |
+| [`../.github/CI-CD.md`](../.github/CI-CD.md) | CI/CD 入口、测试归属和执行维护 |
 
 ## 历史文档
 

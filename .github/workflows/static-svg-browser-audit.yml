@@ -35,7 +35,12 @@ jobs:
       - name: Install Chromium driver
         run: |
           npm install --no-save --no-package-lock playwright@1.57.0
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
+          # 优先使用 runner 已安装的系统依赖；仅在真实启动失败时安装。
+          if ! node -e 'const {chromium}=require("playwright"); (async()=>{const b=await chromium.launch({headless:true}); await b.close()})().catch(e=>{console.error(e);process.exit(1)})'; then
+            npx playwright install-deps chromium
+            node -e 'const {chromium}=require("playwright"); (async()=>{const b=await chromium.launch({headless:true}); await b.close()})().catch(e=>{console.error(e);process.exit(1)})'
+          fi
       - name: Enforce 56 mounted SVG visual scenarios
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory .pages-dist > /tmp/svg-audit-server.log 2>&1 &
