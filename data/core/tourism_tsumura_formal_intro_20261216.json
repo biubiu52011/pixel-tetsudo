@@ -1,0 +1,259 @@
+{
+  "base": "33f17d4e58308d8eacdb00183e958c93d0b374a0",
+  "reviewedAt": "2026-12-16",
+  "name": "レストランツムラ",
+  "sources": [
+    "https://tabelog.com/tokyo/A1310/A131004/13127900/",
+    "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/lunch/",
+    "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/",
+    "https://oising.jp/restauranttsumura/"
+  ],
+  "notes": [
+    "四语正式观光资料三段式介绍；保留上一轮已核验的精确开业日期、附汤、肉类配方、12席及全席禁烟。",
+    "鸡肉饭与半熟蛋卷由店方菜单及报道交叉确认。仅修改desc与desc_i18n；其他字段及上一轮历史证据不变。"
+  ],
+  "before": {
+    "name": "レストランツムラ",
+    "coord": [
+      35.711488,
+      139.754337
+    ],
+    "dist": "春日駅 A6出口 徒歩2分／後楽園駅 8出口 徒歩5分（店舗案内）",
+    "desc": "2011年5月1日開業の文京区西片の洋食店。ランチの特製オムライスはスープ付きで、デミグラス、キノコクリーム、2種類のソースを選べる。ディナーには黒毛和牛と国産豚の合挽肉を使ったハンバーグなどの洋食もある。店内は12席で全席禁煙。",
+    "tags": [
+      "all",
+      "food",
+      "restaurant"
+    ],
+    "image": "../images/観光地/レストランツムラ.jpg",
+    "hours": "12:00～14:00（L.O.13:30）／18:00～22:00（料理L.O.20:30、ドリンクL.O.21:30）／月・火曜休（祝日も休）",
+    "fee": "昼1,000～1,999円／夜3,000～3,999円（口コミ集計・目安）",
+    "name_i18n": {
+      "ja": "レストランツムラ",
+      "zh": "津村餐厅",
+      "en": "Restaurant Tsumura",
+      "ko": "레스토랑 쓰무라"
+    },
+    "desc_i18n": {
+      "ja": "2011年5月1日開業の文京区西片の洋食店。ランチの特製オムライスはスープ付きで、デミグラス、キノコクリーム、2種類のソースを選べる。ディナーには黒毛和牛と国産豚の合挽肉を使ったハンバーグなどの洋食もある。店内は12席で全席禁煙。",
+      "zh": "2011年5月1日开业，位于文京区西片的日式西餐厅。午餐特制蛋包饭附汤，可选德米格拉斯酱、蘑菇奶油酱或双酱。晚餐另有黑毛和牛与日本国产猪肉混合肉馅制成的汉堡肉饼等西餐。店内12席，全席禁烟。",
+      "en": "A Japanese-style Western restaurant opened on May 1, 2011 in Nishikata, Bunkyo. Its lunch omelette rice comes with soup and a choice of demi-glace, mushroom cream or both sauces. Dinner includes hamburger steaks made with Japanese Black beef and domestic pork. All 12 seats are non-smoking.",
+      "ko": "2011년 5월 1일 문을 연 분쿄구 니시카타의 양식당. 점심 특제 오므라이스는 데미글라스, 버섯 크림 또는 두 가지 소스 중 선택할 수 있으며 수프가 포함된다. 저녁에는 흑모 와규와 일본산 돼지고기를 섞은 함박스테이크 등도 제공한다. 12석 모두 금연이다."
+    },
+    "hours_i18n": {
+      "ja": "12:00～14:00（L.O.13:30）／18:00～22:00（料理L.O.20:30、ドリンクL.O.21:30）／月・火曜休（祝日も休）",
+      "zh": "12:00–14:00（最后点餐13:30）／18:00–22:00（餐品20:30、饮品21:30停止点单）／周一、周二休息（含节假日）",
+      "en": "12:00–14:00 (last order 13:30); 18:00–22:00 (food last order 20:30, drinks 21:30); closed Mon and Tue, including holidays.",
+      "ko": "12:00~14:00(주문 마감 13:30) / 18:00~22:00(음식 20:30, 음료 21:30 주문 마감) / 월·화 휴무(공휴일 포함)"
+    },
+    "fee_i18n": {
+      "ja": "昼1,000～1,999円／夜3,000～3,999円（口コミ集計・目安）",
+      "zh": "午餐1,000–1,999日元／晚餐3,000–3,999日元（评价统计，仅供参考）",
+      "en": "Lunch ¥1,000–1,999; dinner ¥3,000–3,999 (review-based estimates).",
+      "ko": "점심 1,000~1,999엔 / 저녁 3,000~3,999엔(후기 집계 기준)"
+    },
+    "address": "東京都文京区西片1-2-7",
+    "visitNotes": [
+      {
+        "text": "予約はディナーのみ、2名以上・1人3,000円以上。小学生未満は入店不可。",
+        "i18n": {
+          "ja": "予約はディナーのみ、2名以上・1人3,000円以上。小学生未満は入店不可。",
+          "zh": "仅晚餐接受预约，须2人以上且人均消费至少3,000日元；未达小学年龄的儿童不得入店。",
+          "en": "Dinner reservations only, for at least two people spending at least ¥3,000 each. Children below elementary-school age are not admitted.",
+          "ko": "예약은 저녁에만 2명 이상, 1인 3,000엔 이상 이용 시 가능하다. 초등학생 미만은 입장할 수 없다."
+        }
+      }
+    ],
+    "menu": [
+      {
+        "item": "ランチ 特製オムライス（デミグラスソース）",
+        "price": "1,600円",
+        "sourceUrl": "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/lunch/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "ランチ 特製オムライス（キノコクリームソース）",
+        "price": "1,800円",
+        "sourceUrl": "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/lunch/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "ランチ 特製オムライス（デミグラス＆キノコクリームソース）",
+        "price": "1,600円",
+        "sourceUrl": "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/lunch/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "ディナー デミハンバーグ",
+        "price": "2,000円",
+        "sourceUrl": "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "ディナー チーズハンバーグ",
+        "price": "2,200円",
+        "sourceUrl": "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "ランチ 特製オムライス（デミグラスソース）",
+        "zh": "午餐 特制蛋包饭（德米格拉斯酱）",
+        "en": "Lunch special omelette rice (demi-glace)",
+        "ko": "점심 특제 오므라이스(데미글라스)"
+      },
+      {
+        "ja": "ランチ 特製オムライス（キノコクリームソース）",
+        "zh": "午餐 特制蛋包饭（蘑菇奶油酱）",
+        "en": "Lunch special omelette rice (mushroom cream)",
+        "ko": "점심 특제 오므라이스(버섯 크림)"
+      },
+      {
+        "ja": "ランチ 特製オムライス（デミグラス＆キノコクリームソース）",
+        "zh": "午餐 特制蛋包饭（双酱）",
+        "en": "Lunch special omelette rice (both sauces)",
+        "ko": "점심 특제 오므라이스(두 가지 소스)"
+      },
+      {
+        "ja": "ディナー デミハンバーグ",
+        "zh": "晚餐 德米格拉斯酱汉堡肉饼",
+        "en": "Dinner demi-glace hamburger steak",
+        "ko": "저녁 데미글라스 함박스테이크"
+      },
+      {
+        "ja": "ディナー チーズハンバーグ",
+        "zh": "晚餐 芝士汉堡肉饼",
+        "en": "Dinner cheese hamburger steak",
+        "ko": "저녁 치즈 함박스테이크"
+      }
+    ]
+  },
+  "after": {
+    "name": "レストランツムラ",
+    "coord": [
+      35.711488,
+      139.754337
+    ],
+    "dist": "春日駅 A6出口 徒歩2分／後楽園駅 8出口 徒歩5分（店舗案内）",
+    "desc": "レストランツムラは、2011年5月1日に東京都文京区西片で開業した洋食店である。春日駅に近い西片地区に位置し、日本の洋食文化を代表するオムライスやハンバーグなどの料理を提供している。\n\nランチの代表的なメニューは、チキンライスに半熟のオムレツを合わせた特製オムライス。スープが付き、デミグラスソース、キノコクリームソースのほか、両方のソースを組み合わせたメニューも用意されている。\n\nディナーでは、黒毛和牛と国産豚の合挽肉を使用したハンバーグなどの洋食メニューを提供している。店内は12席の小規模な構成で、全席禁煙である。",
+    "tags": [
+      "all",
+      "food",
+      "restaurant"
+    ],
+    "image": "../images/観光地/レストランツムラ.jpg",
+    "hours": "12:00～14:00（L.O.13:30）／18:00～22:00（料理L.O.20:30、ドリンクL.O.21:30）／月・火曜休（祝日も休）",
+    "fee": "昼1,000～1,999円／夜3,000～3,999円（口コミ集計・目安）",
+    "name_i18n": {
+      "ja": "レストランツムラ",
+      "zh": "津村餐厅",
+      "en": "Restaurant Tsumura",
+      "ko": "레스토랑 쓰무라"
+    },
+    "desc_i18n": {
+      "ja": "レストランツムラは、2011年5月1日に東京都文京区西片で開業した洋食店である。春日駅に近い西片地区に位置し、日本の洋食文化を代表するオムライスやハンバーグなどの料理を提供している。\n\nランチの代表的なメニューは、チキンライスに半熟のオムレツを合わせた特製オムライス。スープが付き、デミグラスソース、キノコクリームソースのほか、両方のソースを組み合わせたメニューも用意されている。\n\nディナーでは、黒毛和牛と国産豚の合挽肉を使用したハンバーグなどの洋食メニューを提供している。店内は12席の小規模な構成で、全席禁煙である。",
+      "zh": "Restaurant Tsumura（レストランツムラ）是一家于2011年5月1日在东京都文京区西片开业的日式西餐厅。餐厅位于春日站附近，主要提供蛋包饭、汉堡肉饼等具有日本洋食文化特色的料理。\n\n午餐的代表性料理为特制蛋包饭，以鸡肉饭搭配半熟蛋卷，附汤，并提供德米格拉斯酱、蘑菇奶油酱及双酱三种选择。\n\n晚餐则提供以黑毛和牛及日本国产猪肉混合肉馅制成的汉堡肉饼等洋食料理。餐厅设有12个座席，全部禁烟。",
+      "en": "Restaurant Tsumura is a Japanese-style Western restaurant that opened on May 1, 2011, in Nishikata, Bunkyo, Tokyo. Located near Kasuga Station, it serves dishes associated with Japan’s yoshoku culinary tradition, including omelette rice and hamburger steak.\n\nIts signature lunch dish is a special omelette rice, consisting of chicken rice topped with a soft-cooked omelette. It comes with soup and a choice of demi-glace sauce, mushroom cream sauce or a combination of the two.\n\nThe dinner menu includes hamburger steaks made with a blend of Japanese Black beef and domestic Japanese pork, among other Western-style dishes. The restaurant has 12 seats, all non-smoking.",
+      "ko": "레스토랑 쓰무라는 2011년 5월 1일 도쿄도 분쿄구 니시카타에 문을 연 일본식 양식 전문점이다. 가스가역 인근에 위치하며 오므라이스와 함박스테이크 등 일본의 양식 문화를 대표하는 요리를 제공한다.\n\n점심 대표 메뉴는 치킨라이스에 반숙 오믈렛을 얹은 특제 오므라이스이다. 수프가 함께 제공되며 데미글라스 소스, 버섯 크림 소스 또는 두 가지 소스를 함께 선택할 수 있다.\n\n저녁에는 흑모 와규와 일본산 돼지고기를 섞어 만든 함박스테이크 등 양식 메뉴를 제공한다. 좌석은 총 12석이며 전 좌석 금연이다."
+    },
+    "hours_i18n": {
+      "ja": "12:00～14:00（L.O.13:30）／18:00～22:00（料理L.O.20:30、ドリンクL.O.21:30）／月・火曜休（祝日も休）",
+      "zh": "12:00–14:00（最后点餐13:30）／18:00–22:00（餐品20:30、饮品21:30停止点单）／周一、周二休息（含节假日）",
+      "en": "12:00–14:00 (last order 13:30); 18:00–22:00 (food last order 20:30, drinks 21:30); closed Mon and Tue, including holidays.",
+      "ko": "12:00~14:00(주문 마감 13:30) / 18:00~22:00(음식 20:30, 음료 21:30 주문 마감) / 월·화 휴무(공휴일 포함)"
+    },
+    "fee_i18n": {
+      "ja": "昼1,000～1,999円／夜3,000～3,999円（口コミ集計・目安）",
+      "zh": "午餐1,000–1,999日元／晚餐3,000–3,999日元（评价统计，仅供参考）",
+      "en": "Lunch ¥1,000–1,999; dinner ¥3,000–3,999 (review-based estimates).",
+      "ko": "점심 1,000~1,999엔 / 저녁 3,000~3,999엔(후기 집계 기준)"
+    },
+    "address": "東京都文京区西片1-2-7",
+    "visitNotes": [
+      {
+        "text": "予約はディナーのみ、2名以上・1人3,000円以上。小学生未満は入店不可。",
+        "i18n": {
+          "ja": "予約はディナーのみ、2名以上・1人3,000円以上。小学生未満は入店不可。",
+          "zh": "仅晚餐接受预约，须2人以上且人均消费至少3,000日元；未达小学年龄的儿童不得入店。",
+          "en": "Dinner reservations only, for at least two people spending at least ¥3,000 each. Children below elementary-school age are not admitted.",
+          "ko": "예약은 저녁에만 2명 이상, 1인 3,000엔 이상 이용 시 가능하다. 초등학생 미만은 입장할 수 없다."
+        }
+      }
+    ],
+    "menu": [
+      {
+        "item": "ランチ 特製オムライス（デミグラスソース）",
+        "price": "1,600円",
+        "sourceUrl": "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/lunch/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "ランチ 特製オムライス（キノコクリームソース）",
+        "price": "1,800円",
+        "sourceUrl": "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/lunch/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "ランチ 特製オムライス（デミグラス＆キノコクリームソース）",
+        "price": "1,600円",
+        "sourceUrl": "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/lunch/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "ディナー デミハンバーグ",
+        "price": "2,000円",
+        "sourceUrl": "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "ディナー チーズハンバーグ",
+        "price": "2,200円",
+        "sourceUrl": "https://tabelog.com/tokyo/A1310/A131004/13127900/dtlmenu/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "ランチ 特製オムライス（デミグラスソース）",
+        "zh": "午餐 特制蛋包饭（德米格拉斯酱）",
+        "en": "Lunch special omelette rice (demi-glace)",
+        "ko": "점심 특제 오므라이스(데미글라스)"
+      },
+      {
+        "ja": "ランチ 特製オムライス（キノコクリームソース）",
+        "zh": "午餐 特制蛋包饭（蘑菇奶油酱）",
+        "en": "Lunch special omelette rice (mushroom cream)",
+        "ko": "점심 특제 오므라이스(버섯 크림)"
+      },
+      {
+        "ja": "ランチ 特製オムライス（デミグラス＆キノコクリームソース）",
+        "zh": "午餐 特制蛋包饭（双酱）",
+        "en": "Lunch special omelette rice (both sauces)",
+        "ko": "점심 특제 오므라이스(두 가지 소스)"
+      },
+      {
+        "ja": "ディナー デミハンバーグ",
+        "zh": "晚餐 德米格拉斯酱汉堡肉饼",
+        "en": "Dinner demi-glace hamburger steak",
+        "ko": "저녁 데미글라스 함박스테이크"
+      },
+      {
+        "ja": "ディナー チーズハンバーグ",
+        "zh": "晚餐 芝士汉堡肉饼",
+        "en": "Dinner cheese hamburger steak",
+        "ko": "저녁 치즈 함박스테이크"
+      }
+    ]
+  }
+}
