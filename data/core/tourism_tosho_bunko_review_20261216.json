@@ -1,0 +1,290 @@
+{
+  "base": "aeafa0ade35b3a27323083e5a3616e72d845a0dc",
+  "reviewedAt": "2026-12-16",
+  "name": "東書文庫",
+  "sources": [
+    "https://www.tosho-bunko.jp/about-us/about-us01.html",
+    "https://www.tosho-bunko.jp/about-us/about-us03.html",
+    "https://www.tosho-bunko.jp/user-guide/user-guide02.html",
+    "https://www.tosho-bunko.jp/user-guide/user-guide01.html",
+    "https://www.tosho-bunko.jp/user-guide/user-guide04.html",
+    "https://www.tosho-bunko.jp/user-guide/user-guide03.html",
+    "https://www.tosho-bunko.jp/collection/collection02.html",
+    "https://kunishitei.bunka.go.jp/heritage/detail/201/00011323",
+    "https://www.tokyo-shoseki.co.jp/product/topics/tosho_bunko.html",
+    "https://www.kanko.city.kita.lg.jp/spot/363-2/"
+  ],
+  "imageCandidate": {
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tosho_Bunko_Building.JPG",
+    "author": "Abasaa (あばさー)",
+    "license": "Public domain (author dedication)",
+    "date": "2012-12-24",
+    "status": "not downloaded; DNS unavailable; no runtime reference"
+  },
+  "notes": [
+    "既有坐标保留，非入口实测。",
+    "旧图为1789年刊行教材照片，馆藏身份与授权未核实，撤引用保留文件。",
+    "看点为馆藏主题及参观指南，不承诺指定文献常设展示。"
+  ],
+  "before": {
+    "name": "東書文庫",
+    "coord": [
+      35.751318,
+      139.743325
+    ],
+    "dist": "王子駅から徒歩13分（都電・栄町から3分）",
+    "desc": "日本初の教科書専門図書館。鎌倉時代から現代までの教科書を所蔵し、明治期の資料は国の重要文化財。",
+    "tags": [
+      "all",
+      "history",
+      "museum"
+    ],
+    "image": "../images/観光地/東書文庫.jpg",
+    "bestTime": "昼",
+    "hours": "9:30～16:00。展示室：月～金、閲覧室：水～金。電話予約制。12:00～13:00は展示見学・資料出納不可。",
+    "fee": "見学無料（要事前予約）",
+    "tips": [
+      "完全予約制なので事前連絡を",
+      "入館無料",
+      "時代ごとの教科書を見比べられる"
+    ],
+    "name_i18n": {
+      "ja": "東書文庫",
+      "zh": "东书文库",
+      "en": "Tosho Bunko",
+      "ko": "도쇼분고"
+    },
+    "desc_i18n": {
+      "ja": "日本初の教科書専門図書館。鎌倉時代から現代までの教科書を所蔵し、明治期の資料は国の重要文化財。",
+      "zh": "日本首座教科书专门图书馆，收藏自镰仓时代至今的教科书，明治期资料为国家重要文化财。",
+      "en": "Japan's first textbook library, holding textbooks from the Kamakura period to today; Meiji-era materials are a National Important Cultural Property.",
+      "ko": "일본 최초 교과서 전문 도서관, 가마쿠라 시대~현재 교과서 소장, 메이지기 자료는 국가 중요문화재."
+    },
+    "hours_i18n": {
+      "ja": "9:30～16:00。展示室：月～金、閲覧室：水～金。電話予約制。12:00～13:00は展示見学・資料出納不可。",
+      "zh": "9:30–16:00。展览室周一至五，阅览室周三至五。须电话预约；12:00–13:00暂停参观和调取资料。",
+      "en": "9:30–16:00. Exhibition room Mon–Fri; reading room Wed–Fri. Advance phone reservation; no exhibition visits or material retrieval 12:00–13:00.",
+      "ko": "9:30~16:00. 전시실 월~금, 열람실 수~금. 전화 사전 예약 필수. 12:00~13:00 전시 관람 및 자료 출납 불가."
+    },
+    "fee_i18n": {
+      "ja": "見学無料（要事前予約）",
+      "zh": "参观免费（需提前预约）",
+      "en": "Free viewing (reservation required)",
+      "ko": "견학 무료（사전 예약 필요）"
+    },
+    "bestTime_i18n": {
+      "ja": "昼",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "完全予約制なので事前連絡を",
+        "入館無料",
+        "時代ごとの教科書を見比べられる"
+      ],
+      "zh": [
+        "完全预约制请提前联系",
+        "免费入馆",
+        "可对比各时代教科书"
+      ],
+      "en": [
+        "Reservation is required",
+        "Admission is free",
+        "Compare textbooks across eras"
+      ],
+      "ko": [
+        "완전예약제라 사전 연락",
+        "입관 무료",
+        "시대별 교과서 비교 관람"
+      ]
+    },
+    "address": "東京都北区栄町48-23"
+  },
+  "after": {
+    "name": "東書文庫",
+    "coord": [
+      35.751318,
+      139.743325
+    ],
+    "dist": "都電栄町駅 徒歩3分／JR王子駅南口 徒歩10分／南北線王子駅1番出口 徒歩13分（公式案内）",
+    "desc": "北区栄町にある東京書籍附設の教科書専門図書館。東京書籍の創立25周年記念事業として1936年6月25日に開館した、日本初の教科書図書館である。1945年の空襲で焼失を免れた建物にはアール・デコの意匠が残り、1999年に北区指定有形文化財となった。\n\n鎌倉時代の古い教育文献から江戸時代の往来物、近代・現代の教科書、掛図、原画、版木など約16万点を収蔵する。うち明治初期から昭和20年度の文部省著作教科書までの近代教科書関係資料76,420点が2009年に国の重要文化財に指定された。\n\n展示室では各時代の教材を通じて教育と出版の変遷を知ることができる。閲覧室では保存状態などの条件に応じて所蔵資料を請求できる。2026年に開館90周年を迎えた。展示見学・資料閲覧はいずれも電話での事前予約制で、入館無料。",
+    "tags": [
+      "all",
+      "history",
+      "museum"
+    ],
+    "bestTime": "昼",
+    "hours": "9:30～16:00。展示室：月～金、閲覧室：水～金。12:00～13:00は展示見学・資料出納休止。土日祝・年末年始・臨時休館日を除く（電話予約制）",
+    "fee": "見学無料（要事前予約）",
+    "tips": [
+      "展示室・閲覧室とも事前に電話予約（03-3927-3680）。受付票または閲覧票の記入と身分証明書の提示が必要。",
+      "展示室の撮影は原則不可。閲覧資料の自己撮影、館外貸出は不可。保存状態によって閲覧できない資料もある。",
+      "閲覧時は手を洗って乾かし、携帯電話等をロッカーに預け、筆記には鉛筆を使用。昼休みは資料を一旦返却する。",
+      "都電栄町駅徒歩3分、JR王子駅南口徒歩10分、南北線王子駅1番出口徒歩13分。駐車場なし。",
+      "展示内容や休館日は変更される場合がある。特定の教科書を閲覧したい場合は予約時に確認。館内での食事は不可。"
+    ],
+    "name_i18n": {
+      "ja": "東書文庫",
+      "zh": "东书文库",
+      "en": "Tosho Bunko",
+      "ko": "도쇼분고"
+    },
+    "desc_i18n": {
+      "ja": "北区栄町にある東京書籍附設の教科書専門図書館。東京書籍の創立25周年記念事業として1936年6月25日に開館した、日本初の教科書図書館である。1945年の空襲で焼失を免れた建物にはアール・デコの意匠が残り、1999年に北区指定有形文化財となった。\n\n鎌倉時代の古い教育文献から江戸時代の往来物、近代・現代の教科書、掛図、原画、版木など約16万点を収蔵する。うち明治初期から昭和20年度の文部省著作教科書までの近代教科書関係資料76,420点が2009年に国の重要文化財に指定された。\n\n展示室では各時代の教材を通じて教育と出版の変遷を知ることができる。閲覧室では保存状態などの条件に応じて所蔵資料を請求できる。2026年に開館90周年を迎えた。展示見学・資料閲覧はいずれも電話での事前予約制で、入館無料。",
+      "zh": "位于北区荣町，是东京书籍附设的教科书专业图书馆。作为东京书籍成立25周年纪念事业，于1936年6月25日开馆，是日本首座教科书图书馆。建筑在1945年空袭中幸存，保留装饰艺术风格，并于1999年被指定为北区有形文化财。\n\n馆藏约16万件，包括镰仓时代教育文献、江户时代往来物、近现代教科书、挂图、原画和雕版等。其中自明治初期至1945学年度文部省编写教材的近代教科书相关资料76,420件，于2009年被指定为国家重要文化财。\n\n展览室通过各时期教材呈现教育与出版史的变化；阅览室可按资料保存状况等条件申请查阅。2026年迎来开馆90周年。展览参观和资料阅览均需提前电话预约，免费入馆。",
+      "en": "Located in Sakaecho, Kita City, this specialist textbook library was founded by Tokyo Shoseki to commemorate its 25th anniversary and opened on 25 June 1936 as Japan's first textbook library. Its Art Deco building survived the 1945 air raids and became a ward-designated tangible cultural property in 1999.\n\nThe collection comprises around 160,000 items, from medieval educational texts and Edo-period oraimono to modern textbooks, wall charts, original illustrations and printing blocks. In 2009, 76,420 items dating from the early Meiji era through Ministry of Education textbooks for the 1945 school year were designated national Important Cultural Property.\n\nThe exhibition room traces changes in education and publishing through textbooks from different periods. Readers may request holdings subject to preservation restrictions. The library marked its 90th anniversary in 2026. Exhibition visits and reading-room access are free but require advance telephone reservations.",
+      "ko": "기타구 사카에초에 있는 도쿄서적 부설 교과서 전문 도서관이다. 창립 25주년 기념 사업으로 1936년 6월 25일 개관한 일본 최초의 교과서 도서관이다. 1945년 공습에서 소실을 면한 건물에는 아르데코 양식이 남아 있으며 1999년 기타구 지정 유형문화재가 되었다.\n\n가마쿠라 시대 교육 문헌, 에도 시대 오라이모노, 근현대 교과서, 괘도, 원화, 판목 등 약 16만 점을 소장한다. 메이지 초기부터 1945학년도 문부성 저작 교과서까지의 근대 교과서 관련 자료 76,420점이 2009년 국가 중요문화재로 지정되었다.\n\n전시실에서는 시대별 교재로 교육과 출판의 변화를 살펴볼 수 있다. 열람실에서는 보존 상태 등에 따라 소장 자료를 신청하여 열람할 수 있다. 2026년에 개관 90주년을 맞았다. 전시 관람과 자료 열람은 무료이며 전화 사전 예약이 필요하다."
+    },
+    "hours_i18n": {
+      "ja": "9:30～16:00。展示室：月～金、閲覧室：水～金。12:00～13:00は展示見学・資料出納休止。土日祝・年末年始・臨時休館日を除く（電話予約制）",
+      "zh": "9:30–16:00；展览室周一至周五，阅览室周三至周五；12:00–13:00暂停展览参观及资料出纳。周末、节假日、年末年初及临时闭馆日除外（电话预约）",
+      "en": "09:30–16:00; exhibitions Mon–Fri, reading room Wed–Fri. Exhibition visits and material retrieval suspended 12:00–13:00. Closed weekends, holidays, year-end/New Year and temporary closures (phone booking required).",
+      "ko": "9:30~16:00. 전시실 월~금, 열람실 수~금. 12:00~13:00 전시 관람·자료 출납 중단. 주말·공휴일·연말연시·임시 휴관일 제외(전화 예약제)."
+    },
+    "fee_i18n": {
+      "ja": "見学無料（要事前予約）",
+      "zh": "参观免费（需提前预约）",
+      "en": "Free viewing (reservation required)",
+      "ko": "견학 무료（사전 예약 필요）"
+    },
+    "bestTime_i18n": {
+      "ja": "昼",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "展示室・閲覧室とも事前に電話予約（03-3927-3680）。受付票または閲覧票の記入と身分証明書の提示が必要。",
+        "展示室の撮影は原則不可。閲覧資料の自己撮影、館外貸出は不可。保存状態によって閲覧できない資料もある。",
+        "閲覧時は手を洗って乾かし、携帯電話等をロッカーに預け、筆記には鉛筆を使用。昼休みは資料を一旦返却する。",
+        "都電栄町駅徒歩3分、JR王子駅南口徒歩10分、南北線王子駅1番出口徒歩13分。駐車場なし。",
+        "展示内容や休館日は変更される場合がある。特定の教科書を閲覧したい場合は予約時に確認。館内での食事は不可。"
+      ],
+      "zh": [
+        "展览及阅览均须提前电话预约（03-3927-3680）；到馆填写接待表或阅览表并出示身份证件。",
+        "展览室原则上禁止摄影；阅览资料不得自行拍摄或外借，部分资料因保存状况无法阅览。",
+        "阅览前洗手擦干，手机等物品寄存储物柜，使用铅笔记录；午休时须暂时归还资料。",
+        "都电荣町站步行3分钟、JR王子站南口10分钟、南北线王子站1号出口13分钟；无停车场。",
+        "展览内容和闭馆日期可能变化；如需查阅特定教材，请预约时确认。馆内不得进食。"
+      ],
+      "en": [
+        "Book exhibition or reading-room visits by phone (03-3927-3680); complete the appropriate visitor form and present identification.",
+        "Exhibition photography is generally prohibited; personal photography of reading materials and external loans are not allowed. Some holdings cannot be consulted for preservation reasons.",
+        "Wash and dry hands before reading, store phones and other belongings in lockers, and use pencils for notes. Return materials during the lunch break.",
+        "3 min from Sakaecho tram stop, 10 min from JR Oji South Exit, 13 min from Namboku Line Oji Exit 1. No parking.",
+        "Exhibits and closure dates may change. Confirm availability of specific textbooks when booking. Eating is not permitted indoors."
+      ],
+      "ko": [
+        "전시·열람 모두 전화 사전 예약(03-3927-3680). 접수표 또는 열람표 작성 및 신분증 제시가 필요하다.",
+        "전시실 촬영은 원칙적으로 금지. 열람 자료 직접 촬영 및 관외 대출 불가. 보존 상태에 따라 열람이 제한될 수 있다.",
+        "열람 전 손을 씻고 말리며 휴대전화 등은 사물함에 보관하고 필기는 연필을 사용한다. 점심시간에는 자료를 일시 반납한다.",
+        "도덴 사카에초역 도보 3분, JR 오지역 남쪽 출구 10분, 난보쿠선 오지역 1번 출구 13분. 주차장 없음.",
+        "전시 내용과 휴관일은 변경될 수 있다. 특정 교과서 열람은 예약 시 확인한다. 관내 식사 불가."
+      ]
+    },
+    "address": "東京都北区栄町48-23",
+    "highlights": [
+      {
+        "name": "アール・デコ建築",
+        "name_i18n": {
+          "ja": "アール・デコ建築",
+          "zh": "装饰艺术风格建筑",
+          "en": "Art Deco architecture",
+          "ko": "아르데코 건축"
+        },
+        "desc": "直線と曲線を組み合わせた玄関の庇や円形窓が特徴。1999年に北区指定有形文化財となった。",
+        "desc_i18n": {
+          "ja": "直線と曲線を組み合わせた玄関の庇や円形窓が特徴。1999年に北区指定有形文化財となった。",
+          "zh": "入口雨棚、圆形窗等体现直线与曲线结合的设计；1999年成为北区有形文化财。",
+          "en": "The entrance canopy and circular windows combine straight and curved forms. The building became a ward cultural property in 1999.",
+          "ko": "직선과 곡선을 조합한 현관 차양과 원형 창이 특징이다. 1999년 기타구 지정 유형문화재가 되었다."
+        },
+        "sourceUrl": "https://www.tosho-bunko.jp/about-us/about-us03.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "中・近世の教育資料",
+        "name_i18n": {
+          "ja": "中・近世の教育資料",
+          "zh": "中世及近世教育资料",
+          "en": "Medieval and Edo educational texts",
+          "ko": "중세·근세 교육 자료"
+        },
+        "desc": "古い教育文献や江戸時代の寺子屋で使われた往来物を所蔵。所蔵と常時展示は異なる。",
+        "desc_i18n": {
+          "ja": "古い教育文献や江戸時代の寺子屋で使われた往来物を所蔵。所蔵と常時展示は異なる。",
+          "zh": "收藏早期教育文献及江户时代寺子屋所用往来物；馆藏不等于常设展品。",
+          "en": "The holdings include early educational texts and Edo-period oraimono used in terakoya schools; holdings are not necessarily on permanent display.",
+          "ko": "옛 교육 문헌과 에도 시대 데라코야에서 사용한 오라이모노를 소장한다. 소장과 상설 전시는 다르다."
+        },
+        "sourceUrl": "https://www.tosho-bunko.jp/collection/collection02.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "近代教科書関係資料",
+        "name_i18n": {
+          "ja": "近代教科書関係資料",
+          "zh": "近代教科书相关资料",
+          "en": "Modern textbook heritage collection",
+          "ko": "근대 교과서 관련 자료"
+        },
+        "desc": "2009年指定の国の重要文化財76,420点。明治初期から戦後初期までの教科書、関係資料や原画などが含まれる。",
+        "desc_i18n": {
+          "ja": "2009年指定の国の重要文化財76,420点。明治初期から戦後初期までの教科書、関係資料や原画などが含まれる。",
+          "zh": "2009年指定的国家重要文化财共76,420件，涵盖明治初期至战后初期的教科书、相关资料及原画等。",
+          "en": "The 76,420 nationally designated items include textbooks, associated records and original illustrations from early Meiji through the early postwar period.",
+          "ko": "2009년 지정 국가 중요문화재 76,420점으로 메이지 초기부터 전후 초기까지의 교과서·관련 자료·원화 등이 포함된다."
+        },
+        "sourceUrl": "https://kunishitei.bunka.go.jp/heritage/detail/201/00011323",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "時代別教科書展示",
+        "name_i18n": {
+          "ja": "時代別教科書展示",
+          "zh": "历代教科书展览",
+          "en": "Textbooks across eras",
+          "ko": "시대별 교과서 전시"
+        },
+        "desc": "展示室では江戸時代から現代までの教材の一部を公開し、教育制度や出版文化の変化をたどる。展示内容は変更される。",
+        "desc_i18n": {
+          "ja": "展示室では江戸時代から現代までの教材の一部を公開し、教育制度や出版文化の変化をたどる。展示内容は変更される。",
+          "zh": "展览室公开部分江户时代至现代的教材，展示教育制度与出版文化的变化；展品可能调整。",
+          "en": "Selected materials from the Edo period to the present illustrate changes in schooling and publishing. Displays may change.",
+          "ko": "전시실에서는 에도 시대부터 현대까지 일부 교재를 공개하여 교육 제도와 출판 문화의 변화를 보여 준다. 전시 내용은 바뀔 수 있다."
+        },
+        "sourceUrl": "https://www.tosho-bunko.jp/user-guide/user-guide03.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "教科書の閲覧",
+        "name_i18n": {
+          "ja": "教科書の閲覧",
+          "zh": "教科书阅览",
+          "en": "Textbook reading room",
+          "ko": "교과서 열람"
+        },
+        "desc": "目録から昔の教科書などを探して閲覧申請できる。予約・本人確認が必要で、資料の保存状態によって利用が制限される。",
+        "desc_i18n": {
+          "ja": "目録から昔の教科書などを探して閲覧申請できる。予約・本人確認が必要で、資料の保存状態によって利用が制限される。",
+          "zh": "可通过目录寻找过去的教科书并申请阅览；需预约及身份确认，受馆藏保存状况限制。",
+          "en": "Search the catalogue and request old textbooks for on-site consultation. Booking and identification are required, with preservation restrictions.",
+          "ko": "목록에서 옛 교과서를 찾아 열람 신청할 수 있다. 예약과 본인 확인이 필요하며 보존 상태에 따라 제한된다."
+        },
+        "sourceUrl": "https://www.tosho-bunko.jp/user-guide/user-guide01.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      }
+    ],
+    "sourceUrl": "https://www.tosho-bunko.jp/about-us/about-us01.html",
+    "sourceType": "official",
+    "verifiedAt": "2026-12-16"
+  }
+}
