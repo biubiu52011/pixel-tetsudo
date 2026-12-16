@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-16 — 瑞光公園再整备设施与开放时间补录（PARTIAL）
+
+- 核对荒川区公园及厕所设施页、2025年9月30日荒川探访：补充四语再整备、旋转游具、缓冲铺装、带顶棚长椅、饮水设施、无障碍厕所及商店街休憩提示。按用户确认采用Google Maps截图24小时开放（非官方确认）。500条现役仅此1条事实变化，既有园界、坐标及当前车站契约不变；无授权新照片，主图留空。证据 `data/core/tourism_zuiko_park_renovation_review_20261216.json`。三套数据按现役生成公式同步，缓存73→74与七页指纹同步；隔离单记录、四语、生成一致性检查通过。完整本地Node、正式CI/CD、线上回读待核。DIRECT_MAIN，不建PR/分支。
+
 ## 2026-12-16 — CI/CD 治理第四阶段：正式验收与执行效率（PARTIAL）
 
 - 上一阶段 c8343ef 的 [CD 49691387445](https://github.com/biubiu52011/pixel-tetsudo/actions/runs/49691387445) 成功（167 秒），真实部署及公开资源回读均成功，浏览器报告 56/56、0 失败；[API 审计 49691387184](https://github.com/biubiu52011/pixel-tetsudo/actions/runs/49691387184) 成功（87 秒），network/contract 成功，Edge 手动项按预期跳过。此前 bee1988 的 CI 成功但因 main 被替代未部署。GTFS 未执行数据库暂存，保持授权边界。
