@@ -1,0 +1,85 @@
+{
+  "batch": "MAP-PARK-07",
+  "base": "4f21053c4e0f026f51897915b41caa24296e5e72",
+  "checkedAt": "2026-12-16",
+  "records": [
+    {
+      "name": "千住スポーツ公園",
+      "type": "Polygon",
+      "coord": [
+        35.7444769,
+        139.7950373
+      ],
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/way/185584242",
+        "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+        "fetchedAt": "2026-09-18T09:32:35.109Z",
+        "scope": "OSM mapped park footprint; coverage may be incomplete (15.1% smaller than official registered area); not a legal or surveyed boundary",
+        "officialReference": "https://www.kensetsu.metro.tokyo.lg.jp/documents/d/kensetsu/000049138#page=133",
+        "osmAreaM2": 15067,
+        "officialReferenceAreaM2": 17738.83
+      },
+      "points": 13,
+      "ring": [
+        [
+          139.794145,
+          35.743911
+        ],
+        [
+          139.794966,
+          35.743411
+        ],
+        [
+          139.795227,
+          35.74391
+        ],
+        [
+          139.795252,
+          35.744048
+        ],
+        [
+          139.795325,
+          35.744212
+        ],
+        [
+          139.795754,
+          35.744974
+        ],
+        [
+          139.795902,
+          35.745227
+        ],
+        [
+          139.795427,
+          35.745518
+        ],
+        [
+          139.795288,
+          35.745393
+        ],
+        [
+          139.79491,
+          35.744796
+        ],
+        [
+          139.794868,
+          35.744773
+        ],
+        [
+          139.794813,
+          35.744742
+        ],
+        [
+          139.794145,
+          35.743911
+        ]
+      ],
+      "officialArea": 17738.83,
+      "osmAreaM2": 15067,
+      "computedApproxAreaM2": 15067,
+      "notes": "从2026-09-18 OSM快照提取同名 way/185584242 的原始顺序闭合环；12个独立顶点，无交叉，代表点在内。官方登记面积比OSM范围大，差异15.1%，标注可能不完整，不宣称完整法定边界。实时OSM原始节点及版本未取到。"
+    }
+  ]
+}
