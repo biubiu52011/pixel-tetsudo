@@ -1,0 +1,344 @@
+{
+  "base": "144cf410c72a3fc7d9624267b0386a299918f63f",
+  "reviewedAt": "2026-12-16",
+  "name": "北区飛鳥山博物館",
+  "sources": [
+    "https://www.city.kita.lg.jp/museum/index.html",
+    "https://www.city.kita.lg.jp/museum/exhibitions/1010845/index.html",
+    "https://www.city.kita.lg.jp/museum/visit/1010787/index.html",
+    "https://www.city.kita.lg.jp/museum/visit/1018322/index.html",
+    "https://www.city.kita.lg.jp/museum/visit/1019280.html",
+    "https://www.asukayama.jp/about/ab02.html",
+    "https://www.city.kita.lg.jp/museum/about/1018401/1019755.html",
+    "https://www.city.kita.lg.jp/culture-tourism-sports/culture/1010296/1010303/index.html"
+  ],
+  "imageCandidate": {
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asukayama_Park_16.jpg",
+    "author": "Syced",
+    "license": "CC0 1.0",
+    "status": "candidate, binary not imported"
+  },
+  "notes": [
+    "原图为竪穴住居展示，身份目视合理但授权未核实，撤引用保留文件。",
+    "三馆共通券2026年4月暂停；7月起相互折扣。旧旅游介绍与馆方现行规则冲突，以馆方为准。",
+    "旧坐标、标签与当前选定站契约保留。以当前常设展目录为准，不把旧飞鸟山剧场写成现行固定展项。"
+  ],
+  "before": {
+    "name": "北区飛鳥山博物館",
+    "coord": [
+      35.749586,
+      139.739064
+    ],
+    "dist": "飛鳥山停留場より徒歩3分",
+    "desc": "飛鳥山公園内にある博物館で、縄文・弥生時代の石器や土偶を展示。実物大の竪穴住居復元は必見。",
+    "tags": [
+      "all",
+      "museum",
+      "history"
+    ],
+    "image": "../images/観光地/北区飛鳥山博物館.jpg",
+    "bestTime": "昼",
+    "hours": "10:00～17:00／月曜・年末年始休館",
+    "fee": "観覧料 一般300円",
+    "tips": [
+      "実物大の竪穴住居復元が目玉",
+      "飛鳥山公園散策とあわせて楽しめる",
+      "駅から少し歩くが公園内の静かな施設"
+    ],
+    "name_i18n": {
+      "ja": "北区飛鳥山博物館",
+      "zh": "北区飞鸟山博物馆",
+      "en": "Kita City Asukayama Museum",
+      "ko": "기타구 아스카야마 박물관"
+    },
+    "desc_i18n": {
+      "ja": "飛鳥山公園内にある博物館で、縄文・弥生時代の石器や土偶を展示。実物大の竪穴住居復元は必見。",
+      "zh": "飞鸟山公园内的博物馆，展示绳文、弥生时代的石器与土偶。实物大竖穴住居复原必看。",
+      "en": "A museum in Asukayama Park displaying Jomon and Yayoi stoneware and dogu; a full-size pit-dwelling reconstruction is a must-see.",
+      "ko": "아스카야마 공원 내 박물관. 조몬·야요이 시대 석기·토우 전시. 실물 규모 움집 복원은 필견."
+    },
+    "hours_i18n": {
+      "ja": "10:00～17:00／月曜・年末年始休館",
+      "zh": "10:00~17:00／周一、年末年始闭馆",
+      "en": "10:00-17:00 / closed Mon, New Year",
+      "ko": "10:00-17:00 / 월요일·연말연시 휴관"
+    },
+    "fee_i18n": {
+      "ja": "観覧料 一般300円",
+      "zh": "门票 普通300日元",
+      "en": "Admission 300 JPY (adult)",
+      "ko": "관람료 일반 300엔"
+    },
+    "bestTime_i18n": {
+      "ja": "昼",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "実物大の竪穴住居復元が目玉",
+        "飛鳥山公園散策とあわせて楽しめる",
+        "駅から少し歩くが公園内の静かな施設"
+      ],
+      "zh": [
+        "实物大竖穴住居复原是看点",
+        "可与飞鸟山公园散步一并游览",
+        "园内静谧设施，距车站稍远"
+      ],
+      "en": [
+        "Full-size pit-dwelling reconstruction is the draw",
+        "Combine with a stroll in Asukayama Park",
+        "Quiet museum, a short walk from the station"
+      ],
+      "ko": [
+        "실물 움집 복원이 하이라이트",
+        "아스카야마 공원 산책과 함께",
+        "공원 내 고요한 시설"
+      ]
+    },
+    "address": "東京都北区王子1-1-3"
+  },
+  "after": {
+    "name": "北区飛鳥山博物館",
+    "coord": [
+      35.749586,
+      139.739064
+    ],
+    "dist": "JR王子駅南口徒歩5分／南北線西ケ原駅徒歩7分／都電飛鳥山停留場徒歩4分（公式案内）",
+    "desc": "1998年に飛鳥山公園内に開館した郷土博物館。北区と周辺地域の考古・歴史・民俗・自然を調査し、実物資料や復元模型を通して地域の約3万年の歩みを紹介する。\n\n1階の常設展示室は豊島郡衙の正倉を象徴展示とし、14のテーマで構成される。旧石器時代から近現代までの暮らし、弥生時代の竪穴住居、江戸時代の花見、荒川の水害と暮らし、地域の農業や生態系などを学べる。\n\n2階では企画展、3階では北区ゆかりの美術品や工芸作品の展示などが行われる。紙の博物館、渋沢史料館とともに飛鳥山の文化散策を楽しめる。",
+    "tags": [
+      "all",
+      "museum",
+      "history"
+    ],
+    "bestTime": "昼",
+    "hours": "10:00～17:00（常設展発券は16:30まで）。月曜休館（祝休日の場合は開館、直後の平日休館）、年末年始・臨時休館あり",
+    "fee": "常設展：一般300円、65歳以上150円、小・中・高100円、未就学児無料。企画展等に無料コーナーあり",
+    "tips": [
+      "王子駅南口徒歩5分、西ケ原駅徒歩7分、都電飛鳥山停留場徒歩4分。入口・受付は2階。",
+      "常設展のイヤホン式音声ガイドは日・英・中・韓の4言語。台数に限りがあり、団体は事前連絡。",
+      "3館共通券は2026年4月から販売休止。7月1日から他2館の入館券等を提示すると一般・小中高券が2割引（発行日から3か月有効）。",
+      "20名以上の団体は一般240円、小中高80円。障がい者手帳提示で一般券半額、介助者1名まで無料。",
+      "常設展の発券は16:30まで。企画展・アートギャラリーは展示替えや臨時休止の場合がある。"
+    ],
+    "name_i18n": {
+      "ja": "北区飛鳥山博物館",
+      "zh": "北区飞鸟山博物馆",
+      "en": "Kita City Asukayama Museum",
+      "ko": "기타구 아스카야마 박물관"
+    },
+    "desc_i18n": {
+      "ja": "1998年に飛鳥山公園内に開館した郷土博物館。北区と周辺地域の考古・歴史・民俗・自然を調査し、実物資料や復元模型を通して地域の約3万年の歩みを紹介する。\n\n1階の常設展示室は豊島郡衙の正倉を象徴展示とし、14のテーマで構成される。旧石器時代から近現代までの暮らし、弥生時代の竪穴住居、江戸時代の花見、荒川の水害と暮らし、地域の農業や生態系などを学べる。\n\n2階では企画展、3階では北区ゆかりの美術品や工芸作品の展示などが行われる。紙の博物館、渋沢史料館とともに飛鳥山の文化散策を楽しめる。",
+      "zh": "1998年在飞鸟山公园内开馆的地方博物馆，研究北区及周边的考古、历史、民俗与自然，通过实物和复原模型介绍当地约三万年的历史。\n\n一楼常设展以丰岛郡衙正仓为象征展示，设14个主题，涵盖旧石器时代至近现代生活、弥生时代竖穴住宅、江户赏樱文化、荒川水患与生活、地方农业及生态。\n\n二楼举办企划展，三楼展示与北区相关的美术及工艺作品。可与纸博物馆、涩泽史料馆一并参观，了解飞鸟山的文化。",
+      "en": "Opened in Asukayama Park in 1998, this local museum explores the archaeology, history, folklore and natural environment of Kita City and nearby areas, tracing around 30,000 years of local history through artefacts and reconstructed models.\n\nThe first-floor permanent exhibition has a reconstructed Toshima district granary as its centrepiece and 14 thematic displays. Topics include life from the Palaeolithic to modern times, Yayoi pit dwellings, Edo cherry-blossom outings, life alongside the Arakawa River, farming and ecology.\n\nTemporary exhibitions are held on the second floor, while the third floor features art and crafts associated with Kita City. Combine a visit with the Paper Museum and Shibusawa Memorial Museum.",
+      "ko": "1998년 아스카야마 공원에 개관한 향토 박물관이다. 기타구와 주변 지역의 고고학·역사·민속·자연을 연구하며 실물 자료와 복원 모형으로 약 3만 년의 지역사를 소개한다.\n\n1층 상설전시실은 도시마 군아의 정창을 상징 전시로 삼아 14개 주제를 다룬다. 구석기 시대부터 근현대까지의 생활, 야요이 시대 움집, 에도 시대 꽃놀이, 아라카와와 함께한 생활, 농업과 생태계를 살펴볼 수 있다.\n\n2층에서는 기획전, 3층에서는 기타구 관련 미술품과 공예품 등을 전시한다. 종이 박물관 및 시부사와 사료관과 함께 둘러보기 좋다."
+    },
+    "hours_i18n": {
+      "ja": "10:00～17:00（常設展発券は16:30まで）。月曜休館（祝休日の場合は開館、直後の平日休館）、年末年始・臨時休館あり",
+      "zh": "10:00–17:00（常设展售票至16:30）。周一闭馆（遇节假日开放，随后工作日闭馆），年末年始及临时闭馆日除外",
+      "en": "10:00–17:00 (permanent exhibition tickets until 16:30). Closed Mondays (open on public holidays, closed the next weekday), New Year and occasional closures",
+      "ko": "10:00~17:00（상설전 발권 16:30까지）. 월요일 휴관（공휴일에는 개관, 직후 평일 휴관）, 연말연시 및 임시 휴관"
+    },
+    "fee_i18n": {
+      "ja": "常設展：一般300円、65歳以上150円、小・中・高100円、未就学児無料。企画展等に無料コーナーあり",
+      "zh": "常设展：成人300日元、65岁以上150日元、小初高中生100日元、学龄前儿童免费。部分企划展等免费",
+      "en": "Permanent exhibition: adults ¥300, ages 65+ ¥150, school students ¥100, preschool children free. Some temporary displays are free.",
+      "ko": "상설전: 일반 300엔, 65세 이상 150엔, 초·중·고 100엔, 미취학 아동 무료. 일부 기획전 등 무료"
+    },
+    "bestTime_i18n": {
+      "ja": "昼",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "王子駅南口徒歩5分、西ケ原駅徒歩7分、都電飛鳥山停留場徒歩4分。入口・受付は2階。",
+        "常設展のイヤホン式音声ガイドは日・英・中・韓の4言語。台数に限りがあり、団体は事前連絡。",
+        "3館共通券は2026年4月から販売休止。7月1日から他2館の入館券等を提示すると一般・小中高券が2割引（発行日から3か月有効）。",
+        "20名以上の団体は一般240円、小中高80円。障がい者手帳提示で一般券半額、介助者1名まで無料。",
+        "常設展の発券は16:30まで。企画展・アートギャラリーは展示替えや臨時休止の場合がある。"
+      ],
+      "zh": [
+        "王子站南口步行5分钟、西原站7分钟、都电飞鸟山站4分钟；入口及接待处在二楼。",
+        "常设展耳机式语音导览支持日英中韩四语，数量有限，团体需事先联系。",
+        "三馆通票自2026年4月暂停销售；7月1日起出示其他两馆的门票等，可享成人及小初高中生票八折（出票日起三个月有效）。",
+        "20人以上团体成人240日元、学生80日元；出示残障人士证件成人票半价，最多一名陪同人员免费。",
+        "常设展售票至16:30；企划展和美术展览厅可能因换展临时关闭。"
+      ],
+      "en": [
+        "Five minutes from JR Oji south exit, seven from Nishigahara and four from Toden Asukayama; entrance and reception on 2F.",
+        "Earphone audio guides are offered in Japanese, English, Chinese and Korean; limited availability, groups should contact in advance.",
+        "Three-museum passes were suspended in April 2026. From July 1, tickets from either of the other two museums qualify adults and school students for 20% off (within three months of issue).",
+        "Groups of 20+ pay ¥240 per adult or ¥80 per school student. Disability certificate holders receive half-price adult admission and one accompanying carer enters free.",
+        "Permanent exhibition tickets end at 16:30; temporary exhibitions and the art gallery may close for changeovers."
+      ],
+      "ko": [
+        "오지역 남쪽 출구 도보 5분, 니시가하라역 7분, 도덴 아스카야마 4분. 입구·접수는 2층.",
+        "상설전 이어폰형 음성 안내는 일·영·중·한 4개 언어 지원. 수량 제한이 있어 단체는 사전 연락.",
+        "3관 공통권은 2026년 4월 판매 중단. 7월 1일부터 다른 두 박물관 입장권 등을 제시하면 일반·초중고 20% 할인（발행일부터 3개월 유효）.",
+        "20명 이상 단체 일반 240엔, 초중고 80엔. 장애인 수첩 제시 시 일반권 반값, 동반 보호자 1명까지 무료.",
+        "상설전 발권은 16:30까지. 기획전·아트 갤러리는 전시 교체 등으로 임시 휴관할 수 있다."
+      ]
+    },
+    "address": "東京都北区王子1-1-3",
+    "highlights": [
+      {
+        "name": "豊島郡衙の正倉",
+        "name_i18n": {
+          "ja": "豊島郡衙の正倉",
+          "zh": "丰岛郡衙正仓",
+          "en": "Toshima district granary",
+          "ko": "도시마 군아 정창"
+        },
+        "desc": "奈良・平安時代の官衙の倉庫を復元した象徴展示。",
+        "desc_i18n": {
+          "ja": "奈良・平安時代の官衙の倉庫を復元した象徴展示。",
+          "zh": "复原奈良、平安时代地方官署仓库，是象征展示。",
+          "en": "A reconstructed government granary from the Nara and Heian periods.",
+          "ko": "나라·헤이안 시대 관청 창고의 복원 전시."
+        },
+        "sourceUrl": "https://www.city.kita.lg.jp/museum/exhibitions/1010845/index.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "中里貝塚と独木舟",
+        "name_i18n": {
+          "ja": "中里貝塚と独木舟",
+          "zh": "中里贝冢与独木舟",
+          "en": "Nakazato shell mound and dugout canoe",
+          "ko": "나카자토 패총과 통나무배"
+        },
+        "desc": "出土資料から縄文時代の暮らしを知る。",
+        "desc_i18n": {
+          "ja": "出土資料から縄文時代の暮らしを知る。",
+          "zh": "通过出土文物了解绳文时代生活。",
+          "en": "Excavated materials reveal life in the Jomon period.",
+          "ko": "출토 자료로 조몬 시대 생활을 살펴본다."
+        },
+        "sourceUrl": "https://www.city.kita.lg.jp/culture-tourism-sports/culture/1010296/1010303/index.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "弥生時代の竪穴住居",
+        "name_i18n": {
+          "ja": "弥生時代の竪穴住居",
+          "zh": "弥生时代竖穴住宅",
+          "en": "Yayoi pit dwelling",
+          "ko": "야요이 시대 움집"
+        },
+        "desc": "実物大の復元住居で当時の生活を紹介。",
+        "desc_i18n": {
+          "ja": "実物大の復元住居で当時の生活を紹介。",
+          "zh": "通过实物大小的复原住宅介绍当时生活。",
+          "en": "A full-size reconstructed dwelling illustrates life at the time.",
+          "ko": "실물 크기 복원 주거로 당시 생활을 소개한다."
+        },
+        "sourceUrl": "https://www.asukayama.jp/about/ab02.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "江戸の名所と日光御成道",
+        "name_i18n": {
+          "ja": "江戸の名所と日光御成道",
+          "zh": "江户名胜与日光御成道",
+          "en": "Edo landmarks and Nikko Onarimichi",
+          "ko": "에도 명소와 닛코 오나리미치"
+        },
+        "desc": "王子・飛鳥山・滝野川の名所や街道文化を紹介。",
+        "desc_i18n": {
+          "ja": "王子・飛鳥山・滝野川の名所や街道文化を紹介。",
+          "zh": "介绍王子、飞鸟山、泷野川的名胜及街道文化。",
+          "en": "Discover Edo-era landmarks and historic road culture.",
+          "ko": "오지·아스카야마·다키노가와 명소와 가도 문화를 소개한다."
+        },
+        "sourceUrl": "https://www.city.kita.lg.jp/museum/exhibitions/1010845/index.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "荒川の暮らしと生態系",
+        "name_i18n": {
+          "ja": "荒川の暮らしと生態系",
+          "zh": "荒川生活与生态",
+          "en": "Arakawa life and ecology",
+          "ko": "아라카와 생활과 생태계"
+        },
+        "desc": "河川と地域の暮らし、河川敷の生態系を展示。",
+        "desc_i18n": {
+          "ja": "河川と地域の暮らし、河川敷の生態系を展示。",
+          "zh": "展示河流与地区生活及河滩生态系统。",
+          "en": "Displays explore the river's relationship with local life and its ecology.",
+          "ko": "하천과 지역 생활, 하천변 생태계를 전시한다."
+        },
+        "sourceUrl": "https://www.city.kita.lg.jp/museum/exhibitions/1010845/index.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      }
+    ],
+    "floorGuide": [
+      {
+        "floor": "3F",
+        "name": "美術・学習",
+        "name_i18n": {
+          "ja": "美術・学習",
+          "zh": "美术与学习",
+          "en": "Art and learning",
+          "ko": "미술·학습"
+        },
+        "desc": "飛鳥山アートギャラリー、閲覧コーナー、体験学習室、カフェ",
+        "desc_i18n": {
+          "ja": "飛鳥山アートギャラリー、閲覧コーナー、体験学習室、カフェ",
+          "zh": "飞鸟山美术展览厅、阅览区、体验学习室、咖啡厅",
+          "en": "Art gallery, reading area, hands-on learning room, café",
+          "ko": "아트 갤러리, 열람 공간, 체험학습실, 카페"
+        }
+      },
+      {
+        "floor": "2F",
+        "name": "入口・企画展示",
+        "name_i18n": {
+          "ja": "入口・企画展示",
+          "zh": "入口与企划展",
+          "en": "Entrance and temporary exhibitions",
+          "ko": "입구·기획전"
+        },
+        "desc": "入口、受付、講堂、特別展示室・ホワイエ",
+        "desc_i18n": {
+          "ja": "入口、受付、講堂、特別展示室・ホワイエ",
+          "zh": "入口、接待处、讲堂、特别展示室及前厅",
+          "en": "Entrance, reception, auditorium, special exhibition room and foyer",
+          "ko": "입구, 접수, 강당, 특별전시실·로비"
+        }
+      },
+      {
+        "floor": "1F",
+        "name": "常設展示",
+        "name_i18n": {
+          "ja": "常設展示",
+          "zh": "常设展",
+          "en": "Permanent exhibition",
+          "ko": "상설전시"
+        },
+        "desc": "北区の自然・歴史・文化、象徴展示と14のテーマ",
+        "desc_i18n": {
+          "ja": "北区の自然・歴史・文化、象徴展示と14のテーマ",
+          "zh": "北区自然、历史与文化；象征展及14个主题",
+          "en": "Local nature, history and culture; one centrepiece and 14 themes",
+          "ko": "기타구 자연·역사·문화, 상징 전시 및 14개 주제"
+        }
+      }
+    ],
+    "floorGuideSources": [
+      "https://www.city.kita.lg.jp/museum/visit/1010787/index.html",
+      "https://www.city.kita.lg.jp/museum/exhibitions/1010845/index.html"
+    ],
+    "sourceUrl": "https://www.city.kita.lg.jp/museum/index.html",
+    "sourceType": "official",
+    "verifiedAt": "2026-12-16"
+  }
+}
