@@ -266,7 +266,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     };
   };
   // 延续不可变审计快照：分别读取新批次的完整前后记录。
-  const subsequentReviews = ['tourism_vidulus_review_20261216.json','tourism_matsuzaki_review_20261216.json','tourism_tsumura_review_20261216.json']
+  const subsequentReviews = ['tourism_vidulus_review_20261216.json','tourism_matsuzaki_review_20261216.json','tourism_tsumura_review_20261216.json','tourism_enomoto_review_20261216.json']
     .map(file => JSON.parse(source('data/core/'+file)));
   const reviewedRecords = [...reconciliation.records,...subsequentReviews];
   const prior=countMedia(reviewedRecords.map(r=>r.before));
