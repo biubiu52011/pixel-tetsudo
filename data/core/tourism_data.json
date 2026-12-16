@@ -34600,16 +34600,15 @@
         35.753392,
         139.736695
       ],
-      "dist": "王子駅 徒歩1分",
-      "desc": "王子で江戸時代から続く玉子焼きの老舗。職人が1枚ずつ巻き上げる、ふんわり甘口の厚焼きが名物。",
+      "dist": "JR・東京メトロ南北線 王子駅 徒歩1分（店舗案内）",
+      "desc": "1648年（慶安元年）創業の王子の老舗。かつては料亭として知られ、古典落語『王子の狐』にも登場する。現在は有限会社扇栄が営む玉子焼きの持ち帰り専門店である。\n\n伝統のだしを卵に合わせ、職人が手焼きで仕上げる厚焼き玉子が看板商品。一本ずつ包んで販売しており、800gの厚焼き玉子は通信販売にも対応している。\n\n店は王子駅近くの岸町にあり、音無親水公園や飛鳥山公園への散策と合わせて立ち寄りやすい。釜焼玉子は事前予約が必要。",
       "tags": [
         "all",
         "food",
         "history"
       ],
-      "image": "../images/観光地/王子扇屋.jpg",
-      "hours": "11:00～19:00／不定休",
-      "fee": "厚焼玉子 1,300円前後",
+      "hours": "売店13:00～19:00／電話11:00～19:00／水曜定休・ほか不定休",
+      "fee": "厚焼き玉子800g：通信販売1,300円（税込・送料別）。店頭価格は要確認。",
       "name_i18n": {
         "ja": "王子扇屋",
         "zh": "王子扇屋",
@@ -34617,24 +34616,88 @@
         "ko": "오지 오기야"
       },
       "desc_i18n": {
-        "ja": "王子で江戸時代から続く玉子焼きの老舗。職人が1枚ずつ巻き上げる、ふんわり甘口の厚焼きが名物。",
-        "zh": "王子自江户时代延续至今的玉子烧老店，匠人现卷的松软甜口厚蛋烧是招牌。",
-        "en": "A long-standing tamagoyaki shop in Oji since the Edo period, known for soft, sweet thick omelettes rolled one by one.",
-        "ko": "오지에서 에도 시대부터 이어진 달걀구이 노포. 장인이 한 장씩 말아 만든 폭신한 단맛 두툼한 계란말이가 명물."
+        "ja": "1648年（慶安元年）創業の王子の老舗。かつては料亭として知られ、古典落語『王子の狐』にも登場する。現在は有限会社扇栄が営む玉子焼きの持ち帰り専門店である。\n\n伝統のだしを卵に合わせ、職人が手焼きで仕上げる厚焼き玉子が看板商品。一本ずつ包んで販売しており、800gの厚焼き玉子は通信販売にも対応している。\n\n店は王子駅近くの岸町にあり、音無親水公園や飛鳥山公園への散策と合わせて立ち寄りやすい。釜焼玉子は事前予約が必要。",
+        "zh": "1648年（庆安元年）创立的王子老字号，曾以料亭闻名，也是古典落语《王子的狐狸》的故事舞台。如今由有限会社扇荣经营，专营外带玉子烧。\n\n招牌厚烧玉子将鸡蛋与传统高汤混合，由匠人手工烘烤并逐份包装销售。800克厚烧玉子也提供通信销售。\n\n店铺位于王子站附近的岸町，可结合音无亲水公园及飞鸟山公园散步顺道购买。釜烤玉子需提前预约。",
+        "en": "Founded in 1648, this historic Oji business was formerly a traditional restaurant and features in the rakugo story Oji no Kitsune. Today Sen'ei Ltd. operates it as a takeaway omelette shop.\n\nIts signature thick omelette combines eggs with traditional dashi and is cooked by hand, then individually wrapped. An 800 g version is also offered by mail order.\n\nThe shop is in Kishimachi near Oji Station, convenient for a stroll around Otonashi Water Park or Asukayama Park. Kama-yaki omelettes require advance reservation.",
+        "ko": "1648년(게이안 원년)에 창업한 오지의 노포이다. 과거 요정으로 알려졌으며 고전 라쿠고 『오지의 여우』에도 등장한다. 현재 유한회사 센에이가 운영하는 달걀구이 포장 전문점이다.\n\n전통 다시와 달걀을 섞어 장인이 손수 구운 두툼한 달걀구이가 대표 상품이다. 하나씩 포장해 판매하며 800g 제품은 통신 판매도 한다.\n\n오지역 인근 기시마치에 있어 오토나시 친수공원이나 아스카야마 공원 산책과 함께 들르기 좋다. 가마구이 달걀은 사전 예약이 필요하다."
       },
       "hours_i18n": {
-        "ja": "11:00～19:00／不定休",
-        "zh": "11:00～19:00／不定期休息",
-        "en": "11:00–19:00 / Irregular holidays",
-        "ko": "11:00~19:00／부정기 휴무"
+        "ja": "売店13:00～19:00／電話11:00～19:00／水曜定休・ほか不定休",
+        "zh": "门店13:00–19:00／电话11:00–19:00／周三及其他不定期休息",
+        "en": "Shop 13:00–19:00; phone 11:00–19:00; closed Wednesdays and occasional other days",
+        "ko": "매장 13:00~19:00／전화 11:00~19:00／수요일 및 부정기 휴무"
       },
       "fee_i18n": {
-        "ja": "厚焼玉子 1,300円前後",
-        "zh": "厚蛋烧 约1300日元",
-        "en": "Dashimaki-tamago ~1,300 JPY",
-        "ko": "다시마키타마고 약 1,300엔"
+        "ja": "厚焼き玉子800g：通信販売1,300円（税込・送料別）。店頭価格は要確認。",
+        "zh": "800克厚烧玉子：通信销售1300日元（含税、运费另计）；店头价格需确认。",
+        "en": "800 g thick omelette: ¥1,300 by mail order (tax included, shipping extra); confirm shop prices.",
+        "ko": "두툼한 달걀구이 800g: 통신 판매 1,300엔(세금 포함·배송비 별도). 매장 가격은 확인 필요."
       },
-      "address": "東京都北区岸町1-1-7"
+      "address": "東京都北区岸町1-1-7 新扇屋ビル1F",
+      "menu": [
+        {
+          "item": "厚焼き玉子（800g・通信販売）",
+          "price": "1,300円（税込・送料別）",
+          "sourceUrl": "https://www.ouji-ougiya.jp/item/A-001/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "item": "厚焼き玉子（ハーフ）",
+          "sourceUrl": "https://tabelog.com/tokyo/A1323/A132303/13008766/dtlrvwlst/B537194628/",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "item": "親子焼玉子",
+          "sourceUrl": "https://tabelog.com/tokyo/A1323/A132303/13008766/dtlrvwlst/B537194628/",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "item": "釜焼玉子（要予約）",
+          "sourceUrl": "https://www.ouji-ougiya.jp/shop.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-16"
+        }
+      ],
+      "menu_i18n": [
+        {
+          "ja": "厚焼き玉子（800g・通信販売）",
+          "zh": "厚烧玉子（800克・通信销售）",
+          "en": "Thick omelette (800 g, mail order)",
+          "ko": "두툼한 달걀구이(800g·통신 판매)"
+        },
+        {
+          "ja": "厚焼き玉子（ハーフ）",
+          "zh": "厚烧玉子（半份）",
+          "en": "Thick omelette (half)",
+          "ko": "두툼한 달걀구이(하프)"
+        },
+        {
+          "ja": "親子焼玉子",
+          "zh": "鸡肉玉子烧",
+          "en": "Chicken-and-egg omelette",
+          "ko": "닭고기 달걀구이"
+        },
+        {
+          "ja": "釜焼玉子（要予約）",
+          "zh": "釜烤玉子（需预约）",
+          "en": "Kama-yaki omelette (reservation required)",
+          "ko": "가마구이 달걀(예약 필수)"
+        }
+      ],
+      "visitNotes": [
+        {
+          "text": "持ち帰り専門。釜焼玉子は事前予約が必要。店頭の品揃え・価格や臨時休業は電話03-3907-2567で確認。専用駐車場なし。通信販売価格と店頭価格は区別する。",
+          "i18n": {
+            "ja": "持ち帰り専門。釜焼玉子は事前予約が必要。店頭の品揃え・価格や臨時休業は電話03-3907-2567で確認。専用駐車場なし。通信販売価格と店頭価格は区別する。",
+            "zh": "仅限外带，釜烤玉子需提前预约。门店商品、价格或临时休息请致电03-3907-2567确认。无专用停车场；通信销售与店头价格分开。",
+            "en": "Takeaway only. Reserve kama-yaki in advance. Confirm shop availability, prices and occasional closures at 03-3907-2567. No dedicated parking. Mail-order and shop prices are distinct.",
+            "ko": "포장 전문. 가마구이는 사전 예약 필수. 매장 상품·가격·임시 휴무는 03-3907-2567로 확인. 전용 주차장 없음. 통신 판매와 매장 가격은 구분."
+          }
+        }
+      ]
     },
     {
       "name": "思月園",
