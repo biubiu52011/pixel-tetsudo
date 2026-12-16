@@ -3769,8 +3769,8 @@
     {
       "name": "荒川区立 瑞光公園",
       "coord": [
-        35.733885,
-        139.790596
+        35.7338037,
+        139.7906195
       ],
       "dist": "都電荒川線 荒川一中前停留場 徒歩3分（区の案内）",
       "desc": "荒川区立瑞光公園は、南千住の瑞光小学校とジョイフル三ノ輪商店街の間に位置する区立公園である。区の施設案内では開園年月日を1957年12月10日、面積を約1,092平方メートルとしている。\n\n園内にはブランコやシーソーのある遊具エリアと、砂場やロッキング遊具のエリアが整備されている。広場は地域行事にも利用される。\n\n出入口はバリアフリーに対応しており、公衆トイレと休憩用のベンチがある。",
@@ -3893,7 +3893,69 @@
           "sourceType": "official",
           "verifiedAt": "2026-12-16"
         }
-      ]
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              139.7909525,
+              35.734161
+            ],
+            [
+              139.7907023,
+              35.7338467
+            ],
+            [
+              139.7908008,
+              35.7337911
+            ],
+            [
+              139.7908081,
+              35.7337727
+            ],
+            [
+              139.7907622,
+              35.7337122
+            ],
+            [
+              139.7906491,
+              35.7337673
+            ],
+            [
+              139.7903843,
+              35.7334254
+            ],
+            [
+              139.7902732,
+              35.7334816
+            ],
+            [
+              139.790854,
+              35.7341999
+            ],
+            [
+              139.790886,
+              35.734202
+            ],
+            [
+              139.7909525,
+              35.734161
+            ]
+          ]
+        ]
+      },
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/way/234838555",
+        "osmVersion": 3,
+        "verifiedAt": "2026-12-16",
+        "scope": "mapped park visitor area; not a legal or surveyed boundary; mapped boundary predates 2025 renovation",
+        "officialReference": "https://www.city.arakawa.tokyo.jp/a043/shisetsuannai/koukyoushisetsu/kouenyuuen002.html",
+        "osmAreaM2": 1148,
+        "officialReferenceAreaM2": 1091.84
+      }
     },
     {
       "name": "浄閑寺（投込寺）",

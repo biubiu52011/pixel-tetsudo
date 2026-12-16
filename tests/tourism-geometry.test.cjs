@@ -280,3 +280,29 @@ test('MAP-PARK-05 Ueno reviewed source subset and additional real park geometry'
   const k=data.spots.find(x=>x.name==='小石川後楽園');assert.deepEqual(k.coord,[35.70536,139.74946]);
   const known=new Set(audit.remainingParkTaggedWithoutGeometry);for(const s of data.spots.filter(x=>x.tags?.includes('park')&&!x.geometry))assert.ok(known.has(s.name),'Unreviewed park without geometry: '+s.name);
 });
+
+
+test('瑞光公園采用独立闭合范围而非单点，代表坐标位于范围内',()=>{
+  const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const r=JSON.parse(read('data/core/tourism_geometry_audit_park06.json')).records[0];
+  const s=data.spots.find(x=>x.name===r.name);
+  assert.ok(s);assert.deepEqual(s.coord,r.coord);assert.equal(s.geometry.type,'Polygon');
+  assert.deepEqual(s.geometrySource,r.geometrySource);
+  const ring=s.geometry.coordinates[0];assert.deepEqual(ring,r.ring);
+  assert.equal(ring.length,11);assert.deepEqual(ring[0],ring.at(-1));
+  assert.ok(Math.abs(r.osmAreaM2-r.officialArea)/r.officialArea<0.12);
+  let inside=false;const point=[s.coord[1],s.coord[0]];
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const a=ring[i],b=ring[j];
+    if((a[1]>point[1])!==(b[1]>point[1])&&point[0]<(b[0]-a[0])*(point[1]-a[1])/(b[1]-a[1])+a[0])inside=!inside;
+  }
+  assert.ok(inside);
+  const box={window:{t:k=>k}};vm.runInNewContext(source,box);
+  const g=box.window.TourismDetailCore.buildContext(s,'').mapGeometry;
+  assert.equal(g.type,'Polygon');
+  for(const engine of ['leaflet','maplibre']){
+    const calls=run(engine,g);assert.ok(calls.some(c=>c[0]==='bounds'));
+    assert.equal(calls.filter(c=>c[0]==='center').length,0);
+  }
+});

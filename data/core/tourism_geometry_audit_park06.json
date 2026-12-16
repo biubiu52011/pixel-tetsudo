@@ -1,0 +1,93 @@
+{
+  "batch": "MAP-PARK-06",
+  "base": "4e27a138010b8864732079f86e2184fc4900cba7",
+  "checkedAt": "2026-12-16",
+  "records": [
+    {
+      "name": "荒川区立 瑞光公園",
+      "type": "Polygon",
+      "previousCoord": [
+        35.733885,
+        139.790596
+      ],
+      "coord": [
+        35.7338037,
+        139.7906195
+      ],
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/way/234838555",
+        "osmVersion": 3,
+        "verifiedAt": "2026-12-16",
+        "scope": "mapped park visitor area; not a legal or surveyed boundary; mapped boundary predates 2025 renovation",
+        "officialReference": "https://www.city.arakawa.tokyo.jp/a043/shisetsuannai/koukyoushisetsu/kouenyuuen002.html",
+        "osmAreaM2": 1148,
+        "officialReferenceAreaM2": 1091.84
+      },
+      "points": 11,
+      "nodeIds": [
+        "2429665120",
+        "2429665115",
+        "2429665114",
+        "2429665113",
+        "2429665111",
+        "2429665112",
+        "2429665107",
+        "2429665109",
+        "2429665116",
+        "2429665117",
+        "2429665120"
+      ],
+      "ring": [
+        [
+          139.7909525,
+          35.734161
+        ],
+        [
+          139.7907023,
+          35.7338467
+        ],
+        [
+          139.7908008,
+          35.7337911
+        ],
+        [
+          139.7908081,
+          35.7337727
+        ],
+        [
+          139.7907622,
+          35.7337122
+        ],
+        [
+          139.7906491,
+          35.7337673
+        ],
+        [
+          139.7903843,
+          35.7334254
+        ],
+        [
+          139.7902732,
+          35.7334816
+        ],
+        [
+          139.790854,
+          35.7341999
+        ],
+        [
+          139.790886,
+          35.734202
+        ],
+        [
+          139.7909525,
+          35.734161
+        ]
+      ],
+      "officialArea": 1091.84,
+      "osmAreaM2": 1148,
+      "notes": "OSM way 234838555 v3 node pages individually verified, order preserved; polygon valid and centroid internal; approximate mapped footprint differs from official area by 5.2%. OSM outline predates park renovation; not a surveyed boundary."
+    }
+  ]
+}
