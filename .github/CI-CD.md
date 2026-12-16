@@ -11,6 +11,7 @@
 - `scripts/ci-test-legacy.json`：历史必需扩展测试及有理由的例外；目前仅历史网络批次快照为 audit-only，无 quarantine。
 - 手动审计、路径触发器不是发布测试所有权。独立审计可复用测试作为本次探测的前置检查，但不得替代发布覆盖。
 - SVG 浏览器已成为发布门禁；下载本次 Pages artifact，而不是重复构建。Chromium 启动后执行 56 项视觉场景，失败阻止发布。
+- 生成器与页面指纹仅在预检执行一次；浏览器使用 Playwright 1.57.0 的默认 headless shell（`--only-shell`），仍保留真实启动、依赖补装及完整测量。旧提交即使 CI 成功也可能未发布，CD summary 明确区分被替代与实际发布回读成功。
 
 ## 现役工作流
 

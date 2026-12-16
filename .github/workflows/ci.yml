@@ -109,14 +109,13 @@ jobs:
             console.log('PASS: ' + files.length + ' migration files have unique, valid 14-digit versions');
           }
           NODE
-      # Page script hashes and presentation checks run once in Pages build.
-      - name: Validate canonical railway metadata, PNG catalog and generated data
+      # Canonical generation and page script fingerprints were checked in preflight.
+      - name: Validate canonical railway metadata and PNG catalog
         run: |
           node --check tools/railway-metadata-audit.cjs
           node tools/railway-metadata-audit.cjs --strict
           node --test tests/railway-metadata-audit.test.cjs tests/train-number-png-catalog.test.cjs
           node tools/build-train-number-png-catalog.cjs --check --check-inventory --strict
-          node data/core/generate-all.js --check
       - name: Check JavaScript syntax
         run: |
           node --check js/train-vehicle.js
@@ -314,11 +313,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify static renderer and page manifest
+      - name: Verify browser audit entrypoints
         run: |
           node --check js/trains-render.js
           node --check scripts/audit-static-annotations-browser.cjs
-          node scripts/sync-page-scripts.cjs --check
       - name: Download exact Pages build artifact
         uses: actions/download-artifact@v4
         with:
@@ -332,7 +330,8 @@ jobs:
       - name: Install Chromium driver
         run: |
           npm install --no-save --no-package-lock playwright@1.57.0
-          npx playwright install chromium
+          # The audit uses default headless Chromium, not the full headed browser.
+          npx playwright install --only-shell chromium
           # 优先使用 runner 已安装的系统依赖；仅在真实启动失败时安装。
           if ! node -e 'const {chromium}=require("playwright"); (async()=>{const b=await chromium.launch({headless:true}); await b.close()})().catch(e=>{console.error(e);process.exit(1)})'; then
             npx playwright install-deps chromium

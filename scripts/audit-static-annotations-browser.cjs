@@ -1,6 +1,6 @@
 'use strict';
 // Run against a locally served build-pages-site artifact (no external data).
-// Install Playwright separately: npm install --no-save playwright && npx playwright install chromium
+// Install Playwright separately: npm install --no-save --no-package-lock playwright@1.57.0 && npx playwright install --only-shell chromium
 // BASE_URL=http://127.0.0.1:8765 node scripts/audit-static-annotations-browser.cjs > audit.json
 const lines=['Yamanote','Oedo','Narita','TobuSkytree','Fukutoshin','Yurakucho','DisneyResortLine'];
 const languages=['zh','ja','en','ko'];

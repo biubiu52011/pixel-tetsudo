@@ -40,6 +40,8 @@ jobs:
           else
             echo 'current=false' >> "$GITHUB_OUTPUT"
             echo "Skip superseded Pages build: $GITHUB_SHA (main: $current)"
+            echo "::notice::Superseded commit; Pages was not deployed."
+            printf '### Pages 未发布（提交已被替代）\n\n已验证提交：`%s`\n\n当前 main：`%s`\n' "$GITHUB_SHA" "$current" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Deploy to GitHub Pages
         if: steps.head.outputs.current == 'true'
@@ -75,3 +77,4 @@ jobs:
             fi
             echo "PASS $file"
           done
+          printf '### Pages 发布及资源回读成功\n\n提交：`%s`\n\n站点：%s\n' "$GITHUB_SHA" "$PAGE_URL" >> "$GITHUB_STEP_SUMMARY"

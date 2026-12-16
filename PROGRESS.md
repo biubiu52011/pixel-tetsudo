@@ -4,6 +4,12 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-16 — CI/CD 治理第四阶段：正式验收与执行效率（PARTIAL）
+
+- 上一阶段 c8343ef 的 [CD 49691387445](https://github.com/biubiu52011/pixel-tetsudo/actions/runs/49691387445) 成功（167 秒），真实部署及公开资源回读均成功，浏览器报告 56/56、0 失败；[API 审计 49691387184](https://github.com/biubiu52011/pixel-tetsudo/actions/runs/49691387184) 成功（87 秒），network/contract 成功，Edge 手动项按预期跳过。此前 bee1988 的 CI 成功但因 main 被替代未部署。GTFS 未执行数据库暂存，保持授权边界。
+- 浏览器 job 78 秒（安装 33 秒、测量 23 秒）；日志显示未使用的完整 Chromium 下载约 13 秒。实际脚本使用默认 headless:true，无 channel/executablePath，故仅安装固定版本 headless shell；不减少 56 项场景、不取消真实启动或依赖补装。去除后续 job 对预检已验证的两条重复命令，其余 Node 命令、测试组、发布锁、SHA 复核与线上回读不变。CD summary 区分被替代未发布与真实部署成功。
+- 新增 2 项拓扑断言隔离通过、命令差分检查通过。新提交完整 CI 与生产回读及实际节省时间待确认；不宣称本轮完整本地验证。DIRECT_MAIN，不创建 PR/分支。
+
 ## 2026-12-16 — CI/CD 治理第三阶段：运维入口收敛（PARTIAL）
 
 - 现役 10→7 个 workflow；三个 API 只读审计统一为 audit-api.yml，保留网络批次、服务日、原自动触发范围与 Edge 手动约束。GTFS 凭证暂存和 OIDC 隔离导入统一至原 tokyo-gtfs-sync.yml，现役 Edge 严格绑定此 workflow_ref，故保留路径、不改 Edge 或 SQL；默认 select 拒绝执行、main 手动选择单模式、统一串行锁、OIDC 权限仅赋予对应 job。未触发导入。保留独立来源审计、运行情报及 CI/CD。

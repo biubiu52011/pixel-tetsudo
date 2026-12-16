@@ -58,3 +58,28 @@ test('GTFS 仅明确选择一种 main 暂存模式并保留 OIDC 身份边界',(
  const edge=fs.readFileSync('supabase/functions/tokyo-gtfs-sync/index.ts','utf8');
  assert.match(edge,/\.github\/workflows\/tokyo-gtfs-sync\.yml@refs\/heads\/main/);
 });
+
+test('基础生成与脚本指纹仅由预检执行，浏览器保留实际启动和全部测量',()=>{
+ const preflight=ci.slice(ci.indexOf('  preflight:\n'),ci.indexOf('  gallery:\n'));
+ for(const cmd of ['node data/core/generate-all.js --check','node scripts/sync-page-scripts.cjs --check']){
+  assert.ok(preflight.includes(cmd));
+  assert.equal(ci.split(cmd).length-1,1);
+ }
+ const browser=ci.slice(ci.indexOf('  browser:\n'));
+ assert.match(browser,/npm install --no-save --no-package-lock playwright@1\.57\.0/);
+ assert.match(browser,/npx playwright install --only-shell chromium/);
+ assert.match(browser,/chromium\.launch\(\{headless:true\}\)/);
+ assert.match(browser,/npx playwright install-deps chromium/);
+ assert.match(browser,/Enforce 56 mounted SVG visual scenarios/);
+ const audit=fs.readFileSync('scripts/audit-static-annotations-browser.cjs','utf8');
+ assert.match(audit,/chromium\.launch\(\{headless:true\}\)/);
+ assert.doesNotMatch(audit,/\b(?:channel|executablePath)\s*:/);
+});
+test('被替代的提交不能发布，成功状态区分未发布与资源回读成功',()=>{
+ assert.match(cd,/Superseded commit; Pages was not deployed/);
+ assert.match(cd,/Pages 未发布（提交已被替代）/);
+ assert.match(cd,/Pages 发布及资源回读成功/);
+ assert.match(cd,/group: pages\n      cancel-in-progress: false/);
+ assert.equal((cd.match(/if: steps\.head\.outputs\.current == 'true'/g)||[]).length,3);
+ assert.match(cd,/cmp -s "\$file" "\$temp"/);
+});
