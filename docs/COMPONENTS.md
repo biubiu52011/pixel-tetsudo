@@ -78,6 +78,12 @@
 `buildHighlightPhoto` 统一站内图片路径检查；活动/店铺仍可使用各自现有渲染，
 不得将旧 highlight 卡片重新混入景点指南。`css/tourism-spot.css` 拥有图文行样式。
 
+观光正文无外链契约见 `ENGINEERING.md` §6.1，适用于三类型及四语全部用户可见资料。
+`TourismDetailCore` 与各类型控制器负责不将内部来源元数据转换为可见网址或外部跳转；
+canonical 内容作者负责直接提供完整事实正文，图片只用站内图库。保留必要作者/许可及地图版权署名、
+站内链接、地图和当前车站机制。新增或修改观光资料时检查 canonical 正文与实际详情渲染，
+覆盖 URL、HTML/Markdown 外链和外部媒体路径负例；内部来源证据仍保留。
+
 共享地图内部 `getDetailGeometry` 读取当前对象的 `geometry`（兼容 `mapGeometry`），
 检查支持类型及基本坐标结构；闭环、自交与事实来源由数据审核承担，不能仅依赖运行时检查。
 `detailBounds` 和 `detailZoom` 统一边界及引擎尺度，`_initMapMaplibre` 与
