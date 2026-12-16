@@ -314,3 +314,21 @@ test('石洞美術館：馆方票务、交通、四语看点与参观提示', ()
     assert.ok(setup(lang).render(spot).includes('2006'));
   }
 });
+
+
+test('大橋公園：免费开放四语修正、历史看点与公园边界保留', () => {
+  const data = JSON.parse(read('data/core/tourism_data.json'));
+  const spot = data.spots.find(s => s.name === '大橋公園');
+  const review = JSON.parse(read('data/core/tourism_ohashi_park_review_20261216.json'));
+  assert.deepEqual(spot, review.after);
+  for (const field of ['coord','geometry','geometrySource','tags','address']) assert.deepEqual(spot[field], review.before[field]);
+  assert.deepEqual(spot.fee_i18n, {ja:'無料',zh:'免费',en:'Free',ko:'무료'});
+  assert.match(spot.hours, /散策自由/);
+  assert.equal(spot.image, undefined);
+  assert.equal(spot.highlights.length, 4);
+  for (const lang of ['ja','zh','en','ko']) {
+    assert.equal(spot.tips_i18n[lang].length, 5);
+    assert.ok(spot.highlights.every(h => h.name_i18n[lang] && h.desc_i18n[lang] && h.sourceType === 'official' && h.sourceUrl.startsWith('https://')));
+    assert.ok(setup(lang).render(spot).includes('1689'));
+  }
+});

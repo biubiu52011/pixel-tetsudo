@@ -1,0 +1,354 @@
+{
+  "base": "ecec3d94552b4a95abec3673259be06e00afae50",
+  "reviewedAt": "2026-12-16",
+  "name": "大橋公園",
+  "sources": [
+    "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/oohasi.html",
+    "https://www.city.adachi.tokyo.jp/bunka/20190401okunohosomichi.html",
+    "https://www.sangyo-rodo1.metro.tokyo.lg.jp/tourism/accessible/course18_07.html",
+    "https://www.adachikanko.net/spot/id-185",
+    "https://www.adachikanko.net/spot/id-119"
+  ],
+  "notes": [
+    "足立区官方与2026年1月东京都无障碍指南核实。矢立初句有编纂时整理的研究，正文不把具体句作成时间写死。",
+    "保留原OSM多边形及代表点、当前站机制；步行约5分钟为估计。",
+    "原主图身份授权未独立核实，撤下引用保留原文件；未取得可用授权新图。"
+  ],
+  "before": {
+    "name": "大橋公園",
+    "coord": [
+      35.7399868,
+      139.7973722
+    ],
+    "dist": "千住大橋駅から徒歩約4分",
+    "desc": "千住大橋の北詰にある公園。松尾芭蕉が『おくのほそ道』の旅で千住に上陸し、旅の最初の句を詠んだことを記念する場所として整備されている。",
+    "tags": [
+      "all",
+      "park",
+      "history"
+    ],
+    "image": "../images/観光地/大橋公園.jpg",
+    "bestTime": "7:00～18:00（自由散策）",
+    "hours": "終日開放",
+    "fee": "無料",
+    "tips": [
+      "矢立初めの句碑があり、旅立ちの別れを詠んだ芭蕉の句を読むことができる。",
+      "千住大橋北詰の公園なので、橋の外観とあわせて旧街道の隅田川渡河地点を確認できる。"
+    ],
+    "name_i18n": {
+      "ja": "大橋公園",
+      "zh": "大桥公园",
+      "en": "Ōhashi Park",
+      "ko": "오하시 공원"
+    },
+    "desc_i18n": {
+      "ja": "千住大橋の北詰にある公園。松尾芭蕉が『おくのほそ道』の旅で千住に上陸し、旅の最初の句を詠んだことを記念する場所として整備されている。",
+      "zh": "位于千住大桥北端的公园，为纪念松尾芭蕉在《奥之细道》旅程中于千住登岸并吟咏旅途首句而设。",
+      "en": "A park at the north end of Senju Ohashi commemorating Matsuo Basho's landing in Senju and the opening verse of his journey in The Narrow Road to the Deep North.",
+      "ko": "센주오하시 북쪽 끝에 있는 공원으로, 마쓰오 바쇼가 오쿠노호소미치 여정에서 센주에 상륙해 첫 구절을 읊은 일을 기념한다."
+    },
+    "hours_i18n": {
+      "ja": "終日開放",
+      "zh": "依店铺而异",
+      "en": "Varies by shop",
+      "ko": "점포에 따라 상이"
+    },
+    "fee_i18n": {
+      "ja": "無料",
+      "zh": "店内消费另计",
+      "en": "Paid on consumption",
+      "ko": "이용료 별도"
+    },
+    "bestTime_i18n": {
+      "ja": "7:00～18:00",
+      "zh": "7:00～18:00",
+      "en": "7:00～18:00",
+      "ko": "7:00～18:00"
+    },
+    "tips_i18n": {
+      "ja": [
+        "矢立初めの句碑があり、旅立ちの別れを詠んだ芭蕉の句を読むことができる。",
+        "千住大橋北詰の公園なので、橋の外観とあわせて旧街道の隅田川渡河地点を確認できる。"
+      ],
+      "zh": [
+        "设有矢立初俳句碑，可阅读芭蕉吟咏启程离别的俳句。",
+        "公园位于桥北端，可结合桥梁外观了解旧街道跨越隅田川的位置。"
+      ],
+      "en": [
+        "The monument to the opening verse records Basho's poem of farewell at the start of his journey.",
+        "From the park at the bridge's north end, you can see where the historic highway crossed the Sumida River."
+      ],
+      "ko": [
+        "여정의 첫 구절을 기념하는 비석에서 출발 때의 이별을 읊은 바쇼의 하이쿠를 읽을 수 있다.",
+        "다리 북쪽 끝 공원에서 다리 외관과 옛 가도가 스미다강을 건너던 위치를 함께 살펴볼 수 있다."
+      ]
+    },
+    "address": "東京都足立区千住橋戸町（千住大橋々台敷）",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            139.797232,
+            35.740054
+          ],
+          [
+            139.797296,
+            35.740067
+          ],
+          [
+            139.797497,
+            35.740068
+          ],
+          [
+            139.797562,
+            35.740053
+          ],
+          [
+            139.797482,
+            35.739886
+          ],
+          [
+            139.79737,
+            35.739921
+          ],
+          [
+            139.797179,
+            35.739853
+          ],
+          [
+            139.797232,
+            35.740054
+          ]
+        ]
+      ]
+    },
+    "geometrySource": {
+      "provider": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/286996133",
+      "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+      "fetchedAt": "2026-09-18T09:32:35.109Z",
+      "scope": "mapped visitor area; not legal or surveyed boundary",
+      "officialReference": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/oohasi.html",
+      "osmAreaM2": 539,
+      "officialReferenceAreaM2": null
+    }
+  },
+  "after": {
+    "name": "大橋公園",
+    "coord": [
+      35.7399868,
+      139.7973722
+    ],
+    "dist": "京成線 千住大橋駅から徒歩約5分",
+    "desc": "千住大橋の北詰、かつて千住の船着き場があった場所に整備された区立公園。隅田川に面し、江戸と奥州・日光方面を結んだ街道の歴史を伝えている。\n\n1689年5月16日（旧暦3月27日）、松尾芭蕉は深川から船で千住に着き、門人の河合曾良とともに旅立った。この約5か月の旅を題材とした『おくのほそ道』の冒頭には、千住での別れを描いた句が収められている。\n\n園内には1974年建立の矢立初の碑や、千住を描いた葛飾北斎の富嶽三十六景の案内板がある。千住大橋や隅田川の景観とともに、文学と旧街道の歴史を身近に感じられる場所である。",
+    "tags": [
+      "all",
+      "park",
+      "history"
+    ],
+    "bestTime": "日中",
+    "hours": "散策自由（休園日なし）",
+    "fee": "無料",
+    "tips": [
+      "京成線千住大橋駅から徒歩約5分。橋の北詰、足立区側の公園。",
+      "散策自由・無料。屋外の史跡なので日中の見学がおすすめ。",
+      "公園入口には段差と最大10度の勾配がある。車いす利用者は通行に注意。",
+      "車いす対応トイレ1か所。トイレ入口に段差があるため車いすは右手のスロープを利用。専用駐車枠・貸出車いすなし。",
+      "芭蕉石像は園内ではなく、近くの千住宿奥の細道プチテラス（千住橋戸町50）にある。"
+    ],
+    "name_i18n": {
+      "ja": "大橋公園",
+      "zh": "大桥公园",
+      "en": "Ōhashi Park",
+      "ko": "오하시 공원"
+    },
+    "desc_i18n": {
+      "ja": "千住大橋の北詰、かつて千住の船着き場があった場所に整備された区立公園。隅田川に面し、江戸と奥州・日光方面を結んだ街道の歴史を伝えている。\n\n1689年5月16日（旧暦3月27日）、松尾芭蕉は深川から船で千住に着き、門人の河合曾良とともに旅立った。この約5か月の旅を題材とした『おくのほそ道』の冒頭には、千住での別れを描いた句が収められている。\n\n園内には1974年建立の矢立初の碑や、千住を描いた葛飾北斎の富嶽三十六景の案内板がある。千住大橋や隅田川の景観とともに、文学と旧街道の歴史を身近に感じられる場所である。",
+      "zh": "位于千住大桥北端的区立公园，建在昔日千住码头所在地。公园面向隅田川，见证江户通往奥州及日光的古道历史。\n\n1689年5月16日（旧历三月二十七日），松尾芭蕉从深川乘船抵达千住，与弟子河合曾良踏上旅途。这段约五个月的旅行后来成为《奥之细道》的素材，书中开篇记述了在千住惜别的情景。\n\n园内设1974年建立的矢立初纪念碑及葛饰北斋《富岳三十六景》中千住题材作品的说明板。可结合千住大桥及隅田川景色，了解文学与古道历史。",
+      "en": "A municipal park at the northern end of Senju Ohashi, on the site of a former Senju boat landing. Facing the Sumida River, it recalls the historic highways linking Edo with Nikko and northern Japan.\n\nOn May 16, 1689 (the 27th day of the third lunar month), Matsuo Basho arrived by boat from Fukagawa and set out with his disciple Kawai Sora. Their roughly five-month journey inspired The Narrow Road to the Deep North, whose opening describes the farewell at Senju.\n\nThe park contains a monument erected in 1974 and an interpretive panel about Katsushika Hokusai's views of Senju in Thirty-six Views of Mount Fuji. The bridge and river provide a setting for exploring literary and highway history.",
+      "ko": "센주오하시 북쪽 끝의 옛 센주 나루터 자리에 조성된 구립 공원이다. 스미다강에 접해 있으며 에도에서 닛코와 도호쿠 지방으로 이어지던 옛 가도의 역사를 전한다.\n\n1689년 5월 16일(음력 3월 27일), 마쓰오 바쇼는 후카가와에서 배를 타고 센주에 도착하여 제자 가와이 소라와 함께 여행을 떠났다. 약 5개월에 걸친 여행은 『오쿠노호소미치』의 소재가 되었으며 책의 첫머리에 센주에서의 이별이 묘사되어 있다.\n\n공원에는 1974년에 세운 야타테하지메 기념비와 가쓰시카 호쿠사이의 후가쿠 삼십육경 중 센주를 그린 작품의 안내판이 있다. 센주오하시와 스미다강 풍경을 보며 문학과 옛 가도의 역사를 살펴볼 수 있다."
+    },
+    "hours_i18n": {
+      "ja": "散策自由（休園日なし）",
+      "zh": "自由参观（无固定休园日）",
+      "en": "Open for free exploration; no scheduled closure days",
+      "ko": "자유 관람(정기 휴원일 없음)"
+    },
+    "fee_i18n": {
+      "ja": "無料",
+      "zh": "免费",
+      "en": "Free",
+      "ko": "무료"
+    },
+    "bestTime_i18n": {
+      "ja": "日中",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "京成線千住大橋駅から徒歩約5分。橋の北詰、足立区側の公園。",
+        "散策自由・無料。屋外の史跡なので日中の見学がおすすめ。",
+        "公園入口には段差と最大10度の勾配がある。車いす利用者は通行に注意。",
+        "車いす対応トイレ1か所。トイレ入口に段差があるため車いすは右手のスロープを利用。専用駐車枠・貸出車いすなし。",
+        "芭蕉石像は園内ではなく、近くの千住宿奥の細道プチテラス（千住橋戸町50）にある。"
+      ],
+      "zh": [
+        "京成线千住大桥站步行约5分钟；公园位于桥北端的足立区一侧。",
+        "免费自由参观；为户外史迹，建议白天到访。",
+        "入口有高差，最大坡度10度；轮椅使用者请留意通行条件。",
+        "设一处轮椅适用卫生间；入口有高差，轮椅请使用右侧坡道。无无障碍专用停车位及轮椅租借。",
+        "芭蕉石像不在园内，而位于附近的千住宿奥之细道小广场（千住桥户町50）。"
+      ],
+      "en": [
+        "About five minutes from Keisei Senju Ohashi Station, on the Adachi side at the bridge's northern end.",
+        "Free outdoor historic site; daytime visits are recommended.",
+        "The entrance has level changes and a slope of up to 10 degrees; wheelchair users should take care.",
+        "One wheelchair-accessible toilet; use the ramp on the right to avoid the entrance step. No accessible parking space or loan wheelchair.",
+        "Basho's stone statue is not in this park; it stands at the nearby Senju-shuku Oku no Hosomichi Petit Terrace (50 Senju Hashidocho)."
+      ],
+      "ko": [
+        "게이세이 센주오하시역에서 도보 약 5분. 다리 북쪽 아다치구 쪽 공원.",
+        "무료로 자유 관람할 수 있는 야외 사적이며 낮 시간 방문을 권장한다.",
+        "공원 입구에는 단차와 최대 10도의 경사가 있으므로 휠체어 이용자는 주의해야 한다.",
+        "휠체어 대응 화장실 1곳. 입구 단차를 피하려면 오른쪽 경사로 이용. 장애인 전용 주차 공간과 휠체어 대여는 없다.",
+        "바쇼 석상은 공원 안이 아니라 인근 센주주쿠 오쿠노호소미치 프티 테라스(센주하시도초 50)에 있다."
+      ]
+    },
+    "address": "東京都足立区千住橋戸町（千住大橋々台敷）",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            139.797232,
+            35.740054
+          ],
+          [
+            139.797296,
+            35.740067
+          ],
+          [
+            139.797497,
+            35.740068
+          ],
+          [
+            139.797562,
+            35.740053
+          ],
+          [
+            139.797482,
+            35.739886
+          ],
+          [
+            139.79737,
+            35.739921
+          ],
+          [
+            139.797179,
+            35.739853
+          ],
+          [
+            139.797232,
+            35.740054
+          ]
+        ]
+      ]
+    },
+    "geometrySource": {
+      "provider": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/286996133",
+      "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+      "fetchedAt": "2026-09-18T09:32:35.109Z",
+      "scope": "mapped visitor area; not legal or surveyed boundary",
+      "officialReference": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/oohasi.html",
+      "osmAreaM2": 539,
+      "officialReferenceAreaM2": null
+    },
+    "highlights": [
+      {
+        "name": "矢立初の碑",
+        "name_i18n": {
+          "ja": "矢立初の碑",
+          "zh": "矢立初纪念碑",
+          "en": "Yatate-hajime monument",
+          "ko": "야타테하지메 기념비"
+        },
+        "desc": "1974年10月建立。『おくのほそ道』の千住での別れを記した碑。収録句は編さん時に整えられたという研究もある。",
+        "desc_i18n": {
+          "ja": "1974年10月建立。『おくのほそ道』の千住での別れを記した碑。収録句は編さん時に整えられたという研究もある。",
+          "zh": "1974年10月建立，纪念《奥之细道》中的千住惜别；也有研究指出书中收录的俳句是在编纂时整理而成。",
+          "en": "Erected in October 1974 to commemorate the farewell at Senju described in Basho's travelogue. Research suggests the published verse was composed during editing.",
+          "ko": "1974년 10월 건립되어 『오쿠노호소미치』의 센주 이별을 기념한다. 수록된 하이쿠는 편찬 때 정리되었다는 연구도 있다."
+        },
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/bunka/20190401okunohosomichi.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "おくのほそ道 旅立ちの地",
+        "name_i18n": {
+          "ja": "おくのほそ道 旅立ちの地",
+          "zh": "奥之细道启程地",
+          "en": "Departure point of Oku no Hosomichi",
+          "ko": "오쿠노호소미치 출발지"
+        },
+        "desc": "1689年に芭蕉と河合曾良が千住から旅立ったことを伝える旧船着き場ゆかりの場所。",
+        "desc_i18n": {
+          "ja": "1689年に芭蕉と河合曾良が千住から旅立ったことを伝える旧船着き場ゆかりの場所。",
+          "zh": "纪念1689年芭蕉与河合曾良从千住启程的昔日码头遗址。",
+          "en": "A place associated with the former boat landing and the departure of Basho and Kawai Sora in 1689.",
+          "ko": "1689년 바쇼와 가와이 소라가 센주에서 떠난 옛 나루터와 관련된 장소."
+        },
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/oohasi.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "葛飾北斎・富嶽三十六景",
+        "name_i18n": {
+          "ja": "葛飾北斎・富嶽三十六景",
+          "zh": "葛饰北斋与富岳三十六景",
+          "en": "Hokusai's Thirty-six Views of Mount Fuji",
+          "ko": "가쓰시카 호쿠사이·후가쿠 삼십육경"
+        },
+        "desc": "千住を題材とした浮世絵作品を紹介する案内板が設置されている。",
+        "desc_i18n": {
+          "ja": "千住を題材とした浮世絵作品を紹介する案内板が設置されている。",
+          "zh": "设有介绍以千住为题材的浮世绘作品的说明板。",
+          "en": "An interpretive panel introduces ukiyo-e views featuring Senju.",
+          "ko": "센주를 소재로 한 우키요에 작품을 소개하는 안내판이 있다."
+        },
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/oohasi.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "千住大橋と隅田川",
+        "name_i18n": {
+          "ja": "千住大橋と隅田川",
+          "zh": "千住大桥与隅田川",
+          "en": "Senju Ohashi and the Sumida River",
+          "ko": "센주오하시와 스미다강"
+        },
+        "desc": "橋の北詰から隅田川と千住大橋を眺め、旧街道の渡河地点の歴史に触れられる。",
+        "desc_i18n": {
+          "ja": "橋の北詰から隅田川と千住大橋を眺め、旧街道の渡河地点の歴史に触れられる。",
+          "zh": "从桥北端眺望隅田川及千住大桥，了解古道渡河地点的历史。",
+          "en": "View the Sumida River and Senju Ohashi at the northern bridgehead and explore the historic river crossing.",
+          "ko": "다리 북쪽에서 스미다강과 센주오하시를 바라보며 옛 가도의 도강 지점 역사를 살펴볼 수 있다."
+        },
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/oohasi.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      }
+    ],
+    "sourceUrl": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/oohasi.html",
+    "sourceType": "official",
+    "verifiedAt": "2026-12-16"
+  }
+}
