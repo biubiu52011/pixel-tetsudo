@@ -277,3 +277,21 @@ test('宮城氷川神社：代表点、四语看点及证据边界', () => {
     assert.ok(spot.highlights.every(h => h.name_i18n[lang] && h.desc_i18n[lang] && h.sourceUrl));
   }
 });
+
+
+test('延命寺：首切地蔵正式显示、旧名称兼容及四语资料', () => {
+  const data = JSON.parse(read('data/core/tourism_data.json'));
+  const spot = data.spots.find(s => s.name === '延命寺（首振地蔵）');
+  const review = JSON.parse(read('data/core/tourism_enmeiji_review_20261216.json'));
+  assert.deepEqual(spot, review.after);
+  assert.equal(spot.name_i18n.ja, '延命寺（首切地蔵）');
+  assert.deepEqual(spot.coord, [35.73162, 139.79783]);
+  assert.match(spot.imageSource, /Abasaa.*public domain/);
+  assert.equal(spot.highlights.length, 4);
+  for (const lang of ['ja','zh','en','ko']) {
+    assert.equal(spot.tips_i18n[lang].length, 5);
+    assert.ok(spot.highlights.every(h => h.name_i18n[lang] && h.desc_i18n[lang]));
+    assert.equal(data.spots.filter(s => s.name === spot.name_i18n[lang] || Object.values(s.name_i18n || {}).includes(spot.name_i18n[lang])).length, 1);
+    assert.ok(setup(lang).render(spot).includes('1741'));
+  }
+});

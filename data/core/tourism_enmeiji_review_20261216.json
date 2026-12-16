@@ -1,0 +1,260 @@
+{
+  "base": "c2b3fb9ef33f04e3755ec76342969d1958081171",
+  "reviewedAt": "2026-12-16",
+  "name": "延命寺（首振地蔵）",
+  "sources": [
+    "https://otera.jodo.or.jp/temple/13-438/",
+    "https://www.sangyo-rodo1.metro.tokyo.lg.jp/tourism/accessible/course18_07.html",
+    "https://search.showakan.go.jp/search/photo/detail.php?id=90023737",
+    "https://tesshow.jp/arakawa/temple_ssenju_enmei.html",
+    "https://mapcarta.com/ja/N6679954410",
+    "https://commons.wikimedia.org/wiki/File:Emmei-ji_(Minamisenju,_Arakawa).JPG"
+  ],
+  "notes": [
+    "Keep legacy name as stable route key; corrected visible labels resolve via existing name_i18n lookup.",
+    "Representative point, not surveyed entrance or boundary.",
+    "Original entrance photograph visually matched Commons Abasaa public-domain image; attribution recorded. No new binaries imported.",
+    "Official station access separate from selected station; guide does not publish exact gate opening hours."
+  ],
+  "before": {
+    "name": "延命寺（首振地蔵）",
+    "coord": [
+      35.732958,
+      139.79815
+    ],
+    "dist": "3 min walk",
+    "desc": "駅からすぐそばのお寺。江戸時代にここで処刑された人々を弔うために建てられた「首振地蔵」が有名。ちょっと怖いけど、歴史の重みを感じられる場所。",
+    "tags": [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "image": "../images/観光地/延命寺（首振地蔵）.jpg",
+    "bestTime": "通年",
+    "hours": "境内自由参拝",
+    "fee": "無料",
+    "tips": [
+      "駅から徒歩3分",
+      "首振地蔵が有名",
+      "小塚原刑場跡に近い"
+    ],
+    "name_i18n": {
+      "ja": "延命寺（首振地蔵）",
+      "zh": "延命寺（首振地藏）",
+      "en": "Enmei-ji (Kubifuri Jizo)",
+      "ko": "엔메이지(목을 흔드는 지장보살)"
+    },
+    "desc_i18n": {
+      "ja": "駅からすぐそばのお寺。江戸時代にここで処刑された人々を弔うために建てられた「首振地蔵」が有名。ちょっと怖いけど、歴史の重みを感じられる場所。",
+      "zh": "车站旁边的寺庙。江户时代为了祭奠在此被处刑的人们而建的\"首振地藏\"很有名。有点恐怖，但能感受到历史的厚重。",
+      "en": "A temple right near the station. Famous for the \"Kubifuri Jizo\" (head-shaking Jizo), built to mourn those executed here in the Edo period. A bit eerie, but a place where you can feel the weight of history.",
+      "ko": "역 바로 옆에 있는 절. 에도 시대에 이곳에서 처형된 사람들을 위로하기 위해 세워진 「목을 흔드는 지장보살」이 유명해요. 조금 무섭지만 역사의 무게를 느낄 수 있는 곳."
+    },
+    "hours_i18n": {
+      "ja": "境内自由参拝",
+      "zh": "院内自由参拜",
+      "en": "Free worship on grounds",
+      "ko": "경내 자유 참배"
+    },
+    "fee_i18n": {
+      "ja": "無料",
+      "zh": "免费",
+      "en": "Free",
+      "ko": "무료"
+    },
+    "bestTime_i18n": {
+      "ja": "通年",
+      "zh": "全年",
+      "en": "Year-round",
+      "ko": "연중"
+    },
+    "tips_i18n": {
+      "ja": [
+        "駅から徒歩3分",
+        "首振地蔵が有名",
+        "小塚原刑場跡に近い"
+      ],
+      "zh": [
+        "从车站步行3分钟",
+        "首振地藏很有名",
+        "靠近小冢原刑场遗迹"
+      ],
+      "en": [
+        "3 min walk from station",
+        "Kubifuri Jizo is famous",
+        "Near the Kozukappara execution grounds site"
+      ],
+      "ko": [
+        "역에서 도보 3분",
+        "목을 흔드는 지장보살이 유명",
+        "고즈카파라 형장 터와 가까움"
+      ]
+    },
+    "address": "東京都荒川区南千住2-34-5"
+  },
+  "after": {
+    "name": "延命寺（首振地蔵）",
+    "coord": [
+      35.73162,
+      139.79783
+    ],
+    "dist": "JR・東京メトロ南千住駅 徒歩2分（浄土宗案内）",
+    "desc": "荒川区南千住にある浄土宗の寺院。小塚原回向院の境内が鉄道によって分断され、南側の敷地が1982年に延命寺として独立した。\n\n境内の延命地蔵尊は1741年に造立された高さ約4メートルの地蔵菩薩像で、「首切地蔵」とも呼ばれる。小塚原刑場で亡くなった人々の菩提を弔うために建立された。\n\n境内には1698年の題目塔も残る。小塚原の歴史を伝える場所であり、現在も供養と参拝の場となっている。",
+    "tags": [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "image": "../images/観光地/延命寺（首振地蔵）.jpg",
+    "bestTime": "通年",
+    "hours": "境内自由（2026年1月の都案内。具体的な時間帯は要確認）",
+    "fee": "境内無料",
+    "tips": [
+      "JR・東京メトロ南千住駅から徒歩2分（浄土宗案内）。",
+      "都の観光案内での見学目安は10分。",
+      "入口から地蔵尊付近まで段差や傾斜がない（2026年1月の都案内）。",
+      "車いす対応トイレ・貸出車いすはない。",
+      "供養・参拝の場のため静かに見学し、時間等の問い合わせは03-3807-0897へ。"
+    ],
+    "name_i18n": {
+      "ja": "延命寺（首切地蔵）",
+      "zh": "延命寺（首切地藏）",
+      "en": "Enmei-ji (Kubikiri Jizo)",
+      "ko": "엔메이지(구비키리 지장보살)"
+    },
+    "desc_i18n": {
+      "ja": "荒川区南千住にある浄土宗の寺院。小塚原回向院の境内が鉄道によって分断され、南側の敷地が1982年に延命寺として独立した。\n\n境内の延命地蔵尊は1741年に造立された高さ約4メートルの地蔵菩薩像で、「首切地蔵」とも呼ばれる。小塚原刑場で亡くなった人々の菩提を弔うために建立された。\n\n境内には1698年の題目塔も残る。小塚原の歴史を伝える場所であり、現在も供養と参拝の場となっている。",
+      "zh": "位于荒川区南千住的净土宗寺院。小塚原回向院境内因铁路建设而被分隔，南侧用地于1982年独立为延命寺。\n\n境内延命地藏尊建立于1741年，高约4米，又称首切地藏，为追悼在小塚原刑场去世的人们而建。\n\n境内还保存1698年的题目塔。这里见证小塚原的历史，如今仍是追悼与参拜的场所。",
+      "en": "A Jodo Buddhist temple in Minamisenju, Arakawa. Railway construction divided the grounds of Kozukappara Eko-in, and the southern portion became Enmei-ji in 1982.\n\nThe approximately four-metre Enmei Jizo statue was erected in 1741. Also known as Kubikiri Jizo, it commemorates those who died at the former Kozukappara execution grounds.\n\nA stone Buddhist inscription tower dating to 1698 also survives. The temple preserves local history and remains a place of remembrance and worship.",
+      "ko": "아라카와구 미나미센주에 있는 정토종 사찰이다. 철도 건설로 고즈카파라 에코인 경내가 나뉘었고 남쪽 부지는 1982년 엔메이지로 독립했다.\n\n경내의 엔메이 지장보살상은 1741년에 세워진 높이 약 4미터의 불상이다. 구비키리 지장보살이라고도 불리며 옛 고즈카파라 형장에서 사망한 사람들을 추모하기 위해 건립되었다.\n\n1698년의 다이모쿠 석탑도 남아 있다. 지역의 역사를 전하며 오늘날에도 추모와 참배의 장소로 이용된다."
+    },
+    "hours_i18n": {
+      "ja": "境内自由（2026年1月の都案内。具体的な時間帯は要確認）",
+      "zh": "境内自由参拜（东京都2026年1月资料，具体时段请确认）",
+      "en": "Grounds freely accessible (Tokyo guide, January 2026; confirm specific hours).",
+      "ko": "경내 자유 참배（2026년 1월 도쿄도 안내, 구체적 시간은 확인 필요）"
+    },
+    "fee_i18n": {
+      "ja": "境内無料",
+      "zh": "境内参拜免费",
+      "en": "Free access to grounds",
+      "ko": "경내 참배 무료"
+    },
+    "bestTime_i18n": {
+      "ja": "通年",
+      "zh": "全年",
+      "en": "Year-round",
+      "ko": "연중"
+    },
+    "tips_i18n": {
+      "ja": [
+        "JR・東京メトロ南千住駅から徒歩2分（浄土宗案内）。",
+        "都の観光案内での見学目安は10分。",
+        "入口から地蔵尊付近まで段差や傾斜がない（2026年1月の都案内）。",
+        "車いす対応トイレ・貸出車いすはない。",
+        "供養・参拝の場のため静かに見学し、時間等の問い合わせは03-3807-0897へ。"
+      ],
+      "zh": [
+        "JR及东京Metro南千住站步行2分钟（净土宗资料）。",
+        "东京都观光指南建议参观约10分钟。",
+        "入口至地藏尊附近无台阶及坡度（东京都2026年1月资料）。",
+        "没有轮椅适用厕所或轮椅出借服务。",
+        "此处为追悼及参拜场所，请保持安静；时间等咨询03-3807-0897。"
+      ],
+      "en": [
+        "Two minutes on foot from JR or Tokyo Metro Minamisenju Station, according to the Jodo guide.",
+        "Tokyo's visitor guide suggests ten minutes for a visit.",
+        "No steps or slopes from the entrance to near the Jizo statue, per Tokyo's January 2026 guide.",
+        "No wheelchair-accessible toilet or wheelchair rental.",
+        "Respect the place of remembrance and worship; enquiries: 03-3807-0897."
+      ],
+      "ko": [
+        "정토종 안내에 따르면 JR·도쿄메트로 미나미센주역에서 도보 2분.",
+        "도쿄도 관광 안내의 관람 소요 시간은 약 10분.",
+        "입구에서 지장보살상 부근까지 단차나 경사가 없다（2026년 1월 도쿄도 안내）.",
+        "휠체어 대응 화장실 및 휠체어 대여는 없다.",
+        "추모와 참배의 장소이므로 조용히 관람한다. 문의 03-3807-0897."
+      ]
+    },
+    "address": "東京都荒川区南千住2-34-5",
+    "highlights": [
+      {
+        "name": "延命地蔵尊（首切地蔵）",
+        "name_i18n": {
+          "ja": "延命地蔵尊（首切地蔵）",
+          "zh": "延命地藏尊（首切地藏）",
+          "en": "Enmei Jizo (Kubikiri Jizo)",
+          "ko": "엔메이 지장보살（구비키리 지장보살）"
+        },
+        "desc": "1741年造立の高さ約4メートルの地蔵菩薩像。",
+        "desc_i18n": {
+          "ja": "1741年造立の高さ約4メートルの地蔵菩薩像。",
+          "zh": "1741年建立、高约4米的地藏菩萨像。",
+          "en": "A Jizo statue erected in 1741, approximately four metres tall.",
+          "ko": "1741년에 세워진 높이 약 4미터의 지장보살상."
+        },
+        "sourceUrl": "https://otera.jodo.or.jp/temple/13-438/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "題目塔",
+        "name_i18n": {
+          "ja": "題目塔",
+          "zh": "题目塔",
+          "en": "Buddhist inscription tower",
+          "ko": "다이모쿠 석탑"
+        },
+        "desc": "1698年造立の題目を刻んだ石塔。",
+        "desc_i18n": {
+          "ja": "1698年造立の題目を刻んだ石塔。",
+          "zh": "1698年建立、刻有佛教题目的石塔。",
+          "en": "A stone tower bearing a Buddhist inscription, erected in 1698.",
+          "ko": "1698년에 세워진 불교 문구가 새겨진 석탑."
+        },
+        "sourceUrl": "https://tesshow.jp/arakawa/temple_ssenju_enmei.html",
+        "sourceType": "secondary",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "小塚原刑場跡",
+        "name_i18n": {
+          "ja": "小塚原刑場跡",
+          "zh": "小塚原刑场遗址",
+          "en": "Former Kozukappara execution grounds",
+          "ko": "옛 고즈카파라 형장 터"
+        },
+        "desc": "江戸から明治初期の歴史を伝える供養の場。",
+        "desc_i18n": {
+          "ja": "江戸から明治初期の歴史を伝える供養の場。",
+          "zh": "见证江户至明治初期历史的追悼场所。",
+          "en": "A memorial site preserving history from the Edo to early Meiji periods.",
+          "ko": "에도 시대부터 메이지 초기까지의 역사를 전하는 추모 장소."
+        },
+        "sourceUrl": "https://www.sangyo-rodo1.metro.tokyo.lg.jp/tourism/accessible/course18_07.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "name": "延命寺と回向院",
+        "name_i18n": {
+          "ja": "延命寺と回向院",
+          "zh": "延命寺与回向院",
+          "en": "Enmei-ji and Eko-in",
+          "ko": "엔메이지와 에코인"
+        },
+        "desc": "鉄道建設で分かれた境内と1982年の独立開山の歴史。",
+        "desc_i18n": {
+          "ja": "鉄道建設で分かれた境内と1982年の独立開山の歴史。",
+          "zh": "铁路建设分隔寺院境内以及1982年独立开山的历史。",
+          "en": "The railway division of the temple grounds and Enmei-ji's establishment in 1982.",
+          "ko": "철도 건설로 경내가 나뉘고 1982년에 독립한 역사."
+        },
+        "sourceUrl": "https://search.showakan.go.jp/search/photo/detail.php?id=90023737",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-16"
+      }
+    ],
+    "imageSource": "Abasaa (あばさー), public domain (PD-self), Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Emmei-ji_(Minamisenju,_Arakawa).JPG"
+  }
+}
