@@ -21446,19 +21446,19 @@
         139.7212938
       ],
       "dist": "JR埼京線十条駅 徒歩1分",
-      "desc": "アーケードの下に精肉店・鮮魚店・惣菜店など約180店が並ぶ活気ある下町商店街。",
+      "desc": "JR十条駅北口から続くアーケード商店街。惣菜店や飲食店、食品店、衣料品店などが軒を連ね、下町ならではの買い物や食べ歩きを楽しめる。",
       "tags": [
         "all",
         "shopping",
         "food"
       ],
       "bestTime": "昼〜夕方",
-      "hours": "店舗により異なる（多くは 9:00-19:00）",
+      "hours": "営業時間・定休日は店舗ごとに異なる",
       "fee": "無料（買物・飲食は実費）",
       "tips": [
-        "十条名物「とんこつラーメン」発祥の地",
-        "アーケード商店街で雨の日も安心",
-        "都内屈指の物価の安さ"
+        "惣菜や軽食の食べ歩きを楽しめる",
+        "アーケードのある通りは雨の日も歩きやすい",
+        "営業時間や定休日は各店舗で確認する"
       ],
       "name_i18n": {
         "ja": "十条銀座商店街",
@@ -21467,16 +21467,16 @@
         "ko": "주조 긴자 상점가"
       },
       "desc_i18n": {
-        "ja": "アーケードの下に精肉店・鮮魚店・惣菜店など約180店が並ぶ活気ある下町商店街。",
-        "zh": "拱廊下有约180家店铺的活力下町商店街，是十条名物豚骨拉面的发源地。",
-        "en": "A lively covered shopping street with about 180 shops - birthplace of Jujo famous tonkotsu ramen.",
-        "ko": "아케이드 아래 약 180개 점포가 늘어선 활기찬 하정 상점가. 돈코츠라멘 발상지."
+        "ja": "JR十条駅北口から続くアーケード商店街。惣菜店や飲食店、食品店、衣料品店などが軒を連ね、下町ならではの買い物や食べ歩きを楽しめる。",
+        "zh": "从JR十条站北口延伸的拱廊商店街，汇集熟食店、餐饮店、食品店和服装店等，适合体验东京老城区的日常购物与美食。",
+        "en": "A covered shopping street extending from the north exit of JR Jujo Station. Delicatessens, restaurants, food shops and clothing stores offer a taste of everyday life in Tokyo’s traditional neighborhoods.",
+        "ko": "JR 주조역 북쪽 출구에서 이어지는 아케이드 상점가. 반찬 가게, 음식점, 식료품점, 의류점 등이 늘어서 있어 도쿄 서민 거리의 일상적인 쇼핑과 먹거리를 즐길 수 있다."
       },
       "hours_i18n": {
-        "ja": "店舗により異なる（多くは 9:00-19:00）",
-        "zh": "因店铺而异（多为9:00-19:00）",
-        "en": "Varies by shop (mostly 9:00-19:00)",
-        "ko": "점포마다 상이（대부분 9:00-19:00）"
+        "ja": "営業時間・定休日は店舗ごとに異なる",
+        "zh": "营业时间及休息日因店铺而异",
+        "en": "Opening hours and closing days vary by shop.",
+        "ko": "영업시간 및 정기 휴무일은 점포마다 다릅니다."
       },
       "fee_i18n": {
         "ja": "無料（買物・飲食は実費）",
@@ -21492,24 +21492,24 @@
       },
       "tips_i18n": {
         "ja": [
-          "十条名物「とんこつラーメン」発祥の地",
-          "アーケード商店街で雨の日も安心",
-          "都内屈指の物価の安さ"
+          "惣菜や軽食の食べ歩きを楽しめる",
+          "アーケードのある通りは雨の日も歩きやすい",
+          "営業時間や定休日は各店舗で確認する"
         ],
         "zh": [
-          "十条名物豚骨拉面发源地",
-          "拱廊商店街雨天也安心",
-          "都内屈指可数的物价便宜"
+          "可品尝熟食和小吃",
+          "有拱廊的街道在雨天也便于步行",
+          "营业时间及休息日请向各店确认"
         ],
         "en": [
-          "Birthplace of Jujo tonkotsu ramen",
-          "Covered arcade, fine even in rain",
-          "Among the cheapest prices in Tokyo"
+          "Enjoy ready-to-eat foods and snacks",
+          "Covered sections are convenient on rainy days",
+          "Check each shop’s opening hours and closing days"
         ],
         "ko": [
-          "주조 명물 돈코츠라멘 발상지",
-          "아케이드라 비 오는 날도 안심",
-          "도내 손꼽히는 저렴한 물가"
+          "반찬과 간식을 즐길 수 있다",
+          "아케이드가 있는 구간은 비 오는 날에도 걷기 편하다",
+          "영업시간과 휴무일은 각 점포에서 확인한다"
         ]
       },
       "image": "../images/観光地/十条銀座商店街.jpg",

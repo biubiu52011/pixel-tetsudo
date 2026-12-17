@@ -527,3 +527,19 @@ test('旧岩淵水門：四语治水史、重要文化财、五项看点及原�
     assert.doesNotMatch(html,/kunishitei\.bunka\.go\.jp|ktr\.mlit\.go\.jp|kanko\.city\.kita\.lg\.jp/);
   }
 });
+
+
+test('十条銀座商店街：四语营业信息及真实商店街指南',()=>{
+  const spot=JSON.parse(read('data/core/tourism_data.json')).spots.find(s=>s.name==='十条銀座商店街');
+  const audit=JSON.parse(read('data/core/tourism_jujo_ginza_review_20261217.json'));
+  assert.deepEqual(spot,audit.after);
+  for(const key of ['name','coord','image','tags','address','geometry','geometrySource','dist']) assert.deepEqual(spot[key],audit.before[key]);
+  assert.equal(spot.hours,'営業時間・定休日は店舗ごとに異なる');
+  assert.doesNotMatch(JSON.stringify(spot),/9:00|19:00|発祥|birthplace|发源地|발상지/);
+  for(const lang of ['ja','zh','en','ko']){
+    assert.equal(spot.tips_i18n[lang].length,3);
+    const {C,render}=setup(lang),html=render(spot);
+    assert.equal(C.getSpotType(spot),'spot');
+    assert.ok(html.includes(C.escapeHtml(spot.hours_i18n[lang])));
+  }
+});
