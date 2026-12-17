@@ -619,3 +619,21 @@ test('名主の滝公園：四语开放时间与长期停运',()=>{
     assert.doesNotMatch(html,/city\.kita\.lg\.jp/);
   }
 });
+
+
+test('新田さくら公園：四语设施开放、免费入园及原园界',()=>{
+  const spot=JSON.parse(read('data/core/tourism_data.json')).spots.find(s=>s.name==='新田さくら公園');
+  const audit=JSON.parse(read('data/core/tourism_shinden_sakura_park_review_20261217.json'));
+  assert.deepEqual(spot,audit.after);
+  for(const key of ['name','coord','geometry','geometrySource','image','address','tags']) assert.deepEqual(spot[key],audit.before[key]);
+  assert.equal(spot.name_i18n.en,'Shinden Sakura Park');
+  for(const lang of ['ja','zh','en','ko']){
+    const {C,render}=setup(lang),html=render(spot);
+    assert.equal(C.getSpotType(spot),'spot');
+    assert.ok(html.includes(C.escapeHtml(spot.hours_i18n[lang])));
+    assert.ok(html.includes(C.escapeHtml(spot.fee_i18n[lang])));
+    assert.ok(html.includes('16,000')&&html.includes('1,700')&&html.includes('15:30'));
+    assert.equal((html.match(/class="guide-row"/g)||[]).length,10);
+    assert.doesNotMatch(html,/city\.adachi\.tokyo\.jp/);
+  }
+});

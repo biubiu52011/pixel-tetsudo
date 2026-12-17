@@ -1,0 +1,482 @@
+{
+  "reviewDate": "2026-12-17",
+  "name": "新田さくら公園",
+  "scope": "四语介绍、名称读音、设施开放规则、料金及公交指南",
+  "sources": [
+    {
+      "url": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/shinndennsakura.html",
+      "supports": "草坪及玫瑰数量、公交、设施、一般利用枠、年末休园及停车"
+    },
+    {
+      "url": "https://www.city.adachi.tokyo.jp/k-iji/ku/aramashi/profile/hana-midokoro.html",
+      "supports": "玫瑰花期"
+    },
+    {
+      "url": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/parkuserrules.html",
+      "supports": "戏水池使用条件"
+    },
+    {
+      "url": "https://www.city.adachi.tokyo.jp/machizukuri/machi/machizukuri/shinden.html",
+      "supports": "新田读音、区域"
+    },
+    {
+      "url": "https://www.city.adachi.tokyo.jp/midori/machi/midori/sonotakouen.html",
+      "supports": "2022年工事完成，不当作现行施工"
+    }
+  ],
+  "notes": [
+    "原有地图代表点、Polygon、OSM来源及当前选定站不改。",
+    "未找到身份和使用权均明确的照片，维持缺图，不使用未经授权的官方照片。",
+    "公共园地常时开放沿用原记录；官方明确有独立设施限制。未独立核验王子神谷步行路线，改用官方公交指引。"
+  ],
+  "before": {
+    "name": "新田さくら公園",
+    "coord": [
+      35.7683153,
+      139.7463916
+    ],
+    "dist": "王子神谷駅から徒歩約13分",
+    "desc": "川沿いに桜が並ぶ公園。大型の遊具がそろい、春はお花見、夏は水遊びと、一年を通じて親子連れに人気。",
+    "tags": [
+      "all",
+      "park"
+    ],
+    "bestTime": "7:00～18:00（自由散策）",
+    "hours": "終日開放",
+    "fee": "無料",
+    "tips": [
+      "大型遊具あり",
+      "お花見にも",
+      "子連れに人気"
+    ],
+    "name_i18n": {
+      "ja": "新田さくら公園",
+      "zh": "新田樱花公园",
+      "en": "Nitta Sakura Park",
+      "ko": "닛타 사쿠라 공원"
+    },
+    "desc_i18n": {
+      "ja": "川沿いに桜が並ぶ公園。大型の遊具がそろい、春はお花見、夏は水遊びと、一年を通じて親子連れに人気。",
+      "zh": "河畔樱花成排的公园。大型游乐设施齐全，春可赏樱、夏可戏水，一年四季都深受亲子家庭欢迎。",
+      "en": "A park with cherry trees along the river and a large playground — cherry-viewing in spring, water play in summer, popular with families all year.",
+      "ko": "강변에 벚나무가 늘어선 공원. 대형 놀이기구가 갖춰져 있고 봄엔 꽃놀이, 여름엔 물놀이로 연중 가족 단위에게 인기예요."
+    },
+    "hours_i18n": {
+      "ja": "終日開放",
+      "zh": "依店铺而异",
+      "en": "Varies by shop",
+      "ko": "점포에 따라 상이"
+    },
+    "fee_i18n": {
+      "ja": "無料",
+      "zh": "店内消费另计",
+      "en": "Paid on consumption",
+      "ko": "이용료 별도"
+    },
+    "bestTime_i18n": {
+      "ja": "7:00～18:00",
+      "zh": "7:00～18:00",
+      "en": "7:00～18:00",
+      "ko": "7:00～18:00"
+    },
+    "tips_i18n": {
+      "ja": [
+        "大型遊具あり",
+        "お花見にも",
+        "子連れに人気"
+      ],
+      "zh": [
+        "大型游乐设施",
+        "也适合赏花",
+        "亲子人气"
+      ],
+      "en": [
+        "Big playground",
+        "Good for hanami",
+        "Family favorite"
+      ],
+      "ko": [
+        "대형 놀이터",
+        "꽃구경에도",
+        "아이 동반 인기"
+      ]
+    },
+    "address": "東京都足立区新田3-34-1",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            139.744999,
+            35.767987
+          ],
+          [
+            139.745246,
+            35.768698
+          ],
+          [
+            139.745286,
+            35.76872
+          ],
+          [
+            139.745745,
+            35.768644
+          ],
+          [
+            139.745794,
+            35.768844
+          ],
+          [
+            139.745796,
+            35.768851
+          ],
+          [
+            139.74674,
+            35.768742
+          ],
+          [
+            139.747628,
+            35.768759
+          ],
+          [
+            139.747728,
+            35.767705
+          ],
+          [
+            139.747734,
+            35.767637
+          ],
+          [
+            139.747193,
+            35.767641
+          ],
+          [
+            139.747107,
+            35.767641
+          ],
+          [
+            139.746842,
+            35.767643
+          ],
+          [
+            139.746613,
+            35.76765
+          ],
+          [
+            139.746374,
+            35.767672
+          ],
+          [
+            139.746041,
+            35.767732
+          ],
+          [
+            139.745893,
+            35.767759
+          ],
+          [
+            139.745639,
+            35.767805
+          ],
+          [
+            139.745622,
+            35.767808
+          ],
+          [
+            139.744999,
+            35.767987
+          ]
+        ]
+      ]
+    },
+    "geometrySource": {
+      "provider": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/188363960",
+      "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+      "fetchedAt": "2026-09-18T09:32:35.109Z",
+      "scope": "mapped visitor area; not legal or surveyed boundary",
+      "officialReference": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/shinndennsakura.html",
+      "osmAreaM2": 26547
+    }
+  },
+  "after": {
+    "name": "新田さくら公園",
+    "coord": [
+      35.7683153,
+      139.7463916
+    ],
+    "dist": "北千住駅から都営バス王子駅前行き「ハートアイランド南」下車",
+    "desc": "新田さくら公園は、荒川と隅田川に挟まれた足立区新田地区の区立公園である。約16,000平方メートルの芝生広場を中心に、大型遊具、多目的広場、ビオトープが整備されている。\n\n北西側の入口には約640平方メートルのバラ花壇があり、約1,700株のバラが春と秋に見頃を迎える。夏季には就学前の子ども向けのじゃぶじゃぶ池が開設される。",
+    "tags": [
+      "all",
+      "park"
+    ],
+    "bestTime": "5月・10月（バラの見頃）",
+    "hours": "一般園地は常時開放。ビオトープ9:00～17:00、多目的広場は利用時間あり。",
+    "fee": "入園無料（駐車場有料）",
+    "tips": [
+      "北千住駅から都営バス王子駅前行きで「ハートアイランド南」下車。",
+      "多目的広場の一般利用枠は火・木15:30～17:30、土・日・祝12:00～17:30。その他の時間も利用できる場合がある。",
+      "ビオトープは9:00～17:00。ビオトープと多目的広場は12月29日～1月3日利用不可。",
+      "じゃぶじゃぶ池は夏季限定。オムツが取れた就学前の子ども専用で、水着を着用する。水遊び用オムツは不可。開催日・時間は年度や天候により異なる。",
+      "有料駐車場18台。入園無料。"
+    ],
+    "name_i18n": {
+      "ja": "新田さくら公園",
+      "zh": "新田樱花公园",
+      "en": "Shinden Sakura Park",
+      "ko": "신덴 사쿠라 공원"
+    },
+    "desc_i18n": {
+      "ja": "新田さくら公園は、荒川と隅田川に挟まれた足立区新田地区の区立公園である。約16,000平方メートルの芝生広場を中心に、大型遊具、多目的広場、ビオトープが整備されている。\n\n北西側の入口には約640平方メートルのバラ花壇があり、約1,700株のバラが春と秋に見頃を迎える。夏季には就学前の子ども向けのじゃぶじゃぶ池が開設される。",
+      "zh": "新田樱花公园位于荒川与隅田川之间的足立区新田地区，是一座区立公园。园内以约16,000平方米的草坪广场为核心，设有大型游乐设施、多功能广场和生态栖息区。\n\n西北侧入口有约640平方米的玫瑰花坛，约1,700株玫瑰在春秋两季迎来花期。夏季开设面向学龄前儿童的戏水池。",
+      "en": "Shinden Sakura Park is a municipal park in Adachi's Shinden district between the Arakawa and Sumida rivers. Its approximately 16,000-square-metre lawn is complemented by large playground equipment, a multipurpose court and a biotope.\n\nA rose garden of about 640 square metres near the northwest entrance contains approximately 1,700 rose plants, flowering in spring and autumn. A seasonal splash pool opens for preschool children in summer.",
+      "ko": "신덴 사쿠라 공원은 아라카와와 스미다강 사이의 아다치구 신덴 지역에 있는 구립공원이다. 약 16,000㎡의 잔디광장을 중심으로 대형 놀이기구, 다목적 광장, 비오톱이 조성되어 있다.\n\n북서쪽 입구의 약 640㎡ 장미 화단에는 약 1,700그루의 장미가 봄과 가을에 꽃을 피운다. 여름에는 미취학 아동을 위한 물놀이장이 운영된다."
+    },
+    "hours_i18n": {
+      "ja": "一般園地は常時開放。ビオトープ9:00～17:00、多目的広場は利用時間あり。",
+      "zh": "公共园区常时开放；生态区9:00～17:00，多功能广场有指定开放时段。",
+      "en": "General park grounds open at all times; biotope 9:00–17:00; multipurpose court has designated hours.",
+      "ko": "일반 공원 구역은 상시 개방. 비오톱 9:00~17:00, 다목적 광장은 이용 시간 지정."
+    },
+    "fee_i18n": {
+      "ja": "入園無料（駐車場有料）",
+      "zh": "免费入园（停车收费）",
+      "en": "Free admission (paid parking)",
+      "ko": "무료 입장(주차 유료)"
+    },
+    "bestTime_i18n": {
+      "ja": "5月・10月（バラの見頃）",
+      "zh": "5月、10月（玫瑰观赏期）",
+      "en": "May and October (rose season)",
+      "ko": "5월·10월(장미 개화기)"
+    },
+    "tips_i18n": {
+      "ja": [
+        "北千住駅から都営バス王子駅前行きで「ハートアイランド南」下車。",
+        "多目的広場の一般利用枠は火・木15:30～17:30、土・日・祝12:00～17:30。その他の時間も利用できる場合がある。",
+        "ビオトープは9:00～17:00。ビオトープと多目的広場は12月29日～1月3日利用不可。",
+        "じゃぶじゃぶ池は夏季限定。オムツが取れた就学前の子ども専用で、水着を着用する。水遊び用オムツは不可。開催日・時間は年度や天候により異なる。",
+        "有料駐車場18台。入園無料。"
+      ],
+      "zh": [
+        "从北千住站乘往王子站前的都营巴士，在Heart Island南站下车。",
+        "多功能广场一般开放时段为周二、周四15:30～17:30，周六、周日及节假日12:00～17:30；其他时段亦可能开放。",
+        "生态区9:00～17:00开放；生态区和多功能广场于12月29日至1月3日停止使用。",
+        "戏水池仅夏季开放，限已脱离纸尿裤的学龄前儿童，须穿泳衣，不得使用戏水纸尿裤。开放日期及时间因年度和天气而异。",
+        "设18个收费停车位，免费入园。"
+      ],
+      "en": [
+        "From Kita-senju Station take a Toei bus bound for Oji Station and alight at Heart Island Minami.",
+        "Public-use slots for the multipurpose court: Tue and Thu 15:30–17:30; Sat, Sun and public holidays 12:00–17:30. Additional slots may be available.",
+        "Biotope open 9:00–17:00. Both the biotope and multipurpose court are closed Dec 29–Jan 3.",
+        "The splash pool operates in summer only, for toilet-trained preschool children wearing swimwear. Swim diapers are not allowed. Dates and hours vary by year and weather.",
+        "18 paid parking spaces; admission is free."
+      ],
+      "ko": [
+        "기타센주역에서 오지역 앞행 도에이 버스를 타고 하트아일랜드 미나미에서 하차.",
+        "다목적 광장 일반 이용 시간은 화·목 15:30~17:30, 토·일·공휴일 12:00~17:30이며 기타 시간에도 이용 가능한 경우가 있다.",
+        "비오톱은 9:00~17:00 운영. 비오톱과 다목적 광장은 12/29~1/3 이용 불가.",
+        "물놀이장은 여름 한정이며 기저귀를 뗀 미취학 아동이 수영복을 착용해 이용한다. 물놀이용 기저귀는 불가하며 운영 일시가 연도와 날씨에 따라 달라진다.",
+        "유료 주차 18면, 입장 무료."
+      ]
+    },
+    "address": "東京都足立区新田3-34-1",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            139.744999,
+            35.767987
+          ],
+          [
+            139.745246,
+            35.768698
+          ],
+          [
+            139.745286,
+            35.76872
+          ],
+          [
+            139.745745,
+            35.768644
+          ],
+          [
+            139.745794,
+            35.768844
+          ],
+          [
+            139.745796,
+            35.768851
+          ],
+          [
+            139.74674,
+            35.768742
+          ],
+          [
+            139.747628,
+            35.768759
+          ],
+          [
+            139.747728,
+            35.767705
+          ],
+          [
+            139.747734,
+            35.767637
+          ],
+          [
+            139.747193,
+            35.767641
+          ],
+          [
+            139.747107,
+            35.767641
+          ],
+          [
+            139.746842,
+            35.767643
+          ],
+          [
+            139.746613,
+            35.76765
+          ],
+          [
+            139.746374,
+            35.767672
+          ],
+          [
+            139.746041,
+            35.767732
+          ],
+          [
+            139.745893,
+            35.767759
+          ],
+          [
+            139.745639,
+            35.767805
+          ],
+          [
+            139.745622,
+            35.767808
+          ],
+          [
+            139.744999,
+            35.767987
+          ]
+        ]
+      ]
+    },
+    "geometrySource": {
+      "provider": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/188363960",
+      "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+      "fetchedAt": "2026-09-18T09:32:35.109Z",
+      "scope": "mapped visitor area; not legal or surveyed boundary",
+      "officialReference": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/shinndennsakura.html",
+      "osmAreaM2": 26547
+    },
+    "tourismType": "spot",
+    "highlights": [
+      {
+        "name": "バラ花壇",
+        "name_i18n": {
+          "ja": "バラ花壇",
+          "zh": "玫瑰花坛",
+          "en": "Rose garden",
+          "ko": "장미 화단"
+        },
+        "desc": "約640㎡に約1,700株。5月上旬～下旬と10月上旬～下旬が見頃。",
+        "desc_i18n": {
+          "ja": "約640㎡に約1,700株。5月上旬～下旬と10月上旬～下旬が見頃。",
+          "zh": "约640平方米、约1,700株玫瑰，5月和10月上旬至下旬为观赏期。",
+          "en": "About 640 m² with approximately 1,700 rose plants; best in early to late May and October.",
+          "ko": "약 640㎡에 약 1,700그루의 장미가 있으며 5월과 10월 초순부터 하순까지가 볼거리다."
+        },
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/k-iji/ku/aramashi/profile/hana-midokoro.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "name": "芝生広場",
+        "name_i18n": {
+          "ja": "芝生広場",
+          "zh": "草坪广场",
+          "en": "Lawn",
+          "ko": "잔디광장"
+        },
+        "desc": "約16,000㎡の広々とした芝生。養生等による利用制限に従う。",
+        "desc_i18n": {
+          "ja": "約16,000㎡の広々とした芝生。養生等による利用制限に従う。",
+          "zh": "约16,000平方米的开阔草坪，须遵守养护期间的限制。",
+          "en": "A spacious lawn of about 16,000 m²; respect maintenance restrictions.",
+          "ko": "약 16,000㎡의 넓은 잔디광장으로 관리에 따른 제한을 준수한다."
+        },
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/shinndennsakura.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "name": "大型遊具",
+        "name_i18n": {
+          "ja": "大型遊具",
+          "zh": "大型游乐设施",
+          "en": "Large playground",
+          "ko": "대형 놀이기구"
+        },
+        "desc": "子どもが体を動かして遊べる大型の遊具。",
+        "desc_i18n": {
+          "ja": "子どもが体を動かして遊べる大型の遊具。",
+          "zh": "供儿童运动玩耍的大型设施。",
+          "en": "Large equipment for active children's play.",
+          "ko": "어린이가 몸을 움직이며 놀 수 있는 대형 놀이기구."
+        },
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/shinndennsakura.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "name": "ビオトープ",
+        "name_i18n": {
+          "ja": "ビオトープ",
+          "zh": "生态栖息区",
+          "en": "Biotope",
+          "ko": "비오톱"
+        },
+        "desc": "身近な自然に触れられる区域。開園時間あり。",
+        "desc_i18n": {
+          "ja": "身近な自然に触れられる区域。開園時間あり。",
+          "zh": "亲近身边自然的区域，设有开放时段。",
+          "en": "An area for experiencing local nature, with designated opening hours.",
+          "ko": "가까운 자연을 만날 수 있는 공간으로 개방 시간이 정해져 있다."
+        },
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/shinndennsakura.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "name": "じゃぶじゃぶ池",
+        "name_i18n": {
+          "ja": "じゃぶじゃぶ池",
+          "zh": "戏水池",
+          "en": "Splash pool",
+          "ko": "물놀이장"
+        },
+        "desc": "夏季に就学前の子どもが水遊びできる施設。",
+        "desc_i18n": {
+          "ja": "夏季に就学前の子どもが水遊びできる施設。",
+          "zh": "夏季供学龄前儿童戏水的设施。",
+          "en": "Seasonal water play for preschool children.",
+          "ko": "여름철 미취학 아동을 위한 물놀이 시설."
+        },
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/shinndennsakura.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17"
+      }
+    ]
+  }
+}
