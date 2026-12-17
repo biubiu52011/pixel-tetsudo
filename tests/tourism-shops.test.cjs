@@ -294,11 +294,24 @@ test('recommendations and practical visit notes are separate and generated snaps
   for(const r of redRockReview){assert.equal(r.before.name,r.name);assert.equal(r.after.name,r.currentName);assert.ok(!byName.has(r.name));assert.ok(byName.has(r.currentName));retiredEntities.add(r.name);}
   for(const name of deleted) assert.ok(!byName.has(name),name+' must not be active');
   assert.ok(data.spots.every(s=>s.businessStatus!=='reported_closed'));
+  const filenameMigration = JSON.parse(source('data/core/tourism_image_filename_migration.json'));
+  const movedImages = new Map(filenameMigration.changes.map(entry => [entry.old, entry]));
+  assert.equal(movedImages.size, filenameMigration.changes.length, '迁移旧路径不得重复');
+  assert.equal(new Set(filenameMigration.changes.map(entry => entry.new)).size, movedImages.size, '迁移目标路径不得重复');
+  for (const entry of movedImages.values()) {
+    assert.ok(entry.old.startsWith('images/') && entry.new.startsWith('images/'));
+    assert.match(entry.sha, /^[0-9a-f]{40}$/);
+    assert.ok(!fs.existsSync(path.resolve(__dirname, '..', entry.old)), '旧文件名不得成为重复素材');
+    const bytes = fs.readFileSync(path.resolve(__dirname, '..', entry.new));
+    assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'), entry.sha, '迁移图原始 Blob 校验 '+entry.new);
+  }
   for (const c of migration.changes) {
     for (const lang of ['ja','zh','en','ko']) assert.ok(c.previous_i18n[lang]);
     if (c.previous.cover) {
       const archive = reconciliation.records.find(r=>!r.after && r.name===c.name && r.archivedImage?.original===c.previous.cover)?.archivedImage;
-      const rel=archive ? archive.path : c.previous.cover.replace(/^\.\.\//,'');
+      const original=c.previous.cover.replace(/^\.\.\//,'');
+      const renamed=archive ? undefined : movedImages.get(original);
+      const rel=archive ? archive.path : renamed ? renamed.new : original;
       const absolute=path.resolve(__dirname,'..',rel);
       assert.ok(fs.existsSync(absolute),c.name+' '+rel);
       if (archive) {
