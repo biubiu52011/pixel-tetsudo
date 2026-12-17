@@ -103,7 +103,7 @@ test('观光图片引用存在，寺院照片与地点身份一致', () => {
   assert.equal(jigenji.image, '../images/観光地/慈眼寺（千住）.jpg');
   assert.match(jigenji.imageSource, /Suikotei.*CC BY-SA 4\.0.*Jigenji_\(Adachi\)\.jpg/);
   for (const name of ['あだち五色桜の散歩みち', '新田さくら公園']) {
-    assert.equal(find(name).image, undefined, name);
+    assert.equal(find(name).image, `../images/観光地/${name}.png`, name);
   }
   for (const [name, author, license] of [
     ['柳原千草園', 'Kamemaru2000', 'CC BY-SA 3.0'],

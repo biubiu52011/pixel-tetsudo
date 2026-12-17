@@ -1,8 +1,8 @@
 {
   "reviewedAt": "2026-12-17",
-  "status": "PENDING_ASSET_AND_RIGHTS",
-  "scope": "用户提交的两张 PNG 候选图；仅记录审核状态，不恢复前台引用",
-  "base": "e88eb5d3109fadfec4bdccf933bb080062cce355",
+  "status": "RESTORED_USER_DIRECTED_RIGHTS_UNVERIFIED",
+  "scope": "用户明确指示入库的两张 PNG；来源与许可仍待核，不声称已获授权。",
+  "base": "65b4d116099041b0e6cff3d32e29d8fe197a55b9",
   "policy": "https://www.city.adachi.tokyo.jp/hodo/kangae/index.html",
   "openDataCatalog": "https://www.city.adachi.tokyo.jp/ku/koho/opendata/photoindex.html",
   "records": [
@@ -13,10 +13,14 @@
       "sourceImage": "https://www.city.adachi.tokyo.jp/images/53484/adachigosikizakura2.jpg",
       "identity": "官方页面照片标注扇一丁目地先；上传图视觉匹配由前次审核记录",
       "licenseStatus": "未确认属于开放数据或已获转载许可",
-      "sha256": "24a2bedcbcc7b8a69f43e9e44e92eb99b6c81f5764aec7c78f8c17fbf7798041",
       "sizeBytes": 3287221,
       "width": 1536,
-      "height": 1152
+      "height": 1152,
+      "repositoryBlobSha": "15956d59f486edb1378b2c2862f3d4c26c124f25",
+      "repositoryBytes": 1771607,
+      "repositoryFormat": "PNG 8-bit indexed 256 colors; original full-color retained",
+      "imageReference": "../images/観光地/あだち五色桜の散歩みち.png",
+      "originalSha256": "24a2bedcbcc7b8a69f43e9e44e92eb99b6c81f5764aec7c78f8c17fbf7798041"
     },
     {
       "name": "新田さくら公園",
@@ -25,15 +29,19 @@
       "sourceImage": null,
       "identity": "用户提交，原始拍摄来源未独立核实",
       "licenseStatus": "待确认",
-      "sha256": "56ae3bd4b36b66efa24c3e12ff2d97611c01f41e70ef1bba2120b1c62fb346e6",
       "sizeBytes": 3077031,
       "width": 1536,
-      "height": 1152
+      "height": 1152,
+      "repositoryBlobSha": "1f7b060b9d85bbc82d849f4c3e4b2ef0542437ac",
+      "repositoryBytes": 3077031,
+      "repositoryFormat": "PNG RGB; exact original bytes",
+      "imageReference": "../images/観光地/新田さくら公園.png",
+      "originalSha256": "56ae3bd4b36b66efa24c3e12ff2d97611c01f41e70ef1bba2120b1c62fb346e6"
     }
   ],
   "notes": [
-    "两张 PNG 仍未推送；旧图已移除。",
-    "不将待审核记录视为授权或前台图片引用。",
-    "入库完成后应同步 canonical、生成产物、缓存指纹与适用回归测试。"
+    "用户明确要求不以授权待核阻塞本次入库；不视为已获授权。",
+    "新田さくら公園保持原始 PNG 字节；あだち五色桜の散歩みち因传输上限改为全尺寸256色索引PNG，原全色版保留。",
+    "本提交恢复两个景点主图，并同步 canonical、两套生成产物、缓存版本及适用回归；历史审计不回写。"
   ]
 }

@@ -627,8 +627,10 @@ test('名主の滝公園：四语开放时间与长期停运',()=>{
 test('新田さくら公園：四语设施开放、免费入园及原园界',()=>{
   const spot=JSON.parse(read('data/core/tourism_data.json')).spots.find(s=>s.name==='新田さくら公園');
   const audit=JSON.parse(read('data/core/tourism_shinden_sakura_park_review_20261217.json'));
-  assert.deepEqual(spot,audit.after);
-  for(const key of ['name','coord','geometry','geometrySource','image','address','tags']) assert.deepEqual(spot[key],audit.before[key]);
+  const gallery=JSON.parse(read('data/core/tourism_gallery_pending_20261217.json')).records.find(r=>r.name===spot.name);
+  assert.deepEqual(spot,{...audit.after,image:gallery.imageReference});
+  for(const key of ['name','coord','geometry','geometrySource','address','tags']) assert.deepEqual(spot[key],audit.before[key]);
+  assert.equal(spot.image,'../images/観光地/新田さくら公園.png');
   assert.equal(spot.name_i18n.en,'Shinden Sakura Park');
   for(const lang of ['ja','zh','en','ko']){
     const {C,render}=setup(lang),html=render(spot);
