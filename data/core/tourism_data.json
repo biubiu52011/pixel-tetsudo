@@ -4394,78 +4394,75 @@
     {
       "name": "千住桜堤",
       "coord": [
-        35.743122,
-        139.803011
+        35.7416,
+        139.7949
       ],
-      "dist": "14 min walk",
-      "desc": "足立区千住の隅田川沿いに続く桜並木の遊歩道。千住大橋付近から水神大橋方面にかけての堤防沿いにあり、春には川面と桜のコントラストが楽しめる。水鳥が泳ぐ姿も見られ、季節を問わず散策に適している。",
+      "dist": "京成本線千住大橋駅からポンテグランデ緑道方面",
+      "desc": "千住隅田川テラスは、東京都足立区の千住大橋地区に整備された隅田川沿いの親水遊歩道である。千住大橋駅周辺の再開発とスーパー堤防整備の一環として整備され、2015年に一部開放、2017年3月25日に約400メートルの全区間が開放された。\n\n治水・防災機能と水辺の景観を兼ね備え、隅田川や千住大橋を眺めながら散策できる。旧防潮堤の一部を保存した記念碑も設置され、地域の治水事業の歴史を伝えている。\n\n周辺のポンテグランデ緑道や住宅地とつながり、地域住民の散歩や休憩の場となっている。都市再開発と河川環境整備を一体的に進めた水辺空間である。",
       "tags": [
         "all",
-        "nature",
-        "seasonal"
+        "nature"
       ],
-      "image": "../images/観光地/千住桜堤.jpg",
-      "bestTime": "春（3月下旬〜4月上旬）",
-      "hours": "24時間開放",
-      "fee": "無料",
+      "hours": "一般開放（通行規制・現地案内に従う）",
+      "fee": "散策無料",
       "tips": [
-        "桜並木の遊歩道",
-        "春は花見の名所",
-        "川沿いの散歩道"
+        "ポンテグランデ緑道から水辺へ向かう。最寄りは京成本線千住大橋駅。",
+        "旧防潮堤記念碑では、地域の治水の歴史を学べる。",
+        "河川沿いの散策路のため、増水時や工事による通行規制に注意する。",
+        "日中の散策を推奨。水辺では柵の外に出ず、歩行者同士で譲り合う。"
       ],
       "name_i18n": {
-        "ja": "千住桜堤",
-        "zh": "千住樱堤",
-        "en": "Senju Sakura Tsutsumi",
-        "ko": "센주 사쿠라 츠츠미"
+        "ja": "千住隅田川テラス",
+        "zh": "千住隅田川亲水步道",
+        "en": "Senju Sumida River Terrace",
+        "ko": "센주 스미다강 테라스"
       },
       "desc_i18n": {
-        "ja": "足立区千住の隅田川沿いに続く桜並木の遊歩道。千住大橋付近から水神大橋方面にかけての堤防沿いにあり、春には川面と桜のコントラストが楽しめる。水鳥が泳ぐ姿も見られ、季節を問わず散策に適している。",
-        "zh": "足立区千住的隅田川沿岸樱并木步道，从千住大桥附近延伸至水神大桥方向，春季可欣赏河面与樱花的对比美景，还能看到水鸟游弋，四季皆宜散步。",
-        "en": "A cherry-blossom-lined promenade along the Sumida River in Senju, Adachi Ward, stretching from near Senju Ohashi toward Suijin Ohashi. In spring the blossoms contrast beautifully with the river; waterfowl can be seen year-round, making it a pleasant walk in any season.",
-        "ko": "아다치구 센주의 스미다 강가에 이어지는 벚꽃 산책로로, 센주 오하시 부근에서 스이진 오하시 방면까지 이어집니다. 봄에는 강물과 벚꽃의 대비를 즐길 수 있고, 물새가 헤엄치는 모습도 볼 수 있어 사계절 산책에 좋습니다."
+        "ja": "千住隅田川テラスは、東京都足立区の千住大橋地区に整備された隅田川沿いの親水遊歩道である。千住大橋駅周辺の再開発とスーパー堤防整備の一環として整備され、2015年に一部開放、2017年3月25日に約400メートルの全区間が開放された。\n\n治水・防災機能と水辺の景観を兼ね備え、隅田川や千住大橋を眺めながら散策できる。旧防潮堤の一部を保存した記念碑も設置され、地域の治水事業の歴史を伝えている。\n\n周辺のポンテグランデ緑道や住宅地とつながり、地域住民の散歩や休憩の場となっている。都市再開発と河川環境整備を一体的に進めた水辺空間である。",
+        "zh": "千住隅田川亲水步道位于东京都足立区千住大桥地区，是沿隅田川建设的公共亲水步道。作为千住大桥站周边再开发和超级堤防工程的一部分，2015年部分开放，2017年3月25日全长约400米的区段全面开放。\n\n步道兼具防洪、防灾及滨水景观功能，可沿河散步并欣赏千住大桥。沿途设有保存旧防潮堤部分遗构的纪念碑，展示当地治水建设的历史。\n\n步道与Ponte Grande绿道及周边住宅区相连，为当地居民提供散步和休憩空间，是城市再开发与河川环境整备相结合的滨水设施。",
+        "en": "Senju Sumida River Terrace is a public riverside promenade in the Senju-Ohashi district of Adachi, Tokyo. Developed alongside the station-area redevelopment and super-levee works, it partially opened in 2015, with the full approximately 400-metre section opening on March 25, 2017.\n\nCombining flood protection with a waterside setting, the promenade offers views of the Sumida River and Senju Ohashi Bridge. A monument incorporating part of the former floodwall commemorates the history of local flood-control works.\n\nThe promenade links with the Ponte Grande greenway and surrounding residential areas, providing a place for local walks and rest. It illustrates the integration of urban redevelopment with riverfront improvement.",
+        "ko": "센주 스미다강 테라스는 도쿄도 아다치구 센주오하시 지구의 스미다강변에 조성된 친수 산책로이다. 센주오하시역 주변 재개발과 슈퍼제방 정비의 일환으로 2015년에 일부 개방되었으며, 2017년 3월 25일 약 400m 전 구간이 개방되었다.\n\n치수·방재 기능과 수변 경관을 겸비하여 스미다강과 센주오하시를 바라보며 산책할 수 있다. 옛 방조제의 일부를 보존한 기념비는 지역 치수 사업의 역사를 전한다.\n\n폰테그란데 녹도 및 주변 주거지역과 연결되어 주민들의 산책과 휴식 공간으로 이용된다. 도시 재개발과 하천 환경 정비를 함께 추진한 수변 공간이다."
       },
       "hours_i18n": {
-        "ja": "24時間開放",
-        "zh": "24小时开放",
-        "en": "Open 24 hours",
-        "ko": "24시간 개방"
+        "ja": "一般開放（通行規制・現地案内に従う）",
+        "zh": "向公众开放（以通行限制及现场公告为准）",
+        "en": "Public access; follow closures and posted notices",
+        "ko": "일반 개방(통행 제한 및 현장 안내 준수)"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "免费",
-        "en": "Free",
-        "ko": "무료"
-      },
-      "bestTime_i18n": {
-        "ja": "春（3月下旬〜4月上旬）",
-        "zh": "春季（3月下旬～4月上旬）",
-        "en": "Spring (late March - early April)",
-        "ko": "봄 (3월 하순~4월 상순)"
+        "ja": "散策無料",
+        "zh": "免费散步",
+        "en": "Free to walk",
+        "ko": "산책 무료"
       },
       "tips_i18n": {
         "ja": [
-          "桜並木の遊歩道",
-          "春は花見の名所",
-          "川沿いの散歩道"
+          "ポンテグランデ緑道から水辺へ向かう。最寄りは京成本線千住大橋駅。",
+          "旧防潮堤記念碑では、地域の治水の歴史を学べる。",
+          "河川沿いの散策路のため、増水時や工事による通行規制に注意する。",
+          "日中の散策を推奨。水辺では柵の外に出ず、歩行者同士で譲り合う。"
         ],
         "zh": [
-          "樱并木步道",
-          "春季赏樱名所",
-          "沿河散步道"
+          "沿Ponte Grande绿道前往河岸，最近车站为京成本线千住大桥站。",
+          "旧防潮堤纪念碑展示当地治水建设历史。",
+          "河岸步道可能因水位上涨或工程实施通行限制，请留意公告。",
+          "建议白天散步，不跨越河岸护栏，注意礼让其他行人。"
         ],
         "en": [
-          "Cherry-tree-lined promenade",
-          "Famous hanami spot in spring",
-          "Riverside walking path"
+          "Approach via the Ponte Grande greenway from Senju-Ohashi Station on the Keisei Main Line.",
+          "The former floodwall monument explains local flood-control history.",
+          "Check notices for restrictions caused by high water or construction.",
+          "Daytime walks are recommended; stay inside railings and give other pedestrians room."
         ],
         "ko": [
-          "벚꽃 가로수길",
-          "봄꽃놀이 명소",
-          "강가 산책로"
+          "게이세이 본선 센주오하시역에서 폰테그란데 녹도를 따라 수변으로 이동한다.",
+          "옛 방조제 기념비에서 지역 치수 사업의 역사를 살펴볼 수 있다.",
+          "수위 상승이나 공사로 인한 통행 제한 안내를 확인한다.",
+          "낮 시간 산책을 권장하며 난간 밖으로 나가지 않고 다른 보행자를 배려한다."
         ]
       },
-      "address": "東京都足立区千住河原町"
+      "address": "東京都足立区千住緑町一丁目～千住橋戸町（隅田川沿い）",
+      "tourismType": "spot"
     },
     {
       "name": "尾花（Obana）うなぎ料理",
