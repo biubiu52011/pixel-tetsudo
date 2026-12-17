@@ -757,7 +757,15 @@ test('商场、公园、座禅标签与永久停业删除规则', () => {
     assert.equal(getType(find(name)),kind,name);
   }
   const archive=JSON.parse(read('data/core/tourism_permanent_closure_archive.json'));
-  assert.equal(archive.records.length,14);
+  assert.equal(archive.records.length,15);
+  const deguchi=archive.records.find(r=>r.name==='フランス料理 でぐち弐番');
+  assert.equal(deguchi.openedAt,'2010-12-15');
+  assert.equal(deguchi.closedAt,'2017-01-26');
+  assert.equal(deguchi.closureNotice.page,4);
+  assert.equal(deguchi.verifiedAddress,'東京都北区赤羽1-54-5 メトロAIビル1F');
+  assert.deepEqual(deguchi.historicalNoteIndices,[23]);
+  assert.ok(!data.spots.some(s=>s.name===deguchi.name));
+  assert.ok(!(data.relocatedDetails||[]).some(s=>s.name===deguchi.name));
   const shigetsuen=archive.records.find(r=>r.name==='思月園');
   assert.equal(shigetsuen.closedAt,'2021-09');
   assert.equal(shigetsuen.closureSale.through,'2021-09-05');

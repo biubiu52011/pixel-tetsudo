@@ -986,6 +986,90 @@
         401,
         402
       ]
+    },
+    {
+      "name": "フランス料理 でぐち弐番",
+      "source": "https://www.mozart-salon.com/_files/ugd/c31d47_5a7880077e364da68cbc7a40f048e839.pdf#page=4",
+      "sourceType": "official_closure_notice",
+      "sources": [
+        "https://www.mozart-salon.com/_files/ugd/c31d47_5a7880077e364da68cbc7a40f048e839.pdf#page=4",
+        "https://tabelog.com/tokyo/A1323/A132305/13122430/dtlmap/",
+        "https://www.tv-tokyo.co.jp/adomachi/backnumber/20160827/126884.html",
+        "https://tabelog.com/tokyo/A1323/A132305/13250047/dtlmap/"
+      ],
+      "reviewedAt": "2026-12-17",
+      "openedAt": "2010-12-15",
+      "closedAt": "2017-01-26",
+      "verifiedAddress": "東京都北区赤羽1-54-5 メトロAIビル1F",
+      "closureNotice": {
+        "publisher": "一般社団法人 国際育英文化協会／モーツァルト・サロン",
+        "page": 4
+      },
+      "replacementEvidence": {
+        "name": "Cityバーグ",
+        "source": "https://tabelog.com/tokyo/A1323/A132305/13250047/dtlmap/",
+        "note": "同住所1Fの別店舗。元のフランス料理店の営業継続を示さない。"
+      },
+      "record": {
+        "name": "フランス料理 でぐち弐番",
+        "coord": [
+          35.783466,
+          139.721118
+        ],
+        "dist": "南北線 赤羽岩淵駅 徒歩すぐ",
+        "desc": "赤羽岩淵駅0分の本格フレンチ。星付き店で修業したシェフによる、ミシュランビブグルマン掲載のリーズナブルな一軒。",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/フランス料理 でぐち弐番.jpg",
+        "hours": {
+          "ja": "ランチ 11:30～14:00(L.O.)／ディナー 17:30～22:00(L.O.)（火曜・最終月曜休）",
+          "zh": "午餐 11:30–14:00(LO)／晚餐 17:30–22:00(LO)（周二、每月最后周一休）",
+          "en": "Lunch 11:30–14:00 (LO) / dinner 17:30–22:00 (LO) (closed Tue, last Mon)",
+          "ko": "런치 11:30~14:00 (LO)/디너 17:30~22:00 (LO) (화·매월 마지막 월요일 휴무)"
+        },
+        "fee": "ランチ 2,000円前後 / ディナー 8,000円前後",
+        "name_i18n": {
+          "ja": "フランス料理 でぐち弐番",
+          "zh": "法式料理 Deguchi 贰番",
+          "en": "French Deguchi Niban",
+          "ko": "프랑스 요리 데구치니반"
+        },
+        "desc_i18n": {
+          "ja": "赤羽岩淵駅0分の本格フレンチ。星付き店で修業したシェフによる、ミシュランビブグルマン掲載のリーズナブルな一軒。",
+          "zh": "赤羽岩渊站0分钟的正宗法式餐厅，主厨曾在星级店修行，获米其林必比登推介，价格实惠。",
+          "en": "An authentic French spot steps from Akabane-Iwabuchi Station; a chef trained at starred restaurants, listed in the Michelin Bib Gourmand, reasonably priced.",
+          "ko": "아카바네이와부치역 0분의 정통 프랑스 요리. 스타 셰프 수련 경력으로 미슐랭 비브르망 기재된 합리적 가게."
+        },
+        "hours_i18n": {
+          "ja": "ランチ 11:30～14:00(L.O.)／ディナー 17:30～22:00(L.O.)（火曜・最終月曜休）",
+          "zh": "午餐 11:30–14:00(LO)／晚餐 17:30–22:00(LO)（周二、每月最后周一休）",
+          "en": "Lunch 11:30–14:00 (LO) / dinner 17:30–22:00 (LO) (closed Tue, last Mon)",
+          "ko": "런치 11:30~14:00 (LO)/디너 17:30~22:00 (LO) (화·매월 마지막 월요일 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "ランチ 2,000円前後 / ディナー 8,000円前後",
+          "zh": "午餐 约2000日元 / 晚餐 约8000日元",
+          "en": "Lunch ~2,000 JPY / Dinner ~8,000 JPY",
+          "ko": "점심 약 2,000엔 / 저녁 약 8,000엔"
+        },
+        "address": "東京都北区赤羽一丁目",
+        "businessStatus": "reported_closed",
+        "businessStatusSource": "https://www.mozart-salon.com/_files/ugd/c31d47_5a7880077e364da68cbc7a40f048e839.pdf#page=4",
+        "businessStatusReviewedAt": "2026-12-17"
+      },
+      "previousAudit": {
+        "name": "フランス料理 でぐち弐番",
+        "status": "pending_review",
+        "officialItems": 0,
+        "legacyItems": 0,
+        "visitorNotes": 0,
+        "officialUrls": []
+      },
+      "historicalNoteIndices": [
+        23
+      ]
     }
   ],
   "previousTotals": {
@@ -1114,6 +1198,33 @@
         "reportedClosed": 0,
         "noteOnly": 129,
         "spots": 498
+      }
+    },
+    {
+      "reviewedAt": "2026-12-17",
+      "base": "33e5006015eace63ea14d1674614809273dad4b1",
+      "names": [
+        "フランス料理 でぐち弐番"
+      ],
+      "previousTotals": {
+        "shops": 266,
+        "notes": 123,
+        "verified": 201,
+        "unverified": 291,
+        "reviewedShops": 43,
+        "reportedClosed": 0,
+        "noteOnly": 129,
+        "spots": 498
+      },
+      "currentTotals": {
+        "shops": 265,
+        "notes": 123,
+        "verified": 201,
+        "unverified": 291,
+        "reviewedShops": 43,
+        "reportedClosed": 0,
+        "noteOnly": 128,
+        "spots": 497
       }
     }
   ]
