@@ -7922,46 +7922,48 @@
     {
       "name": "千住氷川神社",
       "coord": [
-        35.74498,
-        139.80054
+        35.75406,
+        139.8058
       ],
-      "dist": "",
-      "desc": "千住四丁目の氷川神社。境内に残る寺子屋「群雀堂」ゆかりの石碑が、江戸時代の千住宿の教育史を伝える。",
+      "dist": "北千住駅 西口 徒歩10分",
+      "desc": "千住四丁目氷川神社は、旧日光街道の宿場町として発展した千住の北部に鎮座する。元禄4年（1691）の創建と伝わり、明治42年（1909）に元宿八幡神社を合祀した。素盞鳴命・倉稲魂命・品陀別命を祀り、千住宿北組の鎮守として地域の暮らしや祭礼と結びついてきた。\n\n境内の高正天満宮は、学問の神として知られる菅原道真と、千住の庶民教育を担った高梨家・正木家にゆかりがある。高梨家から教育を引き継いだ正木家は、宝暦元年（1751）に寺子屋「群雀堂」を開いた。二代目塾主の正木大助（櫟蔭）のもとで発展し、多くの子どもたちが読み書きなどを学んだと伝わる。三代目塾主が建立した1852年の正木櫟蔭事績碑と1864年の高正天満宮縁起碑は、いずれも足立区登録有形文化財で、江戸時代の地域教育を物語る。\n\n祭礼文化では、1872年に完成した江戸型山車が知られる。三層の最上部に静御前の人形を据え、上下に動かせる仕掛けを備えている。1889年の憲法発布を祝う際には牛に曳かせて千住を巡ったという。足立区指定有形民俗文化財の山車と1817年に亀田鵬斎が題字を記した幟は郷土博物館に保管されており、山車は通常非公開である。\n\n北千住駅西口から徒歩10分。参拝と境内の石碑の見学を通じて、宿場町の信仰・教育・祭礼という三つの側面から千住の歴史に触れられる。",
       "tags": [
         "all",
         "shrine"
       ],
       "image": "../images/観光地/千住氷川神社.jpg",
       "bestTime": "日中",
-      "hours": "参拝自由（境内）",
-      "fee": "無料",
+      "hours": "境内参拝（開門・社務所の時間は現地案内を確認）",
+      "fee": "参拝無料（授与品などは別途）",
       "tips": [
-        "高正天満宮縁起碑と正木櫟蔭事績碑は足立区登録有形文化財。",
-        "千住仲町48-2の氷川神社とは別の神社。"
+        "北千住駅西口から徒歩10分。",
+        "境内の二つの石碑は足立区登録有形文化財。",
+        "山車は郷土博物館保管で通常非公開。",
+        "開門・社務所や祭礼の時間は現地案内に従う。"
       ],
       "name_i18n": {
-        "ja": "千住氷川神社",
-        "zh": "千住冰川神社",
-        "en": "Senju Hikawa Shrine",
-        "ko": "센주 히카와 신사"
+        "ja": "千住四丁目氷川神社",
+        "zh": "千住四丁目冰川神社",
+        "en": "Senju 4-chome Hikawa Shrine",
+        "ko": "센주 4초메 히카와 신사"
       },
       "desc_i18n": {
-        "ja": "千住四丁目の氷川神社。境内に残る寺子屋「群雀堂」ゆかりの石碑が、江戸時代の千住宿の教育史を伝える。",
-        "zh": "位于千住四丁目的冰川神社。境内与寺子屋群雀堂有关的石碑记录了江户时代千住宿的教育历史。",
-        "en": "Hikawa Shrine in Senju 4-chome, with monuments linked to the Gunjakudo private school and education in Edo-period Senju.",
-        "ko": "센주 4초메의 히카와 신사로, 군자쿠도 데라코야와 관련된 비석은 에도 시대 센주의 교육사를 전한다."
+        "ja": "千住四丁目氷川神社は、旧日光街道の宿場町として発展した千住の北部に鎮座する。元禄4年（1691）の創建と伝わり、明治42年（1909）に元宿八幡神社を合祀した。素盞鳴命・倉稲魂命・品陀別命を祀り、千住宿北組の鎮守として地域の暮らしや祭礼と結びついてきた。\n\n境内の高正天満宮は、学問の神として知られる菅原道真と、千住の庶民教育を担った高梨家・正木家にゆかりがある。高梨家から教育を引き継いだ正木家は、宝暦元年（1751）に寺子屋「群雀堂」を開いた。二代目塾主の正木大助（櫟蔭）のもとで発展し、多くの子どもたちが読み書きなどを学んだと伝わる。三代目塾主が建立した1852年の正木櫟蔭事績碑と1864年の高正天満宮縁起碑は、いずれも足立区登録有形文化財で、江戸時代の地域教育を物語る。\n\n祭礼文化では、1872年に完成した江戸型山車が知られる。三層の最上部に静御前の人形を据え、上下に動かせる仕掛けを備えている。1889年の憲法発布を祝う際には牛に曳かせて千住を巡ったという。足立区指定有形民俗文化財の山車と1817年に亀田鵬斎が題字を記した幟は郷土博物館に保管されており、山車は通常非公開である。\n\n北千住駅西口から徒歩10分。参拝と境内の石碑の見学を通じて、宿場町の信仰・教育・祭礼という三つの側面から千住の歴史に触れられる。",
+        "zh": "千住四丁目冰川神社坐落于旧日光街道宿场町千住的北部。相传创建于1691年，1909年合祀元宿八幡神社，供奉素盏鸣命、仓稻魂命与品陀别命。作为千住宿北部的镇守神社，其历史与居民生活和地方祭礼紧密相连。\n\n境内的高正天满宫与学问之神菅原道真以及承担当地民间教育的高梨家、正木家有关。继承高梨家教育事业的正木家于1751年开办私塾群雀堂，在第二代塾主正木大助（栎荫）的主持下发展，传说许多儿童在此学习读写。第三代塾主建立的1852年正木栎荫事绩碑与1864年高正天满宫缘起碑，均为足立区登记有形文化财，见证江户时代的地方教育。\n\n神社还以1872年完成的江户式祭礼山车闻名。三层结构的顶部设有可升降的静御前人偶。据传1889年庆祝宪法颁布时，曾由牛牵引山车巡游千住。作为足立区指定有形民俗文化财的山车与1817年龟田鹏斋题字的旗幡保存在乡土博物馆，山车通常不对外公开。\n\n从北千住站西口步行约10分钟。通过参拜和观看境内石碑，可以从信仰、教育和祭礼三个方面了解宿场町千住的历史。",
+        "en": "Senju 4-chome Hikawa Shrine stands in the northern part of Senju, a former post town on the Nikko highway. Tradition dates its foundation to 1691; Motojuku Hachiman Shrine was incorporated in 1909. Dedicated to Susanoo, Ukanomitama and Hondawake, it has long served the local community and its festivals.\n\nKosho Tenmangu within the grounds is associated with Sugawara no Michizane, the deity of learning, and the Takanashi and Masaki families who supported local education. The Masaki family continued the Takanashi educational tradition and opened the Gunjakudo school in 1751. It flourished under its second head, Masaki Daisuke (Rekiin), teaching children reading and writing. Two monuments erected by his successor in 1852 and 1864 commemorate the teacher and the origins of Kosho Tenmangu. Both are registered tangible cultural properties of Adachi Ward.\n\nThe shrine is also known for an Edo-style festival float completed in 1872. A mechanism raises and lowers a figure of Shizuka Gozen atop its three tiers. In 1889, the float was reportedly drawn by oxen through Senju to celebrate the promulgation of the constitution. The float, a designated tangible folk cultural property, and a festival banner inscribed by Kameda Bosai in 1817 are preserved at the local history museum. The float is normally not on public display.\n\nThe shrine is a ten-minute walk from Kita-Senju Station's west exit. Its grounds and monuments offer a glimpse of the religious, educational and festival traditions of the former post town.",
+        "ko": "센주 4초메 히카와 신사는 옛 닛코 가도의 숙장으로 발전한 센주 북부에 자리한다. 1691년에 창건되었다고 전해지며 1909년에 모토주쿠 하치만 신사를 합사했다. 스사노오, 우카노미타마, 혼다와케를 모시며 지역의 생활과 축제에 깊이 연결되어 왔다.\n\n경내의 고쇼 덴만구는 학문의 신 스가와라노 미치자네와 지역 교육을 담당했던 다카나시·마사키 가문과 관련이 있다. 다카나시 가문의 교육을 이어받은 마사키 가문은 1751년 데라코야 군자쿠도를 열었다. 2대 학주 마사키 다이스케(레키인) 때 발전하여 많은 아이들이 읽기와 쓰기를 배웠다고 전해진다. 3대 학주가 세운 1852년의 마사키 레키인 공적비와 1864년의 고쇼 덴만구 연기비는 모두 아다치구 등록 유형문화재로 에도 시대 지역 교육의 역사를 전한다.\n\n축제 문화에서는 1872년에 완성된 에도식 다시가 유명하다. 3층 맨 위에는 시즈카 고젠 인형을 상하로 움직이는 장치가 있다. 1889년 헌법 공포를 기념할 때 소가 다시를 끌고 센주를 돌았다고 한다. 아다치구 지정 유형민속문화재인 다시와 1817년 가메다 보사이가 글씨를 쓴 깃발은 향토박물관에 보존되며 다시는 평소 공개하지 않는다.\n\n기타센주역 서쪽 출구에서 도보 10분이다. 참배와 경내 비석 관람을 통해 옛 숙장의 신앙, 교육, 축제 문화를 살펴볼 수 있다."
       },
       "hours_i18n": {
-        "ja": "参拝自由（境内）",
-        "zh": "院内自由参拜",
-        "en": "Free to worship (within the grounds)",
-        "ko": "경내 자유 참배"
+        "ja": "境内参拝（開門・社務所の時間は現地案内を確認）",
+        "zh": "境内参拜（开放及社务所时间以现场公告为准）",
+        "en": "Precinct worship; check posted gate and shrine office hours",
+        "ko": "경내 참배(개문 및 사무소 시간은 현장 안내 확인)"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "免费",
-        "en": "Free",
-        "ko": "무료"
+        "ja": "参拝無料（授与品などは別途）",
+        "zh": "免费参拜（授与品等另计）",
+        "en": "Free worship; shrine items may cost extra",
+        "ko": "참배 무료(수여품 등 별도)"
       },
       "bestTime_i18n": {
         "ja": "日中",
@@ -7971,23 +7973,124 @@
       },
       "tips_i18n": {
         "ja": [
-          "高正天満宮縁起碑と正木櫟蔭事績碑は足立区登録有形文化財。",
-          "千住仲町48-2の氷川神社とは別の神社。"
+          "北千住駅西口から徒歩10分。",
+          "境内の二つの石碑は足立区登録有形文化財。",
+          "山車は郷土博物館保管で通常非公開。",
+          "開門・社務所や祭礼の時間は現地案内に従う。"
         ],
         "zh": [
-          "高正天满宫缘起碑和正木栎荫事绩碑为足立区登记有形文化财。",
-          "与千住仲町48-2的冰川神社是不同地点。"
+          "北千住站西口步行约10分钟。",
+          "境内两座石碑为足立区登记有形文化财。",
+          "山车由乡土博物馆保管，通常不公开。",
+          "开放、社务所及祭礼时间以现场公告为准。"
         ],
         "en": [
-          "The Kosho Tenmangu origin monument and Masaki Rekiin memorial are registered ward cultural properties.",
-          "This is distinct from the Hikawa shrine at Senju Nakacho 48-2."
+          "Ten minutes on foot from Kita-Senju Station's west exit.",
+          "Both precinct monuments are registered ward cultural properties.",
+          "The float is kept at the local history museum and normally not displayed.",
+          "Follow posted notices for gate, shrine office and festival hours."
         ],
         "ko": [
-          "고쇼텐만구 연기비와 마사키 레키인 공적비는 아다치구 등록 유형문화재다.",
-          "센주 나카초 48-2의 히카와 신사와는 다른 곳이다."
+          "기타센주역 서쪽 출구에서 도보 10분.",
+          "경내 두 비석은 아다치구 등록 유형문화재이다.",
+          "다시는 향토박물관에 보존되며 평소 비공개이다.",
+          "개문, 사무소 및 축제 시간은 현장 안내를 따른다."
         ]
       },
-      "address": "東京都足立区千住4-31-2"
+      "address": "東京都足立区千住4-31-2",
+      "highlights": [
+        {
+          "name": "拝殿・御祭神",
+          "name_i18n": {
+            "ja": "拝殿・御祭神",
+            "zh": "拜殿与祭神",
+            "en": "Worship hall and deities",
+            "ko": "배전과 제신"
+          },
+          "desc": "1691年創建と伝わる地域の鎮守。三柱の神を祀る。",
+          "desc_i18n": {
+            "ja": "1691年創建と伝わる地域の鎮守。三柱の神を祀る。",
+            "zh": "相传1691年创建的地方镇守神社，供奉三位神明。",
+            "en": "A local guardian shrine traditionally founded in 1691, dedicated to three deities.",
+            "ko": "1691년 창건되었다고 전해지는 지역 수호 신사로 세 신을 모신다."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.adachikanko.net/spot/id-020"
+        },
+        {
+          "name": "高正天満宮",
+          "name_i18n": {
+            "ja": "高正天満宮",
+            "zh": "高正天满宫",
+            "en": "Kosho Tenmangu",
+            "ko": "고쇼 덴만구"
+          },
+          "desc": "高梨家と正木家の教育の伝承を背景に菅原道真を祀る。",
+          "desc_i18n": {
+            "ja": "高梨家と正木家の教育の伝承を背景に菅原道真を祀る。",
+            "zh": "供奉菅原道真，传承高梨家与正木家的教育历史。",
+            "en": "Dedicated to Sugawara no Michizane and associated with the educational legacy of the Takanashi and Masaki families.",
+            "ko": "스가와라노 미치자네를 모시며 두 가문의 교육 전통을 전한다."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.city.adachi.tokyo.jp/bunka/chiikibunka/bunkazai_koshotenmanguhi.html"
+        },
+        {
+          "name": "高正天満宮縁起碑",
+          "name_i18n": {
+            "ja": "高正天満宮縁起碑",
+            "zh": "高正天满宫缘起碑",
+            "en": "Kosho Tenmangu origin monument",
+            "ko": "고쇼 덴만구 연기비"
+          },
+          "desc": "1864年建立。天満宮の由来と高梨家の系譜を伝える区登録文化財。",
+          "desc_i18n": {
+            "ja": "1864年建立。天満宮の由来と高梨家の系譜を伝える区登録文化財。",
+            "zh": "建于1864年，记录天满宫由来及高梨家系谱的区登记文化财。",
+            "en": "An 1864 registered monument recording the origins of Tenmangu and the Takanashi family lineage.",
+            "ko": "1864년 세운 구 등록 문화재로 덴만구의 유래와 다카나시 가문의 계보를 전한다."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.city.adachi.tokyo.jp/bunka/chiikibunka/bunkazai_koshotenmanguhi.html"
+        },
+        {
+          "name": "正木櫟蔭事績碑",
+          "name_i18n": {
+            "ja": "正木櫟蔭事績碑",
+            "zh": "正木栎荫事绩碑",
+            "en": "Masaki Rekiin memorial",
+            "ko": "마사키 레키인 공적비"
+          },
+          "desc": "1852年建立。群雀堂の二代目塾主の生涯を伝える区登録文化財。",
+          "desc_i18n": {
+            "ja": "1852年建立。群雀堂の二代目塾主の生涯を伝える区登録文化財。",
+            "zh": "建于1852年，记录群雀堂第二代塾主生平的区登记文化财。",
+            "en": "An 1852 registered monument commemorating the second head of Gunjakudo school.",
+            "ko": "1852년 세운 구 등록 문화재로 군자쿠도 2대 학주의 생애를 전한다."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.city.adachi.tokyo.jp/bunka/chiikibunka/bunkazai_masakirekiinjisekihi.html"
+        },
+        {
+          "name": "江戸型山車（関連文化財）",
+          "name_i18n": {
+            "ja": "江戸型山車（関連文化財）",
+            "zh": "江户式山车（关联文化财）",
+            "en": "Edo-style float (related cultural property)",
+            "ko": "에도식 다시(관련 문화재)"
+          },
+          "desc": "1872年完成。静御前の人形が上下する仕掛けを持つ。郷土博物館保管、通常非公開。",
+          "desc_i18n": {
+            "ja": "1872年完成。静御前の人形が上下する仕掛けを持つ。郷土博物館保管、通常非公開。",
+            "zh": "1872年完成，配有可升降的静御前人偶。由乡土博物馆保管，通常不公开。",
+            "en": "Completed in 1872, with a movable figure of Shizuka Gozen. Held by the local history museum and normally not displayed.",
+            "ko": "1872년 완성된 시즈카 고젠 인형 승강 장치가 있는 다시. 향토박물관 보존, 평소 비공개."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.city.adachi.tokyo.jp/bunka/chiikibunka/dasi.html"
+        }
+      ],
+      "tourismType": "spot"
     },
     {
       "name": "六町神社",

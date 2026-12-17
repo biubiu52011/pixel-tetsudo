@@ -390,3 +390,24 @@ test('仲町氷川神社：祭神、遷座、文化財、四语指南及正式�
     assert.ok(!html.includes('adachikanko.net'));
   }
 });
+
+
+test('千住四丁目氷川神社：旧URL键、四语四段、坐标、文化财和非公开山车',()=>{
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const spot=data.spots.find(s=>s.name==='千住氷川神社');
+  const audit=JSON.parse(read('data/core/tourism_senju4_hikawa_review_20261217.json'));
+  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot.coord,[35.75406,139.8058]);
+  assert.equal(spot.dist,'北千住駅 西口 徒歩10分');
+  assert.equal(spot.tourismType,'spot');assert.equal(spot.image,audit.before.image);
+  assert.equal(spot.highlights.length,5);
+  for(const lang of ['ja','zh','en','ko']){
+    assert.equal(spot.desc_i18n[lang].split('\n\n').length,4);
+    assert.equal(spot.tips_i18n[lang].length,4);
+    assert.ok(spot.highlights.every(h=>h.name_i18n[lang]&&h.desc_i18n[lang]&&h.sourceType==='official'));
+    assert.equal(data.spots.filter(s=>s.name===spot.name_i18n[lang]||Object.values(s.name_i18n||{}).includes(spot.name_i18n[lang])).length,1);
+    const {render}=setup(lang);const html=render(spot);
+    assert.ok(html.includes('1691')&&html.includes('1751')&&html.includes('1872')&&html.includes('guide-list'));
+    assert.ok(!html.includes('adachikanko.net'));
+  }
+});
