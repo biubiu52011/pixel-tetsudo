@@ -267,10 +267,13 @@ test('宮城氷川神社：代表点、四语看点及证据边界', () => {
   const data = JSON.parse(read('data/core/tourism_data.json'));
   const spot = data.spots.find(s => s.name === '宮城氷川神社');
   const review = JSON.parse(read('data/core/tourism_miyagi_hikawa_review_20261216.json'));
-  assert.deepEqual(spot, review.after);
+  const restored = JSON.parse(read('data/core/tourism_image_restoration_review_20261217.json')).records.find(r => r.name === spot.name);
+  assert.ok(restored);
+  assert.equal(restored.path, review.before.image);
+  assert.deepEqual(spot, {...review.after, image: restored.path});
   assert.deepEqual(spot.coord, [35.7619, 139.75849]);
   assert.match(spot.dist, /尾久駅.*未確認/);
-  assert.equal(spot.image, undefined);
+  assert.equal(spot.image, restored.path);
   assert.equal(spot.highlights.length, 5);
   for (const lang of ['ja','zh','en','ko']) {
     assert.equal(spot.tips_i18n[lang].length, 4);
@@ -338,10 +341,13 @@ test('BiVi南千住四层导览、四语名称与到访指南保持现役数据�
   const spot = JSON.parse(read('data/core/tourism_data.json')).spots.find(s => s.name === 'Bivi 南千住');
   assert.ok(spot);
   const review = JSON.parse(read('data/core/tourism_bivi_minamisenju_review_20261217.json'));
-  assert.deepEqual(spot, review.after);
+  const restored = JSON.parse(read('data/core/tourism_image_restoration_review_20261217.json')).records.find(r => r.name === spot.name);
+  assert.ok(restored);
+  assert.equal(restored.path, review.before.image);
+  assert.deepEqual(spot, {...review.after, image: restored.path});
   assert.deepEqual(spot.coord, review.before.coord);
   assert.equal(spot.tourismType, 'spot');
-  assert.equal(spot.image, undefined);
+  assert.equal(spot.image, restored.path);
   for (const lang of ['ja','zh','en','ko']) {
     const { C, render } = setup(lang);
     assert.equal(C.getSpotType(spot), 'spot');
