@@ -4,9 +4,9 @@
   "totals": {
     "shops": 268,
     "notes": 123,
-    "verified": 196,
-    "unverified": 296,
-    "reviewedShops": 42,
+    "verified": 201,
+    "unverified": 291,
+    "reviewedShops": 43,
     "reportedClosed": 0,
     "noteOnly": 131
   },
@@ -1632,11 +1632,13 @@
     },
     {
       "name": "キッチンフライパン",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 5,
+      "status": "source_reviewed",
+      "officialItems": 5,
+      "legacyItems": 0,
       "visitorNotes": 2,
-      "officialUrls": []
+      "officialUrls": [
+        "https://tabelog.com/tokyo/A1324/A132402/13077594/dtlmenu/lunch/"
+      ]
     },
     {
       "name": "東京華山椒",

@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-17",
+  "name": "キッチンフライパン",
+  "sources": [
+    "https://tabelog.com/tokyo/A1324/A132402/13077594/",
+    "https://tabelog.com/tokyo/A1324/A132402/13077594/dtlmenu/lunch/",
+    "https://www.adachikanko.net/spot/キッチンフライパン（きっちんふらいぱん）"
+  ],
+  "notes": [
+    "店家2026年4月更新为仅午间营业、水日休。",
+    "五项价格与2025-06-30更新的现行公开含税菜单相符；到店现价未独立核实。",
+    "当前站参数、坐标、主图及菜品撤图规则不变；主图身份和许可待核。"
+  ],
+  "before": {
+    "name": "キッチンフライパン",
+    "coord": [
+      35.74724,
+      139.80091
+    ],
+    "dist": "北千住駅西口から徒歩約7分",
+    "desc": "千住の洋食店。会津風のソースカツ丼を中心に、キャベツを添えたカツとご飯の組み合わせを楽しめる。",
+    "tags": [
+      "all",
+      "food"
+    ],
+    "image": "../images/観光地/キッチンフライパン.jpg",
+    "bestTime": "12:00～13:30LO・18:30～20:00LO（土曜・祝日は夜のみ）（定休日日曜）",
+    "hours": "12:00～13:30LO・18:30～20:00LO（土曜・祝日は夜のみ）（定休日日曜）",
+    "fee": "ソースカツ丼 1,100円〜",
+    "name_i18n": {
+      "ja": "キッチンフライパン",
+      "zh": "厨房平底锅",
+      "en": "Kitchen Frying Pan",
+      "ko": "키친 프라이팬"
+    },
+    "desc_i18n": {
+      "ja": "千住の洋食店。会津風のソースカツ丼を中心に、キャベツを添えたカツとご飯の組み合わせを楽しめる。",
+      "zh": "千住的日式西餐馆，以会津风味酱汁炸猪排盖饭为特色，搭配卷心菜及米饭。",
+      "en": "A Senju diner specializing in Aizu-style sauce cutlet rice bowls with shredded cabbage.",
+      "ko": "센주의 일본식 양식점으로 채 썬 양배추를 곁들인 아이즈식 소스 가츠동이 대표 메뉴다."
+    },
+    "hours_i18n": {
+      "ja": "12:00～13:30LO・18:30～20:00LO（土曜・祝日は夜のみ）（定休日日曜）",
+      "zh": "12:00～13:30最后点单・18:30～20:00最后点单（周六、节假日仅晚间）（周日休息）",
+      "en": "12:00–13:30 L.O. & 18:30–20:00 L.O. (Sat/holidays evenings only) (Closed Sundays)",
+      "ko": "12:00~13:30 LO·18:30~20:00 LO(토·공휴일은 저녁만) (일요일 정기휴무)"
+    },
+    "fee_i18n": {
+      "ja": "ソースカツ丼 1,100円〜",
+      "zh": "酱汁炸猪排盖饭 1,100日元起",
+      "en": "Sauce katsudon from ¥1,100",
+      "ko": "소스 돈카츠덮밥 1,100엔~"
+    },
+    "bestTime_i18n": {
+      "ja": "営業時間内",
+      "zh": "营业时间内",
+      "en": "During opening hours",
+      "ko": "영업시간 내"
+    },
+    "address": "東京都足立区千住1-23-18",
+    "menu": [
+      {
+        "item": "ミックスフライ定食",
+        "price": "1,000円"
+      },
+      {
+        "item": "チキンソースカツ丼",
+        "price": "1,100円"
+      },
+      {
+        "item": "ロースソースカツ丼",
+        "price": "1,100円"
+      },
+      {
+        "item": "ロースカツカレー",
+        "price": "1,300円"
+      },
+      {
+        "item": "特大ロースソースカツ丼",
+        "price": "1,400円"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "ミックスフライ定食",
+        "zh": "综合炸物定食",
+        "en": "Mixed fry teishoku",
+        "ko": "믹스 프라이 정식"
+      },
+      {
+        "ja": "チキンソースカツ丼",
+        "zh": "鸡肉酱汁猪排盖饭",
+        "en": "Chicken sauce katsudon",
+        "ko": "치킨 소스 돈카츠덮밥"
+      },
+      {
+        "ja": "ロースソースカツ丼",
+        "zh": "里脊酱汁猪排盖饭",
+        "en": "Loin sauce katsudon",
+        "ko": "로스 소스 돈카츠덮밥"
+      },
+      {
+        "ja": "ロースカツカレー",
+        "zh": "里脊猪排咖喱",
+        "en": "Loin katsu curry",
+        "ko": "로스 카츠 카레"
+      },
+      {
+        "ja": "特大ロースソースカツ丼",
+        "zh": "特大里脊酱汁猪排盖饭",
+        "en": "Jumbo loin sauce katsudon",
+        "ko": "특대 로스 소스 돈카츠덮밥"
+      }
+    ],
+    "visitNotes": [
+      {
+        "text": "ロースやチキンなどのカツの種類、サイズを注文前に確認する。",
+        "i18n": {
+          "ja": "ロースやチキンなどのカツの種類、サイズを注文前に確認する。",
+          "zh": "点餐前可确认里脊、鸡排等炸排种类及大小。",
+          "en": "Check cutlet choices such as pork loin or chicken and available sizes before ordering.",
+          "ko": "돼지 등심이나 치킨 등 가츠 종류와 크기를 주문 전에 확인한다."
+        }
+      },
+      {
+        "text": "2024年11月の記事では昼営業と夜営業の間に休憩時間があり、土曜・祝日は夜のみと案内されている。最新の営業情報を確認する。",
+        "i18n": {
+          "ja": "2024年11月の記事では昼営業と夜営業の間に休憩時間があり、土曜・祝日は夜のみと案内されている。最新の営業情報を確認する。",
+          "zh": "2024年11月报道显示午晚营业之间有休息时间，周六及节假日仅晚间营业；请核实最新营业安排。",
+          "en": "A November 2024 feature reported a break between lunch and dinner and evening-only service on Saturdays and holidays; confirm current hours.",
+          "ko": "2024년 11월 기사에는 점심과 저녁 사이 휴식 시간 및 토요일·공휴일 저녁 영업만 안내되어 있다. 최신 영업시간을 확인한다."
+        }
+      }
+    ]
+  },
+  "after": {
+    "name": "キッチンフライパン",
+    "coord": [
+      35.74724,
+      139.80091
+    ],
+    "dist": "北千住駅西口から徒歩約7分／東京メトロ千代田線1番出口から徒歩約4分",
+    "desc": "1978年創業の千住の洋食店。会津風のソースカツ丼が名物で、デミグラスソースをベースにした特製ソースと千切りキャベツを合わせる。定食やカツカレーも提供する。",
+    "tags": [
+      "all",
+      "food"
+    ],
+    "image": "../images/観光地/キッチンフライパン.jpg",
+    "bestTime": "ランチ営業の時間帯",
+    "hours": "12:00～14:00（水・日曜定休、臨時休業あり）",
+    "fee": "ソースカツ丼 1,100円〜（税込・掲載メニュー）",
+    "name_i18n": {
+      "ja": "キッチンフライパン",
+      "zh": "厨房平底锅",
+      "en": "Kitchen Frying Pan",
+      "ko": "키친 프라이팬"
+    },
+    "desc_i18n": {
+      "ja": "1978年創業の千住の洋食店。会津風のソースカツ丼が名物で、デミグラスソースをベースにした特製ソースと千切りキャベツを合わせる。定食やカツカレーも提供する。",
+      "zh": "1978年创立于千住的日式西餐馆，以会津风味酱汁炸排盖饭闻名，搭配以多蜜酱为基底的特制酱汁和卷心菜丝，也供应定食与炸排咖喱。",
+      "en": "A Senju diner founded in 1978, known for Aizu-style sauce cutlet rice bowls with demi-glace-based sauce and shredded cabbage. Set meals and cutlet curry are also served.",
+      "ko": "1978년 창업한 센주의 양식점으로, 데미글라스 소스를 바탕으로 한 특제 소스와 채 썬 양배추를 곁들인 아이즈식 소스 가츠동이 대표 메뉴다. 정식과 가츠 카레도 제공한다."
+    },
+    "hours_i18n": {
+      "ja": "12:00～14:00（水・日曜定休、臨時休業あり）",
+      "zh": "12:00～14:00（周三、周日休息，可能临时休业）",
+      "en": "12:00–14:00 (closed Wed and Sun; occasional closures)",
+      "ko": "12:00~14:00 (수·일요일 휴무, 임시 휴업 가능)"
+    },
+    "fee_i18n": {
+      "ja": "ソースカツ丼 1,100円〜（税込・掲載メニュー）",
+      "zh": "酱汁炸排盖饭1,100日元起（含税，公布菜单价格）",
+      "en": "Sauce cutlet bowls from ¥1,100 (tax included, published menu)",
+      "ko": "소스 가츠동 1,100엔~ (세금 포함, 게시 메뉴)"
+    },
+    "bestTime_i18n": {
+      "ja": "ランチ営業の時間帯",
+      "zh": "午餐营业时段",
+      "en": "Lunch hours",
+      "ko": "점심 영업시간"
+    },
+    "address": "東京都足立区千住1-23-18",
+    "menu": [
+      {
+        "item": "ミックスフライ定食",
+        "price": "1,000円",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13077594/dtlmenu/lunch/",
+        "sourceType": "official",
+        "sourceUpdatedAt": "2025-06-30",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "item": "チキンソースカツ丼",
+        "price": "1,100円",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13077594/dtlmenu/lunch/",
+        "sourceType": "official",
+        "sourceUpdatedAt": "2025-06-30",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "item": "ロースソースカツ丼",
+        "price": "1,100円",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13077594/dtlmenu/lunch/",
+        "sourceType": "official",
+        "sourceUpdatedAt": "2025-06-30",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "item": "ロースカツカレー",
+        "price": "1,300円",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13077594/dtlmenu/lunch/",
+        "sourceType": "official",
+        "sourceUpdatedAt": "2025-06-30",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "item": "特大ロースソースカツ丼",
+        "price": "1,400円",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13077594/dtlmenu/lunch/",
+        "sourceType": "official",
+        "sourceUpdatedAt": "2025-06-30",
+        "verifiedAt": "2026-12-17"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "ミックスフライ定食",
+        "zh": "综合炸物定食",
+        "en": "Mixed fry teishoku",
+        "ko": "믹스 프라이 정식"
+      },
+      {
+        "ja": "チキンソースカツ丼",
+        "zh": "酱汁炸鸡排盖饭",
+        "en": "Chicken sauce cutlet rice bowl",
+        "ko": "치킨 소스 가츠동"
+      },
+      {
+        "ja": "ロースソースカツ丼",
+        "zh": "里脊酱汁猪排盖饭",
+        "en": "Loin sauce katsudon",
+        "ko": "로스 소스 돈카츠덮밥"
+      },
+      {
+        "ja": "ロースカツカレー",
+        "zh": "里脊猪排咖喱",
+        "en": "Loin katsu curry",
+        "ko": "로스 카츠 카레"
+      },
+      {
+        "ja": "特大ロースソースカツ丼",
+        "zh": "特大里脊酱汁猪排盖饭",
+        "en": "Jumbo loin sauce katsudon",
+        "ko": "특대 로스 소스 돈카츠덮밥"
+      }
+    ],
+    "visitNotes": [
+      {
+        "text": "2026年4月から昼のみ営業。臨時休業や営業時間の変更は来店前に確認する。",
+        "i18n": {
+          "ja": "2026年4月から昼のみ営業。臨時休業や営業時間の変更は来店前に確認する。",
+          "zh": "2026年4月起仅供应午餐，出发前确认临时休业及营业时间变更。",
+          "en": "Lunch-only service resumed in April 2026; check for schedule changes before visiting.",
+          "ko": "2026년 4월부터 점심에만 영업한다. 방문 전 임시 휴업과 영업시간 변경을 확인한다."
+        }
+      },
+      {
+        "text": "予約不可。カード・電子マネー・QRコード決済は利用できない。掲載メニューの価格は来店時に確認する。",
+        "i18n": {
+          "ja": "予約不可。カード・電子マネー・QRコード決済は利用できない。掲載メニューの価格は来店時に確認する。",
+          "zh": "不接受预约，不支持银行卡、电子货币及二维码支付。公布的菜单价格以到店为准。",
+          "en": "No reservations, cards, electronic money or QR payments. Confirm published menu prices when visiting.",
+          "ko": "예약 불가. 카드·전자화폐·QR코드 결제는 불가하며 게시 메뉴 가격은 방문 시 확인한다."
+        }
+      }
+    ]
+  }
+}

@@ -276,7 +276,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     };
   };
   // 延续不可变审计快照：分别读取新批次的完整前后记录。
-  const subsequentReviews = ['tourism_vidulus_review_20261216.json','tourism_matsuzaki_review_20261216.json','tourism_tsumura_review_20261216.json','tourism_enomoto_review_20261216.json','tourism_ogiya_review_20261216.json','tourism_obana_review_20261216.json','tourism_ramp_zero_review_20261217.json','tourism_kiku_sushi_review_20261217.json','tourism_kiki_kitasenju_review_20261217.json']
+  const subsequentReviews = ['tourism_vidulus_review_20261216.json','tourism_matsuzaki_review_20261216.json','tourism_tsumura_review_20261216.json','tourism_enomoto_review_20261216.json','tourism_ogiya_review_20261216.json','tourism_obana_review_20261216.json','tourism_ramp_zero_review_20261217.json','tourism_kiku_sushi_review_20261217.json','tourism_kiki_kitasenju_review_20261217.json','tourism_kitchen_frypan_review_20261217.json']
     .map(file => JSON.parse(source('data/core/'+file)));
   const reviewedRecords = [...reconciliation.records,...subsequentReviews];
   const prior=countMedia(reviewedRecords.map(r=>r.before));
@@ -1371,4 +1371,18 @@ test('withdrawn food media remains absent except explicitly restored KiKi photo'
       assert.equal((renderShop(spot).match(/class="dp-dish-img"/g)||[]).length,1);
     } else assert.doesNotMatch(renderShop(spot), /class="dp-dish-img"|class="dp-dish-photo-source"/, r.name);
   }
+});
+
+test('キッチンフライパン 午间营业、店家菜单与撤图回归', () => {
+  const data = JSON.parse(source('data/core/tourism_data.json'));
+  const review = JSON.parse(source('data/core/tourism_kitchen_frypan_review_20261217.json'));
+  const spot = data.spots.find(s => s.name === review.name);
+  assert.deepEqual(spot, review.after);
+  assert.deepEqual(spot.coord, review.before.coord);
+  assert.equal(spot.image, review.before.image);
+  assert.match(spot.dist, /北千住駅西口.*7分/);
+  assert.equal(spot.menu.length, 5);
+  assert.ok(spot.menu.every(m => m.sourceType === 'official' && m.sourceUpdatedAt === '2025-06-30' && !m.img && !m.cover));
+  assert.equal(spot.menu_i18n[1].zh, '酱汁炸鸡排盖饭');
+  for (const lang of ['ja','zh','en','ko']) assert.match(spot.hours_i18n[lang], /12:00[～–~]14:00/);
 });
