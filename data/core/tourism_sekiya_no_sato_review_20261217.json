@@ -1,0 +1,225 @@
+{
+  "date": "2026-12-17",
+  "name": "関屋の里（冨嶽三十六景）",
+  "sources": [
+    "https://www.city.adachi.tokyo.jp/hakubutsukan/2017hugakusannjyuurokkei.html",
+    "https://www.adachikanko.net/recommend/hugaku",
+    "https://senjubunka.com/%E4%BB%B2%E7%94%BA%E5%85%AC%E5%9C%92%E5%8C%97%E6%96%8E%E9%A1%95%E5%BD%B0%E7%A2%91/",
+    "https://www.city.adachi.tokyo.jp/s-shinko/designmanhole.html",
+    "https://www.city.adachi.tokyo.jp/saigai/bosai/bosai/hinanjo-tejun-toki.html",
+    "https://famimap.jp/place/14920/%E5%8D%83%E4%BD%8F%E4%BB%B2%E7%94%BA%E5%85%AC%E5%9C%92",
+    "https://www.adachi-asahi.jp/?p=23365",
+    "https://manhole.quest/ja/covers/adachi-002/"
+  ],
+  "notes": [
+    "足立区立郷土博物館：関屋の里は千住仲町から千住関屋町。掃部堤1616年築造、氷川神社南側付近が推定画題地であり確定点ではない。",
+    "観光協会・NPO・2016年の地元報道：顕彰碑は千住仲町28-1、2016年3月19日除幕。",
+    "35.74393,139.80122は公開公園代表座標であり顕彰碑実測値ではない。旧千住曙町座標は画題地・顕彰碑を示す根拠がない。牛田駅付近同題材マンホールは別地点。",
+    "既有主図を目視確認、作品図版（Blob 7ae72cea6235ed8decba7722f76fd707951a9e67）であり現地写真ではない。原作は公有領域、当該デジタル画像の出所・利用条件は未確認。新規画像なし。",
+    "固定基線で単一レコード差分・四語・生成式一致を検証。完全Nodeテスト、正式CI/CD及び実ブラウザ回読は未実施。"
+  ],
+  "before": {
+    "name": "関屋の里（冨嶽三十六景）",
+    "coord": [
+      35.743139,
+      139.81225
+    ],
+    "dist": "13 min walk",
+    "desc": "葛飾北斎の『冨嶽三十六景』の1図「隅田川関屋の里」の舞台とされる場所。江戸時代は風光明媚な土地として知られ、墨堤通り（掃部堤）沿いの風景が浮世絵に数多く描かれた。",
+    "tags": [
+      "all",
+      "history"
+    ],
+    "image": "../images/観光地/関屋の里（冨嶽三十六景）.jpg",
+    "bestTime": "日中",
+    "hours": "常時公開（屋外）",
+    "fee": "無料",
+    "tips": [
+      "墨堤通り沿いの史跡エリア",
+      "北斎の作品を事前に見てから訪れるとより楽しめる"
+    ],
+    "name_i18n": {
+      "ja": "関屋の里（冨嶽三十六景）",
+      "zh": "关屋之里（富岳三十六景）",
+      "en": "Sekiya-no-sato (Thirty-six Views of Mount Fuji)",
+      "ko": "세키야노사토 (후가쿠 36경)"
+    },
+    "desc_i18n": {
+      "ja": "葛飾北斎の『冨嶽三十六景』の1図「隅田川関屋の里」の舞台とされる場所。江戸時代は風光明媚な土地として知られ、墨堤通り（掃部堤）沿いの風景が浮世絵に数多く描かれた。",
+      "zh": "据传为葛饰北斋《富岳三十六景》之一《隅田川关屋之里》的取景地。江户时代以风景优美著称，墨堤通（扫部堤）沿岸风光多次出现在浮世绘中。",
+      "en": "The setting of \"Sumida River Sekiya-no-sato\", one of Katsushika Hokusai's Thirty-six Views of Mount Fuji. Known in the Edo period as a scenic spot, the views along Bokutei-dori (Kamondzutsumi) were depicted in many ukiyo-e prints.",
+      "ko": "가쓰시카 호쿠사이의 《후가쿠 36경》 중 하나인 \"스미다 강 세키야노사토\"의 무대로 전해지는 곳. 에도 시대에는 경치 좋은 곳으로 유명했으며, 보쿠테이도리(카몬츠츠미)를 따라 펼쳐진 풍경이 우키요에에 자주 그려졌습니다."
+    },
+    "hours_i18n": {
+      "ja": "常時公開（屋外）",
+      "zh": "常年公开（室外）",
+      "en": "Always open (outdoor)",
+      "ko": "상시 공개(야외)"
+    },
+    "fee_i18n": {
+      "ja": "無料",
+      "zh": "免费",
+      "en": "Free",
+      "ko": "무료"
+    },
+    "bestTime_i18n": {
+      "ja": "日中",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "墨堤通り沿いの史跡エリア",
+        "北斎の作品を事前に見てから訪れるとより楽しめる"
+      ],
+      "zh": [
+        "墨堤通沿线的史迹区域",
+        "先欣赏北斋作品再前往更添乐趣"
+      ],
+      "en": [
+        "Historic area along Bokutei-dori",
+        "Enjoy it more by viewing Hokusai's print beforehand"
+      ],
+      "ko": [
+        "보쿠테이도리 주변 사적 지역",
+        "호쿠사이 작품을 미리 감상하고 가면 더 즐거움"
+      ]
+    },
+    "address": "東京都足立区千住曙町"
+  },
+  "after": {
+    "name": "関屋の里（冨嶽三十六景）",
+    "coord": [
+      35.74393,
+      139.80122
+    ],
+    "dist": "千住仲町公園内（墨堤通り沿い）",
+    "desc": "関屋の里は、現在の千住仲町から千住関屋町にかけて広がる、江戸時代の景勝地。葛飾北斎の「冨嶽三十六景」の一図「隅田川関屋の里」には、掃部堤（現在の墨堤通り）を駆ける早馬や松、遠くの富士山が描かれている。\n\n画題の地点は千住仲町の氷川神社南側付近と推定されるが、正確な位置は定かではない。2016年に千住仲町公園内に建立された北斎顕彰碑では、作品の図版と解説を通じて江戸時代の千住の風景を知ることができる。",
+    "tags": [
+      "all",
+      "history"
+    ],
+    "image": "../images/観光地/関屋の里（冨嶽三十六景）.jpg",
+    "bestTime": "日中",
+    "hours": "屋外（公園内の顕彰碑）",
+    "fee": "無料",
+    "tips": [
+      "地図の地点は千住仲町公園の代表位置。正確な画題地を示すものではない。",
+      "顕彰碑は屋外にあり、日中の見学がおすすめ。",
+      "現在の街並みと浮世絵の風景を見比べながら散策できる。"
+    ],
+    "name_i18n": {
+      "ja": "関屋の里（冨嶽三十六景）",
+      "zh": "关屋之里（富岳三十六景）",
+      "en": "Sekiya-no-sato (Thirty-six Views of Mount Fuji)",
+      "ko": "세키야노사토 (후가쿠 36경)"
+    },
+    "desc_i18n": {
+      "ja": "関屋の里は、現在の千住仲町から千住関屋町にかけて広がる、江戸時代の景勝地。葛飾北斎の「冨嶽三十六景」の一図「隅田川関屋の里」には、掃部堤（現在の墨堤通り）を駆ける早馬や松、遠くの富士山が描かれている。\n\n画題の地点は千住仲町の氷川神社南側付近と推定されるが、正確な位置は定かではない。2016年に千住仲町公園内に建立された北斎顕彰碑では、作品の図版と解説を通じて江戸時代の千住の風景を知ることができる。",
+      "zh": "关屋之里是江户时代的风景名胜，大致涵盖如今的千住仲町至千住关屋町一带。葛饰北斋《富岳三十六景》中的《隅田川关屋之里》，描绘了沿扫部堤（今墨堤通）疾驰的马匹、松树和远处的富士山。\n\n画中地点被推测位于千住仲町冰川神社南侧附近，但确切位置尚无定论。2016年建立于千住仲町公园内的北斋纪念碑展示作品图版及说明，可借此了解江户时代的千住风景。",
+      "en": "Sekiya-no-sato was a scenic area in the Edo period, stretching roughly from present-day Senju Nakamachi to Senju Sekiyacho. Hokusai's print Sumida River at Sekiya, from Thirty-six Views of Mount Fuji, depicts galloping horses on the Kamon embankment (now Bokutei-dori), pine trees and distant Mount Fuji.\n\nThe scene is thought to be near the south side of Hikawa Shrine in Senju Nakamachi, although its exact location is uncertain. A Hokusai memorial erected in Senju Nakamachi Park in 2016 presents a reproduction and explanation of the print, offering a glimpse into Edo-period Senju.",
+      "ko": "세키야노사토는 오늘날 센주나카초에서 센주세키야초에 이르는 에도 시대의 경승지였다. 가쓰시카 호쿠사이의 《후가쿠 36경》 중 한 작품인 「스미다가와 세키야노사토」에는 가몬 제방(현재의 보쿠테이도리)을 질주하는 말과 소나무, 멀리 보이는 후지산이 그려져 있다.\n\n그림의 배경은 센주나카초 히카와 신사 남쪽 부근으로 추정되지만 정확한 위치는 확정되지 않았다. 2016년 센주나카초 공원에 세워진 호쿠사이 기념비의 작품 복제 그림과 해설을 통해 에도 시대 센주의 풍경을 살펴볼 수 있다."
+    },
+    "hours_i18n": {
+      "ja": "屋外（公園内の顕彰碑）",
+      "zh": "室外（公园内纪念碑）",
+      "en": "Outdoor memorial in a public park",
+      "ko": "야외(공원 내 기념비)"
+    },
+    "fee_i18n": {
+      "ja": "無料",
+      "zh": "免费",
+      "en": "Free",
+      "ko": "무료"
+    },
+    "bestTime_i18n": {
+      "ja": "日中",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "地図の地点は千住仲町公園の代表位置。正確な画題地を示すものではない。",
+        "顕彰碑は屋外にあり、日中の見学がおすすめ。",
+        "現在の街並みと浮世絵の風景を見比べながら散策できる。"
+      ],
+      "zh": [
+        "地图标注的是千住仲町公园代表位置，并非浮世绘的确切取景点。",
+        "纪念碑位于室外，建议白天参观。",
+        "可在散步时对比现在的街景与浮世绘中的景色。"
+      ],
+      "en": [
+        "The map marks Senju Nakamachi Park, not the exact setting of the print.",
+        "The memorial is outdoors; daylight is recommended for viewing.",
+        "Compare the present-day streetscape with the landscape in the print during a walk."
+      ],
+      "ko": [
+        "지도는 센주나카초 공원의 대표 위치이며 그림의 정확한 배경지를 나타내는 것은 아니다.",
+        "기념비는 야외에 있어 낮에 관람하는 것을 권한다.",
+        "현재 거리 풍경과 우키요에 속 경치를 비교하며 산책할 수 있다."
+      ]
+    },
+    "address": "東京都足立区千住仲町28-1（千住仲町公園内）",
+    "highlights": [
+      {
+        "name": "北斎顕彰碑",
+        "name_i18n": {
+          "ja": "北斎顕彰碑",
+          "zh": "北斋纪念碑",
+          "en": "Hokusai memorial",
+          "ko": "호쿠사이 기념비"
+        },
+        "desc": "千住仲町公園に2016年建立。作品の図版と解説を読むことができる。",
+        "desc_i18n": {
+          "ja": "千住仲町公園に2016年建立。作品の図版と解説を読むことができる。",
+          "zh": "2016年建于千住仲町公园，可欣赏作品图版及阅读说明。",
+          "en": "Erected in Senju Nakamachi Park in 2016, with a reproduction and interpretation of the print.",
+          "ko": "2016년 센주나카초 공원에 세워졌으며 작품 복제 그림과 해설을 볼 수 있다."
+        },
+        "sourceUrl": "https://senjubunka.com/%E4%BB%B2%E7%94%BA%E5%85%AC%E5%9C%92%E5%8C%97%E6%96%8E%E9%A1%95%E5%BD%B0%E7%A2%91/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "name": "掃部堤と推定画題地",
+        "name_i18n": {
+          "ja": "掃部堤と推定画題地",
+          "zh": "扫部堤与推定取景地",
+          "en": "Kamon embankment and probable setting",
+          "ko": "가몬 제방과 추정 배경지"
+        },
+        "desc": "1616年に築かれた掃部堤は現在の墨堤通りにあたる。氷川神社南側付近が画題地と推定されている。",
+        "desc_i18n": {
+          "ja": "1616年に築かれた掃部堤は現在の墨堤通りにあたる。氷川神社南側付近が画題地と推定されている。",
+          "zh": "1616年修筑的扫部堤对应如今的墨堤通，冰川神社南侧附近被推测为画中地点。",
+          "en": "The Kamon embankment, built in 1616, corresponds to today's Bokutei-dori. The probable setting lies near the south side of Hikawa Shrine.",
+          "ko": "1616년 조성된 가몬 제방은 현재의 보쿠테이도리에 해당한다. 히카와 신사 남쪽 부근이 그림의 배경으로 추정된다."
+        },
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/hakubutsukan/2017hugakusannjyuurokkei.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "name": "関連スポット：デザインマンホール",
+        "name_i18n": {
+          "ja": "関連スポット：デザインマンホール",
+          "zh": "关联看点：彩绘井盖",
+          "en": "Related site: decorative manhole cover",
+          "ko": "관련 명소: 디자인 맨홀"
+        },
+        "desc": "牛田駅・京成関屋駅近くの関屋の里プチテラス前には、同じ浮世絵を題材としたマンホールがある。顕彰碑とは別の場所。",
+        "desc_i18n": {
+          "ja": "牛田駅・京成関屋駅近くの関屋の里プチテラス前には、同じ浮世絵を題材としたマンホールがある。顕彰碑とは別の場所。",
+          "zh": "牛田站、京成关屋站附近的关屋之里小广场前设有同题材的彩绘井盖，与纪念碑不在同一地点。",
+          "en": "A manhole cover inspired by the same print is located near Sekiya-no-sato Petit Terrace by Ushida and Keisei Sekiya stations, separate from the memorial.",
+          "ko": "우시다역·게이세이세키야역 인근 세키야노사토 쁘띠 테라스 앞에 같은 우키요에를 소재로 한 맨홀이 있다. 기념비와는 다른 장소이다."
+        },
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/s-shinko/designmanhole.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17"
+      }
+    ]
+  }
+}
