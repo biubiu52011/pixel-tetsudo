@@ -642,3 +642,15 @@ test('新田さくら公園：四语设施开放、免费入园及原园界',()=
     assert.doesNotMatch(html,/city\.adachi\.tokyo\.jp/);
   }
 });
+
+test('島氷川神社：四语资料与未确认境内边界',()=>{
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const audit=JSON.parse(read('data/core/tourism_shima_hikawa_review_20261217.json'));
+  const spot=data.spots.find(s=>s.name===audit.name);
+  const {geometry,geometrySource,...content}=spot;
+  assert.deepEqual(content,audit.after);
+  assert.equal(spot.image,audit.before.image);
+  assert.equal(spot.highlights.length,5);
+  assert.ok(spot.highlights.some(h=>h.name==='煉瓦造稲荷神社'));
+  for(const l of ['ja','zh','en','ko']){assert.ok(spot.desc_i18n[l]);assert.equal(spot.tips_i18n[l].length,4);}
+});

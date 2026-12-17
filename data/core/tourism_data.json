@@ -10517,22 +10517,24 @@
     {
       "name": "島氷川神社",
       "coord": [
-        35.78165,
-        139.74974
+        35.78192,
+        139.74968
       ],
-      "dist": "20 min walk",
-      "desc": "鹿浜の島地区にある氷川神社。1656年の洪水で流れ着いた祠を祀ったことが始まりという伝承があり、鹿浜の獅子舞を継承する四社の一つ。",
+      "dist": "赤羽駅からの徒歩経路・所要時間は未確認",
+      "desc": "鹿浜の旧島地区の鎮守。創建年代は不詳で、1656年の洪水で流れ着いた祠を祀ったという伝承がある。素戔嗚尊など五柱を祀る。\n\n境内の煉瓦造稲荷神社は2023年3月16日に足立区の登録有形文化財となった。明治・大正期の煉瓦産業を伝える遺構である。\n\n1691年から輪くぐり神事が伝わるとされ、5月の梵天祭と9月の鹿浜の獅子舞が地域の信仰を今に伝える。",
       "tags": [
         "all",
         "shrine"
       ],
       "image": "../images/観光地/島氷川神社.jpg",
       "bestTime": "日中",
-      "hours": "参拝自由（境内）",
-      "fee": "無料",
+      "hours": "通常の参拝時間は公表なし。",
+      "fee": "通常参拝の料金は公表なし。",
       "tips": [
-        "鹿浜の獅子舞は区指定無形民俗文化財で、島・糀屋・古内・東の四地区が交替で奉納する。島氷川神社での奉納は原則4年ごと。",
-        "神社公式案内では5月15日の梵天祭も紹介されている。実際の祭礼日程と観覧条件はその年の案内を確認する。"
+        "日中の参拝を目安に、現地の案内に従う。",
+        "梵天祭は例年5月15日。獅子舞は4地区の輪番制で、当年の日程を確認する。",
+        "神事は江北氷川神社（03-3897-6483）へ。",
+        "赤羽駅からの実際の徒歩経路・所要時間は未確認。"
       ],
       "name_i18n": {
         "ja": "島氷川神社",
@@ -10541,22 +10543,22 @@
         "ko": "시마 히카와 신사"
       },
       "desc_i18n": {
-        "ja": "鹿浜の島地区にある氷川神社。1656年の洪水で流れ着いた祠を祀ったことが始まりという伝承があり、鹿浜の獅子舞を継承する四社の一つ。",
-        "zh": "位于鹿浜岛地区的冰川神社。相传起源于祭祀1656年洪水中漂来的小祠，是传承鹿浜狮子舞的四座神社之一。",
-        "en": "A Hikawa shrine in Shikahama's Shima district, traditionally associated with a small shrine washed ashore in the flood of 1656. It is one of four shrines preserving Shikahama's lion dance.",
-        "ko": "시카하마 시마 지역의 히카와 신사다. 1656년 홍수로 떠내려온 작은 사당을 모신 것이 시작이라는 전승이 있으며 시카하마 사자춤을 계승하는 네 신사 중 하나다."
+        "ja": "鹿浜の旧島地区の鎮守。創建年代は不詳で、1656年の洪水で流れ着いた祠を祀ったという伝承がある。素戔嗚尊など五柱を祀る。\n\n境内の煉瓦造稲荷神社は2023年3月16日に足立区の登録有形文化財となった。明治・大正期の煉瓦産業を伝える遺構である。\n\n1691年から輪くぐり神事が伝わるとされ、5月の梵天祭と9月の鹿浜の獅子舞が地域の信仰を今に伝える。",
+        "zh": "鹿浜旧岛地区的镇守神社。创建年代不详，相传起源于祭祀1656年洪水中漂来的小祠，供奉素戋呜尊等五柱神明。\n\n境内砖造稻荷神社于2023年3月16日登记为足立区有形文化财，见证明治至大正时期当地砖瓦产业。\n\n据传轮穿神事自1691年延续至今。五月梵天祭及九月鹿浜狮子舞传承着当地信仰。",
+        "en": "Guardian shrine of Shikahama's former Shima district. Its founding date is unknown; tradition links its origins to a small shrine carried by a flood in 1656. Five deities including Susanoo are enshrined.\n\nThe brick Inari shrine was registered as an Adachi tangible cultural property on 16 March 2023, reflecting the local Meiji–Taisho brick industry.\n\nThe shrine traces its ring-passing ritual to 1691. The May Bonden festival and September Shikahama lion dance preserve local traditions.",
+        "ko": "시카하마 옛 시마 지역의 수호 신사다. 창건 연대는 불명이며 1656년 홍수로 떠내려온 작은 사당을 모셨다는 전승이 있다. 스사노오 등 다섯 신을 모신다.\n\n경내 벽돌 이나리 신사는 2023년 3월 16일 아다치구 등록 유형문화재가 되었으며 메이지·다이쇼 시대 벽돌 산업을 전한다.\n\n1691년부터 고리 통과 의식이 전해진다고 한다. 5월 본덴제와 9월 시카하마 사자춤이 지역 신앙을 이어 간다."
       },
       "hours_i18n": {
-        "ja": "参拝自由（境内）",
-        "zh": "院内自由参拜",
-        "en": "Free to worship (within the grounds)",
-        "ko": "경내 자유 참배"
+        "ja": "通常の参拝時間は公表なし。",
+        "zh": "普通参拜时间未公布。",
+        "en": "Regular visiting hours not published.",
+        "ko": "통상 참배 시간 미공개."
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "免费",
-        "en": "Free",
-        "ko": "무료"
+        "ja": "通常参拝の料金は公表なし。",
+        "zh": "普通参拜费用未公布。",
+        "en": "Regular visiting fees not published.",
+        "ko": "통상 참배 요금 미공개."
       },
       "bestTime_i18n": {
         "ja": "日中",
@@ -10566,23 +10568,129 @@
       },
       "tips_i18n": {
         "ja": [
-          "鹿浜の獅子舞は区指定無形民俗文化財で、島・糀屋・古内・東の四地区が交替で奉納する。島氷川神社での奉納は原則4年ごと。",
-          "神社公式案内では5月15日の梵天祭も紹介されている。実際の祭礼日程と観覧条件はその年の案内を確認する。"
+          "日中の参拝を目安に、現地の案内に従う。",
+          "梵天祭は例年5月15日。獅子舞は4地区の輪番制で、当年の日程を確認する。",
+          "神事は江北氷川神社（03-3897-6483）へ。",
+          "赤羽駅からの実際の徒歩経路・所要時間は未確認。"
         ],
         "zh": [
-          "鹿浜狮子舞为区指定无形民俗文化财，由岛、糀屋、古内、东四地区轮流奉纳；岛冰川神社原则上每四年举办一次。",
-          "神社官网亦介绍5月15日梵天祭；实际祭典日期及观览条件以当年公告为准。"
+          "建议白天参拜，遵守现场公告。",
+          "梵天祭例年5月15日；狮子舞由四地区轮流奉纳，日期以当年公告为准。",
+          "神事咨询请联系江北冰川神社（03-3897-6483）。",
+          "赤羽站出发的实际步行路线及时间未确认。"
         ],
         "en": [
-          "The lion dance is a designated ward intangible folk cultural property, rotating among four districts. Shima Hikawa normally hosts it once every four years.",
-          "The shrine's official site also describes the Bonden festival on May 15. Confirm actual schedules and viewing conditions for the year."
+          "Visit in daylight and follow local notices.",
+          "Bonden is traditionally held on 15 May. The lion dance rotates among four districts; confirm current-year dates.",
+          "For rituals contact Kohoku Hikawa Shrine (03-3897-6483).",
+          "Actual walking route and time from Akabane Station are unverified."
         ],
         "ko": [
-          "시카하마 사자춤은 구 지정 무형민속문화재로 네 지역이 번갈아 봉납한다. 시마 히카와 신사에서는 원칙적으로 4년에 한 번 열린다.",
-          "신사 공식 안내에는 5월 15일 본덴제도 소개되어 있다. 실제 일정과 관람 조건은 해당 연도 안내를 확인한다."
+          "낮에 방문하고 현장 안내를 따른다.",
+          "본덴제는 통상 5월 15일이며 사자춤은 네 지역이 교대로 봉납한다. 해당 연도 일정을 확인한다.",
+          "신사 의식 문의는 고호쿠 히카와 신사(03-3897-6483)로 한다.",
+          "아카바네역에서 실제 도보 경로와 소요 시간은 미확인이다."
         ]
       },
-      "address": "東京都足立区鹿浜2-28-4"
+      "address": "東京都足立区鹿浜2-28-4",
+      "tourismType": "spot",
+      "highlights": [
+        {
+          "name": "拝殿・御祭神",
+          "name_i18n": {
+            "ja": "拝殿・御祭神",
+            "zh": "拜殿与祭神",
+            "en": "Worship hall and deities",
+            "ko": "배전과 제신"
+          },
+          "desc": "素戔嗚尊など五柱を祀る。",
+          "desc_i18n": {
+            "ja": "素戔嗚尊など五柱を祀る。",
+            "zh": "供奉素戋呜尊等五柱神明。",
+            "en": "Dedicated to five deities including Susanoo.",
+            "ko": "스사노오 등 다섯 신을 모신다."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.hikawajinja.com/sima.html",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "煉瓦造稲荷神社",
+          "name_i18n": {
+            "ja": "煉瓦造稲荷神社",
+            "zh": "砖造稻荷神社",
+            "en": "Brick Inari shrine",
+            "ko": "벽돌 이나리 신사"
+          },
+          "desc": "明治～大正期の境内社。2023年に足立区登録有形文化財となった。",
+          "desc_i18n": {
+            "ja": "明治～大正期の境内社。2023年に足立区登録有形文化財となった。",
+            "zh": "明治至大正时期的境内社，2023年登记为足立区有形文化财。",
+            "en": "A Meiji–Taisho precinct shrine registered as ward tangible cultural property in 2023.",
+            "ko": "메이지·다이쇼 시대 경내 신사로 2023년 구 등록 유형문화재가 되었다."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.city.adachi.tokyo.jp/documents/43563/ichiranhyou.pdf",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "鹿浜の獅子舞",
+          "name_i18n": {
+            "ja": "鹿浜の獅子舞",
+            "zh": "鹿浜狮子舞",
+            "en": "Shikahama lion dance",
+            "ko": "시카하마 사자춤"
+          },
+          "desc": "足立区指定無形民俗文化財。4地区が交替で奉納する。",
+          "desc_i18n": {
+            "ja": "足立区指定無形民俗文化財。4地区が交替で奉納する。",
+            "zh": "足立区指定无形民俗文化财，由四地区轮流奉纳。",
+            "en": "Ward-designated intangible folk cultural property performed in rotation by four districts.",
+            "ko": "구 지정 무형민속문화재로 네 지역이 교대로 봉납한다."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.hikawajinja.com/sima.html",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "梵天祭",
+          "name_i18n": {
+            "ja": "梵天祭",
+            "zh": "梵天祭",
+            "en": "Bonden festival",
+            "ko": "본덴제"
+          },
+          "desc": "例年5月15日に悪疫退散を祈願する神事。",
+          "desc_i18n": {
+            "ja": "例年5月15日に悪疫退散を祈願する神事。",
+            "zh": "例年5月15日祈求疫病消退的神事。",
+            "en": "Traditionally held on 15 May to pray against epidemics.",
+            "ko": "통상 5월 15일 역병 퇴치를 기원한다."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.hikawajinja.com/sima.html",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "輪くぐり神事",
+          "name_i18n": {
+            "ja": "輪くぐり神事",
+            "zh": "轮穿神事",
+            "en": "Ring-passing ritual",
+            "ko": "고리 통과 의식"
+          },
+          "desc": "神社の由緒では1691年から伝承される。",
+          "desc_i18n": {
+            "ja": "神社の由緒では1691年から伝承される。",
+            "zh": "据神社记载，自1691年传承至今。",
+            "en": "The shrine traces the ritual to 1691.",
+            "ko": "신사 유서에 따르면 1691년부터 전해진다."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.hikawajinja.com/sima.html",
+          "verifiedAt": "2026-12-17"
+        }
+      ]
     },
     {
       "name": "綾瀬神社",
