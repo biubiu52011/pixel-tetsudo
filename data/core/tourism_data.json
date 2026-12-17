@@ -21422,13 +21422,11 @@
       "menu": [
         {
           "item": "桜あんぱん",
-          "price": "261円",
-          "img": "../images/料理/銀座木村家本店_90_桜あんぱん.jpg"
+          "price": "261円"
         },
         {
           "item": "酒種チーズクリーム",
-          "price": "320円",
-          "img": "../images/料理/銀座木村家本店_91_酒種チーズクリーム.jpg"
+          "price": "320円"
         }
       ],
       "menu_i18n": [
@@ -21490,18 +21488,15 @@
       "menu": [
         {
           "item": "もりそば",
-          "price": "700円",
-          "img": "../images/料理/神田まつや_90_もりそば.jpg"
+          "price": "700円"
         },
         {
           "item": "ごまそば",
-          "price": "935円",
-          "img": "../images/料理/神田まつや_91_ごまそば.jpg"
+          "price": "935円"
         },
         {
           "item": "すだちかけ",
-          "price": "1,210円",
-          "img": "../images/料理/神田まつや_92_すだちかけ.jpg"
+          "price": "1,210円"
         }
       ],
       "menu_i18n": [
@@ -21581,16 +21576,14 @@
           "item": "たい焼き",
           "sourceType": "official",
           "sourceUrl": "https://guraku.jp/menu/",
-          "verifiedAt": "2026-12-05",
-          "img": "../images/料理/浅草たい焼き工房 求楽_90_たい焼き.jpg"
+          "verifiedAt": "2026-12-05"
         },
         {
           "item": "たい焼き作り体験（大人）",
           "price": "3,850円（税込）",
           "sourceType": "official",
           "sourceUrl": "https://guraku.jp/experience/",
-          "verifiedAt": "2026-12-05",
-          "img": "../images/料理/浅草たい焼き工房 求楽_91_たい焼き作り体験（大人）.jpg"
+          "verifiedAt": "2026-12-05"
         }
       ],
       "menu_i18n": [
@@ -21662,13 +21655,11 @@
       "menu": [
         {
           "item": "お正油オムライス",
-          "price": "1,500円",
-          "img": "../images/料理/めぐろ三ツ星食堂_90_お正油オムライス.webp"
+          "price": "1,500円"
         },
         {
           "item": "オムエビカレー",
-          "price": "1,100円",
-          "img": "../images/料理/めぐろ三ツ星食堂_91_オムエビカレー.webp"
+          "price": "1,100円"
         }
       ],
       "menu_i18n": [
@@ -21873,15 +21864,11 @@
       "menu": [
         {
           "item": "ひよこ豆のフムスプレート",
-          "price": "1,650円",
-          "cover": "../images/観光地/Les Grands Arbres(レ・グラン・ザルブル).jpg",
-          "coverRole": "shop"
+          "price": "1,650円"
         },
         {
           "item": "カプチーノ（ランチセット）",
-          "price": "350円",
-          "cover": "../images/観光地/Les Grands Arbres(レ・グラン・ザルブル).jpg",
-          "coverRole": "shop"
+          "price": "350円"
         }
       ],
       "menu_i18n": [
@@ -22025,7 +22012,6 @@
         {
           "item": "榎研ハンバーグBLACK（150g）",
           "price": "1,980円",
-          "img": "../images/料理/榎本ハンバーグ研究所_90_榎研ハンバーグBLACK（150g）.jpg",
           "sourceUrl": "https://www.enomoto-hamburg-lab.com/menus/menuscat/menu-cat-nishigahara/",
           "sourceType": "official",
           "verifiedAt": "2026-12-16"
@@ -22033,7 +22019,6 @@
         {
           "item": "きのこのシチューとハンバーグのオムライス（150g）",
           "price": "2,380円",
-          "img": "../images/料理/榎本ハンバーグ研究所_91_きのこのシチューとハンバーグのオムライス（150g）.jpg",
           "sourceUrl": "https://www.enomoto-hamburg-lab.com/menus/menuscat/menu-cat-nishigahara/",
           "sourceType": "official",
           "verifiedAt": "2026-12-16"
@@ -22647,8 +22632,7 @@
           "sourceUrl": "https://kobikichoyoshiya.com/list/",
           "sourceType": "official",
           "verifiedAt": "2026-11-03",
-          "price": "850円（税別）",
-          "img": "../images/料理/木挽町よしや_90_よしやのどら焼き（5個入）.jpg"
+          "price": "850円（税別）"
         },
         {
           "item": "よしやのどら焼き（8個入）",
@@ -22656,9 +22640,7 @@
           "sourceUrl": "https://kobikichoyoshiya.com/list/",
           "sourceType": "official",
           "verifiedAt": "2026-11-03",
-          "price": "1,360円（税別）",
-          "cover": "../images/観光地/木挽町よしや.jpg",
-          "coverRole": "shop"
+          "price": "1,360円（税別）"
         },
         {
           "item": "よしやのどら焼き（10個入）",
@@ -22666,9 +22648,7 @@
           "sourceUrl": "https://kobikichoyoshiya.com/list/",
           "sourceType": "official",
           "verifiedAt": "2026-11-03",
-          "price": "1,700円（税別）",
-          "cover": "../images/観光地/木挽町よしや.jpg",
-          "coverRole": "shop"
+          "price": "1,700円（税別）"
         }
       ],
       "menu_i18n": [
@@ -22963,21 +22943,15 @@
       "menu": [
         {
           "item": "プレミアムモルツ（M）",
-          "price": "770円",
-          "cover": "../images/観光地/如水会館 カフェ&パブ マーキュリー.jpg",
-          "coverRole": "shop"
+          "price": "770円"
         },
         {
           "item": "カレーランチ",
-          "price": "1,750円",
-          "cover": "../images/観光地/如水会館 カフェ&パブ マーキュリー.jpg",
-          "coverRole": "shop"
+          "price": "1,750円"
         },
         {
           "item": "特製カレーライス セット",
-          "price": "2,300円",
-          "cover": "../images/観光地/如水会館 カフェ&パブ マーキュリー.jpg",
-          "coverRole": "shop"
+          "price": "2,300円"
         }
       ],
       "menu_i18n": [
@@ -24153,27 +24127,21 @@
           "kind": "product",
           "sourceUrl": "https://www.lessentielle.info/cake",
           "sourceType": "official",
-          "verifiedAt": "2026-11-03",
-          "cover": "../images/観光地/recommend-illustrations/lessentielle-aroma-cake.svg",
-          "coverRole": "illustration"
+          "verifiedAt": "2026-11-03"
         },
         {
           "item": "フロマージュ ユズ（柚子・山椒）",
           "kind": "product",
           "sourceUrl": "https://www.lessentielle.info/cake",
           "sourceType": "official",
-          "verifiedAt": "2026-11-03",
-          "cover": "../images/観光地/recommend-illustrations/lessentielle-spice-cake.svg",
-          "coverRole": "illustration"
+          "verifiedAt": "2026-11-03"
         },
         {
           "item": "フロレゾン（フランボワーズ）",
           "kind": "product",
           "sourceUrl": "https://www.lessentielle.info/cake",
           "sourceType": "official",
-          "verifiedAt": "2026-11-03",
-          "cover": "../images/観光地/recommend-illustrations/lessentielle-pastry-selection.svg",
-          "coverRole": "illustration"
+          "verifiedAt": "2026-11-03"
         }
       ],
       "menu_i18n": [
@@ -24398,21 +24366,15 @@
       "menu": [
         {
           "item": "スパイシーポテ山",
-          "price": "330円",
-          "cover": "../images/観光地/東京スパイスハウス.jpg",
-          "coverRole": "shop"
+          "price": "330円"
         },
         {
           "item": "2種盛カレー",
-          "price": "1,380円",
-          "cover": "../images/観光地/東京スパイスハウス.jpg",
-          "coverRole": "shop"
+          "price": "1,380円"
         },
         {
           "item": "ポークスープカレー",
-          "price": "1,510円",
-          "cover": "../images/観光地/東京スパイスハウス.jpg",
-          "coverRole": "shop"
+          "price": "1,510円"
         }
       ],
       "menu_i18n": [
@@ -24796,21 +24758,15 @@
       "menu": [
         {
           "item": "マサラ・ドーサセット",
-          "price": "1,080円",
-          "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
-          "coverRole": "shop"
+          "price": "1,080円"
         },
         {
           "item": "キーマドーサセット",
-          "price": "1,250円",
-          "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
-          "coverRole": "shop"
+          "price": "1,250円"
         },
         {
           "item": "HOLIDAY SP ドーサセット",
-          "price": "1,280円",
-          "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
-          "coverRole": "shop"
+          "price": "1,280円"
         }
       ],
       "menu_i18n": [
@@ -24886,53 +24842,42 @@
           "price": "1,408円",
           "sourceType": "official",
           "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
-          "verifiedAt": "2026-12-05",
-          "cover": "../images/観光地/浅草聚楽.jpg",
-          "coverRole": "shop"
+          "verifiedAt": "2026-12-05"
         },
         {
           "item": "オムハヤシ",
           "price": "1,628円",
           "sourceType": "official",
           "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
-          "verifiedAt": "2026-12-05",
-          "cover": "../images/観光地/浅草聚楽.jpg",
-          "coverRole": "shop"
+          "verifiedAt": "2026-12-05"
         },
         {
           "item": "100％ビーフダブルハンバーグ",
           "price": "1,738円",
           "sourceType": "official",
           "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
-          "verifiedAt": "2026-12-05",
-          "cover": "../images/観光地/浅草聚楽.jpg",
-          "coverRole": "shop"
+          "verifiedAt": "2026-12-05"
         },
         {
           "item": "海老フライ",
           "price": "1,925円",
           "sourceType": "official",
           "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
-          "verifiedAt": "2026-12-05",
-          "cover": "../images/観光地/浅草聚楽.jpg",
-          "coverRole": "shop"
+          "verifiedAt": "2026-12-05"
         },
         {
           "item": "大人のお子様ランチ",
           "price": "2,530円",
           "sourceType": "official",
           "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
-          "verifiedAt": "2026-12-05",
-          "img": "../images/料理/浅草聚楽_4_大人のお子様ランチ.jpg"
+          "verifiedAt": "2026-12-05"
         },
         {
           "item": "うな重セット",
           "price": "3,850円",
           "sourceType": "official",
           "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
-          "verifiedAt": "2026-12-05",
-          "cover": "../images/観光地/浅草聚楽.jpg",
-          "coverRole": "shop"
+          "verifiedAt": "2026-12-05"
         }
       ],
       "menu_i18n": [
@@ -25065,21 +25010,15 @@
       "menu": [
         {
           "item": "神の手「赤」（四川風辛味噌）",
-          "price": "900円",
-          "cover": "../images/観光地/麺昇 神の手.jpg",
-          "coverRole": "shop"
+          "price": "900円"
         },
         {
           "item": "餃子",
-          "price": "480円",
-          "cover": "../images/観光地/麺昇 神の手.jpg",
-          "coverRole": "shop"
+          "price": "480円"
         },
         {
           "item": "天国増し（辛さ増し）",
-          "price": "200円",
-          "cover": "../images/観光地/麺昇 神の手.jpg",
-          "coverRole": "shop"
+          "price": "200円"
         }
       ],
       "menu_i18n": [
@@ -25443,23 +25382,19 @@
       "menu": [
         {
           "item": "チョコタルト",
-          "price": "180円",
-          "img": "../images/料理/gonno bakery market_0_チョコタルト.jpg"
+          "price": "180円"
         },
         {
           "item": "クリームパン",
-          "price": "200円",
-          "img": "../images/料理/gonno bakery market_1_クリームパン.jpg"
+          "price": "200円"
         },
         {
           "item": "パンの盛り合わせ",
-          "price": "250円",
-          "img": "../images/料理/gonno bakery market_2_パンの盛り合わせ.jpg"
+          "price": "250円"
         },
         {
           "item": "フレッシュトマトとバジルのピッツァ",
-          "price": "950円",
-          "img": "../images/料理/gonno bakery market_3_フレッシュトマトとバジルのピッツァ.jpg"
+          "price": "950円"
         }
       ],
       "menu_i18n": [
@@ -25618,23 +25553,18 @@
           "price": "2,000円",
           "sourceType": "official",
           "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
-          "verifiedAt": "2026-12-05",
-          "cover": "../images/観光地/にっぽんの洋食 赤坂 津つ井.jpg",
-          "coverRole": "shop"
+          "verifiedAt": "2026-12-05"
         },
         {
           "item": "ハンバーグ",
           "price": "2,860円",
           "sourceType": "official",
           "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
-          "verifiedAt": "2026-12-05",
-          "cover": "../images/観光地/にっぽんの洋食 赤坂 津つ井.jpg",
-          "coverRole": "shop"
+          "verifiedAt": "2026-12-05"
         },
         {
           "item": "ビーフシチュー",
           "price": "3,800円（半 2,200円）",
-          "img": "../images/料理/にっぽんの洋食 赤坂 津つ井_2_ビーフシチュー.jpg",
           "sourceType": "official",
           "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
           "verifiedAt": "2026-12-05"
@@ -25642,7 +25572,6 @@
         {
           "item": "赤坂御膳",
           "price": "5,500円",
-          "img": "../images/料理/にっぽんの洋食 赤坂 津つ井_3_赤坂御膳.jpg",
           "sourceType": "official",
           "sourceUrl": "https://www.akasakatsutsui.com/dinner1.html",
           "verifiedAt": "2026-12-05"
@@ -25723,21 +25652,15 @@
       "menu": [
         {
           "item": "もりそば",
-          "price": "1,200円",
-          "cover": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
-          "coverRole": "shop"
+          "price": "1,200円"
         },
         {
           "item": "革命つけそば",
-          "price": "1,400円",
-          "cover": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
-          "coverRole": "shop"
+          "price": "1,400円"
         },
         {
           "item": "池森セレクト",
-          "price": "1,600円",
-          "cover": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
-          "coverRole": "shop"
+          "price": "1,600円"
         }
       ],
       "menu_i18n": [
@@ -25881,15 +25804,11 @@
       "menu": [
         {
           "item": "カフェラテ",
-          "price": "520円",
-          "cover": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ.jpg",
-          "coverRole": "shop"
+          "price": "520円"
         },
         {
           "item": "コールドブリュー",
-          "price": "671円",
-          "cover": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ.jpg",
-          "coverRole": "shop"
+          "price": "671円"
         }
       ],
       "menu_i18n": [
@@ -25954,21 +25873,15 @@
       "menu": [
         {
           "item": "グラス生樽ワイン",
-          "price": "880円〜",
-          "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
-          "coverRole": "shop"
+          "price": "880円〜"
         },
         {
           "item": "舟形マッシュルームと自家製セミドライトマトのサラダ",
-          "price": "1,320円",
-          "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
-          "coverRole": "shop"
+          "price": "1,320円"
         },
         {
           "item": "シェフのおまかせコース（ランチ）",
-          "price": "7,150円",
-          "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
-          "coverRole": "shop"
+          "price": "7,150円"
         }
       ],
       "menu_i18n": [
@@ -26077,21 +25990,15 @@
       "menu": [
         {
           "item": "特製手作り焼き餃子（6個）",
-          "price": "700円",
-          "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
-          "coverRole": "shop"
+          "price": "700円"
         },
         {
           "item": "羊肉の手作り水ギョーザ",
-          "price": "990円",
-          "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
-          "coverRole": "shop"
+          "price": "990円"
         },
         {
           "item": "おまかせコース",
-          "price": "5,000円〜",
-          "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
-          "coverRole": "shop"
+          "price": "5,000円〜"
         }
       ],
       "menu_i18n": [
@@ -26660,21 +26567,15 @@
       "menu": [
         {
           "item": "一口ソフトクリーム",
-          "price": "200円",
-          "cover": "../images/観光地/デイリーチコ.jpg",
-          "coverRole": "shop"
+          "price": "200円"
         },
         {
           "item": "ソフトクリーム（中・コーン）",
-          "price": "600円",
-          "cover": "../images/観光地/デイリーチコ.jpg",
-          "coverRole": "shop"
+          "price": "600円"
         },
         {
           "item": "特大八色ソフトクリーム",
-          "price": "800円〜",
-          "cover": "../images/観光地/デイリーチコ.jpg",
-          "coverRole": "shop"
+          "price": "800円〜"
         }
       ],
       "menu_i18n": [
@@ -26742,15 +26643,11 @@
       "menu": [
         {
           "item": "クラフトビール（ジョッキ400ml）",
-          "price": "500円",
-          "cover": "../images/観光地/中野ビール工房.jpg",
-          "coverRole": "shop"
+          "price": "500円"
         },
         {
           "item": "フード",
-          "price": "500円〜",
-          "cover": "../images/観光地/中野ビール工房.jpg",
-          "coverRole": "shop"
+          "price": "500円〜"
         }
       ],
       "menu_i18n": [
@@ -27083,8 +26980,6 @@
         {
           "item": "グラタン",
           "price": "2,100円（税込）",
-          "cover": "../images/観光地/銀之塔.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://gin-no-tou.com/menu",
           "verifiedAt": "2026-12-05"
@@ -27092,8 +26987,6 @@
         {
           "item": "ミックスシチュー",
           "price": "2,950円（税込）",
-          "cover": "../images/観光地/銀之塔.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://tabelog.com/tokyo/A1301/A130101/13002320/dtlmenu/",
           "verifiedAt": "2026-12-05"
@@ -27101,8 +26994,6 @@
         {
           "item": "ミニセット（シチュー＆グラタン）",
           "price": "4,200円（税込）",
-          "cover": "../images/観光地/銀之塔.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://gin-no-tou.com/menu",
           "verifiedAt": "2026-12-05"
@@ -27302,8 +27193,7 @@
           "price": "6,600円",
           "sourceType": "official",
           "sourceUrl": "https://www.iseju.com/%E5%A4%95%E9%A3%9F",
-          "verifiedAt": "2026-12-05",
-          "img": "../images/料理/和牛すき焼き 伊勢重_3_すき焼きAコース.jpg"
+          "verifiedAt": "2026-12-05"
         }
       ],
       "menu_i18n": [
@@ -27886,8 +27776,6 @@
       "menu": [
         {
           "item": "炭焼きトースト",
-          "cover": "../images/観光地/ペリカンカフェ.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://asakusa.pelicancafe.jp/menu.html",
           "verifiedAt": "2026-12-05"
@@ -27900,8 +27788,6 @@
         },
         {
           "item": "ハムカツサンド",
-          "cover": "../images/観光地/ペリカンカフェ.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://asakusa.pelicancafe.jp/menu.html",
           "verifiedAt": "2026-12-05"
@@ -28155,21 +28041,15 @@
       "menu": [
         {
           "item": "ブレンドコーヒー",
-          "price": "700円",
-          "cover": "../images/観光地/音楽喫茶アカシア.jpg",
-          "coverRole": "shop"
+          "price": "700円"
         },
         {
           "item": "アメリカンブレンド",
-          "price": "700円",
-          "cover": "../images/観光地/音楽喫茶アカシア.jpg",
-          "coverRole": "shop"
+          "price": "700円"
         },
         {
           "item": "アイスブレンド",
-          "price": "700円",
-          "cover": "../images/観光地/音楽喫茶アカシア.jpg",
-          "coverRole": "shop"
+          "price": "700円"
         }
       ],
       "menu_i18n": [
@@ -28247,15 +28127,11 @@
       "menu": [
         {
           "item": "つけ麺（並）",
-          "price": "1,000円",
-          "cover": "../images/観光地/べんてん.jpg",
-          "coverRole": "shop"
+          "price": "1,000円"
         },
         {
           "item": "味玉",
-          "price": "100円",
-          "cover": "../images/観光地/べんてん.jpg",
-          "coverRole": "shop"
+          "price": "100円"
         }
       ],
       "menu_i18n": [
@@ -28515,21 +28391,15 @@
       "menu": [
         {
           "item": "小倉餡あんみつ",
-          "price": "790円",
-          "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
-          "coverRole": "shop"
+          "price": "790円"
         },
         {
           "item": "クリーム白玉小倉餡あんみつ",
-          "price": "1,350円",
-          "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
-          "coverRole": "shop"
+          "price": "1,350円"
         },
         {
           "item": "求肥餅",
-          "price": "594円",
-          "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
-          "coverRole": "shop"
+          "price": "594円"
         }
       ],
       "menu_i18n": [
@@ -28746,21 +28616,15 @@
       "menu": [
         {
           "item": "ホットコーヒー",
-          "price": "600円",
-          "cover": "../images/観光地/喫茶 蔵.jpg",
-          "coverRole": "shop"
+          "price": "600円"
         },
         {
           "item": "アイスコーヒー",
-          "price": "620円",
-          "cover": "../images/観光地/喫茶 蔵.jpg",
-          "coverRole": "shop"
+          "price": "620円"
         },
         {
           "item": "たい焼きセット",
-          "price": "700円",
-          "cover": "../images/観光地/喫茶 蔵.jpg",
-          "coverRole": "shop"
+          "price": "700円"
         }
       ],
       "menu_i18n": [
@@ -28900,21 +28764,15 @@
       "menu": [
         {
           "item": "チキンカレー",
-          "price": "2,700円",
-          "cover": "../images/観光地/欧風カレー&シチュー専門店 トマト.jpg",
-          "coverRole": "shop"
+          "price": "2,700円"
         },
         {
           "item": "ビーフタンカレー",
-          "price": "3,800円",
-          "cover": "../images/観光地/欧風カレー&シチュー専門店 トマト.jpg",
-          "coverRole": "shop"
+          "price": "3,800円"
         },
         {
           "item": "季節の野菜（トッピング）",
-          "price": "800円",
-          "cover": "../images/観光地/欧風カレー&シチュー専門店 トマト.jpg",
-          "coverRole": "shop"
+          "price": "800円"
         }
       ],
       "menu_i18n": [
@@ -29526,15 +29384,11 @@
       "menu": [
         {
           "item": "名物 マウント寿司",
-          "price": "1,539円",
-          "cover": "../images/観光地/ほぼ上野オスシマチ.jpg",
-          "coverRole": "shop"
+          "price": "1,539円"
         },
         {
           "item": "豪華絢爛プラン（8品・2時間飲み放題）",
-          "price": "6,200円",
-          "cover": "../images/観光地/ほぼ上野オスシマチ.jpg",
-          "coverRole": "shop"
+          "price": "6,200円"
         }
       ],
       "menu_i18n": [
@@ -30732,23 +30586,19 @@
       "menu": [
         {
           "item": "季節のフルーツカクテル",
-          "price": "1,540円",
-          "img": "../images/料理/The Mixology_0_季節のフルーツカクテル.jpg"
+          "price": "1,540円"
         },
         {
           "item": "燻製生チョコ",
-          "price": "1,000円",
-          "img": "../images/料理/The Mixology_1_燻製生チョコ.jpg"
+          "price": "1,000円"
         },
         {
           "item": "おつまみ盛り合わせ",
-          "price": "2,200円",
-          "img": "../images/料理/The Mixology_2_おつまみ盛り合わせ.jpg"
+          "price": "2,200円"
         },
         {
           "item": "メンフィス風リブ",
-          "price": "2,600円",
-          "img": "../images/料理/The Mixology_3_メンフィス風リブ.jpg"
+          "price": "2,600円"
         }
       ],
       "menu_i18n": [
@@ -30863,15 +30713,11 @@
       "menu": [
         {
           "item": "屋形船 宴会コース",
-          "price": "11,000円",
-          "cover": "../images/観光地/深川吉野屋.jpg",
-          "coverRole": "shop"
+          "price": "11,000円"
         },
         {
           "item": "釣り（夜カサゴ）",
-          "price": "9,000円〜",
-          "cover": "../images/観光地/深川吉野屋.jpg",
-          "coverRole": "shop"
+          "price": "9,000円〜"
         }
       ],
       "menu_i18n": [
@@ -31378,9 +31224,7 @@
           "price": "1,180円（税抜・2人前から）",
           "sourceType": "official",
           "sourceUrl": "https://tabelog.com/tokyo/A1319/A131902/13236734/dtlmenu/",
-          "verifiedAt": "2026-12-05",
-          "cover": "../images/観光地/マグロマート.jpg",
-          "coverRole": "shop"
+          "verifiedAt": "2026-12-05"
         },
         {
           "item": "マグロユッケ",
@@ -31966,8 +31810,6 @@
         {
           "item": "Pink Tako（ピンク タコ）",
           "price": "1,800円",
-          "cover": "../images/観光地/Tir na nÓg（ティルナノーグ）.jpg",
-          "coverRole": "shop",
           "sourceUrl": "https://ironfairiesjapan.owst.jp/",
           "sourceType": "official",
           "verifiedAt": "2026-12-05"
@@ -31975,8 +31817,6 @@
         {
           "item": "サラミ盛り合わせ",
           "price": "2,000円",
-          "cover": "../images/観光地/Tir na nÓg（ティルナノーグ）.jpg",
-          "coverRole": "shop",
           "sourceUrl": "https://ironfairiesjapan.owst.jp/",
           "sourceType": "official",
           "verifiedAt": "2026-12-05"
@@ -32044,14 +31884,11 @@
           "price": "1,600円",
           "sourceType": "official",
           "sourceUrl": "https://www.ginza-nair.com/menu",
-          "verifiedAt": "2026-12-05",
-          "cover": "../images/観光地/ナイルレストラン.jpg",
-          "coverRole": "shop"
+          "verifiedAt": "2026-12-05"
         },
         {
           "item": "チキンマサラ",
           "price": "1,550円",
-          "img": "../images/料理/ナイルレストラン_1_チキンマサラ.jpg",
           "sourceType": "official",
           "sourceUrl": "https://www.ginza-nair.com/menu",
           "verifiedAt": "2026-12-05"
@@ -32059,7 +31896,6 @@
         {
           "item": "チャンナマサラ",
           "price": "1,350円",
-          "img": "../images/料理/ナイルレストラン_2_チャンナマサラ.jpg",
           "sourceType": "official",
           "sourceUrl": "https://www.ginza-nair.com/menu",
           "verifiedAt": "2026-12-05"
@@ -32067,7 +31903,6 @@
         {
           "item": "ラサム",
           "price": "650円",
-          "img": "../images/料理/ナイルレストラン_3_ラサム.jpg",
           "sourceType": "official",
           "sourceUrl": "https://www.ginza-nair.com/menu",
           "verifiedAt": "2026-12-05"
@@ -32394,21 +32229,15 @@
       "menu": [
         {
           "item": "担々麺",
-          "price": "1,100円",
-          "cover": "../images/観光地/赤坂四川飯店.jpg",
-          "coverRole": "shop"
+          "price": "1,100円"
         },
         {
           "item": "正宗担々麺",
-          "price": "1,300円",
-          "cover": "../images/観光地/赤坂四川飯店.jpg",
-          "coverRole": "shop"
+          "price": "1,300円"
         },
         {
           "item": "ランチコース（月替わり）",
-          "price": "7,700円",
-          "cover": "../images/観光地/赤坂四川飯店.jpg",
-          "coverRole": "shop"
+          "price": "7,700円"
         }
       ],
       "menu_i18n": [
@@ -33536,21 +33365,15 @@
       "menu": [
         {
           "item": "粒あんぱん",
-          "price": "162円",
-          "cover": "../images/観光地/パン家のどん助.jpg",
-          "coverRole": "shop"
+          "price": "162円"
         },
         {
           "item": "コロッケパン",
-          "price": "238円",
-          "cover": "../images/観光地/パン家のどん助.jpg",
-          "coverRole": "shop"
+          "price": "238円"
         },
         {
           "item": "塩バターフランス",
-          "price": "340円",
-          "cover": "../images/観光地/パン家のどん助.jpg",
-          "coverRole": "shop"
+          "price": "340円"
         }
       ],
       "menu_i18n": [
@@ -33974,15 +33797,11 @@
       "menu": [
         {
           "item": "栗あんぱん",
-          "price": "160円",
-          "cover": "../images/観光地/アヤセベーカリー.jpg",
-          "coverRole": "shop"
+          "price": "160円"
         },
         {
           "item": "照り焼きチキンバーガー",
-          "price": "560円",
-          "cover": "../images/観光地/アヤセベーカリー.jpg",
-          "coverRole": "shop"
+          "price": "560円"
         }
       ],
       "menu_i18n": [
@@ -34415,15 +34234,11 @@
       "menu": [
         {
           "item": "マサラチャイ",
-          "price": "1,728円",
-          "cover": "../images/観光地/シャンティ紅茶.jpg",
-          "coverRole": "shop"
+          "price": "1,728円"
         },
         {
           "item": "Good-Day HERB",
-          "price": "730円",
-          "cover": "../images/観光地/シャンティ紅茶.jpg",
-          "coverRole": "shop"
+          "price": "730円"
         }
       ],
       "menu_i18n": [
@@ -34661,15 +34476,11 @@
       "menu": [
         {
           "item": "有機栽培珈琲ゼリーパフェ",
-          "price": "1,320円",
-          "cover": "../images/観光地/パンダ茶房by銀座清月堂.jpg",
-          "coverRole": "shop"
+          "price": "1,320円"
         },
         {
           "item": "白桃のパンダパフェ",
-          "price": "1,760円",
-          "cover": "../images/観光地/パンダ茶房by銀座清月堂.jpg",
-          "coverRole": "shop"
+          "price": "1,760円"
         }
       ],
       "menu_i18n": [
@@ -35684,15 +35495,11 @@
       "menu": [
         {
           "item": "ホリデイBセット",
-          "price": "1,300円",
-          "cover": "../images/観光地/コートロッジ 中野店.jpg",
-          "coverRole": "shop"
+          "price": "1,300円"
         },
         {
           "item": "日祝限定ランチセット",
-          "price": "1,680円",
-          "cover": "../images/観光地/コートロッジ 中野店.jpg",
-          "coverRole": "shop"
+          "price": "1,680円"
         }
       ],
       "menu_i18n": [
@@ -36031,9 +35838,7 @@
       "menu": [
         {
           "item": "オムライス（ドリンクセット）",
-          "price": "1,800円",
-          "cover": "../images/観光地/喫茶YOU.jpg",
-          "coverRole": "shop"
+          "price": "1,800円"
         }
       ],
       "menu_i18n": [
@@ -36236,8 +36041,6 @@
         {
           "item": "ハイカラビーフカレー",
           "price": "1,350円（税込）",
-          "cover": "../images/観光地/日比谷松本楼.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://matsumotoro.co.jp/restaurant-1fgrill/grill-lunch/",
           "verifiedAt": "2026-12-05"
@@ -36245,8 +36048,6 @@
         {
           "item": "西海ポークのカツカレー",
           "price": "2,000円（税込）",
-          "cover": "../images/観光地/日比谷松本楼.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://matsumotoro.co.jp/restaurant-1fgrill/grill-lunch/",
           "verifiedAt": "2026-12-05"
@@ -36254,8 +36055,6 @@
         {
           "item": "国産牛ビーフシチュー",
           "price": "3,300円（税込・ディナーメニュー掲載）",
-          "cover": "../images/観光地/日比谷松本楼.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://matsumotoro.co.jp/restaurant-1fgrill/grill-dinner/",
           "verifiedAt": "2026-12-05"
@@ -37477,15 +37276,11 @@
       "menu": [
         {
           "item": "肉そば（大）",
-          "price": "1,050円",
-          "cover": "../images/観光地/なぜ蕎麦にラー油を入れるのか.jpg",
-          "coverRole": "shop"
+          "price": "1,050円"
         },
         {
           "item": "ポーク蕎麦とろ入り",
-          "price": "1,170円",
-          "cover": "../images/観光地/なぜ蕎麦にラー油を入れるのか.jpg",
-          "coverRole": "shop"
+          "price": "1,170円"
         }
       ],
       "menu_i18n": [
@@ -38112,21 +37907,15 @@
       "menu": [
         {
           "item": "味噌一らーめん",
-          "price": "1,000円",
-          "cover": "../images/観光地/味噌一 高円寺本店.jpg",
-          "coverRole": "shop"
+          "price": "1,000円"
         },
         {
           "item": "味噌一豆芽（もやし）",
-          "price": "1,100円",
-          "cover": "../images/観光地/味噌一 高円寺本店.jpg",
-          "coverRole": "shop"
+          "price": "1,100円"
         },
         {
           "item": "味噌一野菜（野菜）",
-          "price": "1,150円",
-          "cover": "../images/観光地/味噌一 高円寺本店.jpg",
-          "coverRole": "shop"
+          "price": "1,150円"
         }
       ],
       "menu_i18n": [
@@ -38195,27 +37984,19 @@
       "menu": [
         {
           "item": "糸引き飴",
-          "price": "10円",
-          "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
-          "coverRole": "shop"
+          "price": "10円"
         },
         {
           "item": "きなこ飴",
-          "price": "10円",
-          "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
-          "coverRole": "shop"
+          "price": "10円"
         },
         {
           "item": "ばら売りキャラメル",
-          "price": "10円",
-          "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
-          "coverRole": "shop"
+          "price": "10円"
         },
         {
           "item": "ふうせんガム",
-          "price": "10円",
-          "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
-          "coverRole": "shop"
+          "price": "10円"
         }
       ],
       "menu_i18n": [
@@ -38414,7 +38195,6 @@
         {
           "item": "スパイス・ラー麺（ネギ）",
           "price": "1,030円",
-          "img": "../images/料理/卍力_0_スパイス・ラー麺（ネギ）.jpg",
           "sourceType": "official",
           "sourceUrl": "https://ramenmanriki.com/menu/",
           "verifiedAt": "2026-12-05"
@@ -38422,7 +38202,6 @@
         {
           "item": "スパイス・味玉ラー麺",
           "price": "1,240円",
-          "img": "../images/料理/卍力_1_スパイス・味玉ラー麺.jpg",
           "sourceType": "official",
           "sourceUrl": "https://ramenmanriki.com/menu/",
           "verifiedAt": "2026-12-05"
@@ -38430,7 +38209,6 @@
         {
           "item": "スパイス・パクチーラー麺",
           "price": "1,280円",
-          "img": "../images/料理/卍力_2_スパイス・パクチーラー麺.jpg",
           "sourceType": "official",
           "sourceUrl": "https://ramenmanriki.com/menu/",
           "verifiedAt": "2026-12-05"
@@ -38438,7 +38216,6 @@
         {
           "item": "スパイス・特製ラー麺",
           "price": "1,530円",
-          "img": "../images/料理/卍力_3_スパイス・特製ラー麺.jpg",
           "sourceType": "official",
           "sourceUrl": "https://ramenmanriki.com/menu/",
           "verifiedAt": "2026-12-05"
@@ -38525,21 +38302,15 @@
       "menu": [
         {
           "item": "クラフトビール（ハーフパイント）",
-          "price": "750円〜",
-          "cover": "../images/観光地/BEER VISTA BREWRY.jpg",
-          "coverRole": "shop"
+          "price": "750円〜"
         },
         {
           "item": "クラフトビール（パイント）",
-          "price": "1,200円〜",
-          "cover": "../images/観光地/BEER VISTA BREWRY.jpg",
-          "coverRole": "shop"
+          "price": "1,200円〜"
         },
         {
           "item": "VISTAのソーセージとザワークラウト",
-          "price": "1,500円",
-          "cover": "../images/観光地/BEER VISTA BREWRY.jpg",
-          "coverRole": "shop"
+          "price": "1,500円"
         }
       ],
       "menu_i18n": [
@@ -38608,8 +38379,6 @@
         {
           "item": "晴海にぎり（お椀付）",
           "price": "2,750円（税込）",
-          "cover": "../images/観光地/築地玉寿司 晴海通り店.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://tamasushi.co.jp/blogs/brand/harumidori",
           "verifiedAt": "2026-12-05"
@@ -38617,8 +38386,6 @@
         {
           "item": "彩り美菜にぎり（お椀・デザート付）",
           "price": "3,080円（税込）",
-          "cover": "../images/観光地/築地玉寿司 晴海通り店.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://tamasushi.co.jp/blogs/brand/harumidori",
           "verifiedAt": "2026-12-05"
@@ -38626,8 +38393,6 @@
         {
           "item": "本鮪のとろたたき",
           "price": "1,650円（税込）",
-          "cover": "../images/観光地/築地玉寿司 晴海通り店.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://tamasushi.co.jp/blogs/brand/harumidori",
           "verifiedAt": "2026-12-05"
@@ -38952,23 +38717,19 @@
       "menu": [
         {
           "item": "甘口ジンジャーエール",
-          "price": "700円",
-          "img": "../images/料理/ジンジャーエール専門店「孝芳堂」_0_甘口ジンジャーエール.jpg"
+          "price": "700円"
         },
         {
           "item": "辛口ジンジャーエール",
-          "price": "700円",
-          "img": "../images/料理/ジンジャーエール専門店「孝芳堂」_1_辛口ジンジャーエール.jpg"
+          "price": "700円"
         },
         {
           "item": "ジンジャーエール極辛",
-          "price": "900円",
-          "img": "../images/料理/ジンジャーエール専門店「孝芳堂」_2_ジンジャーエール極辛.jpg"
+          "price": "900円"
         },
         {
           "item": "ジンジャーシロップ（200ml）",
-          "price": "3,300円",
-          "img": "../images/料理/ジンジャーエール専門店「孝芳堂」_3_ジンジャーシロップ（200ml）.jpg"
+          "price": "3,300円"
         }
       ],
       "menu_i18n": [
@@ -39043,29 +38804,23 @@
       "menu": [
         {
           "item": "絹豆腐",
-          "price": "145円",
-          "img": "../images/料理/杉本とうふ店_0_絹豆腐.jpg"
+          "price": "145円"
         },
         {
           "item": "木綿豆腐",
-          "price": "180円",
-          "img": "../images/料理/杉本とうふ店_1_木綿豆腐.jpg"
+          "price": "180円"
         },
         {
           "item": "寄せ豆腐",
-          "price": "260円",
-          "cover": "../images/観光地/杉本とうふ店.jpg",
-          "coverRole": "shop"
+          "price": "260円"
         },
         {
           "item": "豆乳",
-          "price": "130円",
-          "img": "../images/料理/杉本とうふ店_3_豆乳.jpg"
+          "price": "130円"
         },
         {
           "item": "油揚げ",
-          "price": "95円",
-          "img": "../images/料理/杉本とうふ店_4_油揚げ.jpg"
+          "price": "95円"
         }
       ],
       "menu_i18n": [
@@ -39185,30 +38940,22 @@
       "address": "東京都江戸川区中葛西5-18-14",
       "menu": [
         {
-          "item": "焼鮭とクリームチーズのマヨおむすび",
-          "img": "../images/料理/TEMARU OMUSUBI STAND_0_焼鮭とクリームチーズのマヨおむすび.jpg"
+          "item": "焼鮭とクリームチーズのマヨおむすび"
         },
         {
-          "item": "韓国おむすびチュモッパ",
-          "img": "../images/料理/TEMARU OMUSUBI STAND_1_韓国おむすびチュモッパ.jpg"
+          "item": "韓国おむすびチュモッパ"
         },
         {
-          "item": "じゃこガーリック",
-          "img": "../images/料理/TEMARU OMUSUBI STAND_2_じゃこガーリック.jpg"
+          "item": "じゃこガーリック"
         },
         {
-          "item": "大人のわかめおむすび",
-          "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
-          "coverRole": "shop"
+          "item": "大人のわかめおむすび"
         },
         {
-          "item": "ツナマヨとかつお節の佃煮おむすび",
-          "img": "../images/料理/TEMARU OMUSUBI STAND_4_ツナマヨとかつお節の佃煮おむすび.jpg"
+          "item": "ツナマヨとかつお節の佃煮おむすび"
         },
         {
-          "item": "緑茶（HOT/ICE）",
-          "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
-          "coverRole": "shop"
+          "item": "緑茶（HOT/ICE）"
         }
       ],
       "menu_i18n": [
@@ -39295,9 +39042,7 @@
       "menu": [
         {
           "item": "赤坂餅（3個入）",
-          "price": "648円",
-          "cover": "../images/観光地/赤坂青野.jpg",
-          "coverRole": "shop"
+          "price": "648円"
         }
       ],
       "menu_i18n": [
@@ -39353,21 +39098,15 @@
       "menu": [
         {
           "item": "本日のスペシャルティコーヒー",
-          "price": "450円〜",
-          "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
-          "coverRole": "shop"
+          "price": "450円〜"
         },
         {
           "item": "本日の水出しアイスコーヒー",
-          "price": "500円〜",
-          "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
-          "coverRole": "shop"
+          "price": "500円〜"
         },
         {
           "item": "カフェオレ",
-          "price": "450円〜",
-          "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
-          "coverRole": "shop"
+          "price": "450円〜"
         }
       ],
       "menu_i18n": [
@@ -39441,9 +39180,7 @@
       "menu": [
         {
           "item": "ぶた生姜焼定食",
-          "price": "1,080円",
-          "cover": "../images/観光地/きぼし食堂.jpg",
-          "coverRole": "shop"
+          "price": "1,080円"
         }
       ],
       "menu_i18n": [
@@ -39525,31 +39262,23 @@
       "menu": [
         {
           "item": "ミックスフライ定食",
-          "price": "1,000円",
-          "img": "../images/料理/キッチンフライパン_0_ミックスフライ定食.jpg"
+          "price": "1,000円"
         },
         {
           "item": "チキンソースカツ丼",
-          "price": "1,100円",
-          "cover": "../images/観光地/キッチンフライパン.jpg",
-          "coverRole": "shop"
+          "price": "1,100円"
         },
         {
           "item": "ロースソースカツ丼",
-          "price": "1,100円",
-          "cover": "../images/観光地/キッチンフライパン.jpg",
-          "coverRole": "shop"
+          "price": "1,100円"
         },
         {
           "item": "ロースカツカレー",
-          "price": "1,300円",
-          "img": "../images/料理/キッチンフライパン_3_ロースカツカレー.jpg"
+          "price": "1,300円"
         },
         {
           "item": "特大ロースソースカツ丼",
-          "price": "1,400円",
-          "cover": "../images/観光地/キッチンフライパン.jpg",
-          "coverRole": "shop"
+          "price": "1,400円"
         }
       ],
       "menu_i18n": [
@@ -39655,24 +39384,19 @@
       "menu": [
         {
           "item": "担々麺",
-          "price": "1,100円",
-          "img": "../images/料理/東京華山椒_0_担々麺.jpg"
+          "price": "1,100円"
         },
         {
           "item": "辣々麺",
-          "price": "1,200円",
-          "img": "../images/料理/東京華山椒_1_辣々麺.jpg"
+          "price": "1,200円"
         },
         {
           "item": "CURRY辣々麺",
-          "price": "1,200円",
-          "img": "../images/料理/東京華山椒_2_CURRY辣々麺.jpg"
+          "price": "1,200円"
         },
         {
           "item": "替玉",
-          "price": "300円",
-          "cover": "../images/観光地/東京華山椒.jpg",
-          "coverRole": "shop"
+          "price": "300円"
         }
       ],
       "menu_i18n": [
@@ -39772,15 +39496,11 @@
       "menu": [
         {
           "item": "ランチカレーセット",
-          "price": "750円",
-          "cover": "../images/観光地/Binti 亀有店.jpg",
-          "coverRole": "shop"
+          "price": "750円"
         },
         {
           "item": "マトンほうれん草カレー",
-          "price": "1,045円",
-          "cover": "../images/観光地/Binti 亀有店.jpg",
-          "coverRole": "shop"
+          "price": "1,045円"
         }
       ],
       "menu_i18n": [
@@ -39868,27 +39588,19 @@
       "menu": [
         {
           "item": "辛つけ麺",
-          "price": "1,030円",
-          "cover": "../images/観光地/STAND BY ME.jpg",
-          "coverRole": "shop"
+          "price": "1,030円"
         },
         {
           "item": "辛野菜つけ麺",
-          "price": "1,100円",
-          "cover": "../images/観光地/STAND BY ME.jpg",
-          "coverRole": "shop"
+          "price": "1,100円"
         },
         {
           "item": "鶏チーズつけ",
-          "price": "1,170円",
-          "cover": "../images/観光地/STAND BY ME.jpg",
-          "coverRole": "shop"
+          "price": "1,170円"
         },
         {
           "item": "大盛り（300g）",
-          "price": "+100円",
-          "cover": "../images/観光地/STAND BY ME.jpg",
-          "coverRole": "shop"
+          "price": "+100円"
         }
       ],
       "menu_i18n": [
@@ -39997,27 +39709,19 @@
       "menu": [
         {
           "item": "桔梗（淡麗醤油らーめん）",
-          "price": "1,100円",
-          "cover": "../images/観光地/らーめん 桔梗と空.jpg",
-          "coverRole": "shop"
+          "price": "1,100円"
         },
         {
           "item": "空（濃厚煮干しらーめん）",
-          "price": "1,100円",
-          "cover": "../images/観光地/らーめん 桔梗と空.jpg",
-          "coverRole": "shop"
+          "price": "1,100円"
         },
         {
           "item": "味玉らーめん",
-          "price": "1,200円",
-          "cover": "../images/観光地/らーめん 桔梗と空.jpg",
-          "coverRole": "shop"
+          "price": "1,200円"
         },
         {
           "item": "リゾット",
-          "price": "350円",
-          "cover": "../images/観光地/らーめん 桔梗と空.jpg",
-          "coverRole": "shop"
+          "price": "350円"
         }
       ],
       "menu_i18n": [
@@ -40145,27 +39849,19 @@
       "menu": [
         {
           "item": "チアキカレー",
-          "price": "780円",
-          "cover": "../images/観光地/千けい菜ゐと.jpg",
-          "coverRole": "shop"
+          "price": "780円"
         },
         {
           "item": "大根サラダ",
-          "price": "830円",
-          "cover": "../images/観光地/千けい菜ゐと.jpg",
-          "coverRole": "shop"
+          "price": "830円"
         },
         {
           "item": "もつ煮込み",
-          "price": "450円",
-          "cover": "../images/観光地/千けい菜ゐと.jpg",
-          "coverRole": "shop"
+          "price": "450円"
         },
         {
           "item": "あだちビール ペールエール",
-          "price": "750円",
-          "cover": "../images/観光地/千けい菜ゐと.jpg",
-          "coverRole": "shop"
+          "price": "750円"
         }
       ],
       "menu_i18n": [
@@ -40245,9 +39941,7 @@
       "menu": [
         {
           "item": "ガーリックトースト",
-          "price": "965円",
-          "cover": "../images/観光地/にんにく料理酒場 Garlic Carinderia.jpg",
-          "coverRole": "shop"
+          "price": "965円"
         }
       ],
       "menu_i18n": [
@@ -40302,21 +39996,15 @@
       "menu": [
         {
           "item": "南瓜（かぼちゃ）",
-          "price": "1,380円",
-          "cover": "../images/観光地/パウえる 江北店.jpg",
-          "coverRole": "shop"
+          "price": "1,380円"
         },
         {
           "item": "メロン",
-          "price": "1,450円",
-          "cover": "../images/観光地/パウえる 江北店.jpg",
-          "coverRole": "shop"
+          "price": "1,450円"
         },
         {
           "item": "練乳トッピング",
-          "price": "+150円",
-          "cover": "../images/観光地/パウえる 江北店.jpg",
-          "coverRole": "shop"
+          "price": "+150円"
         }
       ],
       "menu_i18n": [
@@ -40438,9 +40126,7 @@
       "menu": [
         {
           "item": "スパイス入門カレー",
-          "price": "1,188円",
-          "cover": "../images/観光地/喫茶アジェンデ＆カレーシャ.jpg",
-          "coverRole": "shop"
+          "price": "1,188円"
         }
       ],
       "menu_i18n": [
@@ -40550,21 +40236,15 @@
       "menu": [
         {
           "item": "タンブリンカレー（スリランカ式）",
-          "price": "1,250円",
-          "cover": "../images/観光地/TAMBOURIN CURRY＆BAR.jpg",
-          "coverRole": "shop"
+          "price": "1,250円"
         },
         {
           "item": "チキンカレー",
-          "price": "1,050円",
-          "cover": "../images/観光地/TAMBOURIN CURRY＆BAR.jpg",
-          "coverRole": "shop"
+          "price": "1,050円"
         },
         {
           "item": "ポークカレー",
-          "price": "1,050円",
-          "cover": "../images/観光地/TAMBOURIN CURRY＆BAR.jpg",
-          "coverRole": "shop"
+          "price": "1,050円"
         }
       ],
       "menu_i18n": [
@@ -40727,9 +40407,7 @@
       "menu": [
         {
           "item": "パーティープラン（2時間飲放）",
-          "price": "5,000円〜",
-          "cover": "../images/観光地/AWAYA.jpg",
-          "coverRole": "shop"
+          "price": "5,000円〜"
         }
       ],
       "menu_i18n": [
@@ -40791,21 +40469,15 @@
       "menu": [
         {
           "item": "クラフトビール IPA ラージサイズ（525ml）",
-          "price": "1,050円",
-          "cover": "../images/観光地/あだちブルワリー.jpg",
-          "coverRole": "shop"
+          "price": "1,050円"
         },
         {
           "item": "自家製プレッツェル",
-          "price": "850円",
-          "cover": "../images/観光地/あだちブルワリー.jpg",
-          "coverRole": "shop"
+          "price": "850円"
         },
         {
           "item": "クラフトビール ペールエール（3本セット）",
-          "price": "2,400円",
-          "cover": "../images/観光地/あだちブルワリー.jpg",
-          "coverRole": "shop"
+          "price": "2,400円"
         }
       ],
       "menu_i18n": [
@@ -44367,15 +44039,11 @@
       "menu": [
         {
           "item": "長崎バウムクーヘン（大・3個入）",
-          "price": "1,080円",
-          "cover": "../images/観光地/島田屋製菓.jpg",
-          "coverRole": "shop"
+          "price": "1,080円"
         },
         {
           "item": "長崎バウムクーヘン（夜食用）",
-          "price": "1,200円",
-          "cover": "../images/観光地/島田屋製菓.jpg",
-          "coverRole": "shop"
+          "price": "1,200円"
         }
       ],
       "menu_i18n": [
@@ -44443,21 +44111,15 @@
       "menu": [
         {
           "item": "日本ワイン・日本酒",
-          "price": "880円〜",
-          "cover": "../images/観光地/select gallery & bar “baku”.jpg",
-          "coverRole": "shop"
+          "price": "880円〜"
         },
         {
           "item": "ジントニック・ジンソニック",
-          "price": "1,100円〜",
-          "cover": "../images/観光地/select gallery & bar “baku”.jpg",
-          "coverRole": "shop"
+          "price": "1,100円〜"
         },
         {
           "item": "飲み比べハーフ＆ハーフ",
-          "price": "1,320円〜",
-          "cover": "../images/観光地/select gallery & bar “baku”.jpg",
-          "coverRole": "shop"
+          "price": "1,320円〜"
         }
       ],
       "menu_i18n": [
@@ -44582,21 +44244,15 @@
       "menu": [
         {
           "item": "草だんご 20個入",
-          "price": "800円",
-          "cover": "../images/観光地/中田屋.jpg",
-          "coverRole": "shop"
+          "price": "800円"
         },
         {
           "item": "みたらし団子 12個入",
-          "price": "800円",
-          "cover": "../images/観光地/中田屋.jpg",
-          "coverRole": "shop"
+          "price": "800円"
         },
         {
           "item": "草だんご 30個入",
-          "price": "1,400円",
-          "cover": "../images/観光地/中田屋.jpg",
-          "coverRole": "shop"
+          "price": "1,400円"
         }
       ],
       "menu_i18n": [
@@ -44673,30 +44329,23 @@
       "menu": [
         {
           "item": "草だんご 12粒",
-          "price": "500円",
-          "img": "../images/料理/田口屋菓子舗_0_草だんご 12粒.jpg"
+          "price": "500円"
         },
         {
           "item": "草だんご 20粒",
-          "price": "900円",
-          "cover": "../images/観光地/田口屋菓子舗.jpg",
-          "coverRole": "shop"
+          "price": "900円"
         },
         {
           "item": "草だんご 30粒",
-          "price": "1,300円",
-          "cover": "../images/観光地/田口屋菓子舗.jpg",
-          "coverRole": "shop"
+          "price": "1,300円"
         },
         {
           "item": "酒饅頭（1個）",
-          "price": "100円",
-          "img": "../images/料理/田口屋菓子舗_3_酒饅頭（1個）.jpg"
+          "price": "100円"
         },
         {
           "item": "3色氷",
-          "price": "500円",
-          "img": "../images/料理/田口屋菓子舗_4_3色氷.jpg"
+          "price": "500円"
         }
       ],
       "menu_i18n": [
@@ -44781,27 +44430,19 @@
       "menu": [
         {
           "item": "あんみつ",
-          "price": "890円",
-          "cover": "../images/観光地/甘味処 なごみ庵.jpg",
-          "coverRole": "shop"
+          "price": "890円"
         },
         {
           "item": "みつ豆",
-          "price": "700円",
-          "cover": "../images/観光地/甘味処 なごみ庵.jpg",
-          "coverRole": "shop"
+          "price": "700円"
         },
         {
           "item": "杏あんみつ",
-          "price": "1,130円",
-          "cover": "../images/観光地/甘味処 なごみ庵.jpg",
-          "coverRole": "shop"
+          "price": "1,130円"
         },
         {
           "item": "トッピングアイス",
-          "price": "+200円",
-          "cover": "../images/観光地/甘味処 なごみ庵.jpg",
-          "coverRole": "shop"
+          "price": "+200円"
         }
       ],
       "menu_i18n": [
@@ -44876,30 +44517,23 @@
       "menu": [
         {
           "item": "ライスカレー",
-          "price": "580円",
-          "img": "../images/料理/下町グルメ食堂 勝めし屋_0_ライスカレー.jpg"
+          "price": "580円"
         },
         {
           "item": "じゃんじゃん定食",
-          "price": "680円",
-          "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
-          "coverRole": "shop"
+          "price": "680円"
         },
         {
           "item": "豚キムチ定食",
-          "price": "850円",
-          "img": "../images/料理/下町グルメ食堂 勝めし屋_2_豚キムチ定食.jpg"
+          "price": "850円"
         },
         {
           "item": "肉ひつまぶし定食",
-          "price": "980円",
-          "img": "../images/料理/下町グルメ食堂 勝めし屋_3_肉ひつまぶし定食.jpg"
+          "price": "980円"
         },
         {
           "item": "ロースカツ定食",
-          "price": "1,080円",
-          "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
-          "coverRole": "shop"
+          "price": "1,080円"
         }
       ],
       "menu_i18n": [
@@ -45048,27 +44682,19 @@
       "menu": [
         {
           "item": "厳選こしあん",
-          "price": "160円",
-          "cover": "../images/観光地/たいやき117.jpg",
-          "coverRole": "shop"
+          "price": "160円"
         },
         {
           "item": "濃厚カスタード",
-          "price": "170円",
-          "cover": "../images/観光地/たいやき117.jpg",
-          "coverRole": "shop"
+          "price": "170円"
         },
         {
           "item": "サクッとチョコ",
-          "price": "180円",
-          "cover": "../images/観光地/たいやき117.jpg",
-          "coverRole": "shop"
+          "price": "180円"
         },
         {
           "item": "かき氷（夏限定）",
-          "price": "150円",
-          "cover": "../images/観光地/たいやき117.jpg",
-          "coverRole": "shop"
+          "price": "150円"
         }
       ],
       "menu_i18n": [
@@ -45143,27 +44769,19 @@
       "menu": [
         {
           "item": "紅茶とオレンジピールのスコーン",
-          "price": "340円",
-          "cover": "../images/観光地/わかば堂製作所.jpg",
-          "coverRole": "shop"
+          "price": "340円"
         },
         {
           "item": "ブランボワーズクリームチーズ",
-          "price": "350円",
-          "cover": "../images/観光地/わかば堂製作所.jpg",
-          "coverRole": "shop"
+          "price": "350円"
         },
         {
           "item": "クランベリークウィッシュ",
-          "price": "350円",
-          "cover": "../images/観光地/わかば堂製作所.jpg",
-          "coverRole": "shop"
+          "price": "350円"
         },
         {
           "item": "ローズマリーのブールドネージュ",
-          "price": "350円",
-          "cover": "../images/観光地/わかば堂製作所.jpg",
-          "coverRole": "shop"
+          "price": "350円"
         }
       ],
       "menu_i18n": [
@@ -45243,15 +44861,11 @@
       "menu": [
         {
           "item": "六どら（黒糖どら焼き）",
-          "price": "216円",
-          "cover": "../images/観光地/喜田家 梅島店.jpg",
-          "coverRole": "shop"
+          "price": "216円"
         },
         {
           "item": "どら焼き 5個入",
-          "price": "1,350円",
-          "cover": "../images/観光地/喜田家 梅島店.jpg",
-          "coverRole": "shop"
+          "price": "1,350円"
         }
       ],
       "menu_i18n": [
@@ -45469,15 +45083,11 @@
       "menu": [
         {
           "item": "あんだんご",
-          "price": "120円",
-          "cover": "../images/観光地/かどやの槍かけだんご.jpg",
-          "coverRole": "shop"
+          "price": "120円"
         },
         {
           "item": "やきだんご（みたらし）",
-          "price": "120円",
-          "cover": "../images/観光地/かどやの槍かけだんご.jpg",
-          "coverRole": "shop"
+          "price": "120円"
         }
       ],
       "menu_i18n": [
@@ -45540,15 +45150,11 @@
       "menu": [
         {
           "item": "煮干し中華そば",
-          "price": "1,000円",
-          "cover": "../images/観光地/煮干し中華そば 山形屋.jpg",
-          "coverRole": "shop"
+          "price": "1,000円"
         },
         {
           "item": "お好みトッピング3点",
-          "price": "250円",
-          "cover": "../images/観光地/煮干し中華そば 山形屋.jpg",
-          "coverRole": "shop"
+          "price": "250円"
         }
       ],
       "menu_i18n": [
@@ -45610,27 +45216,19 @@
       "menu": [
         {
           "item": "前菜盛り6種",
-          "price": "900円",
-          "cover": "../images/観光地/osteria YOSHI.jpg",
-          "coverRole": "shop"
+          "price": "900円"
         },
         {
           "item": "おまかせ前菜盛り",
-          "price": "1,000円",
-          "cover": "../images/観光地/osteria YOSHI.jpg",
-          "coverRole": "shop"
+          "price": "1,000円"
         },
         {
           "item": "バーニャカウダ",
-          "price": "1,500円",
-          "cover": "../images/観光地/osteria YOSHI.jpg",
-          "coverRole": "shop"
+          "price": "1,500円"
         },
         {
           "item": "相州牛炙りカルパッチョ",
-          "price": "2,500円",
-          "cover": "../images/観光地/osteria YOSHI.jpg",
-          "coverRole": "shop"
+          "price": "2,500円"
         }
       ],
       "menu_i18n": [
@@ -45704,27 +45302,19 @@
       "menu": [
         {
           "item": "ピッツァランチ（マルゲリータ）",
-          "price": "1,150円",
-          "cover": "../images/観光地/Cielo Azzurro.jpg",
-          "coverRole": "shop"
+          "price": "1,150円"
         },
         {
           "item": "ランチBコース",
-          "price": "2,500円",
-          "cover": "../images/観光地/Cielo Azzurro.jpg",
-          "coverRole": "shop"
+          "price": "2,500円"
         },
         {
           "item": "ランチコース",
-          "price": "3,000円〜",
-          "cover": "../images/観光地/Cielo Azzurro.jpg",
-          "coverRole": "shop"
+          "price": "3,000円〜"
         },
         {
           "item": "ディナーコース",
-          "price": "6,000円〜",
-          "cover": "../images/観光地/Cielo Azzurro.jpg",
-          "coverRole": "shop"
+          "price": "6,000円〜"
         }
       ],
       "menu_i18n": [
@@ -45849,21 +45439,15 @@
       "menu": [
         {
           "item": "粉茶 100g",
-          "price": "540円",
-          "cover": "../images/観光地/茶匠 おくむら園.jpg",
-          "coverRole": "shop"
+          "price": "540円"
         },
         {
           "item": "番茶 100g",
-          "price": "1,500円",
-          "cover": "../images/観光地/茶匠 おくむら園.jpg",
-          "coverRole": "shop"
+          "price": "1,500円"
         },
         {
           "item": "抹茶入り玄米茶（特）100g",
-          "price": "3,240円",
-          "cover": "../images/観光地/茶匠 おくむら園.jpg",
-          "coverRole": "shop"
+          "price": "3,240円"
         }
       ],
       "menu_i18n": [
@@ -45985,11 +45569,7 @@
           "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13259149/party/",
           "sourceType": "official",
           "verifiedAt": "2026-12-17",
-          "sourceUpdatedAt": "2026-10-16",
-          "cover": "../images/料理/KiKi北千住_0_くつろぎセット.png",
-          "coverRole": "illustration",
-          "imageDisclosure": "ai_generated_reference",
-          "imageGeneratedAt": "2026-12-03"
+          "sourceUpdatedAt": "2026-10-16"
         },
         {
           "item": "KiKiセット",
@@ -46006,11 +45586,7 @@
           "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13259149/dtlmenu/",
           "sourceType": "official",
           "verifiedAt": "2026-12-17",
-          "sourceUpdatedAt": "2026-10-16",
-          "cover": "../images/料理/KiKi北千住_1_KIKIパフェ.png",
-          "coverRole": "illustration",
-          "imageDisclosure": "ai_generated_reference",
-          "imageGeneratedAt": "2026-12-03"
+          "sourceUpdatedAt": "2026-10-16"
         },
         {
           "item": "炙りたて最中 いちじくバター",
@@ -46173,21 +45749,15 @@
       "menu": [
         {
           "item": "アサイーボウル",
-          "price": "1,210円",
-          "cover": "../images/観光地/Blau ESPRESSO.jpg",
-          "coverRole": "shop"
+          "price": "1,210円"
         },
         {
           "item": "クロッフル（メープルナッツ）",
-          "price": "980円",
-          "cover": "../images/観光地/Blau ESPRESSO.jpg",
-          "coverRole": "shop"
+          "price": "980円"
         },
         {
           "item": "クロッフル（オレオチョコ）",
-          "price": "980円",
-          "cover": "../images/観光地/Blau ESPRESSO.jpg",
-          "coverRole": "shop"
+          "price": "980円"
         }
       ],
       "menu_i18n": [
@@ -46262,21 +45832,15 @@
       "menu": [
         {
           "item": "ソーセージチーズソース揚げピザ",
-          "price": "1,588円",
-          "cover": "../images/観光地/TAVETALINA.jpg",
-          "coverRole": "shop"
+          "price": "1,588円"
         },
         {
           "item": "グリルチキンとキノコミックスのハーフ＆ハーフ",
-          "price": "1,750円",
-          "cover": "../images/観光地/TAVETALINA.jpg",
-          "coverRole": "shop"
+          "price": "1,750円"
         },
         {
           "item": "ランチピザ（ミニサラダセット）",
-          "price": "1,690円",
-          "cover": "../images/観光地/TAVETALINA.jpg",
-          "coverRole": "shop"
+          "price": "1,690円"
         }
       ],
       "menu_i18n": [
@@ -46365,24 +45929,18 @@
           "price": "957円",
           "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
           "sourceType": "official",
-          "verifiedAt": "2026-12-05",
-          "cover": "../images/観光地/ジャギ飯店.jpg",
-          "coverRole": "shop"
+          "verifiedAt": "2026-12-05"
         },
         {
           "item": "金玉黒炒飯",
           "price": "1,089円",
           "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
           "sourceType": "official",
-          "verifiedAt": "2026-12-05",
-          "cover": "../images/観光地/ジャギ飯店.jpg",
-          "coverRole": "shop"
+          "verifiedAt": "2026-12-05"
         },
         {
           "item": "ジャギ台湾",
           "price": "1,265円",
-          "cover": "../images/観光地/ジャギ飯店.jpg",
-          "coverRole": "shop",
           "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13294176/dtlmenu/",
           "sourceType": "official",
           "verifiedAt": "2026-12-05"
@@ -46397,8 +45955,6 @@
         {
           "item": "中華爛漫コース（2時間飲み放題・3名以上）",
           "price": "6,000円",
-          "cover": "../images/観光地/ジャギ飯店.jpg",
-          "coverRole": "shop",
           "sourceUrl": "https://www.hotpepper.jp/strJ004558450/course/",
           "sourceType": "official",
           "verifiedAt": "2026-12-05"
@@ -46508,21 +46064,15 @@
       "menu": [
         {
           "item": "焼餃子（5個）",
-          "price": "340円",
-          "cover": "../images/観光地/餃子たけし.jpg",
-          "coverRole": "shop"
+          "price": "340円"
         },
         {
           "item": "水餃子（5個）",
-          "price": "340円",
-          "cover": "../images/観光地/餃子たけし.jpg",
-          "coverRole": "shop"
+          "price": "340円"
         },
         {
           "item": "ねちぐすい餃子（10個）",
-          "price": "649円",
-          "cover": "../images/観光地/餃子たけし.jpg",
-          "coverRole": "shop"
+          "price": "649円"
         }
       ],
       "menu_i18n": [
@@ -46601,15 +46151,11 @@
       "menu": [
         {
           "item": "焼小籠包（4個）",
-          "price": "659円",
-          "cover": "../images/観光地/焼小籠包 ぎょうざ 樹苞 六町本店.jpg",
-          "coverRole": "shop"
+          "price": "659円"
         },
         {
           "item": "お城餃子",
-          "price": "699円",
-          "cover": "../images/観光地/焼小籠包 ぎょうざ 樹苞 六町本店.jpg",
-          "coverRole": "shop"
+          "price": "699円"
         }
       ],
       "menu_i18n": [
@@ -46664,21 +46210,15 @@
       "menu": [
         {
           "item": "本日のコーヒー",
-          "price": "470円",
-          "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
-          "coverRole": "shop"
+          "price": "470円"
         },
         {
           "item": "カフェラテ",
-          "price": "560円〜",
-          "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
-          "coverRole": "shop"
+          "price": "560円〜"
         },
         {
           "item": "プリン",
-          "price": "630円",
-          "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
-          "coverRole": "shop"
+          "price": "630円"
         }
       ],
       "menu_i18n": [
@@ -46764,21 +46304,15 @@
       "menu": [
         {
           "item": "日光『金乃卵』プリン",
-          "price": "950円",
-          "cover": "../images/観光地/Brunch＆Coffee グランドゥカフェ.jpg",
-          "coverRole": "shop"
+          "price": "950円"
         },
         {
           "item": "マドレーヌ",
-          "price": "380円",
-          "cover": "../images/観光地/Brunch＆Coffee グランドゥカフェ.jpg",
-          "coverRole": "shop"
+          "price": "380円"
         },
         {
           "item": "ドリンク＆スイーツセット",
-          "price": "1,000円〜",
-          "cover": "../images/観光地/Brunch＆Coffee グランドゥカフェ.jpg",
-          "coverRole": "shop"
+          "price": "1,000円〜"
         }
       ],
       "menu_i18n": [
@@ -46853,21 +46387,15 @@
       "menu": [
         {
           "item": "クラシックプリン",
-          "price": "550円",
-          "cover": "../images/観光地/Ogiso cafe.jpg",
-          "coverRole": "shop"
+          "price": "550円"
         },
         {
           "item": "Ogisoレモネード（ホット）",
-          "price": "650円",
-          "cover": "../images/観光地/Ogiso cafe.jpg",
-          "coverRole": "shop"
+          "price": "650円"
         },
         {
           "item": "バニラアイストッピング",
-          "price": "+300円",
-          "cover": "../images/観光地/Ogiso cafe.jpg",
-          "coverRole": "shop"
+          "price": "+300円"
         }
       ],
       "menu_i18n": [
@@ -46944,31 +46472,23 @@
       "menu": [
         {
           "item": "あだち菜うどん（ごぼう天ぷら付）",
-          "price": "715円",
-          "cover": "../images/観光地/食堂ソラノシタ.jpg",
-          "coverRole": "shop"
+          "price": "715円"
         },
         {
           "item": "本日の給食",
-          "price": "748円",
-          "cover": "../images/観光地/食堂ソラノシタ.jpg",
-          "coverRole": "shop"
+          "price": "748円"
         },
         {
           "item": "食堂のカレーライス",
-          "price": "770円",
-          "img": "../images/料理/食堂ソラノシタ_2_食堂のカレーライス.jpg"
+          "price": "770円"
         },
         {
           "item": "合挽きハンバーグカレー",
-          "price": "1,078円",
-          "img": "../images/料理/食堂ソラノシタ_3_合挽きハンバーグカレー.jpg"
+          "price": "1,078円"
         },
         {
           "item": "本日の豆皿定食",
-          "price": "1,485円",
-          "cover": "../images/観光地/食堂ソラノシタ.jpg",
-          "coverRole": "shop"
+          "price": "1,485円"
         }
       ],
       "menu_i18n": [
@@ -47055,27 +46575,19 @@
       "menu": [
         {
           "item": "並にぎり",
-          "price": "1,000円",
-          "cover": "../images/観光地/鮨よし.jpg",
-          "coverRole": "shop"
+          "price": "1,000円"
         },
         {
           "item": "上にぎり",
-          "price": "1,500円",
-          "cover": "../images/観光地/鮨よし.jpg",
-          "coverRole": "shop"
+          "price": "1,500円"
         },
         {
           "item": "特上にぎり",
-          "price": "1,900円",
-          "cover": "../images/観光地/鮨よし.jpg",
-          "coverRole": "shop"
+          "price": "1,900円"
         },
         {
           "item": "特選にぎり",
-          "price": "2,300円",
-          "cover": "../images/観光地/鮨よし.jpg",
-          "coverRole": "shop"
+          "price": "2,300円"
         }
       ],
       "menu_i18n": [
@@ -47150,21 +46662,15 @@
       "menu": [
         {
           "item": "海鮮ばらちらし",
-          "price": "1,620円",
-          "cover": "../images/観光地/寿司と炭火 大地.jpg",
-          "coverRole": "shop"
+          "price": "1,620円"
         },
         {
           "item": "カニといくらのポテサラ",
-          "price": "748円",
-          "cover": "../images/観光地/寿司と炭火 大地.jpg",
-          "coverRole": "shop"
+          "price": "748円"
         },
         {
           "item": "奈良漬けクリームチーズ",
-          "price": "638円",
-          "cover": "../images/観光地/寿司と炭火 大地.jpg",
-          "coverRole": "shop"
+          "price": "638円"
         }
       ],
       "menu_i18n": [
@@ -47386,19 +46892,15 @@
       "menu": [
         {
           "item": "千住fuji盛り（前菜6種）",
-          "price": "1,980円",
-          "img": "../images/料理/北千住fuji_90_千住fuji盛り（前菜6種）.webp"
+          "price": "1,980円"
         },
         {
           "item": "炭焼！宮崎地鶏骨付きモモ焼き",
-          "price": "1,480円",
-          "img": "../images/料理/北千住fuji_91_炭焼！宮崎地鶏骨付きモモ焼き.webp"
+          "price": "1,480円"
         },
         {
           "item": "2時間飲み放題コース",
-          "price": "6,000円",
-          "cover": "../images/観光地/北千住fuji.jpg",
-          "coverRole": "shop"
+          "price": "6,000円"
         }
       ],
       "menu_i18n": [
@@ -47510,21 +47012,15 @@
       "menu": [
         {
           "item": "総州古白鶏のから揚げ",
-          "price": "880円",
-          "cover": "../images/観光地/路地裏 久九.jpg",
-          "coverRole": "shop"
+          "price": "880円"
         },
         {
           "item": "タコと里芋のやわらか煮",
-          "price": "950円",
-          "cover": "../images/観光地/路地裏 久九.jpg",
-          "coverRole": "shop"
+          "price": "950円"
         },
         {
           "item": "刺身盛り合わせ",
-          "price": "1,600円〜",
-          "cover": "../images/観光地/路地裏 久九.jpg",
-          "coverRole": "shop"
+          "price": "1,600円〜"
         }
       ],
       "menu_i18n": [
@@ -47603,30 +47099,25 @@
           "price": "2,200円（税込）",
           "sourceType": "official",
           "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/",
-          "verifiedAt": "2026-12-05",
-          "img": "../images/料理/市場食堂 さかなや_91_豪華海鮮丼.jpg"
+          "verifiedAt": "2026-12-05"
         },
         {
           "item": "うな丼刺身付き定食",
           "price": "2,200円（税込）",
           "sourceType": "official",
           "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/",
-          "verifiedAt": "2026-12-05",
-          "img": "../images/料理/市場食堂 さかなや_92_うな丼刺身付き定食.jpg"
+          "verifiedAt": "2026-12-05"
         },
         {
           "item": "銀ムツ煮付け定食",
-          "price": "2,200円",
-          "cover": "../images/観光地/市場食堂 さかなや.jpg",
-          "coverRole": "shop"
+          "price": "2,200円"
         },
         {
           "item": "極上海鮮丼",
           "price": "2,530円（税込）",
           "sourceType": "official",
           "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13094964/dtlmenu/lunch/",
-          "verifiedAt": "2026-12-05",
-          "img": "../images/料理/市場食堂 さかなや_90_極上海鮮丼.jpg"
+          "verifiedAt": "2026-12-05"
         }
       ],
       "menu_i18n": [
@@ -47719,8 +47210,7 @@
       "menu": [
         {
           "item": "きりたんぽ鍋（ランチ限定）",
-          "price": "1,500円",
-          "img": "../images/料理/秋田郷土料理 えん_90_きりたんぽ鍋（ランチ限定）.jpg"
+          "price": "1,500円"
         }
       ],
       "menu_i18n": [
@@ -47838,36 +47328,25 @@
       "menu": [
         {
           "item": "マグロぶつ",
-          "price": "500円",
-          "cover": "../images/観光地/千住の永見.jpg",
-          "coverRole": "shop"
+          "price": "500円"
         },
         {
           "item": "千寿揚げ",
-          "price": "470円",
-          "img": "../images/料理/千住の永見_90_千寿揚げ.jpg"
+          "price": "470円"
         },
         {
           "item": "煮込み",
-          "price": "630円",
-          "cover": "../images/観光地/千住の永見.jpg",
-          "coverRole": "shop"
+          "price": "630円"
         },
         {
           "item": "ハイボール（ジャンボ）",
-          "price": "490円",
-          "cover": "../images/観光地/千住の永見.jpg",
-          "coverRole": "shop"
+          "price": "490円"
         },
         {
-          "item": "鶏軟骨つくね焼",
-          "cover": "../images/観光地/千住の永見.jpg",
-          "coverRole": "shop"
+          "item": "鶏軟骨つくね焼"
         },
         {
-          "item": "自家製ポテトサラダ",
-          "cover": "../images/観光地/千住の永見.jpg",
-          "coverRole": "shop"
+          "item": "自家製ポテトサラダ"
         }
       ],
       "menu_i18n": [
@@ -47973,21 +47452,15 @@
       "menu": [
         {
           "item": "コロッケ定食",
-          "price": "680円",
-          "cover": "../images/観光地/定食屋 かあちゃん.jpg",
-          "coverRole": "shop"
+          "price": "680円"
         },
         {
           "item": "生姜焼き定食",
-          "price": "780円",
-          "cover": "../images/観光地/定食屋 かあちゃん.jpg",
-          "coverRole": "shop"
+          "price": "780円"
         },
         {
           "item": "赤魚の季節野菜ソース掛け",
-          "price": "950円",
-          "cover": "../images/観光地/定食屋 かあちゃん.jpg",
-          "coverRole": "shop"
+          "price": "950円"
         }
       ],
       "menu_i18n": [
@@ -48056,24 +47529,19 @@
       "menu": [
         {
           "item": "BIGチキンステーキ弁当",
-          "price": "850円",
-          "img": "../images/料理/わんぱく食堂_90_BIGチキンステーキ弁当.jpg"
+          "price": "850円"
         },
         {
           "item": "ミックスフライ弁当",
-          "price": "950円",
-          "img": "../images/料理/わんぱく食堂_91_ミックスフライ弁当.jpg"
+          "price": "950円"
         },
         {
           "item": "ハンバーグ ふつう定食",
-          "price": "1,000円",
-          "cover": "../images/観光地/わんぱく食堂.jpg",
-          "coverRole": "shop"
+          "price": "1,000円"
         },
         {
           "item": "ハンバーグとエビフライ御膳",
-          "price": "1,080円",
-          "img": "../images/料理/わんぱく食堂_92_ハンバーグとエビフライ御膳.jpg"
+          "price": "1,080円"
         }
       ],
       "menu_i18n": [
@@ -48148,27 +47616,19 @@
       "menu": [
         {
           "item": "肉みそきゅうり",
-          "price": "528円",
-          "cover": "../images/観光地/遊食家 楽.jpg",
-          "coverRole": "shop"
+          "price": "528円"
         },
         {
           "item": "ウツボの唐揚げ",
-          "price": "858円",
-          "cover": "../images/観光地/遊食家 楽.jpg",
-          "coverRole": "shop"
+          "price": "858円"
         },
         {
           "item": "バニラアイス",
-          "price": "330円",
-          "cover": "../images/観光地/遊食家 楽.jpg",
-          "coverRole": "shop"
+          "price": "330円"
         },
         {
           "item": "定食各種（四元豚／鶏唐揚げ／さば塩焼き等）",
-          "price": "〜2,000円",
-          "cover": "../images/観光地/遊食家 楽.jpg",
-          "coverRole": "shop"
+          "price": "〜2,000円"
         }
       ],
       "menu_i18n": [
@@ -48297,20 +47757,15 @@
       "menu": [
         {
           "item": "プレーンベーグル",
-          "price": "380円",
-          "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
-          "coverRole": "shop"
+          "price": "380円"
         },
         {
           "item": "抹茶あんこ餅",
-          "price": "570円",
-          "img": "../images/料理/AREUM BAGEL 北千住店_90_抹茶あんこ餅.jpg"
+          "price": "570円"
         },
         {
           "item": "ドバイチョコ",
-          "price": "750円",
-          "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
-          "coverRole": "shop"
+          "price": "750円"
         }
       ],
       "menu_i18n": [
@@ -48380,27 +47835,19 @@
       "menu": [
         {
           "item": "天ぷら各種（日替わり）",
-          "price": "100円〜",
-          "cover": "../images/観光地/天ぷら立ち飲み 蓮.jpg",
-          "coverRole": "shop"
+          "price": "100円〜"
         },
         {
           "item": "スナップえんどう天",
-          "price": "150円",
-          "cover": "../images/観光地/天ぷら立ち飲み 蓮.jpg",
-          "coverRole": "shop"
+          "price": "150円"
         },
         {
           "item": "大根天",
-          "price": "250円",
-          "cover": "../images/観光地/天ぷら立ち飲み 蓮.jpg",
-          "coverRole": "shop"
+          "price": "250円"
         },
         {
           "item": "チューハイ",
-          "price": "350円〜",
-          "cover": "../images/観光地/天ぷら立ち飲み 蓮.jpg",
-          "coverRole": "shop"
+          "price": "350円〜"
         }
       ],
       "menu_i18n": [
@@ -48526,21 +47973,15 @@
       "menu": [
         {
           "item": "クラフトビール",
-          "price": "300円〜",
-          "cover": "../images/観光地/びあマ北千住.jpg",
-          "coverRole": "shop"
+          "price": "300円〜"
         },
         {
           "item": "クラフトビール3種飲み比べセット",
-          "price": "1,500円",
-          "cover": "../images/観光地/びあマ北千住.jpg",
-          "coverRole": "shop"
+          "price": "1,500円"
         },
         {
           "item": "自家製ピクルス",
-          "price": "400円",
-          "cover": "../images/観光地/びあマ北千住.jpg",
-          "coverRole": "shop"
+          "price": "400円"
         }
       ],
       "menu_i18n": [
@@ -48609,28 +48050,23 @@
       "menu": [
         {
           "item": "酎ハイ",
-          "price": "300円",
-          "img": "../images/料理/ざわさん 北千住サンロード店_0_酎ハイ.jpg"
+          "price": "300円"
         },
         {
           "item": "煮込み",
-          "price": "200円",
-          "img": "../images/料理/ざわさん 北千住サンロード店_1_煮込み.jpg"
+          "price": "200円"
         },
         {
           "item": "鶏レバー醤油漬け",
-          "price": "300円",
-          "img": "../images/料理/ざわさん 北千住サンロード店_2_鶏レバー醤油漬け.jpg"
+          "price": "300円"
         },
         {
           "item": "白子ポン酢",
-          "price": "450円",
-          "img": "../images/料理/ざわさん 北千住サンロード店_3_白子ポン酢.jpg"
+          "price": "450円"
         },
         {
           "item": "ホタテとホタルイカの天麩羅",
-          "price": "500円",
-          "img": "../images/料理/ざわさん 北千住サンロード店_4_ホタテとホタルイカの天麩羅.jpg"
+          "price": "500円"
         }
       ],
       "menu_i18n": [
@@ -48730,8 +48166,6 @@
         {
           "item": "バーボン",
           "price": "650円〜",
-          "cover": "../images/観光地/Bar Brass.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://bar-brass.com/brass/",
           "verifiedAt": "2026-12-05"
@@ -48739,8 +48173,6 @@
         {
           "item": "スモーク盛合せ",
           "price": "750円",
-          "cover": "../images/観光地/Bar Brass.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://bar-brass.com/brass/",
           "verifiedAt": "2026-12-05"
@@ -48748,8 +48180,6 @@
         {
           "item": "カクテル",
           "price": "850円〜",
-          "cover": "../images/観光地/Bar Brass.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://bar-brass.com/brass/",
           "verifiedAt": "2026-12-05"
@@ -48757,8 +48187,6 @@
         {
           "item": "モルトスコッチ",
           "price": "950円〜",
-          "cover": "../images/観光地/Bar Brass.jpg",
-          "coverRole": "shop",
           "sourceType": "official",
           "sourceUrl": "https://bar-brass.com/brass/",
           "verifiedAt": "2026-12-05"
@@ -48844,15 +48272,11 @@
       "menu": [
         {
           "item": "ホットバタードラム",
-          "price": "1,150円",
-          "cover": "../images/観光地/WAVY DUNES.jpg",
-          "coverRole": "shop"
+          "price": "1,150円"
         },
         {
           "item": "LOCO GIRL",
-          "price": "1,250円",
-          "cover": "../images/観光地/WAVY DUNES.jpg",
-          "coverRole": "shop"
+          "price": "1,250円"
         }
       ],
       "menu_i18n": [
@@ -48922,15 +48346,11 @@
       "menu": [
         {
           "item": "君の宇宙",
-          "price": "1,000円",
-          "cover": "../images/観光地/Bar Sora [宇宙].jpg",
-          "coverRole": "shop"
+          "price": "1,000円"
         },
         {
           "item": "フレッシュ苺とカルヴァドスのカクテル",
-          "price": "1,500円",
-          "cover": "../images/観光地/Bar Sora [宇宙].jpg",
-          "coverRole": "shop"
+          "price": "1,500円"
         }
       ],
       "menu_i18n": [
@@ -49001,15 +48421,11 @@
       "menu": [
         {
           "item": "マリー",
-          "price": "800円",
-          "cover": "../images/観光地/ROCK BAR 7th-chord.jpg",
-          "coverRole": "shop"
+          "price": "800円"
         },
         {
           "item": "レフア",
-          "price": "800円",
-          "cover": "../images/観光地/ROCK BAR 7th-chord.jpg",
-          "coverRole": "shop"
+          "price": "800円"
         }
       ],
       "menu_i18n": [

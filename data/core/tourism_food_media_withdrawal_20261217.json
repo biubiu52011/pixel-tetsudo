@@ -1,0 +1,3424 @@
+{
+  "date": "2026-12-17",
+  "policy": "User instructed withdrawal of all food and beverage recommendation imagery. Remove all dish images, illustrations and venue fallback covers for dining merchants; preserve menu text, prices, provenance, venue hero images and unrelated non-food imagery. Historical assets remain available for audit only. No new image generation or sourcing.",
+  "totals": {
+    "shops": 109,
+    "items": 326,
+    "independentImages": 72,
+    "covers": 254,
+    "unsourced": 270
+  },
+  "records": [
+    {
+      "name": "銀座木村家本店",
+      "items": [
+        {
+          "index": 0,
+          "item": "桜あんぱん",
+          "removed": {
+            "img": "../images/料理/銀座木村家本店_90_桜あんぱん.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "酒種チーズクリーム",
+          "removed": {
+            "img": "../images/料理/銀座木村家本店_91_酒種チーズクリーム.jpg"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "神田まつや",
+      "items": [
+        {
+          "index": 0,
+          "item": "もりそば",
+          "removed": {
+            "img": "../images/料理/神田まつや_90_もりそば.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "ごまそば",
+          "removed": {
+            "img": "../images/料理/神田まつや_91_ごまそば.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "すだちかけ",
+          "removed": {
+            "img": "../images/料理/神田まつや_92_すだちかけ.jpg"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "浅草たい焼き工房 求楽",
+      "items": [
+        {
+          "index": 0,
+          "item": "たい焼き",
+          "removed": {
+            "img": "../images/料理/浅草たい焼き工房 求楽_90_たい焼き.jpg"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 1,
+          "item": "たい焼き作り体験（大人）",
+          "removed": {
+            "img": "../images/料理/浅草たい焼き工房 求楽_91_たい焼き作り体験（大人）.jpg"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "めぐろ三ツ星食堂",
+      "items": [
+        {
+          "index": 0,
+          "item": "お正油オムライス",
+          "removed": {
+            "img": "../images/料理/めぐろ三ツ星食堂_90_お正油オムライス.webp"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "オムエビカレー",
+          "removed": {
+            "img": "../images/料理/めぐろ三ツ星食堂_91_オムエビカレー.webp"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "Les Grands Arbres(レ・グラン・ザルブル)",
+      "items": [
+        {
+          "index": 0,
+          "item": "ひよこ豆のフムスプレート",
+          "removed": {
+            "cover": "../images/観光地/Les Grands Arbres(レ・グラン・ザルブル).jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "カプチーノ（ランチセット）",
+          "removed": {
+            "cover": "../images/観光地/Les Grands Arbres(レ・グラン・ザルブル).jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "榎本ハンバーグ研究所",
+      "items": [
+        {
+          "index": 0,
+          "item": "榎研ハンバーグBLACK（150g）",
+          "removed": {
+            "img": "../images/料理/榎本ハンバーグ研究所_90_榎研ハンバーグBLACK（150g）.jpg"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 1,
+          "item": "きのこのシチューとハンバーグのオムライス（150g）",
+          "removed": {
+            "img": "../images/料理/榎本ハンバーグ研究所_91_きのこのシチューとハンバーグのオムライス（150g）.jpg"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "木挽町よしや",
+      "items": [
+        {
+          "index": 0,
+          "item": "よしやのどら焼き（5個入）",
+          "removed": {
+            "img": "../images/料理/木挽町よしや_90_よしやのどら焼き（5個入）.jpg"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 1,
+          "item": "よしやのどら焼き（8個入）",
+          "removed": {
+            "cover": "../images/観光地/木挽町よしや.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 2,
+          "item": "よしやのどら焼き（10個入）",
+          "removed": {
+            "cover": "../images/観光地/木挽町よしや.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "如水会館 カフェ&パブ マーキュリー",
+      "items": [
+        {
+          "index": 0,
+          "item": "プレミアムモルツ（M）",
+          "removed": {
+            "cover": "../images/観光地/如水会館 カフェ&パブ マーキュリー.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "カレーランチ",
+          "removed": {
+            "cover": "../images/観光地/如水会館 カフェ&パブ マーキュリー.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "特製カレーライス セット",
+          "removed": {
+            "cover": "../images/観光地/如水会館 カフェ&パブ マーキュリー.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "L’ESSENTIELLE（レセンシエル）",
+      "items": [
+        {
+          "index": 0,
+          "item": "シューアラクレーム",
+          "removed": {
+            "cover": "../images/観光地/recommend-illustrations/lessentielle-aroma-cake.svg",
+            "coverRole": "illustration"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 1,
+          "item": "フロマージュ ユズ（柚子・山椒）",
+          "removed": {
+            "cover": "../images/観光地/recommend-illustrations/lessentielle-spice-cake.svg",
+            "coverRole": "illustration"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 2,
+          "item": "フロレゾン（フランボワーズ）",
+          "removed": {
+            "cover": "../images/観光地/recommend-illustrations/lessentielle-pastry-selection.svg",
+            "coverRole": "illustration"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "東京スパイスハウス",
+      "items": [
+        {
+          "index": 0,
+          "item": "スパイシーポテ山",
+          "removed": {
+            "cover": "../images/観光地/東京スパイスハウス.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "2種盛カレー",
+          "removed": {
+            "cover": "../images/観光地/東京スパイスハウス.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "ポークスープカレー",
+          "removed": {
+            "cover": "../images/観光地/東京スパイスハウス.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "スパイスマジック カルカッタ南口店",
+      "items": [
+        {
+          "index": 0,
+          "item": "マサラ・ドーサセット",
+          "removed": {
+            "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "キーマドーサセット",
+          "removed": {
+            "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "HOLIDAY SP ドーサセット",
+          "removed": {
+            "cover": "../images/観光地/スパイスマジック カルカッタ南口店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "浅草聚楽",
+      "items": [
+        {
+          "index": 0,
+          "item": "オムライス",
+          "removed": {
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 1,
+          "item": "オムハヤシ",
+          "removed": {
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 2,
+          "item": "100％ビーフダブルハンバーグ",
+          "removed": {
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 3,
+          "item": "海老フライ",
+          "removed": {
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 4,
+          "item": "大人のお子様ランチ",
+          "removed": {
+            "img": "../images/料理/浅草聚楽_4_大人のお子様ランチ.jpg"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 5,
+          "item": "うな重セット",
+          "removed": {
+            "cover": "../images/観光地/浅草聚楽.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "麺昇 神の手",
+      "items": [
+        {
+          "index": 0,
+          "item": "神の手「赤」（四川風辛味噌）",
+          "removed": {
+            "cover": "../images/観光地/麺昇 神の手.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "餃子",
+          "removed": {
+            "cover": "../images/観光地/麺昇 神の手.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "天国増し（辛さ増し）",
+          "removed": {
+            "cover": "../images/観光地/麺昇 神の手.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "gonno bakery market",
+      "items": [
+        {
+          "index": 0,
+          "item": "チョコタルト",
+          "removed": {
+            "img": "../images/料理/gonno bakery market_0_チョコタルト.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "クリームパン",
+          "removed": {
+            "img": "../images/料理/gonno bakery market_1_クリームパン.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "パンの盛り合わせ",
+          "removed": {
+            "img": "../images/料理/gonno bakery market_2_パンの盛り合わせ.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "フレッシュトマトとバジルのピッツァ",
+          "removed": {
+            "img": "../images/料理/gonno bakery market_3_フレッシュトマトとバジルのピッツァ.jpg"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "にっぽんの洋食 赤坂 津つ井",
+      "items": [
+        {
+          "index": 0,
+          "item": "オムライス",
+          "removed": {
+            "cover": "../images/観光地/にっぽんの洋食 赤坂 津つ井.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 1,
+          "item": "ハンバーグ",
+          "removed": {
+            "cover": "../images/観光地/にっぽんの洋食 赤坂 津つ井.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 2,
+          "item": "ビーフシチュー",
+          "removed": {
+            "img": "../images/料理/にっぽんの洋食 赤坂 津つ井_2_ビーフシチュー.jpg"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 3,
+          "item": "赤坂御膳",
+          "removed": {
+            "img": "../images/料理/にっぽんの洋食 赤坂 津つ井_3_赤坂御膳.jpg"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "SOBA CAFE IKEMORI 赤坂",
+      "items": [
+        {
+          "index": 0,
+          "item": "もりそば",
+          "removed": {
+            "cover": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "革命つけそば",
+          "removed": {
+            "cover": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "池森セレクト",
+          "removed": {
+            "cover": "../images/観光地/SOBA CAFE IKEMORI 赤坂.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ",
+      "items": [
+        {
+          "index": 0,
+          "item": "カフェラテ",
+          "removed": {
+            "cover": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "コールドブリュー",
+          "removed": {
+            "cover": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "清澄白河フジマル醸造所",
+      "items": [
+        {
+          "index": 0,
+          "item": "グラス生樽ワイン",
+          "removed": {
+            "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "舟形マッシュルームと自家製セミドライトマトのサラダ",
+          "removed": {
+            "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "シェフのおまかせコース（ランチ）",
+          "removed": {
+            "cover": "../images/観光地/清澄白河フジマル醸造所.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "亜細亜割烹 蓮月",
+      "items": [
+        {
+          "index": 0,
+          "item": "特製手作り焼き餃子（6個）",
+          "removed": {
+            "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "羊肉の手作り水ギョーザ",
+          "removed": {
+            "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "おまかせコース",
+          "removed": {
+            "cover": "../images/観光地/亜細亜割烹 蓮月.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "デイリーチコ",
+      "items": [
+        {
+          "index": 0,
+          "item": "一口ソフトクリーム",
+          "removed": {
+            "cover": "../images/観光地/デイリーチコ.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "ソフトクリーム（中・コーン）",
+          "removed": {
+            "cover": "../images/観光地/デイリーチコ.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "特大八色ソフトクリーム",
+          "removed": {
+            "cover": "../images/観光地/デイリーチコ.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "中野ビール工房",
+      "items": [
+        {
+          "index": 0,
+          "item": "クラフトビール（ジョッキ400ml）",
+          "removed": {
+            "cover": "../images/観光地/中野ビール工房.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "フード",
+          "removed": {
+            "cover": "../images/観光地/中野ビール工房.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "銀之塔",
+      "items": [
+        {
+          "index": 0,
+          "item": "グラタン",
+          "removed": {
+            "cover": "../images/観光地/銀之塔.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 1,
+          "item": "ミックスシチュー",
+          "removed": {
+            "cover": "../images/観光地/銀之塔.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 2,
+          "item": "ミニセット（シチュー＆グラタン）",
+          "removed": {
+            "cover": "../images/観光地/銀之塔.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "和牛すき焼き 伊勢重",
+      "items": [
+        {
+          "index": 3,
+          "item": "すき焼きAコース",
+          "removed": {
+            "img": "../images/料理/和牛すき焼き 伊勢重_3_すき焼きAコース.jpg"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "ペリカンカフェ",
+      "items": [
+        {
+          "index": 0,
+          "item": "炭焼きトースト",
+          "removed": {
+            "cover": "../images/観光地/ペリカンカフェ.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 2,
+          "item": "ハムカツサンド",
+          "removed": {
+            "cover": "../images/観光地/ペリカンカフェ.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "音楽喫茶アカシア",
+      "items": [
+        {
+          "index": 0,
+          "item": "ブレンドコーヒー",
+          "removed": {
+            "cover": "../images/観光地/音楽喫茶アカシア.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "アメリカンブレンド",
+          "removed": {
+            "cover": "../images/観光地/音楽喫茶アカシア.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "アイスブレンド",
+          "removed": {
+            "cover": "../images/観光地/音楽喫茶アカシア.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "べんてん",
+      "items": [
+        {
+          "index": 0,
+          "item": "つけ麺（並）",
+          "removed": {
+            "cover": "../images/観光地/べんてん.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "味玉",
+          "removed": {
+            "cover": "../images/観光地/べんてん.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "寒天工房 讃岐屋",
+      "items": [
+        {
+          "index": 0,
+          "item": "小倉餡あんみつ",
+          "removed": {
+            "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "クリーム白玉小倉餡あんみつ",
+          "removed": {
+            "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "求肥餅",
+          "removed": {
+            "cover": "../images/観光地/寒天工房 讃岐屋.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "喫茶 蔵",
+      "items": [
+        {
+          "index": 0,
+          "item": "ホットコーヒー",
+          "removed": {
+            "cover": "../images/観光地/喫茶 蔵.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "アイスコーヒー",
+          "removed": {
+            "cover": "../images/観光地/喫茶 蔵.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "たい焼きセット",
+          "removed": {
+            "cover": "../images/観光地/喫茶 蔵.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "欧風カレー&シチュー専門店 トマト",
+      "items": [
+        {
+          "index": 0,
+          "item": "チキンカレー",
+          "removed": {
+            "cover": "../images/観光地/欧風カレー&シチュー専門店 トマト.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "ビーフタンカレー",
+          "removed": {
+            "cover": "../images/観光地/欧風カレー&シチュー専門店 トマト.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "季節の野菜（トッピング）",
+          "removed": {
+            "cover": "../images/観光地/欧風カレー&シチュー専門店 トマト.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "ほぼ上野オスシマチ",
+      "items": [
+        {
+          "index": 0,
+          "item": "名物 マウント寿司",
+          "removed": {
+            "cover": "../images/観光地/ほぼ上野オスシマチ.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "豪華絢爛プラン（8品・2時間飲み放題）",
+          "removed": {
+            "cover": "../images/観光地/ほぼ上野オスシマチ.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "The Mixology",
+      "items": [
+        {
+          "index": 0,
+          "item": "季節のフルーツカクテル",
+          "removed": {
+            "img": "../images/料理/The Mixology_0_季節のフルーツカクテル.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "燻製生チョコ",
+          "removed": {
+            "img": "../images/料理/The Mixology_1_燻製生チョコ.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "おつまみ盛り合わせ",
+          "removed": {
+            "img": "../images/料理/The Mixology_2_おつまみ盛り合わせ.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "メンフィス風リブ",
+          "removed": {
+            "img": "../images/料理/The Mixology_3_メンフィス風リブ.jpg"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "深川吉野屋",
+      "items": [
+        {
+          "index": 0,
+          "item": "屋形船 宴会コース",
+          "removed": {
+            "cover": "../images/観光地/深川吉野屋.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "釣り（夜カサゴ）",
+          "removed": {
+            "cover": "../images/観光地/深川吉野屋.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "マグロマート",
+      "items": [
+        {
+          "index": 0,
+          "item": "マグロマート盛り（1人前）",
+          "removed": {
+            "cover": "../images/観光地/マグロマート.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "Tir na nÓg（ティルナノーグ）",
+      "items": [
+        {
+          "index": 0,
+          "item": "Pink Tako（ピンク タコ）",
+          "removed": {
+            "cover": "../images/観光地/Tir na nÓg（ティルナノーグ）.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 1,
+          "item": "サラミ盛り合わせ",
+          "removed": {
+            "cover": "../images/観光地/Tir na nÓg（ティルナノーグ）.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "ナイルレストラン",
+      "items": [
+        {
+          "index": 0,
+          "item": "ムルギーランチ",
+          "removed": {
+            "cover": "../images/観光地/ナイルレストラン.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 1,
+          "item": "チキンマサラ",
+          "removed": {
+            "img": "../images/料理/ナイルレストラン_1_チキンマサラ.jpg"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 2,
+          "item": "チャンナマサラ",
+          "removed": {
+            "img": "../images/料理/ナイルレストラン_2_チャンナマサラ.jpg"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 3,
+          "item": "ラサム",
+          "removed": {
+            "img": "../images/料理/ナイルレストラン_3_ラサム.jpg"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "赤坂四川飯店",
+      "items": [
+        {
+          "index": 0,
+          "item": "担々麺",
+          "removed": {
+            "cover": "../images/観光地/赤坂四川飯店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "正宗担々麺",
+          "removed": {
+            "cover": "../images/観光地/赤坂四川飯店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "ランチコース（月替わり）",
+          "removed": {
+            "cover": "../images/観光地/赤坂四川飯店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "パン家のどん助",
+      "items": [
+        {
+          "index": 0,
+          "item": "粒あんぱん",
+          "removed": {
+            "cover": "../images/観光地/パン家のどん助.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "コロッケパン",
+          "removed": {
+            "cover": "../images/観光地/パン家のどん助.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "塩バターフランス",
+          "removed": {
+            "cover": "../images/観光地/パン家のどん助.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "アヤセベーカリー",
+      "items": [
+        {
+          "index": 0,
+          "item": "栗あんぱん",
+          "removed": {
+            "cover": "../images/観光地/アヤセベーカリー.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "照り焼きチキンバーガー",
+          "removed": {
+            "cover": "../images/観光地/アヤセベーカリー.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "シャンティ紅茶",
+      "items": [
+        {
+          "index": 0,
+          "item": "マサラチャイ",
+          "removed": {
+            "cover": "../images/観光地/シャンティ紅茶.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "Good-Day HERB",
+          "removed": {
+            "cover": "../images/観光地/シャンティ紅茶.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "パンダ茶房by銀座清月堂",
+      "items": [
+        {
+          "index": 0,
+          "item": "有機栽培珈琲ゼリーパフェ",
+          "removed": {
+            "cover": "../images/観光地/パンダ茶房by銀座清月堂.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "白桃のパンダパフェ",
+          "removed": {
+            "cover": "../images/観光地/パンダ茶房by銀座清月堂.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "コートロッジ 中野店",
+      "items": [
+        {
+          "index": 0,
+          "item": "ホリデイBセット",
+          "removed": {
+            "cover": "../images/観光地/コートロッジ 中野店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "日祝限定ランチセット",
+          "removed": {
+            "cover": "../images/観光地/コートロッジ 中野店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "喫茶YOU",
+      "items": [
+        {
+          "index": 0,
+          "item": "オムライス（ドリンクセット）",
+          "removed": {
+            "cover": "../images/観光地/喫茶YOU.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "日比谷松本楼",
+      "items": [
+        {
+          "index": 0,
+          "item": "ハイカラビーフカレー",
+          "removed": {
+            "cover": "../images/観光地/日比谷松本楼.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 1,
+          "item": "西海ポークのカツカレー",
+          "removed": {
+            "cover": "../images/観光地/日比谷松本楼.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 2,
+          "item": "国産牛ビーフシチュー",
+          "removed": {
+            "cover": "../images/観光地/日比谷松本楼.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "なぜ蕎麦にラー油を入れるのか",
+      "items": [
+        {
+          "index": 0,
+          "item": "肉そば（大）",
+          "removed": {
+            "cover": "../images/観光地/なぜ蕎麦にラー油を入れるのか.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "ポーク蕎麦とろ入り",
+          "removed": {
+            "cover": "../images/観光地/なぜ蕎麦にラー油を入れるのか.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "味噌一 高円寺本店",
+      "items": [
+        {
+          "index": 0,
+          "item": "味噌一らーめん",
+          "removed": {
+            "cover": "../images/観光地/味噌一 高円寺本店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "味噌一豆芽（もやし）",
+          "removed": {
+            "cover": "../images/観光地/味噌一 高円寺本店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "味噌一野菜（野菜）",
+          "removed": {
+            "cover": "../images/観光地/味噌一 高円寺本店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "上川口屋（かみかわぐちや）",
+      "items": [
+        {
+          "index": 0,
+          "item": "糸引き飴",
+          "removed": {
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "きなこ飴",
+          "removed": {
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "ばら売りキャラメル",
+          "removed": {
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "ふうせんガム",
+          "removed": {
+            "cover": "../images/観光地/上川口屋（かみかわぐちや）.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "卍力",
+      "items": [
+        {
+          "index": 0,
+          "item": "スパイス・ラー麺（ネギ）",
+          "removed": {
+            "img": "../images/料理/卍力_0_スパイス・ラー麺（ネギ）.jpg"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 1,
+          "item": "スパイス・味玉ラー麺",
+          "removed": {
+            "img": "../images/料理/卍力_1_スパイス・味玉ラー麺.jpg"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 2,
+          "item": "スパイス・パクチーラー麺",
+          "removed": {
+            "img": "../images/料理/卍力_2_スパイス・パクチーラー麺.jpg"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 3,
+          "item": "スパイス・特製ラー麺",
+          "removed": {
+            "img": "../images/料理/卍力_3_スパイス・特製ラー麺.jpg"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "BEER VISTA BREWRY",
+      "items": [
+        {
+          "index": 0,
+          "item": "クラフトビール（ハーフパイント）",
+          "removed": {
+            "cover": "../images/観光地/BEER VISTA BREWRY.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "クラフトビール（パイント）",
+          "removed": {
+            "cover": "../images/観光地/BEER VISTA BREWRY.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "VISTAのソーセージとザワークラウト",
+          "removed": {
+            "cover": "../images/観光地/BEER VISTA BREWRY.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "築地玉寿司　晴海通り店",
+      "items": [
+        {
+          "index": 0,
+          "item": "晴海にぎり（お椀付）",
+          "removed": {
+            "cover": "../images/観光地/築地玉寿司 晴海通り店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 1,
+          "item": "彩り美菜にぎり（お椀・デザート付）",
+          "removed": {
+            "cover": "../images/観光地/築地玉寿司 晴海通り店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 2,
+          "item": "本鮪のとろたたき",
+          "removed": {
+            "cover": "../images/観光地/築地玉寿司 晴海通り店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "ジンジャーエール専門店「孝芳堂」",
+      "items": [
+        {
+          "index": 0,
+          "item": "甘口ジンジャーエール",
+          "removed": {
+            "img": "../images/料理/ジンジャーエール専門店「孝芳堂」_0_甘口ジンジャーエール.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "辛口ジンジャーエール",
+          "removed": {
+            "img": "../images/料理/ジンジャーエール専門店「孝芳堂」_1_辛口ジンジャーエール.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "ジンジャーエール極辛",
+          "removed": {
+            "img": "../images/料理/ジンジャーエール専門店「孝芳堂」_2_ジンジャーエール極辛.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "ジンジャーシロップ（200ml）",
+          "removed": {
+            "img": "../images/料理/ジンジャーエール専門店「孝芳堂」_3_ジンジャーシロップ（200ml）.jpg"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "杉本とうふ店",
+      "items": [
+        {
+          "index": 0,
+          "item": "絹豆腐",
+          "removed": {
+            "img": "../images/料理/杉本とうふ店_0_絹豆腐.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "木綿豆腐",
+          "removed": {
+            "img": "../images/料理/杉本とうふ店_1_木綿豆腐.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "寄せ豆腐",
+          "removed": {
+            "cover": "../images/観光地/杉本とうふ店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "豆乳",
+          "removed": {
+            "img": "../images/料理/杉本とうふ店_3_豆乳.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 4,
+          "item": "油揚げ",
+          "removed": {
+            "img": "../images/料理/杉本とうふ店_4_油揚げ.jpg"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "TEMARU OMUSUBI STAND",
+      "items": [
+        {
+          "index": 0,
+          "item": "焼鮭とクリームチーズのマヨおむすび",
+          "removed": {
+            "img": "../images/料理/TEMARU OMUSUBI STAND_0_焼鮭とクリームチーズのマヨおむすび.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "韓国おむすびチュモッパ",
+          "removed": {
+            "img": "../images/料理/TEMARU OMUSUBI STAND_1_韓国おむすびチュモッパ.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "じゃこガーリック",
+          "removed": {
+            "img": "../images/料理/TEMARU OMUSUBI STAND_2_じゃこガーリック.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "大人のわかめおむすび",
+          "removed": {
+            "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 4,
+          "item": "ツナマヨとかつお節の佃煮おむすび",
+          "removed": {
+            "img": "../images/料理/TEMARU OMUSUBI STAND_4_ツナマヨとかつお節の佃煮おむすび.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 5,
+          "item": "緑茶（HOT/ICE）",
+          "removed": {
+            "cover": "../images/観光地/TEMARU OMUSUBI STAND.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "赤坂青野",
+      "items": [
+        {
+          "index": 0,
+          "item": "赤坂餅（3個入）",
+          "removed": {
+            "cover": "../images/観光地/赤坂青野.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "豆虎 赤坂焙煎所",
+      "items": [
+        {
+          "index": 0,
+          "item": "本日のスペシャルティコーヒー",
+          "removed": {
+            "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "本日の水出しアイスコーヒー",
+          "removed": {
+            "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "カフェオレ",
+          "removed": {
+            "cover": "../images/観光地/豆虎 赤坂焙煎所.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "きぼし食堂",
+      "items": [
+        {
+          "index": 0,
+          "item": "ぶた生姜焼定食",
+          "removed": {
+            "cover": "../images/観光地/きぼし食堂.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "キッチンフライパン",
+      "items": [
+        {
+          "index": 0,
+          "item": "ミックスフライ定食",
+          "removed": {
+            "img": "../images/料理/キッチンフライパン_0_ミックスフライ定食.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "チキンソースカツ丼",
+          "removed": {
+            "cover": "../images/観光地/キッチンフライパン.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "ロースソースカツ丼",
+          "removed": {
+            "cover": "../images/観光地/キッチンフライパン.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "ロースカツカレー",
+          "removed": {
+            "img": "../images/料理/キッチンフライパン_3_ロースカツカレー.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 4,
+          "item": "特大ロースソースカツ丼",
+          "removed": {
+            "cover": "../images/観光地/キッチンフライパン.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "東京華山椒",
+      "items": [
+        {
+          "index": 0,
+          "item": "担々麺",
+          "removed": {
+            "img": "../images/料理/東京華山椒_0_担々麺.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "辣々麺",
+          "removed": {
+            "img": "../images/料理/東京華山椒_1_辣々麺.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "CURRY辣々麺",
+          "removed": {
+            "img": "../images/料理/東京華山椒_2_CURRY辣々麺.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "替玉",
+          "removed": {
+            "cover": "../images/観光地/東京華山椒.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "Binti 亀有店",
+      "items": [
+        {
+          "index": 0,
+          "item": "ランチカレーセット",
+          "removed": {
+            "cover": "../images/観光地/Binti 亀有店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "マトンほうれん草カレー",
+          "removed": {
+            "cover": "../images/観光地/Binti 亀有店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "STAND BY ME",
+      "items": [
+        {
+          "index": 0,
+          "item": "辛つけ麺",
+          "removed": {
+            "cover": "../images/観光地/STAND BY ME.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "辛野菜つけ麺",
+          "removed": {
+            "cover": "../images/観光地/STAND BY ME.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "鶏チーズつけ",
+          "removed": {
+            "cover": "../images/観光地/STAND BY ME.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "大盛り（300g）",
+          "removed": {
+            "cover": "../images/観光地/STAND BY ME.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "らーめん 桔梗と空",
+      "items": [
+        {
+          "index": 0,
+          "item": "桔梗（淡麗醤油らーめん）",
+          "removed": {
+            "cover": "../images/観光地/らーめん 桔梗と空.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "空（濃厚煮干しらーめん）",
+          "removed": {
+            "cover": "../images/観光地/らーめん 桔梗と空.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "味玉らーめん",
+          "removed": {
+            "cover": "../images/観光地/らーめん 桔梗と空.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "リゾット",
+          "removed": {
+            "cover": "../images/観光地/らーめん 桔梗と空.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "千けい菜ゐと",
+      "items": [
+        {
+          "index": 0,
+          "item": "チアキカレー",
+          "removed": {
+            "cover": "../images/観光地/千けい菜ゐと.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "大根サラダ",
+          "removed": {
+            "cover": "../images/観光地/千けい菜ゐと.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "もつ煮込み",
+          "removed": {
+            "cover": "../images/観光地/千けい菜ゐと.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "あだちビール ペールエール",
+          "removed": {
+            "cover": "../images/観光地/千けい菜ゐと.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "にんにく料理酒場 Garlic Carinderia",
+      "items": [
+        {
+          "index": 0,
+          "item": "ガーリックトースト",
+          "removed": {
+            "cover": "../images/観光地/にんにく料理酒場 Garlic Carinderia.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "パウえる 江北店",
+      "items": [
+        {
+          "index": 0,
+          "item": "南瓜（かぼちゃ）",
+          "removed": {
+            "cover": "../images/観光地/パウえる 江北店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "メロン",
+          "removed": {
+            "cover": "../images/観光地/パウえる 江北店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "練乳トッピング",
+          "removed": {
+            "cover": "../images/観光地/パウえる 江北店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "喫茶アジェンデ＆カレーシャ",
+      "items": [
+        {
+          "index": 0,
+          "item": "スパイス入門カレー",
+          "removed": {
+            "cover": "../images/観光地/喫茶アジェンデ＆カレーシャ.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "TAMBOURIN CURRY＆BAR",
+      "items": [
+        {
+          "index": 0,
+          "item": "タンブリンカレー（スリランカ式）",
+          "removed": {
+            "cover": "../images/観光地/TAMBOURIN CURRY＆BAR.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "チキンカレー",
+          "removed": {
+            "cover": "../images/観光地/TAMBOURIN CURRY＆BAR.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "ポークカレー",
+          "removed": {
+            "cover": "../images/観光地/TAMBOURIN CURRY＆BAR.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "AWAYA",
+      "items": [
+        {
+          "index": 0,
+          "item": "パーティープラン（2時間飲放）",
+          "removed": {
+            "cover": "../images/観光地/AWAYA.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "あだちブルワリー",
+      "items": [
+        {
+          "index": 0,
+          "item": "クラフトビール IPA ラージサイズ（525ml）",
+          "removed": {
+            "cover": "../images/観光地/あだちブルワリー.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "自家製プレッツェル",
+          "removed": {
+            "cover": "../images/観光地/あだちブルワリー.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "クラフトビール ペールエール（3本セット）",
+          "removed": {
+            "cover": "../images/観光地/あだちブルワリー.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "島田屋製菓",
+      "items": [
+        {
+          "index": 0,
+          "item": "長崎バウムクーヘン（大・3個入）",
+          "removed": {
+            "cover": "../images/観光地/島田屋製菓.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "長崎バウムクーヘン（夜食用）",
+          "removed": {
+            "cover": "../images/観光地/島田屋製菓.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "select gallery & bar “baku”",
+      "items": [
+        {
+          "index": 0,
+          "item": "日本ワイン・日本酒",
+          "removed": {
+            "cover": "../images/観光地/select gallery & bar “baku”.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "ジントニック・ジンソニック",
+          "removed": {
+            "cover": "../images/観光地/select gallery & bar “baku”.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "飲み比べハーフ＆ハーフ",
+          "removed": {
+            "cover": "../images/観光地/select gallery & bar “baku”.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "中田屋",
+      "items": [
+        {
+          "index": 0,
+          "item": "草だんご 20個入",
+          "removed": {
+            "cover": "../images/観光地/中田屋.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "みたらし団子 12個入",
+          "removed": {
+            "cover": "../images/観光地/中田屋.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "草だんご 30個入",
+          "removed": {
+            "cover": "../images/観光地/中田屋.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "田口屋菓子舗",
+      "items": [
+        {
+          "index": 0,
+          "item": "草だんご 12粒",
+          "removed": {
+            "img": "../images/料理/田口屋菓子舗_0_草だんご 12粒.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "草だんご 20粒",
+          "removed": {
+            "cover": "../images/観光地/田口屋菓子舗.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "草だんご 30粒",
+          "removed": {
+            "cover": "../images/観光地/田口屋菓子舗.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "酒饅頭（1個）",
+          "removed": {
+            "img": "../images/料理/田口屋菓子舗_3_酒饅頭（1個）.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 4,
+          "item": "3色氷",
+          "removed": {
+            "img": "../images/料理/田口屋菓子舗_4_3色氷.jpg"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "甘味処 なごみ庵",
+      "items": [
+        {
+          "index": 0,
+          "item": "あんみつ",
+          "removed": {
+            "cover": "../images/観光地/甘味処 なごみ庵.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "みつ豆",
+          "removed": {
+            "cover": "../images/観光地/甘味処 なごみ庵.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "杏あんみつ",
+          "removed": {
+            "cover": "../images/観光地/甘味処 なごみ庵.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "トッピングアイス",
+          "removed": {
+            "cover": "../images/観光地/甘味処 なごみ庵.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "下町グルメ食堂 勝めし屋",
+      "items": [
+        {
+          "index": 0,
+          "item": "ライスカレー",
+          "removed": {
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_0_ライスカレー.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "じゃんじゃん定食",
+          "removed": {
+            "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "豚キムチ定食",
+          "removed": {
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_2_豚キムチ定食.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "肉ひつまぶし定食",
+          "removed": {
+            "img": "../images/料理/下町グルメ食堂 勝めし屋_3_肉ひつまぶし定食.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 4,
+          "item": "ロースカツ定食",
+          "removed": {
+            "cover": "../images/観光地/下町グルメ食堂 勝めし屋.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "たいやき117",
+      "items": [
+        {
+          "index": 0,
+          "item": "厳選こしあん",
+          "removed": {
+            "cover": "../images/観光地/たいやき117.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "濃厚カスタード",
+          "removed": {
+            "cover": "../images/観光地/たいやき117.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "サクッとチョコ",
+          "removed": {
+            "cover": "../images/観光地/たいやき117.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "かき氷（夏限定）",
+          "removed": {
+            "cover": "../images/観光地/たいやき117.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "わかば堂製作所",
+      "items": [
+        {
+          "index": 0,
+          "item": "紅茶とオレンジピールのスコーン",
+          "removed": {
+            "cover": "../images/観光地/わかば堂製作所.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "ブランボワーズクリームチーズ",
+          "removed": {
+            "cover": "../images/観光地/わかば堂製作所.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "クランベリークウィッシュ",
+          "removed": {
+            "cover": "../images/観光地/わかば堂製作所.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "ローズマリーのブールドネージュ",
+          "removed": {
+            "cover": "../images/観光地/わかば堂製作所.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "喜田家 梅島店",
+      "items": [
+        {
+          "index": 0,
+          "item": "六どら（黒糖どら焼き）",
+          "removed": {
+            "cover": "../images/観光地/喜田家 梅島店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "どら焼き 5個入",
+          "removed": {
+            "cover": "../images/観光地/喜田家 梅島店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "かどやの槍かけだんご",
+      "items": [
+        {
+          "index": 0,
+          "item": "あんだんご",
+          "removed": {
+            "cover": "../images/観光地/かどやの槍かけだんご.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "やきだんご（みたらし）",
+          "removed": {
+            "cover": "../images/観光地/かどやの槍かけだんご.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "煮干し中華そば 山形屋",
+      "items": [
+        {
+          "index": 0,
+          "item": "煮干し中華そば",
+          "removed": {
+            "cover": "../images/観光地/煮干し中華そば 山形屋.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "お好みトッピング3点",
+          "removed": {
+            "cover": "../images/観光地/煮干し中華そば 山形屋.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "osteria YOSHI",
+      "items": [
+        {
+          "index": 0,
+          "item": "前菜盛り6種",
+          "removed": {
+            "cover": "../images/観光地/osteria YOSHI.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "おまかせ前菜盛り",
+          "removed": {
+            "cover": "../images/観光地/osteria YOSHI.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "バーニャカウダ",
+          "removed": {
+            "cover": "../images/観光地/osteria YOSHI.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "相州牛炙りカルパッチョ",
+          "removed": {
+            "cover": "../images/観光地/osteria YOSHI.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "Cielo Azzurro",
+      "items": [
+        {
+          "index": 0,
+          "item": "ピッツァランチ（マルゲリータ）",
+          "removed": {
+            "cover": "../images/観光地/Cielo Azzurro.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "ランチBコース",
+          "removed": {
+            "cover": "../images/観光地/Cielo Azzurro.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "ランチコース",
+          "removed": {
+            "cover": "../images/観光地/Cielo Azzurro.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "ディナーコース",
+          "removed": {
+            "cover": "../images/観光地/Cielo Azzurro.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "茶匠 おくむら園",
+      "items": [
+        {
+          "index": 0,
+          "item": "粉茶 100g",
+          "removed": {
+            "cover": "../images/観光地/茶匠 おくむら園.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "番茶 100g",
+          "removed": {
+            "cover": "../images/観光地/茶匠 おくむら園.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "抹茶入り玄米茶（特）100g",
+          "removed": {
+            "cover": "../images/観光地/茶匠 おくむら園.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "KiKi北千住",
+      "items": [
+        {
+          "index": 0,
+          "item": "くつろぎセット",
+          "removed": {
+            "cover": "../images/料理/KiKi北千住_0_くつろぎセット.png",
+            "coverRole": "illustration",
+            "imageDisclosure": "ai_generated_reference",
+            "imageGeneratedAt": "2026-12-03"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 2,
+          "item": "KiKiパフェ",
+          "removed": {
+            "cover": "../images/料理/KiKi北千住_1_KIKIパフェ.png",
+            "coverRole": "illustration",
+            "imageDisclosure": "ai_generated_reference",
+            "imageGeneratedAt": "2026-12-03"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "Blau ESPRESSO",
+      "items": [
+        {
+          "index": 0,
+          "item": "アサイーボウル",
+          "removed": {
+            "cover": "../images/観光地/Blau ESPRESSO.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "クロッフル（メープルナッツ）",
+          "removed": {
+            "cover": "../images/観光地/Blau ESPRESSO.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "クロッフル（オレオチョコ）",
+          "removed": {
+            "cover": "../images/観光地/Blau ESPRESSO.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "TAVETALINA",
+      "items": [
+        {
+          "index": 0,
+          "item": "ソーセージチーズソース揚げピザ",
+          "removed": {
+            "cover": "../images/観光地/TAVETALINA.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "グリルチキンとキノコミックスのハーフ＆ハーフ",
+          "removed": {
+            "cover": "../images/観光地/TAVETALINA.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "ランチピザ（ミニサラダセット）",
+          "removed": {
+            "cover": "../images/観光地/TAVETALINA.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "ジャギ飯店",
+      "items": [
+        {
+          "index": 2,
+          "item": "究極のノーマル炒飯",
+          "removed": {
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 3,
+          "item": "金玉黒炒飯",
+          "removed": {
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 4,
+          "item": "ジャギ台湾",
+          "removed": {
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 6,
+          "item": "中華爛漫コース（2時間飲み放題・3名以上）",
+          "removed": {
+            "cover": "../images/観光地/ジャギ飯店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "餃子たけし",
+      "items": [
+        {
+          "index": 0,
+          "item": "焼餃子（5個）",
+          "removed": {
+            "cover": "../images/観光地/餃子たけし.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "水餃子（5個）",
+          "removed": {
+            "cover": "../images/観光地/餃子たけし.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "ねちぐすい餃子（10個）",
+          "removed": {
+            "cover": "../images/観光地/餃子たけし.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "焼小籠包 ぎょうざ 樹苞 六町本店",
+      "items": [
+        {
+          "index": 0,
+          "item": "焼小籠包（4個）",
+          "removed": {
+            "cover": "../images/観光地/焼小籠包 ぎょうざ 樹苞 六町本店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "お城餃子",
+          "removed": {
+            "cover": "../images/観光地/焼小籠包 ぎょうざ 樹苞 六町本店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "LUSH-COFFEE Roaster Laboratory",
+      "items": [
+        {
+          "index": 0,
+          "item": "本日のコーヒー",
+          "removed": {
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "カフェラテ",
+          "removed": {
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "プリン",
+          "removed": {
+            "cover": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "Brunch＆Coffee グランドゥカフェ",
+      "items": [
+        {
+          "index": 0,
+          "item": "日光『金乃卵』プリン",
+          "removed": {
+            "cover": "../images/観光地/Brunch＆Coffee グランドゥカフェ.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "マドレーヌ",
+          "removed": {
+            "cover": "../images/観光地/Brunch＆Coffee グランドゥカフェ.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "ドリンク＆スイーツセット",
+          "removed": {
+            "cover": "../images/観光地/Brunch＆Coffee グランドゥカフェ.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "Ogiso cafe",
+      "items": [
+        {
+          "index": 0,
+          "item": "クラシックプリン",
+          "removed": {
+            "cover": "../images/観光地/Ogiso cafe.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "Ogisoレモネード（ホット）",
+          "removed": {
+            "cover": "../images/観光地/Ogiso cafe.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "バニラアイストッピング",
+          "removed": {
+            "cover": "../images/観光地/Ogiso cafe.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "食堂ソラノシタ",
+      "items": [
+        {
+          "index": 0,
+          "item": "あだち菜うどん（ごぼう天ぷら付）",
+          "removed": {
+            "cover": "../images/観光地/食堂ソラノシタ.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "本日の給食",
+          "removed": {
+            "cover": "../images/観光地/食堂ソラノシタ.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "食堂のカレーライス",
+          "removed": {
+            "img": "../images/料理/食堂ソラノシタ_2_食堂のカレーライス.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "合挽きハンバーグカレー",
+          "removed": {
+            "img": "../images/料理/食堂ソラノシタ_3_合挽きハンバーグカレー.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 4,
+          "item": "本日の豆皿定食",
+          "removed": {
+            "cover": "../images/観光地/食堂ソラノシタ.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "鮨よし",
+      "items": [
+        {
+          "index": 0,
+          "item": "並にぎり",
+          "removed": {
+            "cover": "../images/観光地/鮨よし.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "上にぎり",
+          "removed": {
+            "cover": "../images/観光地/鮨よし.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "特上にぎり",
+          "removed": {
+            "cover": "../images/観光地/鮨よし.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "特選にぎり",
+          "removed": {
+            "cover": "../images/観光地/鮨よし.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "寿司と炭火 大地",
+      "items": [
+        {
+          "index": 0,
+          "item": "海鮮ばらちらし",
+          "removed": {
+            "cover": "../images/観光地/寿司と炭火 大地.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "カニといくらのポテサラ",
+          "removed": {
+            "cover": "../images/観光地/寿司と炭火 大地.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "奈良漬けクリームチーズ",
+          "removed": {
+            "cover": "../images/観光地/寿司と炭火 大地.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "北千住fuji",
+      "items": [
+        {
+          "index": 0,
+          "item": "千住fuji盛り（前菜6種）",
+          "removed": {
+            "img": "../images/料理/北千住fuji_90_千住fuji盛り（前菜6種）.webp"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "炭焼！宮崎地鶏骨付きモモ焼き",
+          "removed": {
+            "img": "../images/料理/北千住fuji_91_炭焼！宮崎地鶏骨付きモモ焼き.webp"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "2時間飲み放題コース",
+          "removed": {
+            "cover": "../images/観光地/北千住fuji.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "路地裏 久九",
+      "items": [
+        {
+          "index": 0,
+          "item": "総州古白鶏のから揚げ",
+          "removed": {
+            "cover": "../images/観光地/路地裏 久九.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "タコと里芋のやわらか煮",
+          "removed": {
+            "cover": "../images/観光地/路地裏 久九.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "刺身盛り合わせ",
+          "removed": {
+            "cover": "../images/観光地/路地裏 久九.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "市場食堂 さかなや",
+      "items": [
+        {
+          "index": 0,
+          "item": "豪華海鮮丼",
+          "removed": {
+            "img": "../images/料理/市場食堂 さかなや_91_豪華海鮮丼.jpg"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 1,
+          "item": "うな丼刺身付き定食",
+          "removed": {
+            "img": "../images/料理/市場食堂 さかなや_92_うな丼刺身付き定食.jpg"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 2,
+          "item": "銀ムツ煮付け定食",
+          "removed": {
+            "cover": "../images/観光地/市場食堂 さかなや.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "極上海鮮丼",
+          "removed": {
+            "img": "../images/料理/市場食堂 さかなや_90_極上海鮮丼.jpg"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "秋田郷土料理 えん",
+      "items": [
+        {
+          "index": 0,
+          "item": "きりたんぽ鍋（ランチ限定）",
+          "removed": {
+            "img": "../images/料理/秋田郷土料理 えん_90_きりたんぽ鍋（ランチ限定）.jpg"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "千住の永見",
+      "items": [
+        {
+          "index": 0,
+          "item": "マグロぶつ",
+          "removed": {
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "千寿揚げ",
+          "removed": {
+            "img": "../images/料理/千住の永見_90_千寿揚げ.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "煮込み",
+          "removed": {
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "ハイボール（ジャンボ）",
+          "removed": {
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 4,
+          "item": "鶏軟骨つくね焼",
+          "removed": {
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 5,
+          "item": "自家製ポテトサラダ",
+          "removed": {
+            "cover": "../images/観光地/千住の永見.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "定食屋 かあちゃん",
+      "items": [
+        {
+          "index": 0,
+          "item": "コロッケ定食",
+          "removed": {
+            "cover": "../images/観光地/定食屋 かあちゃん.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "生姜焼き定食",
+          "removed": {
+            "cover": "../images/観光地/定食屋 かあちゃん.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "赤魚の季節野菜ソース掛け",
+          "removed": {
+            "cover": "../images/観光地/定食屋 かあちゃん.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "わんぱく食堂",
+      "items": [
+        {
+          "index": 0,
+          "item": "BIGチキンステーキ弁当",
+          "removed": {
+            "img": "../images/料理/わんぱく食堂_90_BIGチキンステーキ弁当.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "ミックスフライ弁当",
+          "removed": {
+            "img": "../images/料理/わんぱく食堂_91_ミックスフライ弁当.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "ハンバーグ ふつう定食",
+          "removed": {
+            "cover": "../images/観光地/わんぱく食堂.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "ハンバーグとエビフライ御膳",
+          "removed": {
+            "img": "../images/料理/わんぱく食堂_92_ハンバーグとエビフライ御膳.jpg"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "遊食家 楽",
+      "items": [
+        {
+          "index": 0,
+          "item": "肉みそきゅうり",
+          "removed": {
+            "cover": "../images/観光地/遊食家 楽.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "ウツボの唐揚げ",
+          "removed": {
+            "cover": "../images/観光地/遊食家 楽.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "バニラアイス",
+          "removed": {
+            "cover": "../images/観光地/遊食家 楽.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "定食各種（四元豚／鶏唐揚げ／さば塩焼き等）",
+          "removed": {
+            "cover": "../images/観光地/遊食家 楽.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "AREUM BAGEL 北千住店",
+      "items": [
+        {
+          "index": 0,
+          "item": "プレーンベーグル",
+          "removed": {
+            "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "抹茶あんこ餅",
+          "removed": {
+            "img": "../images/料理/AREUM BAGEL 北千住店_90_抹茶あんこ餅.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "ドバイチョコ",
+          "removed": {
+            "cover": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "天ぷら立ち飲み 蓮",
+      "items": [
+        {
+          "index": 0,
+          "item": "天ぷら各種（日替わり）",
+          "removed": {
+            "cover": "../images/観光地/天ぷら立ち飲み 蓮.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "スナップえんどう天",
+          "removed": {
+            "cover": "../images/観光地/天ぷら立ち飲み 蓮.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "大根天",
+          "removed": {
+            "cover": "../images/観光地/天ぷら立ち飲み 蓮.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "チューハイ",
+          "removed": {
+            "cover": "../images/観光地/天ぷら立ち飲み 蓮.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "びあマ北千住",
+      "items": [
+        {
+          "index": 0,
+          "item": "クラフトビール",
+          "removed": {
+            "cover": "../images/観光地/びあマ北千住.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "クラフトビール3種飲み比べセット",
+          "removed": {
+            "cover": "../images/観光地/びあマ北千住.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "自家製ピクルス",
+          "removed": {
+            "cover": "../images/観光地/びあマ北千住.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "ざわさん 北千住サンロード店",
+      "items": [
+        {
+          "index": 0,
+          "item": "酎ハイ",
+          "removed": {
+            "img": "../images/料理/ざわさん 北千住サンロード店_0_酎ハイ.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "煮込み",
+          "removed": {
+            "img": "../images/料理/ざわさん 北千住サンロード店_1_煮込み.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 2,
+          "item": "鶏レバー醤油漬け",
+          "removed": {
+            "img": "../images/料理/ざわさん 北千住サンロード店_2_鶏レバー醤油漬け.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 3,
+          "item": "白子ポン酢",
+          "removed": {
+            "img": "../images/料理/ざわさん 北千住サンロード店_3_白子ポン酢.jpg"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 4,
+          "item": "ホタテとホタルイカの天麩羅",
+          "removed": {
+            "img": "../images/料理/ざわさん 北千住サンロード店_4_ホタテとホタルイカの天麩羅.jpg"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "Bar Brass",
+      "items": [
+        {
+          "index": 0,
+          "item": "バーボン",
+          "removed": {
+            "cover": "../images/観光地/Bar Brass.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 1,
+          "item": "スモーク盛合せ",
+          "removed": {
+            "cover": "../images/観光地/Bar Brass.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 2,
+          "item": "カクテル",
+          "removed": {
+            "cover": "../images/観光地/Bar Brass.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        },
+        {
+          "index": 3,
+          "item": "モルトスコッチ",
+          "removed": {
+            "cover": "../images/観光地/Bar Brass.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": true
+        }
+      ]
+    },
+    {
+      "name": "WAVY DUNES",
+      "items": [
+        {
+          "index": 0,
+          "item": "ホットバタードラム",
+          "removed": {
+            "cover": "../images/観光地/WAVY DUNES.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "LOCO GIRL",
+          "removed": {
+            "cover": "../images/観光地/WAVY DUNES.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "Bar Sora [宇宙]",
+      "items": [
+        {
+          "index": 0,
+          "item": "君の宇宙",
+          "removed": {
+            "cover": "../images/観光地/Bar Sora [宇宙].jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "フレッシュ苺とカルヴァドスのカクテル",
+          "removed": {
+            "cover": "../images/観光地/Bar Sora [宇宙].jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    },
+    {
+      "name": "ROCK BAR 7th-chord",
+      "items": [
+        {
+          "index": 0,
+          "item": "マリー",
+          "removed": {
+            "cover": "../images/観光地/ROCK BAR 7th-chord.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        },
+        {
+          "index": 1,
+          "item": "レフア",
+          "removed": {
+            "cover": "../images/観光地/ROCK BAR 7th-chord.jpg",
+            "coverRole": "shop"
+          },
+          "hadSource": false
+        }
+      ]
+    }
+  ]
+}
