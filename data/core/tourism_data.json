@@ -6939,8 +6939,8 @@
         35.7275715,
         139.7143507
       ],
-      "dist": "8 min walk",
-      "desc": "池袋駅から徒歩圏の都市公園。広い芝生広場とカフェがあり、ピクニックや休憩にぴったり。",
+      "dist": "池袋駅 東口 徒歩約5分",
+      "desc": "南池袋公園は、池袋駅東口から徒歩約5分の場所にある面積7,811.5㎡の都市公園。1951年11月に開園し、2016年4月2日にリニューアルオープンした。\n\n園内には芝生広場やカフェレストラン「RACINES FARM TO PARK」があり、都心で緑を感じながら休憩や散策を楽しめる。地域と行政が連携して公園の維持管理に取り組んでいる。",
       "tags": [
         "all",
         "nature",
@@ -6948,12 +6948,13 @@
       ],
       "image": "../images/観光地/南池袋公園.jpg",
       "bestTime": "昼間（日差しが穏やかな時間帯）",
-      "hours": "常時開放",
+      "hours": "8:00～22:00（12月31日～1月3日休園）",
       "fee": "無料",
       "tips": [
-        "芝生でピクニック",
-        "カフェのテイクアウトがおすすめ",
-        "子連れでも安心"
+        "芝生広場は芝の入れ替えや養生のため閉鎖されることがある。",
+        "芝生ではテント・ビニールシート・椅子・三脚等を使用せず、通気性のよい天然素材の敷物を使用する。",
+        "ペットと自転車の園内への持ち込みは禁止。自転車は隣接の駐輪場へ。",
+        "カフェレストランの営業時間・料金は公園とは異なる。"
       ],
       "name_i18n": {
         "ja": "南池袋公園",
@@ -6962,16 +6963,16 @@
         "ko": "미나미이케부쿠로 공원"
       },
       "desc_i18n": {
-        "ja": "池袋駅から徒歩圏の都市公園。広い芝生広場とカフェがあり、ピクニックや休憩にぴったり。",
-        "zh": "距池袋站步行可达的城市公园。有大片草坪广场和咖啡店，适合野餐和休息。",
-        "en": "An urban park within walking distance of Ikebukuro Station. Wide lawns and a café make it perfect for picnics and relaxing.",
-        "ko": "이케부쿠로역에서 걸어갈 수 있는 도시공원이에요. 넓은 잔디밭과 카페가 있어 피크닉과 휴식에 안성맞춤이에요."
+        "ja": "南池袋公園は、池袋駅東口から徒歩約5分の場所にある面積7,811.5㎡の都市公園。1951年11月に開園し、2016年4月2日にリニューアルオープンした。\n\n園内には芝生広場やカフェレストラン「RACINES FARM TO PARK」があり、都心で緑を感じながら休憩や散策を楽しめる。地域と行政が連携して公園の維持管理に取り組んでいる。",
+        "zh": "南池袋公园位于池袋站东口步行约5分钟处，占地7,811.5平方米。1951年11月开园，2016年4月2日改造后重新开放。\n\n园内设有草坪广场和咖啡餐厅RACINES FARM TO PARK，可在都市中心享受绿意、休息和散步。当地社区与行政部门共同参与公园维护。",
+        "en": "Minami-Ikebukuro Park is a 7,811.5-square-metre urban park about five minutes on foot from Ikebukuro Station's east exit. It opened in November 1951 and reopened on April 2, 2016, after renovation.\n\nA lawn and the café-restaurant RACINES FARM TO PARK provide a green space for relaxing and strolling in the city centre. The local community and municipal government cooperate in park maintenance.",
+        "ko": "미나미이케부쿠로 공원은 이케부쿠로역 동쪽 출구에서 도보 약 5분 거리에 있는 면적 7,811.5㎡의 도시공원이다. 1951년 11월 개원했으며 2016년 4월 2일 새롭게 문을 열었다.\n\n잔디광장과 카페 레스토랑 RACINES FARM TO PARK가 있어 도심에서 쉬거나 산책할 수 있다. 지역사회와 행정기관이 협력하여 공원을 관리하고 있다."
       },
       "hours_i18n": {
-        "ja": "常時開放",
-        "zh": "全天开放",
-        "en": "Open all day",
-        "ko": "상시 개방"
+        "ja": "8:00～22:00（12月31日～1月3日休園）",
+        "zh": "8:00～22:00（12月31日至1月3日休园）",
+        "en": "8:00–22:00 (closed Dec 31–Jan 3)",
+        "ko": "8:00~22:00 (12월 31일~1월 3일 휴원)"
       },
       "fee_i18n": {
         "ja": "無料",
@@ -6987,24 +6988,28 @@
       },
       "tips_i18n": {
         "ja": [
-          "芝生でピクニック",
-          "カフェのテイクアウトがおすすめ",
-          "子連れでも安心"
+          "芝生広場は芝の入れ替えや養生のため閉鎖されることがある。",
+          "芝生ではテント・ビニールシート・椅子・三脚等を使用せず、通気性のよい天然素材の敷物を使用する。",
+          "ペットと自転車の園内への持ち込みは禁止。自転車は隣接の駐輪場へ。",
+          "カフェレストランの営業時間・料金は公園とは異なる。"
         ],
         "zh": [
-          "在草坪上野餐",
-          "推荐咖啡店外带",
-          "带孩子也安心"
+          "草坪可能因换草或养护而关闭。",
+          "草坪上禁止使用帐篷、塑料垫、椅子及三脚架等，应使用透气的天然材质坐垫。",
+          "禁止宠物和自行车进入公园，自行车可停放在相邻自行车停车场。",
+          "咖啡餐厅的营业时间和收费与公园不同。"
         ],
         "en": [
-          "Picnic on the lawn",
-          "Grab takeout from the café",
-          "Family-friendly"
+          "The lawn may close for turf replacement or maintenance.",
+          "Do not use tents, plastic sheets, chairs or tripods on the lawn; use breathable mats made of natural materials.",
+          "Pets and bicycles are not permitted in the park; use the adjacent bicycle parking area.",
+          "The café-restaurant has its own opening hours and charges."
         ],
         "ko": [
-          "잔디밭에서 피크닉",
-          "카페 테이크아웃 추천",
-          "아이와 함께 가도 안심"
+          "잔디광장은 잔디 교체 및 관리로 폐쇄될 수 있다.",
+          "잔디밭에서 텐트, 비닐 시트, 의자, 삼각대 등을 사용하지 말고 통기성이 좋은 천연 소재 돗자리를 이용한다.",
+          "반려동물과 자전거는 공원에 들어갈 수 없다. 자전거는 인접한 자전거 주차장에 세운다.",
+          "카페 레스토랑의 영업시간과 요금은 공원과 별도이다."
         ]
       },
       "address": "東京都豊島区南池袋2-21-1",
@@ -7053,7 +7058,66 @@
         "officialReference": "https://www.city.toshima.lg.jp/340/shisetsu/koen/026.html",
         "osmAreaM2": 7497,
         "officialReferenceAreaM2": 7811.5
-      }
+      },
+      "highlights": [
+        {
+          "name": "芝生広場",
+          "name_i18n": {
+            "ja": "芝生広場",
+            "zh": "草坪广场",
+            "en": "Lawn",
+            "ko": "잔디광장"
+          },
+          "desc": "夏芝と冬芝を切り替えて緑を維持する公園の中心。養生期間は利用できない。",
+          "desc_i18n": {
+            "ja": "夏芝と冬芝を切り替えて緑を維持する公園の中心。養生期間は利用できない。",
+            "zh": "通过夏季和冬季草种轮换保持绿意的公园核心区域，养护期间不开放。",
+            "en": "The central lawn uses alternating summer and winter grasses and closes during maintenance.",
+            "ko": "여름 잔디와 겨울 잔디를 번갈아 관리하는 중심 공간으로, 관리 기간에는 이용할 수 없다."
+          },
+          "sourceUrl": "https://www.city.toshima.lg.jp/340/shisetsu/koen/026.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "RACINES FARM TO PARK",
+          "name_i18n": {
+            "ja": "RACINES FARM TO PARK",
+            "zh": "RACINES FARM TO PARK 咖啡餐厅",
+            "en": "RACINES FARM TO PARK",
+            "ko": "RACINES FARM TO PARK"
+          },
+          "desc": "食を通じて生産者と利用者をつなぐ園内のカフェレストラン。",
+          "desc_i18n": {
+            "ja": "食を通じて生産者と利用者をつなぐ園内のカフェレストラン。",
+            "zh": "通过饮食连接生产者与消费者的园内咖啡餐厅。",
+            "en": "A café-restaurant in the park that connects producers and visitors through food.",
+            "ko": "음식을 통해 생산자와 이용자를 연결하는 공원 내 카페 레스토랑."
+          },
+          "sourceUrl": "https://www.city.toshima.lg.jp/340/shisetsu/koen/026.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "地域と協働する公園運営",
+          "name_i18n": {
+            "ja": "地域と協働する公園運営",
+            "zh": "社区协作管理",
+            "en": "Community-led park stewardship",
+            "ko": "지역 협력 공원 관리"
+          },
+          "desc": "地元の団体や区、カフェ運営者などが公園の利用ルールや魅力向上について話し合う。",
+          "desc_i18n": {
+            "ja": "地元の団体や区、カフェ運営者などが公園の利用ルールや魅力向上について話し合う。",
+            "zh": "当地团体、区政府和咖啡餐厅运营方等共同讨论使用规则及公园改善。",
+            "en": "Local groups, the ward and the café operator discuss park rules and improvements together.",
+            "ko": "지역 단체와 구청, 카페 운영자 등이 이용 규칙과 공원 개선을 함께 논의한다."
+          },
+          "sourceUrl": "https://www.city.toshima.lg.jp/340/shisetsu/koen/026.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        }
+      ]
     },
     {
       "name": "浅草（浅草寺・仲見世通り）",

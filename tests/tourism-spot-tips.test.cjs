@@ -486,3 +486,21 @@ test('千住神社：四语历史、6项看点、社务所、富士塚限制及�
     assert.doesNotMatch(html,/senjujinja926\.com|adachikanko\.net/);
   }
 });
+
+
+test('南池袋公園：四语开园时间、年末休园、看点及原园界',()=>{
+  const spot=JSON.parse(read('data/core/tourism_data.json')).spots.find(s=>s.name==='南池袋公園');
+  const audit=JSON.parse(read('data/core/tourism_minami_ikebukuro_park_review_20261217.json'));
+  assert.deepEqual(spot,audit.after);
+  for(const k of ['name','coord','geometry','geometrySource','image','address','tags']) assert.deepEqual(spot[k],audit.before[k]);
+  assert.equal(spot.hours,'8:00～22:00（12月31日～1月3日休園）');
+  assert.equal(spot.highlights.length,3);
+  for(const lang of ['ja','zh','en','ko']){
+    assert.equal(spot.tips_i18n[lang].length,4);
+    assert.match(spot.hours_i18n[lang],/22:00/);
+    const {C,render}=setup(lang),html=render(spot);
+    assert.equal(C.getSpotType(spot),'spot');
+    assert.ok(html.includes('1951')&&html.includes('2016')&&html.includes('guide-list'));
+    assert.ok(!html.includes('city.toshima.lg.jp'));
+  }
+});
