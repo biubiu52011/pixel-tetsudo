@@ -43479,21 +43479,23 @@
         35.7820257,
         139.7447772
       ],
-      "dist": "志茂駅から徒歩約15分",
-      "desc": "菜の花畑や茅葺きの古民家がある体験型公園。四季の花と農業の歴史・自然に触れ合える。",
+      "dist": "赤羽駅東口から国際興業バス赤23、鹿浜五丁目下車徒歩約5分",
+      "desc": "荒川沿いにある農業と自然をテーマにした足立区の公園。水田や畑、ハーブ園、温室などを通じて都市の中で農の営みや季節の変化に触れられる。\n\n江戸時代後期から幕末にかけて建てられたとされる古民家と明治期の長屋門が移築され、かつての農村風景を伝える。春の五色桜やチューリップ、夏のヒマワリ、秋のコスモスなど四季の花も楽しめる。",
       "tags": [
         "all",
         "park",
         "nature"
       ],
       "image": "../images/観光地/都市農業公園.jpg",
-      "bestTime": "7:00～18:00（自由散策）",
-      "hours": "終日開放",
+      "bestTime": "9:00～16:00（開園日）",
+      "hours": "9:00～17:00（10～5月）、9:00～18:00（6～9月）。休園：第1・第3水曜日、12/29～1/1（祝日・10/1に重なる場合は次の平日）。臨時休園あり。",
       "fee": "無料",
       "tips": [
-        "菜の花と古民家",
-        "田舎気分",
-        "四季の花"
+        "赤羽駅東口から国際興業バス赤23（西新井駅西口行き）に乗車、鹿浜五丁目下車徒歩約5分。",
+        "古民家・長屋門は外観を見学できる。",
+        "春の五色桜と河川敷のチューリップ、夏のヒマワリ、秋のコスモスが見どころ。",
+        "収穫体験などのプログラムは開催日・申込方法・参加費が異なる。常時開催ではない。",
+        "入園無料。駐車場は有料。"
       ],
       "name_i18n": {
         "ja": "都市農業公園",
@@ -43502,49 +43504,57 @@
         "ko": "도시농업공원"
       },
       "desc_i18n": {
-        "ja": "菜の花畑や茅葺きの古民家がある体験型公園。四季の花と農業の歴史・自然に触れ合える。",
-        "zh": "拥有油菜花田与茅草屋顶古民居的体验型公园。可亲近四季花卉与农业的历史、自然。",
-        "en": "A hands-on park with rape-blossom fields and a thatch-roofed old farmhouse — four seasons of flowers plus a taste of farming history and nature.",
-        "ko": "유채꽃밭과 초가지붕 고택이 있는 체험형 공원. 사계절 꽃과 농업의 역사·자연을 만날 수 있어요."
+        "ja": "荒川沿いにある農業と自然をテーマにした足立区の公園。水田や畑、ハーブ園、温室などを通じて都市の中で農の営みや季節の変化に触れられる。\n\n江戸時代後期から幕末にかけて建てられたとされる古民家と明治期の長屋門が移築され、かつての農村風景を伝える。春の五色桜やチューリップ、夏のヒマワリ、秋のコスモスなど四季の花も楽しめる。",
+        "zh": "位于荒川沿岸的足立区农业与自然主题公园。水田、旱田、香草园和温室让游客在城市中感受农业与季节变化。\n\n园内迁建了据称建于江户时代后期至幕末的古民居及明治时期的长屋门，展现昔日乡村风貌。春季可赏五色樱和郁金香，夏季有向日葵，秋季有波斯菊。",
+        "en": "An agricultural and nature-themed park in Adachi beside the Arakawa River. Rice paddies, fields, a herb garden and greenhouses showcase farming and seasonal changes within the city.\n\nA relocated farmhouse believed to date from the late Edo period and a Meiji-era gatehouse preserve the area's rural character. Enjoy Goshiki cherry blossoms and tulips in spring, sunflowers in summer and cosmos in autumn.",
+        "ko": "아라카와 강변에 있는 아다치구의 농업·자연 테마 공원이다. 논과 밭, 허브 정원, 온실에서 도시 속 농업과 계절의 변화를 느낄 수 있다.\n\n에도 시대 후기부터 막말에 지어진 것으로 알려진 고택과 메이지 시대의 나가야몬을 옮겨 옛 농촌 풍경을 전한다. 봄에는 고시키 벚꽃과 튤립, 여름에는 해바라기, 가을에는 코스모스를 감상할 수 있다."
       },
       "hours_i18n": {
-        "ja": "終日開放",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
+        "ja": "9:00～17:00（10～5月）、9:00～18:00（6～9月）。休園：第1・第3水曜日、12/29～1/1（祝日・10/1に重なる場合は次の平日）。臨時休園あり。",
+        "zh": "10～5月 9:00～17:00，6～9月 9:00～18:00。每月第1、3个星期三及12月29日～1月1日休园；遇节假日或10月1日顺延至下一工作日，另有临时休园。",
+        "en": "9:00–17:00 (Oct–May), 9:00–18:00 (Jun–Sep). Closed on the first and third Wednesday and Dec 29–Jan 1; if a Wednesday falls on a public holiday or Oct 1, closed the next weekday instead. Additional closures possible.",
+        "ko": "10~5월 9:00~17:00, 6~9월 9:00~18:00. 매월 첫째·셋째 수요일 및 12/29~1/1 휴원(공휴일 또는 10/1과 겹치면 다음 평일 휴원). 임시 휴원 가능."
       },
       "fee_i18n": {
         "ja": "無料",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
+        "zh": "免费入园",
+        "en": "Free admission",
+        "ko": "무료 입장"
       },
       "bestTime_i18n": {
-        "ja": "7:00～18:00",
-        "zh": "7:00～18:00",
-        "en": "7:00～18:00",
-        "ko": "7:00～18:00"
+        "ja": "9:00～16:00（開園日）",
+        "zh": "9:00～16:00（开园日）",
+        "en": "9:00–16:00 (opening days)",
+        "ko": "9:00~16:00(개원일)"
       },
       "tips_i18n": {
         "ja": [
-          "菜の花と古民家",
-          "田舎気分",
-          "四季の花"
+          "赤羽駅東口から国際興業バス赤23（西新井駅西口行き）に乗車、鹿浜五丁目下車徒歩約5分。",
+          "古民家・長屋門は外観を見学できる。",
+          "春の五色桜と河川敷のチューリップ、夏のヒマワリ、秋のコスモスが見どころ。",
+          "収穫体験などのプログラムは開催日・申込方法・参加費が異なる。常時開催ではない。",
+          "入園無料。駐車場は有料。"
         ],
         "zh": [
-          "油菜花与古民家",
-          "乡村氛围",
-          "四季花卉"
+          "从赤羽站东口乘国际兴业巴士赤23（往西新井站西口），在鹿浜五丁目下车步行约5分钟。",
+          "古民居及长屋门可参观外观。",
+          "春季五色樱与河川敷郁金香、夏季向日葵、秋季波斯菊是看点。",
+          "采收体验等活动的举办日期、报名方式和费用各异，并非每天举行。",
+          "免费入园，停车另收费。"
         ],
         "en": [
-          "Rapeseed & farmhouse",
-          "Country mood",
-          "Seasonal flowers"
+          "From Akabane Station east exit, take Kokusai Kogyo bus Aka 23 toward Nishi-arai Station west exit; walk about 5 minutes from Shikahama 5-chome.",
+          "The farmhouse and historic gatehouse can be viewed from outside.",
+          "Look for Goshiki cherry blossoms and riverside tulips in spring, sunflowers in summer and cosmos in autumn.",
+          "Harvest and other programs are not held daily; dates, registration and fees vary.",
+          "Admission is free; parking is charged separately."
         ],
         "ko": [
-          "유채꽃과 초가집",
-          "시골 정취",
-          "사계절 꽃"
+          "아카바네역 동쪽 출구에서 국제흥업버스 아카23(니시아라이역 서쪽 출구행)을 타고 시카하마 5초메에서 하차 후 도보 약 5분.",
+          "고택과 나가야몬은 외관을 관람할 수 있다.",
+          "봄의 고시키 벚꽃과 강변 튤립, 여름 해바라기, 가을 코스모스가 볼거리다.",
+          "수확 체험 등 프로그램은 개최일·신청 방법·참가비가 다르며 매일 열리지 않는다.",
+          "입장은 무료이며 주차장은 유료다."
         ]
       },
       "address": "東京都足立区鹿浜2-44-1"

@@ -4,6 +4,11 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-17 — 都市農業公園资料修正（PARTIAL）
+
+- 运营方与足立区官方核实季节开园、休园、免费入园、赤羽駅東口赤23巴士、古民家及四季花卉；四语介绍及五条指南对应，删除错误志茂駅步行与店铺时间/费用。原图目视匹配，来源许可待核；保留代表点和选定车站机制。证据 `data/core/tourism_urban_agriculture_park_review_20261217.json`。
+- 固定基线497条仅一条变化，四语实际渲染隔离检查、生成公式和保留字段检查通过；缓存117→118及七页指纹同步。追加专项回归。完整本地Git检出因DNS失败不可用，正式Node全量、CI/CD及线上回读待核。DIRECT_MAIN，不创建PR/分支。
+
 ## 2026-12-17 — 修复商店街回归测试分类环境（PARTIAL）
 
 - CD [50012679469](https://github.com/biubiu52011/pixel-tetsudo/actions/runs/50012679469) 的扩展回归 455 项中 453 通过、2 失败；前次 [50009994496](https://github.com/biubiu52011/pixel-tetsudo/actions/runs/50009994496) 同源失败。13 条独立商店街 canonical 均显式 tourismType=spot；景点测试 setup 未加载正式页面的 tourism-type.js，误走按 shopping/food tags 判定的 fallback。按页面 manifest 的真实依赖顺序加载分类器，保留所有断言、四语料金和 canonical 数据，不修改 CI 门禁或生产代码。

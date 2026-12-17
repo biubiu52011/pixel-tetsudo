@@ -571,3 +571,19 @@ test('独立商店街13条四语料金统一及特殊收费提示保留',()=>{
   assert.match(golden.tips_i18n.ja[2],/チャージ/);assert.match(golden.tips_i18n.zh[2],/座位费/);
   assert.match(golden.tips_i18n.en[2],/cover charges/);assert.match(golden.tips_i18n.ko[2],/차지 요금/);
 });
+
+
+test('都市農業公園四语开放时间、免费入园及赤羽公交指南', () => {
+  const spot = JSON.parse(read('data/core/tourism_data.json')).spots.find(s => s.name === '都市農業公園');
+  assert.ok(spot && spot.dist.includes('赤23') && !spot.dist.includes('志茂'));
+  assert.equal(spot.image, '../images/観光地/都市農業公園.jpg');
+  for (const lang of ['ja','zh','en','ko']) {
+    const { C, render } = setup(lang);
+    const html = render(spot);
+    assert.ok(html.includes(C.escapeHtml(spot.hours_i18n[lang])));
+    assert.ok(html.includes(C.escapeHtml(spot.fee_i18n[lang])));
+    assert.ok(html.includes(C.escapeHtml(spot.tips_i18n[lang][0])));
+    assert.equal((html.match(/class="guide-row"/g) || []).length, 5);
+    assert.ok(spot.hours_i18n[lang].includes('17:00') && spot.hours_i18n[lang].includes('18:00'));
+  }
+});
