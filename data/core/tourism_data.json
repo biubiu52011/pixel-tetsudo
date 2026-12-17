@@ -2863,7 +2863,8 @@
           "수유실, 휠체어·유모차 대여 없음. 반려동물 동반 불가(안내견·청각장애인 보조견·介助견 제외).",
           "시설 안내에 따라 실내 촬영 금지. 분실물은 관리사무소(03-3891-4810)에 문의."
         ]
-      }
+      },
+      "image": "../images/観光地/Bivi 南千住.jpg"
     },
     {
       "name": "汐入公園",
@@ -10019,7 +10020,8 @@
           "sourceType": "official",
           "verifiedAt": "2026-12-16"
         }
-      ]
+      ],
+      "image": "../images/観光地/宮城氷川神社.jpg"
     },
     {
       "name": "島氷川神社",
@@ -16104,7 +16106,8 @@
       ],
       "sourceUrl": "https://www.city.kita.lg.jp/parks/asukayamapark/index.html",
       "sourceType": "official",
-      "verifiedAt": "2026-12-16"
+      "verifiedAt": "2026-12-16",
+      "image": "../images/観光地/飛鳥山公園.jpg"
     },
     {
       "name": "旧古河庭園",
@@ -19392,7 +19395,8 @@
           "sourceType": "official",
           "verifiedAt": "2026-12-16"
         }
-      ]
+      ],
+      "image": "../images/観光地/王子稲荷神社.jpg"
     },
     {
       "name": "堀切菖蒲園",
@@ -26127,7 +26131,8 @@
       ],
       "sourceUrl": "https://www.city.kita.lg.jp/museum/index.html",
       "sourceType": "official",
-      "verifiedAt": "2026-12-16"
+      "verifiedAt": "2026-12-16",
+      "image": "../images/観光地/北区飛鳥山博物館.jpg"
     },
     {
       "name": "国立印刷局 東京工場",
@@ -26313,7 +26318,8 @@
       ],
       "sourceUrl": "https://www.npb.go.jp/event/kengaku/tokyo.html",
       "sourceType": "official",
-      "verifiedAt": "2026-12-16"
+      "verifiedAt": "2026-12-16",
+      "image": "../images/観光地/国立印刷局 東京工場.jpg"
     },
     {
       "name": "旧岩淵水門（赤水門）",

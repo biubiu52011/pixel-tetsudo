@@ -999,3 +999,13 @@ test('传统工艺体验使用独立标签并保留商家路由和既有筛选�
     assert.ok(read('css/tourism-styles.css').includes('.tag-badge.'+tag));
   }
 });
+
+
+test('既有身份有依据的图片不因许可记录待核自动撤图', () => {
+  const audit=JSON.parse(read('data/core/tourism_image_restoration_review_20261217.json'));
+  for(const r of audit.records){
+    assert.equal(find(r.name).image,r.path,r.name);
+    assert.ok(fs.existsSync(path.resolve(__dirname,'..',r.path.replace(/^\.\.\//,''))),r.path);
+  }
+  for(const name of ['千住桜堤','味覚庵','荒川区立 瑞光公園','尾花（Obana）うなぎ料理']) assert.ok(!find(name).image,name);
+});
