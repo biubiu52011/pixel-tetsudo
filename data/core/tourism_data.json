@@ -29433,18 +29433,18 @@
     {
       "name": "喫茶 蔵",
       "coord": [
-        35.747901,
-        139.803685
+        35.74795058,
+        139.80357491
       ],
-      "dist": "北千住駅より徒歩7分",
-      "desc": "北千住の旧質屋の蔵を利用した喫茶店。1923年築とされる建物で、コーヒーや軽食、和洋の甘味を楽しめる。",
+      "dist": "北千住駅西口から徒歩約3分",
+      "desc": "北千住の路地裏に佇む「喫茶 蔵」は、かつて質屋として使われていた築100年以上の蔵を改装し、1986年に開業した純喫茶。1923年にこの場所で質屋が創業し、当時の壁を残す客席には吹き抜けの高い天井や古い電話機、時計などがあり、往時の面影を感じられる。\n\nサイフォンで淹れるコーヒーをはじめ、花形のホットケーキや粒あん入りのたい焼きなど、昔ながらの喫茶メニューが魅力。あべかわ餅やおしるこなどの和の甘味も紹介されており、千住宿の歴史を感じながら街歩きの途中にひと休みできる。甘味の提供状況は店頭で確認したい。",
       "tags": [
         "all",
         "food"
       ],
       "image": "../images/観光地/喫茶 蔵.jpg",
-      "hours": "10:00～18:00／日曜・祝日休み",
-      "fee": "コーヒー 600円〜",
+      "hours": "10:00～18:00（L.O.16:30）／月・火休（祝日は営業、振替休の場合あり）",
+      "fee": "予算目安1,000～1,999円",
       "name_i18n": {
         "ja": "喫茶 蔵",
         "zh": "喫茶 藏",
@@ -29452,75 +29452,111 @@
         "ko": "키사 쿠라"
       },
       "desc_i18n": {
-        "ja": "北千住の旧質屋の蔵を利用した喫茶店。1923年築とされる建物で、コーヒーや軽食、和洋の甘味を楽しめる。",
-        "zh": "利用北千住旧当铺仓库改建的咖啡馆，建筑据载建于1923年，供应咖啡、简餐及日西式甜点。",
-        "en": "A cafe in a converted former pawnshop storehouse in Kitasenju, reportedly built in 1923, serving coffee, light meals and Japanese and Western sweets.",
-        "ko": "기타센주의 옛 전당포 창고를 개조한 카페다. 1923년 건축된 것으로 알려진 건물에서 커피, 간단한 식사, 일본식·서양식 디저트를 즐길 수 있다."
+        "ja": "北千住の路地裏に佇む「喫茶 蔵」は、かつて質屋として使われていた築100年以上の蔵を改装し、1986年に開業した純喫茶。1923年にこの場所で質屋が創業し、当時の壁を残す客席には吹き抜けの高い天井や古い電話機、時計などがあり、往時の面影を感じられる。\n\nサイフォンで淹れるコーヒーをはじめ、花形のホットケーキや粒あん入りのたい焼きなど、昔ながらの喫茶メニューが魅力。あべかわ餅やおしるこなどの和の甘味も紹介されており、千住宿の歴史を感じながら街歩きの途中にひと休みできる。甘味の提供状況は店頭で確認したい。",
+        "zh": "坐落于北千住小巷中的「喫茶 藏」，是一家由拥有百年以上历史的旧当铺仓库改建而成的复古日式咖啡馆，于1986年开业。1923年当铺在此创立，店内保留旧仓库的墙壁，挑高空间中陈列着老式电话和时钟，延续了昔日的建筑风貌。\n\n这里以虹吸式咖啡、花形松饼和红豆馅鲷鱼烧等传统咖啡馆餐点为特色，黄豆粉年糕和红豆年糕汤等日式甜点也曾被介绍。在感受昔日千住宿历史文化的同时，可以在街区漫步途中享受片刻悠闲。甜点的实际供应情况请在店内确认。",
+        "en": "Tucked away in a narrow lane in Kita-Senju, Kissa Kura opened in 1986 in a former pawnshop storehouse more than a century old. The pawnshop was established here in 1923. The seating area retains the original storehouse walls, with a high open ceiling, vintage telephones and clocks that recall its past.\n\nSiphon-brewed coffee, flower-shaped hotcakes and taiyaki filled with sweet red beans are classic highlights. Traditional Japanese sweets such as kinako-coated rice cakes and sweet red-bean soup have also been featured. The cafe is a quiet stop while exploring the historic Senju post town; confirm dessert availability at the cafe.",
+        "ko": "기타센주 골목에 자리한 킷사 쿠라는 100년 넘은 옛 전당포 창고를 개조해 1986년에 문을 연 복고풍 찻집이다. 1923년 이곳에서 전당포가 창업했으며, 당시 창고의 벽을 보존한 객석에는 높은 천장과 오래된 전화기, 시계가 있어 옛 분위기를 느낄 수 있다.\n\n사이펀으로 내린 커피와 꽃 모양 핫케이크, 팥소를 넣은 타이야키가 대표적인 메뉴다. 콩가루 떡과 단팥죽 같은 일본식 디저트도 소개된 바 있다. 옛 역참 마을 센주의 역사를 느끼며 산책하다 쉬어 가기 좋은 곳으로, 디저트 제공 여부는 매장에서 확인한다."
       },
       "hours_i18n": {
-        "ja": "10:00～18:00／日曜・祝日休み",
-        "zh": "10:00~18:00／周日·祝日休",
-        "en": "10:00-18:00 / closed Sun, holidays",
-        "ko": "10:00-18:00 / 일요일·공휴일 휴무"
+        "ja": "10:00～18:00（L.O.16:30）／月・火休（祝日は営業、振替休の場合あり）",
+        "zh": "10:00～18:00（最后点单16:30）／周一、周二休息（逢节假日营业，可能另行调休）",
+        "en": "10:00–18:00 (last order 16:30); closed Mon and Tue except public holidays, with possible substitute closures",
+        "ko": "10:00~18:00(라스트 오더 16:30)／월·화 휴무(공휴일 영업, 대체 휴무 가능)"
       },
       "fee_i18n": {
-        "ja": "コーヒー 600円〜",
-        "zh": "咖啡 600日元起",
-        "en": "Coffee from ¥600",
-        "ko": "커피 600엔~"
+        "ja": "予算目安1,000～1,999円",
+        "zh": "参考人均1,000～1,999日元",
+        "en": "Indicative spend ¥1,000–1,999 per person",
+        "ko": "1인당 예산 약 1,000~1,999엔"
       },
       "address": "東京都足立区千住1-34-10",
       "menu": [
         {
-          "item": "ホットコーヒー",
-          "price": "600円"
-        },
-        {
-          "item": "アイスコーヒー",
-          "price": "620円"
+          "item": "ホットケーキセット",
+          "sourceUrl": "https://www.adachikanko.net/spot/%E5%96%AB%E8%8C%B6-%E8%94%B5%EF%BC%88%E3%81%8D%E3%81%A3%E3%81%95-%E3%81%8F%E3%82%89%EF%BC%89",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-18"
         },
         {
           "item": "たい焼きセット",
-          "price": "700円"
+          "sourceUrl": "https://www.adachikanko.net/spot/%E5%96%AB%E8%8C%B6-%E8%94%B5%EF%BC%88%E3%81%8D%E3%81%A3%E3%81%95-%E3%81%8F%E3%82%89%EF%BC%89",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-18"
+        },
+        {
+          "item": "サイフォンコーヒー",
+          "sourceUrl": "https://www.adachikanko.net/spot/%E5%96%AB%E8%8C%B6-%E8%94%B5%EF%BC%88%E3%81%8D%E3%81%A3%E3%81%95-%E3%81%8F%E3%82%89%EF%BC%89",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-18"
+        },
+        {
+          "item": "おしるこ",
+          "sourceUrl": "https://www.adachikanko.net/spot/%E5%96%AB%E8%8C%B6-%E8%94%B5%EF%BC%88%E3%81%8D%E3%81%A3%E3%81%95-%E3%81%8F%E3%82%89%EF%BC%89",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-18"
         }
       ],
       "menu_i18n": [
         {
-          "ja": "ホットコーヒー",
-          "zh": "热咖啡",
-          "en": "Hot coffee",
-          "ko": "핫커피"
-        },
-        {
-          "ja": "アイスコーヒー",
-          "zh": "冰咖啡",
-          "en": "Iced coffee",
-          "ko": "아이스커피"
+          "ja": "ホットケーキセット",
+          "zh": "花形松饼套餐",
+          "en": "Hotcake set",
+          "ko": "핫케이크 세트"
         },
         {
           "ja": "たい焼きセット",
           "zh": "鲷鱼烧套餐",
           "en": "Taiyaki set",
           "ko": "타이야키 세트"
+        },
+        {
+          "ja": "サイフォンコーヒー",
+          "zh": "虹吸式咖啡",
+          "en": "Siphon-brewed coffee",
+          "ko": "사이펀 커피"
+        },
+        {
+          "ja": "おしるこ",
+          "zh": "红豆年糕汤",
+          "en": "Sweet red-bean soup",
+          "ko": "단팥죽"
         }
       ],
       "visitNotes": [
         {
-          "text": "蔵の建物や内装を見ながら休憩できる。撮影は店のルールに従う。",
+          "text": "月・火が祝日の場合は営業し、別日に振替休となることがある。来店前に公式SNSで営業日を確認。",
           "i18n": {
-            "ja": "蔵の建物や内装を見ながら休憩できる。撮影は店のルールに従う。",
-            "zh": "可在仓库建筑及复古内装中休息，拍照请遵守店铺规定。",
-            "en": "Take a break while appreciating the historic storehouse interior; follow the cafe's photography rules.",
-            "ko": "옛 창고 건물과 실내를 감상하며 쉬어 갈 수 있다. 촬영은 매장 규칙을 따른다."
+            "ja": "月・火が祝日の場合は営業し、別日に振替休となることがある。来店前に公式SNSで営業日を確認。",
+            "zh": "周一、周二逢节假日营业，可能另行调休；到访前确认店铺公告。",
+            "en": "The cafe opens on public holidays falling on Monday or Tuesday and may close on another day instead; check its official updates before visiting.",
+            "ko": "월·화요일이 공휴일이면 영업하고 다른 날 대체 휴무할 수 있으므로 방문 전 공식 공지를 확인한다."
           }
         },
         {
-          "text": "観光協会の紹介にはあべかわ餅やおしるこも掲載されている。現在の提供状況は店頭で確認する。",
+          "text": "予約不可。土日祝の繁忙期は整理券の予定配布数に達すると受付終了となる場合がある。",
           "i18n": {
-            "ja": "観光協会の紹介にはあべかわ餅やおしるこも掲載されている。現在の提供状況は店頭で確認する。",
-            "zh": "观光协会介绍中也有黄豆粉年糕及红豆年糕汤，当前供应情况请在店内确认。",
-            "en": "The tourism association also mentions kinako rice cakes and sweet red-bean soup; confirm current availability at the cafe.",
-            "ko": "관광협회 소개에는 콩가루 떡과 단팥죽도 실려 있다. 현재 제공 여부는 매장에서 확인한다."
+            "ja": "予約不可。土日祝の繁忙期は整理券の予定配布数に達すると受付終了となる場合がある。",
+            "zh": "不接受预约；周末及节假日繁忙时，号码券发完可能提前结束接待。",
+            "en": "Reservations are not accepted. On busy weekends and holidays, admission may end when all queue tickets have been issued.",
+            "ko": "예약 불가. 주말·공휴일 혼잡 시 번호표가 모두 배부되면 접수가 종료될 수 있다."
+          }
+        },
+        {
+          "text": "全席禁煙。クレジットカード・電子マネー不可、PayPay利用可。蔵の客席には階段がある。",
+          "i18n": {
+            "ja": "全席禁煙。クレジットカード・電子マネー不可、PayPay利用可。蔵の客席には階段がある。",
+            "zh": "全席禁烟。不接受信用卡及电子货币，可使用PayPay；旧仓库座席设有台阶。",
+            "en": "All seats are non-smoking. Credit cards and electronic money are not accepted; PayPay is available. Stairs lead to the storehouse seating area.",
+            "ko": "전석 금연. 신용카드와 전자화폐는 사용할 수 없으며 PayPay는 가능하다. 창고 객석에는 계단이 있다."
+          }
+        },
+        {
+          "text": "あべかわ餅・おしるこなどの甘味や各商品の価格は店頭で確認する。撮影は店のルールに従う。",
+          "i18n": {
+            "ja": "あべかわ餅・おしるこなどの甘味や各商品の価格は店頭で確認する。撮影は店のルールに従う。",
+            "zh": "黄豆粉年糕、红豆年糕汤等甜点供应情况和各商品价格请在店内确认；拍照遵守店铺规定。",
+            "en": "Confirm prices and the availability of traditional sweets, including kinako rice cakes and red-bean soup, at the cafe. Follow the cafe's photography rules.",
+            "ko": "콩가루 떡과 단팥죽 등 디저트의 제공 여부와 가격은 매장에서 확인하고 촬영은 매장 규칙을 따른다."
           }
         }
       ]

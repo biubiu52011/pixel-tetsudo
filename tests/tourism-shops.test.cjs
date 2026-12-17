@@ -276,7 +276,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     };
   };
   // 延续不可变审计快照：分别读取新批次的完整前后记录。
-  const subsequentReviews = ['tourism_vidulus_review_20261216.json','tourism_matsuzaki_review_20261216.json','tourism_tsumura_review_20261216.json','tourism_enomoto_review_20261216.json','tourism_ogiya_review_20261216.json','tourism_obana_review_20261216.json','tourism_ramp_zero_review_20261217.json','tourism_kiku_sushi_review_20261217.json','tourism_kiki_kitasenju_review_20261217.json','tourism_kitchen_frypan_review_20261217.json']
+  const subsequentReviews = ['tourism_vidulus_review_20261216.json','tourism_matsuzaki_review_20261216.json','tourism_tsumura_review_20261216.json','tourism_enomoto_review_20261216.json','tourism_ogiya_review_20261216.json','tourism_obana_review_20261216.json','tourism_ramp_zero_review_20261217.json','tourism_kiku_sushi_review_20261217.json','tourism_kiki_kitasenju_review_20261217.json','tourism_kitchen_frypan_review_20261217.json','tourism_kissa_kura_review_20261218.json']
     .map(file => JSON.parse(source('data/core/'+file)));
   const reviewedRecords = [...reconciliation.records,...subsequentReviews];
   const prior=countMedia(reviewedRecords.map(r=>r.before));
@@ -1385,4 +1385,16 @@ test('キッチンフライパン 午间营业、店家菜单与撤图回归', (
   assert.ok(spot.menu.every(m => m.sourceType === 'official' && m.sourceUpdatedAt === '2025-06-30' && !m.img && !m.cover));
   assert.equal(spot.menu_i18n[1].zh, '酱汁炸鸡排盖饭');
   for (const lang of ['ja','zh','en','ko']) assert.match(spot.hours_i18n[lang], /12:00[～–~]14:00/);
+});
+
+test('喫茶 蔵四语两段介绍及最新营业信息和推荐证据', () => {
+  const spot=JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name==='喫茶 蔵');
+  const review=JSON.parse(source('data/core/tourism_kissa_kura_review_20261218.json'));
+  assert.deepEqual(spot, review.after);
+  assert.deepEqual(spot.coord,[35.74795058,139.80357491]);
+  assert.equal(spot.desc,spot.desc_i18n.ja);
+  for(const lang of ['ja','zh','en','ko']) assert.equal(spot.desc_i18n[lang].split('\n\n').length,2);
+  assert.match(spot.hours,/16:30.*月・火休/);
+  assert.ok(spot.menu.every(m=>m.sourceType==='secondary'&&!m.price&&!m.img&&!m.cover));
+  assert.equal(spot.menu.length,spot.menu_i18n.length);
 });
