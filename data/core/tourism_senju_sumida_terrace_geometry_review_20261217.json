@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-17",
+  "name": "千住桜堤",
+  "displayName": "千住隅田川テラス",
+  "previousCoord": [
+    35.7416,
+    139.7949
+  ],
+  "coord": [
+    35.7409385,
+    139.7930981
+  ],
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        139.7911903,
+        35.7422204
+      ],
+      [
+        139.7912222,
+        35.7421873
+      ],
+      [
+        139.7912392,
+        35.7421987
+      ],
+      [
+        139.7915258,
+        35.7419327
+      ],
+      [
+        139.7918443,
+        35.7417047
+      ],
+      [
+        139.7918699,
+        35.7416559
+      ],
+      [
+        139.792235,
+        35.7413864
+      ],
+      [
+        139.7923011,
+        35.7413449
+      ],
+      [
+        139.7923161,
+        35.7413607
+      ],
+      [
+        139.7924934,
+        35.741262
+      ],
+      [
+        139.7928961,
+        35.7410656
+      ],
+      [
+        139.7929231,
+        35.7410217
+      ],
+      [
+        139.7930981,
+        35.7409385
+      ],
+      [
+        139.7934821,
+        35.7407558
+      ],
+      [
+        139.7937796,
+        35.7406253
+      ],
+      [
+        139.7941057,
+        35.7404961
+      ],
+      [
+        139.7943724,
+        35.7404088
+      ],
+      [
+        139.7949372,
+        35.7402293
+      ]
+    ]
+  },
+  "geometrySource": {
+    "provider": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "url": "https://www.openstreetmap.org/way/1275450045",
+    "sourceSnapshot": "https://www.openstreetmap.org/way/1275450045/history/3",
+    "sourceDataDate": "2026-12-17",
+    "osmVersion": 3,
+    "osmChangeset": 150420377,
+    "officialReference": "https://www.pontegrande.jp/wordpress/wp-content/uploads/2021/08/nr20170325.pdf",
+    "scope": "Mapped riverside footway subset selected against the 2017 official location diagram; approximate facility extent, not a surveyed boundary or verified entrances. Excludes continuing paths east toward Senju Ohashi.",
+    "reviewStatus": "mapped-reference",
+    "mappedLengthM": 414,
+    "officialLengthM": 400
+  },
+  "nodeIds": [
+    11842721876,
+    11842721875,
+    11842721874,
+    11842721873,
+    11842721872,
+    11842721871,
+    11842721870,
+    11842721869,
+    11842698768,
+    11842698767,
+    11842698766,
+    11842698765,
+    11842721898,
+    11842698764,
+    11842698763,
+    11842698762,
+    11842698761,
+    11842721905
+  ],
+  "nodeSourceTemplate": "https://www.openstreetmap.org/node/{id}",
+  "note": "Consecutive nodes in reverse order from OSM way 1275450045 v3; endpoints selected by official 2017 diagram, west stairs and east stairs. Center reference node connects to greenway stair 1275450051. Not field-surveyed; no verified entrance flags. Official schematic is not georeferenced.",
+  "mappedLengthM": 414,
+  "officialLengthM": 400
+}

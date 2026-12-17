@@ -334,3 +334,26 @@ test('千住スポーツ公園采用来源明确的OSM参考范围，保留登�
     assert.equal(calls.filter(c=>c[0]==='center').length,0);
   }
 });
+
+test('千住隅田川テラス：旧URLキー兼容、真实步道节点及双引擎显示',()=>{
+  const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const r=JSON.parse(read('data/core/tourism_senju_sumida_terrace_geometry_review_20261217.json'));
+  const s=data.spots.find(x=>x.name==='千住桜堤');
+  assert.ok(s);assert.equal(s.name_i18n.ja,'千住隅田川テラス');
+  assert.deepEqual(s.coord,r.coord);assert.deepEqual(s.geometry,r.geometry);assert.deepEqual(s.geometrySource,r.geometrySource);
+  const l=s.geometry.coordinates;assert.equal(s.geometry.type,'LineString');assert.equal(l.length,18);assert.equal(l.length,r.nodeIds.length);
+  assert.ok(l.every(p=>p[0]>139.791&&p[0]<139.795&&p[1]>35.740&&p[1]<35.743));
+  assert.ok(l.some(p=>p[0]===s.coord[1]&&p[1]===s.coord[0]));
+  const m=l.slice(1).reduce((a,p,i)=>a+Math.hypot((p[0]-l[i][0])*90300,(p[1]-l[i][1])*111000),0);
+  assert.equal(Math.round(m),414);assert.equal(Math.round(m),r.mappedLengthM);assert.ok(Math.abs(m-400)/400<0.125);
+  assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);
+  const offline={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),offline);assert.equal(JSON.stringify(offline.window.RAILWAY_TOURISM),JSON.stringify(data));
+  const box={window:{t:k=>k}};vm.runInNewContext(source,box);
+  const g=box.window.TourismDetailCore.buildContext(s,'Minami-Senju').mapGeometry;assert.equal(g.type,'LineString');
+  for(const engine of ['leaflet','maplibre']){
+    const calls=run(engine,g);assert.ok(calls.some(c=>c[0]==='bounds'));assert.ok(!calls.some(c=>c[0]==='center'));
+    if(engine==='leaflet')assert.equal(calls.filter(c=>c[0]==='geo').length,2);
+    else assert.ok(calls.some(c=>c[0]==='layer'&&c[1].id==='detail-line'));
+  }
+});

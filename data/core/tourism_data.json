@@ -4394,8 +4394,8 @@
     {
       "name": "千住桜堤",
       "coord": [
-        35.7416,
-        139.7949
+        35.7409385,
+        139.7930981
       ],
       "dist": "京成本線千住大橋駅からポンテグランデ緑道方面",
       "desc": "千住隅田川テラスは、東京都足立区の千住大橋地区に整備された隅田川沿いの親水遊歩道である。千住大橋駅周辺の再開発とスーパー堤防整備の一環として整備され、2015年に一部開放、2017年3月25日に約400メートルの全区間が開放された。\n\n治水・防災機能と水辺の景観を兼ね備え、隅田川や千住大橋を眺めながら散策できる。旧防潮堤の一部を保存した記念碑も設置され、地域の治水事業の歴史を伝えている。\n\n周辺のポンテグランデ緑道や住宅地とつながり、地域住民の散歩や休憩の場となっている。都市再開発と河川環境整備を一体的に進めた水辺空間である。",
@@ -4462,7 +4462,98 @@
         ]
       },
       "address": "東京都足立区千住緑町一丁目～千住橋戸町（隅田川沿い）",
-      "tourismType": "spot"
+      "tourismType": "spot",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7911903,
+            35.7422204
+          ],
+          [
+            139.7912222,
+            35.7421873
+          ],
+          [
+            139.7912392,
+            35.7421987
+          ],
+          [
+            139.7915258,
+            35.7419327
+          ],
+          [
+            139.7918443,
+            35.7417047
+          ],
+          [
+            139.7918699,
+            35.7416559
+          ],
+          [
+            139.792235,
+            35.7413864
+          ],
+          [
+            139.7923011,
+            35.7413449
+          ],
+          [
+            139.7923161,
+            35.7413607
+          ],
+          [
+            139.7924934,
+            35.741262
+          ],
+          [
+            139.7928961,
+            35.7410656
+          ],
+          [
+            139.7929231,
+            35.7410217
+          ],
+          [
+            139.7930981,
+            35.7409385
+          ],
+          [
+            139.7934821,
+            35.7407558
+          ],
+          [
+            139.7937796,
+            35.7406253
+          ],
+          [
+            139.7941057,
+            35.7404961
+          ],
+          [
+            139.7943724,
+            35.7404088
+          ],
+          [
+            139.7949372,
+            35.7402293
+          ]
+        ]
+      },
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/way/1275450045",
+        "sourceSnapshot": "https://www.openstreetmap.org/way/1275450045/history/3",
+        "sourceDataDate": "2026-12-17",
+        "osmVersion": 3,
+        "osmChangeset": 150420377,
+        "officialReference": "https://www.pontegrande.jp/wordpress/wp-content/uploads/2021/08/nr20170325.pdf",
+        "scope": "Mapped riverside footway subset selected against the 2017 official location diagram; approximate facility extent, not a surveyed boundary or verified entrances. Excludes continuing paths east toward Senju Ohashi.",
+        "reviewStatus": "mapped-reference",
+        "mappedLengthM": 414,
+        "officialLengthM": 400
+      }
     },
     {
       "name": "尾花（Obana）うなぎ料理",
