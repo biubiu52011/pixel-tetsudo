@@ -362,3 +362,25 @@ test('千住隅田川テラス纠正未核实桜堤身份并保留旧路由键',
  assert.equal(spot.image,undefined);assert.equal(spot.bestTime,undefined);assert.equal(spot.bestTime_i18n,undefined);
  for(const lang of ['ja','zh','en','ko']){assert.equal(spot.desc_i18n[lang].split('\n\n').length,3);assert.match(spot.desc_i18n[lang],/2017/);assert.equal(spot.tips_i18n[lang].length,4);assert.equal(data.spots.filter(s=>s.name===spot.name_i18n[lang]||Object.values(s.name_i18n||{}).includes(spot.name_i18n[lang])).length,1);}
 });
+
+test('仲町氷川神社：祭神、遷座、文化財、四语指南及正式交通',()=>{
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const spot=data.spots.find(s=>s.name==='仲町氷川神社');
+  const audit=JSON.parse(read('data/core/tourism_nakacho_hikawa_review_20261217.json'));
+  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot.coord,[35.744181,139.802061]);
+  assert.match(spot.dist,/千住大橋駅 徒歩10分／北千住駅 西口 徒歩15分/);
+  assert.equal(spot.tourismType,'spot');
+  assert.equal(spot.image,audit.before.image);assert.equal(spot.geometry,undefined);
+  assert.equal(spot.highlights.length,6);
+  for(const lang of ['ja','zh','en','ko']){
+    assert.equal(spot.desc_i18n[lang].split('\n\n').length,3);
+    assert.match(spot.desc_i18n[lang],/1616/);
+    assert.match(spot.desc_i18n[lang],/1838/);
+    assert.equal(spot.tips_i18n[lang].length,4);
+    assert.ok(spot.highlights.every(h=>h.name_i18n[lang]&&h.desc_i18n[lang]&&h.sourceType==='official'&&h.sourceUrl.startsWith('https://')));
+    const {render}=setup(lang);const html=render(spot);
+    assert.ok(html.includes('1616')&&html.includes('1838')&&html.includes('guide-list'));
+    assert.ok(!html.includes('adachikanko.net'));
+  }
+});

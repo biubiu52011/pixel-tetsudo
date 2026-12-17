@@ -1,0 +1,281 @@
+{
+  "date": "2026-12-17",
+  "name": "仲町氷川神社",
+  "sources": [
+    "https://www.adachikanko.net/spot/id-065",
+    "https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-senju.html",
+    "https://goshuin.net/hikawa-nakacho/",
+    "https://www.city.adachi.tokyo.jp/kuminjimu/chiikibunka/kuminsanka/senjyunomatsuri2026.html",
+    "https://www.city.adachi.tokyo.jp/hakubutsukan/2017hugakusannjyuurokkei.html",
+    "https://commons.wikimedia.org/wiki/Category:Nakach%C5%8D_Hikawa-jinja_(Senju-Nakach%C5%8D,_Adachi)"
+  ],
+  "notes": [
+    "正式法人名は氷川神社、観光案内は千住氷川神社、足立区祭礼案内は仲町氷川神社。既存の識別名を維持する。",
+    "1616年は社伝による現地遷座として表現し、創建年は断定しない。",
+    "代表点はWikimedia Commons同名同住所カテゴリ座標35°44′39.05″N 139°48′07.42″Eの小数換算。入口や測量点ではない。境内範囲未確認。",
+    "既存写真の内容を目視確認（拝殿）。既存の画像参照を維持し、出典・利用許可は未確認として記録する。新規画像の追加なし。",
+    "参拝費用と授与品を区別し、確定した開門時間・社務所時間を推定しない。",
+    "並行コミット d413aa8 の既存画像維持方針を反映。原画像Blob bb996c50e9a4d00a4989f5d918189c56f3b21c75、改変なし。"
+  ],
+  "before": {
+    "name": "仲町氷川神社",
+    "coord": [
+      35.7441,
+      139.80186
+    ],
+    "dist": "7 min walk",
+    "desc": "千住仲町にある氷川神社。関屋天満宮碑や江戸時代の神鏡が伝わり、旧千住宿の信仰と文化を今に残す。",
+    "tags": [
+      "all",
+      "shrine"
+    ],
+    "image": "../images/観光地/仲町氷川神社.jpg",
+    "bestTime": "日中",
+    "hours": "参拝自由（境内）",
+    "fee": "無料",
+    "tips": [
+      "1807年建立の関屋天満宮碑には和歌が刻まれている。",
+      "1838年の四神文鏡は区登録文化財。通常の参拝で見られるとは限らない。"
+    ],
+    "name_i18n": {
+      "ja": "仲町氷川神社",
+      "zh": "仲町冰川神社",
+      "en": "Nakacho Hikawa Shrine",
+      "ko": "나카초 히카와 신사"
+    },
+    "desc_i18n": {
+      "ja": "千住仲町にある氷川神社。関屋天満宮碑や江戸時代の神鏡が伝わり、旧千住宿の信仰と文化を今に残す。",
+      "zh": "千住仲町的冰川神社，保存关屋天满宫碑和江户时代神镜，传承旧千住宿的信仰与文化。",
+      "en": "A Hikawa shrine in Senju Nakacho preserving the Sekiya Tenmangu monument and an Edo-period sacred mirror.",
+      "ko": "센주 나카초의 히카와 신사로 세키야텐만구 비석과 에도 시대 신경을 전한다."
+    },
+    "hours_i18n": {
+      "ja": "参拝自由（境内）",
+      "zh": "院内自由参拜",
+      "en": "Free to worship (within the grounds)",
+      "ko": "경내 자유 참배"
+    },
+    "fee_i18n": {
+      "ja": "無料",
+      "zh": "免费",
+      "en": "Free",
+      "ko": "무료"
+    },
+    "bestTime_i18n": {
+      "ja": "日中",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "1807年建立の関屋天満宮碑には和歌が刻まれている。",
+        "1838年の四神文鏡は区登録文化財。通常の参拝で見られるとは限らない。"
+      ],
+      "zh": [
+        "1807年建立的关屋天满宫碑刻有和歌。",
+        "1838年的四神纹镜为区登记文化财，普通参拜不一定能看到。"
+      ],
+      "en": [
+        "The Sekiya Tenmangu monument, erected in 1807, bears a waka poem.",
+        "The 1838 sacred mirror is a registered ward cultural property; do not assume it is on public display."
+      ],
+      "ko": [
+        "1807년에 세운 세키야텐만구 비석에는 와카가 새겨져 있다.",
+        "1838년의 사신문 거울은 구 등록 문화재이며 일반 참배 때 볼 수 있다고 단정할 수 없다."
+      ]
+    },
+    "address": "東京都足立区千住仲町48-2"
+  },
+  "after": {
+    "name": "仲町氷川神社",
+    "coord": [
+      35.744181,
+      139.802061
+    ],
+    "dist": "京成本線 千住大橋駅 徒歩10分／北千住駅 西口 徒歩15分",
+    "desc": "仲町氷川神社は、東京都足立区千住仲町に鎮座する神社で、素盞鳴命を祀る。社伝では元和2年（1616）、堤防築造に伴って現在地に遷座し、武蔵国一宮の氷川神社から改めて分霊を迎え、千住掃部宿の鎮守となったとされる。旧千住宿の歴史と深く結びつく神社である。\n\n境内には菅原道真を祀る関屋天満宮があり、文化4年（1807）の関屋天満宮碑が残る。元禄2年（1689）の弁天供養庚申塔も伝わり、千寿七福神の弁財天にゆかりがある。本殿に伝わる天保9年（1838）の四神文鏡は足立区登録有形文化財で、常時公開されるとは限らない。\n\n住宅地の中にあり、参拝を通じて江戸時代の宿場の信仰や地域の祭礼文化に触れられる。足立区の観光案内では京成線千住大橋駅から徒歩10分、北千住駅西口から徒歩15分とされる。",
+    "tags": [
+      "all",
+      "shrine"
+    ],
+    "bestTime": "日中",
+    "hours": "境内参拝（開門・社務所の時間は現地案内を確認）",
+    "fee": "参拝無料（授与品などは別途）",
+    "tips": [
+      "千住大橋駅から徒歩10分、北千住駅西口から徒歩15分が観光案内の目安。",
+      "住宅地の神社のため、静かに参拝し、立入制限に従う。",
+      "四神文鏡などの収蔵文化財は常時公開とは限らない。",
+      "祭礼・御朱印・授与品の対応時間は現地案内で確認する。"
+    ],
+    "name_i18n": {
+      "ja": "仲町氷川神社",
+      "zh": "仲町冰川神社",
+      "en": "Nakacho Hikawa Shrine",
+      "ko": "나카초 히카와 신사"
+    },
+    "desc_i18n": {
+      "ja": "仲町氷川神社は、東京都足立区千住仲町に鎮座する神社で、素盞鳴命を祀る。社伝では元和2年（1616）、堤防築造に伴って現在地に遷座し、武蔵国一宮の氷川神社から改めて分霊を迎え、千住掃部宿の鎮守となったとされる。旧千住宿の歴史と深く結びつく神社である。\n\n境内には菅原道真を祀る関屋天満宮があり、文化4年（1807）の関屋天満宮碑が残る。元禄2年（1689）の弁天供養庚申塔も伝わり、千寿七福神の弁財天にゆかりがある。本殿に伝わる天保9年（1838）の四神文鏡は足立区登録有形文化財で、常時公開されるとは限らない。\n\n住宅地の中にあり、参拝を通じて江戸時代の宿場の信仰や地域の祭礼文化に触れられる。足立区の観光案内では京成線千住大橋駅から徒歩10分、北千住駅西口から徒歩15分とされる。",
+      "zh": "仲町冰川神社位于东京都足立区千住仲町，供奉素盏鸣命。据神社传承，1616年因修筑堤防迁至现址，并从武藏国一宫冰川神社重新迎请分灵，成为千住扫部宿的镇守神社，与旧千住宿的历史密切相关。\n\n境内的关屋天满宫供奉菅原道真，保存1807年建立的关屋天满宫碑。另有1689年的弁天供养庚申塔，与千寿七福神中的弁财天信仰相关。本殿保存的1838年四神纹镜为足立区登记有形文化财，不一定常年公开展示。\n\n神社坐落于住宅区，参拜时可了解江户时代宿场的信仰与地方祭礼文化。据足立区观光指南，从京成线千住大桥站步行10分钟，从北千住站西口步行15分钟。",
+      "en": "Nakacho Hikawa Shrine stands in Senju Nakacho, Adachi, Tokyo, and enshrines Susanoo. According to shrine tradition, it was moved to its present site in 1616 during levee construction and received a renewed enshrinement from the principal Hikawa Shrine of Musashi Province, becoming the guardian shrine of Senju Kamon-juku. Its history is closely linked to the former Senju post town.\n\nThe precinct contains Sekiya Tenmangu, dedicated to Sugawara no Michizane, and its monument dating to 1807. A Benten Koshin memorial stone from 1689 is associated with Benzaiten of the Senju Seven Lucky Gods. The 1838 Four Symbols mirror kept in the main sanctuary is a registered tangible cultural property of Adachi Ward and is not necessarily on permanent public display.\n\nLocated in a residential neighborhood, the shrine offers insight into Edo-period post-town beliefs and local festival traditions. The local tourism association lists a 10-minute walk from Keisei Senju-Ohashi Station and a 15-minute walk from the west exit of Kita-Senju Station.",
+      "ko": "나카초 히카와 신사는 도쿄도 아다치구 센주나카초에 있으며 스사노오노미코토를 모신다. 신사의 전승에 따르면 1616년 제방 공사로 현재 위치에 옮겨졌으며 무사시국 이치노미야 히카와 신사의 분령을 다시 모셔 센주 가몬주쿠의 수호 신사가 되었다. 옛 센주 숙장의 역사와 깊은 관련이 있다.\n\n경내에는 스가와라노 미치자네를 모시는 세키야 덴만구와 1807년에 세운 기념비가 있다. 1689년의 벤텐 공양 고신탑은 센주 칠복신의 벤자이텐 신앙과 관련된다. 본전에 전해지는 1838년의 사신문 거울은 아다치구 등록 유형문화재이며 상시 공개된다고 단정할 수 없다.\n\n주택가에 위치한 신사로 에도 시대 숙장의 신앙과 지역 축제 문화를 살펴볼 수 있다. 지역 관광 안내에 따르면 게이세이선 센주오하시역에서 도보 10분, 기타센주역 서쪽 출구에서 도보 15분이다."
+    },
+    "hours_i18n": {
+      "ja": "境内参拝（開門・社務所の時間は現地案内を確認）",
+      "zh": "境内参拜（开放及社务所时间以现场公告为准）",
+      "en": "Precinct worship; check posted gate and shrine office hours",
+      "ko": "경내 참배(개문 및 사무소 시간은 현장 안내 확인)"
+    },
+    "fee_i18n": {
+      "ja": "参拝無料（授与品などは別途）",
+      "zh": "免费参拜（授与品等另计）",
+      "en": "Free worship; offerings and shrine items may cost extra",
+      "ko": "참배 무료(수여품 등 별도)"
+    },
+    "bestTime_i18n": {
+      "ja": "日中",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "千住大橋駅から徒歩10分、北千住駅西口から徒歩15分が観光案内の目安。",
+        "住宅地の神社のため、静かに参拝し、立入制限に従う。",
+        "四神文鏡などの収蔵文化財は常時公開とは限らない。",
+        "祭礼・御朱印・授与品の対応時間は現地案内で確認する。"
+      ],
+      "zh": [
+        "观光指南标注千住大桥站步行10分钟、北千住站西口步行15分钟。",
+        "神社位于住宅区，请安静参拜并遵守进入限制。",
+        "四神纹镜等收藏文化财不一定常年公开。",
+        "祭礼、御朱印及授与品的服务时间以现场公告为准。"
+      ],
+      "en": [
+        "The tourism guide lists 10 minutes on foot from Senju-Ohashi and 15 minutes from Kita-Senju west exit.",
+        "Worship quietly in this residential neighborhood and respect access restrictions.",
+        "Stored cultural objects, including the Four Symbols mirror, are not necessarily on permanent display.",
+        "Check local notices for festival, goshuin and shrine-item arrangements."
+      ],
+      "ko": [
+        "관광 안내 기준 센주오하시역 도보 10분, 기타센주역 서쪽 출구 도보 15분이다.",
+        "주택가 신사이므로 조용히 참배하고 출입 제한을 지킨다.",
+        "사신문 거울 등 소장 문화재는 상시 공개된다고 단정할 수 없다.",
+        "축제, 고슈인 및 수여품 안내는 현장에서 확인한다."
+      ]
+    },
+    "address": "東京都足立区千住仲町48-2",
+    "highlights": [
+      {
+        "name": "拝殿・御祭神",
+        "name_i18n": {
+          "ja": "拝殿・御祭神",
+          "zh": "拜殿与祭神",
+          "en": "Worship hall and deity",
+          "ko": "배전과 제신"
+        },
+        "desc": "素盞鳴命を祀る。千住掃部宿の鎮守としての由緒を持つ。",
+        "desc_i18n": {
+          "ja": "素盞鳴命を祀る。千住掃部宿の鎮守としての由緒を持つ。",
+          "zh": "供奉素盏鸣命，具有千住扫部宿镇守神社的历史。",
+          "en": "Dedicated to Susanoo, with a tradition as the guardian shrine of Senju Kamon-juku.",
+          "ko": "스사노오노미코토를 모시며 센주 가몬주쿠의 수호 신사로 전해진다."
+        },
+        "sourceType": "official",
+        "sourceUrl": "https://www.adachikanko.net/spot/id-065"
+      },
+      {
+        "name": "関屋天満宮",
+        "name_i18n": {
+          "ja": "関屋天満宮",
+          "zh": "关屋天满宫",
+          "en": "Sekiya Tenmangu",
+          "ko": "세키야 덴만구"
+        },
+        "desc": "菅原道真を祀る境内社。関屋の地に由来する天神信仰を伝える。",
+        "desc_i18n": {
+          "ja": "菅原道真を祀る境内社。関屋の地に由来する天神信仰を伝える。",
+          "zh": "供奉菅原道真的境内社，传承源自关屋地区的天神信仰。",
+          "en": "A precinct shrine to Sugawara no Michizane, preserving Tenjin traditions from Sekiya.",
+          "ko": "스가와라노 미치자네를 모시는 경내 신사로 세키야의 덴진 신앙을 전한다."
+        },
+        "sourceType": "official",
+        "sourceUrl": "https://www.adachikanko.net/spot/id-065"
+      },
+      {
+        "name": "関屋天満宮碑",
+        "name_i18n": {
+          "ja": "関屋天満宮碑",
+          "zh": "关屋天满宫碑",
+          "en": "Sekiya Tenmangu monument",
+          "ko": "세키야 덴만구 비석"
+        },
+        "desc": "1807年建立。和歌が刻まれた足立区登録有形文化財。",
+        "desc_i18n": {
+          "ja": "1807年建立。和歌が刻まれた足立区登録有形文化財。",
+          "zh": "建于1807年，刻有和歌，为足立区登记有形文化财。",
+          "en": "Erected in 1807, this waka-inscribed monument is a registered ward tangible cultural property.",
+          "ko": "1807년에 세웠으며 와카가 새겨진 아다치구 등록 유형문화재이다."
+        },
+        "sourceType": "official",
+        "sourceUrl": "https://www.adachikanko.net/spot/id-065"
+      },
+      {
+        "name": "弁天供養庚申塔",
+        "name_i18n": {
+          "ja": "弁天供養庚申塔",
+          "zh": "弁天供养庚申塔",
+          "en": "Benten Koshin memorial",
+          "ko": "벤텐 공양 고신탑"
+        },
+        "desc": "1689年造立の石造物。境内奥に安置され、足立区登録有形民俗文化財となっている。",
+        "desc_i18n": {
+          "ja": "1689年造立の石造物。境内奥に安置され、足立区登録有形民俗文化財となっている。",
+          "zh": "建于1689年的石造物，安置于境内深处，为足立区登记有形民俗文化财。",
+          "en": "This 1689 stone memorial is kept at the rear of the precinct and is a registered tangible folk cultural property.",
+          "ko": "1689년에 세운 석조물로 경내 안쪽에 있으며 아다치구 등록 유형민속문화재이다."
+        },
+        "sourceType": "official",
+        "sourceUrl": "https://www.adachikanko.net/spot/id-065"
+      },
+      {
+        "name": "四神文鏡",
+        "name_i18n": {
+          "ja": "四神文鏡",
+          "zh": "四神纹镜",
+          "en": "Four Symbols mirror",
+          "ko": "사신문 거울"
+        },
+        "desc": "1838年鋳造の神鏡。足立区登録有形文化財で、本殿内に伝わるため常時観覧できるとは限らない。",
+        "desc_i18n": {
+          "ja": "1838年鋳造の神鏡。足立区登録有形文化財で、本殿内に伝わるため常時観覧できるとは限らない。",
+          "zh": "1838年铸造的神镜，为足立区登记有形文化财，保存在本殿内，不保证可参观。",
+          "en": "A sacred mirror cast in 1838, registered as ward tangible cultural property and kept in the sanctuary; public viewing is not assured.",
+          "ko": "1838년에 주조한 신경으로 아다치구 등록 유형문화재이며 본전 내부에 전해져 상시 관람은 보장되지 않는다."
+        },
+        "sourceType": "official",
+        "sourceUrl": "https://www.adachikanko.net/spot/id-065"
+      },
+      {
+        "name": "千住宿と北斎",
+        "name_i18n": {
+          "ja": "千住宿と北斎",
+          "zh": "千住宿与北斋",
+          "en": "Senju post town and Hokusai",
+          "ko": "센주 숙장과 호쿠사이"
+        },
+        "desc": "足立区立郷土博物館は、葛飾北斎の富嶽三十六景「隅田川関屋の里」と神社南側の旧高札場周辺との関係を紹介している。",
+        "desc_i18n": {
+          "ja": "足立区立郷土博物館は、葛飾北斎の富嶽三十六景「隅田川関屋の里」と神社南側の旧高札場周辺との関係を紹介している。",
+          "zh": "足立区立乡土博物馆介绍了葛饰北斋《富岳三十六景》中的《隅田川关屋之里》与神社南侧旧高札场周边的关系。",
+          "en": "Adachi's local history museum relates Hokusai's Sumida River at Sekiya print to the former public notice-board area south of the shrine.",
+          "ko": "아다치구 향토박물관은 호쿠사이의 후가쿠 36경 중 스미다강 세키야 그림과 신사 남쪽 옛 고사쓰바 주변의 관계를 소개한다."
+        },
+        "sourceType": "official",
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/hakubutsukan/2017hugakusannjyuurokkei.html"
+      }
+    ],
+    "tourismType": "spot",
+    "image": "../images/観光地/仲町氷川神社.jpg"
+  }
+}
