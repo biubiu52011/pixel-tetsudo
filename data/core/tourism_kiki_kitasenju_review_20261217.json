@@ -322,5 +322,37 @@
         }
       }
     ]
+  },
+  "imageRecheck": {
+    "date": "2026-12-17",
+    "scope": "KiKi food photographs only; not a request to change the menu, venue, or global image policy.",
+    "status": "candidate_only",
+    "candidates": [
+      {
+        "item": "KiKiパフェ",
+        "sourceUrl": "https://note.com/kiki_co/n/n5e370c837976",
+        "imageUrl": "https://assets.st-note.com/img/1758203597-tYCIESTbFo0W6RHy1MakpG3j.jpg",
+        "publisher": "KiKi Inc.",
+        "identity": "visual match to signature parfait; branded flag, monaka wafer, ice cream, shiratama and jelly",
+        "reusePermission": "unverified"
+      },
+      {
+        "item": "炙りたて最中 いちじくバター",
+        "sourceUrl": "https://otonano-shumatsu.com/articles/467288",
+        "publisher": "おとなの週末",
+        "identity": "named dish in editorial coverage; fig, butter and bean paste in monaka wafer",
+        "reusePermission": "unverified"
+      },
+      {
+        "item": "KiKiセット",
+        "sourceUrl": "https://san-tatsu.jp/articles/411883/",
+        "imageUrl": "https://san-tatsu.jp/assets/uploads/2025/05/15004028/1747237226-5d790f0cbd242fccad6783a531a05b63.jpg",
+        "publisher": "散歩の達人",
+        "identity": "historical photographed tea and parfait set; confirm current set contents before matching",
+        "reusePermission": "unverified"
+      }
+    ],
+    "unmatched": "Other current menu items do not yet have individually verified photographs in this check.",
+    "publication": "No image bytes copied, no live menu image fields changed. The later global food-media withdrawal and regression test prohibit publication; confirm rights and any scoped policy change before activation."
   }
 }
