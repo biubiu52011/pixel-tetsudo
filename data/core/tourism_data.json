@@ -2596,32 +2596,32 @@
         35.735041,
         139.80003
       ],
-      "dist": "2 min walk",
-      "desc": "南千住駅近くの日常型ショッピングセンター。食品、衣料品、生活雑貨、飲食店やクリニックが揃う。",
+      "dist": "JR・東京メトロ・TX南千住駅から徒歩約4分（公式案内）",
+      "desc": "LaLaテラス南千住は、東京都荒川区南千住に位置する地域密着型の商業施設である。南千住地区の再開発に伴い、三井不動産が開発した「三井ライフスタイルパーク」の第3号施設として、2004年4月8日に開業した。\n\n地上2階建ての施設は、開放的な広場と屋外通路を中心に構成されている。スーパーマーケットを核に、衣料品、生活雑貨、飲食店、医療機関などが集まり、日常生活に必要な買い物やサービスを提供している。\n\nJR常磐線、東京メトロ日比谷線、つくばエクスプレスが乗り入れる南千住駅から徒歩約4分の場所にあり、駅周辺の住宅地と一体となった生活拠点として機能している。",
       "tags": [
         "all",
         "mall"
       ],
       "image": "../images/観光地/LaLa Terrace 南千住.jpg",
-      "hours": "10:00～21:00（店舗により異なる）",
+      "hours": "ショップ・サービス 10:00～20:00／リブレ京成 平日10:00～23:00、土日祝10:00～22:00／飲食・一部店舗は異なる（休館日不定）",
       "fee": "無料",
       "name_i18n": {
-        "ja": "LaLa Terrace 南千住",
+        "ja": "LaLaテラス南千住",
         "zh": "LaLa Terrace 南千住",
         "en": "LaLa Terrace Minami-Senju",
-        "ko": "라라 테라스 미나미센쥬"
+        "ko": "라라 테라스 미나미센주"
       },
       "desc_i18n": {
-        "ja": "南千住駅近くの日常型ショッピングセンター。食品、衣料品、生活雑貨、飲食店やクリニックが揃う。",
-        "zh": "南千住站附近的日常购物中心，汇集食品、服饰、生活杂货、餐饮及诊所。",
-        "en": "A neighbourhood shopping centre near Minami-Senju Station, with groceries, apparel, household goods, dining and clinics.",
-        "ko": "미나미센쥬역 근처의 생활형 쇼핑센터로 식품·의류·생활잡화·식당·의원이 모여 있다."
+        "ja": "LaLaテラス南千住は、東京都荒川区南千住に位置する地域密着型の商業施設である。南千住地区の再開発に伴い、三井不動産が開発した「三井ライフスタイルパーク」の第3号施設として、2004年4月8日に開業した。\n\n地上2階建ての施設は、開放的な広場と屋外通路を中心に構成されている。スーパーマーケットを核に、衣料品、生活雑貨、飲食店、医療機関などが集まり、日常生活に必要な買い物やサービスを提供している。\n\nJR常磐線、東京メトロ日比谷線、つくばエクスプレスが乗り入れる南千住駅から徒歩約4分の場所にあり、駅周辺の住宅地と一体となった生活拠点として機能している。",
+        "zh": "LaLa Terrace 南千住是位于东京都荒川区南千住的社区型商业设施。作为南千住地区再开发的一部分，由三井不动产开发，是“三井生活方式购物公园”的第三个项目，于2004年4月8日开业。\n\n设施地上两层，以开放式广场和室外通道为中心布局。以超市为核心，汇集服饰、生活杂货、餐饮及医疗机构等，为周边居民提供日常购物和生活服务。\n\n距JR常磐线、东京Metro日比谷线及筑波快线交汇的南千住站步行约4分钟，是与车站周边住宅区相结合的地区生活服务中心。",
+        "en": "LaLa Terrace Minami-Senju is a neighbourhood shopping centre in Minami-Senju, Arakawa, Tokyo. Developed by Mitsui Fudosan as part of the area's redevelopment, it opened on April 8, 2004, as the third Mitsui Lifestyle Park project.\n\nThe two-storey complex is arranged around an open plaza and outdoor walkways. Anchored by a supermarket, it combines fashion, everyday goods, dining and medical services to meet local daily needs.\n\nLocated about four minutes on foot from Minami-Senju Station, served by the JR Joban Line, Tokyo Metro Hibiya Line and Tsukuba Express, it functions as a local service hub integrated with the surrounding residential district.",
+        "ko": "라라 테라스 미나미센주는 도쿄도 아라카와구 미나미센주에 위치한 지역 밀착형 상업시설이다. 미나미센주 지역 재개발의 일환으로 미쓰이부동산이 개발한 미쓰이 라이프스타일 파크의 세 번째 시설로 2004년 4월 8일에 개장했다.\n\n지상 2층 규모의 시설은 개방형 광장과 야외 통로를 중심으로 구성되어 있다. 슈퍼마켓을 중심으로 의류, 생활잡화, 식당, 의료기관 등이 모여 일상적인 쇼핑과 생활 서비스를 제공한다.\n\nJR 조반선, 도쿄메트로 히비야선, 쓰쿠바 익스프레스가 지나는 미나미센주역에서 도보 약 4분 거리에 있으며 역 주변 주거지역과 연계된 생활 거점 역할을 한다."
       },
       "hours_i18n": {
-        "ja": "10:00～21:00（店舗により異なる）",
-        "zh": "10:00～21:00（因店铺而异）",
-        "en": "10:00～21:00（Varies by store）",
-        "ko": "10:00～21:00（점포마다 상이）"
+        "ja": "ショップ・サービス 10:00～20:00／リブレ京成 平日10:00～23:00、土日祝10:00～22:00／飲食・一部店舗は異なる（休館日不定）",
+        "zh": "购物及服务 10:00～20:00；Libre京成 平日10:00～23:00、周末及节假日10:00～22:00；餐饮及部分商户时间不同（休馆日不定）",
+        "en": "Shops/services 10:00–20:00; Libre Keisei weekdays 10:00–23:00, weekends/public holidays 10:00–22:00; dining and some shops vary (irregular closure days)",
+        "ko": "쇼핑·서비스 10:00~20:00／리브레 게이세이 평일 10:00~23:00, 주말·공휴일 10:00~22:00／식당 및 일부 점포는 상이(휴관일 부정기)"
       },
       "fee_i18n": {
         "ja": "無料",
