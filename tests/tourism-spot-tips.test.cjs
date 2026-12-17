@@ -655,3 +655,24 @@ test('島氷川神社：四语资料与未确认境内边界',()=>{
   assert.ok(spot.highlights.some(h=>h.name==='煉瓦造稲荷神社'));
   for(const l of ['ja','zh','en','ko']){assert.ok(spot.desc_i18n[l]);assert.equal(spot.tips_i18n[l].length,4);}
 });
+
+test('金蔵寺：四语两段介绍、两座供养塔与参观指南',()=>{
+ const spot=JSON.parse(read('data/core/tourism_data.json')).spots.find(s=>s.name==='金蔵寺');
+ const audit=JSON.parse(read('data/core/tourism_konzoji_review_20261218.json'));
+ assert.deepEqual(spot,audit.after);
+ assert.equal(spot.image,audit.before.image);
+ assert.equal(spot.imageSource,audit.before.imageSource);
+ assert.deepEqual(spot.coord,[35.748833,139.803778]);
+ assert.equal(spot.highlights.length,3);
+ assert.equal(spot.tips.length,4);
+ for(const l of ['ja','zh','en','ko']){
+  assert.equal(spot.desc_i18n[l].split('\n\n').length,2);
+  assert.match(spot.desc_i18n[l],/1837/);
+  assert.doesNotMatch(spot.desc_i18n[l],/1838|1839/);
+  assert.equal(spot.tips_i18n[l].length,4);
+  assert.ok(spot.highlights.every(h=>h.name_i18n[l]&&h.desc_i18n[l]&&h.sourceUrl));
+  const {C,render}=setup(l);
+  assert.equal(C.getSpotType(spot),'spot');
+  assert.equal((render(spot).match(/class="guide-row"/g)||[]).length,7);
+ }
+});

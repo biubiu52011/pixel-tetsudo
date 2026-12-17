@@ -1,0 +1,230 @@
+{
+  "date": "2026-12-18",
+  "name": "金蔵寺",
+  "sources": [
+    "https://www.adachikanko.net/spot/id-050",
+    "https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-senju.html",
+    "https://tesshow.jp/adachi/temple_senju_kinzo.html",
+    "https://www.wikidata.org/wiki/Q97204655",
+    "https://commons.wikimedia.org/wiki/File:足立区千住金蔵寺.png"
+  ],
+  "notes": [
+    "观光协会明确地址千住2-63及西口徒歩5分；区史迹地图标2-65，保留寺院地址。",
+    "观光协会记天保10年（1839），旧教育委员会说明牌转载记天保9年（1838）；正文只记确定的1837年饥荒，不断言造塔年。",
+    "Wikidata同名寺院点为参考代表点，不是门址或法定边界。",
+    "原主图保留原文件及CC0来源记录，未复核本地像素与原图；不新增无许可图片。开放时间、御朱印及收费未取得明确现行公告，采用待确认表述。"
+  ],
+  "before": {
+    "name": "金蔵寺",
+    "coord": [
+      35.7487,
+      139.80373
+    ],
+    "dist": "2 min walk",
+    "desc": "1335年の創建と伝わる千住宿の真言宗豊山派寺院。本尊は閻魔大王で、宿場で暮らした人々や天保の飢饉の犠牲者を供養する石塔が残る。",
+    "tags": [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "image": "../images/観光地/金蔵寺.jpg",
+    "imageSource": "Cheer up u, CC0 1.0: https://commons.wikimedia.org/wiki/File:足立区千住金蔵寺.png",
+    "bestTime": "日中",
+    "hours": "参拝自由（境内）",
+    "fee": "無料",
+    "tips": [
+      "境内入口の左手に千住遊女供養塔があり、宿場の旅籠で働いた女性たちを追悼している。",
+      "1837年の飢饉の死者を弔う無縁塔は1839年に建立された。二つの石塔はいずれも区登録有形文化財。"
+    ],
+    "name_i18n": {
+      "ja": "金蔵寺",
+      "zh": "金藏寺",
+      "en": "Konzo-ji Temple",
+      "ko": "곤조지"
+    },
+    "desc_i18n": {
+      "ja": "1335年の創建と伝わる千住宿の真言宗豊山派寺院。本尊は閻魔大王で、宿場で暮らした人々や天保の飢饉の犠牲者を供養する石塔が残る。",
+      "zh": "相传创建于1335年，是千住宿的真言宗丰山派寺院，主尊为阎魔大王。境内保留纪念昔日驿站居民及天保饥荒死难者的供养石塔。",
+      "en": "Traditionally founded in 1335, this Shingon Buzan temple in the former Senju post town enshrines Enma. Stone memorials preserve the memory of local residents and victims of the Tenpo famine.",
+      "ko": "1335년에 창건되었다고 전해지는 센주 숙장의 진언종 부잔파 사찰이다. 본존은 염마대왕이며 옛 숙장 주민과 덴포 기근 희생자를 추모하는 석탑이 남아 있다."
+    },
+    "hours_i18n": {
+      "ja": "参拝自由（境内）",
+      "zh": "院内自由参拜",
+      "en": "Free to worship (within the grounds)",
+      "ko": "경내 자유 참배"
+    },
+    "fee_i18n": {
+      "ja": "無料",
+      "zh": "免费",
+      "en": "Free",
+      "ko": "무료"
+    },
+    "bestTime_i18n": {
+      "ja": "日中",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "境内入口の左手に千住遊女供養塔があり、宿場の旅籠で働いた女性たちを追悼している。",
+        "1837年の飢饉の死者を弔う無縁塔は1839年に建立された。二つの石塔はいずれも区登録有形文化財。"
+      ],
+      "zh": [
+        "入口左侧的千住游女供养塔用于追悼曾在驿站旅宿工作的女性。",
+        "无缘塔建于1839年，追悼1837年饥荒的死难者；两座石塔均为区登记有形文化财。"
+      ],
+      "en": [
+        "The memorial to women who worked in Senju's inns stands to the left of the entrance.",
+        "The Muento memorial was erected in 1839 for victims of the 1837 famine. Both monuments are registered ward cultural properties."
+      ],
+      "ko": [
+        "입구 왼편에는 센주의 여관에서 일했던 여성들을 추모하는 공양탑이 있다.",
+        "1837년 기근 희생자를 추모하는 무연탑은 1839년에 세워졌다. 두 석탑 모두 구 등록 유형문화재다."
+      ]
+    },
+    "address": "東京都足立区千住2-63"
+  },
+  "after": {
+    "name": "金蔵寺",
+    "coord": [
+      35.748833,
+      139.803778
+    ],
+    "dist": "北千住駅西口から徒歩約5分",
+    "desc": "金蔵寺は北千住駅西口の商店街に近い真言宗豊山派の寺院で、氷川山地蔵院と号する。1335年（建武2年）の創建と伝わり、本尊には閻魔大王を祀る。荒川辺八十八ヶ所の第46番、荒綾八十八ヶ所の第84番札所でもある。\n\n山門を入った左手には、千住宿の飯盛旅籠で働き亡くなった女性たちを弔う千住遊女供養塔と、1837年の天保の飢饉で亡くなった人々を悼む天保餓死者供養塔が並ぶ。碑文は千住で828人が亡くなったと伝える。二基は足立区の登録有形文化財で、宿場町の繁栄の陰にあった人々の暮らしと地域の救済・供養の歴史を今に伝えている。",
+    "tags": [
+      "all",
+      "shrine",
+      "history"
+    ],
+    "image": "../images/観光地/金蔵寺.jpg",
+    "imageSource": "Cheer up u, CC0 1.0: https://commons.wikimedia.org/wiki/File:足立区千住金蔵寺.png",
+    "bestTime": "日中",
+    "hours": "参拝時間は現地で確認",
+    "fee": "境内参拝の料金情報なし",
+    "tips": [
+      "北千住駅西口から徒歩約5分。山門から境内へ入る。",
+      "二基の供養塔は山門を入って左手に並ぶ。石塔や墓所に触れず静かに見学する。",
+      "法要や墓参を優先し、立入制限や撮影の案内に従う。",
+      "本堂内の拝観・御朱印の対応は事前に寺院へ確認する。"
+    ],
+    "name_i18n": {
+      "ja": "金蔵寺",
+      "zh": "金藏寺",
+      "en": "Konzo-ji Temple",
+      "ko": "곤조지"
+    },
+    "desc_i18n": {
+      "ja": "金蔵寺は北千住駅西口の商店街に近い真言宗豊山派の寺院で、氷川山地蔵院と号する。1335年（建武2年）の創建と伝わり、本尊には閻魔大王を祀る。荒川辺八十八ヶ所の第46番、荒綾八十八ヶ所の第84番札所でもある。\n\n山門を入った左手には、千住宿の飯盛旅籠で働き亡くなった女性たちを弔う千住遊女供養塔と、1837年の天保の飢饉で亡くなった人々を悼む天保餓死者供養塔が並ぶ。碑文は千住で828人が亡くなったと伝える。二基は足立区の登録有形文化財で、宿場町の繁栄の陰にあった人々の暮らしと地域の救済・供養の歴史を今に伝えている。",
+      "zh": "金藏寺位于北千住站西口商业街附近，属于真言宗丰山派，山号冰川山、院号地藏院。相传创建于1335年（建武二年），主尊为阎魔大王，亦为荒川边八十八处灵场第46号及荒绫八十八处灵场第84号札所。\n\n进入山门后左侧并列着千住游女供养塔与天保饥荒死难者供养塔，分别纪念在千住宿旅店中工作的亡故女性及1837年天保饥荒的死难者。据碑文记载，当时千住共有828人死亡。两座石塔均为足立区登记有形文化财，见证了昔日宿场町繁荣背后普通人的生活，以及地方社会救济与追悼的历史。",
+      "en": "Konzo-ji, a Shingon Buzan temple near the shopping streets west of Kita-Senju Station, bears the formal name Hikawazan Jizoin. Traditionally founded in 1335, it enshrines Enma, the Buddhist judge of the dead, and is stop 46 on the Arakawabe and stop 84 on the Araya eighty-eight-site pilgrimage circuits.\n\nJust inside the gate stand two stone memorials: one for deceased women who worked in the inns of Senju, and another for victims of the Tenpo famine of 1837. The inscription records 828 deaths in Senju. Both are registered tangible cultural properties of Adachi Ward, preserving the history of ordinary lives, local relief and remembrance behind the prosperity of the old post town.",
+      "ko": "곤조지는 기타센주역 서쪽 출구 상점가 인근의 진언종 부잔파 사찰로, 히카와산 지조인이라고 한다. 1335년(겐무 2년)에 창건되었다고 전하며 본존은 염마대왕이다. 아라카와베 팔십팔개소 제46번과 아라야 팔십팔개소 제84번 순례지이기도 하다.\n\n산문 왼쪽에는 센주 숙장의 여관에서 일하다 세상을 떠난 여성들을 기리는 공양탑과 1837년 덴포 기근 희생자를 추모하는 공양탑이 나란히 있다. 비문에는 센주에서 828명이 사망했다고 기록되어 있다. 두 석탑은 아다치구 등록 유형문화재로, 옛 역참 마을의 번영 이면에 있던 사람들의 삶과 지역 사회의 구호 및 추모 역사를 전한다。"
+    },
+    "hours_i18n": {
+      "ja": "参拝時間は現地で確認",
+      "zh": "参拜时间请在现场确认",
+      "en": "Confirm visiting hours on site",
+      "ko": "참배 시간은 현장에서 확인"
+    },
+    "fee_i18n": {
+      "ja": "境内参拝の料金情報なし",
+      "zh": "暂无院内参拜收费信息",
+      "en": "No published admission fee for the grounds",
+      "ko": "경내 참배 요금 정보 없음"
+    },
+    "bestTime_i18n": {
+      "ja": "日中",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "北千住駅西口から徒歩約5分。山門から境内へ入る。",
+        "二基の供養塔は山門を入って左手に並ぶ。石塔や墓所に触れず静かに見学する。",
+        "法要や墓参を優先し、立入制限や撮影の案内に従う。",
+        "本堂内の拝観・御朱印の対応は事前に寺院へ確認する。"
+      ],
+      "zh": [
+        "北千住站西口步行约5分钟，从山门进入院内。",
+        "两座供养塔并列于山门内左侧，请安静参观，不触碰石塔或墓地。",
+        "优先尊重法事和扫墓活动，遵守现场出入及拍摄规定。",
+        "殿内参观及御朱印授予情况请提前向寺院确认。"
+      ],
+      "en": [
+        "About five minutes on foot from Kita-Senju Station's west exit; enter through the temple gate.",
+        "The two memorials stand to the left inside the gate. Observe quietly without touching monuments or graves.",
+        "Give priority to services and grave visitors; follow access and photography notices.",
+        "Check with the temple in advance about hall access and goshuin seals."
+      ],
+      "ko": [
+        "기타센주역 서쪽 출구에서 도보 약 5분이며 산문으로 들어간다.",
+        "두 공양탑은 산문 안 왼쪽에 있으며 석탑과 묘소를 만지지 않고 조용히 관람한다.",
+        "법회와 성묘객을 우선 배려하며 출입 및 촬영 안내를 따른다.",
+        "법당 관람 및 고슈인 제공 여부는 사전에 사찰에 확인한다."
+      ]
+    },
+    "address": "東京都足立区千住2-63",
+    "highlights": [
+      {
+        "name": "千住遊女供養塔",
+        "name_i18n": {
+          "ja": "千住遊女供養塔",
+          "zh": "千住游女供养塔",
+          "en": "Senju women's memorial",
+          "ko": "센주 유녀 공양탑"
+        },
+        "desc": "飯盛旅籠で働き亡くなった女性たちの戒名を刻む石塔。楼主や宿場の人々による供養の歴史を伝える。",
+        "desc_i18n": {
+          "ja": "飯盛旅籠で働き亡くなった女性たちの戒名を刻む石塔。楼主や宿場の人々による供養の歴史を伝える。",
+          "zh": "刻有亡故旅店女性法名的石塔，记录店主及当地居民为其追悼的历史。",
+          "en": "A stone monument inscribed with the posthumous names of women who died while working in the inns, commemorated by local residents and inn owners.",
+          "ko": "여관에서 일하다 세상을 떠난 여성들의 계명을 새긴 석탑으로, 여관 주인과 주민들의 추모 역사를 전한다."
+        },
+        "sourceUrl": "https://www.adachikanko.net/spot/id-050",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-18"
+      },
+      {
+        "name": "天保餓死者供養塔（無縁塔）",
+        "name_i18n": {
+          "ja": "天保餓死者供養塔（無縁塔）",
+          "zh": "天保饥荒死难者供养塔（无缘塔）",
+          "en": "Tenpo famine memorial",
+          "ko": "덴포 기근 희생자 공양탑(무연탑)"
+        },
+        "desc": "1837年の飢饉の犠牲者を弔う石塔。千住の救済活動と死者の記録が刻まれている。",
+        "desc_i18n": {
+          "ja": "1837年の飢饉の犠牲者を弔う石塔。千住の救済活動と死者の記録が刻まれている。",
+          "zh": "纪念1837年饥荒死难者，碑文记载千住的救济活动及死亡情况。",
+          "en": "A memorial to the victims of the 1837 famine, recording local relief efforts and deaths in Senju.",
+          "ko": "1837년 기근 희생자들을 기리는 석탑으로 센주의 구호 활동과 사망 기록을 담고 있다."
+        },
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/hakubutsukan/chiikibunka/hakubutsukan/manabu-senju.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-18"
+      },
+      {
+        "name": "閻魔大王（本尊）",
+        "name_i18n": {
+          "ja": "閻魔大王（本尊）",
+          "zh": "阎魔大王（主尊）",
+          "en": "Enma (principal deity)",
+          "ko": "염마대왕(본존)"
+        },
+        "desc": "金蔵寺の本尊。堂内の拝観や公開状況は寺院で確認する。",
+        "desc_i18n": {
+          "ja": "金蔵寺の本尊。堂内の拝観や公開状況は寺院で確認する。",
+          "zh": "金藏寺主尊，殿内参观及公开情况需向寺院确认。",
+          "en": "The temple's principal deity; confirm access and viewing arrangements with the temple.",
+          "ko": "곤조지의 본존으로, 법당 관람과 공개 여부는 사찰에 확인한다."
+        },
+        "sourceUrl": "https://www.adachikanko.net/spot/id-050",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-18"
+      }
+    ]
+  }
+}
