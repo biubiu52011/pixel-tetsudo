@@ -757,7 +757,14 @@ test('商场、公园、座禅标签与永久停业删除规则', () => {
     assert.equal(getType(find(name)),kind,name);
   }
   const archive=JSON.parse(read('data/core/tourism_permanent_closure_archive.json'));
-  assert.equal(archive.records.length,12);
+  assert.equal(archive.records.length,13);
+  const ukulele=archive.records.find(r=>r.name==='ウクレレ・マニア');
+  assert.equal(ukulele.closedAt,'2025-11-30');
+  assert.equal(ukulele.sourceType,'operator_permanent_closure_notice');
+  assert.equal(ukulele.record.address,'東京都豊島区池袋4-29-2');
+  assert.deepEqual(ukulele.historicalNoteIndices,[202,203]);
+  assert.ok(!data.spots.some(s=>s.name===ukulele.name));
+  assert.ok(!(data.relocatedDetails||[]).some(s=>s.name===ukulele.name));
   const chura=archive.records.find(r=>r.name==='chura＊chura');
   assert.equal(chura.closedAt,'2024-11-23');
   assert.equal(chura.replacementEvidence.openedAt,'2025-02-17');

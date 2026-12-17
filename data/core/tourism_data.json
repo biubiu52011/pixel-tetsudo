@@ -29432,48 +29432,6 @@
       ]
     },
     {
-      "name": "ウクレレ・マニア",
-      "coord": [
-        35.738248,
-        139.711041
-      ],
-      "dist": "池袋駅より徒歩10分",
-      "desc": "池袋のウクレレ専門店。世界中から集めたビンテージや珍しい形のウクレレが並び、卸直営で比較的リーズナブル。試し弾きも自由。",
-      "tags": [
-        "all",
-        "shopping",
-        "play"
-      ],
-      "image": "../images/観光地/ウクレレ・マニア.jpg",
-      "hours": "13:00～19:00／水曜休み",
-      "fee": "買い物は実費",
-      "name_i18n": {
-        "ja": "ウクレレ・マニア",
-        "zh": "Ukulele Mania",
-        "en": "Ukulele Mania",
-        "ko": "우쿨렐레 매니아"
-      },
-      "desc_i18n": {
-        "ja": "池袋のウクレレ専門店。世界中から集めたビンテージや珍しい形のウクレレが並び、卸直営で比較的リーズナブル。試し弾きも自由。",
-        "zh": "池袋的尤克里里专门店。汇集全球复古与稀有造型尤克里里，批发直营价格亲民，可自由试弹。",
-        "en": "A ukulele specialist in Ikebukuro; vintage and unusual models from around the world, priced wholesale-direct, with free test-playing.",
-        "ko": "이케부쿠로의 우쿨렐레 전문점. 전 세계에서 모은 빈티지·희귀 모델, 도매 직영으로 비교적 저렴, 자유 시연."
-      },
-      "hours_i18n": {
-        "ja": "13:00～19:00／水曜休み",
-        "zh": "13:00~19:00／周三休",
-        "en": "13:00-19:00 / closed Wed",
-        "ko": "13:00-19:00 / 수요일 휴무"
-      },
-      "fee_i18n": {
-        "ja": "買い物は実費",
-        "zh": "餐饮费用自理",
-        "en": "Food & drinks at your own expense",
-        "ko": "식음료는 실비"
-      },
-      "address": "東京都豊島区池袋4-29-2"
-    },
-    {
       "name": "久米繊維工業ファクトリーショップ",
       "coord": [
         35.701081,
