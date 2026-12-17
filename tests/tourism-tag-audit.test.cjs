@@ -757,7 +757,15 @@ test('商场、公园、座禅标签与永久停业删除规则', () => {
     assert.equal(getType(find(name)),kind,name);
   }
   const archive=JSON.parse(read('data/core/tourism_permanent_closure_archive.json'));
-  assert.equal(archive.records.length,13);
+  assert.equal(archive.records.length,14);
+  const shigetsuen=archive.records.find(r=>r.name==='思月園');
+  assert.equal(shigetsuen.closedAt,'2021-09');
+  assert.equal(shigetsuen.closureSale.through,'2021-09-05');
+  assert.equal(shigetsuen.corporateClosure.date,'2022-06-07');
+  assert.equal(shigetsuen.record.address,'東京都北区赤羽1-33-6');
+  assert.deepEqual(shigetsuen.historicalNoteIndices,[400,401,402]);
+  assert.ok(!data.spots.some(s=>s.name===shigetsuen.name));
+  assert.ok(!(data.relocatedDetails||[]).some(s=>s.name===shigetsuen.name));
   const ukulele=archive.records.find(r=>r.name==='ウクレレ・マニア');
   assert.equal(ukulele.closedAt,'2025-11-30');
   assert.equal(ukulele.sourceType,'operator_permanent_closure_notice');
