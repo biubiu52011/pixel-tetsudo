@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-18",
+  "base": "eb4353cd7864b27fbab2e36cab3979ce81a785b4",
+  "rule": "现役推荐商品仅允许小写 .jpg、.png；历史 WebP、SVG 原字节移入不发布归档，未转码、不自动恢复。",
+  "removed": [
+    {
+      "name": "M’amour（マムール）",
+      "item": "ヴェルサイユローズゴブレット",
+      "cover": "../images/観光地/recommend-illustrations/mamour-french-glassware.svg",
+      "coverRole": "illustration"
+    },
+    {
+      "name": "M’amour（マムール）",
+      "item": "ビストロワイングラス",
+      "cover": "../images/観光地/recommend-illustrations/mamour-tableware.svg",
+      "coverRole": "illustration"
+    },
+    {
+      "name": "M’amour（マムール）",
+      "item": "フルールドリス カトラリー（ケーキフォーク・ティースプーン）",
+      "cover": "../images/観光地/recommend-illustrations/mamour-appointment.svg",
+      "coverRole": "illustration"
+    }
+  ],
+  "archived": [
+    {
+      "old": "images/料理/めぐろ三ツ星食堂_90_お正油オムライス.webp",
+      "new": "docs/audits/retired-tourism/recommendation-format-20261218/料理/めぐろ三ツ星食堂_90_お正油オムライス.webp",
+      "sha": "d98a25c6670442d312eaf682eb657f8be033fc3a"
+    },
+    {
+      "old": "images/料理/めぐろ三ツ星食堂_91_オムエビカレー.webp",
+      "new": "docs/audits/retired-tourism/recommendation-format-20261218/料理/めぐろ三ツ星食堂_91_オムエビカレー.webp",
+      "sha": "9fdbabf5567da8511700af2757da914bd03bd39d"
+    },
+    {
+      "old": "images/料理/北千住fuji_90_千住fuji盛り（前菜6種）.webp",
+      "new": "docs/audits/retired-tourism/recommendation-format-20261218/料理/北千住fuji_90_千住fuji盛り（前菜6種）.webp",
+      "sha": "fcf6afcea1c3ef757db714a98860773777ac4f85"
+    },
+    {
+      "old": "images/料理/北千住fuji_91_炭焼！宮崎地鶏骨付きモモ焼き.webp",
+      "new": "docs/audits/retired-tourism/recommendation-format-20261218/料理/北千住fuji_91_炭焼！宮崎地鶏骨付きモモ焼き.webp",
+      "sha": "42db82d73a7cc6003a1b9aac1f1ec32472106c1e"
+    },
+    {
+      "old": "images/観光地/recommend-illustrations/README.md",
+      "new": "docs/audits/retired-tourism/recommendation-format-20261218/recommend-illustrations/README.md",
+      "sha": "ce055b81b497de3d37a486123936659780053372"
+    },
+    {
+      "old": "images/観光地/recommend-illustrations/lessentielle-aroma-cake.svg",
+      "new": "docs/audits/retired-tourism/recommendation-format-20261218/recommend-illustrations/lessentielle-aroma-cake.svg",
+      "sha": "e78d701696c74ac1e9799dfe7d4ff845af65d835"
+    },
+    {
+      "old": "images/観光地/recommend-illustrations/lessentielle-pastry-selection.svg",
+      "new": "docs/audits/retired-tourism/recommendation-format-20261218/recommend-illustrations/lessentielle-pastry-selection.svg",
+      "sha": "b4e988d86635e66f32a02040e62284adc782f130"
+    },
+    {
+      "old": "images/観光地/recommend-illustrations/lessentielle-spice-cake.svg",
+      "new": "docs/audits/retired-tourism/recommendation-format-20261218/recommend-illustrations/lessentielle-spice-cake.svg",
+      "sha": "b85f249f415b4969aca7b268e33aa795ff44ca7f"
+    },
+    {
+      "old": "images/観光地/recommend-illustrations/mamour-appointment.svg",
+      "new": "docs/audits/retired-tourism/recommendation-format-20261218/recommend-illustrations/mamour-appointment.svg",
+      "sha": "0b524e5bf84762452a1aa2442b4c83364dff9f9d"
+    },
+    {
+      "old": "images/観光地/recommend-illustrations/mamour-french-glassware.svg",
+      "new": "docs/audits/retired-tourism/recommendation-format-20261218/recommend-illustrations/mamour-french-glassware.svg",
+      "sha": "be4ec70f5eb7d6cfcae627e1cfed8654decde53a"
+    },
+    {
+      "old": "images/観光地/recommend-illustrations/mamour-tableware.svg",
+      "new": "docs/audits/retired-tourism/recommendation-format-20261218/recommend-illustrations/mamour-tableware.svg",
+      "sha": "54a3303ce9df0bae440f62ede534e219f0d893f3"
+    },
+    {
+      "old": "images/観光地/recommend-illustrations/readin-books-and-writing.svg",
+      "new": "docs/audits/retired-tourism/recommendation-format-20261218/recommend-illustrations/readin-books-and-writing.svg",
+      "sha": "a9f0b59059e76e6852a1f69be34e60d52f494c2d"
+    },
+    {
+      "old": "images/観光地/recommend-illustrations/readin-daily-journal.svg",
+      "new": "docs/audits/retired-tourism/recommendation-format-20261218/recommend-illustrations/readin-daily-journal.svg",
+      "sha": "0cefe9d3aa38b916ae728a3de1d169ee09e7e4c2"
+    },
+    {
+      "old": "images/観光地/recommend-illustrations/readin-writing-workshop.svg",
+      "new": "docs/audits/retired-tourism/recommendation-format-20261218/recommend-illustrations/readin-writing-workshop.svg",
+      "sha": "2be34f4d2a77fe7cf57965ac4a3ae8d3bbfd1793"
+    }
+  ]
+}

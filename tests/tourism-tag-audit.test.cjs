@@ -16,6 +16,7 @@ function verifyTourismImageNames(spots, files) {
     const name = file.split('/').at(-1);
     assert.equal(name, clean(name), '图库文件名字符或空格不规范: ' + file);
     assert.match(name, /\.(?:jpg|jpeg|png|webp|svg)$/, '图库扩展名需小写: ' + file);
+    if (file.startsWith('images/料理/') || file.startsWith('images/観光地/recommend-illustrations/')) assert.match(name, /\.(?:jpg|png)$/, '推荐商品图片仅允许 JPG/PNG: ' + file);
     const key = file.normalize('NFC').toLowerCase();
     assert.ok(!seen.has(key), '图库跨平台文件名冲突: ' + file);
     seen.add(key);
@@ -34,6 +35,7 @@ function verifyTourismImageNames(spots, files) {
     for (const item of spot.menu || []) {
       for (const key of ['img', 'cover']) {
         const value = item[key];
+        if (value) assert.match(value, /\.(?:jpg|png)$/, '推荐商品图片仅允许 JPG/PNG: ' + value);
         if (!value?.startsWith('../images/料理/')) continue;
         const parts = value.match(/_(\d+)_(.+)(\.[^.\/]+)$/);
         assert.ok(parts, '菜品图片须保留原编号: ' + value);
@@ -49,12 +51,19 @@ test('观光图库命名规范及跨平台文件名冲突守卫', () => {
     for (const entry of fs.readdirSync(path.resolve(__dirname, '..', rel), { withFileTypes: true })) {
       const child = rel + '/' + entry.name;
       if (entry.isDirectory()) scan(child);
-      else if (entry.isFile() && /\.(?:jpg|jpeg|png|webp|svg)$/i.test(entry.name)) files.push(child);
+      else if (entry.isFile() && (child.startsWith('images/料理/') || child.startsWith('images/観光地/recommend-illustrations/') || /\.(?:jpg|jpeg|png|webp|svg)$/i.test(entry.name))) files.push(child);
     }
   };
   scan('images/観光地');
   scan('images/料理');
-  verifyTourismImageNames(data.spots, files);
+  verifyTourismImageNames([...data.spots, ...(data.relocatedDetails || [])], files);
+  for (const file of files.filter(f => f.startsWith('images/料理/') || f.startsWith('images/観光地/recommend-illustrations/'))) {
+    const bytes = fs.readFileSync(path.resolve(__dirname, '..', file));
+    if (file.endsWith('.jpg')) {
+      assert.equal(bytes.subarray(0, 2).toString('hex'), 'ffd8', file);
+      assert.equal(bytes.subarray(-2).toString('hex'), 'ffd9', file + ' JPEG 尾标缺失');
+    } else assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', file);
+  }
   assert.throws(() => verifyTourismImageNames([], ['images/観光地/A.jpg', 'images/観光地/a.jpg']), /文件名冲突/);
   assert.throws(() => verifyTourismImageNames([], ['images/観光地/A　B.jpg']), /字符或空格/);
   assert.throws(() => verifyTourismImageNames([], ['images/観光地/A.JPG']), /扩展名/);
@@ -62,7 +71,11 @@ test('观光图库命名规范及跨平台文件名冲突守卫', () => {
   assert.throws(() => verifyTourismImageNames([{name:'景点',highlights:[{name:'看点',image:'../images/観光地/看点.jpg'}]}], []), /看点命名/);
   assert.throws(() => verifyTourismImageNames([{name:'店铺',menu:[{item:'菜品',img:'../images/料理/店铺_3_旧名.jpg'}]}], []), /菜品命名/);
   assert.throws(() => verifyTourismImageNames([{name:'店铺',menu:[{item:'菜品',img:'../images/料理/店铺_菜品.jpg'}]}], []), /原编号/);
-  verifyTourismImageNames([{name:'A/B', image:'../images/観光地/A・B.jpg', menu:[{item:'商品',img:'../images/料理/A・B_90_商品.webp'}]}], ['images/観光地/A・B.jpg','images/料理/A・B_90_商品.webp']);
+  for (const ext of ['webp','svg','jpeg','gif']) {
+    assert.throws(() => verifyTourismImageNames([], ['images/料理/店铺_0_商品.' + ext]), /扩展名|仅允许 JPG\/PNG/);
+    assert.throws(() => verifyTourismImageNames([{name:'店铺',menu:[{item:'商品',cover:'../images/観光地/item.' + ext}]}], []), /仅允许 JPG\/PNG/);
+  }
+  verifyTourismImageNames([{name:'A/B', image:'../images/観光地/A・B.jpg', menu:[{item:'商品',img:'../images/料理/A・B_90_商品.png'}]}], ['images/観光地/A・B.jpg','images/料理/A・B_90_商品.png']);
 });
 
 test('观光图片引用存在，寺院照片与地点身份一致', () => {

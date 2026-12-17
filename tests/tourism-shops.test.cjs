@@ -188,6 +188,19 @@ test('recommendations and practical visit notes are separate and generated snaps
   let removedIllustrationCount = 0;
   let sourceBackedCount = 0;
   const withdrawal = JSON.parse(source('data/core/tourism_food_media_withdrawal_20261217.json'));
+  const formatReview = JSON.parse(source('data/core/tourism_recommendation_format_20261218.json'));
+  const formatArchives = new Map(formatReview.archived.map(entry => [entry.old, entry]));
+  for (const entry of formatArchives.values()) {
+    assert.ok(entry.new.startsWith('docs/audits/retired-tourism/'));
+    assert.ok(!fs.existsSync(path.resolve(__dirname, '..', entry.old)), entry.old);
+    const bytes = fs.readFileSync(path.resolve(__dirname, '..', entry.new));
+    assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'), entry.sha, entry.new);
+  }
+  for (const entry of formatReview.removed) {
+    const item = data.spots.find(s => s.name === entry.name).menu.find(m => m.item === entry.item);
+    assert.ok(item && !item.img && !item.cover && !item.coverRole && item.sourceUrl, entry.item);
+    assert.ok(formatArchives.has(entry.cover.replace(/^\.\.\//,'')), entry.cover);
+  }
   const withdrawn = new Map(withdrawal.records.flatMap(r => r.items.map(m => [JSON.stringify([r.name,m.item]),m])));
   const foodTags = new Set(['food','drink','cafe','restaurant','sweets','bakery','bar']);
   const intake = JSON.parse(source('data/core/tourism_kiki_kitasenju_review_20261217.json')).uploadedImageIntake;
@@ -281,11 +294,11 @@ test('recommendations and practical visit notes are separate and generated snaps
   const reviewedRecords = [...reconciliation.records,...subsequentReviews];
   const prior=countMedia(reviewedRecords.map(r=>r.before));
   const next=countMedia(reviewedRecords.map(r=>r.after));
-  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image - withdrawal.totals.items + restored.size,
+  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image - withdrawal.totals.items + restored.size - formatReview.removed.length,
     '历史图片基线及逐项归档变动一致');
   assert.equal(removedIllustrationCount, 4);
   assert.equal(removedIllustrations.size, 0);
-  assert.equal(textOnlyProductCount, 36 + next.text - prior.text + withdrawal.totals.items - restored.size, '无图推荐历史基线及已归档变动一致');
+  assert.equal(textOnlyProductCount, 36 + next.text - prior.text + withdrawal.totals.items - restored.size + formatReview.removed.length, '无图推荐历史基线及已归档变动一致');
   assert.equal(sourceBackedCount, 99 + next.official - prior.official, '官方来源历史基线及已归档变动一致');
   assert.equal(productPhotoCount, 73 + next.photo - prior.photo - withdrawal.totals.independentImages + restored.size, '独立菜品照片历史基线及已归档变动一致');
   const migration = JSON.parse(source('data/core/tourism_content_cleanup_batch04.json'));
@@ -321,7 +334,7 @@ test('recommendations and practical visit notes are separate and generated snaps
       const archive = reconciliation.records.find(r=>!r.after && r.name===c.name && r.archivedImage?.original===c.previous.cover)?.archivedImage;
       const original=c.previous.cover.replace(/^\.\.\//,'');
       const renamed=archive ? undefined : movedImages.get(original);
-      const rel=archive ? archive.path : renamed ? renamed.new : original;
+      const rel=archive ? archive.path : renamed ? renamed.new : formatArchives.get(original)?.new || original;
       const absolute=path.resolve(__dirname,'..',rel);
       assert.ok(fs.existsSync(absolute),c.name+' '+rel);
       if (archive) {
@@ -526,14 +539,14 @@ test('shop images cannot impersonate item photography and provenance is explicit
     name: 'Photo Audit', tags: ['food'],
     menu: [
       { item: 'Storefront fallback', cover: '../images/観光地/shop.jpg', coverRole: 'shop' },
-      { item: 'Original drawing', cover: '../images/illustration.svg', coverRole: 'illustration' },
+      { item: 'Original drawing', cover: '../images/illustration.png', coverRole: 'illustration' },
       { item: 'Unreviewed source', sourceUrl: 'https://example.com/menu' },
       { item: 'Reviewed menu', sourceUrl: 'https://example.com/verified', sourceType: 'official' },
     ],
   });
   assert.doesNotMatch(html, /dp-dish-badge/, 'never invent product imagery');
   assert.equal(html.includes('src="../images/観光地/shop.jpg"'), false);
-  assert.equal(html.includes('src="../images/illustration.svg"'), true);
+  assert.equal(html.includes('src="../images/illustration.png"'), true);
   assert.doesNotMatch(html, /dp-dish-source|example\.com\/(?:verified|menu)/);
   assert.match(html, /<article class="article-content article-content--shop">/);
   assert.match(html, /<section class="dp-card dp-menu"/);

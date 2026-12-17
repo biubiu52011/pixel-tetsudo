@@ -188,3 +188,7 @@ Edge、Pages、浏览器或设备状态。
 `train-number-png-ranges.js`、`train-runs/index.ts`、`trains-render.js` 和
 `train-position-estimator.js`。重构时应在现有门面后按职责逐个拆分，并覆盖消费者与回归。
 不得引入平行 v2 链或将规则移入页面代码。
+
+### 推荐商品图片格式验证
+
+现役推荐商品 `menu.img` / `menu.cover` 及推荐商品图库仅允许小写 `.jpg` 与 `.png`；扩展名须匹配实际编码，不允许仅改后缀。其他观光主图及站点图标不受此限制。历史不合规素材保持原 Blob、移入不发布的审计归档，不得自动恢复。 `tests/tourism-tag-audit.test.cjs` 检查引用、图库扩展名及 JPG/PNG 文件签名；`tests/tourism-shops.test.cjs` 检查撤图证据、归档 Blob 与现役引用。格式清理记录：`data/core/tourism_recommendation_format_20261218.json`。
