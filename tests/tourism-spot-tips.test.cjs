@@ -538,7 +538,22 @@ test('十条銀座商店街：四语营业信息及真实商店街指南',()=>{
   const feeChange=feeAudit.changes.find(x=>x.name===spot.name);
   assert.equal(feeChange.before.fee,audit.after.fee);
   assert.deepEqual(feeChange.before.fee_i18n,audit.after.fee_i18n);
-  assert.deepEqual(spot,{...audit.after,...feeChange.after});
+  // Historical audit snapshots are immutable; apply reviewed changes in order.
+  const initial={...audit.after,...feeChange.after};
+  const optimization=audit.followupIntroductionOptimization;
+  const expansion=audit.expandedIntroduction;
+  assert.deepEqual(Object.keys(optimization.after).sort(),['desc','desc_i18n','tips','tips_i18n']);
+  assert.deepEqual(Object.keys(expansion.after).sort(),['desc','desc_i18n']);
+  for(const key of Object.keys(optimization.after)) assert.deepEqual(optimization.before[key],initial[key]);
+  const optimized={...initial,...optimization.after};
+  for(const key of Object.keys(expansion.after)) assert.deepEqual(expansion.before[key],optimized[key]);
+  assert.deepEqual(spot,{...optimized,...expansion.after});
+  assert.equal(spot.desc,spot.desc_i18n.ja);
+  assert.deepEqual(spot.tips,spot.tips_i18n.ja);
+  for(const lang of ['ja','zh','en','ko']){
+    assert.equal(spot.desc_i18n[lang].split('\n\n').length,3);
+    assert.ok(spot.desc_i18n[lang].includes('1938'));
+  }
   for(const key of ['name','coord','image','tags','address','geometry','geometrySource','dist']) assert.deepEqual(spot[key],audit.before[key]);
   assert.equal(spot.hours,'営業時間・定休日は店舗ごとに異なる');
   assert.doesNotMatch(JSON.stringify(spot),/9:00|19:00|発祥|birthplace|发源地|발상지/);
