@@ -1,0 +1,326 @@
+{
+  "date": "2026-12-17",
+  "name": "KiKi北千住",
+  "sources": [
+    "https://ki-ki.jp/kikikitasenju",
+    "https://note.com/kiki_co/n/n9e06a66c3687",
+    "https://tabelog.com/tokyo/A1324/A132402/13259149/",
+    "https://tabelog.com/tokyo/A1324/A132402/13259149/dtlmenu/",
+    "https://tabelog.com/tokyo/A1324/A132402/13259149/dtlmenu/drink/",
+    "https://tabelog.com/tokyo/A1324/A132402/13259149/party/",
+    "https://nihoncha-inst.com/gourmet/store/4271/"
+  ],
+  "notes": [
+    "店家2026年10月更新营业时间及菜谱；2026年4月经营者公告确认事前预约。仅KiKiセット公布现价，旧价格归档。",
+    "保留与现行菜单匹配的两张明确标示AI参考图；另外两张历史参考图留存原文件，不再用于现行推荐。主图未完成视觉身份/版权复核，原引用保留。",
+    "数据采用统一景点列表，保留坐标及原URL契约；交通改为北千住站约7～8分钟，不修改车站入口或模板。"
+  ],
+  "before": {
+    "name": "KiKi北千住",
+    "coord": [
+      35.7442134,
+      139.8047161
+    ],
+    "dist": "JR常磐線ほか北千住駅西口から徒歩約7分",
+    "desc": "築90年の平屋をセルフリノベーションした日本茶喫茶の店。路地裏のアプローチに心躍らせながらお店へ到着したら、靴を脱いで店内へ。木の温もりがそうさせるのか、コンセプトでもある「素に戻る喫茶時間」が流れているのを実感します。心を落ち着かせてお茶を味わいたくなる空間です。提供するのはオリジナル日本茶「muica（むいか）」を使ったドリンク各種。茶葉は６種類。オーナー夫婦と、富士山麓で90年以上の歴史を持つ「富士山まる茂茶園」の5代目茶師とで共同開発した唯一無二のお茶です。ストレートのホットやアイス、炭酸で抽出したティーソーダ、たっぷりの茶葉で煮出したラテなど楽しみかたは様々。22時まで営業する日には日本茶をアレンジしたアルコール類も登場します。 日本茶とのペアリングも楽しいスイーツやフードも充実。スタッフに相談しながら、あれこれオーダーを悩むのも豊かな喫茶時間かもしれません。",
+    "tags": [
+      "all",
+      "cafe",
+      "food"
+    ],
+    "image": "../images/観光地/KiKi北千住.jpg",
+    "bestTime": "平日午後／週末夜",
+    "hours": "12:00～17:00（LO16:15）、土曜・日曜・祝日～22:00（LO21:15）",
+    "fee": "KIKIパフェ 950円〜 / くつろぎセット 1,500円",
+    "name_i18n": {
+      "ja": "KiKi北千住",
+      "zh": "KiKi北千住",
+      "en": "KiKi Kitasenju",
+      "ko": "키키 키타센주"
+    },
+    "desc_i18n": {
+      "ja": "築90年の平屋をセルフリノベーションした日本茶喫茶の店。路地裏のアプローチに心躍らせながらお店へ到着したら、靴を脱いで店内へ。木の温もりがそうさせるのか、コンセプトでもある「素に戻る喫茶時間」が流れているのを実感します。心を落ち着かせてお茶を味わいたくなる空間です。提供するのはオリジナル日本茶「muica（むいか）」を使ったドリンク各種。茶葉は６種類。オーナー夫婦と、富士山麓で90年以上の歴史を持つ「富士山まる茂茶園」の5代目茶師とで共同開発した唯一無二のお茶です。ストレートのホットやアイス、炭酸で抽出したティーソーダ、たっぷりの茶葉で煮出したラテなど楽しみかたは様々。22時まで営業する日には日本茶をアレンジしたアルコール類も登場します。 日本茶とのペアリングも楽しいスイーツやフードも充実。スタッフに相談しながら、あれこれオーダーを悩むのも豊かな喫茶時間かもしれません。",
+      "zh": "将建成90年的平房自行翻修改造的日本茶喫茶店。穿过小巷里的通道，心情雀跃地来到店前，脱鞋入内。或许是木头的温暖使然，能切实感受到概念中所说的\"回归本真的喫茶时光\"在缓缓流淌。这是个让人静下心来品味茶香的空间。提供的是用原创日本茶\"muica\"调制的各种饮品。茶叶有6种，是店主夫妇与富士山麓有90多年历史的\"富士山まる茂茶園\"第5代茶师共同开发的独一无二的茶。纯饮的热茶、冰茶、用碳酸萃取的茶汽水、用大量茶叶煮出的茶拿铁等，享用方式多种多样。营业到22点的日子还会有日本茶调制的酒类登场。与日本茶搭配愉快的甜品和餐食也很充实。一边和店员商量一边纠结点什么，也许就是丰盛的喫茶时光。",
+      "en": "A Japanese tea cafe born from self-renovating a single-story house built 90 years ago. Arrive down the back-alley approach with your heart racing, slip off your shoes, and step in. Perhaps it's the warmth of the wood — you truly feel the concept at work: \"tea time to return to your true self.\" A space that settles the mind and invites you to savor tea. Drinks are built around the original Japanese tea \"muica,\" in six leaf varieties — a one-of-a-kind tea co-developed by the owner couple with the fifth-generation tea master of Fujisan Marumo Tea Garden, over 90 years old at the foot of Mt. Fuji. Enjoy it straight and hot, iced, as a carbonated tea soda, or as a latte brewed with generous leaves. On evenings open until 10 p.m., tea-arranged alcohol appears too. Sweets and food that pair delightfully with Japanese tea are plentiful. Musing over the order while consulting the staff is itself a rich tea time.",
+      "ko": "지은 지 90년 된 단층집을 셀프 리노베이션한 일본차 찻집이에요. 골목길 접근로에서 설레는 마음으로 가게에 도착하면 신발을 벗고 안으로. 나무의 온기가 그런지 콘셉트인 '본래 모습으로 돌아가는 차 한잔의 시간'이 흐르는 것을 실감해요. 마음을 가라앉히고 차를 음미하고 싶어지는 공간이에요. 제공하는 건 오리지널 일본차 '무이카'를 사용한 음료 각종. 찻잎은 6종으로 오너 부부와 후지산 기슭에서 90년 이상의 역사를 가진 '후지산 마루모 찻밭'의 5대째 차사와 공동 개발한 유일무이한 차예요. 스트레이트 핫, 아이스, 탄산으로 추출한 티소다, 많은 찻잎으로 우려낸 라떼 등 즐기는 방식도 다양해요. 22시까지 영업하는 날에는 일본차를 응용한 알코올류도 등장해요. 일본차와의 페어링도 즐거운 스위트와 푸드도 충실해요. 스태프와 상담하며 주문을 고민하는 것도 풍요로운 차 한잔의 시간일지도 몰라요."
+    },
+    "hours_i18n": {
+      "ja": "12:00～17:00（LO16:15）、土曜・日曜・祝日～22:00（LO21:15）",
+      "zh": "12:00～17:00（最后点单16:15）、周六日节假日～22:00（最后点单21:15）",
+      "en": "12:00–17:00 (L.O. 16:15), Sat/Sun/holidays until 22:00 (L.O. 21:15)",
+      "ko": "12:00~17:00(LO 16:15), 토·일·공휴일 ~22:00(LO 21:15)"
+    },
+    "fee_i18n": {
+      "ja": "KIKIパフェ 950円〜 / くつろぎセット 1,500円",
+      "zh": "KIKI芭菲 950日元起 / 放松套餐 1,500日元",
+      "en": "KIKI parfait from ¥950 / Relax set ¥1,500",
+      "ko": "KIKI 파르페 950엔~ / 휴식 세트 1,500엔"
+    },
+    "bestTime_i18n": {
+      "ja": "平日午後／週末夜",
+      "zh": "平日下午/周末晚上",
+      "en": "Weekday afternoon / weekend night",
+      "ko": "평일 오후·주말 밤"
+    },
+    "address": "東京都足立区千住東1-16-2",
+    "menu": [
+      {
+        "item": "くつろぎセット",
+        "price": "1,500円",
+        "cover": "../images/料理/KiKi北千住_0_くつろぎセット.png",
+        "coverRole": "illustration",
+        "imageDisclosure": "ai_generated_reference",
+        "imageGeneratedAt": "2026-12-03"
+      },
+      {
+        "item": "KIKIパフェ",
+        "price": "950円",
+        "cover": "../images/料理/KiKi北千住_1_KIKIパフェ.png",
+        "coverRole": "illustration",
+        "imageDisclosure": "ai_generated_reference",
+        "imageGeneratedAt": "2026-12-03"
+      },
+      {
+        "item": "春のKiKiパフェ",
+        "price": "1,150円",
+        "cover": "../images/料理/KiKi北千住_2_春のKiKiパフェ.png",
+        "coverRole": "illustration",
+        "imageDisclosure": "ai_generated_reference",
+        "imageGeneratedAt": "2026-12-03"
+      },
+      {
+        "item": "白玉いちご最中",
+        "price": "650円",
+        "cover": "../images/料理/KiKi北千住_3_白玉いちご最中.png",
+        "coverRole": "illustration",
+        "imageDisclosure": "ai_generated_reference",
+        "imageGeneratedAt": "2026-12-03"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "くつろぎセット",
+        "zh": "放松套餐",
+        "en": "Relax set",
+        "ko": "휴식 세트"
+      },
+      {
+        "ja": "KIKIパフェ",
+        "zh": "KIKI芭菲",
+        "en": "KIKI parfait",
+        "ko": "KIKI 파르페"
+      },
+      {
+        "ja": "春のKiKiパフェ",
+        "zh": "春季KIKI芭菲",
+        "en": "Spring KIKI parfait",
+        "ko": "봄 KIKI 파르페"
+      },
+      {
+        "ja": "白玉いちご最中",
+        "zh": "白玉草莓最中",
+        "en": "Shiratama strawberry monaka",
+        "ko": "시라타마 딸기 모나카"
+      }
+    ]
+  },
+  "after": {
+    "name": "KiKi北千住",
+    "coord": [
+      35.7442134,
+      139.8047161
+    ],
+    "dist": "北千住駅から徒歩約7～8分",
+    "desc": "KiKi北千住は、千住東の住宅街にある築約100年の平屋を改装した日本茶専門の喫茶店。路地の奥にある古民家の木の温もりを生かした空間で、落ち着いて日本茶を味わえる。\n\n静岡県富士市の富士山まる茂茶園と共同開発したオリジナル茶葉「muica（むいか）」を使い、ストレートティーやティーソーダ、茶葉から抽出するラテなどを提供する。季節のパフェ、炙り最中、テリーヌなどの甘味や軽食と組み合わせて楽しめる。オリジナル茶葉や暮らしの道具の販売も行う。\n\n北千住駅から徒歩約7～8分。2026年4月から事前予約制となり、空席があれば当日・直前の予約も可能。公式LINEで予約し、LINEを利用しない場合は公式サイトから問い合わせる。土日祝は席料150円が加算される。",
+    "tags": [
+      "all",
+      "cafe",
+      "food"
+    ],
+    "image": "../images/観光地/KiKi北千住.jpg",
+    "bestTime": "予約可能な時間帯",
+    "hours": "平日12:00～17:00／土日祝12:00～21:30（最終入店は公式LINEで確認）",
+    "fee": "予算目安1,000～1,999円／土日祝席料150円別途。セット・追加料金は予約時確認。",
+    "name_i18n": {
+      "ja": "KiKi北千住",
+      "zh": "KiKi北千住",
+      "en": "KiKi Kitasenju",
+      "ko": "키키 키타센주"
+    },
+    "desc_i18n": {
+      "ja": "KiKi北千住は、千住東の住宅街にある築約100年の平屋を改装した日本茶専門の喫茶店。路地の奥にある古民家の木の温もりを生かした空間で、落ち着いて日本茶を味わえる。\n\n静岡県富士市の富士山まる茂茶園と共同開発したオリジナル茶葉「muica（むいか）」を使い、ストレートティーやティーソーダ、茶葉から抽出するラテなどを提供する。季節のパフェ、炙り最中、テリーヌなどの甘味や軽食と組み合わせて楽しめる。オリジナル茶葉や暮らしの道具の販売も行う。\n\n北千住駅から徒歩約7～8分。2026年4月から事前予約制となり、空席があれば当日・直前の予約も可能。公式LINEで予約し、LINEを利用しない場合は公式サイトから問い合わせる。土日祝は席料150円が加算される。",
+      "zh": "KiKi北千住位于千住东住宅区，是由约百年历史的平房改造而成的日本茶专门咖啡馆。店铺藏在小巷内，保留老民居的木质空间，适合安静品茶。\n\n店内使用与静冈县富士市富士山まる茂茶园共同研发的原创茶叶品牌「muica」，提供纯茶、茶苏打及以茶叶萃取的茶拿铁等饮品，可搭配时令芭菲、烤最中、特丽努甜点和简餐。店内亦销售原创茶叶及生活用品。\n\n从北千住站步行约7～8分钟。2026年4月起采用事前预约制，有空位时可当天或临时预约。通过官方LINE预约，不使用LINE者可通过官网联系。周末及节假日另收150日元座位费。",
+      "en": "KiKi Kitasenju is a Japanese tea cafe in a renovated, approximately century-old single-storey house in the residential lanes of Senju Higashi. Its traditional wooden interior offers a quiet setting for enjoying tea.\n\nThe cafe uses muica, its original tea range developed with Fujisan Marumo Tea Garden in Fuji, Shizuoka. Drinks include straight tea, tea soda and tea lattes brewed from leaves, alongside seasonal parfaits, toasted monaka, terrine desserts and light meals. Original tea leaves and everyday lifestyle goods are also sold.\n\nKita-Senju Station is about a seven- to eight-minute walk away. Advance reservations have been required since April 2026; same-day and last-minute bookings are possible when seats are available. Book through the official LINE account or contact the cafe via its website if you do not use LINE. A ¥150 seat charge applies on weekends and public holidays.",
+      "ko": "키키 기타센주는 센주히가시 주택가 골목에 자리한 약 100년 된 단층 주택을 개조한 일본차 전문 찻집이다. 오래된 목조 가옥의 분위기를 살린 공간에서 차분하게 차를 즐길 수 있다.\n\n시즈오카현 후지시의 후지산 마루모 다원과 공동 개발한 자체 차 브랜드 무이카(muica)를 사용해 스트레이트 티, 티 소다, 찻잎을 우려낸 티 라테 등을 제공한다. 제철 파르페, 구운 모나카, 테린 디저트 및 간단한 식사와 함께 즐길 수 있다. 자체 찻잎과 생활용품도 판매한다.\n\n기타센주역에서 도보 약 7~8분. 2026년 4월부터 사전 예약제로 운영하며 빈자리가 있으면 당일 및 직전 예약도 가능하다. 공식 LINE으로 예약하고 LINE을 사용하지 않는 경우 공식 웹사이트에서 문의한다. 주말과 공휴일에는 좌석료 150엔이 추가된다."
+    },
+    "hours_i18n": {
+      "ja": "平日12:00～17:00／土日祝12:00～21:30（最終入店は公式LINEで確認）",
+      "zh": "平日12:00～17:00；周末及节假日12:00～21:30（最晚入店时间以官方LINE为准）",
+      "en": "Weekdays 12:00–17:00; weekends and public holidays 12:00–21:30 (check official LINE for last entry)",
+      "ko": "평일 12:00~17:00／주말·공휴일 12:00~21:30(최종 입장은 공식 LINE 확인)"
+    },
+    "fee_i18n": {
+      "ja": "予算目安1,000～1,999円／土日祝席料150円別途。セット・追加料金は予約時確認。",
+      "zh": "参考人均1,000～1,999日元；周末及节假日另收150日元座位费，套餐及附加费以预约时为准。",
+      "en": "Indicative budget ¥1,000–1,999; ¥150 seat charge on weekends and public holidays. Confirm set prices and extras when booking.",
+      "ko": "예산 약 1,000~1,999엔／주말·공휴일 좌석료 150엔 별도. 세트 및 추가 요금은 예약 시 확인."
+    },
+    "bestTime_i18n": {
+      "ja": "予約可能な時間帯",
+      "zh": "有空位的预约时段",
+      "en": "Available reservation slots",
+      "ko": "예약 가능한 시간대"
+    },
+    "address": "東京都足立区千住東1-16-2",
+    "menu": [
+      {
+        "item": "くつろぎセット",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13259149/party/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17",
+        "sourceUpdatedAt": "2026-10-16",
+        "cover": "../images/料理/KiKi北千住_0_くつろぎセット.png",
+        "coverRole": "illustration",
+        "imageDisclosure": "ai_generated_reference",
+        "imageGeneratedAt": "2026-12-03"
+      },
+      {
+        "item": "KiKiセット",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13259149/party/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17",
+        "sourceUpdatedAt": "2026-10-16",
+        "price": "2,150円（税込）"
+      },
+      {
+        "item": "KiKiパフェ",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13259149/dtlmenu/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17",
+        "sourceUpdatedAt": "2026-10-16",
+        "cover": "../images/料理/KiKi北千住_1_KIKIパフェ.png",
+        "coverRole": "illustration",
+        "imageDisclosure": "ai_generated_reference",
+        "imageGeneratedAt": "2026-12-03"
+      },
+      {
+        "item": "炙りたて最中 いちじくバター",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13259149/dtlmenu/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17",
+        "sourceUpdatedAt": "2026-10-16"
+      },
+      {
+        "item": "KiKiのレアテリーヌ",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13259149/dtlmenu/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17",
+        "sourceUpdatedAt": "2026-10-16"
+      },
+      {
+        "item": "ひんやりわらびもち",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13259149/dtlmenu/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17",
+        "sourceUpdatedAt": "2026-10-16"
+      },
+      {
+        "item": "muica 03スパイス煎茶（HOT/ICE）",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13259149/dtlmenu/drink/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17",
+        "sourceUpdatedAt": "2026-10-16"
+      },
+      {
+        "item": "05焙煎紅茶GEKKOソーダ",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13259149/dtlmenu/drink/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17",
+        "sourceUpdatedAt": "2026-10-16"
+      },
+      {
+        "item": "04ほうじ茶MARUラテ（HOT/ICE）",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13259149/dtlmenu/drink/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17",
+        "sourceUpdatedAt": "2026-10-16"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "くつろぎセット",
+        "zh": "放松套餐",
+        "en": "Relax set",
+        "ko": "휴식 세트"
+      },
+      {
+        "ja": "KiKiセット",
+        "zh": "KiKi套餐",
+        "en": "KiKi set",
+        "ko": "KiKi 세트"
+      },
+      {
+        "ja": "KiKiパフェ",
+        "zh": "KiKi芭菲",
+        "en": "KiKi parfait",
+        "ko": "KiKi 파르페"
+      },
+      {
+        "ja": "炙りたて最中 いちじくバター",
+        "zh": "现烤无花果黄油最中",
+        "en": "Toasted monaka with fig butter",
+        "ko": "갓 구운 무화과 버터 모나카"
+      },
+      {
+        "ja": "KiKiのレアテリーヌ",
+        "zh": "KiKi生巧克力风特丽努",
+        "en": "KiKi chocolate-style terrine",
+        "ko": "KiKi 레어 테린"
+      },
+      {
+        "ja": "ひんやりわらびもち",
+        "zh": "冰凉蕨饼",
+        "en": "Chilled warabimochi",
+        "ko": "차가운 와라비모치"
+      },
+      {
+        "ja": "muica 03スパイス煎茶（HOT/ICE）",
+        "zh": "muica 03香料煎茶（热／冰）",
+        "en": "muica 03 spiced sencha (hot/iced)",
+        "ko": "muica 03 스파이스 센차(온/냉)"
+      },
+      {
+        "ja": "05焙煎紅茶GEKKOソーダ",
+        "zh": "05焙煎红茶GEKKO苏打",
+        "en": "05 GEKKO roasted black tea soda",
+        "ko": "05 볶은 홍차 GEKKO 소다"
+      },
+      {
+        "ja": "04ほうじ茶MARUラテ（HOT/ICE）",
+        "zh": "04焙茶MARU拿铁（热／冰）",
+        "en": "04 MARU hojicha latte (hot/iced)",
+        "ko": "04 호지차 MARU 라테(온/냉)"
+      }
+    ],
+    "visitNotes": [
+      {
+        "text": "事前予約制（空席があれば当日・直前予約可）。公式LINEから予約、LINE未利用者は公式サイトから問い合わせ。",
+        "i18n": {
+          "ja": "事前予約制（空席があれば当日・直前予約可）。公式LINEから予約、LINE未利用者は公式サイトから問い合わせ。",
+          "zh": "须事前预约，有空位时可当天或临时预约；通过官方LINE预约，不使用LINE者可从官网联系。",
+          "en": "Advance reservation required; same-day or last-minute booking if available. Book via official LINE or contact through the website.",
+          "ko": "사전 예약 필수(빈자리 시 당일·직전 예약 가능). 공식 LINE으로 예약하거나 웹사이트로 문의."
+        }
+      }
+    ]
+  }
+}

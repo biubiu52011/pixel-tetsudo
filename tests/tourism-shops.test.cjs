@@ -266,7 +266,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     };
   };
   // 延续不可变审计快照：分别读取新批次的完整前后记录。
-  const subsequentReviews = ['tourism_vidulus_review_20261216.json','tourism_matsuzaki_review_20261216.json','tourism_tsumura_review_20261216.json','tourism_enomoto_review_20261216.json','tourism_ogiya_review_20261216.json','tourism_obana_review_20261216.json','tourism_ramp_zero_review_20261217.json','tourism_kiku_sushi_review_20261217.json']
+  const subsequentReviews = ['tourism_vidulus_review_20261216.json','tourism_matsuzaki_review_20261216.json','tourism_tsumura_review_20261216.json','tourism_enomoto_review_20261216.json','tourism_ogiya_review_20261216.json','tourism_obana_review_20261216.json','tourism_ramp_zero_review_20261217.json','tourism_kiku_sushi_review_20261217.json','tourism_kiki_kitasenju_review_20261217.json']
     .map(file => JSON.parse(source('data/core/'+file)));
   const reviewedRecords = [...reconciliation.records,...subsequentReviews];
   const prior=countMedia(reviewedRecords.map(r=>r.before));
@@ -542,23 +542,25 @@ test('Nagami uses its verified product photo only for Senju-age', () => {
   assert.equal(html.includes('https://tabelog.com/tokyo/A1324'), false);
 });
 
-test('KiKi food recommendations use four independent disclosed reference images', () => {
+test('KiKi updated sourced recommendations retain only matching disclosed reference images', () => {
   const spot = JSON.parse(source('data/core/tourism_data.json')).spots.find(s => s.name === 'KiKi北千住');
-  assert.ok(spot);
-  const offers = spot.menu.filter(item => item.kind !== 'note');
-  assert.equal(offers.length, 4);
-  assert.equal(new Set(offers.map(item => item.cover)).size, 4);
-  assert.ok(offers.every(item => item.coverRole === 'illustration'));
-  assert.ok(offers.every(item => item.imageDisclosure === 'ai_generated_reference'));
-  assert.ok(offers.every(item => item.imageGeneratedAt === '2026-12-03'));
-  assert.ok(offers.every(item => /^\.\.\/images\/料理\/KiKi北千住_\d+_.+\.png$/.test(item.cover)));
+  const review = JSON.parse(source('data/core/tourism_kiki_kitasenju_review_20261217.json'));
+  assert.deepEqual(spot, review.after);
+  assert.equal(spot.image, review.before.image);
+  assert.deepEqual(spot.coord, review.before.coord);
+  assert.match(spot.hours, /21:30/);
+  assert.match(spot.visitNotes[0].text, /事前予約制/);
+  assert.equal(spot.menu.length, 9);
+  assert.ok(spot.menu.every(item => item.sourceType === 'official' && item.sourceUrl && !item.img));
+  assert.deepEqual(spot.menu.filter(item => item.price).map(item => item.price), ['2,150円（税込）']);
+  const illustrated = spot.menu.filter(item => item.cover);
+  assert.equal(illustrated.length, 2);
+  assert.equal(new Set(illustrated.map(item => item.cover)).size, 2);
+  assert.ok(illustrated.every(item => item.coverRole === 'illustration' && item.imageDisclosure === 'ai_generated_reference' && item.imageGeneratedAt === '2026-12-03'));
+  assert.ok(spot.menu_i18n.every(item => ['ja','zh','en','ko'].every(lang => item[lang])));
   const html = renderShop(spot);
-  const rendered = [...html.matchAll(/<img class="dp-dish-img" src="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(rendered, offers.map(item => item.cover));
-  assert.equal((html.match(/class="dp-dish-photo-source">イメージ画像</g) || []).length, 4);
-  assert.ok(rendered.every(src => !src.includes('/観光地/')));
-  // The venue photograph remains valid as the page hero, never as a dish image.
   assert.ok(html.includes('class="dp-hero-img" src="' + spot.image + '"'));
+  for (const item of illustrated) assert.ok(html.includes(item.cover));
 });
 
 test('missing coordinates do not place a venue at an invented map location', () => {
