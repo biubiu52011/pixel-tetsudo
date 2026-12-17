@@ -463,3 +463,24 @@ test('白幡八幡神社：四语历史、看点、正式交通及原图坐标',
     assert.doesNotMatch(html,/adachikanko\.net|jinjamemo\.com|goshuin\.net|adachi-asahi\.jp/);
   }
 });
+
+test('千住神社：四语历史、6项看点、社务所、富士塚限制及原图',()=>{
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const spot=data.spots.find(s=>s.name==='千住神社');
+  const audit=JSON.parse(read('data/core/tourism_senju_jinja_review_20261217.json'));
+  assert.deepEqual(spot,audit.after);
+  for(const key of ['coord','name','image','tags','address']) assert.deepEqual(spot[key],audit.before[key]);
+  assert.equal(spot.dist,'京成本線 千住大橋駅 徒歩10分／北千住駅 西口 徒歩20分');
+  assert.equal(spot.highlights.length,6);
+  for(const lang of ['ja','zh','en','ko']){
+    assert.equal(spot.desc_i18n[lang].split('\n\n').length,3);
+    assert.equal(spot.tips_i18n[lang].length,5);
+    assert.ok(spot.highlights.every(h=>h.name_i18n[lang]&&h.desc_i18n[lang]&&h.sourceType==='official'&&!h.image));
+    const {C,render}=setup(lang),html=render(spot);
+    assert.equal(C.getSpotType(spot),'spot');
+    for(const date of ['926','1279','1873','1915','1958']) assert.ok(html.includes(date));
+    for(const h of spot.highlights) assert.ok(html.includes(C.escapeHtml(h.name_i18n[lang])));
+    assert.ok(html.includes('guide-list'));
+    assert.doesNotMatch(html,/senjujinja926\.com|adachikanko\.net/);
+  }
+});

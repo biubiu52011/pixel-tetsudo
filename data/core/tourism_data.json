@@ -9086,20 +9086,22 @@
         35.74725,
         139.79631
       ],
-      "dist": "7 min walk",
-      "desc": "稲荷神社と氷川神社を1873年に合祀した神社で、1915年に現在の名称となった。戦災後の1958年に社殿が再建され、境内には千住の歴史を伝える石碑や富士塚が残る。",
+      "dist": "京成本線 千住大橋駅 徒歩10分／北千住駅 西口 徒歩20分",
+      "desc": "千住神社は千住宮元町に鎮座する。社伝によると926年に伏見稲荷から分霊を迎え、1279年には武蔵国一宮の氷川神社からも勧請した。江戸時代には千住宿の西に位置することから西の森とも呼ばれた。\n\n1873年に稲荷神社と氷川神社を合祀して西森神社となり、1915年に千住神社へ改称。1945年の戦災を経て1958年に社殿が再建された。祭神は須佐之男命と宇迦之御魂命である。\n\n境内には富士信仰を伝える千住富士、戦火を免れた夫婦銀杏、子を守る姿の狛犬、芭蕉句碑などが残る。千寿七福神の恵比寿天を祀る巡拝地でもある。",
       "tags": [
         "all",
         "shrine"
       ],
       "image": "../images/観光地/千住神社.jpg",
       "bestTime": "日中",
-      "hours": "参拝自由（境内）",
-      "fee": "無料",
+      "hours": "境内参拝自由／社務所受付 8:00～17:00",
+      "fee": "参拝無料（御朱印・御守・御祈祷等は別途）",
       "tips": [
-        "富士塚は1922年に築かれ、1936年に現在の場所へ移された区登録有形民俗文化財。",
-        "1866年建立の芭蕉句碑には秋風を詠んだ句が刻まれている。",
-        "千寿七福神では恵比寿天を祀る。正月の巡拝や御朱印の実施日はその年の案内を確認。"
+        "京成線千住大橋駅から徒歩10分、北千住駅西口から徒歩20分。",
+        "千住富士への参拝は7月1日のみ。通常は立入制限を守り、登拝しない。",
+        "社務所の受付は8:00～17:00。御朱印・御守の授与は受付時間内、御祈祷は事前予約が必要。",
+        "千寿七福神めぐりでは恵比寿天の札所。正月の巡拝や特別授与の日程は年ごとの案内を確認する。",
+        "御神木や文化財を傷つけないよう、静かに参拝する。恵比寿像の願掛けは現地の案内に従う。"
       ],
       "name_i18n": {
         "ja": "千住神社",
@@ -9108,22 +9110,22 @@
         "ko": "센주 신사"
       },
       "desc_i18n": {
-        "ja": "稲荷神社と氷川神社を1873年に合祀した神社で、1915年に現在の名称となった。戦災後の1958年に社殿が再建され、境内には千住の歴史を伝える石碑や富士塚が残る。",
-        "zh": "1873年由稻荷神社与冰川神社合祀而成，1915年改为现名。战后于1958年重建社殿，境内保留反映千住历史的石碑与富士塚。",
-        "en": "Formed by merging Inari and Hikawa shrines in 1873 and renamed in 1915, the shrine was rebuilt in 1958 after wartime destruction. Its grounds preserve historic monuments and a Fujizuka mound.",
-        "ko": "1873년 이나리 신사와 히카와 신사를 합사하고 1915년 현재 이름으로 바뀌었다. 전쟁 피해 뒤 1958년 사전을 재건했으며 경내에는 비석과 후지즈카가 남아 있다."
+        "ja": "千住神社は千住宮元町に鎮座する。社伝によると926年に伏見稲荷から分霊を迎え、1279年には武蔵国一宮の氷川神社からも勧請した。江戸時代には千住宿の西に位置することから西の森とも呼ばれた。\n\n1873年に稲荷神社と氷川神社を合祀して西森神社となり、1915年に千住神社へ改称。1945年の戦災を経て1958年に社殿が再建された。祭神は須佐之男命と宇迦之御魂命である。\n\n境内には富士信仰を伝える千住富士、戦火を免れた夫婦銀杏、子を守る姿の狛犬、芭蕉句碑などが残る。千寿七福神の恵比寿天を祀る巡拝地でもある。",
+        "zh": "千住神社位于千住宫元町。据神社传承，926年从伏见稻荷迎请分灵，1279年又从武藏国一宫冰川神社迎请分灵。江户时代因位于千住宿西侧，亦称西之森。\n\n1873年稻荷神社与冰川神社合祀，称西森神社，1915年改为现名。1945年遭受战灾，1958年重建社殿。祭神为须佐之男命与宇迦之御魂命。\n\n境内保留体现富士信仰的千住富士、战火中幸存的夫妻银杏、护幼狛犬及芭蕉句碑，也是千寿七福神中惠比寿天的巡拜地。",
+        "en": "Senju Shrine stands in Senju Miyamotocho. According to shrine tradition, a deity was brought from Fushimi Inari in 926 and another from Musashi's principal Hikawa Shrine in 1279. In the Edo period the site was also called Nishi no Mori, west of the Senju post town.\n\nThe two shrines merged in 1873 as Nishimori Shrine and took the present name in 1915. After wartime destruction in 1945, the shrine buildings were rebuilt in 1958. Its deities are Susanoo-no-Mikoto and Ukanomitama-no-Mikoto.\n\nThe grounds preserve a Fuji-worship mound, paired ginkgo trees that survived the war, guardian lion-dogs protecting their young, and a Basho monument. The shrine is also the Ebisu stop on the Senju Seven Lucky Gods pilgrimage.",
+        "ko": "센주 신사는 센주 미야모토초에 자리한다. 신사의 전승에 따르면 926년 후시미 이나리에서 분령을 모셨고 1279년에는 무사시국 이치노미야 히카와 신사에서도 분령을 모셨다. 에도 시대에는 센주 역참 서쪽에 있어 니시노모리라고도 불렸다.\n\n1873년 이나리 신사와 히카와 신사를 합사하여 니시모리 신사가 되었으며 1915년 현재 이름으로 개칭했다. 1945년 전쟁 피해 후 1958년 사전을 재건했다. 제신은 스사노오노미코토와 우카노미타마노미코토이다.\n\n경내에는 후지 신앙을 전하는 센주 후지, 전쟁을 견딘 부부 은행나무, 새끼를 지키는 고마이누, 바쇼 구비 등이 남아 있다. 센주 칠복신 순례의 에비스 참배지이기도 하다."
       },
       "hours_i18n": {
-        "ja": "参拝自由（境内）",
-        "zh": "院内自由参拜",
-        "en": "Free to worship (within the grounds)",
-        "ko": "경내 자유 참배"
+        "ja": "境内参拝自由／社務所受付 8:00～17:00",
+        "zh": "境内自由参拜／社务所受理8:00～17:00",
+        "en": "Grounds open for worship; shrine office 8:00–17:00",
+        "ko": "경내 자유 참배／사무소 접수 8:00~17:00"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "免费",
-        "en": "Free",
-        "ko": "무료"
+        "ja": "参拝無料（御朱印・御守・御祈祷等は別途）",
+        "zh": "免费参拜（御朱印、御守、祈祷等另计）",
+        "en": "Free worship; seals, amulets and formal prayers separate",
+        "ko": "참배 무료(고슈인·부적·기도 등 별도)"
       },
       "bestTime_i18n": {
         "ja": "日中",
@@ -9133,27 +9135,154 @@
       },
       "tips_i18n": {
         "ja": [
-          "富士塚は1922年に築かれ、1936年に現在の場所へ移された区登録有形民俗文化財。",
-          "1866年建立の芭蕉句碑には秋風を詠んだ句が刻まれている。",
-          "千寿七福神では恵比寿天を祀る。正月の巡拝や御朱印の実施日はその年の案内を確認。"
+          "京成線千住大橋駅から徒歩10分、北千住駅西口から徒歩20分。",
+          "千住富士への参拝は7月1日のみ。通常は立入制限を守り、登拝しない。",
+          "社務所の受付は8:00～17:00。御朱印・御守の授与は受付時間内、御祈祷は事前予約が必要。",
+          "千寿七福神めぐりでは恵比寿天の札所。正月の巡拝や特別授与の日程は年ごとの案内を確認する。",
+          "御神木や文化財を傷つけないよう、静かに参拝する。恵比寿像の願掛けは現地の案内に従う。"
         ],
         "zh": [
-          "富士塚建于1922年，1936年迁至现址，为区登记有形民俗文化财。",
-          "1866年建立的芭蕉俳句碑刻有吟咏秋风的俳句。",
-          "在千寿七福神巡拜中供奉惠比寿，正月巡拜及御朱印安排请查看当年公告。"
+          "京成线千住大桥站步行10分钟，北千住站西口步行20分钟。",
+          "千住富士仅7月1日开放登拜，平时请遵守进入限制。",
+          "社务所受理8:00～17:00；御朱印、御守在此时段办理，正式祈祷需提前预约。",
+          "这里是千寿七福神的惠比寿天巡拜点；新年巡拜及特别授予安排以当年公告为准。",
+          "请安静参拜，勿损伤神木及文化财；惠比寿像的祈愿方式请遵循现场说明。"
         ],
         "en": [
-          "The Fujizuka, built in 1922 and relocated in 1936, is a registered ward folk cultural property.",
-          "A Basho monument erected in 1866 bears a verse about the autumn wind.",
-          "This shrine represents Ebisu in the Senju Seven Lucky Gods pilgrimage; check annual New Year notices for seal and pilgrimage dates."
+          "Ten minutes on foot from Keisei Senju Ohashi; 20 minutes from Kitasenju west exit.",
+          "Senju Fuji is open for worship only on July 1; respect the access restriction on other days.",
+          "The office accepts requests 8:00–17:00; seals and amulets are available during office hours, and formal prayers require advance booking.",
+          "The Ebisu stop of the Senju Seven Lucky Gods pilgrimage; check annual New Year and special offering schedules.",
+          "Worship quietly without damaging sacred trees or monuments; follow on-site instructions for the Ebisu ritual."
         ],
         "ko": [
-          "후지즈카는 1922년 조성되어 1936년 현재 위치로 옮겨진 구 등록 유형민속문화재다.",
-          "1866년에 세운 바쇼 구비에는 가을바람을 읊은 하이쿠가 새겨져 있다.",
-          "센주 칠복신 순례에서는 에비스를 모신다. 새해 순례와 고슈인 일정은 해당 연도 안내를 확인한다."
+          "게이세이 센주오하시역에서 도보 10분, 기타센주역 서쪽 출구에서 20분.",
+          "센주 후지는 7월 1일에만 참배할 수 있다. 평소에는 출입 제한을 지킨다.",
+          "사무소 접수는 8:00~17:00이다. 고슈인과 부적은 접수 시간 내에 받을 수 있으며 기도는 사전 예약이 필요하다.",
+          "센주 칠복신의 에비스 순례지이다. 새해 순례 및 특별 수여 일정은 해당 연도 안내를 확인한다.",
+          "신목과 문화재를 훼손하지 않도록 조용히 참배하고 에비스상 소원 빌기는 현장 안내를 따른다."
         ]
       },
-      "address": "東京都足立区千住宮元町24-1"
+      "address": "東京都足立区千住宮元町24-1",
+      "highlights": [
+        {
+          "name": "千住富士",
+          "name_i18n": {
+            "ja": "千住富士",
+            "zh": "千住富士",
+            "en": "Senju Fuji mound",
+            "ko": "센주 후지"
+          },
+          "desc": "1922年に築造され、1936年に現在地へ移築された足立区登録有形民俗文化財。木花咲耶比売命を祀り、7月1日に限り参拝できる。",
+          "desc_i18n": {
+            "ja": "1922年に築造され、1936年に現在地へ移築された足立区登録有形民俗文化財。木花咲耶比売命を祀り、7月1日に限り参拝できる。",
+            "zh": "1922年建造，1936年迁建至现址，为足立区登记有形民俗文化财，供奉木花咲耶比卖命，仅7月1日开放登拜。",
+            "en": "Built in 1922 and relocated in 1936, this ward-registered tangible folk cultural property enshrines Konohanasakuya-hime and opens for worship only on July 1.",
+            "ko": "1922년 조성되어 1936년 현재 위치로 옮긴 아다치구 등록 유형민속문화재이다. 고노하나사쿠야히메를 모시며 7월 1일에만 참배할 수 있다."
+          },
+          "sourceUrl": "https://www.adachikanko.net/spot/id-052",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "夫婦銀杏",
+          "name_i18n": {
+            "ja": "夫婦銀杏",
+            "zh": "夫妻银杏",
+            "en": "Paired ginkgo trees",
+            "ko": "부부 은행나무"
+          },
+          "desc": "戦災を免れた二本の御神木。縁結びや夫婦円満、家内安全の象徴として親しまれている。",
+          "desc_i18n": {
+            "ja": "戦災を免れた二本の御神木。縁結びや夫婦円満、家内安全の象徴として親しまれている。",
+            "zh": "战灾中幸存的两株神木，象征良缘、夫妻和睦与家庭平安。",
+            "en": "Two sacred trees that survived wartime destruction, associated with relationships, marital harmony and household safety.",
+            "ko": "전쟁 피해를 견딘 두 그루의 신목으로 인연과 부부 화목, 가내 안전의 상징으로 여겨진다."
+          },
+          "sourceUrl": "https://www.senjujinja926.com/千住神社について",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "子を守る狛犬",
+          "name_i18n": {
+            "ja": "子を守る狛犬",
+            "zh": "护幼狛犬",
+            "en": "Guardian lion-dogs with young",
+            "ko": "새끼를 지키는 고마이누"
+          },
+          "desc": "1830年に氏子有志が奉納した狛犬。子を抱え、守る姿が特徴である。",
+          "desc_i18n": {
+            "ja": "1830年に氏子有志が奉納した狛犬。子を抱え、守る姿が特徴である。",
+            "zh": "1830年由氏子奉纳，造型特点为抱护幼崽。",
+            "en": "Donated by parishioners in 1830, these guardian figures are distinctive for holding and protecting their young.",
+            "ko": "1830년 신사 신도들이 봉납한 고마이누로 새끼를 안고 지키는 모습이 특징이다."
+          },
+          "sourceUrl": "https://www.senjujinja926.com/千住神社について",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "まわる恵比寿像",
+          "name_i18n": {
+            "ja": "まわる恵比寿像",
+            "zh": "旋转惠比寿像",
+            "en": "Rotating Ebisu statue",
+            "ko": "회전하는 에비스상"
+          },
+          "desc": "千寿七福神の恵比寿天。像を回し、願いに応じた箇所をなでる独自の願掛けで知られる。",
+          "desc_i18n": {
+            "ja": "千寿七福神の恵比寿天。像を回し、願いに応じた箇所をなでる独自の願掛けで知られる。",
+            "zh": "千寿七福神之一，可旋转神像并按愿望抚摸对应部位，是独特的祈愿方式。",
+            "en": "The Ebisu of the Senju Seven Lucky Gods, known for a ritual involving turning the statue and stroking the area associated with a wish.",
+            "ko": "센주 칠복신의 에비스로 상을 돌리고 소원에 해당하는 부분을 쓰다듬는 독특한 기원 방식으로 알려져 있다."
+          },
+          "sourceUrl": "https://www.senjujinja926.com/千住神社について",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "松尾芭蕉句碑",
+          "name_i18n": {
+            "ja": "松尾芭蕉句碑",
+            "zh": "松尾芭蕉句碑",
+            "en": "Matsuo Basho monument",
+            "ko": "마쓰오 바쇼 구비"
+          },
+          "desc": "1866年建立。秋風を題材とした芭蕉の俳句が刻まれ、千住宿の文化を伝える。",
+          "desc_i18n": {
+            "ja": "1866年建立。秋風を題材とした芭蕉の俳句が刻まれ、千住宿の文化を伝える。",
+            "zh": "1866年建立，刻有以秋风为题材的芭蕉俳句，传承千住宿文化。",
+            "en": "Erected in 1866, it bears a Basho haiku about autumn wind and reflects the culture of Senju's post town.",
+            "ko": "1866년 세워졌으며 가을바람을 소재로 한 바쇼의 하이쿠가 새겨져 센주 역참의 문화를 전한다."
+          },
+          "sourceUrl": "https://www.adachikanko.net/spot/id-052",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "西森神社由緒碑",
+          "name_i18n": {
+            "ja": "西森神社由緒碑",
+            "zh": "西森神社由绪碑",
+            "en": "Nishimori Shrine history monument",
+            "ko": "니시모리 신사 유래비"
+          },
+          "desc": "千住の漢学者で森鴎外の漢詩の師でもあった佐藤元萇が撰文した、神社の由緒を伝える石碑。",
+          "desc_i18n": {
+            "ja": "千住の漢学者で森鴎外の漢詩の師でもあった佐藤元萇が撰文した、神社の由緒を伝える石碑。",
+            "zh": "由千住汉学家、森鸥外的汉诗老师佐藤元萇撰文，记录神社由来。",
+            "en": "A stone monument recounting the shrine's history, with text by local classical Chinese scholar Sato Gencho, who taught Mori Ogai Chinese poetry.",
+            "ko": "센주의 한학자이자 모리 오가이의 한시 스승인 사토 겐초가 글을 지은 신사 유래비이다."
+          },
+          "sourceUrl": "https://www.adachikanko.net/spot/id-052",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        }
+      ],
+      "sourceUrl": "https://www.adachikanko.net/spot/id-052",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-17"
     },
     {
       "name": "元宿神社",
