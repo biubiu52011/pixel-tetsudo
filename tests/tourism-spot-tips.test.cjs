@@ -7,6 +7,8 @@ const read = p => fs.readFileSync(path.resolve(__dirname, '..', p), 'utf8');
 
 function setup(lang) {
   const sandbox = { window: { currentLang: lang } };
+  // Use the same canonical classifier and dependency order as the real detail page.
+  vm.runInNewContext(read('js/tourism-type.js'), sandbox);
   vm.runInNewContext(read('js/translations.js'), sandbox);
   vm.runInNewContext(read('js/tourism-core.js'), sandbox);
   const C = sandbox.window.TourismDetailCore;

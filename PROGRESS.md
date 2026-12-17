@@ -4,6 +4,11 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-17 — 修复商店街回归测试分类环境（PARTIAL）
+
+- CD [50012679469](https://github.com/biubiu52011/pixel-tetsudo/actions/runs/50012679469) 的扩展回归 455 项中 453 通过、2 失败；前次 [50009994496](https://github.com/biubiu52011/pixel-tetsudo/actions/runs/50009994496) 同源失败。13 条独立商店街 canonical 均显式 tourismType=spot；景点测试 setup 未加载正式页面的 tourism-type.js，误走按 shopping/food tags 判定的 fallback。按页面 manifest 的真实依赖顺序加载分类器，保留所有断言、四语料金和 canonical 数据，不修改 CI 门禁或生产代码。
+- 使用真实仓库脚本、数据及针对性隔离执行复现旧断言失败，修正后 5 项选定测试通过（非完整 Node VM/本地全量回归）；正式 CD 和生产回读待确认。DIRECT_MAIN，不创建 PR/分支。
+
 ## 2026-12-17 — 独立商店街四语料金统一（PARTIAL）
 
 - 依据用户确认表述，将13条独立商店街、专业商店街和饮食店街统一为「店舗ごとの価格設定による」及中英韩对应文案。新宿ゴールデン街原餐饮、チャージ提醒保留至既有指南；广域商业区、市场、寺社混合景点及单体商业设施不改。证据 `data/core/tourism_shopping_street_fee_review_20261217.json`。
