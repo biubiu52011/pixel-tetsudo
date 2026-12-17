@@ -26897,8 +26897,8 @@
         35.7867,
         139.7306
       ],
-      "dist": "赤羽岩淵駅 徒歩15分",
-      "desc": "1924年に完成した荒川と隅田川の分岐点の水門。現在は役目を終え、2024年に国の重要文化財に指定された赤い歴史的建造物。",
+      "dist": "赤羽駅 東口 徒歩約20分／赤羽岩淵駅 徒歩約15分",
+      "desc": "旧岩淵水門は、荒川と隅田川の分岐点に残る治水施設。1910年の大洪水を契機とした荒川放水路事業の一環として、青山士の設計により1916年に着工し、1924年に竣工した。増水時に隅田川への流入を抑え、東京の低地を洪水から守った。\n\n延長61.8mの鉄筋コンクリート造の本体には、通船路を含め5門の鋼製引上扉が並ぶ。昭和30年代の改修で赤く塗られたことから赤水門と呼ばれる。1982年に下流の新しい岩淵水門（青水門）が完成し、旧水門は役割を終えた。\n\n現在は近代治水史を伝える遺構として保存され、2024年8月15日に国の重要文化財に指定された。河川敷から水門の外観と荒川・隅田川の分岐を眺められる。",
       "tags": [
         "all",
         "history",
@@ -26906,11 +26906,13 @@
         "nature"
       ],
       "bestTime": "日中",
-      "hours": "屋外見学（営業時間の設定なし）",
+      "hours": "屋外から外観見学（固定の開館時間なし・現地規制に従う）",
       "fee": "外観見学無料",
       "tips": [
-        "河川敷などから外観を見学する。",
-        "鷹狩り訓練の公開日時は確認されていない。"
+        "水門は外観見学が基本。管理施設や立入禁止区域には入らない。",
+        "増水・強風時は河川敷に近づかず、現地の規制に従う。",
+        "河川敷の散策路では自転車やランナーにも注意する。",
+        "近くの荒川知水資料館（amoa）では治水の歴史を学べる。資料館の開館日は水門の外観見学とは別。"
       ],
       "name_i18n": {
         "ja": "旧岩淵水門（赤水門）",
@@ -26919,16 +26921,16 @@
         "ko": "구 이와부치 수문(아카스이몬)"
       },
       "desc_i18n": {
-        "ja": "1924年に完成した荒川と隅田川の分岐点の水門。現在は役目を終え、2024年に国の重要文化財に指定された赤い歴史的建造物。",
-        "zh": "1924年建成于荒川与隅田川分流处的水门，现已退役。红色历史建筑于2024年被指定为日本重要文化财。",
-        "en": "Completed in 1924 at the division of the Arakawa and Sumida rivers, this retired red sluice gate was designated an Important Cultural Property in 2024.",
-        "ko": "1924년 아라카와강과 스미다강의 분기점에 완공된 수문이다. 현재는 퇴역했으며 2024년 국가 중요문화재로 지정되었다."
+        "ja": "旧岩淵水門は、荒川と隅田川の分岐点に残る治水施設。1910年の大洪水を契機とした荒川放水路事業の一環として、青山士の設計により1916年に着工し、1924年に竣工した。増水時に隅田川への流入を抑え、東京の低地を洪水から守った。\n\n延長61.8mの鉄筋コンクリート造の本体には、通船路を含め5門の鋼製引上扉が並ぶ。昭和30年代の改修で赤く塗られたことから赤水門と呼ばれる。1982年に下流の新しい岩淵水門（青水門）が完成し、旧水門は役割を終えた。\n\n現在は近代治水史を伝える遺構として保存され、2024年8月15日に国の重要文化財に指定された。河川敷から水門の外観と荒川・隅田川の分岐を眺められる。",
+        "zh": "旧岩渊水门位于荒川与隅田川的分流处。1910年大洪水促成荒川放水路工程，水门由青山士设计，1916年开工、1924年竣工，在洪水期间限制流入隅田川的水量，保护东京低地。\n\n钢筋混凝土主体长61.8米，共有5道钢制升降闸门，其中包括通船水道。昭和30年代改修时涂成红色，因而得名赤水门。1982年下游的新岩渊水门（青水门）建成，旧水门结束治水使命。\n\n现作为近代治水遗迹保存，2024年8月15日被指定为日本国家重要文化财。从河岸可欣赏水门外观与两河分流景观。",
+        "en": "The Old Iwabuchi Sluice Gate stands at the junction of the Arakawa and Sumida rivers. Following the major flood of 1910, it was designed by Akira Aoyama as part of the Arakawa floodway project. Construction began in 1916 and was completed in 1924. It controlled floodwater entering the Sumida and protected low-lying Tokyo.\n\nThe 61.8-metre reinforced-concrete structure has five steel lifting gates, including a navigation passage. It acquired its red colour during renovations in the late 1950s to early 1960s. The new Iwabuchi gate (Blue Gate), completed downstream in 1982, took over its function.\n\nPreserved as a landmark of modern flood-control history, it was designated a national Important Cultural Property on August 15, 2024. Visitors can view the exterior and the river junction from the riverside.",
+        "ko": "구 이와부치 수문은 아라카와강과 스미다강의 분기점에 남아 있는 치수 시설이다. 1910년 대홍수를 계기로 추진된 아라카와 방수로 사업의 일환으로 아오야마 아키라가 설계했으며 1916년 착공해 1924년 준공했다. 홍수 때 스미다강으로 흘러드는 물을 조절해 도쿄 저지대를 보호했다.\n\n길이 61.8m의 철근콘크리트 본체에는 선박 통행로를 포함한 5개의 강철 승강식 수문이 있다. 1950년대 후반부터 1960년대 초반의 개수 때 붉게 칠해져 아카스이몬이라 불린다. 1982년 하류에 새 이와부치 수문(청수문)이 완공되어 그 역할을 이어받았다.\n\n현재 근대 치수 역사를 보여 주는 유산으로 보존되며 2024년 8월 15일 국가 중요문화재로 지정되었다. 강변에서 수문 외관과 두 강의 분기점 풍경을 볼 수 있다."
       },
       "hours_i18n": {
-        "ja": "屋外見学（営業時間の設定なし）",
-        "zh": "室外观赏（无固定开放时间）",
-        "en": "Outdoor viewing; no fixed opening hours",
-        "ko": "야외 관람(정해진 개방 시간 없음)"
+        "ja": "屋外から外観見学（固定の開館時間なし・現地規制に従う）",
+        "zh": "室外观赏外观（无固定开放时间，遵守现场限制）",
+        "en": "Outdoor exterior viewing; no fixed opening hours, subject to local restrictions",
+        "ko": "야외 외관 관람(정해진 개관 시간 없음, 현장 통제 준수)"
       },
       "fee_i18n": {
         "ja": "外観見学無料",
@@ -26944,24 +26946,129 @@
       },
       "tips_i18n": {
         "ja": [
-          "河川敷などから外観を見学する。",
-          "鷹狩り訓練の公開日時は確認されていない。"
+          "水門は外観見学が基本。管理施設や立入禁止区域には入らない。",
+          "増水・強風時は河川敷に近づかず、現地の規制に従う。",
+          "河川敷の散策路では自転車やランナーにも注意する。",
+          "近くの荒川知水資料館（amoa）では治水の歴史を学べる。資料館の開館日は水門の外観見学とは別。"
         ],
         "zh": [
-          "可从河滩等处观赏外观。",
-          "鹰猎训练的公开日期及时间未确认。"
+          "以外观参观为主，请勿进入管理设施和禁止进入区域。",
+          "涨水或强风时不要靠近河滩，遵守现场限制。",
+          "河岸步道注意来往自行车及跑步者。",
+          "邻近荒川知水资料馆（amoa）可了解治水史，资料馆开放日期与水门外观参观分开。"
         ],
         "en": [
-          "View the exterior from the riverside.",
-          "Public viewing dates for falconry training have not been confirmed."
+          "View the exterior only; do not enter restricted areas or operational facilities.",
+          "Avoid the riverside during high water or strong winds and obey local restrictions.",
+          "Watch for cyclists and runners on riverside paths.",
+          "The nearby Arakawa Museum of Aqua (amoa) explains flood-control history and has separate opening days."
         ],
         "ko": [
-          "강변에서 외관을 관람한다.",
-          "매사냥 훈련의 공개 일정은 확인되지 않았다."
+          "외관 관람이 기본이며 관리 시설이나 출입 금지 구역에 들어가지 않는다.",
+          "수위 상승이나 강풍 때는 강변에 접근하지 말고 현장 통제를 따른다.",
+          "강변 산책로에서 자전거와 달리기 이용자에 주의한다.",
+          "인근 아라카와 치수자료관(amoa)에서 치수 역사를 배울 수 있으며 개관일은 수문 외관 관람과 별도이다."
         ]
       },
       "address": "東京都北区志茂5丁目41番先",
-      "tourismType": "spot"
+      "tourismType": "spot",
+      "highlights": [
+        {
+          "name": "赤い鋼製引上扉と鉄筋コンクリート構造",
+          "name_i18n": {
+            "ja": "赤い鋼製引上扉と鉄筋コンクリート構造",
+            "zh": "红色升降闸门与混凝土结构",
+            "en": "Red lifting gates and concrete structure",
+            "ko": "붉은 승강식 수문과 콘크리트 구조"
+          },
+          "desc": "61.8mの水門に5門が並ぶ。大正期の河川土木技術を伝える。",
+          "desc_i18n": {
+            "ja": "61.8mの水門に5門が並ぶ。大正期の河川土木技術を伝える。",
+            "zh": "61.8米水门排列5道闸门，展现大正时期河川工程技术。",
+            "en": "Five gates span the 61.8-metre structure, illustrating Taisho-era river engineering.",
+            "ko": "61.8m 구조물에 5개의 수문이 나란히 있어 다이쇼 시대 하천 토목 기술을 보여 준다."
+          },
+          "sourceUrl": "https://kunishitei.bunka.go.jp/heritage/detail/102/00005567",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "荒川と隅田川の分岐",
+          "name_i18n": {
+            "ja": "荒川と隅田川の分岐",
+            "zh": "荒川与隅田川分流处",
+            "en": "Arakawa–Sumida junction",
+            "ko": "아라카와강·스미다강 분기점"
+          },
+          "desc": "荒川放水路と旧河道の分岐で、水門が設けられた理由を地形から理解できる。",
+          "desc_i18n": {
+            "ja": "荒川放水路と旧河道の分岐で、水門が設けられた理由を地形から理解できる。",
+            "zh": "从放水路与旧河道的分流地形理解水门的设置原因。",
+            "en": "The junction of the floodway and former channel explains why the gate was built here.",
+            "ko": "방수로와 옛 물길의 분기 지형에서 수문 설치 이유를 이해할 수 있다."
+          },
+          "sourceUrl": "https://www.ktr.mlit.go.jp/arajo/arajo00569.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "岩淵水門（青水門）",
+          "name_i18n": {
+            "ja": "岩淵水門（青水門）",
+            "zh": "岩渊水门（青水门）",
+            "en": "New Iwabuchi Gate (Blue Gate)",
+            "ko": "이와부치 수문(청수문)"
+          },
+          "desc": "下流にある1982年完成の現役水門。赤水門と比較できる。",
+          "desc_i18n": {
+            "ja": "下流にある1982年完成の現役水門。赤水門と比較できる。",
+            "zh": "下游1982年建成的现役水门，可与赤水门对照观察。",
+            "en": "The operational gate completed downstream in 1982 provides a contrast with the red gate.",
+            "ko": "하류에 1982년 완공된 현역 수문으로 붉은 수문과 비교할 수 있다."
+          },
+          "sourceUrl": "https://www.ktr.mlit.go.jp/arage/arage00647.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "荒川の増水記録ポール",
+          "name_i18n": {
+            "ja": "荒川の増水記録ポール",
+            "zh": "荒川洪水水位纪念柱",
+            "en": "Historical flood-level marker",
+            "ko": "아라카와 홍수 수위 기록 기둥"
+          },
+          "desc": "旧水門手前の記録ポールは1947年カスリーン台風時などの洪水水位を示す。",
+          "desc_i18n": {
+            "ja": "旧水門手前の記録ポールは1947年カスリーン台風時などの洪水水位を示す。",
+            "zh": "旧水门前的纪念柱标示1947年凯瑟琳台风等洪水的水位。",
+            "en": "The marker near the old gate records historical flood levels, including the 1947 Typhoon Kathleen flood.",
+            "ko": "옛 수문 앞 기둥에는 1947년 캐슬린 태풍 등 과거 홍수 수위가 표시되어 있다."
+          },
+          "sourceUrl": "https://www.ktr.mlit.go.jp/arajo/arajo00569.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "中州のモニュメント",
+          "name_i18n": {
+            "ja": "中州のモニュメント",
+            "zh": "河中沙洲纪念物",
+            "en": "Monuments on the river island",
+            "ko": "하중도 기념물"
+          },
+          "desc": "周辺緑地には青野正の作品「月を射る」と草刈競技を記念する「草刈の碑」がある。",
+          "desc_i18n": {
+            "ja": "周辺緑地には青野正の作品「月を射る」と草刈競技を記念する「草刈の碑」がある。",
+            "zh": "周边绿地设有青野正的作品《射月》和纪念割草比赛的草刈碑。",
+            "en": "The nearby green space contains Tadashi Aono's sculpture and a monument commemorating grass-cutting competitions.",
+            "ko": "주변 녹지에는 아오노 다다시의 조형 작품과 풀베기 대회를 기념하는 비석이 있다."
+          },
+          "sourceUrl": "https://kanko.city.kita.lg.jp/spot/240-2/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        }
+      ]
     },
     {
       "name": "デイリーチコ",

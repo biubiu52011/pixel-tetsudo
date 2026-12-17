@@ -504,3 +504,26 @@ test('南池袋公園：四语开园时间、年末休园、看点及原园界',
     assert.ok(!html.includes('city.toshima.lg.jp'));
   }
 });
+
+test('旧岩淵水門：四语治水史、重要文化财、五项看点及原图',()=>{
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const spot=data.spots.find(s=>s.name==='旧岩淵水門（赤水門）');
+  const audit=JSON.parse(read('data/core/tourism_old_iwabuchi_gate_review_20261217.json'));
+  assert.deepEqual(spot,audit.after);
+  for(const key of ['name','coord','image','imageSource','tags','address']) assert.deepEqual(spot[key],audit.before[key]);
+  assert.equal(spot.tourismType,'spot');
+  assert.equal(spot.geometry,undefined);
+  assert.equal(spot.highlights.length,5);
+  assert.equal(spot.dist,'赤羽駅 東口 徒歩約20分／赤羽岩淵駅 徒歩約15分');
+  for(const lang of ['ja','zh','en','ko']){
+    assert.equal(spot.desc_i18n[lang].split('\n\n').length,3);
+    assert.equal(spot.tips_i18n[lang].length,4);
+    assert.ok(spot.highlights.every(h=>h.name_i18n[lang]&&h.desc_i18n[lang]&&h.sourceType==='official'&&!h.image));
+    const {C,render}=setup(lang),html=render(spot);
+    assert.equal(C.getSpotType(spot),'spot');
+    for(const date of ['1916','1924','1982','2024']) assert.ok(html.includes(date));
+    for(const h of spot.highlights) assert.ok(html.includes(C.escapeHtml(h.name_i18n[lang])));
+    assert.ok(html.includes('guide-list'));
+    assert.doesNotMatch(html,/kunishitei\.bunka\.go\.jp|ktr\.mlit\.go\.jp|kanko\.city\.kita\.lg\.jp/);
+  }
+});
