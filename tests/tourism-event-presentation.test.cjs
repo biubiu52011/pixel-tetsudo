@@ -48,6 +48,7 @@ test('官方活动日期及三套观光数据一致',()=>{
   assert.equal(find('三社祭（浅草神社例大祭）').nextDate.ja,'2027年5月14日～16日');
   for(const name of ['隅田川花火大会','神宮外苑花火大会','東京高円寺阿波おどり']) assert.equal(find(name).nextDate,undefined);
   assert.equal(find('足立の花火').pastEditions.find(e=>e.num===46).status,'cancelled');
+  assert.deepEqual(find('足立の花火').coord,[35.758052,139.803669]); // 足立区官网虹の広場代表点
   assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);
   const w={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),w);
   assert.equal(JSON.stringify(w.window.RAILWAY_TOURISM),JSON.stringify(data));

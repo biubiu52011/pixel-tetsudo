@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-17",
+  "name": "足立の花火",
+  "baseline": "63f856f8afb4d96295a053c3af4a0aa8e1b8a7a6",
+  "before": [
+    35.775,
+    139.80473
+  ],
+  "after": [
+    35.758052,
+    139.803669
+  ],
+  "coordinateOrder": "latitude, longitude",
+  "sourceUrl": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/nijinohiroba.html",
+  "sourceMapUrl": "https://maps.google.com/maps?q=35.758052%2C139.803669",
+  "eventSourceUrl": "https://www.adachikanko.net/adachi_no_hanabi48",
+  "note": "官网明确该处为花火观赏地点。作为千住侧代表点，不是入口、打上位置或全场几何。未取得年度边界，不构造几何。其他事实不变。"
+}
