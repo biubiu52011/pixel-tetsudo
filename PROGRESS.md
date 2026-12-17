@@ -4,6 +4,11 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-17 — 東書文庫主图补入（PARTIAL）
+
+- Wikimedia Commons 的 Abasaa（あばさー）2012年建筑实拍，文件直接标注東書文庫，作者本人发布为公有领域（PD-self）；采用1280×960缩图补入，记录来源、许可和图像哈希。历史照片仅代表建筑，不证明当前开放。证据 `data/audits/tourism-image-supplement-tosho-bunko-20261217.json`。其余缺图继续核查。
+- 三套观光数据、缓存105→106和页面资源指纹同步；本地专项验证通过，正式CI及线上回读待核。
+
 ## 2026-12-17 — 東京ドームシティ主图补入（PARTIAL）
 
 - Wikimedia Commons 的 Lucas Garron 实拍可辨ビッグ・オー摩天轮及过山车轨道，位置与对象吻合，CC0 1.0。采用1280×821缩图补入原缺图记录，记录作者、许可与来源；2014年历史照片仅代表设施景观，不证明当前运营。证据 `data/audits/tourism-image-supplement-tokyo-dome-20261217.json`。其余缺图与既有图片权利链继续逐张核查。
