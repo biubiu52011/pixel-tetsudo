@@ -417,5 +417,107 @@
       "scope": "Three exact named pedestrian centerlines (main arcade, west street, east street); approximate mapped extent, not current membership or legal boundary.",
       "reviewStatus": "mapped-reference"
     }
+  },
+  "followupIntroductionOptimization": {
+    "date": "2026-12-17",
+    "scope": "四语景点介绍及游览建议；保留后续商店街费用统一规范与原始历史审计",
+    "sources": [
+      {
+        "url": "https://www.kanko.city.kita.lg.jp/spot/302-2/",
+        "supports": "北区最大规模及相连的十条富士见银座商店街"
+      },
+      {
+        "url": "https://www.enjoytokyo.jp/spot/l_20112847/",
+        "supports": "东京三大银座之一"
+      },
+      {
+        "url": "https://www.gotokyo.org/jp/spot/670/index.html",
+        "supports": "熟食、食べ歩き及购物"
+      },
+      {
+        "url": "https://jujo-ginza.com/shop/",
+        "supports": "商户类别"
+      },
+      {
+        "url": "https://jujo-ginza.com/aboutus/access/",
+        "supports": "北口入口"
+      }
+    ],
+    "before": {
+      "desc": "JR十条駅北口から続くアーケード商店街。惣菜店や飲食店、食品店、衣料品店などが軒を連ね、下町ならではの買い物や食べ歩きを楽しめる。",
+      "desc_i18n": {
+        "ja": "JR十条駅北口から続くアーケード商店街。惣菜店や飲食店、食品店、衣料品店などが軒を連ね、下町ならではの買い物や食べ歩きを楽しめる。",
+        "zh": "从JR十条站北口延伸的拱廊商店街，汇集熟食店、餐饮店、食品店和服装店等，适合体验东京老城区的日常购物与美食。",
+        "en": "A covered shopping street extending from the north exit of JR Jujo Station. Delicatessens, restaurants, food shops and clothing stores offer a taste of everyday life in Tokyo’s traditional neighborhoods.",
+        "ko": "JR 주조역 북쪽 출구에서 이어지는 아케이드 상점가. 반찬 가게, 음식점, 식료품점, 의류점 등이 늘어서 있어 도쿄 서민 거리의 일상적인 쇼핑과 먹거리를 즐길 수 있다."
+      },
+      "tips": [
+        "惣菜や軽食の食べ歩きを楽しめる",
+        "アーケードのある通りは雨の日も歩きやすい",
+        "営業時間や定休日は各店舗で確認する"
+      ],
+      "tips_i18n": {
+        "ja": [
+          "惣菜や軽食の食べ歩きを楽しめる",
+          "アーケードのある通りは雨の日も歩きやすい",
+          "営業時間や定休日は各店舗で確認する"
+        ],
+        "zh": [
+          "可品尝熟食和小吃",
+          "有拱廊的街道在雨天也便于步行",
+          "营业时间及休息日请向各店确认"
+        ],
+        "en": [
+          "Enjoy ready-to-eat foods and snacks",
+          "Covered sections are convenient on rainy days",
+          "Check each shop’s opening hours and closing days"
+        ],
+        "ko": [
+          "반찬과 간식을 즐길 수 있다",
+          "아케이드가 있는 구간은 비 오는 날에도 걷기 편하다",
+          "영업시간과 휴무일은 각 점포에서 확인한다"
+        ]
+      }
+    },
+    "after": {
+      "desc": "東京三大銀座の一つに数えられる、北区最大規模の商店街。JR十条駅北口から続くアーケードには、手頃な価格の惣菜店や精肉店、和菓子店、衣料品店などが軒を連ねる。地元の暮らしを支える商店街として親しまれ、隣接する十条富士見銀座商店街と合わせて、下町の雰囲気や食べ歩きを楽しめる。",
+      "desc_i18n": {
+        "ja": "東京三大銀座の一つに数えられる、北区最大規模の商店街。JR十条駅北口から続くアーケードには、手頃な価格の惣菜店や精肉店、和菓子店、衣料品店などが軒を連ねる。地元の暮らしを支える商店街として親しまれ、隣接する十条富士見銀座商店街と合わせて、下町の雰囲気や食べ歩きを楽しめる。",
+        "zh": "东京三大银座商店街之一，也是东京都北区规模最大的商店街之一。从JR十条站北口延伸的拱廊街道上，聚集着价格亲民的熟食店、肉铺、日式点心店及服装店。这条商店街服务着当地居民的日常生活，与相邻的十条富见银座商店街一同游览，可体验东京下町风情和街头美食。",
+        "en": "Known as one of Tokyo’s three major Ginza shopping streets, Jujo Ginza is among the largest shopping streets in Kita City. Its covered arcade starts at JR Jujo Station’s north exit and is lined with affordable prepared-food shops, butchers, Japanese confectionery shops and clothing stores. A part of everyday local life, it can be explored together with the adjoining Jujo Fujimi Ginza Shopping Street for traditional neighborhood atmosphere and snacks.",
+        "ko": "도쿄 3대 긴자 상점가 중 하나로 꼽히는 기타구 최대 규모의 상점가. JR 주조역 북쪽 출구에서 이어지는 아케이드에는 부담 없는 가격의 반찬 가게와 정육점, 일본 전통 과자점, 의류점 등이 늘어서 있다. 지역 주민의 일상을 지탱하는 상점가로, 인접한 주조 후지미 긴자 상점가와 함께 둘러보며 도쿄 서민 거리의 분위기와 먹거리를 즐길 수 있다."
+      },
+      "tips": [
+        "手頃な価格の惣菜や揚げ物を楽しめる",
+        "アーケードのある通りは雨の日も散策しやすい",
+        "十条富士見銀座商店街と合わせて散策できる"
+      ],
+      "tips_i18n": {
+        "ja": [
+          "手頃な価格の惣菜や揚げ物を楽しめる",
+          "アーケードのある通りは雨の日も散策しやすい",
+          "十条富士見銀座商店街と合わせて散策できる"
+        ],
+        "zh": [
+          "可品尝价格亲民的熟食和炸物",
+          "有拱廊的街道在雨天也便于游览",
+          "可与十条富见银座商店街一同游览"
+        ],
+        "en": [
+          "Try affordable prepared foods and fried snacks",
+          "Covered sections are convenient for strolling on rainy days",
+          "Explore the adjoining Jujo Fujimi Ginza Shopping Street as well"
+        ],
+        "ko": [
+          "부담 없는 가격의 반찬과 튀김을 즐길 수 있다",
+          "아케이드가 있는 구간은 비 오는 날에도 걷기 편하다",
+          "인접한 주조 후지미 긴자 상점가와 함께 둘러볼 수 있다"
+        ]
+      }
+    },
+    "notes": [
+      "不写易变的加盟店数量；不恢复无可靠依据的发源地及最低物价排名。",
+      "费用保持店舗ごとの価格設定による；历史 before/after 快照不改写。"
+    ]
   }
 }
