@@ -332,3 +332,24 @@ test('大橋公園：免费开放四语修正、历史看点与公园边界保�
     assert.ok(setup(lang).render(spot).includes('1689'));
   }
 });
+
+
+test('BiVi南千住四层导览、四语名称与到访指南保持现役数据契约', () => {
+  const spot = JSON.parse(read('data/core/tourism_data.json')).spots.find(s => s.name === 'Bivi 南千住');
+  assert.ok(spot);
+  const review = JSON.parse(read('data/core/tourism_bivi_minamisenju_review_20261217.json'));
+  assert.deepEqual(spot, review.after);
+  assert.deepEqual(spot.coord, review.before.coord);
+  assert.equal(spot.tourismType, 'spot');
+  assert.equal(spot.image, undefined);
+  for (const lang of ['ja','zh','en','ko']) {
+    const { C, render } = setup(lang);
+    assert.equal(C.getSpotType(spot), 'spot');
+    const html = render(spot);
+    assert.deepEqual(Array.from(html.matchAll(/data-floor="([^"]+)"/g), m => m[1]), ['4F','3F','2F','1F']);
+    for (const row of spot.floorGuide) assert.ok(html.includes(C.escapeHtml(row.desc_i18n[lang])));
+    assert.equal((html.match(/class="floor-facility"/g)||[]).length, 1);
+    assert.equal((html.match(/class="guide-row"/g)||[]).length, 5);
+    assert.ok(!html.includes('www.e-bivi.com'));
+  }
+});

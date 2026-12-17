@@ -2698,43 +2698,172 @@
         35.733792,
         139.799786
       ],
-      "dist": "1 min walk",
-      "desc": "駅に直結していて便利。イタリアンや定食、生活雑貨店など、気軽に入れる飲食店が中心。ちょっとした食事や買い物にちょうどいい。",
+      "dist": "JR・東京メトロ・TX南千住駅から徒歩約2分（公式案内）",
+      "desc": "南千住駅の東側に位置する大和リースの複合商業施設。地上4階に飲食店、コンビニエンスストア、薬局、携帯電話ショップ、医療機関、スポーツクラブなどが入居する。\n\n1階には日常の買い物や生活サービス、2階には飲食・娯楽・美容・教育施設などが集まる。3階はクリニックや調剤薬局、スポーツクラブが中心で、4階にはスポーツクラブの受付がある。\n\nJR常磐線、東京メトロ日比谷線、つくばエクスプレスの南千住駅から徒歩約2分。駅周辺で食事や買い物、通院、運動などに利用される生活密着型の施設で、営業時間は店舗ごとに異なる。",
       "tags": [
         "all",
         "mall",
         "shopping",
         "food"
       ],
-      "image": "../images/観光地/Bivi 南千住.jpg",
-      "hours": "10:00～21:00（店舗により異なる）",
-      "fee": "無料",
+      "hours": "店舗・施設により異なる（コンビニは24時間営業）",
+      "fee": "入館無料（各店舗・施設の利用料は別途）",
       "name_i18n": {
-        "ja": "Bivi 南千住",
-        "zh": "Bivi 南千住",
-        "en": "Bivi Minami-Senju",
-        "ko": "비비 미나미센쥬"
+        "ja": "BiVi南千住",
+        "zh": "BiVi南千住",
+        "en": "BiVi Minami-Senju",
+        "ko": "비비 미나미센주"
       },
       "desc_i18n": {
-        "ja": "駅に直結していて便利。イタリアンや定食、生活雑貨店など、気軽に入れる飲食店が中心。ちょっとした食事や買い物にちょうどいい。",
-        "zh": "车站直结很方便。以意式餐厅、定食、生活杂货店等轻松进入的餐饮店为主。吃个便饭或买点东西正好。",
-        "en": "Conveniently connected directly to the station. Mostly casual eateries like Italian restaurants, teishoku places, and lifestyle goods shops. Perfect for a quick meal or small shopping trip.",
-        "ko": "역과 직결되어 편리해요. 이탈리안이나 정식, 생활 잡화점 등 가볍게 들어갈 수 있는 식당이 중심. 가벼운 식사나 쇼핑에 딱 좋아요."
+        "ja": "南千住駅の東側に位置する大和リースの複合商業施設。地上4階に飲食店、コンビニエンスストア、薬局、携帯電話ショップ、医療機関、スポーツクラブなどが入居する。\n\n1階には日常の買い物や生活サービス、2階には飲食・娯楽・美容・教育施設などが集まる。3階はクリニックや調剤薬局、スポーツクラブが中心で、4階にはスポーツクラブの受付がある。\n\nJR常磐線、東京メトロ日比谷線、つくばエクスプレスの南千住駅から徒歩約2分。駅周辺で食事や買い物、通院、運動などに利用される生活密着型の施設で、営業時間は店舗ごとに異なる。",
+        "zh": "位于南千住站东侧的大和租赁综合商业设施。地上四层设有餐厅、便利店、药局、手机营业厅、医疗机构及健身俱乐部等。\n\n一层集中日常购物和生活服务；二层以餐饮、娱乐、美容及教育设施等为主。三层设有诊所、调剂药局和健身俱乐部，四层为健身俱乐部接待处。\n\n距JR常磐线、东京Metro日比谷线和筑波快线南千住站步行约两分钟。设施面向周边居民的餐饮、购物、就诊及运动等日常需求，各商户营业时间不同。",
+        "en": "A four-storey mixed-use commercial centre operated by Daiwa Lease east of Minami-Senju Station, housing restaurants, a convenience store, pharmacies, mobile phone shops, clinics and a fitness club.\n\nThe first floor focuses on everyday shopping and services. The second combines dining, entertainment, beauty and education; the third houses clinics, a dispensing pharmacy and the fitness club, whose reception is on the fourth floor.\n\nAbout two minutes on foot from Minami-Senju Station on the JR Joban Line, Tokyo Metro Hibiya Line and Tsukuba Express, the centre serves everyday local needs for meals, shopping, medical care and exercise. Opening hours vary by tenant.",
+        "ko": "미나미센주역 동쪽에 위치한 다이와리스의 복합 상업시설이다. 지상 4층에 음식점, 편의점, 약국, 휴대전화 매장, 의료기관, 스포츠클럽 등이 입점해 있다.\n\n1층에는 일상 쇼핑과 생활 서비스, 2층에는 식당·오락·미용·교육 시설 등이 모여 있다. 3층에는 의원과 조제약국, 스포츠클럽이 있으며 4층은 스포츠클럽 접수처이다.\n\nJR 조반선, 도쿄메트로 히비야선, 쓰쿠바 익스프레스 미나미센주역에서 도보 약 2분이다. 식사·쇼핑·진료·운동 등 지역 주민의 생활 수요를 지원하며 영업시간은 점포별로 다르다."
       },
       "hours_i18n": {
-        "ja": "10:00～21:00（店舗により異なる）",
-        "zh": "10:00～21:00（因店铺而异）",
-        "en": "10:00～21:00（Varies by store）",
-        "ko": "10:00～21:00（점포마다 상이）"
+        "ja": "店舗・施設により異なる（コンビニは24時間営業）",
+        "zh": "各商户及设施不同（便利店24小时营业）",
+        "en": "Varies by tenant; convenience store open 24 hours",
+        "ko": "점포·시설별 상이(편의점 24시간 영업)"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "免费",
-        "en": "Free",
-        "ko": "무료"
+        "ja": "入館無料（各店舗・施設の利用料は別途）",
+        "zh": "免费入馆（各商户及设施消费另计）",
+        "en": "Free admission; tenant charges separate",
+        "ko": "입장 무료(점포·시설 이용료 별도)"
       },
       "address": "東京都荒川区南千住4-7-1",
-      "tourismType": "spot"
+      "tourismType": "spot",
+      "floorGuide": [
+        {
+          "floor": "4F",
+          "name": "スポーツクラブ受付",
+          "name_i18n": {
+            "ja": "スポーツクラブ受付",
+            "zh": "健身俱乐部接待处",
+            "en": "Fitness club reception",
+            "ko": "스포츠클럽 접수처"
+          },
+          "desc": "セントラルウェルネスクラブ南千住の受付",
+          "desc_i18n": {
+            "ja": "セントラルウェルネスクラブ南千住の受付",
+            "zh": "Central Wellness Club 南千住接待处",
+            "en": "Central Wellness Club Minami-Senju reception",
+            "ko": "센트럴 웰니스 클럽 미나미센주 접수처"
+          }
+        },
+        {
+          "floor": "3F",
+          "name": "クリニック・スポーツ",
+          "name_i18n": {
+            "ja": "クリニック・スポーツ",
+            "zh": "医疗及健身",
+            "en": "Clinics & fitness",
+            "ko": "의료·스포츠"
+          },
+          "desc": "婦人科・小児科・内科・耳鼻咽喉科・調剤薬局・スポーツクラブ",
+          "desc_i18n": {
+            "ja": "婦人科・小児科・内科・耳鼻咽喉科・調剤薬局・スポーツクラブ",
+            "zh": "妇科、儿科、内科、耳鼻喉科、调剂药局、健身俱乐部",
+            "en": "Gynaecology, paediatrics, internal medicine, ENT, dispensing pharmacy and fitness club",
+            "ko": "산부인과·소아과·내과·이비인후과·조제약국·스포츠클럽"
+          }
+        },
+        {
+          "floor": "2F",
+          "name": "飲食・娯楽・生活サービス",
+          "name_i18n": {
+            "ja": "飲食・娯楽・生活サービス",
+            "zh": "餐饮、娱乐及生活服务",
+            "en": "Dining, entertainment & services",
+            "ko": "식당·오락·생활 서비스"
+          },
+          "desc": "サイゼリヤ・ビッグエコー・七輪焼肉安安・学習塾・小児歯科矯正歯科・写真館・美容室",
+          "desc_i18n": {
+            "ja": "サイゼリヤ・ビッグエコー・七輪焼肉安安・学習塾・小児歯科矯正歯科・写真館・美容室",
+            "zh": "萨莉亚、BIG ECHO、安安烧肉、补习班、儿童及矫正牙科、摄影馆、美容室",
+            "en": "Saizeriya, Big Echo karaoke, Anan yakiniku, tutoring, paediatric dentistry and orthodontics, photo studio and hair salon",
+            "ko": "사이제리야·빅에코 노래방·안안 야키니쿠·학원·소아치과 및 교정치과·사진관·미용실"
+          }
+        },
+        {
+          "floor": "1F",
+          "name": "日常の買い物・生活サービス",
+          "name_i18n": {
+            "ja": "日常の買い物・生活サービス",
+            "zh": "日常购物及生活服务",
+            "en": "Everyday shopping & services",
+            "ko": "일상 쇼핑·생활 서비스"
+          },
+          "desc": "大阪王将・セブンイレブン・薬局・整形外科・不動産店・au・ソフトバンク・銀座コージーコーナー",
+          "desc_i18n": {
+            "ja": "大阪王将・セブンイレブン・薬局・整形外科・不動産店・au・ソフトバンク・銀座コージーコーナー",
+            "zh": "大阪王将、7-Eleven、药局、骨科诊所、房地产门店、au、SoftBank、银座Cozy Corner",
+            "en": "Osaka Ohsho, 7-Eleven, pharmacies, orthopaedic clinic, real estate agency, au, SoftBank and Ginza Cozy Corner",
+            "ko": "오사카 오쇼·세븐일레븐·약국·정형외과·부동산·au·소프트뱅크·긴자 코지코너"
+          }
+        }
+      ],
+      "facilities": [
+        {
+          "type": "atm",
+          "floors": [
+            "1F"
+          ],
+          "note_i18n": {
+            "ja": "セブンイレブン店内",
+            "zh": "7-Eleven店内",
+            "en": "Inside 7-Eleven",
+            "ko": "세븐일레븐 매장 내"
+          }
+        }
+      ],
+      "floorGuideSources": [
+        "https://www.e-bivi.com/minamisenju/shop/floor.jsp?fid=1f",
+        "https://www.e-bivi.com/minamisenju/shop/floor.jsp?fid=2f",
+        "https://www.e-bivi.com/minamisenju/shop/floor.jsp?fid=3f",
+        "https://www.e-bivi.com/minamisenju/shop/floor.jsp?fid=4f",
+        "https://www.e-bivi.com/minamisenju/shop/access.jsp",
+        "https://www.e-bivi.com/minamisenju/shop/faq.jsp",
+        "https://www.e-bivi.com/minamisenju/shop/page.jsp?id=25"
+      ],
+      "tips": [
+        "JR・TX南千住駅と日比谷線南千住駅北口から徒歩約2分。日比谷線からは段差を避けるバリアフリー経路も案内されている。",
+        "立体駐車場44台、8:00～24:00。最初の30分無料、以降30分200円。高さ2.0m・幅1.85mまで。障害者用1台分あり、駐車サービスは店舗別。",
+        "駐輪場は自転車270台、バイク19台。自転車A区画は2時間、D区画は3時間無料。バイクは2時間無料。その後は区画別料金。無料時間内も精算機の操作が必要。",
+        "授乳室、車いす・ベビーカーの貸出はない。ペット同伴不可（盲導犬・聴導犬・介助犬を除く）。",
+        "館内撮影は施設の案内により不可。忘れ物は管理事務所（03-3891-4810）へ問い合わせ。"
+      ],
+      "tips_i18n": {
+        "ja": [
+          "JR・TX南千住駅と日比谷線南千住駅北口から徒歩約2分。日比谷線からは段差を避けるバリアフリー経路も案内されている。",
+          "立体駐車場44台、8:00～24:00。最初の30分無料、以降30分200円。高さ2.0m・幅1.85mまで。障害者用1台分あり、駐車サービスは店舗別。",
+          "駐輪場は自転車270台、バイク19台。自転車A区画は2時間、D区画は3時間無料。バイクは2時間無料。その後は区画別料金。無料時間内も精算機の操作が必要。",
+          "授乳室、車いす・ベビーカーの貸出はない。ペット同伴不可（盲導犬・聴導犬・介助犬を除く）。",
+          "館内撮影は施設の案内により不可。忘れ物は管理事務所（03-3891-4810）へ問い合わせ。"
+        ],
+        "zh": [
+          "JR及筑波快线南千住站、日比谷线南千住站北口步行约2分钟；日比谷线另有无障碍到达路线。",
+          "立体停车场44位，8:00–24:00，前30分钟免费，之后每30分钟200日元。限高2.0米、限宽1.85米。设1个无障碍车位，停车优惠因店而异。",
+          "自行车270位、摩托车19位。自行车A区免费2小时、D区3小时；摩托车免费2小时，之后按区收费。免费时段离场也须操作结算机。",
+          "无哺乳室，不提供轮椅及婴儿车租借。禁止宠物入馆，导盲犬、助听犬和介助犬除外。",
+          "馆内禁止拍摄。遗失物请联系管理办公室（03-3891-4810）。"
+        ],
+        "en": [
+          "About two minutes from JR/TX Minami-Senju and the Hibiya Line north exit; a step-free route is indicated from the Hibiya Line.",
+          "44-space multistorey car park, 08:00–24:00; first 30 minutes free, then ¥200 per 30 minutes. Height 2.0 m, width 1.85 m; one accessible space. Tenant discounts vary.",
+          "Bicycle parking: 270; motorcycles: 19. Bicycles free for two hours in zone A and three in D; motorcycles free for two hours. Zone-specific fees then apply; use the payment machine even within the free period.",
+          "No nursing room, wheelchair or stroller loan. Pets not permitted except guide, hearing and assistance dogs.",
+          "Photography inside is prohibited by the facility. Contact the management office for lost property (03-3891-4810)."
+        ],
+        "ko": [
+          "JR·TX 미나미센주역 및 히비야선 미나미센주역 북쪽 출구에서 도보 약 2분. 히비야선에서 무단차 이동 경로도 안내된다.",
+          "입체주차장 44대, 08:00~24:00. 최초 30분 무료, 이후 30분당 200엔. 높이 2.0m·폭 1.85m 제한, 장애인 주차 1면. 할인은 점포별 상이.",
+          "자전거 270대, 오토바이 19대. 자전거 A구역 2시간·D구역 3시간 무료, 오토바이 2시간 무료. 이후 구역별 요금이 적용되며 무료 시간 내에도 정산기 조작 필요.",
+          "수유실, 휠체어·유모차 대여 없음. 반려동물 동반 불가(안내견·청각장애인 보조견·介助견 제외).",
+          "시설 안내에 따라 실내 촬영 금지. 분실물은 관리사무소(03-3891-4810)에 문의."
+        ]
+      }
     },
     {
       "name": "汐入公園",
