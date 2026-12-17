@@ -4,6 +4,10 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-17 — 修正都市農業公園提交的页面指纹（PARTIAL）
+
+- [CD 50029263393](https://github.com/biubiu52011/pixel-tetsudo/actions/runs/50029263393) 数据生成检查通过，七页脚本指纹预检失败；实际 db-loader Git LF 内容 SHA-1 为 e235f5c551e00f52719e30913dd0ac35d7856852，页面误使用13位 e235f5c551e00。按现有生成器12位契约修正为 e235f5c551e0，七页一致；不更改脚本顺序、数据或CI门禁。完整CI与线上回读待核。
+
 ## 2026-12-17 — 都市農業公園主体范围（PARTIAL）
 
 - 从 OSM way/1365539756 的固定快照提取明确命名的42,108㎡主体面，30坐标含闭合点，保留原代表点、介绍及图片；官方管理范围由两个公园/绿地的部分组成，河川敷花坛等未确认边界不填，不能视为完整法定园区。来源和范围见 `data/core/tourism_geometry_audit_urban_agriculture_20261217.json`。
