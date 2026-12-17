@@ -354,5 +354,44 @@
     ],
     "unmatched": "Other current menu items do not yet have individually verified photographs in this check.",
     "publication": "No image bytes copied, no live menu image fields changed. The later global food-media withdrawal and regression test prohibit publication; confirm rights and any scoped policy change before activation."
+  },
+  "uploadedImageIntake": {
+    "date": "2026-12-17",
+    "status": "prepared_not_uploaded",
+    "source": "user_upload",
+    "reusePermission": "unverified",
+    "notes": "Original JPEGs verified locally, staged as a ZIP with checksums. Binary GitHub upload unavailable in this session; paths below are proposed, not live references. Images 2 and 3 show parfait and drinks; exact set name unverified. Do not assign to unrelated dishes.",
+    "images": [
+      {
+        "original": "IMG_5766.jpeg",
+        "path": "images/料理/KiKi北千住_90_KiKiパフェ.jpg",
+        "item": "KiKiパフェ",
+        "role": "primary",
+        "width": 1200,
+        "height": 800,
+        "bytes": 119919,
+        "sha256": "550994d16a622811fd308f7d5ee0a46e9689ffd6c8cc179f59423bbf070c85d6"
+      },
+      {
+        "original": "IMG_5768.jpeg",
+        "path": "images/料理/KiKi北千住_91_パフェセット.jpg",
+        "item": "パフェセット",
+        "role": "candidate_set",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 424058,
+        "sha256": "c64974337e5862ab42bdca6e3740702afe003f4a83e79eaf8cd534869df4e191"
+      },
+      {
+        "original": "IMG_5770.jpeg",
+        "path": "images/料理/KiKi北千住_92_パフェセット.jpg",
+        "item": "パフェセット",
+        "role": "alternate_candidate_set",
+        "width": 2560,
+        "height": 1860,
+        "bytes": 575446,
+        "sha256": "6c860b77eaf74323a9290169d260a6fb38819fe20e0643ce72ab2be0604b5f12"
+      }
+    ]
   }
 }
