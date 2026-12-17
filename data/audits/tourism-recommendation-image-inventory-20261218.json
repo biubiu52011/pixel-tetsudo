@@ -1,0 +1,1358 @@
+{
+  "date": "2026-12-18",
+  "base": "b2a44224948ce1c5861100958034b905dbf2e7f7",
+  "scope": "现役推荐商品及 images/料理 图库；仅名称、引用与 Git Blob SHA 对照，未作目视、商品身份或许可核验。已撤回素材不自动恢复。",
+  "totals": {
+    "files": 108,
+    "active": 1,
+    "unlinkedExact": 92,
+    "mismatch": 15,
+    "duplicateGroups": 3,
+    "priorityCandidates": 25
+  },
+  "files": [
+    {
+      "file": "AREUM BAGEL 北千住店_90_抹茶あんこ餅.jpg",
+      "sha": "aeab1c58b24181f4bae949594b224fbd42ed1c02",
+      "shop": "AREUM BAGEL 北千住店",
+      "number": "90",
+      "item": "抹茶あんこ餅",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "AREUM BAGEL 北千住店_91_ドバイチョコ.jpg",
+      "sha": "412d934b884ff90f9f6cc61f9b99d28af6a07bee",
+      "shop": "AREUM BAGEL 北千住店",
+      "number": "91",
+      "item": "ドバイチョコ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "AREUM BAGEL 北千住店_92_プレーンベーグル.jpg",
+      "sha": "1489b5cdc8c1f75a45536323211086acbb37fb4e",
+      "shop": "AREUM BAGEL 北千住店",
+      "number": "92",
+      "item": "プレーンベーグル",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "KiKi北千住_0_くつろぎセット.png",
+      "sha": "4f7536af19f4b77f4147fe175c67240a7e374d81",
+      "shop": "KiKi北千住",
+      "number": "0",
+      "item": "くつろぎセット",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "KiKi北千住_1_KIKIパフェ.png",
+      "sha": "d674afa18158bab03a991530972c4462c6049a0c",
+      "shop": "KiKi北千住",
+      "number": "1",
+      "item": "KIKIパフェ",
+      "status": "name_mismatch_or_retired",
+      "withdrawn": false,
+      "currentMenu": [
+        "くつろぎセット",
+        "KiKiセット",
+        "KiKiパフェ",
+        "炙りたて最中 いちじくバター",
+        "KiKiのレアテリーヌ",
+        "ひんやりわらびもち",
+        "muica 03スパイス煎茶（HOT/ICE）",
+        "05焙煎紅茶GEKKOソーダ",
+        "04ほうじ茶MARUラテ（HOT/ICE）"
+      ]
+    },
+    {
+      "file": "KiKi北千住_2_春のKiKiパフェ.png",
+      "sha": "5e961a025569704c9b02798ac399ff166eb2c80d",
+      "shop": "KiKi北千住",
+      "number": "2",
+      "item": "春のKiKiパフェ",
+      "status": "name_mismatch_or_retired",
+      "withdrawn": false,
+      "currentMenu": [
+        "くつろぎセット",
+        "KiKiセット",
+        "KiKiパフェ",
+        "炙りたて最中 いちじくバター",
+        "KiKiのレアテリーヌ",
+        "ひんやりわらびもち",
+        "muica 03スパイス煎茶（HOT/ICE）",
+        "05焙煎紅茶GEKKOソーダ",
+        "04ほうじ茶MARUラテ（HOT/ICE）"
+      ]
+    },
+    {
+      "file": "KiKi北千住_3_白玉いちご最中.png",
+      "sha": "345954c4e052f717afe8f41e925e3c49bdd160ff",
+      "shop": "KiKi北千住",
+      "number": "3",
+      "item": "白玉いちご最中",
+      "status": "name_mismatch_or_retired",
+      "withdrawn": false,
+      "currentMenu": [
+        "くつろぎセット",
+        "KiKiセット",
+        "KiKiパフェ",
+        "炙りたて最中 いちじくバター",
+        "KiKiのレアテリーヌ",
+        "ひんやりわらびもち",
+        "muica 03スパイス煎茶（HOT/ICE）",
+        "05焙煎紅茶GEKKOソーダ",
+        "04ほうじ茶MARUラテ（HOT/ICE）"
+      ]
+    },
+    {
+      "file": "KiKi北千住_90_KiKiパフェ.jpg",
+      "sha": "66b4702aef68c2f7cf4c6680c7de673f0aa7380c",
+      "shop": "KiKi北千住",
+      "number": "90",
+      "item": "KiKiパフェ",
+      "status": "active",
+      "withdrawn": true
+    },
+    {
+      "file": "KiKi北千住_91_パフェセット.jpg",
+      "sha": "3d93b9e9be2b08815ce2a3a9f34cc1098c1be369",
+      "shop": "KiKi北千住",
+      "number": "91",
+      "item": "パフェセット",
+      "status": "name_mismatch_or_retired",
+      "withdrawn": false,
+      "currentMenu": [
+        "くつろぎセット",
+        "KiKiセット",
+        "KiKiパフェ",
+        "炙りたて最中 いちじくバター",
+        "KiKiのレアテリーヌ",
+        "ひんやりわらびもち",
+        "muica 03スパイス煎茶（HOT/ICE）",
+        "05焙煎紅茶GEKKOソーダ",
+        "04ほうじ茶MARUラテ（HOT/ICE）"
+      ]
+    },
+    {
+      "file": "KiKi北千住_92_パフェセット.jpg",
+      "sha": "bb67f9b8950fd456636da51e3a4045badf2a1882",
+      "shop": "KiKi北千住",
+      "number": "92",
+      "item": "パフェセット",
+      "status": "name_mismatch_or_retired",
+      "withdrawn": false,
+      "currentMenu": [
+        "くつろぎセット",
+        "KiKiセット",
+        "KiKiパフェ",
+        "炙りたて最中 いちじくバター",
+        "KiKiのレアテリーヌ",
+        "ひんやりわらびもち",
+        "muica 03スパイス煎茶（HOT/ICE）",
+        "05焙煎紅茶GEKKOソーダ",
+        "04ほうじ茶MARUラテ（HOT/ICE）"
+      ]
+    },
+    {
+      "file": "TEMARU OMUSUBI STAND_0_焼鮭とクリームチーズのマヨおむすび.jpg",
+      "sha": "6fa3d9ea3dc784906a2ecfe44a8d3b1953cccb7f",
+      "shop": "TEMARU OMUSUBI STAND",
+      "number": "0",
+      "item": "焼鮭とクリームチーズのマヨおむすび",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "TEMARU OMUSUBI STAND_1_韓国おむすびチュモッパ.jpg",
+      "sha": "eae08efacc8dac0ca43a56369754c6b29b96e164",
+      "shop": "TEMARU OMUSUBI STAND",
+      "number": "1",
+      "item": "韓国おむすびチュモッパ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "TEMARU OMUSUBI STAND_2_じゃこガーリック.jpg",
+      "sha": "6e7fb5c8ce80b94bffa591f1500f52b51d1b8d33",
+      "shop": "TEMARU OMUSUBI STAND",
+      "number": "2",
+      "item": "じゃこガーリック",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "TEMARU OMUSUBI STAND_3_大人のわかめおむすび.jpg",
+      "sha": "f73cd3a68aa13a0bcf17d1837345b50efc260a31",
+      "shop": "TEMARU OMUSUBI STAND",
+      "number": "3",
+      "item": "大人のわかめおむすび",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "TEMARU OMUSUBI STAND_4_ツナマヨとかつお節の佃煮おむすび.jpg",
+      "sha": "0653c32a0d7b3875854ed95bc9ee6ce466b978d9",
+      "shop": "TEMARU OMUSUBI STAND",
+      "number": "4",
+      "item": "ツナマヨとかつお節の佃煮おむすび",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "The Mixology_0_季節のフルーツカクテル.jpg",
+      "sha": "3afe3dc9b497b2d411d55971823b77d6e750dc5a",
+      "shop": "The Mixology",
+      "number": "0",
+      "item": "季節のフルーツカクテル",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "The Mixology_1_燻製生チョコ.jpg",
+      "sha": "d9a094cb594a423e3220a290095b28af35d4e2df",
+      "shop": "The Mixology",
+      "number": "1",
+      "item": "燻製生チョコ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "The Mixology_2_おつまみ盛り合わせ.jpg",
+      "sha": "df0dc173198be26e45abb9530997aeafece88d67",
+      "shop": "The Mixology",
+      "number": "2",
+      "item": "おつまみ盛り合わせ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "The Mixology_3_メンフィス風リブ.jpg",
+      "sha": "06b03cd00f4e1e61a09f2c3e025ec1b49f2175e3",
+      "shop": "The Mixology",
+      "number": "3",
+      "item": "メンフィス風リブ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "gonno bakery market_0_チョコタルト.jpg",
+      "sha": "395e7f3cb7661df94697921ba6a3a1b4aa6a78c4",
+      "shop": "gonno bakery market",
+      "number": "0",
+      "item": "チョコタルト",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "gonno bakery market_1_クリームパン.jpg",
+      "sha": "790c9258d7d66192f386104f73e893a025c141b8",
+      "shop": "gonno bakery market",
+      "number": "1",
+      "item": "クリームパン",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "gonno bakery market_2_パンの盛り合わせ.jpg",
+      "sha": "01af4644428a36d5cbea01fae81517f3e0a62edf",
+      "shop": "gonno bakery market",
+      "number": "2",
+      "item": "パンの盛り合わせ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "gonno bakery market_3_フレッシュトマトとバジルのピッツァ.jpg",
+      "sha": "dda97bc4684c9976b6836625bd871875695000f4",
+      "shop": "gonno bakery market",
+      "number": "3",
+      "item": "フレッシュトマトとバジルのピッツァ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "ざわさん 北千住サンロード店_0_酎ハイ.jpg",
+      "sha": "e76c69fdd64b795ca63386e10f89a4aa2544f862",
+      "shop": "ざわさん 北千住サンロード店",
+      "number": "0",
+      "item": "酎ハイ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "ざわさん 北千住サンロード店_1_煮込み.jpg",
+      "sha": "63daa4eef34ec783f43de7077f6d8a1afc0744ec",
+      "shop": "ざわさん 北千住サンロード店",
+      "number": "1",
+      "item": "煮込み",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "ざわさん 北千住サンロード店_2_鶏レバー醤油漬け.jpg",
+      "sha": "cddc0547c4c9eec9bec6e8daf01360f0a8b04979",
+      "shop": "ざわさん 北千住サンロード店",
+      "number": "2",
+      "item": "鶏レバー醤油漬け",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "ざわさん 北千住サンロード店_3_白子ポン酢.jpg",
+      "sha": "4a92e1e3b68fdf0ad54c5b3fa6a71fd773204a62",
+      "shop": "ざわさん 北千住サンロード店",
+      "number": "3",
+      "item": "白子ポン酢",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "ざわさん 北千住サンロード店_4_ホタテとホタルイカの天麩羅.jpg",
+      "sha": "4c10d166a72adbaec6a3948a5fa1d3ebb07512c1",
+      "shop": "ざわさん 北千住サンロード店",
+      "number": "4",
+      "item": "ホタテとホタルイカの天麩羅",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "にっぽんの洋食 赤坂 津つ井_0_オムライス.jpg",
+      "sha": "2fcadb44844adf8548ef1a4bf942d868b1c4695e",
+      "shop": "にっぽんの洋食 赤坂 津つ井",
+      "number": "0",
+      "item": "オムライス",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "にっぽんの洋食 赤坂 津つ井_1_ハンバーグ.jpg",
+      "sha": "38ab144003285edf37c85a8392f637606c2316fe",
+      "shop": "にっぽんの洋食 赤坂 津つ井",
+      "number": "1",
+      "item": "ハンバーグ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "にっぽんの洋食 赤坂 津つ井_2_ビーフシチュー.jpg",
+      "sha": "302db65ab3e081da871cc81530910c26cfad287a",
+      "shop": "にっぽんの洋食 赤坂 津つ井",
+      "number": "2",
+      "item": "ビーフシチュー",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "にっぽんの洋食 赤坂 津つ井_3_赤坂御膳.jpg",
+      "sha": "9145d23b82d691f035dad729db7f8533982e435b",
+      "shop": "にっぽんの洋食 赤坂 津つ井",
+      "number": "3",
+      "item": "赤坂御膳",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "わんぱく食堂_90_BIGチキンステーキ弁当.jpg",
+      "sha": "8afa3f5bff79eb177979707e2a60dc115d3e2074",
+      "shop": "わんぱく食堂",
+      "number": "90",
+      "item": "BIGチキンステーキ弁当",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "わんぱく食堂_91_ミックスフライ弁当.jpg",
+      "sha": "7b546b31c9c341af8b1029dc8d499bba4c02dd7e",
+      "shop": "わんぱく食堂",
+      "number": "91",
+      "item": "ミックスフライ弁当",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "わんぱく食堂_92_ハンバーグとエビフライ御膳.jpg",
+      "sha": "f5f7a3113eb4c85b0ee9bc79d231642f13462a38",
+      "shop": "わんぱく食堂",
+      "number": "92",
+      "item": "ハンバーグとエビフライ御膳",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "キッチンフライパン_0_ミックスフライ定食.jpg",
+      "sha": "2f802e5498cd0966c54d5084073a7aca5d8c5773",
+      "shop": "キッチンフライパン",
+      "number": "0",
+      "item": "ミックスフライ定食",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "キッチンフライパン_1_チキンソースカツ丼.jpg",
+      "sha": "f87721c925d30f66fccde47457dedef0449238ec",
+      "shop": "キッチンフライパン",
+      "number": "1",
+      "item": "チキンソースカツ丼",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "キッチンフライパン_2_ロースソースカツ丼.jpg",
+      "sha": "67364c28033e138221546c7e307ebaf8b72741f0",
+      "shop": "キッチンフライパン",
+      "number": "2",
+      "item": "ロースソースカツ丼",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "キッチンフライパン_3_ロースカツカレー.jpg",
+      "sha": "f7e17eb419e6e56b83a745ffa47199cd49e02294",
+      "shop": "キッチンフライパン",
+      "number": "3",
+      "item": "ロースカツカレー",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "キッチンフライパン_4_特大ロースソースカツ丼.jpg",
+      "sha": "5ce4a753e74a20944705e88aecfaa71a7ba88832",
+      "shop": "キッチンフライパン",
+      "number": "4",
+      "item": "特大ロースソースカツ丼",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "ジャギ飯店_0_餃子（1ヶ）.jpg",
+      "sha": "827853c1f53ca50310a3361a89722e7426f7aadf",
+      "shop": "ジャギ飯店",
+      "number": "0",
+      "item": "餃子（1ヶ）",
+      "status": "name_mismatch_or_retired",
+      "withdrawn": false,
+      "currentMenu": [
+        "無骨な町中華の焼餃子4個",
+        "ロールレタス水餃子2個",
+        "究極のノーマル炒飯",
+        "金玉黒炒飯",
+        "ジャギ台湾",
+        "超ゴマ団子2個",
+        "中華爛漫コース（2時間飲み放題・3名以上）"
+      ]
+    },
+    {
+      "file": "ジャギ飯店_1_ロールレタス水餃子.jpg",
+      "sha": "4cd681c1b51ed79be036fd86a2796ea9c83ba38e",
+      "shop": "ジャギ飯店",
+      "number": "1",
+      "item": "ロールレタス水餃子",
+      "status": "name_mismatch_or_retired",
+      "withdrawn": false,
+      "currentMenu": [
+        "無骨な町中華の焼餃子4個",
+        "ロールレタス水餃子2個",
+        "究極のノーマル炒飯",
+        "金玉黒炒飯",
+        "ジャギ台湾",
+        "超ゴマ団子2個",
+        "中華爛漫コース（2時間飲み放題・3名以上）"
+      ]
+    },
+    {
+      "file": "ジャギ飯店_2_麻婆豆腐かネギ.jpg",
+      "sha": "f66d4ffca09bc0826232c54d0ccaa9b4c2448dc7",
+      "shop": "ジャギ飯店",
+      "number": "2",
+      "item": "麻婆豆腐かネギ",
+      "status": "name_mismatch_or_retired",
+      "withdrawn": false,
+      "currentMenu": [
+        "無骨な町中華の焼餃子4個",
+        "ロールレタス水餃子2個",
+        "究極のノーマル炒飯",
+        "金玉黒炒飯",
+        "ジャギ台湾",
+        "超ゴマ団子2個",
+        "中華爛漫コース（2時間飲み放題・3名以上）"
+      ]
+    },
+    {
+      "file": "ジャギ飯店_3_元祖ジャギ炒飯.jpg",
+      "sha": "b2334a5c921f0251e916d4456205438377836cc2",
+      "shop": "ジャギ飯店",
+      "number": "3",
+      "item": "元祖ジャギ炒飯",
+      "status": "name_mismatch_or_retired",
+      "withdrawn": false,
+      "currentMenu": [
+        "無骨な町中華の焼餃子4個",
+        "ロールレタス水餃子2個",
+        "究極のノーマル炒飯",
+        "金玉黒炒飯",
+        "ジャギ台湾",
+        "超ゴマ団子2個",
+        "中華爛漫コース（2時間飲み放題・3名以上）"
+      ]
+    },
+    {
+      "file": "ジャギ飯店_4_金玉黒炒飯.jpg",
+      "sha": "38fc5f06e7fc459899fa245259f0a5c6b3f0f748",
+      "shop": "ジャギ飯店",
+      "number": "4",
+      "item": "金玉黒炒飯",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "ジャギ飯店_7_超ごま団子.jpg",
+      "sha": "a508ced8bd4a6db28647a525987e26984c24f72e",
+      "shop": "ジャギ飯店",
+      "number": "7",
+      "item": "超ごま団子",
+      "status": "name_mismatch_or_retired",
+      "withdrawn": false,
+      "currentMenu": [
+        "無骨な町中華の焼餃子4個",
+        "ロールレタス水餃子2個",
+        "究極のノーマル炒飯",
+        "金玉黒炒飯",
+        "ジャギ台湾",
+        "超ゴマ団子2個",
+        "中華爛漫コース（2時間飲み放題・3名以上）"
+      ]
+    },
+    {
+      "file": "ジンジャーエール専門店「孝芳堂」_0_甘口ジンジャーエール.jpg",
+      "sha": "55346754c2d25c8dfd3ca52125fef8bc666b74a1",
+      "shop": "ジンジャーエール専門店「孝芳堂」",
+      "number": "0",
+      "item": "甘口ジンジャーエール",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "ジンジャーエール専門店「孝芳堂」_1_辛口ジンジャーエール.jpg",
+      "sha": "28c58faff35d0c5762664ca33e1e5403c0eb01d0",
+      "shop": "ジンジャーエール専門店「孝芳堂」",
+      "number": "1",
+      "item": "辛口ジンジャーエール",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "ジンジャーエール専門店「孝芳堂」_2_ジンジャーエール極辛.jpg",
+      "sha": "8a485681a95f4c95fa5dc8ef3257bde4c40be373",
+      "shop": "ジンジャーエール専門店「孝芳堂」",
+      "number": "2",
+      "item": "ジンジャーエール極辛",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "ジンジャーエール専門店「孝芳堂」_3_ジンジャーシロップ（200ml）.jpg",
+      "sha": "e12e276accc9e6931341780a5a4ee5d58c03be8b",
+      "shop": "ジンジャーエール専門店「孝芳堂」",
+      "number": "3",
+      "item": "ジンジャーシロップ（200ml）",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "ナイルレストラン_0_ムルギーランチ.jpg",
+      "sha": "76e1febc5239ceea51158fab8a3e05f8f2e4f96f",
+      "shop": "ナイルレストラン",
+      "number": "0",
+      "item": "ムルギーランチ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "ナイルレストラン_1_チキンマサラ.jpg",
+      "sha": "4d2c2ca23dadb03d34a752bfb188cf821c0547e4",
+      "shop": "ナイルレストラン",
+      "number": "1",
+      "item": "チキンマサラ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "ナイルレストラン_2_チャンナマサラ.jpg",
+      "sha": "4c86bb27b25cda24930b80d13a922bd7f1ca6429",
+      "shop": "ナイルレストラン",
+      "number": "2",
+      "item": "チャンナマサラ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "ナイルレストラン_3_ラサム.jpg",
+      "sha": "aa9e24dafc7aa99364c6e66bc94e72b914fbd7ee",
+      "shop": "ナイルレストラン",
+      "number": "3",
+      "item": "ラサム",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "マグロマート_0_マグロマート盛り（1人前）.jpg",
+      "sha": "bc332141e2c0779218dccae2a6fd3fd18af4a6af",
+      "shop": "マグロマート",
+      "number": "0",
+      "item": "マグロマート盛り（1人前）",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "マグロマート_1_マグロ漬け丼.jpg",
+      "sha": "e97e13e86dda4d2cc535b3c6a6383e9fa32e180e",
+      "shop": "マグロマート",
+      "number": "1",
+      "item": "マグロ漬け丼",
+      "status": "name_mismatch_or_retired",
+      "withdrawn": false,
+      "currentMenu": [
+        "マグロマート盛り（1人前）",
+        "マグロユッケ",
+        "生うにしょ",
+        "マグロ定番コース"
+      ]
+    },
+    {
+      "file": "マグロマート_2_生うに.jpg",
+      "sha": "49ce3bb372e4e156669b3f5c535e444a975e4aef",
+      "shop": "マグロマート",
+      "number": "2",
+      "item": "生うに",
+      "status": "name_mismatch_or_retired",
+      "withdrawn": false,
+      "currentMenu": [
+        "マグロマート盛り（1人前）",
+        "マグロユッケ",
+        "生うにしょ",
+        "マグロ定番コース"
+      ]
+    },
+    {
+      "file": "上川口屋（かみかわぐちや）_2_ばら売りキャラメル.jpg",
+      "sha": "e37521b0a0fb32e4b80f6bc6a5908ec918db0577",
+      "shop": "上川口屋（かみかわぐちや）",
+      "number": "2",
+      "item": "ばら売りキャラメル",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "下町グルメ食堂 勝めし屋_0_ライスカレー.jpg",
+      "sha": "a846895141d1cea309b2c4c200950abfe322ddcb",
+      "shop": "下町グルメ食堂 勝めし屋",
+      "number": "0",
+      "item": "ライスカレー",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "下町グルメ食堂 勝めし屋_2_豚キムチ定食.jpg",
+      "sha": "cbb9831f7e1ab78f0295041e12a3f6465f2dcef8",
+      "shop": "下町グルメ食堂 勝めし屋",
+      "number": "2",
+      "item": "豚キムチ定食",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "下町グルメ食堂 勝めし屋_3_肉ひつまぶし定食.jpg",
+      "sha": "0ddbbe82f53c8ddd73dc06035321ad242281e73c",
+      "shop": "下町グルメ食堂 勝めし屋",
+      "number": "3",
+      "item": "肉ひつまぶし定食",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "下町グルメ食堂 勝めし屋_4_ロースカツ定食.jpg",
+      "sha": "07327a1903928b274282beae898d2a4e215bd57b",
+      "shop": "下町グルメ食堂 勝めし屋",
+      "number": "4",
+      "item": "ロースカツ定食",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "千住の永見_90_千寿揚げ.jpg",
+      "sha": "c36141cc1656d8bf6fcd3faea4a62776353da4f8",
+      "shop": "千住の永見",
+      "number": "90",
+      "item": "千寿揚げ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "卍力_0_スパイス・ラー麺（ネギ）.jpg",
+      "sha": "831c16b22a02863895de9b3cf8b118388e6e7c46",
+      "shop": "卍力",
+      "number": "0",
+      "item": "スパイス・ラー麺（ネギ）",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "卍力_1_スパイス・味玉ラー麺.jpg",
+      "sha": "62c8b64344fe08c4aaa15fab3555ce9331a2aec2",
+      "shop": "卍力",
+      "number": "1",
+      "item": "スパイス・味玉ラー麺",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "卍力_2_スパイス・パクチーラー麺.jpg",
+      "sha": "9f5b0dba839a25e52211264227b59843038ba79d",
+      "shop": "卍力",
+      "number": "2",
+      "item": "スパイス・パクチーラー麺",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "卍力_3_スパイス・特製ラー麺.jpg",
+      "sha": "173ddd92769d08664aa18435159dd28f096393b8",
+      "shop": "卍力",
+      "number": "3",
+      "item": "スパイス・特製ラー麺",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "和牛すき焼き 伊勢重_0_すき焼き 上.jpg",
+      "sha": "304bd2ea7238984d76eb3d2f5bdf0c8e14172ad4",
+      "shop": "和牛すき焼き 伊勢重",
+      "number": "0",
+      "item": "すき焼き 上",
+      "status": "name_mismatch_or_retired",
+      "withdrawn": false,
+      "currentMenu": [
+        "すき焼き Aセット（昼）",
+        "すき焼きお重仕立て（昼）",
+        "すき焼き Bセット（昼）",
+        "すき焼きAコース"
+      ]
+    },
+    {
+      "file": "和牛すき焼き 伊勢重_1_すき焼き重.jpg",
+      "sha": "7cc8710e0407edb704be3aeecb18512c308a720e",
+      "shop": "和牛すき焼き 伊勢重",
+      "number": "1",
+      "item": "すき焼き重",
+      "status": "name_mismatch_or_retired",
+      "withdrawn": false,
+      "currentMenu": [
+        "すき焼き Aセット（昼）",
+        "すき焼きお重仕立て（昼）",
+        "すき焼き Bセット（昼）",
+        "すき焼きAコース"
+      ]
+    },
+    {
+      "file": "和牛すき焼き 伊勢重_2_すき焼き 特上.jpg",
+      "sha": "627483d54c1075ba038f3de071166b656cd1faa4",
+      "shop": "和牛すき焼き 伊勢重",
+      "number": "2",
+      "item": "すき焼き 特上",
+      "status": "name_mismatch_or_retired",
+      "withdrawn": false,
+      "currentMenu": [
+        "すき焼き Aセット（昼）",
+        "すき焼きお重仕立て（昼）",
+        "すき焼き Bセット（昼）",
+        "すき焼きAコース"
+      ]
+    },
+    {
+      "file": "和牛すき焼き 伊勢重_3_すき焼きAコース.jpg",
+      "sha": "7104fc257631861117a54ce74c5e8d8d287d89c8",
+      "shop": "和牛すき焼き 伊勢重",
+      "number": "3",
+      "item": "すき焼きAコース",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "尾花（Obana）うなぎ料理_0_うな重（小）.jpg",
+      "sha": "e6791b20deac26f7033860cd6b790650d92d868a",
+      "shop": "尾花（Obana）うなぎ料理",
+      "number": "0",
+      "item": "うな重（小）",
+      "status": "unlinked_exact_name",
+      "withdrawn": false
+    },
+    {
+      "file": "尾花（Obana）うなぎ料理_1_うな重（大）.jpg",
+      "sha": "70528863e9a142c3fa3363dbe2d5724009d9ee5c",
+      "shop": "尾花（Obana）うなぎ料理",
+      "number": "1",
+      "item": "うな重（大）",
+      "status": "unlinked_exact_name",
+      "withdrawn": false
+    },
+    {
+      "file": "尾花（Obana）うなぎ料理_2_白焼.jpg",
+      "sha": "2bfbef26eed46cdc4fd629f7f16226a91ce29b45",
+      "shop": "尾花（Obana）うなぎ料理",
+      "number": "2",
+      "item": "白焼",
+      "status": "unlinked_exact_name",
+      "withdrawn": false
+    },
+    {
+      "file": "尾花（Obana）うなぎ料理_3_蒲焼（小）.jpg",
+      "sha": "8a05a41e806661035d849adabf72c88df221ddc3",
+      "shop": "尾花（Obana）うなぎ料理",
+      "number": "3",
+      "item": "蒲焼（小）",
+      "status": "unlinked_exact_name",
+      "withdrawn": false
+    },
+    {
+      "file": "市場食堂 さかなや_90_極上海鮮丼.jpg",
+      "sha": "9851edc6b317503e51b002fa4692f9c4378edaaa",
+      "shop": "市場食堂 さかなや",
+      "number": "90",
+      "item": "極上海鮮丼",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "市場食堂 さかなや_91_豪華海鮮丼.jpg",
+      "sha": "adc5904c784d14b912cdac9411f186bec6f1ae92",
+      "shop": "市場食堂 さかなや",
+      "number": "91",
+      "item": "豪華海鮮丼",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "市場食堂 さかなや_92_うな丼刺身付き定食.jpg",
+      "sha": "a955e31ff6e94c087be6c98b13ed396be9380e81",
+      "shop": "市場食堂 さかなや",
+      "number": "92",
+      "item": "うな丼刺身付き定食",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "木挽町よしや_90_よしやのどら焼き（5個入）.jpg",
+      "sha": "df713b05a5c7cb311ecd81d1fc1abbcd54e005a8",
+      "shop": "木挽町よしや",
+      "number": "90",
+      "item": "よしやのどら焼き（5個入）",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "杉本とうふ店_0_絹豆腐.jpg",
+      "sha": "dca870eaf078e8b68b2a31297263262abed877d2",
+      "shop": "杉本とうふ店",
+      "number": "0",
+      "item": "絹豆腐",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "杉本とうふ店_1_木綿豆腐.jpg",
+      "sha": "af44c2587d60e1c486726c1a717555be27f87297",
+      "shop": "杉本とうふ店",
+      "number": "1",
+      "item": "木綿豆腐",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "杉本とうふ店_3_豆乳.jpg",
+      "sha": "937c18324c4fde89e191c336d6c56fee38db23e1",
+      "shop": "杉本とうふ店",
+      "number": "3",
+      "item": "豆乳",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "杉本とうふ店_4_油揚げ.jpg",
+      "sha": "a9f70bf3bb5ba56afb144baf0e44904c173864d1",
+      "shop": "杉本とうふ店",
+      "number": "4",
+      "item": "油揚げ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "東京華山椒_0_担々麺.jpg",
+      "sha": "a614a02cf29c2e0814c714895fc80ac1f64eadec",
+      "shop": "東京華山椒",
+      "number": "0",
+      "item": "担々麺",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "東京華山椒_1_辣々麺.jpg",
+      "sha": "379aa26f11dd9835d91156398ee60a4d622c54a2",
+      "shop": "東京華山椒",
+      "number": "1",
+      "item": "辣々麺",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "東京華山椒_2_CURRY辣々麺.jpg",
+      "sha": "69b2b28413bc6489f7549a1cfdfbb43793ba2878",
+      "shop": "東京華山椒",
+      "number": "2",
+      "item": "CURRY辣々麺",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "榎本ハンバーグ研究所_90_榎研ハンバーグBLACK（150g）.jpg",
+      "sha": "74a4037f7d6b36e092aeb77b9ee0bb66d025007c",
+      "shop": "榎本ハンバーグ研究所",
+      "number": "90",
+      "item": "榎研ハンバーグBLACK（150g）",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "榎本ハンバーグ研究所_91_きのこのシチューとハンバーグのオムライス（150g）.jpg",
+      "sha": "cb97cc813d4124452e85967682c37f6577777a14",
+      "shop": "榎本ハンバーグ研究所",
+      "number": "91",
+      "item": "きのこのシチューとハンバーグのオムライス（150g）",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "浅草たい焼き工房 求楽_90_たい焼き.jpg",
+      "sha": "7832f795d744bcb668e0944e387291d086a1339e",
+      "shop": "浅草たい焼き工房 求楽",
+      "number": "90",
+      "item": "たい焼き",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "浅草たい焼き工房 求楽_91_たい焼き作り体験（大人）.jpg",
+      "sha": "daa308a26cb3eb71c094d3d10ad06258035e2e54",
+      "shop": "浅草たい焼き工房 求楽",
+      "number": "91",
+      "item": "たい焼き作り体験（大人）",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "浅草聚楽_0_オムライス.jpg",
+      "sha": "2fcadb44844adf8548ef1a4bf942d868b1c4695e",
+      "shop": "浅草聚楽",
+      "number": "0",
+      "item": "オムライス",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "浅草聚楽_1_オムハヤシ.jpg",
+      "sha": "2e0d70fc215b6a4544e741f67ee80b98f72d58da",
+      "shop": "浅草聚楽",
+      "number": "1",
+      "item": "オムハヤシ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "浅草聚楽_2_100％ビーフダブルハンバーグ.jpg",
+      "sha": "38ab144003285edf37c85a8392f637606c2316fe",
+      "shop": "浅草聚楽",
+      "number": "2",
+      "item": "100％ビーフダブルハンバーグ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "浅草聚楽_3_海老フライ.jpg",
+      "sha": "c822457685247f933ea84f46c1b54dcdb2830855",
+      "shop": "浅草聚楽",
+      "number": "3",
+      "item": "海老フライ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "浅草聚楽_4_大人のお子様ランチ.jpg",
+      "sha": "f20602368699a1f522b480d19c4651f3ef9a3c0f",
+      "shop": "浅草聚楽",
+      "number": "4",
+      "item": "大人のお子様ランチ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "浅草聚楽_5_うな重セット.jpg",
+      "sha": "e6791b20deac26f7033860cd6b790650d92d868a",
+      "shop": "浅草聚楽",
+      "number": "5",
+      "item": "うな重セット",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "田口屋菓子舗_0_草だんご 12粒.jpg",
+      "sha": "6a5972593fcd09898a85071ad3f2c898ff531dad",
+      "shop": "田口屋菓子舗",
+      "number": "0",
+      "item": "草だんご 12粒",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "田口屋菓子舗_3_酒饅頭（1個）.jpg",
+      "sha": "1c132c9ec0d2422e7588e7a37c0298223e359f2d",
+      "shop": "田口屋菓子舗",
+      "number": "3",
+      "item": "酒饅頭（1個）",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "田口屋菓子舗_4_3色氷.jpg",
+      "sha": "3ac8bef25e9b3a710442eb28cbb005d32bbe8e15",
+      "shop": "田口屋菓子舗",
+      "number": "4",
+      "item": "3色氷",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "神田まつや_90_もりそば.jpg",
+      "sha": "c0b49c92094f47773fb29e3faf5823f588de1c42",
+      "shop": "神田まつや",
+      "number": "90",
+      "item": "もりそば",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "神田まつや_91_ごまそば.jpg",
+      "sha": "e7f671bf1438b9ccd20ecf3489094a41920198bb",
+      "shop": "神田まつや",
+      "number": "91",
+      "item": "ごまそば",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "神田まつや_92_すだちかけ.jpg",
+      "sha": "7fe1339483be18d209c8d7120db3a59dd9b90409",
+      "shop": "神田まつや",
+      "number": "92",
+      "item": "すだちかけ",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "秋田郷土料理 えん_90_きりたんぽ鍋（ランチ限定）.jpg",
+      "sha": "7eac189ed767acecfcf5bb95c41895bce65559aa",
+      "shop": "秋田郷土料理 えん",
+      "number": "90",
+      "item": "きりたんぽ鍋（ランチ限定）",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "銀座木村家本店_90_桜あんぱん.jpg",
+      "sha": "7eff38460fb8b349ac438a86d8b6de52801199cd",
+      "shop": "銀座木村家本店",
+      "number": "90",
+      "item": "桜あんぱん",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "銀座木村家本店_91_酒種チーズクリーム.jpg",
+      "sha": "9f28635275932415e988ee886a62c3954ec8ac52",
+      "shop": "銀座木村家本店",
+      "number": "91",
+      "item": "酒種チーズクリーム",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "食堂ソラノシタ_0_あだち菜うどん（ごぼう天ぷら付）.jpg",
+      "sha": "83286a2061739e3b1179ece17c56c01d8648d351",
+      "shop": "食堂ソラノシタ",
+      "number": "0",
+      "item": "あだち菜うどん（ごぼう天ぷら付）",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "食堂ソラノシタ_2_食堂のカレーライス.jpg",
+      "sha": "fafeafd008fc11052d4104f463b0daa6867bd2e2",
+      "shop": "食堂ソラノシタ",
+      "number": "2",
+      "item": "食堂のカレーライス",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    },
+    {
+      "file": "食堂ソラノシタ_3_合挽きハンバーグカレー.jpg",
+      "sha": "1bf568637586d40c276e284119d34f7243f9d14c",
+      "shop": "食堂ソラノシタ",
+      "number": "3",
+      "item": "合挽きハンバーグカレー",
+      "status": "unlinked_exact_name",
+      "withdrawn": true
+    }
+  ],
+  "duplicateGroups": [
+    [
+      "にっぽんの洋食 赤坂 津つ井_0_オムライス.jpg",
+      "浅草聚楽_0_オムライス.jpg"
+    ],
+    [
+      "にっぽんの洋食 赤坂 津つ井_1_ハンバーグ.jpg",
+      "浅草聚楽_2_100％ビーフダブルハンバーグ.jpg"
+    ],
+    [
+      "尾花（Obana）うなぎ料理_0_うな重（小）.jpg",
+      "浅草聚楽_5_うな重セット.jpg"
+    ]
+  ],
+  "priority": [
+    {
+      "shop": "ポケモンセンターMEGA TOKYO",
+      "item": "ぬいぐるみ・マスコット",
+      "index": 0,
+      "kind": "category",
+      "sourceUrl": "https://sunshinecity.jp/shop/shop_list/entry-584.html",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "ポケモンセンターMEGA TOKYO",
+      "item": "ポケモンカードゲーム",
+      "index": 1,
+      "kind": "category",
+      "sourceUrl": "https://sunshinecity.jp/shop/shop_list/entry-584.html",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "ポケモンセンターMEGA TOKYO",
+      "item": "ゲームソフト・関連商品",
+      "index": 2,
+      "kind": "category",
+      "sourceUrl": "https://sunshinecity.jp/shop/shop_list/entry-584.html",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "ポケモンセンターMEGA TOKYO",
+      "item": "オリジナルキャラクターグッズ",
+      "index": 3,
+      "kind": "category",
+      "sourceUrl": "https://sunshinecity.jp/shop/shop_list/entry-584.html",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "ポケモンセンターMEGA TOKYO",
+      "item": "ポケモンカードステーション",
+      "index": 4,
+      "kind": "experience",
+      "sourceUrl": "https://www.pokemon-card.com/info/2000/20000101_001097.html",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "ポケモンセンターMEGA TOKYO",
+      "item": "Pokémon GO Lab.",
+      "index": 5,
+      "kind": "experience",
+      "sourceUrl": "https://www.pokemongo.jp/golab/",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "ポケモンセンターMEGA TOKYO",
+      "item": "ピカチュウスイーツ（同フロアの別店舗）",
+      "index": 6,
+      "kind": "experience",
+      "sourceUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncafe-pikachusweets/",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "ZAKUROらんぷ家",
+      "item": "スタンドライト",
+      "index": 0,
+      "kind": null,
+      "sourceUrl": "https://zakuro-lampya.com/work",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "ZAKUROらんぷ家",
+      "item": "キャンドルホルダー",
+      "index": 1,
+      "kind": null,
+      "sourceUrl": "https://zakuro-lampya.com/work",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "ZAKUROらんぷ家",
+      "item": "シェードランプ",
+      "index": 2,
+      "kind": null,
+      "sourceUrl": "https://zakuro-lampya.com/work",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "ZAKUROらんぷ家",
+      "item": "くるりんランプ",
+      "index": 3,
+      "kind": null,
+      "sourceUrl": "https://zakuro-lampya.com/work",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "ZAKUROらんぷ家",
+      "item": "シーリングランプ",
+      "index": 4,
+      "kind": null,
+      "sourceUrl": "https://zakuro-lampya.com/work",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "ZAKUROらんぷ家",
+      "item": "アラジンランプ",
+      "index": 5,
+      "kind": null,
+      "sourceUrl": "https://zakuro-lampya.com/work",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "ZAKUROらんぷ家",
+      "item": "すずらんランプ",
+      "index": 6,
+      "kind": null,
+      "sourceUrl": "https://zakuro-lampya.com/work",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "ZAKUROらんぷ家",
+      "item": "ヒラールランプ",
+      "index": 7,
+      "kind": null,
+      "sourceUrl": "https://zakuro-lampya.com/work",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "Butterfly dogcandy（バタフライ ドッグキャンディ）",
+      "item": "タンクトップ",
+      "index": 0,
+      "kind": null,
+      "sourceUrl": "https://butterflydog.shop-pro.jp/?pid=180403011",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "Butterfly dogcandy（バタフライ ドッグキャンディ）",
+      "item": "Tシャツ",
+      "index": 1,
+      "kind": null,
+      "sourceUrl": "https://butterflydog.shop-pro.jp/?pid=180410395",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "Butterfly dogcandy（バタフライ ドッグキャンディ）",
+      "item": "キャミソール",
+      "index": 2,
+      "kind": null,
+      "sourceUrl": "https://butterflydog.shop-pro.jp/?pid=180867763",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "Butterfly dogcandy（バタフライ ドッグキャンディ）",
+      "item": "オールインワン",
+      "index": 3,
+      "kind": null,
+      "sourceUrl": "https://butterflydog.shop-pro.jp/?pid=180877407",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "M’amour（マムール）",
+      "item": "ヴェルサイユローズゴブレット",
+      "index": 0,
+      "kind": "product",
+      "sourceUrl": "https://m-amour.stores.jp/items?page=2",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "M’amour（マムール）",
+      "item": "ビストロワイングラス",
+      "index": 1,
+      "kind": "product",
+      "sourceUrl": "https://m-amour.stores.jp/items?page=2",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "M’amour（マムール）",
+      "item": "フルールドリス カトラリー（ケーキフォーク・ティースプーン）",
+      "index": 2,
+      "kind": "product",
+      "sourceUrl": "https://m-amour.stores.jp/?category_id=60f3e5cd053624739cbd3217",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "味覚庵",
+      "item": "はちみつ梅",
+      "index": 0,
+      "kind": null,
+      "sourceUrl": "https://mikakuan.com/collections/standard/products/%E3%81%AF%E3%81%A1%E3%81%BF%E3%81%A4%E6%A2%85-%E3%82%B3%E3%83%94%E3%83%BC",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "味覚庵",
+      "item": "しそ漬梅「技」",
+      "index": 1,
+      "kind": null,
+      "sourceUrl": "https://mikakuan.com/collections/standard/products/%E3%81%97%E3%81%9D%E6%BC%AC%E6%A2%85-%E6%8A%80%E3%82%8F%E3%81%96-%E3%82%B3%E3%83%94%E3%83%BC",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    },
+    {
+      "shop": "味覚庵",
+      "item": "白干梅",
+      "index": 2,
+      "kind": null,
+      "sourceUrl": "https://mikakuan.com/collections/standard/products/%E7%99%BD%E5%B9%B2%E6%A2%85%E3%81%97%E3%82%89%E3%81%BC%E3%81%97%E3%81%86%E3%82%81-%E3%82%B3%E3%83%94%E3%83%BC",
+      "status": "needs_identity_and_permission_review",
+      "suggestedName": null
+    }
+  ]
+}

@@ -1373,11 +1373,21 @@ test('withdrawn food media remains absent except explicitly restored KiKi photo'
   for (const r of review.records) {
     const spot = entries.find(s=>s.name===r.name);
     assert.ok(spot, r.name);
+    // 历史下标仅供审计：现役菜单可能经证据审核重排或替换。
     for (const m of r.items) {
-      const current = spot.menu[m.index];
-      assert.equal(current.item,m.item,r.name);
-      for (const field of Object.keys(m.removed)) assert.equal(current[field], undefined, r.name + ' ' + field);
+      const matches = spot.menu.filter(item => item.item === m.item);
+      assert.ok(matches.length <= 1, r.name + ' 商品名称匹配歧义: ' + m.item);
+      if (!matches.length) {
+        const menuReview = JSON.parse(source('data/core/tourism_kissa_kura_review_20261218.json'));
+        assert.equal(r.name, menuReview.name, '无审核依据不得移除历史商品');
+        assert.ok(menuReview.before.menu.some(item => item.item === m.item), m.item);
+        assert.ok(!menuReview.after.menu.some(item => item.item === m.item), m.item);
+        assert.deepEqual(spot.menu, menuReview.after.menu);
+        continue;
+      }
+      for (const field of Object.keys(m.removed)) assert.equal(matches[0][field], undefined, r.name + ' ' + field);
     }
+    if (r.name !== 'KiKi北千住') assert.ok(spot.menu.every(item => !item.img && !item.cover && !item.coverRole && !item.imageDisclosure && !item.imageGeneratedAt), r.name + ' 不得恢复已撤下的餐饮图片');
     if(r.name==='KiKi北千住') {
       const m=JSON.parse(source('data/core/tourism_kiki_kitasenju_review_20261217.json')).uploadedImageIntake.activeMappings[0];
       assert.deepEqual(spot.menu.filter(x=>x.img).map(x=>[x.item,x.img]),[[m.item,m.img]]);
