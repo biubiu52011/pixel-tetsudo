@@ -4,6 +4,11 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-17 — 渋谷本店与銀座蔦屋书店主图补入（PARTIAL）
+
+- Commons 的 WhisperToMe 渋谷本店外观实拍（CC0 1.0）与 Richard, enjoy my life! 的银座蔦屋书店内景（CC BY-SA 2.0）均核对地点招牌、坐标、作者及许可。采用1280×1707、960×1280缩图，未再裁切；历史照片不证明当下营业。图像哈希及权利来源见 `data/audits/tourism-image-supplement-shops-20261217.json`。其余缺图继续逐张核查。
+- 三套观光数据、缓存106→107和页面资源指纹同步；本地专项验证通过，正式CI与线上回读待核。
+
 ## 2026-12-17 — 東書文庫主图补入（PARTIAL）
 
 - Wikimedia Commons 的 Abasaa（あばさー）2012年建筑实拍，文件直接标注東書文庫，作者本人发布为公有领域（PD-self）；采用1280×960缩图补入，记录来源、许可和图像哈希。历史照片仅代表建筑，不证明当前开放。证据 `data/audits/tourism-image-supplement-tosho-bunko-20261217.json`。其余缺图继续核查。

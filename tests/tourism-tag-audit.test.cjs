@@ -1010,3 +1010,16 @@ test('既有身份有依据的图片不因许可记录待核自动撤图', () =>
   }
   for(const name of ['千住桜堤','味覚庵','荒川区立 瑞光公園','尾花（Obana）うなぎ料理']) assert.ok(!find(name).image,name);
 });
+
+
+test('渋谷本店和银座书店主图与署名来源保持对应', () => {
+  for (const [name, author, license, source] of [
+    ['MEGAドン・キホーテ渋谷本店', 'WhisperToMe', 'CC0 1.0', 'Shibuyamegadonkihonten'],
+    ['銀座 蔦屋書店', 'Richard, enjoy my life!', 'CC BY-SA 2.0', '24705655427']
+  ]) {
+    const spot = find(name);
+    assert.equal(spot.image, '../images/観光地/' + name + '.jpg');
+    assert.ok(spot.imageSource.includes(author) && spot.imageSource.includes(license) && spot.imageSource.includes(source));
+    assert.ok(fs.existsSync(path.resolve(__dirname, '..', spot.image.replace(/^\.\.\//, ''))));
+  }
+});

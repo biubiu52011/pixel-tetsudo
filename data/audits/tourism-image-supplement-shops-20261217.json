@@ -1,0 +1,27 @@
+{
+  "batch": "IMAGE-SUPPLEMENT-20261217-SHOPS",
+  "checkedAt": "2026-12-17",
+  "records": [
+    {
+      "name": "MEGAドン・キホーテ渋谷本店",
+      "image": "images/観光地/MEGAドン・キホーテ渋谷本店.jpg",
+      "source": "WhisperToMe, CC0 1.0; Wikimedia Commons 1280px thumbnail of https://commons.wikimedia.org/wiki/File:Shibuyamegadonkihonten.jpg ; https://creativecommons.org/publicdomain/zero/1.0/",
+      "imageSha256": "f16a5e2fd96f37d84a761caf0308722a7c6848ce3b61308705625932659a917b",
+      "bytes": 563094
+    },
+    {
+      "name": "銀座 蔦屋書店",
+      "image": "images/観光地/銀座 蔦屋書店.jpg",
+      "source": "Richard, enjoy my life!, CC BY-SA 2.0; Wikimedia Commons 960px thumbnail of https://commons.wikimedia.org/wiki/File:銀座_蔦屋書店_(24705655427).jpg ; https://creativecommons.org/licenses/by-sa/2.0/",
+      "imageSha256": "971c434bda7dd5863d70331f4a3d60887ce93ffc4b176a11b4d96db10aae8368",
+      "bytes": 277552
+    }
+  ],
+  "identityEvidence": {
+    "MEGAドン・キホーテ渋谷本店": "Commons文件标为Shibuya Mega Don Quijote HQ，摄影位置邻近现役坐标；外立面可读MEGAドン・キホーテ SHIBUYA HONTEN。",
+    "銀座 蔦屋書店": "Commons图片文件与Flickr标题明确为銀座蔦屋書店，GINZA SIX内部与现役坐标吻合；画面可读蔦屋書店 / TSUTAYA BOOKS招牌。"
+  },
+  "transform": "两张均采用Commons缩图，未再裁切；历史实拍仅代表该店形象，不证明今日营业状态。",
+  "rights": "WhisperToMe照片CC0 1.0；Richard, enjoy my life!照片CC BY-SA 2.0，署名及许可写入imageSource。",
+  "remaining": "其余缺图与既有图片权利链继续单独核查。"
+}

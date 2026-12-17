@@ -7148,6 +7148,8 @@
     },
     {
       "name": "MEGAドン・キホーテ渋谷本店",
+      "image": "../images/観光地/MEGAドン・キホーテ渋谷本店.jpg",
+      "imageSource": "WhisperToMe, CC0 1.0; Wikimedia Commons 1280px thumbnail of https://commons.wikimedia.org/wiki/File:Shibuyamegadonkihonten.jpg ; https://creativecommons.org/publicdomain/zero/1.0/",
       "coord": [
         35.660361,
         139.697774
@@ -49538,6 +49540,8 @@
     },
     {
       "name": "銀座 蔦屋書店",
+      "image": "../images/観光地/銀座 蔦屋書店.jpg",
+      "imageSource": "Richard, enjoy my life!, CC BY-SA 2.0; Wikimedia Commons 960px thumbnail of https://commons.wikimedia.org/wiki/File:銀座_蔦屋書店_(24705655427).jpg ; https://creativecommons.org/licenses/by-sa/2.0/",
       "coord": [
         35.669563,
         139.764004
