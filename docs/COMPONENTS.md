@@ -85,6 +85,7 @@ canonical 内容作者负责直接提供完整事实正文，图片只用站内�
 覆盖 URL、HTML/Markdown 外链和外部媒体路径负例；内部来源证据仍保留。
 `tourism-shop.js` 的迁址/闭店警告仅展示文字；`tourism-event.js` 的历届影像只展示标题，不加载外部播放器；
 `TourismDetailCore.galleryAttribution` 隔离普通图片来源地址与必要的版权署名/许可信息。
+图库命名规则见 `ENGINEERING.md` §6.1；`data/core/tourism_image_filename_migration.json` 记录旧路径、新路径及原始 Blob SHA。修改 canonical 图片路径时同步紧凑 JSON、离线数据及页面缓存指纹。
 
 共享地图内部 `getDetailGeometry` 读取当前对象的 `geometry`（兼容 `mapGeometry`），
 检查支持类型及基本坐标结构；闭环、自交与事实来源由数据审核承担，不能仅依赖运行时检查。

@@ -1,0 +1,111 @@
+{
+  "base": "3349521747dd65b7c0f8919566e577b2af747434",
+  "reviewedAt": "2026-12-17",
+  "rule": "现役文件名规范化；原始图片字节、历史证据及图片身份状态不变。",
+  "changes": [
+    {
+      "old": "images/料理/榎本ハンバーグ研究所_90_榎研ハンバーグBLACK.jpg",
+      "new": "images/料理/榎本ハンバーグ研究所_90_榎研ハンバーグBLACK（150g）.jpg",
+      "sha": "74a4037f7d6b36e092aeb77b9ee0bb66d025007c",
+      "references": 1
+    },
+    {
+      "old": "images/料理/榎本ハンバーグ研究所_91_きのこのシチューとハンバーグのオムライス.jpg",
+      "new": "images/料理/榎本ハンバーグ研究所_91_きのこのシチューとハンバーグのオムライス（150g）.jpg",
+      "sha": "cb97cc813d4124452e85967682c37f6577777a14",
+      "references": 1
+    },
+    {
+      "old": "images/観光地/AFRIKA ROSEアフリカの花屋.jpg",
+      "new": "images/観光地/AFRIKA ROSE・アフリカの花屋.jpg",
+      "sha": "9e438d2327f69d38355d5ba765f3328a53a6f5e2",
+      "references": 1
+    },
+    {
+      "old": "images/観光地/BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ.jpg",
+      "new": "images/観光地/BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ.jpg",
+      "sha": "c2532ebb3403f460eeab7f0566516a64047cebb1",
+      "references": 3
+    },
+    {
+      "old": "images/観光地/Bar Sora 宇宙.jpg",
+      "new": "images/観光地/Bar Sora [宇宙].jpg",
+      "sha": "50d7f1d4622903ed0f4059d42c4da16837b7a43a",
+      "references": 3
+    },
+    {
+      "old": "images/観光地/Iron Fairies.jpg",
+      "new": "images/観光地/Tir na nÓg（ティルナノーグ）.jpg",
+      "sha": "7a37692cc649e95ffef955445c986ff68791b89e",
+      "references": 3
+    },
+    {
+      "old": "images/観光地/NOE CAFE.jpg",
+      "new": "images/観光地/Noe Cafe gallery.jpg",
+      "sha": "0eb0451774f642f8d871c0a770513c76b1697751",
+      "references": 1
+    },
+    {
+      "old": "images/観光地/ポケモンセンター MEGA TOKYO.jpg",
+      "new": "images/観光地/ポケモンセンターMEGA TOKYO.jpg",
+      "sha": "0bb2c6df8135bf736ecc5751e17416a843f2f941",
+      "references": 1
+    },
+    {
+      "old": "images/観光地/ラべイユ.jpg",
+      "new": "images/観光地/ラベイユ 荻窪本店.jpg",
+      "sha": "6f5e84011283a6b6fa224a88f530907db4518ede",
+      "references": 1
+    },
+    {
+      "old": "images/観光地/伊興若宮八幡宮.jpg",
+      "new": "images/観光地/伊興 若宮八幡宮.jpg",
+      "sha": "2422ad0c14cad73398363a1df1aaf16ff648d009",
+      "references": 1
+    },
+    {
+      "old": "images/観光地/扇三嶋神社.jpg",
+      "new": "images/観光地/扇 三嶋神社.jpg",
+      "sha": "cae9ba93490019c3b25d5928a31a7edd7516d4b3",
+      "references": 1
+    },
+    {
+      "old": "images/観光地/東京ドームシティアトラクションズ 「ビッグ・オー」.jpg",
+      "new": "images/観光地/東京ドームシティ アトラクションズ_ビッグ・オー.jpg",
+      "sha": "620aac4887ebf508cc58ad10bb4f1cf56a2998ad",
+      "references": 1
+    },
+    {
+      "old": "images/観光地/東京国立近代美術館工芸館.jpg",
+      "new": "images/観光地/旧近衛師団司令部庁舎.jpg",
+      "sha": "9224d68faad465c6fd7decfca5cf7dac4029f1ea",
+      "references": 1
+    },
+    {
+      "old": "images/観光地/東京都庁展望室.jpg",
+      "new": "images/観光地/東京都庁.jpg",
+      "sha": "2722b690ef47f29a6f553fe89e4b2de4e516b628",
+      "references": 1
+    },
+    {
+      "old": "images/観光地/縁起寺花畑阿弥陀堂.jpg",
+      "new": "images/観光地/縁起寺 花畑阿弥陀堂.jpg",
+      "sha": "7268c9cac2399358591ea4b1fd6a11e751c33dc3",
+      "references": 1
+    },
+    {
+      "old": "images/観光地/雑司が谷鬼子母神堂.jpg",
+      "new": "images/観光地/雑司が谷 鬼子母神堂.jpg",
+      "sha": "f642186cc7beafe0de1951a735b405b925c51a18",
+      "references": 1
+    }
+  ],
+  "verification": {
+    "referencesChanged": 22,
+    "liveReferences": 810,
+    "records": 500,
+    "missingHero": 32,
+    "cacheBefore": 93,
+    "cacheAfter": 94
+  }
+}

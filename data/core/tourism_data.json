@@ -2527,7 +2527,7 @@
         "shrine",
         "nature"
       ],
-      "image": "../images/観光地/雑司が谷鬼子母神堂.jpg",
+      "image": "../images/観光地/雑司が谷 鬼子母神堂.jpg",
       "bestTime": "日中",
       "hours": "境内自由（社務所9:00～17:00）",
       "fee": "無料",
@@ -5977,7 +5977,7 @@
         "all",
         "shopping"
       ],
-      "image": "../images/観光地/ポケモンセンター MEGA TOKYO.jpg",
+      "image": "../images/観光地/ポケモンセンターMEGA TOKYO.jpg",
       "hours": "10:00～20:00",
       "fee": "入店無料（商品・一部体験は別途）",
       "name_i18n": {
@@ -11088,7 +11088,7 @@
         "shrine",
         "history"
       ],
-      "image": "../images/観光地/縁起寺花畑阿弥陀堂.jpg",
+      "image": "../images/観光地/縁起寺 花畑阿弥陀堂.jpg",
       "bestTime": "日中",
       "hours": "参拝自由（境内）",
       "fee": "無料",
@@ -11368,7 +11368,7 @@
         "all",
         "shrine"
       ],
-      "image": "../images/観光地/扇三嶋神社.jpg",
+      "image": "../images/観光地/扇 三嶋神社.jpg",
       "bestTime": "日中",
       "hours": "参拝自由（境内）",
       "fee": "無料",
@@ -11438,7 +11438,7 @@
         "all",
         "shrine"
       ],
-      "image": "../images/観光地/伊興若宮八幡宮.jpg",
+      "image": "../images/観光地/伊興 若宮八幡宮.jpg",
       "bestTime": "日中",
       "hours": "参拝自由（境内）",
       "fee": "無料",
@@ -12274,7 +12274,7 @@
           "직원식당은 출입 절차가 필요할 수 있습니다"
         ]
       },
-      "image": "../images/観光地/東京都庁展望室.jpg",
+      "image": "../images/観光地/東京都庁.jpg",
       "address": "東京都新宿区西新宿2-8-1",
       "highlights": [
         {
@@ -21706,7 +21706,7 @@
         {
           "item": "榎研ハンバーグBLACK（150g）",
           "price": "1,980円",
-          "img": "../images/料理/榎本ハンバーグ研究所_90_榎研ハンバーグBLACK.jpg",
+          "img": "../images/料理/榎本ハンバーグ研究所_90_榎研ハンバーグBLACK（150g）.jpg",
           "sourceUrl": "https://www.enomoto-hamburg-lab.com/menus/menuscat/menu-cat-nishigahara/",
           "sourceType": "official",
           "verifiedAt": "2026-12-16"
@@ -21714,7 +21714,7 @@
         {
           "item": "きのこのシチューとハンバーグのオムライス（150g）",
           "price": "2,380円",
-          "img": "../images/料理/榎本ハンバーグ研究所_91_きのこのシチューとハンバーグのオムライス.jpg",
+          "img": "../images/料理/榎本ハンバーグ研究所_91_きのこのシチューとハンバーグのオムライス（150g）.jpg",
           "sourceUrl": "https://www.enomoto-hamburg-lab.com/menus/menuscat/menu-cat-nishigahara/",
           "sourceType": "official",
           "verifiedAt": "2026-12-16"
@@ -23452,7 +23452,7 @@
         "all",
         "museum"
       ],
-      "image": "../images/観光地/NOE CAFE.jpg",
+      "image": "../images/観光地/Noe Cafe gallery.jpg",
       "hours": "一般公開の定期営業時間は未確認。展示・教室の日程、参加予約は主催者に事前確認。",
       "name_i18n": {
         "ja": "Noe Cafe gallery",
@@ -23776,7 +23776,7 @@
             "en": "LaQua Zone",
             "ko": "라쿠아 존"
           },
-          "image": "../images/観光地/東京ドームシティアトラクションズ 「ビッグ・オー」.jpg",
+          "image": "../images/観光地/東京ドームシティ アトラクションズ_ビッグ・オー.jpg",
           "sourceUrl": "https://www.at-raku.com/attractions/laqua/big-o/",
           "sourceType": "official",
           "verifiedAt": "2026-12-05"
@@ -25531,7 +25531,7 @@
         "all",
         "food"
       ],
-      "image": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ.jpg",
+      "image": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ.jpg",
       "hours": "8:00～19:00",
       "fee": "カフェラテ 520円〜",
       "name_i18n": {
@@ -25563,13 +25563,13 @@
         {
           "item": "カフェラテ",
           "price": "520円",
-          "cover": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ.jpg",
+          "cover": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ.jpg",
           "coverRole": "shop"
         },
         {
           "item": "コールドブリュー",
           "price": "671円",
-          "cover": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河ロースタリー&カフェ.jpg",
+          "cover": "../images/観光地/BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ.jpg",
           "coverRole": "shop"
         }
       ],
@@ -30720,7 +30720,7 @@
         "all",
         "shopping"
       ],
-      "image": "../images/観光地/AFRIKA ROSEアフリカの花屋.jpg",
+      "image": "../images/観光地/AFRIKA ROSE・アフリカの花屋.jpg",
       "hours": "11:00～20:00／木曜定休",
       "fee": "花束・ギフト 2,000円〜",
       "name_i18n": {
@@ -31613,7 +31613,7 @@
         "all",
         "food"
       ],
-      "image": "../images/観光地/Iron Fairies.jpg",
+      "image": "../images/観光地/Tir na nÓg（ティルナノーグ）.jpg",
       "hours": "カフェ11:00～16:30／バー17:00～翌4:00（日・祝は23:00まで）・不定休",
       "fee": "昼の予算1,501～2,000円／夜4,001～5,000円",
       "name_i18n": {
@@ -31645,7 +31645,7 @@
         {
           "item": "Pink Tako（ピンク タコ）",
           "price": "1,800円",
-          "cover": "../images/観光地/Iron Fairies.jpg",
+          "cover": "../images/観光地/Tir na nÓg（ティルナノーグ）.jpg",
           "coverRole": "shop",
           "sourceUrl": "https://ironfairiesjapan.owst.jp/",
           "sourceType": "official",
@@ -31654,7 +31654,7 @@
         {
           "item": "サラミ盛り合わせ",
           "price": "2,000円",
-          "cover": "../images/観光地/Iron Fairies.jpg",
+          "cover": "../images/観光地/Tir na nÓg（ティルナノーグ）.jpg",
           "coverRole": "shop",
           "sourceUrl": "https://ironfairiesjapan.owst.jp/",
           "sourceType": "official",
@@ -31956,7 +31956,7 @@
         "history",
         "modern"
       ],
-      "image": "../images/観光地/東京国立近代美術館工芸館.jpg",
+      "image": "../images/観光地/旧近衛師団司令部庁舎.jpg",
       "name_i18n": {
         "ja": "旧近衛師団司令部庁舎",
         "zh": "旧近卫师团司令部厅舍",
@@ -33703,7 +33703,7 @@
         "food",
         "sweets"
       ],
-      "image": "../images/観光地/ラべイユ.jpg",
+      "image": "../images/観光地/ラベイユ 荻窪本店.jpg",
       "hours": "平日10:00～19:30、土日祝10:00～19:00／年末年始休",
       "fee": "はちみつ 1,944円〜",
       "name_i18n": {
@@ -48402,7 +48402,7 @@
         "bar",
         "food"
       ],
-      "image": "../images/観光地/Bar Sora 宇宙.jpg",
+      "image": "../images/観光地/Bar Sora [宇宙].jpg",
       "bestTime": "夜ひとりで",
       "hours": "19:00～翌3:00（LO翌2:30）",
       "fee": "チャージ 600円＋サービス料10%／カクテル 1,000円〜",
@@ -48441,13 +48441,13 @@
         {
           "item": "君の宇宙",
           "price": "1,000円",
-          "cover": "../images/観光地/Bar Sora 宇宙.jpg",
+          "cover": "../images/観光地/Bar Sora [宇宙].jpg",
           "coverRole": "shop"
         },
         {
           "item": "フレッシュ苺とカルヴァドスのカクテル",
           "price": "1,500円",
-          "cover": "../images/観光地/Bar Sora 宇宙.jpg",
+          "cover": "../images/観光地/Bar Sora [宇宙].jpg",
           "coverRole": "shop"
         }
       ],
