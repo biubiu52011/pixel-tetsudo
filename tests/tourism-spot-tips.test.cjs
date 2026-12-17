@@ -439,3 +439,27 @@ test('汐入公園：四语正式资料、开放及费用、园界内代表点�
     assert.ok(!html.includes('tokyo-park.or.jp'));
   }
 });
+
+test('白幡八幡神社：四语历史、看点、正式交通及原图坐标',()=>{
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const spot=data.spots.find(s=>s.name==='白幡八幡神社');
+  const audit=JSON.parse(read('data/core/tourism_shirahata_hachiman_review_20261217.json'));
+  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot.coord,audit.before.coord);
+  assert.equal(spot.image,audit.before.image);
+  assert.deepEqual(spot.tags,audit.before.tags);
+  assert.equal(spot.geometry,undefined);
+  assert.equal(spot.dist,'京成線 千住大橋駅 徒歩7分／北千住駅 西口 徒歩15分');
+  assert.equal(spot.highlights.length,4);
+  assert.equal(spot.sourceType,'official');
+  for(const lang of ['ja','zh','en','ko']){
+    assert.equal(spot.desc_i18n[lang].split('\n\n').length,3);
+    assert.equal(spot.tips_i18n[lang].length,4);
+    assert.ok(spot.highlights.every(h=>h.name_i18n[lang]&&h.desc_i18n[lang]&&h.sourceType==='secondary'&&!h.image));
+    const {C,render}=setup(lang),html=render(spot);
+    assert.equal(C.getSpotType(spot),'spot');
+    assert.ok(html.includes('1908')&&html.includes('1945')&&html.includes('1959')&&html.includes('guide-list'));
+    for(const h of spot.highlights) assert.ok(html.includes(C.escapeHtml(h.name_i18n[lang])));
+    assert.doesNotMatch(html,/adachikanko\.net|jinjamemo\.com|goshuin\.net|adachi-asahi\.jp/);
+  }
+});

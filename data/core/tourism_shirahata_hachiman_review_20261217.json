@@ -1,0 +1,247 @@
+{
+  "base": "d27ec12d6944501bfe2ca0217eed61fab1bdeb0e",
+  "reviewedAt": "2026-12-17",
+  "name": "白幡八幡神社",
+  "sources": [
+    "https://www.adachikanko.net/spot/id-067",
+    "https://jinjamemo.com/archives/shirahatahachimanjinja.html",
+    "https://goshuin.net/shirahata-hachiman-senju/",
+    "https://www.adachi-asahi.jp/?p=6715"
+  ],
+  "notes": [
+    "足立区观光交流协会确认祭神、白旗传承、1908现址及交通（千住大橋7分钟、北千住西口15分钟）；二次资料所录境内告示确认1945战灾、1959再建。传承不是确定创立年代。",
+    "二次资料确认四项看点，sourceType明确为secondary；不将社务所旧服务时间或价格写为现行事实。",
+    "代表点保留原值35.74562,139.79799，不声称入口实测，不虚构境界。原图目视符合实景建筑，原Blob dfb8fb8c107eb164f4ab8c3694cad2ccf0f3d454保留，来源与许可待核。未新增图。"
+  ],
+  "before": {
+    "name": "白幡八幡神社",
+    "coord": [
+      35.74562,
+      139.79799
+    ],
+    "dist": "5 min walk",
+    "desc": "源義家が奥州へ向かう際に白旗を立てたという伝承を持つ神社。1908年に千住宮元町の鎮守として分祀され、戦災後の1959年に再建された。",
+    "tags": [
+      "all",
+      "shrine"
+    ],
+    "image": "../images/観光地/白幡八幡神社.jpg",
+    "bestTime": "日中",
+    "hours": "参拝自由（境内）",
+    "fee": "無料",
+    "tips": [
+      "千寿七福神の毘沙門天を祀る。社殿の右側に甲冑姿の像があり、鉾と宝塔を持つ姿が特徴。",
+      "千住神社など近隣の七福神札所と巡れる。御朱印や祭礼の日程はその年の案内を確認する。"
+    ],
+    "name_i18n": {
+      "ja": "白幡八幡神社",
+      "zh": "白幡八幡神社",
+      "en": "Shirahata Hachiman Shrine",
+      "ko": "시라하타 하치만 신사"
+    },
+    "desc_i18n": {
+      "ja": "源義家が奥州へ向かう際に白旗を立てたという伝承を持つ神社。1908年に千住宮元町の鎮守として分祀され、戦災後の1959年に再建された。",
+      "zh": "相传源义家前往奥州途中曾在此地一带竖起白旗。1908年作为千住宫元町镇守分祀，战后于1959年重建。",
+      "en": "A shrine associated with the legend of Minamoto no Yoshiie raising a white banner on his way to Oshu. Established here as the local guardian in 1908, it was rebuilt in 1959 after wartime damage.",
+      "ko": "미나모토노 요시이에가 오슈로 향하던 길에 흰 깃발을 세웠다는 전승이 있는 신사다. 1908년 센주 미야모토초의 수호 신사로 분사되었고 전쟁 피해 이후 1959년 재건되었다."
+    },
+    "hours_i18n": {
+      "ja": "参拝自由（境内）",
+      "zh": "院内自由参拜",
+      "en": "Free to worship (within the grounds)",
+      "ko": "경내 자유 참배"
+    },
+    "fee_i18n": {
+      "ja": "無料",
+      "zh": "免费",
+      "en": "Free",
+      "ko": "무료"
+    },
+    "bestTime_i18n": {
+      "ja": "日中",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "千寿七福神の毘沙門天を祀る。社殿の右側に甲冑姿の像があり、鉾と宝塔を持つ姿が特徴。",
+        "千住神社など近隣の七福神札所と巡れる。御朱印や祭礼の日程はその年の案内を確認する。"
+      ],
+      "zh": [
+        "供奉千寿七福神中的毗沙门天，社殿右侧的甲胄神像以手持长矛与宝塔为特色。",
+        "可与附近千住神社等七福神札所一同巡拜，御朱印及祭典日期以当年公告为准。"
+      ],
+      "en": [
+        "The shrine enshrines Bishamonten of the Senju Seven Lucky Gods; the armoured figure beside the shrine holds a spear and a treasure pagoda.",
+        "Visit alongside other nearby Seven Lucky Gods shrines, including Senju Shrine. Check annual notices for seals and festivals."
+      ],
+      "ko": [
+        "센주 칠복신의 비사문천을 모신다. 사전 오른쪽에는 갑옷을 입고 창과 보탑을 든 상이 있다.",
+        "인근 센주 신사 등 칠복신 순례지와 함께 방문할 수 있다. 고슈인과 제례 일정은 해당 연도 안내를 확인한다."
+      ]
+    },
+    "address": "東京都足立区千住宮元町3-8"
+  },
+  "after": {
+    "name": "白幡八幡神社",
+    "coord": [
+      35.74562,
+      139.79799
+    ],
+    "dist": "京成線 千住大橋駅 徒歩7分／北千住駅 西口 徒歩15分",
+    "desc": "白幡八幡神社は、足立区千住宮元町に鎮座する八幡神社で、祭神は誉田別命（応神天皇）である。勧請の年代は不明で、源義家が奥州へ向かう際に隅田川の両岸に白旗を立てたという伝承が社名の由来とされている。\n\nかつて千住仲町の氷川神社の摂社として信仰され、1908年に現在地に社殿が造営された。1945年に戦災で焼失し、1959年に再建された。\n\n現在は千寿七福神の毘沙門天を祀る神社としても知られている。境内には朱色の社殿、鳥居、手水舎、毘沙門天像などがあり、千住宿の歴史と地域の信仰文化を伝えている。",
+    "tags": [
+      "all",
+      "shrine"
+    ],
+    "image": "../images/観光地/白幡八幡神社.jpg",
+    "bestTime": "日中",
+    "hours": "境内参拝自由（授与所の開所時間は要確認）",
+    "fee": "参拝無料（御朱印・授与品等は別途）",
+    "tips": [
+      "京成線千住大橋駅から徒歩7分、北千住駅西口から徒歩15分。",
+      "境内の参拝は無料。小規模な神社のため、日中の静かな参拝がおすすめ。",
+      "千寿七福神めぐりでは毘沙門天の札所。近隣の千住神社などとあわせて巡ることができる。",
+      "御朱印・授与品・祭礼の日程は最新の案内を確認する。常時授与は保証されない。"
+    ],
+    "name_i18n": {
+      "ja": "白幡八幡神社",
+      "zh": "白幡八幡神社",
+      "en": "Shirahata Hachiman Shrine",
+      "ko": "시라하타 하치만 신사"
+    },
+    "desc_i18n": {
+      "ja": "白幡八幡神社は、足立区千住宮元町に鎮座する八幡神社で、祭神は誉田別命（応神天皇）である。勧請の年代は不明で、源義家が奥州へ向かう際に隅田川の両岸に白旗を立てたという伝承が社名の由来とされている。\n\nかつて千住仲町の氷川神社の摂社として信仰され、1908年に現在地に社殿が造営された。1945年に戦災で焼失し、1959年に再建された。\n\n現在は千寿七福神の毘沙門天を祀る神社としても知られている。境内には朱色の社殿、鳥居、手水舎、毘沙門天像などがあり、千住宿の歴史と地域の信仰文化を伝えている。",
+      "zh": "白幡八幡神社位于足立区千住宫元町，祭神为誉田别命（应神天皇）。最初奉祀年代不详，相传源义家前往奥州时曾在隅田川两岸竖立白旗，神社名称由此而来。\n\n神社过去作为千住仲町冰川神社的摄社受到供奉，1908年在现址建造社殿。1945年因战灾烧毁，1959年重建。\n\n如今也是千寿七福神中毗沙门天的参拜地点。境内的朱红色社殿、鸟居、手水舍及毗沙门天像，承载着千住宿的历史与当地信仰文化。",
+      "en": "Shirahata Hachiman Shrine in Senju Miyamotocho, Adachi, enshrines Hondawake-no-Mikoto (Emperor Ojin). Its original foundation date is unknown. According to local tradition, its name recalls the white banners Minamoto no Yoshiie raised on both banks of the Sumida River on his way to Oshu.\n\nFormerly associated with Nakacho Hikawa Shrine as a subsidiary shrine, it was established at its present site in 1908. The shrine buildings were destroyed in 1945 during the war and rebuilt in 1959.\n\nIt is also known as the Bishamonten stop of the Senju Seven Lucky Gods pilgrimage. The vermilion shrine building, torii, purification pavilion and Bishamonten statue reflect the history and religious traditions of the former Senju post town.",
+      "ko": "시라하타 하치만 신사는 아다치구 센주 미야모토초에 있으며 혼다와케노미코토(오진 천황)를 모신다. 최초 봉안 연대는 알려져 있지 않으며, 미나모토노 요시이에가 오슈로 향할 때 스미다강 양쪽에 흰 깃발을 세웠다는 전승에서 신사 이름이 유래했다고 한다.\n\n과거 센주 나카초 히카와 신사의 섭사로 신앙을 받았으며 1908년 현재 위치에 사전이 세워졌다. 1945년 전쟁 피해로 소실되었고 1959년 재건되었다.\n\n현재는 센주 칠복신 순례의 비사문천을 모시는 신사로도 알려져 있다. 경내의 붉은 사전, 도리이, 손 씻는 시설과 비사문천상은 옛 센주 역참과 지역 신앙의 역사를 전한다."
+    },
+    "hours_i18n": {
+      "ja": "境内参拝自由（授与所の開所時間は要確認）",
+      "zh": "境内自由参拜（授予所开放时间需确认）",
+      "en": "Grounds open for worship; confirm shrine office hours",
+      "ko": "경내 자유 참배(수여소 운영 시간은 확인 필요)"
+    },
+    "fee_i18n": {
+      "ja": "参拝無料（御朱印・授与品等は別途）",
+      "zh": "免费参拜（御朱印及授予品等另计）",
+      "en": "Free worship; seals and offerings separate",
+      "ko": "참배 무료(고슈인 및 수여품 등 별도)"
+    },
+    "bestTime_i18n": {
+      "ja": "日中",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "京成線千住大橋駅から徒歩7分、北千住駅西口から徒歩15分。",
+        "境内の参拝は無料。小規模な神社のため、日中の静かな参拝がおすすめ。",
+        "千寿七福神めぐりでは毘沙門天の札所。近隣の千住神社などとあわせて巡ることができる。",
+        "御朱印・授与品・祭礼の日程は最新の案内を確認する。常時授与は保証されない。"
+      ],
+      "zh": [
+        "京成线千住大桥站步行7分钟，北千住站西口步行15分钟。",
+        "境内免费参拜；神社规模较小，建议白天安静参拜。",
+        "这里是千寿七福神的毗沙门天巡拜点，可与附近千住神社等一同参拜。",
+        "御朱印、授予品及祭典时间以最新公告为准，不保证随时办理。"
+      ],
+      "en": [
+        "Seven minutes on foot from Keisei Senju Ohashi Station; 15 minutes from Kitasenju Station west exit.",
+        "Free worship in the grounds; a quiet daytime visit is recommended at this small shrine.",
+        "The Bishamonten stop of the Senju Seven Lucky Gods pilgrimage can be combined with nearby Senju Shrine.",
+        "Check current notices for seals, shrine offerings and festivals; office service is not guaranteed at all times."
+      ],
+      "ko": [
+        "게이세이 센주오하시역에서 도보 7분, 기타센주역 서쪽 출구에서 도보 15분.",
+        "경내 참배는 무료이다. 작은 신사이므로 낮 시간에 조용히 참배하는 것을 권장한다.",
+        "센주 칠복신의 비사문천 순례지로 인근 센주 신사 등과 함께 둘러볼 수 있다.",
+        "고슈인, 수여품 및 제례 일정은 최신 안내를 확인한다. 상시 수여가 보장되지 않는다."
+      ]
+    },
+    "address": "東京都足立区千住宮元町3-8",
+    "highlights": [
+      {
+        "name": "拝殿",
+        "name_i18n": {
+          "ja": "拝殿",
+          "zh": "拜殿",
+          "en": "Worship hall",
+          "ko": "배전"
+        },
+        "desc": "1945年の戦災で焼失した社殿は1959年に再建された。朱色の柱が特徴。",
+        "desc_i18n": {
+          "ja": "1945年の戦災で焼失した社殿は1959年に再建された。朱色の柱が特徴。",
+          "zh": "1945年因战灾烧毁的社殿于1959年重建，以朱红色柱体为特色。",
+          "en": "Rebuilt in 1959 after wartime destruction in 1945, the shrine hall features vermilion pillars.",
+          "ko": "1945년 전쟁 피해로 소실된 사전은 1959년 재건되었으며 붉은 기둥이 특징이다."
+        },
+        "sourceUrl": "https://jinjamemo.com/archives/shirahatahachimanjinja.html",
+        "sourceType": "secondary",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "name": "毘沙門天像",
+        "name_i18n": {
+          "ja": "毘沙門天像",
+          "zh": "毗沙门天像",
+          "en": "Bishamonten statue",
+          "ko": "비사문천상"
+        },
+        "desc": "千寿七福神の一尊。社殿の右手に甲冑姿で鉾と宝塔を持つ像が祀られている。",
+        "desc_i18n": {
+          "ja": "千寿七福神の一尊。社殿の右手に甲冑姿で鉾と宝塔を持つ像が祀られている。",
+          "zh": "千寿七福神之一，社殿右侧供奉身着甲胄、手持长矛与宝塔的神像。",
+          "en": "One of the Senju Seven Lucky Gods, depicted in armor holding a spear and a treasure pagoda beside the shrine.",
+          "ko": "센주 칠복신의 한 신으로 사전 오른쪽에 갑옷을 입고 창과 보탑을 든 상이 있다."
+        },
+        "sourceUrl": "https://www.adachi-asahi.jp/?p=6715",
+        "sourceType": "secondary",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "name": "鳥居・手水舎",
+        "name_i18n": {
+          "ja": "鳥居・手水舎",
+          "zh": "鸟居与手水舍",
+          "en": "Torii and purification pavilion",
+          "ko": "도리이·데미즈야"
+        },
+        "desc": "現地への遷座にゆかりのある鳥居と手水鉢が残る。",
+        "desc_i18n": {
+          "ja": "現地への遷座にゆかりのある鳥居と手水鉢が残る。",
+          "zh": "保留与迁至现址有关的鸟居和净手水钵。",
+          "en": "The torii and purification basin are associated with the relocation to this site.",
+          "ko": "현재 위치로 옮겨 온 역사와 관련된 도리이와 손 씻는 물그릇이 남아 있다."
+        },
+        "sourceUrl": "https://jinjamemo.com/archives/shirahatahachimanjinja.html",
+        "sourceType": "secondary",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "name": "神楽殿・授与所",
+        "name_i18n": {
+          "ja": "神楽殿・授与所",
+          "zh": "神乐殿与授予所",
+          "en": "Kagura hall and shrine office",
+          "ko": "가구라전·수여소"
+        },
+        "desc": "境内に神楽殿と授与所がある。授与所の開所状況は事前に確認する。",
+        "desc_i18n": {
+          "ja": "境内に神楽殿と授与所がある。授与所の開所状況は事前に確認する。",
+          "zh": "境内设有神乐殿及授予所，开放情况请事先确认。",
+          "en": "The grounds include a kagura hall and shrine office; check office availability before visiting.",
+          "ko": "경내에 가구라전과 수여소가 있으며 운영 여부는 사전에 확인한다."
+        },
+        "sourceUrl": "https://goshuin.net/shirahata-hachiman-senju/",
+        "sourceType": "secondary",
+        "verifiedAt": "2026-12-17"
+      }
+    ],
+    "sourceUrl": "https://www.adachikanko.net/spot/id-067",
+    "sourceType": "official",
+    "verifiedAt": "2026-12-17"
+  }
+}
