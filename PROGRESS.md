@@ -4,6 +4,11 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-17 — 石洞美術館主图补入（PARTIAL）
+
+- Commons 的 Kentin 2014年馆舍实拍明确对应足立区千住橋戸町石洞美術館与千住金属工業本社，CC BY-SA 4.0。采用1280×956缩图作现役 `.jpeg` 主图；此前来源待核的同名 `.jpg` 保留隔离，不改其字节。来源、旧图与新图哈希见 `data/audits/tourism-image-supplement-sekido-20261217.json`。历史照片不证明当前展览或开放。
+- 三套观光数据、缓存108→109与七页指纹同步；本地专项验证通过，正式CI与线上回读待核。
+
 ## 2026-12-17 — アニメイト秋葉原主图补入（PARTIAL）
 
 - Commons 的 Taufik 2025年门店实拍可辨 animate 招牌，作者以 CC0 1.0 发布；采用960×1280缩图，记录来源与哈希 `data/audits/tourism-image-supplement-animate-20261217.json`。照片摄于2026年改装前，仅代表门店外观。旧日本桥 Pokémon Center 与 Tokyo DX 不同，仍保持缺图。

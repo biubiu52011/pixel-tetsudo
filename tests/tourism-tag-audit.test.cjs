@@ -1031,3 +1031,13 @@ test('秋叶原门店主图与来源保持对应', () => {
   assert.match(spot.imageSource, /Taufik.*CC0 1\.0.*Animate_Akihabara_20250901_102509/);
   assert.ok(fs.existsSync(path.resolve(__dirname, '..', spot.image.replace(/^\.\.\//, ''))));
 });
+
+
+test('石洞美術館新主图独立于历史隔离图', () => {
+  const spot = find('石洞美術館');
+  assert.equal(spot.image, '../images/観光地/石洞美術館.jpeg');
+  assert.match(spot.imageSource, /Kentin.*CC BY-SA 4\.0.*sekido_museum_of_art/);
+  const audit = JSON.parse(read('data/audits/tourism-image-supplement-sekido-20261217.json'));
+  assert.ok(fs.existsSync(path.resolve(__dirname, '..', spot.image.replace(/^\.\.\//, ''))));
+  assert.ok(fs.existsSync(path.resolve(__dirname, '..', audit.priorQuarantinedImage)));
+});

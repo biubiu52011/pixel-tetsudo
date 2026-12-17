@@ -304,12 +304,14 @@ test('石洞美術館：馆方票务、交通、四语看点与参观提示', ()
   const data = JSON.parse(read('data/core/tourism_data.json'));
   const spot = data.spots.find(s => s.name === '石洞美術館');
   const review = JSON.parse(read('data/core/tourism_sekido_review_20261216.json'));
-  assert.deepEqual(spot, review.after);
+  const { image, imageSource, ...facts } = spot;
+  assert.deepEqual(facts, review.after);
+  assert.equal(image, '../images/観光地/石洞美術館.jpeg');
+  assert.match(imageSource, /Kentin.*CC BY-SA 4\.0.*sekido_museum_of_art/);
   assert.deepEqual(spot.coord, [35.740783, 139.79595]);
   assert.match(spot.dist, /千住大橋駅 徒歩3分/);
   assert.match(spot.hours, /翌日休館/);
   assert.match(spot.fee, /学生300円/);
-  assert.equal(spot.image, undefined);
   assert.equal(spot.highlights.length, 5);
   for (const lang of ['ja','zh','en','ko']) {
     assert.equal(spot.tips_i18n[lang].length, 5);

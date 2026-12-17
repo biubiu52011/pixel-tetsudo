@@ -1,0 +1,16 @@
+{
+  "batch": "IMAGE-SUPPLEMENT-20261217-SEKIDO",
+  "checkedAt": "2026-12-17",
+  "name": "石洞美術館",
+  "source": "https://commons.wikimedia.org/wiki/File:An_overview_of_sekido_museum_of_art_senju_tokyo_2014.jpg",
+  "author": "Kentin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "identityEvidence": "Commons原图说明明确为足立区千住橋戸町石洞美術館及千住金属工業本社，摄影者自有作品；画面可辨红砖建筑和千住金属工業路牌，与馆方描述吻合。",
+  "transform": "采用Commons 1280×956缩图，未再裁切；摄于2014年，不证明现今展览或开放状态。",
+  "imageSha256": "cea88ebbb93d51e5ee9d9785c87789d01cb4fc4534334b0e2e6421a1217f0a70",
+  "priorQuarantinedImage": "images/観光地/石洞美術館.jpg",
+  "priorImageSha256": "b82b457aee60fde3764c06bafdde86f96a57400071f96f56f23fe799e514c646",
+  "retention": "原 .jpg 仍作为历史隔离素材保留，未改写或重新授权；现役只引用新 .jpeg。",
+  "remaining": "其余缺图继续逐张核查。"
+}
