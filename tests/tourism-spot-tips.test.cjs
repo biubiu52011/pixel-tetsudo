@@ -532,7 +532,11 @@ test('旧岩淵水門：四语治水史、重要文化财、五项看点及原�
 test('十条銀座商店街：四语营业信息及真实商店街指南',()=>{
   const spot=JSON.parse(read('data/core/tourism_data.json')).spots.find(s=>s.name==='十条銀座商店街');
   const audit=JSON.parse(read('data/core/tourism_jujo_ginza_review_20261217.json'));
-  assert.deepEqual(spot,audit.after);
+  const feeAudit=JSON.parse(read('data/core/tourism_shopping_street_fee_review_20261217.json'));
+  const feeChange=feeAudit.changes.find(x=>x.name===spot.name);
+  assert.equal(feeChange.before.fee,audit.after.fee);
+  assert.deepEqual(feeChange.before.fee_i18n,audit.after.fee_i18n);
+  assert.deepEqual(spot,{...audit.after,...feeChange.after});
   for(const key of ['name','coord','image','tags','address','geometry','geometrySource','dist']) assert.deepEqual(spot[key],audit.before[key]);
   assert.equal(spot.hours,'営業時間・定休日は店舗ごとに異なる');
   assert.doesNotMatch(JSON.stringify(spot),/9:00|19:00|発祥|birthplace|发源地|발상지/);
@@ -542,4 +546,26 @@ test('十条銀座商店街：四语营业信息及真实商店街指南',()=>{
     assert.equal(C.getSpotType(spot),'spot');
     assert.ok(html.includes(C.escapeHtml(spot.hours_i18n[lang])));
   }
+});
+
+
+test('独立商店街13条四语料金统一及特殊收费提示保留',()=>{
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const audit=JSON.parse(read('data/core/tourism_shopping_street_fee_review_20261217.json'));
+  const expected=['宿場町通り商店街','柳原商栄会商店街','千住旭町商店街（学園通り）','谷中銀座商店街','アメヤ横丁','巣鴨地蔵通り商店街','戸越銀座商店街','砂町銀座商店街','高円寺純情商店街','十条銀座商店街','かっぱ橋道具街','神保町古書店街','新宿ゴールデン街'];
+  const fee={ja:'店舗ごとの価格設定による',zh:'视各店铺定价而定',en:'Prices vary by shop',ko:'점포별 가격에 따라 다름'};
+  assert.deepEqual(audit.policy,fee);
+  assert.deepEqual(audit.changes.map(x=>x.name).sort(),expected.sort());
+  assert.ok(data.spots.filter(s=>/商店街/.test(s.name)).every(s=>expected.includes(s.name)));
+  for(const name of expected){
+    const spot=data.spots.find(s=>s.name===name);
+    assert.ok(spot,name);assert.equal(spot.fee,fee.ja);assert.deepEqual(spot.fee_i18n,fee);
+    for(const lang of ['ja','zh','en','ko']){
+      const {C,render}=setup(lang),html=render(spot);
+      assert.equal(C.getSpotType(spot),'spot');assert.ok(html.includes(C.escapeHtml(fee[lang])),name+' '+lang);
+    }
+  }
+  const golden=data.spots.find(s=>s.name==='新宿ゴールデン街');
+  assert.match(golden.tips_i18n.ja[2],/チャージ/);assert.match(golden.tips_i18n.zh[2],/座位费/);
+  assert.match(golden.tips_i18n.en[2],/cover charges/);assert.match(golden.tips_i18n.ko[2],/차지 요금/);
 });
