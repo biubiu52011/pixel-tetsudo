@@ -607,7 +607,10 @@ test('都市農業公園四语开放时间、免费入园及赤羽公交指南',
 test('名主の滝公園：四语开放时间与长期停运',()=>{
   const spot=JSON.parse(read('data/core/tourism_data.json')).spots.find(s=>s.name==='名主の滝公園');
   const audit=JSON.parse(read('data/core/tourism_nanushi_no_taki_review_20261217.json'));
-  assert.deepEqual(spot,audit.after);
+  const {geometry,geometrySource,...content}=spot;
+  const mapAudit=JSON.parse(read('data/core/tourism_geometry_audit_nanushi_no_taki_20261217.json'));
+  assert.deepEqual(geometry,mapAudit.geometry);assert.deepEqual(geometrySource,mapAudit.geometrySource);
+  assert.deepEqual(content,audit.after);
   for(const key of ['name','coord','image','address','tags','fee','fee_i18n']) assert.deepEqual(spot[key],audit.before[key]);
   for(const lang of ['ja','zh','en','ko']){
     const {C,render}=setup(lang),html=render(spot);
