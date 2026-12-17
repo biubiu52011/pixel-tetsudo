@@ -266,7 +266,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     };
   };
   // 延续不可变审计快照：分别读取新批次的完整前后记录。
-  const subsequentReviews = ['tourism_vidulus_review_20261216.json','tourism_matsuzaki_review_20261216.json','tourism_tsumura_review_20261216.json','tourism_enomoto_review_20261216.json','tourism_ogiya_review_20261216.json','tourism_obana_review_20261216.json','tourism_ramp_zero_review_20261217.json']
+  const subsequentReviews = ['tourism_vidulus_review_20261216.json','tourism_matsuzaki_review_20261216.json','tourism_tsumura_review_20261216.json','tourism_enomoto_review_20261216.json','tourism_ogiya_review_20261216.json','tourism_obana_review_20261216.json','tourism_ramp_zero_review_20261217.json','tourism_kiku_sushi_review_20261217.json']
     .map(file => JSON.parse(source('data/core/'+file)));
   const reviewedRecords = [...reconciliation.records,...subsequentReviews];
   const prior=countMedia(reviewedRecords.map(r=>r.before));
@@ -1309,4 +1309,23 @@ test('图库不展示普通来源网址，保留许可证要求的署名与来�
   assert.equal(credit('公式サイト bekkan.k-toyo.jp'), '');
   const attribution = 'Nesnad, CC BY 4.0; resized from https://commons.wikimedia.org/wiki/File:Example.jpg ; https://creativecommons.org/licenses/by/4.0/';
   assert.equal(credit(attribution), attribution);
+});
+
+
+test('きく鮨：四语介绍、官方营业时间、已核餐品和原图来源',()=>{
+  const data=JSON.parse(source('data/core/tourism_data.json'));
+  const spot=data.spots.find(s=>s.name==='きく鮨');
+  const audit=JSON.parse(source('data/core/tourism_kiku_sushi_review_20261217.json'));
+  assert.deepEqual(spot,audit.after);
+  assert.equal(spot.image,audit.before.image);
+  assert.deepEqual(spot.coord,audit.before.coord);
+  assert.match(spot.hours,/定休日なし/);
+  assert.equal(spot.menu.length,8);
+  assert.equal(spot.menu.filter(m=>m.price).length,3);
+  assert.ok(spot.menu.every(m=>m.sourceType==='official'&&!m.img&&!m.cover));
+  for(const lang of ['ja','zh','en','ko']){
+    assert.equal(spot.desc_i18n[lang].split('\n\n').length,3);
+    assert.ok(spot.hours_i18n[lang]&&spot.fee_i18n[lang]);
+    assert.ok(spot.menu_i18n.every(m=>m[lang]));
+  }
 });

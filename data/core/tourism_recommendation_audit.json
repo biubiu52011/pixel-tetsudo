@@ -4,9 +4,9 @@
   "totals": {
     "shops": 268,
     "notes": 122,
-    "verified": 179,
-    "unverified": 303,
-    "reviewedShops": 40,
+    "verified": 187,
+    "unverified": 300,
+    "reviewedShops": 41,
     "reportedClosed": 0,
     "noteOnly": 131
   },
@@ -2067,11 +2067,14 @@
     },
     {
       "name": "きく鮨",
-      "status": "pending_review",
-      "officialItems": 0,
-      "legacyItems": 3,
+      "status": "source_reviewed",
+      "officialItems": 8,
+      "legacyItems": 0,
       "visitorNotes": 0,
-      "officialUrls": []
+      "officialUrls": [
+        "https://www.adachikanko.net/recommend/2025_12_1",
+        "https://tabelog.com/tokyo/A1324/A132402/13195690/"
+      ]
     },
     {
       "name": "北千住fuji",

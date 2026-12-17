@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-17",
+  "name": "きく鮨",
+  "sources": [
+    "https://kikusushi.jp/",
+    "https://kikusushi.jp/main-store/",
+    "https://www.adachikanko.net/recommend/2025_12_1",
+    "https://tabelog.com/tokyo/A1324/A132402/13195690/",
+    "https://www.adachikanko.net/wp-content/uploads/2025/12/476dcaa8bbe9b71642381e40cbea52b9-700x467.jpg"
+  ],
+  "notes": [
+    "官网现行详细门店页优先于2025-12-31观光快照：无固定休息日、北千住步行8分钟、26席（首页24席冲突，正文不填具体席数）。",
+    "旧梅竹松价格缺乏现行第一方确认，归档；观光协会报道支持午餐和三款料理名称，不把旧价当现价。店家维护的食べログ详细门店备注列外带上/特上/極選价格税别，另每份折代130円；现行价格可能变化。",
+    "既有主图与观光协会皮剥图片目视完全相同，原Blob ce613964b703cf65a02c2889d8737f7869ccfc25 保留，来源已确认，许可未确认；不把此主图充当其他菜品照片。未新增图片。",
+    "保持坐标、URL和站点选择契约，不新增营业状态字段。"
+  ],
+  "before": {
+    "name": "きく鮨",
+    "coord": [
+      35.7450114,
+      139.8006657
+    ],
+    "dist": "JR常磐線ほか北千住駅西口から徒歩約7分",
+    "desc": "白い暖簾をくぐり、格子戸を引く高級感漂うアプローチ。敷居が高そうな店構えですが、お店に入ってみるととても和やかな雰囲気に包まれます。ランチは握り、ちらしともにサラダとお椀がついて1,210円〜。江戸前寿司がリーズナブルに楽しめるとあって、ラストオーダーぎりぎりまでお客さんがひっきりなしです。ランチをきっかけに、夜に足を運ぶ人も多いといいます。旬の天然ものにとことんこだわり、新鮮な素材に丁寧な仕事をほどこして提供するのがお店のモットー。お米は北海道産ななつぼし、赤酢と合わせ酢を使ったシャリで握るお好みは１貫300〜500円台が中心。創作に富んだ握りもお手のものです。お品書きに目をやれば、前菜、焼物、煮物、蒸し物と品数も潤沢で、いよいよ一献傾けずにはいられません。寿司の味を引き立てる名だたる銘酒も揃い、気づけば寿司をつまむ手と、ぐい呑みを口に運ぶ手が忙しくなっているかもしれません。（この情報は、令和7年12月31日時点のものです）",
+    "tags": [
+      "all",
+      "food",
+      "restaurant"
+    ],
+    "image": "../images/観光地/きく鮨.jpg",
+    "hours": "11:30～15:00（LO14:30）、17:00〜翌2:00（LO翌1:30）※日曜・祝日は〜22:00（LO21:00）",
+    "fee": "にぎり 1,200円〜",
+    "name_i18n": {
+      "ja": "きく鮨",
+      "zh": "菊寿司",
+      "en": "Kiku Sushi",
+      "ko": "키쿠즈시"
+    },
+    "desc_i18n": {
+      "ja": "白い暖簾をくぐり、格子戸を引く高級感漂うアプローチ。敷居が高そうな店構えですが、お店に入ってみるととても和やかな雰囲気に包まれます。ランチは握り、ちらしともにサラダとお椀がついて1,210円〜。江戸前寿司がリーズナブルに楽しめるとあって、ラストオーダーぎりぎりまでお客さんがひっきりなしです。ランチをきっかけに、夜に足を運ぶ人も多いといいます。旬の天然ものにとことんこだわり、新鮮な素材に丁寧な仕事をほどこして提供するのがお店のモットー。お米は北海道産ななつぼし、赤酢と合わせ酢を使ったシャリで握るお好みは１貫300〜500円台が中心。創作に富んだ握りもお手のものです。お品書きに目をやれば、前菜、焼物、煮物、蒸し物と品数も潤沢で、いよいよ一献傾けずにはいられません。寿司の味を引き立てる名だたる銘酒も揃い、気づけば寿司をつまむ手と、ぐい呑みを口に運ぶ手が忙しくなっているかもしれません。（この情報は、令和7年12月31日時点のものです）",
+      "zh": "穿过白色暖帘、拉开格子门的高雅门面。店面看似门槛很高，进店后却被非常和气的氛围包裹。午餐的握寿司、散寿司都配沙拉和汤碗，1210日元起。能以实惠价格享受江户前寿司，因此直到最后点单前一刻客人都络绎不绝。据说不少人以午餐为契机，晚上也来光顾。店家对当季天然食材极为讲究，以新鲜素材配以细致的功夫，是这家店的宗旨。米用北海道产七星（ななつぼし），以红醋和混合醋做的醋饭握制，单贯价格以300～500日元为主，创意十足的握寿司也不在话下。看看菜单，前菜、烤物、煮物、蒸物品类丰富，让人不由得想喝上一杯。衬托寿司美味的诸多名酒也一应俱全，回过神来，夹寿司的手和端酒杯的手可能已经忙不过来了。（信息截至令和7年12月31日）",
+      "en": "A refined approach: part a white noren curtain, slide open the latticed door. It looks exclusive, yet the moment you enter, a warm, genial mood embraces you. Lunch nigiri and chirashi both come with salad and a soup bowl from ¥1,210 — Edomae sushi at a friendly price, so guests stream in until last order. Many, it's said, come back in the evening after that first lunch. The house motto is to obsess over seasonal wild fish and give fresh ingredients careful, attentive work. The rice is Hokkaido nanatsuboshi; the shari blends red vinegar and mixed vinegar, with nigiri mostly ¥300–500 a piece, and creative pieces are a specialty too. The menu runs to appetizers, grilled, simmered and steamed dishes in abundance — before long you can't help raising a cup. Renowned sakes that set off the sushi are likewise on hand; before you know it, your chopstick hand and your cup hand are both busy. (As of December 31, 2025.)",
+      "ko": "하얀 노렌을 지나 격자문을 여는 고급스러운 접근. 문턱이 높아 보이는 가게지만 들어가 보면 아주 화기애애한 분위기에 감싸여요. 런치는 니기리, 치라시 모두 샐러드와 장국이 딸려 1,210엔부터. 에도마에 초밥을 합리적으로 즐길 수 있어 마지막 주문 직전까지 손님이 끊이지 않아요. 런치를 계기로 밤에 찾는 사람도 많다고 해요. 제철 자연산에 철저히 집착하고 신선한 재료에 정성을 담아 제공하는 것이 가게의 모토. 쌀은 홋카이도산 나나츠보시, 빨간 식초와 블렌드 식초를 쓴 초밥밥으로 쥐는 니기리는 1개 300~500엔대가 중심. 창의적인 니기리도 특기예요. 메뉴판을 보면 전채, 구이, 조림, 찜까지 품목이 넉넉해서 이내 한 잔 하지 않을 수 없어요. 초밥 맛을 돋우는 이름난 술도 갖춰져 어느새 초밥 집는 손과 술잔 올리는 손이 바빠질지도 몰라요. (정보 기준일: 2025년 12월 31일)"
+    },
+    "hours_i18n": {
+      "ja": "11:30～15:00（LO14:30）、17:00〜翌2:00（LO翌1:30）※日曜・祝日は〜22:00（LO21:00）",
+      "zh": "11:30～15:00（最后点单14:30）、17:00～次日2:00（最后点单次日1:30）※周日・节假日营业至22:00（最后点单21:00）",
+      "en": "11:30–15:00 (L.O. 14:30), 17:00–2:00 a.m. (L.O. 1:30 a.m.) ※Sun/holidays until 22:00 (L.O. 21:00)",
+      "ko": "11:30~15:00(LO 14:30), 17:00~다음 날 2:00(LO 다음 날 1:30) ※일·공휴일은 ~22:00(LO 21:00)"
+    },
+    "fee_i18n": {
+      "ja": "にぎり 1,200円〜",
+      "zh": "握寿司 1,200日元起",
+      "en": "Nigiri from ¥1,200",
+      "ko": "니기리 1,200엔~"
+    },
+    "address": "東京都足立区千住仲町18-11",
+    "menu": [
+      {
+        "item": "梅（にぎり）",
+        "price": "1,200円",
+        "cover": "../images/観光地/きく鮨.jpg",
+        "coverRole": "shop"
+      },
+      {
+        "item": "竹（にぎり）",
+        "price": "1,600円",
+        "cover": "../images/観光地/きく鮨.jpg",
+        "coverRole": "shop"
+      },
+      {
+        "item": "松（にぎり）",
+        "price": "2,200円",
+        "cover": "../images/観光地/きく鮨.jpg",
+        "coverRole": "shop"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "梅（にぎり）",
+        "zh": "梅（握寿司）",
+        "en": "Ume (nigiri)",
+        "ko": "매(니기리)"
+      },
+      {
+        "ja": "竹（にぎり）",
+        "zh": "竹（握寿司）",
+        "en": "Take (nigiri)",
+        "ko": "다케(니기리)"
+      },
+      {
+        "ja": "松（にぎり）",
+        "zh": "松（握寿司）",
+        "en": "Matsu (nigiri)",
+        "ko": "마츠(니기리)"
+      }
+    ]
+  },
+  "after": {
+    "name": "きく鮨",
+    "coord": [
+      35.7450114,
+      139.8006657
+    ],
+    "dist": "北千住駅 徒歩約8分",
+    "desc": "きく鮨は、2016年に千住仲町の大踏切通り沿いで開業した江戸前鮨店。白い暖簾と格子戸を備えた店内にはカウンターとテーブル席があり、少人数の食事から家族での会食まで利用しやすい。\n\n旬の天然魚を重視し、店主が選んだ鮮魚を職人が下処理して握りに仕立てる。北海道産ななつぼしを使った酢飯と、魚に合わせた飾り包丁による食感が特徴。握りやちらしのほか、刺身、煮穴子などの一品料理も提供する。昼は握り・ちらしのセットを中心に、夜は好みの鮨と季節料理を組み合わせて楽しめる。\n\n北千住駅から徒歩約8分。店内飲食と持ち帰りに対応し、全席禁煙。店舗案内では定休日なしとしているが、夜の営業時間は曜日や翌日の休日区分によって異なる。先付け料金や季節のネタ、ランチセットの現行価格は注文前に確認するとよい。",
+    "tags": [
+      "all",
+      "food",
+      "restaurant"
+    ],
+    "image": "../images/観光地/きく鮨.jpg",
+    "hours": "毎日 11:30～15:00／夜 17:00～22:00（月・日・祝後日）、17:00～翌2:00（火～土・祝前日）。祝日は翌日が休日なら翌2:00、平日なら22:00まで。定休日なし。",
+    "fee": "ランチ・夜ともに注文内容による（先付け別途。現行価格は店頭確認）",
+    "name_i18n": {
+      "ja": "きく鮨",
+      "zh": "菊寿司",
+      "en": "Kiku Sushi",
+      "ko": "키쿠즈시"
+    },
+    "desc_i18n": {
+      "ja": "きく鮨は、2016年に千住仲町の大踏切通り沿いで開業した江戸前鮨店。白い暖簾と格子戸を備えた店内にはカウンターとテーブル席があり、少人数の食事から家族での会食まで利用しやすい。\n\n旬の天然魚を重視し、店主が選んだ鮮魚を職人が下処理して握りに仕立てる。北海道産ななつぼしを使った酢飯と、魚に合わせた飾り包丁による食感が特徴。握りやちらしのほか、刺身、煮穴子などの一品料理も提供する。昼は握り・ちらしのセットを中心に、夜は好みの鮨と季節料理を組み合わせて楽しめる。\n\n北千住駅から徒歩約8分。店内飲食と持ち帰りに対応し、全席禁煙。店舗案内では定休日なしとしているが、夜の営業時間は曜日や翌日の休日区分によって異なる。先付け料金や季節のネタ、ランチセットの現行価格は注文前に確認するとよい。",
+      "zh": "菊寿司于2016年在千住仲町的大踏切通开业，是一家江户前寿司店。白色暖帘与格子门内设有吧台及餐桌，既适合少人数用餐，也方便家庭聚餐。\n\n店铺注重当季天然鱼，由店主挑选鲜鱼，厨师进行细致处理后制成握寿司。醋饭采用北海道产七星米，并通过不同的刀工突出鱼肉口感。除握寿司和散寿司，还提供刺身、煮星鳗等单品。午餐以握寿司和散寿司套餐为主，晚餐可搭配单点寿司与时令菜品。\n\n从北千住站步行约8分钟，支持堂食和外带，店内全面禁烟。官网标注无固定休息日，夜间营业时间依星期及次日是否为休息日而变化。开胃小菜费用、时令食材及午餐套餐现价宜在点餐前确认。",
+      "en": "Kiku Sushi opened in 2016 on Otakiri-dori in Senju Nakacho. This Edomae sushi restaurant has a traditional white curtain and latticed entrance, with counter and table seating suitable for small groups and family meals.\n\nThe kitchen focuses on seasonal wild fish selected by the owner. Sushi chefs prepare the seafood carefully and use knife work to bring out its texture. The sushi rice uses Hokkaido Nanatsuboshi. Alongside nigiri and chirashi, the restaurant serves sashimi and dishes such as simmered conger eel. Lunch centers on sushi sets, while dinner offers individual sushi and seasonal dishes.\n\nAn approximately eight-minute walk from Kita-Senju Station, the restaurant offers dine-in and takeaway and is smoke-free indoors. Its store guide lists no regular closing day, with evening hours varying by weekday and holiday schedule. Confirm the appetizer charge, seasonal availability and current lunch prices before ordering.",
+      "ko": "키쿠즈시는 2016년 센주 나카초의 오후미키리도리 거리에 문을 연 에도마에 초밥집이다. 흰 노렌과 격자문 안에 카운터석과 테이블석을 갖추어 소규모 식사와 가족 모임에 이용하기 좋다.\n\n주인이 고른 제철 자연산 생선을 장인이 손질해 초밥으로 만든다. 홋카이도산 나나츠보시를 사용한 초밥밥과 생선에 맞춘 칼질이 특징이다. 니기리와 지라시 외에 사시미, 붕장어 조림 등의 요리도 제공한다. 점심은 초밥 세트가 중심이며 저녁에는 원하는 초밥과 제철 요리를 함께 즐길 수 있다.\n\n기타센주역에서 도보 약 8분이다. 매장 식사와 포장이 가능하고 실내는 전석 금연이다. 공식 매장 안내에 따르면 정기 휴무일은 없으며 저녁 영업시간은 요일과 다음 날의 휴일 여부에 따라 달라진다. 기본 안주 요금과 제철 재료, 점심 세트의 현재 가격은 주문 전에 확인하는 것이 좋다."
+    },
+    "hours_i18n": {
+      "ja": "毎日 11:30～15:00／夜 17:00～22:00（月・日・祝後日）、17:00～翌2:00（火～土・祝前日）。祝日は翌日が休日なら翌2:00、平日なら22:00まで。定休日なし。",
+      "zh": "每日11:30～15:00；晚间17:00～22:00（周一、周日、节后日），17:00～次日2:00（周二至周六、节前日）。节假日次日休息则营业至次日2:00，否则至22:00。无固定休息日。",
+      "en": "Daily 11:30–15:00; evenings 17:00–22:00 (Mon, Sun, day after holiday), 17:00–02:00 (Tue–Sat, holiday eve). On holidays, closes at 02:00 if the next day is a holiday, otherwise 22:00. No regular closing day.",
+      "ko": "매일 11:30~15:00, 저녁 17:00~22:00(월·일·공휴일 다음 날), 17:00~다음 날 02:00(화~토·공휴일 전날). 공휴일은 다음 날이 휴일이면 02:00, 평일이면 22:00까지. 정기 휴무 없음."
+    },
+    "fee_i18n": {
+      "ja": "ランチ・夜ともに注文内容による（先付け別途。現行価格は店頭確認）",
+      "zh": "午餐及晚餐按点餐内容计费（开胃小菜另计，现价以店内为准）",
+      "en": "Varies by order; appetizer charge separate. Confirm current prices in store.",
+      "ko": "주문 내용에 따라 다름(기본 안주 별도, 현재 가격은 매장 확인)."
+    },
+    "address": "東京都足立区千住仲町18-11 田中仲町ビル1F",
+    "menu": [
+      {
+        "item": "ランチにぎり",
+        "kind": "product",
+        "sourceUrl": "https://www.adachikanko.net/recommend/2025_12_1",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "item": "ランチちらし",
+        "kind": "product",
+        "sourceUrl": "https://www.adachikanko.net/recommend/2025_12_1",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "item": "皮剥の握り（季節）",
+        "kind": "product",
+        "sourceUrl": "https://www.adachikanko.net/recommend/2025_12_1",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "item": "中とろ",
+        "kind": "product",
+        "sourceUrl": "https://www.adachikanko.net/recommend/2025_12_1",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "item": "煮穴子つまみ",
+        "kind": "product",
+        "sourceUrl": "https://www.adachikanko.net/recommend/2025_12_1",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "item": "上にぎり（持ち帰り）",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13195690/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17",
+        "price": "3,700円（税別）"
+      },
+      {
+        "item": "特上にぎり（持ち帰り）",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13195690/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17",
+        "price": "4,700円（税別）"
+      },
+      {
+        "item": "極選にぎり（持ち帰り）",
+        "kind": "product",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132402/13195690/",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-17",
+        "price": "6,200円（税別）"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "ランチにぎり",
+        "zh": "午餐握寿司",
+        "en": "Lunch nigiri",
+        "ko": "점심 니기리"
+      },
+      {
+        "ja": "ランチちらし",
+        "zh": "午餐散寿司",
+        "en": "Lunch chirashi",
+        "ko": "점심 지라시"
+      },
+      {
+        "ja": "皮剥の握り（季節）",
+        "zh": "剥皮鱼握寿司（时令）",
+        "en": "Filefish nigiri (seasonal)",
+        "ko": "쥐치 니기리(제철)"
+      },
+      {
+        "ja": "中とろ",
+        "zh": "中腹金枪鱼",
+        "en": "Medium-fatty tuna",
+        "ko": "참치 중뱃살"
+      },
+      {
+        "ja": "煮穴子つまみ",
+        "zh": "煮星鳗小菜",
+        "en": "Simmered conger eel",
+        "ko": "붕장어 조림"
+      },
+      {
+        "ja": "上にぎり（持ち帰り）",
+        "zh": "上等握寿司（外带）",
+        "en": "Premium nigiri (takeaway)",
+        "ko": "상 니기리(포장)"
+      },
+      {
+        "ja": "特上にぎり（持ち帰り）",
+        "zh": "特上握寿司（外带）",
+        "en": "Special premium nigiri (takeaway)",
+        "ko": "특상 니기리(포장)"
+      },
+      {
+        "ja": "極選にぎり（持ち帰り）",
+        "zh": "精选握寿司（外带）",
+        "en": "Select nigiri (takeaway)",
+        "ko": "극선 니기리(포장)"
+      }
+    ]
+  }
+}
