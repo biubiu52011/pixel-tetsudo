@@ -2869,24 +2869,26 @@
     {
       "name": "汐入公園",
       "coord": [
-        35.741006,
-        139.810508
+        35.7367132,
+        139.8096734
       ],
-      "dist": "15 min walk",
-      "desc": "隅田川沿いに広がる大きな公園。スカイツリーが真正面に見えて、夕日がめちゃくちゃ綺麗。ジョギングする人や犬の散歩する人で賑わっている。",
+      "dist": "南千住駅・牛田駅・京成関屋駅から各徒歩12分",
+      "desc": "汐入公園は、荒川区南千住の隅田川沿いに位置する都立公園である。白鬚西地区の市街地再開発事業の一環として整備され、2006年4月1日に開園した。面積は約12.9ヘクタールである。\n\n河川堤防と一体化した園内には、展望広場、芝生広場、複合遊具、テニスコートなどが整備されている。春には桜が咲き、河岸の散策や花見を楽しめる。\n\n日常の休息の場であると同時に広域避難場所に指定され、防災備蓄倉庫や非常用設備、多目的広場などが災害時の救援活動を支える。",
       "tags": [
         "all",
         "park",
         "nature"
       ],
       "image": "../images/観光地/汐入公園.jpg",
-      "bestTime": "通年",
-      "hours": "24時間開放",
-      "fee": "無料",
+      "bestTime": "通年（桜は春）",
+      "hours": "常時開園（サービスセンター・各施設は年末年始休業）",
+      "fee": "入園無料（一部有料施設あり）",
       "tips": [
-        "スカイツリーが見える",
-        "夕日の撮影スポット",
-        "広い芝生広場あり"
+        "南千住駅、牛田駅、京成関屋駅から各徒歩12分。駐車場は有料。",
+        "公園は常時開園。サービスセンターと各施設は年末年始休業。",
+        "バーベキュー広場は無料・完全予約制。10:00～16:00（片付けを含む）。食材・器具は持参。",
+        "テニスコートは有料。人工芝4面、夜間照明なし。12月31日～1月3日は休業。",
+        "ペットはリードを使用し、排せつ物は持ち帰る。バーベキュー広場への同伴不可。"
       ],
       "name_i18n": {
         "ja": "汐入公園",
@@ -2895,49 +2897,57 @@
         "ko": "시오이리 공원"
       },
       "desc_i18n": {
-        "ja": "隅田川沿いに広がる大きな公園。スカイツリーが真正面に見えて、夕日がめちゃくちゃ綺麗。ジョギングする人や犬の散歩する人で賑わっている。",
-        "zh": "沿着隅田川展开的大公园。晴空塔就在正前方，夕阳超美。跑步和遛狗的人很多，很热闹。",
-        "en": "A large park spreading along the Sumida River. Skytree is visible right in front, and the sunsets are stunning. Bustling with joggers and dog walkers.",
-        "ko": "스미다 강가에 펼쳐진 큰 공원. 스카이트리가 정면에 보이고 석양이 정말 아름다워요. 조깅하는 사람과 강아지 산책하는 사람으로 붐비고 있어요."
+        "ja": "汐入公園は、荒川区南千住の隅田川沿いに位置する都立公園である。白鬚西地区の市街地再開発事業の一環として整備され、2006年4月1日に開園した。面積は約12.9ヘクタールである。\n\n河川堤防と一体化した園内には、展望広場、芝生広場、複合遊具、テニスコートなどが整備されている。春には桜が咲き、河岸の散策や花見を楽しめる。\n\n日常の休息の場であると同時に広域避難場所に指定され、防災備蓄倉庫や非常用設備、多目的広場などが災害時の救援活動を支える。",
+        "zh": "汐入公园是位于荒川区南千住隅田川沿岸的都立公园，作为白须西地区市区再开发工程的一部分建设，于2006年4月1日开放，面积约12.9公顷。\n\n园区与河堤一体化建设，设有展望广场、草坪广场、组合游乐设施及网球场等。春季樱花盛开，适合沿河散步和赏花。\n\n公园既是日常休闲空间，也是指定的广域避难场所，防灾物资仓库、应急设备及多功能广场承担灾害救援支援功能。",
+        "en": "Shioiri Park is a metropolitan park on the Sumida River in Minami-Senju, Arakawa. Developed through the Shirahige West redevelopment project, it opened on April 1, 2006, and covers approximately 12.9 hectares.\n\nIntegrated with the river embankment, the park has viewing and lawn plazas, play equipment and tennis courts. Spring cherry blossoms offer seasonal scenery for riverside walks.\n\nThe park is both a recreational space and a designated large-scale evacuation site. Emergency supplies, facilities and a multipurpose plaza support disaster relief.",
+        "ko": "시오이리 공원은 아라카와구 미나미센주의 스미다강변에 위치한 도립공원이다. 시라히게 서부 시가지 재개발 사업의 일환으로 조성되어 2006년 4월 1일 개원했으며 면적은 약 12.9헥타르이다.\n\n하천 제방과 일체로 조성된 공원에는 전망 광장, 잔디 광장, 복합 놀이 시설 및 테니스 코트 등이 있다. 봄에는 벚꽃이 피어 강변 산책과 꽃구경을 즐길 수 있다.\n\n일상적인 휴식 공간인 동시에 광역 피난 장소로 지정되어 있으며 방재 비축 창고와 비상 설비, 다목적 광장 등이 재해 구호 활동을 지원한다."
       },
       "hours_i18n": {
-        "ja": "24時間開放",
-        "zh": "24小时开放",
-        "en": "Open 24 hours",
-        "ko": "24시간 개방"
+        "ja": "常時開園（サービスセンター・各施設は年末年始休業）",
+        "zh": "全天开放（服务中心及各设施年末年初休业）",
+        "en": "Always open (service center and facilities close over New Year)",
+        "ko": "상시 개원(서비스센터 및 각 시설은 연말연시 휴업)"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "免费",
-        "en": "Free",
-        "ko": "무료"
+        "ja": "入園無料（一部有料施設あり）",
+        "zh": "免费入园（部分设施收费）",
+        "en": "Free admission (some facilities charge fees)",
+        "ko": "입장 무료(일부 시설 유료)"
       },
       "bestTime_i18n": {
-        "ja": "通年",
-        "zh": "全年",
-        "en": "Year-round",
-        "ko": "연중"
+        "ja": "通年（桜は春）",
+        "zh": "全年（春季赏樱）",
+        "en": "Year-round (cherry blossoms in spring)",
+        "ko": "연중(벚꽃은 봄)"
       },
       "tips_i18n": {
         "ja": [
-          "スカイツリーが見える",
-          "夕日の撮影スポット",
-          "広い芝生広場あり"
+          "南千住駅、牛田駅、京成関屋駅から各徒歩12分。駐車場は有料。",
+          "公園は常時開園。サービスセンターと各施設は年末年始休業。",
+          "バーベキュー広場は無料・完全予約制。10:00～16:00（片付けを含む）。食材・器具は持参。",
+          "テニスコートは有料。人工芝4面、夜間照明なし。12月31日～1月3日は休業。",
+          "ペットはリードを使用し、排せつ物は持ち帰る。バーベキュー広場への同伴不可。"
         ],
         "zh": [
-          "能看到晴空塔",
-          "夕阳拍摄景点",
-          "有宽阔的草坪广场"
+          "南千住站、牛田站、京成关屋站各步行12分钟；停车场收费。",
+          "公园全天开放，服务中心及各设施年末年初休业。",
+          "烧烤区免费但必须预约，10:00～16:00（含清理），自备食材与器具。",
+          "网球场收费，4片人工草坪场地，无夜间照明；12月31日至1月3日休业。",
+          "宠物须使用牵引绳并带走排泄物；不得进入烧烤区。"
         ],
         "en": [
-          "Skytree visible",
-          "Sunset photo spot",
-          "Large lawn plaza available"
+          "12 minutes on foot from Minami-Senju, Ushida or Keisei Sekiya Station; paid parking.",
+          "Park open at all times; service center and facilities close over New Year.",
+          "Free barbecue area, reservation required; 10:00–16:00 including cleanup. Bring food and equipment.",
+          "Four paid artificial-turf tennis courts, no floodlights; closed December 31–January 3.",
+          "Keep pets on a leash and remove waste; no pets in the barbecue area."
         ],
         "ko": [
-          "스카이트리 보임",
-          "석양 촬영 스폿",
-          "넓은 잔디 광장 있음"
+          "미나미센주역, 우시다역, 게이세이세키야역에서 각각 도보 12분. 주차장 유료.",
+          "공원은 상시 개원하며 서비스센터와 각 시설은 연말연시에 휴업한다.",
+          "바비큐 광장은 무료이나 예약 필수. 정리를 포함해 10:00~16:00, 식재료와 장비는 직접 준비.",
+          "유료 인조잔디 테니스 코트 4면, 야간 조명 없음. 12월 31일~1월 3일 휴업.",
+          "반려동물 목줄 착용 및 배설물 수거. 바비큐 광장 동반 불가."
         ]
       },
       "address": "東京都荒川区南千住8-13-1",
@@ -3714,7 +3724,126 @@
         "officialReference": "https://www.tokyo-park.or.jp/park/shioiri/",
         "osmAreaM2": 142534,
         "officialReferenceAreaM2": 129369.83
-      }
+      },
+      "highlights": [
+        {
+          "name": "隅田川と桜並木",
+          "name_i18n": {
+            "ja": "隅田川と桜並木",
+            "zh": "隅田川与樱花步道",
+            "en": "Sumida River and cherry trees",
+            "ko": "스미다강과 벚꽃길"
+          },
+          "desc": "河岸の緑地で散策や春の花見を楽しめる。",
+          "desc_i18n": {
+            "ja": "河岸の緑地で散策や春の花見を楽しめる。",
+            "zh": "沿河绿地适合散步及春季赏樱。",
+            "en": "Riverside walks and spring cherry blossoms.",
+            "ko": "강변 산책과 봄철 벚꽃 구경을 즐길 수 있다."
+          },
+          "sourceUrl": "https://www.tokyo-park.or.jp/park/shioiri/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "展望広場・芝生広場",
+          "name_i18n": {
+            "ja": "展望広場・芝生広場",
+            "zh": "展望广场与草坪广场",
+            "en": "Viewing and lawn plazas",
+            "ko": "전망 광장·잔디 광장"
+          },
+          "desc": "河川堤防と一体化した開放的な広場。",
+          "desc_i18n": {
+            "ja": "河川堤防と一体化した開放的な広場。",
+            "zh": "与河堤一体化建设的开阔广场。",
+            "en": "Open plazas integrated with the river embankment.",
+            "ko": "하천 제방과 일체화된 개방적인 광장."
+          },
+          "sourceUrl": "https://d3nu0ovbfpktls.cloudfront.net/a043/shisetsuannai/koukyoushisetsu/kouenyuuen001.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "複合遊具・ふれあい広場",
+          "name_i18n": {
+            "ja": "複合遊具・ふれあい広場",
+            "zh": "组合游乐设施与交流广场",
+            "en": "Play equipment and Fureai Plaza",
+            "ko": "복합 놀이 시설·교류 광장"
+          },
+          "desc": "子どもの遊びや家族の休憩に利用できる。",
+          "desc_i18n": {
+            "ja": "子どもの遊びや家族の休憩に利用できる。",
+            "zh": "供儿童游玩和家庭休息。",
+            "en": "Spaces for children's play and family recreation.",
+            "ko": "어린이 놀이와 가족 휴식에 이용할 수 있다."
+          },
+          "sourceUrl": "https://www.tokyo-park.or.jp/park/shioiri/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "ピクニック広場・バーベキュー広場",
+          "name_i18n": {
+            "ja": "ピクニック広場・バーベキュー広場",
+            "zh": "野餐与烧烤广场",
+            "en": "Picnic and barbecue area",
+            "ko": "피크닉·바비큐 광장"
+          },
+          "desc": "指定のバーベキュー区画は無料・予約制。",
+          "desc_i18n": {
+            "ja": "指定のバーベキュー区画は無料・予約制。",
+            "zh": "指定烧烤区免费但须预约。",
+            "en": "Designated barbecue sites are free with a reservation.",
+            "ko": "지정 바비큐 구역은 무료 예약제이다."
+          },
+          "sourceUrl": "https://www.tokyo-park.or.jp/special/bbq/shioiri.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "テニスコート",
+          "name_i18n": {
+            "ja": "テニスコート",
+            "zh": "网球场",
+            "en": "Tennis courts",
+            "ko": "테니스 코트"
+          },
+          "desc": "有料の人工芝コート4面を備える。",
+          "desc_i18n": {
+            "ja": "有料の人工芝コート4面を備える。",
+            "zh": "设4片收费人工草坪网球场。",
+            "en": "Four paid artificial-turf courts.",
+            "ko": "유료 인조잔디 코트 4면을 갖추고 있다."
+          },
+          "sourceUrl": "https://www.tokyo-park.or.jp/park/shioiri/facility/index.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "防災施設・多目的広場",
+          "name_i18n": {
+            "ja": "防災施設・多目的広場",
+            "zh": "防灾设施与多功能广场",
+            "en": "Emergency facilities and multipurpose plaza",
+            "ko": "방재 시설·다목적 광장"
+          },
+          "desc": "備蓄倉庫や非常用設備、多目的広場が災害時の救援を支える。",
+          "desc_i18n": {
+            "ja": "備蓄倉庫や非常用設備、多目的広場が災害時の救援を支える。",
+            "zh": "防灾仓库、应急设备和多功能广场支援灾害救援。",
+            "en": "Emergency stores, facilities and the multipurpose plaza support disaster relief.",
+            "ko": "비축 창고, 비상 설비와 다목적 광장이 재해 구호를 지원한다."
+          },
+          "sourceUrl": "https://www.tokyo-park.or.jp/park/shioiri/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        }
+      ],
+      "sourceUrl": "https://www.tokyo-park.or.jp/park/shioiri/",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-17"
     },
     {
       "name": "延命寺（首振地蔵）",

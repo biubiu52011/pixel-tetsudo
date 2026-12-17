@@ -411,3 +411,31 @@ test('千住四丁目氷川神社：旧URL键、四语四段、坐标、文化�
     assert.ok(!html.includes('adachikanko.net'));
   }
 });
+
+test('汐入公園：四语正式资料、开放及费用、园界内代表点与原图库',()=>{
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const spot=data.spots.find(s=>s.name==='汐入公園');
+  const audit=JSON.parse(read('data/core/tourism_shioiri_park_review_20261217.json'));
+  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot.geometry,audit.before.geometry);
+  assert.deepEqual(spot.geometrySource,audit.before.geometrySource);
+  assert.equal(spot.image,audit.before.image);
+  assert.deepEqual(spot.coord,[35.7367132,139.8096734]);
+  const [lat,lon]=spot.coord,ring=spot.geometry.coordinates[0];
+  let inside=false;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const [x,y]=ring[i],[xx,yy]=ring[j];
+    if((y>lat)!=(yy>lat)&&lon<(xx-x)*(lat-y)/(yy-y)+x)inside=!inside;
+  }
+  assert.ok(inside);
+  assert.equal(spot.highlights.length,6);
+  for(const lang of ['ja','zh','en','ko']){
+    assert.equal(spot.desc_i18n[lang].split('\n\n').length,3);
+    assert.equal(spot.tips_i18n[lang].length,5);
+    assert.ok(spot.highlights.every(h=>h.name_i18n[lang]&&h.desc_i18n[lang]&&h.sourceType==='official'&&!h.image));
+    const {C,render}=setup(lang),html=render(spot);
+    assert.equal(C.getSpotType(spot),'spot');
+    assert.ok(html.includes('2006')&&html.includes('12.9')&&html.includes('guide-list'));
+    assert.ok(!html.includes('tokyo-park.or.jp'));
+  }
+});
