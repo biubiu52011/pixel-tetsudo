@@ -393,3 +393,21 @@ test('名主の滝公園采用可追溯的闭合园区范围并保持原定位',
   const g=box.window.TourismDetailCore.buildContext(s,'Akabane').mapGeometry;assert.equal(g.type,'Polygon');
   for(const engine of ['leaflet','maplibre'])assert.ok(run(engine,g).some(c=>c[0]==='bounds'));
 });
+
+
+test('江北公園鹿浜五丁目两处真实范围与四语资料',()=>{
+  const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const a=JSON.parse(read('data/core/tourism_kohoku_park_review_20261217.json'));
+  const s=data.spots.find(x=>x.name===a.name);assert.deepEqual(s,a.after);
+  assert.deepEqual(s.coord,a.before.coord);assert.equal(s.image,a.before.image);
+  assert.equal(s.geometry.type,'MultiPolygon');assert.equal(s.geometrySource.osmAreaM2,16545);
+  assert.deepEqual(s.geometry.coordinates.map(p=>p[0].length),[22,15]);
+  for(const p of s.geometry.coordinates)assert.deepEqual(p[0][0],p[0].at(-1));
+  for(const l of ['ja','zh','en','ko']){assert.ok(s.desc_i18n[l]);assert.equal(s.tips_i18n[l].length,4);}
+  assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);
+  const offline={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),offline);assert.equal(JSON.stringify(offline.window.RAILWAY_TOURISM),JSON.stringify(data));
+  const box={window:{t:k=>k}};vm.runInNewContext(source,box);
+  const g=box.window.TourismDetailCore.buildContext(s,'Akabane').mapGeometry;assert.equal(g.type,'MultiPolygon');
+  for(const engine of ['leaflet','maplibre'])assert.ok(run(engine,g).some(c=>c[0]==='bounds'));
+});
