@@ -4,6 +4,11 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-17 — アニメイト秋葉原主图补入（PARTIAL）
+
+- Commons 的 Taufik 2025年门店实拍可辨 animate 招牌，作者以 CC0 1.0 发布；采用960×1280缩图，记录来源与哈希 `data/audits/tourism-image-supplement-animate-20261217.json`。照片摄于2026年改装前，仅代表门店外观。旧日本桥 Pokémon Center 与 Tokyo DX 不同，仍保持缺图。
+- 三套观光数据、缓存107→108与页面指纹同步；本地专项验证通过，正式CI与线上回读待核。
+
 ## 2026-12-17 — 渋谷本店与銀座蔦屋书店主图补入（PARTIAL）
 
 - Commons 的 WhisperToMe 渋谷本店外观实拍（CC0 1.0）与 Richard, enjoy my life! 的银座蔦屋书店内景（CC BY-SA 2.0）均核对地点招牌、坐标、作者及许可。采用1280×1707、960×1280缩图，未再裁切；历史照片不证明当下营业。图像哈希及权利来源见 `data/audits/tourism-image-supplement-shops-20261217.json`。其余缺图继续逐张核查。

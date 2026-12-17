@@ -1023,3 +1023,11 @@ test('渋谷本店和银座书店主图与署名来源保持对应', () => {
     assert.ok(fs.existsSync(path.resolve(__dirname, '..', spot.image.replace(/^\.\.\//, ''))));
   }
 });
+
+
+test('秋叶原门店主图与来源保持对应', () => {
+  const spot = find('アニメイト秋葉原');
+  assert.equal(spot.image, '../images/観光地/アニメイト秋葉原.jpg');
+  assert.match(spot.imageSource, /Taufik.*CC0 1\.0.*Animate_Akihabara_20250901_102509/);
+  assert.ok(fs.existsSync(path.resolve(__dirname, '..', spot.image.replace(/^\.\.\//, ''))));
+});
