@@ -357,10 +357,10 @@
   },
   "uploadedImageIntake": {
     "date": "2026-12-17",
-    "status": "prepared_not_uploaded",
+    "status": "uploaded_primary_mapped",
     "source": "user_upload",
     "reusePermission": "unverified",
-    "notes": "Original JPEGs verified locally, staged as a ZIP with checksums. Binary GitHub upload unavailable in this session; paths below are proposed, not live references. Images 2 and 3 show parfait and drinks; exact set name unverified. Do not assign to unrelated dishes.",
+    "notes": "Three original user-supplied JPEGs committed. Only KiKi parfait is mapped to the active menu. Two set photographs are alternate candidates; exact set identity unverified. Third-party reuse permission not independently verified. Scoped user-directed restoration.",
     "images": [
       {
         "original": "IMG_5766.jpeg",
@@ -370,7 +370,10 @@
         "width": 1200,
         "height": 800,
         "bytes": 119919,
-        "sha256": "550994d16a622811fd308f7d5ee0a46e9689ffd6c8cc179f59423bbf070c85d6"
+        "sha256": "550994d16a622811fd308f7d5ee0a46e9689ffd6c8cc179f59423bbf070c85d6",
+        "gitBlobSha": "66b4702aef68c2f7cf4c6680c7de673f0aa7380c",
+        "mappingStatus": "active_menu",
+        "menuItem": "KiKiパフェ"
       },
       {
         "original": "IMG_5768.jpeg",
@@ -380,7 +383,9 @@
         "width": 1500,
         "height": 1000,
         "bytes": 424058,
-        "sha256": "c64974337e5862ab42bdca6e3740702afe003f4a83e79eaf8cd534869df4e191"
+        "sha256": "c64974337e5862ab42bdca6e3740702afe003f4a83e79eaf8cd534869df4e191",
+        "gitBlobSha": "3d93b9e9be2b08815ce2a3a9f34cc1098c1be369",
+        "mappingStatus": "archived_candidate"
       },
       {
         "original": "IMG_5770.jpeg",
@@ -390,7 +395,17 @@
         "width": 2560,
         "height": 1860,
         "bytes": 575446,
-        "sha256": "6c860b77eaf74323a9290169d260a6fb38819fe20e0643ce72ab2be0604b5f12"
+        "sha256": "6c860b77eaf74323a9290169d260a6fb38819fe20e0643ce72ab2be0604b5f12",
+        "gitBlobSha": "bb67f9b8950fd456636da51e3a4045badf2a1882",
+        "mappingStatus": "archived_candidate"
+      }
+    ],
+    "activeMappings": [
+      {
+        "item": "KiKiパフェ",
+        "img": "../images/料理/KiKi北千住_90_KiKiパフェ.jpg",
+        "source": "user_upload",
+        "sha256": "550994d16a622811fd308f7d5ee0a46e9689ffd6c8cc179f59423bbf070c85d6"
       }
     ]
   }

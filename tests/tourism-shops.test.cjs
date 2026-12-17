@@ -190,6 +190,8 @@ test('recommendations and practical visit notes are separate and generated snaps
   const withdrawal = JSON.parse(source('data/core/tourism_food_media_withdrawal_20261217.json'));
   const withdrawn = new Map(withdrawal.records.flatMap(r => r.items.map(m => [JSON.stringify([r.name,m.item]),m])));
   const foodTags = new Set(['food','drink','cafe','restaurant','sweets','bakery','bar']);
+  const intake = JSON.parse(source('data/core/tourism_kiki_kitasenju_review_20261217.json')).uploadedImageIntake;
+  const restored = new Map(intake.activeMappings.map(m=>[JSON.stringify(['KiKi北千住',m.item]),m]));
   for (const spot of merchants) {
     assert.ok(!Object.prototype.hasOwnProperty.call(spot, 'tips'), spot.name + ' keeps legacy tips');
     if (spot.visitNotes) {
@@ -216,9 +218,11 @@ test('recommendations and practical visit notes are separate and generated snaps
       assert.notEqual(item.kind, 'note', spot.name + ' contains a legacy note in recommendations');
       {
         const mediaPath = item.img || item.cover;
-        assert.ok(!(mediaPath && ((spot.tags || []).some(t => foodTags.has(t)) || mediaPath.includes('/料理/'))), spot.name + ' food recommendation imagery prohibited');
+        const allowedPhoto = restored.get(JSON.stringify([spot.name,item.item]));
+        if (allowedPhoto) { assert.equal(item.img,allowedPhoto.img); assert.ok(!item.cover && !item.imageDisclosure && !item.imageGeneratedAt); }
+        else assert.ok(!(mediaPath && ((spot.tags || []).some(t => foodTags.has(t)) || mediaPath.includes('/料理/'))), spot.name + ' food recommendation imagery prohibited');
         const retiredMedia = withdrawn.get(JSON.stringify([spot.name,item.item]));
-        if (retiredMedia) assert.ok(!mediaPath && !item.coverRole && !item.imageDisclosure && !item.imageGeneratedAt, spot.name + ' withdrawn image returned');
+        if (retiredMedia && !allowedPhoto) assert.ok(!mediaPath && !item.coverRole && !item.imageDisclosure && !item.imageGeneratedAt, spot.name + ' withdrawn image returned');
         if (mediaPath) {
           assert.ok(mediaPath.startsWith('../images/'), spot.name + ' media must be local');
           assert.ok(fs.existsSync(path.resolve(__dirname, '..', mediaPath.replace(/^\.\.\//, ''))),
@@ -277,13 +281,13 @@ test('recommendations and practical visit notes are separate and generated snaps
   const reviewedRecords = [...reconciliation.records,...subsequentReviews];
   const prior=countMedia(reviewedRecords.map(r=>r.before));
   const next=countMedia(reviewedRecords.map(r=>r.after));
-  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image - withdrawal.totals.items,
+  assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image - withdrawal.totals.items + restored.size,
     '历史图片基线及逐项归档变动一致');
   assert.equal(removedIllustrationCount, 4);
   assert.equal(removedIllustrations.size, 0);
-  assert.equal(textOnlyProductCount, 36 + next.text - prior.text + withdrawal.totals.items, '无图推荐历史基线及已归档变动一致');
+  assert.equal(textOnlyProductCount, 36 + next.text - prior.text + withdrawal.totals.items - restored.size, '无图推荐历史基线及已归档变动一致');
   assert.equal(sourceBackedCount, 99 + next.official - prior.official, '官方来源历史基线及已归档变动一致');
-  assert.equal(productPhotoCount, 73 + next.photo - prior.photo - withdrawal.totals.independentImages, '独立菜品照片历史基线及已归档变动一致');
+  assert.equal(productPhotoCount, 73 + next.photo - prior.photo - withdrawal.totals.independentImages + restored.size, '独立菜品照片历史基线及已归档变动一致');
   const migration = JSON.parse(source('data/core/tourism_content_cleanup_batch04.json'));
   assert.equal(migration.changes.length, 715, 'all remaining historical notes archived');
   assert.equal(migration.changes.filter(c => c.disposition === 'visitNotes').length, 79);
@@ -545,23 +549,34 @@ test('Nagami recommendations are text-only after the food media withdrawal', () 
   assert.equal(html.includes('https://tabelog.com/tokyo/A1324'), false);
 });
 
-test('KiKi retains sourced menu information without generated or substitute images', () => {
+test('KiKi maps only the verified user-supplied parfait photo and retains other menu information', () => {
   const spot = JSON.parse(source('data/core/tourism_data.json')).spots.find(s => s.name === 'KiKi北千住');
   const review = JSON.parse(source('data/core/tourism_kiki_kitasenju_review_20261217.json'));
   const expected = JSON.parse(JSON.stringify(review.after));
   for (const item of expected.menu) for (const field of ['img','cover','coverRole','imageDisclosure','imageGeneratedAt','photoReferenceUrl']) delete item[field];
+  const intake=review.uploadedImageIntake;
+  assert.equal(intake.activeMappings.length,1);
+  for(const m of intake.activeMappings) expected.menu.find(x=>x.item===m.item).img=m.img;
+  for(const m of intake.images) {
+    const bytes=fs.readFileSync(path.resolve(__dirname,'..',m.path));
+    assert.equal(bytes.length,m.bytes);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),m.sha256);
+  }
   assert.deepEqual(spot, expected);
   assert.equal(spot.image, review.before.image);
   assert.deepEqual(spot.coord, review.before.coord);
   assert.match(spot.hours, /21:30/);
   assert.match(spot.visitNotes[0].text, /事前予約制/);
   assert.equal(spot.menu.length, 9);
-  assert.ok(spot.menu.every(item => item.sourceType === 'official' && item.sourceUrl && !item.img && !item.cover));
+  assert.ok(spot.menu.every(item => item.sourceType === 'official' && item.sourceUrl && !item.cover));
+  assert.deepEqual(spot.menu.filter(item=>item.img).map(item=>item.item),['KiKiパフェ']);
   assert.deepEqual(spot.menu.filter(item => item.price).map(item => item.price), ['2,150円（税込）']);
   assert.ok(spot.menu_i18n.every(item => ['ja','zh','en','ko'].every(lang => item[lang])));
   const html = renderShop(spot);
   assert.ok(html.includes('class="dp-hero-img" src="' + spot.image + '"'));
-  assert.doesNotMatch(html, /class="dp-dish-img"|イメージ画像/);
+  assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,1);
+  assert.ok(html.includes(intake.activeMappings[0].img));
+  assert.doesNotMatch(html,/イメージ画像/);
 });
 
 test('missing coordinates do not place a venue at an invented map location', () => {
@@ -1336,7 +1351,7 @@ test('きく鮨：四语介绍、官方营业时间、已核餐品和原图来�
 });
 
 
-test('all withdrawn food media records remain text-only, including stale menu gallery references', () => {
+test('withdrawn food media remains absent except explicitly restored KiKi photo', () => {
   const data = JSON.parse(source('data/core/tourism_data.json'));
   const review = JSON.parse(source('data/core/tourism_food_media_withdrawal_20261217.json'));
   const entries = [...data.spots,...(data.relocatedDetails || [])];
@@ -1350,6 +1365,10 @@ test('all withdrawn food media records remain text-only, including stale menu ga
       assert.equal(current.item,m.item,r.name);
       for (const field of Object.keys(m.removed)) assert.equal(current[field], undefined, r.name + ' ' + field);
     }
-    assert.doesNotMatch(renderShop(spot), /class="dp-dish-img"|class="dp-dish-photo-source"/, r.name);
+    if(r.name==='KiKi北千住') {
+      const m=JSON.parse(source('data/core/tourism_kiki_kitasenju_review_20261217.json')).uploadedImageIntake.activeMappings[0];
+      assert.deepEqual(spot.menu.filter(x=>x.img).map(x=>[x.item,x.img]),[[m.item,m.img]]);
+      assert.equal((renderShop(spot).match(/class="dp-dish-img"/g)||[]).length,1);
+    } else assert.doesNotMatch(renderShop(spot), /class="dp-dish-img"|class="dp-dish-photo-source"/, r.name);
   }
 });
