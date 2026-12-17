@@ -357,3 +357,19 @@ test('千住隅田川テラス：旧URLキー兼容、真实步道节点及双�
     else assert.ok(calls.some(c=>c[0]==='layer'&&c[1].id==='detail-line'));
   }
 });
+
+
+test('都市農業公園只绘制有据的主体园区，保留部分边界语义',()=>{
+  const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const a=JSON.parse(read('data/core/tourism_geometry_audit_urban_agriculture_20261217.json'));
+  const s=data.spots.find(x=>x.name===a.name);
+  assert.deepEqual(s.coord,a.coord);assert.deepEqual(s.geometry,a.geometry);assert.deepEqual(s.geometrySource,a.geometrySource);
+  assert.equal(s.geometrySource.reviewStatus,'partial-mapped-reference');assert.equal(s.geometry.type,'Polygon');
+  const ring=s.geometry.coordinates[0];assert.equal(ring.length,30);assert.deepEqual(ring[0],ring.at(-1));
+  assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);
+  const offline={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),offline);assert.equal(JSON.stringify(offline.window.RAILWAY_TOURISM),JSON.stringify(data));
+  const box={window:{t:k=>k}};vm.runInNewContext(source,box);
+  const g=box.window.TourismDetailCore.buildContext(s,'').mapGeometry;assert.equal(g.type,'Polygon');
+  for(const engine of ['leaflet','maplibre'])assert.ok(run(engine,g).some(c=>c[0]==='bounds'));
+});

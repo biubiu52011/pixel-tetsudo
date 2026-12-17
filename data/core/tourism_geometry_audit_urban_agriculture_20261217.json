@@ -1,0 +1,152 @@
+{
+  "reviewDate": "2026-12-17",
+  "name": "都市農業公園",
+  "coord": [
+    35.7820257,
+    139.7447772
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          139.745222,
+          35.780029
+        ],
+        [
+          139.745135,
+          35.780026
+        ],
+        [
+          139.744728,
+          35.780438
+        ],
+        [
+          139.74449,
+          35.780873
+        ],
+        [
+          139.744399,
+          35.781004
+        ],
+        [
+          139.74435,
+          35.781146
+        ],
+        [
+          139.744226,
+          35.781315
+        ],
+        [
+          139.744094,
+          35.781601
+        ],
+        [
+          139.744008,
+          35.7817
+        ],
+        [
+          139.743811,
+          35.782005
+        ],
+        [
+          139.7438,
+          35.782046
+        ],
+        [
+          139.743821,
+          35.782159
+        ],
+        [
+          139.743884,
+          35.782251
+        ],
+        [
+          139.744002,
+          35.782326
+        ],
+        [
+          139.74425,
+          35.782425
+        ],
+        [
+          139.744624,
+          35.782637
+        ],
+        [
+          139.744594,
+          35.782691
+        ],
+        [
+          139.745599,
+          35.783323
+        ],
+        [
+          139.746161,
+          35.783757
+        ],
+        [
+          139.746448,
+          35.784015
+        ],
+        [
+          139.74685,
+          35.783851
+        ],
+        [
+          139.746279,
+          35.782941
+        ],
+        [
+          139.745981,
+          35.782419
+        ],
+        [
+          139.745651,
+          35.78186
+        ],
+        [
+          139.745391,
+          35.781451
+        ],
+        [
+          139.745245,
+          35.78115
+        ],
+        [
+          139.745128,
+          35.780833
+        ],
+        [
+          139.74515,
+          35.78037
+        ],
+        [
+          139.745205,
+          35.780076
+        ],
+        [
+          139.745222,
+          35.780029
+        ]
+      ]
+    ]
+  },
+  "geometrySource": {
+    "provider": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "url": "https://www.openstreetmap.org/way/1365539756",
+    "sourceSnapshot": "https://api.github.com/repos/stzn/tokyo-green-simulator/git/blobs/8715c440fbcd3b3cbf9ce0ddb44f8c17d3eeaa60",
+    "fetchedAt": "2026-12-17",
+    "scope": "Mapped named park area only; partial visitor extent, not legal boundary; riverside flowerbeds and other managed areas not confirmed or included.",
+    "officialReference": "https://toshino.ces-net.jp/cn6/map.html",
+    "officialManagementReference": "https://www.city.adachi.tokyo.jp/k-iji/t-senteikekka.html",
+    "osmAreaM2": 42108,
+    "reviewStatus": "partial-mapped-reference"
+  },
+  "notes": [
+    "命名一致的OSM主体园区Polygon，30个坐标（含闭合点），代表点位于面内，闭环和非自交检查通过。",
+    "官方管理范围由江北公園和荒川鹿浜橋緑地的部分组成，未确认的河川敷花坛、其他管理区域不纳入。不是完整法定界址。",
+    "地图共享组件不变，保留此前资料和图片。"
+  ]
+}
