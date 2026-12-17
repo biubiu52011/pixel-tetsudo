@@ -587,3 +587,20 @@ test('都市農業公園四语开放时间、免费入园及赤羽公交指南',
     assert.ok(spot.hours_i18n[lang].includes('17:00') && spot.hours_i18n[lang].includes('18:00'));
   }
 });
+
+
+test('名主の滝公園：四语开放时间与长期停运',()=>{
+  const spot=JSON.parse(read('data/core/tourism_data.json')).spots.find(s=>s.name==='名主の滝公園');
+  const audit=JSON.parse(read('data/core/tourism_nanushi_no_taki_review_20261217.json'));
+  assert.deepEqual(spot,audit.after);
+  for(const key of ['name','coord','image','address','tags','fee','fee_i18n']) assert.deepEqual(spot[key],audit.before[key]);
+  for(const lang of ['ja','zh','en','ko']){
+    const {C,render}=setup(lang),html=render(spot);
+    assert.equal(C.getSpotType(spot),'spot');
+    assert.ok(html.includes(C.escapeHtml(spot.hours_i18n[lang])));
+    assert.ok(html.includes(C.escapeHtml(spot.tips_i18n[lang][0])));
+    assert.ok(html.includes('2025')&&html.includes('2028'));
+    assert.equal((html.match(/class="guide-row"/g)||[]).length,7);
+    assert.doesNotMatch(html,/city\.kita\.lg\.jp/);
+  }
+});

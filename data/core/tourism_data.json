@@ -22373,8 +22373,8 @@
         35.757414,
         139.732194
       ],
-      "dist": "南北線 王子駅 徒歩9分",
-      "desc": "安藤広重の浮世絵に描かれた滝にちなむ北区の公園。都内有数の8m落差の男滝をはじめ4つの滝がある。",
+      "dist": "王子駅から徒歩約10分",
+      "desc": "名主の滝公園は、江戸時代後期に王子村の名主・畑野家が自邸に開いた庭園に由来する。明治中期に整備され、戦災を経て1960年に都立公園として再公開、1975年に北区へ移管された。\n\n武蔵野台地の斜面を生かした池泉回遊式庭園で、かつての王子七滝のうち現存する名主の滝を中心に池や樹林が広がる。約8mの男滝のほか、女滝・独鈷の滝・湧玉の滝がある。",
       "tags": [
         "all",
         "history",
@@ -22383,35 +22383,31 @@
       ],
       "image": "../images/観光地/名主の滝公園.jpg",
       "bestTime": "昼",
-      "hours": {
-        "ja": "終日開園（自由散策）",
-        "zh": "全天开放（自由散步）",
-        "en": "Open all day (free stroll)",
-        "ko": "종일 개장 (자유 산책)"
-      },
+      "hours": "9:00～17:00（7/15～9/15は18:00まで）、入園は閉園30分前まで。12/29～1/4休園。工事による一部制限あり。",
       "fee": "入園無料",
       "tips": [
-        "8mの男滝をはじめ4つの滝が涼しげ。",
-        "広重「絵本江戸土産」の世界に浸れる。",
-        "夏の避暑・秋のピクニックに一年中おすすめ。"
+        "【工事・注意】男滝は再生整備工事により2025年8月4日から2028年3月末まで停止予定。期間中は滝の流れを鑑賞できない。",
+        "【工事・注意】2025年8月18日から散策エリアの一部が制限されている。現地の案内に従い、立入禁止区域には入らない。",
+        "王子駅から徒歩約10分。入園無料。",
+        "茶室は再生整備に伴い2024年度に取り壊され、新設まで利用できない。"
       ],
       "name_i18n": {
         "ja": "名主の滝公園",
         "zh": "名主瀑布公园",
         "en": "Nanushi-no-Taki Park",
-        "ko": "난ushi-no-Taki 공원"
+        "ko": "나누시노타키 공원"
       },
       "desc_i18n": {
-        "ja": "安藤広重の浮世絵に描かれた滝にちなむ北区の公園。都内有数の8m落差の男滝をはじめ4つの滝がある。",
-        "zh": "北区因歌川广重浮世绘所绘瀑布而得名的公园，有落差8米的男泷等4座瀑布。",
-        "en": "A park in Kita Ward named after falls depicted in Hiroshige's ukiyo-e; home to four waterfalls including the 8 m \"Otoko-daki\".",
-        "ko": "히로시게의 우키요에에 그려진 폭포에 이름 붙은 기타구 공원. 도내에서도 손꼽히는 8m 낙차의 오토코다키 등 4개의 폭포가 있다."
+        "ja": "名主の滝公園は、江戸時代後期に王子村の名主・畑野家が自邸に開いた庭園に由来する。明治中期に整備され、戦災を経て1960年に都立公園として再公開、1975年に北区へ移管された。\n\n武蔵野台地の斜面を生かした池泉回遊式庭園で、かつての王子七滝のうち現存する名主の滝を中心に池や樹林が広がる。約8mの男滝のほか、女滝・独鈷の滝・湧玉の滝がある。",
+        "zh": "名主瀑布公园源于江户时代后期王子村村长畑野家在自宅开辟的庭园，明治中期经过整修，战后于1960年作为都立公园重新开放，1975年移交北区。\n\n园林依托武藏野台地斜坡建设，以昔日王子七瀑中仅存的名主瀑布为核心，设有池塘和林木。四座瀑布分别为落差约8米的男瀑，以及女瀑、独钴瀑和涌玉瀑。",
+        "en": "Nanushi-no-Taki Park originated in the late Edo period as a private garden of the Hatano family, village headmen of Oji. Landscaped in the mid-Meiji era, it reopened as a metropolitan park in 1960 after wartime damage and was transferred to Kita Ward in 1975.\n\nThe strolling garden uses the slopes of the Musashino Plateau, with ponds and woodland surrounding the surviving site of Oji’s historic Seven Waterfalls. Its four falls include the approximately 8 m Odaki, Medaki, Dokko-no-taki and Yugyoku-no-taki.",
+        "ko": "나누시노타키 공원은 에도 시대 후기에 오지 마을의 촌장이었던 하타노 가문이 자택에 조성한 정원에서 유래한다. 메이지 시대 중기에 정비되었으며 전쟁 피해를 거쳐 1960년 도립공원으로 다시 개장하고 1975년 기타구로 이관되었다.\n\n무사시노 대지의 경사를 활용한 회유식 정원으로, 옛 오지 일곱 폭포 중 남아 있는 나누시노타키를 중심으로 연못과 수림이 펼쳐진다. 약 8m의 오다키를 비롯해 메다키, 돗코노타키, 유교쿠노타키의 네 폭포가 있다."
       },
       "hours_i18n": {
-        "ja": "終日開園（自由散策）",
-        "zh": "全天开放（自由散步）",
-        "en": "Open all day (free stroll)",
-        "ko": "종일 개장 (자유 산책)"
+        "ja": "9:00～17:00（7/15～9/15は18:00まで）、入園は閉園30分前まで。12/29～1/4休園。工事による一部制限あり。",
+        "zh": "9:00～17:00（7月15日～9月15日至18:00），闭园前30分钟停止入园。12月29日～1月4日休园，施工期间部分区域受限。",
+        "en": "9:00–17:00 (until 18:00 from Jul 15 to Sep 15); last entry 30 minutes before closing. Closed Dec 29–Jan 4. Partial construction restrictions apply.",
+        "ko": "9:00~17:00(7/15~9/15에는 18:00까지), 폐원 30분 전 입장 마감. 12/29~1/4 휴원. 공사로 일부 구역 제한."
       },
       "fee_i18n": {
         "ja": "入園無料",
@@ -22427,27 +22423,91 @@
       },
       "tips_i18n": {
         "ja": [
-          "8mの男滝をはじめ4つの滝が涼しげ。",
-          "広重「絵本江戸土産」の世界に浸れる。",
-          "夏の避暑・秋のピクニックに一年中おすすめ。"
+          "【工事・注意】男滝は再生整備工事により2025年8月4日から2028年3月末まで停止予定。期間中は滝の流れを鑑賞できない。",
+          "【工事・注意】2025年8月18日から散策エリアの一部が制限されている。現地の案内に従い、立入禁止区域には入らない。",
+          "王子駅から徒歩約10分。入園無料。",
+          "茶室は再生整備に伴い2024年度に取り壊され、新設まで利用できない。"
         ],
         "zh": [
-          "落差8米的男泷等4座瀑布清凉宜人。",
-          "沉浸在广重《绘本江户土产》的世界。",
-          "全年皆宜，夏避暑、秋野餐。"
+          "【施工提示】男瀑自2025年8月4日起因改造停运，预计持续至2028年3月底；期间无法观赏瀑布流水。",
+          "【施工提示】自2025年8月18日起部分散步区域受限，请遵守现场指引，不进入封闭区域。",
+          "从王子站步行约10分钟，免费入园。",
+          "原茶室于2024财年因改造拆除，新茶室建成前不可使用。"
         ],
         "en": [
-          "Four falls, including the 8 m Otoko-daki, feel cool.",
-          "Step into the world of Hiroshige's \"Ehon Edo Miyage\".",
-          "Good year-round: summer cool-down or autumn picnic."
+          "Construction notice: Odaki is shut down from 4 August 2025 through the end of March 2028 as scheduled. No flowing waterfall can be viewed during this period.",
+          "Construction notice: Parts of the walking area have been restricted since 18 August 2025. Follow on-site signs and keep out of closed areas.",
+          "About a 10-minute walk from Oji Station. Admission is free.",
+          "The old tea room was demolished in fiscal 2024 and is unavailable until replaced."
         ],
         "ko": [
-          "8m 남자락을 비롯한 4개 폭포가 서늘함.",
-          "히로시게 「에혼에도미야게」의 세계에.",
-          "여름 피서·가을 소풍에 연중 추천."
+          "【공사 안내】오다키는 재정비 공사로 2025년 8월 4일부터 2028년 3월 말까지 가동 중단 예정이다. 이 기간에는 폭포의 물줄기를 볼 수 없다.",
+          "【공사 안내】2025년 8월 18일부터 일부 산책 구역이 제한된다. 현장 안내에 따라 출입 금지 구역에 들어가지 않는다.",
+          "오지역에서 도보 약 10분. 입장 무료.",
+          "기존 다실은 재정비에 따라 2024회계연도에 철거되어 새 시설이 완성될 때까지 이용할 수 없다."
         ]
       },
-      "address": "東京都北区岸町1-15-25"
+      "address": "東京都北区岸町1-15-25",
+      "tourismType": "spot",
+      "highlights": [
+        {
+          "name": "男滝と四つの滝",
+          "name_i18n": {
+            "ja": "男滝と四つの滝",
+            "zh": "男瀑与四座瀑布",
+            "en": "Odaki and the four falls",
+            "ko": "오다키와 네 폭포"
+          },
+          "desc": "約8mの男滝を中心とした歴史的な景観。現在は工事のため男滝も停止中。",
+          "desc_i18n": {
+            "ja": "約8mの男滝を中心とした歴史的な景観。現在は工事のため男滝も停止中。",
+            "zh": "以落差约8米的男瀑为核心的历史景观，目前男瀑也因施工停运。",
+            "en": "A historic waterfall landscape centred on the approximately 8 m Odaki, now shut down for construction.",
+            "ko": "약 8m의 오다키를 중심으로 한 역사적 경관이며 현재 공사로 오다키도 가동 중단 상태다."
+          },
+          "sourceUrl": "https://www.city.kita.lg.jp/parks/news/1018573/1020511.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "池泉回遊式庭園",
+          "name_i18n": {
+            "ja": "池泉回遊式庭園",
+            "zh": "池泉回游式庭园",
+            "en": "Strolling pond garden",
+            "ko": "회유식 연못 정원"
+          },
+          "desc": "台地の高低差や池を生かした庭園。一部通行制限あり。",
+          "desc_i18n": {
+            "ja": "台地の高低差や池を生かした庭園。一部通行制限あり。",
+            "zh": "借助台地高差及池塘营造的庭园，部分通行受限。",
+            "en": "A landscape garden using the plateau’s slopes and ponds; some routes are restricted.",
+            "ko": "대지의 고저차와 연못을 살린 정원으로 일부 통행이 제한된다."
+          },
+          "sourceUrl": "https://www.city.kita.lg.jp/parks/list/1009560/1009561.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "name": "紅葉と樹林",
+          "name_i18n": {
+            "ja": "紅葉と樹林",
+            "zh": "红叶与林木",
+            "en": "Autumn foliage and woodland",
+            "ko": "단풍과 수림"
+          },
+          "desc": "ケヤキやカエデ類などの樹木が庭園の季節感をつくる。",
+          "desc_i18n": {
+            "ja": "ケヤキやカエデ類などの樹木が庭園の季節感をつくる。",
+            "zh": "榉树、枫树等林木构成庭园的四季景观。",
+            "en": "Zelkova and maple trees contribute to the garden’s seasonal character.",
+            "ko": "느티나무와 단풍나무 등이 정원의 계절감을 더한다."
+          },
+          "sourceUrl": "https://www.city.kita.lg.jp/parks/list/1009560/1009561.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-17"
+        }
+      ]
     },
     {
       "name": "榎本ハンバーグ研究所",
