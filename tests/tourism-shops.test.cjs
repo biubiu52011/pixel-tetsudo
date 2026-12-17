@@ -905,11 +905,13 @@ test('所有图片组合共享商品布局，骨架非图片且无图库索引',
   assert.match(css,/width: 72px; height: 72px/);
   assert.doesNotMatch(css,/dp-menu-carousel|dp-menu-mixed|dp-menu-row/);
 });
-test('截图中的两家店使用同一推荐列表，真实菜品与占位数量一致', () => {
+test('撤除未核验菜品照片后两店保留统一推荐列表与完整占位', () => {
   const spots=JSON.parse(source('data/core/tourism_data.json')).spots;
-  for (const [name,total,photos] of [['千住の永見',6,1],['ジャギ飯店',7,0]]) {
+  for (const [name,total,photos] of [['千住の永見',6,0],['ジャギ飯店',7,0]]) {
     const spot=spots.find(s=>s.name===name);
     assert.ok(spot,name);
+    assert.equal(spot.menu.length,total);
+    assert.ok(spot.menu.every(item => !item.img && !item.cover && !item.coverRole));
     const html=renderShop(spot);
     assert.equal((html.match(/class="dp-dish-thumb"/g)||[]).length,total);
     assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,photos);
