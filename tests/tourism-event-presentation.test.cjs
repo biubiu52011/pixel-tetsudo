@@ -29,6 +29,10 @@ for (const lang of ['ja','zh','en','ko']) test('观光分类与活动信息无�
     assert.ok(!body.includes('class="tag-badge event"'),x.name);
   }
   render(find('足立の花火'),'');
+  const adachiDesc = find('足立の花火').desc_i18n[lang];
+  assert.equal(adachiDesc.split('\n\n').length,3);
+  for (const fact of ['1924','1978','1979','2026','13,000','2025']) assert.ok(adachiDesc.includes(fact));
+  assert.ok(body.includes('1924') && body.includes('13,000'));
   assert.ok(!ctx.tagsHtml.includes('tag-badge event')); assert.ok(ctx.tagsHtml.includes('seasonal'));
   assert.ok(body.includes('2020/05/30')); assert.ok(body.includes('2024/07/20'));
   const videoTitle = find('足立の花火').videos[0].title[lang];

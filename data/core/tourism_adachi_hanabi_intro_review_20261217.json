@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-17",
+  "name": "足立の花火",
+  "baseline": "993e3c71714add45ae3eee3fcc73d9e8e7d21bf8",
+  "sources": [
+    {
+      "url": "https://www.adachikanko.net/content/39thhanabi/history.php",
+      "facts": "明治起源传承、1924正式举办、战时及河道改修中断、1978恢复、1979改名"
+    },
+    {
+      "url": "https://www.adachikanko.net/adachi_no_hanabi48",
+      "facts": "2026年约13000发、约1小时、两岸会场及5月開催原因"
+    },
+    {
+      "url": "https://www.adachikanko.net/news/archives/89532",
+      "facts": "2025年起调整至5月"
+    }
+  ],
+  "before": {
+    "ja": "荒川河川敷で開催される足立区を代表する花火大会。近年は5月下旬に開催されている。",
+    "zh": "足立区在荒川河滩举办的代表性烟花大会，近年于5月下旬举办。",
+    "en": "Adachi's signature fireworks festival on the Arakawa riverbank, held in late May in recent years.",
+    "ko": "아라카와 강변에서 열리는 아다치구의 대표 불꽃축제로, 최근에는 5월 하순에 열린다."
+  },
+  "after": {
+    "ja": "足立の花火は、荒川河川敷で開催される足立区を代表する花火大会。明治時代の千住大橋の落成を祝う花火が起源とされ、1924年には千住新橋の開通を記念して「千住の花火大会」が本格的に開催された。戦争や河川改修による中断を経て、1978年に復活し、翌1979年から「足立の花火大会」として新たな歴史を刻んでいる。\n\n最大の特徴は、約1時間に多数の花火を集中して打ち上げる高密度な演出。2026年の第48回大会では約13,000発が打ち上げられ、荒川の広い河川敷と夜空を舞台に、迫力ある花火が繰り広げられた。\n\n会場は東京メトロ千代田線鉄橋から西新井橋までの荒川河川敷で、千住側と西新井側の両岸に観覧エリアが設けられる。長年にわたり夏の風物詩として親しまれてきたが、2025年からは熱中症などの気象リスクを考慮し、5月下旬の開催へと変更された。",
+    "zh": "足立花火大会是足立区在荒川河滩举办的代表性烟花大会。其历史可追溯至明治时期庆祝千住大桥落成的烟花活动。1924年，为纪念千住新桥开通，正式举办了「千住花火大会」。历经战争及河道改修造成的中断，于1978年恢复举办，并于1979年以「足立花火大会」之名开启新的历史。\n\n大会最大的特色是将大量烟花集中在约一小时内燃放。2026年第48届大会燃放约13,000发烟花，以宽阔的荒川河滩与夜空为舞台，呈现了极具震撼力的高密度烟花表演。\n\n会场位于东京Metro千代田线铁桥至西新井桥之间的荒川河滩，千住侧与西新井侧两岸均设有观赏区域。活动长期以来是当地的夏季传统，自2025年起，为降低中暑等气象风险，举办时期调整至5月下旬。",
+    "en": "The Adachi Fireworks Festival is a signature event of Adachi Ward, held on the banks of the Arakawa River. Its origins are traditionally traced to fireworks celebrating the completion of Senju Ohashi Bridge in the Meiji era. In 1924, the Senju Fireworks Festival was formally established to celebrate the opening of Senju Shinbashi Bridge. After interruptions caused by war and river improvement works, fireworks returned in 1978, and the festival took its Adachi name in 1979.\n\nIts hallmark is a dense display of fireworks concentrated into about one hour. The 48th festival in 2026 featured approximately 13,000 fireworks, creating a dramatic spectacle against the broad riverside landscape and night sky.\n\nThe venue stretches along the Arakawa riverbanks between the Tokyo Metro Chiyoda Line railway bridge and Nishiarai Bridge, with viewing areas on both the Senju and Nishiarai sides. Long celebrated as a summer tradition, the festival moved to late May in 2025 to reduce weather-related risks, including heat illness.",
+    "ko": "아다치 불꽃놀이는 아라카와 강변에서 열리는 아다치구의 대표 축제다. 메이지 시대 센주오하시 다리의 준공을 축하한 불꽃놀이에서 유래했다고 전해지며, 1924년에는 센주신바시 다리의 개통을 기념해 ‘센주 불꽃놀이 대회’가 본격적으로 개최되었다. 전쟁과 하천 정비로 중단되었다가 1978년에 부활했으며, 이듬해인 1979년부터 ‘아다치 불꽃놀이 대회’라는 이름으로 이어지고 있다.\n\n가장 큰 특징은 약 1시간 동안 많은 불꽃을 집중적으로 쏘아 올리는 고밀도 연출이다. 2026년 제48회 대회에서는 약 13,000발의 불꽃이 넓은 아라카와 강변과 밤하늘을 무대로 장관을 연출했다.\n\n회장은 도쿄메트로 지요다선 철교에서 니시아라이바시 다리까지 이어지는 아라카와 강변으로, 센주 쪽과 니시아라이 쪽 양쪽에 관람 구역이 마련된다. 오랫동안 여름의 풍물시로 사랑받았으나, 2025년부터는 온열질환 등 기상 위험을 고려해 5월 하순으로 개최 시기를 변경했다."
+  },
+  "note": "仅更新四语介绍及日语 canonical，保持坐标、活动日、历史、视频、费用、原图、提示和地图契约；2026规模不承诺未来固定发数。"
+}
