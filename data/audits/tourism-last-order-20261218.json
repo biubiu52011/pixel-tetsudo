@@ -238,7 +238,18 @@
         "ko": "런치 11:30~13:30(라스트 오더), 디너 17:30~21:30(라스트 오더) / 화요일 휴무"
       },
       "classification": "endpoint_requires_verification",
-      "status": "pending_official_verification"
+      "status": "official_source_checked_closing_unconfirmed",
+      "verification": {
+        "date": "2026-12-18",
+        "url": "https://www.atagueule.com/",
+        "finding": "Official site confirms lunch starts 11:30, dinner starts 17:30; both endpoints are order cutoffs. Closed Tuesdays and first and third Wednesdays. Secondary listing differs; do not infer closing.",
+        "proposedHours": {
+          "ja": "ランチ11:30～／ディナー17:30～（終了時刻未確認）／火曜・第1、第3水曜定休",
+          "zh": "午餐11:30起／晚餐17:30起（结束时间未确认）／周二及每月第1、第3个周三休息",
+          "en": "Lunch from 11:30; dinner from 17:30 (closing times unconfirmed); closed Tuesdays and first and third Wednesdays",
+          "ko": "점심 11:30부터／저녁 17:30부터(종료 시간 미확인)／화요일 및 첫째·셋째 수요일 휴무"
+        }
+      }
     },
     {
       "name": "Thai Food Dining Shangri-La（タイ フード ダイニング シャングリ・ラ）",
@@ -276,7 +287,19 @@
         "ko": "1층: 점심 11:00~14:00, 티타임 14:00~17:00, 저녁 17:00~20:00(LO). 휴관일 공식 안내 확인."
       },
       "classification": "endpoint_requires_verification",
-      "status": "pending_official_verification"
+      "status": "official_hours_verified",
+      "verification": {
+        "date": "2026-12-18",
+        "url": "https://matsumotoro.co.jp/faq/",
+        "additionalUrl": "https://matsumotoro.co.jp/restaurant/grill/",
+        "finding": "Official FAQ explicitly confirms closing at 21:00; first-floor lunch and tea periods confirmed by restaurant page.",
+        "proposedHours": {
+          "ja": "1階 11:00～21:00（ランチ11:00～14:00、ティータイム14:00～17:00、ディナー17:00～21:00）",
+          "zh": "1楼 11:00～21:00（午餐11:00～14:00、下午茶14:00～17:00、晚餐17:00～21:00）",
+          "en": "1F 11:00–21:00 (lunch 11:00–14:00, tea 14:00–17:00, dinner 17:00–21:00)",
+          "ko": "1층 11:00~21:00 (점심 11:00~14:00, 티타임 14:00~17:00, 저녁 17:00~21:00)"
+        }
+      }
     },
     {
       "name": "アキッチョ デシカ",
@@ -298,7 +321,18 @@
         "ko": "16:00~22:00(21:30 LO)／부정기 휴무"
       },
       "classification": "endpoint_requires_verification",
-      "status": "pending_official_verification"
+      "status": "official_hours_verified",
+      "verification": {
+        "date": "2026-12-18",
+        "url": "https://beer-vista.com/pages/about",
+        "finding": "Official site explicitly labels weekday and weekend business hours; secondary listing differs on Monday. Official schedule preferred; irregular closure not independently confirmed.",
+        "proposedHours": {
+          "ja": "平日16:00～22:30／土日祝14:00～22:00",
+          "zh": "工作日16:00～22:30／周末及节假日14:00～22:00",
+          "en": "Weekdays 16:00–22:30; weekends and public holidays 14:00–22:00",
+          "ko": "평일 16:00~22:30／주말·공휴일 14:00~22:00"
+        }
+      }
     },
     {
       "name": "築地玉寿司　晴海通り店",
