@@ -796,7 +796,11 @@
     // Load only for an opened map, then hand the validated Polygon to the existing renderers.
     var wayId = mapEl._tdOsmBoundaryWay;
     var needsBoundary = Number.isSafeInteger(wayId) && wayId > 0 && !mapEl._tdGeometry;
-    var libsReady = false, boundaryReady = !needsBoundary;
+    if (!needsBoundary) {
+      _tdEnsureMapLibs(tryInit, _tdUseLeafletOnly());
+      return;
+    }
+    var libsReady = false, boundaryReady = false;
     function finish() {
       if (libsReady && boundaryReady && document.getElementById('tourismMap') === mapEl) tryInit();
     }
