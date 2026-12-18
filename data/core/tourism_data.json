@@ -4861,7 +4861,9 @@
             "ko": "전용 주차장 없음. 영업시간·임시 휴무·가격은 03-3801-4670으로 확인."
           }
         }
-      ]
+      ],
+      "image": "../images/観光地/尾花（Obana）うなぎ料理.png",
+      "imageSource": "doronko, CC BY-SA 2.0; user-supplied resized version of https://commons.wikimedia.org/wiki/File:Noren_of_%22Obana%22,_Unagi_restaurant_in_Minamisenju_-_Jan_18,_2009.jpg ; https://creativecommons.org/licenses/by-sa/2.0/ ; converted to PNG."
     },
     {
       "name": "素盞雄神社",
@@ -24789,7 +24791,9 @@
           "임시 광장으로 향후 구의 정비 계획에 따라 폐지될 수 있음. 풋살 코트는 현장 선착순 접수(사전·전화 예약 불가), 단체당 최대 2시간. 어린이 놀이 사업·기상 등에 따른 이용 제한은 구의 최신 안내 확인."
         ]
       },
-      "address": "東京都千代田区神田小川町3-6"
+      "address": "東京都千代田区神田小川町3-6",
+      "image": "../images/観光地/小川広場.jpg",
+      "imageSource": "User-supplied image; public website use confirmed by uploader (2026-12-18)."
     },
     {
       "name": "東京ドームシティ アトラクションズ",
@@ -36242,7 +36246,9 @@
             "ko": "포장 전문. 가마구이는 사전 예약 필수. 매장 상품·가격·임시 휴무는 03-3907-2567로 확인. 전용 주차장 없음. 통신 판매와 매장 가격은 구분."
           }
         }
-      ]
+      ],
+      "image": "../images/観光地/王子扇屋.png",
+      "imageSource": "User-supplied image; public website use confirmed by uploader (2026-12-18)."
     },
     {
       "name": "タイ屋台999(カオ・カオ・カオ)",
@@ -50506,7 +50512,9 @@
       "brandId": "pelican",
       "branchType": "original",
       "officialStoreUrl": "https://bakerpelican.com/shop.html",
-      "brandReviewedAt": "2026-12-07"
+      "brandReviewedAt": "2026-12-07",
+      "image": "../images/観光地/パンのペリカン.jpg",
+      "imageSource": "User-supplied image; public website use confirmed by uploader (2026-12-18)."
     },
     {
       "name": "アニメイト秋葉原",
@@ -50585,7 +50593,9 @@
       "branchType": "themed",
       "officialStoreUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-tokyodx/",
       "brandReviewedAt": "2026-12-07",
-      "coordSource": "https://www.navitime.co.jp/poi?spot=02301-1408001"
+      "coordSource": "https://www.navitime.co.jp/poi?spot=02301-1408001",
+      "image": "../images/観光地/ポケモンセンタートウキョーDX.jpg",
+      "imageSource": "User-supplied image; public website use confirmed by uploader (2026-12-18)."
     },
     {
       "name": "銀座 蔦屋書店",

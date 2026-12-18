@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-18",
+  "base": "b3b216ac20fa85d7da208ae9e36973317da5ca4b",
+  "authorization": {
+    "confirmedBy": "user",
+    "scope": "小川広場、ポケモンセンタートウキョーDX、パンのペリカン、王子扇屋公开使用授权",
+    "confirmation": "这4张也有公开使用授权，全部入库",
+    "note": "候选原始摄影来源及具体许可未独立核实；不将候选网址作为已核实署名。王子扇屋的生成/编辑历史未独立核实。"
+  },
+  "records": [
+    {
+      "name": "小川広場",
+      "uploaded": "IMG_5776.webp",
+      "targetPath": "images/観光地/小川広場.jpg",
+      "imageReference": "../images/観光地/小川広場.jpg",
+      "transform": "WebP转JPG，原始像素尺寸不变",
+      "width": 1000,
+      "height": 750,
+      "bytes": 305689,
+      "sha256": "89465e7be8a8455a833337b935953488b9beae58c834bcf727d0cc9ed825788e",
+      "originalSha256": "db4ded5e32e4770295d460d956d1cb98ca0b8da0d83e04c63d01c1985c73ea4a",
+      "gitBlobSha": "b686ea144061d0ec882151d7ef41a7943ef726da",
+      "status": "active",
+      "imageSource": "User-supplied image; public website use confirmed by uploader (2026-12-18).",
+      "sourceReference": "https://www.livable.co.jp/mansion/library/000000074031/overview/",
+      "sourceVerification": "candidate_page_not_independently_verified",
+      "rightsStatus": "public_website_use_confirmed_by_user",
+      "identityReview": "用户上传的广场全景；来源页为上一轮候选，未独立核对原图或转载许可。",
+      "priorImages": []
+    },
+    {
+      "name": "ポケモンセンタートウキョーDX",
+      "uploaded": "IMG_5777.jpeg",
+      "targetPath": "images/観光地/ポケモンセンタートウキョーDX.jpg",
+      "imageReference": "../images/観光地/ポケモンセンタートウキョーDX.jpg",
+      "transform": "保留上传JPEG字节，仅规范扩展名",
+      "width": 650,
+      "height": 450,
+      "bytes": 68591,
+      "sha256": "3a44514e14e26599cfc48b41b48dc589e4f7b9e1f8c0de64f5ef834b98962792",
+      "originalSha256": "3a44514e14e26599cfc48b41b48dc589e4f7b9e1f8c0de64f5ef834b98962792",
+      "gitBlobSha": "dab73b4ace58cfb4be43039c4797618d1d1e2e8c",
+      "status": "active",
+      "imageSource": "User-supplied image; public website use confirmed by uploader (2026-12-18).",
+      "sourceReference": "https://4travel.jp/dm_shisetsu/11744625",
+      "sourceVerification": "candidate_page_not_independently_verified",
+      "rightsStatus": "public_website_use_confirmed_by_user",
+      "identityReview": "用户上传的入口照片；候选来源为日本桥DX店页面，需核对具体图片及转载许可。",
+      "priorImages": []
+    },
+    {
+      "name": "パンのペリカン",
+      "uploaded": "IMG_5778.jpeg",
+      "targetPath": "images/観光地/パンのペリカン.jpg",
+      "imageReference": "../images/観光地/パンのペリカン.jpg",
+      "transform": "保留上传JPEG字节，仅规范扩展名",
+      "width": 750,
+      "height": 544,
+      "bytes": 457056,
+      "sha256": "5849e8239e83c0d922bfe830748bd9ba2bac814b89131b182ebe468cf16d4bd8",
+      "originalSha256": "5849e8239e83c0d922bfe830748bd9ba2bac814b89131b182ebe468cf16d4bd8",
+      "gitBlobSha": "3dcb51081ed440feabd7d0646a2823d698eff7e3",
+      "status": "active",
+      "imageSource": "User-supplied image; public website use confirmed by uploader (2026-12-18).",
+      "sourceReference": "https://magazine.hitosara.com/article/2278/",
+      "sourceVerification": "candidate_page_not_independently_verified",
+      "rightsStatus": "public_website_use_confirmed_by_user",
+      "identityReview": "红色遮阳棚、Pelican标志、7-4门牌与现役地址匹配；具体图片来源及许可待核。",
+      "priorImages": []
+    },
+    {
+      "name": "尾花（Obana）うなぎ料理",
+      "uploaded": "IMG_5779.jpeg",
+      "targetPath": "images/観光地/尾花（Obana）うなぎ料理.png",
+      "imageReference": "../images/観光地/尾花（Obana）うなぎ料理.png",
+      "transform": "JPEG解码后无损PNG编码，原始像素尺寸不变",
+      "width": 1920,
+      "height": 1440,
+      "bytes": 3088204,
+      "sha256": "480198d0adf5969e11d0a6db3dea39adf7d4ba5d9201283e9d48d615366634b6",
+      "originalSha256": "a8e8ad367cbdc19545f27682e57d395896ab01ef26e5c235ee4cad03c6c2efbc",
+      "gitBlobSha": "b99774dc0f98afe080924c589daabf4820577bfe",
+      "imageSource": "doronko, CC BY-SA 2.0; user-supplied resized version of https://commons.wikimedia.org/wiki/File:Noren_of_%22Obana%22,_Unagi_restaurant_in_Minamisenju_-_Jan_18,_2009.jpg ; https://creativecommons.org/licenses/by-sa/2.0/ ; converted to PNG.",
+      "status": "active",
+      "sourceReference": "https://commons.wikimedia.org/wiki/File:Noren_of_%22Obana%22,_Unagi_restaurant_in_Minamisenju_-_Jan_18,_2009.jpg",
+      "sourceVerification": "commons_attribution_verified_in_prior_review",
+      "rightsStatus": "CC BY-SA 2.0",
+      "identityReview": "画面与Commons候选相符，doronko，CC BY-SA 2.0；用户上传缩图转为PNG，不覆盖历史JPG。",
+      "priorImages": [
+        {
+          "path": "images/観光地/尾花（Obana）うなぎ料理.jpg",
+          "blobSha": "101bfd3c66f9dd45d1b1465b4f88125326c01077"
+        }
+      ]
+    },
+    {
+      "name": "王子扇屋",
+      "uploaded": "ChatGPT Image 2026年12月18日 03_37_47.jpg",
+      "targetPath": "images/観光地/王子扇屋.png",
+      "imageReference": "../images/観光地/王子扇屋.png",
+      "transform": "JPEG解码后无损PNG编码，原始像素尺寸不变",
+      "width": 686,
+      "height": 490,
+      "bytes": 631238,
+      "sha256": "98cf08e1a8d0bcf7474abe04261ef27ea9bd174fed5b4d8030ea1a2450baba3b",
+      "originalSha256": "e3be978cea020e3a02cdc0cdbebe78cbfe1daadfb6dcfa78393cb6e0daae3109",
+      "gitBlobSha": "395851a02cabdc1ec5622e0778e03a1ecaa91b17",
+      "status": "active",
+      "imageSource": "User-supplied image; public website use confirmed by uploader (2026-12-18).",
+      "sourceReference": "https://livejapan.com/en/in-tokyo/in-pref-tokyo/in-ikebukuro/article-a0000127/",
+      "sourceVerification": "candidate_page_not_independently_verified",
+      "rightsStatus": "public_website_use_confirmed_by_user",
+      "identityReview": "招牌及暖帘明确为王子扇屋；具体摄影来源、生成/编辑历史及转载许可待核；不覆盖旧JPG。",
+      "priorImages": [
+        {
+          "path": "images/観光地/王子扇屋.jpg",
+          "blobSha": "fdc534555e04f12f0f2aadb5759515f29ec1610f"
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "name": "小石川後楽園",
+      "uploaded": "IMG_5775.webp",
+      "reason": "现役封面已存在；未明确要求替换，不覆盖。"
+    }
+  ],
+  "coverage": {
+    "before": 481,
+    "after": 486,
+    "total": 497
+  }
+}

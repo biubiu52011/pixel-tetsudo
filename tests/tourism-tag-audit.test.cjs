@@ -950,7 +950,7 @@ test('第十三至十六批地点主体、访问点及活动日期修正', () =>
 test('第十七批：三家商户来源、菜单及访问条件保持一致',()=>{
  const ob=find('尾花（Obana）うなぎ料理'),ts=find('にっぽんの洋食 赤坂 津つ井'),ise=find('和牛すき焼き 伊勢重');
  assert.match(ob.hours,/16:00～19:30/);assert.equal(ob.menu.filter(m=>m.sourceType==='official').length,0);
- assert.deepEqual(ob.coord,[35.73151,139.79693]);assert.match(ob.dist,/南千住駅/);assert.equal(ob.image,undefined);assert.ok(ob.menu.every(m=>m.sourceType==='secondary'&&m.sourceUrl&&!m.price&&!m.img&&!m.cover));
+ assert.deepEqual(ob.coord,[35.73151,139.79693]);assert.match(ob.dist,/南千住駅/);assert.equal(ob.image,"../images/観光地/尾花（Obana）うなぎ料理.png");assert.match(ob.imageSource,/doronko.*CC BY-SA 2\.0/);assert.ok(ob.menu.every(m=>m.sourceType==='secondary'&&m.sourceUrl&&!m.price&&!m.img&&!m.cover));
  assert.equal(ts.menu.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,4);
  assert.deepEqual(ise.menu.map(m=>m.price),['4,180円','3,740円','5,280円','6,600円']);
  assert.ok(ise.menu.every(m=>m.sourceType==='official'&&m.sourceUrl));assert.match(ise.fee,/10%/);
@@ -1068,7 +1068,7 @@ test('既有身份有依据的图片不因许可记录待核自动撤图', () =>
     assert.equal(find(r.name).image,r.path,r.name);
     assert.ok(fs.existsSync(path.resolve(__dirname,'..',r.path.replace(/^\.\.\//,''))),r.path);
   }
-  for(const name of ['千住桜堤','味覚庵','荒川区立 瑞光公園','尾花（Obana）うなぎ料理']) assert.ok(!find(name).image,name);
+  for(const name of ['千住桜堤','味覚庵','荒川区立 瑞光公園']) assert.ok(!find(name).image,name);
 });
 
 
@@ -1100,4 +1100,36 @@ test('石洞美術館新主图独立于历史隔离图', () => {
   const audit = JSON.parse(read('data/audits/tourism-image-supplement-sekido-20261217.json'));
   assert.ok(fs.existsSync(path.resolve(__dirname, '..', spot.image.replace(/^\.\.\//, ''))));
   assert.ok(fs.existsSync(path.resolve(__dirname, '..', audit.priorQuarantinedImage)));
+});
+
+
+test('五处用户封面对应现役名称、原始审核及历史隔离图', () => {
+  const audit = JSON.parse(read('data/audits/tourism-cover-image-intake-20261218.json'));
+  assert.equal(audit.records.length, 5);
+  const crypto = require('node:crypto');
+  for (const r of audit.records) {
+    const spot = find(r.name);
+    assert.equal(spot.image, r.imageReference);
+    assert.equal(spot.imageSource, r.imageSource);
+    const bytes = fs.readFileSync(path.resolve(__dirname, '..', r.targetPath));
+    assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), r.sha256);
+    assert.equal(crypto.createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex'), r.gitBlobSha);
+    if (r.targetPath.endsWith('.png')) {
+      assert.equal(bytes.readUInt32BE(16), r.width);
+      assert.equal(bytes.readUInt32BE(20), r.height);
+    }
+    for (const prior of r.priorImages) {
+      const old = fs.readFileSync(path.resolve(__dirname, '..', prior.path));
+      assert.equal(crypto.createHash('sha1').update('blob ' + old.length + '\0').update(old).digest('hex'), prior.blobSha);
+      assert.notEqual(spot.image, '../' + prior.path);
+    }
+    if (r.name === '尾花（Obana）うなぎ料理') {
+      assert.match(spot.imageSource, /doronko.*CC BY-SA 2\.0.*Noren_of_/);
+      assert.equal(r.rightsStatus, 'CC BY-SA 2.0');
+    } else {
+      assert.equal(r.rightsStatus, 'public_website_use_confirmed_by_user');
+      assert.equal(r.sourceVerification, 'candidate_page_not_independently_verified');
+    }
+  }
+  assert.ok(find('小石川後楽園').image);
 });
