@@ -1,0 +1,481 @@
+{
+  "baselineCommit": "6ac2a05df05678a7144d0a28bd5047d3f5af44bd",
+  "records": [
+    {
+      "name": "汐入公園",
+      "before": "通年（桜は春）",
+      "before_i18n": {
+        "ja": "通年（桜は春）",
+        "zh": "全年（春季赏樱）",
+        "en": "Year-round (cherry blossoms in spring)",
+        "ko": "연중(벚꽃은 봄)"
+      },
+      "after": "春の桜シーズン",
+      "after_i18n": {
+        "ja": "春の桜シーズン",
+        "zh": "春季赏樱",
+        "en": "Cherry blossom season in spring",
+        "ko": "봄 벚꽃 시즌"
+      }
+    },
+    {
+      "name": "延命寺（首振地蔵）",
+      "before": "通年",
+      "before_i18n": {
+        "ja": "通年",
+        "zh": "全年",
+        "en": "Year-round",
+        "ko": "연중"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "回向院（小塚原回向院）",
+      "before": "通年",
+      "before_i18n": {
+        "ja": "通年",
+        "zh": "全年",
+        "en": "Year-round",
+        "ko": "연중"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "荒川区立 瑞光公園",
+      "before": "通年",
+      "before_i18n": {
+        "ja": "通年",
+        "zh": "全年",
+        "en": "Year-round",
+        "ko": "연중"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "浄閑寺（投込寺）",
+      "before": "通年",
+      "before_i18n": {
+        "ja": "通年",
+        "zh": "全年",
+        "en": "Year-round",
+        "ko": "연중"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "素盞雄神社",
+      "before": "通年",
+      "before_i18n": {
+        "ja": "通年",
+        "zh": "全年",
+        "en": "Year-round",
+        "ko": "연중"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "増上寺",
+      "before": "通年",
+      "before_i18n": {
+        "ja": "通年",
+        "zh": "全年",
+        "en": "Year-round",
+        "ko": "연중"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "東京ミッドタウン",
+      "before": "通年",
+      "before_i18n": {
+        "ja": "通年",
+        "zh": "全年",
+        "en": "Year-round",
+        "ko": "연중"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "日比谷公園",
+      "before": "通年",
+      "before_i18n": {
+        "ja": "通年",
+        "zh": "全年",
+        "en": "Year-round",
+        "ko": "연중"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "代々木公園",
+      "before": "通年",
+      "before_i18n": {
+        "ja": "通年",
+        "zh": "全年",
+        "en": "Year-round",
+        "ko": "연중"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "根津神社",
+      "before": "通年（つつじ苑は例年4月、開花状況による）",
+      "before_i18n": {
+        "ja": "通年（つつじ苑は例年4月、開花状況による）",
+        "zh": "全年（杜鹃苑通常4月，视花期而定）",
+        "en": "Year-round; azalea garden typically in April, depending on blooms",
+        "ko": "연중(철쭉 정원은 통상 4월, 개화 상황에 따라 변동)"
+      },
+      "after": "つつじ苑は例年4月（開花状況による）",
+      "after_i18n": {
+        "ja": "つつじ苑は例年4月（開花状況による）",
+        "zh": "杜鹃苑通常4月（视花期而定）",
+        "en": "Azalea garden typically in April, depending on blooms",
+        "ko": "철쭉 정원은 통상 4월(개화 상황에 따라 변동)"
+      }
+    },
+    {
+      "name": "国立西洋美術館",
+      "before": "通年（見学目安1～2時間、企画展は別途）",
+      "before_i18n": {
+        "ja": "通年（見学目安1～2時間、企画展は別途）",
+        "zh": "全年（建议1～2小时，特展另计）",
+        "en": "Year-round (allow 1–2 hours, more for special exhibitions)",
+        "ko": "연중(권장 1~2시간, 기획전 별도)"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "江戸東京博物館",
+      "before": "通年",
+      "before_i18n": {
+        "ja": "通年",
+        "zh": "全年",
+        "en": "Year-round",
+        "ko": "연중"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "泉岳寺",
+      "before": "通年",
+      "before_i18n": {
+        "ja": "通年",
+        "zh": "全年",
+        "en": "Year-round",
+        "ko": "연중"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "豪徳寺",
+      "before": "通年",
+      "before_i18n": {
+        "ja": "通年",
+        "zh": "全年",
+        "en": "Year-round",
+        "ko": "연중"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "哲学堂公園",
+      "before": "通年",
+      "before_i18n": {
+        "ja": "通年",
+        "zh": "全年",
+        "en": "Year-round",
+        "ko": "연중"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "善福寺公園",
+      "before": "通年",
+      "before_i18n": {
+        "ja": "通年",
+        "zh": "全年",
+        "en": "Year-round",
+        "ko": "연중"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "光が丘公園",
+      "before": "通年",
+      "before_i18n": {
+        "ja": "通年",
+        "zh": "全年",
+        "en": "Year-round",
+        "ko": "연중"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "王子稲荷神社",
+      "before": "通年（2月の凧市・年末年始は混雑）",
+      "before_i18n": {
+        "ja": "通年（2月の凧市・年末年始は混雑）",
+        "zh": "全年（2月风筝集市及年末年初较拥挤）",
+        "en": "Year-round; busy during the February kite fair and New Year",
+        "ko": "연중（2월 연 시장 및 연말연시 혼잡）"
+      },
+      "after": "2月の凧市・年末年始は混雑",
+      "after_i18n": {
+        "ja": "2月の凧市・年末年始は混雑",
+        "zh": "2月风筝集市及年末年初较拥挤",
+        "en": "Busy during the February kite fair and New Year",
+        "ko": "2월 연 시장 및 연말연시 혼잡"
+      }
+    },
+    {
+      "name": "アメヤ横丁",
+      "before": "日中（店舗の営業時間に合わせて）",
+      "before_i18n": {
+        "ja": "日中（店舗の営業時間に合わせて）",
+        "zh": "白天（以各店营业时间为准）",
+        "en": "Daytime, during individual shop hours",
+        "ko": "낮 시간대(점포별 영업시간에 맞춰)"
+      },
+      "after": "日中",
+      "after_i18n": {
+        "ja": "日中",
+        "zh": "白天",
+        "en": "Daytime",
+        "ko": "낮 시간대"
+      }
+    },
+    {
+      "name": "東京ドームシティ アトラクションズ",
+      "before": "通年（営業日を確認）",
+      "before_i18n": {
+        "ja": "通年（営業日を確認）",
+        "zh": "全年（确认营业日）",
+        "en": "Year-round; check operating calendar",
+        "ko": "연중(영업일 확인)"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "霊巌寺",
+      "before": "終日",
+      "before_i18n": {
+        "ja": "終日",
+        "zh": "全天",
+        "en": "All day",
+        "ko": "종일"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "新井山 梅照院（新井薬師）",
+      "before": "終日",
+      "before_i18n": {
+        "ja": "終日",
+        "zh": "全天",
+        "en": "All day",
+        "ko": "종일"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "八津御嶽神社",
+      "before": "終日",
+      "before_i18n": {
+        "ja": "終日",
+        "zh": "全天",
+        "en": "All day",
+        "ko": "종일"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "神田川の散歩道",
+      "before": "春",
+      "before_i18n": {
+        "ja": "終日",
+        "zh": "全天",
+        "en": "All day",
+        "ko": "종일"
+      },
+      "after": "3月下旬～4月上旬（桜）",
+      "after_i18n": {
+        "ja": "3月下旬～4月上旬（桜）",
+        "zh": "3月下旬至4月上旬（樱花）",
+        "en": "Late March to early April (cherry blossoms)",
+        "ko": "3월 하순~4월 상순(벚꽃)"
+      }
+    },
+    {
+      "name": "江戸川放水路",
+      "before": "夏",
+      "before_i18n": {
+        "ja": "終日",
+        "zh": "全天",
+        "en": "All day",
+        "ko": "종일"
+      },
+      "after": "5月下旬～9月下旬（トンボ観察）",
+      "after_i18n": {
+        "ja": "5月下旬～9月下旬（トンボ観察）",
+        "zh": "5月下旬至9月下旬（观察蜻蜓）",
+        "en": "Late May to late September (dragonfly watching)",
+        "ko": "5월 하순~9월 하순(잠자리 관찰)"
+      }
+    },
+    {
+      "name": "みずほ銀行兜町支店",
+      "before": "終日",
+      "before_i18n": {
+        "ja": "終日",
+        "zh": "全天",
+        "en": "All day",
+        "ko": "종일"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      }
+    },
+    {
+      "name": "中村鞄製作所 東京本店",
+      "before": "営業時間内（工房見学は平日の指定時間内）",
+      "before_i18n": {
+        "ja": "営業時間内（工房見学は平日の指定時間内）",
+        "zh": "营业时间内（工房参观限工作日指定时间）",
+        "en": "During opening hours (workshop visits at designated weekday times)",
+        "ko": "영업시간 내(공방 견학은 평일 지정 시간)"
+      },
+      "after": "工房見学は平日の指定時間内",
+      "after_i18n": {
+        "ja": "工房見学は平日の指定時間内",
+        "zh": "工房参观限工作日指定时间",
+        "en": "Workshop visits at designated weekday times",
+        "ko": "공방 견학은 평일 지정 시간"
+      }
+    }
+  ]
+}
