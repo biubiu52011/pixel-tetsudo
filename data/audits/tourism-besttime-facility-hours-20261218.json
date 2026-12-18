@@ -1,0 +1,62 @@
+{
+  "baselineCommit": "f4b640d1c587998c7381c5a935e47c444280e357",
+  "records": [
+    {
+      "name": "東京スカイツリー",
+      "before": "10:00～21:00（展望台）",
+      "before_i18n": {
+        "ja": "10:00～21:00（展望台）",
+        "zh": "10:00～21:00（展望台）",
+        "en": "10:00～21:00（observation decks）",
+        "ko": "10:00～21:00（전망대）"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      },
+      "hours": "平日 10:00～22:00\n土日祝 9:00～22:00\n最終入場 21:00",
+      "reason": "Operating or facility-use time rather than recommended visit time"
+    },
+    {
+      "name": "千住スポーツ公園",
+      "before": "9:00～17:00（屋外施設利用の目安）",
+      "before_i18n": {
+        "ja": "9:00～17:00（屋外施設利用の目安）",
+        "zh": "09:00–17:00（室外设施使用参考）",
+        "en": "09:00–17:00 (general outdoor facility hours)",
+        "ko": "09:00~17:00(야외시설 이용 참고)"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      },
+      "hours": "9:00～21:00（施設・季節別）／第3月曜（祝日の場合は翌日）・12/29～1/3休館",
+      "reason": "Operating or facility-use time rather than recommended visit time"
+    },
+    {
+      "name": "都市農業公園",
+      "before": "9:00～16:00（開園日）",
+      "before_i18n": {
+        "ja": "9:00～16:00（開園日）",
+        "zh": "9:00～16:00（开园日）",
+        "en": "9:00–16:00 (opening days)",
+        "ko": "9:00~16:00(개원일)"
+      },
+      "after": "",
+      "after_i18n": {
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
+      },
+      "hours": "9:00～17:00（10～5月）、9:00～18:00（6～9月）。休園：第1・第3水曜日、12/29～1/1（祝日・10/1に重なる場合は次の平日）。臨時休園あり。",
+      "reason": "Operating or facility-use time rather than recommended visit time"
+    }
+  ]
+}
