@@ -202,7 +202,7 @@ test('素盞雄神社：代表点、官方参拜资料与七项四语看点', ()
   const data=JSON.parse(read('data/core/tourism_data.json'));
   const spot=data.spots.find(s=>s.name==='素盞雄神社');
   const review=JSON.parse(read('data/core/tourism_susanoo_review_20261216.json'));
-  assert.deepEqual(spot,{...review.after, ...{"fee":"参拝無料","fee_i18n":{"ja":"参拝無料","zh":"免费参拜","en":"Free worship","ko":"참배 무료"}}});
+  assert.deepEqual(spot,{...review.after, ...{"fee":"参拝無料","fee_i18n":{"ja":"参拝無料","zh":"免费参拜","en":"Free worship","ko":"참배 무료"}}, hours:"6:00～17:00（祭礼時は変更あり）",hours_i18n:{"ja":"6:00～17:00（祭礼時は変更あり）","zh":"6:00–17:00（祭典期间可能调整）","en":"06:00–17:00 (may vary during festivals)","ko":"6:00~17:00(제례 시 변경 가능)"}});
   assert.deepEqual(spot.coord,[35.737015,139.795654]);
   assert.match(spot.desc,/795年/);
   assert.match(spot.hours,/6:00～17:00/);
@@ -301,7 +301,7 @@ test('延命寺：首切地蔵正式显示、旧名称兼容及四语资料', ()
   const data = JSON.parse(read('data/core/tourism_data.json'));
   const spot = data.spots.find(s => s.name === '延命寺（首振地蔵）');
   const review = JSON.parse(read('data/core/tourism_enmeiji_review_20261216.json'));
-  assert.deepEqual(spot, review.after);
+  assert.deepEqual(spot, {...review.after, hours:"境内自由（時間未確認）",hours_i18n:{"ja":"境内自由（時間未確認）","zh":"境内自由参拜（时间未确认）","en":"Grounds freely accessible; hours unconfirmed","ko":"경내 자유 참배(시간 미확인)"}});
   assert.equal(spot.name_i18n.ja, '延命寺（首切地蔵）');
   assert.deepEqual(spot.coord, [35.73162, 139.79783]);
   assert.match(spot.imageSource, /Abasaa.*public domain/);
@@ -362,7 +362,7 @@ test('BiVi南千住四层导览、四语名称与到访指南保持现役数据�
   const restored = JSON.parse(read('data/core/tourism_image_restoration_review_20261217.json')).records.find(r => r.name === spot.name);
   assert.ok(restored);
   assert.equal(restored.path, review.before.image);
-  assert.deepEqual(spot, {...review.after, image: restored.path});
+  assert.deepEqual(spot, {...review.after, image: restored.path, fee:"入館無料",fee_i18n:{"ja":"入館無料","zh":"免费入馆","en":"Free admission","ko":"입장 무료"}});
   assert.deepEqual(spot.coord, review.before.coord);
   assert.equal(spot.tourismType, 'spot');
   assert.equal(spot.image, restored.path);
@@ -462,7 +462,7 @@ test('白幡八幡神社：四语历史、看点、正式交通及原图坐标',
   const data=JSON.parse(read('data/core/tourism_data.json'));
   const spot=data.spots.find(s=>s.name==='白幡八幡神社');
   const audit=JSON.parse(read('data/core/tourism_shirahata_hachiman_review_20261217.json'));
-  assert.deepEqual(spot,{...audit.after, ...{"fee":"参拝無料","fee_i18n":{"ja":"参拝無料","zh":"免费参拜","en":"Free worship","ko":"참배 무료"}}});
+  assert.deepEqual(spot,{...audit.after, ...{"fee":"参拝無料","fee_i18n":{"ja":"参拝無料","zh":"免费参拜","en":"Free worship","ko":"참배 무료"}}, hours:"境内参拝自由",hours_i18n:{"ja":"境内参拝自由","zh":"境内自由参拜","en":"Grounds open for worship","ko":"경내 자유 참배"}});
   assert.deepEqual(spot.coord,audit.before.coord);
   assert.equal(spot.image,audit.before.image);
   assert.deepEqual(spot.tags,audit.before.tags);
