@@ -1,0 +1,39 @@
+{
+  "baselineCommit": "168dea6c8ea8623a0604a29f825e9f286b311b14",
+  "records": [
+    {
+      "name": "新宿御苑",
+      "field": "fee",
+      "before": {
+        "ja": "有料（大人500円）",
+        "zh": "收费（成人500日元）",
+        "en": "Paid (adult ¥500)",
+        "ko": "유료（성인 500엔）"
+      },
+      "after": {
+        "ja": "一般500円\n65歳以上・高校生以上の学生250円\n中学生以下無料",
+        "zh": "普通500日元\n65岁以上及高中以上学生250日元\n初中及以下免费",
+        "en": "Adults ¥500\nSeniors 65+ and students in high school or above ¥250\nJunior high school age and younger free",
+        "ko": "일반 500엔\n65세 이상 및 고등학생 이상 학생 250엔\n중학생 이하 무료"
+      },
+      "source": "https://policies.env.go.jp/national-garden/shinjukugyoen/guide/information/"
+    },
+    {
+      "name": "小石川後楽園",
+      "field": "fee",
+      "before": {
+        "ja": "有料（大人300円）",
+        "zh": "收费（成人300日元）",
+        "en": "Paid (adult ¥300)",
+        "ko": "유료（성인 300엔）"
+      },
+      "after": {
+        "ja": "一般300円\n65歳以上150円\n小学生以下・都内在住または在学の中学生無料",
+        "zh": "普通300日元\n65岁以上150日元\n小学生及以下、在东京都居住或就学的初中生免费",
+        "en": "Adults ¥300\nSeniors 65+ ¥150\nElementary school children and younger, and junior high students living or studying in Tokyo, free",
+        "ko": "일반 300엔\n65세 이상 150엔\n초등학생 이하 및 도쿄도 거주·재학 중학생 무료"
+      },
+      "source": "https://www.tokyo-park.or.jp/park/koishikawakorakuen/"
+    }
+  ]
+}
