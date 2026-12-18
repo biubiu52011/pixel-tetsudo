@@ -1,0 +1,508 @@
+{
+  "date": "2026-12-18",
+  "source": "data/core/tourism_data.json",
+  "sourceBlob": "b79af2630e19baf36dbaebef29cc8a05717502c7",
+  "totalSpots": 497,
+  "policy": "Hide last-order information; never infer closing time from order cutoff. Preserve original evidence. Classification is preliminary, not official verification.",
+  "counts": {
+    "separate_order_note": 36,
+    "endpoint_requires_verification": 9
+  },
+  "records": [
+    {
+      "name": "神田まつや",
+      "source": {
+        "ja": "平日11:00～20:30（LO20:00）、土曜・祝日11:00～19:30（LO19:00）、日曜休。",
+        "zh": "平日11:00–20:30（最后点餐20:00），周六及节假日11:00–19:30（最后点餐19:00），周日休。",
+        "en": "Weekdays 11:00–20:30 (LO 20:00), Saturdays and public holidays 11:00–19:30 (LO 19:00), closed Sundays.",
+        "ko": "평일 11:00~20:30(LO20:00), 토요일·공휴일 11:00~19:30(LO19:00), 일요일 휴무."
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "榎本ハンバーグ研究所",
+      "source": {
+        "ja": "11:30～15:00（L.O.14:30）／18:00～21:00（L.O.20:30）／不定休",
+        "zh": "11:30–15:00（最后点餐14:30）／18:00–21:00（最后点餐20:30）／不定期休息",
+        "en": "11:30–15:00 (last order 14:30); 18:00–21:00 (last order 20:30); irregular closing days.",
+        "ko": "11:30~15:00(주문 마감 14:30) / 18:00~21:00(주문 마감 20:30) / 부정기 휴무"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "フナバシ屋",
+      "source": {
+        "ja": "月～木・日 16:00～24:00(LO23:30)／金土祝前 16:00～翌1:00(LO24:30)（年中無休）",
+        "zh": "周一～四・日 16:00–24:00(LO23:30)／金土祝前 16:00–翌1:00(LO24:30)（全年无休）",
+        "en": "Mon–Thu & Sun 16:00–24:00 (LO23:30) / Fri–Sat & eve-of-hol 16:00–1:00 (LO24:30) (open daily)",
+        "ko": "월~목·일 16:00~24:00 (LO23:30)/금토공휴전 16:00~익일1:00 (LO24:30) (연중무휴)"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "SOUTH LAB 南方（サウスラボ みなかた）",
+      "source": {
+        "ja": "火～金 18:00～22:00(L.O.)／土 12:00～22:00／日 12:00～21:00（月曜休）",
+        "zh": "周二～五 18:00–22:00(LO)／六 12:00–22:00／日 12:00–21:00（周一休）",
+        "en": "Tue–Fri 18:00–22:00 (LO) / Sat 12:00–22:00 / Sun 12:00–21:00 (closed Mon)",
+        "ko": "화~금 18:00~22:00 (LO)/토 12:00~22:00/일 12:00~21:00 (월요일 휴무)"
+      },
+      "classification": "endpoint_requires_verification",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "にっぽんの洋食 赤坂 津つ井",
+      "source": {
+        "ja": "月～金 11:30～15:00（L.O.14:30）／17:00～22:00（L.O.21:30）土日祝・年末年始休",
+        "zh": "周一至周五 11:30–15:00（最后点餐14:30）／17:00–22:00（最后点餐21:30）；周末、节假日及年末年初休",
+        "en": "Mon–Fri 11:30–15:00 (LO 14:30) / 17:00–22:00 (LO 21:30); closed weekends, holidays and New Year",
+        "ko": "월~금 11:30~15:00(LO 14:30) / 17:00~22:00(LO 21:30), 주말·공휴일·연말연시 휴무"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "清澄白河フジマル醸造所",
+      "source": {
+        "ja": "水～日11:30～15:00（L.O.14:00）／17:00～23:00（L.O.21:30）、月・火休（祝日は変動）",
+        "zh": "周三至周日11:30–15:00（最后点单14:00）、17:00–23:00（最后点单21:30）；周一、周二休，节假日另有调整",
+        "en": "Wed–Sun 11:30–15:00 (last order 14:00), 17:00–23:00 (last order 21:30); closed Mon–Tue, holiday exceptions",
+        "ko": "수~일 11:30~15:00(주문 마감 14:00), 17:00~23:00(주문 마감 21:30), 월·화 휴무(공휴일 변동)"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "銀之塔",
+      "source": {
+        "ja": "11:30～20:00（LO19:30、時短営業）。年末年始休。最新のお知らせを確認。",
+        "zh": "11:30–20:00（最后点餐19:30，缩短营业），年末年初休；请确认最新公告。",
+        "en": "11:30–20:00 (last order 19:30, shortened hours); closed over New Year. Check latest notices.",
+        "ko": "11:30~20:00(라스트 오더 19:30, 단축 영업), 연말연시 휴무. 최신 공지 확인."
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "和牛すき焼き 伊勢重",
+      "source": {
+        "ja": "昼11:00～16:00（最終入店15:00、L.O.15:30）／夜16:30～22:00（最終入店20:30、L.O.21:00）日祝休",
+        "zh": "午餐11:00–16:00（最晚入店15:00、最后点餐15:30）／晚餐16:30–22:00（最晚入店20:30、最后点餐21:00）；周日及节假日休",
+        "en": "Lunch 11:00–16:00 (last entry 15:00, LO 15:30) / dinner 16:30–22:00 (last entry 20:30, LO 21:00); closed Sun/holidays",
+        "ko": "점심 11:00~16:00(최종 입장 15:00, LO 15:30) / 저녁 16:30~22:00(최종 입장 20:30, LO 21:00), 일·공휴일 휴무"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "ペリカンカフェ",
+      "source": {
+        "ja": "月～土9:00～17:00（LO）、日曜・特別休業日休。祝日営業（特別休業を除く）。",
+        "zh": "周一至周六9:00–17:00（最后点餐），周日及特别休业日休息；节假日营业（特别休业除外）。",
+        "en": "Mon–Sat 9:00–17:00 (last order); closed Sundays and special holidays. Open on public holidays unless specially closed.",
+        "ko": "월~토 9:00~17:00(LO), 일요일·특별휴업일 휴무. 공휴일 영업(특별휴업 제외)."
+      },
+      "classification": "endpoint_requires_verification",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "レッドロック 本店",
+      "source": {
+        "ja": "11:30～21:30\nL.O.21:00、閉店時刻は要確認",
+        "zh": "11:30～21:30\n最后点餐21:00，结束时间请确认",
+        "en": "11:30–21:30\nlast order 21:00; confirm closing time",
+        "ko": "11:30~21:30\n주문 마감 21:00, 폐점 시간 확인 필요"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "札幌軒",
+      "source": {
+        "ja": "月～金 11:00～15:00（L.O.14:30）、17:00～22:30（L.O.22:00）／土 11:00～22:30（L.O.22:00）／祝 11:00～15:00（L.O.14:30）／日曜定休（掲載情報・要確認）",
+        "zh": "周一至周五 11:00–15:00（最后点单14:30）、17:00–22:30（最后点单22:00）；周六 11:00–22:30（最后点单22:00）；节假日 11:00–15:00（最后点单14:30）；周日休息（公开信息，请事先确认）",
+        "en": "Mon–Fri 11:00–15:00 (LO 14:30), 17:00–22:30 (LO 22:00); Sat 11:00–22:30 (LO 22:00); public holidays 11:00–15:00 (LO 14:30); closed Sun (listing, confirm before visiting)",
+        "ko": "월~금 11:00~15:00 (LO 14:30), 17:00~22:30 (LO 22:00) / 토 11:00~22:30 (LO 22:00) / 공휴일 11:00~15:00 (LO 14:30) / 일요일 휴무 (공개 정보, 방문 전 확인)"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "喫茶 蔵",
+      "source": {
+        "ja": "10:00～18:00（L.O.16:30）／月・火休（祝日は営業、振替休の場合あり）",
+        "zh": "10:00～18:00（最后点单16:30）／周一、周二休息（逢节假日营业，可能另行调休）",
+        "en": "10:00–18:00 (last order 16:30); closed Mon and Tue except public holidays, with possible substitute closures",
+        "ko": "10:00~18:00(라스트 오더 16:30)／월·화 휴무(공휴일 영업, 대체 휴무 가능)"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "Café Kaya",
+      "source": {
+        "ja": "火～日 10:30～17:30（L.O.17:00）／月曜定休・臨時休業あり",
+        "zh": "周二至周日 10:30–17:30（最后点单17:00）／周一休息，可能临时休业",
+        "en": "Tue–Sun 10:30–17:30 (last order 17:00); closed Mon, occasional closures",
+        "ko": "화~일 10:30~17:30 (마지막 주문 17:00) / 월요일 휴무, 임시 휴업 가능"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "マグロマート",
+      "source": {
+        "ja": "平日17:00～22:00（L.O.21:15）／土日祝16:00～23:00（L.O.22:15）不定休",
+        "zh": "工作日17:00–22:00（最后点餐21:15）；周末节假日16:00–23:00（最后点餐22:15）；不定休",
+        "en": "Weekdays 17:00–22:00 (LO 21:15); weekends/holidays 16:00–23:00 (LO 22:15); irregular closures",
+        "ko": "평일 17:00~22:00(LO 21:15), 주말·공휴일 16:00~23:00(LO 22:15), 부정기 휴무"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "赤坂四川飯店",
+      "source": {
+        "ja": "11:30〜15:00(L.O.14:00)、17:00〜22:00(L.O.21:00)／年中無休",
+        "zh": "11:30~15:00(L.O.14:00)、17:00~22:00(L.O.21:00)／全年无休",
+        "en": "11:30-15:00, 17:00-22:00 / open year-round",
+        "ko": "11:30~15:00(L.O.14:00), 17:00~22:00(L.O.21:00) / 연중무휴"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "レストランツムラ",
+      "source": {
+        "ja": "12:00～14:00（L.O.13:30）／18:00～22:00（料理L.O.20:30、ドリンクL.O.21:30）／月・火曜休（祝日も休）",
+        "zh": "12:00–14:00（最后点餐13:30）／18:00–22:00（餐品20:30、饮品21:30停止点单）／周一、周二休息（含节假日）",
+        "en": "12:00–14:00 (last order 13:30); 18:00–22:00 (food last order 20:30, drinks 21:30); closed Mon and Tue, including holidays.",
+        "ko": "12:00~14:00(주문 마감 13:30) / 18:00~22:00(음식 20:30, 음료 21:30 주문 마감) / 월·화 휴무(공휴일 포함)"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "MOKUBAZA（モクバザ）",
+      "source": {
+        "ja": "火〜土11:30〜15:00(L.O.14:30)、月〜土18:00〜22:00(L.O.21:30)／日祝・月ランチ休み",
+        "zh": "周二~六11:30~15:00(L.O.14:30)、月~六18:00~22:00(L.O.21:30)／日祝·周一午市休",
+        "en": "Tue-Sat 11:30-15:00, Mon-Sat 18:00-22:00 / closed Sun/hol, Mon lunch",
+        "ko": "화~토 11:30~15:00(L.O.14:30), 월~토 18:00~22:00(L.O.21:30) / 일·공휴·월 런치 휴무"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "パンダ茶房by銀座清月堂",
+      "source": {
+        "ja": "10:00〜19:00（L.O.18:30）／不定休",
+        "zh": "10:00~19:00（L.O.18:30）／不定期休",
+        "en": "10:00-19:00 (L.O. 18:30) / irregular holidays",
+        "ko": "10:00~19:00 (L.O. 18:30) / 부정기 휴무"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "LASOLA Bhutan Restaurant",
+      "source": {
+        "ja": "月～土11:30～14:00／17:30～22:00（L.O.21:00）、日曜休・臨時休あり",
+        "zh": "周一至周六11:30–14:00／17:30–22:00（最后点单21:00），周日休，可能临时休息",
+        "en": "Mon–Sat 11:30–14:00 / 17:30–22:00 (last order 21:00); closed Sun, occasional closures",
+        "ko": "월~토 11:30~14:00 / 17:30~22:00(주문 마감 21:00), 일요일 휴무·임시 휴무 가능"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "アタゴール",
+      "source": {
+        "ja": "ランチ 11:30～13:30(L.O.)、ディナー 17:30～21:30(L.O.)／火曜定休",
+        "zh": "午餐 11:30～13:30（最后点单）、晚餐 17:30～21:30（最后点单）／周二休息",
+        "en": "Lunch 11:30–13:30 (L.O.), dinner 17:30–21:30 (L.O.) / Closed Tuesdays",
+        "ko": "런치 11:30~13:30(라스트 오더), 디너 17:30~21:30(라스트 오더) / 화요일 휴무"
+      },
+      "classification": "endpoint_requires_verification",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "Thai Food Dining Shangri-La（タイ フード ダイニング シャングリ・ラ）",
+      "source": {
+        "ja": "ランチ11:30～15:00、ディナー17:00～23:00(L.O.22:00)／年中無休",
+        "zh": "午餐11:30～15:00、晚餐17:00～23:00（最后点单22:00）／全年无休",
+        "en": "Lunch 11:30–15:00, dinner 17:00–23:00 (L.O. 22:00) / Open all year round",
+        "ko": "런치 11:30~15:00, 디너 17:00~23:00(라스트 오더 22:00) / 연중무휴"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "喫茶YOU",
+      "source": {
+        "ja": "11:00～20:00(L.O.)／年中無休(年末年始除く)",
+        "zh": "11:00～20:00（最后点单）／全年无休（年末年初除外）",
+        "en": "11:00–20:00 (L.O.) / Open all year round (except year-end and New Year)",
+        "ko": "11:00~20:00(라스트 오더) / 연중무휴(연말연시 제외)"
+      },
+      "classification": "endpoint_requires_verification",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "日比谷松本楼",
+      "source": {
+        "ja": "1階：ランチ11:00～14:00、ティータイム14:00～17:00、ディナー17:00～20:00（LO）。休館日は公式案内参照。",
+        "zh": "1楼：午餐11:00–14:00，下午茶14:00–17:00，晚餐17:00–20:00（最后点餐）；休馆日请查官网。",
+        "en": "1F: lunch 11:00–14:00, tea 14:00–17:00, dinner 17:00–20:00 (last order). Check official closure notices.",
+        "ko": "1층: 점심 11:00~14:00, 티타임 14:00~17:00, 저녁 17:00~20:00(LO). 휴관일 공식 안내 확인."
+      },
+      "classification": "endpoint_requires_verification",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "アキッチョ デシカ",
+      "source": {
+        "ja": "ランチ11:30～15:00(L.O.14:30)、ディナー17:00～22:00(L.O.21:00)／火曜定休",
+        "zh": "午餐11:30～15:00（最后点单14:30）、晚餐17:00～22:00（最后点单21:00）／周二休息",
+        "en": "Lunch 11:30–15:00 (L.O. 14:30), dinner 17:00–22:00 (L.O. 21:00) / Closed Tuesdays",
+        "ko": "런치 11:30~15:00(라스트 오더 14:30), 디너 17:00~22:00(라스트 오더 21:00) / 화요일 휴무"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "BEER VISTA BREWRY",
+      "source": {
+        "ja": "16:00～22:00(21:30L.O.)／不定休",
+        "zh": "16:00～22:00（21:30最后点单）／不定期休息",
+        "en": "16:00–22:00 (L.O. 21:30) / Irregular holidays",
+        "ko": "16:00~22:00(21:30 LO)／부정기 휴무"
+      },
+      "classification": "endpoint_requires_verification",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "築地玉寿司　晴海通り店",
+      "source": {
+        "ja": "11:00～15:00／17:00～22:00（温物LO21:00、寿司・刺身・飲物LO21:30）。年末年始を除き無休。土日祝のランチメニューは14:00まで。",
+        "zh": "11:00–15:00、17:00–22:00（热菜最后点餐21:00，寿司、刺身、饮料21:30）；年末年初除外全年营业，周末节假日午餐菜单至14:00。",
+        "en": "11:00–15:00 and 17:00–22:00 (last orders: hot dishes 21:00; sushi, sashimi and drinks 21:30). Closed over New Year; weekend/holiday lunch menu until 14:00.",
+        "ko": "11:00~15:00, 17:00~22:00(온요리 LO21:00, 스시·회·음료 LO21:30). 연말연시 제외 연중무휴. 주말·공휴일 점심 메뉴는 14:00까지."
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "きぼし食堂",
+      "source": {
+        "ja": "11:30〜22:30 LO\n定休日水曜",
+        "zh": "11:30～22:30 最后点单\n周三休息",
+        "en": "11:30–22:30 L.O.\nClosed Wed",
+        "ko": "11:30~22:30 LO\n수요일 휴무"
+      },
+      "classification": "endpoint_requires_verification",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "らーめん 桔梗と空",
+      "source": {
+        "ja": "（火～土）11:00〜21:00・（日）11:00〜16:00（LO.閉店15分前）（定休日月曜、第2・4火曜）",
+        "zh": "（周二至周六）11:00～21:00・（周日）11:00～16:00（闭店前15分钟最后点单）（周一、第2・4个周二休息）",
+        "en": "(Tue–Sat) 11:00–21:00 & (Sun) 11:00–16:00 (L.O. 15 min before closing) (Closed Mon & 2nd/4th Tue)",
+        "ko": "(화~토) 11:00~21:00·(일) 11:00~16:00(폐점 15분 전 LO)(월요일, 둘째·넷째 화요일 휴무)"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "AWAYA",
+      "source": {
+        "ja": "17:00～23:30（LO23:00）（定休日日曜）",
+        "zh": "17:00～23:30（最后点单23:00）（周日休息）",
+        "en": "17:00–23:30 (L.O. 23:00) (Closed Sun)",
+        "ko": "17:00~23:30(LO 23:00)(일요일 휴무)"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "株式会社伊藤鞄製作所・ショールーム＆カフェ「Regalo Felice」",
+      "source": {
+        "ja": "ショールーム 9:30～18:00 カフェ [ランチ] 11:00～14:00 [ティータイム]14:00～17:30 (ラストオーダー17:00)（定休日日曜、祝日、GW、夏期・冬期休業）",
+        "zh": "展厅9:30～18:00 咖啡[午餐]11:00～14:00 [下午茶]14:00～17:30（最后点单17:00）（周日、节假日、黄金周、夏季・冬季休业）",
+        "en": "Showroom 9:30–18:00 Café [lunch] 11:00–14:00 [tea time] 14:00–17:30 (last order 17:00) (Closed Sun, holidays, Golden Week & summer/winter breaks)",
+        "ko": "쇼룸 9:30~18:00 카페 [런치] 11:00~14:00 [티타임] 14:00~17:30(라스트 오더 17:00) (일요일·공휴일·골든위크·하계·동계 휴업)"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "茶匠 おくむら園",
+      "source": {
+        "ja": "10:30〜18:30／遊葉茶房10:30〜18:30（LO18:00）",
+        "zh": "10:30～18:30／游叶茶房10:30～18:30（最后点单18:00）",
+        "en": "10:30–18:30 / Yuha Tea Room 10:30–18:30 (L.O. 18:00)",
+        "ko": "10:30~18:30／유하 찻집 10:30~18:30(LO 18:00)"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "TAVETALINA",
+      "source": {
+        "ja": "11:30〜14:00(LO)／17:00〜22:00(LO21:30)",
+        "zh": "11:30〜14:00(LO)／17:00〜22:00(LO21:30)",
+        "en": "11:30〜14:00(LO)／17:00〜22:00(LO21:30)",
+        "ko": "11:30〜14:00(LO)／17:00〜22:00(LO21:30)"
+      },
+      "classification": "endpoint_requires_verification",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "ジャギ飯店",
+      "source": {
+        "ja": "16:30～23:30（料理LO22:15、ドリンクLO23:00）、金曜・土曜・祝前日16:30～24:00（料理ＬＯ22:45、ドリンクＬＯ23:30）",
+        "zh": "16:30～23:30（餐食最后点单22:15、饮品最后点单23:00）、周五六・节假日前日16:30～24:00（餐食最后点单22:45、饮品最后点单23:30）",
+        "en": "16:30–23:30 (food L.O. 22:15, drinks L.O. 23:00); Fri/Sat/day before holiday 16:30–24:00 (food L.O. 22:45, drinks L.O. 23:30)",
+        "ko": "16:30~23:30(푸드 LO 22:15, 드링크 LO 23:00), 금·토·공휴일 전날 16:30~24:00(푸드 LO 22:45, 드링크 LO 23:30)"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "寿司と炭火 大地",
+      "source": {
+        "ja": "16:00〜24:00（料理LO23:00、ドリンクLO23:30）、",
+        "zh": "16:00～24:00（餐食最后点单23:00、饮品最后点单23:30）",
+        "en": "16:00–24:00 (food L.O. 23:00, drinks L.O. 23:30)",
+        "ko": "16:00~24:00(푸드 LO 23:00, 드링크 LO 23:30)"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "千寿宿 玄",
+      "source": {
+        "ja": "17:00 ～ 22:00\nLO料理21:00、ドリンク21:30",
+        "zh": "17:00～22:00\n餐食最后点单21:00、饮品21:30",
+        "en": "17:00–22:00\nfood L.O. 21:00, drinks 21:30",
+        "ko": "17:00~22:00\n푸드 LO 21:00, 드링크 21:30"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "路地裏 久九",
+      "source": {
+        "ja": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）",
+        "zh": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）",
+        "en": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）",
+        "ko": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "市場食堂 さかなや",
+      "source": {
+        "ja": "昼11:30〜13:30（LO、売切次第終了）／夜17:00〜22:00（LO21:30）。土曜夜は17:00・19:20の2部制。木曜休、水曜不定休の場合あり。祝日等は要確認。",
+        "zh": "午餐11:30–13:30（最后点餐，售完即止），晚餐17:00–22:00（最后点餐21:30）；周六晚餐17:00、19:20两场；周四休，周三可能不定休，节假日请确认。",
+        "en": "Lunch 11:30–13:30 (last order; until sold out); dinner 17:00–22:00 (last order 21:30). Saturday dinner starts at 17:00 or 19:20. Closed Thursdays, some Wednesdays; confirm holiday hours.",
+        "ko": "점심 11:30~13:30(라스트 오더, 소진 시 종료), 저녁 17:00~22:00(라스트 오더 21:30). 토요일 저녁 17:00·19:20 2부제. 목요일 휴무, 수요일 부정기 휴무 가능, 공휴일 확인."
+      },
+      "classification": "endpoint_requires_verification",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "千住の永見",
+      "source": {
+        "ja": "15:00〜22:00（LO21:20）、日曜・祝日休（変更の場合あり）",
+        "zh": "15:00–22:00（最后点餐21:20），周日及节假日休（可能变动）",
+        "en": "15:00–22:00 (last order 21:20); closed Sundays and public holidays, subject to change.",
+        "ko": "15:00~22:00(라스트 오더 21:20), 일요일·공휴일 휴무(변동 가능)"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "わんぱく食堂",
+      "source": {
+        "ja": "11:00〜14:30(LO14:00)、17:00〜19:00(LO18:30) ※売り切れ次第終了。営業時間の変更はインスタグラムのストーリー参照",
+        "zh": "11:00～14:30（最后点单14:00）、17:00～19:00（最后点单18:30）※售罄即结束。营业时间变更详见Instagram动态",
+        "en": "11:00–14:30 (L.O. 14:00), 17:00–19:00 (L.O. 18:30) ※closes when sold out; changes announced on Instagram Stories",
+        "ko": "11:00~14:30(LO 14:00), 17:00~19:00(LO 18:30) ※매진 시 마감. 영업시간 변경은 인스타그램 스토리 참조"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "遊食家 楽",
+      "source": {
+        "ja": "11:00〜22:00(LO21:30)、火曜・木曜11:00〜15:00、17:00〜22:00(LO21:30)",
+        "zh": "11:00～22:00（最后点单21:30）、周二・周四11:00～15:00、17:00～22:00（最后点单21:30）",
+        "en": "11:00–22:00 (L.O. 21:30); Tue & Thu 11:00–15:00, 17:00–22:00 (L.O. 21:30)",
+        "ko": "11:00~22:00(LO 21:30), 화·목 11:00~15:00, 17:00~22:00(LO 21:30)"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "天ぷら立ち飲み 蓮",
+      "source": {
+        "ja": "15:00〜24:00\nフードLO23:00",
+        "zh": "15:00～24:00\n餐食最后点单23:00",
+        "en": "15:00–24:00\nfood L.O. 23:00",
+        "ko": "15:00~24:00\n푸드 LO 23:00"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "びあマ北千住",
+      "source": {
+        "ja": "月曜～土曜・祝前日14:00〜23:00（LO22:00）、日曜・祝日13:00〜22:00（LO21:00）※テイクアウトは閉店まで可",
+        "zh": "周一至周六・节假日前日14:00～23:00（最后点单22:00）、周日・节假日13:00～22:00（最后点单21:00）※外带可至闭店",
+        "en": "Mon–Sat & day before holiday 14:00–23:00 (L.O. 22:00), Sun/holidays 13:00–22:00 (L.O. 21:00) ※Takeout until closing",
+        "ko": "월~토·공휴일 전날 14:00~23:00(LO 22:00), 일·공휴일 13:00~22:00(LO 21:00) ※테이크아웃은 폐점까지 가능"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "Bar Brass",
+      "source": {
+        "ja": "18:00～翌2:00（L.O.翌1:30、2026年3月観光協会情報）。公式サイトは翌3:00まで・日曜休と記載、要確認",
+        "zh": "18:00–次日2:00（最后点单1:30，2026年3月观光协会资料）；官网另写至3:00及周日休，须确认",
+        "en": "18:00–02:00 (last order 01:30, March 2026 tourism association); official site lists 03:00 and Sunday closure; confirm",
+        "ko": "18:00~익일 2:00(주문 마감 1:30, 2026년 3월 관광협회 자료). 공식 사이트는 3:00 및 일요일 휴무로 안내, 확인 필요)"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "Bar Sora [宇宙]",
+      "source": {
+        "ja": "19:00～翌3:00\nLO翌2:30",
+        "zh": "19:00～次日3:00\n最后点单次日2:30",
+        "en": "19:00–3:00 a.m.\nL.O. 2:30 a.m.",
+        "ko": "19:00~다음 날 3:00\nLO 다음 날 2:30"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    },
+    {
+      "name": "ROCK BAR 7th-chord",
+      "source": {
+        "ja": "18:00〜翌2:00 （LO翌1:30)、金曜・土曜18:00〜翌4:00 (LO翌3:30)",
+        "zh": "18:00～次日2:00（最后点单次日1:30）、周五六18:00～次日4:00（最后点单次日3:30）",
+        "en": "18:00–2:00 a.m. (L.O. 1:30 a.m.); Fri–Sat 18:00–4:00 a.m. (L.O. 3:30 a.m.)",
+        "ko": "18:00~다음 날 2:00(LO 다음 날 1:30), 금·토 18:00~다음 날 4:00(LO 다음 날 3:30)"
+      },
+      "classification": "separate_order_note",
+      "status": "pending_official_verification"
+    }
+  ]
+}
