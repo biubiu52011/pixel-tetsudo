@@ -24,7 +24,7 @@
   }
 
   function formatShopHours(value) {
-    // 独立最后点单备注不展示；若时段终点本身为最后点单，保留限定词，避免误作闭店时间。
+    // 最后点单不展示；若时段终点为最后点单，仅保留开店时间及闭店未确认提示。
     var marker = /(?:\bL\.?O\.?(?![a-z])|ＬＯ|ラストオーダー|最后点[单餐]|last order|주문\s*마감|라스트\s*오더)/i;
     var hours = String(value);
     hours = hours.replace(/[（(]([^（）()]*)[）)]/g, function(full, inner) {
@@ -39,6 +39,11 @@
       if (!/\d{1,2}:\d{2}\s*[～〜~–-]/.test(line)) {
         var note = line.match(/閉店時刻は要確認|结束时间请确认|confirm closing time|폐점 시간 확인 필요/i);
         return note ? sep + note[0] : '';
+      }
+      var range = line.match(/^(\s*\d{1,2}:\d{2})\s*[～〜~–-]\s*\d{1,2}:\d{2}\s*(?:L\.?O\.?|ＬＯ|最后点[单餐]|ラストオーダー|last order|주문\s*마감|라스트\s*오더)\s*$/i);
+      if (range) {
+        var labels = {ja:'開店・閉店時刻未確認',zh:'开店，闭店时间未确认',en:'opens; closing time unconfirmed',ko:'개점·폐점 시간 미확인'};
+        return sep + range[1] + ' ' + (labels[C.state.lang] || labels.ja);
       }
       return full;
     });
