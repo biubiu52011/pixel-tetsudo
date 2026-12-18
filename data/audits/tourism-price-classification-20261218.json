@@ -545,7 +545,22 @@
     {
       "name": "Thai Food Dining Shangri-La（タイ フード ダイニング シャングリ・ラ）",
       "fee": "ランチ 1,000円前後 / ディナー 3,000円前後",
-      "category": "meal_budget_candidate"
+      "category": "meal_budget_candidate",
+      "averageSpendReview": {
+        "checkedOn": "2026-12-18",
+        "status": "budget_historical_listing_suspended",
+        "matchedAddress": "東京都渋谷区広尾5-8-12 HIROO FIVE 1F",
+        "budget": {
+          "general": "¥1,000–3,000 (Localplace listed average)",
+          "lunch": "¥1,000–1,999 (Tabelog past budget)",
+          "dinner": "¥3,000–3,999 (Tabelog past budget)"
+        },
+        "sources": [
+          "https://localplace.jp/t000338622/",
+          "https://tabelog.com/tokyo/A1307/A130703/13152415/dtlmenu/lunch/"
+        ],
+        "note": "Exact address matches but Tabelog 掲載保留. Treat budgets as historical until current operation verified. Do not presume closed."
+      }
     },
     {
       "name": "王子扇屋",
@@ -555,7 +570,22 @@
     {
       "name": "タイ屋台999(カオ・カオ・カオ)",
       "fee": "ランチ 1,000円前後／ディナー 3,000円〜",
-      "category": "meal_budget_candidate"
+      "category": "meal_budget_candidate",
+      "averageSpendReview": {
+        "checkedOn": "2026-12-18",
+        "status": "historical_budget_closed_branch",
+        "matchedAddress": "東京都中野区中野5-53-10 (repository address is only 中野五丁目)",
+        "budget": {
+          "lunch": "up to ¥999 (historical Tabelog)",
+          "dinner": "¥3,000–3,999 (historical Tabelog)",
+          "general": "¥3,000 (historical Nakanocchi average)"
+        },
+        "sources": [
+          "https://tabelog.com/tokyo/A1319/A131902/13172641/",
+          "https://nakanocchi.com/shop/999"
+        ],
+        "note": "The matching Nakano branch is CLOSED. Do not substitute budgets from newer Shinjuku, Hibiya, Ikebukuro or other branches; historical only, not a current public average."
+      }
     },
     {
       "name": "コートロッジ 中野店",
@@ -570,7 +600,19 @@
     {
       "name": "Le Chou （ル シュー）",
       "fee": "ランチ 2,000円前後／ディナー 4,000円前後",
-      "category": "meal_budget_candidate"
+      "category": "meal_budget_candidate",
+      "averageSpendReview": {
+        "checkedOn": "2026-12-18",
+        "status": "budget_historical_listing_suspended",
+        "matchedAddress": "千葉県浦安市北栄2-7-1-103",
+        "budget": {
+          "dinner": "¥4,000–4,999 (Tabelog review aggregation, unverified current status)"
+        },
+        "sources": [
+          "https://tabelog.com/chiba/A1202/A120203/12019648/"
+        ],
+        "note": "Tabelog 掲載保留; neither permanent closure nor current trade is confirmed. Do not publish historical average as current until reopening/operation is verified."
+      }
     },
     {
       "name": "BOULANGERIE Dudestin (ブーランジェリーデュデスタン)",
