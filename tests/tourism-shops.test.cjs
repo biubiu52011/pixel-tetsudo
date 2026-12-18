@@ -831,7 +831,9 @@ test('long mixed hours stay in one responsive fact rather than an unbroken detai
   assert.doesNotMatch(html, /dp-facts--long-hours/);
   assert.match(html, /月曜～土曜・祝前日/);
   assert.match(html, /日曜・祝日/);
-  assert.match(html, /テイクアウト/);
+  assert.doesNotMatch(html, /テイクアウト|※|LO22:00|LO21:00/);
+  assert.match(html, /14:00〜23:00/);
+  assert.match(html, /13:00〜22:00/);
 });
 
 test('未核验访问备注不展示，介绍卡仍完整', () => {
@@ -1556,7 +1558,7 @@ test('LUSH-COFFEE 三张用户 JPG 原始字节、商品一一映射及四语渲
   }
 });
 
-test('shop hours hide last order in four languages while retaining opening hours and sold-out notes', () => {
+test('商家四语营业时间只保留主时段，隐藏最后点单与括号备注', () => {
   for (const [lang,hours,note] of [
     ['ja','11:00～20:00（LO19:30、売切次第終了）','売切次第終了'],
     ['zh','11:00–20:00（最后点餐19:30，售完即止）','售完即止'],
@@ -1564,8 +1566,16 @@ test('shop hours hide last order in four languages while retaining opening hours
     ['ko','11:00~20:00(주문 마감 19:30, 소진 시 종료)','소진 시 종료']
   ]) {
     const html = renderShop({name:'Test',tags:['food'],hours},lang);
-    assert.ok(html.includes(note));
+    assert.ok(!html.includes(note));
     assert.doesNotMatch(html,/19:30/);
+    assert.match(html,/11:00/);
     assert.match(html,/20:00/);
+  }
+});
+
+ test('仅有最后点单时刻时不将其当作闭店时间', () => {
+  for (const [lang,hours] of [['ja','18:00～23:30（L.O.）'],['zh','18:00–23:30（最后点单）'],['en','18:00–23:30 (last order)'],['ko','18:00~23:30(주문 마감)']]) {
+    const html=renderShop({name:'Test',tags:['food'],hours},lang);
+    assert.match(html,/18:00～/); assert.doesNotMatch(html,/23:30|未確認|未确认|unconfirmed|미확인/);
   }
 });

@@ -113,14 +113,12 @@ test('第二批末尾备注：74项四语逐字拆行、字段结构及可见信
    assert.equal(entry.field==='hours'?ctx.spotHours:ctx.spotFee,expected,entry.name+' '+lang);
    // 店铺原有换行规则只替换周几前的枚举顿号，不改变文字或时段。
    let display=type==='shop'&&entry.field==='hours'?expected.replace(/、(?=(?:[月火水木金土日]曜|祝日|平日|休日))/g,'\n').replace(/(※)/g,'\n$1').trim():expected;
-   // Reviewed shop display policy hides last-order times, but retains closing-time uncertainty.
+   // 商家不显示最后点单或附加核验说明；已知时段和真实定休日保留。
    if(type==='shop'&&entry.field==='hours'&&entry.name==='レッドロック 本店'){
-    const notes={ja:'閉店時刻は要確認',zh:'结束时间请确认',en:'confirm closing time',ko:'폐점 시간 확인 필요'};
-    display=expected.split('\n')[0]+'\n'+notes[lang];
+    display=expected.split('\n')[0];
    }
    if(type==='shop'&&entry.field==='hours'&&entry.name==='きぼし食堂'){
-    const labels={ja:'開店・閉店時刻未確認',zh:'开店，闭店时间未确认',en:'opens; closing time unconfirmed',ko:'개점·폐점 시간 미확인'};
-    display='11:30 '+labels[lang]+'\n'+expected.split('\n')[1];
+    display='11:30～'+'\n'+expected.split('\n')[1];
    }
    if(type==='shop'&&entry.field==='hours'&&["食堂ソラノシタ","北千住fuji","千寿宿 玄","天ぷら立ち飲み 蓮","Bar Sora [宇宙]"].includes(entry.name)) display=expected.split('\n')[0].trim();
    const html=render(spot);
@@ -150,4 +148,11 @@ test('last-order audit: every reviewed shop hides ordering cutoffs in all four l
   }
  }
  assert.deepEqual(failures,[]);
+});
+
+ test('Bar Brass 四语营业时间采用店铺官网并保留旧来源审计',()=>{
+ const bar=find('Bar Brass'),audit=JSON.parse(read('data/audits/tourism-bar-brass-hours-20261218.json'));
+ assert.equal(bar.hours,audit.after.ja); assert.deepEqual(bar.hours_i18n,audit.after);
+ assert.match(audit.before.ja,/翌2:00/);
+ for(const lang of langs){const {C,render}=detailRenderers(lang).shop;const html=render(bar);const facts=html.match(/<div class="dp-facts[\s\S]*?(?=<div class="dp-access"|<\/header>)/)?.[0];assert.ok(facts?.includes(C.escapeHtml(audit.after[lang])),lang);assert.doesNotMatch(facts,/1:30|2:00|L\.O\.|観光協会|tourism association|要確認|须确认|confirm|확인 필요/);}
 });

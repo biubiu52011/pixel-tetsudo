@@ -69,7 +69,7 @@
 | --- | --- | --- |
 | 详情上下文、介绍、看点、指南、楼层、地图 | `js/tourism-core.js` / `TourismDetailCore` | 三类型共用；介绍转义后保留换行；沿用用户定位或手选当前车站，出口只取该站已核验且符合距离上限的出口 |
 | 景点正文组装 | `js/tourism-spot.js` | 基本信息（费用固定 `detail.info_fee`）、介绍、楼层、指南、地图 |
-| 活动、店铺组装 | `js/tourism-event.js`、`js/tourism-shop.js` | 保留各类型原有布局 |
+| 活动、店铺组装 | `js/tourism-event.js`、`js/tourism-shop.js` | 保留各类型原有布局；店铺 `formatShopHours` 隐藏 L.O.、括号及核验补充备注，仅点单截止时显示开店时刻加 `～` |
 | 店铺推荐商品和完整菜单 | `js/tourism-shop.js` / `buildRecommendationsCard` | 1–6 全量、7–12 页内展开、13+ 弹窗；四语不渲染通用核验提示或来源链接，图片、价格、内部来源及闭店/迁址警告保留 |
 | 共用及类型视觉 | `css/tourism-styles.css`、`css/tourism-{spot,event,shop}.css` | 类型样式限定于所属页面 |
 
@@ -81,7 +81,7 @@
 
 观光正文无外链契约见 `ENGINEERING.md` §6.1，适用于三类型及四语全部用户可见资料。
 独立商店街的费用采用 canonical 四语统一消费价格表述，特殊收费提醒保留于指南；范围与例外见 `ENGINEERING.md` §6.1。
-营业时间与费用的四语主值及补充说明均由 `TourismDetailCore.buildContext` 保留在原字段内；`css/tourism-styles.css` 的 `.info-value` 与既有 `css/tourism-shop.css` 的 `.dp-fact-value`/`.dp-fact-note` 使用 `white-space: pre-line`，三类控制器沿用转义与各自信息布局，不新增字段或模板。`tests/tourism-content-cleanup.test.cjs` 覆盖审计迁移、四语及三类型实际控制器正文。 `tests/tourism-formatting-helpers.cjs` 在历史审计回归中仅接受专项迁移清单的原文与可逆换行，不修改旧审计；对四语或范围冲突的暂缓项保留原值。
+营业时间与费用的四语主值及补充说明均由 `TourismDetailCore.buildContext` 保留在原字段内；`css/tourism-styles.css` 的 `.info-value` 与既有 `css/tourism-shop.css` 的 `.dp-fact-value`/`.dp-fact-note` 使用 `white-space: pre-line`，三类控制器沿用转义与各自信息布局，不新增字段或模板。店铺营业时间的可见备注按 §6.1 过滤；原字段仍保留完整证据，营业时间的主值和独立定休日不受该过滤影响。`tests/tourism-content-cleanup.test.cjs` 覆盖审计迁移、四语及三类型实际控制器正文。 `tests/tourism-formatting-helpers.cjs` 在历史审计回归中仅接受专项迁移清单的原文与可逆换行，不修改旧审计；对四语或范围冲突的暂缓项保留原值。
 `TourismDetailCore` 与各类型控制器负责不将内部来源元数据转换为可见网址或外部跳转；
 canonical 内容作者负责直接提供完整事实正文，图片只用站内图库。既有身份有依据的图片不因来源或许可记录待核自动撤引用；确有使用限制、错图、身份不明或损坏时继续隔离，待核记录不得伪装为授权。保留必要作者/许可及地图版权署名、
 站内链接、地图和当前车站机制。新增或修改观光资料时检查 canonical 正文与实际详情渲染，
