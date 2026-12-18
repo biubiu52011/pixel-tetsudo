@@ -126,9 +126,7 @@ test('play recommendations render with optional prices and without empty tips', 
   assert.match(html, /Free Game/);
   assert.match(html, /Zero-cost Pass/);
   assert.match(html, />0<\/div>/);
-  assert.match(html, /平均予算/);
-  assert.match(html, /予算情報なし/);
-  assert.match(html, /料金情報: 無料/);
+  assert.doesNotMatch(html, /平均予算|予算情報なし|料金情報: 無料/);
   assert.doesNotMatch(html, /訪問Tips|内容なし/);
   const priceFields = html.match(/class="dp-dish-price"/g) || [];
   assert.equal(priceFields.length, 2, 'short menus render each price once without an unnecessary modal');
@@ -931,17 +929,17 @@ test('店铺预算四语一致，单品价格与免费入场不冒充人均', ()
   ]) {
     const budget = renderShop(fixture,lang);
     assert.ok(budget.includes(label));
-    assert.ok(budget.includes(fixture.fee_i18n[lang]));
+    assert.ok(budget.includes('¥3,000～3,999'));
+    assert.ok(!budget.includes(fixture.fee_i18n[lang]));
     assert.ok(!budget.includes(unknown));
     assert.doesNotMatch(budget,/dp-fact-note/);
     const item = renderShop({name:'単品',tags:['food'],fee:'一品470円〜'},lang);
-    assert.ok(item.includes(label));
-    assert.ok(item.includes(unknown));
-    assert.match(item,/class="dp-fact-note"[^>]*>[^<]*一品470円〜/);
+    assert.ok(!item.includes(label));
+    assert.ok(!item.includes(unknown));
+    assert.doesNotMatch(item,/一品470円〜/);
   }
   const nagami = renderShop({name:'千住の永見',tags:['restaurant'],fee:'料理・飲み物は注文ごと。価格は店頭で確認。'});
-  assert.match(nagami,/予算情報なし/);
-  assert.match(nagami,/料理・飲み物は注文ごと。価格は店頭で確認。/);
+  assert.doesNotMatch(nagami,/予算情報なし|料理・飲み物は注文ごと。価格は店頭で確認。/);
 });
 
 test('长短营业时间使用同一移动布局规则', () => {

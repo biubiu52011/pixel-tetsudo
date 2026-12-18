@@ -46,12 +46,26 @@
       .replace(/(※)/g, '\n$1').trim();
   }
 
-  // 仅明确标为预算或人均的源数据可展示为平均预算。单品、入场等费用保持原文，作为价格说明。
-  function hasShopBudget(spot) {
-    return /(?:予算|人均|平均消费|평균\s*예산|average\s+(?:budget|spend))/i.test(String(spot.fee || ''))
-      && /\d/.test(String(spot.fee || '').normalize('NFKC'));
+  // 仅使用明确的人均预算；不将单品或附加费用推算为人均。
+  function formatShopBudget(spot) {
+    var raw = typeof spot.fee === 'object' ? spot.fee.ja : spot.fee;
+    raw = String(raw || '').normalize('NFKC');
+    if (!/予算|人均|平均消费|예산|per person|average\s+(?:budget|spend)/i.test(raw)) return '';
+    var lang = (C.state && C.state.lang) || 'ja';
+    var labels = {ja:['ランチ','ディナー'],zh:['午餐','晚餐'],en:['Lunch','Dinner'],ko:['점심','저녁']}[lang] || ['ランチ','ディナー'];
+    var parts = raw.split(/[／/;\n]/);
+    var result = [];
+    parts.forEach(function(part, i) {
+      if (i && !/昼|夜|ランチ|ディナー|午餐|晚餐|lunch|dinner|점심|저녁/i.test(part)) return;
+      var m = part.match(/(~\s*)?(\d[\d,]*)(?:\s*(?:円|日元|엔))?(?:\s*[-~〜–]\s*(\d[\d,]*))?\s*(?:円|日元|엔)?\s*(~)?/);
+      if (!m) return;
+      var money = function(n) { return Number(n.replace(/,/g,'')).toLocaleString('en-US'); };
+      var price = '¥' + (m[1] ? '～' : '') + money(m[2]) + (m[3] ? '～' + money(m[3]) : m[4] ? '～' : '');
+      var label = /昼|ランチ|午餐|lunch|점심/i.test(part) ? labels[0] : /夜|夕食|ディナー|晚餐|dinner|저녁/i.test(part) ? labels[1] : '';
+      result.push((label ? label + ' ' : '') + price);
+    });
+    return result.join('\n');
   }
-
 
   // 顶部仅展示原图，不叠加按钮、遮罩或点击图集交互。
   function buildHero(ctx) {
@@ -102,15 +116,11 @@
 
   function buildHeadCard(ctx) {
     var spot = ctx.spot;
-    var hasFacts = !!(ctx.spotHours || ctx.spotFee);
+    var budget = formatShopBudget(spot);
+    var hasFacts = !!(ctx.spotHours || budget);
     var facts = '';
     if (ctx.spotHours) facts += buildFact('hours', shopText('hours'), formatShopHours(ctx.spotHours), 'dp-fact--hours');
-    if (ctx.spotFee) {
-      var knownBudget = hasShopBudget(spot);
-      facts += buildFact('fee', shopText('budget'), knownBudget ? ctx.spotFee : shopText('budgetUnknown'),
-        'dp-fact--fee' + (knownBudget ? '' : ' dp-fact--budget-unknown'),
-        knownBudget ? '' : shopText('priceInfo') + ': ' + ctx.spotFee);
-    }
+    if (budget) facts += buildFact('fee', shopText('budget'), budget, 'dp-fact--fee');
 
     var info = '';
     info += '<div class="dp-access-row" data-tourism-distance-row'
@@ -137,7 +147,7 @@
       + (spot.businessStatus === 'reported_closed'
         ? '<span class="dp-shop-status">' + C.escapeHtml(C.t('detail.reported_closed')) + '</span>' : '')
       + '</div>' + buildShopTags(ctx)
-      + (hasFacts ? '<div class="dp-facts' + (ctx.spotHours && ctx.spotFee ? '' : ' dp-facts--single')
+      + (hasFacts ? '<div class="dp-facts' + (ctx.spotHours && budget ? '' : ' dp-facts--single')
         + '">' + facts + '</div>' : '')
       + (info ? '<div class="dp-access">' + info + '</div>' : '') + '</header>';
   }
