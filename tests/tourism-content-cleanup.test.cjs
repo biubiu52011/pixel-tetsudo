@@ -118,9 +118,16 @@ test('第二批末尾备注：74项四语逐字拆行、字段结构及可见信
     const notes={ja:'閉店時刻は要確認',zh:'结束时间请确认',en:'confirm closing time',ko:'폐점 시간 확인 필요'};
     display=expected.split('\n')[0]+'\n'+notes[lang];
    }
+   if(type==='shop'&&entry.field==='hours'&&entry.name==='きぼし食堂'){
+    const labels={ja:'開店・閉店時刻未確認',zh:'开店，闭店时间未确认',en:'opens; closing time unconfirmed',ko:'개점·폐점 시간 미확인'};
+    display='11:30 '+labels[lang]+'\n'+expected.split('\n')[1];
+   }
    const html=render(spot);
    const facts=type==='shop'?html.match(/<div class="dp-facts[\s\S]*?(?=<div class="dp-access"|<\/header>)/)?.[0]:html.match(/<div class="info-grid">[\s\S]*?(?=<\/div><\/div>)/)?.[0];
    assert.ok(facts?.includes(C.escapeHtml(display)),entry.name+' '+lang+' '+type+' 信息主值和说明须在同一基本信息区');
+   if(type==='shop'&&entry.field==='hours'&&['きぼし食堂','レッドロック 本店'].includes(entry.name)){
+    assert.doesNotMatch(facts, /\bL\.?O\.?(?![a-z])|ＬＯ|ラストオーダー|最后点[单餐]|last order|주문\s*마감|라스트\s*오더/i);
+   }
    counts[type]++;
   }
   assert.ok(counts.spot>0&&counts.shop>0);
