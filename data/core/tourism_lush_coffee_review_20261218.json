@@ -1,0 +1,234 @@
+{
+  "date": "2026-12-18",
+  "name": "LUSH-COFFEE Roaster Laboratory",
+  "base": "fe47d7cfce99d178a39528e783fa1b16420f3efc",
+  "action": "user_uploaded_recommendation_images_only",
+  "before": {
+    "name": "LUSH-COFFEE Roaster Laboratory",
+    "coord": [
+      35.7506,
+      139.80281
+    ],
+    "dist": "北千住駅西口から徒歩約4分",
+    "desc": "北千住の東ティモール産コーヒー専門店。店内で焙煎したコーヒーや豆の販売を行う。",
+    "tags": [
+      "all",
+      "cafe",
+      "food"
+    ],
+    "image": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+    "hours": "9:00～20:00（フードL.O.は公式サイト17:00、店舗掲載情報18:00。要確認）",
+    "name_i18n": {
+      "ja": "LUSH-COFFEE Roaster Laboratory",
+      "zh": "LUSH-COFFEE Roaster Laboratory",
+      "en": "LUSH-COFFEE",
+      "ko": "러시 커피"
+    },
+    "desc_i18n": {
+      "ja": "北千住の東ティモール産コーヒー専門店。店内で焙煎したコーヒーや豆の販売を行う。",
+      "zh": "北千住的东帝汶咖啡专门店，供应店内烘焙的咖啡并出售咖啡豆。",
+      "en": "East Timorese coffee specialist in Kitasenju, serving in-house roasted coffee and selling beans.",
+      "ko": "기타센주의 동티모르 커피 전문점으로 매장에서 볶은 커피를 제공하고 원두를 판매한다."
+    },
+    "hours_i18n": {
+      "ja": "9:00～20:00（フードL.O.は公式サイト17:00、店舗掲載情報18:00。要確認）",
+      "zh": "9:00–20:00（餐食最后点单：官网17:00、商家目录18:00，须确认）",
+      "en": "09:00–20:00; food last order 17:00 on official site, 18:00 on business listing; confirm",
+      "ko": "9:00~20:00(음식 주문 마감 공식 홈페이지 17:00, 매장 게시 정보 18:00, 확인 필요)"
+    },
+    "address": "東京都足立区千住3-33 園生ビル1F",
+    "menu": [
+      {
+        "item": "本日のコーヒー",
+        "price": "470円"
+      },
+      {
+        "item": "カフェラテ",
+        "price": "560円〜"
+      },
+      {
+        "item": "プリン",
+        "price": "630円"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "本日のコーヒー",
+        "zh": "今日咖啡",
+        "en": "Coffee of the day",
+        "ko": "오늘의 커피"
+      },
+      {
+        "ja": "カフェラテ",
+        "zh": "拿铁",
+        "en": "Cafe latte",
+        "ko": "카페라테"
+      },
+      {
+        "ja": "プリン",
+        "zh": "布丁",
+        "en": "Pudding",
+        "ko": "푸딩"
+      }
+    ],
+    "visitNotes": [
+      {
+        "text": "犬と一緒に過ごせる席も",
+        "i18n": {
+          "ja": "犬と一緒に過ごせる席も",
+          "zh": "有可带狗的座位",
+          "en": "Dog-friendly seating",
+          "ko": "반려견과 함께"
+        }
+      }
+    ]
+  },
+  "after": {
+    "name": "LUSH-COFFEE Roaster Laboratory",
+    "coord": [
+      35.7506,
+      139.80281
+    ],
+    "dist": "北千住駅西口から徒歩約4分",
+    "desc": "北千住の東ティモール産コーヒー専門店。店内で焙煎したコーヒーや豆の販売を行う。",
+    "tags": [
+      "all",
+      "cafe",
+      "food"
+    ],
+    "image": "../images/観光地/LUSH-COFFEE Roaster Laboratory.jpg",
+    "hours": "9:00～20:00（フードL.O.は公式サイト17:00、店舗掲載情報18:00。要確認）",
+    "name_i18n": {
+      "ja": "LUSH-COFFEE Roaster Laboratory",
+      "zh": "LUSH-COFFEE Roaster Laboratory",
+      "en": "LUSH-COFFEE",
+      "ko": "러시 커피"
+    },
+    "desc_i18n": {
+      "ja": "北千住の東ティモール産コーヒー専門店。店内で焙煎したコーヒーや豆の販売を行う。",
+      "zh": "北千住的东帝汶咖啡专门店，供应店内烘焙的咖啡并出售咖啡豆。",
+      "en": "East Timorese coffee specialist in Kitasenju, serving in-house roasted coffee and selling beans.",
+      "ko": "기타센주의 동티모르 커피 전문점으로 매장에서 볶은 커피를 제공하고 원두를 판매한다."
+    },
+    "hours_i18n": {
+      "ja": "9:00～20:00（フードL.O.は公式サイト17:00、店舗掲載情報18:00。要確認）",
+      "zh": "9:00–20:00（餐食最后点单：官网17:00、商家目录18:00，须确认）",
+      "en": "09:00–20:00; food last order 17:00 on official site, 18:00 on business listing; confirm",
+      "ko": "9:00~20:00(음식 주문 마감 공식 홈페이지 17:00, 매장 게시 정보 18:00, 확인 필요)"
+    },
+    "address": "東京都足立区千住3-33 園生ビル1F",
+    "menu": [
+      {
+        "item": "本日のコーヒー",
+        "price": "470円",
+        "img": "../images/料理/LUSH-COFFEE Roaster Laboratory_90_本日のコーヒー.jpg"
+      },
+      {
+        "item": "カフェラテ",
+        "price": "560円〜",
+        "img": "../images/料理/LUSH-COFFEE Roaster Laboratory_91_カフェラテ.jpg"
+      },
+      {
+        "item": "プリン",
+        "price": "630円",
+        "img": "../images/料理/LUSH-COFFEE Roaster Laboratory_92_プリン.jpg"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "本日のコーヒー",
+        "zh": "今日咖啡",
+        "en": "Coffee of the day",
+        "ko": "오늘의 커피"
+      },
+      {
+        "ja": "カフェラテ",
+        "zh": "拿铁",
+        "en": "Cafe latte",
+        "ko": "카페라테"
+      },
+      {
+        "ja": "プリン",
+        "zh": "布丁",
+        "en": "Pudding",
+        "ko": "푸딩"
+      }
+    ],
+    "visitNotes": [
+      {
+        "text": "犬と一緒に過ごせる席も",
+        "i18n": {
+          "ja": "犬と一緒に過ごせる席も",
+          "zh": "有可带狗的座位",
+          "en": "Dog-friendly seating",
+          "ko": "반려견과 함께"
+        }
+      }
+    ]
+  },
+  "notes": "仅入库用户提交的三张原始 JPG；目视核对杯身品牌标志及咖啡、拿铁、布丁主体。布丁图同时出现咖啡，仅对应布丁。价格、商品名称、四语、店铺介绍、营业及交通、坐标、主图、现有链接与访问备注均保留。用户明确要求入库；原始作者及第三方转载许可未独立核实，不将其视为已获授权。",
+  "uploadedImageIntake": {
+    "date": "2026-12-18",
+    "status": "uploaded_primary_mapped",
+    "source": "user_upload",
+    "reusePermission": "unverified",
+    "images": [
+      {
+        "original": "ChatGPT Image 2026年12月18日 03_43_52.jpg",
+        "path": "images/料理/LUSH-COFFEE Roaster Laboratory_90_本日のコーヒー.jpg",
+        "item": "本日のコーヒー",
+        "width": 640,
+        "height": 480,
+        "bytes": 32817,
+        "sha256": "017d07705263f2d978a0ef94b0c3aac113fbaeccf92dbb8fba80aa76a4ce86ed",
+        "gitBlobSha": "0caefa06806a210f41dba42f3ea48c34c34489d9",
+        "mappingStatus": "active_menu",
+        "menuItem": "本日のコーヒー"
+      },
+      {
+        "original": "ChatGPT Image 2026年12月18日 03_44_15.jpg",
+        "path": "images/料理/LUSH-COFFEE Roaster Laboratory_91_カフェラテ.jpg",
+        "item": "カフェラテ",
+        "width": 640,
+        "height": 480,
+        "bytes": 24222,
+        "sha256": "bb409fd52b890c853af59455ebeb1c00e4e46a407aaf1f0f29be2ba988b8a5bb",
+        "gitBlobSha": "fc36def1a964a58015c0d68af221359579881586",
+        "mappingStatus": "active_menu",
+        "menuItem": "カフェラテ"
+      },
+      {
+        "original": "ChatGPT Image 2026年12月18日 03_45_44.jpg",
+        "path": "images/料理/LUSH-COFFEE Roaster Laboratory_92_プリン.jpg",
+        "item": "プリン",
+        "width": 400,
+        "height": 400,
+        "bytes": 26352,
+        "sha256": "db3c9602fdd8920abf9a9187af4e74fa61cde3323414915b38c281e6ed4b4b68",
+        "gitBlobSha": "817478c6ee53835e4e2016a7d66b57069ba161e8",
+        "mappingStatus": "active_menu",
+        "menuItem": "プリン"
+      }
+    ],
+    "activeMappings": [
+      {
+        "item": "本日のコーヒー",
+        "img": "../images/料理/LUSH-COFFEE Roaster Laboratory_90_本日のコーヒー.jpg",
+        "source": "user_upload",
+        "sha256": "017d07705263f2d978a0ef94b0c3aac113fbaeccf92dbb8fba80aa76a4ce86ed"
+      },
+      {
+        "item": "カフェラテ",
+        "img": "../images/料理/LUSH-COFFEE Roaster Laboratory_91_カフェラテ.jpg",
+        "source": "user_upload",
+        "sha256": "bb409fd52b890c853af59455ebeb1c00e4e46a407aaf1f0f29be2ba988b8a5bb"
+      },
+      {
+        "item": "プリン",
+        "img": "../images/料理/LUSH-COFFEE Roaster Laboratory_92_プリン.jpg",
+        "source": "user_upload",
+        "sha256": "db3c9602fdd8920abf9a9187af4e74fa61cde3323414915b38c281e6ed4b4b68"
+      }
+    ]
+  }
+}

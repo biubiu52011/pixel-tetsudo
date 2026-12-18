@@ -12,6 +12,25 @@ const vm = require('node:vm');
 function source(file) {
   return fs.readFileSync(path.resolve(__dirname, '..', file), 'utf8');
 }
+// 只读取明确审核过的用户图片映射，不根据店名、文件名或图像存在自动恢复。
+function uploadedRecommendationMappings() {
+  const mappings = new Map();
+  for (const file of [
+    'data/core/tourism_kiki_kitasenju_review_20261217.json',
+    'data/core/tourism_lush_coffee_review_20261218.json',
+  ]) {
+    const review = JSON.parse(source(file));
+    for (const m of review.uploadedImageIntake.activeMappings) {
+      const key = JSON.stringify([review.name, m.item]);
+      assert.ok(!mappings.has(key), key + ' 图片映射重复');
+      assert.equal(m.source, 'user_upload');
+      const bytes = fs.readFileSync(path.resolve(__dirname, '..', m.img.replace(/^\.\.\//,'')));
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), m.sha256, key);
+      mappings.set(key, { ...m, name: review.name });
+    }
+  }
+  return mappings;
+}
 function execute(file, sandbox) {
   vm.runInNewContext(source(file), sandbox, { filename: file });
 }
@@ -203,8 +222,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   }
   const withdrawn = new Map(withdrawal.records.flatMap(r => r.items.map(m => [JSON.stringify([r.name,m.item]),m])));
   const foodTags = new Set(['food','drink','cafe','restaurant','sweets','bakery','bar']);
-  const intake = JSON.parse(source('data/core/tourism_kiki_kitasenju_review_20261217.json')).uploadedImageIntake;
-  const restored = new Map(intake.activeMappings.map(m=>[JSON.stringify(['KiKi北千住',m.item]),m]));
+  const restored = uploadedRecommendationMappings();
   for (const spot of merchants) {
     assert.ok(!Object.prototype.hasOwnProperty.call(spot, 'tips'), spot.name + ' keeps legacy tips');
     if (spot.visitNotes) {
@@ -1364,12 +1382,13 @@ test('きく鮨：四语介绍、官方营业时间、已核餐品和原图来�
 });
 
 
-test('withdrawn food media remains absent except explicitly restored KiKi photo', () => {
+test('历史餐饮撤图继续有效，仅允许明确审核的用户上传商品图', () => {
   const data = JSON.parse(source('data/core/tourism_data.json'));
   const review = JSON.parse(source('data/core/tourism_food_media_withdrawal_20261217.json'));
   const entries = [...data.spots,...(data.relocatedDetails || [])];
   assert.equal(review.records.length, review.totals.shops);
   assert.equal(review.records.flatMap(r=>r.items).length, review.totals.items);
+  const restored = uploadedRecommendationMappings();
   for (const r of review.records) {
     const spot = entries.find(s=>s.name===r.name);
     assert.ok(spot, r.name);
@@ -1387,11 +1406,12 @@ test('withdrawn food media remains absent except explicitly restored KiKi photo'
       }
       for (const field of Object.keys(m.removed)) assert.equal(matches[0][field], undefined, r.name + ' ' + field);
     }
-    if (r.name !== 'KiKi北千住') assert.ok(spot.menu.every(item => !item.img && !item.cover && !item.coverRole && !item.imageDisclosure && !item.imageGeneratedAt), r.name + ' 不得恢复已撤下的餐饮图片');
-    if(r.name==='KiKi北千住') {
-      const m=JSON.parse(source('data/core/tourism_kiki_kitasenju_review_20261217.json')).uploadedImageIntake.activeMappings[0];
-      assert.deepEqual(spot.menu.filter(x=>x.img).map(x=>[x.item,x.img]),[[m.item,m.img]]);
-      assert.equal((renderShop(spot).match(/class="dp-dish-img"/g)||[]).length,1);
+    const mappings = [...restored.values()].filter(m => m.name === r.name);
+    assert.ok(spot.menu.every(item => !item.cover && !item.coverRole && !item.imageDisclosure && !item.imageGeneratedAt), r.name + ' 不得恢复已撤下的餐饮图片字段');
+    assert.deepEqual(spot.menu.filter(x=>x.img).map(x=>[x.item,x.img]), mappings.map(m=>[m.item,m.img]), r.name);
+    if (mappings.length) {
+      assert.equal((renderShop(spot).match(/class="dp-dish-img"/g)||[]).length, mappings.length);
+      for (const m of mappings) assert.ok(renderShop(spot).includes(m.img), m.item);
     } else assert.doesNotMatch(renderShop(spot), /class="dp-dish-img"|class="dp-dish-photo-source"/, r.name);
   }
 });
@@ -1420,4 +1440,34 @@ test('喫茶 蔵四语两段介绍及最新营业信息和推荐证据', () => {
   assert.match(spot.hours,/16:30.*月・火休/);
   assert.ok(spot.menu.every(m=>m.sourceType==='secondary'&&!m.price&&!m.img&&!m.cover));
   assert.equal(spot.menu.length,spot.menu_i18n.length);
+});
+
+
+test('LUSH-COFFEE 三张用户 JPG 原始字节、商品一一映射及四语渲染', () => {
+  const review = JSON.parse(source('data/core/tourism_lush_coffee_review_20261218.json'));
+  const spot = JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name===review.name);
+  const intake = review.uploadedImageIntake;
+  assert.deepEqual(spot,review.after);
+  const withoutImages = JSON.parse(JSON.stringify(spot));
+  for (const m of withoutImages.menu) delete m.img;
+  assert.deepEqual(withoutImages,review.before, '仅变更图片字段，不改店铺事实');
+  assert.deepEqual(intake.activeMappings.map(m=>m.item), ['本日のコーヒー','カフェラテ','プリン']);
+  assert.equal(intake.images.length,3);
+  for (const m of intake.images) {
+    const bytes = fs.readFileSync(path.resolve(__dirname, '..', m.path));
+    assert.equal(bytes.length,m.bytes);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),m.sha256);
+    assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),m.gitBlobSha);
+    assert.equal(bytes.subarray(0,2).toString('hex'),'ffd8');
+    assert.equal(bytes.subarray(-2).toString('hex'),'ffd9');
+    assert.equal(spot.menu.find(x=>x.item===m.item).img, '../'+m.path);
+  }
+  for (const lang of ['ja','zh','en','ko']) {
+    const html = renderShop(spot,lang);
+    assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,3);
+    for (const m of intake.activeMappings) assert.ok(html.includes(m.img));
+    for (const m of spot.menu_i18n) assert.ok(html.includes(m[lang]));
+    assert.match(html,/情報未確認/); // 原先未核实的商品价格不能借图片变成官方证据。
+    assert.doesNotMatch(html,/dp-dish-photo-source/);
+  }
 });

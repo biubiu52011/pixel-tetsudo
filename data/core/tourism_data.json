@@ -47610,15 +47610,18 @@
       "menu": [
         {
           "item": "本日のコーヒー",
-          "price": "470円"
+          "price": "470円",
+          "img": "../images/料理/LUSH-COFFEE Roaster Laboratory_90_本日のコーヒー.jpg"
         },
         {
           "item": "カフェラテ",
-          "price": "560円〜"
+          "price": "560円〜",
+          "img": "../images/料理/LUSH-COFFEE Roaster Laboratory_91_カフェラテ.jpg"
         },
         {
           "item": "プリン",
-          "price": "630円"
+          "price": "630円",
+          "img": "../images/料理/LUSH-COFFEE Roaster Laboratory_92_プリン.jpg"
         }
       ],
       "menu_i18n": [

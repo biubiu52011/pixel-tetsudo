@@ -193,3 +193,5 @@ Edge、Pages、浏览器或设备状态。
 ### 推荐商品图片格式验证
 
 现役推荐商品 `menu.img` / `menu.cover` 及推荐商品图库仅允许小写 `.jpg` 与 `.png`；扩展名须匹配实际编码，不允许仅改后缀。其他观光主图及站点图标不受此限制。历史不合规素材保持原 Blob、移入不发布的审计归档，不得自动恢复。 `tests/tourism-tag-audit.test.cjs` 检查引用、图库扩展名及 JPG/PNG 文件签名；`tests/tourism-shops.test.cjs` 检查撤图证据、归档 Blob 与现役引用。格式清理记录：`data/core/tourism_recommendation_format_20261218.json`。
+
+餐饮推荐历史撤图规则继续有效。限用户明确指定且逐项核对的上传图片通过审核记录中的 `uploadedImageIntake.activeMappings` 按店铺 canonical 名称、商品名称、路径及 SHA256 精确匹配；`tests/tourism-shops.test.cjs` 共用映射审核，未列入的项目不得恢复历史撤图或复用封面。用户上传来源与第三方使用许可的核验状态分别记录，不视为官方商品价格证据。
