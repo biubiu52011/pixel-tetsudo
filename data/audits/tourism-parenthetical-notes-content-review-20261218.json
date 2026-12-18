@@ -1,0 +1,57 @@
+{
+  "baselineCommit": "e47b5acee63e77e8c6e46c852baa30293f5e9665",
+  "records": [
+    {
+      "name": "MEGAドン・キホーテ渋谷本店",
+      "field": "hours",
+      "reason": "generic disclaimer",
+      "before": {
+        "ja": "24時間営業\n臨時変更あり",
+        "zh": "24小时营业\n可能临时调整",
+        "en": "Open 24 hours\ntemporary changes possible",
+        "ko": "24시간 영업\n임시 변경 가능"
+      },
+      "after": {
+        "ja": "24時間営業",
+        "zh": "24小时营业",
+        "en": "Open 24 hours",
+        "ko": "24시간 영업"
+      }
+    },
+    {
+      "name": "豊洲市場",
+      "field": "fee",
+      "reason": "redundant shopping caveat",
+      "before": {
+        "ja": "見学無料\n店舗は別",
+        "zh": "参观免费\n店铺另计",
+        "en": "Viewing free\nshops separate",
+        "ko": "견학 무료\n점포 별도"
+      },
+      "after": {
+        "ja": "見学無料",
+        "zh": "参观免费",
+        "en": "Viewing free",
+        "ko": "견학 무료"
+      }
+    },
+    {
+      "name": "東京スカイツリー",
+      "field": "hours",
+      "reason": "official regular observation deck hours",
+      "before": {
+        "ja": "8:00～22:00\n施設により異なる",
+        "zh": "8:00～22:00\n各设施略有不同",
+        "en": "8:00～22:00\nvaries by facility",
+        "ko": "8:00～22:00\n시설별 상이"
+      },
+      "after": {
+        "ja": "平日 10:00～22:00\n土日祝 9:00～22:00\n最終入場 21:00",
+        "zh": "平日 10:00～22:00\n周末及节假日 9:00～22:00\n最晚入场 21:00",
+        "en": "Weekdays 10:00–22:00\nWeekends and holidays 9:00–22:00\nLast admission 21:00",
+        "ko": "평일 10:00～22:00\n주말·공휴일 9:00～22:00\n최종 입장 21:00"
+      },
+      "source": "https://www.tokyo-skytree.jp/datas/files/2026/11/27/774a56f9107092c2a3608734a725f7d40742c2b5.pdf"
+    }
+  ]
+}
