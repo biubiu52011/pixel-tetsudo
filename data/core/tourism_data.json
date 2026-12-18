@@ -18307,6 +18307,13 @@
     },
     {
       "name": "六義園",
+      "osmBoundaryWay": 249498496,
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/way/249498496",
+        "scope": "mapped garden perimeter; not a surveyed property boundary"
+      },
       "coord": [
         35.73306,
         139.74653
