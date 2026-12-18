@@ -202,7 +202,7 @@ test('素盞雄神社：代表点、官方参拜资料与七项四语看点', ()
   const data=JSON.parse(read('data/core/tourism_data.json'));
   const spot=data.spots.find(s=>s.name==='素盞雄神社');
   const review=JSON.parse(read('data/core/tourism_susanoo_review_20261216.json'));
-  assert.deepEqual(spot,{...review.after, ...{"fee":"参拝無料","fee_i18n":{"ja":"参拝無料","zh":"免费参拜","en":"Free worship","ko":"참배 무료"}}, hours:"6:00～17:00（祭礼時は変更あり）",hours_i18n:{"ja":"6:00～17:00（祭礼時は変更あり）","zh":"6:00–17:00（祭典期间可能调整）","en":"06:00–17:00 (may vary during festivals)","ko":"6:00~17:00(제례 시 변경 가능)"}});
+  assert.deepEqual(spot,{...review.after, ...{"fee":"参拝無料","fee_i18n":{"ja":"参拝無料","zh":"免费参拜","en":"Free worship","ko":"참배 무료"}}, hours:"6:00～17:00（祭礼時は変更あり）",hours_i18n:{"ja":"6:00～17:00（祭礼時は変更あり）","zh":"6:00–17:00（祭典期间可能调整）","en":"06:00–17:00 (may vary during festivals)","ko":"6:00~17:00(제례 시 변경 가능)"}, bestTime:'',bestTime_i18n:{ja:'',zh:'',en:'',ko:''}});
   assert.deepEqual(spot.coord,[35.737015,139.795654]);
   assert.match(spot.desc,/795年/);
   assert.match(spot.hours,/6:00～17:00/);
@@ -301,7 +301,7 @@ test('延命寺：首切地蔵正式显示、旧名称兼容及四语资料', ()
   const data = JSON.parse(read('data/core/tourism_data.json'));
   const spot = data.spots.find(s => s.name === '延命寺（首振地蔵）');
   const review = JSON.parse(read('data/core/tourism_enmeiji_review_20261216.json'));
-  assert.deepEqual(spot, {...review.after, hours:"境内自由（時間未確認）",hours_i18n:{"ja":"境内自由（時間未確認）","zh":"境内自由参拜（时间未确认）","en":"Grounds freely accessible; hours unconfirmed","ko":"경내 자유 참배(시간 미확인)"}});
+  assert.deepEqual(spot, {...review.after, hours:"境内自由（時間未確認）",hours_i18n:{"ja":"境内自由（時間未確認）","zh":"境内自由参拜（时间未确认）","en":"Grounds freely accessible; hours unconfirmed","ko":"경내 자유 참배(시간 미확인)"}, bestTime:'',bestTime_i18n:{ja:'',zh:'',en:'',ko:''}});
   assert.equal(spot.name_i18n.ja, '延命寺（首切地蔵）');
   assert.deepEqual(spot.coord, [35.73162, 139.79783]);
   assert.match(spot.imageSource, /Abasaa.*public domain/);
@@ -434,7 +434,7 @@ test('汐入公園：四语正式资料、开放及费用、园界内代表点�
   const data=JSON.parse(read('data/core/tourism_data.json'));
   const spot=data.spots.find(s=>s.name==='汐入公園');
   const audit=JSON.parse(read('data/core/tourism_shioiri_park_review_20261217.json'));
-  assert.deepEqual(spot,afterPhase2Formatting(afterFeeFormattingMigration(audit.after), 'hours'));
+  assert.deepEqual(spot,{...afterPhase2Formatting(afterFeeFormattingMigration(audit.after), 'hours'),bestTime:'春の桜シーズン',bestTime_i18n:{ja:'春の桜シーズン',zh:'春季赏樱',en:'Cherry blossom season in spring',ko:'봄 벚꽃 시즌'}});
   assert.deepEqual(spot.geometry,audit.before.geometry);
   assert.deepEqual(spot.geometrySource,audit.before.geometrySource);
   assert.equal(spot.image,audit.before.image);
