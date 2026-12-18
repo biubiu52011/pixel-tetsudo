@@ -117,10 +117,13 @@
   function buildHeadCard(ctx) {
     var spot = ctx.spot;
     var budget = formatShopBudget(spot);
-    var hasFacts = !!(ctx.spotHours || budget);
+    var rawFee = typeof spot.fee === 'object' ? spot.fee.ja : spot.fee;
+    var facilityFee = !budget && /入場料|入館料|入浴料|利用料|体験料|体験[^\n]*\d|レッスン[^\n]*\d|入店無料|入場無料|入館無料/.test(String(rawFee || '')) ? ctx.spotFee : '';
+    var price = budget || facilityFee;
+    var hasFacts = !!(ctx.spotHours || price);
     var facts = '';
     if (ctx.spotHours) facts += buildFact('hours', shopText('hours'), formatShopHours(ctx.spotHours), 'dp-fact--hours');
-    if (budget) facts += buildFact('fee', shopText('budget'), budget, 'dp-fact--fee');
+    if (price) facts += buildFact('fee', shopText(budget ? 'budget' : 'priceInfo'), price, 'dp-fact--fee');
 
     var info = '';
     info += '<div class="dp-access-row" data-tourism-distance-row'
@@ -147,7 +150,7 @@
       + (spot.businessStatus === 'reported_closed'
         ? '<span class="dp-shop-status">' + C.escapeHtml(C.t('detail.reported_closed')) + '</span>' : '')
       + '</div>' + buildShopTags(ctx)
-      + (hasFacts ? '<div class="dp-facts' + (ctx.spotHours && budget ? '' : ' dp-facts--single')
+      + (hasFacts ? '<div class="dp-facts' + (ctx.spotHours && price ? '' : ' dp-facts--single')
         + '">' + facts + '</div>' : '')
       + (info ? '<div class="dp-access">' + info + '</div>' : '') + '</header>';
   }
