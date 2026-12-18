@@ -368,7 +368,10 @@
     container.innerHTML = '<div class="article-content article-content--' + type + '">' + html + '</div>';
     if (window.SiteAutoTranslate) window.SiteAutoTranslate.scan(container);
     var mapEl = document.getElementById('tourismMap');
-    if (mapEl) mapEl._tdGeometry = ctx.mapGeometry;
+    if (mapEl) {
+      mapEl._tdGeometry = ctx.mapGeometry;
+      mapEl._tdOsmBoundaryWay = ctx.spot && ctx.spot.osmBoundaryWay;
+    }
     if (ctx.mapLat !== null && ctx.mapLng !== null) observeMap(ctx.mapLat, ctx.mapLng, ctx.spotName);
     if (document.title) document.title = pageTitle(ctx.spotName, ctx.dist.stationName);
   }
@@ -789,7 +792,67 @@
         _tdShowMapError(mapEl);
       }
     }
-    _tdEnsureMapLibs(tryInit, _tdUseLeafletOnly());
+    // An explicit OSM garden way is a boundary source, not a guessed radius.
+    // Load only for an opened map, then hand the validated Polygon to the existing renderers.
+    var wayId = mapEl._tdOsmBoundaryWay;
+    var needsBoundary = Number.isSafeInteger(wayId) && wayId > 0 && !mapEl._tdGeometry;
+    var libsReady = false, boundaryReady = !needsBoundary;
+    function finish() {
+      if (libsReady && boundaryReady && document.getElementById('tourismMap') === mapEl) tryInit();
+    }
+    _tdEnsureMapLibs(function () { libsReady = true; finish(); }, _tdUseLeafletOnly());
+    if (needsBoundary) {
+      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, 8000);
+      fetch('https://api.openstreetmap.org/api/0.6/way/' + wayId + '/full', {
+        signal: controller ? controller.signal : undefined,
+        credentials: 'omit',
+        mode: 'cors'
+      }).then(function (response) {
+        if (!response.ok) throw new Error('OSM boundary HTTP ' + response.status);
+        return response.text();
+      }).then(function (xmlText) {
+        var xml = new DOMParser().parseFromString(xmlText, 'application/xml');
+        if (xml.getElementsByTagName('parsererror').length) throw new Error('Invalid OSM XML');
+        var ways = xml.getElementsByTagName('way'), way = null;
+        for (var i = 0; i < ways.length; i++) {
+          if (ways[i].getAttribute('id') === String(wayId)) { way = ways[i]; break; }
+        }
+        if (!way) throw new Error('OSM way not found');
+        var nodeMap = Object.create(null), nodes = xml.getElementsByTagName('node');
+        for (var ni = 0; ni < nodes.length; ni++) {
+          var node = nodes[ni];
+          nodeMap[node.getAttribute('id')] = [
+            Number(node.getAttribute('lon')), Number(node.getAttribute('lat'))
+          ];
+        }
+        var refs = way.getElementsByTagName('nd');
+        if (refs.length < 4 || refs.length > 10000) throw new Error('OSM boundary size invalid');
+        var ring = [], minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
+        for (var ri = 0; ri < refs.length; ri++) {
+          var point = nodeMap[refs[ri].getAttribute('ref')];
+          if (!point || !Number.isFinite(point[0]) || !Number.isFinite(point[1])
+              || point[0] < 139.73 || point[0] > 139.76
+              || point[1] < 35.72 || point[1] > 35.75) throw new Error('OSM boundary coordinate invalid');
+          ring.push(point);
+          minLon = Math.min(minLon, point[0]); maxLon = Math.max(maxLon, point[0]);
+          minLat = Math.min(minLat, point[1]); maxLat = Math.max(maxLat, point[1]);
+        }
+        if (refs[0].getAttribute('ref') !== refs[refs.length - 1].getAttribute('ref')
+            || maxLon - minLon < 0.0005 || maxLat - minLat < 0.0005
+            || maxLon - minLon > 0.03 || maxLat - minLat > 0.03)
+          throw new Error('OSM boundary is not a valid garden ring');
+        var geometry = getDetailGeometry({ geometry: { type: 'Polygon', coordinates: [ring] } });
+        if (!geometry) throw new Error('OSM boundary GeoJSON invalid');
+        mapEl._tdGeometry = geometry;
+      }).catch(function (error) {
+        console.warn('[TourismMap] OSM boundary unavailable; retaining point fallback:', error);
+      }).then(function () {
+        clearTimeout(timer);
+        boundaryReady = true;
+        finish();
+      });
+    }
   }
 
   function _initMapMaplibre(mapEl, lat, lng, name) {
