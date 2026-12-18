@@ -25,8 +25,14 @@
 
   function formatShopHours(value) {
     // 最后点单不展示；若时段终点为最后点单，仅保留开店时间及闭店未确认提示。
-    var marker = /(?:\bL\.?O\.?(?![a-z])|ＬＯ|ラストオーダー|最后点[单餐]|last order|주문\s*마감|라스트\s*오더)/i;
+    var marker = /(?:L\.?O\.?(?![a-z])|ＬＯ|ラストオーダー|最后点[单餐]|停止点单|last orders?|주문\s*마감|라스트\s*오더|마지막\s*주문)/i;
+    var labels = {ja:'開店・閉店時刻未確認',zh:'开店，闭店时间未确认',en:'opens; closing time unconfirmed',ko:'개점·폐점 시간 미확인'};
+    var label = labels[(C.state && C.state.lang) || 'ja'] || labels.ja;
     var hours = String(value);
+    // A bare cutoff qualifier belongs to the range endpoint, not a separate closing time.
+    hours = hours.replace(/(\d{1,2}:\d{2})\s*[～〜~–-]\s*\d{1,2}:\d{2}\s*(?:[（(]\s*(?:L\.?O\.?|ＬＯ|ラストオーダー|最后点[单餐]|last orders?|주문\s*마감|라스트\s*오더|마지막\s*주문)\s*[）)]|(?:L\.?O\.?|ＬＯ|最后点[单餐]|last orders?)\s*(?=\n|$))/gi, function(full, start) {
+      return start + ' ' + label;
+    });
     hours = hours.replace(/[（(]([^（）()]*)[）)]/g, function(full, inner) {
       if (!marker.test(inner)) return full;
       var keep = inner.split(/[、，,；;]/).filter(function(part) {
