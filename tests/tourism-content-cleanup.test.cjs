@@ -71,7 +71,7 @@ test('括号范围与费用补充说明：68项四语迁移及三类型真实控
     assert.equal(source[lang].replace(/\s*[（(]/,'\n').replace(/[）)]$/,''),newText,spot.name+' '+lang);
    }
    const type=renderers.spot.C.getSpotType(spot),{C,render}=renderers[type];counts[type]++;
-   if(type==='shop'&&entry.field==='hours'&&entry.name==='食堂ソラノシタ') display='11:00~21:00';
+   if(type==='shop'&&entry.field==='hours'&&["食堂ソラノシタ","北千住fuji","千寿宿 玄","天ぷら立ち飲み 蓮","Bar Sora [宇宙]"].includes(entry.name)) display=expected.split('\n')[0].trim();
    const html=render(spot);
    const facts=type==='shop'?html.match(/<div class="dp-facts[\s\S]*?(?=<div class="dp-access"|<\/header>)/)?.[0]:html.match(/<div class="info-grid">[\s\S]*?(?=<\/div><\/div>)/)?.[0];
    assert.ok(facts?.includes(C.escapeHtml(newText)),spot.name+' '+lang+' '+type+' 信息主值和说明须在同一基本信息区');
@@ -126,7 +126,7 @@ test('第二批末尾备注：74项四语逐字拆行、字段结构及可见信
    const html=render(spot);
    const facts=type==='shop'?html.match(/<div class="dp-facts[\s\S]*?(?=<div class="dp-access"|<\/header>)/)?.[0]:html.match(/<div class="info-grid">[\s\S]*?(?=<\/div><\/div>)/)?.[0];
    assert.ok(facts?.includes(C.escapeHtml(display)),entry.name+' '+lang+' '+type+' 信息主值和说明须在同一基本信息区');
-   if(type==='shop'&&entry.field==='hours'&&['きぼし食堂','レッドロック 本店','食堂ソラノシタ'].includes(entry.name)){
+   if(type==='shop'&&entry.field==='hours'&&["きぼし食堂","レッドロック 本店","食堂ソラノシタ","北千住fuji","千寿宿 玄","天ぷら立ち飲み 蓮","Bar Sora [宇宙]"].includes(entry.name)){
     assert.doesNotMatch(facts, /\bL\.?O\.?(?![a-z])|ＬＯ|ラストオーダー|最后点[单餐]|last order|주문\s*마감|라스트\s*오더/i);
    }
    counts[type]++;
