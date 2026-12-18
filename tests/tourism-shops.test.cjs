@@ -811,7 +811,7 @@ test('overview elevates hours and price, keeps transit update hooks, and avoids 
   });
   assert.match(html, /class="dp-facts/);
   assert.match(html, /class="dp-fact dp-fact--hours/);
-  assert.match(html, /class="dp-fact dp-fact--fee/);
+  assert.doesNotMatch(html, /class="dp-fact dp-fact--fee/);
   assert.match(html, /data-tourism-distance-row/);
   assert.match(html, /data-tourism-distance/);
   assert.match(html, /<img class="dp-hero-img" src="..\/images\/観光地\/千住の永見\.jpg"/);
@@ -819,14 +819,14 @@ test('overview elevates hours and price, keeps transit update hooks, and avoids 
   assert.match(html, /class="dp-tags-toggle" aria-expanded="false"/);
   assert.match(html, /dp-tag-extra/);
   assert.doesNotMatch(html, /class="tag-badge food|class="tag-badge shop/);
-  assert.equal((html.match(/class="dp-fact-label"/g) || []).length, 2);
+  assert.equal((html.match(/class="dp-fact-label"/g) || []).length, 1);
 });
 
 test('long mixed hours stay in one responsive fact rather than an unbroken details line', () => {
   const html = renderShop({name:'びあマ北千住',tags:['food','drink'],hours:
     '月曜～土曜・祝前日14:00〜23:00（LO22:00）、日曜・祝日13:00〜22:00（LO21:00）※テイクアウトは閉店まで可'
   });
-  assert.match(html, /class="dp-facts"/);
+  assert.match(html, /class="dp-facts dp-facts--single"/);
   assert.doesNotMatch(html, /dp-facts--long-hours/);
   assert.match(html, /月曜～土曜・祝前日/);
   assert.match(html, /日曜・祝日/);
@@ -894,6 +894,45 @@ test('merchant visit time is distinct from opening hours and from a season label
     const absent=renderShop({...fixture,bestTime:undefined,bestTime_i18n:undefined},lang);assert.ok(!absent.includes(label));
   }
 });
+const approvedShopBudgets = {
+  "LUSH-COFFEE Roaster Laboratory": {
+    "fee": "予算～999円",
+    "fee_i18n": {
+      "ja": "予算～999円",
+      "zh": "人均999日元以内",
+      "en": "Budget up to ¥999",
+      "ko": "예산 999엔 이하"
+    }
+  },
+  "びあマ北千住": {
+    "fee": "昼予算1,000～1,999円／夜予算2,000～2,999円",
+    "fee_i18n": {
+      "ja": "昼予算1,000～1,999円／夜予算2,000～2,999円",
+      "zh": "午餐人均1,000～1,999日元／晚餐人均2,000～2,999日元",
+      "en": "Lunch budget ¥1,000–1,999 / Dinner budget ¥2,000–2,999",
+      "ko": "점심 예산 1,000~1,999엔／저녁 예산 2,000~2,999엔"
+    }
+  },
+  "Bar Brass": {
+    "fee": "夜予算3,000～3,999円",
+    "fee_i18n": {
+      "ja": "夜予算3,000～3,999円",
+      "zh": "晚间人均3,000～3,999日元",
+      "en": "Dinner budget ¥3,000–3,999",
+      "ko": "저녁 예산 3,000~3,999엔"
+    }
+  },
+  "ROCK BAR 7th-chord": {
+    "fee": "夜予算2,000～2,999円",
+    "fee_i18n": {
+      "ja": "夜予算2,000～2,999円",
+      "zh": "晚间人均2,000～2,999日元",
+      "en": "Dinner budget ¥2,000–2,999",
+      "ko": "저녁 예산 2,000~2,999엔"
+    }
+  }
+};
+
 test('batch 02 removes generic time and duplicate prices from source while retaining evidence',()=>{
  const data=JSON.parse(source('data/core/tourism_data.json'));
  const audit=JSON.parse(source('data/core/tourism_content_cleanup_batch02.json'));
@@ -904,7 +943,7 @@ test('batch 02 removes generic time and duplicate prices from source while retai
  const brandReview=JSON.parse(source('data/core/tourism_brand_review_ch01.json')).records;
  for(const r of brandReview) if(r.action==='replace'||r.action==='retire') retired.add(r.name);
  for(const r of JSON.parse(source('data/core/tourism_red_rock_review_20261215.json')).records){assert.equal(r.before.name,r.name);assert.equal(r.after.name,r.currentName);assert.ok(data.spots.some(s=>s.name===r.currentName));assert.ok(!data.spots.some(s=>s.name===r.name));retired.add(r.name);}
- for(const c of audit.changes){assert.ok(c.previous);assert.ok(c.previous_i18n);const moved=['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).find(r=>r.name===c.name);const brandMove=brandReview.find(r=>r.name===c.name&&r.before&&r.after&&r.action!=='replace');const x=data.spots.find(s=>s.name===(brandMove?brandMove.after.name:moved?moved.currentName:c.name));if(moved && !moved.currentName){assert.equal(x,undefined,c.name);continue;}if(removed.has(c.name)||retired.has(c.name)){assert.equal(x,undefined,c.name);continue;}assert.ok(x,c.name);assert.equal(x[c.field],undefined,c.name);assert.equal(x[c.field+'_i18n'],undefined,c.name);assert.ok(x.hours,c.name);}
+ for(const c of audit.changes){assert.ok(c.previous);assert.ok(c.previous_i18n);const moved=['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).find(r=>r.name===c.name);const brandMove=brandReview.find(r=>r.name===c.name&&r.before&&r.after&&r.action!=='replace');const x=data.spots.find(s=>s.name===(brandMove?brandMove.after.name:moved?moved.currentName:c.name));if(moved && !moved.currentName){assert.equal(x,undefined,c.name);continue;}if(removed.has(c.name)||retired.has(c.name)){assert.equal(x,undefined,c.name);continue;}assert.ok(x,c.name);if(c.field==='fee' && approvedShopBudgets[c.name]) { assert.equal(x.fee,approvedShopBudgets[c.name].fee,c.name); assert.deepEqual(x.fee_i18n,approvedShopBudgets[c.name].fee_i18n,c.name); } else { assert.equal(x[c.field],undefined,c.name);assert.equal(x[c.field+'_i18n'],undefined,c.name); }assert.ok(x.hours,c.name);}
  const x=data.spots.find(s=>s.name==='LUSH-COFFEE Roaster Laboratory');assert.ok(x.menu.some(m=>m.item==='カフェラテ'&&m.price==='560円〜'));assert.ok(x.menu.some(m=>m.item==='プリン'&&m.price==='630円'));
 });
 
@@ -1473,6 +1512,7 @@ test('LUSH-COFFEE 三张用户 JPG 原始字节、商品一一映射及四语渲
   const expected = JSON.parse(JSON.stringify(review.after));
   expected.desc = expected.desc_i18n.ja = '北千住の宿場町通りにある、東ティモール産のコーヒーに特化した自家焙煎カフェ。現地の生産者と連携し、集落ごとに異なる豆の個性や焙煎による風味の違いを楽しめる。ハンドドリップコーヒーや自家製プリンのほか、コーヒー豆の販売も行っており、千住散策の休憩にもおすすめ。';
   expected.desc_i18n.zh = '位于北千住宿场町通的东帝汶精品咖啡专门店，与当地咖啡种植者合作，采用店内自家烘焙工艺，呈现不同村落产区与烘焙程度带来的独特风味。店内提供手冲咖啡、自制布丁及咖啡豆零售，适合在千住街区漫步途中休憩。';
+  Object.assign(expected, approvedShopBudgets[review.name]);
   assert.deepEqual(spot,expected);
   const withoutImages = JSON.parse(JSON.stringify(review.after));
   for (const m of withoutImages.menu) delete m.img;
