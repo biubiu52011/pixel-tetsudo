@@ -877,7 +877,7 @@ test('identity review retains only current visitor destinations',()=>{
 test('batch05 current venue identities and access',()=>{
  const audit=JSON.parse(read('data/core/tourism_identity_review_batch05.json'));
  for(const r of audit.records){assert.ok(r.sources.length);assert.ok(!data.spots.some(s=>s.name===r.name));assert.ok(data.spots.some(s=>s.name===r.currentName));}
- const bird=find('鳥のいるカフェ 千駄木店');assert.equal(bird.address,'東京都文京区千駄木3-42-16 1F');assert.ok(!bird.tags.includes('food'));assert.match(bird.fee,/2,200/);assert.equal(bird.image,undefined);
+ const bird=find('鳥のいるカフェ 千駄木店');assert.equal(bird.address,'東京都文京区千駄木3-42-16 1F');assert.ok(!bird.tags.includes('food'));assert.match(bird.fee,/2,200/);assert.equal(bird.image,"../images/観光地/鳥のいるカフェ 千駄木店.jpg");
  const ramen=find('戯拉戯拉 西船橋本店');assert.equal(ramen.address,'千葉県船橋市西船5-3-10');assert.equal(ramen.menu,undefined);assert.equal(ramen.image,undefined);
 });
 
@@ -1068,7 +1068,7 @@ test('既有身份有依据的图片不因许可记录待核自动撤图', () =>
     assert.equal(find(r.name).image,r.path,r.name);
     assert.ok(fs.existsSync(path.resolve(__dirname,'..',r.path.replace(/^\.\.\//,''))),r.path);
   }
-  for(const name of ['千住桜堤','味覚庵','荒川区立 瑞光公園']) assert.ok(!find(name).image,name);
+  for(const name of ['味覚庵']) assert.ok(!find(name).image,name);
 });
 
 
@@ -1132,4 +1132,30 @@ test('五处用户封面对应现役名称、原始审核及历史隔离图', ()
     }
   }
   assert.ok(find('小石川後楽園').image);
+});
+
+
+test('第二批五处已确认授权主图精确归属、JPEG 原始字节及隔离旧图',()=>{
+  const review=JSON.parse(read('data/audits/tourism-cover-image-intake-batch2-20261218.json'));
+  const crypto=require('node:crypto');
+  assert.equal(review.records.length,5);
+  assert.equal(new Set(review.records.map(r=>r.name)).size,5);
+  for(const r of review.records){
+    const s=find(r.name);assert.equal(s.image,r.imageReference);assert.equal(s.imageSource,r.imageSource);
+    assert.equal(r.rightsStatus,'public_website_use_confirmed_by_user');
+    assert.match(r.sourcePage,/^https:\/\//);assert.match(r.sourceImageUrl,/^https:\/\//);
+    assert.ok(r.identityReview);assert.ok(r.sourcePublisher);
+    const bytes=fs.readFileSync(path.resolve(__dirname,'..',r.targetPath));
+    assert.equal(bytes.length,r.bytes);assert.equal(bytes.subarray(0,2).toString('hex'),'ffd8');assert.equal(bytes.subarray(-2).toString('hex'),'ffd9');
+    assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),r.sha256);
+    assert.equal(crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),r.gitBlobSha);
+    for(const old of r.historicalImages){
+      const original=fs.readFileSync(path.resolve(__dirname,'..',old.path));
+      assert.equal(crypto.createHash('sha256').update(original).digest('hex'),old.sha256);
+      assert.equal(crypto.createHash('sha1').update('blob '+original.length+'\0').update(original).digest('hex'),old.gitBlobSha);
+      if(r.restoreExisting){assert.equal(r.gitBlobSha,old.gitBlobSha);assert.equal(s.image,'../'+old.path);assert.equal(r.sourceVerification,'publisher_page_og_image_byte_identical_to_historical_file');}
+      else assert.notEqual(s.image,'../'+old.path);
+    }
+  }
+  assert.equal(find('千住桜堤').name_i18n.ja,'千住隅田川テラス');
 });

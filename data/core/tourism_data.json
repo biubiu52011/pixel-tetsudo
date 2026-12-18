@@ -4365,7 +4365,9 @@
         "officialReference": "https://www.city.arakawa.tokyo.jp/a043/shisetsuannai/koukyoushisetsu/kouenyuuen002.html",
         "osmAreaM2": 1148,
         "officialReferenceAreaM2": 1091.84
-      }
+      },
+      "image": "../images/観光地/荒川区立 瑞光公園.jpeg",
+      "imageSource": "荒川探訪 by ara!kawa; https://arakawa.news/kouensomurie_banngaihen/ ; public website use confirmed by user (2026-12-18)."
     },
     {
       "name": "浄閑寺（投込寺）",
@@ -4683,7 +4685,9 @@
         "reviewStatus": "mapped-reference",
         "mappedLengthM": 414,
         "officialLengthM": 400
-      }
+      },
+      "image": "../images/観光地/千住桜堤.jpeg",
+      "imageSource": "ポンテグランデTOKYO; https://www.pontegrande.jp/archives/190 ; public website use confirmed by user (2026-12-18)."
     },
     {
       "name": "尾花（Obana）うなぎ料理",
@@ -24555,7 +24559,9 @@
         "en": "Goods at own cost",
         "ko": "상품 실비"
       },
-      "address": "埼玉県和光市本町3-13"
+      "address": "埼玉県和光市本町3-13",
+      "image": "../images/観光地/山古志本舗 和光本店.jpg",
+      "imageSource": "山古志本舗 和光本店; https://www.yamakoshihonpo.com/wako.html ; public website use confirmed by user (2026-12-18)."
     },
     {
       "name": "Noe Cafe gallery",
@@ -28822,7 +28828,9 @@
             "ko": "기본 1시간제이며 혼잡하지 않으면 무료 연장 가능. 초등학생 이하 어린이만 입장할 수 없음."
           }
         }
-      ]
+      ],
+      "image": "../images/観光地/鳥のいるカフェ 千駄木店.jpg",
+      "imageSource": "鳥のいるカフェ 官方博客; https://ameblo.jp/toricafeasakusa/entry-12644928935.html ; public website use confirmed by user (2026-12-18)."
     },
     {
       "name": "ニホニウム通り",
@@ -39482,7 +39490,9 @@
             "ko": "2026년 12월 17일 확인 기준 초보자 체험회 평일 무료 안내가 있으며 예약 시 일정과 적용 조건을 확인한다."
           }
         }
-      ]
+      ],
+      "image": "../images/観光地/スケボーパーク＆スケボースクール「RAMP ZERO」.jpg",
+      "imageSource": "Tokyo Metro / Find my Tokyo.; https://findmy.tokyo/challenge/646 ; public website use confirmed by user (2026-12-18)."
     },
     {
       "name": "クロサワ楽器 お茶の水駅前店",

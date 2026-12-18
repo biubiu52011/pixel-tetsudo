@@ -383,7 +383,7 @@ test('千住隅田川テラス纠正未核实桜堤身份并保留旧路由键',
  const spot=data.spots.find(s=>s.name==='千住桜堤');
  assert.ok(spot);assert.equal(spot.name_i18n.ja,'千住隅田川テラス');
  assert.equal(spot.tourismType,'spot');assert.ok(!spot.tags.includes('seasonal'));
- assert.equal(spot.image,undefined);assert.equal(spot.bestTime,undefined);assert.equal(spot.bestTime_i18n,undefined);
+ assert.equal(spot.image,"../images/観光地/千住桜堤.jpeg");assert.equal(spot.bestTime,undefined);assert.equal(spot.bestTime_i18n,undefined);
  for(const lang of ['ja','zh','en','ko']){assert.equal(spot.desc_i18n[lang].split('\n\n').length,3);assert.match(spot.desc_i18n[lang],/2017/);assert.equal(spot.tips_i18n[lang].length,4);assert.equal(data.spots.filter(s=>s.name===spot.name_i18n[lang]||Object.values(s.name_i18n||{}).includes(spot.name_i18n[lang])).length,1);}
 });
 

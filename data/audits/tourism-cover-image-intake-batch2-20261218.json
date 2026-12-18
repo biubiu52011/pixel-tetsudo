@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-18",
+  "base": "06647bb7782d3f182ab207a87d3e189d803964f8",
+  "authorization": {
+    "confirmedBy": "user",
+    "scope": "瑞光公園、千住隅田川テラス、山古志本舗 和光本店、鳥のいるカフェ 千駄木店、RAMP ZERO 五处明确来源候选照片",
+    "confirmation": "这5处的上述候选照片均有公开使用授权，可全部入库",
+    "note": "原始页面及图片身份已核对；公开使用授权依据用户确认，未独立取得权利人证明或具体许可条款，不标称 CC 或开放版权。"
+  },
+  "records": [
+    {
+      "name": "荒川区立 瑞光公園",
+      "targetPath": "images/観光地/荒川区立 瑞光公園.jpeg",
+      "imageReference": "../images/観光地/荒川区立 瑞光公園.jpeg",
+      "width": 1300,
+      "height": 867,
+      "bytes": 261448,
+      "sha256": "76e667927fe2d38168c025c900073dd9c1ce1e26afa38a5261d98f4b3e61265a",
+      "gitBlobSha": "0e4d63315a003d912657a6a3469b281883f4353e",
+      "sourcePage": "https://arakawa.news/kouensomurie_banngaihen/",
+      "sourceImageUrl": "https://arakawa.news/wp-content/uploads/2025/08/IMG_5545.jpg",
+      "sourcePublisher": "荒川探訪 by ara!kawa",
+      "identityReview": "2025-09-30 改造后报道；候选位于瑞光公園独立段落（南千住1-26-10），画面为步道、棚架、座椅与远处游具；非历史错误河岸图。",
+      "sourceVerification": "publisher_page_and_photo_visually_verified",
+      "rightsStatus": "public_website_use_confirmed_by_user",
+      "imageSource": "荒川探訪 by ara!kawa; https://arakawa.news/kouensomurie_banngaihen/ ; public website use confirmed by user (2026-12-18).",
+      "transform": "原图 JPEG 字节不变；为保留隔离旧 JPG 使用 .jpeg 后缀",
+      "historicalImages": [
+        {
+          "path": "images/観光地/荒川区立 瑞光公園.jpg",
+          "sha256": "3fb105bad7e730761ce6a4059d0d7c82f0d1ff2430db7bc3d74851e1d1299a3d",
+          "gitBlobSha": "75858f40fd1f183a85a7365e52580af23ed48d4c"
+        }
+      ],
+      "restoreExisting": false,
+      "status": "active"
+    },
+    {
+      "name": "千住桜堤",
+      "targetPath": "images/観光地/千住桜堤.jpeg",
+      "imageReference": "../images/観光地/千住桜堤.jpeg",
+      "width": 773,
+      "height": 677,
+      "bytes": 576903,
+      "sha256": "f0af29980a3347e6edce4e37e2fe8102751f5d2d77d89a9e4ab8da03da9a5280",
+      "gitBlobSha": "cfee7d85c408226bbaffceeddc0c749da2c075e2",
+      "sourcePage": "https://www.pontegrande.jp/archives/190",
+      "sourceImageUrl": "https://www.pontegrande.jp/wordpress/wp-content/uploads/2021/08/20151021.jpg",
+      "sourcePublisher": "ポンテグランデTOKYO",
+      "identityReview": "千住大橋地区スーパー堤防全面开放官方项目页；原发布四格实景组图含竖牌「千住隅田川テラス」、堤防及沿岸步道，不是泛用隅田川风景。现役名称为千住隅田川テラス，保留旧路由名千住桜堤。",
+      "sourceVerification": "publisher_page_and_photo_visually_verified",
+      "rightsStatus": "public_website_use_confirmed_by_user",
+      "imageSource": "ポンテグランデTOKYO; https://www.pontegrande.jp/archives/190 ; public website use confirmed by user (2026-12-18).",
+      "transform": "原图 JPEG 字节不变；为保留隔离旧 JPG 使用 .jpeg 后缀",
+      "historicalImages": [
+        {
+          "path": "images/観光地/千住桜堤.jpg",
+          "sha256": "b64d1f4ca9595895ffc0a676f0bdc6f6a4b6190c5fd7875aaaeadc9e7f7f3b01",
+          "gitBlobSha": "1309d21c65f199ae9243f3596ef51e3e9bd72169"
+        }
+      ],
+      "restoreExisting": false,
+      "status": "active"
+    },
+    {
+      "name": "山古志本舗 和光本店",
+      "targetPath": "images/観光地/山古志本舗 和光本店.jpg",
+      "imageReference": "../images/観光地/山古志本舗 和光本店.jpg",
+      "width": 1002,
+      "height": 1291,
+      "bytes": 768989,
+      "sha256": "b3e36a3bebb7ebbd3a3a74c72a45de97b948dadfc76af2b59507e70170a1b73b",
+      "gitBlobSha": "1f64883f760aed49d9cedcb1a2f055618945fe68",
+      "sourcePage": "https://www.yamakoshihonpo.com/wako.html",
+      "sourceImageUrl": "https://www.yamakoshihonpo.com/assets/images/wako/omise.jpg",
+      "sourcePublisher": "山古志本舗 和光本店",
+      "identityReview": "官网和光本店页面正文明示山古志本舗和光本店及本町3-13；图为入口及山古志本舗蓝布招牌。",
+      "sourceVerification": "publisher_page_and_photo_visually_verified",
+      "rightsStatus": "public_website_use_confirmed_by_user",
+      "imageSource": "山古志本舗 和光本店; https://www.yamakoshihonpo.com/wako.html ; public website use confirmed by user (2026-12-18).",
+      "transform": "原始 JPEG 字节不变",
+      "historicalImages": [],
+      "restoreExisting": false,
+      "status": "active"
+    },
+    {
+      "name": "鳥のいるカフェ 千駄木店",
+      "targetPath": "images/観光地/鳥のいるカフェ 千駄木店.jpg",
+      "imageReference": "../images/観光地/鳥のいるカフェ 千駄木店.jpg",
+      "width": 800,
+      "height": 760,
+      "bytes": 189732,
+      "sha256": "7eeb593eaba3b14128b5593b11c1bbfaa929694e0f8c0ed35a8cedc8e7821ea4",
+      "gitBlobSha": "6eb915f13b68b27bc58da4d2fa97846c42464c14",
+      "sourcePage": "https://ameblo.jp/toricafeasakusa/entry-12644928935.html",
+      "sourceImageUrl": "https://stat.ameba.jp/user_images/20201219/14/toricafeasakusa/e3/2f/j/o1080102614868647141.jpg?caw=800",
+      "sourcePublisher": "鳥のいるカフェ 官方博客",
+      "identityReview": "官方 2020-12-19 千駄木店开业报道；带有鳥のいるカフェ招牌、绿植墙及开业花篮的入口，照片记录开业时状态，不表示花篮或店面现状。",
+      "sourceVerification": "publisher_page_and_photo_visually_verified",
+      "rightsStatus": "public_website_use_confirmed_by_user",
+      "imageSource": "鳥のいるカフェ 官方博客; https://ameblo.jp/toricafeasakusa/entry-12644928935.html ; public website use confirmed by user (2026-12-18).",
+      "transform": "原始 JPEG 字节不变",
+      "historicalImages": [],
+      "restoreExisting": false,
+      "status": "active"
+    },
+    {
+      "name": "スケボーパーク＆スケボースクール「RAMP ZERO」",
+      "targetPath": "images/観光地/スケボーパーク＆スケボースクール「RAMP ZERO」.jpg",
+      "imageReference": "../images/観光地/スケボーパーク＆スケボースクール「RAMP ZERO」.jpg",
+      "width": 800,
+      "height": 500,
+      "bytes": 87967,
+      "sha256": "098a1f576821ba1cb9dc554475d14a3f8fb5b5b53d9e02a170638432a4d27e6d",
+      "gitBlobSha": "985df2358c7f231799c18c7e44107a0c07cc8275",
+      "sourcePage": "https://findmy.tokyo/challenge/646",
+      "sourceImageUrl": "https://findmy.tokyo/wp/wp-content/uploads/2024/07/challenge646_01.jpg",
+      "sourcePublisher": "Tokyo Metro / Find my Tokyo.",
+      "identityReview": "官方南千住 RAMP ZERO 专题 og:image；与已存在的历史 JPG 原始字节及 SHA256 完全一致，照片为南千住高架下练习体验。用户明确确认公开使用授权后恢复。",
+      "sourceVerification": "publisher_page_og_image_byte_identical_to_historical_file",
+      "rightsStatus": "public_website_use_confirmed_by_user",
+      "imageSource": "Tokyo Metro / Find my Tokyo.; https://findmy.tokyo/challenge/646 ; public website use confirmed by user (2026-12-18).",
+      "transform": "原始 JPEG 字节不变",
+      "historicalImages": [
+        {
+          "path": "images/観光地/スケボーパーク＆スケボースクール「RAMP ZERO」.jpg",
+          "sha256": "098a1f576821ba1cb9dc554475d14a3f8fb5b5b53d9e02a170638432a4d27e6d",
+          "gitBlobSha": "985df2358c7f231799c18c7e44107a0c07cc8275"
+        }
+      ],
+      "restoreExisting": true,
+      "status": "active"
+    }
+  ],
+  "coverage": {
+    "before": 486,
+    "after": 491,
+    "total": 497,
+    "remaining": [
+      "レッドロック 本店",
+      "M’amour（マムール）",
+      "戯拉戯拉 西船橋本店",
+      "山田松香木店 半蔵門店",
+      "Viet Shop（ベトショップ）",
+      "味覚庵"
+    ]
+  }
+}
