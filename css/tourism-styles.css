@@ -672,6 +672,9 @@
   font-size: 13px;
   color: var(--text);
   font-weight: 600;
+  /* Canonical 主值及补充说明按原换行显示，不隐藏费用或营业例外。 */
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 /* 4.3.797: 地址行细分——跨两列全宽，长地址自动换行 */
 .info-row--full {

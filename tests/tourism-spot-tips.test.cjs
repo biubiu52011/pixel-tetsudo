@@ -5,6 +5,18 @@ const path = require('node:path');
 const vm = require('node:vm');
 const read = p => fs.readFileSync(path.resolve(__dirname, '..', p), 'utf8');
 
+// 历史审计原文保持不变；仅允许明确列入括号迁移审计的费用格式差异。
+function afterFeeFormattingMigration(previous) {
+  const migration = JSON.parse(read('data/audits/tourism-parenthetical-notes-20261218.json'));
+  const entry = migration.records.find(r => r.name === previous.name).fields.fee;
+  assert.equal(entry.proposal.kind, 'feeSupplement');
+  assert.equal(previous.fee, entry.source.ja);
+  assert.deepEqual(previous.fee_i18n, entry.source);
+  const fee_i18n = Object.fromEntries(['ja','zh','en','ko'].map(lang =>
+    [lang, entry.proposal.main_i18n[lang] + '\n' + entry.proposal.note_i18n[lang]]));
+  return {...previous, fee:fee_i18n.ja, fee_i18n};
+}
+
 function setup(lang) {
   const sandbox = { window: { currentLang: lang } };
   // Use the same canonical classifier and dependency order as the real detail page.
@@ -421,7 +433,7 @@ test('汐入公園：四语正式资料、开放及费用、园界内代表点�
   const data=JSON.parse(read('data/core/tourism_data.json'));
   const spot=data.spots.find(s=>s.name==='汐入公園');
   const audit=JSON.parse(read('data/core/tourism_shioiri_park_review_20261217.json'));
-  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot,afterFeeFormattingMigration(audit.after));
   assert.deepEqual(spot.geometry,audit.before.geometry);
   assert.deepEqual(spot.geometrySource,audit.before.geometrySource);
   assert.equal(spot.image,audit.before.image);
@@ -629,7 +641,7 @@ test('新田さくら公園：四语设施开放、免费入园及原园界',()=
   const spot=JSON.parse(read('data/core/tourism_data.json')).spots.find(s=>s.name==='新田さくら公園');
   const audit=JSON.parse(read('data/core/tourism_shinden_sakura_park_review_20261217.json'));
   const gallery=JSON.parse(read('data/core/tourism_gallery_pending_20261217.json')).records.find(r=>r.name===spot.name);
-  assert.deepEqual(spot,{...audit.after,image:gallery.imageReference});
+  assert.deepEqual(spot,{...afterFeeFormattingMigration(audit.after),image:gallery.imageReference});
   for(const key of ['name','coord','geometry','geometrySource','address','tags']) assert.deepEqual(spot[key],audit.before[key]);
   assert.equal(spot.image,'../images/観光地/新田さくら公園.png');
   assert.equal(spot.name_i18n.en,'Shinden Sakura Park');
