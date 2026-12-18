@@ -156,3 +156,24 @@ test('last-order audit: every reviewed shop hides ordering cutoffs in all four l
  assert.match(audit.before.ja,/翌3:00/); assert.match(audit.after.ja,/翌2:00/);
  for(const lang of langs){const {C,render}=detailRenderers(lang).shop;const html=render(bar);const facts=html.match(/<div class="dp-facts[\s\S]*?(?=<div class="dp-access"|<\/header>)/)?.[0];assert.ok(facts?.includes(C.escapeHtml(audit.after[lang])),lang);assert.doesNotMatch(facts,/1:30|3:00|L\.O\.|観光協会|tourism association|要確認|须确认|confirm|확인 필요/);}
 });
+
+test('Bar Brass 四语介绍和三张已授权店家商品实拍不改变营业时间、价格或主图',()=>{
+ const bar=find('Bar Brass'),review=JSON.parse(read('data/audits/tourism-bar-brass-review-20261218.json'));
+ assert.equal(bar.desc,review.afterDesc.ja); assert.deepEqual(bar.desc_i18n,review.afterDesc);
+ assert.equal(bar.image,review.retainedCover.path); assert.deepEqual(bar.coord,review.unchanged.coord);
+ assert.equal(bar.hours,review.unchanged.hours); assert.deepEqual(bar.hours_i18n,review.unchanged.hours_i18n);
+ assert.equal(bar.fee,review.unchanged.fee);
+ assert.deepEqual(bar.menu.map(({img,...rest})=>rest),review.unchanged.menu);
+ assert.deepEqual(bar.menu.filter(m=>m.img).map(m=>[m.item,m.img]),review.officialImageIntake.activeMappings.map(m=>[m.item,m.img]));
+ assert.ok(!bar.menu[0].img&&!bar.menu[0].cover);
+ for(const lang of langs){
+   const {C,render}=detailRenderers(lang).shop,html=render(bar);
+   assert.equal(bar.desc_i18n[lang].split('\n\n').length,2,lang);
+   assert.match(bar.desc_i18n[lang],/1996/);assert.match(bar.desc_i18n[lang],/200/);
+   assert.ok(html.includes(C.escapeHtml(bar.desc_i18n[lang])),lang+' 介绍');
+   assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,3,lang);
+   assert.equal((html.match(/class="dp-dish-placeholder"/g)||[]).length,1,lang);
+   for(const m of review.officialImageIntake.activeMappings)assert.ok(html.includes(m.img),lang+' '+m.item);
+   assert.doesNotMatch(html,/https?:\/\/bar-brass\.com/,lang+' 内部来源不得泄漏');
+ }
+});

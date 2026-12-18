@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-18",
+  "base": "1fe3386763e11d3318b7cffcc5f653a21f519d5a",
+  "name": "Bar Brass",
+  "scope": "仅改四语介绍和三条已有推荐图片，不改变店铺身份、地图、费用、营业时间、商品价格、原主图或原有顺序。",
+  "descriptionSources": [
+    {
+      "url": "https://bar-brass.com/brass/",
+      "facts": "北千住店、200种以上洋酒、按口味即时调制、店内暖色照明与自家烟熏拼盘。"
+    },
+    {
+      "url": "https://bar-brass.com/concept/",
+      "facts": "标准、原创与季节水果鸡尾酒；樱花木屑和泥煤烟熏。"
+    },
+    {
+      "url": "https://bar-brass.com/2018/10/29/%E3%81%AF%E3%81%98%E3%82%81%E3%81%BE%E3%81%97%E3%81%A6%EF%BC%81bar-brass%EF%BC%88%E3%83%90%E3%83%BC%E3%83%96%E3%83%A9%E3%82%B9%EF%BC%89%E3%81%A7%E3%81%99/",
+      "facts": "2018-10-26开业22周年，确认1996年；独自及多人访问。"
+    }
+  ],
+  "beforeDesc": {
+    "ja": "1996年開業の北千住のオーセンティックバー。カウンターとテーブル席があり、軽い食事も提供。",
+    "zh": "1996年开业的北千住传统酒吧，设有吧台和餐桌座位，也提供简单餐食。",
+    "en": "Traditional bar in Kitasenju established in 1996, with counter and table seating and light food.",
+    "ko": "1996년에 문을 연 기타센주의 정통 바로 카운터석과 테이블석, 간단한 음식이 있다."
+  },
+  "afterDesc": {
+    "ja": "1996年に北千住で開業したオーセンティックバー。スコッチ、バーボン、ブランデーなど200種類以上の洋酒をそろえ、定番やオリジナル、旬のフルーツを使ったカクテルも提供。好みの味を伝えると、その場で一杯を作ってもらえる。\n\n暖色の照明が灯る落ち着いた店内にはカウンター席とテーブル席があり、一人でもゆっくり過ごせる。桜のチップとピートで燻した鶏肉、うずらの卵、チーズ、たくあんの自家製スモーク盛合せも店の特色。",
+    "zh": "1996年在北千住开业的经典酒吧，常备200多种洋酒，包括苏格兰威士忌、波本威士忌和白兰地等。既有经典与原创鸡尾酒，也提供时令水果鸡尾酒，可以告诉调酒师喜欢的口味，由其现场调制。\n\n店内采用温暖的灯光，设有吧台与餐桌座位，氛围沉静，适合独自小坐。自家烟熏拼盘也是店铺特色，以樱花木屑和泥煤熏制鸡肉、鹌鹑蛋、奶酪和日式腌萝卜。",
+    "en": "Established in Kitasenju in 1996, this classic bar stocks more than 200 spirits, including Scotch, bourbon and brandy. Alongside classic and original cocktails, it serves seasonal fruit cocktails and can mix a drink to suit your taste.\n\nWarm lighting, counter seating and tables create a relaxed setting, suitable for a solo visit. A house specialty is the smoked platter of chicken, quail eggs, cheese and pickled daikon, smoked with cherrywood chips and peat.",
+    "ko": "1996년 기타센주에서 문을 연 정통 바로, 스카치와 버번, 브랜디 등 200종 이상의 양주를 갖추고 있다. 클래식 칵테일부터 오리지널 칵테일, 제철 과일 칵테일까지 제공하며, 원하는 맛에 맞춰 즉석에서 조제해 준다.\n\n따뜻한 조명이 비치는 차분한 실내에는 카운터석과 테이블석이 있어 혼자서도 여유롭게 머물 수 있다. 벚나무 칩과 피트로 닭고기, 메추리알, 치즈, 단무지를 훈연한 수제 모둠도 이곳의 특징이다."
+  },
+  "officialImageIntake": {
+    "authorizationConfirmed": true,
+    "authorizationDate": "2026-12-18",
+    "licenseStatus": "用户明确回答拥有官网对应商品实拍的公开使用授权；未独立取得权利人许可文件，不标为开放版权。",
+    "activeMappings": [
+      {
+        "item": "スモーク盛合せ",
+        "index": 1,
+        "img": "../images/料理/Bar Brass_1_スモーク盛合せ.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://bar-brass.com/2019/04/22/%E4%BA%BA%E6%B0%97%E3%81%AE%E3%81%8A%E3%81%A4%E3%81%BE%E3%81%BF%E8%87%AA%E5%AE%B6%E8%A3%BD%E3%82%B9%E3%83%A2%E3%83%BC%E3%82%AF/",
+        "sourceUrl": "https://bar-brass.com/wp-content/uploads/2018/10/%E3%82%A2%E3%82%A4%E3%82%AD%E3%83%A3%E3%83%83%E3%83%81-24.jpg",
+        "dimensions": [
+          700,
+          467
+        ],
+        "identity": "官方北千住店自家燻製专文餐盘实拍；鸡肉、鹌鹑蛋、奶酪、腌萝卜与菜单一致。",
+        "transformation": "原始 JPEG 字节，不裁切、不重编码",
+        "sha256": "8583d386957e49fff5ed4c998d28de75a4ed7199fafe7b371d141f4393c45330",
+        "blobSha": "0c8771de1fe3feb20a482040d4a8ff58a8192ad4",
+        "byteLength": 83994
+      },
+      {
+        "item": "カクテル",
+        "index": 2,
+        "img": "../images/料理/Bar Brass_2_カクテル.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://bar-brass.com/2019/04/15/%E3%83%95%E3%83%AC%E3%83%83%E3%82%B7%E3%83%A5%E3%83%95%E3%83%AB%E3%83%BC%E3%83%84%E3%81%AE%E3%82%AB%E3%82%AF%E3%83%86%E3%83%AB%E3%81%AF%E3%81%84%E3%81%8B%E3%81%8C%EF%BC%9F/",
+        "sourceUrl": "https://bar-brass.com/wp-content/uploads/2018/10/%E3%82%A2%E3%82%A4%E3%82%AD%E3%83%A3%E3%83%83%E3%83%81-18.jpg",
+        "dimensions": [
+          700,
+          467
+        ],
+        "identity": "北千住店官方鸡尾酒专文照片展示吧台现场搅拌和鸡尾酒杯；代表调制过程，不指称特定成品口味。",
+        "transformation": "原始 JPEG 字节，不裁切、不重编码",
+        "sha256": "5fe40688a8b4135ac978aa52577c855b7f4c806627695d9555c4276d0055887f",
+        "blobSha": "488931b5e1e1d4776c5cf86ee0700120643daa85",
+        "byteLength": 83926
+      },
+      {
+        "item": "モルトスコッチ",
+        "index": 3,
+        "img": "../images/料理/Bar Brass_3_モルトスコッチ.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://bar-brass.com/2019/07/10/%E5%8C%97%E5%8D%83%E4%BD%8F-%E3%82%AA%E3%83%BC%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF%E3%83%90%E3%83%BC/",
+        "sourceUrl": "https://bar-brass.com/wp-content/uploads/2019/07/12B4A9FD-0662-4737-AEA9-38FB6A60D21F.jpeg",
+        "dimensions": [
+          683,
+          1400
+        ],
+        "identity": "北千住店2019-07-10官方到货记录，两瓶标注 Scotch 的 Smokehead 和 Edradour；仅为类别历史实拍，不证明具体品牌当前库存或价格。",
+        "transformation": "原图 EXIF 方向规整后裁切左侧 (0,0,1966,4032)，排除右侧非苏格兰威士忌，缩小到683×1400并以JPEG质量88编码。",
+        "originalDimensions": [
+          3024,
+          4032
+        ],
+        "originalSha256": "6f5a9124180ef1b0a8c090696495b7121fa585285a1b9b515dadea7901a4318c",
+        "sha256": "227551300937dd35228e5e25d898df3bc1063b351c98237a63c8cce7926973b0",
+        "blobSha": "d9f2537c58232d3298a1f727664c045e52cb6875",
+        "byteLength": 210232
+      }
+    ],
+    "pending": [
+      {
+        "item": "バーボン",
+        "reason": "官网共通概念页含混合酒类且未能独立确认北千住店对应照片，保留文字与已核价格，不借用其他酒瓶照片。"
+      }
+    ]
+  },
+  "retainedCover": {
+    "path": "../images/観光地/Bar Brass.jpg",
+    "blobSha": "d6bfdcc030fab1c5338bd94a9f82cc40adf29028"
+  },
+  "unchanged": {
+    "hours": "18:00～翌2:00／日曜・元日休",
+    "hours_i18n": {
+      "ja": "18:00～翌2:00／日曜・元日休",
+      "zh": "18:00–次日2:00／周日及元旦休息",
+      "en": "18:00–02:00 next day / closed Sundays and New Year's Day",
+      "ko": "18:00~익일 2:00／일요일·1월 1일 휴무"
+    },
+    "fee": "夜予算3,000～3,999円",
+    "menu": [
+      {
+        "item": "バーボン",
+        "price": "650円〜",
+        "sourceType": "official",
+        "sourceUrl": "https://bar-brass.com/brass/",
+        "verifiedAt": "2026-12-05"
+      },
+      {
+        "item": "スモーク盛合せ",
+        "price": "750円",
+        "sourceType": "official",
+        "sourceUrl": "https://bar-brass.com/brass/",
+        "verifiedAt": "2026-12-05"
+      },
+      {
+        "item": "カクテル",
+        "price": "850円〜",
+        "sourceType": "official",
+        "sourceUrl": "https://bar-brass.com/brass/",
+        "verifiedAt": "2026-12-05"
+      },
+      {
+        "item": "モルトスコッチ",
+        "price": "950円〜",
+        "sourceType": "official",
+        "sourceUrl": "https://bar-brass.com/brass/",
+        "verifiedAt": "2026-12-05"
+      }
+    ],
+    "coord": [
+      35.7506,
+      139.80281
+    ]
+  }
+}

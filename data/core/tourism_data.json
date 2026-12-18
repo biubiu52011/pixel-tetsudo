@@ -49566,7 +49566,7 @@
         139.80281
       ],
       "dist": "北千住駅西口から徒歩約5分",
-      "desc": "1996年開業の北千住のオーセンティックバー。カウンターとテーブル席があり、軽い食事も提供。",
+      "desc": "1996年に北千住で開業したオーセンティックバー。スコッチ、バーボン、ブランデーなど200種類以上の洋酒をそろえ、定番やオリジナル、旬のフルーツを使ったカクテルも提供。好みの味を伝えると、その場で一杯を作ってもらえる。\n\n暖色の照明が灯る落ち着いた店内にはカウンター席とテーブル席があり、一人でもゆっくり過ごせる。桜のチップとピートで燻した鶏肉、うずらの卵、チーズ、たくあんの自家製スモーク盛合せも店の特色。",
       "tags": [
         "all",
         "drink",
@@ -49584,10 +49584,10 @@
         "ko": "바 브라스"
       },
       "desc_i18n": {
-        "ja": "1996年開業の北千住のオーセンティックバー。カウンターとテーブル席があり、軽い食事も提供。",
-        "zh": "1996年开业的北千住传统酒吧，设有吧台和餐桌座位，也提供简单餐食。",
-        "en": "Traditional bar in Kitasenju established in 1996, with counter and table seating and light food.",
-        "ko": "1996년에 문을 연 기타센주의 정통 바로 카운터석과 테이블석, 간단한 음식이 있다."
+        "ja": "1996年に北千住で開業したオーセンティックバー。スコッチ、バーボン、ブランデーなど200種類以上の洋酒をそろえ、定番やオリジナル、旬のフルーツを使ったカクテルも提供。好みの味を伝えると、その場で一杯を作ってもらえる。\n\n暖色の照明が灯る落ち着いた店内にはカウンター席とテーブル席があり、一人でもゆっくり過ごせる。桜のチップとピートで燻した鶏肉、うずらの卵、チーズ、たくあんの自家製スモーク盛合せも店の特色。",
+        "zh": "1996年在北千住开业的经典酒吧，常备200多种洋酒，包括苏格兰威士忌、波本威士忌和白兰地等。既有经典与原创鸡尾酒，也提供时令水果鸡尾酒，可以告诉调酒师喜欢的口味，由其现场调制。\n\n店内采用温暖的灯光，设有吧台与餐桌座位，氛围沉静，适合独自小坐。自家烟熏拼盘也是店铺特色，以樱花木屑和泥煤熏制鸡肉、鹌鹑蛋、奶酪和日式腌萝卜。",
+        "en": "Established in Kitasenju in 1996, this classic bar stocks more than 200 spirits, including Scotch, bourbon and brandy. Alongside classic and original cocktails, it serves seasonal fruit cocktails and can mix a drink to suit your taste.\n\nWarm lighting, counter seating and tables create a relaxed setting, suitable for a solo visit. A house specialty is the smoked platter of chicken, quail eggs, cheese and pickled daikon, smoked with cherrywood chips and peat.",
+        "ko": "1996년 기타센주에서 문을 연 정통 바로, 스카치와 버번, 브랜디 등 200종 이상의 양주를 갖추고 있다. 클래식 칵테일부터 오리지널 칵테일, 제철 과일 칵테일까지 제공하며, 원하는 맛에 맞춰 즉석에서 조제해 준다.\n\n따뜻한 조명이 비치는 차분한 실내에는 카운터석과 테이블석이 있어 혼자서도 여유롭게 머물 수 있다. 벚나무 칩과 피트로 닭고기, 메추리알, 치즈, 단무지를 훈연한 수제 모둠도 이곳의 특징이다."
       },
       "hours_i18n": {
         "ja": "18:00～翌2:00／日曜・元日休",
@@ -49621,21 +49621,24 @@
           "price": "750円",
           "sourceType": "official",
           "sourceUrl": "https://bar-brass.com/brass/",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "img": "../images/料理/Bar Brass_1_スモーク盛合せ.jpg"
         },
         {
           "item": "カクテル",
           "price": "850円〜",
           "sourceType": "official",
           "sourceUrl": "https://bar-brass.com/brass/",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "img": "../images/料理/Bar Brass_2_カクテル.jpg"
         },
         {
           "item": "モルトスコッチ",
           "price": "950円〜",
           "sourceType": "official",
           "sourceUrl": "https://bar-brass.com/brass/",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "img": "../images/料理/Bar Brass_3_モルトスコッチ.jpg"
         }
       ],
       "menu_i18n": [

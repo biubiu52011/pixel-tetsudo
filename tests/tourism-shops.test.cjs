@@ -13,8 +13,8 @@ const {afterPhase2Formatting} = require('./tourism-formatting-helpers.cjs');
 function source(file) {
   return fs.readFileSync(path.resolve(__dirname, '..', file), 'utf8');
 }
-// 只读取明确审核过的用户图片映射，不根据店名、文件名或图像存在自动恢复。
-function uploadedRecommendationMappings() {
+// 只读取逐项明确审核过的用户上传及获授权店家实拍映射，不根据文件名或图像存在自动恢复。
+function reviewedRecommendationMappings() {
   const mappings = new Map();
   for (const file of [
     'data/core/tourism_kiki_kitasenju_review_20261217.json',
@@ -30,6 +30,27 @@ function uploadedRecommendationMappings() {
       assert.equal(createHash('sha256').update(bytes).digest('hex'), m.sha256, key);
       mappings.set(key, { ...m, name: review.name });
     }
+  }
+  // 此处只登记明确获用户公开使用授权的 Bar Brass 官方商品图；不允许任意官网图片或历史封面恢复。
+  const review = JSON.parse(source('data/audits/tourism-bar-brass-review-20261218.json'));
+  assert.equal(review.name, 'Bar Brass');
+  assert.equal(review.officialImageIntake.authorizationConfirmed, true);
+  assert.deepEqual(review.officialImageIntake.activeMappings.map(m=>m.item), ['スモーク盛合せ','カクテル','モルトスコッチ']);
+  for (const m of review.officialImageIntake.activeMappings) {
+    const key = JSON.stringify([review.name, m.item]);
+    assert.ok(!mappings.has(key), key + ' 图片映射重复');
+    assert.equal(m.source, 'merchant_official_user_authorized');
+    assert.match(m.sourcePage, /^https:\/\/bar-brass\.com\//);
+    assert.match(m.sourceUrl, /^https:\/\/bar-brass\.com\/wp-content\/uploads\//);
+    assert.equal(m.img, '../images/料理/Bar Brass_' + m.index + '_' + m.item + '.jpg');
+    assert.ok(m.identity && m.transformation);
+    const bytes = fs.readFileSync(path.resolve(__dirname, '..', m.img.replace(/^\.\.\//,'')));
+    assert.equal(bytes.subarray(0,2).toString('hex'), 'ffd8', key);
+    assert.equal(bytes.subarray(-2).toString('hex'), 'ffd9', key);
+    assert.equal(bytes.length, m.byteLength, key);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), m.sha256, key);
+    assert.equal(createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex'), m.blobSha, key);
+    mappings.set(key, { ...m, name: review.name });
   }
   return mappings;
 }
@@ -245,7 +266,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   }
   const withdrawn = new Map(withdrawal.records.flatMap(r => r.items.map(m => [JSON.stringify([r.name,m.item]),m])));
   const foodTags = new Set(['food','drink','cafe','restaurant','sweets','bakery','bar']);
-  const restored = uploadedRecommendationMappings();
+  const restored = reviewedRecommendationMappings();
   for (const spot of merchants) {
     assert.ok(!Object.prototype.hasOwnProperty.call(spot, 'tips'), spot.name + ' keeps legacy tips');
     if (spot.visitNotes) {
@@ -1446,13 +1467,13 @@ test('きく鮨：四语介绍、官方营业时间、已核餐品和原图来�
 });
 
 
-test('历史餐饮撤图继续有效，仅允许明确审核的用户上传商品图', () => {
+test('历史餐饮撤图继续有效，仅允许明确审核的用户上传及获授权店家商品图', () => {
   const data = JSON.parse(source('data/core/tourism_data.json'));
   const review = JSON.parse(source('data/core/tourism_food_media_withdrawal_20261217.json'));
   const entries = [...data.spots,...(data.relocatedDetails || [])];
   assert.equal(review.records.length, review.totals.shops);
   assert.equal(review.records.flatMap(r=>r.items).length, review.totals.items);
-  const restored = uploadedRecommendationMappings();
+  const restored = reviewedRecommendationMappings();
   for (const r of review.records) {
     const spot = entries.find(s=>s.name===r.name);
     assert.ok(spot, r.name);
@@ -1483,7 +1504,7 @@ test('历史餐饮撤图继续有效，仅允许明确审核的用户上传商�
 test('L’ESSENTIELLE 三张审核图片保留完整商品名并在四语店铺控制器显示', () => {
   const data = JSON.parse(source('data/core/tourism_data.json'));
   const spot = data.spots.find(s => s.name === 'L’ESSENTIELLE（レセンシエル）');
-  const mappings = [...uploadedRecommendationMappings().values()].filter(m => m.name === spot.name);
+  const mappings = [...reviewedRecommendationMappings().values()].filter(m => m.name === spot.name);
   assert.equal(mappings.length, 3);
   for (const m of mappings) {
     assert.equal(spot.menu.find(item => item.item === m.item).img, m.img);
