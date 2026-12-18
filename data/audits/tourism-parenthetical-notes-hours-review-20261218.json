@@ -1,0 +1,85 @@
+{
+  "baselineCommit": "2feae52a48153f7d977ef166116df6e0f283a184",
+  "records": [
+    {
+      "name": "延命寺（首振地蔵）",
+      "field": "hours",
+      "before": {
+        "ja": "境内自由（2026年1月の都案内。具体的な時間帯は要確認）",
+        "zh": "境内自由参拜（东京都2026年1月资料，具体时段请确认）",
+        "en": "Grounds freely accessible (Tokyo guide, January 2026; confirm specific hours).",
+        "ko": "경내 자유 참배（2026년 1월 도쿄도 안내, 구체적 시간은 확인 필요）"
+      },
+      "after": {
+        "ja": "境内自由（時間未確認）",
+        "zh": "境内自由参拜（时间未确认）",
+        "en": "Grounds freely accessible; hours unconfirmed",
+        "ko": "경내 자유 참배(시간 미확인)"
+      }
+    },
+    {
+      "name": "素盞雄神社",
+      "field": "hours",
+      "before": {
+        "ja": "6:00～17:00（東京都の参拝案内。祭礼時は公式情報を確認）",
+        "zh": "6:00–17:00（东京都参拜指南；祭典期间请查阅官网）",
+        "en": "06:00–17:00 (Tokyo visitor guide; check special festival hours)",
+        "ko": "6:00~17:00(도쿄도 참배 안내; 제례 시 공식 정보 확인)"
+      },
+      "after": {
+        "ja": "6:00～17:00（祭礼時は変更あり）",
+        "zh": "6:00–17:00（祭典期间可能调整）",
+        "en": "06:00–17:00 (may vary during festivals)",
+        "ko": "6:00~17:00(제례 시 변경 가능)"
+      }
+    },
+    {
+      "name": "白幡八幡神社",
+      "field": "hours",
+      "before": {
+        "ja": "境内参拝自由（授与所の開所時間は要確認）",
+        "zh": "境内自由参拜（授予所开放时间需确认）",
+        "en": "Grounds open for worship; confirm shrine office hours",
+        "ko": "경내 자유 참배(수여소 운영 시간은 확인 필요)"
+      },
+      "after": {
+        "ja": "境内参拝自由",
+        "zh": "境内自由参拜",
+        "en": "Grounds open for worship",
+        "ko": "경내 자유 참배"
+      }
+    },
+    {
+      "name": "ゲーセンミカド",
+      "field": "hours",
+      "before": {
+        "ja": "通常10:00～24:00（掲載情報・要確認。貸切等で変更あり）",
+        "zh": "通常10:00–24:00（公开资料，需确认；包场等可能调整）",
+        "en": "Usually 10:00–24:00 (published listing, confirm; private events may change hours)",
+        "ko": "통상 10:00~24:00 (공개 정보, 확인 필요; 대관 등에 따라 변경)"
+      },
+      "after": {
+        "ja": "通常10:00～24:00（貸切等で変更あり）",
+        "zh": "通常10:00–24:00（包场等可能调整）",
+        "en": "Usually 10:00–24:00 (may vary for private events)",
+        "ko": "통상 10:00~24:00(대관 등에 따라 변경)"
+      }
+    },
+    {
+      "name": "LUSH-COFFEE Roaster Laboratory",
+      "field": "hours",
+      "before": {
+        "ja": "9:00～20:00（フードL.O.は公式サイト17:00、店舗掲載情報18:00。要確認）",
+        "zh": "9:00–20:00（餐食最后点单：官网17:00、商家目录18:00，须确认）",
+        "en": "09:00–20:00; food last order 17:00 on official site, 18:00 on business listing; confirm",
+        "ko": "9:00~20:00(음식 주문 마감 공식 홈페이지 17:00, 매장 게시 정보 18:00, 확인 필요)"
+      },
+      "after": {
+        "ja": "9:00～20:00",
+        "zh": "9:00–20:00",
+        "en": "09:00–20:00",
+        "ko": "9:00~20:00"
+      }
+    }
+  ]
+}
