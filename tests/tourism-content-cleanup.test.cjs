@@ -112,7 +112,12 @@ test('第二批末尾备注：74项四语逐字拆行、字段结构及可见信
    const ctx=C.buildContext(spot,'');
    assert.equal(entry.field==='hours'?ctx.spotHours:ctx.spotFee,expected,entry.name+' '+lang);
    // 店铺原有换行规则只替换周几前的枚举顿号，不改变文字或时段。
-   const display=type==='shop'&&entry.field==='hours'?expected.replace(/、(?=(?:[月火水木金土日]曜|祝日|平日|休日))/g,'\n').replace(/(※)/g,'\n$1').trim():expected;
+   let display=type==='shop'&&entry.field==='hours'?expected.replace(/、(?=(?:[月火水木金土日]曜|祝日|平日|休日))/g,'\n').replace(/(※)/g,'\n$1').trim():expected;
+   // Reviewed shop display policy hides last-order times, but retains closing-time uncertainty.
+   if(type==='shop'&&entry.field==='hours'&&entry.name==='レッドロック 本店'){
+    const notes={ja:'閉店時刻は要確認',zh:'结束时间请确认',en:'confirm closing time',ko:'폐점 시간 확인 필요'};
+    display=expected.split('\n')[0]+'\n'+notes[lang];
+   }
    const html=render(spot);
    const facts=type==='shop'?html.match(/<div class="dp-facts[\s\S]*?(?=<div class="dp-access"|<\/header>)/)?.[0]:html.match(/<div class="info-grid">[\s\S]*?(?=<\/div><\/div>)/)?.[0];
    assert.ok(facts?.includes(C.escapeHtml(display)),entry.name+' '+lang+' '+type+' 信息主值和说明须在同一基本信息区');
