@@ -24900,17 +24900,17 @@
         139.741947
       ],
       "dist": "丸ノ内線 茗荷谷駅 徒歩8分",
-      "desc": "茗荷谷の香りがテーマのパティスリー。ローズ・トンカ・バジル・山椒など香り高いケーキが並ぶ。",
+      "desc": "文京区小石川の播磨坂桜並木沿いにある、香りをテーマにしたパティスリー。トンカ豆、柚子、山椒、ハーブなど素材の香りを生かし、独創的な組み合わせで仕上げたフランス菓子が特徴。看板商品のシューアラクレームをはじめ、季節ごとに変わるケーキや焼き菓子を楽しめる。播磨坂の散策や春の桜並木とあわせて訪れたい。販売商品は季節や当日の状況により異なる。",
       "tags": [
         "all",
         "food"
       ],
       "image": "../images/観光地/L’ESSENTIELLE（レセンシエル）.jpg",
       "hours": {
-        "ja": "10:00～18:00（木曜休）",
-        "zh": "10:00–18:00（周四休）",
-        "en": "10:00–18:00 (closed Thu)",
-        "ko": "10:00~18:00(목요일 휴무)"
+        "ja": "10:00～18:00（毎週木曜・第2・第4水曜休）",
+        "zh": "10:00–18:00（每周四及每月第2、第4个周三休息）",
+        "en": "10:00–18:00 (closed Thursdays and 2nd/4th Wednesdays)",
+        "ko": "10:00~18:00(매주 목요일·둘째/넷째 수요일 휴무)"
       },
       "fee": "ケーキは店頭価格・季節で変動",
       "name_i18n": {
@@ -24920,16 +24920,16 @@
         "ko": "레상시엘"
       },
       "desc_i18n": {
-        "ja": "茗荷谷の香りがテーマのパティスリー。ローズ・トンカ・バジル・山椒など香り高いケーキが並ぶ。",
-        "zh": "茗荷谷以香气为主题的甜点店，玫瑰、顿加豆、罗勒、花椒等飘香的蛋糕陈列。",
-        "en": "A pastry shop in Myōgadani themed on aroma; cakes scented with rose, tonka, basil and sanshō.",
-        "ko": "묘가다니의 향기가 테마인 파티스리. 로즈·통카·바질·산초 등 향긋한 케이크가 진열."
+        "ja": "文京区小石川の播磨坂桜並木沿いにある、香りをテーマにしたパティスリー。トンカ豆、柚子、山椒、ハーブなど素材の香りを生かし、独創的な組み合わせで仕上げたフランス菓子が特徴。看板商品のシューアラクレームをはじめ、季節ごとに変わるケーキや焼き菓子を楽しめる。播磨坂の散策や春の桜並木とあわせて訪れたい。販売商品は季節や当日の状況により異なる。",
+        "zh": "坐落于文京区小石川播磨坂樱花大道沿线、以香气为主题的法式甜点店。以零陵香豆（Tonka）、柚子、日本山椒和香草等食材呈现富有层次的香气，擅长独特的风味搭配。除招牌卡仕达泡芙外，还提供随季节变化的蛋糕与烘焙点心。适合播磨坂散步或春季赏樱时顺道探访；实际商品以当天供应为准。",
+        "en": "A patisserie on Harimazaka's cherry-tree avenue in Koishikawa, Bunkyo, where fragrance is central to the sweets. French-style creations combine the aromas of tonka bean, yuzu, Japanese sansho pepper and herbs in imaginative ways. Alongside its signature choux à la crème, the shop offers changing selections of cakes and baked treats. A pleasant stop on a Harimazaka walk, particularly during cherry-blossom season. Availability varies by day and season.",
+        "ko": "도쿄 분쿄구 고이시카와의 하리마자카 벚꽃길에 자리한, 재료의 향을 주제로 한 파티스리. 통카빈, 유자, 일본 산초와 허브의 향을 독창적으로 조합한 프랑스식 디저트가 특징이다. 대표 상품인 슈 아 라 크렘을 비롯해 계절에 따라 달라지는 케이크와 구움과자를 선보인다. 하리마자카 산책이나 봄 벚꽃 구경 중 들르기 좋으며, 판매 상품은 당일과 계절에 따라 다르다."
       },
       "hours_i18n": {
-        "ja": "10:00～18:00（木曜休）",
-        "zh": "10:00–18:00（周四休）",
-        "en": "10:00–18:00 (closed Thu)",
-        "ko": "10:00~18:00(목요일 휴무)"
+        "ja": "10:00～18:00（毎週木曜・第2・第4水曜休）",
+        "zh": "10:00–18:00（每周四及每月第2、第4个周三休息）",
+        "en": "10:00–18:00 (closed Thursdays and 2nd/4th Wednesdays)",
+        "ko": "10:00~18:00(매주 목요일·둘째/넷째 수요일 휴무)"
       },
       "fee_i18n": {
         "ja": "ケーキは店頭価格・季節で変動",
@@ -24964,21 +24964,21 @@
       "menu_i18n": [
         {
           "ja": "シューアラクレーム",
-          "zh": "香草奶油泡芙",
-          "en": "Choux à la crème",
-          "ko": "슈 아 라 크렘"
+          "zh": "零陵香豆卡仕达泡芙",
+          "en": "Tonka bean choux à la crème",
+          "ko": "통카빈 슈 아 라 크렘"
         },
         {
           "ja": "フロマージュ ユズ（柚子・山椒）",
-          "zh": "柚子花椒芝士蛋糕",
+          "zh": "柚子山椒芝士慕斯",
           "en": "Yuzu and sansho fromage",
-          "ko": "유자 산초 프로마주"
+          "ko": "유자·산초 프로마주"
         },
         {
           "ja": "フロレゾン（フランボワーズ）",
           "zh": "覆盆子慕斯蛋糕",
-          "en": "Floraison raspberry mousse",
-          "ko": "플로레종 라즈베리 무스"
+          "en": "Floraison (raspberry)",
+          "ko": "플로레종(라즈베리)"
         }
       ],
       "recommendationReviewedAt": "2026-11-03",
