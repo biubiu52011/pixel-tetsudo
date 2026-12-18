@@ -1513,6 +1513,7 @@ test('LUSH-COFFEE 三张用户 JPG 原始字节、商品一一映射及四语渲
   expected.desc = expected.desc_i18n.ja = '北千住の宿場町通りにある、東ティモール産のコーヒーに特化した自家焙煎カフェ。現地の生産者と連携し、集落ごとに異なる豆の個性や焙煎による風味の違いを楽しめる。ハンドドリップコーヒーや自家製プリンのほか、コーヒー豆の販売も行っており、千住散策の休憩にもおすすめ。';
   expected.desc_i18n.zh = '位于北千住宿场町通的东帝汶精品咖啡专门店，与当地咖啡种植者合作，采用店内自家烘焙工艺，呈现不同村落产区与烘焙程度带来的独特风味。店内提供手冲咖啡、自制布丁及咖啡豆零售，适合在千住街区漫步途中休憩。';
   Object.assign(expected, approvedShopBudgets[review.name]);
+  Object.assign(expected, {hours:'9:00～20:00',hours_i18n:{ja:'9:00～20:00',zh:'9:00–20:00',en:'09:00–20:00',ko:'9:00~20:00'}});
   assert.deepEqual(spot,expected);
   const withoutImages = JSON.parse(JSON.stringify(review.after));
   for (const m of withoutImages.menu) delete m.img;
