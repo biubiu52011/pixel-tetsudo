@@ -98,6 +98,18 @@
       "new": "images/観光地/雑司が谷 鬼子母神堂.jpg",
       "sha": "f642186cc7beafe0de1951a735b405b925c51a18",
       "references": 1
+    },
+    {
+      "old": "images/料理/L’ESSENTIELLE（レセンシエル）_91_フロマージュ ユズ.jpg",
+      "new": "images/料理/L’ESSENTIELLE（レセンシエル）_91_フロマージュ ユズ（柚子・山椒）.jpg",
+      "sha": "e9bc81a834e871040e12990091d5d0358e343496",
+      "references": 1
+    },
+    {
+      "old": "images/料理/L’ESSENTIELLE（レセンシエル）_92_フロレゾン.jpg",
+      "new": "images/料理/L’ESSENTIELLE（レセンシエル）_92_フロレゾン（フランボワーズ）.jpg",
+      "sha": "94a8acacc86f51d21cb4c089b435b71b1dbe2a73",
+      "references": 1
     }
   ],
   "verification": {
@@ -107,5 +119,14 @@
     "missingHero": 32,
     "cacheBefore": 93,
     "cacheAfter": 94
-  }
+  },
+  "supplementalBatches": [
+    {
+      "date": "2026-12-18",
+      "base": "f10d64c8490d5a4a2c932596027c0fd851e608f4",
+      "review": "data/core/tourism_lessentielle_image_intake_20261218.json",
+      "changes": 2,
+      "referencesChanged": 2
+    }
+  ]
 }

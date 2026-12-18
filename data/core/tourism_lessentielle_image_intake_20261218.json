@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-18",
+  "base": "f10d64c8490d5a4a2c932596027c0fd851e608f4",
+  "name": "L’ESSENTIELLE（レセンシエル）",
+  "scope": "既有三张用户上传 JPEG 的精确现役映射；按原审核匹配，不重新推断商品身份或第三方授权。",
+  "previousReview": "data/audits/tourism-lessentielle-product-images-20261218.json",
+  "uploadedImageIntake": {
+    "sourceCommit": "9afd192df987ff381377383dde5d0d5919b89f49",
+    "licenseStatus": "未独立核实第三方使用许可；非价格证据。",
+    "activeMappings": [
+      {
+        "item": "シューアラクレーム",
+        "img": "../images/料理/L’ESSENTIELLE（レセンシエル）_90_シューアラクレーム.jpg",
+        "source": "user_upload",
+        "sha256": "baf211d87fede0e45dae97a69842a805d1d5234e471a992ed74e3d67a4cb6107",
+        "blobSha": "8b3bcccccdab41e3892bffb4f68718198d036788"
+      },
+      {
+        "item": "フロマージュ ユズ（柚子・山椒）",
+        "img": "../images/料理/L’ESSENTIELLE（レセンシエル）_91_フロマージュ ユズ（柚子・山椒）.jpg",
+        "source": "user_upload",
+        "sha256": "2561b864365c4c939fdbe03b08ccc030110f10b86a5c1c7e20a0bb7f9ea3eac1",
+        "blobSha": "e9bc81a834e871040e12990091d5d0358e343496"
+      },
+      {
+        "item": "フロレゾン（フランボワーズ）",
+        "img": "../images/料理/L’ESSENTIELLE（レセンシエル）_92_フロレゾン（フランボワーズ）.jpg",
+        "source": "user_upload",
+        "sha256": "33d20625e546a06778b43e662a5d77b1da5fc588f23a3c6ee0f6f974cf07355e",
+        "blobSha": "94a8acacc86f51d21cb4c089b435b71b1dbe2a73"
+      }
+    ]
+  },
+  "filenameChanges": [
+    {
+      "old": "images/料理/L’ESSENTIELLE（レセンシエル）_91_フロマージュ ユズ.jpg",
+      "new": "images/料理/L’ESSENTIELLE（レセンシエル）_91_フロマージュ ユズ（柚子・山椒）.jpg",
+      "sha": "e9bc81a834e871040e12990091d5d0358e343496",
+      "references": 1
+    },
+    {
+      "old": "images/料理/L’ESSENTIELLE（レセンシエル）_92_フロレゾン.jpg",
+      "new": "images/料理/L’ESSENTIELLE（レセンシエル）_92_フロレゾン（フランボワーズ）.jpg",
+      "sha": "94a8acacc86f51d21cb4c089b435b71b1dbe2a73",
+      "references": 1
+    }
+  ]
+}

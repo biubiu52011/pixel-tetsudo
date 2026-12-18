@@ -10,6 +10,16 @@ const sandbox = {window:{}};
 vm.runInNewContext(read('js/tourism-type.js'), sandbox);
 const getType = sandbox.window.TourismType.getSpotType;
 const find = name => { const s=data.spots.find(s=>s.name===name); assert.ok(s,name); return s; };
+const recommendationImageExtension = /\.(?:jpe?g|png)$/;
+function verifyRecommendationImageBytes(bytes, file) {
+  if (/\.jpe?g$/.test(file)) {
+    assert.equal(bytes.subarray(0, 2).toString('hex'), 'ffd8', file);
+    assert.equal(bytes.subarray(-2).toString('hex'), 'ffd9', file + ' JPEG 尾标缺失');
+  } else {
+    assert.match(file, /\.png$/, '推荐商品图片仅允许 JPEG/PNG: ' + file);
+    assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', file);
+  }
+}
 function verifyTourismImageNames(spots, files) {
   const clean = value => value.normalize('NFC').replace(/[\s\u3000]+/gu, ' ').trim().replace(/[\\/:*?"<>|]/g, '・');
   const seen = new Set();
@@ -17,7 +27,7 @@ function verifyTourismImageNames(spots, files) {
     const name = file.split('/').at(-1);
     assert.equal(name, clean(name), '图库文件名字符或空格不规范: ' + file);
     assert.match(name, /\.(?:jpg|jpeg|png|webp|svg)$/, '图库扩展名需小写: ' + file);
-    if (file.startsWith('images/料理/') || file.startsWith('images/観光地/recommend-illustrations/')) assert.match(name, /\.(?:jpg|png)$/, '推荐商品图片仅允许 JPG/PNG: ' + file);
+    if (file.startsWith('images/料理/') || file.startsWith('images/観光地/recommend-illustrations/')) assert.match(name, recommendationImageExtension, '推荐商品图片仅允许 JPEG/PNG: ' + file);
     const key = file.normalize('NFC').toLowerCase();
     assert.ok(!seen.has(key), '图库跨平台文件名冲突: ' + file);
     seen.add(key);
@@ -36,7 +46,7 @@ function verifyTourismImageNames(spots, files) {
     for (const item of spot.menu || []) {
       for (const key of ['img', 'cover']) {
         const value = item[key];
-        if (value) assert.match(value, /\.(?:jpg|png)$/, '推荐商品图片仅允许 JPG/PNG: ' + value);
+        if (value) assert.match(value, recommendationImageExtension, '推荐商品图片仅允许 JPEG/PNG: ' + value);
         if (!value?.startsWith('../images/料理/')) continue;
         const parts = value.match(/_(\d+)_(.+)(\.[^.\/]+)$/);
         assert.ok(parts, '菜品图片须保留原编号: ' + value);
@@ -60,10 +70,7 @@ test('观光图库命名规范及跨平台文件名冲突守卫', () => {
   verifyTourismImageNames([...data.spots, ...(data.relocatedDetails || [])], files);
   for (const file of files.filter(f => f.startsWith('images/料理/') || f.startsWith('images/観光地/recommend-illustrations/'))) {
     const bytes = fs.readFileSync(path.resolve(__dirname, '..', file));
-    if (file.endsWith('.jpg')) {
-      assert.equal(bytes.subarray(0, 2).toString('hex'), 'ffd8', file);
-      assert.equal(bytes.subarray(-2).toString('hex'), 'ffd9', file + ' JPEG 尾标缺失');
-    } else assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', file);
+    verifyRecommendationImageBytes(bytes, file);
   }
   assert.throws(() => verifyTourismImageNames([], ['images/観光地/A.jpg', 'images/観光地/a.jpg']), /文件名冲突/);
   assert.throws(() => verifyTourismImageNames([], ['images/観光地/A　B.jpg']), /字符或空格/);
@@ -72,10 +79,23 @@ test('观光图库命名规范及跨平台文件名冲突守卫', () => {
   assert.throws(() => verifyTourismImageNames([{name:'景点',highlights:[{name:'看点',image:'../images/観光地/看点.jpg'}]}], []), /看点命名/);
   assert.throws(() => verifyTourismImageNames([{name:'店铺',menu:[{item:'菜品',img:'../images/料理/店铺_3_旧名.jpg'}]}], []), /菜品命名/);
   assert.throws(() => verifyTourismImageNames([{name:'店铺',menu:[{item:'菜品',img:'../images/料理/店铺_菜品.jpg'}]}], []), /原编号/);
-  for (const ext of ['webp','svg','jpeg','gif']) {
-    assert.throws(() => verifyTourismImageNames([], ['images/料理/店铺_0_商品.' + ext]), /扩展名|仅允许 JPG\/PNG/);
-    assert.throws(() => verifyTourismImageNames([{name:'店铺',menu:[{item:'商品',cover:'../images/観光地/item.' + ext}]}], []), /仅允许 JPG\/PNG/);
+  for (const ext of ['webp','svg','gif']) {
+    assert.throws(() => verifyTourismImageNames([], ['images/料理/店铺_0_商品.' + ext]), /扩展名|仅允许 JPEG\/PNG/);
+    assert.throws(() => verifyTourismImageNames([{name:'店铺',menu:[{item:'商品',cover:'../images/観光地/item.' + ext}]}], []), /仅允许 JPEG\/PNG/);
   }
+  // JPG 与 JPEG 是相同编码；扩展名仍须小写且与真实文件签名匹配。
+  const jpeg = Buffer.from('ffd800ffd9', 'hex');
+  const png = Buffer.from('89504e470d0a1a0a', 'hex');
+  for (const ext of ['jpg', 'jpeg']) {
+    const file = 'images/料理/店铺_0_商品.' + ext;
+    verifyTourismImageNames([{name:'店铺',menu:[{item:'商品',img:'../' + file}]}], [file]);
+    verifyRecommendationImageBytes(jpeg, file);
+    assert.throws(() => verifyRecommendationImageBytes(png, file));
+    assert.throws(() => verifyRecommendationImageBytes(jpeg.subarray(0, -2), file), /JPEG 尾标缺失/);
+  }
+  assert.throws(() => verifyTourismImageNames([], ['images/料理/店铺_0_商品.JPEG']), /扩展名/);
+  verifyRecommendationImageBytes(png, 'images/料理/店铺_0_商品.png');
+  assert.throws(() => verifyRecommendationImageBytes(jpeg, 'images/料理/店铺_0_商品.png'));
   verifyTourismImageNames([{name:'A/B', image:'../images/観光地/A・B.jpg', menu:[{item:'商品',img:'../images/料理/A・B_90_商品.png'}]}], ['images/観光地/A・B.jpg','images/料理/A・B_90_商品.png']);
 });
 

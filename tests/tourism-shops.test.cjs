@@ -19,6 +19,7 @@ function uploadedRecommendationMappings() {
   for (const file of [
     'data/core/tourism_kiki_kitasenju_review_20261217.json',
     'data/core/tourism_lush_coffee_review_20261218.json',
+    'data/core/tourism_lessentielle_image_intake_20261218.json',
   ]) {
     const review = JSON.parse(source(file));
     for (const m of review.uploadedImageIntake.activeMappings) {
@@ -1474,6 +1475,22 @@ test('历史餐饮撤图继续有效，仅允许明确审核的用户上传商�
       assert.equal((renderShop(spot).match(/class="dp-dish-img"/g)||[]).length, mappings.length);
       for (const m of mappings) assert.ok(renderShop(spot).includes(m.img), m.item);
     } else assert.doesNotMatch(renderShop(spot), /class="dp-dish-img"|class="dp-dish-photo-source"/, r.name);
+  }
+});
+
+test('L’ESSENTIELLE 三张审核图片保留完整商品名并在四语店铺控制器显示', () => {
+  const data = JSON.parse(source('data/core/tourism_data.json'));
+  const spot = data.spots.find(s => s.name === 'L’ESSENTIELLE（レセンシエル）');
+  const mappings = [...uploadedRecommendationMappings().values()].filter(m => m.name === spot.name);
+  assert.equal(mappings.length, 3);
+  for (const m of mappings) {
+    assert.equal(spot.menu.find(item => item.item === m.item).img, m.img);
+    assert.ok(m.img.endsWith('_' + m.item + '.jpg'), m.item);
+  }
+  for (const lang of ['ja','zh','en','ko']) {
+    const html = renderShop(spot, lang);
+    assert.equal((html.match(/class="dp-dish-img"/g) || []).length, 3);
+    for (const m of mappings) assert.ok(html.includes(m.img), lang + ' ' + m.item);
   }
 });
 
