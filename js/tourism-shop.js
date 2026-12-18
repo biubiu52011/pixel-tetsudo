@@ -26,12 +26,10 @@
   function formatShopHours(value) {
     // 最后点单不展示；若时段终点为最后点单，仅保留开店时间及闭店未确认提示。
     var marker = /(?:L\.?O\.?(?![a-z])|ＬＯ|ラストオーダー|最后点[单餐]|停止点单|last orders?|주문\s*마감|라스트\s*오더|마지막\s*주문)/i;
-    var labels = {ja:'開店・閉店時刻未確認',zh:'开店，闭店时间未确认',en:'opens; closing time unconfirmed',ko:'개점·폐점 시간 미확인'};
-    var label = labels[(C.state && C.state.lang) || 'ja'] || labels.ja;
     var hours = String(value);
     // A bare cutoff qualifier belongs to the range endpoint, not a separate closing time.
     hours = hours.replace(/(\d{1,2}:\d{2})\s*[～〜~–-]\s*\d{1,2}:\d{2}\s*(?:[（(]\s*(?:L\.?O\.?|ＬＯ|ラストオーダー|最后点[单餐]|last orders?|주문\s*마감|라스트\s*오더|마지막\s*주문)\s*[）)]|(?:L\.?O\.?|ＬＯ|最后点[单餐]|last orders?)\s*(?=\n|$))/gi, function(full, start) {
-      return start + ' ' + label;
+      return start + '～';
     });
     hours = hours.replace(/[（(]([^（）()]*)[）)]/g, function(full, inner) {
       if (!marker.test(inner)) return full;
@@ -43,18 +41,17 @@
     hours = hours.replace(/(^|\n)([^\n]*)(?=\n|$)/g, function(full, sep, line) {
       if (!marker.test(line)) return full;
       if (!/\d{1,2}:\d{2}\s*[～〜~–-]/.test(line)) {
-        var note = line.match(/閉店時刻は要確認|结束时间请确认|confirm closing time|폐점 시간 확인 필요/i);
-        return note ? sep + note[0] : '';
+        return '';
       }
       var range = line.match(/^(\s*\d{1,2}:\d{2})\s*[～〜~–-]\s*\d{1,2}:\d{2}\s*(?:L\.?O\.?|ＬＯ|最后点[单餐]|ラストオーダー|last order|주문\s*마감|라스트\s*오더)\s*$/i);
       if (range) {
-        var labels = {ja:'開店・閉店時刻未確認',zh:'开店，闭店时间未确认',en:'opens; closing time unconfirmed',ko:'개점·폐점 시간 미확인'};
-        return sep + range[1] + ' ' + (labels[C.state.lang] || labels.ja);
+        return sep + range[1] + '～';
       }
       return full;
     });
     return hours.replace(/、(?=(?:[月火水木金土日]曜|祝日|平日|休日))/g, '\n')
-      .replace(/(※)/g, '\n$1').trim();
+      .replace(/※[^\n]*/g, '')
+      .replace(/開店・閉店時刻未確認|閉店時刻は要確認|开店，闭店时间未确认|结束时间请确认|opens; closing time unconfirmed|confirm closing time|개점·폐점 시간 미확인|폐점 시간 확인 필요/gi, '').trim();
   }
 
   // 仅使用明确的人均预算；不将单品或附加费用推算为人均。
