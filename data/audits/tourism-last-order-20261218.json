@@ -106,7 +106,18 @@
         "ko": "월~토 9:00~17:00(LO), 일요일·특별휴업일 휴무. 공휴일 영업(특별휴업 제외)."
       },
       "classification": "endpoint_requires_verification",
-      "status": "pending_official_verification"
+      "status": "official_source_checked_closing_unconfirmed",
+      "verification": {
+        "date": "2026-12-18",
+        "url": "https://asakusa.pelicancafe.jp/",
+        "finding": "Regular schedule specifies 09:00 opening and 17:00 order cutoff, not closing. Sunday and special closures; public holidays generally open. Year-end special schedule must not be used as regular hours.",
+        "proposedHours": {
+          "ja": "月～土・祝日 9:00開店（閉店時刻未確認）／日曜・特別休業日休",
+          "zh": "周一至周六及节假日9:00开店（闭店时间未确认）／周日及特别休业日休息",
+          "en": "Mon–Sat and public holidays: opens at 09:00 (closing time unconfirmed); closed Sundays and special closure days",
+          "ko": "월~토·공휴일 9:00 개점(폐점 시간 미확인)／일요일·특별 휴업일 휴무"
+        }
+      }
     },
     {
       "name": "レッドロック 本店",
@@ -249,7 +260,12 @@
         "ko": "11:00~20:00(라스트 오더) / 연중무휴(연말연시 제외)"
       },
       "classification": "endpoint_requires_verification",
-      "status": "pending_official_verification"
+      "status": "conflicting_secondary_source_pending_official",
+      "verification": {
+        "date": "2026-12-18",
+        "url": "https://www.navitime.co.jp/poi?spot=02301-1405125",
+        "finding": "Secondary listing contradicts existing schedule and reports order cutoff rather than closing. Official confirmation required."
+      }
     },
     {
       "name": "日比谷松本楼",
