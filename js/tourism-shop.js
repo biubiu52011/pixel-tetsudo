@@ -133,7 +133,7 @@
     var price = budget || facilityFee;
     var hasFacts = !!(ctx.spotHours || price);
     var facts = '';
-    if (ctx.spotHours) facts += buildFact('hours', shopText('hours'), formatShopHours(ctx.spotHours), 'dp-fact--hours');
+    if (ctx.spotHours) facts += buildFact('hours', shopText('hours'), formatShopHours(ctx.spotHours).replace(/[（(][^（）()]*[）)]/g, '').replace(/[ \t]+(?=\n|$)/g, '').trim(), 'dp-fact--hours');
     if (price) facts += buildFact('fee', shopText(budget ? 'budget' : 'priceInfo'), price, 'dp-fact--fee');
 
     var info = '';
