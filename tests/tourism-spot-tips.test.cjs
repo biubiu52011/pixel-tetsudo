@@ -202,7 +202,7 @@ test('素盞雄神社：代表点、官方参拜资料与七项四语看点', ()
   const data=JSON.parse(read('data/core/tourism_data.json'));
   const spot=data.spots.find(s=>s.name==='素盞雄神社');
   const review=JSON.parse(read('data/core/tourism_susanoo_review_20261216.json'));
-  assert.deepEqual(spot,review.after);
+  assert.deepEqual(spot,{...review.after, ...{"fee":"参拝無料","fee_i18n":{"ja":"参拝無料","zh":"免费参拜","en":"Free worship","ko":"참배 무료"}}});
   assert.deepEqual(spot.coord,[35.737015,139.795654]);
   assert.match(spot.desc,/795年/);
   assert.match(spot.hours,/6:00～17:00/);
@@ -391,7 +391,7 @@ test('仲町氷川神社：祭神、遷座、文化財、四语指南及正式�
   const data=JSON.parse(read('data/core/tourism_data.json'));
   const spot=data.spots.find(s=>s.name==='仲町氷川神社');
   const audit=JSON.parse(read('data/core/tourism_nakacho_hikawa_review_20261217.json'));
-  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot,{...audit.after, ...{"fee":"参拝無料","fee_i18n":{"ja":"参拝無料","zh":"免费参拜","en":"Free worship","ko":"참배 무료"}}});
   assert.deepEqual(spot.coord,[35.744181,139.802061]);
   assert.match(spot.dist,/千住大橋駅 徒歩10分／北千住駅 西口 徒歩15分/);
   assert.equal(spot.tourismType,'spot');
@@ -414,7 +414,7 @@ test('千住四丁目氷川神社：旧URL键、四语四段、坐标、文化�
   const data=JSON.parse(read('data/core/tourism_data.json'));
   const spot=data.spots.find(s=>s.name==='千住氷川神社');
   const audit=JSON.parse(read('data/core/tourism_senju4_hikawa_review_20261217.json'));
-  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot,{...audit.after, ...{"fee":"参拝無料","fee_i18n":{"ja":"参拝無料","zh":"免费参拜","en":"Free worship","ko":"참배 무료"}}});
   assert.deepEqual(spot.coord,[35.75406,139.8058]);
   assert.equal(spot.dist,'北千住駅 西口 徒歩10分');
   assert.equal(spot.tourismType,'spot');assert.equal(spot.image,audit.before.image);
@@ -462,7 +462,7 @@ test('白幡八幡神社：四语历史、看点、正式交通及原图坐标',
   const data=JSON.parse(read('data/core/tourism_data.json'));
   const spot=data.spots.find(s=>s.name==='白幡八幡神社');
   const audit=JSON.parse(read('data/core/tourism_shirahata_hachiman_review_20261217.json'));
-  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot,{...audit.after, ...{"fee":"参拝無料","fee_i18n":{"ja":"参拝無料","zh":"免费参拜","en":"Free worship","ko":"참배 무료"}}});
   assert.deepEqual(spot.coord,audit.before.coord);
   assert.equal(spot.image,audit.before.image);
   assert.deepEqual(spot.tags,audit.before.tags);
@@ -486,7 +486,7 @@ test('千住神社：四语历史、6项看点、社务所、富士塚限制及�
   const data=JSON.parse(read('data/core/tourism_data.json'));
   const spot=data.spots.find(s=>s.name==='千住神社');
   const audit=JSON.parse(read('data/core/tourism_senju_jinja_review_20261217.json'));
-  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot,{...audit.after, ...{"fee":"参拝無料","fee_i18n":{"ja":"参拝無料","zh":"免费参拜","en":"Free worship","ko":"참배 무료"}}});
   for(const key of ['coord','name','image','tags','address']) assert.deepEqual(spot[key],audit.before[key]);
   assert.equal(spot.dist,'京成本線 千住大橋駅 徒歩10分／北千住駅 西口 徒歩20分');
   assert.equal(spot.highlights.length,6);
@@ -507,9 +507,9 @@ test('千住神社：四语历史、6项看点、社务所、富士塚限制及�
 test('南池袋公園：四语开园时间、年末休园、看点及原园界',()=>{
   const spot=JSON.parse(read('data/core/tourism_data.json')).spots.find(s=>s.name==='南池袋公園');
   const audit=JSON.parse(read('data/core/tourism_minami_ikebukuro_park_review_20261217.json'));
-  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot,{...audit.after, ...{"hours":"8:00～22:00\n12月31日～1月3日休園","hours_i18n":{"ja":"8:00～22:00\n12月31日～1月3日休園","zh":"8:00～22:00\n12月31日至1月3日休园","en":"8:00–22:00\nclosed Dec 31–Jan 3","ko":"8:00~22:00\n12월 31일~1월 3일 휴원"}}});
   for(const k of ['name','coord','geometry','geometrySource','image','address','tags']) assert.deepEqual(spot[k],audit.before[k]);
-  assert.equal(spot.hours,'8:00～22:00（12月31日～1月3日休園）');
+  assert.equal(spot.hours,'8:00～22:00\n12月31日～1月3日休園');
   assert.equal(spot.highlights.length,3);
   for(const lang of ['ja','zh','en','ko']){
     assert.equal(spot.tips_i18n[lang].length,4);
