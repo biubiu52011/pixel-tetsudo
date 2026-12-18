@@ -189,12 +189,26 @@ test('AREUM BAGEL 七款获授权加盟店商品裁切图、北千住参考价�
  const spot=find('AREUM BAGEL 北千住店'),audit=JSON.parse(read('data/audits/tourism-areum-bagel-image-intake-20261218.json'));
  const mappings=audit.officialImageIntake.activeMappings;
  const stripped=structuredClone(spot);for(const item of stripped.menu)delete item.img;
- assert.deepEqual(stripped,audit.after);
+ // 历史审计保留原始价格格式；用户要求只在现役菜单去除纯来源年月。
+ const expected=structuredClone(audit.after);
+ for(const item of expected.menu.slice(3)){
+   const evidence=audit.contentEvidence.newItems.find(v=>v.item===item.item);
+   assert.equal(item.price,evidence.referencePrice+'（2026-06）');
+   item.price=evidence.referencePrice;
+ }
+ assert.deepEqual(stripped,expected);
  assert.deepEqual(stripped.menu.slice(0,3),audit.before.menu);
  const base=structuredClone(stripped);base.menu=base.menu.slice(0,3);base.menu_i18n=base.menu_i18n.slice(0,3);assert.deepEqual(base,audit.before);
  assert.equal(spot.menu.length,8);assert.equal(mappings.length,7);assert.equal(spot.menu.find(m=>m.item==='ドバイチョコ').img,undefined);
  assert.deepEqual(spot.menu.filter(m=>m.img).map(m=>[m.item,m.img]),mappings.map(m=>[m.item,m.img]));
- for (const item of spot.menu.slice(3)){const p=audit.contentEvidence.newItems.find(v=>v.item===item.item);assert.equal(item.price,p.referencePrice+'（2026-06）');assert.equal(p.asOf,'2026-06-18');}
+ for (const item of spot.menu.slice(3)){const p=audit.contentEvidence.newItems.find(v=>v.item===item.item);assert.equal(item.price,p.referencePrice);assert.equal(p.asOf,'2026-06-18');}
  const crypto=require('node:crypto');for(const old of audit.officialImageIntake.retainedHistoricalFiles){const b=fs.readFileSync(path.resolve(__dirname,'..',old.path)); assert.equal(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),old.blobSha);assert.ok(!mappings.some(m=>m.img==='../'+old.path));}
- for(const lang of langs){const {C,render}=detailRenderers(lang).shop,html=render(spot);assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,7,lang);assert.equal((html.match(/class="dp-dish-placeholder"/g)||[]).length,1,lang);assert.match(html,/data-hidden-count="2"/);for(const m of mappings)assert.ok(html.includes(m.img),lang+' '+m.item);for(const m of spot.menu_i18n)assert.ok(html.includes(C.escapeHtml(m[lang])),lang+' '+m[lang]);assert.doesNotMatch(html,/https?:\/\/(?:moltofresco\.jp|www\.adachikanko\.net)/);}
+ for(const lang of langs){const {C,render}=detailRenderers(lang).shop,html=render(spot);assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,7,lang);assert.equal((html.match(/class="dp-dish-placeholder"/g)||[]).length,1,lang);assert.match(html,/data-hidden-count="2"/);for(const m of mappings)assert.ok(html.includes(m.img),lang+' '+m.item);for(const m of spot.menu_i18n)assert.ok(html.includes(C.escapeHtml(m[lang])),lang+' '+m[lang]);assert.doesNotMatch(html,/https?:\/\/(?:moltofresco\.jp|www\.adachikanko\.net)/);assert.doesNotMatch(html,/2026-06/);}
+});
+
+test('现役推荐商品价格不混入纯来源年月备注',()=>{
+ const data=JSON.parse(read('data/core/tourism_data.json'));
+ for(const spot of data.spots)for(const item of spot.menu||[]){
+   assert.doesNotMatch(item.price||'', /[（(]\s*20\d{2}[-年](?:0?[1-9]|1[0-2])月?\s*[）)]/u, spot.name+' '+item.item);
+ }
 });
