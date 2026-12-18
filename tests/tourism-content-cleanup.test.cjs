@@ -71,7 +71,6 @@ test('括号范围与费用补充说明：68项四语迁移及三类型真实控
     assert.equal(source[lang].replace(/\s*[（(]/,'\n').replace(/[）)]$/,''),newText,spot.name+' '+lang);
    }
    const type=renderers.spot.C.getSpotType(spot),{C,render}=renderers[type];counts[type]++;
-   if(type==='shop'&&entry.field==='hours'&&["食堂ソラノシタ","北千住fuji","千寿宿 玄","天ぷら立ち飲み 蓮","Bar Sora [宇宙]"].includes(entry.name)) display=expected.split('\n')[0].trim();
    const html=render(spot);
    const facts=type==='shop'?html.match(/<div class="dp-facts[\s\S]*?(?=<div class="dp-access"|<\/header>)/)?.[0]:html.match(/<div class="info-grid">[\s\S]*?(?=<\/div><\/div>)/)?.[0];
    assert.ok(facts?.includes(C.escapeHtml(newText)),spot.name+' '+lang+' '+type+' 信息主值和说明须在同一基本信息区');
@@ -123,6 +122,7 @@ test('第二批末尾备注：74项四语逐字拆行、字段结构及可见信
     const labels={ja:'開店・閉店時刻未確認',zh:'开店，闭店时间未确认',en:'opens; closing time unconfirmed',ko:'개점·폐점 시간 미확인'};
     display='11:30 '+labels[lang]+'\n'+expected.split('\n')[1];
    }
+   if(type==='shop'&&entry.field==='hours'&&["食堂ソラノシタ","北千住fuji","千寿宿 玄","天ぷら立ち飲み 蓮","Bar Sora [宇宙]"].includes(entry.name)) display=expected.split('\n')[0].trim();
    const html=render(spot);
    const facts=type==='shop'?html.match(/<div class="dp-facts[\s\S]*?(?=<div class="dp-access"|<\/header>)/)?.[0]:html.match(/<div class="info-grid">[\s\S]*?(?=<\/div><\/div>)/)?.[0];
    assert.ok(facts?.includes(C.escapeHtml(display)),entry.name+' '+lang+' '+type+' 信息主值和说明须在同一基本信息区');
