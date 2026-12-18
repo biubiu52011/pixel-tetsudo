@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "scope": "Food-related tags; heuristic triage only, not source verification",
+  "scope": "Food-related tags; original heuristic triage retained; selected per-person budget findings independently reviewed",
   "source": "data/core/tourism_data.json",
   "counts": {
     "other_price_review": 133,
@@ -304,7 +304,20 @@
     {
       "name": "365 Anniversary",
       "fee": "ランチ 1,500円前後",
-      "category": "meal_budget_candidate"
+      "category": "meal_budget_candidate",
+      "averageSpendReview": {
+        "checkedOn": "2026-12-18",
+        "status": "reviewed_budget",
+        "budget": {
+          "lunch": "¥1,000–1,999 (Tabelog review aggregation)",
+          "dinner": "up to ¥4,000 (Retty estimate)"
+        },
+        "sources": [
+          "https://tabelog.com/saitama/A1103/A110301/11045338/",
+          "https://retty.me/area/PRE11/ARE50/SUB5004/100001294869/"
+        ],
+        "note": "Dinner is an upper-bound estimate, not a demonstrated ¥3,000–3,999 range. Retain different source qualifiers."
+      }
     },
     {
       "name": "音楽喫茶アカシア",
@@ -364,7 +377,19 @@
     {
       "name": "北海道めんこい くまちゃん温泉 渋谷本館",
       "fee": "ランチ 2,000円〜 / ディナー 3,000円〜",
-      "category": "meal_budget_candidate"
+      "category": "meal_budget_candidate",
+      "averageSpendReview": {
+        "checkedOn": "2026-12-18",
+        "status": "reviewed_budget",
+        "budget": {
+          "lunch": "¥2,000–2,999 (published budget)",
+          "dinner": "¥3,000–3,999 (published budget)"
+        },
+        "sources": [
+          "https://tabelog.com/tokyo/A1303/A130301/13302683/"
+        ],
+        "note": "Current Tabelog listing calls site 渋谷店; address matches 32-12 Udagawacho. Review-based lunch ¥1,000–1,999 and dinner ¥4,000–4,999 differ from published budget."
+      }
     },
     {
       "name": "ほぼ上野オスシマチ",
@@ -374,7 +399,17 @@
     {
       "name": "JICA地球ひろば 食のゾーン J's Cafe",
       "fee": "ランチ 650円前後",
-      "category": "meal_budget_candidate"
+      "category": "meal_budget_candidate",
+      "averageSpendReview": {
+        "checkedOn": "2026-12-18",
+        "status": "budget_unconfirmed",
+        "budget": null,
+        "sources": [
+          "https://www.jica.go.jp/domestic/hiroba/about/cafe/index.html",
+          "https://tabelog.com/tokyo/A1309/A130904/13160162/"
+        ],
+        "note": "Official cafe page provides menu/service context, not a reliable per-person average. Previous ¥650 lunch figure must not be represented as verified average."
+      }
     },
     {
       "name": "NECOT COFFEE HOUSE",
@@ -449,7 +484,18 @@
     {
       "name": "さかづきBrewing",
       "fee": "ディナー 3,000円前後",
-      "category": "meal_budget_candidate"
+      "category": "meal_budget_candidate",
+      "averageSpendReview": {
+        "checkedOn": "2026-12-18",
+        "status": "reviewed_budget_address_mismatch",
+        "budget": {
+          "general": "¥3,000–3,999 (published budget)"
+        },
+        "sources": [
+          "https://tabelog.com/tokyo/A1324/A132402/13250996/"
+        ],
+        "note": "Database address 千住旭町11-10 is former location. Current source address 千住1-20-11. Verify location mapping separately, no automatic overwrite."
+      }
     },
     {
       "name": "アヤセベーカリー",
