@@ -31,22 +31,32 @@ function reviewedRecommendationMappings() {
       mappings.set(key, { ...m, name: review.name });
     }
   }
-  // 此处只登记明确获用户公开使用授权的 Bar Brass 官方商品图；不允许任意官网图片或历史封面恢复。
-  for (const [file, items] of [
-    ['data/audits/tourism-bar-brass-bourbon-intake-20261218.json', ['バーボン']],
-    ['data/audits/tourism-bar-brass-review-20261218.json', ['スモーク盛合せ','カクテル','モルトスコッチ']],
+  // 只登记逐项获用户授权的店家商品实拍；不允许任意官网图片或历史封面恢复。
+  for (const [file, name, items] of [
+    ['data/audits/tourism-bar-brass-bourbon-intake-20261218.json', 'Bar Brass', ['バーボン']],
+    ['data/audits/tourism-bar-brass-review-20261218.json', 'Bar Brass', ['スモーク盛合せ','カクテル','モルトスコッチ']],
+    ['data/audits/tourism-areum-bagel-image-intake-20261218.json', 'AREUM BAGEL 北千住店', ['プレーンベーグル','抹茶あんこ餅','塩チョコ','さつま芋','明太チーズ','トリプルチーズ','ペパロニチーズ']],
   ]) {
     const review = JSON.parse(source(file));
-    assert.equal(review.name, 'Bar Brass');
+    assert.equal(review.name, name);
     assert.equal(review.officialImageIntake.authorizationConfirmed, true);
     assert.deepEqual(review.officialImageIntake.activeMappings.map(m=>m.item), items);
     for (const m of review.officialImageIntake.activeMappings) {
       const key = JSON.stringify([review.name, m.item]);
       assert.ok(!mappings.has(key), key + ' 图片映射重复');
       assert.equal(m.source, 'merchant_official_user_authorized');
-      assert.match(m.sourcePage, /^https:\/\/bar-brass\.com\//);
-      assert.match(m.sourceUrl, /^https:\/\/bar-brass\.com\/wp-content\/uploads\//);
-      assert.equal(m.img, '../images/料理/Bar Brass_' + m.index + '_' + m.item + '.jpg');
+      if (name === 'Bar Brass') {
+        assert.match(m.sourcePage, /^https:\/\/bar-brass\.com\//);
+        assert.match(m.sourceUrl, /^https:\/\/bar-brass\.com\/wp-content\/uploads\//);
+      } else {
+        assert.equal(review.officialImageIntake.sourceBranch, 'AREUM BAGEL 神戸元町店');
+        assert.equal(m.sourcePage, 'https://moltofresco.jp/areumbagel/');
+        assert.equal(m.sourceUrl, 'https://moltofresco.jp/wp-content/uploads/2026/03/096ce15a3e8ac0dcb668056d4e3d186e.jpg');
+        assert.equal(m.index, 93 + items.indexOf(m.item));
+        assert.deepEqual(m.originalDimensions, [1414,2000]);
+        assert.ok(m.cropBox && m.dimensions);
+      }
+      assert.equal(m.img, '../images/料理/' + name + '_' + m.index + '_' + m.item + '.jpg');
       assert.ok(m.identity && m.transformation);
       const bytes = fs.readFileSync(path.resolve(__dirname, '..', m.img.replace(/^\.\.\//,'')));
       assert.equal(bytes.subarray(0,2).toString('hex'), 'ffd8', key);
@@ -358,7 +368,10 @@ test('recommendations and practical visit notes are separate and generated snaps
   // 延续不可变审计快照：分别读取新批次的完整前后记录。
   const subsequentReviews = ['tourism_vidulus_review_20261216.json','tourism_matsuzaki_review_20261216.json','tourism_tsumura_review_20261216.json','tourism_enomoto_review_20261216.json','tourism_ogiya_review_20261216.json','tourism_obana_review_20261216.json','tourism_ramp_zero_review_20261217.json','tourism_kiku_sushi_review_20261217.json','tourism_kiki_kitasenju_review_20261217.json','tourism_kitchen_frypan_review_20261217.json','tourism_kissa_kura_review_20261218.json']
     .map(file => JSON.parse(source('data/core/'+file)));
-  const reviewedRecords = [...reconciliation.records,...subsequentReviews];
+  // AREUM 专项 after 仅保存内容变更，不含图片；新增图片由严格授权映射另计。
+  const areumContentReview = JSON.parse(source('data/audits/tourism-areum-bagel-image-intake-20261218.json'));
+  assert.ok(areumContentReview.after.menu.every(m=>!m.img&&!m.cover));
+  const reviewedRecords = [...reconciliation.records,...subsequentReviews,areumContentReview];
   const prior=countMedia(reviewedRecords.map(r=>r.before));
   const next=countMedia(reviewedRecords.map(r=>r.after));
   assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image - withdrawal.totals.items + restored.size - formatReview.removed.length,
@@ -1494,7 +1507,14 @@ test('历史餐饮撤图继续有效，仅允许明确审核的用户上传及�
         assert.deepEqual(spot.menu, menuReview.after.menu);
         continue;
       }
-      for (const field of Object.keys(m.removed)) assert.equal(matches[0][field], undefined, r.name + ' ' + field);
+      for (const field of Object.keys(m.removed)) {
+        // 唯一例外是新授权的商品独立实拍；绝不恢复历史撤下的那个 img。
+        const replacement = restored.get(JSON.stringify([r.name,m.item]));
+        if (field === 'img' && replacement) {
+          assert.notEqual(replacement.img,m.removed.img,r.name+' 历史原图不得自动恢复');
+          assert.equal(matches[0].img,replacement.img);
+        } else assert.equal(matches[0][field], undefined, r.name + ' ' + field);
+      }
     }
     const mappings = [...restored.values()].filter(m => m.name === r.name);
     assert.ok(spot.menu.every(item => !item.cover && !item.coverRole && !item.imageDisclosure && !item.imageGeneratedAt), r.name + ' 不得恢复已撤下的餐饮图片字段');

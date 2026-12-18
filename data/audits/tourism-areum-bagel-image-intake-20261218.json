@@ -1,0 +1,494 @@
+{
+  "date": "2026-12-18",
+  "base": "92efbe5dde1d4cdc2305e1043e42d8f598154c09",
+  "name": "AREUM BAGEL 北千住店",
+  "scope": "用户确认七款官方加盟店菜单实拍的公开使用及裁切授权，新增五项北千住店观光协会取材已列商品；不改旧三项文字与价格、主图、坐标、营业事实。",
+  "before": {
+    "name": "AREUM BAGEL 北千住店",
+    "coord": [
+      35.74967,
+      139.80241
+    ],
+    "dist": "北千住駅西口から徒歩約3分",
+    "desc": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+    "tags": [
+      "all",
+      "food",
+      "shop",
+      "bakery"
+    ],
+    "image": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+    "hours": "11:00〜19:00\n売り切れ次第終了",
+    "fee": "ベーグル 380円〜",
+    "name_i18n": {
+      "ja": "AREUM BAGEL 北千住店",
+      "zh": "AREUM BAGEL 北千住店",
+      "en": "Areum Bagel Kitasenju",
+      "ko": "아름 베이글 기타센주"
+    },
+    "desc_i18n": {
+      "ja": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+      "zh": "由韩国人气烘焙咖啡店\"Bakery Ten\"监制的贝果专门店。2025年春天1号店开业后迅速成为话题，正接连开设多家分店，人气高涨。最大的特色是以独自反复改良的制法做出的弹牙松软口感。高含水量的面团水煮后烘烤，沉甸甸的重量和尺寸吃得很满足。越嚼越能感受到小麦丰富的香气和风味。每天早上在店内现烤的贝果，从原味到甜点系、奶酪咸点系共11种。当天售完即止，中午过后就有售罄的日子，排队是必然的。",
+      "en": "A bagel specialist produced by the popular Korean bakery cafe \"Bakery Ten.\" The first shop opened in spring 2025 and became a sensation overnight; locations are multiplying in quick succession. The defining feature is the dense-yet-fluffy texture of a method refined in-house: high-hydration dough, boiled and baked, weighty and generous in size, deeply satisfying. The more you chew, the more the wheat's aroma and flavor unfold. Baked in-store every morning, the bagels run eleven kinds from plain to sweet and cheese-savory. Sold until the day's batch is gone — some days sell out by early afternoon, so be ready to queue.",
+      "ko": "한국의 인기 베이커리 카페 'Bakery Ten'이 프로듀스하는 베이글 전문점. 2025년 봄 1호점을 오픈하자 순식간에 화제가 되어 잇따라 다점포 전개 중인 인기예요. 가장 큰 특징은 독자적으로 개량을 거듭한 제법으로 완성하는 쫀득하고 폭신한 식감. 고함수 반죽을 삶아 구워 내 묵직한 무게감과 사이즈로 든든함도 충분해요. 씹을수록 밀가루의 풍부한 향과 풍미가 퍼져요. 매일 아침 매장에서 구워 내는 베이글은 플레인을 비롯해 디저트류, 치즈를 쓴 식사류까지 총 11종. 당일 판매분이 소진되면 마감하는 스타일로 오후가 지나면 완판되는 날도 있어 줄 서는 건 필수예요."
+    },
+    "hours_i18n": {
+      "ja": "11:00〜19:00\n売り切れ次第終了",
+      "zh": "11:00～19:00\n售罄即止",
+      "en": "11:00–19:00\ncloses when sold out",
+      "ko": "11:00~19:00\n매진 시 마감"
+    },
+    "fee_i18n": {
+      "ja": "ベーグル 380円〜",
+      "zh": "贝果 380日元起",
+      "en": "Bagels from ¥380",
+      "ko": "베이글 380엔~"
+    },
+    "address": "東京都足立区千住2-31",
+    "menu": [
+      {
+        "item": "プレーンベーグル",
+        "price": "380円"
+      },
+      {
+        "item": "抹茶あんこ餅",
+        "price": "570円"
+      },
+      {
+        "item": "ドバイチョコ",
+        "price": "750円"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "プレーンベーグル",
+        "zh": "原味贝果",
+        "en": "Plain bagel",
+        "ko": "플레인 베이글"
+      },
+      {
+        "ja": "抹茶あんこ餅",
+        "zh": "抹茶红豆麻薯贝果",
+        "en": "Matcha anko mochi bagel",
+        "ko": "말차 앙코 모찌 베이글"
+      },
+      {
+        "ja": "ドバイチョコ",
+        "zh": "迪拜巧克力贝果",
+        "en": "Dubai chocolate bagel",
+        "ko": "두바이 초콜릿 베이글"
+      }
+    ]
+  },
+  "after": {
+    "name": "AREUM BAGEL 北千住店",
+    "coord": [
+      35.74967,
+      139.80241
+    ],
+    "dist": "北千住駅西口から徒歩約3分",
+    "desc": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+    "tags": [
+      "all",
+      "food",
+      "shop",
+      "bakery"
+    ],
+    "image": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+    "hours": "11:00〜19:00\n売り切れ次第終了",
+    "fee": "ベーグル 380円〜",
+    "name_i18n": {
+      "ja": "AREUM BAGEL 北千住店",
+      "zh": "AREUM BAGEL 北千住店",
+      "en": "Areum Bagel Kitasenju",
+      "ko": "아름 베이글 기타센주"
+    },
+    "desc_i18n": {
+      "ja": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+      "zh": "由韩国人气烘焙咖啡店\"Bakery Ten\"监制的贝果专门店。2025年春天1号店开业后迅速成为话题，正接连开设多家分店，人气高涨。最大的特色是以独自反复改良的制法做出的弹牙松软口感。高含水量的面团水煮后烘烤，沉甸甸的重量和尺寸吃得很满足。越嚼越能感受到小麦丰富的香气和风味。每天早上在店内现烤的贝果，从原味到甜点系、奶酪咸点系共11种。当天售完即止，中午过后就有售罄的日子，排队是必然的。",
+      "en": "A bagel specialist produced by the popular Korean bakery cafe \"Bakery Ten.\" The first shop opened in spring 2025 and became a sensation overnight; locations are multiplying in quick succession. The defining feature is the dense-yet-fluffy texture of a method refined in-house: high-hydration dough, boiled and baked, weighty and generous in size, deeply satisfying. The more you chew, the more the wheat's aroma and flavor unfold. Baked in-store every morning, the bagels run eleven kinds from plain to sweet and cheese-savory. Sold until the day's batch is gone — some days sell out by early afternoon, so be ready to queue.",
+      "ko": "한국의 인기 베이커리 카페 'Bakery Ten'이 프로듀스하는 베이글 전문점. 2025년 봄 1호점을 오픈하자 순식간에 화제가 되어 잇따라 다점포 전개 중인 인기예요. 가장 큰 특징은 독자적으로 개량을 거듭한 제법으로 완성하는 쫀득하고 폭신한 식감. 고함수 반죽을 삶아 구워 내 묵직한 무게감과 사이즈로 든든함도 충분해요. 씹을수록 밀가루의 풍부한 향과 풍미가 퍼져요. 매일 아침 매장에서 구워 내는 베이글은 플레인을 비롯해 디저트류, 치즈를 쓴 식사류까지 총 11종. 당일 판매분이 소진되면 마감하는 스타일로 오후가 지나면 완판되는 날도 있어 줄 서는 건 필수예요."
+    },
+    "hours_i18n": {
+      "ja": "11:00〜19:00\n売り切れ次第終了",
+      "zh": "11:00～19:00\n售罄即止",
+      "en": "11:00–19:00\ncloses when sold out",
+      "ko": "11:00~19:00\n매진 시 마감"
+    },
+    "fee_i18n": {
+      "ja": "ベーグル 380円〜",
+      "zh": "贝果 380日元起",
+      "en": "Bagels from ¥380",
+      "ko": "베이글 380엔~"
+    },
+    "address": "東京都足立区千住2-31",
+    "menu": [
+      {
+        "item": "プレーンベーグル",
+        "price": "380円"
+      },
+      {
+        "item": "抹茶あんこ餅",
+        "price": "570円"
+      },
+      {
+        "item": "ドバイチョコ",
+        "price": "750円"
+      },
+      {
+        "item": "塩チョコ",
+        "price": "570円（2026-06）",
+        "sourceType": "official",
+        "sourceUrl": "https://moltofresco.jp/areumbagel/",
+        "verifiedAt": "2026-12-18"
+      },
+      {
+        "item": "さつま芋",
+        "price": "570円（2026-06）",
+        "sourceType": "official",
+        "sourceUrl": "https://moltofresco.jp/areumbagel/",
+        "verifiedAt": "2026-12-18"
+      },
+      {
+        "item": "明太チーズ",
+        "price": "690円（2026-06）",
+        "sourceType": "official",
+        "sourceUrl": "https://moltofresco.jp/areumbagel/",
+        "verifiedAt": "2026-12-18"
+      },
+      {
+        "item": "トリプルチーズ",
+        "price": "590円（2026-06）",
+        "sourceType": "official",
+        "sourceUrl": "https://moltofresco.jp/areumbagel/",
+        "verifiedAt": "2026-12-18"
+      },
+      {
+        "item": "ペパロニチーズ",
+        "price": "590円（2026-06）",
+        "sourceType": "official",
+        "sourceUrl": "https://moltofresco.jp/areumbagel/",
+        "verifiedAt": "2026-12-18"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "プレーンベーグル",
+        "zh": "原味贝果",
+        "en": "Plain bagel",
+        "ko": "플레인 베이글"
+      },
+      {
+        "ja": "抹茶あんこ餅",
+        "zh": "抹茶红豆麻薯贝果",
+        "en": "Matcha anko mochi bagel",
+        "ko": "말차 앙코 모찌 베이글"
+      },
+      {
+        "ja": "ドバイチョコ",
+        "zh": "迪拜巧克力贝果",
+        "en": "Dubai chocolate bagel",
+        "ko": "두바이 초콜릿 베이글"
+      },
+      {
+        "ja": "塩チョコ",
+        "zh": "盐巧克力贝果",
+        "en": "Salted chocolate bagel",
+        "ko": "소금 초콜릿 베이글"
+      },
+      {
+        "ja": "さつま芋",
+        "zh": "红薯贝果",
+        "en": "Sweet potato bagel",
+        "ko": "고구마 베이글"
+      },
+      {
+        "ja": "明太チーズ",
+        "zh": "明太子芝士贝果",
+        "en": "Mentaiko cheese bagel",
+        "ko": "명란 치즈 베이글"
+      },
+      {
+        "ja": "トリプルチーズ",
+        "zh": "三重芝士贝果",
+        "en": "Triple cheese bagel",
+        "ko": "트리플 치즈 베이글"
+      },
+      {
+        "ja": "ペパロニチーズ",
+        "zh": "意式辣肠芝士贝果",
+        "en": "Pepperoni cheese bagel",
+        "ko": "페퍼로니 치즈 베이글"
+      }
+    ]
+  },
+  "contentEvidence": {
+    "branchFactsDate": "2026-06-18",
+    "branchFactsSource": "https://www.adachikanko.net/recommend/2026_06_01",
+    "brandMenuSource": "https://moltofresco.jp/areumbagel/",
+    "pricePolicy": "新增五项价格使用足立区观光交流协会于2026-06-18实际取材的北千住店价格，并在正文逐项注明2026-06；神户元町店官方菜单同款同价仅用于交叉核对，非北千住当前定价保证。原有抹茶570円保留，神户菜单590円不转移。品牌方菜单仅作为同品牌商品名称及实拍身份来源。",
+    "newItems": [
+      {
+        "item": "塩チョコ",
+        "referencePrice": "570円",
+        "asOf": "2026-06-18",
+        "sourceUrl": "https://www.adachikanko.net/recommend/2026_06_01",
+        "sourceType": "local_tourism_field_report"
+      },
+      {
+        "item": "さつま芋",
+        "referencePrice": "570円",
+        "asOf": "2026-06-18",
+        "sourceUrl": "https://www.adachikanko.net/recommend/2026_06_01",
+        "sourceType": "local_tourism_field_report"
+      },
+      {
+        "item": "明太チーズ",
+        "referencePrice": "690円",
+        "asOf": "2026-06-18",
+        "sourceUrl": "https://www.adachikanko.net/recommend/2026_06_01",
+        "sourceType": "local_tourism_field_report"
+      },
+      {
+        "item": "トリプルチーズ",
+        "referencePrice": "590円",
+        "asOf": "2026-06-18",
+        "sourceUrl": "https://www.adachikanko.net/recommend/2026_06_01",
+        "sourceType": "local_tourism_field_report"
+      },
+      {
+        "item": "ペパロニチーズ",
+        "referencePrice": "590円",
+        "asOf": "2026-06-18",
+        "sourceUrl": "https://www.adachikanko.net/recommend/2026_06_01",
+        "sourceType": "local_tourism_field_report"
+      }
+    ]
+  },
+  "officialImageIntake": {
+    "authorizationConfirmed": true,
+    "authorizationDate": "2026-12-18",
+    "licenseStatus": "用户明确确认拥有这七款同品牌官方加盟店菜单实拍的公开使用及裁切授权；未独立取得权利人许可文件，不标为开放版权。",
+    "sourceBranch": "AREUM BAGEL 神戸元町店",
+    "sourcePage": "https://moltofresco.jp/areumbagel/",
+    "sourceUrl": "https://moltofresco.jp/wp-content/uploads/2026/03/096ce15a3e8ac0dcb668056d4e3d186e.jpg",
+    "activeMappings": [
+      {
+        "item": "プレーンベーグル",
+        "index": 93,
+        "img": "../images/料理/AREUM BAGEL 北千住店_93_プレーンベーグル.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://moltofresco.jp/areumbagel/",
+        "sourceUrl": "https://moltofresco.jp/wp-content/uploads/2026/03/096ce15a3e8ac0dcb668056d4e3d186e.jpg",
+        "identity": "AREUM BAGEL 神戸元町加盟店官方菜单独立标注「プレーン」的同品牌商品实拍。仅作商品外观代表；不证明北千住店当前供应、价格或分店拍摄地点。",
+        "transformation": "从官网原始 JPEG 按该商品在菜单的位置直接裁切，去除所有名称及价格文字；不生成、不补画、不改变商品内容。JPEG quality 94, subsampling 0。",
+        "originalDimensions": [
+          1414,
+          2000
+        ],
+        "cropBox": [
+          539,
+          111,
+          879,
+          443
+        ],
+        "dimensions": [
+          340,
+          332
+        ],
+        "originalSha256": "d30d7539e2d3aeec9d14fa984f8c461b57be62c81d08672de54d207b714d77e5",
+        "sha256": "9545bc1318115174db42fed4442b0cf0386cf05bd66a79e34c8cff4b8960f20d",
+        "blobSha": "82f74792c2c682326461398bf8e47f8f4df6de78",
+        "byteLength": 33426
+      },
+      {
+        "item": "抹茶あんこ餅",
+        "index": 94,
+        "img": "../images/料理/AREUM BAGEL 北千住店_94_抹茶あんこ餅.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://moltofresco.jp/areumbagel/",
+        "sourceUrl": "https://moltofresco.jp/wp-content/uploads/2026/03/096ce15a3e8ac0dcb668056d4e3d186e.jpg",
+        "identity": "AREUM BAGEL 神戸元町加盟店官方菜单独立标注「抹茶あんこ餅」的同品牌商品实拍。仅作商品外观代表；不证明北千住店当前供应、价格或分店拍摄地点。",
+        "transformation": "从官网原始 JPEG 按该商品在菜单的位置直接裁切，去除所有名称及价格文字；不生成、不补画、不改变商品内容。JPEG quality 94, subsampling 0。",
+        "originalDimensions": [
+          1414,
+          2000
+        ],
+        "cropBox": [
+          982,
+          1029,
+          1303,
+          1326
+        ],
+        "dimensions": [
+          321,
+          297
+        ],
+        "originalSha256": "d30d7539e2d3aeec9d14fa984f8c461b57be62c81d08672de54d207b714d77e5",
+        "sha256": "ccf4cf4abe563240f8b326ab4fbbfca10648f285b72d555c297c2dd7cd95799a",
+        "blobSha": "688a735492ff3badc15a841557b08abda4175f6f",
+        "byteLength": 46799
+      },
+      {
+        "item": "塩チョコ",
+        "index": 95,
+        "img": "../images/料理/AREUM BAGEL 北千住店_95_塩チョコ.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://moltofresco.jp/areumbagel/",
+        "sourceUrl": "https://moltofresco.jp/wp-content/uploads/2026/03/096ce15a3e8ac0dcb668056d4e3d186e.jpg",
+        "identity": "AREUM BAGEL 神戸元町加盟店官方菜单独立标注「塩チョコ」的同品牌商品实拍。仅作商品外观代表；不证明北千住店当前供应、价格或分店拍摄地点。",
+        "transformation": "从官网原始 JPEG 按该商品在菜单的位置直接裁切，去除所有名称及价格文字；不生成、不补画、不改变商品内容。JPEG quality 94, subsampling 0。",
+        "originalDimensions": [
+          1414,
+          2000
+        ],
+        "cropBox": [
+          172,
+          568,
+          504,
+          900
+        ],
+        "dimensions": [
+          332,
+          332
+        ],
+        "originalSha256": "d30d7539e2d3aeec9d14fa984f8c461b57be62c81d08672de54d207b714d77e5",
+        "sha256": "0da93adb3eea12efde3cd338a8cee987963444c20c1f3b68a4c86a645cad3a31",
+        "blobSha": "2f7b563564e47637f58cb76a2899a3e10fbf69d4",
+        "byteLength": 39146
+      },
+      {
+        "item": "さつま芋",
+        "index": 96,
+        "img": "../images/料理/AREUM BAGEL 北千住店_96_さつま芋.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://moltofresco.jp/areumbagel/",
+        "sourceUrl": "https://moltofresco.jp/wp-content/uploads/2026/03/096ce15a3e8ac0dcb668056d4e3d186e.jpg",
+        "identity": "AREUM BAGEL 神戸元町加盟店官方菜单独立标注「さつまいも」的同品牌商品实拍。仅作商品外观代表；不证明北千住店当前供应、价格或分店拍摄地点。",
+        "transformation": "从官网原始 JPEG 按该商品在菜单的位置直接裁切，去除所有名称及价格文字；不生成、不补画、不改变商品内容。JPEG quality 94, subsampling 0。",
+        "originalDimensions": [
+          1414,
+          2000
+        ],
+        "cropBox": [
+          978,
+          572,
+          1310,
+          904
+        ],
+        "dimensions": [
+          332,
+          332
+        ],
+        "originalSha256": "d30d7539e2d3aeec9d14fa984f8c461b57be62c81d08672de54d207b714d77e5",
+        "sha256": "4f05fd6886072fbfdbc8ab355c027ee99ada30892f49dd4cddb49a57a4d5a666",
+        "blobSha": "51e0402e662e4e0ca719b22779f7525e02f51191",
+        "byteLength": 44023
+      },
+      {
+        "item": "明太チーズ",
+        "index": 97,
+        "img": "../images/料理/AREUM BAGEL 北千住店_97_明太チーズ.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://moltofresco.jp/areumbagel/",
+        "sourceUrl": "https://moltofresco.jp/wp-content/uploads/2026/03/096ce15a3e8ac0dcb668056d4e3d186e.jpg",
+        "identity": "AREUM BAGEL 神戸元町加盟店官方菜单独立标注「明太チーズ」的同品牌商品实拍。仅作商品外观代表；不证明北千住店当前供应、价格或分店拍摄地点。",
+        "transformation": "从官网原始 JPEG 按该商品在菜单的位置直接裁切，去除所有名称及价格文字；不生成、不补画、不改变商品内容。JPEG quality 94, subsampling 0。",
+        "originalDimensions": [
+          1414,
+          2000
+        ],
+        "cropBox": [
+          184,
+          1459,
+          496,
+          1754
+        ],
+        "dimensions": [
+          312,
+          295
+        ],
+        "originalSha256": "d30d7539e2d3aeec9d14fa984f8c461b57be62c81d08672de54d207b714d77e5",
+        "sha256": "04786f3019d112a163645393dc8bfb8130d191ca01592c8132c73bfe215eb59f",
+        "blobSha": "246285bef15126e9608f91dd7da0aba20f88e109",
+        "byteLength": 35066
+      },
+      {
+        "item": "トリプルチーズ",
+        "index": 98,
+        "img": "../images/料理/AREUM BAGEL 北千住店_98_トリプルチーズ.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://moltofresco.jp/areumbagel/",
+        "sourceUrl": "https://moltofresco.jp/wp-content/uploads/2026/03/096ce15a3e8ac0dcb668056d4e3d186e.jpg",
+        "identity": "AREUM BAGEL 神戸元町加盟店官方菜单独立标注「トリプルチーズ」的同品牌商品实拍。仅作商品外观代表；不证明北千住店当前供应、价格或分店拍摄地点。",
+        "transformation": "从官网原始 JPEG 按该商品在菜单的位置直接裁切，去除所有名称及价格文字；不生成、不补画、不改变商品内容。JPEG quality 94, subsampling 0。",
+        "originalDimensions": [
+          1414,
+          2000
+        ],
+        "cropBox": [
+          955,
+          125,
+          1271,
+          439
+        ],
+        "dimensions": [
+          316,
+          314
+        ],
+        "originalSha256": "d30d7539e2d3aeec9d14fa984f8c461b57be62c81d08672de54d207b714d77e5",
+        "sha256": "0d07cd5b6fbf7296ef1ee9cdb0e2e23e604180db8b65bc3504035c620fd067d2",
+        "blobSha": "532123402f3b73c4dc8a43104c5848e27b8b9484",
+        "byteLength": 36933
+      },
+      {
+        "item": "ペパロニチーズ",
+        "index": 99,
+        "img": "../images/料理/AREUM BAGEL 北千住店_99_ペパロニチーズ.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://moltofresco.jp/areumbagel/",
+        "sourceUrl": "https://moltofresco.jp/wp-content/uploads/2026/03/096ce15a3e8ac0dcb668056d4e3d186e.jpg",
+        "identity": "AREUM BAGEL 神戸元町加盟店官方菜单独立标注「ペパロニチーズ」的同品牌商品实拍。仅作商品外观代表；不证明北千住店当前供应、价格或分店拍摄地点。",
+        "transformation": "从官网原始 JPEG 按该商品在菜单的位置直接裁切，去除所有名称及价格文字；不生成、不补画、不改变商品内容。JPEG quality 94, subsampling 0。",
+        "originalDimensions": [
+          1414,
+          2000
+        ],
+        "cropBox": [
+          187,
+          129,
+          496,
+          441
+        ],
+        "dimensions": [
+          309,
+          312
+        ],
+        "originalSha256": "d30d7539e2d3aeec9d14fa984f8c461b57be62c81d08672de54d207b714d77e5",
+        "sha256": "203c4ff8c379991e9165b137714d72cd15fb51beedd4d57ab212f0ee180bc992",
+        "blobSha": "ca9c876b53e00427f50e74307116682f4a337ab9",
+        "byteLength": 43888
+      }
+    ],
+    "pending": [
+      {
+        "item": "ドバイチョコ",
+        "reason": "官方加盟店菜单未列该款；历史第三方图片未获此次公开使用授权，不恢复。现役文字及既有价格原样保留。"
+      }
+    ],
+    "retainedHistoricalFiles": [
+      {
+        "path": "images/料理/AREUM BAGEL 北千住店_90_抹茶あんこ餅.jpg",
+        "blobSha": "aeab1c58b24181f4bae949594b224fbd42ed1c02"
+      },
+      {
+        "path": "images/料理/AREUM BAGEL 北千住店_91_ドバイチョコ.jpg",
+        "blobSha": "412d934b884ff90f9f6cc61f9b99d28af6a07bee"
+      },
+      {
+        "path": "images/料理/AREUM BAGEL 北千住店_92_プレーンベーグル.jpg",
+        "blobSha": "1489b5cdc8c1f75a45536323211086acbb37fb4e"
+      }
+    ]
+  }
+}

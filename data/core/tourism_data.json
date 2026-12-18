@@ -49196,15 +49196,57 @@
       "menu": [
         {
           "item": "プレーンベーグル",
-          "price": "380円"
+          "price": "380円",
+          "img": "../images/料理/AREUM BAGEL 北千住店_93_プレーンベーグル.jpg"
         },
         {
           "item": "抹茶あんこ餅",
-          "price": "570円"
+          "price": "570円",
+          "img": "../images/料理/AREUM BAGEL 北千住店_94_抹茶あんこ餅.jpg"
         },
         {
           "item": "ドバイチョコ",
           "price": "750円"
+        },
+        {
+          "item": "塩チョコ",
+          "price": "570円（2026-06）",
+          "sourceType": "official",
+          "sourceUrl": "https://moltofresco.jp/areumbagel/",
+          "verifiedAt": "2026-12-18",
+          "img": "../images/料理/AREUM BAGEL 北千住店_95_塩チョコ.jpg"
+        },
+        {
+          "item": "さつま芋",
+          "price": "570円（2026-06）",
+          "sourceType": "official",
+          "sourceUrl": "https://moltofresco.jp/areumbagel/",
+          "verifiedAt": "2026-12-18",
+          "img": "../images/料理/AREUM BAGEL 北千住店_96_さつま芋.jpg"
+        },
+        {
+          "item": "明太チーズ",
+          "price": "690円（2026-06）",
+          "sourceType": "official",
+          "sourceUrl": "https://moltofresco.jp/areumbagel/",
+          "verifiedAt": "2026-12-18",
+          "img": "../images/料理/AREUM BAGEL 北千住店_97_明太チーズ.jpg"
+        },
+        {
+          "item": "トリプルチーズ",
+          "price": "590円（2026-06）",
+          "sourceType": "official",
+          "sourceUrl": "https://moltofresco.jp/areumbagel/",
+          "verifiedAt": "2026-12-18",
+          "img": "../images/料理/AREUM BAGEL 北千住店_98_トリプルチーズ.jpg"
+        },
+        {
+          "item": "ペパロニチーズ",
+          "price": "590円（2026-06）",
+          "sourceType": "official",
+          "sourceUrl": "https://moltofresco.jp/areumbagel/",
+          "verifiedAt": "2026-12-18",
+          "img": "../images/料理/AREUM BAGEL 北千住店_99_ペパロニチーズ.jpg"
         }
       ],
       "menu_i18n": [
@@ -49225,6 +49267,36 @@
           "zh": "迪拜巧克力贝果",
           "en": "Dubai chocolate bagel",
           "ko": "두바이 초콜릿 베이글"
+        },
+        {
+          "ja": "塩チョコ",
+          "zh": "盐巧克力贝果",
+          "en": "Salted chocolate bagel",
+          "ko": "소금 초콜릿 베이글"
+        },
+        {
+          "ja": "さつま芋",
+          "zh": "红薯贝果",
+          "en": "Sweet potato bagel",
+          "ko": "고구마 베이글"
+        },
+        {
+          "ja": "明太チーズ",
+          "zh": "明太子芝士贝果",
+          "en": "Mentaiko cheese bagel",
+          "ko": "명란 치즈 베이글"
+        },
+        {
+          "ja": "トリプルチーズ",
+          "zh": "三重芝士贝果",
+          "en": "Triple cheese bagel",
+          "ko": "트리플 치즈 베이글"
+        },
+        {
+          "ja": "ペパロニチーズ",
+          "zh": "意式辣肠芝士贝果",
+          "en": "Pepperoni cheese bagel",
+          "ko": "페퍼로니 치즈 베이글"
         }
       ]
     },
