@@ -161,10 +161,6 @@
 .article-content--shop .dp-menu-inline-toggle:hover, .article-content--shop .dp-menu-viewall:hover {
   border-color: var(--dp-accent); color: var(--dp-accent);
 }
-.article-content--shop .dp-menu-disclaimer, .dp-menu-modal .dp-menu-disclaimer {
-  margin: 12px 0 0; padding: 8px 10px; border-left: 3px solid var(--border);
-  background: var(--bg3); color: var(--text-muted); font-size: 12px; line-height: 1.6;
-}
 
 /* 4. Reading: collapse long copy; attach historical visitor notes instead of extra cards. */
 .article-content--shop .dp-text {

@@ -161,13 +161,36 @@ test('带官方来源的推荐项保留内容且菜单不显示外链', () => {
   assert.doesNotMatch(html, /class="dp-dish-name">徒歩3分/);
 });
 
-test('old entries have a clear unverified label instead of implied official sourcing', () => {
+test('旧推荐不渲染核验提示也不暗示官方来源', () => {
   const html = renderShop({
     name: 'Cafe', tags: ['food'],
     menu: [{ item: 'Coffee', price: '500円' }],
   });
-  assert.match(html, /情報未確認/);
-  assert.doesNotMatch(html, /公式情報/);
+  assert.doesNotMatch(html, /dp-menu-disclaimer|情報未確認|公式情報/);
+});
+
+test('四语所有推荐规模均不渲染未核验提示，保留价格、证据及完整菜单', () => {
+  const forbidden = /dp-menu-disclaimer|detail\.unverified|情報未確認|信息待核实|Details unverified|정보 미확인|公式情報/;
+  for (const lang of ['ja', 'zh', 'en', 'ko']) {
+    for (const total of [1, 6, 7, 12, 13, 15]) {
+      const menu = Array.from({length:total}, (_,i) => ({item:'商品'+i, price:(100+i)+'円',
+        ...(i%3===0 ? {sourceType:'secondary',sourceUrl:'https://example.com/secondary'} :
+          i%3===1 ? {sourceType:'official',sourceUrl:'https://example.com/official'} : {})}));
+      const spot = {name:'Mixed source shop', tags:['food'], menu};
+      const original = JSON.stringify(spot);
+      const html = renderShop(spot, lang);
+      assert.doesNotMatch(html, forbidden);
+      assert.doesNotMatch(html, /example\.com|dp-dish-source/);
+      assert.equal(JSON.stringify(spot), original, '来源元数据及商品不变');
+      assert.equal((html.match(/class="dp-dish-price"/g)||[]).length,total>12?total+6:total);
+      if(total>12) assert.match(html,/role="dialog" aria-modal="true"/);
+      else if(total>6) assert.match(html,/class="dp-menu-inline-toggle"/);
+      else assert.doesNotMatch(html,/dp-menu-inline-toggle|role="dialog"/);
+    }
+  }
+  assert.doesNotMatch(source('js/tourism-shop.js'), /dp-menu-disclaimer|detail\.unverified/);
+  assert.doesNotMatch(source('css/tourism-shop.css'), /dp-menu-disclaimer/);
+  assert.doesNotMatch(source('js/translations.js'), /"detail\.unverified"/);
 });
 
 test('reported-closed venue has a warning and is not shown as an active menu', () => {
@@ -974,7 +997,7 @@ test('撤除未核验菜品照片后两店保留统一推荐列表与完整占�
   assert.equal((html.match(/class="dp-dish-placeholder"/g)||[]).length,4);
   assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,0);
   assert.doesNotMatch(html,/たから家_\d+_.*?\.svg|data-gallery-idx="/);
-  assert.match(html,/情報未確認/);
+  assert.doesNotMatch(html,/dp-menu-disclaimer|情報未確認|公式情報/);
 });
 
 
@@ -1132,7 +1155,7 @@ test('Red Rock canonical location is the Kobe original store', () => {
 });
 
 
-test('ポポー retains the shop template and clearly unverified secondary menu examples', () => {
+test('ポポー保持店铺模板及二手资料推荐，来源不渲染为前端提示', () => {
   const { spots } = JSON.parse(source('data/core/tourism_data.json'));
   const spot = spots.find(s => s.name === 'ポポー');
   assert.equal(spot.tourismType, 'shop');
@@ -1143,7 +1166,7 @@ test('ポポー retains the shop template and clearly unverified secondary menu 
   for (const lang of ['ja','zh','en','ko']) {
     assert.ok(spot.desc_i18n[lang] && spot.hours_i18n[lang] && spot.fee_i18n[lang]);
     const html = renderShop(spot, lang);
-    assert.match(html, /情報未確認/);
+    assert.doesNotMatch(html, /dp-menu-disclaimer|情報未確認|公式情報/);
     assert.doesNotMatch(html, /class="dp-dish-price"/);
     for (const item of spot.menu_i18n.map(m => m[lang]).slice(0,6)) assert.ok(html.includes(item), item);
   }
@@ -1468,7 +1491,7 @@ test('LUSH-COFFEE 三张用户 JPG 原始字节、商品一一映射及四语渲
     assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,3);
     for (const m of intake.activeMappings) assert.ok(html.includes(m.img));
     for (const m of spot.menu_i18n) assert.ok(html.includes(m[lang]));
-    assert.match(html,/情報未確認/); // 原先未核实的商品价格不能借图片变成官方证据。
+    assert.doesNotMatch(html,/dp-menu-disclaimer|情報未確認|公式情報/); // 仅隐藏提示，前后审计及原始商品来源保持不变。
     assert.doesNotMatch(html,/dp-dish-photo-source/);
   }
 });

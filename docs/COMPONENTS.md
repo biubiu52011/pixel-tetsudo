@@ -70,6 +70,7 @@
 | 详情上下文、介绍、看点、指南、楼层、地图 | `js/tourism-core.js` / `TourismDetailCore` | 三类型共用；介绍转义后保留换行；沿用用户定位或手选当前车站，出口只取该站已核验且符合距离上限的出口 |
 | 景点正文组装 | `js/tourism-spot.js` | 基本信息（费用固定 `detail.info_fee`）、介绍、楼层、指南、地图 |
 | 活动、店铺组装 | `js/tourism-event.js`、`js/tourism-shop.js` | 保留各类型原有布局 |
+| 店铺推荐商品和完整菜单 | `js/tourism-shop.js` / `buildRecommendationsCard` | 1–6 全量、7–12 页内展开、13+ 弹窗；四语不渲染通用核验提示或来源链接，图片、价格、内部来源及闭店/迁址警告保留 |
 | 共用及类型视觉 | `css/tourism-styles.css`、`css/tourism-{spot,event,shop}.css` | 类型样式限定于所属页面 |
 
 `TourismDetailCore.buildGuideHtml(spot)` 为景点指南入口；内部

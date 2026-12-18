@@ -191,10 +191,6 @@
     var modalExpand = total > 12;
     var title = C.escapeHtml(C.t('detail.menu'));
     var modalId = 'dpMenuModal_0';
-    var unverified = items.some(function(entry) {
-      return !(entry.item.sourceType === 'official' && entry.item.sourceUrl
-        && /^https:\/\//i.test(entry.item.sourceUrl));
-    });
     var html = '<section class="dp-card dp-menu" aria-labelledby="dp-recs-heading"><div class="dp-menu-head">'
       + '<h2 class="dp-sec-title" id="dp-recs-heading">' + title + '</h2>'
       + '<span class="dp-menu-count">' + total + '</span></div>'
@@ -210,8 +206,7 @@
       html += '<button type="button" class="dp-menu-viewall" data-modal="' + modalId + '">'
         + C.escapeHtml(C.t('detail.view_all')) + ' &rsaquo;</button>';
     }
-    html += (unverified ? '<p class="dp-menu-disclaimer">' + C.escapeHtml(C.t('detail.unverified')) + '</p>' : '')
-      + '</section>';
+    html += '</section>';
     if (!modalExpand) return html;
     return html + '<div class="dp-menu-modal" id="' + modalId
       + '" role="dialog" aria-modal="true" aria-labelledby="dp-menu-modal-title">'
@@ -220,7 +215,6 @@
       + '<button type="button" class="dp-menu-modal-close" aria-label="' + C.escapeHtml(shopText('close'))
       + '">&times;</button></div><div class="dp-menu-modal-grid">'
       + buildMenuItems(spot, items)
-      + (unverified ? '<p class="dp-menu-disclaimer">' + C.escapeHtml(C.t('detail.unverified')) + '</p>' : '')
       + '</div></div></div>';
   }
 
