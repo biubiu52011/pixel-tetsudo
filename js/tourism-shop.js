@@ -30,7 +30,7 @@
     hours = hours.replace(/[（(]([^（）()]*)[）)]/g, function(full, inner) {
       if (!marker.test(inner)) return full;
       var keep = inner.split(/[、，,；;]/).filter(function(part) {
-        return !marker.test(part) && /売切|売り切|售完|售罄|sold out|소진|時短|缩短|shortened|단축|最終入店|最晚入店|last entry|최종 입장|観光協会|观光协会|tourism association|관광협회/i.test(part);
+        return !marker.test(part) && /売切|売り切|售完|售罄|sold out|소진|時短|缩短|shortened|단축|最終入店|最晚入店|last entry|최종 입장|観光協会|观光协会|tourism association|관광협회|閉店時刻は要確認|结束时间请确认|confirm closing time|폐점 시간 확인 필요/i.test(part);
       });
       return keep.length ? full.charAt(0) + keep.join('、').trim() + full.slice(-1) : '';
     });
@@ -118,7 +118,7 @@
     var spot = ctx.spot;
     var budget = formatShopBudget(spot);
     var rawFee = typeof spot.fee === 'object' ? spot.fee.ja : spot.fee;
-    var facilityFee = !budget && /入場料|入館料|入浴料|利用料|体験料|体験[^\n]*\d|レッスン[^\n]*\d|入店無料|入場無料|入館無料/.test(String(rawFee || '')) ? ctx.spotFee : '';
+    var facilityFee = !budget && /入場料|入館料|入浴料|利用料|\d+日利用|体験料|体験[^\n]*\d|レッスン[^\n]*\d|入店無料|入場無料|入館無料/.test(String(rawFee || '')) ? ctx.spotFee : '';
     var price = budget || facilityFee;
     var hasFacts = !!(ctx.spotHours || price);
     var facts = '';
