@@ -32,25 +32,30 @@ function reviewedRecommendationMappings() {
     }
   }
   // 此处只登记明确获用户公开使用授权的 Bar Brass 官方商品图；不允许任意官网图片或历史封面恢复。
-  const review = JSON.parse(source('data/audits/tourism-bar-brass-review-20261218.json'));
-  assert.equal(review.name, 'Bar Brass');
-  assert.equal(review.officialImageIntake.authorizationConfirmed, true);
-  assert.deepEqual(review.officialImageIntake.activeMappings.map(m=>m.item), ['スモーク盛合せ','カクテル','モルトスコッチ']);
-  for (const m of review.officialImageIntake.activeMappings) {
-    const key = JSON.stringify([review.name, m.item]);
-    assert.ok(!mappings.has(key), key + ' 图片映射重复');
-    assert.equal(m.source, 'merchant_official_user_authorized');
-    assert.match(m.sourcePage, /^https:\/\/bar-brass\.com\//);
-    assert.match(m.sourceUrl, /^https:\/\/bar-brass\.com\/wp-content\/uploads\//);
-    assert.equal(m.img, '../images/料理/Bar Brass_' + m.index + '_' + m.item + '.jpg');
-    assert.ok(m.identity && m.transformation);
-    const bytes = fs.readFileSync(path.resolve(__dirname, '..', m.img.replace(/^\.\.\//,'')));
-    assert.equal(bytes.subarray(0,2).toString('hex'), 'ffd8', key);
-    assert.equal(bytes.subarray(-2).toString('hex'), 'ffd9', key);
-    assert.equal(bytes.length, m.byteLength, key);
-    assert.equal(createHash('sha256').update(bytes).digest('hex'), m.sha256, key);
-    assert.equal(createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex'), m.blobSha, key);
-    mappings.set(key, { ...m, name: review.name });
+  for (const [file, items] of [
+    ['data/audits/tourism-bar-brass-bourbon-intake-20261218.json', ['バーボン']],
+    ['data/audits/tourism-bar-brass-review-20261218.json', ['スモーク盛合せ','カクテル','モルトスコッチ']],
+  ]) {
+    const review = JSON.parse(source(file));
+    assert.equal(review.name, 'Bar Brass');
+    assert.equal(review.officialImageIntake.authorizationConfirmed, true);
+    assert.deepEqual(review.officialImageIntake.activeMappings.map(m=>m.item), items);
+    for (const m of review.officialImageIntake.activeMappings) {
+      const key = JSON.stringify([review.name, m.item]);
+      assert.ok(!mappings.has(key), key + ' 图片映射重复');
+      assert.equal(m.source, 'merchant_official_user_authorized');
+      assert.match(m.sourcePage, /^https:\/\/bar-brass\.com\//);
+      assert.match(m.sourceUrl, /^https:\/\/bar-brass\.com\/wp-content\/uploads\//);
+      assert.equal(m.img, '../images/料理/Bar Brass_' + m.index + '_' + m.item + '.jpg');
+      assert.ok(m.identity && m.transformation);
+      const bytes = fs.readFileSync(path.resolve(__dirname, '..', m.img.replace(/^\.\.\//,'')));
+      assert.equal(bytes.subarray(0,2).toString('hex'), 'ffd8', key);
+      assert.equal(bytes.subarray(-2).toString('hex'), 'ffd9', key);
+      assert.equal(bytes.length, m.byteLength, key);
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), m.sha256, key);
+      assert.equal(createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex'), m.blobSha, key);
+      mappings.set(key, { ...m, name: review.name });
+    }
   }
   return mappings;
 }

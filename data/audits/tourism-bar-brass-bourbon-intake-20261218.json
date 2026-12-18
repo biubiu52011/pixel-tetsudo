@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-18",
+  "base": "77d6dc705ddade372c1e4219f9797af1a7790c2b",
+  "name": "Bar Brass",
+  "scope": "续查并补齐此前待核的波本推荐实拍；不修改既有三张图片、介绍、主图、时间、商品、价格或坐标。",
+  "priorAudit": "data/audits/tourism-bar-brass-review-20261218.json",
+  "officialImageIntake": {
+    "authorizationConfirmed": true,
+    "authorizationDate": "2026-12-18",
+    "licenseStatus": "用户明确确认拥有官网对应商品实拍的公开使用授权；未独立取得权利人许可文件，不标为开放版权。",
+    "activeMappings": [
+      {
+        "item": "バーボン",
+        "index": 0,
+        "img": "../images/料理/Bar Brass_0_バーボン.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://bar-brass.com/2019/10/26/%E3%81%8A%E9%99%B0%E6%A7%98%E3%81%A723%E5%91%A8%E5%B9%B4%F0%9F%8E%89/",
+        "sourceUrl": "https://bar-brass.com/wp-content/uploads/2019/10/8EA6D5F0-A48D-46E1-8093-6CB5F3459231.jpeg",
+        "sourcePostId": 740,
+        "sourceMediaId": 741,
+        "dimensions": [
+          696,
+          1400
+        ],
+        "identity": "北千住店2019-10-26官方23周年公告中的实际店内酒瓶，右侧 Maker's Mark Cask Strength 酒标为 Kentucky Straight Bourbon Whisky；仅证明历史店铺类别实拍，不代表该酒款目前有货或售价650円。",
+        "transformation": "原图 EXIF 方向规整后裁切右侧 (1911, 1068, 3024, 3306)，聚焦波本酒瓶，缩小到696×1400并以JPEG质量88编码。",
+        "originalDimensions": [
+          3024,
+          4032
+        ],
+        "cropBox": [
+          1911,
+          1068,
+          3024,
+          3306
+        ],
+        "originalSha256": "ec1c6cc367c0493a2ad3bf94568604b74df49ac9455fcfe097a3d1d705d438c5",
+        "sha256": "6f9fedfdb8b1fea3b4f65ccae5e41e3ee700f0fb4252db40a9ab4aaea59d8c90",
+        "blobSha": "b632506af1b5a37591ab54cefa22aba40efa56b3",
+        "byteLength": 221338
+      }
+    ],
+    "pending": []
+  }
+}
