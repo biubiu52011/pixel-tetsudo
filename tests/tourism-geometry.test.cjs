@@ -411,3 +411,46 @@ test('江北公園鹿浜五丁目两处真实范围与四语资料',()=>{
   const g=box.window.TourismDetailCore.buildContext(s,'Akabane').mapGeometry;assert.equal(g.type,'MultiPolygon');
   for(const engine of ['leaflet','maplibre'])assert.ok(run(engine,g).some(c=>c[0]==='bounds'));
 });
+
+
+test('千住ほんちょう公園四语资料、相邻两块真实边界和公园错译回归',()=>{
+  const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const audit=JSON.parse(read('data/core/tourism_senju_honcho_park_review_20261219.json'));
+  const spot=data.spots.find(s=>s.name==='千住ほんちょう公園');
+  assert.deepEqual(spot.geometry,audit.geometry);
+  assert.deepEqual(spot.geometrySource,audit.geometrySource);
+  assert.deepEqual(spot.coord,[35.752623,139.804252]);
+  const ring=spot.geometry.coordinates[0];
+  assert.deepEqual(ring[0],ring.at(-1));
+  const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  for(let i=0;i<ring.length-1;i++)for(let j=i+2;j<ring.length-1;j++){
+    if(i===0&&j===ring.length-2)continue;
+    assert.ok(!(cross(ring[i],ring[i+1],ring[j])*cross(ring[i],ring[i+1],ring[j+1])<0&&cross(ring[j],ring[j+1],ring[i])*cross(ring[j],ring[j+1],ring[i+1])<0),'边界自交');
+  }
+  for(const lang of ['ja','zh','en','ko']){
+    const box={window:{currentLang:lang}};
+    for(const f of ['js/tourism-type.js','js/translations.js','js/tourism-core.js'])vm.runInNewContext(read(f),box);
+    const C=box.window.TourismDetailCore;
+    let render, html;
+    C.start=fn=>{render=fn;};
+    C.renderInto=(ctx,quick,body)=>{html=body;};
+    vm.runInNewContext(read('js/tourism-spot.js'),box);
+    render(spot,'');
+    assert.ok(html.includes(C.escapeHtml(spot.hours_i18n[lang])));
+    assert.ok(html.includes(C.escapeHtml(spot.fee_i18n[lang])));
+    assert.ok(html.includes(C.escapeHtml(spot.desc_i18n[lang].split('\n')[0])));
+    assert.ok(html.includes('tourismMap'));
+    const g=C.buildContext(spot,'').mapGeometry;
+    for(const engine of ['leaflet','maplibre'])assert.ok(run(engine,g).some(c=>c[0]==='bounds'));
+    for(const record of audit.basicInfoCorrections){
+      const p=data.spots.find(s=>s.name===record.name);
+      for(const key of ['hours','fee','hours_i18n','fee_i18n'])assert.deepEqual(p[key],record.after[key]);
+      render(p,'');
+      assert.doesNotMatch(html,/依店铺而异|店内消费另计|Varies by shop|Paid on consumption|점포에 따라 상이|이용료 별도/);
+    }
+  }
+  assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);
+  const offline={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),offline);
+  assert.equal(JSON.stringify(offline.window.RAILWAY_TOURISM),JSON.stringify(data));
+});

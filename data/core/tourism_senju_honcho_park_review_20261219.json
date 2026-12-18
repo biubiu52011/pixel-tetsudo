@@ -1,0 +1,614 @@
+{
+  "date": "2026-12-19",
+  "baseline": "696419e714aaa7cd98739ff1b116f959f3252a7f",
+  "name": "千住ほんちょう公園",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          139.8038244,
+          35.7527423
+        ],
+        [
+          139.8038076,
+          35.7527016
+        ],
+        [
+          139.8040128,
+          35.7526481
+        ],
+        [
+          139.8047173,
+          35.7524522
+        ],
+        [
+          139.8047805,
+          35.752542
+        ],
+        [
+          139.8045968,
+          35.7525931
+        ],
+        [
+          139.8043699,
+          35.752645
+        ],
+        [
+          139.8040333,
+          35.7527046
+        ],
+        [
+          139.8038244,
+          35.7527423
+        ]
+      ]
+    ]
+  },
+  "geometrySource": {
+    "provider": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "url": "https://www.openstreetmap.org/way/224120517",
+    "sourceSnapshot": "https://www.openstreetmap.org/api/0.6/way/224120517/full.json",
+    "sourceWays": [
+      {
+        "url": "https://www.openstreetmap.org/way/224120517",
+        "version": 5
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/224120506",
+        "version": 1
+      }
+    ],
+    "verifiedAt": "2026-12-19",
+    "scope": "Union of adjacent named playground and historic notice-board polygons sharing one edge; mapped visitor area, not legal or surveyed boundary. Coverage may be incomplete (approximately 42% smaller than the ward reference area). Representative point uses ward map link, not a verified entrance.",
+    "officialReference": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/senjyuhontyou.html",
+    "officialAreaReference": "https://www.city.adachi.tokyo.jp/documents/45137/6_huzokusyorui.pdf#page=49",
+    "osmAreaM2": 781,
+    "officialReferenceAreaM2": 1351.54,
+    "reviewStatus": "partial-mapped-reference"
+  },
+  "coord": [
+    35.752623,
+    139.804252
+  ],
+  "sourceWays": [
+    {
+      "id": 224120517,
+      "version": 5,
+      "nodes": [
+        2329499331,
+        2329499322,
+        9965056402,
+        4516288353,
+        2329499320,
+        2329499324,
+        2329499331
+      ],
+      "url": "https://www.openstreetmap.org/api/0.6/way/224120517/full.json"
+    },
+    {
+      "id": 224120506,
+      "version": 1,
+      "nodes": [
+        2329499336,
+        2329499331,
+        2329499324,
+        2329499326,
+        2329499336
+      ],
+      "url": "https://www.openstreetmap.org/api/0.6/way/224120506/full.json"
+    }
+  ],
+  "contentSources": [
+    "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/senjyuhontyou.html",
+    "https://www.adachikanko.net/spot/id-179",
+    "https://san-tatsu.jp/spots/440574/",
+    "https://www.city.adachi.tokyo.jp/k-iji/takosan.html",
+    "https://www.adachikanko.net/recommend/春のおすすめ！桜ウォーキングコース　あだち五色桜の散歩みちコース"
+  ],
+  "otherSources": [
+    "https://www.adachikanko.net/spot/id-184",
+    "https://www.ces-net.jp/biotop/riyouannai.html",
+    "https://parks.prfj.or.jp/oyata/facilities/",
+    "https://www.tokyo-park.or.jp/park/toneri/index.html",
+    "https://www.tokyo-park.or.jp/park/higashi-ayase/index.html",
+    "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/002.html",
+    "https://www.city.adachi.tokyo.jp/midori/kaminumatahigashikouen.html",
+    "https://www.city.adachi.tokyo.jp/sports/shisetsu/sousupo-out.html",
+    "https://www.adachi-faq.jp/faq.asp?faqno=FAQ01189"
+  ],
+  "basicInfoCorrections": [
+    {
+      "name": "あだち五色桜の散歩みち",
+      "before": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        }
+      },
+      "after": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "全天开放",
+          "en": "Open 24 hours",
+          "ko": "24시간 개방"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        }
+      }
+    },
+    {
+      "name": "伊興遺跡公園",
+      "before": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        }
+      },
+      "after": {
+        "hours": "9:30～16:00\n展示館 10:00～16:00\n12月29日～1月3日ほか休館",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "9:30～16:00\n展示館 10:00～16:00\n12月29日～1月3日ほか休館",
+          "zh": "9:30～16:00\n展览馆 10:00～16:00\n12月29日至1月3日等休馆",
+          "en": "09:30–16:00\nExhibition hall 10:00–16:00\nHall closed Dec 29–Jan 3 and other designated days",
+          "ko": "9:30~16:00\n전시관 10:00~16:00\n12월 29일~1월 3일 등 전시관 휴관"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        }
+      }
+    },
+    {
+      "name": "千住ほんちょう公園",
+      "before": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        }
+      },
+      "after": {
+        "hours": "常時開放",
+        "fee": "入園無料",
+        "hours_i18n": {
+          "ja": "常時開放",
+          "zh": "全天开放",
+          "en": "Open 24 hours",
+          "ko": "24시간 개방"
+        },
+        "fee_i18n": {
+          "ja": "入園無料",
+          "zh": "免费入园",
+          "en": "Free admission",
+          "ko": "입장 무료"
+        }
+      }
+    },
+    {
+      "name": "青和ばら公園",
+      "before": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        }
+      },
+      "after": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "全天开放",
+          "en": "Open 24 hours",
+          "ko": "24시간 개방"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        }
+      }
+    },
+    {
+      "name": "総合スポーツセンター公園",
+      "before": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        }
+      },
+      "after": {
+        "hours": "終日開放",
+        "fee": "公園利用無料（一部スポーツ施設有料）",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "全天开放",
+          "en": "Open 24 hours",
+          "ko": "24시간 개방"
+        },
+        "fee_i18n": {
+          "ja": "公園利用無料（一部スポーツ施設有料）",
+          "zh": "公园免费，部分体育设施收费",
+          "en": "Park access free; some sports facilities charge fees",
+          "ko": "공원 무료, 일부 체육시설 유료"
+        }
+      }
+    },
+    {
+      "name": "上沼田東公園",
+      "before": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        }
+      },
+      "after": {
+        "hours": "終日開放",
+        "fee": "公園利用無料（一部スポーツ施設は予約制）",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "全天开放",
+          "en": "Open 24 hours",
+          "ko": "24시간 개방"
+        },
+        "fee_i18n": {
+          "ja": "公園利用無料（一部スポーツ施設は予約制）",
+          "zh": "公园免费，部分体育设施需预约",
+          "en": "Park access free; reservations required for some sports facilities",
+          "ko": "공원 무료, 일부 체육시설 예약제"
+        }
+      }
+    },
+    {
+      "name": "大谷田南公園",
+      "before": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        }
+      },
+      "after": {
+        "hours": "11～1月 9:00～16:00\n2～4月・9～10月 9:00～17:00\n5～8月 9:00～17:30\n12月29日～1月3日休園",
+        "fee": "入園無料（一部遊具有料）",
+        "hours_i18n": {
+          "ja": "11～1月 9:00～16:00\n2～4月・9～10月 9:00～17:00\n5～8月 9:00～17:30\n12月29日～1月3日休園",
+          "zh": "11月至1月 9:00～16:00\n2月至4月、9月至10月 9:00～17:00\n5月至8月 9:00～17:30\n12月29日至1月3日休园",
+          "en": "Nov–Jan 09:00–16:00\nFeb–Apr and Sep–Oct 09:00–17:00\nMay–Aug 09:00–17:30\nClosed Dec 29–Jan 3",
+          "ko": "11~1월 9:00~16:00\n2~4월·9~10월 9:00~17:00\n5~8월 9:00~17:30\n12월 29일~1월 3일 휴원"
+        },
+        "fee_i18n": {
+          "ja": "入園無料（一部遊具有料）",
+          "zh": "免费入园，部分游乐设施收费",
+          "en": "Free admission; some rides charge fees",
+          "ko": "입장 무료, 일부 놀이시설 유료"
+        }
+      }
+    },
+    {
+      "name": "都立舎人公園",
+      "before": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        }
+      },
+      "after": {
+        "hours": "終日開放",
+        "fee": "入園無料（一部施設有料）",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "全天开放",
+          "en": "Open 24 hours",
+          "ko": "24시간 개방"
+        },
+        "fee_i18n": {
+          "ja": "入園無料（一部施設有料）",
+          "zh": "免费入园，部分设施收费",
+          "en": "Free admission; some facilities charge fees",
+          "ko": "입장 무료, 일부 시설 유료"
+        }
+      }
+    },
+    {
+      "name": "都立東綾瀬公園",
+      "before": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        }
+      },
+      "after": {
+        "hours": "終日開放",
+        "fee": "入園無料（一部施設有料）",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "全天开放",
+          "en": "Open 24 hours",
+          "ko": "24시간 개방"
+        },
+        "fee_i18n": {
+          "ja": "入園無料（一部施設有料）",
+          "zh": "免费入园，部分设施收费",
+          "en": "Free admission; some facilities charge fees",
+          "ko": "입장 무료, 일부 시설 유료"
+        }
+      }
+    },
+    {
+      "name": "足立堀之内公園",
+      "before": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        }
+      },
+      "after": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "全天开放",
+          "en": "Open 24 hours",
+          "ko": "24시간 개방"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        }
+      }
+    },
+    {
+      "name": "葛西用水親水水路",
+      "before": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        }
+      },
+      "after": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "全天开放",
+          "en": "Open 24 hours",
+          "ko": "24시간 개방"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        }
+      }
+    },
+    {
+      "name": "神明六木遊歩道",
+      "before": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        }
+      },
+      "after": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "全天开放",
+          "en": "Open 24 hours",
+          "ko": "24시간 개방"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        }
+      }
+    },
+    {
+      "name": "桑袋ビオトープ公園",
+      "before": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        }
+      },
+      "after": {
+        "hours": "2～10月 9:00～17:00\n11～1月 9:00～16:30\n月曜休園（祝日・10月1日は次の平日）、12月29日～1月3日休園",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "2～10月 9:00～17:00\n11～1月 9:00～16:30\n月曜休園（祝日・10月1日は次の平日）、12月29日～1月3日休園",
+          "zh": "2月至10月 9:00～17:00\n11月至1月 9:00～16:30\n周一休园（节假日或10月1日顺延至下一工作日），12月29日至1月3日休园",
+          "en": "Feb–Oct 09:00–17:00\nNov–Jan 09:00–16:30\nClosed Mondays (next weekday if a holiday or Oct 1), Dec 29–Jan 3",
+          "ko": "2~10월 9:00~17:00\n11~1월 9:00~16:30\n월요일 휴원(공휴일·10월 1일이면 다음 평일), 12월 29일~1월 3일 휴원"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        }
+      }
+    },
+    {
+      "name": "大谷田公園",
+      "before": {
+        "hours": "終日開放",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "終日開放",
+          "zh": "依店铺而异",
+          "en": "Varies by shop",
+          "ko": "점포에 따라 상이"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "店内消费另计",
+          "en": "Paid on consumption",
+          "ko": "이용료 별도"
+        }
+      },
+      "after": {
+        "hours": "公園は終日開放\n梅園は開花期のみ開園",
+        "fee": "無料",
+        "hours_i18n": {
+          "ja": "公園は終日開放\n梅園は開花期のみ開園",
+          "zh": "公园全天开放\n梅园仅花期开放",
+          "en": "Park open 24 hours\nPlum garden open only during flowering season",
+          "ko": "공원 24시간 개방\n매화원은 개화기에만 개방"
+        },
+        "fee_i18n": {
+          "ja": "無料",
+          "zh": "免费",
+          "en": "Free",
+          "ko": "무료"
+        }
+      }
+    }
+  ],
+  "notes": "仅纠正原日文事实的四语误配和有明确新来源的开放/收费限制；其余开放信息沿用既有日文事实，未重新逐处核实。未取得可核验入口坐标、完整法定边界或新增图片转载许可；保留现有封面。OSM 参考范围约781㎡，不可作为登记面积。"
+}

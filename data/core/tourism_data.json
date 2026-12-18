@@ -41464,15 +41464,15 @@
       },
       "hours_i18n": {
         "ja": "終日開放",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
+        "zh": "全天开放",
+        "en": "Open 24 hours",
+        "ko": "24시간 개방"
       },
       "fee_i18n": {
         "ja": "無料",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
+        "zh": "免费",
+        "en": "Free",
+        "ko": "무료"
       },
       "bestTime_i18n": {
         "ja": "",
@@ -41737,7 +41737,7 @@
       ],
       "image": "../images/観光地/伊興遺跡公園.jpg",
       "bestTime": "",
-      "hours": "終日開放",
+      "hours": "9:30～16:00\n展示館 10:00～16:00\n12月29日～1月3日ほか休館",
       "fee": "無料",
       "tips": [
         "復元住居が見どころ,",
@@ -41757,16 +41757,16 @@
         "ko": "이코 유적에서 이름을 딴 공원. 초가지붕 고대 주거지가 복원되어 있어 역사와 자연을 만날 수 있어요."
       },
       "hours_i18n": {
-        "ja": "終日開放",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
+        "ja": "9:30～16:00\n展示館 10:00～16:00\n12月29日～1月3日ほか休館",
+        "zh": "9:30～16:00\n展览馆 10:00～16:00\n12月29日至1月3日等休馆",
+        "en": "09:30–16:00\nExhibition hall 10:00–16:00\nHall closed Dec 29–Jan 3 and other designated days",
+        "ko": "9:30~16:00\n전시관 10:00~16:00\n12월 29일~1월 3일 등 전시관 휴관"
       },
       "fee_i18n": {
         "ja": "無料",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
+        "zh": "免费",
+        "en": "Free",
+        "ko": "무료"
       },
       "bestTime_i18n": {
         "ja": "",
@@ -41868,23 +41868,23 @@
     {
       "name": "千住ほんちょう公園",
       "coord": [
-        35.7525675,
-        139.8044956
+        35.752623,
+        139.804252
       ],
-      "dist": "北千住駅から徒歩約4分",
-      "desc": "千住の街なかにある公園。木造の門や石碑が点在し、面白いオブジェや遊具も楽しめる。",
+      "dist": "北千住駅西口から徒歩約5分",
+      "desc": "北千住駅西口から徒歩約5分、宿場町通りの商店街に面する街区公園です。江戸時代、千住は日光道中の宿場町として栄え、旅人や商人が行き交いました。公園の木造の門と高札場は、当時の街道の雰囲気を伝えるために再現されたものです。\n\n園内の千住宿史跡・旧跡案内図では、周辺に残る歴史スポットの位置を確認できます。赤いタコのすべり台は潜水艦を思わせる独特な形で、ほかの遊具やトイレも備えています。北千住の商店街を巡る途中の休憩や、旧街道の歴史散策の出発点にも適した公園です。",
       "tags": [
         "all",
         "park"
       ],
       "image": "../images/観光地/千住ほんちょう公園.jpg",
       "bestTime": "",
-      "hours": "終日開放",
-      "fee": "無料",
+      "hours": "常時開放",
+      "fee": "入園無料",
       "tips": [
-        "木製の門が目印",
-        "休憩に便利",
-        "街なかのオアシス"
+        "木造の門と高札場は宿場町の景観を再現",
+        "史跡案内図を参考に旧日光道中を散策",
+        "赤いタコのすべり台・遊具・トイレあり"
       ],
       "name_i18n": {
         "ja": "千住ほんちょう公園",
@@ -41893,22 +41893,22 @@
         "ko": "센주혼초 공원"
       },
       "desc_i18n": {
-        "ja": "千住の街なかにある公園。木造の門や石碑が点在し、面白いオブジェや遊具も楽しめる。",
-        "zh": "位于千住街区的公园。木质大门与石碑散布其间，还有有趣的雕塑与游乐设施。",
-        "en": "A park in the heart of Senju with wooden gates and stone monuments scattered about, plus playful sculptures and play equipment.",
-        "ko": "센주 시내에 있는 공원. 목조 문과 비석이 곳곳에 있고 재미있는 오브제와 놀이기구도 즐길 수 있어요."
+        "ja": "北千住駅西口から徒歩約5分、宿場町通りの商店街に面する街区公園です。江戸時代、千住は日光道中の宿場町として栄え、旅人や商人が行き交いました。公園の木造の門と高札場は、当時の街道の雰囲気を伝えるために再現されたものです。\n\n園内の千住宿史跡・旧跡案内図では、周辺に残る歴史スポットの位置を確認できます。赤いタコのすべり台は潜水艦を思わせる独特な形で、ほかの遊具やトイレも備えています。北千住の商店街を巡る途中の休憩や、旧街道の歴史散策の出発点にも適した公園です。",
+        "zh": "千住本町公园位于北千住站西口步行约5分钟的宿场町商店街旁，是兼具历史文化与居民休闲功能的街区公园。江户时代的千住是日光街道沿线繁荣的宿场町，往来的旅人和商人汇聚于此。园内复原的木质门楼与高札场（发布官方告示的场所），再现了昔日街道的风貌。\n\n千住宿历史遗迹导览图标示了周边历史景点的位置，适合在开始街区散步前查看。造型如潜水艇的红色章鱼滑梯是公园的标志，园内还设有其他儿童游乐设施及公共厕所。这里既是商店街购物途中的休憩场所，也是探索旧日光街道历史的起点。",
+        "en": "Senju Honcho Park is a neighborhood park beside the Shukubamachi shopping street, about five minutes on foot from Kita-Senju Station's west exit. During the Edo period, Senju flourished as a post town on the Nikko Kaido, welcoming travelers and merchants. The reconstructed wooden gate and kosatsuba, a place where official notices were posted, evoke the former streetscape.\n\nA map of Senju-juku's historical sites helps visitors discover the surrounding neighborhood. The distinctive red octopus slide resembles a submarine, and the park also has other playground equipment and a public restroom. It is a convenient place to pause during a shopping-street stroll or begin exploring the history of the old highway.",
+        "ko": "센주혼초 공원은 기타센주역 서쪽 출구에서 걸어서 약 5분 거리에 있는 슈쿠바마치 상점가 옆의 근린공원입니다. 에도 시대 센주는 닛코 가도의 역참 마을로 번성하여 여행객과 상인들이 오갔습니다. 공원에 재현된 목조 문과 고사쓰바(공식 고지문을 게시하던 곳)는 당시 거리의 모습을 전합니다.\n\n센주 숙장 마을의 사적 안내도에서 주변 역사 명소의 위치를 확인할 수 있습니다. 잠수함처럼 생긴 붉은 문어 미끄럼틀이 공원의 상징이며, 다른 어린이 놀이시설과 공중화장실도 마련되어 있습니다. 상점가를 둘러보는 도중 쉬어 가거나 옛 가도의 역사를 탐방하기에 좋습니다."
       },
       "hours_i18n": {
-        "ja": "終日開放",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
+        "ja": "常時開放",
+        "zh": "全天开放",
+        "en": "Open 24 hours",
+        "ko": "24시간 개방"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
+        "ja": "入園無料",
+        "zh": "免费入园",
+        "en": "Free admission",
+        "ko": "입장 무료"
       },
       "bestTime_i18n": {
         "ja": "",
@@ -41918,27 +41918,93 @@
       },
       "tips_i18n": {
         "ja": [
-          "木製の門が目印",
-          "休憩に便利",
-          "街なかのオアシス"
+          "木造の門と高札場は宿場町の景観を再現",
+          "史跡案内図を参考に旧日光道中を散策",
+          "赤いタコのすべり台・遊具・トイレあり"
         ],
         "zh": [
-          "木门为标志",
-          "方便小憩",
-          "闹市中的绿洲"
+          "木质门楼和高札场再现昔日宿场町景观",
+          "参考历史遗迹导览图，沿旧日光街道散步",
+          "设有红色章鱼滑梯、游乐设施和公共厕所"
         ],
         "en": [
-          "Wooden gate landmark",
-          "Handy rest stop",
-          "Urban oasis"
+          "The wooden gate and notice-board area recreate the post-town streetscape",
+          "Use the historic-site map to explore the former Nikko Kaido",
+          "Red octopus slide, playground equipment and public restroom"
         ],
         "ko": [
-          "나무문이 표지판",
-          "쉬기 좋은",
-          "도심 속 오아시스"
+          "목조 문과 고사쓰바는 옛 역참 마을의 경관을 재현",
+          "사적 안내도를 참고해 옛 닛코 가도를 산책",
+          "붉은 문어 미끄럼틀·놀이시설·공중화장실"
         ]
       },
-      "address": "東京都足立区千住4-22-16"
+      "address": "東京都足立区千住4-22-16",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              139.8038244,
+              35.7527423
+            ],
+            [
+              139.8038076,
+              35.7527016
+            ],
+            [
+              139.8040128,
+              35.7526481
+            ],
+            [
+              139.8047173,
+              35.7524522
+            ],
+            [
+              139.8047805,
+              35.752542
+            ],
+            [
+              139.8045968,
+              35.7525931
+            ],
+            [
+              139.8043699,
+              35.752645
+            ],
+            [
+              139.8040333,
+              35.7527046
+            ],
+            [
+              139.8038244,
+              35.7527423
+            ]
+          ]
+        ]
+      },
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/way/224120517",
+        "sourceSnapshot": "https://www.openstreetmap.org/api/0.6/way/224120517/full.json",
+        "sourceWays": [
+          {
+            "url": "https://www.openstreetmap.org/way/224120517",
+            "version": 5
+          },
+          {
+            "url": "https://www.openstreetmap.org/way/224120506",
+            "version": 1
+          }
+        ],
+        "verifiedAt": "2026-12-19",
+        "scope": "Union of adjacent named playground and historic notice-board polygons sharing one edge; mapped visitor area, not legal or surveyed boundary. Coverage may be incomplete (approximately 42% smaller than the ward reference area). Representative point uses ward map link, not a verified entrance.",
+        "officialReference": "https://www.city.adachi.tokyo.jp/k-iji/shisetsu/koen/senjyuhontyou.html",
+        "officialAreaReference": "https://www.city.adachi.tokyo.jp/documents/45137/6_huzokusyorui.pdf#page=49",
+        "osmAreaM2": 781,
+        "officialReferenceAreaM2": 1351.54,
+        "reviewStatus": "partial-mapped-reference"
+      }
     },
     {
       "name": "青和ばら公園",
@@ -41977,15 +42043,15 @@
       },
       "hours_i18n": {
         "ja": "終日開放",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
+        "zh": "全天开放",
+        "en": "Open 24 hours",
+        "ko": "24시간 개방"
       },
       "fee_i18n": {
         "ja": "無料",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
+        "zh": "免费",
+        "en": "Free",
+        "ko": "무료"
       },
       "bestTime_i18n": {
         "ja": "",
@@ -42732,7 +42798,7 @@
       "image": "../images/観光地/総合スポーツセンター公園.jpg",
       "bestTime": "",
       "hours": "終日開放",
-      "fee": "無料",
+      "fee": "公園利用無料（一部スポーツ施設有料）",
       "tips": [
         "スポーツ施設と隣接",
         "石碑が目印",
@@ -42752,15 +42818,15 @@
       },
       "hours_i18n": {
         "ja": "終日開放",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
+        "zh": "全天开放",
+        "en": "Open 24 hours",
+        "ko": "24시간 개방"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
+        "ja": "公園利用無料（一部スポーツ施設有料）",
+        "zh": "公园免费，部分体育设施收费",
+        "en": "Park access free; some sports facilities charge fees",
+        "ko": "공원 무료, 일부 체육시설 유료"
       },
       "bestTime_i18n": {
         "ja": "",
@@ -43125,7 +43191,7 @@
       "image": "../images/観光地/上沼田東公園.jpg",
       "bestTime": "",
       "hours": "終日開放",
-      "fee": "無料",
+      "fee": "公園利用無料（一部スポーツ施設は予約制）",
       "tips": [
         "時計塔が目印",
         "木陰が気持ちいい",
@@ -43145,15 +43211,15 @@
       },
       "hours_i18n": {
         "ja": "終日開放",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
+        "zh": "全天开放",
+        "en": "Open 24 hours",
+        "ko": "24시간 개방"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
+        "ja": "公園利用無料（一部スポーツ施設は予約制）",
+        "zh": "公园免费，部分体育设施需预约",
+        "en": "Park access free; reservations required for some sports facilities",
+        "ko": "공원 무료, 일부 체육시설 예약제"
       },
       "bestTime_i18n": {
         "ja": "",
@@ -43199,8 +43265,8 @@
       ],
       "image": "../images/観光地/大谷田南公園.jpg",
       "bestTime": "",
-      "hours": "終日開放",
-      "fee": "無料",
+      "hours": "11～1月 9:00～16:00\n2～4月・9～10月 9:00～17:00\n5～8月 9:00～17:30\n12月29日～1月3日休園",
+      "fee": "入園無料（一部遊具有料）",
       "tips": [
         "バスの遊具が人気",
         "交通ルールも学べる",
@@ -43219,16 +43285,16 @@
         "ko": "교통 공원으로 사랑받는 공원. 빨간 버스 모양 놀이기구와 미니 열차가 인기라 아이와 함께 가기 좋아요."
       },
       "hours_i18n": {
-        "ja": "終日開放",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
+        "ja": "11～1月 9:00～16:00\n2～4月・9～10月 9:00～17:00\n5～8月 9:00～17:30\n12月29日～1月3日休園",
+        "zh": "11月至1月 9:00～16:00\n2月至4月、9月至10月 9:00～17:00\n5月至8月 9:00～17:30\n12月29日至1月3日休园",
+        "en": "Nov–Jan 09:00–16:00\nFeb–Apr and Sep–Oct 09:00–17:00\nMay–Aug 09:00–17:30\nClosed Dec 29–Jan 3",
+        "ko": "11~1월 9:00~16:00\n2~4월·9~10월 9:00~17:00\n5~8월 9:00~17:30\n12월 29일~1월 3일 휴원"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
+        "ja": "入園無料（一部遊具有料）",
+        "zh": "免费入园，部分游乐设施收费",
+        "en": "Free admission; some rides charge fees",
+        "ko": "입장 무료, 일부 놀이시설 유료"
       },
       "bestTime_i18n": {
         "ja": "",
@@ -43276,7 +43342,7 @@
       "image": "../images/観光地/都立舎人公園.jpg",
       "bestTime": "",
       "hours": "終日開放",
-      "fee": "無料",
+      "fee": "入園無料（一部施設有料）",
       "tips": [
         "春のハナミズキ",
         "広い芝生",
@@ -43296,15 +43362,15 @@
       },
       "hours_i18n": {
         "ja": "終日開放",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
+        "zh": "全天开放",
+        "en": "Open 24 hours",
+        "ko": "24시간 개방"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
+        "ja": "入園無料（一部施設有料）",
+        "zh": "免费入园，部分设施收费",
+        "en": "Free admission; some facilities charge fees",
+        "ko": "입장 무료, 일부 시설 유료"
       },
       "bestTime_i18n": {
         "ja": "",
@@ -43351,7 +43417,7 @@
       "image": "../images/観光地/都立東綾瀬公園.jpg",
       "bestTime": "",
       "hours": "終日開放",
-      "fee": "無料",
+      "fee": "入園無料（一部施設有料）",
       "tips": [
         "遊具エリアが安心,",
         "木陰で休憩,",
@@ -43371,15 +43437,15 @@
       },
       "hours_i18n": {
         "ja": "終日開放",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
+        "zh": "全天开放",
+        "en": "Open 24 hours",
+        "ko": "24시간 개방"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
+        "ja": "入園無料（一部施設有料）",
+        "zh": "免费入园，部分设施收费",
+        "en": "Free admission; some facilities charge fees",
+        "ko": "입장 무료, 일부 시설 유료"
       },
       "bestTime_i18n": {
         "ja": "",
@@ -44524,15 +44590,15 @@
       },
       "hours_i18n": {
         "ja": "終日開放",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
+        "zh": "全天开放",
+        "en": "Open 24 hours",
+        "ko": "24시간 개방"
       },
       "fee_i18n": {
         "ja": "無料",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
+        "zh": "免费",
+        "en": "Free",
+        "ko": "무료"
       },
       "bestTime_i18n": {
         "ja": "",
@@ -44600,15 +44666,15 @@
       },
       "hours_i18n": {
         "ja": "終日開放",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
+        "zh": "全天开放",
+        "en": "Open 24 hours",
+        "ko": "24시간 개방"
       },
       "fee_i18n": {
         "ja": "無料",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
+        "zh": "免费",
+        "en": "Free",
+        "ko": "무료"
       },
       "bestTime_i18n": {
         "ja": "",
@@ -44676,15 +44742,15 @@
       },
       "hours_i18n": {
         "ja": "終日開放",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
+        "zh": "全天开放",
+        "en": "Open 24 hours",
+        "ko": "24시간 개방"
       },
       "fee_i18n": {
         "ja": "無料",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
+        "zh": "免费",
+        "en": "Free",
+        "ko": "무료"
       },
       "bestTime_i18n": {
         "ja": "",
@@ -44930,7 +44996,7 @@
       ],
       "image": "../images/観光地/桑袋ビオトープ公園.jpg",
       "bestTime": "",
-      "hours": "終日開放",
+      "hours": "2～10月 9:00～17:00\n11～1月 9:00～16:30\n月曜休園（祝日・10月1日は次の平日）、12月29日～1月3日休園",
       "fee": "無料",
       "tips": [
         "自然観察に最適,",
@@ -44950,16 +45016,16 @@
         "ko": "잔디가 펼쳐진 생태공원. 바위와 산책길이 정비되어 있고 넓은 잔디밭에서 피크닉이나 자연 관찰을 즐길 수 있어요."
       },
       "hours_i18n": {
-        "ja": "終日開放",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
+        "ja": "2～10月 9:00～17:00\n11～1月 9:00～16:30\n月曜休園（祝日・10月1日は次の平日）、12月29日～1月3日休園",
+        "zh": "2月至10月 9:00～17:00\n11月至1月 9:00～16:30\n周一休园（节假日或10月1日顺延至下一工作日），12月29日至1月3日休园",
+        "en": "Feb–Oct 09:00–17:00\nNov–Jan 09:00–16:30\nClosed Mondays (next weekday if a holiday or Oct 1), Dec 29–Jan 3",
+        "ko": "2~10월 9:00~17:00\n11~1월 9:00~16:30\n월요일 휴원(공휴일·10월 1일이면 다음 평일), 12월 29일~1월 3일 휴원"
       },
       "fee_i18n": {
         "ja": "無料",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
+        "zh": "免费",
+        "en": "Free",
+        "ko": "무료"
       },
       "bestTime_i18n": {
         "ja": "",
@@ -45055,7 +45121,7 @@
       ],
       "image": "../images/観光地/大谷田公園.jpg",
       "bestTime": "",
-      "hours": "終日開放",
+      "hours": "公園は終日開放\n梅園は開花期のみ開園",
       "fee": "無料",
       "tips": [
         "冬の梅の名所,",
@@ -45075,16 +45141,16 @@
         "ko": "정원에 매화나무 약 150그루가 있어 겨울에 흰 매화가 만개하는 매화 명소. 1~3월이 절정기로 조용한 꽃놀이를 즐길 수 있어요."
       },
       "hours_i18n": {
-        "ja": "終日開放",
-        "zh": "依店铺而异",
-        "en": "Varies by shop",
-        "ko": "점포에 따라 상이"
+        "ja": "公園は終日開放\n梅園は開花期のみ開園",
+        "zh": "公园全天开放\n梅园仅花期开放",
+        "en": "Park open 24 hours\nPlum garden open only during flowering season",
+        "ko": "공원 24시간 개방\n매화원은 개화기에만 개방"
       },
       "fee_i18n": {
         "ja": "無料",
-        "zh": "店内消费另计",
-        "en": "Paid on consumption",
-        "ko": "이용료 별도"
+        "zh": "免费",
+        "en": "Free",
+        "ko": "무료"
       },
       "bestTime_i18n": {
         "ja": "",
