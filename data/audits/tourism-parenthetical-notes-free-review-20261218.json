@@ -1,0 +1,37 @@
+{
+  "baselineCommit": "1ce883083fde0ef0ad15141a8a75ef07c5ac6f9a",
+  "records": [
+    {
+      "name": "浅草（浅草寺・仲見世通り）",
+      "field": "fee",
+      "before": {
+        "ja": "無料（参拝）",
+        "zh": "免费（参拜）",
+        "en": "Free（worship）",
+        "ko": "무료（참배）"
+      },
+      "after": {
+        "ja": "参拝無料",
+        "zh": "免费参拜",
+        "en": "Free worship",
+        "ko": "참배 무료"
+      }
+    },
+    {
+      "name": "お台場（ダイバーシティ東京）",
+      "field": "fee",
+      "before": {
+        "ja": "無料（入場）",
+        "zh": "免费（入场）",
+        "en": "Free (entry)",
+        "ko": "무료（입장）"
+      },
+      "after": {
+        "ja": "入場無料",
+        "zh": "免费入场",
+        "en": "Free admission",
+        "ko": "입장 무료"
+      }
+    }
+  ]
+}
