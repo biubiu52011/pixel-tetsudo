@@ -1,0 +1,990 @@
+{
+  "date": "2026-12-18",
+  "scope": "Food-related tags; heuristic triage only, not source verification",
+  "source": "data/core/tourism_data.json",
+  "counts": {
+    "other_price_review": 133,
+    "facility": 4,
+    "missing": 7,
+    "meal_budget_candidate": 31,
+    "explicit_budget": 17,
+    "charge_review": 3
+  },
+  "records": [
+    {
+      "name": "宿場町通り商店街",
+      "fee": "店舗ごとの価格設定による",
+      "category": "other_price_review"
+    },
+    {
+      "name": "Bivi 南千住",
+      "fee": "入館無料",
+      "category": "facility"
+    },
+    {
+      "name": "尾花（Obana）うなぎ料理",
+      "fee": "うな重・白焼・蒲焼などの料金は来店前に電話で確認。",
+      "category": "other_price_review"
+    },
+    {
+      "name": "柳原商栄会商店街",
+      "fee": "店舗ごとの価格設定による",
+      "category": "other_price_review"
+    },
+    {
+      "name": "千住旭町商店街（学園通り）",
+      "fee": "店舗ごとの価格設定による",
+      "category": "other_price_review"
+    },
+    {
+      "name": "MEGAドン・キホーテ渋谷本店",
+      "fee": "",
+      "category": "missing"
+    },
+    {
+      "name": "豊洲市場",
+      "fee": "見学無料",
+      "category": "other_price_review"
+    },
+    {
+      "name": "築地場外市場",
+      "fee": "無料\n飲食・買物は実費",
+      "category": "other_price_review"
+    },
+    {
+      "name": "新宿ゴールデン街",
+      "fee": "店舗ごとの価格設定による",
+      "category": "other_price_review"
+    },
+    {
+      "name": "谷中銀座商店街",
+      "fee": "店舗ごとの価格設定による",
+      "category": "other_price_review"
+    },
+    {
+      "name": "かっぱ橋道具街",
+      "fee": "店舗ごとの価格設定による",
+      "category": "other_price_review"
+    },
+    {
+      "name": "神保町古書店街",
+      "fee": "店舗ごとの価格設定による",
+      "category": "other_price_review"
+    },
+    {
+      "name": "アメヤ横丁",
+      "fee": "店舗ごとの価格設定による",
+      "category": "other_price_review"
+    },
+    {
+      "name": "巣鴨地蔵通り商店街",
+      "fee": "店舗ごとの価格設定による",
+      "category": "other_price_review"
+    },
+    {
+      "name": "戸越銀座商店街",
+      "fee": "店舗ごとの価格設定による",
+      "category": "other_price_review"
+    },
+    {
+      "name": "砂町銀座商店街",
+      "fee": "店舗ごとの価格設定による",
+      "category": "other_price_review"
+    },
+    {
+      "name": "高円寺純情商店街",
+      "fee": "店舗ごとの価格設定による",
+      "category": "other_price_review"
+    },
+    {
+      "name": "十条銀座商店街",
+      "fee": "店舗ごとの価格設定による",
+      "category": "other_price_review"
+    },
+    {
+      "name": "自由が丘",
+      "fee": "無料\n買物・飲食は実費",
+      "category": "other_price_review"
+    },
+    {
+      "name": "神楽坂",
+      "fee": "無料\n買物・飲食は実費",
+      "category": "other_price_review"
+    },
+    {
+      "name": "銀座木村家本店",
+      "fee": "あんぱん 261円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "神田まつや",
+      "fee": "そばの価格は店頭で確認。",
+      "category": "other_price_review"
+    },
+    {
+      "name": "浅草たい焼き工房 求楽",
+      "fee": "体験：大人3,850円、小中高生2,750円、見学2,200円（各税込）。たい焼き単品価格は店頭確認。",
+      "category": "facility"
+    },
+    {
+      "name": "めぐろ三ツ星食堂",
+      "fee": "オムライス 1,500円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "Les Grands Arbres(レ・グラン・ザルブル)",
+      "fee": "1,650円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "榎本ハンバーグ研究所",
+      "fee": "掲載メニュー例：1,230～2,380円（150g、平日限定ランチを含む）",
+      "category": "other_price_review"
+    },
+    {
+      "name": "パパブブレ 中野店",
+      "fee": "キャンディ 740円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "フナバシ屋",
+      "fee": "ディナー 2,000円〜3,000円",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "木挽町よしや",
+      "fee": "どら焼き 170円／個・5個入850円（いずれも税別）",
+      "category": "other_price_review"
+    },
+    {
+      "name": "如水会館 カフェ&パブ マーキュリー",
+      "fee": "ランチ 1,750円〜",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "ポポー",
+      "fee": "予算（口コミ集計・目安）～999円",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "獣肉酒家　米とサーカス",
+      "fee": "夕食予算3,000～3,999円（掲載目安・別途注文条件あり）",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "L’ESSENTIELLE（レセンシエル）",
+      "fee": "ケーキは店頭価格・季節で変動",
+      "category": "other_price_review"
+    },
+    {
+      "name": "東京スパイスハウス",
+      "fee": "カレー 1,380円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "米農家の店",
+      "fee": "飲食・商品は実費",
+      "category": "other_price_review"
+    },
+    {
+      "name": "SOUTH LAB 南方（サウスラボ みなかた）",
+      "fee": "ディナー 10,000円前後（中華）",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "Balmy Cafe （バルミーカフェ）",
+      "fee": "飲食は実費",
+      "category": "other_price_review"
+    },
+    {
+      "name": "PostCoffee（ポストコーヒー）",
+      "fee": "飲食・豆は実費",
+      "category": "other_price_review"
+    },
+    {
+      "name": "スパイスマジック カルカッタ南口店",
+      "fee": "ランチ 1,080円〜",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "浅草聚楽",
+      "fee": "オムライス 1,408円〜 / うな重セット 3,850円",
+      "category": "other_price_review"
+    },
+    {
+      "name": "麺昇 神の手",
+      "fee": "ラーメン 900円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "神楽坂飯店",
+      "fee": "ランチ 1,000円前後／デカ盛りチャレンジ 1,890円〜",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "古城",
+      "fee": "平均予算 1,000～1,999円（口コミ集計・目安）",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "Saci Pereré",
+      "fee": "ランチ 1,500円前後 / ディナー 5,000円前後",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "gonno bakery market",
+      "fee": "パン 180円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "にっぽんの洋食 赤坂 津つ井",
+      "fee": "単品・セットは公式メニュー参照（例：オムライス2,000円、赤坂御膳5,500円・税込）",
+      "category": "other_price_review"
+    },
+    {
+      "name": "SOBA CAFE IKEMORI 赤坂",
+      "fee": "そば 1,200円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ",
+      "fee": "カフェラテ 520円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "清澄白河フジマル醸造所",
+      "fee": "グラスワイン 880円〜 / ランチコース 7,150円",
+      "category": "other_price_review"
+    },
+    {
+      "name": "日進ワールドデリカテッセン",
+      "fee": "サンドイッチ・惣菜 1,000円前後",
+      "category": "other_price_review"
+    },
+    {
+      "name": "亜細亜割烹 蓮月",
+      "fee": "ディナー 4,000円〜",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "デイリーチコ",
+      "fee": "ソフトクリーム 200円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "中野ビール工房",
+      "fee": "500円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "梅翁総本舗",
+      "fee": "和菓子 〜1,000円",
+      "category": "other_price_review"
+    },
+    {
+      "name": "銀之塔",
+      "fee": "グラタン2,100円、シチュー2,950円、ミニセット4,200円（各税込）",
+      "category": "other_price_review"
+    },
+    {
+      "name": "和牛すき焼き 伊勢重",
+      "fee": "掲載料理価格は税込、奉仕料10%別途。昼Aセット4,180円／夜Aコース6,600円",
+      "category": "other_price_review"
+    },
+    {
+      "name": "江戸うさぎ",
+      "fee": "商品ごとに異なる（持ち帰り・店内価格別）",
+      "category": "other_price_review"
+    },
+    {
+      "name": "ペリカンカフェ",
+      "fee": "価格は店頭メニューで確認。",
+      "category": "other_price_review"
+    },
+    {
+      "name": "365 Anniversary",
+      "fee": "ランチ 1,500円前後",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "音楽喫茶アカシア",
+      "fee": "コーヒー 700円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "べんてん",
+      "fee": "つけ麺 1,000円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "レッドロック 本店",
+      "fee": "ローストビーフ丼 1,650円（通常）",
+      "category": "other_price_review"
+    },
+    {
+      "name": "寒天工房 讃岐屋",
+      "fee": "あんみつ 790円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "札幌軒",
+      "fee": "予算（口コミ集計・目安）1,000～1,999円",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "喫茶 蔵",
+      "fee": "予算目安1,000～1,999円",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "patisserie emplir（パティスリー アンプリル）",
+      "fee": "予算1,000円前後",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "欧風カレー&シチュー専門店 トマト",
+      "fee": "チキンカレー 2,700円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "Café Kaya",
+      "fee": "予算（口コミ集計・目安）～999円",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "トウキョウミタイワラ",
+      "fee": "ランチ 1,000円前後",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "pignic Cafe 代々木公園店",
+      "fee": "利用料 2,100円〜（30分・別ドリンク）",
+      "category": "facility"
+    },
+    {
+      "name": "北海道めんこい くまちゃん温泉 渋谷本館",
+      "fee": "ランチ 2,000円〜 / ディナー 3,000円〜",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "ほぼ上野オスシマチ",
+      "fee": "1,539円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "JICA地球ひろば 食のゾーン J's Cafe",
+      "fee": "ランチ 650円前後",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "NECOT COFFEE HOUSE",
+      "fee": "利用料 60分 1,000円〜",
+      "category": "facility"
+    },
+    {
+      "name": "The Mixology",
+      "fee": "1,000円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "深川吉野屋",
+      "fee": "屋形船コース 11,000円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "マグロマート",
+      "fee": "盛り1人前1,180円（2人前から）／定番コース3,780円（いずれも税抜）。お通し440円（税込）",
+      "category": "other_price_review"
+    },
+    {
+      "name": "Kakuya Coffee Stand",
+      "fee": "コーヒー 500円前後",
+      "category": "other_price_review"
+    },
+    {
+      "name": "Tir na nÓg（ティルナノーグ）",
+      "fee": "昼の予算1,501～2,000円／夜4,001～5,000円",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "ナイルレストラン",
+      "fee": "ムルギーランチ 1,600円（夜も注文可・公式掲載価格）",
+      "category": "other_price_review"
+    },
+    {
+      "name": "赤坂四川飯店",
+      "fee": "担々麺 1,100円〜 / ランチコース 7,700円",
+      "category": "other_price_review"
+    },
+    {
+      "name": "Cha Tea",
+      "fee": "商品により異なる（店頭で確認）",
+      "category": "other_price_review"
+    },
+    {
+      "name": "小島米店 成増店",
+      "fee": "おにぎり 1個 250円前後",
+      "category": "other_price_review"
+    },
+    {
+      "name": "CRIOLLO（クリオロ）",
+      "fee": "ケーキ 1個 600円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "Pia Cuore（ピアクオーレ）",
+      "fee": "掲載予算2,001〜3,000円（目安）",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "パン家のどん助",
+      "fee": "パン 162円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "レストランツムラ",
+      "fee": "昼1,000～1,999円／夜3,000～3,999円（口コミ集計・目安）",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "さかづきBrewing",
+      "fee": "ディナー 3,000円前後",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "アヤセベーカリー",
+      "fee": "パン 160円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "ラベイユ 荻窪本店",
+      "fee": "はちみつ 1,944円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "不二茶",
+      "fee": "飲食は実費",
+      "category": "other_price_review"
+    },
+    {
+      "name": "MOKUBAZA（モクバザ）",
+      "fee": "ランチ 1,100円前後",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "シャンティ紅茶",
+      "fee": "730円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "パンダ茶房by銀座清月堂",
+      "fee": "1,320円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "LASOLA Bhutan Restaurant",
+      "fee": "ランチ 1,000円前後 / ディナー 4,000円前後",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "Bar和ごころ赤坂",
+      "fee": "ディナー 4,000円前後",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "アタゴール",
+      "fee": "ランチ 6,000円前後 / ディナー 10,000円前後",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "Thai Food Dining Shangri-La（タイ フード ダイニング シャングリ・ラ）",
+      "fee": "ランチ 1,000円前後 / ディナー 3,000円前後",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "王子扇屋",
+      "fee": "厚焼き玉子800g：通信販売1,300円（税込・送料別）。店頭価格は要確認。",
+      "category": "other_price_review"
+    },
+    {
+      "name": "タイ屋台999(カオ・カオ・カオ)",
+      "fee": "ランチ 1,000円前後／ディナー 3,000円〜",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "コートロッジ 中野店",
+      "fee": "ランチ 1,300円〜",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "戯拉戯拉 西船橋本店",
+      "fee": "",
+      "category": "missing"
+    },
+    {
+      "name": "Le Chou （ル シュー）",
+      "fee": "ランチ 2,000円前後／ディナー 4,000円前後",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "BOULANGERIE Dudestin (ブーランジェリーデュデスタン)",
+      "fee": "パン ～999円前後",
+      "category": "other_price_review"
+    },
+    {
+      "name": "喫茶YOU",
+      "fee": "1,800円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "BANANA JUICE",
+      "fee": "バナナジュース 460円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "日比谷松本楼",
+      "fee": "ハイカラビーフカレー1,350円（税込）。",
+      "category": "other_price_review"
+    },
+    {
+      "name": "ほていや 中塚商店",
+      "fee": "飲食は実費",
+      "category": "other_price_review"
+    },
+    {
+      "name": "Lito rukka（リトルッカ）",
+      "fee": "ランチ 2,000円前後 / ディナー 5,000円前後",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "Viet Shop（ベトショップ）",
+      "fee": "",
+      "category": "missing"
+    },
+    {
+      "name": "プネウマカレー",
+      "fee": "650円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "なぜ蕎麦にラー油を入れるのか",
+      "fee": "1,050円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "アキッチョ デシカ",
+      "fee": "ランチ 1,000円〜 / ディナー 2,000円〜",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "味噌一 高円寺本店",
+      "fee": "味噌一らーめん 1,000円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "上川口屋（かみかわぐちや）",
+      "fee": "10円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "タイランド",
+      "fee": "ランチ ～999円 / ディナー 2,000円前後",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "茶割",
+      "fee": "ディナー 3,000円前後／茶割り 1杯300円〜",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "卍力",
+      "fee": "スパイス・ラー麺 1,030円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "BEER VISTA BREWRY",
+      "fee": "750円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "築地玉寿司　晴海通り店",
+      "fee": "平日おすすめにぎり1,650円～、晴海にぎり2,750円（いずれも税込）。",
+      "category": "other_price_review"
+    },
+    {
+      "name": "ジンジャーエール専門店「孝芳堂」",
+      "fee": "700円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "杉本とうふ店",
+      "fee": "95円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "TEMARU OMUSUBI STAND",
+      "fee": "店頭価格は要確認",
+      "category": "other_price_review"
+    },
+    {
+      "name": "赤坂青野",
+      "fee": "赤坂餅 648円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "豆虎 赤坂焙煎所",
+      "fee": "450円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "きぼし食堂",
+      "fee": "定食 1,080円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "キッチンフライパン",
+      "fee": "ソースカツ丼 1,100円〜（税込・掲載メニュー）",
+      "category": "other_price_review"
+    },
+    {
+      "name": "東京華山椒",
+      "fee": "担々麺 1,100円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "Binti 亀有店",
+      "fee": "ランチ 750円〜",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "STAND BY ME",
+      "fee": "辛つけ麺 1,030円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "らーめん 桔梗と空",
+      "fee": "らーめん 1,100円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "蘭蝶",
+      "fee": "飲食は実費",
+      "category": "other_price_review"
+    },
+    {
+      "name": "千けい菜ゐと",
+      "fee": "チアキカレー 780円〜（チャージ500円）",
+      "category": "charge_review"
+    },
+    {
+      "name": "にんにく料理酒場 Garlic Carinderia",
+      "fee": "ガーリックトースト 965円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "パウえる 江北店",
+      "fee": "かき氷 1,380円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "珈琲はんなり",
+      "fee": "ドリンク 600円前後 / ケーキセット 1,000円前後",
+      "category": "other_price_review"
+    },
+    {
+      "name": "喫茶アジェンデ＆カレーシャ",
+      "fee": "カレー 1,188円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "TOS CURRY",
+      "fee": "ランチ 500円〜1,000円",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "TAMBOURIN CURRY＆BAR",
+      "fee": "ランチ 1,000円〜2,000円 / ディナー 2,000円〜3,000円",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "駄菓子屋 かしづき",
+      "fee": "駄菓子 10円〜（お買い上げ実費）",
+      "category": "other_price_review"
+    },
+    {
+      "name": "AWAYA",
+      "fee": "平均予算 3,000円〜",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "あだちブルワリー",
+      "fee": "クラフトビール 600円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "島田屋製菓",
+      "fee": "長崎バウムクーヘン 1,080円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "select gallery & bar “baku”",
+      "fee": "ドリンク 880円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "中田屋",
+      "fee": "草だんご 800円〜（20個入）",
+      "category": "other_price_review"
+    },
+    {
+      "name": "田口屋菓子舗",
+      "fee": "草だんご 500円〜（12粒）",
+      "category": "other_price_review"
+    },
+    {
+      "name": "甘味処 なごみ庵",
+      "fee": "",
+      "category": "missing"
+    },
+    {
+      "name": "下町グルメ食堂 勝めし屋",
+      "fee": "定食 580円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "晴れの日も雨の日も",
+      "fee": "マフィン 400円前後",
+      "category": "other_price_review"
+    },
+    {
+      "name": "たいやき117",
+      "fee": "たい焼き 160円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "わかば堂製作所",
+      "fee": "焼き菓子 340円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "喜田家 梅島店",
+      "fee": "",
+      "category": "missing"
+    },
+    {
+      "name": "御菓子司 たから家",
+      "fee": "和菓子 110円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "和歌藤",
+      "fee": "豆大福 200円前後",
+      "category": "other_price_review"
+    },
+    {
+      "name": "かどやの槍かけだんご",
+      "fee": "あん・焼きだんご 各120円",
+      "category": "other_price_review"
+    },
+    {
+      "name": "煮干し中華そば 山形屋",
+      "fee": "",
+      "category": "missing"
+    },
+    {
+      "name": "osteria YOSHI",
+      "fee": "ランチ 1,000円〜／ディナー 4,000円〜",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "Cielo Azzurro",
+      "fee": "ランチ 1,150円〜 / ディナー 6,000円〜",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "洋食堂",
+      "fee": "予算 3,000円〜4,000円",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "茶匠 おくむら園",
+      "fee": "茶葉 540円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "お茶の家 小堀商店",
+      "fee": "普段使いのお茶 500円前後～",
+      "category": "other_price_review"
+    },
+    {
+      "name": "KiKi北千住",
+      "fee": "予算目安1,000～1,999円／土日祝席料150円別途。セット・追加料金は予約時確認。",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "Blau ESPRESSO",
+      "fee": "アサイーボウル 1,210円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "TAVETALINA",
+      "fee": "ランチピザ 1,588円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "ジャギ飯店",
+      "fee": "予算3,000～3,999円程度（店舗掲載情報）",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "餃子たけし",
+      "fee": "焼餃子 340円〜（5個）",
+      "category": "other_price_review"
+    },
+    {
+      "name": "焼小籠包 ぎょうざ 樹苞 六町本店",
+      "fee": "焼小籠包 659円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "LUSH-COFFEE Roaster Laboratory",
+      "fee": "予算～999円",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "Brunch＆Coffee グランドゥカフェ",
+      "fee": "日光『金乃卵』プリン 950円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "Ogiso cafe",
+      "fee": "クラシックプリン 550円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "食堂ソラノシタ",
+      "fee": "定食・丼 715円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "鮨よし",
+      "fee": "にぎり 1,000円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "寿司と炭火 大地",
+      "fee": "海鮮ばらちらし 1,620円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "きく鮨",
+      "fee": "ランチ・夜ともに注文内容による（先付け別途。現行価格は店頭確認）",
+      "category": "other_price_review"
+    },
+    {
+      "name": "北千住fuji",
+      "fee": "飲放コース 6,000円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "千寿宿 玄",
+      "fee": "料理 800円前後～／宿泊 相部屋",
+      "category": "other_price_review"
+    },
+    {
+      "name": "路地裏 久九",
+      "fee": "ランチ 2,000円前後 / ディナー 3,000円前後",
+      "category": "meal_budget_candidate"
+    },
+    {
+      "name": "市場食堂 さかなや",
+      "fee": "海鮮丼 2,200円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "秋田郷土料理 えん",
+      "fee": "きりたんぽ鍋 1,500円〜（ランチ）",
+      "category": "other_price_review"
+    },
+    {
+      "name": "チャンコ大心",
+      "fee": "ちゃんこ鍋 3,500円前後～",
+      "category": "other_price_review"
+    },
+    {
+      "name": "千住の永見",
+      "fee": "料理・飲み物は注文ごと。価格は店頭で確認。",
+      "category": "other_price_review"
+    },
+    {
+      "name": "定食屋 かあちゃん",
+      "fee": "定食 680円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "わんぱく食堂",
+      "fee": "弁当・定食 850円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "遊食家 楽",
+      "fee": "定食 〜2,000円",
+      "category": "other_price_review"
+    },
+    {
+      "name": "BAKERY やすべぇ。",
+      "fee": "パン 200円前後～",
+      "category": "other_price_review"
+    },
+    {
+      "name": "AREUM BAGEL 北千住店",
+      "fee": "ベーグル 380円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "天ぷら立ち飲み 蓮",
+      "fee": "天ぷら 1品100円～",
+      "category": "other_price_review"
+    },
+    {
+      "name": "立ち飲み うめつば",
+      "fee": "酎ハイ 500円前後～",
+      "category": "other_price_review"
+    },
+    {
+      "name": "びあマ北千住",
+      "fee": "昼予算1,000～1,999円／夜予算2,000～2,999円",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "ざわさん 北千住サンロード店",
+      "fee": "酎ハイ 300円〜",
+      "category": "other_price_review"
+    },
+    {
+      "name": "Bar Brass",
+      "fee": "夜予算3,000～3,999円",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "WAVY DUNES",
+      "fee": "チャージ 300円＋ドリンク 1,150円〜",
+      "category": "charge_review"
+    },
+    {
+      "name": "Bar Sora [宇宙]",
+      "fee": "チャージ 600円＋サービス料10%／カクテル 1,000円〜",
+      "category": "charge_review"
+    },
+    {
+      "name": "ROCK BAR 7th-chord",
+      "fee": "夜予算2,000～2,999円",
+      "category": "explicit_budget"
+    },
+    {
+      "name": "パンのペリカン",
+      "fee": "",
+      "category": "missing"
+    }
+  ]
+}
