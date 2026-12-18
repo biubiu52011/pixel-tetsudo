@@ -745,7 +745,25 @@
     {
       "name": "TOS CURRY",
       "fee": "ランチ 500円〜1,000円",
-      "category": "meal_budget_candidate"
+      "category": "meal_budget_candidate",
+      "averageSpendReview": {
+        "checkedOn": "2026-12-18",
+        "status": "reviewed_budget_schedule_conflict",
+        "budget": {
+          "published": {
+            "lunch": "up to ¥999",
+            "dinner": "¥2,000–2,999"
+          },
+          "reviewAggregate": {
+            "lunch": "¥1,000–1,999",
+            "dinner": "¥1,000–1,999"
+          }
+        },
+        "sources": [
+          "https://tabelog.com/tokyo/A1324/A132404/13263038/"
+        ],
+        "note": "Published hours show 18:00–03:00 only; the lunch budget appears stale/inapplicable to current opening schedule. Confirm whether lunch service exists before displaying lunch average; do not infer from ¥500–1,000 menu figures."
+      }
     },
     {
       "name": "TAMBOURIN CURRY＆BAR",
@@ -940,7 +958,27 @@
     {
       "name": "路地裏 久九",
       "fee": "ランチ 2,000円前後 / ディナー 3,000円前後",
-      "category": "meal_budget_candidate"
+      "category": "meal_budget_candidate",
+      "averageSpendReview": {
+        "checkedOn": "2026-12-18",
+        "status": "reviewed_budget",
+        "budget": {
+          "lunch": "¥2,000/person (Hitosara average)",
+          "dinner": "¥7,000/person (Hitosara average)"
+        },
+        "crossCheck": {
+          "tabelog": {
+            "lunch": "¥1,000–1,999",
+            "dinner": "¥6,000–7,999"
+          },
+          "note": "Different platforms use different budget methods; do not silently mix."
+        },
+        "sources": [
+          "https://hitosara.com/0031555052/",
+          "https://tabelog.com/tokyo/A1324/A132402/13275571/"
+        ],
+        "note": "Average price explicitly stated on Hitosara. Current source differs from original ¥2,000 lunch and ¥3,000 dinner heuristic."
+      }
     },
     {
       "name": "市場食堂 さかなや",
