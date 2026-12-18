@@ -1,0 +1,56 @@
+{
+  "baselineCommit": "a8808377c3445bcf8d8af4180a822789d0872357",
+  "records": [
+    {
+      "name": "東京スカイツリー",
+      "field": "fee",
+      "before": {
+        "ja": "有料（天望デッキ 大人2,100円～）",
+        "zh": "收费（展望台 成人2,100日元起）",
+        "en": "Paid（Tembo Deck adult from ¥2,100）",
+        "ko": "유료（전망대 성인 2,100엔~）"
+      },
+      "after": {
+        "ja": "天望デッキ 大人1,800円～\n天望デッキ・天望回廊 大人3,000円～\n窓口・券売機購入は1枚500円加算",
+        "zh": "展望台 成人1,800日元起\n展望台及展望回廊 成人3,000日元起\n窗口或售票机购票每张加收500日元",
+        "en": "Tembo Deck adults ¥1,800+\nDeck and Galleria adults ¥3,000+\nCounter or machine purchase: ¥500 extra per ticket",
+        "ko": "전망대 성인 1,800엔부터\n전망대·전망회랑 성인 3,000엔부터\n창구·발매기 구매 시 장당 500엔 추가"
+      },
+      "source": "https://www.tokyo-skytree.jp/ticket/"
+    },
+    {
+      "name": "東京タワー",
+      "field": "fee",
+      "before": {
+        "ja": "有料（メインデッキ 大人1,200円～）",
+        "zh": "收费（主瞭望台 成人1,200日元起）",
+        "en": "Paid (Main Deck adult from ¥1,200)",
+        "ko": "유료（메인 데크 성인 1,200엔~）"
+      },
+      "after": {
+        "ja": "メインデッキ 大人1,500円\nトップデッキツアー 大人3,300円～",
+        "zh": "主展望台 成人1,500日元\n顶层展望台游览 成人3,300日元起",
+        "en": "Main Deck adults ¥1,500\nTop Deck Tour adults ¥3,300+",
+        "ko": "메인 데크 성인 1,500엔\n톱 데크 투어 성인 3,300엔부터"
+      },
+      "source": "https://www.tokyotower.co.jp/fee/index.html"
+    },
+    {
+      "name": "六本木ヒルズ",
+      "field": "fee",
+      "before": {
+        "ja": "有料（東京シティビュー 大人2,000円～）",
+        "zh": "收费（东京城市观景台 成人2,000日元起）",
+        "en": "Paid (Tokyo City View adult from ¥2,000)",
+        "ko": "유료（도쿄 시티뷰 성인 2,000엔~）"
+      },
+      "after": {
+        "ja": "東京シティビュー 一般2,200円～・2027年2月14日まで\n会期により料金変動",
+        "zh": "东京城市观景台 普通2,200日元起・截至2027年2月14日\n票价随展期变化",
+        "en": "Tokyo City View adults ¥2,200+ through February 14, 2027\nPrices vary by exhibition period",
+        "ko": "도쿄 시티뷰 일반 2,200엔부터・2027년 2월 14일까지\n전시 기간별 요금 변동"
+      },
+      "source": "https://art-view.roppongihills.com/en/info/"
+    }
+  ]
+}
