@@ -3,6 +3,7 @@ const { test } = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const {phase2, splitReviewedTerminalNote} = require('./tourism-formatting-helpers.cjs');
 const read = file => fs.readFileSync(path.resolve(__dirname, '..', file), 'utf8');
 const data = JSON.parse(read('data/core/tourism_data.json'));
 const sandbox = {window:{}};
@@ -816,8 +817,11 @@ test('六处图书馆开放时间和复合文化设施标签', () => {
   for (const [name,hours] of [["江東区立深川図書館","月～土9:00～20:00、日祝・12/28 9:00～19:00。第3金曜（祝休日なら第3木曜）、1/4、12/29～1/3、特別整理期間休館。"],["日比谷図書文化館","月～金10:00～22:00、土10:00～19:00、日祝10:00～17:00。第3月曜、12/29～1/3、特別整理期間休館。"],["毎日書道図書館","火・木・第1土曜11:00～17:00（祝日を除く）"],["東書文庫","9:30～16:00。展示室：月～金、閲覧室：水～金。12:00～13:00は展示見学・資料出納休止。土日祝・年末年始・臨時休館日を除く（電話予約制）"],["小石川図書館","平日・土9:00～21:00、日祝・12/29 9:00～19:00。第3月曜（祝日なら翌日）、12/30～1/4、特別整理期間休館。"],["東京都立中央図書館","平日10:00～21:00、土日祝休日10:00～17:30。特別文庫室は17:30まで。休館日は公式カレンダー参照。"]]) {
     const s=find(name);
     assert.equal(getType(s),'spot',name);
-    assert.equal(s.hours_i18n.ja,hours,name);
-    assert.equal(typeof s.hours==='string'?s.hours:s.hours.ja,hours,name);
+    const entry=phase2.records.find(r=>r.name===name && r.field==='hours');
+    if(entry) assert.equal(entry.source.ja,hours,name);
+    const expected=entry ? splitReviewedTerminalNote(hours) : hours;
+    assert.equal(s.hours_i18n.ja,expected,name);
+    assert.equal(typeof s.hours==='string'?s.hours:s.hours.ja,expected,name);
     for (const lang of ['ja','zh','en','ko']) assert.ok(s.hours_i18n[lang],name+' '+lang);
   }
   assert.ok(find('日比谷図書文化館').tags.includes('museum'));

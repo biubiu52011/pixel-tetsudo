@@ -3,6 +3,7 @@ const { test } = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const {afterPhase2Formatting} = require('./tourism-formatting-helpers.cjs');
 const read = p => fs.readFileSync(path.resolve(__dirname, '..', p), 'utf8');
 
 // 历史审计原文保持不变；仅允许明确列入括号迁移审计的费用格式差异。
@@ -433,7 +434,7 @@ test('汐入公園：四语正式资料、开放及费用、园界内代表点�
   const data=JSON.parse(read('data/core/tourism_data.json'));
   const spot=data.spots.find(s=>s.name==='汐入公園');
   const audit=JSON.parse(read('data/core/tourism_shioiri_park_review_20261217.json'));
-  assert.deepEqual(spot,afterFeeFormattingMigration(audit.after));
+  assert.deepEqual(spot,afterPhase2Formatting(afterFeeFormattingMigration(audit.after), 'hours'));
   assert.deepEqual(spot.geometry,audit.before.geometry);
   assert.deepEqual(spot.geometrySource,audit.before.geometrySource);
   assert.equal(spot.image,audit.before.image);

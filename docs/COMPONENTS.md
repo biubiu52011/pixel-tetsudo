@@ -80,7 +80,7 @@
 
 观光正文无外链契约见 `ENGINEERING.md` §6.1，适用于三类型及四语全部用户可见资料。
 独立商店街的费用采用 canonical 四语统一消费价格表述，特殊收费提醒保留于指南；范围与例外见 `ENGINEERING.md` §6.1。
-营业时间与费用的四语主值及补充说明均由 `TourismDetailCore.buildContext` 保留在原字段内；`css/tourism-styles.css` 的 `.info-value` 与既有 `css/tourism-shop.css` 的 `.dp-fact-value`/`.dp-fact-note` 使用 `white-space: pre-line`，三类控制器沿用转义与各自信息布局，不新增字段或模板。`tests/tourism-content-cleanup.test.cjs` 覆盖审计迁移、四语及三类型实际控制器正文。
+营业时间与费用的四语主值及补充说明均由 `TourismDetailCore.buildContext` 保留在原字段内；`css/tourism-styles.css` 的 `.info-value` 与既有 `css/tourism-shop.css` 的 `.dp-fact-value`/`.dp-fact-note` 使用 `white-space: pre-line`，三类控制器沿用转义与各自信息布局，不新增字段或模板。`tests/tourism-content-cleanup.test.cjs` 覆盖审计迁移、四语及三类型实际控制器正文。 `tests/tourism-formatting-helpers.cjs` 在历史审计回归中仅接受专项迁移清单的原文与可逆换行，不修改旧审计；对四语或范围冲突的暂缓项保留原值。
 `TourismDetailCore` 与各类型控制器负责不将内部来源元数据转换为可见网址或外部跳转；
 canonical 内容作者负责直接提供完整事实正文，图片只用站内图库。既有身份有依据的图片不因来源或许可记录待核自动撤引用；确有使用限制、错图、身份不明或损坏时继续隔离，待核记录不得伪装为授权。保留必要作者/许可及地图版权署名、
 站内链接、地图和当前车站机制。新增或修改观光资料时检查 canonical 正文与实际详情渲染，

@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const { createHash } = require('node:crypto');
 const path = require('node:path');
 const vm = require('node:vm');
+const {afterPhase2Formatting} = require('./tourism-formatting-helpers.cjs');
 
 function source(file) {
   return fs.readFileSync(path.resolve(__dirname, '..', file), 'utf8');
@@ -593,7 +594,7 @@ test('KiKi maps only the verified user-supplied parfait photo and retains other 
     assert.equal(bytes.length,m.bytes);
     assert.equal(createHash('sha256').update(bytes).digest('hex'),m.sha256);
   }
-  assert.deepEqual(spot, expected);
+  assert.deepEqual(spot, afterPhase2Formatting(expected, 'hours'));
   assert.equal(spot.image, review.before.image);
   assert.deepEqual(spot.coord, review.before.coord);
   assert.match(spot.hours, /21:30/);
@@ -1269,7 +1270,7 @@ test('ZAKURO lamp workshop retains official May 2026 rates and visitor restricti
 test('松崎大包堂：工房体验和预约信息按区官方证据展示', () => {
   const spot=JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name==='松崎大包堂');
   const review=JSON.parse(source('data/core/tourism_matsuzaki_review_20261216.json'));
-  assert.deepEqual(spot,review.after);
+  assert.deepEqual(spot, afterPhase2Formatting(review.after, 'hours'));
   assert.equal(spot.tourismType,'shop');
   assert.ok(spot.tags.includes('craft') && spot.tags.includes('experience'));
   assert.equal(spot.menu.length,1);
@@ -1420,7 +1421,7 @@ test('キッチンフライパン 午间营业、店家菜单与撤图回归', (
   const data = JSON.parse(source('data/core/tourism_data.json'));
   const review = JSON.parse(source('data/core/tourism_kitchen_frypan_review_20261217.json'));
   const spot = data.spots.find(s => s.name === review.name);
-  assert.deepEqual(spot, review.after);
+  assert.deepEqual(spot, afterPhase2Formatting(review.after, 'hours'));
   assert.deepEqual(spot.coord, review.before.coord);
   assert.equal(spot.image, review.before.image);
   assert.match(spot.dist, /北千住駅西口.*7分/);

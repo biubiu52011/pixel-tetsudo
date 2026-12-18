@@ -3,6 +3,7 @@ const {test}=require('node:test');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
+const {phase2, langs, splitReviewedTerminalNote, afterPhase2Formatting}=require('./tourism-formatting-helpers.cjs');
 const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
 const data=JSON.parse(read('data/core/tourism_data.json'));
 const find=name=>{const x=data.spots.find(s=>s.name===name);assert.ok(x,name);return x;};
@@ -36,18 +37,9 @@ test('reviewed workshop location and access information stays consistent',()=>{
  for(const x of [h,g,t])for(const n of x.visitNotes){assert.equal(n.text,n.i18n.ja);for(const l of ['ja','zh','en','ko'])assert.ok(n.i18n[l]);}
 });
 
-// 仅迁移固定审计中的完整四语候选；所有其余括号不得静默丢失。
-test('括号范围与费用补充说明：68项四语迁移及三类型真实控制器可见正文',()=>{
- const audit=JSON.parse(read('data/audits/tourism-parenthetical-notes-20261218.json'));
- const langs=['ja','zh','en','ko'];
- const candidates=audit.records.flatMap(r=>Object.entries(r.fields).filter(([,e])=>e.proposal).map(([field,e])=>({name:r.name,field,...e})));
- assert.equal(candidates.filter(e=>e.proposal.kind==='scopeWording').length,49);
- assert.equal(candidates.filter(e=>e.proposal.kind==='feeSupplement').length,19);
- assert.equal(new Set(candidates.map(e=>e.name)).size,68);
- for(const lang of langs){
+function detailRenderers(lang) {
   const renderers={};
-  const counts={spot:0,shop:0,event:0};
-  for(const type of Object.keys(counts)){
+  for(const type of ['spot','shop','event']){
    const article={innerHTML:'',getAttribute:()=>true};
    const document={getElementById:id=>id==='articleContainer'?article:null,querySelectorAll:()=>[],addEventListener(){},title:''};
    const sandbox={window:{currentLang:lang},document};
@@ -57,6 +49,19 @@ test('括号范围与费用补充说明：68项四语迁移及三类型真实控
    vm.runInNewContext(read('js/tourism-'+type+'.js'),sandbox);
    renderers[type]={C,render(spot){article.innerHTML='';render(spot,'');return article.innerHTML;}};
   }
+  return renderers;
+}
+
+// 仅迁移固定审计中的完整四语候选；所有其余括号不得静默丢失。
+test('括号范围与费用补充说明：68项四语迁移及三类型真实控制器可见正文',()=>{
+ const audit=JSON.parse(read('data/audits/tourism-parenthetical-notes-20261218.json'));
+ const candidates=audit.records.flatMap(r=>Object.entries(r.fields).filter(([,e])=>e.proposal).map(([field,e])=>({name:r.name,field,...e})));
+ assert.equal(candidates.filter(e=>e.proposal.kind==='scopeWording').length,49);
+ assert.equal(candidates.filter(e=>e.proposal.kind==='feeSupplement').length,19);
+ assert.equal(new Set(candidates.map(e=>e.name)).size,68);
+ for(const lang of langs){
+  const renderers=detailRenderers(lang);
+  const counts={spot:0,shop:0,event:0};
   for(const candidate of candidates){
    const spot=find(candidate.name),{field,source,proposal}=candidate;
    const newText=proposal.kind==='scopeWording'?proposal.replacement[lang]:proposal.main_i18n[lang]+'\n'+proposal.note_i18n[lang];
@@ -75,4 +80,44 @@ test('括号范围与费用补充说明：68项四语迁移及三类型真实控
  }
  assert.match(read('css/tourism-styles.css'),/\.info-value\s*\{[^}]*white-space:\s*pre-line[^}]*overflow-wrap:\s*anywhere/);
  assert.match(read('css/tourism-shop.css'),/\.dp-fact-note\s*\{[^}]*white-space:\s*pre-line/);
+});
+
+
+test('第二批末尾备注：74项四语逐字拆行、字段结构及可见信息区',()=>{
+ const first=JSON.parse(read('data/audits/tourism-parenthetical-notes-20261218.json'));
+ assert.equal(phase2.records.length,74);
+ assert.equal(phase2.records.filter(r=>r.field==='hours').length,62);
+ assert.equal(phase2.records.filter(r=>r.field==='fee').length,12);
+ assert.equal(new Set(phase2.records.map(r=>r.name+'|'+r.field)).size,74);
+ assert.equal(phase2.deferred.length,11);
+ for(const entry of phase2.records){
+  const original=first.records.find(r=>r.name===entry.name).fields[entry.field];
+  assert.equal(original.proposal,null);
+  assert.deepEqual(original.source,entry.source);
+  const spot=find(entry.name);
+  const historical={name:entry.name,[entry.field]:entry.fieldShape==='object'?entry.source:entry.source.ja,[entry.field+'_i18n']:entry.source};
+  const expected=afterPhase2Formatting(historical,entry.field);
+  assert.deepEqual(spot[entry.field],expected[entry.field],entry.name);
+  assert.deepEqual(spot[entry.field+'_i18n'],expected[entry.field+'_i18n'],entry.name);
+ }
+ for(const entry of phase2.deferred){
+  const spot=find(entry.name);
+  assert.deepEqual(spot[entry.field+'_i18n'],entry.source,entry.name+' 暂缓项保持原文');
+ }
+ for(const lang of langs){
+  const renderers=detailRenderers(lang),counts={spot:0,shop:0};
+  for(const entry of phase2.records){
+   const spot=find(entry.name),type=renderers.spot.C.getSpotType(spot),{C,render}=renderers[type];
+   const expected=splitReviewedTerminalNote(entry.source[lang]);
+   const ctx=C.buildContext(spot,'');
+   assert.equal(entry.field==='hours'?ctx.spotHours:ctx.spotFee,expected,entry.name+' '+lang);
+   // 店铺原有换行规则只替换周几前的枚举顿号，不改变文字或时段。
+   const display=type==='shop'&&entry.field==='hours'?expected.replace(/、(?=(?:[月火水木金土日]曜|祝日|平日|休日))/g,'\n').replace(/(※)/g,'\n$1').trim():expected;
+   const html=render(spot);
+   const facts=type==='shop'?html.match(/<div class="dp-facts[\s\S]*?(?=<div class="dp-access"|<\/header>)/)?.[0]:html.match(/<div class="info-grid">[\s\S]*?(?=<\/div><\/div>)/)?.[0];
+   assert.ok(facts?.includes(C.escapeHtml(display)),entry.name+' '+lang+' '+type+' 信息主值和说明须在同一基本信息区');
+   counts[type]++;
+  }
+  assert.ok(counts.spot>0&&counts.shop>0);
+ }
 });

@@ -1,0 +1,1641 @@
+{
+  "date": "2026-12-18",
+  "status": "FORMATTING_MIGRATED",
+  "baselineCommit": "1206b36458c663f268075c6e515d7c98a520b31c",
+  "canonicalBlob": "8d41a0c0540a378e8a688be2ee23f41822d815a6",
+  "previousAudit": "data/audits/tourism-parenthetical-notes-20261218.json",
+  "method": "仅四语均为单个末尾括号、对应语义经逐项检查的原文拆行；主值及括号内容逐字保留，不补充未核实事实。内嵌、多重、范围不清和译文冲突待复核。",
+  "counts": {
+    "reviewed": 85,
+    "migrated": 74,
+    "hours": 62,
+    "fee": 12,
+    "records": 72,
+    "deferred": 11,
+    "remainingHours": 204,
+    "remainingFee": 93,
+    "remainingRecords": 240
+  },
+  "types": {
+    "spot": 20,
+    "shop": 52
+  },
+  "records": [
+    {
+      "name": "LUMINE 北千住",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit",
+        "scope"
+      ],
+      "source": {
+        "ja": "B1・1F食品 10:00～20:30／3～7Fショッピング 11:00～20:30／8Fレストラン・書籍 11:00～22:00（2Fなど一部店舗は異なる）",
+        "zh": "B1及1楼食品区 10:00～20:30／3～7楼购物区 11:00～20:30／8楼餐厅和书店 11:00～22:00（2楼等部分店铺不同）",
+        "en": "B1/1F food 10:00–20:30 / 3–7F shopping 11:00–20:30 / 8F dining and books 11:00–22:00 (2F and some shops vary)",
+        "ko": "지하 1층·1층 식품 10:00~20:30 / 3~7층 쇼핑 11:00~20:30 / 8층 식당·서점 11:00~22:00 (2층 등 일부 매장 상이)"
+      },
+      "after": {
+        "ja": "B1・1F食品 10:00～20:30／3～7Fショッピング 11:00～20:30／8Fレストラン・書籍 11:00～22:00\n2Fなど一部店舗は異なる",
+        "zh": "B1及1楼食品区 10:00～20:30／3～7楼购物区 11:00～20:30／8楼餐厅和书店 11:00～22:00\n2楼等部分店铺不同",
+        "en": "B1/1F food 10:00–20:30 / 3–7F shopping 11:00–20:30 / 8F dining and books 11:00–22:00\n2F and some shops vary",
+        "ko": "지하 1층·1층 식품 10:00~20:30 / 3~7층 쇼핑 11:00~20:30 / 8층 식당·서점 11:00~22:00\n2층 등 일부 매장 상이"
+      }
+    },
+    {
+      "name": "北千住丸井 (Marui)",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "B1F～8F 10:00～20:00／9Fレストラン 11:00～22:00（店舗により異なる）",
+        "zh": "地下1层～8层 10:00～20:00／9层餐厅 11:00～22:00（各店不同）",
+        "en": "B1–8F 10:00–20:00 / 9F restaurants 11:00–22:00 (varies by shop)",
+        "ko": "지하 1층～8층 10:00～20:00 / 9층 레스토랑 11:00～22:00 (매장별 상이)"
+      },
+      "after": {
+        "ja": "B1F～8F 10:00～20:00／9Fレストラン 11:00～22:00\n店舗により異なる",
+        "zh": "地下1层～8层 10:00～20:00／9层餐厅 11:00～22:00\n各店不同",
+        "en": "B1–8F 10:00–20:00 / 9F restaurants 11:00–22:00\nvaries by shop",
+        "ko": "지하 1층～8층 10:00～20:00 / 9층 레스토랑 11:00～22:00\n매장별 상이"
+      }
+    },
+    {
+      "name": "千住街の駅",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "9:00～17:00（火曜定休）",
+        "zh": "9:00～17:00（周二休息）",
+        "en": "9:00～17:00（Closed Tuesdays）",
+        "ko": "9:00～17:00（화요일 휴무）"
+      },
+      "after": {
+        "ja": "9:00～17:00\n火曜定休",
+        "zh": "9:00～17:00\n周二休息",
+        "en": "9:00～17:00\nClosed Tuesdays",
+        "ko": "9:00～17:00\n화요일 휴무"
+      }
+    },
+    {
+      "name": "西武百貨店 池袋本店",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "本館10:00～20:00／地下食品 月～土10:00～21:00・日祝10:00～20:00（例外あり）",
+        "zh": "本馆10:00～20:00；地下食品区周一至周六10:00～21:00、周日及节假日10:00～20:00（部分例外）",
+        "en": "Main building 10:00–20:00; basement food Mon–Sat 10:00–21:00, Sun/holidays 10:00–20:00 (exceptions apply)",
+        "ko": "본관 10:00~20:00 / 지하 식품 월~토 10:00~21:00, 일·공휴일 10:00~20:00(예외 있음)"
+      },
+      "after": {
+        "ja": "本館10:00～20:00／地下食品 月～土10:00～21:00・日祝10:00～20:00\n例外あり",
+        "zh": "本馆10:00～20:00；地下食品区周一至周六10:00～21:00、周日及节假日10:00～20:00\n部分例外",
+        "en": "Main building 10:00–20:00; basement food Mon–Sat 10:00–21:00, Sun/holidays 10:00–20:00\nexceptions apply",
+        "ko": "본관 10:00~20:00 / 지하 식품 월~토 10:00~21:00, 일·공휴일 10:00~20:00\n예외 있음"
+      }
+    },
+    {
+      "name": "LaLa Terrace 南千住",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "ショップ・サービス 10:00～20:00／リブレ京成 平日10:00～23:00、土日祝10:00～22:00／飲食・一部店舗は異なる（休館日不定）",
+        "zh": "购物及服务 10:00～20:00；Libre京成 平日10:00～23:00、周末及节假日10:00～22:00；餐饮及部分商户时间不同（休馆日不定）",
+        "en": "Shops/services 10:00–20:00; Libre Keisei weekdays 10:00–23:00, weekends/public holidays 10:00–22:00; dining and some shops vary (irregular closure days)",
+        "ko": "쇼핑·서비스 10:00~20:00／리브레 게이세이 평일 10:00~23:00, 주말·공휴일 10:00~22:00／식당 및 일부 점포는 상이(휴관일 부정기)"
+      },
+      "after": {
+        "ja": "ショップ・サービス 10:00～20:00／リブレ京成 平日10:00～23:00、土日祝10:00～22:00／飲食・一部店舗は異なる\n休館日不定",
+        "zh": "购物及服务 10:00～20:00；Libre京成 平日10:00～23:00、周末及节假日10:00～22:00；餐饮及部分商户时间不同\n休馆日不定",
+        "en": "Shops/services 10:00–20:00; Libre Keisei weekdays 10:00–23:00, weekends/public holidays 10:00–22:00; dining and some shops vary\nirregular closure days",
+        "ko": "쇼핑·서비스 10:00~20:00／리브레 게이세이 평일 10:00~23:00, 주말·공휴일 10:00~22:00／식당 및 일부 점포는 상이\n휴관일 부정기"
+      }
+    },
+    {
+      "name": "汐入公園",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "常時開園（サービスセンター・各施設は年末年始休業）",
+        "zh": "全天开放（服务中心及各设施年末年初休业）",
+        "en": "Always open (service center and facilities close over New Year)",
+        "ko": "상시 개원(서비스센터 및 각 시설은 연말연시 휴업)"
+      },
+      "after": {
+        "ja": "常時開園\nサービスセンター・各施設は年末年始休業",
+        "zh": "全天开放\n服务中心及各设施年末年初休业",
+        "en": "Always open\nservice center and facilities close over New Year",
+        "ko": "상시 개원\n서비스센터 및 각 시설은 연말연시 휴업"
+      }
+    },
+    {
+      "name": "LUMINE 池袋",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "11:00～21:00（店舗により異なる）",
+        "zh": "11:00～21:00（各店铺略有不同）",
+        "en": "11:00～21:00（varies by store）",
+        "ko": "11:00～21:00（매장별 상이）"
+      },
+      "after": {
+        "ja": "11:00～21:00\n店舗により異なる",
+        "zh": "11:00～21:00\n各店铺略有不同",
+        "en": "11:00～21:00\nvaries by store",
+        "ko": "11:00～21:00\n매장별 상이"
+      }
+    },
+    {
+      "name": "池袋PARCO",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "本館・P'PARCO 物販 11:00～21:00／本館7・8Fレストラン 11:00～最大23:00（店舗により異なる）",
+        "zh": "本馆与P'PARCO零售店 11:00～21:00／本馆7、8层餐厅 11:00～最晚23:00（各店不同）",
+        "en": "Main building and P'PARCO retail 11:00–21:00 / Main building 7–8F restaurants 11:00–up to 23:00 (varies by shop)",
+        "ko": "본관·P'PARCO 일반 매장 11:00~21:00 / 본관 7~8층 음식점 11:00~최대 23:00 (매장별 상이)"
+      },
+      "after": {
+        "ja": "本館・P'PARCO 物販 11:00～21:00／本館7・8Fレストラン 11:00～最大23:00\n店舗により異なる",
+        "zh": "本馆与P'PARCO零售店 11:00～21:00／本馆7、8层餐厅 11:00～最晚23:00\n各店不同",
+        "en": "Main building and P'PARCO retail 11:00–21:00 / Main building 7–8F restaurants 11:00–up to 23:00\nvaries by shop",
+        "ko": "본관·P'PARCO 일반 매장 11:00~21:00 / 본관 7~8층 음식점 11:00~최대 23:00\n매장별 상이"
+      }
+    },
+    {
+      "name": "西新井大師（総持寺）",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "境内6:00～20:00、本堂8:00～18:00（11月下旬の大掃除日休、年末年始は特別時間）",
+        "zh": "境内6:00–20:00，本堂8:00–18:00（11月下旬大扫除日休，年末年初特别时间）",
+        "en": "Grounds 06:00–20:00; main hall 08:00–18:00 (closed one late-November cleaning day; special New Year hours)",
+        "ko": "경내 6:00~20:00, 본당 8:00~18:00(11월 하순 대청소일 휴무, 연말연시 특별 시간)"
+      },
+      "after": {
+        "ja": "境内6:00～20:00、本堂8:00～18:00\n11月下旬の大掃除日休、年末年始は特別時間",
+        "zh": "境内6:00–20:00，本堂8:00–18:00\n11月下旬大扫除日休，年末年初特别时间",
+        "en": "Grounds 06:00–20:00; main hall 08:00–18:00\nclosed one late-November cleaning day; special New Year hours",
+        "ko": "경내 6:00~20:00, 본당 8:00~18:00\n11월 하순 대청소일 휴무, 연말연시 특별 시간"
+      }
+    },
+    {
+      "name": "大谷田温泉明神の湯",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "9:00～23:00（最終入館22:30・毎月第3火曜休）",
+        "zh": "9:00–23:00（最晚22:30入馆；每月第3个周二休息）",
+        "en": "9:00–23:00 (last admission 22:30; closed third Tuesday)",
+        "ko": "9:00~23:00(최종 입장 22:30, 매월 셋째 화요일 휴무)"
+      },
+      "after": {
+        "ja": "9:00～23:00\n最終入館22:30・毎月第3火曜休",
+        "zh": "9:00–23:00\n最晚22:30入馆；每月第3个周二休息",
+        "en": "9:00–23:00\nlast admission 22:30; closed third Tuesday",
+        "ko": "9:00~23:00\n최종 입장 22:30, 매월 셋째 화요일 휴무"
+      }
+    },
+    {
+      "name": "足立区立郷土博物館",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "9:00～17:00（入館は16:30まで・月曜休館）",
+        "zh": "9:00–17:00（最晚入馆16:30・周一休息）",
+        "en": "9:00–17:00 (last entry 16:30; closed Mondays)",
+        "ko": "9:00~17:00 (최종 입장 16:30, 월요일 휴관)"
+      },
+      "after": {
+        "ja": "9:00～17:00\n入館は16:30まで・月曜休館",
+        "zh": "9:00–17:00\n最晚入馆16:30・周一休息",
+        "en": "9:00–17:00\nlast entry 16:30; closed Mondays",
+        "ko": "9:00~17:00\n최종 입장 16:30, 월요일 휴관"
+      }
+    },
+    {
+      "name": "豊洲市場",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation"
+      ],
+      "source": {
+        "ja": "競り見学 5:00～（予約制）",
+        "zh": "拍卖参观 5:00起（预约制）",
+        "en": "Auction viewing from 5:00 (reservation required)",
+        "ko": "경매 견학 5:00~（예약제）"
+      },
+      "after": {
+        "ja": "競り見学 5:00～\n予約制",
+        "zh": "拍卖参观 5:00起\n预约制",
+        "en": "Auction viewing from 5:00\nreservation required",
+        "ko": "경매 견학 5:00~\n예약제"
+      }
+    },
+    {
+      "name": "東京大仏（乗蓮寺）",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "9:00～16:00（最終入門15:45）",
+        "zh": "9:00～16:00（最晚15:45入内）",
+        "en": "9:00–16:00 (last entry 15:45)",
+        "ko": "9:00~16:00 (마지막 입장 15:45)"
+      },
+      "after": {
+        "ja": "9:00～16:00\n最終入門15:45",
+        "zh": "9:00～16:00\n最晚15:45入内",
+        "en": "9:00–16:00\nlast entry 15:45",
+        "ko": "9:00~16:00\n마지막 입장 15:45"
+      }
+    },
+    {
+      "name": "東京ミッドタウン",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "ショップ11:00～20:00、レストラン11:00～23:00、フード＆カフェ11:00～21:00（店舗により異なる）",
+        "zh": "商店11:00–20:00，餐厅11:00–23:00，食品及咖啡11:00–21:00（各店可能不同）",
+        "en": "Shops 11:00–20:00; restaurants 11:00–23:00; food and cafés 11:00–21:00 (varies by store)",
+        "ko": "상점 11:00~20:00, 레스토랑 11:00~23:00, 푸드·카페 11:00~21:00 (점포별 상이)"
+      },
+      "after": {
+        "ja": "ショップ11:00～20:00、レストラン11:00～23:00、フード＆カフェ11:00～21:00\n店舗により異なる",
+        "zh": "商店11:00–20:00，餐厅11:00–23:00，食品及咖啡11:00–21:00\n各店可能不同",
+        "en": "Shops 11:00–20:00; restaurants 11:00–23:00; food and cafés 11:00–21:00\nvaries by store",
+        "ko": "상점 11:00~20:00, 레스토랑 11:00~23:00, 푸드·카페 11:00~21:00\n점포별 상이"
+      }
+    },
+    {
+      "name": "泉岳寺",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "境内 7:00-17:00（季節により変動）",
+        "zh": "院内7:00-17:00（随季节变动）",
+        "en": "Grounds 7:00-17:00 (varies by season)",
+        "ko": "경내 7:00-17:00（계절에 따라 변동）"
+      },
+      "after": {
+        "ja": "境内 7:00-17:00\n季節により変動",
+        "zh": "院内7:00-17:00\n随季节变动",
+        "en": "Grounds 7:00-17:00\nvaries by season",
+        "ko": "경내 7:00-17:00\n계절에 따라 변동"
+      }
+    },
+    {
+      "name": "めぐろ三ツ星食堂",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "火-金 11:30-14:30/18:00-21:30、土 11:30-14:30（月・日・祝定休）",
+        "zh": "周二至周五 11:30-14:30/18:00-21:30、周六 11:30-14:30（周一・周日・节假日休息）",
+        "en": "Tue-Fri 11:30-14:30/18:00-21:30, Sat 11:30-14:30 (closed Mon, Sun, holidays)",
+        "ko": "화-금 11:30-14:30/18:00-21:30、토 11:30-14:30（월·일·공휴일 휴무）"
+      },
+      "after": {
+        "ja": "火-金 11:30-14:30/18:00-21:30、土 11:30-14:30\n月・日・祝定休",
+        "zh": "周二至周五 11:30-14:30/18:00-21:30、周六 11:30-14:30\n周一・周日・节假日休息",
+        "en": "Tue-Fri 11:30-14:30/18:00-21:30, Sat 11:30-14:30\nclosed Mon, Sun, holidays",
+        "ko": "화-금 11:30-14:30/18:00-21:30、토 11:30-14:30\n월·일·공휴일 휴무"
+      }
+    },
+    {
+      "name": "Les Grands Arbres(レ・グラン・ザルブル)",
+      "field": "hours",
+      "fieldShape": "object",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "月～土 ランチ11:00～15:30／ティー15:30～18:00／ディナー18:00～22:00、日 11:00～19:00（不定休）",
+        "zh": "周一～六 午餐11:00–15:30／下午茶15:30–18:00／晚餐18:00–22:00，日 11:00–19:00（不定休）",
+        "en": "Mon–Sat lunch 11:00–15:30 / tea 15:30–18:00 / dinner 18:00–22:00, Sun 11:00–19:00 (irregular)",
+        "ko": "월~토 런치 11:00~15:30/티타임 15:30~18:00/디너 18:00~22:00, 일 11:00~19:00 (부정휴무)"
+      },
+      "after": {
+        "ja": "月～土 ランチ11:00～15:30／ティー15:30～18:00／ディナー18:00～22:00、日 11:00～19:00\n不定休",
+        "zh": "周一～六 午餐11:00–15:30／下午茶15:30–18:00／晚餐18:00–22:00，日 11:00–19:00\n不定休",
+        "en": "Mon–Sat lunch 11:00–15:30 / tea 15:30–18:00 / dinner 18:00–22:00, Sun 11:00–19:00\nirregular",
+        "ko": "월~토 런치 11:00~15:30/티타임 15:30~18:00/디너 18:00~22:00, 일 11:00~19:00\n부정휴무"
+      }
+    },
+    {
+      "name": "木挽町よしや",
+      "field": "hours",
+      "fieldShape": "object",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "10:00～15:00（土曜不定休・日祝休）",
+        "zh": "10:00–15:00（周六不定休、周日及节假日休息）",
+        "en": "10:00–15:00 (irregular Sat; closed Sun and holidays)",
+        "ko": "10:00~15:00(토요일 부정기 휴무·일요일·공휴일 휴무)"
+      },
+      "after": {
+        "ja": "10:00～15:00\n土曜不定休・日祝休",
+        "zh": "10:00–15:00\n周六不定休、周日及节假日休息",
+        "en": "10:00–15:00\nirregular Sat; closed Sun and holidays",
+        "ko": "10:00~15:00\n토요일 부정기 휴무·일요일·공휴일 휴무"
+      }
+    },
+    {
+      "name": "如水会館 カフェ&パブ マーキュリー",
+      "field": "hours",
+      "fieldShape": "object",
+      "classifications": [
+        "calendar",
+        "scope"
+      ],
+      "source": {
+        "ja": "11:00～22:00（年末年始除く年中無休）",
+        "zh": "11:00–22:00（除年末年始全年无休）",
+        "en": "11:00–22:00 (open daily except year-end)",
+        "ko": "11:00~22:00 (연말연시 제외 연중무휴)"
+      },
+      "after": {
+        "ja": "11:00～22:00\n年末年始除く年中無休",
+        "zh": "11:00–22:00\n除年末年始全年无休",
+        "en": "11:00–22:00\nopen daily except year-end",
+        "ko": "11:00~22:00\n연말연시 제외 연중무휴"
+      }
+    },
+    {
+      "name": "日本カメラ博物館",
+      "field": "hours",
+      "fieldShape": "object",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "10:00～17:00（月曜・年末年始休）",
+        "zh": "10:00–17:00（周一、年末年始休）",
+        "en": "10:00–17:00 (closed Mon, year-end)",
+        "ko": "10:00~17:00 (월요일·연말연시 휴관)"
+      },
+      "after": {
+        "ja": "10:00～17:00\n月曜・年末年始休",
+        "zh": "10:00–17:00\n周一、年末年始休",
+        "en": "10:00–17:00\nclosed Mon, year-end",
+        "ko": "10:00~17:00\n월요일·연말연시 휴관"
+      }
+    },
+    {
+      "name": "ZAKUROらんぷ家",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation",
+        "evidenceOrUncertainty"
+      ],
+      "source": {
+        "ja": "平日11:00～18:00／土日祝11:00～19:00、水曜休（掲載情報・営業日は公式予約ページで確認）",
+        "zh": "平日11:00–18:00／周末及节假日11:00–19:00，周三休（公开观光资料，营业日请查官方预约页）",
+        "en": "Weekdays 11:00–18:00; weekends and public holidays 11:00–19:00; closed Wed (published visitor information; check official booking calendar)",
+        "ko": "평일 11:00~18:00 / 주말·공휴일 11:00~19:00, 수요일 휴무 (관광 안내 정보, 공식 예약 일정 확인)"
+      },
+      "after": {
+        "ja": "平日11:00～18:00／土日祝11:00～19:00、水曜休\n掲載情報・営業日は公式予約ページで確認",
+        "zh": "平日11:00–18:00／周末及节假日11:00–19:00，周三休\n公开观光资料，营业日请查官方预约页",
+        "en": "Weekdays 11:00–18:00; weekends and public holidays 11:00–19:00; closed Wed\npublished visitor information; check official booking calendar",
+        "ko": "평일 11:00~18:00 / 주말·공휴일 11:00~19:00, 수요일 휴무\n관광 안내 정보, 공식 예약 일정 확인"
+      }
+    },
+    {
+      "name": "ZAKUROらんぷ家",
+      "field": "fee",
+      "fieldShape": "string",
+      "classifications": [
+        "extraFee",
+        "tax"
+      ],
+      "source": {
+        "ja": "体験5,500円～（材料費・税込、配送別料金／2026年5月1日改定）",
+        "zh": "体验5,500日元起（含材料及税，配送另计；2026年5月1日修订）",
+        "en": "Workshops from ¥5,500 (materials and tax included, shipping extra; revised May 1, 2026)",
+        "ko": "체험 5,500엔부터 (재료비·세금 포함, 배송비 별도 / 2026년 5월 1일 개정)"
+      },
+      "after": {
+        "ja": "体験5,500円～\n材料費・税込、配送別料金／2026年5月1日改定",
+        "zh": "体验5,500日元起\n含材料及税，配送另计；2026年5月1日修订",
+        "en": "Workshops from ¥5,500\nmaterials and tax included, shipping extra; revised May 1, 2026",
+        "ko": "체험 5,500엔부터\n재료비·세금 포함, 배송비 별도 / 2026년 5월 1일 개정"
+      }
+    },
+    {
+      "name": "山古志本舗 和光本店",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "10:00～19:00（日曜・祝日定休）",
+        "zh": "10:00–19:00（周日及节假日休）",
+        "en": "10:00–19:00 (closed Sundays and public holidays)",
+        "ko": "10:00~19:00 (일요일·공휴일 휴무)"
+      },
+      "after": {
+        "ja": "10:00～19:00\n日曜・祝日定休",
+        "zh": "10:00–19:00\n周日及节假日休",
+        "en": "10:00–19:00\nclosed Sundays and public holidays",
+        "ko": "10:00~19:00\n일요일·공휴일 휴무"
+      }
+    },
+    {
+      "name": "米農家の店",
+      "field": "hours",
+      "fieldShape": "object",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "11:00～16:00（不定休）",
+        "zh": "11:00–16:00（不定休）",
+        "en": "11:00–16:00 (irregular)",
+        "ko": "11:00~16:00 (부정휴무)"
+      },
+      "after": {
+        "ja": "11:00～16:00\n不定休",
+        "zh": "11:00–16:00\n不定休",
+        "en": "11:00–16:00\nirregular",
+        "ko": "11:00~16:00\n부정휴무"
+      }
+    },
+    {
+      "name": "White atelier BY CONVERSE 原宿店",
+      "field": "hours",
+      "fieldShape": "object",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "12:00～20:00（不定休）",
+        "zh": "12:00–20:00（不定休）",
+        "en": "12:00–20:00 (irregular)",
+        "ko": "12:00~20:00 (부정휴무)"
+      },
+      "after": {
+        "ja": "12:00～20:00\n不定休",
+        "zh": "12:00–20:00\n不定休",
+        "en": "12:00–20:00\nirregular",
+        "ko": "12:00~20:00\n부정휴무"
+      }
+    },
+    {
+      "name": "麺昇 神の手",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "昼11:00～15:00／夜17:00～深夜（曜日により異なる・木曜定休の掲載あり、最新情報は店舗へ）",
+        "zh": "午间11:00–15:00／晚间17:00至深夜（依星期而异，目录列周四休息，最新信息请向店家确认）",
+        "en": "Lunch 11:00–15:00; evening from 17:00 until late (varies by day; Thursday closure listed; confirm with shop)",
+        "ko": "점심 11:00~15:00／저녁 17:00~심야 (요일별 상이, 목요일 휴무 안내 있음, 최신 정보는 매장 확인)"
+      },
+      "after": {
+        "ja": "昼11:00～15:00／夜17:00～深夜\n曜日により異なる・木曜定休の掲載あり、最新情報は店舗へ",
+        "zh": "午间11:00–15:00／晚间17:00至深夜\n依星期而异，目录列周四休息，最新信息请向店家确认",
+        "en": "Lunch 11:00–15:00; evening from 17:00 until late\nvaries by day; Thursday closure listed; confirm with shop",
+        "ko": "점심 11:00~15:00／저녁 17:00~심야\n요일별 상이, 목요일 휴무 안내 있음, 최신 정보는 매장 확인"
+      }
+    },
+    {
+      "name": "古城",
+      "field": "hours",
+      "fieldShape": "object",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "9:00～20:00（日曜・祝日休）",
+        "zh": "9:00–20:00（周日、祝休）",
+        "en": "9:00–20:00 (closed Sun, holidays)",
+        "ko": "9:00~20:00 (일·공휴일 휴무)"
+      },
+      "after": {
+        "ja": "9:00～20:00\n日曜・祝日休",
+        "zh": "9:00–20:00\n周日、祝休",
+        "en": "9:00–20:00\nclosed Sun, holidays",
+        "ko": "9:00~20:00\n일·공휴일 휴무"
+      }
+    },
+    {
+      "name": "市谷の杜 本と活字館",
+      "field": "hours",
+      "fieldShape": "object",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "10:00～18:00（月・火・年末年始休）",
+        "zh": "10:00–18:00（周一、二、年末年始休）",
+        "en": "10:00–18:00 (closed Mon, Tue, year-end)",
+        "ko": "10:00~18:00 (월·화·연말연시 휴관)"
+      },
+      "after": {
+        "ja": "10:00～18:00\n月・火・年末年始休",
+        "zh": "10:00–18:00\n周一、二、年末年始休",
+        "en": "10:00–18:00\nclosed Mon, Tue, year-end",
+        "ko": "10:00~18:00\n월·화·연말연시 휴관"
+      }
+    },
+    {
+      "name": "国立印刷局 東京工場",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar",
+        "reservation",
+        "scope"
+      ],
+      "source": {
+        "ja": "火・木曜 10:00／13:40（約90分、祝日・年末年始・臨時中止日を除く、要予約）",
+        "zh": "周二、周四10:00／13:40（约90分钟；节假日、年末年初及临时取消日除外；需预约）",
+        "en": "Tue/Thu 10:00 or 13:40 (about 90 min; excluding holidays, year-end/New Year and cancellations; reservation required)",
+        "ko": "화·목 10:00 또는 13:40(약 90분, 공휴일·연말연시·임시 취소일 제외, 예약 필수)"
+      },
+      "after": {
+        "ja": "火・木曜 10:00／13:40\n約90分、祝日・年末年始・臨時中止日を除く、要予約",
+        "zh": "周二、周四10:00／13:40\n约90分钟；节假日、年末年初及临时取消日除外；需预约",
+        "en": "Tue/Thu 10:00 or 13:40\nabout 90 min; excluding holidays, year-end/New Year and cancellations; reservation required",
+        "ko": "화·목 10:00 또는 13:40\n약 90분, 공휴일·연말연시·임시 취소일 제외, 예약 필수"
+      }
+    },
+    {
+      "name": "国立印刷局 東京工場",
+      "field": "fee",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation"
+      ],
+      "source": {
+        "ja": "見学無料（要予約）",
+        "zh": "参观免费（需预约）",
+        "en": "Free tour (reservation required)",
+        "ko": "견학 무료(예약 필요)"
+      },
+      "after": {
+        "ja": "見学無料\n要予約",
+        "zh": "参观免费\n需预约",
+        "en": "Free tour\nreservation required",
+        "ko": "견학 무료\n예약 필요"
+      }
+    },
+    {
+      "name": "毎日書道図書館",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar",
+        "scope"
+      ],
+      "source": {
+        "ja": "火・木・第1土曜11:00～17:00（祝日を除く）",
+        "zh": "周二、周四及每月第1个周六11:00–17:00（节假日除外）",
+        "en": "Tue, Thu and first Sat 11:00–17:00 (excluding holidays)",
+        "ko": "화·목·첫째 토요일 11:00~17:00(공휴일 제외)"
+      },
+      "after": {
+        "ja": "火・木・第1土曜11:00～17:00\n祝日を除く",
+        "zh": "周二、周四及每月第1个周六11:00–17:00\n节假日除外",
+        "en": "Tue, Thu and first Sat 11:00–17:00\nexcluding holidays",
+        "ko": "화·목·첫째 토요일 11:00~17:00\n공휴일 제외"
+      }
+    },
+    {
+      "name": "レッドロック 本店",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit",
+        "evidenceOrUncertainty"
+      ],
+      "source": {
+        "ja": "11:30～21:30（L.O.21:00、閉店時刻は要確認）",
+        "zh": "11:30～21:30（最后点餐21:00，结束时间请确认）",
+        "en": "11:30–21:30 (last order 21:00; confirm closing time)",
+        "ko": "11:30~21:30 (주문 마감 21:00, 폐점 시간 확인 필요)"
+      },
+      "after": {
+        "ja": "11:30～21:30\nL.O.21:00、閉店時刻は要確認",
+        "zh": "11:30～21:30\n最后点餐21:00，结束时间请确认",
+        "en": "11:30–21:30\nlast order 21:00; confirm closing time",
+        "ko": "11:30~21:30\n주문 마감 21:00, 폐점 시간 확인 필요"
+      }
+    },
+    {
+      "name": "久米繊維工業ファクトリーショップ",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation"
+      ],
+      "source": {
+        "ja": "10:00～18:00／土・日曜・不定休（ワークショップは要予約）",
+        "zh": "10:00~18:00／周六日·不定期休（工坊需预约）",
+        "en": "10:00-18:00 / closed weekends, irregular (workshop by booking)",
+        "ko": "10:00-18:00 / 토일·부정기 (워크숍 예약제)"
+      },
+      "after": {
+        "ja": "10:00～18:00／土・日曜・不定休\nワークショップは要予約",
+        "zh": "10:00~18:00／周六日·不定期休\n工坊需预约",
+        "en": "10:00-18:00 / closed weekends, irregular\nworkshop by booking",
+        "ko": "10:00-18:00 / 토일·부정기\n워크숍 예약제"
+      }
+    },
+    {
+      "name": "pignic Cafe 代々木公園店",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "完全予約制（不定休）",
+        "zh": "完全预约制（不定期休）",
+        "en": "By reservation only (irregular)",
+        "ko": "완전 예약제 (부정기 휴무)"
+      },
+      "after": {
+        "ja": "完全予約制\n不定休",
+        "zh": "完全预约制\n不定期休",
+        "en": "By reservation only\nirregular",
+        "ko": "완전 예약제\n부정기 휴무"
+      }
+    },
+    {
+      "name": "東書文庫",
+      "field": "fee",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation"
+      ],
+      "source": {
+        "ja": "見学無料（要事前予約）",
+        "zh": "参观免费（需提前预约）",
+        "en": "Free viewing (reservation required)",
+        "ko": "견학 무료（사전 예약 필요）"
+      },
+      "after": {
+        "ja": "見学無料\n要事前予約",
+        "zh": "参观免费\n需提前预约",
+        "en": "Free viewing\nreservation required",
+        "ko": "견학 무료\n사전 예약 필요"
+      }
+    },
+    {
+      "name": "バッグ工房　ヴィドゥルス",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "火～日 10:00～19:00／月曜・祝日定休（臨時休業は公式告知を確認）",
+        "zh": "周二至周日10:00–19:00；周一及日本法定节假日休息（临时休业请查看官方公告）",
+        "en": "Tue–Sun 10:00–19:00; closed Mondays and Japanese public holidays (check announcements for temporary closures)",
+        "ko": "화~일 10:00~19:00 / 월요일·일본 공휴일 휴무(임시 휴무는 공식 공지 확인)"
+      },
+      "after": {
+        "ja": "火～日 10:00～19:00／月曜・祝日定休\n臨時休業は公式告知を確認",
+        "zh": "周二至周日10:00–19:00；周一及日本法定节假日休息\n临时休业请查看官方公告",
+        "en": "Tue–Sun 10:00–19:00; closed Mondays and Japanese public holidays\ncheck announcements for temporary closures",
+        "ko": "화~일 10:00~19:00 / 월요일·일본 공휴일 휴무\n임시 휴무는 공식 공지 확인"
+      }
+    },
+    {
+      "name": "東京SOBOKU二胡スクール",
+      "field": "fee",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation"
+      ],
+      "source": {
+        "ja": "体験レッスン 2,000円〜（30分・要予約）",
+        "zh": "体验课 2000日元起（30分钟·需预约）",
+        "en": "Trial lesson from 2,000 JPY (30 min, reservation required)",
+        "ko": "체험 레슨 2,000엔~ (30분·예약 필수)"
+      },
+      "after": {
+        "ja": "体験レッスン 2,000円〜\n30分・要予約",
+        "zh": "体验课 2000日元起\n30分钟·需预约",
+        "en": "Trial lesson from 2,000 JPY\n30 min, reservation required",
+        "ko": "체험 레슨 2,000엔~\n30분·예약 필수"
+      }
+    },
+    {
+      "name": "CRIOLLO（クリオロ）",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "10:00〜20:00／火曜定休（祝日は営業）",
+        "zh": "10:00~20:00／周二休（祝日营业）",
+        "en": "10:00-20:00 / closed Tuesdays (open on holidays)",
+        "ko": "10:00~20:00 / 화요일 정기휴무 (공휴일 영업)"
+      },
+      "after": {
+        "ja": "10:00〜20:00／火曜定休\n祝日は営業",
+        "zh": "10:00~20:00／周二休\n祝日营业",
+        "en": "10:00-20:00 / closed Tuesdays\nopen on holidays",
+        "ko": "10:00~20:00 / 화요일 정기휴무\n공휴일 영업"
+      }
+    },
+    {
+      "name": "アジアンクッキングスタジオ",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "タイ料理教室開催休止中（再開時期未定）",
+        "zh": "泰国料理课程暂停（恢复日期未定）",
+        "en": "Thai cooking classes suspended (reopening date unannounced)",
+        "ko": "태국 요리 수업 중단 중 (재개 일정 미정)"
+      },
+      "after": {
+        "ja": "タイ料理教室開催休止中\n再開時期未定",
+        "zh": "泰国料理课程暂停\n恢复日期未定",
+        "en": "Thai cooking classes suspended\nreopening date unannounced",
+        "ko": "태국 요리 수업 중단 중\n재개 일정 미정"
+      }
+    },
+    {
+      "name": "おかめ工房",
+      "field": "fee",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation"
+      ],
+      "source": {
+        "ja": "紅型体験 半日 25,000円〜（要予約）",
+        "zh": "红型体验 半日 25000日元起（需预约）",
+        "en": "Ryukyu Bingata half-day experience from 25,000 JPY (reservation required)",
+        "ko": "빙가타 체험 반나절 25,000엔~ (예약 필수)"
+      },
+      "after": {
+        "ja": "紅型体験 半日 25,000円〜\n要予約",
+        "zh": "红型体验 半日 25000日元起\n需预约",
+        "en": "Ryukyu Bingata half-day experience from 25,000 JPY\nreservation required",
+        "ko": "빙가타 체험 반나절 25,000엔~\n예약 필수"
+      }
+    },
+    {
+      "name": "M’amour（マムール）",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation"
+      ],
+      "source": {
+        "ja": "12:00～18:00（月火は要予約／金土日は通常営業・水木休）",
+        "zh": "12:00–18:00（周一、周二须预约；周五至周日正常营业；周三、周四休）",
+        "en": "12:00–18:00 (appointment Mon–Tue; open Fri–Sun; closed Wed–Thu)",
+        "ko": "12:00~18:00(월·화 예약제, 금~일 일반 영업, 수·목 휴무)"
+      },
+      "after": {
+        "ja": "12:00～18:00\n月火は要予約／金土日は通常営業・水木休",
+        "zh": "12:00–18:00\n周一、周二须预约；周五至周日正常营业；周三、周四休",
+        "en": "12:00–18:00\nappointment Mon–Tue; open Fri–Sun; closed Wed–Thu",
+        "ko": "12:00~18:00\n월·화 예약제, 금~일 일반 영업, 수·목 휴무"
+      }
+    },
+    {
+      "name": "tufting studio KEKE",
+      "field": "fee",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation"
+      ],
+      "source": {
+        "ja": "ワークショップ 12,000円〜（要予約）",
+        "zh": "工作坊 12000日元起（需预约）",
+        "en": "Workshop from 12,000 JPY (reservation required)",
+        "ko": "워크숍 12,000엔~ (예약 필수)"
+      },
+      "after": {
+        "ja": "ワークショップ 12,000円〜\n要予約",
+        "zh": "工作坊 12000日元起\n需预约",
+        "en": "Workshop from 12,000 JPY\nreservation required",
+        "ko": "워크숍 12,000엔~\n예약 필수"
+      }
+    },
+    {
+      "name": "篠原まるよし風鈴",
+      "field": "fee",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation"
+      ],
+      "source": {
+        "ja": "絵付け体験 1,650円〜（吹き+絵付け 2,200円・要予約）",
+        "zh": "上色体验1650日元起（吹制+上色2200日元·需预约）",
+        "en": "Painting experience from 1,650 JPY (blowing+painting 2,200 JPY, reservation required)",
+        "ko": "채색 체험 1,650엔~ (블로잉+채색 2,200엔·예약 필수)"
+      },
+      "after": {
+        "ja": "絵付け体験 1,650円〜\n吹き+絵付け 2,200円・要予約",
+        "zh": "上色体验1650日元起\n吹制+上色2200日元·需预约",
+        "en": "Painting experience from 1,650 JPY\nblowing+painting 2,200 JPY, reservation required",
+        "ko": "채색 체험 1,650엔~\n블로잉+채색 2,200엔·예약 필수"
+      }
+    },
+    {
+      "name": "TAIKO-LAB 青山",
+      "field": "fee",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation"
+      ],
+      "source": {
+        "ja": "体験レッスン 3,000円〜（要予約）",
+        "zh": "体验课 3000日元起（需预约）",
+        "en": "Trial lesson from 3,000 JPY (reservation required)",
+        "ko": "체험 레슨 3,000엔~ (예약 필수)"
+      },
+      "after": {
+        "ja": "体験レッスン 3,000円〜\n要予約",
+        "zh": "体验课 3000日元起\n需预约",
+        "en": "Trial lesson from 3,000 JPY\nreservation required",
+        "ko": "체험 레슨 3,000엔~\n예약 필수"
+      }
+    },
+    {
+      "name": "Akasaka Zen Space",
+      "field": "fee",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation"
+      ],
+      "source": {
+        "ja": "ドロップイン 3,500円〜（要予約）",
+        "zh": "单次体验约3500日元起（需预约）",
+        "en": "Drop-in from ¥3,500 (reservation req.)",
+        "ko": "드롭인 3,500엔~(예약)"
+      },
+      "after": {
+        "ja": "ドロップイン 3,500円〜\n要予約",
+        "zh": "单次体验约3500日元起\n需预约",
+        "en": "Drop-in from ¥3,500\nreservation req.",
+        "ko": "드롭인 3,500엔~\n예약"
+      }
+    },
+    {
+      "name": "グラス・ラボ",
+      "field": "fee",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation"
+      ],
+      "source": {
+        "ja": "体験 江戸切子 20,000円〜／万華鏡 4,000円〜（要予約）",
+        "zh": "体验 江户切子20000日元起/万花筒4000日元起（需预约）",
+        "en": "Experience Edo Kiriko from 20,000 JPY / Kaleidoscope from 4,000 JPY (reservation required)",
+        "ko": "체험 에도키리코 20,000엔~ / 만화경 4,000엔~ (예약 필수)"
+      },
+      "after": {
+        "ja": "体験 江戸切子 20,000円〜／万華鏡 4,000円〜\n要予約",
+        "zh": "体验 江户切子20000日元起/万花筒4000日元起\n需预约",
+        "en": "Experience Edo Kiriko from 20,000 JPY / Kaleidoscope from 4,000 JPY\nreservation required",
+        "ko": "체험 에도키리코 20,000엔~ / 만화경 4,000엔~\n예약 필수"
+      }
+    },
+    {
+      "name": "戯拉戯拉 西船橋本店",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar",
+        "evidenceOrUncertainty"
+      ],
+      "source": {
+        "ja": "月・水～金11:00～15:00／17:00～21:00、土日11:00～21:00、火曜定休（祝日は要確認）",
+        "zh": "周一及周三至周五11:00～15:00、17:00～21:00；周六日11:00～21:00，周二休（节假日需确认）",
+        "en": "Mon, Wed–Fri 11:00–15:00 / 17:00–21:00; Sat–Sun 11:00–21:00; closed Tue (check holidays)",
+        "ko": "월·수~금 11:00~15:00／17:00~21:00, 토·일 11:00~21:00, 화요일 휴무(공휴일 확인)"
+      },
+      "after": {
+        "ja": "月・水～金11:00～15:00／17:00～21:00、土日11:00～21:00、火曜定休\n祝日は要確認",
+        "zh": "周一及周三至周五11:00～15:00、17:00～21:00；周六日11:00～21:00，周二休\n节假日需确认",
+        "en": "Mon, Wed–Fri 11:00–15:00 / 17:00–21:00; Sat–Sun 11:00–21:00; closed Tue\ncheck holidays",
+        "ko": "월·수~금 11:00~15:00／17:00~21:00, 토·일 11:00~21:00, 화요일 휴무\n공휴일 확인"
+      }
+    },
+    {
+      "name": "みやびカタックダンスアカデミー",
+      "field": "fee",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation"
+      ],
+      "source": {
+        "ja": "レッスン 3,300円〜（要予約）",
+        "zh": "课程 3300日元起（需预约）",
+        "en": "Lesson from 3,300 JPY (reservation required)",
+        "ko": "레슨 3,300엔~ (예약 필수)"
+      },
+      "after": {
+        "ja": "レッスン 3,300円〜\n要予約",
+        "zh": "课程 3300日元起\n需预约",
+        "en": "Lesson from 3,300 JPY\nreservation required",
+        "ko": "레슨 3,300엔~\n예약 필수"
+      }
+    },
+    {
+      "name": "松崎大包堂",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation",
+        "evidenceOrUncertainty"
+      ],
+      "source": {
+        "ja": "9:00～18:00／不定休（区の案内。見学・体験は要予約）",
+        "zh": "9:00–18:00／不定休（区政府指南；参观、体验须预约）",
+        "en": "09:00–18:00; irregular closures (ward guide; tours and experiences by reservation)",
+        "ko": "9:00~18:00 / 부정기 휴무(구 안내; 견학·체험 예약 필수)"
+      },
+      "after": {
+        "ja": "9:00～18:00／不定休\n区の案内。見学・体験は要予約",
+        "zh": "9:00–18:00／不定休\n区政府指南；参观、体验须预约",
+        "en": "09:00–18:00; irregular closures\nward guide; tours and experiences by reservation",
+        "ko": "9:00~18:00 / 부정기 휴무\n구 안내; 견학·체험 예약 필수"
+      }
+    },
+    {
+      "name": "つばさ基地",
+      "field": "fee",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation"
+      ],
+      "source": {
+        "ja": "体験レッスン 3,300円〜（要予約）",
+        "zh": "体验课 3300日元起（需预约）",
+        "en": "Trial lesson from 3,300 JPY (reservation required)",
+        "ko": "체험 레슨 3,300엔~ (예약 필수)"
+      },
+      "after": {
+        "ja": "体験レッスン 3,300円〜\n要予約",
+        "zh": "体验课 3300日元起\n需预约",
+        "en": "Trial lesson from 3,300 JPY\nreservation required",
+        "ko": "체험 레슨 3,300엔~\n예약 필수"
+      }
+    },
+    {
+      "name": "きぼし食堂",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "11:30〜22:30 LO（定休日水曜）",
+        "zh": "11:30～22:30 最后点单（周三休息）",
+        "en": "11:30–22:30 L.O. (Closed Wed)",
+        "ko": "11:30~22:30 LO(수요일 휴무)"
+      },
+      "after": {
+        "ja": "11:30〜22:30 LO\n定休日水曜",
+        "zh": "11:30～22:30 最后点单\n周三休息",
+        "en": "11:30–22:30 L.O.\nClosed Wed",
+        "ko": "11:30~22:30 LO\n수요일 휴무"
+      }
+    },
+    {
+      "name": "キッチンフライパン",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "12:00～14:00（水・日曜定休、臨時休業あり）",
+        "zh": "12:00～14:00（周三、周日休息，可能临时休业）",
+        "en": "12:00–14:00 (closed Wed and Sun; occasional closures)",
+        "ko": "12:00~14:00 (수·일요일 휴무, 임시 휴업 가능)"
+      },
+      "after": {
+        "ja": "12:00～14:00\n水・日曜定休、臨時休業あり",
+        "zh": "12:00～14:00\n周三、周日休息，可能临时休业",
+        "en": "12:00–14:00\nclosed Wed and Sun; occasional closures",
+        "ko": "12:00~14:00\n수·일요일 휴무, 임시 휴업 가능"
+      }
+    },
+    {
+      "name": "にんにく料理酒場 Garlic Carinderia",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "17:00〜23:00（定休日火曜・水曜）",
+        "zh": "17:00～23:00（周二・周三休息）",
+        "en": "17:00–23:00 (Closed Tue & Wed)",
+        "ko": "17:00~23:00(화·수 휴무)"
+      },
+      "after": {
+        "ja": "17:00〜23:00\n定休日火曜・水曜",
+        "zh": "17:00～23:00\n周二・周三休息",
+        "en": "17:00–23:00\nClosed Tue & Wed",
+        "ko": "17:00~23:00\n화·수 휴무"
+      }
+    },
+    {
+      "name": "喫茶アジェンデ＆カレーシャ",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "10:30〜15:00・17:00〜21:00（定休日月曜）",
+        "zh": "10:30～15:00・17:00～21:00（周一休息）",
+        "en": "10:30–15:00 & 17:00–21:00 (Closed Mon)",
+        "ko": "10:30~15:00·17:00~21:00(월요일 휴무)"
+      },
+      "after": {
+        "ja": "10:30〜15:00・17:00〜21:00\n定休日月曜",
+        "zh": "10:30～15:00・17:00～21:00\n周一休息",
+        "en": "10:30–15:00 & 17:00–21:00\nClosed Mon",
+        "ko": "10:30~15:00·17:00~21:00\n월요일 휴무"
+      }
+    },
+    {
+      "name": "BOWWOW316",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "14:00～17:00（定休日火曜・水曜）",
+        "zh": "14:00～17:00（周二・周三休息）",
+        "en": "14:00–17:00 (Closed Tue & Wed)",
+        "ko": "14:00~17:00(화·수 휴무)"
+      },
+      "after": {
+        "ja": "14:00～17:00\n定休日火曜・水曜",
+        "zh": "14:00～17:00\n周二・周三休息",
+        "en": "14:00–17:00\nClosed Tue & Wed",
+        "ko": "14:00~17:00\n화·수 휴무"
+      }
+    },
+    {
+      "name": "あだちブルワリー",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "14:00～20:00、土曜・日曜11:00～20:00（定休日月曜）",
+        "zh": "14:00～20:00、周六日11:00～20:00（周一休息）",
+        "en": "14:00–20:00, Sat–Sun 11:00–20:00 (Closed Mon)",
+        "ko": "14:00~20:00, 토·일 11:00~20:00(월요일 휴무)"
+      },
+      "after": {
+        "ja": "14:00～20:00、土曜・日曜11:00～20:00\n定休日月曜",
+        "zh": "14:00～20:00、周六日11:00～20:00\n周一休息",
+        "en": "14:00–20:00, Sat–Sun 11:00–20:00\nClosed Mon",
+        "ko": "14:00~20:00, 토·일 11:00~20:00\n월요일 휴무"
+      }
+    },
+    {
+      "name": "ベルクス 足立花畑中央店",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "【月曜～土曜】10:00～21:00 【日曜】9:00～21:00（定休日不定休）",
+        "zh": "【周一至周六】10:00～21:00 【周日】9:00～21:00（不定期休息）",
+        "en": "[Mon–Sat] 10:00–21:00 [Sun] 9:00–21:00 (Irregular holidays)",
+        "ko": "[월~토] 10:00~21:00 [일] 9:00~21:00(부정기 휴무)"
+      },
+      "after": {
+        "ja": "【月曜～土曜】10:00～21:00 【日曜】9:00～21:00\n定休日不定休",
+        "zh": "【周一至周六】10:00～21:00 【周日】9:00～21:00\n不定期休息",
+        "en": "[Mon–Sat] 10:00–21:00 [Sun] 9:00–21:00\nIrregular holidays",
+        "ko": "[월~토] 10:00~21:00 [일] 9:00~21:00\n부정기 휴무"
+      }
+    },
+    {
+      "name": "DECOLA．",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "11:00~18:00（定休日月曜、火曜）",
+        "zh": "11:00～18:00（周一・周二休息）",
+        "en": "11:00–18:00 (Closed Mon & Tue)",
+        "ko": "11:00~18:00(월·화 휴무)"
+      },
+      "after": {
+        "ja": "11:00~18:00\n定休日月曜、火曜",
+        "zh": "11:00～18:00\n周一・周二休息",
+        "en": "11:00–18:00\nClosed Mon & Tue",
+        "ko": "11:00~18:00\n월·화 휴무"
+      }
+    },
+    {
+      "name": "島田屋製菓",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar",
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "9:00〜18:00（日曜・祝日定休、祝日営業の例外あり）",
+        "zh": "9:00～18:00（周日及节假日休息，部分节假日例外营业）",
+        "en": "9:00–18:00 (closed Sundays and public holidays, with some holiday exceptions)",
+        "ko": "9:00~18:00(일요일·공휴일 휴무, 일부 공휴일 예외 영업)"
+      },
+      "after": {
+        "ja": "9:00〜18:00\n日曜・祝日定休、祝日営業の例外あり",
+        "zh": "9:00～18:00\n周日及节假日休息，部分节假日例外营业",
+        "en": "9:00–18:00\nclosed Sundays and public holidays, with some holiday exceptions",
+        "ko": "9:00~18:00\n일요일·공휴일 휴무, 일부 공휴일 예외 영업"
+      }
+    },
+    {
+      "name": "中田屋",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "10:00〜17:00（木曜定休、だんごがなくなり次第閉店）",
+        "zh": "10:00～17:00（周四休息，团子售罄即闭店）",
+        "en": "10:00–17:00 (closed Thursdays; closes when dango sells out)",
+        "ko": "10:00~17:00(목요일 휴무, 당고 매진 시 폐점)"
+      },
+      "after": {
+        "ja": "10:00〜17:00\n木曜定休、だんごがなくなり次第閉店",
+        "zh": "10:00～17:00\n周四休息，团子售罄即闭店",
+        "en": "10:00–17:00\nclosed Thursdays; closes when dango sells out",
+        "ko": "10:00~17:00\n목요일 휴무, 당고 매진 시 폐점"
+      }
+    },
+    {
+      "name": "甘味処 なごみ庵",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "11:00〜17:00（不定休）",
+        "zh": "11:00～17:00（不定休）",
+        "en": "11:00–17:00 (irregular closing days)",
+        "ko": "11:00~17:00(부정기 휴무)"
+      },
+      "after": {
+        "ja": "11:00〜17:00\n不定休",
+        "zh": "11:00～17:00\n不定休",
+        "en": "11:00–17:00\nirregular closing days",
+        "ko": "11:00~17:00\n부정기 휴무"
+      }
+    },
+    {
+      "name": "かどやの槍かけだんご",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar",
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "9:00〜18:00（売切れ次第終了、水曜・火曜不定休。17:00閉店の掲載もあり）",
+        "zh": "9:00～18:00（售罄即闭店，周三休息、周二不定休；部分资料列17:00闭店）",
+        "en": "9:00–18:00 (until sold out; closed Wednesdays and some Tuesdays; some listings show 17:00 closing)",
+        "ko": "9:00~18:00(매진 시 종료, 수요일 및 일부 화요일 휴무. 17:00 종료로 안내된 곳도 있음)"
+      },
+      "after": {
+        "ja": "9:00〜18:00\n売切れ次第終了、水曜・火曜不定休。17:00閉店の掲載もあり",
+        "zh": "9:00～18:00\n售罄即闭店，周三休息、周二不定休；部分资料列17:00闭店",
+        "en": "9:00–18:00\nuntil sold out; closed Wednesdays and some Tuesdays; some listings show 17:00 closing",
+        "ko": "9:00~18:00\n매진 시 종료, 수요일 및 일부 화요일 휴무. 17:00 종료로 안내된 곳도 있음"
+      }
+    },
+    {
+      "name": "KiKi北千住",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "平日12:00～17:00／土日祝12:00～21:30（最終入店は公式LINEで確認）",
+        "zh": "平日12:00～17:00；周末及节假日12:00～21:30（最晚入店时间以官方LINE为准）",
+        "en": "Weekdays 12:00–17:00; weekends and public holidays 12:00–21:30 (check official LINE for last entry)",
+        "ko": "평일 12:00~17:00／주말·공휴일 12:00~21:30(최종 입장은 공식 LINE 확인)"
+      },
+      "after": {
+        "ja": "平日12:00～17:00／土日祝12:00～21:30\n最終入店は公式LINEで確認",
+        "zh": "平日12:00～17:00；周末及节假日12:00～21:30\n最晚入店时间以官方LINE为准",
+        "en": "Weekdays 12:00–17:00; weekends and public holidays 12:00–21:30\ncheck official LINE for last entry",
+        "ko": "평일 12:00~17:00／주말·공휴일 12:00~21:30\n최종 입장은 공식 LINE 확인"
+      }
+    },
+    {
+      "name": "Brunch＆Coffee グランドゥカフェ",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar"
+      ],
+      "source": {
+        "ja": "8:00〜11:00／12:00〜17:30（土曜・日曜・祝日10:00〜17:00）",
+        "zh": "8:00～11:00／12:00～17:30（周六日节假日10:00～17:00）",
+        "en": "8:00–11:00 / 12:00–17:30 (Sat/Sun/holidays 10:00–17:00)",
+        "ko": "8:00~11:00／12:00~17:30(토·일·공휴일 10:00~17:00)"
+      },
+      "after": {
+        "ja": "8:00〜11:00／12:00〜17:30\n土曜・日曜・祝日10:00〜17:00",
+        "zh": "8:00～11:00／12:00～17:30\n周六日节假日10:00～17:00",
+        "en": "8:00–11:00 / 12:00–17:30\nSat/Sun/holidays 10:00–17:00",
+        "ko": "8:00~11:00／12:00~17:30\n토·일·공휴일 10:00~17:00"
+      }
+    },
+    {
+      "name": "食堂ソラノシタ",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "11:00~21:00 （LO20:00）",
+        "zh": "11:00~21:00 （LO20:00）",
+        "en": "11:00~21:00 （LO20:00）",
+        "ko": "11:00~21:00 （LO20:00）"
+      },
+      "after": {
+        "ja": "11:00~21:00\nLO20:00",
+        "zh": "11:00~21:00\nLO20:00",
+        "en": "11:00~21:00\nLO20:00",
+        "ko": "11:00~21:00\nLO20:00"
+      }
+    },
+    {
+      "name": "北千住fuji",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "16:00～23:00（LO 22:30）",
+        "zh": "16:00～23:00（LO 22:30）",
+        "en": "16:00～23:00（LO 22:30）",
+        "ko": "16:00～23:00（LO 22:30）"
+      },
+      "after": {
+        "ja": "16:00～23:00\nLO 22:30",
+        "zh": "16:00～23:00\nLO 22:30",
+        "en": "16:00～23:00\nLO 22:30",
+        "ko": "16:00～23:00\nLO 22:30"
+      }
+    },
+    {
+      "name": "千寿宿 玄",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "17:00 ～ 22:00（LO料理21:00、ドリンク21:30）",
+        "zh": "17:00～22:00（餐食最后点单21:00、饮品21:30）",
+        "en": "17:00–22:00 (food L.O. 21:00, drinks 21:30)",
+        "ko": "17:00~22:00(푸드 LO 21:00, 드링크 21:30)"
+      },
+      "after": {
+        "ja": "17:00 ～ 22:00\nLO料理21:00、ドリンク21:30",
+        "zh": "17:00～22:00\n餐食最后点单21:00、饮品21:30",
+        "en": "17:00–22:00\nfood L.O. 21:00, drinks 21:30",
+        "ko": "17:00~22:00\n푸드 LO 21:00, 드링크 21:30"
+      }
+    },
+    {
+      "name": "チャンコ大心",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "reservation"
+      ],
+      "source": {
+        "ja": "17:00〜24:00（予約がない場合は21:00閉店の日もあり）",
+        "zh": "17:00～24:00（无预约时也有21:00闭店的日子）",
+        "en": "17:00–24:00 (may close at 21:00 on days without reservations)",
+        "ko": "17:00~24:00(예약이 없으면 21:00에 닫는 날도 있음)"
+      },
+      "after": {
+        "ja": "17:00〜24:00\n予約がない場合は21:00閉店の日もあり",
+        "zh": "17:00～24:00\n无预约时也有21:00闭店的日子",
+        "en": "17:00–24:00\nmay close at 21:00 on days without reservations",
+        "ko": "17:00~24:00\n예약이 없으면 21:00에 닫는 날도 있음"
+      }
+    },
+    {
+      "name": "BAKERY やすべぇ。",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "8:00〜19:00（土曜・日曜〜15:00、売り切れ次第終了）",
+        "zh": "8:00～19:00（周六日至15:00，售罄即止）",
+        "en": "8:00–19:00 (Sat–Sun until 15:00; closes when sold out)",
+        "ko": "8:00~19:00(토·일은 ~15:00, 매진 시 마감)"
+      },
+      "after": {
+        "ja": "8:00〜19:00\n土曜・日曜〜15:00、売り切れ次第終了",
+        "zh": "8:00～19:00\n周六日至15:00，售罄即止",
+        "en": "8:00–19:00\nSat–Sun until 15:00; closes when sold out",
+        "ko": "8:00~19:00\n토·일은 ~15:00, 매진 시 마감"
+      }
+    },
+    {
+      "name": "AREUM BAGEL 北千住店",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "11:00〜19:00（売り切れ次第終了）",
+        "zh": "11:00～19:00（售罄即止）",
+        "en": "11:00–19:00 (closes when sold out)",
+        "ko": "11:00~19:00(매진 시 마감)"
+      },
+      "after": {
+        "ja": "11:00〜19:00\n売り切れ次第終了",
+        "zh": "11:00～19:00\n售罄即止",
+        "en": "11:00–19:00\ncloses when sold out",
+        "ko": "11:00~19:00\n매진 시 마감"
+      }
+    },
+    {
+      "name": "天ぷら立ち飲み 蓮",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "15:00〜24:00(フードLO23:00)",
+        "zh": "15:00～24:00（餐食最后点单23:00）",
+        "en": "15:00–24:00 (food L.O. 23:00)",
+        "ko": "15:00~24:00(푸드 LO 23:00)"
+      },
+      "after": {
+        "ja": "15:00〜24:00\nフードLO23:00",
+        "zh": "15:00～24:00\n餐食最后点单23:00",
+        "en": "15:00–24:00\nfood L.O. 23:00",
+        "ko": "15:00~24:00\n푸드 LO 23:00"
+      }
+    },
+    {
+      "name": "Bar Sora [宇宙]",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "19:00～翌3:00（LO翌2:30）",
+        "zh": "19:00～次日3:00（最后点单次日2:30）",
+        "en": "19:00–3:00 a.m. (L.O. 2:30 a.m.)",
+        "ko": "19:00~다음 날 3:00(LO 다음 날 2:30)"
+      },
+      "after": {
+        "ja": "19:00～翌3:00\nLO翌2:30",
+        "zh": "19:00～次日3:00\n最后点单次日2:30",
+        "en": "19:00–3:00 a.m.\nL.O. 2:30 a.m.",
+        "ko": "19:00~다음 날 3:00\nLO 다음 날 2:30"
+      }
+    },
+    {
+      "name": "東洋百貨店 別館",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "11:00～20:00（店舗により異なる）",
+        "zh": "11:00～20:00（依店铺而异）",
+        "en": "11:00–20:00 (varies by store)",
+        "ko": "11:00~20:00（점포에 따라 상이）"
+      },
+      "after": {
+        "ja": "11:00～20:00\n店舗により異なる",
+        "zh": "11:00～20:00\n依店铺而异",
+        "en": "11:00–20:00\nvaries by store",
+        "ko": "11:00~20:00\n점포에 따라 상이"
+      }
+    },
+    {
+      "name": "銀座 蔦屋書店",
+      "field": "hours",
+      "fieldShape": "string",
+      "classifications": [
+        "calendar",
+        "hoursLimit"
+      ],
+      "source": {
+        "ja": "書店10:30～21:00（不定休、併設店舗は異なる）",
+        "zh": "书店10:30～21:00（不定休，附属店铺时间不同）",
+        "en": "Bookstore 10:30–21:00 (irregular closures; adjoining shops differ)",
+        "ko": "서점 10:30~21:00(부정기 휴무, 부속 매장 상이)"
+      },
+      "after": {
+        "ja": "書店10:30～21:00\n不定休、併設店舗は異なる",
+        "zh": "书店10:30～21:00\n不定休，附属店铺时间不同",
+        "en": "Bookstore 10:30–21:00\nirregular closures; adjoining shops differ",
+        "ko": "서점 10:30~21:00\n부정기 휴무, 부속 매장 상이"
+      }
+    }
+  ],
+  "deferred": [
+    {
+      "name": "お台場（ダイバーシティ東京）",
+      "field": "fee",
+      "reason": "入场范围须融入费用正文，不将范围单独列为补充条件。",
+      "source": {
+        "ja": "無料（入場）",
+        "zh": "免费（入场）",
+        "en": "Free (entry)",
+        "ko": "무료（입장）"
+      }
+    },
+    {
+      "name": "黄金湯",
+      "field": "fee",
+      "reason": "英译成人限定在括号中，其他语言在主值中；先核对成人价范围。",
+      "source": {
+        "ja": "入浴料 大人600円（サウナ別途）",
+        "zh": "洗浴费 成人600日元（桑拿另付）",
+        "en": "Bathing 600 JPY (adult; sauna extra)",
+        "ko": "입목료 어른 600엔(사우나 별도)"
+      }
+    },
+    {
+      "name": "パレスサイクリング",
+      "field": "fee",
+      "reason": "免费仅限星期日和预约条件，应保留为具有范围的单句。",
+      "source": {
+        "ja": "無料（日曜限定・要事前予約）",
+        "zh": "免费（仅限周日・需预约）",
+        "en": "Free (Sundays only, booking required)",
+        "ko": "무료(일요일 한정·예약 필요)"
+      }
+    },
+    {
+      "name": "ゆ～ポッポ",
+      "field": "hours",
+      "reason": "祝日除外直接约束周一休业，须保留为一体。",
+      "source": {
+        "ja": "15:00〜24:00／月曜休み（祝日除く）",
+        "zh": "15:00~24:00／周一休（祝日除外）",
+        "en": "15:00-24:00 / closed Mondays (except holidays)",
+        "ko": "15:00~24:00 / 월요일 휴무 (공휴일 제외)"
+      }
+    },
+    {
+      "name": "おかめ工房",
+      "field": "hours",
+      "reason": "日中译文为火水金日、英韩译文为火水金土，星期不一致，且休息日与体験日期存在冲突；须另核来源。",
+      "source": {
+        "ja": "10:00〜18:00／日曜休み（紅型体験は火水金日13:00〜・要予約）",
+        "zh": "10:00~18:00／周日休（红型体验火水金日13:00起·需预约）",
+        "en": "10:00-18:00 / closed Sun (bingata Tue/Wed/Fri/Sat 13:00-, booking)",
+        "ko": "10:00~18:00 / 일요일 휴무 (빙가타 체험 화수금토 13:00~·예약)"
+      }
+    },
+    {
+      "name": "なぎさポニーランド",
+      "field": "hours",
+      "reason": "周一逢假日改周二休的完整条件应直接写进休息日句。",
+      "source": {
+        "ja": "10:00〜16:00／月曜定休（月曜祝日は火曜）",
+        "zh": "10:00~16:00／周一休（周一祝日则周二）",
+        "en": "10:00-16:00 / closed Mondays (Tue if Mon is a holiday)",
+        "ko": "10:00~16:00 / 월요일 정기휴무 (월요일 공휴일은 화요일)"
+      }
+    },
+    {
+      "name": "むし社",
+      "field": "hours",
+      "reason": "年末年初除外与全年无休为不可分割的范围限定。",
+      "source": {
+        "ja": "11:00～20:00／年中無休(年末年始除く)",
+        "zh": "11:00～20:00／全年无休（年末年初除外）",
+        "en": "11:00–20:00 / Open all year round (except year-end and New Year)",
+        "ko": "11:00~20:00 / 연중무휴(연말연시 제외)"
+      }
+    },
+    {
+      "name": "みやびカタックダンスアカデミー",
+      "field": "hours",
+      "reason": "年末年初除外与全年无休为不可分割的范围限定。",
+      "source": {
+        "ja": "10:00～23:00／年中無休(年末年始除く)",
+        "zh": "10:00～23:00／全年无休（年末年初除外）",
+        "en": "10:00–23:00 / Open all year round (except year-end and New Year)",
+        "ko": "10:00~23:00 / 연중무휴(연말연시 제외)"
+      }
+    },
+    {
+      "name": "卍力",
+      "field": "hours",
+      "reason": "年末年初除外所修饰的营业或休业范围不明确。",
+      "source": {
+        "ja": "11:00～21:00／水曜休（年末年始を除く）",
+        "zh": "11:00–21:00；周三休（年末年初例外）",
+        "en": "11:00–21:00; closed Wed (except New Year period)",
+        "ko": "11:00~21:00, 수요일 휴무(연말연시 제외)"
+      }
+    },
+    {
+      "name": "駄菓子屋 かしづき",
+      "field": "fee",
+      "reason": "购买实费用语为价格范围说明，待费用专题整理。",
+      "source": {
+        "ja": "駄菓子 10円〜（お買い上げ実費）",
+        "zh": "零食 10日元起（按实际购买）",
+        "en": "Candy from ¥10 (pay as you buy)",
+        "ko": "옛날 과자 10엔~ (구매 금액만큼 지불)"
+      }
+    },
+    {
+      "name": "茶匠 おくむら園",
+      "field": "hours",
+      "reason": "最后点餐仅修饰游叶茶房，待分项处理避免误关联到零售。",
+      "source": {
+        "ja": "10:30〜18:30／遊葉茶房10:30〜18:30（LO18:00）",
+        "zh": "10:30～18:30／游叶茶房10:30～18:30（最后点单18:00）",
+        "en": "10:30–18:30 / Yuha Tea Room 10:30–18:30 (L.O. 18:00)",
+        "ko": "10:30~18:30／유하 찻집 10:30~18:30(LO 18:00)"
+      }
+    }
+  ]
+}
