@@ -118,7 +118,7 @@
     var spot = ctx.spot;
     var budget = formatShopBudget(spot);
     var rawFee = typeof spot.fee === 'object' ? spot.fee.ja : spot.fee;
-    var facilityFee = !budget && /入場料|入館料|入浴料|利用料|\d+日利用|体験料|体験[^\n]*\d|レッスン[^\n]*\d|ワークショップ[^\n]*\d|入店無料|入場無料|入館無料/.test(String(rawFee || '')) ? ctx.spotFee : '';
+    var facilityFee = !budget && /入場料|入館料|入浴料|利用料|\d+日利用|体験料|体験[^\n]*\d|レッスン[^\n]*\d|ワークショップ[^\n]*\d|ドロップイン[^\n]*\d|見学無料|入店無料|入場無料|入館無料/.test(String(rawFee || '')) ? ctx.spotFee : '';
     var price = budget || facilityFee;
     var hasFacts = !!(ctx.spotHours || price);
     var facts = '';
