@@ -150,9 +150,9 @@ test('last-order audit: every reviewed shop hides ordering cutoffs in all four l
  assert.deepEqual(failures,[]);
 });
 
- test('Bar Brass 四语营业时间采用店铺官网并保留旧来源审计',()=>{
- const bar=find('Bar Brass'),audit=JSON.parse(read('data/audits/tourism-bar-brass-hours-20261218.json'));
+ test('Bar Brass 四语营业时间采用用户确认的地图时间并保留官网差异',()=>{
+ const bar=find('Bar Brass'),audit=JSON.parse(read('data/audits/tourism-bar-brass-map-hours-20261218.json'));
  assert.equal(bar.hours,audit.after.ja); assert.deepEqual(bar.hours_i18n,audit.after);
- assert.match(audit.before.ja,/翌2:00/);
- for(const lang of langs){const {C,render}=detailRenderers(lang).shop;const html=render(bar);const facts=html.match(/<div class="dp-facts[\s\S]*?(?=<div class="dp-access"|<\/header>)/)?.[0];assert.ok(facts?.includes(C.escapeHtml(audit.after[lang])),lang);assert.doesNotMatch(facts,/1:30|2:00|L\.O\.|観光協会|tourism association|要確認|须确认|confirm|확인 필요/);}
+ assert.match(audit.before.ja,/翌3:00/); assert.match(audit.after.ja,/翌2:00/);
+ for(const lang of langs){const {C,render}=detailRenderers(lang).shop;const html=render(bar);const facts=html.match(/<div class="dp-facts[\s\S]*?(?=<div class="dp-access"|<\/header>)/)?.[0];assert.ok(facts?.includes(C.escapeHtml(audit.after[lang])),lang);assert.doesNotMatch(facts,/1:30|3:00|L\.O\.|観光協会|tourism association|要確認|须确认|confirm|확인 필요/);}
 });

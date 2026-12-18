@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-18",
+  "name": "Bar Brass",
+  "sourceType": "user_confirmed_google_maps_and_business_listing",
+  "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Bar+Brass+北千住",
+  "scope": "営業時間",
+  "before": {
+    "ja": "18:00～翌3:00／日曜・元日休",
+    "zh": "18:00–次日3:00／周日及元旦休息",
+    "en": "18:00–03:00 next day / closed Sundays and New Year's Day",
+    "ko": "18:00~익일 3:00／일요일·1월 1일 휴무"
+  },
+  "after": {
+    "ja": "18:00～翌2:00／日曜・元日休",
+    "zh": "18:00–次日2:00／周日及元旦休息",
+    "en": "18:00–02:00 next day / closed Sundays and New Year's Day",
+    "ko": "18:00~익일 2:00／일요일·1월 1일 휴무"
+  },
+  "observedListing": "同一地址・電話の店舗掲載情報：月～土18:00–02:00。ユーザーはGoogle Mapsの02:00閉店を確認。",
+  "officialConflictingSource": "https://bar-brass.com/brass/",
+  "officialListedHours": "18:00–03:00; Sundays and January 1 closed",
+  "priorEvidence": "data/audits/tourism-bar-brass-hours-20261218.json",
+  "notes": "用户指定采用地图商家时间；官网元旦及周日休息继续保留。来源差异只保留内部，不宣称已独立核实实际每一天营业。"
+}
