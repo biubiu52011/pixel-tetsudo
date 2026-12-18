@@ -24,8 +24,25 @@
   }
 
   function formatShopHours(value) {
-    // 只调整阅读断行，不更改原本的营业时间或日期含义。
-    return String(value).replace(/、(?=(?:[月火水木金土日]曜|祝日|平日|休日))/g, '\n')
+    // 最后点单仅作为内部证据保留，不在店铺营业信息展示。
+    var marker = /(?:\bL\.?O\.?(?![a-z])|ＬＯ|ラストオーダー|最后点[单餐]|last order|주문\s*마감|라스트\s*오더)/i;
+    var hours = String(value);
+    hours = hours.replace(/[（(]([^（）()]*)[）)]/g, function(full, inner) {
+      if (!marker.test(inner)) return full;
+      var keep = inner.split(/[、，,；;]/).filter(function(part) {
+        return !marker.test(part) && /売切|売り切|售完|售罄|sold out|소진|時短|缩短|shortened|단축|最終入店|最晚入店|last entry|최종 입장|観光協会|观光协会|tourism association|관광협회/i.test(part);
+      });
+      return keep.length ? full.charAt(0) + keep.join('、').trim() + full.slice(-1) : '';
+    });
+    hours = hours.replace(/(^|\n|;\s*)([^\n;]*)(?=\n|$)/g, function(full, sep, line) {
+      if (!marker.test(line)) return full;
+      if (!/\d{1,2}:\d{2}\s*[～〜~–-]/.test(line)) {
+        var note = line.match(/閉店時刻は要確認|结束时间请确认|confirm closing time|폐점 시간 확인 필요/i);
+        return note ? sep + note[0] : '';
+      }
+      return full.replace(/\s*(?:L\.?O\.?|ＬＯ|最后点[单餐]|ラストオーダー|last order|라스트\s*오더)\s*$/i, '');
+    });
+    return hours.replace(/、(?=(?:[月火水木金土日]曜|祝日|平日|休日))/g, '\n')
       .replace(/(※)/g, '\n$1').trim();
   }
 

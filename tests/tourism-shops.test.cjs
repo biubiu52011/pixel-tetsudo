@@ -1499,3 +1499,17 @@ test('LUSH-COFFEE 三张用户 JPG 原始字节、商品一一映射及四语渲
     assert.doesNotMatch(html,/dp-dish-photo-source/);
   }
 });
+
+test('shop hours hide last order in four languages while retaining opening hours and sold-out notes', () => {
+  for (const [lang,hours,note] of [
+    ['ja','11:00～20:00（LO19:30、売切次第終了）','売切次第終了'],
+    ['zh','11:00–20:00（最后点餐19:30，售完即止）','售完即止'],
+    ['en','11:00–20:00 (last order 19:30; until sold out)','until sold out'],
+    ['ko','11:00~20:00(주문 마감 19:30, 소진 시 종료)','소진 시 종료']
+  ]) {
+    const html = renderShop({name:'Test',tags:['food'],hours},lang);
+    assert.ok(html.includes(note));
+    assert.doesNotMatch(html,/19:30/);
+    assert.match(html,/20:00/);
+  }
+});
