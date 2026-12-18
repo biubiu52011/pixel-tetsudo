@@ -24951,21 +24951,27 @@
           "kind": "product",
           "sourceUrl": "https://www.lessentielle.info/cake",
           "sourceType": "official",
-          "verifiedAt": "2026-11-03"
+          "verifiedAt": "2026-11-03",
+          "img": "../images/料理/L’ESSENTIELLE（レセンシエル）_90_シューアラクレーム.jpg",
+          "imageStatus": "verified_visual_2026-12-18"
         },
         {
           "item": "フロマージュ ユズ（柚子・山椒）",
           "kind": "product",
           "sourceUrl": "https://www.lessentielle.info/cake",
           "sourceType": "official",
-          "verifiedAt": "2026-11-03"
+          "verifiedAt": "2026-11-03",
+          "img": "../images/料理/L’ESSENTIELLE（レセンシエル）_91_フロマージュ ユズ.jpg",
+          "imageStatus": "verified_visual_2026-12-18"
         },
         {
           "item": "フロレゾン（フランボワーズ）",
           "kind": "product",
           "sourceUrl": "https://www.lessentielle.info/cake",
           "sourceType": "official",
-          "verifiedAt": "2026-11-03"
+          "verifiedAt": "2026-11-03",
+          "img": "../images/料理/L’ESSENTIELLE（レセンシエル）_92_フロレゾン.jpg",
+          "imageStatus": "verified_visual_2026-12-18"
         }
       ],
       "menu_i18n": [

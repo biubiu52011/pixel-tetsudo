@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-18",
+  "shop": "L’ESSENTIELLE（レセンシエル）",
+  "scope": "Image identity confirmed visually against three user-uploaded cake/pastry photos; reuses existing Git blobs without reencoding JPEG. No assertion of image licensing.",
+  "sourceCommit": "9afd192df987ff381377383dde5d0d5919b89f49",
+  "mapping": [
+    {
+      "item": "シューアラクレーム",
+      "source": "images/料理/2b9762_978a28c666fb42f79281f2146b701855_mv2_d_5760_3840_s_4_2.jpeg",
+      "destination": "images/料理/L’ESSENTIELLE（レセンシエル）_90_シューアラクレーム.jpg",
+      "blobSha": "8b3bcccccdab41e3892bffb4f68718198d036788",
+      "status": "visually matched"
+    },
+    {
+      "item": "フロマージュ ユズ（柚子・山椒）",
+      "source": "images/料理/42A1506.jpeg",
+      "destination": "images/料理/L’ESSENTIELLE（レセンシエル）_91_フロマージュ ユズ.jpg",
+      "blobSha": "e9bc81a834e871040e12990091d5d0358e343496",
+      "status": "visually matched"
+    },
+    {
+      "item": "フロレゾン（フランボワーズ）",
+      "source": "images/料理/0023_original.jpeg",
+      "destination": "images/料理/L’ESSENTIELLE（レセンシエル）_92_フロレゾン.jpg",
+      "blobSha": "94a8acacc86f51d21cb4c089b435b71b1dbe2a73",
+      "status": "visually matched"
+    }
+  ],
+  "datasets": [
+    "data/core/tourism_data.json",
+    "data/core/tourism_data.compact.json",
+    "data/core/tourism-data.file.js"
+  ],
+  "previousInventory": "data/audits/tourism-recommendation-image-inventory-20261218.json",
+  "note": "Existing historical inventory preserved unchanged."
+}
