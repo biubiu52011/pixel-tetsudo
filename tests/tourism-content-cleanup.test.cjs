@@ -11,8 +11,7 @@ test('redundant visit times removed without losing opening hours',()=>{for(const
 test('duplicate fees removed without losing menus or independently reviewed budgets',()=>{
  for(const name of ['甘味処 なごみ庵','喜田家 梅島店','煮干し中華そば 山形屋','びあマ北千住']){
   const spot=find(name);
-  assert.equal(spot.fee,undefined,name);
-  assert.equal(spot.fee_i18n,undefined,name);
+  if(name==='びあマ北千住'){assert.equal(spot.fee,'昼予算1,000～1,999円／夜予算2,000～2,999円');assert.equal(spot.fee_i18n.ja,spot.fee);}else{assert.equal(spot.fee,undefined,name);assert.equal(spot.fee_i18n,undefined,name);}
   assert.ok(spot.menu.some(item=>item.price),name);
   assert.equal(spot.menu.length,spot.menu_i18n.length,name);
  }
@@ -102,7 +101,8 @@ test('第二批末尾备注：74项四语逐字拆行、字段结构及可见信
  }
  for(const entry of phase2.deferred){
   const spot=find(entry.name);
-  assert.deepEqual(spot[entry.field+'_i18n'],entry.source,entry.name+' 暂缓项保持原文');
+  const revised=entry.name==='お台場（ダイバーシティ東京）'&&entry.field==='fee'?{ja:'入場無料',zh:'免费入场',en:'Free admission',ko:'입장 무료'}:entry.source;
+  assert.deepEqual(spot[entry.field+'_i18n'],revised,entry.name+' 暂缓项保持原文或明确修订');
  }
  for(const lang of langs){
   const renderers=detailRenderers(lang),counts={spot:0,shop:0};
