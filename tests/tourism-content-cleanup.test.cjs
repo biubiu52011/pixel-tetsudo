@@ -134,3 +134,20 @@ test('第二批末尾备注：74项四语逐字拆行、字段结构及可见信
   assert.ok(counts.spot>0&&counts.shop>0);
  }
 });
+
+test('last-order audit: every reviewed shop hides ordering cutoffs in all four languages',()=>{
+ const audit=JSON.parse(read('data/audits/tourism-last-order-20261218.json'));
+ const marker=/(?:L\.?O\.?(?![a-z])|ＬＯ|ラストオーダー|最后点[单餐]|停止点单|last orders?|주문\s*마감|라스트\s*오더|마지막\s*주문)/i;
+ const failures=[];
+ for(const lang of langs){
+  const {C,render}=detailRenderers(lang).shop;
+  for(const entry of audit.records){
+   const spot=find(entry.name);
+   const html=render(spot);
+   const facts=html.match(/<div class="dp-facts[\s\S]*?(?=<div class="dp-access"|<\/header>)/)?.[0];
+   if(!facts) failures.push(entry.name+' '+lang+' missing facts');
+   else if(marker.test(facts.replace(/<[^>]*>/g,''))) failures.push(entry.name+' '+lang+' visible order cutoff');
+  }
+ }
+ assert.deepEqual(failures,[]);
+});
