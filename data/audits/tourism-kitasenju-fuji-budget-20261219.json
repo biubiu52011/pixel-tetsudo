@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-19",
+  "base": "4f99e33",
+  "name": "北千住fuji",
+  "scope": "仅修正基本信息中的明确人均消费；保留已有套餐商品及价格。",
+  "sources": [
+    {
+      "url": "https://kitasenjufuji.owst.jp/",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-19",
+      "evidence": "詳細情報：平均予算 夜：5001～6000円；営業時間16:00～23:00。"
+    },
+    {
+      "url": "https://kitasenjufuji.owst.jp/courses",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-19",
+      "evidence": "2時間飲み放題付きコースは税込6,000円・6,500円；コース価格と平均予算は異なる。"
+    }
+  ],
+  "before": {
+    "fee": "飲放コース 6,000円〜",
+    "fee_i18n": {
+      "ja": "飲放コース 6,000円〜",
+      "zh": "畅饮套餐 6,000日元起",
+      "en": "All-you-can-drink course from ¥6,000",
+      "ko": "음료 무제한 코스 6,000엔~"
+    }
+  },
+  "after": {
+    "fee": "夜予算5,001～6,000円",
+    "fee_i18n": {
+      "ja": "夜予算5,001～6,000円",
+      "zh": "晚餐人均5,001～6,000日元",
+      "en": "Dinner budget ¥5,001–6,000",
+      "ko": "저녁 예산 5,001~6,000엔"
+    }
+  }
+}

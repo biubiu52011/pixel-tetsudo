@@ -1742,7 +1742,14 @@ test('北千住新上传13图：原件归档、实际JPEG、逐项映射、四�
   assert.deepEqual(batch.records.map(r=>[r.name,r.uploadedImageIntake.activeMappings.map(m=>m.originalFile)]),expected);
   for (const review of batch.records) {
     const spot = data.spots.find(s=>s.name===review.name);
-    assert.deepEqual(spot, review.after);
+    const expectedAfter = structuredClone(review.after);
+    if (review.name === '北千住fuji') {
+      // 历史入库快照不改写；仅应用随后核实的预算字段变更。
+      const budget = JSON.parse(source('data/audits/tourism-kitasenju-fuji-budget-20261219.json'));
+      assert.deepEqual({fee:expectedAfter.fee,fee_i18n:expectedAfter.fee_i18n},budget.before);
+      Object.assign(expectedAfter,budget.after);
+    }
+    assert.deepEqual(spot, expectedAfter);
     const restoredBefore = structuredClone(review.after);
     for (const item of restoredBefore.menu) delete item.img;
     assert.deepEqual(restoredBefore,review.before,'仅修改推荐商品图片');
@@ -1983,4 +1990,26 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
   for(const audit of audits) assert.equal(audit.baselineMenuMissing-audit.activeMappings.length,audit.remainingMenuMissing);
   assert.equal(audits[1].baselineMenuMissing,audits[0].remainingMenuMissing);
   assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,audits[1].remainingMenuMissing);
+});
+
+
+test('北千住fuji官网晚间人均预算与畅饮套餐独立，四语基本资料实际渲染', () => {
+  const audit = JSON.parse(source('data/audits/tourism-kitasenju-fuji-budget-20261219.json'));
+  const spot = JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name===audit.name);
+  assert.equal(audit.sources[0].url,'https://kitasenjufuji.owst.jp/');
+  assert.equal(audit.sources[0].sourceType,'official');
+  assert.equal(spot.fee,'夜予算5,001～6,000円');
+  assert.deepEqual({fee:spot.fee,fee_i18n:spot.fee_i18n},audit.after);
+  assert.equal(spot.fee,spot.fee_i18n.ja);
+  assert.ok(spot.menu.some(m=>m.item==='2時間飲み放題コース'&&m.price==='6,000円'&&m.img));
+  for (const [lang,label,time] of [
+    ['ja','平均予算','ディナー'],['zh','人均消费','晚餐'],
+    ['en','Average spend per person','Dinner'],['ko','1인당 평균 비용','저녁']
+  ]) {
+    const html=renderShop(spot,lang);
+    assert.ok(html.includes(label),lang);
+    assert.ok(html.includes(time+' ¥5,001～6,000'),lang);
+    assert.ok(html.includes(spot.menu_i18n[2][lang]),lang);
+    assert.doesNotMatch(html,/kitasenjufuji\.owst\.jp/);
+  }
 });
