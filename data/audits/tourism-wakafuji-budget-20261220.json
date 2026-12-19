@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-20",
+  "base": "2154df58e711c0736c5ab857247854b248f05012",
+  "name": "和歌藤",
+  "scope": "仅修正四语参考人均消费预算；非店家刊载平均消费或统计。",
+  "evidence": [
+    {
+      "sourceType": "user_reported_purchase_habit",
+      "evidence": "用户报告看到帖子称顾客通常买一两个，消费约200～500日元，并明确要求按参考预算入库；未提供原帖链接或样本，不能独立核验精确范围。"
+    },
+    {
+      "sourceType": "tourism_association_field_report",
+      "url": "https://www.adachikanko.net/recommend/2024_09_01-2",
+      "publishedDate": "2025-09-30",
+      "evidence": "报道描述适合日常购买少量点心，列有历史商品价格；仅支持消费场景，不能证明200～500日元统计区间。"
+    },
+    {
+      "sourceType": "secondary_listing",
+      "url": "https://tabelog.com/tokyo/A1324/A132402/13137546/",
+      "evidence": "店铺刊载预算为空。"
+    }
+  ],
+  "before": {},
+  "after": {
+    "fee": "平均予算200～500円（目安）",
+    "fee_i18n": {
+      "ja": "平均予算200～500円（目安）",
+      "zh": "人均预算约200～500日元",
+      "en": "Estimated average budget ¥200–500",
+      "ko": "1인 평균 예산 약 200~500엔"
+    }
+  }
+}

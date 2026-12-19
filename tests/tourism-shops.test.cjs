@@ -2344,7 +2344,7 @@ test('千住の永見七款授权实拍、季节限定、四语预算与历史�
 });
 
 
-test('和歌藤六款授权推荐及四语显示，缺失人均不采用历史单品价',()=>{
+test('和歌藤六款授权推荐及四语显示，参考人均与历史单品价严格区分',()=>{
   const audit=JSON.parse(source('data/audits/tourism-wakafuji-review-20261220.json'));
   const spot=JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name===audit.name);
   const expected=structuredClone(audit.after);
@@ -2354,19 +2354,25 @@ test('和歌藤六款授权推荐及四语显示，缺失人均不采用历史�
     expected.menu[idx]=m.after;
     assert.ok(!m.after.price);
   }
-  assert.deepEqual(spot,expected);
+  const budget=JSON.parse(source('data/audits/tourism-wakafuji-budget-20261220.json'));
+  assert.equal(expected.fee,undefined);
+  assert.equal(expected.fee_i18n,undefined);
+  assert.deepEqual(budget.before,{});
+  assert.equal(budget.after.fee,'平均予算200～500円（目安）');
+  assert.deepEqual(spot,{...expected,...budget.after});
   assert.deepEqual(spot.coord,audit.before.coord);
   assert.equal(spot.address,audit.before.address);
   assert.equal(spot.image,audit.before.image);
   assert.equal(spot.name_i18n.en,'Wakafuji');
   assert.equal(spot.name_i18n.ko,'와카후지');
-  assert.equal(spot.fee,undefined);
-  assert.equal(spot.fee_i18n,undefined);
+  assert.deepEqual(spot.fee_i18n,budget.after.fee_i18n);
   assert.ok(spot.menu.every(m=>m.sourceType==='secondary'&&!m.price&&m.img));
   for(const lang of ['ja','zh','en','ko']){
     const html=renderShop({...spot,hours:spot.hours_i18n[lang],desc:spot.desc_i18n[lang]},lang);
     assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,6);
-    assert.doesNotMatch(html,/dp-dish-price|dp-fact--fee|adachikanko\.net|tabelog\.com/);
+    assert.ok(html.includes('¥200～500'),lang);
+    assert.ok(html.includes(({ja:'平均予算',zh:'人均消费',en:'Average spend per person',ko:'1인당 평균 비용'})[lang]),lang);
+    assert.doesNotMatch(html,/dp-dish-price|adachikanko\.net|tabelog\.com/);
     for(const [i,m] of spot.menu.entries()){
       assert.ok(html.includes(m.img),lang);
       assert.ok(html.includes(spot.menu_i18n[i][lang]),lang);
