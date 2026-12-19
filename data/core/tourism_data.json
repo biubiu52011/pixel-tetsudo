@@ -46634,7 +46634,7 @@
         139.80662
       ],
       "dist": "JR常磐線ほか北千住駅東口から徒歩約6分",
-      "desc": "千住旭町の和菓子店。1995年に現在の職人が屋号を引き継いだとされ、豆大福やおはぎなど日持ちの短い生菓子、季節の和菓子が特色。購入後は早めに食べたい。",
+      "desc": "千住旭町の和菓子店。1995年に現在の職人が店と屋号を引き継いだ。豆大福やおはぎ、まんじゅうなど、朝作った生菓子を中心に販売する。道明寺や栗・梅入りのどら焼きもあり、季節によって水ようかんや栗蒸しようかんなどが並ぶ。生菓子は購入した日のうちに楽しみたい。",
       "tags": [
         "all",
         "food",
@@ -46643,33 +46643,114 @@
         "shop"
       ],
       "image": "../images/観光地/和歌藤.jpg",
-      "hours": "9:00〜18:30（第2・第4日曜休、2025年案内）",
-      "fee": "豆大福 200円前後",
+      "hours": "9:00〜18:30\n第2・第4日曜休",
       "name_i18n": {
         "ja": "和歌藤",
         "zh": "和歌藤",
-        "en": "Wakato",
-        "ko": "와카토"
+        "en": "Wakafuji",
+        "ko": "와카후지"
       },
       "desc_i18n": {
-        "ja": "千住旭町の和菓子店。1995年に現在の職人が屋号を引き継いだとされ、豆大福やおはぎなど日持ちの短い生菓子、季節の和菓子が特色。購入後は早めに食べたい。",
-        "zh": "千住旭町的和果子店，据报道现任点心师于1995年接手店名和店铺。特色为豆大福、萩饼等保质期较短的鲜制点心及季节和果子，购买后宜尽快食用。",
-        "en": "A Japanese confectionery in Senju Asahicho, reportedly taken over by its current artisan in 1995. It specializes in fresh sweets such as mame-daifuku and ohagi, alongside seasonal varieties. Enjoy fresh sweets soon after purchase.",
-        "ko": "센주아사히초의 화과자점. 현재 장인이 1995년에 상호와 가게를 이어받았다고 전해진다. 콩 다이후쿠와 오하기 등 보관 기간이 짧은 생과자 및 계절 화과자가 특징이며 구입 후 가급적 빨리 먹는 것이 좋다."
+        "ja": "千住旭町の和菓子店。1995年に現在の職人が店と屋号を引き継いだ。豆大福やおはぎ、まんじゅうなど、朝作った生菓子を中心に販売する。道明寺や栗・梅入りのどら焼きもあり、季節によって水ようかんや栗蒸しようかんなどが並ぶ。生菓子は購入した日のうちに楽しみたい。",
+        "zh": "千住旭町的传统和果子店，现任点心师于1995年接手店铺及店名。主打当天制作的豆大福、萩饼和馒头，也有道明寺樱饼、栗子与青梅铜锣烧。随季节供应水羊羹、栗蒸羊羹等点心。鲜制和果子宜当天食用。",
+        "en": "A traditional confectionery in Senju Asahicho, taken over by its current artisan in 1995. It specializes in fresh mame daifuku, ohagi and manju made in the morning. Domyoji sakuramochi and chestnut or plum dorayaki are also available, alongside seasonal water yokan and steamed chestnut yokan. Enjoy fresh sweets on the day of purchase.",
+        "ko": "센주아사히초의 전통 화과자점으로 현 장인이 1995년에 가게와 상호를 이어받았다. 아침에 만든 마메다이후쿠, 오하기, 만주가 주력이며 도묘지 사쿠라모치와 밤·매실 도라야키도 판매한다. 계절에 따라 미즈요칸과 밤 찐 양갱 등이 나온다. 생과자는 구입 당일에 먹는 것이 좋다."
       },
       "hours_i18n": {
-        "ja": "9:00〜18:30（第2・第4日曜休、2025年案内）",
-        "zh": "9:00～18:30（每月第二、第四个周日休息，2025年资料）",
-        "en": "9:00–18:30 (closed second and fourth Sundays; 2025 guide)",
-        "ko": "9:00~18:30(둘째·넷째 일요일 휴무, 2025년 안내)"
+        "ja": "9:00〜18:30\n第2・第4日曜休",
+        "zh": "9:00～18:30\n每月第二、第四个周日休息",
+        "en": "9:00–18:30\nClosed on the second and fourth Sundays",
+        "ko": "9:00~18:30\n둘째·넷째 일요일 휴무"
       },
-      "fee_i18n": {
-        "ja": "豆大福 200円前後",
-        "zh": "豆大福约200日元",
-        "en": "Mame-daifuku around JPY 200",
-        "ko": "콩 떡 약 200엔"
-      },
-      "address": "東京都足立区千住旭町22-13"
+      "address": "東京都足立区千住旭町22-13",
+      "menu": [
+        {
+          "item": "豆大福",
+          "sourceType": "secondary",
+          "sourceUrl": "https://www.adachikanko.net/recommend/2024_09_01-2",
+          "verifiedAt": "2026-12-20",
+          "img": "../images/料理/和歌藤_90_豆大福.jpg",
+          "imageSource": "足立区観光交流協会（あだち観光ネット）; https://www.adachikanko.net/recommend/2024_09_01-2"
+        },
+        {
+          "item": "かのこ",
+          "sourceType": "secondary",
+          "sourceUrl": "https://www.adachikanko.net/recommend/2024_09_01-2",
+          "verifiedAt": "2026-12-20",
+          "img": "../images/料理/和歌藤_91_かのこ.jpg",
+          "imageSource": "足立区観光交流協会（あだち観光ネット）; https://www.adachikanko.net/recommend/2024_09_01-2"
+        },
+        {
+          "item": "道明寺",
+          "sourceType": "secondary",
+          "sourceUrl": "https://www.adachikanko.net/recommend/2024_09_01-2",
+          "verifiedAt": "2026-12-20",
+          "img": "../images/料理/和歌藤_92_道明寺.jpg",
+          "imageSource": "足立区観光交流協会（あだち観光ネット）; https://www.adachikanko.net/recommend/2024_09_01-2"
+        },
+        {
+          "item": "どら焼き",
+          "sourceType": "secondary",
+          "sourceUrl": "https://www.adachikanko.net/recommend/2024_09_01-2",
+          "verifiedAt": "2026-12-20",
+          "img": "../images/料理/和歌藤_93_どら焼き.jpg",
+          "imageSource": "足立区観光交流協会（あだち観光ネット）; https://www.adachikanko.net/recommend/2024_09_01-2"
+        },
+        {
+          "item": "栗どら",
+          "sourceType": "secondary",
+          "sourceUrl": "https://www.adachikanko.net/recommend/2024_09_01-2",
+          "verifiedAt": "2026-12-20",
+          "img": "../images/料理/和歌藤_94_栗どら.jpg",
+          "imageSource": "足立区観光交流協会（あだち観光ネット）; https://www.adachikanko.net/recommend/2024_09_01-2"
+        },
+        {
+          "item": "梅どら",
+          "sourceType": "secondary",
+          "sourceUrl": "https://www.adachikanko.net/recommend/2024_09_01-2",
+          "verifiedAt": "2026-12-20",
+          "img": "../images/料理/和歌藤_95_梅どら.jpg",
+          "imageSource": "足立区観光交流協会（あだち観光ネット）; https://www.adachikanko.net/recommend/2024_09_01-2"
+        }
+      ],
+      "menu_i18n": [
+        {
+          "ja": "豆大福",
+          "zh": "豆大福",
+          "en": "Mame daifuku",
+          "ko": "마메다이후쿠"
+        },
+        {
+          "ja": "かのこ",
+          "zh": "鹿子红豆糕",
+          "en": "Kanoko bean sweet",
+          "ko": "가노코 팥 화과자"
+        },
+        {
+          "ja": "道明寺",
+          "zh": "道明寺樱饼",
+          "en": "Domyoji sakuramochi",
+          "ko": "도묘지 사쿠라모치"
+        },
+        {
+          "ja": "どら焼き",
+          "zh": "铜锣烧",
+          "en": "Dorayaki",
+          "ko": "도라야키"
+        },
+        {
+          "ja": "栗どら",
+          "zh": "栗子铜锣烧",
+          "en": "Chestnut dorayaki",
+          "ko": "밤 도라야키"
+        },
+        {
+          "ja": "梅どら",
+          "zh": "青梅铜锣烧",
+          "en": "Plum dorayaki",
+          "ko": "매실 도라야키"
+        }
+      ]
     },
     {
       "name": "かどやの槍かけだんご",

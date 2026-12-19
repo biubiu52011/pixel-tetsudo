@@ -226,6 +226,32 @@ function reviewedRecommendationMappings() {
     assert.ok(!mappings.has(key));
     mappings.set(key,m);
   }
+  const wakafuji=JSON.parse(source('data/audits/tourism-wakafuji-review-20261220.json'));
+  assert.equal(wakafuji.thirdPartyImageIntake.authorizationConfirmed,true);
+  const wakafujiMaps=wakafuji.thirdPartyImageIntake.activeMappings;
+  assert.deepEqual(wakafujiMaps.map(m=>[m.item,m.index]),[['豆大福',90],['かのこ',91],['道明寺',92],['どら焼き',93],['栗どら',94],['梅どら',95]]);
+  assert.equal(new Set(wakafujiMaps.map(m=>m.originalSha256)).size,3);
+  for(const m of wakafujiMaps){
+    assert.equal(m.name,'和歌藤');
+    assert.equal(m.source,'third_party_user_authorized');
+    assert.equal(m.rightsStatus,'public_use_confirmed_by_user');
+    assert.equal(m.sourcePage,'https://www.adachikanko.net/recommend/2024_09_01-2');
+    assert.equal(m.sourcePage,m.before.sourceUrl);
+    assert.match(m.sourceUrl,/^https:\/\/www\.adachikanko\.net\/wp-content\/uploads\/2025\/09\/[a-f0-9]+\.jpg$/);
+    assert.match(m.originalSha256,/^[a-f0-9]{64}$/);
+    const [w,h]=m.originalDimensions;
+    if(m.cropBox){const [x,y,x2,y2]=m.cropBox;assert.ok(x>=0&&y>=0&&x2>x&&y2>y&&x2<=w&&y2<=h);}
+    assert.ok(Math.max(...m.dimensions)<=700);
+    assert.equal(m.img,'../images/料理/'+m.name+'_'+m.index+'_'+m.item+'.jpg');
+    const b=fs.readFileSync(path.resolve(__dirname,'..',m.img.slice(3)));
+    assert.equal(b.length,m.byteLength);
+    assert.equal(b.subarray(0,2).toString('hex'),'ffd8');
+    assert.equal(b.subarray(-2).toString('hex'),'ffd9');
+    assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
+    const key=JSON.stringify([m.name,m.item]);
+    assert.ok(!mappings.has(key));mappings.set(key,m);
+  }
   return mappings;
 }
 function execute(file, sandbox) {
@@ -542,7 +568,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   // AREUM 专项 after 仅保存内容变更，不含图片；新增图片由严格授权映射另计。
   const areumContentReview = JSON.parse(source('data/audits/tourism-areum-bagel-image-intake-20261218.json'));
   assert.ok(areumContentReview.after.menu.every(m=>!m.img&&!m.cover));
-  const reviewedRecords = [...reconciliation.records,...subsequentReviews,areumContentReview,JSON.parse(source('data/audits/tourism-yoshokudo-review-20261219.json')),JSON.parse(source('data/audits/tourism-umetsuba-review-20261219.json')),JSON.parse(source('data/audits/tourism-nagami-review-20261220.json'))];
+  const reviewedRecords = [...reconciliation.records,...subsequentReviews,areumContentReview,JSON.parse(source('data/audits/tourism-yoshokudo-review-20261219.json')),JSON.parse(source('data/audits/tourism-umetsuba-review-20261219.json')),JSON.parse(source('data/audits/tourism-nagami-review-20261220.json')),JSON.parse(source('data/audits/tourism-wakafuji-review-20261220.json'))];
   const prior=countMedia(reviewedRecords.map(r=>r.before));
   const next=countMedia(reviewedRecords.map(r=>r.after));
   assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image - withdrawal.totals.items + restored.size - formatReview.removed.length,
@@ -2162,7 +2188,10 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
   const nagami=JSON.parse(source('data/audits/tourism-nagami-review-20261220.json'));
   assert.equal(nagami.baselineMenuMissing,mikakuan.remainingMenuMissing);
   assert.equal(nagami.remainingMenuMissing,nagami.baselineMenuMissing+nagami.addedMenuItems-nagami.thirdPartyImageIntake.activeMappings.length);
-  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,nagami.remainingMenuMissing);
+  const wakafuji=JSON.parse(source('data/audits/tourism-wakafuji-review-20261220.json'));
+  assert.equal(wakafuji.baselineMenuMissing,nagami.remainingMenuMissing);
+  assert.equal(wakafuji.remainingMenuMissing,wakafuji.baselineMenuMissing+wakafuji.addedMenuItems-wakafuji.thirdPartyImageIntake.activeMappings.length);
+  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,wakafuji.remainingMenuMissing);
 });
 
 
@@ -2307,6 +2336,37 @@ test('千住の永見七款授权实拍、季节限定、四语预算与历史�
     assert.ok(html.includes(({ja:'平均予算',zh:'人均消费',en:'Average spend per person',ko:'1인당 평균 비용'})[lang]),lang);
     assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,7);
     assert.doesNotMatch(html,/dp-dish-price|adachikanko\.net|tabelog\.com|hatenablog\.com/);
+    for(const [i,m] of spot.menu.entries()){
+      assert.ok(html.includes(m.img),lang);
+      assert.ok(html.includes(spot.menu_i18n[i][lang]),lang);
+    }
+  }
+});
+
+
+test('和歌藤六款授权推荐及四语显示，缺失人均不采用历史单品价',()=>{
+  const audit=JSON.parse(source('data/audits/tourism-wakafuji-review-20261220.json'));
+  const spot=JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name===audit.name);
+  const expected=structuredClone(audit.after);
+  for(const m of audit.thirdPartyImageIntake.activeMappings){
+    const idx=expected.menu.findIndex(item=>item.item===m.item);
+    assert.deepEqual(expected.menu[idx],m.before);
+    expected.menu[idx]=m.after;
+    assert.ok(!m.after.price);
+  }
+  assert.deepEqual(spot,expected);
+  assert.deepEqual(spot.coord,audit.before.coord);
+  assert.equal(spot.address,audit.before.address);
+  assert.equal(spot.image,audit.before.image);
+  assert.equal(spot.name_i18n.en,'Wakafuji');
+  assert.equal(spot.name_i18n.ko,'와카후지');
+  assert.equal(spot.fee,undefined);
+  assert.equal(spot.fee_i18n,undefined);
+  assert.ok(spot.menu.every(m=>m.sourceType==='secondary'&&!m.price&&m.img));
+  for(const lang of ['ja','zh','en','ko']){
+    const html=renderShop({...spot,hours:spot.hours_i18n[lang],desc:spot.desc_i18n[lang]},lang);
+    assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,6);
+    assert.doesNotMatch(html,/dp-dish-price|dp-fact--fee|adachikanko\.net|tabelog\.com/);
     for(const [i,m] of spot.menu.entries()){
       assert.ok(html.includes(m.img),lang);
       assert.ok(html.includes(spot.menu_i18n[i][lang]),lang);
