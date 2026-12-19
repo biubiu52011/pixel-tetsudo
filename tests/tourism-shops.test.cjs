@@ -1729,13 +1729,19 @@ test('北千住新上传13图：原件归档、实际JPEG、逐项映射、四�
     }
   }
   assert.deepEqual(batch.pending.map(m=>m.originalFile),['IMG_5790.jpeg','IMG_5800.jpeg','IMG_5801.jpeg']);
+  // 历史入库快照不可更改；后续复核已将三张原待核图转入不发布退役归档。
+  const replacement = JSON.parse(source('data/audits/tourism-recommendation-replacement-20261219.json'));
+  const relocatedPending = new Map(replacement.archived.map(m=>[m.old,m]));
   for (const m of batch.pending) {
     assert.ok(!processed.has(m.originalFile)); processed.add(m.originalFile);
     assert.ok(m.normalizedPath.startsWith('docs/audits/retired-tourism/uploaded-image-intake-20261219/pending-jpeg/'));
     const original = originals.get(m.originalFile);
     assert.equal(m.sha256,original.normalized.sha256);
-    checkBytes(m.normalizedPath, original.normalized, true);
-    assert.ok(!files.has(m.normalizedPath));
+    const relocation=relocatedPending.get(m.normalizedPath);
+    assert.ok(relocation && relocation.blobSha===m.blobSha && relocation.sha256===m.sha256);
+    assert.ok(!fs.existsSync(absolute(m.normalizedPath)));
+    checkBytes(relocation.archivePath, original.normalized, true);
+    assert.ok(!files.has(m.normalizedPath) && !files.has(relocation.archivePath));
     const item = data.spots.find(s=>s.name===m.shop).menu.find(x=>x.item===m.candidate);
     assert.ok(item && !item.img && !item.cover,'待核商品不得挂图');
   }
@@ -1834,4 +1840,43 @@ test('北千住新上传五张甜品：JPEG字节不变、原件隔离及逐项�
     }
   }
   assert.equal(seen.size,audit.originals.length);
+});
+
+
+test('错配及待核商品旧图隔离，按原Blob保留且新候选未获许可不挂图',()=>{
+  const review=JSON.parse(source('data/audits/tourism-recommendation-replacement-20261219.json'));
+  const {spots}=JSON.parse(source('data/core/tourism_data.json'));
+  const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  const inventory=JSON.parse(source('data/audits/tourism-recommendation-image-inventory-20261218.json'));
+  const batch=JSON.parse(source('data/audits/tourism-kitasenju-uploaded-image-intake-20261219.json'));
+  assert.equal(review.archived.length,7);
+  assert.equal(review.candidates.length,5);
+  assert.equal(review.unresolved.length,2);
+  const originals=new Map([...inventory.files.map(m=>['images/料理/'+m.file,m.sha]),...batch.pending.map(m=>[m.normalizedPath,m.blobSha])]);
+  const names=new Set();
+  for(const m of review.archived){
+    assert.ok(!names.has(m.old));names.add(m.old);
+    assert.equal(m.blobSha,originals.get(m.old),m.old);
+    assert.ok(m.archivePath.startsWith('docs/audits/retired-tourism/recommendation-replacement-20261219/old/'));
+    assert.ok(!fs.existsSync(path.resolve(__dirname,'..',m.old)));
+    const b=fs.readFileSync(path.resolve(__dirname,'..',m.archivePath));
+    assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
+    assert.equal(b.length,m.byteLength);
+    assert.ok(!files.has(m.old)&&!files.has(m.archivePath));
+    const item=spots.find(s=>s.name===m.name).menu.find(i=>i.item===m.item);
+    assert.ok(item&&!item.img&&!item.cover,m.name+' '+m.item);
+  }
+  assert.equal(review.archived.filter(m=>m.status==='identity_mismatch').length,4);
+  assert.equal(review.archived.filter(m=>m.status==='identity_unverified').length,2);
+  assert.equal(review.archived.filter(m=>m.status==='rights_pending').length,1);
+  for(const m of review.candidates){
+    assert.equal(m.rightsStatus,'unconfirmed');
+    assert.equal(m.status,'not_published');
+    assert.match(m.sourcePage,/^https:\/\//);
+    assert.match(m.sourceUrl,/^https:\/\//);
+    assert.ok(m.identityEvidence&&m.sha256&&m.blobSha);
+    const item=spots.find(s=>s.name===m.name).menu.find(i=>i.item===m.item);
+    assert.ok(item&&!item.img&&!item.cover);
+  }
 });

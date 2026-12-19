@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-19",
+  "base": "08823f5139b63f7415c6d60b1877a3c06a471af3",
+  "scope": "用户要求删除错图并重新寻找对应商品实拍。原始Blob保持在不发布审计归档；不把未授权的第三方图片接入现役菜单。",
+  "archived": [
+    {
+      "old": "images/料理/尾花（Obana）うなぎ料理_0_うな重（小）.jpg",
+      "archivePath": "docs/audits/retired-tourism/recommendation-replacement-20261219/old/尾花（Obana）うなぎ料理_0_うな重（小）.jpg",
+      "name": "尾花（Obana）うなぎ料理",
+      "item": "うな重（小）",
+      "status": "identity_mismatch",
+      "reason": "碗装鳗鱼饭配蛋黄及绿叶，不能确认尾花小份重箱。",
+      "sha256": "b18d820080790f0ed40b137b17a57c3e5e7309f780e992c01ff031100e29e8c1",
+      "blobSha": "e6791b20deac26f7033860cd6b790650d92d868a",
+      "byteLength": 106283
+    },
+    {
+      "old": "images/料理/尾花（Obana）うなぎ料理_1_うな重（大）.jpg",
+      "archivePath": "docs/audits/retired-tourism/recommendation-replacement-20261219/old/尾花（Obana）うなぎ料理_1_うな重（大）.jpg",
+      "name": "尾花（Obana）うなぎ料理",
+      "item": "うな重（大）",
+      "status": "identity_mismatch",
+      "reason": "碗装鳗鱼饭及刷酱器具，不能确认尾花大份重箱。",
+      "sha256": "a4247423feddfa67d0c1c18340a7bb8fba2d95c34ed3b7cdf7a5ba495b8f5044",
+      "blobSha": "70528863e9a142c3fa3363dbe2d5724009d9ee5c",
+      "byteLength": 175038
+    },
+    {
+      "old": "images/料理/尾花（Obana）うなぎ料理_2_白焼.jpg",
+      "archivePath": "docs/audits/retired-tourism/recommendation-replacement-20261219/old/尾花（Obana）うなぎ料理_2_白焼.jpg",
+      "name": "尾花（Obana）うなぎ料理",
+      "item": "白焼",
+      "status": "rights_pending",
+      "reason": "实拍与食べログ投稿原图 SHA256 一致，公开使用许可尚未确认；先从公开图库隔离。",
+      "sha256": "118c8f6163c24432a7e7ba5b97e09aa42500807ac8c0373e59e828f38ecad9bd",
+      "blobSha": "2bfbef26eed46cdc4fd629f7f16226a91ce29b45",
+      "byteLength": 78949,
+      "sourcePage": "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlrvwlst/B502962707/",
+      "sourceUrl": "https://tblg.k-img.com/restaurant/images/Rvw/290030/640x640_rect_976423946e43952e63fa2fb4c989b031.jpg"
+    },
+    {
+      "old": "images/料理/尾花（Obana）うなぎ料理_3_蒲焼（小）.jpg",
+      "archivePath": "docs/audits/retired-tourism/recommendation-replacement-20261219/old/尾花（Obana）うなぎ料理_3_蒲焼（小）.jpg",
+      "name": "尾花（Obana）うなぎ料理",
+      "item": "蒲焼（小）",
+      "status": "identity_mismatch",
+      "reason": "碗装鳗鱼饭，不是单点小份蒲烧。",
+      "sha256": "50b8ca04199bb1d0397b40d181e245d338d31bd11f2d961c1b7bd33aef895d1b",
+      "blobSha": "8a05a41e806661035d849adabf72c88df221ddc3",
+      "byteLength": 100024
+    },
+    {
+      "old": "docs/audits/retired-tourism/uploaded-image-intake-20261219/pending-jpeg/IMG_5790.jpg",
+      "archivePath": "docs/audits/retired-tourism/recommendation-replacement-20261219/old/IMG_5790.jpg",
+      "name": "路地裏 久九",
+      "item": "タコと里芋のやわらか煮",
+      "status": "identity_mismatch",
+      "reason": "与久九官网 insta2.jpeg 解码 RGB 像素完全一致；官网为未标菜名贝类料理，不能映射章鱼里芋。",
+      "sha256": "20d734bfa71abe0e5b6a2fd7c4b3a0c9238c5f41502a014125b2742e09a33cad",
+      "blobSha": "a22217678fa2d3accd45e45dfcb8ec7f27230ffe",
+      "byteLength": 263707,
+      "sourcePage": "https://rojiurakuku.sakura.ne.jp/",
+      "sourceUrl": "https://rojiurakuku.sakura.ne.jp/assets/images/common/instagram/insta2.jpeg",
+      "identityEvidence": "本地图片与官网原图尺寸2048×1536、RGB解码像素完全一致，容器字节不同。"
+    },
+    {
+      "old": "docs/audits/retired-tourism/uploaded-image-intake-20261219/pending-jpeg/IMG_5800.jpg",
+      "archivePath": "docs/audits/retired-tourism/recommendation-replacement-20261219/old/IMG_5800.jpg",
+      "name": "TAMBOURIN CURRY＆BAR",
+      "item": "チキンカレー",
+      "status": "identity_unverified",
+      "reason": "未能确认该图对应鸡肉咖喱，按用户要求改查有明确菜名的独立实拍。",
+      "sha256": "80db232a61288c7b4049e3b5c9e81749ecce40cf560c9f473b64b3befeac5749",
+      "blobSha": "b409f0d765b8f61aa6dc4dedd13e1acc3d2b004a",
+      "byteLength": 46376
+    },
+    {
+      "old": "docs/audits/retired-tourism/uploaded-image-intake-20261219/pending-jpeg/IMG_5801.jpg",
+      "archivePath": "docs/audits/retired-tourism/recommendation-replacement-20261219/old/IMG_5801.jpg",
+      "name": "TAMBOURIN CURRY＆BAR",
+      "item": "ポークカレー",
+      "status": "identity_unverified",
+      "reason": "未能确认该图对应猪肉咖喱，按用户要求改查有明确菜名的实拍。",
+      "sha256": "50dea3cd05d9bd00352dab85d672a14d0b6b793e40baadb1292b6bfba20aefee",
+      "blobSha": "a5c815ba9ff63254d46c809eda054787b67adc66",
+      "byteLength": 231042
+    }
+  ],
+  "candidates": [
+    {
+      "name": "尾花（Obana）うなぎ料理",
+      "item": "うな重（小）",
+      "sourcePage": "https://tokyosanpopo.com/archives/20528/2",
+      "sourceUrl": "https://tokyosanpopo.com/wp-content/uploads/P7190052.jpg",
+      "identityEvidence": "2015年到店文章明确区分大小，照片紧接小份订单的说明；不采用历史价格。",
+      "dimensions": [
+        800,
+        534
+      ],
+      "sha256": "3b97fbe406fec31e82ebc2eda27281dc78b336befe22fd029bc869f28998803d",
+      "blobSha": "3c6bd47aa31f31e939a7a74dc49c5aff00b52ece",
+      "byteLength": 87839,
+      "rightsStatus": "unconfirmed",
+      "status": "not_published"
+    },
+    {
+      "name": "尾花（Obana）うなぎ料理",
+      "item": "うな重（大）",
+      "sourcePage": "https://tokyosanpopo.com/archives/20528/2",
+      "sourceUrl": "https://tokyosanpopo.com/wp-content/uploads/P7190050.jpg",
+      "identityEvidence": "同一实访文章的较大份订单，图片及说明对应；不采用历史价格。",
+      "dimensions": [
+        800,
+        534
+      ],
+      "sha256": "2a36a7ef5f9b1b1bf8ffd45097ab45039a2e48923613386f91370644921363ca",
+      "blobSha": "c7b55a82b96e59e287984d22404c1999067e3cf2",
+      "byteLength": 91859,
+      "rightsStatus": "unconfirmed",
+      "status": "not_published"
+    },
+    {
+      "name": "尾花（Obana）うなぎ料理",
+      "item": "白焼",
+      "sourcePage": "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlrvwlst/B502962707/",
+      "sourceUrl": "https://tblg.k-img.com/restaurant/images/Rvw/290030/640x640_rect_976423946e43952e63fa2fb4c989b031.jpg",
+      "identityEvidence": "食べログ尾花客户实访图，与历史原文件字节一致。",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "118c8f6163c24432a7e7ba5b97e09aa42500807ac8c0373e59e828f38ecad9bd",
+      "blobSha": "2bfbef26eed46cdc4fd629f7f16226a91ce29b45",
+      "byteLength": 78949,
+      "rightsStatus": "unconfirmed",
+      "status": "not_published"
+    },
+    {
+      "name": "TAMBOURIN CURRY＆BAR",
+      "item": "チキンカレー",
+      "sourcePage": "https://ksjlunchcircle.hatenablog.jp/entry/2017/07/26/194500",
+      "sourceUrl": "https://cdn-ak.f.st-hatena.com/images/fotolife/k/ksjlunchcircle/20170726/20170726184334.jpg",
+      "identityEvidence": "到店文章明确标注チキンカレー；为日替双拼中的独立鸡肉咖喱碗，不代表全份摆盘。",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "sha256": "5227c1b675df09d4d7b58613365c6800421d3f0b06ad5a62bcae80fd03cae632",
+      "blobSha": "d8e82546c33a2de5ee1a799a75baa2b426ab6df7",
+      "byteLength": 555633,
+      "rightsStatus": "unconfirmed",
+      "status": "not_published"
+    },
+    {
+      "name": "TAMBOURIN CURRY＆BAR",
+      "item": "ポークカレー",
+      "sourcePage": "https://ameblo.jp/u18449/entry-12864137949.html",
+      "sourceUrl": "https://stat.ameba.jp/user_images/20240818/21/u18449/c8/57/j/o0607108015476379546.jpg",
+      "identityEvidence": "到店文章明确标注シナモンポークカレー，为具体口味代表图，不保证现役同款摆盘。",
+      "dimensions": [
+        607,
+        1080
+      ],
+      "sha256": "9162cc8f02ad932a7e4bd092d03d5ab6160385e7be57e8b50f0bc5de17c50930",
+      "blobSha": "df873af1eb0bbcae4d0be9cb523c509848d2decc",
+      "byteLength": 139206,
+      "rightsStatus": "unconfirmed",
+      "status": "not_published"
+    }
+  ],
+  "unresolved": [
+    {
+      "name": "路地裏 久九",
+      "item": "タコと里芋のやわらか煮",
+      "sourcePage": "https://rojiurakuku.sakura.ne.jp/menu.html",
+      "reason": "店家菜单有该菜，但未确认其独立对应实拍；不使用其他店或食谱图。"
+    },
+    {
+      "name": "尾花（Obana）うなぎ料理",
+      "item": "蒲焼（小）",
+      "sourcePage": "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlmenu/",
+      "reason": "菜单确认该单点规格，暂未确认明确小份的独立实拍，不使用鳗鱼饭图或仅凭外观推断大小。"
+    }
+  ]
+}
