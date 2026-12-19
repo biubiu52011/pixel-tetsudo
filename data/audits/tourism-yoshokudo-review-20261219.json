@@ -1,0 +1,221 @@
+{
+  "date": "2026-12-19",
+  "base": "a50b3f0",
+  "name": "洋食堂",
+  "scope": "推荐菜品、四语简介、营业时间与评论人均参考补齐；两款用户确认授权实拍",
+  "sources": [
+    {
+      "url": "https://www.adachikanko.net/recommend/2025_05_01",
+      "sourceType": "tourism_association_field_report",
+      "publishedDate": "2025-05-30",
+      "evidence": "两款独立菜品名称和历史报价；18:00～23:00、日曜・祝日休、可预约、现金支付；历史报道价格未作为现价。"
+    },
+    {
+      "url": "https://r.gnavi.co.jp/c35tju7n0000/",
+      "sourceType": "secondary_listing",
+      "evidence": "月～土18:00～23:00、周日休息、地址一致。"
+    },
+    {
+      "url": "https://tabelog.com/tokyo/A1324/A132402/13055811/",
+      "sourceType": "review_aggregated_budget",
+      "evidence": "晚间口コミ集計6,000～7,999円；非店家承诺价格。Retty旧预算～4,000円不作为最新的消费统计。"
+    },
+    {
+      "url": "https://www.hotpepper.jp/strJ000777098/",
+      "sourceType": "secondary_listing",
+      "evidence": "晚餐预算6,000～7,999円、周日休、营业18:00～23:00。"
+    }
+  ],
+  "before": {
+    "name": "洋食堂",
+    "coord": [
+      35.7491,
+      139.80113
+    ],
+    "dist": "北千住駅から徒歩約5分",
+    "desc": "地元足立区出身という店主の藤崎洋さんが営むのは極狭カウンター店。イタリアン、スパニッシュ、フレンチと様々なお店で働いた経験があり、メニューには各国の料理が並びます。なかでも人気のパスタは、加水を全くせず、粉と卵だけで作った手打ち麺。生地にスパイスやハーブなどを練り込んでいるのも特徴的。注文が入ると、イタリア製のパスタマシンで生地を伸ばしてカットします。基本のメニューはあるけれど、お客さんの苦手な食材や味の好みなど、可能なかぎり耳を傾けてくれるのもうれしいところ。たとえば「パスタは軟らかめに茹でて」なんて要望も快く聞いてくれます。スペイン産のハムや高級チーズ「ケソ・マンチェゴ」などを使っているのに驚くほどリーズナブル。その秘密は仕入れを工夫しているからなのだとか。少しマニアックで気前のいいこの店は、誰にも教えたくない隠れ家でした。",
+    "tags": [
+      "all",
+      "food",
+      "restaurant"
+    ],
+    "image": "../images/観光地/洋食堂.jpg",
+    "hours": "18:00～23:00",
+    "fee": "予算 3,000円〜4,000円",
+    "name_i18n": {
+      "ja": "洋食堂",
+      "zh": "洋食堂",
+      "en": "Yoshokudo",
+      "ko": "양식당"
+    },
+    "desc_i18n": {
+      "ja": "地元足立区出身という店主の藤崎洋さんが営むのは極狭カウンター店。イタリアン、スパニッシュ、フレンチと様々なお店で働いた経験があり、メニューには各国の料理が並びます。なかでも人気のパスタは、加水を全くせず、粉と卵だけで作った手打ち麺。生地にスパイスやハーブなどを練り込んでいるのも特徴的。注文が入ると、イタリア製のパスタマシンで生地を伸ばしてカットします。基本のメニューはあるけれど、お客さんの苦手な食材や味の好みなど、可能なかぎり耳を傾けてくれるのもうれしいところ。たとえば「パスタは軟らかめに茹でて」なんて要望も快く聞いてくれます。スペイン産のハムや高級チーズ「ケソ・マンチェゴ」などを使っているのに驚くほどリーズナブル。その秘密は仕入れを工夫しているからなのだとか。少しマニアックで気前のいいこの店は、誰にも教えたくない隠れ家でした。",
+      "zh": "出身本地足立区的店主藤崎洋经营的，是极窄吧台的小店。他有过在意大利、西班牙、法国等各式各样的店工作的经验，菜单上各国料理琳琅满目。其中人气最高的意面，是完全不加水、只用面粉和鸡蛋做的手擀面。面里揉进香料和香草也是其特色。接到订单后，用意大利制意面机擀开面团并切割。虽然有基本菜单，但会尽可能倾听客人不吃的食材和口味偏好，这一点也很令人高兴。比如\"意面请煮软一点\"这样的要求也会欣然答应。明明用了西班牙产火腿和高级奶酪\"曼彻格奶酪\"，价格却惊人地合理。据说秘密在于进货渠道的巧思。这家有点小众又慷慨的店，是不想告诉任何人的秘密基地。",
+      "en": "Owner Fujisaki Hiroshi, from Adachi, runs a tiny counter-only shop. Having worked at Italian, Spanish, French and other restaurants, his menu lines up dishes from many countries. The popular pasta is hand-rolled from flour and eggs alone — no water at all — with spices and herbs kneaded into the dough. Orders are stretched and cut on an Italian pasta machine. A base menu exists, but the kitchen listens closely to disliked ingredients and flavor preferences; \"please cook the pasta softer\" is cheerfully accommodated. Spanish ham and Manchego cheese appear on the table at surprisingly reasonable prices — the secret, it turns out, is clever sourcing. A little geeky, generously generous — a hideout you don't want to share.",
+      "ko": "지역 아다치구 출신 주인장 후지사키 히로시 씨가 운영하는 것은 아주 좁은 카운터 가게. 이탈리아, 스페인, 프랑스 등 다양한 가게에서 일한 경험이 있고 메뉴에는 각국 요리가 늘어서 있어요. 그중에서도 인기 파스타는 물을 전혀 넣지 않고 밀가루와 계란만으로 만든 수타면. 반죽에 향신료나 허브 등을 치대 넣는 것도 특징이에요. 주문이 들어오면 이탈리아제 파스타 머신으로 반죽을 밀고 자릅니다. 기본 메뉴는 있지만 손님이 못 먹는 식자재나 맛의 취향 등 가능한 한 귀 기울여 주는 것도 기쁜 점. 예를 들어 \"파스타는 부드럽게 삶아 주세요\" 같은 요청도 흔쾌히 들어줘요. 스페인산 햄이나 고급 치즈 '케소 만체고'를 쓰는데 놀라울 만큼 합리적이에요. 그 비밀은 조달에 궁리를 하고 있기 때문이라고. 조금 마니악하고 후한 이 가게는 누구에게도 알리고 싶지 않은 비밀 아지트였어요."
+    },
+    "hours_i18n": {
+      "ja": "18:00～23:00",
+      "zh": "18:00～23:00",
+      "en": "18:00～23:00",
+      "ko": "18:00～23:00"
+    },
+    "fee_i18n": {
+      "ja": "予算 3,000円〜4,000円",
+      "zh": "预算 3,000～4,000日元",
+      "en": "Budget ¥3,000–4,000",
+      "ko": "예산 3,000~4,000엔"
+    },
+    "address": "東京都足立区千住2-10-9"
+  },
+  "after": {
+    "name": "洋食堂",
+    "coord": [
+      35.7491,
+      139.80113
+    ],
+    "dist": "北千住駅から徒歩約5分",
+    "desc": "北千住の路地にある小さな洋食店。足立区出身の店主がイタリア料理やスペイン料理を中心に、手打ちパスタやハムの盛り合わせなどを提供する。パスタは水を加えず、小麦粉と卵で仕込み、注文後に生地を伸ばして切るのが特徴。料理は仕入れによって変わる。予約可、支払いは現金のみ。夜の予算は口コミ集計による目安。",
+    "tags": [
+      "all",
+      "food",
+      "restaurant"
+    ],
+    "image": "../images/観光地/洋食堂.jpg",
+    "hours": "18:00～23:00\n日曜・祝日休",
+    "fee": "夜予算6,000～7,999円（口コミ集計・目安）",
+    "name_i18n": {
+      "ja": "洋食堂",
+      "zh": "洋食堂",
+      "en": "Yoshokudo",
+      "ko": "양식당"
+    },
+    "desc_i18n": {
+      "ja": "北千住の路地にある小さな洋食店。足立区出身の店主がイタリア料理やスペイン料理を中心に、手打ちパスタやハムの盛り合わせなどを提供する。パスタは水を加えず、小麦粉と卵で仕込み、注文後に生地を伸ばして切るのが特徴。料理は仕入れによって変わる。予約可、支払いは現金のみ。夜の予算は口コミ集計による目安。",
+      "zh": "藏在北千住小巷里的小型西餐馆，由足立区出身的店主经营，主打意大利与西班牙料理。特色手工意面仅用面粉和鸡蛋制作，点单后现场擀制切面，另有火腿拼盘等菜品。菜单随食材供应调整，可预约，仅收现金。晚餐人均为评论消费统计参考值。",
+      "en": "A small Western-style restaurant tucked into a Kita-Senju side street, serving mainly Italian and Spanish dishes. The Adachi-born owner makes fresh pasta from flour and eggs without water, rolling and cutting the dough to order. Charcuterie is another specialty, and dishes vary with ingredients. Reservations accepted; cash only. Dinner budget is a review-based spending estimate.",
+      "ko": "기타센주 골목의 작은 양식당으로, 아다치구 출신 주인이 이탈리아·스페인 요리를 중심으로 선보인다. 물 없이 밀가루와 달걀로 만든 생면은 주문 후 밀고 자르며 햄 모둠도 대표 메뉴다. 식재료에 따라 메뉴가 달라진다. 예약 가능, 현금 결제만 가능하다. 저녁 예산은 이용 후기 집계에 따른 참고치다."
+    },
+    "hours_i18n": {
+      "ja": "18:00～23:00\n日曜・祝日休",
+      "zh": "18:00～23:00\n周日及日本法定节假日休息",
+      "en": "18:00–23:00\nClosed Sundays and public holidays",
+      "ko": "18:00～23:00\n일요일·공휴일 휴무"
+    },
+    "fee_i18n": {
+      "ja": "夜予算6,000～7,999円（口コミ集計・目安）",
+      "zh": "晚餐人均6,000～7,999日元（评论消费统计参考）",
+      "en": "Dinner budget ¥6,000–7,999 (review-based estimate)",
+      "ko": "저녁 예산 6,000~7,999엔 (후기 집계 참고치)"
+    },
+    "address": "東京都足立区千住2-10-9",
+    "menu": [
+      {
+        "item": "ボンゴレ カッチョエペペ+追いチーズ",
+        "sourceType": "secondary",
+        "sourceUrl": "https://www.adachikanko.net/recommend/2025_05_01",
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "item": "ハムの盛り合わせ",
+        "sourceType": "secondary",
+        "sourceUrl": "https://www.adachikanko.net/recommend/2025_05_01",
+        "verifiedAt": "2026-12-19"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "ボンゴレ カッチョエペペ+追いチーズ",
+        "zh": "蛤蜊黑胡椒芝士宽面（加芝士）",
+        "en": "Clam, black pepper and cheese pappardelle with extra cheese",
+        "ko": "봉골레 카초 에 페페와 추가 치즈"
+      },
+      {
+        "ja": "ハムの盛り合わせ",
+        "zh": "火腿拼盘",
+        "en": "Assorted cured ham and charcuterie",
+        "ko": "햄 모둠"
+      }
+    ]
+  },
+  "thirdPartyImageIntake": {
+    "authorizationConfirmed": true,
+    "authorizationEvidence": "2026-12-19 用户明确确认：两张均已获授权，可以入库（公开使用及转码）",
+    "activeMappings": [
+      {
+        "name": "洋食堂",
+        "item": "ボンゴレ カッチョエペペ+追いチーズ",
+        "index": 90,
+        "img": "../images/料理/洋食堂_90_ボンゴレ カッチョエペペ+追いチーズ.jpg",
+        "sourcePage": "https://www.adachikanko.net/recommend/2025_05_01",
+        "sourceUrl": "https://www.adachikanko.net/wp-content/uploads/2025/04/1_DSC_0709-700x467.jpg",
+        "author": "足立区観光交流協会（あだち観光ネット）",
+        "publishedDate": "2025-05-30",
+        "identityEvidence": "2025年5月取材記事の個別料理キャプションと料理写真が一致。追加チーズ付きのアサリと黒胡椒のパッパルデッレ。",
+        "historicalPrice": "1,650円",
+        "dimensions": [
+          700,
+          467
+        ],
+        "sha256": "421e6ec2dc7256fda4c4a6bb4342d22ffb7fa3586191639b4a1465ba488223de",
+        "blobSha": "c5e328232147d08885fdd98c7e2051feb3618020",
+        "byteLength": 76970,
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "byte-preserving JPEG; no crop or upscale",
+        "before": {
+          "item": "ボンゴレ カッチョエペペ+追いチーズ",
+          "sourceType": "secondary",
+          "sourceUrl": "https://www.adachikanko.net/recommend/2025_05_01",
+          "verifiedAt": "2026-12-19"
+        },
+        "after": {
+          "item": "ボンゴレ カッチョエペペ+追いチーズ",
+          "sourceType": "secondary",
+          "sourceUrl": "https://www.adachikanko.net/recommend/2025_05_01",
+          "verifiedAt": "2026-12-19",
+          "img": "../images/料理/洋食堂_90_ボンゴレ カッチョエペペ+追いチーズ.jpg",
+          "imageSource": "足立区観光交流協会（あだち観光ネット）; https://www.adachikanko.net/recommend/2025_05_01"
+        }
+      },
+      {
+        "name": "洋食堂",
+        "item": "ハムの盛り合わせ",
+        "index": 91,
+        "img": "../images/料理/洋食堂_91_ハムの盛り合わせ.jpg",
+        "sourcePage": "https://www.adachikanko.net/recommend/2025_05_01",
+        "sourceUrl": "https://www.adachikanko.net/wp-content/uploads/2025/04/2_DSC_0668-700x467.jpg",
+        "author": "足立区観光交流協会（あだち観光ネット）",
+        "publishedDate": "2025-05-30",
+        "identityEvidence": "2025年5月取材記事の個別料理キャプションと料理写真が一致。スペイン産ハムやサラミの盛り合わせ。",
+        "historicalPrice": "1,320円～",
+        "dimensions": [
+          700,
+          467
+        ],
+        "sha256": "20883d3ca8809fe44a541bd0490b9463c3a6c4c6e77faee09991d82db36b4a29",
+        "blobSha": "4a48c5dbebd2a4535f49eed73dc17cecc4b2ebb8",
+        "byteLength": 91812,
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "byte-preserving JPEG; no crop or upscale",
+        "before": {
+          "item": "ハムの盛り合わせ",
+          "sourceType": "secondary",
+          "sourceUrl": "https://www.adachikanko.net/recommend/2025_05_01",
+          "verifiedAt": "2026-12-19"
+        },
+        "after": {
+          "item": "ハムの盛り合わせ",
+          "sourceType": "secondary",
+          "sourceUrl": "https://www.adachikanko.net/recommend/2025_05_01",
+          "verifiedAt": "2026-12-19",
+          "img": "../images/料理/洋食堂_91_ハムの盛り合わせ.jpg",
+          "imageSource": "足立区観光交流協会（あだち観光ネット）; https://www.adachikanko.net/recommend/2025_05_01"
+        }
+      }
+    ]
+  }
+}
