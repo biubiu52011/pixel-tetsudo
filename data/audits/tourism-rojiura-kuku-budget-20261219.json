@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-19",
+  "base": "c969349",
+  "name": "路地裏 久九",
+  "scope": "补齐明确的午晚餐人均预算，修正两款官网同名菜品价格。 用户确认公开授权的章鱼里芋实拍入库。",
+  "sources": [
+    {
+      "url": "https://tabelog.com/tokyo/A1324/A132402/13275571/",
+      "sourceType": "secondary",
+      "verifiedAt": "2026-12-19",
+      "evidence": "店舗基本情報：予算 昼1,000～1,999円、夜6,000～7,999円；与口コミ集計分开。"
+    },
+    {
+      "url": "https://restaurant.ikyu.com/146284/",
+      "sourceType": "secondary",
+      "verifiedAt": "2026-12-19",
+      "evidence": "昼～1,999円、夜6,000～7,999円。"
+    },
+    {
+      "url": "https://rojiurakuku.sakura.ne.jp/menu.html",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-19",
+      "evidence": "タコと里芋のやわらか煮1100円；お刺身盛り合わせ ちょい盛2000円。官网仅标地鶏のから揚げ，未确认総州古白鶏规格及价格对应，暂不改。"
+    }
+  ],
+  "before": {
+    "fee": "ランチ 2,000円前後 / ディナー 3,000円前後",
+    "fee_i18n": {
+      "ja": "ランチ 2,000円前後 / ディナー 3,000円前後",
+      "zh": "午餐约2,000日元 / 晚餐约3,000日元",
+      "en": "Lunch ~¥2,000 / Dinner ~¥3,000",
+      "ko": "점심 약 2,000엔 / 저녁 약 3,000엔"
+    }
+  },
+  "after": {
+    "fee": "昼予算1,000～1,999円／夜予算6,000～7,999円",
+    "fee_i18n": {
+      "ja": "昼予算1,000～1,999円／夜予算6,000～7,999円",
+      "zh": "午餐人均1,000～1,999日元／晚餐人均6,000～7,999日元",
+      "en": "Lunch budget ¥1,000–1,999 / Dinner budget ¥6,000–7,999",
+      "ko": "점심 예산 1,000~1,999엔／저녁 예산 6,000~7,999엔"
+    }
+  },
+  "menuPriceChanges": [
+    {
+      "item": "タコと里芋のやわらか煮",
+      "before": "950円",
+      "after": "1,100円"
+    },
+    {
+      "item": "刺身盛り合わせ",
+      "before": "1,600円〜",
+      "after": "2,000円〜"
+    }
+  ],
+  "photoCandidate": {
+    "item": "タコと里芋のやわらか煮",
+    "sourcePage": "https://tabelog.com/tokyo/A1324/A132402/13275571/dtlrvwlst/B494271425/",
+    "previousAudit": "data/audits/tourism-recommendation-replacement-followup-20261219.json",
+    "status": "published_user_authorized",
+    "note": "用户明确确认持有公开使用及转码授权；原候选JPEG身份与字节复核一致，保留原编码，不恢复错配旧图。"
+  },
+  "thirdPartyImageIntake": {
+    "authorizationConfirmed": true,
+    "authorizationEvidence": "2026-12-19 用户确认：已获授权，可以入库（针对食べログ C oCo 2025年5月到店照片及公开使用和转码）。",
+    "activeMappings": [
+      {
+        "name": "路地裏 久九",
+        "item": "タコと里芋のやわらか煮",
+        "sourcePage": "https://tabelog.com/tokyo/A1324/A132402/13275571/dtlrvwlst/B494271425/",
+        "sourceUrl": "https://tblg.k-img.com/restaurant/images/Rvw/298241/640x640_rect_08000f65b3dde112925df0556241a319.jpg",
+        "author": "C oCo",
+        "visitMonth": "2025-05",
+        "identityEvidence": "同次晚餐评论明确记载章鱼炖里芋；第三张到店菜品照片可辨识章鱼触腕与里芋，和店家菜名一致；不同于旧贝类图。",
+        "dimensions": [
+          480,
+          640
+        ],
+        "byteLength": 70880,
+        "sha256": "2a34583e0625e9868dfdc8cfd7941fc00848887fd80a6bc1fb201415733bba5e",
+        "blobSha": "164e321a4f3955a713d92c7e5c104a1f28b13d92",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "index": 93,
+        "img": "../images/料理/路地裏 久九_93_タコと里芋のやわらか煮.jpg",
+        "transformation": "byte-preserving JPEG, no crop or upscale",
+        "before": {
+          "item": "タコと里芋のやわらか煮",
+          "price": "1,100円"
+        },
+        "after": {
+          "item": "タコと里芋のやわらか煮",
+          "price": "1,100円",
+          "img": "../images/料理/路地裏 久九_93_タコと里芋のやわらか煮.jpg",
+          "imageSource": "C oCo; 食べログ; https://tabelog.com/tokyo/A1324/A132402/13275571/dtlrvwlst/B494271425/"
+        }
+      }
+    ]
+  },
+  "baselineMenuMissing": 460,
+  "remainingMenuMissing": 459
+}
