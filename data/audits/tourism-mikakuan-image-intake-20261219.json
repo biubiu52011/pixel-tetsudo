@@ -1,0 +1,289 @@
+{
+  "name": "味覚庵",
+  "date": "2026-12-19",
+  "base": "97a3418e2d23c4f3fe38e855c3d7d3ebd87ab4ed",
+  "authorization": {
+    "confirmedBy": "user",
+    "confirmation": "入库",
+    "scope": "此前明确提出的官网直营店封面及三款官方网店商品主图，公开使用及必要转码。",
+    "note": "依据用户确认；不标记为开放许可。"
+  },
+  "coverImageIntake": {
+    "targetPath": "images/観光地/味覚庵.jpeg",
+    "imageReference": "../images/観光地/味覚庵.jpeg",
+    "sourcePage": "https://www.maruyama-foods.com/aboutus/shop",
+    "sourceUrl": "https://www.maruyama-foods.com/wp-content/themes/maruyama/images/aboutus/shop/ph_shop.jpg",
+    "sourcePublisher": "マルヤマ食品株式会社",
+    "identity": "官网中井直营店页面，组图包含味覚庵招牌、店内梅干陈列。",
+    "dimensions": [
+      800,
+      869
+    ],
+    "transformation": "原始 JPEG 字节不变，无裁切；使用 .jpeg 保留旧的未核实 JPG。",
+    "historicalImages": [
+      {
+        "path": "images/観光地/味覚庵.jpg",
+        "byteLength": 40578,
+        "sha256": "36a9ebf5b33647cb507a0f85f96dc503e65e2f08d17c911be56716123b820800",
+        "blobSha": "94b0aa4a1f534b1cadc886738d3cc55fed87212e"
+      }
+    ],
+    "byteLength": 357132,
+    "sha256": "4f80a2dc84824b16b207f28026d4d5a4540ef7a507b283f0413767541c70e731",
+    "blobSha": "bcec5fbee824afbd7e79369eb22d940ba121dd04",
+    "imageSource": "マルヤマ食品株式会社; https://www.maruyama-foods.com/aboutus/shop; public website use confirmed by user (2026-12-19)."
+  },
+  "officialImageIntake": {
+    "authorizationConfirmed": true,
+    "activeMappings": [
+      {
+        "item": "はちみつ梅",
+        "index": 90,
+        "img": "../images/料理/味覚庵_90_はちみつ梅.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://mikakuan.com/collections/standard/products/%E3%81%AF%E3%81%A1%E3%81%BF%E3%81%A4%E6%A2%85-%E3%82%B3%E3%83%94%E3%83%BC",
+        "sourceUrl": "https://cdn.shopify.com/s/files/1/0585/9511/5119/files/8f5587af60035f69fee12f13b9e79b9e.jpg?v=1728615846",
+        "downloadUrl": "https://cdn.shopify.com/s/files/1/0585/9511/5119/files/8f5587af60035f69fee12f13b9e79b9e.jpg?v=1728615846&width=1000",
+        "sourcePublisher": "紀州梅干 味覚庵／マルヤマ食品株式会社",
+        "identity": "官方商品页首张主图；包装标签与商品名称一致：はちみつ梅",
+        "originalDimensions": [
+          3189,
+          3000
+        ],
+        "dimensions": [
+          1000,
+          941
+        ],
+        "original": {
+          "byteLength": 535909,
+          "sha256": "00025c5ac4058e6328bf5e9ae1985a5080d1ee418585339731b1983c4ec339ea",
+          "blobSha": "7d3f948363a5dc147520b706b1f3952f358762a6"
+        },
+        "transformation": "官方 CDN 等比缩小至宽1000像素，JPEG 字节原样保存，不裁切、不放大。",
+        "byteLength": 93633,
+        "sha256": "fc92049a77b0804699fd041d54a5a2b7ea67f70271840375b95d480c5c84f227",
+        "blobSha": "89ab7e5420378ebee92a4aa559cec5f9ddec5c32"
+      },
+      {
+        "item": "しそ漬梅「技」",
+        "index": 91,
+        "img": "../images/料理/味覚庵_91_しそ漬梅「技」.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://mikakuan.com/collections/standard/products/%E3%81%97%E3%81%9D%E6%BC%AC%E6%A2%85-%E6%8A%80%E3%82%8F%E3%81%96-%E3%82%B3%E3%83%94%E3%83%BC",
+        "sourceUrl": "https://cdn.shopify.com/s/files/1/0585/9511/5119/files/29ad15000076904ef1cbf8338a9ba23f.jpg?v=1728615976",
+        "downloadUrl": "https://cdn.shopify.com/s/files/1/0585/9511/5119/files/29ad15000076904ef1cbf8338a9ba23f.jpg?v=1728615976&width=1000",
+        "sourcePublisher": "紀州梅干 味覚庵／マルヤマ食品株式会社",
+        "identity": "官方商品页首张主图；包装标签与商品名称一致：しそ漬梅　「技(わざ)」",
+        "originalDimensions": [
+          3137,
+          3000
+        ],
+        "dimensions": [
+          1000,
+          956
+        ],
+        "original": {
+          "byteLength": 562827,
+          "sha256": "a41ba4b48dfa6ac7980550d88338cb236b3cf1998bb179fb19a3d47f18ae5ab4",
+          "blobSha": "7442fa51c00ff415da2e8d181c5029d1226967cc"
+        },
+        "transformation": "官方 CDN 等比缩小至宽1000像素，JPEG 字节原样保存，不裁切、不放大。",
+        "byteLength": 107533,
+        "sha256": "607f88d6dcba6339ccdc128b8920b1a351bb9f646c6b3f4e65d8eb68487957fc",
+        "blobSha": "cbb7bc91448634b6999ee9ba914a345c592a1ab9"
+      },
+      {
+        "item": "白干梅",
+        "index": 92,
+        "img": "../images/料理/味覚庵_92_白干梅.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://mikakuan.com/collections/standard/products/%E7%99%BD%E5%B9%B2%E6%A2%85%E3%81%97%E3%82%89%E3%81%BC%E3%81%97%E3%81%86%E3%82%81-%E3%82%B3%E3%83%94%E3%83%BC",
+        "sourceUrl": "https://cdn.shopify.com/s/files/1/0585/9511/5119/files/4c7af1b286e7544c5a962c7e48fda03a_1491d920-4b54-4174-9b5f-d9b10ba2ef86.jpg?v=1728615128",
+        "downloadUrl": "https://cdn.shopify.com/s/files/1/0585/9511/5119/files/4c7af1b286e7544c5a962c7e48fda03a_1491d920-4b54-4174-9b5f-d9b10ba2ef86.jpg?v=1728615128&width=1000",
+        "sourcePublisher": "紀州梅干 味覚庵／マルヤマ食品株式会社",
+        "identity": "官方商品页首张主图；包装标签与商品名称一致：白干梅(しらぼしうめ)",
+        "originalDimensions": [
+          3261,
+          3000
+        ],
+        "dimensions": [
+          1000,
+          920
+        ],
+        "original": {
+          "byteLength": 537502,
+          "sha256": "8567ea8e5f352037640ad0a4c15035520685b6e9ec94a7db48b63ffc96e3704e",
+          "blobSha": "dd9706baf1e2350eb1bdf02e8e8cd0cdbd91be00"
+        },
+        "transformation": "官方 CDN 等比缩小至宽1000像素，JPEG 字节原样保存，不裁切、不放大。",
+        "byteLength": 89458,
+        "sha256": "a8b1fc522e19904a590d72845cdcca9c4694b7199f9b00067037764d1414a7a7",
+        "blobSha": "0f5ec1f058f168111ffb74873f4b44483716d99e"
+      }
+    ]
+  },
+  "before": {
+    "name": "味覚庵",
+    "coord": [
+      35.715795937863,
+      139.68627918363
+    ],
+    "dist": "西武新宿線中井駅北口から徒歩1分／都営大江戸線中井駅A1出口から徒歩4分",
+    "desc": "新宿区中井にあるマルヤマ食品の梅干し直売店。和歌山県みなべ町の紀州南高梅を中心に、はちみつ梅やしそ漬梅、白干梅など、味付けの異なる梅干しを取り扱う。店頭では試食も用意されており、自宅用や贈答用の品を選べる。林芙美子記念館の近くにあり、中井の散策途中にも立ち寄りやすい。掲載商品は公式通販の品ぞろえを参考にしており、店頭在庫と価格は店舗で確認を。",
+    "tags": [
+      "all",
+      "shopping",
+      "local_specialty"
+    ],
+    "hours": "9:00～19:00／日曜・祝日定休",
+    "name_i18n": {
+      "ja": "味覚庵",
+      "zh": "味觉庵",
+      "en": "Mikaku-an",
+      "ko": "미카쿠안"
+    },
+    "desc_i18n": {
+      "ja": "新宿区中井にあるマルヤマ食品の梅干し直売店。和歌山県みなべ町の紀州南高梅を中心に、はちみつ梅やしそ漬梅、白干梅など、味付けの異なる梅干しを取り扱う。店頭では試食も用意されており、自宅用や贈答用の品を選べる。林芙美子記念館の近くにあり、中井の散策途中にも立ち寄りやすい。掲載商品は公式通販の品ぞろえを参考にしており、店頭在庫と価格は店舗で確認を。",
+      "zh": "位于新宿区中井的丸山食品梅干直营店，主要销售和歌山县南部町产的纪州南高梅。店内经营蜂蜜梅、紫苏腌梅、传统盐渍梅等不同口味的梅干，并提供试吃，适合选购家庭用食品及伴手礼。门店靠近林芙美子纪念馆，可在中井散步途中顺路参观。推荐商品参考品牌官方网店，实体店库存及售价请现场确认。",
+      "en": "Maruyama Foods' direct retail shop in Nakai, Shinjuku, specializes in pickled plums, particularly Kishu Nanko plums grown in Minabe, Wakayama. Honey-seasoned, shiso-pickled and traditional salt-pickled varieties are among its offerings. The shop offers tastings to help visitors choose products for home use or gifts. It is close to the Fumiko Hayashi Memorial Museum, making it a convenient stop while exploring Nakai. Recommendations refer to the official online catalog; confirm in-store stock and prices locally.",
+      "ko": "신주쿠구 나카이에 있는 마루야마식품의 우메보시 직영점. 와카야마현 미나베산 기슈 난코우메를 중심으로 꿀절임 매실, 차조기 절임 매실, 전통 소금절임 매실 등을 취급한다. 매장에서는 시식도 가능해 가정용이나 선물용 상품을 고를 수 있다. 하야시 후미코 기념관 근처에 있어 나카이 산책 중 들르기 좋다. 추천 상품은 공식 온라인몰을 참고했으며 매장 재고와 가격은 현장에서 확인할 것."
+    },
+    "hours_i18n": {
+      "ja": "9:00～19:00／日曜・祝日定休",
+      "zh": "9:00–19:00／周日及节假日休息",
+      "en": "9:00–19:00; closed Sundays and public holidays",
+      "ko": "9:00~19:00 / 일요일·공휴일 휴무"
+    },
+    "address": "東京都新宿区中井1-1-10",
+    "tourismType": "shop",
+    "coordSource": "https://map.yahoo.co.jp/v3/place/zOrlMic2r-s",
+    "menu": [
+      {
+        "item": "はちみつ梅",
+        "sourceType": "official",
+        "sourceUrl": "https://mikakuan.com/collections/standard/products/%E3%81%AF%E3%81%A1%E3%81%BF%E3%81%A4%E6%A2%85-%E3%82%B3%E3%83%94%E3%83%BC",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "item": "しそ漬梅「技」",
+        "sourceType": "official",
+        "sourceUrl": "https://mikakuan.com/collections/standard/products/%E3%81%97%E3%81%9D%E6%BC%AC%E6%A2%85-%E6%8A%80%E3%82%8F%E3%81%96-%E3%82%B3%E3%83%94%E3%83%BC",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "item": "白干梅",
+        "sourceType": "official",
+        "sourceUrl": "https://mikakuan.com/collections/standard/products/%E7%99%BD%E5%B9%B2%E6%A2%85%E3%81%97%E3%82%89%E3%81%BC%E3%81%97%E3%81%86%E3%82%81-%E3%82%B3%E3%83%94%E3%83%BC",
+        "verifiedAt": "2026-12-15"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "はちみつ梅",
+        "zh": "蜂蜜梅",
+        "en": "Honey-seasoned pickled plums",
+        "ko": "꿀절임 매실"
+      },
+      {
+        "ja": "しそ漬梅「技」",
+        "zh": "紫苏腌梅「技」",
+        "en": "Shiso-pickled plums Waza",
+        "ko": "차조기 절임 매실 와자"
+      },
+      {
+        "ja": "白干梅",
+        "zh": "传统盐渍梅",
+        "en": "Traditional salt-pickled plums",
+        "ko": "전통 소금절임 매실"
+      }
+    ],
+    "sourceUrl": "https://www.maruyama-foods.com/aboutus/shop"
+  },
+  "after": {
+    "name": "味覚庵",
+    "coord": [
+      35.715795937863,
+      139.68627918363
+    ],
+    "dist": "西武新宿線中井駅北口から徒歩1分／都営大江戸線中井駅A1出口から徒歩4分",
+    "desc": "新宿区中井にあるマルヤマ食品の梅干し直売店。和歌山県みなべ町の紀州南高梅を中心に、はちみつ梅やしそ漬梅、白干梅など、味付けの異なる梅干しを取り扱う。店頭では試食も用意されており、自宅用や贈答用の品を選べる。林芙美子記念館の近くにあり、中井の散策途中にも立ち寄りやすい。掲載商品は公式通販の品ぞろえを参考にしており、店頭在庫と価格は店舗で確認を。",
+    "tags": [
+      "all",
+      "shopping",
+      "local_specialty"
+    ],
+    "hours": "9:00～19:00／日曜・祝日定休",
+    "name_i18n": {
+      "ja": "味覚庵",
+      "zh": "味觉庵",
+      "en": "Mikaku-an",
+      "ko": "미카쿠안"
+    },
+    "desc_i18n": {
+      "ja": "新宿区中井にあるマルヤマ食品の梅干し直売店。和歌山県みなべ町の紀州南高梅を中心に、はちみつ梅やしそ漬梅、白干梅など、味付けの異なる梅干しを取り扱う。店頭では試食も用意されており、自宅用や贈答用の品を選べる。林芙美子記念館の近くにあり、中井の散策途中にも立ち寄りやすい。掲載商品は公式通販の品ぞろえを参考にしており、店頭在庫と価格は店舗で確認を。",
+      "zh": "位于新宿区中井的丸山食品梅干直营店，主要销售和歌山县南部町产的纪州南高梅。店内经营蜂蜜梅、紫苏腌梅、传统盐渍梅等不同口味的梅干，并提供试吃，适合选购家庭用食品及伴手礼。门店靠近林芙美子纪念馆，可在中井散步途中顺路参观。推荐商品参考品牌官方网店，实体店库存及售价请现场确认。",
+      "en": "Maruyama Foods' direct retail shop in Nakai, Shinjuku, specializes in pickled plums, particularly Kishu Nanko plums grown in Minabe, Wakayama. Honey-seasoned, shiso-pickled and traditional salt-pickled varieties are among its offerings. The shop offers tastings to help visitors choose products for home use or gifts. It is close to the Fumiko Hayashi Memorial Museum, making it a convenient stop while exploring Nakai. Recommendations refer to the official online catalog; confirm in-store stock and prices locally.",
+      "ko": "신주쿠구 나카이에 있는 마루야마식품의 우메보시 직영점. 와카야마현 미나베산 기슈 난코우메를 중심으로 꿀절임 매실, 차조기 절임 매실, 전통 소금절임 매실 등을 취급한다. 매장에서는 시식도 가능해 가정용이나 선물용 상품을 고를 수 있다. 하야시 후미코 기념관 근처에 있어 나카이 산책 중 들르기 좋다. 추천 상품은 공식 온라인몰을 참고했으며 매장 재고와 가격은 현장에서 확인할 것."
+    },
+    "hours_i18n": {
+      "ja": "9:00～19:00／日曜・祝日定休",
+      "zh": "9:00–19:00／周日及节假日休息",
+      "en": "9:00–19:00; closed Sundays and public holidays",
+      "ko": "9:00~19:00 / 일요일·공휴일 휴무"
+    },
+    "address": "東京都新宿区中井1-1-10",
+    "tourismType": "shop",
+    "coordSource": "https://map.yahoo.co.jp/v3/place/zOrlMic2r-s",
+    "menu": [
+      {
+        "item": "はちみつ梅",
+        "sourceType": "official",
+        "sourceUrl": "https://mikakuan.com/collections/standard/products/%E3%81%AF%E3%81%A1%E3%81%BF%E3%81%A4%E6%A2%85-%E3%82%B3%E3%83%94%E3%83%BC",
+        "verifiedAt": "2026-12-15",
+        "img": "../images/料理/味覚庵_90_はちみつ梅.jpg"
+      },
+      {
+        "item": "しそ漬梅「技」",
+        "sourceType": "official",
+        "sourceUrl": "https://mikakuan.com/collections/standard/products/%E3%81%97%E3%81%9D%E6%BC%AC%E6%A2%85-%E6%8A%80%E3%82%8F%E3%81%96-%E3%82%B3%E3%83%94%E3%83%BC",
+        "verifiedAt": "2026-12-15",
+        "img": "../images/料理/味覚庵_91_しそ漬梅「技」.jpg"
+      },
+      {
+        "item": "白干梅",
+        "sourceType": "official",
+        "sourceUrl": "https://mikakuan.com/collections/standard/products/%E7%99%BD%E5%B9%B2%E6%A2%85%E3%81%97%E3%82%89%E3%81%BC%E3%81%97%E3%81%86%E3%82%81-%E3%82%B3%E3%83%94%E3%83%BC",
+        "verifiedAt": "2026-12-15",
+        "img": "../images/料理/味覚庵_92_白干梅.jpg"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "はちみつ梅",
+        "zh": "蜂蜜梅",
+        "en": "Honey-seasoned pickled plums",
+        "ko": "꿀절임 매실"
+      },
+      {
+        "ja": "しそ漬梅「技」",
+        "zh": "紫苏腌梅「技」",
+        "en": "Shiso-pickled plums Waza",
+        "ko": "차조기 절임 매실 와자"
+      },
+      {
+        "ja": "白干梅",
+        "zh": "传统盐渍梅",
+        "en": "Traditional salt-pickled plums",
+        "ko": "전통 소금절임 매실"
+      }
+    ],
+    "sourceUrl": "https://www.maruyama-foods.com/aboutus/shop",
+    "image": "../images/観光地/味覚庵.jpeg",
+    "imageSource": "マルヤマ食品株式会社; https://www.maruyama-foods.com/aboutus/shop; public website use confirmed by user (2026-12-19)."
+  },
+  "notes": "仅补齐图片；商品为品牌官方目录代表图，实体店库存及售价未核实，不新增价格。",
+  "baselineMenuMissing": 457,
+  "remainingMenuMissing": 454,
+  "baselineCoverMissing": 6,
+  "remainingCoverMissing": 5
+}

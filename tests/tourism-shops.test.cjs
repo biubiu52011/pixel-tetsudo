@@ -38,6 +38,7 @@ function reviewedRecommendationMappings() {
   for (const [file, name, items] of [
     ['data/audits/tourism-bar-brass-bourbon-intake-20261218.json', 'Bar Brass', ['バーボン']],
     ['data/audits/tourism-bar-brass-review-20261218.json', 'Bar Brass', ['スモーク盛合せ','カクテル','モルトスコッチ']],
+    ['data/audits/tourism-mikakuan-image-intake-20261219.json', '味覚庵', ['はちみつ梅','しそ漬梅「技」','白干梅']],
     ['data/audits/tourism-areum-bagel-image-intake-20261218.json', 'AREUM BAGEL 北千住店', ['プレーンベーグル','抹茶あんこ餅','塩チョコ','さつま芋','明太チーズ','トリプルチーズ','ペパロニチーズ']],
   ]) {
     const review = JSON.parse(source(file));
@@ -51,6 +52,13 @@ function reviewedRecommendationMappings() {
       if (name === 'Bar Brass') {
         assert.match(m.sourcePage, /^https:\/\/bar-brass\.com\//);
         assert.match(m.sourceUrl, /^https:\/\/bar-brass\.com\/wp-content\/uploads\//);
+      } else if (name === '味覚庵') {
+        assert.match(m.sourcePage, /^https:\/\/mikakuan\.com\/collections\/standard\/products\//);
+        assert.match(m.sourceUrl, /^https:\/\/cdn\.shopify\.com\/s\/files\/1\/0585\/9511\/5119\/files\/[^?]+\.jpg\?v=\d+$/);
+        assert.equal(m.index, 90 + items.indexOf(m.item));
+        assert.equal(m.downloadUrl,m.sourceUrl+'&width=1000');
+        assert.equal(m.dimensions[0],1000);
+        assert.ok(m.original.sha256 && m.originalDimensions[0]>m.dimensions[0]);
       } else {
         assert.equal(review.officialImageIntake.sourceBranch, 'AREUM BAGEL 神戸元町店');
         assert.equal(m.sourcePage, 'https://moltofresco.jp/areumbagel/');
@@ -1275,14 +1283,22 @@ test('味覚庵是中井梅干直营店而非荞麦面店，继续使用统一Sh
   assert.equal(spot.address, '東京都新宿区中井1-1-10');
   assert.deepEqual(spot.coord, [35.715795937863,139.68627918363]);
   assert.equal(spot.fee, undefined);
-  assert.equal(spot.image, undefined);
+  const review=JSON.parse(source('data/audits/tourism-mikakuan-image-intake-20261219.json'));
+  assert.deepEqual(spot,review.after);
+  const restored=structuredClone(spot);delete restored.image;delete restored.imageSource;
+  for(const m of restored.menu)delete m.img;
+  assert.deepEqual(restored,review.before);
+  assert.equal(spot.image,review.coverImageIntake.imageReference);
   assert.equal(spot.menu.length, 3);
-  assert.ok(spot.menu.every(m => m.sourceType === 'official' && !m.price && !m.img && !m.cover));
+  const mappings=reviewedRecommendationMappings();
+  assert.ok(spot.menu.every(m => m.sourceType === 'official' && !m.price && m.img===mappings.get(JSON.stringify([spot.name,m.item])).img && !m.cover));
   for (const lang of ['ja','zh','en','ko']) {
     const html = renderShop(spot,lang);
     assert.match(html, /article-content--shop/);
     for (const m of spot.menu_i18n) assert.ok(html.includes(m[lang]));
-    assert.doesNotMatch(html, /class="dp-dish-price"|class="dp-dish-img"|class="dp-hero-img"/);
+    assert.doesNotMatch(html, /class="dp-dish-price"/);
+    assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,3);
+    assert.match(html,/dp-hero-img/);
   }
 });
 
@@ -2107,7 +2123,10 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
   const tamb=JSON.parse(source('data/audits/tourism-tambourin-budget-20261219.json'));
   assert.equal(tamb.baselineMenuMissing,kuku.remainingMenuMissing);
   assert.equal(tamb.remainingMenuMissing,tamb.baselineMenuMissing-tamb.thirdPartyImageIntake.activeMappings.length);
-  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,tamb.remainingMenuMissing);
+  const mikakuan=JSON.parse(source('data/audits/tourism-mikakuan-image-intake-20261219.json'));
+  assert.equal(mikakuan.baselineMenuMissing,tamb.remainingMenuMissing);
+  assert.equal(mikakuan.remainingMenuMissing,mikakuan.baselineMenuMissing-mikakuan.officialImageIntake.activeMappings.length);
+  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,mikakuan.remainingMenuMissing);
 });
 
 

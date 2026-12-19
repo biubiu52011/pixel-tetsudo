@@ -38233,19 +38233,22 @@
           "item": "はちみつ梅",
           "sourceType": "official",
           "sourceUrl": "https://mikakuan.com/collections/standard/products/%E3%81%AF%E3%81%A1%E3%81%BF%E3%81%A4%E6%A2%85-%E3%82%B3%E3%83%94%E3%83%BC",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-15",
+          "img": "../images/料理/味覚庵_90_はちみつ梅.jpg"
         },
         {
           "item": "しそ漬梅「技」",
           "sourceType": "official",
           "sourceUrl": "https://mikakuan.com/collections/standard/products/%E3%81%97%E3%81%9D%E6%BC%AC%E6%A2%85-%E6%8A%80%E3%82%8F%E3%81%96-%E3%82%B3%E3%83%94%E3%83%BC",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-15",
+          "img": "../images/料理/味覚庵_91_しそ漬梅「技」.jpg"
         },
         {
           "item": "白干梅",
           "sourceType": "official",
           "sourceUrl": "https://mikakuan.com/collections/standard/products/%E7%99%BD%E5%B9%B2%E6%A2%85%E3%81%97%E3%82%89%E3%81%BC%E3%81%97%E3%81%86%E3%82%81-%E3%82%B3%E3%83%94%E3%83%BC",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-15",
+          "img": "../images/料理/味覚庵_92_白干梅.jpg"
         }
       ],
       "menu_i18n": [
@@ -38268,7 +38271,9 @@
           "ko": "전통 소금절임 매실"
         }
       ],
-      "sourceUrl": "https://www.maruyama-foods.com/aboutus/shop"
+      "sourceUrl": "https://www.maruyama-foods.com/aboutus/shop",
+      "image": "../images/観光地/味覚庵.jpeg",
+      "imageSource": "マルヤマ食品株式会社; https://www.maruyama-foods.com/aboutus/shop; public website use confirmed by user (2026-12-19)."
     },
     {
       "name": "なぜ蕎麦にラー油を入れるのか",

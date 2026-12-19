@@ -1068,7 +1068,21 @@ test('既有身份有依据的图片不因许可记录待核自动撤图', () =>
     assert.equal(find(r.name).image,r.path,r.name);
     assert.ok(fs.existsSync(path.resolve(__dirname,'..',r.path.replace(/^\.\.\//,''))),r.path);
   }
-  for(const name of ['味覚庵']) assert.ok(!find(name).image,name);
+  const review=JSON.parse(read('data/audits/tourism-mikakuan-image-intake-20261219.json'));
+  const cover=review.coverImageIntake,spot=find(review.name),crypto=require('node:crypto');
+  assert.equal(review.authorization.confirmedBy,'user');
+  assert.equal(spot.image,cover.imageReference);
+  assert.equal(spot.imageSource,cover.imageSource);
+  assert.equal(cover.sourcePage,'https://www.maruyama-foods.com/aboutus/shop');
+  assert.equal(cover.sourceUrl,'https://www.maruyama-foods.com/wp-content/themes/maruyama/images/aboutus/shop/ph_shop.jpg');
+  const bytes=fs.readFileSync(path.resolve(__dirname,'..',cover.targetPath));
+  assert.equal(bytes.length,cover.byteLength);
+  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),cover.sha256);
+  assert.equal(crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),cover.blobSha);
+  for(const old of cover.historicalImages){
+    assert.notEqual(spot.image,'../'+old.path);
+    assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'..',old.path))).digest('hex'),old.sha256);
+  }
 });
 
 
