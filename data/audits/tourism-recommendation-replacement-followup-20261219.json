@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-19",
+  "base": "1a9ac5f944d14c78e2291aa00ac9de9ea6c29fa1",
+  "previousAudit": "data/audits/tourism-recommendation-replacement-20261219.json",
+  "scope": "续查两款尚未确认实拍的商品，保持七张旧图隔离；无新增图片许可确认，不修改现役映射。",
+  "previousDeployment": {
+    "runId": 50428587894,
+    "conclusion": "success",
+    "jobsPassed": 7
+  },
+  "candidates": [
+    {
+      "name": "路地裏 久九",
+      "item": "タコと里芋のやわらか煮",
+      "sourcePage": "https://tabelog.com/tokyo/A1324/A132402/13275571/dtlrvwlst/B494271425/",
+      "sourceUrl": "https://tblg.k-img.com/restaurant/images/Rvw/298241/640x640_rect_08000f65b3dde112925df0556241a319.jpg",
+      "author": "C oCo",
+      "visitMonth": "2025-05",
+      "identityEvidence": "同次晚餐评论明确记载章鱼炖里芋；第三张到店菜品照片可辨识章鱼触腕与里芋，和店家菜名一致；不同于旧贝类图。",
+      "dimensions": [
+        480,
+        640
+      ],
+      "byteLength": 70880,
+      "sha256": "2a34583e0625e9868dfdc8cfd7941fc00848887fd80a6bc1fb201415733bba5e",
+      "blobSha": "164e321a4f3955a713d92c7e5c104a1f28b13d92",
+      "rightsStatus": "unconfirmed",
+      "status": "not_published"
+    }
+  ],
+  "unresolved": [
+    {
+      "name": "尾花（Obana）うなぎ料理",
+      "item": "蒲焼（小）",
+      "sourcePage": "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlmenu/",
+      "additionalSources": [
+        "https://sweetsbenrishi.yamadatatsuya.com/archives/5898",
+        "https://ikivil.com/minamisenju-obana/",
+        "https://komijian.com/jp-tokyo-obana-unagi/"
+      ],
+      "reason": "菜单支持小/大单点规格，所查实拍或为鳗鱼饭，或单点蒲烧的规格未明；不可只凭价格跨年或外观推断小份。保持无图。"
+    }
+  ],
+  "excludedAlternatives": [
+    {
+      "name": "尾花（Obana）うなぎ料理",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Unaju_at_Obama,_eel_restaurant,_Tokyo.jpg",
+      "originalSource": "https://www.flickr.com/photos/13249810@N04/3428737354/",
+      "author": "ttanabe",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "identityEvidence": "Commons 图片说明及 Flickr 许可审核确认尾花实际鳗鱼饭，但没有注明大小。",
+      "reason": "不映射到指定大小份うな重，也不用于单点蒲焼；尚未复制或发布。"
+    }
+  ],
+  "totals": {
+    "archivedOld": 7,
+    "matchedCandidatesPendingRights": 6,
+    "unresolvedIdentity": 1,
+    "newPublished": 0
+  }
+}

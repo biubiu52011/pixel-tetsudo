@@ -1880,3 +1880,31 @@ test('错配及待核商品旧图隔离，按原Blob保留且新候选未获许�
     assert.ok(item&&!item.img&&!item.cover);
   }
 });
+
+test('续查证据须区分商品身份、使用许可，未匹配规格或许可待核的新增图片不发布',()=>{
+  const follow=JSON.parse(source('data/audits/tourism-recommendation-replacement-followup-20261219.json'));
+  const previous=JSON.parse(source(follow.previousAudit));
+  const {spots}=JSON.parse(source('data/core/tourism_data.json'));
+  const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  const key=m=>JSON.stringify([m.name,m.item]);
+  const candidates=[...previous.candidates,...follow.candidates];
+  assert.deepEqual(follow.totals,{archivedOld:7,matchedCandidatesPendingRights:6,unresolvedIdentity:1,newPublished:0});
+  assert.equal(candidates.length,follow.totals.matchedCandidatesPendingRights);
+  assert.deepEqual([...candidates,...follow.unresolved].map(key).sort(),previous.archived.map(key).sort());
+  for(const m of candidates){
+    assert.equal(m.rightsStatus,'unconfirmed');
+    assert.equal(m.status,'not_published');
+    assert.match(m.sha256,/^[a-f0-9]{64}$/);
+    assert.match(m.blobSha,/^[a-f0-9]{40}$/);
+    assert.ok(m.sourcePage&&m.sourceUrl&&m.identityEvidence);
+    const item=spots.find(s=>s.name===m.name).menu.find(i=>i.item===m.item);
+    assert.ok(item&&!item.img&&!item.cover,key(m));
+  }
+  for(const m of follow.unresolved){
+    const item=spots.find(s=>s.name===m.name).menu.find(i=>i.item===m.item);
+    assert.ok(item&&!item.img&&!item.cover,key(m));
+  }
+  assert.equal(follow.excludedAlternatives[0].license,'CC BY 2.0');
+  assert.match(follow.excludedAlternatives[0].reason,/不映射/);
+  assert.ok(!files.has(follow.previousAudit));
+});
