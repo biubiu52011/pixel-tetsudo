@@ -200,6 +200,32 @@ function reviewedRecommendationMappings() {
     assert.ok(!mappings.has(key));
     mappings.set(key,m);
   }
+  const nagami=JSON.parse(source('data/audits/tourism-nagami-review-20261220.json'));
+  assert.equal(nagami.thirdPartyImageIntake.authorizationConfirmed,true);
+  const maps=nagami.thirdPartyImageIntake.activeMappings;
+  assert.deepEqual(maps.map(m=>[m.item,m.index]),[['マグロぶつ',100],['千寿揚げ',101],['牛の煮込み',102],['焼酎ハイボール（ジャンボ）',103],['鶏軟骨つくね焼',104],['自家製ポテトサラダ',105],['永見鍋（冬季限定）',106]]);
+  assert.equal(new Set(maps.map(m=>m.originalSha256)).size,6);
+  for(const m of maps){
+    assert.equal(m.name,'千住の永見');
+    assert.equal(m.source,'third_party_user_authorized');
+    assert.equal(m.rightsStatus,'public_use_confirmed_by_user');
+    assert.ok(['https://www.adachikanko.net/recommend/2026_01_01','https://www.adachikanko.net/spot/%E5%8D%83%E4%BD%8F%E3%81%AE%E6%B0%B8%E8%A6%8B','https://oishiikamone.hatenablog.com/entry/2026/01/21/220220'].includes(m.sourcePage));
+    assert.match(m.sourceUrl,/^https:\/\/(www\.adachikanko\.net\/wp-content\/uploads\/|cdn-ak\.f\.st-hatena\.com\/images\/fotolife\/o\/oishiikamone\/20260121\/)/);
+    assert.equal(m.sourcePage,m.before.sourceUrl);
+    assert.match(m.originalSha256,/^[a-f0-9]{64}$/);
+    if(m.cropBox){const [x,y,x2,y2]=m.cropBox; assert.ok(x>=0&&y>=0&&x2>x&&y2>y&&x2<=m.originalDimensions[0]&&y2<=m.originalDimensions[1]);assert.deepEqual(m.dimensions,[x2-x,y2-y]);}
+    assert.ok(Math.max(...m.dimensions)<=700);
+    assert.equal(m.img,'../images/料理/'+m.name+'_'+m.index+'_'+m.item+'.jpg');
+    const b=fs.readFileSync(path.resolve(__dirname,'..',m.img.slice(3)));
+    assert.equal(b.length,m.byteLength);
+    assert.equal(b.subarray(0,2).toString('hex'),'ffd8');
+    assert.equal(b.subarray(-2).toString('hex'),'ffd9');
+    assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
+    const key=JSON.stringify([m.name,m.item]);
+    assert.ok(!mappings.has(key));
+    mappings.set(key,m);
+  }
   return mappings;
 }
 function execute(file, sandbox) {
@@ -516,7 +542,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   // AREUM 专项 after 仅保存内容变更，不含图片；新增图片由严格授权映射另计。
   const areumContentReview = JSON.parse(source('data/audits/tourism-areum-bagel-image-intake-20261218.json'));
   assert.ok(areumContentReview.after.menu.every(m=>!m.img&&!m.cover));
-  const reviewedRecords = [...reconciliation.records,...subsequentReviews,areumContentReview,JSON.parse(source('data/audits/tourism-yoshokudo-review-20261219.json')),JSON.parse(source('data/audits/tourism-umetsuba-review-20261219.json'))];
+  const reviewedRecords = [...reconciliation.records,...subsequentReviews,areumContentReview,JSON.parse(source('data/audits/tourism-yoshokudo-review-20261219.json')),JSON.parse(source('data/audits/tourism-umetsuba-review-20261219.json')),JSON.parse(source('data/audits/tourism-nagami-review-20261220.json'))];
   const prior=countMedia(reviewedRecords.map(r=>r.before));
   const next=countMedia(reviewedRecords.map(r=>r.after));
   assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image - withdrawal.totals.items + restored.size - formatReview.removed.length,
@@ -778,7 +804,7 @@ test('shop images cannot impersonate item photography and provenance is explicit
 });
 
 test('Nagami recommendations are text-only after the food media withdrawal', () => {
-  const spot = JSON.parse(source('data/core/tourism_data.json')).spots.find(s => s.name === '千住の永見');
+  const spot = JSON.parse(source('data/audits/tourism-nagami-review-20261220.json')).before;
   assert.ok(spot && spot.menu.length);
   assert.ok(spot.menu.every(item => !item.img && !item.cover && !item.coverRole));
   const html = renderShop(spot);
@@ -1202,7 +1228,7 @@ test('所有图片组合共享商品布局，骨架非图片且无图库索引',
 test('撤除未核验菜品照片后两店保留统一推荐列表与完整占位', () => {
   const spots=JSON.parse(source('data/core/tourism_data.json')).spots;
   for (const [name,total,photos] of [['千住の永見',6,0],['ジャギ飯店',7,0]]) {
-    const spot=spots.find(s=>s.name===name);
+    const spot=name==='千住の永見'?JSON.parse(source('data/audits/tourism-nagami-review-20261220.json')).before:spots.find(s=>s.name===name);
     assert.ok(spot,name);
     assert.equal(spot.menu.length,total);
     assert.ok(spot.menu.every(item => !item.img && !item.cover && !item.coverRole));
@@ -1656,7 +1682,14 @@ test('历史餐饮撤图继续有效，仅允许明确审核的用户上传及�
     assert.ok(spot, r.name);
     // 历史下标仅供审计：现役菜单可能经证据审核重排或替换。
     for (const m of r.items) {
-      const matches = spot.menu.filter(item => item.item === m.item);
+      const renamed=(r.name==='千住の永見'?{'煮込み':'牛の煮込み','ハイボール（ジャンボ）':'焼酎ハイボール（ジャンボ）'}[m.item]:null);
+      if(renamed){
+        const nagami=JSON.parse(source('data/audits/tourism-nagami-review-20261220.json'));
+        assert.ok(nagami.before.menu.some(item=>item.item===m.item));
+        assert.ok(nagami.after.menu.some(item=>item.item===renamed));
+        assert.ok(!spot.menu.some(item=>item.item===m.item));
+      }
+      const matches = spot.menu.filter(item => item.item === (renamed||m.item));
       assert.ok(matches.length <= 1, r.name + ' 商品名称匹配歧义: ' + m.item);
       if (!matches.length) {
         const menuReview = JSON.parse(source('data/core/tourism_kissa_kura_review_20261218.json'));
@@ -1668,7 +1701,7 @@ test('历史餐饮撤图继续有效，仅允许明确审核的用户上传及�
       }
       for (const field of Object.keys(m.removed)) {
         // 唯一例外是新授权的商品独立实拍；绝不恢复历史撤下的那个 img。
-        const replacement = restored.get(JSON.stringify([r.name,m.item]));
+        const replacement = restored.get(JSON.stringify([r.name,renamed||m.item]));
         if (field === 'img' && replacement) {
           assert.notEqual(replacement.img,m.removed.img,r.name+' 历史原图不得自动恢复');
           assert.equal(matches[0].img,replacement.img);
@@ -2126,7 +2159,10 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
   const mikakuan=JSON.parse(source('data/audits/tourism-mikakuan-image-intake-20261219.json'));
   assert.equal(mikakuan.baselineMenuMissing,tamb.remainingMenuMissing);
   assert.equal(mikakuan.remainingMenuMissing,mikakuan.baselineMenuMissing-mikakuan.officialImageIntake.activeMappings.length);
-  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,mikakuan.remainingMenuMissing);
+  const nagami=JSON.parse(source('data/audits/tourism-nagami-review-20261220.json'));
+  assert.equal(nagami.baselineMenuMissing,mikakuan.remainingMenuMissing);
+  assert.equal(nagami.remainingMenuMissing,nagami.baselineMenuMissing+nagami.addedMenuItems-nagami.thirdPartyImageIntake.activeMappings.length);
+  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,nagami.remainingMenuMissing);
 });
 
 
@@ -2240,6 +2276,37 @@ test('立ち飲み うめつば五款推荐、授权裁切图与四语费用营�
     assert.ok(html.includes(spot.fee_i18n[lang]),lang);
     assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,5);
     assert.doesNotMatch(html,/dp-dish-price|adachikanko\.net|tabelog\.com/);
+    for(const [i,m] of spot.menu.entries()){
+      assert.ok(html.includes(m.img),lang);
+      assert.ok(html.includes(spot.menu_i18n[i][lang]),lang);
+    }
+  }
+});
+
+test('千住の永見七款授权实拍、季节限定、四语预算与历史价格边界',()=>{
+  const audit=JSON.parse(source('data/audits/tourism-nagami-review-20261220.json'));
+  const spot=JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name===audit.name);
+  const expected=structuredClone(audit.after);
+  for(const m of audit.thirdPartyImageIntake.activeMappings){
+    const idx=expected.menu.findIndex(item=>item.item===m.item);
+    assert.deepEqual(expected.menu[idx],m.before);
+    expected.menu[idx]=m.after;
+    assert.ok(!m.after.price);
+  }
+  assert.deepEqual(spot,expected);
+  assert.equal(spot.image,audit.before.image);
+  assert.deepEqual(spot.coord,audit.before.coord);
+  assert.equal(spot.menu.length,7);
+  assert.ok(spot.menu.every(m=>m.sourceType==='secondary' && !m.price && m.img));
+  const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  assert.ok(!files.has('data/audits/tourism-nagami-review-20261220.json'));
+  for(const m of spot.menu) assert.ok(files.has(m.img.slice(3)));
+  for(const lang of ['ja','zh','en','ko']){
+    const html=renderShop({...spot,hours:spot.hours_i18n[lang],desc:spot.desc_i18n[lang]},lang);
+    assert.ok(html.includes('¥2,000～2,999'),lang);
+    assert.ok(html.includes(({ja:'平均予算',zh:'人均消费',en:'Average spend per person',ko:'1인당 평균 비용'})[lang]),lang);
+    assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,7);
+    assert.doesNotMatch(html,/dp-dish-price|adachikanko\.net|tabelog\.com|hatenablog\.com/);
     for(const [i,m] of spot.menu.entries()){
       assert.ok(html.includes(m.img),lang);
       assert.ok(html.includes(spot.menu_i18n[i][lang]),lang);
