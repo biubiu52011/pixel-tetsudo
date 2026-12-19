@@ -84,6 +84,8 @@ test('compact search conditions share one state and expose all four primary mode
  const html=fs.readFileSync('pages/home.html','utf8'),script=fs.readFileSync('js/search-ui.js','utf8');
  assert.match(html,/id="searchPriority"[\s\S]*?<option value="fare"/);
  assert.match(html,/id="searchDetails" class="search-details-panel" hidden/);
+ assert.match(html,/id="searchDetailsToggle"[\s\S]*?<path d="M4 5h16l-6\.5 7\.5v5L10\.5 19v-6\.5L4 5z"\/>/);
+ assert.doesNotMatch(html,/M4 6h16M4 12h16M4 18h16/);
  assert.doesNotMatch(html,/id="searchTimeGroupLabel"/);
  assert.doesNotMatch(script,/class="journey-mode-label"/);
 });
