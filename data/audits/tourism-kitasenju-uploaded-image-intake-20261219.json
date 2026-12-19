@@ -1,0 +1,1277 @@
+{
+  "date": "2026-12-19",
+  "base": "4b4c31288ce628e5e06da8e65fd3a4ddff11f26f",
+  "scope": "两次用户直接上传的13张料理照片；真实JPEG转码/文件尾清理、原件归档与有据推荐映射。不改价格、菜单名称、四语文本、坐标、主图或营业事实。",
+  "licenseStatus": "用户上传且要求入库；未独立核实第三方公开使用许可，不将图像作为商品价格证据。",
+  "sourceCommits": [
+    "650793d434cba8749791b47dc9d228e06a73d868",
+    "4b4c31288ce628e5e06da8e65fd3a4ddff11f26f"
+  ],
+  "records": [
+    {
+      "name": "路地裏 久九",
+      "menuReference": "https://rojiurakuku.sakura.ne.jp/menu.html",
+      "before": {
+        "name": "路地裏 久九",
+        "coord": [
+          35.75106,
+          139.80223
+        ],
+        "dist": "北千住駅から徒歩約4分",
+        "desc": "路地にひっそりと佇む趣のある2階建て。その建物を改装してオープンしたのが「路地裏 久九」です。この場所は、かつてある有名な漫才師が暮らしていたそう。「落語家の立川談志師匠も、いらしたことがあると聞いています」と話してくれたのは、店主の久松さんです。お店の自慢は、鮮度のいいお刺身を中心としたメニュー。厳選された日本酒との相性も抜群です。居酒屋らしい、ほっと落ち着ける空間の中でふと目を引くのが、店頭に並ぶ本格的なフランス菓子。それもそのはず。店主の奥様・舞さんは、フランスでも修業を積んだ本格派のパティシエなのです。「居酒屋ですが、最後においしいケーキを召し上がっていただくと、満足度がぐんと上がるとよく言っていただきます」と舞さん。お酒の後に甘い幸せで締めくくる、そんなお楽しみがあるのもこのお店ならではです。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "drink"
+        ],
+        "image": "../images/観光地/路地裏 久九.jpg",
+        "hours": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）",
+        "fee": "ランチ 2,000円前後 / ディナー 3,000円前後",
+        "name_i18n": {
+          "ja": "路地裏 久九",
+          "zh": "里巷 久久",
+          "en": "Rojiura Kuku",
+          "ko": "로지우라 쿠쿠"
+        },
+        "desc_i18n": {
+          "ja": "路地にひっそりと佇む趣のある2階建て。その建物を改装してオープンしたのが「路地裏 久九」です。この場所は、かつてある有名な漫才師が暮らしていたそう。「落語家の立川談志師匠も、いらしたことがあると聞いています」と話してくれたのは、店主の久松さんです。お店の自慢は、鮮度のいいお刺身を中心としたメニュー。厳選された日本酒との相性も抜群です。居酒屋らしい、ほっと落ち着ける空間の中でふと目を引くのが、店頭に並ぶ本格的なフランス菓子。それもそのはず。店主の奥様・舞さんは、フランスでも修業を積んだ本格派のパティシエなのです。「居酒屋ですが、最後においしいケーキを召し上がっていただくと、満足度がぐんと上がるとよく言っていただきます」と舞さん。お酒の後に甘い幸せで締めくくる、そんなお楽しみがあるのもこのお店ならではです。",
+          "zh": "静静伫立在小巷里、颇有韵味的二层小楼。将这栋建筑改造后开张的，就是\"路地裏 久九\"。据说这里曾是某位著名漫才师住过的地方。\"听说落语家立川谈志大师也来过\"，店主久松说。这家店引以为傲的是以新鲜刺身为主的菜单，与精挑细选的日本酒相性绝佳。在居酒屋般让人放松安心的空间里，突然映入眼帘的是店头陈列的正宗法国点心。这也难怪——店主的夫人舞，是在法国进修过的正宗点心师。\"虽然是居酒屋，但最后请客人吃一块美味的蛋糕，满意度就会大大提升，经常听到这样的评价\"，舞说。酒足之后用甜蜜的幸福收尾，这样的乐趣正是这家店独有的。",
+          "en": "A two-story building of quiet charm hidden in a back alley, renovated into \"Rojiura Kyukyu.\" A famous manzai comedian is said to have once lived here. \"We hear rakugo master Tatekawa Danshi came too,\" says owner Hisamatsu. The shop's pride is a menu built on fresh sashimi, pairing superbly with a carefully chosen sake selection. In the snug, relaxing izakaya space, the eye is caught by proper French pastries at the front — and with good reason: the owner's wife, Mai, is a full-fledged patissiere trained in France. \"It's an izakaya, but people often say finishing with a good cake lifts their satisfaction enormously,\" Mai says. Ending an evening of drink with sweet happiness — a pleasure unique to this place.",
+          "ko": "골목에 조용히 자리한 운치 있는 2층 건물. 그 건물을 개조해 오픈한 게 '골목 안 큐큐'예요. 이곳은 예전에 어느 유명 만자이 코미디언이 살았던 곳이라고 해요. \"라쿠고가 타테카와 단시 선생님도 오신 적이 있다고 들었어요\"라고 주인장 히사마츠 씨. 가게의 자랑은 신선도 높은 회를 중심으로 한 메뉴. 엄선한 일본주와의 궁합도 최고예요. 이자카야다운 편안한 공간에서 문득 눈에 띄는 건 가게 앞에 진열된 본격적인 프랑스 과자. 그럴 만도 한 것이 주인장 부인 마이 씨는 프랑스에서도 수업을 쌓은 정통파 파티시에예요. \"이자카야인데 마지막에 맛있는 케이크를 드시면 만족도가 확 올라간다는 말을 자주 들어요\"라고 마이 씨. 술 뒤에 달콤한 행복으로 마무리하는 즐거움이 있는 것도 이 가게만의 매력이에요."
+        },
+        "hours_i18n": {
+          "ja": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）",
+          "zh": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）",
+          "en": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）",
+          "ko": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）"
+        },
+        "fee_i18n": {
+          "ja": "ランチ 2,000円前後 / ディナー 3,000円前後",
+          "zh": "午餐约2,000日元 / 晚餐约3,000日元",
+          "en": "Lunch ~¥2,000 / Dinner ~¥3,000",
+          "ko": "점심 약 2,000엔 / 저녁 약 3,000엔"
+        },
+        "address": "東京都足立区千住3-35-13",
+        "menu": [
+          {
+            "item": "総州古白鶏のから揚げ",
+            "price": "880円"
+          },
+          {
+            "item": "タコと里芋のやわらか煮",
+            "price": "950円"
+          },
+          {
+            "item": "刺身盛り合わせ",
+            "price": "1,600円〜"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "総州古白鶏のから揚げ",
+            "zh": "总州古白鸡炸鸡块",
+            "en": "Soshu kohaku chicken karaage",
+            "ko": "소슈 화이트 치킨 가라아게"
+          },
+          {
+            "ja": "タコと里芋のやわらか煮",
+            "zh": "章鱼芋头软煮",
+            "en": "Octopus & taro simmered",
+            "ko": "문어 토란 조림"
+          },
+          {
+            "ja": "刺身盛り合わせ",
+            "zh": "刺身拼盘",
+            "en": "Sashimi platter",
+            "ko": "사시미 모둠"
+          }
+        ]
+      },
+      "after": {
+        "name": "路地裏 久九",
+        "coord": [
+          35.75106,
+          139.80223
+        ],
+        "dist": "北千住駅から徒歩約4分",
+        "desc": "路地にひっそりと佇む趣のある2階建て。その建物を改装してオープンしたのが「路地裏 久九」です。この場所は、かつてある有名な漫才師が暮らしていたそう。「落語家の立川談志師匠も、いらしたことがあると聞いています」と話してくれたのは、店主の久松さんです。お店の自慢は、鮮度のいいお刺身を中心としたメニュー。厳選された日本酒との相性も抜群です。居酒屋らしい、ほっと落ち着ける空間の中でふと目を引くのが、店頭に並ぶ本格的なフランス菓子。それもそのはず。店主の奥様・舞さんは、フランスでも修業を積んだ本格派のパティシエなのです。「居酒屋ですが、最後においしいケーキを召し上がっていただくと、満足度がぐんと上がるとよく言っていただきます」と舞さん。お酒の後に甘い幸せで締めくくる、そんなお楽しみがあるのもこのお店ならではです。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "drink"
+        ],
+        "image": "../images/観光地/路地裏 久九.jpg",
+        "hours": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）",
+        "fee": "ランチ 2,000円前後 / ディナー 3,000円前後",
+        "name_i18n": {
+          "ja": "路地裏 久九",
+          "zh": "里巷 久久",
+          "en": "Rojiura Kuku",
+          "ko": "로지우라 쿠쿠"
+        },
+        "desc_i18n": {
+          "ja": "路地にひっそりと佇む趣のある2階建て。その建物を改装してオープンしたのが「路地裏 久九」です。この場所は、かつてある有名な漫才師が暮らしていたそう。「落語家の立川談志師匠も、いらしたことがあると聞いています」と話してくれたのは、店主の久松さんです。お店の自慢は、鮮度のいいお刺身を中心としたメニュー。厳選された日本酒との相性も抜群です。居酒屋らしい、ほっと落ち着ける空間の中でふと目を引くのが、店頭に並ぶ本格的なフランス菓子。それもそのはず。店主の奥様・舞さんは、フランスでも修業を積んだ本格派のパティシエなのです。「居酒屋ですが、最後においしいケーキを召し上がっていただくと、満足度がぐんと上がるとよく言っていただきます」と舞さん。お酒の後に甘い幸せで締めくくる、そんなお楽しみがあるのもこのお店ならではです。",
+          "zh": "静静伫立在小巷里、颇有韵味的二层小楼。将这栋建筑改造后开张的，就是\"路地裏 久九\"。据说这里曾是某位著名漫才师住过的地方。\"听说落语家立川谈志大师也来过\"，店主久松说。这家店引以为傲的是以新鲜刺身为主的菜单，与精挑细选的日本酒相性绝佳。在居酒屋般让人放松安心的空间里，突然映入眼帘的是店头陈列的正宗法国点心。这也难怪——店主的夫人舞，是在法国进修过的正宗点心师。\"虽然是居酒屋，但最后请客人吃一块美味的蛋糕，满意度就会大大提升，经常听到这样的评价\"，舞说。酒足之后用甜蜜的幸福收尾，这样的乐趣正是这家店独有的。",
+          "en": "A two-story building of quiet charm hidden in a back alley, renovated into \"Rojiura Kyukyu.\" A famous manzai comedian is said to have once lived here. \"We hear rakugo master Tatekawa Danshi came too,\" says owner Hisamatsu. The shop's pride is a menu built on fresh sashimi, pairing superbly with a carefully chosen sake selection. In the snug, relaxing izakaya space, the eye is caught by proper French pastries at the front — and with good reason: the owner's wife, Mai, is a full-fledged patissiere trained in France. \"It's an izakaya, but people often say finishing with a good cake lifts their satisfaction enormously,\" Mai says. Ending an evening of drink with sweet happiness — a pleasure unique to this place.",
+          "ko": "골목에 조용히 자리한 운치 있는 2층 건물. 그 건물을 개조해 오픈한 게 '골목 안 큐큐'예요. 이곳은 예전에 어느 유명 만자이 코미디언이 살았던 곳이라고 해요. \"라쿠고가 타테카와 단시 선생님도 오신 적이 있다고 들었어요\"라고 주인장 히사마츠 씨. 가게의 자랑은 신선도 높은 회를 중심으로 한 메뉴. 엄선한 일본주와의 궁합도 최고예요. 이자카야다운 편안한 공간에서 문득 눈에 띄는 건 가게 앞에 진열된 본격적인 프랑스 과자. 그럴 만도 한 것이 주인장 부인 마이 씨는 프랑스에서도 수업을 쌓은 정통파 파티시에예요. \"이자카야인데 마지막에 맛있는 케이크를 드시면 만족도가 확 올라간다는 말을 자주 들어요\"라고 마이 씨. 술 뒤에 달콤한 행복으로 마무리하는 즐거움이 있는 것도 이 가게만의 매력이에요."
+        },
+        "hours_i18n": {
+          "ja": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）",
+          "zh": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）",
+          "en": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）",
+          "ko": "11:30～14:00（LO13:30）、17:30～23:00（LO22:00）"
+        },
+        "fee_i18n": {
+          "ja": "ランチ 2,000円前後 / ディナー 3,000円前後",
+          "zh": "午餐约2,000日元 / 晚餐约3,000日元",
+          "en": "Lunch ~¥2,000 / Dinner ~¥3,000",
+          "ko": "점심 약 2,000엔 / 저녁 약 3,000엔"
+        },
+        "address": "東京都足立区千住3-35-13",
+        "menu": [
+          {
+            "item": "総州古白鶏のから揚げ",
+            "price": "880円",
+            "img": "../images/料理/路地裏 久九_90_総州古白鶏のから揚げ.jpg"
+          },
+          {
+            "item": "タコと里芋のやわらか煮",
+            "price": "950円"
+          },
+          {
+            "item": "刺身盛り合わせ",
+            "price": "1,600円〜",
+            "img": "../images/料理/路地裏 久九_92_刺身盛り合わせ.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "総州古白鶏のから揚げ",
+            "zh": "总州古白鸡炸鸡块",
+            "en": "Soshu kohaku chicken karaage",
+            "ko": "소슈 화이트 치킨 가라아게"
+          },
+          {
+            "ja": "タコと里芋のやわらか煮",
+            "zh": "章鱼芋头软煮",
+            "en": "Octopus & taro simmered",
+            "ko": "문어 토란 조림"
+          },
+          {
+            "ja": "刺身盛り合わせ",
+            "zh": "刺身拼盘",
+            "en": "Sashimi platter",
+            "ko": "사시미 모둠"
+          }
+        ]
+      },
+      "uploadedImageIntake": {
+        "activeMappings": [
+          {
+            "item": "総州古白鶏のから揚げ",
+            "img": "../images/料理/路地裏 久九_90_総州古白鶏のから揚げ.jpg",
+            "source": "user_upload",
+            "sha256": "7ef2e78ec26a445063ee54dc2d269959ad6ff516a29cc674b3034f0354c84af8",
+            "blobSha": "58f4886a0a1f963663027c8f8eed212e5be61f24",
+            "originalFile": "IMG_5789.jpeg",
+            "originalBlobSha": "58f4886a0a1f963663027c8f8eed212e5be61f24",
+            "operation": "byte_preserving_extension",
+            "dimensions": [
+              1280,
+              960
+            ],
+            "evidence": "用户新上传，连续同店批次中菜单顺序与照片可辨识的菜品外观相符；菜单来源用于身份旁证，未独立验证照片版权。"
+          },
+          {
+            "item": "刺身盛り合わせ",
+            "img": "../images/料理/路地裏 久九_92_刺身盛り合わせ.jpg",
+            "source": "user_upload",
+            "sha256": "2fc1cab88f43ef49cb6034868e7f9b1dd1216aaacf5cd2e3036c29dc7f1a0c68",
+            "blobSha": "1aebf6a78afec1b2422a44c123c0b2b40066fa19",
+            "originalFile": "IMG_5791.jpeg",
+            "originalBlobSha": "1aebf6a78afec1b2422a44c123c0b2b40066fa19",
+            "operation": "byte_preserving_extension",
+            "dimensions": [
+              700,
+              350
+            ],
+            "evidence": "用户新上传，连续同店批次中菜单顺序与照片可辨识的菜品外观相符；菜单来源用于身份旁证，未独立验证照片版权。"
+          }
+        ]
+      }
+    },
+    {
+      "name": "北千住fuji",
+      "menuReference": "https://kitasenjufuji.owst.jp/gallery",
+      "before": {
+        "name": "北千住fuji",
+        "coord": [
+          35.74953,
+          139.80834
+        ],
+        "dist": "JR常磐線ほか北千住駅東口から徒歩約5分",
+        "desc": "「わざわざ足を運んでくれる人のための特別な空間にしたかったから、あえて繁華街から少し離れたところに店を出しました」と話すのは、店主の竹崎さん。店は北千住駅東口の住宅街にある2階建ての古民家。かつてプラモデル店として親しまれていたその家を「なるべく元の風合いを活かしながら、今に馴染むように手を加えました」といいます。この店の主役は、店の真ん中に置かれたキッチン。炭火焼きの香ばしい匂いが広がり、料理が出来上がるまでのライブ感も楽しめるのが魅力です。一品料理は、和食や中華をベースにした創作料理が中心。冷製チンジャオロースのように、オリジナリティあふれる遊び心がプラスされています。千住ネギや近所の豆腐屋さんの豆腐など、地元食材もさりげなく取り入れ、器は江戸から明治、大正期の古いものを使用し、細部にまでこだわりを感じさせます。古きよき空間に、今のセンスがほどよく溶け合う。いつもより少しだけ豊かな夜を過ごせる、北千住の隠れ家です。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "drink"
+        ],
+        "image": "../images/観光地/北千住fuji.jpg",
+        "hours": "16:00～23:00\nLO 22:30",
+        "fee": "飲放コース 6,000円〜",
+        "name_i18n": {
+          "ja": "北千住fuji",
+          "zh": "北千住fuji",
+          "en": "Kitasenju Fuji",
+          "ko": "기타센주 후지"
+        },
+        "desc_i18n": {
+          "ja": "「わざわざ足を運んでくれる人のための特別な空間にしたかったから、あえて繁華街から少し離れたところに店を出しました」と話すのは、店主の竹崎さん。店は北千住駅東口の住宅街にある2階建ての古民家。かつてプラモデル店として親しまれていたその家を「なるべく元の風合いを活かしながら、今に馴染むように手を加えました」といいます。この店の主役は、店の真ん中に置かれたキッチン。炭火焼きの香ばしい匂いが広がり、料理が出来上がるまでのライブ感も楽しめるのが魅力です。一品料理は、和食や中華をベースにした創作料理が中心。冷製チンジャオロースのように、オリジナリティあふれる遊び心がプラスされています。千住ネギや近所の豆腐屋さんの豆腐など、地元食材もさりげなく取り入れ、器は江戸から明治、大正期の古いものを使用し、細部にまでこだわりを感じさせます。古きよき空間に、今のセンスがほどよく溶け合う。いつもより少しだけ豊かな夜を過ごせる、北千住の隠れ家です。",
+          "zh": "\"想为专程前来的人打造一个特别的空间，所以特意把店开在了离闹市区稍远的地方\"，店主竹崎说。店是北千住站东口住宅区里一栋两层古民宅。这栋曾被当作塑料模型店而为人熟知的房子，\"尽可能保留原来的风貌，又做了融入当下的改造\"。这家店的主角是位于正中间的厨房。炭火烤的香气四溢，还能享受料理出炉前的现场感，这是它的魅力所在。单品料理以日料和中餐为基底的创作料理为主，还加入了像冷制青椒肉丝那样充满原创性的巧思。千住葱、附近豆腐店的豆腐等本地食材也被不动声色地融入其中，餐具则使用江户到明治、大正时代的旧物，细节处尽显讲究。古老美好的空间里，当下的品味恰到好处地交融。这里是能度过比平时稍显丰盛夜晚的北千住隐秘小店。",
+          "en": "\"I wanted a special space for people who make the trip, so I deliberately placed the shop a little away from the busy quarters,\" says owner Takezaki. The shop occupies a two-story kominka in the residential area east of Kitasenju Station. The house, once loved as a plastic model shop, was \"kept as close to its original character as possible while being adapted to the present.\" The protagonist is the kitchen at the center: charcoal-grilling fragrance fills the air, and the live show of dishes coming together is part of the appeal. The small plates are creative cooking grounded in washoku and Chinese — with playful originals like a chilled chinjao-rosu. Senju negi, tofu from a neighborhood shop, and other local ingredients slip in quietly, while vessels are antiques from Edo through Meiji and Taisho — attention to every detail. Old warmth and current taste blend just right. A Kitasenju hideaway for an evening a little richer than usual.",
+          "ko": "\"일부러 찾아와 주는 사람을 위한 특별한 공간을 만들고 싶어서, 굳이 번화가에서 조금 떨어진 곳에 가게를 냈어요\"라고 주인장 다케자키 씨. 가게는 기타센쥬역 동쪽 출구 주택가에 있는 2층 고민가. 예전에 프라모델 가게로 사랑받던 이 집을 \"가능한 한 원래 분위기를 살리면서 지금에 맞게 손을 봤어요\"라고 해요. 이 가게의 주인공은 한가운데 놓인 주방. 숯불구이의 고소한 향이 퍼지고 요리가 완성되기까지의 라이브 감각도 즐길 수 있는 게 매력이에요. 일품 요리는 일식과 중식을 바탕으로 한 창작 요리가 중심. 냉채 칭자오러우스처럼 독창성이 넘치는 재미를 더했어요. 센주 파, 근처 두부 가게의 두부 등 지역 식자재도 자연스럽게 녹아 있고, 그릇은 에도에서 메이지·다이쇼 시대의 오래된 것을 사용해 디테일까지 정성을 느끼게 해요. 오래된 좋은 공간에 지금의 감각이 절묘하게 어우러져요. 평소보다 조금 더 풍요로운 밤을 보낼 수 있는 기타센쥬의 숨은 가게예요."
+        },
+        "hours_i18n": {
+          "ja": "16:00～23:00\nLO 22:30",
+          "zh": "16:00～23:00\nLO 22:30",
+          "en": "16:00～23:00\nLO 22:30",
+          "ko": "16:00～23:00\nLO 22:30"
+        },
+        "fee_i18n": {
+          "ja": "飲放コース 6,000円〜",
+          "zh": "畅饮套餐 6,000日元起",
+          "en": "All-you-can-drink course from ¥6,000",
+          "ko": "음료 무제한 코스 6,000엔~"
+        },
+        "address": "東京都足立区千住旭町7-28",
+        "menu": [
+          {
+            "item": "千住fuji盛り（前菜6種）",
+            "price": "1,980円"
+          },
+          {
+            "item": "炭焼！宮崎地鶏骨付きモモ焼き",
+            "price": "1,480円"
+          },
+          {
+            "item": "2時間飲み放題コース",
+            "price": "6,000円"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "千住fuji盛り（前菜6種）",
+            "zh": "千住fuji拼盘（前菜6种）",
+            "en": "Senju fuji platter (6 appetizers)",
+            "ko": "센주후지 모둠(전채 6종)"
+          },
+          {
+            "ja": "炭焼！宮崎地鶏骨付きモモ焼き",
+            "zh": "炭烤！宫崎地鸡带骨鸡腿",
+            "en": "Charcoal-grilled Miyazaki jidori bone-in thigh",
+            "ko": "숯불! 미야자키 지도리 뼈있는 닭다리구이"
+          },
+          {
+            "ja": "2時間飲み放題コース",
+            "zh": "2小时畅饮套餐",
+            "en": "2-hour all-you-can-drink course",
+            "ko": "2시간 음료 무제한 코스"
+          }
+        ]
+      },
+      "after": {
+        "name": "北千住fuji",
+        "coord": [
+          35.74953,
+          139.80834
+        ],
+        "dist": "JR常磐線ほか北千住駅東口から徒歩約5分",
+        "desc": "「わざわざ足を運んでくれる人のための特別な空間にしたかったから、あえて繁華街から少し離れたところに店を出しました」と話すのは、店主の竹崎さん。店は北千住駅東口の住宅街にある2階建ての古民家。かつてプラモデル店として親しまれていたその家を「なるべく元の風合いを活かしながら、今に馴染むように手を加えました」といいます。この店の主役は、店の真ん中に置かれたキッチン。炭火焼きの香ばしい匂いが広がり、料理が出来上がるまでのライブ感も楽しめるのが魅力です。一品料理は、和食や中華をベースにした創作料理が中心。冷製チンジャオロースのように、オリジナリティあふれる遊び心がプラスされています。千住ネギや近所の豆腐屋さんの豆腐など、地元食材もさりげなく取り入れ、器は江戸から明治、大正期の古いものを使用し、細部にまでこだわりを感じさせます。古きよき空間に、今のセンスがほどよく溶け合う。いつもより少しだけ豊かな夜を過ごせる、北千住の隠れ家です。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant",
+          "drink"
+        ],
+        "image": "../images/観光地/北千住fuji.jpg",
+        "hours": "16:00～23:00\nLO 22:30",
+        "fee": "飲放コース 6,000円〜",
+        "name_i18n": {
+          "ja": "北千住fuji",
+          "zh": "北千住fuji",
+          "en": "Kitasenju Fuji",
+          "ko": "기타센주 후지"
+        },
+        "desc_i18n": {
+          "ja": "「わざわざ足を運んでくれる人のための特別な空間にしたかったから、あえて繁華街から少し離れたところに店を出しました」と話すのは、店主の竹崎さん。店は北千住駅東口の住宅街にある2階建ての古民家。かつてプラモデル店として親しまれていたその家を「なるべく元の風合いを活かしながら、今に馴染むように手を加えました」といいます。この店の主役は、店の真ん中に置かれたキッチン。炭火焼きの香ばしい匂いが広がり、料理が出来上がるまでのライブ感も楽しめるのが魅力です。一品料理は、和食や中華をベースにした創作料理が中心。冷製チンジャオロースのように、オリジナリティあふれる遊び心がプラスされています。千住ネギや近所の豆腐屋さんの豆腐など、地元食材もさりげなく取り入れ、器は江戸から明治、大正期の古いものを使用し、細部にまでこだわりを感じさせます。古きよき空間に、今のセンスがほどよく溶け合う。いつもより少しだけ豊かな夜を過ごせる、北千住の隠れ家です。",
+          "zh": "\"想为专程前来的人打造一个特别的空间，所以特意把店开在了离闹市区稍远的地方\"，店主竹崎说。店是北千住站东口住宅区里一栋两层古民宅。这栋曾被当作塑料模型店而为人熟知的房子，\"尽可能保留原来的风貌，又做了融入当下的改造\"。这家店的主角是位于正中间的厨房。炭火烤的香气四溢，还能享受料理出炉前的现场感，这是它的魅力所在。单品料理以日料和中餐为基底的创作料理为主，还加入了像冷制青椒肉丝那样充满原创性的巧思。千住葱、附近豆腐店的豆腐等本地食材也被不动声色地融入其中，餐具则使用江户到明治、大正时代的旧物，细节处尽显讲究。古老美好的空间里，当下的品味恰到好处地交融。这里是能度过比平时稍显丰盛夜晚的北千住隐秘小店。",
+          "en": "\"I wanted a special space for people who make the trip, so I deliberately placed the shop a little away from the busy quarters,\" says owner Takezaki. The shop occupies a two-story kominka in the residential area east of Kitasenju Station. The house, once loved as a plastic model shop, was \"kept as close to its original character as possible while being adapted to the present.\" The protagonist is the kitchen at the center: charcoal-grilling fragrance fills the air, and the live show of dishes coming together is part of the appeal. The small plates are creative cooking grounded in washoku and Chinese — with playful originals like a chilled chinjao-rosu. Senju negi, tofu from a neighborhood shop, and other local ingredients slip in quietly, while vessels are antiques from Edo through Meiji and Taisho — attention to every detail. Old warmth and current taste blend just right. A Kitasenju hideaway for an evening a little richer than usual.",
+          "ko": "\"일부러 찾아와 주는 사람을 위한 특별한 공간을 만들고 싶어서, 굳이 번화가에서 조금 떨어진 곳에 가게를 냈어요\"라고 주인장 다케자키 씨. 가게는 기타센쥬역 동쪽 출구 주택가에 있는 2층 고민가. 예전에 프라모델 가게로 사랑받던 이 집을 \"가능한 한 원래 분위기를 살리면서 지금에 맞게 손을 봤어요\"라고 해요. 이 가게의 주인공은 한가운데 놓인 주방. 숯불구이의 고소한 향이 퍼지고 요리가 완성되기까지의 라이브 감각도 즐길 수 있는 게 매력이에요. 일품 요리는 일식과 중식을 바탕으로 한 창작 요리가 중심. 냉채 칭자오러우스처럼 독창성이 넘치는 재미를 더했어요. 센주 파, 근처 두부 가게의 두부 등 지역 식자재도 자연스럽게 녹아 있고, 그릇은 에도에서 메이지·다이쇼 시대의 오래된 것을 사용해 디테일까지 정성을 느끼게 해요. 오래된 좋은 공간에 지금의 감각이 절묘하게 어우러져요. 평소보다 조금 더 풍요로운 밤을 보낼 수 있는 기타센쥬의 숨은 가게예요."
+        },
+        "hours_i18n": {
+          "ja": "16:00～23:00\nLO 22:30",
+          "zh": "16:00～23:00\nLO 22:30",
+          "en": "16:00～23:00\nLO 22:30",
+          "ko": "16:00～23:00\nLO 22:30"
+        },
+        "fee_i18n": {
+          "ja": "飲放コース 6,000円〜",
+          "zh": "畅饮套餐 6,000日元起",
+          "en": "All-you-can-drink course from ¥6,000",
+          "ko": "음료 무제한 코스 6,000엔~"
+        },
+        "address": "東京都足立区千住旭町7-28",
+        "menu": [
+          {
+            "item": "千住fuji盛り（前菜6種）",
+            "price": "1,980円",
+            "img": "../images/料理/北千住fuji_90_千住fuji盛り（前菜6種）.jpg"
+          },
+          {
+            "item": "炭焼！宮崎地鶏骨付きモモ焼き",
+            "price": "1,480円",
+            "img": "../images/料理/北千住fuji_91_炭焼！宮崎地鶏骨付きモモ焼き.jpg"
+          },
+          {
+            "item": "2時間飲み放題コース",
+            "price": "6,000円",
+            "img": "../images/料理/北千住fuji_92_2時間飲み放題コース.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "千住fuji盛り（前菜6種）",
+            "zh": "千住fuji拼盘（前菜6种）",
+            "en": "Senju fuji platter (6 appetizers)",
+            "ko": "센주후지 모둠(전채 6종)"
+          },
+          {
+            "ja": "炭焼！宮崎地鶏骨付きモモ焼き",
+            "zh": "炭烤！宫崎地鸡带骨鸡腿",
+            "en": "Charcoal-grilled Miyazaki jidori bone-in thigh",
+            "ko": "숯불! 미야자키 지도리 뼈있는 닭다리구이"
+          },
+          {
+            "ja": "2時間飲み放題コース",
+            "zh": "2小时畅饮套餐",
+            "en": "2-hour all-you-can-drink course",
+            "ko": "2시간 음료 무제한 코스"
+          }
+        ]
+      },
+      "uploadedImageIntake": {
+        "activeMappings": [
+          {
+            "item": "千住fuji盛り（前菜6種）",
+            "img": "../images/料理/北千住fuji_90_千住fuji盛り（前菜6種）.jpg",
+            "source": "user_upload",
+            "sha256": "d6f41b686766b118dd740e514b24d3a09cf9cd681fce29fb0e1171bea6dbeeb1",
+            "blobSha": "018ccac205f02262bce1e021020e15ea4d690ca1",
+            "originalFile": "IMG_5792.webp",
+            "originalBlobSha": "f22744220c1599ae7c6e6f9ef11e1c8715b68a9e",
+            "operation": "webp_to_jpeg_quality95",
+            "dimensions": [
+              690,
+              690
+            ],
+            "evidence": "用户新上传、菜单顺序与菜品特征一致；与历史归档缩略图目视及16×16像素比对一致（源图不同尺寸与Blob；未恢复旧归档）"
+          },
+          {
+            "item": "炭焼！宮崎地鶏骨付きモモ焼き",
+            "img": "../images/料理/北千住fuji_91_炭焼！宮崎地鶏骨付きモモ焼き.jpg",
+            "source": "user_upload",
+            "sha256": "587aa38bae2f620e1c318db262b6cda4382652e12476d0cc067170a1e07d54ae",
+            "blobSha": "94f35a898fc3adcdf014fc80aa844795978d5f7a",
+            "originalFile": "IMG_5793.webp",
+            "originalBlobSha": "75b278036b717c03f99991db3500c42128a5218b",
+            "operation": "webp_to_jpeg_quality95",
+            "dimensions": [
+              690,
+              690
+            ],
+            "evidence": "用户新上传、菜单顺序与菜品特征一致；与历史归档缩略图目视及16×16像素比对一致（源图不同尺寸与Blob；未恢复旧归档）"
+          },
+          {
+            "item": "2時間飲み放題コース",
+            "img": "../images/料理/北千住fuji_92_2時間飲み放題コース.jpg",
+            "source": "user_upload",
+            "sha256": "2c2640cf5919f6fb91dfc5a32bc38dc258c3afee795b9008e46038cdb7112287",
+            "blobSha": "01534d110ddb91be763a9d7118798cfe640d33df",
+            "originalFile": "IMG_5794.webp",
+            "originalBlobSha": "f6f8679fcdb2473378320319f7a673d86671efd1",
+            "operation": "webp_to_jpeg_quality95",
+            "dimensions": [
+              690,
+              690
+            ],
+            "evidence": "用户新上传，菜单顺序及宴席拼盘/宫崎地鶏内容与店家图片页套餐描述一致"
+          }
+        ]
+      }
+    },
+    {
+      "name": "osteria YOSHI",
+      "menuReference": "https://osteria-yoshi.foodre.jp/",
+      "before": {
+        "name": "osteria YOSHI",
+        "coord": [
+          35.7510954,
+          139.8020679
+        ],
+        "dist": "北千住駅西口から徒歩約4分",
+        "desc": "店主の露木慶典さんは神奈川県出身。そこで、地元神奈川の食材と南足柄郡にある実家で採れた野菜や山菜をメインに使っています。東京のお隣、神奈川県は自然豊かな食材の産地。相模湾の魚や牧場でゆったりと育てられた銘柄肉などバラエティに富んだ食材にプロも一目置いています。今回紹介するのは、自家栽培のこごみを使ったオイルベースのスパゲッティ。茹で上がると、独特のもちもち感がある生パスタを使っているのが一番のポイント。小麦の麺のおいしさを存分に味わえます。また、南足柄産のブランド牛・相州牛もこの店の名物。ひと月に2頭ほどしか出荷されないという少量生産のため、都内でも扱っているのは数軒しかないという希少な牛肉です。パスタなら「相州牛のボロネーゼ」、ディナーの前菜では「相州牛のカルパッチョ」をぜひ味わって。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/osteria YOSHI.jpg",
+        "hours": "12:00～14:00、17:00～22:00",
+        "fee": "ランチ 1,000円〜／ディナー 4,000円〜",
+        "name_i18n": {
+          "ja": "osteria YOSHI",
+          "zh": "osteria YOSHI",
+          "en": "Osteria YOSHI",
+          "ko": "오스테리아 요시"
+        },
+        "desc_i18n": {
+          "ja": "店主の露木慶典さんは神奈川県出身。そこで、地元神奈川の食材と南足柄郡にある実家で採れた野菜や山菜をメインに使っています。東京のお隣、神奈川県は自然豊かな食材の産地。相模湾の魚や牧場でゆったりと育てられた銘柄肉などバラエティに富んだ食材にプロも一目置いています。今回紹介するのは、自家栽培のこごみを使ったオイルベースのスパゲッティ。茹で上がると、独特のもちもち感がある生パスタを使っているのが一番のポイント。小麦の麺のおいしさを存分に味わえます。また、南足柄産のブランド牛・相州牛もこの店の名物。ひと月に2頭ほどしか出荷されないという少量生産のため、都内でも扱っているのは数軒しかないという希少な牛肉です。パスタなら「相州牛のボロネーゼ」、ディナーの前菜では「相州牛のカルパッチョ」をぜひ味わって。",
+          "zh": "店主露木庆典出身神奈川县。因此主打使用本地神奈川的食材和老家南足柄郡采摘的蔬菜、山菜。紧邻东京的神奈川县是自然丰富的食材产地。相模湾的鱼、在牧场悠然饲养的名牌肉等种类丰富的食材，连专业人士也刮目相看。本次介绍的是用自家栽培的荚果蕨做的油基底意面。最大的亮点是使用煮熟后会带有独特软糯口感的新鲜意面，能充分品味小麦面条的美味。此外，南足柄产的名牌牛\"相州牛\"也是这家店的招牌。据说每月只出栏约2头，产量极少，在都内也只有几家店经营这种稀有牛肉。意面的话一定要尝尝\"相州牛肉酱面\"，晚餐前菜则一定要尝\"相州牛薄切生牛肉\"。",
+          "en": "Owner Tsuyuki Yoshinori is from Kanagawa, so the menu leads with local Kanagawa ingredients and vegetables and wild greens from his family's fields in Minami-Ashigara. Neighboring Tokyo, Kanagawa is a rich source of natural food: fish from Sagami Bay, brand beef raised lazily on ranches — a variety that earns pros' respect. Here he serves an oil-based spaghetti with home-grown kogomi (ostrich fern); the key is fresh pasta with a distinct chewy bite once boiled, letting the wheat shine. Also famous is \"Soshu beef,\" the brand beef of Minami-Ashigara — only about two head shipped a month, so rare that only a few Tokyo restaurants carry it. Try the \"Soshu beef bolognese\" with pasta, or the \"Soshu beef carpaccio\" as a dinner starter.",
+          "ko": "주인장 츠유키 요시노리 씨는 가나가와현 출신. 그래서 지역 가나가와의 식자재와 본가가 있는 미나미아시가라군에서 딴 채소와 산나물을 메인으로 사용해요. 도쿄의 옆, 가나가와현은 자연이 풍요로운 식자재의 산지. 사가미만의 생선이나 목장에서 여유롭게 키운 명품 고기 등 버라이어티 풍부한 식자재에 전문가도 눈여겨봐요. 이번에 소개하는 건 직접 재배한 코고미를 쓴 오일 베이스 스파게티. 삶으면 독특한 쫀득함이 있는 생파스타를 쓰는 게 가장 큰 포인트. 밀가루 면의 맛을 마음껏 즐길 수 있어요. 또 미나미아시가라산 브랜드 소 '소슈우'도 이 가게의 명물. 한 달에 2마리쯤만 출하되는 소량 생산이라 도내에서도 취급하는 곳이 몇 곳뿐인 희소한 소고기예요. 파스타라면 '소슈우 불로네제', 디너 전채에서는 '소슈우 카르파초'를 꼭 맛보세요."
+        },
+        "hours_i18n": {
+          "ja": "12:00～14:00、17:00～22:00",
+          "zh": "12:00～14:00、17:00～22:00",
+          "en": "12:00～14:00、17:00～22:00",
+          "ko": "12:00～14:00、17:00～22:00"
+        },
+        "fee_i18n": {
+          "ja": "ランチ 1,000円〜／ディナー 4,000円〜",
+          "zh": "午餐 1,000日元起／晚餐 4,000日元起",
+          "en": "Lunch from ¥1,000 / Dinner from ¥4,000",
+          "ko": "런치 1,000엔~/디너 4,000엔~"
+        },
+        "address": "東京都足立区千住3-35-1",
+        "menu": [
+          {
+            "item": "前菜盛り6種",
+            "price": "900円"
+          },
+          {
+            "item": "おまかせ前菜盛り",
+            "price": "1,000円"
+          },
+          {
+            "item": "バーニャカウダ",
+            "price": "1,500円"
+          },
+          {
+            "item": "相州牛炙りカルパッチョ",
+            "price": "2,500円"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "前菜盛り6種",
+            "zh": "前菜六种拼盘",
+            "en": "Appetizer platter (6 kinds)",
+            "ko": "전채 6종 모둠"
+          },
+          {
+            "ja": "おまかせ前菜盛り",
+            "zh": "主厨精选前菜拼盘",
+            "en": "Chef's appetizer platter",
+            "ko": "오마카세 전채 모둠"
+          },
+          {
+            "ja": "バーニャカウダ",
+            "zh": "巴尼亚卡乌达（意式蔬菜蘸酱）",
+            "en": "Bagna càuda",
+            "ko": "바냐카우다"
+          },
+          {
+            "ja": "相州牛炙りカルパッチョ",
+            "zh": "相州牛炙烤卡帕乔",
+            "en": "Sagami beef seared carpaccio",
+            "ko": "소슈규 칠드 카르파초"
+          }
+        ]
+      },
+      "after": {
+        "name": "osteria YOSHI",
+        "coord": [
+          35.7510954,
+          139.8020679
+        ],
+        "dist": "北千住駅西口から徒歩約4分",
+        "desc": "店主の露木慶典さんは神奈川県出身。そこで、地元神奈川の食材と南足柄郡にある実家で採れた野菜や山菜をメインに使っています。東京のお隣、神奈川県は自然豊かな食材の産地。相模湾の魚や牧場でゆったりと育てられた銘柄肉などバラエティに富んだ食材にプロも一目置いています。今回紹介するのは、自家栽培のこごみを使ったオイルベースのスパゲッティ。茹で上がると、独特のもちもち感がある生パスタを使っているのが一番のポイント。小麦の麺のおいしさを存分に味わえます。また、南足柄産のブランド牛・相州牛もこの店の名物。ひと月に2頭ほどしか出荷されないという少量生産のため、都内でも扱っているのは数軒しかないという希少な牛肉です。パスタなら「相州牛のボロネーゼ」、ディナーの前菜では「相州牛のカルパッチョ」をぜひ味わって。",
+        "tags": [
+          "all",
+          "food",
+          "restaurant"
+        ],
+        "image": "../images/観光地/osteria YOSHI.jpg",
+        "hours": "12:00～14:00、17:00～22:00",
+        "fee": "ランチ 1,000円〜／ディナー 4,000円〜",
+        "name_i18n": {
+          "ja": "osteria YOSHI",
+          "zh": "osteria YOSHI",
+          "en": "Osteria YOSHI",
+          "ko": "오스테리아 요시"
+        },
+        "desc_i18n": {
+          "ja": "店主の露木慶典さんは神奈川県出身。そこで、地元神奈川の食材と南足柄郡にある実家で採れた野菜や山菜をメインに使っています。東京のお隣、神奈川県は自然豊かな食材の産地。相模湾の魚や牧場でゆったりと育てられた銘柄肉などバラエティに富んだ食材にプロも一目置いています。今回紹介するのは、自家栽培のこごみを使ったオイルベースのスパゲッティ。茹で上がると、独特のもちもち感がある生パスタを使っているのが一番のポイント。小麦の麺のおいしさを存分に味わえます。また、南足柄産のブランド牛・相州牛もこの店の名物。ひと月に2頭ほどしか出荷されないという少量生産のため、都内でも扱っているのは数軒しかないという希少な牛肉です。パスタなら「相州牛のボロネーゼ」、ディナーの前菜では「相州牛のカルパッチョ」をぜひ味わって。",
+          "zh": "店主露木庆典出身神奈川县。因此主打使用本地神奈川的食材和老家南足柄郡采摘的蔬菜、山菜。紧邻东京的神奈川县是自然丰富的食材产地。相模湾的鱼、在牧场悠然饲养的名牌肉等种类丰富的食材，连专业人士也刮目相看。本次介绍的是用自家栽培的荚果蕨做的油基底意面。最大的亮点是使用煮熟后会带有独特软糯口感的新鲜意面，能充分品味小麦面条的美味。此外，南足柄产的名牌牛\"相州牛\"也是这家店的招牌。据说每月只出栏约2头，产量极少，在都内也只有几家店经营这种稀有牛肉。意面的话一定要尝尝\"相州牛肉酱面\"，晚餐前菜则一定要尝\"相州牛薄切生牛肉\"。",
+          "en": "Owner Tsuyuki Yoshinori is from Kanagawa, so the menu leads with local Kanagawa ingredients and vegetables and wild greens from his family's fields in Minami-Ashigara. Neighboring Tokyo, Kanagawa is a rich source of natural food: fish from Sagami Bay, brand beef raised lazily on ranches — a variety that earns pros' respect. Here he serves an oil-based spaghetti with home-grown kogomi (ostrich fern); the key is fresh pasta with a distinct chewy bite once boiled, letting the wheat shine. Also famous is \"Soshu beef,\" the brand beef of Minami-Ashigara — only about two head shipped a month, so rare that only a few Tokyo restaurants carry it. Try the \"Soshu beef bolognese\" with pasta, or the \"Soshu beef carpaccio\" as a dinner starter.",
+          "ko": "주인장 츠유키 요시노리 씨는 가나가와현 출신. 그래서 지역 가나가와의 식자재와 본가가 있는 미나미아시가라군에서 딴 채소와 산나물을 메인으로 사용해요. 도쿄의 옆, 가나가와현은 자연이 풍요로운 식자재의 산지. 사가미만의 생선이나 목장에서 여유롭게 키운 명품 고기 등 버라이어티 풍부한 식자재에 전문가도 눈여겨봐요. 이번에 소개하는 건 직접 재배한 코고미를 쓴 오일 베이스 스파게티. 삶으면 독특한 쫀득함이 있는 생파스타를 쓰는 게 가장 큰 포인트. 밀가루 면의 맛을 마음껏 즐길 수 있어요. 또 미나미아시가라산 브랜드 소 '소슈우'도 이 가게의 명물. 한 달에 2마리쯤만 출하되는 소량 생산이라 도내에서도 취급하는 곳이 몇 곳뿐인 희소한 소고기예요. 파스타라면 '소슈우 불로네제', 디너 전채에서는 '소슈우 카르파초'를 꼭 맛보세요."
+        },
+        "hours_i18n": {
+          "ja": "12:00～14:00、17:00～22:00",
+          "zh": "12:00～14:00、17:00～22:00",
+          "en": "12:00～14:00、17:00～22:00",
+          "ko": "12:00～14:00、17:00～22:00"
+        },
+        "fee_i18n": {
+          "ja": "ランチ 1,000円〜／ディナー 4,000円〜",
+          "zh": "午餐 1,000日元起／晚餐 4,000日元起",
+          "en": "Lunch from ¥1,000 / Dinner from ¥4,000",
+          "ko": "런치 1,000엔~/디너 4,000엔~"
+        },
+        "address": "東京都足立区千住3-35-1",
+        "menu": [
+          {
+            "item": "前菜盛り6種",
+            "price": "900円",
+            "img": "../images/料理/osteria YOSHI_90_前菜盛り6種.jpg"
+          },
+          {
+            "item": "おまかせ前菜盛り",
+            "price": "1,000円",
+            "img": "../images/料理/osteria YOSHI_91_おまかせ前菜盛り.jpg"
+          },
+          {
+            "item": "バーニャカウダ",
+            "price": "1,500円",
+            "img": "../images/料理/osteria YOSHI_92_バーニャカウダ.jpg"
+          },
+          {
+            "item": "相州牛炙りカルパッチョ",
+            "price": "2,500円",
+            "img": "../images/料理/osteria YOSHI_93_相州牛炙りカルパッチョ.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "前菜盛り6種",
+            "zh": "前菜六种拼盘",
+            "en": "Appetizer platter (6 kinds)",
+            "ko": "전채 6종 모둠"
+          },
+          {
+            "ja": "おまかせ前菜盛り",
+            "zh": "主厨精选前菜拼盘",
+            "en": "Chef's appetizer platter",
+            "ko": "오마카세 전채 모둠"
+          },
+          {
+            "ja": "バーニャカウダ",
+            "zh": "巴尼亚卡乌达（意式蔬菜蘸酱）",
+            "en": "Bagna càuda",
+            "ko": "바냐카우다"
+          },
+          {
+            "ja": "相州牛炙りカルパッチョ",
+            "zh": "相州牛炙烤卡帕乔",
+            "en": "Sagami beef seared carpaccio",
+            "ko": "소슈규 칠드 카르파초"
+          }
+        ]
+      },
+      "uploadedImageIntake": {
+        "activeMappings": [
+          {
+            "item": "前菜盛り6種",
+            "img": "../images/料理/osteria YOSHI_90_前菜盛り6種.jpg",
+            "source": "user_upload",
+            "sha256": "89b877f23ad4481b595f022054313e658fd2295f69226247e105af31041df271",
+            "blobSha": "eb0a3afdcace6ea5dc24947cfcfcd5e8c662953d",
+            "originalFile": "IMG_5795.jpeg",
+            "originalBlobSha": "eb0a3afdcace6ea5dc24947cfcfcd5e8c662953d",
+            "operation": "byte_preserving_extension",
+            "dimensions": [
+              640,
+              480
+            ],
+            "evidence": "用户新上传，连续同店批次中菜单顺序与照片可辨识的菜品外观相符；菜单来源用于身份旁证，未独立验证照片版权。"
+          },
+          {
+            "item": "おまかせ前菜盛り",
+            "img": "../images/料理/osteria YOSHI_91_おまかせ前菜盛り.jpg",
+            "source": "user_upload",
+            "sha256": "a9c13c8bf741c83d59960e5fa5499b26183d853d7bb870b4f534ead263ff2b0c",
+            "blobSha": "7d7503a497bee011a6ab17f3e941ec288ca2bb83",
+            "originalFile": "IMG_5796.jpeg",
+            "originalBlobSha": "7d7503a497bee011a6ab17f3e941ec288ca2bb83",
+            "operation": "byte_preserving_extension",
+            "dimensions": [
+              320,
+              320
+            ],
+            "evidence": "用户新上传，连续同店批次中菜单顺序与照片可辨识的菜品外观相符；菜单来源用于身份旁证，未独立验证照片版权。"
+          },
+          {
+            "item": "バーニャカウダ",
+            "img": "../images/料理/osteria YOSHI_92_バーニャカウダ.jpg",
+            "source": "user_upload",
+            "sha256": "097894fc2d8ad3a3ad4eb74be4c9e2949293e3ebe13d76e0f9457d6892cc5ece",
+            "blobSha": "22546d1035ebc5cbe91f690ed2080e5d58c9667f",
+            "originalFile": "IMG_5797.jpeg",
+            "originalBlobSha": "22546d1035ebc5cbe91f690ed2080e5d58c9667f",
+            "operation": "byte_preserving_extension",
+            "dimensions": [
+              320,
+              320
+            ],
+            "evidence": "用户新上传，连续同店批次中菜单顺序与照片可辨识的菜品外观相符；菜单来源用于身份旁证，未独立验证照片版权。"
+          },
+          {
+            "item": "相州牛炙りカルパッチョ",
+            "img": "../images/料理/osteria YOSHI_93_相州牛炙りカルパッチョ.jpg",
+            "source": "user_upload",
+            "sha256": "abe6b0f93f8ed127e59bc57f308a80f902c41743d23e0422e470acc04d57aed6",
+            "blobSha": "ffbc2c380982bf0ca017bec1caa71c545696994b",
+            "originalFile": "IMG_5798.jpeg",
+            "originalBlobSha": "ffbc2c380982bf0ca017bec1caa71c545696994b",
+            "operation": "byte_preserving_extension",
+            "dimensions": [
+              320,
+              320
+            ],
+            "evidence": "用户新上传，连续同店批次中菜单顺序与照片可辨识的菜品外观相符；菜单来源用于身份旁证，未独立验证照片版权。"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TAMBOURIN CURRY＆BAR",
+      "menuReference": "https://www.tambourin-curry.com/",
+      "before": {
+        "name": "TAMBOURIN CURRY＆BAR",
+        "coord": [
+          35.75012,
+          139.80171
+        ],
+        "dist": "北千住駅から徒歩約4分",
+        "desc": "お皿にカレーと副菜を盛り付け、それらを混ぜて味わうのが特徴のひとつでもあるスリランカカレー。「味がひとつではないところがいいなと思いました」と店主・長田勇気さん。バンド活動もしていた長田さんは、音楽のように自由度が高いカレーに可能性を感じたといいます。 看板メニューの「本日のスリランカカレー」は、ココナッツがベースのスリランカの味にアレンジを加えたもので、香り豊かなスパイスとさまざまな味や食感の副菜が絶妙なバランス。使用しているバスマティライスは香りがよく味の主張は控えめで、カレーや副菜の味をより引き立てます。 また、お酒の種類やおつまみにぴったりな一品料理も多く、長田さんのおすすめは白ワイン。夜だけでなく、ランチでもお酒と一緒にカレーを楽しむお客さんも少なくないそうです。 2015年に店を構えて以降、姉妹店「ビリヤニ食堂」「デビルカレー」が北千住にオープンするなど、長田さんが生み出す味はスパイス好きを虜にしています。 ※ 本ページの内容は、「スパイス香り立つ！ 絶品カレー」の記事を基に作成しております。 ※ この情報は、2024年8月13日時点のものです",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/TAMBOURIN CURRY＆BAR.jpg",
+        "bestTime": "",
+        "hours": "11:30～21:00（カレーが無くなり次第終了）（定休日不定休）",
+        "fee": "ランチ 1,000円〜2,000円 / ディナー 2,000円〜3,000円",
+        "name_i18n": {
+          "ja": "TAMBOURIN CURRY＆BAR",
+          "zh": "TAMBOURIN CURRY & BAR",
+          "en": "Tambourin Curry & Bar",
+          "ko": "탕브랭 커리 & 바"
+        },
+        "desc_i18n": {
+          "ja": "お皿にカレーと副菜を盛り付け、それらを混ぜて味わうのが特徴のひとつでもあるスリランカカレー。「味がひとつではないところがいいなと思いました」と店主・長田勇気さん。バンド活動もしていた長田さんは、音楽のように自由度が高いカレーに可能性を感じたといいます。 看板メニューの「本日のスリランカカレー」は、ココナッツがベースのスリランカの味にアレンジを加えたもので、香り豊かなスパイスとさまざまな味や食感の副菜が絶妙なバランス。使用しているバスマティライスは香りがよく味の主張は控えめで、カレーや副菜の味をより引き立てます。 また、お酒の種類やおつまみにぴったりな一品料理も多く、長田さんのおすすめは白ワイン。夜だけでなく、ランチでもお酒と一緒にカレーを楽しむお客さんも少なくないそうです。 2015年に店を構えて以降、姉妹店「ビリヤニ食堂」「デビルカレー」が北千住にオープンするなど、長田さんが生み出す味はスパイス好きを虜にしています。 ※ 本ページの内容は、「スパイス香り立つ！ 絶品カレー」の記事を基に作成しております。 ※ この情報は、2024年8月13日時点のものです",
+          "zh": "将咖喱与配菜盛在同一盘中、边拌边吃的斯里兰卡咖喱，是这家店的特色之一。\"喜欢它味道不单一的地方\"，店主长田勇气说。曾活跃于乐队的长田，从咖喱如音乐般自由的高自由度中看到了可能。招牌的\"今日斯里兰卡咖喱\"以椰子为基底，对斯里兰卡风味加以改良，香料香气馥郁，多样的配菜在味道与口感上达到绝妙平衡。所用的巴斯马蒂香米香气突出、味道克制，更能衬托咖喱与配菜。酒类与下酒小菜也很丰富，长田最推荐白葡萄酒。不仅是夜晚，午餐时边喝酒边吃咖喱的客人也不在少数。自2015年开店以来，北千住相继开出姐妹店\"Biriyani食堂\"\"Devil Curry\"，长田创造的滋味俘获了无数香料爱好者。※本页内容基于《香气四溢！绝品咖喱》报道编撰。※信息截至2024年8月13日。",
+          "en": "Sri Lankan curry where rice, curry and sides are arranged on one plate and mixed together as you eat — that is one of this shop's signatures. \"I love that the flavors aren't just one note,\" says owner Osada Yuki. A former band member, Osada saw in curry the same free-form possibilities as music. The signature \"Today's Sri Lankan Curry\" reworks the coconut-based Sri Lankan style with fragrant spices and a medley of sides in perfect balance of flavor and texture. The basmati rice is aromatic yet mild, letting the curry and sides shine. There is also a wide range of drinks and bar snacks — Osada's pick is white wine. Plenty of guests enjoy curry with alcohol even at lunch, not just at night. Since opening in 2015, sister shops \"Biriyani Shokudo\" and \"Devil Curry\" have joined him in Kitasenju, and his cooking keeps winning over spice lovers. ※Based on the article \"Aromatic! Superb Curry.\" ※As of August 13, 2024.",
+          "ko": "접시에 카레와 반찬을 함께 담아 비벼 먹는 스리랑카 카레가 이 집의 특징 중 하나예요. \"맛이 하나가 아닌 점이 좋았어요\"라고 말하는 주인장 오사다 유키. 밴드 활동을 하기도 했던 그는 음악처럼 자유도 높은 카레에서 가능성을 느꼈다고 해요. 시그니처 \"오늘의 스리랑카 카레\"는 코코넛 베이스의 스리랑카 맛을 변형한 것으로 향긋한 향신료와 다양한 맛·식감의 반찬이 절묘한 균형을 이뤄요. 쓰는 바스마티 쌀은 향이 좋고 맛이 절제되어 카레와 반찬을 더 살려줘요. 술과 안주도 다양하며 주인장 추천은 화이트 와인. 밤뿐 아니라 점심에도 술과 함께 카레를 즐기는 손님이 적지 않다고 해요. 2015년 개업 이후 자매점 \"비리야니 식당\" \"데빌 카레\"가 키타센주에 문을 여는 등 오사다 씨의 맛은 향신료 마니아를 사로잡고 있어요. ※본 페이지 내용은 \"향신료 향기 가득! 절품 카레\" 기사를 바탕으로 작성했어요. ※정보 기준일: 2024년 8월 13일."
+        },
+        "hours_i18n": {
+          "ja": "11:30～21:00（カレーが無くなり次第終了）（定休日不定休）",
+          "zh": "11:30～21:00（咖喱售罄即结束）（不定期休息）",
+          "en": "11:30–21:00 (closes when the curry runs out) (Irregular holidays)",
+          "ko": "11:30~21:00(카레 매진 시 마감) (부정기 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "ランチ 1,000円〜2,000円 / ディナー 2,000円〜3,000円",
+          "zh": "午餐 1,000～2,000日元 / 晚餐 2,000～3,000日元",
+          "en": "Lunch ¥1,000–2,000 / Dinner ¥2,000–3,000",
+          "ko": "점심 1,000~2,000엔 / 저녁 2,000~3,000엔"
+        },
+        "bestTime_i18n": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": ""
+        },
+        "address": "東京都足立区千住2-29-1",
+        "menu": [
+          {
+            "item": "タンブリンカレー（スリランカ式）",
+            "price": "1,250円"
+          },
+          {
+            "item": "チキンカレー",
+            "price": "1,050円"
+          },
+          {
+            "item": "ポークカレー",
+            "price": "1,050円"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "タンブリンカレー（スリランカ式）",
+            "zh": "坦布林咖喱（斯里兰卡式）",
+            "en": "Tambourin curry (Sri Lankan)",
+            "ko": "탐부린 카레(스리랑카식)"
+          },
+          {
+            "ja": "チキンカレー",
+            "zh": "鸡肉咖喱",
+            "en": "Chicken curry",
+            "ko": "치킨 카레"
+          },
+          {
+            "ja": "ポークカレー",
+            "zh": "猪肉咖喱",
+            "en": "Pork curry",
+            "ko": "포크 카레"
+          }
+        ]
+      },
+      "after": {
+        "name": "TAMBOURIN CURRY＆BAR",
+        "coord": [
+          35.75012,
+          139.80171
+        ],
+        "dist": "北千住駅から徒歩約4分",
+        "desc": "お皿にカレーと副菜を盛り付け、それらを混ぜて味わうのが特徴のひとつでもあるスリランカカレー。「味がひとつではないところがいいなと思いました」と店主・長田勇気さん。バンド活動もしていた長田さんは、音楽のように自由度が高いカレーに可能性を感じたといいます。 看板メニューの「本日のスリランカカレー」は、ココナッツがベースのスリランカの味にアレンジを加えたもので、香り豊かなスパイスとさまざまな味や食感の副菜が絶妙なバランス。使用しているバスマティライスは香りがよく味の主張は控えめで、カレーや副菜の味をより引き立てます。 また、お酒の種類やおつまみにぴったりな一品料理も多く、長田さんのおすすめは白ワイン。夜だけでなく、ランチでもお酒と一緒にカレーを楽しむお客さんも少なくないそうです。 2015年に店を構えて以降、姉妹店「ビリヤニ食堂」「デビルカレー」が北千住にオープンするなど、長田さんが生み出す味はスパイス好きを虜にしています。 ※ 本ページの内容は、「スパイス香り立つ！ 絶品カレー」の記事を基に作成しております。 ※ この情報は、2024年8月13日時点のものです",
+        "tags": [
+          "all",
+          "food"
+        ],
+        "image": "../images/観光地/TAMBOURIN CURRY＆BAR.jpg",
+        "bestTime": "",
+        "hours": "11:30～21:00（カレーが無くなり次第終了）（定休日不定休）",
+        "fee": "ランチ 1,000円〜2,000円 / ディナー 2,000円〜3,000円",
+        "name_i18n": {
+          "ja": "TAMBOURIN CURRY＆BAR",
+          "zh": "TAMBOURIN CURRY & BAR",
+          "en": "Tambourin Curry & Bar",
+          "ko": "탕브랭 커리 & 바"
+        },
+        "desc_i18n": {
+          "ja": "お皿にカレーと副菜を盛り付け、それらを混ぜて味わうのが特徴のひとつでもあるスリランカカレー。「味がひとつではないところがいいなと思いました」と店主・長田勇気さん。バンド活動もしていた長田さんは、音楽のように自由度が高いカレーに可能性を感じたといいます。 看板メニューの「本日のスリランカカレー」は、ココナッツがベースのスリランカの味にアレンジを加えたもので、香り豊かなスパイスとさまざまな味や食感の副菜が絶妙なバランス。使用しているバスマティライスは香りがよく味の主張は控えめで、カレーや副菜の味をより引き立てます。 また、お酒の種類やおつまみにぴったりな一品料理も多く、長田さんのおすすめは白ワイン。夜だけでなく、ランチでもお酒と一緒にカレーを楽しむお客さんも少なくないそうです。 2015年に店を構えて以降、姉妹店「ビリヤニ食堂」「デビルカレー」が北千住にオープンするなど、長田さんが生み出す味はスパイス好きを虜にしています。 ※ 本ページの内容は、「スパイス香り立つ！ 絶品カレー」の記事を基に作成しております。 ※ この情報は、2024年8月13日時点のものです",
+          "zh": "将咖喱与配菜盛在同一盘中、边拌边吃的斯里兰卡咖喱，是这家店的特色之一。\"喜欢它味道不单一的地方\"，店主长田勇气说。曾活跃于乐队的长田，从咖喱如音乐般自由的高自由度中看到了可能。招牌的\"今日斯里兰卡咖喱\"以椰子为基底，对斯里兰卡风味加以改良，香料香气馥郁，多样的配菜在味道与口感上达到绝妙平衡。所用的巴斯马蒂香米香气突出、味道克制，更能衬托咖喱与配菜。酒类与下酒小菜也很丰富，长田最推荐白葡萄酒。不仅是夜晚，午餐时边喝酒边吃咖喱的客人也不在少数。自2015年开店以来，北千住相继开出姐妹店\"Biriyani食堂\"\"Devil Curry\"，长田创造的滋味俘获了无数香料爱好者。※本页内容基于《香气四溢！绝品咖喱》报道编撰。※信息截至2024年8月13日。",
+          "en": "Sri Lankan curry where rice, curry and sides are arranged on one plate and mixed together as you eat — that is one of this shop's signatures. \"I love that the flavors aren't just one note,\" says owner Osada Yuki. A former band member, Osada saw in curry the same free-form possibilities as music. The signature \"Today's Sri Lankan Curry\" reworks the coconut-based Sri Lankan style with fragrant spices and a medley of sides in perfect balance of flavor and texture. The basmati rice is aromatic yet mild, letting the curry and sides shine. There is also a wide range of drinks and bar snacks — Osada's pick is white wine. Plenty of guests enjoy curry with alcohol even at lunch, not just at night. Since opening in 2015, sister shops \"Biriyani Shokudo\" and \"Devil Curry\" have joined him in Kitasenju, and his cooking keeps winning over spice lovers. ※Based on the article \"Aromatic! Superb Curry.\" ※As of August 13, 2024.",
+          "ko": "접시에 카레와 반찬을 함께 담아 비벼 먹는 스리랑카 카레가 이 집의 특징 중 하나예요. \"맛이 하나가 아닌 점이 좋았어요\"라고 말하는 주인장 오사다 유키. 밴드 활동을 하기도 했던 그는 음악처럼 자유도 높은 카레에서 가능성을 느꼈다고 해요. 시그니처 \"오늘의 스리랑카 카레\"는 코코넛 베이스의 스리랑카 맛을 변형한 것으로 향긋한 향신료와 다양한 맛·식감의 반찬이 절묘한 균형을 이뤄요. 쓰는 바스마티 쌀은 향이 좋고 맛이 절제되어 카레와 반찬을 더 살려줘요. 술과 안주도 다양하며 주인장 추천은 화이트 와인. 밤뿐 아니라 점심에도 술과 함께 카레를 즐기는 손님이 적지 않다고 해요. 2015년 개업 이후 자매점 \"비리야니 식당\" \"데빌 카레\"가 키타센주에 문을 여는 등 오사다 씨의 맛은 향신료 마니아를 사로잡고 있어요. ※본 페이지 내용은 \"향신료 향기 가득! 절품 카레\" 기사를 바탕으로 작성했어요. ※정보 기준일: 2024년 8월 13일."
+        },
+        "hours_i18n": {
+          "ja": "11:30～21:00（カレーが無くなり次第終了）（定休日不定休）",
+          "zh": "11:30～21:00（咖喱售罄即结束）（不定期休息）",
+          "en": "11:30–21:00 (closes when the curry runs out) (Irregular holidays)",
+          "ko": "11:30~21:00(카레 매진 시 마감) (부정기 휴무)"
+        },
+        "fee_i18n": {
+          "ja": "ランチ 1,000円〜2,000円 / ディナー 2,000円〜3,000円",
+          "zh": "午餐 1,000～2,000日元 / 晚餐 2,000～3,000日元",
+          "en": "Lunch ¥1,000–2,000 / Dinner ¥2,000–3,000",
+          "ko": "점심 1,000~2,000엔 / 저녁 2,000~3,000엔"
+        },
+        "bestTime_i18n": {
+          "ja": "",
+          "zh": "",
+          "en": "",
+          "ko": ""
+        },
+        "address": "東京都足立区千住2-29-1",
+        "menu": [
+          {
+            "item": "タンブリンカレー（スリランカ式）",
+            "price": "1,250円",
+            "img": "../images/料理/TAMBOURIN CURRY＆BAR_90_タンブリンカレー（スリランカ式）.jpg"
+          },
+          {
+            "item": "チキンカレー",
+            "price": "1,050円"
+          },
+          {
+            "item": "ポークカレー",
+            "price": "1,050円"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "タンブリンカレー（スリランカ式）",
+            "zh": "坦布林咖喱（斯里兰卡式）",
+            "en": "Tambourin curry (Sri Lankan)",
+            "ko": "탐부린 카레(스리랑카식)"
+          },
+          {
+            "ja": "チキンカレー",
+            "zh": "鸡肉咖喱",
+            "en": "Chicken curry",
+            "ko": "치킨 카레"
+          },
+          {
+            "ja": "ポークカレー",
+            "zh": "猪肉咖喱",
+            "en": "Pork curry",
+            "ko": "포크 카레"
+          }
+        ]
+      },
+      "uploadedImageIntake": {
+        "activeMappings": [
+          {
+            "item": "タンブリンカレー（スリランカ式）",
+            "img": "../images/料理/TAMBOURIN CURRY＆BAR_90_タンブリンカレー（スリランカ式）.jpg",
+            "source": "user_upload",
+            "sha256": "8fddd12050a7c8647521d72d23fe78433e0f09234c45528bff472ed7b2d947d3",
+            "blobSha": "6b99f655e6ae5038d013ef78cc8a384f4b120958",
+            "originalFile": "IMG_5799.jpeg",
+            "originalBlobSha": "28b27554a247077da3a5e31a544963eeaf6bf93a",
+            "operation": "remove_trailing_lf_after_jpeg_eoi",
+            "dimensions": [
+              480,
+              446
+            ],
+            "evidence": "用户新上传，连续同店批次中菜单顺序与照片可辨识的菜品外观相符；菜单来源用于身份旁证，未独立验证照片版权。"
+          }
+        ]
+      }
+    }
+  ],
+  "pending": [
+    {
+      "shop": "路地裏 久九",
+      "candidate": "タコと里芋のやわらか煮",
+      "reason": "照片可见大型双壳贝及贝肉，不能确认为章鱼与里芋；等待用户确认具体菜名。",
+      "originalFile": "IMG_5790.jpeg",
+      "normalizedPath": "docs/audits/retired-tourism/uploaded-image-intake-20261219/pending-jpeg/IMG_5790.jpg",
+      "sha256": "20d734bfa71abe0e5b6a2fd7c4b3a0c9238c5f41502a014125b2742e09a33cad",
+      "blobSha": "a22217678fa2d3accd45e45dfcb8ec7f27230ffe"
+    },
+    {
+      "shop": "TAMBOURIN CURRY＆BAR",
+      "candidate": "チキンカレー",
+      "reason": "照片为咖喱饭，肉类及具体商品无法仅凭外观确认；等待用户确认。",
+      "originalFile": "IMG_5800.jpeg",
+      "normalizedPath": "docs/audits/retired-tourism/uploaded-image-intake-20261219/pending-jpeg/IMG_5800.jpg",
+      "sha256": "80db232a61288c7b4049e3b5c9e81749ecce40cf560c9f473b64b3befeac5749",
+      "blobSha": "b409f0d765b8f61aa6dc4dedd13e1acc3d2b004a"
+    },
+    {
+      "shop": "TAMBOURIN CURRY＆BAR",
+      "candidate": "ポークカレー",
+      "reason": "照片为斯里兰卡式咖喱拼盘，肉类及具体商品无法仅凭外观确认；等待用户确认。",
+      "originalFile": "IMG_5801.jpeg",
+      "normalizedPath": "docs/audits/retired-tourism/uploaded-image-intake-20261219/pending-jpeg/IMG_5801.jpg",
+      "sha256": "50dea3cd05d9bd00352dab85d672a14d0b6b793e40baadb1292b6bfba20aefee",
+      "blobSha": "a5c815ba9ff63254d46c809eda054787b67adc66"
+    }
+  ],
+  "originals": [
+    {
+      "uploadPath": "images/料理/IMG_5789.jpeg",
+      "sourceCommit": "650793d434cba8749791b47dc9d228e06a73d868",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219/original/IMG_5789.jpeg",
+      "operation": "byte_preserving_extension",
+      "original": {
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          960
+        ],
+        "mode": "RGB",
+        "bytes": 441546,
+        "sha256": "7ef2e78ec26a445063ee54dc2d269959ad6ff516a29cc674b3034f0354c84af8",
+        "blobSha": "58f4886a0a1f963663027c8f8eed212e5be61f24",
+        "pixelSha256": "64a5cbc71b05cf5fe6e52204078eda4f04a9e635e466fd428b2607a15e17aeec"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          960
+        ],
+        "mode": "RGB",
+        "bytes": 441546,
+        "sha256": "7ef2e78ec26a445063ee54dc2d269959ad6ff516a29cc674b3034f0354c84af8",
+        "blobSha": "58f4886a0a1f963663027c8f8eed212e5be61f24",
+        "pixelSha256": "64a5cbc71b05cf5fe6e52204078eda4f04a9e635e466fd428b2607a15e17aeec"
+      }
+    },
+    {
+      "uploadPath": "images/料理/IMG_5790.jpeg",
+      "sourceCommit": "650793d434cba8749791b47dc9d228e06a73d868",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219/original/IMG_5790.jpeg",
+      "operation": "byte_preserving_extension",
+      "original": {
+        "format": "JPEG",
+        "dimensions": [
+          2048,
+          1536
+        ],
+        "mode": "RGB",
+        "bytes": 263707,
+        "sha256": "20d734bfa71abe0e5b6a2fd7c4b3a0c9238c5f41502a014125b2742e09a33cad",
+        "blobSha": "a22217678fa2d3accd45e45dfcb8ec7f27230ffe",
+        "pixelSha256": "3f94cc0178ff75ded06233dfd13a5f428e626994f8733bf1ee92c4987a17a98b"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          2048,
+          1536
+        ],
+        "mode": "RGB",
+        "bytes": 263707,
+        "sha256": "20d734bfa71abe0e5b6a2fd7c4b3a0c9238c5f41502a014125b2742e09a33cad",
+        "blobSha": "a22217678fa2d3accd45e45dfcb8ec7f27230ffe",
+        "pixelSha256": "3f94cc0178ff75ded06233dfd13a5f428e626994f8733bf1ee92c4987a17a98b"
+      }
+    },
+    {
+      "uploadPath": "images/料理/IMG_5791.jpeg",
+      "sourceCommit": "650793d434cba8749791b47dc9d228e06a73d868",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219/original/IMG_5791.jpeg",
+      "operation": "byte_preserving_extension",
+      "original": {
+        "format": "JPEG",
+        "dimensions": [
+          700,
+          350
+        ],
+        "mode": "RGB",
+        "bytes": 69886,
+        "sha256": "2fc1cab88f43ef49cb6034868e7f9b1dd1216aaacf5cd2e3036c29dc7f1a0c68",
+        "blobSha": "1aebf6a78afec1b2422a44c123c0b2b40066fa19",
+        "pixelSha256": "714da082ffe077f80fedd46848730504587290c552e572e355355e90afddfd40"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          700,
+          350
+        ],
+        "mode": "RGB",
+        "bytes": 69886,
+        "sha256": "2fc1cab88f43ef49cb6034868e7f9b1dd1216aaacf5cd2e3036c29dc7f1a0c68",
+        "blobSha": "1aebf6a78afec1b2422a44c123c0b2b40066fa19",
+        "pixelSha256": "714da082ffe077f80fedd46848730504587290c552e572e355355e90afddfd40"
+      }
+    },
+    {
+      "uploadPath": "images/料理/IMG_5792.webp",
+      "sourceCommit": "4b4c31288ce628e5e06da8e65fd3a4ddff11f26f",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219/original/IMG_5792.webp",
+      "operation": "webp_to_jpeg_quality95",
+      "original": {
+        "format": "WEBP",
+        "dimensions": [
+          690,
+          690
+        ],
+        "mode": "RGB",
+        "bytes": 43478,
+        "sha256": "ad6cfdd67390860579fe91418e8c3804c59659574f365875d6738af9ea1451dd",
+        "blobSha": "f22744220c1599ae7c6e6f9ef11e1c8715b68a9e",
+        "pixelSha256": "a2007a69a4c0160ccc5d346e352114f8ee1fdffe9bd7496eb37eb24ff076223c"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          690,
+          690
+        ],
+        "mode": "RGB",
+        "bytes": 195529,
+        "sha256": "d6f41b686766b118dd740e514b24d3a09cf9cd681fce29fb0e1171bea6dbeeb1",
+        "blobSha": "018ccac205f02262bce1e021020e15ea4d690ca1",
+        "pixelSha256": "1bfad4b3a7f89127e32dc59a52d257b1865242e85212f88c088165b308021719"
+      }
+    },
+    {
+      "uploadPath": "images/料理/IMG_5793.webp",
+      "sourceCommit": "4b4c31288ce628e5e06da8e65fd3a4ddff11f26f",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219/original/IMG_5793.webp",
+      "operation": "webp_to_jpeg_quality95",
+      "original": {
+        "format": "WEBP",
+        "dimensions": [
+          690,
+          690
+        ],
+        "mode": "RGB",
+        "bytes": 52094,
+        "sha256": "004ce361548209c85e02ca91f251c0dd0c696844c1da2285c8c6cb53517eae90",
+        "blobSha": "75b278036b717c03f99991db3500c42128a5218b",
+        "pixelSha256": "d7feefcf7f2d35a2fbe5be555ca8f6212ea94050f1d46c40aebe804167b3c3fa"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          690,
+          690
+        ],
+        "mode": "RGB",
+        "bytes": 202913,
+        "sha256": "587aa38bae2f620e1c318db262b6cda4382652e12476d0cc067170a1e07d54ae",
+        "blobSha": "94f35a898fc3adcdf014fc80aa844795978d5f7a",
+        "pixelSha256": "58d1038fbda51025489882dde5a322cc7eadf1a81fb7a2a0283903189c6a9b14"
+      }
+    },
+    {
+      "uploadPath": "images/料理/IMG_5794.webp",
+      "sourceCommit": "4b4c31288ce628e5e06da8e65fd3a4ddff11f26f",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219/original/IMG_5794.webp",
+      "operation": "webp_to_jpeg_quality95",
+      "original": {
+        "format": "WEBP",
+        "dimensions": [
+          690,
+          690
+        ],
+        "mode": "RGB",
+        "bytes": 57916,
+        "sha256": "efc31f438b54f5516932ff12db238756e8bf016a0ded76c61acade4ad2490c30",
+        "blobSha": "f6f8679fcdb2473378320319f7a673d86671efd1",
+        "pixelSha256": "40cfcdd833a3184f37da6ee2889c1368bd4385e94c8861b91efc2a96effedcd0"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          690,
+          690
+        ],
+        "mode": "RGB",
+        "bytes": 230787,
+        "sha256": "2c2640cf5919f6fb91dfc5a32bc38dc258c3afee795b9008e46038cdb7112287",
+        "blobSha": "01534d110ddb91be763a9d7118798cfe640d33df",
+        "pixelSha256": "04ee33ed961d7838979790b17abe9d4b8602f4c1d59bfb6206858a92f5f0abf5"
+      }
+    },
+    {
+      "uploadPath": "images/料理/IMG_5795.jpeg",
+      "sourceCommit": "4b4c31288ce628e5e06da8e65fd3a4ddff11f26f",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219/original/IMG_5795.jpeg",
+      "operation": "byte_preserving_extension",
+      "original": {
+        "format": "JPEG",
+        "dimensions": [
+          640,
+          480
+        ],
+        "mode": "RGB",
+        "bytes": 51804,
+        "sha256": "89b877f23ad4481b595f022054313e658fd2295f69226247e105af31041df271",
+        "blobSha": "eb0a3afdcace6ea5dc24947cfcfcd5e8c662953d",
+        "pixelSha256": "580c9697e8fdb1b2bc014c7713e615a8a8362b55423ed4f64b8326a810d277fc"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          640,
+          480
+        ],
+        "mode": "RGB",
+        "bytes": 51804,
+        "sha256": "89b877f23ad4481b595f022054313e658fd2295f69226247e105af31041df271",
+        "blobSha": "eb0a3afdcace6ea5dc24947cfcfcd5e8c662953d",
+        "pixelSha256": "580c9697e8fdb1b2bc014c7713e615a8a8362b55423ed4f64b8326a810d277fc"
+      }
+    },
+    {
+      "uploadPath": "images/料理/IMG_5796.jpeg",
+      "sourceCommit": "4b4c31288ce628e5e06da8e65fd3a4ddff11f26f",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219/original/IMG_5796.jpeg",
+      "operation": "byte_preserving_extension",
+      "original": {
+        "format": "JPEG",
+        "dimensions": [
+          320,
+          320
+        ],
+        "mode": "RGB",
+        "bytes": 32461,
+        "sha256": "a9c13c8bf741c83d59960e5fa5499b26183d853d7bb870b4f534ead263ff2b0c",
+        "blobSha": "7d7503a497bee011a6ab17f3e941ec288ca2bb83",
+        "pixelSha256": "5ac99f76175f163a868486d037db0944938011a1146309ac33c09b020f55d41f"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          320,
+          320
+        ],
+        "mode": "RGB",
+        "bytes": 32461,
+        "sha256": "a9c13c8bf741c83d59960e5fa5499b26183d853d7bb870b4f534ead263ff2b0c",
+        "blobSha": "7d7503a497bee011a6ab17f3e941ec288ca2bb83",
+        "pixelSha256": "5ac99f76175f163a868486d037db0944938011a1146309ac33c09b020f55d41f"
+      }
+    },
+    {
+      "uploadPath": "images/料理/IMG_5797.jpeg",
+      "sourceCommit": "4b4c31288ce628e5e06da8e65fd3a4ddff11f26f",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219/original/IMG_5797.jpeg",
+      "operation": "byte_preserving_extension",
+      "original": {
+        "format": "JPEG",
+        "dimensions": [
+          320,
+          320
+        ],
+        "mode": "RGB",
+        "bytes": 27414,
+        "sha256": "097894fc2d8ad3a3ad4eb74be4c9e2949293e3ebe13d76e0f9457d6892cc5ece",
+        "blobSha": "22546d1035ebc5cbe91f690ed2080e5d58c9667f",
+        "pixelSha256": "2f2130103a691ed5357c225891fb62fada61cade3514b9d09babe2d1c1435b12"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          320,
+          320
+        ],
+        "mode": "RGB",
+        "bytes": 27414,
+        "sha256": "097894fc2d8ad3a3ad4eb74be4c9e2949293e3ebe13d76e0f9457d6892cc5ece",
+        "blobSha": "22546d1035ebc5cbe91f690ed2080e5d58c9667f",
+        "pixelSha256": "2f2130103a691ed5357c225891fb62fada61cade3514b9d09babe2d1c1435b12"
+      }
+    },
+    {
+      "uploadPath": "images/料理/IMG_5798.jpeg",
+      "sourceCommit": "4b4c31288ce628e5e06da8e65fd3a4ddff11f26f",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219/original/IMG_5798.jpeg",
+      "operation": "byte_preserving_extension",
+      "original": {
+        "format": "JPEG",
+        "dimensions": [
+          320,
+          320
+        ],
+        "mode": "RGB",
+        "bytes": 55150,
+        "sha256": "abe6b0f93f8ed127e59bc57f308a80f902c41743d23e0422e470acc04d57aed6",
+        "blobSha": "ffbc2c380982bf0ca017bec1caa71c545696994b",
+        "pixelSha256": "26e1b739d1c5e959f15a6fe0c067c856f4e78530b1e15a4c43e45089c8fd599a"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          320,
+          320
+        ],
+        "mode": "RGB",
+        "bytes": 55150,
+        "sha256": "abe6b0f93f8ed127e59bc57f308a80f902c41743d23e0422e470acc04d57aed6",
+        "blobSha": "ffbc2c380982bf0ca017bec1caa71c545696994b",
+        "pixelSha256": "26e1b739d1c5e959f15a6fe0c067c856f4e78530b1e15a4c43e45089c8fd599a"
+      }
+    },
+    {
+      "uploadPath": "images/料理/IMG_5799.jpeg",
+      "sourceCommit": "4b4c31288ce628e5e06da8e65fd3a4ddff11f26f",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219/original/IMG_5799.jpeg",
+      "operation": "remove_trailing_lf_after_jpeg_eoi",
+      "original": {
+        "format": "JPEG",
+        "dimensions": [
+          480,
+          446
+        ],
+        "mode": "RGB",
+        "bytes": 114350,
+        "sha256": "9da88362b4f5e324b4cbaf2e13e7fe0098c51e9efecb454de6f9172577a974cb",
+        "blobSha": "28b27554a247077da3a5e31a544963eeaf6bf93a",
+        "pixelSha256": "02469a69ec7c22eeab944f7938a5d9160c604cc9f26bc5fc9cd22c5a7e1142f7"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          480,
+          446
+        ],
+        "mode": "RGB",
+        "bytes": 114349,
+        "sha256": "8fddd12050a7c8647521d72d23fe78433e0f09234c45528bff472ed7b2d947d3",
+        "blobSha": "6b99f655e6ae5038d013ef78cc8a384f4b120958",
+        "pixelSha256": "02469a69ec7c22eeab944f7938a5d9160c604cc9f26bc5fc9cd22c5a7e1142f7"
+      }
+    },
+    {
+      "uploadPath": "images/料理/IMG_5800.jpeg",
+      "sourceCommit": "4b4c31288ce628e5e06da8e65fd3a4ddff11f26f",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219/original/IMG_5800.jpeg",
+      "operation": "byte_preserving_extension",
+      "original": {
+        "format": "JPEG",
+        "dimensions": [
+          554,
+          554
+        ],
+        "mode": "RGB",
+        "bytes": 46376,
+        "sha256": "80db232a61288c7b4049e3b5c9e81749ecce40cf560c9f473b64b3befeac5749",
+        "blobSha": "b409f0d765b8f61aa6dc4dedd13e1acc3d2b004a",
+        "pixelSha256": "e9220a2650296c89d41b7f9c6f638e26613324bb70ca0fa5a953bde9dd0414fe"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          554,
+          554
+        ],
+        "mode": "RGB",
+        "bytes": 46376,
+        "sha256": "80db232a61288c7b4049e3b5c9e81749ecce40cf560c9f473b64b3befeac5749",
+        "blobSha": "b409f0d765b8f61aa6dc4dedd13e1acc3d2b004a",
+        "pixelSha256": "e9220a2650296c89d41b7f9c6f638e26613324bb70ca0fa5a953bde9dd0414fe"
+      }
+    },
+    {
+      "uploadPath": "images/料理/IMG_5801.jpeg",
+      "sourceCommit": "4b4c31288ce628e5e06da8e65fd3a4ddff11f26f",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219/original/IMG_5801.jpeg",
+      "operation": "byte_preserving_extension",
+      "original": {
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          960
+        ],
+        "mode": "RGB",
+        "bytes": 231042,
+        "sha256": "50dea3cd05d9bd00352dab85d672a14d0b6b793e40baadb1292b6bfba20aefee",
+        "blobSha": "a5c815ba9ff63254d46c809eda054787b67adc66",
+        "pixelSha256": "bac944089c24ba0d82a7370633a5a6243a79ff5d81d707a09446d17ef3856ea7"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          960
+        ],
+        "mode": "RGB",
+        "bytes": 231042,
+        "sha256": "50dea3cd05d9bd00352dab85d672a14d0b6b793e40baadb1292b6bfba20aefee",
+        "blobSha": "a5c815ba9ff63254d46c809eda054787b67adc66",
+        "pixelSha256": "bac944089c24ba0d82a7370633a5a6243a79ff5d81d707a09446d17ef3856ea7"
+      }
+    }
+  ],
+  "totals": {
+    "uploaded": 13,
+    "active": 10,
+    "pending": 3,
+    "webpTranscoded": 3,
+    "jpegTailCleaned": 1,
+    "jpegBytesPreserved": 9
+  }
+}

@@ -16,12 +16,14 @@ function source(file) {
 // 只读取逐项明确审核过的用户上传及获授权店家实拍映射，不根据文件名或图像存在自动恢复。
 function reviewedRecommendationMappings() {
   const mappings = new Map();
-  for (const file of [
+  const uploadedReviews = [
     'data/core/tourism_kiki_kitasenju_review_20261217.json',
     'data/core/tourism_lush_coffee_review_20261218.json',
     'data/core/tourism_lessentielle_image_intake_20261218.json',
-  ]) {
-    const review = JSON.parse(source(file));
+  ].map(file => JSON.parse(source(file)));
+  const batch = JSON.parse(source('data/audits/tourism-kitasenju-uploaded-image-intake-20261219.json'));
+  uploadedReviews.push(...batch.records);
+  for (const review of uploadedReviews) {
     for (const m of review.uploadedImageIntake.activeMappings) {
       const key = JSON.stringify([review.name, m.item]);
       assert.ok(!mappings.has(key), key + ' 图片映射重复');
@@ -1624,4 +1626,102 @@ test('商家四语营业时间只保留主时段，隐藏最后点单与括号�
     const html=renderShop({name:'Test',tags:['food'],hours},lang);
     assert.match(html,/18:00～/); assert.doesNotMatch(html,/23:30|未確認|未确认|unconfirmed|미확인/);
   }
+});
+
+
+test('北千住新上传13图：原件归档、实际JPEG、逐项映射、四语渲染与待核照片隔离', () => {
+  const batch = JSON.parse(source('data/audits/tourism-kitasenju-uploaded-image-intake-20261219.json'));
+  const data = JSON.parse(source('data/core/tourism_data.json'));
+  const files = require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  const absolute = file => path.resolve(__dirname, '..', file);
+  const readBytes = file => fs.readFileSync(absolute(file));
+  const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+  const gitBlob = bytes => createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+  const checkBytes = (file, metadata, isJpeg) => {
+    const bytes = readBytes(file);
+    assert.equal(digest(bytes), metadata.sha256, file);
+    assert.equal(gitBlob(bytes), metadata.blobSha, file);
+    if (metadata.bytes !== undefined) assert.equal(bytes.length, metadata.bytes, file);
+    if (isJpeg) {
+      assert.equal(bytes.subarray(0,2).toString('hex'),'ffd8',file);
+      assert.equal(bytes.subarray(-2).toString('hex'),'ffd9',file);
+    }
+    return bytes;
+  };
+  const originals = new Map();
+  assert.equal(batch.originals.length, 13);
+  for (const m of batch.originals) {
+    const file = path.basename(m.uploadPath);
+    assert.ok(!originals.has(file), file);
+    originals.set(file,m);
+    assert.ok(!fs.existsSync(absolute(m.uploadPath)), '禁止发布原始相机文件: '+m.uploadPath);
+    assert.ok(m.archivePath.startsWith('docs/audits/retired-tourism/uploaded-image-intake-20261219/original/'));
+    const bytes = checkBytes(m.archivePath, m.original, false);
+    assert.ok(!files.has(m.archivePath), '归档原图不得在 Pages 发布');
+    if (m.operation === 'webp_to_jpeg_quality95') {
+      assert.equal(bytes.subarray(0,4).toString(),'RIFF');
+      assert.equal(bytes.subarray(8,12).toString(),'WEBP');
+      assert.notEqual(m.original.blobSha,m.normalized.blobSha);
+    } else if (m.operation === 'remove_trailing_lf_after_jpeg_eoi') {
+      assert.equal(bytes.subarray(-3).toString('hex'),'ffd90a');
+      assert.equal(m.original.bytes-1,m.normalized.bytes);
+      assert.equal(m.original.pixelSha256,m.normalized.pixelSha256);
+    } else {
+      assert.equal(m.operation,'byte_preserving_extension');
+      assert.equal(m.original.blobSha,m.normalized.blobSha);
+      assert.equal(m.original.sha256,m.normalized.sha256);
+    }
+    assert.deepEqual(m.original.dimensions,m.normalized.dimensions);
+  }
+  const expected = [
+    ['路地裏 久九',['IMG_5789.jpeg','IMG_5791.jpeg']],
+    ['北千住fuji',['IMG_5792.webp','IMG_5793.webp','IMG_5794.webp']],
+    ['osteria YOSHI',['IMG_5795.jpeg','IMG_5796.jpeg','IMG_5797.jpeg','IMG_5798.jpeg']],
+    ['TAMBOURIN CURRY＆BAR',['IMG_5799.jpeg']]
+  ];
+  const processed = new Set();
+  const mappings = reviewedRecommendationMappings();
+  assert.deepEqual(batch.records.map(r=>[r.name,r.uploadedImageIntake.activeMappings.map(m=>m.originalFile)]),expected);
+  for (const review of batch.records) {
+    const spot = data.spots.find(s=>s.name===review.name);
+    assert.deepEqual(spot, review.after);
+    const restoredBefore = structuredClone(review.after);
+    for (const item of restoredBefore.menu) delete item.img;
+    assert.deepEqual(restoredBefore,review.before,'仅修改推荐商品图片');
+    const entries = review.uploadedImageIntake.activeMappings;
+    for (const m of entries) {
+      assert.ok(!processed.has(m.originalFile)); processed.add(m.originalFile);
+      const original = originals.get(m.originalFile);
+      assert.ok(original);
+      assert.equal(m.sha256,original.normalized.sha256);
+      assert.equal(m.blobSha,original.normalized.blobSha);
+      assert.equal(m.originalBlobSha,original.original.blobSha);
+      assert.equal(m.operation,original.operation);
+      const file = m.img.replace(/^\.\.\//,'');
+      const bytes = checkBytes(file, original.normalized, true);
+      if (m.operation === 'remove_trailing_lf_after_jpeg_eoi') {
+        assert.deepEqual(bytes,readBytes(original.archivePath).subarray(0,-1));
+      }
+      assert.ok(files.has(file),'现役图应发布');
+      assert.equal(mappings.get(JSON.stringify([review.name,m.item])).img,m.img);
+    }
+    for (const lang of ['ja','zh','en','ko']) {
+      const html=renderShop(spot,lang);
+      assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,entries.length);
+      for (const m of entries) assert.ok(html.includes(m.img),lang+' '+m.item);
+    }
+  }
+  assert.deepEqual(batch.pending.map(m=>m.originalFile),['IMG_5790.jpeg','IMG_5800.jpeg','IMG_5801.jpeg']);
+  for (const m of batch.pending) {
+    assert.ok(!processed.has(m.originalFile)); processed.add(m.originalFile);
+    assert.ok(m.normalizedPath.startsWith('docs/audits/retired-tourism/uploaded-image-intake-20261219/pending-jpeg/'));
+    const original = originals.get(m.originalFile);
+    assert.equal(m.sha256,original.normalized.sha256);
+    checkBytes(m.normalizedPath, original.normalized, true);
+    assert.ok(!files.has(m.normalizedPath));
+    const item = data.spots.find(s=>s.name===m.shop).menu.find(x=>x.item===m.candidate);
+    assert.ok(item && !item.img && !item.cover,'待核商品不得挂图');
+  }
+  assert.deepEqual(processed,new Set(originals.keys()));
+  assert.deepEqual(batch.totals,{uploaded:13,active:10,pending:3,webpTranscoded:3,jpegTailCleaned:1,jpegBytesPreserved:9});
 });
