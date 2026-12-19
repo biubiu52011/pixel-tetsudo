@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-19",
+  "base": "dbcf377",
+  "name": "TAMBOURIN CURRY＆BAR",
+  "scope": "午晚餐人均预算四语补齐；经用户确认授权的两款菜品代表实拍入库。",
+  "sources": [
+    {
+      "url": "https://tabelog.com/tokyo/A1324/A132402/13184684/",
+      "sourceType": "merchant_published_listing",
+      "verifiedAt": "2026-12-19",
+      "evidence": "店铺刊载予算：昼1,000～1,999円、夜2,000～2,999円。"
+    },
+    {
+      "url": "https://www.tambourin-curry.com/",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-19",
+      "evidence": "官方网站及店铺身份。"
+    },
+    {
+      "url": "https://opti.jp/takeout/list/10.html",
+      "sourceType": "historical_takeout",
+      "verifiedAt": "2026-12-19",
+      "evidence": "现有商品价格对应历史外带报价，并非已核实的当前堂食价。此次不调整未核实的价格。"
+    }
+  ],
+  "before": {
+    "fee": "ランチ 1,000円〜2,000円 / ディナー 2,000円〜3,000円",
+    "fee_i18n": {
+      "ja": "ランチ 1,000円〜2,000円 / ディナー 2,000円〜3,000円",
+      "zh": "午餐 1,000～2,000日元 / 晚餐 2,000～3,000日元",
+      "en": "Lunch ¥1,000–2,000 / Dinner ¥2,000–3,000",
+      "ko": "점심 1,000~2,000엔 / 저녁 2,000~3,000엔"
+    }
+  },
+  "after": {
+    "fee": "昼予算1,000～1,999円／夜予算2,000～2,999円",
+    "fee_i18n": {
+      "ja": "昼予算1,000～1,999円／夜予算2,000～2,999円",
+      "zh": "午餐人均1,000～1,999日元／晚餐人均2,000～2,999日元",
+      "en": "Lunch budget ¥1,000–1,999 / Dinner budget ¥2,000–2,999",
+      "ko": "점심 예산 1,000~1,999엔／저녁 예산 2,000~2,999엔"
+    }
+  },
+  "previousAudit": "data/audits/tourism-recommendation-replacement-20261219.json",
+  "thirdPartyImageIntake": {
+    "authorizationConfirmed": true,
+    "authorizationEvidence": "2026-12-19 用户确认：两张均已获授权，可入库（所列实拍公开使用及转码）",
+    "activeMappings": [
+      {
+        "name": "TAMBOURIN CURRY＆BAR",
+        "item": "チキンカレー",
+        "sourcePage": "https://ksjlunchcircle.hatenablog.jp/entry/2017/07/26/194500",
+        "sourceUrl": "https://cdn-ak.f.st-hatena.com/images/fotolife/k/ksjlunchcircle/20170726/20170726184334.jpg",
+        "identityEvidence": "到店文章明确标注チキンカレー；为日替双拼中的独立鸡肉咖喱碗，不代表全份摆盘。",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "sha256": "5227c1b675df09d4d7b58613365c6800421d3f0b06ad5a62bcae80fd03cae632",
+        "blobSha": "d8e82546c33a2de5ee1a799a75baa2b426ab6df7",
+        "byteLength": 555633,
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "author": "北千住ランチサークル",
+        "publishedDate": "2017-07-26",
+        "source": "third_party_user_authorized",
+        "index": 93,
+        "img": "../images/料理/TAMBOURIN CURRY＆BAR_93_チキンカレー.jpg",
+        "transformation": "byte-preserving JPEG, no crop or upscale",
+        "before": {
+          "item": "チキンカレー",
+          "price": "1,050円"
+        },
+        "after": {
+          "item": "チキンカレー",
+          "price": "1,050円",
+          "img": "../images/料理/TAMBOURIN CURRY＆BAR_93_チキンカレー.jpg",
+          "imageSource": "北千住ランチサークル; https://ksjlunchcircle.hatenablog.jp/entry/2017/07/26/194500"
+        }
+      },
+      {
+        "name": "TAMBOURIN CURRY＆BAR",
+        "item": "ポークカレー",
+        "sourcePage": "https://ameblo.jp/u18449/entry-12864137949.html",
+        "sourceUrl": "https://stat.ameba.jp/user_images/20240818/21/u18449/c8/57/j/o0607108015476379546.jpg",
+        "identityEvidence": "到店文章明确标注シナモンポークカレー，为具体口味代表图，不保证现役同款摆盘。",
+        "dimensions": [
+          607,
+          1080
+        ],
+        "sha256": "9162cc8f02ad932a7e4bd092d03d5ab6160385e7be57e8b50f0bc5de17c50930",
+        "blobSha": "df873af1eb0bbcae4d0be9cb523c509848d2decc",
+        "byteLength": 139206,
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "author": "ぴかりん（ぴかログ）",
+        "publishedDate": "2024-08-18",
+        "source": "third_party_user_authorized",
+        "index": 94,
+        "img": "../images/料理/TAMBOURIN CURRY＆BAR_94_ポークカレー.jpg",
+        "transformation": "byte-preserving JPEG, no crop or upscale",
+        "before": {
+          "item": "ポークカレー",
+          "price": "1,050円"
+        },
+        "after": {
+          "item": "ポークカレー",
+          "price": "1,050円",
+          "img": "../images/料理/TAMBOURIN CURRY＆BAR_94_ポークカレー.jpg",
+          "imageSource": "ぴかりん（ぴかログ）; https://ameblo.jp/u18449/entry-12864137949.html"
+        }
+      }
+    ]
+  },
+  "baselineMenuMissing": 459,
+  "remainingMenuMissing": 457
+}

@@ -127,6 +127,27 @@ function reviewedRecommendationMappings() {
   assert.equal(createHash('sha256').update(bytes).digest('hex'),m.sha256);
   assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),m.blobSha);
   mappings.set(JSON.stringify([m.name,m.item]),m);
+  const tamb=JSON.parse(source('data/audits/tourism-tambourin-budget-20261219.json'));
+  assert.equal(tamb.thirdPartyImageIntake.authorizationConfirmed,true);
+  const candidates=JSON.parse(source(tamb.previousAudit)).candidates.filter(m=>m.name===tamb.name);
+  assert.deepEqual(tamb.thirdPartyImageIntake.activeMappings.map(m=>[m.item,m.index]),[['チキンカレー',93],['ポークカレー',94]]);
+  for (const m of tamb.thirdPartyImageIntake.activeMappings) {
+    const original=candidates.find(c=>c.item===m.item);
+    assert.equal(m.name,'TAMBOURIN CURRY＆BAR');
+    assert.equal(m.source,'third_party_user_authorized');
+    assert.equal(m.rightsStatus,'public_use_confirmed_by_user');
+    for(const k of ['sourcePage','sourceUrl','sha256','blobSha','byteLength']) assert.equal(m[k],original[k]);
+    assert.equal(m.img,'../images/料理/'+m.name+'_'+m.index+'_'+m.item+'.jpg');
+    const b=fs.readFileSync(path.resolve(__dirname,'..',m.img.slice(3)));
+    assert.equal(b.length,m.byteLength);
+    assert.equal(b.subarray(0,2).toString('hex'),'ffd8');
+    assert.equal(b.subarray(-2).toString('hex'),'ffd9');
+    assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
+    const key=JSON.stringify([m.name,m.item]);
+    assert.ok(!mappings.has(key));
+    mappings.set(key,m);
+  }
   return mappings;
 }
 function execute(file, sandbox) {
@@ -1782,6 +1803,16 @@ test('北千住新上传13图：原件归档、实际JPEG、逐项映射、四�
       assert.deepEqual(expectedAfter.menu[idx],photo.before);
       expectedAfter.menu[idx]=photo.after;
     }
+    if (review.name === 'TAMBOURIN CURRY＆BAR') {
+      const budget=JSON.parse(source('data/audits/tourism-tambourin-budget-20261219.json'));
+      assert.deepEqual({fee:expectedAfter.fee,fee_i18n:expectedAfter.fee_i18n},budget.before);
+      Object.assign(expectedAfter,budget.after);
+      for(const photo of budget.thirdPartyImageIntake.activeMappings){
+        const idx=expectedAfter.menu.findIndex(m=>m.item===photo.item);
+        assert.deepEqual(expectedAfter.menu[idx],photo.before);
+        expectedAfter.menu[idx]=photo.after;
+      }
+    }
     assert.deepEqual(spot, expectedAfter);
     const restoredBefore = structuredClone(review.after);
     for (const item of restoredBefore.menu) delete item.img;
@@ -1805,7 +1836,7 @@ test('北千住新上传13图：原件归档、实际JPEG、逐项映射、四�
     }
     for (const lang of ['ja','zh','en','ko']) {
       const html=renderShop(spot,lang);
-      assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,entries.length+(review.name==='路地裏 久九'?1:0));
+      assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,entries.length+(review.name==='路地裏 久九'?1:review.name==='TAMBOURIN CURRY＆BAR'?2:0));
       for (const m of entries) assert.ok(html.includes(m.img),lang+' '+m.item);
     }
   }
@@ -1824,7 +1855,7 @@ test('北千住新上传13图：原件归档、实际JPEG、逐项映射、四�
     checkBytes(relocation.archivePath, original.normalized, true);
     assert.ok(!files.has(m.normalizedPath) && !files.has(relocation.archivePath));
     const item = data.spots.find(s=>s.name===m.shop).menu.find(x=>x.item===m.candidate);
-    if(m.shop==='路地裏 久九'&&m.candidate==='タコと里芋のやわらか煮') assert.equal(item.img,mappings.get(JSON.stringify([m.shop,m.candidate])).img);
+    if((m.shop==='路地裏 久九'&&m.candidate==='タコと里芋のやわらか煮')||(m.shop==='TAMBOURIN CURRY＆BAR'&&['チキンカレー','ポークカレー'].includes(m.candidate))) assert.equal(item.img,mappings.get(JSON.stringify([m.shop,m.candidate])).img);
     else assert.ok(item && !item.img && !item.cover,'待核商品不得挂图');
   }
   assert.deepEqual(processed,new Set(originals.keys()));
@@ -1947,7 +1978,7 @@ test('错配及待核商品旧图隔离，按原Blob保留且新候选未获许�
     assert.equal(b.length,m.byteLength);
     assert.ok(!files.has(m.old)&&!files.has(m.archivePath));
     const item=spots.find(s=>s.name===m.name).menu.find(i=>i.item===m.item);
-    if(m.name==='路地裏 久九'&&m.item==='タコと里芋のやわらか煮') assert.equal(item.img,reviewedRecommendationMappings().get(JSON.stringify([m.name,m.item])).img);
+    if((m.name==='路地裏 久九'&&m.item==='タコと里芋のやわらか煮')||(m.name==='TAMBOURIN CURRY＆BAR'&&['チキンカレー','ポークカレー'].includes(m.item))) assert.equal(item.img,reviewedRecommendationMappings().get(JSON.stringify([m.name,m.item])).img);
     else assert.ok(item&&!item.img&&!item.cover,m.name+' '+m.item);
   }
   assert.equal(review.archived.filter(m=>m.status==='identity_mismatch').length,4);
@@ -1960,7 +1991,8 @@ test('错配及待核商品旧图隔离，按原Blob保留且新候选未获许�
     assert.match(m.sourceUrl,/^https:\/\//);
     assert.ok(m.identityEvidence&&m.sha256&&m.blobSha);
     const item=spots.find(s=>s.name===m.name).menu.find(i=>i.item===m.item);
-    assert.ok(item&&!item.img&&!item.cover);
+    if(m.name==='TAMBOURIN CURRY＆BAR'&&['チキンカレー','ポークカレー'].includes(m.item)) assert.equal(item.img,reviewedRecommendationMappings().get(JSON.stringify([m.name,m.item])).img);
+    else assert.ok(item&&!item.img&&!item.cover);
   }
 });
 
@@ -1981,7 +2013,7 @@ test('续查证据须区分商品身份、使用许可，未匹配规格或许�
     assert.match(m.blobSha,/^[a-f0-9]{40}$/);
     assert.ok(m.sourcePage&&m.sourceUrl&&m.identityEvidence);
     const item=spots.find(s=>s.name===m.name).menu.find(i=>i.item===m.item);
-    if(m.name==='路地裏 久九'&&m.item==='タコと里芋のやわらか煮') assert.equal(item.img,reviewedRecommendationMappings().get(key(m)).img);
+    if((m.name==='路地裏 久九'&&m.item==='タコと里芋のやわらか煮')||(m.name==='TAMBOURIN CURRY＆BAR'&&['チキンカレー','ポークカレー'].includes(m.item))) assert.equal(item.img,reviewedRecommendationMappings().get(key(m)).img);
     else assert.ok(item&&!item.img&&!item.cover,key(m));
   }
   for(const m of follow.unresolved){
@@ -2028,7 +2060,10 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
   const kuku=JSON.parse(source('data/audits/tourism-rojiura-kuku-budget-20261219.json'));
   assert.equal(kuku.baselineMenuMissing,audits[1].remainingMenuMissing);
   assert.equal(kuku.remainingMenuMissing,kuku.baselineMenuMissing-kuku.thirdPartyImageIntake.activeMappings.length);
-  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,kuku.remainingMenuMissing);
+  const tamb=JSON.parse(source('data/audits/tourism-tambourin-budget-20261219.json'));
+  assert.equal(tamb.baselineMenuMissing,kuku.remainingMenuMissing);
+  assert.equal(tamb.remainingMenuMissing,tamb.baselineMenuMissing-tamb.thirdPartyImageIntake.activeMappings.length);
+  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,tamb.remainingMenuMissing);
 });
 
 
@@ -2069,5 +2104,20 @@ test('路地裏 久九午晚人均预算、官网同名商品价格及四语详�
     assert.ok(html.includes(audit.thirdPartyImageIntake.activeMappings[0].img),lang);
     assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,3);
     assert.doesNotMatch(html,/tabelog\.com|rojiurakuku\.sakura\.ne\.jp/);
+  }
+});
+
+test('TAMBOURIN CURRY＆BAR 午晚人均预算与授权菜品实拍四语渲染',()=>{
+  const audit=JSON.parse(source('data/audits/tourism-tambourin-budget-20261219.json'));
+  const spot=JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name===audit.name);
+  assert.deepEqual({fee:spot.fee,fee_i18n:spot.fee_i18n},audit.after);
+  assert.equal(spot.fee,'昼予算1,000～1,999円／夜予算2,000～2,999円');
+  for(const [lang,lunch,dinner] of [['ja','ランチ','ディナー'],['zh','午餐','晚餐'],['en','Lunch','Dinner'],['ko','점심','저녁']]){
+    const html=renderShop(spot,lang);
+    assert.ok(html.includes(lunch+' ¥1,000～1,999'),lang);
+    assert.ok(html.includes(dinner+' ¥2,000～2,999'),lang);
+    for(const m of audit.thirdPartyImageIntake.activeMappings) assert.ok(html.includes(m.img),lang+' '+m.item);
+    assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,3);
+    assert.doesNotMatch(html,/tabelog\.com|hatenablog\.jp|ameblo\.jp/);
   }
 });
