@@ -252,6 +252,30 @@ function reviewedRecommendationMappings() {
     const key=JSON.stringify([m.name,m.item]);
     assert.ok(!mappings.has(key));mappings.set(key,m);
   }
+  const vietmart=JSON.parse(source('data/audits/tourism-vietmart-review-20261220.json'));
+  assert.equal(vietmart.thirdPartyImageIntake.authorizationConfirmed,true);
+  const vietmaps=vietmart.thirdPartyImageIntake.activeMappings;
+  assert.deepEqual(vietmaps.map(m=>[m.item,m.index]),[['焼き鴨',90],['バインクオン',91],['バインチュン',92],['チェー（温・冷）',93],['ネムチュア',94]]);
+  assert.equal(new Set(vietmaps.map(m=>m.originalSha256)).size,5);
+  for(const m of vietmaps){
+    assert.equal(m.name,'Viet Shop（ベトショップ）');
+    assert.equal(m.source,'third_party_user_authorized');
+    assert.equal(m.rightsStatus,'public_use_confirmed_by_user');
+    assert.equal(m.sourcePage,'https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/');
+    assert.equal(m.sourcePage,m.before.sourceUrl);
+    assert.match(m.sourceUrl,/^https:\/\/tblg\.k-img\.com\/restaurant\/images\/Rvw\/361933\/640x640_rect_[a-f0-9]+\.jpg$/);
+    assert.deepEqual(m.dimensions,[640,480]);
+    assert.deepEqual(m.originalDimensions,m.dimensions);
+    assert.equal(m.originalSha256,m.sha256);
+    assert.equal(m.img,'../images/料理/'+m.name+'_'+m.index+'_'+m.item+'.jpg');
+    const b=fs.readFileSync(path.resolve(__dirname,'..',m.img.slice(3)));
+    assert.equal(b.length,m.byteLength);
+    assert.equal(b.subarray(0,2).toString('hex'),'ffd8');
+    assert.equal(b.subarray(-2).toString('hex'),'ffd9');
+    assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
+    const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
+  }
   return mappings;
 }
 function execute(file, sandbox) {
@@ -568,7 +592,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   // AREUM 专项 after 仅保存内容变更，不含图片；新增图片由严格授权映射另计。
   const areumContentReview = JSON.parse(source('data/audits/tourism-areum-bagel-image-intake-20261218.json'));
   assert.ok(areumContentReview.after.menu.every(m=>!m.img&&!m.cover));
-  const reviewedRecords = [...reconciliation.records,...subsequentReviews,areumContentReview,JSON.parse(source('data/audits/tourism-yoshokudo-review-20261219.json')),JSON.parse(source('data/audits/tourism-umetsuba-review-20261219.json')),JSON.parse(source('data/audits/tourism-nagami-review-20261220.json')),JSON.parse(source('data/audits/tourism-wakafuji-review-20261220.json'))];
+  const reviewedRecords = [...reconciliation.records,...subsequentReviews,areumContentReview,JSON.parse(source('data/audits/tourism-yoshokudo-review-20261219.json')),JSON.parse(source('data/audits/tourism-umetsuba-review-20261219.json')),JSON.parse(source('data/audits/tourism-nagami-review-20261220.json')),JSON.parse(source('data/audits/tourism-wakafuji-review-20261220.json')),JSON.parse(source('data/audits/tourism-vietmart-review-20261220.json'))];
   const prior=countMedia(reviewedRecords.map(r=>r.before));
   const next=countMedia(reviewedRecords.map(r=>r.after));
   assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image - withdrawal.totals.items + restored.size - formatReview.removed.length,
@@ -1395,8 +1419,8 @@ test('Pia Cuore uses the shared shop template and dated menu names without histo
 });
 
 
-test('Viet Shop legacy route retains current VIET MART localized identity without stale fee or hero', () => {
-  const spot = JSON.parse(source('data/core/tourism_data.json')).spots.find(s => s.name === 'Viet Shop（ベトショップ）');
+test('Viet Shop 历史审核保留旧路由且不恢复旧价格和封面', () => {
+  const spot = JSON.parse(source('data/audits/tourism-vietmart-review-20261220.json')).before;
   const sandbox = {window:{}};
   execute('js/tourism-type.js', sandbox);
   assert.equal(sandbox.window.TourismType.getSpotType(spot), 'shop');
@@ -2191,7 +2215,11 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
   const wakafuji=JSON.parse(source('data/audits/tourism-wakafuji-review-20261220.json'));
   assert.equal(wakafuji.baselineMenuMissing,nagami.remainingMenuMissing);
   assert.equal(wakafuji.remainingMenuMissing,wakafuji.baselineMenuMissing+wakafuji.addedMenuItems-wakafuji.thirdPartyImageIntake.activeMappings.length);
-  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,wakafuji.remainingMenuMissing);
+  const vietmart=JSON.parse(source('data/audits/tourism-vietmart-review-20261220.json'));
+  assert.equal(vietmart.baselineMenuMissing,wakafuji.remainingMenuMissing);
+  assert.equal(vietmart.remainingMenuMissing,vietmart.baselineMenuMissing+vietmart.addedMenuItems-vietmart.thirdPartyImageIntake.activeMappings.length);
+  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,vietmart.remainingMenuMissing);
+  assert.equal(spots.filter(s=>!s.image).length,vietmart.remainingCoverMissing);
 });
 
 
@@ -2374,6 +2402,49 @@ test('和歌藤六款授权推荐及四语显示，参考人均与历史单品�
     assert.ok(html.includes(({ja:'平均予算',zh:'人均消费',en:'Average spend per person',ko:'1인당 평균 비용'})[lang]),lang);
     assert.doesNotMatch(html,/dp-dish-price|adachikanko\.net|tabelog\.com/);
     for(const [i,m] of spot.menu.entries()){
+      assert.ok(html.includes(m.img),lang);
+      assert.ok(html.includes(spot.menu_i18n[i][lang]),lang);
+    }
+  }
+});
+
+
+test('VIET MART 五款推荐、当前门头实拍及四语参考预算',()=>{
+  const audit=JSON.parse(source('data/audits/tourism-vietmart-review-20261220.json'));
+  const spot=JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name===audit.name),cover=audit.coverImageIntake;
+  const expected=structuredClone(audit.after);
+  for(const m of audit.thirdPartyImageIntake.activeMappings){
+    const idx=expected.menu.findIndex(item=>item.item===m.item);
+    assert.deepEqual(expected.menu[idx],m.before);
+    expected.menu[idx]=m.after;assert.ok(!m.after.price);
+  }
+  expected.image=cover.imageReference;expected.imageSource=cover.imageSource;
+  assert.deepEqual(spot,expected);
+  assert.equal(spot.name,audit.before.name);
+  assert.deepEqual(spot.coord,audit.before.coord);
+  assert.equal(spot.address,audit.before.address);
+  assert.equal(audit.authorization.confirmedBy,'user');
+  assert.equal(cover.rightsStatus,'public_use_confirmed_by_user');
+  const file=fs.readFileSync(path.resolve(__dirname,'..',cover.targetPath));
+  assert.equal(file.length,cover.byteLength);
+  assert.equal(createHash('sha256').update(file).digest('hex'),cover.sha256);
+  assert.equal(createHash('sha1').update('blob '+file.length+'\0').update(file).digest('hex'),cover.blobSha);
+  for(const old of cover.historicalImages){
+    assert.notEqual(spot.image,'../'+old.path);
+    assert.equal(createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'..',old.path))).digest('hex'),old.sha256);
+  }
+  const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  assert.ok(files.has(cover.targetPath));
+  assert.ok(!files.has('data/audits/tourism-vietmart-review-20261220.json'));
+  assert.ok(spot.menu.every(m=>m.sourceType==='secondary'&&!m.price&&m.img));
+  for(const lang of ['ja','zh','en','ko']){
+    const html=renderShop({...spot,hours:spot.hours_i18n[lang],desc:spot.desc_i18n[lang]},lang);
+    assert.match(html,/class="dp-hero-img"/);
+    assert.ok(html.includes('¥2,000～2,999'),lang);
+    assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,5);
+    assert.doesNotMatch(html,/dp-dish-price|tabelog\.com/);
+    for(const [i,m] of spot.menu.entries()){
+      assert.ok(files.has(m.img.slice(3)));
       assert.ok(html.includes(m.img),lang);
       assert.ok(html.includes(spot.menu_i18n[i][lang]),lang);
     }

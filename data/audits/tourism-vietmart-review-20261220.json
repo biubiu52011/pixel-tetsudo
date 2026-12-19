@@ -1,0 +1,416 @@
+{
+  "date": "2026-12-20",
+  "base": "1f49dfdec1323f89734b28df1d15df3b81010401",
+  "name": "Viet Shop（ベトショップ）",
+  "scope": "当前VIET MART四语介绍、刊载人均预算、五类推荐与六张授权实拍，保留旧路由键、坐标、地址。",
+  "sources": [
+    {
+      "url": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+      "sourceType": "secondary_visitor_review_and_listing",
+      "evidence": "2025-05到店记录及五类食品实拍、2026-05更新小时与地址；午晚刊载预算均2000–2999日元，评论样本1条，非店家固定价格；历史单品价格不作为现价。"
+    },
+    {
+      "url": "https://www.city.shinjuku.lg.jp/content/000452833.pdf#page=958",
+      "sourceType": "municipal_license_list",
+      "evidence": "2026-04-03许可名单记载Viet Mart Takadanobaba及TOY-BOX现址；不作为菜单或价格证据。"
+    },
+    {
+      "url": "https://dishnote.com/en/restaurants/720080",
+      "sourceType": "secondary_listing",
+      "evidence": "同址、午晚预算2000～2999、周一休及11:00～20:00；可能引用同一目录，不视为独立统计。"
+    }
+  ],
+  "before": {
+    "name": "Viet Shop（ベトショップ）",
+    "coord": [
+      35.71319,
+      139.702958
+    ],
+    "dist": "高田馬場駅から徒歩約2分",
+    "desc": "高田馬場駅近くのベトナム食材・惣菜の持ち帰り店。旧称ベトショップ（VIET SHOP）と同じ住所・公式SNSが掲載されており、現在の掲載名はVIET MART（ベトマート）。2025年の店舗投稿の転載には肉やきくらげ入りのバインクオン（蒸し米粉ロール）やテト向けの料理の案内がある。現在の品ぞろえ・価格は店舗に確認したい。",
+    "tags": [
+      "all",
+      "food",
+      "shopping"
+    ],
+    "hours": "11:00～20:00／月曜定休（掲載情報・要確認）",
+    "name_i18n": {
+      "ja": "VIET MART（ベトマート）",
+      "zh": "VIET MART（越南食品店）",
+      "en": "VIET MART",
+      "ko": "VIET MART(베트마트)"
+    },
+    "desc_i18n": {
+      "ja": "高田馬場駅近くのベトナム食材・惣菜の持ち帰り店。旧称ベトショップ（VIET SHOP）と同じ住所・公式SNSが掲載されており、現在の掲載名はVIET MART（ベトマート）。2025年の店舗投稿の転載には肉やきくらげ入りのバインクオン（蒸し米粉ロール）やテト向けの料理の案内がある。現在の品ぞろえ・価格は店舗に確認したい。",
+      "zh": "高田马场站附近的越南食品及熟食外带店。新旧店铺目录使用相同地址与官方社交账号，现用店名为VIET MART（原Viet Shop）。2025年转载的店方帖子曾介绍肉馅木耳越式蒸米卷（bánh cuốn）及越南春节食品。当前商品、供应及价格请向店方确认。",
+      "en": "A Vietnamese grocery and takeaway food shop near Takadanobaba Station. The current VIET MART listing shares its address and social account with the former VIET SHOP listing. Reproduced merchant posts from 2025 describe steamed rice rolls with meat and wood ear mushrooms and Tet holiday foods. Confirm current stock, availability and prices with the shop.",
+      "ko": "다카다노바바역 근처의 베트남 식료품 및 포장 음식 판매점. 이전 명칭 VIET SHOP과 현재 VIET MART의 주소와 공식 SNS가 일치한다. 2025년 매장 게시물의 재게시 자료에는 고기와 목이버섯을 넣은 반꾸온(쌀피 찜 롤), 베트남 설 음식이 소개되어 있다. 현재 상품과 가격은 매장에 확인할 것."
+    },
+    "hours_i18n": {
+      "ja": "11:00～20:00／月曜定休（掲載情報・要確認）",
+      "zh": "11:00–20:00／周一休（目录信息，需确认）",
+      "en": "11:00–20:00; closed Mondays (listed hours, confirm)",
+      "ko": "11:00~20:00／월요일 휴무(공개 정보, 확인 필요)"
+    },
+    "address": "東京都新宿区高田馬場4-9-2 高田馬場TOYBOXビル",
+    "tourismType": "shop"
+  },
+  "after": {
+    "name": "Viet Shop（ベトショップ）",
+    "coord": [
+      35.71319,
+      139.702958
+    ],
+    "dist": "高田馬場駅から徒歩約2分",
+    "desc": "高田馬場駅近くのベトナム食材・惣菜の持ち帰り専門店。旧称はVIET SHOP。焼き鴨や米粉の蒸しロール（バインクオン）、チェーなど、ベトナムの家庭料理や菓子を取り扱う。テト（ベトナムの旧正月）の時期にはバインチュンなどの季節料理も登場する。惣菜は事前に電話で予約すると受け取りがスムーズ。",
+    "tags": [
+      "all",
+      "food",
+      "shopping"
+    ],
+    "hours": "11:00～20:00／月曜定休",
+    "name_i18n": {
+      "ja": "VIET MART（ベトマート）",
+      "zh": "VIET MART（越南食品店）",
+      "en": "VIET MART",
+      "ko": "VIET MART(베트마트)"
+    },
+    "desc_i18n": {
+      "ja": "高田馬場駅近くのベトナム食材・惣菜の持ち帰り専門店。旧称はVIET SHOP。焼き鴨や米粉の蒸しロール（バインクオン）、チェーなど、ベトナムの家庭料理や菓子を取り扱う。テト（ベトナムの旧正月）の時期にはバインチュンなどの季節料理も登場する。惣菜は事前に電話で予約すると受け取りがスムーズ。",
+      "zh": "高田马场站附近的越南食品及熟食外带店，原名VIET SHOP。店内有越式烤鸭、蒸米卷（Bánh Cuốn）、越南甜品Chè等家常料理与点心。越南春节期间还会供应方粽等节庆食品。熟食可提前电话预约，方便取餐。",
+      "en": "A Vietnamese grocery and takeaway deli near Takadanobaba Station, formerly known as VIET SHOP. It offers Vietnamese home-style dishes and sweets such as grilled duck, steamed rice rolls (bánh cuốn) and chè. Seasonal foods such as bánh chưng appear around Tết, the Vietnamese Lunar New Year. Phone orders in advance make pickup easier.",
+      "ko": "다카다노바바역 근처의 베트남 식료품 및 포장 음식 전문점으로 이전 명칭은 VIET SHOP이다. 오리구이, 쌀피 찜 롤(반꾸온), 베트남 디저트 쩨 등 가정식과 간식을 판매한다. 베트남 설인 뗏 기간에는 반쯩 등 계절 음식도 등장한다. 조리 음식은 전화로 미리 주문하면 편리하게 받을 수 있다."
+    },
+    "hours_i18n": {
+      "ja": "11:00～20:00／月曜定休",
+      "zh": "11:00～20:00／周一休息",
+      "en": "11:00–20:00; closed Mondays",
+      "ko": "11:00~20:00／월요일 휴무"
+    },
+    "address": "東京都新宿区高田馬場4-9-2 高田馬場TOYBOXビル",
+    "tourismType": "shop",
+    "fee": "平均予算2,000～2,999円",
+    "fee_i18n": {
+      "ja": "平均予算2,000～2,999円",
+      "zh": "人均预算2,000～2,999日元",
+      "en": "Average budget ¥2,000–2,999",
+      "ko": "1인 평균 예산 2,000~2,999엔"
+    },
+    "menu": [
+      {
+        "item": "焼き鴨",
+        "sourceType": "secondary",
+        "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+        "verifiedAt": "2026-12-20"
+      },
+      {
+        "item": "バインクオン",
+        "sourceType": "secondary",
+        "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+        "verifiedAt": "2026-12-20"
+      },
+      {
+        "item": "バインチュン",
+        "sourceType": "secondary",
+        "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+        "verifiedAt": "2026-12-20"
+      },
+      {
+        "item": "チェー（温・冷）",
+        "sourceType": "secondary",
+        "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+        "verifiedAt": "2026-12-20"
+      },
+      {
+        "item": "ネムチュア",
+        "sourceType": "secondary",
+        "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+        "verifiedAt": "2026-12-20"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "焼き鴨",
+        "zh": "越式烤鸭",
+        "en": "Grilled duck (Vịt Nướng)",
+        "ko": "베트남식 오리구이"
+      },
+      {
+        "ja": "バインクオン",
+        "zh": "越式蒸米卷（Bánh Cuốn）",
+        "en": "Steamed rice rolls (Bánh Cuốn)",
+        "ko": "반꾸온 (쌀피 찜 롤)"
+      },
+      {
+        "ja": "バインチュン",
+        "zh": "越南方粽（Bánh Chưng）",
+        "en": "Square sticky rice cake (Bánh Chưng)",
+        "ko": "반쯩 (베트남 설 찹쌀떡)"
+      },
+      {
+        "ja": "チェー（温・冷）",
+        "zh": "越南甜品Chè（冷热）",
+        "en": "Chè (warm or cold)",
+        "ko": "쩨 (온·냉 디저트)"
+      },
+      {
+        "ja": "ネムチュア",
+        "zh": "越南发酵猪肉肠（Nem Chua）",
+        "en": "Fermented pork sausage (Nem Chua)",
+        "ko": "넴쭈아 (발효 돼지고기 소시지)"
+      }
+    ]
+  },
+  "authorization": {
+    "confirmedBy": "user",
+    "scope": "指定食べログ照片六张公开使用及裁切入库",
+    "confirmation": "确认拥有授权，可全部入库"
+  },
+  "coverImageIntake": {
+    "targetPath": "images/観光地/Viet Shop（ベトショップ）.jpeg",
+    "imageReference": "../images/観光地/Viet Shop（ベトショップ）.jpeg",
+    "sourcePage": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+    "sourceUrl": "https://tblg.k-img.com/restaurant/images/Rvw/361932/640x640_rect_e1e72ba86e3e2fd518693847ef2e021e.jpg",
+    "author": "おじょさん(Ojyo)（食べログ）",
+    "identity": "现店入口及红色VIETMART店招，住宅街门口。",
+    "dimensions": [
+      640,
+      480
+    ],
+    "transformation": "来源刊载640×480 JPEG字节不变；用.jpeg保留旧的未核实.jpg。",
+    "historicalImages": [
+      {
+        "path": "images/観光地/Viet Shop（ベトショップ）.jpg",
+        "byteLength": 90758,
+        "sha256": "d68b6dbef622da3101ec39650e0d3b1b2a5f99791acc2f1f423a5718bb7393f8",
+        "blobSha": "989ca924854727664feefeb3db95cafa5ac7fc2f"
+      }
+    ],
+    "byteLength": 85425,
+    "sha256": "179f1a995a1b995a8ebd392ebf3b7409f6b55b1e48b8dd4cd7c5dfe1c44d8545",
+    "blobSha": "c0b09d96e9fcc2403c8be512ab5b0817ed87baed",
+    "rightsStatus": "public_use_confirmed_by_user",
+    "imageSource": "おじょさん(Ojyo)（食べログ）; https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/; public website use confirmed by user (2026-12-20)."
+  },
+  "thirdPartyImageIntake": {
+    "authorizationConfirmed": true,
+    "authorizationEvidence": "用户确认六张指定实拍公开使用及裁切入库。",
+    "activeMappings": [
+      {
+        "name": "Viet Shop（ベトショップ）",
+        "item": "焼き鴨",
+        "index": 90,
+        "img": "../images/料理/Viet Shop（ベトショップ）_90_焼き鴨.jpg",
+        "sourcePage": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+        "sourceUrl": "https://tblg.k-img.com/restaurant/images/Rvw/361933/640x640_rect_fbc83630edb3845ad1d6baa1acd308d8.jpg",
+        "author": "おじょさん(Ojyo)（食べログ）",
+        "visitDate": "2025-05",
+        "identityEvidence": "竹篮中的切块烤鸭，原图标注半份。",
+        "historicalPrice": "half 1750/full 3500円",
+        "originalDimensions": [
+          640,
+          480
+        ],
+        "dimensions": [
+          640,
+          480
+        ],
+        "originalSha256": "6380051a63b701a16b2afcdccc4a79003f7aca3f8ebfceb6ff873393f7ef7235",
+        "byteLength": 106972,
+        "sha256": "6380051a63b701a16b2afcdccc4a79003f7aca3f8ebfceb6ff873393f7ef7235",
+        "blobSha": "0aefa709b75ce9c56ef23cb0dc38ec65723bd0ac",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载640×480 JPEG原字节，不裁切、不放大。",
+        "before": {
+          "item": "焼き鴨",
+          "sourceType": "secondary",
+          "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+          "verifiedAt": "2026-12-20"
+        },
+        "after": {
+          "item": "焼き鴨",
+          "sourceType": "secondary",
+          "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+          "verifiedAt": "2026-12-20",
+          "img": "../images/料理/Viet Shop（ベトショップ）_90_焼き鴨.jpg",
+          "imageSource": "おじょさん(Ojyo)（食べログ）; https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/"
+        }
+      },
+      {
+        "name": "Viet Shop（ベトショップ）",
+        "item": "バインクオン",
+        "index": 91,
+        "img": "../images/料理/Viet Shop（ベトショップ）_91_バインクオン.jpg",
+        "sourcePage": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+        "sourceUrl": "https://tblg.k-img.com/restaurant/images/Rvw/361933/640x640_rect_3e156f4ca47b5723c3f9c0f406638060.jpg",
+        "author": "おじょさん(Ojyo)（食べログ）",
+        "visitDate": "2025-05",
+        "identityEvidence": "原报道到家后盛盘的蒸米卷，非店内摆盘。",
+        "historicalPrice": "500g 850円",
+        "originalDimensions": [
+          640,
+          480
+        ],
+        "dimensions": [
+          640,
+          480
+        ],
+        "originalSha256": "2902d0a59aaa35fa9e9b17e43fdeccfd93c8a49d9acf64d61a1da142b8cd4adf",
+        "byteLength": 76928,
+        "sha256": "2902d0a59aaa35fa9e9b17e43fdeccfd93c8a49d9acf64d61a1da142b8cd4adf",
+        "blobSha": "479b17fd3d3b9c9dc92e4774bf45dae4feef6089",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载640×480 JPEG原字节，不裁切、不放大。",
+        "before": {
+          "item": "バインクオン",
+          "sourceType": "secondary",
+          "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+          "verifiedAt": "2026-12-20"
+        },
+        "after": {
+          "item": "バインクオン",
+          "sourceType": "secondary",
+          "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+          "verifiedAt": "2026-12-20",
+          "img": "../images/料理/Viet Shop（ベトショップ）_91_バインクオン.jpg",
+          "imageSource": "おじょさん(Ojyo)（食べログ）; https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/"
+        }
+      },
+      {
+        "name": "Viet Shop（ベトショップ）",
+        "item": "バインチュン",
+        "index": 92,
+        "img": "../images/料理/Viet Shop（ベトショップ）_92_バインチュン.jpg",
+        "sourcePage": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+        "sourceUrl": "https://tblg.k-img.com/restaurant/images/Rvw/361933/640x640_rect_7b38ca395b60dc0269239cbc63e265f6.jpg",
+        "author": "おじょさん(Ojyo)（食べログ）",
+        "visitDate": "2025-05",
+        "identityEvidence": "拆开叶包，可见糯米和馅料，原文春节食品。",
+        "historicalPrice": "1000円",
+        "originalDimensions": [
+          640,
+          480
+        ],
+        "dimensions": [
+          640,
+          480
+        ],
+        "originalSha256": "72eaabc3eec01dacc7ccc5005ce016a1e0fddb4e6b58437c23e17677dadcda77",
+        "byteLength": 92247,
+        "sha256": "72eaabc3eec01dacc7ccc5005ce016a1e0fddb4e6b58437c23e17677dadcda77",
+        "blobSha": "8af27fed9a59a39407979e792d12225a5913e0a1",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载640×480 JPEG原字节，不裁切、不放大。",
+        "before": {
+          "item": "バインチュン",
+          "sourceType": "secondary",
+          "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+          "verifiedAt": "2026-12-20"
+        },
+        "after": {
+          "item": "バインチュン",
+          "sourceType": "secondary",
+          "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+          "verifiedAt": "2026-12-20",
+          "img": "../images/料理/Viet Shop（ベトショップ）_92_バインチュン.jpg",
+          "imageSource": "おじょさん(Ojyo)（食べログ）; https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/"
+        }
+      },
+      {
+        "name": "Viet Shop（ベトショップ）",
+        "item": "チェー（温・冷）",
+        "index": 93,
+        "img": "../images/料理/Viet Shop（ベトショップ）_93_チェー（温・冷）.jpg",
+        "sourcePage": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+        "sourceUrl": "https://tblg.k-img.com/restaurant/images/Rvw/361933/640x640_rect_22de8c08de2587d7b61db83e90fa3d66.jpg",
+        "author": "おじょさん(Ojyo)（食べログ）",
+        "visitDate": "2025-05",
+        "identityEvidence": "原报道冷热Chè两种包装合照，作为类别推荐不区分单款。",
+        "historicalPrice": "各500円",
+        "originalDimensions": [
+          640,
+          480
+        ],
+        "dimensions": [
+          640,
+          480
+        ],
+        "originalSha256": "10b0faf3e5accb14c0a0915ebee919c9d12eaef225cae88fa903590e59b8fd91",
+        "byteLength": 90492,
+        "sha256": "10b0faf3e5accb14c0a0915ebee919c9d12eaef225cae88fa903590e59b8fd91",
+        "blobSha": "2462d8eb540b83a87ba2a5387c1ed345141d8adc",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载640×480 JPEG原字节，不裁切、不放大。",
+        "before": {
+          "item": "チェー（温・冷）",
+          "sourceType": "secondary",
+          "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+          "verifiedAt": "2026-12-20"
+        },
+        "after": {
+          "item": "チェー（温・冷）",
+          "sourceType": "secondary",
+          "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+          "verifiedAt": "2026-12-20",
+          "img": "../images/料理/Viet Shop（ベトショップ）_93_チェー（温・冷）.jpg",
+          "imageSource": "おじょさん(Ojyo)（食べログ）; https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/"
+        }
+      },
+      {
+        "name": "Viet Shop（ベトショップ）",
+        "item": "ネムチュア",
+        "index": 94,
+        "img": "../images/料理/Viet Shop（ベトショップ）_94_ネムチュア.jpg",
+        "sourcePage": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+        "sourceUrl": "https://tblg.k-img.com/restaurant/images/Rvw/361933/640x640_rect_de31720784d91d308988dbdb948a7685.jpg",
+        "author": "おじょさん(Ojyo)（食べログ）",
+        "visitDate": "2025-05",
+        "identityEvidence": "原报道标注Nem Chua，独立包装实拍。",
+        "historicalPrice": null,
+        "originalDimensions": [
+          640,
+          480
+        ],
+        "dimensions": [
+          640,
+          480
+        ],
+        "originalSha256": "999eee79086e6dc82472477eb7158036a758f8da5a7138fdd26a50b93853810e",
+        "byteLength": 92078,
+        "sha256": "999eee79086e6dc82472477eb7158036a758f8da5a7138fdd26a50b93853810e",
+        "blobSha": "97400dc19e3e5fe510e09853814e322350bfa6ba",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载640×480 JPEG原字节，不裁切、不放大。",
+        "before": {
+          "item": "ネムチュア",
+          "sourceType": "secondary",
+          "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+          "verifiedAt": "2026-12-20"
+        },
+        "after": {
+          "item": "ネムチュア",
+          "sourceType": "secondary",
+          "sourceUrl": "https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/",
+          "verifiedAt": "2026-12-20",
+          "img": "../images/料理/Viet Shop（ベトショップ）_94_ネムチュア.jpg",
+          "imageSource": "おじょさん(Ojyo)（食べログ）; https://tabelog.com/tokyo/A1305/A130503/13322712/dtlrvwlst/B528832856/"
+        }
+      }
+    ]
+  },
+  "baselineMenuMissing": 448,
+  "addedMenuItems": 5,
+  "remainingMenuMissing": 448,
+  "baselineCoverMissing": 5,
+  "remainingCoverMissing": 4
+}
