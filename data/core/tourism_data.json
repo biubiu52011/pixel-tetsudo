@@ -46561,22 +46561,22 @@
         {
           "item": "みたらし団子",
           "price": "110円",
-          "imageStatus": "removed"
+          "img": "../images/料理/御菓子司 たから家_90_みたらし団子.jpg"
         },
         {
           "item": "きんつば",
           "price": "150円",
-          "imageStatus": "removed"
+          "img": "../images/料理/御菓子司 たから家_91_きんつば.jpg"
         },
         {
           "item": "どら焼き",
           "price": "160円",
-          "imageStatus": "removed"
+          "img": "../images/料理/御菓子司 たから家_92_どら焼き.jpg"
         },
         {
           "item": "千住小町",
           "price": "210円",
-          "imageStatus": "removed"
+          "img": "../images/料理/御菓子司 たから家_93_千住小町.jpg"
         }
       ],
       "menu_i18n": [
@@ -49407,7 +49407,8 @@
         },
         {
           "item": "ドバイチョコ",
-          "price": "750円"
+          "price": "750円",
+          "img": "../images/料理/AREUM BAGEL 北千住店_100_ドバイチョコ.jpg"
         },
         {
           "item": "塩チョコ",

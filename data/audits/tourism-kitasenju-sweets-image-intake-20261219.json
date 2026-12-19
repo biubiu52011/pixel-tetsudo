@@ -1,0 +1,743 @@
+{
+  "date": "2026-12-19",
+  "base": "b508c90ccedb65a5bb162a849fdfdcb3e282c32b",
+  "sourceCommits": [
+    "56013d24334d41cf50c44ea023f93b9eee3c642c"
+  ],
+  "scope": "北千住新增5张用户上传商品照片，仅处理格式、原件归档及逐项图片映射；不变更价格或店铺事实。",
+  "licenseStatus": "用户本次上传并要求处理；第三方原始拍摄者及许可未独立核实，非店家官方授权图。",
+  "records": [
+    {
+      "name": "AREUM BAGEL 北千住店",
+      "before": {
+        "name": "AREUM BAGEL 北千住店",
+        "coord": [
+          35.74967,
+          139.80241
+        ],
+        "dist": "北千住駅西口から徒歩約3分",
+        "desc": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+        "tags": [
+          "all",
+          "food",
+          "shop",
+          "bakery"
+        ],
+        "image": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+        "hours": "11:00〜19:00\n売り切れ次第終了",
+        "fee": "ベーグル 380円〜",
+        "name_i18n": {
+          "ja": "AREUM BAGEL 北千住店",
+          "zh": "AREUM BAGEL 北千住店",
+          "en": "Areum Bagel Kitasenju",
+          "ko": "아름 베이글 기타센주"
+        },
+        "desc_i18n": {
+          "ja": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+          "zh": "由韩国人气烘焙咖啡店\"Bakery Ten\"监制的贝果专门店。2025年春天1号店开业后迅速成为话题，正接连开设多家分店，人气高涨。最大的特色是以独自反复改良的制法做出的弹牙松软口感。高含水量的面团水煮后烘烤，沉甸甸的重量和尺寸吃得很满足。越嚼越能感受到小麦丰富的香气和风味。每天早上在店内现烤的贝果，从原味到甜点系、奶酪咸点系共11种。当天售完即止，中午过后就有售罄的日子，排队是必然的。",
+          "en": "A bagel specialist produced by the popular Korean bakery cafe \"Bakery Ten.\" The first shop opened in spring 2025 and became a sensation overnight; locations are multiplying in quick succession. The defining feature is the dense-yet-fluffy texture of a method refined in-house: high-hydration dough, boiled and baked, weighty and generous in size, deeply satisfying. The more you chew, the more the wheat's aroma and flavor unfold. Baked in-store every morning, the bagels run eleven kinds from plain to sweet and cheese-savory. Sold until the day's batch is gone — some days sell out by early afternoon, so be ready to queue.",
+          "ko": "한국의 인기 베이커리 카페 'Bakery Ten'이 프로듀스하는 베이글 전문점. 2025년 봄 1호점을 오픈하자 순식간에 화제가 되어 잇따라 다점포 전개 중인 인기예요. 가장 큰 특징은 독자적으로 개량을 거듭한 제법으로 완성하는 쫀득하고 폭신한 식감. 고함수 반죽을 삶아 구워 내 묵직한 무게감과 사이즈로 든든함도 충분해요. 씹을수록 밀가루의 풍부한 향과 풍미가 퍼져요. 매일 아침 매장에서 구워 내는 베이글은 플레인을 비롯해 디저트류, 치즈를 쓴 식사류까지 총 11종. 당일 판매분이 소진되면 마감하는 스타일로 오후가 지나면 완판되는 날도 있어 줄 서는 건 필수예요."
+        },
+        "hours_i18n": {
+          "ja": "11:00〜19:00\n売り切れ次第終了",
+          "zh": "11:00～19:00\n售罄即止",
+          "en": "11:00–19:00\ncloses when sold out",
+          "ko": "11:00~19:00\n매진 시 마감"
+        },
+        "fee_i18n": {
+          "ja": "ベーグル 380円〜",
+          "zh": "贝果 380日元起",
+          "en": "Bagels from ¥380",
+          "ko": "베이글 380엔~"
+        },
+        "address": "東京都足立区千住2-31",
+        "menu": [
+          {
+            "item": "プレーンベーグル",
+            "price": "380円",
+            "img": "../images/料理/AREUM BAGEL 北千住店_93_プレーンベーグル.jpg"
+          },
+          {
+            "item": "抹茶あんこ餅",
+            "price": "570円",
+            "img": "../images/料理/AREUM BAGEL 北千住店_94_抹茶あんこ餅.jpg"
+          },
+          {
+            "item": "ドバイチョコ",
+            "price": "750円"
+          },
+          {
+            "item": "塩チョコ",
+            "price": "570円",
+            "sourceType": "official",
+            "sourceUrl": "https://moltofresco.jp/areumbagel/",
+            "verifiedAt": "2026-12-18",
+            "img": "../images/料理/AREUM BAGEL 北千住店_95_塩チョコ.jpg"
+          },
+          {
+            "item": "さつま芋",
+            "price": "570円",
+            "sourceType": "official",
+            "sourceUrl": "https://moltofresco.jp/areumbagel/",
+            "verifiedAt": "2026-12-18",
+            "img": "../images/料理/AREUM BAGEL 北千住店_96_さつま芋.jpg"
+          },
+          {
+            "item": "明太チーズ",
+            "price": "690円",
+            "sourceType": "official",
+            "sourceUrl": "https://moltofresco.jp/areumbagel/",
+            "verifiedAt": "2026-12-18",
+            "img": "../images/料理/AREUM BAGEL 北千住店_97_明太チーズ.jpg"
+          },
+          {
+            "item": "トリプルチーズ",
+            "price": "590円",
+            "sourceType": "official",
+            "sourceUrl": "https://moltofresco.jp/areumbagel/",
+            "verifiedAt": "2026-12-18",
+            "img": "../images/料理/AREUM BAGEL 北千住店_98_トリプルチーズ.jpg"
+          },
+          {
+            "item": "ペパロニチーズ",
+            "price": "590円",
+            "sourceType": "official",
+            "sourceUrl": "https://moltofresco.jp/areumbagel/",
+            "verifiedAt": "2026-12-18",
+            "img": "../images/料理/AREUM BAGEL 北千住店_99_ペパロニチーズ.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "プレーンベーグル",
+            "zh": "原味贝果",
+            "en": "Plain bagel",
+            "ko": "플레인 베이글"
+          },
+          {
+            "ja": "抹茶あんこ餅",
+            "zh": "抹茶红豆麻薯贝果",
+            "en": "Matcha anko mochi bagel",
+            "ko": "말차 앙코 모찌 베이글"
+          },
+          {
+            "ja": "ドバイチョコ",
+            "zh": "迪拜巧克力贝果",
+            "en": "Dubai chocolate bagel",
+            "ko": "두바이 초콜릿 베이글"
+          },
+          {
+            "ja": "塩チョコ",
+            "zh": "盐巧克力贝果",
+            "en": "Salted chocolate bagel",
+            "ko": "소금 초콜릿 베이글"
+          },
+          {
+            "ja": "さつま芋",
+            "zh": "红薯贝果",
+            "en": "Sweet potato bagel",
+            "ko": "고구마 베이글"
+          },
+          {
+            "ja": "明太チーズ",
+            "zh": "明太子芝士贝果",
+            "en": "Mentaiko cheese bagel",
+            "ko": "명란 치즈 베이글"
+          },
+          {
+            "ja": "トリプルチーズ",
+            "zh": "三重芝士贝果",
+            "en": "Triple cheese bagel",
+            "ko": "트리플 치즈 베이글"
+          },
+          {
+            "ja": "ペパロニチーズ",
+            "zh": "意式辣肠芝士贝果",
+            "en": "Pepperoni cheese bagel",
+            "ko": "페퍼로니 치즈 베이글"
+          }
+        ]
+      },
+      "uploadedImageIntake": {
+        "activeMappings": [
+          {
+            "item": "ドバイチョコ",
+            "img": "../images/料理/AREUM BAGEL 北千住店_100_ドバイチョコ.jpg",
+            "source": "user_upload",
+            "sha256": "492c0e82a90ed3b33de47bd2ccee18753736e69e38468620a7b365c7fc4fce35",
+            "blobSha": "b7ef7f78d96a5bc6fb85841a8233a0300ab3eaa2",
+            "originalFile": "IMG_5802.jpeg",
+            "originalBlobSha": "b7ef7f78d96a5bc6fb85841a8233a0300ab3eaa2",
+            "operation": "byte_preserving_extension",
+            "dimensions": [
+              480,
+              640
+            ],
+            "evidence": "商品外形与品牌迪拜巧克力贝果公开图及菜单对应；本次新上传与历史保留的91号图不是同一照片。身份旁证：https://tabizine.jp/article/690447/"
+          }
+        ]
+      },
+      "after": {
+        "name": "AREUM BAGEL 北千住店",
+        "coord": [
+          35.74967,
+          139.80241
+        ],
+        "dist": "北千住駅西口から徒歩約3分",
+        "desc": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+        "tags": [
+          "all",
+          "food",
+          "shop",
+          "bakery"
+        ],
+        "image": "../images/観光地/AREUM BAGEL 北千住店.jpg",
+        "hours": "11:00〜19:00\n売り切れ次第終了",
+        "fee": "ベーグル 380円〜",
+        "name_i18n": {
+          "ja": "AREUM BAGEL 北千住店",
+          "zh": "AREUM BAGEL 北千住店",
+          "en": "Areum Bagel Kitasenju",
+          "ko": "아름 베이글 기타센주"
+        },
+        "desc_i18n": {
+          "ja": "韓国の人気ベーカリーカフェ「Bakery Ten（ベーカリーテン）」がプロデュースするベーグル専門店。2025年春に1号店をオープンするとまたたく間に話題となり、次々と多店舗展開中の人気ぶりです。最大の特徴は独自に改良を重ねた製法で仕上げるむっちり、ふわふわの食感。高加水の生地を茹でて焼き上げ、ずっしりとした重みとサイズ感で食べ応えも十分。噛むほどに小麦の豊かな香りと風味が広がります。 毎朝、店内で焼き上げるベーグルはプレーンをはじめ、スイーツ系、チーズを使った食事系など全11種。当日の販売分がなくなり次第終了というスタイルで、お昼過ぎには完売する日もあるため、行列必至です。",
+          "zh": "由韩国人气烘焙咖啡店\"Bakery Ten\"监制的贝果专门店。2025年春天1号店开业后迅速成为话题，正接连开设多家分店，人气高涨。最大的特色是以独自反复改良的制法做出的弹牙松软口感。高含水量的面团水煮后烘烤，沉甸甸的重量和尺寸吃得很满足。越嚼越能感受到小麦丰富的香气和风味。每天早上在店内现烤的贝果，从原味到甜点系、奶酪咸点系共11种。当天售完即止，中午过后就有售罄的日子，排队是必然的。",
+          "en": "A bagel specialist produced by the popular Korean bakery cafe \"Bakery Ten.\" The first shop opened in spring 2025 and became a sensation overnight; locations are multiplying in quick succession. The defining feature is the dense-yet-fluffy texture of a method refined in-house: high-hydration dough, boiled and baked, weighty and generous in size, deeply satisfying. The more you chew, the more the wheat's aroma and flavor unfold. Baked in-store every morning, the bagels run eleven kinds from plain to sweet and cheese-savory. Sold until the day's batch is gone — some days sell out by early afternoon, so be ready to queue.",
+          "ko": "한국의 인기 베이커리 카페 'Bakery Ten'이 프로듀스하는 베이글 전문점. 2025년 봄 1호점을 오픈하자 순식간에 화제가 되어 잇따라 다점포 전개 중인 인기예요. 가장 큰 특징은 독자적으로 개량을 거듭한 제법으로 완성하는 쫀득하고 폭신한 식감. 고함수 반죽을 삶아 구워 내 묵직한 무게감과 사이즈로 든든함도 충분해요. 씹을수록 밀가루의 풍부한 향과 풍미가 퍼져요. 매일 아침 매장에서 구워 내는 베이글은 플레인을 비롯해 디저트류, 치즈를 쓴 식사류까지 총 11종. 당일 판매분이 소진되면 마감하는 스타일로 오후가 지나면 완판되는 날도 있어 줄 서는 건 필수예요."
+        },
+        "hours_i18n": {
+          "ja": "11:00〜19:00\n売り切れ次第終了",
+          "zh": "11:00～19:00\n售罄即止",
+          "en": "11:00–19:00\ncloses when sold out",
+          "ko": "11:00~19:00\n매진 시 마감"
+        },
+        "fee_i18n": {
+          "ja": "ベーグル 380円〜",
+          "zh": "贝果 380日元起",
+          "en": "Bagels from ¥380",
+          "ko": "베이글 380엔~"
+        },
+        "address": "東京都足立区千住2-31",
+        "menu": [
+          {
+            "item": "プレーンベーグル",
+            "price": "380円",
+            "img": "../images/料理/AREUM BAGEL 北千住店_93_プレーンベーグル.jpg"
+          },
+          {
+            "item": "抹茶あんこ餅",
+            "price": "570円",
+            "img": "../images/料理/AREUM BAGEL 北千住店_94_抹茶あんこ餅.jpg"
+          },
+          {
+            "item": "ドバイチョコ",
+            "price": "750円",
+            "img": "../images/料理/AREUM BAGEL 北千住店_100_ドバイチョコ.jpg"
+          },
+          {
+            "item": "塩チョコ",
+            "price": "570円",
+            "sourceType": "official",
+            "sourceUrl": "https://moltofresco.jp/areumbagel/",
+            "verifiedAt": "2026-12-18",
+            "img": "../images/料理/AREUM BAGEL 北千住店_95_塩チョコ.jpg"
+          },
+          {
+            "item": "さつま芋",
+            "price": "570円",
+            "sourceType": "official",
+            "sourceUrl": "https://moltofresco.jp/areumbagel/",
+            "verifiedAt": "2026-12-18",
+            "img": "../images/料理/AREUM BAGEL 北千住店_96_さつま芋.jpg"
+          },
+          {
+            "item": "明太チーズ",
+            "price": "690円",
+            "sourceType": "official",
+            "sourceUrl": "https://moltofresco.jp/areumbagel/",
+            "verifiedAt": "2026-12-18",
+            "img": "../images/料理/AREUM BAGEL 北千住店_97_明太チーズ.jpg"
+          },
+          {
+            "item": "トリプルチーズ",
+            "price": "590円",
+            "sourceType": "official",
+            "sourceUrl": "https://moltofresco.jp/areumbagel/",
+            "verifiedAt": "2026-12-18",
+            "img": "../images/料理/AREUM BAGEL 北千住店_98_トリプルチーズ.jpg"
+          },
+          {
+            "item": "ペパロニチーズ",
+            "price": "590円",
+            "sourceType": "official",
+            "sourceUrl": "https://moltofresco.jp/areumbagel/",
+            "verifiedAt": "2026-12-18",
+            "img": "../images/料理/AREUM BAGEL 北千住店_99_ペパロニチーズ.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "プレーンベーグル",
+            "zh": "原味贝果",
+            "en": "Plain bagel",
+            "ko": "플레인 베이글"
+          },
+          {
+            "ja": "抹茶あんこ餅",
+            "zh": "抹茶红豆麻薯贝果",
+            "en": "Matcha anko mochi bagel",
+            "ko": "말차 앙코 모찌 베이글"
+          },
+          {
+            "ja": "ドバイチョコ",
+            "zh": "迪拜巧克力贝果",
+            "en": "Dubai chocolate bagel",
+            "ko": "두바이 초콜릿 베이글"
+          },
+          {
+            "ja": "塩チョコ",
+            "zh": "盐巧克力贝果",
+            "en": "Salted chocolate bagel",
+            "ko": "소금 초콜릿 베이글"
+          },
+          {
+            "ja": "さつま芋",
+            "zh": "红薯贝果",
+            "en": "Sweet potato bagel",
+            "ko": "고구마 베이글"
+          },
+          {
+            "ja": "明太チーズ",
+            "zh": "明太子芝士贝果",
+            "en": "Mentaiko cheese bagel",
+            "ko": "명란 치즈 베이글"
+          },
+          {
+            "ja": "トリプルチーズ",
+            "zh": "三重芝士贝果",
+            "en": "Triple cheese bagel",
+            "ko": "트리플 치즈 베이글"
+          },
+          {
+            "ja": "ペパロニチーズ",
+            "zh": "意式辣肠芝士贝果",
+            "en": "Pepperoni cheese bagel",
+            "ko": "페퍼로니 치즈 베이글"
+          }
+        ]
+      }
+    },
+    {
+      "name": "御菓子司 たから家",
+      "before": {
+        "name": "御菓子司 たから家",
+        "coord": [
+          35.75246,
+          139.80359
+        ],
+        "dist": "北千住駅から徒歩約5分",
+        "desc": "千住宿の旧街道沿いにある1955年創業の和菓子店。米俵をかたどった最中や栗を使った菓子、季節の練り切りなどを扱う。2025年の観光協会案内では持ち帰り専門で、予約も可能とされている。",
+        "tags": [
+          "all",
+          "food",
+          "sweets",
+          "local_specialty",
+          "shop"
+        ],
+        "image": "../images/観光地/御菓子司 たから家.jpg",
+        "bestTime": "贈り物選びの時間",
+        "hours": "10:00〜17:30（木曜・月2回水曜休、2025年案内）",
+        "fee": "和菓子 110円〜",
+        "name_i18n": {
+          "ja": "御菓子司 たから家",
+          "zh": "御果子司 宝家",
+          "en": "Takaraya",
+          "ko": "타카라야"
+        },
+        "desc_i18n": {
+          "ja": "千住宿の旧街道沿いにある1955年創業の和菓子店。米俵をかたどった最中や栗を使った菓子、季節の練り切りなどを扱う。2025年の観光協会案内では持ち帰り専門で、予約も可能とされている。",
+          "zh": "创立于1955年、位于千住宿旧街道沿线的和果子店。特色包括米俵造型最中、栗子点心和季节练切。2025年观光协会资料列为外带店，可预约。",
+          "en": "Established in 1955 along the old Senju post-town road, this confectionery offers rice-bale-shaped monaka, chestnut sweets and seasonal nerikiri. The 2025 tourism association guide lists takeaway service and advance orders.",
+          "ko": "1955년 창업한 센주 옛 가도변의 화과자점. 쌀가마니 모양 모나카, 밤 과자와 계절 네리키리를 취급한다. 2025년 관광협회 안내에는 포장 판매와 예약이 가능하다고 나와 있다."
+        },
+        "hours_i18n": {
+          "ja": "10:00〜17:30（木曜・月2回水曜休、2025年案内）",
+          "zh": "10:00～17:30（周四及每月两次周三休息，2025年资料）",
+          "en": "10:00–17:30 (closed Thursdays and two Wednesdays a month; 2025 guide)",
+          "ko": "10:00~17:30(목요일 및 월 2회 수요일 휴무, 2025년 안내)"
+        },
+        "fee_i18n": {
+          "ja": "和菓子 110円〜",
+          "zh": "日式点心 110日元起",
+          "en": "Japanese sweets from ¥110",
+          "ko": "일본 과자 110엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "贈り物選びの時間",
+          "zh": "挑选伴手礼时",
+          "en": "When choosing a gift",
+          "ko": "답례품 고를 때"
+        },
+        "address": "東京都足立区千住4-19-13",
+        "menu": [
+          {
+            "item": "みたらし団子",
+            "price": "110円",
+            "imageStatus": "removed"
+          },
+          {
+            "item": "きんつば",
+            "price": "150円",
+            "imageStatus": "removed"
+          },
+          {
+            "item": "どら焼き",
+            "price": "160円",
+            "imageStatus": "removed"
+          },
+          {
+            "item": "千住小町",
+            "price": "210円",
+            "imageStatus": "removed"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "みたらし団子",
+            "zh": "御手洗团子",
+            "en": "Mitarashi dango",
+            "ko": "미타라시 당고"
+          },
+          {
+            "ja": "きんつば",
+            "zh": "金锷烧",
+            "en": "Kintsuba",
+            "ko": "킨츠바"
+          },
+          {
+            "ja": "どら焼き",
+            "zh": "铜锣烧",
+            "en": "Dorayaki",
+            "ko": "도라야키"
+          },
+          {
+            "ja": "千住小町",
+            "zh": "千住小町（豆沙点心）",
+            "en": "Senju Komachi (bean sweet)",
+            "ko": "센주 코마치(팥소 과자)"
+          }
+        ]
+      },
+      "uploadedImageIntake": {
+        "activeMappings": [
+          {
+            "item": "みたらし団子",
+            "img": "../images/料理/御菓子司 たから家_90_みたらし団子.jpg",
+            "source": "user_upload",
+            "sha256": "3ddfd287c77d3d5718031416046fa15a2d5eac338fc12f0ffd3c846705feca9e",
+            "blobSha": "db2d34cb33643c5761de9145076d864eb6def932",
+            "originalFile": "IMG_5803.jpeg",
+            "originalBlobSha": "db2d34cb33643c5761de9145076d864eb6def932",
+            "operation": "byte_preserving_extension",
+            "dimensions": [
+              320,
+              320
+            ],
+            "evidence": "照片为串装烤制酱油甜团子，与店家现有菜名匹配。 店家身份及商品旁证：https://san-tatsu.jp/spots/155309/；不据此确认照片许可。"
+          },
+          {
+            "item": "きんつば",
+            "img": "../images/料理/御菓子司 たから家_91_きんつば.jpg",
+            "source": "user_upload",
+            "sha256": "4dbea9df9dc56fa85ce0e7012af30469990f87013e92e78f768711775a0803be",
+            "blobSha": "14fa9a5813d9222538edda4090a9ec4db3146903",
+            "originalFile": "IMG_5804.jpeg",
+            "originalBlobSha": "14fa9a5813d9222538edda4090a9ec4db3146903",
+            "operation": "byte_preserving_extension",
+            "dimensions": [
+              320,
+              320
+            ],
+            "evidence": "照片为四方形红豆馅煎制金锷，与店家现有菜名匹配。 店家身份及商品旁证：https://san-tatsu.jp/spots/155309/；不据此确认照片许可。"
+          },
+          {
+            "item": "どら焼き",
+            "img": "../images/料理/御菓子司 たから家_92_どら焼き.jpg",
+            "source": "user_upload",
+            "sha256": "e89fa934cbc8f3fdfe8d7cd401d9c7efa99310e5269800314c22f836a0d146b4",
+            "blobSha": "722fc884f919b1522928118547c590a57738533c",
+            "originalFile": "IMG_5806.jpeg",
+            "originalBlobSha": "722fc884f919b1522928118547c590a57738533c",
+            "operation": "byte_preserving_extension",
+            "dimensions": [
+              640,
+              480
+            ],
+            "evidence": "包装标记どら焼，与店家现有菜名匹配。 店家身份及商品旁证：https://san-tatsu.jp/spots/155309/；不据此确认照片许可。"
+          },
+          {
+            "item": "千住小町",
+            "img": "../images/料理/御菓子司 たから家_93_千住小町.jpg",
+            "source": "user_upload",
+            "sha256": "fc20d369b6df18c6063cdd36c83e3cff595864243ab423928e2099939a63f7d6",
+            "blobSha": "7d53a3b58ac7780dc429c9eef097c598b2a85150",
+            "originalFile": "IMG_5805.jpeg",
+            "originalBlobSha": "7d53a3b58ac7780dc429c9eef097c598b2a85150",
+            "operation": "byte_preserving_extension",
+            "dimensions": [
+              1280,
+              960
+            ],
+            "evidence": "包装清楚标明千住小町，与店家现有菜名匹配。 店家身份及商品旁证：https://san-tatsu.jp/spots/155309/；不据此确认照片许可。"
+          }
+        ]
+      },
+      "after": {
+        "name": "御菓子司 たから家",
+        "coord": [
+          35.75246,
+          139.80359
+        ],
+        "dist": "北千住駅から徒歩約5分",
+        "desc": "千住宿の旧街道沿いにある1955年創業の和菓子店。米俵をかたどった最中や栗を使った菓子、季節の練り切りなどを扱う。2025年の観光協会案内では持ち帰り専門で、予約も可能とされている。",
+        "tags": [
+          "all",
+          "food",
+          "sweets",
+          "local_specialty",
+          "shop"
+        ],
+        "image": "../images/観光地/御菓子司 たから家.jpg",
+        "bestTime": "贈り物選びの時間",
+        "hours": "10:00〜17:30（木曜・月2回水曜休、2025年案内）",
+        "fee": "和菓子 110円〜",
+        "name_i18n": {
+          "ja": "御菓子司 たから家",
+          "zh": "御果子司 宝家",
+          "en": "Takaraya",
+          "ko": "타카라야"
+        },
+        "desc_i18n": {
+          "ja": "千住宿の旧街道沿いにある1955年創業の和菓子店。米俵をかたどった最中や栗を使った菓子、季節の練り切りなどを扱う。2025年の観光協会案内では持ち帰り専門で、予約も可能とされている。",
+          "zh": "创立于1955年、位于千住宿旧街道沿线的和果子店。特色包括米俵造型最中、栗子点心和季节练切。2025年观光协会资料列为外带店，可预约。",
+          "en": "Established in 1955 along the old Senju post-town road, this confectionery offers rice-bale-shaped monaka, chestnut sweets and seasonal nerikiri. The 2025 tourism association guide lists takeaway service and advance orders.",
+          "ko": "1955년 창업한 센주 옛 가도변의 화과자점. 쌀가마니 모양 모나카, 밤 과자와 계절 네리키리를 취급한다. 2025년 관광협회 안내에는 포장 판매와 예약이 가능하다고 나와 있다."
+        },
+        "hours_i18n": {
+          "ja": "10:00〜17:30（木曜・月2回水曜休、2025年案内）",
+          "zh": "10:00～17:30（周四及每月两次周三休息，2025年资料）",
+          "en": "10:00–17:30 (closed Thursdays and two Wednesdays a month; 2025 guide)",
+          "ko": "10:00~17:30(목요일 및 월 2회 수요일 휴무, 2025년 안내)"
+        },
+        "fee_i18n": {
+          "ja": "和菓子 110円〜",
+          "zh": "日式点心 110日元起",
+          "en": "Japanese sweets from ¥110",
+          "ko": "일본 과자 110엔~"
+        },
+        "bestTime_i18n": {
+          "ja": "贈り物選びの時間",
+          "zh": "挑选伴手礼时",
+          "en": "When choosing a gift",
+          "ko": "답례품 고를 때"
+        },
+        "address": "東京都足立区千住4-19-13",
+        "menu": [
+          {
+            "item": "みたらし団子",
+            "price": "110円",
+            "img": "../images/料理/御菓子司 たから家_90_みたらし団子.jpg"
+          },
+          {
+            "item": "きんつば",
+            "price": "150円",
+            "img": "../images/料理/御菓子司 たから家_91_きんつば.jpg"
+          },
+          {
+            "item": "どら焼き",
+            "price": "160円",
+            "img": "../images/料理/御菓子司 たから家_92_どら焼き.jpg"
+          },
+          {
+            "item": "千住小町",
+            "price": "210円",
+            "img": "../images/料理/御菓子司 たから家_93_千住小町.jpg"
+          }
+        ],
+        "menu_i18n": [
+          {
+            "ja": "みたらし団子",
+            "zh": "御手洗团子",
+            "en": "Mitarashi dango",
+            "ko": "미타라시 당고"
+          },
+          {
+            "ja": "きんつば",
+            "zh": "金锷烧",
+            "en": "Kintsuba",
+            "ko": "킨츠바"
+          },
+          {
+            "ja": "どら焼き",
+            "zh": "铜锣烧",
+            "en": "Dorayaki",
+            "ko": "도라야키"
+          },
+          {
+            "ja": "千住小町",
+            "zh": "千住小町（豆沙点心）",
+            "en": "Senju Komachi (bean sweet)",
+            "ko": "센주 코마치(팥소 과자)"
+          }
+        ]
+      }
+    }
+  ],
+  "originals": [
+    {
+      "uploadPath": "images/料理/IMG_5802.jpeg",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219-sweets/original/IMG_5802.jpeg",
+      "original": {
+        "format": "JPEG",
+        "dimensions": [
+          480,
+          640
+        ],
+        "bytes": 40023,
+        "sha256": "492c0e82a90ed3b33de47bd2ccee18753736e69e38468620a7b365c7fc4fce35",
+        "blobSha": "b7ef7f78d96a5bc6fb85841a8233a0300ab3eaa2",
+        "pixelSha256": "d122bbe2970764b5909040c485e5b89185bc46e22789d0a6533c5a5a2dfc9119"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          480,
+          640
+        ],
+        "bytes": 40023,
+        "sha256": "492c0e82a90ed3b33de47bd2ccee18753736e69e38468620a7b365c7fc4fce35",
+        "blobSha": "b7ef7f78d96a5bc6fb85841a8233a0300ab3eaa2",
+        "pixelSha256": "d122bbe2970764b5909040c485e5b89185bc46e22789d0a6533c5a5a2dfc9119"
+      },
+      "operation": "byte_preserving_extension"
+    },
+    {
+      "uploadPath": "images/料理/IMG_5803.jpeg",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219-sweets/original/IMG_5803.jpeg",
+      "original": {
+        "format": "JPEG",
+        "dimensions": [
+          320,
+          320
+        ],
+        "bytes": 61474,
+        "sha256": "3ddfd287c77d3d5718031416046fa15a2d5eac338fc12f0ffd3c846705feca9e",
+        "blobSha": "db2d34cb33643c5761de9145076d864eb6def932",
+        "pixelSha256": "3f3b0c42f0239426004fb79e887ec769b8182b53f008890de0e4a8781ec7e010"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          320,
+          320
+        ],
+        "bytes": 61474,
+        "sha256": "3ddfd287c77d3d5718031416046fa15a2d5eac338fc12f0ffd3c846705feca9e",
+        "blobSha": "db2d34cb33643c5761de9145076d864eb6def932",
+        "pixelSha256": "3f3b0c42f0239426004fb79e887ec769b8182b53f008890de0e4a8781ec7e010"
+      },
+      "operation": "byte_preserving_extension"
+    },
+    {
+      "uploadPath": "images/料理/IMG_5804.jpeg",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219-sweets/original/IMG_5804.jpeg",
+      "original": {
+        "format": "JPEG",
+        "dimensions": [
+          320,
+          320
+        ],
+        "bytes": 47416,
+        "sha256": "4dbea9df9dc56fa85ce0e7012af30469990f87013e92e78f768711775a0803be",
+        "blobSha": "14fa9a5813d9222538edda4090a9ec4db3146903",
+        "pixelSha256": "ddf8682dede01162091446e4c5a1b083e5e1d983754b5d9d6b4130d02a36f3a6"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          320,
+          320
+        ],
+        "bytes": 47416,
+        "sha256": "4dbea9df9dc56fa85ce0e7012af30469990f87013e92e78f768711775a0803be",
+        "blobSha": "14fa9a5813d9222538edda4090a9ec4db3146903",
+        "pixelSha256": "ddf8682dede01162091446e4c5a1b083e5e1d983754b5d9d6b4130d02a36f3a6"
+      },
+      "operation": "byte_preserving_extension"
+    },
+    {
+      "uploadPath": "images/料理/IMG_5805.jpeg",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219-sweets/original/IMG_5805.jpeg",
+      "original": {
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          960
+        ],
+        "bytes": 235820,
+        "sha256": "fc20d369b6df18c6063cdd36c83e3cff595864243ab423928e2099939a63f7d6",
+        "blobSha": "7d53a3b58ac7780dc429c9eef097c598b2a85150",
+        "pixelSha256": "68afeea403fe965f2c42e79942a1b007a8f1aea48488f3cb23ae2c8e9c92c53f"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          960
+        ],
+        "bytes": 235820,
+        "sha256": "fc20d369b6df18c6063cdd36c83e3cff595864243ab423928e2099939a63f7d6",
+        "blobSha": "7d53a3b58ac7780dc429c9eef097c598b2a85150",
+        "pixelSha256": "68afeea403fe965f2c42e79942a1b007a8f1aea48488f3cb23ae2c8e9c92c53f"
+      },
+      "operation": "byte_preserving_extension"
+    },
+    {
+      "uploadPath": "images/料理/IMG_5806.jpeg",
+      "archivePath": "docs/audits/retired-tourism/uploaded-image-intake-20261219-sweets/original/IMG_5806.jpeg",
+      "original": {
+        "format": "JPEG",
+        "dimensions": [
+          640,
+          480
+        ],
+        "bytes": 70683,
+        "sha256": "e89fa934cbc8f3fdfe8d7cd401d9c7efa99310e5269800314c22f836a0d146b4",
+        "blobSha": "722fc884f919b1522928118547c590a57738533c",
+        "pixelSha256": "0e18ecbd54fe04f1568cea7b755093e3ac2ce16f36fc5e29ac1cd0740e43be4a"
+      },
+      "normalized": {
+        "format": "JPEG",
+        "dimensions": [
+          640,
+          480
+        ],
+        "bytes": 70683,
+        "sha256": "e89fa934cbc8f3fdfe8d7cd401d9c7efa99310e5269800314c22f836a0d146b4",
+        "blobSha": "722fc884f919b1522928118547c590a57738533c",
+        "pixelSha256": "0e18ecbd54fe04f1568cea7b755093e3ac2ce16f36fc5e29ac1cd0740e43be4a"
+      },
+      "operation": "byte_preserving_extension"
+    }
+  ],
+  "pending": [],
+  "totals": {
+    "uploaded": 5,
+    "active": 5,
+    "pending": 0,
+    "webpTranscoded": 0,
+    "jpegTailCleaned": 0,
+    "jpegBytesPreserved": 5
+  }
+}

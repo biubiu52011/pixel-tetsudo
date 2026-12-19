@@ -23,6 +23,7 @@ function reviewedRecommendationMappings() {
   ].map(file => JSON.parse(source(file)));
   const batch = JSON.parse(source('data/audits/tourism-kitasenju-uploaded-image-intake-20261219.json'));
   uploadedReviews.push(...batch.records);
+  uploadedReviews.push(...JSON.parse(source('data/audits/tourism-kitasenju-sweets-image-intake-20261219.json')).records);
   for (const review of uploadedReviews) {
     for (const m of review.uploadedImageIntake.activeMappings) {
       const key = JSON.stringify([review.name, m.item]);
@@ -266,6 +267,9 @@ test('recommendations and practical visit notes are separate and generated snaps
   let textOnlyProductCount = 0;
   const removedIllustrations = new Set(['みたらし団子','きんつば','どら焼き','千住小町']);
   let removedIllustrationCount = 0;
+  let replacedRemovedIllustrationCount = 0;
+  const sweetsBatch = JSON.parse(source('data/audits/tourism-kitasenju-sweets-image-intake-20261219.json'));
+  const sweetsBefore = sweetsBatch.records.find(r=>r.name==='御菓子司 たから家').before;
   let sourceBackedCount = 0;
   const withdrawal = JSON.parse(source('data/core/tourism_food_media_withdrawal_20261217.json'));
   const formatReview = JSON.parse(source('data/core/tourism_recommendation_format_20261218.json'));
@@ -331,6 +335,12 @@ test('recommendations and practical visit notes are separate and generated snaps
             textOnlyProductCount++;
           }
         } else if (item.img) {
+          if (spot.name===sweetsBefore.name && removedIllustrations.has(item.item)) {
+            assert.ok(allowedPhoto && removedIllustrations.delete(item.item));
+            assert.equal(sweetsBefore.menu.find(m=>m.item===item.item).imageStatus,'removed');
+            assert.equal(item.imageStatus,undefined);
+            replacedRemovedIllustrationCount++;
+          }
           productPhotoCount++;
           const bytes = fs.readFileSync(path.resolve(__dirname, '..', mediaPath.replace(/^\.\.\//, '')));
           const digest = createHash('sha256').update(bytes).digest('hex');
@@ -378,9 +388,9 @@ test('recommendations and practical visit notes are separate and generated snaps
   const next=countMedia(reviewedRecords.map(r=>r.after));
   assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image - withdrawal.totals.items + restored.size - formatReview.removed.length,
     '历史图片基线及逐项归档变动一致');
-  assert.equal(removedIllustrationCount, 4);
+  assert.equal(removedIllustrationCount + replacedRemovedIllustrationCount, 4);
   assert.equal(removedIllustrations.size, 0);
-  assert.equal(textOnlyProductCount, 36 + next.text - prior.text + withdrawal.totals.items - restored.size + formatReview.removed.length, '无图推荐历史基线及已归档变动一致');
+  assert.equal(textOnlyProductCount, 36 + next.text - prior.text + withdrawal.totals.items - restored.size + formatReview.removed.length + replacedRemovedIllustrationCount, '无图推荐历史基线及已归档变动一致');
   assert.equal(sourceBackedCount, 99 + next.official - prior.official, '官方来源历史基线及已归档变动一致');
   assert.equal(productPhotoCount, 73 + next.photo - prior.photo - withdrawal.totals.independentImages + restored.size, '独立菜品照片历史基线及已归档变动一致');
   const migration = JSON.parse(source('data/core/tourism_content_cleanup_batch04.json'));
@@ -1071,14 +1081,20 @@ test('撤除未核验菜品照片后两店保留统一推荐列表与完整占�
   }
 });
 
- test('たから家已删除的四张示意图使用骨架且不请求旧路径', () => {
+ test('たから家四款实拍替代已删除示意图，历史占位仍可回归', () => {
   const spot=JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name==='御菓子司 たから家');
-  assert.ok(spot);
-  const html=renderShop(spot);
-  assert.equal((html.match(/class="dp-dish-placeholder"/g)||[]).length,4);
-  assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,0);
-  assert.doesNotMatch(html,/たから家_\d+_.*?\.svg|data-gallery-idx="/);
-  assert.doesNotMatch(html,/dp-menu-disclaimer|情報未確認|公式情報/);
+  const audit=JSON.parse(source('data/audits/tourism-kitasenju-sweets-image-intake-20261219.json')).records.find(r=>r.name===spot.name);
+  assert.ok(audit.before.menu.every(item=>item.imageStatus==='removed'&&!item.img));
+  const before=renderShop(audit.before);
+  assert.equal((before.match(/class="dp-dish-placeholder"/g)||[]).length,4);
+  assert.doesNotMatch(before,/たから家_\d+_.*?\.svg|data-gallery-idx="/);
+  for(const lang of ['ja','zh','en','ko']){
+    const html=renderShop(spot,lang);
+    assert.equal((html.match(/class="dp-dish-placeholder"/g)||[]).length,0);
+    assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,4);
+    assert.doesNotMatch(html,/たから家_\d+_.*?\.svg|dp-menu-disclaimer|情報未確認|公式情報/);
+    for(const m of audit.uploadedImageIntake.activeMappings)assert.ok(html.includes(m.img),lang+' '+m.item);
+  }
 });
 
 
@@ -1518,7 +1534,8 @@ test('历史餐饮撤图继续有效，仅允许明确审核的用户上传及�
         } else assert.equal(matches[0][field], undefined, r.name + ' ' + field);
       }
     }
-    const mappings = [...restored.values()].filter(m => m.name === r.name);
+    const mappings = spot.menu.map(m=>restored.get(JSON.stringify([r.name,m.item]))).filter(Boolean);
+    assert.equal(mappings.length, [...restored.values()].filter(m=>m.name===r.name).length);
     assert.ok(spot.menu.every(item => !item.cover && !item.coverRole && !item.imageDisclosure && !item.imageGeneratedAt), r.name + ' 不得恢复已撤下的餐饮图片字段');
     assert.deepEqual(spot.menu.filter(x=>x.img).map(x=>[x.item,x.img]), mappings.map(m=>[m.item,m.img]), r.name);
     if (mappings.length) {
@@ -1763,4 +1780,58 @@ test('さかづきBrewing 西口现址、四语详情及八项店家菜单回归
     for(const m of spot.menu_i18n)assert.ok(html.includes(C.escapeHtml(m[lang])),lang+' '+m[lang]);
     assert.doesNotMatch(html,/hotpepper\.jp|tabelog\.com|adachikanko\.net|2026-08-27/);
   }
+});
+
+
+test('北千住新上传五张甜品：JPEG字节不变、原件隔离及逐项映射无其他资料改动',()=>{
+  const audit=JSON.parse(source('data/audits/tourism-kitasenju-sweets-image-intake-20261219.json'));
+  const {spots}=JSON.parse(source('data/core/tourism_data.json'));
+  const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  const maps=reviewedRecommendationMappings();
+  const abs=f=>path.resolve(__dirname,'..',f);
+  assert.deepEqual(audit.totals,{uploaded:5,active:5,pending:0,webpTranscoded:0,jpegTailCleaned:0,jpegBytesPreserved:5});
+  assert.deepEqual(audit.pending,[]);
+  const expected=[
+    ['AREUM BAGEL 北千住店',[['IMG_5802.jpeg','ドバイチョコ',100]]],
+    ['御菓子司 たから家',[['IMG_5803.jpeg','みたらし団子',90],['IMG_5804.jpeg','きんつば',91],['IMG_5806.jpeg','どら焼き',92],['IMG_5805.jpeg','千住小町',93]]]
+  ];
+  assert.deepEqual(audit.records.map(r=>[r.name,r.uploadedImageIntake.activeMappings.map(m=>[m.originalFile,m.item,Number(m.img.match(/_(\d+)_/)[1])])]),expected);
+  const seen=new Set();
+  for(const r of audit.records){
+    const spot=spots.find(s=>s.name===r.name);
+    assert.deepEqual(spot,r.after);
+    const reverted=structuredClone(spot);
+    for(const m of r.uploadedImageIntake.activeMappings){
+      assert.ok(!seen.has(m.originalFile));seen.add(m.originalFile);
+      const old=r.before.menu.find(x=>x.item===m.item), item=reverted.menu.find(x=>x.item===m.item);
+      assert.equal(item.img,m.img);delete item.img;
+      assert.equal(item.imageStatus,undefined);
+      if(old.imageStatus==='removed')item.imageStatus='removed';
+      const original=audit.originals.find(x=>path.basename(x.uploadPath)===m.originalFile);
+      assert.ok(original.archivePath.startsWith('docs/audits/retired-tourism/uploaded-image-intake-20261219-sweets/original/'));
+      assert.equal(original.operation,'byte_preserving_extension');
+      assert.deepEqual(original.original,original.normalized);
+      assert.deepEqual(m.dimensions,original.original.dimensions);
+      assert.equal(m.sha256,original.original.sha256);
+      assert.equal(m.blobSha,original.original.blobSha);
+      assert.equal(m.originalBlobSha,m.blobSha);
+      const f=m.img.replace(/^\.\.\//,'');
+      const b=fs.readFileSync(abs(f)), a=fs.readFileSync(abs(original.archivePath));
+      assert.deepEqual(b,a);
+      assert.equal(b.length,original.original.bytes);
+      assert.equal(b.subarray(0,2).toString('hex'),'ffd8');assert.equal(b.subarray(-2).toString('hex'),'ffd9');
+      assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+      assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
+      assert.ok(files.has(f)&&!files.has(original.archivePath)&&!fs.existsSync(abs(original.uploadPath)));
+      assert.equal(maps.get(JSON.stringify([r.name,m.item])).img,m.img);
+    }
+    assert.deepEqual(reverted,r.before);
+    for(const lang of ['ja','zh','en','ko']){
+      const html=renderShop(spot,lang);
+      assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,spot.menu.length);
+      assert.doesNotMatch(html,/class="dp-dish-placeholder"/);
+      for(const m of r.uploadedImageIntake.activeMappings)assert.ok(html.includes(m.img),lang+' '+m.item);
+    }
+  }
+  assert.equal(seen.size,audit.originals.length);
 });
