@@ -168,6 +168,30 @@ function reviewedRecommendationMappings() {
     assert.ok(!mappings.has(key));
     mappings.set(key,m);
   }
+  const umetsuba=JSON.parse(source('data/audits/tourism-umetsuba-review-20261219.json'));
+  assert.equal(umetsuba.thirdPartyImageIntake.authorizationConfirmed,true);
+  assert.deepEqual(umetsuba.thirdPartyImageIntake.activeMappings.map(m=>[m.item,m.index]),[['生ピーマンのミートソース詰め',90],['サバカレーマカロニサラダ',91],['エビス茶ハイ',92],['食べる豆乳スープ',93],['ホッピーセット',94]]);
+  for(const m of umetsuba.thirdPartyImageIntake.activeMappings){
+    assert.equal(m.name,'立ち飲み うめつば');
+    assert.equal(m.source,'third_party_user_authorized');
+    assert.equal(m.rightsStatus,'public_use_confirmed_by_user');
+    assert.equal(m.sourcePage,'https://www.adachikanko.net/recommend/2026_08_01');
+    assert.ok(m.sourceUrl.startsWith('https://www.adachikanko.net/wp-content/uploads/2026/08/'));
+    assert.match(m.originalSha256,/^[a-f0-9]{64}$/);
+    assert.ok(m.cropBox.length===4 && m.cropBox[2]>m.cropBox[0] && m.cropBox[3]>m.cropBox[1]);
+    assert.ok(m.cropBox[2]<=m.originalDimensions[0] && m.cropBox[3]<=m.originalDimensions[1]);
+    assert.ok(Math.max(...m.dimensions)<=700);
+    assert.equal(m.img,'../images/料理/'+m.name+'_'+m.index+'_'+m.item+'.jpg');
+    const b=fs.readFileSync(path.resolve(__dirname,'..',m.img.slice(3)));
+    assert.equal(b.length,m.byteLength);
+    assert.equal(b.subarray(0,2).toString('hex'),'ffd8');
+    assert.equal(b.subarray(-2).toString('hex'),'ffd9');
+    assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
+    const key=JSON.stringify([m.name,m.item]);
+    assert.ok(!mappings.has(key));
+    mappings.set(key,m);
+  }
   return mappings;
 }
 function execute(file, sandbox) {
@@ -484,7 +508,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   // AREUM 专项 after 仅保存内容变更，不含图片；新增图片由严格授权映射另计。
   const areumContentReview = JSON.parse(source('data/audits/tourism-areum-bagel-image-intake-20261218.json'));
   assert.ok(areumContentReview.after.menu.every(m=>!m.img&&!m.cover));
-  const reviewedRecords = [...reconciliation.records,...subsequentReviews,areumContentReview,JSON.parse(source('data/audits/tourism-yoshokudo-review-20261219.json'))];
+  const reviewedRecords = [...reconciliation.records,...subsequentReviews,areumContentReview,JSON.parse(source('data/audits/tourism-yoshokudo-review-20261219.json')),JSON.parse(source('data/audits/tourism-umetsuba-review-20261219.json'))];
   const prior=countMedia(reviewedRecords.map(r=>r.before));
   const next=countMedia(reviewedRecords.map(r=>r.after));
   assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image - withdrawal.totals.items + restored.size - formatReview.removed.length,
@@ -2164,6 +2188,38 @@ test('洋食堂新增推荐、授权实拍及四语营业与预算渲染',()=>{
     const html=renderShop(spot,lang);
     assert.ok(html.includes(dinner+' ¥6,000～7,999'),lang);
     assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,2);
+    assert.doesNotMatch(html,/dp-dish-price|adachikanko\.net|tabelog\.com/);
+    for(const [i,m] of spot.menu.entries()){
+      assert.ok(html.includes(m.img),lang);
+      assert.ok(html.includes(spot.menu_i18n[i][lang]),lang);
+    }
+  }
+});
+
+test('立ち飲み うめつば五款推荐、授权裁切图与四语费用营业时间',()=>{
+  const audit=JSON.parse(source('data/audits/tourism-umetsuba-review-20261219.json'));
+  const spot=JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name===audit.name);
+  const expected=structuredClone(audit.after);
+  for(const m of audit.thirdPartyImageIntake.activeMappings){
+    const idx=expected.menu.findIndex(item=>item.item===m.item);
+    assert.deepEqual(expected.menu[idx],m.before);
+    expected.menu[idx]=m.after;
+    assert.ok(m.historicalPrice && !m.after.price);
+  }
+  assert.deepEqual(spot,expected);
+  assert.equal(spot.image,audit.before.image);
+  assert.deepEqual(spot.coord,audit.before.coord);
+  assert.equal(spot.menu.length,5);
+  assert.ok(spot.menu.every(m=>m.sourceType==='secondary' && !m.price && m.img));
+  const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  assert.ok(!files.has('data/audits/tourism-umetsuba-review-20261219.json'));
+  for(const m of spot.menu) assert.ok(files.has(m.img.slice(3)));
+  for(const [lang,closed] of [['ja','火曜休'],['zh','周二休息'],['en','Closed Tuesdays'],['ko','화요일 휴무']]){
+    // 模拟 core 已选择语言后的模板上下文。
+    const html=renderShop({...spot,hours:spot.hours_i18n[lang],desc:spot.desc_i18n[lang]},lang);
+    assert.ok(html.includes(closed),lang);
+    assert.ok(html.includes(spot.fee_i18n[lang]),lang);
+    assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,5);
     assert.doesNotMatch(html,/dp-dish-price|adachikanko\.net|tabelog\.com/);
     for(const [i,m] of spot.menu.entries()){
       assert.ok(html.includes(m.img),lang);
