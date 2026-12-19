@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-19",
+  "base": "43190d4",
+  "scope": "两款明确身份并经原始 Flickr 照片页逐项核验开放许可的商品实拍；仅新增图像和独立署名、不改价格或营业事实。",
+  "activeMappings": [
+    {
+      "name": "尾花（Obana）うなぎ料理",
+      "item": "う巻",
+      "index": 90,
+      "img": "../images/料理/尾花（Obana）うなぎ料理_90_う巻.jpg",
+      "source": "flickr_open_license",
+      "sourcePage": "https://www.flickr.com/photos/cityfoodsters/12274159475/",
+      "sourceUrl": "https://live.staticflickr.com/7440/12274159475_5f1125f608_b.jpg",
+      "author": "City Foodsters",
+      "originalTitle": "Umaki - Grilled eel wrapped in an omelet",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseVerifiedAt": "2026-12-19",
+      "licenseEvidence": "Flickr 原始照片页 JSON-LD ImageObject license、author 与 contentUrl 字段及页面 photo-model license ID 相符。",
+      "captureDate": "2013-12-22",
+      "publishedDate": "2014-02-02",
+      "identity": "原作者标题明确 Umaki，描述 Obana, Tokyo, JPN；2013-12-22 到店相册；目视两块鳗鱼玉子卷，商品身份一致。",
+      "transformation": "JPEG re-encoded (no resizing or cropping)",
+      "creditTail": "JPEG re-encoded (no resizing or cropping); original title: Umaki - Grilled eel wrapped in an omelet",
+      "orientation": 1,
+      "originalDimensions": [
+        1024,
+        683
+      ],
+      "original": {
+        "sha256": "28f637d3aaf0af54ed6346889b9f15390167cce65941b1f5c33e80185ed69707",
+        "blobSha": "52d1c74cbc11b24352575c646149953b387f291f",
+        "byteLength": 133004
+      },
+      "cropBox": null,
+      "dimensions": [
+        1024,
+        683
+      ],
+      "sha256": "768573e0620addfb5b56c9141a1fe76b333476b00ad6e34e2fca17a398d308f8",
+      "blobSha": "cff7f04a8ea695a42693c0fdb3f605730a1b3df9",
+      "byteLength": 141583,
+      "imageSource": "City Foodsters, CC BY 2.0; Flickr: https://www.flickr.com/photos/cityfoodsters/12274159475/; https://creativecommons.org/licenses/by/2.0/; JPEG re-encoded (no resizing or cropping); original title: Umaki - Grilled eel wrapped in an omelet",
+      "before": {
+        "item": "う巻",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlmenu/",
+        "sourceType": "secondary",
+        "verifiedAt": "2026-12-16"
+      },
+      "after": {
+        "item": "う巻",
+        "sourceUrl": "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlmenu/",
+        "sourceType": "secondary",
+        "verifiedAt": "2026-12-16",
+        "img": "../images/料理/尾花（Obana）うなぎ料理_90_う巻.jpg",
+        "imageSource": "City Foodsters, CC BY 2.0; Flickr: https://www.flickr.com/photos/cityfoodsters/12274159475/; https://creativecommons.org/licenses/by/2.0/; JPEG re-encoded (no resizing or cropping); original title: Umaki - Grilled eel wrapped in an omelet"
+      }
+    },
+    {
+      "name": "ナイルレストラン",
+      "item": "ムルギーランチ",
+      "index": 90,
+      "img": "../images/料理/ナイルレストラン_90_ムルギーランチ.jpg",
+      "source": "flickr_open_license",
+      "sourcePage": "https://www.flickr.com/photos/adelie33/8836250709/",
+      "sourceUrl": "https://live.staticflickr.com/3703/8836250709_c63aea365a_z.jpg",
+      "author": "Asako",
+      "originalTitle": "ムルギーランチ。混ぜる前に写真とれと指導されたw",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "licenseVerifiedAt": "2026-12-19",
+      "licenseEvidence": "Flickr 原始照片页 JSON-LD ImageObject license、author 与 contentUrl 字段及页面 photo-model license ID 相符。",
+      "captureDate": null,
+      "publishedDate": "2013-05-26",
+      "identity": "原作者标题明确ムルギーランチ，图片地理坐标35.670099,139.767194与银座店35.67011,139.767201相符；目视黄米饭、鸡肉咖喱、卷心菜、土豆及椭圆金属盘；官网同名商品 https://www.ginza-nair.com/menu 确认。照片2013-05-26发布，Flickr标记实际拍摄日未知。",
+      "transformation": "JPEG re-encoded (no resizing or cropping)",
+      "creditTail": "JPEG re-encoded (no resizing or cropping); original title: ムルギーランチ。混ぜる前に写真とれと指導されたw",
+      "orientation": 1,
+      "originalDimensions": [
+        612,
+        612
+      ],
+      "original": {
+        "sha256": "b16e4f8a07d87da8a615f3ec25b9aa14ba1b25ac7176d4506a8a1a036f7b5768",
+        "blobSha": "1a4c071d0b3f1796aa89954de5b065ad76e105af",
+        "byteLength": 121120
+      },
+      "cropBox": null,
+      "dimensions": [
+        612,
+        612
+      ],
+      "sha256": "9125bc316fc24fd378ebe133a9d8e72dd8fe55af87097b552aaea0f1b9b0003a",
+      "blobSha": "1095de72aff4c77c482cae4dffff2b2e32920fa9",
+      "byteLength": 141697,
+      "imageSource": "Asako, CC BY-SA 2.0; Flickr: https://www.flickr.com/photos/adelie33/8836250709/; https://creativecommons.org/licenses/by-sa/2.0/; JPEG re-encoded (no resizing or cropping); original title: ムルギーランチ。混ぜる前に写真とれと指導されたw",
+      "before": {
+        "item": "ムルギーランチ",
+        "price": "1,600円",
+        "sourceType": "official",
+        "sourceUrl": "https://www.ginza-nair.com/menu",
+        "verifiedAt": "2026-12-05"
+      },
+      "after": {
+        "item": "ムルギーランチ",
+        "price": "1,600円",
+        "sourceType": "official",
+        "sourceUrl": "https://www.ginza-nair.com/menu",
+        "verifiedAt": "2026-12-05",
+        "img": "../images/料理/ナイルレストラン_90_ムルギーランチ.jpg",
+        "imageSource": "Asako, CC BY-SA 2.0; Flickr: https://www.flickr.com/photos/adelie33/8836250709/; https://creativecommons.org/licenses/by-sa/2.0/; JPEG re-encoded (no resizing or cropping); original title: ムルギーランチ。混ぜる前に写真とれと指導されたw"
+      }
+    }
+  ],
+  "rejectedCandidates": [
+    {
+      "name": "尾花（Obana）うなぎ料理",
+      "item": "うざく",
+      "sourcePage": "https://www.flickr.com/photos/jmoranmoya/10678923753/",
+      "reason": "原照片页明确 All rights reserved；未获许可，不下载、不映射。"
+    }
+  ],
+  "pendingCoverCount": 6,
+  "baselineMenuMissing": 462,
+  "remainingMenuMissing": 460
+}

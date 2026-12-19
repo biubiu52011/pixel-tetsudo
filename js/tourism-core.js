@@ -1153,10 +1153,10 @@
     return '';
   }
 
-  // 仅识别审核记录采用的 Commons / CC 署名格式，不将普通来源元数据变成链接。
+  // 仅识别审核记录采用的 Commons / Flickr / CC 署名格式，不将普通来源元数据变成链接。
   function menuPhotoCredit(value) {
-    var match = String(value || '').match(/^(.+), (CC(?:0| BY(?:-SA)?) [0-9.]+); Wikimedia Commons: (https:\/\/commons\.wikimedia\.org\/wiki\/File:[^;\s]+); (https:\/\/creativecommons\.org\/(?:licenses\/(?:by|by-sa)\/[0-9.]+|publicdomain\/zero\/1\.0)\/); (.+)$/);
-    return match ? {author:match[1],license:match[2],sourceUrl:match[3],licenseUrl:match[4],changes:match[5]} : null;
+    var match = String(value || '').match(/^(.+), (CC(?:0| BY(?:-SA)?) [0-9.]+); (?:Wikimedia Commons: (https:\/\/commons\.wikimedia\.org\/wiki\/File:[^;\s]+)|Flickr: (https:\/\/www\.flickr\.com\/photos\/[A-Za-z0-9_.@%~-]+\/\d+\/?)); (https:\/\/creativecommons\.org\/(?:licenses\/(?:by|by-sa)\/[0-9.]+|publicdomain\/zero\/1\.0)\/); (.+)$/);
+    return match ? {author:match[1],license:match[2],sourceUrl:match[3] || match[4],licenseUrl:match[5],changes:match[6]} : null;
   }
 
   // 从 spot 组装图集：主图(index 0) + 菜单图（图注/来源/徽章随图切换）

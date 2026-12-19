@@ -78,14 +78,27 @@ function reviewedRecommendationMappings() {
     ['日比谷松本楼','ハイカラビーフカレー'],
     ['BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ','カフェラテ']
   ]);
-  for(const m of opened.activeMappings){
+  const flickr=JSON.parse(source('data/audits/tourism-open-license-products-batch2-20261219.json'));
+  assert.deepEqual(flickr.activeMappings.map(m=>[m.name,m.item]),[
+    ['尾花（Obana）うなぎ料理','う巻'],
+    ['ナイルレストラン','ムルギーランチ']
+  ]);
+  for(const m of [...opened.activeMappings,...flickr.activeMappings]){
     const key=JSON.stringify([m.name,m.item]);
     assert.ok(!mappings.has(key),key);
-    assert.equal(m.source,'commons_open_license');
-    assert.match(m.sourcePage,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
-    assert.match(m.sourceUrl,/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//);
+    if (opened.activeMappings.includes(m)) {
+      assert.equal(m.source,'commons_open_license');
+      assert.match(m.sourcePage,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      assert.match(m.sourceUrl,/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//);
+    } else {
+      assert.equal(m.source,'flickr_open_license');
+      assert.match(m.sourcePage,/^https:\/\/www\.flickr\.com\/photos\/[A-Za-z0-9_.@%~-]+\/\d+\/$/);
+      assert.match(m.sourceUrl,/^https:\/\/live\.staticflickr\.com\/\d+\/\d+_[a-z0-9]+(?:_[a-z])?\.jpg$/);
+      assert.ok(m.originalTitle&&m.licenseEvidence&&m.licenseVerifiedAt&&m.publishedDate);
+      assert.ok(m.creditTail.includes(m.originalTitle));
+    }
     assert.ok(['CC BY 4.0','CC BY 2.0','CC BY-SA 2.0','CC0 1.0'].includes(m.license));
-    assert.ok(m.author&&m.identity&&m.transformation&&m.captureDate&&m.original.sha256);
+    assert.ok(m.author&&m.identity&&m.transformation&&(m.captureDate||m.publishedDate)&&m.original.sha256);
     assert.equal(m.img,'../images/料理/'+m.name+'_'+m.index+'_'+m.item+'.jpg');
     const bytes=fs.readFileSync(path.resolve(__dirname,'..',m.img.slice(3)));
     assert.equal(bytes.subarray(0,2).toString('hex'),'ffd8');
@@ -388,7 +401,7 @@ test('recommendations and practical visit notes are separate and generated snaps
           if (item.sourceType === 'official') sourceBackedCount++;
           else {
             assert.equal(item.price, undefined, 'secondary evidence must not publish current menu prices');
-            assert.ok(!item.img && !item.cover, 'secondary evidence alone does not license product photos');
+            assert.ok(!item.cover && (!item.img || (allowedPhoto && ['flickr_open_license','commons_open_license'].includes(allowedPhoto.source))), '二手菜单不得授权图片；仅允许独立审核的开放许可实拍');
           }
           assert.match(item.verifiedAt || '', /^20\d\d-\d\d-\d\d$/);
         }
@@ -1939,13 +1952,13 @@ test('续查证据须区分商品身份、使用许可，未匹配规格或许�
 
 
 test('开放授权商品照片只映射对应商品，四语图像署名及许可链接独立于菜单来源',()=>{
-  const audit=JSON.parse(source('data/audits/tourism-open-license-products-20261219.json'));
+  const audits=['tourism-open-license-products-20261219.json','tourism-open-license-products-batch2-20261219.json'].map(file=>JSON.parse(source('data/audits/'+file)));
   const {spots}=JSON.parse(source('data/core/tourism_data.json'));
   const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
   const sandbox={window:{}};
   execute('js/tourism-core.js',sandbox);
   const C=sandbox.window.TourismDetailCore;
-  for(const m of audit.activeMappings) {
+  for(const m of audits.flatMap(a=>a.activeMappings)) {
     const s=spots.find(x=>x.name===m.name),item=s.menu.find(i=>i.item===m.item);
     assert.deepEqual(item,m.after);
     const {img,imageSource,...facts}=item;
@@ -1954,7 +1967,7 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
     assert.equal(img,m.img);
     assert.ok(files.has(img.slice(3)));
     const credit=C.menuPhotoCredit(imageSource);
-    assert.deepEqual(JSON.parse(JSON.stringify(credit)),{author:m.author,license:m.license,sourceUrl:m.sourcePage,licenseUrl:m.licenseUrl,changes:m.transformation});
+    assert.deepEqual(JSON.parse(JSON.stringify(credit)),{author:m.author,license:m.license,sourceUrl:m.sourcePage,licenseUrl:m.licenseUrl,changes:m.creditTail||m.transformation});
     for(const lang of ['ja','zh','en','ko']){
       const html=renderShop(s,lang);
       assert.ok(html.includes(img),s.name+' '+lang);
@@ -1965,5 +1978,9 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
   assert.equal(C.menuPhotoCredit('fake, CC BY 4.0; Wikimedia Commons: javascript:alert(1); https://creativecommons.org/licenses/by/4.0/; resized'),null);
   // 主图署名不能误归为商品照片署名。
   assert.match(source('js/tourism-core.js'),/source: galleryAttribution\(menu\[i\]\.imageSource\)/);
-  assert.equal(audit.baselineMenuMissing-audit.activeMappings.length,audit.remainingMenuMissing);
+  assert.equal(C.menuPhotoCredit('fake, CC BY 2.0; Flickr: https://www.flickr.com.evil.test/photos/x/42/; https://creativecommons.org/licenses/by/2.0/; resized'),null);
+  assert.equal(C.menuPhotoCredit('fake, CC BY 2.0; Flickr: https://www.flickr.com/photos/x/42/?bad=1; https://creativecommons.org/licenses/by/2.0/; resized'),null);
+  for(const audit of audits) assert.equal(audit.baselineMenuMissing-audit.activeMappings.length,audit.remainingMenuMissing);
+  assert.equal(audits[1].baselineMenuMissing,audits[0].remainingMenuMissing);
+  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,audits[1].remainingMenuMissing);
 });

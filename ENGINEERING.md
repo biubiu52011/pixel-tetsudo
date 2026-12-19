@@ -211,4 +211,6 @@ Supabase 时刻表数据代表公布计划：修订版本、生效日期、运�
 
 续查记录 `data/audits/tourism-recommendation-replacement-followup-20261219.json` 单独保留候选身份、许可状态及排除原因，不改写旧审计。已获得开放许可证但规格不能确认的图片不能进入指定规格商品映射；未确认公开使用许可的新增候选仅保留内部证据，不上传图片。
 
-开放许可商品实拍单独通过 `data/audits/tourism-open-license-products-20261219.json` 登记身份、作者、原作、许可、修改、原图及发布图哈希。canonical `menu.imageSource` 只记录实际商品照片署名；图集不得沿用封面署名，菜单名称下只显示精简的作者与许可证链接，图集显示修改说明。仅符合明确 Commons/CC 格式的许可链接例外，不把普通价格/菜单来源渲染为外链；CC BY-SA 改图按原许可证发布。
+开放许可商品实拍单独通过 `data/audits/tourism-open-license-products-20261219.json` 登记身份、作者、原作、许可、修改、原图及发布图哈希。canonical `menu.imageSource` 只记录实际商品照片署名；图集不得沿用封面署名，菜单名称下只显示精简的作者与许可证链接，图集显示修改说明。仅符合明确 Commons 或 Flickr 原始照片页及 CC 格式的许可链接例外，不把普通价格/菜单来源渲染为外链；CC BY-SA 改图按原许可证发布。
+
+第二批开放许可实拍由 `data/audits/tourism-open-license-products-batch2-20261219.json` 独立登记：逐项核查原照片页的作者、商品身份、许可证、原作标题与图像字节；Flickr 仅接受固定原作照片页 URL，不把任意 Flickr 或其他站点链接作为署名。菜单二手资料不得用于现价，只有独立审核开放授权图片才可补入该商品。

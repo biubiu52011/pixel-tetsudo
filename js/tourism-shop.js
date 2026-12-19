@@ -203,7 +203,7 @@
     }
     var credit = item.img && item.imageSource && C.menuPhotoCredit(item.imageSource);
     var attribution = credit ? '<small class="dp-dish-credit"><a href="' + C.escapeHtml(credit.sourceUrl)
-      + '" target="_blank" rel="noopener noreferrer">' + C.escapeHtml(credit.author)
+      + '" title="' + C.escapeHtml(credit.changes) + '" target="_blank" rel="noopener noreferrer">' + C.escapeHtml(credit.author)
       + '</a> · <a href="' + C.escapeHtml(credit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">'
       + C.escapeHtml(credit.license) + '</a></small>' : '';
     return '<div class="dp-dish"><div class="dp-dish-thumb">' + photo + '</div>'

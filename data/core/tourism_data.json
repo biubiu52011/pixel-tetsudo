@@ -4769,7 +4769,9 @@
           "item": "う巻",
           "sourceUrl": "https://tabelog.com/tokyo/A1324/A132401/13003509/dtlmenu/",
           "sourceType": "secondary",
-          "verifiedAt": "2026-12-16"
+          "verifiedAt": "2026-12-16",
+          "img": "../images/料理/尾花（Obana）うなぎ料理_90_う巻.jpg",
+          "imageSource": "City Foodsters, CC BY 2.0; Flickr: https://www.flickr.com/photos/cityfoodsters/12274159475/; https://creativecommons.org/licenses/by/2.0/; JPEG re-encoded (no resizing or cropping); original title: Umaki - Grilled eel wrapped in an omelet"
         },
         {
           "item": "きも吸い",
@@ -32837,7 +32839,9 @@
           "price": "1,600円",
           "sourceType": "official",
           "sourceUrl": "https://www.ginza-nair.com/menu",
-          "verifiedAt": "2026-12-05"
+          "verifiedAt": "2026-12-05",
+          "img": "../images/料理/ナイルレストラン_90_ムルギーランチ.jpg",
+          "imageSource": "Asako, CC BY-SA 2.0; Flickr: https://www.flickr.com/photos/adelie33/8836250709/; https://creativecommons.org/licenses/by-sa/2.0/; JPEG re-encoded (no resizing or cropping); original title: ムルギーランチ。混ぜる前に写真とれと指導されたw"
         },
         {
           "item": "チキンマサラ",
