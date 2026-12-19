@@ -368,7 +368,7 @@ test('recommendations and practical visit notes are separate and generated snaps
     };
   };
   // 延续不可变审计快照：分别读取新批次的完整前后记录。
-  const subsequentReviews = ['tourism_vidulus_review_20261216.json','tourism_matsuzaki_review_20261216.json','tourism_tsumura_review_20261216.json','tourism_enomoto_review_20261216.json','tourism_ogiya_review_20261216.json','tourism_obana_review_20261216.json','tourism_ramp_zero_review_20261217.json','tourism_kiku_sushi_review_20261217.json','tourism_kiki_kitasenju_review_20261217.json','tourism_kitchen_frypan_review_20261217.json','tourism_kissa_kura_review_20261218.json']
+  const subsequentReviews = ['tourism_vidulus_review_20261216.json','tourism_matsuzaki_review_20261216.json','tourism_tsumura_review_20261216.json','tourism_enomoto_review_20261216.json','tourism_ogiya_review_20261216.json','tourism_obana_review_20261216.json','tourism_ramp_zero_review_20261217.json','tourism_kiku_sushi_review_20261217.json','tourism_kiki_kitasenju_review_20261217.json','tourism_kitchen_frypan_review_20261217.json','tourism_kissa_kura_review_20261218.json','tourism_sakazuki_brewing_review_20261219.json']
     .map(file => JSON.parse(source('data/core/'+file)));
   // AREUM 专项 after 仅保存内容变更，不含图片；新增图片由严格授权映射另计。
   const areumContentReview = JSON.parse(source('data/audits/tourism-areum-bagel-image-intake-20261218.json'));
@@ -1724,4 +1724,43 @@ test('北千住新上传13图：原件归档、实际JPEG、逐项映射、四�
   }
   assert.deepEqual(processed,new Set(originals.keys()));
   assert.deepEqual(batch.totals,{uploaded:13,active:10,pending:3,webpTranscoded:3,jpegTailCleaned:1,jpegBytesPreserved:9});
+});
+
+test('さかづきBrewing 西口现址、四语详情及八项店家菜单回归', () => {
+  const data = JSON.parse(source('data/core/tourism_data.json'));
+  const review = JSON.parse(source('data/core/tourism_sakazuki_brewing_review_20261219.json'));
+  const spot = data.spots.find(s=>s.name===review.name);
+  assert.deepEqual(spot,review.after);
+  assert.equal(review.before.address,'東京都足立区千住旭町11-10');
+  assert.equal(spot.address,'東京都足立区千住1-20-11');
+  assert.deepEqual(spot.coord,[35.7482457,139.80157937055]);
+  assert.match(spot.dist,/西口.*5分/);
+  assert.deepEqual(spot.tags,['all','drink','food','bar']);
+  assert.equal(spot.menu.length,8);
+  assert.deepEqual(spot.menu.map(m=>m.price),['580円（税込）','580円～','1,500円（税込）','2,400円（税込）','850円（税込）','2,400円（税込）','980円（税込）','950円（税込）']);
+  assert.ok(spot.menu.every(m=>m.sourceType==='official'&&m.verifiedAt==='2026-12-19'&&!m.img&&!m.cover));
+  assert.deepEqual(spot.menu.map(m=>m.sourceUpdatedAt),['2024-12-04','2024-12-04',...Array(6).fill('2026-08-27')]);
+  assert.equal(spot.image,review.before.image);
+  assert.equal(createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'..',spot.image.replace(/^\.\.\//,'')))).digest('hex'),review.imageReview.sha256);
+  for(const lang of ['ja','zh','en','ko']){
+    assert.equal(spot.desc_i18n[lang].split('\n\n').length,2);
+    const article={innerHTML:''}, observed=[];
+    const sandbox={window:{currentLang:lang},document:{title:'',addEventListener(){},getElementById(id){return id==='articleContainer'?article:null;},querySelectorAll(){return [];}}};
+    for(const f of ['js/tourism-type.js','js/translations.js','js/tourism-core.js'])execute(f,sandbox);
+    const C=sandbox.window.TourismDetailCore;
+    C.start=fn=>fn(spot,'Kita-Senju');C.observeMap=(lat,lng)=>observed.push([lat,lng]);
+    execute('js/tourism-shop.js',sandbox);
+    const html=article.innerHTML;
+    assert.deepEqual(observed,[spot.coord]);
+    assert.ok(html.includes(spot.address));
+    assert.ok(!html.includes(review.before.address));
+    assert.ok(html.includes(C.escapeHtml(spot.desc_i18n[lang])));
+    assert.ok(html.includes('¥3,000～3,999'));
+    for(const time of ['16:00','13:00','22:30','21:30'])assert.ok(html.includes(time),lang+time);
+    assert.doesNotMatch(html,/L\.O\.|最后点单|last order|주문 마감|dp-dish-img|dp-dish-photo-source/);
+    assert.match(html,/class="dp-menu-inline-toggle"/);
+    assert.equal((html.match(/class="dp-dish-price"/g)||[]).length,8);
+    for(const m of spot.menu_i18n)assert.ok(html.includes(C.escapeHtml(m[lang])),lang+' '+m[lang]);
+    assert.doesNotMatch(html,/hotpepper\.jp|tabelog\.com|adachikanko\.net|2026-08-27/);
+  }
 });

@@ -1,0 +1,243 @@
+{
+  "date": "2026-12-19",
+  "base": "56013d24334d41cf50c44ea023f93b9eee3c642c",
+  "name": "さかづきBrewing",
+  "sources": [
+    "https://www.hotpepper.jp/strJ001246895/food/",
+    "https://www.mail.hotpepper.jp/strJ001246895/drink/",
+    "https://www.hotpepper.jp/strJ001246895/",
+    "https://www.mail.hotpepper.jp/strJ001246895/food/",
+    "https://www.adachikanko.net/spot/%E5%8D%83%E5%AF%BF%E8%8C%B6%E6%88%BF%EF%BC%88%E3%81%9B%E3%82%93%E3%81%98%E3%82%85%E3%81%95%E3%81%BC%E3%81%86%EF%BC%89",
+    "https://www.adachikanko.net/spot/%E3%81%95%E3%81%8B%E3%81%A5%E3%81%8Dbrewing",
+    "https://tabelog.com/tokyo/A1324/A132402/13250996/",
+    "https://www.adachi-asahi.jp/?p=43807",
+    "https://san-tatsu.jp/spots/154680/",
+    "https://maps.google.com/maps?q=35.7482457%2C139.80157937055",
+    "https://www.instagram.com/sakadukibrewing/"
+  ],
+  "notes": [
+    "现役店铺2020年8月由千住旭町11-10迁往千住1-20-11，旧址2023年7月另以さかづきLab营业；足立朝日2026-05-05取材、观光协会新资料、商家预约页和食べログ迁址声明一致。旧地址及旧坐标不可再现役使用。",
+    "坐标来自散歩の達人2022-03-15当前地址条目的 Google Maps 链接 q=35.7482457,139.80157937055；作为访客地图代表点而非测量入口/建筑边界。西口步行约5分按观光协会。",
+    "预约页与2026-05-05足立朝日一致：水木金16:00–22:30、土祝13:00–22:30、日13:00–21:30、月火休；店铺页面按既有规则隐藏点单截止，证据留在canonical。节日与定休日冲突以店家公告为准。独立1F营业开门时刻未独立核实，不当作全店营业。",
+    "平均预算采用2026-12-18预算审计待地址复核的食べログ当前地址掲載3,000～3,999円；商家Hot Pepper掲載2,000～3,000円不同，不合并为共识，也不认为一定实付。",
+    "六款料理以2026-08-27更新的店家料理详细菜单为准（Hot Pepper搜索索引及同服务mail镜像）；明确选择详细菜单1,500円而非旧促销概要1,400円，鱼薯980円/しば漬けタルタル与阿希约950円为新版。旧抓取2025-12-02、观光协会及2026-05报纸旧价格不用。",
+    "两款酒饮以2024-12-04店家饮品菜单为据，shy girl 580円亦见2026-05-05取材，原始供应非实时；季节自酿品种/价格因当天而异。未改称为当前库存。商品价格仅录内部证据日期，不添加可见来源年月。",
+    "原主图为已有店名归属的注酒近景（无可辨地址、未独立确认拍摄地点和第三方使用许可），保留为品牌级代表图，不宣称是现址内部照片。无可确认授权的独立商品照片，新增推荐不复用主图，不入库第三方图片。",
+    "标签由 drink/play 更正为 drink/food/bar：营业为有酿造设备的餐厅与酒吧，不擅自宣称提供参观工厂的体验。四语介绍两段；未修改共享模板或其它地点。"
+  ],
+  "imageReview": {
+    "path": "../images/観光地/さかづきBrewing.jpg",
+    "sha256": "d664300222ab4786e0b60ace747375cd79bf88baa7a40f35f090eb34157670e7",
+    "status": "existing_brand_representative_pending_exact_location_and_license",
+    "newProductImages": 0
+  },
+  "before": {
+    "name": "さかづきBrewing",
+    "coord": [
+      35.749033,
+      139.808171
+    ],
+    "dist": "北千住駅から徒歩3分",
+    "desc": "元大手ビールメーカー研究開発者が造る北千住産クラフトビール。個性的な銘柄名も楽しいタップルーム。",
+    "tags": [
+      "all",
+      "drink",
+      "play"
+    ],
+    "image": "../images/観光地/さかづきBrewing.jpg",
+    "hours": "平日16:00〜22:30、土13:00〜22:30、日13:00〜21:30／月・火曜定休",
+    "fee": "ディナー 3,000円前後",
+    "name_i18n": {
+      "ja": "さかづきBrewing",
+      "zh": "Sakazuki Brewing",
+      "en": "Sakazuki Brewing",
+      "ko": "사카즈키 브루잉"
+    },
+    "desc_i18n": {
+      "ja": "元大手ビールメーカー研究開発者が造る北千住産クラフトビール。個性的な銘柄名も楽しいタップルーム。",
+      "zh": "前大型啤酒厂研发师酿造的北千住产精酿，个性酒名有趣的打啤间。",
+      "en": "A taproom serving Kitasenju craft beer brewed by a former major-maker R&D pro, with whimsical beer names.",
+      "ko": "전 대형 맥주 메이커 연구개발자가 빚는 기타센주산 크래프트 맥주, 개성 있는 어울마당."
+    },
+    "hours_i18n": {
+      "ja": "平日16:00〜22:30、土13:00〜22:30、日13:00〜21:30／月・火曜定休",
+      "zh": "平日16:00~22:30、六13:00~22:30、日13:00~21:30／月·火休",
+      "en": "Weekdays 16:00-22:30, Sat 13:00-22:30, Sun 13:00-21:30 / closed Mon & Tue",
+      "ko": "평일 16:00~22:30, 토 13:00~22:30, 일 13:00~21:30 / 월·화 정기휴무"
+    },
+    "fee_i18n": {
+      "ja": "ディナー 3,000円前後",
+      "zh": "晚餐约3000日元",
+      "en": "Dinner ~3,000 JPY",
+      "ko": "디너 약 3,000엔"
+    },
+    "address": "東京都足立区千住旭町11-10"
+  },
+  "after": {
+    "name": "さかづきBrewing",
+    "coord": [
+      35.7482457,
+      139.80157937055
+    ],
+    "dist": "北千住駅西口から徒歩約5分",
+    "desc": "北千住駅西口、千住本町商店街の路地裏にあるクラフトビール醸造所併設のブルーパブ。大手ビールメーカーで醸造・商品開発に携わった醸造家が2016年に創業し、2020年に千住一丁目の現在地へ移転しました。定番のピルスナーやペールエールに加え、季節の素材を用いたビールなど、仕込みによって変わる自家醸造の銘柄を楽しめます。\n\n1階には醸造設備を間近に望める立ち飲みタップルームがあり、飲み比べやビールの持ち帰りにも対応しています。2階は座って食事を楽しめる炭火焼きレストランで、牛ハラミの炭火焼き、ソーセージ、野菜料理などを提供。1名来店限定の食事セットもあり、千住散策の合間の休憩や夕食に利用できます。なお、東口の旧店舗は別店舗「さかづきLab」として営業しています。",
+    "tags": [
+      "all",
+      "drink",
+      "food",
+      "bar"
+    ],
+    "image": "../images/観光地/さかづきBrewing.jpg",
+    "hours": "水～金 16:00～22:30（料理L.O.21:30、ドリンクL.O.22:00）\n土・祝 13:00～22:30（料理L.O.21:30、ドリンクL.O.22:00）\n日 13:00～21:30（料理L.O.20:30、ドリンクL.O.21:00）\n月・火 定休",
+    "fee": "予算3,000～3,999円",
+    "name_i18n": {
+      "ja": "さかづきBrewing",
+      "zh": "Sakazuki Brewing",
+      "en": "Sakazuki Brewing",
+      "ko": "사카즈키 브루잉"
+    },
+    "desc_i18n": {
+      "ja": "北千住駅西口、千住本町商店街の路地裏にあるクラフトビール醸造所併設のブルーパブ。大手ビールメーカーで醸造・商品開発に携わった醸造家が2016年に創業し、2020年に千住一丁目の現在地へ移転しました。定番のピルスナーやペールエールに加え、季節の素材を用いたビールなど、仕込みによって変わる自家醸造の銘柄を楽しめます。\n\n1階には醸造設備を間近に望める立ち飲みタップルームがあり、飲み比べやビールの持ち帰りにも対応しています。2階は座って食事を楽しめる炭火焼きレストランで、牛ハラミの炭火焼き、ソーセージ、野菜料理などを提供。1名来店限定の食事セットもあり、千住散策の合間の休憩や夕食に利用できます。なお、東口の旧店舗は別店舗「さかづきLab」として営業しています。",
+      "zh": "位于北千住站西口、千住本町商店街巷内的一家自设酿造工坊的精酿啤酒餐厅，由曾在大型啤酒企业从事酿造与产品研发的酿酒师于2016年创立，2020年迁至千住一丁目的现址。除了皮尔森和淡色艾尔等常见风格，还会使用应季原料酿造季节限定酒款，供应品种随酿造批次调整。\n\n一楼设有可以近距离看到酿造设备的站立式酒吧，提供多款品鉴及啤酒外带服务；二楼为炭火烤制料理餐厅，供应炭烤牛横膈膜肉、香肠和蔬菜等餐食。另有仅限一人到店的餐饮套餐，适合漫步千住途中休息或用餐。北千住东口的原址目前为另一家店「さかづきLab」。",
+      "en": "A craft-beer brewpub in an alley off Senju Honcho Shopping Street, near the west exit of Kita-senju Station. Founded in 2016 by a brewer experienced in brewing and product development at a major beer company, it relocated to its current Senju 1-chome premises in 2020. House-brewed selections rotate by batch and season, ranging from pilsners and pale ales to seasonal beers made with different ingredients.\n\nThe ground floor has a standing taproom overlooking the brewing equipment, with tasting flights and takeaway beer. Upstairs, the charcoal-grill restaurant serves dishes including grilled beef skirt steak, sausages and vegetables. A set menu is also available for solo diners. The former east-exit premises now operate separately as Sakazuki Lab.",
+      "ko": "기타센주역 서쪽 출구의 센주혼초 상점가 골목에 자리한 수제 맥주 양조장 겸 레스토랑이다. 대형 맥주 회사에서 양조와 상품 개발을 담당했던 양조가가 2016년에 창업했으며, 2020년 센주 1초메의 현재 위치로 이전했다. 필스너와 페일 에일 같은 기본 스타일 외에도 제철 재료를 활용한 계절 맥주를 선보이며 양조 시기에 따라 라인업이 달라진다.\n\n1층에는 양조 설비를 가까이서 볼 수 있는 스탠딩 탭룸이 있어 여러 종류를 비교 시음하거나 맥주를 포장할 수 있다. 2층은 숯불구이 레스토랑으로 소고기 안창살 숯불구이, 소시지, 채소 요리 등을 제공한다. 1인 방문 한정 식사 세트도 마련되어 있다. 동쪽 출구의 이전 매장은 별도 매장인 사카즈키 Lab으로 운영 중이다."
+    },
+    "hours_i18n": {
+      "ja": "水～金 16:00～22:30（料理L.O.21:30、ドリンクL.O.22:00）\n土・祝 13:00～22:30（料理L.O.21:30、ドリンクL.O.22:00）\n日 13:00～21:30（料理L.O.20:30、ドリンクL.O.21:00）\n月・火 定休",
+      "zh": "周三至周五 16:00–22:30（餐食最后点单21:30、饮品最后点单22:00）\n周六及节假日 13:00–22:30（餐食最后点单21:30、饮品最后点单22:00）\n周日 13:00–21:30（餐食最后点单20:30、饮品最后点单21:00）\n周一、周二休息",
+      "en": "Wed–Fri 16:00–22:30 (food last order 21:30; drinks last order 22:00)\nSat & public holidays 13:00–22:30 (food last order 21:30; drinks last order 22:00)\nSun 13:00–21:30 (food last order 20:30; drinks last order 21:00)\nClosed Mon & Tue",
+      "ko": "수~금 16:00~22:30(음식 주문 마감21:30, 음료 주문 마감22:00)\n토·공휴일 13:00~22:30(음식 주문 마감21:30, 음료 주문 마감22:00)\n일 13:00~21:30(음식 주문 마감20:30, 음료 주문 마감21:00)\n월·화 정기휴무"
+    },
+    "fee_i18n": {
+      "ja": "予算3,000～3,999円",
+      "zh": "人均预算3,000～3,999日元",
+      "en": "Budget ¥3,000–3,999 per person",
+      "ko": "1인 예산 3,000~3,999엔"
+    },
+    "address": "東京都足立区千住1-20-11",
+    "menu": [
+      {
+        "item": "shy girl（ピルスナー）",
+        "price": "580円（税込）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.mail.hotpepper.jp/strJ001246895/drink/",
+        "sourceUpdatedAt": "2024-12-04",
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "item": "自家醸造オリジナルビール",
+        "price": "580円～",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.mail.hotpepper.jp/strJ001246895/drink/",
+        "sourceUpdatedAt": "2024-12-04",
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "item": "ほろ酔いセット（お一人様来店限定）",
+        "price": "1,500円（税込）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUpdatedAt": "2026-08-27",
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "item": "牛ハラミの炭火焼き",
+        "price": "2,400円（税込）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUpdatedAt": "2026-08-27",
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "item": "ロメインレタスの焼きシーザーサラダ",
+        "price": "850円（税込）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUpdatedAt": "2026-08-27",
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "item": "本格ドイツソーセージの炭火焼き（80g×3種類）",
+        "price": "2,400円（税込）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUpdatedAt": "2026-08-27",
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "item": "フィッシュ＆チップス～しば漬けタルタル～（2～3人前）",
+        "price": "980円（税込）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUpdatedAt": "2026-08-27",
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "item": "本日のアヒージョ（バゲット4枚付き）",
+        "price": "950円（税込）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUpdatedAt": "2026-08-27",
+        "verifiedAt": "2026-12-19"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "shy girl（ピルスナー）",
+        "zh": "shy girl（皮尔森啤酒）",
+        "en": "shy girl (pilsner)",
+        "ko": "shy girl (필스너)"
+      },
+      {
+        "ja": "自家醸造オリジナルビール",
+        "zh": "店内自酿精酿啤酒",
+        "en": "House-brewed craft beer",
+        "ko": "자체 양조 수제 맥주"
+      },
+      {
+        "ja": "ほろ酔いセット（お一人様来店限定）",
+        "zh": "微醺套餐（仅限单人到店）",
+        "en": "Horoyoi set (solo diners only)",
+        "ko": "호로요이 세트 (1인 방문 한정)"
+      },
+      {
+        "ja": "牛ハラミの炭火焼き",
+        "zh": "炭烤牛横膈膜肉",
+        "en": "Charcoal-grilled beef skirt steak",
+        "ko": "소고기 안창살 숯불구이"
+      },
+      {
+        "ja": "ロメインレタスの焼きシーザーサラダ",
+        "zh": "烤罗马生菜凯撒沙拉",
+        "en": "Grilled romaine Caesar salad",
+        "ko": "구운 로메인 시저 샐러드"
+      },
+      {
+        "ja": "本格ドイツソーセージの炭火焼き（80g×3種類）",
+        "zh": "炭烤德式香肠（三种，每种80克）",
+        "en": "Charcoal-grilled German sausages (3 varieties, 80 g each)",
+        "ko": "독일 소시지 숯불구이 (80g×3종)"
+      },
+      {
+        "ja": "フィッシュ＆チップス～しば漬けタルタル～（2～3人前）",
+        "zh": "炸鱼薯条配柴渍塔塔酱（2～3人份）",
+        "en": "Fish & chips with shibazuke tartar sauce (serves 2–3)",
+        "ko": "시바즈케 타르타르소스 피시 앤 칩스 (2~3인분)"
+      },
+      {
+        "ja": "本日のアヒージョ（バゲット4枚付き）",
+        "zh": "今日西班牙蒜香油煮料理（附4片法棍）",
+        "en": "Ajillo of the day (with 4 baguette slices)",
+        "ko": "오늘의 아히요 (바게트 4조각 포함)"
+      }
+    ]
+  }
+}
