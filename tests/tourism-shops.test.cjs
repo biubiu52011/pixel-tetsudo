@@ -70,6 +70,31 @@ function reviewedRecommendationMappings() {
       mappings.set(key, { ...m, name: review.name });
     }
   }
+  // 逐项开放授权实拍：与店家授权、用户上传和菜单价格来源独立审核。
+  const opened=JSON.parse(source('data/audits/tourism-open-license-products-20261219.json'));
+  assert.deepEqual(opened.activeMappings.map(m=>[m.name,m.item]),[
+    ['銀座木村家本店','桜あんぱん'],
+    ['神田まつや','もりそば'],
+    ['日比谷松本楼','ハイカラビーフカレー'],
+    ['BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ','カフェラテ']
+  ]);
+  for(const m of opened.activeMappings){
+    const key=JSON.stringify([m.name,m.item]);
+    assert.ok(!mappings.has(key),key);
+    assert.equal(m.source,'commons_open_license');
+    assert.match(m.sourcePage,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(m.sourceUrl,/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//);
+    assert.ok(['CC BY 4.0','CC BY 2.0','CC BY-SA 2.0','CC0 1.0'].includes(m.license));
+    assert.ok(m.author&&m.identity&&m.transformation&&m.captureDate&&m.original.sha256);
+    assert.equal(m.img,'../images/料理/'+m.name+'_'+m.index+'_'+m.item+'.jpg');
+    const bytes=fs.readFileSync(path.resolve(__dirname,'..',m.img.slice(3)));
+    assert.equal(bytes.subarray(0,2).toString('hex'),'ffd8');
+    assert.equal(bytes.subarray(-2).toString('hex'),'ffd9');
+    assert.equal(bytes.length,m.byteLength);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),m.sha256);
+    assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),m.blobSha);
+    mappings.set(key,m);
+  }
   return mappings;
 }
 function execute(file, sandbox) {
@@ -121,7 +146,10 @@ function renderShop(spot, lang = 'ja') {
     'detail.ai_note': 'Note',
     'detail.i18n_missing': '内容なし',
   };
+  const creditSandbox = { window: {} };
+  execute('js/tourism-core.js', creditSandbox);
   const core = {
+    menuPhotoCredit: creditSandbox.window.TourismDetailCore.menuPhotoCredit,
     state: { lang },
     t(key) { return messages[key] || key; },
     pageTitle(name, station) { return [name, station, 'PIXEL TETSUDO'].filter(Boolean).join(' | '); },
@@ -1907,4 +1935,35 @@ test('续查证据须区分商品身份、使用许可，未匹配规格或许�
   assert.equal(follow.excludedAlternatives[0].license,'CC BY 2.0');
   assert.match(follow.excludedAlternatives[0].reason,/不映射/);
   assert.ok(!files.has(follow.previousAudit));
+});
+
+
+test('开放授权商品照片只映射对应商品，四语图像署名及许可链接独立于菜单来源',()=>{
+  const audit=JSON.parse(source('data/audits/tourism-open-license-products-20261219.json'));
+  const {spots}=JSON.parse(source('data/core/tourism_data.json'));
+  const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  const sandbox={window:{}};
+  execute('js/tourism-core.js',sandbox);
+  const C=sandbox.window.TourismDetailCore;
+  for(const m of audit.activeMappings) {
+    const s=spots.find(x=>x.name===m.name),item=s.menu.find(i=>i.item===m.item);
+    assert.deepEqual(item,m.after);
+    const {img,imageSource,...facts}=item;
+    assert.deepEqual(facts,m.before);
+    assert.equal(imageSource,m.imageSource);
+    assert.equal(img,m.img);
+    assert.ok(files.has(img.slice(3)));
+    const credit=C.menuPhotoCredit(imageSource);
+    assert.deepEqual(JSON.parse(JSON.stringify(credit)),{author:m.author,license:m.license,sourceUrl:m.sourcePage,licenseUrl:m.licenseUrl,changes:m.transformation});
+    for(const lang of ['ja','zh','en','ko']){
+      const html=renderShop(s,lang);
+      assert.ok(html.includes(img),s.name+' '+lang);
+      assert.ok(html.includes('class="dp-dish-credit"')&&html.includes(m.licenseUrl)&&html.includes(m.sourcePage)&&html.includes(m.author),s.name+' credit '+lang);
+    }
+  }
+  assert.equal(C.menuPhotoCredit('ordinary https://example.com'),null);
+  assert.equal(C.menuPhotoCredit('fake, CC BY 4.0; Wikimedia Commons: javascript:alert(1); https://creativecommons.org/licenses/by/4.0/; resized'),null);
+  // 主图署名不能误归为商品照片署名。
+  assert.match(source('js/tourism-core.js'),/source: galleryAttribution\(menu\[i\]\.imageSource\)/);
+  assert.equal(audit.baselineMenuMissing-audit.activeMappings.length,audit.remainingMenuMissing);
 });

@@ -1051,6 +1051,21 @@
     ov.querySelector('.tgl-count').textContent = (idx + 1) + ' / ' + items.length;
     var srcEl = ov.querySelector('.tgl-source');
     srcEl.textContent = it.source ? (t('detail.image_source') + ': ' + it.source) : '';
+    // 新增开放授权素材保留作者、原作链接、许可证与修改说明，避免长网址挤出图集。
+    var credit = menuPhotoCredit(it.source);
+    if (credit) {
+      srcEl.textContent = t('detail.image_source') + ': ';
+      var work = document.createElement('a');
+      work.href = credit.sourceUrl; work.textContent = credit.author;
+      work.target = '_blank'; work.rel = 'noopener noreferrer';
+      srcEl.appendChild(work);
+      srcEl.appendChild(document.createTextNode(' · '));
+      var license = document.createElement('a');
+      license.href = credit.licenseUrl; license.textContent = credit.license;
+      license.target = '_blank'; license.rel = 'noopener noreferrer';
+      srcEl.appendChild(license);
+      srcEl.appendChild(document.createTextNode(' · ' + credit.changes));
+    }
     var thumbs = ov.querySelector('.tgl-thumbs');
     thumbs.innerHTML = '';
     for (var i = 0; i < items.length; i++) {
@@ -1138,6 +1153,12 @@
     return '';
   }
 
+  // 仅识别审核记录采用的 Commons / CC 署名格式，不将普通来源元数据变成链接。
+  function menuPhotoCredit(value) {
+    var match = String(value || '').match(/^(.+), (CC(?:0| BY(?:-SA)?) [0-9.]+); Wikimedia Commons: (https:\/\/commons\.wikimedia\.org\/wiki\/File:[^;\s]+); (https:\/\/creativecommons\.org\/(?:licenses\/(?:by|by-sa)\/[0-9.]+|publicdomain\/zero\/1\.0)\/); (.+)$/);
+    return match ? {author:match[1],license:match[2],sourceUrl:match[3],licenseUrl:match[4],changes:match[5]} : null;
+  }
+
   // 从 spot 组装图集：主图(index 0) + 菜单图（图注/来源/徽章随图切换）
   function galleryItemsForSpot(spot) {
     var items = [];
@@ -1153,7 +1174,7 @@
     for (var i = 0; i < menu.length; i++) {
       if (menu[i] && menu[i].img) {
         var itemText = (spot.menu_i18n && spot.menu_i18n[i] && spot.menu_i18n[i][state.lang]) || menu[i].item || '';
-        items.push({ src: menu[i].img, label: itemText, name: name, badge: badge, badgeClass: badgeClass, source: galleryAttribution(spot.imageSource), price: menu[i].price || '' });
+        items.push({ src: menu[i].img, label: itemText, name: name, badge: badge, badgeClass: badgeClass, source: galleryAttribution(menu[i].imageSource), price: menu[i].price || '' });
       }
     }
     return items;
@@ -1219,6 +1240,7 @@
     observeMap: observeMap,
     bindGallery: bindGallery,
     galleryAttribution: galleryAttribution,
+    menuPhotoCredit: menuPhotoCredit,
     galleryIndexForMenu: galleryIndexForMenu,
     galleryOpenForSpot: galleryOpenForSpot
   };

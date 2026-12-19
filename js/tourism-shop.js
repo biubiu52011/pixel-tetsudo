@@ -201,14 +201,19 @@
       photo = '<span class="dp-dish-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
         + '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>';
     }
+    var credit = item.img && item.imageSource && C.menuPhotoCredit(item.imageSource);
+    var attribution = credit ? '<small class="dp-dish-credit"><a href="' + C.escapeHtml(credit.sourceUrl)
+      + '" target="_blank" rel="noopener noreferrer">' + C.escapeHtml(credit.author)
+      + '</a> · <a href="' + C.escapeHtml(credit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">'
+      + C.escapeHtml(credit.license) + '</a></small>' : '';
     return '<div class="dp-dish"><div class="dp-dish-thumb">' + photo + '</div>'
-      + '<div class="dp-dish-name">' + C.escapeHtml(name) + '</div>'
+      + '<div class="dp-dish-name">' + C.escapeHtml(name) + attribution + '</div>'
       + (item.price != null && item.price !== ''
         ? '<div class="dp-dish-price">' + C.escapeHtml(String(item.price)) + '</div>' : '')
       + '</div>';
   }
 
-  // 菜单来源仅用于核验，推荐区、页内展开和完整菜单均不生成外链。
+  // 菜单来源仅用于核验；仅开放授权照片必要的作者及许可链接可显示。
   function buildMenuItems(spot, entries) {
     if (!entries.length) return '';
     return '<div class="dp-menu-list">' + entries.map(function(entry) {

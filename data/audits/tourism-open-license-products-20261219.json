@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-19",
+  "base": "267bb0e",
+  "scope": "四款可确认且开放授权的商品实拍；仅新增商品对应图片及独立署名，不变更报价或店铺事实。",
+  "activeMappings": [
+    {
+      "name": "銀座木村家本店",
+      "item": "桜あんぱん",
+      "index": 92,
+      "img": "../images/料理/銀座木村家本店_92_桜あんぱん.jpg",
+      "source": "commons_open_license",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ginza-Kimuraya-Sakura-Anpan---2023-11-28_001.jpg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Ginza-Kimuraya-Sakura-Anpan---2023-11-28_001.jpg",
+      "author": "RuinDig/Yuki Uchida",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "captureDate": "2023-11-28",
+      "identity": "原作者明确标注银座4丁目本店桜あんぱん；完整面包实拍。",
+      "transformation": "resized; JPEG re-encoded",
+      "orientation": 1,
+      "originalDimensions": [
+        3648,
+        2736
+      ],
+      "original": {
+        "sha256": "1a4ef318f4f23912270bc69657a96e8fe005db33eb68dbf667d634f5f0d74e2a",
+        "blobSha": "0b4f3ac7370d5f7e1efba4e176d094631a889ee0",
+        "byteLength": 6033962
+      },
+      "cropBox": null,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "sha256": "b97aca051ea91bc6f3aa889830829524702366c682f721126a6cf42453d9f29d",
+      "blobSha": "3fed9fb6d89966470004c12321b068310831b429",
+      "byteLength": 191720,
+      "imageSource": "RuinDig/Yuki Uchida, CC BY 4.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ginza-Kimuraya-Sakura-Anpan---2023-11-28_001.jpg; https://creativecommons.org/licenses/by/4.0/; resized; JPEG re-encoded",
+      "before": {
+        "item": "桜あんぱん",
+        "price": "261円"
+      },
+      "after": {
+        "item": "桜あんぱん",
+        "price": "261円",
+        "img": "../images/料理/銀座木村家本店_92_桜あんぱん.jpg",
+        "imageSource": "RuinDig/Yuki Uchida, CC BY 4.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ginza-Kimuraya-Sakura-Anpan---2023-11-28_001.jpg; https://creativecommons.org/licenses/by/4.0/; resized; JPEG re-encoded"
+      }
+    },
+    {
+      "name": "神田まつや",
+      "item": "もりそば",
+      "index": 93,
+      "img": "../images/料理/神田まつや_93_もりそば.jpg",
+      "source": "commons_open_license",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Soba,_Kanda-Matsuya,_Kanda-sudach%C5%8D_(%E3%81%9D%E3%81%B0,_%E7%A5%9E%E7%94%B0%E3%81%BE%E3%81%A4%E3%82%84,_%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA)_(2011-07-11_19.54.14_by_yuiseki_aoba).jpg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Soba%2C_Kanda-Matsuya%2C_Kanda-sudach%C5%8D_%28%E3%81%9D%E3%81%B0%2C_%E7%A5%9E%E7%94%B0%E3%81%BE%E3%81%A4%E3%82%84%2C_%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA%29_%282011-07-11_19.54.14_by_yuiseki_aoba%29.jpg",
+      "author": "yuiseki aoba",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "captureDate": "2011-07-11",
+      "identity": "来源明确神田まつや；同桌照片前景为无海苔冷荞麦面，与该店もりそば形态相符，非后方加海苔的ざるそば；店铺区别依据 https://kanda-hojinkai.com/kanda-food/vol-31/ 。",
+      "transformation": "cropped and resized; JPEG re-encoded",
+      "orientation": 1,
+      "originalDimensions": [
+        1024,
+        613
+      ],
+      "original": {
+        "sha256": "1ffbe1b0d4a8244b33f33f287a1b0d05413983e5e0acb442f8453b7721b27eaa",
+        "blobSha": "779956f0e9625e7e679838616e8952dc7d57e764",
+        "byteLength": 87946
+      },
+      "cropBox": [
+        310,
+        260,
+        1024,
+        613
+      ],
+      "dimensions": [
+        714,
+        353
+      ],
+      "sha256": "31e9d1ec3b04f68b4e5ed0e1bf2108a84b04c95f0e5f754985046aac524f4dfb",
+      "blobSha": "69a724674d0f59d7b485c583173d25a7849f40c0",
+      "byteLength": 72351,
+      "imageSource": "yuiseki aoba, CC BY 2.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Soba,_Kanda-Matsuya,_Kanda-sudach%C5%8D_(%E3%81%9D%E3%81%B0,_%E7%A5%9E%E7%94%B0%E3%81%BE%E3%81%A4%E3%82%84,_%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA)_(2011-07-11_19.54.14_by_yuiseki_aoba).jpg; https://creativecommons.org/licenses/by/2.0/; cropped and resized; JPEG re-encoded",
+      "before": {
+        "item": "もりそば",
+        "price": "700円"
+      },
+      "after": {
+        "item": "もりそば",
+        "price": "700円",
+        "img": "../images/料理/神田まつや_93_もりそば.jpg",
+        "imageSource": "yuiseki aoba, CC BY 2.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Soba,_Kanda-Matsuya,_Kanda-sudach%C5%8D_(%E3%81%9D%E3%81%B0,_%E7%A5%9E%E7%94%B0%E3%81%BE%E3%81%A4%E3%82%84,_%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA)_(2011-07-11_19.54.14_by_yuiseki_aoba).jpg; https://creativecommons.org/licenses/by/2.0/; cropped and resized; JPEG re-encoded"
+      }
+    },
+    {
+      "name": "日比谷松本楼",
+      "item": "ハイカラビーフカレー",
+      "index": 90,
+      "img": "../images/料理/日比谷松本楼_90_ハイカラビーフカレー.jpg",
+      "source": "commons_open_license",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Haikara_Curry_at_Hibiya_Matsumotoro,_Tokyo,_Japan.jpg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Haikara_Curry_at_Hibiya_Matsumotoro%2C_Tokyo%2C_Japan.jpg",
+      "author": "Hanabishi",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "captureDate": "2026-10-25",
+      "identity": "作者注明松本楼的ハイカラカレー；同期店家菜单明确该名称为ハイカラビーフカレー https://matsumotoro.co.jp/restaurant-1fgrill/grill-lunch/ 。",
+      "transformation": "resized; JPEG re-encoded",
+      "orientation": 1,
+      "originalDimensions": [
+        1474,
+        1110
+      ],
+      "original": {
+        "sha256": "1ddecfd2086d5fe8565f282b6328cd937a15a2042809a717e8900d88df5b0a70",
+        "blobSha": "2fd0a903deba0e43b9f1fbcb954e00256b2f6b07",
+        "byteLength": 262715
+      },
+      "cropBox": null,
+      "dimensions": [
+        1280,
+        964
+      ],
+      "sha256": "f1c0becd178ba707e422333994184966e4e87307741fc87d0d399312fd4170c8",
+      "blobSha": "b39bb7f24b1e7ef7b10b6b4bb6834b70dde353cb",
+      "byteLength": 444657,
+      "imageSource": "Hanabishi, CC0 1.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Haikara_Curry_at_Hibiya_Matsumotoro,_Tokyo,_Japan.jpg; https://creativecommons.org/publicdomain/zero/1.0/; resized; JPEG re-encoded",
+      "before": {
+        "item": "ハイカラビーフカレー",
+        "price": "1,350円（税込）",
+        "sourceType": "official",
+        "sourceUrl": "https://matsumotoro.co.jp/restaurant-1fgrill/grill-lunch/",
+        "verifiedAt": "2026-12-05"
+      },
+      "after": {
+        "item": "ハイカラビーフカレー",
+        "price": "1,350円（税込）",
+        "sourceType": "official",
+        "sourceUrl": "https://matsumotoro.co.jp/restaurant-1fgrill/grill-lunch/",
+        "verifiedAt": "2026-12-05",
+        "img": "../images/料理/日比谷松本楼_90_ハイカラビーフカレー.jpg",
+        "imageSource": "Hanabishi, CC0 1.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Haikara_Curry_at_Hibiya_Matsumotoro,_Tokyo,_Japan.jpg; https://creativecommons.org/publicdomain/zero/1.0/; resized; JPEG re-encoded"
+      }
+    },
+    {
+      "name": "BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ",
+      "item": "カフェラテ",
+      "index": 90,
+      "img": "../images/料理/BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ_90_カフェラテ.jpg",
+      "source": "commons_open_license",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%E6%B8%85%E6%BE%84%E7%99%BD%E6%B2%B3_Cafe,_%E6%9D%B1%E4%BA%AC_Blue_Bottle,_%E6%9D%B1%E4%BA%AC,_%E6%97%A5%E6%9C%AC,_%E3%81%A8%E3%81%86%E3%81%8D%E3%82%87%E3%81%86,_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93,_%E3%81%AB%E3%81%BB%E3%82%93,_LATTE,_BLEND,_Kiyosumi_Cafe,_Tokyo_Blue_Bottle,_Tokyo,_Japan,_Nippon,_Nihon_(22694591526).jpg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/%E6%B8%85%E6%BE%84%E7%99%BD%E6%B2%B3_Cafe%2C_%E6%9D%B1%E4%BA%AC_Blue_Bottle%2C_%E6%9D%B1%E4%BA%AC%2C_%E6%97%A5%E6%9C%AC%2C_%E3%81%A8%E3%81%86%E3%81%8D%E3%82%87%E3%81%86%2C_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93%2C_%E3%81%AB%E3%81%BB%E3%82%93%2C_LATTE%2C_BLEND%2C_Kiyosumi_Cafe%2C_Tokyo_Blue_Bottle%2C_Tokyo%2C_Japan%2C_Nippon%2C_Nihon_%2822694591526%29.jpg",
+      "author": "bryan...",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "captureDate": "2015-10-08",
+      "identity": "作者标题明确清澄白河 Blue Bottle LATTE / BLEND，地理信息对应旗舰店；前景独立拉花奶咖杯，裁去后方黑咖啡主要区域。",
+      "transformation": "cropped and resized; JPEG re-encoded",
+      "orientation": 6,
+      "originalDimensions": [
+        3264,
+        2448
+      ],
+      "original": {
+        "sha256": "3e62bb0c5f686ae905463e6acdd28c6d9317bc7dcc1f44582bb815625a447bac",
+        "blobSha": "5cf0c2d0e01b81225f277e117f11990f10e575e6",
+        "byteLength": 1406644
+      },
+      "cropBox": [
+        950,
+        1440,
+        2350,
+        3240
+      ],
+      "dimensions": [
+        996,
+        1280
+      ],
+      "sha256": "255d5b4c77cdfcb0a323612f811165bf352b68259bfdfd196be081f78074ff30",
+      "blobSha": "caa62b6fa91d9a65686d11abeec549f0967f02dd",
+      "byteLength": 204748,
+      "imageSource": "bryan..., CC BY-SA 2.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:%E6%B8%85%E6%BE%84%E7%99%BD%E6%B2%B3_Cafe,_%E6%9D%B1%E4%BA%AC_Blue_Bottle,_%E6%9D%B1%E4%BA%AC,_%E6%97%A5%E6%9C%AC,_%E3%81%A8%E3%81%86%E3%81%8D%E3%82%87%E3%81%86,_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93,_%E3%81%AB%E3%81%BB%E3%82%93,_LATTE,_BLEND,_Kiyosumi_Cafe,_Tokyo_Blue_Bottle,_Tokyo,_Japan,_Nippon,_Nihon_(22694591526).jpg; https://creativecommons.org/licenses/by-sa/2.0/; cropped and resized; JPEG re-encoded",
+      "before": {
+        "item": "カフェラテ",
+        "price": "520円"
+      },
+      "after": {
+        "item": "カフェラテ",
+        "price": "520円",
+        "img": "../images/料理/BLUE BOTTLE COFFEE 清澄白河フラッグシップカフェ_90_カフェラテ.jpg",
+        "imageSource": "bryan..., CC BY-SA 2.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:%E6%B8%85%E6%BE%84%E7%99%BD%E6%B2%B3_Cafe,_%E6%9D%B1%E4%BA%AC_Blue_Bottle,_%E6%9D%B1%E4%BA%AC,_%E6%97%A5%E6%9C%AC,_%E3%81%A8%E3%81%86%E3%81%8D%E3%82%87%E3%81%86,_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93,_%E3%81%AB%E3%81%BB%E3%82%93,_LATTE,_BLEND,_Kiyosumi_Cafe,_Tokyo_Blue_Bottle,_Tokyo,_Japan,_Nippon,_Nihon_(22694591526).jpg; https://creativecommons.org/licenses/by-sa/2.0/; cropped and resized; JPEG re-encoded"
+      }
+    }
+  ],
+  "pendingCoverCount": 6,
+  "baselineMenuMissing": 466,
+  "remainingMenuMissing": 462
+}
