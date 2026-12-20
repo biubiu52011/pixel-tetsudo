@@ -52,3 +52,60 @@ test('地点标题在照片前，活动与店铺保留既有顺序', () => {
     assert.equal(container.innerHTML.indexOf('<h1') < container.innerHTML.indexOf('test-hero'), type === 'spot');
   }
 });
+
+test('堀切橋四张开放许可实拍、实际桥梁资料及四语看点署名', () => {
+  const crypto = require('node:crypto');
+  const data = JSON.parse(read('data/core/tourism_data.json'));
+  const audit = JSON.parse(read('data/audits/tourism-horikiri-bridge-review-20261221.json'));
+  const spot = data.spots.find(s => s.name === audit.name);
+  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot.coord,audit.before.coord);
+  assert.equal(spot.dist,audit.before.dist);
+  assert.equal(spot.fee,'無料');
+  assert.deepEqual(spot.tags,['all','nature','landmark']);
+  assert.equal(spot.highlights.length,3);
+  assert.equal(audit.photos.length,4);
+  const files = require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  const bytes = f => fs.readFileSync(path.resolve(__dirname,'..',f));
+  for (const [i,m] of audit.photos.entries()) {
+    const object = i===0 ? spot : spot.highlights[i-1];
+    assert.equal(object.image,'../'+m.targetPath);
+    assert.equal(object.imageSource,m.imageSource);
+    assert.ok(files.has(m.targetPath));
+    const b=bytes(m.targetPath);
+    assert.equal(b.length,m.bytes);
+    assert.equal(b.subarray(0,2).toString('hex'),'ffd8');
+    assert.equal(b.subarray(-2).toString('hex'),'ffd9');
+    assert.equal(crypto.createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.gitBlobSha);
+  }
+  assert.deepEqual(audit.photos.map(m=>m.license),['CC BY-SA 3.0','CC BY 4.0','CC BY 2.0','CC0 1.0']);
+  assert.ok(!files.has('data/audits/tourism-horikiri-bridge-review-20261221.json'));
+  assert.equal(crypto.createHash('sha256').update(bytes(audit.previousCover.path)).digest('hex'),audit.previousCover.sha256);
+  assert.notEqual(spot.image,audit.before.image);
+  const sandbox={window:{t:key=>key}};
+  vm.runInNewContext(read('js/tourism-core.js'),sandbox);
+  const C=sandbox.window.TourismDetailCore;
+  assert.equal(C.menuPhotoCredit(spot.imageSource).license,'CC BY-SA 3.0');
+  for (const lang of ['ja','zh','en','ko']) {
+    C.state.lang=lang;
+    assert.match(spot.desc_i18n[lang],/874\.2/);
+    assert.match(spot.desc_i18n[lang],/514\.5/);
+    for (const markup of [C.buildHighlightsHtml(spot),C.buildGuideHtml(spot)]) {
+      assert.equal((markup.match(/class="highlight-photo"/g)||[]).length,3);
+      assert.equal((markup.match(/class="highlight-photo-credit"/g)||[]).length,3);
+      for (const f of spot.highlights) {
+        assert.ok(markup.includes(C.escapeHtml(f.name_i18n[lang])));
+        assert.ok(markup.includes(C.escapeHtml(f.desc_i18n[lang])));
+        const c=C.menuPhotoCredit(f.imageSource);
+        assert.ok(markup.includes(C.escapeHtml(c.sourceUrl)));
+        assert.ok(markup.includes(C.escapeHtml(c.licenseUrl)));
+      }
+      assert.doesNotMatch(markup,/kensetsu\.metro|ktr\.mlit/);
+    }
+  }
+  const valid=spot.highlights[0];
+  for (const bad of [{...valid,image:'https://example.com/img.jpg'},{...valid,imageSource:'https://example.com'},{...valid,imageSource:valid.imageSource.replace('https://commons.wikimedia.org','https://evil.example')}]) {
+    assert.doesNotMatch(C.buildGuideHtml({highlights:[bad]}),/class="highlight-photo-credit"|evil\.example|example\.com/);
+  }
+});

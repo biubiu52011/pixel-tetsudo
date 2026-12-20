@@ -393,14 +393,22 @@
     return html + '</ul>' + (contentOnly ? '' : '</div>');
   }
 
-  // 特色是主体地点的补充介绍，不是嵌套详情页。来源只留在数据层。
+  // 特色是主体地点的补充介绍，不是嵌套详情页；普通来源留在数据层，开放许可署名例外。
   // Shared local-gallery validation for both highlight renderers.
   function buildHighlightPhoto(feature, name) {
-    return typeof feature.image === 'string'
+    var image = typeof feature.image === 'string'
         && /^\.\.\/images\/(?:[^/\\?#]+\/)*[^/\\?#]+\.(?:jpe?g|png|webp|avif)$/i.test(feature.image)
         && !/(?:^|\/)\.\.(?:\/|$)/.test(feature.image.slice(3))
         && !/%/.test(feature.image)
         ? '<img class="highlight-photo" src="' + escapeHtml(feature.image) + '" alt="' + escapeHtml(name) + '" loading="lazy" decoding="async">' : '';
+    if (!image) return '';
+    // 共用商品图的严格开放许可解析，普通来源地址及不合规链接不展示。
+    var credit = menuPhotoCredit(feature.imageSource);
+    if (!credit) return image;
+    return '<div class="highlight-photo-with-credit">' + image
+      + '<small class="highlight-photo-credit"><a href="' + escapeHtml(credit.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(credit.author) + '</a> · '
+      + '<a href="' + escapeHtml(credit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(credit.license) + '</a> · '
+      + escapeHtml(credit.changes) + '</small></div>';
   }
 
   function buildHighlightsHtml(spot, contentOnly) {

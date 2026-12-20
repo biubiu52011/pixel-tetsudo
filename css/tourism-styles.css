@@ -1228,6 +1228,9 @@ body[data-page="tourism-spot"] .tourism-detail-page {
   object-fit: cover;
   image-rendering: auto;
 }
+.highlight-photo-with-credit { min-width: 0; }
+.highlight-photo-credit { display: block; margin-top: 4px; color: var(--text-muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.highlight-photo-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 640px) {
   .highlight-list { grid-template-columns: minmax(0, 1fr); }
   .highlight-item { padding: 14px; }

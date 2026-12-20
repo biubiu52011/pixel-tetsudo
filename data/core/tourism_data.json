@@ -5447,19 +5447,20 @@
         139.8192654
       ],
       "dist": "17 min walk",
-      "desc": "荒川に架かる東京都道314号の橋。足立区柳原と葛飾区堀切を結び、橋のたもとの河川敷は芝生が広がる。付近には首都高速の堀切ジャンクションがあり、鉄道・車両の撮影スポットとしても知られる。",
+      "desc": "足立区柳原と葛飾区堀切を結ぶ川の手通り（東京都道314号）の道路橋。現在の橋は1967年に架設され、荒川・綾瀬川などを越える橋梁全体は874.2m。荒川を渡る区間は約514.5m。歩道から荒川の広い河川敷や並行する京成本線の荒川橋梁を眺められる。",
       "tags": [
         "all",
-        "nature"
+        "nature",
+        "landmark"
       ],
-      "image": "../images/観光地/堀切橋（荒川）.jpg",
+      "image": "../images/観光地/堀切橋（荒川）.jpeg",
       "bestTime": "日中～夕日",
-      "hours": "24時間開放",
+      "hours": "24時間通行可",
       "fee": "無料",
       "tips": [
-        "河川敷の芝生で開放感",
-        "鉄道・首都高の撮影スポット",
-        "堀切菖蒲園へも徒歩圏"
+        "東武スカイツリーライン堀切駅東口から橋の西詰へ徒歩圏",
+        "車道に立ち入らず歩道から見学・撮影",
+        "荒天時や工事による通行規制に注意"
       ],
       "name_i18n": {
         "ja": "堀切橋（荒川）",
@@ -5468,16 +5469,16 @@
         "ko": "호리키리 다리 (아라카와)"
       },
       "desc_i18n": {
-        "ja": "荒川に架かる東京都道314号の橋。足立区柳原と葛飾区堀切を結び、橋のたもとの河川敷は芝生が広がる。付近には首都高速の堀切ジャンクションがあり、鉄道・車両の撮影スポットとしても知られる。",
-        "zh": "横跨荒川的都道314号桥梁，连接足立区柳原与葛饰区堀切，桥头河岸绿地开阔。附近有首都高速堀切枢纽，也是铁道与车辆的摄影胜地。",
-        "en": "A bridge of Tokyo Metropolitan Road 314 over the Arakawa River, connecting Yanagihara (Adachi) and Horikiri (Katsushika). The riverside green space at the foot of the bridge is spacious, and the nearby Horikiri Junction of the Shuto Expressway makes it a popular photo spot for trains and vehicles.",
-        "ko": "아라카와 강을 가로지르는 도쿄도도 314호선 다리로, 아다치구 야나기하라와 카츠시카구 호리키리를 연결합니다. 다리 기슭의 강둑 잔디밭이 넓게 펼쳐져 있으며, 인근 수도고속 호리키리 분기점은 철도·차량 촬영 명소로도 알려져 있습니다."
+        "ja": "足立区柳原と葛飾区堀切を結ぶ川の手通り（東京都道314号）の道路橋。現在の橋は1967年に架設され、荒川・綾瀬川などを越える橋梁全体は874.2m。荒川を渡る区間は約514.5m。歩道から荒川の広い河川敷や並行する京成本線の荒川橋梁を眺められる。",
+        "zh": "连接足立区柳原与葛饰区堀切的川之手通（东京都道314号）道路桥。现桥建于1967年，跨越荒川、绫濑川等的整座桥长874.2米，其中荒川段约514.5米。可从步道眺望开阔的荒川河岸和并行的京成本线荒川铁路桥。",
+        "en": "A road bridge on Kawanote-dori (Tokyo Metropolitan Route 314) linking Yanagihara in Adachi with Horikiri in Katsushika. Built in 1967, the entire structure spans 874.2 m across the Arakawa, Ayase and other crossings; the Arakawa section is about 514.5 m. The sidewalk offers views of the wide floodplain and the parallel Keisei Main Line Arakawa railway bridge.",
+        "ko": "아다치구 야나기하라와 가쓰시카구 호리키리를 잇는 가와노테도리(도쿄도도 314호선)의 도로교. 현 교량은 1967년에 건설되었으며 아라카와와 아야세강 등을 건너는 전체 길이는 874.2m, 아라카와 구간은 약 514.5m이다. 보도에서 넓은 강변과 나란히 놓인 게이세이 본선 아라카와 철교를 볼 수 있다."
       },
       "hours_i18n": {
-        "ja": "24時間開放",
-        "zh": "24小时开放",
-        "en": "Open 24 hours",
-        "ko": "24시간 개방"
+        "ja": "24時間通行可",
+        "zh": "全天可通行",
+        "en": "Open to public passage 24 hours",
+        "ko": "24시간 통행 가능"
       },
       "fee_i18n": {
         "ja": "無料",
@@ -5493,27 +5494,90 @@
       },
       "tips_i18n": {
         "ja": [
-          "河川敷の芝生で開放感",
-          "鉄道・首都高の撮影スポット",
-          "堀切菖蒲園へも徒歩圏"
+          "東武スカイツリーライン堀切駅東口から橋の西詰へ徒歩圏",
+          "車道に立ち入らず歩道から見学・撮影",
+          "荒天時や工事による通行規制に注意"
         ],
         "zh": [
-          "河岸绿地开阔",
-          "铁道与首都高摄影点",
-          "步行可达堀切菖蒲园"
+          "东武晴空塔线堀切站东口步行可达桥西端",
+          "请在步道上观赏与拍摄，勿进入机动车道",
+          "注意恶劣天气或施工导致的通行限制"
         ],
         "en": [
-          "Spacious riverside lawn",
-          "Photo spot for trains and expressways",
-          "Within walking distance of Horikiri Iris Garden"
+          "The west end is within walking distance of Horikiri Station (Tobu Skytree Line), East Exit",
+          "Observe and photograph from the sidewalk; stay out of the roadway",
+          "Be aware of restrictions during severe weather or roadworks"
         ],
         "ko": [
-          "강둑 잔디밭이 넓음",
-          "철도·수도고속 촬영 명소",
-          "호리키리 창포원 도보권"
+          "도부 스카이트리라인 호리키리역 동쪽 출구에서 다리 서쪽 끝까지 도보권",
+          "차도에 들어가지 말고 보도에서 관람 및 촬영",
+          "악천후나 공사로 인한 통행 제한에 유의"
         ]
       },
-      "address": "東京都足立区柳原一丁目"
+      "address": "東京都足立区柳原一丁目～葛飾区堀切四丁目",
+      "imageSource": "京浜にけ, CC BY-SA 3.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Katsushika_Tokyo_Horikiri_Bridge_1.JPG; https://creativecommons.org/licenses/by-sa/3.0/; 960px Wikimedia thumbnail (resized, no additional edits)",
+      "highlights": [
+        {
+          "name": "橋梁と荒川の景観",
+          "name_i18n": {
+            "ja": "橋梁と荒川の景観",
+            "zh": "桥梁与荒川景观",
+            "en": "Bridge and Arakawa views",
+            "ko": "교량과 아라카와 경관"
+          },
+          "desc": "荒川を渡る道路橋と、隣接する京成本線の鉄道橋が並ぶ。河川敷を見渡すと、都心とは異なる広々とした景色が楽しめる。",
+          "desc_i18n": {
+            "ja": "荒川を渡る道路橋と、隣接する京成本線の鉄道橋が並ぶ。河川敷を見渡すと、都心とは異なる広々とした景色が楽しめる。",
+            "zh": "道路桥与邻近的京成本线铁路桥并行，俯瞰河岸可见开阔的城市河川景观。",
+            "en": "The road bridge crosses the river alongside the Keisei railway bridge, with broad views of the river and its floodplain.",
+            "ko": "도로교와 인접한 게이세이 본선 철교가 나란히 놓여 있으며 넓은 강변 경관을 감상할 수 있다."
+          },
+          "image": "../images/観光地/堀切橋（荒川）_橋梁と荒川の景観.jpg",
+          "imageSource": "Nesnad, CC BY 4.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Horikiribridge-fromabove-2019-1-7.jpg; https://creativecommons.org/licenses/by/4.0/; 960px Wikimedia thumbnail (resized, no additional edits)",
+          "sourceUrl": "https://www.kensetsu.metro.tokyo.lg.jp/content/000046962.pdf#page=96",
+          "sourceType": "official"
+        },
+        {
+          "name": "京成本線の荒川橋梁",
+          "name_i18n": {
+            "ja": "京成本線の荒川橋梁",
+            "zh": "京成本线荒川铁路桥",
+            "en": "Keisei Main Line Arakawa railway bridge",
+            "ko": "게이세이 본선 아라카와 철교"
+          },
+          "desc": "堀切橋の近くを走る京成本線の列車と、鉄道橋・首都高速が重なる景観。写真は2020年当時の周辺の様子。",
+          "desc_i18n": {
+            "ja": "堀切橋の近くを走る京成本線の列車と、鉄道橋・首都高速が重なる景観。写真は2020年当時の周辺の様子。",
+            "zh": "堀切桥附近的京成本线列车、铁路桥和首都高速构成立体交通景观。照片记录的是2020年当时的景象。",
+            "en": "Trains on the nearby Keisei Main Line, its railway bridge and the expressway form a layered transport landscape. The photo shows the area in 2020.",
+            "ko": "호리키리 다리 인근 게이세이 본선 열차와 철교, 수도고속도로가 겹쳐 보이는 교통 경관. 사진은 2020년 당시 모습이다."
+          },
+          "image": "../images/観光地/堀切橋（荒川）_京成本線の荒川橋梁.jpg",
+          "imageSource": "Scott Kouchi / Real Estate Japan, CC BY 2.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Keisei_3011_Keisei_Main_Line_over_the_Horikiri_Bridge_2020-06-27.jpg; https://creativecommons.org/licenses/by/2.0/; 960px Wikimedia thumbnail (resized, no additional edits)",
+          "sourceUrl": "https://www.ktr.mlit.go.jp/ktr_content/content/000873940.pdf#page=21",
+          "sourceType": "official"
+        },
+        {
+          "name": "堀切橋の橋名板",
+          "name_i18n": {
+            "ja": "堀切橋の橋名板",
+            "zh": "堀切桥铭牌",
+            "en": "Horikiri Bridge nameplate",
+            "ko": "호리키리 다리 명판"
+          },
+          "desc": "橋の名称が刻まれた橋名板。橋の歴史を感じられる小さな見どころ。写真は2021年撮影。",
+          "desc_i18n": {
+            "ja": "橋の名称が刻まれた橋名板。橋の歴史を感じられる小さな見どころ。写真は2021年撮影。",
+            "zh": "刻有桥名的铭牌，是了解桥梁历史的小看点。照片拍摄于2021年。",
+            "en": "A bridge nameplate bearing the bridge’s name, a small detail of its history. Photographed in 2021.",
+            "ko": "다리 이름이 새겨진 명판으로 교량의 역사를 느낄 수 있는 작은 볼거리. 2021년 촬영."
+          },
+          "image": "../images/観光地/堀切橋（荒川）_堀切橋の橋名板.jpg",
+          "imageSource": "Higa4, CC0 1.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Horikiri_Bridge_plate_01.jpg; https://creativecommons.org/publicdomain/zero/1.0/; 960px Wikimedia thumbnail (resized, no additional edits)",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horikiri_Bridge_plate_01.jpg",
+          "sourceType": "secondary"
+        }
+      ]
     },
     {
       "name": "柳原商栄会商店街",
