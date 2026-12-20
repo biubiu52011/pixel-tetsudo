@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-21",
+  "base": "07c76e68896cea25c8b618df6ff9ea3994b4aeb6",
+  "name": "綾瀬神社",
+  "sources": [
+    "https://www.tesshow.jp/adachi/shrine_ayase_ayase.html",
+    "https://www.adachi-asahi.jp/?p=15724",
+    "https://map.yahoo.co.jp/v3/place/EJqqDdKpEaQ",
+    "https://vinformation.net/geography/2025/07/12/pg510071/"
+  ],
+  "historicalEvidence": "足立風土記綾瀬地区（猫の足あと引用）记载两社1755年创立传说、1973年合祀；2012足立朝日记载1975年重建及合祀、狛犬。合祀年份有差异，正文使用1970年代。",
+  "coordinateEvidence": {
+    "sourceUrl": "https://map.yahoo.co.jp/v3/place/EJqqDdKpEaQ",
+    "raw": [
+      35.76078051814711,
+      139.82064577087306
+    ],
+    "secondarySource": "https://vinformation.net/geography/2025/07/12/pg510071/",
+    "secondary": [
+      35.7607,
+      139.8206
+    ],
+    "note": "Yahoo 地图页面 coordinate/route 数据和独立地理资料支持修正；为代表点而非入口。"
+  },
+  "before": {
+    "name": "綾瀬神社",
+    "coord": [
+      35.76061,
+      139.82111
+    ],
+    "dist": "5 min walk",
+    "desc": "旧伊藤谷村の鎮守だった氷川神社と第六天社（後の胡録神社）が1970年代に合祀され、綾瀬神社となった。氷川神社は1755年創建と伝わる。",
+    "tags": [
+      "all",
+      "shrine"
+    ],
+    "image": "../images/観光地/綾瀬神社.jpg",
+    "bestTime": "日中",
+    "hours": "境内は自由に参拝可",
+    "fee": "無料",
+    "tips": [
+      "須佐之男命と淤母陀琉神を祀り、境内には稲荷社・三峰社もある。二つの村社が一つになった歴史を伝える。",
+      "旧伊藤谷村ゆかりの薬師寺と合わせて、綾瀬駅周辺に残る村落の歴史をたどれる。"
+    ],
+    "name_i18n": {
+      "ja": "綾瀬神社",
+      "zh": "绫濑神社",
+      "en": "Ayase Shrine",
+      "ko": "아야세 신사"
+    },
+    "desc_i18n": {
+      "ja": "旧伊藤谷村の鎮守だった氷川神社と第六天社（後の胡録神社）が1970年代に合祀され、綾瀬神社となった。氷川神社は1755年創建と伝わる。",
+      "zh": "原伊藤谷村的镇守冰川神社与第六天社（后称胡录神社）于1970年代合祀形成绫濑神社。冰川神社相传始建于1755年。",
+      "en": "Ayase Shrine was formed in the 1970s by combining two guardian shrines of former Itoya village: Hikawa and Dairokuten, later Koroku. Hikawa is traditionally dated to 1755.",
+      "ko": "옛 이토야 마을의 수호 신사 히카와 신사와 다이로쿠텐사(후의 고로쿠 신사)가 1970년대에 합사되어 아야세 신사가 되었다. 히카와 신사는 1755년 창건으로 전해진다."
+    },
+    "hours_i18n": {
+      "ja": "境内は自由に参拝可",
+      "zh": "院内自由参拜",
+      "en": "Free to worship within the grounds",
+      "ko": "경내 자유 참배"
+    },
+    "fee_i18n": {
+      "ja": "無料",
+      "zh": "免费",
+      "en": "Free",
+      "ko": "무료"
+    },
+    "bestTime_i18n": {
+      "ja": "日中",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "須佐之男命と淤母陀琉神を祀り、境内には稲荷社・三峰社もある。二つの村社が一つになった歴史を伝える。",
+        "旧伊藤谷村ゆかりの薬師寺と合わせて、綾瀬駅周辺に残る村落の歴史をたどれる。"
+      ],
+      "zh": [
+        "供奉须佐之男命与淤母陀琉神，境内另有稻荷社、三峰社，见证两座村社合并的历史。",
+        "可结合与旧伊藤谷村有关的药师寺，探访绫濑站周边的旧村历史。"
+      ],
+      "en": [
+        "The shrine honours Susanoo and Omodaru, with smaller Inari and Mitsumine shrines reflecting its religious history.",
+        "Explore the history of the former village around Ayase Station together with nearby Yakushiji."
+      ],
+      "ko": [
+        "스사노오와 오모다루를 모시며 경내에 이나리사와 미쓰미네사도 있다. 두 마을 신사가 합쳐진 역사를 전한다.",
+        "인근 야쿠시지와 함께 아야세역 주변에 남은 옛 마을의 역사를 살펴볼 수 있다."
+      ]
+    },
+    "address": "東京都足立区綾瀬1-34-26"
+  },
+  "after": {
+    "name": "綾瀬神社",
+    "coord": [
+      35.760781,
+      139.820646
+    ],
+    "dist": "5 min walk",
+    "desc": "綾瀬駅西口近くにある、旧伊藤谷村の鎮守を受け継ぐ神社。氷川神社と第六天社（後の胡録神社）はともに1755年創建と伝わり、1970年代に合祀された。境内には旧両社ゆかりの稲荷社と三峰社が残り、地域の歴史を伝えている。",
+    "tags": [
+      "all",
+      "shrine"
+    ],
+    "image": "../images/観光地/綾瀬神社.jpg",
+    "bestTime": "日中",
+    "hours": "境内は自由に参拝可",
+    "fee": "無料",
+    "tips": [
+      "綾瀬駅西口から徒歩約3～5分。",
+      "須佐之男命と淤母陀琉神を祀る。旧伊藤谷村ゆかりの薬師寺と合わせて巡るのもおすすめ。"
+    ],
+    "name_i18n": {
+      "ja": "綾瀬神社",
+      "zh": "绫濑神社",
+      "en": "Ayase Shrine",
+      "ko": "아야세 신사"
+    },
+    "desc_i18n": {
+      "ja": "綾瀬駅西口近くにある、旧伊藤谷村の鎮守を受け継ぐ神社。氷川神社と第六天社（後の胡録神社）はともに1755年創建と伝わり、1970年代に合祀された。境内には旧両社ゆかりの稲荷社と三峰社が残り、地域の歴史を伝えている。",
+      "zh": "位于绫濑站西口附近，承袭旧伊藤谷村镇守信仰的神社。冰川神社与第六天社（后称胡录神社）相传均创建于1755年，于20世纪70年代合祀。境内保留与原两社相关的稻荷社和三峰社，见证当地历史。",
+      "en": "Near the west exit of Ayase Station, this shrine carries on the tradition of the former Itoya village guardians. Hikawa Shrine and Dairokuten Shrine (later Koroku Shrine), both traditionally founded in 1755, were merged in the 1970s. The Inari and Mitsumine auxiliary shrines preserve their local history.",
+      "ko": "아야세역 서쪽 출구 인근에 있는 옛 이토야 마을의 수호 신사를 계승한 신사다. 히카와 신사와 다이로쿠텐사(후의 고로쿠 신사)는 모두 1755년 창건되었다고 전해지며 1970년대에 합사되었다. 경내의 이나리사와 미쓰미네사는 옛 두 신사의 역사를 전한다."
+    },
+    "hours_i18n": {
+      "ja": "境内は自由に参拝可",
+      "zh": "院内自由参拜",
+      "en": "Free to worship within the grounds",
+      "ko": "경내 자유 참배"
+    },
+    "fee_i18n": {
+      "ja": "無料",
+      "zh": "免费",
+      "en": "Free",
+      "ko": "무료"
+    },
+    "bestTime_i18n": {
+      "ja": "日中",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "綾瀬駅西口から徒歩約3～5分。",
+        "須佐之男命と淤母陀琉神を祀る。旧伊藤谷村ゆかりの薬師寺と合わせて巡るのもおすすめ。"
+      ],
+      "zh": [
+        "从绫濑站西口步行约3～5分钟。",
+        "供奉须佐之男命与淤母陀琉神，也可结合与旧伊藤谷村相关的药师寺一同参访。"
+      ],
+      "en": [
+        "About 3–5 minutes on foot from Ayase Station west exit.",
+        "The shrine honours Susanoo and Omodaru. Nearby Yakushiji is another place connected to the former Itoya village."
+      ],
+      "ko": [
+        "아야세역 서쪽 출구에서 도보 약 3~5분.",
+        "스사노오와 오모다루를 모신다. 옛 이토야 마을과 관련된 인근 야쿠시지도 함께 둘러볼 수 있다."
+      ]
+    },
+    "address": "東京都足立区綾瀬1-34-26",
+    "highlights": [
+      {
+        "name": "拝殿",
+        "name_i18n": {
+          "ja": "拝殿",
+          "zh": "拜殿",
+          "en": "Worship hall",
+          "ko": "배전"
+        },
+        "desc": "1975年に建て替えられた社殿。正面から参拝できる。",
+        "desc_i18n": {
+          "ja": "1975年に建て替えられた社殿。正面から参拝できる。",
+          "zh": "1975年重建的社殿，可在正面参拜。",
+          "en": "The shrine building was rebuilt in 1975; worshippers can pray at the front.",
+          "ko": "1975년에 재건된 신사 건물로 정면에서 참배할 수 있다."
+        },
+        "image": "../images/観光地/綾瀬神社_拝殿.jpg",
+        "sourceUrl": "https://www.tesshow.jp/adachi/shrine_ayase_ayase.html",
+        "sourceType": "secondary"
+      },
+      {
+        "name": "稲荷社・三峰社",
+        "name_i18n": {
+          "ja": "稲荷社・三峰社",
+          "zh": "稻荷社・三峰社",
+          "en": "Inari and Mitsumine shrines",
+          "ko": "이나리사·미쓰미네사"
+        },
+        "desc": "稲荷社は旧氷川社、三峰社は旧第六天社の末社。二つの鎮守が合祀された歴史を伝える。",
+        "desc_i18n": {
+          "ja": "稲荷社は旧氷川社、三峰社は旧第六天社の末社。二つの鎮守が合祀された歴史を伝える。",
+          "zh": "稻荷社原属冰川社，三峰社原属第六天社，见证两座镇守神社合祀的历史。",
+          "en": "Inari belonged to the former Hikawa shrine and Mitsumine to Dairokuten, preserving the history of their merger.",
+          "ko": "이나리사는 옛 히카와사, 미쓰미네사는 옛 다이로쿠텐사의 말사로 두 신사의 합사 역사를 전한다."
+        },
+        "image": "../images/観光地/綾瀬神社_稲荷社・三峰社.jpg",
+        "sourceUrl": "https://www.tesshow.jp/adachi/shrine_ayase_ayase.html",
+        "sourceType": "secondary"
+      },
+      {
+        "name": "狛犬",
+        "name_i18n": {
+          "ja": "狛犬",
+          "zh": "狛犬（守护石像）",
+          "en": "Komainu guardian statues",
+          "ko": "고마이누 수호상"
+        },
+        "desc": "社殿前に立つ一対の狛犬。1975年の社殿建て替えと同時に建立されたとされる。写真は2012年の掲載資料。",
+        "desc_i18n": {
+          "ja": "社殿前に立つ一対の狛犬。1975年の社殿建て替えと同時に建立されたとされる。写真は2012年の掲載資料。",
+          "zh": "社殿前的一对守护石像，据报道与1975年重建社殿同期设置。照片刊载于2012年。",
+          "en": "The pair of guardian statues in front of the hall reportedly dates to the 1975 rebuilding. The photo was published in 2012.",
+          "ko": "신사 건물 앞의 한 쌍의 수호상은 1975년 재건 당시 세워졌다고 전해진다. 사진은 2012년 게재 자료다."
+        },
+        "image": "../images/観光地/綾瀬神社_狛犬.jpg",
+        "sourceUrl": "https://www.adachi-asahi.jp/?p=15724",
+        "sourceType": "secondary"
+      }
+    ]
+  },
+  "previousCover": {
+    "path": "images/観光地/綾瀬神社.jpg",
+    "sha256": "4617bb1f236fb8f87da2331ae0f6c6470892252c77f375ea3bfa466a0ccc1fa5",
+    "status": "既有封面实景社号可见，身份确认，原许可记录待核，保留原引用"
+  },
+  "photos": [
+    {
+      "name": "拝殿",
+      "sourcePage": "https://www.tesshow.jp/adachi/shrine_ayase_ayase.html",
+      "originalUrl": "https://www.tesshow.jp/adachi/images/shrine/ayase_ayase2.jpg",
+      "publisher": "猫の足あと",
+      "authorization": "2026-12-21 用户明确确认可公开使用及裁切入库；仅限本次指定照片",
+      "identityVerification": "目视核对实景与来源说明，Pillow 全像素解码",
+      "processing": "来源刊载 JPEG 原始字节，不裁切、不放大",
+      "dimensions": [
+        720,
+        540
+      ],
+      "bytes": 69114,
+      "sha256": "a97b96ec185c991811ac4563faebedb819eb7e878206001715fffc05b5ceb99b",
+      "gitBlobSha": "c583e79f438b3860e860c9f6a7d1a5c57ff84c8c",
+      "targetPath": "images/観光地/綾瀬神社_拝殿.jpg"
+    },
+    {
+      "name": "稲荷社・三峰社",
+      "sourcePage": "https://www.tesshow.jp/adachi/shrine_ayase_ayase.html",
+      "originalUrl": "https://www.tesshow.jp/adachi/images/shrine/ayase_ayase3.jpg",
+      "publisher": "猫の足あと",
+      "authorization": "2026-12-21 用户明确确认可公开使用及裁切入库；仅限本次指定照片",
+      "identityVerification": "目视核对实景与来源说明，Pillow 全像素解码",
+      "processing": "来源刊载 JPEG 原始字节，不裁切、不放大",
+      "dimensions": [
+        720,
+        540
+      ],
+      "bytes": 64175,
+      "sha256": "a7ac4de767ce79f6f2f06c41e17e514f3935811c4b235c9c3efe8689f534b63f",
+      "gitBlobSha": "e142a73da014d5f33752a819ce0a2c96bc07e1f5",
+      "targetPath": "images/観光地/綾瀬神社_稲荷社・三峰社.jpg"
+    },
+    {
+      "name": "狛犬",
+      "sourcePage": "https://www.adachi-asahi.jp/?p=15724",
+      "originalUrl": "https://www.adachi-asahi.jp/wp-content/uploads/2012/08/60eddd3c268bcd08002ae4b0fbd5ee53.jpg",
+      "publisher": "足立朝日",
+      "authorization": "2026-12-21 用户明确确认可公开使用及裁切入库；仅限本次指定照片",
+      "identityVerification": "目视核对实景与来源说明，Pillow 全像素解码",
+      "processing": "来源刊载 JPEG 原始字节，不裁切、不放大",
+      "dimensions": [
+        400,
+        263
+      ],
+      "bytes": 54809,
+      "sha256": "053df2c501aa6e6f1d3dd4ca44316d69c9d4521e425f6191ea3a52b69b08f28b",
+      "gitBlobSha": "52e25104eb93b264a9d4ec94104b2054392f8a3c",
+      "targetPath": "images/観光地/綾瀬神社_狛犬.jpg"
+    }
+  ],
+  "scope": "保留当前 URL station 上下文与现有开放/费用字段；未确认御朱印或社务所时间不新增。"
+}

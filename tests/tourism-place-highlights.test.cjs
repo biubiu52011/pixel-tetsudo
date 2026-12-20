@@ -109,3 +109,44 @@ test('堀切橋四张开放许可实拍、实际桥梁资料及四语看点署�
     assert.doesNotMatch(C.buildGuideHtml({highlights:[bad]}),/class="highlight-photo-credit"|evil\.example|example\.com/);
   }
 });
+
+test('綾瀬神社坐标、四语看点与三张用户授权实拍', () => {
+  const crypto = require('node:crypto');
+  const audit = JSON.parse(read('data/audits/tourism-ayase-shrine-review-20261221.json'));
+  const spot = JSON.parse(read('data/core/tourism_data.json')).spots.find(s => s.name === audit.name);
+  assert.deepEqual(spot, audit.after);
+  assert.deepEqual(spot.coord, [35.760781,139.820646]);
+  for (const key of ['name','image','address','hours','fee','dist','bestTime']) assert.equal(spot[key], audit.before[key]);
+  assert.equal(spot.highlights.length, 3);
+  assert.equal(audit.photos.length, 3);
+  const files = require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  const bytes = f => fs.readFileSync(path.resolve(__dirname,'..',f));
+  for (const [i,m] of audit.photos.entries()) {
+    assert.equal(spot.highlights[i].image,'../'+m.targetPath);
+    assert.ok(files.has(m.targetPath));
+    const b=bytes(m.targetPath);
+    assert.equal(b.length,m.bytes);
+    assert.equal(b.subarray(0,2).toString('hex'),'ffd8');
+    assert.equal(crypto.createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.gitBlobSha);
+    assert.match(m.authorization,/用户明确确认/);
+  }
+  assert.equal(crypto.createHash('sha256').update(bytes(audit.previousCover.path)).digest('hex'),audit.previousCover.sha256);
+  assert.ok(!files.has('data/audits/tourism-ayase-shrine-review-20261221.json'));
+  const sandbox={window:{t:key=>key}};
+  vm.runInNewContext(read('js/tourism-core.js'),sandbox);
+  const C=sandbox.window.TourismDetailCore;
+  for (const lang of ['ja','zh','en','ko']) {
+    C.state.lang=lang;
+    assert.match(spot.desc_i18n[lang],/1755/);
+    assert.match(spot.desc_i18n[lang],lang === 'zh' ? /20世纪70年代/ : /1970/);
+    assert.match(spot.tips_i18n[lang][0],/3[～–~]5/);
+    const html=C.buildGuideHtml(spot);
+    assert.equal((html.match(/class="highlight-photo"/g)||[]).length,3);
+    assert.doesNotMatch(html,/https?:\/\/|<a\b/);
+    for(const h of spot.highlights) {
+      assert.ok(html.includes(C.escapeHtml(h.name_i18n[lang])));
+      assert.ok(html.includes(C.escapeHtml(h.desc_i18n[lang])));
+    }
+  }
+});
