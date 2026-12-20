@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 'use strict';
-// Canonical manifest -> static HTML tags. Defer preserves DOMContentLoaded and
+// Canonical manifest -> static HTML tags; refresh existing local stylesheet cache keys.
+// Defer preserves DOMContentLoaded and
 // the global-script dependency order while allowing parallel network requests.
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..'), spec = require('./page-scripts.json');
@@ -15,8 +16,9 @@ function expand(items, stack = []) {
     return expand(spec.groups[name], [...stack, name]);
   });
 }
-function version(asset) {
-  if (!/^(js|data)\/[a-zA-Z0-9_./-]+\.js$/.test(asset) || asset.includes('..')) throw Error('Unsafe asset: ' + asset);
+function version(asset, kind = 'script') {
+  const allowed = kind === 'style' ? /^css\/[a-zA-Z0-9_./-]+\.css$/ : /^(js|data)\/[a-zA-Z0-9_./-]+\.js$/;
+  if (!allowed.test(asset) || asset.includes('..')) throw Error('Unsafe asset: ' + asset);
   // Git stores these text assets with LF even when core.autocrlf checks them
   // out as CRLF on Windows. Hash the canonical bytes that will be committed so
   // generated cache keys remain identical across developer machines and CI.
@@ -26,6 +28,15 @@ function version(asset) {
 function tags(assets, phase) {
   if (new Set(assets).size !== assets.length) throw Error('Repeated script: ' + assets.join(','));
   return assets.map(s => '    <script' + (phase === 'body' ? ' defer' : '') + ' src="../' + s + '?v=' + version(s) + '"></script>').join('\n');
+}
+// Preserve the owning page's stylesheet selection, ordering and attributes.
+// Only the local CSS href's cache key is generated; external URLs are not touched.
+function syncStyles(html) {
+  return html.replace(/<link\b[^>]*>/gi, tag => {
+    if (!/\brel=["']stylesheet["']/i.test(tag)) return tag;
+    return tag.replace(/(\bhref=["'])\.\.\/(css\/[a-zA-Z0-9_./-]+\.css)(?:\?v=[^"'#]*)?(["'])/g,
+      (_, prefix, asset, suffix) => prefix + '../' + asset + '?v=' + version(asset, 'style') + suffix);
+  });
 }
 function region(html, phase, text, filename) {
   const a = '    <!-- pt:scripts:' + phase + ':start -->', b = '    <!-- pt:scripts:' + phase + ':end -->';
@@ -74,6 +85,7 @@ for (const [name, items] of Object.entries(spec.pages)) {
       '\n    </template>';
     result = region(result, 'lazy', inert, file);
   }
+  result = syncStyles(result);
   if ((result.match(/<script\b/gi) || []).length !== head.length + body.length) throw Error('Unexpected script outside manifest: ' + name);
   if (result !== original) {
     stale++;
@@ -84,4 +96,4 @@ for (const [name, items] of Object.entries(spec.pages)) {
 if (check && stale) {
   console.error('Run node scripts/sync-page-scripts.cjs');
   process.exitCode = 1;
-} else console.log('Page script manifest OK (' + Object.keys(spec.pages).length + ' pages)');
+} else console.log('Page script manifest and stylesheet fingerprints OK (' + Object.keys(spec.pages).length + ' pages)');

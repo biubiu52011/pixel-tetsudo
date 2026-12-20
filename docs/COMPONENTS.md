@@ -147,7 +147,7 @@ RouteSearch/RouteTimetable 仍为业务计算所有者，页面控件不复制�
 - 观光详情页：语言/站点外壳 -> 核心加载器 -> 观光详情底座 -> 类型控制器。
 
 按顺序加载的经典脚本模型要求公共 `window.*` 门面在消费者执行前已存在。应通过现有
-工具更新 `scripts/page-scripts.json`、生成页面标签和相关缓存指纹，不得手工维护第二份脚本清单。
+工具更新 `scripts/page-scripts.json`、生成页面标签和相关缓存指纹，不得手工维护第二份脚本清单。现有页面本地 CSS 的缓存键也由 `scripts/sync-page-scripts.cjs` 计算，保留各页挂载归属和顺序；CI 预检使用 `--check` 拒绝过期指纹。
 
 ## 6. 生成数据与证据数据
 

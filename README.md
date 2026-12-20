@@ -55,6 +55,8 @@ node --test tests/train-position-service-day.test.cjs
 git diff --check
 ```
 
+修改 JS 或本地 CSS 后运行 `node scripts/sync-page-scripts.cjs` 同步页面资源指纹；无需手工更新 CSS 缓存键。
+
 观光地图、景点指南和搜索条件分别运行 `tests/tourism-geometry.test.cjs`、
 `tests/tourism-spot-tips.test.cjs`、`tests/route-search-conditions.test.cjs`（使用 `node --test`）。
 再根据实际变更组件运行其他测试。本地测试、哈希比较或截图都不等于生产验收。

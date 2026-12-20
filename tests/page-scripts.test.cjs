@@ -2,11 +2,45 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path');
-const { execFileSync } = require('node:child_process');
+const { execFileSync, spawnSync } = require('node:child_process');
+const os = require('node:os'), crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..'), spec = require('../scripts/page-scripts.json');
 const expand = items => items.flatMap(x => x.startsWith('@') ? expand(spec.groups[x.slice(1)]) : [x]);
 test('page manifest and HTML are synchronized', () => {
   execFileSync(process.execPath, ['scripts/sync-page-scripts.cjs', '--check'], { cwd: root });
+});
+test('stylesheet fingerprints are synchronized by the existing page manifest tool', () => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'pt-page-assets-'));
+  try {
+    for (const dir of ['scripts', 'pages', 'css']) fs.mkdirSync(path.join(temp, dir));
+    fs.copyFileSync(path.join(root, 'scripts/sync-page-scripts.cjs'), path.join(temp, 'scripts/sync-page-scripts.cjs'));
+    fs.writeFileSync(path.join(temp, 'scripts/page-scripts.json'), JSON.stringify({version:1, groups:{}, head:[], pages:{home:[]}}));
+    const page = path.join(temp, 'pages/home.html');
+    const css = path.join(temp, 'css/style.css');
+    const source = [
+      '<link rel="stylesheet" href="../css/style.css?v=000000000000" />',
+      '<link rel="stylesheet" href="https://example.com/style.css?v=external" />',
+      '    <!-- pt:scripts:head:start -->','    <!-- pt:scripts:head:end -->',
+      '    <!-- pt:scripts:body:start -->','    <!-- pt:scripts:body:end -->'
+    ].join('\n');
+    fs.writeFileSync(page, source);
+    const hash = content => crypto.createHash('sha1').update('blob ' + Buffer.byteLength(content) + '\0' + content).digest('hex').slice(0,12);
+    const run = (...args) => spawnSync(process.execPath, ['scripts/sync-page-scripts.cjs', ...args], {cwd:temp, encoding:'utf8'});
+    fs.writeFileSync(css, 'body{color:red}\r\n');
+    assert.equal(run('--check').status, 1, 'stale CSS fails preflight');
+    assert.equal(fs.readFileSync(page,'utf8'), source, 'check never writes');
+    const expected = hash('body{color:red}\n');
+    assert.equal(run().status, 0);
+    const actual = fs.readFileSync(page,'utf8');
+    assert.ok(actual.includes('../css/style.css?v=' + expected));
+    assert.ok(actual.includes('https://example.com/style.css?v=external'));
+    assert.equal(run('--check').status, 0);
+    fs.writeFileSync(css, 'body{color:blue}\n');
+    assert.equal(run('--check').status, 1, 'CSS modification invalidates the page cache key');
+    assert.equal(run().status, 0);
+    assert.ok(fs.readFileSync(page,'utf8').includes('../css/style.css?v=' + hash('body{color:blue}\n')));
+    assert.equal(run('--check').status, 0);
+  } finally { fs.rmSync(temp, {recursive:true, force:true}); }
 });
 test('all assets follow ordered, non-async script loading with shared cache keys', () => {
   const seen = new Map();

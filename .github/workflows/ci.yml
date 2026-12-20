@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify canonical and generated artifacts
         run: node data/core/generate-all.js --check
-      - name: Verify ordered page scripts
+      - name: Verify ordered page scripts and stylesheet fingerprints
         run: node scripts/sync-page-scripts.cjs --check
       - name: Verify tourism audit and historical evidence
         run: node --test tests/tourism-shops.test.cjs
