@@ -4,6 +4,11 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-20 — さかづきBrewing 八款推荐图片补全
+
+- 基线 `7992f71`；用户确认 Hot Pepper 店家菜单7张及足立朝日1张实拍公开使用、裁切及入库授权。全部逐张目视核对，保留刊载原始JPEG/PNG字节及尺寸，不恢复历史撤图。来源、身份、授权及哈希见 `data/audits/tourism-sakazuki-image-intake-20261220.json`。八款推荐、价格、四语事实、现址、营业时间、预算与原封面不变；缺商品图448→440。
+- canonical、compact、file://、缓存159→160、七页指纹同步；观光/页面/文档194/194、换乘197/197、生成产物及manifest检查通过。DIRECT_MAIN；正式 CI/CD 及线上回读待核。
+
 
 ## 2026-12-20 — VIET MART 五款推荐及现店封面
 

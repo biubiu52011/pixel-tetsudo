@@ -276,6 +276,31 @@ function reviewedRecommendationMappings() {
     assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
     const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
   }
+  const sakazuki=JSON.parse(source('data/audits/tourism-sakazuki-image-intake-20261220.json'));
+  assert.equal(sakazuki.thirdPartyImageIntake.authorizationConfirmed,true);
+  const sakamaps=sakazuki.thirdPartyImageIntake.activeMappings;
+  assert.equal(sakamaps.length,8);
+  assert.equal(new Set(sakamaps.map(m=>m.originalSha256)).size,8);
+  for(const [i,m] of sakamaps.entries()){
+    assert.equal(m.name,'さかづきBrewing');
+    assert.equal(m.index,90+i);
+    assert.deepEqual(m.before,sakazuki.before.menu[i]);
+    assert.deepEqual(m.after,{...m.before,img:m.img,imageSource:m.author+'; '+m.sourcePage});
+    assert.equal(m.source,'third_party_user_authorized');
+    assert.equal(m.rightsStatus,'public_use_confirmed_by_user');
+    assert.equal(m.sourcePage,i===0?'https://www.adachi-asahi.jp/?p=43807':'https://www.hotpepper.jp/strJ001246895/food/');
+    assert.match(m.sourceUrl,i===0?/^https:\/\/www\.adachi-asahi\.jp\/wp-content\/uploads\/2026\/05\/[a-f0-9]+\.png$/:/^https:\/\/imgfp\.hotp\.jp\/IMGH\/\d+\/\d+\/P\d+\/P\d+_480\.jpg$/);
+    assert.equal(m.img,'../images/料理/'+m.name+'_'+m.index+'_'+m.item+(i===0?'.png':'.jpg'));
+    assert.deepEqual(m.dimensions,m.originalDimensions);
+    assert.equal(m.originalSha256,m.sha256);
+    const b=fs.readFileSync(path.resolve(__dirname,'..',m.img.slice(3)));
+    assert.equal(b.length,m.byteLength);
+    if(i===0) assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+    else { assert.equal(b.subarray(0,2).toString('hex'),'ffd8'); assert.equal(b.subarray(-2).toString('hex'),'ffd9'); }
+    assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
+    const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
+  }
   return mappings;
 }
 function execute(file, sandbox) {
@@ -2009,7 +2034,14 @@ test('さかづきBrewing 西口现址、四语详情及八项店家菜单回归
   const data = JSON.parse(source('data/core/tourism_data.json'));
   const review = JSON.parse(source('data/core/tourism_sakazuki_brewing_review_20261219.json'));
   const spot = data.spots.find(s=>s.name===review.name);
-  assert.deepEqual(spot,review.after);
+  const intake=JSON.parse(source('data/audits/tourism-sakazuki-image-intake-20261220.json'));
+  assert.deepEqual(intake.before,review.after);
+  const expected=structuredClone(intake.before);
+  expected.menu=intake.thirdPartyImageIntake.activeMappings.map(m=>m.after);
+  assert.deepEqual(spot,expected);
+  const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  assert.ok(!files.has('data/audits/tourism-sakazuki-image-intake-20261220.json'));
+  for(const m of spot.menu) assert.ok(files.has(m.img.slice(3)));
   assert.equal(review.before.address,'東京都足立区千住旭町11-10');
   assert.equal(spot.address,'東京都足立区千住1-20-11');
   assert.deepEqual(spot.coord,[35.7482457,139.80157937055]);
@@ -2017,7 +2049,7 @@ test('さかづきBrewing 西口现址、四语详情及八项店家菜单回归
   assert.deepEqual(spot.tags,['all','drink','food','bar']);
   assert.equal(spot.menu.length,8);
   assert.deepEqual(spot.menu.map(m=>m.price),['580円（税込）','580円～','1,500円（税込）','2,400円（税込）','850円（税込）','2,400円（税込）','980円（税込）','950円（税込）']);
-  assert.ok(spot.menu.every(m=>m.sourceType==='official'&&m.verifiedAt==='2026-12-19'&&!m.img&&!m.cover));
+  assert.ok(spot.menu.every(m=>m.sourceType==='official'&&m.verifiedAt==='2026-12-19'&&m.img&&!m.cover));
   assert.deepEqual(spot.menu.map(m=>m.sourceUpdatedAt),['2024-12-04','2024-12-04',...Array(6).fill('2026-08-27')]);
   assert.equal(spot.image,review.before.image);
   assert.equal(createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'..',spot.image.replace(/^\.\.\//,'')))).digest('hex'),review.imageReview.sha256);
@@ -2036,8 +2068,9 @@ test('さかづきBrewing 西口现址、四语详情及八项店家菜单回归
     assert.ok(html.includes(C.escapeHtml(spot.desc_i18n[lang])));
     assert.ok(html.includes('¥3,000～3,999'));
     for(const time of ['16:00','13:00','22:30','21:30'])assert.ok(html.includes(time),lang+time);
-    assert.doesNotMatch(html,/L\.O\.|最后点单|last order|주문 마감|dp-dish-img|dp-dish-photo-source/);
-    assert.match(html,/class="dp-menu-inline-toggle"/);
+    assert.doesNotMatch(html,/L\.O\.|最后点单|last order|주문 마감|dp-dish-photo-source/);
+    assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,8);
+    for(const m of spot.menu) assert.ok(html.includes(C.escapeHtml(m.img)),lang);
     assert.equal((html.match(/class="dp-dish-price"/g)||[]).length,8);
     for(const m of spot.menu_i18n)assert.ok(html.includes(C.escapeHtml(m[lang])),lang+' '+m[lang]);
     assert.doesNotMatch(html,/hotpepper\.jp|tabelog\.com|adachikanko\.net|2026-08-27/);
@@ -2218,7 +2251,10 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
   const vietmart=JSON.parse(source('data/audits/tourism-vietmart-review-20261220.json'));
   assert.equal(vietmart.baselineMenuMissing,wakafuji.remainingMenuMissing);
   assert.equal(vietmart.remainingMenuMissing,vietmart.baselineMenuMissing+vietmart.addedMenuItems-vietmart.thirdPartyImageIntake.activeMappings.length);
-  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,vietmart.remainingMenuMissing);
+  const sakazuki=JSON.parse(source('data/audits/tourism-sakazuki-image-intake-20261220.json'));
+  assert.equal(sakazuki.baselineMenuMissing,vietmart.remainingMenuMissing);
+  assert.equal(sakazuki.remainingMenuMissing,sakazuki.baselineMenuMissing-sakazuki.thirdPartyImageIntake.activeMappings.length);
+  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,sakazuki.remainingMenuMissing);
   assert.equal(spots.filter(s=>!s.image).length,vietmart.remainingCoverMissing);
 });
 

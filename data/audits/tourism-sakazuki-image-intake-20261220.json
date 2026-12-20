@@ -1,0 +1,556 @@
+{
+  "date": "2026-12-20",
+  "base": "7992f71a48030746a6acee66a0e130542412282e",
+  "name": "さかづきBrewing",
+  "scope": "仅补齐八项授权实拍，价格、现址、营业时间、主图及四语事实不变。",
+  "before": {
+    "name": "さかづきBrewing",
+    "coord": [
+      35.7482457,
+      139.80157937055
+    ],
+    "dist": "北千住駅西口から徒歩約5分",
+    "desc": "北千住駅西口、千住本町商店街の路地裏にあるクラフトビール醸造所併設のブルーパブ。大手ビールメーカーで醸造・商品開発に携わった醸造家が2016年に創業し、2020年に千住一丁目の現在地へ移転しました。定番のピルスナーやペールエールに加え、季節の素材を用いたビールなど、仕込みによって変わる自家醸造の銘柄を楽しめます。\n\n1階には醸造設備を間近に望める立ち飲みタップルームがあり、飲み比べやビールの持ち帰りにも対応しています。2階は座って食事を楽しめる炭火焼きレストランで、牛ハラミの炭火焼き、ソーセージ、野菜料理などを提供。1名来店限定の食事セットもあり、千住散策の合間の休憩や夕食に利用できます。なお、東口の旧店舗は別店舗「さかづきLab」として営業しています。",
+    "tags": [
+      "all",
+      "drink",
+      "food",
+      "bar"
+    ],
+    "image": "../images/観光地/さかづきBrewing.jpg",
+    "hours": "水～金 16:00～22:30（料理L.O.21:30、ドリンクL.O.22:00）\n土・祝 13:00～22:30（料理L.O.21:30、ドリンクL.O.22:00）\n日 13:00～21:30（料理L.O.20:30、ドリンクL.O.21:00）\n月・火 定休",
+    "fee": "予算3,000～3,999円",
+    "name_i18n": {
+      "ja": "さかづきBrewing",
+      "zh": "Sakazuki Brewing",
+      "en": "Sakazuki Brewing",
+      "ko": "사카즈키 브루잉"
+    },
+    "desc_i18n": {
+      "ja": "北千住駅西口、千住本町商店街の路地裏にあるクラフトビール醸造所併設のブルーパブ。大手ビールメーカーで醸造・商品開発に携わった醸造家が2016年に創業し、2020年に千住一丁目の現在地へ移転しました。定番のピルスナーやペールエールに加え、季節の素材を用いたビールなど、仕込みによって変わる自家醸造の銘柄を楽しめます。\n\n1階には醸造設備を間近に望める立ち飲みタップルームがあり、飲み比べやビールの持ち帰りにも対応しています。2階は座って食事を楽しめる炭火焼きレストランで、牛ハラミの炭火焼き、ソーセージ、野菜料理などを提供。1名来店限定の食事セットもあり、千住散策の合間の休憩や夕食に利用できます。なお、東口の旧店舗は別店舗「さかづきLab」として営業しています。",
+      "zh": "位于北千住站西口、千住本町商店街巷内的一家自设酿造工坊的精酿啤酒餐厅，由曾在大型啤酒企业从事酿造与产品研发的酿酒师于2016年创立，2020年迁至千住一丁目的现址。除了皮尔森和淡色艾尔等常见风格，还会使用应季原料酿造季节限定酒款，供应品种随酿造批次调整。\n\n一楼设有可以近距离看到酿造设备的站立式酒吧，提供多款品鉴及啤酒外带服务；二楼为炭火烤制料理餐厅，供应炭烤牛横膈膜肉、香肠和蔬菜等餐食。另有仅限一人到店的餐饮套餐，适合漫步千住途中休息或用餐。北千住东口的原址目前为另一家店「さかづきLab」。",
+      "en": "A craft-beer brewpub in an alley off Senju Honcho Shopping Street, near the west exit of Kita-senju Station. Founded in 2016 by a brewer experienced in brewing and product development at a major beer company, it relocated to its current Senju 1-chome premises in 2020. House-brewed selections rotate by batch and season, ranging from pilsners and pale ales to seasonal beers made with different ingredients.\n\nThe ground floor has a standing taproom overlooking the brewing equipment, with tasting flights and takeaway beer. Upstairs, the charcoal-grill restaurant serves dishes including grilled beef skirt steak, sausages and vegetables. A set menu is also available for solo diners. The former east-exit premises now operate separately as Sakazuki Lab.",
+      "ko": "기타센주역 서쪽 출구의 센주혼초 상점가 골목에 자리한 수제 맥주 양조장 겸 레스토랑이다. 대형 맥주 회사에서 양조와 상품 개발을 담당했던 양조가가 2016년에 창업했으며, 2020년 센주 1초메의 현재 위치로 이전했다. 필스너와 페일 에일 같은 기본 스타일 외에도 제철 재료를 활용한 계절 맥주를 선보이며 양조 시기에 따라 라인업이 달라진다.\n\n1층에는 양조 설비를 가까이서 볼 수 있는 스탠딩 탭룸이 있어 여러 종류를 비교 시음하거나 맥주를 포장할 수 있다. 2층은 숯불구이 레스토랑으로 소고기 안창살 숯불구이, 소시지, 채소 요리 등을 제공한다. 1인 방문 한정 식사 세트도 마련되어 있다. 동쪽 출구의 이전 매장은 별도 매장인 사카즈키 Lab으로 운영 중이다."
+    },
+    "hours_i18n": {
+      "ja": "水～金 16:00～22:30（料理L.O.21:30、ドリンクL.O.22:00）\n土・祝 13:00～22:30（料理L.O.21:30、ドリンクL.O.22:00）\n日 13:00～21:30（料理L.O.20:30、ドリンクL.O.21:00）\n月・火 定休",
+      "zh": "周三至周五 16:00–22:30（餐食最后点单21:30、饮品最后点单22:00）\n周六及节假日 13:00–22:30（餐食最后点单21:30、饮品最后点单22:00）\n周日 13:00–21:30（餐食最后点单20:30、饮品最后点单21:00）\n周一、周二休息",
+      "en": "Wed–Fri 16:00–22:30 (food last order 21:30; drinks last order 22:00)\nSat & public holidays 13:00–22:30 (food last order 21:30; drinks last order 22:00)\nSun 13:00–21:30 (food last order 20:30; drinks last order 21:00)\nClosed Mon & Tue",
+      "ko": "수~금 16:00~22:30(음식 주문 마감21:30, 음료 주문 마감22:00)\n토·공휴일 13:00~22:30(음식 주문 마감21:30, 음료 주문 마감22:00)\n일 13:00~21:30(음식 주문 마감20:30, 음료 주문 마감21:00)\n월·화 정기휴무"
+    },
+    "fee_i18n": {
+      "ja": "予算3,000～3,999円",
+      "zh": "人均预算3,000～3,999日元",
+      "en": "Budget ¥3,000–3,999 per person",
+      "ko": "1인 예산 3,000~3,999엔"
+    },
+    "address": "東京都足立区千住1-20-11",
+    "menu": [
+      {
+        "item": "shy girl（ピルスナー）",
+        "price": "580円（税込）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.mail.hotpepper.jp/strJ001246895/drink/",
+        "sourceUpdatedAt": "2024-12-04",
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "item": "自家醸造オリジナルビール",
+        "price": "580円～",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.mail.hotpepper.jp/strJ001246895/drink/",
+        "sourceUpdatedAt": "2024-12-04",
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "item": "ほろ酔いセット（お一人様来店限定）",
+        "price": "1,500円（税込）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUpdatedAt": "2026-08-27",
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "item": "牛ハラミの炭火焼き",
+        "price": "2,400円（税込）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUpdatedAt": "2026-08-27",
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "item": "ロメインレタスの焼きシーザーサラダ",
+        "price": "850円（税込）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUpdatedAt": "2026-08-27",
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "item": "本格ドイツソーセージの炭火焼き（80g×3種類）",
+        "price": "2,400円（税込）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUpdatedAt": "2026-08-27",
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "item": "フィッシュ＆チップス～しば漬けタルタル～（2～3人前）",
+        "price": "980円（税込）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUpdatedAt": "2026-08-27",
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "item": "本日のアヒージョ（バゲット4枚付き）",
+        "price": "950円（税込）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUpdatedAt": "2026-08-27",
+        "verifiedAt": "2026-12-19"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "shy girl（ピルスナー）",
+        "zh": "shy girl（皮尔森啤酒）",
+        "en": "shy girl (pilsner)",
+        "ko": "shy girl (필스너)"
+      },
+      {
+        "ja": "自家醸造オリジナルビール",
+        "zh": "店内自酿精酿啤酒",
+        "en": "House-brewed craft beer",
+        "ko": "자체 양조 수제 맥주"
+      },
+      {
+        "ja": "ほろ酔いセット（お一人様来店限定）",
+        "zh": "微醺套餐（仅限单人到店）",
+        "en": "Horoyoi set (solo diners only)",
+        "ko": "호로요이 세트 (1인 방문 한정)"
+      },
+      {
+        "ja": "牛ハラミの炭火焼き",
+        "zh": "炭烤牛横膈膜肉",
+        "en": "Charcoal-grilled beef skirt steak",
+        "ko": "소고기 안창살 숯불구이"
+      },
+      {
+        "ja": "ロメインレタスの焼きシーザーサラダ",
+        "zh": "烤罗马生菜凯撒沙拉",
+        "en": "Grilled romaine Caesar salad",
+        "ko": "구운 로메인 시저 샐러드"
+      },
+      {
+        "ja": "本格ドイツソーセージの炭火焼き（80g×3種類）",
+        "zh": "炭烤德式香肠（三种，每种80克）",
+        "en": "Charcoal-grilled German sausages (3 varieties, 80 g each)",
+        "ko": "독일 소시지 숯불구이 (80g×3종)"
+      },
+      {
+        "ja": "フィッシュ＆チップス～しば漬けタルタル～（2～3人前）",
+        "zh": "炸鱼薯条配柴渍塔塔酱（2～3人份）",
+        "en": "Fish & chips with shibazuke tartar sauce (serves 2–3)",
+        "ko": "시바즈케 타르타르소스 피시 앤 칩스 (2~3인분)"
+      },
+      {
+        "ja": "本日のアヒージョ（バゲット4枚付き）",
+        "zh": "今日西班牙蒜香油煮料理（附4片法棍）",
+        "en": "Ajillo of the day (with 4 baguette slices)",
+        "ko": "오늘의 아히요 (바게트 4조각 포함)"
+      }
+    ]
+  },
+  "authorization": {
+    "confirmedBy": "user",
+    "scope": "Hot Pepper 店家菜单7张及足立朝日 shy girl 实拍1张公开使用、裁切及入库",
+    "confirmation": "确认拥有授权，可全部入库"
+  },
+  "thirdPartyImageIntake": {
+    "authorizationConfirmed": true,
+    "authorizationEvidence": "用户确认八张指定实拍公开使用、裁切及入库。",
+    "activeMappings": [
+      {
+        "name": "さかづきBrewing",
+        "item": "shy girl（ピルスナー）",
+        "index": 90,
+        "img": "../images/料理/さかづきBrewing_90_shy girl（ピルスナー）.png",
+        "sourcePage": "https://www.adachi-asahi.jp/?p=43807",
+        "sourceUrl": "https://www.adachi-asahi.jp/wp-content/uploads/2026/05/a84c7546fde24fbb238629f6e3bcd3c0.png",
+        "author": "足立朝日（报道刊载；摄影者未单独署名）",
+        "identityEvidence": "足立朝日2026-05报道上图图注明确为shy girl。",
+        "originalDimensions": [
+          500,
+          500
+        ],
+        "dimensions": [
+          500,
+          500
+        ],
+        "originalSha256": "9cec5615c4316a372cec1ec58ebe737a906326cc8a0629610bb44e402131b8aa",
+        "byteLength": 323752,
+        "sha256": "9cec5615c4316a372cec1ec58ebe737a906326cc8a0629610bb44e402131b8aa",
+        "blobSha": "0160113c1ca5905d4c6854dab947348226756b45",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载的原始PNG字节，不裁切、不放大。",
+        "before": {
+          "item": "shy girl（ピルスナー）",
+          "price": "580円（税込）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.mail.hotpepper.jp/strJ001246895/drink/",
+          "sourceUpdatedAt": "2024-12-04",
+          "verifiedAt": "2026-12-19"
+        },
+        "after": {
+          "item": "shy girl（ピルスナー）",
+          "price": "580円（税込）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.mail.hotpepper.jp/strJ001246895/drink/",
+          "sourceUpdatedAt": "2024-12-04",
+          "verifiedAt": "2026-12-19",
+          "img": "../images/料理/さかづきBrewing_90_shy girl（ピルスナー）.png",
+          "imageSource": "足立朝日（报道刊载；摄影者未单独署名）; https://www.adachi-asahi.jp/?p=43807"
+        }
+      },
+      {
+        "name": "さかづきBrewing",
+        "item": "自家醸造オリジナルビール",
+        "index": 91,
+        "img": "../images/料理/さかづきBrewing_91_自家醸造オリジナルビール.jpg",
+        "sourcePage": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUrl": "https://imgfp.hotp.jp/IMGH/44/23/P037194423/P037194423_480.jpg",
+        "author": "さかづきBrewing（Hot Pepper 店家菜单刊载；摄影者未单独署名）",
+        "identityEvidence": "店家菜单自家醸造オリジナルビール推荐配图，五杯酒。",
+        "originalDimensions": [
+          480,
+          480
+        ],
+        "dimensions": [
+          480,
+          480
+        ],
+        "originalSha256": "f493c0b38518f5cf1bb3e37432f54fcdc68d480336bd7354b59650fbc080fc69",
+        "byteLength": 123685,
+        "sha256": "f493c0b38518f5cf1bb3e37432f54fcdc68d480336bd7354b59650fbc080fc69",
+        "blobSha": "9a7b8bd864cefc22c7070f07e0a52a80f45407cf",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载的原始JPEG字节，不裁切、不放大。",
+        "before": {
+          "item": "自家醸造オリジナルビール",
+          "price": "580円～",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.mail.hotpepper.jp/strJ001246895/drink/",
+          "sourceUpdatedAt": "2024-12-04",
+          "verifiedAt": "2026-12-19"
+        },
+        "after": {
+          "item": "自家醸造オリジナルビール",
+          "price": "580円～",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.mail.hotpepper.jp/strJ001246895/drink/",
+          "sourceUpdatedAt": "2024-12-04",
+          "verifiedAt": "2026-12-19",
+          "img": "../images/料理/さかづきBrewing_91_自家醸造オリジナルビール.jpg",
+          "imageSource": "さかづきBrewing（Hot Pepper 店家菜单刊载；摄影者未单独署名）; https://www.hotpepper.jp/strJ001246895/food/"
+        }
+      },
+      {
+        "name": "さかづきBrewing",
+        "item": "ほろ酔いセット（お一人様来店限定）",
+        "index": 92,
+        "img": "../images/料理/さかづきBrewing_92_ほろ酔いセット（お一人様来店限定）.jpg",
+        "sourcePage": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUrl": "https://imgfp.hotp.jp/IMGH/44/50/P037194450/P037194450_480.jpg",
+        "author": "さかづきBrewing（Hot Pepper 店家菜单刊载；摄影者未单独署名）",
+        "identityEvidence": "店家菜单ほろ酔いセット，包含酒、前菜及主菜。",
+        "originalDimensions": [
+          480,
+          480
+        ],
+        "dimensions": [
+          480,
+          480
+        ],
+        "originalSha256": "c608b60de08f0a7006766dc0039209b2e1fb10033f6576350cbc99a6f04feeee",
+        "byteLength": 214072,
+        "sha256": "c608b60de08f0a7006766dc0039209b2e1fb10033f6576350cbc99a6f04feeee",
+        "blobSha": "4944269fce957b2c80969eada69031d01c16e822",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载的原始JPEG字节，不裁切、不放大。",
+        "before": {
+          "item": "ほろ酔いセット（お一人様来店限定）",
+          "price": "1,500円（税込）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+          "sourceUpdatedAt": "2026-08-27",
+          "verifiedAt": "2026-12-19"
+        },
+        "after": {
+          "item": "ほろ酔いセット（お一人様来店限定）",
+          "price": "1,500円（税込）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+          "sourceUpdatedAt": "2026-08-27",
+          "verifiedAt": "2026-12-19",
+          "img": "../images/料理/さかづきBrewing_92_ほろ酔いセット（お一人様来店限定）.jpg",
+          "imageSource": "さかづきBrewing（Hot Pepper 店家菜单刊载；摄影者未单独署名）; https://www.hotpepper.jp/strJ001246895/food/"
+        }
+      },
+      {
+        "name": "さかづきBrewing",
+        "item": "牛ハラミの炭火焼き",
+        "index": 93,
+        "img": "../images/料理/さかづきBrewing_93_牛ハラミの炭火焼き.jpg",
+        "sourcePage": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUrl": "https://imgfp.hotp.jp/IMGH/22/03/P048562203/P048562203_480.jpg",
+        "author": "さかづきBrewing（Hot Pepper 店家菜单刊载；摄影者未单独署名）",
+        "identityEvidence": "店家菜单牛ハラミの炭火焼き，切片炭烤牛肉。",
+        "originalDimensions": [
+          480,
+          480
+        ],
+        "dimensions": [
+          480,
+          480
+        ],
+        "originalSha256": "633e1b981be067b2724ddaf0e45536bbfa70fa35b3abf9ce680381749556143a",
+        "byteLength": 299811,
+        "sha256": "633e1b981be067b2724ddaf0e45536bbfa70fa35b3abf9ce680381749556143a",
+        "blobSha": "e5f7a22617d2e927615ab7ed1de99d6130206645",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载的原始JPEG字节，不裁切、不放大。",
+        "before": {
+          "item": "牛ハラミの炭火焼き",
+          "price": "2,400円（税込）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+          "sourceUpdatedAt": "2026-08-27",
+          "verifiedAt": "2026-12-19"
+        },
+        "after": {
+          "item": "牛ハラミの炭火焼き",
+          "price": "2,400円（税込）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+          "sourceUpdatedAt": "2026-08-27",
+          "verifiedAt": "2026-12-19",
+          "img": "../images/料理/さかづきBrewing_93_牛ハラミの炭火焼き.jpg",
+          "imageSource": "さかづきBrewing（Hot Pepper 店家菜单刊载；摄影者未单独署名）; https://www.hotpepper.jp/strJ001246895/food/"
+        }
+      },
+      {
+        "name": "さかづきBrewing",
+        "item": "ロメインレタスの焼きシーザーサラダ",
+        "index": 94,
+        "img": "../images/料理/さかづきBrewing_94_ロメインレタスの焼きシーザーサラダ.jpg",
+        "sourcePage": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUrl": "https://imgfp.hotp.jp/IMGH/06/76/P048640676/P048640676_480.jpg",
+        "author": "さかづきBrewing（Hot Pepper 店家菜单刊载；摄影者未单独署名）",
+        "identityEvidence": "店家菜单ロメインレタスの焼きシーザーサラダ，完整烤生菜。",
+        "originalDimensions": [
+          480,
+          480
+        ],
+        "dimensions": [
+          480,
+          480
+        ],
+        "originalSha256": "58db31f0ddfd81c1636d1b7f317d81f4dfba7a5c6442b00ef32d023aefb0ecd1",
+        "byteLength": 247344,
+        "sha256": "58db31f0ddfd81c1636d1b7f317d81f4dfba7a5c6442b00ef32d023aefb0ecd1",
+        "blobSha": "3effa4590168f50945929d08ec67123249f6a101",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载的原始JPEG字节，不裁切、不放大。",
+        "before": {
+          "item": "ロメインレタスの焼きシーザーサラダ",
+          "price": "850円（税込）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+          "sourceUpdatedAt": "2026-08-27",
+          "verifiedAt": "2026-12-19"
+        },
+        "after": {
+          "item": "ロメインレタスの焼きシーザーサラダ",
+          "price": "850円（税込）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+          "sourceUpdatedAt": "2026-08-27",
+          "verifiedAt": "2026-12-19",
+          "img": "../images/料理/さかづきBrewing_94_ロメインレタスの焼きシーザーサラダ.jpg",
+          "imageSource": "さかづきBrewing（Hot Pepper 店家菜单刊载；摄影者未单独署名）; https://www.hotpepper.jp/strJ001246895/food/"
+        }
+      },
+      {
+        "name": "さかづきBrewing",
+        "item": "本格ドイツソーセージの炭火焼き（80g×3種類）",
+        "index": 95,
+        "img": "../images/料理/さかづきBrewing_95_本格ドイツソーセージの炭火焼き（80g×3種類）.jpg",
+        "sourcePage": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUrl": "https://imgfp.hotp.jp/IMGH/37/95/P048563795/P048563795_480.jpg",
+        "author": "さかづきBrewing（Hot Pepper 店家菜单刊载；摄影者未单独署名）",
+        "identityEvidence": "店家菜单本格ドイツソーセージの炭火焼き，三种香肠。",
+        "originalDimensions": [
+          480,
+          480
+        ],
+        "dimensions": [
+          480,
+          480
+        ],
+        "originalSha256": "18ed1bbecf360cd9be6360296019b30c3c9f4df0ae027860614c62292195dc76",
+        "byteLength": 171796,
+        "sha256": "18ed1bbecf360cd9be6360296019b30c3c9f4df0ae027860614c62292195dc76",
+        "blobSha": "1e837623c1cfe5cc45df36921b1ea2c955272b09",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载的原始JPEG字节，不裁切、不放大。",
+        "before": {
+          "item": "本格ドイツソーセージの炭火焼き（80g×3種類）",
+          "price": "2,400円（税込）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+          "sourceUpdatedAt": "2026-08-27",
+          "verifiedAt": "2026-12-19"
+        },
+        "after": {
+          "item": "本格ドイツソーセージの炭火焼き（80g×3種類）",
+          "price": "2,400円（税込）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+          "sourceUpdatedAt": "2026-08-27",
+          "verifiedAt": "2026-12-19",
+          "img": "../images/料理/さかづきBrewing_95_本格ドイツソーセージの炭火焼き（80g×3種類）.jpg",
+          "imageSource": "さかづきBrewing（Hot Pepper 店家菜单刊载；摄影者未单独署名）; https://www.hotpepper.jp/strJ001246895/food/"
+        }
+      },
+      {
+        "name": "さかづきBrewing",
+        "item": "フィッシュ＆チップス～しば漬けタルタル～（2～3人前）",
+        "index": 96,
+        "img": "../images/料理/さかづきBrewing_96_フィッシュ＆チップス～しば漬けタルタル～（2～3人前）.jpg",
+        "sourcePage": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUrl": "https://imgfp.hotp.jp/IMGH/36/99/P050993699/P050993699_480.jpg",
+        "author": "さかづきBrewing（Hot Pepper 店家菜单刊载；摄影者未单独署名）",
+        "identityEvidence": "店家菜单フィッシュ＆チップス，炸鱼薯条及紫色塔塔酱。",
+        "originalDimensions": [
+          463,
+          480
+        ],
+        "dimensions": [
+          463,
+          480
+        ],
+        "originalSha256": "53a8e03a8fd3e366eadeafbcc6f53bd1779ef1590021299dcbf08f0ef2f08bf4",
+        "byteLength": 127622,
+        "sha256": "53a8e03a8fd3e366eadeafbcc6f53bd1779ef1590021299dcbf08f0ef2f08bf4",
+        "blobSha": "000b906ae6de60d8d57e616e5c63b20a38226a4d",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载的原始JPEG字节，不裁切、不放大。",
+        "before": {
+          "item": "フィッシュ＆チップス～しば漬けタルタル～（2～3人前）",
+          "price": "980円（税込）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+          "sourceUpdatedAt": "2026-08-27",
+          "verifiedAt": "2026-12-19"
+        },
+        "after": {
+          "item": "フィッシュ＆チップス～しば漬けタルタル～（2～3人前）",
+          "price": "980円（税込）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+          "sourceUpdatedAt": "2026-08-27",
+          "verifiedAt": "2026-12-19",
+          "img": "../images/料理/さかづきBrewing_96_フィッシュ＆チップス～しば漬けタルタル～（2～3人前）.jpg",
+          "imageSource": "さかづきBrewing（Hot Pepper 店家菜单刊载；摄影者未单独署名）; https://www.hotpepper.jp/strJ001246895/food/"
+        }
+      },
+      {
+        "name": "さかづきBrewing",
+        "item": "本日のアヒージョ（バゲット4枚付き）",
+        "index": 97,
+        "img": "../images/料理/さかづきBrewing_97_本日のアヒージョ（バゲット4枚付き）.jpg",
+        "sourcePage": "https://www.hotpepper.jp/strJ001246895/food/",
+        "sourceUrl": "https://imgfp.hotp.jp/IMGH/37/33/P048563733/P048563733_480.jpg",
+        "author": "さかづきBrewing（Hot Pepper 店家菜单刊载；摄影者未单独署名）",
+        "identityEvidence": "店家菜单本日のアヒージョ，油煮料理；配菜随当日供应。",
+        "originalDimensions": [
+          480,
+          480
+        ],
+        "dimensions": [
+          480,
+          480
+        ],
+        "originalSha256": "24b7c8fafb49303cb4952a0f74ef43f5ae79e51964d36f34ebcf18a1451e6ba0",
+        "byteLength": 238128,
+        "sha256": "24b7c8fafb49303cb4952a0f74ef43f5ae79e51964d36f34ebcf18a1451e6ba0",
+        "blobSha": "0b53039c70957d7740d4bf6bd5b464e41f9c98bc",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载的原始JPEG字节，不裁切、不放大。",
+        "before": {
+          "item": "本日のアヒージョ（バゲット4枚付き）",
+          "price": "950円（税込）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+          "sourceUpdatedAt": "2026-08-27",
+          "verifiedAt": "2026-12-19"
+        },
+        "after": {
+          "item": "本日のアヒージョ（バゲット4枚付き）",
+          "price": "950円（税込）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.hotpepper.jp/strJ001246895/food/",
+          "sourceUpdatedAt": "2026-08-27",
+          "verifiedAt": "2026-12-19",
+          "img": "../images/料理/さかづきBrewing_97_本日のアヒージョ（バゲット4枚付き）.jpg",
+          "imageSource": "さかづきBrewing（Hot Pepper 店家菜单刊载；摄影者未单独署名）; https://www.hotpepper.jp/strJ001246895/food/"
+        }
+      }
+    ]
+  },
+  "baselineMenuMissing": 448,
+  "addedMenuItems": 0,
+  "remainingMenuMissing": 440,
+  "remainingCoverMissing": 4
+}
