@@ -1,0 +1,423 @@
+{
+  "date": "2026-12-21",
+  "base": "4c2628481e1c27f621edeca0e0c6d6683a137247",
+  "name": "ざわさん 北千住サンロード店",
+  "scope": "分店四语介绍、参考人均、五款推荐与四张授权实拍；营业时间保留，休业日目录存在冲突故提醒确认；保留原封面、地址及站点上下文。",
+  "sources": [
+    "https://1000bero.net/restaurant-2414/",
+    "https://tabelog.com/tokyo/A1324/A132402/13318169/",
+    "https://www.activitv.com/entry/matsuko-sekai_261103_senjyu-matome/",
+    "https://www.hotpepper.jp/strJ004576064/",
+    "https://gourmet.suntory.co.jp/shop/0X00737777/"
+  ],
+  "evidence": [
+    "2026-03到店报道确认海鲜及创作菜、楼层、基本无现金支付、四款对应实拍及历史价；历史价不作现价。",
+    "食べログ近期更新午晚口コミ预算2000～2999，周一至五15～23点、周末13～23点。Hot Pepper与Suntory刊载水曜定休且时段不同；不擅自判定休业日。",
+    "2026-11节目二手汇总确认牛筋红酒炖菜，660日元为历史记录。"
+  ],
+  "before": {
+    "name": "ざわさん 北千住サンロード店",
+    "coord": [
+      35.75266,
+      139.80298
+    ],
+    "dist": "北千住駅から徒歩約4分",
+    "desc": "開店前から行列のできる「立呑み ざわさん」の姉妹店。1階は予約不可の立ち飲みカウンター、2階は予約可能なテーブル席。気分や人数に合わせて利用できる使い勝手のよさもありがたいかぎりです。もつ焼きをはじめ、和の一品が揃う本店と行き来する人も多く「はしごを楽しんでもらえるよう、当店は和イタリアンを意識したメニュー構成」と、高澤店長。足立市場で仕入れた食材と向き合い、その日かぎりのお品書きで勝負する心意気に魅了されたファンも多く、1階は開店直後に満席になるほどの人気ぶりです。ピークともなると、ぎゅうぎゅうとひしめき合う距離感も心地よく感じるかも。 また、地元の名店の食材を使ったメニューも揃います。「商店街も市場もなくてはならない存在。お店を通じて地域活性を担えるように街を盛り上げたい」。その思いに共感するかのように、この日も立ち飲みカウンターは熱気を帯びていました。",
+    "tags": [
+      "all",
+      "food",
+      "drink",
+      "restaurant"
+    ],
+    "image": "../images/観光地/ざわさん 北千住サンロード店.jpg",
+    "hours": "15:00〜23:00、土曜・日曜・祝日13:00〜23:00",
+    "fee": "酎ハイ 300円〜",
+    "name_i18n": {
+      "ja": "ざわさん 北千住サンロード店",
+      "zh": "座先生 北千住太阳路店",
+      "en": "Zawasan Sunroad",
+      "ko": "자와산 산로도"
+    },
+    "desc_i18n": {
+      "ja": "開店前から行列のできる「立呑み ざわさん」の姉妹店。1階は予約不可の立ち飲みカウンター、2階は予約可能なテーブル席。気分や人数に合わせて利用できる使い勝手のよさもありがたいかぎりです。もつ焼きをはじめ、和の一品が揃う本店と行き来する人も多く「はしごを楽しんでもらえるよう、当店は和イタリアンを意識したメニュー構成」と、高澤店長。足立市場で仕入れた食材と向き合い、その日かぎりのお品書きで勝負する心意気に魅了されたファンも多く、1階は開店直後に満席になるほどの人気ぶりです。ピークともなると、ぎゅうぎゅうとひしめき合う距離感も心地よく感じるかも。 また、地元の名店の食材を使ったメニューも揃います。「商店街も市場もなくてはならない存在。お店を通じて地域活性を担えるように街を盛り上げたい」。その思いに共感するかのように、この日も立ち飲みカウンターは熱気を帯びていました。",
+      "zh": "开门前就排起长队的\"立呑み ざわさん\"的姐妹店。1楼是不可预约的立饮吧台，2楼是可以预约的餐桌座。能按心情和人数选择，这种便利性也令人感激。以烤内脏为主的日式单品与总店互通，往返于两家的客人也很多——\"为了让客人享受串店的乐趣，本店采用意日融合的菜单构成\"，高泽店长说。面对在足立市场进的食材，以当天限定的菜单一决胜负，这种心意吸引了很多粉丝，1楼刚开门就满座，人气可见一斑。高峰期时，摩肩接踵的距离感也许反而让人感到惬意。此外，使用本地名店食材的菜单也很充实。\"商店街和市场都是不可或缺的存在。希望通过店铺为地区活力做贡献，让街区热闹起来\"。仿佛呼应这份心意，这天立饮吧台也热气腾腾。",
+      "en": "The sister shop of \"Tachinomi Zawasan,\" where lines form before opening. The first floor is a standing counter (no reservations), the second floor reservable table seating. The flexibility to match mood and party size is a blessing. Many guests also visit the main shop for its kushi-yaki and washoku lineup — \"so guests can enjoy a crawl, we've shaped the menu with Italian-Japanese touches,\" says manager Takazawa. Fans are drawn by the commitment to Adachi Market ingredients and the day-only menu; the first floor fills right at opening. At peak, the shoulder-to-shoulder closeness can feel part of the charm. Dishes using ingredients from local master shops round out the menu. \"The shopping street and the market are indispensable. Through the shop I want to help energize the area.\" As if in answer, the standing counter radiated heat that day.",
+      "ko": "오픈 전부터 줄이 서는 '입식 사와상'의 자매점. 1층은 예약 불가의 입식 카운터, 2층은 예약 가능한 테이블석. 기분이나 인원수에 맞춰 이용할 수 있는 편리함도 고마울 따름이에요. 모츠야키를 비롯해 일본식 일품 요리가 갖춰진 본점과 오가는 사람도 많아 \"하시고(전전긍긍하며 술집 순례)를 즐길 수 있도록 저희 가게는 와일드 이탈리안을 의식한 메뉴 구성\"이라고 다카자와 점장. 아다치 시장에서 사들인 식자재를 대하며 그날 한정 메뉴로 승부하는 마음가짐에 매료된 팬도 많고 1층은 개점 직후에 만석이 될 정도의 인기예요. 피크 때는 빽빽하게 붙어 있는 거리감도 오히려 기분 좋게 느껴질지도 몰라요. 또 지역 명점의 식자재를 쓴 메뉴도 갖춰져요. \"상점가도 시장도 없어서는 안 될 존재예요. 가게를 통해 지역 활성화에 기여할 수 있도록 거리를 북돋우고 싶어요.\" 그 마음에 공감하듯 이날도 입식 카운터는 열기로 가득했어요."
+    },
+    "hours_i18n": {
+      "ja": "15:00〜23:00、土曜・日曜・祝日13:00〜23:00",
+      "zh": "15:00～23:00、周六日节假日13:00～23:00",
+      "en": "15:00–23:00, Sat/Sun/holidays 13:00–23:00",
+      "ko": "15:00~23:00, 토·일·공휴일 13:00~23:00"
+    },
+    "fee_i18n": {
+      "ja": "酎ハイ 300円〜",
+      "zh": "嗨棒 300日元起",
+      "en": "Chu-hi from ¥300",
+      "ko": "츄하이 300엔~"
+    },
+    "address": "東京都足立区千住4-19-16",
+    "menu": [
+      {
+        "item": "酎ハイ",
+        "price": "300円"
+      },
+      {
+        "item": "煮込み",
+        "price": "200円"
+      },
+      {
+        "item": "鶏レバー醤油漬け",
+        "price": "300円"
+      },
+      {
+        "item": "白子ポン酢",
+        "price": "450円"
+      },
+      {
+        "item": "ホタテとホタルイカの天麩羅",
+        "price": "500円"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "酎ハイ",
+        "zh": "嗨棒（烧酒苏打）",
+        "en": "Chu-hi (shochu highball)",
+        "ko": "츄하이"
+      },
+      {
+        "ja": "煮込み",
+        "zh": "炖牛杂",
+        "en": "Simmered offal",
+        "ko": "곱창 조림"
+      },
+      {
+        "ja": "鶏レバー醤油漬け",
+        "zh": "酱油渍鸡肝",
+        "en": "Soy-marinated chicken liver",
+        "ko": "간장 절임 닭간"
+      },
+      {
+        "ja": "白子ポン酢",
+        "zh": "醋橘渍白子",
+        "en": "Shirako with ponzu",
+        "ko": "백자 폰즈"
+      },
+      {
+        "ja": "ホタテとホタルイカの天麩羅",
+        "zh": "扇贝萤鱿天妇罗",
+        "en": "Scallop & firefly squid tempura",
+        "ko": "가리비 반딧불오징어 덴푸라"
+      }
+    ],
+    "visitNotes": [
+      {
+        "text": "1階は開店即満席",
+        "i18n": {
+          "ja": "1階は開店即満席",
+          "zh": "一层开门即满",
+          "en": "1F fills at open",
+          "ko": "1층은 오픈 즉시 만석"
+        }
+      }
+    ]
+  },
+  "after": {
+    "name": "ざわさん 北千住サンロード店",
+    "coord": [
+      35.75266,
+      139.80298
+    ],
+    "dist": "北千住駅から徒歩約4分",
+    "desc": "千住宿場町のサンロード沿いにある立ち飲み居酒屋。立呑み ざわさんの姉妹店で、足立市場の魚介を使った日替わり料理や、和食とイタリアンを組み合わせた創作料理が楽しめる。1階は立ち飲みカウンター、2階は予約可能なテーブル席。",
+    "tags": [
+      "all",
+      "food",
+      "drink",
+      "restaurant"
+    ],
+    "image": "../images/観光地/ざわさん 北千住サンロード店.jpg",
+    "hours": "15:00〜23:00、土曜・日曜・祝日13:00〜23:00",
+    "fee": "平均予算2,000～2,999円",
+    "name_i18n": {
+      "ja": "ざわさん 北千住サンロード店",
+      "zh": "Zawasan 北千住 Sunroad 店",
+      "en": "Zawasan Kita-Senju Sunroad",
+      "ko": "자와산 기타센주 선로드점"
+    },
+    "desc_i18n": {
+      "ja": "千住宿場町のサンロード沿いにある立ち飲み居酒屋。立呑み ざわさんの姉妹店で、足立市場の魚介を使った日替わり料理や、和食とイタリアンを組み合わせた創作料理が楽しめる。1階は立ち飲みカウンター、2階は予約可能なテーブル席。",
+      "zh": "位于千住宿场町Sunroad商店街的立饮居酒屋，是立呑み ざわさん的姐妹店。可品尝使用足立市场海鲜制作的每日料理，以及融合日式与意式风味的创意菜品。一楼为立饮吧台，二楼为可预约的餐桌座位。",
+      "en": "A standing izakaya along the Senju Sunroad shopping street and sister venue of Tachinomi Zawasan. Daily dishes feature seafood from Adachi Market, alongside Japanese-Italian creative dishes. The first floor has a standing counter and the second floor has reservable table seating.",
+      "ko": "센주 숙바마치 선로드 상점가에 있는 스탠딩 이자카야로, 다치노미 자와산의 자매점이다. 아다치 시장의 해산물을 이용한 일일 요리와 일본식·이탈리아식 창작 요리를 즐길 수 있다. 1층은 스탠딩 카운터, 2층은 예약 가능한 테이블석이다."
+    },
+    "hours_i18n": {
+      "ja": "15:00〜23:00、土曜・日曜・祝日13:00〜23:00",
+      "zh": "15:00～23:00、周六日节假日13:00～23:00",
+      "en": "15:00–23:00, Sat/Sun/holidays 13:00–23:00",
+      "ko": "15:00~23:00, 토·일·공휴일 13:00~23:00"
+    },
+    "fee_i18n": {
+      "ja": "平均予算2,000～2,999円",
+      "zh": "人均预算2,000～2,999日元",
+      "en": "Average budget ¥2,000–2,999",
+      "ko": "1인 평균 예산 2,000~2,999엔"
+    },
+    "address": "東京都足立区千住4-19-16",
+    "menu": [
+      {
+        "item": "足立市場アジフライ",
+        "sourceType": "secondary",
+        "sourceUrl": "https://1000bero.net/restaurant-2414/",
+        "verifiedAt": "2026-12-21"
+      },
+      {
+        "item": "ブラウンマッシュルームのカルパッチョ",
+        "sourceType": "secondary",
+        "sourceUrl": "https://1000bero.net/restaurant-2414/",
+        "verifiedAt": "2026-12-21"
+      },
+      {
+        "item": "骨センベイ",
+        "sourceType": "secondary",
+        "sourceUrl": "https://1000bero.net/restaurant-2414/",
+        "verifiedAt": "2026-12-21"
+      },
+      {
+        "item": "ホッピーセット",
+        "sourceType": "secondary",
+        "sourceUrl": "https://1000bero.net/restaurant-2414/",
+        "verifiedAt": "2026-12-21"
+      },
+      {
+        "item": "牛すじ赤ワイン煮込み",
+        "sourceType": "secondary",
+        "sourceUrl": "https://1000bero.net/restaurant-2414/",
+        "verifiedAt": "2026-12-21"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "足立市場アジフライ",
+        "zh": "足立市场炸竹荚鱼",
+        "en": "Adachi Market fried horse mackerel",
+        "ko": "아다치시장 전갱이 튀김"
+      },
+      {
+        "ja": "ブラウンマッシュルームのカルパッチョ",
+        "zh": "褐蘑菇卡帕乔",
+        "en": "Brown mushroom carpaccio",
+        "ko": "브라운 머시룸 카르파초"
+      },
+      {
+        "ja": "骨センベイ",
+        "zh": "炸鱼骨脆片",
+        "en": "Crispy fried fish bones",
+        "ko": "생선 뼈 튀김"
+      },
+      {
+        "ja": "ホッピーセット",
+        "zh": "Hoppy套餐",
+        "en": "Hoppy set",
+        "ko": "홋피 세트"
+      },
+      {
+        "ja": "牛すじ赤ワイン煮込み",
+        "zh": "红酒炖牛筋",
+        "en": "Beef tendon stewed in red wine",
+        "ko": "레드와인 소힘줄 조림"
+      }
+    ],
+    "visitNotes": [
+      {
+        "text": "1階は予約不可、2階は予約可。基本キャッシュレス決済。休業日は事前に店舗へ確認。",
+        "i18n": {
+          "ja": "1階は予約不可、2階は予約可。基本キャッシュレス決済。休業日は事前に店舗へ確認。",
+          "zh": "一楼不接受预约，二楼可预约。主要采用无现金支付；休业日请提前向店家确认。",
+          "en": "No reservations for the first floor; second-floor reservations accepted. Primarily cashless payments. Confirm closed days with the shop.",
+          "ko": "1층은 예약 불가, 2층은 예약 가능. 기본적으로 비현금 결제이며 휴무일은 방문 전 매장에 확인."
+        }
+      }
+    ]
+  },
+  "authorization": {
+    "confirmedBy": "user",
+    "scope": "せんべろnet四张对应商品图公开使用及裁切入库",
+    "confirmation": "确认拥有授权，可全部入库"
+  },
+  "thirdPartyImageIntake": {
+    "authorizationConfirmed": true,
+    "authorizationEvidence": "用户确认四张指定实拍公开使用及裁切入库。",
+    "activeMappings": [
+      {
+        "name": "ざわさん 北千住サンロード店",
+        "item": "足立市場アジフライ",
+        "index": 90,
+        "img": "../images/料理/ざわさん 北千住サンロード店_90_足立市場アジフライ.jpg",
+        "sourcePage": "https://1000bero.net/restaurant-2414/",
+        "sourceUrl": "https://1000bero.net/wp-content/uploads/2026/03/IMG_7673-680x510.jpg",
+        "author": "ひろみん（せんべろnet）",
+        "identityEvidence": "报告明确标注名物足立市場アジフライ，炸鱼及配菜。",
+        "historicalPrice": "400円",
+        "originalDimensions": [
+          680,
+          510
+        ],
+        "dimensions": [
+          680,
+          510
+        ],
+        "originalSha256": "e5dd1b4e3ffbcc1d07b7734df19d637a5f70064b0380e560d978ded56df29dd1",
+        "byteLength": 81993,
+        "sha256": "e5dd1b4e3ffbcc1d07b7734df19d637a5f70064b0380e560d978ded56df29dd1",
+        "blobSha": "7f72fb6a541cbce85dd69e51f74133474b9fa2b7",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载680px JPEG原字节，不裁切、不放大。",
+        "before": {
+          "item": "足立市場アジフライ",
+          "sourceType": "secondary",
+          "sourceUrl": "https://1000bero.net/restaurant-2414/",
+          "verifiedAt": "2026-12-21"
+        },
+        "after": {
+          "item": "足立市場アジフライ",
+          "sourceType": "secondary",
+          "sourceUrl": "https://1000bero.net/restaurant-2414/",
+          "verifiedAt": "2026-12-21",
+          "img": "../images/料理/ざわさん 北千住サンロード店_90_足立市場アジフライ.jpg",
+          "imageSource": "ひろみん（せんべろnet）; https://1000bero.net/restaurant-2414/"
+        }
+      },
+      {
+        "name": "ざわさん 北千住サンロード店",
+        "item": "ブラウンマッシュルームのカルパッチョ",
+        "index": 91,
+        "img": "../images/料理/ざわさん 北千住サンロード店_91_ブラウンマッシュルームのカルパッチョ.jpg",
+        "sourcePage": "https://1000bero.net/restaurant-2414/",
+        "sourceUrl": "https://1000bero.net/wp-content/uploads/2026/03/IMG_7709-680x622.jpg",
+        "author": "ひろみん（せんべろnet）",
+        "identityEvidence": "报道注明褐蘑菇卡帕乔，含生火腿。",
+        "historicalPrice": "350円",
+        "originalDimensions": [
+          680,
+          622
+        ],
+        "dimensions": [
+          680,
+          622
+        ],
+        "originalSha256": "b95b93d768863f48c50ac0ece1fa6338ddf095d3c054cdc3ac6d7625a0a08ad6",
+        "byteLength": 115495,
+        "sha256": "b95b93d768863f48c50ac0ece1fa6338ddf095d3c054cdc3ac6d7625a0a08ad6",
+        "blobSha": "2e7ed08037aceb0ccb21e5d12faa7b793ff6b84c",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载680px JPEG原字节，不裁切、不放大。",
+        "before": {
+          "item": "ブラウンマッシュルームのカルパッチョ",
+          "sourceType": "secondary",
+          "sourceUrl": "https://1000bero.net/restaurant-2414/",
+          "verifiedAt": "2026-12-21"
+        },
+        "after": {
+          "item": "ブラウンマッシュルームのカルパッチョ",
+          "sourceType": "secondary",
+          "sourceUrl": "https://1000bero.net/restaurant-2414/",
+          "verifiedAt": "2026-12-21",
+          "img": "../images/料理/ざわさん 北千住サンロード店_91_ブラウンマッシュルームのカルパッチョ.jpg",
+          "imageSource": "ひろみん（せんべろnet）; https://1000bero.net/restaurant-2414/"
+        }
+      },
+      {
+        "name": "ざわさん 北千住サンロード店",
+        "item": "骨センベイ",
+        "index": 92,
+        "img": "../images/料理/ざわさん 北千住サンロード店_92_骨センベイ.jpg",
+        "sourcePage": "https://1000bero.net/restaurant-2414/",
+        "sourceUrl": "https://1000bero.net/wp-content/uploads/2026/03/IMG_7677-680x508.jpg",
+        "author": "ひろみん（せんべろnet）",
+        "identityEvidence": "报道独立照片，盘中炸鱼骨。",
+        "historicalPrice": "100円",
+        "originalDimensions": [
+          680,
+          508
+        ],
+        "dimensions": [
+          680,
+          508
+        ],
+        "originalSha256": "c0fd1e1b913008bdeac3eaed98d73424f7557b090482409c66ea1d4e7fb8f60b",
+        "byteLength": 92157,
+        "sha256": "c0fd1e1b913008bdeac3eaed98d73424f7557b090482409c66ea1d4e7fb8f60b",
+        "blobSha": "e65ca886cf6a3bd0de7e3d736419608c00ca5ca7",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载680px JPEG原字节，不裁切、不放大。",
+        "before": {
+          "item": "骨センベイ",
+          "sourceType": "secondary",
+          "sourceUrl": "https://1000bero.net/restaurant-2414/",
+          "verifiedAt": "2026-12-21"
+        },
+        "after": {
+          "item": "骨センベイ",
+          "sourceType": "secondary",
+          "sourceUrl": "https://1000bero.net/restaurant-2414/",
+          "verifiedAt": "2026-12-21",
+          "img": "../images/料理/ざわさん 北千住サンロード店_92_骨センベイ.jpg",
+          "imageSource": "ひろみん（せんべろnet）; https://1000bero.net/restaurant-2414/"
+        }
+      },
+      {
+        "name": "ざわさん 北千住サンロード店",
+        "item": "ホッピーセット",
+        "index": 93,
+        "img": "../images/料理/ざわさん 北千住サンロード店_93_ホッピーセット.jpg",
+        "sourcePage": "https://1000bero.net/restaurant-2414/",
+        "sourceUrl": "https://1000bero.net/wp-content/uploads/2026/03/IMG_7655-680x557.jpg",
+        "author": "ひろみん（せんべろnet）",
+        "identityEvidence": "报道明确标注霍皮套餐，瓶装饮料及冰杯。",
+        "historicalPrice": "500円",
+        "originalDimensions": [
+          680,
+          557
+        ],
+        "dimensions": [
+          680,
+          557
+        ],
+        "originalSha256": "8c1fff8e74afebecd409624c258579cd3fa75ddaedc2dc0406b3a9e23d68352e",
+        "byteLength": 77460,
+        "sha256": "8c1fff8e74afebecd409624c258579cd3fa75ddaedc2dc0406b3a9e23d68352e",
+        "blobSha": "eafc51a0edd8edb0b51190c2bed8999e546f21c4",
+        "rightsStatus": "public_use_confirmed_by_user",
+        "status": "approved_for_publication",
+        "source": "third_party_user_authorized",
+        "transformation": "保留来源刊载680px JPEG原字节，不裁切、不放大。",
+        "before": {
+          "item": "ホッピーセット",
+          "sourceType": "secondary",
+          "sourceUrl": "https://1000bero.net/restaurant-2414/",
+          "verifiedAt": "2026-12-21"
+        },
+        "after": {
+          "item": "ホッピーセット",
+          "sourceType": "secondary",
+          "sourceUrl": "https://1000bero.net/restaurant-2414/",
+          "verifiedAt": "2026-12-21",
+          "img": "../images/料理/ざわさん 北千住サンロード店_93_ホッピーセット.jpg",
+          "imageSource": "ひろみん（せんべろnet）; https://1000bero.net/restaurant-2414/"
+        }
+      }
+    ]
+  },
+  "baselineMenuMissing": 440,
+  "addedMenuItems": 0,
+  "remainingMenuMissing": 436,
+  "remainingCoverMissing": 4
+}

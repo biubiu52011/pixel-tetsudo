@@ -301,6 +301,30 @@ function reviewedRecommendationMappings() {
     assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
     const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
   }
+  const z=JSON.parse(source('data/audits/tourism-zawasan-review-20261221.json'));
+  assert.equal(z.thirdPartyImageIntake.authorizationConfirmed,true);
+  const zMaps=z.thirdPartyImageIntake.activeMappings;
+  assert.equal(zMaps.length,4);
+  assert.equal(new Set(zMaps.map(m=>m.sha256)).size,4);
+  for(const [i,m] of zMaps.entries()){
+    assert.equal(m.name,z.name);assert.equal(m.index,90+i);
+    assert.equal(m.source,'third_party_user_authorized');
+    assert.equal(m.rightsStatus,'public_use_confirmed_by_user');
+    assert.equal(m.sourcePage,'https://1000bero.net/restaurant-2414/');
+    assert.equal(m.sourcePage,m.before.sourceUrl);
+    assert.match(m.sourceUrl,/^https:\/\/1000bero\.net\/wp-content\/uploads\/2026\/03\/IMG_\d+-680x\d+\.jpg$/);
+    assert.equal(m.img,'../images/料理/'+m.name+'_'+m.index+'_'+m.item+'.jpg');
+    assert.deepEqual(m.before,z.after.menu[i]);
+    assert.deepEqual(m.after,{...m.before,img:m.img,imageSource:m.author+'; '+m.sourcePage});
+    assert.deepEqual(m.originalDimensions,m.dimensions);assert.equal(m.originalSha256,m.sha256);
+    const b=fs.readFileSync(path.resolve(__dirname,'..',m.img.slice(3)));
+    assert.equal(b.length,m.byteLength);
+    assert.equal(b.subarray(0,2).toString('hex'),'ffd8');
+    assert.equal(b.subarray(-2).toString('hex'),'ffd9');
+    assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
+    const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
+  }
   return mappings;
 }
 function execute(file, sandbox) {
@@ -617,7 +641,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   // AREUM 专项 after 仅保存内容变更，不含图片；新增图片由严格授权映射另计。
   const areumContentReview = JSON.parse(source('data/audits/tourism-areum-bagel-image-intake-20261218.json'));
   assert.ok(areumContentReview.after.menu.every(m=>!m.img&&!m.cover));
-  const reviewedRecords = [...reconciliation.records,...subsequentReviews,areumContentReview,JSON.parse(source('data/audits/tourism-yoshokudo-review-20261219.json')),JSON.parse(source('data/audits/tourism-umetsuba-review-20261219.json')),JSON.parse(source('data/audits/tourism-nagami-review-20261220.json')),JSON.parse(source('data/audits/tourism-wakafuji-review-20261220.json')),JSON.parse(source('data/audits/tourism-vietmart-review-20261220.json'))];
+  const reviewedRecords = [...reconciliation.records,...subsequentReviews,areumContentReview,JSON.parse(source('data/audits/tourism-yoshokudo-review-20261219.json')),JSON.parse(source('data/audits/tourism-umetsuba-review-20261219.json')),JSON.parse(source('data/audits/tourism-nagami-review-20261220.json')),JSON.parse(source('data/audits/tourism-wakafuji-review-20261220.json')),JSON.parse(source('data/audits/tourism-vietmart-review-20261220.json')),JSON.parse(source('data/audits/tourism-zawasan-review-20261221.json'))];
   const prior=countMedia(reviewedRecords.map(r=>r.before));
   const next=countMedia(reviewedRecords.map(r=>r.after));
   assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image - withdrawal.totals.items + restored.size - formatReview.removed.length,
@@ -723,6 +747,8 @@ test('recommendations and practical visit notes are separate and generated snaps
     assert.ok(r.sources.length && r.sources.every(u=>u.startsWith('https://')),r.name);
     reconcileNotes(r.name,r.before,r.after);
   }
+  const zReview=JSON.parse(source('data/audits/tourism-zawasan-review-20261221.json'));
+  reconcileNotes(zReview.name,zReview.before,zReview.after);
   for(const spot of data.spots) assert.deepEqual(spot.visitNotes ?? [],expectedNotes.get(spot.name) ?? [],spot.name);
   assert.equal(noteCount,merchants.reduce((n,s)=>n+(expectedNotes.get(s.name)||[]).length,0));
   const compact = JSON.stringify(data);
@@ -1767,11 +1793,13 @@ test('历史餐饮撤图继续有效，仅允许明确审核的用户上传及�
       const matches = spot.menu.filter(item => item.item === (renamed||m.item));
       assert.ok(matches.length <= 1, r.name + ' 商品名称匹配歧义: ' + m.item);
       if (!matches.length) {
-        const menuReview = JSON.parse(source('data/core/tourism_kissa_kura_review_20261218.json'));
+        const menuReview = JSON.parse(source(r.name==='ざわさん 北千住サンロード店'?'data/audits/tourism-zawasan-review-20261221.json':'data/core/tourism_kissa_kura_review_20261218.json'));
         assert.equal(r.name, menuReview.name, '无审核依据不得移除历史商品');
         assert.ok(menuReview.before.menu.some(item => item.item === m.item), m.item);
         assert.ok(!menuReview.after.menu.some(item => item.item === m.item), m.item);
-        assert.deepEqual(spot.menu, menuReview.after.menu);
+        const expected=structuredClone(menuReview.after.menu);
+        for(const a of menuReview.thirdPartyImageIntake?.activeMappings||[]) expected[expected.findIndex(x=>x.item===a.item)]=a.after;
+        assert.deepEqual(spot.menu,expected);
         continue;
       }
       for (const field of Object.keys(m.removed)) {
@@ -2254,7 +2282,10 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
   const sakazuki=JSON.parse(source('data/audits/tourism-sakazuki-image-intake-20261220.json'));
   assert.equal(sakazuki.baselineMenuMissing,vietmart.remainingMenuMissing);
   assert.equal(sakazuki.remainingMenuMissing,sakazuki.baselineMenuMissing-sakazuki.thirdPartyImageIntake.activeMappings.length);
-  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,sakazuki.remainingMenuMissing);
+  const z=JSON.parse(source('data/audits/tourism-zawasan-review-20261221.json'));
+  assert.equal(z.baselineMenuMissing,sakazuki.remainingMenuMissing);
+  assert.equal(z.remainingMenuMissing,z.baselineMenuMissing+z.addedMenuItems-z.thirdPartyImageIntake.activeMappings.length);
+  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,z.remainingMenuMissing);
   assert.equal(spots.filter(s=>!s.image).length,vietmart.remainingCoverMissing);
 });
 
@@ -2483,6 +2514,31 @@ test('VIET MART 五款推荐、当前门头实拍及四语参考预算',()=>{
       assert.ok(files.has(m.img.slice(3)));
       assert.ok(html.includes(m.img),lang);
       assert.ok(html.includes(spot.menu_i18n[i][lang]),lang);
+    }
+  }
+});
+
+test('ざわさん サンロード店四款授权实拍与五款推荐、四语参考预算',()=>{
+  const a=JSON.parse(source('data/audits/tourism-zawasan-review-20261221.json'));
+  const spot=JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name===a.name);
+  const expected=structuredClone(a.after);
+  for(const m of a.thirdPartyImageIntake.activeMappings) expected.menu[expected.menu.findIndex(i=>i.item===m.item)]=m.after;
+  assert.deepEqual(spot,expected);
+  for(const k of ['coord','address','image','hours','hours_i18n','dist'])assert.deepEqual(spot[k],a.before[k]);
+  assert.equal(spot.menu.length,5);assert.equal(spot.menu.filter(m=>m.img).length,4);
+  assert.ok(spot.menu.every(m=>m.sourceType==='secondary'&&!m.price));
+  assert.ok(!spot.menu[4].img);
+  assert.equal(a.authorization.confirmedBy,'user');
+  const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  assert.ok(!files.has('data/audits/tourism-zawasan-review-20261221.json'));
+  for(const lang of ['ja','zh','en','ko']){
+    const html=renderShop(spot,lang);
+    assert.ok(html.includes('¥2,000～2,999'));
+    assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,4);
+    assert.doesNotMatch(html,/dp-dish-price|1000bero\.net|tabelog\.com/);
+    for(const [i,m] of spot.menu.entries()){
+      assert.ok(html.includes(spot.menu_i18n[i][lang]));
+      if(m.img){assert.ok(files.has(m.img.slice(3)));assert.ok(html.includes(m.img));}
     }
   }
 });
