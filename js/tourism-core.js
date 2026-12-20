@@ -394,7 +394,7 @@
   }
 
   // 特色是主体地点的补充介绍，不是嵌套详情页；普通来源留在数据层，开放许可署名例外。
-  // Shared local-gallery validation for both highlight renderers.
+  // 独立看点组件保留站内照片校验；景点指南不加载图片。
   function buildHighlightPhoto(feature, name) {
     var image = typeof feature.image === 'string'
         && /^\.\.\/images\/(?:[^/\\?#]+\/)*[^/\\?#]+\.(?:jpe?g|png|webp|avif)$/i.test(feature.image)
@@ -491,7 +491,7 @@
     }).join('');
   }
 
-  // Structured highlights use the same visual guide rows as ordinary tips.
+  // 景点看点与普通提示共用图标及文字行，不加载照片或照片署名。
   function buildHighlightGuideRows(spot) {
     if (!Array.isArray(spot.highlights)) return '';
     return spot.highlights.map(function(feature) {
@@ -513,7 +513,7 @@
         + (meta ? '<div class="highlight-meta">' + meta + '</div>' : '')
         + (description ? '<p class="guide-description">' + escapeHtml(description) + '</p>' : '')
         + (hours ? '<p class="highlight-hours"><span class="highlight-hours-label">' + escapeHtml(t('detail.info_hours')) + '</span><span>' + escapeHtml(hours) + '</span></p>' : '')
-        + buildHighlightPhoto(feature, name) + '</div></li>';
+        + '</div></li>';
     }).join('');
   }
 

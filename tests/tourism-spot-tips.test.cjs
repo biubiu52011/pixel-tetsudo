@@ -33,7 +33,7 @@ function setup(lang) {
   return { C, render(spot) { render(spot, ''); return html; } };
 }
 
-test('景点图文指南四语、原文顺序与活动公共提示隔离', () => {
+test('景点图标与文字指南四语、原文顺序与活动公共提示隔离', () => {
   const data = JSON.parse(read('data/core/tourism_data.json'));
   const spot = data.spots.find(s => s.name === '横山家住宅');
   assert.ok(spot && spot.tips.length);
@@ -67,7 +67,7 @@ test('空提示不渲染，回退翻译及转义保留', () => {
   assert.equal(C.buildTipsHtml({tips:[]}, 'detail.tips'), '');
 });
 
-test('图文指南样式限于景点，支持长文本及行间分隔', () => {
+test('图标与文字指南样式限于景点，支持长文本及行间分隔', () => {
   const css = read('css/tourism-spot.css');
   assert.match(css, /body\[data-page="tourism-spot"\] \.guide-copy\s*\{[^}]*overflow-wrap:\s*anywhere/);
   assert.match(css, /\.guide-row:last-child\s*\{[^}]*border-bottom:\s*0/);
@@ -77,7 +77,7 @@ test('图文指南样式限于景点，支持长文本及行间分隔', () => {
   assert.ok(!css.includes('tips-list--spot'));
 });
 
-test('结构化看点与提示共用统一图文列表，保留图片与元数据和空态', () => {
+test('结构化看点与提示共用纯文字及图标列表，保留元数据和空态', () => {
   const { render } = setup('ja');
   const item = { name: 'test', highlights: [{ name: '展示物', desc: '説明', image: '../images/test.jpg', location: '本館', fee: '500円', hours: '9:30' }], tips: ['予約'] };
   const both = render(item);
@@ -89,7 +89,7 @@ test('结构化看点与提示共用统一图文列表，保留图片与元数�
   assert.ok(both.includes('data-guide-source="highlight"'));
   assert.ok(both.includes('本館') && both.includes('500円') && both.includes('9:30'));
   assert.ok(!render({ name: 'test', highlights: [{ name: 'bad', image: 'https://example.com/bad.jpg' }] }).includes('bad.jpg'));
-  assert.ok(both.includes('../images/test.jpg'));
+  assert.doesNotMatch(both, /<img\b|highlight-photo|\.\.\/images\/test\.jpg/);
   assert.ok(both.includes('guide-list'));
   assert.ok(!both.includes('<h3 class="section-heading">見どころ</h3>'));
   assert.ok(render({ name: 'test', highlights: item.highlights }).includes('>ガイド</h3>'));
@@ -110,6 +110,8 @@ test('结构化看点与提示共用统一图文列表，保留图片与元数�
       assert.equal(found.length, valid.length + features.length);
       assert.equal((html.match(/data-guide-source="highlight"/g) || []).length, features.length);
       assert.ok(!html.includes('class="highlight-list"'));
+      const guide=C.buildGuideHtml(spot);
+      assert.doesNotMatch(guide, /<img\b|highlight-photo|<picture\b|<source\b/, spot.name+' '+lang);
       assert.equal((html.match(/class="guide-list"/g) || []).length, found.length ? 1 : 0);
       assert.ok(!html.includes('detail.guide_'));
       if (lang === 'ja') kinds.set(spot.name, found);

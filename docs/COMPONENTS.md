@@ -75,9 +75,9 @@
 
 `TourismDetailCore.buildGuideHtml(spot)` 为景点指南入口；内部
 `buildHighlightGuideRows` 与 `buildGuideRows` 合并为单一 `guide-list`。
-看点用 `data-guide-source="highlight"` 标记，保留图片与元数据；普通提示保持原有语义分类。
-`buildHighlightPhoto` 统一站内图片路径检查；活动/店铺仍可使用各自现有渲染，
-不得将旧 highlight 卡片重新混入景点指南。`css/tourism-spot.css` 拥有图文行样式。
+看点用 `data-guide-source="highlight"` 标记，保留标题、说明、位置、费用与开放时间；指南只渲染图标与文字，不加载看点照片或照片署名，canonical 及图库保留原记录。普通提示保持原有语义分类。
+`buildHighlightPhoto` 仅用于独立看点组件，统一站内图片路径检查；活动/店铺仍可使用各自现有渲染，
+不得将旧 highlight 卡片重新混入景点指南。`css/tourism-spot.css` 拥有图标与文字行样式。
 
 观光正文无外链契约见 `ENGINEERING.md` §6.1，适用于三类型及四语全部用户可见资料。
 独立商店街的费用采用 canonical 四语统一消费价格表述，特殊收费提醒保留于指南；范围与例外见 `ENGINEERING.md` §6.1。
@@ -199,7 +199,7 @@ Edge、Pages、浏览器或设备状态。
 
 续查记录 `data/audits/tourism-recommendation-replacement-followup-20261219.json` 单独保留候选身份、许可状态及排除原因，不改写旧审计。已获得开放许可证但规格不能确认的图片不能进入指定规格商品映射；未确认公开使用许可的新增候选仅保留内部证据，不上传图片。
 
-景点看点本地实拍可记录 `highlight.imageSource`：与商品图共用严格 Commons/Flickr 开放许可证解析，图片下展示作者、原作、许可与修改说明；普通来源仍不显示。仅在本地图片路径有效时显示署名。堀切橋的四张图及来源证据见 `data/audits/tourism-horikiri-bridge-review-20261221.json`。
+既有景点看点本地实拍可保留 `highlight.imageSource`；独立看点照片组件与商品图共用严格 Commons/Flickr 开放许可证解析，实际展示图片时附作者、原作、许可与修改说明；景点指南不展示照片及其署名，普通来源仍不显示。仅在本地图片路径有效且实际展示时显示署名。堀切橋的四张图及来源证据见 `data/audits/tourism-horikiri-bridge-review-20261221.json`。
 
 开放许可商品实拍单独通过 `data/audits/tourism-open-license-products-20261219.json` 登记身份、作者、原作、许可、修改、原图及发布图哈希。canonical `menu.imageSource` 只记录实际商品照片署名；图集不得沿用封面署名，菜单名称下只显示精简的作者与许可证链接，图集显示修改说明。仅符合明确 Commons 或 Flickr 原始照片页及 CC 格式的许可链接例外，不把普通价格/菜单来源渲染为外链；CC BY-SA 改图按原许可证发布。
 

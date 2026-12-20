@@ -91,7 +91,14 @@ test('堀切橋四张开放许可实拍、实际桥梁资料及四语看点署�
     C.state.lang=lang;
     assert.match(spot.desc_i18n[lang],/874\.2/);
     assert.match(spot.desc_i18n[lang],/514\.5/);
-    for (const markup of [C.buildHighlightsHtml(spot),C.buildGuideHtml(spot)]) {
+    const guide=C.buildGuideHtml(spot);
+    assert.doesNotMatch(guide, /<img\b|highlight-photo|https?:\/\//);
+    for (const feature of spot.highlights) {
+      assert.ok(guide.includes(C.escapeHtml(feature.name_i18n[lang])));
+      assert.ok(guide.includes(C.escapeHtml(feature.desc_i18n[lang])));
+    }
+    {
+      const markup=C.buildHighlightsHtml(spot);
       assert.equal((markup.match(/class="highlight-photo"/g)||[]).length,3);
       assert.equal((markup.match(/class="highlight-photo-credit"/g)||[]).length,3);
       for (const f of spot.highlights) {
@@ -107,6 +114,7 @@ test('堀切橋四张开放许可实拍、实际桥梁资料及四语看点署�
   const valid=spot.highlights[0];
   for (const bad of [{...valid,image:'https://example.com/img.jpg'},{...valid,imageSource:'https://example.com'},{...valid,imageSource:valid.imageSource.replace('https://commons.wikimedia.org','https://evil.example')}]) {
     assert.doesNotMatch(C.buildGuideHtml({highlights:[bad]}),/class="highlight-photo-credit"|evil\.example|example\.com/);
+    assert.doesNotMatch(C.buildHighlightsHtml({highlights:[bad]}),/class="highlight-photo-credit"|evil\.example|example\.com/);
   }
 });
 
@@ -142,7 +150,8 @@ test('綾瀬神社坐标、四语看点与三张用户授权实拍', () => {
     assert.match(spot.desc_i18n[lang],lang === 'zh' ? /20世纪70年代/ : /1970/);
     assert.match(spot.tips_i18n[lang][0],/3[～–~]5/);
     const html=C.buildGuideHtml(spot);
-    assert.equal((html.match(/class="highlight-photo"/g)||[]).length,3);
+    assert.doesNotMatch(html, /<img\b|highlight-photo/);
+    assert.equal((C.buildHighlightsHtml(spot).match(/class="highlight-photo"/g)||[]).length,3);
     assert.doesNotMatch(html,/https?:\/\/|<a\b/);
     for(const h of spot.highlights) {
       assert.ok(html.includes(C.escapeHtml(h.name_i18n[lang])));
