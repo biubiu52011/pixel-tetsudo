@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-21",
+  "base": "d0613b3877278afee02973cbc180943896439260",
+  "name": "かっぱ橋道具街",
+  "sources": [
+    "https://t-navi.city.taito.lg.jp/spot/1006",
+    "https://www.kappabashi.or.jp/message/",
+    "https://www.kappabashi.or.jp/access/",
+    "https://www.kappabashi.or.jp/qa/",
+    "https://www.kappabashi.or.jp/news/1637/",
+    "https://www.kappabashi.or.jp/shops/132/",
+    "https://www.gotokyo.org/jp/spot/59/index.html",
+    "https://commons.wikimedia.org/wiki/File:Kappabashi-dori_streetcorner_(Kitchen_town_-_southern_end)_a_sunny_morning_in_Tokyo_Japan.jpg"
+  ],
+  "coordinateEvidence": {
+    "officialMapLink": "https://maps.google.com/maps?q=35.714299%2C139.788889&z=17",
+    "officialPin": [
+      35.714299,
+      139.788889
+    ],
+    "note": "台东区官方观光页地图链接的 q 参数；地址为商店街振兴组合事务所，代表点非街区边界，不推测几何。"
+  },
+  "facts": {
+    "shops": "商店街组合及台东区约170；GO TOKYO约160，采用组合口径。",
+    "hours": "商店街加盟店营业状况通常10:00–17:00；FAQ日曜祝日约七成店歇业。",
+    "removedTip": "原合羽橋本通り每周日步行者天国未获得道具街官方证据；不混同东西走向本通与南北道具街。",
+    "fee": "保留独立商店街费用契约。"
+  },
+  "cover": {
+    "path": "images/観光地/かっぱ橋道具街.jpg",
+    "sha256": "40a050a8c3fe6dd585efdd4aca5db8f663d69d6290e907adaad7ddc1afbe7c0e",
+    "gitBlobSha": "23a6ef8955ef0c6cb62807a9e697ed004aa8e010",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Kappabashi-dori_streetcorner_(Kitchen_town_-_southern_end)_a_sunny_morning_in_Tokyo_Japan.jpg",
+    "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Kappabashi-dori_streetcorner_%28Kitchen_town_-_southern_end%29_a_sunny_morning_in_Tokyo_Japan.jpg/1280px-Kappabashi-dori_streetcorner_%28Kitchen_town_-_southern_end%29_a_sunny_morning_in_Tokyo_Japan.jpg",
+    "thumbnailSha256": "fdeacc1e6ea155aed21a9095b50655f7ec05af287977312ec87f8d9d2fd6f505",
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "dimensions": [
+      1280,
+      1019
+    ],
+    "verification": "现役 EXIF 作者与版权 Basile Morin；同尺寸官方 Commons thumbnail 下载，ImageMagick compare -metric RMSE = 0，解码像素完全相同。原件字节保留，补足署名和许可。",
+    "captureDate": "2019-06-14"
+  },
+  "before": {
+    "name": "かっぱ橋道具街",
+    "coord": [
+      35.7104,
+      139.7894
+    ],
+    "dist": "銀座線田原町駅 徒歩5分 / つくばエクスプレス浅草駅 徒歩7分",
+    "desc": "料理道具のプロ向け問屋街。食品サンプル専門店や包丁・鍋・漆器など約170店が集まる。浅草観光のついでに寄れる買い物スポット。",
+    "tags": [
+      "all",
+      "shopping",
+      "food",
+      "history"
+    ],
+    "bestTime": "昼",
+    "hours": "店舗により異なる（多くは 9:00-17:00）",
+    "fee": "店舗ごとの価格設定による",
+    "name_i18n": {
+      "ja": "かっぱ橋道具街",
+      "zh": "合羽桥道具街",
+      "en": "Kappabashi Kitchenware Town",
+      "ko": "갓파바시 주방용품 거리"
+    },
+    "desc_i18n": {
+      "ja": "料理道具のプロ向け問屋街。食品サンプル専門店や包丁・鍋・漆器など約170店が集まる。浅草観光のついでに寄れる買い物スポット。",
+      "zh": "面向专业人士的厨具批发街，食品样品、菜刀、漆器等约170家店铺聚集。",
+      "en": "A wholesale street for kitchenware, with about 170 shops selling food samples, knives and lacquerware.",
+      "ko": "프로용 주방용품 도매 거리. 식품 샘플과 칼·칠기 등 약 170개 점포가 모여 있다."
+    },
+    "hours_i18n": {
+      "ja": "店舗により異なる（多くは 9:00-17:00）",
+      "zh": "因店铺而异（多为9:00-17:00）",
+      "en": "Varies by shop (mostly 9:00-17:00)",
+      "ko": "점포마다 상이（대부분 9:00-17:00）"
+    },
+    "fee_i18n": {
+      "ja": "店舗ごとの価格設定による",
+      "zh": "视各店铺定价而定",
+      "en": "Prices vary by shop",
+      "ko": "점포별 가격에 따라 다름"
+    },
+    "bestTime_i18n": {
+      "ja": "昼",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "image": "../images/観光地/かっぱ橋道具街.jpg",
+    "address": "東京都台東区松が谷3-18-2",
+    "tourismType": "spot",
+    "tips": [
+      "合羽橋本通りは日曜日が歩行者天国"
+    ],
+    "tips_i18n": {
+      "ja": [
+        "合羽橋本通りは日曜日が歩行者天国"
+      ],
+      "zh": [
+        "合羽桥本通周日为步行者天堂"
+      ],
+      "en": [
+        "Kappabashi-dori is pedestrian-only on Sundays"
+      ],
+      "ko": [
+        "갓파바시 본도리는 일요일 보행자 천국"
+      ]
+    }
+  },
+  "after": {
+    "name": "かっぱ橋道具街",
+    "coord": [
+      35.714299,
+      139.788889
+    ],
+    "dist": "銀座線田原町駅 徒歩5分 / 日比谷線入谷駅 徒歩6分 / つくばエクスプレス浅草駅 徒歩5分",
+    "desc": "浅草と上野の間を南北約800mにわたって延びる、料理道具や飲食店用品の専門商店街。大正初期に新堀川の両岸で古道具商が商いを始めたのが起源とされ、現在は約170店が集まる。\n包丁、鍋、食器、製菓道具、厨房機器、食品サンプルなどを扱い、プロ向けの商品だけでなく家庭用の品も豊富。ほとんどの店で個人客も買い物ができる。",
+    "tags": [
+      "all",
+      "shopping",
+      "food",
+      "history"
+    ],
+    "bestTime": "平日・土曜の日中",
+    "hours": "多くの店舗は10:00～17:00（店舗により異なる）\n日曜・祝日は約7割の店舗が休業",
+    "fee": "店舗ごとの価格設定による",
+    "name_i18n": {
+      "ja": "かっぱ橋道具街",
+      "zh": "合羽桥道具街",
+      "en": "Kappabashi Kitchenware Town",
+      "ko": "갓파바시 주방용품 거리"
+    },
+    "desc_i18n": {
+      "ja": "浅草と上野の間を南北約800mにわたって延びる、料理道具や飲食店用品の専門商店街。大正初期に新堀川の両岸で古道具商が商いを始めたのが起源とされ、現在は約170店が集まる。\n包丁、鍋、食器、製菓道具、厨房機器、食品サンプルなどを扱い、プロ向けの商品だけでなく家庭用の品も豊富。ほとんどの店で個人客も買い物ができる。",
+      "zh": "位于浅草与上野之间、南北绵延约800米的厨具及餐饮用品专业商店街。相传起源于大正初期新堀川两岸的旧货商，如今汇集约170家店铺。\n从菜刀、锅具、餐具、烘焙工具到厨房设备和食品模型，既有专业用品，也有丰富的家用商品。绝大多数商店都向普通顾客零售。",
+      "en": "A specialty shopping street for kitchenware and restaurant supplies, stretching roughly 800 metres between Asakusa and Ueno. It is said to have originated with secondhand dealers on both banks of the Shinbori River in the early Taisho era, and has around 170 shops today.\nBrowse knives, cookware, tableware, baking tools, commercial kitchen equipment and food replicas. Most shops also sell to individual customers, with plenty of items for home kitchens.",
+      "ko": "아사쿠사와 우에노 사이에 남북 약 800m로 이어지는 조리 도구·음식점 용품 전문 상점가다. 다이쇼 시대 초기에 신보리강 양쪽에서 고물상이 장사를 시작한 것이 기원으로 전해지며, 현재 약 170개 점포가 모여 있다.\n칼, 냄비, 식기, 제과 도구, 주방 설비, 음식 모형 등을 판매한다. 전문가용뿐 아니라 가정용 제품도 풍부하며 대부분의 점포에서 일반 고객도 구매할 수 있다."
+    },
+    "hours_i18n": {
+      "ja": "多くの店舗は10:00～17:00（店舗により異なる）\n日曜・祝日は約7割の店舗が休業",
+      "zh": "多数店铺10:00～17:00营业，具体因店而异\n周日及节假日约七成店铺休息",
+      "en": "Most shops open 10:00–17:00; hours vary by shop.\nAround 70% close on Sundays and public holidays.",
+      "ko": "대부분 10:00～17:00 영업하며 점포별로 다름\n일요일·공휴일에는 약 70%의 점포가 휴무"
+    },
+    "fee_i18n": {
+      "ja": "店舗ごとの価格設定による",
+      "zh": "视各店铺定价而定",
+      "en": "Prices vary by shop",
+      "ko": "점포별 가격에 따라 다름"
+    },
+    "bestTime_i18n": {
+      "ja": "平日・土曜の日中",
+      "zh": "工作日及周六白天",
+      "en": "Monday–Saturday daytime",
+      "ko": "평일·토요일 낮"
+    },
+    "image": "../images/観光地/かっぱ橋道具街.jpg",
+    "address": "東京都台東区松が谷3-18-2",
+    "tourismType": "spot",
+    "tips": [
+      "日曜・祝日は休業の店が多いため、目当ての店舗がある場合は営業日を確認してから訪れる。",
+      "毎年10月9日頃にはかっぱ橋道具まつりが開催される。開催日や催しの内容は年によって異なる。",
+      "田原町駅・つくばエクスプレス浅草駅から徒歩約5分、入谷駅から約6分。住所は商店街振興組合の所在地。"
+    ],
+    "tips_i18n": {
+      "ja": [
+        "日曜・祝日は休業の店が多いため、目当ての店舗がある場合は営業日を確認してから訪れる。",
+        "毎年10月9日頃にはかっぱ橋道具まつりが開催される。開催日や催しの内容は年によって異なる。",
+        "田原町駅・つくばエクスプレス浅草駅から徒歩約5分、入谷駅から約6分。住所は商店街振興組合の所在地。"
+      ],
+      "zh": [
+        "周日及节假日许多店铺休息，若有指定店铺，建议事先确认营业日。",
+        "每年10月9日前后举办合羽桥道具节，具体日期与活动内容因年份而异。",
+        "田原町站、筑波快线浅草站步行约5分钟，入谷站约6分钟。所列地址为商店街振兴组合所在地。"
+      ],
+      "en": [
+        "Many shops close on Sundays and public holidays; check the opening days of any store you wish to visit.",
+        "The Kappabashi kitchenware festival takes place around October 9 each year; dates and programmes vary.",
+        "About five minutes on foot from Tawaramachi or Tsukuba Express Asakusa, or six from Iriya. The listed address is the shopping-street association office."
+      ],
+      "ko": [
+        "일요일·공휴일에는 쉬는 점포가 많으므로 원하는 점포의 영업일을 미리 확인하자.",
+        "매년 10월 9일 무렵 갓파바시 도구 축제가 열리며 일정과 행사는 해마다 다르다.",
+        "다와라마치역·쓰쿠바 익스프레스 아사쿠사역에서 도보 약 5분, 이리야역에서 약 6분. 표시 주소는 상점가 진흥조합 소재지다."
+      ]
+    },
+    "highlights": [
+      {
+        "name": "調理道具・食器の専門店",
+        "desc": "包丁や鍋、陶磁器、漆器など、用途に応じた専門店を巡れる。小売対応の店が多い。",
+        "name_i18n": {
+          "ja": "調理道具・食器の専門店",
+          "zh": "厨具与餐具专业店",
+          "en": "Kitchenware and tableware shops",
+          "ko": "조리 도구·식기 전문점"
+        },
+        "desc_i18n": {
+          "ja": "包丁や鍋、陶磁器、漆器など、用途に応じた専門店を巡れる。小売対応の店が多い。",
+          "zh": "可按用途逛菜刀、锅具、陶瓷及漆器等专业店，多数支持零售。",
+          "en": "Browse specialist shops for knives, cookware, ceramics and lacquerware; most offer retail sales.",
+          "ko": "칼, 냄비, 도자기, 칠기 등 용도별 전문점을 둘러볼 수 있으며 대부분 소매 판매를 한다."
+        }
+      },
+      {
+        "name": "食品サンプル",
+        "desc": "本物の料理そっくりの食品サンプルは土産にも人気。一部店舗では制作体験ができる。",
+        "name_i18n": {
+          "ja": "食品サンプル",
+          "zh": "食品模型",
+          "en": "Food replicas",
+          "ko": "음식 모형"
+        },
+        "desc_i18n": {
+          "ja": "本物の料理そっくりの食品サンプルは土産にも人気。一部店舗では制作体験ができる。",
+          "zh": "逼真的食品模型也是受欢迎的伴手礼，部分店铺提供制作体验。",
+          "en": "Lifelike food replicas are popular souvenirs; some shops offer hands-on replica-making experiences.",
+          "ko": "실제 음식처럼 정교한 모형은 기념품으로도 인기이며 일부 점포에서는 제작 체험을 할 수 있다."
+        }
+      },
+      {
+        "name": "ニイミ洋食器店のコック像",
+        "desc": "道具街南端の菊屋橋交差点近くに立つ、巨大なコックの顔を載せた建物が目印。",
+        "name_i18n": {
+          "ja": "ニイミ洋食器店のコック像",
+          "zh": "新见洋食器店巨型厨师像",
+          "en": "Niimi giant chef landmark",
+          "ko": "니이미 양식기점의 대형 요리사상"
+        },
+        "desc_i18n": {
+          "ja": "道具街南端の菊屋橋交差点近くに立つ、巨大なコックの顔を載せた建物が目印。",
+          "zh": "道具街南端菊屋桥路口附近，楼顶有巨型厨师头像的建筑是地标。",
+          "en": "The building topped with a giant chef’s head near Kikuyabashi intersection marks the southern entrance.",
+          "ko": "도구거리 남쪽 기쿠야바시 교차로 부근의 거대한 요리사 머리 조형물이 있는 건물이 랜드마크다."
+        }
+      },
+      {
+        "name": "かっぱ河太郎像",
+        "desc": "商店街の散策中に黄金色のかっぱ河太郎像など、かっぱをモチーフにした街のシンボルを探せる。",
+        "name_i18n": {
+          "ja": "かっぱ河太郎像",
+          "zh": "河童河太郎像",
+          "en": "Kappa Kawataro statue",
+          "ko": "갓파 가와타로상"
+        },
+        "desc_i18n": {
+          "ja": "商店街の散策中に黄金色のかっぱ河太郎像など、かっぱをモチーフにした街のシンボルを探せる。",
+          "zh": "漫步街区时可寻找金色河童河太郎像等以河童为主题的街区标志。",
+          "en": "Look for the golden Kappa Kawataro statue and other kappa-themed landmarks while exploring the street.",
+          "ko": "상점가를 산책하며 황금빛 갓파 가와타로상 등 갓파를 소재로 한 거리의 상징을 찾아볼 수 있다."
+        }
+      }
+    ],
+    "imageSource": "Basile Morin, CC BY-SA 4.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kappabashi-dori_streetcorner_(Kitchen_town_-_southern_end)_a_sunny_morning_in_Tokyo_Japan.jpg; https://creativecommons.org/licenses/by-sa/4.0/; 1280px resized version, identical decoded pixels to Wikimedia thumbnail"
+  }
+}

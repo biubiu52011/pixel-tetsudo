@@ -728,3 +728,46 @@ test('SCAI谷中展馆官方换展期间、四语指南及已确认身份的现�
     }
   }
 });
+
+test('合羽桥道具街官方代表点、营业时间、四语指南及开放许可封面',()=>{
+  const audit=JSON.parse(read('data/audits/tourism-kappabashi-review-20261221.json'));
+  const spot=JSON.parse(read('data/core/tourism_data.json')).spots.find(s=>s.name===audit.name);
+  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot.coord,audit.coordinateEvidence.officialPin);
+  assert.deepEqual(spot.fee_i18n,audit.before.fee_i18n);
+  assert.equal(spot.address,audit.before.address);
+  assert.equal(spot.image,audit.before.image);
+  assert.equal(spot.highlights.length,4);
+  assert.equal(spot.tips.length,3);
+  const historic=JSON.parse(read('data/audits/tourism-parenthetical-notes-20261218.json')).records.find(r=>r.name===audit.name).fields.hours;
+  assert.deepEqual(audit.before.hours_i18n,historic.source);
+  const b=fs.readFileSync(path.resolve(__dirname,'..',audit.cover.path));
+  const crypto=require('node:crypto');
+  assert.equal(crypto.createHash('sha256').update(b).digest('hex'),audit.cover.sha256);
+  assert.equal(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),audit.cover.gitBlobSha);
+  for(const lang of ['ja','zh','en','ko']){
+    const {C,render}=setup(lang);
+    const html=render(spot);
+    assert.ok(html.includes(C.escapeHtml(spot.hours_i18n[lang])));
+    assert.ok(html.includes(C.escapeHtml(spot.fee_i18n[lang])));
+    assert.match(spot.desc_i18n[lang],/800/);
+    assert.match(spot.desc_i18n[lang],/170/);
+    assert.match(spot.hours_i18n[lang],/10:00/);
+    assert.match(spot.hours_i18n[lang],/17:00/);
+    const guide=C.buildGuideHtml(spot);
+    assert.equal((guide.match(/data-guide-source="highlight"/g)||[]).length,4);
+    assert.doesNotMatch(guide,/<img\b|https?:\/\/|歩行者天国/);
+    for(const h of spot.highlights){
+      assert.ok(guide.includes(C.escapeHtml(h.name_i18n[lang])));
+      assert.ok(guide.includes(C.escapeHtml(h.desc_i18n[lang])));
+    }
+    const ctx=C.buildContext(spot,"");
+    assert.deepEqual([ctx.mapLat,ctx.mapLng],audit.coordinateEvidence.officialPin);
+    assert.ok(ctx.imageHtml.includes(spot.image));
+    const credit=C.menuPhotoCredit(C.galleryAttribution(spot.imageSource));
+    assert.equal(credit.author,audit.cover.author);
+    assert.equal(credit.license,audit.cover.license);
+    assert.equal(credit.sourceUrl,audit.cover.sourcePage);
+    assert.equal(credit.licenseUrl,audit.cover.licenseUrl);
+  }
+});
