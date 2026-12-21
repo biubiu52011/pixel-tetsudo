@@ -113,11 +113,20 @@ test('第二批末尾备注：74项四语逐字拆行、字段结构及可见信
   const spot=find(entry.name);
   const historical={name:entry.name,[entry.field]:entry.fieldShape==='object'?entry.source:entry.source.ja,[entry.field+'_i18n']:entry.source};
   const expected=afterPhase2Formatting(historical,entry.field);
+  if(entry.name==='篠原まるよし風鈴'){
+   const a=JSON.parse(read('data/audits/tourism-shinohara-maruyoshi-fuurin-review-20261221.json'));
+   assert.deepEqual(a.before[entry.field],expected[entry.field]);assert.deepEqual(a.before[entry.field+'_i18n'],expected[entry.field+'_i18n']);
+   assert.deepEqual(spot[entry.field],a.after[entry.field]);assert.deepEqual(spot[entry.field+'_i18n'],a.after[entry.field+'_i18n']);continue;
+  }
   assert.deepEqual(spot[entry.field],expected[entry.field],entry.name);
   assert.deepEqual(spot[entry.field+'_i18n'],expected[entry.field+'_i18n'],entry.name);
  }
  for(const entry of phase2.deferred){
   const spot=find(entry.name);
+  if(entry.name==='篠原まるよし風鈴'){
+   const a=JSON.parse(read('data/audits/tourism-shinohara-maruyoshi-fuurin-review-20261221.json'));
+   assert.deepEqual(a.before[entry.field+'_i18n'],entry.source);assert.deepEqual(spot[entry.field+'_i18n'],a.after[entry.field+'_i18n']);continue;
+  }
   const revised=entry.name==='お台場（ダイバーシティ東京）'&&entry.field==='fee'?{ja:'入場無料',zh:'免费入场',en:'Free admission',ko:'입장 무료'}:entry.source;
   assert.deepEqual(spot[entry.field+'_i18n'],revised,entry.name+' 暂缓项保持原文或明确修订');
  }
@@ -125,7 +134,7 @@ test('第二批末尾备注：74项四语逐字拆行、字段结构及可见信
   const renderers=detailRenderers(lang),counts={spot:0,shop:0};
   for(const entry of phase2.records){
    const spot=find(entry.name),type=renderers.spot.C.getSpotType(spot),{C,render}=renderers[type];
-   const expected=splitReviewedTerminalNote(entry.source[lang]);
+   const expected=entry.name==='篠原まるよし風鈴'?JSON.parse(read('data/audits/tourism-shinohara-maruyoshi-fuurin-review-20261221.json')).after[entry.field+'_i18n'][lang]:splitReviewedTerminalNote(entry.source[lang]);
    const ctx=C.buildContext(spot,'');
    assert.equal(entry.field==='hours'?ctx.spotHours:ctx.spotFee,expected,entry.name+' '+lang);
    // 店铺原有换行规则只替换周几前的枚举顿号，不改变文字或时段。
@@ -256,5 +265,19 @@ test('元浅草日の出湯最新浴资、最晚入浴和周三休息四语实�
   assert.ok(html.includes(C.escapeHtml(spot.desc_i18n[lang])));
   for(const item of spot.menu_i18n) assert.ok(html.includes(C.escapeHtml(item[lang])));
   assert.doesNotMatch(html,/23:40|550|https?:\/\/|dp-dish-img/);
+ }
+});
+
+test('篠原まるよし風鈴2026年4月体验价格与预约指南四语实际渲染',()=>{
+ const audit=JSON.parse(read('data/audits/tourism-shinohara-maruyoshi-fuurin-review-20261221.json'));
+ const spot=find(audit.name);assert.deepEqual(spot,audit.after);assert.deepEqual(spot.coord,audit.before.coord);
+ assert.deepEqual(spot.menu.map(m=>m.price),['2,200円','2,900円']);
+ assert.ok(spot.menu.every(m=>m.sourceType==='official'&&!m.img&&!m.cover));
+ for(const lang of langs){
+  const {C,render}=detailRenderers(lang).shop,html=render(spot);
+  assert.ok(html.includes(C.escapeHtml(spot.hours_i18n[lang])));
+  assert.ok(html.includes(C.escapeHtml(spot.fee_i18n[lang])));
+  for(const item of spot.menu_i18n)assert.ok(html.includes(C.escapeHtml(item[lang])));
+  assert.doesNotMatch(html,/1,650|1650|明治|Meiji|https?:\/\/|dp-dish-img/);
  }
 });

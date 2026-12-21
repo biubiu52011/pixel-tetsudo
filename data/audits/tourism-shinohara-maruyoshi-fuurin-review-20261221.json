@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-21",
+  "base": "f49f9794398a4f509637c17f449b55359fd5a41f",
+  "name": "篠原まるよし風鈴",
+  "sources": [
+    "https://www.edo-fuurin.com/blog/untitled-entry-2026-03-03-at-01-01-59",
+    "https://www.edo-fuurin.com/workshop",
+    "https://www.edo-fuurin.com/workshopContents",
+    "https://www.edo-fuurin.com/shop",
+    "https://www.mir.co.jp/towntopics/sightseeing/Shin-Okachimachi/",
+    "https://reservation-app-dusky.vercel.app/"
+  ],
+  "before": {
+    "name": "篠原まるよし風鈴",
+    "coord": [
+      35.70669125499551,
+      139.78121580090064
+    ],
+    "dist": "仲御徒町駅から徒歩6分",
+    "desc": "明治創業の江戸風鈴工房。宙吹きで作るガラス風鈴の製作と絵付けを、職人に教わりながら体験できる。",
+    "tags": [
+      "all",
+      "history",
+      "play"
+    ],
+    "image": "../images/観光地/篠原まるよし風鈴.jpg",
+    "hours": "詳細は店舗へ（毎週月曜休※変更あり）",
+    "fee": "絵付け体験 1,650円〜\n吹き+絵付け 2,200円・要予約",
+    "name_i18n": {
+      "ja": "篠原まるよし風鈴",
+      "zh": "筱原圆吉风铃",
+      "en": "Shinohara Maruyoshi Furin",
+      "ko": "시노하라 마루요시 후린"
+    },
+    "desc_i18n": {
+      "ja": "明治創業の江戸風鈴工房。宙吹きで作るガラス風鈴の製作と絵付けを、職人に教わりながら体験できる。",
+      "zh": "明治创业的江户风铃工房，可在匠人指导下体验宙吹玻璃风铃制作与彩绘。",
+      "en": "A Meiji-era Edo wind-bell atelier; learn glass blowing and painting your own wind chime with the craftsman.",
+      "ko": "메이지 창업 에도 후린 공방, 천부기로 부는 유리 방울 만들기와 채색을 장인에게 배우며 체험."
+    },
+    "hours_i18n": {
+      "ja": "詳細は店舗へ（毎週月曜休※変更あり）",
+      "zh": "详情询店铺（每周一休※有变更）",
+      "en": "Ask the shop (closed Mondays, subject to change)",
+      "ko": "상세는 점포 (매주 월요일 휴무※변경 있음)"
+    },
+    "fee_i18n": {
+      "ja": "絵付け体験 1,650円〜\n吹き+絵付け 2,200円・要予約",
+      "zh": "上色体验1650日元起\n吹制+上色2200日元·需预约",
+      "en": "Painting experience from 1,650 JPY\nblowing+painting 2,200 JPY, reservation required",
+      "ko": "채색 체험 1,650엔~\n블로잉+채색 2,200엔·예약 필수"
+    },
+    "address": "東京都台東区台東4-25-10"
+  },
+  "after": {
+    "name": "篠原まるよし風鈴",
+    "coord": [
+      35.70669125499551,
+      139.78121580090064
+    ],
+    "dist": "新御徒町駅 A2出口から約30m（仲御徒町駅 徒歩6分）",
+    "desc": "佐竹商店街にある江戸風鈴の工房兼店舗。1990年に創設され、江戸時代から受け継がれた宙吹きの技法で、ガラス玉の成形から絵付けまで手作業で行います。鳴り口をあえてギザギザに仕上げ、内側から絵を描くのが江戸風鈴の特徴です。\n\n1階は工房と販売、2階は主に体験会場です。絵付け体験では好みの音の風鈴を選び、内側から自由に彩色して持ち帰れます（約30～90分）。ガラス吹き体験では職人の補助を受けてガラス玉を吹き、冷めてから絵付けします。\n\n体験は事前予約制。電話受付10:30～18:00、月曜定休・臨時休業あり。予約申請後は確定メールを確認してください。ガラス吹き体験の開催日と英語での説明は事前に相談を。新御徒町駅A2出口から約30m、仲御徒町駅から徒歩6分。",
+    "tags": [
+      "all",
+      "history",
+      "play"
+    ],
+    "image": "../images/観光地/篠原まるよし風鈴.jpg",
+    "hours": "電話受付 10:30～18:00\n月曜定休・臨時休業あり",
+    "fee": "絵付け体験 2,200円\nガラス吹き＋絵付け 2,900円\n税込・要予約",
+    "name_i18n": {
+      "ja": "篠原まるよし風鈴",
+      "zh": "筱原圆吉风铃",
+      "en": "Shinohara Maruyoshi Fuurin",
+      "ko": "시노하라 마루요시 후린"
+    },
+    "desc_i18n": {
+      "ja": "佐竹商店街にある江戸風鈴の工房兼店舗。1990年に創設され、江戸時代から受け継がれた宙吹きの技法で、ガラス玉の成形から絵付けまで手作業で行います。鳴り口をあえてギザギザに仕上げ、内側から絵を描くのが江戸風鈴の特徴です。\n\n1階は工房と販売、2階は主に体験会場です。絵付け体験では好みの音の風鈴を選び、内側から自由に彩色して持ち帰れます（約30～90分）。ガラス吹き体験では職人の補助を受けてガラス玉を吹き、冷めてから絵付けします。\n\n体験は事前予約制。電話受付10:30～18:00、月曜定休・臨時休業あり。予約申請後は確定メールを確認してください。ガラス吹き体験の開催日と英語での説明は事前に相談を。新御徒町駅A2出口から約30m、仲御徒町駅から徒歩6分。",
+      "zh": "位于佐竹商店街的江户风铃工房兼店铺，1990年创设，传承江户时代的无模玻璃吹制技艺，从吹制玻璃球到彩绘均由手工完成。特意保留锯齿状发声口，并从玻璃内侧绘画，是江户风铃的特色。\n\n一楼为工房及销售区，二楼主要用于体验。彩绘体验可挑选喜欢的音色，在玻璃内侧绘制图案后带回家（约30～90分钟）。玻璃吹制体验由匠人协助吹制玻璃球，冷却后再彩绘。\n\n体验须提前预约。电话受理10:30～18:00，周一休息，另有临时休业。提交申请后请确认预约成功邮件；吹制体验的开放日期及英语讲解需事先咨询。距新御徒町站A2出口约30米，仲御徒町站步行6分钟。",
+      "en": "A shop and workshop in Satake Shopping Street, established in 1990. It preserves the Edo-era free-blowing technique, making each glass bell and painting it by hand. The deliberately uneven rim and designs painted on the inside are characteristic of Edo wind chimes.\n\nThe first floor houses the workshop and shop; the second is primarily the activity space. Choose a bell by its sound, paint the interior and take it home in the painting workshop (about 30–90 minutes). The glass-blowing workshop includes blowing the bell with an artisan’s assistance, then painting it after cooling.\n\nAdvance reservation required. Phone inquiries 10:30–18:00; closed Mondays and occasional extra days. Wait for the booking confirmation email after applying. Check glass-blowing dates and English instruction in advance. About 30 m from Shin-Okachimachi Station exit A2, or six minutes on foot from Naka-Okachimachi.",
+      "ko": "사타케 상점가에 있는 에도 풍경 공방 겸 매장이다. 1990년에 설립되었으며 에도 시대부터 전해진 자유 유리 불기 기법으로 유리 성형부터 채색까지 수작업으로 진행한다. 소리가 나는 입구를 일부러 톱니 모양으로 만들고 안쪽에 그림을 그리는 것이 특징이다.\n\n1층은 공방과 매장, 2층은 주로 체험장이다. 채색 체험은 마음에 드는 소리의 풍경을 골라 안쪽에 그림을 그린 후 가져갈 수 있다(약 30~90분). 유리 불기 체험은 장인의 도움으로 유리구슬을 불고 식힌 뒤 채색한다.\n\n체험은 사전 예약제다. 전화 접수 10:30~18:00, 월요일 휴무 및 임시 휴무가 있다. 신청 후 예약 확정 메일을 확인해야 한다. 유리 불기 체험 일정과 영어 설명은 사전 문의. 신오카치마치역 A2 출구에서 약 30m, 나카오카치마치역에서 도보 6분."
+    },
+    "hours_i18n": {
+      "ja": "電話受付 10:30～18:00\n月曜定休・臨時休業あり",
+      "zh": "电话受理 10:30～18:00\n周一休息，另有临时休业",
+      "en": "Phone inquiries 10:30–18:00\nClosed Mon; occasional closures",
+      "ko": "전화 접수 10:30~18:00\n월요일 휴무·임시 휴무 있음"
+    },
+    "fee_i18n": {
+      "ja": "絵付け体験 2,200円\nガラス吹き＋絵付け 2,900円\n税込・要予約",
+      "zh": "彩绘体验 2,200日元\n玻璃吹制＋彩绘 2,900日元\n含税・须预约",
+      "en": "Painting ¥2,200\nGlass blowing + painting ¥2,900\nTax included; reservation required",
+      "ko": "채색 체험 2,200엔\n유리 불기＋채색 2,900엔\n세금 포함·예약 필수"
+    },
+    "address": "東京都台東区台東4-25-10",
+    "menu": [
+      {
+        "item": "絵付け体験",
+        "kind": "experience",
+        "sourceType": "official",
+        "sourceUrl": "https://www.edo-fuurin.com/blog/untitled-entry-2026-03-03-at-01-01-59",
+        "verifiedAt": "2026-12-21",
+        "price": "2,200円"
+      },
+      {
+        "item": "ガラス吹き＋絵付け体験",
+        "kind": "experience",
+        "sourceType": "official",
+        "sourceUrl": "https://www.edo-fuurin.com/blog/untitled-entry-2026-03-03-at-01-01-59",
+        "verifiedAt": "2026-12-21",
+        "price": "2,900円"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "絵付け体験",
+        "zh": "江户风铃彩绘体验",
+        "en": "Wind chime painting workshop",
+        "ko": "풍경 채색 체험"
+      },
+      {
+        "ja": "ガラス吹き＋絵付け体験",
+        "zh": "玻璃吹制＋彩绘体验",
+        "en": "Glass blowing + painting workshop",
+        "ko": "유리 불기＋채색 체험"
+      }
+    ]
+  },
+  "recommendationAuditBefore": {
+    "name": "篠原まるよし風鈴",
+    "status": "pending_review",
+    "officialItems": 0,
+    "legacyItems": 0,
+    "visitorNotes": 0,
+    "officialUrls": []
+  },
+  "recommendationAuditAfter": {
+    "name": "篠原まるよし風鈴",
+    "status": "source_reviewed",
+    "officialItems": 2,
+    "legacyItems": 0,
+    "visitorNotes": 0,
+    "officialUrls": [
+      "https://www.edo-fuurin.com/blog/untitled-entry-2026-03-03-at-01-01-59",
+      "https://www.edo-fuurin.com/workshop",
+      "https://www.edo-fuurin.com/workshopContents"
+    ]
+  },
+  "cover": {
+    "path": "images/観光地/篠原まるよし風鈴.jpg",
+    "sha256": "6efbf34b2cb8cfd7548981b0abd4f73df7475d97bac73c21dff1aca2120e205f",
+    "gitBlobSha": "3516f2b383ecb2eeb08a56ec3593971d1317efb7",
+    "note": "既有图片为风铃玻璃口加工特写，未重新确认原始发布页与授权，暂不替换；已找到店面候选。"
+  },
+  "imageCandidates": [
+    {
+      "item": "絵付け体験",
+      "sourcePage": "https://www.edo-fuurin.com/workshop",
+      "sourceUrl": "https://www.edo-fuurin.com/_next/static/media/paint_workshop.5083def6.jpg",
+      "sha256": "9842f1983687354fd11bb3287fea6c70042371a1d0fbe47aba1a1d167e211771",
+      "rightsStatus": "awaiting_user_confirmation"
+    },
+    {
+      "item": "ガラス吹き＋絵付け体験",
+      "sourcePage": "https://www.edo-fuurin.com/workshop",
+      "sourceUrl": "https://www.edo-fuurin.com/_next/static/media/maruyosi.6d9115df.jpg",
+      "sha256": "4f9e8bf20bfc4e4618d4415bbae828c8fffeefe3ae0ab25b02adf53ad55b37ed",
+      "rightsStatus": "awaiting_user_confirmation"
+    },
+    {
+      "item": "店舗外観",
+      "sourcePage": "https://www.edo-fuurin.com/shop",
+      "sourceUrl": "https://www.edo-fuurin.com/_next/static/media/shop.4e25d133.jpg",
+      "sha256": "b05e96b57ad71b17fa890f611ff113d7e8da540153b1f4adeed978d72a3c43bf",
+      "rightsStatus": "awaiting_user_confirmation"
+    }
+  ],
+  "notes": "官方店铺概要1990年创设，非明治创业；官网3月3日通知4月起涨价。电话受理时间不等于保证全日营业；TX 2026年3月资料支持周一及临休；玻璃吹制需确认日期及英语说明。保留原坐标、稳定名称及URL。",
+  "baselineMenuMissing": 440,
+  "addedMenuItems": 2,
+  "remainingMenuMissing": 442
+}
