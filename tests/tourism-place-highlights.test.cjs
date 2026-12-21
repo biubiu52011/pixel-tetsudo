@@ -231,3 +231,44 @@ test('常護寺四语事实复核、既有本堂图与纯文字指南', () => {
     }
   }
 });
+
+test('日ノ出神社正式表记、地址、授权新封面与纯文字指南', () => {
+  const crypto=require('node:crypto');
+  const audit=JSON.parse(read('data/audits/tourism-hinode-shrine-review-20261221.json'));
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const spot=data.spots.find(s=>s.name===audit.name);
+  assert.deepEqual(spot,audit.after);
+  assert.equal(spot.name,'日の出神社');
+  assert.equal(spot.name_i18n.ja,'日ノ出神社');
+  assert.equal(spot.address,'東京都足立区日ノ出町37-9');
+  assert.deepEqual(spot.coord,audit.before.coord);
+  assert.equal(spot.image,'../'+audit.photo.path);
+  const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  for(const m of [audit.photo,audit.previousCover]){
+    const b=fs.readFileSync(path.resolve(__dirname,'..',m.path));
+    assert.equal(b.length,m.bytes);
+    assert.equal(crypto.createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.gitBlobSha);
+  }
+  assert.ok(files.has(audit.photo.path));
+  assert.ok(!files.has(audit.previousCover.path));
+  assert.ok(!files.has(audit.previousCover.previousPath));
+  assert.ok(!files.has('data/audits/tourism-hinode-shrine-review-20261221.json'));
+  assert.equal(spot.highlights.length,3);
+  assert.ok(spot.highlights.every(h=>!h.image));
+  const sandbox={window:{t:key=>key}};
+  vm.runInNewContext(read('js/tourism-core.js'),sandbox);
+  const C=sandbox.window.TourismDetailCore;
+  for(const lang of ['ja','zh','en','ko']){
+    C.state.lang=lang;
+    assert.match(spot.desc_i18n[lang],/1911/);
+    assert.match(spot.desc_i18n[lang],/1953/);
+    const html=C.buildGuideHtml(spot);
+    assert.equal((html.match(/data-guide-source="highlight"/g)||[]).length,3);
+    assert.doesNotMatch(html,/<img\b|https?:\/\/|highlight-photo/);
+    for(const h of spot.highlights){
+      assert.ok(html.includes(C.escapeHtml(h.name_i18n[lang])));
+      assert.ok(html.includes(C.escapeHtml(h.desc_i18n[lang])));
+    }
+  }
+});
