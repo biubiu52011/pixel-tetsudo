@@ -454,3 +454,37 @@ test('千住ほんちょう公園四语资料、相邻两块真实边界和公�
   const offline={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),offline);
   assert.equal(JSON.stringify(offline.window.RAILWAY_TOURISM),JSON.stringify(data));
 });
+
+test('合羽桥道具街使用菊屋桥至金龙小学前的有据连续道路，两引擎自动显示全街',()=>{
+  const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const r=JSON.parse(read('data/core/tourism_geometry_audit_kappabashi_20261221.json'));
+  const s=data.spots.find(x=>x.name===r.name);
+  assert.equal(s.tourismType,'spot');
+  assert.deepEqual(s.geometry,r.geometry);
+  assert.deepEqual(s.geometrySource,r.geometrySource);
+  assert.equal(s.geometrySource.license,'ODbL-1.0');
+  assert.equal(s.geometry.type,'LineString');
+  assert.equal(r.roadName,'かっぱ橋道具街通り');
+  const l=s.geometry.coordinates;
+  assert.equal(l.length,r.arcs.length+1);
+  assert.deepEqual(l[0],r.endpoints.south.coordinate);
+  assert.deepEqual(l.at(-1),r.endpoints.north.coordinate);
+  assert.deepEqual(l.at(-2),r.endpoints.north.nearCarriagewayCoordinate);
+  assert.deepEqual(s.coord,l[r.midpointIndex].slice().reverse());
+  assert.ok(l.every((p,i)=>p.length===2&&p.every(Number.isFinite)&&(i===0||p[1]>l[i-1][1])));
+  const m=l.slice(1).reduce((a,p,i)=>a+Math.hypot((p[0]-l[i][0])*90300,(p[1]-l[i][1])*111000),0);
+  assert.equal(Math.round(m),r.mappedLengthM);
+  assert.ok(Math.abs(m-r.tokyoShoppingStreetApproxLengthM)/r.tokyoShoppingStreetApproxLengthM<0.05);
+  assert.deepEqual(JSON.parse(read('data/core/tourism_data.compact.json')),data);
+  const offline={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),offline);assert.equal(JSON.stringify(offline.window.RAILWAY_TOURISM),JSON.stringify(data));
+  const box={window:{t:k=>k}};vm.runInNewContext(source,box);
+  const ctx=box.window.TourismDetailCore.buildContext(s,'Nippori');
+  const g=ctx.mapGeometry;assert.equal(g.type,'LineString');assert.equal(g.points.length,l.length);
+  for(const engine of ['leaflet','maplibre']){
+    const calls=run(engine,g);
+    assert.ok(calls.some(c=>c[0]==='bounds'));
+    assert.equal(calls.filter(c=>c[0]==='center').length,0);
+    assert.ok(calls.some(c=>engine==='leaflet'?c[0]==='geo'&&c[1]==='LineString':c[0]==='layer'&&c[1].id==='detail-line'));
+  }
+});

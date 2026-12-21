@@ -1,0 +1,271 @@
+{
+  "date": "2026-12-21",
+  "base": "17be36248a09789aa09eb8f2006a5aaa75eb76a5",
+  "name": "かっぱ橋道具街",
+  "previousReview": "data/audits/tourism-kappabashi-review-20261221.json",
+  "sourceManifest": "https://github.com/hwcharlton/geo-data/blob/master/packs/taito/road/high.manifest.json",
+  "attribution": "https://www.openstreetmap.org/copyright",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sourceBlobSha": "dc83cea779ee103f9ee836c70d3585122dd62339",
+  "geometrySource": {
+    "provider": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "url": "https://github.com/hwcharlton/geo-data/blob/master/packs/taito/road/high.topo.json",
+    "sourceSnapshot": "https://api.github.com/repos/hwcharlton/geo-data/git/blobs/dc83cea779ee103f9ee836c70d3585122dd62339",
+    "sourceDataDate": "2026-06-12",
+    "officialReference": "https://t-navi.city.taito.lg.jp/spot/1006",
+    "associationReference": "https://www.kappabashi.or.jp/message/",
+    "extentReference": "https://akitenpo.tokyo/mall/504/",
+    "scope": "Exact named mapped road centerline from Asakusa-dori at Kikuyabashi to the opposite carriageway of Kototoi-dori at Kinryu Elementary School; approximate extent, not a legal or membership boundary. Excludes east-west Kappabashi Hon-dori.",
+    "reviewStatus": "mapped-reference"
+  },
+  "roadName": "かっぱ橋道具街通り",
+  "arcs": [
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324
+  ],
+  "mappedLengthM": 875,
+  "associationApproxLengthM": 800,
+  "tokyoShoppingStreetApproxLengthM": 850,
+  "endpoints": {
+    "south": {
+      "name": "菊屋橋交差点",
+      "coordinate": [
+        139.7882301,
+        35.7103562
+      ],
+      "crossRoad": "浅草通り",
+      "crossRoadArcs": [
+        8895,
+        8896
+      ]
+    },
+    "north": {
+      "name": "金竜小学校前交差点",
+      "coordinate": [
+        139.7893384,
+        35.7181824
+      ],
+      "crossRoad": "言問通り",
+      "crossRoadArcs": [
+        17361,
+        17362
+      ],
+      "nearCarriagewayCoordinate": [
+        139.7893249,
+        35.7180959
+      ],
+      "nearCarriagewayArcs": [
+        7518,
+        7519
+      ]
+    }
+  },
+  "midpointIndex": 17,
+  "previousCoord": [
+    35.714299,
+    139.788889
+  ],
+  "coord": [
+    35.7142066,
+    139.7888849
+  ],
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        139.7882301,
+        35.7103562
+      ],
+      [
+        139.7882503,
+        35.7105103
+      ],
+      [
+        139.7883167,
+        35.711017
+      ],
+      [
+        139.7883294,
+        35.7111629
+      ],
+      [
+        139.7883804,
+        35.7117094
+      ],
+      [
+        139.7884343,
+        35.711977
+      ],
+      [
+        139.7884908,
+        35.7122575
+      ],
+      [
+        139.7885088,
+        35.712347
+      ],
+      [
+        139.7885268,
+        35.7124318
+      ],
+      [
+        139.7885768,
+        35.7126673
+      ],
+      [
+        139.7886194,
+        35.7128676
+      ],
+      [
+        139.7886815,
+        35.7131488
+      ],
+      [
+        139.7886944,
+        35.7132071
+      ],
+      [
+        139.7887036,
+        35.7132519
+      ],
+      [
+        139.7887997,
+        35.7136689
+      ],
+      [
+        139.7888537,
+        35.713892
+      ],
+      [
+        139.7888741,
+        35.7140973
+      ],
+      [
+        139.7888849,
+        35.7142066
+      ],
+      [
+        139.7889025,
+        35.7143837
+      ],
+      [
+        139.788912,
+        35.7144797
+      ],
+      [
+        139.7889198,
+        35.714554
+      ],
+      [
+        139.7889469,
+        35.7148118
+      ],
+      [
+        139.7889671,
+        35.7149656
+      ],
+      [
+        139.7889784,
+        35.7150701
+      ],
+      [
+        139.7889979,
+        35.7152428
+      ],
+      [
+        139.7890423,
+        35.7156465
+      ],
+      [
+        139.7890463,
+        35.7156919
+      ],
+      [
+        139.7890718,
+        35.7159162
+      ],
+      [
+        139.7890903,
+        35.7160869
+      ],
+      [
+        139.7891033,
+        35.7162013
+      ],
+      [
+        139.7891507,
+        35.7166379
+      ],
+      [
+        139.7891598,
+        35.7167265
+      ],
+      [
+        139.7891669,
+        35.7168403
+      ],
+      [
+        139.7892087,
+        35.7172065
+      ],
+      [
+        139.7892172,
+        35.7172813
+      ],
+      [
+        139.7892735,
+        35.7177634
+      ],
+      [
+        139.7893091,
+        35.7179962
+      ],
+      [
+        139.7893249,
+        35.7180959
+      ],
+      [
+        139.7893384,
+        35.7181824
+      ]
+    ]
+  },
+  "method": "Decode exact named OSM TopoJSON arcs from checked Git Blob, verify shared ends and cross-road intersection nodes, choose existing node closest to arc-length midpoint. Do not use perpendicular Hon-dori or guess parcel geometry. Prior official map pin retained in previous review; current point serves retrieval/distance only."
+}

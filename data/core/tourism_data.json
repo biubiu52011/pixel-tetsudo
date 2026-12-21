@@ -20942,8 +20942,8 @@
     {
       "name": "かっぱ橋道具街",
       "coord": [
-        35.714299,
-        139.788889
+        35.7142066,
+        139.7888849
       ],
       "dist": "銀座線田原町駅 徒歩5分 / 日比谷線入谷駅 徒歩6分 / つくばエクスプレス浅草駅 徒歩5分",
       "desc": "浅草と上野の間を南北約800mにわたって延びる、料理道具や飲食店用品の専門商店街。大正初期に新堀川の両岸で古道具商が商いを始めたのが起源とされ、現在は約170店が集まる。\n包丁、鍋、食器、製菓道具、厨房機器、食品サンプルなどを扱い、プロ向けの商品だけでなく家庭用の品も豊富。ほとんどの店で個人客も買い物ができる。",
@@ -21082,7 +21082,180 @@
           }
         }
       ],
-      "imageSource": "Basile Morin, CC BY-SA 4.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kappabashi-dori_streetcorner_(Kitchen_town_-_southern_end)_a_sunny_morning_in_Tokyo_Japan.jpg; https://creativecommons.org/licenses/by-sa/4.0/; 1280px resized version, identical decoded pixels to Wikimedia thumbnail"
+      "imageSource": "Basile Morin, CC BY-SA 4.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kappabashi-dori_streetcorner_(Kitchen_town_-_southern_end)_a_sunny_morning_in_Tokyo_Japan.jpg; https://creativecommons.org/licenses/by-sa/4.0/; 1280px resized version, identical decoded pixels to Wikimedia thumbnail",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7882301,
+            35.7103562
+          ],
+          [
+            139.7882503,
+            35.7105103
+          ],
+          [
+            139.7883167,
+            35.711017
+          ],
+          [
+            139.7883294,
+            35.7111629
+          ],
+          [
+            139.7883804,
+            35.7117094
+          ],
+          [
+            139.7884343,
+            35.711977
+          ],
+          [
+            139.7884908,
+            35.7122575
+          ],
+          [
+            139.7885088,
+            35.712347
+          ],
+          [
+            139.7885268,
+            35.7124318
+          ],
+          [
+            139.7885768,
+            35.7126673
+          ],
+          [
+            139.7886194,
+            35.7128676
+          ],
+          [
+            139.7886815,
+            35.7131488
+          ],
+          [
+            139.7886944,
+            35.7132071
+          ],
+          [
+            139.7887036,
+            35.7132519
+          ],
+          [
+            139.7887997,
+            35.7136689
+          ],
+          [
+            139.7888537,
+            35.713892
+          ],
+          [
+            139.7888741,
+            35.7140973
+          ],
+          [
+            139.7888849,
+            35.7142066
+          ],
+          [
+            139.7889025,
+            35.7143837
+          ],
+          [
+            139.788912,
+            35.7144797
+          ],
+          [
+            139.7889198,
+            35.714554
+          ],
+          [
+            139.7889469,
+            35.7148118
+          ],
+          [
+            139.7889671,
+            35.7149656
+          ],
+          [
+            139.7889784,
+            35.7150701
+          ],
+          [
+            139.7889979,
+            35.7152428
+          ],
+          [
+            139.7890423,
+            35.7156465
+          ],
+          [
+            139.7890463,
+            35.7156919
+          ],
+          [
+            139.7890718,
+            35.7159162
+          ],
+          [
+            139.7890903,
+            35.7160869
+          ],
+          [
+            139.7891033,
+            35.7162013
+          ],
+          [
+            139.7891507,
+            35.7166379
+          ],
+          [
+            139.7891598,
+            35.7167265
+          ],
+          [
+            139.7891669,
+            35.7168403
+          ],
+          [
+            139.7892087,
+            35.7172065
+          ],
+          [
+            139.7892172,
+            35.7172813
+          ],
+          [
+            139.7892735,
+            35.7177634
+          ],
+          [
+            139.7893091,
+            35.7179962
+          ],
+          [
+            139.7893249,
+            35.7180959
+          ],
+          [
+            139.7893384,
+            35.7181824
+          ]
+        ]
+      },
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://github.com/hwcharlton/geo-data/blob/master/packs/taito/road/high.topo.json",
+        "sourceSnapshot": "https://api.github.com/repos/hwcharlton/geo-data/git/blobs/dc83cea779ee103f9ee836c70d3585122dd62339",
+        "sourceDataDate": "2026-06-12",
+        "officialReference": "https://t-navi.city.taito.lg.jp/spot/1006",
+        "associationReference": "https://www.kappabashi.or.jp/message/",
+        "extentReference": "https://akitenpo.tokyo/mall/504/",
+        "scope": "Exact named mapped road centerline from Asakusa-dori at Kikuyabashi to the opposite carriageway of Kototoi-dori at Kinryu Elementary School; approximate extent, not a legal or membership boundary. Excludes east-west Kappabashi Hon-dori.",
+        "reviewStatus": "mapped-reference"
+      }
     },
     {
       "name": "神保町古書店街",

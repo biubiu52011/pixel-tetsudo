@@ -732,8 +732,10 @@ test('SCAI谷中展馆官方换展期间、四语指南及已确认身份的现�
 test('合羽桥道具街官方代表点、营业时间、四语指南及开放许可封面',()=>{
   const audit=JSON.parse(read('data/audits/tourism-kappabashi-review-20261221.json'));
   const spot=JSON.parse(read('data/core/tourism_data.json')).spots.find(s=>s.name===audit.name);
-  assert.deepEqual(spot,audit.after);
-  assert.deepEqual(spot.coord,audit.coordinateEvidence.officialPin);
+  const mapAudit=JSON.parse(read('data/core/tourism_geometry_audit_kappabashi_20261221.json'));
+  assert.deepEqual(audit.after.coord,audit.coordinateEvidence.officialPin);
+  assert.deepEqual(mapAudit.previousCoord,audit.after.coord);
+  assert.deepEqual(spot,{...audit.after,coord:mapAudit.coord,geometry:mapAudit.geometry,geometrySource:mapAudit.geometrySource});
   assert.deepEqual(spot.fee_i18n,audit.before.fee_i18n);
   assert.equal(spot.address,audit.before.address);
   assert.equal(spot.image,audit.before.image);
@@ -762,7 +764,7 @@ test('合羽桥道具街官方代表点、营业时间、四语指南及开放�
       assert.ok(guide.includes(C.escapeHtml(h.desc_i18n[lang])));
     }
     const ctx=C.buildContext(spot,"");
-    assert.deepEqual([ctx.mapLat,ctx.mapLng],audit.coordinateEvidence.officialPin);
+    assert.deepEqual([ctx.mapLat,ctx.mapLng],mapAudit.coord);
     assert.ok(ctx.imageHtml.includes(spot.image));
     const credit=C.menuPhotoCredit(C.galleryAttribution(spot.imageSource));
     assert.equal(credit.author,audit.cover.author);
