@@ -138,3 +138,50 @@ test('single missing official body retains the established verified-summary fall
   assert.match(r.html,/rs-translation-summary-note/);
   assert.equal(r.missing.length,0);
 });
+
+
+test('12月21日降雪通知完整保留日期、可能性及出行时间，且未知预警不冒充实时延误',()=>{
+  const d=boot(),s='12月20日～21日にかけて降雪予報が出ています。 降雪のため列車に遅れや見合わせが発生する場合があります。運行情報にご注意ください。 また、目的地まで通常より大幅に時間を要する場合がありますので、時間に余裕をもってお出掛けください。';
+  for(const lang of ['zh','ko','en']){
+    const r=d.translate(s,{status:'delayed'},lang);
+    assert.equal(r.complete,true);
+    assert.doesNotMatch(r.translated,/降雪予報|場合があります/);
+    assert.match(r.translated,/20/);
+    assert.match(r.translated,/21/);
+  }
+  assert.match(d.translate(s,{},'zh').translated,/可能延误或暂停运行/);
+  assert.match(d.translate(s,{},'en').translated,/may cause/);
+  assert.equal(d.translate('雪の状況により不明な運行変更が発生する場合があります。',{status:'delayed'},'zh').matched,false);
+  assert.equal(d.translate('代行輸送は行いません。',{},'zh').translated,'不提供替代运输。');
+  assert.equal(d.translate('遅れは２０分ほどを見込んでいます。',{},'en').translated,'Delays of approximately 20 minutes are expected.');
+  assert.equal(d.translate(s,{},'ja').translated,s);
+});
+test('12月21日新原因、区间、方向和部分停运经 canonical 身份完整翻译',()=>{
+  const names={
+    L:{ja:'八高線',zh:'八高线',en:'Hachiko Line',ko:'하치코선'},
+    M:{ja:'烏山線',zh:'乌山线',en:'Karasuyama Line',ko:'가라스야마선'},
+    A:{ja:'高崎',zh:'高崎',en:'Takasaki',ko:'다카사키'},
+    B:{ja:'高麗川',zh:'高丽川',en:'Komagawa',ko:'고마가와'},
+    C:{ja:'烏山',zh:'乌山',en:'Karasuyama',ko:'가라스야마'},
+    D:{ja:'恵比寿',zh:'惠比寿',en:'Ebisu',ko:'에비스'}
+  };
+  const win={RailwayDB:{
+    getStations:()=>({A:{},B:{},C:{},D:{}}),
+    getAllLines:()=>({L:{nameJa:'八高線'},M:{nameJa:'烏山線'}}),
+    resolveStationName:(id,l)=>names[id]?.[l]||'',
+    resolveLineName:(id,l)=>names[id]?.[l]||''
+  }};
+  vm.runInNewContext(source('js/delay-translator.js'),{window:win,Promise,console});
+  const d=win.DelayTranslator;
+  const s='八高線は、倒竹の影響で、高崎〜高麗川駅間の上下線の一部列車に遅れがでています。';
+  const c='烏山線は、烏山駅での車両点検の影響で、上下線の一部列車に遅れと運休がでています。';
+  const metro='9時50分頃、恵比寿駅でお客様トラブルのため、一部の列車に遅れが出ています。';
+  for(const lang of ['zh','en','ko']){
+    for(const raw of [s,c,metro])assert.equal(d.translate(raw,{},lang).complete,true);
+    assert.equal(d.translate(s.replace('高麗川','未知'),{},lang).complete,false);
+    assert.equal(d.translate(s+'追加の未知情報。',{},lang).matched,false);
+  }
+  assert.match(d.translate(s,{},'zh').translated,/竹子倒伏.*高崎至高丽川站区间.*上下行线.*部分列车/);
+  assert.match(d.translate(c,{},'en').translated,/delayed or cancelled.*vehicle inspection.*Karasuyama Station/);
+  assert.match(d.translate(metro,{},'en').translated,/9:50.*Ebisu Station.*delays to some trains/);
+});
