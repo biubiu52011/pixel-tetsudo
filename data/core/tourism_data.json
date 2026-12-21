@@ -39365,47 +39365,47 @@
     {
       "name": "源覚寺（こんにゃくゑんま）",
       "coord": [
-        35.710807,
-        139.751106
+        35.7108355,
+        139.7511496
       ],
-      "dist": "後楽園駅 徒歩4分",
-      "desc": "後楽園駅近くにある由緒ある寺。こんにゃくをお供えする珍しい閻魔像で知られる。",
+      "dist": "東京メトロ後楽園駅 徒歩3分 / 都営地下鉄春日駅 徒歩3分",
+      "desc": "小石川にある浄土宗の寺院で、1624年に定誉随波上人が開いた。阿弥陀三尊を本尊とし、現在の本堂は1979年の再建。\n鎌倉時代の作と考えられる閻魔王坐像を祀る閻魔堂があり、江戸時代の眼病平癒の伝承から「こんにゃくゑんま」と親しまれている。こんにゃくを供える習わしが今も続き、夏目漱石の『こころ』にもその名が登場する。",
       "tags": [
         "all",
         "shrine"
       ],
       "image": "../images/観光地/源覚寺（こんにゃくゑんま）.jpg",
       "bestTime": "昼",
-      "hours": "詳細は寺務所HP参照／年中無休",
-      "fee": "拝観無料",
+      "hours": "境内は参拝自由。閻魔堂・寺務所の対応時間は要確認",
+      "fee": "境内参拝無料",
       "tips": [
-        "こんにゃくのお供えが名物。",
-        "眼病平癒の由来。",
-        "街を守る優しい閻魔様。"
+        "宝暦年間（1751～1764年）、閻魔王が眼病の老婆に右目を与え、感謝した老婆が好物のこんにゃくを供え続けたという言い伝えがある。",
+        "御朱印の受付あり。1月・7月には閻魔例大祭が行われる。受付時刻や行事日程は事前に確認する。",
+        "後楽園駅・春日駅から徒歩約3分。"
       ],
       "name_i18n": {
         "ja": "源覚寺（こんにゃくゑんま）",
         "zh": "源觉寺（蒟蒻阎魔）",
         "en": "Genkaku-ji (Konnyaku Enma)",
-        "ko": "겐가쿠지 (곤냉 염마)"
+        "ko": "겐카쿠지 (곤약 염마)"
       },
       "desc_i18n": {
-        "ja": "後楽園駅近くにある由緒ある寺。こんにゃくをお供えする珍しい閻魔像で知られる。",
-        "zh": "后乐园站附近的古寺，因供奉蒟蒻的罕见阎魔像而闻名。",
-        "en": "A historic temple near Kōrakuen Station, known for its rare Enma statue offered konnyaku.",
-        "ko": "고라쿠엔역 근처 유서 깊은 사찰. 곤약을 공양하는 특별한 염마상으로 알려져요."
+        "ja": "小石川にある浄土宗の寺院で、1624年に定誉随波上人が開いた。阿弥陀三尊を本尊とし、現在の本堂は1979年の再建。\n鎌倉時代の作と考えられる閻魔王坐像を祀る閻魔堂があり、江戸時代の眼病平癒の伝承から「こんにゃくゑんま」と親しまれている。こんにゃくを供える習わしが今も続き、夏目漱石の『こころ』にもその名が登場する。",
+        "zh": "位于小石川的净土宗寺院，由定誉随波上人于1624年创建，供奉阿弥陀三尊，现本堂于1979年重建。\n阎魔堂内供奉被认为创作于镰仓时代的阎魔王坐像。源于江户时代祈求眼疾康复的传说，寺院以“蒟蒻阎魔”闻名，供奉蒟蒻的习俗延续至今，也曾出现在夏目漱石的小说《心》中。",
+        "en": "A Jodo Buddhist temple in Koishikawa, founded in 1624 by the priest Joyo Zuiha. It enshrines the Amida triad, and its present main hall was rebuilt in 1979.\nIts Enma hall houses a seated sculpture believed to date from the Kamakura period. An Edo-period legend about recovery from an eye ailment inspired the name Konnyaku Enma and the continuing tradition of offering konnyaku. The name also appears in Natsume Soseki’s novel Kokoro.",
+        "ko": "고이시카와에 있는 정토종 사찰로, 1624년 조요 즈이하 스님이 창건했다. 아미타삼존을 본존으로 모시며 현재의 본당은 1979년에 재건되었다.\n염마당에는 가마쿠라 시대의 작품으로 추정되는 염마왕 좌상이 있다. 에도 시대의 눈병 치유 전설에서 곤약 염마라는 별명이 생겼으며 곤약을 공양하는 풍습이 이어지고 있다. 나쓰메 소세키의 소설 『마음』에도 등장한다."
       },
       "hours_i18n": {
-        "ja": "詳細は寺務所HP参照／年中無休",
-        "zh": "详见寺务所官网／全年无休",
-        "en": "See the temple office's website / Open all year round",
-        "ko": "자세한 내용은 사찰 사무소 공식 사이트 참조 / 연중무휴"
+        "ja": "境内は参拝自由。閻魔堂・寺務所の対応時間は要確認",
+        "zh": "境内可自由参拜；阎魔堂及寺务所开放时间需确认",
+        "en": "Grounds open for worship; confirm Enma hall and temple-office hours separately.",
+        "ko": "경내 자유 참배. 염마당·사무소 운영시간은 별도 확인 필요"
       },
       "fee_i18n": {
-        "ja": "拝観無料",
-        "zh": "参拜免费",
-        "en": "Free to visit",
-        "ko": "참배 무료"
+        "ja": "境内参拝無料",
+        "zh": "境内参拜免费",
+        "en": "Free to visit the grounds",
+        "ko": "경내 참배 무료"
       },
       "bestTime_i18n": {
         "ja": "昼",
@@ -39415,27 +39415,94 @@
       },
       "tips_i18n": {
         "ja": [
-          "こんにゃく供養。",
-          "眼病平癒の由来。",
-          "優しい閻魔様。"
+          "宝暦年間（1751～1764年）、閻魔王が眼病の老婆に右目を与え、感謝した老婆が好物のこんにゃくを供え続けたという言い伝えがある。",
+          "御朱印の受付あり。1月・7月には閻魔例大祭が行われる。受付時刻や行事日程は事前に確認する。",
+          "後楽園駅・春日駅から徒歩約3分。"
         ],
         "zh": [
-          "蒟蒻供养。",
-          "眼病痊愈的由来。",
-          "温柔的阎魔大人。"
+          "相传宝历年间（1751–1764年），阎魔王把右眼赐给患眼疾的老妇，老妇感恩而持续供奉自己喜爱的蒟蒻。",
+          "可领取御朱印；1月及7月举行阎魔例大祭，领取时间和具体活动日期需事先确认。",
+          "后乐园站、春日站步行约3分钟。"
         ],
         "en": [
-          "Konnyaku offerings.",
-          "Legend of eye healing.",
-          "A kind Enma."
+          "A legend from 1751–1764 tells of Enma giving his right eye to an elderly woman with an eye ailment, who in gratitude continued to offer her favourite konnyaku.",
+          "Goshuin seals are offered. Enma festivals take place in January and July; confirm reception hours and event dates in advance.",
+          "Around a three-minute walk from Korakuen or Kasuga Station."
         ],
         "ko": [
-          "곤약 공양.",
-          "눈병 치유 유래.",
-          "자상한 염마님."
+          "1751~1764년경 염마왕이 눈병을 앓던 노인에게 자신의 오른쪽 눈을 주었고, 노인이 감사의 뜻으로 좋아하던 곤약을 계속 공양했다는 전설이 있다.",
+          "고슈인을 받을 수 있으며 1월과 7월에 염마 예대제가 열린다. 접수시간과 행사 일정을 미리 확인하자.",
+          "고라쿠엔역·가스가역에서 도보 약 3분."
         ]
       },
-      "address": "東京都文京区小石川2-23-14"
+      "address": "東京都文京区小石川2-23-14",
+      "highlights": [
+        {
+          "name": "木造閻魔王坐像",
+          "desc": "鎌倉時代の作と考えられる高さ約1mの像。1672年に修復された記録があり、1974年に文京区指定有形文化財となった。",
+          "name_i18n": {
+            "ja": "木造閻魔王坐像",
+            "zh": "木造阎魔王坐像",
+            "en": "Seated wooden Enma statue",
+            "ko": "목조 염마왕 좌상"
+          },
+          "desc_i18n": {
+            "ja": "鎌倉時代の作と考えられる高さ約1mの像。1672年に修復された記録があり、1974年に文京区指定有形文化財となった。",
+            "zh": "推定为镰仓时代作品，高约1米，有1672年修复记录，1974年被指定为文京区有形文化财。",
+            "en": "A roughly one-metre-high sculpture attributed to the Kamakura period; a recorded restoration dates to 1672. It became a designated Bunkyo cultural property in 1974.",
+            "ko": "가마쿠라 시대 작품으로 추정되는 약 1m 높이의 불상이다. 1672년 수리 기록이 있으며 1974년 분쿄구 지정 유형문화재가 되었다."
+          }
+        },
+        {
+          "name": "塩地蔵尊",
+          "desc": "二体一組の地蔵尊。歯痛などの苦しみを和らげるという信仰が伝わる。",
+          "name_i18n": {
+            "ja": "塩地蔵尊",
+            "zh": "盐地藏尊",
+            "en": "Salt Jizo statues",
+            "ko": "소금 지장보살"
+          },
+          "desc_i18n": {
+            "ja": "二体一組の地蔵尊。歯痛などの苦しみを和らげるという信仰が伝わる。",
+            "zh": "两尊地藏像为一组，民间相传可祈求缓解牙痛等病痛。",
+            "en": "A pair of Jizo statues traditionally venerated when praying for relief from toothache and other ailments.",
+            "ko": "두 구의 지장보살상으로 치통 등 고통이 줄어들기를 기원하는 신앙이 전해진다."
+          }
+        },
+        {
+          "name": "汎太平洋の鐘",
+          "desc": "1690年の銘を持つ梵鐘。1937年にサイパンの南洋寺へ寄進され、戦後に米国で発見されて1974年にオークランド市から返還された。",
+          "name_i18n": {
+            "ja": "汎太平洋の鐘",
+            "zh": "泛太平洋之钟",
+            "en": "Pan-Pacific Bell",
+            "ko": "범태평양의 종"
+          },
+          "desc_i18n": {
+            "ja": "1690年の銘を持つ梵鐘。1937年にサイパンの南洋寺へ寄進され、戦後に米国で発見されて1974年にオークランド市から返還された。",
+            "zh": "铸有1690年铭文的梵钟，1937年捐赠给塞班岛南洋寺，战后在美国发现，1974年由奥克兰市归还。",
+            "en": "A temple bell inscribed with the year 1690, donated to Nanyo-ji on Saipan in 1937, found in the United States after the war and returned by Oakland in 1974.",
+            "ko": "1690년 명문이 있는 범종이다. 1937년 사이판의 난요지에 기증되었고 전후 미국에서 발견되어 1974년 오클랜드시에서 반환되었다."
+          }
+        },
+        {
+          "name": "毘沙門天",
+          "desc": "小石川七福神の一尊。閻魔堂の右手奥にあるお堂に祀られている。",
+          "name_i18n": {
+            "ja": "毘沙門天",
+            "zh": "毗沙门天",
+            "en": "Bishamonten",
+            "ko": "비사문천"
+          },
+          "desc_i18n": {
+            "ja": "小石川七福神の一尊。閻魔堂の右手奥にあるお堂に祀られている。",
+            "zh": "小石川七福神之一，供奉于阎魔堂右后方的小殿内。",
+            "en": "One of the Koishikawa Seven Lucky Gods, enshrined in a hall behind and to the right of the Enma hall.",
+            "ko": "고이시카와 칠복신 중 하나로 염마당 오른쪽 안쪽의 전각에 모셔져 있다."
+          }
+        }
+      ],
+      "imageSource": "Higa4, CC0 1.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Genkaku-ji_(Koishikawa,_Bunkyo)_05.jpg; https://creativecommons.org/publicdomain/zero/1.0/; 1280px Wikimedia thumbnail (resized, no additional edits)"
     },
     {
       "name": "東京大学大学院理学系研究科附属植物園（小石川植物園）",

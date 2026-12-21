@@ -216,3 +216,5 @@ Edge、Pages、浏览器或设备状态。
 合羽桥道具街专项复核使用既有景点基本信息、指南、地图和图集署名；`tests/tourism-spot-tips.test.cjs` 校验四语营业范围、官方代表点、看点、既有图像哈希及 Commons 署名。未增加模板或外部媒体路径。
 
 合羽桥道具街线型地图续审采用同一 TopoJSON 道路快照中38段连续中心线；`tests/tourism-geometry.test.cjs` 验证两端、长度、代表点和 MapLibre/Leaflet 同一 LineString 自动范围。四语内容及图集来源不变。
+
+源觉寺专项复用景点正文、四语指南、地图代表点与图集署名；`tests/tourism-spot-tips.test.cjs` 核验寺院与文化财信息、开放范围、CC0 图片与旧图非发布归档，不添加模板。
