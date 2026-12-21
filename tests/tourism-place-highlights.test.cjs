@@ -272,3 +272,40 @@ test('日ノ出神社正式表记、地址、授权新封面与纯文字指南',
     }
   }
 });
+
+test('千住慈眼寺官方地图、文化财及已有开放许可封面', () => {
+  const crypto=require('node:crypto');
+  const audit=JSON.parse(read('data/audits/tourism-senju-jigenji-review-20261221.json'));
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const spot=data.spots.find(s=>s.name===audit.name);
+  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot.coord,audit.coordinateEvidence.officialMap);
+  assert.equal(spot.image,audit.before.image);
+  assert.equal(spot.imageSource,audit.before.imageSource);
+  assert.match(spot.imageSource,/Suikotei.*CC BY-SA 4\.0/);
+  const b=fs.readFileSync(path.resolve(__dirname,'..',audit.cover.path));
+  assert.equal(b.length,audit.cover.bytes);
+  assert.equal(crypto.createHash('sha256').update(b).digest('hex'),audit.cover.sha256);
+  assert.equal(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),audit.cover.gitBlobSha);
+  assert.equal(spot.highlights.length,5);
+  assert.ok(spot.highlights.every(h=>!h.image));
+  const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  assert.ok(files.has(audit.cover.path));
+  assert.ok(!files.has('data/audits/tourism-senju-jigenji-review-20261221.json'));
+  const sandbox={window:{t:key=>key}};
+  vm.runInNewContext(read('js/tourism-core.js'),sandbox);
+  const C=sandbox.window.TourismDetailCore;
+  for(const lang of ['ja','zh','en','ko']){
+    C.state.lang=lang;
+    assert.match(spot.desc_i18n[lang],/1314/);
+    assert.match(spot.desc_i18n[lang],/1923/);
+    assert.match(spot.desc_i18n[lang],/2026/);
+    const html=C.buildGuideHtml(spot);
+    assert.equal((html.match(/data-guide-source="highlight"/g)||[]).length,5);
+    assert.doesNotMatch(html,/<img\b|https?:\/\/|highlight-photo/);
+    for(const h of spot.highlights){
+      assert.ok(html.includes(C.escapeHtml(h.name_i18n[lang])));
+      assert.ok(html.includes(C.escapeHtml(h.desc_i18n[lang])));
+    }
+  }
+});

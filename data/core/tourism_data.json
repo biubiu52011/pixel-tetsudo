@@ -11603,22 +11603,23 @@
     {
       "name": "慈眼寺（千住）",
       "coord": [
-        35.74669,
-        139.79945
+        35.7471305,
+        139.7993708
       ],
-      "dist": "7 min walk",
-      "desc": "千住一丁目にある寺院。境内には庚申信仰に関わる石造物や、幕末から近代の千住の消防組を記録した記念碑が残る。",
+      "dist": "北千住駅西口方面から徒歩約10分",
+      "desc": "千住一丁目にある新義真言宗の寺院で、千龍山妙智院慈眼寺と号する。寺伝では1314年（正和3年）、行覚上人が創建したとされる。聖観世音菩薩を本尊とし、江戸時代には将軍の日光東照宮社参の際の休息所となったと伝わる。また、俳画家・建部巣兆との縁から「巣兆寺」とも呼ばれた。\n\n境内には本堂や薬師堂、豊川稲荷祠、地蔵尊堂などがあり、旧千住宿の信仰と歴史を伝えている。1923年（大正12年）建立の南北消防記念碑と木遣り歌碑は2026年3月11日に足立区登録有形文化財となった。",
       "tags": [
         "all",
         "shrine",
         "history"
       ],
       "bestTime": "日中",
-      "hours": "境内は自由に参拝可",
-      "fee": "無料",
+      "hours": "南北消防記念碑・木遣り歌碑は公開\n参拝時間は寺院に確認",
+      "fee": "参拝料金の案内なし",
       "tips": [
-        "1923年建立の南北消防記念碑と木遣り歌碑は2026年3月に足立区登録有形文化財となり、公開されている。",
-        "地蔵菩薩を主尊とする庚申塔もあり、地域の民間信仰を伝えている。"
+        "北千住駅西口方面から徒歩約10分。千住大橋駅からのアクセスも可能。",
+        "千住宿の街並みと合わせて、地域の信仰や消防の歴史をたどれる。",
+        "本堂内部や墓地の見学可否は寺院の案内に従い、法要や墓参の妨げにならないよう静かに参拝する。"
       ],
       "name_i18n": {
         "ja": "慈眼寺（千住）",
@@ -11627,22 +11628,22 @@
         "ko": "지겐지(센주)"
       },
       "desc_i18n": {
-        "ja": "千住一丁目にある寺院。境内には庚申信仰に関わる石造物や、幕末から近代の千住の消防組を記録した記念碑が残る。",
-        "zh": "位于千住一丁目的寺院，境内保留庚申信仰相关石造物及记录幕末至近代千住消防组织的纪念碑。",
-        "en": "A temple in Senju 1-chome preserving stone objects associated with Koshin belief and monuments recording local firefighting organisations from the late Edo period onward.",
-        "ko": "센주 1초메의 사찰로 고신 신앙 관련 석조물과 막말부터 근대까지 지역 소방 조직을 기록한 기념비가 남아 있다."
+        "ja": "千住一丁目にある新義真言宗の寺院で、千龍山妙智院慈眼寺と号する。寺伝では1314年（正和3年）、行覚上人が創建したとされる。聖観世音菩薩を本尊とし、江戸時代には将軍の日光東照宮社参の際の休息所となったと伝わる。また、俳画家・建部巣兆との縁から「巣兆寺」とも呼ばれた。\n\n境内には本堂や薬師堂、豊川稲荷祠、地蔵尊堂などがあり、旧千住宿の信仰と歴史を伝えている。1923年（大正12年）建立の南北消防記念碑と木遣り歌碑は2026年3月11日に足立区登録有形文化財となった。",
+        "zh": "位于千住一丁目的新义真言宗寺院，全称千龙山妙智院慈眼寺。据寺传，1314年（正和3年）由行觉上人创建，以圣观世音菩萨为本尊；江户时代相传曾作为将军前往日光东照宫参拜时的休息地。因与俳画家建部巢兆的渊源，也曾被称为“巢兆寺”。\n\n寺内有本堂、药师堂、丰川稻荷祠和地藏尊堂等，承载旧千住宿的信仰与历史。1923年（大正12年）建立的南北消防纪念碑和木遣歌碑于2026年3月11日被登记为足立区有形文化财。",
+        "en": "A Shingi Shingon Buddhist temple in Senju 1-chome, formally named Senryuzan Myochi-in Jigen-ji. Temple tradition attributes its founding in 1314 to Gyokaku. Its principal object of worship is Sho Kannon. It is said to have served as a resting place for shoguns travelling to Nikko Toshogu in the Edo period. Its association with the haiga artist Takebe Socho led to the nickname Socho-ji.\n\nThe main hall, Yakushi hall, Toyokawa Inari shrine and Jizo hall reflect the faith and history of the former Senju post town. The firefighting monument and the kiyari work-song monument, erected in 1923, were registered as Adachi Ward tangible cultural properties on 11 March 2026.",
+        "ko": "센주 1초메에 있는 신의진언종 사찰로, 센류잔 묘치인 지겐지라 한다. 사찰 전승에 따르면 1314년(쇼와 3년) 교카쿠 상인이 창건했으며 본존은 성관세음보살이다. 에도 시대에는 쇼군이 닛코 도쇼구에 참배하러 갈 때 쉬어 가던 곳이라고 전해진다. 하이카 화가 다케베 소초와 인연이 깊어 소초지라고도 불렸다.\n\n경내의 본당, 약사당, 도요카와 이나리 사당, 지장존당 등은 옛 센주 숙장의 신앙과 역사를 전한다. 1923년(다이쇼 12년) 건립한 남북 소방 기념비와 기야리 노래비는 2026년 3월 11일 아다치구 등록 유형문화재가 되었다."
       },
       "hours_i18n": {
-        "ja": "境内は自由に参拝可",
-        "zh": "院内自由参拜",
-        "en": "Free to worship within the grounds",
-        "ko": "경내 자유 참배"
+        "ja": "南北消防記念碑・木遣り歌碑は公開\n参拝時間は寺院に確認",
+        "zh": "南北消防纪念碑和木遣歌碑对外公开\n参拜时间请向寺院确认",
+        "en": "The firefighting and work-song monuments are open to the public\nConfirm visiting hours with the temple",
+        "ko": "남북 소방 기념비와 기야리 노래비는 공개\n참배 시간은 사찰에 확인"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "免费",
-        "en": "Free",
-        "ko": "무료"
+        "ja": "参拝料金の案内なし",
+        "zh": "暂无参拜收费信息",
+        "en": "No published worship fee",
+        "ko": "참배 요금 안내 없음"
       },
       "bestTime_i18n": {
         "ja": "日中",
@@ -11652,25 +11653,126 @@
       },
       "tips_i18n": {
         "ja": [
-          "1923年建立の南北消防記念碑と木遣り歌碑は2026年3月に足立区登録有形文化財となり、公開されている。",
-          "地蔵菩薩を主尊とする庚申塔もあり、地域の民間信仰を伝えている。"
+          "北千住駅西口方面から徒歩約10分。千住大橋駅からのアクセスも可能。",
+          "千住宿の街並みと合わせて、地域の信仰や消防の歴史をたどれる。",
+          "本堂内部や墓地の見学可否は寺院の案内に従い、法要や墓参の妨げにならないよう静かに参拝する。"
         ],
         "zh": [
-          "1923年建立的南北消防纪念碑及木遣歌碑于2026年3月列为足立区登记有形文化财，并对外公开。",
-          "另有以地藏菩萨为主尊的庚申塔，反映当地民间信仰。"
+          "从北千住站西口方向步行约10分钟，也可利用千住大桥站。",
+          "可结合千住宿街区，了解当地信仰和消防历史。",
+          "本堂内部及墓地参观请遵循寺院指引，保持安静，不妨碍法会或扫墓人员。"
         ],
         "en": [
-          "The 1923 firefighting monument and work-song monument became registered ward cultural properties in March 2026 and are publicly accessible.",
-          "A Koshin monument centred on Jizo Bodhisattva reflects local folk belief."
+          "About ten minutes on foot from the west side of Kita-Senju Station; Senju-Ohashi Station is another option.",
+          "Explore the former Senju post town alongside the temple to learn about local faith and firefighting history.",
+          "Follow the temple’s instructions on access to the hall interior and cemetery; visit quietly without disturbing ceremonies or grave visitors."
         ],
         "ko": [
-          "1923년 세운 남북 소방 기념비와 기야리 노래비는 2026년 3월 아다치구 등록 유형문화재가 되었으며 공개되어 있다.",
-          "지장보살을 주존으로 하는 고신탑도 있어 지역 민간 신앙을 보여 준다."
+          "기타센주역 서쪽 방면에서 도보 약 10분이며 센주오하시역도 이용할 수 있다.",
+          "옛 센주 숙장 거리와 함께 지역 신앙과 소방의 역사를 살펴볼 수 있다.",
+          "본당 내부와 묘지 관람은 사찰 안내에 따르고 법요와 성묘에 방해되지 않도록 조용히 참배한다."
         ]
       },
       "address": "東京都足立区千住1-2-9",
       "image": "../images/観光地/慈眼寺（千住）.jpg",
-      "imageSource": "Suikotei, CC BY-SA 4.0; resized from https://commons.wikimedia.org/wiki/File:Jigenji_(Adachi).jpg ; https://creativecommons.org/licenses/by-sa/4.0/"
+      "imageSource": "Suikotei, CC BY-SA 4.0; resized from https://commons.wikimedia.org/wiki/File:Jigenji_(Adachi).jpg ; https://creativecommons.org/licenses/by-sa/4.0/",
+      "highlights": [
+        {
+          "name": "本堂",
+          "name_i18n": {
+            "ja": "本堂",
+            "zh": "本堂",
+            "en": "Main hall",
+            "ko": "본당"
+          },
+          "desc": "1956年（昭和31年）建立とされる瓦屋根の本堂。正面の石段と両側の像が印象的で、本尊は聖観世音菩薩。",
+          "desc_i18n": {
+            "ja": "1956年（昭和31年）建立とされる瓦屋根の本堂。正面の石段と両側の像が印象的で、本尊は聖観世音菩薩。",
+            "zh": "据资料，本堂建于1956年（昭和31年），瓦屋顶、正面石阶及两侧造像醒目，本尊为圣观世音菩萨。",
+            "en": "The tiled-roof main hall is reported to date to 1956. Stone steps and statues flank its entrance; Sho Kannon is the principal object of worship.",
+            "ko": "1956년(쇼와 31년)에 지었다고 전해지는 기와지붕 본당으로, 정면 돌계단과 양쪽의 불상이 인상적이다. 본존은 성관세음보살이다."
+          },
+          "sourceUrl": "https://www.visiting-japan.com/ja/articles/tokyo/j13ad-jigenji.htm",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-21"
+        },
+        {
+          "name": "南北消防記念碑",
+          "name_i18n": {
+            "ja": "南北消防記念碑",
+            "zh": "南北消防纪念碑",
+            "en": "Firefighting monument",
+            "ko": "남북 소방 기념비"
+          },
+          "desc": "1923年4月に建てられた石碑。南北千住消防組の歴代の構成員の名を刻み、殉職者を悼む役割も持つ。2026年3月11日足立区登録有形文化財。",
+          "desc_i18n": {
+            "ja": "1923年4月に建てられた石碑。南北千住消防組の歴代の構成員の名を刻み、殉職者を悼む役割も持つ。2026年3月11日足立区登録有形文化財。",
+            "zh": "1923年4月建立的石碑，刻有南北千住消防组历代成员姓名，也具有悼念殉职人员的意义。2026年3月11日列为足立区登记有形文化财。",
+            "en": "Erected in April 1923, this stone monument records members of the Nanboku Senju firefighting organisation and also commemorates those who died in service. Registered as a ward tangible cultural property on 11 March 2026.",
+            "ko": "1923년 4월 세운 석비로 남북 센주 소방조의 역대 구성원 이름을 새기고 순직자를 추모한다. 2026년 3월 11일 아다치구 등록 유형문화재가 되었다."
+          },
+          "sourceUrl": "https://www.city.adachi.tokyo.jp/bunka/chiikibunka/shobokinenhi.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-21"
+        },
+        {
+          "name": "木遣り歌碑",
+          "name_i18n": {
+            "ja": "木遣り歌碑",
+            "zh": "木遣歌碑",
+            "en": "Kiyari work-song monument",
+            "ko": "기야리 노래비"
+          },
+          "desc": "消防記念碑の建立と同時に造られ、石材を奉納した石山金五郎の木遣り歌が刻まれている。記念碑とともに足立区登録有形文化財。",
+          "desc_i18n": {
+            "ja": "消防記念碑の建立と同時に造られ、石材を奉納した石山金五郎の木遣り歌が刻まれている。記念碑とともに足立区登録有形文化財。",
+            "zh": "与消防纪念碑同时建立，刻有捐献石材的石山金五郎所作木遣歌；与纪念碑一同登记为足立区有形文化财。",
+            "en": "Created alongside the firefighting monument, it bears a kiyari work song of Ishiyama Kingoro, who donated the stone. Registered with the monument as a ward tangible cultural property.",
+            "ko": "소방 기념비와 함께 만들었으며 석재를 봉납한 이시야마 긴고로의 기야리 노래가 새겨져 있다. 기념비와 함께 아다치구 등록 유형문화재가 되었다."
+          },
+          "sourceUrl": "https://www.city.adachi.tokyo.jp/bunka/chiikibunka/shobokinenhi.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-21"
+        },
+        {
+          "name": "地蔵菩薩庚申塔",
+          "name_i18n": {
+            "ja": "地蔵菩薩庚申塔",
+            "zh": "地藏菩萨庚申塔",
+            "en": "Jizo Koshin monument",
+            "ko": "지장보살 고신탑"
+          },
+          "desc": "地蔵菩薩を主尊とする庚申塔は、地域に根付いた庚申信仰を伝える石造物。",
+          "desc_i18n": {
+            "ja": "地蔵菩薩を主尊とする庚申塔は、地域に根付いた庚申信仰を伝える石造物。",
+            "zh": "以地藏菩萨为主尊的庚申塔，是体现地方庚申信仰的石造遗存。",
+            "en": "This stone monument centred on Jizo Bodhisattva reflects the local Koshin folk tradition.",
+            "ko": "지장보살을 주존으로 하는 고신탑은 지역에 뿌리내린 고신 신앙을 전하는 석조물이다."
+          },
+          "sourceUrl": "https://nagatorowo2.hatenablog.com/entry/2023/10/17/170000",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-21"
+        },
+        {
+          "name": "薬師堂・豊川稲荷祠・地蔵尊堂",
+          "name_i18n": {
+            "ja": "薬師堂・豊川稲荷祠・地蔵尊堂",
+            "zh": "药师堂、丰川稻荷祠及地藏尊堂",
+            "en": "Yakushi, Toyokawa Inari and Jizo shrines",
+            "ko": "약사당・도요카와 이나리 사당・지장존당"
+          },
+          "desc": "境内には複数の小堂や祠があり、千住宿の人々の暮らしと信仰を伝えている。",
+          "desc_i18n": {
+            "ja": "境内には複数の小堂や祠があり、千住宿の人々の暮らしと信仰を伝えている。",
+            "zh": "境内设有多座小堂与神祠，体现千住宿居民的生活和信仰。",
+            "en": "Several small halls and shrines within the grounds reflect the daily life and faith of Senju’s residents.",
+            "ko": "경내에는 여러 작은 당과 사당이 있어 옛 센주 숙장 주민의 생활과 신앙을 전한다."
+          },
+          "sourceUrl": "https://www.tesshow.jp/adachi/temple_senju_jigen.html",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-21"
+        }
+      ]
     },
     {
       "name": "天祖神社",
