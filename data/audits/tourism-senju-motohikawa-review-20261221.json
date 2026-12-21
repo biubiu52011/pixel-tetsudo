@@ -1,0 +1,288 @@
+{
+  "date": "2026-12-21",
+  "base": "77b24ad4a37ae78843c809a0848d1ec13f650d18",
+  "name": "千住本氷川神社",
+  "sources": [
+    "https://motohikawa.jp/history",
+    "https://motohikawa.jp/access",
+    "https://www.city.adachi.tokyo.jp/bunka/chiikibunka/bunkazai_motohikawajinja_kyushaden.html",
+    "https://motohikawa.jp/amulet",
+    "https://motohikawa.jp/event",
+    "https://www.adachikanko.net/spot/id-079",
+    "https://www.tesshow.jp/adachi/shrine_senju_motohikawa.html",
+    "https://www.wikidata.org/wiki/Q11405346"
+  ],
+  "coordinateEvidence": {
+    "officialMap": [
+      35.75241,
+      139.8022882
+    ],
+    "officialMapUrl": "https://www.google.co.jp/maps/place/千住本氷川神社/@35.7523934,139.8019739,19z/data=!4m5!3m4!1s0x60188e464781433b:0x694b555a0e91c57f!8m2!3d35.75241!4d139.8022882?hl=ja",
+    "wikidata": [
+      35.75247,
+      139.80226
+    ],
+    "note": "足立区文化财链接的地图 place 实体坐标，不是视口中心。Wikidata 相距约7米。旧点偏南约515米。代表点非实测边界。"
+  },
+  "before": {
+    "name": "千住本氷川神社",
+    "coord": [
+      35.74783,
+      139.80141
+    ],
+    "dist": "",
+    "desc": "1307年に牛田で創建されたと伝わる氷川神社の分社に由来し、荒川放水路建設に伴い牛田の本社を合祀した。1970年に現在の社殿が建てられ、旧社殿も保存されている。",
+    "tags": [
+      "all",
+      "shrine"
+    ],
+    "image": "../images/観光地/千住本氷川神社.jpg",
+    "bestTime": "日中",
+    "hours": "境内は自由に参拝可",
+    "fee": "無料",
+    "tips": [
+      "旧社殿は区登録有形文化財。二重の破風や龍・鳥の彫刻を外から観察できる。内部は非公開。",
+      "旧社殿には千寿七福神の大黒天などが祀られている。巡拝の授与品や対応時間は公式案内を確認する。"
+    ],
+    "name_i18n": {
+      "ja": "千住本氷川神社",
+      "zh": "千住本冰川神社",
+      "en": "Senju-hon Hikawa Shrine",
+      "ko": "센주본 히카와 신사"
+    },
+    "desc_i18n": {
+      "ja": "1307年に牛田で創建されたと伝わる氷川神社の分社に由来し、荒川放水路建設に伴い牛田の本社を合祀した。1970年に現在の社殿が建てられ、旧社殿も保存されている。",
+      "zh": "源于相传1307年创建于牛田的冰川神社之分社，荒川放水路建设时合祀牛田本社。1970年建成现社殿，旧社殿亦获保存。",
+      "en": "Originating as a branch of the Hikawa shrine traditionally founded in Ushida in 1307, it absorbed the original shrine during floodway construction. The present buildings date to 1970, alongside the preserved former sanctuary.",
+      "ko": "1307년 우시다에서 창건되었다고 전해지는 히카와 신사의 분사에서 유래하며 방수로 건설 때 본사를 합사했다. 1970년 현 사전이 건립되었고 옛 사전도 보존되어 있다."
+    },
+    "hours_i18n": {
+      "ja": "境内は自由に参拝可",
+      "zh": "院内自由参拜",
+      "en": "Free to worship within the grounds",
+      "ko": "경내 자유 참배"
+    },
+    "fee_i18n": {
+      "ja": "無料",
+      "zh": "免费",
+      "en": "Free",
+      "ko": "무료"
+    },
+    "bestTime_i18n": {
+      "ja": "日中",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "旧社殿は区登録有形文化財。二重の破風や龍・鳥の彫刻を外から観察できる。内部は非公開。",
+        "旧社殿には千寿七福神の大黒天などが祀られている。巡拝の授与品や対応時間は公式案内を確認する。"
+      ],
+      "zh": [
+        "旧社殿为区登记有形文化财，可从外部观察双重破风、龙与鸟雕刻，内部不公开。",
+        "旧社殿供奉千寿七福神的大黑天等神明；巡拜纪念品及办理时间以官方公告为准。"
+      ],
+      "en": [
+        "The former sanctuary is a registered ward cultural property. Observe its layered gables and dragon and bird carvings from outside; the interior is closed.",
+        "The former sanctuary houses Daikokuten of the Senju Seven Lucky Gods, among other deities. Check official notices for pilgrimage items and hours."
+      ],
+      "ko": [
+        "옛 사전은 구 등록 유형문화재다. 이중 박공과 용·새 조각을 외부에서 볼 수 있으며 내부는 비공개다.",
+        "옛 사전에는 센주 칠복신의 다이코쿠텐 등이 모셔져 있다. 순례 수여품과 대응 시간은 공식 안내를 확인한다."
+      ]
+    },
+    "address": "東京都足立区千住3-22"
+  },
+  "after": {
+    "name": "千住本氷川神社",
+    "coord": [
+      35.75241,
+      139.8022882
+    ],
+    "dist": "5 min walk",
+    "desc": "北千住駅の北西、千住三丁目に鎮座する神社で、祭神は素盞鳴尊。1307年に下総国の千葉氏が牛田に氷川社を創建したと伝わり、江戸時代初期に現在地に分社が建てられた。荒川放水路の建設に伴い牛田の本社を合祀した。\n\n1970年に鉄筋コンクリート造・銅板葺きの現社殿が建てられた。境内には足立区登録有形文化財の旧社殿が残り、千寿七福神の大黒天も祀られている。新旧の社殿を通して千住の歴史と信仰に触れられる。",
+    "tags": [
+      "all",
+      "shrine"
+    ],
+    "image": "../images/観光地/千住本氷川神社.jpg",
+    "bestTime": "日中",
+    "hours": "参拝時間は現地で確認\n旧社殿は外観のみ公開",
+    "fee": "参拝料金の案内なし\n御朱印は各500円",
+    "tips": [
+      "北千住駅から徒歩約5分。千住仲町氷川神社や千住四丁目の氷川神社とは別の神社。",
+      "旧社殿は外観のみ公開。彫刻や屋根の意匠を外から鑑賞する。",
+      "御朱印や祭礼・七福神巡拝の受付は公式案内または社務所で確認する。"
+    ],
+    "name_i18n": {
+      "ja": "千住本氷川神社",
+      "zh": "千住本冰川神社",
+      "en": "Senju Moto Hikawa Shrine",
+      "ko": "센주 모토 히카와 신사"
+    },
+    "desc_i18n": {
+      "ja": "北千住駅の北西、千住三丁目に鎮座する神社で、祭神は素盞鳴尊。1307年に下総国の千葉氏が牛田に氷川社を創建したと伝わり、江戸時代初期に現在地に分社が建てられた。荒川放水路の建設に伴い牛田の本社を合祀した。\n\n1970年に鉄筋コンクリート造・銅板葺きの現社殿が建てられた。境内には足立区登録有形文化財の旧社殿が残り、千寿七福神の大黒天も祀られている。新旧の社殿を通して千住の歴史と信仰に触れられる。",
+      "zh": "位于北千住站西北、千住三丁目的神社，主祭神为素盏鸣尊。相传1307年下总国千叶氏在牛田创建冰川社，江户时代初期于现址建立分社；荒川放水路建设时将牛田本社合祀于此。\n\n1970年建成钢筋混凝土结构、铜板屋顶的现社殿。境内保留列为足立区登记有形文化财的旧社殿，并供奉千寿七福神之一的大黑天。新旧两座社殿见证千住的历史与信仰。",
+      "en": "A shrine in Senju 3-chome, northwest of Kita-Senju Station, dedicated to Susanoo-no-Mikoto. Tradition dates the original shrine in Ushida to 1307, founded by the Chiba clan of Shimosa. A branch was established here in the early Edo period and absorbed the original shrine during construction of the Arakawa Floodway.\n\nThe present reinforced-concrete, copper-roofed shrine was built in 1970. The former sanctuary survives as an Adachi Ward registered tangible cultural property and houses Daikokuten of the Senju Seven Lucky Gods. Together the buildings reflect the history and beliefs of Senju.",
+      "ko": "기타센주역 북서쪽 센주 3초메에 있는 신사로 제신은 스사노오노미코토이다. 1307년 시모사국 지바씨가 우시다에 히카와 신사를 세웠다고 전해지며, 에도 시대 초기에 현 위치에 분사를 세웠다. 아라카와 방수로 건설로 우시다 본사를 합사했다.\n\n1970년 철근 콘크리트 구조에 동판 지붕을 얹은 현 사전을 건립했다. 경내에는 아다치구 등록 유형문화재인 옛 사전이 남아 있으며 센주 칠복신의 다이코쿠텐도 모셔져 있다. 신구 사전을 통해 센주의 역사와 신앙을 살펴볼 수 있다."
+    },
+    "hours_i18n": {
+      "ja": "参拝時間は現地で確認\n旧社殿は外観のみ公開",
+      "zh": "参拜时间请现场确认\n旧社殿仅外观公开",
+      "en": "Confirm worship hours on site\nFormer sanctuary: exterior only",
+      "ko": "참배 시간은 현지에서 확인\n옛 사전은 외관만 공개"
+    },
+    "fee_i18n": {
+      "ja": "参拝料金の案内なし\n御朱印は各500円",
+      "zh": "参拜费用暂无公告\n御朱印各500日元",
+      "en": "No published worship fee\nGoshuin: ¥500 each",
+      "ko": "참배 요금 안내 없음\n고슈인 각 500엔"
+    },
+    "bestTime_i18n": {
+      "ja": "日中",
+      "zh": "白天",
+      "en": "Daytime",
+      "ko": "낮"
+    },
+    "tips_i18n": {
+      "ja": [
+        "北千住駅から徒歩約5分。千住仲町氷川神社や千住四丁目の氷川神社とは別の神社。",
+        "旧社殿は外観のみ公開。彫刻や屋根の意匠を外から鑑賞する。",
+        "御朱印や祭礼・七福神巡拝の受付は公式案内または社務所で確認する。"
+      ],
+      "zh": [
+        "距北千住站步行约5分钟，区别于千住仲町冰川神社及千住四丁目的冰川神社。",
+        "旧社殿仅公开外观，可从外部欣赏雕刻及屋顶构造。",
+        "御朱印、祭礼及七福神巡拜受理时间以官网或社务所公告为准。"
+      ],
+      "en": [
+        "About five minutes on foot from Kita-Senju Station. This is distinct from the Hikawa shrines in Senju Nakacho and Senju 4-chome.",
+        "The former sanctuary is viewable from outside only; appreciate the roof and carvings from the exterior.",
+        "Check official notices or the shrine office for goshuin, festivals and pilgrimage reception."
+      ],
+      "ko": [
+        "기타센주역에서 도보 약 5분. 센주나카초 및 센주 4초메의 히카와 신사와는 다른 곳이다.",
+        "옛 사전은 외관만 공개되므로 지붕과 조각을 밖에서 감상한다.",
+        "고슈인 및 제례·칠복신 순례 접수는 공식 안내나 사무소에서 확인한다."
+      ]
+    },
+    "address": "東京都足立区千住3-22",
+    "highlights": [
+      {
+        "name": "現社殿",
+        "name_i18n": {
+          "ja": "現社殿",
+          "zh": "现社殿",
+          "en": "Present shrine",
+          "ko": "현 사전"
+        },
+        "desc": "1970年建立の銅板葺き社殿。素盞鳴尊を祀る。",
+        "desc_i18n": {
+          "ja": "1970年建立の銅板葺き社殿。素盞鳴尊を祀る。",
+          "zh": "1970年建成的铜板屋顶社殿，供奉素盏鸣尊。",
+          "en": "Built in 1970 with a copper roof, dedicated to Susanoo-no-Mikoto.",
+          "ko": "1970년에 건립된 동판 지붕 사전으로 스사노오노미코토를 모신다."
+        },
+        "sourceUrl": "https://motohikawa.jp/history",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-21"
+      },
+      {
+        "name": "旧社殿",
+        "name_i18n": {
+          "ja": "旧社殿",
+          "zh": "旧社殿",
+          "en": "Former sanctuary",
+          "ko": "옛 사전"
+        },
+        "desc": "1984年に足立区登録有形文化財となった木造建築。千鳥破風と唐破風、龍や鳥の彫刻が見どころ。外観のみ公開。",
+        "desc_i18n": {
+          "ja": "1984年に足立区登録有形文化財となった木造建築。千鳥破風と唐破風、龍や鳥の彫刻が見どころ。外観のみ公開。",
+          "zh": "1984年列为足立区登记有形文化财的木造建筑，可欣赏千鸟破风、唐破风及龙鸟雕刻。仅外观公开。",
+          "en": "A wooden building registered as a ward tangible cultural property in 1984. Look for its two styles of gable and dragon and bird carvings. Exterior only.",
+          "ko": "1984년 아다치구 등록 유형문화재가 된 목조 건물이다. 지도리하후와 가라하후, 용과 새 조각이 볼거리이며 외관만 공개된다."
+        },
+        "sourceUrl": "https://www.city.adachi.tokyo.jp/bunka/chiikibunka/bunkazai_motohikawajinja_kyushaden.html",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-21"
+      },
+      {
+        "name": "大黒天",
+        "name_i18n": {
+          "ja": "大黒天",
+          "zh": "大黑天",
+          "en": "Daikokuten",
+          "ko": "다이코쿠텐"
+        },
+        "desc": "千寿七福神の一柱。旧社殿に祀られ、公式由緒では毎月1日・15日に開扉される。",
+        "desc_i18n": {
+          "ja": "千寿七福神の一柱。旧社殿に祀られ、公式由緒では毎月1日・15日に開扉される。",
+          "zh": "千寿七福神之一，供奉于旧社殿。按官网由绪，每月1日及15日开门。",
+          "en": "One of the Senju Seven Lucky Gods, housed in the former sanctuary. The shrine history states that its doors open on the 1st and 15th of each month.",
+          "ko": "센주 칠복신의 한 신으로 옛 사전에 모셔져 있다. 공식 유래에 따르면 매월 1일과 15일에 문을 연다."
+        },
+        "sourceUrl": "https://motohikawa.jp/history",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-21"
+      },
+      {
+        "name": "境内末社",
+        "name_i18n": {
+          "ja": "境内末社",
+          "zh": "境内末社",
+          "en": "Subsidiary shrines",
+          "ko": "경내 말사"
+        },
+        "desc": "旧社殿には三峯神社と久須志神社も祀られ、境内には稲荷神社がある。",
+        "desc_i18n": {
+          "ja": "旧社殿には三峯神社と久須志神社も祀られ、境内には稲荷神社がある。",
+          "zh": "旧社殿还供奉三峰神社、久须志神社，境内另有稻荷神社。",
+          "en": "The former sanctuary also houses Mitsumine and Kusushi shrines; an Inari shrine stands in the grounds.",
+          "ko": "옛 사전에는 미쓰미네 신사와 구스시 신사도 모셔져 있으며 경내에 이나리 신사가 있다."
+        },
+        "sourceUrl": "https://motohikawa.jp/history",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-21"
+      },
+      {
+        "name": "例祭・七福神巡拝",
+        "name_i18n": {
+          "ja": "例祭・七福神巡拝",
+          "zh": "例祭与七福神巡拜",
+          "en": "Annual festival and pilgrimage",
+          "ko": "예제 및 칠복신 순례"
+        },
+        "desc": "公式年間行事では9月15日に大祭式、正月に七福神巡拝の御朱印受付が案内されている。最新の予定は公式案内を確認。",
+        "desc_i18n": {
+          "ja": "公式年間行事では9月15日に大祭式、正月に七福神巡拝の御朱印受付が案内されている。最新の予定は公式案内を確認。",
+          "zh": "官方年度行事列有9月15日大祭式、新年七福神巡拜御朱印；具体安排请确认最新公告。",
+          "en": "The annual calendar lists the main festival ceremony on September 15 and Seven Lucky Gods pilgrimage goshuin at New Year. Check the latest notices.",
+          "ko": "공식 연간 행사에는 9월 15일 대제식과 신년 칠복신 순례 고슈인 접수가 안내되어 있다. 최신 일정은 공식 안내에서 확인한다."
+        },
+        "sourceUrl": "https://motohikawa.jp/event",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-21"
+      }
+    ]
+  },
+  "cover": {
+    "path": "images/観光地/千住本氷川神社.jpg",
+    "dimensions": [
+      960,
+      720
+    ],
+    "bytes": 104315,
+    "sha256": "ece946748acf558f9815096be4c7504dc2a6533d963dabd9642b1c05c612e927",
+    "gitBlobSha": "57c7de09976998abdff0bd88b32f9634953a39aa",
+    "sourcePage": "https://www.tesshow.jp/adachi/shrine_senju_motohikawa.html",
+    "originalUrl": "https://www.tesshow.jp/adachi/images/shrine/senju_motohikawa2.jpg",
+    "originalDimensions": [
+      720,
+      540
+    ],
+    "originalSha256": "e5947be594fe71b13582783a2d87da326ac44c0bc23855b17a57072e81b20dd7",
+    "license": "未核实公开使用许可；既有图保留，不新增图片或宣称授权",
+    "identity": "同一社殿正面照片：枝条、社殿、石阶、建筑物与阴影一致；两者完整解码，尺寸与字节不同，不声称原字节相同。缩放对照的RGB均值绝对误差 [6.42, 6.16, 6.91]"
+  }
+}
