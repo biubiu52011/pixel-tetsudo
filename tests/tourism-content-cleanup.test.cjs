@@ -270,14 +270,27 @@ test('元浅草日の出湯最新浴资、最晚入浴和周三休息四语实�
 
 test('篠原まるよし風鈴2026年4月体验价格与预约指南四语实际渲染',()=>{
  const audit=JSON.parse(read('data/audits/tourism-shinohara-maruyoshi-fuurin-review-20261221.json'));
- const spot=find(audit.name);assert.deepEqual(spot,audit.after);assert.deepEqual(spot.coord,audit.before.coord);
+ const spot=find(audit.name);
+ const intake=JSON.parse(read('data/audits/tourism-shinohara-maruyoshi-fuurin-image-intake-20261221.json'));
+ assert.deepEqual(intake.before,audit.after);
+ assert.deepEqual(spot,intake.after);assert.deepEqual(spot.coord,audit.before.coord);
+ const stripped=structuredClone(spot);for(const m of stripped.menu)delete m.img;assert.deepEqual(stripped,audit.after);
+ const crypto=require('node:crypto');
+ for(const [file,meta] of [[intake.cover.path,intake.cover],[intake.cover.previous.archivedPath,intake.cover.previous]]){
+  const b=fs.readFileSync(path.resolve(__dirname,'..',file));
+  assert.equal(crypto.createHash('sha256').update(b).digest('hex'),meta.sha256);
+  assert.equal(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),meta.blobSha);
+ }
+ assert.equal(intake.cover.previous.blobSha,audit.cover.gitBlobSha);
  assert.deepEqual(spot.menu.map(m=>m.price),['2,200円','2,900円']);
- assert.ok(spot.menu.every(m=>m.sourceType==='official'&&!m.img&&!m.cover));
+ assert.ok(spot.menu.every(m=>m.sourceType==='official'&&m.img&&!m.cover));
  for(const lang of langs){
   const {C,render}=detailRenderers(lang).shop,html=render(spot);
   assert.ok(html.includes(C.escapeHtml(spot.hours_i18n[lang])));
   assert.ok(html.includes(C.escapeHtml(spot.fee_i18n[lang])));
   for(const item of spot.menu_i18n)assert.ok(html.includes(C.escapeHtml(item[lang])));
-  assert.doesNotMatch(html,/1,650|1650|明治|Meiji|https?:\/\/|dp-dish-img/);
+  assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,2);
+  for(const m of intake.officialImageIntake.activeMappings)assert.ok(html.includes(m.img));
+  assert.doesNotMatch(html,/1,650|1650|明治|Meiji|https?:\/\//);
  }
 });

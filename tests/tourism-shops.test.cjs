@@ -40,6 +40,7 @@ function reviewedRecommendationMappings() {
     ['data/audits/tourism-bar-brass-review-20261218.json', 'Bar Brass', ['スモーク盛合せ','カクテル','モルトスコッチ']],
     ['data/audits/tourism-mikakuan-image-intake-20261219.json', '味覚庵', ['はちみつ梅','しそ漬梅「技」','白干梅']],
     ['data/audits/tourism-areum-bagel-image-intake-20261218.json', 'AREUM BAGEL 北千住店', ['プレーンベーグル','抹茶あんこ餅','塩チョコ','さつま芋','明太チーズ','トリプルチーズ','ペパロニチーズ']],
+    ['data/audits/tourism-shinohara-maruyoshi-fuurin-image-intake-20261221.json','篠原まるよし風鈴',['絵付け体験','ガラス吹き＋絵付け体験']],
   ]) {
     const review = JSON.parse(source(file));
     assert.equal(review.name, name);
@@ -59,6 +60,12 @@ function reviewedRecommendationMappings() {
         assert.equal(m.downloadUrl,m.sourceUrl+'&width=1000');
         assert.equal(m.dimensions[0],1000);
         assert.ok(m.original.sha256 && m.originalDimensions[0]>m.dimensions[0]);
+      } else if(name==='篠原まるよし風鈴') {
+        assert.equal(m.sourcePage,'https://www.edo-fuurin.com/workshop');
+        assert.equal(m.sourceUrl,'https://www.edo-fuurin.com/_next/static/media/'+['paint_workshop.5083def6.jpg','maruyosi.6d9115df.jpg'][items.indexOf(m.item)]);
+        assert.equal(m.index,90+items.indexOf(m.item));
+        assert.equal(m.rightsStatus,'public_use_confirmed_by_user');
+        assert.equal(m.originalSha256,m.sha256);
       } else {
         assert.equal(review.officialImageIntake.sourceBranch, 'AREUM BAGEL 神戸元町店');
         assert.equal(m.sourcePage, 'https://moltofresco.jp/areumbagel/');
@@ -2293,7 +2300,10 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
   assert.equal(fuurin.baselineMenuMissing,hinode.remainingMenuMissing);
   assert.equal(fuurin.addedMenuItems,fuurin.after.menu.filter(m=>!m.img&&!m.cover).length);
   assert.equal(fuurin.remainingMenuMissing,fuurin.baselineMenuMissing+fuurin.addedMenuItems);
-  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,fuurin.remainingMenuMissing);
+  const fuurinImages=JSON.parse(source('data/audits/tourism-shinohara-maruyoshi-fuurin-image-intake-20261221.json'));
+  assert.equal(fuurinImages.baselineMenuMissing,fuurin.remainingMenuMissing);
+  assert.equal(fuurinImages.remainingMenuMissing,fuurinImages.baselineMenuMissing-fuurinImages.officialImageIntake.activeMappings.length);
+  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,fuurinImages.remainingMenuMissing);
   assert.equal(spots.filter(s=>!s.image).length,vietmart.remainingCoverMissing);
 });
 
