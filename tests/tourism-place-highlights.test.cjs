@@ -159,3 +159,42 @@ test('綾瀬神社坐标、四语看点与三张用户授权实拍', () => {
     }
   }
 });
+
+test('地守稲荷神社坐标纠正、授权封面及纯文字指南', () => {
+  const crypto=require('node:crypto');
+  const audit=JSON.parse(read('data/audits/tourism-jimori-shrine-review-20261221.json'));
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const spot=data.spots.find(s=>s.name===audit.name);
+  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot.coord,[35.75099,139.802678]);
+  assert.equal(spot.address,audit.before.address);
+  assert.notEqual(spot.image,audit.before.image);
+  assert.equal(spot.image,'../'+audit.photo.path);
+  const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  for(const m of [audit.photo,audit.previousCover]) {
+    const b=fs.readFileSync(path.resolve(__dirname,'..',m.path));
+    assert.equal(b.length,m.bytes);
+    assert.equal(crypto.createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.gitBlobSha);
+    assert.equal(b.subarray(0,2).toString('hex'),'ffd8');
+  }
+  assert.ok(files.has(audit.photo.path));
+  assert.ok(!files.has(audit.previousCover.path));
+  assert.ok(!files.has(audit.previousCover.previousPath));
+  assert.ok(!files.has('data/audits/tourism-jimori-shrine-review-20261221.json'));
+  assert.equal(spot.highlights.length,2);
+  assert.ok(spot.highlights.every(h=>!h.image));
+  const sandbox={window:{t:key=>key}};
+  vm.runInNewContext(read('js/tourism-core.js'),sandbox);
+  const C=sandbox.window.TourismDetailCore;
+  for(const lang of ['ja','zh','en','ko']){
+    C.state.lang=lang;
+    const html=C.buildGuideHtml(spot);
+    assert.equal((html.match(/data-guide-source="highlight"/g)||[]).length,2);
+    assert.doesNotMatch(html,/<img\b|https?:\/\/|highlight-photo/);
+    for(const h of spot.highlights){
+      assert.ok(html.includes(C.escapeHtml(h.name_i18n[lang])));
+      assert.ok(html.includes(C.escapeHtml(h.desc_i18n[lang])));
+    }
+  }
+});

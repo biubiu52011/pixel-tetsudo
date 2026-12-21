@@ -9142,22 +9142,23 @@
     {
       "name": "地守稲荷神社",
       "coord": [
-        35.75164,
-        139.8027
+        35.75099,
+        139.802678
       ],
-      "dist": "4 min walk",
-      "desc": "千住三丁目の旧日光街道から細い路地に入った先の小さな稲荷社。創建年代や詳しい由緒は未確認。",
+      "dist": "北千住駅西口から徒歩約3～6分",
+      "desc": "千住三丁目の旧日光街道（宿場町通り）から西側の細い路地に入った場所に鎮座する小さな稲荷社。住宅の間に朱色の鳥居と小祠があり、地域の稲荷信仰を身近に感じられる。創建年代や詳しい由緒は確認されていない。",
       "tags": [
         "all",
         "shrine"
       ],
-      "image": "../images/観光地/地守稲荷神社.jpg",
+      "image": "../images/観光地/地守稲荷神社.jpeg",
       "bestTime": "日中",
-      "hours": "境内は自由に参拝可",
-      "fee": "無料",
+      "hours": "参拝時間は現地で確認",
+      "fee": "参拝料金の案内なし",
       "tips": [
-        "路地の小祠であるため周辺住民の通行を妨げないように参拝する。",
-        "宿場町通りの散策と合わせて訪ねられる。足立三丁目の新道地守稲荷神社とは別の場所。"
+        "北千住駅西口から徒歩約3～6分。旧日光街道から西側の路地へ入る。",
+        "住宅に囲まれた小祠のため、住民の通行を妨げず静かに参拝する。",
+        "足立三丁目の新道地守稲荷神社とは別の場所。"
       ],
       "name_i18n": {
         "ja": "地守稲荷神社",
@@ -9166,22 +9167,22 @@
         "ko": "지모리 이나리 신사"
       },
       "desc_i18n": {
-        "ja": "千住三丁目の旧日光街道から細い路地に入った先の小さな稲荷社。創建年代や詳しい由緒は未確認。",
-        "zh": "千住三丁目旧日光街道窄巷内的小型稻荷神社，创建年代与详细沿革尚未核实。",
-        "en": "A small Inari shrine in an alley off the old Nikko road in Senju 3-chome; its founding date and detailed history remain unverified.",
-        "ko": "센주 3초메의 옛 닛코 가도 골목에 있는 작은 이나리 신사다. 창건 연대와 자세한 유래는 확인되지 않았다."
+        "ja": "千住三丁目の旧日光街道（宿場町通り）から西側の細い路地に入った場所に鎮座する小さな稲荷社。住宅の間に朱色の鳥居と小祠があり、地域の稲荷信仰を身近に感じられる。創建年代や詳しい由緒は確認されていない。",
+        "zh": "位于千住三丁目旧日光街道（宿场町通）西侧窄巷中的小型稻荷神社。住宅之间设有朱红色鸟居与小神龛，可感受当地的稻荷信仰。创建年代和详细沿革尚未核实。",
+        "en": "A small Inari shrine in a narrow alley west of the old Nikko road (Shukubamachi-dori) in Senju 3-chome. A vermilion torii and a small shrine stand between residences, reflecting local Inari worship. Its founding date and detailed history remain unverified.",
+        "ko": "센주 3초메의 옛 닛코 가도(슈쿠바마치 거리) 서쪽 좁은 골목에 있는 작은 이나리 신사다. 주택 사이에 붉은 도리이와 작은 사당이 있어 지역의 이나리 신앙을 느낄 수 있다. 창건 연대와 자세한 유래는 확인되지 않았다."
       },
       "hours_i18n": {
-        "ja": "境内は自由に参拝可",
-        "zh": "院内自由参拜",
-        "en": "Free to worship within the grounds",
-        "ko": "경내 자유 참배"
+        "ja": "参拝時間は現地で確認",
+        "zh": "参拜时间请在现场确认",
+        "en": "Confirm visiting hours on site",
+        "ko": "참배 시간은 현장에서 확인"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "免费",
-        "en": "Free",
-        "ko": "무료"
+        "ja": "参拝料金の案内なし",
+        "zh": "暂无参拜收费信息",
+        "en": "No published worship fee",
+        "ko": "참배 요금 안내 없음"
       },
       "bestTime_i18n": {
         "ja": "日中",
@@ -9191,23 +9192,68 @@
       },
       "tips_i18n": {
         "ja": [
-          "路地の小祠であるため周辺住民の通行を妨げないように参拝する。",
-          "宿場町通りの散策と合わせて訪ねられる。足立三丁目の新道地守稲荷神社とは別の場所。"
+          "北千住駅西口から徒歩約3～6分。旧日光街道から西側の路地へ入る。",
+          "住宅に囲まれた小祠のため、住民の通行を妨げず静かに参拝する。",
+          "足立三丁目の新道地守稲荷神社とは別の場所。"
         ],
         "zh": [
-          "参拜窄巷内的小祠时注意不妨碍居民通行。",
-          "可结合宿场町通散步参访，与足立三丁目的新道地守稻荷神社并非同一地点。"
+          "从北千住站西口步行约3～6分钟，由旧日光街道进入西侧窄巷。",
+          "神龛位于住宅之间，请安静参拜，不妨碍居民通行。",
+          "与足立三丁目的新道地守稻荷神社并非同一地点。"
         ],
         "en": [
-          "As this is a small alley shrine, avoid obstructing residents' passage.",
-          "Visit while exploring the old post-town street; distinct from Shindo Jimori Inari Shrine in Adachi 3-chome."
+          "About 3–6 minutes on foot from Kita-Senju Station’s west exit; enter the alley west of the old Nikko road.",
+          "As the shrine is surrounded by homes, worship quietly and avoid obstructing residents.",
+          "This is not Shindo Jimori Inari Shrine in Adachi 3-chome."
         ],
         "ko": [
-          "골목 속 작은 사당이므로 주민 통행을 방해하지 않도록 참배한다.",
-          "숙장 거리 산책과 함께 방문할 수 있다. 아다치 3초메의 신도 지모리 이나리 신사와는 다른 곳이다."
+          "기타센주역 서쪽 출구에서 도보 약 3~6분. 옛 닛코 가도 서쪽 골목으로 들어간다.",
+          "주택 사이에 있는 작은 사당이므로 주민 통행을 방해하지 않고 조용히 참배한다.",
+          "아다치 3초메의 신도 지모리 이나리 신사와는 다른 곳이다."
         ]
       },
-      "address": "東京都足立区千住3-35"
+      "address": "東京都足立区千住3-35",
+      "highlights": [
+        {
+          "name": "朱色の鳥居",
+          "name_i18n": {
+            "ja": "朱色の鳥居",
+            "zh": "朱红色鸟居",
+            "en": "Vermilion torii",
+            "ko": "붉은 도리이"
+          },
+          "desc": "路地の奥に立つ朱色の鳥居。扁額に「地守稲荷」と刻まれている。",
+          "desc_i18n": {
+            "ja": "路地の奥に立つ朱色の鳥居。扁額に「地守稲荷」と刻まれている。",
+            "zh": "立于窄巷深处的朱红色鸟居，额牌写有“地守稻荷”。",
+            "en": "A vermilion torii at the end of the alley bears a plaque reading Jimori Inari.",
+            "ko": "골목 안쪽의 붉은 도리이에는 지모리 이나리라는 현판이 걸려 있다."
+          },
+          "sourceUrl": "https://sanpo-nikki.com/shrine/senju_jimoriinari/",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-21"
+        },
+        {
+          "name": "稲荷社の小祠",
+          "name_i18n": {
+            "ja": "稲荷社の小祠",
+            "zh": "稻荷小神龛",
+            "en": "Small Inari shrine",
+            "ko": "작은 이나리 사당"
+          },
+          "desc": "鳥居の先の石段上に小さな祠があり、赤い柵が両側に設けられている。",
+          "desc_i18n": {
+            "ja": "鳥居の先の石段上に小さな祠があり、赤い柵が両側に設けられている。",
+            "zh": "鸟居后侧石阶上设有小神龛，两侧为红色围栏。",
+            "en": "A small shrine stands at the top of the stone steps beyond the torii, flanked by red fences.",
+            "ko": "도리이 뒤 돌계단 위에 작은 사당이 있으며 양옆에는 붉은 난간이 있다."
+          },
+          "sourceUrl": "https://sanpo-nikki.com/shrine/senju_jimoriinari/",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-21"
+        }
+      ],
+      "imageSource": "散歩日記（2025-07-20、ユーザー公開使用許諾確認済み）; https://sanpo-nikki.com/shrine/senju_jimoriinari/"
     },
     {
       "name": "南光寺",

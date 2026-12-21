@@ -63,7 +63,15 @@ test('括号范围与费用补充说明：68项四语迁移及三类型真实控
   const counts={spot:0,shop:0,event:0};
   for(const candidate of candidates){
    const spot=find(candidate.name),{field,source,proposal}=candidate;
-   const newText=proposal.kind==='scopeWording'?proposal.replacement[lang]:proposal.main_i18n[lang]+'\n'+proposal.note_i18n[lang];
+   let newText=proposal.kind==='scopeWording'?proposal.replacement[lang]:proposal.main_i18n[lang]+'\n'+proposal.note_i18n[lang];
+   // 专项事实复核替代旧格式迁移，须精确衔接原四语值并保留原审计。
+   if(candidate.name==='地守稲荷神社'&&field==='hours'){
+    const review=JSON.parse(read('data/audits/tourism-jimori-shrine-review-20261221.json'));
+    assert.deepEqual(review.before.hours_i18n,proposal.replacement);
+    assert.equal(review.before.hours,proposal.replacement.ja);
+    assert.deepEqual(spot.hours_i18n,review.after.hours_i18n);
+    newText=review.after.hours_i18n[lang];
+   }
    assert.equal(spot[field+'_i18n'][lang],newText,spot.name+' '+lang);
    assert.equal(spot[field],spot[field+'_i18n'].ja,spot.name);
    if(proposal.kind==='feeSupplement'){
