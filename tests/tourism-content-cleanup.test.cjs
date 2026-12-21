@@ -232,3 +232,29 @@ test('现役推荐商品价格不混入纯来源年月备注',()=>{
    assert.doesNotMatch(item.price||'', /[（(]\s*20\d{2}[-年](?:0?[1-9]|1[0-2])月?\s*[）)]/u, spot.name+' '+item.item);
  }
 });
+
+test('元浅草日の出湯最新浴资、最晚入浴和周三休息四语实际渲染',()=>{
+ const audit=JSON.parse(read('data/audits/tourism-hinodeyu-motoasakusa-review-20261221.json'));
+ const spot=find(audit.name);
+ assert.deepEqual(spot,audit.after);
+ assert.deepEqual(spot.coord,audit.before.coord);
+ const historical=JSON.parse(read('data/audits/tourism-parenthetical-notes-20261218.json')).records.find(r=>r.name===audit.name);
+ assert.deepEqual(audit.before.hours,historical.fields.hours.source);
+ assert.equal(spot.menu.length,4);
+ assert.equal(spot.menu[2].price,'150円');
+ assert.equal(spot.menu[3].price,undefined);
+ assert.ok(spot.menu.every(m=>m.sourceType==='official'&&!m.img&&!m.cover));
+ const crypto=require('node:crypto');
+ const bytes=fs.readFileSync(path.resolve(__dirname,'..',audit.cover.path));
+ assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),audit.cover.sha256);
+ assert.equal(crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),audit.cover.gitBlobSha);
+ for(const lang of langs){
+  const {C,render}=detailRenderers(lang).shop;
+  const html=render(spot);
+  assert.ok(html.includes(C.escapeHtml(spot.hours_i18n[lang])));
+  assert.ok(html.includes(C.escapeHtml(spot.fee_i18n[lang])));
+  assert.ok(html.includes(C.escapeHtml(spot.desc_i18n[lang])));
+  for(const item of spot.menu_i18n) assert.ok(html.includes(C.escapeHtml(item[lang])));
+  assert.doesNotMatch(html,/23:40|550|https?:\/\/|dp-dish-img/);
+ }
+});

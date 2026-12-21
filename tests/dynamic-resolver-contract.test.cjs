@@ -177,6 +177,8 @@ test('DataFusion never treats failed ODPT request with retained payload as live'
   assert.ok(start >= 0 && end > start);
   let phase = 'ready';
   const window = {ODPTClient:{getRunInfoSourceHealth(){return {state:phase};}}};
+  // 同页面加载顺序：生产 DataFusion 现在依赖真实的 RunInfoEvaluator。
+  vm.runInNewContext(read('js/runinfo-evaluator.js'), {window, Date});
   const env = {
     window, Date,
     odptData:{delayInfo:{Seibu:[{

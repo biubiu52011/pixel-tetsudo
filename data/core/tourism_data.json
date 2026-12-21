@@ -24861,7 +24861,7 @@
         139.78425
       ],
       "dist": "銀座線 稲荷町駅 徒歩2分",
-      "desc": "稲荷町のビルの中にあるおしゃれな銭湯。樹齢1000年の古代檜の浴槽と業界初の炭酸シャワーが自慢。",
+      "desc": "元浅草二丁目の住宅街にある地域密着型の銭湯。1939年に現在の経営者の家系が引き継ぎ、2000年に現在のビル型銭湯へ建て替えられました。天然温泉を使用し、樹齢1000年以上とされる古代檜の木製浴槽が特徴です。\n\n1階には約45℃のスチームサウナ、2階には外気に触れられる岩風呂があり、男女の浴室は週ごとに交代します。通常の水風呂はありません。炭酸シャワーは公式案内で故障中とされているため、利用できるとは限りません。\n\n入浴は2時間以内が目安で、タトゥーのある方も利用できます。シャンプー・ボディーソープの備え付けはなく、レンタルセットや販売品を利用できます。館内の銭湯喫茶では自家製コーヒー牛乳などを楽しめ、カフェのみの利用も可能です。稲荷町駅から徒歩約2分。三ノ輪の同名銭湯とは別施設です。",
       "tags": [
         "all",
         "modern",
@@ -24869,37 +24869,94 @@
       ],
       "image": "../images/観光地/日の出湯.jpg",
       "hours": {
-        "ja": "15:00～24:00（最終受付23:40）（水曜休）",
-        "zh": "15:00–24:00（最后受理23:40）（周三休）",
-        "en": "15:00–24:00 (last entry 23:40; closed Wed)",
-        "ko": "15:00~24:00 (최종 접수 23:40) (수요일 휴무)"
+        "ja": "14:00～22:40 最終受付22:40\n23:00までに退店\n水曜定休",
+        "zh": "14:00–22:40 最后受理22:40\n23:00前离店\n周三休息",
+        "en": "14:00–22:40; last admission 22:40\nLeave by 23:00\nClosed Wed",
+        "ko": "14:00~22:40 최종 접수 22:40\n23:00까지 퇴장\n수요일 휴무"
       },
-      "fee": "入浴料 大人550円",
+      "fee": "入浴料 大人600円（中学生以上）\n小学生200円／未就学児100円",
       "name_i18n": {
-        "ja": "日の出湯",
-        "zh": "日出汤",
-        "en": "Hinode-yu",
-        "ko": "히노데유"
+        "ja": "浅草天然温泉 日の出湯",
+        "zh": "浅草天然温泉 日出汤",
+        "en": "Asakusa Natural Hot Spring Hinode-yu",
+        "ko": "아사쿠사 천연온천 히노데유"
       },
       "desc_i18n": {
-        "ja": "稲荷町のビルの中にあるおしゃれな銭湯。樹齢1000年の古代檜の浴槽と業界初の炭酸シャワーが自慢。",
-        "zh": "稻荷町大楼内的时尚钱汤，树龄千年古桧浴缸与业界首个碳酸淋浴为傲。",
-        "en": "A stylish sento inside a building in Inarichō; proud of a 1,000-year-old hinoki tub and the industry's first carbonated shower.",
-        "ko": "이나리초 빌딩 안의 세련된 센토. 수령 1,000년 고대 편백 욕조와 업계 최초 탄산 샤워가 자랑."
+        "ja": "元浅草二丁目の住宅街にある地域密着型の銭湯。1939年に現在の経営者の家系が引き継ぎ、2000年に現在のビル型銭湯へ建て替えられました。天然温泉を使用し、樹齢1000年以上とされる古代檜の木製浴槽が特徴です。\n\n1階には約45℃のスチームサウナ、2階には外気に触れられる岩風呂があり、男女の浴室は週ごとに交代します。通常の水風呂はありません。炭酸シャワーは公式案内で故障中とされているため、利用できるとは限りません。\n\n入浴は2時間以内が目安で、タトゥーのある方も利用できます。シャンプー・ボディーソープの備え付けはなく、レンタルセットや販売品を利用できます。館内の銭湯喫茶では自家製コーヒー牛乳などを楽しめ、カフェのみの利用も可能です。稲荷町駅から徒歩約2分。三ノ輪の同名銭湯とは別施設です。",
+        "zh": "位于元浅草二丁目住宅区的社区公共浴场。1939年由现经营者家族接手，2000年重建为现在的楼宇式浴场。采用天然温泉，以据称树龄超过1000年的古代桧木浴槽为特色。\n\n一楼设约45℃的蒸汽桑拿，二楼设可接触室外空气的岩石浴池，男女浴区每周轮换。通常不设冷水池。官网目前标注碳酸淋浴故障，不能保证使用。\n\n店方要求入浴控制在两小时内，允许有纹身者入浴。洗发水、沐浴露不免费配备，可另租或购买。馆内钱汤咖啡厅提供自制咖啡牛奶等，也可不入浴单独使用。距稻荷町站步行约2分钟，与三之轮同名浴场为不同设施。",
+        "en": "A neighborhood public bath in Motoasakusa 2-chome. The current operator’s family took it over in 1939, and the building was rebuilt as a modern urban bathhouse in 2000. It uses natural hot spring water and features a wooden tub made from ancient hinoki said to be over 1,000 years old.\n\nThe first floor has a steam sauna at around 45°C; the second has a rock bath open to outside air. The men’s and women’s bathing areas alternate weekly. There is normally no cold plunge. The official website currently reports the carbonated shower out of order.\n\nThe bathhouse asks visitors to limit bathing visits to two hours and welcomes guests with tattoos. Shampoo and body wash are not supplied free; rental sets and toiletries are available. The in-house café serves homemade coffee milk and can be visited without bathing. About two minutes on foot from Inaricho Station; distinct from the identically named bathhouse in Minowa.",
+        "ko": "모토아사쿠사 2초메 주택가에 있는 지역 대중목욕탕이다. 1939년 현 운영자 가문이 인수했으며 2000년 지금의 건물형 목욕탕으로 재건했다. 천연온천수를 사용하며 수령 1,000년 이상으로 알려진 고대 편백나무 욕조가 특징이다.\n\n1층에는 약 45℃의 스팀 사우나, 2층에는 외기가 들어오는 바위탕이 있으며 남녀 욕실은 매주 교대한다. 평소 냉탕은 없다. 탄산 샤워는 공식 안내상 현재 고장 중이다.\n\n입욕 이용은 2시간 이내를 요청하며 문신이 있어도 이용 가능하다. 샴푸와 보디워시는 무료로 비치되지 않아 대여 세트나 판매품을 이용할 수 있다. 목욕탕 내 카페에서는 수제 커피 우유 등을 즐길 수 있고 카페만 이용하는 것도 가능하다. 이나리초역에서 도보 약 2분이며 미노와의 동명 목욕탕과는 별개다."
       },
       "hours_i18n": {
-        "ja": "15:00～24:00（最終受付23:40）（水曜休）",
-        "zh": "15:00–24:00（最后受理23:40）（周三休）",
-        "en": "15:00–24:00 (last entry 23:40; closed Wed)",
-        "ko": "15:00~24:00 (최종 접수 23:40) (수요일 휴무)"
+        "ja": "14:00～22:40 最終受付22:40\n23:00までに退店\n水曜定休",
+        "zh": "14:00–22:40 最后受理22:40\n23:00前离店\n周三休息",
+        "en": "14:00–22:40; last admission 22:40\nLeave by 23:00\nClosed Wed",
+        "ko": "14:00~22:40 최종 접수 22:40\n23:00까지 퇴장\n수요일 휴무"
       },
       "fee_i18n": {
-        "ja": "入浴料 大人550円",
-        "zh": "洗浴费 成人550日元",
-        "en": "Bathing 550 JPY (adult)",
-        "ko": "입목료 어른 550엔"
+        "ja": "入浴料 大人600円（中学生以上）\n小学生200円／未就学児100円",
+        "zh": "入浴费 成人600日元（初中生及以上）\n小学生200日元／学龄前儿童100日元",
+        "en": "Bathing: ¥600 (junior high school age and above)\nElementary school ¥200; preschool ¥100",
+        "ko": "입욕료 성인 600엔(중학생 이상)\n초등학생 200엔／미취학 아동 100엔"
       },
-      "address": "東京都台東区元浅草2-10-5"
+      "address": "東京都台東区元浅草2-10-5",
+      "menu": [
+        {
+          "item": "1階スチームサウナ（週替わり）",
+          "kind": "experience",
+          "sourceType": "official",
+          "sourceUrl": "https://hinodeyu.com/1fchange2f/",
+          "verifiedAt": "2026-12-21"
+        },
+        {
+          "item": "2階露天岩風呂（週替わり）",
+          "kind": "experience",
+          "sourceType": "official",
+          "sourceUrl": "https://hinodeyu.com/1fchange2f/",
+          "verifiedAt": "2026-12-21"
+        },
+        {
+          "item": "レンタルセット（バスタオル・シャンプー・ボディーソープ）",
+          "kind": "service",
+          "sourceType": "official",
+          "sourceUrl": "https://hinodeyu.com/eigyoannai/",
+          "verifiedAt": "2026-12-21",
+          "price": "150円"
+        },
+        {
+          "item": "自家製コーヒー牛乳",
+          "kind": "drink",
+          "sourceType": "official",
+          "sourceUrl": "https://hinodeyu.com/asakusa-sento-cafe/",
+          "verifiedAt": "2026-12-21"
+        }
+      ],
+      "menu_i18n": [
+        {
+          "ja": "1階スチームサウナ（週替わり）",
+          "zh": "一楼蒸汽桑拿（每周轮换）",
+          "en": "1F steam sauna (weekly rotation)",
+          "ko": "1층 스팀 사우나(매주 교대)"
+        },
+        {
+          "ja": "2階露天岩風呂（週替わり）",
+          "zh": "二楼露天岩石浴池（每周轮换）",
+          "en": "2F open-air rock bath (weekly rotation)",
+          "ko": "2층 노천 바위탕(매주 교대)"
+        },
+        {
+          "ja": "レンタルセット（バスタオル・シャンプー・ボディーソープ）",
+          "zh": "租赁套装（浴巾、洗发水、沐浴露）",
+          "en": "Rental set (bath towel, shampoo, body wash)",
+          "ko": "대여 세트(목욕 수건·샴푸·보디워시)"
+        },
+        {
+          "ja": "自家製コーヒー牛乳",
+          "zh": "自制咖啡牛奶",
+          "en": "Homemade coffee milk",
+          "ko": "수제 커피 우유"
+        }
+      ]
     },
     {
       "name": "宮本卯之助商店　太皷館",
