@@ -691,3 +691,40 @@ test('金蔵寺：四语两段介绍、两座供养塔与参观指南',()=>{
   assert.equal((render(spot).match(/class="guide-row"/g)||[]).length,7);
  }
 });
+
+test('SCAI谷中展馆官方换展期间、四语指南及已确认身份的现役封面',()=>{
+  const audit=JSON.parse(read('data/audits/tourism-scai-bathhouse-review-20261221.json'));
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const spot=data.spots.find(s=>s.name===audit.name);
+  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot.coord,audit.before.coord);
+  const old=JSON.parse(read('data/audits/tourism-parenthetical-notes-20261218.json')).records.find(r=>r.name===audit.name);
+  assert.deepEqual(old.fields.hours.source,audit.before.hours_i18n);
+  assert.equal(spot.image,audit.before.image);
+  const b=fs.readFileSync(path.resolve(__dirname,'..',audit.cover.path));
+  const crypto=require('node:crypto');
+  assert.equal(crypto.createHash('sha256').update(b).digest('hex'),audit.cover.sha256);
+  assert.equal(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),audit.cover.gitBlobSha);
+  assert.equal(spot.highlights.length,4);
+  const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  assert.ok(files.has(audit.cover.path));
+  assert.ok(!files.has('data/audits/tourism-scai-bathhouse-review-20261221.json'));
+  for(const lang of ['ja','zh','en','ko']){
+    const {C,render}=setup(lang);
+    const html=render(spot);
+    assert.ok(html.includes(C.escapeHtml(spot.hours_i18n[lang])));
+    assert.ok(html.includes(C.escapeHtml(spot.fee_i18n[lang])));
+    assert.match(spot.desc_i18n[lang],/1787/);
+    assert.match(spot.desc_i18n[lang],/1951/);
+    assert.match(spot.desc_i18n[lang],/1993/);
+    assert.match(spot.desc_i18n[lang],/2027/);
+    assert.match(spot.desc_i18n[lang],/SCAI PIRAMIDE/);
+    const guide=C.buildGuideHtml(spot);
+    assert.equal((guide.match(/data-guide-source="highlight"/g)||[]).length,4);
+    assert.doesNotMatch(guide,/<img\b|https?:\/\/|highlight-photo/);
+    for(const h of spot.highlights){
+      assert.ok(guide.includes(C.escapeHtml(h.name_i18n[lang])));
+      assert.ok(guide.includes(C.escapeHtml(h.desc_i18n[lang])));
+    }
+  }
+});

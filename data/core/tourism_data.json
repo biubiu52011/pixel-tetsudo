@@ -35564,8 +35564,8 @@
         35.721775572932664,
         139.77049020024864
       ],
-      "dist": "JR日暮里駅 南口／東京メトロ千代田線 根津駅 1番出口から徒歩",
-      "desc": "SCAI THE BATHHOUSEは、台東区谷中の旧銭湯を再利用した現代美術専門のギャラリーです。前身の「柏湯」は1787年に創業し、現在の建物は1951年に建て直されたものです。1991年の銭湯閉業後、地域の交流の場としての役割を文化活動に引き継ぐ構想が生まれ、街づくりグループ「谷中学校」と画廊運営者の出会いを経て1993年に開廊しました。\n\n瓦屋根の外観や入口の下足箱などに銭湯の名残が見られます。浴槽を取り除いた旧浴場は白い壁の展示室に改装され、高い天井と上部の窓から入る自然光が作品を引き立てます。昔の建築を残しながら新しい用途を与えた、谷中の建物再生の一例です。\n\n開廊以来、国内外の現代美術作家による企画展を開催してきました。李禹煥や名和晃平、アニッシュ・カプーアらの作品を紹介し、新進作家の発信や作品制作、公共空間でのアートプロジェクトにも携わっています。展示は会期ごとに入れ替わるため、特定の作品を常設しているわけではありません。\n\n谷中霊園や上野桜木周辺の街並みと合わせて、歴史ある建築と現代美術を楽しめます。展示替えの期間は休廊となるため、訪問前に開催状況を確認すると安心です。",
+      "dist": "JR日暮里駅 南口から徒歩約6分／根津駅 1番出口から徒歩約10分",
+      "desc": "SCAI THE BATHHOUSEは、台東区谷中の旧銭湯を再利用した現代美術専門のギャラリーです。前身の「柏湯」は1787年に創業し、現在の建物は1951年に再建されたものです。1991年の銭湯閉業後、1993年に劇団「第七病棟」がここで演劇を上演。銭湯の交流機能を文化活動へ引き継ぐ構想から、街づくりグループ「谷中学校」と画廊運営者の出会いを経て同年に開廊しました。\n\n瓦屋根の外観や入口の下足箱などに銭湯の名残が見られます。浴槽を取り除いた旧浴場は白い壁の展示室に改装され、高い天井と上部の窓から入る自然光が作品を引き立てます。昔の建築を残しながら新しい用途を与えた、谷中の建物再生の一例です。\n\n開廊以来、国内外の現代美術作家による企画展を開催してきました。李禹煥や名和晃平、アニッシュ・カプーアらの作品を紹介し、新進作家の発信や作品制作、公共空間でのアートプロジェクトにも携わっています。展示は会期ごとに入れ替わるため、特定の作品を常設しているわけではありません。\n\n谷中霊園や上野桜木と合わせて散策できます。企画展の会期中のみ開廊します。2026年12月18日発表では、谷中会場の次回展はニナ・カネル個展（2027年4月6日〜6月26日）です。1月28日開始の展示は別会場のSCAI PIRAMIDEです。",
       "tags": [
         "all",
         "museum",
@@ -35574,12 +35574,12 @@
       ],
       "image": "../images/観光地/SCAI THE BATHHOUSE（スカイザバスハウス）.jpg",
       "bestTime": "昼",
-      "hours": "火〜土12:00〜18:00／日・月・祝休廊（展示替え期間も休廊）",
+      "hours": "火〜土 12:00〜18:00（会期中）\n日・月・祝日・展示替え期間は休廊\n次回展：2027年4月6日〜6月26日（12月18日発表）",
       "fee": "入場無料",
       "tips": [
-        "瓦屋根や下足箱など旧銭湯の面影に注目",
-        "企画展の会期を確認（展示替え期間は休廊）",
-        "谷中霊園・上野桜木周辺の散策と合わせて訪問"
+        "日暮里駅南口から谷中霊園の並木道を経て徒歩約6分。根津駅1番出口から約10分。",
+        "会期中のみ開廊。次回展の開催状況・鑑賞条件を確認してから訪問する。",
+        "谷中のSCAI THE BATHHOUSEと、六本木のSCAI PIRAMIDEは別会場。展示会場を確認する。"
       ],
       "name_i18n": {
         "ja": "SCAI THE BATHHOUSE（スカイザバスハウス）",
@@ -35588,16 +35588,16 @@
         "ko": "스카이자 바스하우스"
       },
       "desc_i18n": {
-        "ja": "SCAI THE BATHHOUSEは、台東区谷中の旧銭湯を再利用した現代美術専門のギャラリーです。前身の「柏湯」は1787年に創業し、現在の建物は1951年に建て直されたものです。1991年の銭湯閉業後、地域の交流の場としての役割を文化活動に引き継ぐ構想が生まれ、街づくりグループ「谷中学校」と画廊運営者の出会いを経て1993年に開廊しました。\n\n瓦屋根の外観や入口の下足箱などに銭湯の名残が見られます。浴槽を取り除いた旧浴場は白い壁の展示室に改装され、高い天井と上部の窓から入る自然光が作品を引き立てます。昔の建築を残しながら新しい用途を与えた、谷中の建物再生の一例です。\n\n開廊以来、国内外の現代美術作家による企画展を開催してきました。李禹煥や名和晃平、アニッシュ・カプーアらの作品を紹介し、新進作家の発信や作品制作、公共空間でのアートプロジェクトにも携わっています。展示は会期ごとに入れ替わるため、特定の作品を常設しているわけではありません。\n\n谷中霊園や上野桜木周辺の街並みと合わせて、歴史ある建築と現代美術を楽しめます。展示替えの期間は休廊となるため、訪問前に開催状況を確認すると安心です。",
-        "zh": "SCAI THE BATHHOUSE是位于台东区谷中的当代艺术画廊，由旧公共浴场改造而成。其前身「柏汤」创立于1787年，现存建筑于1951年重建。1991年浴场结束营业后，当地希望将浴场作为社区交流空间的功能延续至文化活动之中。经过社区营造团体「谷中学校」与画廊经营者的合作，画廊于1993年正式开幕。\n\n建筑保留了瓦屋顶、入口鞋柜等旧浴场特色。原浴池拆除后被改造成白色展厅，高天花板和上部窗户引入的自然光有助于呈现艺术作品。这是谷中地区保留历史建筑并赋予其新用途的代表性案例之一。\n\n自开幕以来，画廊举办国内外当代艺术家的专题展览，曾介绍李禹焕、名和晃平、安尼施·卡普尔等艺术家的作品，也参与新锐艺术家推广、创作支持及公共艺术项目。展品随展期更换，并非固定的常设展览。\n\n可结合谷中灵园及上野樱木一带的街区散步，同时体验历史建筑和当代艺术。换展期间闭馆，建议出发前确认展览安排。",
-        "en": "SCAI THE BATHHOUSE is a contemporary art gallery in a former public bath in Yanaka, Taito. Its predecessor, Kashiwayu, opened in 1787, and the building that survives today was rebuilt in 1951. After the bath closed in 1991, a local initiative sought to carry its community role into cultural activity. Cooperation between the Yanaka School community group and a gallery operator led to the gallery's opening in 1993.\n\nThe tiled roof and entrance shoe lockers recall the building's original use. The former bathing room, cleared of its tubs, now houses a white-walled exhibition space. Its tall ceiling and upper windows bring daylight into the gallery, illustrating how a historic neighborhood building can take on a new purpose.\n\nThe gallery has hosted exhibitions by Japanese and international contemporary artists, including Lee Ufan, Kohei Nawa and Anish Kapoor. It also supports emerging artists, art production and public art projects. Exhibitions change periodically rather than forming a permanent collection display.\n\nA visit fits into a walk around Yanaka Cemetery and Ueno Sakuragi, combining historic architecture with contemporary art. The gallery closes between exhibitions, so check the exhibition schedule before visiting.",
-        "ko": "SCAI THE BATHHOUSE는 다이토구 야나카의 옛 대중목욕탕을 활용한 현대미술 전문 갤러리입니다. 전신인 가시와유는 1787년에 창업했으며 현재 건물은 1951년에 다시 지어졌습니다. 1991년 목욕탕이 문을 닫은 뒤 지역 교류의 기능을 문화 활동으로 이어 가려는 구상이 시작되었고, 마을 만들기 단체 ‘야나카 학교’와 갤러리 운영자의 협력을 거쳐 1993년 개관했습니다.\n\n기와지붕과 입구 신발장에는 옛 목욕탕의 흔적이 남아 있습니다. 욕조를 철거한 목욕 공간은 흰 벽의 전시실로 바뀌었으며 높은 천장과 상부 창을 통해 들어오는 자연광이 작품을 돋보이게 합니다. 역사적 건물에 새로운 용도를 부여한 야나카 건축 재생의 사례입니다.\n\n개관 이래 이우환, 나와 코헤이, 아니시 카푸어 등 국내외 현대미술 작가들의 기획전을 개최해 왔으며 신진 작가 소개, 작품 제작 지원, 공공미술 프로젝트에도 참여합니다. 전시는 기간별로 바뀌며 특정 작품을 상설 전시하는 방식은 아닙니다.\n\n야나카 묘지와 우에노 사쿠라기 주변을 산책하며 역사적 건축과 현대미술을 함께 즐기기 좋습니다. 전시 교체 기간에는 휴관하므로 방문 전에 전시 일정을 확인하는 것이 좋습니다."
+        "ja": "SCAI THE BATHHOUSEは、台東区谷中の旧銭湯を再利用した現代美術専門のギャラリーです。前身の「柏湯」は1787年に創業し、現在の建物は1951年に再建されたものです。1991年の銭湯閉業後、1993年に劇団「第七病棟」がここで演劇を上演。銭湯の交流機能を文化活動へ引き継ぐ構想から、街づくりグループ「谷中学校」と画廊運営者の出会いを経て同年に開廊しました。\n\n瓦屋根の外観や入口の下足箱などに銭湯の名残が見られます。浴槽を取り除いた旧浴場は白い壁の展示室に改装され、高い天井と上部の窓から入る自然光が作品を引き立てます。昔の建築を残しながら新しい用途を与えた、谷中の建物再生の一例です。\n\n開廊以来、国内外の現代美術作家による企画展を開催してきました。李禹煥や名和晃平、アニッシュ・カプーアらの作品を紹介し、新進作家の発信や作品制作、公共空間でのアートプロジェクトにも携わっています。展示は会期ごとに入れ替わるため、特定の作品を常設しているわけではありません。\n\n谷中霊園や上野桜木と合わせて散策できます。企画展の会期中のみ開廊します。2026年12月18日発表では、谷中会場の次回展はニナ・カネル個展（2027年4月6日〜6月26日）です。1月28日開始の展示は別会場のSCAI PIRAMIDEです。",
+        "zh": "SCAI THE BATHHOUSE是台东区谷中由旧公共浴场改造而成的当代艺术画廊。其前身「柏汤」创立于1787年，现存建筑于1951年重建。1991年浴场结束营业后，剧团「第七病栋」于1993年在这里演出。为延续浴场的社区交流功能，当地社区营造团体「谷中学校」与画廊经营者合作，同年开设画廊。\n\n建筑保留了瓦屋顶、入口鞋柜等旧浴场特色。原浴池拆除后被改造成白色展厅，高天花板和上部窗户引入的自然光有助于呈现艺术作品。这是谷中地区保留历史建筑并赋予其新用途的代表性案例之一。\n\n自开幕以来，画廊举办国内外当代艺术家的专题展览，曾介绍李禹焕、名和晃平、安尼施·卡普尔等艺术家的作品，也参与新锐艺术家推广、创作支持及公共艺术项目。展品随展期更换，并非固定的常设展览。\n\n可结合谷中灵园及上野樱木一带散步。画廊仅在展期开放。按2026年12月18日公告，谷中展馆下一期为妮娜·卡内尔个展（2027年4月6日至6月26日）。1月28日开始的展览在另一处SCAI PIRAMIDE举行。",
+        "en": "SCAI THE BATHHOUSE is a contemporary art gallery in a former public bath in Yanaka, Taito. Its predecessor, Kashiwayu, opened in 1787; the surviving building was rebuilt in 1951. The bath closed in 1991, and the theatre company Dai Nana Byoto staged a play there in 1993. A local initiative to preserve its community role, connecting the Yanaka School community group and a gallery operator, led to the gallery opening that year.\n\nThe tiled roof and entrance shoe lockers recall the building's original use. The former bathing room, cleared of its tubs, now houses a white-walled exhibition space. Its tall ceiling and upper windows bring daylight into the gallery, illustrating how a historic neighborhood building can take on a new purpose.\n\nThe gallery has hosted exhibitions by Japanese and international contemporary artists, including Lee Ufan, Kohei Nawa and Anish Kapoor. It also supports emerging artists, art production and public art projects. Exhibitions change periodically rather than forming a permanent collection display.\n\nCombine a visit with a stroll around Yanaka Cemetery and Ueno Sakuragi. The gallery opens during exhibitions only. According to the December 18, 2026 announcement, the next show at the Yanaka venue is Nina Canell’s solo exhibition (April 6–June 26, 2027). The exhibition starting January 28 is at the separate SCAI PIRAMIDE venue.",
+        "ko": "SCAI THE BATHHOUSE는 다이토구 야나카의 옛 대중목욕탕을 활용한 현대미술 갤러리이다. 전신인 가시와유는 1787년 창업했으며 현 건물은 1951년 재건되었다. 1991년 목욕탕 폐업 후 1993년 극단 다이나나뵤토가 이곳에서 연극을 공연했다. 지역 교류 기능을 문화 활동으로 이어 가려는 구상과 야나카 학교 및 갤러리 운영자의 협력을 통해 같은 해 개관했다.\n\n기와지붕과 입구 신발장에는 옛 목욕탕의 흔적이 남아 있습니다. 욕조를 철거한 목욕 공간은 흰 벽의 전시실로 바뀌었으며 높은 천장과 상부 창을 통해 들어오는 자연광이 작품을 돋보이게 합니다. 역사적 건물에 새로운 용도를 부여한 야나카 건축 재생의 사례입니다.\n\n개관 이래 이우환, 나와 코헤이, 아니시 카푸어 등 국내외 현대미술 작가들의 기획전을 개최해 왔으며 신진 작가 소개, 작품 제작 지원, 공공미술 프로젝트에도 참여합니다. 전시는 기간별로 바뀌며 특정 작품을 상설 전시하는 방식은 아닙니다.\n\n야나카 묘지와 우에노 사쿠라기 산책을 함께 즐길 수 있다. 갤러리는 전시 기간에만 개관한다. 2026년 12월 18일 발표에 따르면 야나카의 다음 전시는 니나 카넬 개인전(2027년 4월 6일~6월 26일)이다. 1월 28일부터 열리는 전시는 별도 장소인 SCAI PIRAMIDE에서 개최된다."
       },
       "hours_i18n": {
-        "ja": "火〜土12:00〜18:00／日・月・祝休廊（展示替え期間も休廊）",
-        "zh": "周二~六12:00~18:00／日·一·祝休（换展期亦休）",
-        "en": "Tue-Sat 12:00-18:00 / closed Sun, Mon, holidays and exhibition changes",
-        "ko": "화~토 12:00~18:00 / 일·월·공휴 및 전시 교체기 휴관"
+        "ja": "火〜土 12:00〜18:00（会期中）\n日・月・祝日・展示替え期間は休廊\n次回展：2027年4月6日〜6月26日（12月18日発表）",
+        "zh": "周二至周六 12:00–18:00（展期内）\n周日、周一、节假日及换展期间休馆\n下期展览：2027年4月6日至6月26日（12月18日公告）",
+        "en": "Tue–Sat 12:00–18:00 during exhibitions\nClosed Sun, Mon, holidays and between exhibitions\nNext show: April 6–June 26, 2027 (announced Dec 18)",
+        "ko": "화~토 12:00~18:00(전시 기간)\n일·월·공휴일 및 전시 교체 기간 휴관\n다음 전시: 2027년 4월 6일~6월 26일(12월 18일 발표)"
       },
       "fee_i18n": {
         "ja": "入場無料",
@@ -35613,27 +35613,106 @@
       },
       "tips_i18n": {
         "ja": [
-          "瓦屋根や下足箱など旧銭湯の面影に注目",
-          "企画展の会期を確認（展示替え期間は休廊）",
-          "谷中霊園・上野桜木周辺の散策と合わせて訪問"
+          "日暮里駅南口から谷中霊園の並木道を経て徒歩約6分。根津駅1番出口から約10分。",
+          "会期中のみ開廊。次回展の開催状況・鑑賞条件を確認してから訪問する。",
+          "谷中のSCAI THE BATHHOUSEと、六本木のSCAI PIRAMIDEは別会場。展示会場を確認する。"
         ],
         "zh": [
-          "留意瓦屋顶、鞋柜等旧浴场建筑细节",
-          "确认展览日期，换展期间闭馆",
-          "可结合谷中灵园、上野樱木周边散步"
+          "从日暮里站南口经谷中灵园林荫道步行约6分钟；根津站1号出口约10分钟。",
+          "仅展期开放，出发前确认展览安排和参观条件。",
+          "谷中SCAI THE BATHHOUSE与六本木SCAI PIRAMIDE为不同展馆，注意确认地点。"
         ],
         "en": [
-          "Look for the old bathhouse roof and shoe lockers",
-          "Check exhibition dates; closed between shows",
-          "Combine with a walk around Yanaka Cemetery and Ueno Sakuragi"
+          "About 6 minutes from Nippori South Exit via the avenue through Yanaka Cemetery; about 10 minutes from Nezu Exit 1.",
+          "Open only during exhibitions; check the upcoming show and visiting conditions before going.",
+          "SCAI THE BATHHOUSE in Yanaka and SCAI PIRAMIDE in Roppongi are separate venues; check the location."
         ],
         "ko": [
-          "기와지붕과 신발장 등 옛 목욕탕의 흔적을 살펴보기",
-          "전시 일정 확인 (전시 교체 기간 휴관)",
-          "야나카 묘지·우에노 사쿠라기 주변 산책과 함께 방문"
+          "닛포리역 남쪽 출구에서 야나카 묘지 가로수길을 지나 도보 약 6분, 네즈역 1번 출구에서 약 10분.",
+          "전시 기간에만 개관하므로 다음 전시 일정과 관람 조건을 확인한다.",
+          "야나카 SCAI THE BATHHOUSE와 롯폰기 SCAI PIRAMIDE는 별도 전시장이므로 장소를 확인한다."
         ]
       },
-      "address": "東京都台東区谷中6-1-23 柏湯跡"
+      "address": "東京都台東区谷中6-1-23 柏湯跡",
+      "imageSource": "Photo by Norihiro Ueno. Courtesy of SCAI THE BATHHOUSE",
+      "highlights": [
+        {
+          "name": "柏湯の建築",
+          "name_i18n": {
+            "ja": "柏湯の建築",
+            "zh": "柏汤旧建筑",
+            "en": "Historic Kashiwayu bathhouse",
+            "ko": "가시와유 옛 건물"
+          },
+          "desc": "1951年再建の建物。瓦屋根や青いタイル、入口の下足箱に旧銭湯の面影が残る。",
+          "desc_i18n": {
+            "ja": "1951年再建の建物。瓦屋根や青いタイル、入口の下足箱に旧銭湯の面影が残る。",
+            "zh": "1951年重建的建筑，瓦屋顶、蓝色瓷砖及入口鞋柜保留了旧浴场的特色。",
+            "en": "The 1951 building retains the tiled roof, blue tiles and shoe lockers recalling its bathhouse days.",
+            "ko": "1951년 재건된 건물로 기와지붕, 푸른 타일과 입구 신발장에 옛 목욕탕의 흔적이 남아 있다."
+          },
+          "sourceUrl": "https://artplaza.geidai.ac.jp/sights/11101/",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-21"
+        },
+        {
+          "name": "ホワイトキューブ",
+          "name_i18n": {
+            "ja": "ホワイトキューブ",
+            "zh": "白色展厅",
+            "en": "White-cube gallery",
+            "ko": "화이트 큐브 전시실"
+          },
+          "desc": "旧浴場を白壁の展示空間に改装。高い天井と自然光が作品を引き立てる。",
+          "desc_i18n": {
+            "ja": "旧浴場を白壁の展示空間に改装。高い天井と自然光が作品を引き立てる。",
+            "zh": "旧浴场改造成白墙展厅，高天花板及自然光衬托作品。",
+            "en": "The former bathing room became a white-walled gallery with a high ceiling and daylight.",
+            "ko": "옛 목욕 공간을 흰 벽의 전시장으로 개조했으며 높은 천장과 자연광이 작품을 돋보이게 한다."
+          },
+          "sourceUrl": "https://www.scaithebathhouse.com/ja/gallery/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-21"
+        },
+        {
+          "name": "現代美術の企画展",
+          "name_i18n": {
+            "ja": "現代美術の企画展",
+            "zh": "当代艺术专题展",
+            "en": "Contemporary art exhibitions",
+            "ko": "현대미술 기획전"
+          },
+          "desc": "李禹煥、名和晃平など国内外の作家を紹介。展示内容は会期ごとに変わる。",
+          "desc_i18n": {
+            "ja": "李禹煥、名和晃平など国内外の作家を紹介。展示内容は会期ごとに変わる。",
+            "zh": "介绍李禹焕、名和晃平等国内外艺术家，展览内容随展期变化。",
+            "en": "The gallery presents artists including Lee Ufan and Kohei Nawa; exhibitions change from show to show.",
+            "ko": "이우환, 나와 코헤이 등 국내외 작가를 소개하며 전시 내용은 회기마다 바뀐다."
+          },
+          "sourceUrl": "https://www.scaithebathhouse.com/ja/gallery/",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-21"
+        },
+        {
+          "name": "銭湯から文化空間へ",
+          "name_i18n": {
+            "ja": "銭湯から文化空間へ",
+            "zh": "从公共浴场到文化空间",
+            "en": "From bathhouse to cultural space",
+            "ko": "목욕탕에서 문화 공간으로"
+          },
+          "desc": "1993年に閉業後の柏湯で演劇が上演され、地域交流を文化に継承する構想から画廊が生まれた。",
+          "desc_i18n": {
+            "ja": "1993年に閉業後の柏湯で演劇が上演され、地域交流を文化に継承する構想から画廊が生まれた。",
+            "zh": "1993年旧柏汤举办戏剧演出，延续社区交流功能的构想推动了画廊诞生。",
+            "en": "A theatre performance in the former bathhouse in 1993 helped inspire its conversion into a cultural space.",
+            "ko": "1993년 폐업한 가시와유에서 연극이 공연되었고 지역 교류 기능을 문화로 잇는 구상에서 갤러리가 탄생했다."
+          },
+          "sourceUrl": "https://www.culture.city.taito.lg.jp/bunkatanbou/customs/sento/japanese/page_03.html",
+          "sourceType": "official",
+          "verifiedAt": "2026-12-21"
+        }
+      ]
     },
     {
       "name": "MOKUBAZA（モクバザ）",
