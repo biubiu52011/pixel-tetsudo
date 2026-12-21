@@ -74,15 +74,22 @@
     var status = delayInfo && delayInfo.status ? delayInfo.status : "loading";
     var interval = delayInfo.interval || "";
     var impacts = Array.isArray(delayInfo.impacts) ? delayInfo.impacts : [];
-    var scopeSummary = _scopeSummary(interval, impacts);
+    // Historical/forecast impacts remain in the evidence and original
+    // report; only current impacts describe a live disruption heading.
+    var currentImpacts = impacts.filter(function(item){return item && (!item.phase || item.phase === "current");});
+    var liveStatus = status === "delayed" || status === "suspended";
+    var hasPhases = impacts.some(function(item){return item && !!item.phase;});
+    var relevantImpacts = liveStatus ? currentImpacts : status === "notice" ?
+      impacts.filter(function(item){return item && (!item.phase || item.phase === "current" || item.phase === "planned");}) : impacts;
+    var scopeSummary = _scopeSummary(interval, relevantImpacts);
     var cause = delayInfo.cause || "";
     // The status-line annotation describes the current operational effect.
     // A through-service suspension is not a suspension of this line itself,
     // so show "through service suspended" in the heading and keep the causal
     // text for the detailed official message below.
     var annotation = cause;
-    var isThroughSuspension = delayInfo.effect === "through_suspension" ||
-      impacts.some(function(item) { return item && item.effect === "through_suspension"; });
+    var isThroughSuspension = (!hasPhases && delayInfo.effect === "through_suspension") ||
+      currentImpacts.some(function(item) { return item && item.effect === "through_suspension"; });
     if (isThroughSuspension && _impactLabels().effect.through_suspension) {
       annotation = _impactLabels().effect.through_suspension;
     }
@@ -108,12 +115,13 @@
     }
     // A few cancelled trains do not amount to a service suspension.
     // Spell out both effects when the official text reports delays + cancellations.
-    var hasPartialCancellation = delayInfo.effect === "partial_cancellation" ||
-      impacts.some(function(item) { return item && item.effect === "partial_cancellation"; });
+    var hasPartialCancellation = (!hasPhases && delayInfo.effect === "partial_cancellation") ||
+      currentImpacts.some(function(item) { return item && item.effect === "partial_cancellation"; });
     if (status === "delayed" && hasPartialCancellation) {
       var cancellationLabel = _impactLabels().effect.partial_cancellation;
-      var hasDelay = /遅れ|遅延|ダイヤ(?:が|は)?乱れ/.test(delayInfo.detail || "") ||
-        impacts.some(function(item) { return item && item.effect === "delay"; });
+      var hasDelay = typeof delayInfo.currentDelayReported === "boolean" ? delayInfo.currentDelayReported :
+        /遅れ|遅延|ダイヤ(?:が|は)?乱れ/.test(delayInfo.detail || "");
+      hasDelay = hasDelay || currentImpacts.some(function(item) { return item && item.effect === "delay"; });
       statusText = hasDelay ? statusText + "・" + cancellationLabel : cancellationLabel;
     }
     // 标题。
@@ -714,3 +722,4 @@
   }
   init();
 })();
+

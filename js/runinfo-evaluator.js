@@ -83,12 +83,12 @@
   // Source text is an event timeline, not an unordered keyword bag.
   // Only currently active clauses may promote the live line-level status.
   function analyzeOperationalText(raw) {
-    var text=textOf(raw).trim(), events=[], evidence=[], threshold=null;
+    var text=textOf(raw).trim(), events=[], evidence=[], threshold=null, plannedTexts=[], currentTexts=[];
     if(!text)return {status:"unknown",events:events,evidence:evidence,delayUpperBoundMinutes:null};
     var th=text.match(/([０-９0-9]{1,3})\s*分以上(?:の)?(?:遅延|遅れ)[^。\n]{0,45}(?:ありません|ございません|なし)/);
     if(th){threshold=Number(th[1].replace(/[０-９]/g,function(c){return String(c.charCodeAt(0)-0xff10);}));
       evidence.push({type:"DELAY_THRESHOLD_NEGATIVE",minutes:threshold});}
-    var sentences=text.replace(/が[、，]/g,"。\n").replace(/(再開し)[、，](?=\s*(?:現在|ただいま|一部))/g,"$1。\n").split(/[。\n；;]/).map(function(x){return x.trim();}).filter(Boolean);
+    var sentences=text.replace(/が[、，]/g,"。\n").replace(/(再開し)[、，]?(?=\s*(?:現在|ただいま|一部|遅れ|遅延|運休))/g,"$1。\n").replace(/((?:遅れ|遅延|運休)が(?:出て|でて|発生して)おり|(?:遅れ|遅延|運休)が(?:出て|でて|発生して)います|運転を見合わせています)[、，](?=\s*(?:今後|明日|引き続き|また|さらに|この先))/g,"$1。\n").split(/[。\n；;]/).map(function(x){return x.trim();}).filter(Boolean);
     function parseScope(sentence){
       var ranges=[], re=/([\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}A-Za-z0-9々ヶー]{1,14})(?:駅)?\s*[〜～－−-]\s*([\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}A-Za-z0-9々ヶー]{1,14})駅(?:間)?/gu;
       var m;
@@ -130,7 +130,10 @@
         /[０-９0-9]{1,2}月[０-９0-9]{1,2}日から/.test(s);
       var explicitlyActive=/(?:現在|ただいま|見合わせています|見合わせております|遅れが出ています|遅れがでています|運休しています|運休が出ています|運休がでています|発生しています)/.test(s);
       var futureDate=hasFutureScheduledDate(s)&&!explicitlyActive;
-      var forecast=/(?:可能性があります|可能性がある|可能性がございます)/.test(s)&&!explicitlyActive;
+      // A conditional predicate is not an observation. 「現在」 can
+      // introduce a forecast, not just an active disruption.
+      var forecast=/(?:可能性が(?:あります|ある|ございます|あり)|場合が(?:あります|ある|ございます|あり)|(?:おそれ|恐れ)が(?:あります|ある|ございます|あり)|かもしれません)/.test(s)&&
+        !/(?:遅れ|遅延|運休)が(?:出て|でて|発生して)(?:います|おります|おり)|運転を見合わせ(?:ています|ております)/.test(s);
       var maintenanceNotice=/(?:設備メンテナンス|保守工事|昼間集中工事)/.test(s)&&
         /(?:日中時間帯|[０-９0-9]{1,2}月[０-９0-9]{1,2}日)/.test(s)&&
         !explicitlyActive&&!/(?:本日|今日)/.test(s);
@@ -150,13 +153,15 @@
       if(negative)return {phase:"current",effect:normal?"normal":"negative"};
       var effect=(suspended&&!through&&!/(?:一部(?:の)?(?:列車|電車))[^。]{0,45}見合わせ/.test(s))?"suspension":
         partial?"partial_cancellation":delayed?"delay":reduction||change?"service_change":through?"through_suspension":normal?"normal":null;
-      if(!effect&&planned&&/(?:運休|見合わせ|工事|減便|運行変更)/.test(s))effect=/(?:運休|見合わせ)/.test(s)?"partial_cancellation":"service_change";
+      if(!effect&&(planned||/(?:列車時刻を変更して運転|全列車[^。]{0,30}駅を通過)/.test(s))&&/(?:運休|見合わせ|工事|減便|運行変更|列車時刻を変更|駅を通過)/.test(s)){effect=/(?:運休|見合わせ)/.test(s)?"partial_cancellation":"service_change";planned=true;}
       return {phase:planned?"planned":"current",effect:effect};
     }
     var precedingImpactRange=null;
     sentences.forEach(function(s){
       var p=typeOf(s);if(p.phase==="policy"){evidence.push({type:"PUBLICATION_POLICY"});return;}
       if(!p.effect)return;
+      if(p.phase==="planned")plannedTexts.push(s);
+      if(p.phase==="current"&&p.effect!=="negative"&&p.effect!=="normal")currentTexts.push(s);
       var scopes=parseScope(s),impact=scopes.filter(function(x){return !x.incident;}),incident=scopes.filter(function(x){return x.incident;});
       var wholeDirection=/上下線|上下両線/.test(s)?"both":/内回り/.test(s)?"inner":/外回り/.test(s)?"outer":/上り線|上り列車/.test(s)?"up":/下り線|下り列車/.test(s)?"down":null;
       var directionContinuation=/^(?:上下線|上下両線|上り線|上り列車|下り線|下り列車|内回り|外回り)(?:では|は|で)/.test(s);
@@ -184,7 +189,7 @@
       status="normal";
       evidence.push({type:"OFFICIAL_DELAY_THRESHOLD_CLEAR",minutes:threshold});
     }
-    return {status:status,events:events,evidence:evidence,delayUpperBoundMinutes:threshold};
+    return {status:status,events:events,evidence:evidence,delayUpperBoundMinutes:threshold,plannedTexts:plannedTexts,currentTexts:currentTexts};
   }
 
   function evaluateText(text) {
@@ -227,9 +232,11 @@
     var places=uniq(candidates.map(function(e){return e.interval;}).filter(Boolean));
     var chosen=candidates[0];
     interval=interval||places.join("、")||null;
+    var observedText=text;
+    (analysis.plannedTexts||[]).forEach(function(s){observedText=observedText.replace(s,"");});
     var delayMatches=[],delayRe=/(?:約|およそ)?\s*[０-９0-9]{1,3}\s*(?:分間|分|min)(?!頃|後|以)/gi,delayMatch;
-    while((delayMatch=delayRe.exec(text))){
-      var beforeDelay=text.slice(Math.max(0,delayMatch.index-4),delayMatch.index);
+    while((delayMatch=delayRe.exec(observedText))){
+      var beforeDelay=observedText.slice(Math.max(0,delayMatch.index-4),delayMatch.index);
       if(/[０-９0-9]{1,2}\s*時\s*$/.test(beforeDelay))continue;
       delayMatches.push(delayMatch[0]);
     }
@@ -254,6 +261,7 @@
       }),events:events,incidentLocation:uniq(events.map(function(e){return e.incidentLocation;}).filter(Boolean)).join("、")||null,
       cause:normalizeCause(input.cause)||extractCauseFromText(text),resume:resume,
       detail:text||null,textDelayMinutes:textDelayMinutes,
+      currentDelayReported:(analysis.currentTexts||[]).some(function(s){return /遅れ|遅延|ダイヤ(?:が|は|の)?乱れ/.test(s);}),
       serviceLevel:service?{minPercent:n(service[1])*10,maxPercent:n(service[2]||service[1])*10}:null
     };
   }
@@ -285,13 +293,16 @@
     var s = textOf(input.text || input.statusText || "");
     var construction = /集中工事|計画工事|線路工事|設備工事|保守工事|工事に伴う/.test(s);
     var recovery = /復旧工事|災害復旧|土砂崩れ|土砂流入|斜面崩壊|崩落|被災/.test(s);
-    var planned = /予定|実施します|実施予定|運休します|運休予定|運転計画|(?:来週|明日|翌日|週末)|(?:[０-９0-9]{1,2}月[０-９0-9]{1,2}日)/.test(s);
+    var planned = /(?:可能性|場合|おそれ|恐れ)が(?:あり|ある|ございます)|かもしれません|予定|実施します|実施予定|運休します|運休予定|運転計画|(?:来週|明日|翌日|週末)|(?:[０-９0-9]{1,2}月[０-９0-9]{1,2}日)/.test(s);
     var active = /現在|運休しています|運転を見合わせています|運転見合わせ中|運転を中止しています|当面の間|復旧まで/.test(s);
     var resumed = /運転を再開しました|運転再開済み|平常運転に戻りました/.test(s);
     var subject = recovery ? "disaster_recovery" : construction ? "construction" :
-      /台風|大雨|大雪|地震|強風/.test(s) ? "weather" :
+      /台風|大雨|大雪|降雪|地震|強風/.test(s) ? "weather" :
       /振替輸送|代行バス|バス代行/.test(s) ? "replacement_transport" : "general";
-    var phase = resumed ? "ended_claim" : active ? "active_claim" :
+    var events = analyzeOperationalText(s).events;
+    var onlyPlanned = events.some(function(e){return e.phase==="planned";}) &&
+      !events.some(function(e){return e.phase==="current";});
+    var phase = onlyPlanned ? "planned" : resumed ? "ended_claim" : active ? "active_claim" :
       planned ? "planned" : "undetermined";
     return { subject: subject, phase: phase, currentStatusVerified: false };
   }
@@ -303,6 +314,7 @@
     if (result.messageKind !== "realtime") return null;
     if (result.status === "normal") return "○";
     if (result.status === "info") return "!";
+    if (result.status === "notice" && (result.events || []).some(function(e){return e.phase==="planned";}) && !(result.events || []).some(function(e){return e.phase==="current";})) return "!";
     if (result.status === "delayed" || result.status === "notice") return "△";
     return null;
   }
@@ -327,7 +339,8 @@
         if (structured !== "suspended") structured = "delayed";
         evidence.push({ type: "STRUCTURED_DELAY", minutes: n });
       }
-    } else if (input.delay === true) {
+    }
+    if (delayMinutes == null && input.delay === true) {
       if (structured !== "suspended") structured = "delayed";
       evidence.push({ type: "STRUCTURED_DELAY" });
     }
@@ -375,7 +388,7 @@
       (metadata.events||[]).some(function(e){return e.phase==="planned";});
     if(plannedOnly&&structured&&
         input.suspension!==true&&!input.signalStatus){
-      structured="notice";
+      structured=delayMinutes!=null||input.delay===true?"delayed":"notice";
       evidence.push({type:"OFFICIAL_PLANNED_NOTICE_NOT_LIVE_DISRUPTION"});
     }
     var resolvedStatus=structured||te.status||"unknown";
@@ -389,6 +402,7 @@
       interval: metadata.interval,
       direction: metadata.direction,
       effect: metadata.effect,
+      currentDelayReported: metadata.currentDelayReported || delayMinutes!=null || input.delay===true,
       impacts: metadata.impacts,
       events: metadata.events,
       incidentLocation: metadata.incidentLocation,
@@ -418,5 +432,5 @@
     return { cleanText: clean, links: links };
   }
 
-  return { extractLinks: extractLinks, version: "1.5.5", classifyNotice: classifyNotice, evaluate: evaluate, evaluateText: evaluateText, extractMetadata: extractMetadata, normalizeStructuredStatus: normalizeStructuredStatus, normalizeMessageKind: normalizeMessageKind, inferMessageKind: inferMessageKind, statusSymbol: statusSymbol };
+  return { extractLinks: extractLinks, version: "1.5.6", classifyNotice: classifyNotice, evaluate: evaluate, evaluateText: evaluateText, extractMetadata: extractMetadata, normalizeStructuredStatus: normalizeStructuredStatus, normalizeMessageKind: normalizeMessageKind, inferMessageKind: inferMessageKind, statusSymbol: statusSymbol };
 });

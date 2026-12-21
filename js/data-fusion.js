@@ -935,7 +935,8 @@
         var body=recordText(rec);
         if(body)allDetails.push(body);
         allOfficialParts=allOfficialParts.concat(officialDetailParts(rec));
-        if(e.interval)allRanges.push(e.interval);
+        if(e.interval && (result.status!=="delayed"&&result.status!=="suspended" || e.status==="delayed"||e.status==="suspended"))allRanges.push(e.interval);
+        if(e.currentDelayReported)result.currentDelayReported=true;
       });
       result.impacts=allImpacts.filter(function(item,index,rows){
         return rows.findIndex(function(other){
@@ -952,7 +953,11 @@
       // A single official status describes the aggregate only when there
       // are no competing records. Keep existing severity/threshold logic.
       var officialStatus=primary.rec["odpt:trainInformationStatus"];
-      if(evaluated.length===1 && officialStatus && typeof officialStatus==="object")
+      var normalizedOfficialStatus=window.RunInfoEvaluator.normalizeStructuredStatus(officialStatus);
+      // Do not reintroduce an operational heading that the evaluator refined
+      // (e.g. an upstream Delay label on a forecast-only notice).
+      if(evaluated.length===1 && officialStatus && typeof officialStatus==="object" &&
+        (!normalizedOfficialStatus||normalizedOfficialStatus===result.status))
         result.officialStatusTranslations=officialStatus;
       result.recordsCount=evaluated.length;
       result.sourceUpdatedAt=allTimes.length?allTimes.sort(function(a,b){return Date.parse(b)-Date.parse(a);})[0]:null;

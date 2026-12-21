@@ -256,4 +256,76 @@ check("outage continuing until a future date is still current",()=>{
   assert.equal(parse("本日終日運転を見合わせます。").status,"suspended");
   assert.equal(parse("現在、運転を見合わせています。明日の運転再開を見込んでいます。").status,"suspended");
 });
+check("东武降雪预警快照不能标为实时延误",()=>{
+  const body="12月20日～21日にかけて降雪予報が出ています。 降雪のため列車に遅れや見合わせが発生する場合があります。運行情報にご注意ください。 また、目的地まで通常より大幅に時間を要する場合がありますので、時間に余裕をもってお出掛けください。";
+  for(const status of [undefined,"Delay","Suspension",{ja:"遅延",en:"Delay"}]){
+    const r=parse(body,{structuredStatus:status});
+    assert.equal(r.status,"notice");assert.equal(r.symbol,"!");
+    assert.equal(r.maxDelay,null);
+    assert.ok(r.events.length&&r.events.every(e=>e.phase==="planned"));
+  }
+  const notice=ev.classifyNotice({text:body});
+  assert.equal(notice.subject,"weather");assert.equal(notice.phase,"planned");
+});
+check("预警条件谓语不因当前时间、今日或终日而成为事实",()=>{
+  for(const body of [
+    "現在、列車に遅れが発生する場合があります。",
+    "本日、運転を見合わせる場合がございます。",
+    "終日、列車に運休が発生するおそれがあります。",
+    "列車に遅延が生じる恐れがあり、ご注意ください。",
+    "列車に遅れが発生するかもしれません。"
+  ]) assert.equal(parse(body,{structuredStatus:"Delay"}).status,"notice",body);
+  assert.equal(parse("5分以上の遅れが発生した場合には運行情報をお知らせします。").status,"unknown");
+});
+check("真实延误或停运不被同一公告中的条件性预警覆盖",()=>{
+  for(const body of [
+    "現在、一部列車に遅れが出ています。今後、運休が発生する場合があります。",
+    "列車に遅れが出ており、今後運休が発生する場合があります。"
+  ]){
+    const r=parse(body);
+    assert.equal(r.status,"delayed");assert.ok(r.currentDelayReported);
+    assert.ok(r.events.some(e=>e.phase==="planned"));
+    assert.ok(r.events.some(e=>e.phase==="current"&&e.effect==="delay"));
+  }
+  assert.equal(parse("現在、運転を見合わせています。今後も遅れが出る場合があります。").status,"suspended");
+  const r=parse("一部列車が運休しています。今後３０分の遅れが発生する場合があります。");
+  assert.equal(r.status,"delayed");assert.equal(r.maxDelay,null);assert.equal(r.currentDelayReported,false);
+});
+check("独立的实际延误分钟、信号和停运布尔值仍拥有权威",()=>{
+  const body="列車に遅れが発生する場合があります。";
+  assert.equal(parse(body,{delay:true}).status,"delayed");
+  assert.equal(parse(body,{delay:true,delayMinutes:0}).status,"delayed");
+  const measured=parse(body,{delayMinutes:8,structuredStatus:"Suspension"});
+  assert.equal(measured.status,"delayed");assert.equal(measured.maxDelay,8);
+  assert.equal(parse(body,{suspension:true}).status,"suspended");
+  assert.equal(parse(body,{signalStatus:"normal"}).status,"normal");
+});
+check("吾妻线复驶后仍有延误，原阶段不等于当前停运",()=>{
+  const r=parse("吾妻線は、岩島〜矢倉駅間での倒竹の影響で、長野原草津口〜中之条駅間の上下線で運転を見合わせていましたが、１０時０２分頃に運転を再開し遅れがでています。");
+  assert.equal(r.status,"delayed");
+  for(const [phase,effect] of [["historical","suspension"],["resolved","resumed"],["current","delay"]])
+    assert.ok(r.events.some(e=>e.phase===phase&&e.effect===effect));
+});
+check("冬季时刻变更与不停站不是本线实时停运",()=>{
+  for(const body of [
+    "奥羽本線は、冬期間の安定的な列車運行を確保するため、２０２７年１月４日（月）から２月２８日（日）まで新庄駅発１９時１７分（真室川行き）の列車時刻を変更して運転します。",
+    "奥羽本線（山形線）は、大雪対策のため、２０２６年１２月１日（火）〜２０２７年３月２６日（金）、全列車が板谷駅を通過します。"
+  ]){
+    const r=parse(body);assert.equal(r.status,"notice");assert.equal(r.symbol,"!");
+    assert.ok(r.events.some(e=>e.phase==="planned"&&e.effect==="service_change"));
+  }
+});
+check("融合层不得用原始官方延误标题覆盖预警分类",()=>{
+  const line={id:"Ginza",name:"銀座線",operator:"TokyoMetro",stations:[]};
+  w.DataLayer={getLine:()=>line,getAllLines:()=>({Ginza:line})};
+  w.ODPTClient.supports=(op,type)=>op==="TokyoMetro"&&type==="trainInformation";
+  const forecast=rec("snow","Ginza",{ja:"遅延",en:"Delay"},{"odpt:trainInformationText":{ja:"降雪のため列車に遅れが発生する場合があります。",en:"Delays may occur due to snow."}});
+  const actual=rec("actual","Ginza",{ja:"遅延",en:"Delay"},{"odpt:trainInformationText":{ja:"遅れが出ています。",en:"Trains are delayed."}});
+  const fused=rows=>{f.updateOdptData({TokyoMetro:rows});return f.fuseAll().lines.Ginza.delayInfo;};
+  let r=fused([forecast]);assert.equal(r.status,"notice");assert.equal(r.officialStatusTranslations,undefined);
+  assert.ok(r.detail.includes("場合があります"));assert.equal(r.symbol,"!");
+  r=fused([actual]);assert.equal(r.status,"delayed");assert.equal(r.officialStatusTranslations.en,"Delay");
+  r=fused([forecast,actual]);assert.equal(r.status,"delayed");assert.equal(r.recordsCount,2);
+  assert.ok(r.events.some(e=>e.phase==="planned"));assert.ok(r.events.some(e=>e.phase==="current"));
+});
 console.log("PASS",n,"offline runinfo regression checks");
