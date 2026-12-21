@@ -73,9 +73,17 @@ test('括号范围与费用补充说明：68项四语迁移及三类型真实控
     assert.deepEqual(spot.hours_i18n,review.after.hours_i18n);
     newText=review.after.hours_i18n[lang];
    }
+   const sambaFeeReview=candidate.name==='浅草サンバカーニバル パレードコンテスト'&&field==='fee';
+   if(sambaFeeReview){
+    const review=JSON.parse(read('data/audits/tourism-asakusa-samba-review-20261221.json'));
+    assert.equal(review.before.fee_i18n[lang],newText);
+    assert.equal(source[lang].replace(/\s*[（(]/,'\n').replace(/[）)]$/,''),newText);
+    assert.deepEqual(spot.fee_i18n,review.after.fee_i18n);
+    newText=review.after.fee_i18n[lang];
+   }
    assert.equal(spot[field+'_i18n'][lang],newText,spot.name+' '+lang);
    assert.equal(spot[field],spot[field+'_i18n'].ja,spot.name);
-   if(proposal.kind==='feeSupplement'){
+   if(proposal.kind==='feeSupplement'&&!sambaFeeReview){
     // 拆分须逐字保留主值及括号内容；不允许额外删除或替换收费条件。
     assert.equal(source[lang].replace(/\s*[（(]/,'\n').replace(/[）)]$/,''),newText,spot.name+' '+lang);
    }

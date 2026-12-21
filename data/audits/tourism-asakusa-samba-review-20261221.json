@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-21",
+  "base": "05da2a356cf991a0301d60b4ec3ea344cdf77af4",
+  "name": "浅草サンバカーニバル パレードコンテスト",
+  "sources": [
+    "https://www.asakusa-samba.org/",
+    "https://www.asakusa-samba.org/2026/10/27/thedateof42nd/",
+    "https://www.asakusa-samba.org/eventoverview/",
+    "https://www.city.taito.lg.jp/event/kanko/asakusa-sanba.html",
+    "https://e-asakusa.jp/event/110786",
+    "https://www.asakusa-samba.org/2026/08/",
+    "https://www.asakusa-samba.org/2026/08/29/本日の来場者数-2/",
+    "https://www.asakusa-samba.org/2025/08/30/本日の来場者数/",
+    "https://www.asakusa-samba.org/2024/09/15/__trashed/",
+    "https://commons.wikimedia.org/wiki/File:Asakusa-Samba-Carnival-parade.jpg",
+    "https://mapfan.com/spots/SC5Y4%2CJ%2C7T"
+  ],
+  "coordinateEvidence": {
+    "representative": [
+      35.710808,
+      139.7962
+    ],
+    "photoCameraLocation": [
+      35.710808,
+      139.7962
+    ],
+    "note": "2010年原图 Commons 公开拍摄点，雷门前历史观览点而非2027指定入口、观览席或整个巡游路线。台东区公布2026年马道通～雷门通；2027路线详细未公布，不制造线路几何。旧坐标在雷门以西街区。"
+  },
+  "before": {
+    "name": "浅草サンバカーニバル パレードコンテスト",
+    "image": "../images/観光地/浅草サンバカーニバル パレードコンテスト.jpg",
+    "imageSource": "Wikimedia Commons (File:Asakusa-Samba-Carnival-parade.jpg)",
+    "coord": [
+      35.7112,
+      139.795
+    ],
+    "dist": "銀座線「浅草駅」徒歩3分",
+    "desc": "北半球最大級のサンバカーニバル。約5,000人の踊り手が浅草の目抜き通りを練り歩く夏の風物詩。",
+    "tags": [
+      "all",
+      "seasonal",
+      "event"
+    ],
+    "bestTime": "9月下旬（2027年）",
+    "fee": "無料\n有料観覧席あり",
+    "tips": [
+      "東京メトロ銀座線「浅草駅」から徒歩3分",
+      "パレードは馬道通り～雷門通り",
+      "沿道は混雑するため早めの場所取りを"
+    ],
+    "name_i18n": {
+      "ja": "浅草サンバカーニバル パレードコンテスト",
+      "zh": "浅草森巴嘉年华游行大赛",
+      "en": "Asakusa Samba Carnival Parade Contest",
+      "ko": "아사쿠사 삼바 카니발 퍼레이드 콘테스트"
+    },
+    "desc_i18n": {
+      "ja": "北半球最大級のサンバカーニバル。約5,000人の踊り手が浅草の目抜き通りを練り歩く夏の風物詩。",
+      "zh": "北半球最大规模的森巴嘉年华。约5,000名舞者在浅草的主要街道上尽情舞动，是东京夏日的风景线。",
+      "en": "The largest samba carnival in the Northern Hemisphere. About 5,000 dancers parade through Asakusa's main streets.",
+      "ko": "북반구 최대 규모의 삼바 카니발. 약 5,000명의 무용수가 아사쿠사 중심가를 행진하는 여름 풍경."
+    },
+    "fee_i18n": {
+      "ja": "無料\n有料観覧席あり",
+      "zh": "免费\n另有付费观览席",
+      "en": "Free\npaid viewing seats available",
+      "ko": "무료\n유료 관람석 있음"
+    },
+    "bestTime_i18n": {
+      "ja": "9月下旬（2027年）",
+      "zh": "9月下旬（2027年）",
+      "en": "Late September (2027)",
+      "ko": "9월 하순(2027년)"
+    },
+    "tips_i18n": {
+      "ja": [
+        "東京メトロ銀座線「浅草駅」から徒歩3分",
+        "パレードは馬道通り～雷門通り",
+        "沿道は混雑するため早めの場所取りを"
+      ],
+      "zh": [
+        "从东京地铁银座线「浅草站」步行3分钟",
+        "游行路线为马道通～雷门通",
+        "沿途拥挤，建议提早占位"
+      ],
+      "en": [
+        "3-min walk from Asakusa Sta (Ginza Line)",
+        "Parade runs from Umamichi-dori to Kaminarimon-dori",
+        "Streets get crowded—claim a spot early"
+      ],
+      "ko": [
+        "도쿄메트로 긴자선 아사쿠사역에서 도보 3분",
+        "퍼레이드는 우마미치도리~카미나리몬도리",
+        "길가가 혼잡하니 일찍 자리 잡기"
+      ]
+    },
+    "address": "東京都台東区浅草（馬道通り～雷門通り）",
+    "pastEditions": [
+      {
+        "num": 41,
+        "date": "2026-08-29",
+        "note": {
+          "ja": "13:00～（小雨決行） · 約5,000人が参加",
+          "zh": "13:00起（小雨照常举行） · 约5,000人参加",
+          "en": "From 13:00 (held in light rain) · Approx. 5,000 participants",
+          "ko": "13:00~ (약한 비에도 진행) · 약 5,000명 참가"
+        },
+        "status": "held"
+      }
+    ],
+    "nextDate": {
+      "ja": "2027年9月25日",
+      "zh": "2027年9月25日",
+      "en": "September 25, 2027",
+      "ko": "2027년 9월 25일"
+    }
+  },
+  "after": {
+    "name": "浅草サンバカーニバル パレードコンテスト",
+    "image": "../images/観光地/浅草サンバカーニバル パレードコンテスト.jpg",
+    "imageSource": "Kounosu1, CC BY-SA 4.0; Wikimedia Commons 1280px thumbnail of https://commons.wikimedia.org/wiki/File:Asakusa-Samba-Carnival-parade.jpg ; https://creativecommons.org/licenses/by-sa/4.0/; 2010-08-28",
+    "coord": [
+      35.710808,
+      139.7962
+    ],
+    "dist": "東京メトロ銀座線・都営浅草線・東武線「浅草駅」周辺",
+    "desc": "1981年に始まった浅草のサンバカーニバル。ブラジル・リオデジャネイロのカーニバルを手本に、各チームがテーマに沿った衣装や踊り、バテリア隊の打楽器演奏、歌、華やかな山車（アレゴリア）で競い合う。\n\n2024年には5年ぶりに本格開催が復活。2026年の第41回は馬道通りから雷門通りにかけて開催され、約46万人が来場した。地元団体の参加する部門やS1・S2リーグなどが浅草の街を彩る。\n\n第42回は2027年9月25日（土）に開催決定。時間、コース詳細、観覧方法及び個人協賛席については今後の公式発表を確認したい。",
+    "tags": [
+      "all",
+      "seasonal",
+      "event"
+    ],
+    "bestTime": "9月25日（2027年）",
+    "fee": "2027年の詳細未発表\n前回は沿道無料・個人協賛席あり",
+    "tips": [
+      "浅草駅周辺からアクセス。地図は雷門前の過去の観覧地点を示し、2027年の指定観覧場所や入口ではない。",
+      "前回は馬道通りから雷門通り。沿道は指定エリアで立ち見し、通路を塞がず係員の案内に従う。",
+      "前回は自撮り棒・ドローン・椅子の持込等が禁止。2027年の規則・交通規制を確認する。",
+      "暑さ対策と水分補給を心がけ、荒天や混雑時は開催情報を確認する。"
+    ],
+    "name_i18n": {
+      "ja": "浅草サンバカーニバル パレードコンテスト",
+      "zh": "浅草森巴嘉年华游行大赛",
+      "en": "Asakusa Samba Carnival Parade Contest",
+      "ko": "아사쿠사 삼바 카니발 퍼레이드 콘테스트"
+    },
+    "desc_i18n": {
+      "ja": "1981年に始まった浅草のサンバカーニバル。ブラジル・リオデジャネイロのカーニバルを手本に、各チームがテーマに沿った衣装や踊り、バテリア隊の打楽器演奏、歌、華やかな山車（アレゴリア）で競い合う。\n\n2024年には5年ぶりに本格開催が復活。2026年の第41回は馬道通りから雷門通りにかけて開催され、約46万人が来場した。地元団体の参加する部門やS1・S2リーグなどが浅草の街を彩る。\n\n第42回は2027年9月25日（土）に開催決定。時間、コース詳細、観覧方法及び個人協賛席については今後の公式発表を確認したい。",
+      "zh": "浅草森巴嘉年华始于1981年，以巴西里约热内卢嘉年华为灵感，各参赛队围绕主题设计服饰、舞蹈，结合打击乐队（Bateria）、歌声和华丽花车（Alegoria）展开竞赛。\n\n2024年时隔五年恢复完整规模举办。2026年第41届在马道通至雷门通举行，约46万人到场。当地团体参与的类别以及S1、S2联赛等共同为浅草街道带来热闹的节庆气氛。\n\n第42届确定于2027年9月25日（星期六）举办，具体时间、路线、观览方法及个人赞助席安排等待主办方进一步公布。",
+      "en": "Founded in 1981, Asakusa’s samba carnival takes inspiration from Rio de Janeiro. Competing teams present themed costumes, choreography, bateria percussion, songs and elaborate allegorical floats (alegorias).\n\nThe full-scale event returned in 2024 after five years. The 41st edition in 2026 took place along Umamichi-dori and Kaminarimon-dori, drawing about 460,000 visitors. Local groups and S1 and S2 league teams bring samba to the streets of Asakusa.\n\nThe 42nd edition is confirmed for Saturday, September 25, 2027. The hours, detailed route, viewing arrangements and individual sponsorship seats await further announcements.",
+      "ko": "1981년에 시작된 아사쿠사 삼바 카니발은 브라질 리우데자네이루 카니발을 본보기로 한다. 각 팀이 주제에 맞는 의상과 춤, 바테리아 타악기 연주, 노래, 화려한 장식 수레(알레고리아)로 경쟁한다.\n\n2024년 5년 만에 본격적으로 재개되었으며 2026년 제41회는 우마미치도리에서 가미나리몬도리까지 열려 약 46만 명이 방문했다. 지역 단체와 S1·S2 리그 참가팀이 아사쿠사 거리를 수놓는다.\n\n제42회는 2027년 9월 25일 토요일 개최가 확정되었다. 시간, 상세 코스, 관람 방식 및 개인 협찬석은 추후 공식 발표를 확인하자."
+    },
+    "fee_i18n": {
+      "ja": "2027年の詳細未発表\n前回は沿道無料・個人協賛席あり",
+      "zh": "2027年详情尚未公布\n上届沿街免费观览，另设个人赞助席",
+      "en": "2027 details pending\nPrevious edition: free roadside viewing; sponsorship seats",
+      "ko": "2027년 상세 미발표\n지난 회는 노변 무료 관람·개인 협찬석 운영"
+    },
+    "bestTime_i18n": {
+      "ja": "9月25日（2027年）",
+      "zh": "9月25日（2027年）",
+      "en": "September 25 (2027)",
+      "ko": "9월 25일(2027년)"
+    },
+    "tips_i18n": {
+      "ja": [
+        "浅草駅周辺からアクセス。地図は雷門前の過去の観覧地点を示し、2027年の指定観覧場所や入口ではない。",
+        "前回は馬道通りから雷門通り。沿道は指定エリアで立ち見し、通路を塞がず係員の案内に従う。",
+        "前回は自撮り棒・ドローン・椅子の持込等が禁止。2027年の規則・交通規制を確認する。",
+        "暑さ対策と水分補給を心がけ、荒天や混雑時は開催情報を確認する。"
+      ],
+      "zh": [
+        "可从浅草站周边前往。地图标记为雷门前历史观览位置，并非2027年指定观览区或入口。",
+        "上届路线为马道通至雷门通；在指定区域站立观看，不阻塞通道，遵从现场引导。",
+        "上届禁止自拍杆、无人机及携带椅子等；2027年规则和交通管制请确认最新公告。",
+        "注意防暑补水，恶劣天气或拥挤时确认举办情况。"
+      ],
+      "en": [
+        "Access via the Asakusa station area. The map shows a historical viewing location near Kaminarimon Gate, not an assigned 2027 viewing area or entrance.",
+        "The previous route ran along Umamichi-dori to Kaminarimon-dori. Stand in designated viewing areas, keep passages clear and follow stewards’ instructions.",
+        "Selfie sticks, drones and chairs were prohibited at the previous edition. Check the 2027 rules and traffic restrictions.",
+        "Prepare for hot weather, stay hydrated and check event updates in severe weather or heavy crowds."
+      ],
+      "ko": [
+        "아사쿠사역 주변에서 접근한다. 지도는 가미나리몬 앞의 과거 관람 지점이며 2027년 지정 관람 구역이나 입구가 아니다.",
+        "지난 회는 우마미치도리에서 가미나리몬도리까지 진행했다. 지정 구역에서 서서 관람하며 통로를 막지 말고 안내에 따른다.",
+        "지난 회는 셀카봉·드론·의자 반입 등이 금지되었다. 2027년 규칙과 교통 통제를 확인한다.",
+        "더위에 대비하고 수분을 보충하며 악천후나 혼잡 시 개최 정보를 확인한다."
+      ]
+    },
+    "address": "東京都台東区浅草（馬道通り～雷門通り）",
+    "pastEditions": [
+      {
+        "num": 41,
+        "date": "2026-08-29",
+        "note": {
+          "ja": "13:00～開始予定・来場約46万人（主催者発表）",
+          "zh": "原定13:00开始，约46万人到场（主办方公布）",
+          "en": "Scheduled start 13:00; approx. 460,000 visitors (organizer)",
+          "ko": "13:00 시작 예정·약 46만 명 방문(주최 측 발표)"
+        },
+        "status": "held"
+      },
+      {
+        "num": 40,
+        "date": "2025-08-30",
+        "note": {
+          "ja": "来場約47万人（主催者発表）",
+          "zh": "约47万人到场（主办方公布）",
+          "en": "Approx. 470,000 visitors (organizer)",
+          "ko": "약 47만 명 방문(주최 측 발표)"
+        },
+        "status": "held"
+      },
+      {
+        "num": 39,
+        "date": "2024-09-15",
+        "note": {
+          "ja": "5年ぶりの完全復活",
+          "zh": "时隔五年恢复完整规模",
+          "en": "Full-scale return after five years",
+          "ko": "5년 만에 완전 재개"
+        },
+        "status": "held"
+      }
+    ],
+    "nextDate": {
+      "ja": "2027年9月25日",
+      "zh": "2027年9月25日",
+      "en": "September 25, 2027",
+      "ko": "2027년 9월 25일"
+    },
+    "hours": "2027年の開催時間未発表",
+    "hours_i18n": {
+      "ja": "2027年の開催時間未発表",
+      "zh": "2027年举办时间尚未公布",
+      "en": "2027 hours not yet announced",
+      "ko": "2027년 개최 시간 미발표"
+    }
+  },
+  "cover": {
+    "path": "images/観光地/浅草サンバカーニバル パレードコンテスト.jpg",
+    "dimensions": [
+      1280,
+      960
+    ],
+    "bytes": 248639,
+    "sha256": "7fca3b7f15432fea71db7f353413ca8c23ae8505472974cd3b5096785518660c",
+    "gitBlobSha": "9abd5b9d37e0c36957d9175e6e710c783eb68bd5",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Asakusa-Samba-Carnival-parade.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Asakusa-Samba-Carnival-parade.jpg",
+    "originalDimensions": [
+      1440,
+      1080
+    ],
+    "originalSha256": "fb32cce91e74e72dd0003043ad52eadbf0c926602a7372b83cb2eb25e80a4c10",
+    "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Asakusa-Samba-Carnival-parade.jpg/1280px-Asakusa-Samba-Carnival-parade.jpg",
+    "thumbnailSha256": "7fca3b7f15432fea71db7f353413ca8c23ae8505472974cd3b5096785518660c",
+    "author": "Kounosu1",
+    "license": "CC BY-SA 4.0",
+    "identity": "原图与现役缩图完整解码，1280px Commons 缩图与现役逐字节一致；2010历史照片，保留原始现役文件，补充作者、原作及许可署名。"
+  }
+}

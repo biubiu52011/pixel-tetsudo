@@ -57,3 +57,35 @@ test('官方活动日期及三套观光数据一致',()=>{
   const w={window:{}};vm.runInNewContext(read('data/core/tourism-data.file.js'),w);
   assert.equal(JSON.stringify(w.window.RAILWAY_TOURISM),JSON.stringify(data));
 });
+
+test('浅草桑巴官方日期、历史观览点及开放许可现役封面',()=>{
+  const audit=JSON.parse(read('data/audits/tourism-asakusa-samba-review-20261221.json'));
+  const spot=data.spots.find(s=>s.name===audit.name);
+  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot.coord,audit.coordinateEvidence.photoCameraLocation);
+  assert.equal(spot.geometry,undefined);
+  assert.equal(spot.image,audit.before.image);
+  assert.match(spot.imageSource,/Kounosu1, CC BY-SA 4\.0/);
+  const b=fs.readFileSync(path.resolve(__dirname,'..',audit.cover.path));
+  const crypto=require('node:crypto');
+  assert.equal(crypto.createHash('sha256').update(b).digest('hex'),audit.cover.thumbnailSha256);
+  assert.equal(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),audit.cover.gitBlobSha);
+  assert.deepEqual(spot.pastEditions.map(e=>[e.num,e.date,e.status]),[[41,'2026-08-29','held'],[40,'2025-08-30','held'],[39,'2024-09-15','held']]);
+  for(const lang of ['ja','zh','en','ko']){
+    const sandbox={window:{currentLang:lang},document:{getElementById:()=>({getAttribute:()=>true})}};
+    for(const p of ['js/translations.js','js/tourism-type.js','js/tourism-core.js']) vm.runInNewContext(read(p),sandbox);
+    const C=sandbox.window.TourismDetailCore; C.state.lang=lang;
+    let render,body,ctx; C.start=fn=>render=fn; C.renderInto=(c,q,b)=>{ctx=c;body=b;};
+    vm.runInNewContext(read('js/tourism-event.js'),sandbox);
+    render(spot,'Nippori');
+    assert.ok(body.includes(C.escapeHtml(spot.nextDate[lang])));
+    assert.ok(body.includes(C.escapeHtml(spot.fee_i18n[lang])));
+    assert.ok(body.includes(C.escapeHtml(spot.hours_i18n[lang])));
+    assert.ok(body.includes(C.escapeHtml(spot.pastEditions[0].note[lang])));
+    assert.ok(body.includes(C.escapeHtml(spot.tips_i18n[lang][0])));
+    assert.equal(spot.desc_i18n[lang].split('\n\n').length,3);
+    assert.doesNotMatch(body,/<iframe|https?:\/\//);
+    assert.ok(!body.includes('btn-add-calendar'));
+    assert.ok(C.galleryAttribution(spot.imageSource).includes('Kounosu1'));
+  }
+});
