@@ -11906,11 +11906,11 @@
     {
       "name": "常護寺",
       "coord": [
-        35.74704,
-        139.79779
+        35.74721,
+        139.797806
       ],
-      "dist": "7 min walk",
-      "desc": "千住中居町の千邑山常護寺。寺院資料では浄土宗の尼寺・常護庵に始まり、1850年に浄土真宗へ転宗したとされる。",
+      "dist": "北千住駅西口方面・千住大橋駅からもアクセス可",
+      "desc": "千住中居町にある千邑山常護寺は、浄土真宗系の単立寺院。寺伝によれば、智教尼が開いた浄土宗の尼寺・常護庵を前身とし、1850年（嘉永3年）に浄土真宗へ転宗して常護寺と改称した。開創年は明らかでない。\n\nかつて日光東照宮の法要に赴く大名らの休息所として使われ、「御掛所」と呼ばれたと伝わる。山門の先には石段を備えた本堂がある。",
       "tags": [
         "all",
         "shrine",
@@ -11918,11 +11918,12 @@
       ],
       "image": "../images/観光地/常護寺.jpg",
       "bestTime": "日中",
-      "hours": "境内は自由に参拝可",
-      "fee": "無料",
+      "hours": "参拝時間は寺院に確認",
+      "fee": "参拝料金の案内なし",
       "tips": [
-        "寺伝では日光東照宮の法要に向かう大名らの休息に使われたとされる。",
-        "本堂内部や墓地の自由見学は未確認。施設利用は寺院に確認する。"
+        "北千住駅西口方面からアクセスでき、千住大橋駅も利用できる。",
+        "本堂内部や墓地の自由見学は確認されていないため、寺院の案内に従う。",
+        "法要や墓参の妨げにならないよう静かに参拝する。"
       ],
       "name_i18n": {
         "ja": "常護寺",
@@ -11931,22 +11932,22 @@
         "ko": "조고지"
       },
       "desc_i18n": {
-        "ja": "千住中居町の千邑山常護寺。寺院資料では浄土宗の尼寺・常護庵に始まり、1850年に浄土真宗へ転宗したとされる。",
-        "zh": "千住中居町的千邑山常护寺，据寺院资料前身为净土宗尼寺常护庵，1850年改宗净土真宗。",
-        "en": "Jogo-ji in Senju Nakai-cho began as a Jodo-school nunnery, Jogo-an, and changed to Jodo Shinshu in 1850 according to temple records.",
-        "ko": "센주나카이초의 센뉴산 조고지다. 사찰 자료에 따르면 정토종 비구니 사찰 조고안에서 시작해 1850년 정토진종으로 전종했다."
+        "ja": "千住中居町にある千邑山常護寺は、浄土真宗系の単立寺院。寺伝によれば、智教尼が開いた浄土宗の尼寺・常護庵を前身とし、1850年（嘉永3年）に浄土真宗へ転宗して常護寺と改称した。開創年は明らかでない。\n\nかつて日光東照宮の法要に赴く大名らの休息所として使われ、「御掛所」と呼ばれたと伝わる。山門の先には石段を備えた本堂がある。",
+        "zh": "位于千住中居町的千邑山常护寺，是净土真宗系独立寺院。据寺传，其前身为智教尼创立的净土宗尼寺常护庵；1850年（嘉永3年）改宗净土真宗并更名为常护寺。最初创建年代不详。\n\n相传这里曾供前往日光东照宫参加法会的大名等休息，被称为“御掛所”。山门内可见设有石阶的本堂。",
+        "en": "Jogo-ji, a temple in Senju Nakai-cho with the mountain name Senyuzan, is an independent temple of the Jodo Shinshu tradition. According to temple tradition, it began as the Jodo-school nunnery Jogo-an founded by the nun Chikyo. It adopted Jodo Shinshu and the name Jogo-ji in 1850. Its original founding year is unknown.\n\nTradition holds that feudal lords travelling to ceremonies at Nikko Toshogu rested here, earning it the name Okakesho. Beyond the gate stands the main hall with stone steps.",
+        "ko": "센주나카이초에 있는 센유잔 조고지는 정토진종 계통의 독립 사찰이다. 사찰 전승에 따르면 지쿄 비구니가 세운 정토종 비구니 사찰 조고안에서 시작했으며, 1850년(가에이 3년)에 정토진종으로 전종하고 조고지로 이름을 바꾸었다. 최초 창건 연도는 알려지지 않았다.\n\n닛코 도쇼구의 법요에 참석하러 가던 다이묘 등이 쉬어 가던 곳으로, 오카케쇼라 불렸다고 전해진다. 산문 안쪽에는 돌계단이 있는 본당이 자리한다."
       },
       "hours_i18n": {
-        "ja": "境内は自由に参拝可",
-        "zh": "院内自由参拜",
-        "en": "Free to worship within the grounds",
-        "ko": "경내 자유 참배"
+        "ja": "参拝時間は寺院に確認",
+        "zh": "参拜时间请向寺院确认",
+        "en": "Confirm visiting hours with the temple",
+        "ko": "참배 시간은 사찰에 확인"
       },
       "fee_i18n": {
-        "ja": "無料",
-        "zh": "免费",
-        "en": "Free",
-        "ko": "무료"
+        "ja": "参拝料金の案内なし",
+        "zh": "暂无参拜收费信息",
+        "en": "No published worship fee",
+        "ko": "참배 요금 안내 없음"
       },
       "bestTime_i18n": {
         "ja": "日中",
@@ -11956,23 +11957,86 @@
       },
       "tips_i18n": {
         "ja": [
-          "寺伝では日光東照宮の法要に向かう大名らの休息に使われたとされる。",
-          "本堂内部や墓地の自由見学は未確認。施設利用は寺院に確認する。"
+          "北千住駅西口方面からアクセスでき、千住大橋駅も利用できる。",
+          "本堂内部や墓地の自由見学は確認されていないため、寺院の案内に従う。",
+          "法要や墓参の妨げにならないよう静かに参拝する。"
         ],
         "zh": [
-          "据寺传，前往日光东照宫参加法会的大名等曾在此休息。",
-          "本堂内部及墓地能否自由参观尚未核实，设施使用请向寺院确认。"
+          "可从北千住站西口方向前往，也可利用千住大桥站。",
+          "本堂内部及墓地是否对外自由开放尚未确认，请遵循寺院指引。",
+          "请安静参拜，不妨碍法会及扫墓人员。"
         ],
         "en": [
-          "Temple tradition records that lords travelling to ceremonies at Nikko Toshogu rested here.",
-          "Unrestricted access to the hall and cemetery is unverified; confirm access with the temple."
+          "Approach from the west side of Kita-Senju Station; Senju-Ohashi Station is another option.",
+          "Public access to the main hall interior and cemetery is unconfirmed; follow the temple’s instructions.",
+          "Visit quietly and avoid disturbing ceremonies or grave visitors."
         ],
         "ko": [
-          "사찰 전승에는 닛코 도쇼구 법요로 향하던 다이묘 등이 쉬어 갔다고 한다.",
-          "본당 내부와 묘지의 자유 관람 여부는 확인되지 않았다. 시설 이용은 사찰에 확인한다."
+          "기타센주역 서쪽 방면에서 접근할 수 있으며 센주오하시역도 이용할 수 있다.",
+          "본당 내부와 묘지의 자유 관람 여부는 확인되지 않았으므로 사찰 안내에 따른다.",
+          "법요나 성묘에 방해되지 않도록 조용히 참배한다."
         ]
       },
-      "address": "東京都足立区千住中居町2-3"
+      "address": "東京都足立区千住中居町2-3",
+      "highlights": [
+        {
+          "name": "山門",
+          "name_i18n": {
+            "ja": "山門",
+            "zh": "山门",
+            "en": "Temple gate",
+            "ko": "산문"
+          },
+          "desc": "石造の門柱と植栽の間から本堂へ続く参道が伸びる。",
+          "desc_i18n": {
+            "ja": "石造の門柱と植栽の間から本堂へ続く参道が伸びる。",
+            "zh": "石质门柱与绿植之间的参道通往本堂。",
+            "en": "A path between stone gateposts and greenery leads to the main hall.",
+            "ko": "돌문 기둥과 나무 사이의 참배로가 본당으로 이어진다."
+          },
+          "sourceUrl": "https://www.tesshow.jp/adachi/temple_senju_jogo.html",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-21"
+        },
+        {
+          "name": "本堂",
+          "name_i18n": {
+            "ja": "本堂",
+            "zh": "本堂",
+            "en": "Main hall",
+            "ko": "본당"
+          },
+          "desc": "瓦屋根の本堂は正面の石段と手すりが特徴。内部の見学可否は寺院に確認する。",
+          "desc_i18n": {
+            "ja": "瓦屋根の本堂は正面の石段と手すりが特徴。内部の見学可否は寺院に確認する。",
+            "zh": "瓦屋顶本堂正面设有石阶及扶手，内部参观条件请向寺院确认。",
+            "en": "The tiled-roof main hall has front stone steps and a handrail; ask the temple about interior access.",
+            "ko": "기와지붕 본당 앞에는 돌계단과 난간이 있다. 내부 관람은 사찰에 확인한다."
+          },
+          "sourceUrl": "https://www.tesshow.jp/adachi/temple_senju_jogo.html",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-21"
+        },
+        {
+          "name": "御掛所の伝承",
+          "name_i18n": {
+            "ja": "御掛所の伝承",
+            "zh": "御掛所传说",
+            "en": "Okakesho tradition",
+            "ko": "오카케쇼 전승"
+          },
+          "desc": "日光東照宮へ向かう大名らが休息したという寺伝が残る。",
+          "desc_i18n": {
+            "ja": "日光東照宮へ向かう大名らが休息したという寺伝が残る。",
+            "zh": "寺传记载前往日光东照宫的大名等曾在此休息。",
+            "en": "Temple tradition recalls feudal lords resting here on the way to Nikko Toshogu.",
+            "ko": "닛코 도쇼구로 향하던 다이묘 등이 이곳에서 쉬어 갔다는 전승이 남아 있다."
+          },
+          "sourceUrl": "https://www.tesshow.jp/adachi/temple_senju_jogo.html",
+          "sourceType": "secondary",
+          "verifiedAt": "2026-12-21"
+        }
+      ]
     },
     {
       "name": "花畑大鷲神社",
