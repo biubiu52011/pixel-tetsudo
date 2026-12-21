@@ -40,7 +40,7 @@
 | 运行情报语义 | `js/runinfo-evaluator.js`、`js/runinfo-web.js` | 融合与状态视图 |
 | 离线运行情报翻译 | `js/delay-translator.js` / `DelayTranslator` | 运行情报页 |
 
-`DelayTranslator` 的完整句式、原因/术语及通知短句由同一所有者维护；2026-12-21 新增降雪预警、预计延误、替代运输及区间/方向/部分停运的组合翻译，地名经 `RailwayDB` 精确解析，未确认身份不得标记完整。回归入口：`node --test tests/hybrid-translation.test.cjs tests/realtime-affected-section-i18n.test.cjs`。
+`DelayTranslator` 的完整句式、原因/术语及通知短句由同一所有者维护；2026-12-21 新增降雪预警、预计延误、替代运输及区间/方向/部分停运的组合翻译，地名经 `RailwayDB` 精确解析，未确认身份不得标记完整。 同日续批新增六个有 canonical ID 约束的原文线路简称、复驶及跨线路因果/方向、长期停运、施工日期列表、冬季时刻与不停站公告；通过真实 `DbLoader`、`translations.js` 和 canonical compact 快照回放 37 条去重告警的三语完整翻译，未知站点、跨线错配、无效日期和否定/未来通知继续安全回退。回归入口：`node --test tests/hybrid-translation.test.cjs tests/realtime-affected-section-i18n.test.cjs`。
 
 `DataFusion` 和 `RouteTimetable` 通过 `ODPTClient` 消费计划；页面不构造竞争的
 时刻表请求。`TrainVehicle` 是唯一公共车辆/图片门面，尽管其当前实现仍是较大的

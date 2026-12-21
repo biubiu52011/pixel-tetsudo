@@ -43,6 +43,7 @@
     "お客様救護": { zh: "乘客救助", ko: "승객 구호", en: "passenger assistance" },
     "お客様トラブル": { zh: "乘客相关问题", ko: "승객 관련 문제", en: "passenger incident" },
     "ホーム上安全確認": { zh: "站台安全确认", ko: "승강장 안전 확인", en: "platform safety check" },
+    "線路と並走する道路からの落石": { zh: "与铁路并行道路发生落石", ko: "선로와 나란히 달리는 도로에서 낙석 발생", en: "rockfall from a road running alongside the railway" },
     "落石": { zh: "落石", ko: "낙석", en: "rockfall" },
     "大雨による鉄道設備の被害": { zh: "大雨造成铁路设备受损", ko: "폭우로 인한 철도 설비 피해", en: "rain damage to railway equipment" },
     "安全確認": { zh: "安全确认", ko: "안전 확인", en: "safety check" },
@@ -578,54 +579,254 @@
     "代行輸送は行いません": {zh:"不提供替代运输。",ko:"대행 수송은 실시하지 않습니다.",en:"No replacement transport will be provided."},
     "同区間で代行バスの運転を行っています": {zh:"该区间正在提供替代巴士服务。",ko:"해당 구간에서 대행 버스를 운행하고 있습니다.",en:"Replacement buses are operating along this section."},
     "同区間で代行バスを運転しています": {zh:"该区间正在提供替代巴士服务。",ko:"해당 구간에서 대행 버스를 운행하고 있습니다.",en:"Replacement buses are operating along this section."},
+    "代行バス等の詳細につきましては、ＪＲ東日本ホームページ運行情報のお知らせ欄からご覧いただけます": {zh:"替代巴士等详情请查看JR东日本官网运行信息的通知栏。",ko:"대행 버스 등의 자세한 내용은 JR동일본 홈페이지 운행 정보의 공지란을 확인해 주십시오.",en:"See the notices in JR East's service information section for details of replacement buses and related arrangements."},
+    "代行バスの運行と乗合タクシー「わんタク」への振替輸送を実施しています": {zh:"正在运行替代巴士，并提供转乘合乘出租车「Wan-taku」的替代运输。",ko:"대행 버스를 운행하고 합승 택시 ‘완타쿠’로 대체 수송을 실시하고 있습니다.",en:"Replacement bus services and alternative transport using the shared taxi Wan-taku are in operation."},
+    "ＪＲ東日本では年末年始期間中の混雑予測を発表しました": {zh:"JR东日本已发布年末年初期间的客流拥挤预测。",ko:"JR동일본은 연말연시 기간의 혼잡 예측을 발표했습니다.",en:"JR East has published its congestion forecast for the year-end and New Year holiday period."},
+    "「ＪＲＥ　年末年始　混雑予測」で検索し、混雑を避けた旅行計画にお役立てください": {zh:"请搜索「ＪＲＥ　年末年始　混雑予測」，规划避开拥挤时段的行程。",ko:"‘ＪＲＥ　年末年始　混雑予測’를 검색하여 혼잡을 피하는 여행 계획에 활용해 주십시오.",en:"Search for ‘ＪＲＥ　年末年始　混雑予測’ to help plan your trip around busy periods."},
     "振替輸送を実施しています": {zh:"正在实施替代运输。",ko:"대체 수송을 실시하고 있습니다.",en:"Alternative transport is in operation."},
     "詳細につきましては、ＪＲ東日本ホームページ運行情報のお知らせ欄からご覧いただけます": {zh:"详情请查看JR东日本官网运行信息的通知栏。",ko:"자세한 내용은 JR동일본 홈페이지 운행 정보의 공지란을 확인해 주십시오.",en:"See the notices in the service information section of JR East's website for details."},
     "詳細はＪＲ東日本ホームページ運行情報のお知らせ欄をご覧ください": {zh:"详情请查看JR东日本官网运行信息的通知栏。",ko:"자세한 내용은 JR동일본 홈페이지 운행 정보의 공지란을 확인해 주십시오.",en:"See the notices in the service information section of JR East's website for details."}
   };
 
-  function _verifiedName(raw, lang, station) {
-    var db=window.RailwayDB;
-    if(!db)return "";
-    var ids=station?(db.getStations&&db.getStations()): (db.getAllLines&&db.getAllLines());
-    var resolve=station?db.resolveStationName:db.resolveLineName;
-    if(!ids||!resolve)return "";
+  // 运营商原文简称只适配已核实的 canonical ID，不另存一套翻译。
+  var OBSERVED_LINE_ALIASES={
+    "埼京線":{id:"SaikyoKawagoe",ja:"埼京線・川越線",part:0},
+    "中央線快速電車":{id:"ChuoRapid",ja:"中央線快速"},
+    "三田線":{id:"Mita",ja:"都営三田線"},
+    "目黒線":{id:"TokyuMeguro",ja:"東急目黒線"},
+    "池上線":{id:"TokyuIkegami",ja:"東急池上線"},
+    "小田急小田原線":{id:"Odawara",ja:"小田原線"}
+  };
+
+  function _validDisplayName(name,id,lang,station,record) {
+    var explicitLine=!station&&record&&record["name"+lang.charAt(0).toUpperCase()+lang.slice(1)]===name;
+    var romanId=station&&lang==="en"&&/^[A-Za-z][A-Za-z0-9 -]*$/.test(id);
+    return name&&(name!==id||romanId||explicitLine)&&!/[ぁ-ゟァ-ヿ]/.test(name)&&
+      (lang!=="ko"||/[가-힣]/.test(name))&&(lang!=="en"||/[A-Za-z]/.test(name));
+  }
+
+  function _verifiedLine(raw,lang) {
+    var db=window.RailwayDB,lines=db&&db.getAllLines&&db.getAllLines();
+    if(!lines||!db.resolveLineName)return null;
+    var alias=Object.prototype.hasOwnProperty.call(OBSERVED_LINE_ALIASES,raw)?OBSERVED_LINE_ALIASES[raw]:null;
+    var ids=Object.keys(lines).filter(function(id){
+      return db.resolveLineName(id,"ja")===raw||lines[id].nameJa===raw||
+        (alias&&id===alias.id&&(lines[id].nameJa===alias.ja||db.resolveLineName(id,"ja")===alias.ja));
+    });
+    var names=[];
+    ids.forEach(function(id){
+      var name=db.resolveLineName(id,lang);
+      if(!name)return;
+      if(alias&&alias.id===id&&alias.part!==undefined) {
+        // 合并显示名的分隔符及对应分量必须真实存在。
+        var parts=name.split(/\s*(?:・|\/|／)\s*/);
+        if(parts.length!==2)return;
+        name=parts[alias.part];
+      }
+      if(!_validDisplayName(name,id,lang,false,lines[id]))return;
+      if(names.indexOf(name)<0)names.push(name);
+    });
+    return names.length===1?{name:names[0],ids:ids}:null;
+  }
+
+  function _verifiedName(raw,lang,station,scope) {
+    if(!station){var line=_verifiedLine(raw,lang);return line?line.name:"";}
+    var db=window.RailwayDB,stations=db&&db.getStations&&db.getStations();
+    if(!stations||!db.resolveStationName)return "";
+    var ids=Object.keys(stations);
+    // 先按官方明确提供的线路范围消除同名车站；不跨线路猜测。
+    if(scope&&scope.ids){
+      var lines=db.getAllLines(),scoped=[];
+      scope.ids.forEach(function(id){
+        var list=db.getLineStations?db.getLineStations(id):lines[id]&&lines[id].stations;
+        if(Array.isArray(list))list.forEach(function(sid){if(scoped.indexOf(sid)<0)scoped.push(sid);});
+      });
+      if(scoped.length)ids=scoped;
+    }
     var choices=[];
-    Object.keys(ids).forEach(function(id){
-      if(resolve.call(db,id,"ja")!==raw)return;
-      var name=resolve.call(db,id,lang);
-      // 英语车站显示名常与罗马字 canonical ID 相同；只有已匹配
-      // 日语名称且为普通罗马字名称时接受，不把 URN 当作译名。
-      var romanId=station&&lang==="en"&&/^[A-Za-z][A-Za-z0-9 -]*$/.test(id);
-      if(name&&(name!==id||romanId)&&!/[ぁ-ゟァ-ヿ]/.test(name)&&
-        (lang!=="ko"||/[가-힣]/.test(name))&&(lang!=="en"||/[A-Za-z]/.test(name))&&
-        choices.indexOf(name)<0)choices.push(name);
+    ids.forEach(function(id){
+      if(db.resolveStationName(id,"ja")!==raw)return;
+      var name=db.resolveStationName(id,lang);
+      if(_validDisplayName(name,id,lang,true,stations[id])&&choices.indexOf(name)<0)choices.push(name);
     });
     return choices.length===1?choices[0]:"";
   }
 
-  function _verifiedSection(raw,lang) {
+  function _verifiedSection(raw,lang,scope) {
     var m=/^(.+?)[〜～](.+?)駅間$/.exec(raw);
     if(!m)return "";
-    var a=_verifiedName(m[1],lang,true),b=_verifiedName(m[2],lang,true);
+    var a=_verifiedName(m[1],lang,true,scope),b=_verifiedName(m[2],lang,true,scope);
     if(!a||!b)return "";
     return {zh:a+"至"+b+"站区间",ko:a+"~"+b+"역 구간",en:"between "+a+" and "+b}[lang];
   }
 
-  function _observedCause(raw,lang) {
+  function _verifiedStationPlace(raw,lang,scope) {
+    // 跨线原因中「都営三田線高島平駅」没有空格；只接受同时可解析的线路和站点。
+    for(var i=raw.length-1;i>0;i--){
+      if(raw.charAt(i-1)!=="線")continue;
+      var sourceLine=_verifiedLine(raw.slice(0,i),lang);
+      if(!sourceLine)continue;
+      var sourceStation=_verifiedName(raw.slice(i).trim(),lang,true,sourceLine);
+      if(sourceStation)return {station:sourceStation,line:sourceLine.name};
+    }
+    var station=_verifiedName(raw,lang,true,scope);
+    return station?{station:station,line:""}:null;
+  }
+
+  function _observedCause(raw,lang,scope) {
     if(Object.prototype.hasOwnProperty.call(CAUSES,raw))return CAUSES[raw][lang];
+    var date=/^(\d{4})年(\d{1,2})月の(大雨|豪雨による被災)$/.exec(raw);
+    if(date&&+date[2]>=1&&+date[2]<=12){
+      var month=_dateText(date[1],date[2],null,null,lang);
+      return {zh:month+(date[3]==="大雨"?"大雨":"暴雨灾害"),ko:month+" "+(date[3]==="大雨"?"폭우":"호우 피해"),en:(date[3]==="大雨"?"heavy rain in ":"damage from torrential rain in ")+month}[lang];
+    }
+    var typhoon=/^台風(\d{1,2})号$/.exec(raw);
+    if(typhoon)return {zh:"第"+typhoon[1]+"号台风",ko:"제"+typhoon[1]+"호 태풍",en:"Typhoon No. "+typhoon[1]}[lang];
+    var timed=/^(\d{1,2})時(\d{1,2})分頃、(.+)$/.exec(raw);
+    if(timed){
+      var cause=_observedCause(timed[3],lang,scope),time=_clock(timed[1],timed[2]);
+      if(!cause||!time)return "";
+      return {zh:time+"左右发生的"+cause,ko:time+"경 발생한 "+cause,en:cause+" at approximately "+time}[lang];
+    }
     var m=/^(.+?)(駅での|駅で|駅にて発生した|駅間での|線内での)(.+)$/.exec(raw);
     if(!m||!Object.prototype.hasOwnProperty.call(CAUSES,m[3]))return "";
-    var place=m[2]==="駅間での"?_verifiedSection(m[1]+"駅間",lang):
-      _verifiedName(m[1]+(m[2]==="線内での"?"線":""),lang,m[2]!=="線内での");
+    var place="",station=false,source="";
+    if(m[2]==="駅間での")place=_verifiedSection(m[1]+"駅間",lang,scope);
+    else if(m[2]==="線内での")place=_verifiedName(m[1]+"線",lang,false);
+    else{
+      var match=_verifiedStationPlace(m[1],lang,scope);
+      if(match){place=match.station;source=match.line;station=true;}
+    }
     if(!place)return "";
-    var label=CAUSES[m[3]][lang],station=m[2]!=="線内での"&&m[2]!=="駅間での";
-    return {zh:place+(station?"站":"")+"的"+label,ko:place+(station?"역":"")+"에서의 "+label,en:label+" "+(m[2]==="駅間での"?place:"at "+place+(station?" Station":""))}[lang];
+    var label=CAUSES[m[3]][lang];
+    return {zh:(source?source+" ":"")+place+(station?"站":"")+"的"+label,
+      ko:(source?source+" ":"")+place+(station?"역":"")+"에서의 "+label,
+      en:label+" "+(m[2]==="駅間での"?place:m[2]==="線内での"?"on "+place:"at "+place+" Station"+(source?" on "+source:""))}[lang];
+  }
+
+  function _clock(h,m) {
+    return +h<24&&+m<60?String(+h)+":"+String(+m).padStart(2,"0"):"";
+  }
+
+  function _dateText(y,m,d,weekday,lang) {
+    if(+m<1||+m>12||d!==null&&(+d<1||+d>31)||y&&+y<1900)return "";
+    if(d!==null&&+d>new Date(Date.UTC(y?+y:2000,+m,0)).getUTCDate())return "";
+    var day=weekday?"月火水木金土日".indexOf(weekday):-1;
+    if(weekday&&day<0)return "";
+    var months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+    return {zh:(y?y+"年":"")+(+m)+"月"+(d!==null?(+d)+"日":"")+(day>=0?"（星期"+"一二三四五六日"[day]+"）":""),
+      ko:(y?y+"년 ":"")+(+m)+"월"+(d!==null?" "+(+d)+"일":"")+(day>=0?"("+["월","화","수","목","금","토","일"][day]+")":""),
+      en:(day>=0?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][day]+", ":"")+months[+m-1]+(d!==null?" "+(+d):"")+(y?", "+y:"")}[lang];
+  }
+
+  function _fullDate(raw,lang) {
+    var m=/^(\d{4})年(\d{1,2})月(\d{1,2})日(?:（([月火水木金土日])）)?$/.exec(raw);
+    return m?_dateText(m[1],m[2],m[3],m[4],lang):"";
+  }
+
+  function _workDates(raw,lang) {
+    // 后续省略月份的日期只继承前一个明确给出的月份。
+    var tokens=raw.split("、"),year="",month="",out=[];
+    for(var i=0;i<tokens.length;i++){
+      var m=/^(?:(\d{4})年)?(?:(\d{1,2})月)?(\d{1,2})日(?:[〜～](\d{1,2})日)?$/.exec(tokens[i]);
+      if(!m)return "";
+      if(m[1])year=m[1];
+      if(m[2])month=m[2];
+      if(!year||!month)return "";
+      var a=_dateText(year,month,m[3],null,lang),b=m[4]?_dateText(year,month,m[4],null,lang):"";
+      if(!a||m[4]&&(!b||+m[4]<+m[3]))return "";
+      out.push(a+(b?({zh:"至",ko:"~",en:" to "}[lang])+b:""));
+    }
+    return out.join(lang==="en"?"; ":"、");
+  }
+
+  function _composeExtendedNotice(s,lang) {
+    // 复驶后的残余延误：原因、受影响区间、方向及恢复时刻同时保留。
+    var m=/^(.+?)は、(.+?)(?:の影響で|のため)、(.+?駅間)の(上下線|上り線|下り線)で運転を見合わせていましたが、(\d{1,2})時(\d{1,2})分頃に運転を再開し遅れが(?:出て|でて)います$/.exec(s);
+    if(m){
+      var scope=_verifiedLine(m[1],lang),section=_verifiedSection(m[3],lang,scope),cause=_observedCause(m[2],lang,scope),time=_clock(m[5],m[6]),dir=TERMS[m[4]][lang];
+      if(!scope||!section||!cause||!time)return false;
+      return {zh:scope.name+"因"+cause+"，"+section+dir+"曾暂停运行；"+time+"左右已恢复运行，目前仍有延误。",ko:scope.name+" "+section+" "+dir+"에서 "+cause+" 때문에 운행을 중단했으나 "+time+"경 재개했으며 지연이 계속되고 있습니다.",en:"Service on "+scope.name+" "+section+" ("+dir+") was suspended due to "+cause+"; it resumed at approximately "+time+", with delays continuing."}[lang];
+    }
+    // 停运公告区分正在停运与明确的全天停运，保留长期范围。
+    m=/^(.+?)(?:（(.+?駅間)）)?は、(.+?)(?:の影響で|のため)、(?:(.+?駅間)(?:の|で))?(?:(上下線|上り線|下り線)で)?(?:(当面の間|当分の間)、)?(終日)?運転を見合わせ(ています|ます)$/.exec(s);
+    if(m&&(m[2]||m[4])){
+      var haltScope=_verifiedLine(m[1],lang),haltSection=_verifiedSection(m[2]||m[4],lang,haltScope),why=_observedCause(m[3],lang,haltScope);
+      if(!haltScope||!haltSection||!why||m[2]&&m[4]&&m[2]!==m[4])return false;
+      var direction=m[5]?TERMS[m[5]][lang]:"",ongoing=m[8]==="ています";
+      var period=m[6],allDay=!!m[7];
+      return {zh:haltScope.name+"因"+why+"，"+haltSection+(direction||"")+(period?"暂时":"")+(allDay?"全天":"")+(ongoing?"正在暂停运行。":"将暂停运行。"),
+        ko:haltScope.name+" "+haltSection+(direction?" "+direction:"")+"에서 "+why+" 때문에 "+(period?"당분간 ":"")+(allDay?"종일 ":"")+(ongoing?"운행이 중단되어 있습니다.":"운행을 중단합니다."),
+        en:"Due to "+why+", service on "+haltScope.name+" "+haltSection+(direction?" ("+direction+")":"")+(ongoing?" is suspended":" will be suspended")+(allDay?" all day":"")+(period?" for the time being":"")+"."}[lang];
+    }
+    m=/^復旧までに相当の時間を要する可能性があることから、(\d{1,2})月(\d{1,2})日より、バスによる代行輸送を実施しております$/.exec(s);
+    if(m){
+      var busDate=_dateText(null,m[1],m[2],null,lang);if(!busDate)return false;
+      return {zh:"由于恢复可能需要较长时间，自"+busDate+"起提供替代巴士运输。",ko:"복구에 상당한 시간이 걸릴 수 있어 "+busDate+"부터 대행 버스 수송을 실시하고 있습니다.",en:"As restoration may take considerable time, replacement bus transport has been provided from "+busDate+"."}[lang];
+    }
+    m=/^運転再開は、(\d{4})年夏頃を予定しています$/.exec(s);
+    if(m)return {zh:"预计于"+m[1]+"年夏季左右恢复运行。",ko:m[1]+"년 여름경 운행 재개를 예정하고 있습니다.",en:"Service is expected to resume around summer "+m[1]+"."}[lang];
+    m=/^なお冬期期間中、(.+?)駅につきましては、代行バスの全便が通過をいたします$/.exec(s);
+    if(m){
+      var busStation=_verifiedName(m[1],lang,true);if(!busStation)return false;
+      return {zh:"冬季期间，所有替代巴士均不停靠"+busStation+"站。",ko:"겨울 기간에는 모든 대행 버스가 "+busStation+"역을 통과합니다.",en:"During winter, all replacement buses will pass "+busStation+" Station without stopping."}[lang];
+    }
+    // 施工日期列表及按月补充公告，保留每个具体日期和是否区间停运。
+    m=/^(.+?)（(.+?駅間)）は、設備メンテナンスのため、(.+?)の日中時間帯の列車に区間運休が発生します$/.exec(s);
+    if(m){
+      var workScope=_verifiedLine(m[1],lang),workSection=_verifiedSection(m[2],lang,workScope),dates=_workDates(m[3],lang);
+      if(!workScope||!workSection||!dates)return false;
+      return {zh:workScope.name+"（"+workSection+"）因设备维护，将在"+dates+"的白天时段实施区间停运。",ko:workScope.name+" ("+workSection+")에서는 설비 유지보수로 "+dates+"의 주간 시간대에 구간 운휴가 발생합니다.",en:"Due to equipment maintenance, daytime trains on "+workScope.name+" "+workSection+" will be cancelled on that section on "+dates+"."}[lang];
+    }
+    m=/^(.+?)（(.+?駅間)）は、(\d{4})年(\d{1,2})月まで設備メンテナンスのため、日中時間帯の列車に(運休および)?区間運休が発生します$/.exec(s);
+    if(m){
+      var endScope=_verifiedLine(m[1],lang),endSection=_verifiedSection(m[2],lang,endScope),endDate=_dateText(m[3],m[4],null,null,lang);
+      if(!endScope||!endSection||!endDate)return false;
+      return {zh:endScope.name+"（"+endSection+"）因设备维护，至"+endDate+"期间白天列车将出现"+(m[5]?"停运及":"")+"区间停运。",ko:endScope.name+" ("+endSection+")에서는 "+endDate+"까지 설비 유지보수로 주간 열차의 "+(m[5]?"운휴 및 ":"")+"구간 운휴가 발생합니다.",en:"Due to equipment maintenance through "+endDate+", daytime trains on "+endScope.name+" "+endSection+" will be subject to "+(m[5]?"cancellations and ":"")+"sectional cancellations."}[lang];
+    }
+    m=/^(\d{1,2})月は(\d{1,2})日です$/.exec(s);
+    if(m){
+      var oneDate=_dateText(null,m[1],m[2],null,lang);if(!oneDate)return false;
+      return {zh:"该月的实施日期为"+oneDate+"。",ko:"해당 월의 실시일은 "+oneDate+"입니다.",en:"The date for that month is "+oneDate+"."}[lang];
+    }
+    // 冬季运行时间调整只提供原公告所列的车次和生效日期，不猜具体新时刻。
+    m=/^(.+?)は、冬期間の安定的な列車運行を確保するため、(.+?)から(.+?)まで(.+?)駅発(\d{1,2})時(\d{1,2})分（(.+?)行き）の列車時刻を変更して運転します$/.exec(s);
+    if(m){
+      var beginDate=/^(\d{4})年(\d{1,2})月(\d{1,2})日/.exec(m[2]),shortEnd=/^(\d{1,2})月(\d{1,2})日(?:（[月火水木金土日]）)?$/.exec(m[3]);
+      var lastDate=m[3];
+      if(shortEnd){
+        if(!beginDate||+shortEnd[1]<+beginDate[2]||+shortEnd[1]===+beginDate[2]&&+shortEnd[2]<+beginDate[3])return false;
+        lastDate=beginDate[1]+"年"+lastDate;
+      }
+      var winterScope=_verifiedLine(m[1],lang),fromDate=_fullDate(m[2],lang),toDate=_fullDate(lastDate,lang),from=_verifiedName(m[4],lang,true,winterScope),to=_verifiedName(m[7],lang,true,winterScope),at=_clock(m[5],m[6]);
+      if(!winterScope||!fromDate||!toDate||!from||!to||!at)return false;
+      return {zh:"为保障冬季列车稳定运行，"+winterScope.name+"自"+fromDate+"至"+toDate+"调整"+at+"从"+from+"站开往"+to+"的列车运行时刻。",ko:"겨울철 안정적인 운행을 위해 "+winterScope.name+"은 "+fromDate+"부터 "+toDate+"까지 "+from+"역 "+at+"발 "+to+"행 열차의 시각을 변경하여 운행합니다.",en:"To ensure stable winter service, "+winterScope.name+" will operate the "+at+" train from "+from+" to "+to+" on a revised timetable from "+fromDate+" to "+toDate+"."}[lang];
+    }
+    m=/^(.+?)（(.+?)）は、大雪対策のため、(.+?)[〜～](.+?)、全列車が(.+?)駅を通過します$/.exec(s);
+    if(m){
+      var main=_verifiedLine(m[1],lang),sub=_verifiedLine(m[2],lang),begin=_fullDate(m[3],lang),end=_fullDate(m[4],lang),skip=_verifiedName(m[5],lang,true,sub);
+      if(!main||!sub||!begin||!end||!skip)return false;
+      return {zh:"为应对大雪，"+main.name+"（"+sub.name+"）自"+begin+"至"+end+"所有列车均不停靠"+skip+"站。",ko:"폭설 대책으로 "+main.name+" ("+sub.name+")은 "+begin+"부터 "+end+"까지 모든 열차가 "+skip+"역을 통과합니다.",en:"As a heavy snow measure, all trains on "+main.name+" ("+sub.name+") will pass "+skip+" Station without stopping from "+begin+" to "+end+"."}[lang];
+    }
+    // 湘南新宿线路源与去向，以及特定车站以南的支路，不能简化为全线。
+    m=/^(.+?)は、(.+?)(?:の影響で|のため)、(?:(.+?)から(.+?)|(.+?)駅以南の(.+?))の一部列車に遅れが(?:出て|でて)います$/.exec(s);
+    if(m){
+      var service=_verifiedLine(m[1],lang),reason=_observedCause(m[2],lang,service);if(!service||!reason)return false;
+      var branch1=m[3]?_verifiedLine(m[3],lang):null,branch2=_verifiedLine(m[4]||m[6],lang),south=m[5]?_verifiedName(m[5],lang,true,service):"";
+      if(!branch2||m[3]&&!branch1||m[5]&&!south)return false;
+      var range=branch1?{zh:branch1.name+"至"+branch2.name,ko:branch1.name+"에서 "+branch2.name+" 방면",en:"from "+branch1.name+" to "+branch2.name}[lang]:
+        {zh:south+"站以南的"+branch2.name,ko:south+"역 이남의 "+branch2.name,en:"on "+branch2.name+" south of "+south+" Station"}[lang];
+      return {zh:service.name+"因"+reason+"，"+range+"部分列车出现延误。",ko:service.name+"은 "+reason+" 때문에 "+range+" 일부 열차가 지연되고 있습니다.",en:"Some trains of "+service.name+" "+range+" are delayed due to "+reason+"."}[lang];
+    }
+    return null;
   }
 
   function _composeObservedSentence(raw,lang) {
     var s=String(raw||"").trim().replace(/[。．.!！]$/,"").trim();
     if(Object.prototype.hasOwnProperty.call(NOTICE_SENTENCES,s))return NOTICE_SENTENCES[s][lang];
     var ascii=s.replace(/[０-９]/g,function(c){return String(c.charCodeAt(0)-0xFF10);});
+    var extended=_composeExtendedNotice(ascii,lang);
+    if(extended!==null)return extended;
     var m=/^(\d{1,2})月(\d{1,2})日[～〜](\d{1,2})日にかけて降雪予報が出ています$/.exec(ascii);
     if(m&&+m[1]>=1&&+m[1]<=12&&+m[2]>=1&&+m[2]<=+m[3]&&+m[3]<=31){
       var month=["January","February","March","April","May","June","July","August","September","October","November","December"][+m[1]-1];
@@ -644,7 +845,8 @@
     // Metro 的发生时间与站点原因，地名未确认则保持原文。
     m=/^(\d{1,2})時(\d{1,2})分頃、(?:(.+?線)\s+)?(.+?)駅で(.+?)のため、(一部の列車に遅れが出ています|ダイヤが乱れています)$/.exec(ascii);
     if(m&&+m[1]<24&&+m[2]<60){
-      var st=_verifiedName(m[4],lang,true),ln=m[3]?_verifiedName(m[3],lang,false):"";
+      var metroScope=m[3]?_verifiedLine(m[3],lang):null;
+      var st=_verifiedName(m[4],lang,true,metroScope),ln=metroScope?metroScope.name:"";
       var why=Object.prototype.hasOwnProperty.call(CAUSES,m[5])?CAUSES[m[5]][lang]:"";
       if(!st||!why||(m[3]&&!ln))return false;
       var time=m[1]+":"+String(m[2]).padStart(2,"0"),late=/一部/.test(m[6]);
@@ -654,15 +856,15 @@
     }
     m=/^(.+?)（(.+?駅間)）は、降雪予報の影響で、列車に遅れや運休が発生する可能性があります$/.exec(s);
     if(m){
-      var warnLine=_verifiedName(m[1],lang,false),warnSection=_verifiedSection(m[2],lang);
+      var warnScope=_verifiedLine(m[1],lang),warnLine=warnScope&&warnScope.name,warnSection=_verifiedSection(m[2],lang,warnScope);
       if(!warnLine||!warnSection)return false;
       return {zh:warnLine+"（"+warnSection+"）受降雪预报影响，列车可能延误或停运。",ko:warnLine+" ("+warnSection+")에서는 강설 예보로 열차가 지연되거나 운휴할 수 있습니다.",en:"Due to forecast snowfall, trains on "+warnLine+" "+warnSection+" may be delayed or cancelled."}[lang];
     }
     // JR 的方向、区间与部分停运组合，严禁省略原因或区间。
-    m=/^(.+?)は、(.+?)(?:の影響で|の影響により|のため)、(?:(.+?駅間)の)?(?:(上下線|上り線|下り線)(?:の|で))?(一部列車に|一部の列車に)?(遅れが(?:出て|でて)います|遅れが発生しています|遅れと運休が(?:出て|でて)います|ダイヤが乱れています)$/.exec(s);
+    m=/^(.+?)は、(.+?)(?:の影響で|の影響により|のため)、(?:(.+?駅間)の)?(?:(上下線|上り線|下り線)(?:の|で))?(一部列車に|一部の列車に)?(遅れが(?:出て|でて)います|遅れが発生しています|遅れと運休が(?:出て|でて)います|ダイヤが乱れています)$/.exec(ascii);
     if(m){
-      var line=_verifiedName(m[1],lang,false),cause=_observedCause(m[2],lang);
-      var section=m[3]?_verifiedSection(m[3],lang):"",dir=m[4]?_langOf(TERMS[m[4]],lang):"";
+      var scope=_verifiedLine(m[1],lang),line=scope&&scope.name,cause=_observedCause(m[2],lang,scope);
+      var section=m[3]?_verifiedSection(m[3],lang,scope):"",dir=m[4]?_langOf(TERMS[m[4]],lang):"";
       if(!line||!cause||(m[3]&&!section)||(m[4]&&!dir))return false;
       var part=!!m[5],cancel=/運休/.test(m[6]),disrupt=/ダイヤ/.test(m[6]);
       var zh=disrupt?"运行时刻紊乱":cancel?"出现延误和停运":"出现延误";
@@ -722,7 +924,7 @@
     }
     if(pieces.length)return {translated:pieces.join(lang==="en"?" ":""),
       matched:true,complete:true,composed:true,provider:"offline"};
-    var risky=/可能性|見込|予定|おそれ|場合があります|場合がございます|していましたが|見合わせていましたが/.test(source);
+    var risky=/可能性|見込|予定|おそれ|場合があります|場合がございます|していましたが|見合わせていましたが|区間運休が発生します|時刻を変更して運転します|全列車が.+?駅を通過します|代行輸送は行いません/.test(source);
     if (!risky && (opts.status === "delayed" || opts.status === "suspended")) {
       var sum=_structuredSummary(opts,lang);
       if(sum&&!/[ぁ-ゟァ-ヿ駅]/.test(sum))
