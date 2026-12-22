@@ -6130,17 +6130,22 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       ? ranges.matchChuoSobuLocalBCLiveNumber(p) : null;
     if (!ref && ranges && typeof ranges.matchChuoSobuLocalThroughLiveReference === "function")
       ref = ranges.matchChuoSobuLocalThroughLiveReference(p);
+    if (!ref && ranges && typeof ranges.matchChuoSobuLocalThroughPublishedFleetReference === "function")
+      ref = ranges.matchChuoSobuLocalThroughPublishedFleetReference(p);
     if (!ref || ref.referenceOnly !== true ||
         ref.authorizesPNG !== false || ref.actualVehicleConfirmed !== false ||
         ref.model !== null || ref.formationId !== null) return null;
     var png = normalizeGalleryPngPath(ref.illustrationPng);
     var datedThrough = ref.status === "UNCONFIRMED_DATED_WORKING_REFERENCE";
+    var publishedThrough = ref.status === "UNCONFIRMED_PUBLISHED_THROUGH_FLEET_REFERENCE";
     return png ? {
       kind: "vehicle", iconSrc: png, planned: true,
       illustrative: true, representativeOnly: true,
       actualVehicleConfirmed: false,
-      illustrationModel: datedThrough ? ref.illustrationModel : "",
+      illustrationModel: datedThrough || publishedThrough ? ref.illustrationModel : "",
       illustrationRole: datedThrough ? "chuo-sobu-tozai-dated-working-reference-not-actual" :
+        publishedThrough ? (ref.throughOwner === "TokyoMetro" ?
+          "chuo-sobu-tozai-published-metro-fleet-not-actual" : "chuo-sobu-tozai-published-jr-fleet-not-actual") :
         "mixed-line-fleet-not-actual-carset"
     } : null;
   }

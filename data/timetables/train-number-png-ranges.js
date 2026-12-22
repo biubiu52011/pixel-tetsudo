@@ -6632,15 +6632,38 @@
       direction:"Eastbound",working:"69S",model:"東京メトロ15000系",
       reportTime:"09:33",diagram:"三鷹15:37―西船橋16:50",timetable:"115/118301"}
   ]);
-  function matchChuoSobuLocalThroughLiveReference(p) {
+  // 2701 现行 JR 659 / Metro 671 完整 Y/A ↔ S/K 接续表（2026-12-22 核对）。
+  // 双向、双日历 89+90+42+42=263 个不同的日历/方向车次，未漏掉
+  // 津田沼侧的独立区间。中野接续符号与终始点时刻、西船桥 0-3 分钟
+  // 到发接续分别核对；不根据后缀或末位数字推断车主。
+  // JR: https://timetables.jreast.co.jp/2701/timetable-v/659d1.html
+  //     https://timetables.jreast.co.jp/2701/timetable-v/659u1.html
+  //     https://timetables.jreast.co.jp/2701/timetable-v/659d2.html
+  //     https://timetables.jreast.co.jp/2701/timetable-v/659u2.html
+  // Metro: https://timetables.jreast.co.jp/2701/timetable-v/671u1.html
+  //        https://timetables.jreast.co.jp/2701/timetable-v/671d1.html
+  //        https://timetables.jreast.co.jp/2701/timetable-v/671u2.html
+  //        https://timetables.jreast.co.jp/2701/timetable-v/671d2.html
+  // 仅授予实时显示参考图，绝不延长 2611 SQL 或确认车型/编成。
+  var chuoSobuTozai2701PublishedPairs=Object.freeze({
+    weekday_Westbound:Object.freeze("485Y:485S 537Y:537S 641Y:641S 645Y:645S 591Y:591S 593Y:593S 665Y:665S 519Y:519S 631A:631S 629Y:629S 647Y:647S 675Y:675S 639A:639S 777Y:777S 743Y:743S 779Y:779S 759Y:759S 711A:711K 733Y:733S 789Y:789S 797A:797S 871Y:871S 809A:809K 785Y:785S 845Y:845S 849A:849S 891Y:891S 813A:813S 969Y:969S 905Y:905K 903Y:903K 981Y:981S 1059Y:1059S 1071Y:1071S 1119Y:1119S 1169Y:1169S 1281Y:1281S 1259Y:1259S 1371Y:1371S 1319Y:1319S 1469Y:1469S 1481Y:1481S 1585Y:1585S 1515Y:1515S 1555A:1555S 1623Y:1623S 1557Y:1557S 1513Y:1513S 1539Y:1539S 1611Y:1611K 1567Y:1567S 1595A:1595S 1675Y:1675S 1665A:1665S 1645Y:1645S 1671Y:1671S 1689Y:1689S 1751Y:1751S 1725Y:1725S 1749Y:1749S 1761Y:1761S 1719Y:1719S 1781Y:1781S 1721A:1721S 1863Y:1863S 1717A:1717S 1733Y:1733S 1705Y:1705K 1815A:1815S 1811Y:1811K 1867Y:1867S 1837Y:1837S 1983Y:1983S 1907A:1907K 1903A:1903K 1971Y:1971S 1927A:1927S 2061A:2061S 2009Y:2009K 2005Y:2005K 2111Y:2111K 755Y:755S 723Y:723S 835A:835S 1809Y:1809K 1855Y:1855S 1839Y:1839S 1829A:1829S 1869Y:1869S".split(" ")),
+    weekday_Eastbound:Object.freeze("506A:507K 604Y:605K 602A:603K 610Y:611K 684A:685S 636A:637S 640Y:641S 608A:609K 644Y:645S 790Y:791S 792A:793S 764Y:765S 718A:719S 730Y:731S 728Y:729S 846Y:847S 874A:875S 838Y:839S 876Y:877S 842Y:843S 878Y:879S 958Y:959S 910Y:911K 932Y:933S 988Y:989S 996Y:997S 970Y:971S 984Y:985S 944Y:945S 1090Y:1091S 1012Y:1013S 1068Y:1069S 1180Y:1181S 1158Y:1159S 1270Y:1271S 1218Y:1219S 1368Y:1369S 1380Y:1381S 1458Y:1459S 1470Y:1471S 1518Y:1519S 1568Y:1569S 1548Y:1549S 1680Y:1681S 1602Y:1603K 1684Y:1685S 1604Y:1605K 1614A:1615S 1608Y:1609K 1654Y:1655S 1622Y:1623S 1656A:1657S 1712Y:1713S 1738A:1739S 1710Y:1711K 1766Y:1767S 1794A:1795S 1774Y:1775S 1764Y:1765S 1744Y:1745S 1770A:1771S 1888Y:1889S 1850Y:1851S 1824Y:1825S 1848A:1849S 1860A:1861S 1818Y:1819S 1880A:1881S 1820Y:1821S 1862A:1863S 1916Y:1917S 1932Y:1933S 1904Y:1905K 1914A:1915S 1910Y:1911K 1966Y:1967S 2036Y:2037S 2082Y:2083S 2170Y:2171S 2126Y:2127S 2160Y:2161S 654Y:655S 688Y:689S 622Y:623S 734Y:735S 1728A:1729S 1768A:1769S 1882A:1883S 1806Y:1807K 1802Y:1803K".split(" ")),
+    holiday_Westbound:Object.freeze("617Y:617S 639Y:639S 629Y:629S 621Y:621S 749Y:749S 627Y:627S 741Y:741S 759Y:759S 723Y:723S 737Y:737S 811Y:811K 803Y:803K 845Y:845S 817Y:817S 929Y:929S 921Y:921S 949Y:949S 943Y:943S 1023Y:1023S 1003Y:1003K 1117Y:1117S 1121Y:1121S 1243Y:1243S 1223Y:1223S 1303Y:1303K 1317Y:1317S 1421Y:1421S 1443Y:1443S 1545Y:1545S 1523Y:1523S 1529Y:1529S 1503Y:1503K 1635Y:1635S 1617Y:1617S 1637Y:1637S 1621Y:1621S 1749Y:1749S 1743Y:1743S 1711Y:1711K 1723Y:1723S 1807Y:1807K 1803Y:1803K".split(" ")),
+    holiday_Eastbound:Object.freeze("610Y:611K 706Y:707K 702Y:703K 716Y:717S 738Y:739S 728Y:729S 820Y:821S 848Y:849S 826Y:827S 840A:841S 858Y:859S 922Y:923S 936Y:937S 902Y:903K 944Y:945S 1016Y:1017S 1028Y:1029S 1020Y:1021S 1142Y:1143S 1122Y:1123S 1202Y:1203K 1216Y:1217S 1320Y:1321S 1342Y:1343S 1422Y:1423S 1402Y:1403K 1516Y:1517S 1520Y:1521S 1548Y:1549S 1642Y:1643S 1610Y:1611K 1644Y:1645S 1622Y:1623S 1628Y:1629S 1702Y:1703K 1734Y:1735S 1716Y:1717S 1736Y:1737S 1820Y:1821S 1848Y:1849S 1842Y:1843S 1922Y:1923S".split(" "))
+  });
+  // 共用实时来源、安全及身份冲突守卫。同日运用参考与公布车队参考
+  // 是两个独立证据等级；前者不能通过后者扩大有效日期或确认实车。
+  function chuoSobuThroughLiveContext(p) {
+
     if (!p || p.positionSource !== "realtime-api" || p.estimated === true ||
         p.realtimePositionRecordPresent === false ||
         p.positionLineId !== "ChuoSobuLocal" ||
         String(p.displayLineId || p.positionLineId) !== "ChuoSobuLocal" ||
         p.sourceRailway !== "odpt.Railway:JR-East.ChuoSobuLocal" ||
         p.trainType !== "odpt.TrainType:JR-East.Local" ||
-        (p.trainOperator && !["JR-East","odpt.Operator:JR-East"].includes(p.trainOperator)) ||
-        (p.trainOwner && !["TokyoMetro","odpt.Operator:TokyoMetro"].includes(p.trainOwner)) ||
+        [p.trainOperator,p.operator].some(function(op){
+          return op && !["JR-East","odpt.Operator:JR-East"].includes(op);
+        }) ||
         /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||"")) ||
         p.vehicleIdentityStatus === "EXACT" || p.vehicleResolvedUpstream === true ||
         p.vehicleResolvedFromRealtime === true || p.actualVehicleConfirmed === true ||
@@ -6657,11 +6680,23 @@
     var date=String(p.serviceDate||"");
     var direction=String(p.railDirection||"").split(/[.:]/).pop();
     var calendar=sourceCalendar(p);
-    // The date itself is a verified weekday in these records; explicit
-    // contradictory or unknown calendars must not pass.
+    // 日历必须来自现有计划上下文；不能把号码后缀当作来源。
     if (!/^[0-9]{3,4}[YA]$/.test(number) ||
         String(p.trainId||"") !== "odpt.Train:JR-East.ChuoSobuLocal."+number ||
         ((p.calendarType||p.serviceId||p.timetableCalendar) && !calendar)) return null;
+    if ((direction!=="Westbound" && direction!=="Eastbound") ||
+        (Number(number.slice(0,-1))%2===0)!==(direction==="Eastbound")) return null;
+    return {number:number,date:date,direction:direction,calendar:calendar};
+  }
+  function chuoSobuThroughOwnerMatches(p,owner) {
+    return [p.trainOwner,p.assignmentOperator].every(function(op){
+      return !op || String(op).replace(/^odpt\.(?:Operator|TrainOwner):/,"")===owner;
+    });
+  }
+  function matchChuoSobuLocalThroughLiveReference(p) {
+    var ctx=chuoSobuThroughLiveContext(p);
+    if (!ctx || !chuoSobuThroughOwnerMatches(p,"TokyoMetro")) return null;
+    var number=ctx.number,date=ctx.date,direction=ctx.direction,calendar=ctx.calendar;
     var refs=chuoSobuTozaiDatedReferences.filter(function(row){
       return row.date===date && row.number===number && row.direction===direction &&
         (!calendar || calendar===row.calendar);
@@ -6679,6 +6714,38 @@
       referenceOnly:true,authorizesIllustration:true,authorizesPNG:false,
       actualVehicleConfirmed:false,model:null,formationId:null,
       illustrationModel:model,illustrationPng:png,status:"UNCONFIRMED_DATED_WORKING_REFERENCE"};
+  }
+
+  // 官方只确认公布接续的车队，不确认当天实际车辆。固定选择线路
+  // 代表图（不是在四种候选中择第一张可用图）。若图不在授权图库
+  // 或实际车型冲突，仍保留中性点。Metro 多车型见官方车辆介绍：
+  // https://www.tokyometro.jp/corporate/enterprise/passenger_rail/cars/working/index.html
+  // JR E231-800 东西线直通：https://media.jreast.co.jp/articles/1723
+  function matchChuoSobuLocalThroughPublishedFleetReference(p) {
+    var ctx=chuoSobuThroughLiveContext(p);
+    if (!ctx || !ctx.calendar) return null;
+    var date=ctx.date,parsed=new Date(date+"T12:00:00Z");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(parsed.getTime()) ||
+        parsed.toISOString().slice(0,10)!==date || date<"2026-12-21" || date>="2027-03-13") return null;
+    var pairs=chuoSobuTozai2701PublishedPairs[ctx.calendar+"_"+ctx.direction]||[];
+    var matches=pairs.filter(function(pair){return pair.split(":")[0]===ctx.number;});
+    if (matches.length!==1) return null;
+    var metroNumber=matches[0].split(":")[1];
+    var metro=metroNumber.endsWith("S");
+    var owner=metro?"TokyoMetro":"JR-East";
+    if (!chuoSobuThroughOwnerMatches(p,owner)) return null;
+    var model=metro?"東京メトロ15000系":"E231系800番台（東西線直通）";
+    var png=metro?tozaiMetroArtwork[model]:"../images/列车/JR東日本/JR東日本_E231系_800番台.png";
+    var garage=root.VehicleGaragePngMap;
+    if (!png || !garage || typeof garage.matchModelPath!=="function" ||
+        !garage.matchModelPath(model,png,"ChuoSobuLocal")) return null;
+    return {lineId:"ChuoSobuLocal",trainNumber:ctx.number,metroNumber:metroNumber,
+      serviceDate:date,calendarType:ctx.calendar,throughOwner:owner,
+      numberSource:"jreast-2701-published-exact-through-service-pair",
+      referenceOnly:true,authorizesIllustration:true,authorizesPNG:false,
+      actualVehicleConfirmed:false,model:null,formationId:null,
+      candidateModels:metro?Object.keys(tozaiMetroArtwork):[model],
+      illustrationModel:model,illustrationPng:png,status:"UNCONFIRMED_PUBLISHED_THROUGH_FLEET_REFERENCE"};
   }
 
   // Tobu's Kameido / Daishi A/B/C and nD values are published timetable
@@ -6788,6 +6855,8 @@
     matchChuoRapidLiveReference:matchChuoRapidLiveReference,
     matchChuoSobuLocalBCLiveNumber:matchChuoSobuLocalBCLiveNumber,
     matchChuoSobuLocalThroughLiveReference:matchChuoSobuLocalThroughLiveReference,
+    chuoSobuTozai2701PublishedPairs:chuoSobuTozai2701PublishedPairs,
+    matchChuoSobuLocalThroughPublishedFleetReference:matchChuoSobuLocalThroughPublishedFleetReference,
     matchItoFleetCandidates:matchItoFleetCandidates,
     matchHachikoSouthCandidates:matchHachikoSouthCandidates,
     txPublishedNumberBands:txPublishedNumberBands,

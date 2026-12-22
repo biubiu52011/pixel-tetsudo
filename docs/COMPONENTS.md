@@ -58,6 +58,13 @@
 只授予图库参考图。此入口独立于旧 2611 Y/A 表；未知日期、号码、方向、精确车型或编成冲突
 不作推断。TrainVehicle 适配为计划参考 PNG，trains-render 四语标明实际车型及编组未确认；
 不改变原位置、身份、计划及车次，不改变 SQL/API；后续新增证据必须精确登记。
+`TrainNumberPngRanges.matchChuoSobuLocalThroughPublishedFleetReference` 独立维护 2701
+659/671 平休日上下行 89/90/42/42（263）完整 Y/A↔S/K 车次，经中野接续和西船桥
+到发时刻核对。2026-12-21 至 2027-03-12，真实 JR ODPT 实体、线路、方向、日历、
+车主冲突与图库全部符合时，S 使用明确标注的 Metro 15000 混合车队代表图、K 使用
+E231-800 JR 直通车队代表图；并不证明实际车型。原当天 C 级图优先，旧 2611 精确
+车型规则、SQL/API 及位置/身份保持不变。回归入口同上；改点须重新核对现行公布接续。
+
 
 
 `TrainNumberPngRanges.matchChuoRapidLiveReference` 区分中央快速线实时图与旧 2611 时刻表授权：

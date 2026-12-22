@@ -2061,6 +2061,17 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         : (rapidExpress?"定期特急車両参考図：":"路線車両参考図：")+rapidModel+"（実車種及び編成未確認）";
       return title?title+" · "+rapidNote:rapidNote;
     }
+    if (spec.illustrationRole === "chuo-sobu-tozai-published-metro-fleet-not-actual" ||
+        spec.illustrationRole === "chuo-sobu-tozai-published-jr-fleet-not-actual") {
+      var metroThrough=spec.illustrationRole==="chuo-sobu-tozai-published-metro-fleet-not-actual";
+      var fleetModel=String(spec.illustrationModel||"");
+      var fleetNote=/^zh/.test(lang)
+        ? "直通车队代表图："+fleetModel+(metroThrough?"（Metro 05／07／15000系混合运用；":"（JR直通运用；")+"实际车型及编组未确认）"
+        : lang==="en" ? "Through-service fleet illustration: "+fleetModel+(metroThrough?" (mixed Metro 05/07/15000 fleet; ":" (JR through-service fleet; ")+"actual model and formation unconfirmed)"
+        : lang==="ko" ? "직통 차량 참고 그림: "+fleetModel+(metroThrough?" (메트로 05/07/15000계 혼합 운용, ":" (JR 직통 운용, ")+"실제 차종 및 편성 미확인)"
+        : "直通車両参考図："+fleetModel+(metroThrough?"（メトロ05・07・15000系共通運用・":"（JR直通運用・")+"実車種及び編成未確認）";
+      return title?title+" · "+fleetNote:fleetNote;
+    }
     if (spec.illustrationRole === "chuo-sobu-tozai-dated-working-reference-not-actual") {
       var throughModel=String(spec.illustrationModel||"");
       var throughNote=/^zh/.test(lang)
