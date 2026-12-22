@@ -648,7 +648,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   // AREUM 专项 after 仅保存内容变更，不含图片；新增图片由严格授权映射另计。
   const areumContentReview = JSON.parse(source('data/audits/tourism-areum-bagel-image-intake-20261218.json'));
   assert.ok(areumContentReview.after.menu.every(m=>!m.img&&!m.cover));
-  const reviewedRecords = [...reconciliation.records,...subsequentReviews,areumContentReview,JSON.parse(source('data/audits/tourism-yoshokudo-review-20261219.json')),JSON.parse(source('data/audits/tourism-umetsuba-review-20261219.json')),JSON.parse(source('data/audits/tourism-nagami-review-20261220.json')),JSON.parse(source('data/audits/tourism-wakafuji-review-20261220.json')),JSON.parse(source('data/audits/tourism-vietmart-review-20261220.json')),JSON.parse(source('data/audits/tourism-zawasan-review-20261221.json')),JSON.parse(source('data/audits/tourism-hinodeyu-motoasakusa-review-20261221.json')),JSON.parse(source('data/audits/tourism-shinohara-maruyoshi-fuurin-review-20261221.json'))];
+  const reviewedRecords = [...reconciliation.records,...subsequentReviews,areumContentReview,JSON.parse(source('data/audits/tourism-yoshokudo-review-20261219.json')),JSON.parse(source('data/audits/tourism-umetsuba-review-20261219.json')),JSON.parse(source('data/audits/tourism-nagami-review-20261220.json')),JSON.parse(source('data/audits/tourism-wakafuji-review-20261220.json')),JSON.parse(source('data/audits/tourism-vietmart-review-20261220.json')),JSON.parse(source('data/audits/tourism-zawasan-review-20261221.json')),JSON.parse(source('data/audits/tourism-hinodeyu-motoasakusa-review-20261221.json')),JSON.parse(source('data/audits/tourism-shinohara-maruyoshi-fuurin-review-20261221.json')),JSON.parse(source('data/audits/tourism-matsuzaki-daihodo-review-20261222.json'))];
   const prior=countMedia(reviewedRecords.map(r=>r.before));
   const next=countMedia(reviewedRecords.map(r=>r.after));
   assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image - withdrawal.totals.items + restored.size - formatReview.removed.length,
@@ -756,6 +756,8 @@ test('recommendations and practical visit notes are separate and generated snaps
   }
   const zReview=JSON.parse(source('data/audits/tourism-zawasan-review-20261221.json'));
   reconcileNotes(zReview.name,zReview.before,zReview.after);
+  const matsuReview=JSON.parse(source('data/audits/tourism-matsuzaki-daihodo-review-20261222.json'));
+  reconcileNotes(matsuReview.name,matsuReview.before,matsuReview.after);
   for(const spot of data.spots) assert.deepEqual(spot.visitNotes ?? [],expectedNotes.get(spot.name) ?? [],spot.name);
   assert.equal(noteCount,merchants.reduce((n,s)=>n+(expectedNotes.get(s.name)||[]).length,0));
   const compact = JSON.stringify(data);
@@ -1665,10 +1667,16 @@ test('ZAKURO lamp workshop retains official May 2026 rates and visitor restricti
 test('松崎大包堂：工房体验和预约信息按区官方证据展示', () => {
   const spot=JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name==='松崎大包堂');
   const review=JSON.parse(source('data/core/tourism_matsuzaki_review_20261216.json'));
-  assert.deepEqual(spot, afterPhase2Formatting(review.after, 'hours'));
+  const next=JSON.parse(source('data/audits/tourism-matsuzaki-daihodo-review-20261222.json'));
+  assert.deepEqual(next.before, afterPhase2Formatting(review.after, 'hours'));
+  assert.deepEqual(spot,next.after);
   assert.equal(spot.tourismType,'shop');
   assert.ok(spot.tags.includes('craft') && spot.tags.includes('experience'));
-  assert.equal(spot.menu.length,1);
+  assert.equal(spot.menu.length,3);
+  assert.deepEqual(spot.coord,[35.749335,139.781253]);
+  assert.deepEqual(spot.menu.slice(1).map(m=>[m.item,m.price,m.kind,m.sourceType]),[['木曽海道六十九次「長久保」','3,000円','product','official'],['名所江戸百景','各10,000円','product','official']]);
+  assert.match(spot.visitNotes[1].text,/参考価格.*在庫/);
+  for(const lang of ['ja','zh','en','ko']) assert.ok(spot.menu_i18n[1][lang] && spot.menu_i18n[2][lang] && spot.visitNotes[1].i18n[lang]);
   assert.equal(spot.menu[0].price,'1,000円');
   assert.equal(spot.menu[0].sourceType,'official');
   assert.equal(spot.menu[0].kind,'experience');
@@ -2303,7 +2311,10 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
   const fuurinImages=JSON.parse(source('data/audits/tourism-shinohara-maruyoshi-fuurin-image-intake-20261221.json'));
   assert.equal(fuurinImages.baselineMenuMissing,fuurin.remainingMenuMissing);
   assert.equal(fuurinImages.remainingMenuMissing,fuurinImages.baselineMenuMissing-fuurinImages.officialImageIntake.activeMappings.length);
-  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,fuurinImages.remainingMenuMissing);
+  const matsu=JSON.parse(source('data/audits/tourism-matsuzaki-daihodo-review-20261222.json'));
+  assert.equal(matsu.baselineMenuMissing,fuurinImages.remainingMenuMissing);
+  assert.equal(matsu.remainingMenuMissing,matsu.baselineMenuMissing+matsu.addedMenuItems);
+  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,matsu.remainingMenuMissing);
   assert.equal(spots.filter(s=>!s.image).length,vietmart.remainingCoverMissing);
 });
 

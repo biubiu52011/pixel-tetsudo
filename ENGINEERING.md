@@ -225,6 +225,8 @@ Supabase 时刻表数据代表公布计划：修订版本、生效日期、运�
 
 2026-12-21 篠原まるよし風鈴两项体验照片获用户明确授权，通过 `data/audits/tourism-shinohara-maruyoshi-fuurin-image-intake-20261221.json` 的 `officialImageIntake.activeMappings` 独立审核（原始 JPEG，无裁切、重编码）；官网店面照片替换原封面，旧原件保留在不发布退役归档。价格、预约条件与来源不变。
 
+2026-12-22 松崎大包堂专项审计 `data/audits/tourism-matsuzaki-daihodo-review-20261222.json` 延续推荐项目历史基线，区官网两项版画为参考价格（不承诺库存或实时价格），与原有预约体验独立；新图未经授权不入库。
+
 2026-12-21 合羽桥道具街专项事实和既有主图署名复核见 `data/audits/tourism-kappabashi-review-20261221.json`；保留原图，Commons 缩略图解码像素一致，补全 CC BY-SA 4.0 许可来源。代表点采用台东区官方观光地图坐标，不推测街区边界；指南仍为纯文字。
 
 合羽桥道具街地图续审 `data/core/tourism_geometry_audit_kappabashi_20261221.json` 按菊屋桥至金龙小学前两端交叉道路节点选取真实命名中心线（约875m），代表点采用沿线长度中点附近节点；排除东西向合羽桥本通，不绘制店铺用地边界。沿用 §6.2 双引擎线型适配，历史官方代表点证据保留。

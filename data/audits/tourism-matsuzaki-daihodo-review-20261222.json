@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-22",
+  "name": "松崎大包堂",
+  "base": "58b4dbd5ce50f4860f51ada128a706c668fcc657",
+  "sources": [
+    "https://www.city.arakawa.tokyo.jp/a016/bunkageijutsu/dento/matsuzaki-hiroshige.html",
+    "https://www.city.arakawa.tokyo.jp/a016/bunkageijutsu/dento/matsuzaki-keizaburo.html",
+    "https://www.city.arakawa.tokyo.jp/documents/3825/monospoguide1.pdf#page=10",
+    "https://www.navitime.co.jp/poi?spot=02022-1281280"
+  ],
+  "coordinateEvidence": {
+    "before": [
+      35.749588,
+      139.781234
+    ],
+    "after": [
+      35.749335,
+      139.781253
+    ],
+    "source": "NAVITIME 工房详情，地址和电话与区官方一致；约28米校正。"
+  },
+  "notes": [
+    "区官方2025-03-09更新的两项作品展示参考价，不代表现有库存或实时售价。",
+    "保留区指南预约、体验费用及营业时间差异。",
+    "既有封面保留；3张新图尚待用户确认公开使用授权，未入库。"
+  ],
+  "baselineMenuMissing": 440,
+  "addedMenuItems": 2,
+  "remainingMenuMissing": 442,
+  "before": {
+    "name": "松崎大包堂",
+    "coord": [
+      35.749588,
+      139.781234
+    ],
+    "dist": "東京メトロ千代田線 町屋駅1番出口 徒歩15分（区の見学・体験ガイド）",
+    "desc": "町屋にある江戸木版画の摺りを専門とする工房。松崎啓三郎氏は1952年から摺りの修業を重ね、4年後に町屋で独立した。荒川区指定無形文化財保持者に認定され、息子の浩繁氏も技術を受け継いでいる。\n\n江戸木版画は絵師・彫師・摺師の分業で制作される。摺師は版木に色を付け、和紙を重ねて馬楝で摺り、多色摺りの作品を仕上げる。工房では浮世絵や近現代の版画のほか、菓子箱の上紙、祝儀袋、千社札なども手掛けてきた。\n\n荒川区の見学・体験ガイドでは、工房の見学と木版画摺り体験を案内している。体験では自分で摺った木版画を持ち帰ることができる。いずれも事前予約が必要。",
+    "tags": [
+      "all",
+      "history",
+      "craft",
+      "experience"
+    ],
+    "image": "../images/観光地/松崎大包堂.jpg",
+    "hours": "9:00～18:00／不定休\n区の案内。見学・体験は要予約",
+    "fee": "木版画摺体験 1,000円（約30分、区の案内による参考料金）",
+    "name_i18n": {
+      "ja": "松崎大包堂",
+      "zh": "松崎大包堂",
+      "en": "Matsuzaki Daihodō",
+      "ko": "마쓰자키 다이호도"
+    },
+    "desc_i18n": {
+      "ja": "町屋にある江戸木版画の摺りを専門とする工房。松崎啓三郎氏は1952年から摺りの修業を重ね、4年後に町屋で独立した。荒川区指定無形文化財保持者に認定され、息子の浩繁氏も技術を受け継いでいる。\n\n江戸木版画は絵師・彫師・摺師の分業で制作される。摺師は版木に色を付け、和紙を重ねて馬楝で摺り、多色摺りの作品を仕上げる。工房では浮世絵や近現代の版画のほか、菓子箱の上紙、祝儀袋、千社札なども手掛けてきた。\n\n荒川区の見学・体験ガイドでは、工房の見学と木版画摺り体験を案内している。体験では自分で摺った木版画を持ち帰ることができる。いずれも事前予約が必要。",
+      "zh": "位于町屋的江户木版画摺印工房。松崎启三郎于1952年开始学习摺印技艺，四年后在町屋独立开设工房，获认定为荒川区指定无形文化财保持者，其子浩繁也继承了这门技艺。\n\n江户木版画由画师、雕版师和摺印师分工完成。摺印师在木版上着色，覆盖和纸并用马楝擦印，制作多色版画。工房除浮世绘、近现代版画外，还制作点心盒包装纸、礼金袋和千社札等。\n\n荒川区参观体验指南介绍了工房参观及木版画摺印体验。体验者可以带走亲手制作的版画，两项活动均需提前预约。",
+      "en": "An Edo woodblock printing workshop in Machiya specializing in hand printing. Keizaburo Matsuzaki began his apprenticeship in 1952 and established his own workshop four years later. Recognized as a holder of Arakawa Ward's designated intangible cultural heritage, he passed on the craft to his son Hiroshige.\n\nEdo woodblock prints are made through collaboration between artists, carvers and printers. The printer applies color to the blocks and uses a baren to transfer it onto washi paper, creating multicolor prints. The workshop has produced ukiyo-e, modern prints, confectionery box wrappers, ceremonial envelopes and senjafuda slips.\n\nArakawa Ward's visitor guide lists workshop tours and woodblock printing experiences. Participants can take their own print home. Advance reservations are required for both.",
+      "ko": "마치야에 있는 에도 목판화 찍기 전문 공방이다. 마쓰자키 게이자부로는 1952년 수련을 시작해 4년 뒤 마치야에서 독립했다. 아라카와구 지정 무형문화재 보유자로 인정받았으며 아들 히로시게도 기술을 계승했다.\n\n에도 목판화는 그림을 그리는 화사, 판을 새기는 조각 장인, 인쇄 장인의 분업으로 제작된다. 인쇄 장인은 목판에 색을 칠하고 화지를 얹어 바렌으로 문질러 다색 판화를 완성한다. 공방에서는 우키요에와 근현대 판화 외에 과자 상자 포장지, 축의금 봉투, 센자후다 등도 제작해 왔다.\n\n아라카와구 견학·체험 안내에는 공방 견학과 목판화 찍기 체험이 소개되어 있다. 직접 찍은 판화를 가져갈 수 있으며 두 프로그램 모두 사전 예약이 필요하다."
+    },
+    "hours_i18n": {
+      "ja": "9:00～18:00／不定休\n区の案内。見学・体験は要予約",
+      "zh": "9:00–18:00／不定休\n区政府指南；参观、体验须预约",
+      "en": "09:00–18:00; irregular closures\nward guide; tours and experiences by reservation",
+      "ko": "9:00~18:00 / 부정기 휴무\n구 안내; 견학·체험 예약 필수"
+    },
+    "fee_i18n": {
+      "ja": "木版画摺体験 1,000円（約30分、区の案内による参考料金）",
+      "zh": "木版画摺印体验 1,000日元（约30分钟，区政府指南参考价）",
+      "en": "Woodblock printing experience ¥1,000 (about 30 minutes; ward guide reference price)",
+      "ko": "목판화 찍기 체험 1,000엔(약 30분, 구 안내 기준 참고 요금)"
+    },
+    "address": "東京都荒川区町屋3-31-16",
+    "tourismType": "shop",
+    "menu": [
+      {
+        "item": "木版画摺体験",
+        "price": "1,000円",
+        "kind": "experience",
+        "sourceType": "official",
+        "sourceUrl": "https://www.city.arakawa.tokyo.jp/documents/3825/monospoguide1.pdf#page=10",
+        "verifiedAt": "2026-12-16"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "木版画摺体験",
+        "zh": "木版画摺印体验",
+        "en": "Woodblock printing experience",
+        "ko": "목판화 찍기 체험"
+      }
+    ],
+    "visitNotes": [
+      {
+        "text": "見学・体験は事前予約制。電話03-3892-3280で開催日時・人数・料金を確認してください。東京都の紹介には8:30～11:00、12:00～15:00（土日祝休）との別記載もあるため、訪問前の確認を推奨します。",
+        "i18n": {
+          "ja": "見学・体験は事前予約制。電話03-3892-3280で開催日時・人数・料金を確認してください。東京都の紹介には8:30～11:00、12:00～15:00（土日祝休）との別記載もあるため、訪問前の確認を推奨します。",
+          "zh": "参观及体验均需提前预约，请致电03-3892-3280确认时间、人数及费用。东京都介绍另载8:30–11:00、12:00–15:00（周末及节假日休息），请在到访前确认。",
+          "en": "Reserve tours and experiences in advance. Call 03-3892-3280 to confirm timing, group size and fees. A Tokyo Metropolitan Government profile lists different hours (08:30–11:00 and 12:00–15:00, closed weekends and holidays), so confirm before visiting.",
+          "ko": "견학·체험은 사전 예약제이다. 03-3892-3280으로 일시·인원·요금을 확인한다. 도쿄도 소개에는 8:30~11:00, 12:00~15:00(주말·공휴일 휴무)로도 기재되어 있어 방문 전 확인을 권장한다."
+        }
+      }
+    ]
+  },
+  "after": {
+    "name": "松崎大包堂",
+    "coord": [
+      35.749335,
+      139.781253
+    ],
+    "dist": "東京メトロ千代田線 町屋駅1番出口 徒歩15分（区の見学・体験ガイド）",
+    "desc": "町屋にある江戸木版画の摺りを専門とする工房。松崎啓三郎氏は1952年から摺りの修業を重ね、4年後に町屋で独立した。荒川区指定無形文化財保持者に認定され、息子の浩繁氏も技術を受け継いでいる。浩繁氏も2019年度に荒川区登録無形文化財保持者に認定された。\n\n江戸木版画は絵師・彫師・摺師の分業で制作される。摺師は版木に色を付け、和紙を重ねて馬楝で摺り、多色摺りの作品を仕上げる。工房では浮世絵や近現代の版画のほか、菓子箱の上紙、祝儀袋、千社札なども手掛けてきた。\n\n荒川区の見学・体験ガイドでは、工房の見学と木版画摺り体験を案内している。体験では自分で摺った木版画を持ち帰ることができる。いずれも事前予約が必要。",
+    "tags": [
+      "all",
+      "history",
+      "craft",
+      "experience"
+    ],
+    "image": "../images/観光地/松崎大包堂.jpg",
+    "hours": "9:00～18:00／不定休\n区の案内。見学・体験は要予約",
+    "fee": "木版画摺体験 1,000円（約30分、区の案内による参考料金）",
+    "name_i18n": {
+      "ja": "松崎大包堂",
+      "zh": "松崎大包堂",
+      "en": "Matsuzaki Daihodō",
+      "ko": "마쓰자키 다이호도"
+    },
+    "desc_i18n": {
+      "ja": "町屋にある江戸木版画の摺りを専門とする工房。松崎啓三郎氏は1952年から摺りの修業を重ね、4年後に町屋で独立した。荒川区指定無形文化財保持者に認定され、息子の浩繁氏も技術を受け継いでいる。浩繁氏も2019年度に荒川区登録無形文化財保持者に認定された。\n\n江戸木版画は絵師・彫師・摺師の分業で制作される。摺師は版木に色を付け、和紙を重ねて馬楝で摺り、多色摺りの作品を仕上げる。工房では浮世絵や近現代の版画のほか、菓子箱の上紙、祝儀袋、千社札なども手掛けてきた。\n\n荒川区の見学・体験ガイドでは、工房の見学と木版画摺り体験を案内している。体験では自分で摺った木版画を持ち帰ることができる。いずれも事前予約が必要。",
+      "zh": "位于町屋的江户木版画摺印工房。松崎启三郎于1952年开始学习摺印技艺，四年后在町屋独立开设工房，获认定为荒川区指定无形文化财保持者，其子浩繁也继承了这门技艺。浩繁于2019年度获认定为荒川区登记无形文化财保持者。\n\n江户木版画由画师、雕版师和摺印师分工完成。摺印师在木版上着色，覆盖和纸并用马楝擦印，制作多色版画。工房除浮世绘、近现代版画外，还制作点心盒包装纸、礼金袋和千社札等。\n\n荒川区参观体验指南介绍了工房参观及木版画摺印体验。体验者可以带走亲手制作的版画，两项活动均需提前预约。",
+      "en": "An Edo woodblock printing workshop in Machiya specializing in hand printing. Keizaburo Matsuzaki began his apprenticeship in 1952 and established his own workshop four years later. Recognized as a holder of Arakawa Ward's designated intangible cultural heritage, he passed on the craft to his son Hiroshige. Hiroshige was recognized in fiscal 2019 as a holder of Arakawa Ward’s registered intangible cultural heritage.\n\nEdo woodblock prints are made through collaboration between artists, carvers and printers. The printer applies color to the blocks and uses a baren to transfer it onto washi paper, creating multicolor prints. The workshop has produced ukiyo-e, modern prints, confectionery box wrappers, ceremonial envelopes and senjafuda slips.\n\nArakawa Ward's visitor guide lists workshop tours and woodblock printing experiences. Participants can take their own print home. Advance reservations are required for both.",
+      "ko": "마치야에 있는 에도 목판화 찍기 전문 공방이다. 마쓰자키 게이자부로는 1952년 수련을 시작해 4년 뒤 마치야에서 독립했다. 아라카와구 지정 무형문화재 보유자로 인정받았으며 아들 히로시게도 기술을 계승했다.히로시게도 2019년도에 아라카와구 등록 무형문화재 보유자로 인정받았다.\n\n에도 목판화는 그림을 그리는 화사, 판을 새기는 조각 장인, 인쇄 장인의 분업으로 제작된다. 인쇄 장인은 목판에 색을 칠하고 화지를 얹어 바렌으로 문질러 다색 판화를 완성한다. 공방에서는 우키요에와 근현대 판화 외에 과자 상자 포장지, 축의금 봉투, 센자후다 등도 제작해 왔다.\n\n아라카와구 견학·체험 안내에는 공방 견학과 목판화 찍기 체험이 소개되어 있다. 직접 찍은 판화를 가져갈 수 있으며 두 프로그램 모두 사전 예약이 필요하다."
+    },
+    "hours_i18n": {
+      "ja": "9:00～18:00／不定休\n区の案内。見学・体験は要予約",
+      "zh": "9:00–18:00／不定休\n区政府指南；参观、体验须预约",
+      "en": "09:00–18:00; irregular closures\nward guide; tours and experiences by reservation",
+      "ko": "9:00~18:00 / 부정기 휴무\n구 안내; 견학·체험 예약 필수"
+    },
+    "fee_i18n": {
+      "ja": "木版画摺体験 1,000円（約30分、区の案内による参考料金）",
+      "zh": "木版画摺印体验 1,000日元（约30分钟，区政府指南参考价）",
+      "en": "Woodblock printing experience ¥1,000 (about 30 minutes; ward guide reference price)",
+      "ko": "목판화 찍기 체험 1,000엔(약 30분, 구 안내 기준 참고 요금)"
+    },
+    "address": "東京都荒川区町屋3-31-16",
+    "tourismType": "shop",
+    "menu": [
+      {
+        "item": "木版画摺体験",
+        "price": "1,000円",
+        "kind": "experience",
+        "sourceType": "official",
+        "sourceUrl": "https://www.city.arakawa.tokyo.jp/documents/3825/monospoguide1.pdf#page=10",
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "item": "木曽海道六十九次「長久保」",
+        "price": "3,000円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.city.arakawa.tokyo.jp/a016/bunkageijutsu/dento/matsuzaki-hiroshige.html",
+        "verifiedAt": "2026-12-22"
+      },
+      {
+        "item": "名所江戸百景",
+        "price": "各10,000円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.city.arakawa.tokyo.jp/a016/bunkageijutsu/dento/matsuzaki-keizaburo.html",
+        "verifiedAt": "2026-12-22"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "木版画摺体験",
+        "zh": "木版画摺印体验",
+        "en": "Woodblock printing experience",
+        "ko": "목판화 찍기 체험"
+      },
+      {
+        "ja": "木曽海道六十九次「長久保」",
+        "zh": "木曾海道六十九次「长久保」",
+        "en": "Sixty-nine Stations of the Kisokaidō: Nagakubo",
+        "ko": "기소카이도 69역 「나가쿠보」"
+      },
+      {
+        "ja": "名所江戸百景",
+        "zh": "名所江户百景",
+        "en": "One Hundred Famous Views of Edo",
+        "ko": "명소 에도 백경"
+      }
+    ],
+    "visitNotes": [
+      {
+        "text": "見学・体験は事前予約制。電話03-3892-3280で開催日時・人数・料金を確認してください。東京都の紹介には8:30～11:00、12:00～15:00（土日祝休）との別記載もあるため、訪問前の確認を推奨します。",
+        "i18n": {
+          "ja": "見学・体験は事前予約制。電話03-3892-3280で開催日時・人数・料金を確認してください。東京都の紹介には8:30～11:00、12:00～15:00（土日祝休）との別記載もあるため、訪問前の確認を推奨します。",
+          "zh": "参观及体验均需提前预约，请致电03-3892-3280确认时间、人数及费用。东京都介绍另载8:30–11:00、12:00–15:00（周末及节假日休息），请在到访前确认。",
+          "en": "Reserve tours and experiences in advance. Call 03-3892-3280 to confirm timing, group size and fees. A Tokyo Metropolitan Government profile lists different hours (08:30–11:00 and 12:00–15:00, closed weekends and holidays), so confirm before visiting.",
+          "ko": "견학·체험은 사전 예약제이다. 03-3892-3280으로 일시·인원·요금을 확인한다. 도쿄도 소개에는 8:30~11:00, 12:00~15:00(주말·공휴일 휴무)로도 기재되어 있어 방문 전 확인을 권장한다."
+        }
+      },
+      {
+        "text": "掲載版画の価格は区公式サイト（2025年3月9日更新）の参考価格です。現在の価格、在庫・購入方法は工房にご確認ください。",
+        "i18n": {
+          "ja": "掲載版画の価格は区公式サイト（2025年3月9日更新）の参考価格です。現在の価格、在庫・購入方法は工房にご確認ください。",
+          "zh": "版画价格来自荒川区官网（2025年3月9日更新），仅供参考。当前售价、库存和购买方式请向工房确认。",
+          "en": "Print prices are reference prices from the ward website (updated March 9, 2025). Confirm current prices, availability and purchase arrangements with the workshop.",
+          "ko": "판화 가격은 구 공식 사이트(2025년 3월 9일 갱신)의 참고 가격이다. 현재 가격, 재고 및 구매 방법은 공방에 확인한다."
+        }
+      }
+    ]
+  }
+}
