@@ -4329,3 +4329,86 @@ test('TX reviewed June source ranges accept later imported batches without new d
  assert.equal(match(item('2026-06-13','TX-2000系','2166F','tx-observation-20260613-20260614-loo-ool')),null,'Saturday cannot borrow weekday calendar');
  assert.equal(match({...p,sqlPublishedNumberFleetReference:{...p.sqlPublishedNumberFleetReference,reportedEvidenceGrade:'D'}}),null);
 });
+
+// ChuoRapid current live references do not extend the 2611 historical plan.
+function chuoRapidLive(number,extra={}){
+  return live({trainNumber:number,trainId:'odpt.Train:JR-East.ChuoRapid.'+number,
+    positionLineId:'ChuoRapid',displayLineId:'ChuoRapid',
+    sourceRailway:'odpt.Railway:JR-East.ChuoRapid',trainOperator:'JR-East',
+    serviceDate:'2026-12-22',calendarType:'weekday',
+    railDirection:Number(number.slice(0,-1))%2===0?'odpt.RailDirection:Inbound':'odpt.RailDirection:Outbound',
+    trainType:'odpt.TrainType:JR-East.'+(number.endsWith('M')?'LimitedExpress':'Rapid'),
+    realtimePositionRecordPresent:true,...extra});
+}
+test('ChuoRapid December real T/H positions receive E233 line illustrations, not actual identities',()=>{
+  const numbers='1405H 1467T 1459T 1320H 1429H 1384T 1455T 1378T 1435T 1394T 1340T 1445T 1314H 1381T 1324T 1387T 1307H 1428T 1353T 1333T 1368T 1323T 1410H 1349T 1402H 1430T 1391T 1438T 1474T'.split(' ');
+  for(const n of numbers){
+    for(const type of ['Local','Rapid','ChuoRapid','OmeRapid','ChuoSpecialRapid','OmeSpecialRapid','CommuterRapid','SpecialRapid','CommuterSpecialRapid']){
+      const p=chuoRapidLive(n,{trainType:'odpt.TrainType:JR-East.'+type});
+      const before=JSON.stringify(p);
+      const ref=root.TrainNumberPngRanges.matchChuoRapidLiveReference(p);
+      assert.equal(ref?.illustrationModel,'E233系0番台',n+'/'+type);
+      assert.equal(ref.authorizesPNG,false);
+      assert.equal(ref.model,null);
+      assert.equal(ref.formationId,null);
+      assert.equal(root.TrainVehicle.lookupTrainNumberRangePng(p),null);
+      const spec=marker(p,'ChuoRapid');
+      assert.equal(spec.kind,'vehicle',n);
+      assert.equal(spec.planned,true);
+      assert.equal(spec.illustrative,true);
+      assert.equal(root.TrainVehicle.selectMarkerArtwork(p,false).actualVehicleConfirmed,false);
+      assert.match(spec.iconSrc,/JR東日本_E233系_0番台\.png$/);
+      assert.equal(JSON.stringify(p),before);
+    }
+  }
+});
+test('ChuoRapid 2701 official 68 regular express train numbers are E353 illustrations on both calendars',()=>{
+  const out='1M 5003M 2103M 5M 3107M 2107M 9M 3111M 2111M 13M 3115M 2115M 17M 3119M 21M 3123M 25M 3127M 29M 3131M 33M 5135M 37M 5139M 5041M 5143M 5045M 5147M 5049M 5151M 5053M 5055M 5157M 5159M'.split(' ');
+  const inbound='5102M 5004M 5106M 5008M 5110M 5012M 5114M 5016M 18M 3120M 22M 3124M 26M 3128M 30M 3132M 2132M 34M 3136M 2136M 38M 3140M 42M 44M 2144M 46M 3148M 2148M 5050M 3152M 54M 3156M 3158M 60M'.split(' ');
+  assert.equal(new Set([...out,...inbound]).size,68);
+  for(const [calendarType,serviceDate] of [['weekday','2026-12-22'],['holiday','2027-01-02']]){
+    for(const [list,dir] of [[out,'Outbound'],[inbound,'Inbound']]){
+      for(const n of list){
+        const p=chuoRapidLive(n,{calendarType,serviceDate,railDirection:'odpt.RailDirection:'+dir});
+        const ref=root.TrainNumberPngRanges.matchChuoRapidLiveReference(p);
+        assert.equal(ref?.illustrationModel,'E353系',n);
+        assert.equal(ref.actualVehicleConfirmed,false);
+        assert.equal(root.TrainVehicle.lookupTrainNumberRangePng(p),null);
+        const spec=marker(p,'ChuoRapid');
+        assert.equal(spec.kind,'vehicle',n);
+        assert.equal(spec.iconSrc,png,n);
+        assert.equal(spec.illustrative,true);
+        assert.equal(spec.planned,true);
+      }
+    }
+  }
+});
+test('ChuoRapid live references fail closed for wrong numbers, railway, direction, date, type, identity and old estimates',()=>{
+  const base=chuoRapidLive('1405H');
+  for(const extra of [
+    {serviceDate:'2026-11-30'},{serviceDate:'2027-03-13'},{serviceDate:'2027-02-30'},
+    {positionSource:'supabase-train-run',estimated:true},{estimated:true},
+    {realtimePositionRecordPresent:false},{trainId:'planned-trip:1405H'},
+    {trainNumberKind:'entity_id_fallback'},{trainNumber:'1406H'},
+    {railDirection:'odpt.RailDirection:Inbound'},{railDirection:''},
+    {sourceRailway:'odpt.Railway:JR-East.Chuo'},{trainOperator:'JR-Central'},
+    {trainOwner:'TokyoMetro'},{displayLineId:'ChuoMain'},{positionLineId:'ChuoMain'},
+    {trainType:'odpt.TrainType:JR-East.LimitedExpress'},
+    {vehicleFormationConflict:true},{physicalCarEvidenceConflict:true},
+    {vehicleResolution:{identityStatus:'EXACT'}},{vehicleFormationId:'T31'},
+    {vehicleResolvedUpstream:true},{realtimeVehicleType:'E233系0番台'},
+    {vehiclePlan:{status:'PLANNED_MODEL'}},{vehicleIconPath:'fake.png'}
+  ])assert.equal(root.TrainNumberPngRanges.matchChuoRapidLiveReference({...base,...extra}),null,JSON.stringify(extra));
+  for(const n of ['399T','2600T','2626M','2627M','2152M','2166M','8003M','9001M']){
+    const p=chuoRapidLive(n);
+    assert.equal(root.TrainNumberPngRanges.matchChuoRapidLiveReference(p),null,n);
+  }
+  const m=chuoRapidLive('5151M');
+  for(const extra of [{serviceDate:'2026-12-20'},{trainType:'odpt.TrainType:JR-East.Local'},
+    {railDirection:'odpt.RailDirection:Inbound'},{calendarType:'unknown'}]){
+    assert.equal(root.TrainNumberPngRanges.matchChuoRapidLiveReference({...m,...extra}),null);
+  }
+  const unknown=chuoRapidLive('2626M',{trainType:'odpt.TrainType:JR-East.Local'});
+  assert.equal(marker(unknown,'ChuoRapid').kind,'unresolved');
+  assert.equal(root.TrainVehicle.selectMarkerArtwork(base,true).kind,'unresolved');
+});

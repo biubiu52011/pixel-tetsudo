@@ -59,6 +59,15 @@
 不作推断。TrainVehicle 适配为计划参考 PNG，trains-render 四语标明实际车型及编组未确认；
 不改变原位置、身份、计划及车次，不改变 SQL/API；后续新增证据必须精确登记。
 
+
+`TrainNumberPngRanges.matchChuoRapidLiveReference` 区分中央快速线实时图与旧 2611 时刻表授权：
+2026-12-01 至 2027-03-12 完整 T/H 实时车次仅使用 E233-0 线路代表图；2701 四张 JR 官方
+时刻表确认的 68 个常规定期あずさ／かいじ／富士回遊车次从 2026-12-21 起仅使用 E353
+参考图。两类均核验完整 ODPT 实体、实际来源、方向、类别、日期、图库及冲突，不提升
+真实车型、编组、计划或位置身份；武藏野号 M 车次、临时特急、估算位置及未证实记录不套图。
+TrainVehicle 统一授权展示、trains-render 四语明确参考语义；改点前须复核。回归入口
+`node --test --test-name-pattern=ChuoRapid tests/train-number-png-runtime.test.cjs`。
+
 ## 3. 共享 UI 所有者
 
 | 能力 | 所有者 | 页面 |

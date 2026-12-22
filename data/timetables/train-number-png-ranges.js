@@ -6530,6 +6530,83 @@
     };
   }
 
+  // ChuoRapid live illustrations are independent of the archived 2611
+  // SQL timetable and exact-number PNG authorizations above. A real ODPT
+  // T/H entity identifies a commuter service, not its physical carset.
+  // JR East E233 fleet: https://www.jreast.co.jp/train/local/e233.html
+  // 2701 official regular Azusa/Kaiji/Fuji Excursion numbers (both
+  // calendars; no conditional trains). Checked by train name, column and
+  // direction against 223d1, 223d2, 223u1, 223u2:
+  // https://timetables.jreast.co.jp/2701/timetable-v/223d1.html
+  // https://timetables.jreast.co.jp/2701/timetable-v/223d2.html
+  // https://timetables.jreast.co.jp/2701/timetable-v/223u1.html
+  // https://timetables.jreast.co.jp/2701/timetable-v/223u2.html
+  // https://www.jreast.co.jp/train/express/e353.html
+  // Revalidate the sources before the 2027-03-13 diagram revision.
+  var chuoRapid2701RegularExpress = Object.freeze({
+    Outbound: Object.freeze("1M 5003M 2103M 5M 3107M 2107M 9M 3111M 2111M 13M 3115M 2115M 17M 3119M 21M 3123M 25M 3127M 29M 3131M 33M 5135M 37M 5139M 5041M 5143M 5045M 5147M 5049M 5151M 5053M 5055M 5157M 5159M".split(" ")),
+    Inbound: Object.freeze("5102M 5004M 5106M 5008M 5110M 5012M 5114M 5016M 18M 3120M 22M 3124M 26M 3128M 30M 3132M 2132M 34M 3136M 2136M 38M 3140M 42M 44M 2144M 46M 3148M 2148M 5050M 3152M 54M 3156M 3158M 60M".split(" "))
+  });
+  function matchChuoRapidLiveReference(p) {
+    if (!p || p.positionSource !== "realtime-api" || p.estimated === true ||
+        p.realtimePositionRecordPresent === false ||
+        p.positionLineId !== "ChuoRapid" ||
+        String(p.displayLineId || p.positionLineId) !== "ChuoRapid" ||
+        p.sourceRailway !== "odpt.Railway:JR-East.ChuoRapid" ||
+        [p.trainOperator,p.operator,p.trainOwner,p.assignmentOperator].some(function(op){
+          return op && !["JR-East","odpt.Operator:JR-East","odpt.TrainOwner:JR-East"].includes(op);
+        }) ||
+        /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||"")) ||
+        p.vehicleIdentityStatus === "EXACT" || p.vehicleResolvedUpstream === true ||
+        p.vehicleResolvedFromRealtime === true || p.actualVehicleConfirmed === true ||
+        p.vehicleFormationId || p.vehicleFormationConflict || p.vehicleArtworkConflict ||
+        p.physicalCarEvidenceConflict ||
+        (Array.isArray(p.vehicleFormationCandidates) && p.vehicleFormationCandidates.length) ||
+        p.realtimeVehicleType || p.realtimeDerivedVehicleType || p.vehicleType || p.vehicleIconPath ||
+        (p.vehicleResolution && (p.vehicleResolution.identityStatus === "EXACT" ||
+          p.vehicleResolution.physicalCarEvidenceConflict === true)) ||
+        (p.vehicleResolutionLineId && p.vehicleResolutionLineId !== "ChuoRapid") ||
+        (p.vehiclePlan && (p.vehiclePlan.confirmed === true || p.vehiclePlan.status === "PLANNED_MODEL")))
+      return null;
+    var number = String(p.trainNumber || "");
+    var date = String(p.serviceDate || "");
+    var parsedDay = new Date(date+"T12:00:00Z");
+    var direction = String(p.railDirection || "").split(/[.:]/).pop();
+    var num = Number(number.slice(0,-1));
+    var calendar = sourceCalendar(p);
+    if (!/^[1-9][0-9]{0,3}[THM]$/.test(number) ||
+        p.trainId !== "odpt.Train:JR-East.ChuoRapid."+number ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(parsedDay.getTime()) ||
+        parsedDay.toISOString().slice(0,10) !== date ||
+        date < "2026-12-01" || date >= "2027-03-13" ||
+        (direction !== "Inbound" && direction !== "Outbound") ||
+        (num%2===0) !== (direction==="Inbound") ||
+        ((p.calendarType||p.serviceId||p.timetableCalendar) && !calendar)) return null;
+    var model, png, scope;
+    if (/[TH]$/.test(number) && num>=400 && num<=2599 &&
+        /^odpt\.TrainType:JR-East\.(?:Local|Rapid|ChuoRapid|OmeRapid|ChuoSpecialRapid|OmeSpecialRapid|CommuterRapid|SpecialRapid|CommuterSpecialRapid)$/.test(String(p.trainType||""))) {
+      model = "E233系0番台";
+      png = "../images/列车/JR東日本/JR東日本_E233系_0番台.png";
+      scope = "live-th-commuter-fleet-reference";
+    } else if (date >= "2026-12-21" &&
+        p.trainType === "odpt.TrainType:JR-East.LimitedExpress" &&
+        chuoRapid2701RegularExpress[direction].includes(number)) {
+      model = "E353系";
+      png = "../images/列车/JR東日本/JR東日本_E353系.png";
+      scope = "2701-regular-limited-express-reference";
+    } else return null;
+    // Musashino M numbers and unverified special/other M trains cannot
+    // use either image, even when their live location is on shared track.
+    var garage = root.VehicleGaragePngMap;
+    if (!garage || typeof garage.matchModelPath !== "function" ||
+        !garage.matchModelPath(model,png,"ChuoRapid")) return null;
+    return {lineId:"ChuoRapid",trainNumber:number,serviceDate:date,
+      numberSource:"odpt-live-jreast-train-id",numberScope:scope,
+      referenceOnly:true,authorizesIllustration:true,authorizesPNG:false,
+      actualVehicleConfirmed:false,model:null,formationId:null,
+      illustrationModel:model,illustrationPng:png,status:"UNCONFIRMED_LIVE_FLEET_REFERENCE"};
+  }
+
   // Exact JR segment ↔ Metro service pairs from the December published
   // timetable, joined to dated, third-party operation reports. The report
   // describes a working, NOT a physical observation of every later train.
@@ -6708,6 +6785,7 @@
     verifyOitoEastService:verifyOitoEastService,
     verifyOitoWestService:verifyOitoWestService,
     matchTobuBranchFleetIllustration:matchTobuBranchFleetIllustration,
+    matchChuoRapidLiveReference:matchChuoRapidLiveReference,
     matchChuoSobuLocalBCLiveNumber:matchChuoSobuLocalBCLiveNumber,
     matchChuoSobuLocalThroughLiveReference:matchChuoSobuLocalThroughLiveReference,
     matchItoFleetCandidates:matchItoFleetCandidates,

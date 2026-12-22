@@ -2050,6 +2050,17 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         "車両参考図："+enodenModel+"（実車種・編成未確認）";
       return title ? title+" · "+enodenNote : enodenNote;
     }
+    if (spec.illustrationRole === "chuo-rapid-commuter-fleet-reference-not-actual" ||
+        spec.illustrationRole === "chuo-rapid-regular-express-reference-not-actual") {
+      var rapidExpress=spec.illustrationRole==="chuo-rapid-regular-express-reference-not-actual";
+      var rapidModel=String(spec.illustrationModel||"");
+      var rapidNote=/^zh/.test(lang)
+        ? (rapidExpress?"定期特急车辆参考图：":"线路车辆代表图：")+rapidModel+"（实际车型及编组未确认）"
+        : lang==="en" ? (rapidExpress?"Scheduled express illustration: ":"Line fleet illustration: ")+rapidModel+" (actual model and formation unconfirmed)"
+        : lang==="ko" ? (rapidExpress?"정기 특급 참고 그림: ":"노선 차량 참고 그림: ")+rapidModel+" (실제 차종 및 편성 미확인)"
+        : (rapidExpress?"定期特急車両参考図：":"路線車両参考図：")+rapidModel+"（実車種及び編成未確認）";
+      return title?title+" · "+rapidNote:rapidNote;
+    }
     if (spec.illustrationRole === "chuo-sobu-tozai-dated-working-reference-not-actual") {
       var throughModel=String(spec.illustrationModel||"");
       var throughNote=/^zh/.test(lang)

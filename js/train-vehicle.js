@@ -6145,6 +6145,23 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
     } : null;
   }
 
+  // Render current JR ChuoRapid fleet references only. The shared matcher
+  // owns real-number/source/date/gallery checks; this changes no identity.
+  function lookupChuoRapidFleetIllustration(p) {
+    var ranges = window.TrainNumberPngRanges;
+    var ref = ranges && typeof ranges.matchChuoRapidLiveReference === "function"
+      ? ranges.matchChuoRapidLiveReference(p) : null;
+    if (!ref || ref.referenceOnly !== true || ref.authorizesIllustration !== true ||
+        ref.authorizesPNG !== false || ref.actualVehicleConfirmed !== false ||
+        ref.model !== null || ref.formationId !== null) return null;
+    var png = normalizeGalleryPngPath(ref.illustrationPng);
+    return png ? {kind:"vehicle",iconSrc:png,planned:true,illustrative:true,
+      representativeOnly:true,referenceOnly:true,actualVehicleConfirmed:false,
+      illustrationModel:ref.illustrationModel,
+      illustrationRole:ref.numberScope==="2701-regular-limited-express-reference"
+        ?"chuo-rapid-regular-express-reference-not-actual":"chuo-rapid-commuter-fleet-reference-not-actual"} : null;
+  }
+
   // Tobu Urban Park Line has a mixed fleet (60000 / 80000 / legacy sets).
   // Only an independent, dated SINGLE-model source may map a public A train
   // number to the actual series; the 2026-11-04 five-car roster cannot.
@@ -7318,6 +7335,10 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
     // B/C live positions have reliable ODPT location but mixed actual
     // fleets. The single yellow PNG is a LINE illustration, not E231
     // identification. Keep stronger exact car evidence ahead of this.
+    var chuoRapidIllustration = !identityConfirmed ?
+      lookupChuoRapidFleetIllustration(p) : null;
+    if (chuoRapidIllustration) return artworkFailed === true
+      ? {kind:"unresolved",iconSrc:""} : chuoRapidIllustration;
     var chuoSobuIllustration = !identityConfirmed ?
       lookupChuoSobuLocalFleetIllustration(p) : null;
     if (chuoSobuIllustration) return artworkFailed === true
