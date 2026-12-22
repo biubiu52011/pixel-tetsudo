@@ -215,6 +215,8 @@ Edge、Pages、浏览器或设备状态。
 
 2026-12-22 松崎大包堂专项审计 `data/audits/tourism-matsuzaki-daihodo-review-20261222.json` 延续推荐项目历史基线，区官网两项版画为参考价格（不承诺库存或实时价格），与原有预约体验独立；新图未经授权不入库。
 
+同日用户明确授权的三张区官方实拍通过 `data/audits/tourism-matsuzaki-daihodo-image-intake-20261222.json` 的 `governmentImageIntake.activeMappings` 单独校验：新版指南第11 PDF页（印刷19页）工房作业图精确提取图像对象1145并转RGB JPEG，浩繁作品缩至1200px、啓三郎作品原字节保留；不混用封面，不表示体验参加者或当前库存。
+
 合羽桥道具街专项复核使用既有景点基本信息、指南、地图和图集署名；`tests/tourism-spot-tips.test.cjs` 校验四语营业范围、官方代表点、看点、既有图像哈希及 Commons 署名。未增加模板或外部媒体路径。
 
 合羽桥道具街线型地图续审采用同一 TopoJSON 道路快照中38段连续中心线；`tests/tourism-geometry.test.cjs` 验证两端、长度、代表点和 MapLibre/Leaflet 同一 LineString 自动范围。四语内容及图集来源不变。

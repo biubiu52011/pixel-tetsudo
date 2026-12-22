@@ -38494,8 +38494,10 @@
           "price": "1,000円",
           "kind": "experience",
           "sourceType": "official",
-          "sourceUrl": "https://www.city.arakawa.tokyo.jp/documents/3825/monospoguide1.pdf#page=10",
-          "verifiedAt": "2026-12-16"
+          "sourceUrl": "https://www.city.arakawa.tokyo.jp/documents/3825/r8monosupogaidop1-20.pdf#page=11",
+          "verifiedAt": "2026-12-22",
+          "img": "../images/料理/松崎大包堂_90_木版画摺体験.jpg",
+          "imageSource": "荒川区公式サイト; https://www.city.arakawa.tokyo.jp/documents/3825/r8monosupogaidop1-20.pdf#page=11"
         },
         {
           "item": "木曽海道六十九次「長久保」",
@@ -38503,7 +38505,9 @@
           "kind": "product",
           "sourceType": "official",
           "sourceUrl": "https://www.city.arakawa.tokyo.jp/a016/bunkageijutsu/dento/matsuzaki-hiroshige.html",
-          "verifiedAt": "2026-12-22"
+          "verifiedAt": "2026-12-22",
+          "img": "../images/料理/松崎大包堂_91_木曽海道六十九次「長久保」.jpg",
+          "imageSource": "荒川区公式サイト; https://www.city.arakawa.tokyo.jp/a016/bunkageijutsu/dento/matsuzaki-hiroshige.html"
         },
         {
           "item": "名所江戸百景",
@@ -38511,7 +38515,9 @@
           "kind": "product",
           "sourceType": "official",
           "sourceUrl": "https://www.city.arakawa.tokyo.jp/a016/bunkageijutsu/dento/matsuzaki-keizaburo.html",
-          "verifiedAt": "2026-12-22"
+          "verifiedAt": "2026-12-22",
+          "img": "../images/料理/松崎大包堂_92_名所江戸百景.jpg",
+          "imageSource": "荒川区公式サイト; https://www.city.arakawa.tokyo.jp/a016/bunkageijutsu/dento/matsuzaki-keizaburo.html"
         }
       ],
       "menu_i18n": [
@@ -38536,12 +38542,12 @@
       ],
       "visitNotes": [
         {
-          "text": "見学・体験は事前予約制。電話03-3892-3280で開催日時・人数・料金を確認してください。東京都の紹介には8:30～11:00、12:00～15:00（土日祝休）との別記載もあるため、訪問前の確認を推奨します。",
+          "text": "見学・体験は事前予約制。電話03-3892-3280で開催日時・人数・料金を確認してください。東京都の紹介には8:30～11:00、12:00～15:00（土日祝休）との別記載もあるため、訪問前の確認を推奨します。区の2026年版ガイドでは受入可能人数は5人です。",
           "i18n": {
-            "ja": "見学・体験は事前予約制。電話03-3892-3280で開催日時・人数・料金を確認してください。東京都の紹介には8:30～11:00、12:00～15:00（土日祝休）との別記載もあるため、訪問前の確認を推奨します。",
-            "zh": "参观及体验均需提前预约，请致电03-3892-3280确认时间、人数及费用。东京都介绍另载8:30–11:00、12:00–15:00（周末及节假日休息），请在到访前确认。",
-            "en": "Reserve tours and experiences in advance. Call 03-3892-3280 to confirm timing, group size and fees. A Tokyo Metropolitan Government profile lists different hours (08:30–11:00 and 12:00–15:00, closed weekends and holidays), so confirm before visiting.",
-            "ko": "견학·체험은 사전 예약제이다. 03-3892-3280으로 일시·인원·요금을 확인한다. 도쿄도 소개에는 8:30~11:00, 12:00~15:00(주말·공휴일 휴무)로도 기재되어 있어 방문 전 확인을 권장한다."
+            "ja": "見学・体験は事前予約制。電話03-3892-3280で開催日時・人数・料金を確認してください。東京都の紹介には8:30～11:00、12:00～15:00（土日祝休）との別記載もあるため、訪問前の確認を推奨します。区の2026年版ガイドでは受入可能人数は5人です。",
+            "zh": "参观及体验均需提前预约，请致电03-3892-3280确认时间、人数及费用。东京都介绍另载8:30–11:00、12:00–15:00（周末及节假日休息），请在到访前确认。2026年版区政府指南标明可接待5人。",
+            "en": "Reserve tours and experiences in advance. Call 03-3892-3280 to confirm timing, group size and fees. A Tokyo Metropolitan Government profile lists different hours (08:30–11:00 and 12:00–15:00, closed weekends and holidays), so confirm before visiting. The ward’s 2026 guide lists a capacity of five participants.",
+            "ko": "견학·체험은 사전 예약제이다. 03-3892-3280으로 일시·인원·요금을 확인한다. 도쿄도 소개에는 8:30~11:00, 12:00~15:00(주말·공휴일 휴무)로도 기재되어 있어 방문 전 확인을 권장한다.2026년판 구 안내에는 수용 인원 5명으로 기재되어 있다."
           }
         },
         {

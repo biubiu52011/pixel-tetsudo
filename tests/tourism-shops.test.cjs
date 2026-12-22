@@ -332,6 +332,39 @@ function reviewedRecommendationMappings() {
     assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
     const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
   }
+  // 荒川区官方出版物，用户逐张授权，独立于商家照片及开放许可。
+  const matsuImages=JSON.parse(source('data/audits/tourism-matsuzaki-daihodo-image-intake-20261222.json'));
+  assert.equal(matsuImages.name,'松崎大包堂');
+  assert.equal(matsuImages.governmentImageIntake.authorizationConfirmed,true);
+  const matsuMaps=matsuImages.governmentImageIntake.activeMappings;
+  assert.deepEqual(matsuMaps.map(m=>m.item),['木版画摺体験','木曽海道六十九次「長久保」','名所江戸百景']);
+  const urls=['https://www.city.arakawa.tokyo.jp/documents/3825/r8monosupogaidop1-20.pdf#page=11','https://www.city.arakawa.tokyo.jp/images/25386/p8130153.jpg','https://www.city.arakawa.tokyo.jp/images/25385/matsuzaki-sakuhin.jpg'];
+  for(const [i,m] of matsuMaps.entries()){
+    assert.equal(m.name,matsuImages.name);
+    assert.equal(m.source,'government_official_user_authorized');
+    assert.equal(m.rightsStatus,'public_use_confirmed_by_user');
+    assert.equal(m.publisher,'荒川区');
+    assert.equal(m.index,90+i);
+    assert.equal(m.sourceUrl,urls[i]);
+    assert.equal(m.sourcePage,m.after.sourceUrl);
+    assert.equal(m.img,'../images/料理/'+m.name+'_'+m.index+'_'+m.item+'.jpg');
+    assert.ok(m.identity&&m.transformation);
+    assert.deepEqual(m.before,matsuImages.before.menu[i]);
+    assert.deepEqual(m.after,matsuImages.after.menu[i]);
+    if(i===0){
+      assert.equal(m.pdfEvidence.pdfPage,11);assert.equal(m.pdfEvidence.printedPage,19);
+      assert.equal(m.pdfEvidence.xref,1145);assert.match(m.pdfEvidence.imageStreamSha256,/^[0-9a-f]{64}$/);
+      assert.match(m.identity,/参加者の写真ではない/);
+    }else if(i===1)assert.deepEqual(m.dimensions,[1200,787]);
+    else assert.equal(m.originalSha256,m.sha256);
+    const b=fs.readFileSync(path.resolve(__dirname,'..',m.img.slice(3)));
+    assert.equal(b.length,m.byteLength);
+    assert.equal(b.subarray(0,2).toString('hex'),'ffd8');
+    assert.equal(b.subarray(-2).toString('hex'),'ffd9');
+    assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
+    const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
+  }
   return mappings;
 }
 function execute(file, sandbox) {
@@ -758,6 +791,8 @@ test('recommendations and practical visit notes are separate and generated snaps
   reconcileNotes(zReview.name,zReview.before,zReview.after);
   const matsuReview=JSON.parse(source('data/audits/tourism-matsuzaki-daihodo-review-20261222.json'));
   reconcileNotes(matsuReview.name,matsuReview.before,matsuReview.after);
+  const matsuIntake=JSON.parse(source('data/audits/tourism-matsuzaki-daihodo-image-intake-20261222.json'));
+  reconcileNotes(matsuIntake.name,matsuIntake.before,matsuIntake.after);
   for(const spot of data.spots) assert.deepEqual(spot.visitNotes ?? [],expectedNotes.get(spot.name) ?? [],spot.name);
   assert.equal(noteCount,merchants.reduce((n,s)=>n+(expectedNotes.get(s.name)||[]).length,0));
   const compact = JSON.stringify(data);
@@ -1669,7 +1704,9 @@ test('松崎大包堂：工房体验和预约信息按区官方证据展示', ()
   const review=JSON.parse(source('data/core/tourism_matsuzaki_review_20261216.json'));
   const next=JSON.parse(source('data/audits/tourism-matsuzaki-daihodo-review-20261222.json'));
   assert.deepEqual(next.before, afterPhase2Formatting(review.after, 'hours'));
-  assert.deepEqual(spot,next.after);
+  const intake=JSON.parse(source('data/audits/tourism-matsuzaki-daihodo-image-intake-20261222.json'));
+  assert.deepEqual(intake.before,next.after);
+  assert.deepEqual(spot,intake.after);
   assert.equal(spot.tourismType,'shop');
   assert.ok(spot.tags.includes('craft') && spot.tags.includes('experience'));
   assert.equal(spot.menu.length,3);
@@ -1680,7 +1717,9 @@ test('松崎大包堂：工房体验和预约信息按区官方证据展示', ()
   assert.equal(spot.menu[0].price,'1,000円');
   assert.equal(spot.menu[0].sourceType,'official');
   assert.equal(spot.menu[0].kind,'experience');
-  assert.ok(!spot.menu[0].img && !spot.menu[0].cover);
+  assert.ok(spot.menu.every(m=>m.img&&!m.cover));
+  assert.equal(spot.menu[0].sourceUrl,'https://www.city.arakawa.tokyo.jp/documents/3825/r8monosupogaidop1-20.pdf#page=11');
+  assert.match(spot.visitNotes[0].text,/5人/);
   assert.match(spot.dist,/町屋駅.*徒歩15分/);
   assert.match(spot.visitNotes[0].text,/予約/);
   for(const lang of ['ja','zh','en','ko']) for(const field of [spot.desc_i18n,spot.hours_i18n,spot.fee_i18n,spot.menu_i18n[0],spot.visitNotes[0].i18n]) assert.ok(field[lang]);
@@ -2314,7 +2353,10 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
   const matsu=JSON.parse(source('data/audits/tourism-matsuzaki-daihodo-review-20261222.json'));
   assert.equal(matsu.baselineMenuMissing,fuurinImages.remainingMenuMissing);
   assert.equal(matsu.remainingMenuMissing,matsu.baselineMenuMissing+matsu.addedMenuItems);
-  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,matsu.remainingMenuMissing);
+  const intake=JSON.parse(source('data/audits/tourism-matsuzaki-daihodo-image-intake-20261222.json'));
+  assert.equal(intake.baselineMenuMissing,matsu.remainingMenuMissing);
+  assert.equal(intake.remainingMenuMissing,intake.baselineMenuMissing-intake.governmentImageIntake.activeMappings.length);
+  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,intake.remainingMenuMissing);
   assert.equal(spots.filter(s=>!s.image).length,vietmart.remainingCoverMissing);
 });
 

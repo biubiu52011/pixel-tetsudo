@@ -227,6 +227,8 @@ Supabase 时刻表数据代表公布计划：修订版本、生效日期、运�
 
 2026-12-22 松崎大包堂专项审计 `data/audits/tourism-matsuzaki-daihodo-review-20261222.json` 延续推荐项目历史基线，区官网两项版画为参考价格（不承诺库存或实时价格），与原有预约体验独立；新图未经授权不入库。
 
+同日用户明确授权的三张区官方实拍通过 `data/audits/tourism-matsuzaki-daihodo-image-intake-20261222.json` 的 `governmentImageIntake.activeMappings` 单独校验：新版指南第11 PDF页（印刷19页）工房作业图精确提取图像对象1145并转RGB JPEG，浩繁作品缩至1200px、啓三郎作品原字节保留；不混用封面，不表示体验参加者或当前库存。
+
 2026-12-21 合羽桥道具街专项事实和既有主图署名复核见 `data/audits/tourism-kappabashi-review-20261221.json`；保留原图，Commons 缩略图解码像素一致，补全 CC BY-SA 4.0 许可来源。代表点采用台东区官方观光地图坐标，不推测街区边界；指南仍为纯文字。
 
 合羽桥道具街地图续审 `data/core/tourism_geometry_audit_kappabashi_20261221.json` 按菊屋桥至金龙小学前两端交叉道路节点选取真实命名中心线（约875m），代表点采用沿线长度中点附近节点；排除东西向合羽桥本通，不绘制店铺用地边界。沿用 §6.2 双引擎线型适配，历史官方代表点证据保留。
