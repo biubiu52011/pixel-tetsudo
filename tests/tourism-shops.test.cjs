@@ -391,6 +391,33 @@ function reviewedRecommendationMappings() {
     assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
     const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
   }
+  const followup=JSON.parse(source('data/audits/tourism-asakusa-juraku-image-followup-20261222.json'));
+  assert.deepEqual(followup.before,juraku.after);
+  assert.equal(followup.imageIntake.userDirective,juraku.imageIntake.userDirective);
+  assert.equal(followup.imageIntake.independentPublicationRightsVerified,false);
+  const fmap=followup.imageIntake.activeMappings;
+  assert.deepEqual(fmap.map(m=>m.item),['オムハヤシ','海老フライ']);
+  for(const [i,m] of fmap.entries()){
+    assert.equal(m.name,juraku.name);assert.equal(m.index,93+i);
+    assert.equal(m.source,'third_party_user_directed');
+    assert.equal(m.rightsStatus,'user_directed_no_separate_permission_check_not_independently_verified');
+    assert.equal(m.sourcePage,'https://retty.me/area/PRE13/ARE9/SUB902/100000098357/'+['34881772/','menu/'][i]);
+    assert.equal(m.sourceUrl,'https://ximg.retty.me/resize/'+['s800x800/q90/das/-/retty/img_repo/2l/01/16854923.jpg','s1200x1200/q90/das/-/retty/img_repo/2l/01/34247792.jpg'][i]);
+    assert.equal(m.img,'../images/料理/'+m.name+'_'+m.index+'_'+m.item+'.jpg');
+    assert.deepEqual(m.before,followup.before.menu.find(x=>x.item===m.item));
+    assert.deepEqual(m.after,followup.after.menu.find(x=>x.item===m.item));
+    assert.equal(m.originalFormat,'JPEG');
+    assert.deepEqual(m.dimensions,[[1070,800],[420,232]][i]);
+    assert.ok(m.identity&&m.transformation&&m.author);
+    assert.equal(m.photoRole,['customer_dish_photo','historical_printed_menu_photo_crop'][i]);
+    if(i===1){assert.deepEqual(m.crop,[620,490,420,232]);assert.match(m.after.imageSource,/旧版店内メニュー/);}
+    else assert.equal(m.originalSha256,m.sha256);
+    const b=fs.readFileSync(path.resolve(__dirname,'..',m.img.slice(3)));
+    assert.equal(b.length,m.byteLength);assert.equal(b.subarray(0,2).toString('hex'),'ffd8');assert.equal(b.subarray(-2).toString('hex'),'ffd9');
+    assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
+    const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
+  }
   return mappings;
 }
 function execute(file, sandbox) {
@@ -2388,7 +2415,10 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
   const juraku=JSON.parse(source('data/audits/tourism-asakusa-juraku-review-20261222.json'));
   assert.equal(juraku.baselineMenuMissing,intake.remainingMenuMissing);
   assert.equal(juraku.remainingMenuMissing,juraku.baselineMenuMissing+juraku.addedMenuItems-juraku.imageIntake.activeMappings.length);
-  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,juraku.remainingMenuMissing);
+  const fu=JSON.parse(source('data/audits/tourism-asakusa-juraku-image-followup-20261222.json'));
+  assert.equal(fu.baselineMenuMissing,juraku.remainingMenuMissing);
+  assert.equal(fu.remainingMenuMissing,fu.baselineMenuMissing-fu.imageIntake.activeMappings.length);
+  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,fu.remainingMenuMissing);
   assert.equal(spots.filter(s=>!s.image).length,vietmart.remainingCoverMissing);
 });
 
@@ -2647,13 +2677,19 @@ test('ざわさん サンロード店四款授权实拍与五款推荐、四语�
 });
 
 
-test('浅草聚楽：分店1937年开业、现行四语营业时间与预算、七项含税菜单及三张独立实拍',()=>{
+test('浅草聚楽：分店1937年开业、现行四语营业时间与预算、七项含税菜单及五张对应照片',()=>{
   const audit=JSON.parse(source('data/audits/tourism-asakusa-juraku-review-20261222.json'));
   const spot=JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name===audit.name);
-  assert.deepEqual(spot,audit.after);
+  const fu=JSON.parse(source('data/audits/tourism-asakusa-juraku-image-followup-20261222.json'));
+  assert.deepEqual(fu.before,audit.after);
+  assert.deepEqual(spot,fu.after);
+  const restored=structuredClone(spot);
+  for(const m of fu.imageIntake.activeMappings){const row=restored.menu.find(x=>x.item===m.item);delete row.img;delete row.imageSource;}
+  assert.deepEqual(restored,audit.after);
   assert.deepEqual(spot.coord,[35.712247261397955,139.79391754621946]);
   assert.equal(spot.menu.length,7);
-  assert.equal(spot.menu.filter(x=>x.img).length,3);
+  assert.equal(spot.menu.filter(x=>x.img).length,5);
+  assert.deepEqual(spot.menu.filter(x=>!x.img).map(x=>x.item),fu.unresolved.map(x=>x.item));
   assert.ok(spot.menu.every(m=>m.sourceType==='official'&&m.price.includes('税込')));
   assert.equal(spot.menu[6].item,'五目あんかけ焼きそば');
   assert.equal(spot.menu[6].price,'1,408円（税込）');

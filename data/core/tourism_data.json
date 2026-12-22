@@ -26585,7 +26585,9 @@
           "price": "1,628円（税込）",
           "sourceType": "official",
           "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
-          "verifiedAt": "2026-12-22"
+          "verifiedAt": "2026-12-22",
+          "img": "../images/料理/浅草聚楽_93_オムハヤシ.jpg",
+          "imageSource": "Retty; Y．Maniwa; 2018-08; https://retty.me/area/PRE13/ARE9/SUB902/100000098357/34881772/"
         },
         {
           "item": "100％ビーフダブルハンバーグ",
@@ -26599,7 +26601,9 @@
           "price": "1,925円（税込）",
           "sourceType": "official",
           "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
-          "verifiedAt": "2026-12-22"
+          "verifiedAt": "2026-12-22",
+          "img": "../images/料理/浅草聚楽_94_海老フライ.jpg",
+          "imageSource": "Retty; Retty contributor (name not confirmed); 旧版店内メニュー掲載写真の部分切抜き; https://retty.me/area/PRE13/ARE9/SUB902/100000098357/menu/"
         },
         {
           "item": "大人のお子様ランチ",
