@@ -6183,6 +6183,22 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
         ?"ome-itsukaichi-live-fleet-reference-not-actual":"ome-itsukaichi-scheduled-fleet-reference-not-actual"} : null;
   }
 
+  // 横滨线现行公开车次仅授权参考图，不确认实际车型或编组。
+  function lookupYokohamaFleetIllustration(p) {
+    var ranges=window.TrainNumberPngRanges;
+    var ref=ranges && typeof ranges.matchYokohamaFleetReference==="function"
+      ? ranges.matchYokohamaFleetReference(p) : null;
+    if (!ref || ref.referenceOnly!==true || ref.authorizesIllustration!==true ||
+        ref.authorizesPNG!==false || ref.actualVehicleConfirmed!==false ||
+        ref.model!==null || ref.formationId!==null) return null;
+    var png=normalizeGalleryPngPath(ref.illustrationPng);
+    return png ? {kind:"vehicle",iconSrc:png,planned:true,illustrative:true,
+      representativeOnly:true,referenceOnly:true,actualVehicleConfirmed:false,
+      illustrationModel:ref.illustrationModel,
+      illustrationRole:ref.status==="UNCONFIRMED_LIVE_FLEET_REFERENCE"
+        ?"yokohama-live-fleet-reference-not-actual":"yokohama-scheduled-fleet-reference-not-actual"} : null;
+  }
+
   // Tobu Urban Park Line has a mixed fleet (60000 / 80000 / legacy sets).
   // Only an independent, dated SINGLE-model source may map a public A train
   // number to the actual series; the 2026-11-04 five-car roster cannot.
@@ -7364,6 +7380,10 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       lookupOmeItsukaichiFleetIllustration(p) : null;
     if (omeItsukaichiIllustration) return artworkFailed === true
       ? {kind:"unresolved",iconSrc:""} : omeItsukaichiIllustration;
+    var yokohamaIllustration = !identityConfirmed ?
+      lookupYokohamaFleetIllustration(p) : null;
+    if (yokohamaIllustration) return artworkFailed === true
+      ? {kind:"unresolved",iconSrc:""} : yokohamaIllustration;
     var chuoSobuIllustration = !identityConfirmed ?
       lookupChuoSobuLocalFleetIllustration(p) : null;
     if (chuoSobuIllustration) return artworkFailed === true

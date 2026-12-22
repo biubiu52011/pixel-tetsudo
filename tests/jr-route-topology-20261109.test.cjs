@@ -246,3 +246,58 @@ test('多摩湖旧 SQL 快照与现役七站的有据差异独立登记，历史
  assert.equal(gaps.known_sql_station_drift_ids.filter(id=>id==='SeibuTamako').length,1);
  assert.match(gaps.notes,/SeibuTamako official topology corrected/);
 });
+
+test('横滨线20站、19区间参考分钟、双向换乘和南向直通边界一致',()=>{
+ const line=lines.Yokohama;
+ assert.deepEqual(line.stations,'Higashi-Kanagawa Oguchi Kikuna Shin-Yokohama Kozukue Kamoi Nakayama Tokaichiba Nagatsuta Naruse Machida Kobuchi Fuchinobe Yabe Sagamihara Hashimoto Aihara Hachioji-Minamino Katakura Hachioji'.split(' '));
+ line.stations.forEach((st,i)=>{assert.equal(data.lineStationOrder.Yokohama[st],i);assert.ok(data.stationLines[st].includes('Yokohama'));});
+ assert.equal(line.durations.length,19);
+ assert.equal(line.durations.reduce((a,b)=>a+b,0),56);
+ assert.equal(line.durationTotalMin,56);
+ assert.deepEqual(data.stations.Naruse,{lat:35.53538,lng:139.47297});
+ assert.deepEqual(data.stations['Keio-Hachioji'],{lat:35.65805,lng:139.34298});
+ assert.equal(data.name_map['京急東神奈川'],'Keikyu-Higashi-Kanagawa');
+ const window={UNIFIED_LINES:lines,STATION_COORDS:data.stations,currentLang:'ja',TrainsActiveSystemLineIds:[],
+  RailwayDB:{getAllLines:()=>lines,resolveLineName:id=>lines[id]?.nameJa||id},
+  LinePresentationService:{getMapBranchIds:()=>[],isIndependentLine:()=>false}};
+ const context=vm.createContext({window});
+ vm.runInContext(fs.readFileSync('js/trains-data.js','utf8'),context);
+ const map=id=>vm.runInContext('_getTransferMap('+JSON.stringify(id)+')',context);
+ for(const [a,s,b,t,type] of [
+  ['Yokohama','Higashi-Kanagawa','Keikyu','Keikyu-Higashi-Kanagawa','out'],
+  ['KeihinTohoku','Higashi-Kanagawa','Keikyu','Keikyu-Higashi-Kanagawa','out'],
+  ['Yokohama','Shin-Yokohama','TokaidoShinkansen','Shin-Yokohama','in'],
+  ['Yokohama','Shin-Yokohama','TokyuShinYokohama','Shin-Yokohama','in'],
+  ...['Yokohama','ChuoRapid','Hachiko'].map(id=>[id,'Hachioji','KeioMain','Keio-Hachioji','out'])
+ ]){
+  for(const [from,fromSt,to,toSt] of [[a,s,b,t],[b,t,a,s]]){
+   const entries=(map(from)[fromSt]||[]).filter(x=>x.lineId===to&&(x.toStation||fromSt)===toSt);
+   assert.equal(entries.length,1,from+':'+fromSt+'→'+to+':'+toSt);
+   assert.equal(entries[0].type,type);assert.ok(!entries[0].through);
+  }
+ }
+ assert.ok(map('Yokohama')['Higashi-Kanagawa'].some(t=>t.lineId==='KeihinTohoku'&&t.through));
+ assert.ok(map('KeihinTohoku')['Higashi-Kanagawa'].some(t=>t.lineId==='Yokohama'&&t.through));
+});
+test('横滨线直通只沿东神奈川南向接入根岸线；八王子异名连接为7分钟站外步行',()=>{
+ const ids=['Yokohama','KeihinTohoku','KeioMain','Keikyu'];
+ const subset=Object.fromEntries(ids.map(id=>[id,lines[id]]));
+ const window={UNIFIED_LINES:subset,STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,
+   RailwayDB:{getAllLines:()=>subset,getData:()=>data,getLine:id=>subset[id],getLineDurations:id=>subset[id]?.durations||[]},
+   RuntimeConfig:{TRUNK_MAIN_LINE_IDS:[]}};
+ const ctx=vm.createContext({window,console});
+ for(const file of ['js/running-chain-resolver.js','js/route-search.js'])
+   vm.runInContext(fs.readFileSync(file,'utf8'),ctx);
+ for(const [from,to,through] of [['Oguchi','Yokohama',true],['Yokohama','Oguchi',true],['Oguchi','Shin-Koyasu',false],['Shin-Koyasu','Oguchi',false]]){
+  const route=window.RouteSearch.findRoute(from,to,'combo');
+  assert.ok(route,from+'→'+to);
+  const x=route.routeSegments.find(s=>s.type==='transfer');
+  assert.equal(x?.station,'Higashi-Kanagawa',from+'→'+to);
+  assert.equal(x.through,through,from+'→'+to);
+ }
+ const route=window.RouteSearch.findRoute('Katakura','Keio-Hachioji','combo');
+ assert.ok(route);
+ const x=route.routeSegments.find(s=>s.type==='transfer');
+ assert.equal(x.station,'Hachioji');assert.equal(x.toStation,'Keio-Hachioji');
+ assert.equal(x.walking,true);assert.equal(x.walkingDuration,7);assert.equal(x.through,false);
+});

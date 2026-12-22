@@ -4509,3 +4509,74 @@ test('Ome 2701 SVG reference explicitly distinguishes existing timetable estimat
     }
   }finally{ctx._trainMarkerTitle=oldTitle;delete root.currentLang;}
 });
+
+function yokohama2701(number,extra={}){
+  return live({trainNumber:number,trainId:'odpt.Train:JR-East.Yokohama.'+number,
+    positionLineId:'Yokohama',displayLineId:'Yokohama',sourceRailway:'odpt.Railway:JR-East.Yokohama',
+    serviceDate:'2026-12-23',calendarType:'weekday',
+    railDirection:parseInt(number)%2===0?'Inbound':'Outbound',
+    trainType:'odpt.TrainType:JR-East.Local',realtimePositionRecordPresent:true,...extra});
+}
+test('横滨线2701四张定期时刻表的622条记录：日历、方向、种别与图库参考图',()=>{
+  let count=0;
+  const api=root.TrainNumberPngRanges;
+  for(const [key,types] of Object.entries(api.yokohama2701FleetNumbers)){
+    const [calendarType,railDirection]=key.split('_');
+    for(const [type,numbers] of Object.entries(types)){
+      assert.equal(new Set(numbers).size,numbers.length,key+type);
+      for(const n of numbers){
+        count++;
+        const p=yokohama2701(n,{calendarType,railDirection,trainType:'odpt.TrainType:JR-East.'+type,
+          serviceDate:calendarType==='weekday'?'2026-12-23':'2027-01-02'});
+        const before=JSON.stringify(p),ref=api.matchYokohamaFleetReference(p);
+        assert.equal(ref?.illustrationModel,'E233系6000番台',key+'/'+type+'/'+n);
+        assert.equal(ref.authorizesPNG,false);assert.equal(ref.actualVehicleConfirmed,false);
+        assert.equal(ref.model,null);assert.equal(ref.formationId,null);
+        assert.equal(root.TrainVehicle.lookupTrainNumberRangePng(p),null);
+        const spec=marker(p,'Yokohama');assert.equal(spec.illustrationRole,'yokohama-live-fleet-reference-not-actual',n);
+        assert.match(spec.iconSrc,/JR東日本_E233系_6000番台\.png$/);
+        assert.equal(JSON.stringify(p),before);
+        assert.equal(api.matchYokohamaFleetReference({...p,trainType:'odpt.TrainType:JR-East.'+(type==='Local'?'Rapid':'Local')}),null,n);
+      }
+    }
+  }
+  assert.equal(count,622);
+  for(const n of '534K 621K 638K 604K 637K 514K 633K 500K 529K 517K 522K 644K 509K 602K 547K 650K'.split(' '))
+    assert.equal(marker(yokohama2701(n),'Yokohama').illustrationRole,'yokohama-live-fleet-reference-not-actual',n);
+});
+test('横滨线2701参考图拒绝伪造实时、历史、异线、错车种、冲突和错误推定身份',()=>{
+  const api=root.TrainNumberPngRanges,p=yokohama2701('633K');
+  for(const extra of [{trainId:''},{trainId:'Yokohama_633K'},{trainId:'odpt.Train:JR-East.KeihinTohoku.633K'},
+    {trainNumber:'9999K'},{serviceDate:'2026-12-20'},{serviceDate:'2027-03-13'},{serviceDate:'2027-02-30'},
+    {calendarType:''},{calendarType:'unknown'},{railDirection:'Inbound'},
+    {sourceRailway:'odpt.Railway:JR-East.KeihinTohoku'},{displayLineId:'KeihinTohoku'},{trainOwner:'JR-Central'},
+    {trainType:'odpt.TrainType:JR-East.Rapid'},{positionSource:'train-timetable'},
+    {estimated:true},{realtimePositionRecordPresent:false},{trainNumberKind:'entity_id_fallback'},
+    {vehicleFormationId:'H1'},{vehicleArtworkConflict:true},{physicalCarEvidenceConflict:true},
+    {vehicleResolvedUpstream:true},{vehicleResolution:{identityStatus:'EXACT'}},
+    {vehiclePlan:{confirmed:true}},{vehicleIconPath:'unverified.png'}])
+    assert.equal(api.matchYokohamaFleetReference({...p,...extra}),null,JSON.stringify(extra));
+  assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');
+  const estimate={...p,estimated:true,positionSource:'supabase-train-run',realtimePositionRecordPresent:false,
+    trainId:'Yokohama_633K',plannedTripId:'canonical-sql-trip:2026-12-23:168847',timetableDateVerified:false};
+  assert.equal(api.matchYokohamaFleetReference(estimate)?.status,'UNCONFIRMED_SCHEDULED_FLEET_REFERENCE');
+  assert.equal(marker(estimate,'Yokohama').illustrationRole,'yokohama-scheduled-fleet-reference-not-actual');
+  for(const extra of [{plannedTripId:'planned-trip:wrong'},{canonicalTimetableId:42},
+    {trainId:'Yokohama_9999K'},{handoverEvidenceOnly:true},{realtimePositionRecordPresent:true}])
+    assert.equal(api.matchYokohamaFleetReference({...estimate,...extra}),null);
+  const oldTitle=ctx._trainMarkerTitle;ctx._trainMarkerTitle=()=> '633K | 普通';
+  try{
+    for(const [lang,estimatePattern,vehiclePattern] of [
+      ['zh-CN',/时刻表推定位置（现行时刻未核验）/,/实际车型及编组未确认/],
+      ['ja',/時刻表による推定位置（現行ダイヤ未確認）/,/実車種及び編成未確認/],
+      ['en',/Timetable-estimated position \(current schedule not verified\)/,/actual model and formation unconfirmed/],
+      ['ko',/시간표 추정 위치 \(현재 시간표 미확인\)/,/실제 차종 및 편성 미확인/]
+    ]){
+      root.currentLang=lang;
+      const title=ctx._trainMarkerAccessibleDescription(estimate,'Yokohama',marker(estimate,'Yokohama'));
+      assert.match(title,estimatePattern);assert.match(title,vehiclePattern);
+      const actual=ctx._trainMarkerAccessibleDescription(p,'Yokohama',marker(p,'Yokohama'));
+      assert.doesNotMatch(actual,estimatePattern);assert.match(actual,vehiclePattern);
+    }
+  }finally{ctx._trainMarkerTitle=oldTitle;delete root.currentLang;}
+});

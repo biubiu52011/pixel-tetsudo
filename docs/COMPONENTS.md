@@ -82,6 +82,13 @@ TrainVehicle 统一授权展示、trains-render 四语明确参考语义；改�
 临时特急、施工停运日、来源/车型冲突、其他线路与不明车次保持中性；不改变旧 2611
 精确计划、位置和身份。回归：`node --test --test-name-pattern='Ome|Itsukaichi' tests/train-number-png-runtime.test.cjs`。
 
+`TrainNumberPngRanges.matchYokohamaFleetReference` 以 2701 JR 608u1/u2/d1/d2 车次名单
+（622条日历/方向/种别记录）及来源身份为边界，按 2026-12-21 至 2027-03-12 授权
+E233-6000 代表图，不延长历史 PNG 精确授权；TrainVehicle 与 trains-render 复用实时与既有
+时刻推定参考语义。横滨线东神奈川直通边界在 canonical `approachStations` 限南侧横滨
+与横滨线大口进路，`route-search.js` 验证双向相邻进路。回归见
+`tests/train-number-png-runtime.test.cjs` 与 `tests/jr-route-topology-20261109.test.cjs`。
+
 中央快速、中央总武缓行、青梅线的静态站序与换乘由 canonical 铁路数据供应；
 `trains-data.js` 的 `_getTransferMap` 合并双向及异名站连接，并区分站外步行、普通换乘、
 服务边界直通与仅乘客提示（西船桥京叶）。`route-search.js` 使用真实车站与相邻站参考分钟，

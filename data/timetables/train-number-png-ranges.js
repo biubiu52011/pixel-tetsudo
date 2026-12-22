@@ -6718,6 +6718,94 @@
       status:live?"UNCONFIRMED_LIVE_FLEET_REFERENCE":"UNCONFIRMED_SCHEDULED_FLEET_REFERENCE"};
   }
 
+  // JR东日本 2701 版东神奈川站横滨线平日/休日上下行表：普通与快速分别校验，共622条日历-方向-车次记录。
+  // https://timetables.jreast.co.jp/2701/timetable-v/608d1.html (d2/u1/u2)
+  // 不扩大2611历史授权；只为可核验来源的既有位置提供参考图，非实际车型确认。
+  var yokohama2701FleetNumbers = Object.freeze({
+    weekday_Outbound:Object.freeze({Local:Object.freeze("431K 415K 423K 503K 551K 547K 509K 517K 529K 633K 621K 637K 611K 635K 631K 615K 643K 623K 601K 703K 739K 751K 745K 749K 747K 709K 705K 741K 717K 729K 725K 807K 821K 837K 839K 833K 835K 811K 813K 843K 827K 923K 929K 819K 903K 951K 915K 917K 945K 947K 1025K 1007K 1037K 1039K 1035K 1013K 1127K 1123K 1119K 1103K 1115K 1117K 1209K 1247K 1233K 1207K 1243K 1239K 1329K 1313K 1351K 1323K 1345K 1303K 1425K 1417K 1437K 1447K 1435K 1407K 1527K 1539K 1519K 1513K 1545K 1523K 1625K 1609K 1603K 1637K 1633K 1635K 1647K 1643K 1729K 1717K 1707K 1719K 1751K 1727K 1739K 1809K 1813K 1823K 1821K 1825K 1803K 1837K 1811K 1845K 1835K 1905K 1947K 1943K 1929K 1951K 1933K 1919K 1909K 1907K 2027K 2039K 1917K 2025K 2021K 2013K 2037K 2003K 2111K 2135K 2105K 2001K 2151K 2143K 2119K 2207K 2131K 2217K 2227K 2221K 2213K 2237K 2305K 2335K 2303K 2343K 2407K".split(" ")),
+      Rapid:Object.freeze("4009K 4033K 4043K 4129K 4151K 4145K 4225K 4237K 4235K 4327K 4319K 4315K 4409K 4433K 4443K 4529K 4551K".split(" "))}),
+    holiday_Outbound:Object.freeze({Local:Object.freeze("449K 415K 443K 545K 551K 513K 521K 533K 535K 647K 639K 649K 605K 631K 601K 637K 615K 745K 743K 751K 713K 721K 841K 739K 835K 833K 829K 805K 825K 827K 815K 847K 907K 943K 945K 951K 939K 1021K 1035K 1019K 1033K 1005K 1025K 1027K 1147K 1137K 1107K 1145K 1151K 1139K 1213K 1221K 1229K 1219K 1203K 1205K 1315K 1327K 1343K 1337K 1311K 1345K 1435K 1439K 1433K 1421K 1425K 1419K 1547K 1505K 1507K 1527K 1551K 1537K 1613K 1645K 1629K 1639K 1603K 1621K 1715K 1719K 1743K 1705K 1751K 1713K 1727K 1835K 1829K 1741K 1837K 1701K 1825K 1803K 1839K 1947K 1845K 1943K 1907K 1919K 1905K 1921K 2035K 2027K 2041K 2001K 2013K 2047K 2025K 2145K 2143K 2107K 2105K 2119K 2221K 2235K 2131K 2241K 2213K 2227K 2347K 2345K 2325K 2307K 2419K".split(" ")),
+      Rapid:Object.freeze("3937K 4013K 4029K 4003K 4115K 4143K 4111K 4235K 4233K 4225K 4347K 4307K 4351K 4413K 4429K 4403K 4515K 4543K 4511K 4635K 4633K 4625K 4747K 4707K".split(" "))}),
+    weekday_Inbound:Object.freeze({Local:Object.freeze("408K 436K 530K 534K 514K 500K 522K 644K 602K 638K 650K 648K 646K 608K 624K 604K 640K 616K 712K 628K 706K 732K 720K 726K 736K 710K 738K 718K 734K 730K 848K 714K 742K 722K 800K 828K 802K 850K 844K 816K 846K 808K 840K 924K 932K 906K 936K 942K 934K 1028K 1026K 1050K 1018K 1044K 1014K 1124K 1108K 1136K 1132K 1134K 1142K 1226K 1228K 1218K 1250K 1214K 1244K 1308K 1324K 1332K 1336K 1342K 1334K 1428K 1426K 1450K 1418K 1444K 1414K 1524K 1508K 1536K 1532K 1516K 1534K 1542K 1546K 1626K 1628K 1618K 1606K 1650K 1638K 1612K 1708K 1644K 1722K 1720K 1724K 1702K 1736K 1710K 1732K 1734K 1804K 1846K 1806K 1842K 1828K 1850K 1816K 1818K 1808K 1826K 1938K 1924K 1912K 1920K 1902K 1936K 1910K 2034K 2004K 2042K 2050K 2018K 2006K 2126K 2116K 2120K 2112K 2136K 2204K 2202K 2234K 2200K 2242K 2306K 2330K 2326K 2320K 2336K 2404K".split(" ")),
+      Rapid:Object.freeze("3938K 3912K 4022K 4002K 4016K 4146K 4106K 4138K 4212K 4222K 4202K 4316K 4346K 4306K 4438K 4412K 4422K 4502K".split(" "))}),
+    holiday_Inbound:Object.freeze({Local:Object.freeze("420K 446K 548K 504K 514K 500K 542K 644K 650K 612K 626K 620K 632K 738K 734K 728K 746K 748K 704K 724K 730K 714K 700K 836K 806K 844K 842K 850K 812K 838K 820K 928K 934K 918K 932K 902K 924K 914K 1046K 1042K 1006K 1010K 1050K 1134K 1112K 1132K 1128K 1124K 1102K 1246K 1214K 1206K 1242K 1250K 1210K 1312K 1334K 1328K 1332K 1302K 1324K 1414K 1446K 1442K 1406K 1410K 1450K 1534K 1512K 1532K 1528K 1524K 1502K 1646K 1614K 1606K 1642K 1650K 1610K 1712K 1734K 1728K 1732K 1702K 1724K 1738K 1846K 1820K 1842K 1806K 1818K 1804K 1934K 1812K 1926K 1928K 1940K 1900K 1924K 2046K 1938K 2044K 2042K 2006K 2018K 2004K 2020K 2134K 2126K 2140K 2112K 2146K 2224K 2244K 2242K 2206K 2318K 2334K 2330K 2340K 2326K 2446K".split(" ")),
+      Rapid:Object.freeze("3840K 3904K 3926K 4036K 4044K 4038K 4120K 4118K 4104K 4226K 4236K 4244K 4338K 4320K 4318K 4404K 4426K 4436K 4544K 4538K 4520K 4618K 4604K 4626K 4736K 4744K".split(" "))})
+  });
+  function matchYokohamaFleetReference(p) {
+    if (!p) return null;
+    var line = p.positionLineId;
+    var rail = "odpt.Railway:JR-East."+line;
+    if (line!=="Yokohama" ||
+        String(p.displayLineId || line)!==line || p.sourceRailway!==rail ||
+        [p.trainOperator,p.operator,p.trainOwner,p.assignmentOperator].some(function(op){
+          return op && !["JR-East","odpt.Operator:JR-East","odpt.TrainOwner:JR-East"].includes(op);
+        }) ||
+        /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||"")) ||
+        p.vehicleIdentityStatus==="EXACT" || p.vehicleResolvedUpstream===true ||
+        p.vehicleResolvedFromRealtime===true || p.actualVehicleConfirmed===true ||
+        p.vehicleFormationId || p.vehicleFormationConflict || p.vehicleArtworkConflict ||
+        p.physicalCarEvidenceConflict || p.realtimeVehicleType || p.realtimeDerivedVehicleType ||
+        p.vehicleType || p.vehicleIconPath ||
+        (Array.isArray(p.vehicleFormationCandidates) && p.vehicleFormationCandidates.length) ||
+        (p.vehicleResolution && (p.vehicleResolution.identityStatus==="EXACT" ||
+          p.vehicleResolution.physicalCarEvidenceConflict===true)) ||
+        (p.vehicleResolutionLineId && p.vehicleResolutionLineId!==line) ||
+        (p.vehiclePlan && (p.vehiclePlan.confirmed===true || p.vehiclePlan.status==="PLANNED_MODEL")) ||
+        !/^odpt\.TrainType:JR-East\.(?:Local|Rapid)$/.test(String(p.trainType||"")))
+      return null;
+    var number = String(p.trainNumber||"");
+    var date = String(p.serviceDate||"");
+    var parsedDay = new Date(date+"T12:00:00Z");
+    var direction = String(p.railDirection||"").split(/[.:]/).pop();
+    var cal = sourceCalendar(p);
+    var type = String(p.trainType||"").split(".").pop();
+    if (!/^[1-9][0-9]{2,3}K$/.test(number) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(parsedDay.getTime()) ||
+        parsedDay.toISOString().slice(0,10)!==date || date<"2026-12-21" || date>="2027-03-13" ||
+        !cal || !["Inbound","Outbound"].includes(direction) ||
+        (parseInt(number,10)%2===0)!==(direction==="Inbound") ||
+        !yokohama2701FleetNumbers[cal+"_"+direction][type].includes(number)) return null;
+    var live = p.positionSource==="realtime-api" && p.estimated===false;
+    if (live) {
+      if (p.realtimePositionRecordPresent===false ||
+          p.trainId!=="odpt.Train:JR-East."+line+"."+number) return null;
+    } else {
+      // 仅为已经存在的时刻表推定位置展示；核对其来源身份，绝不补造
+      // 位置、确认现行时刻、把计划变成实时，或使用其他线路的号码。
+      if (p.estimated!==true || p.positionSource!=="supabase-train-run" ||
+          p.realtimePositionRecordPresent===true || p.handoverEvidenceOnly===true ||
+          p.trainId!==line+"_"+number) return null;
+      var ids = [p.plannedTripId,p.timetableIdentity].filter(Boolean);
+      var published = ids.some(function(id){
+        id=String(id);
+        if (id.indexOf("canonical-sql-trip:"+date+":")===0) {
+          var cid=id.slice(("canonical-sql-trip:"+date+":").length);
+          return /^[1-9][0-9]*$/.test(cid) &&
+            (!p.canonicalTimetableId || String(p.canonicalTimetableId)===cid);
+        }
+        if (id.indexOf("planned-trip:")!==0) return false;
+        try {
+          var key=id.slice("planned-trip:".length).split("|").map(decodeURIComponent);
+          return key[0]===date && key[1]==="JR-East" && key[2]===rail &&
+            key[3]===line && key[4]===number &&
+            key[5]==="odpt.RailDirection:"+direction && key.length>=10;
+        } catch(e) { return false; }
+      });
+      if (!published) return null;
+    }
+    var model="E233系6000番台", png="../images/列车/JR東日本/JR東日本_E233系_6000番台.png";
+    var gallery=root.VehicleGaragePngMap;
+    if (!gallery || typeof gallery.matchModelPath!=="function" ||
+        !gallery.matchModelPath(model,png,line)) return null;
+    return {lineId:line,trainNumber:number,serviceDate:date,calendar:cal,
+      numberSource:live?"odpt-live-jreast-train-id":"existing-sql-timetable-position",
+      numberScope:"2701-regular-yokohama-fleet-reference",
+      referenceOnly:true,authorizesIllustration:true,authorizesPNG:false,
+      actualVehicleConfirmed:false,model:null,formationId:null,
+      illustrationModel:model,illustrationPng:png,
+      status:live?"UNCONFIRMED_LIVE_FLEET_REFERENCE":"UNCONFIRMED_SCHEDULED_FLEET_REFERENCE"};
+  }
+
   // Exact JR segment ↔ Metro service pairs from the December published
   // timetable, joined to dated, third-party operation reports. The report
   // describes a working, NOT a physical observation of every later train.
@@ -6965,6 +7053,8 @@
     matchTobuBranchFleetIllustration:matchTobuBranchFleetIllustration,
     matchChuoRapidLiveReference:matchChuoRapidLiveReference,
     matchOmeItsukaichiFleetReference:matchOmeItsukaichiFleetReference,
+    matchYokohamaFleetReference:matchYokohamaFleetReference,
+    yokohama2701FleetNumbers:yokohama2701FleetNumbers,
     matchChuoSobuLocalBCLiveNumber:matchChuoSobuLocalBCLiveNumber,
     matchChuoSobuLocalThroughLiveReference:matchChuoSobuLocalThroughLiveReference,
     chuoSobuTozai2701PublishedPairs:chuoSobuTozai2701PublishedPairs,

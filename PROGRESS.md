@@ -5,6 +5,13 @@
 # Pixel Tetsudo 工程进度
 
 
+## 2026-12-23 — 横滨线灰点、站序、换乘与直通联审
+
+- 06:18 JST 线上实际20站，16/16 灰点；JR 东日本 2701 官方 [平日下行](https://timetables.jreast.co.jp/2701/timetable-v/608d1.html)、[平日上行](https://timetables.jreast.co.jp/2701/timetable-v/608u1.html)、[休日下行](https://timetables.jreast.co.jp/2701/timetable-v/608d2.html)、[休日上行](https://timetables.jreast.co.jp/2701/timetable-v/608u2.html) 核对定期普通/快速共622条（164/161/149/148），全部16车次在名单内。按 [JR车型资料](https://media.jreast.co.jp/articles/4978) 使用已批准 E233-6000 PNG，仅授权代表图而非实际车型/编组确认；旧2611授权不扩大，来源冲突、错日期/车种/方向及不明身份仍中性；四语保留既有时刻推定/未核验的标签。
+- 保留东神奈川—八王子 JH 20站原站序，与站点成员及索引一致。参考 [633K](https://timetables.jreast.co.jp/2701/train/125/127051.html) 修正原20项固定2分为19区间、56分估算；不是所有车实际时间。修正 [成瀬](https://www.st-station-japan.com/en/station/004414/) 与 [京王八王子](https://www.st-station-japan.com/station/003934/) 坐标（MLIT N02）。
+- 双向补东神奈川—京急东神奈川站外换乘及日文别名、新横滨东海道新干线与东急新横滨线换乘、八王子—京王八王子约7分站外步行；在横滨线与京滨东北・根岸线建立东神奈川服务边界，只限大口/横滨进路（[517K](https://timetables.jreast.co.jp/2701/train/140/141801.html)），不意味着所有车直通或新增轨道。町田现用同名共站身份，未迁移车站ID。未修改 SQL、Edge、原图或增加位置数据。
+- 本地158/158（PNG、站序、拓扑）与214/214（路线搜索、换乘、中央两线和SVG）通过；全量元数据测试因部分工作目录缺失其他线路既有图片与夹具无法完整运行，等待完整仓库既有CI、Pages及线上回读。生成两副本与 db-loader/七页脚本指纹同步。
+
 ## 2026-12-23 — 中央快速／中央总武缓行／青梅三线站序与换乘联审
 
 - 核对三线共 88 个站位（24/39/25，保留原站序与 JC/JB/JC），站点成员表、lineStationOrder 与既有直通交接一致。平日快速全停不等于土休日快速或各特快全停；精确列车时刻仍由现役数据源负责。

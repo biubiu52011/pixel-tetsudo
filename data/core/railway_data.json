@@ -745,8 +745,8 @@
       "lng": 139.631059
     },
     "Keio-Hachioji": {
-      "lat": 35.6717,
-      "lng": 139.3028
+      "lat": 35.65805,
+      "lng": 139.34298
     },
     "Takaosanguchi": {
       "lat": 35.6189,
@@ -1273,8 +1273,8 @@
       "lng": 139.41258
     },
     "Naruse": {
-      "lat": 35.5331,
-      "lng": 139.5005
+      "lat": 35.53538,
+      "lng": 139.47297
     },
     "Kugahara": {
       "lat": 35.579837,
@@ -19262,7 +19262,9 @@
         2,
         2
       ],
-      "throughServices": [],
+      "throughServices": [
+        "Yokohama"
+      ],
       "transferStations": [
         {
           "station": "Omiya",
@@ -19846,8 +19848,13 @@
         {
           "station": "Higashi-Kanagawa",
           "lineId": "Keikyu",
+          "type": "out",
+          "note": "駅外乗換",
           "toStation": "Keikyu-Higashi-Kanagawa",
-          "note": "Keikyu-Higashi-Kanagawa"
+          "evidence": {
+            "source": "https://www.keikyu.co.jp/ride/kakueki/KK35.html",
+            "confidence": "HIGH"
+          }
         },
         {
           "station": "Takanawa-Gateway",
@@ -19919,7 +19926,23 @@
         "operatorGroup": "JR_EAST",
         "suppressBranchNotes": true
       },
-      "serviceBoundaries": []
+      "serviceBoundaries": [
+        {
+          "lineId": "Yokohama",
+          "handoverStations": [
+            "Higashi-Kanagawa"
+          ],
+          "evidence": {
+            "source": "https://timetables.jreast.co.jp/2701/train/140/141801.html",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Higashi-Kanagawa": [
+              "Yokohama"
+            ]
+          }
+        }
+      ]
     },
     "Yokosuka": {
       "name": "Yokosuka",
@@ -20719,6 +20742,18 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Hachioji",
+          "lineId": "KeioMain",
+          "type": "out",
+          "note": "駅外乗換・徒歩約7分",
+          "toStation": "Keio-Hachioji",
+          "evidence": {
+            "source": "https://www.navitime.co.jp/poi/?node=00007508",
+            "confidence": "HIGH"
+          },
+          "walkMinutes": 7
         }
       ],
       "nameZh": "中央快速线",
@@ -31051,8 +31086,13 @@
         {
           "station": "Keikyu-Higashi-Kanagawa",
           "lineId": "KeihinTohoku",
+          "type": "out",
+          "note": "駅外乗換",
           "toStation": "Higashi-Kanagawa",
-          "note": "Higashi-Kanagawa"
+          "evidence": {
+            "source": "https://www.keikyu.co.jp/ride/kakueki/KK35.html",
+            "confidence": "HIGH"
+          }
         },
         {
           "station": "Keikyu-Tsurumi",
@@ -31065,6 +31105,17 @@
           "lineId": "KanazawaSeaside",
           "type": "out",
           "note": "シーサイドライン・別改札乗換"
+        },
+        {
+          "station": "Keikyu-Higashi-Kanagawa",
+          "lineId": "Yokohama",
+          "type": "out",
+          "note": "駅外乗換",
+          "toStation": "Higashi-Kanagawa",
+          "evidence": {
+            "source": "https://www.keikyu.co.jp/ride/kakueki/KK35.html",
+            "confidence": "HIGH"
+          }
         }
       ],
       "nameZh": "本线",
@@ -35560,6 +35611,42 @@
           "lineId": "KeioTakao",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Keio-Hachioji",
+          "lineId": "Yokohama",
+          "type": "out",
+          "note": "駅外乗換・徒歩約7分",
+          "toStation": "Hachioji",
+          "evidence": {
+            "source": "https://www.navitime.co.jp/poi/?node=00007508",
+            "confidence": "HIGH"
+          },
+          "walkMinutes": 7
+        },
+        {
+          "station": "Keio-Hachioji",
+          "lineId": "ChuoRapid",
+          "type": "out",
+          "note": "駅外乗換・徒歩約7分",
+          "toStation": "Hachioji",
+          "evidence": {
+            "source": "https://www.navitime.co.jp/poi/?node=00007508",
+            "confidence": "HIGH"
+          },
+          "walkMinutes": 7
+        },
+        {
+          "station": "Keio-Hachioji",
+          "lineId": "Hachiko",
+          "type": "out",
+          "note": "駅外乗換・徒歩約7分",
+          "toStation": "Hachioji",
+          "evidence": {
+            "source": "https://www.navitime.co.jp/poi/?node=00007508",
+            "confidence": "HIGH"
+          },
+          "walkMinutes": 7
         }
       ],
       "nameZh": "京王线",
@@ -42591,7 +42678,7 @@
       "region": "Tokyo Area",
       "type": "straight",
       "image": "../images/鉄道/JR東日本/横浜線.png",
-      "durationTotalMin": 45,
+      "durationTotalMin": 56,
       "branchOf": null,
       "stations": [
         "Higashi-Kanagawa",
@@ -42616,28 +42703,29 @@
         "Hachioji"
       ],
       "durations": [
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        3,
+        3,
         2,
         2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
+        4,
+        3,
+        3,
+        3,
+        3
       ],
-      "throughServices": [],
+      "throughServices": [
+        "KeihinTohoku"
+      ],
       "transferStations": [
         {
           "station": "Higashi-Kanagawa",
@@ -42710,6 +42798,49 @@
           "lineId": "Hachiko",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Higashi-Kanagawa",
+          "lineId": "Keikyu",
+          "type": "out",
+          "note": "駅外乗換",
+          "toStation": "Keikyu-Higashi-Kanagawa",
+          "evidence": {
+            "source": "https://www.keikyu.co.jp/ride/kakueki/KK35.html",
+            "confidence": "HIGH"
+          }
+        },
+        {
+          "station": "Shin-Yokohama",
+          "lineId": "TokaidoShinkansen",
+          "type": "in",
+          "note": "",
+          "evidence": {
+            "source": "https://www.jreast.co.jp/estation/stations/888.html",
+            "confidence": "HIGH"
+          }
+        },
+        {
+          "station": "Shin-Yokohama",
+          "lineId": "TokyuShinYokohama",
+          "type": "in",
+          "note": "",
+          "evidence": {
+            "source": "https://www.jreast.co.jp/estation/stations/888.html",
+            "confidence": "HIGH"
+          }
+        },
+        {
+          "station": "Hachioji",
+          "lineId": "KeioMain",
+          "type": "out",
+          "note": "駅外乗換・徒歩約7分",
+          "toStation": "Keio-Hachioji",
+          "evidence": {
+            "source": "https://www.navitime.co.jp/poi/?node=00007508",
+            "confidence": "HIGH"
+          },
+          "walkMinutes": 7
         }
       ],
       "nameZh": "横滨线",
@@ -42728,7 +42859,23 @@
         ],
         "operatorGroup": "JR_EAST"
       },
-      "serviceBoundaries": []
+      "serviceBoundaries": [
+        {
+          "lineId": "KeihinTohoku",
+          "handoverStations": [
+            "Higashi-Kanagawa"
+          ],
+          "evidence": {
+            "source": "https://timetables.jreast.co.jp/2701/train/140/141801.html",
+            "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Higashi-Kanagawa": [
+              "Oguchi"
+            ]
+          }
+        }
+      ]
     },
     "TokyuOimachi": {
       "nameJa": "東急大井町線",
@@ -43253,6 +43400,18 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.seiburailway.jp/railway/station/haijima/"
+        },
+        {
+          "station": "Hachioji",
+          "lineId": "KeioMain",
+          "type": "out",
+          "note": "駅外乗換・徒歩約7分",
+          "toStation": "Keio-Hachioji",
+          "evidence": {
+            "source": "https://www.navitime.co.jp/poi/?node=00007508",
+            "confidence": "HIGH"
+          },
+          "walkMinutes": 7
         }
       ],
       "nameZh": "八高线",
@@ -47892,7 +48051,11 @@
           "station": "Shin-Yokohama",
           "lineId": "Yokohama",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidence": {
+            "source": "https://www.jreast.co.jp/estation/stations/888.html",
+            "confidence": "HIGH"
+          }
         },
         {
           "station": "Shin-Yokohama",
@@ -53698,7 +53861,11 @@
           "station": "Shin-Yokohama",
           "lineId": "Yokohama",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidence": {
+            "source": "https://www.jreast.co.jp/estation/stations/888.html",
+            "confidence": "HIGH"
+          }
         },
         {
           "station": "Shin-Yokohama",
@@ -61350,7 +61517,7 @@
     "京急富岡": "Keikyū Tomioka",
     "京急川崎": "Keikyū Kawasaki",
     "京急新子安": "Keikyū Shinkoyasu",
-    "京急東神奈川": "Keikyu-higashikanagawa",
+    "京急東神奈川": "Keikyu-Higashi-Kanagawa",
     "京急田浦": "Keikyū Taura",
     "京急蒲田": "Keikyū Kamata",
     "京急長沢": "Keikyū Nagasawa",

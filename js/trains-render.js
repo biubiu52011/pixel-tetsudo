@@ -2062,9 +2062,12 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       return title?title+" · "+rapidNote:rapidNote;
     }
     if (spec.illustrationRole==="ome-itsukaichi-live-fleet-reference-not-actual" ||
-        spec.illustrationRole==="ome-itsukaichi-scheduled-fleet-reference-not-actual") {
+        spec.illustrationRole==="ome-itsukaichi-scheduled-fleet-reference-not-actual" ||
+        spec.illustrationRole==="yokohama-live-fleet-reference-not-actual" ||
+        spec.illustrationRole==="yokohama-scheduled-fleet-reference-not-actual") {
       var omeModel=String(spec.illustrationModel||"");
-      var omeEstimate=spec.illustrationRole==="ome-itsukaichi-scheduled-fleet-reference-not-actual";
+      var omeEstimate=spec.illustrationRole==="ome-itsukaichi-scheduled-fleet-reference-not-actual" ||
+        spec.illustrationRole==="yokohama-scheduled-fleet-reference-not-actual";
       var omeUnverified=omeEstimate && (!p || p.timetableDateVerified!==true);
       var omeNote=/^zh/.test(lang)
         ? (omeEstimate?(omeUnverified?"时刻表推定位置（现行时刻未核验）；":"时刻表推定位置；"):"")+"线路车辆代表图："+omeModel+"（实际车型及编组未确认）"
