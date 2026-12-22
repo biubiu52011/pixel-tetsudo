@@ -4412,3 +4412,100 @@ test('ChuoRapid live references fail closed for wrong numbers, railway, directio
   assert.equal(marker(unknown,'ChuoRapid').kind,'unresolved');
   assert.equal(root.TrainVehicle.selectMarkerArtwork(base,true).kind,'unresolved');
 });
+
+function ome2701(number,line='Ome',extra={}){
+  return live({trainNumber:number,trainId:'odpt.Train:JR-East.'+line+'.'+number,
+    positionLineId:line,displayLineId:line,sourceRailway:'odpt.Railway:JR-East.'+line,
+    serviceDate:'2026-12-22',calendarType:'weekday',
+    railDirection:parseInt(number)%2===0?'Inbound':'Outbound',
+    trainType:'odpt.TrainType:JR-East.Local',realtimePositionRecordPresent:true,...extra});
+}
+test('Ome and Itsukaichi 2701 source-specific current ODPT positions use reference-only E233 art',()=>{
+  for(const [n,line,calendar,date,type] of [
+    ['1851T','Ome','weekday','2026-12-22','Local'],
+    ['2013','Ome','weekday','2026-12-22','Local'],
+    ['2010','Ome','weekday','2026-12-22','Local'],
+    ['1948','Ome','weekday','2026-12-22','Local'],
+    ['1851T','Ome','weekday','2026-12-22','Rapid'],
+    ['1926H','Ome','weekday','2026-12-22','Rapid'],
+    ['1948','Itsukaichi','weekday','2026-12-22','Local'],
+    ['541','Itsukaichi','weekday','2026-12-22','Local'],
+    ['6949','Itsukaichi','holiday','2027-01-02','Local'],
+    ['1905','Ome','holiday','2027-01-02','Local']
+  ]){
+    const p=ome2701(n,line,{calendarType:calendar,serviceDate:date,trainType:'odpt.TrainType:JR-East.'+type});
+    const before=JSON.stringify(p), ref=root.TrainNumberPngRanges.matchOmeItsukaichiFleetReference(p);
+    assert.equal(ref?.illustrationModel,'E233系0番台',n+'/'+line);
+    assert.equal(ref.authorizesPNG,false); assert.equal(ref.model,null);
+    assert.equal(ref.actualVehicleConfirmed,false); assert.equal(ref.formationId,null);
+    assert.equal(root.TrainVehicle.lookupTrainNumberRangePng(p),null);
+    const spec=marker(p,line); assert.equal(spec.kind,'vehicle',n);
+    assert.equal(spec.illustrationRole,'ome-itsukaichi-live-fleet-reference-not-actual');
+    assert.equal(spec.planned,true); assert.equal(spec.illustrative,true);
+    assert.match(spec.iconSrc,/JR東日本_E233系_0番台\.png$/);
+    assert.equal(JSON.stringify(p),before);
+  }
+});
+test('Ome 2701 scheduled E233 reference leaves existing SQL estimate and actual identity unchanged',()=>{
+  const day='2026-12-22', rail='odpt.Railway:JR-East.Ome';
+  for(const n of ['1905','1906','2013']){
+    const p=ome2701(n,'Ome',{estimated:true,positionSource:'supabase-train-run',
+      realtimePositionRecordPresent:false,trainId:'Ome_'+n,
+      plannedTripId:'planned-trip:'+day+'|JR-East|'+encodeURIComponent(rail)+'|Ome|'+n+'|'+encodeURIComponent('odpt.RailDirection:'+(parseInt(n)%2===0?'Inbound':'Outbound'))+'|source|19%3A44|destination|end',
+      timetableDateVerified:false,vehicleIdentityStatus:'UNKNOWN'});
+    const original=JSON.stringify(p);
+    assert.equal(root.TrainNumberPngRanges.matchOmeItsukaichiFleetReference(p)?.status,'UNCONFIRMED_SCHEDULED_FLEET_REFERENCE');
+    assert.equal(marker(p,'Ome').illustrationRole,'ome-itsukaichi-scheduled-fleet-reference-not-actual');
+    assert.equal(root.TrainVehicle.lookupTrainNumberRangePng(p),null);
+    assert.equal(JSON.stringify(p),original);
+    assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');
+    for(const change of [{plannedTripId:'planned-trip:wrong'},{trainId:'Ome_9999'},
+      {positionSource:'train-timetable'},{realtimePositionRecordPresent:true},
+      {handoverEvidenceOnly:true},{plannedTripId:p.plannedTripId.replace('Ome|','Itsukaichi|')}])
+      assert.equal(root.TrainNumberPngRanges.matchOmeItsukaichiFleetReference({...p,...change}),null);
+    assert.equal(root.TrainNumberPngRanges.matchOmeItsukaichiFleetReference({...p,
+      plannedTripId:'canonical-sql-trip:'+day+':168847',canonicalTimetableId:168847})?.status,'UNCONFIRMED_SCHEDULED_FLEET_REFERENCE');
+  }
+});
+test('Ome and Itsukaichi 2701 references fail closed for wrong sources, dates, calendar, direction, branch, maintenance and conflict',()=>{
+  const p=ome2701('1851T');
+  for(const extra of [
+    {serviceDate:'2026-12-20'},{serviceDate:'2027-03-13'},{serviceDate:'2027-02-30'},
+    {calendarType:'unknown'},{calendarType:''},{railDirection:'Inbound'},
+    {sourceRailway:'odpt.Railway:JR-East.ChuoRapid'},{trainOwner:'JR-Central'},
+    {displayLineId:'Itsukaichi'},{trainType:'odpt.TrainType:JR-East.LimitedExpress'},
+    {positionSource:'train-timetable'},{estimated:true},{realtimePositionRecordPresent:false},
+    {trainNumberKind:'entity_id_fallback'},{trainId:'odpt.Train:JR-East.ChuoRapid.1851T'},
+    {vehicleFormationId:'T31'},{physicalCarEvidenceConflict:true},{vehicleArtworkConflict:true},
+    {vehicleResolvedUpstream:true},{vehicleResolution:{identityStatus:'EXACT'}},
+    {vehiclePlan:{confirmed:true}},{vehicleIconPath:'unverified.png'}
+  ])assert.equal(root.TrainNumberPngRanges.matchOmeItsukaichiFleetReference({...p,...extra}),null,JSON.stringify(extra));
+  for(const q of [ome2701('541'),ome2701('1851T','Itsukaichi'),ome2701('9999'),
+    ome2701('469T','Ome',{calendarType:'holiday',serviceDate:'2027-01-02'}),
+    ome2701('802','Ome',{serviceDate:'2027-01-14'}),ome2701('9577M')])
+    assert.equal(root.TrainNumberPngRanges.matchOmeItsukaichiFleetReference(q),null,q.trainNumber);
+  assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');
+});
+
+test('Ome 2701 SVG reference explicitly distinguishes existing timetable estimates in all four languages',()=>{
+  const p=ome2701('1905','Ome',{estimated:true,positionSource:'supabase-train-run',
+    realtimePositionRecordPresent:false,trainId:'Ome_1905',
+    plannedTripId:'canonical-sql-trip:2026-12-22:168847',timetableDateVerified:false});
+  const oldTitle=ctx._trainMarkerTitle;
+  ctx._trainMarkerTitle=()=> '1905 | 普通';
+  try{
+    const estimated=marker(p,'Ome'), actual=ome2701('1905'), liveSpec=marker(actual,'Ome');
+    for(const [lang,estimatePattern,vehiclePattern] of [
+      ['zh-CN',/时刻表推定位置（现行时刻未核验）/,/实际车型及编组未确认/],
+      ['ja',/時刻表による推定位置（現行ダイヤ未確認）/,/実車種及び編成未確認/],
+      ['en',/Timetable-estimated position \(current schedule not verified\)/,/actual model and formation unconfirmed/],
+      ['ko',/시간표 추정 위치 \(현재 시간표 미확인\)/,/실제 차종 및 편성 미확인/]
+    ]){
+      root.currentLang=lang;
+      const title=ctx._trainMarkerAccessibleDescription(p,'Ome',estimated);
+      assert.match(title,estimatePattern); assert.match(title,vehiclePattern);
+      const actualTitle=ctx._trainMarkerAccessibleDescription(actual,'Ome',liveSpec);
+      assert.doesNotMatch(actualTitle,estimatePattern);assert.match(actualTitle,vehiclePattern);
+    }
+  }finally{ctx._trainMarkerTitle=oldTitle;delete root.currentLang;}
+});

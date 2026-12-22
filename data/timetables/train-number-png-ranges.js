@@ -6607,6 +6607,117 @@
       illustrationModel:model,illustrationPng:png,status:"UNCONFIRMED_LIVE_FLEET_REFERENCE"};
   }
 
+  // 青梅线/五日市线 2701：只从四份公开现行完整时刻表抽取实际线路
+  // 停靠的定期 E233 普通/快速系列号码，分平休日、上下行和支线。
+  // https://timetables.jreast.co.jp/2701/timetable-v/652u1.html
+  // https://timetables.jreast.co.jp/2701/timetable-v/652u2.html
+  // https://timetables.jreast.co.jp/2701/timetable-v/652d1.html
+  // https://timetables.jreast.co.jp/2701/timetable-v/652d2.html
+  // https://www.jreast.co.jp/train/local/e233.html
+  // 仅授权展示线路代表图，不延长 2611 计划、时刻、位置或车型授权。
+  var ome2701FleetNumbers = Object.freeze({
+    weekday: Object.freeze({
+      Inbound: Object.freeze({
+        Ome:Object.freeze("434T 504 506 514 546 546T 548 550 552T 568T 588T 606 606H 608 608H 612 614 624T 640 642 644 648 652T 680T 692T 702 704 708 710 712 726T 730T 744 746 748 750 750T 764T 774T 778T 782T 802 806 810 814 840 842 844 850 856T 872T 884T 902H 906H 908 910 912 940 948 948T 952T 1002 1004H 1006 1010H 1012 1024T 1034T 1106 1110 1128T 1172T 1190T 1198T 1202 1210 1212 1228H 1254T 1286T 1302 1306 1308H 1312 1324T 1368T 1378T 1406 1410 1426T 1464T 1472T 1498T 1502 1510 1512 1532T 1548 1566T 1580T 1602 1606 1612 1628T 1644 1646 1658T 1684T 1704 1706 1706H 1710 1742 1744 1748 1772T 1774T 1790T 1802 1810 1812 1822H 1836T 1842 1846 1848 1894T 1904 1906 1910H 1912 1914H 1918H 1926H 1948 1956T 2002 2004 2010 2012 2026T 2050T 2064T 2072T 2086T 2102 2106 2110 2140T 2142 2154T 2178T 2204 2206H 2212 2214H 2228T 2258T 2288T 2306 2310 2312 2346 2348 2386T 6044".split(" ")),
+        Itsukaichi:Object.freeze("546 550 640 642 644 648 744 746 748 750 840 842 850 940 942 948 1044 1048 1144 1148 1244 1248 1344 1348 1444 1448 1544 1548 1644 1646 1742 1744 1748 1842 1846 1848 1944 1946 1948 2042 2044 2046 2142 2146 2148 2244 2246 2342 2344 2346 6044 6342".split(" "))
+      }),
+      Outbound: Object.freeze({
+        Ome:Object.freeze("469T 507 507H 509 513 525T 543 549 553T 589T 593T 603 609 611 613 615 627T 631T 645 647 649 651 651T 665T 673T 681T 685T 703H 707 711 715 741 743 747 749T 753T 757T 775T 803 807H 809 813 825T 835T 841 845 849 851 905H 907 911 911H 913 929T 943 945 949 973T 1003 1007 1011 1087T 1091T 1099T 1103 1111 1113 1125T 1129H 1155T 1179T 1207 1209H 1213 1265T 1269T 1273T 1303 1307 1311 1327T 1333T 1381T 1399T 1403 1411 1413 1459T 1467T 1485T 1507 1513 1529T 1575T 1591T 1603 1605 1607H 1611 1623H 1637T 1645 1649 1673T 1703 1707 1711 1713 1715H 1719H 1747 1749 1757T 1795T 1805 1807 1811H 1813 1827H 1827T 1843 1845 1845T 1847 1851T 1865T 1903 1905 1905H 1911 1943 1949 1955T 1973T 1979T 1987T 2007 2011 2013 2015H 2029T 2041T 2049 2059T 2077T 2103 2105 2107H 2113 2145 2189T 2203 2207 2211 2213 2243 2249 2273T 2281T 2287T 2305 2307H 2313 2333T 2447 2449".split(" ")),
+        Itsukaichi:Object.freeze("541 543 549 645 647 649 651 741 743 841 849 851 943 945 949 1045 1145 1149 1245 1249 1345 1349 1445 1449 1545 1549 1643 1645 1647 1649 1747 1749 1843 1845 1847 1943 1945 1947 1949 2043 2045 2049 2145 2147 2149 2243 2245 2247 2343 2345 2347 2449".split(" "))
+      })
+    }),
+    holiday: Object.freeze({
+      Inbound: Object.freeze({
+        Ome:Object.freeze("434T 504 504H 506 512 514 530T 546 548 550 606 606H 608 630T 644 648 650 674T 682T 688T 702 704 708 712 714 742 746 746T 778T 790T 802 806 810 812 844 850 880T 892T 894T 904 910 912H 914 920H 922T 948T 964T 1004H 1006 1008 1010 1012 1046T 1096T 1102 1104 1112 1144T 1180T 1194T 1198T 1202 1206 1210 1210H 1226H 1234T 1264T 1304 1306 1310 1312 1378T 1390T 1392T 1402 1404 1412 1452T 1466T 1474T 1484T 1502 1506 1510 1510H 1524T 1544 1564T 1578T 1582T 1604 1606H 1608H 1612 1644 1644T 1672T 1692T 1702 1706 1710 1712 1722T 1742 1746T 1766T 1804 1806 1810 1826T 1848T 1864T 1890T 1896T 1902 1904 1906H 1912 1946 1948 1972T 1976T 2006 2010 2012 2046T 2074T 2094T 2102 2104 2110 2146 2150T 2178T 2206 2212 2228T 2234T 2272T 2302 2312 2344 2346 2386T".split(" ")),
+        Itsukaichi:Object.freeze("546 550 644 648 742 746 748 844 848 850 942 944 948 1044 1048 1144 1148 1244 1248 1344 1348 1444 1448 1544 1548 1642 1644 1648 1742 1748 1842 1844 1848 1942 1946 1948 2042 2048 2142 2144 2148 2242 2244 2248 2342 2348".split(" "))
+      }),
+      Outbound: Object.freeze({
+        Ome:Object.freeze("405H 507 509 513 531T 549 551 589T 603 605 613 615 643 647 647T 675T 679T 691T 693T 707 709 711 713 723T 745 747 749 749T 751 765T 781T 795T 803 805 805H 809 811 813H 815 821H 843 847T 903 907 913 945 945T 981T 997T 999T 1005 1011 1013 1035T 1065T 1095T 1103 1107 1111 1111H 1127H 1179T 1191T 1205 1207 1213 1267T 1285T 1293T 1303 1311 1353T 1365T 1375T 1383T 1405 1407 1411 1411H 1413 1425T 1445T 1479T 1503 1505 1507H 1513 1523T 1567T 1573T 1593T 1603 1607 1611 1613 1645 1647T 1665T 1691T 1705 1711 1727T 1745 1749T 1777T 1797T 1803 1807 1807H 1813 1843 1873T 1875T 1895T 1905 1905H 1907 1911 1913 1947T 1949 1951T 1979T 2003 2005 2029T 2035T 2045T 2047 2107 2107H 2111 2113 2173T 2203 2205 2211 2213 2247 2281T 2287T 2303 2333T 2347 2413 2445".split(" ")),
+        Itsukaichi:Object.freeze("549 643 645 647 745 749 751 843 849 945 949 1045 1049 1145 1149 1245 1249 1345 1349 1445 1449 1545 1549 1643 1645 1745 1749 1843 1849 1943 1947 1949 2043 2045 2049 2143 2145 2149 2243 2249 2343 2349 2445 6643 6849 6949".split(" "))
+      })
+    })
+  });
+  // 官方表的定期车但施工日停运；临时替代车号码不加入。
+  var ome2701Maintenance = Object.freeze({
+    Inbound:Object.freeze("802 908 1006 1002 1106 1202 1306 1302 1406 1502 1606 1602 1704".split(" ")),
+    Outbound:Object.freeze("809 907 1003 1007 1103 1207 1303 1307 1403 1507 1603 1605 1707".split(" "))
+  });
+  function matchOmeItsukaichiFleetReference(p) {
+    if (!p) return null;
+    var line = p.positionLineId;
+    var rail = "odpt.Railway:JR-East."+line;
+    if (!["Ome","Itsukaichi"].includes(line) ||
+        String(p.displayLineId || line)!==line || p.sourceRailway!==rail ||
+        [p.trainOperator,p.operator,p.trainOwner,p.assignmentOperator].some(function(op){
+          return op && !["JR-East","odpt.Operator:JR-East","odpt.TrainOwner:JR-East"].includes(op);
+        }) ||
+        /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||"")) ||
+        p.vehicleIdentityStatus==="EXACT" || p.vehicleResolvedUpstream===true ||
+        p.vehicleResolvedFromRealtime===true || p.actualVehicleConfirmed===true ||
+        p.vehicleFormationId || p.vehicleFormationConflict || p.vehicleArtworkConflict ||
+        p.physicalCarEvidenceConflict || p.realtimeVehicleType || p.realtimeDerivedVehicleType ||
+        p.vehicleType || p.vehicleIconPath ||
+        (Array.isArray(p.vehicleFormationCandidates) && p.vehicleFormationCandidates.length) ||
+        (p.vehicleResolution && (p.vehicleResolution.identityStatus==="EXACT" ||
+          p.vehicleResolution.physicalCarEvidenceConflict===true)) ||
+        (p.vehicleResolutionLineId && p.vehicleResolutionLineId!==line) ||
+        (p.vehiclePlan && (p.vehiclePlan.confirmed===true || p.vehiclePlan.status==="PLANNED_MODEL")) ||
+        !/^odpt\.TrainType:JR-East\.(?:Local|Rapid|ChuoRapid|OmeRapid|ChuoSpecialRapid|OmeSpecialRapid|CommuterRapid|SpecialRapid|CommuterSpecialRapid|HolidayRapid)$/.test(String(p.trainType||"")))
+      return null;
+    var number = String(p.trainNumber||"");
+    var date = String(p.serviceDate||"");
+    var parsedDay = new Date(date+"T12:00:00Z");
+    var direction = String(p.railDirection||"").split(/[.:]/).pop();
+    var cal = sourceCalendar(p);
+    if (!/^[1-9][0-9]{2,3}[TH]?$/.test(number) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(parsedDay.getTime()) ||
+        parsedDay.toISOString().slice(0,10)!==date || date<"2026-12-21" || date>="2027-03-13" ||
+        !cal || !["Inbound","Outbound"].includes(direction) ||
+        (parseInt(number,10)%2===0)!==(direction==="Inbound") ||
+        !ome2701FleetNumbers[cal][direction][line].includes(number) ||
+        (["2027-01-14","2027-01-15","2027-01-18","2027-01-19"].includes(date) &&
+          cal==="weekday" && ome2701Maintenance[direction].includes(number))) return null;
+    var live = p.positionSource==="realtime-api" && p.estimated===false;
+    if (live) {
+      if (p.realtimePositionRecordPresent===false ||
+          p.trainId!=="odpt.Train:JR-East."+line+"."+number) return null;
+    } else {
+      // 仅为已经存在的时刻表推定位置展示；核对其来源身份，绝不补造
+      // 位置、确认现行时刻、把计划变成实时，或使用其他线路的号码。
+      if (p.estimated!==true || p.positionSource!=="supabase-train-run" ||
+          p.realtimePositionRecordPresent===true || p.handoverEvidenceOnly===true ||
+          p.trainId!==line+"_"+number) return null;
+      var ids = [p.plannedTripId,p.timetableIdentity].filter(Boolean);
+      var published = ids.some(function(id){
+        id=String(id);
+        if (id.indexOf("canonical-sql-trip:"+date+":")===0) {
+          var cid=id.slice(("canonical-sql-trip:"+date+":").length);
+          return /^[1-9][0-9]*$/.test(cid) &&
+            (!p.canonicalTimetableId || String(p.canonicalTimetableId)===cid);
+        }
+        if (id.indexOf("planned-trip:")!==0) return false;
+        try {
+          var key=id.slice("planned-trip:".length).split("|").map(decodeURIComponent);
+          return key[0]===date && key[1]==="JR-East" && key[2]===rail &&
+            key[3]===line && key[4]===number &&
+            key[5]==="odpt.RailDirection:"+direction && key.length>=10;
+        } catch(e) { return false; }
+      });
+      if (!published) return null;
+    }
+    var model="E233系0番台", png="../images/列车/JR東日本/JR東日本_E233系_0番台.png";
+    var gallery=root.VehicleGaragePngMap;
+    if (!gallery || typeof gallery.matchModelPath!=="function" ||
+        !gallery.matchModelPath(model,png,line)) return null;
+    return {lineId:line,trainNumber:number,serviceDate:date,calendar:cal,
+      numberSource:live?"odpt-live-jreast-train-id":"existing-sql-timetable-position",
+      numberScope:"2701-regular-ome-itsukaichi-fleet-reference",
+      referenceOnly:true,authorizesIllustration:true,authorizesPNG:false,
+      actualVehicleConfirmed:false,model:null,formationId:null,
+      illustrationModel:model,illustrationPng:png,
+      status:live?"UNCONFIRMED_LIVE_FLEET_REFERENCE":"UNCONFIRMED_SCHEDULED_FLEET_REFERENCE"};
+  }
+
   // Exact JR segment ↔ Metro service pairs from the December published
   // timetable, joined to dated, third-party operation reports. The report
   // describes a working, NOT a physical observation of every later train.
@@ -6853,6 +6964,7 @@
     verifyOitoWestService:verifyOitoWestService,
     matchTobuBranchFleetIllustration:matchTobuBranchFleetIllustration,
     matchChuoRapidLiveReference:matchChuoRapidLiveReference,
+    matchOmeItsukaichiFleetReference:matchOmeItsukaichiFleetReference,
     matchChuoSobuLocalBCLiveNumber:matchChuoSobuLocalBCLiveNumber,
     matchChuoSobuLocalThroughLiveReference:matchChuoSobuLocalThroughLiveReference,
     chuoSobuTozai2701PublishedPairs:chuoSobuTozai2701PublishedPairs,

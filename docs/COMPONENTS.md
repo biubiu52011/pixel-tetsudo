@@ -75,6 +75,13 @@ E231-800 JR 直通车队代表图；并不证明实际车型。原当天 C 级�
 TrainVehicle 统一授权展示、trains-render 四语明确参考语义；改点前须复核。回归入口
 `node --test --test-name-pattern=ChuoRapid tests/train-number-png-runtime.test.cjs`。
 
+`TrainNumberPngRanges.matchOmeItsukaichiFleetReference` 按 2701 JR 652u1/u2/d1/d2 官方完整
+定期车次、方向、平休日与实际线路停靠拆分参考图名单（2026-12-21 至 2027-03-12）。
+真实 ODPT 来源或者已存在的来源匹配 SQL 推定位置分别由 TrainVehicle 统一授权 E233-0
+线路代表图；trains-render 四语保留“实际车型及编组未确认”与推定位置、现行时刻未核验语义。
+临时特急、施工停运日、来源/车型冲突、其他线路与不明车次保持中性；不改变旧 2611
+精确计划、位置和身份。回归：`node --test --test-name-pattern='Ome|Itsukaichi' tests/train-number-png-runtime.test.cjs`。
+
 ## 3. 共享 UI 所有者
 
 | 能力 | 所有者 | 页面 |

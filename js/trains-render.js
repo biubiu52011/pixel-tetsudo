@@ -2061,6 +2061,18 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         : (rapidExpress?"定期特急車両参考図：":"路線車両参考図：")+rapidModel+"（実車種及び編成未確認）";
       return title?title+" · "+rapidNote:rapidNote;
     }
+    if (spec.illustrationRole==="ome-itsukaichi-live-fleet-reference-not-actual" ||
+        spec.illustrationRole==="ome-itsukaichi-scheduled-fleet-reference-not-actual") {
+      var omeModel=String(spec.illustrationModel||"");
+      var omeEstimate=spec.illustrationRole==="ome-itsukaichi-scheduled-fleet-reference-not-actual";
+      var omeUnverified=omeEstimate && (!p || p.timetableDateVerified!==true);
+      var omeNote=/^zh/.test(lang)
+        ? (omeEstimate?(omeUnverified?"时刻表推定位置（现行时刻未核验）；":"时刻表推定位置；"):"")+"线路车辆代表图："+omeModel+"（实际车型及编组未确认）"
+        : lang==="en" ? (omeEstimate?(omeUnverified?"Timetable-estimated position (current schedule not verified); ":"Timetable-estimated position; "):"")+"Line fleet illustration: "+omeModel+" (actual model and formation unconfirmed)"
+        : lang==="ko" ? (omeEstimate?(omeUnverified?"시간표 추정 위치 (현재 시간표 미확인); ":"시간표 추정 위치; "):"")+"노선 차량 참고 그림: "+omeModel+" (실제 차종 및 편성 미확인)"
+        : (omeEstimate?(omeUnverified?"時刻表による推定位置（現行ダイヤ未確認）・":"時刻表による推定位置・"):"")+"路線車両参考図："+omeModel+"（実車種及び編成未確認）";
+      return title?title+" · "+omeNote:omeNote;
+    }
     if (spec.illustrationRole === "chuo-sobu-tozai-published-metro-fleet-not-actual" ||
         spec.illustrationRole === "chuo-sobu-tozai-published-jr-fleet-not-actual") {
       var metroThrough=spec.illustrationRole==="chuo-sobu-tozai-published-metro-fleet-not-actual";

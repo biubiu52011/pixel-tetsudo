@@ -6167,6 +6167,22 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
         ?"chuo-rapid-regular-express-reference-not-actual":"chuo-rapid-commuter-fleet-reference-not-actual"} : null;
   }
 
+  // 青梅・五日市现行公开列车号只授权实时/既有推定位置的代表图。
+  function lookupOmeItsukaichiFleetIllustration(p) {
+    var ranges=window.TrainNumberPngRanges;
+    var ref=ranges && typeof ranges.matchOmeItsukaichiFleetReference==="function"
+      ? ranges.matchOmeItsukaichiFleetReference(p) : null;
+    if (!ref || ref.referenceOnly!==true || ref.authorizesIllustration!==true ||
+        ref.authorizesPNG!==false || ref.actualVehicleConfirmed!==false ||
+        ref.model!==null || ref.formationId!==null) return null;
+    var png=normalizeGalleryPngPath(ref.illustrationPng);
+    return png ? {kind:"vehicle",iconSrc:png,planned:true,illustrative:true,
+      representativeOnly:true,referenceOnly:true,actualVehicleConfirmed:false,
+      illustrationModel:ref.illustrationModel,
+      illustrationRole:ref.status==="UNCONFIRMED_LIVE_FLEET_REFERENCE"
+        ?"ome-itsukaichi-live-fleet-reference-not-actual":"ome-itsukaichi-scheduled-fleet-reference-not-actual"} : null;
+  }
+
   // Tobu Urban Park Line has a mixed fleet (60000 / 80000 / legacy sets).
   // Only an independent, dated SINGLE-model source may map a public A train
   // number to the actual series; the 2026-11-04 five-car roster cannot.
@@ -7344,6 +7360,10 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       lookupChuoRapidFleetIllustration(p) : null;
     if (chuoRapidIllustration) return artworkFailed === true
       ? {kind:"unresolved",iconSrc:""} : chuoRapidIllustration;
+    var omeItsukaichiIllustration = !identityConfirmed ?
+      lookupOmeItsukaichiFleetIllustration(p) : null;
+    if (omeItsukaichiIllustration) return artworkFailed === true
+      ? {kind:"unresolved",iconSrc:""} : omeItsukaichiIllustration;
     var chuoSobuIllustration = !identityConfirmed ?
       lookupChuoSobuLocalFleetIllustration(p) : null;
     if (chuoSobuIllustration) return artworkFailed === true
