@@ -903,3 +903,32 @@ test('ordinary loop end rails reserve full station stack without changing equal 
   }
  }
 });
+
+test('six-shaped inner lane reserves full walking-transfer captions and both rail corridors',()=>{
+  const layoutStart=geometrySource.indexOf('window.StationInfoLayout = (function() {');
+  const layoutEnd=geometrySource.indexOf('})();',layoutStart)+5;
+  const start=geometrySource.indexOf('  function _sixLoopNameWidth(');
+  const end=geometrySource.indexOf('  function _wrappedRouteNameWidth(',start);
+  const rStart=rendererSource.indexOf('  function _annotationIntersects(');
+  const rEnd=rendererSource.indexOf('  function _annotationBetter(',rStart);
+  const ctx=vm.createContext({window:{currentLang:'en',RailwayDB:{resolveStationName:id=>id},
+    ThroughChip:{measureWidth:(s,f)=>Array.from(s).length*f*.65}},
+    GEOM:{LOOP_TRAIN_LANE_GAP:9},_losGroupKey:()=>null});
+  vm.runInContext(geometrySource.slice(layoutStart,layoutEnd)+'\n'+geometrySource.slice(start,end)
+    +'\n'+rendererSource.slice(rStart,rEnd),ctx);
+  const station='Kokuritsu-Kyogijo';
+  const connections=[{lineId:'ChuoSobuLocal',image:'JB.png',toStation:'Sendagaya',type:'out'}];
+  for(const mobile of [true,false]){
+    const model=ctx.window.StationInfoLayout;
+    const width=model.plan(connections,station,station,mobile).totalWidth;
+    const gap=ctx._sixInterTrackGap([station],{[station]:connections},mobile);
+    assert.ok(gap>=width+43,'badge and full destination plus both 20-unit track corridors');
+    const tail=120,ring=tail+gap, edge=ring-20;
+    const tracks=[{left:tail-20,right:tail+20,top:0,bottom:1000},
+      {left:ring-20,right:ring+20,top:0,bottom:1000}];
+    const position=ctx._annotationCandidate(tracks,edge,'end',width,100,170,500,0);
+    assert.equal(position.edge,edge,'station annotation stays beside its own ring, not beyond the tail');
+    assert.ok(position.left>=tracks[0].right+3);
+  }
+  assert.match(geometrySource,/_sixInterTrackGap\(_leftIds6, transferMap, _isMobileView\(\)\)/);
+});

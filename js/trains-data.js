@@ -1507,6 +1507,29 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     },0);
   }
 
+  // The inner annotation lane of a six-shaped route lies between two
+  // tracks. Reserve both track corridors plus the complete badge/caption
+  // plan, not just the wrapped station name. Otherwise the renderer pushes
+  // the entire row across the tail track into an unrelated station's row.
+  function _sixInterTrackGap(ids, transferMap, mobile) {
+    var layout = window.StationInfoLayout;
+    var widest = 92;
+    ids.forEach(function(id) {
+      var name = window.RailwayDB && window.RailwayDB.resolveStationName
+        ? window.RailwayDB.resolveStationName(id, window.currentLang) || id : id;
+      var rows = layout.wrapName(name);
+      var nameEstimate = Math.max.apply(null, rows.map(function(row) {
+        return Array.from(row).reduce(function(w,ch) {
+          return w + (/[^\u0000-\u007f]/.test(ch) ? 16 : 10);
+        },0);
+      }));
+      var badges = layout.plan(transferMap[id] || [], id, name, mobile);
+      widest = Math.max(widest, _sixLoopNameWidth(name), nameEstimate, badges.totalWidth || 0);
+    });
+    var trackClearance = Math.max(20, GEOM.LOOP_TRAIN_LANE_GAP + 11);
+    return Math.ceil(widest + 2 * trackClearance + 3);
+  }
+
   function _wrappedRouteNameWidth(name) {
     var model=window.StationInfoLayout;
     return model && typeof model.nameExtent==="function"
@@ -1850,7 +1873,8 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       var _sixLeftLane = Math.max(92, _leftWidest);
       var _sixRightLane = Math.max(92, _rightWidest);
       var stubX = leftMargin + _sixTailLane + 16;
-      var tailAreaWidth = stubX + _sixLeftLane + 24;
+      var tailAreaWidth = stubX + Math.max(_sixLeftLane + 24,
+        _sixInterTrackGap(_leftIds6, transferMap, _isMobileView()));
       svgW = tailAreaWidth + loopRectW + 16 + _sixRightLane + marginRight;
       // Tail 高度先算（依赖 loopRectH），svgH 须同时容纳环（垂直居中）与向上伸出的光丘尾。
       // junction 在左列第 7 位（中点偏上 0.5/14×rectH），tail 顶 = loopCy−juncOff−tailTotalHeight ≥ 边距
