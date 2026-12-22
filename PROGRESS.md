@@ -4,6 +4,13 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-22 — 中央总武线东西线直通参考图续审
+
+- 上笔 B/C 跨月修复 `830f7ce`；Pages CD #50977997704 通过，14:09 JST 实际 SVG 31/32 恢复。余下 1458Y 属东西线直通，旧 2611 Y/A 对照不能延长为现役证据。
+- JR 东日本 2612 公布车次：1259Y↔1259S、1458Y↔1459S；1371Y↔1371S、1470Y↔1471S；1469Y↔1469S、1568Y↔1569S。完整官方单车次停站页路径在规则表中逐项保留，核对方向及三鷹端时刻；参考 https://timetables.jreast.co.jp/2612/timetable-v/671d1p.html 及 https://timetables.jreast.co.jp/2612/timetable-v/659d1p.html。
+- https://loo-ool.com/rail/MT/ 当日平日运用表（页面更新10:21:31 JST）：59S 07:20 记载15000系56F，71S 10:06 记载05系41F，69S 09:33 记载15000系61F。对照相同运行区间及始终点时刻；05系41F 为13次车（https://4gousya.net/jr_e/line/8205.php）。社区C级运用参考不是后续各趟真实编成观测。
+- 在原 TrainNumberPngRanges/TrainVehicle 中独立日期、完整ODPT实体、方向、线路、车主、冲突及图库守卫，仅2026-12-22六车次显示对应15000/05后期参考图；四语标记说明车型及编组未确认。不恢复历史 SQL、不猜测其他 Y/A、不延续至次日。图库原始 Blob 复核，三脚本指纹同步，专项16/16通过。DIRECT_MAIN；本次全仓 CI/CD 及线上复验待核。
+
 ## 2026-12-22 — 中央总武线实时列车 B/C 图标跨月回归
 
 - 线上 `trains.html#ChuoSobuLocal` 14:03 JST 回读：32 个实时标记全部为中性灰点；其中31个 B/C、1个 Y（1259Y）。原位根因 `TrainNumberPngRanges.matchChuoSobuLocalBCLiveNumber` 将线路代表图与 2611 历史月份误绑定，12月1日起无法命中。DataFusion 仍保留源 ODPT ID，计划行程标识只用于展示归并。

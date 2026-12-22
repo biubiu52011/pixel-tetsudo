@@ -389,3 +389,103 @@ test('中央总武实时参考图跨月保持可用，旧 SQL 和下一次改点
   assert.equal(rules.matchChuoSobuLocalBCLiveNumber({...base,serviceDate:invalid}),null);
  }
 });
+
+const tozaiCases=[
+ ['1259Y','1259S','Westbound','東京メトロ15000系','東京メトロ_15000系.png'],
+ ['1458Y','1459S','Eastbound','東京メトロ15000系','東京メトロ_15000系.png'],
+ ['1371Y','1371S','Westbound','東京メトロ05系（8～13次車）','東京メトロ_05系_8～13次車.png'],
+ ['1470Y','1471S','Eastbound','東京メトロ05系（8～13次車）','東京メトロ_05系_8～13次車.png'],
+ ['1469Y','1469S','Westbound','東京メトロ15000系','東京メトロ_15000系.png'],
+ ['1568Y','1569S','Eastbound','東京メトロ15000系','東京メトロ_15000系.png']
+];
+function liveTozaiPosition(n,dir){
+ return {trainNumber:n,trainId:'odpt.Train:JR-East.ChuoSobuLocal.'+n,
+  positionSource:'realtime-api',realtimePositionRecordPresent:true,estimated:false,
+  positionLineId:'ChuoSobuLocal',displayLineId:'ChuoSobuLocal',
+  sourceRailway:'odpt.Railway:JR-East.ChuoSobuLocal',trainOperator:'JR-East',
+  trainType:'odpt.TrainType:JR-East.Local',railDirection:'odpt.RailDirection:'+dir,
+  serviceDate:'2026-12-22',calendarType:'weekday',vehicleIdentityStatus:'UNKNOWN'};
+}
+test('整日运用记录与官方完整跨线车次仅授予当天参考图，不确认实车',()=>{
+ const rules=win.TrainNumberPngRanges;
+ for(const [n,metro,dir,model,file] of tozaiCases){
+  const p=liveTozaiPosition(n,dir),before=JSON.stringify(p);
+  const png='../images/列车/東京メトロ/'+file;
+  assert.ok(fs.existsSync(png.slice(3)),file);
+  const r=rules.matchChuoSobuLocalThroughLiveReference(p);
+  assert.ok(r,n);
+  assert.equal(r.metroNumber,metro);
+  assert.equal(r.evidenceGrade,'C');
+  assert.equal(r.illustrationPng,png);
+  assert.equal(r.illustrationModel,model);
+  assert.equal(r.model,null);
+  assert.equal(r.formationId,null);
+  assert.equal(r.authorizesPNG,false);
+  assert.equal(r.actualVehicleConfirmed,false);
+  assert.equal(r.referenceOnly,true);
+  assert.match(r.timetableUrl,/\/2612\/train\//);
+  assert.equal(rules.match(n,'ChuoSobuLocal',p),null);
+  assert.equal(win.TrainVehicle.lookupTrainNumberRangePng(p),null);
+  const a=win.TrainVehicle.selectMarkerArtwork(p,false);
+  assert.equal(a.kind,'vehicle',n);
+  assert.equal(a.iconSrc,png);
+  assert.equal(a.planned,true);
+  assert.equal(a.illustrative,true);
+  assert.equal(a.actualVehicleConfirmed,false);
+  assert.equal(a.illustrationRole,'chuo-sobu-tozai-dated-working-reference-not-actual');
+  assert.equal(JSON.stringify(p),before);
+  assert.equal(win.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');
+ }
+});
+test('Y/A 参考图拒绝日期、来源、车次、方向、车主、车型与编成冲突',()=>{
+ const rules=win.TrainNumberPngRanges;
+ const p=liveTozaiPosition('1458Y','Eastbound');
+ for(const patch of [
+  {serviceDate:'2026-12-21'},{serviceDate:'2026-12-23'},{serviceDate:'2027-01-22'},
+  {calendarType:'holiday'},{calendarType:'unknown'},
+  {positionSource:'train-timetable',estimated:true},{estimated:true},
+  {realtimePositionRecordPresent:false},{trainNumberKind:'operation_fallback'},
+  {positionLineId:'Tozai'},{displayLineId:'Tozai'},
+  {sourceRailway:'odpt.Railway:TokyoMetro.Tozai'},
+  {trainId:'odpt.Train:JR-East.ChuoSobuLocal.1158Y'},
+  {trainNumber:'1158Y',trainId:'odpt.Train:JR-East.ChuoSobuLocal.1158Y'},
+  {trainNumber:'1458A',trainId:'odpt.Train:JR-East.ChuoSobuLocal.1458A'},
+  {trainNumber:'59S',trainId:'odpt.Train:JR-East.ChuoSobuLocal.59S'},
+  {railDirection:'odpt.RailDirection:Westbound'},{trainOperator:'TokyoMetro'},
+  {trainOwner:'JR-East'},{trainType:'odpt.TrainType:JR-East.Rapid'},
+  {vehicleIdentityStatus:'EXACT'},{vehicleResolvedUpstream:true},
+  {vehicleFormationId:'56F'},{vehicleFormationCandidates:['56F']},
+  {vehicleFormationConflict:true},{vehicleArtworkConflict:true},
+  {physicalCarEvidenceConflict:true},{vehicleResolution:{physicalCarEvidenceConflict:true}},
+  {vehicleResolutionLineId:'Tozai'},{vehicleType:'東京メトロ07系'},
+  {realtimeVehicleType:'東京メトロ07系'},{realtimeDerivedVehicleType:'東京メトロ07系'},
+  {vehiclePlan:{status:'PLANNED_MODEL',models:['東京メトロ07系']}}
+ ]){
+  assert.equal(rules.matchChuoSobuLocalThroughLiveReference({...p,...patch}),null,JSON.stringify(patch));
+ }
+ assert.equal(win.TrainVehicle.selectMarkerArtwork({...p,serviceDate:'2026-12-23'},false).kind,'unresolved');
+ assert.equal(win.TrainVehicle.selectMarkerArtwork({...p,trainNumber:'1458A',
+  trainId:'odpt.Train:JR-East.ChuoSobuLocal.1458A'},false).kind,'unresolved');
+});
+test('直通参考图 SVG 保留实时定位和计划标识，四语明确第三方证据及未确认车型',()=>{
+ const p=liveTozaiPosition('1470Y','Eastbound');
+ const marker=ctx._trainMarkerSpec(p,p.trainId,'ChuoSobuLocal');
+ assert.equal(marker.kind,'vehicle');
+ assert.equal(marker.planned,true);
+ assert.equal(marker.illustrative,true);
+ assert.equal(marker.illustrationModel,'東京メトロ05系（8～13次車）');
+ assert.equal(marker.compact,false);
+ assert.equal(ctx._trainMarkerDomKind(marker),'planned');
+ ctx._trainMarkerTitle=()=> '1470Y | 普通 | ODPT';
+ for(const [lang,pattern] of [['zh-CN',/C级.*实际车型及编组未确认/],
+  ['ja',/C級.*実車種及び編成未確認/],['en',/grade C.*actual model and formation unconfirmed/],
+  ['ko',/C등급.*실제 차종 및 편성 미확인/]]){
+  win.currentLang=lang;
+  const label=ctx._trainMarkerAccessibleDescription(p,'ChuoSobuLocal',marker);
+  assert.match(label,/1470Y/);
+  assert.match(label,/05系/);
+  assert.match(label,pattern);
+ }
+ delete win.currentLang;
+ assert.equal(p.vehicleIdentityStatus,'UNKNOWN');
+});

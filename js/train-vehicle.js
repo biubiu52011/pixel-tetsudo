@@ -6128,15 +6128,20 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
     var ranges = window.TrainNumberPngRanges;
     var ref = ranges && typeof ranges.matchChuoSobuLocalBCLiveNumber === "function"
       ? ranges.matchChuoSobuLocalBCLiveNumber(p) : null;
+    if (!ref && ranges && typeof ranges.matchChuoSobuLocalThroughLiveReference === "function")
+      ref = ranges.matchChuoSobuLocalThroughLiveReference(p);
     if (!ref || ref.referenceOnly !== true ||
         ref.authorizesPNG !== false || ref.actualVehicleConfirmed !== false ||
         ref.model !== null || ref.formationId !== null) return null;
     var png = normalizeGalleryPngPath(ref.illustrationPng);
+    var datedThrough = ref.status === "UNCONFIRMED_DATED_WORKING_REFERENCE";
     return png ? {
       kind: "vehicle", iconSrc: png, planned: true,
       illustrative: true, representativeOnly: true,
       actualVehicleConfirmed: false,
-      illustrationRole: "mixed-line-fleet-not-actual-carset"
+      illustrationModel: datedThrough ? ref.illustrationModel : "",
+      illustrationRole: datedThrough ? "chuo-sobu-tozai-dated-working-reference-not-actual" :
+        "mixed-line-fleet-not-actual-carset"
     } : null;
   }
 

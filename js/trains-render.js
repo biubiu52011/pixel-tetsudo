@@ -2050,6 +2050,15 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         "車両参考図："+enodenModel+"（実車種・編成未確認）";
       return title ? title+" · "+enodenNote : enodenNote;
     }
+    if (spec.illustrationRole === "chuo-sobu-tozai-dated-working-reference-not-actual") {
+      var throughModel=String(spec.illustrationModel||"");
+      var throughNote=/^zh/.test(lang)
+        ? "车辆参考图："+throughModel+"（当日第三方运用记录C级；实际车型及编组未确认）"
+        : lang==="en" ? "Fleet illustration: "+throughModel+" (dated grade C working report; actual model and formation unconfirmed)"
+        : lang==="ko" ? "차량 참고 그림: "+throughModel+" (해당일 C등급 운용 기록, 실제 차종 및 편성 미확인)"
+        : "車両参考図："+throughModel+"（当日の第三者C級運用記録・実車種及び編成未確認）";
+      return title?title+" · "+throughNote:throughNote;
+    }
     if (spec.illustrationRole === "yurikamome-mixed-fleet-reference-not-actual" ||
         spec.illustrationRole === "yurikamome-dated-c-report-not-actual") {
       var datedYuri = spec.illustrationRole === "yurikamome-dated-c-report-not-actual";

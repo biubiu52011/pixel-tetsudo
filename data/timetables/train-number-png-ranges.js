@@ -6530,6 +6530,80 @@
     };
   }
 
+  // Exact JR segment ↔ Metro service pairs from the December published
+  // timetable, joined to dated, third-party operation reports. The report
+  // describes a working, NOT a physical observation of every later train.
+  // Keep the grade-C picture display-only, and never infer an S/K owner from
+  // a Y/A suffix or the final digits. New dates require new reports.
+  var chuoSobuTozaiDatedReferences = Object.freeze([
+    {date:"2026-12-22",calendar:"weekday",number:"1259Y",metroNumber:"1259S",
+      direction:"Westbound",working:"59S",model:"東京メトロ15000系",
+      reportTime:"07:20",diagram:"西船橋12:55―三鷹14:04",timetable:"180/181531"},
+    {date:"2026-12-22",calendar:"weekday",number:"1458Y",metroNumber:"1459S",
+      direction:"Eastbound",working:"59S",model:"東京メトロ15000系",
+      reportTime:"07:20",diagram:"三鷹14:07―西船橋15:20",timetable:"170/170191"},
+    {date:"2026-12-22",calendar:"weekday",number:"1371Y",metroNumber:"1371S",
+      direction:"Westbound",working:"71S",model:"東京メトロ05系（8～13次車）",
+      reportTime:"10:06",diagram:"西船橋13:25―三鷹14:34",timetable:"180/181551"},
+    {date:"2026-12-22",calendar:"weekday",number:"1470Y",metroNumber:"1471S",
+      direction:"Eastbound",working:"71S",model:"東京メトロ05系（8～13次車）",
+      reportTime:"10:06",diagram:"三鷹14:37―東葉勝田台16:13",timetable:"115/118291"},
+    {date:"2026-12-22",calendar:"weekday",number:"1469Y",metroNumber:"1469S",
+      direction:"Westbound",working:"69S",model:"東京メトロ15000系",
+      reportTime:"09:33",diagram:"西船橋14:25―三鷹15:34",timetable:"180/181571"},
+    {date:"2026-12-22",calendar:"weekday",number:"1568Y",metroNumber:"1569S",
+      direction:"Eastbound",working:"69S",model:"東京メトロ15000系",
+      reportTime:"09:33",diagram:"三鷹15:37―西船橋16:50",timetable:"115/118301"}
+  ]);
+  function matchChuoSobuLocalThroughLiveReference(p) {
+    if (!p || p.positionSource !== "realtime-api" || p.estimated === true ||
+        p.realtimePositionRecordPresent === false ||
+        p.positionLineId !== "ChuoSobuLocal" ||
+        String(p.displayLineId || p.positionLineId) !== "ChuoSobuLocal" ||
+        p.sourceRailway !== "odpt.Railway:JR-East.ChuoSobuLocal" ||
+        p.trainType !== "odpt.TrainType:JR-East.Local" ||
+        (p.trainOperator && !["JR-East","odpt.Operator:JR-East"].includes(p.trainOperator)) ||
+        (p.trainOwner && !["TokyoMetro","odpt.Operator:TokyoMetro"].includes(p.trainOwner)) ||
+        /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||"")) ||
+        p.vehicleIdentityStatus === "EXACT" || p.vehicleResolvedUpstream === true ||
+        p.vehicleResolvedFromRealtime === true || p.actualVehicleConfirmed === true ||
+        p.vehicleFormationId || p.vehicleFormationConflict || p.vehicleArtworkConflict ||
+        p.physicalCarEvidenceConflict ||
+        (Array.isArray(p.vehicleFormationCandidates) && p.vehicleFormationCandidates.length) ||
+        p.realtimeVehicleType || p.realtimeDerivedVehicleType || p.vehicleType || p.vehicleIconPath ||
+        (p.vehicleResolution && (p.vehicleResolution.identityStatus === "EXACT" ||
+          p.vehicleResolution.physicalCarEvidenceConflict === true)) ||
+        (p.vehicleResolutionLineId && p.vehicleResolutionLineId !== "ChuoSobuLocal") ||
+        (p.vehiclePlan && (p.vehiclePlan.confirmed === true || p.vehiclePlan.status === "PLANNED_MODEL")))
+      return null;
+    var number=String(p.trainNumber||"");
+    var date=String(p.serviceDate||"");
+    var direction=String(p.railDirection||"").split(/[.:]/).pop();
+    var calendar=sourceCalendar(p);
+    // The date itself is a verified weekday in these records; explicit
+    // contradictory or unknown calendars must not pass.
+    if (!/^[0-9]{3,4}[YA]$/.test(number) ||
+        String(p.trainId||"") !== "odpt.Train:JR-East.ChuoSobuLocal."+number ||
+        ((p.calendarType||p.serviceId||p.timetableCalendar) && !calendar)) return null;
+    var refs=chuoSobuTozaiDatedReferences.filter(function(row){
+      return row.date===date && row.number===number && row.direction===direction &&
+        (!calendar || calendar===row.calendar);
+    });
+    if (refs.length!==1) return null;
+    var row=refs[0], model=row.model, png=tozaiMetroArtwork[model];
+    var garage=root.VehicleGaragePngMap;
+    if (!png || !garage || typeof garage.matchModelPath!=="function" ||
+        !garage.matchModelPath(model,png,"ChuoSobuLocal")) return null;
+    return {lineId:"ChuoSobuLocal",trainNumber:number,metroNumber:row.metroNumber,
+      operationCode:row.working,serviceDate:date,reportTime:row.reportTime,
+      evidenceGrade:"C",numberSource:"jr-east-december-timetable-through-pair",
+      timetableUrl:"https://timetables.jreast.co.jp/2612/train/"+row.timetable+".html",
+      sourceUrl:"https://loo-ool.com/rail/MT/",
+      referenceOnly:true,authorizesIllustration:true,authorizesPNG:false,
+      actualVehicleConfirmed:false,model:null,formationId:null,
+      illustrationModel:model,illustrationPng:png,status:"UNCONFIRMED_DATED_WORKING_REFERENCE"};
+  }
+
   // Tobu's Kameido / Daishi A/B/C and nD values are published timetable
   // SERVICE numbers. The letter denotes an operation working, NOT a fixed
   // physical train type: B->A->C->D changes the actual two-car formation daily.
@@ -6635,6 +6709,7 @@
     verifyOitoWestService:verifyOitoWestService,
     matchTobuBranchFleetIllustration:matchTobuBranchFleetIllustration,
     matchChuoSobuLocalBCLiveNumber:matchChuoSobuLocalBCLiveNumber,
+    matchChuoSobuLocalThroughLiveReference:matchChuoSobuLocalThroughLiveReference,
     matchItoFleetCandidates:matchItoFleetCandidates,
     matchHachikoSouthCandidates:matchHachikoSouthCandidates,
     txPublishedNumberBands:txPublishedNumberBands,

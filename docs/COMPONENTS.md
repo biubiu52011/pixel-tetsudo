@@ -53,6 +53,11 @@
 实时示意图日期为 2026-11-01 至 2027-03-12（JR 东日本 2026-12-11 公告的 2027-03-13
 改点前）；历史 2611 SQL、东西线 Y/A 和物理编成规则不延长。改点需重新核对 E235 投运与
 代表图范围；回归入口 `node --test tests/chuo-sobu-local-2611-source-scope-and-e235-fleet.test.cjs`。
+`TrainNumberPngRanges.matchChuoSobuLocalThroughLiveReference` 在同一车次规则所有者内维护
+12月公布时刻表的完整 Y↔S 车次及同日 C 级运用证据，2026-12-22 的 59S/71S/69S 六车次
+只授予图库参考图。此入口独立于旧 2611 Y/A 表；未知日期、号码、方向、精确车型或编成冲突
+不作推断。TrainVehicle 适配为计划参考 PNG，trains-render 四语标明实际车型及编组未确认；
+不改变原位置、身份、计划及车次，不改变 SQL/API；后续新增证据必须精确登记。
 
 ## 3. 共享 UI 所有者
 
