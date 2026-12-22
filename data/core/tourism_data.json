@@ -25211,11 +25211,11 @@
     {
       "name": "宮本卯之助商店　太皷館",
       "coord": [
-        35.711828,
+        35.711821,
         139.791793
       ],
-      "dist": "銀座線 田原町駅 徒歩2分",
-      "desc": "世界の太鼓約200点を展示する資料館。7割以上は実際に叩くことができる体験型ミュージアム。",
+      "dist": "東京メトロ銀座線 田原町駅3番出口 徒歩2分／つくばエクスプレス 浅草駅 徒歩2分",
+      "desc": "太皷館は、太鼓や神輿、祭礼具を扱う宮本卯之助商店が1988年に開設した世界の太鼓資料館。西浅草店の4階にあり、館の公式案内によると世界各地の太鼓約800点と、参考図書・資料をそれぞれ3,000点以上収蔵している。\n\n日本の和太鼓をはじめ、アジア、アフリカ、ヨーロッパ、アメリカなどの太鼓が展示され、祭礼・信仰・音楽・情報伝達に使われてきた楽器の多様な形や材質、音の文化に触れられる。\n\n展示カードに「♪」印のある太鼓は実際に演奏できる。スタッフに声をかけ、楽器の扱い方を確認してから体験しよう。鑑賞だけでなく音を通して世界の太鼓文化を学べるのが特徴。",
       "tags": [
         "all",
         "history",
@@ -25224,40 +25224,40 @@
       "image": "../images/観光地/宮本卯之助商店 太皷館.jpg",
       "bestTime": "昼",
       "hours": {
-        "ja": "10:00～17:00（月・火曜休※月祝は開館）",
-        "zh": "10:00–17:00（周一、二休※周一祝开馆）",
-        "en": "10:00–17:00 (closed Mon, Tue; open Mon if holiday)",
-        "ko": "10:00~17:00 (월·화 휴관 ※월요일 공휴일은 개관)"
+        "ja": "11:00～16:00\n最終入館15:00／月曜・火曜休館（月曜祝日は開館）",
+        "zh": "11:00–16:00\n15:00最后入馆／周一、周二闭馆（周一为节假日时开放）",
+        "en": "11:00–16:00\nLast admission 15:00; closed Mondays and Tuesdays (open on Monday holidays)",
+        "ko": "11:00~16:00\n최종 입장 15:00 / 월·화 휴관 (월요일 공휴일은 개관)"
       },
-      "fee": "入館料 大人500円（子供150円）",
+      "fee": "入館料 大人500円／子供150円",
       "tips": [
-        "ゾウ・キリン製の珍しい太鼓も展示。",
-        "「♪」マークの太鼓は自由に叩いてOK。",
-        "田原町の穴場で音も体験。"
+        "「♪」印の展示品のみ演奏できます。スタッフに声をかけ、案内に従ってください。",
+        "入館受付は15:00までです。1階の店舗と4階の資料館は営業時間が異なります。",
+        "年末年始などの臨時休館は事前にご確認ください。"
       ],
       "name_i18n": {
         "ja": "宮本卯之助商店　太皷館",
         "zh": "宫本卯之助商店 太鼓馆",
-        "en": "Miyamoto Unosuke Shōten Daikokan",
+        "en": "Miyamoto Unosuke Shoten Drum Museum (Taikokan)",
         "ko": "미야모토 우노스케 상점 태고관"
       },
       "desc_i18n": {
-        "ja": "世界の太鼓約200点を展示する資料館。7割以上は実際に叩くことができる体験型ミュージアム。",
-        "zh": "展示约200面世界太鼓的资料馆，七成以上可实际敲击的体验型博物馆。",
-        "en": "A museum of ~200 drums from around the world; over 70% are hands-on, you may strike them.",
-        "ko": "세계 태고 약 200점을 전시하는 자료관. 7할 이상 실제로 칠 수 있는 체험형 뮤지엄."
+        "ja": "太皷館は、太鼓や神輿、祭礼具を扱う宮本卯之助商店が1988年に開設した世界の太鼓資料館。西浅草店の4階にあり、館の公式案内によると世界各地の太鼓約800点と、参考図書・資料をそれぞれ3,000点以上収蔵している。\n\n日本の和太鼓をはじめ、アジア、アフリカ、ヨーロッパ、アメリカなどの太鼓が展示され、祭礼・信仰・音楽・情報伝達に使われてきた楽器の多様な形や材質、音の文化に触れられる。\n\n展示カードに「♪」印のある太鼓は実際に演奏できる。スタッフに声をかけ、楽器の扱い方を確認してから体験しよう。鑑賞だけでなく音を通して世界の太鼓文化を学べるのが特徴。",
+        "zh": "太鼓馆是经营太鼓、神轿和祭礼用品的宫本卯之助商店于1988年开设的世界鼓类资料馆，位于西浅草店4楼。据馆方介绍，馆藏约800件来自世界各地的鼓，参考书籍和资料各超过3,000件。\n\n展览涵盖日本和太鼓，以及亚洲、非洲、欧洲、美洲等地的鼓类乐器，展示其不同形态、材质及在祭礼、信仰、音乐和信息传递中的作用。\n\n展品卡片带有「♪」标记的鼓可以实际演奏。请先向工作人员咨询正确的使用方法，再体验鼓声。这里不仅可以观赏，也能通过声音了解不同地区的鼓文化。",
+        "en": "The Drum Museum was opened in 1988 by Miyamoto Unosuke Shoten, a maker of taiko drums, mikoshi and festival equipment. Located on the fourth floor of its Nishi-Asakusa store, the museum reports a collection of about 800 drums and more than 3,000 reference books and 3,000 reference materials.\n\nDisplays include Japanese wadaiko and drums from Asia, Africa, Europe and the Americas. Discover the diversity of shapes, materials and sound traditions, including their roles in festivals, belief, music and communication.\n\nExhibits with a musical-note (♪) mark can be played. Ask the staff for instructions before trying the instruments. The museum offers a way to learn about global drum traditions through both observation and sound.",
+        "ko": "태고관은 태고와 미코시, 축제용품을 제작하는 미야모토 우노스케 상점이 1988년에 개관한 세계 북 자료관이다. 니시아사쿠사점 4층에 있으며, 공식 안내에 따르면 세계 각지의 북 약 800점과 참고 도서·자료 각각 3,000점 이상을 소장하고 있다.\n\n일본의 와다이코부터 아시아, 아프리카, 유럽, 아메리카의 북까지 전시하며 제례·신앙·음악·정보 전달에 활용된 악기의 다양한 형태와 재료, 소리 문화를 살펴볼 수 있다.\n\n전시 카드에 「♪」 표시가 있는 북은 직접 연주할 수 있다. 체험 전 직원에게 사용법을 문의하자. 관람뿐 아니라 소리를 통해 세계의 북 문화를 배울 수 있는 곳이다."
       },
       "hours_i18n": {
-        "ja": "10:00～17:00（月・火曜休※月祝は開館）",
-        "zh": "10:00–17:00（周一、二休※周一祝开馆）",
-        "en": "10:00–17:00 (closed Mon, Tue; open Mon if holiday)",
-        "ko": "10:00~17:00 (월·화 휴관 ※월요일 공휴일은 개관)"
+        "ja": "11:00～16:00\n最終入館15:00／月曜・火曜休館（月曜祝日は開館）",
+        "zh": "11:00–16:00\n15:00最后入馆／周一、周二闭馆（周一为节假日时开放）",
+        "en": "11:00–16:00\nLast admission 15:00; closed Mondays and Tuesdays (open on Monday holidays)",
+        "ko": "11:00~16:00\n최종 입장 15:00 / 월·화 휴관 (월요일 공휴일은 개관)"
       },
       "fee_i18n": {
-        "ja": "入館料 大人500円（子供150円）",
-        "zh": "门票 成人500日元（儿童150日元）",
-        "en": "Admission 500 JPY (children 150 JPY)",
-        "ko": "입장료 어른 500엔（어린이 150엔）"
+        "ja": "入館料 大人500円／子供150円",
+        "zh": "门票 成人500日元／儿童150日元",
+        "en": "Admission: adults ¥500 / children ¥150",
+        "ko": "입장료 어른 500엔 / 어린이 150엔"
       },
       "bestTime_i18n": {
         "ja": "昼",
@@ -25267,27 +25267,106 @@
       },
       "tips_i18n": {
         "ja": [
-          "ゾウ・キリン製の珍しい太鼓も展示。",
-          "「♪」マークの太鼓は自由に叩いてOK。",
-          "田原町の穴場で音も体験。"
+          "「♪」印の展示品のみ演奏できます。スタッフに声をかけ、案内に従ってください。",
+          "入館受付は15:00までです。1階の店舗と4階の資料館は営業時間が異なります。",
+          "年末年始などの臨時休館は事前にご確認ください。"
         ],
         "zh": [
-          "象、长颈鹿制的奇特太鼓也有。",
-          "带\"♪\"标记的太鼓可自由敲击。",
-          "田原町隐藏景点，还能体验声响。"
+          "仅可演奏标有「♪」的展品，请先咨询工作人员并遵守指引。",
+          "15:00停止入馆，1楼商店和4楼资料馆营业时间不同。",
+          "年末年初等临时闭馆安排请提前确认。"
         ],
         "en": [
-          "Rare drums made from elephant and giraffe hide.",
-          "Drums marked \"♪\" are free to strike.",
-          "A hidden Tamachan spot where sound comes alive."
+          "Only exhibits with the ♪ mark may be played. Ask the staff and follow their instructions.",
+          "Admission closes at 15:00. The ground-floor shop and fourth-floor museum have different hours.",
+          "Check for temporary closures, including around New Year, before visiting."
         ],
         "ko": [
-          "코끼리·기린 가죽 희귀 북도 전시.",
-          "「♪」 표시 북은 자유 타격 OK.",
-          "다와라초 숨은 명소에서 소리도 체험."
+          "「♪」 표시가 있는 전시품만 연주할 수 있다. 직원에게 문의하고 안내를 따른다.",
+          "15:00에 입장이 마감된다. 1층 매장과 4층 자료관의 운영시간은 다르다.",
+          "연말연시 등 임시 휴관 여부는 방문 전 확인한다."
         ]
       },
-      "address": "東京都台東区西浅草2-1-1"
+      "address": "東京都台東区西浅草2-1-1 宮本卯之助商店西浅草店4F",
+      "tourismType": "spot",
+      "highlights": [
+        {
+          "name": "世界の太鼓コレクション",
+          "name_i18n": {
+            "ja": "世界の太鼓コレクション",
+            "zh": "世界鼓类收藏",
+            "en": "Drums from around the world",
+            "ko": "세계의 북 컬렉션"
+          },
+          "desc": "約800点の収蔵品から、各地の大小さまざまな太鼓が公開される。展示数や内容は収蔵総数とは異なる。",
+          "desc_i18n": {
+            "ja": "約800点の収蔵品から、各地の大小さまざまな太鼓が公開される。展示数や内容は収蔵総数とは異なる。",
+            "zh": "约800件馆藏中选出不同地区、大小各异的鼓展出。展出数量和内容并不等于馆藏总数。",
+            "en": "Drums of many sizes and origins are displayed from a collection of about 800. The number on view is not the total collection size.",
+            "ko": "약 800점의 소장품 중 여러 지역의 다양한 크기의 북을 전시한다. 실제 전시 수와 내용은 전체 소장품 수와 다르다."
+          },
+          "sourceUrl": "https://www.miyamoto-unosuke.co.jp/pages/museum",
+          "sourceType": "official"
+        },
+        {
+          "name": "和太鼓",
+          "name_i18n": {
+            "ja": "和太鼓",
+            "zh": "日本和太鼓",
+            "en": "Japanese wadaiko",
+            "ko": "일본 와다이코"
+          },
+          "desc": "伝統的な和太鼓の形、構造、祭礼や演奏と結びついた文化を知ることができる。",
+          "desc_i18n": {
+            "ja": "伝統的な和太鼓の形、構造、祭礼や演奏と結びついた文化を知ることができる。",
+            "zh": "了解传统和太鼓的形态、结构以及与祭礼和演奏相关的文化。",
+            "en": "Discover traditional Japanese drums, their construction and their relationship to festivals and performance.",
+            "ko": "전통 와다이코의 형태와 구조, 제례 및 연주와 관련된 문화를 살펴본다."
+          },
+          "sourceUrl": "https://www.miyamoto-unosuke.co.jp/pages/museum",
+          "sourceType": "official"
+        },
+        {
+          "name": "太鼓の演奏体験",
+          "name_i18n": {
+            "ja": "太鼓の演奏体験",
+            "zh": "实际敲鼓体验",
+            "en": "Hands-on drumming",
+            "ko": "북 연주 체험"
+          },
+          "desc": "「♪」印のある展示品はスタッフの案内のもと、実際に音を鳴らしてみることができる。",
+          "desc_i18n": {
+            "ja": "「♪」印のある展示品はスタッフの案内のもと、実際に音を鳴らしてみることができる。",
+            "zh": "带「♪」标记的展品可在工作人员指导下实际敲击发声。",
+            "en": "Try the sound of instruments marked ♪ with staff guidance.",
+            "ko": "직원의 안내에 따라 「♪」 표시가 있는 전시품을 직접 연주해 볼 수 있다."
+          },
+          "sourceUrl": "https://www.miyamoto-unosuke.co.jp/pages/museum",
+          "sourceType": "official",
+          "image": "../images/観光地/宮本卯之助商店 太皷館_太鼓の演奏体験.jpg"
+        },
+        {
+          "name": "西浅草店4階の資料館",
+          "name_i18n": {
+            "ja": "西浅草店4階の資料館",
+            "zh": "西浅草店4楼资料馆",
+            "en": "Fourth-floor museum",
+            "ko": "니시아사쿠사점 4층 자료관"
+          },
+          "desc": "赤レンガ調の西浅草店の建物4階に資料館がある。1階の販売店と入館案内を混同しないように。",
+          "desc_i18n": {
+            "ja": "赤レンガ調の西浅草店の建物4階に資料館がある。1階の販売店と入館案内を混同しないように。",
+            "zh": "资料馆位于红砖风格的西浅草店建筑4楼，注意区分1楼商店与展馆入馆时间。",
+            "en": "The museum is on the fourth floor of the red-brick Nishi-Asakusa store building. Museum admission hours differ from the shop’s.",
+            "ko": "붉은 벽돌풍 니시아사쿠사점 건물 4층에 자료관이 있다. 1층 매장과 자료관 운영시간을 구분한다."
+          },
+          "sourceUrl": "https://www.miyamoto-unosuke.co.jp/pages/store",
+          "sourceType": "official",
+          "image": "../images/観光地/宮本卯之助商店 太皷館_西浅草店4階の資料館.jpg",
+          "imageSource": "江戸村のとくぞう, CC BY-SA 4.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Miyamoto_Unosuke-4.jpg; https://creativecommons.org/licenses/by-sa/4.0/; Auto-oriented, resized to 1280px long edge, JPEG recompressed, metadata stripped; CC BY-SA 4.0"
+        }
+      ],
+      "imageSource": "江戸村のとくぞう, CC BY-SA 4.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Miyamoto_Unosuke-5.jpg; https://creativecommons.org/licenses/by-sa/4.0/; Auto-oriented, resized to 1280px long edge, JPEG recompressed, metadata stripped; CC BY-SA 4.0"
     },
     {
       "name": "柴田慶信商店",

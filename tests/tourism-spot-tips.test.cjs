@@ -814,3 +814,51 @@ test('源觉寺官方地图、四语文化财及CC0阎魔堂封面',()=>{
     assert.equal(credit.sourceUrl,audit.cover.sourcePage);
   }
 });
+
+test('太皷館：区官方地图、最新开放时间、馆藏与可敲击展品区分及开放授权外观照片',()=>{
+  const audit=JSON.parse(read('data/audits/tourism-taikokan-review-20261222.json'));
+  const spot=JSON.parse(read('data/core/tourism_data.json')).spots.find(s=>s.name===audit.name);
+  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot.coord,[35.711821,139.791793]);
+  assert.match(spot.address,/4F/);
+  assert.match(spot.dist,/田原町駅3番出口 徒歩2分/);
+  assert.equal(spot.highlights.length,4);
+  assert.equal(spot.tips.length,3);
+  assert.equal(spot.highlights[2].image,'../'+audit.retainedExisting.path);
+  assert.equal(spot.image,audit.before.image);
+  const crypto=require('node:crypto');
+  const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'..',p))).digest('hex');
+  const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  for(const m of [audit.cover,audit.additionalImage]){
+    assert.equal(m.license,'CC BY-SA 4.0');
+    assert.equal(sha(m.path),m.sha256);
+    assert.ok(files.has(m.path));
+  }
+  assert.equal(sha(audit.retainedExisting.path),audit.retainedExisting.sha256);
+  for(const lang of ['ja','zh','en','ko']){
+    const {C,render}=setup(lang);
+    assert.equal(C.getSpotType(spot),'spot');
+    const html=render(spot);
+    assert.ok(html.includes(C.escapeHtml(spot.hours_i18n[lang])));
+    assert.ok(html.includes(C.escapeHtml(spot.fee_i18n[lang])));
+    assert.match(spot.desc_i18n[lang],/1988/);
+    assert.match(spot.desc_i18n[lang],/800/);
+    assert.match(spot.hours_i18n[lang],/11:00.*16:00/);
+    assert.match(spot.hours_i18n[lang],/15:00/);
+    assert.doesNotMatch(spot.desc_i18n[lang],/70%|七成|7割|7할/);
+    const guide=C.buildGuideHtml(spot);
+    assert.equal((guide.match(/data-guide-source="highlight"/g)||[]).length,4);
+    assert.doesNotMatch(guide,/<img\b|https?:\/\//);
+    for(const h of spot.highlights){assert.ok(guide.includes(C.escapeHtml(h.name_i18n[lang])));assert.ok(guide.includes(C.escapeHtml(h.desc_i18n[lang])));}
+    const ctx=C.buildContext(spot,'Nippori');
+    assert.deepEqual([ctx.mapLat,ctx.mapLng],audit.coordinateEvidence.coord);
+    assert.ok(ctx.imageHtml.includes(spot.image));
+    for(const [src,m] of [[spot.imageSource,audit.cover],[spot.highlights[3].imageSource,audit.additionalImage]]){
+      const credit=C.menuPhotoCredit(C.galleryAttribution(src));
+      assert.equal(credit.author,m.author);
+      assert.equal(credit.license,m.license);
+      assert.equal(credit.sourceUrl,m.sourcePage);
+      assert.equal(credit.licenseUrl,m.licenseUrl);
+    }
+  }
+});
