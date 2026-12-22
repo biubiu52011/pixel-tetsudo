@@ -82,6 +82,11 @@ TrainVehicle 统一授权展示、trains-render 四语明确参考语义；改�
 临时特急、施工停运日、来源/车型冲突、其他线路与不明车次保持中性；不改变旧 2611
 精确计划、位置和身份。回归：`node --test --test-name-pattern='Ome|Itsukaichi' tests/train-number-png-runtime.test.cjs`。
 
+中央快速、中央总武缓行、青梅线的静态站序与换乘由 canonical 铁路数据供应；
+`trains-data.js` 的 `_getTransferMap` 合并双向及异名站连接，并区分站外步行、普通换乘、
+服务边界直通与仅乘客提示（西船桥京叶）。`route-search.js` 使用真实车站与相邻站参考分钟，
+不以展示提示新增轨道边。回归：`node --test tests/jr-route-topology-20261109.test.cjs`。
+
 ## 3. 共享 UI 所有者
 
 | 能力 | 所有者 | 页面 |

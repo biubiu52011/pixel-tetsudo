@@ -41,6 +41,10 @@ ODPT 观测 + SQL 时刻表计划 -> ODPTClient -> DataFusion / 位置推定
 - `.compact.json`、`.file.js`、`data-config-bundle.js`、目录和审计索引都是生成产物，
   不得作为独立事实编辑。
 - 外部别名只能将已知外部标识适配到现存 canonical 实体，不得新建车站、改变拓扑或掩盖坏数据。
+- 线路审计须同时核对运营者站序、车站成员索引、相邻站参考分钟、换乘目标/步行关系及直通交接；
+  `durations` 的每项对应一条相邻站边（数量为车站数减一），代表班次的分钟差为估算回退，
+  不是实际车次时刻。异名换乘使用真实 `toStation`，仅乘客直达提示使用 `mapPassengerConnections`，
+  不据此建立轨道、车次或零换乘直通边。
 
 canonical 源变更后，运行现有生成器，并将必需产物与源同时提交。
 `node data/core/generate-all.js --check` 必须能在受支持的 Windows 和 CI 检出中运行；

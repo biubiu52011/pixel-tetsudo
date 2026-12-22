@@ -413,12 +413,12 @@
       "lng": 139.0944
     },
     "Tachikawa-Minami": {
-      "lat": 35.6889,
-      "lng": 139.4089
+      "lat": 35.69617,
+      "lng": 139.41258
     },
     "Tachikawa-Kita": {
-      "lat": 35.7028,
-      "lng": 139.4089
+      "lat": 35.69953,
+      "lng": 139.41267
     },
     "Okutama-gochi": {
       "lat": 35.7278,
@@ -1837,8 +1837,8 @@
       "lng": 139.15445
     },
     "Makuharihongo": {
-      "lat": 35.67275,
-      "lng": 139.95879
+      "lat": 35.67281,
+      "lng": 140.04219
     },
     "Oizumi-Gakuen": {
       "lat": 35.7817,
@@ -19145,6 +19145,10 @@
     "Kuji-Hachinohe": {
       "lat": 40.189938,
       "lng": 141.770808
+    },
+    "Musashi-Yamato": {
+      "lat": 35.75644,
+      "lng": 139.44404
     }
   },
   "lines": {
@@ -20310,7 +20314,7 @@
       "region": "Tokyo Area",
       "type": "straight",
       "image": "../images/鉄道/JR東日本/中央快速線.png",
-      "durationTotalMin": 65,
+      "durationTotalMin": 73,
       "branchOf": null,
       "stations": [
         "Tokyo",
@@ -20341,28 +20345,27 @@
       "durations": [
         2,
         2,
+        5,
+        6,
+        4,
         2,
         2,
+        3,
         2,
+        3,
+        5,
+        3,
         2,
+        3,
+        3,
         2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
+        3,
+        4,
+        3,
+        3,
+        5,
+        3,
+        3
       ],
       "throughServices": [
         "ChuoMain",
@@ -20390,8 +20393,9 @@
         {
           "station": "Tokyo",
           "lineId": "Keiyo",
-          "type": "out",
-          "note": "地下深層，徒歩約10分"
+          "type": "in",
+          "note": "駅構内・徒歩約10〜15分",
+          "evidenceUrl": "https://media.jreast.co.jp/articles/905"
         },
         {
           "station": "Tokyo",
@@ -20656,6 +20660,65 @@
           "lineId": "ChuoMain",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Kokubunji",
+          "lineId": "SeibuTamako",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.seiburailway.jp/railway/station/kokubunji/"
+        },
+        {
+          "station": "Tachikawa",
+          "lineId": "TamaMonorail",
+          "toStation": "Tachikawa-Kita",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tama-monorail.co.jp/monorail/tachikawa-kita/"
+        },
+        {
+          "station": "Tachikawa",
+          "lineId": "TamaMonorail",
+          "toStation": "Tachikawa-Minami",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tama-monorail.co.jp/monorail/tachikawa-minami/"
+        },
+        {
+          "station": "Ochanomizu",
+          "lineId": "Chiyoda",
+          "toStation": "Shin-Ochanomizu",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/en/renrakuteiki/pdf/03_02a.pdf"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "JoetsuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "HokurikuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "YamagataShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "AkitaShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
         }
       ],
       "nameZh": "中央快速线",
@@ -21601,7 +21664,8 @@
           "station": "Tokyo",
           "lineId": "ChuoRapid",
           "type": "in",
-          "note": ""
+          "note": "駅構内・徒歩約10〜15分",
+          "evidenceUrl": "https://media.jreast.co.jp/articles/905"
         },
         {
           "station": "Tokyo",
@@ -23208,6 +23272,22 @@
           "lineId": "NambuBranch",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Tachikawa",
+          "lineId": "TamaMonorail",
+          "toStation": "Tachikawa-Kita",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tama-monorail.co.jp/monorail/tachikawa-kita/"
+        },
+        {
+          "station": "Tachikawa",
+          "lineId": "TamaMonorail",
+          "toStation": "Tachikawa-Minami",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tama-monorail.co.jp/monorail/tachikawa-minami/"
         }
       ],
       "nameZh": "南武线",
@@ -26559,6 +26639,14 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.mir.co.jp/route_map/akihabara/"
+        },
+        {
+          "station": "Iwamotocho",
+          "lineId": "ChuoSobuLocal",
+          "toStation": "Akihabara",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/iwamotocho.html"
         }
       ],
       "nameZh": "新宿线",
@@ -26961,6 +27049,14 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
+        },
+        {
+          "station": "Kokuritsu-Kyogijo",
+          "lineId": "ChuoSobuLocal",
+          "toStation": "Sendagaya",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://tef.or.jp/tmg/access.html"
         }
       ],
       "isSixShapedLoop": true,
@@ -27247,6 +27343,22 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/station/line_hibiya/index.html"
+        },
+        {
+          "station": "Shin-Ochanomizu",
+          "lineId": "ChuoRapid",
+          "toStation": "Ochanomizu",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/en/renrakuteiki/pdf/03_02a.pdf"
+        },
+        {
+          "station": "Shin-Ochanomizu",
+          "lineId": "ChuoSobuLocal",
+          "toStation": "Ochanomizu",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/en/renrakuteiki/pdf/03_02a.pdf"
         }
       ],
       "branches": [
@@ -28388,12 +28500,6 @@
         },
         {
           "station": "Kodaira",
-          "lineId": "SeibuTamako",
-          "type": "in",
-          "note": ""
-        },
-        {
-          "station": "Kodaira",
           "lineId": "Haijima",
           "type": "in",
           "note": ""
@@ -29485,6 +29591,31 @@
           "walkMinutesApprox": 10,
           "evidenceUrl": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
           "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
+        },
+        {
+          "station": "Keisei-Yawata",
+          "lineId": "ChuoSobuLocal",
+          "toStation": "Moto-Yawata",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.keisei.co.jp/keisei/tetudou/accessj/keisei-yawata.php"
+        },
+        {
+          "station": "Keisei-Nishifuna",
+          "lineId": "ChuoSobuLocal",
+          "toStation": "Nishi-Funabashi",
+          "type": "out",
+          "note": "徒歩約5分",
+          "evidenceUrl": "https://www.keisei.co.jp/keisei/tetudou/accessj/keisei-nishifuna.php",
+          "walkMinutesApprox": 5
+        },
+        {
+          "station": "Keisei-Funabashi",
+          "lineId": "ChuoSobuLocal",
+          "toStation": "Funabashi",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.keisei.co.jp/keisei/tetudou/accessj/keisei-funabashi.php"
         }
       ],
       "nameZh": "本线",
@@ -29635,39 +29766,53 @@
       "region": "Saitama Area",
       "type": "straight",
       "image": "../images/鉄道/西武鉄道/西武多摩湖線.png",
-      "durationTotalMin": 6,
+      "durationTotalMin": 17,
       "branchOf": null,
       "stations": [
-        "Kodaira",
+        "Kokubunji",
         "Hitotsubashi-Gakuen",
         "Ome-kaido",
+        "Hagi-San",
         "Yasaka",
+        "Musashi-Yamato",
         "Tamako"
       ],
       "durations": [
+        3,
         2,
-        2,
+        3,
+        3,
+        4,
         2
       ],
       "throughServices": [],
       "transferStations": [
         {
-          "station": "Kodaira",
-          "lineId": "SeibuShinjuku",
-          "type": "in",
-          "note": ""
-        },
-        {
-          "station": "Kodaira",
-          "lineId": "Haijima",
-          "type": "in",
-          "note": ""
-        },
-        {
           "station": "Tamako",
           "lineId": "SeibuYamaguchi",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Kokubunji",
+          "lineId": "ChuoRapid",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.seiburailway.jp/railway/station/kokubunji/"
+        },
+        {
+          "station": "Kokubunji",
+          "lineId": "Kokubunji",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.seiburailway.jp/railway/station/kokubunji/"
+        },
+        {
+          "station": "Hagi-San",
+          "lineId": "Haijima",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.seiburailway.jp/railway/station/hagiyama/"
         }
       ],
       "nameZh": "多摩湖线",
@@ -29901,6 +30046,54 @@
           "lineId": "KeioSagami",
           "toStation": "Keio-Tama-Center",
           "note": "Keio-Tama-Center"
+        },
+        {
+          "station": "Tachikawa-Kita",
+          "lineId": "ChuoRapid",
+          "toStation": "Tachikawa",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tama-monorail.co.jp/monorail/tachikawa-kita/"
+        },
+        {
+          "station": "Tachikawa-Minami",
+          "lineId": "ChuoRapid",
+          "toStation": "Tachikawa",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tama-monorail.co.jp/monorail/tachikawa-minami/"
+        },
+        {
+          "station": "Tachikawa-Kita",
+          "lineId": "Ome",
+          "toStation": "Tachikawa",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tama-monorail.co.jp/monorail/tachikawa-kita/"
+        },
+        {
+          "station": "Tachikawa-Minami",
+          "lineId": "Ome",
+          "toStation": "Tachikawa",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tama-monorail.co.jp/monorail/tachikawa-minami/"
+        },
+        {
+          "station": "Tachikawa-Kita",
+          "lineId": "Nambu",
+          "toStation": "Tachikawa",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tama-monorail.co.jp/monorail/tachikawa-kita/"
+        },
+        {
+          "station": "Tachikawa-Minami",
+          "lineId": "Nambu",
+          "toStation": "Tachikawa",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tama-monorail.co.jp/monorail/tachikawa-minami/"
         }
       ],
       "nameZh": "多摩单轨线",
@@ -29931,7 +30124,7 @@
       "region": "Tokyo Area",
       "type": "straight",
       "image": "../images/鉄道/JR東日本/青梅線.png",
-      "durationTotalMin": 60,
+      "durationTotalMin": 67,
       "stations": [
         "Tachikawa",
         "Nishi-Tachikawa",
@@ -29960,31 +30153,30 @@
         "Okutama"
       ],
       "durations": [
+        4,
+        1,
+        2,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        2,
+        2,
+        3,
         2,
         2,
         2,
+        3,
         2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
+        3,
+        5,
+        4,
+        4,
+        3,
+        3
       ],
       "throughServices": [
         "ChuoRapid",
@@ -30014,6 +30206,29 @@
           "lineId": "Hachiko",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Haijima",
+          "lineId": "Haijima",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.seiburailway.jp/railway/station/haijima/"
+        },
+        {
+          "station": "Tachikawa",
+          "lineId": "TamaMonorail",
+          "toStation": "Tachikawa-Kita",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tama-monorail.co.jp/monorail/tachikawa-kita/"
+        },
+        {
+          "station": "Tachikawa",
+          "lineId": "TamaMonorail",
+          "toStation": "Tachikawa-Minami",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tama-monorail.co.jp/monorail/tachikawa-minami/"
         }
       ],
       "nameZh": "青梅线",
@@ -30100,6 +30315,13 @@
           "lineId": "Hachiko",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Haijima",
+          "lineId": "Haijima",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.seiburailway.jp/railway/station/haijima/"
         }
       ],
       "nameZh": "五日市线",
@@ -32467,7 +32689,7 @@
       "region": "Kanto Area",
       "type": "straight",
       "image": "../images/鉄道/JR東日本/中央・総武線各駅停車.png",
-      "durationTotalMin": 75,
+      "durationTotalMin": 96,
       "branchOf": null,
       "stations": [
         "Mitaka",
@@ -32512,43 +32734,42 @@
       ],
       "durations": [
         2,
+        3,
+        3,
+        2,
+        2,
+        4,
+        2,
+        2,
+        3,
         2,
         2,
         2,
         2,
         2,
         2,
+        3,
+        3,
         2,
         2,
         2,
+        3,
         2,
+        3,
+        3,
+        3,
+        3,
         2,
+        3,
         2,
+        3,
+        3,
+        3,
+        3,
+        3,
         2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
+        3,
+        3,
         2
       ],
       "throughServices": [
@@ -32904,6 +33125,71 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/station/line_namboku/index.html"
+        },
+        {
+          "station": "Moto-Yawata",
+          "lineId": "Keisei",
+          "toStation": "Keisei-Yawata",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.keisei.co.jp/keisei/tetudou/accessj/keisei-yawata.php"
+        },
+        {
+          "station": "Nishi-Funabashi",
+          "lineId": "Keisei",
+          "toStation": "Keisei-Nishifuna",
+          "type": "out",
+          "note": "徒歩約5分",
+          "evidenceUrl": "https://www.keisei.co.jp/keisei/tetudou/accessj/keisei-nishifuna.php",
+          "walkMinutesApprox": 5
+        },
+        {
+          "station": "Funabashi",
+          "lineId": "Keisei",
+          "toStation": "Keisei-Funabashi",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.keisei.co.jp/keisei/tetudou/accessj/keisei-funabashi.php"
+        },
+        {
+          "station": "Makuharihongo",
+          "lineId": "KeiseiChiba",
+          "toStation": "Keisei-Makuharihongo",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.keisei.co.jp/keisei/tetudou/accessj/keisei-makuharihongo.php"
+        },
+        {
+          "station": "Chiba",
+          "lineId": "KeiseiChiba",
+          "toStation": "Keisei-Chiba",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.keisei.co.jp/keisei/tetudou/accessj/keisei-chiba.php"
+        },
+        {
+          "station": "Akihabara",
+          "lineId": "Shinjuku",
+          "toStation": "Iwamotocho",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/iwamotocho.html"
+        },
+        {
+          "station": "Ochanomizu",
+          "lineId": "Chiyoda",
+          "toStation": "Shin-Ochanomizu",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/en/renrakuteiki/pdf/03_02a.pdf"
+        },
+        {
+          "station": "Sendagaya",
+          "lineId": "Oedo",
+          "toStation": "Kokuritsu-Kyogijo",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://tef.or.jp/tmg/access.html"
         }
       ],
       "nameZh": "中央·总武缓行线",
@@ -32926,7 +33212,20 @@
         "lineIds": [
           "ChuoSobuLocal"
         ],
-        "operatorGroup": "JR_EAST"
+        "operatorGroup": "JR_EAST",
+        "mapPassengerConnections": [
+          {
+            "station": "Nishi-Funabashi",
+            "lineId": "Keiyo",
+            "note": {
+              "ja": "武蔵野線の京葉線直通列車",
+              "zh": "武藏野线直通京叶线的列车",
+              "en": "Keiyo-bound trains via the Musashino Line",
+              "ko": "무사시노선 경유 게이요선 직통열차"
+            },
+            "evidence": "https://www.toyokosoku.co.jp/wp/images/No8managementplan.pdf"
+          }
+        ]
       },
       "serviceBoundaries": [
         {
@@ -33515,16 +33814,38 @@
           "note": ""
         },
         {
-          "station": "Kodaira",
-          "lineId": "SeibuTamako",
-          "type": "in",
-          "note": ""
-        },
-        {
           "station": "Ogawa",
           "lineId": "Kokubunji",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Hagi-San",
+          "lineId": "SeibuTamako",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.seiburailway.jp/railway/station/hagiyama/"
+        },
+        {
+          "station": "Haijima",
+          "lineId": "Ome",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.seiburailway.jp/railway/station/haijima/"
+        },
+        {
+          "station": "Haijima",
+          "lineId": "Itsukaichi",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.seiburailway.jp/railway/station/haijima/"
+        },
+        {
+          "station": "Haijima",
+          "lineId": "Hachiko",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.seiburailway.jp/railway/station/haijima/"
         }
       ],
       "nameZh": "拜岛线",
@@ -35979,6 +36300,13 @@
           "lineId": "SeibuEn",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Kokubunji",
+          "lineId": "SeibuTamako",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.seiburailway.jp/railway/station/kokubunji/"
         }
       ],
       "nameZh": "国分寺线",
@@ -42918,6 +43246,13 @@
           "lineId": "Joshin",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Haijima",
+          "lineId": "Haijima",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.seiburailway.jp/railway/station/haijima/"
         }
       ],
       "nameZh": "八高线",
@@ -43137,6 +43472,22 @@
           "toStation": "Keisei-Tsudanuma",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Keisei-Makuharihongo",
+          "lineId": "ChuoSobuLocal",
+          "toStation": "Makuharihongo",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.keisei.co.jp/keisei/tetudou/accessj/keisei-makuharihongo.php"
+        },
+        {
+          "station": "Keisei-Chiba",
+          "lineId": "ChuoSobuLocal",
+          "toStation": "Chiba",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.keisei.co.jp/keisei/tetudou/accessj/keisei-chiba.php"
         }
       ],
       "nameZh": "千叶线",
@@ -46912,6 +47263,13 @@
           "lineId": "Joshin",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "ChuoRapid",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
         }
       ],
       "nameZh": "上越新干线",
@@ -47036,6 +47394,13 @@
           "lineId": "Joshin",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "ChuoRapid",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
         }
       ],
       "nameZh": "北陆新干线",
@@ -47200,6 +47565,13 @@
           "lineId": "Yamagata",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "ChuoRapid",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
         }
       ],
       "nameZh": "山形新干线",
@@ -47296,6 +47668,13 @@
           "lineId": "Uetsu",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "ChuoRapid",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
         }
       ],
       "nameZh": "秋田新干线",
@@ -62017,7 +62396,7 @@
     "荻窪": "Ogikubo",
     "菊名": "Kikuna",
     "菊川": "Kikukawa",
-    "萩山": "Hagiyama",
+    "萩山": "Hagi-San",
     "落合": "Ochiai",
     "落合南長崎": "Ochiai-Minami-Nagasaki",
     "葛生": "Kuzu",
@@ -65375,7 +65754,8 @@
     ],
     "Kokubunji": [
       "ChuoRapid",
-      "Kokubunji"
+      "Kokubunji",
+      "SeibuTamako"
     ],
     "Nishi-Kokubunji": [
       "ChuoRapid",
@@ -66633,7 +67013,6 @@
     ],
     "Kodaira": [
       "SeibuShinjuku",
-      "SeibuTamako",
       "Haijima"
     ],
     "Kumegawa": [
@@ -68295,7 +68674,8 @@
       "Uetsu"
     ],
     "Hagi-San": [
-      "Haijima"
+      "Haijima",
+      "SeibuTamako"
     ],
     "Ogawa": [
       "Haijima",
@@ -80845,6 +81225,9 @@
     ],
     "Kuji-Hachinohe": [
       "Hachinohe"
+    ],
+    "Musashi-Yamato": [
+      "SeibuTamako"
     ]
   },
   "lineStationOrder": {
@@ -81647,11 +82030,13 @@
       "Seibu-Chichibu": 5
     },
     "SeibuTamako": {
-      "Kodaira": 0,
+      "Kokubunji": 0,
       "Hitotsubashi-Gakuen": 1,
       "Ome-kaido": 2,
-      "Yasaka": 3,
-      "Tamako": 4
+      "Hagi-San": 3,
+      "Yasaka": 4,
+      "Musashi-Yamato": 5,
+      "Tamako": 6
     },
     "OdakyuEnoshima": {
       "Sagami-Ono": 0,

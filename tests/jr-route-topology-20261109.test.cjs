@@ -136,3 +136,104 @@ test('Yamaman service visits are directed and require reboarding between incompa
    assert.ok(candidate.durationMin>=6,'no reversed one-hop candidate');
  }
 });
+
+test('中央快速、中央总武缓行、青梅站序与相邻站参考分钟保持一致',()=>{
+ const expected={
+  ChuoRapid:'Tokyo Kanda Ochanomizu Yotsuya Shinjuku Nakano Koenji Asagaya Ogikubo Nishi-Ogikubo Kichijoji Mitaka Musashi-Sakai Higashi-Koganei Musashi-Koganei Kokubunji Nishi-Kokubunji Kunitachi Tachikawa Hino Toyoda Hachioji Nishi-Hachioji Takao',
+  ChuoSobuLocal:'Mitaka Kichijoji Nishi-Ogikubo Ogikubo Asagaya Koenji Nakano Higashi-Nakano Okubo Shinjuku Yoyogi Sendagaya Shinanomachi Yotsuya Ichigaya Iidabashi Suidobashi Ochanomizu Akihabara Asakusabashi Ryogoku Kinshicho Kameido Hirai Shin-Koiwa Koiwa Ichikawa Moto-Yawata Shimosa-Nakayama Nishi-Funabashi Funabashi Higashi-Funabashi Tsudanuma Makuharihongo Makuhari Shin-Kemigawa Inage Nishi-Chiba Chiba',
+  Ome:'Tachikawa Nishi-Tachikawa Higashi-Nakagami Nakagami Akishima Haijima Ushihama Fussa Hamu Kosaku Kabe Higashi-Ome Ome Miyanohira Hinatawada Ishigamimae Futamatao Ikusabata Sawai Mitake Kawai Furusato Hatonosu Shiromaru Okutama',
+  SeibuTamako:'Kokubunji Hitotsubashi-Gakuen Ome-kaido Hagi-San Yasaka Musashi-Yamato Tamako'
+ };
+ const minutes={ChuoRapid:73,ChuoSobuLocal:96,Ome:67,SeibuTamako:17};
+ for(const [id,order] of Object.entries(expected)){
+  assert.deepEqual(lines[id].stations,order.split(' '));
+  for(const [i,s] of lines[id].stations.entries()){
+   assert.equal(data.lineStationOrder[id][s],i);
+   assert.ok(data.stationLines[s].includes(id),id+':'+s);
+   assert.ok(data.stations[s],s);
+  }
+  assert.equal(lines[id].durations.length,lines[id].stations.length-1);
+  assert.ok(lines[id].durations.every(x=>Number.isFinite(x)&&x>0));
+  assert.equal(lines[id].durations.reduce((a,b)=>a+b,0),minutes[id]);
+  assert.equal(lines[id].durationTotalMin,minutes[id]);
+ }
+ const names=JSON.parse(fs.readFileSync('data/core/station_i18n.json','utf8'));
+ assert.equal(names['Musashi-Yamato'].ja,'武蔵大和');
+ assert.ok(['ja','zh','en','ko'].every(l=>names['Musashi-Yamato'][l]));
+ assert.equal(data.name_map['萩山'],'Hagi-San');
+ assert.ok(!data.stationLines.Kodaira.includes('SeibuTamako'));
+ assert.ok(!lines.SeibuTamako.transferStations.some(t=>t.station==='Kodaira'));
+ for(const id of ['Haijima','SeibuShinjuku'])assert.ok(!lines[id].transferStations.some(t=>t.station==='Kodaira'&&t.lineId==='SeibuTamako'));
+});
+
+test('三线地图显示真实换乘和异名站，西船桥京叶只作乘客提示',()=>{
+ const window={UNIFIED_LINES:lines,STATION_COORDS:data.stations,currentLang:'ja',TrainsActiveSystemLineIds:[],
+  RailwayDB:{getAllLines:()=>lines,resolveLineName:id=>lines[id]?.nameJa||id},
+  LinePresentationService:{getMapBranchIds:()=>[],isIndependentLine:()=>false}};
+ const context=vm.createContext({window});
+ vm.runInContext(fs.readFileSync('js/trains-data.js','utf8'),context);
+ const map=id=>vm.runInContext('_getTransferMap('+JSON.stringify(id)+')',context);
+ const cases=[
+  ['ChuoRapid','Kokubunji','SeibuTamako','Kokubunji','in'],
+  ['Ome','Haijima','Haijima','Haijima','in'],
+  ['ChuoRapid','Tachikawa','TamaMonorail','Tachikawa-Kita','out'],
+  ['ChuoRapid','Tachikawa','TamaMonorail','Tachikawa-Minami','out'],
+  ['Ome','Tachikawa','TamaMonorail','Tachikawa-Kita','out'],
+  ['Ome','Tachikawa','TamaMonorail','Tachikawa-Minami','out'],
+  ['ChuoRapid','Tokyo','Keiyo','Tokyo','in'],
+  ['ChuoRapid','Ochanomizu','Chiyoda','Shin-Ochanomizu','out'],
+  ['ChuoSobuLocal','Ochanomizu','Chiyoda','Shin-Ochanomizu','out'],
+  ['ChuoSobuLocal','Akihabara','Shinjuku','Iwamotocho','out'],
+  ['ChuoSobuLocal','Sendagaya','Oedo','Kokuritsu-Kyogijo','out'],
+  ['ChuoSobuLocal','Moto-Yawata','Keisei','Keisei-Yawata','out'],
+  ['ChuoSobuLocal','Nishi-Funabashi','Keisei','Keisei-Nishifuna','out'],
+  ['ChuoSobuLocal','Funabashi','Keisei','Keisei-Funabashi','out'],
+  ['ChuoSobuLocal','Makuharihongo','KeiseiChiba','Keisei-Makuharihongo','out'],
+  ['ChuoSobuLocal','Chiba','KeiseiChiba','Keisei-Chiba','out'],
+  ...['JoetsuShinkansen','HokurikuShinkansen','YamagataShinkansen','AkitaShinkansen'].map(id=>['ChuoRapid','Tokyo',id,'Tokyo','in'])
+ ];
+ const cached=Object.fromEntries([...new Set(cases.flatMap(x=>[x[0],x[2]]))].map(id=>[id,map(id)]));
+ for(const [a,s,b,t,type] of cases){
+  for(const [from,fromSt,to,toSt] of [[a,s,b,t],[b,t,a,s]]){
+   const entries=(cached[from][fromSt]||[]).filter(x=>x.lineId===to&&(x.toStation||fromSt)===toSt);
+   assert.equal(entries.length,1,from+':'+fromSt+'→'+to+':'+toSt);
+   assert.equal(entries[0].type,type);assert.ok(!entries[0].through);
+  }
+ }
+ const jb=cached.ChuoSobuLocal;
+ const keiyo=jb['Nishi-Funabashi'].filter(x=>x.lineId==='Keiyo');
+ assert.equal(keiyo.length,1);assert.equal(keiyo[0].passengerOnly,true);assert.ok(!keiyo[0].through);
+ assert.ok(!lines.Keiyo.stations.includes('Nishi-Funabashi'));
+ assert.ok(!lines.ChuoSobuLocal.transferStations.some(t=>t.station==='Nishi-Funabashi'&&t.lineId==='Keiyo'));
+ assert.ok(jb['Nishi-Funabashi'].some(x=>x.lineId==='ToyoRapid'));
+ assert.ok(!cached.Ome.Kabe?.some(x=>x.lineId==='Kabe'));
+ for(const [line,station,target] of [['ChuoRapid','Tachikawa','Ome'],['ChuoRapid','Takao','ChuoMain'],['ChuoSobuLocal','Nakano','Tozai'],['ChuoSobuLocal','Nishi-Funabashi','Tozai'],['Ome','Haijima','Itsukaichi']]){
+  assert.ok(cached[line][station].some(x=>x.lineId===target&&x.through),line+':'+station);
+ }
+});
+
+test('修正后的多摩湖线和异名步行连接可供路线搜索，不串联跨区域河边与可部',()=>{
+ function search(ids){
+  const subset=Object.fromEntries(ids.map(id=>[id,lines[id]]));
+  const window={STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,
+   RailwayDB:{getAllLines:()=>subset,getData:()=>data,getLine:id=>subset[id],getLineDurations:id=>subset[id]?.durations||[]},
+   RuntimeConfig:{TRUNK_MAIN_LINE_IDS:[]}};
+  vm.runInNewContext(fs.readFileSync('js/route-search.js','utf8'),{window,console});
+  return window.RouteSearch;
+ }
+ const cases=[
+  [['ChuoRapid','SeibuTamako'],'Nishi-Kokubunji','Musashi-Yamato','Kokubunji','Kokubunji'],
+  [['ChuoRapid','TamaMonorail'],'Kunitachi','Takamatsu','Tachikawa','Tachikawa-Kita'],
+  [['Ome','TamaMonorail'],'Nishi-Tachikawa','Shibasaki-Taiikukan','Tachikawa','Tachikawa-Minami'],
+  [['ChuoSobuLocal','KeiseiChiba'],'Makuhari','Keisei-Makuhari','Makuharihongo','Keisei-Makuharihongo'],
+  [['ChuoSobuLocal','Keisei'],'Shimosa-Nakayama','Higashi-Nakayama','Nishi-Funabashi','Keisei-Nishifuna']
+ ];
+ for(const [ids,from,to,a,b] of cases){
+  const route=search(ids).findRoute(from,to,'combo');
+  assert.ok(route,from+'→'+to);
+  const ride=route.routeSegments.filter(s=>s.type==='ride');
+  assert.equal(ride.length,2);assert.equal(ride[0].lineId,ids[0]);assert.equal(ride[1].lineId,ids[1]);
+  assert.equal(ride[0].toStation,a);assert.equal(ride[1].fromStation,b);
+ }
+ assert.equal(search(['Ome','Kabe']).findRoute('Kosaku','Nakashima','combo'),null);
+});
