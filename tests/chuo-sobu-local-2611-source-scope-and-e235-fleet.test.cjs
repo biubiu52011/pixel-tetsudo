@@ -134,7 +134,7 @@ test('unverified ODPT B/C fleet illustration cannot escape JR local source or be
   {trainType:'odpt.TrainType:JR-East.Rapid'},
   {positionSource:'supabase-train-run'},
   {realtimePositionRecordPresent:false},
-  {estimated:true},{serviceDate:'2026-12-01'},
+  {estimated:true},{serviceDate:'2027-03-13'},
   {serviceDate:'2026-10-31'},
   {vehicleIdentityStatus:'EXACT'},{vehicleResolvedFromRealtime:true},
   {vehicleFormationId:'B31'},
@@ -322,7 +322,7 @@ test('2026-11 B/C number segment is scoped 402..2499 and never equals E231-500 p
   {positionLineId:'ChuoRapid'},
   {displayLineId:'ChuoRapid'},
   {trainType:'odpt.TrainType:JR-East.LimitedExpress'},
-  {serviceDate:'2026-12-01'},
+  {serviceDate:'2027-03-13'},
   {railDirection:'odpt.RailDirection:Westbound'},
   {vehicleIdentityStatus:'EXACT'},
   {vehicleFormationId:'A532'},
@@ -333,4 +333,59 @@ test('2026-11 B/C number segment is scoped 402..2499 and never equals E231-500 p
  }
  // The lower/upper bounds constrain a CURRENT observed number, but do not
  // claim every number between them is a published timetable train.
+});
+
+
+test('中央总武实时参考图跨月保持可用，旧 SQL 和下一次改点仍不获授权',()=>{
+ const rules=win.TrainNumberPngRanges;
+ const base={
+  trainNumber:'1452B',trainId:'odpt.Train:JR-East.ChuoSobuLocal.1452B',
+  positionSource:'realtime-api',realtimePositionRecordPresent:true,estimated:false,
+  positionLineId:'ChuoSobuLocal',displayLineId:'ChuoSobuLocal',
+  sourceRailway:'odpt.Railway:JR-East.ChuoSobuLocal',
+  trainType:'odpt.TrainType:JR-East.Local',trainOperator:'JR-East',
+  railDirection:'odpt.RailDirection:Eastbound',vehicleIdentityStatus:'UNKNOWN'
+ };
+ for(const day of ['2026-11-30','2026-12-01','2026-12-22',
+  '2027-01-01','2027-02-28','2027-03-12']){
+  const p={...base,serviceDate:day};
+  const original=JSON.stringify(p);
+  const ref=rules.matchChuoSobuLocalBCLiveNumber(p);
+  assert.ok(ref,'有效实时观测应保留参考图 '+day);
+  assert.equal(ref.model,null);
+  assert.equal(ref.formationId,null);
+  assert.equal(ref.authorizesPNG,false);
+  assert.equal(ref.actualVehicleConfirmed,false);
+  assert.equal(rules.match(p.trainNumber,'ChuoSobuLocal',p),null);
+  const artwork=win.TrainVehicle.selectMarkerArtwork(p,false);
+  assert.equal(artwork.iconSrc,e231);
+  assert.equal(artwork.illustrative,true);
+  assert.equal(artwork.actualVehicleConfirmed,false);
+  assert.equal(JSON.stringify(p),original);
+  assert.equal(win.TrainVehicle.selectMarkerArtwork({...p,
+   positionSource:'supabase-train-run',estimated:true},false).kind,'unresolved');
+  assert.equal(win.TrainVehicle.selectMarkerArtwork({...p,
+   trainNumberKind:'operation_fallback'},false).kind,'unresolved');
+ }
+ // 2026-12-22 14:03 JST 线上 SVG 可见车次；此处按 DataFusion
+ // 实时字段契约重建测试输入，不把 UI 快照冒充原始 ODPT 数据。
+ const observedNumbers=['1452B','1491B','1342B','1388B','1215B','1330B',
+  '1203B','1318B','1382B','1339B','1275B','1304C','1354B','1359B',
+  '1329B','1364B','1322B','1377B','1303C','1312B','1206C','1345B',
+  '1300C','1357B','1208B','1349B','1321B','1234B','1381B','1405B','1410B'];
+ for(const number of observedNumbers){
+  const dir=Number(number.slice(0,-1))%2===0?'Eastbound':'Westbound';
+  const p={...base,serviceDate:'2026-12-22',trainNumber:number,
+   trainId:'odpt.Train:JR-East.ChuoSobuLocal.'+number,
+   railDirection:'odpt.RailDirection:'+dir};
+  assert.equal(win.TrainVehicle.selectMarkerArtwork(p,false).iconSrc,e231,number);
+ }
+ // 同一线上快照中的东西线直通 Y 车次不属于 B/C 黄色车队。
+ assert.equal(rules.matchChuoSobuLocalBCLiveNumber({...base,
+  trainNumber:'1259Y',trainId:'odpt.Train:JR-East.ChuoSobuLocal.1259Y',
+  railDirection:'odpt.RailDirection:Westbound',serviceDate:'2026-12-22'}),null);
+ for(const invalid of ['2026-10-31','2026-12-32','2027-02-29',
+  '2027-03-13','2027-04-01','']){
+  assert.equal(rules.matchChuoSobuLocalBCLiveNumber({...base,serviceDate:invalid}),null);
+ }
 });

@@ -48,6 +48,12 @@
 时刻表请求。`TrainVehicle` 是唯一公共车辆/图片门面，尽管其当前实现仍是较大的
 兼容文件。
 
+`TrainNumberPngRanges.matchChuoSobuLocalBCLiveNumber` 独立验证中央总武 B/C 实时完整车次、
+来源铁路、方向和图库范围；既有黄色 E231-500 仅按线路代表图展示，不把 B/C 认作编成。
+实时示意图日期为 2026-11-01 至 2027-03-12（JR 东日本 2026-12-11 公告的 2027-03-13
+改点前）；历史 2611 SQL、东西线 Y/A 和物理编成规则不延长。改点需重新核对 E235 投运与
+代表图范围；回归入口 `node --test tests/chuo-sobu-local-2611-source-scope-and-e235-fleet.test.cjs`。
+
 ## 3. 共享 UI 所有者
 
 | 能力 | 所有者 | 页面 |

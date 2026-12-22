@@ -6466,6 +6466,13 @@
   // exists today. NO derivation of a 63B working number, and NO inference
   // that an actual B/C train is E231-500 rather than E231-0 or E235-0.
   // https://timetables.jreast.co.jp/2611/timetable-v/659u1.html
+  // 实时位置的线路代表图与 2611 历史时刻表是独立证据。JR 东日本
+  // 2026-12-11 公告确认 2027-03-13 改点（届时 E235 系开始营业运转）；
+  // 改点前仅延续已批准的黄色线路代表图，绝不延长历史 SQL 班次或确认车型。
+  // https://www.jreast.co.jp/press/2026/ueno_j/20261211_u01.pdf
+  var chuoSobuLiveIllustrationValidity = Object.freeze({
+    from: "2026-11-01", untilExclusive: "2027-03-13"
+  });
   function matchChuoSobuLocalBCLiveNumber(p) {
     if (!p || p.positionSource !== "realtime-api" || p.estimated === true ||
         p.realtimePositionRecordPresent === false ||
@@ -6485,13 +6492,18 @@
         (p.vehicleResolutionLineId && p.vehicleResolutionLineId !== "ChuoSobuLocal"))
       return null;
     var n = String(p.trainNumber || "").trim().toUpperCase();
-    var day = String(p.serviceDate || "").slice(0, 10);
+    var day = String(p.serviceDate || "");
+    var parsedDay = new Date(day + "T12:00:00Z");
     var dir = String(p.railDirection || "").split(/[.:]/).pop();
     var num = Number(n.slice(0,-1));
     // Only an observed JR train with its exact ODPT entity ID is admitted:
     // a generic B/C suffix or a timeless operation number is insufficient.
     if (!/^[0-9]{3,4}[BC]$/.test(n) || num < 402 || num > 2499 ||
-        !/^2026-11-(?:0[1-9]|[12][0-9]|30)$/.test(day) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(day) ||
+        !Number.isFinite(parsedDay.getTime()) ||
+        parsedDay.toISOString().slice(0,10) !== day ||
+        day < chuoSobuLiveIllustrationValidity.from ||
+        day >= chuoSobuLiveIllustrationValidity.untilExclusive ||
         (dir !== "Eastbound" && dir !== "Westbound") ||
         (num % 2 === 0) !== (dir === "Eastbound") ||
         String(p.trainId || "") !== "odpt.Train:JR-East.ChuoSobuLocal." + n)
