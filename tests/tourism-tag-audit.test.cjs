@@ -935,7 +935,7 @@ test('第十一批：结束导览撤出，商业街按景点展示访问规则',
 test('第十三至十六批地点主体、访问点及活动日期修正', () => {
   for(const n of ['高田馬場ミャンマー語教室','赤水門の鷹狩り訓練','東京ドームシティアトラクションズ 「ビッグ・オー」','観臓記念碑（解体新書）']) assert.ok(!data.spots.some(s=>s.name===n),n);
   const g=find('ギャラクシティ');assert.equal(g.highlights.length,3);assert.ok(!g.menu&&!g.menu_i18n);assert.ok(g.highlights.every(h=>h.sourceType==='official'&&h.fee_i18n));
-  assert.equal(find('浅草聚楽').menu.filter(m=>m.sourceType==='official').length,6);assert.equal(find('ジャギ飯店').menu.filter(m=>m.sourceType==='official').length,7);assert.ok(find('TEMARU OMUSUBI STAND').menu.every(m=>m.price===undefined));
+  const juraku=JSON.parse(read('data/audits/tourism-asakusa-juraku-review-20261222.json'));assert.equal(juraku.before.menu.filter(m=>m.sourceType==='official').length,6);assert.equal(find('浅草聚楽').menu.filter(m=>m.sourceType==='official').length,7);assert.equal(find('ジャギ飯店').menu.filter(m=>m.sourceType==='official').length,7);assert.ok(find('TEMARU OMUSUBI STAND').menu.every(m=>m.price===undefined));
   const b=find('Bar Brass');assert.equal(b.menu.filter(m=>m.sourceType==='official'&&m.sourceUrl).length,4);
   const gate=find('旧岩淵水門（赤水門）');assert.equal(getType(gate),'spot');assert.deepEqual(gate.coord,[35.7867,139.7306]);assert.equal(gate.image,'../images/観光地/旧岩淵水門（赤水門）.jpg');assert.match(gate.imageSource,/Souka Kinmei.*CC0 1\.0.*旧岩淵水門/);
   const tosho=find('東書文庫');assert.equal(tosho.image,'../images/観光地/東書文庫.jpg');assert.match(tosho.imageSource,/Abasaa.*public domain.*Tosho_Bunko_Building/);

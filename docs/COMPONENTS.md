@@ -219,6 +219,8 @@ Edge、Pages、浏览器或设备状态。
 
 太皷館专项 `data/audits/tourism-taikokan-review-20261222.json` 核实馆方与台东区事实、点位及两张 CC BY-SA 4.0 开放许可外观照片；原演奏图仍保留为不显示的看点数据，现役指南仍为纯文字。
 
+浅草聚楽专项 `data/audits/tourism-asakusa-juraku-review-20261222.json` 单独登记三张分店官方图库实拍的用户指示、源与转码哈希；不把用户不逐张确认的指示标记为权利方授权或开放许可，不推广到其他候选；现役封面为 CC BY-SA 4.0，旧通用食品图不得恢复。
+
 合羽桥道具街专项复核使用既有景点基本信息、指南、地图和图集署名；`tests/tourism-spot-tips.test.cjs` 校验四语营业范围、官方代表点、看点、既有图像哈希及 Commons 署名。未增加模板或外部媒体路径。
 
 合羽桥道具街线型地图续审采用同一 TopoJSON 道路快照中38段连续中心线；`tests/tourism-geometry.test.cjs` 验证两端、长度、代表点和 MapLibre/Leaflet 同一 LineString 自动范围。四语内容及图集来源不变。
