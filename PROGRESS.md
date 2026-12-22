@@ -12,7 +12,8 @@
 - 西武多摩湖线按运营者修正为国分寺→一桥学园→青梅街道→萩山→八坂→武藏大和→多摩湖（7站），移除小平错误归属及换乘；补四语与武藏大和坐标，修正萩山 name_map、立川北/南及 JR 幕张本乡坐标。官方证据链接在相应换乘声明；站点坐标参考 MLIT N02（[武藏大和](https://www.st-station-japan.com/station/003231/)、[立川北](https://st-station-japan.com/station/003617/)、[立川南](https://st-station-japan.com/station/003649/)、[幕张本乡](https://www.st-station-japan.com/en/station/003815/)）。
 - 参考运行分钟修复：原三线每边均为2分钟且数组错误多一项，替换为现行代表班次的相邻到/发时刻差：中央快速 [2331T](https://timetables.jreast.co.jp/2701/train/155/156821.html) 73 分；中央总武 [2122B](https://timetables.jreast.co.jp/2701/train/115/118501.html) 96 分；青梅 [775T](https://timetables.jreast.co.jp/2701/train/160/161361.html) 31 分＋[青梅→奥多摩 549](https://timetables.jreast.co.jp/2701/timetable-v/652d1.html) 36 分；多摩湖线 [参考班次](https://transit.yahoo.co.jp/search/result/%E5%9B%BD%E5%88%86%E5%AF%BA-%E5%A4%9A%E6%91%A9%E6%B9%96) 17 分。此为路线估算，无换乘等候，非所有车实际时刻；未写 SQL、Edge 或变更列车 PNG 规则。
 - 遗留：东京河辺与广岛可部共用 Kabe ID，跨区域换乘防护回归通过，实际车站身份迁移涉及 JR 西日本、历史及时刻数据，未贸然改名；本次仅核对影响换乘的疑点坐标，未逐站全量地理/逐车停靠审计。
-- canonical、两种生成副本与 db-loader/七页内容指纹同步。本地 13 个相关测试文件 166/166 通过（含三线站序、双向地图换乘、直通、路线可达性、新增站身份及参考分钟）；等待既有 CI/CD 门禁、Pages 发布及回读。
+- CI 发现 SeibuTamako 与 2026-11-16 的 SQL 五站历史快照不一致（原快照起于小平）。现行审计登记该准确差异，并独立锁定官方七站与历史五站；保留快照原字节，生产 SQL 未读取或写入，时刻及位置源后续另行同步。
+- canonical、两种生成副本与 db-loader/七页内容指纹同步。本地 13 个相关测试文件 167/167 通过（含三线站序、双向地图换乘、直通、路线可达性、新增站身份及参考分钟）；等待既有 CI/CD 门禁、Pages 发布及回读。
 
 ## 2026-12-22 — 青梅线／五日市线现行定期车灰点修复
 

@@ -237,3 +237,12 @@ test('修正后的多摩湖线和异名步行连接可供路线搜索，不串�
  }
  assert.equal(search(['Ome','Kabe']).findRoute('Kosaku','Nakashima','combo'),null);
 });
+
+test('多摩湖旧 SQL 快照与现役七站的有据差异独立登记，历史快照不冒充现役拓扑',()=>{
+ const historical=JSON.parse(fs.readFileSync('data/audits/supabase-railway-audit-snapshot-20261116.json','utf8'));
+ const gaps=JSON.parse(fs.readFileSync('data/audits/railway-metadata-known-gaps-20261117.json','utf8'));
+ assert.deepEqual(historical.line_stations.SeibuTamako,['Kodaira','Hitotsubashi-Gakuen','Ome-kaido','Yasaka','Tamako']);
+ assert.deepEqual(lines.SeibuTamako.stations,['Kokubunji','Hitotsubashi-Gakuen','Ome-kaido','Hagi-San','Yasaka','Musashi-Yamato','Tamako']);
+ assert.equal(gaps.known_sql_station_drift_ids.filter(id=>id==='SeibuTamako').length,1);
+ assert.match(gaps.notes,/SeibuTamako official topology corrected/);
+});
