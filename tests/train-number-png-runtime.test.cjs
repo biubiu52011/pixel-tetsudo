@@ -4580,3 +4580,67 @@ test('横滨线2701参考图拒绝伪造实时、历史、异线、错车种、�
     }
   }finally{ctx._trainMarkerTitle=oldTitle;delete root.currentLang;}
 });
+
+function joban2701(number,extra={}){
+  const sourceRailway=extra.sourceRailway||'odpt.Railway:JR-East.JobanRapid';
+  return live({trainNumber:number,trainId:'odpt.Train:'+sourceRailway.slice('odpt.Railway:'.length)+'.'+number,
+    positionLineId:'Joban',displayLineId:'Joban',sourceRailway,
+    serviceDate:'2026-12-23',calendarType:'weekday',
+    railDirection:parseInt(number)%2===0?'Inbound':'Outbound',
+    trainType:'odpt.TrainType:JR-East.Rapid',realtimePositionRecordPresent:true,...extra});
+}
+test('常磐线2701日历方向车次737条：区分H快速、M中距离、特急与土浦端点',()=>{
+  let count=0;
+  const api=root.TrainNumberPngRanges;
+  for(const [key,groups] of Object.entries(api.joban2701FleetNumbers)){
+    const [calendarType,railDirection]=key.split('_');
+    for(const [group,ns] of Object.entries(groups)){
+      assert.equal(new Set(ns).size,ns.length,key+group);count+=ns.length;
+      const type={H:'Rapid',M:'Rapid',Special:'SpecialRapid',Express:'LimitedExpress',Boundary:'Local'}[group];
+      const expected=group==='H'?'E231系0番台（常磐快速線・LED）':group==='Express'?'E657系':'E531系';
+      for(const n of ns){
+        const p=joban2701(n,{calendarType,railDirection,serviceDate:calendarType==='weekday'?'2026-12-23':'2027-01-02',
+          trainType:'odpt.TrainType:JR-East.'+type,
+          ...(group==='Boundary'?{sourceRailway:'odpt.Railway:JR-East.Joban',stationId:'Tsuchiura',
+            sourceFromStation:'odpt.Station:JR-East.Joban.Tsuchiura'}:{})});
+        const original=JSON.stringify(p),ref=api.matchJoban2701LiveFleetReference(p);
+        assert.equal(ref?.illustrationModel,expected,key+'/'+group+'/'+n);
+        assert.equal(ref.authorizesPNG,false);assert.equal(ref.actualVehicleConfirmed,false);
+        assert.equal(ref.model,null);assert.equal(ref.formationId,null);
+        assert.equal(root.TrainVehicle.lookupTrainNumberRangePng(p),null);
+        const spec=marker(p,'Joban');assert.equal(spec.illustrationRole,'joban-2701-live-fleet-reference-not-actual',n);
+        assert.equal(spec.illustrationModel,expected);assert.equal(JSON.stringify(p),original);
+      }
+    }
+  }
+  assert.equal(count,737);
+  for(const n of '1032H 1185H 1082H 1180H 1051H 1188H'.split(' '))
+    assert.equal(marker(joban2701(n),'Joban').illustrationModel,'E231系0番台（常磐快速線・LED）',n);
+  assert.equal(marker(joban2701('1159M'),'Joban').illustrationModel,'E531系');
+  assert.equal(marker(joban2701('59M',{trainType:'odpt.TrainType:JR-East.LimitedExpress'}),'Joban').illustrationModel,'E657系');
+  assert.equal(marker(joban2701('629M',{sourceRailway:'odpt.Railway:JR-East.Joban',trainType:'odpt.TrainType:JR-East.Local',
+    stationId:'Tsuchiura',sourceFromStation:'odpt.Station:JR-East.Joban.Tsuchiura'}),'Joban').illustrationModel,'E531系');
+});
+test('常磐线2701拒绝不明来源、异线、伪造位置、错车种、临时特急及实际车型冲突',()=>{
+  const api=root.TrainNumberPngRanges,p=joban2701('1032H');
+  for(const extra of [{trainId:''},{trainId:'Joban_1032H'},{serviceDate:'2026-12-20'},{serviceDate:'2027-03-13'},{serviceDate:'2027-02-30'},
+    {calendarType:'unknown'},{railDirection:'Outbound'},{trainOwner:'JR-Central'},{displayLineId:'JobanMain'},
+    {sourceRailway:'odpt.Railway:JR-East.JobanLocal'},{trainType:'odpt.TrainType:JR-East.Local'},
+    {positionSource:'supabase-train-run',estimated:true},{estimated:true},{realtimePositionRecordPresent:false},
+    {trainNumberKind:'entity_id_fallback'},{vehicleFormationId:'101'},{vehicleArtworkConflict:true},
+    {physicalCarEvidenceConflict:true},{vehicleResolvedUpstream:true},{vehicleResolution:{identityStatus:'EXACT'}},
+    {plannedVehicleCandidates:['E531系']},{vehiclePlan:{models:['E531系']}}])
+    assert.equal(api.matchJoban2701LiveFleetReference({...p,...extra}),null,JSON.stringify(extra));
+  assert.equal(api.matchJoban2701LiveFleetReference(joban2701('9041M',{trainType:'odpt.TrainType:JR-East.LimitedExpress'})),null);
+  assert.equal(api.matchJoban2701LiveFleetReference(joban2701('629M',{sourceRailway:'odpt.Railway:JR-East.Joban',trainType:'odpt.TrainType:JR-East.Local',
+    stationId:'Matsudo',sourceFromStation:'odpt.Station:JR-East.Joban.Matsudo'})),null);
+  assert.equal(api.matchJoban2701LiveFleetReference(joban2701('1032H',{sourceRailway:'odpt.Railway:JR-East.Joban'})),null);
+  assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');
+  const oldTitle=ctx._trainMarkerTitle;ctx._trainMarkerTitle=()=> '1032H | 快速';
+  try{
+    for(const [lang,pattern] of [['zh-CN',/实际车型及编组未确认/],['ja',/実車種及び編成未確認/],['en',/actual model and formation unconfirmed/],['ko',/실제 차종 및 편성 미확인/]]){
+      root.currentLang=lang;
+      assert.match(ctx._trainMarkerAccessibleDescription(p,'Joban',marker(p,'Joban')),pattern);
+    }
+  }finally{ctx._trainMarkerTitle=oldTitle;delete root.currentLang;}
+});

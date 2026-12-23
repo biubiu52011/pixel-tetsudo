@@ -6806,6 +6806,107 @@
       status:live?"UNCONFIRMED_LIVE_FLEET_REFERENCE":"UNCONFIRMED_SCHEDULED_FLEET_REFERENCE"};
   }
 
+  // JR 东日本 2701 642u1/u2/d1/d2：快速H、中距离普通M、特别快速M；
+  // 240u1/u2/d1/d2：定期ひたち/ときわ及土浦端点北段普通。仅常规日历列，特殊时变/临时车不猜测。
+  // 737 条日历方向车次记录；不延长2611授权，不确认实车、不制造位置。
+  var joban2701FleetNumbers=Object.freeze({
+    weekday_Inbound:Object.freeze({
+      H:Object.freeze("430H 450H 532H 580H 570H 530H 682H 650H 634H 632H 686H 656H 780H 752H 770H 788H 730H 754H 782H 750H 884H 832H 886H 880H 988H 934H 950H 1084H 1032H 1082H 1180H 1188H 1186H 1284H 1232H 1250H 1380H 1388H 1382H 1484H 1432H 1486H 1580H 1588H 1584H 1650H 1642H 1632H 1660H 1680H 1788H 1784H 1886H 1850H 1840H 1890H 1832H 1842H 1982H 1988H 1984H 1986H 1950H 2094H 2080H 2032H 2142H 2182H 2250H 2290H 2388H 2386H 2394H 2380H 2384H 2382H 2490H 2450H".split(" ")),
+      M:Object.freeze("1120M 2322M 1124M 326M 1128M 330M 1132M 334M 1136M 338M 1140M 2342M 1144M 1146M 1148M 1152M 1154M 358M 1160M 1162M 1164M 1166M 1168M 1170M 1172M 1174M 1176M 1178M 1180M 1182M 1184M 1186M 1188M 1190M 1192M 2394M 1196M 398M 1220M 422M 1224M 426M 1228M 430M 1232M 434M 1236M 2438M 1240M 1242M 2444M 1246M 448M 1250M 1252M 454M 2456M 458M 460M 462M".split(" ")),
+      Special:Object.freeze("3150M 3156M".split(" ")),
+      Express:Object.freeze("52M 54M 56M 2M 58M 4M 60M 6M 62M 8M 64M 10M 66M 12M 68M 14M 70M 16M 72M 18M 74M 20M 76M 22M 78M 24M 80M 26M 82M 28M 84M 30M 86M".split(" ")),
+      Boundary:Object.freeze("622M 624M 626M 628M 630M 632M 634M 636M 638M 640M 642M 644M 646M 648M".split(" "))
+    }),
+    holiday_Inbound:Object.freeze({
+      H:Object.freeze("430H 450H 532H 580H 570H 530H 682H 650H 634H 632H 686H 780H 752H 770H 788H 730H 754H 782H 850H 884H 832H 886H 880H 988H 970H 934H 982H 950H 1032H 1080H 1030H 1188H 1170H 1186H 1232H 1280H 1250H 1388H 1370H 1330H 1432H 1480H 1486H 1588H 1570H 1650H 1632H 1680H 1660H 1730H 1788H 1762H 1750H 1886H 1832H 1890H 1860H 1970H 1930H 1962H 1986H 2050H 2090H 2080H 2032H 2160H 2162H 2250H 2270H 2330H 2386H 2390H 2380H 2366H 2362H 2470H 2450H".split(" ")),
+      M:Object.freeze("1120M 2322M 1124M 326M 330M 1134M 336M 1138M 1140M 1142M 1144M 1146M 1148M 1152M 1154M 358M 1160M 1162M 1164M 1166M 1168M 1170M 1172M 1174M 1176M 1178M 1180M 1182M 1184M 1186M 1188M 1190M 1192M 2394M 1196M 398M 1220M 422M 1224M 426M 1228M 430M 1232M 434M 1236M 2438M 1240M 1242M 2444M 1246M 448M 1250M 1252M 454M 2456M 458M 460M 462M".split(" ")),
+      Special:Object.freeze("3150M 3156M".split(" ")),
+      Express:Object.freeze("52M 54M 56M 2M 58M 4M 60M 6M 62M 8M 64M 10M 66M 12M 68M 14M 70M 16M 72M 18M 74M 20M 76M 22M 78M 24M 80M 26M 82M 28M 84M 30M 86M".split(" ")),
+      Boundary:Object.freeze("620M 622M 624M 626M 628M 630M 632M 634M 636M 638M 640M 642M 644M 646M 648M".split(" "))
+    }),
+    weekday_Outbound:Object.freeze({
+      H:Object.freeze("433H 471H 531H 551H 635H 533H 681H 671H 631H 683H 751H 735H 733H 787H 881H 889H 883H 851H 985H 933H 987H 981H 1089H 1035H 1051H 1185H 1133H 1183H 1281H 1289H 1287H 1385H 1333H 1351H 1481H 1489H 1483H 1585H 1533H 1587H 1681H 1689H 1685H 1751H 1791H 1733H 1743H 1881H 1889H 1861H 1885H 1887H 1893H 1951H 1941H 1995H 1933H 1991H 2043H 2083H 2085H 2089H 2151H 2187H 2195H 2233H 2281H 2243H 2383H 2391H 2351H 2389H 2487H 2495H 2481H 2485H".split(" ")),
+      M:Object.freeze("321M 323M 325M 327M 1129M 331M 333M 1135M 2337M 339M 2341M 343M 2345M 1147M 1149M 1151M 1153M 1155M 1157M 1159M 1161M 1163M 1165M 1167M 1169M 1171M 1173M 1175M 1177M 1179M 383M 1185M 1187M 391M 1193M 1195M 1197M 1199M 421M 1223M 2425M 1227M 429M 1231M 2433M 1235M 2437M 1239M 441M 1243M 445M 1247M 449M 1251M 1253M 2455M 1257M 1259M 2461M".split(" ")),
+      Special:Object.freeze("3181M 3189M".split(" ")),
+      Express:Object.freeze("1M 51M 3M 53M 5M 55M 7M 57M 9M 59M 11M 61M 13M 63M 15M 65M 17M 67M 19M 69M 21M 71M 23M 73M 25M 75M 27M 77M 29M 79M 81M 83M 85M".split(" ")),
+      Boundary:Object.freeze("621M 623M 625M 627M 629M 631M 633M 635M 637M 639M 641M 643M 645M".split(" "))
+    }),
+    holiday_Outbound:Object.freeze({
+      H:Object.freeze("433H 471H 531H 551H 533H 681H 671H 631H 683H 751H 735H 733H 787H 881H 889H 871H 831H 883H 851H 985H 933H 987H 981H 989H 1071H 1035H 1083H 1051H 1133H 1181H 1131H 1289H 1271H 1287H 1333H 1381H 1351H 1489H 1471H 1431H 1533H 1581H 1587H 1689H 1671H 1651H 1733H 1791H 1761H 1781H 1831H 1893H 1863H 1889H 1987H 1951H 1991H 1933H 2071H 2061H 2063H 2031H 2151H 2187H 2191H 2233H 2281H 2261H 2363H 2371H 2351H 2331H 2487H 2491H 2481H 2467H".split(" ")),
+      M:Object.freeze("321M 323M 325M 327M 1129M 331M 333M 1135M 2337M 339M 343M 1145M 1147M 1149M 1151M 1153M 1155M 1157M 1159M 1161M 1163M 1165M 1167M 1169M 1171M 1173M 1175M 1177M 1179M 383M 1185M 1187M 391M 1193M 1195M 1197M 1199M 421M 1223M 2425M 1227M 429M 1231M 2433M 1235M 2437M 1239M 441M 1243M 445M 1247M 449M 1251M 1253M 2455M 1257M 1259M 2461M".split(" ")),
+      Special:Object.freeze("3181M 3189M".split(" ")),
+      Express:Object.freeze("1M 51M 3M 53M 5M 55M 7M 57M 9M 59M 11M 61M 13M 63M 15M 65M 17M 67M 19M 69M 21M 71M 23M 73M 25M 75M 27M 77M 29M 79M 81M 83M 85M".split(" ")),
+      Boundary:Object.freeze("621M 623M 625M 627M 629M 631M 633M 635M 637M 639M 641M 643M 645M".split(" "))
+    })
+  });
+  function matchJoban2701LiveFleetReference(p) {
+    if (!p) return null;
+    var line = p.positionLineId;
+    var rail = String(p.sourceRailway||"");
+    if (line!=="Joban" ||
+        String(p.displayLineId || line)!==line || !["odpt.Railway:JR-East.JobanRapid","odpt.Railway:JR-East.Joban"].includes(rail) ||
+        [p.trainOperator,p.operator,p.trainOwner,p.assignmentOperator].some(function(op){
+          return op && !["JR-East","odpt.Operator:JR-East","odpt.TrainOwner:JR-East"].includes(op);
+        }) ||
+        /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||"")) ||
+        p.vehicleIdentityStatus==="EXACT" || p.vehicleResolvedUpstream===true ||
+        p.vehicleResolvedFromRealtime===true || p.actualVehicleConfirmed===true ||
+        p.vehicleFormationId || p.vehicleFormationConflict || p.vehicleArtworkConflict ||
+        p.physicalCarEvidenceConflict || p.realtimeVehicleType || p.realtimeDerivedVehicleType ||
+        p.vehicleType || p.vehicleIconPath ||
+        (Array.isArray(p.vehicleFormationCandidates) && p.vehicleFormationCandidates.length) ||
+        (p.vehicleResolution && (p.vehicleResolution.identityStatus==="EXACT" ||
+          p.vehicleResolution.physicalCarEvidenceConflict===true)) ||
+        (p.vehicleResolutionLineId && p.vehicleResolutionLineId!==line) ||
+        (p.vehiclePlan && (p.vehiclePlan.confirmed===true || p.vehiclePlan.status==="PLANNED_MODEL")) ||
+        !/^odpt\.TrainType:JR-East\.(?:Local|Rapid|SpecialRapid|LimitedExpress)$/.test(String(p.trainType||"")))
+      return null;
+    var number=String(p.trainNumber||""), date=String(p.serviceDate||"");
+    var parsedDay=new Date(date+"T12:00:00Z");
+    var dir=String(p.railDirection||"").split(/[.:]/).pop(), cal=sourceCalendar(p);
+    var type=String(p.trainType||"").split(".").pop();
+    if (!/^[1-9][0-9]{0,3}[HM]$/.test(number) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(parsedDay.getTime()) ||
+        parsedDay.toISOString().slice(0,10)!==date || date<"2026-12-21" || date>="2027-03-13" ||
+        !cal || !["Inbound","Outbound"].includes(dir) ||
+        (parseInt(number,10)%2===0)!==(dir==="Inbound") ||
+        p.estimated!==false || p.positionSource!=="realtime-api" ||
+        p.realtimePositionRecordPresent===false || p.handoverEvidenceOnly===true ||
+        p.trainId!=="odpt.Train:"+rail.slice("odpt.Railway:".length)+"."+number) return null;
+    var roster=joban2701FleetNumbers[cal+"_"+dir];
+    var model="",filename="",scope="";
+    if (type==="Rapid" && rail==="odpt.Railway:JR-East.JobanRapid" && roster.H.includes(number)) {
+      model="E231系0番台（常磐快速線・LED）";filename="JR東日本_E231系_0番台_常磐快速線.png";scope="rapid-h";
+    } else if ((["Local","Rapid"].includes(type)&&roster.M.includes(number)) ||
+        (type==="SpecialRapid"&&roster.Special.includes(number))) {
+      // ODPT 的快速线 M 车种可标记 Rapid；公布时刻表普通对应 E531，不是 H 通勤车。
+      model="E531系";filename="JR東日本_E531系.png";scope="middle-distance";
+    } else if (type==="Local" && rail==="odpt.Railway:JR-East.Joban" &&
+        roster.Boundary.includes(number) && p.stationId==="Tsuchiura" &&
+        [p.sourceFromStation,p.sourceToStation].some(function(st){
+          return String(st||"")==="odpt.Station:JR-East.Joban.Tsuchiura";
+        })) {
+      // 土浦起讫的北段普通仅在真实土浦端点可用，不能将其投到快速线南侧。
+      model="E531系";filename="JR東日本_E531系.png";scope="tsuchiura-boundary";
+    } else if (type==="LimitedExpress" && roster.Express.includes(number)) {
+      model="E657系";filename="JR東日本_E657系.png";scope="regular-hitachi-tokiwa";
+    } else return null;
+    // 已有候选若与独立车队证据冲突，继续保持中性标记。
+    var compatible=model==="E531系"?["E531系"]:model==="E657系"?["E657系","E657系（ひたち・ときわ）"]:
+      ["E231系0番台","E231系0番台（常磐快速線・LED）"];
+    var labels=[].concat(p.plannedVehicleCandidates||[],p.vehiclePlan&&p.vehiclePlan.models||[]);
+    if (p.canonicalPlannedVehicleReference && p.canonicalPlannedVehicleReference.model)
+      labels.push(p.canonicalPlannedVehicleReference.model);
+    if (labels.some(function(label){return !compatible.includes(label);})) return null;
+    var png="../images/列车/JR東日本/"+filename, gallery=root.VehicleGaragePngMap;
+    if (!gallery || typeof gallery.matchModelPath!=="function" || !gallery.matchModelPath(model,png,line)) return null;
+    return {lineId:line,trainNumber:number,serviceDate:date,calendar:cal,
+      numberSource:"odpt-live-jreast-train-id",numberScope:"2701-joban-"+scope,
+      referenceOnly:true,authorizesIllustration:true,authorizesPNG:false,
+      actualVehicleConfirmed:false,model:null,formationId:null,
+      illustrationModel:model,illustrationPng:png,status:"UNCONFIRMED_LIVE_FLEET_REFERENCE"};
+  }
+
   // Exact JR segment ↔ Metro service pairs from the December published
   // timetable, joined to dated, third-party operation reports. The report
   // describes a working, NOT a physical observation of every later train.
@@ -7054,6 +7155,8 @@
     matchChuoRapidLiveReference:matchChuoRapidLiveReference,
     matchOmeItsukaichiFleetReference:matchOmeItsukaichiFleetReference,
     matchYokohamaFleetReference:matchYokohamaFleetReference,
+    matchJoban2701LiveFleetReference:matchJoban2701LiveFleetReference,
+    joban2701FleetNumbers:joban2701FleetNumbers,
     yokohama2701FleetNumbers:yokohama2701FleetNumbers,
     matchChuoSobuLocalBCLiveNumber:matchChuoSobuLocalBCLiveNumber,
     matchChuoSobuLocalThroughLiveReference:matchChuoSobuLocalThroughLiveReference,

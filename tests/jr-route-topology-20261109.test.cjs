@@ -301,3 +301,46 @@ test('横滨线直通只沿东神奈川南向接入根岸线；八王子异名�
  assert.equal(x.station,'Hachioji');assert.equal(x.toStation,'Keio-Hachioji');
  assert.equal(x.walking,true);assert.equal(x.walkingDuration,7);assert.equal(x.through,false);
 });
+
+test('常磐快速混合服务图19站18区间和东京、上野、品川、土浦换乘双向一致',()=>{
+ const l=lines.Joban;
+ assert.deepEqual(l.stations,'Shinagawa Shimbashi Tokyo Ueno Nippori Mikawashima Minami-Senju Kita-Senju Matsudo Kashiwa Abiko Tennodai Toride Fujishiro Ryugasaki Ushiku Hitachino-Ushiku Arakawaoki Tsuchiura'.split(' '));
+ l.stations.forEach((st,i)=>{assert.equal(data.lineStationOrder.Joban[st],i);assert.ok(data.stationLines[st].includes('Joban'));});
+ assert.equal(l.durations.length,18);assert.equal(l.durationTotalMin,88);
+ assert.equal(l.durations.reduce((a,b)=>a+b,0),88);
+ const window={UNIFIED_LINES:lines,STATION_COORDS:data.stations,currentLang:'ja',TrainsActiveSystemLineIds:[],
+  RailwayDB:{getAllLines:()=>lines,resolveLineName:id=>lines[id]?.nameJa||id},
+  LinePresentationService:{getMapBranchIds:()=>[],isIndependentLine:()=>false}};
+ const ctx=vm.createContext({window});
+ vm.runInContext(fs.readFileSync('js/trains-data.js','utf8'),ctx);
+ const map=id=>vm.runInContext('_getTransferMap('+JSON.stringify(id)+')',ctx);
+ const cases=[['Tokyo','Keiyo'],['Shinagawa','Keikyu'],['Shinagawa','TokaidoShinkansen'],['Tokyo','TokaidoShinkansen'],['Tsuchiura','JobanMain']];
+ for(const st of ['Tokyo','Ueno'])for(const id of ['TohokuShinkansen','JoetsuShinkansen','HokurikuShinkansen','YamagataShinkansen','AkitaShinkansen'])cases.push([st,id]);
+ for(const [st,id] of cases){
+  for(const [a,b] of [['Joban',id],[id,'Joban']]){
+   const t=lines[a].transferStations.find(t=>t.station===st&&t.lineId===b);
+   assert.equal(t?.type,'in',a+' '+st+' '+b);
+  }
+ }
+ const m=map('Joban');
+ for(const [st,id] of [['Tokyo','Keiyo'],['Shinagawa','Keikyu'],['Tsuchiura','JobanMain']]){
+  const found=m[st].find(t=>t.lineId===id);assert.equal(found?.type,'in',st+' '+id);
+  assert.ok(!found.through);
+ }
+ // Kita-Senju Chiyoda platform provides the Joban local service; don't duplicate badge or track.
+ assert.deepEqual(Array.from(m['Kita-Senju'],t=>t.lineId).sort(),['Chiyoda','Hibiya','TobuSkytree','TsukubaExpress'].sort());
+ assert.ok(m.Abiko.some(t=>t.lineId==='NaritaAbikoBranch'&&t.through));
+});
+test('我孫子成田支线直通只能连接柏方向，天王台方向需普通换乘',()=>{
+ const subset={Joban:lines.Joban,NaritaAbikoBranch:lines.NaritaAbikoBranch};
+ const window={UNIFIED_LINES:subset,STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,
+   RailwayDB:{getAllLines:()=>subset,getData:()=>data,getLine:id=>subset[id],getLineDurations:id=>subset[id]?.durations||[]},
+   RuntimeConfig:{TRUNK_MAIN_LINE_IDS:[]}};
+ const ctx=vm.createContext({window,console});
+ for(const file of ['js/running-chain-resolver.js','js/route-search.js'])vm.runInContext(fs.readFileSync(file,'utf8'),ctx);
+ for(const [from,to,through] of [['Kashiwa','Higashi-Abiko',true],['Higashi-Abiko','Kashiwa',true],['Tennodai','Higashi-Abiko',false],['Higashi-Abiko','Tennodai',false]]){
+  const route=window.RouteSearch.findRoute(from,to,'combo');assert.ok(route,from+'→'+to);
+  const t=route.routeSegments.find(s=>s.type==='transfer');assert.equal(t?.station,'Abiko');
+  assert.equal(t.through,through,from+'→'+to);
+ }
+});

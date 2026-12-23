@@ -21194,7 +21194,7 @@
       "region": "Chiba Area",
       "type": "straight",
       "image": "../images/鉄道/JR東日本/常磐線快速.png",
-      "durationTotalMin": 62,
+      "durationTotalMin": 88,
       "branchOf": null,
       "stations": [
         "Shinagawa",
@@ -21218,24 +21218,24 @@
         "Tsuchiura"
       ],
       "durations": [
+        6,
+        3,
+        6,
         4,
+        3,
+        3,
         2,
-        7,
-        3,
-        2,
-        2,
-        3,
-        4,
-        3,
-        3,
-        4,
-        3,
-        3,
-        3,
-        4,
+        9,
+        9,
         5,
         3,
-        4
+        3,
+        5,
+        4,
+        5,
+        8,
+        3,
+        7
       ],
       "throughServices": [
         "NaritaAbikoBranch",
@@ -21263,8 +21263,10 @@
         {
           "station": "Shinagawa",
           "lineId": "Keikyu",
-          "type": "out",
-          "note": "京急品川，徒歩約3分"
+          "type": "in",
+          "note": "連絡改札",
+          "evidenceUrl": "https://keikyufaq.fastcloud.jp/fa/keikyucall/web/knowledge775.html",
+          "withinStation": true
         },
         {
           "station": "Shinagawa",
@@ -21347,8 +21349,10 @@
         {
           "station": "Tokyo",
           "lineId": "Keiyo",
-          "type": "out",
-          "note": "地下深層，徒歩約10分"
+          "type": "in",
+          "note": "駅構内・徒歩約10〜15分",
+          "evidenceUrl": "https://media.jreast.co.jp/articles/905",
+          "withinStation": true
         },
         {
           "station": "Tokyo",
@@ -21560,6 +21564,97 @@
           "toStation": "Kantetsu-Sanuki",
           "walkMinutesApprox": 3,
           "walkingEvidenceUrl": "https://www.navitime.co.jp/transfer/searchlist?defaultCondition=0&dnvStationCode=00009751&orvStationCode=00002770"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "TohokuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "JoetsuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "HokurikuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "YamagataShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "AkitaShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "TohokuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "JoetsuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "HokurikuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "YamagataShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "AkitaShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "TokaidoShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Shinagawa",
+          "lineId": "TokaidoShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/788.html"
+        },
+        {
+          "station": "Tsuchiura",
+          "lineId": "JobanMain",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://timetables.jreast.co.jp/2701/timetable-v/240d1.html"
         }
       ],
       "nameZh": "常磐快速线",
@@ -21607,8 +21702,13 @@
             "Abiko"
           ],
           "evidence": {
-            "source": "JR East Tokyo-area passenger map: 常磐線快速・成田線 through service via Abiko",
+            "source": "JR East 2701 Joban Rapid / Narita Line timetable via Abiko: https://timetables.jreast.co.jp/2701/timetable-v/642d1.html",
             "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Abiko": [
+              "Kashiwa"
+            ]
           }
         },
         {
@@ -21706,7 +21806,9 @@
           "station": "Tokyo",
           "lineId": "Joban",
           "type": "in",
-          "note": ""
+          "note": "駅構内・徒歩約10〜15分",
+          "evidenceUrl": "https://media.jreast.co.jp/articles/905",
+          "withinStation": true
         },
         {
           "station": "Tokyo",
@@ -30959,7 +31061,9 @@
           "station": "Shinagawa",
           "lineId": "Joban",
           "type": "in",
-          "note": ""
+          "note": "連絡改札",
+          "evidenceUrl": "https://keikyufaq.fastcloud.jp/fa/keikyucall/web/knowledge775.html",
+          "withinStation": true
         },
         {
           "station": "Shinagawa",
@@ -45824,6 +45928,13 @@
           "toStation": "Kantetsu-Sanuki",
           "walkMinutesApprox": 3,
           "walkingEvidenceUrl": "https://www.navitime.co.jp/transfer/searchlist?defaultCondition=0&dnvStationCode=00009751&orvStationCode=00002770"
+        },
+        {
+          "station": "Tsuchiura",
+          "lineId": "Joban",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://timetables.jreast.co.jp/2701/timetable-v/240d1.html"
         }
       ],
       "nameZh": "常磐线",
@@ -45974,8 +46085,13 @@
             "Abiko"
           ],
           "evidence": {
-            "source": "JR East Tokyo-area passenger map: 常磐線快速・成田線 through service via Abiko",
+            "source": "JR East 2701 Joban Rapid / Narita Line timetable via Abiko: https://timetables.jreast.co.jp/2701/timetable-v/642d1.html",
             "confidence": "HIGH"
+          },
+          "approachStations": {
+            "Abiko": [
+              "Higashi-Abiko"
+            ]
           }
         }
       ]
@@ -46952,7 +47068,8 @@
           "station": "Tokyo",
           "lineId": "Joban",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
         },
         {
           "station": "Tokyo",
@@ -47012,7 +47129,8 @@
           "station": "Ueno",
           "lineId": "Joban",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
         },
         {
           "station": "Ueno",
@@ -47429,6 +47547,20 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "Joban",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "Joban",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
         }
       ],
       "nameZh": "上越新干线",
@@ -47560,6 +47692,20 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "Joban",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "Joban",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
         }
       ],
       "nameZh": "北陆新干线",
@@ -47731,6 +47877,20 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "Joban",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "Joban",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
         }
       ],
       "nameZh": "山形新干线",
@@ -47834,6 +47994,20 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "Joban",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "Joban",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
         }
       ],
       "nameZh": "秋田新干线",
@@ -47949,7 +48123,8 @@
           "station": "Tokyo",
           "lineId": "Joban",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
         },
         {
           "station": "Tokyo",
@@ -48015,7 +48190,8 @@
           "station": "Shinagawa",
           "lineId": "Joban",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/788.html"
         },
         {
           "station": "Shinagawa",

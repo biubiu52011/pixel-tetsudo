@@ -5,6 +5,12 @@
 # Pixel Tetsudo 工程进度
 
 
+## 2026-12-23 — 常磐线快速/中距离灰点、站序与换乘联审
+
+- 11:10 JST 线上19站、22个实时标记，9张车图、13个灰点。[JR 2701 常磐线快速平日上行](https://timetables.jreast.co.jp/2701/timetable-v/642u1.html)及休日/下行、[常磐线 240 平日上行](https://timetables.jreast.co.jp/2701/timetable-v/240u1.html)及同组四表，共737条定期日历方向记录。E231-0 H 快速、E531 M 中距离普通/快速/特别快速、E657 ひたち/ときわ定期特急分别核验图库；北侧端点 M 需土浦实时位置及端点证据。实际车组未确认，四语保留；新规则仅授权真实实时来源，临时车、估算、冲突及旧日期拒绝，不改变旧2611规则及SQL/Edge。
+- 复核品川—土浦19站及索引，按官方 [1171M](https://timetables.jreast.co.jp/2701/train/075/077131.html) 计算18区间共88分钟参考，非全部车型/实际运行时间。纠正东京京叶线[站内长距离换乘](https://media.jreast.co.jp/articles/905)，补东京/上野东北系新干线、东京/品川东海道新干线及品川京急[联络改札](https://www.jreast.co.jp/estation/stations/788.html)；土浦补 JobanMain 普通换乘，并保留取手。仅允许我孙子成田支线往柏方向直通（而非天王台）；北千住继续遵守千代田⇔常磐缓行的既有旅客显示规范。未迁移车站ID或调整坐标。
+- 原图三枚 Git blob 哈希实证一致。PNG/站序/拓扑162项本地回归通过；两份生成数据和 db-loader/七页缓存指纹同步。完整仓库CI及部署后回读待确认。
+
 ## 2026-12-23 — 横滨线灰点、站序、换乘与直通联审
 
 - 06:18 JST 线上实际20站，16/16 灰点；JR 东日本 2701 官方 [平日下行](https://timetables.jreast.co.jp/2701/timetable-v/608d1.html)、[平日上行](https://timetables.jreast.co.jp/2701/timetable-v/608u1.html)、[休日下行](https://timetables.jreast.co.jp/2701/timetable-v/608d2.html)、[休日上行](https://timetables.jreast.co.jp/2701/timetable-v/608u2.html) 核对定期普通/快速共622条（164/161/149/148），全部16车次在名单内。按 [JR车型资料](https://media.jreast.co.jp/articles/4978) 使用已批准 E233-6000 PNG，仅授权代表图而非实际车型/编组确认；旧2611授权不扩大，来源冲突、错日期/车种/方向及不明身份仍中性；四语保留既有时刻推定/未核验的标签。

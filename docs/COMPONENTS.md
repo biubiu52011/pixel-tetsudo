@@ -272,3 +272,5 @@ Edge、Pages、浏览器或设备状态。
 合羽桥道具街线型地图续审采用同一 TopoJSON 道路快照中38段连续中心线；`tests/tourism-geometry.test.cjs` 验证两端、长度、代表点和 MapLibre/Leaflet 同一 LineString 自动范围。四语内容及图集来源不变。
 
 源觉寺专项复用景点正文、四语指南、地图代表点与图集署名；`tests/tourism-spot-tips.test.cjs` 核验寺院与文化财信息、开放范围、CC0 图片与旧图非发布归档，不添加模板。
+
+常磐线（2026-12-23）：`matchJoban2701LiveFleetReference` 按 JR 官方 2701 的 642u1/u2/d1/d2 和 240u1/u2/d1/d2 定期车次表核验 737 条日历/方向记录。仅适用于 2026-12-21 至 2027-03-12 真实 JR ODPT 观察位置；H 快速 E231-0、M 普通/快速及特别快速 E531、定期ひたち/ときわ E657。240 土浦北侧独立车次必须有真实土浦端点证据才能在 Joban 图中显示参考图。实际车辆或编组未确认，保留四语说明；不扩大旧 2611 精确授权，不授权新 SQL 推定、不改变定位、SQL 或 Edge。Canonical Joban 19站、18参考区间（1171M 品川—土浦88分钟）；东京京叶站内步行，品川京急连络改札，东京/上野及品川补新干线、土浦 JobanMain 普通换乘；我孙子成田支线直通仅限柏—东我孙子进路，天王台为普通换乘。北千住千代田线换乘继续覆盖常磐缓行的服务关系，不重复显示；不因 JobanMain 重叠区间新增虚假服务边界。回归：`tests/train-number-png-runtime.test.cjs`、`tests/jr-route-topology-20261109.test.cjs`。

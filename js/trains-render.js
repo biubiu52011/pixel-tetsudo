@@ -2064,7 +2064,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     if (spec.illustrationRole==="ome-itsukaichi-live-fleet-reference-not-actual" ||
         spec.illustrationRole==="ome-itsukaichi-scheduled-fleet-reference-not-actual" ||
         spec.illustrationRole==="yokohama-live-fleet-reference-not-actual" ||
-        spec.illustrationRole==="yokohama-scheduled-fleet-reference-not-actual") {
+        spec.illustrationRole==="yokohama-scheduled-fleet-reference-not-actual" ||
+        spec.illustrationRole==="joban-2701-live-fleet-reference-not-actual") {
       var omeModel=String(spec.illustrationModel||"");
       var omeEstimate=spec.illustrationRole==="ome-itsukaichi-scheduled-fleet-reference-not-actual" ||
         spec.illustrationRole==="yokohama-scheduled-fleet-reference-not-actual";

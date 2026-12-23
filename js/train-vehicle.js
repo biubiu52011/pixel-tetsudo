@@ -6199,6 +6199,21 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
         ?"yokohama-live-fleet-reference-not-actual":"yokohama-scheduled-fleet-reference-not-actual"} : null;
   }
 
+  // 常磐快速、中距离及定期特急：区分车队而不确认实际车型。
+  function lookupJoban2701LiveFleetIllustration(p) {
+    var ranges=window.TrainNumberPngRanges;
+    var ref=ranges && typeof ranges.matchJoban2701LiveFleetReference==="function"
+      ? ranges.matchJoban2701LiveFleetReference(p) : null;
+    if (!ref || ref.referenceOnly!==true || ref.authorizesIllustration!==true ||
+        ref.authorizesPNG!==false || ref.actualVehicleConfirmed!==false ||
+        ref.model!==null || ref.formationId!==null) return null;
+    var png=normalizeGalleryPngPath(ref.illustrationPng);
+    return png ? {kind:"vehicle",iconSrc:png,planned:true,illustrative:true,
+      representativeOnly:true,referenceOnly:true,actualVehicleConfirmed:false,
+      illustrationModel:ref.illustrationModel,
+      illustrationRole:"joban-2701-live-fleet-reference-not-actual"} : null;
+  }
+
   // Tobu Urban Park Line has a mixed fleet (60000 / 80000 / legacy sets).
   // Only an independent, dated SINGLE-model source may map a public A train
   // number to the actual series; the 2026-11-04 five-car roster cannot.
@@ -7384,6 +7399,10 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       lookupYokohamaFleetIllustration(p) : null;
     if (yokohamaIllustration) return artworkFailed === true
       ? {kind:"unresolved",iconSrc:""} : yokohamaIllustration;
+    var joban2701Illustration = !identityConfirmed ?
+      lookupJoban2701LiveFleetIllustration(p) : null;
+    if (joban2701Illustration) return artworkFailed === true
+      ? {kind:"unresolved",iconSrc:""} : joban2701Illustration;
     var chuoSobuIllustration = !identityConfirmed ?
       lookupChuoSobuLocalFleetIllustration(p) : null;
     if (chuoSobuIllustration) return artworkFailed === true
