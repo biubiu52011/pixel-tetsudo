@@ -6,7 +6,7 @@
       "interval": null,
       "cause": null,
       "detail": "現在、平常通り運行しております。",
-      "updatedAt": "2026-12-25T16:30:20.956Z",
+      "updatedAt": "2026-12-25T21:34:57.842Z",
       "sourceUrl": "https://chiba-monorail.co.jp/"
     },
     "ShonanMonorail": {
@@ -14,7 +14,7 @@
       "interval": null,
       "cause": null,
       "detail": "現在、平常通り運行しております。 お忘れ物のご案内",
-      "updatedAt": "2026-12-25T16:30:20.957Z",
+      "updatedAt": "2026-12-25T21:34:57.842Z",
       "sourceUrl": "https://www.shonan-monorail.co.jp/"
     }
   }
