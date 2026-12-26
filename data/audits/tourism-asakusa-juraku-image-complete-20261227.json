@@ -1,0 +1,449 @@
+{
+  "date": "2026-12-27",
+  "name": "浅草聚楽",
+  "previousAudit": "data/audits/tourism-asakusa-juraku-image-followup-20261222.json",
+  "baselineMenuMissing": 435,
+  "remainingMenuMissing": 433,
+  "imageIntake": {
+    "userDirective": "处理图片素材时不用纠结授权",
+    "independentPublicationRightsVerified": false,
+    "activeMappings": [
+      {
+        "name": "浅草聚楽",
+        "item": "100％ビーフダブルハンバーグ",
+        "index": 95,
+        "source": "merchant_listing_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://r.gnavi.co.jp/g095625/photo/",
+        "sourceUrl": "https://rimage.gnst.jp/rest/img/j4pkvknj0000/s_0n7a.jpg?t=1790681108",
+        "identity": "浅草聚楽のぐるなび掲載写真。単独でラベルなしだが、Retty掲載の同店旧版メニュー（100% BEEF、Wハンバーグ）のチーズ付きとソース付きの二枚、付け合わせ、鉄板、ソース皿、構図が一致。旧価格は採用しない。",
+        "author": "浅草聚楽掲載写真（撮影者未確認）",
+        "photoRole": "merchant_listing_dish_photo",
+        "identityEvidence": {
+          "sourcePage": "https://retty.me/area/PRE13/ARE9/SUB902/100000098357/menu/",
+          "sourceUrl": "https://ximg.retty.me/resize/s1200x1200/q90/das/-/retty/img_repo/2l/01/34247790.jpg",
+          "evidenceSha256": "f054fe1851ecb83d77217b2dae24c4affcbd8007b7558cf553a2a66c5be22599",
+          "label": "100% BEEF / Wハンバーグ（チーズハンバーグ＆選べるソースハンバーグ）",
+          "role": "menu_identity_only_not_published"
+        },
+        "img": "../images/料理/浅草聚楽_95_100％ビーフダブルハンバーグ.jpg",
+        "originalFormat": "JPEG",
+        "originalDimensions": [
+          800,
+          607
+        ],
+        "dimensions": [
+          800,
+          607
+        ],
+        "transformation": "CDN JPEG 原字节保留，无裁切、无编辑",
+        "originalSha256": "ab39eca20e68e61a139ad834eb6aa88238ad2620fb491060a9953bdb9a13ef8c",
+        "sha256": "ab39eca20e68e61a139ad834eb6aa88238ad2620fb491060a9953bdb9a13ef8c",
+        "byteLength": 66862,
+        "blobSha": "4af6f97bfd7f7c8c8712d2f81b512de863e9d05f",
+        "before": {
+          "item": "100％ビーフダブルハンバーグ",
+          "price": "1,738円（税込）",
+          "sourceType": "official",
+          "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+          "verifiedAt": "2026-12-22"
+        },
+        "after": {
+          "item": "100％ビーフダブルハンバーグ",
+          "price": "1,738円（税込）",
+          "sourceType": "official",
+          "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+          "verifiedAt": "2026-12-22",
+          "img": "../images/料理/浅草聚楽_95_100％ビーフダブルハンバーグ.jpg",
+          "imageSource": "浅草聚楽 楽天ぐるなび掲載写真; https://r.gnavi.co.jp/g095625/photo/"
+        }
+      },
+      {
+        "name": "浅草聚楽",
+        "item": "うな重セット",
+        "index": 96,
+        "source": "merchant_listing_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://r.gnavi.co.jp/g095625/kodawari/",
+        "sourceUrl": "https://rimage.gnst.jp/rest/img/j4pkvknj0000/s_0n5f.jpg?t=1790681108",
+        "identity": "浅草聚楽ぐるなび掲載の「ふっくらと焼き上げた『うな重』」。写真に汁物・小鉢等を確認、現行公式メニューのうな重セットの主菜に対応。セット付属品の現行内容を保証しない。",
+        "author": "浅草聚楽掲載写真（撮影者未確認）",
+        "photoRole": "merchant_listing_dish_photo",
+        "identityEvidence": {
+          "sourcePage": "https://juraku-asakusa.owst.jp/foods",
+          "label": "うな重セット",
+          "role": "current_official_menu_name_and_price",
+          "historicalMenuEvidence": "https://hamburg-prince.seesaa.net/article/2019-09-16.html"
+        },
+        "img": "../images/料理/浅草聚楽_96_うな重セット.jpg",
+        "originalFormat": "JPEG",
+        "originalDimensions": [
+          800,
+          800
+        ],
+        "dimensions": [
+          800,
+          800
+        ],
+        "transformation": "CDN JPEG 原字节保留，无裁切、无编辑",
+        "originalSha256": "37b7330f5781b2c14a9c14a87221640c6568f871f0b72af0270780cc30b38b9a",
+        "sha256": "37b7330f5781b2c14a9c14a87221640c6568f871f0b72af0270780cc30b38b9a",
+        "byteLength": 123267,
+        "blobSha": "b5e85dd8b2d98c662b170d82088d7e8562572618",
+        "before": {
+          "item": "うな重セット",
+          "price": "3,850円（税込）",
+          "sourceType": "official",
+          "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+          "verifiedAt": "2026-12-22"
+        },
+        "after": {
+          "item": "うな重セット",
+          "price": "3,850円（税込）",
+          "sourceType": "official",
+          "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+          "verifiedAt": "2026-12-22",
+          "img": "../images/料理/浅草聚楽_96_うな重セット.jpg",
+          "imageSource": "浅草聚楽 楽天ぐるなび掲載写真; https://r.gnavi.co.jp/g095625/kodawari/"
+        }
+      }
+    ]
+  },
+  "unresolved": [],
+  "before": {
+    "name": "浅草聚楽",
+    "coord": [
+      35.712247261397955,
+      139.79391754621946
+    ],
+    "dist": "東京メトロ銀座線 浅草駅 徒歩8分／つくばエクスプレス 浅草駅 徒歩3分",
+    "desc": "新仲見世通りにある老舗ファミリーレストラン。運営会社の聚楽は1924年に神田で須田町食堂を開き、浅草聚楽は1937年に開業した。昔ながらの大衆洋食の雰囲気を受け継いでいる。\n\n洋食のオムライスやハンバーグ、海老フライから、和食のうな重・天ぷら、中華の五目あんかけ焼きそばまで幅広く用意する。名物「大人のお子様ランチ」はオムライス、ハンバーグ、海老フライ、ナポリタンを一皿で楽しめる。\n\n家族や友人との食事、浅草散策の合間の休憩に利用しやすい。全席禁煙で、子供向けメニューもある。",
+    "tags": [
+      "all",
+      "food",
+      "history"
+    ],
+    "image": "../images/観光地/浅草聚楽.jpg",
+    "hours": {
+      "ja": "11:00～20:00\n料理L.O.19:30／定休日なし",
+      "zh": "11:00–20:00\n餐点最后点单19:30／无固定休息日",
+      "en": "11:00–20:00\nFood last order 19:30; no regular closing days",
+      "ko": "11:00~20:00\n음식 마지막 주문 19:30 / 정기 휴무 없음"
+    },
+    "fee": "昼・夜予算 1,501～2,000円",
+    "name_i18n": {
+      "ja": "浅草聚楽",
+      "zh": "浅草聚乐",
+      "en": "Asakusa Juraku",
+      "ko": "아사쿠사 주라쿠"
+    },
+    "desc_i18n": {
+      "ja": "新仲見世通りにある老舗ファミリーレストラン。運営会社の聚楽は1924年に神田で須田町食堂を開き、浅草聚楽は1937年に開業した。昔ながらの大衆洋食の雰囲気を受け継いでいる。\n\n洋食のオムライスやハンバーグ、海老フライから、和食のうな重・天ぷら、中華の五目あんかけ焼きそばまで幅広く用意する。名物「大人のお子様ランチ」はオムライス、ハンバーグ、海老フライ、ナポリタンを一皿で楽しめる。\n\n家族や友人との食事、浅草散策の合間の休憩に利用しやすい。全席禁煙で、子供向けメニューもある。",
+      "zh": "位于新仲见世通的老字号家庭餐厅。运营公司聚乐于1924年在神田开设须田町食堂，浅草聚乐则于1937年开业，保留大众西式餐厅的传统氛围。\n\n菜单涵盖蛋包饭、汉堡排、炸虾等日式西餐，鳗鱼饭、天妇罗等和食，以及五目浇汁炒面等中华料理。招牌“大人的儿童套餐”将蛋包饭、汉堡排、炸虾和日式茄汁意面汇集在同一个餐盘。\n\n适合家庭、朋友聚餐或浅草观光途中休息。店内全席禁烟，也提供儿童菜单。",
+      "en": "A long-established family restaurant on Shin-Nakamise Street. Its parent company Juraku started with the Sudacho Shokudo in Kanda in 1924; the Asakusa restaurant itself opened in 1937. It preserves the atmosphere of traditional Japanese Western-style dining.\n\nThe menu ranges from omelette rice, hamburg steak and fried shrimp to Japanese eel and tempura dishes and Chinese-style noodles with mixed-ingredient sauce. The signature adult kids meal combines omelette rice, hamburg steak, fried shrimp and Napolitan spaghetti on one plate.\n\nSuitable for family meals, meeting friends or taking a break while exploring Asakusa. All seats are non-smoking, and a children’s menu is available.",
+      "ko": "신나카미세 거리에 있는 오래된 패밀리 레스토랑이다. 운영사 주라쿠는 1924년 간다에서 스다초 식당을 열었고, 아사쿠사 주라쿠는 1937년에 개업했다. 전통적인 일본식 대중 양식당의 분위기를 이어가고 있다.\n\n오므라이스, 햄버그 스테이크, 새우튀김 같은 양식부터 장어덮밥·덴푸라 등 일식과 오목 앙카케 야키소바 등 중식까지 제공한다. 대표 메뉴인 어른용 어린이 런치는 오므라이스, 햄버그, 새우튀김, 나폴리탄을 한 접시에 담는다.\n\n가족과 친구 식사, 아사쿠사 관광 도중 휴식에 적합하다. 전 좌석 금연이며 어린이 메뉴도 있다."
+    },
+    "hours_i18n": {
+      "ja": "11:00～20:00\n料理L.O.19:30／定休日なし",
+      "zh": "11:00–20:00\n餐点最后点单19:30／无固定休息日",
+      "en": "11:00–20:00\nFood last order 19:30; no regular closing days",
+      "ko": "11:00~20:00\n음식 마지막 주문 19:30 / 정기 휴무 없음"
+    },
+    "fee_i18n": {
+      "ja": "昼・夜予算 1,501～2,000円",
+      "zh": "午餐、晚餐人均 1,501–2,000日元",
+      "en": "Lunch/dinner average budget ¥1,501–2,000",
+      "ko": "점심·저녁 평균 예산 1,501~2,000엔"
+    },
+    "address": "東京都台東区浅草1-23-9",
+    "menu": [
+      {
+        "item": "オムライス",
+        "price": "1,408円（税込）",
+        "sourceType": "official",
+        "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+        "verifiedAt": "2026-12-22",
+        "img": "../images/料理/浅草聚楽_90_オムライス.jpg",
+        "imageSource": "浅草聚楽公式; https://juraku-asakusa.owst.jp/gallery"
+      },
+      {
+        "item": "オムハヤシ",
+        "price": "1,628円（税込）",
+        "sourceType": "official",
+        "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+        "verifiedAt": "2026-12-22",
+        "img": "../images/料理/浅草聚楽_93_オムハヤシ.jpg",
+        "imageSource": "Retty; Y．Maniwa; 2018-08; https://retty.me/area/PRE13/ARE9/SUB902/100000098357/34881772/"
+      },
+      {
+        "item": "100％ビーフダブルハンバーグ",
+        "price": "1,738円（税込）",
+        "sourceType": "official",
+        "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+        "verifiedAt": "2026-12-22"
+      },
+      {
+        "item": "海老フライ",
+        "price": "1,925円（税込）",
+        "sourceType": "official",
+        "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+        "verifiedAt": "2026-12-22",
+        "img": "../images/料理/浅草聚楽_94_海老フライ.jpg",
+        "imageSource": "Retty; Retty contributor (name not confirmed); 旧版店内メニュー掲載写真の部分切抜き; https://retty.me/area/PRE13/ARE9/SUB902/100000098357/menu/"
+      },
+      {
+        "item": "大人のお子様ランチ",
+        "price": "2,530円（税込）",
+        "sourceType": "official",
+        "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+        "verifiedAt": "2026-12-22",
+        "img": "../images/料理/浅草聚楽_91_大人のお子様ランチ.jpg",
+        "imageSource": "浅草聚楽公式; https://juraku-asakusa.owst.jp/gallery"
+      },
+      {
+        "item": "うな重セット",
+        "price": "3,850円（税込）",
+        "sourceType": "official",
+        "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+        "verifiedAt": "2026-12-22"
+      },
+      {
+        "item": "五目あんかけ焼きそば",
+        "price": "1,408円（税込）",
+        "sourceType": "official",
+        "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+        "verifiedAt": "2026-12-22",
+        "img": "../images/料理/浅草聚楽_92_五目あんかけ焼きそば.jpg",
+        "imageSource": "浅草聚楽公式; https://juraku-asakusa.owst.jp/gallery"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "オムライス",
+        "zh": "蛋包饭",
+        "en": "Omelette rice",
+        "ko": "오므라이스"
+      },
+      {
+        "ja": "オムハヤシ",
+        "zh": "蛋包林氏烩饭",
+        "en": "Omelette hayashi rice",
+        "ko": "오므하야시"
+      },
+      {
+        "ja": "100％ビーフダブルハンバーグ",
+        "zh": "100%牛肉双层汉堡排",
+        "en": "100% beef double hamburg steak",
+        "ko": "100% 비프 더블 햄버그"
+      },
+      {
+        "ja": "海老フライ",
+        "zh": "炸虾",
+        "en": "Fried shrimp",
+        "ko": "새우 튀김"
+      },
+      {
+        "ja": "大人のお子様ランチ",
+        "zh": "大人的儿童套餐",
+        "en": "Adult kids lunch",
+        "ko": "어른용 어린이 런치"
+      },
+      {
+        "ja": "うな重セット",
+        "zh": "鳗鱼饭套餐",
+        "en": "Grilled eel set",
+        "ko": "장어덮밥 세트"
+      },
+      {
+        "ja": "五目あんかけ焼きそば",
+        "zh": "五目浇汁炒面",
+        "en": "Mixed-ingredient yakisoba with thick sauce",
+        "ko": "오목 앙카케 야키소바"
+      }
+    ],
+    "recommendationReviewedAt": "2026-12-22",
+    "tourismType": "shop",
+    "visitNotes": [
+      {
+        "text": "お子様メニューは小学生以下が対象です。支払いはクレジットカード、交通系ICカード、PayPayなどに対応。",
+        "i18n": {
+          "ja": "お子様メニューは小学生以下が対象です。支払いはクレジットカード、交通系ICカード、PayPayなどに対応。",
+          "zh": "儿童菜单仅限小学生及以下。支持信用卡、交通IC卡、PayPay等支付方式。",
+          "en": "The children’s menu is for elementary-school-age children and younger. Credit cards, transit IC cards and PayPay are accepted.",
+          "ko": "어린이 메뉴는 초등학생 이하 대상이다. 신용카드, 교통계 IC 카드, PayPay 등을 이용할 수 있다."
+        }
+      }
+    ],
+    "imageSource": "Kentin, CC BY-SA 4.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Asakusa_juraku_store_2014.jpg; https://creativecommons.org/licenses/by-sa/4.0/; 2014 exterior, resized to 1280px long edge, JPEG recompressed and metadata stripped; CC BY-SA 4.0"
+  },
+  "after": {
+    "name": "浅草聚楽",
+    "coord": [
+      35.712247261397955,
+      139.79391754621946
+    ],
+    "dist": "東京メトロ銀座線 浅草駅 徒歩8分／つくばエクスプレス 浅草駅 徒歩3分",
+    "desc": "新仲見世通りにある老舗ファミリーレストラン。運営会社の聚楽は1924年に神田で須田町食堂を開き、浅草聚楽は1937年に開業した。昔ながらの大衆洋食の雰囲気を受け継いでいる。\n\n洋食のオムライスやハンバーグ、海老フライから、和食のうな重・天ぷら、中華の五目あんかけ焼きそばまで幅広く用意する。名物「大人のお子様ランチ」はオムライス、ハンバーグ、海老フライ、ナポリタンを一皿で楽しめる。\n\n家族や友人との食事、浅草散策の合間の休憩に利用しやすい。全席禁煙で、子供向けメニューもある。",
+    "tags": [
+      "all",
+      "food",
+      "history"
+    ],
+    "image": "../images/観光地/浅草聚楽.jpg",
+    "hours": {
+      "ja": "11:00～20:00\n料理L.O.19:30／定休日なし",
+      "zh": "11:00–20:00\n餐点最后点单19:30／无固定休息日",
+      "en": "11:00–20:00\nFood last order 19:30; no regular closing days",
+      "ko": "11:00~20:00\n음식 마지막 주문 19:30 / 정기 휴무 없음"
+    },
+    "fee": "昼・夜予算 1,501～2,000円",
+    "name_i18n": {
+      "ja": "浅草聚楽",
+      "zh": "浅草聚乐",
+      "en": "Asakusa Juraku",
+      "ko": "아사쿠사 주라쿠"
+    },
+    "desc_i18n": {
+      "ja": "新仲見世通りにある老舗ファミリーレストラン。運営会社の聚楽は1924年に神田で須田町食堂を開き、浅草聚楽は1937年に開業した。昔ながらの大衆洋食の雰囲気を受け継いでいる。\n\n洋食のオムライスやハンバーグ、海老フライから、和食のうな重・天ぷら、中華の五目あんかけ焼きそばまで幅広く用意する。名物「大人のお子様ランチ」はオムライス、ハンバーグ、海老フライ、ナポリタンを一皿で楽しめる。\n\n家族や友人との食事、浅草散策の合間の休憩に利用しやすい。全席禁煙で、子供向けメニューもある。",
+      "zh": "位于新仲见世通的老字号家庭餐厅。运营公司聚乐于1924年在神田开设须田町食堂，浅草聚乐则于1937年开业，保留大众西式餐厅的传统氛围。\n\n菜单涵盖蛋包饭、汉堡排、炸虾等日式西餐，鳗鱼饭、天妇罗等和食，以及五目浇汁炒面等中华料理。招牌“大人的儿童套餐”将蛋包饭、汉堡排、炸虾和日式茄汁意面汇集在同一个餐盘。\n\n适合家庭、朋友聚餐或浅草观光途中休息。店内全席禁烟，也提供儿童菜单。",
+      "en": "A long-established family restaurant on Shin-Nakamise Street. Its parent company Juraku started with the Sudacho Shokudo in Kanda in 1924; the Asakusa restaurant itself opened in 1937. It preserves the atmosphere of traditional Japanese Western-style dining.\n\nThe menu ranges from omelette rice, hamburg steak and fried shrimp to Japanese eel and tempura dishes and Chinese-style noodles with mixed-ingredient sauce. The signature adult kids meal combines omelette rice, hamburg steak, fried shrimp and Napolitan spaghetti on one plate.\n\nSuitable for family meals, meeting friends or taking a break while exploring Asakusa. All seats are non-smoking, and a children’s menu is available.",
+      "ko": "신나카미세 거리에 있는 오래된 패밀리 레스토랑이다. 운영사 주라쿠는 1924년 간다에서 스다초 식당을 열었고, 아사쿠사 주라쿠는 1937년에 개업했다. 전통적인 일본식 대중 양식당의 분위기를 이어가고 있다.\n\n오므라이스, 햄버그 스테이크, 새우튀김 같은 양식부터 장어덮밥·덴푸라 등 일식과 오목 앙카케 야키소바 등 중식까지 제공한다. 대표 메뉴인 어른용 어린이 런치는 오므라이스, 햄버그, 새우튀김, 나폴리탄을 한 접시에 담는다.\n\n가족과 친구 식사, 아사쿠사 관광 도중 휴식에 적합하다. 전 좌석 금연이며 어린이 메뉴도 있다."
+    },
+    "hours_i18n": {
+      "ja": "11:00～20:00\n料理L.O.19:30／定休日なし",
+      "zh": "11:00–20:00\n餐点最后点单19:30／无固定休息日",
+      "en": "11:00–20:00\nFood last order 19:30; no regular closing days",
+      "ko": "11:00~20:00\n음식 마지막 주문 19:30 / 정기 휴무 없음"
+    },
+    "fee_i18n": {
+      "ja": "昼・夜予算 1,501～2,000円",
+      "zh": "午餐、晚餐人均 1,501–2,000日元",
+      "en": "Lunch/dinner average budget ¥1,501–2,000",
+      "ko": "점심·저녁 평균 예산 1,501~2,000엔"
+    },
+    "address": "東京都台東区浅草1-23-9",
+    "menu": [
+      {
+        "item": "オムライス",
+        "price": "1,408円（税込）",
+        "sourceType": "official",
+        "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+        "verifiedAt": "2026-12-22",
+        "img": "../images/料理/浅草聚楽_90_オムライス.jpg",
+        "imageSource": "浅草聚楽公式; https://juraku-asakusa.owst.jp/gallery"
+      },
+      {
+        "item": "オムハヤシ",
+        "price": "1,628円（税込）",
+        "sourceType": "official",
+        "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+        "verifiedAt": "2026-12-22",
+        "img": "../images/料理/浅草聚楽_93_オムハヤシ.jpg",
+        "imageSource": "Retty; Y．Maniwa; 2018-08; https://retty.me/area/PRE13/ARE9/SUB902/100000098357/34881772/"
+      },
+      {
+        "item": "100％ビーフダブルハンバーグ",
+        "price": "1,738円（税込）",
+        "sourceType": "official",
+        "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+        "verifiedAt": "2026-12-22",
+        "img": "../images/料理/浅草聚楽_95_100％ビーフダブルハンバーグ.jpg",
+        "imageSource": "浅草聚楽 楽天ぐるなび掲載写真; https://r.gnavi.co.jp/g095625/photo/"
+      },
+      {
+        "item": "海老フライ",
+        "price": "1,925円（税込）",
+        "sourceType": "official",
+        "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+        "verifiedAt": "2026-12-22",
+        "img": "../images/料理/浅草聚楽_94_海老フライ.jpg",
+        "imageSource": "Retty; Retty contributor (name not confirmed); 旧版店内メニュー掲載写真の部分切抜き; https://retty.me/area/PRE13/ARE9/SUB902/100000098357/menu/"
+      },
+      {
+        "item": "大人のお子様ランチ",
+        "price": "2,530円（税込）",
+        "sourceType": "official",
+        "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+        "verifiedAt": "2026-12-22",
+        "img": "../images/料理/浅草聚楽_91_大人のお子様ランチ.jpg",
+        "imageSource": "浅草聚楽公式; https://juraku-asakusa.owst.jp/gallery"
+      },
+      {
+        "item": "うな重セット",
+        "price": "3,850円（税込）",
+        "sourceType": "official",
+        "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+        "verifiedAt": "2026-12-22",
+        "img": "../images/料理/浅草聚楽_96_うな重セット.jpg",
+        "imageSource": "浅草聚楽 楽天ぐるなび掲載写真; https://r.gnavi.co.jp/g095625/kodawari/"
+      },
+      {
+        "item": "五目あんかけ焼きそば",
+        "price": "1,408円（税込）",
+        "sourceType": "official",
+        "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
+        "verifiedAt": "2026-12-22",
+        "img": "../images/料理/浅草聚楽_92_五目あんかけ焼きそば.jpg",
+        "imageSource": "浅草聚楽公式; https://juraku-asakusa.owst.jp/gallery"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "オムライス",
+        "zh": "蛋包饭",
+        "en": "Omelette rice",
+        "ko": "오므라이스"
+      },
+      {
+        "ja": "オムハヤシ",
+        "zh": "蛋包林氏烩饭",
+        "en": "Omelette hayashi rice",
+        "ko": "오므하야시"
+      },
+      {
+        "ja": "100％ビーフダブルハンバーグ",
+        "zh": "100%牛肉双层汉堡排",
+        "en": "100% beef double hamburg steak",
+        "ko": "100% 비프 더블 햄버그"
+      },
+      {
+        "ja": "海老フライ",
+        "zh": "炸虾",
+        "en": "Fried shrimp",
+        "ko": "새우 튀김"
+      },
+      {
+        "ja": "大人のお子様ランチ",
+        "zh": "大人的儿童套餐",
+        "en": "Adult kids lunch",
+        "ko": "어른용 어린이 런치"
+      },
+      {
+        "ja": "うな重セット",
+        "zh": "鳗鱼饭套餐",
+        "en": "Grilled eel set",
+        "ko": "장어덮밥 세트"
+      },
+      {
+        "ja": "五目あんかけ焼きそば",
+        "zh": "五目浇汁炒面",
+        "en": "Mixed-ingredient yakisoba with thick sauce",
+        "ko": "오목 앙카케 야키소바"
+      }
+    ],
+    "recommendationReviewedAt": "2026-12-22",
+    "tourismType": "shop",
+    "visitNotes": [
+      {
+        "text": "お子様メニューは小学生以下が対象です。支払いはクレジットカード、交通系ICカード、PayPayなどに対応。",
+        "i18n": {
+          "ja": "お子様メニューは小学生以下が対象です。支払いはクレジットカード、交通系ICカード、PayPayなどに対応。",
+          "zh": "儿童菜单仅限小学生及以下。支持信用卡、交通IC卡、PayPay等支付方式。",
+          "en": "The children’s menu is for elementary-school-age children and younger. Credit cards, transit IC cards and PayPay are accepted.",
+          "ko": "어린이 메뉴는 초등학생 이하 대상이다. 신용카드, 교통계 IC 카드, PayPay 등을 이용할 수 있다."
+        }
+      }
+    ],
+    "imageSource": "Kentin, CC BY-SA 4.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Asakusa_juraku_store_2014.jpg; https://creativecommons.org/licenses/by-sa/4.0/; 2014 exterior, resized to 1280px long edge, JPEG recompressed and metadata stripped; CC BY-SA 4.0"
+  }
+}

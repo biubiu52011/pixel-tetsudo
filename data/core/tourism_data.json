@@ -26594,7 +26594,9 @@
           "price": "1,738円（税込）",
           "sourceType": "official",
           "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
-          "verifiedAt": "2026-12-22"
+          "verifiedAt": "2026-12-22",
+          "img": "../images/料理/浅草聚楽_95_100％ビーフダブルハンバーグ.jpg",
+          "imageSource": "浅草聚楽 楽天ぐるなび掲載写真; https://r.gnavi.co.jp/g095625/photo/"
         },
         {
           "item": "海老フライ",
@@ -26619,7 +26621,9 @@
           "price": "3,850円（税込）",
           "sourceType": "official",
           "sourceUrl": "https://juraku-asakusa.owst.jp/foods",
-          "verifiedAt": "2026-12-22"
+          "verifiedAt": "2026-12-22",
+          "img": "../images/料理/浅草聚楽_96_うな重セット.jpg",
+          "imageSource": "浅草聚楽 楽天ぐるなび掲載写真; https://r.gnavi.co.jp/g095625/kodawari/"
         },
         {
           "item": "五目あんかけ焼きそば",
