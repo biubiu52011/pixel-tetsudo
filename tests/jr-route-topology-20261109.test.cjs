@@ -523,4 +523,16 @@ test('南武线主线和支线站序、区间参考时间及双向换乘',()=>{
   }
  }
  assert.ok(Math.abs(data.stations.Mizonokuchi.lng-data.stations['Musashi-Mizonokuchi'].lng)<0.003);
+ const window={UNIFIED_LINES:lines,STATION_COORDS:data.stations,currentLang:'ja',TrainsActiveSystemLineIds:[],
+  RailwayDB:{getAllLines:()=>lines,resolveLineName:id=>lines[id]?.nameJa||id},
+  LinePresentationService:{getMapBranchIds:()=>[],isIndependentLine:()=>false}};
+ const ctx=vm.createContext({window});vm.runInContext(fs.readFileSync('js/trains-data.js','utf8'),ctx);
+ const map=id=>vm.runInContext('_getTransferMap('+JSON.stringify(id)+')',ctx);
+ for(const [x,s,y,t,type] of pairs)for(const [u,from,v,to] of [[x,s,y,t],[y,t,x,s]]){
+  const rows=(map(u)[from]||[]).filter(m=>m.lineId===v&&(m.toStation||from)===to);
+  assert.equal(rows.length,1,u+' '+from+' -> '+v+' '+to);
+  assert.equal(rows[0].type,type,u+' '+from+' -> '+v+' '+to);
+ }
+ assert.ok(Math.abs(data.stations['Shin-Kawasaki'].lng-data.stations.Kashimada.lng)<0.005);
+
 });

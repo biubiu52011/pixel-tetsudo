@@ -291,4 +291,4 @@ Edge、Pages、浏览器或设备状态。
 
 ### 南武线现行车队参考与换乘（2026-12-27）
 
-`data/timetables/train-number-png-ranges.js` 的 `matchNambu2701LiveFleetReference` 拥有733条主线 F 普通/快速与160条支线 H 的现行日历/方向、实际停站区段；`js/train-vehicle.js` 的 `lookupNambu2701LiveFleetIllustration` 仅向有效真实 ODPT 位置授予主线 E233-8000 或支线 E127-0 代表图，`trains-render.js` 使用已有四语参考说明。不确认车型编组、不重放旧计划；支线仅在来源与既有分支投影字段相符时允许主线图显示。Canonical 数据拥有全部站序、参考区间及换乘；浜川崎站外步行，八丁畷共用改札，分倍河原联络改札，未更改实际收费规则。现有支线实时覆盖缺口仍标为信息不可用，不以主线或历史时刻模拟。
+`data/timetables/train-number-png-ranges.js` 的 `matchNambu2701LiveFleetReference` 拥有733条主线 F 普通/快速与160条支线 H 的现行日历/方向、实际停站区段；`js/train-vehicle.js` 的 `lookupNambu2701LiveFleetIllustration` 仅向有效真实 ODPT 位置授予主线 E233-8000 或支线 E127-0 代表图，`trains-render.js` 使用已有四语参考说明。不确认车型编组、不重放旧计划；支线仅在来源与既有分支投影字段相符时允许主线图显示。Canonical 数据拥有全部站序、参考区间及换乘；异名换乘需实际通过坐标距离守卫，新川崎修正后与鹿島田相距约0.29km；浜川崎站外步行，八丁畷共用改札，分倍河原联络改札，未更改实际收费规则。现有支线实时覆盖缺口仍标为信息不可用，不以主线或历史时刻模拟。
