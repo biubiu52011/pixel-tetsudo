@@ -21779,7 +21779,8 @@
           "type": "in",
           "note": "連絡改札",
           "evidenceUrl": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=1441",
-          "withinStation": true
+          "withinStation": true,
+          "toStation": "Matsudo"
         },
         {
           "station": "Toride",
@@ -24305,7 +24306,8 @@
           "type": "in",
           "note": "連絡改札",
           "evidenceUrl": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=1441",
-          "withinStation": true
+          "withinStation": true,
+          "toStation": "Matsudo"
         },
         {
           "station": "Kanamachi",
@@ -59656,7 +59658,8 @@
           "type": "in",
           "note": "連絡改札",
           "evidenceUrl": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=1441",
-          "withinStation": true
+          "withinStation": true,
+          "toStation": "Matsudo"
         },
         {
           "station": "Matsudo",
@@ -59664,7 +59667,8 @@
           "type": "in",
           "note": "連絡改札",
           "evidenceUrl": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=1441",
-          "withinStation": true
+          "withinStation": true,
+          "toStation": "Matsudo"
         },
         {
           "station": "Shin-Tsudanuma",

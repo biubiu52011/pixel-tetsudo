@@ -414,6 +414,10 @@ test('常磐缓行北千住—取手15站14区间41分：真实换乘、北千�
   const entries=(map(from)[st]||[]).filter(x=>x.lineId===to&&(x.toStation||st)===dest);
   assert.equal(entries.length,1,from+' '+st+' '+to+' '+dest);assert.equal(entries[0].type,type);
   assert.ok(!entries[0].through);
+  if(st==='Matsudo'&&[from,to].includes('KeiseiMatsudo')){
+   const explicit=lines[from].transferStations.find(x=>x.station===st&&x.lineId===to);
+   assert.equal(explicit.toStation,'Matsudo');assert.equal(explicit.type,'in');
+  }
  }
  assert.ok(map('JobanLocal').Ayase.some(t=>t.lineId==='Chiyoda'&&t.through));
  assert.deepEqual(Array.from(map('JobanLocal')['Kita-Senju'],t=>t.lineId).sort(),['Joban','Hibiya','TobuSkytree','TsukubaExpress'].sort());
