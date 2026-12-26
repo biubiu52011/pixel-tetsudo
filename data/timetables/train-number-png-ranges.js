@@ -6926,6 +6926,83 @@
       status:"UNCONFIRMED_LIVE_FLEET_REFERENCE"};
   }
 
+  // 南武线 2701：JR 703u1/u2/d1/d2 与 702u1/u2/d1/d2 的现行公开车次。
+  // 仅保留普通/快速号码、运行日、实际区段；临时特急9272M不属于通勤图库。
+  // 各项为 车次:canonical最小站序:最大站序:L普通/R快速；不复制时刻。
+  var nambu2701Stations=Object.freeze({Nambu:Object.freeze(["Kawasaki","Shitte","Yako","Kashimada","Hirama","Mukaigawara","Musashi-Kosugi","Musashi-Nakahara","Musashi-Shinjo","Musashi-Mizonokuchi","Tsudayama","Kuji","Shukugawara","Noborito","Nakanoshima","Inadazutsumi","Yanokuchi","Inagi-Naganuma","Minami-Tama","Fuchu-Hommachi","Bubaigawara","Nishifu","Yaho","Yagawa","Nishi-Kunitachi","Tachikawa"]),NambuBranch:Object.freeze(["Hama-Kawasaki","Odasakae","Kawasakishimmachi","Hatchonawate","Shitte"])});
+  var nambu2701FleetNumbers=Object.freeze({
+    Nambu:Object.freeze({
+      weekday_Inbound:Object.freeze("420F:0:2:L 460F:0:2:L 416F:0:7:L 446F:0:13:L 538F:0:7:L 408F:0:25:L 554F:0:2:L 522F:0:17:L 548F:0:25:L 610F:0:2:L 534F:0:13:L 624F:0:2:L 532F:0:25:L 658F:0:7:L 652F:0:13:L 650F:0:9:L 520F:0:25:L 640F:0:25:L 656F:0:17:L 630F:0:9:L 714F:0:2:L 660F:0:25:L 662F:0:7:L 616F:0:25:L 602F:0:17:L 642F:0:13:L 646F:0:25:L 606F:0:17:L 638F:0:25:L 712F:0:13:L 644F:0:25:L 608F:0:25:L 718F:0:13:L 724F:0:17:L 604F:0:25:L 736F:0:24:L 728F:0:13:L 754F:0:25:L 700F:0:17:L 722F:0:25:L 756F:0:13:L 726F:0:25:L 748F:0:25:L 750F:0:17:L 762F:0:13:L 710F:0:25:L 734F:0:25:L 802F:0:13:L 764F:0:24:L 732F:0:25:L 846F:0:13:L 814F:0:17:L 758F:0:25:L 838F:0:13:L 752F:0:25:L 720F:0:25:L 808F:0:13:L 840F:0:25:L 836F:0:13:L 830F:0:25:L 844F:0:17:L 860F:0:25:L 922F:0:13:L 816F:0:25:L 842F:0:25:L 806F:0:25:L 928F:0:17:L 812F:0:25:L 918F:0:25:L 904F:0:25:L 954F:0:25:L 926F:0:25:L 962F:0:25:L 934F:0:25:L 946F:0:25:L 1038F:0:25:L 1020F:0:25:L 4040F:0:25:R 1030F:0:25:L 1060F:0:25:L 1016F:0:25:L 4042F:0:25:R 1006F:0:25:L 1128F:0:25:L 1112F:0:25:L 4104F:0:25:R 1118F:0:25:L 1154F:0:25:L 1126F:0:25:L 4134F:0:25:R 1162F:0:25:L 1246F:0:25:L 1238F:0:25:L 4220F:0:25:R 1240F:0:25:L 1230F:0:25:L 1260F:0:25:L 4216F:0:25:R 1242F:0:25:L 1306F:0:25:L 1328F:0:25:L 4312F:0:25:R 1304F:0:25:L 1318F:0:25:L 1354F:0:25:L 4326F:0:25:R 1334F:0:25:L 1462F:0:25:L 1446F:0:25:L 4438F:0:25:R 1420F:0:25:L 1440F:0:25:L 1430F:0:25:L 4460F:0:25:R 1416F:0:25:L 1542F:0:25:L 1506F:0:25:L 4528F:0:25:R 1512F:0:25:L 1610F:0:7:L 1504F:0:25:L 1518F:0:25:L 4554F:0:25:R 1636F:0:7:L 1526F:0:25:L 1634F:0:25:L 1602F:0:7:L 1662F:0:25:L 1750F:0:7:L 1646F:0:25:L 1742F:0:13:L 1638F:0:25:L 1724F:0:7:L 1620F:0:25:L 1744F:0:7:L 1640F:0:25:L 1754F:0:13:L 1730F:0:25:L 1760F:0:25:L 1764F:0:13:L 1814F:0:7:L 1716F:0:25:L 4862F:0:13:R 1710F:0:17:L 1728F:0:25:L 1826F:0:17:L 1706F:0:25:L 1704F:0:25:L 4820F:0:13:R 1838F:0:17:L 1818F:0:25:L 1836F:0:25:L 1834F:0:25:L 1802F:0:25:L 4916F:0:13:R 1830F:0:17:L 1850F:0:25:L 1846F:0:25:L 1842F:0:25:L 1824F:0:25:L 4904F:0:13:R 1944F:0:25:L 1940F:0:25:L 1954F:0:25:L 1960F:0:25:L 1914F:0:25:L 1918F:0:17:L 1962F:0:25:L 1910F:0:25:L 2006F:0:25:L 2020F:0:25:L 2038F:0:25:L 2036F:0:25:L 2002F:0:25:L 2030F:0:25:L 2140F:0:17:L 2046F:0:25:L 2142F:0:25:L 2104F:0:25:L 2144F:0:25:L 2118F:0:17:L 2154F:0:25:L 2160F:0:25:L 2120F:0:17:L 2114F:0:25:L 2162F:0:25:L 2210F:0:25:L 2206F:0:25:L 2238F:0:25:L 2236F:0:25:L 2354F:0:13:L 2202F:0:25:L 2240F:0:25:L 2346F:0:25:L 2304F:0:25:L 2344F:0:25:L 2360F:7:25:L 2414F:7:25:L".split(" ")),
+      holiday_Inbound:Object.freeze("442F:0:2:L 430F:0:2:L 404F:0:7:L 406F:0:13:L 522F:0:2:L 426F:0:25:L 544F:0:17:L 546F:0:2:L 512F:0:25:L 648F:0:2:L 620F:0:9:L 610F:0:2:L 540F:0:25:L 542F:0:25:L 652F:0:9:L 630F:0:25:L 650F:0:17:L 624F:0:9:L 604F:0:25:L 612F:0:13:L 606F:0:25:L 628F:0:17:L 622F:0:25:L 608F:0:25:L 634F:0:24:L 720F:0:17:L 726F:0:25:L 736F:0:17:L 744F:0:25:L 716F:0:24:L 746F:0:25:L 748F:0:25:L 702F:0:17:L 710F:0:25:L 740F:0:25:L 842F:0:25:L 852F:0:25:L 812F:0:17:L 830F:0:25:L 824F:0:25:L 804F:0:25:L 920F:0:17:L 806F:0:25:L 822F:0:25:L 934F:0:25:L 3926F:0:25:R 936F:0:25:L 944F:0:25:L 3916F:0:25:R 946F:0:25:L 948F:0:25:L 3902F:0:25:R 910F:0:25:L 1040F:0:25:L 4042F:0:25:R 1052F:0:25:L 1012F:0:25:L 4030F:0:25:R 1020F:0:25:L 1024F:0:25:L 4004F:0:25:R 1026F:0:25:L 1106F:0:25:L 4122F:0:25:R 1116F:0:25:L 1134F:0:25:L 4136F:0:25:R 1102F:0:25:L 1144F:0:25:L 4146F:0:25:R 1142F:0:25:L 1248F:0:25:L 4210F:0:25:R 1230F:0:25:L 1240F:0:25:L 4252F:0:25:R 1204F:0:25:L 1212F:0:25:L 4220F:0:25:R 1222F:0:25:L 1324F:0:25:L 4326F:0:25:R 1336F:0:25:L 1306F:0:25:L 4316F:0:25:R 1346F:0:25:L 1334F:0:25:L 4302F:0:25:R 1310F:0:25:L 1444F:0:25:L 4442F:0:25:R 1452F:0:25:L 1448F:0:25:L 4430F:0:25:R 1420F:0:25:L 1440F:0:25:L 4404F:0:25:R 1426F:0:25:L 1512F:0:25:L 4522F:0:25:R 1516F:0:25:L 1524F:0:25:L 4536F:0:25:R 1502F:0:25:L 1506F:0:25:L 1546F:0:25:L 1642F:0:25:L 1634F:0:25:L 1610F:0:25:L 1630F:0:25:L 1644F:0:25:L 1652F:0:25:L 1604F:0:25:L 1648F:0:25:L 1732F:0:7:L 1620F:0:25:L 1722F:0:25:L 1754F:0:13:L 1740F:0:25:L 1726F:0:25:L 1712F:0:25:L 1814F:0:13:L 1736F:0:25:L 1842F:0:17:L 1724F:0:25:L 1702F:0:25:L 1806F:0:25:L 1846F:0:25:L 1848F:0:17:L 1810F:0:25:L 1830F:0:25:L 1940F:0:17:L 1844F:0:25:L 1804F:0:25:L 1912F:0:17:L 1932F:0:25:L 1942F:0:17:L 1954F:0:25:L 1902F:0:17:L 1926F:0:25:L 1914F:0:25:L 2018F:0:7:L 1936F:0:25:L 2024F:0:25:L 2030F:0:17:L 2006F:0:25:L 2046F:0:25:L 2048F:0:25:L 2126F:0:13:L 2010F:0:25:L 2154F:0:17:L 2140F:0:25:L 2136F:0:13:L 2104F:0:25:L 2130F:0:13:L 2142F:0:25:L 2102F:0:25:L 2114F:0:25:L 2218F:0:25:L 2224F:0:25:L 2206F:0:25:L 2254F:0:17:L 2248F:0:25:L 2226F:0:25:L 2310F:0:25:L 2336F:0:25:L 2304F:0:25:L 2330F:7:25:L 2402F:7:25:L".split(" ")),
+      weekday_Outbound:Object.freeze("449F:13:25:L 447F:7:13:L 433F:7:25:L 421F:0:25:L 561F:0:25:L 535F:7:13:L 517F:0:25:L 553F:7:13:L 547F:0:25:L 539F:0:25:L 545F:7:25:L 509F:0:25:L 505F:0:25:L 603F:7:17:L 655F:0:25:L 623F:0:25:L 607F:7:17:L 627F:0:25:L 649F:0:25:L 643F:9:13:L 611F:0:25:L 635F:0:25:L 625F:0:17:L 633F:0:25:L 659F:0:25:L 601F:7:17:L 653F:0:25:L 651F:0:17:L 621F:0:25:L 729F:7:13:L 741F:0:25:L 757F:0:13:L 731F:0:25:L 715F:0:17:L 761F:0:25:L 763F:0:13:L 717F:0:25:L 703F:0:13:L 743F:0:25:L 747F:0:13:L 707F:0:25:L 739F:0:13:L 713F:0:25:L 745F:0:17:L 709F:0:13:L 719F:0:25:L 825F:0:7:L 805F:0:25:L 837F:0:13:L 829F:0:17:L 855F:0:25:L 801F:0:7:L 823F:0:13:L 857F:0:7:L 827F:0:25:L 849F:0:9:L 851F:0:7:L 863F:0:25:L 811F:0:13:L 835F:0:25:L 803F:0:7:L 865F:0:13:L 833F:0:7:L 847F:0:25:L 815F:0:7:L 839F:0:25:L 921F:0:25:L 941F:0:25:L 937F:0:7:L 931F:0:25:L 945F:0:7:L 961F:0:25:L 917F:0:25:L 943F:0:25:L 907F:0:25:L 1029F:0:25:L 1013F:0:25:L 1019F:0:25:L 4005F:0:25:R 1055F:0:25:L 1027F:0:25:L 1063F:0:25:L 4135F:0:25:R 1147F:0:25:L 1139F:0:25:L 1141F:0:25:L 4121F:0:25:R 1131F:0:25:L 1161F:0:25:L 1143F:0:25:L 4217F:0:25:R 1207F:0:25:L 1229F:0:25:L 1205F:0:25:L 4213F:0:25:R 1219F:0:25:L 1255F:0:25:L 1235F:0:25:L 4327F:0:25:R 1363F:0:25:L 1347F:0:25:L 1321F:0:25:L 4339F:0:25:R 1341F:0:25:L 1331F:0:25:L 1317F:0:25:L 4461F:0:25:R 1443F:0:25:L 1407F:0:25:L 1413F:0:25:L 4429F:0:25:R 1405F:0:25:L 1419F:0:25:L 1427F:0:25:L 4555F:0:25:R 1535F:0:25:L 1563F:0:25:L 1539F:0:25:L 4547F:0:25:R 1521F:0:25:L 1541F:0:25:L 1561F:0:25:L 4631F:0:25:R 1617F:0:25:L 1643F:0:13:L 1629F:0:25:L 1607F:0:25:L 1611F:0:17:L 1605F:0:25:L 1655F:0:13:L 1619F:0:25:L 1637F:0:25:L 1727F:0:17:L 1735F:0:25:L 1703F:0:25:L 1763F:0:13:L 1751F:0:25:L 1747F:0:25:L 4739F:0:17:R 1743F:0:25:L 1725F:0:25:L 1721F:0:13:L 1745F:0:25:L 1841F:0:25:L 4831F:0:17:R 1855F:0:25:L 1861F:0:25:L 1865F:0:17:L 1815F:0:25:L 1817F:0:13:L 1863F:0:25:L 4829F:0:17:R 1811F:0:25:L 1827F:0:17:L 1807F:0:25:L 1805F:0:13:L 1921F:0:25:L 4919F:0:17:R 1939F:0:25:L 1937F:0:25:L 1935F:0:17:L 1903F:0:25:L 1917F:0:13:L 1931F:0:25:L 1951F:0:13:L 1947F:0:25:L 1943F:0:25:L 1925F:0:13:L 2005F:0:25:L 2045F:0:25:L 2041F:0:17:L 2055F:0:25:L 2061F:0:25:L 2015F:0:25:L 2019F:0:17:L 2063F:0:25:L 2011F:0:25:L 2107F:0:25:L 2121F:0:17:L 2139F:0:25:L 2137F:0:25:L 2103F:0:25:L 2131F:0:13:L 2141F:0:25:L 2147F:0:25:L 2243F:0:17:L 2205F:0:25:L 2245F:0:25:L 2255F:0:13:L 2261F:0:25:L 2221F:0:17:L 2215F:0:25:L 2363F:0:25:L 2311F:0:13:L 2307F:0:25:L 2339F:0:25:L 2337F:0:13:L 2355F:0:17:L 2341F:0:9:L 2447F:0:13:L 2405F:0:7:L 2445F:0:7:L".split(" ")),
+      holiday_Outbound:Object.freeze("413F:13:25:L 407F:7:13:L 441F:7:25:L 443F:0:25:L 531F:0:25:L 505F:0:25:L 507F:0:25:L 523F:0:25:L 527F:0:25:L 545F:0:25:L 629F:0:17:L 647F:0:25:L 613F:0:13:L 649F:0:25:L 621F:0:17:L 611F:0:25:L 641F:0:25:L 637F:0:17:L 643F:0:25:L 753F:0:25:L 731F:0:25:L 751F:0:9:L 725F:0:25:L 705F:0:25:L 713F:0:17:L 707F:0:25:L 723F:0:25:L 735F:0:25:L 821F:0:17:L 827F:0:25:L 837F:0:25:L 845F:0:25:L 817F:0:25:L 847F:0:25:L 849F:0:25:L 803F:0:25:L 811F:0:25:L 941F:0:25:L 943F:0:25:L 953F:0:25:L 913F:0:25:L 931F:0:25:L 925F:0:25:L 3921F:0:25:R 905F:0:25:L 907F:0:25:L 4027F:0:25:R 1023F:0:25:L 1035F:0:25:L 4017F:0:25:R 1037F:0:25:L 1045F:0:25:L 4003F:0:25:R 1047F:0:25:L 1049F:0:25:L 4143F:0:25:R 1111F:0:25:L 1141F:0:25:L 4131F:0:25:R 1153F:0:25:L 1113F:0:25:L 4105F:0:25:R 1121F:0:25:L 1125F:0:25:L 4223F:0:25:R 1227F:0:25:L 1207F:0:25:L 4237F:0:25:R 1217F:0:25:L 1235F:0:25:L 4247F:0:25:R 1203F:0:25:L 1245F:0:25:L 4311F:0:25:R 1343F:0:25:L 1349F:0:25:L 4353F:0:25:R 1331F:0:25:L 1341F:0:25:L 4321F:0:25:R 1305F:0:25:L 1313F:0:25:L 4427F:0:25:R 1423F:0:25:L 1425F:0:25:L 4417F:0:25:R 1437F:0:25:L 1407F:0:25:L 4403F:0:25:R 1447F:0:25:L 1435F:0:25:L 4543F:0:25:R 1511F:0:25:L 1545F:0:25:L 4531F:0:25:R 1553F:0:25:L 1549F:0:25:L 4505F:0:25:R 1521F:0:25:L 1541F:0:25:L 4623F:0:25:R 1627F:0:25:L 1613F:0:25:L 1617F:0:17:L 1637F:0:25:L 1625F:0:25:L 1603F:0:25:L 1607F:0:25:L 1747F:0:25:L 1743F:0:17:L 1711F:0:25:L 1731F:0:25:L 1745F:0:25:L 1753F:0:13:L 1705F:0:25:L 1749F:0:17:L 1733F:0:25:L 1823F:0:13:L 1855F:0:25:L 1841F:0:17:L 1827F:0:25:L 1813F:0:17:L 1815F:0:25:L 1837F:0:25:L 1843F:0:17:L 1825F:0:25:L 1903F:0:17:L 1907F:0:25:L 1947F:0:25:L 1949F:0:25:L 1911F:0:25:L 1931F:0:17:L 1941F:0:25:L 1905F:0:25:L 2013F:0:13:L 2033F:0:17:L 2043F:0:25:L 2055F:0:17:L 2003F:0:25:L 2027F:0:13:L 2015F:0:25:L 2019F:0:25:L 2037F:0:13:L 2125F:0:25:L 2131F:0:13:L 2107F:0:25:L 2149F:0:25:L 2127F:0:25:L 2111F:0:25:L 2255F:0:17:L 2237F:0:25:L 2205F:0:25:L 2231F:0:25:L 2243F:0:17:L 2203F:0:25:L 2315F:0:25:L 2319F:0:9:L 2325F:0:25:L 2307F:0:25:L 2355F:0:13:L 2349F:0:17:L 2411F:0:13:L 2437F:0:7:L 2405F:0:7:L".split(" "))
+    }),
+    NambuBranch:Object.freeze({
+      weekday_Inbound:Object.freeze("500H:0:4:L 600H:0:4:L 610H:0:4:L 620H:0:4:L 702H:0:4:L 700H:0:4:L 712H:0:4:L 710H:0:4:L 722H:0:4:L 800H:0:4:L 802H:0:4:L 810H:0:4:L 820H:0:4:L 900H:0:4:L 910H:0:4:L 920H:0:4:L 1000H:0:4:L 1100H:0:4:L 1110H:0:4:L 1200H:0:4:L 1300H:0:4:L 1310H:0:4:L 1400H:0:4:L 1500H:0:4:L 1510H:0:4:L 1600H:0:4:L 1700H:0:4:L 1710H:0:4:L 1720H:0:4:L 1800H:0:4:L 1810H:0:4:L 1820H:0:4:L 1900H:0:4:L 1910H:0:4:L 2000H:0:4:L 2100H:0:4:L 2110H:0:4:L 2200H:0:4:L 2210H:0:4:L".split(" ")),
+      holiday_Inbound:Object.freeze("500H:0:4:L 600H:0:4:L 610H:0:4:L 620H:0:4:L 702H:0:4:L 700H:0:4:L 712H:0:4:L 710H:0:4:L 722H:0:4:L 800H:0:4:L 802H:0:4:L 810H:0:4:L 820H:0:4:L 900H:0:4:L 910H:0:4:L 920H:0:4:L 1000H:0:4:L 1100H:0:4:L 1110H:0:4:L 1200H:0:4:L 1300H:0:4:L 1310H:0:4:L 1400H:0:4:L 1500H:0:4:L 1510H:0:4:L 1600H:0:4:L 1700H:0:4:L 1710H:0:4:L 1720H:0:4:L 1800H:0:4:L 1810H:0:4:L 1820H:0:4:L 1900H:0:4:L 1910H:0:4:L 2000H:0:4:L 2100H:0:4:L 2110H:0:4:L 2200H:0:4:L 2210H:0:4:L".split(" ")),
+      weekday_Outbound:Object.freeze("411H:1:4:L 501H:0:4:L 601H:0:4:L 611H:0:4:L 613H:0:4:L 701H:0:4:L 703H:0:4:L 711H:0:4:L 713H:0:4:L 721H:0:4:L 803H:0:4:L 801H:0:4:L 813H:0:4:L 811H:0:4:L 901H:0:4:L 911H:0:4:L 921H:0:4:L 1001H:0:4:L 1011H:0:4:L 1101H:0:4:L 1201H:0:4:L 1211H:0:4:L 1301H:0:4:L 1401H:0:4:L 1411H:0:4:L 1501H:0:4:L 1601H:0:4:L 1611H:0:4:L 1701H:0:4:L 1711H:0:4:L 1801H:0:4:L 1811H:0:4:L 1821H:0:4:L 1901H:0:4:L 1911H:0:4:L 2001H:0:4:L 2011H:0:4:L 2101H:0:4:L 2111H:0:4:L 2201H:0:4:L 2211H:0:4:L".split(" ")),
+      holiday_Outbound:Object.freeze("411H:1:4:L 501H:0:4:L 601H:0:4:L 611H:0:4:L 613H:0:4:L 701H:0:4:L 703H:0:4:L 711H:0:4:L 713H:0:4:L 721H:0:4:L 803H:0:4:L 801H:0:4:L 813H:0:4:L 811H:0:4:L 901H:0:4:L 911H:0:4:L 921H:0:4:L 1001H:0:4:L 1011H:0:4:L 1101H:0:4:L 1201H:0:4:L 1211H:0:4:L 1301H:0:4:L 1401H:0:4:L 1411H:0:4:L 1501H:0:4:L 1601H:0:4:L 1611H:0:4:L 1701H:0:4:L 1711H:0:4:L 1801H:0:4:L 1811H:0:4:L 1821H:0:4:L 1901H:0:4:L 1911H:0:4:L 2001H:0:4:L 2011H:0:4:L 2101H:0:4:L 2111H:0:4:L 2201H:0:4:L 2211H:0:4:L".split(" "))
+    })
+  });
+  function matchNambu2701LiveFleetReference(p) {
+    if(!p)return null;
+    var line=p.positionLineId,number=String(p.trainNumber||""),date=String(p.serviceDate||""),
+      branch=line==="NambuBranch",display=String(p.displayLineId||line);
+    if(line!=="Nambu"&&!branch)return null;
+    if(display!==line&&!(branch&&display==="Nambu"&&p.fusionRole==="branch"&&p.fusionLineId===line))return null;
+    if(p.sourceRailway!=="odpt.Railway:JR-East."+line ||
+       [p.trainOperator,p.operator,p.trainOwner,p.assignmentOperator].some(function(op){
+         return op&&!["JR-East","odpt.Operator:JR-East","odpt.TrainOwner:JR-East"].includes(op);
+       }) ||
+       /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||"")) ||
+       p.vehicleIdentityStatus==="EXACT" || p.vehicleResolvedUpstream===true ||
+       p.vehicleResolvedFromRealtime===true || p.actualVehicleConfirmed===true ||
+       p.vehicleFormationId || p.vehicleFormationConflict || p.vehicleArtworkConflict ||
+       p.physicalCarEvidenceConflict || p.realtimeVehicleType || p.realtimeDerivedVehicleType ||
+       p.vehicleType || p.vehicleIconPath ||
+       (Array.isArray(p.vehicleFormationCandidates)&&p.vehicleFormationCandidates.length) ||
+       (p.vehicleResolution&&(p.vehicleResolution.identityStatus==="EXACT"||p.vehicleResolution.physicalCarEvidenceConflict===true)) ||
+       (p.vehicleResolutionLineId&&p.vehicleResolutionLineId!==line) ||
+       (p.vehiclePlan&&(p.vehiclePlan.confirmed===true||p.vehiclePlan.status==="PLANNED_MODEL")) ||
+       p.estimated!==false || p.positionSource!=="realtime-api" ||
+       p.realtimePositionRecordPresent===false || p.handoverEvidenceOnly===true ||
+       p.trainId!=="odpt.Train:JR-East."+line+"."+number)return null;
+    var day=new Date(date+"T12:00:00Z"),cal=sourceCalendar(p),dir=String(p.railDirection||"").split(/[.:]/).pop();
+    if(!(branch?/^[1-9][0-9]{2,3}H$/:/^[1-9][0-9]{2,3}F$/).test(number) ||
+       !/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(day.getTime())||
+       day.toISOString().slice(0,10)!==date||date<"2026-12-21"||date>="2027-03-13"||
+       !cal||!["Inbound","Outbound"].includes(dir)||
+       (parseInt(number,10)%2===0)!==(dir==="Inbound"))return null;
+    var row=nambu2701FleetNumbers[line][cal+"_"+dir].find(function(v){return v.split(":")[0]===number;});
+    if(!row)return null;
+    var bounds=row.split(":"),kind=bounds[3]==="R"?"Rapid":"Local";
+    if(p.trainType!=="odpt.TrainType:JR-East."+kind)return null;
+    function stationKey(v){return String(v||"").replace(/-/g,"").toLowerCase();}
+    var ix=nambu2701Stations[line].findIndex(function(st){return stationKey(st)===stationKey(p.stationId);});
+    if(ix<Number(bounds[1])||ix>Number(bounds[2]))return null;
+    if(p.sourceFromStation){
+      var source=String(p.sourceFromStation),prefix="odpt.Station:JR-East."+line+".";
+      // 支线尻手可与本线共站；其他跨线站ID不能用于车队参考。
+      if(!source.startsWith(prefix)&&!(branch&&p.stationId==="Shitte"&&source==="odpt.Station:JR-East.Nambu.Shitte"))return null;
+      if(stationKey(source.split(".").pop())!==stationKey(p.stationId))return null;
+    }
+    var model=branch?"E127系0番台（南武支線）":"E233系8000番台",
+      labels=[].concat(p.plannedVehicleCandidates||[],p.vehiclePlan&&p.vehiclePlan.models||[]);
+    if(p.canonicalPlannedVehicleReference&&p.canonicalPlannedVehicleReference.model)
+      labels.push(p.canonicalPlannedVehicleReference.model);
+    var permitted=branch?[model,"E127系0番台","E127系","205系1000番台"]:
+      [model,"E233系8500番台","E233系"];
+    if(labels.some(function(v){return !permitted.includes(v);}))return null;
+    var png="../images/列车/JR東日本/"+(branch?"JR東日本_E127系_0番台_南武支線.png":"JR東日本_E233系_8000番台.png");
+    var gallery=root.VehicleGaragePngMap;
+    if(!gallery||typeof gallery.matchModelPath!=="function"||!gallery.matchModelPath(model,png,line))return null;
+    return {lineId:line,trainNumber:number,serviceDate:date,calendar:cal,
+      numberScope:"2701-nambu-fleet-reference",referenceOnly:true,authorizesIllustration:true,
+      authorizesPNG:false,actualVehicleConfirmed:false,model:null,formationId:null,
+      illustrationModel:model,illustrationPng:png,status:"UNCONFIRMED_LIVE_FLEET_REFERENCE"};
+  }
+
+
   // JR 2701 武蔵野線 708u1/u2/d1/d2，公开车次与武蔵野线区段实际停站。
   // 仅以常规定期 E 车次、しもうさ号接续 E/27xxM、むさしの号 26xxM
   // 及明确日期的普通 E 车次授权参考图，不把号码对应实际车种。
@@ -7411,6 +7488,9 @@
     matchKeihin2701LiveFleetReference:matchKeihin2701LiveFleetReference,
     keihin2701FleetNumbers:keihin2701FleetNumbers,
     keihin2701DatedFleetNumbers:keihin2701DatedFleetNumbers,
+    matchNambu2701LiveFleetReference:matchNambu2701LiveFleetReference,
+    nambu2701FleetNumbers:nambu2701FleetNumbers,
+    nambu2701Stations:nambu2701Stations,
     matchMusashino2701LiveFleetReference:matchMusashino2701LiveFleetReference,
     musashino2701FleetNumbers:musashino2701FleetNumbers,
     musashino2701DatedFleetNumbers:musashino2701DatedFleetNumbers,

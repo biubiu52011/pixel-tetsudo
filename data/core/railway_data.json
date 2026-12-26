@@ -789,8 +789,8 @@
       "lng": 139.6889
     },
     "Mizonokuchi": {
-      "lat": 35.5878,
-      "lng": 139.6889
+      "lat": 35.5997981,
+      "lng": 139.6103793
     },
     "Sesenji": {
       "lat": 35.5678,
@@ -20352,8 +20352,9 @@
         {
           "station": "Musashi-Kosugi",
           "lineId": "TokyuToyoko",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
         },
         {
           "station": "Shinagawa",
@@ -20517,6 +20518,22 @@
             "effectiveFrom": "2026-07-14"
           },
           "evidenceUrl": "https://www.enoden.co.jp/train-news/29989/"
+        },
+        {
+          "station": "Musashi-Kosugi",
+          "lineId": "TokyuMeguro",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
+        },
+        {
+          "station": "Shin-Kawasaki",
+          "lineId": "Nambu",
+          "type": "out",
+          "note": "",
+          "toStation": "Kashimada",
+          "evidenceUrl": "https://transit.yahoo.co.jp/search/result/鹿島田-新川崎",
+          "walkMinutes": 7
         }
       ],
       "nameZh": "横须贺线",
@@ -22803,8 +22820,9 @@
         {
           "station": "Musashi-Kosugi",
           "lineId": "TokyuToyoko",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
         },
         {
           "station": "Yokohama",
@@ -23054,6 +23072,22 @@
           "note": "改札外・2階自由通路",
           "fareBoundary": true,
           "evidenceUrl": "https://www.city.fujisawa.kanagawa.jp/kouhou/shise/gaiyo/shicho/kishakaiken/2025/20251223_02.html"
+        },
+        {
+          "station": "Musashi-Kosugi",
+          "lineId": "TokyuMeguro",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
+        },
+        {
+          "station": "Shin-Kawasaki",
+          "lineId": "Nambu",
+          "type": "out",
+          "note": "",
+          "toStation": "Kashimada",
+          "evidenceUrl": "https://transit.yahoo.co.jp/search/result/鹿島田-新川崎",
+          "walkMinutes": 7
         }
       ],
       "nameZh": "湘南新宿线",
@@ -23532,8 +23566,9 @@
         {
           "station": "Hama-Kawasaki",
           "lineId": "NambuBranch",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/zh-CHT/estation/stations/1246.html"
         }
       ],
       "branches": [
@@ -23568,7 +23603,7 @@
       "region": "Tokyo Area",
       "type": "straight",
       "image": "../images/鉄道/JR東日本/南武線.png",
-      "durationTotalMin": 50,
+      "durationTotalMin": 57,
       "branchOf": null,
       "stations": [
         "Kawasaki",
@@ -23605,23 +23640,22 @@
         2,
         2,
         2,
+        3,
+        2,
+        3,
         2,
         2,
         2,
+        3,
         2,
         2,
+        3,
+        2,
+        3,
+        3,
         2,
         2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
+        3,
         2,
         2,
         2
@@ -23661,14 +23695,16 @@
         {
           "station": "Musashi-Kosugi",
           "lineId": "TokyuToyoko",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
         },
         {
           "station": "Noborito",
           "lineId": "Odawara",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.odakyu.jp/station/noborito/homeview/"
         },
         {
           "station": "Fuchu-Hommachi",
@@ -23680,7 +23716,8 @@
           "station": "Bubaigawara",
           "lineId": "KeioMain",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=1385"
         },
         {
           "station": "Tachikawa",
@@ -23715,6 +23752,86 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.tama-monorail.co.jp/monorail/tachikawa-minami/"
+        },
+        {
+          "station": "Musashi-Kosugi",
+          "lineId": "TokyuMeguro",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
+        },
+        {
+          "station": "Musashi-Kosugi",
+          "lineId": "SotetsuJRDirect",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Kawasaki",
+          "lineId": "UenoTokyo",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Kawasaki",
+          "lineId": "Keikyu",
+          "type": "out",
+          "note": "",
+          "toStation": "Keikyu-Kawasaki",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK20.html"
+        },
+        {
+          "station": "Kawasaki",
+          "lineId": "Daishi_Keikyu",
+          "type": "out",
+          "note": "",
+          "toStation": "Keikyu-Kawasaki",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK20.html"
+        },
+        {
+          "station": "Kashimada",
+          "lineId": "Yokosuka",
+          "type": "out",
+          "note": "",
+          "toStation": "Shin-Kawasaki",
+          "evidenceUrl": "https://transit.yahoo.co.jp/search/result/鹿島田-新川崎",
+          "walkMinutes": 7
+        },
+        {
+          "station": "Kashimada",
+          "lineId": "ShonanShinjuku",
+          "type": "out",
+          "note": "",
+          "toStation": "Shin-Kawasaki",
+          "evidenceUrl": "https://transit.yahoo.co.jp/search/result/鹿島田-新川崎",
+          "walkMinutes": 7
+        },
+        {
+          "station": "Musashi-Mizonokuchi",
+          "lineId": "TokyuDenEn",
+          "type": "out",
+          "note": "",
+          "toStation": "Mizonokuchi",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/mizonokuchi/station/",
+          "walkMinutes": 5
+        },
+        {
+          "station": "Musashi-Mizonokuchi",
+          "lineId": "TokyuOimachi",
+          "type": "out",
+          "note": "",
+          "toStation": "Mizonokuchi",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/mizonokuchi/station/",
+          "walkMinutes": 5
+        },
+        {
+          "station": "Inadazutsumi",
+          "lineId": "KeioSagami",
+          "type": "out",
+          "note": "",
+          "toStation": "Keio-Inadazutsumi",
+          "evidenceUrl": "https://transit.yahoo.co.jp/search/result/稲田堤-京王稲田堤",
+          "walkMinutes": 5
         }
       ],
       "nameZh": "南武线",
@@ -29438,20 +29555,23 @@
         {
           "station": "Musashi-Kosugi",
           "lineId": "Yokosuka",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
         },
         {
           "station": "Musashi-Kosugi",
           "lineId": "ShonanShinjuku",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
         },
         {
           "station": "Musashi-Kosugi",
           "lineId": "Nambu",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
         },
         {
           "station": "Hiyoshi",
@@ -29524,6 +29644,13 @@
           "lineId": "TokaidoMain",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Musashi-Kosugi",
+          "lineId": "SotetsuJRDirect",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
         }
       ],
       "nameZh": "东横线",
@@ -31270,6 +31397,15 @@
           "lineId": "OdakyuEnoshima",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Mizonokuchi",
+          "lineId": "Nambu",
+          "type": "out",
+          "note": "",
+          "toStation": "Musashi-Mizonokuchi",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/mizonokuchi/station/",
+          "walkMinutes": 5
         }
       ],
       "nameZh": "田园都市线",
@@ -31627,6 +31763,21 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK20.html"
+        },
+        {
+          "station": "Keikyu-Kawasaki",
+          "lineId": "Nambu",
+          "type": "out",
+          "note": "",
+          "toStation": "Kawasaki",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK20.html"
+        },
+        {
+          "station": "Hatchonawate",
+          "lineId": "NambuBranch",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK27.html"
         }
       ],
       "nameZh": "本线",
@@ -33849,6 +34000,14 @@
           "toStation": "Kawasaki",
           "type": "out",
           "note": "",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK20.html"
+        },
+        {
+          "station": "Keikyu-Kawasaki",
+          "lineId": "Nambu",
+          "type": "out",
+          "note": "",
+          "toStation": "Kawasaki",
           "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK20.html"
         }
       ],
@@ -36119,7 +36278,8 @@
           "station": "Bubaigawara",
           "lineId": "Nambu",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=1385"
         },
         {
           "station": "Takahatafudo",
@@ -36276,6 +36436,15 @@
           "lineId": "TamaMonorail",
           "toStation": "Tama-Center",
           "note": "Tama-Center"
+        },
+        {
+          "station": "Keio-Inadazutsumi",
+          "lineId": "Nambu",
+          "type": "out",
+          "note": "",
+          "toStation": "Inadazutsumi",
+          "evidenceUrl": "https://transit.yahoo.co.jp/search/result/稲田堤-京王稲田堤",
+          "walkMinutes": 5
         }
       ],
       "nameZh": "相模原线",
@@ -42616,8 +42785,9 @@
         {
           "station": "Noborito",
           "lineId": "Nambu",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.odakyu.jp/station/noborito/homeview/"
         },
         {
           "station": "Machida",
@@ -43467,6 +43637,15 @@
           "lineId": "TokyuDenEn",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Mizonokuchi",
+          "lineId": "Nambu",
+          "type": "out",
+          "note": "",
+          "toStation": "Musashi-Mizonokuchi",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/mizonokuchi/station/",
+          "walkMinutes": 5
         }
       ],
       "nameZh": "东急大井町线",
@@ -43572,6 +43751,34 @@
           "lineId": "YokohamaGreen",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Musashi-Kosugi",
+          "lineId": "Nambu",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
+        },
+        {
+          "station": "Musashi-Kosugi",
+          "lineId": "Yokosuka",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
+        },
+        {
+          "station": "Musashi-Kosugi",
+          "lineId": "ShonanShinjuku",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
+        },
+        {
+          "station": "Musashi-Kosugi",
+          "lineId": "SotetsuJRDirect",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
         }
       ],
       "nameZh": "东急目黑线",
@@ -46604,8 +46811,13 @@
       "region": "Kanagawa Area",
       "type": "straight",
       "branchOf": "Nambu",
-      "durationTotalMin": null,
-      "durations": [],
+      "durationTotalMin": 7,
+      "durations": [
+        2,
+        1,
+        2,
+        2
+      ],
       "stations": [
         "Hama-Kawasaki",
         "Odasakae",
@@ -46618,14 +46830,16 @@
         {
           "station": "Hama-Kawasaki",
           "lineId": "Tsurumi",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/zh-CHT/estation/stations/1246.html"
         },
         {
           "station": "Hatchonawate",
           "lineId": "Keikyu",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK27.html"
         },
         {
           "station": "Shitte",
@@ -46886,6 +47100,12 @@
         {
           "station": "Ofuna",
           "lineId": "ShonanShinjuku",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Kawasaki",
+          "lineId": "Nambu",
           "type": "in",
           "note": ""
         }
@@ -54672,6 +54892,26 @@
         {
           "station": "Osaki",
           "lineId": "SaikyoKawagoe",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Musashi-Kosugi",
+          "lineId": "TokyuToyoko",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
+        },
+        {
+          "station": "Musashi-Kosugi",
+          "lineId": "TokyuMeguro",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
+        },
+        {
+          "station": "Musashi-Kosugi",
+          "lineId": "Nambu",
           "type": "in",
           "note": ""
         }

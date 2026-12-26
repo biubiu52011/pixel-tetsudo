@@ -4849,3 +4849,66 @@ test('武蔵野线2701：全日历/方向/实际停站的共通车队参考，�
  assert.equal(match(mk('2762M','Musashi-Urawa'))?.illustrationPng,png);
  assert.equal(match(mk('2762M','Higashi-Urawa')),null,'M号段不覆盖其E号段');
 });
+
+test('南武主线与浜川崎支线2701：现行车次、区段及真实来源限定线路代表图',()=>{
+ const api=root.TrainNumberPngRanges,mainPng='../images/列车/JR東日本/JR東日本_E233系_8000番台.png',
+  branchPng='../images/列车/JR東日本/JR東日本_E127系_0番台_南武支線.png';
+ const mk=(line,number,station,extra={})=>live({positionLineId:line,displayLineId:line,
+  sourceRailway:'odpt.Railway:JR-East.'+line,trainNumber:number,trainId:'odpt.Train:JR-East.'+line+'.'+number,
+  stationId:station,sourceFromStation:'odpt.Station:JR-East.'+line+'.'+station.replace(/-/g,''),
+  serviceDate:'2026-12-27',calendarType:'holiday',railDirection:'odpt.RailDirection:'+(parseInt(number)%2?'Outbound':'Inbound'),
+  trainType:'odpt.TrainType:JR-East.Local',...extra});
+ const match=p=>api.matchNambu2701LiveFleetReference(p);
+ assert.deepEqual(Object.values(api.nambu2701FleetNumbers.Nambu).map(v=>v.length),[198,169,202,164]);
+ assert.deepEqual(Object.values(api.nambu2701FleetNumbers.NambuBranch).map(v=>v.length),[39,39,41,41]);
+ for(const [line,sets] of Object.entries(api.nambu2701FleetNumbers)){
+  for(const [key,rows] of Object.entries(sets)){
+   const [calendarType,dir]=key.split('_');
+   for(const row of rows){
+    const [n,min,max,kind]=row.split(':');
+    assert.ok(+min<+max,row);
+    const p=mk(line,n,api.nambu2701Stations[line][min],{calendarType,serviceDate:calendarType==='holiday'?'2026-12-27':'2026-12-25',
+      railDirection:'odpt.RailDirection:'+dir,trainType:'odpt.TrainType:JR-East.'+(kind==='R'?'Rapid':'Local')});
+    const v=match(p),png=line==='Nambu'?mainPng:branchPng;
+    assert.equal(v?.illustrationPng,png,line+' '+row);
+    assert.equal(v.actualVehicleConfirmed,false);assert.equal(v.model,null);assert.equal(v.authorizesPNG,false);
+    const rendered=marker(p,line);
+    assert.equal(rendered.iconSrc,png,line+' '+row);
+    assert.equal(rendered.illustrative,true,row);
+   }
+  }
+ }
+ const p=mk('Nambu','404F','Musashi-Nakahara');
+ assert.equal(marker(p,'Nambu').iconSrc,mainPng);
+ for(const [n,st] of [['629F','Kawasaki'],['407F','Noborito'],['620F','Yako'],['413F','Noborito'],['544F','Inagi-Naganuma'],['650F','Musashi-Nakahara'],['426F','Tachikawa'],['608F','Tachikawa']]){
+  // 当前源列表中的车次逐一验证其实际时刻表区段，而不假设凌晨存车实际位置。
+  const line='Nambu',key='holiday_'+(parseInt(n)%2?'Outbound':'Inbound');
+  const row=api.nambu2701FleetNumbers[line][key].find(x=>x.startsWith(n+':'));
+  assert.ok(row,n);const min=+row.split(':')[1];
+  assert.equal(marker(mk(line,n,api.nambu2701Stations[line][min]),line).iconSrc,mainPng,n);
+ }
+ for(const bad of [{displayLineId:'NambuBranch'},{stationId:'Tachikawa',sourceFromStation:'odpt.Station:JR-East.Nambu.Tachikawa'},
+  {trainId:'odpt.Train:JR-East.NambuBranch.404F'},{railDirection:'Outbound'},{trainType:'odpt.TrainType:JR-East.Rapid'},
+  {calendarType:'weekday'},{sourceFromStation:'odpt.Station:JR-East.Nambu.Kawasaki'},
+  {serviceDate:'2027-03-13'},{estimated:true,positionSource:'supabase-train-run'},
+  {vehicleFormationConflict:true},{realtimeVehicleType:'E233系6000番台'},{trainNumberKind:'operation_fallback'},
+  {trainOperator:'JR-West'},{realtimePositionRecordPresent:false}]){
+  assert.equal(match({...p,...bad}),null,JSON.stringify(bad));
+ }
+ const branch=mk('NambuBranch','500H','Shitte');
+ assert.equal(marker(branch,'NambuBranch').iconSrc,branchPng);
+ assert.equal(marker(branch,'Nambu').kind,'unresolved');
+ assert.equal(marker({...branch,fusionRole:'branch',fusionLineId:'NambuBranch'},'Nambu').iconSrc,branchPng);
+ assert.equal(marker({...branch,fusionRole:'branch',fusionLineId:'Nambu'},'Nambu').kind,'unresolved');
+ assert.equal(match(mk('NambuBranch','411H','Hama-Kawasaki')),null,'411H仅从小田栄开行');
+ assert.ok(match(mk('NambuBranch','411H','Odasakae')));
+ assert.equal(match(mk('Nambu','9272M','Tachikawa',{trainType:'odpt.TrainType:JR-East.LimitedExpress'})),null);
+ assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');
+ const oldTitle=ctx._trainMarkerTitle;ctx._trainMarkerTitle=()=> '404F | 普通';
+ try{
+  for(const [lang,pattern] of [['zh-CN',/实际车型及编组未确认/],['ja',/実車種及び編成未確認/],['en',/actual model and formation unconfirmed/],['ko',/실제 차종 및 편성 미확인/]]){
+   root.currentLang=lang;
+   assert.match(ctx._trainMarkerAccessibleDescription(p,'Nambu',marker(p,'Nambu')),pattern);
+  }
+ }finally{ctx._trainMarkerTitle=oldTitle;delete root.currentLang;}
+});

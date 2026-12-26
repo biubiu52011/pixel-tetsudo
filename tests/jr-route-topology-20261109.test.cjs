@@ -486,3 +486,41 @@ test('武蔵野线26站25区间79分：双向换乘、站外步行及京叶直�
  assert.deepEqual(m.serviceBoundaries.find(b=>b.lineId==='Keiyo').approachStations,{'Nishi-Funabashi':['Funabashi-Hoten']});
  assert.deepEqual(lines.Keiyo.serviceBoundaries.find(b=>b.lineId==='Musashino').approachStations,{'Ichikawa-Shiohama':['Shin-Urayasu'],'Minami-Funabashi':['Shin-Narashino']});
 });
+
+test('南武线主线和支线站序、区间参考时间及双向换乘',()=>{
+ const a=lines.Nambu,b=lines.NambuBranch;
+ assert.equal(a.stations.length,26);assert.equal(b.stations.length,5);
+ assert.deepEqual(a.stations.filter(s=>b.stations.includes(s)),['Shitte']);
+ assert.equal(a.durationTotalMin,57);assert.equal(b.durationTotalMin,7);
+ for(const [id,l] of [['Nambu',a],['NambuBranch',b]]){
+  assert.equal(l.durations.length,l.stations.length-1);
+  assert.equal(l.durations.reduce((x,y)=>x+y,0),l.durationTotalMin);
+  assert.deepEqual(l.throughServices,[]);
+  l.stations.forEach((s,i)=>{assert.equal(data.lineStationOrder[id][s],i);assert.ok(data.stationLines[s].includes(id))});
+ }
+ const pairs=[
+  ['Nambu','Kashimada','Yokosuka','Shin-Kawasaki','out'],
+  ['Nambu','Kashimada','ShonanShinjuku','Shin-Kawasaki','out'],
+  ['Nambu','Kawasaki','Keikyu','Keikyu-Kawasaki','out'],
+  ['Nambu','Kawasaki','Daishi_Keikyu','Keikyu-Kawasaki','out'],
+  ['Nambu','Musashi-Kosugi','TokyuToyoko','Musashi-Kosugi','out'],
+  ['Nambu','Musashi-Kosugi','TokyuMeguro','Musashi-Kosugi','out'],
+  ['Nambu','Musashi-Kosugi','SotetsuJRDirect','Musashi-Kosugi','in'],
+  ['Nambu','Musashi-Mizonokuchi','TokyuDenEn','Mizonokuchi','out'],
+  ['Nambu','Musashi-Mizonokuchi','TokyuOimachi','Mizonokuchi','out'],
+  ['Nambu','Inadazutsumi','KeioSagami','Keio-Inadazutsumi','out'],
+  ['Nambu','Noborito','Odawara','Noborito','out'],
+  ['Nambu','Bubaigawara','KeioMain','Bubaigawara','in'],
+  ['NambuBranch','Hama-Kawasaki','Tsurumi','Hama-Kawasaki','out'],
+  ['NambuBranch','Hatchonawate','Keikyu','Hatchonawate','in'],
+  ['Nambu','Shitte','NambuBranch','Shitte','in']
+ ];
+ for(const [x,s,y,t,type] of pairs){
+  for(const [u,from,v,to] of [[x,s,y,t],[y,t,x,s]]){
+   const tf=lines[u].transferStations.find(m=>m.station===from&&m.lineId===v&&(m.toStation||from)===to);
+   assert.equal(tf?.type,type,u+' '+from+' -> '+v+' '+to);
+   assert.ok(lines[v].stations.includes(to));
+  }
+ }
+ assert.ok(Math.abs(data.stations.Mizonokuchi.lng-data.stations['Musashi-Mizonokuchi'].lng)<0.003);
+});
