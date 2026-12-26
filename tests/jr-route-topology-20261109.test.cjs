@@ -344,3 +344,47 @@ test('我孫子成田支线直通只能连接柏方向，天王台方向需普�
   assert.equal(t.through,through,from+'→'+to);
  }
 });
+
+test('京滨东北根岸47站、46区间129分、站内与异名步行换乘双向一致',()=>{
+ const l=lines.KeihinTohoku;
+ assert.deepEqual(l.stations,'Omiya Saitama-Shintoshin Yono Kita-Urawa Urawa Minami-Urawa Warabi Nishi-Kawaguchi Kawaguchi Akabane Higashi-Jujo Oji Kami-Nakazato Tabata Nishi-Nippori Nippori Uguisudani Ueno Okachimachi Akihabara Kanda Tokyo Yurakucho Shimbashi Hamamatsucho Tamachi Takanawa-Gateway Shinagawa Oimachi Omori Kamata Kawasaki Tsurumi Shin-Koyasu Higashi-Kanagawa Yokohama Sakuragicho Kannai Ishikawacho Yamate Negishi Isogo Shin-Sugita Yokodai Konandai Hongodai Ofuna'.split(' '));
+ l.stations.forEach((st,i)=>{assert.equal(data.lineStationOrder.KeihinTohoku[st],i);assert.ok(data.stationLines[st].includes('KeihinTohoku'));});
+ assert.equal(l.durations.length,46);assert.equal(l.durationTotalMin,129);
+ assert.equal(l.durations.reduce((a,b)=>a+b,0),129);
+ const window={UNIFIED_LINES:lines,STATION_COORDS:data.stations,currentLang:'ja',TrainsActiveSystemLineIds:[],
+  RailwayDB:{getAllLines:()=>lines,resolveLineName:id=>lines[id]?.nameJa||id},
+  LinePresentationService:{getMapBranchIds:()=>[],isIndependentLine:()=>false}};
+ const ctx=vm.createContext({window});
+ vm.runInContext(fs.readFileSync('js/trains-data.js','utf8'),ctx);
+ const map=id=>vm.runInContext('_getTransferMap('+JSON.stringify(id)+')',ctx);
+ const cases=[
+  ['Tokyo','Keiyo','Tokyo','in'],['Shinagawa','Keikyu','Shinagawa','in'],
+  ['Tokyo','TokaidoShinkansen','Tokyo','in'],['Shinagawa','TokaidoShinkansen','Shinagawa','in'],
+  ['Oji','Arakawa','Oji_Eki_Mae','out'],['Okachimachi','Ginza','Ueno-Hirokoji','out'],
+  ['Okachimachi','Oedo','Ueno-Okachimachi','out'],['Akihabara','Shinjuku','Iwamotocho','out'],
+  ...['Hibiya','Chiyoda','Mita'].map(id=>['Yurakucho',id,'Hibiya','out']),
+  ...['Asakusa','Oedo'].map(id=>['Hamamatsucho',id,'Daimon','out']),
+  ['Hamamatsucho','TokyoMonorail','Monorail-Hamamatsucho','in'],
+  ...['Asakusa','Keikyu'].map(id=>['Takanawa-Gateway',id,'Sengakuji','out']),
+  ...['Keikyu','Daishi_Keikyu'].map(id=>['Kawasaki',id,'Keikyu-Kawasaki','out']),
+  ['Tsurumi','Keikyu','Keikyu-Tsurumi','out'],['Shin-Koyasu','Keikyu','Keikyu-Shin-Koyasu','out'],
+  ['Oimachi','Rinkai','Oimachi','in'],['Ofuna','ShonanMonorail','Ofuna','in']];
+ for(const st of ['Omiya','Tokyo','Ueno'])for(const id of ['TohokuShinkansen','JoetsuShinkansen','HokurikuShinkansen','YamagataShinkansen','AkitaShinkansen'])cases.push([st,id,st,'in']);
+ for(const [st,id,dest,type] of cases){
+  for(const [a,s,b,t] of [['KeihinTohoku',st,id,dest],[id,dest,'KeihinTohoku',st]]){
+   const rows=lines[a].transferStations.filter(x=>x.station===s&&x.lineId===b&&(x.toStation||s)===t);
+   assert.equal(rows.length,1,a+' '+s+' '+b+' '+t);
+   assert.equal(rows[0].type,type);assert.ok(!rows[0].through);
+   // Shinkansen labels can collapse into a presentation group; raw edges checked above.
+   if(!id.endsWith('Shinkansen')){
+    const entries=(map(a)[s]||[]).filter(x=>x.lineId===b&&(x.toStation||s)===t);
+    assert.equal(entries.length,1,a+' '+s+' '+b+' '+t);
+    assert.equal(entries[0].type,type);assert.ok(!entries[0].through);
+   }
+  }
+ }
+ assert.ok(map('KeihinTohoku')['Higashi-Kanagawa'].some(t=>t.lineId==='Yokohama'&&t.through));
+ assert.ok(!map('KeihinTohoku').Oji.some(t=>t.lineId==='KansaiMain'));
+ assert.ok(!data.stationLines.Oji.includes('KansaiMain'));
+ assert.ok(data.stationLines['Oji-Nara'].includes('KansaiMain'));
+});

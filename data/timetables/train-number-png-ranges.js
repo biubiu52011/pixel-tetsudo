@@ -6839,6 +6839,91 @@
       Boundary:Object.freeze("621M 623M 625M 627M 629M 631M 633M 635M 637M 639M 641M 643M 645M".split(" "))
     })
   });
+  // JR 2701 623d1/d2/u1/u2：1255条定期车次＋34条年末年始日期列。
+  // ABC 南行奇数、北行偶数；横滨 K 直通列车方向恰好相反。
+  // 仅真实实时位置/完整 ODPT 身份，图库参考图，不确认实车或延长2611授权。
+  var keihin2701FleetNumbers=Object.freeze({
+    weekday_Southbound:Object.freeze({ABCLocal:Object.freeze("457B 463C 465C 461A 463A 401A 411B 403A 569C 413B 673C 507A 675C 565A 555B 511A 683C 739B 505A 687C 561C 759B 509A 617A 791C 515B 621A 613A 623A 617B 615A 619B 667A 631A 619A 621B 635A 625A 627A 739A 651B 667C 729A 745A 723B 733A 765C 747A 737A 771C 741A 757B 749A 725B 743A 777C 763C 771A 769A 779C 727B 861A 781C 741B 843B 885C 829B 833B 889C 869C 831B 835B 875C 895C 893C 863A 921B 897C 801A 883C 837B 811B 903A 915A 945B 913B 973C 947B 959B 949B 961C 933A 955B 1547B 1477C 1505A 1519A 1555B 1525A 1519B 1529A 1513A 1523B 1515B 1541A 1671C 1513B 1627A 1641B 1685C 1661C 1667C 1681C 1651B 1635A 1667A 1633B 1729B 1601A 1665C 1775C 1745B 1721A 1721B 1787C 1743A 1737B 1739A 1763A 1715A 1765A 1727B 1773C 1791C 1731B 1749B 1831A 1737A 1733A 1823B 1819A 1823A 1863C 1871A 1845A 1847A 1843B 1877C 1825B 1879C 1859B 1857B 1817A 1829A 1983C 1917B 1949A 1911A 1925A 1961A 1913B 1905A 1903A 1955B 1941A 1919B 1911B 1951B 2041B 2067A 2071C 2067C 2027A 2087C 2085C 2035A 2021A 2081C 2075C 2163A 2133A 2133B 2165C 2145B 2121B 2173C 2143A 2139A 2165A 2223A 2245A 2237A 2277C 2223B 2263C 2255B 2217A 2205A 2329A 2325B 2311A 2359B 2313B 2349A 2361A 2319B 2303A 2351B 2481C".split(" ")),
+      ABCRapid:Object.freeze("911A 945A 905A 947A 1019B 1023A 1013A 1017A 1015B 1017B 1071C 1049A 1035A 1077C 1037A 1019A 1165C 1125A 1179C 1129A 1143A 1123B 1171A 1141A 1127B 1113B 1205A 1141B 1233B 1261C 1219B 1281C 1245B 1285C 1215B 1201A 1247B 1275C 1335A 1221B 1355B 1337B 1365C 1315A 1313A 1373C 1343A 1349B 1371C 1333A 1427B 1345A 1437A 1447A 1433B 1423A 1479C 1417A 1445B 1417B 1471A 1449A".split(" ")),
+      KLocal:Object.freeze("516K 436K 530K 500K 644K 624K 712K 732K 726K 710K 718K 730K 714K 800K 844K 846K 808K 840K 932K 942K 1028K 1050K 1044K 1124K 1136K 1134K 1226K 1218K 1214K 1308K 1332K 1342K 1428K 1450K 1444K 1524K 1536K 1532K 1516K 1542K 1626K 1618K 1638K 1612K 1644K 1732K 1806K 1816K 1924K 1912K 1902K 2042K 2126K 2202K".split(" ")),
+      KRapid:Object.freeze("3938K 3912K 4022K 4002K 4016K 4146K 4106K 4138K 4212K 4222K 4202K 4316K 4346K 4306K 4438K 4412K 4422K 4502K".split(" "))}),
+    holiday_Southbound:Object.freeze({ABCLocal:Object.freeze("457B 465C 463A 401A 411B 403A 413B 507A 565A 555B 509A 505A 511A 561C 667A 515B 613A 617B 669A 619B 615A 621B 617A 667C 771A 651B 665C 719A 723B 769C 757B 771C 725B 773C 763C 775C 727B 741B 729B 861A 877C 831B 863A 833B 879C 801A 835B 811B 837B 803A 865A 913B 943B 907A 945B 959B 955B 909A 947B 1523A 1465C 1511A 1521B 1547B 1571A 1549B 1571C 1523B 1569C 1515A 1557B 1637B 1573C 1625A 1663C 1627A 1641B 1677C 1629B 1633B 1617A 1631B 1781C 1619A 1601A 1703A 1739B 1711B 1761A 1707A 1721A 1713B 1765C 1735B 1751B 1759B 1805A 1809A 1871C 1861C 1843B 1867A 1883C 1817B 1813A 1821B 1823A 1863C 1955B 1919B 1971A 1933B 1911A 1949B 1923B 1947B 1957B 1903A 1973C 1915A 2061A 2037B 2031B 2025A 2027A 2021A 2077C 2029B 2017A 2105A 2181C 2111B 2101A 2107A 2139B 2113B 2171C 2235B 2151B 2217B 2209A 2243B 2263C 2221B 2283C 2261C 2267A 2313A 2319B 2323A 2371A 2357B 2311A 2373C 2431B".split(" ")),
+      ABCRapid:Object.freeze("915B 1061C 911A 1067A 1049B 1017B 1023B 1013A 1015A 1069A 1021A 1019B 1017A 1065C 1151B 1021B 1119A 1171A 1181C 1171C 1161A 1169C 1183C 1157B 1131B 1173C 1211A 1163C 1235B 1241B 1249B 1229B 1243B 1277C 1215A 1233B 1255B 1201A 1317A 1211B 1347B 1303A 1319A 1313B 1323B 1307A 1361A 1359B 1321A 1309A 1431B 1361C 1451B 1467A 1435B 1417B 1481C 1413A 1443B 1469A 1483C 1419B 1555B".split(" ")),
+      KLocal:Object.freeze("532K 446K 514K 542K 626K 632K 746K 730K 700K 836K 844K 812K 928K 902K 914K 1042K 1010K 1134K 1132K 1124K 1246K 1206K 1250K 1312K 1328K 1302K 1414K 1442K 1410K 1534K 1532K 1524K 1646K 1606K 1650K 1702K 1820K 1812K 1924K 2018K 2126K 2224K".split(" ")),
+      KRapid:Object.freeze("3840K 3904K 3926K 4036K 4044K 4038K 4120K 4118K 4104K 4226K 4236K 4244K 4338K 4320K 4318K 4404K 4426K 4436K 4544K 4538K 4520K 4618K 4604K 4626K 4736K 4744K".split(" "))}),
+    weekday_Northbound:Object.freeze({ABCLocal:Object.freeze("454B 504A 460C 508A 414B 512A 416B 514A 418B 618A 420B 624A 626A 450B 566C 628A 522B 632A 564C 636A 570C 740A 556B 524B 742A 676C 562C 768A 678C 526B 680C 540B 684C 628B 560A 688C 630B 642B 674C 632B 792C 662A 634B 600A 782C 794C 636B 610B 796C 602A 668C 644B 798C 712B 772C 708A 746B 706A 820B 748B 764A 760C 826A 754B 830A 710A 738B 844A 814A 790C 704A 786C 846A 820A 758B 822A 838A 816A 832A 814B 866C 870C 812A 948A 816B 976C 818B 936A 866A 818A 834A 924A 950B 928A 928B 1434A 1484C 1532B 1400A 1564C 1474C 1544B 1520B 1542A 1536B 1662A 1514A 1526B 1572C 1630B 1548B 1636A 1532A 1618A 1662C 1644A 1646A 1722B 1676C 1622A 1724B 1670A 1678C 1742B 1656B 1616A 1728A 1758B 1616B 1782C 1648A 1710A 1724A 1746B 1760A 1712B 1894C 1704A 1802A 1768C 1754B 1740A 1888C 1718B 1710B 1712A 1850B 1840B 1714B 1866A 1870C 1866C 1800A 1826A 1886C 1884C 1860C 1920A 1880C 1874C 1834A 1962A 1832B 1928B 1964C 1944B 1932A 1920B 1942A 1948B 1938A 1964A 1972C 2022A 1930B 2044A 2036A 2076C 2022B 2062C 2016A 2042B 2104A 2024B 2154B 2110A 2158B 2128A 2112B 2148A 2166A 2160A 2118B 2102A 2250B 2140A 2210B 2280C 2240B 2262A 2270C 2232B 2226A 2344B 2284C 2334A 2220A 2374C 2364C 2320B 2438A".split(" ")),
+      ABCRapid:Object.freeze("922B 964C 940A 978C 1012B 942A 1040B 970A 1060C 1026B 1080C 1104A 1084C 1032B 1000A 1118B 1074C 1144B 1020B 1114B 1136B 1146B 1114A 1234A 1172C 1154B 1148B 1264C 1132A 1212A 1144A 1242A 1246A 1270C 1222A 1326B 1216A 1236A 1216B 1332B 1248A 1378C 1276C 1344B 1318A 1370A 1324A 1446B 1328A 1304A 1322B 1454B 1340A 1418B 1312B 1412A 1440B 1414B 1460C 1570C 1480C".split(" ")),
+      KLocal:Object.freeze("517K 637K 631K 601K 745K 725K 833K 811K 813K 827K 819K 915K 945K 947K 1039K 1013K 1123K 1103K 1117K 1247K 1207K 1239K 1313K 1323K 1303K 1417K 1447K 1407K 1539K 1513K 1545K 1523K 1625K 1603K 1637K 1633K 1643K 1717K 1719K 1727K 1739K 1813K 1845K 1933K 1907K 1917K 2025K 2013K 2003K 2001K 2143K 2131K 2227K 2303K".split(" ")),
+      KRapid:Object.freeze("4009K 4033K 4043K 4129K 4151K 4145K 4225K 4237K 4235K 4327K 4319K 4315K 4409K 4433K 4443K 4529K 4551K".split(" "))}),
+    holiday_Northbound:Object.freeze({ABCLocal:Object.freeze("504A 460C 414B 416B 418B 420B 566C 450B 564C 522B 568C 556B 670C 524B 672C 562C 674C 526B 540B 628B 560A 676C 630B 662A 632B 778C 600A 634B 610B 636B 602A 764A 612B 742B 706A 744B 758B 754B 708A 746B 714B 704A 710A 760C 748B 866A 822B 812A 816B 868A 818B 814A 864C 926B 820B 816A 870A 950B 970C 918A 1476C 1530B 1432B 1518A 1400A 1580C 1538B 1510B 1560A 1502A 1520A 1512B 1664C 1506A 1550B 1558B 1634B 1508A 1670C 1660C 1642B 1666A 1682C 1616B 1612A 1622A 1668A 1762C 1720B 1618B 1770A 1754B 1710A 1722B 1746B 1832B 1756B 1748B 1772C 1768C 1714A 1802A 1836B 1840B 1824A 1860A 1826A 1830B 1876C 1828B 1920A 1816A 1964C 1880C 1918A 1900A 1904A 1938B 1910B 1970C 1906A 1950B 1912B 2016B 1934B 2042B 2058B 2062C 2008A 2020B 2060C 2066A 2082C 2012A 2118B 2122A 2154B 2170A 2156B 2110A 2172C 2260A 2146B 2102A 2230B 2214A 2236B 2200A 2224A 2338B 2220A 2276C 2450B".split(" ")),
+      ABCRapid:Object.freeze("968C 974C 956B 1080C 972C 1060A 962C 1082C 1040B 1030B 1028B 1110A 1076C 1034B 1032B 1148B 1000A 1142B 1010B 1114A 1102A 1154B 1112B 1216A 1106A 1146B 1158B 1218A 1108A 1222B 1160C 1260A 1266A 1220A 1216B 1330B 1212A 1250B 1268A 1334B 1218B 1380C 1264C 1342B 1320B 1382C 1370A 1454B 1370C 1310A 1368C 1446B 1356B 1448B 1372C 1422B 1462C 1414A 1440B 1436B 1428B 1416A".split(" ")),
+      KLocal:Object.freeze("533K 647K 615K 743K 833K 827K 847K 945K 1005K 1027K 1137K 1145K 1139K 1221K 1219K 1205K 1327K 1337K 1345K 1439K 1421K 1419K 1505K 1527K 1537K 1645K 1639K 1621K 1719K 1705K 1751K 1727K 1741K 1837K 1701K 1803K 1845K 1921K 2013K 2025K 2119K 2131K 2227K 2325K".split(" ")),
+      KRapid:Object.freeze("3937K 4013K 4029K 4003K 4115K 4143K 4111K 4235K 4233K 4225K 4347K 4307K 4351K 4413K 4429K 4403K 4515K 4543K 4511K 4635K 4633K 4625K 4747K 4707K".split(" "))})
+  });
+  var keihin2701DatedFleetNumbers=Object.freeze({"weekday_Southbound":[],"holiday_Southbound":[["463C","Local","2027-01-01","except"],["9461A","Local","2027-01-01","only"],["461A","Local","2027-01-01","except"],["2355B","Local","2026-12-31","except"],["9355B","Local","2026-12-31","only"],["2403A","Local","2026-12-31","except"],["9403A","Local","2026-12-31","only"],["9447B","Local","2026-12-31","only"],["9437B","Local","2026-12-31","only"],["9425A","Local","2026-12-31","only"],["9121A","Local","2026-12-31","only"],["9107A","Local","2026-12-31","only"],["9217B","Local","2026-12-31","only"],["9213B","Local","2026-12-31","only"],["9255B","Local","2026-12-31","only"],["9319B","Local","2026-12-31","only"]],"weekday_Northbound":[],"holiday_Northbound":[["454B","Local","2027-01-01","except"],["460C","Local","2027-01-01","changed"],["2316A","Local","2026-12-31","except"],["9316A","Local","2026-12-31","only"],["2306A","Local","2026-12-31","except"],["9306A","Local","2026-12-31","only"],["2312B","Local","2026-12-31","except"],["9312B","Local","2026-12-31","only"],["9470A","Local","2026-12-31","only"],["9416B","Local","2026-12-31","only"],["9418B","Local","2026-12-31","only"],["9146B","Local","2026-12-31","only"],["9154B","Local","2026-12-31","only"],["9102A","Local","2026-12-31","only"],["9236B","Local","2026-12-31","only"],["9224A","Local","2026-12-31","only"],["9320A","Local","2026-12-31","only"],["8306A","Local","2026-12-31","only"]]});
+  function matchKeihin2701LiveFleetReference(p) {
+    if (!p) return null;
+    var line = p.positionLineId;
+    var rail = String(p.sourceRailway||"");
+    if (line!=="KeihinTohoku" ||
+        String(p.displayLineId || line)!==line || rail!=="odpt.Railway:JR-East.KeihinTohokuNegishi" ||
+        [p.trainOperator,p.operator,p.trainOwner,p.assignmentOperator].some(function(op){
+          return op && !["JR-East","odpt.Operator:JR-East","odpt.TrainOwner:JR-East"].includes(op);
+        }) ||
+        /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||"")) ||
+        p.vehicleIdentityStatus==="EXACT" || p.vehicleResolvedUpstream===true ||
+        p.vehicleResolvedFromRealtime===true || p.actualVehicleConfirmed===true ||
+        p.vehicleFormationId || p.vehicleFormationConflict || p.vehicleArtworkConflict ||
+        p.physicalCarEvidenceConflict || p.realtimeVehicleType || p.realtimeDerivedVehicleType ||
+        p.vehicleType || p.vehicleIconPath ||
+        (Array.isArray(p.vehicleFormationCandidates) && p.vehicleFormationCandidates.length) ||
+        (p.vehicleResolution && (p.vehicleResolution.identityStatus==="EXACT" ||
+          p.vehicleResolution.physicalCarEvidenceConflict===true)) ||
+        (p.vehicleResolutionLineId && p.vehicleResolutionLineId!==line) ||
+        (p.vehiclePlan && (p.vehiclePlan.confirmed===true || p.vehiclePlan.status==="PLANNED_MODEL")) ||
+        !/^odpt\.TrainType:JR-East\.(?:Local|Rapid)$/.test(String(p.trainType||"")))
+      return null;
+    var number=String(p.trainNumber||""), date=String(p.serviceDate||"");
+    var parsedDay=new Date(date+"T12:00:00Z"), cal=sourceCalendar(p);
+    var dir=String(p.railDirection||"").split(/[.:]/).pop();
+    var type=String(p.trainType||"").split(".").pop(), through=number.endsWith("K");
+    if (!/^[1-9][0-9]{2,3}[ABCK]$/.test(number) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(parsedDay.getTime()) ||
+        parsedDay.toISOString().slice(0,10)!==date || date<"2026-12-21" || date>="2027-03-13" ||
+        !cal || !["Northbound","Southbound"].includes(dir) ||
+        (parseInt(number,10)%2===0)!==((dir==="Northbound")!==through) ||
+        p.estimated!==false || p.positionSource!=="realtime-api" ||
+        p.realtimePositionRecordPresent===false || p.handoverEvidenceOnly===true ||
+        p.trainId!=="odpt.Train:JR-East.KeihinTohokuNegishi."+number) return null;
+    var key=cal+"_"+dir, group=(through?"K":"ABC")+type;
+    var regular=keihin2701FleetNumbers[key][group].includes(number);
+    var dated=keihin2701DatedFleetNumbers[key].filter(function(row){
+      return row[0]===number && row[1]===type;
+    });
+    // 取消的日期不得使用该常规车次；指定运行/变更日期须精确命中。
+    if (dated.some(function(row){return row[3]==="except"&&date===row[2];})) return null;
+    if (!regular && !dated.some(function(row){
+      return row[3]==="except"?date!==row[2]:date===row[2];
+    })) return null;
+    // K车的京滨东北/根岸运行段只能位于东神奈川及以南。
+    if (through && !["Higashi-Kanagawa","Yokohama","Sakuragicho","Kannai",
+      "Ishikawacho","Yamate","Negishi","Isogo","Shin-Sugita","Yokodai",
+      "Konandai","Hongodai","Ofuna"].includes(p.stationId)) return null;
+    var model=through?"E233系6000番台":"E233系1000番台";
+    var labels=[].concat(p.plannedVehicleCandidates||[], p.vehiclePlan&&p.vehiclePlan.models||[]);
+    if (p.canonicalPlannedVehicleReference && p.canonicalPlannedVehicleReference.model)
+      labels.push(p.canonicalPlannedVehicleReference.model);
+    if (labels.some(function(label){return label!==model;})) return null;
+    var png="../images/列车/JR東日本/JR東日本_E233系_"+(through?"6000":"1000")+"番台.png";
+    var gallery=root.VehicleGaragePngMap;
+    if (!gallery || typeof gallery.matchModelPath!=="function" || !gallery.matchModelPath(model,png,line)) return null;
+    return {lineId:line,trainNumber:number,serviceDate:date,calendar:cal,
+      numberSource:"odpt-live-jreast-train-id",numberScope:through?"2701-keihin-yokohama-through":"2701-keihin-local-fleet",
+      referenceOnly:true,authorizesIllustration:true,authorizesPNG:false,actualVehicleConfirmed:false,
+      model:null,formationId:null,illustrationModel:model,illustrationPng:png,
+      status:"UNCONFIRMED_LIVE_FLEET_REFERENCE"};
+  }
+
   function matchJoban2701LiveFleetReference(p) {
     if (!p) return null;
     var line = p.positionLineId;
@@ -7155,6 +7240,9 @@
     matchChuoRapidLiveReference:matchChuoRapidLiveReference,
     matchOmeItsukaichiFleetReference:matchOmeItsukaichiFleetReference,
     matchYokohamaFleetReference:matchYokohamaFleetReference,
+    matchKeihin2701LiveFleetReference:matchKeihin2701LiveFleetReference,
+    keihin2701FleetNumbers:keihin2701FleetNumbers,
+    keihin2701DatedFleetNumbers:keihin2701DatedFleetNumbers,
     matchJoban2701LiveFleetReference:matchJoban2701LiveFleetReference,
     joban2701FleetNumbers:joban2701FleetNumbers,
     yokohama2701FleetNumbers:yokohama2701FleetNumbers,

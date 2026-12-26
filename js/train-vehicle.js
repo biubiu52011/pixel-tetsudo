@@ -6199,6 +6199,20 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
         ?"yokohama-live-fleet-reference-not-actual":"yokohama-scheduled-fleet-reference-not-actual"} : null;
   }
 
+  // 京滨东北与横滨线直通：仅按核验车队显示参考图，不确认实际车型。
+  function lookupKeihin2701LiveFleetIllustration(p) {
+    var ranges=window.TrainNumberPngRanges;
+    var ref=ranges && typeof ranges.matchKeihin2701LiveFleetReference==="function"
+      ? ranges.matchKeihin2701LiveFleetReference(p) : null;
+    if (!ref || ref.referenceOnly!==true || ref.authorizesIllustration!==true ||
+        ref.authorizesPNG!==false || ref.actualVehicleConfirmed!==false ||
+        ref.model!==null || ref.formationId!==null) return null;
+    var png=normalizeGalleryPngPath(ref.illustrationPng);
+    return png ? {kind:"vehicle",iconSrc:png,planned:true,illustrative:true,
+      representativeOnly:true,referenceOnly:true,actualVehicleConfirmed:false,
+      illustrationModel:ref.illustrationModel,
+      illustrationRole:"keihin-2701-live-fleet-reference-not-actual"} : null;
+  }
   // 常磐快速、中距离及定期特急：区分车队而不确认实际车型。
   function lookupJoban2701LiveFleetIllustration(p) {
     var ranges=window.TrainNumberPngRanges;
@@ -7399,6 +7413,10 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       lookupYokohamaFleetIllustration(p) : null;
     if (yokohamaIllustration) return artworkFailed === true
       ? {kind:"unresolved",iconSrc:""} : yokohamaIllustration;
+    var keihin2701Illustration = !identityConfirmed ?
+      lookupKeihin2701LiveFleetIllustration(p) : null;
+    if (keihin2701Illustration) return artworkFailed === true
+      ? {kind:"unresolved",iconSrc:""} : keihin2701Illustration;
     var joban2701Illustration = !identityConfirmed ?
       lookupJoban2701LiveFleetIllustration(p) : null;
     if (joban2701Illustration) return artworkFailed === true

@@ -4644,3 +4644,73 @@ test('常磐线2701拒绝不明来源、异线、伪造位置、错车种、临�
     }
   }finally{ctx._trainMarkerTitle=oldTitle;delete root.currentLang;}
 });
+
+function keihin2701(number,extra={}){
+  const through=number.endsWith('K');
+  return live({trainNumber:number,trainId:'odpt.Train:JR-East.KeihinTohokuNegishi.'+number,
+    positionLineId:'KeihinTohoku',displayLineId:'KeihinTohoku',
+    sourceRailway:'odpt.Railway:JR-East.KeihinTohokuNegishi',
+    serviceDate:'2026-12-26',calendarType:'holiday',stationId:through?'Yokohama':'Omiya',
+    railDirection:(parseInt(number)%2===0)!==through?'Northbound':'Southbound',
+    trainType:'odpt.TrainType:JR-East.Local',realtimePositionRecordPresent:true,...extra});
+}
+test('京滨东北2701四表1255常规车次、34特殊日期列、现场46车次：区分E233-1000与横滨E233-6000',()=>{
+  const api=root.TrainNumberPngRanges;
+  let count=0, exceptions=0;
+  for(const [key,groups] of Object.entries(api.keihin2701FleetNumbers)){
+    const [calendarType,railDirection]=key.split('_');
+    for(const [group,ns] of Object.entries(groups)){
+      assert.equal(new Set(ns).size,ns.length,key+group);count+=ns.length;
+      const type=group.endsWith('Rapid')?'Rapid':'Local';
+      const expected=group.startsWith('K')?'E233系6000番台':'E233系1000番台';
+      for(const n of ns){
+        const p=keihin2701(n,{calendarType,railDirection,serviceDate:calendarType==='weekday'?'2026-12-25':'2026-12-26',
+          trainType:'odpt.TrainType:JR-East.'+type});
+        const original=JSON.stringify(p),ref=api.matchKeihin2701LiveFleetReference(p);
+        assert.equal(ref?.illustrationModel,expected,key+'/'+group+'/'+n);
+        assert.equal(ref.authorizesPNG,false);assert.equal(ref.actualVehicleConfirmed,false);
+        assert.equal(ref.model,null);assert.equal(ref.formationId,null);
+        assert.equal(root.TrainVehicle.lookupTrainNumberRangePng(p),null);
+        const spec=marker(p,'KeihinTohoku');
+        assert.equal(spec.illustrationRole,'keihin-2701-live-fleet-reference-not-actual',n);
+        assert.equal(spec.illustrationModel,expected);assert.equal(JSON.stringify(p),original);
+        assert.equal(api.matchKeihin2701LiveFleetReference({...p,railDirection:railDirection==='Northbound'?'Southbound':'Northbound'}),null);
+        assert.equal(api.matchKeihin2701LiveFleetReference({...p,trainType:'odpt.TrainType:JR-East.'+(type==='Local'?'Rapid':'Local')}),null);
+      }
+    }
+    for(const [n,type,date,rule] of api.keihin2701DatedFleetNumbers[key]){
+      exceptions++;
+      const p=keihin2701(n,{calendarType,railDirection,serviceDate:date,trainType:'odpt.TrainType:JR-East.'+type});
+      assert.equal(!!api.matchKeihin2701LiveFleetReference(p),rule!=='except',n+'/'+date);
+      if(rule!=='changed')assert.equal(!!api.matchKeihin2701LiveFleetReference({...p,serviceDate:'2026-12-26'}),rule==='except',n);
+    }
+  }
+  assert.equal(count,1255);assert.equal(exceptions,34);
+  const observed=["1510B","4747K","1719K","1710A","1739B","1560A","1601A","1619A","1520A","1781C","1512B","1631B","1617A","1664C","1506A","1633B","1550B","1629B","1558B","1677C","1634B","1641B","1508A","1627A","1663C","1670C","1660C","1625A","1642B","1573C","1637B","1666A","1557B","1682C","1515A","1616B","1569C","1612A","1622A","1523B","1668A","1549B","1720B","1618B","1547B","1754B"];
+  for(const n of observed){
+    const p=keihin2701(n,{trainType:'odpt.TrainType:JR-East.'+(n==='4747K'?'Rapid':'Local')});
+    assert.equal(marker(p,'KeihinTohoku').illustrationModel,n.endsWith('K')?'E233系6000番台':'E233系1000番台',n);
+  }
+});
+test('京滨东北2701参考图拒绝伪造来源、旧日期、车型冲突、K车错误区间与时刻推定',()=>{
+  const api=root.TrainNumberPngRanges,p=keihin2701('1510B');
+  for(const extra of [{trainId:''},{trainId:'KeihinTohoku_1510B'},{serviceDate:'2026-12-20'},{serviceDate:'2027-03-13'},{serviceDate:'2027-02-30'},
+    {calendarType:'unknown'},{railDirection:'Southbound'},{trainOwner:'JR-Central'},{displayLineId:'Yokohama'},
+    {sourceRailway:'odpt.Railway:JR-East.KeihinTohoku'},{trainType:'odpt.TrainType:JR-East.Rapid'},
+    {positionSource:'supabase-train-run',estimated:true},{estimated:true},{realtimePositionRecordPresent:false},
+    {trainNumberKind:'entity_id_fallback'},{vehicleFormationId:'101'},{vehicleArtworkConflict:true},
+    {physicalCarEvidenceConflict:true},{vehicleResolvedUpstream:true},{vehicleResolution:{identityStatus:'EXACT'}},
+    {plannedVehicleCandidates:['E233系6000番台']},{vehiclePlan:{models:['E233系6000番台']}}])
+    assert.equal(api.matchKeihin2701LiveFleetReference({...p,...extra}),null,JSON.stringify(extra));
+  const k=keihin2701('4747K',{trainType:'odpt.TrainType:JR-East.Rapid'});
+  assert.equal(api.matchKeihin2701LiveFleetReference({...k,stationId:'Shin-Koyasu'}),null);
+  assert.ok(api.matchKeihin2701LiveFleetReference({...k,stationId:'Higashi-Kanagawa'}));
+  assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');
+  const oldTitle=ctx._trainMarkerTitle;ctx._trainMarkerTitle=()=> '1510B | 普通';
+  try{
+    for(const [lang,pattern] of [['zh-CN',/实际车型及编组未确认/],['ja',/実車種及び編成未確認/],['en',/actual model and formation unconfirmed/],['ko',/실제 차종 및 편성 미확인/]]){
+      root.currentLang=lang;
+      assert.match(ctx._trainMarkerAccessibleDescription(p,'KeihinTohoku',marker(p,'KeihinTohoku')),pattern);
+    }
+  }finally{ctx._trainMarkerTitle=oldTitle;delete root.currentLang;}
+});

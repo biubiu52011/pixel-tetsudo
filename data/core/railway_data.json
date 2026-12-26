@@ -19162,7 +19162,7 @@
       "region": "Kanto Area",
       "type": "straight",
       "image": "../images/鉄道/JR東日本/京浜東北線.png",
-      "durationTotalMin": 75,
+      "durationTotalMin": 129,
       "branchOf": null,
       "stations": [
         "Omiya",
@@ -19214,53 +19214,52 @@
         "Ofuna"
       ],
       "durations": [
+        3,
+        2,
+        3,
+        3,
+        3,
+        4,
+        3,
+        2,
+        5,
+        2,
+        3,
+        2,
+        3,
         2,
         2,
         2,
         2,
         2,
+        3,
         2,
         2,
         2,
+        3,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        4,
+        3,
+        4,
+        3,
+        4,
         2,
         2,
         2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4
       ],
       "throughServices": [
         "Yokohama"
@@ -19527,8 +19526,10 @@
         {
           "station": "Tokyo",
           "lineId": "Keiyo",
-          "type": "out",
-          "note": "地下深層，徒歩約10分"
+          "type": "in",
+          "note": "駅構内・徒歩約10〜15分",
+          "evidenceUrl": "https://media.jreast.co.jp/articles/905",
+          "withinStation": true
         },
         {
           "station": "Tokyo",
@@ -19671,8 +19672,10 @@
         {
           "station": "Shinagawa",
           "lineId": "Keikyu",
-          "type": "out",
-          "note": "京急品川，徒歩約3分"
+          "type": "in",
+          "note": "連絡改札",
+          "evidenceUrl": "https://keikyufaq.fastcloud.jp/fa/keikyucall/web/knowledge775.html",
+          "withinStation": true
         },
         {
           "station": "Shinagawa",
@@ -19835,15 +19838,19 @@
           "station": "Hamamatsucho",
           "lineId": "TokyoMonorail",
           "toStation": "Monorail-Hamamatsucho",
-          "type": "out",
-          "note": "モノレール浜松町，徒歩約2分",
-          "walkMinutes": 2
+          "type": "in",
+          "note": "乗換専用改札",
+          "walkMinutes": 2,
+          "evidenceUrl": "https://www.jreast.co.jp/press/2017/tokyo/20180131_t01.pdf",
+          "withinStation": true
         },
         {
           "station": "Shin-Koyasu",
           "lineId": "Keikyu",
           "toStation": "Keikyu-Shin-Koyasu",
-          "note": "Keikyu-Shin-Koyasu"
+          "note": "",
+          "type": "out",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK32.html"
         },
         {
           "station": "Higashi-Kanagawa",
@@ -19860,19 +19867,25 @@
           "station": "Takanawa-Gateway",
           "lineId": "Asakusa",
           "toStation": "Sengakuji",
-          "note": "Sengakuji"
+          "note": "",
+          "type": "out",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/sengakuji.html"
         },
         {
           "station": "Okachimachi",
           "lineId": "Oedo",
           "toStation": "Ueno-Okachimachi",
-          "note": "Ueno-Okachimachi"
+          "note": "",
+          "type": "out",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/ueno-okachimachi.html"
         },
         {
           "station": "Tsurumi",
           "lineId": "Keikyu",
           "toStation": "Keikyu-Tsurumi",
-          "note": "Keikyu-Tsurumi"
+          "note": "",
+          "type": "out",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK29.html"
         },
         {
           "station": "Tamachi",
@@ -19901,6 +19914,225 @@
           "note": "",
           "toStation": "Naka-Okachimachi",
           "evidenceUrl": "https://www.tokyometro.jp/station/naka-okachimachi/index.html"
+        },
+        {
+          "station": "Omiya",
+          "lineId": "TohokuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/350.html"
+        },
+        {
+          "station": "Omiya",
+          "lineId": "JoetsuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/350.html"
+        },
+        {
+          "station": "Omiya",
+          "lineId": "HokurikuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/350.html"
+        },
+        {
+          "station": "Omiya",
+          "lineId": "YamagataShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/350.html"
+        },
+        {
+          "station": "Omiya",
+          "lineId": "AkitaShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/350.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "TohokuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "JoetsuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "HokurikuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "YamagataShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "AkitaShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "TohokuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "JoetsuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "HokurikuShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "YamagataShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "AkitaShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "TokaidoShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Shinagawa",
+          "lineId": "TokaidoShinkansen",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/788.html"
+        },
+        {
+          "station": "Oji",
+          "lineId": "Arakawa",
+          "toStation": "Oji_Eki_Mae",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/toden/stations/oji-ekimae/index.html"
+        },
+        {
+          "station": "Okachimachi",
+          "lineId": "Ginza",
+          "toStation": "Ueno-Hirokoji",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/ueno-hirokoji/index.html"
+        },
+        {
+          "station": "Akihabara",
+          "lineId": "Shinjuku",
+          "toStation": "Iwamotocho",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/iwamotocho.html"
+        },
+        {
+          "station": "Yurakucho",
+          "lineId": "Hibiya",
+          "toStation": "Hibiya",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/hibiya.html"
+        },
+        {
+          "station": "Yurakucho",
+          "lineId": "Chiyoda",
+          "toStation": "Hibiya",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/hibiya.html"
+        },
+        {
+          "station": "Yurakucho",
+          "lineId": "Mita",
+          "toStation": "Hibiya",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/hibiya.html"
+        },
+        {
+          "station": "Hamamatsucho",
+          "lineId": "Asakusa",
+          "toStation": "Daimon",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/daimon.html"
+        },
+        {
+          "station": "Hamamatsucho",
+          "lineId": "Oedo",
+          "toStation": "Daimon",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/daimon.html"
+        },
+        {
+          "station": "Takanawa-Gateway",
+          "lineId": "Keikyu",
+          "toStation": "Sengakuji",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/sengakuji.html"
+        },
+        {
+          "station": "Kawasaki",
+          "lineId": "Keikyu",
+          "toStation": "Keikyu-Kawasaki",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK20.html"
+        },
+        {
+          "station": "Kawasaki",
+          "lineId": "Daishi_Keikyu",
+          "toStation": "Keikyu-Kawasaki",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK20.html"
+        },
+        {
+          "station": "Oimachi",
+          "lineId": "Rinkai",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Ofuna",
+          "lineId": "ShonanMonorail",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "京滨东北线・根岸线",
@@ -21787,7 +22019,9 @@
           "station": "Tokyo",
           "lineId": "KeihinTohoku",
           "type": "in",
-          "note": ""
+          "note": "駅構内・徒歩約10〜15分",
+          "evidenceUrl": "https://media.jreast.co.jp/articles/905",
+          "withinStation": true
         },
         {
           "station": "Tokyo",
@@ -24517,6 +24751,14 @@
           "toStation": "Shin-Nihonbashi",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Ueno-Hirokoji",
+          "lineId": "KeihinTohoku",
+          "toStation": "Okachimachi",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.tokyometro.jp/station/ueno-hirokoji/index.html"
         }
       ],
       "nameZh": "银座线",
@@ -25322,6 +25564,14 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.tokyometro.jp/station/line_hibiya/index.html"
+        },
+        {
+          "station": "Hibiya",
+          "lineId": "KeihinTohoku",
+          "toStation": "Yurakucho",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/hibiya.html"
         }
       ],
       "nameZh": "日比谷线",
@@ -26208,7 +26458,9 @@
           "station": "Sengakuji",
           "lineId": "KeihinTohoku",
           "toStation": "Takanawa-Gateway",
-          "note": "Takanawa-Gateway"
+          "note": "",
+          "type": "out",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/sengakuji.html"
         },
         {
           "station": "Higashi-Nihombashi",
@@ -26237,6 +26489,14 @@
           "toStation": "Togoshi-ginza",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Daimon",
+          "lineId": "KeihinTohoku",
+          "toStation": "Hamamatsucho",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/daimon.html"
         }
       ],
       "nameZh": "浅草线",
@@ -26485,6 +26745,14 @@
           "toStation": "Tamachi",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Hibiya",
+          "lineId": "KeihinTohoku",
+          "toStation": "Yurakucho",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/hibiya.html"
         }
       ],
       "nameZh": "三田线",
@@ -26780,6 +27048,14 @@
         {
           "station": "Iwamotocho",
           "lineId": "ChuoSobuLocal",
+          "toStation": "Akihabara",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/iwamotocho.html"
+        },
+        {
+          "station": "Iwamotocho",
+          "lineId": "KeihinTohoku",
           "toStation": "Akihabara",
           "type": "out",
           "note": "",
@@ -27132,7 +27408,9 @@
           "station": "Ueno-Okachimachi",
           "lineId": "KeihinTohoku",
           "toStation": "Okachimachi",
-          "note": "Okachimachi"
+          "note": "",
+          "type": "out",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/ueno-okachimachi.html"
         },
         {
           "station": "Shinjuku-Nishiguchi",
@@ -27194,6 +27472,14 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://tef.or.jp/tmg/access.html"
+        },
+        {
+          "station": "Daimon",
+          "lineId": "KeihinTohoku",
+          "toStation": "Hamamatsucho",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/daimon.html"
         }
       ],
       "isSixShapedLoop": true,
@@ -27496,6 +27782,14 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.jreast.co.jp/en/renrakuteiki/pdf/03_02a.pdf"
+        },
+        {
+          "station": "Hibiya",
+          "lineId": "KeihinTohoku",
+          "toStation": "Yurakucho",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/hibiya.html"
         }
       ],
       "branches": [
@@ -31049,7 +31343,9 @@
           "station": "Shinagawa",
           "lineId": "KeihinTohoku",
           "type": "in",
-          "note": ""
+          "note": "連絡改札",
+          "evidenceUrl": "https://keikyufaq.fastcloud.jp/fa/keikyucall/web/knowledge775.html",
+          "withinStation": true
         },
         {
           "station": "Shinagawa",
@@ -31179,7 +31475,9 @@
           "station": "Keikyu-Shin-Koyasu",
           "lineId": "KeihinTohoku",
           "toStation": "Shin-Koyasu",
-          "note": "Shin-Koyasu"
+          "note": "",
+          "type": "out",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK32.html"
         },
         {
           "station": "Keikyu-Shin-Koyasu",
@@ -31202,7 +31500,9 @@
           "station": "Keikyu-Tsurumi",
           "lineId": "KeihinTohoku",
           "toStation": "Tsurumi",
-          "note": "Tsurumi"
+          "note": "",
+          "type": "out",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK29.html"
         },
         {
           "station": "Kanazawa-Hakkei",
@@ -31220,6 +31520,22 @@
             "source": "https://www.keikyu.co.jp/ride/kakueki/KK35.html",
             "confidence": "HIGH"
           }
+        },
+        {
+          "station": "Sengakuji",
+          "lineId": "KeihinTohoku",
+          "toStation": "Takanawa-Gateway",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/subway/stations/sengakuji.html"
+        },
+        {
+          "station": "Keikyu-Kawasaki",
+          "lineId": "KeihinTohoku",
+          "toStation": "Kawasaki",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK20.html"
         }
       ],
       "nameZh": "本线",
@@ -32583,7 +32899,9 @@
           "station": "Oji_Eki_Mae",
           "lineId": "KeihinTohoku",
           "toStation": "Oji",
-          "note": "Oji"
+          "note": "",
+          "type": "out",
+          "evidenceUrl": "https://www.kotsu.metro.tokyo.jp/toden/stations/oji-ekimae/index.html"
         },
         {
           "station": "Machiya_Eki_Mae",
@@ -33433,6 +33751,14 @@
           "type": "in",
           "note": "Keikyu-Kawasaki",
           "toStation": "Keikyu-Kawasaki"
+        },
+        {
+          "station": "Keikyu-Kawasaki",
+          "lineId": "KeihinTohoku",
+          "toStation": "Kawasaki",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK20.html"
         }
       ],
       "nameZh": "京急大师线",
@@ -44242,9 +44568,11 @@
           "station": "Monorail-Hamamatsucho",
           "lineId": "KeihinTohoku",
           "toStation": "Hamamatsucho",
-          "type": "out",
-          "note": "JR浜松町，徒歩約2分",
-          "walkMinutes": 2
+          "type": "in",
+          "note": "乗換専用改札",
+          "walkMinutes": 2,
+          "evidenceUrl": "https://www.jreast.co.jp/press/2017/tokyo/20180131_t01.pdf",
+          "withinStation": true
         },
         {
           "station": "Tenku-Bashi",
@@ -47050,7 +47378,8 @@
           "station": "Tokyo",
           "lineId": "KeihinTohoku",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
         },
         {
           "station": "Tokyo",
@@ -47123,7 +47452,8 @@
           "station": "Ueno",
           "lineId": "KeihinTohoku",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
         },
         {
           "station": "Ueno",
@@ -47166,7 +47496,8 @@
           "station": "Omiya",
           "lineId": "KeihinTohoku",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/350.html"
         },
         {
           "station": "Omiya",
@@ -47413,7 +47744,8 @@
           "station": "Omiya",
           "lineId": "KeihinTohoku",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/350.html"
         },
         {
           "station": "Omiya",
@@ -47561,6 +47893,20 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "KeihinTohoku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "KeihinTohoku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
         }
       ],
       "nameZh": "上越新干线",
@@ -47706,6 +48052,27 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Omiya",
+          "lineId": "KeihinTohoku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/350.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "KeihinTohoku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "KeihinTohoku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
         }
       ],
       "nameZh": "北陆新干线",
@@ -47891,6 +48258,27 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Omiya",
+          "lineId": "KeihinTohoku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/350.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "KeihinTohoku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "KeihinTohoku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
         }
       ],
       "nameZh": "山形新干线",
@@ -48008,6 +48396,27 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Omiya",
+          "lineId": "KeihinTohoku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/350.html"
+        },
+        {
+          "station": "Ueno",
+          "lineId": "KeihinTohoku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/204.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "KeihinTohoku",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
         }
       ],
       "nameZh": "秋田新干线",
@@ -48105,7 +48514,8 @@
           "station": "Tokyo",
           "lineId": "KeihinTohoku",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
         },
         {
           "station": "Tokyo",
@@ -48178,7 +48588,8 @@
           "station": "Shinagawa",
           "lineId": "KeihinTohoku",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/788.html"
         },
         {
           "station": "Shinagawa",
@@ -65717,8 +66128,7 @@
     ],
     "Oji": [
       "KeihinTohoku",
-      "Namboku",
-      "KansaiMain"
+      "Namboku"
     ],
     "Kami-Nakazato": [
       "KeihinTohoku"
