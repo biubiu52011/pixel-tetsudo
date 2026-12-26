@@ -767,6 +767,7 @@
 
       var currentCalendars = getCurrentCalendars();
       var currentMin = getCurrentMinutes();
+      var motionSampleAt = Date.now();
       // SQL/ODPT 时刻表描述计划时刻。运营商/线路状态
       // 不测量本列车的延误：将从文本推导的最坏
       // 15/60 分钟应用到所有服务会在警报变化时回拨每趟列车。
@@ -1803,6 +1804,7 @@
         var foundInService = false;
         var segmentToIndex = null;
         var segmentProgress = 0;
+        var motionState = "planned-at-stop";
         var lastDepartedStop = null;
         var canonicalNumberStop = null;
 
@@ -1844,6 +1846,7 @@
             segmentToIndex = idx;
             var _segDur = Math.max(1, effectiveArrival - lastDepartedStop.time);
             segmentProgress = Math.max(0, Math.min(1, (adjustedCurrentMin - lastDepartedStop.time) / _segDur));
+            motionState = "planned-running";
             canonicalNumberStop = lastDepartedStop.sourceStop || null;
             break;
           }
@@ -1857,6 +1860,8 @@
           }
           // 尚未发车（停车中或未到达）即停——列车不会越过本站
           if (effectiveDeparture !== null && adjustedCurrentMin < effectiveDeparture) {
+            if (arrTime != null && depTime != null && adjustedCurrentMin >= arrTime)
+              motionState = "planned-dwell";
             break;
           }
         }
@@ -2780,6 +2785,8 @@
             operationReferences: operation.references,
             segmentToIndex: segmentToIndex,
             segmentProgress: segmentProgress,
+            motionState: motionState,
+            motionSampleAt: motionSampleAt,
             extrapolated: false,
             trainType: effectivePublishedTrainType || tt['odpt:trainType'] || '',
             trainOwner: _trainOwner,

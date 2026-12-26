@@ -111,3 +111,35 @@ test('裁剪地图范围不接收不可见主线、共轨、延伸和支线失�
   x.set('D','N','J');assert.equal(x.check(),false);
   x.set('A','K','L');assert.equal(x.check(),true);
 });
+
+test('计划本地位置刷新按计算耗时自适应，纯实时保持15秒',()=>{
+  const interval=vm.runInNewContext('('+block(fusion,'_visiblePositionTickInterval')+')');
+  assert.equal(interval(false,0),15000);
+  assert.equal(interval(true,20),3000);
+  assert.equal(interval(true,80),6000);
+  assert.equal(interval(true,200),15000);
+});
+test('真实停站只使用明确状态，TripUpdate终点不作为运动证据',()=>{
+  const phase=vm.runInNewContext('('+block(fusion,'_realtimeMotionState')+')');
+  for(const [n,s] of [[0,'approaching'],[1,'stopped'],[2,'running']])
+    assert.equal(phase({'gtfs:currentStatus':n}),'observed-'+s);
+  assert.equal(phase({'gtfs:tripId':'a','odpt:toStation':'B'}),'observed-unknown');
+  assert.equal(phase({'odpt:fromStation':'A','odpt:toStation':null}),'observed-stopped');
+  assert.equal(phase({'odpt:fromStation':'A','odpt:toStation':'B'}),'observed-running');
+  assert.equal(phase({'pt:observedToStation':null,'odpt:toStation':'Z'}),'observed-stopped');
+  assert.equal(phase({'pt:observedToStation':false,'odpt:toStation':'Z'}),'observed-unknown');
+  assert.equal(phase({}),'observed-unknown');
+});
+test('连续计划位置延长匀速插值，停站、校时、切换来源和后台恢复不重播',()=>{
+  const motion=vm.runInNewContext('('+block(render,'_trainMotionTransition')+')');
+  const a={positionSource:'timetable',serviceDate:'2026-12-26',positionLineId:'A',
+    stationIndex:1,segmentToIndex:2,segmentProgress:.2,motionSampleAt:10000,motionState:'planned-running'};
+  const b={...a,motionSampleAt:13000,segmentProgress:.25};
+  let m=motion(a,b,15);
+  assert.equal(m.snap,false);assert.equal(m.linear,true);assert.equal(m.duration,2820);
+  for(const n of [{...b,motionState:'planned-dwell'},{...b,motionState:'observed-stopped'},
+    {...b,segmentProgress:.1},{...b,positionSource:'realtime'},
+    {...b,serviceDate:'2026-12-27'},{...b,motionSampleAt:30000},{...b,motionSampleAt:10000}])
+    assert.equal(motion(a,n,15).snap,true);
+  assert.equal(motion(a,{...b,motionState:'observed-running'},15).linear,false);
+});

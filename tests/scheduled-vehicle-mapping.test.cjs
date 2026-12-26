@@ -115,3 +115,24 @@ test("the scheduled plan is tied to the source timetable and cannot establish ac
   assert.ok(pos.vehiclePlan.sourceUrl.startsWith("https://timetables.jreast.co.jp/"));
   assert.equal(pos.vehiclePlan.crossLineEvidence.calendarType,"holiday");
 });
+
+test("plan clock exposes running or explicit dwell without promoting either to realtime",()=>{
+  const running=positions("9999E")[0];
+  assert.equal(running.motionState,"planned-running");
+  assert.equal(running.motionSampleAt,Tokyo2026Date.now());
+  assert.equal(running.estimated,true);
+  assert.ok(running.segmentProgress>0&&running.segmentProgress<1);
+  const t=timetable("9999E");
+  const stops=t["odpt:trainTimetableObject"];
+  stops[1]["odpt:arrivalTime"]="16:15";
+  stops[1]["odpt:departureStation"]=stops[1]["odpt:arrivalStation"];
+  stops[1]["odpt:departureTime"]="16:20";
+  stops.push({"odpt:arrivalStation":"odpt.Station:JR-East.UenoTokyo.Shinagawa","odpt:arrivalTime":"16:30"});
+  t["odpt:destinationStation"]=["odpt.Station:JR-East.UenoTokyo.Shinagawa"];
+  const dwellLine={...line,stations:["Ueno","Tokyo","Shinagawa"]};
+  const dwell=w.TrainPositionEstimator.estimateLinePositions("UenoTokyo",dwellLine,[t],{},"JR-East",{UenoTokyo:dwellLine})[0];
+  assert.ok(dwell);
+  assert.equal(dwell.motionState,"planned-dwell");
+  assert.equal(dwell.estimated,true);
+  assert.equal(dwell.segmentToIndex,null);
+});

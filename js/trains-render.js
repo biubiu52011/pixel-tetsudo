@@ -3099,6 +3099,31 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     _moveTrainLabels(trainLayer, trainUid, px, py, p, lineId, marker);
   }
 
+  // 动画只追随已计算的位置。停站与来源切换是状态变化，不重放旧轨迹。
+  function _trainMotionTransition(previous, next, distance) {
+    var state = next && next.motionState || "";
+    var before = previous && previous.motionState || "";
+    var planned = state === "planned-running";
+    var elapsed = Number(next && next.motionSampleAt) - Number(previous && previous.motionSampleAt);
+    var sameScope = !!previous && previous.positionSource === next.positionSource &&
+      previous.positionFeed === next.positionFeed &&
+      previous.serviceDate === next.serviceDate &&
+      previous.positionLineId === next.positionLineId &&
+      previous.fusionLineId === next.fusionLineId &&
+      previous.fusionRole === next.fusionRole;
+    var sameSegment = sameScope && previous.stationIndex === next.stationIndex &&
+      previous.segmentToIndex === next.segmentToIndex;
+    // 计划校时导致回拨，或过了长时间才恢复，都直接采用当前坐标。
+    var correction = planned && sameSegment && Number(next.segmentProgress) < Number(previous.segmentProgress);
+    var stop = /^(?:planned-dwell|planned-at-stop|observed-stopped)$/.test(state);
+    var continuous = planned && before === "planned-running" && sameSegment &&
+      Number.isFinite(elapsed) && elapsed > 0 && elapsed <= 6500 && !correction;
+    return { snap: stop || !sameScope || correction ||
+        (planned && before === "planned-running" && (!Number.isFinite(elapsed) || elapsed <= 0 || elapsed > 6500)),
+      linear: continuous, duration: continuous ? Math.max(250, Math.min(5800, elapsed * 0.94)) :
+        Math.max(350, Math.min(3000, Math.round(distance * 35))) };
+  }
+
   function updateTrainLayer(svg, positions, stationCoords, lineId, line, geometry) {
     var trainLayer = svg.querySelector('.train-layer');
     if (!trainLayer) return;
@@ -3216,6 +3241,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       }
 
       if (existingIcon) {
+        var _previousPosition = existingIcon._trainPosition;
         existingIcon._trainPosition = p;
         // 同一列车和标记类型可以切换到另一张认证 PNG，而不必
         // 重建标记，也不保留过期的 SVG/PNG 图片。
@@ -3305,7 +3331,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         }
         // 只平滑连续更新；恢复、修正和跳过的
         // 区段直接跳到当前证据位置，不重演过去的行驶过程。
-        var _shouldSnap = !_hasDisplayPos || !_sameLine || !_indexContinuous ||
+        var _transition = _trainMotionTransition(_previousPosition, p, _distance);
+        var _shouldSnap = _transition.snap || !_hasDisplayPos || !_sameLine || !_indexContinuous ||
           _loopCorrection || !isFinite(_distance) || _distance > _snapDistance;
 
         if (_shouldSnap || _distance <= 0.5) {
@@ -3322,10 +3349,10 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           // 变量过去会导致所有回调都移动最后一列车。
           (function(_icon, trainUid, p, _startX, _startY, _targetX, _targetY,
               _targetIdx, _targetNextIdx, _targetRoutePos, _useLoopRoute,
-              _startRoutePos, _routeDiff, _loopRect, _dx, _dy, _distance) {
+              _startRoutePos, _routeDiff, _loopRect, _dx, _dy, _distance, _motion) {
           // 让移动时长响应实际位移，不要把
           // 每次更新都拉伸到固定的 14 秒。
-          var _animDur = Math.max(350, Math.min(3000, Math.round(_distance * 35)));
+          var _animDur = _motion.duration;
           var _animStart = performance.now();
           _positionTrainComponent(_icon, trainLayer, svgNS, trainUid,
             _startX, _startY, p, lineId, isLoop);
@@ -3333,7 +3360,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
             if (!_icon.isConnected || document.hidden) { _icon._moveRaf = 0; return; }
             var _t = Math.min(1, (now - _animStart) / _animDur);
             // Smoothstep：不超调，终点可确定。
-            var _ease = _t * _t * (3 - 2 * _t);
+            var _ease = _motion.linear ? _t : _t * _t * (3 - 2 * _t);
             var _curX, _curY;
             if (_useLoopRoute) {
               var _curRoutePos = _startRoutePos + _routeDiff * _ease;
@@ -3365,7 +3392,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           _icon._moveRaf = requestAnimationFrame(_animFrame);
           })(existingIcon, trainUid, p, _startX, _startY, _targetX, _targetY,
             _targetIdx, _targetNextIdx, _targetRoutePos, _useLoopRoute,
-            _startRoutePos, _routeDiff, _loopRect, _dx, _dy, _distance);
+            _startRoutePos, _routeDiff, _loopRect, _dx, _dy, _distance, _transition);
         }
       } else {
         existingIcon = _createTrainComponent(trainLayer, svgNS, trainUid,

@@ -4,6 +4,14 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-26 — 列车运动状态与 GTFS-RT 位置审计
+
+- 审计：原生 Train API 优先、GTFS VehiclePosition 适配及匹配的 TripUpdate 延误/终点仍走已有融合链；原动画每 15 秒计算计划位置但仅追赶 0.35–3 秒，形成移动—等待的播放感。保留 GTFS current_status 与 TripUpdate 合并前的位置字段，未知状态不冒充停站；TripUpdate 目的地不作为运动状态证据。
+- 前台计划位置以墙上时间重新估算运行/计划停站，3/6/15 秒按计算耗时自适应；保留 SQL、外部 API 缓存周期及后台暂停。连续计划区间平滑跟随，明确停站、校时、服务日期/来源切换与长间隔恢复直接对齐；不外推实时位置、不增加未发车列车或更改图标、站序、轨道布局。
+- `DataFusion.getPositionMotionAudit(lineId)` 提供原生 Train API / GTFS VehiclePosition / 计划推定、匹配 TripUpdate、阶段、失效区段及计算耗时。仅代表当前融合快照，不是每路实时接口的在线实测审计。
+- 对齐 main 相关源文件和脚本指纹后，15 个相关 Node 测试文件 111/111 通过、五个 JS 语法检查及七页生成校验通过。本地工作副本非完整最新仓库，完整 CI、Pages 和现场实时状态回读待确认；未写 SQL/Edge。
+
+
 
 ## 2026-12-23 — 常磐线快速/中距离灰点、站序与换乘联审
 

@@ -12,3 +12,8 @@ test('GTFS missing or invalid timestamps never become current browser time',()=>
  assert.equal((source.match(/"gtfs:tripUpdateTimestampKind": timestampKind/g)||[]).length,2);
  assert.match(source,/update\["gtfs:tripUpdateTimestampKind"\] === "missing"/);
 });
+
+test('GTFS 车辆状态采集不以TripUpdate终点替代原始位置证据',()=>{
+ assert.equal((source.match(/"gtfs:currentStatus":/g)||[]).length,2);
+ assert.match(source,/position\["pt:observedToStation"\] = Object\.prototype\.hasOwnProperty\.call\(position, "odpt:toStation"\)/);
+});

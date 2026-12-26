@@ -410,6 +410,7 @@
   // 运营商数组重复解析。
   var _lastPositionSourceRefs = Object.create(null);
   var _lastPositionLoadAt = 0;
+  var _lastPositionLoadCost = 0;
   var _lastPositionHealth = Object.create(null);
   var _initialized = false;
   var _cacheTimer = null;
@@ -452,11 +453,35 @@
   // ========== 融合轮询生命周期（E1: visibilitychange 暂停/恢复） ==========
   // 后台标签页暂停 15s fuseAll + saveToCache；回前台立即融合一次再恢复周期——
   // 后台页不再产生计算与 IDB 写入开销（配合 odpt-unified 的拉取暂停双管齐下）。
+  // 只加密当前有计划数据的详情页本地计算，网络轮询和 SQL 缓存策略不变。
+  function _visiblePositionTickInterval(hasPlan, lastCost) {
+    if (!hasPlan) return 15000;
+    return lastCost >= 200 ? 15000 : lastCost >= 80 ? 6000 : 3000;
+  }
+
+  function _realtimeMotionState(record) {
+    var status = record["gtfs:currentStatus"];
+    if (status === 0) return "observed-approaching";
+    if (status === 1) return "observed-stopped";
+    if (status === 2) return "observed-running";
+    // GTFS 适配后的 fromStation 可能是最近站/目标站，不能用它
+    // 或 TripUpdate 的终点推断实际停站；未提供状态就是未知。
+    if (record["gtfs:tripId"] || record["gtfs:timestampKind"]) return "observed-unknown";
+    var hasOriginal = Object.prototype.hasOwnProperty.call(record, "pt:observedToStation");
+    if (!hasOriginal && record["gtfs:tripUpdateTimestamp"]) return "observed-unknown";
+    var key = hasOriginal ? "pt:observedToStation" : "odpt:toStation";
+    if (!Object.prototype.hasOwnProperty.call(record, key)) return "observed-unknown";
+    var to = record[key];
+    if (to === null || to === "" || to === record["odpt:fromStation"]) return "observed-stopped";
+    return typeof to === "string" && to ? "observed-running" : "observed-unknown";
+  }
+
   function startFusionPolling() {
     if (_cacheTimer) return;
     // 仅 SQL 线路没有 Train API 轮询来推进分钟时钟。
     // 复用现有计时器；根据墙上时间重新计算，不重放路径。
     // 本地 tick 在现有十分钟缓存过期前复用 SQL。
+    var lastPlanCheck = 0;
     if (!_positionTimer) _positionTimer = setInterval(function() {
       if (document.hidden || (window.location.pathname || "").indexOf("trains.html") < 0) return;
       var lid = (window.location.hash || "").replace(/^#/, "");
@@ -464,17 +489,26 @@
       var estimator = window.TrainPositionEstimator;
       var date = estimator && estimator.getCurrentServiceDate ? estimator.getCurrentServiceDate() : "";
       var ids = window.TrainsActivePositionLineIds || window.TrainsActiveSystemLineIds || [lid];
-      ids.forEach(function(id) {
-        // 只有 SQL 成功后才标记日期；临时错误在下一分钟重试。
-        var needsSqlPlan = !!(window.ODPTClient && window.ODPTClient.usesSqlTimetable &&
-          window.ODPTClient.usesSqlTimetable(id));
-        if (date && needsSqlPlan && (_positionServiceDate[id] !== date ||
-            Date.now() - (_positionLoadedAt[id] || 0) >= 600000)) {
-          ensureTimetable(id).catch(function() {});
-        }
+      var now = Date.now();
+      if (now - lastPlanCheck >= 15000) {
+        lastPlanCheck = now;
+        ids.forEach(function(id) {
+          // 只有 SQL 成功后才标记日期；临时错误在后续检查重试。
+          var needsSqlPlan = !!(window.ODPTClient && window.ODPTClient.usesSqlTimetable &&
+            window.ODPTClient.usesSqlTimetable(id));
+          if (date && needsSqlPlan && (_positionServiceDate[id] !== date ||
+              Date.now() - (_positionLoadedAt[id] || 0) >= 600000)) {
+            ensureTimetable(id).catch(function() {});
+          }
+        });
+      }
+      var hasPlan = ids.some(function(id) {
+        return !!(date && _positionServiceDate[id] === date) ||
+          (odptData.realtimePositions[id] || []).some(function(p) { return p && p.estimated === true; });
       });
-      loadTrainPositions();
-    }, 15000);
+      var interval = _visiblePositionTickInterval(hasPlan, _lastPositionLoadCost);
+      if (now - _lastPositionLoadAt >= interval - 250) loadTrainPositions();
+    }, 3000);
 
     // 融合由来源驱动：ODPT 更新和 SQL 时刻表完成
     // 使用脏融合；初始化和显式刷新仍使用 fuseAll()。
@@ -612,7 +646,7 @@
     (after || []).forEach(function(a) {
       var b = previous[_positionIdentity(a)];
       if (!b) { result.position = result.display = result.metadata = true; return; }
-      ['stationIndex','segmentToIndex','segmentProgress','positionSource','estimated','railDirection'].forEach(function(k) {
+      ['stationIndex','segmentToIndex','segmentProgress','positionSource','estimated','railDirection','motionState'].forEach(function(k) {
         if (a[k] !== b[k]) result.position = true;
       });
       // The PNG matcher also depends on source/calendar, published number,
@@ -637,7 +671,8 @@
         if (a[k] !== b[k]) result.display = true;
       });
       if (a.sourceUpdatedAt !== b.sourceUpdatedAt || a.sourceValidUntil !== b.sourceValidUntil ||
-          a.sourceReceivedAt !== b.sourceReceivedAt || a.sourceFrequency !== b.sourceFrequency) result.metadata = true;
+          a.sourceReceivedAt !== b.sourceReceivedAt || a.sourceFrequency !== b.sourceFrequency ||
+          a.positionFeed !== b.positionFeed || a.tripUpdateMatched !== b.tripUpdateMatched) result.metadata = true;
     });
     return result;
   }
@@ -1875,6 +1910,9 @@
               typeName: typeName,
               estimated: false,
               positionSource: "realtime-api",
+              motionState: _realtimeMotionState(t),
+              positionFeed: t["gtfs:timestampKind"] ? "gtfs-vehicle-position" : "native-train-api",
+              tripUpdateMatched: Object.prototype.hasOwnProperty.call(t, "pt:observedToStation"),
               // Preserve ODPT dynamic-data freshness metadata for the train UI.
               // Do not synthesize timestamps here: dc:date/dct:valid/frequency belong
               // to the source response and are needed to distinguish fresh vs stale.
@@ -2650,7 +2688,7 @@
         });
         _lastPositionLoadAt = Date.now();
         loadTrainPositions._calibrated = true;
-        _perfRecord("loadTrainPositions", _perfStart, { dirty: Object.keys(_positionDirty).length, positionLines: Object.keys(posMap || {}).length });
+        _lastPositionLoadCost = _perfRecord("loadTrainPositions", _perfStart, { dirty: Object.keys(_positionDirty).length, positionLines: Object.keys(posMap || {}).length });
       } catch(e) { _perfRecord("loadTrainPositions:error", _perfStart); console.debug("[DataFusion] loadTrainPositions->fuseDirty error:", e.message); }
 
     } catch(e) { console.debug("[DataFusion] loadTrainPositions error:", e.message); }
@@ -2822,6 +2860,29 @@
     getLine: function(lineId) { var data = window.DATA_FUSION || _lastFusedData; return data && data.lines ? data.lines[lineId] : null; },
     getOdptData: function() { return odptData; },
     getRealtimePositions: function(lineId) { return odptData.realtimePositions[lineId] || []; },
+    // 只读诊断：来源、状态与时效独立计数，不把计划当成实测。
+    getPositionMotionAudit: function(lineId) {
+      var rows = odptData.realtimePositions[lineId] || [];
+      var sources = Object.create(null), states = Object.create(null), feeds = Object.create(null);
+      var fresh = 0, stale = 0, estimated = 0, tripUpdates = 0;
+      rows.forEach(function(p) {
+        var source = p.positionSource || "unknown", state = p.motionState || "unknown";
+        sources[source] = (sources[source] || 0) + 1;
+        states[state] = (states[state] || 0) + 1;
+        var feed = p.estimated === true ? "timetable-estimate" : p.positionFeed || "unknown";
+        feeds[feed] = (feeds[feed] || 0) + 1;
+        if (p.tripUpdateMatched === true) tripUpdates++;
+        if (p.estimated === true) estimated++;
+        else if (source === "realtime-api") {
+          if (_isFreshRealtimePosition(p)) fresh++; else stale++;
+        }
+      });
+      return { lineId: lineId, total: rows.length, fresh: fresh, stale: stale,
+        estimated: estimated, sources: sources, states: states, feeds: feeds,
+        matchedTripUpdates: tripUpdates, expiredScopes: _readRealtimeExpiryScopes(lineId).length,
+        computedAt: _lastPositionLoadAt,
+        computationCostMs: _lastPositionLoadCost };
+    },
     getRealtimeExpiryScopes: _readRealtimeExpiryScopes,
     getRealtimePositionExpiry: _getRealtimePositionExpiry,
     isFreshRealtimePosition: _isFreshRealtimePosition,

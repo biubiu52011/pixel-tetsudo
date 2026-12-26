@@ -1291,6 +1291,7 @@
                 "vehicleCarNumber": physicalCar || (vehicleLabel && vehicleLabel !== tripId ? vehicleLabel : ""),
                 "vehicleLabel": String(vehicleLabel || ""),
                 "gtfs:currentStopSequence": currentStopSequence,
+                "gtfs:currentStatus": _gtfsField(vehicle, 4),
                 "odpt:vehicleType": vehicleType,
                 "gtfs:vehicleEvidenceKind": _toeiGtfsVehicleEvidenceKind(vehicleId, vehicleLabel, tripId, vehicleType),
                 "gtfs:timestampKind": timestampKind,
@@ -1518,6 +1519,10 @@
                 if(isFinite(expires)&&expires<Date.now())update=null;
             }
             if (!update) return position;
+            // 保留原始位置字段：TripUpdate 的终点不是 VehiclePosition 的实际区间。
+            if (!Object.prototype.hasOwnProperty.call(position, "pt:observedToStation"))
+                position["pt:observedToStation"] = Object.prototype.hasOwnProperty.call(position, "odpt:toStation")
+                    ? position["odpt:toStation"] : false;
             if (update["odpt:destinationStation"] && update["odpt:destinationStation"].length) position["odpt:destinationStation"] = update["odpt:destinationStation"];
             if (update["odpt:toStation"]) position["odpt:toStation"] = update["odpt:toStation"];
             if (/^odpt\.Railway:Toei\./.test(sourceRailway) &&
@@ -1760,6 +1765,7 @@
                 "gtfs:rawVehicleLabel": String(vehicleLabel || ""),
                 "odpt:vehicleType": model,
                 "gtfs:currentStopSequence": Number(_gtfsField(vehicle, 3)) || 0,
+                "gtfs:currentStatus": _gtfsField(vehicle, 4),
                 "gtfs:stopId": stopId,
                 "gtfs:vehicleEvidenceKind": _toeiGtfsVehicleEvidenceKind(vehicleId, physicalLabel, tripId, model),
                 "gtfs:timestampKind": timestampKind,
