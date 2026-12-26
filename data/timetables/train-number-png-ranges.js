@@ -6908,7 +6908,9 @@
     // K车的京滨东北/根岸运行段只能位于东神奈川及以南。
     if (through && !["Higashi-Kanagawa","Yokohama","Sakuragicho","Kannai",
       "Ishikawacho","Yamate","Negishi","Isogo","Shin-Sugita","Yokodai",
-      "Konandai","Hongodai","Ofuna"].includes(p.stationId)) return null;
+      "Konandai","Hongodai","Ofuna"].some(function(st){
+        return st.replace(/-/g,"").toLowerCase()===String(p.stationId||"").replace(/-/g,"").toLowerCase();
+      })) return null;
     var model=through?"E233系6000番台":"E233系1000番台";
     var labels=[].concat(p.plannedVehicleCandidates||[], p.vehiclePlan&&p.vehiclePlan.models||[]);
     if (p.canonicalPlannedVehicleReference && p.canonicalPlannedVehicleReference.model)
@@ -6919,6 +6921,84 @@
     if (!gallery || typeof gallery.matchModelPath!=="function" || !gallery.matchModelPath(model,png,line)) return null;
     return {lineId:line,trainNumber:number,serviceDate:date,calendar:cal,
       numberSource:"odpt-live-jreast-train-id",numberScope:through?"2701-keihin-yokohama-through":"2701-keihin-local-fleet",
+      referenceOnly:true,authorizesIllustration:true,authorizesPNG:false,actualVehicleConfirmed:false,
+      model:null,formationId:null,illustrationModel:model,illustrationPng:png,
+      status:"UNCONFIRMED_LIVE_FLEET_REFERENCE"};
+  }
+
+  // JR 2701 641u1/u2/d1/d2：仅统计绫濑以北至少一个有时刻车站的 JR 列。
+  // 相邻 Metro 列仅核验北千住共享旅客区段；不采用 Metro 的不同号码/车种。
+  // 每项：完整公开车次:站序最小值:站序最大值（不含实际时刻）。
+  // https://timetables.jreast.co.jp/2701/timetable-v/641u1.html
+  // https://timetables.jreast.co.jp/2701/timetable-v/641u2.html
+  // https://timetables.jreast.co.jp/2701/timetable-v/641d1.html
+  // https://timetables.jreast.co.jp/2701/timetable-v/641d2.html
+  var jobanLocal2701Stations=Object.freeze(["Kita-Senju","Ayase","Kameari","Kanamachi","Matsudo","Kita-Matsudo","Mabashi","Shin-Matsudo","Kita-Kogane","Minami-Kashiwa","Kashiwa","Kita-Kashiwa","Abiko","Tennodai","Toride"]);
+  var jobanLocal2701FleetNumbers=Object.freeze({
+    weekday_Inbound:Object.freeze("400K:0:4 440E:0:12 414K:0:12 550S:0:12 500K:0:12 602K:0:4 530S:0:12 608S:0:4 616K:0:12 618K:0:12 604K:0:4 620K:0:12 646S:0:14 706K:0:4 622K:0:12 608K:0:14 624K:0:12 634S:0:14 636S:0:14 738S:0:12 612S:1:14 726K:0:12 740S:0:10 714S:0:14 748S:0:12 740E:0:14 714K:0:10 728K:0:12 744S:0:4 720S:0:14 760E:0:10 732S:0:14 730K:0:12 748E:0:10 700S:0:14 742S:0:14 816S:0:4 806S:0:10 702S:0:14 854S:0:12 850S:0:14 822K:0:4 810S:0:12 812K:0:12 842E:0:12 820K:0:12 822S:0:12 918K:0:12 956E:0:12 944E:0:12 902K:0:12 930S:0:12 924S:0:12 960S:0:12 1016K:0:12 1058S:0:12 1026S:0:12 1030K:0:12 1042S:0:12 1002S:0:12 1150S:0:12 1110S:0:12 1120K:0:12 1152E:0:12 1104K:0:12 1154S:0:12 1244E:0:12 1234S:0:12 1224S:0:12 1222K:0:12 1216K:0:12 1226K:0:12 1326S:0:12 1352S:0:12 1342S:0:12 1330S:0:12 1300K:0:12 1360S:0:12 1420K:0:12 1458S:0:12 1404K:0:12 1444S:0:12 1444E:0:12 1430K:0:12 1524S:0:12 1510S:0:12 1516K:0:12 1556S:0:12 1614K:0:4 1526S:0:12 1554S:0:12 1642S:0:12 1634S:0:12 1600K:0:12 1620S:0:12 1622K:0:12 1620K:0:12 1746S:0:4 1726K:0:12 1704K:0:12 1752S:0:12 1744E:0:12 1706K:0:12 1712S:0:12 1700S:0:12 1810S:0:12 1828S:0:10 1816K:0:12 1822S:0:14 1814K:0:10 1852E:0:12 1812K:0:14 1816S:0:10 1854S:0:12 1946E:0:10 1836S:0:12 1830K:0:14 1918K:0:10 1904S:0:14 1948S:0:12 1964E:0:10 1932S:0:14 1906S:0:12 1938S:0:10 1924S:0:14 1926S:0:12 1948E:0:10 1928K:0:14 2008S:0:10 1958S:0:14 1960E:0:14 2056E:0:10 2026K:0:14 2012S:0:10 2052S:0:14 2020S:0:12 2014S:0:12 2000S:0:12 2010S:0:12 2002S:0:12 2160S:0:12 2122S:0:12 2116S:0:10 2104K:0:12 2100K:0:12 2142E:0:12 2130K:0:12 2204S:0:12 2264E:0:12 2214K:0:12 2244S:0:12 2228K:0:12 2258S:0:12 2312S:0:12 2320S:0:12 2324S:0:12 2300S:0:12 2308K:0:12 2416S:4:12 2400K:4:12".split(" ")),
+    holiday_Inbound:Object.freeze("400K:0:4 414K:0:12 440E:0:12 516K:0:12 504K:0:4 502K:0:12 518K:0:12 500K:0:12 512S:0:12 620K:0:12 628S:0:12 622K:0:12 632S:0:4 616S:0:12 630S:0:12 618S:0:12 620S:0:12 714K:0:12 724K:0:12 722S:0:12 708K:0:12 740E:0:12 700S:0:12 716K:0:12 726K:0:12 836S:0:12 802K:0:12 838S:0:12 818K:0:12 828K:0:12 800K:0:12 848E:0:12 812S:0:12 840S:0:12 924S:0:12 932S:0:12 944E:0:12 930S:0:12 928S:0:12 914K:0:12 924K:0:12 1022S:0:12 1026S:0:12 1020S:0:12 1026K:0:12 1036S:0:12 1002K:0:12 1138S:0:12 1112K:0:12 1134S:0:12 1100S:0:12 1142S:0:12 1122K:0:12 1244E:0:12 1200K:0:12 1214K:0:12 1212S:0:12 1220K:0:12 1232S:0:12 1320S:0:12 1330S:0:12 1336S:0:12 1348E:0:12 1338S:0:12 1362E:0:12 1434S:0:12 1404S:0:12 1424K:0:12 1426K:0:12 1516K:1:4 1444E:0:12 1402K:0:12 1514K:0:12 1512K:0:12 1520K:0:12 1528K:0:12 1520S:0:12 1522K:0:12 1636S:0:12 1600S:0:12 1638S:0:12 1600K:0:12 1634S:0:12 1632S:0:12 1724K:0:12 1730S:0:12 1716K:0:12 1748E:0:12 1714K:0:12 1762E:0:12 1820K:0:12 1804S:0:12 1860E:0:12 1826K:0:12 1836S:0:12 1812K:0:12 1938S:0:12 1928K:0:12 1934S:0:12 1922K:0:12 1924K:0:12 1900S:0:12 2042S:0:12 2012S:0:12 2020S:0:12 2062E:0:12 2058E:0:12 2110K:0:12 2126K:0:12 2128S:0:12 2110S:0:12 2228K:0:12 2222K:0:12 2216K:0:12 2230S:0:12 2200S:0:12 2312S:0:12 2320S:0:12 2332S:0:12 2310K:0:12 2426K:4:12 2410S:4:12".split(" ")),
+    weekday_Outbound:Object.freeze("451S:4:12 401K:0:12 531S:0:12 547S:0:14 509K:1:14 535S:0:14 609S:1:4 537S:0:14 613S:1:14 539S:0:12 615S:1:14 541E:0:14 621S:1:14 541S:0:10 633S:0:14 601S:0:14 615K:0:10 643S:0:14 561E:0:10 603S:0:14 549E:0:10 651S:0:14 607S:0:10 555S:0:12 645S:0:4 611S:0:12 613K:0:12 643E:0:12 717S:0:4 721K:0:12 723S:0:12 723K:0:4 719K:0:12 757E:0:12 645E:0:12 703K:0:12 825K:0:4 731S:0:12 725S:0:12 761S:0:12 817K:0:12 811K:0:12 815K:0:4 759S:0:12 827S:0:12 931K:0:12 847S:0:4 943S:0:12 903S:0:12 951S:0:12 911S:0:12 921S:0:12 1021K:0:12 953E:0:12 1005K:0:12 1055S:0:12 1045E:0:12 1035S:0:12 1125S:0:12 1023K:0:12 1117K:0:12 1027K:0:12 1127S:0:12 1153S:0:12 1243S:0:12 1131S:0:12 1201K:0:12 1161S:0:12 1221K:0:12 1259S:0:12 1305K:0:12 1245S:0:12 1345E:0:12 1231K:0:12 1325S:0:12 1311S:0:12 1417K:0:12 1357S:0:12 1427S:0:12 1355S:0:12 1443S:0:12 1435S:0:12 1501K:0:12 1423K:0:12 1521K:0:12 1427K:0:12 1505K:0:12 1553S:0:12 1645E:0:12 1607K:0:12 1613S:0:12 1601S:0:12 1611S:0:12 1623S:0:14 1617K:0:12 1729S:0:10 1613K:0:14 1653E:0:12 1715K:0:10 1631K:0:14 1755S:0:12 1717S:0:10 1705S:0:14 1737S:0:12 1747E:0:10 1733S:0:14 1749S:0:12 1719K:0:10 1725S:0:14 1707S:0:12 1865E:0:10 1729K:0:14 1827S:0:12 1839S:0:10 1759S:0:14 1861E:0:14 1849E:0:10 1827K:0:14 1809S:0:10 1853S:0:14 1957E:0:10 1821S:0:12 1913S:0:10 1915S:0:12 1901S:0:12 1823K:0:12 1911S:0:12 1803S:0:12 1961S:0:12 1917K:0:12 1923S:0:12 2005K:0:12 2017S:0:10 1901K:0:12 1943E:0:12 2031K:0:12 2005S:0:12 2065E:0:12 2015K:0:12 2013K:0:12 2045S:0:12 2129K:0:12 2159S:0:12 2113S:0:12 2121S:0:12 2125S:0:12 2201S:0:12 2119K:0:12 2203S:0:12 2209K:0:12 2217S:0:12 2205K:0:12 2301K:0:12 2303K:0:12 2365E:0:12 2315K:0:12 2321K:0:12 2429K:0:4 2409K:0:4".split(" ")),
+    holiday_Outbound:Object.freeze("403K:4:12 401K:0:12 513S:0:12 529S:0:12 517S:0:12 519S:0:12 521S:0:12 515K:0:12 523S:0:12 609K:0:12 641E:0:12 601S:0:12 617K:0:12 537S:0:12 603K:0:12 639S:0:12 719K:0:12 701K:0:12 649E:0:12 713S:0:12 641S:0:12 725S:0:12 733S:0:12 645E:0:12 831S:0:12 829S:0:12 815K:0:12 825K:0:12 823S:0:12 809K:0:12 827S:0:12 821S:0:12 917K:0:4 927K:0:12 937S:0:12 903K:0:12 861E:0:12 939S:0:12 919K:0:12 813K:0:12 935S:0:12 1001S:0:12 1043S:0:12 1023K:0:12 1045E:0:12 1001K:0:12 1115K:0:12 1013S:0:12 1121K:0:12 1133S:0:12 1121S:0:12 1131S:0:12 1237S:0:12 1149E:0:12 1239S:0:12 1163E:0:12 1235S:0:12 1205S:0:12 1325K:0:12 1227K:0:12 1345E:0:12 1203K:0:12 1315K:0:12 1313K:0:12 1421K:0:12 1329K:0:12 1421S:0:12 1323K:0:12 1437S:0:12 1401S:0:12 1539S:0:12 1401K:0:12 1535S:0:12 1433S:0:12 1525K:0:12 1531S:0:12 1617K:0:12 1549E:0:12 1615K:0:12 1563E:0:12 1621K:0:12 1605S:0:12 1721S:0:12 1627K:0:12 1737S:0:12 1713K:0:12 1739S:0:12 1729K:0:12 1835S:0:12 1723K:0:12 1825K:0:12 1801S:0:12 1843S:0:12 1813S:0:12 1859E:0:12 1963E:0:12 1921K:0:12 1905K:0:12 1911K:0:12 2027K:0:12 2029S:0:12 2011S:0:12 1919S:0:12 2029K:0:12 2017K:0:12 2123K:0:12 2013K:0:12 2131S:0:12 2101S:0:12 2101K:0:12 2113S:0:12 2121S:0:12 2133S:0:12 2211K:0:12 2227K:0:12 2311S:0:12 2365E:0:12 2329K:0:12 2323K:0:12 2317K:0:4 2411K:0:4".split(" "))
+  });
+  function matchJobanLocal2701LiveFleetReference(p) {
+    if (!p) return null;
+    var line=p.positionLineId;
+    if (line!=="JobanLocal" || String(p.displayLineId||line)!==line ||
+        p.sourceRailway!=="odpt.Railway:JR-East.JobanLocal" ||
+        [p.trainOperator,p.operator].some(function(op){return op&&op!=="JR-East"&&op!=="odpt.Operator:JR-East";}) ||
+        /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||"")) ||
+        p.vehicleIdentityStatus==="EXACT" || p.vehicleResolvedUpstream===true ||
+        p.vehicleResolvedFromRealtime===true || p.actualVehicleConfirmed===true ||
+        p.vehicleFormationId || p.vehicleFormationConflict || p.vehicleArtworkConflict ||
+        p.physicalCarEvidenceConflict || p.realtimeVehicleType || p.realtimeDerivedVehicleType ||
+        p.vehicleType || p.vehicleIconPath ||
+        (Array.isArray(p.vehicleFormationCandidates)&&p.vehicleFormationCandidates.length) ||
+        (p.vehicleResolution&&(p.vehicleResolution.identityStatus==="EXACT"||p.vehicleResolution.physicalCarEvidenceConflict===true)) ||
+        (p.vehicleResolutionLineId&&p.vehicleResolutionLineId!==line) ||
+        (p.vehiclePlan&&(p.vehiclePlan.confirmed===true||p.vehiclePlan.status==="PLANNED_MODEL")) ||
+        p.trainType!=="odpt.TrainType:JR-East.Local") return null;
+    var number=String(p.trainNumber||""),date=String(p.serviceDate||"");
+    var parsedDay=new Date(date+"T12:00:00Z"),cal=sourceCalendar(p);
+    var dir=String(p.railDirection||"").split(/[.:]/).pop(),suffix=number.slice(-1);
+    if (!/^[1-9][0-9]{2,3}[KSE]$/.test(number) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(parsedDay.getTime()) ||
+        parsedDay.toISOString().slice(0,10)!==date || date<"2026-12-21" || date>="2027-03-13" ||
+        !cal || !["Inbound","Outbound"].includes(dir) ||
+        (parseInt(number,10)%2===0)!==(dir==="Inbound") ||
+        p.estimated!==false || p.positionSource!=="realtime-api" ||
+        p.realtimePositionRecordPresent===false || p.handoverEvidenceOnly===true ||
+        p.trainId!=="odpt.Train:JR-East.JobanLocal."+number) return null;
+    var row=jobanLocal2701FleetNumbers[cal+"_"+dir].find(function(v){return v.split(":")[0]===number;});
+    if (!row) return null;
+    // DataFusion 保留 ODPT 原始车站尾名（例如 KitaMatsudo），canonical 为 Kita-Matsudo。
+    function stationKey(value){return String(value||"").replace(/-/g,"").toLowerCase();}
+    var bounds=row.split(":"),station=jobanLocal2701Stations.findIndex(function(st){
+      return stationKey(st)===stationKey(p.stationId);
+    });
+    if(station<Number(bounds[1])||station>Number(bounds[2])) return null;
+    if(p.sourceFromStation){
+      var sourceStation=String(p.sourceFromStation);
+      if(!/^odpt\.Station:(?:JR-East\.JobanLocal|TokyoMetro\.Chiyoda)\.[A-Za-z-]+$/.test(sourceStation) ||
+         stationKey(sourceStation.split(".").pop())!==stationKey(p.stationId) ||
+         (sourceStation.indexOf("odpt.Station:TokyoMetro.Chiyoda.")===0&&station>1))return null;
+    }
+    // 休日表没有我孫子以北的运行列；短区间、方向和日历也必须吻合。
+    var owner={K:"JR-East",S:"TokyoMetro",E:"Odakyu"}[suffix];
+    if([p.trainOwner,p.assignmentOperator].some(function(op){
+      return op&&![owner,"odpt.Operator:"+owner,"odpt.TrainOwner:"+owner].includes(op);
+    })) return null;
+    var model={K:"E233系2000番台",S:"東京メトロ16000系",E:"小田急4000形"}[suffix];
+    var png={K:"../images/列车/JR東日本/JR東日本_E233系_2000番台.png",
+      S:"../images/列车/東京メトロ/東京メトロ_16000系.png",
+      E:"../images/列车/小田急電鉄/小田急電鉄_4000形_標準色.png"}[suffix];
+    var labels=[].concat(p.plannedVehicleCandidates||[],p.vehiclePlan&&p.vehiclePlan.models||[]);
+    if(p.canonicalPlannedVehicleReference&&p.canonicalPlannedVehicleReference.model)
+      labels.push(p.canonicalPlannedVehicleReference.model);
+    if(labels.some(function(v){return v!==model;})) return null;
+    var gallery=root.VehicleGaragePngMap;
+    if(!gallery||typeof gallery.matchModelPath!=="function"||!gallery.matchModelPath(model,png,line))return null;
+    return {lineId:line,trainNumber:number,serviceDate:date,calendar:cal,
+      numberSource:"odpt-live-jreast-train-id",numberScope:"2701-joban-local-"+suffix,
       referenceOnly:true,authorizesIllustration:true,authorizesPNG:false,actualVehicleConfirmed:false,
       model:null,formationId:null,illustrationModel:model,illustrationPng:png,
       status:"UNCONFIRMED_LIVE_FLEET_REFERENCE"};
@@ -7243,6 +7323,9 @@
     matchKeihin2701LiveFleetReference:matchKeihin2701LiveFleetReference,
     keihin2701FleetNumbers:keihin2701FleetNumbers,
     keihin2701DatedFleetNumbers:keihin2701DatedFleetNumbers,
+    matchJobanLocal2701LiveFleetReference:matchJobanLocal2701LiveFleetReference,
+    jobanLocal2701FleetNumbers:jobanLocal2701FleetNumbers,
+    jobanLocal2701Stations:jobanLocal2701Stations,
     matchJoban2701LiveFleetReference:matchJoban2701LiveFleetReference,
     joban2701FleetNumbers:joban2701FleetNumbers,
     yokohama2701FleetNumbers:yokohama2701FleetNumbers,

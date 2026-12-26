@@ -4705,12 +4705,80 @@ test('京滨东北2701参考图拒绝伪造来源、旧日期、车型冲突、K
   const k=keihin2701('4747K',{trainType:'odpt.TrainType:JR-East.Rapid'});
   assert.equal(api.matchKeihin2701LiveFleetReference({...k,stationId:'Shin-Koyasu'}),null);
   assert.ok(api.matchKeihin2701LiveFleetReference({...k,stationId:'Higashi-Kanagawa'}));
+  assert.ok(api.matchKeihin2701LiveFleetReference({...k,stationId:'HigashiKanagawa'}));
+  assert.ok(api.matchKeihin2701LiveFleetReference({...k,stationId:'ShinSugita'}));
   assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');
   const oldTitle=ctx._trainMarkerTitle;ctx._trainMarkerTitle=()=> '1510B | 普通';
   try{
     for(const [lang,pattern] of [['zh-CN',/实际车型及编组未确认/],['ja',/実車種及び編成未確認/],['en',/actual model and formation unconfirmed/],['ko',/실제 차종 및 편성 미확인/]]){
       root.currentLang=lang;
       assert.match(ctx._trainMarkerAccessibleDescription(p,'KeihinTohoku',marker(p,'KeihinTohoku')),pattern);
+    }
+  }finally{ctx._trainMarkerTitle=oldTitle;delete root.currentLang;}
+});
+
+function jobanLocal2701(number,extra={}){
+  return live({trainNumber:number,trainId:'odpt.Train:JR-East.JobanLocal.'+number,
+    positionLineId:'JobanLocal',displayLineId:'JobanLocal',
+    sourceRailway:'odpt.Railway:JR-East.JobanLocal',serviceDate:'2026-12-26',calendarType:'holiday',
+    railDirection:parseInt(number)%2===0?'Inbound':'Outbound',stationId:'Matsudo',
+    trainType:'odpt.TrainType:JR-East.Local',realtimePositionRecordPresent:true,...extra});
+}
+test('常磐缓行2701官方JR区段562车次：K/S/E、日历、方向、实际所处区间和图库参考图一致',()=>{
+  const api=root.TrainNumberPngRanges,stations=api.jobanLocal2701Stations;
+  let count=0;
+  for(const [key,rows] of Object.entries(api.jobanLocal2701FleetNumbers)){
+    const [calendarType,railDirection]=key.split('_');
+    assert.equal(new Set(rows.map(r=>r.split(':')[0])).size,rows.length,key);
+    count+=rows.length;
+    for(const row of rows){
+      const [n,from,to]=row.split(':'),a=Number(from),b=Number(to),suffix=n.slice(-1);
+      const expected={K:'E233系2000番台',S:'東京メトロ16000系',E:'小田急4000形'}[suffix];
+      const p=jobanLocal2701(n,{calendarType,railDirection,serviceDate:calendarType==='weekday'?'2026-12-25':'2026-12-26',stationId:stations[a]});
+      const before=JSON.stringify(p),ref=api.matchJobanLocal2701LiveFleetReference(p);
+      assert.equal(ref?.illustrationModel,expected,key+'/'+row);
+      assert.equal(ref.authorizesPNG,false);assert.equal(ref.actualVehicleConfirmed,false);
+      assert.equal(ref.model,null);assert.equal(ref.formationId,null);
+      assert.equal(root.TrainVehicle.lookupTrainNumberRangePng(p),null);
+      const spec=marker(p,'JobanLocal');
+      assert.equal(spec.illustrationRole,'joban-local-2701-live-fleet-reference-not-actual',row);
+      assert.equal(spec.illustrationModel,expected);assert.equal(JSON.stringify(p),before);
+      assert.equal(api.matchJobanLocal2701LiveFleetReference({...p,railDirection:railDirection==='Inbound'?'Outbound':'Inbound'}),null);
+      if(calendarType==='holiday')assert.ok(b<=12,row+' holiday must terminate at Abiko or earlier');
+      for(let i=0;i<stations.length;i++){
+        assert.equal(!!api.matchJobanLocal2701LiveFleetReference({...p,stationId:stations[i]}),i>=a&&i<=b,row+' '+stations[i]);
+        const raw=stations[i].replace(/-/g,'');
+        assert.equal(!!api.matchJobanLocal2701LiveFleetReference({...p,stationId:raw,sourceFromStation:'odpt.Station:JR-East.JobanLocal.'+raw}),i>=a&&i<=b,row+' '+raw);
+      }
+    }
+  }
+  assert.equal(count,562);
+  for(const n of '1748E 1621K 1724K 1563E 1730S 1615K 1716K'.split(' ')){
+    const p=jobanLocal2701(n,{runningChainId:'planned-trip:2026-12-26|JR-East|'+n});
+    assert.equal(marker(p,'JobanLocal').illustrationModel,{K:'E233系2000番台',S:'東京メトロ16000系',E:'小田急4000形'}[n.slice(-1)],n);
+  }
+});
+test('常磐缓行2701拒绝伪造来源、错车种、错误日历/区段、冲突车型和未核验推定',()=>{
+  const api=root.TrainNumberPngRanges,p=jobanLocal2701('1748E');
+  for(const extra of [{trainId:''},{trainId:'JobanLocal_1748E'},{serviceDate:'2026-12-20'},{serviceDate:'2027-03-13'},
+    {serviceDate:'2027-02-30'},{calendarType:'unknown'},{railDirection:'Outbound'},{trainOperator:'TokyoMetro'},
+    {displayLineId:'Chiyoda'},{sourceRailway:'odpt.Railway:TokyoMetro.Chiyoda'},{trainType:'odpt.TrainType:JR-East.Rapid'},
+    {positionSource:'supabase-train-run',estimated:true},{estimated:true},{realtimePositionRecordPresent:false},
+    {trainNumberKind:'entity_id_fallback'},{vehicleFormationId:'4051F'},{vehicleArtworkConflict:true},
+    {physicalCarEvidenceConflict:true},{vehicleResolvedUpstream:true},{vehicleResolution:{identityStatus:'EXACT'}},
+    {plannedVehicleCandidates:['E233系2000番台']},{vehiclePlan:{models:['E233系2000番台']}},
+    {trainOwner:'odpt.TrainOwner:JR-East'},{sourceFromStation:'odpt.Station:JR-East.JobanLocal.Kashiwa'},{sourceFromStation:'odpt.Station:JR-East.JobanRapid.Matsudo'},{stationId:'Toride'},{stationId:'Shinjuku'}])
+    assert.equal(api.matchJobanLocal2701LiveFleetReference({...p,...extra}),null,JSON.stringify(extra));
+  assert.ok(api.matchJobanLocal2701LiveFleetReference({...p,trainOwner:'odpt.TrainOwner:Odakyu'}));
+  assert.equal(api.matchJobanLocal2701LiveFleetReference(jobanLocal2701('9999E')),null);
+  assert.equal(api.matchJobanLocal2701LiveFleetReference(jobanLocal2701('401K',{railDirection:'Inbound'})),null); // inbound Metro number not JR source
+  assert.equal(api.matchJobanLocal2701LiveFleetReference(jobanLocal2701('403K',{stationId:'Ayase'})),null); // originates Matsudo
+  assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');
+  const oldTitle=ctx._trainMarkerTitle;ctx._trainMarkerTitle=()=> '1748E | 普通';
+  try{
+    for(const [lang,pattern] of [['zh-CN',/实际车型及编组未确认/],['ja',/実車種及び編成未確認/],['en',/actual model and formation unconfirmed/],['ko',/실제 차종 및 편성 미확인/]]){
+      root.currentLang=lang;
+      assert.match(ctx._trainMarkerAccessibleDescription(p,'JobanLocal',marker(p,'JobanLocal')),pattern);
     }
   }finally{ctx._trainMarkerTitle=oldTitle;delete root.currentLang;}
 });

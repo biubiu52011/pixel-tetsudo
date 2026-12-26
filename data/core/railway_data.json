@@ -21776,16 +21776,18 @@
         {
           "station": "Matsudo",
           "lineId": "KeiseiMatsudo",
-          "toStation": "Matsudo",
-          "type": "out",
-          "note": ""
+          "type": "in",
+          "note": "連絡改札",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=1441",
+          "withinStation": true
         },
         {
           "station": "Toride",
           "lineId": "KantetsuJoso",
-          "type": "out",
-          "note": "",
-          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
+          "type": "in",
+          "note": "連絡改札",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1077.html",
+          "withinStation": true
         },
         {
           "station": "Ryugasaki",
@@ -24198,7 +24200,7 @@
       "region": "Chiba Area",
       "type": "straight",
       "image": "../images/鉄道/JR東日本/常磐緩行線.png",
-      "durationTotalMin": 50,
+      "durationTotalMin": 41,
       "branchOf": null,
       "stations": [
         "Kita-Senju",
@@ -24219,20 +24221,16 @@
       ],
       "durations": [
         4,
+        3,
         2,
-        3,
-        3,
         4,
         3,
+        2,
+        2,
+        2,
         3,
-        4,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
+        3,
+        3,
         3,
         3,
         4
@@ -24304,9 +24302,10 @@
         {
           "station": "Matsudo",
           "lineId": "KeiseiMatsudo",
-          "toStation": "Matsudo",
-          "type": "out",
-          "note": ""
+          "type": "in",
+          "note": "連絡改札",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=1441",
+          "withinStation": true
         },
         {
           "station": "Kanamachi",
@@ -24331,9 +24330,17 @@
         {
           "station": "Toride",
           "lineId": "KantetsuJoso",
-          "type": "out",
+          "type": "in",
+          "note": "連絡改札",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1077.html",
+          "withinStation": true
+        },
+        {
+          "station": "Abiko",
+          "lineId": "NaritaAbikoBranch",
+          "type": "in",
           "note": "",
-          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
+          "evidenceUrl": "https://timetables.jreast.co.jp/timetable/list0072.html"
         }
       ],
       "nameZh": "常磐缓行线",
@@ -24383,7 +24390,13 @@
           "evidence": {
             "source": "ThroughService direct relation + join station",
             "confidence": "HIGH"
-          }
+          },
+          "approachStations": {
+            "Ayase": [
+              "Kameari"
+            ]
+          },
+          "approachEvidenceUrl": "https://timetables.jreast.co.jp/2701/timetable-v/641d1.html"
         }
       ]
     },
@@ -27826,7 +27839,13 @@
           "evidence": {
             "source": "ThroughService direct relation + join station",
             "confidence": "HIGH"
-          }
+          },
+          "approachStations": {
+            "Ayase": [
+              "Kita-Senju"
+            ]
+          },
+          "approachEvidenceUrl": "https://timetables.jreast.co.jp/2701/timetable-v/641u1.html"
         },
         {
           "lineId": "Odawara",
@@ -27836,7 +27855,13 @@
           "evidence": {
             "source": "ThroughService direct relation + join station",
             "confidence": "HIGH"
-          }
+          },
+          "approachStations": {
+            "Yoyogi-Uehara": [
+              "Yoyogi-Koen"
+            ]
+          },
+          "approachEvidenceUrl": "https://timetables.jreast.co.jp/2701/timetable-v/641u1.html"
         }
       ]
     },
@@ -42628,7 +42653,13 @@
           "evidence": {
             "source": "ThroughService direct relation + join station",
             "confidence": "HIGH"
-          }
+          },
+          "approachStations": {
+            "Yoyogi-Uehara": [
+              "Higashi-Kitazawa"
+            ]
+          },
+          "approachEvidenceUrl": "https://www.odakyu.jp/company/railroad/train/"
         },
         {
           "lineId": "OdakyuTama",
@@ -46243,9 +46274,10 @@
         {
           "station": "Toride",
           "lineId": "KantetsuJoso",
-          "type": "out",
-          "note": "",
-          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
+          "type": "in",
+          "note": "連絡改札",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1077.html",
+          "withinStation": true
         },
         {
           "station": "Ryugasaki",
@@ -46397,7 +46429,8 @@
           "station": "Abiko",
           "lineId": "JobanLocal",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidenceUrl": "https://timetables.jreast.co.jp/timetable/list0072.html"
         },
         {
           "station": "Narita",
@@ -59620,16 +59653,18 @@
         {
           "station": "Matsudo",
           "lineId": "Joban",
-          "toStation": "Matsudo",
-          "type": "out",
-          "note": ""
+          "type": "in",
+          "note": "連絡改札",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=1441",
+          "withinStation": true
         },
         {
           "station": "Matsudo",
           "lineId": "JobanLocal",
-          "toStation": "Matsudo",
-          "type": "out",
-          "note": ""
+          "type": "in",
+          "note": "連絡改札",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=1441",
+          "withinStation": true
         },
         {
           "station": "Shin-Tsudanuma",
@@ -61370,23 +61405,26 @@
         {
           "station": "Toride",
           "lineId": "Joban",
-          "type": "out",
-          "note": "",
-          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
+          "type": "in",
+          "note": "連絡改札",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1077.html",
+          "withinStation": true
         },
         {
           "station": "Toride",
           "lineId": "JobanLocal",
-          "type": "out",
-          "note": "",
-          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
+          "type": "in",
+          "note": "連絡改札",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1077.html",
+          "withinStation": true
         },
         {
           "station": "Toride",
           "lineId": "JobanMain",
-          "type": "out",
-          "note": "",
-          "evidenceUrl": "https://www.ecomo-rakuraku.jp/ja/station/%E5%8F%96%E6%89%8B/"
+          "type": "in",
+          "note": "連絡改札",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1077.html",
+          "withinStation": true
         },
         {
           "station": "Moriya",

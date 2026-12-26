@@ -5,6 +5,13 @@
 # Pixel Tetsudo 工程进度
 
 
+## 2026-12-26 — 常磐缓行线灰点、站序、换乘与三社直通联审
+
+- 17:35 JST 线上7个实时标记全灰，现场1748E、1621K、1724K、1563E、1730S、1615K、1716K均存在现行JR区段。官方2701 [641u1](https://timetables.jreast.co.jp/2701/timetable-v/641u1.html)、[641d1](https://timetables.jreast.co.jp/2701/timetable-v/641d1.html)、[641u2](https://timetables.jreast.co.jp/2701/timetable-v/641u2.html)、[641d2](https://timetables.jreast.co.jp/2701/timetable-v/641d2.html) 共562条（平日160/159、休日122/121），只提取JR区段服务号、首末站及对应北千住共享旅客区段，排除Metro独立列。K E233-2000、S Metro16000、E 小田急4000为已有图库参考图，实际车型/编组未确认，日期/日历/方向/车种/源实体/运行区间/冲突守卫，未伪造时刻或位置。支持ODPT原始车站尾名，顺带修正上一京滨东北K车同类站名匹配问题。
+- 北千住—取手15站/14区间；原18项错误时长配置及50分改为平日代表547S 05:36—06:17共41分（非所有车真实时刻）。休日JR表无我孫子—取手定期缓行，仍保留完整静态站序；未改变路径搜索的非日历化拓扑估算。
+- [松戸JR京成连络改札](https://www.jreast.co.jp/estation/station/info.aspx?StationCd=1441)、[取手JR关东铁道连络改札](https://www.jreast.co.jp/estation/stations/1077.html)（现行2026年12月站内图）改为双向站内；我孫子成田支线普通换乘显式双向；新松戸—幸谷、馬橋、金町、柏、新松戸及取手其他连接核对。绫濑 C/JL、代代木上原 C/OH 以实际相邻进路限制直通，禁止向小田急新宿错误直通；北千住保留既有乘客共享平台显示，物理交接仍在绫濑。未迁移车站ID、未重测坐标、未改UI或SQL/Edge。
+- 本地172/172 PNG/站序/拓扑/北千住专项及235/235路线、换乘、中央两线、SVG与运动来源回归通过（部分测试重叠）。三种原图Git blob实证一致，canonical及两份生成数据、db-loader与七页脚本指纹同步。完整仓库CI、Pages部署及线上回读待验证。
+
 ## 2026-12-26 — 列车运动状态与 GTFS-RT 位置审计
 
 - 审计：原生 Train API 优先、GTFS VehiclePosition 适配及匹配的 TripUpdate 延误/终点仍走已有融合链；原动画每 15 秒计算计划位置但仅追赶 0.35–3 秒，形成移动—等待的播放感。保留 GTFS current_status 与 TripUpdate 合并前的位置字段，未知状态不冒充停站；TripUpdate 目的地不作为运动状态证据。

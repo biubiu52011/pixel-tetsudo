@@ -388,3 +388,50 @@ test('京滨东北根岸47站、46区间129分、站内与异名步行换乘双�
  assert.ok(!data.stationLines.Oji.includes('KansaiMain'));
  assert.ok(data.stationLines['Oji-Nara'].includes('KansaiMain'));
 });
+
+test('常磐缓行北千住—取手15站14区间41分：真实换乘、北千住旅客显示及绫濑直通',()=>{
+ const l=lines.JobanLocal;
+ assert.deepEqual(l.stations,'Kita-Senju Ayase Kameari Kanamachi Matsudo Kita-Matsudo Mabashi Shin-Matsudo Kita-Kogane Minami-Kashiwa Kashiwa Kita-Kashiwa Abiko Tennodai Toride'.split(' '));
+ l.stations.forEach((st,i)=>{assert.equal(data.lineStationOrder.JobanLocal[st],i);assert.ok(data.stationLines[st].includes('JobanLocal'));});
+ assert.equal(l.durations.length,14);assert.equal(l.durationTotalMin,41);assert.equal(l.durations.reduce((a,b)=>a+b,0),41);
+ const window={UNIFIED_LINES:lines,STATION_COORDS:data.stations,currentLang:'ja',TrainsActiveSystemLineIds:[],
+  RailwayDB:{getAllLines:()=>lines,resolveLineName:id=>lines[id]?.nameJa||id},
+  LinePresentationService:{getMapBranchIds:()=>[],isIndependentLine:()=>false}};
+ const ctx=vm.createContext({window});vm.runInContext(fs.readFileSync('js/trains-data.js','utf8'),ctx);
+ const map=id=>vm.runInContext('_getTransferMap('+JSON.stringify(id)+')',ctx);
+ const pairs=[
+  ['JobanLocal','Ayase','ChiyodaBranch','Ayase','in'],['JobanLocal','Kanamachi','KeiseiKanamachi','Keisei-Kanamachi','out'],
+  ...['JobanLocal','Joban'].map(id=>[id,'Matsudo','KeiseiMatsudo','Matsudo','in']),
+  ['JobanLocal','Mabashi','RyutetsuNagareyama','Mabashi','out'],
+  ['JobanLocal','Shin-Matsudo','RyutetsuNagareyama','RYT-Koya','out'],
+  ['JobanLocal','Shin-Matsudo','Musashino','Shin-Matsudo','in'],
+  ['JobanLocal','Kashiwa','Noda','Kashiwa','in'],
+  ['JobanLocal','Abiko','NaritaAbikoBranch','Abiko','in'],
+  ...['Matsudo','Kashiwa','Abiko','Tennodai','Toride'].map(st=>['JobanLocal',st,'Joban',st,'in']),
+  ...['JobanLocal','Joban','JobanMain'].map(id=>[id,'Toride','KantetsuJoso','Toride','in']),
+  ['JobanLocal','Toride','JobanMain','Toride','in']];
+ for(const [a,s,b,t,type] of pairs)for(const [from,st,to,dest] of [[a,s,b,t],[b,t,a,s]]){
+  const entries=(map(from)[st]||[]).filter(x=>x.lineId===to&&(x.toStation||st)===dest);
+  assert.equal(entries.length,1,from+' '+st+' '+to+' '+dest);assert.equal(entries[0].type,type);
+  assert.ok(!entries[0].through);
+ }
+ assert.ok(map('JobanLocal').Ayase.some(t=>t.lineId==='Chiyoda'&&t.through));
+ assert.deepEqual(Array.from(map('JobanLocal')['Kita-Senju'],t=>t.lineId).sort(),['Joban','Hibiya','TobuSkytree','TsukubaExpress'].sort());
+ assert.ok(map('Chiyoda')['Yoyogi-Uehara'].some(t=>t.lineId==='Odawara'&&t.through));
+});
+test('绫濑/代代木上原三社直通只连接实际运行方向，不能向小田急新宿误判直通',()=>{
+ const subset={JobanLocal:lines.JobanLocal,Chiyoda:lines.Chiyoda,Odawara:lines.Odawara};
+ const window={UNIFIED_LINES:subset,STATION_COORDS:data.stations,LINE_STATION_ORDER:data.lineStationOrder,
+  RailwayDB:{getAllLines:()=>subset,getData:()=>data,getLine:id=>subset[id],getLineDurations:id=>subset[id]?.durations||[]},
+  RuntimeConfig:{TRUNK_MAIN_LINE_IDS:[]}};
+ const ctx=vm.createContext({window,console});
+ for(const f of ['js/running-chain-resolver.js','js/route-search.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
+ for(const [from,to,station,through] of [
+  ['Kameari','Machiya','Ayase',true],['Machiya','Kameari','Ayase',true],
+  ['Yoyogi-Koen','Higashi-Kitazawa','Yoyogi-Uehara',true],['Higashi-Kitazawa','Yoyogi-Koen','Yoyogi-Uehara',true],
+  ['Yoyogi-Koen','Yoyogi-Hachiman','Yoyogi-Uehara',false],['Yoyogi-Hachiman','Yoyogi-Koen','Yoyogi-Uehara',false]]){
+  const route=window.RouteSearch.findRoute(from,to,'combo');assert.ok(route,from+'→'+to);
+  const t=route.routeSegments.find(s=>s.type==='transfer');
+  assert.equal(t?.station,station,from+'→'+to);assert.equal(t.through,through,from+'→'+to);
+ }
+});
