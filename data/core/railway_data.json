@@ -21347,7 +21347,8 @@
           "station": "Musashi-Urawa",
           "lineId": "Musashino",
           "type": "in",
-          "note": ""
+          "note": "",
+          "evidenceUrl": "https://timetables.jreast.co.jp/2701/timetable-v/708d1.html"
         },
         {
           "station": "Kawagoe",
@@ -22177,7 +22178,16 @@
             "source": "JR East route map and published Keiyo/Musashino station timetables: Nishi-Funabashi connects to Keiyo at Ichikawa-Shiohama and Minami-Funabashi; retain source timetable Nishi-Funabashi boundary.",
             "sourceUrl": "https://www.jreast.co.jp/chiba/news/pdf/pre1608_netrains.pdf",
             "confidence": "HIGH"
-          }
+          },
+          "approachStations": {
+            "Ichikawa-Shiohama": [
+              "Shin-Urayasu"
+            ],
+            "Minami-Funabashi": [
+              "Shin-Narashino"
+            ]
+          },
+          "approachEvidenceUrl": "https://timetables.jreast.co.jp/2701/timetable-v/708u1.html"
         }
       ]
     },
@@ -22191,7 +22201,7 @@
       "region": "Kanto Area",
       "type": "straight",
       "image": "../images/鉄道/JR東日本/武蔵野線.png",
-      "durationTotalMin": 70,
+      "durationTotalMin": 79,
       "branchOf": null,
       "stations": [
         "Fuchu-Hommachi",
@@ -22222,32 +22232,31 @@
         "Nishi-Funabashi"
       ],
       "durations": [
+        2,
+        3,
+        3,
+        5,
+        4,
+        3,
+        4,
+        4,
         3,
         3,
         3,
+        4,
+        4,
         3,
+        2,
         3,
+        2,
+        2,
         3,
+        2,
+        4,
         3,
+        2,
         3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3
+        5
       ],
       "throughServices": [
         "Keiyo"
@@ -22280,14 +22289,17 @@
         {
           "station": "Higashi-Matsudo",
           "lineId": "NaritaSkyAccess",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.hokuso-railway.co.jp/railway/station/higashi_matsudo.html"
         },
         {
           "station": "Nishi-Funabashi",
           "lineId": "Tozai",
           "type": "in",
-          "note": ""
+          "note": "連絡改札",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=1171",
+          "withinStation": true
         },
         {
           "station": "Nishi-Funabashi",
@@ -22306,7 +22318,9 @@
           "station": "Minami-Koshigaya",
           "lineId": "TobuSkytree",
           "toStation": "Shin-Koshigaya",
-          "note": "Shin-Koshigaya"
+          "note": "",
+          "type": "out",
+          "evidenceUrl": "https://www.jreast.co.jp/press/2020/omiya/20210218_o02.pdf"
         },
         {
           "station": "Shin-Akitsu",
@@ -22328,8 +22342,9 @@
         {
           "station": "Minami-Nagareyama",
           "lineId": "TsukubaExpress",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.mir.co.jp/route_map/assets/pdf/2024_10_2jp.pdf"
         },
         {
           "station": "Shin-Matsudo",
@@ -22343,7 +22358,39 @@
           "lineId": "Hokuso",
           "type": "out",
           "note": "",
-          "toStation": "Higashi-Matsudo"
+          "toStation": "Higashi-Matsudo",
+          "evidenceUrl": "https://www.hokuso-railway.co.jp/railway/station/higashi_matsudo.html"
+        },
+        {
+          "station": "Musashi-Urawa",
+          "lineId": "SaikyoKawagoe",
+          "type": "in",
+          "note": "",
+          "evidenceUrl": "https://timetables.jreast.co.jp/2701/timetable-v/708d1.html"
+        },
+        {
+          "station": "Higashi-Kawaguchi",
+          "lineId": "SaitamaRapid",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.s-rail.co.jp/ticket/line/higashi-kawaguchi/"
+        },
+        {
+          "station": "Nishi-Funabashi",
+          "lineId": "ToyoRapid",
+          "type": "in",
+          "note": "連絡改札",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=1171",
+          "withinStation": true
+        },
+        {
+          "station": "Nishi-Funabashi",
+          "lineId": "Keisei",
+          "toStation": "Keisei-Nishifuna",
+          "type": "out",
+          "note": "徒歩約5分",
+          "evidenceUrl": "https://www.keisei.co.jp/keisei/tetudou/accessj/keisei-nishifuna.php",
+          "walkMinutesApprox": 5
         }
       ],
       "nameZh": "武藏野线",
@@ -22371,7 +22418,13 @@
           "evidence": {
             "source": "ThroughService direct relation; Musashino joins Keiyo operation at Nishi-Funabashi",
             "confidence": "HIGH"
-          }
+          },
+          "approachStations": {
+            "Nishi-Funabashi": [
+              "Funabashi-Hoten"
+            ]
+          },
+          "approachEvidenceUrl": "https://timetables.jreast.co.jp/2701/timetable-v/708d1.html"
         }
       ]
     },
@@ -26189,7 +26242,9 @@
           "station": "Nishi-Funabashi",
           "lineId": "Musashino",
           "type": "in",
-          "note": ""
+          "note": "連絡改札",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=1171",
+          "withinStation": true
         },
         {
           "station": "Nishi-Funabashi",
@@ -30074,6 +30129,15 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.keisei.co.jp/keisei/tetudou/accessj/keisei-funabashi.php"
+        },
+        {
+          "station": "Keisei-Nishifuna",
+          "lineId": "Musashino",
+          "toStation": "Nishi-Funabashi",
+          "type": "out",
+          "note": "徒歩約5分",
+          "evidenceUrl": "https://www.keisei.co.jp/keisei/tetudou/accessj/keisei-nishifuna.php",
+          "walkMinutesApprox": 5
         }
       ],
       "nameZh": "本线",
@@ -41376,8 +41440,9 @@
         {
           "station": "Minami-Nagareyama",
           "lineId": "Musashino",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.mir.co.jp/route_map/assets/pdf/2024_10_2jp.pdf"
         },
         {
           "station": "Akihabara",
@@ -43057,7 +43122,9 @@
           "station": "Shin-Koshigaya",
           "lineId": "Musashino",
           "toStation": "Minami-Koshigaya",
-          "note": "Minami-Koshigaya"
+          "note": "",
+          "type": "out",
+          "evidenceUrl": "https://www.jreast.co.jp/press/2020/omiya/20210218_o02.pdf"
         },
         {
           "station": "Nishi-Arai",
@@ -44208,8 +44275,9 @@
         {
           "station": "Higashi-Matsudo",
           "lineId": "Musashino",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.hokuso-railway.co.jp/railway/station/higashi_matsudo.html"
         },
         {
           "station": "Shin-Kamagaya",
@@ -54689,7 +54757,9 @@
           "station": "Nishi-Funabashi",
           "lineId": "Musashino",
           "type": "in",
-          "note": ""
+          "note": "連絡改札",
+          "evidenceUrl": "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=1171",
+          "withinStation": true
         },
         {
           "station": "Toyo-Katsutadai",
@@ -54797,8 +54867,9 @@
         {
           "station": "Higashi-Kawaguchi",
           "lineId": "Musashino",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://www.s-rail.co.jp/ticket/line/higashi-kawaguchi/"
         }
       ],
       "presentation": {
@@ -60747,7 +60818,8 @@
           "lineId": "Musashino",
           "type": "out",
           "note": "",
-          "toStation": "Higashi-Matsudo"
+          "toStation": "Higashi-Matsudo",
+          "evidenceUrl": "https://www.hokuso-railway.co.jp/railway/station/higashi_matsudo.html"
         },
         {
           "station": "Higashi-Matsudo",

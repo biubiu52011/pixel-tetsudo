@@ -4632,6 +4632,27 @@ function _canonicalVehicleIconPath(name, serviceDate) {
       if(northSouthPlan)return northSouthPlan;
       var mhPlan = _northSouthMHPositionPlan(p,lineId,sourceRailway,num,day);
       if(mhPlan)return mhPlan;
+      // 当前武蔵野线实时图不再以旧跨线交集代替本线完整车次证据。
+      // 已有历史/推定计划及京叶线侧规则不变。
+      if(lineId==="Musashino" && day>="2026-12-21" && p.estimated!==true) {
+        var mi=window.TrainNumberPngRanges;
+        var mr=mi&&mi.matchMusashino2701LiveFleetReference&&mi.matchMusashino2701LiveFleetReference(p);
+        if(!mr)return null;
+        var mp=resolveTimetableVehiclePlan(mr.illustrationModel,{
+          lineId:lineId,operator:"JR-East",serviceDate:day,
+          source:"musashino-2701-shared-working-representative",
+          sourceUrl:"https://timetables.jreast.co.jp/2701/timetable-v/708"+
+            (String(p.railDirection).endsWith("Inbound")?"u":"d")+
+            (p.calendarType==="holiday"?"2":"1")+".html",
+          _positionSource:"train-timetable"
+        });
+        if(!mp||mp.status!=="PLANNED_MODEL"||!mp.iconPath)return null;
+        mp.status="FLEET_REPRESENTATIVE";
+        mp.evidenceRole="shared-working-representative";
+        mp.representativeOnly=true;mp.representativeGroup="8-car";
+        mp.alternativeModels=mr.alternativeModels.slice();mp.confirmed=false;
+        return mp;
+      }
       // A train appearing in BOTH the Keiyo and Musashino ODPT timetable
       // snapshots for the same calendar is a cross-line 8-car working.
       // This is exact-number route evidence, NOT a unique carset assignment.
@@ -6213,6 +6234,24 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       illustrationModel:ref.illustrationModel,
       illustrationRole:"keihin-2701-live-fleet-reference-not-actual"} : null;
   }
+  // 武蔵野线为混合车队；原始实时实体与现行车次表复核后只授予代表图。
+  function lookupMusashino2701LiveFleetIllustration(p) {
+    var ranges=window.TrainNumberPngRanges;
+    var ref=ranges&&ranges.matchMusashino2701LiveFleetReference&&ranges.matchMusashino2701LiveFleetReference(p);
+    if(!ref||ref.referenceOnly!==true||ref.authorizesIllustration!==true||
+       ref.authorizesPNG!==false||ref.actualVehicleConfirmed!==false||
+       ref.model!==null||ref.formationId!==null)return null;
+    var png=normalizeGalleryPngPath(ref.illustrationPng);
+    if(!png)return null;
+    // 已授权计划通过统一四语车辆说明，裸实时记录则由参考图说明补足。
+    if(p.vehiclePlan&&_issuedVehiclePlans.has(p.vehiclePlan)&&
+       p.vehiclePlan.source==="musashino-2701-shared-working-representative")
+      return {kind:"vehicle",iconSrc:png,planned:true,referenceOnly:true,actualVehicleConfirmed:false};
+    return {kind:"vehicle",iconSrc:png,planned:true,illustrative:true,
+      representativeOnly:true,referenceOnly:true,actualVehicleConfirmed:false,
+      illustrationModel:ref.illustrationModel,
+      illustrationRole:"musashino-2701-live-mixed-fleet-reference-not-actual"};
+  }
   // 常磐缓行：按已核验的 K/S/E 车队使用参考图，不确认实际车型。
   function lookupJobanLocal2701LiveFleetIllustration(p) {
     var ranges=window.TrainNumberPngRanges;
@@ -7432,6 +7471,16 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       lookupKeihin2701LiveFleetIllustration(p) : null;
     if (keihin2701Illustration) return artworkFailed === true
       ? {kind:"unresolved",iconSrc:""} : keihin2701Illustration;
+    var musashino2701Illustration = !identityConfirmed ?
+      lookupMusashino2701LiveFleetIllustration(p) : null;
+    if (musashino2701Illustration) return artworkFailed === true
+      ? {kind:"unresolved",iconSrc:""} : musashino2701Illustration;
+    // 现行真实位置若不通过本线公开车次守卫，不得回退到旧京叶跨线代表计划。
+    if(!identityConfirmed&&p&&contextLineId==="Musashino"&&
+       p.positionSource==="realtime-api"&&p.estimated===false&&
+       String(p.serviceDate||"")>="2026-12-21"&&
+       vehiclePlan&&vehiclePlan.source==="keiyo-shared-working-representative")
+      return {kind:"unresolved",iconSrc:"",referenceOnly:true,actualVehicleConfirmed:false};
     var jobanLocal2701Illustration = !identityConfirmed ?
       lookupJobanLocal2701LiveFleetIllustration(p) : null;
     if (jobanLocal2701Illustration) return artworkFailed === true

@@ -6926,6 +6926,94 @@
       status:"UNCONFIRMED_LIVE_FLEET_REFERENCE"};
   }
 
+  // JR 2701 武蔵野線 708u1/u2/d1/d2，公开车次与武蔵野线区段实际停站。
+  // 仅以常规定期 E 车次、しもうさ号接续 E/27xxM、むさしの号 26xxM
+  // 及明确日期的普通 E 车次授权参考图，不把号码对应实际车种。
+  // https://timetables.jreast.co.jp/2701/timetable-v/708u1.html
+  // https://timetables.jreast.co.jp/2701/timetable-v/708u2.html
+  // https://timetables.jreast.co.jp/2701/timetable-v/708d1.html
+  // https://timetables.jreast.co.jp/2701/timetable-v/708d2.html
+  // JR 车队来源：https://www.jreast.co.jp/train/local/e231.html
+  // https://www.jreast.co.jp/train/local/209.html
+  // 武蔵野・むさしの・しもうさ8両共通车队：https://4gousya.net/jr_e/line/index.php
+  var musashino2701Stations=Object.freeze(["Fuchu-Hommachi","Kita-Fuchu","Nishi-Kokubunji","Shin-Kodaira","Shin-Akitsu","Higashi-Tokorozawa","Niiza","Kita-Asaka","Nishi-Urawa","Musashi-Urawa","Minami-Urawa","Higashi-Urawa","Higashi-Kawaguchi","Minami-Koshigaya","Koshigaya-Laketown","Yoshikawa","Yoshikawa-Minami","Shin-Misato","Misato","Minami-Nagareyama","Shin-Matsudo","Shin-Yahashira","Higashi-Matsudo","Ichikawa-Ono","Funabashi-Hoten","Nishi-Funabashi"]);
+  var musashino2701FleetNumbers=Object.freeze({
+    weekday_Inbound:Object.freeze("416E:0:5 556E:0:5 514E:0:5 408E:0:13 578E:0:13 482E:0:25 650E:0:5 546E:0:25 676E:0:5 500E:0:25 610E:0:5 504E:0:25 580E:0:25 526E:0:25 520E:0:25 658E:0:25 664E:0:25 668E:0:25 612E:0:25 638E:0:25 684E:0:25 618E:0:25 630E:0:25 644E:0:25 666E:0:25 662E:0:25 754E:0:25 632E:0:25 652E:0:25 702E:9:25 706E:0:25 756E:0:25 728E:0:25 716E:0:25 734E:0:25 770E:5:25 740E:0:25 722E:0:25 714E:5:25 874E:0:25 808E:0:25 836E:0:25 842E:5:25 882E:0:25 876E:5:25 860E:0:25 850E:5:25 910E:0:25 846E:5:25 980E:0:25 972E:0:25 920E:5:25 904E:0:25 938E:0:25 968E:0:25 926E:0:25 1062E:0:25 1064E:0:25 1032E:0:25 1018E:0:25 1134E:0:25 1054E:0:25 1122E:0:25 1106E:0:25 1108E:0:25 1116E:0:25 1282E:0:25 1140E:0:25 1210E:0:25 1274E:0:25 1272E:0:25 1236E:0:25 1338E:0:25 1260E:0:25 1326E:0:25 1380E:0:25 1364E:0:25 1304E:0:25 1418E:0:25 1368E:0:25 1454E:0:25 1462E:0:25 1406E:0:25 1432E:0:25 1516E:0:25 1434E:0:25 1540E:0:25 1522E:0:25 1528E:0:25 1508E:0:25 1502E:9:25 1674E:0:25 1582E:0:25 1636E:0:25 1742E:0:5 1610E:0:25 1680E:0:25 1672E:0:25 1660E:0:25 1638E:0:25 1764E:0:25 1626E:0:25 1762E:0:25 1718E:0:25 1704E:0:25 1776E:0:25 1832E:0:25 1768E:0:25 1806E:0:25 1854E:0:25 1834E:0:25 1884E:0:25 1850E:0:25 1908E:16:25 1822E:0:25 1816E:0:25 1940E:0:25 1902E:9:25 1974E:0:25 1928E:0:25 1942E:0:25 2008E:5:25 1982E:0:25 2072E:0:25 2010E:0:25 2038E:5:25 2080E:0:25 2060E:0:25 2064E:0:25 2104E:0:25 2162E:0:25 2132E:0:25 2176E:0:25 2154E:0:25 2106E:0:25 2234E:0:25 2250E:0:25 2222E:5:25 2274E:5:25 2372E:5:25 2342E:5:25 2752M:9:9 2622M:3:7 2754M:9:9 2626M:3:7 2756M:9:9 2628M:3:7".split(" ")),
+    holiday_Inbound:Object.freeze("472E:0:5 558E:0:5 540E:0:5 408E:0:13 578E:0:13 482E:0:25 616E:0:5 562E:0:25 624E:0:5 566E:0:25 732E:0:5 610E:0:25 602E:9:25 618E:0:25 612E:0:25 676E:0:25 658E:0:25 644E:0:25 672E:0:25 674E:0:25 706E:0:25 752E:0:25 750E:0:25 768E:0:25 730E:0:25 740E:0:25 842E:0:25 708E:5:25 836E:0:25 816E:0:25 862E:0:25 882E:0:25 980E:0:25 846E:5:25 838E:0:25 932E:0:25 924E:0:25 918E:0:25 966E:0:25 904E:0:25 910E:0:25 1034E:0:25 1012E:0:25 1052E:0:25 1076E:0:25 1168E:0:25 1072E:0:25 1140E:0:25 1106E:0:25 1116E:0:25 1150E:0:25 1282E:0:25 1130E:0:25 1238E:0:25 1236E:0:25 1224E:0:25 1262E:0:25 1366E:0:25 1280E:0:25 1310E:0:25 1332E:0:25 1312E:0:25 1318E:0:25 1476E:0:25 1304E:0:25 1472E:0:25 1434E:0:25 1406E:0:25 1452E:0:25 1550E:0:25 1468E:0:25 1530E:0:25 1540E:0:25 1536E:0:25 1516E:0:25 1662E:0:25 1602E:9:25 1582E:0:25 1666E:0:25 1638E:0:25 1742E:0:5 1610E:0:25 1624E:0:25 1674E:0:25 1858E:0:5 1712E:0:25 1680E:0:25 1732E:0:25 1776E:0:25 1718E:0:25 1772E:0:25 1852E:0:25 1704E:0:25 1806E:0:25 1834E:0:25 1868E:0:25 1820E:0:25 1850E:0:25 1840E:0:25 1902E:9:25 1916E:0:25 1930E:0:25 1966E:0:25 1936E:0:25 1942E:0:25 1982E:0:25 2074E:0:25 1938E:0:25 2010E:0:25 2080E:0:25 2024E:0:25 2058E:0:25 2152E:0:25 2132E:0:25 2118E:0:25 2176E:0:25 2220E:5:25 2106E:0:25 2234E:0:25 2250E:0:25 2240E:5:25 2230E:5:25 2374E:5:25 2342E:5:25 2762M:9:9 2632M:3:7 2766M:9:9 2638M:3:7 2640M:3:7 2768M:9:9".split(" ")),
+    weekday_Outbound:Object.freeze("445E:5:25 459E:5:25 569E:5:25 553E:0:25 533E:5:25 517E:0:25 555E:5:25 557E:0:25 541E:5:25 607E:5:25 515E:0:25 671E:5:25 509E:0:25 729E:16:25 637E:0:25 623E:5:25 679E:0:25 675E:5:25 683E:0:25 761E:16:25 625E:5:25 651E:0:25 743E:5:25 647E:0:25 677E:0:25 773E:5:25 701E:0:25 711E:0:25 705E:0:25 781E:0:25 727E:0:25 721E:0:25 759E:0:25 765E:0:25 869E:0:25 839E:0:25 819E:0:25 845E:0:25 863E:0:25 855E:0:25 833E:0:25 907E:0:25 903E:9:25 929E:0:25 917E:0:25 935E:0:25 941E:0:25 923E:0:25 1075E:0:25 1009E:0:25 1037E:0:25 1083E:0:25 1061E:0:25 1011E:0:25 1181E:0:25 1173E:0:25 1105E:0:25 1139E:0:25 1169E:0:25 1127E:0:25 1263E:0:25 1265E:0:25 1233E:0:25 1219E:0:25 1235E:0:25 1255E:0:25 1323E:0:25 1307E:0:25 1309E:0:25 1317E:0:25 1383E:0:25 1341E:0:25 1411E:0:25 1475E:0:25 1473E:0:25 1437E:0:25 1439E:0:25 1461E:0:25 1527E:0:25 1581E:0:25 1565E:0:25 1505E:0:25 1577E:5:25 1519E:0:25 1569E:0:25 1655E:0:25 1663E:0:25 1607E:0:25 1651E:5:25 1633E:0:25 1617E:0:25 1785E:5:25 1735E:0:25 1741E:0:25 1723E:0:25 1729E:0:25 1709E:0:25 1775E:0:25 1783E:0:25 1737E:0:25 1843E:0:25 1803E:9:25 1811E:0:25 1881E:0:25 1873E:0:25 1861E:0:25 1839E:0:25 1909E:16:25 1865E:0:25 1827E:0:25 1963E:0:25 1919E:0:25 1905E:0:25 1977E:0:25 1933E:0:25 1969E:0:5 1907E:0:25 2055E:0:25 2035E:0:25 2085E:0:25 2051E:0:25 2003E:9:25 2023E:0:25 2017E:0:25 2141E:0:5 2175E:0:25 2129E:0:25 2143E:0:25 2183E:0:25 2173E:0:25 2211E:0:25 2281E:0:25 2261E:0:25 2265E:0:25 2205E:0:5 2363E:0:25 2333E:0:25 2377E:0:13 2355E:0:5 2407E:0:13 2621M:0:7 2623M:0:7 2753M:9:9 2625M:3:7 2755M:9:9 2627M:3:7 2757M:9:9".split(" ")),
+    holiday_Outbound:Object.freeze("445E:5:25 411E:5:25 575E:5:25 553E:0:25 577E:5:25 573E:0:25 551E:5:25 559E:0:25 507E:5:25 541E:0:25 669E:5:25 509E:0:25 637E:0:25 643E:5:25 679E:0:25 683E:0:25 617E:0:25 639E:0:25 763E:0:25 725E:0:25 747E:0:25 767E:0:25 733E:0:25 781E:0:25 711E:0:25 735E:0:25 819E:0:25 813E:0:25 877E:0:25 845E:0:25 873E:0:25 903E:9:25 807E:0:25 953E:0:25 951E:0:25 969E:0:25 931E:0:25 941E:0:25 1037E:0:25 1017E:0:25 1063E:0:25 1083E:0:25 1081E:0:25 1039E:0:25 1133E:0:25 1125E:0:25 1119E:0:25 1167E:0:25 1105E:0:25 1111E:0:25 1235E:0:25 1213E:0:25 1253E:0:25 1277E:0:25 1269E:0:25 1273E:0:25 1341E:0:25 1307E:0:25 1317E:0:25 1351E:0:25 1383E:0:25 1331E:0:25 1439E:0:25 1437E:0:25 1425E:0:25 1463E:0:25 1467E:0:25 1481E:0:25 1511E:0:25 1533E:0:25 1575E:5:25 1513E:0:25 1519E:0:25 1577E:0:25 1505E:0:25 1673E:0:25 1635E:0:25 1607E:0:25 1653E:0:25 1651E:0:25 1669E:0:25 1731E:0:25 1741E:0:25 1737E:0:25 1717E:0:25 1763E:0:25 1803E:9:25 1783E:0:25 1767E:0:25 1839E:0:25 1843E:0:25 1811E:0:25 1825E:0:25 1875E:0:25 1859E:0:25 1813E:0:5 1881E:0:25 1933E:0:25 1977E:0:25 1919E:0:25 1973E:0:5 1953E:0:25 1905E:0:5 1907E:0:25 2035E:0:25 2069E:0:5 2021E:0:25 2051E:0:25 2003E:9:25 2041E:0:25 2017E:0:25 2131E:0:25 2167E:0:5 2137E:0:25 2143E:0:25 2183E:0:25 2175E:0:25 2239E:0:5 2211E:0:25 2281E:0:25 2225E:0:25 2259E:0:25 2253E:0:5 2333E:0:25 2319E:0:25 2377E:0:13 2407E:0:13 2631M:3:7 2633M:0:7 2763M:9:9 2635M:3:7 2637M:3:7 2767M:9:9 2639M:3:7 2769M:9:9".split(" ")),
+  });
+  var musashino2701DatedFleetNumbers=Object.freeze({
+    holiday_Inbound:Object.freeze([["9538E:0:25","2027-01-01","only"],["538E:0:25","2027-01-01","except"],["9546E:0:25","2027-01-01","only"],["546E:0:25","2027-01-01","except"],["9580E:0:25","2027-01-01","only"],["580E:0:25","2027-01-01","except"],["9634E:0:25","2027-01-01","only"],["634E:0:25","2027-01-01","except"],["8584E:16:25","2026-12-26/2026-12-27","only"],["9586E:16:25","2026-12-26/2026-12-27","only"],["8654E:5:25","2026-12-26/2026-12-27","only"],["8684E:16:25","2026-12-26/2026-12-27","only"]].map(Object.freeze)),
+    holiday_Outbound:Object.freeze([["8555E:24:25","2026-12-26/2026-12-27","only"],["8685E:16:25","2026-12-26/2026-12-27","only"],["9687E:16:25","2026-12-26/2026-12-27","only"],["8785E:16:25","2026-12-26/2026-12-27","only"]].map(Object.freeze)),
+  });
+  function matchMusashino2701LiveFleetReference(p) {
+    if(!p)return null;
+    var line=p.positionLineId,number=String(p.trainNumber||""),date=String(p.serviceDate||"");
+    if(line!=="Musashino" || String(p.displayLineId||line)!==line ||
+       p.sourceRailway!=="odpt.Railway:JR-East.Musashino" ||
+       [p.trainOperator,p.operator,p.trainOwner,p.assignmentOperator].some(function(op){
+         return op&&!["JR-East","odpt.Operator:JR-East","odpt.TrainOwner:JR-East"].includes(op);
+       }) ||
+       /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||"")) ||
+       p.vehicleIdentityStatus==="EXACT" || p.vehicleResolvedUpstream===true ||
+       p.vehicleResolvedFromRealtime===true || p.actualVehicleConfirmed===true ||
+       p.vehicleFormationId || p.vehicleFormationConflict || p.vehicleArtworkConflict ||
+       p.physicalCarEvidenceConflict || p.realtimeVehicleType || p.realtimeDerivedVehicleType ||
+       p.vehicleType || p.vehicleIconPath ||
+       (Array.isArray(p.vehicleFormationCandidates)&&p.vehicleFormationCandidates.length) ||
+       (p.vehicleResolution&&(p.vehicleResolution.identityStatus==="EXACT"||p.vehicleResolution.physicalCarEvidenceConflict===true)) ||
+       (p.vehicleResolutionLineId&&p.vehicleResolutionLineId!==line) ||
+       (p.vehiclePlan&&(p.vehiclePlan.confirmed===true||p.vehiclePlan.status==="PLANNED_MODEL")) ||
+       p.trainType!=="odpt.TrainType:JR-East.Local" ||
+       p.estimated!==false || p.positionSource!=="realtime-api" ||
+       p.realtimePositionRecordPresent===false || p.handoverEvidenceOnly===true ||
+       p.trainId!=="odpt.Train:JR-East.Musashino."+number) return null;
+    var day=new Date(date+"T12:00:00Z"),cal=sourceCalendar(p),dir=String(p.railDirection||"").split(/[.:]/).pop();
+    if(!/^[1-9][0-9]{2,3}[EM]$/.test(number) ||
+       !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(day.getTime()) ||
+       day.toISOString().slice(0,10)!==date || date<"2026-12-21"||date>="2027-03-13"||
+       !cal || !["Inbound","Outbound"].includes(dir) ||
+       (parseInt(number,10)%2===0)!==(dir==="Inbound"))return null;
+    var key=cal+"_"+dir;
+    var row=musashino2701FleetNumbers[key].find(function(v){return v.split(":")[0]===number;});
+    if(!row){
+      var dated=(musashino2701DatedFleetNumbers[key]||[]).find(function(v){
+        return v[0].split(":")[0]===number &&
+          (v[2]==="except"?!v[1].split("/").includes(date):v[1].split("/").includes(date));
+      });
+      row=dated&&dated[0];
+    }
+    if(!row)return null;
+    // 短区间及直通车的源区段不能借用全线车次。ODPT 站名尾部无连字符。
+    function stationKey(v){return String(v||"").replace(/-/g,"").toLowerCase();}
+    var bounds=row.split(":"),ix=musashino2701Stations.findIndex(function(st){
+      return stationKey(st)===stationKey(p.stationId);
+    });
+    if(ix<Number(bounds[1])||ix>Number(bounds[2]))return null;
+    if(p.sourceFromStation){
+      var source=String(p.sourceFromStation);
+      if(!/^odpt\.Station:JR-East\.(?:Musashino|Keiyo)\.[A-Za-z-]+$/.test(source) ||
+         stationKey(source.split(".").pop())!==stationKey(p.stationId) ||
+         (source.indexOf("odpt.Station:JR-East.Keiyo.")===0&&ix!==25))return null;
+    }
+    var model="E231系0番台（武蔵野線）",alternate="209系500番台（武蔵野線）";
+    var labels=[].concat(p.plannedVehicleCandidates||[],p.vehiclePlan&&p.vehiclePlan.models||[]);
+    if(p.canonicalPlannedVehicleReference&&p.canonicalPlannedVehicleReference.model)
+      labels.push(p.canonicalPlannedVehicleReference.model);
+    if(labels.some(function(v){return ![model,alternate,"E231系0番台","209系500番台"].includes(v);}))return null;
+    var png="../images/列车/JR東日本/JR東日本_E231系_0番台.png",
+        altPng="../images/列车/JR東日本/JR東日本_209系_500番台_武蔵野線.png";
+    var gallery=root.VehicleGaragePngMap;
+    if(!gallery||typeof gallery.matchModelPath!=="function"||
+       !gallery.matchModelPath(model,png,line)||!gallery.matchModelPath(alternate,altPng,line))return null;
+    return {lineId:line,trainNumber:number,serviceDate:date,calendar:cal,
+      numberSource:"odpt-live-jreast-train-id",numberScope:"2701-musashino-shared-fleet",
+      referenceOnly:true,authorizesIllustration:true,authorizesPNG:false,actualVehicleConfirmed:false,
+      model:null,formationId:null,illustrationModel:model,illustrationPng:png,
+      alternativeModels:[alternate],status:"UNCONFIRMED_LIVE_FLEET_REFERENCE"};
+  }
+
   // JR 2701 641u1/u2/d1/d2：仅统计绫濑以北至少一个有时刻车站的 JR 列。
   // 相邻 Metro 列仅核验北千住共享旅客区段；不采用 Metro 的不同号码/车种。
   // 每项：完整公开车次:站序最小值:站序最大值（不含实际时刻）。
@@ -7323,6 +7411,10 @@
     matchKeihin2701LiveFleetReference:matchKeihin2701LiveFleetReference,
     keihin2701FleetNumbers:keihin2701FleetNumbers,
     keihin2701DatedFleetNumbers:keihin2701DatedFleetNumbers,
+    matchMusashino2701LiveFleetReference:matchMusashino2701LiveFleetReference,
+    musashino2701FleetNumbers:musashino2701FleetNumbers,
+    musashino2701DatedFleetNumbers:musashino2701DatedFleetNumbers,
+    musashino2701Stations:musashino2701Stations,
     matchJobanLocal2701LiveFleetReference:matchJobanLocal2701LiveFleetReference,
     jobanLocal2701FleetNumbers:jobanLocal2701FleetNumbers,
     jobanLocal2701Stations:jobanLocal2701Stations,

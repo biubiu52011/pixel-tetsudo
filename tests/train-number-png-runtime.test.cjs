@@ -4782,3 +4782,70 @@ test('常磐缓行2701拒绝伪造来源、错车种、错误日历/区段、冲
     }
   }finally{ctx._trainMarkerTitle=oldTitle;delete root.currentLang;}
 });
+
+test('武蔵野线2701：全日历/方向/实际停站的共通车队参考，不以旧京叶跨线交集猜车型',()=>{
+ const index=root.TrainNumberPngRanges,source='odpt.Railway:JR-East.Musashino';
+ const png='../images/列车/JR東日本/JR東日本_E231系_0番台.png';
+ const common={positionLineId:'Musashino',displayLineId:'Musashino',sourceRailway:source,trainOperator:'JR-East',
+  trainType:'odpt.TrainType:JR-East.Local',serviceDate:'2026-12-26',calendarType:'holiday',
+  railDirection:'odpt.RailDirection:Inbound',vehicleIdentityStatus:'UNKNOWN',vehicleResolvedUpstream:false};
+ const mk=(number,station,extra={})=>live({...common,trainNumber:number,
+  trainId:'odpt.Train:JR-East.Musashino.'+number,stationId:station,
+  sourceFromStation:'odpt.Station:JR-East.Musashino.'+station.replace(/-/g,''),...extra});
+ const match=p=>index.matchMusashino2701LiveFleetReference(p);
+ assert.deepEqual(Object.values(index.musashino2701FleetNumbers).map(v=>v.length),[147,130,147,135]);
+ assert.equal(Object.values(index.musashino2701DatedFleetNumbers).flat().length,16);
+ for(const [key,rows] of Object.entries(index.musashino2701FleetNumbers)){
+  const [calendarType,dir]=key.split('_');
+  for(const row of rows){
+   const [number,min,max]=row.split(':');
+   const station=index.musashino2701Stations[min];
+   assert.ok(Number(min)<=Number(max));
+   const p=mk(number,station,{calendarType,serviceDate:calendarType==='holiday'?'2026-12-26':'2026-12-25',
+    railDirection:'odpt.RailDirection:'+dir});
+   const result=match(p);
+   assert.equal(result?.illustrationPng,png,row+' '+key);
+   assert.equal(result.authorizesPNG,false);
+   assert.equal(result.model,null);
+   assert.equal(result.actualVehicleConfirmed,false);
+   assert.deepEqual(Array.from(result.alternativeModels),['209系500番台（武蔵野線）']);
+  }
+ }
+ for(const [key,rows] of Object.entries(index.musashino2701DatedFleetNumbers)){
+  const [calendarType,dir]=key.split('_');
+  for(const [row,dates,mode] of rows){
+   const [number,min]=row.split(':');
+   const byDate=date=>mk(number,index.musashino2701Stations[min],{calendarType,serviceDate:date,railDirection:'odpt.RailDirection:'+dir});
+   const datesList=dates.split('/');
+   for(const day of datesList)assert.equal(!!match(byDate(day)),mode==='only',row+day);
+   const different=dates.includes('2027-01-01')?'2026-12-26':'2027-01-02';
+   assert.equal(!!match(byDate(different)),mode==='except',row+different);
+  }
+ }
+ for(const [n,station] of [['1742E','Shin-Akitsu'],['1610E','Shin-Matsudo'],['1624E','Nishi-Kokubunji']]){
+  const p=mk(n,station),m=marker(p,'Musashino');
+  assert.equal(m.iconSrc,png,n);assert.equal(m.illustrative,true);assert.equal(m.planned,true);
+  const plan=root.TrainVehicle.resolvePublishedPositionPlan(p);
+  assert.equal(plan?.status,'FLEET_REPRESENTATIVE',n);
+  assert.equal(plan?.source,'musashino-2701-shared-working-representative');
+  assert.equal(plan.confirmed,false);
+  assert.equal(marker({...p,vehiclePlan:plan},'Musashino').iconSrc,png);
+  assert.equal(p.vehicleIdentityStatus,'UNKNOWN');assert.equal(p.estimated,false);
+ }
+ const basic=mk('1742E','Shin-Akitsu');
+ for(const bad of [
+  {stationId:'Nishi-Funabashi',sourceFromStation:'odpt.Station:JR-East.Musashino.NishiFunabashi'},
+  {sourceFromStation:'odpt.Station:JR-East.Musashino.Niiza'},
+  {trainId:'odpt.Train:JR-East.Keiyo.1742E'}, {displayLineId:'Keiyo'},
+  {sourceRailway:'odpt.Railway:JR-East.Keiyo'}, {trainOperator:'JR-West'},
+  {railDirection:'odpt.RailDirection:Outbound'}, {trainType:'odpt.TrainType:JR-East.LimitedExpress'},
+  {trainNumber:'999E',trainId:'odpt.Train:JR-East.Musashino.999E'},
+  {serviceDate:'2027-03-13'}, {serviceDate:'2026-12-20'}, {calendarType:'unknown'},
+  {vehicleFormationConflict:true}, {vehicleArtworkConflict:true}, {realtimeVehicleType:'E233系5000番台'},
+  {plannedVehicleCandidates:['E233系5000番台']}, {handoverEvidenceOnly:true},
+  {estimated:true,positionSource:'supabase-train-run'}, {realtimePositionRecordPresent:false},
+  {trainNumberKind:'operation_fallback'}
+ ]) assert.equal(match({...basic,...bad}),null,JSON.stringify(bad));
+ assert.equal(match(mk('2762M','Musashi-Urawa'))?.illustrationPng,png);
+ assert.equal(match(mk('2762M','Higashi-Urawa')),null,'M号段不覆盖其E号段');
+});

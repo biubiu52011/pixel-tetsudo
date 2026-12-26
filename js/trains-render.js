@@ -2042,6 +2042,14 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       title=title?title+" · "+referenceNote:referenceNote;
     }
     if (!spec || spec.illustrative !== true) return title;
+    if(spec.illustrationRole==="musashino-2701-live-mixed-fleet-reference-not-actual"){
+      var musModel=String(spec.illustrationModel||"");
+      var musNote=/^zh/.test(lang)?"线路车辆代表图："+musModel+"（与209系500番台共同运用；实际车型及编组未确认）":
+        lang==="en"?"Line fleet illustration: "+musModel+" (shared with 209-500; actual model and formation unconfirmed)":
+        lang==="ko"?"노선 차량 참고 그림: "+musModel+" (209계500번대 공통 운용, 실제 차종 및 편성 미확인)":
+        "路線車両参考図："+musModel+"（209系500番台との共通運用・実車種及び編成未確認）";
+      return title?title+" · "+musNote:musNote;
+    }
     if (spec.illustrationRole === "enoden-mixed-fleet-reference-not-actual") {
       var enodenModel = String(spec.illustrationModel || "");
       var enodenNote = /^zh/.test(lang) ? "车辆参考图："+enodenModel+"（实际车型及编组未确认）" :
@@ -2244,6 +2252,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     if (!p || (p.vehiclePlan &&
         (p.vehiclePlan.source === "published-number-calendar-reference" ||
          p.vehiclePlan.source === "keiyo-shared-working-representative" ||
+         p.vehiclePlan.source === "musashino-2701-shared-working-representative" ||
          p.vehiclePlan.source === "twr-shared-working-representative" ||
          p.vehiclePlan.source === "north-south-shared-working-representative" ||
          p.vehiclePlan.source === "north-south-mh-service-representative")) ||
@@ -2639,6 +2648,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var sharedWorkingRepresentative =
       (p.positionSource === "realtime-api" || p.estimated === true) &&
       plan && (plan.source === "keiyo-shared-working-representative" ||
+        plan.source === "musashino-2701-shared-working-representative" ||
         plan.source === "twr-shared-working-representative" ||
         plan.source === "north-south-shared-working-representative" ||
         plan.source === "north-south-mh-service-representative");
@@ -2832,6 +2842,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     if (!(p && p.vehiclePlan &&
           (p.vehiclePlan.source === "published-number-calendar-reference" ||
            p.vehiclePlan.source === "keiyo-shared-working-representative" ||
+         p.vehiclePlan.source === "musashino-2701-shared-working-representative" ||
            p.vehiclePlan.source === "twr-shared-working-representative" ||
            p.vehiclePlan.source === "north-south-shared-working-representative" ||
            p.vehiclePlan.source === "north-south-mh-service-representative")) &&

@@ -439,3 +439,50 @@ test('绫濑/代代木上原三社直通只连接实际运行方向，不能向�
   assert.equal(t?.station,station,from+'→'+to);assert.equal(t.through,through,from+'→'+to);
  }
 });
+
+test('武蔵野线26站25区间79分：双向换乘、站外步行及京叶直通物理边界',()=>{
+ const m=lines.Musashino;
+ assert.deepEqual(m.stations,'Fuchu-Hommachi Kita-Fuchu Nishi-Kokubunji Shin-Kodaira Shin-Akitsu Higashi-Tokorozawa Niiza Kita-Asaka Nishi-Urawa Musashi-Urawa Minami-Urawa Higashi-Urawa Higashi-Kawaguchi Minami-Koshigaya Koshigaya-Laketown Yoshikawa Yoshikawa-Minami Shin-Misato Misato Minami-Nagareyama Shin-Matsudo Shin-Yahashira Higashi-Matsudo Ichikawa-Ono Funabashi-Hoten Nishi-Funabashi'.split(' '));
+ m.stations.forEach((st,i)=>{assert.equal(data.lineStationOrder.Musashino[st],i);assert.ok(data.stationLines[st].includes('Musashino'));});
+ assert.deepEqual(m.durations,[2,3,3,5,4,3,4,4,3,3,3,4,4,3,2,3,2,2,3,2,4,3,2,3,5]);
+ assert.equal(m.durationTotalMin,79);assert.equal(m.durations.reduce((a,b)=>a+b,0),79);
+ const window={UNIFIED_LINES:lines,STATION_COORDS:data.stations,currentLang:'ja',TrainsActiveSystemLineIds:[],
+  RailwayDB:{getAllLines:()=>lines,resolveLineName:id=>lines[id]?.nameJa||id},
+  LinePresentationService:{getMapBranchIds:()=>[],isIndependentLine:()=>false}};
+ const ctx=vm.createContext({window});vm.runInContext(fs.readFileSync('js/trains-data.js','utf8'),ctx);
+ const map=id=>vm.runInContext('_getTransferMap('+JSON.stringify(id)+')',ctx);
+ const pairs=[
+  ['Fuchu-Hommachi','Nambu','Fuchu-Hommachi','in'],
+  ['Nishi-Kokubunji','ChuoRapid','Nishi-Kokubunji','in'],
+  ['Shin-Akitsu','Ikebukuro','Akitsu','out'],
+  ['Kita-Asaka','Tojo','Asakadai','out'],
+  ['Musashi-Urawa','SaikyoKawagoe','Musashi-Urawa','in'],
+  ['Minami-Urawa','KeihinTohoku','Minami-Urawa','in'],
+  ['Higashi-Kawaguchi','SaitamaRapid','Higashi-Kawaguchi','out'],
+  ['Minami-Koshigaya','TobuSkytree','Shin-Koshigaya','out'],
+  ['Minami-Nagareyama','TsukubaExpress','Minami-Nagareyama','out'],
+  ['Shin-Matsudo','JobanLocal','Shin-Matsudo','in'],
+  ['Shin-Matsudo','RyutetsuNagareyama','RYT-Koya','out'],
+  ['Shin-Yahashira','KeiseiMatsudo','Yabashira','out'],
+  ['Higashi-Matsudo','Hokuso','Higashi-Matsudo','out'],
+  ['Higashi-Matsudo','NaritaSkyAccess','Higashi-Matsudo','out'],
+  ['Nishi-Funabashi','ChuoSobuLocal','Nishi-Funabashi','in'],
+  ['Nishi-Funabashi','Tozai','Nishi-Funabashi','in'],
+  ['Nishi-Funabashi','ToyoRapid','Nishi-Funabashi','in'],
+  ['Nishi-Funabashi','Keisei','Keisei-Nishifuna','out']
+ ];
+ for(const [s,b,t,type] of pairs)for(const [from,st,to,dest] of [['Musashino',s,b,t],[b,t,'Musashino',s]]){
+  const rows=(map(from)[st]||[]).filter(x=>x.lineId===to&&(x.toStation||st)===dest);
+  assert.equal(rows.length,1,from+' '+st+' '+to+' '+dest);
+  assert.equal(rows[0].type,type,from+' '+st+' '+to);
+  assert.ok(!rows[0].through);
+ }
+ const jb=map('Musashino');
+ assert.ok(jb['Nishi-Funabashi'].some(x=>x.lineId==='Keiyo'&&x.through));
+ const keiyo=map('Keiyo');
+ assert.ok(keiyo['Ichikawa-Shiohama'].some(x=>x.lineId==='Musashino'&&x.through));
+ assert.ok(keiyo['Minami-Funabashi'].some(x=>x.lineId==='Musashino'&&x.through));
+ assert.ok(!keiyo['Futamata-Shinmachi']?.some(x=>x.lineId==='Musashino'));
+ assert.deepEqual(m.serviceBoundaries.find(b=>b.lineId==='Keiyo').approachStations,{'Nishi-Funabashi':['Funabashi-Hoten']});
+ assert.deepEqual(lines.Keiyo.serviceBoundaries.find(b=>b.lineId==='Musashino').approachStations,{'Ichikawa-Shiohama':['Shin-Urayasu'],'Minami-Funabashi':['Shin-Narashino']});
+});
