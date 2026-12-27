@@ -6940,11 +6940,11 @@
     NambuBranch:Object.freeze({
       weekday_Inbound:Object.freeze("500H:0:4:L 600H:0:4:L 610H:0:4:L 620H:0:4:L 702H:0:4:L 700H:0:4:L 712H:0:4:L 710H:0:4:L 722H:0:4:L 800H:0:4:L 802H:0:4:L 810H:0:4:L 820H:0:4:L 900H:0:4:L 910H:0:4:L 920H:0:4:L 1000H:0:4:L 1100H:0:4:L 1110H:0:4:L 1200H:0:4:L 1300H:0:4:L 1310H:0:4:L 1400H:0:4:L 1500H:0:4:L 1510H:0:4:L 1600H:0:4:L 1700H:0:4:L 1710H:0:4:L 1720H:0:4:L 1800H:0:4:L 1810H:0:4:L 1820H:0:4:L 1900H:0:4:L 1910H:0:4:L 2000H:0:4:L 2100H:0:4:L 2110H:0:4:L 2200H:0:4:L 2210H:0:4:L".split(" ")),
       holiday_Inbound:Object.freeze("500H:0:4:L 600H:0:4:L 610H:0:4:L 620H:0:4:L 702H:0:4:L 700H:0:4:L 712H:0:4:L 710H:0:4:L 722H:0:4:L 800H:0:4:L 802H:0:4:L 810H:0:4:L 820H:0:4:L 900H:0:4:L 910H:0:4:L 920H:0:4:L 1000H:0:4:L 1100H:0:4:L 1110H:0:4:L 1200H:0:4:L 1300H:0:4:L 1310H:0:4:L 1400H:0:4:L 1500H:0:4:L 1510H:0:4:L 1600H:0:4:L 1700H:0:4:L 1710H:0:4:L 1720H:0:4:L 1800H:0:4:L 1810H:0:4:L 1820H:0:4:L 1900H:0:4:L 1910H:0:4:L 2000H:0:4:L 2100H:0:4:L 2110H:0:4:L 2200H:0:4:L 2210H:0:4:L".split(" ")),
-      weekday_Outbound:Object.freeze("411H:1:4:L 501H:0:4:L 601H:0:4:L 611H:0:4:L 613H:0:4:L 701H:0:4:L 703H:0:4:L 711H:0:4:L 713H:0:4:L 721H:0:4:L 803H:0:4:L 801H:0:4:L 813H:0:4:L 811H:0:4:L 901H:0:4:L 911H:0:4:L 921H:0:4:L 1001H:0:4:L 1011H:0:4:L 1101H:0:4:L 1201H:0:4:L 1211H:0:4:L 1301H:0:4:L 1401H:0:4:L 1411H:0:4:L 1501H:0:4:L 1601H:0:4:L 1611H:0:4:L 1701H:0:4:L 1711H:0:4:L 1801H:0:4:L 1811H:0:4:L 1821H:0:4:L 1901H:0:4:L 1911H:0:4:L 2001H:0:4:L 2011H:0:4:L 2101H:0:4:L 2111H:0:4:L 2201H:0:4:L 2211H:0:4:L".split(" ")),
-      holiday_Outbound:Object.freeze("411H:1:4:L 501H:0:4:L 601H:0:4:L 611H:0:4:L 613H:0:4:L 701H:0:4:L 703H:0:4:L 711H:0:4:L 713H:0:4:L 721H:0:4:L 803H:0:4:L 801H:0:4:L 813H:0:4:L 811H:0:4:L 901H:0:4:L 911H:0:4:L 921H:0:4:L 1001H:0:4:L 1011H:0:4:L 1101H:0:4:L 1201H:0:4:L 1211H:0:4:L 1301H:0:4:L 1401H:0:4:L 1411H:0:4:L 1501H:0:4:L 1601H:0:4:L 1611H:0:4:L 1701H:0:4:L 1711H:0:4:L 1801H:0:4:L 1811H:0:4:L 1821H:0:4:L 1901H:0:4:L 1911H:0:4:L 2001H:0:4:L 2011H:0:4:L 2101H:0:4:L 2111H:0:4:L 2201H:0:4:L 2211H:0:4:L".split(" "))
+      weekday_Outbound:Object.freeze("411H:1:4:L 501H:0:4:L 601H:0:4:L 611H:0:4:L 613H:1:4:L 701H:0:4:L 703H:0:4:L 711H:0:4:L 713H:0:4:L 721H:0:4:L 803H:0:4:L 801H:0:4:L 813H:0:4:L 811H:0:4:L 901H:0:4:L 911H:0:4:L 921H:0:4:L 1001H:0:4:L 1011H:0:4:L 1101H:0:4:L 1201H:0:4:L 1211H:0:4:L 1301H:0:4:L 1401H:0:4:L 1411H:0:4:L 1501H:0:4:L 1601H:0:4:L 1611H:0:4:L 1701H:0:4:L 1711H:0:4:L 1801H:0:4:L 1811H:0:4:L 1821H:0:4:L 1901H:0:4:L 1911H:0:4:L 2001H:0:4:L 2011H:0:4:L 2101H:0:4:L 2111H:0:4:L 2201H:0:4:L 2211H:0:4:L".split(" ")),
+      holiday_Outbound:Object.freeze("411H:1:4:L 501H:0:4:L 601H:0:4:L 611H:0:4:L 613H:1:4:L 701H:0:4:L 703H:0:4:L 711H:0:4:L 713H:0:4:L 721H:0:4:L 803H:0:4:L 801H:0:4:L 813H:0:4:L 811H:0:4:L 901H:0:4:L 911H:0:4:L 921H:0:4:L 1001H:0:4:L 1011H:0:4:L 1101H:0:4:L 1201H:0:4:L 1211H:0:4:L 1301H:0:4:L 1401H:0:4:L 1411H:0:4:L 1501H:0:4:L 1601H:0:4:L 1611H:0:4:L 1701H:0:4:L 1711H:0:4:L 1801H:0:4:L 1811H:0:4:L 1821H:0:4:L 1901H:0:4:L 1911H:0:4:L 2001H:0:4:L 2011H:0:4:L 2101H:0:4:L 2111H:0:4:L 2201H:0:4:L 2211H:0:4:L".split(" "))
     })
   });
-  function matchNambu2701LiveFleetReference(p) {
+  function matchNambu2701FleetReference(p,scheduled) {
     if(!p)return null;
     var line=p.positionLineId,number=String(p.trainNumber||""),date=String(p.serviceDate||""),
       branch=line==="NambuBranch",display=String(p.displayLineId||line);
@@ -6964,15 +6964,18 @@
        (p.vehicleResolution&&(p.vehicleResolution.identityStatus==="EXACT"||p.vehicleResolution.physicalCarEvidenceConflict===true)) ||
        (p.vehicleResolutionLineId&&p.vehicleResolutionLineId!==line) ||
        (p.vehiclePlan&&(p.vehiclePlan.confirmed===true||p.vehiclePlan.status==="PLANNED_MODEL")) ||
-       p.estimated!==false || p.positionSource!=="realtime-api" ||
-       p.realtimePositionRecordPresent===false || p.handoverEvidenceOnly===true ||
-       p.trainId!=="odpt.Train:JR-East."+line+"."+number)return null;
+       p.handoverEvidenceOnly===true)return null;
+    if(scheduled ? !branch || p.estimated!==true || p.positionSource!=="supabase-train-run"
+      : p.estimated!==false || p.positionSource!=="realtime-api" ||
+        p.realtimePositionRecordPresent===false ||
+        p.trainId!=="odpt.Train:JR-East."+line+"."+number)return null;
     var day=new Date(date+"T12:00:00Z"),cal=sourceCalendar(p),dir=String(p.railDirection||"").split(/[.:]/).pop();
     if(!(branch?/^[1-9][0-9]{2,3}H$/:/^[1-9][0-9]{2,3}F$/).test(number) ||
        !/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(day.getTime())||
        day.toISOString().slice(0,10)!==date||date<"2026-12-21"||date>="2027-03-13"||
        !cal||!["Inbound","Outbound"].includes(dir)||
        (parseInt(number,10)%2===0)!==(dir==="Inbound"))return null;
+    if(scheduled&&(!root.NambuBranchOfficial||!root.NambuBranchOfficial.match2701Position(p,cal)))return null;
     var row=nambu2701FleetNumbers[line][cal+"_"+dir].find(function(v){return v.split(":")[0]===number;});
     if(!row)return null;
     var bounds=row.split(":"),kind=bounds[3]==="R"?"Rapid":"Local";
@@ -6999,9 +7002,10 @@
     return {lineId:line,trainNumber:number,serviceDate:date,calendar:cal,
       numberScope:"2701-nambu-fleet-reference",referenceOnly:true,authorizesIllustration:true,
       authorizesPNG:false,actualVehicleConfirmed:false,model:null,formationId:null,
-      illustrationModel:model,illustrationPng:png,status:"UNCONFIRMED_LIVE_FLEET_REFERENCE"};
+      illustrationModel:model,illustrationPng:png,status:scheduled?"UNCONFIRMED_SCHEDULED_FLEET_REFERENCE":"UNCONFIRMED_LIVE_FLEET_REFERENCE"};
   }
-
+  function matchNambu2701LiveFleetReference(p) {return matchNambu2701FleetReference(p,false);}
+  function matchNambu2701ScheduledFleetReference(p) {return matchNambu2701FleetReference(p,true);}
 
   // JR 2701 武蔵野線 708u1/u2/d1/d2，公开车次与武蔵野线区段实际停站。
   // 仅以常规定期 E 车次、しもうさ号接续 E/27xxM、むさしの号 26xxM
@@ -7489,6 +7493,7 @@
     keihin2701FleetNumbers:keihin2701FleetNumbers,
     keihin2701DatedFleetNumbers:keihin2701DatedFleetNumbers,
     matchNambu2701LiveFleetReference:matchNambu2701LiveFleetReference,
+    matchNambu2701ScheduledFleetReference:matchNambu2701ScheduledFleetReference,
     nambu2701FleetNumbers:nambu2701FleetNumbers,
     nambu2701Stations:nambu2701Stations,
     matchMusashino2701LiveFleetReference:matchMusashino2701LiveFleetReference,

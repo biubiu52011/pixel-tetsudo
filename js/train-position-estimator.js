@@ -2601,8 +2601,16 @@
             return Math.max(currentStationIndex,target) >= Math.min(from,to) && Math.min(currentStationIndex,target) <= Math.max(from,to);
           });
           if (blocked) continue;
+          // 支线 SQL 的当前位置仍是估算；2701 四表逐站核验仅授予车辆参考图。
+          var nambuBranch2701PlanProof = lineId === "NambuBranch" &&
+              window.NambuBranchOfficial && window.NambuBranchOfficial.verify2701Plan
+            ? window.NambuBranchOfficial.verify2701Plan(tt,serviceDate) : "";
           positions.push({
             stationIndex: currentStationIndex,
+            ...(nambuBranch2701PlanProof ? {
+              stationId: extractStationKey(workLine.stations[currentStationIndex]),
+              nambuBranch2701PlanProof: nambuBranch2701PlanProof
+            } : {}),
             trainId: lineId + '_' + trainNumber,
             timetableIdentity: timetableIdentity,
             // Verified SQL continuation identifies the same SERVICE across source lines.

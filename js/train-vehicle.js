@@ -6234,10 +6234,12 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       illustrationModel:ref.illustrationModel,
       illustrationRole:"keihin-2701-live-fleet-reference-not-actual"} : null;
   }
-  // 南武主线/浜川崎支线仅凭现行车次和有效真实观测授权线路车型代表图。
+  // 南武主线/支线真实观测与支线逐站核验的 SQL 推定分别授权代表图。
   function lookupNambu2701LiveFleetIllustration(p) {
     var ranges=window.TrainNumberPngRanges;
-    var ref=ranges&&ranges.matchNambu2701LiveFleetReference&&ranges.matchNambu2701LiveFleetReference(p);
+    var scheduled=p&&p.estimated===true;
+    var match=ranges&&(scheduled?ranges.matchNambu2701ScheduledFleetReference:ranges.matchNambu2701LiveFleetReference);
+    var ref=match&&match(p);
     if(!ref||ref.referenceOnly!==true||ref.authorizesIllustration!==true||
        ref.authorizesPNG!==false||ref.actualVehicleConfirmed!==false||
        ref.model!==null||ref.formationId!==null)return null;
@@ -6245,7 +6247,7 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
     return png?{kind:"vehicle",iconSrc:png,planned:true,illustrative:true,
       representativeOnly:true,referenceOnly:true,actualVehicleConfirmed:false,
       illustrationModel:ref.illustrationModel,
-      illustrationRole:"nambu-2701-live-fleet-reference-not-actual"}:null;
+      illustrationRole:scheduled?"nambu-2701-scheduled-fleet-reference-not-actual":"nambu-2701-live-fleet-reference-not-actual"}:null;
   }
   // 武蔵野线为混合车队；原始实时实体与现行车次表复核后只授予代表图。
   function lookupMusashino2701LiveFleetIllustration(p) {

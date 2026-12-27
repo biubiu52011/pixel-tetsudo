@@ -4912,3 +4912,65 @@ test('南武主线与浜川崎支线2701：现行车次、区段及真实来源�
   }
  }finally{ctx._trainMarkerTitle=oldTitle;delete root.currentLang;}
 });
+
+test('南武支线2701 SQL 公开时刻逐站核验、运行间隔、短区间及实际 SVG 代表图',()=>{
+ const railway='odpt.Railway:JR-East.NambuBranch',prefix='odpt.Station:JR-East.NambuBranch.',
+  line='NambuBranch',date='2026-12-27',dir='Inbound',cal='odpt.Calendar:SaturdayHoliday',
+  stations=['Shitte','Hatchonawate','Kawasakishimmachi','Odasakae','HamaKawasaki'],
+  png='../images/列车/JR東日本/JR東日本_E127系_0番台_南武支線.png';
+ const make=(number,keys,clocks,direction=dir,calendar=cal,day=date)=>{
+  const plannedTripId='planned-trip:'+[
+   day,'JR-East',encodeURIComponent(railway),line,number,encodeURIComponent('odpt.RailDirection:'+direction),
+   encodeURIComponent(prefix+keys[0]),encodeURIComponent(clocks[0]),encodeURIComponent(prefix+keys.at(-1)),
+   encodeURIComponent(clocks.at(-1)),encodeURIComponent(calendar)].join('|');
+  return {'@id':plannedTripId,_plannedTripId:plannedTripId,_serviceDate:day,_sqlLineId:line,
+   _positionSource:'supabase-train-run',_timetableDateVerified:false,
+   'odpt:trainNumber':number,'odpt:railway':railway,'odpt:calendar':calendar,
+   'odpt:railDirection':'odpt.RailDirection:'+direction,'odpt:trainType':'odpt.TrainType:JR-East.Local',
+   'odpt:trainTimetableObject':keys.map((st,i)=>i===keys.length-1?
+    {'odpt:arrivalStation':prefix+st,'odpt:arrivalTime':clocks[i]}:
+    {'odpt:departureStation':prefix+st,'odpt:departureTime':clocks[i]})};
+ };
+ const train=make('1900H',stations,['19:28','19:30','19:32','19:34','19:36']);
+ const index=root.NambuBranchOfficial, ranges=root.TrainNumberPngRanges;
+ assert.ok(index.verify2701Plan(train,date));
+ assert.equal(index.verify2701Plan({...train,_serviceDate:'2027-03-13'},'2027-03-13'),'');
+ assert.equal(index.verify2701Plan({...train,_positionSource:'train-timetable'},date),'');
+ assert.equal(index.verify2701Plan(make('1900H',stations,['19:28','19:31','19:32','19:34','19:36']),date),'');
+ const shortKeys=stations.slice(0,-1).reverse();
+ assert.ok(index.verify2701Plan(make('411H',shortKeys,['05:01','05:03','05:05','05:07'],'Outbound'),date));
+ assert.ok(index.verify2701Plan(make('613H',shortKeys,['06:50','06:52','06:54','06:56'],'Outbound'),date));
+ assert.equal(index.verify2701Plan(make('613H',stations.slice().reverse(),['06:48','06:50','06:52','06:54','06:56'],'Outbound'),date),'');
+ assert.ok(index.verify2701Plan(make('1200H',stations,['12:33','12:35','12:37','12:39','12:41']),date));
+ assert.equal(index.verify2701Plan(make('1200H',stations,['12:33','12:35','12:37','12:38','12:40']),date),'');
+ const realDate=ctx.Date;let now=Date.parse(date+'T19:29:00+09:00');
+ class FixedDate extends Date{constructor(...a){super(...(a.length?a:[now]));}static now(){return now;}}
+ ctx.Date=FixedDate;
+ try{
+  vm.runInContext(fs.readFileSync('js/train-position-estimator.js','utf8'),ctx);
+  const estimate=()=>root.TrainPositionEstimator.estimateLinePositions(line,
+    {stations:stations.slice().reverse(),operator:'JR-East',name:'南武支線'},[train],{},'JR-East',{});
+  const [p]=estimate();
+  assert.ok(p,'19:29 source timetable vehicle');
+  assert.equal(p.estimated,true);assert.equal(p.timetableDateVerified,false);
+  assert.equal(p.nambuBranch2701PlanProof,index.verify2701Plan(train,date));
+  assert.equal(ranges.matchNambu2701LiveFleetReference(p),null);
+  assert.equal(ranges.matchNambu2701ScheduledFleetReference(p)?.illustrationPng,png,JSON.stringify(p));
+  assert.equal(marker(p,line).iconSrc,png);
+  assert.equal(marker({...p,fusionRole:'branch',fusionLineId:line},'Nambu').iconSrc,png);
+  assert.equal(marker(p,'Nambu').kind,'unresolved');
+  assert.equal(marker({...p,nambuBranch2701PlanProof:''},line).kind,'unresolved');
+  assert.equal(marker({...p,plannedTripId:'planned-trip:invalid'},line).kind,'unresolved');
+  assert.equal(marker({...p,scheduledStopKeys:['Shitte','HamaKawasaki']},line).kind,'unresolved');
+  assert.equal(marker({...p,vehicleFormationConflict:true},line).kind,'unresolved');
+  const oldTitle=ctx._trainMarkerTitle;ctx._trainMarkerTitle=()=> '1900H';
+  try{
+   for(const [lang,pattern] of [['zh-CN',/时刻表推定位置.*实际车型及编组未确认/],['ja',/時刻表による推定位置.*実車種及び編成未確認/],['en',/Timetable-estimated position.*actual model and formation unconfirmed/],['ko',/시간표 추정 위치.*실제 차종 및 편성 미확인/]]){
+    root.currentLang=lang;
+    assert.match(ctx._trainMarkerAccessibleDescription(p,line,marker(p,line)),pattern);
+   }
+  }finally{ctx._trainMarkerTitle=oldTitle;delete root.currentLang;}
+  now=Date.parse(date+'T19:25:00+09:00');assert.equal(estimate().length,0);
+  now=Date.parse(date+'T19:37:00+09:00');assert.equal(estimate().length,0);
+ }finally{ctx.Date=realDate;}
+});
