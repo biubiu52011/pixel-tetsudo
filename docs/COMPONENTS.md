@@ -5,7 +5,8 @@
 部署版本和生产健康状态不属于本文件；时效证据记录在 `PROGRESS.md`。
 
 修改消费者前，先使用本索引找到现有所有者。下列公共入口是门面选录，不代表所有
-内部函数都是稳定 API。
+内部函数都是稳定 API。逐线用户要求与带日期的 MD 证据请从
+[`RAILWAY_REQUIREMENTS_INDEX.md`](RAILWAY_REQUIREMENTS_INDEX.md) 导航；本文件不将历史线路要求当作新增组件所有者。
 
 ## 1. Canonical 数据与加载
 

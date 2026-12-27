@@ -14,8 +14,10 @@
 | `docs/COMPONENTS.md` | 当前源码级模块所有权和依赖 |
 | `PROGRESS.md` | 任务状态、证据、部署状态和剩余工作 |
 | `docs/README.md` | 现役与历史文档分类 |
+| `docs/RAILWAY_REQUIREMENTS_INDEX.md` | 线路需求与历史 MD 导航；不定义第二套业务事实 |
 
 带日期的审计和报告是不可默默改写的证据快照。它们不能覆盖当前源码或现役文档。
+逐线用户要求可能附在旧审计或 PROGRESS 中：原文保留作为需求来源，现行规则须在 canonical／既有所有者及相应回归中确认；旧 MD 的待做、修复或部署声明不自动代表当前状态。查找入口见 [`docs/RAILWAY_REQUIREMENTS_INDEX.md`](docs/RAILWAY_REQUIREMENTS_INDEX.md)。
 
 ## 2. 产品与架构边界
 
