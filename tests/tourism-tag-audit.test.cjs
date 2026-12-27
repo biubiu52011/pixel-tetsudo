@@ -862,7 +862,10 @@ test('失效景点保留原址身份并移除过时访问信息', () => {
   assert.ok(!find('旧近衛師団司令部庁舎').tags.includes('museum'));
   assert.match(find('日比谷公園大音楽堂（日比谷野音）').hours_i18n.ja,/使用休止/);
   assert.match(find('文京シビックセンター 25階 展望ラウンジ').desc_i18n.ja,/2026年11月30日/);
-  assert.match(find('文京シビックセンター 25階 展望ラウンジ').hours_i18n.ja,/2026年12月20日/);
+  const civicAudit=JSON.parse(read('data/audits/tourism-bunkyo-civic-center-review-20261227.json'));
+  assert.match(civicAudit.before.hours_i18n.ja,/2026年12月20日/);
+  assert.equal(civicAudit.hoursEvidence.expiredTemporaryClosure,'2026-12-20');
+  assert.equal(find(civicAudit.name).hours_i18n.ja,'9:00～20:30／5月第3日曜・12/29～1/3休館');
 });
 
 

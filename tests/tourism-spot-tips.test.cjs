@@ -862,3 +862,45 @@ test('太皷館：区官方地图、最新开放时间、馆藏与可敲击展�
     }
   }
 });
+
+test('文京市民中心展望厅：重新开放、过期临时闭馆归档、出口指引与CC BY实景',()=>{
+  const audit=JSON.parse(read('data/audits/tourism-bunkyo-civic-center-review-20261227.json'));
+  const spot=JSON.parse(read('data/core/tourism_data.json')).spots.find(s=>s.name===audit.name);
+  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot.coord,[35.7079751,139.7527909]);
+  assert.equal(spot.image,audit.before.image);
+  assert.equal(spot.address,audit.before.address);
+  assert.match(spot.dist,/丸ノ内線4a・5番出口／南北線5番出口/);
+  assert.match(spot.dist,/文京シビックセンター連絡口 徒歩1分/);
+  assert.equal(spot.highlights.length,3);assert.equal(spot.tips.length,3);
+  const sha=p=>require('node:crypto').createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'..',p))).digest('hex');
+  assert.equal(sha(audit.cover.path),audit.cover.sha256);
+  assert.equal(sha(audit.cover.oldArchivedPath),audit.cover.oldSha256);
+  const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  assert.ok(files.has(audit.cover.path));assert.ok(!files.has(audit.cover.oldArchivedPath));
+  assert.equal(audit.cover.date,'2026-12-01');assert.equal(audit.cover.license,'CC BY 4.0');
+  for(const lang of ['ja','zh','en','ko']){
+    const {C,render}=setup(lang);
+    assert.equal(C.getSpotType(spot),'spot');
+    const html=render(spot);
+    assert.ok(html.includes(C.escapeHtml(spot.hours_i18n[lang])));
+    assert.ok(html.includes(C.escapeHtml(spot.fee_i18n[lang])));
+    assert.match(spot.desc_i18n[lang],/105/);
+    assert.match(spot.hours_i18n[lang],/9:00.*20:30/);
+    assert.doesNotMatch(spot.hours_i18n[lang],/2026|12月20日|Dec 20/);
+    assert.ok(spot.tips_i18n[lang][0].includes('4a'));
+    assert.ok(spot.highlights.every(h=>h.name_i18n[lang]&&h.desc_i18n[lang]&&h.sourceType==='official'&&h.sourceUrl===audit.sources[0]));
+    const guide=C.buildGuideHtml(spot);
+    assert.equal((guide.match(/data-guide-source="highlight"/g)||[]).length,3);
+    assert.doesNotMatch(guide,/<img\b|https?:\/\//);
+    for(const h of spot.highlights)assert.ok(guide.includes(C.escapeHtml(h.name_i18n[lang])));
+    const ctx=C.buildContext(spot,'Nippori');
+    assert.deepEqual([ctx.mapLat,ctx.mapLng],audit.coordinateEvidence.coord);
+    assert.ok(ctx.imageHtml.includes(spot.image));
+    const credit=C.menuPhotoCredit(C.galleryAttribution(spot.imageSource));
+    assert.equal(credit.author,audit.cover.author);
+    assert.equal(credit.license,audit.cover.license);
+    assert.equal(credit.sourceUrl,audit.cover.sourcePage);
+    assert.equal(credit.licenseUrl,audit.cover.licenseUrl);
+  }
+});

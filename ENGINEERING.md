@@ -250,6 +250,8 @@ K 仅用 E231-800 表示 JR 直通车队。原同日 C 级参考优先；日期�
 
 同日用户明确授权的三张区官方实拍通过 `data/audits/tourism-matsuzaki-daihodo-image-intake-20261222.json` 的 `governmentImageIntake.activeMappings` 单独校验：新版指南第11 PDF页（印刷19页）工房作业图精确提取图像对象1145并转RGB JPEG，浩繁作品缩至1200px、啓三郎作品原字节保留；不混用封面，不表示体验参加者或当前库存。
 
+文京展望厅专项 `data/audits/tourism-bunkyo-civic-center-review-20261227.json` 采用区官方地图库设施点、2026-11-30重新开放及现行年休；历史12月20日临时闭馆归档。区推荐后乐园及春日出口在四语指南展示，不改变URL来源站判断；2026-12-01 CC BY 4.0 室内实拍替换旧夕景，原件非发布归档。
+
 太皷館专项 `data/audits/tourism-taikokan-review-20261222.json` 核实馆方与台东区事实、点位及两张 CC BY-SA 4.0 开放许可外观照片；原演奏图仍保留为不显示的看点数据，现役指南仍为纯文字。
 
 浅草聚楽专项 `data/audits/tourism-asakusa-juraku-review-20261222.json` 单独登记三张分店官方图库实拍的用户指示、源与转码哈希；不把用户不逐张确认的指示标记为权利方授权或开放许可，不推广到其他候选；现役封面为 CC BY-SA 4.0，旧通用食品图不得恢复。 续批专项 `data/audits/tourism-asakusa-juraku-image-followup-20261222.json` 仅登记两张 Retty 同店素材：2018年オムハヤシ顾客实拍与旧菜单海老フライ图片部分切抜き（非顾客实拍，不采用旧标价）；来源、转换与版权未独立确认状态单独校验。 2026-12-27 完成批次 `data/audits/tourism-asakusa-juraku-image-complete-20261227.json` 核实ぐるなび同店原图：双汉堡排与标名旧菜单照片交叉比对，鳗鱼饭为店铺掲載主菜图（不保证现行附菜）；两张JPEG原字节及来源哈希单独校验，七项全部有独立对应图。
