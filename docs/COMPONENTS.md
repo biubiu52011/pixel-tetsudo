@@ -256,6 +256,8 @@ Edge、Pages、浏览器或设备状态。
 | GTFS 公共库 | `scripts/lib/gtfs_source.py`、`scripts/lib/tokyo_gtfs.py` | ZIP/CSV 流式读取、唯一候选范围、字段投影、全量计数预检；无网络/凭证/SQL 执行能力 |
 | JR Central 授权计划准备 | `scripts/prepare-jr-central-sql-plan.cjs`、`scripts/build-jr-central-full-roster-sql.cjs` | 前者负责授权 CSV 解析，后者复用并验证完整 roster、生成可审查 SQL；不会自行执行 SQL |
 | API 合约与漂移 | `tools/audit-production-api-contract.cjs`、`tools/audit-api-network-coverage.cjs`、`tools/audit-edge-deployment-drift.cjs`、`tools/audit-edge-train-runs-runtime.cjs` | 只读响应审计、生产元数据漂移及运行时对照；网络批次复用公共 HTTP 合约，不增加调用频率 |
+| 外部铁路工作流审计 | `scripts/audits/external_rail_plans.py`、`scripts/audits/external_rail_replay.cjs`、`scripts/audits/keikyu_connection_source.py`、`scripts/audits/railway_icon_source.py` | 固定场景的计划 API、估算及来源回放；保留线路、日期、来源证据及原失败策略，不改变门禁 |
+| 公共只读审计 HTTP | `scripts/lib/public_audit_http.py` | 固定公开 Edge GET、HTTPS 来源域及下载上限、重定向限制；不访问凭证或写入接口 |
 | 外部来源探测 | `tools/audit-metro-timetable-revision.cjs`、`tools/audit-tobu-odpt-number-bands.cjs`、`tools/audit-toei-odpt-live.cjs`、`tools/audit-twr-odpt-train-timetable.cjs`、`tools/probe-saikyo-live-source.cjs` | 来源/版本/实际观测审计；不将观测自动提升为 canonical 事实 |
 | PNG 派生审计 | `tools/build-train-number-png-catalog.cjs`、`tools/build-png-to-train-number-index.cjs`、`tools/build-current-service-png-number-map.cjs`、`tools/build-jr-east-png-folder-number-map.cjs` | 2611 版本锁定的证据目录、反向索引及来源范围；相互依赖但输出语义不同，不为删文件强行合并 |
 | 数据/图库审计 | `tools/audit-train-number-png-runtime.cjs`、`tools/gallery-integrity-audit.cjs`、`tools/railway-metadata-audit.cjs` | 现役数据、图片及运行时契约检查 |
@@ -271,9 +273,9 @@ Supabase 服务器边界（仅源码索引，不代表已部署）：`supabase/f
 `supabase/functions/timetable-ingest/index.ts`（受控计划导入）、
 `supabase/functions/tokyo-gtfs-sync/index.ts`（OIDC 隔离暂存）。
 `supabase/migrations/` 是不可改写历史；`supabase/queries/` 同时有只读审计和资料变更 SQL，不能默认批量执行。
-尤其 train-runs 的大型实现和外部审计工作流内联脚本仍须单独按功能重构、验证；本次未改写服务器或工作流权限。
+`supabase/query-inventory.json` 按 SQL 内容登记 18 份只读审查候选、12 份写入 RPC 和 50 份数据/结构写入，记录 LF 规范化 SHA-256；分类不是执行授权。外部铁路内联脚本已移至专有审计入口；train-runs 大型实现仍须单独分阶段重构和验证。本次未改写服务器或工作流权限。
 
-后台回归入口：`node --test tests/backend-gtfs.test.cjs tests/backend-script-ownership.test.cjs tests/api-network-coverage-contract.test.cjs`。
+后台回归入口：`node --test tests/backend-gtfs.test.cjs tests/backend-script-ownership.test.cjs tests/api-network-coverage-contract.test.cjs tests/backend-external-rail.test.cjs tests/backend-sql-query-inventory.test.cjs`。
 不需要生产凭证；用合成 ZIP、模拟 OIDC sender 和 HTTP 结果校验。新增后台入口时同步本表，而不是再创建独立运行链。
 
 ## 8. 已知结构债

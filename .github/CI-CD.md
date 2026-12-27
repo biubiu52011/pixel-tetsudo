@@ -25,6 +25,8 @@
 | tokyo-gtfs-sync.yml | 仅 main 手动选择；凭证暂存或固定校验和 OIDC 隔离导入 |
 | runinfo-snapshot.yml | 定时 / 相关 main push / 手动；官方运行状态快照 |
 
+外部铁路工作流将计划场景、回放、京急及图标来源检查交给 `scripts/audits/`，保留原 job、日期范围、strict 参数、失败策略和只读权限；公共 HTTP 模块变更触发其现有消费者，不新增发布门禁。
+
 runinfo 机器人仅在验证过的快照变化成功提交后显式 dispatch cd-pages.yml。
 外部 API 可用性不阻塞普通 Pages 发布；GTFS 导入统一入口但保留两种认证和暂存语义，默认 select 拒绝执行；仅 OIDC job 获 id-token:write，只有凭证 job 读取数据库凭证，统一并发锁。保留 tokyo-gtfs-sync.yml 路径以符合现役 Edge workflow_ref 白名单；不得自动升级生产数据。任何数据库/Edge 生产变更或保护规则变更需另行授权。
 
