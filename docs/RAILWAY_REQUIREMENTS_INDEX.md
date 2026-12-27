@@ -27,7 +27,7 @@
 | 武藏野／南武及南武支线：现行参考图、分支显示与异名站换乘 | [canonical 数据](../data/core/railway_data.json)、[PNG 回归](../tests/train-number-png-runtime.test.cjs) | [ENGINEERING](../ENGINEERING.md) 的线路范围说明及 [PROGRESS](../PROGRESS.md) |
 | 福知山线：南北段站序、车型边界与历史班次样本 | [canonical 数据](../data/core/railway_data.json)、历史来源测试 | [2026-11-08 专项记录](audits/fukuchiyama-line-completion-20261108.md) |
 | 中央本线 JR-Central：SQL 计划与跨月有效性 | [ODPTClient](../data/api/odpt-unified.js)、既有计划来源 | [2026-11 的三份导入/进度记录合卷](audits/jr-central-sql-plan-202611-history.md) |
-| 成田、京成、西武、地方私铁等批次路线与票价 | [RouteSearch](../js/route-search.js)、[RouteTimetable](../js/route-timetable.js) | [route-search 系列审计](audits/)；按运营商和日期查找具体文件 |
+| 成田、京成、西武、地方私铁等批次路线与票价 | [RouteSearch](../js/route-search.js)、[RouteTimetable](../js/route-timetable.js) | [旧路线搜索 39 篇 → 7 份合卷](audits/README.md)；原需求与日期按文件名查找 |
 
 ## 三、历史报告里写着“待做”的事项
 
@@ -37,7 +37,7 @@
 | --- | --- | --- |
 | 武藏野线西船桥京叶支线、往大宫联络的静态乘车边界 | [ENGINEERING](../ENGINEERING.md) 武藏野线段落 | `RouteSearch` 图边及直通车次来源；禁止凭地图注记新增乘车边 |
 | 东京河边／广岛可部站名身份冲突 | [PROGRESS](../PROGRESS.md) 2026-12-23 三线联审 | canonical ID、历史检索兼容与全部消费者 |
-| 野岩铁道尾端与会津铁道连接、独立票价规则 | [野岩线批次报告](audits/route-search-batch34-yagan-20261208.md) | 核对当前 canonical 有无该线／真实交接及价格数据 |
+| 野岩铁道尾端与会津铁道连接、独立票价规则 | [野岩线批次报告](audits/route-search-regional-20261208-09-history-2.md#route-search-batch34-yagan-20261208) | 核对当前 canonical 有无该线／真实交接及价格数据 |
 | JR-Central 2026-11 完整计划覆盖的旧缺口 | [JR 东海旧导入计划合卷](audits/jr-central-sql-plan-202611-history.md) | 当前 SQL 修订、运行日及来源覆盖；不能由旧 MD 推断今天缺少 |
 | 2027-03-13 改点后代表图及车次适用期复核 | [ENGINEERING](../ENGINEERING.md) 与近期 [PROGRESS](../PROGRESS.md) | 官方新时刻表、现行规则日期守卫、跨月负例；改点前证据不自动延期 |
 

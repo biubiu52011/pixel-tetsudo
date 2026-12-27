@@ -62,3 +62,29 @@ test('现役规范文档存在于仓库根目录', () => {
   assert.match(read('README.md'), /^# Pixel Tetsudo/m);
   assert.match(read('README.md'), /^## 架构概览/m);
 });
+
+
+test('路线搜索 39 个单次实施文档合并为 7 份可追溯的历史合卷', () => {
+  const bundles = [
+  "route-search-core-20261207-09-history.md",
+  "route-search-topology-direction-20261208-history.md",
+  "route-search-fares-public-20261208-history.md",
+  "route-search-fares-jr-private-20261208-history.md",
+  "route-search-hokuso-cross-operator-20261208-history.md",
+  "route-search-regional-20261208-09-history-1.md",
+  "route-search-regional-20261208-09-history-2.md"
+];
+  const seen = new Set();
+  for (const file of bundles) {
+    const source = read('docs/audits/' + file);
+    assert.match(source, /历史(?:原档|合卷)/);
+    for (const match of source.matchAll(/<a id="(route-search-[a-z0-9-]+)"><\/a>/g)) {
+      const basename = match[1];
+      assert.equal(seen.has(basename), false, '重复历史条目：' + basename);
+      seen.add(basename);
+      assert.equal(fs.existsSync(path.join(root, 'docs/audits', basename + '.md')), false, '禁止旧独立批次重建：' + basename);
+      assert.match(source, new RegExp('https://github\\.com/biubiu52011/pixel-tetsudo/blob/[a-f0-9]{40}/docs/audits/' + basename + '\\.md'));
+    }
+  }
+  assert.equal(seen.size, 39, '原始批次数量不应丢失');
+});
