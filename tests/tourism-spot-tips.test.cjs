@@ -863,22 +863,32 @@ test('太皷館：区官方地图、最新开放时间、馆藏与可敲击展�
   }
 });
 
-test('文京市民中心展望厅：重新开放、过期临时闭馆归档、出口指引与CC BY实景',()=>{
-  const audit=JSON.parse(read('data/audits/tourism-bunkyo-civic-center-review-20261227.json'));
-  const spot=JSON.parse(read('data/core/tourism_data.json')).spots.find(s=>s.name===audit.name);
+test('文京市民中心：主体唯一、展望厅内部看点、两张真实照片与旧详情名称',()=>{
+  const old=JSON.parse(read('data/audits/tourism-bunkyo-civic-center-review-20261227.json'));
+  const audit=JSON.parse(read('data/audits/tourism-bunkyo-civic-center-parent-20261227.json'));
+  const records=JSON.parse(read('data/core/tourism_data.json')).spots;
+  const spot=records.find(s=>s.name===audit.name);
   assert.deepEqual(spot,audit.after);
-  assert.deepEqual(spot.coord,[35.7079751,139.7527909]);
-  assert.equal(spot.image,audit.before.image);
-  assert.equal(spot.address,audit.before.address);
+  assert.deepEqual(audit.before,old.after);
+  assert.equal(records.filter(s=>s.name.startsWith('文京シビックセンター')).length,1);
+  assert.ok(spot.legacyDetailNames.includes(old.name));
+  assert.deepEqual(spot.coord,old.coordinateEvidence.coord);
+  assert.equal(spot.address,old.before.address);
   assert.match(spot.dist,/丸ノ内線4a・5番出口／南北線5番出口/);
   assert.match(spot.dist,/文京シビックセンター連絡口 徒歩1分/);
-  assert.equal(spot.highlights.length,3);assert.equal(spot.tips.length,3);
+  const lounge=spot.highlights[0];
+  assert.equal(lounge.name,'25階 展望ラウンジ');
+  assert.equal(spot.highlights.length,5);
+  assert.equal(spot.tips.length,3);
   const sha=p=>require('node:crypto').createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'..',p))).digest('hex');
-  assert.equal(sha(audit.cover.path),audit.cover.sha256);
-  assert.equal(sha(audit.cover.oldArchivedPath),audit.cover.oldSha256);
+  assert.equal(sha(audit.exterior.path),audit.exterior.sha256);
+  assert.equal(sha(audit.lounge.path),old.cover.sha256);
+  assert.equal(sha(old.cover.oldArchivedPath),old.cover.oldSha256);
   const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
-  assert.ok(files.has(audit.cover.path));assert.ok(!files.has(audit.cover.oldArchivedPath));
-  assert.equal(audit.cover.date,'2026-12-01');assert.equal(audit.cover.license,'CC BY 4.0');
+  assert.ok(files.has(audit.exterior.path));
+  assert.ok(files.has(audit.lounge.path));
+  assert.ok(!files.has(old.cover.oldArchivedPath));
+  assert.ok(!files.has(old.cover.path));
   for(const lang of ['ja','zh','en','ko']){
     const {C,render}=setup(lang);
     assert.equal(C.getSpotType(spot),'spot');
@@ -886,21 +896,30 @@ test('文京市民中心展望厅：重新开放、过期临时闭馆归档、�
     assert.ok(html.includes(C.escapeHtml(spot.hours_i18n[lang])));
     assert.ok(html.includes(C.escapeHtml(spot.fee_i18n[lang])));
     assert.match(spot.desc_i18n[lang],/105/);
-    assert.match(spot.hours_i18n[lang],/9:00.*20:30/);
-    assert.doesNotMatch(spot.hours_i18n[lang],/2026|12月20日|Dec 20/);
+    assert.deepEqual(lounge.hours_i18n,old.after.hours_i18n);
+    assert.deepEqual(lounge.fee_i18n,old.after.fee_i18n);
+    assert.doesNotMatch(spot.hours_i18n[lang],/9:00|20:30|2026|12月20日|Dec 20/);
     assert.ok(spot.tips_i18n[lang][0].includes('4a'));
-    assert.ok(spot.highlights.every(h=>h.name_i18n[lang]&&h.desc_i18n[lang]&&h.sourceType==='official'&&h.sourceUrl===audit.sources[0]));
+    assert.ok(spot.highlights.every(h=>h.name_i18n[lang]&&h.desc_i18n[lang]&&h.sourceType==='official'));
     const guide=C.buildGuideHtml(spot);
-    assert.equal((guide.match(/data-guide-source="highlight"/g)||[]).length,3);
+    assert.equal((guide.match(/data-guide-source="highlight"/g)||[]).length,5);
     assert.doesNotMatch(guide,/<img\b|https?:\/\//);
     for(const h of spot.highlights)assert.ok(guide.includes(C.escapeHtml(h.name_i18n[lang])));
+    assert.ok(guide.includes(C.escapeHtml(lounge.hours_i18n[lang])));
     const ctx=C.buildContext(spot,'Nippori');
-    assert.deepEqual([ctx.mapLat,ctx.mapLng],audit.coordinateEvidence.coord);
+    assert.deepEqual([ctx.mapLat,ctx.mapLng],old.coordinateEvidence.coord);
     assert.ok(ctx.imageHtml.includes(spot.image));
-    const credit=C.menuPhotoCredit(C.galleryAttribution(spot.imageSource));
-    assert.equal(credit.author,audit.cover.author);
-    assert.equal(credit.license,audit.cover.license);
-    assert.equal(credit.sourceUrl,audit.cover.sourcePage);
-    assert.equal(credit.licenseUrl,audit.cover.licenseUrl);
+    const gallery=C.galleryItemsForSpot(spot);
+    assert.equal(gallery.length,2);
+    assert.equal(gallery[0].src,spot.image);
+    assert.equal(gallery[1].src,lounge.image);
+    assert.equal(gallery[1].label,lounge.name_i18n[lang]);
+    for (const [item,evidence] of [[gallery[0],audit.exterior],[gallery[1],old.cover]]) {
+      const credit=C.menuPhotoCredit(item.source);
+      assert.equal(credit.author,evidence.author);
+      assert.equal(credit.license,evidence.license);
+      assert.equal(credit.sourceUrl,evidence.sourcePage);
+      assert.equal(credit.licenseUrl,evidence.licenseUrl);
+    }
   }
 });

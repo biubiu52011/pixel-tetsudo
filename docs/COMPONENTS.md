@@ -269,6 +269,8 @@ Edge、Pages、浏览器或设备状态。
 
 同日用户明确授权的三张区官方实拍通过 `data/audits/tourism-matsuzaki-daihodo-image-intake-20261222.json` 的 `governmentImageIntake.activeMappings` 单独校验：新版指南第11 PDF页（印刷19页）工房作业图精确提取图像对象1145并转RGB JPEG，浩繁作品缩至1200px、啓三郎作品原字节保留；不混用封面，不表示体验参加者或当前库存。
 
+文京市民中心主体调整：`data/audits/tourism-bunkyo-civic-center-parent-20261227.json` 将展望厅归入建筑主体、具体开放时间与费用归入看点，旧详情名显式兼容且拒绝歧义。外观与展望厅照片分别为封面和审核图集项；指南仍为纯文字，不改地图坐标、站点来源或其他图集。
+
 文京展望厅专项 `data/audits/tourism-bunkyo-civic-center-review-20261227.json` 采用区官方地图库设施点、2026-11-30重新开放及现行年休；历史12月20日临时闭馆归档。区推荐后乐园及春日出口在四语指南展示，不改变URL来源站判断；2026-12-01 CC BY 4.0 室内实拍替换旧夕景，原件非发布归档。
 
 太皷館专项 `data/audits/tourism-taikokan-review-20261222.json` 核实馆方与台东区事实、点位及两张 CC BY-SA 4.0 开放许可外观照片；原演奏图仍保留为不显示的看点数据，现役指南仍为纯文字。

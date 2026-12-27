@@ -227,7 +227,7 @@ test('tourism details require the current name or ID and the correct page type',
     counts[type]++;
     assert.ok(record.name);
     for (const lang of ['ja','zh','en','ko']) assert.ok(record.name_i18n?.[lang],record.name+' '+lang);
-    for (const name of new Set([record.name,...Object.values(record.name_i18n || {}),...['ja','zh','en','ko'].map(lang=>record['name_'+lang])].filter(Boolean))) {
+    for (const name of new Set([record.name,...Object.values(record.name_i18n || {}),...(record.legacyDetailNames || []),...['ja','zh','en','ko'].map(lang=>record['name_'+lang])].filter(Boolean))) {
       assert.ok(!names.has(name),name+' conflicts with '+names.get(name));
       names.set(name,record.name);
     }
@@ -270,6 +270,14 @@ test('tourism details require the current name or ID and the correct page type',
       }
     }
   }
+  const civic=find('文京シビックセンター');
+  for (const name of [civic.name,...civic.legacyDetailNames]) {
+    const q='?station=Nippori&name='+encodeURIComponent(name);
+    assert.deepEqual(boot('spot',q,data.spots).renders,[civic.name]);
+    assert.deepEqual(boot('shop',q,data.spots).renders,[]);
+    assert.deepEqual(boot('event',q,data.spots).renders,[]);
+  }
+  assert.deepEqual(boot('spot','?name='+encodeURIComponent(civic.legacyDetailNames[0]),[civic,{name:civic.legacyDetailNames[0],tourismType:'spot'}]).renders,[]);
   assert.deepEqual(boot('shop','?id=s&name=Place',records).renders,['Shop']);
   assert.match(boot('spot','?id=s&name=Place',records).html,/td-error-msg/);
   assert.deepEqual(boot('spot','?name=Place',records).renders,['Place']);
@@ -861,11 +869,11 @@ test('失效景点保留原址身份并移除过时访问信息', () => {
   assert.ok(!data.spots.some(s=>s.name==='アミューズミュージアム'));
   assert.ok(!find('旧近衛師団司令部庁舎').tags.includes('museum'));
   assert.match(find('日比谷公園大音楽堂（日比谷野音）').hours_i18n.ja,/使用休止/);
-  assert.match(find('文京シビックセンター 25階 展望ラウンジ').desc_i18n.ja,/2026年11月30日/);
+  assert.match(find('文京シビックセンター').desc_i18n.ja,/2026年11月30日/);
   const civicAudit=JSON.parse(read('data/audits/tourism-bunkyo-civic-center-review-20261227.json'));
   assert.match(civicAudit.before.hours_i18n.ja,/2026年12月20日/);
   assert.equal(civicAudit.hoursEvidence.expiredTemporaryClosure,'2026-12-20');
-  assert.equal(find(civicAudit.name).hours_i18n.ja,'9:00～20:30／5月第3日曜・12/29～1/3休館');
+  assert.equal(find('文京シビックセンター').highlights[0].hours_i18n.ja,'9:00～20:30／5月第3日曜・12/29～1/3休館');
 });
 
 

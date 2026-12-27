@@ -121,13 +121,14 @@
     return matches.length === 1 ? matches[0] : null;
   }
 
-  // 按当前名称查找景点，拒绝歧义。
+  // 按当前名称及明确审核的历史详情名称查找景点，拒绝歧义。
   function findSpotByName(name) {
     if (!name || state.allSpots.length === 0) return null;
     var matches = state.allSpots.filter(function(s) {
       return s.name === name
         || (s.name_i18n && Object.keys(s.name_i18n).some(function(lang) { return s.name_i18n[lang] === name; }))
-        || ['ja', 'zh', 'en', 'ko'].some(function(lang) { return s['name_' + lang] === name; });
+        || ['ja', 'zh', 'en', 'ko'].some(function(lang) { return s['name_' + lang] === name; })
+        || (Array.isArray(s.legacyDetailNames) && s.legacyDetailNames.indexOf(name) >= 0);
     });
     return matches.length === 1 ? matches[0] : null;
   }
@@ -1185,6 +1186,11 @@
         items.push({ src: menu[i].img, label: itemText, name: name, badge: badge, badgeClass: badgeClass, source: galleryAttribution(menu[i].imageSource), price: menu[i].price || '' });
       }
     }
+    // 已审核且明确纳入图集的内部看点；不改变纯文字指南或现有菜单序号。
+    (spot.highlights || []).forEach(function(feature) {
+      if (!feature || feature.includeInGallery !== true || !buildHighlightPhoto(feature, getI18nField(feature, 'name'))) return;
+      items.push({ src: feature.image, label: getI18nField(feature, 'name'), name: name, badge: badge, badgeClass: badgeClass, source: galleryAttribution(feature.imageSource), price: getI18nField(feature, 'fee') || '' });
+    });
     return items;
   }
 
@@ -1250,6 +1256,7 @@
     galleryAttribution: galleryAttribution,
     menuPhotoCredit: menuPhotoCredit,
     galleryIndexForMenu: galleryIndexForMenu,
+    galleryItemsForSpot: galleryItemsForSpot,
     galleryOpenForSpot: galleryOpenForSpot
   };
 })();
