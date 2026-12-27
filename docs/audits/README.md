@@ -1,4 +1,4 @@
-# 旧路线搜索实施记录的合卷索引
+# 旧线路实施记录的合卷索引
 
 > 文件夹内是**历史证据**，不再是 39 份可分别覆盖当前规则的需求单。本次仅处理 `route-search-*.md` 的同主题批次（2026-12-07～09）；其余 2611/2701 车次及铁路数据库的独立证据未移动。原始 Git blob、当时基线、链接和正文均保留在合卷内，历史版本可从各分节的原档链接读取。
 
@@ -86,3 +86,13 @@
 - 对已经有代码和回归覆盖的事项，标注“源码/测试存在”而非“线上验收完成”；对于旧页面、SQL、票价及官方站序差异，以现行来源重新确认后才能开新的待办。
 - 修改票价需更新 `FareEstimator` 及相关回归，修改站序与换乘应修改 canonical 数据并再生成，修改站时刻应沿 `ODPTClient`／`RouteTimetable` 的现有链；不要给同一功能再造一份逐线 MD。
 - 文件整合并非删除证据：旧 Git 历史与合卷原档继续保存；历史报告的旧提交/未合并状态不能冒充今天 `main` 的部署状态。
+
+## JR 东海 2026 年 11 月独立班次来源（12 篇 → 3 卷）
+
+与上面的路线搜索批次不同，这些原档记录**不同实体列车的有限停站事实**，不能把各列车的来源资料合并成一个“全线通用时刻表要求”；仅为减少重复的逐线实施 MD 文件而合卷。原文逐档保留：
+
+- [jrc-chuo-2611-scheduled-sample-history.md](jrc-chuo-2611-scheduled-sample-history.md)：[`jrc-chuo-1001m-1011m-2611-original-plan-facts.md`](jrc-chuo-2611-scheduled-sample-history.md#jrc-chuo-1001m-1011m-2611-original-plan-facts)、[`jrc-chuo-1002m-1026m-2611-original-plan-facts.md`](jrc-chuo-2611-scheduled-sample-history.md#jrc-chuo-1002m-1026m-2611-original-plan-facts)、[`jrc-chuo-shinano-1003m-1006m-2611-scheduled-stops.md`](jrc-chuo-2611-scheduled-sample-history.md#jrc-chuo-shinano-1003m-1006m-2611-scheduled-stops)
+- [jrc-regional-2611-scheduled-sample-history.md](jrc-regional-2611-scheduled-sample-history.md)：[`jrc-gotemba-minobu-2611-original-plan-facts.md`](jrc-regional-2611-scheduled-sample-history.md#jrc-gotemba-minobu-2611-original-plan-facts)、[`jrc-iida-23m-24m-2611-planned-samples.md`](jrc-regional-2611-scheduled-sample-history.md#jrc-iida-23m-24m-2611-planned-samples)、[`jrc-kansai-3001d-3002d-2611-planned-samples.md`](jrc-regional-2611-scheduled-sample-history.md#jrc-kansai-3001d-3002d-2611-planned-samples)、[`jrc-meisho-421c-202611-original-plan-facts.md`](jrc-regional-2611-scheduled-sample-history.md#jrc-meisho-421c-202611-original-plan-facts)、[`jrc-sangu-928c-2611-planned-train.md`](jrc-regional-2611-scheduled-sample-history.md#jrc-sangu-928c-2611-planned-train)、[`jrc-taita-720c-20261103-planned-sample.md`](jrc-regional-2611-scheduled-sample-history.md#jrc-taita-720c-20261103-planned-sample)
+- [jrc-tokaido-kisei-takayama-2611-sample-history.md](jrc-tokaido-kisei-takayama-2611-sample-history.md)：[`jrc-takayama-kisei-taketoyo-2611-planned-samples.md`](jrc-tokaido-kisei-takayama-2611-sample-history.md#jrc-takayama-kisei-taketoyo-2611-planned-samples)、[`jrc-tokaido-5100f-kisei-3001d-2611-planned-samples.md`](jrc-tokaido-kisei-takayama-2611-sample-history.md#jrc-tokaido-5100f-kisei-3001d-2611-planned-samples)、[`jrc-tokaido-5102f-20261107-official-2244.md`](jrc-tokaido-kisei-takayama-2611-sample-history.md#jrc-tokaido-5102f-20261107-official-2244)
+
+通用来源许可、服务日、逐站真实到发及不把计划列车变为实际车组的约束，以 [工程规范](../../ENGINEERING.md) 为准。2026-11 样本不授权 2026-12 当日运营显示；SQL 导入状态需重新查询。

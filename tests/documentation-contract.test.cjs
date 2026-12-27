@@ -88,3 +88,20 @@ test('路线搜索 39 个单次实施文档合并为 7 份可追溯的历史合�
   }
   assert.equal(seen.size, 39, '原始批次数量不应丢失');
 });
+
+
+test('JR-Central 12 份逐车计划样本保留原始来源并归入 3 卷', () => {
+  const bundles = ["jrc-chuo-2611-scheduled-sample-history.md","jrc-regional-2611-scheduled-sample-history.md","jrc-tokaido-kisei-takayama-2611-sample-history.md"];
+  const seen = new Set();
+  for (const bundle of bundles) {
+    const text = read('docs/audits/' + bundle);
+    for (const match of text.matchAll(/<a id="(jrc-[a-z0-9-]+)"><\/a>/g)) {
+      const name = match[1];
+      assert.equal(seen.has(name), false, '不得重复归档：' + name);
+      seen.add(name);
+      assert.equal(fs.existsSync(path.join(root, 'docs/audits', name + '.md')), false, name + ' 必须从平铺实施目录退出');
+      assert.match(text, new RegExp('https://github\\.com/biubiu52011/pixel-tetsudo/blob/[a-f0-9]{40}/docs/audits/' + name + '\\.md'));
+    }
+  }
+  assert.equal(seen.size, 12);
+});

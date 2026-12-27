@@ -201,7 +201,7 @@ position estimator remain the consuming path.
 Production Supabase follow-up imported `ChuoCentral` planned-number trains
 `1003M`, `1004M`, `1005M`, `1006M` from the JR-East **official**
 2026-11 2611 per-train pages and Weekday/SaturdayHoliday diagrams:
-- `docs/audits/jrc-chuo-shinano-1003m-1006m-2611-scheduled-stops.md`
+- [旧来源：`jrc-chuo-shinano-1003m-1006m-2611-scheduled-stops.md`](./jrc-chuo-2611-scheduled-sample-history.md#jrc-chuo-shinano-1003m-1006m-2611-scheduled-stops)
 - `supabase/queries/jrc_chuo_1003m_1006m_2611_planned_sample_import.sql`
 - `supabase/queries/jrc_chuo_1003m_1006m_2611_planned_number_383_png.sql`
 
@@ -268,8 +268,8 @@ Production additions performed:
 
 Both imports successfully re-ran with **zero additional templates/stops**.
 Source-specific evidence and narrow independently authored timetable facts:
-- `docs/audits/jrc-sangu-928c-2611-planned-train.md`
-- `docs/audits/jrc-taita-720c-20261103-planned-sample.md`
+- [旧来源：`jrc-sangu-928c-2611-planned-train.md`](./jrc-regional-2611-scheduled-sample-history.md#jrc-sangu-928c-2611-planned-train)
+- [旧来源：`jrc-taita-720c-20261103-planned-sample.md`](./jrc-regional-2611-scheduled-sample-history.md#jrc-taita-720c-20261103-planned-sample)
 
 Current public timetable context for the missing branch:
 - https://transit.yahoo.co.jp/search/result/%E7%BE%8E%E6%BF%83%E8%B5%A4%E5%9D%82-%E5%A4%A7%E5%9E%A3
@@ -298,7 +298,7 @@ Production import completed:
   Ogaki (`JRC-TokaidoCentral-078`) 08:09 → Toyohashi 09:37.
 - Exactly one date-scoped SQL template and two original selected stop
   clock facts, source evidence:
-  `docs/audits/jrc-tokaido-5102f-20261107-official-2244.md`.
+  [旧来源：`jrc-tokaido-5102f-20261107-official-2244.md`](./jrc-tokaido-kisei-takayama-2611-sample-history.md#jrc-tokaido-5102f-20261107-official-2244).
 - SQL `supabase/queries/jrc_tokaido_5102f_20261107_official_2244_sample_import.sql`.
   Source import replay inserted 0 additional trains and 0 stops.
 - Cross-checked 5102F service numbering and the endpoints against an

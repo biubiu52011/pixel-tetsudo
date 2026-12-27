@@ -26,7 +26,7 @@
 | 常磐快速／缓行、京滨东北・根岸：来源身份、实际区段、三社换乘 | [TrainVehicle](../js/train-vehicle.js)、[PNG 回归](../tests/train-number-png-runtime.test.cjs) | [PROGRESS](../PROGRESS.md) 的 2026-12-23～26 专项 |
 | 武藏野／南武及南武支线：现行参考图、分支显示与异名站换乘 | [canonical 数据](../data/core/railway_data.json)、[PNG 回归](../tests/train-number-png-runtime.test.cjs) | [ENGINEERING](../ENGINEERING.md) 的线路范围说明及 [PROGRESS](../PROGRESS.md) |
 | 福知山线：南北段站序、车型边界与历史班次样本 | [canonical 数据](../data/core/railway_data.json)、历史来源测试 | [2026-11-08 专项记录](audits/fukuchiyama-line-completion-20261108.md) |
-| 中央本线 JR-Central：SQL 计划与跨月有效性 | [ODPTClient](../data/api/odpt-unified.js)、既有计划来源 | [2026-11 的三份导入/进度记录合卷](audits/jr-central-sql-plan-202611-history.md) |
+| 中央本线 JR-Central：SQL 计划与跨月有效性 | [ODPTClient](../data/api/odpt-unified.js)、既有计划来源 | [2026-11 导入/进度历史卷](audits/jr-central-sql-plan-202611-history.md)；[12 条独立班次样本归档](audits/README.md) |
 | 成田、京成、西武、地方私铁等批次路线与票价 | [RouteSearch](../js/route-search.js)、[RouteTimetable](../js/route-timetable.js) | [旧路线搜索 39 篇 → 7 份合卷](audits/README.md)；原需求与日期按文件名查找 |
 
 ## 三、历史报告里写着“待做”的事项
