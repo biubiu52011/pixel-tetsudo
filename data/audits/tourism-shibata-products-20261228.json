@@ -1,0 +1,939 @@
+{
+  "name": "柴田慶信商店",
+  "reviewedAt": "2026-12-28",
+  "before": {
+    "name": "柴田慶信商店",
+    "tourismType": "shop",
+    "name_i18n": {
+      "ja": "柴田慶信商店 神楽坂店",
+      "zh": "柴田庆信商店 神乐坂店",
+      "en": "Shibata Yoshinobu Shoten Kagurazaka",
+      "ko": "시바타 요시노부 상점 가구라자카점"
+    },
+    "legacyDetailNames": [
+      "柴田庆信商店",
+      "Shibata Yoshinobu Shōten",
+      "시바타 요시노부 상점",
+      "柴田慶信商店 浅草店",
+      "柴田庆信商店 浅草店",
+      "Shibata Yoshinobu Shoten Asakusa",
+      "시바타 요시노부 상점 아사쿠사점"
+    ],
+    "legacyStationRedirects": {
+      "Nippori": "Kagurazaka"
+    },
+    "coord": [
+      35.70373858,
+      139.73669958
+    ],
+    "dist": "東京メトロ東西線 神楽坂駅 1b出口 徒歩1分",
+    "verifiedStationAccess": {
+      "stationId": "Kagurazaka",
+      "text_i18n": {
+        "ja": "東京メトロ東西線 神楽坂駅 1b出口 徒歩1分",
+        "zh": "东京Metro东西线 神乐坂站 1b出口 步行1分钟",
+        "en": "Tokyo Metro Tozai Line Kagurazaka Station, exit 1b, 1 min walk",
+        "ko": "도쿄메트로 도자이선 가구라자카역 1b 출구 도보 1분"
+      },
+      "sourceUrl": "https://magewappa.com/pages/directly-managed-store"
+    },
+    "desc": "2025年4月29日に開店した秋田・大館曲げわっぱの直営店。天然杉を使った白木の弁当箱やおひつ、拭き漆仕上げの「源平」シリーズなど、暮らしの道具を取り扱う。使い方や手入れの相談もできる。浅草店は2023年5月21日に閉店しており、こちらは神楽坂の店舗。",
+    "desc_i18n": {
+      "ja": "2025年4月29日に開店した秋田・大館曲げわっぱの直営店。天然杉を使った白木の弁当箱やおひつ、拭き漆仕上げの「源平」シリーズなど、暮らしの道具を取り扱う。使い方や手入れの相談もできる。浅草店は2023年5月21日に閉店しており、こちらは神楽坂の店舗。",
+      "zh": "2025年4月29日开业的秋田大馆曲木器直营店。经营天然杉木制成的无漆便当盒、饭桶及拭漆工艺的「源平」系列等生活用具，并可咨询使用及养护方法。浅草店已于2023年5月21日闭店，本条目为神乐坂现店。",
+      "en": "Opened April 29, 2025, this Kagurazaka branch specializes in Odate bentwood crafts from Akita. Its selection includes uncoated natural cedar lunch boxes, rice containers and the Genpei lacquer-finished series. Ask staff about use and care. The former Asakusa shop closed May 21, 2023; this listing is for the Kagurazaka branch.",
+      "ko": "2025년 4월 29일 문을 연 아키타 오다테 마게왓파 직영점. 천연 삼나무로 만든 무도장 도시락통, 밥통, 옻칠 마감의 겐페이 시리즈 등 생활용품을 판매하며 사용법과 관리 방법도 상담할 수 있다. 아사쿠사점은 2023년 5월 21일 폐점했으며 이 항목은 가구라자카점이다."
+    },
+    "tags": [
+      "all",
+      "history",
+      "shopping"
+    ],
+    "image": "../images/観光地/柴田慶信商店.jpg",
+    "imageSource": "柴田慶信商店 神楽坂店公式直営店案内（2025年開店時外観） https://magewappa.com/pages/directly-managed-store",
+    "hours": "11:00～18:00\n火曜定休",
+    "hours_i18n": {
+      "ja": "11:00～18:00\n火曜定休",
+      "zh": "11:00–18:00\n周二休息",
+      "en": "11:00–18:00\nClosed Tuesdays",
+      "ko": "11:00~18:00\n화요일 휴무"
+    },
+    "address": "東京都新宿区神楽坂6丁目26-6"
+  },
+  "contentAfter": {
+    "name": "柴田慶信商店",
+    "tourismType": "shop",
+    "name_i18n": {
+      "ja": "柴田慶信商店 神楽坂店",
+      "zh": "柴田庆信商店 神乐坂店",
+      "en": "Shibata Yoshinobu Shoten Kagurazaka",
+      "ko": "시바타 요시노부 상점 가구라자카점"
+    },
+    "legacyDetailNames": [
+      "柴田庆信商店",
+      "Shibata Yoshinobu Shōten",
+      "시바타 요시노부 상점",
+      "柴田慶信商店 浅草店",
+      "柴田庆信商店 浅草店",
+      "Shibata Yoshinobu Shoten Asakusa",
+      "시바타 요시노부 상점 아사쿠사점"
+    ],
+    "legacyStationRedirects": {
+      "Nippori": "Kagurazaka"
+    },
+    "coord": [
+      35.70373858,
+      139.73669958
+    ],
+    "dist": "東京メトロ東西線 神楽坂駅 1b出口 徒歩1分",
+    "verifiedStationAccess": {
+      "stationId": "Kagurazaka",
+      "text_i18n": {
+        "ja": "東京メトロ東西線 神楽坂駅 1b出口 徒歩1分",
+        "zh": "东京Metro东西线 神乐坂站 1b出口 步行1分钟",
+        "en": "Tokyo Metro Tozai Line Kagurazaka Station, exit 1b, 1 min walk",
+        "ko": "도쿄메트로 도자이선 가구라자카역 1b 출구 도보 1분"
+      },
+      "sourceUrl": "https://magewappa.com/pages/directly-managed-store"
+    },
+    "desc": "2025年4月29日に開店した秋田・大館曲げわっぱの直営店。天然杉を使った白木の弁当箱やおひつ、拭き漆仕上げの「源平」シリーズなど、暮らしの道具を取り扱う。使い方や手入れの相談もできる。浅草店は2023年5月21日に閉店しており、こちらは神楽坂の店舗。",
+    "desc_i18n": {
+      "ja": "2025年4月29日に開店した秋田・大館曲げわっぱの直営店。天然杉を使った白木の弁当箱やおひつ、拭き漆仕上げの「源平」シリーズなど、暮らしの道具を取り扱う。使い方や手入れの相談もできる。浅草店は2023年5月21日に閉店しており、こちらは神楽坂の店舗。",
+      "zh": "2025年4月29日开业的秋田大馆曲木器直营店。经营天然杉木制成的无漆便当盒、饭桶及拭漆工艺的「源平」系列等生活用具，并可咨询使用及养护方法。浅草店已于2023年5月21日闭店，本条目为神乐坂现店。",
+      "en": "Opened April 29, 2025, this Kagurazaka branch specializes in Odate bentwood crafts from Akita. Its selection includes uncoated natural cedar lunch boxes, rice containers and the Genpei lacquer-finished series. Ask staff about use and care. The former Asakusa shop closed May 21, 2023; this listing is for the Kagurazaka branch.",
+      "ko": "2025년 4월 29일 문을 연 아키타 오다테 마게왓파 직영점. 천연 삼나무로 만든 무도장 도시락통, 밥통, 옻칠 마감의 겐페이 시리즈 등 생활용품을 판매하며 사용법과 관리 방법도 상담할 수 있다. 아사쿠사점은 2023년 5월 21일 폐점했으며 이 항목은 가구라자카점이다."
+    },
+    "tags": [
+      "all",
+      "history",
+      "shopping"
+    ],
+    "image": "../images/観光地/柴田慶信商店.jpg",
+    "imageSource": "柴田慶信商店 神楽坂店公式直営店案内（2025年開店時外観） https://magewappa.com/pages/directly-managed-store",
+    "hours": "11:00～18:00\n火曜定休",
+    "hours_i18n": {
+      "ja": "11:00～18:00\n火曜定休",
+      "zh": "11:00–18:00\n周二休息",
+      "en": "11:00–18:00\nClosed Tuesdays",
+      "ko": "11:00~18:00\n화요일 휴무"
+    },
+    "address": "東京都新宿区神楽坂6丁目26-6",
+    "menuPriceScope_i18n": {
+      "ja": "表示価格は公式オンラインストアの税込参考価格。神楽坂店の店頭価格・在庫は店舗にご確認ください。",
+      "zh": "所示为官方网上商店的含税参考价；神乐坂店实际售价与库存请向店铺确认。",
+      "en": "Prices are tax-inclusive reference prices from the official online store. Confirm in-store prices and stock with the Kagurazaka branch.",
+      "ko": "표시 가격은 공식 온라인 스토어의 세금 포함 참고 가격입니다. 가구라자카점의 실제 가격과 재고는 매장에 확인해 주세요."
+    },
+    "menu": [
+      {
+        "item": "小判弁当箱（小・白木）",
+        "price": "12,100円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://magewappa.com/products/koban?variant=39876174282912",
+        "verifiedAt": "2026-12-28"
+      },
+      {
+        "item": "長手弁当箱（小・白木）",
+        "price": "14,300円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://magewappa.com/products/nagate?variant=39876211179680",
+        "verifiedAt": "2026-12-28"
+      },
+      {
+        "item": "こまち弁当箱（一段・白木）",
+        "price": "13,200円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://magewappa.com/products/komachi?variant=52179503710368",
+        "verifiedAt": "2026-12-28"
+      },
+      {
+        "item": "おさなご弁当箱（300ml・白木）",
+        "price": "11,000円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://magewappa.com/products/osanago?variant=39875219030176",
+        "verifiedAt": "2026-12-28"
+      },
+      {
+        "item": "つくし弁当箱（入れ子・白木）",
+        "price": "18,700円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://magewappa.com/products/tsukushi?variant=39876021354656",
+        "verifiedAt": "2026-12-28"
+      },
+      {
+        "item": "おひつ（六寸・3合用・白木）",
+        "price": "55,000円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://magewappa.com/products/ohitsu?variant=39871693095072",
+        "verifiedAt": "2026-12-28"
+      },
+      {
+        "item": "飯器（五寸・2合用・白木）",
+        "price": "66,000円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://magewappa.com/products/hanki?variant=39871744770208",
+        "verifiedAt": "2026-12-28"
+      },
+      {
+        "item": "源平 六角箸（赤）",
+        "price": "2,200円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://magewappa.com/products/genpei-hexagonal-chopsticks?variant=47634872107168",
+        "verifiedAt": "2026-12-28"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "小判弁当箱（小・白木）",
+        "zh": "椭圆便当盒（小号・原木）",
+        "en": "Oval bento box (small, uncoated cedar)",
+        "ko": "타원형 도시락통 (소형·무도장)"
+      },
+      {
+        "ja": "長手弁当箱（小・白木）",
+        "zh": "长形便当盒（小号・原木）",
+        "en": "Long bento box (small, uncoated cedar)",
+        "ko": "긴 도시락통 (소형·무도장)"
+      },
+      {
+        "ja": "こまち弁当箱（一段・白木）",
+        "zh": "Komachi便当盒（单层・原木）",
+        "en": "Komachi bento box (single-tier, uncoated cedar)",
+        "ko": "고마치 도시락통 (1단·무도장)"
+      },
+      {
+        "ja": "おさなご弁当箱（300ml・白木）",
+        "zh": "Osanago便当盒（300ml・原木）",
+        "en": "Osanago bento box (300 ml, uncoated cedar)",
+        "ko": "오사나고 도시락통 (300ml·무도장)"
+      },
+      {
+        "ja": "つくし弁当箱（入れ子・白木）",
+        "zh": "Tsukushi便当盒（嵌套式・原木）",
+        "en": "Tsukushi bento box (nesting, uncoated cedar)",
+        "ko": "쓰쿠시 도시락통 (포개기형·무도장)"
+      },
+      {
+        "ja": "おひつ（六寸・3合用・白木）",
+        "zh": "杉木饭桶（六寸・3合・原木）",
+        "en": "Rice container (6 sun, 3 go, uncoated cedar)",
+        "ko": "밥통 (6치·3홉·무도장)"
+      },
+      {
+        "ja": "飯器（五寸・2合用・白木）",
+        "zh": "饭器（五寸・2合・原木）",
+        "en": "Hanki rice container (5 sun, 2 go, uncoated cedar)",
+        "ko": "한키 밥통 (5치·2홉·무도장)"
+      },
+      {
+        "ja": "源平 六角箸（赤）",
+        "zh": "源平六角筷（红色）",
+        "en": "GENPEI hexagonal chopsticks (red)",
+        "ko": "겐페이 육각 젓가락 (빨강)"
+      }
+    ]
+  },
+  "after": {
+    "name": "柴田慶信商店",
+    "tourismType": "shop",
+    "name_i18n": {
+      "ja": "柴田慶信商店 神楽坂店",
+      "zh": "柴田庆信商店 神乐坂店",
+      "en": "Shibata Yoshinobu Shoten Kagurazaka",
+      "ko": "시바타 요시노부 상점 가구라자카점"
+    },
+    "legacyDetailNames": [
+      "柴田庆信商店",
+      "Shibata Yoshinobu Shōten",
+      "시바타 요시노부 상점",
+      "柴田慶信商店 浅草店",
+      "柴田庆信商店 浅草店",
+      "Shibata Yoshinobu Shoten Asakusa",
+      "시바타 요시노부 상점 아사쿠사점"
+    ],
+    "legacyStationRedirects": {
+      "Nippori": "Kagurazaka"
+    },
+    "coord": [
+      35.70373858,
+      139.73669958
+    ],
+    "dist": "東京メトロ東西線 神楽坂駅 1b出口 徒歩1分",
+    "verifiedStationAccess": {
+      "stationId": "Kagurazaka",
+      "text_i18n": {
+        "ja": "東京メトロ東西線 神楽坂駅 1b出口 徒歩1分",
+        "zh": "东京Metro东西线 神乐坂站 1b出口 步行1分钟",
+        "en": "Tokyo Metro Tozai Line Kagurazaka Station, exit 1b, 1 min walk",
+        "ko": "도쿄메트로 도자이선 가구라자카역 1b 출구 도보 1분"
+      },
+      "sourceUrl": "https://magewappa.com/pages/directly-managed-store"
+    },
+    "desc": "2025年4月29日に開店した秋田・大館曲げわっぱの直営店。天然杉を使った白木の弁当箱やおひつ、拭き漆仕上げの「源平」シリーズなど、暮らしの道具を取り扱う。使い方や手入れの相談もできる。浅草店は2023年5月21日に閉店しており、こちらは神楽坂の店舗。",
+    "desc_i18n": {
+      "ja": "2025年4月29日に開店した秋田・大館曲げわっぱの直営店。天然杉を使った白木の弁当箱やおひつ、拭き漆仕上げの「源平」シリーズなど、暮らしの道具を取り扱う。使い方や手入れの相談もできる。浅草店は2023年5月21日に閉店しており、こちらは神楽坂の店舗。",
+      "zh": "2025年4月29日开业的秋田大馆曲木器直营店。经营天然杉木制成的无漆便当盒、饭桶及拭漆工艺的「源平」系列等生活用具，并可咨询使用及养护方法。浅草店已于2023年5月21日闭店，本条目为神乐坂现店。",
+      "en": "Opened April 29, 2025, this Kagurazaka branch specializes in Odate bentwood crafts from Akita. Its selection includes uncoated natural cedar lunch boxes, rice containers and the Genpei lacquer-finished series. Ask staff about use and care. The former Asakusa shop closed May 21, 2023; this listing is for the Kagurazaka branch.",
+      "ko": "2025년 4월 29일 문을 연 아키타 오다테 마게왓파 직영점. 천연 삼나무로 만든 무도장 도시락통, 밥통, 옻칠 마감의 겐페이 시리즈 등 생활용품을 판매하며 사용법과 관리 방법도 상담할 수 있다. 아사쿠사점은 2023년 5월 21일 폐점했으며 이 항목은 가구라자카점이다."
+    },
+    "tags": [
+      "all",
+      "history",
+      "shopping"
+    ],
+    "image": "../images/観光地/柴田慶信商店.jpg",
+    "imageSource": "柴田慶信商店 神楽坂店公式直営店案内（2025年開店時外観） https://magewappa.com/pages/directly-managed-store",
+    "hours": "11:00～18:00\n火曜定休",
+    "hours_i18n": {
+      "ja": "11:00～18:00\n火曜定休",
+      "zh": "11:00–18:00\n周二休息",
+      "en": "11:00–18:00\nClosed Tuesdays",
+      "ko": "11:00~18:00\n화요일 휴무"
+    },
+    "address": "東京都新宿区神楽坂6丁目26-6",
+    "menuPriceScope_i18n": {
+      "ja": "表示価格は公式オンラインストアの税込参考価格。神楽坂店の店頭価格・在庫は店舗にご確認ください。",
+      "zh": "所示为官方网上商店的含税参考价；神乐坂店实际售价与库存请向店铺确认。",
+      "en": "Prices are tax-inclusive reference prices from the official online store. Confirm in-store prices and stock with the Kagurazaka branch.",
+      "ko": "표시 가격은 공식 온라인 스토어의 세금 포함 참고 가격입니다. 가구라자카점의 실제 가격과 재고는 매장에 확인해 주세요."
+    },
+    "menu": [
+      {
+        "item": "小判弁当箱（小・白木）",
+        "price": "12,100円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://magewappa.com/products/koban?variant=39876174282912",
+        "verifiedAt": "2026-12-28",
+        "img": "../images/料理/柴田慶信商店_90_小判弁当箱（小・白木）.png",
+        "imageSource": "柴田慶信商店 公式オンラインストア 商品画像; https://magewappa.com/products/koban?variant=39876174282912"
+      },
+      {
+        "item": "長手弁当箱（小・白木）",
+        "price": "14,300円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://magewappa.com/products/nagate?variant=39876211179680",
+        "verifiedAt": "2026-12-28",
+        "img": "../images/料理/柴田慶信商店_91_長手弁当箱（小・白木）.png",
+        "imageSource": "柴田慶信商店 公式オンラインストア 商品画像; https://magewappa.com/products/nagate?variant=39876211179680"
+      },
+      {
+        "item": "こまち弁当箱（一段・白木）",
+        "price": "13,200円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://magewappa.com/products/komachi?variant=52179503710368",
+        "verifiedAt": "2026-12-28",
+        "img": "../images/料理/柴田慶信商店_92_こまち弁当箱（一段・白木）.jpg",
+        "imageSource": "柴田慶信商店 公式オンラインストア 商品画像; https://magewappa.com/products/komachi?variant=52179503710368"
+      },
+      {
+        "item": "おさなご弁当箱（300ml・白木）",
+        "price": "11,000円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://magewappa.com/products/osanago?variant=39875219030176",
+        "verifiedAt": "2026-12-28",
+        "img": "../images/料理/柴田慶信商店_93_おさなご弁当箱（300ml・白木）.png",
+        "imageSource": "柴田慶信商店 公式オンラインストア 商品画像; https://magewappa.com/products/osanago?variant=39875219030176"
+      },
+      {
+        "item": "つくし弁当箱（入れ子・白木）",
+        "price": "18,700円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://magewappa.com/products/tsukushi?variant=39876021354656",
+        "verifiedAt": "2026-12-28",
+        "img": "../images/料理/柴田慶信商店_94_つくし弁当箱（入れ子・白木）.png",
+        "imageSource": "柴田慶信商店 公式オンラインストア 商品画像; https://magewappa.com/products/tsukushi?variant=39876021354656"
+      },
+      {
+        "item": "おひつ（六寸・3合用・白木）",
+        "price": "55,000円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://magewappa.com/products/ohitsu?variant=39871693095072",
+        "verifiedAt": "2026-12-28",
+        "img": "../images/料理/柴田慶信商店_95_おひつ（六寸・3合用・白木）.jpg",
+        "imageSource": "柴田慶信商店 公式オンラインストア 商品画像; https://magewappa.com/products/ohitsu?variant=39871693095072"
+      },
+      {
+        "item": "飯器（五寸・2合用・白木）",
+        "price": "66,000円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://magewappa.com/products/hanki?variant=39871744770208",
+        "verifiedAt": "2026-12-28",
+        "img": "../images/料理/柴田慶信商店_96_飯器（五寸・2合用・白木）.jpg",
+        "imageSource": "柴田慶信商店 公式オンラインストア 商品画像; https://magewappa.com/products/hanki?variant=39871744770208"
+      },
+      {
+        "item": "源平 六角箸（赤）",
+        "price": "2,200円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://magewappa.com/products/genpei-hexagonal-chopsticks?variant=47634872107168",
+        "verifiedAt": "2026-12-28",
+        "img": "../images/料理/柴田慶信商店_97_源平 六角箸（赤）.jpg",
+        "imageSource": "柴田慶信商店 公式オンラインストア 商品画像; https://magewappa.com/products/genpei-hexagonal-chopsticks?variant=47634872107168"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "小判弁当箱（小・白木）",
+        "zh": "椭圆便当盒（小号・原木）",
+        "en": "Oval bento box (small, uncoated cedar)",
+        "ko": "타원형 도시락통 (소형·무도장)"
+      },
+      {
+        "ja": "長手弁当箱（小・白木）",
+        "zh": "长形便当盒（小号・原木）",
+        "en": "Long bento box (small, uncoated cedar)",
+        "ko": "긴 도시락통 (소형·무도장)"
+      },
+      {
+        "ja": "こまち弁当箱（一段・白木）",
+        "zh": "Komachi便当盒（单层・原木）",
+        "en": "Komachi bento box (single-tier, uncoated cedar)",
+        "ko": "고마치 도시락통 (1단·무도장)"
+      },
+      {
+        "ja": "おさなご弁当箱（300ml・白木）",
+        "zh": "Osanago便当盒（300ml・原木）",
+        "en": "Osanago bento box (300 ml, uncoated cedar)",
+        "ko": "오사나고 도시락통 (300ml·무도장)"
+      },
+      {
+        "ja": "つくし弁当箱（入れ子・白木）",
+        "zh": "Tsukushi便当盒（嵌套式・原木）",
+        "en": "Tsukushi bento box (nesting, uncoated cedar)",
+        "ko": "쓰쿠시 도시락통 (포개기형·무도장)"
+      },
+      {
+        "ja": "おひつ（六寸・3合用・白木）",
+        "zh": "杉木饭桶（六寸・3合・原木）",
+        "en": "Rice container (6 sun, 3 go, uncoated cedar)",
+        "ko": "밥통 (6치·3홉·무도장)"
+      },
+      {
+        "ja": "飯器（五寸・2合用・白木）",
+        "zh": "饭器（五寸・2合・原木）",
+        "en": "Hanki rice container (5 sun, 2 go, uncoated cedar)",
+        "ko": "한키 밥통 (5치·2홉·무도장)"
+      },
+      {
+        "ja": "源平 六角箸（赤）",
+        "zh": "源平六角筷（红色）",
+        "en": "GENPEI hexagonal chopsticks (red)",
+        "ko": "겐페이 육각 젓가락 (빨강)"
+      }
+    ]
+  },
+  "sources": [
+    "https://magewappa.com/pages/directly-managed-store",
+    "https://magewappa.com/blogs/media-info/250630",
+    "https://magewappa.com/blogs/genpei/new-brand-genpei-launch-information",
+    "https://magewappa.com/products/koban?variant=39876174282912",
+    "https://magewappa.com/products/nagate?variant=39876211179680",
+    "https://magewappa.com/products/komachi?variant=52179503710368",
+    "https://magewappa.com/products/osanago?variant=39875219030176",
+    "https://magewappa.com/products/tsukushi?variant=39876021354656",
+    "https://magewappa.com/products/ohitsu?variant=39871693095072",
+    "https://magewappa.com/products/hanki?variant=39871744770208",
+    "https://magewappa.com/products/genpei-hexagonal-chopsticks?variant=47634872107168"
+  ],
+  "priceEvidence": [
+    {
+      "item": "小判弁当箱（小・白木）",
+      "productTitle": "小判弁当箱",
+      "variantTitle": "小 / 白木",
+      "variantId": 39876174282912,
+      "sku": "BBS00201",
+      "priceJPY": 12100,
+      "onlineAvailableAtReview": true,
+      "priceBasis": "official online selected variant; JPY tax included; physical branch stock and price unverified",
+      "sourcePage": "https://magewappa.com/products/koban?variant=39876174282912",
+      "catalogueJsonUrl": "https://magewappa.com/products/koban.js",
+      "catalogueJsonSha256": "1c8ff610a2fc0703d9d80243dc8b9b219c61dae313e83b41e5f214a439af26cf"
+    },
+    {
+      "item": "長手弁当箱（小・白木）",
+      "productTitle": "長手弁当箱",
+      "variantTitle": "小 / 白木",
+      "variantId": 39876211179680,
+      "sku": "BBS00401",
+      "priceJPY": 14300,
+      "onlineAvailableAtReview": true,
+      "priceBasis": "official online selected variant; JPY tax included; physical branch stock and price unverified",
+      "sourcePage": "https://magewappa.com/products/nagate?variant=39876211179680",
+      "catalogueJsonUrl": "https://magewappa.com/products/nagate.js",
+      "catalogueJsonSha256": "23d37e0f6e52de5ccf837d7a7f30ebf47bff10bf661b747eed7d6a5217af544a"
+    },
+    {
+      "item": "こまち弁当箱（一段・白木）",
+      "productTitle": "こまち弁当箱",
+      "variantTitle": "一段 / 白木",
+      "variantId": 52179503710368,
+      "sku": "BBS01000",
+      "priceJPY": 13200,
+      "onlineAvailableAtReview": true,
+      "priceBasis": "official online selected variant; JPY tax included; physical branch stock and price unverified",
+      "sourcePage": "https://magewappa.com/products/komachi?variant=52179503710368",
+      "catalogueJsonUrl": "https://magewappa.com/products/komachi.js",
+      "catalogueJsonSha256": "02eedac35308bc877f0df0192765dad9ef6be627aee4d83adaddae1ce5ea5e1b"
+    },
+    {
+      "item": "おさなご弁当箱（300ml・白木）",
+      "productTitle": "おさなご弁当箱",
+      "variantTitle": "300ml / 白木",
+      "variantId": 39875219030176,
+      "sku": "BBS00130",
+      "priceJPY": 11000,
+      "onlineAvailableAtReview": true,
+      "priceBasis": "official online selected variant; JPY tax included; physical branch stock and price unverified",
+      "sourcePage": "https://magewappa.com/products/osanago?variant=39875219030176",
+      "catalogueJsonUrl": "https://magewappa.com/products/osanago.js",
+      "catalogueJsonSha256": "007f60075f1a1cc0a70916bf2745050fb3f1233254dff3e5299b2682c7c89946"
+    },
+    {
+      "item": "つくし弁当箱（入れ子・白木）",
+      "productTitle": "つくし弁当箱",
+      "variantTitle": "入れ子 / 白木",
+      "variantId": 39876021354656,
+      "sku": "BBS005ir",
+      "priceJPY": 18700,
+      "onlineAvailableAtReview": true,
+      "priceBasis": "official online selected variant; JPY tax included; physical branch stock and price unverified",
+      "sourcePage": "https://magewappa.com/products/tsukushi?variant=39876021354656",
+      "catalogueJsonUrl": "https://magewappa.com/products/tsukushi.js",
+      "catalogueJsonSha256": "9c43486a318b8c043eb60492cf38f04df6c5d693467f48e414033e949220fac5"
+    },
+    {
+      "item": "おひつ（六寸・3合用・白木）",
+      "productTitle": "おひつ",
+      "variantTitle": "六寸（3合用） / 白木",
+      "variantId": 39871693095072,
+      "sku": "OHS00106",
+      "priceJPY": 55000,
+      "onlineAvailableAtReview": true,
+      "priceBasis": "official online selected variant; JPY tax included; physical branch stock and price unverified",
+      "sourcePage": "https://magewappa.com/products/ohitsu?variant=39871693095072",
+      "catalogueJsonUrl": "https://magewappa.com/products/ohitsu.js",
+      "catalogueJsonSha256": "43c4457e63468a68bed2206be01223a2e91b6487be3f4a6491512aabab3f1fc5"
+    },
+    {
+      "item": "飯器（五寸・2合用・白木）",
+      "productTitle": "飯器",
+      "variantTitle": "五寸（2合用） / 白木",
+      "variantId": 39871744770208,
+      "sku": "OHS00205",
+      "priceJPY": 66000,
+      "onlineAvailableAtReview": true,
+      "priceBasis": "official online selected variant; JPY tax included; physical branch stock and price unverified",
+      "sourcePage": "https://magewappa.com/products/hanki?variant=39871744770208",
+      "catalogueJsonUrl": "https://magewappa.com/products/hanki.js",
+      "catalogueJsonSha256": "9b284e725b68e3d517eff9c81ecb86be884e4ba5d1ed192d8ddc24f5926283d3"
+    },
+    {
+      "item": "源平 六角箸（赤）",
+      "productTitle": "源平 / 六角箸",
+      "variantTitle": "赤",
+      "variantId": 47634872107168,
+      "sku": "GPL00600-rd",
+      "priceJPY": 2200,
+      "onlineAvailableAtReview": true,
+      "priceBasis": "official online selected variant; JPY tax included; physical branch stock and price unverified",
+      "sourcePage": "https://magewappa.com/products/genpei-hexagonal-chopsticks?variant=47634872107168",
+      "catalogueJsonUrl": "https://magewappa.com/products/genpei-hexagonal-chopsticks.js",
+      "catalogueJsonSha256": "1cb2f3ebb8f773459d8502eb543dd218f58ada12cec02d533698cb0a48de5230"
+    }
+  ],
+  "imageIntake": {
+    "userDirective": "按用户既定要求处理图片时无需逐张重复确认授权；本次按官方对应商品实拍入库。",
+    "independentPublicationRightsVerified": false,
+    "activeMappings": [
+      {
+        "name": "柴田慶信商店",
+        "item": "小判弁当箱（小・白木）",
+        "index": 90,
+        "img": "../images/料理/柴田慶信商店_90_小判弁当箱（小・白木）.png",
+        "source": "merchant_catalogue_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://magewappa.com/products/koban?variant=39876174282912",
+        "sourceUrl": "https://cdn.shopify.com/s/files/1/0563/1403/6384/files/BBS00201_01.png?v=1731893552",
+        "author": "柴田慶信商店",
+        "identity": "小判弁当箱 / 小 / 白木 (exact variant featured_image)",
+        "variantId": 39876174282912,
+        "photoRole": "official_product_variant_photo",
+        "originalFormat": "PNG",
+        "dimensions": [
+          1000,
+          1000
+        ],
+        "originalDimensions": [
+          1000,
+          1000
+        ],
+        "transformation": "official JPEG/PNG original bytes; filename normalization only",
+        "originalSha256": "a9bfde3d57e85402bb3ddfaaacc46e2f2e4a71391ba35fafc4d70ad7d06affdd",
+        "sha256": "a9bfde3d57e85402bb3ddfaaacc46e2f2e4a71391ba35fafc4d70ad7d06affdd",
+        "blobSha": "b3117c95e959153b0a5521df001927345b4a8241",
+        "byteLength": 870337,
+        "before": {
+          "item": "小判弁当箱（小・白木）",
+          "price": "12,100円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://magewappa.com/products/koban?variant=39876174282912",
+          "verifiedAt": "2026-12-28"
+        },
+        "after": {
+          "item": "小判弁当箱（小・白木）",
+          "price": "12,100円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://magewappa.com/products/koban?variant=39876174282912",
+          "verifiedAt": "2026-12-28",
+          "img": "../images/料理/柴田慶信商店_90_小判弁当箱（小・白木）.png",
+          "imageSource": "柴田慶信商店 公式オンラインストア 商品画像; https://magewappa.com/products/koban?variant=39876174282912"
+        }
+      },
+      {
+        "name": "柴田慶信商店",
+        "item": "長手弁当箱（小・白木）",
+        "index": 91,
+        "img": "../images/料理/柴田慶信商店_91_長手弁当箱（小・白木）.png",
+        "source": "merchant_catalogue_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://magewappa.com/products/nagate?variant=39876211179680",
+        "sourceUrl": "https://cdn.shopify.com/s/files/1/0563/1403/6384/files/BBS00401_01.png?v=1731894506",
+        "author": "柴田慶信商店",
+        "identity": "長手弁当箱 / 小 / 白木 (exact variant featured_image)",
+        "variantId": 39876211179680,
+        "photoRole": "official_product_variant_photo",
+        "originalFormat": "PNG",
+        "dimensions": [
+          1000,
+          1000
+        ],
+        "originalDimensions": [
+          1000,
+          1000
+        ],
+        "transformation": "official JPEG/PNG original bytes; filename normalization only",
+        "originalSha256": "da4c36034fd351dedd925e5a46ed1a3ae5ee5dd59a529c476d130deaa0601eba",
+        "sha256": "da4c36034fd351dedd925e5a46ed1a3ae5ee5dd59a529c476d130deaa0601eba",
+        "blobSha": "4aef7d6b9e2a1eb89956d72e790ebc88b38eec86",
+        "byteLength": 898865,
+        "before": {
+          "item": "長手弁当箱（小・白木）",
+          "price": "14,300円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://magewappa.com/products/nagate?variant=39876211179680",
+          "verifiedAt": "2026-12-28"
+        },
+        "after": {
+          "item": "長手弁当箱（小・白木）",
+          "price": "14,300円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://magewappa.com/products/nagate?variant=39876211179680",
+          "verifiedAt": "2026-12-28",
+          "img": "../images/料理/柴田慶信商店_91_長手弁当箱（小・白木）.png",
+          "imageSource": "柴田慶信商店 公式オンラインストア 商品画像; https://magewappa.com/products/nagate?variant=39876211179680"
+        }
+      },
+      {
+        "name": "柴田慶信商店",
+        "item": "こまち弁当箱（一段・白木）",
+        "index": 92,
+        "img": "../images/料理/柴田慶信商店_92_こまち弁当箱（一段・白木）.jpg",
+        "source": "merchant_catalogue_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://magewappa.com/products/komachi?variant=52179503710368",
+        "sourceUrl": "https://cdn.shopify.com/s/files/1/0563/1403/6384/files/BBS01000_02.jpg?v=1736750284",
+        "author": "柴田慶信商店",
+        "identity": "こまち弁当箱 / 一段 / 白木 (exact variant featured_image)",
+        "variantId": 52179503710368,
+        "photoRole": "official_product_variant_photo",
+        "originalFormat": "JPEG",
+        "dimensions": [
+          1000,
+          1000
+        ],
+        "originalDimensions": [
+          1000,
+          1000
+        ],
+        "transformation": "official JPEG/PNG original bytes; filename normalization only",
+        "originalSha256": "480779262aada628e82a181957c49e85d05fd1356021d27ffed85df48902329e",
+        "sha256": "480779262aada628e82a181957c49e85d05fd1356021d27ffed85df48902329e",
+        "blobSha": "1348ed85fa71deb4f0c63330299bd12ce7f5a915",
+        "byteLength": 37819,
+        "before": {
+          "item": "こまち弁当箱（一段・白木）",
+          "price": "13,200円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://magewappa.com/products/komachi?variant=52179503710368",
+          "verifiedAt": "2026-12-28"
+        },
+        "after": {
+          "item": "こまち弁当箱（一段・白木）",
+          "price": "13,200円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://magewappa.com/products/komachi?variant=52179503710368",
+          "verifiedAt": "2026-12-28",
+          "img": "../images/料理/柴田慶信商店_92_こまち弁当箱（一段・白木）.jpg",
+          "imageSource": "柴田慶信商店 公式オンラインストア 商品画像; https://magewappa.com/products/komachi?variant=52179503710368"
+        }
+      },
+      {
+        "name": "柴田慶信商店",
+        "item": "おさなご弁当箱（300ml・白木）",
+        "index": 93,
+        "img": "../images/料理/柴田慶信商店_93_おさなご弁当箱（300ml・白木）.png",
+        "source": "merchant_catalogue_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://magewappa.com/products/osanago?variant=39875219030176",
+        "sourceUrl": "https://cdn.shopify.com/s/files/1/0563/1403/6384/files/BBS00130_01.png?v=1731390620",
+        "author": "柴田慶信商店",
+        "identity": "おさなご弁当箱 / 300ml / 白木 (exact variant featured_image)",
+        "variantId": 39875219030176,
+        "photoRole": "official_product_variant_photo",
+        "originalFormat": "PNG",
+        "dimensions": [
+          1000,
+          1000
+        ],
+        "originalDimensions": [
+          1000,
+          1000
+        ],
+        "transformation": "official JPEG/PNG original bytes; filename normalization only",
+        "originalSha256": "e33256eec37fe296139e1e8234909ea8d0bdeeb2a45c42ea3842a349202474a8",
+        "sha256": "e33256eec37fe296139e1e8234909ea8d0bdeeb2a45c42ea3842a349202474a8",
+        "blobSha": "154a6d788372a5a115d8bcae3754b789709ec5e7",
+        "byteLength": 981615,
+        "before": {
+          "item": "おさなご弁当箱（300ml・白木）",
+          "price": "11,000円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://magewappa.com/products/osanago?variant=39875219030176",
+          "verifiedAt": "2026-12-28"
+        },
+        "after": {
+          "item": "おさなご弁当箱（300ml・白木）",
+          "price": "11,000円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://magewappa.com/products/osanago?variant=39875219030176",
+          "verifiedAt": "2026-12-28",
+          "img": "../images/料理/柴田慶信商店_93_おさなご弁当箱（300ml・白木）.png",
+          "imageSource": "柴田慶信商店 公式オンラインストア 商品画像; https://magewappa.com/products/osanago?variant=39875219030176"
+        }
+      },
+      {
+        "name": "柴田慶信商店",
+        "item": "つくし弁当箱（入れ子・白木）",
+        "index": 94,
+        "img": "../images/料理/柴田慶信商店_94_つくし弁当箱（入れ子・白木）.png",
+        "source": "merchant_catalogue_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://magewappa.com/products/tsukushi?variant=39876021354656",
+        "sourceUrl": "https://cdn.shopify.com/s/files/1/0563/1403/6384/files/BBS005ir_01.png?v=1731830044",
+        "author": "柴田慶信商店",
+        "identity": "つくし弁当箱 / 入れ子 / 白木 (exact variant featured_image)",
+        "variantId": 39876021354656,
+        "photoRole": "official_product_variant_photo",
+        "originalFormat": "PNG",
+        "dimensions": [
+          1000,
+          1000
+        ],
+        "originalDimensions": [
+          1000,
+          1000
+        ],
+        "transformation": "official JPEG/PNG original bytes; filename normalization only",
+        "originalSha256": "f1cac3a075093e615e58e65e8b86904a803f49701a1bf1904b1296e2205ec8e3",
+        "sha256": "f1cac3a075093e615e58e65e8b86904a803f49701a1bf1904b1296e2205ec8e3",
+        "blobSha": "96773de84b7b862be2cd4daa3c00bca8d979eb91",
+        "byteLength": 769733,
+        "before": {
+          "item": "つくし弁当箱（入れ子・白木）",
+          "price": "18,700円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://magewappa.com/products/tsukushi?variant=39876021354656",
+          "verifiedAt": "2026-12-28"
+        },
+        "after": {
+          "item": "つくし弁当箱（入れ子・白木）",
+          "price": "18,700円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://magewappa.com/products/tsukushi?variant=39876021354656",
+          "verifiedAt": "2026-12-28",
+          "img": "../images/料理/柴田慶信商店_94_つくし弁当箱（入れ子・白木）.png",
+          "imageSource": "柴田慶信商店 公式オンラインストア 商品画像; https://magewappa.com/products/tsukushi?variant=39876021354656"
+        }
+      },
+      {
+        "name": "柴田慶信商店",
+        "item": "おひつ（六寸・3合用・白木）",
+        "index": 95,
+        "img": "../images/料理/柴田慶信商店_95_おひつ（六寸・3合用・白木）.jpg",
+        "source": "merchant_catalogue_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://magewappa.com/products/ohitsu?variant=39871693095072",
+        "sourceUrl": "https://cdn.shopify.com/s/files/1/0563/1403/6384/files/OHS00106_01.jpg?v=1731211285",
+        "author": "柴田慶信商店",
+        "identity": "おひつ / 六寸（3合用） / 白木 (exact variant featured_image)",
+        "variantId": 39871693095072,
+        "photoRole": "official_product_variant_photo",
+        "originalFormat": "JPEG",
+        "dimensions": [
+          1008,
+          1008
+        ],
+        "originalDimensions": [
+          1008,
+          1008
+        ],
+        "transformation": "official JPEG/PNG original bytes; filename normalization only",
+        "originalSha256": "68c285403841277ff2142be734d26be254219e286b69184e11b37a80a032ee4e",
+        "sha256": "68c285403841277ff2142be734d26be254219e286b69184e11b37a80a032ee4e",
+        "blobSha": "e13d278c03084529916d77ab2fef0685eeedb7a2",
+        "byteLength": 50001,
+        "before": {
+          "item": "おひつ（六寸・3合用・白木）",
+          "price": "55,000円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://magewappa.com/products/ohitsu?variant=39871693095072",
+          "verifiedAt": "2026-12-28"
+        },
+        "after": {
+          "item": "おひつ（六寸・3合用・白木）",
+          "price": "55,000円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://magewappa.com/products/ohitsu?variant=39871693095072",
+          "verifiedAt": "2026-12-28",
+          "img": "../images/料理/柴田慶信商店_95_おひつ（六寸・3合用・白木）.jpg",
+          "imageSource": "柴田慶信商店 公式オンラインストア 商品画像; https://magewappa.com/products/ohitsu?variant=39871693095072"
+        }
+      },
+      {
+        "name": "柴田慶信商店",
+        "item": "飯器（五寸・2合用・白木）",
+        "index": 96,
+        "img": "../images/料理/柴田慶信商店_96_飯器（五寸・2合用・白木）.jpg",
+        "source": "merchant_catalogue_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://magewappa.com/products/hanki?variant=39871744770208",
+        "sourceUrl": "https://cdn.shopify.com/s/files/1/0563/1403/6384/files/OHS00205_01_01.jpg?v=1731379650",
+        "author": "柴田慶信商店",
+        "identity": "飯器 / 五寸（2合用） / 白木 (exact variant featured_image)",
+        "variantId": 39871744770208,
+        "photoRole": "official_product_variant_photo",
+        "originalFormat": "JPEG",
+        "dimensions": [
+          1008,
+          1008
+        ],
+        "originalDimensions": [
+          1008,
+          1008
+        ],
+        "transformation": "official JPEG/PNG original bytes; filename normalization only",
+        "originalSha256": "36d2597e3edff1610dbfcf84b544634fe0c37a13194593476f80c9fed5e8a5f5",
+        "sha256": "36d2597e3edff1610dbfcf84b544634fe0c37a13194593476f80c9fed5e8a5f5",
+        "blobSha": "dd23f67b2b9f2092869a205f43ffacdabff342d4",
+        "byteLength": 38795,
+        "before": {
+          "item": "飯器（五寸・2合用・白木）",
+          "price": "66,000円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://magewappa.com/products/hanki?variant=39871744770208",
+          "verifiedAt": "2026-12-28"
+        },
+        "after": {
+          "item": "飯器（五寸・2合用・白木）",
+          "price": "66,000円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://magewappa.com/products/hanki?variant=39871744770208",
+          "verifiedAt": "2026-12-28",
+          "img": "../images/料理/柴田慶信商店_96_飯器（五寸・2合用・白木）.jpg",
+          "imageSource": "柴田慶信商店 公式オンラインストア 商品画像; https://magewappa.com/products/hanki?variant=39871744770208"
+        }
+      },
+      {
+        "name": "柴田慶信商店",
+        "item": "源平 六角箸（赤）",
+        "index": 97,
+        "img": "../images/料理/柴田慶信商店_97_源平 六角箸（赤）.jpg",
+        "source": "merchant_catalogue_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://magewappa.com/products/genpei-hexagonal-chopsticks?variant=47634872107168",
+        "sourceUrl": "https://cdn.shopify.com/s/files/1/0563/1403/6384/files/hexagonal_chopsticks_red.jpg?v=1700663265",
+        "author": "柴田慶信商店",
+        "identity": "源平 / 六角箸 / 赤 (exact variant featured_image)",
+        "variantId": 47634872107168,
+        "photoRole": "official_product_variant_photo",
+        "originalFormat": "JPEG",
+        "dimensions": [
+          900,
+          900
+        ],
+        "originalDimensions": [
+          900,
+          900
+        ],
+        "transformation": "official JPEG/PNG original bytes; filename normalization only",
+        "originalSha256": "2629abfb4351751f8c3e1f2940cc68a4157f137cfcca8a415245f43ffc20187b",
+        "sha256": "2629abfb4351751f8c3e1f2940cc68a4157f137cfcca8a415245f43ffc20187b",
+        "blobSha": "7d7e2616d327578a0b87c7360428a57867abaf84",
+        "byteLength": 21678,
+        "before": {
+          "item": "源平 六角箸（赤）",
+          "price": "2,200円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://magewappa.com/products/genpei-hexagonal-chopsticks?variant=47634872107168",
+          "verifiedAt": "2026-12-28"
+        },
+        "after": {
+          "item": "源平 六角箸（赤）",
+          "price": "2,200円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://magewappa.com/products/genpei-hexagonal-chopsticks?variant=47634872107168",
+          "verifiedAt": "2026-12-28",
+          "img": "../images/料理/柴田慶信商店_97_源平 六角箸（赤）.jpg",
+          "imageSource": "柴田慶信商店 公式オンラインストア 商品画像; https://magewappa.com/products/genpei-hexagonal-chopsticks?variant=47634872107168"
+        }
+      }
+    ]
+  },
+  "notes": [
+    "仅选取核查时官网可购买的具体款式，非实体店库存保证。",
+    "产品来源、线上含税参考价、独立公开使用许可状态分开记录。",
+    "不修改现店地址、交通、地图及封面。"
+  ]
+}

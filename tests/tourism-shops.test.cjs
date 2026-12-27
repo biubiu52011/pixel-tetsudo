@@ -466,6 +466,33 @@ function reviewedRecommendationMappings() {
     assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
     const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
   }
+  const shibataProducts=JSON.parse(source('data/audits/tourism-shibata-products-20261228.json'));
+  assert.equal(shibataProducts.imageIntake.independentPublicationRightsVerified,false);
+  const shibataMaps=shibataProducts.imageIntake.activeMappings;
+  assert.equal(shibataMaps.length,8);
+  assert.equal(new Set(shibataMaps.map(m=>m.sha256)).size,8);
+  for(const [i,m] of shibataMaps.entries()){
+    assert.equal(m.name,shibataProducts.name);
+    assert.equal(m.index,90+i);
+    assert.equal(m.source,'merchant_catalogue_user_directed');
+    assert.equal(m.rightsStatus,'user_directed_no_separate_permission_check_not_independently_verified');
+    assert.match(m.sourcePage,/^https:\/\/magewappa\.com\/products\/[^?]+\?variant=\d+$/);
+    assert.match(m.sourceUrl,/^https:\/\/cdn\.shopify\.com\/s\/files\/1\/0563\/1403\/6384\/files\//);
+    assert.equal(m.item,shibataProducts.priceEvidence[i].item);
+    assert.equal(m.variantId,shibataProducts.priceEvidence[i].variantId);
+    assert.equal(m.sourcePage,shibataProducts.priceEvidence[i].sourcePage);
+    const ext=m.originalFormat==='PNG'?'png':'jpg';
+    assert.equal(m.img,'../images/料理/'+m.name+'_'+m.index+'_'+m.item+'.'+ext);
+    assert.deepEqual(m.before,shibataProducts.contentAfter.menu[i]);assert.deepEqual(m.after,shibataProducts.after.menu[i]);
+    const b=fs.readFileSync(path.resolve(__dirname,'..',m.img.slice(3)));
+    if(ext==='png') assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+    else {assert.equal(b.subarray(0,2).toString('hex'),'ffd8');assert.equal(b.subarray(-2).toString('hex'),'ffd9');}
+    assert.equal(b.length,m.byteLength);
+    assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(m.originalSha256,m.sha256);
+    assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
+    const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
+  }
   return mappings;
 }
 function execute(file, sandbox) {
@@ -787,6 +814,8 @@ test('recommendations and practical visit notes are separate and generated snaps
   reviewedRecords.push({before:jurakuContent.before,after:jurakuContent.contentAfter});
   const yagenContent=JSON.parse(source('data/audits/tourism-yagenbori-review-20261227.json'));
   reviewedRecords.push({before:yagenContent.before,after:yagenContent.contentAfter});
+  const shibataContent=JSON.parse(source('data/audits/tourism-shibata-products-20261228.json'));
+  reviewedRecords.push({before:shibataContent.before,after:shibataContent.contentAfter});
   const prior=countMedia(reviewedRecords.map(r=>r.before));
   const next=countMedia(reviewedRecords.map(r=>r.after));
   assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image - withdrawal.totals.items + restored.size - formatReview.removed.length,
@@ -2791,7 +2820,9 @@ test('柴田慶信商店：原店铺唯一更新至神乐坂，旧详情链接�
   const records=data.spots.filter(s=>s.name===audit.name);
   assert.equal(records.length,1);
   const spot=records[0];
-  assert.deepEqual(spot,audit.after);
+  const products=JSON.parse(source('data/audits/tourism-shibata-products-20261228.json'));
+  assert.deepEqual(products.before,audit.after);
+  assert.deepEqual(spot,products.after);
   assert.ok(!data.relocatedDetails.some(s=>s.name===audit.name));
   assert.equal(spot.businessStatus,undefined);
   assert.deepEqual(spot.coord,[35.70373858,139.73669958]);
@@ -2822,5 +2853,26 @@ test('柴田慶信商店：原店铺唯一更新至神乐坂，旧详情链接�
       assert.doesNotMatch(article.innerHTML,/dp-shop-status|雷門1-13-10|10:30|12,000/);
       assert.equal(window.TourismDetailCore.state.currentStationKey,'Kagurazaka');
     }
+  }
+});
+
+test('柴田慶信商店：八款官方对应规格实拍、含税网店参考价及四语价格范围',()=>{
+  const data=JSON.parse(source('data/core/tourism_data.json'));
+  const audit=JSON.parse(source('data/audits/tourism-shibata-products-20261228.json'));
+  const spot=data.spots.find(s=>s.name===audit.name);
+  assert.deepEqual(spot,audit.after);
+  assert.equal(spot.menu.length,8);
+  assert.deepEqual(spot.menu.map(m=>m.price),['12,100円','14,300円','13,200円','11,000円','18,700円','55,000円','66,000円','2,200円']);
+  assert.ok(audit.priceEvidence.every(x=>x.onlineAvailableAtReview && x.priceBasis.includes('physical branch stock and price unverified')));
+  for(const lang of ['ja','zh','en','ko']){
+    const html=renderShop(spot,lang);
+    assert.ok(html.includes(spot.menuPriceScope_i18n[lang]));
+    assert.ok(html.indexOf(spot.menuPriceScope_i18n[lang])<html.indexOf('12,100円'));
+    for(const [i,m] of spot.menu.entries()){
+      assert.ok(html.includes(m.img));
+      assert.ok(html.includes(m.price));
+      assert.ok(html.includes(spot.menu_i18n[i][lang]));
+    }
+    assert.doesNotMatch(html,/magewappa\.com\/products/);
   }
 });

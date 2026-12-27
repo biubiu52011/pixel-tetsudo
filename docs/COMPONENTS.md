@@ -124,6 +124,8 @@ E233-6000 代表图，不延长历史 PNG 精确授权；TrainVehicle 与 trains
 | 店铺推荐商品和完整菜单 | `js/tourism-shop.js` / `buildRecommendationsCard` | 1–6 全量、7–12 页内展开、13+ 弹窗；四语不渲染通用核验提示或来源链接；canonical 商品价格不附纯来源年月，实际消费限定、图片、价格、内部来源及闭店/迁址警告保留 |
 | 共用及类型视觉 | `css/tourism-styles.css`、`css/tourism-{spot,event,shop}.css` | 类型样式限定于所属页面 |
 
+`menuPriceScope_i18n` 为明确的价格适用范围，如网店含税参考价与实体店价格、库存的区别。仅有该字段时显示在推荐区及全览弹窗，不恢复通用来源提示。柴田慶信商店八张官方商品对应规格图通过 `data/audits/tourism-shibata-products-20261228.json` 逐项校验原始字节及来源；独立公开使用许可未单独核验。
+
 `TourismDetailCore.buildGuideHtml(spot)` 为景点指南入口；内部
 `buildHighlightGuideRows` 与 `buildGuideRows` 合并为单一 `guide-list`。
 看点用 `data-guide-source="highlight"` 标记，保留标题、说明、位置、费用与开放时间；指南只渲染图标与文字，不加载看点照片或照片署名，canonical 及图库保留原记录。普通提示保持原有语义分类。

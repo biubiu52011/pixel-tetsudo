@@ -4,11 +4,11 @@
   "totals": {
     "shops": 265,
     "notes": 127,
-    "verified": 228,
+    "verified": 236,
     "unverified": 311,
-    "reviewedShops": 48,
+    "reviewedShops": 49,
     "reportedClosed": 0,
-    "noteOnly": 120
+    "noteOnly": 119
   },
   "shops": [
     {
@@ -253,13 +253,21 @@
     },
     {
       "name": "柴田慶信商店",
-      "status": "pending_review",
-      "officialItems": 0,
+      "status": "source_reviewed",
+      "officialItems": 8,
       "legacyItems": 0,
       "visitorNotes": 0,
       "officialUrls": [
         "https://magewappa.com/pages/directly-managed-store",
-        "https://magewappa.com/blogs/blog/250502"
+        "https://magewappa.com/blogs/blog/250502",
+        "https://magewappa.com/products/koban?variant=39876174282912",
+        "https://magewappa.com/products/nagate?variant=39876211179680",
+        "https://magewappa.com/products/komachi?variant=52179503710368",
+        "https://magewappa.com/products/osanago?variant=39875219030176",
+        "https://magewappa.com/products/tsukushi?variant=39876021354656",
+        "https://magewappa.com/products/ohitsu?variant=39871693095072",
+        "https://magewappa.com/products/hanki?variant=39871744770208",
+        "https://magewappa.com/products/genpei-hexagonal-chopsticks?variant=47634872107168"
       ]
     },
     {

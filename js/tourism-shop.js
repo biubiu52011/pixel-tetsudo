@@ -234,10 +234,14 @@
     var modalExpand = total > 12;
     var title = C.escapeHtml(C.t('detail.menu'));
     var modalId = 'dpMenuModal_0';
+    // 仅显示价格适用范围等实质消费条件，不恢复通用来源说明。
+    var priceScopes = spot.menuPriceScope_i18n || {};
+    var priceScope = priceScopes[C.state.lang] || priceScopes.ja;
+    var scopeHtml = priceScope ? '<p class="dp-text">' + C.escapeHtml(priceScope) + '</p>' : '';
     var html = '<section class="dp-card dp-menu" aria-labelledby="dp-recs-heading"><div class="dp-menu-head">'
       + '<h2 class="dp-sec-title" id="dp-recs-heading">' + title + '</h2>'
       + '<span class="dp-menu-count">' + total + '</span></div>'
-      + buildMenuItems(spot, items.slice(0, 6));
+      + scopeHtml + buildMenuItems(spot, items.slice(0, 6));
     if (inlineExpand) {
       html += '<div class="dp-menu-more" id="dp-menu-more" hidden>'
         + buildMenuItems(spot, items.slice(6)) + '</div>'
@@ -256,7 +260,7 @@
       + '<div class="dp-menu-modal-inner"><div class="dp-menu-modal-header">'
       + '<h2 id="dp-menu-modal-title" class="dp-menu-modal-title">' + title + '</h2>'
       + '<button type="button" class="dp-menu-modal-close" aria-label="' + C.escapeHtml(shopText('close'))
-      + '">&times;</button></div><div class="dp-menu-modal-grid">'
+      + '">&times;</button></div>' + scopeHtml + '<div class="dp-menu-modal-grid">'
       + buildMenuItems(spot, items)
       + '</div></div></div>';
   }
