@@ -22,7 +22,7 @@ on:
       - 'tools/audit-metro-timetable-revision.cjs'
       - 'supabase/queries/metro_yokohama_final_coverage_review_readonly.sql'
       - 'tests/toei-odpt-number-format-audit.test.cjs'
-      - 'supabase/functions/train-runs/index.ts'
+      - 'supabase/functions/train-runs/**'
       - 'supabase/queries/urban_third_sector_gtfs_source_only_20261129.sql'
       - 'supabase/queries/urban_third_sector_gtfs_date_scope_20261129.sql'
       - 'supabase/migrations/20261113183000_tobu_skytree_tokyogtfs_plan_fallback.sql'
@@ -110,7 +110,7 @@ jobs:
                     metro=1 ;;
                   tools/audit-toei-odpt-live.cjs|tests/toei-odpt-number-format-audit.test.cjs)
                     toei=1 ;;
-                  supabase/queries/urban_third_sector_gtfs_source_only_20261129.sql|supabase/queries/urban_third_sector_gtfs_date_scope_20261129.sql|supabase/functions/train-runs/index.ts|supabase/migrations/20261113183000_tobu_skytree_tokyogtfs_plan_fallback.sql|supabase/migrations/20261113191000_tobu_noda_tokyogtfs_plan_fallback.sql)
+                  supabase/queries/urban_third_sector_gtfs_source_only_20261129.sql|supabase/queries/urban_third_sector_gtfs_date_scope_20261129.sql|supabase/functions/train-runs/*|supabase/migrations/20261113183000_tobu_skytree_tokyogtfs_plan_fallback.sql|supabase/migrations/20261113191000_tobu_noda_tokyogtfs_plan_fallback.sql)
                     gtfs=1 ;;
                 esac
               done < <(git diff --name-only "$before" HEAD)

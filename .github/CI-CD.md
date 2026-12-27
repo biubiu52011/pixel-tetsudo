@@ -37,5 +37,5 @@ runinfo 机器人仅在验证过的快照变化成功提交后显式 dispatch cd
 `node --test tests/ci-test-registry.test.cjs` 验证注册规则；
 `node scripts/ci-test-registry.cjs` 执行扩展测试，
 `node scripts/ci-test-registry.cjs --suite <id>` 执行指定业务分组。
-前端脚本变更仍需页面指纹同步，canonical 数据变更仍需生成器检查。
+前端脚本变更仍需页面指纹同步，canonical 数据变更仍需生成器检查。 Railway 与 build 现有回归统一使用 Node 22，以直接执行 Edge TS 模块；train-runs 目录任一源文件变更触发相同只读 API/GTFS 审计，不改变部署门禁或权限。
 main 分支状态已核对为未保护，rulesets 为空；仍不得修改权限或绕过门禁。

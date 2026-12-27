@@ -24,10 +24,7 @@ test('2531M and 2531MH reuse canonical one-stop sources and complete the full te
 });
 
 test('source sample is date-filtered and never upgrades fleet confirmation',()=>{
- const start=edge.indexOf('function filterDateScopedTemplates(');
- const end=edge.indexOf('function selectRevision(',start);
- assert.ok(start>=0&&end>start);
- const scoped=edge.slice(start,end);
+ const scoped=fs.readFileSync('supabase/functions/train-runs/plan-eligibility.ts','utf8');
  assert.match(scoped,/lineId === "Fukuchiyama"/);
  assert.match(scoped,/official-sampled:fukuchiyama:/);
  assert.match(scoped,/operating_dates/);

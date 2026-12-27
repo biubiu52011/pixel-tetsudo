@@ -8,7 +8,7 @@ on:
       - 'tools/audit-api-network-coverage.cjs'
       - 'data/audits/api-network-registry-20261213.json'
       - 'tools/audit-production-api-contract.cjs'
-      - 'supabase/functions/train-runs/index.ts'
+      - 'supabase/functions/train-runs/**'
       - 'supabase/functions/odpt-proxy/index.ts'
   workflow_dispatch:
     inputs:
@@ -71,7 +71,7 @@ jobs:
                 case "$path" in
                   .github/workflows/audit-api.yml) network=true; contract=true ;;
                   tools/audit-api-network-coverage.cjs|data/audits/api-network-registry-20261213.json) network=true ;;
-                  tools/audit-production-api-contract.cjs|supabase/functions/train-runs/index.ts|supabase/functions/odpt-proxy/index.ts) contract=true ;;
+                  tools/audit-production-api-contract.cjs|supabase/functions/train-runs/*|supabase/functions/odpt-proxy/index.ts) contract=true ;;
                 esac
               done <<< "$changed"
             fi

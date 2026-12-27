@@ -2,24 +2,12 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const vm = require('node:vm');
 
 // Exercise the actual batching algorithm from the Edge Function without
 // invoking Deno, Supabase, or making network requests.
 const source = fs.readFileSync('supabase/functions/train-runs/index.ts', 'utf8');
-const start = source.indexOf('  async function batchedRows<T>(');
-const end = source.indexOf('  let templates: any[] = [];', start);
-assert.ok(start >= 0 && end > start, 'bounded batching implementation exists');
-const impl = source.slice(start, end)
-  .replace('batchedRows<T>(', 'batchedRows(')
-  .replace('items: T[], batchSize: number,', 'items, batchSize,')
-  .replace('fetchBatch: (batch: T[]) => Promise<any[]>,', 'fetchBatch,')
-  .replace('): Promise<any[]>', ')')
-  .replace('const rows: any[] = [];', 'const rows = [];')
-  .replace('const reads: Promise<any[]>[] = [];', 'const reads = [];');
-const ctx = vm.createContext({ Promise, Math });
-vm.runInContext(impl + '\nthis.batchedRows = batchedRows;', ctx);
-const batchedRows = ctx.batchedRows;
+const {batchedRows,pages}=require('../supabase/functions/train-runs/sql-reads.ts');
+const responseSource=fs.readFileSync('supabase/functions/train-runs/http-response.ts','utf8');
 
 test('empty batches make no query', async () => {
   let calls = 0;
@@ -58,7 +46,7 @@ test('time table reads still enforce provenance and stable canonical aliases', (
   assert.match(source, /CANONICAL_VERIFIED_TRAIN_NUMBER_ALIASES_UNAVAILABLE/);
   assert.match(source, /source_train_number: completeStops/);
   assert.match(source, /source_line_key: completeStops/);
-  assert.match(source, /status === 200 \? cors\["Cache-Control"\] : "no-store"/);
+  assert.match(responseSource, /status === 200 \? cors\["Cache-Control"\] : "no-store"/);
 });
 
 test('canonical read-only RPC retains source evidence, scope limits and permissions', () => {
@@ -78,4 +66,19 @@ test('canonical read-only RPC retains source evidence, scope limits and permissi
   assert.doesNotMatch(source, /db\.from\("train_timetable_stops"\)/);
   assert.doesNotMatch(source, /db\.from\("train_timetable_lines"\)/);
   assert.doesNotMatch(source, /db\.from\("train_timetable_members"\)/);
+});
+
+test('SQL 分页按原有 700 行窗口读取，空页/短页结束，错误及非数组拒绝',async()=>{
+  const requested=[];
+  const rows=await pages(async(first,last)=>{
+    requested.push([first,last]);
+    return {data:Array.from({length:first===0?700:3},(_,i)=>first+i),error:null};
+  });
+  assert.deepEqual(requested,[[0,699],[700,1399]]);
+  assert.deepEqual(rows,Array.from({length:703},(_,i)=>i));
+  await assert.rejects(pages(async()=>({data:null,error:null})),/INVALID_SQL_PAGE/);
+  await assert.rejects(pages(async()=>({data:[],error:new Error('DB_FAILURE')})),/DB_FAILURE/);
+  let count=0;
+  await assert.rejects(pages(async()=>{count++;return {data:Array(700).fill(0),error:null};}),/SQL_RESULT_TOO_LARGE/);
+  assert.equal(count,50);
 });

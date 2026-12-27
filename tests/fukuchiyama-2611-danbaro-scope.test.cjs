@@ -22,10 +22,7 @@ test('eight JR-West 2611 verified Tambaji Rapid numbers correct only 16 historic
 test('2751MH and 2778MH are retained for audit but never projected as Saturday/Holiday service',()=>{
  assert.match(sql,/WHERE id IN\(68100,68311\)/);
  assert.match(sql,/SET operating_dates=ARRAY\[\]::date\[\]/);
- const a=edge.indexOf('function filterDateScopedTemplates(');
- const b=edge.indexOf('function selectRevision(',a);
- assert.ok(a>=0 && b>a);
- const filter=edge.slice(a,b);
+ const filter=fs.readFileSync('supabase/functions/train-runs/plan-eligibility.ts','utf8');
  assert.match(filter,/lineId === "Fukuchiyama"/);
  assert.match(filter,/Array\.isArray\(row\.operating_dates\)/);
  assert.match(filter,/row\.operating_dates\.some\(/);

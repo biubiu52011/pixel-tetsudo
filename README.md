@@ -48,7 +48,7 @@ ODPT 观测 + SQL 计划时刻表 -> ODPTClient -> DataFusion / 位置推定
 ## 后台与维护
 
 后台入口、依赖、执行方式和写入边界见 [组件索引 7.1](docs/COMPONENTS.md#71-后台脚本运维入口与写入边界)。
-离线检查不需要生产凭证；不要直接批量运行 `supabase/queries/`。
+离线检查不需要生产凭证；不要直接批量运行 `supabase/queries/`。 train-runs 模块的离线回归使用 Node 22 最新补丁版本，运行 `node --test tests/train-runs-module-contract.test.cjs`；模拟数据库和 Deno 入口，不请求或更新生产环境。
 
 ## 开发检查
 

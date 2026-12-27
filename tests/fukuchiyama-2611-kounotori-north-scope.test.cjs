@@ -41,9 +41,10 @@ test('API keeps old historical proof working before migration, verifies only Nov
  assert.match(edge,/The historical 30xx \/ seasonal 70xx sources are Kounotori/);
  assert.match(edge,/\? "287系\|289系" : acceptedModels/);
  // Dated source filtering is now performed in the shared policy owner.
- assert.match(edge,/function filterDateScopedTemplates\(/);
- assert.match(edge,/lineId === "Fukuchiyama"/);
- assert.match(edge,/Array\.isArray\(row\.operating_dates\)/);
+ const policy=fs.readFileSync('supabase/functions/train-runs/plan-eligibility.ts','utf8');
+ assert.match(policy,/function filterDateScopedTemplates\(/);
+ assert.match(policy,/lineId === "Fukuchiyama"/);
+ assert.match(policy,/Array\.isArray\(row\.operating_dates\)/);
  assert.match(edge,/templates = filterDateScopedTemplates\(templates, lineId, serviceDate\)/);
  const start=edge.indexOf('// Kounotori 8/10:');
  const end=edge.indexOf('// Incomplete source rows are preserved',start);

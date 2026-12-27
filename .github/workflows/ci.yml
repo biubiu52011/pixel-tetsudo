@@ -44,6 +44,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      # 现役 Edge TypeScript 模块回归需要 Node 22 原生类型擦除。
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
       # New timetable data belongs in existing Supabase tables, not new dated JS.
       # Batched PNG audits belong in existing regression suites and Notion logs.
       - name: Reject dated runtime entrypoints and per-batch audit files
@@ -263,6 +268,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
       - name: Setup Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5

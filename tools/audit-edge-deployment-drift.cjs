@@ -4,7 +4,32 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const root=path.resolve(__dirname,'..');
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'supabase/edge-deployment-audit.json'),'utf8'));
 function gitBlob(bytes){return crypto.createHash('sha1').update(Buffer.from('blob '+bytes.length+'\0')).update(bytes).digest('hex');}
-function compare(baseline,live,readBlob){
+// 单文件基线继续使用 git_blob；多文件版本必须在经过授权的部署后
+// 登记完整 source_files。新增、丢失、替换依赖均为漂移，不能只查 index.ts。
+function readSourceFiles(dir){
+ if(!fs.existsSync(dir))return null;
+ const files=Object.create(null);
+ function walk(folder,prefix=''){
+  for(const item of fs.readdirSync(folder,{withFileTypes:true})){
+   const name=prefix+item.name,full=path.join(folder,item.name);
+   if(item.isDirectory())walk(full,name+'/');
+   else if(item.isFile())files[name]=gitBlob(fs.readFileSync(full));
+   else throw Error('unexpected Edge source tree entry: '+name);
+  }
+ }
+ walk(dir);
+ return files;
+}
+function sourceMatches(expected,actual){
+ const sourceFiles=expected.source_files??{'index.ts':expected.git_blob};
+ if(!sourceFiles||typeof sourceFiles!=='object'||Array.isArray(sourceFiles)||
+    !expected.git_blob||sourceFiles['index.ts']!==expected.git_blob||
+    !actual||typeof actual!=='object'||Array.isArray(actual))return false;
+ const entries=Object.entries(sourceFiles);
+ return entries.length===Object.keys(actual).length&&entries.every(([name,sha])=>
+  typeof sha==='string'&&sha&&Object.hasOwn(actual,name)&&actual[name]===sha);
+}
+function compare(baseline,live,readFiles){
  const errors=[],warnings=[];
  const seen=new Set();
  for(const row of live){
@@ -17,7 +42,7 @@ function compare(baseline,live,readBlob){
   if(row.status!=='ACTIVE'||row.version!==ref.version||row.verify_jwt!==ref.verify_jwt||row.ezbr_sha256!==ref.ezbr_sha256)
     errors.push('production metadata drift: '+row.slug);
   if(expected){
-   if(readBlob(row.slug)!==expected.git_blob)errors.push('repository source drift: '+row.slug);
+   if(!sourceMatches(expected,readFiles(row.slug)))errors.push('repository source drift: '+row.slug);
   }else warnings.push('untracked production function: '+row.slug);
  }
  for(const slug of [...Object.keys(baseline.functions),...Object.keys(baseline.untracked)])
@@ -34,11 +59,10 @@ async function main(){
  const live=await response.json();
  if(!Array.isArray(live))throw Error('unexpected metadata response');
  const report=compare(manifest,live,slug=>{
-  const file=path.join(root,'supabase/functions',slug,'index.ts');
-  return fs.existsSync(file)?gitBlob(fs.readFileSync(file)):null;
+  return readSourceFiles(path.join(root,'supabase/functions',slug));
  });
  console.log(JSON.stringify(report,null,2));
  if(report.errors.length||report.warnings.length)process.exitCode=1;
 }
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1;});
-module.exports={compare,gitBlob};
+module.exports={compare,gitBlob,readSourceFiles,sourceMatches};

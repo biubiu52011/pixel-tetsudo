@@ -10,16 +10,7 @@ const migration = fs.readFileSync(
   'supabase/migrations/20261108105303_kyushu_402a_daily_timetable_date_vehicle_plan.sql',
   'utf8');
 
-const helperStart = edge.indexOf('function selectDatedVehiclePlan(');
-const helperEnd = edge.indexOf('\nfunction scheduleVehicleType(', helperStart);
-assert.ok(helperStart >= 0 && helperEnd > helperStart,
-  'dated vehicle selector exists before recurring plan selection');
-const helperSource = edge.slice(helperStart, helperEnd)
-  .replace('rows: any[], context: any', 'rows, context')
-  .replaceAll('(row: any)', '(row)');
-const context = vm.createContext({ Array, String });
-vm.runInContext(helperSource + '\nthis.selectDatedVehiclePlan = selectDatedVehiclePlan;', context);
-const selectDatedVehiclePlan = context.selectDatedVehiclePlan;
+const {selectDatedVehiclePlan} = require('../supabase/functions/train-runs/vehicle-evidence.ts');
 
 const officialUrl =
   'https://www.jrkyushu-timetable.jp/sp/2611/0034/00349401.html?d=20261101&t=2900700';

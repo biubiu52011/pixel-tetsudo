@@ -5,17 +5,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync('supabase/functions/train-runs/index.ts','utf8');
-const first = source.indexOf('function filterDateScopedTemplates(');
-const last = source.indexOf('\nfunction selectRevision(', first);
-assert.ok(first >= 0 && last > first, 'one dedicated source-date owner');
-const js = source.slice(first,last)
-  .replace('templates: any[]','templates')
-  .replace('lineId: string','lineId')
-  .replace('serviceDate: string','serviceDate')
-  .replace('): any[]',')')
-  .replaceAll('(row: any)','(row)')
-  .replaceAll('(date: any)','(date)');
-const filter = vm.runInNewContext(js + '\nfilterDateScopedTemplates');
+const {filterDateScopedTemplates:filter,canonicalGtfsDateAllowed:allowed}=require('../supabase/functions/train-runs/plan-eligibility.ts');
+const {serviceCalendars:calendars,minuteOf:minutes}=require('../supabase/functions/train-runs/service-time.ts');
 function retained(line, rows) {
   return Array.from(filter(rows,line,'2026-11-16'), row => row.id);
 }
@@ -79,11 +70,6 @@ test('TX finite dates do not change the recurring timetable or other lines', () 
 });
 
 test('TX year-end holiday scope is line-specific and inclusive', () => {
-  const calendarJs=source.slice(source.indexOf('const JP_HOLIDAYS:'),
-    source.indexOf('\nfunction calendarType('))
-    .replace('const JP_HOLIDAYS: Record<string, string[]>','const JP_HOLIDAYS')
-    .replace('serviceDate: string, lineId?: string','serviceDate, lineId');
-  const calendars=vm.runInNewContext(calendarJs+'\nserviceCalendars');
   for(const date of ['2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03'])
     assert.deepEqual(Array.from(calendars(date,'TsukubaExpress')),['odpt.Calendar:SaturdayHoliday']);
   for(const date of ['2026-12-29','2027-01-04','2026-12-04','2027-01-29'])
@@ -93,9 +79,6 @@ test('TX year-end holiday scope is line-specific and inclusive', () => {
 });
 
 test('TX after-midnight source clocks retain the railway service-day minutes', () => {
-  const clockJs=source.slice(source.indexOf('function minuteOf('),source.indexOf('\nfunction sqlTime('))
-    .replace('time?: string | null','time');
-  const minutes=vm.runInNewContext(clockJs+'\nminuteOf');
   assert.equal(minutes('23:12'),1392);
   assert.equal(minutes('00:04'),1444);
   assert.equal(minutes('24:04'),1444);
@@ -171,16 +154,6 @@ test('TX real display station IDs resolve every official SQL stop without cross-
 });
 
 test('canonical GTFS partner eligibility requires every declared member, exact pinned source and active trip', () => {
-  const a=source.indexOf('function canonicalGtfsDateAllowed(');
-  const b=source.indexOf('function filterDateScopedTemplates(',a);
-  assert.ok(a>=0 && b>a);
-  const helper=source.slice(a,b)
-    .replace('members: any[]','members')
-    .replace('requiredLines: string[]','requiredLines')
-    .replace('sourcePrefix: string','sourcePrefix')
-    .replace('activeByLine: Map<string, Set<string>>','activeByLine')
-    .replace('): boolean',')');
-  const allowed=vm.runInNewContext(helper+'\ncanonicalGtfsDateAllowed');
   const prefix='gtfs-stage:TokyoGTFS:test:';
   const branch={line_key:'KoizumiBranch',source_path:prefix+'KoizumiBranch',source_trip_id:'Tobu.KoizumiBranch.803E.Weekday'};
   const legacy={line_key:'Kiryu',source_path:'data/timetables/Kiryu-manual.js'};
