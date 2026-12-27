@@ -252,6 +252,12 @@
       }
     }
     if (!ctx.distMain) {
+      // 无已核验出口坐标时，仅接受与当前车站相符的官方到店指引，不猜测出口坐标。
+      var verifiedAccess = spot.verifiedStationAccess;
+      if (verifiedAccess && verifiedAccess.stationId === spotStation && verifiedAccess.sourceUrl && verifiedAccess.text_i18n) {
+        ctx.distText = verifiedAccess.text_i18n[state.lang] || verifiedAccess.text_i18n.ja || '';
+        if (ctx.distText) return ctx;
+      }
       if (spotStation && stationCoords[spotStation]) {
         var sc = stationCoords[spotStation];
         var sLat = sc[0] || 0, sLng = sc[1] || 0;
@@ -657,6 +663,11 @@
       var pageType = ((window.location && window.location.pathname) || '').match(/\/tourism-(shop|spot|event)\.html$/i);
       if (pageType && getSpotType(target) !== pageType[1].toLowerCase()) {
         unavailable(); return;
+      }
+      // 仅限审核过的旧店详情来源站兼容；正常用户选择的其他车站不改写。
+      if (target.legacyStationRedirects && Object.prototype.hasOwnProperty.call(target.legacyStationRedirects, stationKey)) {
+        stationKey = target.legacyStationRedirects[stationKey];
+        state.currentStationKey = stationKey;
       }
       if (target.businessStatus === 'relocated' || target.businessStatus === 'reported_closed') {
         stationKey = null;

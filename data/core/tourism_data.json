@@ -25636,6 +25636,65 @@
       "imageSource": "江戸村のとくぞう, CC BY-SA 4.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Miyamoto_Unosuke-5.jpg; https://creativecommons.org/licenses/by-sa/4.0/; Auto-oriented, resized to 1280px long edge, JPEG recompressed, metadata stripped; CC BY-SA 4.0"
     },
     {
+      "name": "柴田慶信商店",
+      "tourismType": "shop",
+      "name_i18n": {
+        "ja": "柴田慶信商店 神楽坂店",
+        "zh": "柴田庆信商店 神乐坂店",
+        "en": "Shibata Yoshinobu Shoten Kagurazaka",
+        "ko": "시바타 요시노부 상점 가구라자카점"
+      },
+      "legacyDetailNames": [
+        "柴田庆信商店",
+        "Shibata Yoshinobu Shōten",
+        "시바타 요시노부 상점",
+        "柴田慶信商店 浅草店",
+        "柴田庆信商店 浅草店",
+        "Shibata Yoshinobu Shoten Asakusa",
+        "시바타 요시노부 상점 아사쿠사점"
+      ],
+      "legacyStationRedirects": {
+        "Nippori": "Kagurazaka"
+      },
+      "coord": [
+        35.70373858,
+        139.73669958
+      ],
+      "dist": "東京メトロ東西線 神楽坂駅 1b出口 徒歩1分",
+      "verifiedStationAccess": {
+        "stationId": "Kagurazaka",
+        "text_i18n": {
+          "ja": "東京メトロ東西線 神楽坂駅 1b出口 徒歩1分",
+          "zh": "东京Metro东西线 神乐坂站 1b出口 步行1分钟",
+          "en": "Tokyo Metro Tozai Line Kagurazaka Station, exit 1b, 1 min walk",
+          "ko": "도쿄메트로 도자이선 가구라자카역 1b 출구 도보 1분"
+        },
+        "sourceUrl": "https://magewappa.com/pages/directly-managed-store"
+      },
+      "desc": "2025年4月29日に開店した秋田・大館曲げわっぱの直営店。天然杉を使った白木の弁当箱やおひつ、拭き漆仕上げの「源平」シリーズなど、暮らしの道具を取り扱う。使い方や手入れの相談もできる。浅草店は2023年5月21日に閉店しており、こちらは神楽坂の店舗。",
+      "desc_i18n": {
+        "ja": "2025年4月29日に開店した秋田・大館曲げわっぱの直営店。天然杉を使った白木の弁当箱やおひつ、拭き漆仕上げの「源平」シリーズなど、暮らしの道具を取り扱う。使い方や手入れの相談もできる。浅草店は2023年5月21日に閉店しており、こちらは神楽坂の店舗。",
+        "zh": "2025年4月29日开业的秋田大馆曲木器直营店。经营天然杉木制成的无漆便当盒、饭桶及拭漆工艺的「源平」系列等生活用具，并可咨询使用及养护方法。浅草店已于2023年5月21日闭店，本条目为神乐坂现店。",
+        "en": "Opened April 29, 2025, this Kagurazaka branch specializes in Odate bentwood crafts from Akita. Its selection includes uncoated natural cedar lunch boxes, rice containers and the Genpei lacquer-finished series. Ask staff about use and care. The former Asakusa shop closed May 21, 2023; this listing is for the Kagurazaka branch.",
+        "ko": "2025년 4월 29일 문을 연 아키타 오다테 마게왓파 직영점. 천연 삼나무로 만든 무도장 도시락통, 밥통, 옻칠 마감의 겐페이 시리즈 등 생활용품을 판매하며 사용법과 관리 방법도 상담할 수 있다. 아사쿠사점은 2023년 5월 21일 폐점했으며 이 항목은 가구라자카점이다."
+      },
+      "tags": [
+        "all",
+        "history",
+        "shopping"
+      ],
+      "image": "../images/観光地/柴田慶信商店.jpg",
+      "imageSource": "柴田慶信商店 神楽坂店公式直営店案内（2025年開店時外観） https://magewappa.com/pages/directly-managed-store",
+      "hours": "11:00～18:00\n火曜定休",
+      "hours_i18n": {
+        "ja": "11:00～18:00\n火曜定休",
+        "zh": "11:00–18:00\n周二休息",
+        "en": "11:00–18:00\nClosed Tuesdays",
+        "ko": "11:00~18:00\n화요일 휴무"
+      },
+      "address": "東京都新宿区神楽坂6丁目26-6"
+    },
+    {
       "name": "山古志本舗 和光本店",
       "coord": [
         35.787967,
@@ -53542,42 +53601,6 @@
           "en": "Pottery course (twice monthly, materials and firing included)",
           "ko": "도예 교실(월 2회·재료비·소성비 포함)"
         }
-      ]
-    },
-    {
-      "name": "柴田慶信商店",
-      "tourismType": "shop",
-      "businessStatus": "reported_closed",
-      "tags": [
-        "all",
-        "shopping"
-      ],
-      "name_i18n": {
-        "ja": "柴田慶信商店 浅草店",
-        "zh": "柴田庆信商店 浅草店",
-        "en": "Shibata Yoshinobu Shoten Asakusa",
-        "ko": "시바타 요시노부 상점 아사쿠사점"
-      },
-      "desc": "大館曲げわっぱを扱っていた浅草店は2023年5月21日に閉店した。2010年に雷門通りで開店し、2015年にオレンジ通りへ移転。浅草では現在営業を確認できない。柴田慶信商店は営業を継続しており、2025年4月29日に神楽坂店（新宿区神楽坂6丁目26-6）を開店した。現行の店舗情報は公式の直営店案内で確認を。",
-      "desc_i18n": {
-        "ja": "大館曲げわっぱを扱っていた浅草店は2023年5月21日に閉店した。2010年に雷門通りで開店し、2015年にオレンジ通りへ移転。浅草では現在営業を確認できない。柴田慶信商店は営業を継続しており、2025年4月29日に神楽坂店（新宿区神楽坂6丁目26-6）を開店した。現行の店舗情報は公式の直営店案内で確認を。",
-        "zh": "原来经营大馆曲木器的浅草店已于2023年5月21日闭店。2010年在雷门通开店，2015年迁至橙色通。当前未确认浅草店重新营业。柴田庆信商店品牌仍在经营，2025年4月29日开设神乐坂店（新宿区神乐坂6丁目26-6）。目前营业的门店请以官方直营店信息为准。",
-        "en": "The Asakusa shop selling Odate bentwood crafts closed on May 21, 2023. It opened on Kaminarimon-dori in 2010 and moved to Orange Street in 2015. No reopening in Asakusa has been confirmed. The company continues operating and opened its Kagurazaka branch (6-26-6 Kagurazaka, Shinjuku) on April 29, 2025. Consult the official store directory for current locations.",
-        "ko": "오다테 마게왓파를 판매하던 아사쿠사점은 2023년 5월 21일 폐점했다. 2010년 가미나리몬도리에 개점하여 2015년 오렌지 거리로 이전했다. 아사쿠사점의 재개점은 확인되지 않았다. 회사는 계속 영업 중이며 2025년 4월 29일 가구라자카점(신주쿠구 가구라자카 6-26-6)을 개점했다. 현재 영업 중인 매장은 공식 직영점 안내를 확인할 것."
-      },
-      "hours": "2023年5月21日閉店",
-      "hours_i18n": {
-        "ja": "2023年5月21日閉店",
-        "zh": "2023年5月21日闭店",
-        "en": "Closed May 21, 2023",
-        "ko": "2023년 5월 21일 폐점"
-      },
-      "businessStatusSource": "https://magewappa.com/pages/directly-managed-store",
-      "businessStatusReviewedAt": "2026-12-28",
-      "legacyDetailNames": [
-        "柴田庆信商店",
-        "Shibata Yoshinobu Shōten",
-        "시바타 요시노부 상점"
       ]
     }
   ]

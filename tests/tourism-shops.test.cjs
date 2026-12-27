@@ -805,7 +805,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   const relocated = new Map(['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).map(r=>[r.name,r.currentName]));
   const shibataClosure=JSON.parse(source('data/audits/tourism-shibata-asakusa-closure-20261228.json'));
   const retiredEntities = new Set(JSON.parse(source('data/core/tourism_entity_review_batches13_16.json')).records.filter(r=>!r.after || r.action==='replace').map(r=>r.name));
-  for (const r of [...reconciliation.records,shibataClosure].filter(r=>!r.after)) retiredEntities.add(r.name);
+  for (const r of reconciliation.records.filter(r=>!r.after)) retiredEntities.add(r.name);
   const deleted = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
   const brandReview = JSON.parse(source('data/core/tourism_brand_review_ch01.json')).records;
   for (const r of brandReview) { if (r.action === 'replace' || r.action === 'retire') retiredEntities.add(r.name); else if (r.before && r.after && r.name !== r.after.name) relocated.set(r.name,r.after.name); }
@@ -1404,7 +1404,7 @@ test('batch 02 removes generic time and duplicate prices from source while retai
  assert.equal(audit.changes.length,225);
  const removed = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
  const retired = new Set(JSON.parse(source('data/core/tourism_entity_review_batches13_16.json')).records.filter(r=>!r.after || r.action==='replace').map(r=>r.name));
- for(const r of [...JSON.parse(source('data/core/tourism_ci_reconciliation_20261215.json')).records,JSON.parse(source('data/audits/tourism-shibata-asakusa-closure-20261228.json'))].filter(r=>!r.after)) retired.add(r.name);
+ for(const r of JSON.parse(source('data/core/tourism_ci_reconciliation_20261215.json')).records.filter(r=>!r.after)) retired.add(r.name);
  const brandReview=JSON.parse(source('data/core/tourism_brand_review_ch01.json')).records;
  for(const r of brandReview) if(r.action==='replace'||r.action==='retire') retired.add(r.name);
  for(const r of JSON.parse(source('data/core/tourism_red_rock_review_20261215.json')).records){assert.equal(r.before.name,r.name);assert.equal(r.after.name,r.currentName);assert.ok(data.spots.some(s=>s.name===r.currentName));assert.ok(!data.spots.some(s=>s.name===r.name));retired.add(r.name);}
@@ -2785,32 +2785,42 @@ test('やげん堀：江户两国创始、浅草本店现行营业及五项独�
   }
 });
 
-test('柴田慶信商店浅草店：官方闭店，四语历史链接不再提供到店指引', () => {
+test('柴田慶信商店：原店铺唯一更新至神乐坂，旧详情链接及官方出入口兼容', () => {
   const data=JSON.parse(source('data/core/tourism_data.json'));
-  const audit=JSON.parse(source('data/audits/tourism-shibata-asakusa-closure-20261228.json'));
-  const spot=data.relocatedDetails.find(s=>s.name===audit.name);
-  assert.deepEqual(spot,audit.legacyDetail);
-  assert.equal(audit.after,null);
-  assert.equal(spot.businessStatus,'reported_closed');
-  assert.ok(!data.spots.some(s=>s.name===audit.name));
-  assert.ok(!JSON.parse(source('data/core/tourism_recommendation_audit.json')).shops.some(s=>s.name===audit.name));
-  for(const k of ['coord','address','dist','fee','fee_i18n','image','menu']) assert.equal(spot[k],undefined,k);
-  assert.ok(!fs.existsSync(path.resolve(__dirname,'..',audit.archivedImage.original.replace(/^\.\.\//,''))));
+  const audit=JSON.parse(source('data/audits/tourism-shibata-kagurazaka-20261228.json'));
+  const records=data.spots.filter(s=>s.name===audit.name);
+  assert.equal(records.length,1);
+  const spot=records[0];
+  assert.deepEqual(spot,audit.after);
+  assert.ok(!data.relocatedDetails.some(s=>s.name===audit.name));
+  assert.equal(spot.businessStatus,undefined);
+  assert.deepEqual(spot.coord,[35.70373858,139.73669958]);
+  assert.equal(spot.address,'東京都新宿区神楽坂6丁目26-6');
+  const stationCoords={Kagurazaka:[35.703865,139.73452],Nippori:[35.727772,139.770987]};
+  const nearbyWindow={TOURISM_SPOTS:data.spots,STATION_COORDS:stationCoords,addEventListener(){}};
+  execute('js/tourism-proximity.js',{window:nearbyWindow});
+  const nearby=id=>nearbyWindow.TourismProximity.getNearbySpotsByStation(id,{radius:2000,limit:10000}).filter(r=>r.spot.name===spot.name);
+  assert.equal(nearby('Kagurazaka').length,1);
+  assert.equal(nearby('Nippori').length,0);
+  assert.ok(JSON.parse(source('data/core/tourism_recommendation_audit.json')).shops.some(s=>s.name===audit.name));
+  assert.equal(spot.fee,undefined);
   const bytes=fs.readFileSync(path.resolve(__dirname,'..',audit.archivedImage.path));
   assert.equal(createHash('sha256').update(bytes).digest('hex'),audit.archivedImage.sha256);
+  assert.equal(createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'..',audit.photo.path))).digest('hex'),audit.photo.sha256);
   for (const lang of ['ja','zh','en','ko']) {
-    for (const name of [spot.name,audit.before.name_i18n[lang]]) {
+    for (const name of [spot.name,audit.before.name_i18n[lang],spot.name_i18n[lang]]) {
       const article={innerHTML:''};
       const document={title:'Pixel Tetsudo',getElementById(id){return id==='articleContainer'?article:null;},querySelector(){return null;},querySelectorAll(){return [];},addEventListener(){}};
       const window={currentLang:lang,location:{pathname:'/pages/tourism-shop.html',search:'?station=Nippori&name='+encodeURIComponent(name)},TOURISM_SPOTS:data.spots,TOURISM_RELOCATED_DETAILS:data.relocatedDetails,DataLoader:{getTourismStatus(){return 'ready';},isLoaded(){return true;},load(){return Promise.resolve();}},addEventListener(){}};
       const sandbox={window,document,URLSearchParams};
       execute('js/tourism-type.js',sandbox); execute('js/tourism-core.js',sandbox); execute('js/tourism-shop.js',sandbox);
       assert.match(article.innerHTML,/article-content--shop/);
-      assert.ok(article.innerHTML.includes(spot.hours_i18n[lang]),lang);
-      assert.match(article.innerHTML,/2025/);
-      assert.doesNotMatch(article.innerHTML,/id="tourismMap"|雷門1-13-10|10:30|12,000/);
-      assert.equal(window.TourismDetailCore.state.currentStationKey,null);
-      assert.equal(window.TourismDetailCore.computeDistance(spot,'Nippori').stationName,'');
+      assert.ok(article.innerHTML.includes(spot.name_i18n[lang]),lang);
+      assert.ok(article.innerHTML.includes(spot.verifiedStationAccess.text_i18n[lang]),lang);
+      assert.match(article.innerHTML,/11:00/);
+      assert.match(article.innerHTML,/神楽坂6丁目26-6/);
+      assert.doesNotMatch(article.innerHTML,/dp-shop-status|雷門1-13-10|10:30|12,000/);
+      assert.equal(window.TourismDetailCore.state.currentStationKey,'Kagurazaka');
     }
   }
 });

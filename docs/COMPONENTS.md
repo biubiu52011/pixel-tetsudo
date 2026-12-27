@@ -137,7 +137,7 @@ E233-6000 代表图，不延长历史 PNG 精确授权；TrainVehicle 与 trains
 canonical 内容作者负责直接提供完整事实正文，图片只用站内图库。既有身份有依据的图片不因来源或许可记录待核自动撤引用；确有使用限制、错图、身份不明或损坏时继续隔离，待核记录不得伪装为授权。保留必要作者/许可及地图版权署名、
 站内链接、地图和当前车站机制。新增或修改观光资料时检查 canonical 正文与实际详情渲染，
 覆盖 URL、HTML/Markdown 外链和外部媒体路径负例；内部来源证据仍保留。
-旧链接兼容池 `relocatedDetails` 同时支持已核闭店的历史详情（`reported_closed`）；与现役 `spots` 分离，不显示历史地址、地图、车站交通、价格和旧店图片。
+旧链接兼容池 `relocatedDetails` 同时支持已核闭店的历史详情（`reported_closed`）；与现役 `spots` 分离，不显示历史地址、地图、车站交通、价格和旧店图片。用户指定现店替代旧店时只保留唯一现役记录，`legacyDetailNames` 和经审核的 `legacyStationRedirects` 兼容旧地址参数；`verifiedStationAccess` 仅在无已核验出口坐标且来源站匹配时使用官方指引。
 
 `tourism-shop.js` 的迁址/闭店警告仅展示文字；`tourism-event.js` 的历届影像只展示标题，不加载外部播放器；
 `TourismDetailCore.galleryAttribution` 隔离普通图片来源地址与必要的版权署名/许可信息。
