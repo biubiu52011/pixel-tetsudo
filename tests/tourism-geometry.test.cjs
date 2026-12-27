@@ -488,3 +488,30 @@ test('合羽桥道具街使用菊屋桥至金龙小学前的有据连续道路�
     assert.ok(calls.some(c=>engine==='leaflet'?c[0]==='geo'&&c[1]==='LineString':c[0]==='layer'&&c[1].id==='detail-line'));
   }
 });
+
+test('仲见世商店街只使用连续有据的南北参道线形、两地图引擎显示全街',()=>{
+  const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+  const data=JSON.parse(read('data/core/tourism_data.json'));
+  const audit=JSON.parse(read('data/audits/tourism-asakusa-temple-shrine-nakamise-20261228.json'));
+  const n=data.spots.find(s=>s.name==='仲見世商店街');
+  const e=audit.coordinateEvidence[n.name];
+  assert.deepEqual(n.geometry,audit.after[1].geometry);
+  assert.equal(n.geometrySource.license,'ODbL-1.0');
+  const l=n.geometry.coordinates;
+  assert.equal(l.length,e.arcs.length+1);
+  assert.ok(l.every((p,i)=>p.length===2&&p.every(Number.isFinite)&&(i===0||p[1]>l[i-1][1])));
+  assert.deepEqual(l[0],[139.7963792,35.7111892]);
+  assert.deepEqual(l.at(-1),[139.796649,35.7138525]);
+  assert.deepEqual(n.coord,l[e.midpointIndex].slice().reverse());
+  const m=l.slice(1).reduce((a,p,i)=>a+Math.hypot((p[0]-l[i][0])*90300,(p[1]-l[i][1])*111000),0);
+  assert.equal(Math.round(m),e.mappedLengthM);
+  const box={window:{t:k=>k}};vm.runInNewContext(source,box);
+  const ctx=box.window.TourismDetailCore.buildContext(n,'Nippori');
+  const g=ctx.mapGeometry;assert.equal(g.type,'LineString');assert.equal(g.points.length,l.length);
+  for(const engine of ['leaflet','maplibre']){
+    const calls=run(engine,g);
+    assert.ok(calls.some(c=>c[0]==='bounds'));
+    assert.equal(calls.filter(c=>c[0]==='center').length,0);
+    assert.ok(calls.some(c=>engine==='leaflet'?c[0]==='geo'&&c[1]==='LineString':c[0]==='layer'&&c[1].id==='detail-line'));
+  }
+});

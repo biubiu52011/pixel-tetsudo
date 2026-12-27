@@ -1,0 +1,806 @@
+{
+  "date": "2026-12-28",
+  "base": "0f1098bf928dbc84f89772ddc7885bdb68139f90",
+  "before": [
+    {
+      "name": "浅草（浅草寺・仲見世通り）",
+      "coord": [
+        35.7134032,
+        139.7955265
+      ],
+      "dist": "29 min walk",
+      "desc": "雷門・仲見世通り・浅草寺・浅草神社が集まる東京を代表する観光地。歴史情緒とスカイツリーの眺望が楽しめる。",
+      "tags": [
+        "all",
+        "shrine",
+        "history",
+        "landmark",
+        "shopping"
+      ],
+      "image": "../images/観光地/浅草（浅草寺・仲見世通り）.jpg",
+      "bestTime": "午前中（人出が少なめ）",
+      "hours": "浅草寺 6:00～17:00（季節により変動）／仲見世は店舗により異なる",
+      "fee": "参拝無料",
+      "tips": [
+        "雷門から仲見世通りを散策",
+        "人力車も体験できる",
+        "浅草文化観光センターの展望も"
+      ],
+      "name_i18n": {
+        "ja": "浅草（浅草寺・仲見世通り）",
+        "zh": "浅草（浅草寺・仲见世通）",
+        "en": "Asakusa（Senso-ji & Nakamise-dori）",
+        "ko": "아사쿠사（센소지·나카미세도리）"
+      },
+      "desc_i18n": {
+        "ja": "雷門・仲見世通り・浅草寺・浅草神社が集まる東京を代表する観光地。歴史情緒とスカイツリーの眺望が楽しめる。",
+        "zh": "汇集雷门、仲见世通、浅草寺、浅草神社的东京代表性观光地。可感受历史风情，眺望晴空塔。",
+        "en": "One of Tokyo's most iconic sightseeing areas, home to Kaminarimon, Nakamise-dori, Senso-ji and Asakusa Shrine. Historic atmosphere with views of Tokyo Skytree.",
+        "ko": "카미나리몬, 나카미세도리, 센소지, 아사쿠사 신사가 모여 있는 도쿄 대표 관광지예요. 역사적 정취와 도쿄 스카이트리의 전망을 즐길 수 있어요."
+      },
+      "hours_i18n": {
+        "ja": "浅草寺 6:00～17:00（季節により変動）／仲見世は店舗により異なる",
+        "zh": "浅草寺 6:00～17:00（随季节变动）／仲见世通各店略有不同",
+        "en": "Senso-ji 6:00～17:00（varies by season）／Nakamise varies by shop",
+        "ko": "센소지 6:00～17:00（계절별 변동）／나카미세는 매장별 상이"
+      },
+      "fee_i18n": {
+        "ja": "参拝無料",
+        "zh": "免费参拜",
+        "en": "Free worship",
+        "ko": "참배 무료"
+      },
+      "bestTime_i18n": {
+        "ja": "午前中（人出が少なめ）",
+        "zh": "上午（人流较少）",
+        "en": "Morning（fewer crowds）",
+        "ko": "오전（사람이 적은 편）"
+      },
+      "tips_i18n": {
+        "ja": [
+          "雷門から仲見世通りを散策",
+          "人力車も体験できる",
+          "浅草文化観光センターの展望も"
+        ],
+        "zh": [
+          "从雷门漫步仲见世通",
+          "可体验人力车",
+          "浅草文化观光中心可眺望全景"
+        ],
+        "en": [
+          "Stroll Nakamise-dori from Kaminarimon",
+          "Try a rickshaw ride",
+          "Views from the Asakusa Culture Tourist Information Center"
+        ],
+        "ko": [
+          "카미나리몬에서 나카미세도리 산책",
+          "인력거 체험 가능",
+          "아사쿠사 문화관광센터 전망도 추천"
+        ]
+      },
+      "address": "東京都台東区浅草2-3-1",
+      "tourismType": "spot"
+    },
+    {
+      "name": "浅草神社",
+      "coord": [
+        35.7148087,
+        139.7974977
+      ],
+      "dist": "27 min walk",
+      "desc": "浅草寺境内に鎮座し「三社権現」とも呼ばれる神社。国の重要文化財に指定された社殿が美しい。",
+      "tags": [
+        "all",
+        "history",
+        "shrine"
+      ],
+      "image": "../images/観光地/浅草神社.jpg",
+      "bestTime": "午前中",
+      "hours": "6:00～17:00\n授与所は変動",
+      "fee": "無料",
+      "tips": [
+        "浅草寺本堂の右隣",
+        "三社祭は5月中旬",
+        "社殿は重要文化財"
+      ],
+      "name_i18n": {
+        "ja": "浅草神社",
+        "zh": "浅草神社",
+        "en": "Asakusa Shrine",
+        "ko": "아사쿠사 신사"
+      },
+      "desc_i18n": {
+        "ja": "浅草寺境内に鎮座し「三社権現」とも呼ばれる神社。国の重要文化財に指定された社殿が美しい。",
+        "zh": "坐落于浅草寺境内的神社，又称\"三社权现\"。被指定为国家重要文化财的社殿十分精美。",
+        "en": "A shrine within the Senso-ji grounds, also known as \"Sanja Gongen\". Its main hall, designated an Important Cultural Property, is a beauty.",
+        "ko": "센소지 경내에 자리한 신사로 '산자 곤겐'이라고도 불려요. 국가 중요문화재로 지정된 신전이 아름다워요."
+      },
+      "hours_i18n": {
+        "ja": "6:00～17:00\n授与所は変動",
+        "zh": "6:00～17:00\n授予所时间有变动",
+        "en": "6:00～17:00\namulet office varies",
+        "ko": "6:00～17:00\n수여소 변동"
+      },
+      "fee_i18n": {
+        "ja": "無料",
+        "zh": "免费",
+        "en": "Free",
+        "ko": "무료"
+      },
+      "bestTime_i18n": {
+        "ja": "午前中",
+        "zh": "上午",
+        "en": "Morning",
+        "ko": "오전"
+      },
+      "tips_i18n": {
+        "ja": [
+          "浅草寺本堂の右隣",
+          "三社祭は5月中旬",
+          "社殿は重要文化財"
+        ],
+        "zh": [
+          "位于浅草寺本堂右侧",
+          "三社祭在5月中旬",
+          "社殿为国家重要文化财"
+        ],
+        "en": [
+          "Right next to Senso-ji main hall",
+          "Sanja Matsuri in mid-May",
+          "Main hall is an Important Cultural Property"
+        ],
+        "ko": [
+          "센소지 본당 오른쪽",
+          "산자 마츠리는 5월 중순",
+          "신전은 중요문화재"
+        ]
+      },
+      "address": "東京都台東区浅草2-3-1"
+    }
+  ],
+  "after": [
+    {
+      "name": "浅草寺",
+      "coord": [
+        35.714765,
+        139.796655
+      ],
+      "dist": "東武・東京メトロ銀座線・つくばエクスプレス 浅草駅 徒歩5分／都営浅草線 浅草駅A4出口 徒歩5分",
+      "desc": "寺伝によれば628年、隅田川で漁をしていた兄弟が観音像を見つけ、土師中知が自宅に祀ったことに始まる。645年に観音堂が建ち、ご本尊の聖観世音菩薩は秘仏とされた。東京で長い歴史をもつ観音霊場。\n\n雷門をくぐって仲見世商店街を進むと宝蔵門、本堂へ至る。本堂の西南には五重塔が立つ。東側に隣接する浅草神社とは歴史的に深い縁があるが、別の神社である。",
+      "tags": [
+        "all",
+        "shrine",
+        "history",
+        "landmark"
+      ],
+      "image": "../images/観光地/浅草寺.jpg",
+      "hours": "本堂 4～9月 6:00～17:00／10～3月 6:30～17:00",
+      "fee": "参拝無料",
+      "tips": [
+        "開堂時間は本堂のもの。その他の諸堂の開堂時間は異なるため別途確認する。",
+        "浅草寺は仏教寺院。隣接の浅草神社とは参拝作法が異なる。"
+      ],
+      "name_i18n": {
+        "ja": "浅草寺",
+        "zh": "浅草寺",
+        "en": "Sensō-ji Temple",
+        "ko": "센소지"
+      },
+      "desc_i18n": {
+        "ja": "寺伝によれば628年、隅田川で漁をしていた兄弟が観音像を見つけ、土師中知が自宅に祀ったことに始まる。645年に観音堂が建ち、ご本尊の聖観世音菩薩は秘仏とされた。東京で長い歴史をもつ観音霊場。\n\n雷門をくぐって仲見世商店街を進むと宝蔵門、本堂へ至る。本堂の西南には五重塔が立つ。東側に隣接する浅草神社とは歴史的に深い縁があるが、別の神社である。",
+        "zh": "相传628年，一对渔夫兄弟在隅田川发现观音像，土师中知将其供奉于自家，成为浅草寺的起源。645年建成观音堂，本尊圣观世音菩萨为秘佛。这是一座在东京历史悠久的观音道场。\n\n穿过雷门，沿仲见世商店街步行即可抵达宝藏门和本堂。本堂西南侧有五重塔；东侧相邻的浅草神社与寺院历史渊源深厚，但属独立神社。",
+        "en": "According to temple tradition, two fishermen discovered a Kannon image in the Sumida River in 628, and Haji no Nakatomo enshrined it at home. A Kannon hall was built in 645, with the principal image kept hidden from public view. It is a historic center of Kannon worship in Tokyo.\n\nFrom Kaminarimon, walk through Nakamise Shopping Street to Hozomon and the main hall. The five-story pagoda stands southwest of the hall. Asakusa Shrine to the east is historically connected but is a separate shrine.",
+        "ko": "사찰 전승에 따르면 628년 스미다강에서 고기를 잡던 형제가 관음상을 발견하고 하지노 나카토모가 자택에 모신 것이 시작이다. 645년 관음당이 세워졌으며 본존 성관세음보살은 비불로 모셔졌다. 도쿄에서 오랜 역사를 지닌 관음 신앙의 성지다.\n\n가미나리몬에서 나카미세 상점가를 지나 호조몬과 본당에 이른다. 본당 남서쪽에는 오층탑이 있다. 동쪽의 아사쿠사 신사는 역사적으로 관련이 깊지만 별개의 신사다."
+      },
+      "hours_i18n": {
+        "ja": "本堂 4～9月 6:00～17:00／10～3月 6:30～17:00",
+        "zh": "本堂：4–9月 6:00–17:00；10–3月 6:30–17:00",
+        "en": "Main hall: Apr–Sep 6:00–17:00; Oct–Mar 6:30–17:00",
+        "ko": "본당: 4~9월 6:00~17:00 / 10~3월 6:30~17:00"
+      },
+      "fee_i18n": {
+        "ja": "参拝無料",
+        "zh": "免费参拜",
+        "en": "Free worship",
+        "ko": "참배 무료"
+      },
+      "tips_i18n": {
+        "ja": [
+          "開堂時間は本堂のもの。その他の諸堂の開堂時間は異なるため別途確認する。",
+          "浅草寺は仏教寺院。隣接の浅草神社とは参拝作法が異なる。"
+        ],
+        "zh": [
+          "所列开放时间为本堂；其他佛堂开放时间不同，需另行确认。",
+          "浅草寺是佛教寺院，与邻近浅草神社参拜礼仪不同。"
+        ],
+        "en": [
+          "Hours refer to the main hall; check separately for other halls.",
+          "Sensō-ji is a Buddhist temple; its worship etiquette differs from that of the neighboring Shinto shrine."
+        ],
+        "ko": [
+          "개당 시간은 본당 기준이며 다른 전각의 시간은 별도로 확인한다.",
+          "센소지는 불교 사찰로 인접한 아사쿠사 신사와 참배 방식이 다르다."
+        ]
+      },
+      "address": "東京都台東区浅草2-3-1",
+      "tourismType": "spot",
+      "legacyDetailNames": [
+        "浅草（浅草寺・仲見世通り）",
+        "浅草（浅草寺・仲见世通）",
+        "Asakusa（Senso-ji & Nakamise-dori）",
+        "아사쿠사（센소지·나카미세도리）"
+      ],
+      "highlights": [
+        {
+          "name": "雷門",
+          "desc": "風神・雷神を祀る総門。赤い大提灯が目印。",
+          "name_i18n": {
+            "ja": "雷門",
+            "zh": "雷门",
+            "en": "Kaminarimon Gate",
+            "ko": "가미나리몬"
+          },
+          "desc_i18n": {
+            "ja": "風神・雷神を祀る総門。赤い大提灯が目印。",
+            "zh": "供奉风神与雷神的总门，以红色大灯笼闻名。",
+            "en": "The outer gate houses the wind and thunder gods and is known for its red lantern.",
+            "ko": "풍신과 뇌신을 모신 정문으로 붉은 대형 등롱이 유명하다."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.senso-ji.jp/guide/guide01.html",
+          "image": "../images/観光地/浅草寺_雷門.jpg",
+          "imageSource": "Stephen Kelly, CC BY 2.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kaminari-mon_Gate,_Sens%C5%8D-ji_Temple,_Asakusa_(53416691191).jpg; https://creativecommons.org/licenses/by/2.0/; 2023-10-20; resized to 1200px, JPEG re-encoded, metadata stripped",
+          "includeInGallery": true
+        },
+        {
+          "name": "宝蔵門",
+          "desc": "仁王像を安置する楼門。かつては仁王門と呼ばれた。",
+          "name_i18n": {
+            "ja": "宝蔵門",
+            "zh": "宝藏门",
+            "en": "Hozomon Gate",
+            "ko": "호조몬"
+          },
+          "desc_i18n": {
+            "ja": "仁王像を安置する楼門。かつては仁王門と呼ばれた。",
+            "zh": "安置仁王像的楼门，曾称仁王门。",
+            "en": "A two-story gate housing guardian statues, formerly called Niomon.",
+            "ko": "인왕상을 모신 누문으로 옛 이름은 니오몬이다."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.senso-ji.jp/guide/guide03.html",
+          "image": "../images/観光地/浅草寺_宝蔵門.jpg",
+          "imageSource": "Stephen Kelly, CC BY 2.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Hozo-Mon_Gate_at_Sens%C5%8D-ji_Temple,_Asakusa_(53416693621).jpg; https://creativecommons.org/licenses/by/2.0/; 2023-10-20; resized to 1200px, JPEG re-encoded, metadata stripped",
+          "includeInGallery": true
+        },
+        {
+          "name": "本堂",
+          "desc": "ご本尊の聖観世音菩薩を奉安する中心のお堂。ご本尊は秘仏。",
+          "name_i18n": {
+            "ja": "本堂",
+            "zh": "本堂",
+            "en": "Main hall",
+            "ko": "본당"
+          },
+          "desc_i18n": {
+            "ja": "ご本尊の聖観世音菩薩を奉安する中心のお堂。ご本尊は秘仏。",
+            "zh": "供奉本尊圣观世音菩萨的中心佛堂，本尊不公开。",
+            "en": "The central hall enshrines the principal Kannon image, which is not publicly displayed.",
+            "ko": "본존 성관세음보살을 모시는 중심 전각이며 본존은 비불이다."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.senso-ji.jp/about/"
+        },
+        {
+          "name": "五重塔",
+          "desc": "1973年に完成した塔。最上層にはスリランカから請来した仏舎利を奉安する。",
+          "name_i18n": {
+            "ja": "五重塔",
+            "zh": "五重塔",
+            "en": "Five-story pagoda",
+            "ko": "오층탑"
+          },
+          "desc_i18n": {
+            "ja": "1973年に完成した塔。最上層にはスリランカから請来した仏舎利を奉安する。",
+            "zh": "现塔于1973年建成，顶层供奉从斯里兰卡迎来的佛舍利。",
+            "en": "The present pagoda was completed in 1973; its top level enshrines relics brought from Sri Lanka.",
+            "ko": "1973년 완성된 탑으로 최상층에 스리랑카에서 모셔 온 불사리를 봉안한다."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.senso-ji.jp/guide/guide06.html",
+          "image": "../images/観光地/浅草寺_五重塔.jpg",
+          "imageSource": "Immanuelle, CC BY 4.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Sensoji_Pagoda.jpg; https://creativecommons.org/licenses/by/4.0/; 2024-08-22; resized to 1200px, JPEG re-encoded, metadata stripped",
+          "includeInGallery": true
+        }
+      ],
+      "imageSource": "Akonnchiroll, CC0 1.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Sensoji_2023.jpg; https://creativecommons.org/publicdomain/zero/1.0/; 2023-11-04; resized to 1200px, JPEG re-encoded, metadata stripped"
+    },
+    {
+      "name": "仲見世商店街",
+      "coord": [
+        35.7124229,
+        139.7965069
+      ],
+      "dist": "東京メトロ銀座線・都営浅草線・東武スカイツリーライン 浅草駅 徒歩約3分／つくばエクスプレス 浅草駅 徒歩約10分",
+      "tags": [
+        "all",
+        "shopping",
+        "history",
+        "food"
+      ],
+      "tourismType": "spot",
+      "address": "東京都台東区浅草1-36-3 仲見世会館",
+      "name_i18n": {
+        "ja": "仲見世商店街",
+        "zh": "仲见世商店街",
+        "en": "Nakamise Shopping Street",
+        "ko": "나카미세 상점가"
+      },
+      "desc": "浅草寺の雷門から宝蔵門まで続く表参道の商店街。台東区の観光案内では約250mの通りに約90店が並ぶ。人形焼、雷おこし、せんべい、扇子など、浅草らしい土産物や伝統工芸品を探せる。\n\n閉店後にはシャッターの壁画「浅草大絵巻」も楽しめる。東西方向の新仲見世商店街とは別の通り。",
+      "desc_i18n": {
+        "ja": "浅草寺の雷門から宝蔵門まで続く表参道の商店街。台東区の観光案内では約250mの通りに約90店が並ぶ。人形焼、雷おこし、せんべい、扇子など、浅草らしい土産物や伝統工芸品を探せる。\n\n閉店後にはシャッターの壁画「浅草大絵巻」も楽しめる。東西方向の新仲見世商店街とは別の通り。",
+        "zh": "浅草寺雷门至宝藏门之间的表参道商店街。台东区观光指南介绍约250米的街道排列着约90家店铺，可选购人形烧、雷米花、仙贝、扇子等浅草特色伴手礼及传统工艺品。\n\n店铺关闭后还可欣赏卷帘门壁画“浅草大绘卷”。这与东西走向的新仲见世商店街是不同街道。",
+        "en": "A shopping street along the approach from Kaminarimon to Hozomon at Sensō-ji. Taito’s tourism guide describes about 90 shops along roughly 250 metres, selling ningyoyaki, rice crackers, kaminari-okoshi sweets, fans and traditional crafts.\n\nAfter closing, the painted shutters depict scenes of Asakusa. This is distinct from the east–west Shin-Nakamise shopping street.",
+        "ko": "센소지 가미나리몬에서 호조몬까지 이어지는 참배길 상점가다. 다이토구 관광 안내에 따르면 약 250m에 약 90개 점포가 늘어서 있다. 닌교야키, 가미나리오코시, 센베이, 부채 등 아사쿠사 기념품과 전통 공예품을 만날 수 있다.\n\n폐점 후 셔터에 그려진 아사쿠사 대형 그림도 감상할 수 있다. 동서로 이어지는 신나카미세 상점가와는 별개의 거리다."
+      },
+      "hours": "営業時間・定休日は店舗により異なる",
+      "hours_i18n": {
+        "ja": "営業時間・定休日は店舗により異なる",
+        "zh": "各店营业时间及休息日不同",
+        "en": "Hours and closing days vary by shop",
+        "ko": "영업시간·휴무일은 점포마다 다름"
+      },
+      "fee": "店舗ごとの価格設定による",
+      "fee_i18n": {
+        "ja": "店舗ごとの価格設定による",
+        "zh": "视各店铺定价而定",
+        "en": "Prices vary by shop",
+        "ko": "점포별 가격에 따라 다름"
+      },
+      "tips": [
+        "雷門から宝蔵門へ続く南北の参道。新仲見世通りとは区別する。",
+        "住所は仲見世会館の所在地。店舗や休業日は個別に確認する。"
+      ],
+      "tips_i18n": {
+        "ja": [
+          "雷門から宝蔵門へ続く南北の参道。新仲見世通りとは区別する。",
+          "住所は仲見世会館の所在地。店舗や休業日は個別に確認する。"
+        ],
+        "zh": [
+          "南北走向，由雷门延伸至宝藏门；区别于新仲见世通。",
+          "地址为仲见世会馆所在地；各店营业日需分别确认。"
+        ],
+        "en": [
+          "The north–south approach from Kaminarimon to Hozomon; distinct from Shin-Nakamise.",
+          "The listed address is Nakamise Kaikan; check individual shop schedules."
+        ],
+        "ko": [
+          "가미나리몬에서 호조몬까지 남북으로 이어지며 신나카미세와 구분된다.",
+          "주소는 나카미세 회관 소재지이며 개별 점포의 영업일을 확인한다."
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7963792,
+            35.7111892
+          ],
+          [
+            139.7963832,
+            35.711228
+          ],
+          [
+            139.7964109,
+            35.711498
+          ],
+          [
+            139.7964118,
+            35.7115067
+          ],
+          [
+            139.7964458,
+            35.7118324
+          ],
+          [
+            139.7964771,
+            35.7121361
+          ],
+          [
+            139.7965069,
+            35.7124229
+          ],
+          [
+            139.7965508,
+            35.7128457
+          ],
+          [
+            139.7965672,
+            35.7130313
+          ],
+          [
+            139.7965781,
+            35.7131413
+          ],
+          [
+            139.7965933,
+            35.7133055
+          ],
+          [
+            139.7966176,
+            35.7135683
+          ],
+          [
+            139.7966368,
+            35.7137424
+          ],
+          [
+            139.7966433,
+            35.7138005
+          ],
+          [
+            139.796649,
+            35.7138525
+          ]
+        ]
+      },
+      "geometrySource": {
+        "provider": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://github.com/hwcharlton/geo-data/blob/master/packs/taito/road/high.topo.json",
+        "sourceSnapshot": "https://api.github.com/repos/hwcharlton/geo-data/git/blobs/dc83cea779ee103f9ee836c70d3585122dd62339",
+        "sourceDataDate": "2026-06-12",
+        "officialReference": "https://t-navi.city.taito.lg.jp/spot/1002",
+        "scope": "Named pedestrian centerline between the gates; approximate mapped path, not legal boundary. Excludes Kaminarimon building passage, New Nakamise and temple precinct paths.",
+        "reviewStatus": "mapped-reference"
+      },
+      "image": "../images/観光地/仲見世商店街.jpg",
+      "imageSource": "Alexeyevitch, CC BY-SA 4.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Nakamise-dori_Street.jpg; https://creativecommons.org/licenses/by-sa/4.0/; 2024-04-08; resized to 1200px, JPEG re-encoded, metadata stripped; derivative CC BY-SA 4.0"
+    },
+    {
+      "name": "浅草神社",
+      "coord": [
+        35.714946,
+        139.797422
+      ],
+      "dist": "東京メトロ銀座線・都営浅草線・東武線 浅草駅 徒歩7分／つくばエクスプレス 浅草駅 徒歩10分",
+      "desc": "浅草寺本堂の東側に鎮座する浅草の総鎮守。寺の縁起に関わる檜前浜成・竹成兄弟と土師中知の三人を祀り、三社権現、三社さまとして親しまれてきた。\n\n現在の社殿は徳川家光の寄進で1649年に完成した権現造で、国の重要文化財に指定されている。毎年5月の三社祭でも知られる。",
+      "tags": [
+        "all",
+        "history",
+        "shrine"
+      ],
+      "image": "../images/観光地/浅草神社.jpg",
+      "hours": "社務時間 平日 9:00～16:00／土日祝 9:00～16:30",
+      "fee": "参拝無料",
+      "tips": [
+        "記載の時間は社務時間であり、境内の開閉時間を示すものではない。",
+        "浅草寺本堂の東側に位置する。寺院ではなく神社として参拝する。"
+      ],
+      "name_i18n": {
+        "ja": "浅草神社",
+        "zh": "浅草神社",
+        "en": "Asakusa Shrine",
+        "ko": "아사쿠사 신사"
+      },
+      "desc_i18n": {
+        "ja": "浅草寺本堂の東側に鎮座する浅草の総鎮守。寺の縁起に関わる檜前浜成・竹成兄弟と土師中知の三人を祀り、三社権現、三社さまとして親しまれてきた。\n\n現在の社殿は徳川家光の寄進で1649年に完成した権現造で、国の重要文化財に指定されている。毎年5月の三社祭でも知られる。",
+        "zh": "位于浅草寺本堂东侧，是浅草地区的总镇守神社。供奉与浅草寺起源相关的桧前浜成、竹成兄弟及土师中知三人，历来被称为三社权现、三社大人。\n\n现存社殿由德川家光捐建，于1649年落成，采用权现造建筑形式，被指定为国家重要文化财。每年5月举行的三社祭也闻名。",
+        "en": "Located east of Sensō-ji’s main hall, the tutelary Shinto shrine of Asakusa enshrines the two Hinokuma brothers and Haji no Nakatomo associated with the temple’s origins. It has long been known as Sanja Gongen or Sanja-sama.\n\nThe current Gongen-style shrine buildings were completed in 1649 through Tokugawa Iemitsu’s patronage and are designated Important Cultural Properties. The annual Sanja Matsuri in May is also well known.",
+        "ko": "센소지 본당 동쪽에 자리한 아사쿠사의 수호 신사다. 사찰의 기원과 관련된 히노쿠마 하마나리·다케나리 형제와 하지노 나카토모 세 사람을 모시며 산자 곤겐, 산자사마로 불려 왔다.\n\n현재 사전은 도쿠가와 이에미쓰의 기부로 1649년에 완성된 곤겐즈쿠리 건축물로 국가 중요문화재로 지정되었다. 매년 5월 열리는 산자마쓰리로도 유명하다."
+      },
+      "hours_i18n": {
+        "ja": "社務時間 平日 9:00～16:00／土日祝 9:00～16:30",
+        "zh": "社务时间：工作日 9:00–16:00；周末及节假日 9:00–16:30",
+        "en": "Shrine office: weekdays 9:00–16:00; weekends and holidays 9:00–16:30",
+        "ko": "사무 시간 평일 9:00~16:00 / 주말·공휴일 9:00~16:30"
+      },
+      "fee_i18n": {
+        "ja": "参拝無料",
+        "zh": "免费参拜",
+        "en": "Free worship",
+        "ko": "참배 무료"
+      },
+      "tips_i18n": {
+        "ja": [
+          "記載の時間は社務時間であり、境内の開閉時間を示すものではない。",
+          "浅草寺本堂の東側に位置する。寺院ではなく神社として参拝する。"
+        ],
+        "zh": [
+          "所列为社务时间，并非整个境内的开放时间。",
+          "位于浅草寺本堂东侧，请按神社礼仪参拜。"
+        ],
+        "en": [
+          "The listed hours are office hours, not opening hours of the entire precinct.",
+          "Located east of Sensō-ji’s main hall; follow Shinto shrine etiquette."
+        ],
+        "ko": [
+          "표기 시간은 사무 시간이며 경내 전체의 개방 시간이 아니다.",
+          "센소지 본당 동쪽에 있으며 신사 참배 예절을 따른다."
+        ]
+      },
+      "address": "東京都台東区浅草2-3-1",
+      "highlights": [
+        {
+          "name": "社殿",
+          "desc": "1649年完成。本殿・幣殿・拝殿をつなぐ権現造で国の重要文化財。",
+          "name_i18n": {
+            "ja": "社殿",
+            "zh": "社殿",
+            "en": "Shrine buildings",
+            "ko": "사전"
+          },
+          "desc_i18n": {
+            "ja": "1649年完成。本殿・幣殿・拝殿をつなぐ権現造で国の重要文化財。",
+            "zh": "1649年落成，连接本殿、币殿、拜殿的权现造建筑，为国家重要文化财。",
+            "en": "Completed in 1649, the connected sanctuary, offering hall and worship hall form an Important Cultural Property.",
+            "ko": "1649년 완성된 본전·폐전·배전을 연결하는 곤겐즈쿠리 건물로 국가 중요문화재다."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.syougai.metro.tokyo.lg.jp/bunkazai/week/asakusa/",
+          "image": "../images/観光地/浅草神社_社殿.jpg",
+          "imageSource": "Immanuelle, CC BY-SA 4.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Asakusa_Shrine.jpg; https://creativecommons.org/licenses/by-sa/4.0/; 2023-08-15; resized to 1200px, JPEG re-encoded, metadata stripped; derivative CC BY-SA 4.0",
+          "includeInGallery": true
+        },
+        {
+          "name": "被官稲荷神社",
+          "desc": "1855年に伏見稲荷から勧請された境内社。創建時の小さな社殿を覆屋で守る。",
+          "name_i18n": {
+            "ja": "被官稲荷神社",
+            "zh": "被官稻荷神社",
+            "en": "Hikan Inari Shrine",
+            "ko": "히칸 이나리 신사"
+          },
+          "desc_i18n": {
+            "ja": "1855年に伏見稲荷から勧請された境内社。創建時の小さな社殿を覆屋で守る。",
+            "zh": "1855年从伏见稻荷分灵设立的境内神社，创立时的小社殿由覆屋保护。",
+            "en": "A subsidiary shrine established in 1855 from Fushimi Inari; its original small sanctuary is protected by a shelter.",
+            "ko": "1855년 후시미 이나리에서 권청한 경내 신사로 창건 당시의 작은 사전을 덮개 건물이 보호한다."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://asakusajinja.jp/hikanjinja/"
+        },
+        {
+          "name": "三社祭",
+          "desc": "5月の第3土曜日を基点に金・土・日の3日間行われる例大祭。神輿渡御が見どころ。",
+          "name_i18n": {
+            "ja": "三社祭",
+            "zh": "三社祭",
+            "en": "Sanja Matsuri",
+            "ko": "산자마쓰리"
+          },
+          "desc_i18n": {
+            "ja": "5月の第3土曜日を基点に金・土・日の3日間行われる例大祭。神輿渡御が見どころ。",
+            "zh": "以5月第三个周六为基准，周五至周日举行的例大祭，神轿巡游是主要看点。",
+            "en": "The annual festival spans Friday–Sunday around the third Saturday of May, highlighted by portable-shrine processions.",
+            "ko": "5월 셋째 토요일을 중심으로 금~일 3일간 열리는 예대제로 미코시 행렬이 볼거리다."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://asakusajinja.jp/sanjamatsuri/about/"
+        }
+      ],
+      "imageSource": "Qian2007, CC BY-SA 4.0; Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Asakusa_Shrine_2024.jpg; https://creativecommons.org/licenses/by-sa/4.0/; 2024-02-09; resized to 1200px, JPEG re-encoded, metadata stripped; derivative CC BY-SA 4.0"
+    }
+  ],
+  "sources": [
+    "https://www.senso-ji.jp/access/",
+    "https://www.senso-ji.jp/about/",
+    "https://www.senso-ji.jp/guide/guide01.html",
+    "https://www.senso-ji.jp/guide/guide03.html",
+    "https://www.senso-ji.jp/guide/guide06.html",
+    "https://asakusajinja.jp/asakusajinja/about/",
+    "https://asakusajinja.jp/asakusajinja/map/",
+    "https://www.syougai.metro.tokyo.lg.jp/bunkazai/week/asakusa/",
+    "https://asakusajinja.jp/hikanjinja/",
+    "https://asakusajinja.jp/sanjamatsuri/about/",
+    "https://t-navi.city.taito.lg.jp/spot/1001",
+    "https://t-navi.city.taito.lg.jp/spot/1002",
+    "https://t-navi.city.taito.lg.jp/spot/1004"
+  ],
+  "coordinateEvidence": {
+    "浅草寺": {
+      "officialPin": [
+        35.714765,
+        139.796655
+      ],
+      "url": "https://maps.google.com/maps?q=35.714765,139.796655&z=17"
+    },
+    "浅草神社": {
+      "officialPin": [
+        35.714946,
+        139.797422
+      ],
+      "url": "https://maps.google.com/maps?q=35.714946,139.797422&z=17"
+    },
+    "仲見世商店街": {
+      "officialPin": [
+        35.711841,
+        139.796454
+      ],
+      "url": "https://maps.google.com/maps?q=35.711841,139.796454&z=17",
+      "representativeMidpoint": [
+        35.7124229,
+        139.7965069
+      ],
+      "midpointIndex": 6,
+      "arcs": [
+        13978,
+        13977,
+        13976,
+        13975,
+        13974,
+        13973,
+        13972,
+        13971,
+        13970,
+        13969,
+        13968,
+        13967,
+        13966,
+        13965
+      ],
+      "mappedLengthM": 297,
+      "officialApproxLengthM": 250,
+      "note": "The source guide gives an approximate shopping-street length of 250 m; named mapped segment spans about 297 m, displayed as path rather than legal or store boundary."
+    }
+  },
+  "photos": [
+    {
+      "owner": "浅草寺",
+      "name": "浅草寺",
+      "path": "images/観光地/浅草寺.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sensoji_2023.jpg",
+      "author": "Akonnchiroll",
+      "date": "2023-11-04",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalSha256": "7aa2c6d1e29f6d7978743df71ca32f18b63ca7b9a8095d0b3730e886eea825f2",
+      "sha256": "bd3a3b889bbd983b7ccd72e99eac0e091d6efded7e863e9fb9dac5b51057c657",
+      "originalDimensions": [
+        3466,
+        2476
+      ],
+      "dimensions": [
+        1200,
+        857
+      ]
+    },
+    {
+      "owner": "仲見世商店街",
+      "name": "仲見世商店街",
+      "path": "images/観光地/仲見世商店街.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Nakamise-dori_Street.jpg",
+      "author": "Alexeyevitch",
+      "date": "2024-04-08",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "originalSha256": "9cc33dd966be0060e7e1d0b2f2c050fa2a2ccd0c9ba7f4b0ca68b31cf98e2a5f",
+      "sha256": "0f6fb13437319266826dbc08d87d3a64d5475141de52d58cc2af7678e3772423",
+      "originalDimensions": [
+        3000,
+        4000
+      ],
+      "dimensions": [
+        900,
+        1200
+      ]
+    },
+    {
+      "owner": "浅草神社",
+      "name": "浅草神社",
+      "path": "images/観光地/浅草神社.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Asakusa_Shrine_2024.jpg",
+      "author": "Qian2007",
+      "date": "2024-02-09",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "originalSha256": "b4db3ebdfdfc3f424fef15545c896c981357e0f3c473d7ff1c03dc5dedc0d897",
+      "sha256": "b3b80166e6332b9c2c1e5a0532c43a79b9c8f3bef1e2d96562203bcc2ebf7b83",
+      "originalDimensions": [
+        4032,
+        3024
+      ],
+      "dimensions": [
+        1200,
+        900
+      ]
+    },
+    {
+      "owner": "浅草寺",
+      "name": "雷門",
+      "path": "images/観光地/浅草寺_雷門.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Kaminari-mon_Gate,_Sens%C5%8D-ji_Temple,_Asakusa_(53416691191).jpg",
+      "author": "Stephen Kelly",
+      "date": "2023-10-20",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "originalSha256": "8fc250b07503dc217b1238cd88609df31ecddd944a15a1108e266aff9772ce39",
+      "sha256": "b296a8826c16bd1c6e7d815a3fdb155477fbe5b43c1adf5fcf199462689aba15",
+      "originalDimensions": [
+        4032,
+        3024
+      ],
+      "dimensions": [
+        1200,
+        900
+      ]
+    },
+    {
+      "owner": "浅草寺",
+      "name": "宝蔵門",
+      "path": "images/観光地/浅草寺_宝蔵門.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Hozo-Mon_Gate_at_Sens%C5%8D-ji_Temple,_Asakusa_(53416693621).jpg",
+      "author": "Stephen Kelly",
+      "date": "2023-10-20",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "originalSha256": "6913a3481dedc8c68092e2dc2807c67c3cc9e15825481c611d1e94323ddfe685",
+      "sha256": "0c82969f7c7f34e79f77a6d505cb65231f9cff1c2e15026be9d3327194a6155c",
+      "originalDimensions": [
+        3755,
+        2816
+      ],
+      "dimensions": [
+        1200,
+        900
+      ]
+    },
+    {
+      "owner": "浅草寺",
+      "name": "五重塔",
+      "path": "images/観光地/浅草寺_五重塔.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sensoji_Pagoda.jpg",
+      "author": "Immanuelle",
+      "date": "2024-08-22",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "originalSha256": "4003c522b53a40332dbfaad6f1d283a33c3a9899322aff180f63b15dca223fe4",
+      "sha256": "147edb85df108eaada47be6a6672b2de44517b2e881ff1640bbb191c97e5e194",
+      "originalDimensions": [
+        4032,
+        3024
+      ],
+      "dimensions": [
+        900,
+        1200
+      ]
+    },
+    {
+      "owner": "浅草神社",
+      "name": "社殿",
+      "path": "images/観光地/浅草神社_社殿.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Asakusa_Shrine.jpg",
+      "author": "Immanuelle",
+      "date": "2023-08-15",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "originalSha256": "07a8cdfc5c4e8e2f310d21642860a5eb97466bab1b20ead10b879fba71b25357",
+      "sha256": "bcb638b56ebfb158473bfd9d68eb49a4612d48a8ed567f5437a0f3c97d875f9f",
+      "originalDimensions": [
+        4032,
+        3024
+      ],
+      "dimensions": [
+        1200,
+        900
+      ]
+    }
+  ],
+  "retiredPhotos": [
+    {
+      "name": "浅草（浅草寺・仲見世通り）",
+      "oldPath": "images/観光地/浅草（浅草寺・仲見世通り）.jpg",
+      "archivedPath": "docs/audits/retired-tourism/asakusa-20261228/old/浅草（浅草寺・仲見世通り）.jpg",
+      "sha256": "193ae6c5f996306fb7b460cb6e4ec1e8b7118e8a6bdccdda89950b1ee9bbade1",
+      "note": "Retired cover; source and rights not established. Shrine image has inconsistent architectural appearance; do not publish."
+    },
+    {
+      "name": "浅草神社",
+      "oldPath": "images/観光地/浅草神社.jpg",
+      "archivedPath": "docs/audits/retired-tourism/asakusa-20261228/old/浅草神社.jpg",
+      "sha256": "6fc6ab91d4aecbad38e2bab7a5f58cf1755113e5a455e8a3dee08d3ca4681cf1",
+      "note": "Retired cover; source and rights not established. Shrine image has inconsistent architectural appearance; do not publish."
+    }
+  ],
+  "identity": "Old combined name and four translations resolve to Sensō-ji; Nakamise is a distinct shopping-street spot consistent with Kappabashi; shrine remains separate. Current station selection unchanged."
+}

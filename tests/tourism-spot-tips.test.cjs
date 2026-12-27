@@ -589,6 +589,9 @@ test('独立商店街13条四语料金统一及特殊收费提示保留',()=>{
   const fee={ja:'店舗ごとの価格設定による',zh:'视各店铺定价而定',en:'Prices vary by shop',ko:'점포별 가격에 따라 다름'};
   assert.deepEqual(audit.policy,fee);
   assert.deepEqual(audit.changes.map(x=>x.name).sort(),expected.sort());
+  const asakusa=JSON.parse(read('data/audits/tourism-asakusa-temple-shrine-nakamise-20261228.json'));
+  const added=asakusa.after.find(s=>s.name==='仲見世商店街');
+  expected.push(added.name);
   assert.ok(data.spots.filter(s=>/商店街/.test(s.name)).every(s=>expected.includes(s.name)));
   for(const name of expected){
     const spot=data.spots.find(s=>s.name===name);
@@ -920,6 +923,50 @@ test('文京市民中心：主体唯一、展望厅内部看点、两张真实�
       assert.equal(credit.license,evidence.license);
       assert.equal(credit.sourceUrl,evidence.sourcePage);
       assert.equal(credit.licenseUrl,evidence.licenseUrl);
+    }
+  }
+});
+
+test('浅草寺・仲见世・浅草神社独立景点：四语、官方点位、图库与开放范围',()=>{
+  const audit=JSON.parse(read('data/audits/tourism-asakusa-temple-shrine-nakamise-20261228.json'));
+  const records=JSON.parse(read('data/core/tourism_data.json')).spots;
+  const [t,n,s]=audit.after;
+  for(const spot of audit.after)assert.deepEqual(records.find(x=>x.name===spot.name),spot);
+  assert.ok(!records.some(x=>x.name===audit.before[0].name));
+  assert.ok(t.legacyDetailNames.includes(audit.before[0].name));
+  assert.equal(t.hours,'本堂 4～9月 6:00～17:00／10～3月 6:30～17:00');
+  assert.equal(s.hours,'社務時間 平日 9:00～16:00／土日祝 9:00～16:30');
+  assert.equal(n.hours,'営業時間・定休日は店舗により異なる');
+  assert.deepEqual(t.coord,audit.coordinateEvidence[t.name].officialPin);
+  assert.deepEqual(s.coord,audit.coordinateEvidence[s.name].officialPin);
+  assert.deepEqual(n.coord,audit.coordinateEvidence[n.name].representativeMidpoint);
+  assert.equal(new Set(audit.photos.map(p=>p.sha256)).size,7);
+  const files=require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  const sha=p=>require('node:crypto').createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'..',p))).digest('hex');
+  for(const p of audit.photos){assert.equal(sha(p.path),p.sha256);assert.ok(files.has(p.path));}
+  for(const p of audit.retiredPhotos){assert.equal(sha(p.archivedPath),p.sha256);assert.ok(!files.has(p.archivedPath));}
+  for(const l of ['ja','zh','en','ko']){
+    const {C,render}=setup(l);
+    for(const spot of audit.after){
+      assert.equal(C.getSpotType(spot),'spot');
+      const html=render(spot);
+      assert.ok(html.includes(C.escapeHtml(spot.hours_i18n[l])));
+      assert.ok(html.includes(C.escapeHtml(spot.fee_i18n[l])));
+      const guide=C.buildGuideHtml(spot);
+      assert.doesNotMatch(guide,/<img\b|https?:\/\//);
+      for(const h of spot.highlights||[])assert.ok(guide.includes(C.escapeHtml(h.name_i18n[l])));
+      const ctx=C.buildContext(spot,'Nippori');
+      assert.deepEqual([ctx.mapLat,ctx.mapLng],spot.coord);
+      const gallery=C.galleryItemsForSpot(spot);
+      const photos=audit.photos.filter(p=>p.owner===spot.name);
+      assert.equal(gallery.length,photos.length);
+      for(const p of photos){
+        const item=gallery.find(i=>i.src==='../'+p.path);
+        assert.ok(item,p.path);
+        const credit=C.menuPhotoCredit(item.source);
+        assert.equal(credit.author,p.author);assert.equal(credit.license,p.license);
+        assert.equal(credit.sourceUrl,p.sourcePage);assert.equal(credit.licenseUrl,p.licenseUrl);
+      }
     }
   }
 });

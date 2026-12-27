@@ -314,6 +314,8 @@ train-runs 内部模块（无独立服务、无生产授权）：`supabase/funct
 
 同日用户明确授权的三张区官方实拍通过 `data/audits/tourism-matsuzaki-daihodo-image-intake-20261222.json` 的 `governmentImageIntake.activeMappings` 单独校验：新版指南第11 PDF页（印刷19页）工房作业图精确提取图像对象1145并转RGB JPEG，浩繁作品缩至1200px、啓三郎作品原字节保留；不混用封面，不表示体验参加者或当前库存。
 
+浅草专项 `data/audits/tourism-asakusa-temple-shrine-nakamise-20261228.json` 将旧混合景点主体改为浅草寺、通过显式历史详情名兼容旧链接；仲见世商店街独立遵守商店街费用及线形地图契约，浅草神社保留独立身份。七张开放许可实拍分别归主图与图集看点；指南仍仅文字，Nippori 来源站逻辑不改变。
+
 文京市民中心主体调整：`data/audits/tourism-bunkyo-civic-center-parent-20261227.json` 将展望厅归入建筑主体、具体开放时间与费用归入看点，旧详情名显式兼容且拒绝歧义。外观与展望厅照片分别为封面和审核图集项；指南仍为纯文字，不改地图坐标、站点来源或其他图集。
 
 文京展望厅专项 `data/audits/tourism-bunkyo-civic-center-review-20261227.json` 采用区官方地图库设施点、2026-11-30重新开放及现行年休；历史12月20日临时闭馆归档。区推荐后乐园及春日出口在四语指南展示，不改变URL来源站判断；2026-12-01 CC BY 4.0 室内实拍替换旧夕景，原件非发布归档。

@@ -278,6 +278,14 @@ test('tourism details require the current name or ID and the correct page type',
     assert.deepEqual(boot('event',q,data.spots).renders,[]);
   }
   assert.deepEqual(boot('spot','?name='+encodeURIComponent(civic.legacyDetailNames[0]),[civic,{name:civic.legacyDetailNames[0],tourismType:'spot'}]).renders,[]);
+  const temple=find('浅草寺');
+  for (const name of temple.legacyDetailNames) {
+    const q='?station=Nippori&name='+encodeURIComponent(name);
+    assert.deepEqual(boot('spot',q,data.spots).renders,[temple.name]);
+    assert.deepEqual(boot('shop',q,data.spots).renders,[]);
+    assert.deepEqual(boot('event',q,data.spots).renders,[]);
+  }
+  assert.deepEqual(boot('spot','?name='+encodeURIComponent(temple.legacyDetailNames[0]),[temple,{name:temple.legacyDetailNames[0],tourismType:'spot'}]).renders,[]);
   assert.deepEqual(boot('shop','?id=s&name=Place',records).renders,['Shop']);
   assert.match(boot('spot','?id=s&name=Place',records).html,/td-error-msg/);
   assert.deepEqual(boot('spot','?name=Place',records).renders,['Place']);
@@ -774,14 +782,8 @@ test('商业街、寺院和观光设施的语义标签修复且页面类型不�
     "spot"
   ],
   [
-    "浅草（浅草寺・仲見世通り）",
-    [
-      "all",
-      "shrine",
-      "history",
-      "landmark",
-      "shopping"
-    ],
+    "浅草寺",
+    ["all","shrine","history","landmark"],
     "spot"
   ]
 ];
