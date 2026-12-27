@@ -241,6 +241,41 @@ TrainPositionEstimator 标记计划运行/停站与计算时刻，TrainsRender �
 根据变更所有者和全部受影响消费者选择额外测试。本地检查不能证明当前 Supabase、
 Edge、Pages、浏览器或设备状态。
 
+## 7.1 后台脚本、运维入口与写入边界
+
+这里按职责分组，**不是**第二套命令调度器。保留原 CLI 路径（历史审计、自动化和维护命令仍引用它们），新增公共实现才放入 `scripts/lib/`。各组的输入、产物及权限不可混用。
+
+| 职责 | 当前脚本所有者 | 执行方式与产物 |
+| --- | --- | --- |
+| Canonical 生成 | `data/core/generate-all.js`、`data/core/gen-file-data.js`、`data/core/gen-config-bundle.js`、`data/core/generated-text.js`；独立站台生成 `data/core/generate-platform-data.js` | 本地生成或 `--check`；不访问生产数据库 |
+| 页面资源与构建 | `scripts/sync-page-scripts.cjs`、`scripts/page-scripts.json`、`scripts/build-pages-site.cjs` | 页面清单、指纹与不含后台源代码的 Pages artifact |
+| CI 回归与视觉检查 | `scripts/ci-test-registry.cjs`、`scripts/ci-regression-suites.json`、`scripts/ci-test-legacy.json`、`scripts/audit-static-annotations-browser.cjs` | 发布门禁；`tests/`、`tools/*.test.cjs` 由现有注册器统一归属 |
+| 运行情报 | `tools/refresh-runinfo-web.cjs` | 定时官方网页文本→快照；来源判定复用 RunInfoEvaluator，采集失败保留旧时间戳 |
+| GTFS 只读来源检查 | `scripts/audit-gtfs-route.py`、`scripts/probe-toei-gtfs.py`、`scripts/review-toei-asakusa-gtfs.py` | ZIP/路线/来源身份与日历审计；输出 JSON，不自动导入 |
+| TokyoGTFS 隔离暂存 | `scripts/prepare_tokyo_gtfs_stage.py`、`scripts/import_tokyo_gtfs_oidc.py` | 前者生成 gzipped COPY SQL/审计 JSON；后者固定 SHA/计数、OIDC 分批传输；只写隔离暂存，不升级运营数据 |
+| GTFS 公共库 | `scripts/lib/gtfs_source.py`、`scripts/lib/tokyo_gtfs.py` | ZIP/CSV 流式读取、唯一候选范围、字段投影、全量计数预检；无网络/凭证/SQL 执行能力 |
+| JR Central 授权计划准备 | `scripts/prepare-jr-central-sql-plan.cjs`、`scripts/build-jr-central-full-roster-sql.cjs` | 前者负责授权 CSV 解析，后者复用并验证完整 roster、生成可审查 SQL；不会自行执行 SQL |
+| API 合约与漂移 | `tools/audit-production-api-contract.cjs`、`tools/audit-api-network-coverage.cjs`、`tools/audit-edge-deployment-drift.cjs`、`tools/audit-edge-train-runs-runtime.cjs` | 只读响应审计、生产元数据漂移及运行时对照；网络批次复用公共 HTTP 合约，不增加调用频率 |
+| 外部来源探测 | `tools/audit-metro-timetable-revision.cjs`、`tools/audit-tobu-odpt-number-bands.cjs`、`tools/audit-toei-odpt-live.cjs`、`tools/audit-twr-odpt-train-timetable.cjs`、`tools/probe-saikyo-live-source.cjs` | 来源/版本/实际观测审计；不将观测自动提升为 canonical 事实 |
+| PNG 派生审计 | `tools/build-train-number-png-catalog.cjs`、`tools/build-png-to-train-number-index.cjs`、`tools/build-current-service-png-number-map.cjs`、`tools/build-jr-east-png-folder-number-map.cjs` | 2611 版本锁定的证据目录、反向索引及来源范围；相互依赖但输出语义不同，不为删文件强行合并 |
+| 数据/图库审计 | `tools/audit-train-number-png-runtime.cjs`、`tools/gallery-integrity-audit.cjs`、`tools/railway-metadata-audit.cjs` | 现役数据、图片及运行时契约检查 |
+| 历史月度专项命令 | `scripts/test-koumi-i18n.cjs`、`scripts/test-yamagata-2611.cjs`、`scripts/test-yonezawa-2611.cjs` | 人工专项复查；保留原命令，不能替代现有 CI 同类回归 |
+
+后台调度入口仍为七个工作流：`.github/workflows/ci.yml`、`.github/workflows/cd-pages.yml`、
+`.github/workflows/audit-api.yml`、`.github/workflows/audit-external-rail.yml`、
+`.github/workflows/audit-toei-gtfs-intake.yml`、`.github/workflows/tokyo-gtfs-sync.yml`、
+`.github/workflows/runinfo-snapshot.yml`；触发与权限见 [CI/CD 说明](../.github/CI-CD.md)。
+
+Supabase 服务器边界（仅源码索引，不代表已部署）：`supabase/functions/odpt-proxy/index.ts`（受限 ODPT 代理）、
+`supabase/functions/train-runs/index.ts`（计划时刻表读取及证据规则）、
+`supabase/functions/timetable-ingest/index.ts`（受控计划导入）、
+`supabase/functions/tokyo-gtfs-sync/index.ts`（OIDC 隔离暂存）。
+`supabase/migrations/` 是不可改写历史；`supabase/queries/` 同时有只读审计和资料变更 SQL，不能默认批量执行。
+尤其 train-runs 的大型实现和外部审计工作流内联脚本仍须单独按功能重构、验证；本次未改写服务器或工作流权限。
+
+后台回归入口：`node --test tests/backend-gtfs.test.cjs tests/backend-script-ownership.test.cjs tests/api-network-coverage-contract.test.cjs`。
+不需要生产凭证；用合成 ZIP、模拟 OIDC sender 和 HTTP 结果校验。新增后台入口时同步本表，而不是再创建独立运行链。
+
 ## 8. 已知结构债
 
 当前公共门面仍是权威入口，但以下实现体积较大且变更频繁：`train-vehicle.js`、

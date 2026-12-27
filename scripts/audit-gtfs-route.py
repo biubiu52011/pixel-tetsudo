@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Read-only, offline GTFS route audit. No production writes or service inference."""
 import argparse
-import csv
 import datetime as dt
 import hashlib
 import io
@@ -9,15 +8,10 @@ import json
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
+from lib.gtfs_source import rows
 
 def table(z, name, required=True):
-    files = [n for n in z.namelist() if n.rsplit('/', 1)[-1] == name]
-    if not files and not required:
-        return []
-    if len(files) != 1:
-        raise ValueError("missing or ambiguous " + name)
-    with z.open(files[0]) as f:
-        return list(csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig", newline="")))
+    return list(rows(z, name, required=required, allow_nested=True))
 
 def date(s):
     return dt.datetime.strptime(s, "%Y%m%d").date()

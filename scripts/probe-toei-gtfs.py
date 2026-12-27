@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Inspect an official GTFS archive; never writes production data."""
-import csv
 import hashlib
 import io
 import json
@@ -8,6 +7,7 @@ import sys
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
+from lib.gtfs_source import rows as read_rows
 
 def inspect(path):
     raw = Path(path).read_bytes()
@@ -17,13 +17,7 @@ def inspect(path):
         if sum(f.file_size for f in z.infolist())>262_144_000:
             raise ValueError("expanded archive exceeds limit")
         def rows(name, required=True):
-            matches=[x for x in z.infolist() if x.filename.rsplit("/",1)[-1]==name]
-            if not matches and not required:
-                return []
-            if len(matches)!=1:
-                raise ValueError("missing or duplicate "+name)
-            with z.open(matches[0]) as f:
-                return list(csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig", newline="")))
+            return list(read_rows(z, name, required=required, allow_nested=True))
         routes=rows("routes.txt")
         trips=rows("trips.txt")
         stops=rows("stops.txt")

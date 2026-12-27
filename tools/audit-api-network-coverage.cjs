@@ -2,10 +2,9 @@
 // Bounded read-only production coverage audit. No upstream ODPT request,
 // no import, no credentials, no raw timetable data in logs.
 const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
-const {checkRun}=require('./audit-production-api-contract.cjs');
+const {checkRun,request}=require('./audit-production-api-contract.cjs');
 const root=path.resolve(__dirname,'..');
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'data/audits/api-network-registry-20261213.json'),'utf8'));
-const endpoint='https://pnupwfmgbtxqhpzsrhfn.supabase.co/functions/v1/train-runs';
 function selectBatch(input,n){
  assert.ok(Number.isSafeInteger(input.batchSize)&&input.batchSize>=1&&input.batchSize<=12);
  assert.ok(Array.isArray(input.lines)&&input.lines.length>0);
@@ -32,11 +31,8 @@ async function audit(batch,date,fetcher=fetch,delay=ms=>new Promise(resolve=>set
  const lines=selectBatch(manifest,batch),results=[];
  for(const line of lines){
   try{
-   const url=new URL(endpoint);
-   url.searchParams.set('line_id',line.id);url.searchParams.set('service_date',date);
-   const r=await fetcher(url,{redirect:'error',signal:AbortSignal.timeout(45000)});
-   assert.match(r.headers.get('content-type')||'',/application\/json/i);
-   results.push(summarize({status:r.status,body:await r.json()},line,date));
+   const response=await request(fetcher,'train-runs',{line_id:line.id,service_date:date},null,45000);
+   results.push(summarize(response,line,date));
   }catch(e){results.push({id:line.id,ok:false,error:e instanceof assert.AssertionError?'CONTRACT_MISMATCH':'REQUEST_OR_PARSE_FAILED'});}
   if(line!==lines.at(-1))await delay(1000);
  }

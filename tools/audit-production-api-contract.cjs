@@ -4,10 +4,10 @@ const assert=require('node:assert/strict');
 const BASE='https://pnupwfmgbtxqhpzsrhfn.supabase.co/functions/v1/';
 const ORIGIN='https://biubiu52011.github.io';
 const DATE='2026-11-16';
-async function request(fetcher,slug,params={},origin){
+async function request(fetcher,slug,params={},origin,timeoutMs=30000){
  const url=new URL(slug,BASE);
  for(const [k,v] of Object.entries(params))url.searchParams.set(k,v);
- const response=await fetcher(url,{headers:origin?{Origin:origin}:{},redirect:'error',signal:AbortSignal.timeout(30000)});
+ const response=await fetcher(url,{headers:origin?{Origin:origin}:{},redirect:'error',signal:AbortSignal.timeout(timeoutMs)});
  assert.match(response.headers.get('content-type')||'',/application\/json/i);
  return {status:response.status,headers:response.headers,body:await response.json()};
 }
@@ -67,4 +67,4 @@ async function audit(fetcher=fetch){
  return results;
 }
 if(require.main===module)audit().then(rows=>{console.log(JSON.stringify(rows,null,2));if(rows.some(r=>!r.ok))process.exitCode=1;}).catch(()=>{console.error('AUDIT_FAILED');process.exitCode=1;});
-module.exports={audit,checkRun,checkError};
+module.exports={audit,checkRun,checkError,request};
