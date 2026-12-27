@@ -165,10 +165,11 @@ test('one geometry config owns the fixed viewBox width and route-derived height'
   assert.doesNotMatch(geometrySource,/MOBILE_RENDER_SCALE/);
   assert.equal((geometrySource.match(/window\.TrainsConfig\s*=/g)||[]).length,1);
 });
-test('responsive CSS preserves one scale with local horizontal scroll only for expanded frames',()=>{
+test('普通和宽画布均完整适配容器，不允许横向滚动',()=>{
   assert.equal((cssSource.match(/\.tp-map-wrap\s*>\s*svg\s*\{/g)||[]).length,1);
-  assert.match(cssSource,/\.tp-map-wrap\[data-pt-wide-canvas="true"\]\s*\{[^}]*overflow-x:\s*auto/);
-  assert.match(cssSource,/width:\s*calc\(100% \* var\(--pt-canvas-ratio, 1\)\)/);
+  assert.doesNotMatch(cssSource,/\.tp-map-wrap[^{}]*\{[^}]*overflow-x:\s*(?:auto|scroll)/);
+  assert.doesNotMatch(cssSource,/width:\s*calc\(100% \* var\(--pt-canvas-ratio, 1\)\)/);
+  assert.match(cssSource,/max-width:\s*min\(100%, calc\(520px \* var\(--pt-canvas-ratio, 1\)\)\)/);
   assert.match(cssSource,/overflow-x:\s*clip/);
   assert.match(cssSource,/touch-action:\s*auto/);
   assert.match(cssSource,/\.tp-map-wrap\s*>\s*svg\s*\{[^}]*width:\s*100%;[^}]*height:\s*auto;/);
@@ -229,21 +230,24 @@ test('unlike-name transfers render outer destination, arrow, then inside badges'
     const all=flat(info);
     return {texts:all.filter(n=>n.tag==='text'),rects:all.filter(n=>n.tag==='rect'),all};
   }
-  const left=render('left','out','→ 上野 · 步行','end');
+  const left=render('left','in','→ 上野','end');
   const leftLabel=left.texts.find(n=>n.textContent.includes('上野'));
   const leftBadge=left.rects[0];
-  assert.equal(leftLabel.textContent,'上野 · 步行 ←');
+  assert.equal(leftLabel.textContent,'上野 ←');
   assert.equal(Number(leftBadge.attrs.x)-Number(leftLabel.attrs.x),3,
     'one left-side icon: the arrow must be exactly 3 layout units from the badge, not four empty columns away');
   assert.ok(Number(leftBadge.attrs.x)<200,'icon remains on the railway-facing side');
-  assert.ok(left.all.some(n=>n.attrs['data-transfer-mode']==='walk'));
+  const walk=render('left','out','','end');
+  assert.equal(walk.rects.length,1);
+  assert.ok(walk.all.some(n=>n.attrs['data-transfer-mode']==='walk'&&n.attrs['aria-label'].includes('步行')&&n.attrs['aria-label'].includes('Ueno')));
+  assert.ok(!walk.texts.some(n=>n.attrs.class==='station-transfer-destination'));
   const nonWalk=render('left','in','→ 町屋站前','end');
   assert.equal(nonWalk.texts.find(n=>n.textContent.includes('町屋')).textContent,'町屋站前 ←',
     'different named station still points outward when source says in');
   assert.equal(Number(nonWalk.rects[0].attrs.x)-
     Number(nonWalk.texts.find(n=>n.textContent.includes('町屋')).attrs.x),3);
-  const right=render('right','out','→ 牛田 · 步行','start');
-  assert.equal(right.texts.find(n=>n.textContent.includes('牛田')).textContent,'→ 牛田 · 步行');
+  const right=render('right','in','→ 牛田','start');
+  assert.equal(right.texts.find(n=>n.textContent.includes('牛田')).textContent,'→ 牛田');
   assert.equal(Number(right.texts.find(n=>n.textContent.includes('牛田')).attrs.x)-
     Number(right.rects[0].attrs.x)-16,3,
     'one right-side icon: the arrow must sit just 3 units beyond the icon');
@@ -268,12 +272,12 @@ test('station name and near-track icon edge share the same outer annotation base
     const info=create('g'),nodes=create('g');
     const icons=Array.from({length:count},(_,i)=>{
       const item={lineId:'X'+i,name:'X'+i,image:'x'+i+'.png',
-        type:'out',toStation:'Ueno'};
+        type:'in',toStation:'Ueno'};
       return {item,label:'X'+i,badgeWidth:i===count-1?16:16};
     });
     const slots=icons.map((part,i)=>({part,row:Math.floor(i/4),col:i%4}));
     const rowUsed=[Math.min(count,4),Math.max(0,count-4),0,0];
-    const entry={item:icons[0].item,badges:icons,slots,extra:'→ 上野 · 步行'};
+    const entry={item:icons[0].item,badges:icons,slots,extra:'→ 上野'};
     const window={currentLang:'zh',
       StationInfoLayout:{icon:16,gap:2,pitch:18,fontSizes:{
         badge:{mobile:10,desktop:9},extra:{mobile:12,desktop:12}
@@ -306,14 +310,14 @@ test('station name and near-track icon edge share the same outer annotation base
       assert.equal(nearestEdge,nameEdge,'left-side icons align with station-name right edge');
       assert.equal(outEdge-Number(caption.attrs.x),3,'caption touches actual outermost icon');
       assert.equal(caption.attrs['text-anchor'],'end');
-      assert.equal(caption.textContent,'上野 · 步行 ←');
+      assert.equal(caption.textContent,'上野 ←');
     } else {
       const nearestEdge=Math.min(...badges.map(n=>Number(n.attrs.x)));
       const outEdge=Math.max(...badges.map(n=>Number(n.attrs.x)+Number(n.attrs.width)));
       assert.equal(nearestEdge,nameEdge,'right-side icons align with station-name left edge');
       assert.equal(Number(caption.attrs.x)-outEdge,3,'caption touches actual outermost icon');
       assert.equal(caption.attrs['text-anchor'],'start');
-      assert.equal(caption.textContent,'→ 上野 · 步行');
+      assert.equal(caption.textContent,'→ 上野');
     }
   }
   for(const count of [1,2,7]){
@@ -437,7 +441,7 @@ test('horizontal left and right branches keep name first and icons below with ou
     appendChild(c){this.children.push(c);return c;}};}
   const flat=n=>[n,...n.children.flatMap(flat)];
   for(const side of ['left','right'])for(const stacked of [false,true]){
-    const target=stacked?'超长换乘站名称':'换乘站';
+    const target=stacked?'非常非常非常长的换乘车站名称':'换乘站';
     const root=node('g'),window={currentLang:'zh',
       RailwayDB:{resolveStationName:s=>s==='Target'?target:s},
       ThroughChip:{badgeText:x=>x.name,measureWidth:(s,font)=>Array.from(s).reduce((w,c)=>w+font*(/[\u3400-\u9fff]/u.test(c)?1:.5),0),
@@ -452,7 +456,7 @@ test('horizontal left and right branches keep name first and icons below with ou
       labelLines:['主站名'],horizontalBranch:true,labelAbove:true,
       tx:200,ty:60,anchor:'middle',rS:()=> '主站名',
       transferMap:{Test:[{lineId:'M',name:'M',image:'M.png',
-        toStation:'Target',type:'out'}]}});
+        toStation:'Target',type:'in'}]}});
     const painted=flat(root);
     const main=painted.find(x=>x.attrs['data-station-label']==='Test');
     const img=painted.find(x=>x.tag==='image');
@@ -476,16 +480,17 @@ test('horizontal left and right branches keep name first and icons below with ou
     if(stacked){
       assert.equal(text.attrs['data-caption-layout'],'stacked');
       const full=text.children.map(x=>x.textContent).join('').replace(/\s/g,'');
-      const expected=(side==='left'?target+'·步行←M':'M→'+target+'·步行');
-      assert.equal(full,expected,'full destination, walk direction and line code survive wrapping');
+      const expected=(side==='left'?target+'←M':'M→'+target);
+      assert.equal(full,expected,'full destination, arrow direction and line code survive wrapping');
       assert.ok(Number(text.attrs.y)>Number(img.attrs.y)+16,'caption follows all icons');
       assert.ok(Number(text.attrs.y)+(text.children.length-1)*15+6<=60,
         'the full caption stays outside the 40-unit track corridor');
     }else{
       assert.equal(text.attrs['data-caption-layout'],undefined);
-      assert.equal(text.textContent,side==='left'?'换乘站 · 步行 ←':'→ 换乘站 · 步行');
+      assert.equal(text.textContent,side==='left'?'换乘站 ←':'→ 换乘站');
     }
-    assert.match(title.textContent,/步行/,'accessible title follows current language');
+    assert.ok(title.textContent.includes(target),'accessible title preserves target');
+    assert.doesNotMatch(title.textContent,/步行/);
     assert.ok(title.textContent.includes(side==='left'?'←':'→'));
     const textEdge=side==='left'
       ? Number(img.attrs.x)+Number(img.attrs.width)
@@ -717,7 +722,8 @@ test('Saikyo Shinjuku 11 services fill 4+4+3, without isolating Seibu-Shinjuku S
   const firstRow=plan.shown.flatMap(e=>e.slots)
     .filter(slot=>slot.row===0);
   assert.equal(firstRow.length,4);
-  assert.ok(firstRow.some(slot=>slot.part.item.lineId==='SeibuShinjuku'));
+  assert.ok(plan.shown.flatMap(e=>e.slots).some(slot=>slot.part.item.lineId==='SeibuShinjuku'));
+  assert.equal(plan.shown.find(e=>e.item.lineId==='SeibuShinjuku').extra,'','walking transfer stays icon-only');
   assert.equal(plan.moreText,'');
   assert.equal(layout.reservedRows(canonical,'Shinjuku','新宿',true),3);
 });
@@ -737,10 +743,10 @@ test('long named caption stacks below real 4x4 rows without font shrink',()=>{
     .filter(t=>t.station==='Shinjuku')
     .map(t=>({lineId:t.lineId,name:t.lineId,image:t.lineId+'.png',type:'in'}));
   items.push({lineId:'SeibuShinjuku',name:'SS',image:'SS.png',
-    toStation:'Seibu-Shinjuku',type:'out'});
+    toStation:'SyntheticTransfer',type:'in'});
   for(const side of ['left','right']){
     const root=node('g'),w={currentLang:'ja',
-      RailwayDB:{resolveStationName:id=>id==='Seibu-Shinjuku'?'西武新宿':id},
+      RailwayDB:{resolveStationName:id=>id==='SyntheticTransfer'?'非常长的异名换乘车站':id},
       ThroughChip:{measureWidth:(s,f)=>String(s).length*f,
         badgeText:i=>i.name,normalize:()=>[],layoutGroup:()=>[],layoutRow:()=>[]}};
     const ctx=vm.createContext({window:w,document:{createElementNS:(_ns,tag)=>node(tag)},
@@ -760,7 +766,7 @@ test('long named caption stacks below real 4x4 rows without font shrink',()=>{
     const dest=all.find(n=>n.attrs['data-caption-layout']==='stacked');
     assert.ok(dest,'long caption moves below the unchanged badge grid');
     const text=dest.children.map(n=>n.textContent).join('');
-    assert.ok(text.includes('西武新宿')&&text.includes('SS'));
+    assert.ok(text.includes('非常长的异名换乘车站')&&text.includes('SS'));
     assert.ok(Number(dest.attrs.y)>Math.max(...images.map(i=>Number(i.attrs.y)+Number(i.attrs.height))));
     assert.equal(dest.attrs['font-size'],'12');
   }
@@ -776,8 +782,8 @@ test('two named destinations reuse ordinary icon slots before starting another c
     _losGroupKey:()=>null});
   vm.runInContext(geometrySource.slice(start,end+5),ctx);
   const icons=[
-    {lineId:'A',image:'a.png',toStation:'Target-A',type:'out'},
-    {lineId:'B',image:'b.png',toStation:'Target-B',type:'out'},
+    {lineId:'A',image:'a.png',toStation:'Target-A',type:'in'},
+    {lineId:'B',image:'b.png',toStation:'Target-B',type:'in'},
     ...Array.from({length:6},(_,i)=>({lineId:'N'+i,image:'n'+i+'.png'}))
   ];
   const plan=ctx.window.StationInfoLayout.plan(icons,'Hub','Hub',true);
@@ -842,14 +848,16 @@ test('browser visual gate fails measured shrink, nonstandard fonts and collision
   assert.equal(expected,56);
   const fonts=summarizeFonts([{stationId:'A',units:16,cssPx:13},{stationId:'B',units:16,cssPx:13.4}]);
   assert.equal(fonts.medianCssPx,13.2);
-  const audit={staticAnnotations:{status:'measured',unmeasured:0,crossStationCount:0,withinStationCount:0,trackClearanceCount:0},fixedCanvasWidth:420,baseCanvasWidth:420,expandedCanvas:false,actualCssPxPerUnit:1,expectedCssPxPerUnit:1,canvasContentReachable:true,matchesStaticBounds:true,routeScale:1,fittedScale:1,usesWideLayoutFallback:false,canvasFitReason:'stable-pitch',staticCanvasOverflow:{left:0,right:0,top:0,bottom:0},horizontalOverflowPx:0,stationFonts:fonts};
+  const audit={staticAnnotations:{status:'measured',unmeasured:0,crossStationCount:0,withinStationCount:0,trackClearanceCount:0},fixedCanvasWidth:420,baseCanvasWidth:420,expandedCanvas:false,actualCssPxPerUnit:1,expectedCssPxPerUnit:1,canvasContentReachable:true,matchesStaticBounds:true,routeScale:1,fittedScale:1,usesWideLayoutFallback:false,canvasFitReason:'stable-pitch',canvasScrollMode:'clip',canvasScrollRangePx:0,canvasScrollOffsetPx:0,renderedWidthPx:420,canvasViewportWidthPx:420,staticCanvasOverflow:{left:0,right:0,top:0,bottom:0},horizontalOverflowPx:0,stationFonts:fonts};
   assert.deepEqual(evaluateScene({audit}),[]);
-  const wide={...audit,fixedCanvasWidth:810,expandedCanvas:true,canvasFitReason:'expanded-unit-canvas',canvasScrollMode:'auto',canvasScrollRangePx:390,renderedWidthPx:810,canvasViewportWidthPx:420};
+  const wide={...audit,fixedCanvasWidth:450,expandedCanvas:true,canvasFitReason:'expanded-unit-canvas',
+    actualCssPxPerUnit:.8,expectedCssPxPerUnit:.8,renderedWidthPx:360,canvasViewportWidthPx:360};
   assert.deepEqual(evaluateScene({audit:wide}),[]);
-  assert.deepEqual(evaluateScene({audit:{...wide,canvasViewportWidthPx:1000,canvasScrollRangePx:0}}),[],'wide desktop frame can fit without scrolling');
-  assert.ok(evaluateScene({audit:{...wide,canvasScrollRangePx:100}}).some(v=>v.code==='canvas-reachability'));
+  assert.ok(evaluateScene({audit:{...wide,canvasScrollMode:'auto',canvasScrollRangePx:90,renderedWidthPx:450}}).some(v=>v.code==='canvas-reachability'));
+  assert.ok(evaluateScene({audit:{...wide,canvasScrollOffsetPx:10}}).some(v=>v.code==='canvas-reachability'));
   assert.ok(evaluateScene({audit:{...wide,actualCssPxPerUnit:.5}}).some(v=>v.code==='screen-unit-scale'));
   assert.ok(evaluateScene({audit:{...wide,canvasContentReachable:false}}).some(v=>v.code==='canvas-reachability'));
+  assert.ok(evaluateScene({audit:{...wide,fixedCanvasWidth:810,actualCssPxPerUnit:.444,expectedCssPxPerUnit:360/810,stationFonts:summarizeFonts([{stationId:'A',units:16,cssPx:16*360/810}])}}).some(v=>v.code==='station-font-css-minimum'),'wide maps remain subject to the original readable font minimum');
   const broken={...audit,fittedScale:.7,usesWideLayoutFallback:true,staticAnnotations:{...audit.staticAnnotations,crossStationCount:1},stationFonts:summarizeFonts([{stationId:'A',units:4,cssPx:3}])};
   const codes=evaluateScene({audit:broken}).map(v=>v.code);
   for(const code of ['route-scaled','crossStationCount','station-font-units','station-font-css-minimum'])assert.ok(codes.includes(code),code);
@@ -904,7 +912,7 @@ test('ordinary loop end rails reserve full station stack without changing equal 
  }
 });
 
-test('six-shaped inner lane reserves full walking-transfer captions and both rail corridors',()=>{
+test('six-shaped inner lane reserves full named-transfer captions and both rail corridors',()=>{
   const layoutStart=geometrySource.indexOf('window.StationInfoLayout = (function() {');
   const layoutEnd=geometrySource.indexOf('})();',layoutStart)+5;
   const start=geometrySource.indexOf('  function _sixLoopNameWidth(');
@@ -917,7 +925,7 @@ test('six-shaped inner lane reserves full walking-transfer captions and both rai
   vm.runInContext(geometrySource.slice(layoutStart,layoutEnd)+'\n'+geometrySource.slice(start,end)
     +'\n'+rendererSource.slice(rStart,rEnd),ctx);
   const station='Kokuritsu-Kyogijo';
-  const connections=[{lineId:'ChuoSobuLocal',image:'JB.png',toStation:'Sendagaya',type:'out'}];
+  const connections=[{lineId:'ChuoSobuLocal',image:'JB.png',toStation:'Sendagaya',type:'in'}];
   for(const mobile of [true,false]){
     const model=ctx.window.StationInfoLayout;
     const width=model.plan(connections,station,station,mobile).totalWidth;

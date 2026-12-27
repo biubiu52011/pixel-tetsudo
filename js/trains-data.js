@@ -990,16 +990,16 @@ window.StationInfoLayout = (function() {
     return String(value || "").replace(/[\s\u30fb・･\-‐‑–—]/g, "").toLowerCase();
   }
   function sideName(item, stationId, stationName) {
-    if (!item || !item.toStation || String(item.toStation) === String(stationId)) return "";
+    if (!item || item.type === "out" || !item.toStation ||
+        String(item.toStation) === String(stationId)) return "";
     var dest = window.RailwayDB && window.RailwayDB.resolveStationName
       ? window.RailwayDB.resolveStationName(item.toStation, window.currentLang) : item.toStation;
     return dest && normalizedName(dest) !== normalizedName(stationName) ? String(dest) : "";
   }
-  // Unified passenger interchange group: all icons for the same destination
-  // keep ONE visible unlike-name label, with no distance or image suppression.
+  // 站内异名换乘按目标站合并文字；站外步行换乘只显示线路徽章。
+  // 不删除目标站、步行关系或图标，完整信息仍由 SVG title/ARIA 提供。
   function prepare(items, stationId, stationName, mobile) {
     var entries = list(items), groups = [], byTarget = Object.create(null);
-    var walk = ({ja:"徒歩",zh:"步行",en:"walk",ko:"도보"})[window.currentLang || "ja"] || "徒歩";
     entries.forEach(function(item) {
       var dest = sideName(item, stationId, stationName);
       var key = dest ? "S:" + item.toStation : "";
@@ -1021,8 +1021,6 @@ window.StationInfoLayout = (function() {
         + Math.max(0,badges.length-1)*GAP;
       // Never abbreviate the destination: it is navigational information.
       var extra = group.dest ? "→ " + group.dest : "";
-      if (extra && group.items.some(function(it) { return it.type === "out"; }))
-        extra += " · " + walk;
       var extraWidth = extra ? 3 + measure(extra,mobile ? FONT.extra.mobile : FONT.extra.desktop,700) : 0;
       return {item:group.items[0],badges:badges,label:badges[0].label,
         badgeWidth:badgeWidth,extra:extra,width:badgeWidth+extraWidth};
@@ -1164,8 +1162,7 @@ window.TrainsConfig = {
     // Keep CSS @media (max-width: 640px) in sync for page padding only.
     MOBILE_BREAKPOINT: 640,
     TABLET_BREAKPOINT: 900,
-    // Baseline viewBox width; mounted wide routes may expand without
-    // changing the shared coordinate scale.
+    // 基准 viewBox；宽图保留内部坐标尺度，由 CSS 完整适配可见宽度。
     CANVAS_WIDTH: 420,
     CANVAS_GUTTER: 24,
     BRANCH_COL_W: 96,

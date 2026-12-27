@@ -17,8 +17,7 @@ function evaluateScene(row){
  const width=a.fixedCanvasWidth,wide=width>420;
  check(a.baseCanvasWidth===420&&Number.isFinite(width)&&width>=420&&a.matchesStaticBounds===true&&a.expandedCanvas===wide&&(!wide||a.canvasFitReason==='expanded-unit-canvas'),'canvas-contract',a.viewport);
  check(Number.isFinite(a.actualCssPxPerUnit)&&Number.isFinite(a.expectedCssPxPerUnit)&&Math.abs(a.actualCssPxPerUnit-a.expectedCssPxPerUnit)<=0.005,'screen-unit-scale',{actual:a.actualCssPxPerUnit,expected:a.expectedCssPxPerUnit});
- const scrollNeeded=wide&&Number.isFinite(a.renderedWidthPx)&&Number.isFinite(a.canvasViewportWidthPx)&&a.renderedWidthPx>a.canvasViewportWidthPx+1;
- check(a.canvasContentReachable===true&&(!wide||Number.isFinite(a.renderedWidthPx)&&Number.isFinite(a.canvasViewportWidthPx)&&a.canvasScrollMode==='auto'&&(!scrollNeeded||a.canvasScrollRangePx>=a.renderedWidthPx-a.canvasViewportWidthPx-1)),'canvas-reachability',{wide,scrollNeeded,range:a.canvasScrollRangePx,mode:a.canvasScrollMode});
+ check(a.canvasContentReachable===true&&Number.isFinite(a.renderedWidthPx)&&Number.isFinite(a.canvasViewportWidthPx)&&a.renderedWidthPx<=a.canvasViewportWidthPx+1&&Number.isFinite(a.canvasScrollRangePx)&&a.canvasScrollRangePx<=1&&Number.isFinite(a.canvasScrollOffsetPx)&&Math.abs(a.canvasScrollOffsetPx)<=1&&a.canvasScrollMode!=='auto'&&a.canvasScrollMode!=='scroll','canvas-reachability',{wide,range:a.canvasScrollRangePx,offset:a.canvasScrollOffsetPx,mode:a.canvasScrollMode,rendered:a.renderedWidthPx,available:a.canvasViewportWidthPx});
  check(Number.isFinite(a.routeScale)&&Math.abs(a.routeScale-policy.routeScale)<1e-6,'base-scale',a.routeScale);
  check(Number.isFinite(a.fittedScale)&&Math.abs(a.fittedScale-policy.routeScale)<1e-6&&!a.usesWideLayoutFallback&&a.canvasFitReason!=='unavoidable-static-overflow','route-scaled',a.fittedScale);
  check(overflow&&['left','right','top','bottom'].every(k=>Number.isFinite(overflow[k])&&overflow[k]<=policy.epsilon),'static-overflow',overflow);
@@ -62,7 +61,10 @@ async function main(){
       await page.waitForFunction(({line,lang})=>{const svg=document.querySelector('.tp-map-wrap > svg[data-line-id="'+line+'"]');return svg?.getAttribute('data-font-state')==='loaded'&&svg.getAttribute('data-lang')===lang;},{line,lang},{timeout:15000});
       const {audit,labels,footprint}=await page.evaluate(()=>{
        const svg=document.querySelector('.tp-map-wrap > svg');
-       const audit=window.TrainsRender.auditRouteCanvas(svg.parentElement.parentElement);
+       const wrap=svg.parentElement;
+       wrap.scrollLeft=1000;
+       const audit=window.TrainsRender.auditRouteCanvas(wrap.parentElement);
+       wrap.scrollLeft=0;
        const labels=Array.from(svg.querySelectorAll('text[data-station-label]'),el=>{
         const units=parseFloat(getComputedStyle(el).fontSize),m=el.getScreenCTM();
         return {stationId:el.getAttribute('data-station-label'),name:el.textContent,

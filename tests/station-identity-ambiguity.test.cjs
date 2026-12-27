@@ -129,7 +129,7 @@ test('SVG unlike-name transfers group destination icons and keep names on mobile
   const end=js.indexOf('})();',start);
   assert.ok(start>=0&&end>start);
   const window={currentLang:'ja',RuntimeConfig:{TRANSFER_MAX_ROWS:4},
-    RailwayDB:{resolveStationName:id=>({Kasuga:'春日','Toranomon-Hills':'虎ノ門ヒルズ'}[id]||id)},
+    RailwayDB:{resolveStationName:id=>({Kasuga:'春日',Korakuen:'後楽園',Ueno:'上野','Keisei-Ueno':'京成上野','Toranomon-Hills':'虎ノ門ヒルズ'}[id]||id)},
     ThroughChip:{measureWidth:(s,size)=>String(s).length*size}};
   vm.runInNewContext(js.slice(start,end+5),{window,_losGroupKey:()=>null});
   for(const mobile of [true,false]){
@@ -144,7 +144,23 @@ test('SVG unlike-name transfers group destination icons and keep names on mobile
       {lineId:'Ginza',image:'ginza.svg',name:'銀座線',
         toStation:'Toranomon-Hills',type:'out'}],
       'Toranomon','虎ノ門',mobile,270);
-    assert.equal(walking.shown[0].extra,'→ 虎ノ門ヒルズ · 徒歩');
+    assert.equal(walking.shown[0].extra,'');
+    assert.equal(walking.shown[0].badges[0].item.toStation,'Toranomon-Hills');
+    const data=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));
+    for(const [line,from,to,fromName,toName,expected] of [
+      ['Ginza','Ueno','Keisei-Ueno','上野','京成上野',''],
+      ['Keisei','Keisei-Ueno','Ueno','京成上野','上野',''],
+      ['Marunouchi','Korakuen','Kasuga','後楽園','春日','→ 春日'],
+      ['Oedo','Kasuga','Korakuen','春日','後楽園','→ 後楽園']
+    ]){
+      const source=data.lines[line].transferStations.filter(t=>t.station===from&&t.toStation===to);
+      assert.ok(source.length,line+' '+from+' → '+to);
+      const items=source.map(t=>({...t,type:t.type||'in',image:t.lineId+'.svg',name:t.lineId}));
+      const plan=window.StationInfoLayout.plan(items,from,fromName,mobile);
+      assert.equal(plan.shown.flatMap(e=>e.slots).length,items.length);
+      assert.ok(plan.shown.every(e=>e.extra===expected));
+      assert.ok(plan.shown.every(e=>e.item.toStation===to));
+    }
   }
   const render=fs.readFileSync('js/trains-render.js','utf8');
   assert.match(render,/var badgeHeight = isMobileView \? 16 : 15;/);

@@ -685,9 +685,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
               : window.StationInfoLayout.fontSizes.extra.desktop);
             extraLabel.setAttribute("font-weight", "700");
             extraLabel.setAttribute("fill", "#4A4A4A");
-            // Unlike-name transfers (including walking transfers) use an
-            // outward arrow. A left label reverses visual order as
-            // 'destination · walk ← [badges]' without changing content or
+            // Visible unlike-name transfers use an outward arrow. A left
+            // label reverses visual order as 'destination ← [badges]'
+            // without changing content or
             // semantic station links; the opposite side remains mirrored.
             var exitArrow = _outwardWalkTransferArrow(_align, side, tx, o.x);
             extraLabel.textContent = leftGrid
@@ -1089,8 +1089,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var box = measure();
     if (!box) return false;
     // Keep the common coordinate scale. Expand only when actual painted
-    // content cannot fit in the baseline frame. CSS preserves the same
-    // screen pixels per unit and the wrapper owns horizontal scrolling.
+    // content cannot fit in the baseline frame. CSS fits the full viewBox
+    // to the available width without a horizontal scroll surface.
     var canvasWidth = Math.max(baseWidth,Math.ceil(box.width+2*gutterX));
     geometry.staticFootprintWidth = box.width;
     geometry.staticWidthBudget = canvasWidth-2*gutterX;
@@ -1141,8 +1141,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var wrap=svg.parentElement;
     if(wrap&&wrap.classList&&wrap.classList.contains("tp-map-wrap")){
       wrap.setAttribute("data-pt-wide-canvas",wide?"true":"false");
-      if(wide)wrap.setAttribute("tabindex","0");
-      else wrap.removeAttribute("tabindex");
+      wrap.removeAttribute("tabindex");
     }
     geometry.contentBounds = bounds;
 
@@ -1431,7 +1430,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     var baseWidth=Number(geometry.baseCanvasWidth)||420;
     var wide=Number(geometry.svgW)>baseWidth;
     var wrapWidth=wrap&&wrap.clientWidth;
-    var expectedCssScale=wrapWidth>0?Math.min(wrapWidth,520)/baseWidth:null;
+    var viewportWidth=Number(geometry.svgW)||baseWidth;
+    var expectedCssScale=wrapWidth>0?Math.min(wrapWidth/viewportWidth,520/baseWidth):null;
     var scrollWidth=wrap&&wrap.scrollWidth;
     var scrollMode=wrap&&typeof getComputedStyle==="function"?getComputedStyle(wrap).overflowX:null;
     var circle = svg.querySelector(".station-node-layer circle[data-station-index]");
@@ -1462,7 +1462,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       canvasScrollMode: scrollMode,
       canvasViewportWidthPx: wrapWidth>0?wrapWidth:null,
       canvasScrollRangePx: wrapWidth>0?Math.max(0,scrollWidth-wrapWidth):null,
-      canvasContentReachable: !!(rect&&wrapWidth>0&&scrollWidth>=rect.width-1&&(!wide||scrollMode==="auto"||scrollMode==="scroll")),
+      canvasContentReachable: !!(rect&&wrapWidth>0&&rect.width<=wrapWidth+1&&
+        scrollWidth<=wrapWidth+1&&scrollMode!=="auto"&&scrollMode!=="scroll"),
+      canvasScrollOffsetPx: wrap&&Number.isFinite(wrap.scrollLeft)?wrap.scrollLeft:null,
       layoutWidth: Number(geometry.layoutWidth) || null,
       layoutHeight: Number(geometry.layoutHeight) || null,
       staticCanvasOverflow: geometry.canvasOverflow || null,
