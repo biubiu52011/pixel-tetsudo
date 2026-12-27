@@ -4922,8 +4922,8 @@ test('南武支线2701 SQL 公开时刻逐站核验、运行间隔、短区间�
   const plannedTripId='planned-trip:'+[
    day,'JR-East',encodeURIComponent(railway),line,number,encodeURIComponent('odpt.RailDirection:'+direction),
    encodeURIComponent(prefix+keys[0]),encodeURIComponent(clocks[0]),encodeURIComponent(prefix+keys.at(-1)),
-   encodeURIComponent(clocks.at(-1)),encodeURIComponent(calendar)].join('|');
-  return {'@id':plannedTripId,_plannedTripId:plannedTripId,_serviceDate:day,_sqlLineId:line,
+   encodeURIComponent(prefix+keys.at(-1))].join('|');
+  return {'@id':plannedTripId,_plannedTripId:'canonical-train-timetable:12345',_serviceDate:day,_sqlLineId:line,
    _positionSource:'supabase-train-run',_timetableDateVerified:false,
    'odpt:trainNumber':number,'odpt:railway':railway,'odpt:calendar':calendar,
    'odpt:railDirection':'odpt.RailDirection:'+direction,'odpt:trainType':'odpt.TrainType:JR-East.Local',
@@ -4960,7 +4960,8 @@ test('南武支线2701 SQL 公开时刻逐站核验、运行间隔、短区间�
   assert.equal(marker({...p,fusionRole:'branch',fusionLineId:line},'Nambu').iconSrc,png);
   assert.equal(marker(p,'Nambu').kind,'unresolved');
   assert.equal(marker({...p,nambuBranch2701PlanProof:''},line).kind,'unresolved');
-  assert.equal(marker({...p,plannedTripId:'planned-trip:invalid'},line).kind,'unresolved');
+  assert.equal(p.plannedTripId,'canonical-train-timetable:12345');
+  assert.equal(marker({...p,timetableIdentity:'planned-trip:invalid'},line).kind,'unresolved');
   assert.equal(marker({...p,scheduledStopKeys:['Shitte','HamaKawasaki']},line).kind,'unresolved');
   assert.equal(marker({...p,vehicleFormationConflict:true},line).kind,'unresolved');
   const oldTitle=ctx._trainMarkerTitle;ctx._trainMarkerTitle=()=> '1900H';

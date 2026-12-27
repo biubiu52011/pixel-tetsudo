@@ -11,6 +11,7 @@
 - 只读核对 JR 2701 四份官方表（702u1/u2/d1/d2）与现有 Supabase 160 条模板（平日39+41、休日39+41）；铁路、方向、站序、公开发时刻及终到分钟全部一致，411H/613H 小田栄始发。数据库未修改。
 - 复用既有 NambuBranchOfficial、SQL 位置估算器和 TrainVehicle 代表图选择器。现行公开时刻逐站验证后，只为有效运行中计划授予 E127-0 代表图，实际型号/编组未确认；保留 SQL 日期修订状态，不另生成计划，不伪装实时。修正 613H 区段，页面缓存指纹同步。
 - 本地列车 PNG、JR 路网、路线拓扑/直通、京成金町及 TX 换乘回归 207/207 通过（同步并行 db-loader 更新后复测）。完整 CI/Pages 线上回读以实际工作流结果为准。
+- 对照现行 train-runs 及 ODPT SQL 适配器，服务事实身份由 timetableIdentity 保留，不能错用 canonical-train-timetable 类型的 plannedTripId；新增真实字段形态回归。
 
 ## 2026-12-27 — JR-Central 日期限定样本 MD 归档
 

@@ -92,8 +92,11 @@
     var first=expected.rows[0],last=expected.rows[expected.rows.length-1];
     var identity="planned-trip:"+[date,"JR-East",encodeURIComponent(railway),"NambuBranch",n,
       encodeURIComponent("odpt.RailDirection:"+dir),encodeURIComponent(prefix+first.station),
-      encodeURIComponent(first.clock),encodeURIComponent(prefix+last.station)].join("|")+"|";
-    if(!String(p.plannedTripId||"").startsWith(identity))return false;
+      encodeURIComponent(first.clock),encodeURIComponent(prefix+last.station),
+      encodeURIComponent(prefix+last.station)].join("|");
+    // SQL trip_id 是 canonical-train-timetable:<id>，不是浏览器服务事实身份。
+    // 仅校验适配器生成且估算器保留的 timetableIdentity。
+    if(p.timetableIdentity!==identity)return false;
     var stops=expected.rows.map(function(row){return row.station;});
     return Array.isArray(p.scheduledStopKeys)&&p.scheduledStopKeys.join("|")===stops.join("|")&&
       stops.includes(String(p.stationId||"").replace(/-/g,""));
