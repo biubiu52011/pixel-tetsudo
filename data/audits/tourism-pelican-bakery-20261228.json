@@ -1,0 +1,821 @@
+{
+  "name": "パンのペリカン",
+  "reviewedAt": "2026-12-28",
+  "before": {
+    "name": "パンのペリカン",
+    "coord": [
+      35.708564,
+      139.791374
+    ],
+    "dist": "田原町駅から徒歩3分",
+    "desc": "1942年創業の浅草・田原町の老舗パン店。食パンやロールパンを販売する店舗で、近くの直営カフェとは異なる。売り切れで早く閉店する場合がある。",
+    "tags": [
+      "all",
+      "food",
+      "bakery",
+      "history"
+    ],
+    "hours": "月～土8:00～17:00（売切次第早仕舞いあり）／日曜・特別休業日休",
+    "name_i18n": {
+      "ja": "パンのペリカン",
+      "zh": "Pelican 面包店",
+      "en": "Pan no Pelican",
+      "ko": "빵집 펠리칸"
+    },
+    "desc_i18n": {
+      "ja": "1942年創業の浅草・田原町の老舗パン店。食パンやロールパンを販売する店舗で、近くの直営カフェとは異なる。売り切れで早く閉店する場合がある。",
+      "zh": "1942年创立于浅草田原町的老字号面包店，出售吐司及小餐包，与附近直营咖啡厅为不同实体，售罄可能提前闭店。",
+      "en": "Historic Asakusa bakery founded in 1942, selling loaves and rolls. It is distinct from the nearby cafe and may close early if sold out.",
+      "ko": "1942년 창업한 아사쿠사 다와라마치의 전통 빵집으로 식빵과 롤빵을 판매한다. 인근 직영 카페와 별개이며 품절 시 일찍 닫을 수 있다."
+    },
+    "hours_i18n": {
+      "ja": "月～土8:00～17:00（売切次第早仕舞いあり）／日曜・特別休業日休",
+      "zh": "周一至周六8:00～17:00（售罄可能提前关门）／周日及特别休息日休",
+      "en": "Mon–Sat 8:00–17:00 (may close early if sold out); closed Sundays and special holidays",
+      "ko": "월~토 8:00~17:00(품절 시 조기 종료)／일요일·특별휴업일 휴무"
+    },
+    "address": "東京都台東区寿4-7-4",
+    "brandId": "pelican",
+    "branchType": "original",
+    "officialStoreUrl": "https://bakerpelican.com/shop.html",
+    "brandReviewedAt": "2026-12-07",
+    "image": "../images/観光地/パンのペリカン.jpg",
+    "imageSource": "User-supplied image; public website use confirmed by uploader (2026-12-18)."
+  },
+  "contentAfter": {
+    "name": "パンのペリカン",
+    "coord": [
+      35.70858226,
+      139.79154461
+    ],
+    "dist": "田原町駅から徒歩3分",
+    "desc": "1942年創業、浅草・田原町のベーカリー。食パンとロールパンを中心に、日々の食卓向けのシンプルなパンを販売する。近隣のペリカンカフェとは別店舗。売切れを避けるため事前の注文がおすすめ（03-3841-4686、月～土8:00～15:30）。2026年12月30日は9:00～17:00（16:50までに来店）、12月31日～2027年1月3日は休業。",
+    "tags": [
+      "all",
+      "food",
+      "bakery",
+      "history"
+    ],
+    "hours": "月～土・祝日 8:00～17:00（売切次第早仕舞いあり）／日曜・特別休業日休",
+    "name_i18n": {
+      "ja": "パンのペリカン",
+      "zh": "Pelican 面包店",
+      "en": "Pan no Pelican",
+      "ko": "빵집 펠리칸"
+    },
+    "desc_i18n": {
+      "ja": "1942年創業、浅草・田原町のベーカリー。食パンとロールパンを中心に、日々の食卓向けのシンプルなパンを販売する。近隣のペリカンカフェとは別店舗。売切れを避けるため事前の注文がおすすめ（03-3841-4686、月～土8:00～15:30）。2026年12月30日は9:00～17:00（16:50までに来店）、12月31日～2027年1月3日は休業。",
+      "zh": "1942年创立于浅草田原町的老字号面包店，专售适合日常食用的吐司和餐包，与附近的 Pelican 咖啡厅是不同店铺。建议提前电话预订（03-3841-4686，周一至周六8:00～15:30）。2026年12月30日9:00～17:00营业（请于16:50前到店），12月31日至2027年1月3日休业。",
+      "en": "Founded in 1942, this Tawaramachi bakery specialises in everyday loaves and rolls. It is separate from the nearby Pelican Cafe. Order ahead to avoid disappointment (03-3841-4686, Mon–Sat 8:00–15:30). On Dec 30, 2026, open 9:00–17:00 (arrive by 16:50); closed Dec 31, 2026–Jan 3, 2027.",
+      "ko": "1942년 창업한 다와라마치의 빵집으로 일상 식탁에 어울리는 식빵과 롤빵을 판매한다. 인근 펠리칸 카페와는 별개 매장이다. 품절 방지를 위해 사전 주문을 권장한다(03-3841-4686, 월~토 8:00~15:30). 2026년 12월 30일 9:00~17:00(16:50까지 방문), 12월 31일~2027년 1월 3일 휴무."
+    },
+    "hours_i18n": {
+      "ja": "月～土・祝日 8:00～17:00（売切次第早仕舞いあり）／日曜・特別休業日休",
+      "zh": "周一至周六及非周日法定节假日 8:00～17:00（售罄可能提前关门）／周日及特别休业日休",
+      "en": "Mon–Sat (including public holidays) 8:00–17:00; may close early when sold out; Sundays and special closures off",
+      "ko": "월~토(공휴일 포함) 8:00~17:00(품절 시 조기 종료)／일요일·특별휴업일 휴무"
+    },
+    "address": "東京都台東区寿4-7-4",
+    "brandId": "pelican",
+    "branchType": "original",
+    "officialStoreUrl": "https://bakerpelican.com/shop.html",
+    "brandReviewedAt": "2026-12-07",
+    "image": "../images/観光地/パンのペリカン.jpg",
+    "imageSource": "User-supplied image; public website use confirmed by uploader (2026-12-18).",
+    "coordSource": "https://map.yahoo.co.jp/v3/place/L668qAOfQCM",
+    "menuPriceScope_i18n": {
+      "ja": "表示価格は税込。2027年1月4日から公式告知の新価格に切り替わります（日本時間）。食パン・山型パンは規格別価格。",
+      "zh": "价格含税。日本时间2027年1月4日起自动显示官方新价。吐司、山型吐司按规格列价。",
+      "en": "Tax-inclusive prices. The announced new prices take effect on Jan 4, 2027 (Japan time). Loaf prices vary by size.",
+      "ko": "세금 포함 가격. 일본 시간 2027년 1월 4일부터 공식 인상 가격을 표시한다. 식빵은 규격별 가격."
+    },
+    "menu": [
+      {
+        "item": "食パン",
+        "price": "1斤 560円／1.5斤 840円／2斤 1,120円／3斤 1,680円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.bakerpelican.com/menu.html",
+        "verifiedAt": "2026-12-28",
+        "priceChanges": [
+          {
+            "effectiveFrom": "2027-01-04",
+            "price": "1斤 590円／1.5斤 890円／2斤 1,180円／3斤 1,770円",
+            "sourceUrl": "https://www.bakerpelican.com/"
+          }
+        ]
+      },
+      {
+        "item": "山型パン",
+        "price": "半 730円／1本 1,460円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.bakerpelican.com/menu.html",
+        "verifiedAt": "2026-12-28",
+        "priceChanges": [
+          {
+            "effectiveFrom": "2027-01-04",
+            "price": "半 770円／1本 1,540円",
+            "sourceUrl": "https://www.bakerpelican.com/"
+          }
+        ]
+      },
+      {
+        "item": "小ロール（10個入）",
+        "price": "860円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.bakerpelican.com/menu.html",
+        "verifiedAt": "2026-12-28",
+        "priceChanges": [
+          {
+            "effectiveFrom": "2027-01-04",
+            "price": "910円",
+            "sourceUrl": "https://www.bakerpelican.com/"
+          }
+        ]
+      },
+      {
+        "item": "中ロール（5個入）",
+        "price": "660円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.bakerpelican.com/menu.html",
+        "verifiedAt": "2026-12-28",
+        "priceChanges": [
+          {
+            "effectiveFrom": "2027-01-04",
+            "price": "700円",
+            "sourceUrl": "https://www.bakerpelican.com/"
+          }
+        ]
+      },
+      {
+        "item": "中丸（5個入）",
+        "price": "710円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.bakerpelican.com/menu.html",
+        "verifiedAt": "2026-12-28",
+        "priceChanges": [
+          {
+            "effectiveFrom": "2027-01-04",
+            "price": "770円",
+            "sourceUrl": "https://www.bakerpelican.com/"
+          }
+        ]
+      },
+      {
+        "item": "ドック（5個入）",
+        "price": "710円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.bakerpelican.com/menu.html",
+        "verifiedAt": "2026-12-28",
+        "priceChanges": [
+          {
+            "effectiveFrom": "2027-01-04",
+            "price": "770円",
+            "sourceUrl": "https://www.bakerpelican.com/"
+          }
+        ]
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "食パン",
+        "zh": "方形吐司",
+        "en": "White sandwich loaf",
+        "ko": "각식빵"
+      },
+      {
+        "ja": "山型パン",
+        "zh": "山型吐司",
+        "en": "Open-top loaf",
+        "ko": "산형 식빵"
+      },
+      {
+        "ja": "小ロール（10個入）",
+        "zh": "小餐包（10个装）",
+        "en": "Small rolls (10)",
+        "ko": "작은 롤빵(10개)"
+      },
+      {
+        "ja": "中ロール（5個入）",
+        "zh": "中号餐包（5个装）",
+        "en": "Medium rolls (5)",
+        "ko": "중간 롤빵(5개)"
+      },
+      {
+        "ja": "中丸（5個入）",
+        "zh": "圆形餐包（5个装）",
+        "en": "Round buns (5)",
+        "ko": "둥근 번(5개)"
+      },
+      {
+        "ja": "ドック（5個入）",
+        "zh": "长条餐包（5个装）",
+        "en": "Hot dog buns (5)",
+        "ko": "핫도그 번(5개)"
+      }
+    ]
+  },
+  "after": {
+    "name": "パンのペリカン",
+    "coord": [
+      35.70858226,
+      139.79154461
+    ],
+    "dist": "田原町駅から徒歩3分",
+    "desc": "1942年創業、浅草・田原町のベーカリー。食パンとロールパンを中心に、日々の食卓向けのシンプルなパンを販売する。近隣のペリカンカフェとは別店舗。売切れを避けるため事前の注文がおすすめ（03-3841-4686、月～土8:00～15:30）。2026年12月30日は9:00～17:00（16:50までに来店）、12月31日～2027年1月3日は休業。",
+    "tags": [
+      "all",
+      "food",
+      "bakery",
+      "history"
+    ],
+    "hours": "月～土・祝日 8:00～17:00（売切次第早仕舞いあり）／日曜・特別休業日休",
+    "name_i18n": {
+      "ja": "パンのペリカン",
+      "zh": "Pelican 面包店",
+      "en": "Pan no Pelican",
+      "ko": "빵집 펠리칸"
+    },
+    "desc_i18n": {
+      "ja": "1942年創業、浅草・田原町のベーカリー。食パンとロールパンを中心に、日々の食卓向けのシンプルなパンを販売する。近隣のペリカンカフェとは別店舗。売切れを避けるため事前の注文がおすすめ（03-3841-4686、月～土8:00～15:30）。2026年12月30日は9:00～17:00（16:50までに来店）、12月31日～2027年1月3日は休業。",
+      "zh": "1942年创立于浅草田原町的老字号面包店，专售适合日常食用的吐司和餐包，与附近的 Pelican 咖啡厅是不同店铺。建议提前电话预订（03-3841-4686，周一至周六8:00～15:30）。2026年12月30日9:00～17:00营业（请于16:50前到店），12月31日至2027年1月3日休业。",
+      "en": "Founded in 1942, this Tawaramachi bakery specialises in everyday loaves and rolls. It is separate from the nearby Pelican Cafe. Order ahead to avoid disappointment (03-3841-4686, Mon–Sat 8:00–15:30). On Dec 30, 2026, open 9:00–17:00 (arrive by 16:50); closed Dec 31, 2026–Jan 3, 2027.",
+      "ko": "1942년 창업한 다와라마치의 빵집으로 일상 식탁에 어울리는 식빵과 롤빵을 판매한다. 인근 펠리칸 카페와는 별개 매장이다. 품절 방지를 위해 사전 주문을 권장한다(03-3841-4686, 월~토 8:00~15:30). 2026년 12월 30일 9:00~17:00(16:50까지 방문), 12월 31일~2027년 1월 3일 휴무."
+    },
+    "hours_i18n": {
+      "ja": "月～土・祝日 8:00～17:00（売切次第早仕舞いあり）／日曜・特別休業日休",
+      "zh": "周一至周六及非周日法定节假日 8:00～17:00（售罄可能提前关门）／周日及特别休业日休",
+      "en": "Mon–Sat (including public holidays) 8:00–17:00; may close early when sold out; Sundays and special closures off",
+      "ko": "월~토(공휴일 포함) 8:00~17:00(품절 시 조기 종료)／일요일·특별휴업일 휴무"
+    },
+    "address": "東京都台東区寿4-7-4",
+    "brandId": "pelican",
+    "branchType": "original",
+    "officialStoreUrl": "https://bakerpelican.com/shop.html",
+    "brandReviewedAt": "2026-12-07",
+    "image": "../images/観光地/パンのペリカン.jpg",
+    "imageSource": "User-supplied image; public website use confirmed by uploader (2026-12-18).",
+    "coordSource": "https://map.yahoo.co.jp/v3/place/L668qAOfQCM",
+    "menuPriceScope_i18n": {
+      "ja": "表示価格は税込。2027年1月4日から公式告知の新価格に切り替わります（日本時間）。食パン・山型パンは規格別価格。",
+      "zh": "价格含税。日本时间2027年1月4日起自动显示官方新价。吐司、山型吐司按规格列价。",
+      "en": "Tax-inclusive prices. The announced new prices take effect on Jan 4, 2027 (Japan time). Loaf prices vary by size.",
+      "ko": "세금 포함 가격. 일본 시간 2027년 1월 4일부터 공식 인상 가격을 표시한다. 식빵은 규격별 가격."
+    },
+    "menu": [
+      {
+        "item": "食パン",
+        "price": "1斤 560円／1.5斤 840円／2斤 1,120円／3斤 1,680円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.bakerpelican.com/menu.html",
+        "verifiedAt": "2026-12-28",
+        "priceChanges": [
+          {
+            "effectiveFrom": "2027-01-04",
+            "price": "1斤 590円／1.5斤 890円／2斤 1,180円／3斤 1,770円",
+            "sourceUrl": "https://www.bakerpelican.com/"
+          }
+        ],
+        "img": "../images/料理/パンのペリカン_90_食パン.png",
+        "imageSource": "パンのペリカン 公式商品写真; https://www.bakerpelican.com/menu.html"
+      },
+      {
+        "item": "山型パン",
+        "price": "半 730円／1本 1,460円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.bakerpelican.com/menu.html",
+        "verifiedAt": "2026-12-28",
+        "priceChanges": [
+          {
+            "effectiveFrom": "2027-01-04",
+            "price": "半 770円／1本 1,540円",
+            "sourceUrl": "https://www.bakerpelican.com/"
+          }
+        ],
+        "img": "../images/料理/パンのペリカン_91_山型パン.png",
+        "imageSource": "パンのペリカン 公式商品写真; https://www.bakerpelican.com/menu.html"
+      },
+      {
+        "item": "小ロール（10個入）",
+        "price": "860円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.bakerpelican.com/menu.html",
+        "verifiedAt": "2026-12-28",
+        "priceChanges": [
+          {
+            "effectiveFrom": "2027-01-04",
+            "price": "910円",
+            "sourceUrl": "https://www.bakerpelican.com/"
+          }
+        ],
+        "img": "../images/料理/パンのペリカン_92_小ロール（10個入）.png",
+        "imageSource": "パンのペリカン 公式商品写真; https://www.bakerpelican.com/menu.html"
+      },
+      {
+        "item": "中ロール（5個入）",
+        "price": "660円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.bakerpelican.com/menu.html",
+        "verifiedAt": "2026-12-28",
+        "priceChanges": [
+          {
+            "effectiveFrom": "2027-01-04",
+            "price": "700円",
+            "sourceUrl": "https://www.bakerpelican.com/"
+          }
+        ],
+        "img": "../images/料理/パンのペリカン_93_中ロール（5個入）.png",
+        "imageSource": "パンのペリカン 公式商品写真; https://www.bakerpelican.com/menu.html"
+      },
+      {
+        "item": "中丸（5個入）",
+        "price": "710円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.bakerpelican.com/menu.html",
+        "verifiedAt": "2026-12-28",
+        "priceChanges": [
+          {
+            "effectiveFrom": "2027-01-04",
+            "price": "770円",
+            "sourceUrl": "https://www.bakerpelican.com/"
+          }
+        ],
+        "img": "../images/料理/パンのペリカン_94_中丸（5個入）.png",
+        "imageSource": "パンのペリカン 公式商品写真; https://www.bakerpelican.com/menu.html"
+      },
+      {
+        "item": "ドック（5個入）",
+        "price": "710円",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://www.bakerpelican.com/menu.html",
+        "verifiedAt": "2026-12-28",
+        "priceChanges": [
+          {
+            "effectiveFrom": "2027-01-04",
+            "price": "770円",
+            "sourceUrl": "https://www.bakerpelican.com/"
+          }
+        ],
+        "img": "../images/料理/パンのペリカン_95_ドック（5個入）.png",
+        "imageSource": "パンのペリカン 公式商品写真; https://www.bakerpelican.com/menu.html"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "食パン",
+        "zh": "方形吐司",
+        "en": "White sandwich loaf",
+        "ko": "각식빵"
+      },
+      {
+        "ja": "山型パン",
+        "zh": "山型吐司",
+        "en": "Open-top loaf",
+        "ko": "산형 식빵"
+      },
+      {
+        "ja": "小ロール（10個入）",
+        "zh": "小餐包（10个装）",
+        "en": "Small rolls (10)",
+        "ko": "작은 롤빵(10개)"
+      },
+      {
+        "ja": "中ロール（5個入）",
+        "zh": "中号餐包（5个装）",
+        "en": "Medium rolls (5)",
+        "ko": "중간 롤빵(5개)"
+      },
+      {
+        "ja": "中丸（5個入）",
+        "zh": "圆形餐包（5个装）",
+        "en": "Round buns (5)",
+        "ko": "둥근 번(5개)"
+      },
+      {
+        "ja": "ドック（5個入）",
+        "zh": "长条餐包（5个装）",
+        "en": "Hot dog buns (5)",
+        "ko": "핫도그 번(5개)"
+      }
+    ]
+  },
+  "sources": [
+    "https://www.bakerpelican.com/menu.html",
+    "https://www.bakerpelican.com/",
+    "https://bakerpelican.com/shop.html",
+    "https://map.yahoo.co.jp/v3/place/L668qAOfQCM"
+  ],
+  "priceEvidence": [
+    {
+      "item": "食パン",
+      "current": "1斤 560円／1.5斤 840円／2斤 1,120円／3斤 1,680円",
+      "effectiveFrom": "2027-01-04",
+      "new": "1斤 590円／1.5斤 890円／2斤 1,180円／3斤 1,770円"
+    },
+    {
+      "item": "山型パン",
+      "current": "半 730円／1本 1,460円",
+      "effectiveFrom": "2027-01-04",
+      "new": "半 770円／1本 1,540円"
+    },
+    {
+      "item": "小ロール（10個入）",
+      "current": "860円",
+      "effectiveFrom": "2027-01-04",
+      "new": "910円"
+    },
+    {
+      "item": "中ロール（5個入）",
+      "current": "660円",
+      "effectiveFrom": "2027-01-04",
+      "new": "700円"
+    },
+    {
+      "item": "中丸（5個入）",
+      "current": "710円",
+      "effectiveFrom": "2027-01-04",
+      "new": "770円"
+    },
+    {
+      "item": "ドック（5個入）",
+      "current": "710円",
+      "effectiveFrom": "2027-01-04",
+      "new": "770円"
+    }
+  ],
+  "imageIntake": {
+    "independentPublicationRightsVerified": false,
+    "activeMappings": [
+      {
+        "name": "パンのペリカン",
+        "item": "食パン",
+        "index": 90,
+        "img": "../images/料理/パンのペリカン_90_食パン.png",
+        "source": "merchant_catalogue_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://www.bakerpelican.com/menu.html",
+        "sourceUrl": "https://bakerpelican.hyper-cdn.jp/img/menu_01.png",
+        "author": "パンのペリカン",
+        "identity": "食パン",
+        "photoRole": "official_product_category_photo",
+        "originalFormat": "PNG",
+        "dimensions": [
+          600,
+          400
+        ],
+        "originalDimensions": [
+          600,
+          400
+        ],
+        "transformation": "original PNG bytes; filename normalization only",
+        "originalSha256": "4d229daa49e6a85c202e2bbc23e26db9f554977fdd030b85266f89b064a61a92",
+        "sha256": "4d229daa49e6a85c202e2bbc23e26db9f554977fdd030b85266f89b064a61a92",
+        "blobSha": "38c7b05529ee7f89a58fa6eb397848fcf42b0d84",
+        "byteLength": 205779,
+        "before": {
+          "item": "食パン",
+          "price": "1斤 560円／1.5斤 840円／2斤 1,120円／3斤 1,680円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.bakerpelican.com/menu.html",
+          "verifiedAt": "2026-12-28",
+          "priceChanges": [
+            {
+              "effectiveFrom": "2027-01-04",
+              "price": "1斤 590円／1.5斤 890円／2斤 1,180円／3斤 1,770円",
+              "sourceUrl": "https://www.bakerpelican.com/"
+            }
+          ]
+        },
+        "after": {
+          "item": "食パン",
+          "price": "1斤 560円／1.5斤 840円／2斤 1,120円／3斤 1,680円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.bakerpelican.com/menu.html",
+          "verifiedAt": "2026-12-28",
+          "priceChanges": [
+            {
+              "effectiveFrom": "2027-01-04",
+              "price": "1斤 590円／1.5斤 890円／2斤 1,180円／3斤 1,770円",
+              "sourceUrl": "https://www.bakerpelican.com/"
+            }
+          ],
+          "img": "../images/料理/パンのペリカン_90_食パン.png",
+          "imageSource": "パンのペリカン 公式商品写真; https://www.bakerpelican.com/menu.html"
+        }
+      },
+      {
+        "name": "パンのペリカン",
+        "item": "山型パン",
+        "index": 91,
+        "img": "../images/料理/パンのペリカン_91_山型パン.png",
+        "source": "merchant_catalogue_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://www.bakerpelican.com/menu.html",
+        "sourceUrl": "https://bakerpelican.hyper-cdn.jp/img/menu_04.png",
+        "author": "パンのペリカン",
+        "identity": "山型パン",
+        "photoRole": "official_product_category_photo",
+        "originalFormat": "PNG",
+        "dimensions": [
+          600,
+          400
+        ],
+        "originalDimensions": [
+          600,
+          400
+        ],
+        "transformation": "original PNG bytes; filename normalization only",
+        "originalSha256": "7fa446e2fa2a4bbe04426f5d9086111982c9015316965b68ab1aaa9390ed1179",
+        "sha256": "7fa446e2fa2a4bbe04426f5d9086111982c9015316965b68ab1aaa9390ed1179",
+        "blobSha": "968e41cc3cae434b9c37c16693257c880b1b832a",
+        "byteLength": 181548,
+        "before": {
+          "item": "山型パン",
+          "price": "半 730円／1本 1,460円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.bakerpelican.com/menu.html",
+          "verifiedAt": "2026-12-28",
+          "priceChanges": [
+            {
+              "effectiveFrom": "2027-01-04",
+              "price": "半 770円／1本 1,540円",
+              "sourceUrl": "https://www.bakerpelican.com/"
+            }
+          ]
+        },
+        "after": {
+          "item": "山型パン",
+          "price": "半 730円／1本 1,460円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.bakerpelican.com/menu.html",
+          "verifiedAt": "2026-12-28",
+          "priceChanges": [
+            {
+              "effectiveFrom": "2027-01-04",
+              "price": "半 770円／1本 1,540円",
+              "sourceUrl": "https://www.bakerpelican.com/"
+            }
+          ],
+          "img": "../images/料理/パンのペリカン_91_山型パン.png",
+          "imageSource": "パンのペリカン 公式商品写真; https://www.bakerpelican.com/menu.html"
+        }
+      },
+      {
+        "name": "パンのペリカン",
+        "item": "小ロール（10個入）",
+        "index": 92,
+        "img": "../images/料理/パンのペリカン_92_小ロール（10個入）.png",
+        "source": "merchant_catalogue_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://www.bakerpelican.com/menu.html",
+        "sourceUrl": "https://bakerpelican.hyper-cdn.jp/img/menu_02.png",
+        "author": "パンのペリカン",
+        "identity": "小ロール（10個入）",
+        "photoRole": "official_product_category_photo",
+        "originalFormat": "PNG",
+        "dimensions": [
+          600,
+          400
+        ],
+        "originalDimensions": [
+          600,
+          400
+        ],
+        "transformation": "original PNG bytes; filename normalization only",
+        "originalSha256": "34b07539af322caff3fc8cc9a48996c88499179718f2fca29556c4c54f83e8c3",
+        "sha256": "34b07539af322caff3fc8cc9a48996c88499179718f2fca29556c4c54f83e8c3",
+        "blobSha": "d2c27cbe67ae00a5b74d1cc1f2f932d4873e5c71",
+        "byteLength": 217616,
+        "before": {
+          "item": "小ロール（10個入）",
+          "price": "860円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.bakerpelican.com/menu.html",
+          "verifiedAt": "2026-12-28",
+          "priceChanges": [
+            {
+              "effectiveFrom": "2027-01-04",
+              "price": "910円",
+              "sourceUrl": "https://www.bakerpelican.com/"
+            }
+          ]
+        },
+        "after": {
+          "item": "小ロール（10個入）",
+          "price": "860円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.bakerpelican.com/menu.html",
+          "verifiedAt": "2026-12-28",
+          "priceChanges": [
+            {
+              "effectiveFrom": "2027-01-04",
+              "price": "910円",
+              "sourceUrl": "https://www.bakerpelican.com/"
+            }
+          ],
+          "img": "../images/料理/パンのペリカン_92_小ロール（10個入）.png",
+          "imageSource": "パンのペリカン 公式商品写真; https://www.bakerpelican.com/menu.html"
+        }
+      },
+      {
+        "name": "パンのペリカン",
+        "item": "中ロール（5個入）",
+        "index": 93,
+        "img": "../images/料理/パンのペリカン_93_中ロール（5個入）.png",
+        "source": "merchant_catalogue_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://www.bakerpelican.com/menu.html",
+        "sourceUrl": "https://bakerpelican.hyper-cdn.jp/img/menu_03.png",
+        "author": "パンのペリカン",
+        "identity": "中ロール（5個入）",
+        "photoRole": "official_product_category_photo",
+        "originalFormat": "PNG",
+        "dimensions": [
+          600,
+          400
+        ],
+        "originalDimensions": [
+          600,
+          400
+        ],
+        "transformation": "original PNG bytes; filename normalization only",
+        "originalSha256": "5730bcd699d329bb136e3a4272351fb17656e8a968c1120ccc761d016ae5648d",
+        "sha256": "5730bcd699d329bb136e3a4272351fb17656e8a968c1120ccc761d016ae5648d",
+        "blobSha": "4f7dabc93b6b57371a99df94c297f956858d05d1",
+        "byteLength": 203299,
+        "before": {
+          "item": "中ロール（5個入）",
+          "price": "660円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.bakerpelican.com/menu.html",
+          "verifiedAt": "2026-12-28",
+          "priceChanges": [
+            {
+              "effectiveFrom": "2027-01-04",
+              "price": "700円",
+              "sourceUrl": "https://www.bakerpelican.com/"
+            }
+          ]
+        },
+        "after": {
+          "item": "中ロール（5個入）",
+          "price": "660円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.bakerpelican.com/menu.html",
+          "verifiedAt": "2026-12-28",
+          "priceChanges": [
+            {
+              "effectiveFrom": "2027-01-04",
+              "price": "700円",
+              "sourceUrl": "https://www.bakerpelican.com/"
+            }
+          ],
+          "img": "../images/料理/パンのペリカン_93_中ロール（5個入）.png",
+          "imageSource": "パンのペリカン 公式商品写真; https://www.bakerpelican.com/menu.html"
+        }
+      },
+      {
+        "name": "パンのペリカン",
+        "item": "中丸（5個入）",
+        "index": 94,
+        "img": "../images/料理/パンのペリカン_94_中丸（5個入）.png",
+        "source": "merchant_catalogue_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://www.bakerpelican.com/menu.html",
+        "sourceUrl": "https://bakerpelican.hyper-cdn.jp/img/menu_05.png",
+        "author": "パンのペリカン",
+        "identity": "中丸（5個入）",
+        "photoRole": "official_product_category_photo",
+        "originalFormat": "PNG",
+        "dimensions": [
+          600,
+          400
+        ],
+        "originalDimensions": [
+          600,
+          400
+        ],
+        "transformation": "original PNG bytes; filename normalization only",
+        "originalSha256": "3f957022187e4c7611f8400174d9c1b7de085796ae53e2312497e4f8b9499dd1",
+        "sha256": "3f957022187e4c7611f8400174d9c1b7de085796ae53e2312497e4f8b9499dd1",
+        "blobSha": "eaff1cb9deaf8e9bf4d928cab28ae9bba045069a",
+        "byteLength": 206862,
+        "before": {
+          "item": "中丸（5個入）",
+          "price": "710円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.bakerpelican.com/menu.html",
+          "verifiedAt": "2026-12-28",
+          "priceChanges": [
+            {
+              "effectiveFrom": "2027-01-04",
+              "price": "770円",
+              "sourceUrl": "https://www.bakerpelican.com/"
+            }
+          ]
+        },
+        "after": {
+          "item": "中丸（5個入）",
+          "price": "710円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.bakerpelican.com/menu.html",
+          "verifiedAt": "2026-12-28",
+          "priceChanges": [
+            {
+              "effectiveFrom": "2027-01-04",
+              "price": "770円",
+              "sourceUrl": "https://www.bakerpelican.com/"
+            }
+          ],
+          "img": "../images/料理/パンのペリカン_94_中丸（5個入）.png",
+          "imageSource": "パンのペリカン 公式商品写真; https://www.bakerpelican.com/menu.html"
+        }
+      },
+      {
+        "name": "パンのペリカン",
+        "item": "ドック（5個入）",
+        "index": 95,
+        "img": "../images/料理/パンのペリカン_95_ドック（5個入）.png",
+        "source": "merchant_catalogue_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://www.bakerpelican.com/menu.html",
+        "sourceUrl": "https://bakerpelican.hyper-cdn.jp/img/menu_06.png",
+        "author": "パンのペリカン",
+        "identity": "ドック（5個入）",
+        "photoRole": "official_product_category_photo",
+        "originalFormat": "PNG",
+        "dimensions": [
+          600,
+          400
+        ],
+        "originalDimensions": [
+          600,
+          400
+        ],
+        "transformation": "original PNG bytes; filename normalization only",
+        "originalSha256": "e13c871ea806ef3c7f67a0b8c5f48e5dc6348fe898209e3c27fc183bb1466c4f",
+        "sha256": "e13c871ea806ef3c7f67a0b8c5f48e5dc6348fe898209e3c27fc183bb1466c4f",
+        "blobSha": "82269ef46ad5e61de158354d6fa9aa35e9181229",
+        "byteLength": 214309,
+        "before": {
+          "item": "ドック（5個入）",
+          "price": "710円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.bakerpelican.com/menu.html",
+          "verifiedAt": "2026-12-28",
+          "priceChanges": [
+            {
+              "effectiveFrom": "2027-01-04",
+              "price": "770円",
+              "sourceUrl": "https://www.bakerpelican.com/"
+            }
+          ]
+        },
+        "after": {
+          "item": "ドック（5個入）",
+          "price": "710円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://www.bakerpelican.com/menu.html",
+          "verifiedAt": "2026-12-28",
+          "priceChanges": [
+            {
+              "effectiveFrom": "2027-01-04",
+              "price": "770円",
+              "sourceUrl": "https://www.bakerpelican.com/"
+            }
+          ],
+          "img": "../images/料理/パンのペリカン_95_ドック（5個入）.png",
+          "imageSource": "パンのペリカン 公式商品写真; https://www.bakerpelican.com/menu.html"
+        }
+      }
+    ]
+  },
+  "notes": [
+    "Official product catalogue has 6 distinct photos for 6 categories, 10 sellable sizes; size-specific photos are not asserted.",
+    "Yahoo named place route destination matches shop address; original user-provided exterior retained.",
+    "Official travel guide confirms Tawaramachi 3 minutes; no exit-specific claim from merchant."
+  ]
+}

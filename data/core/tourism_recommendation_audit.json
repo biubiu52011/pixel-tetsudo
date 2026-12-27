@@ -4,11 +4,11 @@
   "totals": {
     "shops": 265,
     "notes": 127,
-    "verified": 236,
+    "verified": 242,
     "unverified": 311,
-    "reviewedShops": 49,
+    "reviewedShops": 50,
     "reportedClosed": 0,
-    "noteOnly": 119
+    "noteOnly": 118
   },
   "shops": [
     {
@@ -2275,10 +2275,13 @@
       "officialUrls": []
     },
     {
-      "status": "pending_review",
-      "officialUrls": [],
+      "status": "source_reviewed",
+      "officialUrls": [
+        "https://www.bakerpelican.com/menu.html",
+        "https://www.bakerpelican.com/"
+      ],
       "name": "パンのペリカン",
-      "officialItems": 0,
+      "officialItems": 6,
       "legacyItems": 0,
       "visitorNotes": 0
     },

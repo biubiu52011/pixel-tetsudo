@@ -493,6 +493,27 @@ function reviewedRecommendationMappings() {
     assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
     const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
   }
+  const pelican=JSON.parse(source('data/audits/tourism-pelican-bakery-20261228.json'));
+  assert.equal(pelican.imageIntake.independentPublicationRightsVerified,false);
+  const photos=pelican.imageIntake.activeMappings;
+  assert.equal(photos.length,6);
+  assert.equal(new Set(photos.map(m=>m.sha256)).size,6);
+  for(const [i,m] of photos.entries()){
+    assert.equal(m.name,pelican.name);
+    assert.equal(m.index,90+i);
+    assert.equal(m.source,'merchant_catalogue_user_directed');
+    assert.equal(m.rightsStatus,'user_directed_no_separate_permission_check_not_independently_verified');
+    assert.equal(m.sourcePage,'https://www.bakerpelican.com/menu.html');
+    assert.match(m.sourceUrl,/^https:\/\/bakerpelican\.hyper-cdn\.jp\/img\/menu_0[1-6]\.png$/);
+    assert.equal(m.img,'../images/料理/'+m.name+'_'+m.index+'_'+m.item+'.png');
+    assert.deepEqual(m.before,pelican.contentAfter.menu[i]);assert.deepEqual(m.after,pelican.after.menu[i]);
+    const b=fs.readFileSync(path.resolve(__dirname,'..',m.img.slice(3)));
+    assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+    assert.equal(b.length,m.byteLength);assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(m.originalSha256,m.sha256);
+    assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
+    const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
+  }
   return mappings;
 }
 function execute(file, sandbox) {
@@ -513,7 +534,7 @@ test('shop routing supports food, drink, retail and play (including explicit cat
   assert.equal(getType({ tags: ['event', 'play'] }), 'event', 'event precedence remains');
 });
 
-function renderShop(spot, lang = 'ja') {
+function renderShop(spot, lang = 'ja', nowMs) {
   const article = { innerHTML: '' };
   const document = {
     title: '',
@@ -548,6 +569,7 @@ function renderShop(spot, lang = 'ja') {
   execute('js/tourism-core.js', creditSandbox);
   const core = {
     menuPhotoCredit: creditSandbox.window.TourismDetailCore.menuPhotoCredit,
+    menuPriceAt(item) { return creditSandbox.window.TourismDetailCore.menuPriceAt(item, nowMs); },
     state: { lang },
     t(key) { return messages[key] || key; },
     pageTitle(name, station) { return [name, station, 'PIXEL TETSUDO'].filter(Boolean).join(' | '); },
@@ -816,6 +838,8 @@ test('recommendations and practical visit notes are separate and generated snaps
   reviewedRecords.push({before:yagenContent.before,after:yagenContent.contentAfter});
   const shibataContent=JSON.parse(source('data/audits/tourism-shibata-products-20261228.json'));
   reviewedRecords.push({before:shibataContent.before,after:shibataContent.contentAfter});
+  const pelicanContent=JSON.parse(source('data/audits/tourism-pelican-bakery-20261228.json'));
+  reviewedRecords.push({before:pelicanContent.before,after:pelicanContent.contentAfter});
   const prior=countMedia(reviewedRecords.map(r=>r.before));
   const next=countMedia(reviewedRecords.map(r=>r.after));
   assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image - withdrawal.totals.items + restored.size - formatReview.removed.length,
@@ -2875,4 +2899,31 @@ test('柴田慶信商店：八款官方对应规格实拍、含税网店参考�
     }
     assert.doesNotMatch(html,/magewappa\.com\/products/);
   }
+});
+
+test('パンのペリカン: six photos, ten sizes, date-effective Japanese prices in four languages',()=>{
+  const data=JSON.parse(source('data/core/tourism_data.json'));
+  const audit=JSON.parse(source('data/audits/tourism-pelican-bakery-20261228.json'));
+  const spot=data.spots.find(s=>s.name===audit.name);
+  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot.coord,[35.70858226,139.79154461]);
+  assert.equal(spot.image,audit.before.image);
+  assert.equal(spot.menu.length,6);
+  const old=Date.parse('2027-01-03T14:59:59Z'), change=Date.parse('2027-01-03T15:00:00Z');
+  for(const lang of ['ja','zh','en','ko']){
+    const before=renderShop(spot,lang,old), after=renderShop(spot,lang,change);
+    assert.ok(before.includes(spot.menuPriceScope_i18n[lang]));
+    assert.ok(after.includes(spot.menuPriceScope_i18n[lang]));
+    for(const [i,m] of spot.menu.entries()){
+      assert.ok(before.includes(m.price));
+      assert.ok(after.includes(m.priceChanges[0].price));
+      assert.ok(after.includes(m.img));
+      assert.ok(after.includes(spot.menu_i18n[i][lang]));
+    }
+  }
+  const sandbox={window:{}};execute('js/tourism-core.js',sandbox);
+  const priceAt=sandbox.window.TourismDetailCore.menuPriceAt;
+  assert.equal(priceAt({price:'100円'},change),'100円');
+  assert.equal(priceAt(spot.menu[0],old),spot.menu[0].price);
+  assert.equal(priceAt(spot.menu[0],change),spot.menu[0].priceChanges[0].price);
 });

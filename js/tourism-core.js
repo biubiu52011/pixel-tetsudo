@@ -1180,6 +1180,23 @@
   }
 
   // 从 spot 组装图集：主图(index 0) + 菜单图（图注/来源/徽章随图切换）
+  // Effective-date prices are evaluated in Japan civil time, not the visitor's timezone.
+  function menuPriceAt(item, nowMs) {
+    if (!item) return '';
+    var price = item.price;
+    if (!Array.isArray(item.priceChanges) || !item.priceChanges.length) return price;
+    var day = new Date((nowMs == null ? Date.now() : nowMs) + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    var latest = '';
+    item.priceChanges.forEach(function(change) {
+      if (change && /^\d{4}-\d{2}-\d{2}$/.test(change.effectiveFrom) &&
+          change.effectiveFrom <= day && change.effectiveFrom >= latest && change.price != null) {
+        latest = change.effectiveFrom;
+        price = change.price;
+      }
+    });
+    return price;
+  }
+
   function galleryItemsForSpot(spot) {
     var items = [];
     var name = getSpotName(spot);
@@ -1194,7 +1211,7 @@
     for (var i = 0; i < menu.length; i++) {
       if (menu[i] && menu[i].img) {
         var itemText = (spot.menu_i18n && spot.menu_i18n[i] && spot.menu_i18n[i][state.lang]) || menu[i].item || '';
-        items.push({ src: menu[i].img, label: itemText, name: name, badge: badge, badgeClass: badgeClass, source: galleryAttribution(menu[i].imageSource), price: menu[i].price || '' });
+        items.push({ src: menu[i].img, label: itemText, name: name, badge: badge, badgeClass: badgeClass, source: galleryAttribution(menu[i].imageSource), price: menuPriceAt(menu[i]) || '' });
       }
     }
     // 已审核且明确纳入图集的内部看点；不改变纯文字指南或现有菜单序号。
@@ -1239,6 +1256,7 @@
 
   window.TourismDetailCore = {
     state: state,
+    menuPriceAt: menuPriceAt,
     t: t,
     escapeHtml: escapeHtml,
     pageTitle: pageTitle,

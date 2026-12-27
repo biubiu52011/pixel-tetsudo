@@ -125,6 +125,7 @@ E233-6000 代表图，不延长历史 PNG 精确授权；TrainVehicle 与 trains
 | 共用及类型视觉 | `css/tourism-styles.css`、`css/tourism-{spot,event,shop}.css` | 类型样式限定于所属页面 |
 
 `menuPriceScope_i18n` 为明确的价格适用范围，如网店含税参考价与实体店价格、库存的区别。仅有该字段时显示在推荐区及全览弹窗，不恢复通用来源提示。柴田慶信商店八张官方商品对应规格图通过 `data/audits/tourism-shibata-products-20261228.json` 逐项校验原始字节及来源；独立公开使用许可未单独核验。
+  推荐商品可选 `priceChanges`（effectiveFrom YYYY-MM-DD、price、sourceUrl）；推荐卡及图集统一按日本日期选择已生效的最近价格，不提前使用公告价格。パンのペリカン六类十规格依据官方 2027-01-04 调价公告。
 
 `TourismDetailCore.buildGuideHtml(spot)` 为景点指南入口；内部
 `buildHighlightGuideRows` 与 `buildGuideRows` 合并为单一 `guide-list`。

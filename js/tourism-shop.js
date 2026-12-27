@@ -187,6 +187,7 @@
   // 所有推荐商品共用三栏结构：图片位、名称、价格。仅真实菜品图进入图库。
   function buildMenuItem(spot, item, index) {
     var name = getMenuName(spot, item, index);
+    var price = C.menuPriceAt(item);
     var photo = '';
     if (item.img) {
       photo = '<img class="dp-dish-img" src="' + C.escapeHtml(item.img) + '" alt="' + C.escapeHtml(name)
@@ -208,8 +209,8 @@
       + C.escapeHtml(credit.license) + '</a></small>' : '';
     return '<div class="dp-dish"><div class="dp-dish-thumb">' + photo + '</div>'
       + '<div class="dp-dish-name">' + C.escapeHtml(name) + attribution + '</div>'
-      + (item.price != null && item.price !== ''
-        ? '<div class="dp-dish-price">' + C.escapeHtml(String(item.price)) + '</div>' : '')
+      + (price != null && price !== ''
+        ? '<div class="dp-dish-price">' + C.escapeHtml(String(price)) + '</div>' : '')
       + '</div>';
   }
 
