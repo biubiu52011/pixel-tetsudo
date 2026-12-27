@@ -137,6 +137,8 @@ E233-6000 代表图，不延长历史 PNG 精确授权；TrainVehicle 与 trains
 canonical 内容作者负责直接提供完整事实正文，图片只用站内图库。既有身份有依据的图片不因来源或许可记录待核自动撤引用；确有使用限制、错图、身份不明或损坏时继续隔离，待核记录不得伪装为授权。保留必要作者/许可及地图版权署名、
 站内链接、地图和当前车站机制。新增或修改观光资料时检查 canonical 正文与实际详情渲染，
 覆盖 URL、HTML/Markdown 外链和外部媒体路径负例；内部来源证据仍保留。
+旧链接兼容池 `relocatedDetails` 同时支持已核闭店的历史详情（`reported_closed`）；与现役 `spots` 分离，不显示历史地址、地图、车站交通、价格和旧店图片。
+
 `tourism-shop.js` 的迁址/闭店警告仅展示文字；`tourism-event.js` 的历届影像只展示标题，不加载外部播放器；
 `TourismDetailCore.galleryAttribution` 隔离普通图片来源地址与必要的版权署名/许可信息。
 味覚庵官网直营店主图及三款商品主图由专项审核清单精确登记，保留原有价格和店铺事实；商品与封面分别验证。图库命名规则见 `ENGINEERING.md` §6.1；`data/core/tourism_image_filename_migration.json` 记录旧路径、新路径及原始 Blob SHA。修改 canonical 图片路径时同步紧凑 JSON、离线数据及页面缓存指纹。`tests/tourism-shops.test.cjs` 读取该清单验证历史封面引用及迁移 Blob，不回写历史快照。 `tests/tourism-tag-audit.test.cjs` 持续检查现役命名契约和观光/料理图库全部图片的跨平台文件名冲突。

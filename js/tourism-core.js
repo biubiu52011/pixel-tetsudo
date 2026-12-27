@@ -223,7 +223,7 @@
   // 距离/出站指引计算：只使用当前车站已核验出口，绝不借用邻站出口。
   function computeDistance(spot, stationKey) {
     var ctx = { stationName: '', distText: '', distMain: '', distSub: '' };
-    if (spot && spot.businessStatus === 'relocated') return ctx;
+    if (spot && (spot.businessStatus === 'relocated' || spot.businessStatus === 'reported_closed')) return ctx;
     if (window.DataLoader && !window.DataLoader.isLoaded()) return ctx;
     var coord = getValidCoordinates(spot);
     var mapLat = coord ? coord[0] : null;
@@ -658,7 +658,7 @@
       if (pageType && getSpotType(target) !== pageType[1].toLowerCase()) {
         unavailable(); return;
       }
-      if (target.businessStatus === 'relocated') {
+      if (target.businessStatus === 'relocated' || target.businessStatus === 'reported_closed') {
         stationKey = null;
         state.currentStationKey = null;
       }

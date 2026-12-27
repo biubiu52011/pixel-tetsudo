@@ -803,8 +803,9 @@ test('recommendations and practical visit notes are separate and generated snaps
   assert.equal(migration.changes.filter(c => c.previous.coverRole === 'illustration').length, 9);
   const byName = new Map(data.spots.map(s => [s.name,s]));
   const relocated = new Map(['tourism_identity_review_batch04.json','tourism_identity_review_batch05.json','tourism_identity_review_batch07.json'].flatMap(f=>JSON.parse(source('data/core/'+f)).records).map(r=>[r.name,r.currentName]));
+  const shibataClosure=JSON.parse(source('data/audits/tourism-shibata-asakusa-closure-20261228.json'));
   const retiredEntities = new Set(JSON.parse(source('data/core/tourism_entity_review_batches13_16.json')).records.filter(r=>!r.after || r.action==='replace').map(r=>r.name));
-  for (const r of reconciliation.records.filter(r=>!r.after)) retiredEntities.add(r.name);
+  for (const r of [...reconciliation.records,shibataClosure].filter(r=>!r.after)) retiredEntities.add(r.name);
   const deleted = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
   const brandReview = JSON.parse(source('data/core/tourism_brand_review_ch01.json')).records;
   for (const r of brandReview) { if (r.action === 'replace' || r.action === 'retire') retiredEntities.add(r.name); else if (r.before && r.after && r.name !== r.after.name) relocated.set(r.name,r.after.name); }
@@ -826,7 +827,7 @@ test('recommendations and practical visit notes are separate and generated snaps
   for (const c of migration.changes) {
     for (const lang of ['ja','zh','en','ko']) assert.ok(c.previous_i18n[lang]);
     if (c.previous.cover) {
-      const archive = reconciliation.records.find(r=>!r.after && r.name===c.name && r.archivedImage?.original===c.previous.cover)?.archivedImage;
+      const archive = [...reconciliation.records,shibataClosure].find(r=>!r.after && r.name===c.name && r.archivedImage?.original===c.previous.cover)?.archivedImage;
       const original=c.previous.cover.replace(/^\.\.\//,'');
       const renamed=archive ? undefined : movedImages.get(original);
       const rel=archive ? archive.path : renamed ? renamed.new : formatArchives.get(original)?.new || original;
@@ -1403,7 +1404,7 @@ test('batch 02 removes generic time and duplicate prices from source while retai
  assert.equal(audit.changes.length,225);
  const removed = new Set(JSON.parse(source('data/core/tourism_permanent_closure_archive.json')).records.map(r=>r.name));
  const retired = new Set(JSON.parse(source('data/core/tourism_entity_review_batches13_16.json')).records.filter(r=>!r.after || r.action==='replace').map(r=>r.name));
- for(const r of JSON.parse(source('data/core/tourism_ci_reconciliation_20261215.json')).records.filter(r=>!r.after)) retired.add(r.name);
+ for(const r of [...JSON.parse(source('data/core/tourism_ci_reconciliation_20261215.json')).records,JSON.parse(source('data/audits/tourism-shibata-asakusa-closure-20261228.json'))].filter(r=>!r.after)) retired.add(r.name);
  const brandReview=JSON.parse(source('data/core/tourism_brand_review_ch01.json')).records;
  for(const r of brandReview) if(r.action==='replace'||r.action==='retire') retired.add(r.name);
  for(const r of JSON.parse(source('data/core/tourism_red_rock_review_20261215.json')).records){assert.equal(r.before.name,r.name);assert.equal(r.after.name,r.currentName);assert.ok(data.spots.some(s=>s.name===r.currentName));assert.ok(!data.spots.some(s=>s.name===r.name));retired.add(r.name);}
@@ -2781,5 +2782,35 @@ test('やげん堀：江户两国创始、浅草本店现行营业及五项独�
     for(const [i,m] of spot.menu.entries()){assert.ok(html.includes(m.img));assert.ok(html.includes(spot.menu_i18n[i][lang]));}
     assert.ok(spot.hours_i18n[lang].includes('18:00'));assert.doesNotMatch(html,/19:00/);
     assert.doesNotMatch(html,/taito-miyage|sakura.ne.jp/);
+  }
+});
+
+test('柴田慶信商店浅草店：官方闭店，四语历史链接不再提供到店指引', () => {
+  const data=JSON.parse(source('data/core/tourism_data.json'));
+  const audit=JSON.parse(source('data/audits/tourism-shibata-asakusa-closure-20261228.json'));
+  const spot=data.relocatedDetails.find(s=>s.name===audit.name);
+  assert.deepEqual(spot,audit.legacyDetail);
+  assert.equal(audit.after,null);
+  assert.equal(spot.businessStatus,'reported_closed');
+  assert.ok(!data.spots.some(s=>s.name===audit.name));
+  assert.ok(!JSON.parse(source('data/core/tourism_recommendation_audit.json')).shops.some(s=>s.name===audit.name));
+  for(const k of ['coord','address','dist','fee','fee_i18n','image','menu']) assert.equal(spot[k],undefined,k);
+  assert.ok(!fs.existsSync(path.resolve(__dirname,'..',audit.archivedImage.original.replace(/^\.\.\//,''))));
+  const bytes=fs.readFileSync(path.resolve(__dirname,'..',audit.archivedImage.path));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),audit.archivedImage.sha256);
+  for (const lang of ['ja','zh','en','ko']) {
+    for (const name of [spot.name,audit.before.name_i18n[lang]]) {
+      const article={innerHTML:''};
+      const document={title:'Pixel Tetsudo',getElementById(id){return id==='articleContainer'?article:null;},querySelector(){return null;},querySelectorAll(){return [];},addEventListener(){}};
+      const window={currentLang:lang,location:{pathname:'/pages/tourism-shop.html',search:'?station=Nippori&name='+encodeURIComponent(name)},TOURISM_SPOTS:data.spots,TOURISM_RELOCATED_DETAILS:data.relocatedDetails,DataLoader:{getTourismStatus(){return 'ready';},isLoaded(){return true;},load(){return Promise.resolve();}},addEventListener(){}};
+      const sandbox={window,document,URLSearchParams};
+      execute('js/tourism-type.js',sandbox); execute('js/tourism-core.js',sandbox); execute('js/tourism-shop.js',sandbox);
+      assert.match(article.innerHTML,/article-content--shop/);
+      assert.ok(article.innerHTML.includes(spot.hours_i18n[lang]),lang);
+      assert.match(article.innerHTML,/2025/);
+      assert.doesNotMatch(article.innerHTML,/id="tourismMap"|雷門1-13-10|10:30|12,000/);
+      assert.equal(window.TourismDetailCore.state.currentStationKey,null);
+      assert.equal(window.TourismDetailCore.computeDistance(spot,'Nippori').stationName,'');
+    }
   }
 });
