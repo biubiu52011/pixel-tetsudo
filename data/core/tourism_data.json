@@ -29500,15 +29500,15 @@
         35.712231,
         139.79437
       ],
-      "dist": "浅草駅より徒歩6分",
-      "desc": "浅草で創業1625年・七味唐辛子発祥の老舗。好みの辛さと薬味の配合で自分だけのオリジナル七味を作れる。",
+      "dist": "東京メトロ銀座線・東武スカイツリーライン 浅草駅 徒歩7分／都営浅草線 浅草駅 徒歩10分／つくばエクスプレス 浅草駅 徒歩6分",
+      "desc": "1625年（寛永2年）に江戸・両国の薬研堀で創業した七味唐辛子の老舗。初代徳右衛門が漢方薬をヒントに七種の素材を組み合わせたと伝わる。現在の新仲見世本店は浅草の新仲見世通りにある。\n\n唐辛子・焼唐辛子・黒ごま・陳皮・山椒・けしの実・麻の実を使い、大辛・中辛・小辛を基本に好みの辛さや香りに合わせて店頭で調合してもらえる。一味唐辛子や粉山椒も取り扱う。",
       "tags": [
         "all",
         "history",
         "shopping"
       ],
       "image": "../images/観光地/やげん堀 新仲見世本店.jpg",
-      "hours": "平日10:00～18:00、土日祝10:00～19:00／無休",
+      "hours": "10:00～18:00",
       "fee": "七味唐辛子 540円〜",
       "name_i18n": {
         "ja": "やげん堀 新仲見世本店",
@@ -29517,24 +29517,107 @@
         "ko": "야겐보리 신나카미세 본점"
       },
       "desc_i18n": {
-        "ja": "浅草で創業1625年・七味唐辛子発祥の老舗。好みの辛さと薬味の配合で自分だけのオリジナル七味を作れる。",
-        "zh": "浅草创业1625年、七味唐辛子发祥的老店。可按喜欢的辣度与配料比例，制作专属七味。",
-        "en": "A 1625-founded Asakusa store where shichimi spice originated; mix your own blend of heat level and seven botanicals.",
-        "ko": "아사쿠사 창업 1625년, 시치미 고추 발상 노포. 취향의 매운맛과 향료 배합으로 오리지널 시치미 제조."
+        "ja": "1625年（寛永2年）に江戸・両国の薬研堀で創業した七味唐辛子の老舗。初代徳右衛門が漢方薬をヒントに七種の素材を組み合わせたと伝わる。現在の新仲見世本店は浅草の新仲見世通りにある。\n\n唐辛子・焼唐辛子・黒ごま・陳皮・山椒・けしの実・麻の実を使い、大辛・中辛・小辛を基本に好みの辛さや香りに合わせて店頭で調合してもらえる。一味唐辛子や粉山椒も取り扱う。",
+        "zh": "1625年（宽永二年）创立于江户两国药研堀的七味辣椒老字号。相传初代德右卫门从汉方药获得灵感，将七种原料调配成香辛料。如今的新仲见世本店位于浅草新仲见世通。\n\n七味以辣椒、烘烤辣椒、黑芝麻、陈皮、山椒、罂粟籽及麻籽调配。可在店内以大辣、中辣、小辣为基础，按喜好调整辣度和香气，另有一味辣椒粉及山椒粉。",
+        "en": "A historic shichimi spice maker founded in Edo’s Ryogoku Yagenbori in 1625. Its founder Tokuuemon reportedly took inspiration from herbal medicine to create the seven-ingredient blend. Today its main shop stands on Shin-Nakamise Street in Asakusa.\n\nThe blend uses chili, roasted chili, black sesame, citrus peel, sansho, poppy seed and hemp seed. Customers can choose hot, medium or mild as a base and request a custom balance of heat and aroma at the counter. The shop also offers ichimi chili powder and ground sansho.",
+        "ko": "1625년(간에이 2년) 에도 료고쿠의 야겐보리에서 창업한 시치미 고추 전문 노포다. 초대 도쿠에몬이 한방약에서 영감을 얻어 일곱 가지 재료를 배합했다고 전해진다. 현재 본점은 아사쿠사 신나카미세 거리에 있다.\n\n고추, 볶은 고추, 검은깨, 진피, 산초, 양귀비씨, 대마씨로 배합하며 매운맛·중간맛·순한맛을 기본으로 취향에 맞게 매운맛과 향을 조절해 준다. 이치미 고춧가루와 산초 가루도 판매한다."
       },
       "hours_i18n": {
-        "ja": "平日10:00～18:00、土日祝10:00～19:00／無休",
-        "zh": "平日10:00-18:00、周末祝10:00-19:00／无休",
-        "en": "Weekdays 10-18, weekends/hol 10-19 / open",
-        "ko": "평일 10-18, 주말·공휴일 10-19 / 무휴"
+        "ja": "10:00～18:00",
+        "zh": "10:00–18:00",
+        "en": "10:00–18:00",
+        "ko": "10:00~18:00"
       },
       "fee_i18n": {
         "ja": "七味唐辛子 540円〜",
-        "zh": "七味粉 540日元起",
-        "en": "Shichimi from 540 JPY",
-        "ko": "시치미 540엔~"
+        "zh": "七味辣椒粉 540日元起",
+        "en": "Shichimi from ¥540",
+        "ko": "시치미 고춧가루 540엔~"
       },
-      "address": "東京都台東区浅草1-28-3"
+      "address": "東京都台東区浅草1-28-3",
+      "menu": [
+        {
+          "item": "七味唐辛子（中辛）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=4",
+          "verifiedAt": "2026-12-27",
+          "price": "540円",
+          "img": "../images/料理/やげん堀 新仲見世本店_90_七味唐辛子（中辛）.jpg",
+          "imageSource": "台東区観光みやげ品協会; https://www.taito-miyage.tokyo/shops/14"
+        },
+        {
+          "item": "七味唐辛子（大辛）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=3",
+          "verifiedAt": "2026-12-27",
+          "price": "540円",
+          "img": "../images/料理/やげん堀 新仲見世本店_91_七味唐辛子（大辛）.jpg",
+          "imageSource": "台東区観光みやげ品協会; https://www.taito-miyage.tokyo/shops/14"
+        },
+        {
+          "item": "七味唐辛子（小辛）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=5",
+          "verifiedAt": "2026-12-27",
+          "price": "540円",
+          "img": "../images/料理/やげん堀 新仲見世本店_92_七味唐辛子（小辛）.jpg",
+          "imageSource": "台東区観光みやげ品協会; https://www.taito-miyage.tokyo/shops/14"
+        },
+        {
+          "item": "一味唐辛子",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=6",
+          "verifiedAt": "2026-12-27",
+          "price": "540円",
+          "img": "../images/料理/やげん堀 新仲見世本店_93_一味唐辛子.jpg",
+          "imageSource": "台東区観光みやげ品協会; https://www.taito-miyage.tokyo/shops/14"
+        },
+        {
+          "item": "粉山椒",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=7",
+          "verifiedAt": "2026-12-27",
+          "img": "../images/料理/やげん堀 新仲見世本店_94_粉山椒.jpg",
+          "imageSource": "台東区観光みやげ品協会; https://www.taito-miyage.tokyo/shops/14"
+        }
+      ],
+      "menu_i18n": [
+        {
+          "ja": "七味唐辛子（中辛）",
+          "zh": "七味辣椒粉（中辣）",
+          "en": "Shichimi (medium)",
+          "ko": "시치미(중간맛)"
+        },
+        {
+          "ja": "七味唐辛子（大辛）",
+          "zh": "七味辣椒粉（大辣）",
+          "en": "Shichimi (hot)",
+          "ko": "시치미(매운맛)"
+        },
+        {
+          "ja": "七味唐辛子（小辛）",
+          "zh": "七味辣椒粉（小辣）",
+          "en": "Shichimi (mild)",
+          "ko": "시치미(순한맛)"
+        },
+        {
+          "ja": "一味唐辛子",
+          "zh": "一味辣椒粉",
+          "en": "Ichimi chili powder",
+          "ko": "이치미 고춧가루"
+        },
+        {
+          "ja": "粉山椒",
+          "zh": "山椒粉",
+          "en": "Ground sansho",
+          "ko": "산초 가루"
+        }
+      ]
     },
     {
       "name": "山本そろばん店",

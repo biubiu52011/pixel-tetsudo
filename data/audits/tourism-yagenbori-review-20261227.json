@@ -1,0 +1,544 @@
+{
+  "date": "2026-12-27",
+  "name": "やげん堀 新仲見世本店",
+  "base": "e4000c141f001603b980ec8d0811c285193b85bf",
+  "sources": [
+    "https://yagenbori.jp/store/",
+    "https://yagenbori.jp/company/",
+    "https://www.asakusa-shinnaka.com/shop-info/1484/",
+    "https://www.taito-miyage.tokyo/shops/14",
+    "https://yagenbori-s.sakura.ne.jp/products/list.php?category_id=1",
+    "https://asakusa-navi.jp/shop/11570/",
+    "https://yagenbori.jp/2538/"
+  ],
+  "before": {
+    "name": "やげん堀 新仲見世本店",
+    "coord": [
+      35.712231,
+      139.79437
+    ],
+    "dist": "浅草駅より徒歩6分",
+    "desc": "浅草で創業1625年・七味唐辛子発祥の老舗。好みの辛さと薬味の配合で自分だけのオリジナル七味を作れる。",
+    "tags": [
+      "all",
+      "history",
+      "shopping"
+    ],
+    "image": "../images/観光地/やげん堀 新仲見世本店.jpg",
+    "hours": "平日10:00～18:00、土日祝10:00～19:00／無休",
+    "fee": "七味唐辛子 540円〜",
+    "name_i18n": {
+      "ja": "やげん堀 新仲見世本店",
+      "zh": "Yagenbori 新仲见世本店",
+      "en": "Yagenbori Shin-Nakamise Honten",
+      "ko": "야겐보리 신나카미세 본점"
+    },
+    "desc_i18n": {
+      "ja": "浅草で創業1625年・七味唐辛子発祥の老舗。好みの辛さと薬味の配合で自分だけのオリジナル七味を作れる。",
+      "zh": "浅草创业1625年、七味唐辛子发祥的老店。可按喜欢的辣度与配料比例，制作专属七味。",
+      "en": "A 1625-founded Asakusa store where shichimi spice originated; mix your own blend of heat level and seven botanicals.",
+      "ko": "아사쿠사 창업 1625년, 시치미 고추 발상 노포. 취향의 매운맛과 향료 배합으로 오리지널 시치미 제조."
+    },
+    "hours_i18n": {
+      "ja": "平日10:00～18:00、土日祝10:00～19:00／無休",
+      "zh": "平日10:00-18:00、周末祝10:00-19:00／无休",
+      "en": "Weekdays 10-18, weekends/hol 10-19 / open",
+      "ko": "평일 10-18, 주말·공휴일 10-19 / 무휴"
+    },
+    "fee_i18n": {
+      "ja": "七味唐辛子 540円〜",
+      "zh": "七味粉 540日元起",
+      "en": "Shichimi from 540 JPY",
+      "ko": "시치미 540엔~"
+    },
+    "address": "東京都台東区浅草1-28-3"
+  },
+  "contentAfter": {
+    "name": "やげん堀 新仲見世本店",
+    "coord": [
+      35.712231,
+      139.79437
+    ],
+    "dist": "東京メトロ銀座線・東武スカイツリーライン 浅草駅 徒歩7分／都営浅草線 浅草駅 徒歩10分／つくばエクスプレス 浅草駅 徒歩6分",
+    "desc": "1625年（寛永2年）に江戸・両国の薬研堀で創業した七味唐辛子の老舗。初代徳右衛門が漢方薬をヒントに七種の素材を組み合わせたと伝わる。現在の新仲見世本店は浅草の新仲見世通りにある。\n\n唐辛子・焼唐辛子・黒ごま・陳皮・山椒・けしの実・麻の実を使い、大辛・中辛・小辛を基本に好みの辛さや香りに合わせて店頭で調合してもらえる。一味唐辛子や粉山椒も取り扱う。",
+    "tags": [
+      "all",
+      "history",
+      "shopping"
+    ],
+    "image": "../images/観光地/やげん堀 新仲見世本店.jpg",
+    "hours": "10:00～18:00",
+    "fee": "七味唐辛子 540円〜",
+    "name_i18n": {
+      "ja": "やげん堀 新仲見世本店",
+      "zh": "Yagenbori 新仲见世本店",
+      "en": "Yagenbori Shin-Nakamise Honten",
+      "ko": "야겐보리 신나카미세 본점"
+    },
+    "desc_i18n": {
+      "ja": "1625年（寛永2年）に江戸・両国の薬研堀で創業した七味唐辛子の老舗。初代徳右衛門が漢方薬をヒントに七種の素材を組み合わせたと伝わる。現在の新仲見世本店は浅草の新仲見世通りにある。\n\n唐辛子・焼唐辛子・黒ごま・陳皮・山椒・けしの実・麻の実を使い、大辛・中辛・小辛を基本に好みの辛さや香りに合わせて店頭で調合してもらえる。一味唐辛子や粉山椒も取り扱う。",
+      "zh": "1625年（宽永二年）创立于江户两国药研堀的七味辣椒老字号。相传初代德右卫门从汉方药获得灵感，将七种原料调配成香辛料。如今的新仲见世本店位于浅草新仲见世通。\n\n七味以辣椒、烘烤辣椒、黑芝麻、陈皮、山椒、罂粟籽及麻籽调配。可在店内以大辣、中辣、小辣为基础，按喜好调整辣度和香气，另有一味辣椒粉及山椒粉。",
+      "en": "A historic shichimi spice maker founded in Edo’s Ryogoku Yagenbori in 1625. Its founder Tokuuemon reportedly took inspiration from herbal medicine to create the seven-ingredient blend. Today its main shop stands on Shin-Nakamise Street in Asakusa.\n\nThe blend uses chili, roasted chili, black sesame, citrus peel, sansho, poppy seed and hemp seed. Customers can choose hot, medium or mild as a base and request a custom balance of heat and aroma at the counter. The shop also offers ichimi chili powder and ground sansho.",
+      "ko": "1625년(간에이 2년) 에도 료고쿠의 야겐보리에서 창업한 시치미 고추 전문 노포다. 초대 도쿠에몬이 한방약에서 영감을 얻어 일곱 가지 재료를 배합했다고 전해진다. 현재 본점은 아사쿠사 신나카미세 거리에 있다.\n\n고추, 볶은 고추, 검은깨, 진피, 산초, 양귀비씨, 대마씨로 배합하며 매운맛·중간맛·순한맛을 기본으로 취향에 맞게 매운맛과 향을 조절해 준다. 이치미 고춧가루와 산초 가루도 판매한다."
+    },
+    "hours_i18n": {
+      "ja": "10:00～18:00",
+      "zh": "10:00–18:00",
+      "en": "10:00–18:00",
+      "ko": "10:00~18:00"
+    },
+    "fee_i18n": {
+      "ja": "七味唐辛子 540円〜",
+      "zh": "七味辣椒粉 540日元起",
+      "en": "Shichimi from ¥540",
+      "ko": "시치미 고춧가루 540엔~"
+    },
+    "address": "東京都台東区浅草1-28-3",
+    "menu": [
+      {
+        "item": "七味唐辛子（中辛）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=4",
+        "verifiedAt": "2026-12-27",
+        "price": "540円"
+      },
+      {
+        "item": "七味唐辛子（大辛）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=3",
+        "verifiedAt": "2026-12-27",
+        "price": "540円"
+      },
+      {
+        "item": "七味唐辛子（小辛）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=5",
+        "verifiedAt": "2026-12-27",
+        "price": "540円"
+      },
+      {
+        "item": "一味唐辛子",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=6",
+        "verifiedAt": "2026-12-27",
+        "price": "540円"
+      },
+      {
+        "item": "粉山椒",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=7",
+        "verifiedAt": "2026-12-27"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "七味唐辛子（中辛）",
+        "zh": "七味辣椒粉（中辣）",
+        "en": "Shichimi (medium)",
+        "ko": "시치미(중간맛)"
+      },
+      {
+        "ja": "七味唐辛子（大辛）",
+        "zh": "七味辣椒粉（大辣）",
+        "en": "Shichimi (hot)",
+        "ko": "시치미(매운맛)"
+      },
+      {
+        "ja": "七味唐辛子（小辛）",
+        "zh": "七味辣椒粉（小辣）",
+        "en": "Shichimi (mild)",
+        "ko": "시치미(순한맛)"
+      },
+      {
+        "ja": "一味唐辛子",
+        "zh": "一味辣椒粉",
+        "en": "Ichimi chili powder",
+        "ko": "이치미 고춧가루"
+      },
+      {
+        "ja": "粉山椒",
+        "zh": "山椒粉",
+        "en": "Ground sansho",
+        "ko": "산초 가루"
+      }
+    ]
+  },
+  "after": {
+    "name": "やげん堀 新仲見世本店",
+    "coord": [
+      35.712231,
+      139.79437
+    ],
+    "dist": "東京メトロ銀座線・東武スカイツリーライン 浅草駅 徒歩7分／都営浅草線 浅草駅 徒歩10分／つくばエクスプレス 浅草駅 徒歩6分",
+    "desc": "1625年（寛永2年）に江戸・両国の薬研堀で創業した七味唐辛子の老舗。初代徳右衛門が漢方薬をヒントに七種の素材を組み合わせたと伝わる。現在の新仲見世本店は浅草の新仲見世通りにある。\n\n唐辛子・焼唐辛子・黒ごま・陳皮・山椒・けしの実・麻の実を使い、大辛・中辛・小辛を基本に好みの辛さや香りに合わせて店頭で調合してもらえる。一味唐辛子や粉山椒も取り扱う。",
+    "tags": [
+      "all",
+      "history",
+      "shopping"
+    ],
+    "image": "../images/観光地/やげん堀 新仲見世本店.jpg",
+    "hours": "10:00～18:00",
+    "fee": "七味唐辛子 540円〜",
+    "name_i18n": {
+      "ja": "やげん堀 新仲見世本店",
+      "zh": "Yagenbori 新仲见世本店",
+      "en": "Yagenbori Shin-Nakamise Honten",
+      "ko": "야겐보리 신나카미세 본점"
+    },
+    "desc_i18n": {
+      "ja": "1625年（寛永2年）に江戸・両国の薬研堀で創業した七味唐辛子の老舗。初代徳右衛門が漢方薬をヒントに七種の素材を組み合わせたと伝わる。現在の新仲見世本店は浅草の新仲見世通りにある。\n\n唐辛子・焼唐辛子・黒ごま・陳皮・山椒・けしの実・麻の実を使い、大辛・中辛・小辛を基本に好みの辛さや香りに合わせて店頭で調合してもらえる。一味唐辛子や粉山椒も取り扱う。",
+      "zh": "1625年（宽永二年）创立于江户两国药研堀的七味辣椒老字号。相传初代德右卫门从汉方药获得灵感，将七种原料调配成香辛料。如今的新仲见世本店位于浅草新仲见世通。\n\n七味以辣椒、烘烤辣椒、黑芝麻、陈皮、山椒、罂粟籽及麻籽调配。可在店内以大辣、中辣、小辣为基础，按喜好调整辣度和香气，另有一味辣椒粉及山椒粉。",
+      "en": "A historic shichimi spice maker founded in Edo’s Ryogoku Yagenbori in 1625. Its founder Tokuuemon reportedly took inspiration from herbal medicine to create the seven-ingredient blend. Today its main shop stands on Shin-Nakamise Street in Asakusa.\n\nThe blend uses chili, roasted chili, black sesame, citrus peel, sansho, poppy seed and hemp seed. Customers can choose hot, medium or mild as a base and request a custom balance of heat and aroma at the counter. The shop also offers ichimi chili powder and ground sansho.",
+      "ko": "1625년(간에이 2년) 에도 료고쿠의 야겐보리에서 창업한 시치미 고추 전문 노포다. 초대 도쿠에몬이 한방약에서 영감을 얻어 일곱 가지 재료를 배합했다고 전해진다. 현재 본점은 아사쿠사 신나카미세 거리에 있다.\n\n고추, 볶은 고추, 검은깨, 진피, 산초, 양귀비씨, 대마씨로 배합하며 매운맛·중간맛·순한맛을 기본으로 취향에 맞게 매운맛과 향을 조절해 준다. 이치미 고춧가루와 산초 가루도 판매한다."
+    },
+    "hours_i18n": {
+      "ja": "10:00～18:00",
+      "zh": "10:00–18:00",
+      "en": "10:00–18:00",
+      "ko": "10:00~18:00"
+    },
+    "fee_i18n": {
+      "ja": "七味唐辛子 540円〜",
+      "zh": "七味辣椒粉 540日元起",
+      "en": "Shichimi from ¥540",
+      "ko": "시치미 고춧가루 540엔~"
+    },
+    "address": "東京都台東区浅草1-28-3",
+    "menu": [
+      {
+        "item": "七味唐辛子（中辛）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=4",
+        "verifiedAt": "2026-12-27",
+        "price": "540円",
+        "img": "../images/料理/やげん堀 新仲見世本店_90_七味唐辛子（中辛）.jpg",
+        "imageSource": "台東区観光みやげ品協会; https://www.taito-miyage.tokyo/shops/14"
+      },
+      {
+        "item": "七味唐辛子（大辛）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=3",
+        "verifiedAt": "2026-12-27",
+        "price": "540円",
+        "img": "../images/料理/やげん堀 新仲見世本店_91_七味唐辛子（大辛）.jpg",
+        "imageSource": "台東区観光みやげ品協会; https://www.taito-miyage.tokyo/shops/14"
+      },
+      {
+        "item": "七味唐辛子（小辛）",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=5",
+        "verifiedAt": "2026-12-27",
+        "price": "540円",
+        "img": "../images/料理/やげん堀 新仲見世本店_92_七味唐辛子（小辛）.jpg",
+        "imageSource": "台東区観光みやげ品協会; https://www.taito-miyage.tokyo/shops/14"
+      },
+      {
+        "item": "一味唐辛子",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=6",
+        "verifiedAt": "2026-12-27",
+        "price": "540円",
+        "img": "../images/料理/やげん堀 新仲見世本店_93_一味唐辛子.jpg",
+        "imageSource": "台東区観光みやげ品協会; https://www.taito-miyage.tokyo/shops/14"
+      },
+      {
+        "item": "粉山椒",
+        "kind": "product",
+        "sourceType": "official",
+        "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=7",
+        "verifiedAt": "2026-12-27",
+        "img": "../images/料理/やげん堀 新仲見世本店_94_粉山椒.jpg",
+        "imageSource": "台東区観光みやげ品協会; https://www.taito-miyage.tokyo/shops/14"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "七味唐辛子（中辛）",
+        "zh": "七味辣椒粉（中辣）",
+        "en": "Shichimi (medium)",
+        "ko": "시치미(중간맛)"
+      },
+      {
+        "ja": "七味唐辛子（大辛）",
+        "zh": "七味辣椒粉（大辣）",
+        "en": "Shichimi (hot)",
+        "ko": "시치미(매운맛)"
+      },
+      {
+        "ja": "七味唐辛子（小辛）",
+        "zh": "七味辣椒粉（小辣）",
+        "en": "Shichimi (mild)",
+        "ko": "시치미(순한맛)"
+      },
+      {
+        "ja": "一味唐辛子",
+        "zh": "一味辣椒粉",
+        "en": "Ichimi chili powder",
+        "ko": "이치미 고춧가루"
+      },
+      {
+        "ja": "粉山椒",
+        "zh": "山椒粉",
+        "en": "Ground sansho",
+        "ko": "산초 가루"
+      }
+    ]
+  },
+  "baselineMenuMissing": 433,
+  "addedMenuItems": 5,
+  "remainingMenuMissing": 433,
+  "coordinateEvidence": {
+    "coord": [
+      35.712231,
+      139.79437
+    ],
+    "associationEmbeddedMapCenter": [
+      35.712227,
+      139.79437
+    ],
+    "googlePlaceIdentity": "0x0:0x21ce9289f4497182",
+    "note": "Association Google Maps embed is consistent with existing point (~0.45 m); its center is not a surveyed entrance. No coordinate or originating station migration."
+  },
+  "priceEvidence": {
+    "fourItems": "540 yen each on association listing and current brand online catalog; exact in-store price may change",
+    "sansho": "Association lists 540 yen; current official online catalog lists 1080 yen. No current in-store price established, so no price displayed."
+  },
+  "cover": {
+    "path": "images/観光地/やげん堀 新仲見世本店.jpg",
+    "sha256": "46b1af2ffef9439606334cbb5da9b1de8d1daad2b2b6ebb14c1f0a4b70b2ec3d",
+    "note": "Existing high-quality blending photograph retained; source/rights not independently established, lower-resolution historical storefront photo not substituted."
+  },
+  "imageIntake": {
+    "userDirective": "处理图片素材时不用纠结授权",
+    "independentPublicationRightsVerified": false,
+    "activeMappings": [
+      {
+        "name": "やげん堀 新仲見世本店",
+        "item": "七味唐辛子（中辛）",
+        "index": 90,
+        "source": "association_listing_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://www.taito-miyage.tokyo/shops/14",
+        "sourceUrl": "https://www.taito-miyage.tokyo/storage/shops/recommend/yagenbori_p_03.jpg",
+        "identity": "Association page labels each product; original package photo visually matched to exact spice/heat variant.",
+        "author": "台東区観光みやげ品協会掲載写真（撮影者未確認）",
+        "photoRole": "product_package_photo",
+        "img": "../images/料理/やげん堀 新仲見世本店_90_七味唐辛子（中辛）.jpg",
+        "originalDimensions": [
+          2144,
+          3616
+        ],
+        "dimensions": [
+          534,
+          900
+        ],
+        "originalSha256": "82ffbd618b158b23433e1496c409a9a37592daac05868a78a230ad61f5a5daa3",
+        "sha256": "f2c64f20751bd4aca74607be5cf9498e0886e618d024f3368212373a20f18065",
+        "byteLength": 73843,
+        "blobSha": "ea49b8b1854fe9c7b4f599eb63e312c1905d1494",
+        "transformation": "resize longest side to 900 px, JPEG re-encode, strip metadata, no crop",
+        "before": {
+          "item": "七味唐辛子（中辛）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=4",
+          "verifiedAt": "2026-12-27",
+          "price": "540円"
+        },
+        "after": {
+          "item": "七味唐辛子（中辛）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=4",
+          "verifiedAt": "2026-12-27",
+          "price": "540円",
+          "img": "../images/料理/やげん堀 新仲見世本店_90_七味唐辛子（中辛）.jpg",
+          "imageSource": "台東区観光みやげ品協会; https://www.taito-miyage.tokyo/shops/14"
+        }
+      },
+      {
+        "name": "やげん堀 新仲見世本店",
+        "item": "七味唐辛子（大辛）",
+        "index": 91,
+        "source": "association_listing_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://www.taito-miyage.tokyo/shops/14",
+        "sourceUrl": "https://www.taito-miyage.tokyo/storage/shops/recommend/yagenbori_p_04.jpg",
+        "identity": "Association page labels each product; original package photo visually matched to exact spice/heat variant.",
+        "author": "台東区観光みやげ品協会掲載写真（撮影者未確認）",
+        "photoRole": "product_package_photo",
+        "img": "../images/料理/やげん堀 新仲見世本店_91_七味唐辛子（大辛）.jpg",
+        "originalDimensions": [
+          2130,
+          3606
+        ],
+        "dimensions": [
+          532,
+          900
+        ],
+        "originalSha256": "a2dd7ec411ad6b8feb269c901008545a303146e17df7846595d030849ea05a1b",
+        "sha256": "0c1f8f68cab92f9cc377a1ac69e590e25898d899ce899b6278a8343d030df14e",
+        "byteLength": 74880,
+        "blobSha": "622dd2e6c4f599f0ed639f204ec85e4b5cb4c2ad",
+        "transformation": "resize longest side to 900 px, JPEG re-encode, strip metadata, no crop",
+        "before": {
+          "item": "七味唐辛子（大辛）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=3",
+          "verifiedAt": "2026-12-27",
+          "price": "540円"
+        },
+        "after": {
+          "item": "七味唐辛子（大辛）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=3",
+          "verifiedAt": "2026-12-27",
+          "price": "540円",
+          "img": "../images/料理/やげん堀 新仲見世本店_91_七味唐辛子（大辛）.jpg",
+          "imageSource": "台東区観光みやげ品協会; https://www.taito-miyage.tokyo/shops/14"
+        }
+      },
+      {
+        "name": "やげん堀 新仲見世本店",
+        "item": "七味唐辛子（小辛）",
+        "index": 92,
+        "source": "association_listing_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://www.taito-miyage.tokyo/shops/14",
+        "sourceUrl": "https://www.taito-miyage.tokyo/storage/shops/recommend/yagenbori_p_05.jpg",
+        "identity": "Association page labels each product; original package photo visually matched to exact spice/heat variant.",
+        "author": "台東区観光みやげ品協会掲載写真（撮影者未確認）",
+        "photoRole": "product_package_photo",
+        "img": "../images/料理/やげん堀 新仲見世本店_92_七味唐辛子（小辛）.jpg",
+        "originalDimensions": [
+          2088,
+          3582
+        ],
+        "dimensions": [
+          525,
+          900
+        ],
+        "originalSha256": "b96eee4838e5c038fdbae66c102cd00d77d3babc070c4b77ea6cea408b109892",
+        "sha256": "d7b3f9a35edfe93a6c23f07944237bf2bebde2657133999784ea1eafd407066c",
+        "byteLength": 75069,
+        "blobSha": "afb6ed218f40de24fc13d72a212e81ec2585c76b",
+        "transformation": "resize longest side to 900 px, JPEG re-encode, strip metadata, no crop",
+        "before": {
+          "item": "七味唐辛子（小辛）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=5",
+          "verifiedAt": "2026-12-27",
+          "price": "540円"
+        },
+        "after": {
+          "item": "七味唐辛子（小辛）",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=5",
+          "verifiedAt": "2026-12-27",
+          "price": "540円",
+          "img": "../images/料理/やげん堀 新仲見世本店_92_七味唐辛子（小辛）.jpg",
+          "imageSource": "台東区観光みやげ品協会; https://www.taito-miyage.tokyo/shops/14"
+        }
+      },
+      {
+        "name": "やげん堀 新仲見世本店",
+        "item": "一味唐辛子",
+        "index": 93,
+        "source": "association_listing_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://www.taito-miyage.tokyo/shops/14",
+        "sourceUrl": "https://www.taito-miyage.tokyo/storage/shops/recommend/yagenbori_p_06.jpg",
+        "identity": "Association page labels each product; original package photo visually matched to exact spice/heat variant.",
+        "author": "台東区観光みやげ品協会掲載写真（撮影者未確認）",
+        "photoRole": "product_package_photo",
+        "img": "../images/料理/やげん堀 新仲見世本店_93_一味唐辛子.jpg",
+        "originalDimensions": [
+          2118,
+          3594
+        ],
+        "dimensions": [
+          530,
+          900
+        ],
+        "originalSha256": "c95cb48a3f1a047e3f4e11c588c5358ee206d6577a0cf0a791f92e469220cb35",
+        "sha256": "3a7d23c3f6a821d613d5ddcc7f7349939fe1d972b0b32d6a1eefa807536ba517",
+        "byteLength": 72122,
+        "blobSha": "dbaa1d2fc4f774283dca7bf446d1d35f88c58cdf",
+        "transformation": "resize longest side to 900 px, JPEG re-encode, strip metadata, no crop",
+        "before": {
+          "item": "一味唐辛子",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=6",
+          "verifiedAt": "2026-12-27",
+          "price": "540円"
+        },
+        "after": {
+          "item": "一味唐辛子",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=6",
+          "verifiedAt": "2026-12-27",
+          "price": "540円",
+          "img": "../images/料理/やげん堀 新仲見世本店_93_一味唐辛子.jpg",
+          "imageSource": "台東区観光みやげ品協会; https://www.taito-miyage.tokyo/shops/14"
+        }
+      },
+      {
+        "name": "やげん堀 新仲見世本店",
+        "item": "粉山椒",
+        "index": 94,
+        "source": "association_listing_user_directed",
+        "rightsStatus": "user_directed_no_separate_permission_check_not_independently_verified",
+        "sourcePage": "https://www.taito-miyage.tokyo/shops/14",
+        "sourceUrl": "https://www.taito-miyage.tokyo/storage/shops/recommend/yagenbori_p_07.jpg",
+        "identity": "Association page labels each product; original package photo visually matched to exact spice/heat variant.",
+        "author": "台東区観光みやげ品協会掲載写真（撮影者未確認）",
+        "photoRole": "product_package_photo",
+        "img": "../images/料理/やげん堀 新仲見世本店_94_粉山椒.jpg",
+        "originalDimensions": [
+          2466,
+          3720
+        ],
+        "dimensions": [
+          597,
+          900
+        ],
+        "originalSha256": "75676bc2eac821133586312244d1bb6a36731945e009d962ab90993251608d49",
+        "sha256": "90143ff7cb7f6ed2ca9f8a18c7e1779f7208b45a49e86166b71ec9f063788db4",
+        "byteLength": 51949,
+        "blobSha": "55b832d9a1bff7ebd1df8bc1bf4ce6e3ba7ca65e",
+        "transformation": "resize longest side to 900 px, JPEG re-encode, strip metadata, no crop",
+        "before": {
+          "item": "粉山椒",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=7",
+          "verifiedAt": "2026-12-27"
+        },
+        "after": {
+          "item": "粉山椒",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=7",
+          "verifiedAt": "2026-12-27",
+          "img": "../images/料理/やげん堀 新仲見世本店_94_粉山椒.jpg",
+          "imageSource": "台東区観光みやげ品協会; https://www.taito-miyage.tokyo/shops/14"
+        }
+      }
+    ]
+  }
+}

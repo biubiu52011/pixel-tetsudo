@@ -445,6 +445,27 @@ function reviewedRecommendationMappings() {
     assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
     const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
   }
+  const yagen=JSON.parse(source('data/audits/tourism-yagenbori-review-20261227.json'));
+  assert.equal(yagen.imageIntake.independentPublicationRightsVerified,false);
+  const ym=yagen.imageIntake.activeMappings;
+  assert.deepEqual(ym.map(m=>m.item),['七味唐辛子（中辛）','七味唐辛子（大辛）','七味唐辛子（小辛）','一味唐辛子','粉山椒']);
+  assert.equal(new Set(ym.map(m=>m.sha256)).size,5);
+  for(const [i,m] of ym.entries()){
+    assert.equal(m.name,yagen.name);assert.equal(m.index,90+i);
+    assert.equal(m.source,'association_listing_user_directed');
+    assert.equal(m.rightsStatus,'user_directed_no_separate_permission_check_not_independently_verified');
+    assert.equal(m.sourcePage,'https://www.taito-miyage.tokyo/shops/14');
+    assert.equal(m.sourceUrl,'https://www.taito-miyage.tokyo/storage/shops/recommend/yagenbori_p_0'+(i+3)+'.jpg');
+    assert.equal(m.img,'../images/料理/'+m.name+'_'+m.index+'_'+m.item+'.jpg');
+    assert.deepEqual(m.before,yagen.contentAfter.menu[i]);assert.deepEqual(m.after,yagen.after.menu[i]);
+    assert.ok(m.identity&&m.author&&m.transformation);
+    assert.equal(Math.max(...m.dimensions),900);
+    const b=fs.readFileSync(path.resolve(__dirname,'..',m.img.slice(3)));
+    assert.equal(b.length,m.byteLength);assert.equal(b.subarray(0,2).toString('hex'),'ffd8');assert.equal(b.subarray(-2).toString('hex'),'ffd9');
+    assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
+    const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
+  }
   return mappings;
 }
 function execute(file, sandbox) {
@@ -764,6 +785,8 @@ test('recommendations and practical visit notes are separate and generated snaps
   const reviewedRecords = [...reconciliation.records,...subsequentReviews,areumContentReview,JSON.parse(source('data/audits/tourism-yoshokudo-review-20261219.json')),JSON.parse(source('data/audits/tourism-umetsuba-review-20261219.json')),JSON.parse(source('data/audits/tourism-nagami-review-20261220.json')),JSON.parse(source('data/audits/tourism-wakafuji-review-20261220.json')),JSON.parse(source('data/audits/tourism-vietmart-review-20261220.json')),JSON.parse(source('data/audits/tourism-zawasan-review-20261221.json')),JSON.parse(source('data/audits/tourism-hinodeyu-motoasakusa-review-20261221.json')),JSON.parse(source('data/audits/tourism-shinohara-maruyoshi-fuurin-review-20261221.json')),JSON.parse(source('data/audits/tourism-matsuzaki-daihodo-review-20261222.json'))];
   const jurakuContent=JSON.parse(source('data/audits/tourism-asakusa-juraku-review-20261222.json'));
   reviewedRecords.push({before:jurakuContent.before,after:jurakuContent.contentAfter});
+  const yagenContent=JSON.parse(source('data/audits/tourism-yagenbori-review-20261227.json'));
+  reviewedRecords.push({before:yagenContent.before,after:yagenContent.contentAfter});
   const prior=countMedia(reviewedRecords.map(r=>r.before));
   const next=countMedia(reviewedRecords.map(r=>r.after));
   assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image - withdrawal.totals.items + restored.size - formatReview.removed.length,
@@ -2448,7 +2471,10 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
   const complete=JSON.parse(source('data/audits/tourism-asakusa-juraku-image-complete-20261227.json'));
   assert.equal(complete.baselineMenuMissing,fu.remainingMenuMissing);
   assert.equal(complete.remainingMenuMissing,complete.baselineMenuMissing-complete.imageIntake.activeMappings.length);
-  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,complete.remainingMenuMissing);
+  const yagen=JSON.parse(source('data/audits/tourism-yagenbori-review-20261227.json'));
+  assert.equal(yagen.baselineMenuMissing,complete.remainingMenuMissing);
+  assert.equal(yagen.remainingMenuMissing,yagen.baselineMenuMissing+yagen.addedMenuItems-yagen.imageIntake.activeMappings.length);
+  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,yagen.remainingMenuMissing);
   assert.equal(spots.filter(s=>!s.image).length,vietmart.remainingCoverMissing);
 });
 
@@ -2737,5 +2763,23 @@ test('浅草聚楽：分店1937年开业、现行四语营业时间与预算、�
     assert.match(spot.fee_i18n[lang],/1,501.*2,000/);
     assert.ok(spot.visitNotes[0].i18n[lang]);
     assert.ok(spot.menu_i18n.every(m=>m[lang]));
+  }
+});
+
+test('やげん堀：江户两国创始、浅草本店现行营业及五项独立商品实拍',()=>{
+  const audit=JSON.parse(source('data/audits/tourism-yagenbori-review-20261227.json'));
+  const spot=JSON.parse(source('data/core/tourism_data.json')).spots.find(s=>s.name===audit.name);
+  assert.deepEqual(spot,audit.after);assert.equal(spot.hours,'10:00～18:00');
+  assert.match(spot.desc,/1625年.*江戸・両国/);assert.deepEqual(spot.coord,audit.before.coord);
+  assert.equal(spot.image,audit.before.image);
+  assert.equal(createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'..',audit.cover.path))).digest('hex'),audit.cover.sha256);
+  assert.equal(spot.menu.length,5);
+  assert.deepEqual(spot.menu.map(m=>m.price),['540円','540円','540円','540円',undefined]);
+  for(const lang of ['ja','zh','en','ko']){
+    const html=renderShop(spot,lang);
+    assert.equal((html.match(/class="dp-dish-img"/g)||[]).length,5);
+    for(const [i,m] of spot.menu.entries()){assert.ok(html.includes(m.img));assert.ok(html.includes(spot.menu_i18n[i][lang]));}
+    assert.ok(spot.hours_i18n[lang].includes('18:00'));assert.doesNotMatch(html,/19:00/);
+    assert.doesNotMatch(html,/taito-miyage|sakura.ne.jp/);
   }
 });

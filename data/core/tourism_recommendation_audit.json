@@ -4,11 +4,11 @@
   "totals": {
     "shops": 265,
     "notes": 127,
-    "verified": 223,
+    "verified": 228,
     "unverified": 311,
-    "reviewedShops": 47,
+    "reviewedShops": 48,
     "reportedClosed": 0,
-    "noteOnly": 121
+    "noteOnly": 120
   },
   "shops": [
     {
@@ -557,11 +557,17 @@
     },
     {
       "name": "やげん堀 新仲見世本店",
-      "status": "pending_review",
-      "officialItems": 0,
+      "status": "source_reviewed",
+      "officialItems": 5,
       "legacyItems": 0,
       "visitorNotes": 0,
-      "officialUrls": []
+      "officialUrls": [
+        "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=4",
+        "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=3",
+        "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=5",
+        "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=6",
+        "https://yagenbori-s.sakura.ne.jp/products/detail.php?product_id=7"
+      ]
     },
     {
       "name": "山本そろばん店",
