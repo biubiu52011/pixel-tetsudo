@@ -4,6 +4,12 @@
 
 # Pixel Tetsudo 工程进度
 
+## 2026-12-27 — 清理独立线路实施 MD 的重复规范
+
+- 将 `docs/` 根目录三份 JR-Central 2026-11 SQL 计划导入/实施说明保留原文合并到 `docs/audits/jr-central-sql-plan-202611-history.md`；另外十份有明确旧审计日期的逐线、车型及来源 MD 原 blob 移入 `docs/audits/`，根目录仅保留现役规范、索引和仍需关注的跨域发布指南。
+- 将旧文档里的通用计划来源、授权、服务日期、计划/实车分离及禁止另造线路专属导入逻辑收敛到 `ENGINEERING.md`；逐线历史需求通过 `docs/RAILWAY_REQUIREMENTS_INDEX.md` 导航，旧文件不再作为独立现役实施规范。
+- 本项仅整理 Markdown 与引用，不修改 JS、canonical、SQL 或 Supabase 生产数据；线上功能不因文档归档而改变。Git Tree 路径与旧 blob 一致性、文档相对链接及既有 CI 的结果分开验证；部署是否完成以 Actions 门禁及回读为准。
+
 > **线路专项 MD 阅读提示**：本文件累计多轮逐线修复、用户需求及旧日期执行队列，不是单一现役需求表。请先查阅 [`docs/RAILWAY_REQUIREMENTS_INDEX.md`](docs/RAILWAY_REQUIREMENTS_INDEX.md) 区分现行所有者、历史快照和待复核线索；下方 2026-10 阶段的「当前任务与阅读规则／后续实施队列」仍按历史原文保留，**不能不经源码与测试复核就视为 2026-12 当前待办或已部署状态**。
 
 ## 2026-12-27 — 文京市民中心主体归并

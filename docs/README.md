@@ -19,6 +19,7 @@
 - [`page-scripts.md`](page-scripts.md)：页面脚本加载、缓存指纹与惰性清单操作指南；实际清单以 `scripts/page-scripts.json` 为准。
 - [`i18n-architecture.md`](i18n-architecture.md)：既有翻译职责说明，现役执行契约以工程规范及源码为准。
 - [`train-detail-no-supplementary-panels.md`](train-detail-no-supplementary-panels.md)：曾明确的列车详情界面决定，修改前须核对现役渲染器和测试。
+- [`odpt-edge-proxy-rollout.md`](odpt-edge-proxy-rollout.md)：含尚待配置/验收步骤的发布过程记录；其中 2026-11 的健康检查数字属于历史快照，不是当前线上状态。
 - 其他未带日期的专题文件若正文注明了旧版次／旧部署／未完成项，同样视为历史阶段材料，不因文件名无日期而自动成为规范。
 
 ## 历史文档
@@ -31,6 +32,12 @@
 
 历史结论被替代时，保留原始证据，并从 `PROGRESS.md` 或相关现役文档链接新结论。
 不得默默改写旧审计，使其看起来像在描述当前 HEAD。
+
+### 已收敛的独立线路 MD
+
+原 `chuo-central-authorized-timetable-ingest.md`、`chuo-central-sql-plan-progress.md`、`tokaido-central-sql-plan-import.md` 三份同题任务说明已汇入 [`audits/jr-central-sql-plan-202611-history.md`](audits/jr-central-sql-plan-202611-history.md)，逐字保留原始内容，停止以独立文件重复规定导入规则。
+
+原先散落在 `docs/` 根目录、标题或正文带明确实施日期的其他十份逐线/车型/数据审计已转入 [`audits/`](audits/)；移动时保留原始 blob，不修改当时结论。原路径不再是活跃指南，旧链接需更新至该归档目录；历史 Git 提交仍可追溯旧路径。
 
 ## 维护规则
 

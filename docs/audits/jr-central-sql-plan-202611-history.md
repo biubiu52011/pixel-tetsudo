@@ -1,3 +1,129 @@
+# JR 东海中央本线／东海道本线 SQL 计划导入历史（2026-11）
+
+> **历史资料合卷，不是现行导入授权或当前运行状态。** 以下三份原先位于 `docs/` 根目录的独立任务说明保留原文（仅增加文档分隔标记），包括当时的目标、字段样例、权限门槛、SQL 状态和 PNG 参考规则。今天执行前须对照 `ENGINEERING.md`、现行 SQL/脚本、正式来源版本与日期重新验证；绝不能把 2026-11 的缺口判断当成 2026-12 的实时状态。
+
+## 原档：`docs/chuo-central-authorized-timetable-ingest.md`
+
+# ChuoCentral: planned-train timetable intake (2026-11)
+
+**Goal:** render date-valid, estimated trains on the **existing SVG route**.
+This is not a link-based fallback or a live train-position feed. A number
+by itself does not establish a train's location. Station stop clocks do.
+
+## Current evidence boundary
+
+- The 40 physical station IDs between Nagoya and Shiojiri are registered
+  in `line_stations` (see
+  `supabase/migrations/20261111090000_chuo_central_canonical_40_stations.sql`).
+- The current `2026-11` train-plan catalog is **not loaded**. Do not turn
+  historical or third-party snapshots into confirmed 2026-11 service.
+- Public JR timetables often restrict copying and republication. A publicly
+  viewable site is **not** authorization to republish its entire timetable.
+- The project does not have a verified, reusable full-day weekday **and**
+  Saturday/holiday source for train numbers + per-stop clocks as of this
+  audit. Do not fabricate any times, trains, operating days, or vehicle sets.
+
+## One existing SQL import path
+
+Use the already deployed `public.import_jr_central_authorized_plan`, not
+another importer/table or a custom browser timetable renderer. Its
+validation includes station registry, strict station sequence by direction,
+running clocks, 2026-11 service dates, Japan holidays, calendar, exact
+number and source rights evidence. It writes both source rows and
+canonical `train_timetables` / `train_timetable_members`.
+
+For an authorized original compilation or licensed republication:
+
+1. Record `rights.json` containing the actual source URL,
+   `authorization` (only `original_compilation` or
+   `licensed_for_republication`), a concrete `authorization_evidence_url`,
+   and the dated `edition_date`. Never fabricate a grant or use the
+   publisher's homepage as proof of permission.
+2. Prepare an independently verified UTF-8 `stops.csv` with **this exact
+   header**:
+
+   ```csv
+   service_key,train_number,calendar_urn,direction_urn,train_type,operating_dates,stop_sequence,station_id,arrival,departure
+   ```
+
+   Each row is a stop. `service_key` is a local import-only grouping key
+   for **contiguous rows of one physical train's service**. Repeat its
+   metadata on every row. `stop_sequence` begins at 0 and increases by 1.
+   `operating_dates` is a semicolon-delimited list of exact YYYY-MM-DD
+   dates; do not silently assume a calendar recurs through November. Leave
+   unknown arrival/departure fields blank; the first row must have a
+   departure and final row an arrival. Times may extend past midnight as
+   24:xx, 25:xx, etc. Use **physical** station IDs, not labels.
+3. Convert without accessing or mutating production:
+
+   ```bash
+   node scripts/prepare-jr-central-sql-plan.cjs \\
+     --source rights.json --csv stops.csv --out authorized-plan.json
+   ```
+
+4. Independently review `authorized-plan.json` and source rights, then
+   import into the existing SQL function in a transaction, using a bound
+   JSONB parameter:
+
+   ```sql
+   SELECT * FROM public.import_jr_central_authorized_plan(
+     'ChuoCentral', :reviewed_document_jsonb
+   );
+   ```
+
+   Here `:reviewed_document_jsonb` means a bound JSONB parameter in an
+   approved SQL client; it is **not** a runnable placeholder in the
+   Supabase SQL editor. The restricted importer is for trusted
+   administration only. Never expose its execution to `anon` clients.
+5. Verify with `supabase/queries/chuo_central_plan_status.sql`,
+   `train-runs` Edge Function results for the **matching date**, and the
+   website's existing ChuoCentral SVG. A partial import can be labeled
+   sampled, **never** full-day complete.
+
+## Trains and PNGs
+
+- Train-number identity is derived from its SQL canonical timetable,
+  date and correct `odpt.Railway:JR-Central.Chuo` provenance.
+- The 315系 gallery mapping for Nagoya–Nakatsugawa is a
+  **reference-only illustration**, not an observed carset assignment.
+- Missing stop clocks / station boundaries / permissions do not authorize
+  projecting a vehicle icon. Do not linear-interpolate from only the
+  start and end of a 20-station commuter corridor and claim precision.
+- Do not put an external operator site link in place of an on-site
+  timetable-derived train position.
+
+## Source checks
+
+- JR Central officially publishes central-line station timetables:
+  https://railway.jr-central.co.jp/time-schedule/search/
+- JR East's 2026-11 timetable site restricts unapproved
+  reproduction of its time data: https://timetables.jreast.co.jp/
+- A timetable-data vendor exists but provides licensed datasets
+  mainly to organizations: https://www.kotsu.co.jp/service/jikoku_solution/data_sales/
+
+The above sites are **research references only**, not a recorded
+republication authorization or proof that all November trains were imported.
+
+---
+
+## 原档：`docs/chuo-central-sql-plan-progress.md`
+
+# JR-Central ChuoCentral: SQL progress, 2026-11-11
+
+- The existing `line_stations` now holds all 40 sequential Nagoya–Shiojiri stations, scoped to `ChuoCentral`.
+- `Okuwa` refers **only** to Tobu's Tochigi station. The JR-Central Nagano station is `JRC-ChuoCentral-027`, with a separate coordinate and localized name. Its official existence and neighboring Nojiri/Suhara stations are confirmed by Okuwa Village: https://www.vill.okuwa.lg.jp/kanko/support/support_traffic.html. Coordinates cross-checked against https://mapfan.com/spots/SCH%2CJ%2CHP0.
+- Shared physical station `Nagoya` coordinates were corrected once in the canonical registry and Supabase: 35.1706431, 136.8816945, corroborated by JR Central's station view at https://mapfan.com/spots/SCH%2CJ%2CP60.
+- Three off-route transfer references at Minō-Ōta and Tatsuno were removed from the ChuoCentral presentation: those stations are not on its 40-station route.
+- Existing `manual_timetable_templates`, `manual_timetable_template_stops`, `train_timetables`, `train_timetable_members`, and `train-runs` remain the sole data path. No new train table or frontend-estimation engine.
+- A prior JR-Central `kobetsujikoku.json` evidence record concerns **2026-10-20 only**, not a licensed or verified full-day **2026-11** timetable. It cannot be expanded to recurring service dates or treated as a complete plan.
+- The legacy `import_tokaido_central_authorized_plan(jsonb)` API now delegates to one shared admin-only `import_jr_central_authorized_plan(line_key, jsonb)` function covering both `ChuoCentral` and `TokaidoCentral`. Imported source rows must be dated, authorized, and have exact train numbers and stop clocks. SQL network URNs match the client map: `JR-Central.Chuo` and `JR-Central.Tokaido` while line keys remain distinct. No test train should persist.
+- Neither JR-Central line has independently verified full-day November train plans yet; keep `missing_all_plans`. A train count of zero in the SQL source is *unknown/not integrated*, not proof of cancellation.
+- Inspect `supabase/queries/chuo_central_plan_status.sql` after each import. The global page layout should remain map-only without recreating the removed explanatory notice sections.
+
+---
+
+## 原档：`docs/tokaido-central-sql-plan-import.md`
+
 # TokaidoCentral — SQL 计划时刻表导入契约（2026-11）
 
 ## 当前状态
