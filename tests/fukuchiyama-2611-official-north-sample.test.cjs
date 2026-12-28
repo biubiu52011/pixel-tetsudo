@@ -29,7 +29,11 @@ test('source sample is date-filtered and never upgrades fleet confirmation',()=>
  assert.match(scoped,/official-sampled:fukuchiyama:/);
  assert.match(scoped,/operating_dates/);
  assert.match(scoped,/operatesOnDate\(row\)/);
- assert.match(scoped,/=== serviceDate/);
+ const {filterDateScopedTemplates}=require('../supabase/functions/train-runs/plan-eligibility.ts');
+ const row={source_path:'official-sampled:fukuchiyama:2611:2531M',operating_dates:['2026-11-08']};
+ assert.deepEqual(filterDateScopedTemplates([row],'Fukuchiyama','2026-11-08'),[row]);
+ assert.deepEqual(filterDateScopedTemplates([row],'Fukuchiyama','2026-12-08'),[]);
+ assert.deepEqual(filterDateScopedTemplates([{...row,operating_dates:null}],'Fukuchiyama','2026-11-08'),[]);
  assert.match(edge,/templates = filterDateScopedTemplates\(templates, lineId, serviceDate\)/);
  const begin=edge.indexOf('// Exact-date train NUMBER and 10-stop proof');
  const finish=edge.indexOf('// Incomplete source rows are preserved',begin);

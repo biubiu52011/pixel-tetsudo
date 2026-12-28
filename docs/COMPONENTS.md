@@ -282,12 +282,13 @@ Supabase 服务器边界（仅源码索引，不代表已部署）：`supabase/f
 train-runs 内部模块（无独立服务、无生产授权）：`supabase/functions/train-runs/http-response.ts`（响应、CORS 和缓存语义）、
 `supabase/functions/train-runs/service-time.ts`（公布日历与跨日时间）、
 `supabase/functions/train-runs/plan-eligibility.ts`（版本及日期来源范围）、
+`supabase/functions/train-runs/evidence-lifecycle.ts`（运行日、日期白名单与有效期统一判定）、
 `supabase/functions/train-runs/sql-reads.ts`（分页与并发上限）、
 `supabase/functions/train-runs/vehicle-evidence.ts`（计划车型与运用匹配）、
 `supabase/functions/train-runs/keisei-family.ts`（京成来源候选与冲突守卫）。
-这六个模块由原入口静态导入；仍保留大型线路专属查询编排，未部署 Edge。
+这七个模块由原入口静态导入；仍保留大型线路专属查询编排，未部署 Edge。
 `supabase/migrations/` 是不可改写历史；`supabase/queries/` 同时有只读审计和资料变更 SQL，不能默认批量执行。
-`supabase/query-inventory.json` 按 SQL 内容登记 18 份只读审查候选、12 份写入 RPC 和 50 份数据/结构写入，记录 LF 规范化 SHA-256；分类不是执行授权。外部铁路内联脚本已移至专有审计入口；train-runs 已完成首阶段模块拆分，剩余线路专属规则仍须分阶段重构和验证。生产 Edge 基线不变，漂移审计按完整函数目录的文件指纹核对（旧单文件基线不允许新增依赖）。
+`supabase/query-inventory.json` 按 SQL 内容登记 19 份只读审查候选、12 份写入 RPC 和 50 份数据/结构写入，记录 LF 规范化 SHA-256；分类不是执行授权。过期资料盘点入口：`supabase/queries/rail_evidence_lifecycle_readonly.sql`（只读；按运行日分类，关联风险不重复计入原始资料）。外部铁路内联脚本已移至专有审计入口；train-runs 已完成首阶段模块拆分，剩余线路专属规则仍须分阶段重构和验证。生产 Edge 基线不变，漂移审计按完整函数目录的文件指纹核对（旧单文件基线不允许新增依赖）。
 
 后台回归入口：`node --test tests/backend-gtfs.test.cjs tests/backend-script-ownership.test.cjs tests/api-network-coverage-contract.test.cjs tests/backend-external-rail.test.cjs tests/backend-sql-query-inventory.test.cjs`。
 不需要生产凭证；用合成 ZIP、模拟 OIDC sender 和 HTTP 结果校验。新增后台入口时同步本表，而不是再创建独立运行链。 Edge 测试使用 Node 22 最新补丁版本（原生 TS 类型擦除与模块钩子）直接加载本地入口，以合成客户端和 Deno 环境验证请求边界；不等于 Deno/Supabase 部署验收。

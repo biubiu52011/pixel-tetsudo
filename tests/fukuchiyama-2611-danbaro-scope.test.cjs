@@ -24,9 +24,10 @@ test('2751MH and 2778MH are retained for audit but never projected as Saturday/H
  assert.match(sql,/SET operating_dates=ARRAY\[\]::date\[\]/);
  const filter=fs.readFileSync('supabase/functions/train-runs/plan-eligibility.ts','utf8');
  assert.match(filter,/lineId === "Fukuchiyama"/);
- assert.match(filter,/Array\.isArray\(row\.operating_dates\)/);
- assert.match(filter,/row\.operating_dates\.some\(/);
- assert.match(filter,/String\(date\)\.slice\(0, 10\) === serviceDate/);
+ const {filterDateScopedTemplates}=require('../supabase/functions/train-runs/plan-eligibility.ts');
+ const rows=[{operating_dates:[]},{operating_dates:['2026-11-08']},{operating_dates:null}];
+ assert.deepEqual(filterDateScopedTemplates(rows,'Fukuchiyama','2026-11-08'),[rows[1],rows[2]]);
+ assert.deepEqual(filterDateScopedTemplates(rows,'Fukuchiyama','2026-12-08'),[rows[2]]);
  assert.match(edge,/templates = filterDateScopedTemplates\(templates, lineId, serviceDate\)/);
  assert.doesNotMatch(filter,/const scopedExpress=/);
 });

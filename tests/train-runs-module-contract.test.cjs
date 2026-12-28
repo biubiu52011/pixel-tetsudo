@@ -73,20 +73,23 @@ after(()=>{delete globalThis.Deno;delete globalThis[clientKey];});
 function request(query='',method='GET'){
  return handler(new Request('https://fixture.invalid/train-runs?'+query,{method}));
 }
-function resetFixture({registered=true,sourceError=null,pageError=null,otherCalendar=false}={}){
+function resetFixture({registered=true,sourceError=null,pageError=null,otherCalendar=false,templatesByCalendar={}}={}){
  clients=0;queries=[];
  env={SUPABASE_SECRET_KEYS:'{"default":"synthetic-fixture"}',SUPABASE_URL:'https://fixture.invalid'};
  db={from(table){
   const calls=[];queries.push({table,calls});
   const q={};
   for(const op of ['select','eq','is','order'])q[op]=(...args)=>{calls.push([op,...args]);return q;};
-  q.range=(first,last)=>{calls.push(['range',first,last]);return Promise.resolve({data:[],error:pageError});};
+  q.range=(first,last)=>{calls.push(['range',first,last]);
+   const cal=calls.find(c=>c[0]==='eq'&&c[1]==='calendar_urn')?.[2];
+   return Promise.resolve({data:first===0?templatesByCalendar[cal]||[]:[],error:pageError});};
+  q.in=(...args)=>{calls.push(['in',...args]);return Promise.resolve({data:[],error:null});};
   q.limit=n=>{calls.push(['limit',n]);return Promise.resolve({data:otherCalendar?[{calendar_urn:'other'}]:[],error:null});};
   q.maybeSingle=async()=>table==='railway_lines'
    ? {data:registered?{timetable_operator:'Fixture',sql_planned_fallback_enabled:true}:null,error:sourceError}
    : {data:{coverage_status:'fixture-audit',issues:['fixture']},error:null};
   q.then=(resolve,reject)=>Promise.resolve({data:[],error:null}).then(resolve,reject);
-  if(!['railway_lines','timetable_revisions','manual_timetable_templates','published_timetable_coverage_audit'].includes(table))
+  if(!['railway_lines','timetable_revisions','manual_timetable_templates','published_timetable_coverage_audit','train_timetable_source_resolution'].includes(table))
    throw Error('Unexpected table '+table);
   return q;
  }};
@@ -130,4 +133,21 @@ test('实际入口：未登记线路、来源查询失败与空计划的 HTTP �
  resetFixture({pageError:new Error('fixture DB page failed')});
  r=await request(valid);
  assert.equal(r.status,500);assert.equal((await r.json()).error,'DB_QUERY_FAILED');
+});
+
+test('实际入口：过期休日名单不阻断仍有效的其他日历',async()=>{
+ resetFixture({otherCalendar:true,templatesByCalendar:{
+  'odpt.Calendar:Holiday':[{id:101,operating_dates:['2026-11-29']}],
+  'odpt.Calendar:SaturdayHoliday':[{id:202,operating_dates:['2026-12-27']}]
+ }});
+ // 只有所选日历的合法模板才进入 canonical 读取，本测试故意不提供 canonical
+ // 数据，确认不会以过期模板提前结束或产生幽灵列车。
+ const r=await request('line_id=Fixture&service_date=2026-12-27');
+ assert.equal(r.status,500);
+ assert.equal((await r.json()).error,'DB_QUERY_FAILED');
+ const calendars=queries.filter(q=>q.table==='manual_timetable_templates')
+   .map(q=>q.calls.find(c=>c[0]==='eq'&&c[1]==='calendar_urn')?.[2]);
+ assert.deepEqual(calendars,['odpt.Calendar:Holiday','odpt.Calendar:SaturdayHoliday']);
+ const read=queries.find(q=>q.table==='train_timetable_source_resolution');
+ assert.deepEqual(read.calls.find(c=>c[0]==='in'),['in','source_template_id',[202]]);
 });

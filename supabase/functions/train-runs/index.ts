@@ -4,7 +4,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.119.0";
 import { cors, json } from "./http-response.ts";
 import { JP_HOLIDAYS, serviceCalendars, calendarType, minuteOf, sqlTime, stationKey } from "./service-time.ts";
 import { canonicalGtfsDateAllowed, filterDateScopedTemplates, selectRevision, isOfficialRevision, loadRevisionRows } from "./plan-eligibility.ts";
-import { selectDatedVehiclePlan, scheduleVehicleType, linkPlannedOperations } from "./vehicle-evidence.ts";
+import { selectDatedVehiclePlan, scheduleVehicleType, linkPlannedOperations, restrictDatedVehicleMappings } from "./vehicle-evidence.ts";
 import { keiseiLegacyLocalConflict, attachKeiseiSourceFamilyReference, attachKanamachiSourceFamilyReference } from "./keisei-family.ts";
 import { pages, batchedRows } from "./sql-reads.ts";
 
@@ -119,6 +119,8 @@ async function readManualTemplateRuns(
         .order("id").range(first, last));
       selected.push(...opposite);
     }
+    // 先排除过期/退役名单，再选择日历；否则旧行会阻断有效备选日历。
+    selected = filterDateScopedTemplates(selected, lineId, serviceDate);
     if (selected.length || revision) { templates = selected; selectedCalendar = calendar; selectedRevision = revision; break; }
   }
   // Kabe / 可部線: 87 synthetic 12-stop Yokokawa-Kabe legacy grids
@@ -338,7 +340,7 @@ async function readManualTemplateRuns(
       templates=rows;
     }
   }
-  // Apply all approved source-date gates once, after dated overrides.
+  // 补充来源同样必须经过统一日期准入。
   templates = filterDateScopedTemplates(templates, lineId, serviceDate);
   // Retain both original SQL imports, but serve one verified itinerary.
   if (lineId === "SaikyoKawagoe") {
@@ -393,7 +395,8 @@ async function readManualTemplateRuns(
     if (error) throw error;
     return data || [];
   });
-  for (const row of resolutionRows) sourceResolution.set(row.source_template_id, row);
+  for (const row of await restrictDatedVehicleMappings(db, resolutionRows, serviceDate))
+    sourceResolution.set(row.source_template_id, row);
   // Reject a partial mapping instead of silently serving the old line-based
   // identity. The importer keeps this projection synchronized atomically.
   if (templates.some((t: any) => !sourceResolution.has(t.id))) {

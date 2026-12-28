@@ -1,3 +1,5 @@
+import { dateListStatus, dateWindowStatus, isEvidenceDate } from "./evidence-lifecycle.ts";
+
 // A published revision replaces the whole line/calendar scope, including
 // removed trips. Choosing per train number would resurrect deleted services.
 //
@@ -6,7 +8,7 @@
 // never imply realtime position capability.
 // Unified ownership for source-date eligibility. This is a guard on the
 // provenance of existing SQL rows, not a new timetable or trainset source.
-// Every line retains its original NULL/[] behavior and source prefix scope.
+// 日期名单在所有线路统一生效；来源专属的 NULL 拒绝条件仍保留。
 export function canonicalGtfsDateAllowed(
   members: any[], requiredLines: string[], sourcePrefix: string,
   activeByLine: Map<string, Set<string>>,
@@ -22,36 +24,18 @@ export function canonicalGtfsDateAllowed(
 }
 
 export function filterDateScopedTemplates(templates: any[], lineId: string, serviceDate: string): any[] {
-  const operatesOnDate = (row: any) =>
-    Array.isArray(row.operating_dates) &&
-    row.operating_dates.some((date: any) => String(date).slice(0, 10) === serviceDate);
+  const operatesOnDate = (row: any) => dateListStatus(row.operating_dates, serviceDate) === "active";
   return templates.filter((row: any) => {
     const source = String(row.source_path || "");
-    // Keio Keibajo has normal weekdays, non-racing holidays, race days
-    // and exceptional weekday race service. Undated legacy rows cannot
-    // establish the applicable timetable. Retain them in SQL for audit,
-    // admit only explicitly date-scoped plans (never a guessed calendar).
-    if (lineId === "KeioKeibajo") return operatesOnDate(row);
-    // TX regular plans have NULL operating_dates. A finite dated source,
-    // including a retired empty whitelist, must never recur by weekday.
-    if (lineId === "TsukubaExpress" && row.operating_dates != null)
+    // 竞马场线、抽样官方来源不能凭未定日旧资料复现当前班次。
+    if (lineId === "KeioKeibajo" ||
+        (lineId === "Fukuchiyama" && source.startsWith("official-sampled:fukuchiyama:")) ||
+        (lineId === "SaikyoKawagoe" &&
+          source.startsWith("official-sampled:jreast:2611:SaikyoKawagoe:")))
       return operatesOnDate(row);
-    // A finite 2026-11 sampled diagram must not recur in another month.
-    // Fukuchiyama explicit [] also retires obsolete historical sources.
-    if (lineId === "Fukuchiyama" &&
-        (source.startsWith("official-sampled:fukuchiyama:") ||
-         Array.isArray(row.operating_dates))) return operatesOnDate(row);
-    if (/Shinkansen$/.test(lineId) && row.operating_dates != null)
-      return operatesOnDate(row);
-    if (lineId === "SaikyoKawagoe" &&
-        source.startsWith("official-sampled:jreast:2611:SaikyoKawagoe:"))
-      return operatesOnDate(row);
-    // Kakogawa legacy NULL is intentionally historical; only official
-    // entries with explicit date arrays are restricted.
-    if (lineId === "KakogawaLine" &&
-        source.startsWith("official-202611:jrwest-kakogawa-") &&
-        Array.isArray(row.operating_dates)) return operatesOnDate(row);
-    return true;
+    // 所有显式日期名单（包括 []）均为白名单；NULL 历史来源
+    // 仍需满足原有来源、日历、修订和未验证计划边界。
+    return row.operating_dates == null || operatesOnDate(row);
   });
 }
 
@@ -68,6 +52,8 @@ export function selectRevision(
       sourceAllowed && Boolean(source.source_url) &&
       (!r.calendar_urn || r.calendar_urn === calendar);
   });
+  if (!isEvidenceDate(serviceDate) || scope.some(r => !isEvidenceDate(r.effective_from)))
+    return { unavailable: true };
   const active = scope.filter(r => r.effective_from <= serviceDate)
     .sort((a,b) => b.effective_from.localeCompare(a.effective_from));
   if (!active.length) return scope.length ? { unavailable: true, reason:'not_yet_effective' } : null;
@@ -75,7 +61,8 @@ export function selectRevision(
   const precise = newest.filter(r => r.calendar_urn === calendar);
   const choices = precise.length ? precise : newest;
   if (choices.length !== 1) throw new Error('AMBIGUOUS_TIMETABLE_REVISION');
-  return choices[0].effective_to && serviceDate > choices[0].effective_to ? { unavailable: true } : choices[0];
+  return dateWindowStatus(choices[0].effective_from, choices[0].effective_to, serviceDate) === 'active'
+    ? choices[0] : { unavailable: true };
 }
 
 export function isOfficialRevision(revision: any) {

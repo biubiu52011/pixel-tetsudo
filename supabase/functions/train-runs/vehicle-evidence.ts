@@ -1,8 +1,54 @@
 import { minuteOf } from "./service-time.ts";
+import { dateWindowStatus, isEvidenceDate } from "./evidence-lifecycle.ts";
+import { batchedRows } from "./sql-reads.ts";
+
+const datedMappingLevels = new Set(["dated_schedule_rule", "dated_operation_owner"]);
+
+// 物化车型映射不会随日期自动刷新。只读取有日期的映射及其原始规则，
+// 任何缺失/过期/冲突均撤销当前车型证据，不删除列车计划或历史原始记录。
+export async function restrictDatedVehicleMappings(db: any, rows: any[], serviceDate: string) {
+  const dated = rows.filter(row => datedMappingLevels.has(row.mapping_level));
+  if (!dated.length) return rows;
+  const ids = [...new Set(dated.map(row => Number(row.timetable_id)))];
+  if (ids.some(id => !Number.isSafeInteger(id) || id <= 0))
+    throw new Error("INVALID_DATED_VEHICLE_MAPPING_ID");
+  const mappings = await batchedRows(ids, 100, async batch => {
+    const {data,error} = await db.from("train_timetable_vehicle_mappings")
+      .select("timetable_id,mapping_level,vehicle_type,source_id,rule_effective_from,rule_effective_to,vehicle_rule:train_vehicle_rules!train_timetable_vehicle_mappings_vehicle_rule_id_fkey(effective_from,effective_to),owner_rule:curated_operation_owners!train_timetable_vehicle_mappings_operation_owner_id_fkey(effective_from),operation_rule:train_operation_mappings!train_timetable_vehicle_mappings_operation_mapping_id_fkey(effective_from,effective_to)")
+      .in("timetable_id",batch);
+    if (error) throw error;
+    if (!Array.isArray(data)) throw new Error("INVALID_DATED_VEHICLE_MAPPING");
+    return data;
+  });
+  const byId = new Map<number, any>();
+  const requested = new Set(ids);
+  for (const m of mappings) {
+    const id = Number(m.timetable_id);
+    if (!requested.has(id)) throw new Error("DATED_VEHICLE_MAPPING_OUT_OF_SCOPE");
+    if (byId.has(id)) throw new Error("AMBIGUOUS_DATED_VEHICLE_MAPPING");
+    byId.set(id, m);
+  }
+  const active = (rule: any) => rule &&
+    dateWindowStatus(rule.effective_from,rule.effective_to,serviceDate) === "active";
+  return rows.map(row => {
+    if (!datedMappingLevels.has(row.mapping_level)) return row;
+    const m = byId.get(Number(row.timetable_id));
+    const valid = m && m.mapping_level === row.mapping_level &&
+      m.vehicle_type === row.vehicle_type && Number(m.source_id) > 0 &&
+      Number(m.source_id) === Number(row.vehicle_source_id) &&
+      dateWindowStatus(m.rule_effective_from,m.rule_effective_to,serviceDate) === "active" &&
+      (m.mapping_level === "dated_schedule_rule" ? active(m.vehicle_rule) :
+        active(m.owner_rule) && active(m.operation_rule));
+    return valid ? row : {...row, mapping_level:"unresolved",vehicle_type:null,
+      vehicle_source_id:null,vehicle_source_path:null,vehicle_source_url:null,
+      vehicle_revision_date:null,vehicle_artwork_path:null};
+  });
+}
+
 
 export function selectDatedVehiclePlan(rows: any[], context: any) {
   const scoped = rows.filter((row: any) =>
-    String(row.valid_date || "").slice(0, 10) === context.serviceDate &&
+    isEvidenceDate(row.valid_date) && row.valid_date === context.serviceDate &&
     row.operator === context.operator &&
     row.network_key === context.networkKey &&
     row.train_number === context.trainNumber &&
@@ -31,10 +77,9 @@ export function scheduleVehicleType(mapped: any, revision: any) {
   // observed physical formation or a dated rolling-stock working.
   const publishedPlan = ['official_service_vehicle_plan',
     'published_number_family_plan'].includes(mapped.mapping_level);
-  const datedPlan = ['dated_schedule_rule',
-    'dated_operation_owner'].includes(mapped.mapping_level);
+  const datedPlan = datedMappingLevels.has(mapped.mapping_level);
   if (!publishedPlan && !datedPlan) return '';
-  if (publishedPlan && (!mapped.vehicle_source_id || !mapped.vehicle_source_url)) return '';
+  if (!mapped.vehicle_source_id || !mapped.vehicle_source_url) return '';
   // A source from a previous revision never certifies a newer published plan.
   if (revision && (mapped.vehicle_revision_date !== revision.effective_from ||
       !mapped.vehicle_source_id || !mapped.vehicle_source_url)) return '';
@@ -53,7 +98,7 @@ export function matchPlannedOperation(run: any, mappings: any[], revision: any) 
     m.line_id === run.line_id && m.operator === run.operator && m.network_key === run.network_key &&
     m.calendar_type === run.calendar_type && m.train_number === run.train_number &&
     m.rail_direction === run.rail_direction && m.timetable_version === revision.version_key &&
-    m.effective_from <= run.service_date && (!m.effective_to || m.effective_to >= run.service_date) &&
+    dateWindowStatus(m.effective_from,m.effective_to,run.service_date) === 'active' &&
     m.origin_station === first.station_urn && m.destination_station === last.station_urn &&
     m.departure_minute === departure && m.arrival_minute === arrival &&
     m.match_evidence?.role === 'published-working-plan');
@@ -71,11 +116,15 @@ export function matchPlannedOperation(run: any, mappings: any[], revision: any) 
 export async function linkPlannedOperations(db: any, runs: any[], revision: any) {
   if (!runs.length) return;
   const mappings: any[] = [];
+  const day = runs[0].service_date;
   if (revision?.version_key && !revision.unavailable) {
+    if (!isEvidenceDate(day) || runs.some(run => run.service_date !== day))
+      throw new Error("INVALID_OPERATION_MAPPING_SERVICE_DATE");
     for (let first=0;first<35000;first+=700) {
       const {data,error} = await db.from('train_operation_mappings')
         .select('*,evidence_sources(source_url,source_type,evidence_grade)')
         .eq('line_id',runs[0].line_id).eq('verification_status','verified')
+        .lte('effective_from',day).or('effective_to.is.null,effective_to.gte.'+day)
         .order('id').range(first,first+699);
       if (error) throw error;
       mappings.push(...data || []);

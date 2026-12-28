@@ -10,8 +10,11 @@ const {serviceCalendars:calendars,minuteOf:minutes}=require('../supabase/functio
 function retained(line, rows) {
   return Array.from(filter(rows,line,'2026-11-16'), row => row.id);
 }
-test('all date-scoped source guards have one invocation after dated imports', () => {
+test('日期名单在日历选择前及补充来源后均检查', () => {
   assert.equal((source.match(/templates = filterDateScopedTemplates\(/g) || []).length,1);
+  assert.equal((source.match(/selected = filterDateScopedTemplates\(/g) || []).length,1);
+  assert.ok(source.indexOf('selected = filterDateScopedTemplates(') <
+    source.indexOf('if (selected.length || revision)'));
   assert.ok(source.indexOf('templates = filterDateScopedTemplates(') >
     source.indexOf('templates.push(...rapidSources)'));
 });
@@ -40,10 +43,15 @@ test('Saikyo sampled sources need a date; Kakogawa NULL source retains its histo
     {id:'active',source_path:'official-202611:jrwest-kakogawa-x',operating_dates:['2026-11-16']}
   ]), ['history','active']);
 });
-test('unrelated lines do not acquire any of these source-date rules', () => {
-  assert.deepEqual(retained('JobanMain',[
-    {id:'any'}, {id:'historical-date',operating_dates:[]}
-  ]), ['any','historical-date']);
+test('任意新线路显式日期均为白名单；保留未定日历史，不复活退役数据', () => {
+  const rows=[{id:'legacy'}, {id:'retired',operating_dates:[]},
+    {id:'old',operating_dates:['2026-11-15']},
+    {id:'today',operating_dates:['2026-11-16']},
+    {id:'future',operating_dates:['2026-11-17']},
+    {id:'malformed',operating_dates:['2026-11-16','2026-02-30']}];
+  assert.deepEqual(retained('NewLine',rows), ['legacy','today']);
+  assert.deepEqual(filter(rows,'NewLine','2026-11-15').map(r=>r.id),['legacy','old']);
+  assert.deepEqual(filter(rows,'NewLine','2026-11-17').map(r=>r.id),['legacy','future']);
 });
 
 test('Keio racecourse legacy rows cannot masquerade as date-specific plans', () => {
@@ -57,7 +65,7 @@ test('Keio racecourse legacy rows cannot masquerade as date-specific plans', () 
   assert.deepEqual(Array.from(filter(rows,'KeioKeibajo','2026-12-01'),r=>r.id),[]);
 });
 
-test('TX finite dates do not change the recurring timetable or other lines', () => {
+test('TX finite dates do not change the recurring timetable; other lines share whitelist policy', () => {
   const dates=['2026-12-04','2026-12-11','2026-12-18','2026-12-25',
     '2027-01-08','2027-01-15','2027-01-22','2027-01-29'];
   const rows=[{id:'regular',operating_dates:null},{id:'5450',operating_dates:dates},
@@ -66,7 +74,7 @@ test('TX finite dates do not change the recurring timetable or other lines', () 
     assert.deepEqual(Array.from(filter(rows,'TsukubaExpress',date),r=>r.id),['regular','5450','5451']);
   for(const date of ['2026-12-03','2026-12-05','2027-01-01','2027-01-30','2027-02-05'])
     assert.deepEqual(Array.from(filter(rows,'TsukubaExpress',date),r=>r.id),['regular']);
-  assert.equal(filter(rows,'JobanMain','2026-12-05').length,4);
+  assert.deepEqual(filter(rows,'JobanMain','2026-12-05').map(r=>r.id),['regular']);
 });
 
 test('TX year-end holiday scope is line-specific and inclusive', () => {

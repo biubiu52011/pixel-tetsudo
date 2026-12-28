@@ -1,3 +1,11 @@
+import { dateWindowStatus } from "./evidence-lifecycle.ts";
+
+// 历史来源候选允许没有日期窗口，但存在日期时必须在窗口内。
+function sourceFamilyDateAllowed(rule: any, day: string) {
+  const status = dateWindowStatus(rule.effective_from,rule.effective_to,day,true);
+  return status === "active" || status === "undated";
+}
+
 // Reuse the SQL source-only fleet rules for legacy Access plans, never a dated assignment.
 export function keiseiLegacyLocalConflict(run: any) {
   return run.line_id==="NaritaSkyAccess" &&
@@ -34,7 +42,7 @@ export function attachKeiseiSourceFamilyReference(run: any, rules: any[]) {
   const hits=rules.filter((r: any)=>{
     const scope=r.plan_scope,source=r.evidence_sources;
     return r.network_key===run.line_id&&r.operator===owner&&r.code_pattern===pattern&&!r.exact_vehicle_type&&
-      (!r.effective_from||r.effective_from<=day)&&(!r.effective_to||day<=r.effective_to)&&
+      sourceFamilyDateAllowed(r,day)&&
       (!r.calendar_type||r.calendar_type===run.calendar_type)&&
       scope?.planOnly===true&&scope?.overridePlan===true&&
       Array.isArray(scope.lineIds)&&scope.lineIds.includes(run.line_id)&&
@@ -80,7 +88,7 @@ export function attachKanamachiSourceFamilyReference(run: any, rules: any[]) {
   const hits=rules.filter((r: any)=>{
     const scope=r.plan_scope,source=r.evidence_sources;
     return r.network_key===run.line_id&&r.operator==="Keisei"&&r.code_pattern==="PLAN:KEISEI-BRANCH"&&
-      !r.exact_vehicle_type&&(!r.effective_from||r.effective_from<=day)&&(!r.effective_to||day<=r.effective_to)&&
+      !r.exact_vehicle_type&&sourceFamilyDateAllowed(r,day)&&
       (!r.calendar_type||r.calendar_type===run.calendar_type)&&scope?.planOnly===true&&scope?.overridePlan===true&&
       Array.isArray(scope.lineIds)&&scope.lineIds.includes(run.line_id)&&
       Array.isArray(scope.trainTypes)&&scope.trainTypes.includes("Local")&&

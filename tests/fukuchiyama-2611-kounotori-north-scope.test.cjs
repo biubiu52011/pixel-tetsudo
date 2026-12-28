@@ -44,7 +44,10 @@ test('API keeps old historical proof working before migration, verifies only Nov
  const policy=fs.readFileSync('supabase/functions/train-runs/plan-eligibility.ts','utf8');
  assert.match(policy,/function filterDateScopedTemplates\(/);
  assert.match(policy,/lineId === "Fukuchiyama"/);
- assert.match(policy,/Array\.isArray\(row\.operating_dates\)/);
+ const {filterDateScopedTemplates}=require('../supabase/functions/train-runs/plan-eligibility.ts');
+ const rows=[{operating_dates:null},{operating_dates:['2026-11-08']}];
+ assert.deepEqual(filterDateScopedTemplates(rows,'Fukuchiyama','2026-11-08'),rows);
+ assert.deepEqual(filterDateScopedTemplates(rows,'Fukuchiyama','2026-12-08'),[rows[0]]);
  assert.match(edge,/templates = filterDateScopedTemplates\(templates, lineId, serviceDate\)/);
  const start=edge.indexOf('// Kounotori 8/10:');
  const end=edge.indexOf('// Incomplete source rows are preserved',start);
