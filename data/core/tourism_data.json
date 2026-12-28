@@ -14715,23 +14715,23 @@
     {
       "name": "東京ドーム",
       "coord": [
-        35.7056,
-        139.7519
+        35.70565269,
+        139.7518888
       ],
-      "dist": "5 min walk",
-      "desc": "日本初の屋根付き球場。巨人戦やコンサート、アトラクション施設も楽しめる。",
+      "dist": "東京メトロ 後楽園駅2番出口 徒歩約2分",
+      "desc": "1988年開業の日本初の全天候型多目的スタジアム。読売ジャイアンツの本拠地で、プロ野球、国際大会、コンサートなどが開催される。野球開催時の収容人数は約43,500人、最大55,000人。\n\n東京ドームシティの中心施設だが、隣接する遊園地やラクーアとは別施設。野球殿堂博物館はドーム内にあり、別途入館できる。",
       "tags": [
         "all",
         "landmark",
         "modern"
       ],
-      "bestTime": "イベント開催日",
-      "hours": "イベントにより異なる",
-      "fee": "イベントにより異なる",
+      "bestTime": "",
+      "hours": "催事・見学ツアーの開催日時による",
+      "fee": "催事・座席・見学ツアーによって異なる",
       "tips": [
-        "ラクーアも併設",
-        "巨人戦の観戦",
-        "スカイフラワーは絶景"
+        "入場には催事・ツアーのチケットが必要。公式日程と券面の案内を確認する。",
+        "球場内の売店・飲食はキャッシュレス決済。",
+        "最寄りは後楽園駅、JR水道橋駅、都営三田線水道橋駅。地図は球場の代表位置。"
       ],
       "name_i18n": {
         "ja": "東京ドーム",
@@ -14740,53 +14740,169 @@
         "ko": "도쿄 돔"
       },
       "desc_i18n": {
-        "ja": "日本初の屋根付き球場。巨人戦やコンサート、アトラクション施設も楽しめる。",
-        "zh": "日本首个有顶球场。可观看巨人队比赛、演唱会，还有游乐设施。",
-        "en": "Japan's first domed stadium. Home to Giants games, concerts, and amusement attractions.",
-        "ko": "일본 최초의 지붕 있는 구장이에요. 요미우리 경기나 콘서트, 놀이 시설도 즐길 수 있어요."
+        "ja": "1988年開業の日本初の全天候型多目的スタジアム。読売ジャイアンツの本拠地で、プロ野球、国際大会、コンサートなどが開催される。野球開催時の収容人数は約43,500人、最大55,000人。\n\n東京ドームシティの中心施設だが、隣接する遊園地やラクーアとは別施設。野球殿堂博物館はドーム内にあり、別途入館できる。",
+        "zh": "1988年开业，日本首座全天候多功能体育场。这里是读卖巨人队的主场，举办职业棒球、国际赛事及演唱会等，棒球比赛时约可容纳43,500人，最大容量55,000人。\n\n东京巨蛋是东京巨蛋城的核心场馆，与相邻游乐园和LaQua分别运营。棒球名人堂博物馆位于巨蛋内，可另行购票参观。",
+        "en": "Opened in 1988 as Japan’s first all-weather multipurpose stadium. Home of the Yomiuri Giants, it hosts professional baseball, international tournaments and concerts. Capacity is about 43,500 for baseball and up to 55,000.\n\nThe stadium anchors Tokyo Dome City but is distinct from its amusement park and LaQua. The Baseball Hall of Fame and Museum is inside the stadium and has separate admission.",
+        "ko": "1988년 개장한 일본 최초의 전천후 다목적 경기장이다. 요미우리 자이언츠의 홈구장으로 프로야구, 국제대회, 콘서트 등이 열린다. 야구 경기 시 약 43,500명, 최대 55,000명을 수용한다.\n\n도쿄 돔 시티의 중심 시설이지만 인접 놀이공원 및 라쿠아와는 별개다. 돔 안의 야구전당박물관은 별도 입장할 수 있다."
       },
       "hours_i18n": {
-        "ja": "イベントにより異なる",
-        "zh": "因活动而异",
-        "en": "Varies by event",
-        "ko": "이벤트별 상이"
+        "ja": "催事・見学ツアーの開催日時による",
+        "zh": "以赛事、演出或参观团举办时间为准",
+        "en": "Depends on the event or scheduled tour",
+        "ko": "행사 및 견학 투어 개최 일정에 따름"
       },
       "fee_i18n": {
-        "ja": "イベントにより異なる",
-        "zh": "因活动而异",
-        "en": "Varies by event",
-        "ko": "이벤트별 상이"
+        "ja": "催事・座席・見学ツアーによって異なる",
+        "zh": "按赛事、座位或参观团而异",
+        "en": "Varies by event, seat or tour",
+        "ko": "행사·좌석·견학 투어별 상이"
       },
       "bestTime_i18n": {
-        "ja": "イベント開催日",
-        "zh": "活动举办日",
-        "en": "On event days",
-        "ko": "이벤트 개최일"
+        "ja": "",
+        "zh": "",
+        "en": "",
+        "ko": ""
       },
       "tips_i18n": {
         "ja": [
-          "ラクーアも併設",
-          "巨人戦の観戦",
-          "スカイフラワーは絶景"
+          "入場には催事・ツアーのチケットが必要。公式日程と券面の案内を確認する。",
+          "球場内の売店・飲食はキャッシュレス決済。",
+          "最寄りは後楽園駅、JR水道橋駅、都営三田線水道橋駅。地図は球場の代表位置。"
         ],
         "zh": [
-          "拉库阿水疗城也在旁边",
-          "观看巨人队比赛",
-          "空中花朵游乐设施景色绝佳"
+          "入场须持对应活动或参观团门票，提前查看官方日程与票面信息。",
+          "球场内商店及餐饮采用无现金支付。",
+          "最近的车站包括后乐园站、JR水道桥站、都营三田线水道桥站；地图标记球场代表点。"
         ],
         "en": [
-          "LaQua is attached",
-          "Catch a Giants game",
-          "Sky Flower ride offers great views"
+          "An event or tour ticket is required; check the official schedule and ticket instructions.",
+          "Stadium concessions and shops use cashless payment.",
+          "Nearby stations include Korakuen, JR Suidobashi and Toei Mita Line Suidobashi. The map marks the stadium representative point."
         ],
         "ko": [
-          "라쿠아도 함께 이용",
-          "요미우리 경기 관람",
-          "스카이 플라워 절경"
+          "행사 또는 투어 입장권이 필요하므로 공식 일정 및 티켓 안내를 확인한다.",
+          "구장 내 매점·음식점은 현금 없는 결제를 이용한다.",
+          "인근 역은 고라쿠엔역, JR 스이도바시역, 도에이 미타선 스이도바시역이다. 지도는 구장 대표 지점이다."
         ]
       },
       "image": "../images/観光地/東京ドーム.jpg",
-      "address": "東京都文京区後楽1-3-61"
+      "address": "東京都文京区後楽1-3-61",
+      "coordSource": "https://map.yahoo.co.jp/v3/place/4j516SMrh3U",
+      "tourismType": "spot",
+      "highlights": [
+        {
+          "name": "野球観戦",
+          "name_i18n": {
+            "ja": "野球観戦",
+            "zh": "棒球观赛",
+            "en": "Baseball games",
+            "ko": "야구 관람"
+          },
+          "desc": "読売ジャイアンツの本拠地。開催日・座席別にチケットを購入する。写真は2019年4月の球場内。",
+          "desc_i18n": {
+            "ja": "読売ジャイアンツの本拠地。開催日・座席別にチケットを購入する。写真は2019年4月の球場内。",
+            "zh": "读卖巨人队主场；按比赛日期及座位购票。照片为2019年4月球场内实拍。",
+            "en": "Home of the Yomiuri Giants; tickets depend on game and seat. Photo: inside the stadium in April 2019.",
+            "ko": "요미우리 자이언츠 홈구장. 경기일·좌석에 따라 티켓을 구매한다. 사진은 2019년 4월 구장 내부."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.tokyo-dome.co.jp/dome/events",
+          "verifiedAt": "2026-12-28",
+          "image": "../images/観光地/東京ドーム_野球観戦.jpg",
+          "imageSource": "江戸村のとくぞう, CC BY-SA 4.0; Wikimedia Commons 1280px thumbnail of https://commons.wikimedia.org/wiki/File:Interior_of_Tokyo_Dome_201904g.jpg ; https://creativecommons.org/licenses/by-sa/4.0/",
+          "includeInGallery": true
+        },
+        {
+          "name": "コンサート・イベント",
+          "name_i18n": {
+            "ja": "コンサート・イベント",
+            "zh": "演唱会与活动",
+            "en": "Concerts & events",
+            "ko": "콘서트·행사"
+          },
+          "desc": "コンサートなどの大規模イベントを開催。日程・チケット・入場案内は主催者ごとに異なる。写真は2025年7月の公演終了後。",
+          "desc_i18n": {
+            "ja": "コンサートなどの大規模イベントを開催。日程・チケット・入場案内は主催者ごとに異なる。写真は2025年7月の公演終了後。",
+            "zh": "举办大型演唱会等活动；日程、票价及入场规则依主办方而异。照片为2025年7月一场演出结束后。",
+            "en": "Hosts large-scale concerts and other events; dates, tickets and entry arrangements vary by organizer. Photo: after a July 2025 concert.",
+            "ko": "대규모 콘서트 등을 개최한다. 일정·티켓·입장 안내는 주최자별 상이하다. 사진은 2025년 7월 공연 종료 후."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.tokyo-dome.co.jp/dome/events",
+          "verifiedAt": "2026-12-28",
+          "image": "../images/観光地/東京ドーム_コンサート・イベント.jpg",
+          "imageSource": "ウィ貴公子, CC BY-SA 4.0; Wikimedia Commons 1280px thumbnail of https://commons.wikimedia.org/wiki/File:5th_TOUR_2025_%E2%80%9CAddiction%E2%80%9D_%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0_2025%E5%B9%B47%E6%9C%8825%E6%97%A5%E3%81%AE%E6%9D%B1%E4%BA%AC_202507252131_IMG_7715.jpg ; https://creativecommons.org/licenses/by-sa/4.0/",
+          "includeInGallery": true
+        },
+        {
+          "name": "TOKYO DOME TOUR",
+          "name_i18n": {
+            "ja": "TOKYO DOME TOUR",
+            "zh": "东京巨蛋参观团",
+            "en": "Tokyo Dome Tour",
+            "ko": "도쿄 돔 투어"
+          },
+          "desc": "ガイド付きで通常入れないエリアを見学する企画。2026年シーズンは終了。2027年2月頃に次季詳細の発表予定。日程・料金は発表後に確認。",
+          "desc_i18n": {
+            "ja": "ガイド付きで通常入れないエリアを見学する企画。2026年シーズンは終了。2027年2月頃に次季詳細の発表予定。日程・料金は発表後に確認。",
+            "zh": "导览参观平时不开放的区域。2026赛季已结束，预计2027年2月左右公布下一季详情，届时确认日程及票价。",
+            "en": "Guided visits to areas normally closed to visitors. The 2026 season has ended; next-season details are expected around February 2027. Check dates and fees after announcement.",
+            "ko": "평소 출입할 수 없는 구역을 안내와 함께 견학한다. 2026년 시즌은 종료되었고 2027년 2월경 다음 시즌 상세 일정 발표 예정. 일정·요금은 발표 후 확인."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.tokyo-dome.co.jp/dome/visit",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "name": "野球殿堂博物館",
+          "name_i18n": {
+            "ja": "野球殿堂博物館",
+            "zh": "棒球名人堂博物馆",
+            "en": "Baseball Hall of Fame and Museum",
+            "ko": "야구전당박물관"
+          },
+          "desc": "野球の歴史と殿堂入り選手・関係者の資料を展示する独立施設。通常10:00～17:00、ドームでプロ野球開催日は18:00まで。最終入館30分前。月曜休（祝日・野球開催日・春夏休みを除く）、年末年始休。2026年末は12月28日～2027年1月1日休。",
+          "desc_i18n": {
+            "ja": "野球の歴史と殿堂入り選手・関係者の資料を展示する独立施設。通常10:00～17:00、ドームでプロ野球開催日は18:00まで。最終入館30分前。月曜休（祝日・野球開催日・春夏休みを除く）、年末年始休。2026年末は12月28日～2027年1月1日休。",
+            "zh": "展示棒球历史及入选名人堂人物的独立博物馆。通常10:00–17:00，巨蛋职业棒球比赛日延至18:00，闭馆前30分钟停止入馆。周一休馆（节假日、比赛日及春暑假除外），年末年初休馆；本次为2026年12月28日至2027年1月1日。",
+            "en": "A separately operated museum showcasing baseball history and Hall of Fame inductees. Normally 10:00–17:00, until 18:00 on Dome professional baseball days; last admission 30 minutes before closing. Closed Mondays (exceptions for holidays, game days and spring/summer breaks) and year-end holidays; closed Dec 28, 2026–Jan 1, 2027.",
+            "ko": "야구 역사와 전당 헌액자 관련 자료를 전시하는 별도 시설. 평소 10:00~17:00, 돔 프로야구 개최일은 18:00까지. 입장 마감은 폐관 30분 전. 월요일(공휴일·경기일·봄여름 방학 제외) 및 연말연시 휴관. 2026년 12월 28일~2027년 1월 1일 휴관."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://baseball-museum.or.jp/visit/",
+          "verifiedAt": "2026-12-28",
+          "fee": "大人800円／65歳以上・高校生・大学生500円／小中学生200円（別途入館料）",
+          "fee_i18n": {
+            "ja": "大人800円／65歳以上・高校生・大学生500円／小中学生200円（別途入館料）",
+            "zh": "成人800日元；65岁以上、高中生及大学生500日元；中小学生200日元（独立门票）",
+            "en": "Adults ¥800; seniors 65+, high school and university students ¥500; elementary/junior high ¥200 (separate admission)",
+            "ko": "성인 800엔 / 65세 이상·고등학생·대학생 500엔 / 초중학생 200엔(별도 입장료)"
+          }
+        },
+        {
+          "name": "ドーム外観",
+          "name_i18n": {
+            "ja": "ドーム外観",
+            "zh": "巨蛋外观",
+            "en": "Dome exterior",
+            "ko": "돔 외관"
+          },
+          "desc": "大屋根を持つスタジアムの外観。写真は2024年12月の夜景。",
+          "desc_i18n": {
+            "ja": "大屋根を持つスタジアムの外観。写真は2024年12月の夜景。",
+            "zh": "拥有大型屋顶的体育场外观。照片为2024年12月夜景。",
+            "en": "The stadium exterior and its large roof. Photo: December 2024 night view.",
+            "ko": "대형 지붕을 갖춘 경기장 외관. 사진은 2024년 12월 야경."
+          },
+          "sourceType": "official",
+          "sourceUrl": "https://www.tokyo-dome.co.jp/dome/about",
+          "verifiedAt": "2026-12-28",
+          "image": "../images/観光地/東京ドーム_ドーム外観.jpg",
+          "imageSource": "AmadeusPrower, CC BY-SA 4.0; Wikimedia Commons 1280px thumbnail of https://commons.wikimedia.org/wiki/File:Tokyo_Dome_%28December_24%2C_2024%29.jpg ; https://creativecommons.org/licenses/by-sa/4.0/",
+          "includeInGallery": true
+        }
+      ],
+      "imageSource": "Dick Thomas Johnson, CC BY 2.0; Wikimedia Commons 1280px thumbnail of https://commons.wikimedia.org/wiki/File:Tokyo_Dome_%2852480559907%29.jpg ; https://creativecommons.org/licenses/by/2.0/"
     },
     {
       "name": "小石川後楽園",

@@ -1186,3 +1186,34 @@ test('第二批五处已确认授权主图精确归属、JPEG 原始字节及隔
   }
   assert.equal(find('千住桜堤').name_i18n.ja,'千住隅田川テラス');
 });
+
+test('东京巨蛋球场独立归属、参观季节、博物馆及四张实拍有据可查',()=>{
+  const audit=JSON.parse(read('data/audits/tourism-tokyo-dome-20261228.json'));
+  const spot=find('東京ドーム'), crypto=require('node:crypto');
+  assert.equal(data.spots.filter(s=>s.name==='東京ドーム').length,1);
+  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(find('東京ドームシティ アトラクションズ'),audit.unchangedAdjacentAttractions);
+  assert.deepEqual(spot.coord,[35.70565269,139.7518888]);
+  assert.equal(getType(spot),'spot');
+  assert.match(spot.dist,/後楽園駅2番出口/);
+  const tour=spot.highlights.find(h=>h.name==='TOKYO DOME TOUR');
+  assert.match(tour.desc,/2026年シーズンは終了。2027年2月頃/);
+  assert.equal(tour.fee,undefined);
+  assert.match(spot.highlights.find(h=>h.name==='野球殿堂博物館').fee,/800円/);
+  for(const o of [spot,...spot.highlights]){
+    for(const k of ['name','desc']) for(const lang of ['ja','zh','en','ko']) assert.ok(o[k+'_i18n'][lang]);
+  }
+  assert.equal(audit.photos.length,4);
+  for(const photo of audit.photos){
+    const o=[spot,...spot.highlights].find(o=>o.image==='../'+photo.targetPath);
+    assert.ok(o);assert.equal(o.imageSource,photo.imageSource);
+    if(o!==spot)assert.equal(o.includeInGallery,true);
+    assert.match(photo.license,/^CC BY(?:-SA)? /);
+    assert.match(photo.sourcePage,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    const b=fs.readFileSync(path.resolve(__dirname,'..',photo.targetPath));
+    verifyRecommendationImageBytes(b,photo.targetPath);
+    assert.equal(crypto.createHash('sha256').update(b).digest('hex'),photo.sha256);
+    assert.equal(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),photo.blobSha);
+  }
+  for(const old of audit.retiredPhotos)assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'..',old.path))).digest('hex'),old.sha256);
+});
