@@ -2,7 +2,8 @@
 // Source-only checks, not a physical consist or complete stop-clock proof.
 "use strict";
 const assert=require("node:assert/strict");
-const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto");
+const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
+const pageScriptVersion = require("../tests/support/page-script-version.cjs");
 const root=path.resolve(__dirname,".."),read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const window={};
 const context=vm.createContext({window});
@@ -65,9 +66,7 @@ for(const [file,rel] of [
  ["js/train-vehicle.js","../js/train-vehicle.js"],
  ["js/train-position-estimator.js","../js/train-position-estimator.js"],
  ["js/trains-render.js","../js/trains-render.js"]]){
- const bytes=Buffer.from(read(file).replace(/\r\n/g,"\n"),"utf8");
- const hash=crypto.createHash("sha1").update("blob "+bytes.length+"\0")
-   .update(bytes).digest("hex").slice(0,12);
+ const hash=pageScriptVersion(path.join(root,file));
  assert.ok(page.includes(rel+"?v="+hash),"Stale script: "+file);
 }
 assert.match(page,/jreast-yonezawa-number-index\.js\?v=[0-9a-f]{12}" data-line-scope="Yonezawa"/);

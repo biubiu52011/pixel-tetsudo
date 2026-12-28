@@ -933,6 +933,13 @@ const markerContext = vm.createContext({
   _setTrainMarkerAccessibilityLabel: (node, text) => node.setAttribute('aria-label', text),
   _setTrainFormationAttribute: () => {},
   _rememberTrainArtworkFailure: () => {},
+  // 定时器由恢复专项实测，这里核对交给它的图层与替换后的标记。
+  _scheduleTrainArtworkRetry(layer) {
+    assert.equal(layer, markerLayer);
+    const failed = layer.querySelector('[data-vehicle-png-reason="image-load-failed"]');
+    assert.equal(failed.tagName, 'circle');
+    assert.equal(markerContext._trainMarkerIdentity(failed), 't2');
+  },
   // Isolated marker VM: the network URL helper is not part of its extracted block.
   _trainArtworkRequestUrl: (path) => String(path || ''),
   _resolveTrainLabelCollisions: () => {},

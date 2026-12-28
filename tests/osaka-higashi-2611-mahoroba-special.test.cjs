@@ -1,4 +1,5 @@
 'use strict';
+const pageScriptVersion = require('./support/page-script-version.cjs');
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -201,13 +202,11 @@ test('passenger label shows 683 series / three cars with formation and livery ex
     /683系（3両、安寧／悠久の実際の編成未確認/);
 });
 test('page loads the matching new estimator/vehicle/render JS revisions',()=>{
-  { const asset=fs.readFileSync('js/train-position-estimator.js');
-    const version=require('node:crypto').createHash('sha1').update('blob '+asset.length+'\0').update(asset).digest('hex').slice(0,12);
-    assert.ok(html.includes('train-position-estimator.js?v='+version),'train-position-estimator cache key matches current content'); }
-  { const asset=fs.readFileSync('js/train-vehicle.js');
-    const version=require('node:crypto').createHash('sha1').update('blob '+asset.length+'\0').update(asset).digest('hex').slice(0,12);
-    assert.ok(html.includes('train-vehicle.js?v='+version),'train-vehicle cache key matches current content'); }
-  { const asset=fs.readFileSync('js/trains-render.js');
-    const version=require('node:crypto').createHash('sha1').update('blob '+asset.length+'\0').update(asset).digest('hex').slice(0,12);
-    assert.ok(html.includes('trains-render.js?v='+version),'trains-render cache key matches current content'); }
+  for (const path of [
+    'js/train-position-estimator.js',
+    'js/train-vehicle.js',
+    'js/trains-render.js',
+  ]) {
+    assert.ok(html.includes('../' + path + '?v=' + pageScriptVersion(path)), path + ' 的页面指纹应匹配 Git 正文');
+  }
 });

@@ -230,7 +230,7 @@ TrainPositionEstimator 标记计划运行/停站与计算时刻，TrainsRender �
 
 ## 7. 验证入口
 
-601 张图库 PNG 与待核 CSV 的路径集合、唯一性和私铁覆盖由 `tests/png-unmapped-source-triage-20261118.test.cjs` 统一校验。各线路专项保留车次、来源及车型证据断言。
+601 张图库 PNG 与待核 CSV 的路径集合、唯一性和私铁覆盖由 `tests/png-unmapped-source-triage-20261118.test.cjs` 统一校验。各线路专项保留车次、来源及车型证据断言。山形、米坂和大阪东的页面脚本指纹复核共用 `tests/support/page-script-version.cjs`。
 
 | 区域 | 入口 |
 | --- | --- |

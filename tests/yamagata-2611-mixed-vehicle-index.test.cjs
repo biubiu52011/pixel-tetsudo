@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),{test}=require('node:test');
-const fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto');
+const fs=require('node:fs'),vm=require('node:vm');
+const pageScriptVersion = require('./support/page-script-version.cjs');
 const root={};const ctx=vm.createContext({window:root,Date,Set,console:{
  log(){},warn(){},error(){},debug(){}
 }});
@@ -208,8 +209,7 @@ test('HTML, source-scoped lazy manifest, PNG versions and fold model label wired
  assert.match(html,/jreast-yamagata-number-index\.js\?v=[a-f0-9]{12}" data-line-scope="Yamagata"/);
  for(const file of [path,'data/timetables/vehicle-garage-png-map.js',
    'js/train-vehicle.js','js/train-position-estimator.js','js/trains-render.js']){
-  const bytes=Buffer.from(fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n')),hash=crypto.createHash('sha1')
-   .update('blob '+bytes.length+'\0').update(bytes).digest('hex').slice(0,12);
+  const hash = pageScriptVersion(file);
   assert.ok(html.includes('../'+file+'?v='+hash),file+' outdated cache fingerprint');
  }
  const estimator=fs.readFileSync('js/train-position-estimator.js','utf8');
