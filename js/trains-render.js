@@ -257,6 +257,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         (geometry.mapFork && geometry.mapFork.kind === "tobu-skytree-hikifune-y" && o.stationId === "Oshiage")))
       clearance += 3;
     if (geometry.compactMixedBranches) clearance += 3;
+    // 单支线窄列也需要为实测字形的负侧承留出余量；
+    // 保持实际轨道审计边界不变，移动完整的站名和换乘列。
+    else if (geometry.annotationWidth && !geometry.isLoop && !geometry.isSixShapedLoop) clearance += 4;
     if (geometry.isSixShapedLoop && (o.stationId === "Ueno-Okachimachi" || o.stationId === "Azabu-Juban"))
       clearance += 3;
     if (geometry.isLoop && (o.stationId === "Okachimachi" || o.stationId === "Hamamatsucho"))

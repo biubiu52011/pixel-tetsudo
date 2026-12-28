@@ -1567,6 +1567,9 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       stations[2] === "Oshiage" && stations[3] === "Hikifune" &&
       !isSixShapedLoop && !isLoop;
     var throughChipMaxWidth = _routeThroughChipWidth(isLoop, isSixShapedLoop, _isMobileView());
+    // 双支路外侧直通标签也计入移动端画布宽度。共享尺寸计算与绘制
+    // 采用同一窄列预算，让英文长线路名换行而不是缩放整张图。
+    if (isSkytreeYFork && _isMobileView()) throughChipMaxWidth = Math.min(throughChipMaxWidth,60);
     // Bounded by the common straight-route content baseline, not a wide branch
     // canvas. Geometry and renderer consume exactly the same row budget.
     var throughTerminalRowWidth = GEOM.MOBILE_CONTENT_W - 4;

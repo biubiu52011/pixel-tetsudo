@@ -111,6 +111,11 @@ test('canonical Tobu map generates actual SVG Y coordinates from the existing ge
  const oshiageThrough=(chipMap.Oshiage||[]).find(item=>
    item.lineId==='Hanzomon'&&item.through===true);
  assert.ok(oshiageThrough,'Hanzomon through must appear at the Oshiage fork');
+ assert.ok(g.throughChipMaxWidth<=60,'mobile fork uses a bounded shared through-label column');
+ const englishChip=window.ThroughChip.size({...oshiageThrough,name:'Hanzomon Line'},true,g.throughChipMaxWidth);
+ assert.ok(englishChip.w<=60&&englishChip.lines.length>1,'English continuation wraps at the same font size');
+ assert.equal(englishChip.fontSize,11);
+ assert.equal(englishChip.lines.join('').replace(/\s/g,''),'HanzomonLine');
  assert.equal(oshiageThrough.dir,'down',
    'Hanzomon label follows the visible southern fork endpoint, not the hidden source order');
  assert.equal(window.ThroughChip.dirForStation('TobuSkytree',

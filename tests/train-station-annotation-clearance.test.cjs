@@ -362,3 +362,16 @@ test('实测注记避让允许使用已有纵向空间，但不增加横向占�
  assert.equal(ctx.bounds(parts,100).bottom,116);
  assert.match(render,/if\(!geometry\.isLoop&&!geometry\.isSixShapedLoop/);
 });
+
+test('紧凑单支线为多行站名的实际字形留出额外净空，换乘图标跟随同一边界',()=>{
+ for(const side of ['left','right']){
+  const x=paint({side,rS:()=> 'Hama-Kawasaki',svgW:420,geometry:{
+    annotationNameWidth:64,annotationWidth:76,stationInfoClearance:74,trainLaneGap:32,layoutWidth:420
+  },transferMap:{Station:[normal]}});
+  const edge=Number(x.label.attrs.x);
+  assert.equal(Math.abs(edge-x.o.x),78);
+  assert.ok(x.label.children.length>1);
+  assert.ok(x.images.length&&x.images.every(i=>side==='left'
+    ? Number(i.attrs.x)+Number(i.attrs.width)<=edge : Number(i.attrs.x)>=edge));
+ }
+});
