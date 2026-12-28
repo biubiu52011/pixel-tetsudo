@@ -143,3 +143,103 @@ test('连续计划位置延长匀速插值，停站、校时、切换来源和�
     assert.equal(motion(a,n,15).snap,true);
   assert.equal(motion(a,{...b,motionState:'observed-running'},15).linear,false);
 });
+
+const odpt=fs.readFileSync('data/api/odpt-unified.js','utf8');
+function planRecoveryFixture(){
+  let date='2026-12-28', time=Date.parse(date+'T12:00:00+09:00'),calls=[],responses=[],refreshes=0;
+  const line='NambuBranch', op='JR-East';
+  const window={ODPT_TIMETABLES:{[op]:[{_sqlLineId:'Nambu',_positionSource:'supabase-train-run'}]},
+    DataFusion:{loadTrainPositions(){assert.equal(window.DataFusion.loadTrainPositions._calibrated,false);refreshes++;}}};
+  class FakeDate extends Date {static now(){return time;}}
+  const ctx=vm.createContext({window,Date:FakeDate,AbortController,setTimeout,clearTimeout,
+    console:{debug(){},warn(){}},LINE_TO_OPERATOR:{[line]:op,Nambu:op},
+    getLineRailwayIdentity:id=>({key:id}),parseRailwayIdentity:tt=>({key:tt._sqlLineId}),
+    _serviceDateJst:()=>date,usesSqlTimetable:()=>true,TRAIN_RUN_CACHE_ENDPOINT:'https://fixture.test/train-runs',
+    _trainRunToTimetable:r=>({_sqlLineId:r.line_id,_serviceDate:r.service_date,_positionSource:'supabase-train-run',number:r.number}),
+    fetch(url){calls.push(url);const response=responses.shift();assert.ok(response,'unexpected plan request');
+      if(response instanceof Error)return Promise.reject(response);
+      return Promise.resolve(response).then(body=>({ok:true,json:async()=>body}));}});
+  vm.runInContext('var _trainRunCache={},_trainRunInflight={},_trainRunLastWarning={},_trainRunLastStatus={};\n'+
+    odpt.slice(odpt.indexOf('    function getCachedTrainRuns('),odpt.indexOf('    // Keep the complete operator snapshot'))+'\n'+
+    block(odpt,'_realtimeRefresh','    ')+'\nthis.refresh=_refreshActiveTrainPlans;',ctx);
+  ctx._activeTrainPlanLineIds=[line];
+  const response=(number)=>({ok:true,line_id:line,service_date:date,complete:true,runs:number?[{
+    line_id:line,service_date:date,number,stops:[{},{}]}]:[]});
+  return {ctx,window,calls,responses,response,advance(ms){time+=ms;},nextDay(){date='2026-12-29';time+=86400000;},
+    count:()=>refreshes,rows:()=>window.ODPT_TIMETABLES[op].filter(r=>r._sqlLineId===line)};
+}
+test('计划首轮网络失败或空源后，原有轮询恢复支线而非永久空图',async()=>{
+  const f=planRecoveryFixture();
+  f.responses.push(new Error('temporary network failure'),f.response(null),f.response('1200H'));
+  await f.ctx.refresh(); assert.equal(f.rows().length,0);
+  await f.ctx.refresh(); assert.equal(f.rows().length,0);
+  f.advance(30000);await f.ctx.refresh();assert.equal(f.calls.length,2,'空源短缓存避免重复请求');
+  f.advance(30000);await f.ctx.refresh();
+  assert.equal(f.calls.length,3);assert.equal(f.rows()[0].number,'1200H');assert.equal(f.count(),1);
+  await f.ctx.refresh();assert.equal(f.calls.length,3,'同一运行日成功后无需重复计划请求');
+  assert.equal(f.window.ODPT_TIMETABLES['JR-East'].length,2,'主线保留');
+  assert.match(odpt,/function _realtimeRefresh\(\) \{\s*_refreshActiveTrainPlans\(\)/);
+  assert.match(odpt,/clearRealtimeLines: function\(\) \{[\s\S]*?_activeTrainPlanLineIds = \[\]/);
+});
+test('跨运行日恢复只接受当前日期，去重并保留别的线路',async()=>{
+  const f=planRecoveryFixture();
+  f.responses.push(f.response('1200H'));await f.ctx.refresh();
+  f.nextDay();
+  let settle;f.responses.push(new Promise(resolve=>{settle=resolve;}));
+  const a=f.ctx.refresh(),b=f.ctx.refresh();assert.equal(f.calls.length,2);
+  settle(f.response('1300H'));await Promise.all([a,b]);
+  assert.equal(f.rows().length,1);assert.equal(f.rows()[0]._serviceDate,'2026-12-29');
+  assert.equal(f.rows()[0].number,'1300H');assert.equal(f.count(),2,'共享请求只触发一次恢复推定');
+  f.ctx._activeTrainPlanLineIds=[];await f.ctx.refresh();assert.equal(f.calls.length,2);
+});
+test('运行日期切换时迟到的旧计划不能生成位置',async()=>{
+  const f=planRecoveryFixture();let settle;
+  f.responses.push(new Promise(resolve=>{settle=resolve;}));
+  const old=f.response('1200H'),pending=f.ctx.refresh();
+  f.nextDay();settle(old);await pending;assert.equal(f.rows().length,0);
+  f.responses.push(f.response('1300H'));await f.ctx.refresh();
+  assert.equal(f.rows()[0]._serviceDate,'2026-12-29');assert.equal(f.count(),1);
+});
+test('停站车辆的支线官方核验凭证恢复或撤销均触发显示变化',()=>{
+  // _positionIdentity is defined inline in production; execute exactly that line.
+  const identity=fusion.match(/^  function _positionIdentity\(p\).*$/m)[0];
+  const classify=vm.runInNewContext(identity+'\n'+block(fusion,'classifyPositionChanges')+'\nclassifyPositionChanges');
+  const old={trainId:'1200H',stationIndex:1,stationId:'Hatchonawate',positionSource:'supabase-train-run'};
+  const verified={...old,nambuBranch2701PlanProof:'verified-plan-fixture'};
+  for(const [a,b] of [[old,verified],[verified,old],[verified,{...verified,stationId:'Shitte'}]]){
+    const changes=classify([a],[b]);assert.equal(changes.position,false);assert.equal(changes.display,true);
+  }
+  assert.equal(classify([verified],[{...verified}]).display,false);
+  assert.match(page,/_tp\.nambuBranch2701PlanProof/);
+  assert.match(page,/_tp\.stationId/);
+});
+test('图片网络失败在停站时也按当前 SVG 到期恢复；切页不重绘旧图',()=>{
+  const failures={a:{at:1000},b:{at:4000}};
+  const markers=[{tagName:'circle',id:'a'},{tagName:'circle',id:'b'},{tagName:'image',id:'c'}];
+  let callback,wait,clears=0,renders=0;
+  const svg={getAttribute:()=> 'Nambu'},el={querySelector:()=>svg};
+  svg.parentNode={parentNode:el};
+  const document={hidden:false};
+  const layer={isConnected:true,ownerSVGElement:svg,querySelectorAll:()=>markers};
+  const ctx={document,_trainArtworkFailure:failures,_TRAIN_ARTWORK_FAILURE_RETRY_MS:45000,
+    _trainMarkerIdentity:m=>m.id,Date:{now:()=>10000},
+    setTimeout(fn,ms){callback=fn;wait=ms;return 1;},clearTimeout(){clears++;},
+    getLinesData:()=>({Nambu:{id:'Nambu'}}),renderTrainMap(e,l,id,opts){
+      assert.equal(e,el);assert.equal(id,'Nambu');assert.equal(opts.positionSnapshot,true);renders++;
+    }};
+  const schedule=vm.runInNewContext('('+block(render,'_scheduleTrainArtworkRetry')+')',ctx);
+  schedule(layer);assert.equal(wait,36050);
+  schedule(layer);assert.equal(clears,1,'每张地图只保留一个恢复定时器');
+  callback();assert.equal(renders,1);
+  schedule(layer);layer.isConnected=false;callback();assert.equal(renders,1);
+  assert.match(render,/clearTimeout\(layer\._artworkRetryTimer\)/);
+  assert.match(render,/_rememberTrainArtworkFailure\(uid, marker\.getAttribute\("data-train-artwork"\)\)/);
+});
+test('已由共享 ensureTimetable 注册的同日 SQL 计划不重复写入',async()=>{
+  const f=planRecoveryFixture();
+  f.window.TrainPositionEstimator={getRegisteredManualTimetable:()=>[{
+    _positionSource:'supabase-train-run',_sqlLineId:'NambuBranch',_serviceDate:'2026-12-28'}]};
+  await f.ctx.refresh();assert.equal(f.calls.length,0);assert.equal(f.rows().length,0);
+  f.nextDay();f.responses.push(f.response('1300H'));await f.ctx.refresh();
+  assert.equal(f.calls.length,1);assert.equal(f.rows()[0]._serviceDate,'2026-12-29');
+});

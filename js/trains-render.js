@@ -1068,6 +1068,34 @@ function _isTrainArtworkFailureActive(trainUid, p) {
 
   var _trainRenderSamples = [];
   function getTrainRenderPerformanceSamples() { return _trainRenderSamples.slice(); }
+  // 图片失败后的恢复不依赖列车移动或新的实时快照。仅对当前
+  // SVG 中已显示的失败标记安排一个最早截止时间，重用现有地图渲染。
+  function _scheduleTrainArtworkRetry(trainLayer) {
+    if (!trainLayer) return;
+    if (trainLayer._artworkRetryTimer != null) {
+      clearTimeout(trainLayer._artworkRetryTimer);
+      trainLayer._artworkRetryTimer = null;
+    }
+    if (document.hidden || !trainLayer.isConnected) return;
+    var next = Infinity;
+    Array.prototype.forEach.call(trainLayer.querySelectorAll('[data-train-id]'), function(marker) {
+      if (String(marker.tagName || "").toLowerCase() !== "circle") return;
+      var failure = _trainArtworkFailure[_trainMarkerIdentity(marker)];
+      if (failure) next = Math.min(next, failure.at + _TRAIN_ARTWORK_FAILURE_RETRY_MS);
+    });
+    if (!Number.isFinite(next)) return;
+    trainLayer._artworkRetryTimer = setTimeout(function() {
+      trainLayer._artworkRetryTimer = null;
+      var svg = trainLayer.ownerSVGElement;
+      var wrap = svg && svg.parentNode;
+      var el = wrap && wrap.parentNode;
+      if (document.hidden || !trainLayer.isConnected || !el || el.querySelector("svg") !== svg) return;
+      var lineId = svg.getAttribute("data-line-id");
+      var line = getLinesData()[lineId];
+      if (line) renderTrainMap(el, line, lineId, {positionSnapshot:true});
+    }, Math.max(50, next - Date.now() + 50));
+  }
+
   function disposeTrainMap(el) {
     if (!el || !el.querySelectorAll) return;
     Array.prototype.forEach.call(el.querySelectorAll('[data-train-id]'),function(marker) {
@@ -1075,6 +1103,10 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       marker._moveRaf = 0;
     });
     var layer = el.querySelector('.train-layer');
+    if (layer && layer._artworkRetryTimer != null) {
+      clearTimeout(layer._artworkRetryTimer);
+      layer._artworkRetryTimer = null;
+    }
     if (layer && typeof layer._cancelTrainFoldGesture === 'function') layer._cancelTrainFoldGesture();
     if (layer && typeof layer._closeTrainFoldPopover === 'function') layer._closeTrainFoldPopover(false);
   }
@@ -3024,7 +3056,9 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       marker.addEventListener("error", function () {
         if (!trainLayer || !trainLayer.isConnected || !marker.isConnected) return;
         var uid = _trainMarkerIdentity(marker);
-        if (uid) _rememberTrainArtworkFailure(uid, spec.iconSrc);
+        // 增量更新可能已换图；记录实际失败的当前资源而不是创建时的闭包。
+        if (uid) _rememberTrainArtworkFailure(uid, marker.getAttribute("data-train-artwork"));
+        if (marker._moveRaf) cancelAnimationFrame(marker._moveRaf);
         marker.setAttribute("visibility", "hidden");
         // 立即保留这列已知列车的已验证位置，
         // 不必等待图片/网络错误后的下一次 ODPT 轮询。
@@ -3045,6 +3079,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           unit.insertBefore(neutral, marker);
           unit.removeChild(marker);
           _resolveTrainLabelCollisions(trainLayer);
+          _scheduleTrainArtworkRetry(trainLayer);
         }
       });
     } else {
@@ -3444,6 +3479,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     _pruneDetachedTrainParts(trainLayer);
     _resolveTrainLabelCollisions(trainLayer);
     if (trainLayer._refreshTrainFoldPopover) trainLayer._refreshTrainFoldPopover();
+    _scheduleTrainArtworkRetry(trainLayer);
   }
 
   // All train graphics are one keyed TrainComponent. Previous versions

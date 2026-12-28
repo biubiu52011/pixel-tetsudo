@@ -544,6 +544,8 @@
                   + (_tp.positionLineId || "") + ":"
                   + (_tp.fusionLineId || "") + ":"
                   + (_tp.fusionRole || "") + ":"
+                  + (_tp.stationId || "") + ":"
+                  + (_tp.nambuBranch2701PlanProof || "") + ":"
                   + (_tp.trainOperator || "") + ":"
                   + (_tp.trainType || "") + ":"
                   + (_tp.railDirection || "") + ":"

@@ -655,6 +655,7 @@
       ['delayMin','destinationStation','vehicleIconPath','vehicleType','vehicleIdentityStatus',
         'vehicleFormationId','vehicleArtworkConflict','trainNumber','trainType','typeName','serviceDate',
         'sourceRailway','positionLineId','fusionLineId','fusionRole',
+        'stationId','nambuBranch2701PlanProof',
         'calendarType','serviceId','trainOperator','realtimeVehicleType',
         'realtimeDerivedVehicleType','timetableVehicleType','officialNumberVerified',
         'plannedVehicleCandidateStatus','plannedVehicleCandidateArtworkPath',

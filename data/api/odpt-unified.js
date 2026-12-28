@@ -2528,7 +2528,8 @@
             var date=k.slice(k.lastIndexOf('|')+1);
             if (date!==serviceDate && date!==currentServiceDate) delete _trainRunCache[k];
         });
-        if(hit && Date.now()-hit.at<600000) return Promise.resolve(hit.rows);
+        // 未确认空响应只短缓存；不可让临时空源阻塞整个详情会话。
+        if(hit && Date.now()-hit.at<(hit.rows.length ? 600000 : 60000)) return Promise.resolve(hit.rows);
         if(_trainRunInflight[key]) return _trainRunInflight[key];
         var url=TRAIN_RUN_CACHE_ENDPOINT+"?line_id="+encodeURIComponent(lineId)+"&service_date="+encodeURIComponent(serviceDate);
         var controller = new AbortController();
@@ -2641,8 +2642,72 @@
     // 让惰性页面只轮询用户实际请求的数据。
     var _activeRealtimeOperators = {};
     var _activeRealtimeLineIds = {};
+    var _activeTrainPlanLineIds = [];
     var _activatedRealtimeLines = {};
     var _realtimeActivationInflight = {};
+
+    // 当前详情的计划与实时覆盖独立。复用现有轮询/前台恢复入口，
+    // 仅重试未加载的运行日；成功的同日计划不重复请求或合并。
+    function _refreshActiveTrainPlans() {
+        var activationDate = _serviceDateJst();
+        var timetablePromises = [];
+        var startedPromises = [];
+        _activeTrainPlanLineIds.forEach(function(lineId) {
+            var op = LINE_TO_OPERATOR[lineId];
+            var identity = getLineRailwayIdentity(lineId);
+            if (!op || !identity || _activatedRealtimeLines[lineId] === activationDate) return;
+            // DataFusion.ensureTimetable 可能早于本轮重试恢复同一 SQL 计划；
+            // 已注册的当前运行日计划不得再写入第二份共享快照。
+            var estimator = window.TrainPositionEstimator;
+            var registered = estimator && estimator.getRegisteredManualTimetable &&
+                estimator.getRegisteredManualTimetable(lineId);
+            if (Array.isArray(registered) && registered.length && registered.every(function(tt) {
+                return tt && tt._positionSource === "supabase-train-run" &&
+                    tt._sqlLineId === lineId && tt._serviceDate === activationDate;
+            })) {
+                _activatedRealtimeLines[lineId] = activationDate;
+                return;
+            }
+            if (_realtimeActivationInflight[lineId]) {
+                timetablePromises.push(_realtimeActivationInflight[lineId]);
+                return;
+            }
+            _realtimeActivationInflight[lineId] = getCachedTrainRuns(lineId).then(function(rows) {
+                if (!rows || !rows.length || _serviceDateJst() !== activationDate ||
+                    rows.some(function(tt) { return tt._serviceDate !== activationDate; })) return false;
+                if (!window.ODPT_TIMETABLES) window.ODPT_TIMETABLES = {};
+                var existing = window.ODPT_TIMETABLES[op] || [];
+                var keep = existing.filter(function(tt) {
+                    // 只替换本次 SQL 线路视图，保留其他合法来源投影。
+                    if (tt && tt._positionSource === "supabase-train-run" && tt._sqlLineId)
+                        return tt._sqlLineId !== lineId;
+                    var actual = parseRailwayIdentity(tt);
+                    return !(actual && actual.key === identity.key);
+                });
+                window.ODPT_TIMETABLES[op] = keep.concat(rows);
+                _activatedRealtimeLines[lineId] = activationDate;
+                return lineId;
+            }).catch(function(e) {
+                console.debug("[ODPT] on-demand timetable unavailable:", lineId, e && e.message);
+                return false;
+            }).finally(function() {
+                delete _realtimeActivationInflight[lineId];
+            });
+            timetablePromises.push(_realtimeActivationInflight[lineId]);
+            startedPromises.push(_realtimeActivationInflight[lineId]);
+        });
+        return Promise.all(timetablePromises).then(function(results) {
+            return Promise.all(startedPromises).then(function(startedResults) {
+                // 即使没有实时运营商（或实时请求先完成），恢复的计划也立即推定。
+                if (startedResults.some(function(id) { return id && _activeTrainPlanLineIds.indexOf(id) >= 0; }) &&
+                    window.DataFusion && window.DataFusion.loadTrainPositions) {
+                    window.DataFusion.loadTrainPositions._calibrated = false;
+                    window.DataFusion.loadTrainPositions();
+                }
+                return results;
+            });
+        });
+    }
 
     // Keep the complete operator snapshot for cache/persistence, but expose a
     // line-scoped view to DataFusion when a detail page has an active selection.
@@ -2796,17 +2861,15 @@
         clearRealtimeLines: function() {
             Object.keys(_activeRealtimeOperators).forEach(function(op) { delete _activeRealtimeOperators[op]; });
             _activeRealtimeLineIds = {};
+            _activeTrainPlanLineIds = [];
             delete window.ODPT_TRAIN_POSITION_VIEWS;
         },
 
         activateRealtimeLines: function(lineIds) {
             lineIds = Array.isArray(lineIds) ? lineIds : [lineIds];
-            var self = this;
-            var timetablePromises = [];
             var newlyActivatedOps = {};
             var requestedOps = {};
             var requestedLineIds = {};
-            var activationDate = _serviceDateJst();
             lineIds.forEach(function(lineId) {
                 var requestedOp = LINE_TO_OPERATOR[lineId];
                 if (requestedOp &&
@@ -2823,6 +2886,9 @@
                 if (!requestedOps[op]) delete _activeRealtimeOperators[op];
             });
             _activeRealtimeLineIds = requestedLineIds;
+            _activeTrainPlanLineIds = lineIds.filter(function(id, i) {
+                return i === lineIds.indexOf(id) && LINE_TO_OPERATOR[id] && getLineRailwayIdentity(id);
+            });
             _rebuildRealtimePositionViews();
 
             lineIds.forEach(function(lineId) {
@@ -2836,37 +2902,6 @@
                     _activeRealtimeOperators[op] = true;
                     newlyActivatedOps[op] = true;
                 }
-
-                // 当前页面生命周期中已激活的线路，其时刻表已经位于
-                // ODPT_TIMETABLES/_timetableCache 中。不要重复合并。
-                if (_activatedRealtimeLines[lineId] === _serviceDateJst()) return;
-                if (_realtimeActivationInflight[lineId]) {
-                    timetablePromises.push(_realtimeActivationInflight[lineId]);
-                    return;
-                }
-                // 只有一个服务日计划来源；实时位置保持独立。
-                var sourcePromise = getCachedTrainRuns(lineId);
-                _realtimeActivationInflight[lineId] = sourcePromise.then(function(rows) {
-                    if (!rows || !rows.length) return;
-                    if (!window.ODPT_TIMETABLES) window.ODPT_TIMETABLES = {};
-                    var existing = window.ODPT_TIMETABLES[op] || [];
-                    var keep = existing.filter(function(tt) {
-                        // Replace only the requested SQL view. Another map
-                        // may legitimately have the same original railway URN
-                        // (e.g. Skyliner on Main and Sky Access).
-                        if(tt && tt._positionSource === "supabase-train-run" && tt._sqlLineId)
-                            return tt._sqlLineId !== lineId;
-                        var actual = parseRailwayIdentity(tt);
-                        return !(actual && actual.key === identity.key);
-                    });
-                    window.ODPT_TIMETABLES[op] = keep.concat(rows);
-                    _activatedRealtimeLines[lineId] = rows[0]._serviceDate || activationDate;
-                }).catch(function(e) {
-                    console.debug("[ODPT] on-demand timetable unavailable:", lineId, e && e.message);
-                }).finally(function() {
-                    delete _realtimeActivationInflight[lineId];
-                });
-                timetablePromises.push(_realtimeActivationInflight[lineId]);
             });
 
             // 打开已激活运营商的另一条线路不得触发
@@ -2877,7 +2912,7 @@
                 window.DataFusion.loadTrainPositions();
             }
             return Promise.all([
-                Promise.all(timetablePromises),
+                _refreshActiveTrainPlans(),
                 newOps.length ? loadRealtimeData(false, newOps, true) : Promise.resolve()
             ]).then(function(results) {
                 // Recheck after BOTH sources load: realtime may arrive before SQL
@@ -4242,6 +4277,7 @@
     var _lazyMode = false;
 
     function _realtimeRefresh() {
+        _refreshActiveTrainPlans().catch(function(e) { console.debug("[ODPT] active plan refresh error:", e.message); });
         var activeOps = Object.keys(_activeRealtimeOperators);
         var delayOnly = _lazyMode && activeOps.length === 0;
         if (delayOnly) return;
