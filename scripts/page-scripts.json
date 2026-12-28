@@ -142,6 +142,7 @@
       "data/timetables/jreast-tsugaru-number-index.js",
       "data/timetables/jreast-uetsu-number-index.js",
       "data/timetables/jreast-yamagata-number-index.js",
+      "data/timetables/jreast-yonezawa-number-index.js",
       "data/timetables/tobu-tojo-through-fleet.js",
       "js/train-vehicle.js",
       "data/timetables/vehicle-operation-evidence-data.js",
@@ -321,6 +322,9 @@
       ],
       "data/timetables/jreast-yamagata-number-index.js": [
         "Yamagata"
+      ],
+      "data/timetables/jreast-yonezawa-number-index.js": [
+        "Yonezawa"
       ],
       "data/timetables/tobu-isesaki-number-png.js": [
         "TobuIsesaki"

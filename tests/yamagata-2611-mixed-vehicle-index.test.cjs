@@ -222,3 +222,66 @@ test('HTML, source-scoped lazy manifest, PNG versions and fold model label wired
  assert.match(renderer,/lineId==="Yamagata" && window\.JREastYamagataNumberIndex/);
  assert.match(renderer,/lineId === "ChuoMain" \|\| lineId === "Yamagata"/);
 });
+
+test('山形线逐车核对来源、图库及十一月证据边界', () => {
+  const garage = root.VehicleGaragePngMap;
+  let illustrated = 0, candidates = 0;
+  assert.equal(new Set(idx.stops).size, 35);
+  for (const [calendar, roster] of Object.entries(idx.roster)) {
+    const weekday = calendar === 'Weekday';
+    for (const [number, [direction, stops]] of Object.entries(roster)) {
+      assert.match(number, /^(?:4\d{2}|14\d{2}|54\d{2})M$/);
+      assert.ok(stops.length >= 2);
+      assert.ok(stops.every((n, i) => Number.isInteger(n) && n >= 0 && n < 35 &&
+        (i === 0 || (direction === 'Inbound' ? n < stops[i - 1] : n > stops[i - 1]))));
+      const train = p(number, { serviceId: 'odpt.Calendar:' + calendar, serviceDate: weekday ? '2026-11-06' : '2026-11-07' });
+      const proof = idx.verify(train);
+      assert.equal(proof.officialNumberScope, true);
+      assert.equal(proof.sourceClocksVerified, false);
+      assert.equal(proof.numberSourceUrl, 'https://timetables.jreast.co.jp/2611/timetable-v/249' +
+        (direction === 'Inbound' ? 'u' : 'd') + (weekday ? '1' : '2') + '.html');
+      const artwork = idx.resolve(train);
+      if (artwork) {
+        illustrated++;
+        assert.equal(artwork.model, null);
+        assert.equal(artwork.referenceOnly, true);
+        assert.equal(artwork.authorizesPNG, false);
+        assert.equal(artwork.actualVehicleConfirmed, false);
+        assert.ok(garage.matchModelPath(artwork.illustrationModel, artwork.illustrationPng, 'Yamagata'));
+      } else {
+        candidates++;
+        const choices = idx.resolveCandidates(train);
+        assert.ok(choices.referenceOnly);
+        assert.equal(choices.models.length, 3);
+        assert.equal(choices.candidateAssets.length, 3);
+        choices.candidateAssets.forEach((asset, i) => assert.ok(garage.matchModelPath(choices.assetModels[i], asset, 'Yamagata')));
+      }
+    }
+  }
+  assert.equal(illustrated, 54);
+  assert.equal(candidates, 129);
+  const train = p('420M');
+  assert.ok(idx.verify({...train, serviceDate:'2026-11-30'}));
+  for (const date of ['2026-11-03','2026-11-23']) {
+    assert.ok(idx.verify({...train, serviceDate:date, serviceId:'odpt.Calendar:SaturdayHoliday'}));
+  }
+  assert.equal(idx.verify({...train, serviceDate:'2026-11-07'}), null);
+  assert.equal(idx.verify({...train, serviceDate:'2026-11-06', serviceId:'odpt.Calendar:SaturdayHoliday'}), null);
+  assert.equal(idx.verify({...train, trainNumber:'3427M'}), null);
+  assert.equal(idx.verify({...train, trainType:'odpt.TrainType:JR-East.Rapid'}), null);
+  assert.equal(garage.lineModels("Yamagata").includes("719系5000番台"),true);
+  assert.ok(garage.matchModelPath("719系5000番台",
+    "../images/列车/JR東日本/JR東日本_719系_5000番台.png","Yamagata"));
+  // The uploaded legacy 205 is searchable, not a live Tsurumi candidate.
+  assert.equal(garage.findModel("205系1100番台（鶴見線）").length,1);
+  assert.equal(garage.lineModels("Tsurumi").includes("205系1100番台（鶴見線）"),false);
+  assert.equal(garage.matchModelPath("205系1100番台（鶴見線）",
+    "../images/列车/JR東日本/JR東日本_205系_1100番台_鶴見線.png","Tsurumi"),false);
+  const vehicles=fs.readFileSync("js/train-vehicle.js","utf8");
+  assert.ok(vehicles.includes('"planned-stock-library-9": ["Yamagata"]'));
+  assert.ok(!vehicles.includes('"planned-stock-library-9": ["YamagataShinkansen"]'));
+  assert.ok(vehicles.includes('"jr-yamagata-2026-e723-family-reference"'));
+  assert.ok(!vehicles.includes('"artwork-inventory-032"'));
+  const page = fs.readFileSync("pages/trains.html", "utf8");
+  assert.ok(page.indexOf("jreast-yamagata-number-index.js") < page.indexOf("train-vehicle.js"));
+});

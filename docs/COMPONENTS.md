@@ -206,6 +206,8 @@ TrainPositionEstimator 标记计划运行/停站与计算时刻，TrainsRender �
 
 ## 5. 页面脚本链
 
+米坂线（内部 ID `Yonezawa`）详情通过 `lazyScopes.trains` 加载 `data/timetables/jreast-yonezawa-number-index.js`，在定位与配图前校验 2611 铁路区间、运行日及检修停运。山形线旧专项命令复用 `tests/yamagata-2611-mixed-vehicle-index.test.cjs` 的逐车回归。
+
 - `home.html`：加载器/配置 -> 身份与翻译 -> ODPT/运行情报 -> 融合 -> 路线/时刻表/搜索 -> 观光/历史。
 - `realtime.html`：加载器/配置 -> ODPT/运行情报 -> 融合 -> 展示与状态 -> 延误翻译 -> 运行情报控制器。
 - `trains.html`：同一共享数据/状态底座 -> 展示/状态 -> 列车壳 -> 按线路冷加载详情包。
@@ -227,6 +229,8 @@ TrainPositionEstimator 标记计划运行/停站与计算时刻，TrainsRender �
 代表 PNG 映射仍受线路、日期、班次、来源和证据级别限制。图库关联不授权车次号映射或实际编成声明。
 
 ## 7. 验证入口
+
+601 张图库 PNG 与待核 CSV 的路径集合、唯一性和私铁覆盖由 `tests/png-unmapped-source-triage-20261118.test.cjs` 统一校验。各线路专项保留车次、来源及车型证据断言。
 
 | 区域 | 入口 |
 | --- | --- |

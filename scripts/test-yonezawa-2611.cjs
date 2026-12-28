@@ -53,6 +53,11 @@ for(let d=9;d<=13;d++)
   }
 assert.equal(cancelled,20);
 assert.ok(v.verify(fixture("7143D","2026-11-23","holiday","Outbound")));
+for (const date of ["2026-10-30","2026-11-31","2026-12-01"]) {
+ const outside=fixture("7143D",date,"weekday","Outbound");
+ assert.equal(v.verify(outside),null);
+ assert.equal(v.resolve(outside),null);
+}
 const page=read("pages/trains.html");
 for(const [file,rel] of [
  ["data/timetables/vehicle-garage-png-map.js","../data/timetables/vehicle-garage-png-map.js"],
@@ -60,12 +65,12 @@ for(const [file,rel] of [
  ["js/train-vehicle.js","../js/train-vehicle.js"],
  ["js/train-position-estimator.js","../js/train-position-estimator.js"],
  ["js/trains-render.js","../js/trains-render.js"]]){
- const bytes=fs.readFileSync(path.join(root,file));
+ const bytes=Buffer.from(read(file).replace(/\r\n/g,"\n"),"utf8");
  const hash=crypto.createHash("sha1").update("blob "+bytes.length+"\0")
    .update(bytes).digest("hex").slice(0,12);
  assert.ok(page.includes(rel+"?v="+hash),"Stale script: "+file);
 }
-assert.ok(page.includes('data-line-scope="Yonezawa"'));
+assert.match(page,/jreast-yonezawa-number-index\.js\?v=[0-9a-f]{12}" data-line-scope="Yonezawa"/);
 assert.ok(page.indexOf("jreast-yonezawa-number-index.js")<page.indexOf("train-vehicle.js"));
 const server=read("supabase/functions/train-runs/index.ts");
 assert.ok(server.includes('if(lineId==="Yonezawa"&&/^2026-11-'));

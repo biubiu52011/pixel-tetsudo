@@ -110,6 +110,9 @@ test('realtime status does not load or run train positioning / PNG classificatio
 test('scoped train indexes are inert, owned by a line, and loader handles switching', () => {
   const html = fs.readFileSync(path.join(root, 'pages/trains.html'), 'utf8');
   const scopes = spec.lazyScopes.trains, lazy = expand(spec.lazy.trains);
+  const yonezawa = 'data/timetables/jreast-yonezawa-number-index.js';
+  assert.deepEqual(scopes[yonezawa], ['Yonezawa']);
+  assert.ok(lazy.indexOf(yonezawa) >= 0 && lazy.indexOf(yonezawa) < lazy.indexOf('js/train-vehicle.js'));
   for (const [asset, lines] of Object.entries(scopes)) {
     assert.ok(lazy.includes(asset), asset + ' not in ordered lazy list');
     assert.equal(new Set(lines).size, lines.length);

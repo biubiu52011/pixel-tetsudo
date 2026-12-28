@@ -53,6 +53,7 @@ test('triage covers exactly every unmapped gallery PNG, with no invented band', 
   assert.equal(triage[0].length, 13);
   assert.ok(inventoryRows.every(row => row.length === 9));
   assert.ok(triageRows.every(row => row.length === 13));
+  assert.ok(inventoryRows.some(row => row[0] === '私铁'), '图库清单应包含私铁');
   assert.equal(new Set(inventoryRows.map(row => row[2])).size, 601);
   assert.equal(missingRows.length, triageRows.length);
   assert.equal(groupedMissing.size, missingRows.length);
