@@ -196,9 +196,10 @@ test('Skyliner SQL map ownership survives shared ODPT pool and both directions r
   assert.equal(win.TrainVehicle.selectMarkerArtwork(p,false).iconSrc,'../images/列车/京成電鉄/京成電鉄_AE形.png');
  }
  // Exercise the production replacement predicate, not a second implementation.
- const a=api.indexOf('                    var keep = existing.filter(function(tt) {');
- const b=api.indexOf('                    window.ODPT_TIMETABLES[op] = keep.concat(rows);',a);
- assert.ok(a>=0&&b>a);
+ const owner=api.indexOf('    function _refreshActiveTrainPlans(');
+ const a=api.indexOf('var keep = existing.filter(function(tt) {',owner);
+ const b=api.indexOf('window.ODPT_TIMETABLES[op] = keep.concat(rows);',a);
+ assert.ok(owner>=0&&a>owner&&b>a);
  const replace=new Function('existing','lineId','identity','parseRailwayIdentity',api.slice(a,b)+'return keep;');
  for(const line of ['Keisei','NaritaSkyAccess']){
   const kept=replace(pooled.Keisei,line,{key:'Keisei.NaritaSkyAccess'},()=>({key:'Keisei.NaritaSkyAccess'}));
