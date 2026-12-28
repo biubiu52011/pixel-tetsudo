@@ -130,8 +130,9 @@ test('canonical Tobu map generates actual SVG Y coordinates from the existing ge
    'Hikifune to Tokyo-Skytree uses the same station pitch as the trunk');
  assert.equal(g.stationCoords[0].y-g.stationCoords[1].y,g.sp,
    'Tokyo-Skytree to Asakusa no longer has a different segment length');
- assert.equal(g.stationCoords[2].x-g.stationCoords[3].x,g.sp,
-   'Oshiage fork horizontal offset shares the route pitch');
+ assert.equal(g.stationCoords[2].x-g.stationCoords[3].x,Math.min(g.sp,96),
+   'mobile fork horizontal spacing is bounded independently of vertical label pitch');
+ assert.ok(g.stationCoords[2].x-g.stationCoords[3].x>=2*(g.trainLaneGap+7),'both train lanes retain clearance');
  for(let i=4;i<g.stationCoords.length;i++)
    assert.equal(g.stationCoords[i-1].y-g.stationCoords[i].y,g.sp,
      'northern Skytree trunk segment '+i+' must be equal');

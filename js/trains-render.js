@@ -94,6 +94,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
   function _junctionInfoPlacement(geometry, point, stationName, mobile) {
     var exits = _junctionExitDirections(geometry, point.stationId, point);
     if (!exits.length) return null;
+    if (geometry.compactMixedBranches && exits.indexOf(-1)>=0 && exits.indexOf(1)>=0)
+      return {side:"left",elevated:false,blockAbove:true};
     var offset = geometry.stationInfoClearance || (mobile ? 20 : 12), x = point.x, y = point.y;
     var textSize = Array.from(String(stationName || "")).reduce(function(w, ch) {
       return w + (/[^\u0000-\u007f]/.test(ch) ? 16 : 10);
@@ -254,6 +256,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     if (o.isMobileView && ((geometry.isLoop && o.stationId === "Resort-Gateway") ||
         (geometry.mapFork && geometry.mapFork.kind === "tobu-skytree-hikifune-y" && o.stationId === "Oshiage")))
       clearance += 3;
+    if (geometry.compactMixedBranches) clearance += 3;
     if (geometry.isSixShapedLoop && (o.stationId === "Ueno-Okachimachi" || o.stationId === "Azabu-Juban"))
       clearance += 3;
     if (geometry.isLoop && (o.stationId === "Okachimachi" || o.stationId === "Hamamatsucho"))
@@ -269,7 +272,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
   // 水平支线站名已有 40 单位的轨道法向距离。徽章最靠近轨道的
   // 边缘也须保持该距离，而不是让最后一行回落到列车车道。
   function _horizontalBadgeY(o, y, rows, pitch, icon) {
-    var clearance = 40;
+    var clearance = o.geometry && o.geometry.compactMixedBranches ? 44 : 40;
     if (o.labelAbove) return Math.min(y, o.y - clearance -
       Math.max(0, rows - 1) * pitch - icon);
     return Math.max(y, o.y + clearance);
@@ -435,7 +438,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     // 竖列站名和换乘徽章共享同一安全边界，窄环线至少避让
     // 既有列车侧向车道及 14 单位 PNG 的半宽。
     var nameRows = o.labelLines || (!o.horizontalBranch && anchor !== "middle" &&
-      nameModel && typeof nameModel.wrapName === "function" ? nameModel.wrapName(_sName) : [_sName]);
+      nameModel && typeof nameModel.wrapName === "function" ? nameModel.wrapName(_sName,geometry.annotationNameWidth) : [_sName]);
     var namePitch = nameModel && nameModel.namePitch || 18;
     var extraNameHeight = (nameRows.length-1)*namePitch;
     var badgeLane = _stationBadgeLane(o, tx, anchor, side);
@@ -446,7 +449,10 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     if (!o.horizontalBranch && anchor !== "middle") {
       if (trackBoxes.length && window.StationInfoLayout) {
         var items = (o.transferMap || {})[o.stationId] || [];
-        var plan = window.StationInfoLayout.plan(items, o.stationId, _sName, isMobileView, svgW);
+        var plan = window.StationInfoLayout.plan(items, o.stationId, _sName, isMobileView, svgW,geometry.annotationWidth);
+        if (o.junctionPlacement && o.junctionPlacement.blockAbove) {
+          ty = o.y - 46 - Math.max(9+extraNameHeight,14+extraNameHeight+plan.rows*window.StationInfoLayout.pitch+(plan.captionHeight||0));
+        }
         var nameWidth = Math.max.apply(null,nameRows.map(function(row) {
           return Array.from(row).reduce(function(w,ch) {
             return w + (/[^\u0000-\u007f]/.test(ch) ? 16 : 10);
@@ -528,7 +534,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       var _available = _align === "end" ? _edge - 2
         : svgW - 2 - _edge;
       var badgePlan = window.StationInfoLayout.plan(
-        txLines, o.stationId, _sName, isMobileView, _available);
+        txLines, o.stationId, _sName, isMobileView, _available,geometry.annotationWidth);
       var rows = badgePlan.rows;
       var captionHeight = badgePlan.captionHeight || 0;
       // 町屋 SVG: left '町屋駅前 ← [SA][C]', right '[SA][C] → 町屋駅前'.
@@ -556,7 +562,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         if (o.labelAbove && rows > 0 && captionHeight > 0) {
           // Reserve the entire stacked caption inside the same 40-unit
           // clearance, without subtracting the height twice.
-          safeY = Math.min(iy0,o.y-40-(rows-1)*window.StationInfoLayout.pitch-ICON-captionHeight);
+          safeY = Math.min(iy0,o.y-(geometry.compactMixedBranches ? 44 : 40)-(rows-1)*window.StationInfoLayout.pitch-ICON-captionHeight);
         }
         if (safeY !== iy0) {
           ty += safeY - iy0;
@@ -1328,7 +1334,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
   function _relocateMeasuredAnnotations(svg,geometry,lineId) {
   // All ordinary loops use the same measured collision correction,
   // including Disney. Retain the validated junction/straight families.
-  if(!geometry.isLoop&&!geometry.isSixShapedLoop&&!/^(Narita|NaritaAirportBranch|NaritaAbikoBranch|Yamanote|Fukutoshin|Yurakucho)$/.test(String(lineId))&&
+  if(!geometry.isLoop&&!geometry.isSixShapedLoop&&!/^(Narita|NaritaAirportBranch|NaritaAbikoBranch|Nambu|Yamanote|Fukutoshin|Yurakucho)$/.test(String(lineId))&&
       !(geometry.mapFork&&geometry.mapFork.kind==="tobu-skytree-hikifune-y"))return;
   if(document.fonts&&document.fonts.status!=="loaded")return;
   var info=svg.querySelector(".station-info-layer"),matrix=info&&info.getScreenCTM();
@@ -1715,9 +1721,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
             }
             var _bHX0 = stationCoords[junctionIdx].x;
             var _bHY0 = stationCoords[junctionIdx].y;
-            var _bHxLast = (_bSideNow === "left")
-              ? (_bHX0 - _bHSt.length * _bHsp)
-              : (_bHX0 + _bHSt.length * _bHsp);
+            var _bHFirst = branchLayout.firstOffset || _bHsp;
+            var _bHxLast = _bHX0 + (_bSideNow === "left" ? -1 : 1) * (_bHFirst + Math.max(0,_bHSt.length-1)*_bHsp);
             // 水平直线：junction → 最后一站
             var bHLine = document.createElementNS(svgNS, "line");
             bHLine.setAttribute("x1", _bHX0); bHLine.setAttribute("y1", _bHY0);
@@ -1728,9 +1733,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
             trackLayer.appendChild(bHLine);
             // 支线站横排
             for (var bsiH = 0; bsiH < _bHSt.length; bsiH++) {
-              var _bHx = (_bSideNow === "left")
-                ? (_bHX0 - (bsiH + 1) * _bHsp)
-                : (_bHX0 + (bsiH + 1) * _bHsp);
+              var _bHx = geometry.branchGeom[branch.id][branch.stations.indexOf(_bHSt[bsiH])].x;
               var _bTxH = (_bSideNow === "left") ? (_bHx - 10) : (_bHx + 10);
               _renderStationNode(stationLayers, svgNS, {
                 x: _bHx, y: _bHY0, stationId: _bHSt[bsiH], isJunction: false, color: bColor,
@@ -1740,7 +1743,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
                 rS: _rS,
                 tx: _bHx,
                 ty: branchLayout.labels[_bHSt[bsiH]].above
-                  ? _bHY0 - 40 - (branchLayout.labels[_bHSt[bsiH]].lines.length - 1) * 18 : _bHY0 + 40,
+                  ? _bHY0 - (geometry.compactMixedBranches ? 44 : 40) - (branchLayout.labels[_bHSt[bsiH]].lines.length - 1) * 18 : _bHY0 + (geometry.compactMixedBranches ? 44 : 40),
                 anchor: 'middle', labelLines: branchLayout.labels[_bHSt[bsiH]].lines,
                 horizontalBranch: true, labelAbove: branchLayout.labels[_bHSt[bsiH]].above,
                 skipTx: false
@@ -1847,7 +1850,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
           var _branchEndStation = (_rStations || []).filter(function(station) {
             return station !== _jFind7.station;
           }).slice(-1)[0];
-          var _noteOffset = _branchTerminalCaptionOffset(transferMap[_branchEndStation]);
+          var _noteOffset = _branchTerminalCaptionOffset(transferMap[_branchEndStation],_branchEndStation);
           _bNameEl.setAttribute("y", _connY + Math.max(0, _vOwn - 1) * branchSp + _noteOffset);
           _bNameEl.setAttribute("text-anchor", "middle");
           _bNameEl.setAttribute("font-size", "10");

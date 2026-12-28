@@ -193,7 +193,7 @@ test('walking-transfer arrows point outside the SVG railway on all four sides',(
   assert.match(rendererSource,/extraLabel\.textContent = leftGrid\s*\? entry\.extra\.replace\(/);
   // Neither station identity nor the measured total width changes.
   // Direction and visual order are presentation-only.
-  assert.match(geometrySource,/var extra = group\.dest \? "→ " \+ group\.dest : ""/);
+  assert.match(geometrySource,/var extra = group\.dest \? "→ " \+ group\.dest/);
 });
 
 test('unlike-name transfers render outer destination, arrow, then inside badges',()=>{
@@ -845,7 +845,7 @@ test('normal SVG labels inherit typography while named-transfer emphasis stays l
 
 test('browser visual gate fails measured shrink, nonstandard fonts and collisions',()=>{
   const {evaluateScene,summarizeFonts,expected}=require('../scripts/audit-static-annotations-browser.cjs');
-  assert.equal(expected,56);
+  assert.equal(expected,64);
   const fonts=summarizeFonts([{stationId:'A',units:16,cssPx:13},{stationId:'B',units:16,cssPx:13.4}]);
   assert.equal(fonts.medianCssPx,13.2);
   const audit={staticAnnotations:{status:'measured',unmeasured:0,crossStationCount:0,withinStationCount:0,trackClearanceCount:0},fixedCanvasWidth:420,baseCanvasWidth:420,expandedCanvas:false,actualCssPxPerUnit:1,expectedCssPxPerUnit:1,canvasContentReachable:true,matchesStaticBounds:true,routeScale:1,fittedScale:1,usesWideLayoutFallback:false,canvasFitReason:'stable-pitch',canvasScrollMode:'clip',canvasScrollRangePx:0,canvasScrollOffsetPx:0,renderedWidthPx:420,canvasViewportWidthPx:420,staticCanvasOverflow:{left:0,right:0,top:0,bottom:0},horizontalOverflowPx:0,stationFonts:fonts};
@@ -938,5 +938,45 @@ test('six-shaped inner lane reserves full named-transfer captions and both rail 
     assert.equal(position.edge,edge,'station annotation stays beside its own ring, not beyond the tail');
     assert.ok(position.left>=tracks[0].right+3);
   }
-  assert.match(geometrySource,/_sixInterTrackGap\(_leftIds6, transferMap, _isMobileView\(\)\)/);
+  assert.match(geometrySource,/_sixInterTrackGap\(_leftIds6, transferMap, _isMobileView\(\),annotationNameWidth,annotationWidth\)/);
+});
+
+// Use canonical station arrays, real branch service and actual geometry owner.
+test('窄屏混合支线和南武线共用几何，站序与列车车道完整保留',()=>{
+  const all=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8')).lines;
+  const names=JSON.parse(fs.readFileSync('data/core/station_i18n.json','utf8'));
+  for(const lang of ['ja','zh','en','ko']){
+    const window={currentLang:lang,innerWidth:390,UNIFIED_LINES:all,TrainsActiveSystemLineIds:[],RuntimeConfig:{},
+      RailwayDB:{getAllLines:()=>all,getLine:id=>all[id],resolveStationName:id=>names[id]?.[lang]||id}};
+    const document={querySelector:()=>({clientWidth:390}),createElement:()=>({getContext:()=>null}),
+      fonts:{status:'loaded'},body:{}};
+    const ctx={window,document,console,get GEOM(){return window.GEOM;},_isMobileView:()=>true};
+    for(const file of ['line-presentation-service.js','trains-data.js','through-chip.js'])
+      vm.runInNewContext(fs.readFileSync('js/'+file,'utf8'),ctx);
+    const lines=ctx.getLinesData();
+    for(const id of ['Narita','Nambu']){
+      const g=ctx.computeRouteGeometry(lines[id],id);
+      assert.equal(g.annotationNameWidth,64);
+      assert.equal(g.annotationWidth,76);
+      assert.equal(window.StationInfoLayout.nameFont,16);
+      assert.deepEqual(Array.from(g.stationCoords,p=>p.stationId),all[id].stations);
+      for(let i=1;i<g.stationCoords.length;i++)assert.equal(g.stationCoords[i].y-g.stationCoords[i-1].y,g.sp);
+      for(const branch of g.branchLines){
+        const points=g.branchGeom[branch.id],source=all[branch.id].stations;
+        assert.deepEqual(Array.from(points,p=>p.stationId),source);
+        const junction=points.find(p=>all[id].stations.includes(p.stationId));
+        const main=g.stationCoords.find(p=>p.stationId===junction.stationId);
+        assert.equal(junction.x,main.x);assert.equal(junction.y,main.y);
+        const adjacent=points[0]===junction?points[1]:points.at(-2);
+        assert.equal(adjacent.y,junction.y);
+        assert.ok(Math.abs(adjacent.x-junction.x)>=2*(g.trainLaneGap+7));
+        if(g.branchLayouts[branch.id]){
+          const layout=g.branchLayouts[branch.id];
+          assert.ok(layout.firstOffset>=g.stationInfoClearance+g.annotationNameWidth/2);
+          assert.ok(layout.pitch<g.sp);
+          for(let i=1;i<points.length-1;i++)assert.equal(Math.abs(points[i+1].x-points[i].x),layout.pitch);
+        }
+      }
+    }
+  }
 });

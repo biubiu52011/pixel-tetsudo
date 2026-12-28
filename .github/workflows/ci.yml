@@ -346,7 +346,7 @@ jobs:
             npx playwright install-deps chromium
             node -e 'const {chromium}=require("playwright"); (async()=>{const b=await chromium.launch({headless:true}); await b.close()})().catch(e=>{console.error(e);process.exit(1)})'
           fi
-      - name: Enforce 56 mounted SVG visual scenarios
+      - name: Enforce 64 mounted SVG visual scenarios
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory .pages-dist > /tmp/svg-audit-server.log 2>&1 &
           server=$!

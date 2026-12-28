@@ -129,7 +129,7 @@ test('SVG unlike-name transfers group destination icons and keep names on mobile
   const end=js.indexOf('})();',start);
   assert.ok(start>=0&&end>start);
   const window={currentLang:'ja',RuntimeConfig:{TRANSFER_MAX_ROWS:4},
-    RailwayDB:{resolveStationName:id=>({Kasuga:'春日',Korakuen:'後楽園',Ueno:'上野','Keisei-Ueno':'京成上野','Toranomon-Hills':'虎ノ門ヒルズ'}[id]||id)},
+    RailwayDB:{resolveStationName:id=>({Kasuga:'春日',Korakuen:'後楽園',Ueno:'上野','Keisei-Ueno':'京成上野','Toranomon-Hills':'虎ノ門ヒルズ','Tachikawa-Kita':'立川北','Tachikawa-Minami':'立川南'}[id]||id)},
     ThroughChip:{measureWidth:(s,size)=>String(s).length*size}};
   vm.runInNewContext(js.slice(start,end+5),{window,_losGroupKey:()=>null});
   for(const mobile of [true,false]){
@@ -147,6 +147,14 @@ test('SVG unlike-name transfers group destination icons and keep names on mobile
     assert.equal(walking.shown[0].extra,'');
     assert.equal(walking.shown[0].badges[0].item.toStation,'Toranomon-Hills');
     const data=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));
+    const tachikawa=data.lines.Nambu.transferStations.filter(t=>t.station==='Tachikawa');
+    const exact=window.StationInfoLayout.plan(tachikawa.map(t=>({...t,image:t.lineId+'.svg',name:t.lineId})),
+      'Tachikawa','立川',mobile,undefined,76);
+    const monorail=exact.shown.filter(e=>e.item.lineId==='TamaMonorail');
+    assert.equal(monorail.length,2);
+    assert.deepEqual(new Set(monorail.map(e=>e.extra)),new Set(['→ 立川北 · 徒歩','→ 立川南 · 徒歩']));
+    assert.equal(exact.shown.flatMap(e=>e.slots).length,tachikawa.length);
+    assert.ok(exact.captionHeight>0,'compact layout must wrap long captions without deleting them');
     for(const [line,from,to,fromName,toName,expected] of [
       ['Ginza','Ueno','Keisei-Ueno','上野','京成上野',''],
       ['Keisei','Keisei-Ueno','Ueno','京成上野','上野',''],

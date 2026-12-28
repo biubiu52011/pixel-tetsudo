@@ -967,9 +967,9 @@ window.StationInfoLayout = (function() {
   // Fixed typography and a common label column. Wrap instead of reducing
   // the glyph size. Geometry reserves the same number of rows as painting.
   var NAME_FONT = 16, NAME_WIDTH = 96, NAME_PITCH = 18;
-  function wrapName(value) { return wrapText(value,NAME_FONT,NAME_WIDTH); }
-  function nameExtent(value) {
-    return Math.max.apply(null,wrapName(value).map(function(row){return measure(row,NAME_FONT);}));
+  function wrapName(value, width) { return wrapText(value,NAME_FONT,width || NAME_WIDTH); }
+  function nameExtent(value,width) {
+    return Math.max.apply(null,wrapName(value,width).map(function(row){return measure(row,NAME_FONT);}));
   }
   function wrapText(value,font,width,weight) {
     var name = String(value || ""), rows = [], row = "";
@@ -989,19 +989,27 @@ window.StationInfoLayout = (function() {
   function normalizedName(value) {
     return String(value || "").replace(/[\s\u30fb・･\-‐‑–—]/g, "").toLowerCase();
   }
-  function sideName(item, stationId, stationName) {
-    if (!item || item.type === "out" || !item.toStation ||
+  function sideName(item, stationId, stationName, ambiguousTarget) {
+    if (!item || (item.type === "out" && !ambiguousTarget) || !item.toStation ||
         String(item.toStation) === String(stationId)) return "";
     var dest = window.RailwayDB && window.RailwayDB.resolveStationName
       ? window.RailwayDB.resolveStationName(item.toStation, window.currentLang) : item.toStation;
     return dest && normalizedName(dest) !== normalizedName(stationName) ? String(dest) : "";
   }
-  // 站内异名换乘按目标站合并文字；站外步行换乘只显示线路徽章。
+  // 普通站外换乘只显示徽章，同一线路有多个不同目标站时保留目标文字以区分。
   // 不删除目标站、步行关系或图标，完整信息仍由 SVG title/ARIA 提供。
   function prepare(items, stationId, stationName, mobile) {
     var entries = list(items), groups = [], byTarget = Object.create(null);
+    var targetsByLine = new Map();
     entries.forEach(function(item) {
-      var dest = sideName(item, stationId, stationName);
+      if (!item.toStation) return;
+      var key = item.lineId || item.image || item.name;
+      if (!targetsByLine.has(key)) targetsByLine.set(key,new Set());
+      targetsByLine.get(key).add(String(item.toStation));
+    });
+    entries.forEach(function(item) {
+      var targets = targetsByLine.get(item.lineId || item.image || item.name);
+      var dest = sideName(item, stationId, stationName, targets && targets.size > 1);
       var key = dest ? "S:" + item.toStation : "";
       if (key && byTarget[key]) { byTarget[key].items.push(item); return; }
       var group = {items:[item], dest:dest};
@@ -1020,13 +1028,15 @@ window.StationInfoLayout = (function() {
       var badgeWidth = badges.reduce(function(n,b) { return n+b.badgeWidth; },0)
         + Math.max(0,badges.length-1)*GAP;
       // Never abbreviate the destination: it is navigational information.
-      var extra = group.dest ? "→ " + group.dest : "";
+      var walk = ({ja:"徒歩",zh:"步行",en:"walk",ko:"도보"})[window.currentLang || "ja"] || "徒歩";
+      var extra = group.dest ? "→ " + group.dest +
+        (group.items.some(function(item){return item.type === "out";}) ? " · " + walk : "") : "";
       var extraWidth = extra ? 3 + measure(extra,mobile ? FONT.extra.mobile : FONT.extra.desktop,700) : 0;
       return {item:group.items[0],badges:badges,label:badges[0].label,
         badgeWidth:badgeWidth,extra:extra,width:badgeWidth+extraWidth};
     });
   }
-  function plan(items, stationId, stationName, mobile, maxWidth) {
+  function plan(items, stationId, stationName, mobile, maxWidth, compactWidth) {
     var entries = prepare(items, stationId, stationName, mobile);
     var columns = 4, cap = maxRows(), row = 0, col = 0;
     // The 4x4 grid is physically packed row-major. Destination names are
@@ -1095,7 +1105,8 @@ window.StationInfoLayout = (function() {
     // Otherwise the same caption gets a full-width row BELOW the grid.
     var captionHeight = 0, captionWidth = 0;
     var captionFont = mobile ? FONT.extra.mobile : FONT.extra.desktop;
-    var annotationWidth = 120, captionPitch = 15;
+    var annotationWidth = compactWidth || 120, captionPitch = 15;
+    var captionLineWidth = Math.min(NAME_WIDTH,annotationWidth);
     var totalWidth = gridWidth;
     shown.forEach(function(entry) {
       if (!entry.extra) return;
@@ -1108,12 +1119,12 @@ window.StationInfoLayout = (function() {
       var codes=entry.slots.map(function(slot){return slot.part.label;}).join(" / ");
       var right=codes+" "+entry.extra;
       var left=entry.extra.replace(/^→\s*/,"")+" ← "+codes;
-      var rightRows=wrapText(right,captionFont,NAME_WIDTH,700);
-      var leftRows=wrapText(left,captionFont,NAME_WIDTH,700);
+      var rightRows=wrapText(right,captionFont,captionLineWidth,700);
+      var leftRows=wrapText(left,captionFont,captionLineWidth,700);
       var count=Math.max(rightRows.length,leftRows.length);
       entry.stackedCaption={right:rightRows,left:leftRows,offset:captionHeight,pitch:captionPitch};
       captionHeight+=count*captionPitch+3;
-      captionWidth=Math.max(captionWidth,NAME_WIDTH);
+      captionWidth=Math.max(captionWidth,captionLineWidth);
     });
     var finalRow = -1;
     visible.forEach(function(slot) { finalRow = Math.max(finalRow, slot.row); });
@@ -1129,18 +1140,18 @@ window.StationInfoLayout = (function() {
   // Use the exact same group-aware 4x4 plan as the renderer.
   // Counting transfer records over-reserved 3 rows at a four-icon station,
   // enlarging the pitch of every station along the whole line.
-  function reservedRows(items, stationId, stationName, mobile) {
+  function reservedRows(items, stationId, stationName, mobile,compactWidth) {
     stationId = stationId || "";
     if (!stationName) stationName = window.RailwayDB &&
       window.RailwayDB.resolveStationName
       ? window.RailwayDB.resolveStationName(stationId, window.currentLang) || stationId
       : stationId;
-    return plan(items, stationId, stationName, !!mobile).rows;
+    return plan(items, stationId, stationName, !!mobile,undefined,compactWidth).rows;
   }
-  function reservedCaptionHeight(items,stationId,stationName,mobile) {
+  function reservedCaptionHeight(items,stationId,stationName,mobile,compactWidth) {
     if (!stationName) stationName = window.RailwayDB && window.RailwayDB.resolveStationName
       ? window.RailwayDB.resolveStationName(stationId,window.currentLang)||stationId : stationId;
-    return plan(items,stationId,stationName,!!mobile).captionHeight;
+    return plan(items,stationId,stationName,!!mobile,undefined,compactWidth).captionHeight;
   }
   return {icon:ICON, gap:GAP, pitch:PITCH, fontSizes:FONT, textColor:textColor,
     nameFont:NAME_FONT, nameWidth:NAME_WIDTH, namePitch:NAME_PITCH, wrapName:wrapName, nameExtent:nameExtent,
@@ -1414,9 +1425,9 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     return Array.from(text).reduce(function(w,c) { return w + (/[^\x00-\xff]/.test(c) ? size : size * .6); }, 0);
   }
 
-  function _branchLabelLines(text) {
+  function _branchLabelLines(text,width) {
     var model=window.StationInfoLayout;
-    if (model && typeof model.wrapName === "function") return model.wrapName(text);
+    if (model && typeof model.wrapName === "function") return model.wrapName(text,width);
     var lines = [], current = '';
     // Break at word boundaries where possible, then by character for long words/CJK.
     var tokens = String(text).match(/[A-Za-z0-9-]+\s*|./gu) || [];
@@ -1495,9 +1506,9 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
   // Reserve glyph-width rather than charging every Latin letter a full CJK cell.
   // Keep extra room for wide Latin glyphs; mounted SVG fitting is still the
   // final authority and never clips natural text to this estimate.
-  function _sixLoopNameWidth(name) {
+  function _sixLoopNameWidth(name,width) {
     var model=typeof window!=="undefined"&&window.StationInfoLayout;
-    if (model && typeof model.nameExtent==="function") return model.nameExtent(name);
+    if (model && typeof model.nameExtent==="function") return model.nameExtent(name,width);
     return Array.from(String(name || "")).reduce(function(sum,ch) {
       return sum + (/[^\u0000-\u007f]/.test(ch) ? 17.6 :
         /[MW@%]/.test(ch) ? 16 : /[ilI .,'-]/.test(ch) ? 7 : 12);
@@ -1508,29 +1519,29 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
   // tracks. Reserve both track corridors plus the complete badge/caption
   // plan, not just the wrapped station name. Otherwise the renderer pushes
   // the entire row across the tail track into an unrelated station's row.
-  function _sixInterTrackGap(ids, transferMap, mobile) {
+  function _sixInterTrackGap(ids, transferMap, mobile,nameWidth,annotationWidth) {
     var layout = window.StationInfoLayout;
-    var widest = 92;
+    var widest = nameWidth || 92;
     ids.forEach(function(id) {
       var name = window.RailwayDB && window.RailwayDB.resolveStationName
         ? window.RailwayDB.resolveStationName(id, window.currentLang) || id : id;
-      var rows = layout.wrapName(name);
+      var rows = layout.wrapName(name,nameWidth);
       var nameEstimate = Math.max.apply(null, rows.map(function(row) {
         return Array.from(row).reduce(function(w,ch) {
           return w + (/[^\u0000-\u007f]/.test(ch) ? 16 : 10);
         },0);
       }));
-      var badges = layout.plan(transferMap[id] || [], id, name, mobile);
-      widest = Math.max(widest, _sixLoopNameWidth(name), nameEstimate, badges.totalWidth || 0);
+      var badges = layout.plan(transferMap[id] || [], id, name, mobile,undefined,annotationWidth);
+      widest = Math.max(widest, _sixLoopNameWidth(name,nameWidth), nameEstimate, badges.totalWidth || 0);
     });
     var trackClearance = Math.max(20, GEOM.LOOP_TRAIN_LANE_GAP + 11);
     return Math.ceil(widest + 2 * trackClearance + 3);
   }
 
-  function _wrappedRouteNameWidth(name) {
+  function _wrappedRouteNameWidth(name,width) {
     var model=window.StationInfoLayout;
     return model && typeof model.nameExtent==="function"
-      ? model.nameExtent(name) : _measureRouteText(name,16);
+      ? model.nameExtent(name,width) : _measureRouteText(name,16);
   }
 
   function computeRouteGeometry(line, lineId, previousGeometry) {
@@ -1578,6 +1589,17 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     // 起点站上方，∨ 标签位于终点站下方。
     var thrTopPad = 0, thrBotPad = 0;
     var allLines = getLinesData();
+    var mapBranchIds = window.LinePresentationService ? window.LinePresentationService.getMapBranchIds(lineId, allLines) : [];
+    var ownBranchCounts = mapBranchIds.map(function(id){
+      var list = (allLines[id] || {}).stations || [];
+      return list.length - (_branchJunctionStation(list,stations) ? 1 : 0);
+    });
+    var compactMixedBranches = ownBranchCounts.length === 2 &&
+      ownBranchCounts.some(function(n){return n > 4;}) && ownBranchCounts.some(function(n){return n <= 4;});
+    var compactSingleBranch = _isMobileView() && mapBranchIds.length === 1;
+    var compactAnnotations = compactMixedBranches || compactSingleBranch || (_isMobileView() && isSixShapedLoop);
+    var annotationNameWidth = compactAnnotations ? 64 : undefined;
+    var annotationWidth = compactAnnotations ? 76 : undefined;
     var _extLines = _fusionExtensionLines(lineId) || [];
     if (stations.length > 1 && !isLoop) {
       // The Skytree map is drawn from the northern terminal DOWN toward
@@ -1620,7 +1642,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       for (var _cp = 0; _cp < ids.length; _cp++) {
         var _txLines = transferMap[ids[_cp]] || [];
         var _rows = window.StationInfoLayout.reservedRows(
-          _txLines, ids[_cp], null, _isMobileView());
+          _txLines, ids[_cp], null, _isMobileView(),typeof annotationWidth !== "undefined" ? annotationWidth : undefined);
         var footprint = _stationAnnotationVerticalFootprint(_txLines, _rows,
           _isMobileView(), throughChipMaxWidth, isLoop ? "loop" : isSixShapedLoop ? "six" : "straight",
           typeof throughTerminalRowWidth === "number" ? throughTerminalRowWidth : undefined,
@@ -1630,9 +1652,9 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
         var name = window.RailwayDB && window.RailwayDB.resolveStationName
           ? window.RailwayDB.resolveStationName(ids[_cp],window.currentLang) || ids[_cp] : ids[_cp];
         var extraNameHeight = typeof model.wrapName === "function"
-          ? (model.wrapName(name).length-1)*model.namePitch : 0;
+          ? (model.wrapName(name,typeof annotationNameWidth !== "undefined" ? annotationNameWidth : undefined).length-1)*model.namePitch : 0;
         var captionHeight = typeof model.reservedCaptionHeight === "function"
-          ? model.reservedCaptionHeight(_txLines,ids[_cp],name,_isMobileView()) : 0;
+          ? model.reservedCaptionHeight(_txLines,ids[_cp],name,_isMobileView(),typeof annotationWidth !== "undefined" ? annotationWidth : undefined) : 0;
         below = Math.max(below, footprint.below + extraNameHeight + captionHeight);
         above = Math.max(above, footprint.above);
       }
@@ -1650,7 +1672,6 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
     
     // 获取支线。
     var branchLines = [];
-    var mapBranchIds = window.LinePresentationService ? window.LinePresentationService.getMapBranchIds(lineId, allLines) : [];
     for (var bid in allLines) {
       if (mapBranchIds.indexOf(bid) >= 0) {
         var bl = allLines[bid];
@@ -1701,7 +1722,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
           var _bn3 = (window.RailwayDB && window.RailwayDB.resolveStationName)
             ? (window.RailwayDB.resolveStationName(_bl3.stations[_bs3], window.currentLang) || _bl3.stations[_bs3])
             : _bl3.stations[_bs3];
-          _mx6 = Math.max(_mx6, _wrappedRouteNameWidth(_bn3 || ''));
+          _mx6 = Math.max(_mx6, _wrappedRouteNameWidth(_bn3 || '',annotationNameWidth));
         }
       }
       return _mx6;
@@ -1712,16 +1733,15 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
         var _mn = (window.RailwayDB && window.RailwayDB.resolveStationName)
           ? (window.RailwayDB.resolveStationName(stations[_mw], window.currentLang) || stations[_mw])
           : stations[_mw];
-        _mainMaxW = Math.max(_mainMaxW, _wrappedRouteNameWidth(_mn || ''));
+        _mainMaxW = Math.max(_mainMaxW, _wrappedRouteNameWidth(_mn || '',annotationNameWidth));
       }
       _branchStubL = _mainMaxW + GEOM.STATION_INFO_CLEARANCE + 10; // 与主干站名边缘共用留白
       // 成田有一条较长的并行我孫子支线：在两列之间
       // 预留列车/字幕车道，不要挤压两侧站名带。
       if (_hasVCol && branchLines.length > 1) _branchStubL += 40;
     }
-    // "插线叉出去那一部分也要算站间距"——右侧支线水平叉出段（stub）≥ 标准站间距：
-    // 原固定 20px 使单支线（南武線浜川崎/丸ノ内方南町/千代田北綾瀬）竖列紧贴主线，视觉像
-    // 双线并行；改为 ≥ sp 后支线与主干间距 = 一个站间距，与横排/竖列"算站间距"规则统一。
+    // 桌面支线叉出段沿用统一站距；移动端复杂支线稍后按两组列车车道净空
+    // 独立限制横向间距。竖向站距仍统一，不改变支线站序或列车所属轨道。
     var _branchStubR = Math.max(GEOM.BRANCH_STUB, sp);
     // 左侧列距动态化——列 1 竖线不穿列 0 名带（列 0 名带右缘=bx0-10，列 1 竖线=bx0-列距，需 gap ≥ 4）
     var _branchColW = _leftCols > 0 ? Math.max(GEOM.BRANCH_COL_W, _branchMaxNameW("left") + GEOM.STATION_INFO_CLEARANCE + 4) : GEOM.BRANCH_COL_W;
@@ -1735,13 +1755,13 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       var labels = {}, widths = [], heights = [];
       ordered.filter(function(s) { return !junction || s !== junction.station; }).forEach(function(s,i) {
         var name = window.RailwayDB && window.RailwayDB.resolveStationName ? window.RailwayDB.resolveStationName(s,window.currentLang) || s : s;
-        var rows = _branchLabelLines(name);
-        var width = _wrappedRouteNameWidth(name);
+        var rows = _branchLabelLines(name,annotationNameWidth);
+        var width = _wrappedRouteNameWidth(name,annotationNameWidth);
         labels[s] = { lines: rows, above: i % 2 === 0, width: width };
         var transferItems = transferMap[s] || [];
         var transferRows = window.StationInfoLayout.reservedRows(
-          transferItems, s, name, _isMobileView());
-        var captionHeight = window.StationInfoLayout.reservedCaptionHeight(transferItems,s,name,_isMobileView());
+          transferItems, s, name, _isMobileView(),annotationWidth);
+        var captionHeight = window.StationInfoLayout.reservedCaptionHeight(transferItems,s,name,_isMobileView(),annotationWidth);
         widths.push(width); heights.push(rows.length * 18 + transferRows * 18 + captionHeight +
           _throughChipHeight(transferItems,_isMobileView(),throughChipMaxWidth));
       });
@@ -1751,7 +1771,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       widths.forEach(function(w,i) {
         if (i >= 2) pitch = Math.max(pitch, (w + widths[i-2]) / 4 + 8);
       });
-      pitch = Math.max(pitch, (widths[0] || 0) / 2 + 30);
+      if (!compactMixedBranches) pitch = Math.max(pitch, (widths[0] || 0) / 2 + 30);
       branchLayouts[branch.id] = { pitch: Math.ceil(pitch), labels: labels,
         endWidth: widths[widths.length-1] || 0 };
       // A horizontal junction's text needs clearance, but only enlarging
@@ -1765,11 +1785,28 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       var extLine=allLines[ext.lid];
       if (extLine && extLine.stations) sp=Math.max(sp,_chipPitch(extLine.stations));
     });
-    // The junction-to-branch distance and horizontal branch stops use the
-    // same route-wide pitch as the ordinary main line.
-    Object.keys(branchLayouts).forEach(function(id) { branchLayouts[id].pitch = sp; });
+    // Vertical station pitch includes wrapped labels and badges. Horizontal
+    // gaps on a mixed branch instead depend on rail corridors and the
+    // alternating label lanes, not on the tallest station elsewhere.
+    Object.keys(branchLayouts).forEach(function(id) {
+      if (!compactMixedBranches) branchLayouts[id].pitch = sp;
+      else {
+        var layout = branchLayouts[id];
+        layout.pitch = Math.max(48,layout.pitch);
+        layout.firstOffset = GEOM.STATION_INFO_CLEARANCE + Math.ceil(annotationNameWidth/2) + 5;
+      }
+    });
     _branchStubR = Math.max(GEOM.BRANCH_STUB, sp);
-    if (_leftCols > 0) _branchStubL = Math.max(_branchStubL, sp);
+    if (compactSingleBranch) _branchStubR = Math.max(82,Math.min(sp,96));
+    if (_leftCols > 0) _branchStubL = compactMixedBranches ? 84 : Math.max(_branchStubL, sp);
+    if (compactMixedBranches) {
+      // Both exits cross the normal label row. Give the junction a full
+      // annotation block above its connector, clear of the preceding stop.
+      branchLines.forEach(function(b) {
+        var j = _branchJunctionStation(b.stations,stations);
+        if (j) sp = Math.max(sp,_chipPitch([j.station]) + _chipPitch([stations[Math.max(0,stations.indexOf(j.station)-1)]]) + 20);
+      });
+    }
     var _branchHSp = 0; // Deprecated scalar: geometry consumers use each branch's pitch.
     var _leftNeed = _leftCols > 0 ? (_branchStubL + (_leftCols - 1) * _branchColW + GEOM.STATION_INFO_CLEARANCE + _branchMaxNameW("left") + 2) : 0;
     var _rightNeed = 0;
@@ -1782,7 +1819,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
           var _rJ = _rSt.length ? _branchJunctionStation(_rSt, stations) : null;
           var _rN = _rJ ? (_rSt.length - 1) : _rSt.length;
           var rightLayout = branchLayouts[branchLines[_rn].id];
-          _rightNeed = Math.max(_rightNeed, rightLayout ? _rN * rightLayout.pitch + rightLayout.endWidth / 2 + 28 : _branchStubR + _branchMaxNameW('right') + GEOM.STATION_INFO_CLEARANCE + 2);
+          _rightNeed = Math.max(_rightNeed, rightLayout ? (rightLayout.firstOffset || rightLayout.pitch) + Math.max(0,_rN-1)*rightLayout.pitch + rightLayout.endWidth / 2 + 28 : _branchStubR + _branchMaxNameW('right') + GEOM.STATION_INFO_CLEARANCE + 2);
         }
       } else {
         _rightNeed = _branchStubR + GEOM.STATION_INFO_CLEARANCE + _branchMaxNameW("right") + 2; // 单支线（现状）
@@ -1853,7 +1890,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       var _sixNameW = function(_id6) {
         var _n6 = (window.RailwayDB && window.RailwayDB.resolveStationName)
           ? (window.RailwayDB.resolveStationName(_id6, window.currentLang) || _id6) : _id6;
-        return _sixLoopNameWidth(_n6);
+        return _sixLoopNameWidth(_n6,annotationNameWidth);
       };
       var _tailWidest = 0;
       for (var _tw6 = 1; _tw6 < hikarigaokaStations.length; _tw6++)
@@ -1866,12 +1903,12 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       // 保留三条可测量的站名/换乘车道和约定的 63px 环线。
       // SVG viewBox 包含完整图形；渲染器将该固定
       // 组合适配到可见移动视口，不产生横向平移。
-      var _sixTailLane = Math.max(92, _tailWidest);
-      var _sixLeftLane = Math.max(92, _leftWidest);
-      var _sixRightLane = Math.max(92, _rightWidest);
+      var _sixTailLane = Math.max(annotationNameWidth || 92, _tailWidest);
+      var _sixLeftLane = Math.max(annotationNameWidth || 92, _leftWidest);
+      var _sixRightLane = Math.max(annotationNameWidth || 92, _rightWidest);
       var stubX = leftMargin + _sixTailLane + 16;
       var tailAreaWidth = stubX + Math.max(_sixLeftLane + 24,
-        _sixInterTrackGap(_leftIds6, transferMap, _isMobileView()));
+        _sixInterTrackGap(_leftIds6, transferMap, _isMobileView(),annotationNameWidth,annotationWidth));
       svgW = tailAreaWidth + loopRectW + 16 + _sixRightLane + marginRight;
       // Tail 高度先算（依赖 loopRectH），svgH 须同时容纳环（垂直居中）与向上伸出的光丘尾。
       // junction 在左列第 7 位（中点偏上 0.5/14×rectH），tail 顶 = loopCy−juncOff−tailTotalHeight ≥ 边距
@@ -2085,7 +2122,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
           var _forkJY = topP + (stations.length - 4) * sp;
           // L-shaped spur: Asakusa continues straight; Oshiage forks
           // right at Hikifune before turning down. Canonical order is kept.
-          var _forkDx = sp;
+          var _forkDx = _isMobileView() ? Math.min(sp,96) : sp;
           // Normal 45px station spacing cannot fit Hikifune transfers
           // followed by a two-line Tokyo-Skytree name and its badges.
           // Reserve full SVG *content* height on BOTH L branches before
@@ -2254,9 +2291,9 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
           var _bHx0 = stationCoords[_jIdx].x, _bHy0 = stationCoords[_jIdx].y, _bHi = 0;
           for (var _bsiH = 0; _bsiH < _gStations.length; _bsiH++) {
             if (_gStations[_bsiH] === _jfG.station) continue;
-            var _bHx = (_bSide(bgi) === "left")
-              ? (_bHx0 - (_bHi + 1) * branchLayouts[_br.id].pitch)
-              : (_bHx0 + (_bHi + 1) * branchLayouts[_br.id].pitch);
+            var _horizontalLayout = branchLayouts[_br.id];
+            var _horizontalOffset = (_horizontalLayout.firstOffset || _horizontalLayout.pitch) + _bHi * _horizontalLayout.pitch;
+            var _bHx = _bHx0 + (_bSide(bgi) === "left" ? -1 : 1) * _horizontalOffset;
             _bcoords[_br.stations.indexOf(_gStations[_bsiH])] = { stationId: _gStations[_bsiH], x: _bHx, y: _bHy0 };
             _bHi++;
           }
@@ -2363,6 +2400,9 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       isLoop: isLoop,
       // 普通竖线两侧使用同一静态注记通道；环线沿用既有窄环形状。
       stationInfoClearance: !isLoop && !isSixShapedLoop ? GEOM.STATION_INFO_CLEARANCE : null,
+      annotationNameWidth: annotationNameWidth,
+      annotationWidth: annotationWidth,
+      compactMixedBranches: compactMixedBranches,
       throughChipMaxWidth: throughChipMaxWidth,
       throughTerminalRowWidth: throughTerminalRowWidth,
       isSixShapedLoop: isSixShapedLoop,

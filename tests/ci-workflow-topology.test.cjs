@@ -15,11 +15,11 @@ test('Pages 发布依赖全部统一 CI 并保持 main 和串行门禁',()=>{
  assert.match(cd,/Verify public runtime resources against deployed commit/);
  assert.doesNotMatch(cd,/pull_request:|workflow_run:/);
 });
-test('浏览器检查同一次构建产物，56项视觉场景不可跳过',()=>{
+test('浏览器检查同一次构建产物，64项视觉场景不可跳过',()=>{
  assert.match(ci,/browser:\n    name:[^\n]+\n    needs: build/);
  assert.match(ci,/uses: actions\/upload-pages-artifact@v3/);
  assert.match(ci,/uses: actions\/download-artifact@v4\n        with:\n          name: github-pages/);
- assert.match(ci,/Enforce 56 mounted SVG visual scenarios/);
+ assert.match(ci,/Enforce 64 mounted SVG visual scenarios/);
  assert.match(ci,/exit "\$audit_status"/);
  assert.doesNotMatch(ci.slice(ci.indexOf('  browser:\n')),/continue-on-error|Build offline Pages artifact/);
 });
@@ -70,7 +70,7 @@ test('基础生成与脚本指纹仅由预检执行，浏览器保留实际启�
  assert.match(browser,/npx playwright install --only-shell chromium/);
  assert.match(browser,/chromium\.launch\(\{headless:true\}\)/);
  assert.match(browser,/npx playwright install-deps chromium/);
- assert.match(browser,/Enforce 56 mounted SVG visual scenarios/);
+ assert.match(browser,/Enforce 64 mounted SVG visual scenarios/);
  const audit=fs.readFileSync('scripts/audit-static-annotations-browser.cjs','utf8');
  assert.match(audit,/chromium\.launch\(\{headless:true\}\)/);
  assert.doesNotMatch(audit,/\b(?:channel|executablePath)\s*:/);
