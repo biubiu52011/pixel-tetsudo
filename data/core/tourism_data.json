@@ -39333,19 +39333,18 @@
     {
       "name": "辻屋本店",
       "coord": [
-        35.71274,
-        139.796912
+        35.71015186912453,
+        139.79548002204837
       ],
-      "dist": "浅草駅 徒歩3分",
-      "desc": "浅草で大正元年創業の和装履物専門店。草履・下駄・雪駄を好みの台と鼻緒で、その場で仕立ててくれる。",
+      "dist": "都営浅草線 浅草駅A4出口 徒歩約2分",
+      "desc": "1912年創業の浅草の和装履物専門店。2026年2月8日に雷門2丁目の岡本ビル2階へ移転した。下駄・草履・雪駄の台と鼻緒を選び、職人に足の形に合わせて挿げてもらえる。履物の修理・調整も相談できる（03-3844-1321）。2026年12月31日～2027年1月3日は休業、1月4日から通常営業。",
       "tags": [
         "all",
         "shopping",
         "history"
       ],
       "image": "../images/観光地/辻屋本店.jpg",
-      "hours": "10:00～19:00／無休",
-      "fee": "草履・下駄 5,000円〜",
+      "hours": "10:00～18:00／木曜定休・臨時休業あり",
       "name_i18n": {
         "ja": "辻屋本店",
         "zh": "辻屋本店",
@@ -39353,24 +39352,159 @@
         "ko": "쓰지야 본점"
       },
       "desc_i18n": {
-        "ja": "浅草で大正元年創業の和装履物専門店。草履・下駄・雪駄を好みの台と鼻緒で、その場で仕立ててくれる。",
-        "zh": "浅草大正元年创业的和装鞋履专门店，可按喜好的底台与鼻绪当场定制草履、木屐、雪駄。",
-        "en": "A traditional footwear shop in Asakusa since 1912, making custom zori, geta and setta with your choice of base and straps.",
-        "ko": "아사쿠사에서 다이쇼 원년 창업한 화복 신발 전문점. 좋아하는 밑창과 끈으로 그 자리에서 조리·게타·세타를 맞춰준다."
+        "ja": "1912年創業の浅草の和装履物専門店。2026年2月8日に雷門2丁目の岡本ビル2階へ移転した。下駄・草履・雪駄の台と鼻緒を選び、職人に足の形に合わせて挿げてもらえる。履物の修理・調整も相談できる（03-3844-1321）。2026年12月31日～2027年1月3日は休業、1月4日から通常営業。",
+        "zh": "1912年创立的浅草传统和装鞋履专门店，2026年2月8日迁至雷门二丁目冈本大楼二层。可挑选木屐、草履及雪駄的底台和系带，由工匠按照脚型现场安装调整，也可咨询鞋履维修（03-3844-1321）。2026年12月31日至2027年1月3日休业，1月4日起恢复正常营业。",
+        "en": "Founded in 1912, this specialist in traditional Japanese footwear relocated to the second floor of the Okamoto Building in Kaminarimon on February 8, 2026. Choose bases and hanao straps for geta, zori and setta, fitted by artisans to the shape of your feet. Repair and adjustment enquiries: 03-3844-1321. Closed Dec 31, 2026–Jan 3, 2027; normal hours resume Jan 4.",
+        "ko": "1912년 창업한 아사쿠사 전통 화복 신발 전문점으로 2026년 2월 8일 가미나리몬 2초메 오카모토 빌딩 2층으로 이전했다. 게타·조리·셋타의 밑창과 하나오 끈을 고르면 장인이 발 모양에 맞춰 조립한다. 수리·조정 상담도 가능하다(03-3844-1321). 2026년 12월 31일~2027년 1월 3일 휴무, 1월 4일부터 정상 영업."
       },
       "hours_i18n": {
-        "ja": "10:00～19:00／無休",
-        "zh": "10:00～19:00／无休",
-        "en": "10:00–19:00 / Open daily",
-        "ko": "10:00~19:00／무휴"
+        "ja": "10:00～18:00／木曜定休・臨時休業あり",
+        "zh": "10:00～18:00／周四休息，可能临时休业",
+        "en": "10:00–18:00 / Closed Thursdays; occasional temporary closures",
+        "ko": "10:00~18:00／목요일 휴무·임시 휴업 있음"
       },
-      "fee_i18n": {
-        "ja": "草履・下駄 5,000円〜",
-        "zh": "草履木屐约5000日元起",
-        "en": "Zori & geta from ¥5,000",
-        "ko": "조리·게타 5,000엔~"
+      "address": "東京都台東区雷門2-13-4 岡本ビル2F",
+      "coordSource": "https://map.yahoo.co.jp/v3/place/8DrN56ea9Bo",
+      "officialStoreUrl": "https://getaya.jp/about/",
+      "menuPriceScope_i18n": {
+        "ja": "公式通販の税込参考価格。店頭在庫・価格は要確認。対象下駄の歯ゴム加工は別途1,650円、草履バッグセットのS・LLは550円加算。",
+        "zh": "官方网店含税参考价，实体店库存及售价以现场为准。部分木屐加装防滑橡胶另加1,650日元，草履手包套装S、LL码另加550日元。",
+        "en": "Tax-inclusive official online reference prices; confirm in-store stock and prices. Rubber sole fitting on applicable geta costs an extra ¥1,650; S and LL sizes of the zori-and-bag set add ¥550.",
+        "ko": "공식 온라인몰 세금 포함 참고 가격이며 매장 재고·가격은 확인이 필요하다. 해당 게타의 고무 가공은 1,650엔 추가, 조리·가방 세트 S·LL 사이즈는 550엔 추가."
       },
-      "address": "東京都台東区雷門2-13-4 岡本ビル2F"
+      "menu": [
+        {
+          "item": "男物 木曽ねずこ 駒下駄（M）",
+          "price": "12,100円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://getaya.jp/item/mens/mens_geta/%e7%94%b7%e7%89%a9%e6%9c%a8%e6%9b%bd%e3%81%ad%e3%81%9a%e3%81%93-%e9%a7%92%e4%b8%8b%e9%a7%84m/",
+          "verifiedAt": "2026-12-28",
+          "img": "../images/料理/辻屋本店_90_男物 木曽ねずこ 駒下駄（M）.jpg",
+          "imageSource": "辻屋本店 公式オンラインストア 商品写真; https://getaya.jp/item/mens/mens_geta/%e7%94%b7%e7%89%a9%e6%9c%a8%e6%9b%bd%e3%81%ad%e3%81%9a%e3%81%93-%e9%a7%92%e4%b8%8b%e9%a7%84m/"
+        },
+        {
+          "item": "男物 天張三味右近下駄（L）",
+          "price": "26,180円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://getaya.jp/item/mens/mens_geta/%e7%94%b7%e7%89%a9%e5%a4%a9%e5%bc%b5%e4%b8%89%e5%91%b3%e5%8f%b3%e8%bf%91%e4%b8%8b%e9%a7%84l-2/",
+          "verifiedAt": "2026-12-28",
+          "img": "../images/料理/辻屋本店_91_男物 天張三味右近下駄（L）.jpg",
+          "imageSource": "辻屋本店 公式オンラインストア 商品写真; https://getaya.jp/item/mens/mens_geta/%e7%94%b7%e7%89%a9%e5%a4%a9%e5%bc%b5%e4%b8%89%e5%91%b3%e5%8f%b3%e8%bf%91%e4%b8%8b%e9%a7%84l-2/"
+        },
+        {
+          "item": "男物 白竹 野崎表 雪駄（S～LL）",
+          "price": "44,000～50,600円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://getaya.jp/item/mens/mens_setta/%e7%94%b7%e7%89%a9%e7%99%bd%e7%ab%b9-%e9%87%8e%e5%b4%8e%e8%a1%a8-%e9%9b%aa%e9%a7%84smlll-7/",
+          "verifiedAt": "2026-12-28",
+          "img": "../images/料理/辻屋本店_92_男物 白竹 野崎表 雪駄（S～LL）.jpg",
+          "imageSource": "辻屋本店 公式オンラインストア 商品写真; https://getaya.jp/item/mens/mens_setta/%e7%94%b7%e7%89%a9%e7%99%bd%e7%ab%b9-%e9%87%8e%e5%b4%8e%e8%a1%a8-%e9%9b%aa%e9%a7%84smlll-7/"
+        },
+        {
+          "item": "女物 駿河朱赤溜塗り 駒下駄（M）",
+          "price": "16,500円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://getaya.jp/item/ladies/ladies_geta/%e5%a5%b3%e7%89%a9%e9%a7%bf%e6%b2%b3%e6%9c%b1%e8%b5%a4%e6%ba%9c%e5%a1%97%e3%82%8a-%e9%a7%92%e4%b8%8b%e9%a7%84m/",
+          "verifiedAt": "2026-12-28",
+          "img": "../images/料理/辻屋本店_93_女物 駿河朱赤溜塗り 駒下駄（M）.jpg",
+          "imageSource": "辻屋本店 公式オンラインストア 商品写真; https://getaya.jp/item/ladies/ladies_geta/%e5%a5%b3%e7%89%a9%e9%a7%bf%e6%b2%b3%e6%9c%b1%e8%b5%a4%e6%ba%9c%e5%a1%97%e3%82%8a-%e9%a7%92%e4%b8%8b%e9%a7%84m/"
+        },
+        {
+          "item": "女物 もっちり舟形下駄 ラベンダー（M・L）",
+          "price": "25,850円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://getaya.jp/item/ladies/ladies_geta/%e5%a5%b3%e7%89%a9%e3%82%82%e3%81%a3%e3%81%a1%e3%82%8a%e8%88%9f%e5%bd%a2%e4%b8%8b%e9%a7%84%ef%bd%9e%e3%83%a9%e3%83%99%e3%83%b3%e3%83%80%e3%83%bc%ef%bd%9eml/",
+          "verifiedAt": "2026-12-28",
+          "img": "../images/料理/辻屋本店_94_女物 もっちり舟形下駄 ラベンダー（M・L）.jpg",
+          "imageSource": "辻屋本店 公式オンラインストア 商品写真; https://getaya.jp/item/ladies/ladies_geta/%e5%a5%b3%e7%89%a9%e3%82%82%e3%81%a3%e3%81%a1%e3%82%8a%e8%88%9f%e5%bd%a2%e4%b8%8b%e9%a7%84%ef%bd%9e%e3%83%a9%e3%83%99%e3%83%b3%e3%83%80%e3%83%bc%ef%bd%9eml/"
+        },
+        {
+          "item": "女物 防寒草履 もこもこプードル（F）",
+          "price": "30,800円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://getaya.jp/item/ladies/ladies_setta/%e5%a5%b3%e7%89%a9%e3%81%82%e3%81%a3%e3%81%9f%e3%81%8b-%e9%98%b2%e5%af%92%e8%8d%89%e5%b1%a5%ef%bc%88%e3%82%82%e3%81%93%e3%82%82%e3%81%93%e3%83%97%e3%83%bc%e3%83%89%e3%83%ab%ef%bc%89f/",
+          "verifiedAt": "2026-12-28",
+          "img": "../images/料理/辻屋本店_95_女物 防寒草履 もこもこプードル（F）.jpg",
+          "imageSource": "辻屋本店 公式オンラインストア 商品写真; https://getaya.jp/item/ladies/ladies_setta/%e5%a5%b3%e7%89%a9%e3%81%82%e3%81%a3%e3%81%9f%e3%81%8b-%e9%98%b2%e5%af%92%e8%8d%89%e5%b1%a5%ef%bc%88%e3%82%82%e3%81%93%e3%82%82%e3%81%93%e3%83%97%e3%83%bc%e3%83%89%e3%83%ab%ef%bc%89f/"
+        },
+        {
+          "item": "女物 牛革エナメル三段草履 前川印傳鼻緒（L）",
+          "price": "49,500円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://getaya.jp/item/ladies/ladies_setta/%e5%a5%b3%e7%89%a9%e7%89%9b%e9%9d%a9-%e3%82%a8%e3%83%8a%e3%83%a1%e3%83%ab-3%e6%ae%b5%e9%87%8d%e3%81%ad%e8%8d%89%e5%b1%a5-%e5%89%8d%e5%b7%9d%e5%8d%b0%e4%bc%9d%e9%bc%bb%e7%b7%92-%ef%bd%8c/",
+          "verifiedAt": "2026-12-28",
+          "img": "../images/料理/辻屋本店_96_女物 牛革エナメル三段草履 前川印傳鼻緒（L）.jpg",
+          "imageSource": "辻屋本店 公式オンラインストア 商品写真; https://getaya.jp/item/ladies/ladies_setta/%e5%a5%b3%e7%89%a9%e7%89%9b%e9%9d%a9-%e3%82%a8%e3%83%8a%e3%83%a1%e3%83%ab-3%e6%ae%b5%e9%87%8d%e3%81%ad%e8%8d%89%e5%b1%a5-%e5%89%8d%e5%b7%9d%e5%8d%b0%e4%bc%9d%e9%bc%bb%e7%b7%92-%ef%bd%8c/"
+        },
+        {
+          "item": "女物 フォーマル草履＆バッグセット（S～LL）",
+          "price": "49,500～50,050円",
+          "kind": "product",
+          "sourceType": "official",
+          "sourceUrl": "https://getaya.jp/item/ladies/ladies_setta/%e5%a5%b3%e7%89%a9%e3%83%95%e3%82%a9%e3%83%bc%e3%83%9e%e3%83%ab%e8%8d%89%e5%b1%a5%ef%bc%86%e3%83%90%e3%83%83%e3%82%b0%e3%82%bb%e3%83%83%e3%83%88s%ef%bd%9ell-4/",
+          "verifiedAt": "2026-12-28",
+          "img": "../images/料理/辻屋本店_97_女物 フォーマル草履＆バッグセット（S～LL）.jpg",
+          "imageSource": "辻屋本店 公式オンラインストア 商品写真; https://getaya.jp/item/ladies/ladies_setta/%e5%a5%b3%e7%89%a9%e3%83%95%e3%82%a9%e3%83%bc%e3%83%9e%e3%83%ab%e8%8d%89%e5%b1%a5%ef%bc%86%e3%83%90%e3%83%83%e3%82%b0%e3%82%bb%e3%83%83%e3%83%88s%ef%bd%9ell-4/"
+        }
+      ],
+      "menu_i18n": [
+        {
+          "ja": "男物 木曽ねずこ 駒下駄（M）",
+          "zh": "男式木曾日本扁柏驹木屐（M）",
+          "en": "Men’s Kiso nezuko koma geta (M)",
+          "ko": "남성용 기소 네즈코 고마 게타(M)"
+        },
+        {
+          "ja": "男物 天張三味右近下駄（L）",
+          "zh": "男式天张三味右近木屐（L）",
+          "en": "Men’s tenbari shamisen ukon geta (L)",
+          "ko": "남성용 덴바리 샤미 우콘 게타(L)"
+        },
+        {
+          "ja": "男物 白竹 野崎表 雪駄（S～LL）",
+          "zh": "男式白竹野崎表雪駄（S～LL）",
+          "en": "Men’s white-bamboo Nozaki setta (S–LL)",
+          "ko": "남성용 백죽 노자키 셋타(S~LL)"
+        },
+        {
+          "ja": "女物 駿河朱赤溜塗り 駒下駄（M）",
+          "zh": "女式骏河朱红溜漆驹木屐（M）",
+          "en": "Women’s Suruga vermilion-lacquer koma geta (M)",
+          "ko": "여성용 스루가 주홍칠 고마 게타(M)"
+        },
+        {
+          "ja": "女物 もっちり舟形下駄 ラベンダー（M・L）",
+          "zh": "女式柔软船形木屐 薰衣草色（M・L）",
+          "en": "Women’s cushioned boat-shaped geta, lavender (M/L)",
+          "ko": "여성용 쿠션 후나가타 게타 라벤더(M·L)"
+        },
+        {
+          "ja": "女物 防寒草履 もこもこプードル（F）",
+          "zh": "女式保暖草履 毛绒贵宾款（F）",
+          "en": "Women’s fluffy poodle winter zori (F)",
+          "ko": "여성용 보온 조리 모코모코 푸들(F)"
+        },
+        {
+          "ja": "女物 牛革エナメル三段草履 前川印傳鼻緒（L）",
+          "zh": "女式漆皮牛革三层草履 前川印传系带（L）",
+          "en": "Women’s patent leather three-layer zori, Maekawa inden straps (L)",
+          "ko": "여성용 에나멜 소가죽 3단 조리 마에카와 인덴 끈(L)"
+        },
+        {
+          "ja": "女物 フォーマル草履＆バッグセット（S～LL）",
+          "zh": "女式礼装草履及手包套装（S～LL）",
+          "en": "Women’s formal zori and bag set (S–LL)",
+          "ko": "여성용 예복 조리·가방 세트(S~LL)"
+        }
+      ],
+      "imageSource": "辻屋本店 2026年2月8日新店舗営業開始告知 店舗入口写真; https://getaya.jp/news/20260201/"
     },
     {
       "name": "元祖食品サンプル屋　合羽橋店",

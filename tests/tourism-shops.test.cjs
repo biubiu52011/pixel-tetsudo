@@ -514,6 +514,32 @@ function reviewedRecommendationMappings() {
     assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
     const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
   }
+  const tsujiya=JSON.parse(source('data/audits/tourism-tsujiya-20261228.json'));
+  assert.equal(tsujiya.imageIntake.independentPublicationRightsVerified,false);
+  const tsujiyaPhotos=tsujiya.imageIntake.activeMappings;
+  assert.equal(tsujiyaPhotos.length,8);
+  assert.equal(new Set(tsujiyaPhotos.map(m=>m.sha256)).size,8);
+  for(const [i,m] of tsujiyaPhotos.entries()){
+    assert.equal(m.name,tsujiya.name);
+    assert.equal(m.index,90+i);
+    assert.equal(m.source,'merchant_catalogue_user_directed');
+    assert.equal(m.rightsStatus,'user_directed_no_separate_permission_check_not_independently_verified');
+    assert.match(m.sourcePage,/^https:\/\/getaya\.jp\/item\//);
+    assert.match(m.sourceUrl,/^https:\/\/getaya\.jp\/wp-content\/uploads\/\d{4}\/\d{2}\//);
+    assert.equal(m.productId,tsujiya.priceEvidence[i].productId);
+    assert.equal(m.sourcePage,tsujiya.priceEvidence[i].sourcePage);
+    assert.equal(m.img,'../images/料理/'+m.name+'_'+m.index+'_'+m.item+'.jpg');
+    assert.deepEqual(m.before,tsujiya.contentAfter.menu[i]);
+    assert.deepEqual(m.after,tsujiya.after.menu[i]);
+    const b=fs.readFileSync(path.resolve(__dirname,'..',m.img.slice(3)));
+    assert.equal(b.subarray(0,2).toString('hex'),'ffd8');
+    assert.equal(b.subarray(-2).toString('hex'),'ffd9');
+    assert.equal(b.length,m.byteLength);
+    assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+    assert.equal(m.originalSha256,m.sha256);
+    assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),m.blobSha);
+    const key=JSON.stringify([m.name,m.item]);assert.ok(!mappings.has(key));mappings.set(key,m);
+  }
   return mappings;
 }
 function execute(file, sandbox) {
@@ -840,6 +866,8 @@ test('recommendations and practical visit notes are separate and generated snaps
   reviewedRecords.push({before:shibataContent.before,after:shibataContent.contentAfter});
   const pelicanContent=JSON.parse(source('data/audits/tourism-pelican-bakery-20261228.json'));
   reviewedRecords.push({before:pelicanContent.before,after:pelicanContent.contentAfter});
+  const tsujiyaContent=JSON.parse(source('data/audits/tourism-tsujiya-20261228.json'));
+  reviewedRecords.push({before:tsujiyaContent.before,after:tsujiyaContent.contentAfter});
   const prior=countMedia(reviewedRecords.map(r=>r.before));
   const next=countMedia(reviewedRecords.map(r=>r.after));
   assert.equal(productPhotoCount + shopPhotoProductCount + illustratedProductCount, 360 + next.image - prior.image - withdrawal.totals.items + restored.size - formatReview.removed.length,
@@ -2926,4 +2954,36 @@ test('パンのペリカン: six photos, ten sizes, date-effective Japanese pric
   assert.equal(priceAt({price:'100円'},change),'100円');
   assert.equal(priceAt(spot.menu[0],old),spot.menu[0].price);
   assert.equal(priceAt(spot.menu[0],change),spot.menu[0].priceChanges[0].price);
+});
+
+test('辻屋本店：唯一现店、地图、年末休业、八款官方商品与四语网店价格范围',()=>{
+  const data=JSON.parse(source('data/core/tourism_data.json'));
+  const audit=JSON.parse(source('data/audits/tourism-tsujiya-20261228.json'));
+  const records=data.spots.filter(s=>s.name===audit.name);
+  assert.equal(records.length,1);
+  const spot=records[0];
+  assert.deepEqual(spot,audit.after);
+  assert.deepEqual(spot.coord,[35.71015186912453,139.79548002204837]);
+  assert.equal(spot.address,'東京都台東区雷門2-13-4 岡本ビル2F');
+  assert.equal(spot.fee,undefined);
+  assert.equal(spot.menu.length,8);
+  assert.deepEqual(spot.menu.map(m=>m.price),['12,100円','26,180円','44,000～50,600円','16,500円','25,850円','30,800円','49,500円','49,500～50,050円']);
+  for(const m of audit.priceEvidence) assert.ok(m.onlineAvailableAtReview && m.officialOffers.every(o=>o.includes('在庫有り')&&o.includes('税込')));
+  for(const photo of [audit.coverPhoto,audit.archivedImage]){
+    const b=fs.readFileSync(path.resolve(__dirname,'..',photo.path));
+    assert.equal(createHash('sha256').update(b).digest('hex'),photo.sha256);
+    assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),photo.blobSha);
+  }
+  for(const lang of ['ja','zh','en','ko']){
+    const html=renderShop(spot,lang);
+    assert.ok(html.includes(spot.menuPriceScope_i18n[lang]));
+    assert.ok(spot.hours_i18n[lang].includes('18:00'));
+    assert.ok(spot.desc_i18n[lang].includes('2026'));
+    for(const [i,m] of spot.menu.entries()){
+      assert.ok(html.includes(m.img));
+      assert.ok(html.includes(m.price));
+      assert.ok(html.includes(spot.menu_i18n[i][lang]));
+    }
+    assert.doesNotMatch(html,/getaya\.jp\/item/);
+  }
 });
