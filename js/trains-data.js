@@ -1810,6 +1810,13 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
         if (j) sp = Math.max(sp,_chipPitch([j.station]) + _chipPitch([stations[Math.max(0,stations.indexOf(j.station)-1)]]) + 20);
       });
     }
+
+    // 首站前方的连续延伸需要真实画布空间；仍保留主线来源索引。
+    _extLines.forEach(function(ext) {
+      var extLine=allLines[ext.lid];
+      if (!ext.joinAtEnd && extLine && extLine.stations)
+        topP += Math.max(0,extLine.stations.length-1)*sp;
+    });
     var _branchHSp = 0; // Deprecated scalar: geometry consumers use each branch's pitch.
     var _leftNeed = _leftCols > 0 ? (_branchStubL + (_leftCols - 1) * _branchColW + GEOM.STATION_INFO_CLEARANCE + _branchMaxNameW("left") + 2) : 0;
     var _rightNeed = 0;
@@ -2204,7 +2211,7 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
       }
       // .3.422: 融合机制——直通运行系统延伸段几何（如横須賀線・総武快速線）
       // 延伸线接主线端点（東京站）后沿同一垂直方向、同一列继续排布（一条连续线）；
-      // 列车索引 = baseIdx + 延伸线站表索引
+      // 来源站索引通过 sourceIndices 显式映射，接续站仅占主线中的一个节点。
       var fusionMap = {};
       if (_extLines && _extLines.length > 0) {
         var extOffsetX = 0; // 同列延伸，保持同一线路的连续视觉。
@@ -2221,10 +2228,17 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
           if (extStations.length === 0) continue;
           var extStartY = exl.joinAtEnd ? yBase : yStartRef;
           var extBaseIdx = stationCoords.length;
+          var joinIndex = exl.joinAtEnd ? stations.length - 1 : 0;
+          var sourceIndices = exl.joinAtEnd ? [joinIndex] : [];
+          function extensionY(k) {
+            return exl.joinAtEnd ? extStartY + (k + 1) * sp : extStartY - (extStations.length - k) * sp;
+          }
           for (var exk = 0; exk < extStations.length; exk++) {
-            var exY = exl.joinAtEnd ? (extStartY + (exk + 1) * sp) : (extStartY - (exk + 1) * sp);
+            var exY = extensionY(exk);
+            sourceIndices.push(stationCoords.length);
             stationCoords.push({ x: mainCx + extOffsetX, y: exY, side: exl.systemMember ? 'dual' : 'right', stationId: extStations[exk], fusionLineId: exl.lid });
           }
+          if (!exl.joinAtEnd) sourceIndices.push(joinIndex);
           // 连接线：主线端点 → 延伸段第一站（同列时即为垂直连续线）
           var jx = mainCx, jy = exl.joinAtEnd ? yBase : yStartRef;
           var exFirstY = exl.joinAtEnd ? (yBase + sp) : (yStartRef - sp);
@@ -2232,8 +2246,8 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
           routeElements.push({ type: 'line', attrs: { x1: mainCx + extOffsetX, y1: jy, x2: mainCx + extOffsetX, y2: exFirstY, stroke: exColor, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-opacity': 0.6 } });
           // 延伸段站内连线
           for (var exk2 = 0; exk2 < extStations.length - 1; exk2++) {
-            var yA = exl.joinAtEnd ? (extStartY + (exk2 + 1) * sp) : (extStartY - (exk2 + 1) * sp);
-            var yB = exl.joinAtEnd ? (extStartY + (exk2 + 2) * sp) : (extStartY - (exk2 + 2) * sp);
+            var yA = extensionY(exk2);
+            var yB = extensionY(exk2+1);
             routeElements.push({ type: 'line', attrs: { x1: mainCx + extOffsetX, y1: yA, x2: mainCx + extOffsetX, y2: yB, stroke: exColor, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-opacity': 0.6 } });
           }
           // LOS 系统成员是同级干线区段，不是从属延伸。
@@ -2242,11 +2256,12 @@ var _geomKey = typeof _geomKey === "function" ? _geomKey : function(lineId) {
             var _exName = (window.RailwayDB && window.RailwayDB.resolveLineName) ? window.RailwayDB.resolveLineName(exl.lid, window.currentLang) || exl.lid : exl.lid;
             routeElements.push({ type: 'text', attrs: { x: mainCx + extOffsetX, y: exl.joinAtEnd ? (extStartY + (extStations.length + 1) * sp) : (extStartY - (extStations.length + 1) * sp), 'text-anchor': 'middle', 'font-size': '12', fill: exColor, 'font-weight': '600' }, text: _exName });
           }
-          fusionMap[exl.lid] = { baseIdx: extBaseIdx, joinAtEnd: exl.joinAtEnd, stationCount: extStations.length };
+          fusionMap[exl.lid] = { baseIdx: exl.joinAtEnd ? joinIndex : extBaseIdx,
+            sourceIndices: sourceIndices, joinAtEnd: exl.joinAtEnd, stationCount: extStations.length };
         }
         // svg 尺寸扩展：同列延伸只扩展高度（站名沿用主线站名区宽度）
         if (stationCoords.length) {
-          var _lastY = stationCoords[stationCoords.length - 1].y;
+          var _lastY = Math.max.apply(null, stationCoords.map(function(c) { return c.y; }));
           svgH = Math.max(svgH, _lastY + sp + botP);
           var _minY = Math.min.apply(null, stationCoords.map(function(c) { return c.y; }));
           svgH = Math.max(svgH, _minY + sp * 2 + botP);

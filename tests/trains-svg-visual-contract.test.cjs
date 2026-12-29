@@ -980,3 +980,95 @@ test('窄屏混合支线和南武线共用几何，站序与列车车道完整�
     }
   }
 });
+
+// 真实 canonical、几何和方向函数；覆盖源站索引，不伪造时刻表。
+test('JO 合并图双入口的28站投影、真实区段方向及东京接续不偏移',()=>{
+  const all=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8')).lines;
+  const window={currentLang:'ja',innerWidth:390,UNIFIED_LINES:all,
+    TrainsActiveSystemLineIds:['Yokosuka','SobuRapid'],RuntimeConfig:{},
+    RailwayDB:{getAllLines:()=>all,getLine:id=>all[id],resolveStationName:id=>id}};
+  const document={querySelector:()=>({clientWidth:390}),createElement:()=>({getContext:()=>null}),
+    fonts:{status:'loaded'},body:{}};
+  const ctx=vm.createContext({window,document,console,get GEOM(){return window.GEOM;},_isMobileView:()=>true});
+  for(const file of ['line-presentation-service.js','trains-data.js','through-chip.js','train-track-layout.js'])
+    vm.runInContext(fs.readFileSync('js/'+file,'utf8'),ctx);
+  function slice(a,b){const start=rendererSource.indexOf(a),end=rendererSource.indexOf(b,start);assert.ok(start>=0&&end>start);return rendererSource.slice(start,end);}
+  vm.runInContext(slice('  function _canonicalStationId(', '  function _resolveStationLoose(')+
+    slice('  var LOOP_DIR_NAMES = {', '  // Keep direction (')+
+    slice('  function _trainLabelSignature(', '  // 将已创建的列车标签移动到') ,ctx);
+  function svgNode(tag){
+    return {tag,attrs:{},children:[],setAttribute(k,v){this.attrs[k]=String(v);},
+      appendChild(n){this.children.push(n);},getBBox(){return {x:0,y:0,width:40,height:11};}};
+  }
+  document.createElementNS=(_,tag)=>svgNode(tag);
+  ctx._trainDestText=id=>id;
+  ctx._findTrainUnit=layer=>layer.unit;
+  ctx._sixTrainDirectionLane=()=>null;
+  ctx._trainLabelY=(_pos,y)=>y+21;
+  const lines=ctx.getLinesData(), expected=all.Yokosuka.stations.concat(all.SobuRapid.stations.slice(1));
+  for(const host of ['Yokosuka','SobuRapid']){
+    const peer=host==='Yokosuka'?'SobuRapid':'Yokosuka';
+    const g=ctx.computeRouteGeometry(lines[host],host);
+    const pts=g.stationCoords;
+    assert.deepEqual(Array.from(pts).sort((a,b)=>a.y-b.y).map(p=>p.stationId),expected,host);
+    assert.equal(pts.filter(p=>p.stationId==='Tokyo').length,1);
+    assert.equal(g.fusionMap[peer].sourceIndices.length,all[peer].stations.length);
+    assert.ok(pts.every(p=>p.y>=0&&p.y<g.layoutHeight));
+    const maps=window.TrainTrackLayout;
+    function position(source,i,j,railDirection,dest,observed=false){
+      let p={trainId:'test/'+source+'/'+i+'/'+j,positionLineId:source,stationIndex:i,
+        stationId:all[source].stations[i],railDirection,destinationStation:dest};
+      if(source!==host)Object.assign(p,{fusionRole:'extension',fusionLineId:source});
+      if(observed)Object.assign(p,{positionSource:'realtime-api',sourceFromStation:'odpt.Station:JR-East.'+source+'.'+all[source].stations[i],
+          sourceToStation:'odpt.Station:JR-East.'+source+'.'+all[source].stations[j]});
+      else if(j!=null)Object.assign(p,{segmentToIndex:j,segmentProgress:0.5});
+      return p;
+    }
+    function locate(p,dir){
+      const label=ctx._trainMoveDir(p,host);
+      assert.equal(label,dir,'arrow '+p.trainId);
+      const unit=svgNode('g');
+      ctx.appendTrainLabels({unit},'svg',p.trainId,0,0,p,host,null);
+      const arrow=unit.children[0];
+      assert.equal(arrow.attrs['data-dir-sym'],dir,'rendered SVG arrow');
+      const path=arrow.children.find(n=>n.tag==='path').attrs.d;
+      const vertices=[...path.matchAll(/[ML] [-\d.]+ ([-\d.]+)/g)].map(m=>Number(m[1]));
+      assert.equal(Math.sign(vertices[1]-vertices[0]),dir==='down'?1:-1,'SVG triangle tip');
+      const loc=maps.resolveAll([p],pts,g,host,{getDisplayMoveDir:ctx._trainMoveDir,
+        fusionBaseIdx:ctx._fusionBaseIdx,laneGap:11})[0];
+      assert.ok(loc,'missing '+p.trainId);
+      assert.equal(pts[loc.idx].stationId,p.stationId,'station '+p.trainId);
+      assert.equal(loc.moveDir,dir,'track vs arrow '+p.trainId);
+      assert.equal(loc.lane,dir==='up'?-1:1,'lane '+p.trainId);
+      if(p.segmentToIndex!=null){
+        const target=all[p.positionLineId].stations[p.segmentToIndex];
+        assert.equal(pts[loc.nextIdx].stationId,target,'segment end '+p.trainId);
+        assert.ok(Math.abs(loc.y-(pts[loc.idx].y+pts[loc.nextIdx].y)/2)<0.001);
+      }
+      return loc;
+    }
+    for(const source of ['Yokosuka','SobuRapid']){
+      const size=all[source].stations.length,down=source==='Yokosuka'?'Inbound':'Outbound',
+        up=source==='Yokosuka'?'Outbound':'Inbound';
+      for(let i=0;i<size;i++){
+        // 站外目的地，如机场、君津和逗子，不依赖主线别名或车号推方向。
+        locate(position(source,i,null,down,'NaritaAirportTerminal1'),'down');
+        locate(position(source,i,null,up,'Kurihama'),'up');
+        if(i+1<size){
+          const p=position(source,i,i+1,up,'Kurihama');
+          locate(p,'down'); // 实际区段优先于矛盾的抽象方向/目的地。
+          locate(position(source,i,i+1,up,'Kurihama',true),'down');
+        }
+        if(i>0){
+          locate(position(source,i,i-1,down,'Chiba'),'up');
+          locate(position(source,i,i-1,down,'Chiba',true),'up');
+        }
+      }
+    }
+    const station=all[peer].stations.length>2?2:1;
+    const p1=position(peer,station,station+1,'Outbound','Chiba',true),
+          p2=position(peer,station,station-1,'Outbound','Chiba',true);
+    assert.notEqual(ctx._trainLabelSignature(p1,host),ctx._trainLabelSignature(p2,host),
+      '方向证据改变时原列车标签必须重建');
+  }
+});

@@ -213,6 +213,15 @@ test('停站车辆的支线官方核验凭证恢复或撤销均触发显示变�
   assert.match(page,/_tp\.nambuBranch2701PlanProof/);
   assert.match(page,/_tp\.stationId/);
 });
+test('ODPT from/to 改变时方向车道和箭头必须刷新',()=>{
+  const identity=fusion.match(/^  function _positionIdentity\(p\).*$/m)[0];
+  const classify=vm.runInNewContext(identity+'\n'+block(fusion,'classifyPositionChanges')+'\nclassifyPositionChanges');
+  const old={trainId:'JO-test',stationIndex:1,positionSource:'realtime-api',sourceFromStation:'Shin-Nihonbashi',sourceToStation:'Tokyo'};
+  const changed={...old,sourceToStation:'Bakurocho'};
+  assert.equal(classify([old],[changed]).position,true);
+  assert.equal(classify([changed],[{...changed}]).position,false);
+  assert.match(page,/_tp\.sourceFromStation[\s\S]*?_tp\.sourceToStation/);
+});
 test('图片网络失败在停站时也按当前 SVG 到期恢复；切页不重绘旧图',()=>{
   const failures={a:{at:1000},b:{at:4000}};
   const markers=[{tagName:'circle',id:'a'},{tagName:'circle',id:'b'},{tagName:'image',id:'c'}];

@@ -20640,7 +20640,13 @@
           "Yokosuka",
           "SobuRapid"
         ],
-        "operatorGroup": "JR_EAST"
+        "operatorGroup": "JR_EAST",
+        "displayRules": {
+          "directionAxis": {
+            "Inbound": 1,
+            "Outbound": -1
+          }
+        }
       },
       "serviceBoundaries": [
         {
@@ -31452,7 +31458,13 @@
           "Yokosuka",
           "SobuRapid"
         ],
-        "operatorGroup": "JR_EAST"
+        "operatorGroup": "JR_EAST",
+        "displayRules": {
+          "directionAxis": {
+            "Inbound": -1,
+            "Outbound": 1
+          }
+        }
       }
     },
     "TokyuDenEn": {

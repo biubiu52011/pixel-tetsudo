@@ -4163,40 +4163,42 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       var _bsReg = _ovKita.branchStation.regex;
       if (_bsReg && _bsReg.test(dn)) return _ovKita.branchStation.dir;
     }
-    // The source service may extend beyond the four visible Ueno--Shinagawa
-    // stations. Never compare a projected index to the wider source station list.
-    var _mapLine = window.UNIFIED_LINES && window.UNIFIED_LINES[lineId];
+    // 扩展段仍携带源线路的 stationIndex / segmentToIndex；
+    // 禁止拿总武快速的索引与横须贺站表直接比较。
+    var sourceLineId = (p.fusionRole === "extension" || p.fusionRole === "branch") && p.fusionLineId
+      ? p.fusionLineId : lineId;
+    var _mapLine = window.UNIFIED_LINES && window.UNIFIED_LINES[sourceLineId];
     var _mapStations = _mapLine && _mapLine.presentation && _mapLine.presentation.mapStations;
     if (!Array.isArray(_mapStations) || _mapStations.length < 2) _mapStations = null;
-    if (_mapStations) {
-      var _fromMap = p.stationIndex == null ? NaN : Number(p.stationIndex);
-      var _toMap = p.segmentToIndex == null ? NaN : Number(p.segmentToIndex);
-      if (isFinite(_fromMap) && isFinite(_toMap) && _fromMap >= 0 &&
-          _toMap >= 0 && _fromMap < _mapStations.length &&
-          _toMap < _mapStations.length && _fromMap !== _toMap)
-        return _toMap > _fromMap ? 'down' : 'up';
-    }
+    var _stsD = _mapStations || (_mapLine && _mapLine.stations) || [];
     if (/^(InnerLoop|Inner|OuterLoop|Outer)$/.test(dn)) return null;
-    // 统一性——不论方位词是抽象词(Inbound/Northbound…)还是站名，优先用「终点站在本线站表中的
-    // index」自动推方向：终点在当前站之后(站表 index 更大)=往站表后方开=down，否则 up。新线自动正确，
-    // 不再依赖手工 DIR_AXIS_MAP 收录。终点不在本线站表(直通他线终点/无终点)时不命中，回落下方原判定。
-    var _dnDest = String(p.destinationStation || '').split('.').pop();
-    if (_dnDest) {
-      var _curD = p.stationIndex != null ? Number(p.stationIndex) : NaN;
-      if (!isFinite(_curD) || _curD < 0) return null;
-      var _stsD = _mapStations || ((window.UNIFIED_LINES && window.UNIFIED_LINES[lineId]) ? (window.UNIFIED_LINES[lineId].stations || []) : []);
-      var _destN = _stationKey(_dnDest);
-      for (var _ddi = 0; _ddi < _stsD.length; _ddi++) {
-        if (_stationKey(_stsD[_ddi]) === _destN) {
-          return _ddi > _curD ? 'down' : (_ddi < _curD ? 'up' : null);
-        }
-      }
+    var _curD = p.stationIndex == null ? NaN : Number(p.stationIndex);
+    var _toMap = p.segmentToIndex == null ? NaN : Number(p.segmentToIndex);
+    function validIndex(i) { return Number.isInteger(i) && i>=0 && i<_stsD.length; }
+    // 已解析的真实/计划相邻区段优先，不能由目的地反推错误方向。
+    if (validIndex(_curD) && validIndex(_toMap) && _curD !== _toMap)
+      return _toMap > _curD ? "down" : "up";
+    function findStation(raw) {
+      var key = _stationKey(raw);
+      return key ? _stsD.findIndex(function(station){return _stationKey(station)===key;}) : -1;
     }
+    // ODPT 原始 from/to 只用于方向证据，不生成新的位置或进度。
+    var observedFrom = findStation(p.sourceFromStation), observedTo = findStation(p.sourceToStation);
+    if (p.positionSource === "realtime-api" && observedFrom===_curD && observedTo>=0 && observedTo!==observedFrom)
+      return observedTo>observedFrom?"down":"up";
+    // 上下行的运营含义不一定对应来源数组的增减。
+    var sourceOverride = _getLineOverride(sourceLineId);
+    var sourceAxis = sourceOverride && sourceOverride.dirAxis && sourceOverride.dirAxis[dn];
+    if (/^(Inbound|Outbound)$/.test(dn) && (sourceAxis===1 || sourceAxis===-1))
+      return sourceAxis>0?"down":"up";
+    var _destIndex = findStation(p.destinationStation);
+    if (_destIndex>=0 && validIndex(_curD) && _destIndex!==_curD)
+      return _destIndex>_curD?"down":"up";
     if (/^Inbound$/.test(dn)) return 'up';
     if (/^Outbound$/.test(dn)) return 'down';
     // 方位词用线路映射表判定（未建表线路返回 null → ▶ 兜底）
     if (/^(Northbound|Southbound|Eastbound|Westbound)$/.test(dn)) {
-      var _ovDirAxis = _getLineOverride(lineId);
+      var _ovDirAxis = _getLineOverride(sourceLineId);
       var axis = (_ovDirAxis && _ovDirAxis.dirAxis && _ovDirAxis.dirAxis[dn]);
       if (axis === undefined) return null;
       return axis > 0 ? 'down' : 'up';
@@ -4204,7 +4206,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
     if (!dn) return null;
     var cur = p.stationIndex != null ? Number(p.stationIndex) : NaN;
     if (!isFinite(cur) || cur < 0) return null;
-    var sts = _mapStations || ((window.UNIFIED_LINES && window.UNIFIED_LINES[lineId]) ? (window.UNIFIED_LINES[lineId].stations || []) : []);
+    var sts = _stsD;
     var normTail = _stationKey(dn);
     for (var _di = 0; _di < sts.length; _di++) {
       if (_stationKey(sts[_di]) === normTail) {
@@ -4280,7 +4282,8 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       window.currentLang || "ja",
       p && p.railDirection || "",
       p && p.destinationStation || "",
-      p && p.trainType || ""
+      p && p.trainType || "",
+      p && _trainMoveDir(p, lineId) || ""
     ].join("|");
   }
 

@@ -172,7 +172,7 @@ RouteSearch/RouteTimetable 仍为业务计算所有者，页面控件不复制�
 | `js/through-chip.js` / `ThroughChip` | 直通标签测量、布局、方向和 SVG 渲染 |
 | `js/trains-detail-loader.js` / `TrainsDetailLoader` | 验证并按顺序动态加载线路范围详情脚本 |
 | `js/train-position-estimator.js` | 详情加载后基于计划推定列车位置 |
-| `js/train-track-layout.js` / `TrainTrackLayout` | 具有方向通道与冲突车道的列车标记坐标 |
+| `js/train-track-layout.js` / `TrainTrackLayout` | 具有方向通道与冲突车道的列车标记坐标；消费 `fusionMap.sourceIndices`，以接续站唯一的几何索引解析源区段端点 |
 | `js/trains-render.js` / `TrainsRender` | SVG/DOM 图层、标记、详情和增量更新 |
 | `js/trains-page.js` | 页面生命周期、选择、事件和组装；请求身份及代次、活动详情释放 |
 
@@ -355,8 +355,16 @@ train-runs 内部模块（无独立服务、无生产授权）：`supabase/funct
 
 `data/timetables/train-number-png-ranges.js` 的 `matchMusashino2701LiveFleetReference` 拥有708u1/u2/d1/d2的559条定期及16条指定日期普通车记录（完整公开号码、日历、方向与实际停站范围）；`TrainVehicle.resolvePublishedPositionPlan` / `lookupMusashino2701LiveFleetIllustration` 仅在完整真实 ODPT 位置且无身份、车种、图库冲突时授权 E231-0 代表图，209-500 为共通运用候选。四语标题仍区分参考与实际车型/编组，不增加时刻推定或改写车次位置；旧京叶跨线索引继续服务既有推定及京叶线。Canonical 铁路数据拥有26站、25参考区间、双向换乘及西船桥/市川盐滨/南船桥接续；不把二俣新町、大宫联络线当成一般共站直通。静态路径搜索尚未建模独立京叶支线与大宫联络线，不属于此轮现有线路图修正。回归：`tests/train-number-png-runtime.test.cjs`、`tests/jr-route-topology-20261109.test.cjs`。
 
-### 南武线现行车队参考与换乘（2026-12-27）
+### 横须贺・总武快速线（2026-12-29）
 
 `matchJo2701FleetReference` 在同一车次规则所有者中保存2701 JO现行普通/快速、N'EX及しおさい的精确车次/日历/方向/实际区段（1244条含8条指定日期记录）。`lookupJo2701FleetIllustration`、`trains-render.js` 消费参考图和四语说明；只受理完整真实ODPT位置或已有可追溯SQL推定位置，JO extension保留源铁路；无独立事实源，不改变定位、时刻真实性或实际车辆身份。Canonical 数据保留东京唯一共站与两个独立线路，19/10站、18/9区间、双向换乘与受限直通进路；两个源文件生成产物及页面资源指纹同步。
+
+JO 方向与延伸投影：`trains-data.js` 按共享东京站和真实源站序生成 `fusionMap.sourceIndices`；
+`train-track-layout.js` 复用实际几何解析接续站、运行区间及方向通道，不改变来源索引。`trains-render.js`
+使用同一来源线路的区段端点、原始 ODPT from/to 和 canonical directionAxis，标签签名包含解析后的方向。
+`DataFusion` 和 `trains-page.js` 的变化契约同步包含 from/to。双入口站序、端点、相邻区段和箭头回归
+位于 `tests/trains-svg-visual-contract.test.cjs`。
+
+### 南武线现行车队参考与换乘（2026-12-27）
 
 `data/timetables/train-number-png-ranges.js` 的 `matchNambu2701LiveFleetReference` 拥有733条主线 F 普通/快速与160条支线 H 的现行日历/方向、实际停站区段；`js/train-vehicle.js` 的 `lookupNambu2701LiveFleetIllustration` 向有效真实 ODPT 位置授予主线 E233-8000 或支线 E127-0 代表图，`trains-render.js` 使用已有四语参考说明。不确认车型编组、不重放旧计划；支线仅在来源与既有分支投影字段相符时允许主线图显示。Canonical 数据拥有全部站序、参考区间及换乘；异名换乘需实际通过坐标距离守卫，新川崎修正后与鹿島田相距约0.29km；浜川崎站外步行，八丁畷共用改札，分倍河原联络改札，未更改实际收费规则。现有支线实时覆盖缺口仍标为信息不可用。`data/timetables/nambu-branch-official.js` 现行2701四表校验160条既有 SQL 班次的公开时刻及站序；`train-position-estimator.js` 仅给真实存在的计划区段附加 `nambuBranch2701PlanProof`；`matchNambu2701ScheduledFleetReference` 复验服务身份、停站及区段后显示 E127-0 计划参考图，不另造计划、车辆、实况或修改 SQL 修订状态。411H/613H 从小田栄始发。

@@ -646,7 +646,7 @@
     (after || []).forEach(function(a) {
       var b = previous[_positionIdentity(a)];
       if (!b) { result.position = result.display = result.metadata = true; return; }
-      ['stationIndex','segmentToIndex','segmentProgress','positionSource','estimated','railDirection','motionState'].forEach(function(k) {
+      ['stationIndex','segmentToIndex','segmentProgress','positionSource','estimated','railDirection','motionState','sourceFromStation','sourceToStation'].forEach(function(k) {
         if (a[k] !== b[k]) result.position = true;
       });
       // The PNG matcher also depends on source/calendar, published number,

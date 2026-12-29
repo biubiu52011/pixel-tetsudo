@@ -531,6 +531,7 @@
                 posHash += (_tp.runningChainId || _tp.trainId || ("t" + _pi)) + "@"
                   + (_tp.stationIndex || 0) + ">"
                   + (_tp.segmentToIndex == null ? "" : _tp.segmentToIndex) + ":"
+                  + (_tp.sourceFromStation || "") + ":" + (_tp.sourceToStation || "") + ":"
                   + (_tp.segmentProgress == null ? "" : Math.round(_tp.segmentProgress * (_tp.estimated === true ? 1000 : 100))) + ":"
                   + (_tp.positionSource || "") + ":"
                   + (_tp.motionState || "") + ":"

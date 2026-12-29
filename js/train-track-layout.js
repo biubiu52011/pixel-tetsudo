@@ -207,11 +207,20 @@
     // 会把无关列车全部折叠到第一站。
     if (!isFinite(rawIdx) || rawIdx < 0) return null;
     var idx = rawIdx;
+    var extension = position && position.fusionRole === "extension" &&
+      geometry && geometry.fusionMap && geometry.fusionMap[position.fusionLineId];
+    var extensionIndices = extension && extension.sourceIndices;
+    var fusedStraight = geometry && !geometry.isLoop && !geometry.isSixShapedLoop &&
+      geometry.fusionMap && Object.keys(geometry.fusionMap).length > 0 &&
+      !(position && position.fusionRole === "branch");
 
     if (position && position.fusionLineId && position.fusionRole === "branch" && branchGeom && branchGeom[position.fusionLineId]) {
       points = branchGeom[position.fusionLineId];
       if (idx >= points.length) return null;
-    } else if (position && position.fusionLineId && opts.fusionBaseIdx) {
+    } else if (extensionIndices) {
+      idx = extensionIndices[rawIdx];
+      if (!Number.isInteger(idx) || !points[idx]) return null;
+    } else if (position && position.fusionRole === "extension" && position.fusionLineId && opts.fusionBaseIdx) {
       var base = opts.fusionBaseIdx(lineId, position.fusionLineId);
       idx = base >= 0 ? base + idx : idx;
       if (idx < 0 || idx >= points.length) return null;
@@ -223,7 +232,10 @@
     if (toIdx != null && (!isFinite(toIdx) || toIdx < 0)) return null;
     if (toIdx != null && position && position.fusionLineId && position.fusionRole === "branch" && branchGeom && branchGeom[position.fusionLineId]) {
       if (toIdx >= points.length) return null;
-    } else if (toIdx != null && position && position.fusionLineId && opts.fusionBaseIdx) {
+    } else if (toIdx != null && extensionIndices) {
+      toIdx = extensionIndices[toIdx];
+      if (!Number.isInteger(toIdx) || !points[toIdx]) return null;
+    } else if (toIdx != null && position && position.fusionRole === "extension" && position.fusionLineId && opts.fusionBaseIdx) {
       var base2 = opts.fusionBaseIdx(lineId, position.fusionLineId);
       toIdx = base2 >= 0 ? base2 + toIdx : toIdx;
       if (toIdx < 0 || toIdx >= points.length) return null;
@@ -273,6 +285,18 @@
         // Inner/Outer on separate physical lanes.
         var _step = /^(InnerLoop|Inner)$/.test(_loopDirection) ? -1 : 1;
         toIdx = (idx + _step + points.length) % points.length;
+      } else if (toIdx==null && fusedStraight) {
+        // 延伸线节点可能附在数组尾部，但物理位置在主线上方。
+        // 在同一纵向轨道上寻找最近的相邻节点，仅用于方向/停站布局。
+        var sign = moveDir === "up" ? -1 : moveDir === "down" ? 1 : 0;
+        var closest = Infinity, origin = points[idx];
+        toIdx = idx;
+        if (sign) points.forEach(function(point, index) {
+          var delta = (point.y-origin.y)*sign;
+          if (Math.abs(point.x-origin.x)<0.001 && delta>0 && delta<closest) {
+            closest=delta; toIdx=index;
+          }
+        });
       } else if(toIdx==null) {
         toIdx = moveDir === "up" ? Math.max(0, idx - 1) : Math.min(points.length - 1, idx + 1);
       }
@@ -288,7 +312,7 @@
     var basePt = fork ? fork.point : (progress > 0 && toIdx !== idx ?
       interpolate(a, b, progress) : { x: a.x, y: a.y });
     var canonicalIdx = Math.min(Math.max(0, idx), Math.max(0, points.length - 2));
-    var t = fork ? fork.tangent : (toIdx === idx ? tangentAt(points, canonicalIdx, canonicalIdx + 1)
+    var t = fork ? fork.tangent : (toIdx === idx ? (fusedStraight ? {x:0,y:1} : tangentAt(points, canonicalIdx, canonicalIdx + 1))
       : tangentAt(points, idx, toIdx));
     return { point: basePt, idx: idx, nextIdx: toIdx, tangent: t, points: points };
   }
@@ -306,6 +330,12 @@
     var rd = String(position && position.railDirection || "").split(/[:.]/).pop();
     if (/^(InnerLoop|Inner)$/.test(rd)) return "up";
     if (/^(OuterLoop|Outer)$/.test(rd)) return "down";
+    if (geometry && !geometry.isLoop && !geometry.isSixShapedLoop &&
+        geometry.fusionMap && Object.keys(geometry.fusionMap).length &&
+        position && position.fusionRole !== "branch" && base && base.nextIdx !== base.idx) {
+      var dy = base.points[base.nextIdx].y - base.points[base.idx].y;
+      if (dy) return dy < 0 ? "up" : "down";
+    }
     if (base && base.nextIdx < base.idx) return "up";
     if (base && base.nextIdx > base.idx) return "down";
     return opts && opts.getDisplayMoveDir ? opts.getDisplayMoveDir(position, lineId) : null;
@@ -343,7 +373,10 @@
     // 进站区段已经反转切线；再次反转通道
     // 会把两个方向放到双线区段的同一侧。
     var laneTangent = base.tangent;
-    if (!(geometry && (geometry.isLoop || geometry.isSixShapedLoop)) && base.nextIdx < base.idx) {
+    var fusedStraight = geometry && geometry.fusionMap && Object.keys(geometry.fusionMap).length &&
+      !(position && position.fusionRole === "branch") && !geometry.isLoop && !geometry.isSixShapedLoop;
+    if (!(geometry && (geometry.isLoop || geometry.isSixShapedLoop)) &&
+        (fusedStraight ? base.tangent.y < 0 : base.nextIdx < base.idx)) {
       laneTangent = { x: -base.tangent.x, y: -base.tangent.y };
     }
     var normal = normalFromTangent(laneTangent);
@@ -380,7 +413,11 @@
       // 停在终点的列车保持在车站的轨道一侧，
       // 绝不放到线路端点之外的空白画布中。
       if (!(geometry && geometry.isSixShapedLoop) && base.points.length > 1 && base.idx === base.nextIdx) {
-        if (base.idx === base.points.length - 1) dirSign = -1;
+        if (fusedStraight) {
+          var ys = base.points.map(function(point){return point.y;});
+          if (stationPt.y === Math.max.apply(null,ys)) dirSign = -1;
+          else if (stationPt.y === Math.min.apply(null,ys)) dirSign = 1;
+        } else if (base.idx === base.points.length - 1) dirSign = -1;
         else if (base.idx === 0) dirSign = 1;
       }
       px += base.tangent.x * clearDist * dirSign;
