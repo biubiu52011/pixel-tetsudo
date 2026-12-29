@@ -536,3 +536,40 @@ test('南武线主线和支线站序、区间参考时间及双向换乘',()=>{
  assert.ok(Math.abs(data.stations['Shin-Kawasaki'].lng-data.stations.Kashimada.lng)<0.005);
 
 });
+
+test('JO合并视图：28站站序、当前站间参考分钟、异名步行及官方直通边界',()=>{
+ const d=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8')),l=d.lines;
+ const y='Yokosuka',s='SobuRapid';
+ assert.deepEqual(l[y].stations,'Kurihama Kinugasa Yokosuka Taura Higashi-Zushi Zushi Kamakura Kita-Kamakura Ofuna Totsuka Higashi-Totsuka Hodogaya Yokohama Shin-Kawasaki Musashi-Kosugi Nishi-Oi Shinagawa Shimbashi Tokyo'.split(' '));
+ assert.deepEqual(l[s].stations,'Tokyo Shin-Nihonbashi Bakurocho Kinshicho Shin-Koiwa Ichikawa Funabashi Tsudanuma Inage Chiba'.split(' '));
+ for(const [id,minutes] of [[y,80],[s,39]]){
+  assert.equal(l[id].durations.length,l[id].stations.length-1);
+  assert.equal(l[id].durations.reduce((a,b)=>a+b,0),minutes);
+  assert.equal(l[id].durationTotalMin,minutes);
+  l[id].stations.forEach((st,i)=>{assert.ok(d.stationLines[st].includes(id));assert.equal(d.lineStationOrder[id][st],i);});
+ }
+ for(const [a,st,b,to,kind] of [
+  [y,'Kurihama','KeikyuKurihama','Keikyu-Kurihama','out'],
+  [y,'Zushi','KeikyuZushi','Zushi-Hayama','out'],
+  [y,'Nishi-Oi','ShonanShinjuku','Nishi-Oi','in'],
+  [y,'Shinagawa','Keikyu','Shinagawa','in'],
+  [y,'Tokyo','Keiyo','Tokyo','in'],
+  [s,'Bakurocho','Shinjuku','Bakuro-Yokoyama','in'],
+  [s,'Funabashi','Keisei','Keisei-Funabashi','out'],
+  [s,'Chiba','KeiseiChiba','Keisei-Chiba','out'],
+  [s,'Chiba','ChibaMonorail1','Chiba','out'],[s,'Chiba','ChibaMonorail2','Chiba','out']
+ ]){
+  for(const [x,from,z,dest] of [[a,st,b,to],[b,to,a,st]]){
+   assert.ok(l[x].transferStations.some(t=>t.station===from&&t.lineId===z&&(t.toStation||from)===dest&&t.type===kind),[x,from,z,dest].join(' '));
+  }
+  if(st!==to)assert.ok(Math.hypot((d.stations[st].lat-d.stations[to].lat)*111,(d.stations[st].lng-d.stations[to].lng)*91)<0.8,st+' '+to);
+ }
+ for(const [a,b,st,nextA,nextB] of [[s,'SobuMain','Chiba','Inage','Higashi-Chiba'],[s,'Sotobo','Chiba','Inage','Hon-Chiba'],['SobuMain','Narita','Sakura','Monoi','Shisui'],['Narita','NaritaAirportBranch','Narita','Shisui','Airport-Terminal-2']]){
+  for(const [x,z,next] of [[a,b,nextA],[b,a,nextB]]){
+   const t=l[x].serviceBoundaries.find(t=>t.lineId===z);
+   assert.deepEqual(t.handoverStations,[st]);assert.deepEqual(t.approachStations[st],[next]);
+   assert.equal(t.serviceScope,'timetable_verified_trains_only');
+  }
+ }
+ assert.equal(l[s].serviceBoundaries.some(t=>t.lineId==='Narita'&&t.handoverStations.includes('Chiba')),false);
+});

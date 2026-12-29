@@ -4975,3 +4975,56 @@ test('南武支线2701 SQL 公开时刻逐站核验、运行间隔、短区间�
   now=Date.parse(date+'T19:37:00+09:00');assert.equal(estimate().length,0);
  }finally{ctx.Date=realDate;}
 });
+
+test('JO 2701 全车队公开区段、日历与真实来源：仅授权参考图',()=>{
+ const api=root.TrainNumberPngRanges, names={E235:'E235系1000番台',E259:'E259系',E257:'E257系500番台'};
+ const make=(line,no,station,dir,cal,date,extra={})=>live({
+  positionLineId:line,displayLineId:line,sourceRailway:'odpt.Railway:JR-East.'+line,
+  trainId:'odpt.Train:JR-East.'+line+'.'+no,trainNumber:no,stationId:station,
+  calendarType:cal,serviceDate:date,railDirection:'odpt.RailDirection:'+dir,
+  trainType:'odpt.TrainType:JR-East.'+(no.endsWith('M')?'LimitedExpress':no.endsWith('F')?'Rapid':'Local'),...extra});
+ const match=p=>api.matchJo2701FleetReference(p);
+ assert.equal(Object.values(api.jo2701FleetNumbers).flat().length,1244);
+ for(const [key,rows] of Object.entries(api.jo2701FleetNumbers)){
+  const [line,cal,dir]=key.split('_');
+  for(const row of rows){
+   const [no,min,max,model,dates]=row.split(':');
+   assert.ok(Number(min)<=Number(max),row);
+   const day=dates?dates.split('/')[0]:cal==='weekday'?'2026-12-29':'2026-12-27';
+   const p=make(line,no,api.jo2701Stations[min],dir,cal,day);
+   const r=match(p);
+   assert.equal(r?.illustrationModel,names[model],key+' '+row);
+   assert.equal(r.authorizesPNG,false);assert.equal(r.actualVehicleConfirmed,false);
+   assert.equal(r.formationId,null);assert.equal(r.model,null);
+   const m=marker(p,line);
+   assert.equal(m.kind,'vehicle',key+' '+row);
+   assert.equal(m.iconSrc,r.illustrationPng,key+' '+row);
+   assert.equal(m.illustrative,true);assert.equal(m.planned,true);
+   assert.equal(p.estimated,false);
+   if(dates)assert.equal(match({...p,serviceDate:'2027-01-04'}),null,row);
+  }
+ }
+ const p=make('Yokosuka','2118S','Kurihama','Inbound','weekday','2026-12-29');
+ for(const extra of [
+  {serviceDate:'2026-12-20'},{serviceDate:'2027-03-13'},{serviceDate:'2027-02-30'},
+  {calendarType:'invalid'},{railDirection:'Outbound'},{stationId:'Chiba'},
+  {displayLineId:'SobuRapid'},{sourceRailway:'odpt.Railway:JR-East.SobuRapid'},
+  {trainId:'odpt.Train:JR-East.Yokosuka.2119S'},{trainOperator:'JR-West'},
+  {trainType:'odpt.TrainType:JR-East.LimitedExpress'},{trainNumber:'999S'},
+  {trainNumberKind:'operation_fallback'},{vehicleFormationConflict:true},
+  {realtimeVehicleType:'E217系'},{plannedVehicleCandidates:['E217系']},
+  {handoverEvidenceOnly:true},{realtimePositionRecordPresent:false}
+ ])assert.equal(match({...p,...extra}),null,JSON.stringify(extra));
+ const f=make('SobuRapid','4011M','Chiba','Outbound','weekday','2026-12-29');
+ const combined={...f,fusionRole:'extension',fusionLineId:'SobuRapid',displayLineId:'Yokosuka'};
+ assert.equal(marker(combined,'Yokosuka').iconSrc,'../images/列车/JR東日本/JR東日本_E257系_500番台.png');
+ assert.equal(match({...combined,fusionLineId:'Yokosuka'}),null);
+ const est={...p,estimated:true,positionSource:'supabase-train-run',trainId:'Yokosuka_2118S',
+  stationId:undefined,stationIndex:0,canonicalTimetableId:123,
+  timetableIdentity:'canonical-sql-trip:2026-12-29:123',timetableDateVerified:false};
+ assert.equal(match(est)?.status,'UNCONFIRMED_SCHEDULED_FLEET_REFERENCE');
+ assert.equal(marker(est,'Yokosuka').iconSrc,'../images/列车/JR東日本/JR東日本_E235系_1000番台.png');
+ assert.equal(match({...est,timetableIdentity:'canonical-sql-trip:2026-12-29:124'}),null);
+ assert.equal(match({...est,stationIndex:40}),null);
+ assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');
+});

@@ -6204,6 +6204,22 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
         ?"ome-itsukaichi-live-fleet-reference-not-actual":"ome-itsukaichi-scheduled-fleet-reference-not-actual"} : null;
   }
 
+  // JO现行定期车次的线路参考图，保留真实车型和编组未确认。
+  function lookupJo2701FleetIllustration(p) {
+    var ranges=window.TrainNumberPngRanges;
+    var ref=ranges && typeof ranges.matchJo2701FleetReference==="function"
+      ? ranges.matchJo2701FleetReference(p) : null;
+    if (!ref || ref.referenceOnly!==true || ref.authorizesIllustration!==true ||
+        ref.authorizesPNG!==false || ref.actualVehicleConfirmed!==false ||
+        ref.model!==null || ref.formationId!==null) return null;
+    var png=normalizeGalleryPngPath(ref.illustrationPng);
+    return png ? {kind:"vehicle",iconSrc:png,planned:true,illustrative:true,
+      representativeOnly:true,referenceOnly:true,actualVehicleConfirmed:false,
+      illustrationModel:ref.illustrationModel,
+      illustrationRole:ref.status==="UNCONFIRMED_LIVE_FLEET_REFERENCE"
+        ?"jo-2701-live-fleet-reference-not-actual":"jo-2701-scheduled-fleet-reference-not-actual"} : null;
+  }
+
   // 横滨线现行公开车次仅授权参考图，不确认实际车型或编组。
   function lookupYokohamaFleetIllustration(p) {
     var ranges=window.TrainNumberPngRanges;
@@ -7478,6 +7494,8 @@ function resolveTimetableRun(run, tt, lineId, line, serviceDateOverride) {
       lookupOmeItsukaichiFleetIllustration(p) : null;
     if (omeItsukaichiIllustration) return artworkFailed === true
       ? {kind:"unresolved",iconSrc:""} : omeItsukaichiIllustration;
+    var joIllustration = !identityConfirmed ? lookupJo2701FleetIllustration(p) : null;
+    if(joIllustration)return artworkFailed===true?{kind:"unresolved",iconSrc:""}:joIllustration;
     var yokohamaIllustration = !identityConfirmed ?
       lookupYokohamaFleetIllustration(p) : null;
     if (yokohamaIllustration) return artworkFailed === true

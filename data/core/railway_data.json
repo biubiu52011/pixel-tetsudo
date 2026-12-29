@@ -765,8 +765,8 @@
       "lng": 139.6378
     },
     "Kurihama": {
-      "lat": 35.2556,
-      "lng": 139.6339
+      "lat": 35.2332333,
+      "lng": 139.7009056
     },
     "Kasminato": {
       "lat": 35.2456,
@@ -957,8 +957,8 @@
       "lng": 139.4231
     },
     "Zushi": {
-      "lat": 35.3089,
-      "lng": 139.5517
+      "lat": 35.2974694,
+      "lng": 139.5784222
     },
     "Kita-Zushi": {
       "lat": 35.3189,
@@ -20186,7 +20186,7 @@
       "region": "Kanagawa Area",
       "type": "straight",
       "image": "../images/鉄道/JR東日本/総武線快速横須賀線.png",
-      "durationTotalMin": 70,
+      "durationTotalMin": 80,
       "branchOf": null,
       "stations": [
         "Kurihama",
@@ -20210,25 +20210,24 @@
         "Tokyo"
       ],
       "durations": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
+        6,
+        5,
+        3,
+        4,
+        3,
+        5,
+        3,
+        4,
+        5,
+        4,
+        5,
+        3,
+        9,
+        3,
+        5,
+        5,
+        5,
+        3
       ],
       "throughServices": [
         "ShonanShinjuku",
@@ -20377,8 +20376,9 @@
         {
           "station": "Shinagawa",
           "lineId": "Keikyu",
-          "type": "out",
-          "note": "京急品川，徒歩約3分"
+          "type": "in",
+          "note": "連絡改札",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK01.html"
         },
         {
           "station": "Shinagawa",
@@ -20461,8 +20461,9 @@
         {
           "station": "Tokyo",
           "lineId": "Keiyo",
-          "type": "out",
-          "note": "地下深層，徒歩約10分"
+          "type": "in",
+          "note": "駅構内連絡通路，徒歩約10分",
+          "walkMinutes": 10
         },
         {
           "station": "Tokyo",
@@ -20534,6 +20535,94 @@
           "toStation": "Kashimada",
           "evidenceUrl": "https://transit.yahoo.co.jp/search/result/鹿島田-新川崎",
           "walkMinutes": 7
+        },
+        {
+          "station": "Kurihama",
+          "lineId": "KeikyuKurihama",
+          "type": "out",
+          "note": "駅外徒歩乗換",
+          "toStation": "Keikyu-Kurihama",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK67.html"
+        },
+        {
+          "station": "Zushi",
+          "lineId": "KeikyuZushi",
+          "type": "out",
+          "note": "駅外徒歩乗換",
+          "toStation": "Zushi-Hayama",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK53.html"
+        },
+        {
+          "station": "Hodogaya",
+          "lineId": "ShonanShinjuku",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Higashi-Totsuka",
+          "lineId": "ShonanShinjuku",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Shin-Kawasaki",
+          "lineId": "ShonanShinjuku",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Nishi-Oi",
+          "lineId": "ShonanShinjuku",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Ofuna",
+          "lineId": "ShonanMonorail",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Shinagawa",
+          "lineId": "TokaidoShinkansen",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "TohokuShinkansen",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "TokaidoShinkansen",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "JoetsuShinkansen",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "HokurikuShinkansen",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "YamagataShinkansen",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "AkitaShinkansen",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "横须贺线",
@@ -22048,7 +22137,8 @@
           "station": "Tokyo",
           "lineId": "Yokosuka",
           "type": "in",
-          "note": ""
+          "note": "駅構内連絡通路，徒歩約10分",
+          "walkMinutes": 10
         },
         {
           "station": "Tokyo",
@@ -22087,7 +22177,8 @@
           "station": "Tokyo",
           "lineId": "SobuRapid",
           "type": "in",
-          "note": ""
+          "note": "駅構内連絡通路，徒歩約10分",
+          "walkMinutes": 10
         },
         {
           "station": "Tokyo",
@@ -23088,6 +23179,12 @@
           "toStation": "Kashimada",
           "evidenceUrl": "https://transit.yahoo.co.jp/search/result/鹿島田-新川崎",
           "walkMinutes": 7
+        },
+        {
+          "station": "Nishi-Oi",
+          "lineId": "Yokosuka",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "湘南新宿线",
@@ -27188,7 +27285,8 @@
           "station": "Bakuro-Yokoyama",
           "lineId": "SobuRapid",
           "toStation": "Bakurocho",
-          "note": "Bakurocho"
+          "note": "Bakurocho",
+          "type": "in"
         },
         {
           "station": "Bakuro-Yokoyama",
@@ -30171,7 +30269,8 @@
           "station": "Keisei-Funabashi",
           "lineId": "SobuRapid",
           "toStation": "Funabashi",
-          "note": "Funabashi"
+          "note": "Funabashi",
+          "type": "out"
         },
         {
           "station": "Keisei-Narita",
@@ -31013,7 +31112,7 @@
       "region": "Chiba Area",
       "type": "straight",
       "image": "../images/鉄道/JR東日本/総武線快速横須賀線.png",
-      "durationTotalMin": 40,
+      "durationTotalMin": 39,
       "branchOf": null,
       "stations": [
         "Tokyo",
@@ -31030,18 +31129,19 @@
       "durations": [
         2,
         2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
+        4,
+        5,
+        5,
+        6,
+        4,
+        7,
+        4
       ],
       "throughServices": [
         "Yokosuka",
-        "Uchibo"
+        "Uchibo",
+        "SobuMain",
+        "Sotobo"
       ],
       "transferStations": [
         {
@@ -31071,8 +31171,9 @@
         {
           "station": "Tokyo",
           "lineId": "Keiyo",
-          "type": "out",
-          "note": "地下深層，徒歩約10分"
+          "type": "in",
+          "note": "駅構内連絡通路，徒歩約10分",
+          "walkMinutes": 10
         },
         {
           "station": "Tokyo",
@@ -31180,13 +31281,15 @@
           "station": "Bakurocho",
           "lineId": "Shinjuku",
           "toStation": "Bakuro-Yokoyama",
-          "note": "Bakuro-Yokoyama"
+          "note": "Bakuro-Yokoyama",
+          "type": "in"
         },
         {
           "station": "Funabashi",
           "lineId": "Keisei",
           "toStation": "Keisei-Funabashi",
-          "note": "Keisei-Funabashi"
+          "note": "Keisei-Funabashi",
+          "type": "out"
         },
         {
           "station": "Bakurocho",
@@ -31215,6 +31318,70 @@
           "toStation": "Shin-Tsudanuma",
           "type": "out",
           "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "TohokuShinkansen",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "TokaidoShinkansen",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "JoetsuShinkansen",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "HokurikuShinkansen",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "YamagataShinkansen",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "AkitaShinkansen",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Chiba",
+          "lineId": "Uchibo",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Chiba",
+          "lineId": "KeiseiChiba",
+          "type": "out",
+          "note": "改札外連絡",
+          "toStation": "Keisei-Chiba",
+          "evidenceUrl": "https://media.jreast.co.jp/articles/2337"
+        },
+        {
+          "station": "Chiba",
+          "lineId": "ChibaMonorail1",
+          "type": "out",
+          "note": "改札外・屋内連絡通路",
+          "evidenceUrl": "https://media.jreast.co.jp/articles/2349"
+        },
+        {
+          "station": "Chiba",
+          "lineId": "ChibaMonorail2",
+          "type": "out",
+          "note": "改札外・屋内連絡通路",
+          "evidenceUrl": "https://media.jreast.co.jp/articles/2349"
         }
       ],
       "nameZh": "总武快速线",
@@ -31237,6 +31404,38 @@
           ],
           "evidence": {
             "source": "JR East timetable: Sobu Rapid trains continue directly onto Uchibo Line at Chiba",
+            "confidence": "HIGH"
+          }
+        },
+        {
+          "lineId": "SobuMain",
+          "handoverStations": [
+            "Chiba"
+          ],
+          "approachStations": {
+            "Chiba": [
+              "Inage"
+            ]
+          },
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://timetables.jreast.co.jp/2701/train/110/113731.html",
+            "confidence": "HIGH"
+          }
+        },
+        {
+          "lineId": "Sotobo",
+          "handoverStations": [
+            "Chiba"
+          ],
+          "approachStations": {
+            "Chiba": [
+              "Inage"
+            ]
+          },
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://timetables.jreast.co.jp/2701/train/110/114111.html",
             "confidence": "HIGH"
           }
         }
@@ -31578,7 +31777,8 @@
           "station": "Shinagawa",
           "lineId": "Yokosuka",
           "type": "in",
-          "note": ""
+          "note": "連絡改札",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK01.html"
         },
         {
           "station": "Shinagawa",
@@ -35825,6 +36025,14 @@
           "lineId": "Keikyu",
           "type": "in",
           "note": ""
+        },
+        {
+          "station": "Keikyu-Kurihama",
+          "lineId": "Yokosuka",
+          "type": "out",
+          "note": "駅外徒歩乗換",
+          "toStation": "Kurihama",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK67.html"
         }
       ],
       "nameZh": "久里滨线",
@@ -35894,6 +36102,14 @@
           "lineId": "KanazawaSeaside",
           "type": "out",
           "note": "シーサイドライン・別改札乗換"
+        },
+        {
+          "station": "Zushi-Hayama",
+          "lineId": "Yokosuka",
+          "type": "out",
+          "note": "駅外徒歩乗換",
+          "toStation": "Zushi",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK53.html"
         }
       ],
       "nameZh": "逗子线",
@@ -37566,7 +37782,10 @@
         4,
         4
       ],
-      "throughServices": [],
+      "throughServices": [
+        "SobuMain",
+        "NaritaAirportBranch"
+      ],
       "transferStations": [
         {
           "station": "Sakura",
@@ -37625,7 +37844,40 @@
         ],
         "operatorGroup": "JR_EAST"
       },
-      "serviceBoundaries": []
+      "serviceBoundaries": [
+        {
+          "lineId": "SobuMain",
+          "handoverStations": [
+            "Sakura"
+          ],
+          "approachStations": {
+            "Sakura": [
+              "Shisui"
+            ]
+          },
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://timetables.jreast.co.jp/2701/train/160/163341.html",
+            "confidence": "HIGH"
+          }
+        },
+        {
+          "lineId": "NaritaAirportBranch",
+          "handoverStations": [
+            "Narita"
+          ],
+          "approachStations": {
+            "Narita": [
+              "Shisui"
+            ]
+          },
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://timetables.jreast.co.jp/2701/train/160/163341.html",
+            "confidence": "HIGH"
+          }
+        }
+      ]
     },
     "Nikkoku": {
       "name": "鬼怒川线",
@@ -40409,7 +40661,8 @@
       "durations": [],
       "throughServices": [
         "Keiyo",
-        "Togane"
+        "Togane",
+        "SobuRapid"
       ],
       "transferStations": [
         {
@@ -40495,6 +40748,22 @@
           ],
           "evidence": {
             "source": "https://timetables.jreast.co.jp/2610/timetable-v/216u1p.html",
+            "confidence": "HIGH"
+          }
+        },
+        {
+          "lineId": "SobuRapid",
+          "handoverStations": [
+            "Chiba"
+          ],
+          "approachStations": {
+            "Chiba": [
+              "Hon-Chiba"
+            ]
+          },
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://timetables.jreast.co.jp/2701/train/110/114111.html",
             "confidence": "HIGH"
           }
         }
@@ -44384,6 +44653,14 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.keisei.co.jp/keisei/tetudou/accessj/keisei-chiba.php"
+        },
+        {
+          "station": "Keisei-Chiba",
+          "lineId": "SobuRapid",
+          "type": "out",
+          "note": "改札外連絡",
+          "toStation": "Chiba",
+          "evidenceUrl": "https://media.jreast.co.jp/articles/2337"
         }
       ],
       "nameZh": "千叶线",
@@ -45031,8 +45308,44 @@
         ],
         "operatorGroup": "JR_EAST"
       },
-      "throughServices": [],
-      "serviceBoundaries": [],
+      "throughServices": [
+        "SobuRapid",
+        "Narita"
+      ],
+      "serviceBoundaries": [
+        {
+          "lineId": "SobuRapid",
+          "handoverStations": [
+            "Chiba"
+          ],
+          "approachStations": {
+            "Chiba": [
+              "Higashi-Chiba"
+            ]
+          },
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://timetables.jreast.co.jp/2701/train/110/113731.html",
+            "confidence": "HIGH"
+          }
+        },
+        {
+          "lineId": "Narita",
+          "handoverStations": [
+            "Sakura"
+          ],
+          "approachStations": {
+            "Sakura": [
+              "Monoi"
+            ]
+          },
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://timetables.jreast.co.jp/2701/train/160/163341.html",
+            "confidence": "HIGH"
+          }
+        }
+      ],
       "image": "../images/鉄道/JR東日本/総武線快速横須賀線.png"
     },
     "ChuoMain": {
@@ -46756,7 +47069,9 @@
         "Airport-Terminal-2",
         "Narita-Airport"
       ],
-      "throughServices": [],
+      "throughServices": [
+        "Narita"
+      ],
       "transferStations": [
         {
           "station": "Narita",
@@ -46797,7 +47112,24 @@
           "walkingEvidenceUrl": "https://narita-work.life/wp-content/themes/narita-work/areaPage/airport-life/NAA_AIRPORTLIFE_1P_1223.pdf"
         }
       ],
-      "serviceBoundaries": []
+      "serviceBoundaries": [
+        {
+          "lineId": "Narita",
+          "handoverStations": [
+            "Narita"
+          ],
+          "approachStations": {
+            "Narita": [
+              "Airport-Terminal-2"
+            ]
+          },
+          "serviceScope": "timetable_verified_trains_only",
+          "evidence": {
+            "source": "https://timetables.jreast.co.jp/2701/train/160/163341.html",
+            "confidence": "HIGH"
+          }
+        }
+      ]
     },
     "NambuBranch": {
       "name": "NambuBranch",
@@ -47252,8 +47584,9 @@
         {
           "station": "Chiba",
           "lineId": "SobuRapid",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "改札外・屋内連絡通路",
+          "evidenceUrl": "https://media.jreast.co.jp/articles/2349"
         },
         {
           "station": "Chiba",
@@ -47351,8 +47684,9 @@
         {
           "station": "Chiba",
           "lineId": "SobuRapid",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "改札外・屋内連絡通路",
+          "evidenceUrl": "https://media.jreast.co.jp/articles/2349"
         },
         {
           "station": "Chiba",
@@ -48230,6 +48564,18 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "Yokosuka",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "SobuRapid",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "上越新干线",
@@ -48396,6 +48742,18 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "Yokosuka",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "SobuRapid",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "北陆新干线",
@@ -48602,6 +48960,18 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "Yokosuka",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "SobuRapid",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "山形新干线",
@@ -48740,6 +49110,18 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.jreast.co.jp/estation/stations/1039.html"
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "Yokosuka",
+          "type": "in",
+          "note": ""
+        },
+        {
+          "station": "Tokyo",
+          "lineId": "SobuRapid",
+          "type": "in",
+          "note": ""
         }
       ],
       "nameZh": "秋田新干线",
