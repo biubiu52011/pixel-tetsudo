@@ -4984,7 +4984,7 @@ test('JO 2701 全车队公开区段、日历与真实来源：仅授权参考图
   calendarType:cal,serviceDate:date,railDirection:'odpt.RailDirection:'+dir,
   trainType:'odpt.TrainType:JR-East.'+(no.endsWith('M')?'LimitedExpress':no.endsWith('F')?'Rapid':'Local'),...extra});
  const match=p=>api.matchJo2701FleetReference(p);
- assert.equal(Object.values(api.jo2701FleetNumbers).flat().length,1244);
+ assert.equal(Object.values(api.jo2701FleetNumbers).flat().length,1408);
  for(const [key,rows] of Object.entries(api.jo2701FleetNumbers)){
   const [line,cal,dir]=key.split('_');
   for(const row of rows){
@@ -5027,4 +5027,60 @@ test('JO 2701 全车队公开区段、日历与真实来源：仅授权参考图
  assert.equal(match({...est,timetableIdentity:'canonical-sql-trip:2026-12-29:124'}),null);
  assert.equal(match({...est,stationIndex:40}),null);
  assert.equal(root.TrainVehicle.selectMarkerArtwork(p,true).kind,'unresolved');
+});
+
+test('JO 2701 成田特快新宿编组：共用时刻但独立车次的精确区段与PNG',()=>{
+ const api=root.TrainNumberPngRanges;
+ // JR 2701 023u1/u2、023d1/d2公布的全部新宿编组号；不存在2211M与2242M。
+ const up='2202M 2204M 2206M 2208M 2210M 2212M 2214M 2216M 2218M 2220M 2222M 2224M 2226M 2228M 2230M 2232M 2234M 2236M 2238M 2240M 2244M 2246M 2248M 2250M 2252M 2254M'.split(' ');
+ const down='2201M 2203M 2205M 2207M 2209M 2213M 2215M 2217M 2219M 2221M 2223M 2225M 2227M 2229M 2231M 2233M 2235M 2237M 2239M 2241M 2243M 2245M 2247M 2249M 2251M 2253M'.split(' ');
+ const png='../images/列车/JR東日本/JR東日本_E259系.png';
+ const make=(line,no,station,dir,cal,date,extra={})=>live({
+  positionLineId:line,displayLineId:line,sourceRailway:'odpt.Railway:JR-East.'+line,
+  trainId:'odpt.Train:JR-East.'+line+'.'+no,trainNumber:no,stationId:station,
+  calendarType:cal,serviceDate:date,railDirection:'odpt.RailDirection:'+dir,
+  trainType:'odpt.TrainType:JR-East.LimitedExpress',...extra
+ });
+ for(const [cal,date] of [['weekday','2026-12-29'],['holiday','2026-12-27']]){
+  for(const [line,dir,nums,first,last] of [
+   ['SobuRapid','Inbound',up,18,27],['SobuRapid','Outbound',down,18,27],
+   ['Yokosuka','Outbound',up,16,18],['Yokosuka','Inbound',down,16,18]
+  ]){
+   const key=line+'_'+cal+'_'+dir;
+   assert.deepEqual(Array.from(api.jo2701FleetNumbers[key].filter(r=>/^22[0-9]{2}M:/.test(r))),
+     nums.map(n=>n+':'+first+':'+last+':E259:'),key);
+   for(const no of nums){
+    for(let i=first;i<=last;i++){
+     const p=make(line,no,api.jo2701Stations[i],dir,cal,date);
+     const reference=api.matchJo2701FleetReference(p);
+     assert.equal(reference?.illustrationPng,png,key+' '+no+' '+i);
+     assert.equal(reference.actualVehicleConfirmed,false);
+     assert.equal(reference.formationId,null);
+     assert.equal(marker(p,line).iconSrc,png);
+    }
+    const wrong=make(line,no,line==='Yokosuka'?'Nishi-Oi':'Shimbashi',dir,cal,date);
+    assert.equal(api.matchJo2701FleetReference(wrong),null);
+   }
+  }
+ }
+ // 2026-12-29 21:47 JST 回读东京附近2252M，合并图保留总武快速的来源车号和方向。
+ const p=make('SobuRapid','2252M','Tokyo','Inbound','weekday','2026-12-29',{
+  displayLineId:'Yokosuka',fusionRole:'extension',fusionLineId:'SobuRapid'
+ });
+ const m=marker(p,'Yokosuka');
+ assert.equal(m.kind,'vehicle');assert.equal(m.iconSrc,png);
+ assert.equal(m.illustrative,true);assert.equal(m.planned,true);
+ assert.equal(p.estimated,false);
+ for(const extra of [
+  {trainNumber:'2242M',trainId:'odpt.Train:JR-East.SobuRapid.2242M'},
+  {railDirection:'odpt.RailDirection:Outbound'},
+  {serviceDate:'2027-03-13'},{serviceDate:'2026-12-20'},
+  {sourceRailway:'odpt.Railway:JR-East.Yokosuka'},
+  {trainType:'odpt.TrainType:JR-East.Rapid'},
+  {vehicleFormationConflict:true},{realtimePositionRecordPresent:false}
+ ])assert.equal(api.matchJo2701FleetReference({...p,...extra}),null);
+ const after=make('Yokosuka','2252M','Shinagawa','Outbound','weekday','2026-12-29');
+ assert.equal(marker(after,'Yokosuka').iconSrc,png);
+ for(const stationId of ['Nishi-Oi','Musashi-Kosugi','Yokohama','Ofuna'])
+  assert.equal(api.matchJo2701FleetReference({...after,stationId}),null);
 });

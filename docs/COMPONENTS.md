@@ -357,7 +357,7 @@ train-runs 内部模块（无独立服务、无生产授权）：`supabase/funct
 
 ### 横须贺・总武快速线（2026-12-29）
 
-`matchJo2701FleetReference` 在同一车次规则所有者中保存2701 JO现行普通/快速、N'EX及しおさい的精确车次/日历/方向/实际区段（1244条含8条指定日期记录）。`lookupJo2701FleetIllustration`、`trains-render.js` 消费参考图和四语说明；只受理完整真实ODPT位置或已有可追溯SQL推定位置，JO extension保留源铁路；无独立事实源，不改变定位、时刻真实性或实际车辆身份。Canonical 数据保留东京唯一共站与两个独立线路，19/10站、18/9区间、双向换乘与受限直通进路；两个源文件生成产物及页面资源指纹同步。
+`matchJo2701FleetReference` 在同一车次规则所有者中保存2701 JO现行普通/快速、N'EX及しおさい的精确车次/日历/方向/实际区段（1408条含8条指定日期记录）。成田特快023四表核实52个新宿编组号码，重联共用列仍保留完整来源车号；仅覆盖千叶—东京及东京—品川（含通过）区段。`lookupJo2701FleetIllustration`、`trains-render.js` 消费参考图和四语说明；只受理完整真实ODPT位置或已有可追溯SQL推定位置，JO extension保留源铁路；无独立事实源，不改变定位、时刻真实性或实际车辆身份。Canonical 数据保留东京唯一共站与两个独立线路，19/10站、18/9区间、双向换乘与受限直通进路；两个源文件生成产物及页面资源指纹同步。
 
 JO 方向与延伸投影：`trains-data.js` 按共享东京站和真实源站序生成 `fusionMap.sourceIndices`；
 `train-track-layout.js` 复用实际几何解析接续站、运行区间及方向通道，不改变来源索引。`trains-render.js`
