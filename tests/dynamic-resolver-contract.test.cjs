@@ -1288,8 +1288,20 @@ test('C1–C2：户塚、新日本桥、饭田桥真实参考路径及错误方�
     LINE_STATION_ORDER:db.lineStationOrder,RuntimeConfig:{PUBLISHED_JP_HOLIDAYS:{'2026':[]},TRUNK_MAIN_LINE_IDS:[]},ODPTClient:{getCachedTrainRuns:async()=>[]}};
   for(const p of ['data/core/platform-data.js','js/route-search.js','js/route-timetable.js'])vm.runInNewContext(read(p),{window,Date,console});
   const opts={mode:'depart',date:'2026-12-14',time:'18:00'};
-  for(const [a,b,expected] of [['Shonandai','Yokohama','2/2'],['Higashi-Ikebukuro','Kasuga','3/2'],['Nishi-Funabashi','Otemachi','2/3,1/3']]){
-    const route=window.RouteSearch.findRoute(a,b,'combo');
+  const shortest=window.RouteSearch.findRoute('Nishi-Funabashi','Otemachi','combo');
+  assert.deepEqual(Array.from(shortest.routeSegments,s=>[s.type,s.lineId]),[['ride','Tozai']],
+    '现行JO参考分钟不再让西船桥至大手町绕行总武快速');
+  // 保留原C1–C2新日本桥站台真实路径样本；固定三段进路，而非依赖最短路径
+  // 恰好选择错误的旧2分钟区间。仍由生产 buildRouteSegments 计算方向与换乘。
+  const viaShinNihonbashi=window.RouteSearch.buildRouteSegments({lineInfo:[
+    {from:'Nishi-Funabashi',to:'Funabashi',lines:['ChuoSobuLocal']},
+    {from:'Funabashi',to:'Shin-Nihonbashi',lines:['SobuRapid']},
+    {from:'Mitsukoshimae',to:'Otemachi',lines:['Hanzomon']}
+  ]});
+  assert.deepEqual(Array.from(viaShinNihonbashi.filter(s=>s.type==='transfer'),s=>[s.station,s.toStation]),
+    [['Funabashi','Funabashi'],['Shin-Nihonbashi','Mitsukoshimae']]);
+  for(const [a,b,expected,segments] of [['Shonandai','Yokohama','2/2'],['Higashi-Ikebukuro','Kasuga','3/2'],['Nishi-Funabashi','Otemachi','2/3,1/3',viaShinNihonbashi]]){
+    const route=segments?{routeSegments:segments}:window.RouteSearch.findRoute(a,b,'combo');
     assert.ok(route);
     const r=await window.RouteTimetable.enrichSegments(route.routeSegments,opts);
     assert.equal(r.complete,false);
