@@ -36,6 +36,7 @@ function reviewedRecommendationMappings() {
   }
   // 只登记逐项获用户授权的店家商品实拍；不允许任意官网图片或历史封面恢复。
   for (const [file, name, items] of [
+    ['data/audits/tourism-cha-tea-20261231.json', 'Cha Tea', ['クラシックスコーン','紅茶のスコーン','ショートブレッド','ヴィクトリアサンドウィッチ','レモンドリズルケーキ','キャロットケーキ','ディンブラ・サマセット茶園BOP（50g）','ニルギリ・コダナド茶園ティーバッグ（15個）']],
     ['data/audits/tourism-bar-brass-bourbon-intake-20261218.json', 'Bar Brass', ['バーボン']],
     ['data/audits/tourism-bar-brass-review-20261218.json', 'Bar Brass', ['スモーク盛合せ','カクテル','モルトスコッチ']],
     ['data/audits/tourism-mikakuan-image-intake-20261219.json', '味覚庵', ['はちみつ梅','しそ漬梅「技」','白干梅']],
@@ -50,7 +51,19 @@ function reviewedRecommendationMappings() {
       const key = JSON.stringify([review.name, m.item]);
       assert.ok(!mappings.has(key), key + ' 图片映射重复');
       assert.equal(m.source, 'merchant_official_user_authorized');
-      if (name === 'Bar Brass') {
+      if (name === 'Cha Tea') {
+        const position = items.indexOf(m.item);
+        assert.equal(m.index, 90 + position);
+        if (position < 6) {
+          assert.equal(new URL(m.sourcePage).hostname, 'chatea.tea-school.com');
+          assert.equal(decodeURIComponent(new URL(m.sourcePage).pathname).split('/').pop(), '英国菓子');
+          assert.equal(m.caption, m.item);
+          assert.equal(new URL(m.sourceUrl).hostname, 'lh7-us.googleusercontent.com');
+        } else {
+          assert.equal(m.sourcePage, 'https://chatea.ocnk.net/product/' + (position === 6 ? '694' : '712'));
+          assert.match(m.sourceUrl, /^https:\/\/chatea\.ocnk\.net\/data\/chatea\/product\/.+\.jpg$/);
+        }
+      } else if (name === 'Bar Brass') {
         assert.match(m.sourcePage, /^https:\/\/bar-brass\.com\//);
         assert.match(m.sourceUrl, /^https:\/\/bar-brass\.com\/wp-content\/uploads\//);
       } else if (name === '味覚庵') {
@@ -1816,7 +1829,7 @@ test('relocated studio detail resolves old URL in all four languages without old
 });
 
 
-test('Cha Tea is the takeaway British tea and baking shop, not the separate tea school', () => {
+test('Cha Tea 外带门店的营业日、八张商品实拍及两款茶的规格和网售价', () => {
   const { spots } = JSON.parse(source('data/core/tourism_data.json'));
   const spot = spots.find(s => s.name === 'Cha Tea');
   assert.equal(spot.tourismType, 'shop');
@@ -1824,11 +1837,31 @@ test('Cha Tea is the takeaway British tea and baking shop, not the separate tea 
   assert.match(spot.hours, /11:00～16:00/);
   assert.match(spot.hours, /11:00～17:00/);
   assert.equal(spot.menu.length, 8);
-  assert.ok(spot.menu.every(m => m.sourceType === 'official' && m.sourceUrl && !m.price && !m.img && !m.cover));
+  const audit = JSON.parse(source('data/audits/tourism-cha-tea-20261231.json'));
+  assert.deepEqual(spot, audit.after);
+  assert.equal(new Set(spot.menu.map(m => m.img)).size, 8);
+  for (const [index, item] of spot.menu.entries()) {
+    const photo = audit.officialImageIntake.activeMappings[index];
+    assert.equal(item.item, photo.item);
+    assert.equal(item.img, photo.img);
+    assert.equal(item.sourceUrl, photo.sourcePage);
+    assert.equal(item.sourceType, 'official');
+    assert.ok(!item.cover);
+  }
+  assert.ok(spot.menu.slice(0, 6).every(item => item.price === undefined));
+  assert.deepEqual(spot.menu.slice(6).map(item => item.price), ['900円', '1,100円']);
   assert.match(spot.visitNotes[0].text, /3-3-11/);
   for (const lang of ['ja','zh','en','ko']) {
     assert.ok(spot.desc_i18n[lang] && spot.hours_i18n[lang] && spot.fee_i18n[lang]);
     assert.equal(spot.menu_i18n.filter(m => m[lang]).length, 8);
+    const html = renderShop({...spot, hours:spot.hours_i18n[lang]}, lang);
+    assert.ok(html.includes(spot.hours_i18n[lang]));
+    assert.ok(html.includes(spot.menuPriceScope_i18n[lang]));
+    for (const [index, item] of spot.menu.entries()) {
+      assert.ok(html.includes(spot.menu_i18n[index][lang]) && html.includes(item.img));
+      if (item.price) assert.ok(html.includes(item.price));
+    }
+    assert.doesNotMatch(html, /chatea\.ocnk\.net|googleusercontent\.com/);
   }
 });
 
@@ -2556,7 +2589,10 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
   const yagen=JSON.parse(source('data/audits/tourism-yagenbori-review-20261227.json'));
   assert.equal(yagen.baselineMenuMissing,complete.remainingMenuMissing);
   assert.equal(yagen.remainingMenuMissing,yagen.baselineMenuMissing+yagen.addedMenuItems-yagen.imageIntake.activeMappings.length);
-  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,yagen.remainingMenuMissing);
+  const chaTea = JSON.parse(source('data/audits/tourism-cha-tea-20261231.json'));
+  assert.equal(chaTea.baselineMenuMissing, yagen.remainingMenuMissing);
+  assert.equal(chaTea.remainingMenuMissing, chaTea.baselineMenuMissing - chaTea.officialImageIntake.activeMappings.length);
+  assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,chaTea.remainingMenuMissing);
   assert.equal(spots.filter(s=>!s.image).length,vietmart.remainingCoverMissing);
 });
 

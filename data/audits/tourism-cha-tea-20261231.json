@@ -1,0 +1,541 @@
+{
+  "name": "Cha Tea",
+  "date": "2026-12-31",
+  "before": {
+    "name": "Cha Tea",
+    "coord": [
+      35.729501,
+      139.767785
+    ],
+    "dist": "西日暮里駅から徒歩5分",
+    "desc": "谷中の住宅街にある英国菓子と紅茶の持ち帰り専門店。2002年創業のCha Tea紅茶教室が2021年に開いた店舗で、ロンドンの街並みを思わせる細身の英国風建築が目印。店内にはインド、スリランカ、中国、ネパールなどの産地から選んだ紅茶の茶葉やティーバッグが並び、2階の工房で作るスコーン、ショートブレッド、ヴィクトリアサンドウィッチなどの焼き菓子を販売する。お気に入りの茶葉と菓子を選び、自宅で英国式のティータイムを楽しめる。日暮里・西日暮里から谷中を散策する途中の買い物にもおすすめ。店内飲食はなく、近くの予約制紅茶教室とは別の施設。",
+    "tags": [
+      "all",
+      "food",
+      "sweets",
+      "shopping"
+    ],
+    "image": "../images/観光地/Cha Tea.jpg",
+    "hours": "平日11:00～16:00／土日祝11:00～17:00（営業日は公式カレンダー・Xで確認）",
+    "fee": "商品により異なる（店頭で確認）",
+    "name_i18n": {
+      "ja": "Cha Tea",
+      "zh": "Cha Tea",
+      "en": "Cha Tea",
+      "ko": "차 티"
+    },
+    "desc_i18n": {
+      "ja": "谷中の住宅街にある英国菓子と紅茶の持ち帰り専門店。2002年創業のCha Tea紅茶教室が2021年に開いた店舗で、ロンドンの街並みを思わせる細身の英国風建築が目印。店内にはインド、スリランカ、中国、ネパールなどの産地から選んだ紅茶の茶葉やティーバッグが並び、2階の工房で作るスコーン、ショートブレッド、ヴィクトリアサンドウィッチなどの焼き菓子を販売する。お気に入りの茶葉と菓子を選び、自宅で英国式のティータイムを楽しめる。日暮里・西日暮里から谷中を散策する途中の買い物にもおすすめ。店内飲食はなく、近くの予約制紅茶教室とは別の施設。",
+      "zh": "位于谷中住宅区的英国传统糕点与红茶外带专门店。源自2002年创立的Cha Tea红茶教室，专门店于2021年开业，狭长的英式建筑令人联想到伦敦街景。店内销售来自印度、斯里兰卡、中国、尼泊尔等产地的精选红茶，包括散装茶叶和茶包；二楼工房制作司康、黄油酥饼、维多利亚夹心蛋糕等英式糕点。可以搭配茶叶与糕点，将英式下午茶文化带回家，也适合从日暮里或西日暮里漫步谷中时顺路选购。店内不提供堂食，与附近需要预约的红茶教室是不同设施。",
+      "en": "A takeaway specialist in British baking and tea in Yanaka's residential streets. Opened in 2021 by Cha Tea, whose tea school began in 2002, the narrow British-style building recalls a London streetscape. It offers selected loose-leaf teas and tea bags from origins including India, Sri Lanka, China and Nepal, alongside scones, shortbread and Victoria sponge cakes baked upstairs. Choose a tea and a treat for a British-style tea break at home, or stop by while exploring Yanaka from Nippori or Nishi-Nippori. There is no eat-in service; the nearby appointment-only tea school is a separate venue.",
+      "ko": "야나카 주택가에 자리한 영국식 과자와 홍차 포장 전문점. 2002년 시작한 Cha Tea 홍차 교실이 2021년 개점했으며 런던 거리를 연상시키는 좁고 긴 영국풍 건물이 눈에 띈다. 인도·스리랑카·중국·네팔 등에서 고른 찻잎과 티백을 판매하고 2층 공방에서 스콘, 쇼트브레드, 빅토리아 스펀지케이크 등을 만든다. 홍차와 과자를 골라 집에서 영국식 티타임을 즐기거나 닛포리·니시닛포리에서 야나카를 산책하며 들르기 좋다. 매장 내 취식은 불가하며 인근 예약제 홍차 교실과는 별도 시설이다."
+    },
+    "hours_i18n": {
+      "ja": "平日11:00～16:00／土日祝11:00～17:00（営業日は公式カレンダー・Xで確認）",
+      "zh": "营业日内：平日11:00–16:00／周末及节假日11:00–17:00（营业日期请查官网日历及X）",
+      "en": "On opening days: weekdays 11:00–16:00; weekends/holidays 11:00–17:00 (check official calendar and X)",
+      "ko": "영업일 기준 평일 11:00~16:00 / 주말·공휴일 11:00~17:00 (공식 달력·X 확인)"
+    },
+    "fee_i18n": {
+      "ja": "商品により異なる（店頭で確認）",
+      "zh": "因商品而异（以店内标价为准）",
+      "en": "Varies by product; check in store",
+      "ko": "상품별 상이 (매장 확인)"
+    },
+    "address": "東京都荒川区西日暮里3-9-21",
+    "visitNotes": [
+      {
+        "text": "テイクアウトのみ。店内飲食はできません。紅茶教室（西日暮里3-3-11）は別施設で完全予約制。",
+        "i18n": {
+          "ja": "テイクアウトのみ。店内飲食はできません。紅茶教室（西日暮里3-3-11）は別施設で完全予約制。",
+          "zh": "仅外带，不提供堂食。红茶教室（西日暮里3-3-11）为独立设施，须提前预约。",
+          "en": "Takeaway only; no eat-in. The tea school at 3-3-11 Nishi-Nippori is separate and requires a reservation.",
+          "ko": "포장 전용이며 매장 내 취식은 불가하다. 니시닛포리 3-3-11의 홍차 교실은 별도 시설로 예약이 필요하다."
+        }
+      },
+      {
+        "text": "営業日は公式カレンダー・Xを確認。住宅街のため開店前の待機は15分前から、壁に沿って静かに並ぶ。",
+        "i18n": {
+          "ja": "営業日は公式カレンダー・Xを確認。住宅街のため開店前の待機は15分前から、壁に沿って静かに並ぶ。",
+          "zh": "到店前查看官网日历及X；店铺位于住宅区，请勿早于开门前15分钟排队，并沿墙安静等候。",
+          "en": "Check the official calendar and X before visiting. If queuing before opening, arrive no more than 15 minutes early and wait quietly along the wall.",
+          "ko": "방문 전 공식 달력과 X를 확인한다. 주택가이므로 개점 15분 전부터 벽을 따라 조용히 줄을 선다."
+        }
+      },
+      {
+        "text": "掲載商品は公式サイトの紹介例。日ごとの品ぞろえ・価格は店頭で確認を。",
+        "i18n": {
+          "ja": "掲載商品は公式サイトの紹介例。日ごとの品ぞろえ・価格は店頭で確認を。",
+          "zh": "推荐商品为官网展示示例，每日实际供应和价格请以店内为准。",
+          "en": "Products shown are examples from the official site; check daily availability and prices at the shop.",
+          "ko": "소개 상품은 공식 사이트의 예시이며 당일 판매 상품과 가격은 매장에서 확인한다."
+        }
+      }
+    ],
+    "tourismType": "shop",
+    "menu": [
+      {
+        "item": "クラシックスコーン",
+        "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "item": "紅茶のスコーン",
+        "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "item": "ショートブレッド",
+        "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "item": "ヴィクトリアサンドウィッチ",
+        "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "item": "レモンドリズルケーキ",
+        "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "item": "キャロットケーキ",
+        "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "item": "リーフティー",
+        "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E7%B4%85%E8%8C%B6",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "item": "ティーバッグ",
+        "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E7%B4%85%E8%8C%B6",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-15"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "クラシックスコーン",
+        "zh": "经典司康",
+        "en": "Classic scone",
+        "ko": "클래식 스콘"
+      },
+      {
+        "ja": "紅茶のスコーン",
+        "zh": "红茶司康",
+        "en": "Tea scone",
+        "ko": "홍차 스콘"
+      },
+      {
+        "ja": "ショートブレッド",
+        "zh": "黄油酥饼",
+        "en": "Shortbread",
+        "ko": "쇼트브레드"
+      },
+      {
+        "ja": "ヴィクトリアサンドウィッチ",
+        "zh": "维多利亚夹心蛋糕",
+        "en": "Victoria sponge cake",
+        "ko": "빅토리아 스펀지케이크"
+      },
+      {
+        "ja": "レモンドリズルケーキ",
+        "zh": "柠檬糖浆蛋糕",
+        "en": "Lemon drizzle cake",
+        "ko": "레몬 드리즐 케이크"
+      },
+      {
+        "ja": "キャロットケーキ",
+        "zh": "胡萝卜蛋糕",
+        "en": "Carrot cake",
+        "ko": "당근 케이크"
+      },
+      {
+        "ja": "リーフティー",
+        "zh": "散装茶叶",
+        "en": "Loose-leaf tea",
+        "ko": "잎홍차"
+      },
+      {
+        "ja": "ティーバッグ",
+        "zh": "茶包",
+        "en": "Tea bags",
+        "ko": "티백"
+      }
+    ]
+  },
+  "baselineMenuMissing": 433,
+  "authorization": {
+    "confirmedBy": "user",
+    "confirmation": "默认已经获得授权",
+    "scope": "本店官网六款糕点及两款茶品的商品实拍，供本站对应商品公开展示。"
+  },
+  "officialImageIntake": {
+    "authorizationConfirmed": true,
+    "activeMappings": [
+      {
+        "item": "クラシックスコーン",
+        "index": 90,
+        "img": "../images/料理/Cha Tea_90_クラシックスコーン.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceUrl": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcN12IHSEjLEtRy8-xQfKgt9KSAa5R0lTYwnn8usrpV4PCv41qXe6SZDCf844grr5y2xyosXsf0w1dvyNmJ43Iav3R35LUzgXOSaxHDtwbsA3oXJQn0x1Jhn4ej92VkLYfrI1YT5KOnf2F856LR01i3Cg2MVU0p_x4HFgP5SJ9QiLjxzSFeG-kQItm-Dwx_MdHx5dapt6YYB0MMfofR7f0FgEfYNtGJvFdIeccAeEU=w1280",
+        "caption": "クラシックスコーン",
+        "identity": "店家糕点目录同一商品图注下的成品实拍。",
+        "transformation": "保留原始 JPEG 字节。",
+        "dimensions": [
+          1280,
+          1280
+        ],
+        "byteLength": 174766,
+        "sha256": "b43818b16542691ebb4b3ae97973ac278eb1ff3b138d157e5d0a9929314f75ac",
+        "blobSha": "91fdc643e660c339b3f5da66ee3810963879ad23"
+      },
+      {
+        "item": "紅茶のスコーン",
+        "index": 91,
+        "img": "../images/料理/Cha Tea_91_紅茶のスコーン.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceUrl": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdLNUKyzHriC1K6r5C4N6hV61Sq0Wpo1WcJKMLlFGGTPpAyg5jKAhxtrdF5MbIQpLPV5MMDeZ_wTB8k7TkUkoTRHpbOSFAxRCCgE_J0O3RTZ_fhv6iWe9r-8pooMCH638Yo0tQNj4v0geJZ6sCN6Yr9OkhtIW_u2tzJF21bIV31-p1tbgiBP4C3Ziz-NFjwoQvovvTMTKrs2jx0TyDrS0kn-vFu1tGmmlZ-eobukNE=w1280",
+        "caption": "紅茶のスコーン",
+        "identity": "店家糕点目录同一商品图注下的成品实拍。",
+        "transformation": "保留原始 JPEG 字节。",
+        "dimensions": [
+          1280,
+          1280
+        ],
+        "byteLength": 229573,
+        "sha256": "fd27e66d2a96d9cedda77c83dec6e0701aa0a843a46753441a7a13a2f7f6f2db",
+        "blobSha": "ccbb806eb6bcbf9f97df22ce9cefcd11df1341db"
+      },
+      {
+        "item": "ショートブレッド",
+        "index": 92,
+        "img": "../images/料理/Cha Tea_92_ショートブレッド.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceUrl": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQch1V_v_qluzSrq5vebSyu1lA8FQ8-GYL_N53zUd-MzT_KhP5wqEYxW2DFlNU5MafaaJvswK9lP5tEyBQ2EbcuQqmUu0g3Egjy1ViDAxYeM0Qn0qfAceKbAlkOWTkn-94raTWsvdYwloDREq-1gsv2aHEi1kTCBdbBsxmTRoXRhWPFPWZJhFBmrgMZnE2w=w1280",
+        "caption": "ショートブレッド",
+        "identity": "店家糕点目录同一商品图注下的成品实拍。",
+        "transformation": "保留原始 JPEG 字节。",
+        "dimensions": [
+          1000,
+          1000
+        ],
+        "byteLength": 187639,
+        "sha256": "19b5e67c662217d80e7469c1f7f31e1686953092906b88a214dce924e3e957dc",
+        "blobSha": "c28be7b1602962acde2061491c0e16d3b537a3dc"
+      },
+      {
+        "item": "ヴィクトリアサンドウィッチ",
+        "index": 93,
+        "img": "../images/料理/Cha Tea_93_ヴィクトリアサンドウィッチ.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceUrl": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQc-mkDEHhSOO4j-BOd8boHThR0-RJOEy6e3OLMmm9BaEwtEtPmKWtUkSSndltWZ93j4AJ3CXvEO5PsIO4_76Bn8o9T4_90s-0aS_AdHaprrgjaMqKGdTKgPvkvYmd1oSISvHs0j_Ujbr1asQHg_GuRX5hpnA8KC27fwxZ5GNH0E8JKYo-VVg1Z-gE4IPOIdh9RsrSR37iDKNU2toSkhy6pqyUYmjQ_NSuZBjXyhxZ8=w1280",
+        "caption": "ヴィクトリアサンドウィッチ",
+        "identity": "店家糕点目录同一商品图注下的成品实拍。",
+        "transformation": "保留原始 JPEG 字节。",
+        "dimensions": [
+          1280,
+          1280
+        ],
+        "byteLength": 265942,
+        "sha256": "828eab8eab7f64e93cfe38a020f5368513d2a04233743cac31d91aff6d65ac1b",
+        "blobSha": "36adafe5c818baa4e3a52b878a09521037b8dfc6"
+      },
+      {
+        "item": "レモンドリズルケーキ",
+        "index": 94,
+        "img": "../images/料理/Cha Tea_94_レモンドリズルケーキ.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceUrl": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdUWRwqUGM135mUjtM_oWCX1DfAp90iP9qZ688H5aF2E1VEVsaowOa45ZnXG3AeetycKjEh7gWNOqRIObpkTfCO8BNfTxoNDjpjMfQebhIHSd2AvcdwpXamB45pv2OLdV0ItexKPPnyNEtetDkFR1NqEp_mLo6utZaiAteDRlixDz60pKwTAmoAcLfbOs0=w1280",
+        "caption": "レモンドリズルケーキ",
+        "identity": "店家糕点目录同一商品图注下的成品实拍。",
+        "transformation": "保留原始 JPEG 字节。",
+        "dimensions": [
+          1280,
+          1280
+        ],
+        "byteLength": 204805,
+        "sha256": "5e18835d59fabd68909e57fceaf7c48835e0ba766500ea7c03c3f69225456ea1",
+        "blobSha": "156c98b7635c7da7c5f33c929a50611d1644186b"
+      },
+      {
+        "item": "キャロットケーキ",
+        "index": 95,
+        "img": "../images/料理/Cha Tea_95_キャロットケーキ.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceUrl": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQf-ju8Qao6aMhm2LAwtBxVcKT8OZDCWiwk-3Ry90U7K64eBXObUCKgQOewvUwVmEwvqoSWiSGHjc6tNapze77jaBXqey5xoBOLB5_vEmis5TUVBgO2OVC9KEoD2qW1SwzFaKhIaR2ZDGRnYwCQjRc2trpKgfs_Jr1xdJvSyJFa_CoecBibyCRXX4tleFAa3PVwhhT22HSRqNtANJ9uSggD5v1AxmuXbIlXVDTHn=w1280",
+        "caption": "キャロットケーキ",
+        "identity": "店家糕点目录同一商品图注下的成品实拍。",
+        "transformation": "保留原始 JPEG 字节。",
+        "dimensions": [
+          1280,
+          1280
+        ],
+        "byteLength": 229037,
+        "sha256": "819dc0fedc5844887fb75e3d77ac4ca26d7067e63d6eb2635a0d9b1a1a64fb8d",
+        "blobSha": "46049972bce531c4fb9aed45c46d437ae6721f34"
+      },
+      {
+        "item": "ディンブラ・サマセット茶園BOP（50g）",
+        "index": 96,
+        "img": "../images/料理/Cha Tea_96_ディンブラ・サマセット茶園BOP（50g）.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://chatea.ocnk.net/product/694",
+        "sourceUrl": "https://chatea.ocnk.net/data/chatea/product/20231018_0ed7b9.jpg",
+        "caption": "ディンブラ・サマセット茶園BOP／2026年２月摘み - 紅茶専門店ChaTea",
+        "identity": "店家该茶商品页主图，展示冲泡后的茶汤。",
+        "transformation": "保留原始 JPEG 字节。",
+        "dimensions": [
+          785,
+          800
+        ],
+        "byteLength": 90331,
+        "sha256": "841eb358ebbc34e3aae80f8950bc2a5fc620e561c65087c8b3eba63292ef0926",
+        "blobSha": "f68207abc19334ca90ffb5923875f4ffa7950776"
+      },
+      {
+        "item": "ニルギリ・コダナド茶園ティーバッグ（15個）",
+        "index": 97,
+        "img": "../images/料理/Cha Tea_97_ニルギリ・コダナド茶園ティーバッグ（15個）.jpg",
+        "source": "merchant_official_user_authorized",
+        "sourcePage": "https://chatea.ocnk.net/product/712",
+        "sourceUrl": "https://chatea.ocnk.net/data/chatea/product/20200427_1a92fb.jpg",
+        "caption": "ニルギリ・コダナド茶園 ／ティーバッグ - 紅茶専門店ChaTea",
+        "identity": "店家该茶商品页主图，展示冲泡后的茶汤。",
+        "transformation": "保留原始 JPEG 字节。",
+        "dimensions": [
+          300,
+          300
+        ],
+        "byteLength": 76723,
+        "sha256": "cb9df47a570042cf4c952a41e78393426c4ee389809daed5dea8125378ea0811",
+        "blobSha": "3e5b28777cb0c51dfaad54d245d4d81c4980f02d"
+      }
+    ]
+  },
+  "priceEvidence": [
+    {
+      "item": "ディンブラ・サマセット茶園BOP（50g）",
+      "sourceUrl": "https://chatea.ocnk.net/product/694",
+      "price": "900円",
+      "scope": "官网对应规格的含税网售价，门店价格与库存未核实。"
+    },
+    {
+      "item": "ニルギリ・コダナド茶園ティーバッグ（15個）",
+      "sourceUrl": "https://chatea.ocnk.net/product/712",
+      "price": "1,100円",
+      "scope": "官网对应规格的含税网售价，门店价格与库存未核实。"
+    }
+  ],
+  "historicalPriceEvidence": {
+    "source": "https://arakawa.news/chatea/",
+    "published": "2026-09-16",
+    "note": "经典及红茶司康的采访时含税价格分别为380、440日元。尚未核实糕点门店现价。"
+  },
+  "remainingMenuMissing": 425,
+  "after": {
+    "name": "Cha Tea",
+    "coord": [
+      35.729501,
+      139.767785
+    ],
+    "dist": "西日暮里駅から徒歩5分",
+    "desc": "谷中の住宅街にある英国菓子と紅茶の持ち帰り専門店。2002年創業のCha Tea紅茶教室が2021年に開いた店舗で、ロンドンの街並みを思わせる細身の英国風建築が目印。店内にはインド、スリランカ、中国、ネパールなどの産地から選んだ紅茶の茶葉やティーバッグが並び、2階の工房で作るスコーン、ショートブレッド、ヴィクトリアサンドウィッチなどの焼き菓子を販売する。お気に入りの茶葉と菓子を選び、自宅で英国式のティータイムを楽しめる。日暮里・西日暮里から谷中を散策する途中の買い物にもおすすめ。店内飲食はなく、近くの予約制紅茶教室とは別の施設。",
+    "tags": [
+      "all",
+      "food",
+      "sweets",
+      "shopping"
+    ],
+    "image": "../images/観光地/Cha Tea.jpg",
+    "hours": "店舗カレンダーの営業日のみ　平日11:00～16:00／土日祝11:00～17:00",
+    "fee": "商品により異なる（店頭で確認）",
+    "name_i18n": {
+      "ja": "Cha Tea",
+      "zh": "Cha Tea",
+      "en": "Cha Tea",
+      "ko": "차 티"
+    },
+    "desc_i18n": {
+      "ja": "谷中の住宅街にある英国菓子と紅茶の持ち帰り専門店。2002年創業のCha Tea紅茶教室が2021年に開いた店舗で、ロンドンの街並みを思わせる細身の英国風建築が目印。店内にはインド、スリランカ、中国、ネパールなどの産地から選んだ紅茶の茶葉やティーバッグが並び、2階の工房で作るスコーン、ショートブレッド、ヴィクトリアサンドウィッチなどの焼き菓子を販売する。お気に入りの茶葉と菓子を選び、自宅で英国式のティータイムを楽しめる。日暮里・西日暮里から谷中を散策する途中の買い物にもおすすめ。店内飲食はなく、近くの予約制紅茶教室とは別の施設。",
+      "zh": "位于谷中住宅区的英国传统糕点与红茶外带专门店。源自2002年创立的Cha Tea红茶教室，专门店于2021年开业，狭长的英式建筑令人联想到伦敦街景。店内销售来自印度、斯里兰卡、中国、尼泊尔等产地的精选红茶，包括散装茶叶和茶包；二楼工房制作司康、黄油酥饼、维多利亚夹心蛋糕等英式糕点。可以搭配茶叶与糕点，将英式下午茶文化带回家，也适合从日暮里或西日暮里漫步谷中时顺路选购。店内不提供堂食，与附近需要预约的红茶教室是不同设施。",
+      "en": "A takeaway specialist in British baking and tea in Yanaka's residential streets. Opened in 2021 by Cha Tea, whose tea school began in 2002, the narrow British-style building recalls a London streetscape. It offers selected loose-leaf teas and tea bags from origins including India, Sri Lanka, China and Nepal, alongside scones, shortbread and Victoria sponge cakes baked upstairs. Choose a tea and a treat for a British-style tea break at home, or stop by while exploring Yanaka from Nippori or Nishi-Nippori. There is no eat-in service; the nearby appointment-only tea school is a separate venue.",
+      "ko": "야나카 주택가에 자리한 영국식 과자와 홍차 포장 전문점. 2002년 시작한 Cha Tea 홍차 교실이 2021년 개점했으며 런던 거리를 연상시키는 좁고 긴 영국풍 건물이 눈에 띈다. 인도·스리랑카·중국·네팔 등에서 고른 찻잎과 티백을 판매하고 2층 공방에서 스콘, 쇼트브레드, 빅토리아 스펀지케이크 등을 만든다. 홍차와 과자를 골라 집에서 영국식 티타임을 즐기거나 닛포리·니시닛포리에서 야나카를 산책하며 들르기 좋다. 매장 내 취식은 불가하며 인근 예약제 홍차 교실과는 별도 시설이다."
+    },
+    "hours_i18n": {
+      "ja": "店舗カレンダーの営業日のみ　平日11:00～16:00／土日祝11:00～17:00",
+      "zh": "仅在门店日历标记的日期营业。平日 11:00–16:00，周末及节假日 11:00–17:00",
+      "en": "On dates in the shop calendar, weekdays 11:00–16:00 and weekends or public holidays 11:00–17:00",
+      "ko": "매장 달력에 표시된 영업일에만 운영하며 평일 11:00~16:00, 주말·공휴일 11:00~17:00"
+    },
+    "fee_i18n": {
+      "ja": "商品により異なる（店頭で確認）",
+      "zh": "因商品而异（以店内标价为准）",
+      "en": "Varies by product; check in store",
+      "ko": "상품별 상이 (매장 확인)"
+    },
+    "address": "東京都荒川区西日暮里3-9-21",
+    "visitNotes": [
+      {
+        "text": "テイクアウトのみ。店内飲食はできません。紅茶教室（西日暮里3-3-11）は別施設で完全予約制。",
+        "i18n": {
+          "ja": "テイクアウトのみ。店内飲食はできません。紅茶教室（西日暮里3-3-11）は別施設で完全予約制。",
+          "zh": "仅外带，不提供堂食。红茶教室（西日暮里3-3-11）为独立设施，须提前预约。",
+          "en": "Takeaway only; no eat-in. The tea school at 3-3-11 Nishi-Nippori is separate and requires a reservation.",
+          "ko": "포장 전용이며 매장 내 취식은 불가하다. 니시닛포리 3-3-11의 홍차 교실은 별도 시설로 예약이 필요하다."
+        }
+      },
+      {
+        "text": "営業日は公式カレンダー・Xを確認。住宅街のため開店前の待機は15分前から、壁に沿って静かに並ぶ。",
+        "i18n": {
+          "ja": "営業日は公式カレンダー・Xを確認。住宅街のため開店前の待機は15分前から、壁に沿って静かに並ぶ。",
+          "zh": "到店前查看官网日历及X；店铺位于住宅区，请勿早于开门前15分钟排队，并沿墙安静等候。",
+          "en": "Check the official calendar and X before visiting. If queuing before opening, arrive no more than 15 minutes early and wait quietly along the wall.",
+          "ko": "방문 전 공식 달력과 X를 확인한다. 주택가이므로 개점 15분 전부터 벽을 따라 조용히 줄을 선다."
+        }
+      },
+      {
+        "text": "掲載商品は公式サイトの紹介例。日ごとの品ぞろえ・価格は店頭で確認を。",
+        "i18n": {
+          "ja": "掲載商品は公式サイトの紹介例。日ごとの品ぞろえ・価格は店頭で確認を。",
+          "zh": "推荐商品为官网展示示例，每日实际供应和价格请以店内为准。",
+          "en": "Products shown are examples from the official site; check daily availability and prices at the shop.",
+          "ko": "소개 상품은 공식 사이트의 예시이며 당일 판매 상품과 가격은 매장에서 확인한다."
+        }
+      }
+    ],
+    "tourismType": "shop",
+    "menu": [
+      {
+        "item": "クラシックスコーン",
+        "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-31",
+        "img": "../images/料理/Cha Tea_90_クラシックスコーン.jpg"
+      },
+      {
+        "item": "紅茶のスコーン",
+        "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-31",
+        "img": "../images/料理/Cha Tea_91_紅茶のスコーン.jpg"
+      },
+      {
+        "item": "ショートブレッド",
+        "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-31",
+        "img": "../images/料理/Cha Tea_92_ショートブレッド.jpg"
+      },
+      {
+        "item": "ヴィクトリアサンドウィッチ",
+        "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-31",
+        "img": "../images/料理/Cha Tea_93_ヴィクトリアサンドウィッチ.jpg"
+      },
+      {
+        "item": "レモンドリズルケーキ",
+        "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-31",
+        "img": "../images/料理/Cha Tea_94_レモンドリズルケーキ.jpg"
+      },
+      {
+        "item": "キャロットケーキ",
+        "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-31",
+        "img": "../images/料理/Cha Tea_95_キャロットケーキ.jpg"
+      },
+      {
+        "item": "ディンブラ・サマセット茶園BOP（50g）",
+        "sourceUrl": "https://chatea.ocnk.net/product/694",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-31",
+        "price": "900円",
+        "img": "../images/料理/Cha Tea_96_ディンブラ・サマセット茶園BOP（50g）.jpg"
+      },
+      {
+        "item": "ニルギリ・コダナド茶園ティーバッグ（15個）",
+        "sourceUrl": "https://chatea.ocnk.net/product/712",
+        "sourceType": "official",
+        "verifiedAt": "2026-12-31",
+        "price": "1,100円",
+        "img": "../images/料理/Cha Tea_97_ニルギリ・コダナド茶園ティーバッグ（15個）.jpg"
+      }
+    ],
+    "menu_i18n": [
+      {
+        "ja": "クラシックスコーン",
+        "zh": "经典司康",
+        "en": "Classic scone",
+        "ko": "클래식 스콘"
+      },
+      {
+        "ja": "紅茶のスコーン",
+        "zh": "红茶司康",
+        "en": "Tea scone",
+        "ko": "홍차 스콘"
+      },
+      {
+        "ja": "ショートブレッド",
+        "zh": "黄油酥饼",
+        "en": "Shortbread",
+        "ko": "쇼트브레드"
+      },
+      {
+        "ja": "ヴィクトリアサンドウィッチ",
+        "zh": "维多利亚夹心蛋糕",
+        "en": "Victoria sponge cake",
+        "ko": "빅토리아 스펀지케이크"
+      },
+      {
+        "ja": "レモンドリズルケーキ",
+        "zh": "柠檬糖浆蛋糕",
+        "en": "Lemon drizzle cake",
+        "ko": "레몬 드리즐 케이크"
+      },
+      {
+        "ja": "キャロットケーキ",
+        "zh": "胡萝卜蛋糕",
+        "en": "Carrot cake",
+        "ko": "당근 케이크"
+      },
+      {
+        "ja": "ディンブラ・サマセット茶園BOP（50g）",
+        "zh": "汀布拉萨默塞特茶园 BOP 红茶（50克）",
+        "en": "Dimbula Somerset Estate BOP loose-leaf tea (50 g)",
+        "ko": "딤불라 서머싯 다원 BOP 잎차 (50g)"
+      },
+      {
+        "ja": "ニルギリ・コダナド茶園ティーバッグ（15個）",
+        "zh": "尼尔吉里科达纳德茶园红茶（15包）",
+        "en": "Nilgiri Kodanad Estate tea (15 bags)",
+        "ko": "닐기리 코다나드 다원 홍차 (티백 15개)"
+      }
+    ],
+    "menuPriceScope_i18n": {
+      "ja": "紅茶2商品の価格は記載の容量に対する通販の税込価格です。店頭の茶葉や焼き菓子の品ぞろえは営業日によって変わります。",
+      "zh": "两款茶标注的是相应规格的网店含税价。门店每天供应的茶叶和糕点会有变化。",
+      "en": "The two tea prices are tax-inclusive online prices for the pack sizes shown. Tea and baking selections vary by opening day.",
+      "ko": "홍차 두 종류의 가격은 표시된 용량의 온라인 판매가이며 세금이 포함되어 있습니다. 매장의 차와 구움과자 구성은 영업일마다 달라집니다."
+    }
+  }
+}

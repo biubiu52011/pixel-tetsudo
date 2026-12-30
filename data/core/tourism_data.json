@@ -34927,7 +34927,7 @@
         "shopping"
       ],
       "image": "../images/観光地/Cha Tea.jpg",
-      "hours": "平日11:00～16:00／土日祝11:00～17:00（営業日は公式カレンダー・Xで確認）",
+      "hours": "店舗カレンダーの営業日のみ　平日11:00～16:00／土日祝11:00～17:00",
       "fee": "商品により異なる（店頭で確認）",
       "name_i18n": {
         "ja": "Cha Tea",
@@ -34942,10 +34942,10 @@
         "ko": "야나카 주택가에 자리한 영국식 과자와 홍차 포장 전문점. 2002년 시작한 Cha Tea 홍차 교실이 2021년 개점했으며 런던 거리를 연상시키는 좁고 긴 영국풍 건물이 눈에 띈다. 인도·스리랑카·중국·네팔 등에서 고른 찻잎과 티백을 판매하고 2층 공방에서 스콘, 쇼트브레드, 빅토리아 스펀지케이크 등을 만든다. 홍차와 과자를 골라 집에서 영국식 티타임을 즐기거나 닛포리·니시닛포리에서 야나카를 산책하며 들르기 좋다. 매장 내 취식은 불가하며 인근 예약제 홍차 교실과는 별도 시설이다."
       },
       "hours_i18n": {
-        "ja": "平日11:00～16:00／土日祝11:00～17:00（営業日は公式カレンダー・Xで確認）",
-        "zh": "营业日内：平日11:00–16:00／周末及节假日11:00–17:00（营业日期请查官网日历及X）",
-        "en": "On opening days: weekdays 11:00–16:00; weekends/holidays 11:00–17:00 (check official calendar and X)",
-        "ko": "영업일 기준 평일 11:00~16:00 / 주말·공휴일 11:00~17:00 (공식 달력·X 확인)"
+        "ja": "店舗カレンダーの営業日のみ　平日11:00～16:00／土日祝11:00～17:00",
+        "zh": "仅在门店日历标记的日期营业。平日 11:00–16:00，周末及节假日 11:00–17:00",
+        "en": "On dates in the shop calendar, weekdays 11:00–16:00 and weekends or public holidays 11:00–17:00",
+        "ko": "매장 달력에 표시된 영업일에만 운영하며 평일 11:00~16:00, 주말·공휴일 11:00~17:00"
       },
       "fee_i18n": {
         "ja": "商品により異なる（店頭で確認）",
@@ -34989,49 +34989,59 @@
           "item": "クラシックスコーン",
           "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
           "sourceType": "official",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-31",
+          "img": "../images/料理/Cha Tea_90_クラシックスコーン.jpg"
         },
         {
           "item": "紅茶のスコーン",
           "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
           "sourceType": "official",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-31",
+          "img": "../images/料理/Cha Tea_91_紅茶のスコーン.jpg"
         },
         {
           "item": "ショートブレッド",
           "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
           "sourceType": "official",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-31",
+          "img": "../images/料理/Cha Tea_92_ショートブレッド.jpg"
         },
         {
           "item": "ヴィクトリアサンドウィッチ",
           "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
           "sourceType": "official",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-31",
+          "img": "../images/料理/Cha Tea_93_ヴィクトリアサンドウィッチ.jpg"
         },
         {
           "item": "レモンドリズルケーキ",
           "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
           "sourceType": "official",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-31",
+          "img": "../images/料理/Cha Tea_94_レモンドリズルケーキ.jpg"
         },
         {
           "item": "キャロットケーキ",
           "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90",
           "sourceType": "official",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-31",
+          "img": "../images/料理/Cha Tea_95_キャロットケーキ.jpg"
         },
         {
-          "item": "リーフティー",
-          "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E7%B4%85%E8%8C%B6",
+          "item": "ディンブラ・サマセット茶園BOP（50g）",
+          "sourceUrl": "https://chatea.ocnk.net/product/694",
           "sourceType": "official",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-31",
+          "price": "900円",
+          "img": "../images/料理/Cha Tea_96_ディンブラ・サマセット茶園BOP（50g）.jpg"
         },
         {
-          "item": "ティーバッグ",
-          "sourceUrl": "https://chatea.tea-school.com/%E8%8B%B1%E5%9B%BD%E8%8F%93%E5%AD%90%E7%B4%85%E8%8C%B6%E5%B0%82%E9%96%80%E5%BA%97chatea/%E7%B4%85%E8%8C%B6",
+          "item": "ニルギリ・コダナド茶園ティーバッグ（15個）",
+          "sourceUrl": "https://chatea.ocnk.net/product/712",
           "sourceType": "official",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-31",
+          "price": "1,100円",
+          "img": "../images/料理/Cha Tea_97_ニルギリ・コダナド茶園ティーバッグ（15個）.jpg"
         }
       ],
       "menu_i18n": [
@@ -35072,18 +35082,24 @@
           "ko": "당근 케이크"
         },
         {
-          "ja": "リーフティー",
-          "zh": "散装茶叶",
-          "en": "Loose-leaf tea",
-          "ko": "잎홍차"
+          "ja": "ディンブラ・サマセット茶園BOP（50g）",
+          "zh": "汀布拉萨默塞特茶园 BOP 红茶（50克）",
+          "en": "Dimbula Somerset Estate BOP loose-leaf tea (50 g)",
+          "ko": "딤불라 서머싯 다원 BOP 잎차 (50g)"
         },
         {
-          "ja": "ティーバッグ",
-          "zh": "茶包",
-          "en": "Tea bags",
-          "ko": "티백"
+          "ja": "ニルギリ・コダナド茶園ティーバッグ（15個）",
+          "zh": "尼尔吉里科达纳德茶园红茶（15包）",
+          "en": "Nilgiri Kodanad Estate tea (15 bags)",
+          "ko": "닐기리 코다나드 다원 홍차 (티백 15개)"
         }
-      ]
+      ],
+      "menuPriceScope_i18n": {
+        "ja": "紅茶2商品の価格は記載の容量に対する通販の税込価格です。店頭の茶葉や焼き菓子の品ぞろえは営業日によって変わります。",
+        "zh": "两款茶标注的是相应规格的网店含税价。门店每天供应的茶叶和糕点会有变化。",
+        "en": "The two tea prices are tax-inclusive online prices for the pack sizes shown. Tea and baking selections vary by opening day.",
+        "ko": "홍차 두 종류의 가격은 표시된 용량의 온라인 판매가이며 세금이 포함되어 있습니다. 매장의 차와 구움과자 구성은 영업일마다 달라집니다."
+      }
     },
     {
       "name": "creer ijima（クレエ・イジマ）",

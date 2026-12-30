@@ -117,6 +117,8 @@ E233-6000 代表图，不延长历史 PNG 精确授权；TrainVehicle 与 trains
 
 ### 3.1 观光详情与地图
 
+Cha Tea 复用店铺推荐区的图片、页内展开及四语价格说明。照片与具体商品的对应关系由 `tests/tourism-shops.test.cjs` 对照 `data/audits/tourism-cha-tea-20261231.json` 校验。
+
 | 能力 | 当前所有者 | 边界 |
 | --- | --- | --- |
 | 详情上下文、介绍、看点、指南、楼层、地图 | `js/tourism-core.js` / `TourismDetailCore` | 三类型共用；介绍转义后保留换行；沿用用户定位或手选当前车站，出口只取该站已核验且符合距离上限的出口 |
