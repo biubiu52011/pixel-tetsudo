@@ -190,6 +190,8 @@ test('三线地图显示真实换乘和异名站，西船桥京叶只作乘客�
   ['ChuoSobuLocal','Funabashi','Keisei','Keisei-Funabashi','out'],
   ['ChuoSobuLocal','Makuharihongo','KeiseiChiba','Keisei-Makuharihongo','out'],
   ['ChuoSobuLocal','Chiba','KeiseiChiba','Keisei-Chiba','out'],
+  ['ChuoSobuLocal','Chiba','ChibaMonorail1','Chiba','out'],
+  ['ChuoSobuLocal','Chiba','ChibaMonorail2','Chiba','out'],
   ...['JoetsuShinkansen','HokurikuShinkansen','YamagataShinkansen','AkitaShinkansen'].map(id=>['ChuoRapid','Tokyo',id,'Tokyo','in'])
  ];
  const cached=Object.fromEntries([...new Set(cases.flatMap(x=>[x[0],x[2]]))].map(id=>[id,map(id)]));

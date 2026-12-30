@@ -5119,3 +5119,36 @@ test('JobanLocal unowned line reference is mixed; explicit owner remains scoped'
  assert.deepEqual(Array.from(lookup('TokyoMetro').vehicleCandidates),['東京メトロ16000系']);
  assert.deepEqual(Array.from(lookup('Odakyu').vehicleCandidates),['小田急4000形']);
 });
+
+test('中央总武 2701 年末休日实时直通和有 SQL 身份的推定车辆仅显示参考图',()=>{
+  const line='ChuoSobuLocal',rail='odpt.Railway:JR-East.'+line,day='2026-12-30',holiday='odpt.Calendar:SaturdayHoliday';
+  const b={positionLineId:line,sourceRailway:rail,trainType:'odpt.TrainType:JR-East.Local',trainOperator:'JR-East',
+    serviceDate:day,calendarType:'holiday',serviceId:holiday,railDirection:'Eastbound'};
+  for(const [num,dir,asset] of [['1922Y','Eastbound','15000'],['1807Y','Westbound','800']]){
+    const p=live({...b,trainNumber:num,trainId:'odpt.Train:JR-East.ChuoSobuLocal.'+num,railDirection:dir});
+    const ref=root.TrainNumberPngRanges.matchChuoSobuLocalThroughPublishedFleetReference(p);
+    assert.ok(ref,num);assert.ok(ref.illustrationPng.includes(asset));assert.equal(ref.actualVehicleConfirmed,false);
+    assert.equal(marker(p,line).kind,'vehicle');
+    assert.equal(root.TrainNumberPngRanges.matchChuoSobuLocalThroughPublishedFleetReference({...p,calendarType:'weekday'}),null);
+  }
+  function plan(num,dir='Eastbound'){
+    const forward=dir==='Eastbound',start=forward?'Mitaka':'Nakano',end=forward?'Nakano':'Mitaka';
+    return sql({...b,trainNumber:num,trainId:line+'_'+num,railDirection:dir,stationIndex:2,
+      scheduledStopKeys:forward?['Mitaka','Kichijoji','NishiOgikubo','Nakano']:['Nakano','NishiOgikubo','Kichijoji','Mitaka'],
+      plannedTripId:'planned-trip:'+day+'|JR-East|'+encodeURIComponent(rail)+'|'+line+'|'+num+'|'+encodeURIComponent('odpt.RailDirection:'+dir)+'|'+start+'|18%3A00|'+end+'|'+end});
+  }
+  for(const [num,dir,asset] of [['1006B','Eastbound','500'],['1922Y','Eastbound','15000'],['1807Y','Westbound','800']]){
+    const p=plan(num,dir),ref=root.TrainNumberPngRanges.matchChuoSobuLocal2701ScheduledFleetReference(p);
+    assert.ok(ref,num);assert.ok(ref.illustrationPng.includes(asset));assert.equal(ref.model,null);
+    assert.equal(ref.actualVehicleConfirmed,false);assert.equal(ref.authorizesPNG,false);
+    const svg=marker(p,line);assert.equal(svg.kind,'vehicle');assert.equal(svg.planned,true);
+    assert.equal(svg.illustrative,true);
+    assert.equal(svg.illustrationRole,'chuo-sobu-2701-scheduled-fleet-reference-not-actual');
+    for(const patch of [{plannedTripId:'invalid'},{calendarType:'weekday'},{serviceId:'odpt.Calendar:Weekday'},
+      {stationIndex:12},{vehicleFormationConflict:true},{actualVehicleConfirmed:true},
+      {railDirection:dir==='Eastbound'?'Westbound':'Eastbound'},{sourceRailway:'odpt.Railway:TokyoMetro.Tozai'}])
+      assert.equal(root.TrainNumberPngRanges.matchChuoSobuLocal2701ScheduledFleetReference({...p,...patch}),null,JSON.stringify(patch));
+  }
+  assert.equal(root.TrainNumberPngRanges.matchChuoSobuLocal2701ScheduledFleetReference(plan('1916Y')),null);
+  assert.equal(root.TrainNumberPngRanges.matchChuoSobuLocal2701ScheduledFleetReference(plan('9444B')),null);
+});

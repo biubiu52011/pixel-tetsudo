@@ -218,3 +218,37 @@ test('JobanLocal year-end holiday calendar agrees across Edge, browser, and 04:0
  assert.deepEqual(Array.from(rows,p=>p.trainNumber),['1713K']);
  assert.equal(rows[0].calendarType,'holiday');
 });
+
+test('中央总武年末年始按 JST 营业日选择休日，拒绝平日推定',()=>{
+ const holiday='odpt.Calendar:SaturdayHoliday',weekday='odpt.Calendar:Weekday';
+ let now=Date.parse('2026-12-30T09:05:00Z');
+ class FakeDate extends Date{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}}
+ const window={},ctx={window,Date:FakeDate,console:{debug(){},warn(){},log(){},error(){}}};
+ for(const file of ['data/core/runtime-config.js','js/train-position-estimator.js'])
+   vm.runInNewContext(fs.readFileSync(file,'utf8'),ctx);
+ const est=window.TrainPositionEstimator,id='ChuoSobuLocal';
+ for(const date of ['2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03']){
+   assert.deepEqual(Array.from(calendars(date,id)),[holiday]);
+   assert.deepEqual(Array.from(est.getCalendarsForDate(date,id)),[holiday]);
+ }
+ for(const date of ['2026-12-29','2027-01-04']){
+   assert.deepEqual(Array.from(calendars(date,id)),[weekday]);
+   assert.deepEqual(Array.from(est.getCalendarsForDate(date,id)),[weekday]);
+ }
+ assert.deepEqual(Array.from(calendars('2026-12-30','ChuoRapid')),[weekday]);
+ assert.deepEqual(Array.from(est.getCalendarsForDate('2026-12-30','ChuoRapid')),[weekday]);
+ now=Date.parse('2026-12-29T18:59:59Z');assert.deepEqual(Array.from(est.getCurrentCalendars(id)),[weekday]);
+ now=Date.parse('2026-12-29T19:00:00Z');assert.deepEqual(Array.from(est.getCurrentCalendars(id)),[holiday]);
+ now=Date.parse('2027-01-03T18:59:59Z');assert.deepEqual(Array.from(est.getCurrentCalendars(id)),[holiday]);
+ now=Date.parse('2027-01-03T19:00:00Z');assert.deepEqual(Array.from(est.getCurrentCalendars(id)),[weekday]);
+ now=Date.parse('2026-12-30T09:05:30Z');
+ const line={stations:['Mitaka','Kichijoji','Nishi-Ogikubo','Ogikubo','Asagaya','Koenji','Nakano']};
+ const plan=(n,cal)=>({'@id':'test:'+n,'odpt:trainNumber':n,'odpt:railway':'odpt.Railway:JR-East.ChuoSobuLocal',
+   'odpt:trainType':'odpt.TrainType:JR-East.Local','odpt:railDirection':'odpt.RailDirection:Eastbound',
+   'odpt:calendar':cal,_positionSource:'supabase-train-run',_sqlLineId:id,_serviceDate:'2026-12-30',
+   'odpt:trainTimetableObject':[{'odpt:departureStation':'odpt.Station:JR-East.ChuoSobuLocal.Mitaka','odpt:departureTime':'18:00'},
+   {'odpt:arrivalStation':'odpt.Station:JR-East.ChuoSobuLocal.Nakano','odpt:arrivalTime':'18:10'}]});
+ const rows=est.estimateLinePositions(id,line,[plan('1922Y',holiday),plan('1916Y',weekday),plan('1804B','')],{},'JR-East',{[id]:line});
+ assert.deepEqual(Array.from(rows,p=>p.trainNumber),['1922Y']);
+ assert.equal(rows[0].calendarType,'holiday');
+});

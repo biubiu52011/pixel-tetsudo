@@ -7453,6 +7453,9 @@
     var date=String(p.serviceDate||"");
     var direction=String(p.railDirection||"").split(/[.:]/).pop();
     var calendar=sourceCalendar(p);
+    var cfg=root.RuntimeConfig||{};
+    var scoped=cfg.publishedServiceCalendarOverride&&cfg.publishedServiceCalendarOverride("ChuoSobuLocal",date);
+    if(scoped&&calendar!=="holiday")return null;
     // 日历必须来自现有计划上下文；不能把号码后缀当作来源。
     if (!/^[0-9]{3,4}[YA]$/.test(number) ||
         String(p.trainId||"") !== "odpt.Train:JR-East.ChuoSobuLocal."+number ||
@@ -7519,6 +7522,102 @@
       actualVehicleConfirmed:false,model:null,formationId:null,
       candidateModels:metro?Object.keys(tozaiMetroArtwork):[model],
       illustrationModel:model,illustrationPng:png,status:"UNCONFIRMED_PUBLISHED_THROUGH_FLEET_REFERENCE"};
+  }
+
+  // 2701 JR official 659d1/u1/d2/u2: regular B/C complete numbers only.
+  // No special 9xxx services, no extension of historical clocks or actual fleet evidence.
+  var chuoSobu2701RegularNumbers=Object.freeze({
+    weekday_Westbound:Object.freeze("437B 457B 403C 485B 409B 501C 513B 505B 587B 577B 545B 539B 541B 605C 643B 589B 607B 631B 623B 615B 619B 683B 653B 603B 647B 675B 669B 759B 601B 693B 729B 763B 637B 797B 755B 791B 795B 779B 771B 757B 727B 749B 711B 733B 767B 703C 877B 761B 717B 839B 773B 887B 765B 881B 721B 885B 845B 809B 801C 825B 813B 851B 805B 907B 841B 805C 969B 807C 919B 935B 915B 989B 953B 943B 983B 931B 923B 929B 1055B 903B 1039B 1075B 1059B 1081B 1011B 1003C 1091B 1057B 1049B 1121B 1077B 1109B 1145B 1107C 1165B 1135B 1105B 1105C 1101C 1283B 1113B 1223B 1289B 1255B 1243B 1253B 1219B 1231B 1215B 1311B 1203B 1339B 1275B 1359B 1329B 1377B 1303C 1345B 1357B 1349B 1321B 1405B 1381B 1401C 1491B 1413B 1435B 1465B 1409B 1405C 1407C 1519B 1423B 1589B 1455B 1543B 1583B 1575B 1531B 1529B 1511B 1503B 1539B 1657B 1673B 1553B 1677B 1615B 1601C 1645B 1649B 1659B 1617B 1621B 1609B 1681B 1791B 1603C 1719B 1735B 1763B 1705B 1723B 1705C 1707C 1713B 1811B 1755B 1765B 1837B 1785B 1829B 1899B 1827B 1883B 1831B 1839B 1889B 1807B 1841B 1843B 1915B 1869B 1875B 1925B 1851B 1959B 1961B 1945B 1981B 1957B 1953B 1917B 1923B 1901C 1991B 1949B 1987B 2035B 2063B 2009B 2005C 2007C 2003C 2013B 2089B 2065B 2085B 2099B 2111B 2155B 2107B 2137B 2141B 2127B 2183B 2139B 2151B 2291B 2243B 2269B 2225B 2259B 2261B 2281B 2287B 2389B 2363B 2323B 2349B 2335B 2309B 2403C 2465B 2499B".split(" ")),
+    weekday_Eastbound:Object.freeze("412B 486B 444B 540B 488B 530B 514B 482B 402B 674B 568B 500B 692B 536B 654B 590B 678B 556B 648B 610B 766B 502C 760B 616B 662B 772B 664B 720B 684B 670B 608B 626B 600C 632B 612B 776B 604B 738B 704C 786B 706C 780B 734B 744B 788B 740B 724B 742B 750B 882B 706B 730B 868B 722B 814B 828B 818B 852B 802B 846B 874B 870B 858B 892B 810B 862B 802C 854B 890B 938B 956B 948B 980B 976B 916B 944B 972B 964B 920B 1004B 908B 1000C 1006C 1012B 1034B 1088B 1004C 1042B 1082B 1018B 1122B 1014B 1154B 1102B 1152B 1174B 1130B 1128B 1110B 1102C 1138B 1256B 1158B 1220B 1276B 1280B 1244B 1290B 1248B 1234B 1204B 1208B 1300C 1206C 1312B 1322B 1364B 1354B 1304C 1382B 1318B 1330B 1388B 1410B 1342B 1438B 1474B 1452B 1428B 1414B 1402B 1444B 1456B 1458B 1520B 1476B 1580B 1500C 1502C 1548B 1534B 1504B 1508B 1504C 1590B 1512B 1618B 1564B 1684B 1654B 1626B 1606C 1682B 1622B 1630B 1688B 1606B 1610B 1642B 1668B 1736B 1674B 1772B 1728B 1750B 1776B 1702B 1760B 1738B 1744B 1756B 1794B 1740B 1752B 1796B 1714B 1816B 1700C 1880B 1724B 1890B 1848B 1858B 1886B 1820B 1862B 1808B 1822B 1804C 1802C 1818B 1912B 1834B 1964B 1804B 1984B 1906C 1998B 1910B 1954B 1988B 1936B 1940B 1928B 1926B 1982B 2074B 2038B 2006B 2050B 2042B 2044B 2068B 2056B 2024B 2016B 2058B 2060B 2190B 2080B 2186B 2152B 2162B 2122B 2100C 2148B 2134B 2288B 2108B 2284B 2202C 2212B 2254B 2264B 2236B 2298B 2210B 2326B 2306B 2340B 2390B 2382B 2338B 2358B 2350B 2342B 2424B 2486B".split(" ")),
+    holiday_Westbound:Object.freeze("433B 457B 431B 571B 485B 409B 617B 519B 529B 545B 601C 511B 615B 673B 649B 659B 707C 603B 641B 651B 739B 699B 775B 633B 767B 661B 791B 721B 795B 757B 779B 783B 789B 731B 771B 855B 785B 897B 805C 825B 829B 809B 807B 817B 801C 819B 803B 811B 951B 837B 999B 973B 927B 959B 935B 915B 939B 949B 967B 907C 1061B 941B 1043B 1091B 1097B 1075B 1089B 1069B 1055B 1095B 1087B 1057B 1181B 1083B 1109B 1129B 1137B 1185B 1119B 1105C 1111B 1103B 1115B 1107B 1273B 1101C 1259B 1227B 1241B 1251B 1249B 1299B 1207C 1267B 1269B 1235B 1391B 1239B 1397B 1321B 1383B 1361B 1355B 1343B 1357B 1387B 1305C 1375B 1429B 1389B 1437B 1495B 1401C 1481B 1411B 1409B 1407B 1415B 1499B 1485B 1527B 1419B 1541B 1503B 1539B 1573B 1507C 1559B 1535B 1569B 1543B 1551B 1621B 1549B 1683B 1667B 1689B 1691B 1623B 1697B 1675B 1605C 1609B 1661B 1795B 1655B 1763B 1787B 1719B 1729B 1715B 1737B 1785B 1799B 1759B 1711B 1803B 1707B 1873B 1839B 1865B 1827B 1869B 1841B 1851B 1843B 1821B 1807C 1983B 1835B 1991B 1989B 1997B 1925B 1905C 1949B 1961B 1967B 1937B 1923B 2063B 1975B 2029B 2087B 2085B 2095B 2059B 2055B 2019B 2015B 2165B 2199B 2169B 2111B 2107B 2139B 2183B 2127B 2141B 2243B 2207C 2235B 2289B 2225B 2205C 2349B 2361B 2323B 2363B 2387B 2495B 2419B 2499B".split(" ")),
+    holiday_Eastbound:Object.freeze("418B 428B 444B 410B 572B 402B 450B 698B 532B 660B 590B 620B 556B 582B 530B 670B 684B 704C 624B 688B 608B 616B 618B 662B 710B 728B 736B 744B 772B 700C 758B 702B 714B 750B 748B 898B 706C 826B 840B 834B 890B 838B 874B 866B 868B 860B 894B 970B 956B 996B 982B 988B 928B 954B 984B 916B 904C 980B 1002B 908B 1006B 1036B 1000C 1018B 1026B 1010B 1050B 1014B 1098B 1072B 1166B 1058B 1134B 1140B 1138B 1148B 1120B 1106C 1160B 1168B 1142B 1190B 1286B 1196B 1274B 1282B 1288B 1254B 1294B 1256B 1280B 1204C 1208B 1228B 1314B 1236B 1384B 1300C 1318B 1310B 1302B 1306B 1372B 1398B 1358B 1326B 1468B 1340B 1450B 1438B 1448B 1406C 1466B 1434B 1490B 1442B 1496B 1420B 1504C 1482B 1560B 1588B 1554B 1556B 1586B 1574B 1528B 1508B 1536B 1594B 1698B 1500C 1610B 1618B 1606B 1614B 1638B 1684B 1626B 1658B 1640B 1602B 1742B 1672B 1706C 1764B 1734B 1768B 1788B 1750B 1724B 1720B 1748B 1782B 1766B 1790B 1822B 1896B 1874B 1804C 1886B 1860B 1894B 1836B 1854B 1862B 1818B 1828B 1914B 1984B 1998B 1958B 1910B 1902B 1906B 1972B 1938B 1964B 1926B 2068B 2040B 2050B 2042B 2020B 2006C 2082B 2034B 2090B 2088B 2096B 2124B 2104C 2174B 2148B 2160B 2136B 2122B 2162B 2128B 2186B 2284B 2294B 2258B 2254B 2218B 2264B 2298B 2210B 2306B 2338B 2382B 2326B 2340B 2342B 2434B 2404C".split(" "))
+  });
+  var chuoSobu2701Stations="Mitaka Kichijoji NishiOgikubo Ogikubo Asagaya Koenji Nakano HigashiNakano Okubo Shinjuku Yoyogi Sendagaya Shinanomachi Yotsuya Ichigaya Iidabashi Suidobashi Ochanomizu Akihabara Asakusabashi Ryogoku Kinshicho Kameido Hirai ShinKoiwa Koiwa Ichikawa MotoYawata ShimosaNakayama NishiFunabashi Funabashi HigashiFunabashi Tsudanuma Makuharihongo Makuhari ShinKemigawa Inage NishiChiba Chiba".split(" ");
+  function matchChuoSobuLocal2701ScheduledFleetReference(p) {
+    if (!p || p.estimated!==true || p.positionSource!=="supabase-train-run" ||
+        p.realtimePositionRecordPresent===true || p.positionLineId!=="ChuoSobuLocal" ||
+        String(p.displayLineId||p.positionLineId)!=="ChuoSobuLocal" ||
+        p.sourceRailway!=="odpt.Railway:JR-East.ChuoSobuLocal" ||
+        p.trainType!=="odpt.TrainType:JR-East.Local" ||
+        [p.trainOperator,p.operator].some(function(op){return op&&op!=="JR-East"&&op!=="odpt.Operator:JR-East";}) ||
+        /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||"")) ||
+        p.vehicleIdentityStatus==="EXACT" || p.vehicleResolvedUpstream===true ||
+        p.vehicleResolvedFromRealtime===true || p.actualVehicleConfirmed===true ||
+        p.vehicleFormationId || p.vehicleFormationConflict || p.vehicleArtworkConflict ||
+        p.physicalCarEvidenceConflict || p.realtimeVehicleType || p.realtimeDerivedVehicleType ||
+        p.vehicleType || p.vehicleIconPath ||
+        (Array.isArray(p.vehicleFormationCandidates)&&p.vehicleFormationCandidates.length) ||
+        (p.vehicleResolution&&(p.vehicleResolution.identityStatus==="EXACT"||p.vehicleResolution.physicalCarEvidenceConflict===true)) ||
+        (p.vehicleResolutionLineId&&p.vehicleResolutionLineId!=="ChuoSobuLocal") ||
+        (p.vehiclePlan&&(p.vehiclePlan.confirmed===true||p.vehiclePlan.status==="PLANNED_MODEL")) ||
+        p.handoverEvidenceOnly===true) return null;
+    var number=String(p.trainNumber||""),date=String(p.serviceDate||""),
+        dir=String(p.railDirection||"").split(/[.:]/).pop(),cal=sourceCalendar(p);
+    var parsed=new Date(date+"T12:00:00Z"),cfg=root.RuntimeConfig||{};
+    var scoped=cfg.publishedServiceCalendarOverride&&cfg.publishedServiceCalendarOverride("ChuoSobuLocal",date);
+    if (!/^[0-9]{3,4}[BCYA]$/.test(number) || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+        !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0,10)!==date ||
+        date<"2026-12-21"||date>="2027-03-13"||!cal||
+        (scoped&&(cal!=="holiday"||p.serviceId!==scoped))||
+        !["Eastbound","Westbound"].includes(dir)||
+        (parseInt(number,10)%2===0)!==(dir==="Eastbound")||
+        p.trainId!=="ChuoSobuLocal_"+number) return null;
+    // Require the SQL adapter's exact dated canonical or scoped service identity.
+    if (![p.plannedTripId,p.timetableIdentity].filter(Boolean).some(function(id){
+      id=String(id);
+      var prefix="canonical-sql-trip:"+date+":";
+      if(id.startsWith(prefix)){
+        var cid=id.slice(prefix.length);
+        return /^[1-9][0-9]*$/.test(cid)&&String(p.canonicalTimetableId||"")===cid;
+      }
+      if(!id.startsWith("planned-trip:"))return false;
+      try{
+        var key=id.slice("planned-trip:".length).split("|").map(decodeURIComponent);
+        return key.length>=10&&key[0]===date&&key[1]==="JR-East"&&key[2]===p.sourceRailway&&
+          key[3]==="ChuoSobuLocal"&&key[4]===number&&key[5]==="odpt.RailDirection:"+dir;
+      }catch(e){return false;}
+    })) return null;
+    function stationIndex(value){
+      var key=String(value||"").split(".").pop().replace(/-/g,"").toLowerCase();
+      return chuoSobu2701Stations.findIndex(function(st){return st.toLowerCase()===key;});
+    }
+    var station=p.stationId?stationIndex(p.stationId):p.stationIndex;
+    if(!Number.isInteger(station)||station<0||station>=chuoSobu2701Stations.length||
+        !Array.isArray(p.scheduledStopKeys))return null;
+    var stops=p.scheduledStopKeys.map(stationIndex).filter(function(i){return i>=0;});
+    if(stops.length<2||!stops.includes(station)||
+        stops.some(function(i,n){return n>0&&(dir==="Eastbound"?i<=stops[n-1]:i>=stops[n-1]);}))return null;
+    var model,png,owner,candidates,metroNumber;
+    if(/[BC]$/.test(number)){
+      if(!(chuoSobu2701RegularNumbers[cal+"_"+dir]||[]).includes(number))return null;
+      model="E231系500番台";owner="JR-East";
+      png="../images/列车/JR東日本/JR東日本_E231系_500番台_中央・総武線各駅停車.png";
+      candidates=[model,"E231系0番台（中央・総武線各駅停車）","E235系0番台（中央・総武線各駅停車）"];
+    } else {
+      // Holiday through services only on the Mitaka--Nakano side.
+      // No extrapolation to the weekday Nishi-Funabashi through corridor.
+      if(cal!=="holiday"||stops.some(function(i){return i>6;}))return null;
+      var pairs=(chuoSobuTozai2701PublishedPairs[cal+"_"+dir]||[]).filter(function(pair){return pair.split(":")[0]===number;});
+      if(pairs.length!==1)return null;
+      metroNumber=pairs[0].split(":")[1];owner=metroNumber.endsWith("S")?"TokyoMetro":"JR-East";
+      model=owner==="TokyoMetro"?"東京メトロ15000系":"E231系800番台（東西線直通）";
+      png=owner==="TokyoMetro"?tozaiMetroArtwork[model]:"../images/列车/JR東日本/JR東日本_E231系_800番台.png";
+      candidates=owner==="TokyoMetro"?Object.keys(tozaiMetroArtwork):[model];
+    }
+    if(!chuoSobuThroughOwnerMatches(p,owner))return null;
+    var labels=[].concat(p.plannedVehicleCandidates||[]);
+    if(p.vehiclePlan&&p.vehiclePlan.evidenceRole!=="route-fleet-reference")
+      labels=labels.concat(p.vehiclePlan.models||[]);
+    if(p.canonicalPlannedVehicleReference&&p.canonicalPlannedVehicleReference.model)
+      labels.push(p.canonicalPlannedVehicleReference.model);
+    if(labels.some(function(v){return !candidates.includes(v);}))return null;
+    var garage=root.VehicleGaragePngMap;
+    if(!png||!garage||typeof garage.matchModelPath!=="function"||!garage.matchModelPath(model,png,"ChuoSobuLocal"))return null;
+    return {lineId:"ChuoSobuLocal",trainNumber:number,metroNumber:metroNumber,serviceDate:date,
+      numberSource:"2701-official-number-and-scoped-sql-position",referenceOnly:true,
+      authorizesIllustration:true,authorizesPNG:false,actualVehicleConfirmed:false,model:null,formationId:null,
+      candidateModels:candidates,illustrationModel:model,illustrationPng:png,
+      status:"UNCONFIRMED_SCHEDULED_FLEET_REFERENCE"};
   }
 
   // Tobu's Kameido / Daishi A/B/C and nD values are published timetable
@@ -7653,6 +7752,7 @@
     matchChuoSobuLocalThroughLiveReference:matchChuoSobuLocalThroughLiveReference,
     chuoSobuTozai2701PublishedPairs:chuoSobuTozai2701PublishedPairs,
     matchChuoSobuLocalThroughPublishedFleetReference:matchChuoSobuLocalThroughPublishedFleetReference,
+    matchChuoSobuLocal2701ScheduledFleetReference:matchChuoSobuLocal2701ScheduledFleetReference,
     matchItoFleetCandidates:matchItoFleetCandidates,
     matchHachikoSouthCandidates:matchHachikoSouthCandidates,
     txPublishedNumberBands:txPublishedNumberBands,

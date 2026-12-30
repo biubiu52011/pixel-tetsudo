@@ -34117,6 +34117,20 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://tef.or.jp/tmg/access.html"
+        },
+        {
+          "station": "Chiba",
+          "lineId": "ChibaMonorail1",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://media.jreast.co.jp/articles/2349"
+        },
+        {
+          "station": "Chiba",
+          "lineId": "ChibaMonorail2",
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://media.jreast.co.jp/articles/2349"
         }
       ],
       "nameZh": "中央·总武缓行线",
@@ -47603,8 +47617,9 @@
         {
           "station": "Chiba",
           "lineId": "ChuoSobuLocal",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://media.jreast.co.jp/articles/2349"
         },
         {
           "station": "Chiba",
@@ -47703,8 +47718,9 @@
         {
           "station": "Chiba",
           "lineId": "ChuoSobuLocal",
-          "type": "in",
-          "note": ""
+          "type": "out",
+          "note": "",
+          "evidenceUrl": "https://media.jreast.co.jp/articles/2349"
         },
         {
           "station": "Chiba",

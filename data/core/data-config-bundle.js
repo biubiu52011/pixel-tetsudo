@@ -1300,10 +1300,10 @@ window.getTransferHint = function(stationId, lang) {
   });
 
   // JR East official 2026-10-22 (p.8): 2026-12-30 through 2027-01-03
-  // holiday diagram. This scoped repair applies only to JobanLocal.
+  // holiday diagram. This scoped repair covers JobanLocal and ChuoSobuLocal.
   // https://www.jreast.co.jp/press/2026/20261022_ho.pdf
   function publishedServiceCalendarOverride(lineId, serviceDate) {
-    return lineId === "JobanLocal" && typeof serviceDate === "string" &&
+    return (lineId === "JobanLocal" || lineId === "ChuoSobuLocal") && typeof serviceDate === "string" &&
       /^\d{4}-\d{2}-\d{2}$/.test(serviceDate) &&
       serviceDate >= "2026-12-30" && serviceDate <= "2027-01-03"
       ? "odpt.Calendar:SaturdayHoliday" : null;
