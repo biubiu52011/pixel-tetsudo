@@ -1866,6 +1866,9 @@
                 "odpt.Railway:JR-East.NambuBranch") return;
           if (targetLine) {
             var lid = targetLine.lid;
+            var calendarConfig = window.RuntimeConfig || {};
+            var scopedCalendar = calendarConfig.publishedServiceCalendarOverride &&
+              calendarConfig.publishedServiceCalendarOverride(lid, _snapshotServiceDate);
             var idx = targetLine.idx;
             var lineMeta = (allLines && allLines[lid]) || targetLine.line || {};
             var operationRules = lineMeta.operationRules || {};
@@ -1900,7 +1903,7 @@
               trainNumberKind: _numberKind,
               sourceTripId: String(t["gtfs:tripId"] || ""),
               serviceDate: _snapshotServiceDate,
-              calendarType: _snapshotPlanCalendarType,
+              calendarType: scopedCalendar ? "holiday" : _snapshotPlanCalendarType,
               delayMin: delayMin,
               railDirection: directionName,
               destinationStation: destStation,
@@ -1962,7 +1965,7 @@
                    operationCode: positionData.operationCode,
                   stationIndex:idx,trainType:rawType,destinationStation:destStations,trainId:trainId,
                   fromStation:fromId,toStation:t["odpt:toStation"]||"",
-                  serviceDate:_snapshotServiceDate,serviceTime:_snapshotServiceTime,calendarType:_snapshotCalendarType,
+                  serviceDate:_snapshotServiceDate,serviceTime:_snapshotServiceTime,calendarType:scopedCalendar ? "holiday" : _snapshotCalendarType,
                   positionSource:"realtime-api",
                   carComposition:t["odpt:carComposition"] != null ? t["odpt:carComposition"] : t.carComposition,
                   formationId:_sourceFormation,realtimeVehicleType: odptVehicleType,

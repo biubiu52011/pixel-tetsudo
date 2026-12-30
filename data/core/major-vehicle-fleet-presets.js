@@ -814,6 +814,13 @@
       if (owner && owner !== (row.vehicleOwner || row.operator)) break;
       var models = row.modelsByService ? row.modelsByService[suffix] : row.models;
       var scopedPresetId = row.id, scopedSourceUrl = row.sourceUrl;
+      // Without explicit ownership, JobanLocal's through operation is a
+      // mixed fleet, not a JR-only E233 assignment.
+      if (row.id === 'jr-joban-local' && !owner) {
+        models = ['E233系2000番台','東京メトロ16000系','小田急4000形'];
+        scopedPresetId = 'jr-joban-local-through-fleet';
+        scopedSourceUrl = 'https://timetables.jreast.co.jp/2701/timetable-v/641d2.html';
+      }
       // 223-5500 is a north-section LOCAL fleet reference only. Mixed or
       // unknown routes stay on the broad historical line fleet candidates.
       // Never use number suffixes or this reference to select a physical set.

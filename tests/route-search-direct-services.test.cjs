@@ -559,3 +559,16 @@ test('第34批御花畑西武秩父：官方步行10–15分、保守15分、双
  for(const [s,t] of [['CR-Chichibu','Yokose'],['Yokose','CR-Chichibu']]){const r=api.findRoute(s,t,'combo',blocked);assert.ok(r);const ts=r.routeSegments.filter(v=>v.type==='transfer');assert.equal(ts.length,1);assert.equal(ts[0].walking,true);assert.equal(ts[0].walkingDuration,15);assert.equal(ts[0].through,false);}
  const compact=JSON.parse(fs.readFileSync('data/core/railway_data.compact.json','utf8'));for(const k of [a,b,'Enoshima','OdakyuEnoshima','Tokaido','TokaidoMain','ShonanShinjuku'])assert.deepEqual(compact.lines[k],lines[k]);assert.equal(fs.readFileSync('data/core/railway-data.file.js','utf8'),'window.RAILWAY_DATA = '+JSON.stringify(data)+';\n');
 });
+
+test('JobanLocal dated weekday plan cannot enter holiday journey, unrelated lines unchanged',async()=>{
+ const date='2026-12-30',scope='JobanLocal';
+ const window=setup({[scope]:[run({_sqlLineId:scope,_serviceDate:date}),run({_sqlLineId:scope,_serviceDate:date,
+   'odpt:calendar':'odpt.Calendar:SaturdayHoliday','odpt:trainNumber':'holiday'})]});
+ window.RailwayDB.getAllLines()[scope]={stations:['Airport','Terminal']};
+ window.LINE_STATION_ORDER[scope]={Airport:0,Terminal:1};
+ vm.runInNewContext(fs.readFileSync('data/core/runtime-config.js','utf8'),{window});
+ const seg=[{type:'ride',lineId:scope,fromStation:'Airport',toStation:'Terminal'}];
+ const p=await window.RouteTimetable.enrichSegments(seg,{mode:'depart',date,time:'12:00'});
+ assert.equal(p.diagnostics[0].coverage.calendarMismatchCount,1);
+ assert.equal(p.times[0].train,'holiday');
+});

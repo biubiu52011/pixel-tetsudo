@@ -526,6 +526,16 @@
     "2027": Object.freeze(["01-01","01-11","02-11","02-23","03-21","03-22","04-29","05-03","05-04","05-05","07-19","08-11","09-20","09-23","10-11","11-03","11-23"])
   });
 
+  // JR East official 2026-10-22 (p.8): 2026-12-30 through 2027-01-03
+  // holiday diagram. This scoped repair applies only to JobanLocal.
+  // https://www.jreast.co.jp/press/2026/20261022_ho.pdf
+  function publishedServiceCalendarOverride(lineId, serviceDate) {
+    return lineId === "JobanLocal" && typeof serviceDate === "string" &&
+      /^\d{4}-\d{2}-\d{2}$/.test(serviceDate) &&
+      serviceDate >= "2026-12-30" && serviceDate <= "2027-01-03"
+      ? "odpt.Calendar:SaturdayHoliday" : null;
+  }
+
   // ========== 性能调优参数 ==========
 
   /** ODPT API 最小请求间隔（毫秒）。 */
@@ -613,6 +623,7 @@
     POSITION_INTERVAL: POSITION_INTERVAL,
     TRAIN_WARMUP_LINES: TRAIN_WARMUP_LINES,
     PUBLISHED_JP_HOLIDAYS: PUBLISHED_JP_HOLIDAYS,
+    publishedServiceCalendarOverride: publishedServiceCalendarOverride,
     // ODPT 缓存 / 轮询 / 存储 key
     ODPT_TIMETABLE_CACHE_KEY: ODPT_TIMETABLE_CACHE_KEY,
     ODPT_LEGACY_LS_CACHE_KEY: ODPT_LEGACY_LS_CACHE_KEY,

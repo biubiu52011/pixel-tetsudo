@@ -83,7 +83,14 @@
        /historical.source.number.not.current.verified/i.test(String(row._sqlTrainNumberVerification||'')));
   }
   // Classify a source snapshot without claiming the number of absent trains.
-  function auditRows(rows,ctx){
+  function matchesCalendar(row,ctx,scope,cal){
+    var cfg=window.RuntimeConfig||{};
+    var scoped=cfg.publishedServiceCalendarOverride &&
+      cfg.publishedServiceCalendarOverride(scope||row._sqlLineId,ctx.date);
+    return scoped ? cal===scoped.split(':').pop() :
+      !!row._serviceDate || (!!cal && ctx.calendars.indexOf(cal)>=0);
+  }
+  function auditRows(rows,ctx,scope){
     var counts={rowCount:rows.length,historicalReferenceCount:0,wrongDateCount:0,
       calendarMismatchCount:0,dateVerifiedRowCount:0,dateUnverifiedRowCount:0,invalidRowCount:0};
     rows.forEach(function(row){
@@ -91,7 +98,7 @@
       if(isHistoricalReference(row)){counts.historicalReferenceCount++;return;}
       if(row._serviceDate&&row._serviceDate!==ctx.date){counts.wrongDateCount++;return;}
       var cal=String(row['odpt:calendar']||'').split(':').pop();
-      if(!row._serviceDate&&(!cal||ctx.calendars.indexOf(cal)<0)){counts.calendarMismatchCount++;return;}
+      if(!matchesCalendar(row,ctx,scope,cal)){counts.calendarMismatchCount++;return;}
       if(row._timetableDateVerified===true&&row._serviceDate===ctx.date)counts.dateVerifiedRowCount++;
       else counts.dateUnverifiedRowCount++;
     });
@@ -140,7 +147,7 @@
     rows.forEach(function(tt) {
       if (!tt || isHistoricalReference(tt) || (tt._serviceDate && tt._serviceDate !== ctx.date)) return;
       var cal = String(tt['odpt:calendar'] || '').split(':').pop();
-      if (!tt._serviceDate && (!cal || ctx.calendars.indexOf(cal) < 0)) return;
+      if (!matchesCalendar(tt,ctx,scope,cal)) return;
       var stops = tt['odpt:trainTimetableObject'] || [];
       for (var i = 0; i < stops.length; i++) {
         var stop = stops[i];
@@ -522,7 +529,7 @@
       var diagnostics=rides.map(function(r,i){
         var ss=sources(r),source=ss[0].source;
         var sourceAudit=ss.map(function(v){return Object.assign({lineId:v.id,reason:v.source.reason,status:v.source.status||null},
-          auditRows(v.source.rows,ctx));});
+          auditRows(v.source.rows,ctx,v.id));});
         var counts=auditRows([],ctx);
         sourceAudit.forEach(function(a){Object.keys(counts).forEach(function(k){counts[k]+=a[k];});});
         var count=counts.rowCount,historical=counts.historicalReferenceCount;

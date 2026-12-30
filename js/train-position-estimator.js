@@ -177,7 +177,7 @@
   function _jstNow() { return new Date(Date.now() + 9 * 60 * 60 * 1000); }
 
   // ========== 日历判定 ==========
-  function _calendarsForJstDate(now) {
+  function _calendarsForJstDate(now, lineId) {
     var day = now.getUTCDay(); // 0=Sunday, 6=Saturday
       // 明确的服务日覆盖来自权威日历
       // 数据；不得仅凭星期几猜测日本节假日。
@@ -185,6 +185,9 @@
       var dateKey = now.getUTCFullYear() + "-" +
         String(now.getUTCMonth() + 1).padStart(2, "0") + "-" +
         String(now.getUTCDate()).padStart(2, "0");
+      var cfg = window.RuntimeConfig || {};
+      var scoped = cfg.publishedServiceCalendarOverride && cfg.publishedServiceCalendarOverride(lineId, dateKey);
+      if (scoped) return [scoped];
       var overrides = window.RuntimeConfig && window.RuntimeConfig.SERVICE_DAY_CALENDAR;
       var override = overrides && Object.prototype.hasOwnProperty.call(overrides, dateKey)
         ? overrides[dateKey] : null;
@@ -207,29 +210,29 @@
   // Public date-scoped calendar lookup for rolling-stock reference and other
   // timetable consumers. Reuse the SAME Japan holiday/override policy as
   // live positions without changing the estimator's position logic.
-  function getCalendarsForDate(serviceDate) {
+  function getCalendarsForDate(serviceDate, lineId) {
     var day = String(serviceDate || "").slice(0, 10);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return [];
     var jstDate = new Date(day + "T12:00:00Z");
     if (isNaN(jstDate.getTime()) ||
         jstDate.toISOString().slice(0, 10) !== day) return [];
-    return _calendarsForJstDate(jstDate);
+    return _calendarsForJstDate(jstDate, lineId);
   }
 
-  function getCurrentCalendars() {
+  function getCurrentCalendars(lineId) {
     try {
       // 铁路服务日历使用 JST，并在 04:00 切换服务日。
       var now = _jstNow();
       if (now.getUTCHours() < 4) now.setUTCDate(now.getUTCDate() - 1);
-      return _calendarsForJstDate(now);
+      return _calendarsForJstDate(now, lineId);
     } catch(e) { return ["odpt.Calendar:Weekday"]; }
   }
 
   // 实时车型引用遵循墙上时钟日期的日历。
   // 位置时间轴仍使用 getCurrentCalendars()/getTokyoServiceDate()
   // 因此跨夜位置仍归属于前一个铁路服务日。
-  function getWallClockCalendars() {
-    try { return _calendarsForJstDate(_jstNow()); }
+  function getWallClockCalendars(lineId) {
+    try { return _calendarsForJstDate(_jstNow(), lineId); }
     catch(e) { return ["odpt.Calendar:Weekday"]; }
   }
 
@@ -243,6 +246,9 @@
   // current-date selection rather than re-declaring holiday dates in JS.
   // Never use another line, stale date, or unscoped timetable as authority.
   function trainCalendarMatches(calendar, currentCalendars, tt, lineId, serviceDate) {
+    var cfg = window.RuntimeConfig || {};
+    var scoped = cfg.publishedServiceCalendarOverride && cfg.publishedServiceCalendarOverride(lineId, serviceDate);
+    if (scoped) return calendar === scoped;
     if (!calendar) return true;
     if (lineId === "TsukubaExpress" && tt._positionSource === "supabase-train-run" &&
         tt._sqlLineId === lineId && tt._serviceDate === serviceDate) {
@@ -765,7 +771,7 @@
       if (!line || !line.stations || !Array.isArray(line.stations) || line.stations.length === 0) return [];
       if (!timetableData || !Array.isArray(timetableData) || timetableData.length === 0) return [];
 
-      var currentCalendars = getCurrentCalendars();
+      var currentCalendars = getCurrentCalendars(lineId);
       var currentMin = getCurrentMinutes();
       var motionSampleAt = Date.now();
       // SQL/ODPT 时刻表描述计划时刻。运营商/线路状态

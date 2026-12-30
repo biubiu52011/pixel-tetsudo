@@ -179,3 +179,42 @@ test('canonical GTFS partner eligibility requires every declared member, exact p
   assert.ok(source.includes('let omittedIncompleteRuns = suppressedCanonicalGtfsDateRuns +'));
   assert.ok(source.includes('suppressed_canonical_gtfs_date_runs: suppressedCanonicalGtfsDateRuns'));
 });
+
+test('JobanLocal year-end holiday calendar agrees across Edge, browser, and 04:00 service-day boundary',()=>{
+ const holiday='odpt.Calendar:SaturdayHoliday',weekday='odpt.Calendar:Weekday';
+ let now=Date.parse('2026-12-30T09:05:00Z');
+ class FakeDate extends Date{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}}
+ const window={},ctx={window,Date:FakeDate,console:{debug(){},warn(){},log(){},error(){}}};
+ for(const path of ['data/core/runtime-config.js','js/train-position-estimator.js'])
+   vm.runInNewContext(fs.readFileSync(path,'utf8'),ctx);
+ const est=window.TrainPositionEstimator;
+ for(const date of ['2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03']){
+   assert.deepEqual(Array.from(calendars(date,'JobanLocal')),[holiday]);
+   assert.deepEqual(Array.from(est.getCalendarsForDate(date,'JobanLocal')),[holiday]);
+ }
+ for(const date of ['2026-12-29','2027-01-04']){
+   assert.deepEqual(Array.from(calendars(date,'JobanLocal')),[weekday]);
+   assert.deepEqual(Array.from(est.getCalendarsForDate(date,'JobanLocal')),[weekday]);
+ }
+ assert.deepEqual(Array.from(est.getCalendarsForDate('2026-12-30','JobanMain')),[weekday]);
+ assert.deepEqual(Array.from(calendars('2026-12-30','JobanMain')),[weekday]);
+ now=Date.parse('2026-12-29T18:59:59Z');
+ assert.deepEqual(Array.from(est.getCurrentCalendars('JobanLocal')),[weekday]);
+ now=Date.parse('2026-12-29T19:00:00Z');
+ assert.deepEqual(Array.from(est.getCurrentCalendars('JobanLocal')),[holiday]);
+ now=Date.parse('2027-01-03T18:59:59Z');
+ assert.deepEqual(Array.from(est.getCurrentCalendars('JobanLocal')),[holiday]);
+ now=Date.parse('2027-01-03T19:00:00Z');
+ assert.deepEqual(Array.from(est.getCurrentCalendars('JobanLocal')),[weekday]);
+ // Synthetic service clocks, not claims about real dispatch.
+ now=Date.parse('2026-12-30T09:05:30Z');
+ const line={stations:['Kita-Senju','Ayase','Kameari','Kanamachi','Matsudo','Kita-Matsudo','Mabashi','Shin-Matsudo','Kita-Kogane','Minami-Kashiwa','Kashiwa','Kita-Kashiwa','Abiko','Tennodai','Toride']};
+ const plan=(n,cal)=>({'@id':'test:'+n,'odpt:trainNumber':n,'odpt:railway':'odpt.Railway:JR-East.JobanLocal',
+   'odpt:trainType':'odpt.TrainType:JR-East.Local','odpt:railDirection':'odpt.RailDirection:Outbound',
+   'odpt:calendar':cal,_positionSource:'supabase-train-run',_sqlLineId:'JobanLocal',_serviceDate:'2026-12-30',
+   'odpt:trainTimetableObject':[{'odpt:departureStation':'odpt.Station:JR-East.JobanLocal.Ayase','odpt:departureTime':'18:00'},
+   {'odpt:arrivalStation':'odpt.Station:JR-East.JobanLocal.Matsudo','odpt:arrivalTime':'18:10'}]});
+ const rows=est.estimateLinePositions('JobanLocal',line,[plan('1713K',holiday),plan('1719K',weekday),plan('1725S','')],{},'JR-East',{JobanLocal:line});
+ assert.deepEqual(Array.from(rows,p=>p.trainNumber),['1713K']);
+ assert.equal(rows[0].calendarType,'holiday');
+});

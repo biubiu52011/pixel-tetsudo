@@ -11,7 +11,8 @@ export function serviceCalendars(serviceDate: string, lineId?: string) {
   if (!Number.isFinite(day)) throw new Error("INVALID_SERVICE_DATE");
   // MIR official 2026-11-25 announcement: TX uses the combined holiday
   // diagram from Dec 30 through Jan 3, not a nationwide holiday override.
-  if (lineId === "TsukubaExpress" && serviceDate >= "2026-12-30" &&
+  // JR East 2026-10-22: Joban Local uses the holiday diagram Dec 30–Jan 3.
+  if ((lineId === "TsukubaExpress" || lineId === "JobanLocal") && serviceDate >= "2026-12-30" &&
       serviceDate <= "2027-01-03") return ["odpt.Calendar:SaturdayHoliday"];
   if (JP_HOLIDAYS[year].includes(serviceDate.slice(5)) || day === 0) {
     return ["odpt.Calendar:Holiday", "odpt.Calendar:SaturdayHoliday", "odpt.Calendar:Sunday"];

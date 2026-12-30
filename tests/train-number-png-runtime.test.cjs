@@ -5084,3 +5084,38 @@ test('JO 2701 成田特快新宿编组：共用时刻但独立车次的精确区
  for(const stationId of ['Nishi-Oi','Musashi-Kosugi','Yokohama','Ofuna'])
   assert.equal(api.matchJo2701FleetReference({...after,stationId}),null);
 });
+
+test('JobanLocal holiday live and SQL roster images preserve actual identity and reject stale or conflicting plans',()=>{
+ const api=root.TrainNumberPngRanges;
+ for(const number of ['1739S','1826K','1860E']){
+   const dir=parseInt(number)%2===0?'Inbound':'Outbound';
+   const p=jobanLocal2701(number,{serviceDate:'2026-12-30',calendarType:'holiday',railDirection:dir,
+     stationId:'ShimMatsudo'});
+   const model={K:'E233系2000番台',S:'東京メトロ16000系',E:'小田急4000形'}[number.slice(-1)];
+   assert.equal(marker(p,'JobanLocal').illustrationModel,model);
+   assert.equal(api.matchJobanLocal2701LiveFleetReference({...p,calendarType:'weekday'}),null);
+   const plan={...p,estimated:true,positionSource:'supabase-train-run',realtimePositionRecordPresent:false,
+     stationIndex:7,trainId:'JobanLocal_'+number,timetableDateVerified:false,serviceId:'odpt.Calendar:SaturdayHoliday',
+     timetableIdentity:'planned-trip:2026-12-30|JR-East|odpt.Railway%3AJR-East.JobanLocal|JobanLocal|'+number+'|odpt.RailDirection%3A'+dir+'|Ayase|18%3A00|Abiko|Abiko',
+     scheduledStopKeys:['Ayase','ShimMatsudo','Abiko'],vehiclePlan:{status:'FLEET_REFERENCE',evidenceRole:'route-fleet-reference',
+     models:['E233系2000番台','東京メトロ16000系','小田急4000形']}};
+   const spec=marker(plan,'JobanLocal');
+   assert.equal(spec.illustrationRole,'joban-local-2701-scheduled-fleet-reference-not-actual');
+   assert.equal(spec.illustrationModel,model);assert.equal(spec.illustrative,true);
+   assert.equal(api.matchJobanLocal2701ScheduledFleetReference(plan).actualVehicleConfirmed,false);
+   for(const extra of [{timetableIdentity:''},{serviceId:'odpt.Calendar:Weekday'},
+     {stationId:'Toride'},{realtimePositionRecordPresent:true},{scheduledStopKeys:['Ayase']},
+     {plannedVehicleCandidates:['E235系1000番台']}])
+     assert.equal(api.matchJobanLocal2701ScheduledFleetReference({...plan,...extra}),null);
+ }
+});
+
+test('JobanLocal unowned line reference is mixed; explicit owner remains scoped',()=>{
+ const w={};vm.runInNewContext(fs.readFileSync('data/core/major-vehicle-fleet-presets.js','utf8'),{window:w});
+ const lookup=owner=>w.MajorVehicleFleetPresets.lookup('JobanLocal','JR-East','odpt.TrainType:JR-East.Local',
+   {trainOwner:owner,serviceDate:'2026-12-30'});
+ assert.deepEqual(Array.from(lookup('').vehicleCandidates),['E233系2000番台','東京メトロ16000系','小田急4000形']);
+ assert.deepEqual(Array.from(lookup('JR-East').vehicleCandidates),['E233系2000番台']);
+ assert.deepEqual(Array.from(lookup('TokyoMetro').vehicleCandidates),['東京メトロ16000系']);
+ assert.deepEqual(Array.from(lookup('Odakyu').vehicleCandidates),['小田急4000形']);
+});

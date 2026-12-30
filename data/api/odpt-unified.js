@@ -2552,6 +2552,14 @@
             if (body.runs.some(function(run) {
                 return !run || run.line_id !== lineId || run.service_date !== serviceDate;
             })) throw new Error('TrainRun row identity mismatch');
+            var calendarConfig = window.RuntimeConfig || {};
+            var scopedCalendar = calendarConfig.publishedServiceCalendarOverride &&
+                calendarConfig.publishedServiceCalendarOverride(lineId, serviceDate);
+            // Never trust a date-stamped weekday plan during the published
+            // holiday diagram, even from a stale Edge response.
+            if (scopedCalendar === "odpt.Calendar:SaturdayHoliday" && body.runs.some(function(run) {
+                return run.calendar_type !== "saturday_holiday";
+            })) throw new Error("TrainRun scoped service calendar mismatch");
             // A source that has not passed a publication audit is not a
             // confirmed missing train. Keep source confidence, row integrity
             // and data availability as independent diagnostic dimensions.

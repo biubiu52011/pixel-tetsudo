@@ -2117,6 +2117,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         spec.illustrationRole==="yokohama-scheduled-fleet-reference-not-actual" ||
         spec.illustrationRole==="joban-2701-live-fleet-reference-not-actual" ||
         spec.illustrationRole==="joban-local-2701-live-fleet-reference-not-actual" ||
+        spec.illustrationRole==="joban-local-2701-scheduled-fleet-reference-not-actual" ||
         spec.illustrationRole==="keihin-2701-live-fleet-reference-not-actual" ||
         spec.illustrationRole==="nambu-2701-live-fleet-reference-not-actual" ||
         spec.illustrationRole==="nambu-2701-scheduled-fleet-reference-not-actual") {
@@ -2124,6 +2125,7 @@ function _isTrainArtworkFailureActive(trainUid, p) {
       var omeEstimate=spec.illustrationRole==="ome-itsukaichi-scheduled-fleet-reference-not-actual" ||
         spec.illustrationRole==="yokohama-scheduled-fleet-reference-not-actual" ||
         spec.illustrationRole==="jo-2701-scheduled-fleet-reference-not-actual" ||
+        spec.illustrationRole==="joban-local-2701-scheduled-fleet-reference-not-actual" ||
         spec.illustrationRole==="nambu-2701-scheduled-fleet-reference-not-actual";
       var omeUnverified=omeEstimate && spec.illustrationRole!=="nambu-2701-scheduled-fleet-reference-not-actual" && (!p || p.timetableDateVerified!==true);
       var omeNote=/^zh/.test(lang)

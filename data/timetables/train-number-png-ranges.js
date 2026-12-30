@@ -7209,7 +7209,7 @@
     weekday_Outbound:Object.freeze("451S:4:12 401K:0:12 531S:0:12 547S:0:14 509K:1:14 535S:0:14 609S:1:4 537S:0:14 613S:1:14 539S:0:12 615S:1:14 541E:0:14 621S:1:14 541S:0:10 633S:0:14 601S:0:14 615K:0:10 643S:0:14 561E:0:10 603S:0:14 549E:0:10 651S:0:14 607S:0:10 555S:0:12 645S:0:4 611S:0:12 613K:0:12 643E:0:12 717S:0:4 721K:0:12 723S:0:12 723K:0:4 719K:0:12 757E:0:12 645E:0:12 703K:0:12 825K:0:4 731S:0:12 725S:0:12 761S:0:12 817K:0:12 811K:0:12 815K:0:4 759S:0:12 827S:0:12 931K:0:12 847S:0:4 943S:0:12 903S:0:12 951S:0:12 911S:0:12 921S:0:12 1021K:0:12 953E:0:12 1005K:0:12 1055S:0:12 1045E:0:12 1035S:0:12 1125S:0:12 1023K:0:12 1117K:0:12 1027K:0:12 1127S:0:12 1153S:0:12 1243S:0:12 1131S:0:12 1201K:0:12 1161S:0:12 1221K:0:12 1259S:0:12 1305K:0:12 1245S:0:12 1345E:0:12 1231K:0:12 1325S:0:12 1311S:0:12 1417K:0:12 1357S:0:12 1427S:0:12 1355S:0:12 1443S:0:12 1435S:0:12 1501K:0:12 1423K:0:12 1521K:0:12 1427K:0:12 1505K:0:12 1553S:0:12 1645E:0:12 1607K:0:12 1613S:0:12 1601S:0:12 1611S:0:12 1623S:0:14 1617K:0:12 1729S:0:10 1613K:0:14 1653E:0:12 1715K:0:10 1631K:0:14 1755S:0:12 1717S:0:10 1705S:0:14 1737S:0:12 1747E:0:10 1733S:0:14 1749S:0:12 1719K:0:10 1725S:0:14 1707S:0:12 1865E:0:10 1729K:0:14 1827S:0:12 1839S:0:10 1759S:0:14 1861E:0:14 1849E:0:10 1827K:0:14 1809S:0:10 1853S:0:14 1957E:0:10 1821S:0:12 1913S:0:10 1915S:0:12 1901S:0:12 1823K:0:12 1911S:0:12 1803S:0:12 1961S:0:12 1917K:0:12 1923S:0:12 2005K:0:12 2017S:0:10 1901K:0:12 1943E:0:12 2031K:0:12 2005S:0:12 2065E:0:12 2015K:0:12 2013K:0:12 2045S:0:12 2129K:0:12 2159S:0:12 2113S:0:12 2121S:0:12 2125S:0:12 2201S:0:12 2119K:0:12 2203S:0:12 2209K:0:12 2217S:0:12 2205K:0:12 2301K:0:12 2303K:0:12 2365E:0:12 2315K:0:12 2321K:0:12 2429K:0:4 2409K:0:4".split(" ")),
     holiday_Outbound:Object.freeze("403K:4:12 401K:0:12 513S:0:12 529S:0:12 517S:0:12 519S:0:12 521S:0:12 515K:0:12 523S:0:12 609K:0:12 641E:0:12 601S:0:12 617K:0:12 537S:0:12 603K:0:12 639S:0:12 719K:0:12 701K:0:12 649E:0:12 713S:0:12 641S:0:12 725S:0:12 733S:0:12 645E:0:12 831S:0:12 829S:0:12 815K:0:12 825K:0:12 823S:0:12 809K:0:12 827S:0:12 821S:0:12 917K:0:4 927K:0:12 937S:0:12 903K:0:12 861E:0:12 939S:0:12 919K:0:12 813K:0:12 935S:0:12 1001S:0:12 1043S:0:12 1023K:0:12 1045E:0:12 1001K:0:12 1115K:0:12 1013S:0:12 1121K:0:12 1133S:0:12 1121S:0:12 1131S:0:12 1237S:0:12 1149E:0:12 1239S:0:12 1163E:0:12 1235S:0:12 1205S:0:12 1325K:0:12 1227K:0:12 1345E:0:12 1203K:0:12 1315K:0:12 1313K:0:12 1421K:0:12 1329K:0:12 1421S:0:12 1323K:0:12 1437S:0:12 1401S:0:12 1539S:0:12 1401K:0:12 1535S:0:12 1433S:0:12 1525K:0:12 1531S:0:12 1617K:0:12 1549E:0:12 1615K:0:12 1563E:0:12 1621K:0:12 1605S:0:12 1721S:0:12 1627K:0:12 1737S:0:12 1713K:0:12 1739S:0:12 1729K:0:12 1835S:0:12 1723K:0:12 1825K:0:12 1801S:0:12 1843S:0:12 1813S:0:12 1859E:0:12 1963E:0:12 1921K:0:12 1905K:0:12 1911K:0:12 2027K:0:12 2029S:0:12 2011S:0:12 1919S:0:12 2029K:0:12 2017K:0:12 2123K:0:12 2013K:0:12 2131S:0:12 2101S:0:12 2101K:0:12 2113S:0:12 2121S:0:12 2133S:0:12 2211K:0:12 2227K:0:12 2311S:0:12 2365E:0:12 2329K:0:12 2323K:0:12 2317K:0:4 2411K:0:4".split(" "))
   });
-  function matchJobanLocal2701LiveFleetReference(p) {
+  function matchJobanLocal2701FleetReference(p, scheduled) {
     if (!p) return null;
     var line=p.positionLineId;
     if (line!=="JobanLocal" || String(p.displayLineId||line)!==line ||
@@ -7234,16 +7234,46 @@
         parsedDay.toISOString().slice(0,10)!==date || date<"2026-12-21" || date>="2027-03-13" ||
         !cal || !["Inbound","Outbound"].includes(dir) ||
         (parseInt(number,10)%2===0)!==(dir==="Inbound") ||
-        p.estimated!==false || p.positionSource!=="realtime-api" ||
-        p.realtimePositionRecordPresent===false || p.handoverEvidenceOnly===true ||
+        p.handoverEvidenceOnly===true) return null;
+    var cfg=root.RuntimeConfig||{};
+    var scoped=cfg.publishedServiceCalendarOverride && cfg.publishedServiceCalendarOverride(line,date);
+    if(scoped && cal!=="holiday") return null;
+    if (scheduled) {
+      if (p.estimated!==true || p.positionSource!=="supabase-train-run" ||
+          p.realtimePositionRecordPresent===true || p.trainId!==line+"_"+number) return null;
+      if (scoped && p.serviceId!==scoped) return null;
+      // Dated canonical identity or the exact SQL adapter's scoped service key.
+      if (![p.plannedTripId,p.timetableIdentity].filter(Boolean).some(function(id){
+        var prefix="canonical-sql-trip:"+date+":";
+        id=String(id);
+        if(id.startsWith(prefix)) {
+          var cid=id.slice(prefix.length);
+          return /^[1-9][0-9]*$/.test(cid)&&String(p.canonicalTimetableId||"")===cid;
+        }
+        if(!id.startsWith("planned-trip:")) return false;
+        try {
+          var key=id.slice("planned-trip:".length).split("|").map(decodeURIComponent);
+          return key.length>=10&&key[0]===date&&key[1]==="JR-East"&&
+            key[2]===p.sourceRailway&&key[3]===line&&key[4]===number&&
+            key[5]==="odpt.RailDirection:"+dir;
+        } catch(e){return false;}
+      })) return null;
+    } else if (p.estimated!==false || p.positionSource!=="realtime-api" ||
+        p.realtimePositionRecordPresent===false ||
         p.trainId!=="odpt.Train:JR-East.JobanLocal."+number) return null;
     var row=jobanLocal2701FleetNumbers[cal+"_"+dir].find(function(v){return v.split(":")[0]===number;});
     if (!row) return null;
     // DataFusion 保留 ODPT 原始车站尾名（例如 KitaMatsudo），canonical 为 Kita-Matsudo。
-    function stationKey(value){return String(value||"").replace(/-/g,"").toLowerCase();}
-    var bounds=row.split(":"),station=jobanLocal2701Stations.findIndex(function(st){
+    function stationKey(value){
+      var key=String(value||"").replace(/-/g,"").toLowerCase();
+      return key==="shimmatsudo"?"shinmatsudo":key;
+    }
+    var bounds=row.split(":"),station=p.stationId?jobanLocal2701Stations.findIndex(function(st){
       return stationKey(st)===stationKey(p.stationId);
-    });
+    }):scheduled&&Number.isInteger(p.stationIndex)?p.stationIndex:-1;
+    if(scheduled && (!Array.isArray(p.scheduledStopKeys) || !p.scheduledStopKeys.some(function(st){
+      return stationKey(st)===stationKey(jobanLocal2701Stations[station]);
+    }))) return null;
     if(station<Number(bounds[1])||station>Number(bounds[2])) return null;
     if(p.sourceFromStation){
       var sourceStation=String(p.sourceFromStation);
@@ -7260,18 +7290,27 @@
     var png={K:"../images/列车/JR東日本/JR東日本_E233系_2000番台.png",
       S:"../images/列车/東京メトロ/東京メトロ_16000系.png",
       E:"../images/列车/小田急電鉄/小田急電鉄_4000形_標準色.png"}[suffix];
-    var labels=[].concat(p.plannedVehicleCandidates||[],p.vehiclePlan&&p.vehiclePlan.models||[]);
+    var labels=[].concat(p.plannedVehicleCandidates||[]);
+    var plan=p.vehiclePlan;
+    if(plan && plan.evidenceRole==="route-fleet-reference" && plan.status==="FLEET_REFERENCE") {
+      // Mixed line-level fleet is not contradictory train-level evidence.
+      if(!Array.isArray(plan.models) || !plan.models.includes(model) ||
+         plan.models.some(function(v){return !["E233系2000番台","東京メトロ16000系","小田急4000形"].includes(v);})) return null;
+    } else if(plan) labels=labels.concat(plan.models||[]);
     if(p.canonicalPlannedVehicleReference&&p.canonicalPlannedVehicleReference.model)
       labels.push(p.canonicalPlannedVehicleReference.model);
     if(labels.some(function(v){return v!==model;})) return null;
     var gallery=root.VehicleGaragePngMap;
     if(!gallery||typeof gallery.matchModelPath!=="function"||!gallery.matchModelPath(model,png,line))return null;
     return {lineId:line,trainNumber:number,serviceDate:date,calendar:cal,
-      numberSource:"odpt-live-jreast-train-id",numberScope:"2701-joban-local-"+suffix,
+      numberSource:scheduled?"existing-sql-timetable-position":"odpt-live-jreast-train-id",numberScope:"2701-joban-local-"+suffix,
       referenceOnly:true,authorizesIllustration:true,authorizesPNG:false,actualVehicleConfirmed:false,
       model:null,formationId:null,illustrationModel:model,illustrationPng:png,
-      status:"UNCONFIRMED_LIVE_FLEET_REFERENCE"};
+      status:scheduled?"UNCONFIRMED_SCHEDULED_FLEET_REFERENCE":"UNCONFIRMED_LIVE_FLEET_REFERENCE"};
   }
+
+  function matchJobanLocal2701LiveFleetReference(p) {return matchJobanLocal2701FleetReference(p,false);}
+  function matchJobanLocal2701ScheduledFleetReference(p) {return matchJobanLocal2701FleetReference(p,true);}
 
   function matchJoban2701LiveFleetReference(p) {
     if (!p) return null;
@@ -7604,6 +7643,7 @@
     musashino2701DatedFleetNumbers:musashino2701DatedFleetNumbers,
     musashino2701Stations:musashino2701Stations,
     matchJobanLocal2701LiveFleetReference:matchJobanLocal2701LiveFleetReference,
+    matchJobanLocal2701ScheduledFleetReference:matchJobanLocal2701ScheduledFleetReference,
     jobanLocal2701FleetNumbers:jobanLocal2701FleetNumbers,
     jobanLocal2701Stations:jobanLocal2701Stations,
     matchJoban2701LiveFleetReference:matchJoban2701LiveFleetReference,
