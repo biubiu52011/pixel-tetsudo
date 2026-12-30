@@ -2552,7 +2552,7 @@
             if (body.runs.some(function(run) {
                 return !run || run.line_id !== lineId || run.service_date !== serviceDate;
             })) throw new Error('TrainRun row identity mismatch');
-            var calendarConfig = window.RuntimeConfig || {};
+            var calendarConfig = (typeof window !== "undefined" && window.RuntimeConfig) || {};
             var scopedCalendar = calendarConfig.publishedServiceCalendarOverride &&
                 calendarConfig.publishedServiceCalendarOverride(lineId, serviceDate);
             // Never trust a date-stamped weekday plan during the published

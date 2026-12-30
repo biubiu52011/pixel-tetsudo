@@ -64,7 +64,8 @@
     {id:'jr-joban-main', operator:'JR-East', lineIds:['JobanMain'],
       models:['E531系'], sourceUrl:JR_OTHER},
     {id:'jr-joban-local', operator:'JR-East', lineIds:['JobanLocal'],
-      models:['E233系2000番台'], sourceUrl:JR_E233},
+      models:['E233系2000番台','東京メトロ16000系','小田急4000形'],
+      sourceUrl:'https://timetables.jreast.co.jp/2701/timetable-v/641d2.html'},
     {id:'jr-keiyo', operator:'JR-East', lineIds:['Keiyo'],
       models:['E233系5000番台','E233系1000番台'], sourceUrl:JR_E233},
     // 大崎～川越（埼京・川越線直通）と川越～高麗川（八高・川越線）は別の車隊。
@@ -814,12 +815,12 @@
       if (owner && owner !== (row.vehicleOwner || row.operator)) break;
       var models = row.modelsByService ? row.modelsByService[suffix] : row.models;
       var scopedPresetId = row.id, scopedSourceUrl = row.sourceUrl;
-      // Without explicit ownership, JobanLocal's through operation is a
-      // mixed fleet, not a JR-only E233 assignment.
-      if (row.id === 'jr-joban-local' && !owner) {
-        models = ['E233系2000番台','東京メトロ16000系','小田急4000形'];
-        scopedPresetId = 'jr-joban-local-through-fleet';
-        scopedSourceUrl = 'https://timetables.jreast.co.jp/2701/timetable-v/641d2.html';
+      // JobanLocal lists the full through fleet. Explicit JR ownership
+      // narrows that reference; Metro and Odakyu use their through-owner rows.
+      if (row.id === 'jr-joban-local' && owner === 'JR-East') {
+        models = ['E233系2000番台'];
+        scopedPresetId = 'jr-joban-local-jr-owner';
+        scopedSourceUrl = JR_E233;
       }
       // 223-5500 is a north-section LOCAL fleet reference only. Mixed or
       // unknown routes stay on the broad historical line fleet candidates.
