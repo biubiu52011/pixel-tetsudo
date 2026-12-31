@@ -5152,3 +5152,22 @@ test('中央总武 2701 年末休日实时直通和有 SQL 身份的推定车辆
   assert.equal(root.TrainNumberPngRanges.matchChuoSobuLocal2701ScheduledFleetReference(plan('1916Y')),null);
   assert.equal(root.TrainNumberPngRanges.matchChuoSobuLocal2701ScheduledFleetReference(plan('9444B')),null);
 });
+
+test('中央总武休日840A仅在有官方841S快速直通证据的JR区段允许快速种别代表图',()=>{
+ const base=live({trainNumber:'840A',trainId:'odpt.Train:JR-East.ChuoSobuLocal.840A',
+   positionLineId:'ChuoSobuLocal',sourceRailway:'odpt.Railway:JR-East.ChuoSobuLocal',
+   trainOperator:'JR-East',railDirection:'Eastbound',calendarType:'holiday',
+   serviceDate:'2026-12-31',destinationStation:'ToyoKatsutadai',stationIndex:0});
+ const match=p=>root.TrainNumberPngRanges.matchChuoSobuLocalThroughPublishedFleetReference(p);
+ for(const trainType of ['odpt.TrainType:JR-East.Rapid','odpt.TrainType:TokyoMetro.Rapid']){
+   const p={...base,trainType},ref=match(p);
+   assert.ok(ref);assert.equal(ref.metroNumber,'841S');assert.equal(ref.illustrationModel,'東京メトロ15000系');
+   assert.equal(ref.actualVehicleConfirmed,false);assert.equal(ref.authorizesPNG,false);
+   const art=marker(p,'ChuoSobuLocal');assert.equal(art.kind,'vehicle');assert.equal(art.illustrative,true);
+   for(const patch of [{stationIndex:7},{stationIndex:-1},{destinationStation:'Chiba'},
+     {calendarType:'weekday'},{railDirection:'Westbound'},{trainOwner:'JR-East'},
+     {trainNumber:'848Y',trainId:'odpt.Train:JR-East.ChuoSobuLocal.848Y'},
+     {serviceDate:'2027-03-13'},{trainId:'other'},{trainType:'odpt.TrainType:JR-East.LimitedExpress'}])
+     assert.equal(match({...p,...patch}),null,JSON.stringify(patch));
+ }
+});

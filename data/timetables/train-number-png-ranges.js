@@ -7433,7 +7433,6 @@
         p.positionLineId !== "ChuoSobuLocal" ||
         String(p.displayLineId || p.positionLineId) !== "ChuoSobuLocal" ||
         p.sourceRailway !== "odpt.Railway:JR-East.ChuoSobuLocal" ||
-        p.trainType !== "odpt.TrainType:JR-East.Local" ||
         [p.trainOperator,p.operator].some(function(op){
           return op && !["JR-East","odpt.Operator:JR-East"].includes(op);
         }) ||
@@ -7462,6 +7461,18 @@
         ((p.calendarType||p.serviceId||p.timetableCalendar) && !calendar)) return null;
     if ((direction!=="Westbound" && direction!=="Eastbound") ||
         (Number(number.slice(0,-1))%2===0)!==(direction==="Eastbound")) return null;
+    // 2701 official 181251: JR section 840A (all stops) -> Metro 841S
+    // (rapid), Mitaka to Toyo-Katsutadai, holiday eastbound only.
+    // The realtime feed can carry the through rapid label on the JR section.
+    // Preserve it; grant only the published Metro fleet illustration, not
+    // rapid stop-skipping or a physical vehicle assignment.
+    if(p.trainType!=="odpt.TrainType:JR-East.Local"){
+      var throughRapid=["odpt.TrainType:JR-East.Rapid","odpt.TrainType:TokyoMetro.Rapid"].includes(p.trainType);
+      var destination=String(p.destinationStation||"").split(".").pop().replace(/-/g,"").toLowerCase();
+      if(!throughRapid||number!=="840A"||direction!=="Eastbound"||calendar!=="holiday"||
+         date<"2026-12-21"||date>="2027-03-13"||destination!=="toyokatsutadai"||
+         !Number.isInteger(p.stationIndex)||p.stationIndex<0||p.stationIndex>6)return null;
+    }
     return {number:number,date:date,direction:direction,calendar:calendar};
   }
   function chuoSobuThroughOwnerMatches(p,owner) {
