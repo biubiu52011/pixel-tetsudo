@@ -14,10 +14,12 @@
 | `docs/COMPONENTS.md` | 当前源码级模块所有权和依赖 |
 | `PROGRESS.md` | 任务状态、证据、部署状态和剩余工作 |
 | `docs/README.md` | 现役与历史文档分类 |
-| `docs/RAILWAY_REQUIREMENTS_INDEX.md` | 线路需求与历史 MD 导航；不定义第二套业务事实 |
+| `docs/RAILWAY_REQUIREMENTS_INDEX.md` | 线路需求与历史 Git 版本导航；不定义第二套业务事实 |
 
 带日期的审计和报告是不可默默改写的证据快照。它们不能覆盖当前源码或现役文档。
 逐线用户要求可能附在旧审计或 PROGRESS 中：原文保留作为需求来源，现行规则须在 canonical／既有所有者及相应回归中确认；旧 MD 的待做、修复或部署声明不自动代表当前状态。查找入口见 [`docs/RAILWAY_REQUIREMENTS_INDEX.md`](docs/RAILWAY_REQUIREMENTS_INDEX.md)。
+
+历史铁路报告的原路径按[清理前的 Git 版本](https://github.com/biubiu52011/pixel-tetsudo/tree/f474a66f847d8d1992c1f29a2a48000d6e7de6ca/docs/audits)回查。JR 东海车站坐标补录使用国土交通省[国土数值信息 N02-2024](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html)（CC BY 4.0），经 [mlit-json](https://github.com/antfu/mlit-json/blob/main/data/stations.json) 提取并按运营商与线路匹配。
 
 ## 2. 产品与架构边界
 
@@ -57,7 +59,7 @@ canonical 源变更后，运行现有生成器，并将必需产物与源同时�
 Supabase 时刻表数据代表公布计划：修订版本、生效日期、运行日历、例外、车次、停站和
 计划到发时间。它不能证明列车已实际开行、实际位置、实际延误或当班物理编成。
 
-**逐线计划导入的通用要求**：当产品要求在现有线路 SVG 中展示有日期依据的计划列车时，必须复用既有 SQL／客户端／位置推定链；不得为某一线路另建网页专属导入器、浏览器端时刻表事实源或用外部链接替代站内功能。输入应具有可验证的来源使用权限、版本、具体运行日、车次身份、物理站 ID 与有来源的各停站到发时间，并按现有导入代码的真实契约执行验证。仅有号码、端点或上一月历史样本不构成可逐站定位的计划，更不能证明实际运营或车组。旧 JR-Central 2026-11 专项字段/例子仅作为[历史资料](docs/audits/jr-central-sql-plan-202611-history.md)，不得将示例日期范围直接外推至当前月份。
+**逐线计划导入的通用要求**：当产品要求在现有线路 SVG 中展示有日期依据的计划列车时，必须复用既有 SQL／客户端／位置推定链；不得为某一线路另建网页专属导入器、浏览器端时刻表事实源或用外部链接替代站内功能。输入应具有可验证的来源使用权限、版本、具体运行日、车次身份、物理站 ID 与有来源的各停站到发时间，并按现有导入代码的真实契约执行验证。仅有号码、端点或上一月历史样本不构成可逐站定位的计划，更不能证明实际运营或车组。旧 JR-Central 2026-11 专项字段/例子仅作为[历史资料](https://github.com/biubiu52011/pixel-tetsudo/blob/f474a66f847d8d1992c1f29a2a48000d6e7de6ca/docs/audits/jr-central-sql-plan-202611-history.md)，不得将示例日期范围直接外推至当前月份。
 
 | 来源状态 | 位置行为 | 时刻表行为 |
 | --- | --- | --- |

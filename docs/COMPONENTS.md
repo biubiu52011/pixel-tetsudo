@@ -220,6 +220,8 @@ TrainPositionEstimator 标记计划运行/停站与计算时刻，TrainsRender �
 
 ## 6. 生成数据与证据数据
 
+铁路历史 Markdown 的旧路径通过[线路需求索引](RAILWAY_REQUIREMENTS_INDEX.md)回查。
+
 下列内容是派生或有证据范围的数据，不得成为竞争的 canonical 源：
 
 - `data/audits/*.json`：生成目录、快照和审查证据；
