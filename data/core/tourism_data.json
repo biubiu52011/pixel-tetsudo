@@ -25236,8 +25236,7 @@
         "food",
         "restaurant"
       ],
-      "image": "../images/観光地/ポポー.jpg",
-      "hours": "火～土 7:00～13:00（売り切れ次第終了）／日・月・祝休（掲載情報・要確認）",
+      "hours": "火～土 7:00～13:00、売り切れ次第終了。日・月・祝休",
       "fee": "予算（口コミ集計・目安）～999円",
       "name_i18n": {
         "ja": "ポポー",
@@ -25252,10 +25251,10 @@
         "ko": "니시닛포리역 근처의 수제 샌드위치 전문점. 달걀·참치·채소 등 기본 메뉴와 생선튀김, 함박스테이크, 과일을 넣은 다양한 샌드위치를 판매한다. 속이 푸짐하며 포장 전용으로 아침이나 점심에 좋다. 아침부터 줄이 생길 수 있고 인기 상품은 일찍 매진되므로 종류와 가격은 매장에서 확인할 것."
       },
       "hours_i18n": {
-        "ja": "火～土 7:00～13:00（売り切れ次第終了）／日・月・祝休（掲載情報・要確認）",
-        "zh": "周二至周六 7:00–13:00（售完即止）；周日、周一及节假日休息（公开信息，请事先确认）",
-        "en": "Tue–Sat 7:00–13:00 (closes when sold out); closed Sun, Mon and public holidays (confirm before visiting)",
-        "ko": "화~토 7:00~13:00 (매진 시 종료) / 일·월·공휴일 휴무 (공개 정보, 방문 전 확인)"
+        "ja": "火～土 7:00～13:00、売り切れ次第終了。日・月・祝休",
+        "zh": "周二至周六 7:00–13:00，售完即提前闭店。周日、周一及日本法定节假日休息。",
+        "en": "Tue–Sat 7:00–13:00, or until sold out. Closed Sundays, Mondays and public holidays.",
+        "ko": "화~토 7:00~13:00, 매진 시 조기 마감. 일요일·월요일·공휴일 휴무."
       },
       "fee_i18n": {
         "ja": "予算（口コミ集計・目安）～999円",
@@ -25375,7 +25374,13 @@
           "en": "Shrimp cutlet sandwich",
           "ko": "새우카츠 샌드위치"
         }
-      ]
+      ],
+      "menuPriceScope_i18n": {
+        "ja": "2026年2月公開の店頭写真に写る1パックの価格：エビカツ280円、たまご290円、ツナ・ハンバーグ・フルーツ・チーズハム各320円、ミックス・フィッシュ各330円。現在の価格と品ぞろえは店頭でご確認ください。",
+        "zh": "2026年2月公布的柜台照片中，每包标价为：炸虾排280日元，鸡蛋290日元，金枪鱼、汉堡肉、水果和芝士火腿各320日元，综合及炸鱼各330日元。当日价格和品种以柜台为准。",
+        "en": "Counter labels photographed in a report published in February 2026 showed prices per pack: shrimp cutlet ¥280, egg ¥290, tuna, hamburger patty, fruit or cheese and ham ¥320 each, and mixed or fried fish ¥330 each. Check the counter for today’s prices and selection.",
+        "ko": "2026년 2월 공개된 매장 사진 속 한 팩 가격은 새우카츠 280엔, 달걀 290엔, 참치·함박스테이크·과일·치즈햄 각 320엔, 믹스·생선튀김 각 330엔입니다. 당일 가격과 종류는 매장에서 확인하세요."
+      }
     },
     {
       "name": "Butterfly dogcandy（バタフライ ドッグキャンディ）",

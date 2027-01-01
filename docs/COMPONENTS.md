@@ -117,6 +117,8 @@ E233-6000 代表图，不延长历史 PNG 精确授权；TrainVehicle 与 trains
 
 ### 3.1 观光详情与地图
 
+ポポー的四语推荐价格说明通过现有 `menuPriceScope_i18n` 展示同一批柜台价签的历史价格。店铺回归对照 `data/audits/tourism-popo-20270102.json` 检查商品对应关系、售罄条件和退役封面的发布边界。
+
 Cha Tea 复用店铺推荐区的图片、页内展开及四语价格说明。照片与具体商品的对应关系由 `tests/tourism-shops.test.cjs` 对照 `data/audits/tourism-cha-tea-20261231.json` 校验。
 
 | 能力 | 当前所有者 | 边界 |

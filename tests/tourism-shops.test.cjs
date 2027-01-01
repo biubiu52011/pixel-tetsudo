@@ -918,13 +918,15 @@ test('recommendations and practical visit notes are separate and generated snaps
     const bytes = fs.readFileSync(path.resolve(__dirname, '..', entry.new));
     assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'), entry.sha, '迁移图原始 Blob 校验 '+entry.new);
   }
+  const popo = JSON.parse(source('data/audits/tourism-popo-20270102.json'));
   for (const c of migration.changes) {
     for (const lang of ['ja','zh','en','ko']) assert.ok(c.previous_i18n[lang]);
     if (c.previous.cover) {
       const archive = [...reconciliation.records,shibataClosure].find(r=>!r.after && r.name===c.name && r.archivedImage?.original===c.previous.cover)?.archivedImage;
       const original=c.previous.cover.replace(/^\.\.\//,'');
       const renamed=archive ? undefined : movedImages.get(original);
-      const rel=archive ? archive.path : renamed ? renamed.new : formatArchives.get(original)?.new || original;
+      const popoCover = c.name === popo.name && original === popo.archivedImage.original;
+      const rel=popoCover ? popo.archivedImage.path : archive ? archive.path : renamed ? renamed.new : formatArchives.get(original)?.new || original;
       const absolute=path.resolve(__dirname,'..',rel);
       assert.ok(fs.existsSync(absolute),c.name+' '+rel);
       if (archive) {
@@ -1765,7 +1767,7 @@ test('Red Rock canonical location is the Kobe original store', () => {
 });
 
 
-test('ポポー保持店铺模板及二手资料推荐，来源不渲染为前端提示', () => {
+test('ポポー四语展示历史柜台价签及售罄时间，未获开放许可的照片不发布', () => {
   const { spots } = JSON.parse(source('data/core/tourism_data.json'));
   const spot = spots.find(s => s.name === 'ポポー');
   assert.equal(spot.tourismType, 'shop');
@@ -1773,9 +1775,20 @@ test('ポポー保持店铺模板及二手资料推荐，来源不渲染为前�
   assert.match(spot.hours, /日・月・祝休/);
   assert.equal(spot.menu.length, 8);
   assert.ok(spot.menu.every(m => m.sourceType === 'secondary' && m.sourceUrl && !m.price && !m.img && !m.cover));
+  const audit = JSON.parse(source('data/audits/tourism-popo-20270102.json'));
+  assert.deepEqual(spot.menuPriceScope_i18n, audit.after.menuPriceScope_i18n);
+  assert.deepEqual(audit.prices.items.map(x => x.item), spot.menu.map(x => x.item));
+  assert.deepEqual(audit.prices.items.map(x => x.yen), [330,330,290,320,320,320,320,280]);
+  assert.equal(spot.image, undefined);
+  const archived = fs.readFileSync(path.resolve(__dirname,'..',audit.archivedImage.path));
+  assert.equal(createHash('sha256').update(archived).digest('hex'), audit.archivedImage.sha256);
+  const published = require('../scripts/build-pages-site.cjs').collectSiteFiles();
+  assert.ok(!published.has(audit.archivedImage.original) && !published.has(audit.archivedImage.path));
   for (const lang of ['ja','zh','en','ko']) {
     assert.ok(spot.desc_i18n[lang] && spot.hours_i18n[lang] && spot.fee_i18n[lang]);
-    const html = renderShop(spot, lang);
+    const html = renderShop({...spot, hours:spot.hours_i18n[lang]}, lang);
+    assert.ok(html.includes(spot.menuPriceScope_i18n[lang]));
+    assert.ok(html.includes({ja:'売り切れ次第終了',zh:'售完即提前闭店',en:'until sold out',ko:'매진 시 조기 마감'}[lang]));
     assert.doesNotMatch(html, /dp-menu-disclaimer|情報未確認|公式情報/);
     assert.doesNotMatch(html, /class="dp-dish-price"/);
     for (const item of spot.menu_i18n.map(m => m[lang]).slice(0,6)) assert.ok(html.includes(item), item);
@@ -2593,7 +2606,10 @@ test('开放授权商品照片只映射对应商品，四语图像署名及许�
   assert.equal(chaTea.baselineMenuMissing, yagen.remainingMenuMissing);
   assert.equal(chaTea.remainingMenuMissing, chaTea.baselineMenuMissing - chaTea.officialImageIntake.activeMappings.length);
   assert.equal(spots.flatMap(s=>s.menu||[]).filter(m=>!m.img&&!m.cover).length,chaTea.remainingMenuMissing);
-  assert.equal(spots.filter(s=>!s.image).length,vietmart.remainingCoverMissing);
+  const popo = JSON.parse(source('data/audits/tourism-popo-20270102.json'));
+  assert.equal(popo.baselineCoverMissing, vietmart.remainingCoverMissing);
+  assert.equal(popo.remainingCoverMissing, popo.baselineCoverMissing + 1);
+  assert.equal(spots.filter(s=>!s.image).length,popo.remainingCoverMissing);
 });
 
 

@@ -1,0 +1,100 @@
+{
+  "name": "ポポー",
+  "date": "2027-01-02",
+  "before": {
+    "image": "../images/観光地/ポポー.jpg",
+    "hours_i18n": {
+      "ja": "火～土 7:00～13:00（売り切れ次第終了）／日・月・祝休（掲載情報・要確認）",
+      "zh": "周二至周六 7:00–13:00（售完即止）；周日、周一及节假日休息（公开信息，请事先确认）",
+      "en": "Tue–Sat 7:00–13:00 (closes when sold out); closed Sun, Mon and public holidays (confirm before visiting)",
+      "ko": "화~토 7:00~13:00 (매진 시 종료) / 일·월·공휴일 휴무 (공개 정보, 방문 전 확인)"
+    }
+  },
+  "after": {
+    "hours_i18n": {
+      "ja": "火～土 7:00～13:00、売り切れ次第終了。日・月・祝休",
+      "zh": "周二至周六 7:00–13:00，售完即提前闭店。周日、周一及日本法定节假日休息。",
+      "en": "Tue–Sat 7:00–13:00, or until sold out. Closed Sundays, Mondays and public holidays.",
+      "ko": "화~토 7:00~13:00, 매진 시 조기 마감. 일요일·월요일·공휴일 휴무."
+    },
+    "menuPriceScope_i18n": {
+      "ja": "2026年2月公開の店頭写真に写る1パックの価格：エビカツ280円、たまご290円、ツナ・ハンバーグ・フルーツ・チーズハム各320円、ミックス・フィッシュ各330円。現在の価格と品ぞろえは店頭でご確認ください。",
+      "zh": "2026年2月公布的柜台照片中，每包标价为：炸虾排280日元，鸡蛋290日元，金枪鱼、汉堡肉、水果和芝士火腿各320日元，综合及炸鱼各330日元。当日价格和品种以柜台为准。",
+      "en": "Counter labels photographed in a report published in February 2026 showed prices per pack: shrimp cutlet ¥280, egg ¥290, tuna, hamburger patty, fruit or cheese and ham ¥320 each, and mixed or fried fish ¥330 each. Check the counter for today’s prices and selection.",
+      "ko": "2026년 2월 공개된 매장 사진 속 한 팩 가격은 새우카츠 280엔, 달걀 290엔, 참치·함박스테이크·과일·치즈햄 각 320엔, 믹스·생선튀김 각 330엔입니다. 당일 가격과 종류는 매장에서 확인하세요."
+    }
+  },
+  "baselineCoverMissing": 4,
+  "remainingCoverMissing": 5,
+  "archivedImage": {
+    "original": "images/観光地/ポポー.jpg",
+    "path": "docs/audits/retired-tourism/popo-20270102/ポポー.jpg",
+    "byteLength": 72310,
+    "sha256": "2b2ed2a66ea62504ff7acd692ca6145dcd3a7904f9d74959b153b5ac0d006e33",
+    "blobSha": "638221f4fba9e97cbb521ca2e70a626e06711ba9",
+    "reason": "用户要求本店仅展示具明确开放许可的照片；既有商品合照缺少可核实的开放许可。原字节保留在非发布归档。"
+  },
+  "photoReview": {
+    "decision": "未核实符合本站开放许可要求的本店商品图；不使用仅限非商业用途或未标明许可的图片。",
+    "examined": [
+      "https://www.flickr.com/photos/tokutomi/42488748511",
+      "https://creativecommons.org/licenses/by-nc/2.0/",
+      "https://jyohoku.follow-up.co.jp/shopping/bakery/arakawa-popo-w898-20260216/",
+      "https://arakawa-story.com/?p=18660",
+      "https://arakawa-story.com/?p=4276",
+      "https://arakawa-story.com/?p=382"
+    ]
+  },
+  "prices": {
+    "source": "https://arakawa-story.com/?p=18660",
+    "published": "2026-02-17",
+    "scope": "两张柜台实拍中的每包历史标价，不写入现行单品价格。另一篇采访记录的综合三明治实际购买价为290日元，不能据此推定现价。",
+    "photos": [
+      "https://arakawa-story.com/wp-content/uploads/2026/02/55082149498_834de7eede_c.jpg",
+      "https://arakawa-story.com/wp-content/uploads/2026/02/55082149428_3fda5a951f_c.jpg"
+    ],
+    "items": [
+      {
+        "item": "ミックスサンド",
+        "yen": 330,
+        "photo": 1
+      },
+      {
+        "item": "フィッシュサンド",
+        "yen": 330,
+        "photo": 1
+      },
+      {
+        "item": "たまごサンド",
+        "yen": 290,
+        "photo": 1
+      },
+      {
+        "item": "ツナサンド",
+        "yen": 320,
+        "photo": 0
+      },
+      {
+        "item": "ハンバーグサンド",
+        "yen": 320,
+        "photo": 0
+      },
+      {
+        "item": "フルーツサンド",
+        "yen": 320,
+        "photo": 1
+      },
+      {
+        "item": "チーズハム",
+        "yen": 320,
+        "photo": 0
+      },
+      {
+        "item": "エビカツ",
+        "yen": 280,
+        "photo": 0
+      }
+    ]
+  },
+  "hoursSource": "https://jyohoku.follow-up.co.jp/shopping/bakery/arakawa-popo-w898-20260216/"
+}
