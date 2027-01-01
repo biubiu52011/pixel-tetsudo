@@ -188,6 +188,11 @@
   function buildMenuItem(spot, item, index) {
     var name = getMenuName(spot, item, index);
     var price = C.menuPriceAt(item);
+    var labels = spot.menuReferencePriceLabel_i18n;
+    if (!price && item.referencePrice && labels) {
+      var label = labels[C.state.lang] || labels.ja;
+      if (label) price = label + ' · ' + item.referencePrice;
+    }
     var photo = '';
     if (item.img) {
       photo = '<img class="dp-dish-img" src="' + C.escapeHtml(item.img) + '" alt="' + C.escapeHtml(name)

@@ -1776,7 +1776,8 @@ test('ポポー四语展示历史柜台价签及售罄时间，未获开放许�
   assert.equal(spot.menu.length, 8);
   assert.ok(spot.menu.every(m => m.sourceType === 'secondary' && m.sourceUrl && !m.price && !m.img && !m.cover));
   const audit = JSON.parse(source('data/audits/tourism-popo-20270102.json'));
-  assert.deepEqual(spot.menuPriceScope_i18n, audit.after.menuPriceScope_i18n);
+  assert.equal(spot.menuPriceScope_i18n, undefined);
+  assert.deepEqual(spot.menu.map(item => item.referencePrice), audit.prices.items.map(item => item.yen + '円'));
   assert.deepEqual(audit.prices.items.map(x => x.item), spot.menu.map(x => x.item));
   assert.deepEqual(audit.prices.items.map(x => x.yen), [330,330,290,320,320,320,320,280]);
   assert.equal(spot.image, undefined);
@@ -1787,10 +1788,14 @@ test('ポポー四语展示历史柜台价签及售罄时间，未获开放许�
   for (const lang of ['ja','zh','en','ko']) {
     assert.ok(spot.desc_i18n[lang] && spot.hours_i18n[lang] && spot.fee_i18n[lang]);
     const html = renderShop({...spot, hours:spot.hours_i18n[lang]}, lang);
-    assert.ok(html.includes(spot.menuPriceScope_i18n[lang]));
+    const menuHtml = html.split('id="dp-recs-heading"')[1].split('</section>')[0];
+    assert.ok(!menuHtml.includes('<p class="dp-text">'));
+    for (const item of spot.menu.filter(m => m.referencePrice)) {
+      assert.ok(menuHtml.includes(spot.menuReferencePriceLabel_i18n[lang] + ' · ' + item.referencePrice));
+    }
     assert.ok(html.includes({ja:'売り切れ次第終了',zh:'售完即提前闭店',en:'until sold out',ko:'매진 시 조기 마감'}[lang]));
     assert.doesNotMatch(html, /dp-menu-disclaimer|情報未確認|公式情報/);
-    assert.doesNotMatch(html, /class="dp-dish-price"/);
+    assert.equal((menuHtml.match(/class="dp-dish-price"/g) || []).length, 8);
     for (const item of spot.menu_i18n.map(m => m[lang]).slice(0,6)) assert.ok(html.includes(item), item);
   }
 });
@@ -1851,7 +1856,13 @@ test('Cha Tea 外带门店的营业日、八张商品实拍及两款茶的规格
   assert.match(spot.hours, /11:00～17:00/);
   assert.equal(spot.menu.length, 8);
   const audit = JSON.parse(source('data/audits/tourism-cha-tea-20261231.json'));
-  assert.deepEqual(spot, audit.after);
+  const expected = structuredClone(audit.after);
+  delete expected.menuPriceScope_i18n;
+  for (const item of expected.menu.filter(item => item.price)) {
+    item.referencePrice = item.price;
+    delete item.price;
+  }
+  assert.deepEqual(spot, {...expected, menuReferencePriceLabel_i18n: {ja:'通販・税込', zh:'网店含税', en:'Online incl. tax', ko:'온라인 세금 포함'}});
   assert.equal(new Set(spot.menu.map(m => m.img)).size, 8);
   for (const [index, item] of spot.menu.entries()) {
     const photo = audit.officialImageIntake.activeMappings[index];
@@ -1862,14 +1873,18 @@ test('Cha Tea 外带门店的营业日、八张商品实拍及两款茶的规格
     assert.ok(!item.cover);
   }
   assert.ok(spot.menu.slice(0, 6).every(item => item.price === undefined));
-  assert.deepEqual(spot.menu.slice(6).map(item => item.price), ['900円', '1,100円']);
+  assert.deepEqual(spot.menu.slice(6).map(item => item.referencePrice), ['900円', '1,100円']);
   assert.match(spot.visitNotes[0].text, /3-3-11/);
   for (const lang of ['ja','zh','en','ko']) {
     assert.ok(spot.desc_i18n[lang] && spot.hours_i18n[lang] && spot.fee_i18n[lang]);
     assert.equal(spot.menu_i18n.filter(m => m[lang]).length, 8);
     const html = renderShop({...spot, hours:spot.hours_i18n[lang]}, lang);
     assert.ok(html.includes(spot.hours_i18n[lang]));
-    assert.ok(html.includes(spot.menuPriceScope_i18n[lang]));
+    const menuHtml = html.split('id="dp-recs-heading"')[1].split('</section>')[0];
+    assert.ok(!menuHtml.includes('<p class="dp-text">'));
+    for (const item of spot.menu.filter(m => m.referencePrice)) {
+      assert.ok(menuHtml.includes(spot.menuReferencePriceLabel_i18n[lang] + ' · ' + item.referencePrice));
+    }
     for (const [index, item] of spot.menu.entries()) {
       assert.ok(html.includes(spot.menu_i18n[index][lang]) && html.includes(item.img));
       if (item.price) assert.ok(html.includes(item.price));

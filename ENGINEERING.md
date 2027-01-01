@@ -273,7 +273,7 @@ train-runs 只保留一个 Deno HTTP 入口；日历/跨日时钟、来源日期
 
 ポポー按用户指定仅使用可核实开放许可的本店照片。本次审核与封面归档见 `data/audits/tourism-popo-20270102.json`，范围限该店。
 
-Cha Tea 的八张官网实拍按商品逐项登记在 `data/audits/tourism-cha-tea-20261231.json`。两款茶的价格仅适用于官方网店所列规格，四语推荐区通过既有 `menuPriceScope_i18n` 显示该范围。
+Cha Tea 的八张官网实拍按商品逐项登记在 `data/audits/tourism-cha-tea-20261231.json`。两款茶的价格仅适用于官方网店所列规格，两款茶和ポポー的历史柜台价使用单品 `referencePrice`，配合店铺四语短标签 `menuReferencePriceLabel_i18n` 在价格旁显示渠道或日期与单位。
 
 现役推荐商品 `menu.img` / `menu.cover` 及推荐商品图库仅允许 JPEG 与 PNG 两种实际编码；JPEG 的小写 `.jpg`、`.jpeg` 后缀等价，推荐新入库使用 `.jpg`，PNG 使用 `.png`。扩展名须匹配实际编码；已确认 JPEG 的 `.jpeg` 可无损改名为 `.jpg`，不得将其他编码仅改后缀。其他观光主图及站点图标不受此限制。历史不合规素材保持原 Blob、移入不发布的审计归档，不得自动恢复。
 

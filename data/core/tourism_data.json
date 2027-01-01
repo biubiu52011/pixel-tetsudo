@@ -25280,49 +25280,57 @@
           "item": "ミックスサンド",
           "sourceUrl": "https://jyohoku.follow-up.co.jp/shopping/bakery/arakawa-popo-w898-20260216/",
           "sourceType": "secondary",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-15",
+          "referencePrice": "330円"
         },
         {
           "item": "フィッシュサンド",
           "sourceUrl": "https://jyohoku.follow-up.co.jp/shopping/bakery/arakawa-popo-w898-20260216/",
           "sourceType": "secondary",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-15",
+          "referencePrice": "330円"
         },
         {
           "item": "たまごサンド",
           "sourceUrl": "https://jyohoku.follow-up.co.jp/shopping/bakery/arakawa-popo-w898-20260216/",
           "sourceType": "secondary",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-15",
+          "referencePrice": "290円"
         },
         {
           "item": "ツナサンド",
           "sourceUrl": "https://jyohoku.follow-up.co.jp/shopping/bakery/arakawa-popo-w898-20260216/",
           "sourceType": "secondary",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-15",
+          "referencePrice": "320円"
         },
         {
           "item": "ハンバーグサンド",
           "sourceUrl": "https://jyohoku.follow-up.co.jp/shopping/bakery/arakawa-popo-w898-20260216/",
           "sourceType": "secondary",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-15",
+          "referencePrice": "320円"
         },
         {
           "item": "フルーツサンド",
           "sourceUrl": "https://jyohoku.follow-up.co.jp/shopping/bakery/arakawa-popo-w898-20260216/",
           "sourceType": "secondary",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-15",
+          "referencePrice": "320円"
         },
         {
           "item": "チーズハム",
           "sourceUrl": "https://arakawa-story.com/?p=18660",
           "sourceType": "secondary",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-15",
+          "referencePrice": "320円"
         },
         {
           "item": "エビカツ",
           "sourceUrl": "https://tabelog.com/tokyo/A1311/A131105/13095090/dtlrvwlst/B458056629/",
           "sourceType": "secondary",
-          "verifiedAt": "2026-12-15"
+          "verifiedAt": "2026-12-15",
+          "referencePrice": "280円"
         }
       ],
       "menu_i18n": [
@@ -25375,11 +25383,11 @@
           "ko": "새우카츠 샌드위치"
         }
       ],
-      "menuPriceScope_i18n": {
-        "ja": "2026年2月公開の店頭写真に写る1パックの価格：エビカツ280円、たまご290円、ツナ・ハンバーグ・フルーツ・チーズハム各320円、ミックス・フィッシュ各330円。現在の価格と品ぞろえは店頭でご確認ください。",
-        "zh": "2026年2月公布的柜台照片中，每包标价为：炸虾排280日元，鸡蛋290日元，金枪鱼、汉堡肉、水果和芝士火腿各320日元，综合及炸鱼各330日元。当日价格和品种以柜台为准。",
-        "en": "Counter labels photographed in a report published in February 2026 showed prices per pack: shrimp cutlet ¥280, egg ¥290, tuna, hamburger patty, fruit or cheese and ham ¥320 each, and mixed or fried fish ¥330 each. Check the counter for today’s prices and selection.",
-        "ko": "2026년 2월 공개된 매장 사진 속 한 팩 가격은 새우카츠 280엔, 달걀 290엔, 참치·함박스테이크·과일·치즈햄 각 320엔, 믹스·생선튀김 각 330엔입니다. 당일 가격과 종류는 매장에서 확인하세요."
+      "menuReferencePriceLabel_i18n": {
+        "ja": "2026.02／1パック",
+        "zh": "2026.02／包",
+        "en": "Feb 2026 / pack",
+        "ko": "2026.02 / 팩"
       }
     },
     {
@@ -35037,16 +35045,16 @@
           "sourceUrl": "https://chatea.ocnk.net/product/694",
           "sourceType": "official",
           "verifiedAt": "2026-12-31",
-          "price": "900円",
-          "img": "../images/料理/Cha Tea_96_ディンブラ・サマセット茶園BOP（50g）.jpg"
+          "img": "../images/料理/Cha Tea_96_ディンブラ・サマセット茶園BOP（50g）.jpg",
+          "referencePrice": "900円"
         },
         {
           "item": "ニルギリ・コダナド茶園ティーバッグ（15個）",
           "sourceUrl": "https://chatea.ocnk.net/product/712",
           "sourceType": "official",
           "verifiedAt": "2026-12-31",
-          "price": "1,100円",
-          "img": "../images/料理/Cha Tea_97_ニルギリ・コダナド茶園ティーバッグ（15個）.jpg"
+          "img": "../images/料理/Cha Tea_97_ニルギリ・コダナド茶園ティーバッグ（15個）.jpg",
+          "referencePrice": "1,100円"
         }
       ],
       "menu_i18n": [
@@ -35099,11 +35107,11 @@
           "ko": "닐기리 코다나드 다원 홍차 (티백 15개)"
         }
       ],
-      "menuPriceScope_i18n": {
-        "ja": "紅茶2商品の価格は記載の容量に対する通販の税込価格です。店頭の茶葉や焼き菓子の品ぞろえは営業日によって変わります。",
-        "zh": "两款茶标注的是相应规格的网店含税价。门店每天供应的茶叶和糕点会有变化。",
-        "en": "The two tea prices are tax-inclusive online prices for the pack sizes shown. Tea and baking selections vary by opening day.",
-        "ko": "홍차 두 종류의 가격은 표시된 용량의 온라인 판매가이며 세금이 포함되어 있습니다. 매장의 차와 구움과자 구성은 영업일마다 달라집니다."
+      "menuReferencePriceLabel_i18n": {
+        "ja": "通販・税込",
+        "zh": "网店含税",
+        "en": "Online incl. tax",
+        "ko": "온라인 세금 포함"
       }
     },
     {
