@@ -2121,14 +2121,16 @@ function _isTrainArtworkFailureActive(trainUid, p) {
         spec.illustrationRole==="chuo-sobu-2701-scheduled-fleet-reference-not-actual" ||
         spec.illustrationRole==="keihin-2701-live-fleet-reference-not-actual" ||
         spec.illustrationRole==="nambu-2701-live-fleet-reference-not-actual" ||
-        spec.illustrationRole==="nambu-2701-scheduled-fleet-reference-not-actual") {
+        spec.illustrationRole==="nambu-2701-scheduled-fleet-reference-not-actual" ||
+        spec.illustrationRole==="tsurumi-2701-scheduled-fleet-reference-not-actual") {
       var omeModel=String(spec.illustrationModel||"");
       var omeEstimate=spec.illustrationRole==="ome-itsukaichi-scheduled-fleet-reference-not-actual" ||
         spec.illustrationRole==="yokohama-scheduled-fleet-reference-not-actual" ||
         spec.illustrationRole==="jo-2701-scheduled-fleet-reference-not-actual" ||
         spec.illustrationRole==="joban-local-2701-scheduled-fleet-reference-not-actual" ||
         spec.illustrationRole==="chuo-sobu-2701-scheduled-fleet-reference-not-actual" ||
-        spec.illustrationRole==="nambu-2701-scheduled-fleet-reference-not-actual";
+        spec.illustrationRole==="nambu-2701-scheduled-fleet-reference-not-actual" ||
+        spec.illustrationRole==="tsurumi-2701-scheduled-fleet-reference-not-actual";
       var omeUnverified=omeEstimate && spec.illustrationRole!=="nambu-2701-scheduled-fleet-reference-not-actual" && (!p || p.timetableDateVerified!==true);
       var omeNote=/^zh/.test(lang)
         ? (omeEstimate?(omeUnverified?"时刻表推定位置（现行时刻未核验）；":"时刻表推定位置；"):"")+"线路车辆代表图："+omeModel+"（实际车型及编组未确认）"

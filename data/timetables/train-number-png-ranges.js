@@ -7107,7 +7107,136 @@
   function matchNambu2701LiveFleetReference(p) {return matchNambu2701FleetReference(p,false);}
   function matchNambu2701ScheduledFleetReference(p) {return matchNambu2701FleetReference(p,true);}
 
-  // JR 2701 武蔵野線 708u1/u2/d1/d2，公开车次与武蔵野线区段实际停站。
+// 鶴見線 2701 四张正式时刻表（661u1/d1/u2/d2）：326个定期车次，
+  // 432个按来源铁路分段的记录。只保存号码和实际停站区段，不复制时刻。
+  var tsurumi2701Stations=Object.freeze({
+    Tsurumi:["Tsurumi","Kokudo","Tsurumi-Ono","Bentembashi","Asano","Anzen","Musashi-Shiraishi","Hama-Kawasaki","Showa","Ogimachi"],
+    TsurumiUmiShibaura:["Asano","Shin-Shibaura","Umi-Shibaura"],
+    TsurumiOkawa:["Anzen","Okawa"]
+  });
+  var tsurumi2701FleetNumbers=Object.freeze({
+    Tsurumi:Object.freeze({
+      weekday_Inbound:Object.freeze("604:0:3 600:0:9 606:0:3 602:0:9 608:0:3 610:0:3 600B:0:4 604B:0:9 612:0:3 606B:0:7 608B:0:4 602B:0:9 700:0:4 710:0:7 712:0:5 706:0:4 704:0:9 702:0:4 708:0:9 710B:0:4 700B:0:9 712B:0:5 804:0:4 806:0:9 808:0:6 802:0:9 800:0:5 812:0:4 810:0:9 806B:0:6 804B:0:9 808B:0:5 802B:0:9 912:0:4 906:0:9 908:0:9 912B:0:4 1006:0:9 1012:0:7 1006B:0:9 1112:0:4 1106:0:7 1112B:0:6 1206:0:9 1212:0:4 1206B:0:7 1312:0:6 1306:0:7 1312B:0:4 1406:0:9 1412:0:6 1406B:0:7 1512:0:4 1506:0:7 1512B:0:6 1608:0:3 1606:0:9 1602:0:3 1612:0:9 1604:0:3 1608B:0:4 1606B:0:7 1700:0:3 1712:0:4 1702:0:9 1708:0:4 1706:0:5 1704:0:9 1712B:0:4 1702B:0:7 1700B:0:9 1808:0:5 1804:0:4 1806:0:9 1812:0:7 1808B:0:4 1800:0:9 1806B:0:5 1912:0:9 1900:0:4 1906:0:9 1912B:0:5 2000:0:4 2006:0:9 2012:0:5 2000B:0:9 2106:0:4 2112:0:7 2100:0:9 2112B:0:7 2200:0:4 2212:0:7 2200B:0:9 2300:0:7".split(" ")),
+      weekday_Outbound:Object.freeze("501:3:9 503:0:9 605:0:9 601:0:4 607:0:7 603:0:9 609:0:4 611:0:7 601B:0:4 605B:0:9 713:0:5 707:0:4 709:0:9 703:0:4 701:0:9 711:0:4 713B:0:5 707B:0:9 705:0:4 703B:0:9 709B:0:6 811:0:9 801:0:5 813:0:4 805:0:9 807:0:6 809:0:5 803:0:9 801B:0:3 813B:0:4 811B:0:3 807B:0:9 905:0:3 909:0:9 903:0:3 913:0:4 907:0:9 909B:0:3 1013:0:7 1007:0:9 1013B:0:4 1107:0:7 1113:0:6 1107B:0:9 1213:0:4 1207:0:7 1213B:0:6 1307:0:7 1313:0:4 1307B:0:9 1413:0:6 1407:0:7 1413B:0:4 1507:0:7 1513:0:6 1507B:0:9 1613:0:9 1609:0:4 1607:0:7 1603:0:9 1613B:0:4 1705:0:9 1709:0:4 1707:0:5 1701:0:9 1713:0:4 1703:0:7 1709B:0:5 1707B:0:9 1705B:0:4 1813:0:7 1803:0:3 1801:0:9 1809:0:4 1805:0:3 1807:0:5 1813B:0:9 1809B:0:3 1901:0:4 1907:0:9 1913:0:5 1901B:0:4 1907B:0:9 2013:0:5 2001:0:9 2007:0:4 2013B:0:7 2101:0:9 2107:0:3 2113:0:7 2101B:0:4 2213:0:7 2201:0:9 2213B:0:3 2301:0:7".split(" ")),
+      holiday_Inbound:Object.freeze("606:0:3 604:0:9 602:0:9 608:0:3 606B:0:9 604B:0:4 702:0:9 706:0:4 708:0:9 704:0:5 706B:0:4 702B:0:9 808:0:9 806:0:4 804:0:5 802:0:9 808B:0:7 804B:0:9 902:0:4 908:0:9 904:0:4 1008:0:9 1004:0:7 1008B:0:9 1104:0:4 1108:0:7 1104B:0:6 1208:0:9 1204:0:4 1208B:0:7 1304:0:6 1308:0:7 1304B:0:4 1408:0:9 1404:0:6 1408B:0:7 1504:0:4 1508:0:7 1504B:0:6 1608:0:9 1600:0:3 1604:0:4 1602:0:3 1608B:0:7 1704:0:4 1700:0:9 1708:0:6 1702:0:9 1704B:0:4 1700B:0:9 1802:0:4 1808:0:5 1804:0:9 1800:0:7 1802B:0:4 1808B:0:9 1904:0:7 1902:0:6 1900:0:9 1902B:0:4 2004:0:9 2002:0:6 2000:0:9 2104:0:4 2100:0:9 2200:0:9 2200B:0:9 2300:0:7".split(" ")),
+      holiday_Outbound:Object.freeze("505:3:9 503:0:9 607:0:9 605:0:4 603:0:9 609:0:9 707:0:4 705:0:5 703:0:9 707B:0:4 709:0:9 705B:0:5 807:0:4 803:0:9 809:0:7 807B:0:3 805:0:9 803B:0:4 909:0:9 905:0:4 903:0:3 909B:0:9 1005:0:7 1009:0:9 1005B:0:4 1109:0:7 1105:0:6 1109B:0:9 1205:0:4 1209:0:7 1205B:0:6 1309:0:7 1305:0:4 1309B:0:9 1405:0:6 1409:0:7 1405B:0:4 1509:0:7 1505:0:6 1509B:0:9 1605:0:4 1609:0:7 1601:0:9 1605B:0:4 1703:0:9 1709:0:6 1705:0:4 1701:0:9 1709B:0:5 1703B:0:4 1805:0:9 1801:0:7 1803:0:4 1809:0:9 1805B:0:7 1801B:0:9 1903:0:6 1909:0:3 1905:0:9 1903B:0:4 2001:0:9 2003:0:6 2005:0:4 2003B:0:3 2101:0:9 2105:0:3 2101B:0:9 2201:0:9 2301:0:7".split(" "))
+    }),
+    TsurumiUmiShibaura:Object.freeze({
+      weekday_Inbound:Object.freeze("600B:0:2 608B:0:2 700:0:2 706:0:2 702:0:2 710B:0:2 804:0:2 812:0:2 912:0:2 912B:0:2 1112:0:2 1212:0:2 1312B:0:2 1512:0:2 1608B:0:2 1712:0:2 1708:0:2 1712B:0:2 1804:0:2 1808B:0:2 1900:0:2 2000:0:2 2106:0:2 2200:0:2".split(" ")),
+      weekday_Outbound:Object.freeze("601:0:2 609:0:2 601B:0:2 707:0:2 703:0:2 711:0:2 705:0:2 813:0:2 813B:0:2 913:0:2 1013B:0:2 1213:0:2 1313:0:2 1413B:0:2 1609:0:2 1613B:0:2 1709:0:2 1713:0:2 1705B:0:2 1809:0:2 1901:0:2 1901B:0:2 2007:0:2 2101B:0:2".split(" ")),
+      holiday_Inbound:Object.freeze("604B:0:2 706:0:2 706B:0:2 806:0:2 902:0:2 904:0:2 1104:0:2 1204:0:2 1304B:0:2 1504:0:2 1604:0:2 1704:0:2 1704B:0:2 1802:0:2 1802B:0:2 1902B:0:2 2104:0:2".split(" ")),
+      holiday_Outbound:Object.freeze("605:0:2 707:0:2 707B:0:2 807:0:2 803B:0:2 905:0:2 1005B:0:2 1205:0:2 1305:0:2 1405B:0:2 1605:0:2 1605B:0:2 1705:0:2 1703B:0:2 1803:0:2 1903B:0:2 2005:0:2".split(" "))
+    }),
+    TsurumiOkawa:Object.freeze({
+      weekday_Inbound:Object.freeze("712:0:1 712B:0:1 800:0:1 808B:0:1 1706:0:1 1808:0:1 1806B:0:1 1912B:0:1 2012:0:1".split(" ")),
+      weekday_Outbound:Object.freeze("713:0:1 713B:0:1 801:0:1 809:0:1 1707:0:1 1709B:0:1 1807:0:1 1913:0:1 2013:0:1".split(" ")),
+      holiday_Inbound:Object.freeze("704:0:1 804:0:1 1808:0:1".split(" ")),
+      holiday_Outbound:Object.freeze("705:0:1 705B:0:1 1709B:0:1".split(" "))
+    })
+  });
+  // ODPT Train 现行位置覆盖不含鶴見線。这里仅检查已经存在的 SQL 推定，
+  // 不扩大位置覆盖、不复用11月的时刻证明，也不授权真实编组。
+  function matchTsurumi2701ScheduledFleetReference(p) {
+    if(!p || p.estimated!==true || p.positionSource!=="supabase-train-run" ||
+       p.realtimePositionRecordPresent===true || p.handoverEvidenceOnly===true)return null;
+    var line=p.positionLineId,stations=tsurumi2701Stations[line],
+      rail="odpt.Railway:JR-East."+line+(line==="Tsurumi"?"":"Branch"),
+      display=String(p.displayLineId||line);
+    if(!Object.prototype.hasOwnProperty.call(tsurumi2701Stations,line) ||
+       (display!==line&&!(display==="Tsurumi"&&line!=="Tsurumi"&&
+         p.fusionLineId===line&&p.fusionRole==="branch")) ||
+       p.sourceRailway!==rail || p.trainType!=="odpt.TrainType:JR-East.Local" ||
+       [p.trainOperator,p.operator,p.trainOwner,p.assignmentOperator].some(function(op){
+         return op&& !["JR-East","odpt.Operator:JR-East","odpt.TrainOwner:JR-East"].includes(op);
+       }) ||
+       /^(?:operation_fallback|trip_id_fallback|entity_id_fallback|missing)$/.test(String(p.trainNumberKind||"")) ||
+       p.vehicleIdentityStatus==="EXACT" || p.vehicleResolvedUpstream===true ||
+       p.vehicleResolvedFromRealtime===true || p.actualVehicleConfirmed===true ||
+       p.vehicleFormationId || p.vehicleFormationConflict || p.vehicleArtworkConflict ||
+       p.physicalCarEvidenceConflict || p.realtimeVehicleType || p.realtimeDerivedVehicleType ||
+       p.vehicleType || p.vehicleIconPath ||
+       (Array.isArray(p.vehicleFormationCandidates)&&p.vehicleFormationCandidates.length) ||
+       (p.vehicleResolution&&(p.vehicleResolution.identityStatus==="EXACT"||p.vehicleResolution.physicalCarEvidenceConflict===true)) ||
+       (p.vehicleResolutionLineId&&p.vehicleResolutionLineId!==line) ||
+       (p.vehiclePlan&&(p.vehiclePlan.confirmed===true||p.vehiclePlan.status==="PLANNED_MODEL")))return null;
+    var number=String(p.trainNumber||""),date=String(p.serviceDate||""),
+      dir=String(p.railDirection||"").split(/[.:]/).pop(),cal=sourceCalendar(p),
+      day=new Date(date+"T12:00:00Z"),cfg=root.RuntimeConfig||{};
+    var scoped=cfg.publishedServiceCalendarOverride&&cfg.publishedServiceCalendarOverride(line,date);
+    if(!/^[1-9][0-9]{2,3}B?$/.test(number) || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+       !Number.isFinite(day.getTime()) || day.toISOString().slice(0,10)!==date ||
+       date<"2026-12-21"||date>="2027-03-13"||!cal||
+       (scoped&&(cal!=="holiday"||p.serviceId!==scoped)) ||
+       !["Inbound","Outbound"].includes(dir) || (parseInt(number,10)%2===0)!==(dir==="Inbound") ||
+       p.trainId!==line+"_"+number ||
+       sourceCalendar({serviceId:p.serviceId})!==cal)return null;
+    var row=tsurumi2701FleetNumbers[line][cal+"_"+dir].find(function(v){return v.split(":")[0]===number;});
+    if(!row)return null;
+    var bounds=row.split(":"),lo=Number(bounds[1]),hi=Number(bounds[2]);
+    // 原有 SQL 适配器生成的有日期、方向和来源铁路的精确计划身份。
+    var identities=[p.plannedTripId,p.timetableIdentity].filter(Boolean);
+    if(!identities.some(function(id){
+      id=String(id);
+      var prefix="canonical-sql-trip:"+date+":";
+      if(id.startsWith(prefix)){
+        var cid=id.slice(prefix.length);
+        return /^[1-9][0-9]*$/.test(cid)&&String(p.canonicalTimetableId||"")===cid;
+      }
+      if(!id.startsWith("planned-trip:"))return false;
+      try{
+        var key=id.slice("planned-trip:".length).split("|").map(decodeURIComponent);
+        return key.length>=10&&key[0]===date&&key[1]==="JR-East"&&key[2]===rail&&
+          key[3]===line&&key[4]===number&&key[5]==="odpt.RailDirection:"+dir;
+      }catch(e){return false;}
+    }))return null;
+    function stationIndex(value){
+      var key=String(value||"").split(".").pop().replace(/-/g,"").toLowerCase();
+      return stations.findIndex(function(st){return st.replace(/-/g,"").toLowerCase()===key;});
+    }
+    var ix=p.stationId?stationIndex(p.stationId):p.stationIndex;
+    if(!Number.isInteger(ix)||ix<lo||ix>hi||
+       (Number.isInteger(p.stationIndex)&&p.stationIndex!==ix)||
+       !Array.isArray(p.scheduledStopKeys))return null;
+    function normalize(st){return String(st||"").split(".").pop().replace(/-/g,"").toLowerCase();}
+    function section(id){
+      var rec=tsurumi2701FleetNumbers[id][cal+"_"+dir].find(function(v){return v.split(":")[0]===number;});
+      if(!rec)return null;
+      var b=rec.split(":"),keys=tsurumi2701Stations[id].slice(Number(b[1]),Number(b[2])+1);
+      return dir==="Inbound"?keys.reverse():keys;
+    }
+    var expected=section(line);
+    // SQL 已认证的续行同时含本线及支线完整站表；只接受公布的唯一支路及交界，
+    // 不按相同车号自行拼接列车，亦不把完整站表的其他支路投影到当前几何。
+    if(p.canonicalGroupEvidence==="verified_continuation"){
+      var members=["TsurumiUmiShibaura","TsurumiOkawa"].filter(function(id){return section(id);});
+      if(members.length!==1||!p.canonicalTimetableId||
+         !Array.isArray(p.canonicalLineIds)||p.canonicalLineIds.length!==2||
+         !p.canonicalLineIds.includes("Tsurumi")||!p.canonicalLineIds.includes(members[0]))return null;
+      var main=section("Tsurumi"),branch=section(members[0]);
+      if(!main||!branch)return null;
+      var first=dir==="Inbound"?branch:main,last=dir==="Inbound"?main:branch;
+      if(first[first.length-1]!==last[0])return null;
+      expected=first.concat(last.slice(1));
+    }
+    if(p.scheduledStopKeys.length!==expected.length||
+       p.scheduledStopKeys.some(function(st,i){return normalize(st)!==normalize(expected[i]);}))return null;
+    if(p.segmentToIndex!=null&&(!Number.isInteger(p.segmentToIndex)||
+       p.segmentToIndex<lo||p.segmentToIndex>hi||
+       p.segmentToIndex!==ix+(dir==="Inbound"?-1:1)))return null;
+    var model="E131系1000番台",png="../images/列车/JR東日本/JR東日本_E131系_1000番台.png",
+      labels=[].concat(p.plannedVehicleCandidates||[],p.vehiclePlan&&p.vehiclePlan.models||[]);
+    if(p.canonicalPlannedVehicleReference&&p.canonicalPlannedVehicleReference.model)
+      labels.push(p.canonicalPlannedVehicleReference.model);
+    if(labels.some(function(v){return v!==model&&v!=="E131系";}))return null;
+    var gallery=root.VehicleGaragePngMap;
+    if(!gallery||typeof gallery.matchModelPath!=="function"||!gallery.matchModelPath(model,png,line))return null;
+    return {lineId:line,trainNumber:number,serviceDate:date,calendar:cal,
+      numberScope:"2701-tsurumi-fleet-reference",referenceOnly:true,authorizesIllustration:true,
+      authorizesPNG:false,actualVehicleConfirmed:false,model:null,formationId:null,
+      illustrationModel:model,illustrationPng:png,status:"UNCONFIRMED_SCHEDULED_FLEET_REFERENCE"};
+  }
+
+    // JR 2701 武蔵野線 708u1/u2/d1/d2，公开车次与武蔵野线区段实际停站。
   // 仅以常规定期 E 车次、しもうさ号接续 E/27xxM、むさしの号 26xxM
   // 及明确日期的普通 E 车次授权参考图，不把号码对应实际车种。
   // https://timetables.jreast.co.jp/2701/timetable-v/708u1.html
@@ -7746,6 +7875,7 @@
     keihin2701DatedFleetNumbers:keihin2701DatedFleetNumbers,
     matchNambu2701LiveFleetReference:matchNambu2701LiveFleetReference,
     matchNambu2701ScheduledFleetReference:matchNambu2701ScheduledFleetReference,
+    matchTsurumi2701ScheduledFleetReference:matchTsurumi2701ScheduledFleetReference,
     nambu2701FleetNumbers:nambu2701FleetNumbers,
     nambu2701Stations:nambu2701Stations,
     matchMusashino2701LiveFleetReference:matchMusashino2701LiveFleetReference,

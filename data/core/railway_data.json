@@ -23633,7 +23633,7 @@
       "region": "Kanagawa Area",
       "type": "straight",
       "image": "../images/鉄道/JR東日本/鶴見線.png",
-      "durationTotalMin": 18,
+      "durationTotalMin": 17,
       "branchOf": null,
       "stations": [
         "Tsurumi",
@@ -23649,12 +23649,12 @@
       ],
       "durations": [
         2,
+        1,
         2,
         2,
         2,
-        2,
-        2,
-        2,
+        1,
+        3,
         2,
         2
       ],
@@ -23672,6 +23672,22 @@
           "type": "out",
           "note": "",
           "evidenceUrl": "https://www.jreast.co.jp/zh-CHT/estation/stations/1246.html"
+        },
+        {
+          "station": "Tsurumi",
+          "lineId": "Keikyu",
+          "type": "out",
+          "toStation": "Keikyu-Tsurumi",
+          "note": "",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK29.html"
+        },
+        {
+          "station": "Kokudo",
+          "lineId": "Keikyu",
+          "type": "out",
+          "toStation": "Kagetsu-Soji-ji",
+          "note": "",
+          "evidenceUrl": "https://www.jorudan.co.jp/eki/eki_%E5%9B%BD%E9%81%93_map.html"
         }
       ],
       "branches": [
@@ -31990,6 +32006,22 @@
           "type": "in",
           "note": "",
           "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK27.html"
+        },
+        {
+          "station": "Keikyu-Tsurumi",
+          "lineId": "Tsurumi",
+          "type": "out",
+          "toStation": "Tsurumi",
+          "note": "",
+          "evidenceUrl": "https://www.keikyu.co.jp/ride/kakueki/KK29.html"
+        },
+        {
+          "station": "Kagetsu-Soji-ji",
+          "lineId": "Tsurumi",
+          "type": "out",
+          "toStation": "Kokudo",
+          "note": "",
+          "evidenceUrl": "https://www.jorudan.co.jp/eki/eki_%E5%9B%BD%E9%81%93_map.html"
         }
       ],
       "nameZh": "本线",
@@ -46685,7 +46717,7 @@
       "code": "JI-U",
       "color": "#ffd400",
       "operator": "JR-East",
-      "region": "Tokyo Area",
+      "region": "Kanagawa Area",
       "type": "branch",
       "branchOf": "Tsurumi",
       "image": "../images/鉄道/JR東日本/鶴見線.png",
@@ -46712,17 +46744,17 @@
       "code": "JI-O",
       "color": "#ffd400",
       "operator": "JR-East",
-      "region": "Tokyo Area",
+      "region": "Kanagawa Area",
       "type": "branch",
       "branchOf": "Tsurumi",
       "image": "../images/鉄道/JR東日本/鶴見線.png",
-      "durationTotalMin": 2,
+      "durationTotalMin": 4,
       "stations": [
         "Anzen",
         "Okawa"
       ],
       "durations": [
-        2
+        4
       ],
       "throughServices": [],
       "transferStations": [],

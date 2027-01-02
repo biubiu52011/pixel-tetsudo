@@ -5171,3 +5171,116 @@ test('中央总武休日840A仅在有官方841S快速直通证据的JR区段允�
      assert.equal(match({...p,...patch}),null,JSON.stringify(patch));
  }
 });
+
+test('鶴見线2701本线、海芝浦、大川：精确 SQL 计划参考图，旧时刻未核验',()=>{
+  const range=root.TrainNumberPngRanges, png='../images/列车/JR東日本/JR東日本_E131系_1000番台.png';
+  const stations={Tsurumi:['Tsurumi','Kokudo','Tsurumi-Ono','Bentembashi','Asano','Anzen','Musashi-Shiraishi','Hama-Kawasaki','Showa','Ogimachi'],
+    TsurumiUmiShibaura:['Asano','Shin-Shibaura','Umi-Shibaura'],TsurumiOkawa:['Anzen','Okawa']};
+  const create=(line,n,dir,stops,extra={})=>{
+    const date='2027-01-02', rail='odpt.Railway:JR-East.'+line+(line==='Tsurumi'?'':'Branch');
+    const direction='odpt.RailDirection:'+dir;
+    const identity='planned-trip:'+[
+      date,'JR-East',rail,line,n,direction,stops[0],'07:00',stops.at(-1),stops.at(-1)
+    ].map(encodeURIComponent).join('|');
+    const ix=stations[line].indexOf(stops.find(s=>stations[line].includes(s)));
+    return sql({trainId:line+'_'+n,trainNumber:n,serviceDate:date,positionLineId:line,
+      sourceRailway:rail,railDirection:direction,stationIndex:ix,scheduledStopKeys:stops,
+      plannedTripId:identity,timetableIdentity:identity,trainType:'odpt.TrainType:JR-East.Local',
+      timetableDateVerified:false,...extra});
+  };
+  const out=stations.Tsurumi;
+  const sample=[
+    create('Tsurumi','2101B','Outbound',out),
+    create('Tsurumi','2100','Inbound',out.slice().reverse()),
+    create('TsurumiUmiShibaura','2005','Outbound',stations.TsurumiUmiShibaura,{stationIndex:1,segmentToIndex:2}),
+    create('TsurumiOkawa','704','Inbound',stations.TsurumiOkawa.slice().reverse(),{stationIndex:1,segmentToIndex:0})
+  ];
+  for(const p of sample){
+    const proof=range.matchTsurumi2701ScheduledFleetReference(p);
+    assert.equal(proof?.illustrationPng,png,JSON.stringify(p));
+    assert.equal(proof.authorizesPNG,false);
+    assert.equal(proof.actualVehicleConfirmed,false);
+    assert.equal(marker(p,p.positionLineId).iconSrc,png);
+    assert.equal(marker(p,p.positionLineId).illustrative,true);
+    if(p.positionLineId!=='Tsurumi'){
+      const fused={...p,fusionRole:'branch',fusionLineId:p.positionLineId};
+      assert.equal(marker(fused,'Tsurumi').iconSrc,png);
+      assert.equal(range.matchTsurumi2701ScheduledFleetReference({...p,displayLineId:'Tsurumi'}),null);
+    }
+  }
+  const through=create('TsurumiUmiShibaura','2005','Outbound',
+    [...out.slice(0,5),'Shin-Shibaura','Umi-Shibaura'],{
+      stationIndex:1,segmentToIndex:2,canonicalTimetableId:165567,
+      canonicalGroupEvidence:'verified_continuation',canonicalLineIds:['Tsurumi','TsurumiUmiShibaura'],
+      plannedTripId:'canonical-sql-trip:2027-01-02:165567',timetableIdentity:'canonical-sql-trip:2027-01-02:165567'
+    });
+  assert.equal(range.matchTsurumi2701ScheduledFleetReference(through)?.illustrationPng,png);
+  for(const bad of [
+    {serviceDate:'2027-03-13'}, {sourceRailway:'odpt.Railway:JR-East.Tsurumi'},
+    {calendarType:'weekday'}, {railDirection:'odpt.RailDirection:Inbound'},
+    {trainNumber:'1709B'}, {stationIndex:2,segmentToIndex:1},
+    {scheduledStopKeys:[...through.scheduledStopKeys,'Okawa']},
+    {canonicalLineIds:['Tsurumi','TsurumiOkawa']},
+    {plannedTripId:'fake',timetableIdentity:'fake'},
+    {vehicleFormationConflict:true}, {realtimePositionRecordPresent:true},
+    {trainType:'odpt.TrainType:JR-East.Rapid'}
+  ])assert.equal(range.matchTsurumi2701ScheduledFleetReference({...through,...bad}),null,JSON.stringify(bad));
+  assert.equal(range.matchTsurumi2701ScheduledFleetReference(create('TsurumiOkawa','2005','Outbound',stations.TsurumiOkawa)),null);
+});
+
+test('鶴見線2701 SQL adapter and estimator: both directions across both branch junctions',()=>{
+  // Read-only canonical stop-clock samples; source revision remains unverified.
+  const records=[
+    ['2005','TsurumiUmiShibaura','Outbound','Tsurumi@20:30 Kokudo@20:32 Tsurumiono@20:33 Bentembashi@20:35 Asano@20:37 ShinShibaura@20:39 UmiShibaura@20:41',1234,1240],
+    ['2104','TsurumiUmiShibaura','Inbound','UmiShibaura@21:00 ShinShibaura@21:02 Asano@21:04 Bentembashi@21:06 Tsurumiono@21:08 Kokudo@21:10 Tsurumi@21:12',1267,1261],
+    ['704','TsurumiOkawa','Inbound','Okawa@07:36 Anzen@07:40 Asano@07:41 Bentembashi@07:43 Tsurumiono@07:45 Kokudo@07:47 Tsurumi@07:49',464,458],
+    ['705','TsurumiOkawa','Outbound','Tsurumi@07:12 Kokudo@07:14 Tsurumiono@07:15 Bentembashi@07:17 Asano@07:19 Anzen@07:21 Okawa@07:25',436,443]
+  ];
+  const date='2027-01-02',image='../images/列车/JR東日本/JR東日本_E131系_1000番台.png';
+  const adapter=fs.readFileSync('data/api/odpt-unified.js','utf8');
+  const lines=JSON.parse(fs.readFileSync('data/core/railway_data.json','utf8')).lines;
+  const oldDB=root.RailwayDB,oldDate=ctx.Date,oldEstimator=root.TrainPositionEstimator;
+  let now;
+  class FixedDate extends Date{constructor(...a){super(...(a.length?a:[now]));}static now(){return now;}}
+  try {
+    ctx.Date=FixedDate;
+    root.RailwayDB={getAllLines:()=>lines};
+    vm.runInContext(adapter.slice(adapter.indexOf('    function _dbStopClock('),adapter.indexOf('    function isNambuBranchOnDemandProbe(')),ctx);
+    vm.runInContext(fs.readFileSync('js/train-position-estimator.js','utf8'),ctx);
+    for(const [i,[number,branch,dir,record,mainMinute,branchMinute]] of records.entries()){
+      const stops=record.split(' ').map((v,j,a)=>{
+        const [station,clock]=v.split('@');
+        const source=['UmiShibaura','ShinShibaura','Okawa'].includes(station)?branch+'Branch':'Tsurumi';
+        const minute=Number(clock.slice(0,2))*60+Number(clock.slice(3));
+        return {station_urn:'odpt.Station:JR-East.'+source+'.'+station,arrival_time:j===a.length-1?clock:null,
+          departure_time:j<a.length-1?clock:null,arrival_minute:j===a.length-1?minute:null,
+          departure_minute:j<a.length-1?minute:null};
+      });
+      const id=900001+i,identities=[];
+      for(const [line,minute] of [['Tsurumi',mainMinute],[branch,branchMinute]]){
+        const rail='odpt.Railway:JR-East.'+line+(line==='Tsurumi'?'':'Branch');
+        const run={service_date:date,line_id:line,operator:'JR-East',network_key:rail,
+          rail_direction:'odpt.RailDirection:'+dir,train_number:number,train_type:'odpt.TrainType:JR-East.Local',
+          calendar_type:'saturday_holiday',service_id:'odpt.Calendar:SaturdayHoliday',
+          destination_station:stops.at(-1).station_urn,stops,operation_status:'scheduled',
+          canonical_group_evidence:'verified_continuation',canonical_timetable_id:id,
+          canonical_line_ids:['Tsurumi',branch],trip_id:'canonical-train-timetable:'+id,
+          vehicle_type_candidates:'E131系1000番台',vehicle_mapping_level:'source_single_type_candidate',
+          timetable_date_verified:false};
+        const tt=ctx._trainRunToTimetable(run);
+        now=Date.parse(date+'T00:00:00+09:00')+minute*60000;
+        const positions=root.TrainPositionEstimator.estimateLinePositions(line,lines[line],[tt],{},'JR-East',{});
+        assert.equal(positions.length,1,line+':'+number);
+        const p=positions[0],fused=line==='Tsurumi'?p:{...p,fusionRole:'branch',fusionLineId:line};
+        assert.equal(p.railDirection,dir);
+        assert.equal(p.segmentToIndex-p.stationIndex,dir==='Inbound'?-1:1);
+        assert.equal(p.estimated,true);
+        assert.equal(p.timetableDateVerified,false);
+        assert.equal(marker(fused,'Tsurumi').iconSrc,image);
+        assert.equal(marker(fused,'Tsurumi').illustrative,true);
+        identities.push(p.timetableIdentity);
+      }
+      assert.equal(identities[0],identities[1]);
+    }
+  } finally {ctx.Date=oldDate;root.RailwayDB=oldDB;root.TrainPositionEstimator=oldEstimator;}
+});

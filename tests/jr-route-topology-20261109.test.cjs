@@ -575,3 +575,30 @@ test('JO合并视图：28站站序、当前站间参考分钟、异名步行及�
  }
  assert.equal(l[s].serviceBoundaries.some(t=>t.lineId==='Narita'&&t.handoverStations.includes('Chiba')),false);
 });
+
+test('鶴見线13站、两支线接点、参考分钟及真实站外换乘',()=>{
+  const expected={Tsurumi:['Tsurumi','Kokudo','Tsurumi-Ono','Bentembashi','Asano','Anzen','Musashi-Shiraishi','Hama-Kawasaki','Showa','Ogimachi'],
+    TsurumiUmiShibaura:['Asano','Shin-Shibaura','Umi-Shibaura'],TsurumiOkawa:['Anzen','Okawa']};
+  for(const [id,stations] of Object.entries(expected)){
+    assert.deepEqual(lines[id].stations,stations);
+    assert.equal(lines[id].durations.length,stations.length-1);
+    assert.equal(lines[id].durationTotalMin,id==='Tsurumi'?17:4);
+    assert.equal(lines[id].durations.reduce((a,b)=>a+b,0),lines[id].durationTotalMin);
+    stations.forEach((st,i)=>{assert.ok(data.stationLines[st].includes(id));assert.equal(data.lineStationOrder[id][st],i);});
+  }
+  assert.equal(new Set(Object.values(expected).flat()).size,13);
+  const window={UNIFIED_LINES:lines,STATION_COORDS:data.stations,currentLang:'ja',TrainsActiveSystemLineIds:[],
+    RailwayDB:{getAllLines:()=>lines,resolveLineName:id=>lines[id]?.nameJa||id},
+    LinePresentationService:{getMapBranchIds:id=>id==='Tsurumi'?['TsurumiUmiShibaura','TsurumiOkawa']:[],isIndependentLine:()=>false}};
+  const ctx=vm.createContext({window});vm.runInContext(fs.readFileSync('js/trains-data.js','utf8'),ctx);
+  const map=id=>vm.runInContext('_getTransferMap('+JSON.stringify(id)+')',ctx);
+  for(const [st,id,to,type] of [['Tsurumi','KeihinTohoku','Tsurumi','in'],['Tsurumi','Keikyu','Keikyu-Tsurumi','out'],
+      ['Kokudo','Keikyu','Kagetsu-Soji-ji','out'],['Hama-Kawasaki','NambuBranch','Hama-Kawasaki','out']]){
+    for(const [x,s,y,t] of [['Tsurumi',st,id,to],[id,to,'Tsurumi',st]]){
+      assert.equal(lines[x].transferStations.find(v=>v.station===s&&v.lineId===y&&(v.toStation||s)===t)?.type,type);
+      const rows=(map(x)[s]||[]).filter(v=>v.lineId===y&&(v.toStation||s)===t);
+      assert.equal(rows.length,1,x+' '+s+' '+y+' '+t);
+      assert.equal(rows[0].type,type);
+    }
+  }
+});
