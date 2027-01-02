@@ -25230,7 +25230,7 @@
         139.765414
       ],
       "dist": "千代田線 西日暮里駅 徒歩1分",
-      "desc": "西日暮里駅近くの手作りサンドイッチ専門店。たまごやツナ、野菜の定番から、魚のフライ、ハンバーグ、フルーツなど幅広い種類を扱う。具材がたっぷり入ったサンドイッチを持ち帰り、朝食や昼食に楽しめる。朝から行列ができることもあり、人気の商品は早い時間に売り切れる。品ぞろえや価格は店頭で確認を。",
+      "desc": "西日暮里駅近くの手作りサンドイッチ専門店。たまごやツナ、野菜の定番から、魚のフライ、ハンバーグ、フルーツなど幅広い種類を扱う。具材がたっぷり入ったサンドイッチを持ち帰り、朝食や昼食に楽しめる。朝から行列ができることもあり、人気の商品は早い時間に売り切れる。",
       "tags": [
         "all",
         "food",
@@ -25245,10 +25245,10 @@
         "ko": "포포"
       },
       "desc_i18n": {
-        "ja": "西日暮里駅近くの手作りサンドイッチ専門店。たまごやツナ、野菜の定番から、魚のフライ、ハンバーグ、フルーツなど幅広い種類を扱う。具材がたっぷり入ったサンドイッチを持ち帰り、朝食や昼食に楽しめる。朝から行列ができることもあり、人気の商品は早い時間に売り切れる。品ぞろえや価格は店頭で確認を。",
-        "zh": "位于西日暮里站附近的手工三明治专卖店，提供鸡蛋、金枪鱼、蔬菜等经典口味，也有炸鱼、汉堡肉和水果等馅料。三明治分量充足，仅提供外带，适合作为早餐或午餐。早晨可能排队，热门商品常提前售罄，具体品种和价格请以店内为准。",
-        "en": "A handmade sandwich shop near Nishi-Nippori Station, offering classic egg, tuna and vegetable fillings as well as fried fish, hamburger patties and fruit. Its generously filled sandwiches are available for takeaway breakfast or lunch. Queues may form in the morning and popular varieties can sell out early. Check the counter for current choices and prices.",
-        "ko": "니시닛포리역 근처의 수제 샌드위치 전문점. 달걀·참치·채소 등 기본 메뉴와 생선튀김, 함박스테이크, 과일을 넣은 다양한 샌드위치를 판매한다. 속이 푸짐하며 포장 전용으로 아침이나 점심에 좋다. 아침부터 줄이 생길 수 있고 인기 상품은 일찍 매진되므로 종류와 가격은 매장에서 확인할 것."
+        "ja": "西日暮里駅近くの手作りサンドイッチ専門店。たまごやツナ、野菜の定番から、魚のフライ、ハンバーグ、フルーツなど幅広い種類を扱う。具材がたっぷり入ったサンドイッチを持ち帰り、朝食や昼食に楽しめる。朝から行列ができることもあり、人気の商品は早い時間に売り切れる。",
+        "zh": "位于西日暮里站附近的手工三明治专卖店，提供鸡蛋、金枪鱼、蔬菜等经典口味，也有炸鱼、汉堡肉和水果等馅料。三明治分量充足，仅提供外带，适合作为早餐或午餐。早晨可能排队，热门商品常提前售罄。",
+        "en": "A handmade sandwich shop near Nishi-Nippori Station, offering classic egg, tuna and vegetable fillings as well as fried fish, hamburger patties and fruit. Its generously filled sandwiches are available for takeaway breakfast or lunch. Queues may form in the morning and popular varieties can sell out early.",
+        "ko": "니시닛포리역 근처의 수제 샌드위치 전문점. 달걀·참치·채소 등 기본 메뉴와 생선튀김, 함박스테이크, 과일을 넣은 다양한 샌드위치를 판매한다. 속이 푸짐하며 포장 전용으로 아침이나 점심에 좋다. 아침부터 줄이 생길 수 있고 인기 상품은 일찍 매진될 수 있다."
       },
       "hours_i18n": {
         "ja": "火～土 7:00～13:00、売り切れ次第終了。日・月・祝休",
